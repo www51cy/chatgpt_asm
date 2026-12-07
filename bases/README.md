@@ -1,7 +1,7 @@
 # 冻结基座
 
 ## U1
-U1是本项目多项机器数学和计算研究的来源，也是本轮E1工程结构恢复对象。当前已核验的G14-J/M6c16-A路径标记为`historical-bootstrap-path-b`，source pin `510d1520f`；它不是对所有历史U1版本/配置的统一声明。完整审计见 `engineering/audits/U1_E1_SOURCE_AUDIT.md`。当前仓库只登记来源与哈希，不声称已迁入全部冻结源码。
+U1是本项目多项机器数学和计算研究的来源，也是本轮E1工程结构恢复对象。当前已核验的G14-J/M6c16-A路径标记为`historical-bootstrap-path-b`，source pin `510d1520f`；它不是对所有历史U1版本/配置的统一声明。完整审计见 `engineering/audits/U1_E1_SOURCE_AUDIT.md`。G14-J具体冻结依赖119个原始文件已镜像于 [U1/G14J](U1/G14J)，见[校验清单](U1/G14J_mirror.sha256)。不声称所有历史U1版本已迁入。
 
 ## L567
 根据NorthStar Recovery Pack v4中的最新科研经理裁决，L567继续作为优先自然研究基座并保持冻结。完整源码尚未在本轮迁入；开始L567源码级任务前必须读取其准确归档并核验。

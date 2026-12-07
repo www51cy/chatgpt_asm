@@ -9,3 +9,5 @@
 - 运行配置与范围见 `engineering/audits/U1_E1_SOURCE_AUDIT.md`。
 
 该来源标记为`historical-bootstrap-path-b`，source pin `510d1520f`。它不是对所有历史U1变体的统一声明，也不取代L567优先自然研究基座的当前裁决。
+
+G14-J冻结依赖119个原始文件（91个Python源码）已镜像于 [G14J](G14J)，[SHA256](G14J_mirror.sha256)。历史清单与本次镜像清单范围不同；不得混称。独立复算记录见 [E4-I](../../artifacts/E4I/selfcontained_replay.log)。

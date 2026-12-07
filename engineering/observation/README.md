@@ -28,3 +28,6 @@ Run with the exact frozen source root:
 ```bash
 ASM_G14J_SOURCE_ROOT=/path/to/G14J_FROZEN_CORE PYTHONPATH=engineering/observation:engineering/interfaces python -m unittest -v engineering.observation.test_g14j_transition_stream engineering.observation.test_g14j_incremental_checkpoint
 ```
+
+
+See `E5S_STREAMING_TRANSITIONS_REPORT.md` for the 39/39 combined test ledger, real G14-J transition witness, checkpoint/replay evidence and limits.

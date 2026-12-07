@@ -25,7 +25,7 @@
 - 14项矩阵/CSV单元测试通过。
 - G14-J T3双实例观察非干扰测试24,271拍通过，首个BIRTH在24,270拍；观察器未改变已比较的物理/动态状态及最终账本。
 - 160,000字符输入CSV流式往返通过，SHA256与原始T3输入一致。
-- CSV矩阵快照当前仅支持 `post_tick`；中间阶段仍待E5真实观察钩子。
+- `engineering/observation/phase_observer.py`已为G14-J实际MRO提供五个真实阶段钩子；E5集成测试通过，见下文。
 
 ## E3：全局状态与动态关系导出
 - 新增 `state_runtime.py` 及 `runtime.csv`、`relations.csv`、`ledger.csv`。
@@ -34,15 +34,20 @@
 - 未分类运行时字段或不可无损序列化的账本值会失败关闭，不静默丢弃。
 
 ## E4：检查点与断点续算
-- 新增 `checkpoint.py`：版本化JSON检查点、SHA256、严格校验pool类/MRO/step函数/profile/Node/RNG，并保留Counter及受支持的defaultdict语义。
-- 在tick 24,270（首次BIRTH后）保存检查点，恢复到全新同构G14-J实例，从tick 24,271继续到tick 159,999。
-- 逐拍状态签名一致；终端memory/execution/runtime/relations/ledger导出全部一致。
-- 检查点31,760,176字节；SHA256：`b50610d99e28327c0c0c80f73622e457ce5f35a435a832fb53b2fe70580df5cd`。
-- 4项checkpoint测试通过；与14项矩阵/CSV测试合计18/18。
+- JSON检查点实现：`engineering/interfaces/checkpoint.py`，版本化JSON、SHA256、严格校验pool类/MRO/step函数/profile/Node/RNG，并保留Counter及受支持的defaultdict语义。已有G14-J长续算证据：tick 24,270检查点恢复后继续至159,999；检查点31,760,176字节，SHA256 `b50610d99e28327c0c0c80f73622e457ce5f35a435a832fb53b2fe70580df5cd`。
+- CSV完整检查点实现：`engineering/checkpoints/g14j/checkpoint.py`，五个断点0、1、24,260、24,271、40,001独立恢复，2,112拍续算，5/5通过；73个Pool字段、12个Node slots、typed histories及RNG等比较通过。
+- 两种实现是独立验证路径，不混称为同一序列化格式；CSV是当前统一数据交换/检查点方向，JSON实现保留为既有工程证据。
+- 两种检查点均仅限所检查G14-J路径，不推广到所有U1/L567变体。
+
+## E5：真实阶段观察原型
+- `engineering/observation/phase_observer.py`在真实G14-J MRO上设置post_state_law、post_ttl、post_gate、post_ISA、post_tick五个钩子；sink存于外部WeakKeyDictionary，不增加Pool实例字段。
+- 两台同输入实例各运行24,271拍；每拍比较Node slots和关键动态关系，终端比较全部Pool字段、RNG、step函数及事件。121,355次阶段回调顺序正确，观察组与对照组一致。
+- tick 24,269 post_tick及tick 24,270五阶段快照重新生成，与四份归档CSV逐行多重集一致；首次BIRTH在24,270。
+- E5阶段观察原型在该路径通过；E5整体仍未结项。还需流式输出、有界增量检查点及其他阶段/TTL边界覆盖。
 
 ## 当前任务
-E1—E4均只在已检查的G14-J `historical-bootstrap-path-b`范围完成，不代表所有U1/L567变体。
-下一步E5：在不改变冻结物理的前提下，建立真实中间阶段观察钩子并验证非干扰。完成后恢复NL54。
+E1—E5目前仅在已检查的G14-J `historical-bootstrap-path-b`范围有对应实现，不代表所有U1/L567变体。
+E4-I远端完整复算仍受冻结源码树未完全镜像限制；E5原型可先独立迭代，但在干净克隆复算前不合并PR。随后完成流式矩阵输出与有界增量检查点，再恢复NL54。
 
 ## 科学任务
 NL54保留：P10—P16连续自然组织变化及因果贡献复核。NL54尚未执行新的动力学实验；本轮160,000拍是既有G14-J T3基线复算，不是NL54结果。
@@ -51,9 +56,8 @@ NL54保留：P10—P16连续自然组织变化及因果贡献复核。NL54尚未
 本轮已上传NorthStar、M6c16-A、G14-H、G14-V2-R等包。若下一阶段转入L567源码级研究，需要完整读取 `ASM_L567_mainline_recovery_D225v10_complete_v1(1).zip`；当前仅在NorthStar审查文件中见到其名称与摘要，尚未在本轮上传并复核。
 
 
-## E4-I raw-file sync update (2026-12-07)
-- ZIP upload is no longer required; the experiment is being mirrored as original CSV/JSON/source files.
-- Eight small raw CSV files are committed individually under `artifacts/E3E4/raw/`.
-- The exact local raw-file SHA256/byte inventory is `artifacts/E3E4/RAW_ARTIFACTS.sha256`; it distinguishes [REMOTE] from [LOCAL ONLY].
-- E4-I remains partial: the 4,368,935-byte input CSV, three large checkpoint global-history CSVs, five checkpoint manifests, remaining snapshots and the extracted G14-J runtime source tree are not yet mirrored.
-- Do not start E5 until the missing state-bearing files are present remotely and a clean clone passes all five checkpoint tests.
+## 远端同步状态（2026-12-07）
+- E3/E4原始CSV当前8/25项逐文件镜像在`artifacts/E3E4/raw/`；准确SHA256和字节数见`artifacts/E3E4/RAW_ARTIFACTS.sha256`，明确区分REMOTE/LOCAL ONLY。
+- E5新增四份原始阶段CSV已逐文件提交在`artifacts/E5/raw/`，SHA256见该目录README。
+- E4-I仍未闭环：完整G14-J冻结源码树尚未镜像；E3/E4原始检查点归档也未全量镜像。五断点测试可由T3和测试程序重新生成，不需要先上传旧checkpoint历史，但远端干净克隆仍需要冻结源码依赖。
+- main未改，PR保持Draft；本轮没有合并。

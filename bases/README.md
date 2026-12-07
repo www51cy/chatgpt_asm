@@ -1,10 +1,62 @@
-# 冻结基座
+# 冻结基座目录规范
 
-## U1
-U1是本项目多项机器数学和计算研究的来源，也是本轮E1工程结构恢复对象。当前已核验的G14-J/M6c16-A路径标记为`historical-bootstrap-path-b`，source pin `510d1520f`；它不是对所有历史U1版本/配置的统一声明。完整审计见 `engineering/audits/U1_E1_SOURCE_AUDIT.md`。G14-J具体冻结依赖119个原始文件已镜像于 [U1/G14J](U1/G14J)，见[校验清单](U1/G14J_mirror.sha256)。不声称所有历史U1版本已迁入。
+本目录只放机器基座及其精确版本的冻结来源。机器源码与工程适配器、数学程序、实验结果分开管理。
 
-## L567
-根据NorthStar Recovery Pack v4中的最新科研经理裁决，L567继续作为优先自然研究基座并保持冻结。完整源码尚未在本轮迁入；开始L567源码级任务前必须读取其准确归档并核验。
+## 当前权威位置
 
-## 管理原则
-U1工程/数学来源与L567自然研究优先基座分开记账。每个正式版本记录源归档、提交、SHA256、运行契约、依赖与验证；候选不得覆盖原版本。未经字节核验不得标记冻结版本已入库。
+### U1
+
+- 精确profile：`U1/G14J`
+- 原始机器源码入口：`U1/G14J/source/asm_core/bootstrap.py`
+- 主要状态/执行实现：`U1/G14J/source/asm_core/`
+- 冻结文件清单：`U1/G14J_mirror.sha256`
+- source pin：`510d1520f`
+- 当前工程验收仅覆盖：`historical-bootstrap-path-b`
+
+**不要移动、复制或重命名现有U1源码目录。** U1运行适配器在 `../engineering/adapters/u1_g14j.py`，检查点适配器在 `../engineering/adapters/u1_checkpoint.py`；它们不是机器源码。
+
+### L567
+
+L567当前已在本地恢复并验证的精确profile为 `L567/D222/G1-C4`。远端镜像尚未完成。
+
+批准的远端目标目录：
+
+```
+bases/
+  L567/
+    D222/
+      G1-C4/
+        frozen/
+          D213_G1.py
+          asm_vm/
+        fixtures/
+          worlds.json
+        run_l567.py
+        checkpoint_l567.py
+        profiles.py
+        verify.py
+        test_profiles.py
+        test_checkpoint_l567.py
+        FROZEN.sha256
+        SHA256SUMS
+        README.md
+        PROTOCOL.md
+        E2D_CHECKPOINT_REPORT.md
+        results/
+```
+
+该目录采用独立profile bundle布局，因为当前L567运行器使用相对目录 `frozen/`、`fixtures/`；镜像时保留其相对布局可避免无必要改写运行代码。这里的 `frozen/` 才是L567原始机器源码；同目录的runner、fixtures、测试和报告是该profile的可复算封装，不是物理内核源码。
+
+正式镜像输入只能使用已复核的 `L567_E2J_remote_bundle_v3.zip`，SHA256：
+
+`bad7a1a19921a6e9a6c375e495a8512d5bf911543b8fe6b8c0aa80692705d700`
+
+远端逐文件哈希核验及L567 Actions通过前，不得把L567标记为远端已入库。
+
+## 规则
+
+1. 一台机器一个权威基座目录；精确profile/版本作为子目录。
+2. 冻结源码只保留一份权威副本，不放入 `engineering/`。
+3. 适配器、统一接口放 `engineering/`；数学定义与证明放 `mathematics/`；实验账本放 `artifacts/`。
+4. 不把不同profile的源码混在同一目录；不以共享92格表示推断物理相同。
+5. 冻结清单必须逐文件校验；任何变更建立新profile/候选，不覆盖冻结版本。

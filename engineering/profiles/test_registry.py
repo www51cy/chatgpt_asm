@@ -8,7 +8,8 @@ class RegistryTests(unittest.TestCase):
     def test_u1_real_runner_resolves(self):
         p=resolve_profile("U1/G14-J/historical-bootstrap-path-b",operation="run")
         self.assertEqual(p.runner,"engineering/adapters/u1_g14j.py")
-        self.assertFalse(p.checkpoint)
+        self.assertTrue(p.checkpoint)
+        self.assertEqual(resolve_profile("U1/G14-J/historical-bootstrap-path-b",operation="checkpoint").runner,"engineering/adapters/u1_g14j.py")
     def test_unknown_profile_rejected(self):
         with self.assertRaises(ValueError):
             resolve_profile("L567/D225/unknown")

@@ -12,7 +12,7 @@ class Profile:
     checkpoint: bool
 
 PROFILES = {
-    "L567/D222/G1-C4": Profile("L567/D222/G1-C4", "run", "run_l567.py", 92, 48, 44, False),
+    "L567/D222/G1-C4": Profile("L567/D222/G1-C4", "run", "bases/L567/D222/G1-C4/run_l567.py", 92, 48, 44, True),
     "U1/G14-J/historical-bootstrap-path-b": Profile(
         "U1/G14-J/historical-bootstrap-path-b", "run",
         "engineering/adapters/u1_g14j.py", 92, 48, 44, True),

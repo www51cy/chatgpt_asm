@@ -109,3 +109,11 @@ U1 G14-J精确profile的真实运行及检查点能力可记远端通过；不�
 本轮从当前工作容器实际读取 `/mnt/data/ASM_E2B_L567_v1`，不再把材料描述为缺失。重跑 `python3.13 -S verify.py`：五个世界D220-E0-04、D220-E1-04、D220-E2-10、D222-E0-05、D222-E1-11全部PASS；ticks分别1745/1417/1417/1699/1699，出生4/3/3/3/3，dual_formula/historical/observer均True。另重跑profile与checkpoint unittest 8/8 PASS，覆盖出生及TTL断点恢复、输入不匹配、拍内拒绝、篡改拒绝。
 完整性审计发现包内 `SHA256SUMS` 对 `run_l567.py` 的旧哈希失配；实际文件哈希为 `9e5724bea828406198af9a41e54113235b19eda4cb64da00fb7e98afc8372bc7`。已更新该条目，之后全部SHA256清单通过；E2C三文件清单原已通过。重新打包 `L567_E2H_remote_bundle.zip`，327KiB，ZIP CRC通过，SHA256 `bac2a262568b1c54a3f3d7fb725228ff19f1b629410bf9b4525ea15b591ca15c`。本轮该包包含18项冻结Python源、D213_G1、五世界fixtures、runner、checkpoint、测试、协议及清单。
 远端GitHub完整材料镜像仍未完成，L567 CI未建立。当前GitHub写入接口可创建UTF-8文本和Git blobs，但本轮没有将本地327KiB二进制bundle可靠导入仓库的文件传输接口；因此没有虚报镜像或CI通过。下一步需要通过支持二进制/附件导入的正式GitHub上传路径将此确切bundle或逐文件内容放入仓库，再校验远端blob哈希、添加L567独立CI并干净checkout复算。U1 G14-J run #45已成功（47测试，119/119冻结文件，五个检查点）；只限该profile。工程第二项整体仍未结项，双基座CLI暂缓。科学第9阶段不变，NL54-R2主线不被工程支线取代。
+
+## 19. E2-I：L567远端包交付前审查发现缺陷并修复（2026-12-07）
+对上一轮上传的 `L567_E2H_remote_bundle.zip` 实际解压重放，发现原包存在交付缺陷：
+1. `SHA256SUMS` 引用了三个不存在的 `results/*` 文件，故完整包校验不能全绿；
+2. `verify.py` 末尾写入 `results/verification.json`，但未先创建results目录，干净解压环境会在五世界都已计算并打印PASS后以FileNotFoundError退出；
+3. 包含不必要的 `__pycache__/*.pyc`。
+已在本地修复verify.py（启动先mkdir results）、移除pycache、重新执行五世界重放和8项unittest，全部通过；生成results/verification.json、run.log、tests.log并重建SHA256SUMS，全部27项文件校验通过；ZIP CRC通过。新包 `L567_E2H_remote_bundle_v2.zip` 350KiB，SHA256 `38bef8eab067b6e11ca89d73cb0cff10fdf9b9206c9a6aba7383aad993b541fa`。原v1包撤销，不再作为远端镜像输入。
+重要：这次修复证明先前的“本地五世界PASS”不能等同于干净解压后verify命令正常退出；现在v2修正了可复现入口。但远端GitHub源码/fixture镜像与L567 Actions仍未完成。需以v2作为唯一正式材料，导入后校验远端逐文件哈希并CI复算。E2-I不结项，双基座统一CLI暂缓。科学第9阶段未升级。

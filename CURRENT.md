@@ -86,3 +86,7 @@ NL54保留：P10—P16连续自然组织变化及因果贡献复核。NL54尚未
 ## E5-S6（2026-12-07）
 - G14-J T3, pair_only=False: 65,000 paired ticks; copy_checks/provenance consumed prefixes archived in 65 segments; 948 records each, peak 83 each. At 60,000 committed checkpoint restored and 5,000 ticks continued, full joined checkpoint hash equal.
 - Checkpoint and archive manifest binding, orphan ignored and two tamper tests pass. No real process-kill/power-loss fault injection. Cache input_tape_sha256 initialized symmetrically to correct initial hash mismatch. Four S5 observation fields not drained simultaneously; joint adapter untested. Frozen physics unchanged, science stage 9 unchanged. Next: causal tests of validated/leases, then combined archive transaction. See artifacts/E5S6/REPORT.md.
+
+## E5-S7（2026-12-07）
+- T3 65,000 baseline; first actual blocked gate at tick20359 UID0 address74 0→1. Remove validated(0,1) or lease cell74 at identical pre-tick state; both diverge immediately; sham matches nodes across 12,000 ticks. Two births at unchanged times24270/31720; program differences CF1 addresses74/75, CF2 address74 in both births. Terminal relation sets identical, no new organization proof.
+- Retired pair(0,1) removed at completed24264; 40,736 ticks to65000 no node/event divergence or reactivation. Not universal pruning proof. Frozen119 files unchanged. Next trace executed inherited instruction and downstream relation formation; S5/S6 joint adapter still untested. Science stage9 unchanged. See artifacts/E5S7/REPORT.md.

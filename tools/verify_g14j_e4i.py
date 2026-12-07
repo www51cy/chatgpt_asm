@@ -81,7 +81,7 @@ def main():
         if [r['cut'] for r in summary] != [0, 1, 24260, 24271, 40001] or not all(r['full_state_equal'] for r in summary):
             raise RuntimeError('CSV five-cut equality mismatch')
     verify_base()
-    print('E4-I G14-J/T3 exact-version replay: PASS (39 tests + five CSV cuts)', flush=True)
+    print('E4-I G14-J/T3 exact-version replay: PASS (47 tests + five CSV cuts)', flush=True)
 
 
 if __name__ == '__main__':

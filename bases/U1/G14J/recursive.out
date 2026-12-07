@@ -1,0 +1,130 @@
+{
+  "10": {
+    "origins": {
+      "gate": 41,
+      "self": 3
+    },
+    "raw_changed": 11,
+    "semantic_changed": 11,
+    "changed_fetched": 7,
+    "novel_fetched": 3
+  },
+  "11": {
+    "origins": {
+      "gate": 42,
+      "self": 2
+    },
+    "raw_changed": 8,
+    "semantic_changed": 6,
+    "changed_fetched": 5,
+    "novel_fetched": 2
+  },
+  "12": {
+    "origins": {
+      "gate": 43,
+      "self": 1
+    },
+    "raw_changed": 2,
+    "semantic_changed": 1,
+    "changed_fetched": 0,
+    "novel_fetched": 0
+  }
+}
+RECURSIVE {
+  "10": {
+    "fetch": 372,
+    "writes": 240,
+    "final_birth_writes": 85,
+    "self_material_retained": 1,
+    "first_fetch": {
+      "tick": 120360,
+      "uid": 10,
+      "code": [
+        0,
+        2,
+        2,
+        2
+      ],
+      "cf_code": [
+        0,
+        0,
+        2,
+        2
+      ],
+      "ptr": 1,
+      "reg": 0,
+      "child": -1
+    },
+    "own": [
+      {
+        "tick": 122496,
+        "writer": 10,
+        "recipient": 11,
+        "address": 81,
+        "pc": 8,
+        "op": 2,
+        "arg": 0,
+        "ptr": 81,
+        "source_tick": 122494,
+        "source_op": 1,
+        "source_address": 81,
+        "source_value": 2,
+        "old_value": 2,
+        "write_value": 2,
+        "actual_read": true
+      }
+    ]
+  },
+  "11": {
+    "fetch": 165,
+    "writes": 165,
+    "final_birth_writes": 90,
+    "self_material_retained": 1,
+    "first_fetch": {
+      "tick": 123220,
+      "uid": 11,
+      "code": [
+        0,
+        2,
+        0,
+        0
+      ],
+      "cf_code": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "ptr": 50,
+      "reg": 2,
+      "child": 12
+    },
+    "own": [
+      {
+        "tick": 123958,
+        "writer": 11,
+        "recipient": 12,
+        "address": 81,
+        "pc": 8,
+        "op": 2,
+        "arg": 0,
+        "ptr": 81,
+        "source_tick": 123956,
+        "source_op": 1,
+        "source_address": 81,
+        "source_value": 2,
+        "old_value": 2,
+        "write_value": 2,
+        "actual_read": true
+      }
+    ]
+  },
+  "12": {
+    "fetch": 0,
+    "writes": 0,
+    "final_birth_writes": 0,
+    "self_material_retained": 0,
+    "first_fetch": null,
+    "own": []
+  }
+}

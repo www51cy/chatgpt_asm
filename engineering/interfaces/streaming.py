@@ -32,13 +32,13 @@ class CsvStreamWriter:
                 raise ValueError("existing CSV header does not match requested schema")
             self._stream = self.path.open("a", encoding="utf-8", newline="")
             self._writer = csv.DictWriter(self._stream, fieldnames=self.fields,
-                                          extrasaction="raise", lineterminator="\\r\\n")
+                                          extrasaction="raise", lineterminator="\r\n")
         else:
             if exists and not append:
                 raise FileExistsError(self.path)
             self._stream = self.path.open("w", encoding="utf-8-sig", newline="")
             self._writer = csv.DictWriter(self._stream, fieldnames=self.fields,
-                                          extrasaction="raise", lineterminator="\\r\\n")
+                                          extrasaction="raise", lineterminator="\r\n")
             self._writer.writeheader()
             self._stream.flush()
 

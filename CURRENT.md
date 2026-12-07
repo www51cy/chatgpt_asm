@@ -22,7 +22,7 @@
 ## E2：CSV/矩阵原型
 - `engineering/interfaces/state_matrix.py`：只读92格内存矩阵、Node执行状态、Unicode输入行和事件行。
 - 矩阵为 `n_nodes × 92`，按UID标识行；pending None用 `\N`，不等于0。
-- 14项矩阵/CSV单元测试通过。
+- 15项矩阵/CSV单元测试通过。
 - G14-J T3双实例观察非干扰测试24,271拍通过，首个BIRTH在24,270拍；观察器未改变已比较的物理/动态状态及最终账本。
 - 160,000字符输入CSV流式往返通过，SHA256与原始T3输入一致。
 - `engineering/observation/phase_observer.py`已为G14-J实际MRO提供五个真实阶段钩子；E5集成测试通过，见下文。

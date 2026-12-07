@@ -2,6 +2,15 @@
 
 更新：2026-12-07。唯一当前科研管理页面；长期原则见 [CHARTER](CHARTER.md)，执行协议见 [AGENTS](AGENTS.md)。本页更新当前认识而非累积逐轮日志，旧版由 Git 保留。当前工作在 [Draft PR #1](https://github.com/www51cy/chatgpt_asm/pull/1) 的 engineering/e1-e2-u1-matrix-contract 分支，main 未合并。不可把默认分支误认为最新科研现场。
 
+## 当前工程任务：L567/D222/G1-C4 冻结基座源码入库与独立验证
+
+**状态：部分镜像，缺原始材料。** 在工程分支提交 `b6218f2041c4b6c36858f272de9f077fa84e04bc` 读回 [镜像目录](bases/L567/D222/G1-C4/)，核对了 5 个已提交源码文件的 Git blob 标识。批准包记录含 18 个冻结源文件，仍缺 13 个。Python 3.13.5 加载 `D213_G1.py` 实测报 `ModuleNotFoundError: No module named 'asm_vm.arms'`。
+
+- **必需原件**：`L567_E2J_remote_bundle_v3.zip`，预期 SHA256 为 `bad7a1a19921a6e9a6c375e495a8512d5bf911543b8fe6b8c0aa80692705d700`。历史记录中的 `/mnt/data/L567_E2J_remote_bundle_v3.zip` 在当前环境不可见，工作区、共享下载目录及仓库的 Releases 和 Actions artifacts 中未找到该包。
+- **已确认缺件**：`frozen/asm_vm/arms.py`、`fixtures/worlds.json`、`run_l567.py`、`checkpoint_l567.py`、`profiles.py`、`verify.py`、`test_profiles.py`、`test_checkpoint_l567.py`、`FROZEN.sha256`、`SHA256SUMS`。完整文件名以批准包清单为准。
+- **待验收**：原包及逐文件 SHA256，D220-E0-04、D220-E1-04、D220-E2-10、D222-E0-05、D222-E1-11 五世界复算，profile 和检查点测试，以及工程分支干净 checkout 上的 L567 专属 Actions job。[已核对的绿色 Actions](https://github.com/www51cy/chatgpt_asm/actions/runs/47819629440) 仅执行 U1 G14-J job。第 23 节的五世界与 8 项测试属于历史执行记录。
+- 本轮工程核查未产生新的动力学或科学阶段证据。
+
 ## 1. 北极星与科研方法
 固定元法则、持续输入与资源，规则等于内容；机器内生形成、保持、复用、重组有效加工机制，改变后继生成条件，最终开放进化。工程主动构造真实机器；科学在冻结物理下独立验证；数学从真实计算中提取、证明、反证并反馈工程。先机器，后谱系。外部科研能力增长不等于机器内部机制积累。冻结是控制变量，不是正确性保证。
 
@@ -39,7 +48,7 @@ E5-S9关键事实：自然门写39011使PC6的SEAL成为NEXT；40719执行语义
 
 ## 4. 机器、工程、数学现状
 - U1：独立冻结 G14-J historical-bootstrap-path-b，source pin 510d1520f；[119项原始文件](bases/U1/G14J)及[SHA256](bases/U1/G14J_mirror.sha256)已镜像。92格=48状态+44程序，11条四格指令；真实继承链、资源及执行顺序见[源码审计](engineering/audits/U1_E1_SOURCE_AUDIT.md)。不能推广到全部U1变体。
-- L567：按既有裁决仍为优先自然研究基座，独立冻结；本轮本地恢复与独立运行通过（远端源码未迁入）。U1的NL54是既有自然见证的专项审计，不替代L567优先地位。
+- L567：独立冻结，仍为优先自然研究基座。D222/G1-C4 已部分镜像，当前独立运行受缺件阻塞。见上文「当前工程任务」。U1 的 NL54 是既有自然见证的专项审计。
 - E1—E5：状态矩阵、Unicode输入、事件、运行关系、真实阶段观察、JSON/CSV检查点及矩阵数学原型。见[工程](engineering/README.md)、[接口](engineering/interfaces/README.md)、[数学程序](mathematics/matrix_ops.py)、[E4-I日志](artifacts/E4I/selfcontained_replay.log)。历史运行39项测试+五断点通过；163项复算文件身份核验记录见[清单](artifacts/E4I/verified_git_blobs.tsv)。真正远端干净克隆仍未执行。
 - E5-S4：[报告](artifacts/E5S4/REPORT.md)，65000拍恢复通过，但重复完整历史存储291.54 MB，未解决增长。
 - E5-S5/S6：分别验证外置观察历史、已消费历史；联合适配、真实进程终止/断电恢复、整体资源有界性未验收。
@@ -136,7 +145,7 @@ U1 G14-J精确profile的真实运行及检查点能力可记远端通过；不�
 已在GitHub创建 `bases/L567/D222/G1-C4/README.md`，明确目标位置、完整文件清单类别和远端验收命令；该README是落点说明，不是源码镜像。没有创建伪造的frozen/fixtures占位内容，也没有把L567标为已上传。
 当前连接虽有Git blob/tree写入能力，但本轮执行环境无法把容器中的本地ZIP成员字节直接传入GitHub blob API；GitHub fetch也明确不支持二进制下载/上传桥接。特别是772KB worlds.json不能遗漏。故源码与fixture尚未逐字节导入，L567远端CI暂不创建，避免一个必然失败或空跑的CI被误报为验收。U1 G14-J保持原有远端验收状态。下一步需要可用的文件引用/二进制上传桥接，将v3 ZIP解包后37项逐文件写入该目录，再做远端SHA核验和干净checkout CI。
 
-## 23. E2-L：L567本地材料复核与远端上传边界（2026-12-07）
+## 23. E2-L：L567本地材料复核与当时的上传边界（历史记录，2026-12-07）
 本轮重新从实际解压目录 `/mnt/data/L567_E2J_v3` 执行，不依赖旧报告：
 - `sha256sum -c SHA256SUMS`：31/31文件OK（含772,336字节 `fixtures/worlds.json`）。
 - `python3.13 -S verify.py`：五世界PASS；D220-E0-04 1745拍/4出生，D220-E1-04 1417拍/3出生，D220-E2-10 1417拍/3出生，D222-E0-05 1699拍/3出生，D222-E1-11 1699拍/3出生；dual_formula、historical、observer均True。

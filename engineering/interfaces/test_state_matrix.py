@@ -1,4 +1,6 @@
 import json
+import random
+import hashlib
 import tempfile
 import unittest
 from pathlib import Path
@@ -6,8 +8,12 @@ from types import SimpleNamespace
 
 from state_matrix import (
     EVENT_FIELDS, EXECUTION_FIELDS, INPUT_FIELDS, MEMORY_FIELDS,
-    capture_node_tables, event_rows, input_rows, iter_event_rows, iter_input_rows, memory_rows_to_matrix,
-    read_memory_csv, write_table,
+    capture_node_tables, event_rows, input_rows, iter_event_rows, iter_input_rows,
+    memory_rows_to_matrix, read_memory_csv, write_table,
+)
+from state_runtime import (
+    LEDGER_FIELDS, RELATION_FIELDS, RUNTIME_FIELDS, capture_relation_rows,
+    capture_runtime_rows, iter_ledger_rows, validate_pool_attribute_coverage,
 )
 
 
@@ -111,6 +117,73 @@ class StateMatrixTests(unittest.TestCase):
                 event = next(__import__("csv").DictReader(stream))
             self.assertEqual(event["event_type"], "ALLOC")
             self.assertEqual(event["uid"], "1")
+
+    def test_runtime_state_exports_config_cursor_hash_and_rng(self):
+        tape = "纸带输入"
+        pool = SimpleNamespace(
+            capacity=3, budget=100, mode="repair", nextid=2, ttl=40000,
+            scheduler="uid", scheduler_seed=960096, arm="default3",
+            gate_isa="simultaneous", input_law="widened", reference=False,
+            _next_tick=2, _input_tape=tape, _ran=False, _stepping=False,
+            nodes={0: node(0, [0] * 92)}, rng=random.Random(7),
+            step_fn=lambda x, ch: x,
+            profile_record=lambda: {"profile": "path-b", "source_pin": "test-pin"},
+        )
+        rows = capture_runtime_rows(pool, run_id="r6", tick=1)
+        values = {r["field"]: json.loads(r["value_json"]) for r in rows}
+        self.assertEqual(len(RUNTIME_FIELDS), 4)
+        self.assertEqual(values["input_cursor"], 2)
+        self.assertEqual(values["input_tape_sha256"], hashlib.sha256(tape.encode()).hexdigest())
+        self.assertEqual(values["remaining_input_sha256"], hashlib.sha256(tape[2:].encode()).hexdigest())
+        self.assertEqual(values["profile_record"]["source_pin"], "test-pin")
+        self.assertIn("scheduler_rng_state", values)
+        self.assertEqual(values["node_count"], 1)
+
+    def test_sparse_relations_export_ancestry_validation_lease_and_source(self):
+        parent = node(0, [0] * 92)
+        parent.child = 1
+        child = node(1, [None] * 92)
+        pool = SimpleNamespace(
+            nodes={0: parent, 1: child},
+            parent_map={0: (-1, 0, 0), 1: (0, 0, 1)},
+            validated={(0, 1)}, leases={(0, 1): {48, 49}},
+            reg_source={0: {"tick": 1, "op": 1, "ptr": 4, "value": 2}},
+        )
+        rows = capture_relation_rows(pool, run_id="r7", tick=2)
+        kinds = [r["relation_type"] for r in rows]
+        self.assertEqual(kinds.count("ancestry"), 2)
+        self.assertEqual(kinds.count("child_pointer"), 1)
+        self.assertEqual(kinds.count("validated_copy"), 1)
+        self.assertEqual(kinds.count("program_lease"), 2)
+        self.assertEqual(kinds.count("register_source"), 1)
+        self.assertEqual(set(rows[0]), set(RELATION_FIELDS))
+
+    def test_dynamic_ledgers_export_without_mutation(self):
+        pool = SimpleNamespace(
+            events=[("ALLOC", 0, 0, 1)],
+            alloc_band={1: (0, 1, 2)},
+            full_seen={1},
+            nodes={}, parent_map={}, validated=set(), leases={}, reg_source={},
+        )
+        before = (list(pool.events), dict(pool.alloc_band), set(pool.full_seen))
+        rows = list(iter_ledger_rows(pool, run_id="r8", tick=4))
+        after = (list(pool.events), dict(pool.alloc_band), set(pool.full_seen))
+        self.assertEqual(before, after)
+        self.assertEqual({r["ledger_name"] for r in rows}, {"events", "alloc_band", "full_seen"})
+        self.assertEqual(set(rows[0]), set(LEDGER_FIELDS))
+
+    def test_unclassified_pool_attribute_fails_closed(self):
+        pool = SimpleNamespace(nodes={}, unexpected_state=7)
+        with self.assertRaisesRegex(ValueError, "unclassified pool attributes"):
+            validate_pool_attribute_coverage(pool)
+
+    def test_unsupported_ledger_value_fails_closed(self):
+        pool = SimpleNamespace(
+            nodes={}, parent_map={}, validated=set(), leases={}, reg_source={},
+            events=[object()],
+        )
+        with self.assertRaisesRegex(TypeError, "unsupported value"):
+            list(iter_ledger_rows(pool, run_id="r9", tick=0))
 
 
 if __name__ == "__main__":

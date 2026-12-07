@@ -1,6 +1,6 @@
 # 输入输出与状态矩阵接口
 
-当前原型在 `state_matrix.py`，测试在 `test_state_matrix.py`。
+内存矩阵/输入事件接口在 `state_matrix.py`，全局运行状态与动态关系接口在 `state_runtime.py`，测试在 `test_state_matrix.py`。
 
 ## 运行测试
 
@@ -10,13 +10,16 @@ python -m unittest -v test_state_matrix.py
 
 ## 当前能力
 
-- 从现存Pool节点只读捕获92格内存矩阵和Node执行字段；
+- 只读捕获92格内存矩阵和Node执行状态；
 - 按UID稳定排序，显式保留pending内存的 `\N`；
-- CSV读写及矩阵往返；
-- 单Unicode标量逐拍输入行（含码点与UTF-8字节）；
-- 将原始事件流规范化为CSV行，并保留JSON payload；
-- 输入和事件表支持迭代器流式写出。
+- Unicode单字符输入行，记录码点及UTF-8字节；
+- 原始事件行，保留完整事件tuple尾部；
+- `state_runtime.py`导出全局配置、有效MRO、输入游标/哈希、调度器RNG状态及实例字段完整性覆盖检查；
+- 祖先、子代指针、validated、leases和reg_source稀疏关系；
+- 自动流式导出其他list/dict/set观察及来源账本；
+- 未识别的实例字段或不可无损序列化的账本值会直接报错，不静默丢弃；
+- UTF-8-SIG、固定字段顺序、流式CSV写入。
 
 ## 明确限制
 
-目前只支持显式的 `post_tick` 边界快照。中间阶段（状态律后、TTL后、门写后、ISA后）必须在不改变执行顺序的前提下通过只读观察钩子实际采集；不能从最终快照反推。该模块不是完整检查点格式，也不负责恢复机器。
+目前只支持显式的 `post_tick` 边界快照。中间阶段（状态律后、TTL后、门写后、ISA后）必须在不改变执行顺序的前提下通过只读观察钩子实际采集；未接入的阶段会被拒绝。当前已能完整导出所检查G14-J路径的运行状态及账本，但尚未实现checkpoint恢复，也未证明断点续算等价。

@@ -98,26 +98,25 @@ A key audit finding: `MutationRevivalPool.instruction_order` uses `arm != "basel
 | G14-V2-R `verify_R.py` | PASS | Archived result and 96 source hashes |
 | G14-J T3 baseline replay | PASS, 160,000 ticks | Exact events, copy-write ledger, removals; 4.196 s |
 | Active gate ledger | PASS, 881/881 rows | SHA trigger/address/value recomputed |
-| Matrix/CSV unit tests | PASS, 9/9 | Shape, UID ordering, nulls, schema, Unicode, event mapping |
+| Matrix/CSV unit tests | PASS, 14/14 | Shape, UID ordering, nulls, schema, Unicode, events, runtime, relations and ledgers |
 | Observer noninterference | PASS, 24,271 ticks | Paired G14-J T3 instances; per-tick physical/dynamic comparison and final ledger comparison |
 
 The 160,000-tick T3 replay is a verification of an archived baseline, not a new scientific result. The 24,271-tick paired run is an observer noninterference test, not a new natural-history experiment. It confirmed the archived first birth at tick 24,270 in this T3 path.
 
 ## Related historical math packages
 
-G14-H's own reports state that its 81-site copy/add/sub reconstructions are local diagnostic physics derived from M61-B, not the original TBL1 environment or U1. Their passing audits are useful mathematical/engineering evidence, but they do not replace U1 source replay or establish natural organization in U1.
+G14-H's own reports state that its 81-site copy/add/sub reconstructions are local diagnostic physics derived from M61-B design, not the original TBL1 environment or U1. Their passing audits are useful mathematical/engineering evidence, but they do not replace U1 source replay or establish natural organization in U1.
 
 ## Base governance boundary
 
 The NorthStar recovery package's latest recorded manager decision keeps L567 as the prioritized frozen natural-research base. This E1 work uses the U1-origin G14-J/M6c16 source path to recover the computation and its mathematical provenance. It does not replace L567 as the natural-research priority, merge evidence across bases, or alter either base. A later user decision may revise that priority; this audit does not.
 
-## E1 conclusion
+## E1–E3 conclusion
 
-E1 is complete for the inspected G14-J `historical-bootstrap-path-b` execution profile: its 92-trit cell, node execution fields, active inheritance path, input law, runtime configuration and tick ordering have been recovered and tested. It is not a universal specification of every U1/L567 historical variant.
+E1–E3 are complete for the inspected G14-J `historical-bootstrap-path-b` execution profile. In addition to the recovered 92-trit cell and tick order, the read-only exporter captures node memory/execution state, global runtime/profile/RNG/input cursor, typed dynamic relations and generic list/dict/set ledgers. At the 24,270 boundary this produced 48 runtime rows, 41 relation rows and 61,643 ledger rows (9,550,225 bytes); non-null JSON parsed, all instance attributes were classified with no unknown fields, paired-run exports matched, and repeated capture did not mutate the pool. This is not a universal specification of every U1/L567 historical variant and is not yet a restorable checkpoint.
 
-## Remaining boundary before E3/E4
+## Remaining boundary before E4/E5
 
-- Build a complete state/relations export including `validated`, `leases`, `reg_source`, parent/founder metadata, scheduler state and all output ledgers.
 - Define which intermediate tick phases are actually instrumented. Current adapter captures `post_tick`; it must not fabricate `post_state_law`, `post_gate`, or `post_ISA` snapshots.
-- Implement full checkpoint serialization/restoration and prove uninterrupted vs resumed execution equivalence.
+- Implement full checkpoint serialization/restoration and prove uninterrupted vs resumed execution equivalence (E4).
 - Keep observation/export code outside the frozen physical core.

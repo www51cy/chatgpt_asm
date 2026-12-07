@@ -121,3 +121,12 @@ U1 G14-J精确profile的真实运行及检查点能力可记远端通过；不�
 ## 20. E2-J：L567正式镜像包v3复核（2026-12-07）
 重新对v2 ZIP实际解压审计，发现v2仍包含未纳入SHA清单的 `__pycache__/*.pyc`（与此前“已删除缓存”的文字不符）。虽不影响源文件校验和运行，但不符合最小可复算归档原则。已从v2重新构建v3，彻底移除所有pycache；保留37个文件。干净解压后 `sha256sum -c SHA256SUMS` 全部通过，`python3.13 -S verify.py` 五世界PASS，8项unittest PASS，ZIP CRC PASS。v3 SHA256 `bad7a1a19921a6e9a6c375e495a8512d5bf911543b8fe6b8c0aa80692705d700`。v3取代v2成为唯一后续镜像候选。
 本轮不能通过当前可用GitHub文件写入接口上传本地二进制ZIP；接口只接受文本/BASE64字符串，而执行环境之间没有可将本地二进制内容直接流入GitHub blob的安全传输动作。因此没有创建伪造的远端ZIP或宣称远端镜像成功。L567远端镜像、Actions CI仍待完成。下一步需用户/平台提供GitHub binary upload或release asset上传能力，或授权通过支持source_file_ref的仓库文件传输集成；获得实际传输能力后上传v3、核验远端字节SHA256、再建L567 CI。U1 G14-J仍按run #45限域通过。工程E2整体不结项，科学第9阶段不变。
+
+## 21. 冻结基座目录规范与权威源码定位（2026-12-07）
+本轮修订 `bases/README.md` 与 `bases/U1/README.md`，明确权威源码边界：
+- U1唯一权威源码：`bases/U1/G14J/source/asm_core/`；入口 `bootstrap.py`；冻结清单 `bases/U1/G14J_mirror.sha256`；source pin `510d1520f`。不得搬迁/复制到engineering。
+- U1适配器：`engineering/adapters/u1_g14j.py`、`engineering/adapters/u1_checkpoint.py`，只调用冻结源码，不是源码。
+- L567唯一批准目标：`bases/L567/D222/G1-C4/`；其中 `frozen/asm_vm/` 与 `frozen/D213_G1.py` 是物理源码，其余runner、fixtures、tests、results是精确profile可复算封装。保留原包相对布局，避免无必要改写。
+- L567当前仍未远端镜像；v3 bundle SHA256 `bad7a1a19921a6e9a6c375e495a8512d5bf911543b8fe6b8c0aa80692705d700` 是批准的唯一镜像输入。不能把目标路径写成已存在路径。
+
+此目录规范只解决“源码在哪里/哪些是适配器/哪些是实验材料”的认知混淆，不宣称L567上传或CI完成。U1目录不迁移，L567不另造第二份源码。双基座物理独立、工程接口共享。

@@ -1,0 +1,36 @@
+name: ASM engineering verification
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches:
+      - main
+      - "engineering/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: asm-engineering-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  g14j-frozen-profile:
+    name: Frozen G14-J profile / Python 3.13.5
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout exact commit
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set exact Python runtime
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13.5"
+
+      - name: Verify mirrored frozen source, interfaces, mathematics and five-cut CSV checkpoint replay
+        run: python tools/verify_g14j_e4i.py

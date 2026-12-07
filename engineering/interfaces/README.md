@@ -23,4 +23,4 @@ python -m unittest -v test_state_matrix.py test_checkpoint.py
 
 ## 明确限制
 
-目前CSV快照只支持显式的 `post_tick` 边界。中间阶段（状态律后、TTL后、门写后、ISA后）必须在不改变执行顺序的前提下通过只读观察钩子实际采集；未接入的阶段会被拒绝。E4已在所检查G14-J路径通过断点恢复，但不自动推广到其他历史基座或不同MRO。
+CSV快照阶段标签由 `engineering/observation/phase_observer.py` 在真实G14-J MRO的方法边界回调支持：`post_state_law`、`post_ttl`、`post_gate`、`post_ISA`、`post_tick`。真实T3 24,271拍配对运行及四份阶段CSV回放通过，见`engineering/observation/E5_PHASE_OBSERVER_REPORT.md`。标签不能脱离真实hook单独宣称阶段已采集。此观察器目前仅对该精确G14-J MRO验证，不是任意Pool的通用hook。E4 JSON与CSV检查点是两条独立实现路径，均不自动推广到其他历史基座或不同MRO。

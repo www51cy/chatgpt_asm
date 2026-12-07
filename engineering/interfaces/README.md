@@ -24,3 +24,17 @@ python -m unittest -v test_state_matrix.py test_checkpoint.py
 ## 明确限制
 
 CSV快照阶段标签由 `engineering/observation/phase_observer.py` 在真实G14-J MRO的方法边界回调支持：`post_state_law`、`post_ttl`、`post_gate`、`post_ISA`、`post_tick`。真实T3 24,271拍配对运行及四份阶段CSV回放通过，见`engineering/observation/E5_PHASE_OBSERVER_REPORT.md`。标签不能脱离真实hook单独宣称阶段已采集。此观察器目前仅对该精确G14-J MRO验证，不是任意Pool的通用hook。E4 JSON与CSV检查点是两条独立实现路径，均不自动推广到其他历史基座或不同MRO。
+
+
+## E5-S streaming, transitions and incremental checkpoints
+
+- `streaming.py`: append-only schema-checked CSV writer.
+- `transitions.py`: canonical state frames and typed transitions for node memory, execution fields, global runtime and sparse relations; append-only events remain a separate stream.
+- `incremental_checkpoint.py`: initial/full interval checkpoints plus bounded delta CSV segments, SHA256 manifest and deterministic replay.
+- Tests: `test_streaming_transitions.py` and `test_incremental_checkpoint.py`.
+
+Run all interface tests from this directory:
+
+```bash
+python -m unittest -v test_state_matrix.py test_checkpoint.py test_streaming_transitions.py test_incremental_checkpoint.py
+```

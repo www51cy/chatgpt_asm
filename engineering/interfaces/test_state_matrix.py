@@ -7,7 +7,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 from state_matrix import (
-    EVENT_FIELDS, EXECUTION_FIELDS, INPUT_FIELDS, MEMORY_FIELDS,
+    EVENT_FIELDS, EXECUTION_FIELDS, INPUT_FIELDS, MEMORY_FIELDS, OBSERVED_PHASES,
     capture_node_tables, event_rows, input_rows, iter_event_rows, iter_input_rows,
     memory_rows_to_matrix, read_memory_csv, write_table,
 )
@@ -79,7 +79,16 @@ class StateMatrixTests(unittest.TestCase):
     def test_uninstrumented_phase_rejected(self):
         pool = SimpleNamespace(nodes={0: node(0, [0] * 92)})
         with self.assertRaises(ValueError):
-            capture_node_tables(pool, run_id="r", tick=0, phase="post_gate")
+            capture_node_tables(pool, run_id="r", tick=0, phase="pre_gate_guess")
+
+    def test_only_declared_instrumented_phases_are_accepted(self):
+        pool = SimpleNamespace(nodes={0: node(0, [0] * 92)})
+        self.assertEqual(OBSERVED_PHASES, frozenset({
+            "post_state_law", "post_ttl", "post_gate", "post_ISA", "post_tick"
+        }))
+        for phase in OBSERVED_PHASES:
+            rows, _ = capture_node_tables(pool, run_id="r-phase", tick=0, phase=phase)
+            self.assertEqual(rows[0]["phase"], phase)
 
     def test_unicode_input_is_one_scalar_per_tick(self):
         rows = input_rows("纸带A", run_id="r3")

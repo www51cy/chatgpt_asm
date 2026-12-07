@@ -117,3 +117,7 @@ U1 G14-J精确profile的真实运行及检查点能力可记远端通过；不�
 3. 包含不必要的 `__pycache__/*.pyc`。
 已在本地修复verify.py（启动先mkdir results）、移除pycache、重新执行五世界重放和8项unittest，全部通过；生成results/verification.json、run.log、tests.log并重建SHA256SUMS，全部27项文件校验通过；ZIP CRC通过。新包 `L567_E2H_remote_bundle_v2.zip` 350KiB，SHA256 `38bef8eab067b6e11ca89d73cb0cff10fdf9b9206c9a6aba7383aad993b541fa`。原v1包撤销，不再作为远端镜像输入。
 重要：这次修复证明先前的“本地五世界PASS”不能等同于干净解压后verify命令正常退出；现在v2修正了可复现入口。但远端GitHub源码/fixture镜像与L567 Actions仍未完成。需以v2作为唯一正式材料，导入后校验远端逐文件哈希并CI复算。E2-I不结项，双基座统一CLI暂缓。科学第9阶段未升级。
+
+## 20. E2-J：L567正式镜像包v3复核（2026-12-07）
+重新对v2 ZIP实际解压审计，发现v2仍包含未纳入SHA清单的 `__pycache__/*.pyc`（与此前“已删除缓存”的文字不符）。虽不影响源文件校验和运行，但不符合最小可复算归档原则。已从v2重新构建v3，彻底移除所有pycache；保留37个文件。干净解压后 `sha256sum -c SHA256SUMS` 全部通过，`python3.13 -S verify.py` 五世界PASS，8项unittest PASS，ZIP CRC PASS。v3 SHA256 `bad7a1a19921a6e9a6c375e495a8512d5bf911543b8fe6b8c0aa80692705d700`。v3取代v2成为唯一后续镜像候选。
+本轮不能通过当前可用GitHub文件写入接口上传本地二进制ZIP；接口只接受文本/BASE64字符串，而执行环境之间没有可将本地二进制内容直接流入GitHub blob的安全传输动作。因此没有创建伪造的远端ZIP或宣称远端镜像成功。L567远端镜像、Actions CI仍待完成。下一步需用户/平台提供GitHub binary upload或release asset上传能力，或授权通过支持source_file_ref的仓库文件传输集成；获得实际传输能力后上传v3、核验远端字节SHA256、再建L567 CI。U1 G14-J仍按run #45限域通过。工程E2整体不结项，科学第9阶段不变。

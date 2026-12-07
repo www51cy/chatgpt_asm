@@ -49,3 +49,11 @@ NL54保留：P10—P16连续自然组织变化及因果贡献复核。NL54尚未
 
 ## 依赖与材料边界
 本轮已上传NorthStar、M6c16-A、G14-H、G14-V2-R等包。若下一阶段转入L567源码级研究，需要完整读取 `ASM_L567_mainline_recovery_D225v10_complete_v1(1).zip`；当前仅在NorthStar审查文件中见到其名称与摘要，尚未在本轮上传并复核。
+
+
+## E4-I raw-file sync update (2026-12-07)
+- ZIP upload is no longer required; the experiment is being mirrored as original CSV/JSON/source files.
+- Eight small raw CSV files are committed individually under `artifacts/E3E4/raw/`.
+- The exact local raw-file SHA256/byte inventory is `artifacts/E3E4/RAW_ARTIFACTS.sha256`; it distinguishes [REMOTE] from [LOCAL ONLY].
+- E4-I remains partial: the 4,368,935-byte input CSV, three large checkpoint global-history CSVs, five checkpoint manifests, remaining snapshots and the extracted G14-J runtime source tree are not yet mirrored.
+- Do not start E5 until the missing state-bearing files are present remotely and a clean clone passes all five checkpoint tests.

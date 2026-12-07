@@ -12,7 +12,8 @@
 ## E5：真实阶段观察原型（限定G14-J）
 - 新增 `observation/phase_observer.py`，在真实G14-J DriftProbe MRO的五个方法边界回调：状态律后、TTL后、门写后、ISA后、整拍后。
 - 24,271拍真实T3配对运行，121,355次回调；每拍Node slots及关键动态关系一致，终端全部Pool字段/RNG/事件一致。
-- 首次BIRTH tick 24,270的五阶段快照及前一拍post_tick重新生成，与四份原始phase CSV逐行多重集一致。
+- 160,000拍真实T3运行，800,000次回调；覆盖tick 106实际门写改变程序地址76并复活节点，以及tick 64,270 TTL删除UID1；events/copy_writes/removed与冻结基线指纹一致。
+- 出生窗口、门写窗口、TTL窗口的原始矩阵/执行/事件CSV已逐文件提交，并完成远端SHA256核验。
 - 测试只证明该G14-J MRO/T3窗口；不是所有U1/L567的通用观察器。E5整体尚未完成。
 
 ## 下一步

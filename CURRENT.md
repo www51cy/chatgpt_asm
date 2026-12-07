@@ -52,7 +52,7 @@
 - `engineering/interfaces/incremental_checkpoint.py`：初始全量checkpoint与不超过配置间隔的检查点；中间增量按JSON Pointer分段流式保存；SHA256与before-value校验；可重建并恢复继续。
 - G14-J T3 tick106真实门写窗口转移CSV通过：地址76 0→1，fault 1→0，PC 11→0。
 - G14-J T3 80拍增量检查点测试通过：25拍最大间隔，完整重建一致，恢复后继续40拍逐拍一致。
-- 当前总测试39/39通过（含原E1—E5、矩阵数学和新增E5-S测试）。
+- 当前总测试39/39通过（含原E1—E5、矩阵数学和新增E5-S测试）；详细证据见 `engineering/observation/E5S_STREAMING_TRANSITIONS_REPORT.md`。
 - 限制：增量写入器目前fresh-run，不支持未完成open segment原地续写；大账本/长时间内存压力及其他MRO覆盖未完成。
 
 ## 当前任务

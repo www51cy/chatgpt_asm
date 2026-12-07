@@ -82,3 +82,7 @@ NL54保留：P10—P16连续自然组织变化及因果贡献复核。NL54尚未
 - G14-J T3 65,000拍配对计算，四类观察账本每1,000拍外置，65段CSV；60,000拍精简检查点磁盘恢复，续算5,000拍一致。完整历史重组后检查点SHA256一致；篡改拒绝。
 - 65,000拍检查点44,126,472→4,094,073字节；外置历史48,339,342字节，仍保留全部数据。四类账本缓冲有界，不等于整体有效状态已有限化。详见 `artifacts/E5S5/REPORT.md`。
 - 下一步E5-S6：检查点与归档manifest绑定、已提交边界恢复；再对copy_checks/provenance消费前缀建立源码及反事实证据。冻结基座不变，科学第九阶段未突破，NL54暂缓。原始65段CSV及精简检查点尚未镜像，远端程序和清单可复算。
+
+## E5-S6（2026-12-07）
+- G14-J T3, pair_only=False: 65,000 paired ticks; copy_checks/provenance consumed prefixes archived in 65 segments; 948 records each, peak 83 each. At 60,000 committed checkpoint restored and 5,000 ticks continued, full joined checkpoint hash equal.
+- Checkpoint and archive manifest binding, orphan ignored and two tamper tests pass. No real process-kill/power-loss fault injection. Cache input_tape_sha256 initialized symmetrically to correct initial hash mismatch. Four S5 observation fields not drained simultaneously; joint adapter untested. Frozen physics unchanged, science stage 9 unchanged. Next: causal tests of validated/leases, then combined archive transaction. See artifacts/E5S6/REPORT.md.

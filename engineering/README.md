@@ -22,7 +22,7 @@
 - `interfaces/incremental_checkpoint.py`：初始完整检查点＋最大间隔检查点＋中间JSON-pointer增量CSV；列表后缀增长用append操作；每个检查点/增量段有SHA256；逐项校验before值后重建。
 - G14-J T3实际tick106门写窗口转移输出通过：地址76由0→1，fault由1→0，PC由11→0；CSV流式写入通过。
 - G14-J T3实际80拍增量检查点实验：每25拍保存，重建checkpoint与完整捕获SHA/载荷一致；恢复后继续40拍，逐拍节点及Pool状态一致。
-- E5-S单元/集成总计39/39通过；仅限定G14-J路径。增量写入器目前为fresh-run原型，不支持未完成open segment原地续写；长时间/大账本内存压力测试仍待做。
+- E5-S单元/集成总计39/39通过；仅限定G14-J路径。报告：`observation/E5S_STREAMING_TRANSITIONS_REPORT.md`。增量写入器目前为fresh-run原型，不支持未完成open segment原地续写；长时间/大账本内存压力测试仍待做。
 
 ## 下一步
 - **E5-S扩展：** 长窗口/大账本压力测试、断点日志恢复策略、其他TTL/门写场景及更多MRO覆盖。

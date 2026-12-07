@@ -2,7 +2,7 @@
 
 This module observes an already-constructed pool. It never steps the pool,
 writes to node memory, changes scheduler state, or modifies the physical law.
-The observer supports post-tick snapshots and the distinct pre-run initial boundary; uninstrumented mid-tick phases remain rejected.
+Snapshot phases are restricted to boundaries instrumented by PhaseObserverMixin.
 """
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Iterable, Mapping, Sequence
 
 MEMORY_WIDTH = 92
-OBSERVED_PHASES = frozenset({"post_tick", "initial"})
+OBSERVED_PHASES = frozenset({"post_state_law", "post_ttl", "post_gate", "post_ISA", "post_tick"})
 NULL = r"\N"
 MEMORY_COLUMNS = tuple(f"m{i:02d}" for i in range(MEMORY_WIDTH))
 MEMORY_FIELDS = ("run_id", "tick", "phase", "uid", *MEMORY_COLUMNS)

@@ -44,7 +44,7 @@ def untyped(x):return dec(json.loads(x))
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def ident(f):return f.__module__+':'+f.__qualname__
 def source_id():
-    root=Path(__file__).resolve().parent/'base'
+    root=Path(__file__).resolve().parents[3]/'bases'/'U1'/'G14J'
     paths=sorted([*root.glob('*.py'),*(root/'source').rglob('*.py')]);h=hashlib.sha256()
     for p in paths:h.update((str(p.relative_to(root))+':'+sha(p)+'\n').encode())
     return h.hexdigest()

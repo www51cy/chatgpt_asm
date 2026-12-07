@@ -63,12 +63,13 @@ def save(p,path,input_path):
     path=Path(path);path.mkdir(parents=True,exist_ok=False)
     if type(p) is not DriftProbe or p._stepping or p._ran:raise ValueError('unsupported checkpoint')
     t=p._next_tick
-    # Snapshot at boundary after t completed ticks; special pre-run label in manifest.
+    # snapshot at boundary after t completed ticks; special pre-run label in manifest
     m,e=capture_node_tables(p,run_id='T3',tick=max(0,t-1),phase='initial' if t==0 else 'post_tick')
     write_table(path/'memory.csv',m,MEMORY_FIELDS);write_table(path/'execution.csv',e,EXECUTION_FIELDS)
     write_table(path/'global_history.csv',rows(p),FIELDS)
     meta=dict(schema=SCHEMA,next_tick=t,phase='initial' if t==0 else 'post_tick',source_sha256=source_id(),python=list(sys.version_info[:3]),class_id=type(p).__module__+':'+type(p).__qualname__,step_fn=ident(p.step_fn),rng=enc(p.rng.getstate()),node_order=list(p.nodes),input_sha256=hashlib.sha256(p.input_tape.encode()).hexdigest(),input_csv_sha256=sha(input_path),files={f.name:sha(f) for f in path.glob('*.csv')})
     (path/'manifest.json').write_text(json.dumps(meta,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+
 def read_input(path):
     out=[]
     for i,r in enumerate(read_rows(path)):
@@ -112,7 +113,7 @@ def restore(path,input_path):
     p.rng.setstate(dec(m['rng']))
     uids,mat=read_memory_csv(path/'memory.csv');mem=dict(zip(uids,mat));nodes={}
     for r in read_rows(path/'execution.csv'):
-        uid=int(r['uid']);reg=None if r['reg']==r'\N' else int(r['reg'])
+        uid=int(r['uid']); reg=None if r['reg']==r'\N' else int(r['reg'])
         if uid in nodes:raise ValueError('duplicate node')
         if any(r[k] not in ('0','1') for k in ('live','halt','fault')):raise ValueError('bad bool')
         if r['run_id']!='T3' or int(r['tick'])!=max(0,m['next_tick']-1) or r['phase']!=m['phase']:raise ValueError('boundary mismatch')
@@ -120,6 +121,7 @@ def restore(path,input_path):
     if set(nodes)!=set(mem) or set(nodes)!=set(m['node_order']):raise ValueError('node set mismatch')
     p.nodes={uid:nodes[uid] for uid in m['node_order']}
     return p
+
 def node_state(p):return [(k,tuple(getattr(n,f) for f in NODE_FIELDS)) for k,n in p.nodes.items()]
 def equal(a,b):
     assert type(a) is type(b) and list(vars(a))==list(vars(b))

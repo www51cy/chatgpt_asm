@@ -83,9 +83,10 @@ class StateMatrixTests(unittest.TestCase):
 
     def test_only_declared_instrumented_phases_are_accepted(self):
         pool = SimpleNamespace(nodes={0: node(0, [0] * 92)})
-        self.assertEqual(OBSERVED_PHASES, frozenset({
-            "initial", "post_state_law", "post_ttl", "post_gate", "post_ISA", "post_tick"
-        }))
+        self.assertEqual(
+            OBSERVED_PHASES,
+            frozenset({"initial", "post_state_law", "post_ttl", "post_gate", "post_ISA", "post_tick"}),
+        )
         for phase in OBSERVED_PHASES:
             rows, _ = capture_node_tables(pool, run_id="r-phase", tick=0, phase=phase)
             self.assertEqual(rows[0]["phase"], phase)

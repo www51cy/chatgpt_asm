@@ -28,12 +28,10 @@ _LEDGER_SKIP = frozenset({
     "nodes", "parent_map", "validated", "leases", "reg_source",
     "rng", "_input_tape", "input_tape", "step_fn", "initial_state",
 })
-_CORE_ATTRS = frozenset({"nodes"})
-_RELATION_ATTRS = frozenset({"parent_map", "validated", "leases", "reg_source"})
-_SPECIAL_ATTRS = frozenset({
-    "rng", "_input_tape", "input_tape", "step_fn", "initial_state",
-    "input_tape_sha256",
-})
+
+
+def _json_dump(value):
+    return json.dumps(value, ensure_ascii=False, separators=(",", ":"), default=_json_default)
 
 
 def _json_default(value):
@@ -44,8 +42,13 @@ def _json_default(value):
     raise TypeError(f"unsupported value in lossless runtime export: {type(value).__name__}")
 
 
-def _json_dump(value):
-    return json.dumps(value, ensure_ascii=False, separators=(",", ":"), default=_json_default)
+
+_CORE_ATTRS = frozenset({"nodes"})
+_RELATION_ATTRS = frozenset({"parent_map", "validated", "leases", "reg_source"})
+_SPECIAL_ATTRS = frozenset({
+    "rng", "_input_tape", "input_tape", "step_fn", "initial_state",
+    "input_tape_sha256",
+})
 
 
 def validate_pool_attribute_coverage(pool):
@@ -73,7 +76,6 @@ def validate_pool_attribute_coverage(pool):
     if unknown:
         raise ValueError(f"unclassified pool attributes: {unknown}")
     return {key: tuple(value) for key, value in categories.items()}
-
 
 def capture_runtime_rows(pool, *, run_id: str, tick: int):
     """Capture run configuration and global scalar/deterministic runtime state.

@@ -39,7 +39,7 @@ def _pointer(path, key):
 
 
 def _diff(before, after, path=""):
-    """Yield add/replace/remove/append JSON-Pointer operations deterministically."""
+    """Yield add/replace/remove JSON-Pointer operations in deterministic order."""
     if type(before) is not type(after):
         yield "replace", path, before, after
         return
@@ -125,15 +125,13 @@ def apply_delta(payload, row):
         return payload
     if op == "replace":
         before = json.loads(row["before_json"])
-        current = _get(payload, tokens)
-        if current != before or type(current) is not type(before):
+        if _get(payload, tokens) != before or type(_get(payload, tokens)) is not type(before):
             raise ValueError(f"delta before-value mismatch at {pointer}")
         value = json.loads(row["after_json"])
         return _set(payload, tokens, value)
     if op == "remove":
         before = json.loads(row["before_json"])
-        current = _get(payload, tokens)
-        if current != before or type(current) is not type(before):
+        if _get(payload, tokens) != before or type(_get(payload, tokens)) is not type(before):
             raise ValueError(f"delta before-value mismatch at {pointer}")
         parent, key = _get(payload, tokens[:-1]), tokens[-1]
         if isinstance(parent, list):

@@ -116,6 +116,7 @@ def memory_rows_to_matrix(rows: Sequence[Mapping[str, object]]):
     return tuple(uids[i] for i in order), tuple(matrix[i] for i in order)
 
 
+
 def iter_input_rows(tape: str, *, run_id: str, start_tick: int = 0):
     """Yield one lossless Unicode-scalar input record per tick."""
     if not isinstance(tape, str):

@@ -70,6 +70,7 @@ def _encode(value):
 
 def _decode(value):
     if isinstance(value, list):
+        # Checkpoint payload arrays are only used for the outer envelope.
         return [_decode(v) for v in value]
     if not isinstance(value, dict) or "__asm_type__" not in value:
         return value

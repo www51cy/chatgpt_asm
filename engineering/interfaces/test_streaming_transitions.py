@@ -76,6 +76,7 @@ class StreamingAndTransitionTests(unittest.TestCase):
         self.assertEqual(born[0]["change_kind"], "created")
         self.assertEqual(born[0]["delta_mod3"], "")
 
+
     def test_event_suffix_stream_preserves_absolute_ordinals(self):
         events = [("ALLOC", 0, 0, -1), ("BIRTH", 4, 1, 0, 1, (0, 1, 2))]
         rows = list(iter_new_event_rows(events, run_id="r", start_ordinal=1))

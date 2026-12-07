@@ -113,7 +113,6 @@ def memory_rows_to_matrix(rows: Sequence[Mapping[str, object]]):
     return tuple(uids[i] for i in order), tuple(matrix[i] for i in order)
 
 
-
 def iter_input_rows(tape: str, *, run_id: str, start_tick: int = 0):
     """Yield one lossless Unicode-scalar input record per tick."""
     if not isinstance(tape, str):
@@ -153,14 +152,13 @@ def iter_event_rows(events: Iterable[tuple], *, run_id: str, start_ordinal: int 
         uid = related_uid = NULL
         payload = list(event[2:])
         if event_type == "ALLOC" and len(event) >= 4:
-            uid, related_uid, payload = event[2], event[3], []
+            uid, related_uid = event[2], event[3]
         elif event_type == "BIRTH" and len(event) >= 6:
             uid, related_uid = event[2], event[3]
-            payload = [{"generation": event[4], "program": "".join(map(str, event[5]))}]
         elif event_type == "RECLAIM" and len(event) >= 3:
-            uid, payload = event[2], []
+            uid = event[2]
         elif event_type == "RESEAL_IGNORED" and len(event) >= 4:
-            uid, related_uid, payload = event[2], event[3], []
+            uid, related_uid = event[2], event[3]
         yield {
             "run_id": run_id, "tick": tick, "ordinal": start_ordinal + offset,
             "event_type": event_type, "uid": uid, "related_uid": related_uid,

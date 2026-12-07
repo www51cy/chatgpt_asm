@@ -1,3 +1,4 @@
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -87,7 +88,9 @@ class StateMatrixTests(unittest.TestCase):
         self.assertEqual(rows[0]["uid"], 3)
         self.assertEqual(rows[0]["related_uid"], 4)
         self.assertEqual(rows[1]["event_type"], "BIRTH")
-        self.assertIn('"generation":1', rows[1]["payload_json"])
+        payload = json.loads(rows[1]["payload_json"])
+        self.assertEqual(payload[:3], [3, 4, 1])
+        self.assertEqual(len(payload[3]), 44)
         self.assertEqual(set(rows[0]), set(EVENT_FIELDS))
 
     def test_streamed_input_and_event_csv(self):

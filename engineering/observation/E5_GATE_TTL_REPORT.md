@@ -41,7 +41,7 @@ The reference hashes are derived from the archived T3 baseline result and are em
 
 - E5 24,271-tick paired control/observer integration: 1/1 PASS; 121,355 callbacks; per-tick Node slots and selected dynamic relations equal; terminal complete Pool fields/RNG/events equal.
 - E5 160,000-tick real gate/TTL integration: 1/1 PASS; 800,000 callbacks; event/copy-write/removal fingerprints exact.
-- Combined E1–E5 unit suites: 27/27 PASS.
+- Combined E1–E5 unit/integration suites: 28/28 PASS.
 - E4 CSV five-cut continuation: 5/5 PASS, 2,112 suffix ticks.
 
 ## Limits

@@ -22,4 +22,4 @@ python -m unittest -v test_state_matrix.py
 
 ## 明确限制
 
-目前只支持显式的 `post_tick` 边界快照。中间阶段（状态律后、TTL后、门写后、ISA后）必须在不改变执行顺序的前提下通过只读观察钩子实际采集；未接入的阶段会被拒绝。当前已能完整导出所检查G14-J路径的运行状态及账本，但尚未实现checkpoint恢复，也未证明断点续算等价。
+观察器支持 `initial` 与 `post_tick` 两种明确边界；中间阶段（状态律后、TTL后、门写后、ISA后）尚未接入，未接入阶段会被拒绝。G14-J限定checkpoint原型位于 `engineering/checkpoints/g14j/`，支持已知DriftProbe类在同源、同Python版本下保存/恢复；五个固定断点及2,112拍续算通过。它不是所有U1/L567配置的通用恢复接口。冻结依赖与实验卷尚未完整镜像到GitHub，故远端干净clone复现尚未闭环。

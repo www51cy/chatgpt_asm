@@ -32,7 +32,7 @@ The run manifest names the input law. Reject surrogate code points and multi-sca
 
 ### `memory.csv` — 92-trit matrix snapshots
 
-One row per `(run_id,tick,phase,uid)`, followed by `m00`…`m91`. Includes pending nodes. The current prototype supports `post_tick` snapshots only; the code rejects uninstrumented phase labels.
+One row per `(run_id,tick,phase,uid)`, followed by `m00`…`m91`. Includes pending nodes. Allowed phases are exactly `post_state_law`, `post_ttl`, `post_gate`, `post_ISA`, and `post_tick`; the code rejects labels not emitted by the real G14-J observer hooks.
 
 ### `execution.csv` — node execution state
 
@@ -95,4 +95,22 @@ The adapter may only read state. It must not call `step`, mutate nodes, change r
 
 The archived `asm_core.csv_export` already writes structured run/input/collection tables and 48-trit state-transition fields (`pre_input`, `input_state`, `post_input`, selector and rule projections). It does not by itself export the full 92-trit cell memory, all per-node execution registers, all dynamic history or a complete restart checkpoint.
 
-The `state_matrix.py` prototype adds read-only 92-trit memory snapshots, execution rows, Unicode-scalar input rows and normalized event rows. The separate `state_runtime.py` prototype adds global runtime rows, sparse relationship rows and generic ledger rows. They do not modify or import into the frozen core. They currently capture `post_tick` only and have no checkpoint restore implementation.
+The `state_matrix.py` prototype adds read-only 92-trit memory snapshots, execution rows, Unicode-scalar input rows and normalized event rows. The separate `state_runtime.py` prototype adds global runtime rows, sparse relationship rows and generic ledger rows. They do not modify or import into the frozen core. The G14-J phase observer emits all five declared method-boundary phases. `streaming.py` provides append-only CSV output, `transitions.py` provides typed cross-phase state changes, and `incremental_checkpoint.py` provides exact-version full checkpoints plus bounded delta segments. These tools remain engineering adapters and do not modify the frozen core.
+
+
+## E5-S1: append-only streaming writer
+
+`streaming.py` provides `CsvStreamWriter`: it writes one validated row at a time, never materializes a source iterable, never silently replaces an existing file, and checks the exact header before append. Structured values must be explicitly JSON-encoded by the caller; `None` is represented by the existing `\\N` sentinel. Long-running streams can flush at a configured row interval.
+
+## E5-S2: canonical transition matrix
+
+`transitions.py` normalizes a real observation boundary into one state frame: per-UID 92-trit memory, per-UID execution fields, global runtime fields and sparse typed relations. `iter_transitions(before, after)` emits deterministic rows using `TRANSITION_FIELDS`:
+`run_id,sequence,tick_before,phase_before,tick_after,phase_after,entity_type,entity_id,attribute,change_kind,before_json,after_json,delta_mod3`.
+
+Change kinds distinguish node creation/deletion, memory fill/clear/value change, ordinary execution/runtime change, and relation creation/deletion/change. `delta_mod3` is populated only for a trit-to-trit change (including a trit register); it is blank for fill/clear, PC movement, node lifecycle and relation changes. Birth/death records carry the complete node record. Append-only machine events are streamed separately with `iter_new_event_rows` and the existing `EVENT_FIELDS`.
+
+## E5-S3: bounded incremental checkpoint segments
+
+`incremental_checkpoint.py` stores an exact full checkpoint at the initial boundary and subsequent boundaries no more than `checkpoint_every` ticks apart. Between full checkpoints it streams typed JSON-pointer delta operations into a bounded CSV segment. List suffix growth (including append-only histories) is encoded as an append operation; same-length lists are diffed by index; non-suffix length changes are replaced as a whole. No pickle/eval is used.
+
+The writer retains the previous serialized checkpoint payload and current payload; delta operations are generated and written incrementally rather than accumulated. Each completed segment and checkpoint has SHA256 in `manifest.json`. Replay validates file hashes, run identity, boundary continuity, operation ordinals and before-values, then verifies the reconstructed checkpoint SHA256. The writer is fresh-run only; replay produces a normal exact-version checkpoint that can be restored into a fresh matching pool and continued. It does not claim cross-version migration, cross-MRO portability, or crash-resume of an open writer segment.

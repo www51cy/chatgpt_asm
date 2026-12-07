@@ -1,0 +1,67 @@
+{
+  "primary_ticks": 347872,
+  "source_files": 99,
+  "material_windows": [
+    {
+      "uid": 60,
+      "birth": 829810,
+      "cover": 832033,
+      "first_pc10_fetch": 832834,
+      "birth_to_cover": 2223,
+      "cover_to_fetch": 801
+    },
+    {
+      "uid": 61,
+      "birth": 835728,
+      "cover": 838257,
+      "first_pc10_fetch": 841411,
+      "birth_to_cover": 2529,
+      "cover_to_fetch": 3154
+    }
+  ],
+  "baseline_births": [
+    [
+      829810,
+      59,
+      60
+    ],
+    [
+      835728,
+      59,
+      61
+    ],
+    [
+      859532,
+      60,
+      62
+    ]
+  ],
+  "birth_edit_effect": "none on recorded downstream operations, birth records or terminal projection",
+  "late_read": [
+    859454,
+    60,
+    90,
+    0
+  ],
+  "late_write": [
+    859458,
+    60,
+    62,
+    90
+  ],
+  "late_raw_births": 2,
+  "late_register_births": 3,
+  "late_register_birth_differences": [
+    [
+      1,
+      2,
+      0
+    ],
+    [
+      90,
+      0,
+      1
+    ]
+  ],
+  "scope": "fixed input/window, recorded channels, NL15 terminal projection; birth ledgers before diagnostic edit; not full-state equivalence"
+}

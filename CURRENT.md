@@ -1,5 +1,5 @@
 # 当前科研与工程现场
-更新：2026-12-07；仓库架构v0.1；工程E1/E2/E3首轮执行完成，变更位于待审PR分支。
+更新：2026-12-07；仓库架构v0.1；工程E1—E4在G14-J限定路径完成；E4-I远端整合部分完成，变更位于待审PR分支。
 
 ## 北极星与科学坐标
 北极星：固定元法则与持续输入/资源下，内生形成、保留、复用、重组有效加工机制并改变后继生成条件，最终开放进化。
@@ -34,8 +34,23 @@
 - 未分类的运行时实例字段和不可无损序列化的账本值会失败关闭，不静默丢弃。
 - E1/E2/E3均限于已检查的G14-J path-b，不宣称覆盖所有U1变体。
 
+## E4结果：CSV完整检查点与断点续算
+- 实现位于 `engineering/checkpoints/g14j/`：`checkpoint.py`、`test_checkpoint.py`、协议/报告及归档SHA256清单。
+- Python 3.13.5干净工作目录重跑通过：五个已完成拍数断点0、1、24,260、24,271、40,001；总续算2,112拍；5/5通过。
+- 每个断点/终点比较73个Pool实例字段、12个Node slots、typed histories、RNG状态及callable身份；续算每拍比较Node slots和parent_map/leases/validated/reg_source/nextid/_next_tick。
+- 24,260断点恢复后重现24,270首次出生；40,001断点跨过40,715 reclaim/allocation。该运行没有TTL删除，不构成TTL过期恢复证据。
+- 输入160,000 Unicode标量往返通过；篡改checkpoint CSV被manifest哈希拒绝。
+- 严格限于G14-J `DriftProbe`、T3、capacity=3、TTL=40,000、相同Python 3.13.5与冻结源码。不是通用U1/L567 checkpoint证明。
+
+## E4-I远端整合状态
+- E4实现、测试、报告、复现说明及四卷SHA256已提交PR分支。
+- `state_matrix.py` 增加独立 `initial` 边界；中间tick阶段仍不支持。
+- 冻结依赖 `G14J_FROZEN_CORE_v1.zip` 与四个实验数据卷尚未进入GitHub文件树/版本化Release。故PR尚非干净clone即可独立复现，E4-I未结项。
+- checkpoint manifest的source digest覆盖冻结依赖源码，不覆盖checkpoint转换器自身；转换器由Git commit固定。未来schema需加入converter digest。
+- 详见 `engineering/checkpoints/g14j/README.md` 和 `E3_E4_REPORT.md`。
+
 ## 当前任务
-E1—E3在G14-J path-b范围完成。下一步E4：完整checkpoint序列化/恢复，并证明连续运行与断点续算逐拍等价；之后再恢复NL54大规模复算。E5再增加真实中间阶段观察钩子。
+先关闭E4-I最后的远端依赖/归档缺口：将准确冻结依赖及本轮CORE/DATA卷放入版本化、可下载的远端位置，并从干净clone复现5个断点。完成后再批准E5流式逐拍/阶段观察与有界增量检查点。NL54仍保留但暂缓。
 
 ## 科学任务
 NL54保留：P10—P16连续自然组织变化及因果贡献复核。NL54尚未执行新的动力学实验；本轮160,000拍是既有G14-J T3基线复算，不是NL54结果。

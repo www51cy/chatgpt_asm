@@ -8,6 +8,7 @@ This implementation is deliberately scoped to the frozen G14-J `DriftProbe` clas
 - `test_checkpoint.py`: five fixed-cut uninterrupted-vs-restored continuation test.
 - `E3_E4_REPORT.md`: observed results, exact limits, and reproducibility record.
 - `ARTIFACTS.sha256`: hashes of the four experiment archive volumes.
+- `ARTIFACT_UPLOAD.md`: exact remote target paths, byte counts and hashes required to close E4-I.
 
 ## Frozen dependency required
 

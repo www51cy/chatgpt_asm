@@ -90,3 +90,9 @@ E5-S9关键事实：自然门写39011使PC6的SEAL成为NEXT；40719执行语义
 本轮L567 E2B/E2D工作目录复核：`python3.13 -S verify.py` 五个历史世界全部PASS，8/8 profile+checkpoint测试PASS；证据仅为本地限域。L567原始18个冻结源码文件、fixtures和checkpoint适配器目前未完整远端镜像；远端CI无法据当前仓库独立复算L567，不宣称通过。当前GitHub工具可写UTF-8文件/对象，但本轮没有将本地zip/目录二进制直接导入仓库的通道，因此明确保留镜像缺口，不伪造源码文件。
 U1新增真实run adapter及CI扩展已提交，最新CI run #29（commit 8c328c6e9d4625c172136f207bab5212ad64e39f）已创建但仍pending/未返回job结论，故不计通过。需待实际workflow结果；若失败按日志修复。当前U1 runner源码远端可追溯至119项冻结镜像，L567仍仅本地。
 下一步E2-E继续：确认U1 adapter CI真实通过；补U1专属checkpoint能力并实测（不可沿用 verify-only 误标）；将L567冻结源码、fixture、runner、checkpoint适配器镜像并做逐文件哈希核验；添加L567专属CI；之后才可批准共享双基座CLI。统一矩阵列契约不意味着统一转移函数。工程建设不改变科学第九阶段未通过。
+
+## 15. E2-F：U1真实运行与检查点CI进展（2026-12-07）
+E2-E上一轮U1真实运行适配器扩展已由GitHub Actions #31实测成功（commit a0ee90166961274657d205c6d6bb6c535f55aa4f），因此更正第14节中“等待验收”的状态：U1 G14-J真实运行adapter及profile测试已在干净checkout门禁通过。
+新增 `engineering/adapters/u1_checkpoint.py`：在既有通用检查点模块之上增加精确G14-J profile与冻结源manifest SHA绑定，包装完整pool/Node/RNG/input cursor检查点；restore重建精确BootstrapPool并拒绝profile/source/tamper/input不匹配。新增连续运行逐拍全状态对照和篡改拒绝测试。Profile registry将U1/G14-J标记checkpoint=true，但只适用于此精确profile，不是通用U1。
+E2-F CI run #39（commit 493293505af8195f726ea8d1bad9b971cca673f3）已触发，结果待定；在取得Actions成功前，U1检查点只记为代码已提交、远端验收待定。L567的D222/G1-C4冻结源码/fixtures/runner/checkpoint适配器仍未完整镜像到远端，L567 CI未建成；本轮不得以U1的通过替代L567验收。
+下一步：先核验run #39结果及逐拍恢复测试；若失败按日志修复。然后完成L567精确包的最小必要源码、fixtures、runner、checkpoint与SHA清单远端镜像，添加独立L567 CI。若无法将原始材料安全、逐字节地镜像，保持阻塞并明确列出需补的准确材料，不以二手摘要或重建代码代替。双基座统一CLI仍暂缓。

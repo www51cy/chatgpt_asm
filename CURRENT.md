@@ -6,8 +6,8 @@
 
 - **来源核验**：对上传的 `L567_E2J_remote_bundle_v3.zip` 实测 SHA256 为 `bad7a1a19921a6e9a6c375e495a8512d5bf911543b8fe6b8c0aa80692705d700`，ZIP CRC 通过。压缩包实际含 33 个文件及 4 个目录条目。[包内清单](bases/L567/D222/G1-C4/SHA256SUMS) 32/32、[冻结源码清单](bases/L567/D222/G1-C4/FROZEN.sha256) 18/18 通过。更早的 D225 恢复原包核验属于[历史记录](artifacts/E2B_L567/REPORT.md)。
 - **独立复算**：Python 3.13.5 在新解压目录运行，D220-E0-04、D220-E1-04、D220-E2-10、D222-E0-05、D222-E1-11 全部通过。候选公式、参考公式、历史记录及启用 CSV 观察的运行一致；生成的 [verification.json](bases/L567/D222/G1-C4/results/verification.json) 与批准包结果逐字节一致。五世界合计每套 7977 拍，观察输出 24277 行。
-- **自动测试**：8/8 通过。D220-E0-04 在拍游标 281、282、566、567、568 恢复后逐拍比较完整状态，覆盖出生及 TTL 移除边界。恢复由 `checkpoint_l567.py` 直接提供，现有 `profiles.py` 仍拒绝经注册表调度 L567 检查点。
-- **远端验收**：批准包逐文件镜像已进入工程分支。新增 [L567 专属 Actions job](.github/workflows/engineering-verify.yml)，待核对干净 checkout 的 SHA256、复算与测试结果。该工程验证限于精确 profile 和历史五世界，未产生新的科学阶段证据。
+- **自动测试**：8/8 通过。D220-E0-04 在拍游标 281、282、566、567、568 恢复后逐拍比较完整状态，覆盖出生及 TTL 移除边界。另在游标 568 写入 JSON 文件、重新读取并恢复，全状态一致。恢复由 `checkpoint_l567.py` 直接提供，现有 `profiles.py` 仍拒绝经注册表调度 L567 检查点。
+- **远端验收**：工程分支[导入提交 `9047f069ad9e6ece62a7f61ec0b976ca26de8ab4`](https://github.com/www51cy/chatgpt_asm/commit/9047f069ad9e6ece62a7f61ec0b976ca26de8ab4) 的 33 个镜像文件逐一读回，SHA256 全部与批准包一致。[L567 专属 Actions](https://github.com/www51cy/chatgpt_asm/actions/runs/47826028340/job/146652468114) 在干净 checkout 通过两份清单、五世界复算和 8 项测试，[Draft PR 检查](https://github.com/www51cy/chatgpt_asm/actions/runs/47826041822) 也已通过。该工程验证限于精确 profile 和历史五世界，未产生新的科学阶段证据。
 
 ## 1. 北极星与科研方法
 固定元法则、持续输入与资源，规则等于内容；机器内生形成、保持、复用、重组有效加工机制，改变后继生成条件，最终开放进化。工程主动构造真实机器；科学在冻结物理下独立验证；数学从真实计算中提取、证明、反证并反馈工程。先机器，后谱系。外部科研能力增长不等于机器内部机制积累。冻结是控制变量，不是正确性保证。

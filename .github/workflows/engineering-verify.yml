@@ -19,7 +19,7 @@ concurrency:
 jobs:
   g14j-frozen-profile:
     name: Frozen G14-J profile / Python 3.13.5
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - name: Checkout exact commit

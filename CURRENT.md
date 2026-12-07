@@ -130,3 +130,8 @@ U1 G14-J精确profile的真实运行及检查点能力可记远端通过；不�
 - L567当前仍未远端镜像；v3 bundle SHA256 `bad7a1a19921a6e9a6c375e495a8512d5bf911543b8fe6b8c0aa80692705d700` 是批准的唯一镜像输入。不能把目标路径写成已存在路径。
 
 此目录规范只解决“源码在哪里/哪些是适配器/哪些是实验材料”的认知混淆，不宣称L567上传或CI完成。U1目录不迁移，L567不另造第二份源码。双基座物理独立、工程接口共享。
+
+## 22. E2-K：L567远端镜像落点与完整材料验收契约（2026-12-07）
+实际打开 `/mnt/data/L567_E2J_remote_bundle_v3.zip` 并列出ZIP中央目录：37项；包含18项冻结源码（`frozen/D213_G1.py`及`frozen/asm_vm/*`）、`fixtures/worlds.json`（772,336 bytes）、runner/checkpoint/profile/verify、两组测试、协议、报告、结果及SHA清单。来源包SHA256仍为 `bad7a1a19921a6e9a6c375e495a8512d5bf911543b8fe6b8c0aa80692705d700`。
+已在GitHub创建 `bases/L567/D222/G1-C4/README.md`，明确目标位置、完整文件清单类别和远端验收命令；该README是落点说明，不是源码镜像。没有创建伪造的frozen/fixtures占位内容，也没有把L567标为已上传。
+当前连接虽有Git blob/tree写入能力，但本轮执行环境无法把容器中的本地ZIP成员字节直接传入GitHub blob API；GitHub fetch也明确不支持二进制下载/上传桥接。特别是772KB worlds.json不能遗漏。故源码与fixture尚未逐字节导入，L567远端CI暂不创建，避免一个必然失败或空跑的CI被误报为验收。U1 G14-J保持原有远端验收状态。下一步需要可用的文件引用/二进制上传桥接，将v3 ZIP解包后37项逐文件写入该目录，再做远端SHA核验和干净checkout CI。

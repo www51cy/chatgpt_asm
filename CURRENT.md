@@ -135,3 +135,10 @@ U1 G14-J精确profile的真实运行及检查点能力可记远端通过；不�
 实际打开 `/mnt/data/L567_E2J_remote_bundle_v3.zip` 并列出ZIP中央目录：37项；包含18项冻结源码（`frozen/D213_G1.py`及`frozen/asm_vm/*`）、`fixtures/worlds.json`（772,336 bytes）、runner/checkpoint/profile/verify、两组测试、协议、报告、结果及SHA清单。来源包SHA256仍为 `bad7a1a19921a6e9a6c375e495a8512d5bf911543b8fe6b8c0aa80692705d700`。
 已在GitHub创建 `bases/L567/D222/G1-C4/README.md`，明确目标位置、完整文件清单类别和远端验收命令；该README是落点说明，不是源码镜像。没有创建伪造的frozen/fixtures占位内容，也没有把L567标为已上传。
 当前连接虽有Git blob/tree写入能力，但本轮执行环境无法把容器中的本地ZIP成员字节直接传入GitHub blob API；GitHub fetch也明确不支持二进制下载/上传桥接。特别是772KB worlds.json不能遗漏。故源码与fixture尚未逐字节导入，L567远端CI暂不创建，避免一个必然失败或空跑的CI被误报为验收。U1 G14-J保持原有远端验收状态。下一步需要可用的文件引用/二进制上传桥接，将v3 ZIP解包后37项逐文件写入该目录，再做远端SHA核验和干净checkout CI。
+
+## 23. E2-L：L567本地材料复核与远端上传边界（2026-12-07）
+本轮重新从实际解压目录 `/mnt/data/L567_E2J_v3` 执行，不依赖旧报告：
+- `sha256sum -c SHA256SUMS`：31/31文件OK（含772,336字节 `fixtures/worlds.json`）。
+- `python3.13 -S verify.py`：五世界PASS；D220-E0-04 1745拍/4出生，D220-E1-04 1417拍/3出生，D220-E2-10 1417拍/3出生，D222-E0-05 1699拍/3出生，D222-E1-11 1699拍/3出生；dual_formula、historical、observer均True。
+- `python3.13 -S -m unittest test_profiles test_checkpoint_l567`：8/8 PASS。
+GitHub远端当前仅有 `bases/L567/D222/G1-C4/README.md` 镜像说明，未上传31项源码/fixture。已确认可用GitHub `create_blob` 支持UTF-8或base64文本，但当前会话没有从容器文件路径向该工具传递文件字节的桥接；不能将本地目录内容直接注入函数调用。772KB worlds.json尤其不能遗漏。故本轮不制造部分源码目录或占位fixture，不建立空跑CI，不宣布远端镜像完成。下一步需要启用文件引用/上传桥接（或用户将v3 ZIP作为当前会话附件上传，使其成为可传递文件对象），然后将31项按原相对路径写入 `bases/L567/D222/G1-C4/`，逐文件远端SHA核验后再建立CI。U1 G14-J远端验收状态不变；E2工程未结项，科学第9阶段不变。

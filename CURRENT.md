@@ -80,3 +80,7 @@ E5-S9关键事实：自然门写39011使PC6的SEAL成为NEXT；40719执行语义
 ## 12. E2-C 显式双基座profile登记（部分完成）
 新增 `engineering/profiles/registry.py` 与测试。登记精确L567/D222/G1-C4可运行profile；U1/G14-J目前仅登记为verify-only，防止把CI验证器误当自然运行入口。未知profile、跨基座回退及L567检查点请求明确拒绝。L567本地profile注册测试4/4通过，五世界原始双公式/CSV复验5/5仍通过。
 本轮本地包 ASM_E2C_dual_profile_registry_partial_v1.zip，SHA256 7b47d4fa867d3cac047bf2aebd3ab6b5ff49ed3982b1ffba5c947384c4faaba2。此为部分工程产物，不代表共享状态矩阵、双基座统一CLI或L567 checkpoint已经实现。直接恢复仍待开发；L567源码/fixtures尚未完整远端镜像，L567 CI未通过/未运行。下一步为L567严格断点恢复、U1真正run adapter和共用矩阵导出后，再做双profile CI。
+
+## 13. E2-D L567检查点恢复（本地限域验收）
+[实测报告](artifacts/E2D_L567/REPORT.md)。新增L567专属JSON检查点适配器，绑定profile、冻结源码manifest、Pool类/MRO、step函数、输入带SHA、tick游标、全部pool属性、12个Node槽位、RNG状态。D220-E0-04在281/282/566/567/568五个断点（首出生前/后、首次TTL移除前/后）恢复后逐拍全状态与不中断运行完全一致，均至tick cursor 1745自然终止，4出生/9移除。8/8测试通过；另有TTL-only探针4断点通过。冻结VM未修改。
+本地包 ASM_E2D_L567_checkpoint_restore_partial_v1.zip，297KiB，SHA256 512af97177641946665c9fd025be12c0f7c8febe37683745efee24a79ca9d999。当前仅精确L567/D222/G1-C4、同源同输入、completed-tick边界；未支持其他L567变体/U1/跨版本迁移。报告已远端登记，但L567完整源码/fixtures与适配器未完整远端镜像，L567 CI未运行，共享双基座CLI未完成。下一步：镜像实际独立运行包及检查点适配器，建立真实远端L567 CI，再实现U1真实运行adapter和共享调度CLI。工程进度不改变科学第9阶段状态。

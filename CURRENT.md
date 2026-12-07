@@ -1,5 +1,5 @@
 # 当前科研与工程现场
-更新：2026-12-07；main仍为v0.1；工程E1—E5原型位于待审PR分支。
+更新：2026-12-07；main仍为v0.1；工程E1—E5-S原型位于待审PR分支。
 
 ## 北极星与科学坐标
 北极星：固定元法则与持续输入/资源下，内生形成、保留、复用、重组有效加工机制并改变后继生成条件，最终开放进化。
@@ -25,7 +25,7 @@
 - 15项矩阵/CSV单元测试通过。
 - G14-J T3双实例观察非干扰测试24,271拍通过，首个BIRTH在24,270拍；观察器未改变已比较的物理/动态状态及最终账本。
 - 160,000字符输入CSV流式往返通过，SHA256与原始T3输入一致。
-- `engineering/observation/phase_observer.py`已为G14-J实际MRO提供五个真实阶段钩子；E5集成测试通过，见下文。
+- `engineering/observation/phase_observer.py`已为G14-J实际MRO提供五个真实阶段钩子；矩阵接口五阶段白名单已与真实hook统一。
 
 ## E3：全局状态与动态关系导出
 - 新增 `state_runtime.py` 及 `runtime.csv`、`relations.csv`、`ledger.csv`。
@@ -44,11 +44,20 @@
 - 两台同输入实例各运行24,271拍；每拍比较Node slots和关键动态关系，终端比较全部Pool字段、RNG、step函数及事件。121,355次阶段回调顺序正确，观察组与对照组一致。
 - tick 24,269 post_tick及tick 24,270五阶段快照重新生成，与四份归档CSV逐行多重集一致；首次BIRTH在24,270。
 - 另做完整160,000拍T3阶段运行：800,000次回调；实际捕获tick106门写（UID0地址76，0→1，fault节点在ISA前复活）及tick64,270 TTL删除UID1。events/copy_writes/removed三项SHA256与冻结T3基线一致。
-- 门写/TTL窗口18份原始CSV逐文件提交，远端SHA256 18/18通过。E5阶段观察原型在该路径通过；E5整体仍未结项。还需流式输出、有界增量检查点及更广MRO覆盖。
+- 门写/TTL窗口18份原始CSV逐文件提交，远端SHA256 18/18通过。E5阶段观察原型在该路径通过。
+
+## E5-S：流式、统一转移与增量检查点
+- `engineering/interfaces/streaming.py`：追加式逐行CSV写入，schema/header校验，不覆盖已有文件。
+- `engineering/interfaces/transitions.py`：统一memory/execution/runtime/relations状态帧及typed transition；None填充/清除与GF(3) trit-to-trit差分分离；事件只输出新增后缀。
+- `engineering/interfaces/incremental_checkpoint.py`：初始全量checkpoint与不超过配置间隔的检查点；中间增量按JSON Pointer分段流式保存；SHA256与before-value校验；可重建并恢复继续。
+- G14-J T3 tick106真实门写窗口转移CSV通过：地址76 0→1，fault 1→0，PC 11→0。
+- G14-J T3 80拍增量检查点测试通过：25拍最大间隔，完整重建一致，恢复后继续40拍逐拍一致。
+- 当前总测试39/39通过（含原E1—E5、矩阵数学和新增E5-S测试）。
+- 限制：增量写入器目前fresh-run，不支持未完成open segment原地续写；大账本/长时间内存压力及其他MRO覆盖未完成。
 
 ## 当前任务
-E1—E5目前仅在已检查的G14-J `historical-bootstrap-path-b`范围有对应实现，不代表所有U1/L567变体。
-E4-I远端完整复算仍受冻结源码树未完全镜像限制；E5原型可先独立迭代，但在干净克隆复算前不合并PR。随后完成流式矩阵输出与有界增量检查点，再恢复NL54。
+E1—E5-S目前仅在已检查的G14-J `historical-bootstrap-path-b`范围有对应实现，不代表所有U1/L567变体。
+E4-I远端完整复算仍受冻结源码树未完全镜像限制；PR保持Draft，main不改。完成E5-S压力/恢复边界和E6数学接口衔接后，再恢复NL54。
 
 ## 科学任务
 NL54保留：P10—P16连续自然组织变化及因果贡献复核。NL54尚未执行新的动力学实验；本轮160,000拍是既有G14-J T3基线复算，不是NL54结果。
@@ -61,4 +70,4 @@ NL54保留：P10—P16连续自然组织变化及因果贡献复核。NL54尚未
 - E3/E4原始CSV当前8/25项逐文件镜像在`artifacts/E3E4/raw/`；准确SHA256和字节数见`artifacts/E3E4/RAW_ARTIFACTS.sha256`，明确区分REMOTE/LOCAL ONLY。
 - E5出生窗口四份原始阶段CSV及门写/TTL窗口18份原始CSV均已逐文件提交；远端SHA256分别4/4和18/18通过。
 - E4-I仍未闭环：完整G14-J冻结源码树尚未镜像；E3/E4原始检查点归档也未全量镜像。五断点测试可由T3和测试程序重新生成，不需要先上传旧checkpoint历史，但远端干净克隆仍需要冻结源码依赖。
-- main未改，PR保持Draft；本轮没有合并。
+- E5-S代码与测试已推送至待审分支；main未改，PR保持Draft；本轮没有合并。

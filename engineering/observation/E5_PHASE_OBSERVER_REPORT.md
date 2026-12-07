@@ -46,11 +46,12 @@ The 27 material changes from tick 24,269 `post_tick` to tick 24,270 `post_state_
 - State-matrix/runtime unit tests: 15/15 PASS.
 - JSON checkpoint unit tests: 4/4 PASS.
 - Fake-boundary observer unit tests: 2/2 PASS.
-- Real G14-J phase integration: 1/1 PASS.
+- Real G14-J paired 24,271-tick phase integration: 1/1 PASS.
+- Real G14-J full 160,000-tick gate/TTL integration: 1/1 PASS.
 - GF(3)/matrix math unit tests: 5/5 PASS.
 - CSV checkpoint five-cut continuation: 5/5 PASS, 2,112 suffix ticks (separately rerun from a clean local directory).
 
-The 27 unit tests above were rerun together on Python 3.13.5. The five-cut CSV checkpoint run was also independently rerun against the exact local G14-J source.
+The 28 unit/integration tests above were rerun together on Python 3.13.5; the five-cut CSV checkpoint test was rerun separately in a fresh directory. The five-cut CSV checkpoint run was also independently rerun against the exact local G14-J source.
 
 ## Evidence limits
 

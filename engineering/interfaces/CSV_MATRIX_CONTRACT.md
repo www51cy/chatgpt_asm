@@ -1,4 +1,4 @@
-# U1-family input/output and matrix/CSV contract v0.2
+# U1-family input/output, matrix/CSV and checkpoint contract v0.3
 
 ## Purpose
 
@@ -83,7 +83,9 @@ On the G14-J T3 path at the 24,270 tick boundary, the prototype exported 48 runt
 
 ## Checkpoint is not the same as CSV observation
 
-The combined CSV tables now capture the inspected path's node state, scalar runtime/configuration, RNG state, input identity/cursor, typed dynamic relations and list/dict/set ledgers. They are still not an accepted restart checkpoint: restore code must reconstruct the correct classes/source version, input suffix, RNG, nodes, relations, ledgers and cursors, then prove uninterrupted and resumed runs are identical. This restore/equivalence work is E4 and has not yet passed.
+CSV tables are for analysis, exchange and audit. `checkpoint.py` provides a separate versioned JSON restart envelope with SHA256. It preserves the full pool instance state, Node slots, input tape/cursor, RNG state and Python container semantics used by the inspected path (`Counter` and supported `defaultdict` factories). Restore rejects a different pool class/MRO, step function, profile, Node class or RNG class; unsupported values fail closed.
+
+E4 passed for the inspected G14-J `historical-bootstrap-path-b` T3 profile: checkpoint after tick 24,270, restore into a fresh identical pool, continue through tick 159,999, and compare every tick plus terminal memory/execution/runtime/relation/ledger tables. This is not a cross-version migration format and does not yet establish checkpoint compatibility for other U1 or L567 variants.
 
 ## Observation noninterference
 

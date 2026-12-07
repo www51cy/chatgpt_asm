@@ -1,8 +1,8 @@
-# U1-family E1 execution audit — 2026-12-07
+# U1-family E1–E4 execution audit — 2026-12-07
 
 ## Decision scope
 
-This audit executes E1 (recover the actual computation path) and supplies the source facts needed for E2 (input/output and matrix/CSV contract). It does **not** modify a frozen physical rule or promote a candidate base.
+This audit records E1 (recover the actual computation path), E2 (matrix/CSV contract), E3 (complete runtime/relation/ledger export) and E4 (checkpoint/resume equivalence) for the inspected G14-J path. It does **not** modify a frozen physical rule or promote a candidate base.
 
 ## Exact materials inspected
 
@@ -100,8 +100,10 @@ A key audit finding: `MutationRevivalPool.instruction_order` uses `arm != "basel
 | Active gate ledger | PASS, 881/881 rows | SHA trigger/address/value recomputed |
 | Matrix/CSV unit tests | PASS, 14/14 | Shape, UID ordering, nulls, schema, Unicode, events, runtime, relations and ledgers |
 | Observer noninterference | PASS, 24,271 ticks | Paired G14-J T3 instances; per-tick physical/dynamic comparison and final ledger comparison |
+| Checkpoint unit tests | PASS, 4/4 | JSON integrity, profile mismatch, mid-tick rejection, Counter/defaultdict preservation |
+| Checkpoint/resume integration | PASS, 160,000 ticks | Checkpoint after tick 24,270; restore and continue through tick 159,999 with per-tick state and final export equality |
 
-The 160,000-tick T3 replay is a verification of an archived baseline, not a new scientific result. The 24,271-tick paired run is an observer noninterference test, not a new natural-history experiment. It confirmed the archived first birth at tick 24,270 in this T3 path.
+The 160,000-tick T3 replay is a verification of an archived baseline, not a new scientific result. The 24,271-tick paired run is not a new natural-history experiment. It confirmed the archived first birth at tick 24,270 in this T3 path.
 
 ## Related historical math packages
 
@@ -113,10 +115,16 @@ The NorthStar recovery package's latest recorded manager decision keeps L567 as 
 
 ## E1–E3 conclusion
 
-E1–E3 are complete for the inspected G14-J `historical-bootstrap-path-b` execution profile. In addition to the recovered 92-trit cell and tick order, the read-only exporter captures node memory/execution state, global runtime/profile/RNG/input cursor, typed dynamic relations and generic list/dict/set ledgers. At the 24,270 boundary this produced 48 runtime rows, 41 relation rows and 61,643 ledger rows (9,550,225 bytes); non-null JSON parsed, all instance attributes were classified with no unknown fields, paired-run exports matched, and repeated capture did not mutate the pool. This is not a universal specification of every U1/L567 historical variant and is not yet a restorable checkpoint.
+E1–E3 are complete for the inspected G14-J `historical-bootstrap-path-b` execution profile. In addition to the recovered 92-trit cell and tick order, the read-only exporter captures node memory/execution state, global runtime/profile/RNG/input cursor, typed dynamic relations and generic list/dict/set ledgers. At the 24,270 boundary this produced 48 runtime rows, 41 relation rows and 61,643 ledger rows (9,550,225 bytes); non-null JSON parsed, all instance attributes were classified with no unknown fields, paired-run exports matched, and repeated capture did not mutate the pool. This is not a universal specification of every U1/L567 historical variant.
 
-## Remaining boundary before E4/E5
+## E4 checkpoint/resume result
 
-- Define which intermediate tick phases are actually instrumented. Current adapter captures `post_tick`; it must not fabricate `post_state_law`, `post_gate`, or `post_ISA` snapshots.
-- Implement full checkpoint serialization/restoration and prove uninterrupted vs resumed execution equivalence (E4).
-- Keep observation/export code outside the frozen physical core.
+`engineering/interfaces/checkpoint.py` provides a versioned JSON checkpoint with SHA256, exact pool class/MRO, step-function identity, profile record, Node class/fields, complete instance state, input tape/cursor and scheduler RNG state. It preserves tuples, sets, bytes, `Counter` and supported `defaultdict` factories; unknown values fail closed. Restore requires a fresh pool with the exact same class, MRO, step function, profile, Node class and RNG class.
+
+A checkpoint was captured after tick 24,270 (the first BIRTH boundary) with nonempty ancestry/validation/lease/register-source state. The JSON file was 31,760,176 bytes and had SHA256 `b50610d99e28327c0c0c80f73622e457ce5f35a435a832fb53b2fe70580df5cd`. It was restored into a fresh identical G14-J T3 pool. The restored run continued from tick 24,271 through tick 159,999. Per-tick state signatures matched the continuously continued source pool; terminal memory/execution, runtime, relation and ledger exports also matched (48 runtime rows, 165 relation rows, 299,230 ledger rows). This proves checkpoint equivalence for this exact G14-J path-b profile, not all historical U1/L567 variants.
+
+## Remaining boundary before E5
+
+- Define and instrument actual intermediate tick phases. Current adapter captures `post_tick`; it must not fabricate `post_state_law`, `post_gate`, or `post_ISA` snapshots.
+- Keep observation/export code outside the frozen physical core and verify noninterference.
+- Resume NL54 only after the required observation and restart interfaces are accepted.

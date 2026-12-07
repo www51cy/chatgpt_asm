@@ -5,10 +5,12 @@ ZIP upload is not required. The former four ZIPs were local packaging containers
 ## Mirrored
 See `artifacts/E3E4/raw/README.md` for the eight raw CSV files committed individually.
 
-## Still required
-See `artifacts/E3E4/RAW_ARTIFACTS.sha256` for exact local byte lengths and SHA256 values. Remaining files include the full 4.37 MB input.csv, all five global_history.csv files (three are large), five checkpoint manifests, the missing memory/execution snapshots, and the extracted G14-J runtime source tree.
+## Remaining archive files
+See `artifacts/E3E4/RAW_ARTIFACTS.sha256` for exact local byte lengths and SHA256 values. The original 25-file E3/E4 raw inventory is only partially mirrored: eight files are present. The 4.37 MB input.csv, five global_history.csv files, five manifests, remaining memory/execution snapshots, and extracted G14-J runtime source remain local-only.
 
-Do not substitute summaries for state-bearing CSVs. Do not regenerate histories from output.csv.
+The five-cut test program deterministically regenerates input.csv and checkpoint histories from T3 plus the frozen source. Therefore these old snapshots are required for a complete raw archive mirror, but not for re-running the test. The exact frozen source tree is the essential clean-clone runtime dependency.
+
+Do not substitute summaries for state-bearing CSVs. Do not claim a local-only hash as a remote file.
 
 ## Acceptance
-E4-I closes only when every required raw file is present at its exact path, byte lengths and SHA256 values match, and a clean Git clone can restore the frozen runtime and rerun all five checkpoint tests. Until then E4-I is partial. Main remains unchanged and the PR stays open.
+E4-I closes when the exact frozen runtime dependency is available from the remote branch, a clean clone reproduces the five-cut test, and all code/source hashes match. Complete raw snapshot mirroring is tracked separately; if any files remain local-only, they must remain explicitly labelled as such. Main remains unchanged and the PR stays Draft.

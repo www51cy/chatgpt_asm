@@ -24,6 +24,12 @@
 - G14-J T3实际80拍增量检查点实验：每25拍保存，重建checkpoint与完整捕获SHA/载荷一致；恢复后继续40拍，逐拍节点及Pool状态一致。
 - E5-S单元/集成总计39/39通过；仅限定G14-J路径。报告：`observation/E5S_STREAMING_TRANSITIONS_REPORT.md`。增量写入器目前为fresh-run原型，不支持未完成open segment原地续写；长时间/大账本内存压力测试仍待做。
 
+## 远端自动验证（本轮新增）
+
+- `.github/workflows/engineering-verify.yml` 在PR、main/engineering分支push及手动触发时运行。
+- 唯一当前自动门禁执行 `python tools/verify_g14j_e4i.py`，使用Python 3.13.5；核验119项冻结G14-J镜像、工程/观察/GF(3)测试，以及五个CSV检查点切点的连续运行/恢复一致性。
+- 该门禁只证明精确G14-J historical-bootstrap-path-b配置，不代表通用U1、L567或自然演化科学验收。CI绿灯须以实际Actions运行记录为准。
+
 ## 下一步
 - **E5-S扩展：** 长窗口/大账本压力测试、断点日志恢复策略、其他TTL/门写场景及更多MRO覆盖。
 - **E6：** 将统一转移矩阵与已有GF(3)/关系数学接口连接，形成可追溯的可达性与组织关系分析。

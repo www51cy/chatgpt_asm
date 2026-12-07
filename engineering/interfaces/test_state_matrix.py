@@ -70,6 +70,11 @@ class StateMatrixTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             capture_node_tables(pool, run_id="r", tick=0)
 
+    def test_uninstrumented_phase_rejected(self):
+        pool = SimpleNamespace(nodes={0: node(0, [0] * 92)})
+        with self.assertRaises(ValueError):
+            capture_node_tables(pool, run_id="r", tick=0, phase="post_gate")
+
     def test_unicode_input_is_one_scalar_per_tick(self):
         rows = input_rows("纸带A", run_id="r3")
         self.assertEqual(tuple(row["tick"] for row in rows), (0, 1, 2))

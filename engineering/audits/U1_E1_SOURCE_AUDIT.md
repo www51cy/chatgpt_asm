@@ -83,7 +83,7 @@ For this profile, the source path is:
 6. The instruction wrappers apply local NEXT and relative branch/jump semantics, validated-copy lease/protection, pending-child persistence, completion-entry behavior and soft-failure handling before/around the base ISA.
 7. The cyclic-construction wrapper records full-child snapshots after the inner tick.
 
-A key audit finding: `arm="default3"` appears in the profile record, but the active `_gate_node` is overridden by `DistributedGatePool`; the `arm` label alone does not describe the effective gate trigger. The implementation/MRO and actual write ledger must be part of run provenance.
+A key audit finding: `MutationRevivalPool.instruction_order` uses `arm != "baseline"` as the gate-enable check, so `arm="default3"` enables gate evaluation in this run. However, the active `_gate_node` is overridden by `DistributedGatePool`; the `default3` label is not the effective trigger rule. The actual trigger is the SHA256 rule above. The implementation/MRO and actual write ledger must be part of run provenance.
 
 ## Executed checks
 
@@ -98,7 +98,7 @@ A key audit finding: `arm="default3"` appears in the profile record, but the act
 | G14-V2-R `verify_R.py` | PASS | Archived result and 96 source hashes |
 | G14-J T3 baseline replay | PASS, 160,000 ticks | Exact events, copy-write ledger, removals; 4.196 s |
 | Active gate ledger | PASS, 881/881 rows | SHA trigger/address/value recomputed |
-| Matrix/CSV unit tests | PASS, 8/8 | Shape, UID ordering, nulls, schema, Unicode, event mapping |
+| Matrix/CSV unit tests | PASS, 9/9 | Shape, UID ordering, nulls, schema, Unicode, event mapping |
 | Observer noninterference | PASS, 24,271 ticks | Paired G14-J T3 instances; per-tick physical/dynamic comparison and final ledger comparison |
 
 The 160,000-tick T3 replay is a verification of an archived baseline, not a new scientific result. The 24,271-tick paired run is an observer noninterference test, not a new natural-history experiment. It confirmed the archived first birth at tick 24,270 in this T3 path.

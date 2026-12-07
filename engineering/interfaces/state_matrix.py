@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Iterable, Mapping, Sequence
 
 MEMORY_WIDTH = 92
+OBSERVED_PHASES = frozenset({"post_tick"})
 NULL = r"\N"
 MEMORY_COLUMNS = tuple(f"m{i:02d}" for i in range(MEMORY_WIDTH))
 MEMORY_FIELDS = ("run_id", "tick", "phase", "uid", *MEMORY_COLUMNS)
@@ -46,8 +47,8 @@ def capture_node_tables(pool, *, run_id: str, tick: int, phase: str = "post_tick
     if not isinstance(run_id, str) or not run_id:
         raise ValueError("run_id must be a nonempty string")
     _int(tick, "tick")
-    if not isinstance(phase, str) or not phase:
-        raise ValueError("phase must be a nonempty string")
+    if phase not in OBSERVED_PHASES:
+        raise ValueError(f"unsupported/uninstrumented phase: {phase}")
 
     memory_rows, execution_rows = [], []
     for uid, node in sorted(pool.nodes.items()):
@@ -86,6 +87,8 @@ def memory_rows_to_matrix(rows: Sequence[Mapping[str, object]]):
     if keys != required:
         raise ValueError("memory rows must have exactly the declared memory fields")
     identity = (rows[0]["run_id"], rows[0]["tick"], rows[0]["phase"])
+    if identity[2] not in OBSERVED_PHASES:
+        raise ValueError(f"unsupported/uninstrumented phase: {identity[2]}")
     uids, matrix = [], []
     seen = set()
     for index, row in enumerate(rows):

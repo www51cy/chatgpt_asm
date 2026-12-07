@@ -84,3 +84,9 @@ E5-S9关键事实：自然门写39011使PC6的SEAL成为NEXT；40719执行语义
 ## 13. E2-D L567检查点恢复（本地限域验收）
 [实测报告](artifacts/E2D_L567/REPORT.md)。新增L567专属JSON检查点适配器，绑定profile、冻结源码manifest、Pool类/MRO、step函数、输入带SHA、tick游标、全部pool属性、12个Node槽位、RNG状态。D220-E0-04在281/282/566/567/568五个断点（首出生前/后、首次TTL移除前/后）恢复后逐拍全状态与不中断运行完全一致，均至tick cursor 1745自然终止，4出生/9移除。8/8测试通过；另有TTL-only探针4断点通过。冻结VM未修改。
 本地包 ASM_E2D_L567_checkpoint_restore_partial_v1.zip，297KiB，SHA256 512af97177641946665c9fd025be12c0f7c8febe37683745efee24a79ca9d999。当前仅精确L567/D222/G1-C4、同源同输入、completed-tick边界；未支持其他L567变体/U1/跨版本迁移。报告已远端登记，但L567完整源码/fixtures与适配器未完整远端镜像，L567 CI未运行，共享双基座CLI未完成。下一步：镜像实际独立运行包及检查点适配器，建立真实远端L567 CI，再实现U1真实运行adapter和共享调度CLI。工程进度不改变科学第9阶段状态。
+
+## 14. E2-E：真实U1运行适配器与双基座CI扩展（2026-12-07，部分完成）
+新增 `engineering/adapters/u1_g14j.py`：实际导入冻结镜像 `bases/U1/G14J/source/asm_core/bootstrap.py` 的 `BootstrapPool`，提供显式G14-J profile、48 trit初态、Unicode输入带、capacity/TTL/input_law/reference配置，逐拍step并导出memory/execution/input/events CSV及result/manifest JSON。它不是仅调用verify脚本的假运行入口。新增两个运行测试，并把adapter/profile测试加入 `tools/verify_g14j_e4i.py` 的远端CI门禁；profile registry现将U1精确profile标为run，checkpoint仍明确未验收。
+本轮L567 E2B/E2D工作目录复核：`python3.13 -S verify.py` 五个历史世界全部PASS，8/8 profile+checkpoint测试PASS；证据仅为本地限域。L567原始18个冻结源码文件、fixtures和checkpoint适配器目前未完整远端镜像；远端CI无法据当前仓库独立复算L567，不宣称通过。当前GitHub工具可写UTF-8文件/对象，但本轮没有将本地zip/目录二进制直接导入仓库的通道，因此明确保留镜像缺口，不伪造源码文件。
+U1新增真实run adapter及CI扩展已提交，最新CI run #29（commit 8c328c6e9d4625c172136f207bab5212ad64e39f）已创建但仍pending/未返回job结论，故不计通过。需待实际workflow结果；若失败按日志修复。当前U1 runner源码远端可追溯至119项冻结镜像，L567仍仅本地。
+下一步E2-E继续：确认U1 adapter CI真实通过；补U1专属checkpoint能力并实测（不可沿用 verify-only 误标）；将L567冻结源码、fixture、runner、checkpoint适配器镜像并做逐文件哈希核验；添加L567专属CI；之后才可批准共享双基座CLI。统一矩阵列契约不意味着统一转移函数。工程建设不改变科学第九阶段未通过。

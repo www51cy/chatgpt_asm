@@ -90,3 +90,7 @@ NL54保留：P10—P16连续自然组织变化及因果贡献复核。NL54尚未
 ## E5-S7（2026-12-07）
 - T3 65,000 baseline; first actual blocked gate at tick20359 UID0 address74 0→1. Remove validated(0,1) or lease cell74 at identical pre-tick state; both diverge immediately; sham matches nodes across 12,000 ticks. Two births at unchanged times24270/31720; program differences CF1 addresses74/75, CF2 address74 in both births. Terminal relation sets identical, no new organization proof.
 - Retired pair(0,1) removed at completed24264; 40,736 ticks to65000 no node/event divergence or reactivation. Not universal pruning proof. Frozen119 files unchanged. Next trace executed inherited instruction and downstream relation formation; S5/S6 joint adapter still untested. Science stage9 unchanged. See artifacts/E5S7/REPORT.md.
+
+## E5-S8（2026-12-07）
+- G14-J T3 S7 four arms extended to65000; three births unchanged, inherited PC6 raw SEAL args2/3/5. UID3 gate39011 addr73 1→0 makes NEXT; actual normalized NEXT at39017/40719 args3/0/3. First child-write40723 differs source0→69,target72→81,value2→1 in CF1.
+- Fourth relation(3,4) forms42366 control/CF2/sham vs61556 CF1; UID3 writes36 vs149. Reciprocal UID3 two-cell swap at completed38388 reproduces/rescues both outcomes. No fourth birth or new relation topology. Science stage9 still open. Frozen119 files unchanged. Full result.json retained locally in independent archive; summary and mediation raw output mirrored; see artifacts/E5S8/REPORT.md. S5/S6 integration remains outstanding.

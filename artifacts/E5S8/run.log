@@ -1,0 +1,25 @@
+control births [(('BIRTH', 24270, 0, 1, 1), [1, 1, 0, 2]), (('BIRTH', 31720, 1, 2, 2), [1, 1, 0, 2]), (('BIRTH', 38387, 2, 3, 3), [1, 1, 0, 2])] pc6 3879 first [{'tick': 24277, 'uid': 1, 'raw': [1, 1, 0, 2], 'decoded': [4, 2], 'op': 4, 'arg': 2, 'active_increment': 1}, {'tick': 24286, 'uid': 1, 'raw': [1, 1, 0, 2], 'decoded': [4, 2], 'op': 4, 'arg': 2, 'active_increment': 1}, {'tick': 24295, 'uid': 1, 'raw': [1, 1, 0, 2], 'decoded': [4, 2], 'op': 4, 'arg': 2, 'active_increment': 1}] validations [[24279, [(1, 2)]], [31729, [(2, 3)]], [42366, [(3, 4)]]] writes 2178
+validated_remove births [(('BIRTH', 24270, 0, 1, 1), [1, 1, 1, 0]), (('BIRTH', 31720, 1, 2, 2), [1, 1, 1, 0]), (('BIRTH', 38387, 2, 3, 3), [1, 1, 1, 0])] pc6 4165 first [{'tick': 24277, 'uid': 1, 'raw': [1, 1, 1, 0], 'decoded': [4, 3], 'op': 4, 'arg': 3, 'active_increment': 1}, {'tick': 24286, 'uid': 1, 'raw': [1, 1, 1, 0], 'decoded': [4, 3], 'op': 4, 'arg': 3, 'active_increment': 1}, {'tick': 24295, 'uid': 1, 'raw': [1, 1, 1, 0], 'decoded': [4, 3], 'op': 4, 'arg': 3, 'active_increment': 1}] validations [[20438, [(0, 1)]], [24279, [(1, 2)]], [31729, [(2, 3)]], [61556, [(3, 4)]]] writes 2291
+lease_cell_remove births [(('BIRTH', 24270, 0, 1, 1), [1, 1, 1, 2]), (('BIRTH', 31720, 1, 2, 2), [1, 1, 1, 2]), (('BIRTH', 38387, 2, 3, 3), [1, 1, 1, 2])] pc6 3879 first [{'tick': 24277, 'uid': 1, 'raw': [1, 1, 1, 2], 'decoded': [4, 5], 'op': 4, 'arg': 5, 'active_increment': 1}, {'tick': 24286, 'uid': 1, 'raw': [1, 1, 1, 2], 'decoded': [4, 5], 'op': 4, 'arg': 5, 'active_increment': 1}, {'tick': 24295, 'uid': 1, 'raw': [1, 1, 1, 2], 'decoded': [4, 5], 'op': 4, 'arg': 5, 'active_increment': 1}] validations [[24279, [(1, 2)]], [31729, [(2, 3)]], [42366, [(3, 4)]]] writes 2178
+sham births [(('BIRTH', 24270, 0, 1, 1), [1, 1, 0, 2]), (('BIRTH', 31720, 1, 2, 2), [1, 1, 0, 2]), (('BIRTH', 38387, 2, 3, 3), [1, 1, 0, 2])] pc6 3879 first [{'tick': 24277, 'uid': 1, 'raw': [1, 1, 0, 2], 'decoded': [4, 2], 'op': 4, 'arg': 2, 'active_increment': 1}, {'tick': 24286, 'uid': 1, 'raw': [1, 1, 0, 2], 'decoded': [4, 2], 'op': 4, 'arg': 2, 'active_increment': 1}, {'tick': 24295, 'uid': 1, 'raw': [1, 1, 0, 2], 'decoded': [4, 2], 'op': 4, 'arg': 2, 'active_increment': 1}] validations [[24279, [(1, 2)]], [31729, [(2, 3)]], [42366, [(3, 4)]]] writes 2178
+validated_remove checks False
+validated_remove writes False
+validated_remove events False
+validated_remove removed True
+validated_remove validations False
+validated_remove terminal_validated True
+validated_remove terminal_leases True
+lease_cell_remove checks False
+lease_cell_remove writes False
+lease_cell_remove events False
+lease_cell_remove removed True
+lease_cell_remove validations True
+lease_cell_remove terminal_validated True
+lease_cell_remove terminal_leases True
+sham checks True
+sham writes True
+sham events True
+sham removed True
+sham validations True
+sham terminal_validated True
+sham terminal_leases True

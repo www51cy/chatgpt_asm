@@ -1,0 +1,267 @@
+field,cls,method,file,line,expression
+copy_writes,DriftProbe,__init__,asm_core/experiments/uid5_han_joint_program_drift.py,22,self.copy_writes = []
+uid_before,DriftProbe,__init__,asm_core/experiments/uid5_han_joint_program_drift.py,23,self.uid_before = {}
+uid_after,DriftProbe,__init__,asm_core/experiments/uid5_han_joint_program_drift.py,24,self.uid_after = {}
+nodes,DriftProbe,_instr_loop,asm_core/experiments/uid5_han_joint_program_drift.py,28,node = self.nodes.get(uid)
+uid_before,DriftProbe,_instr_loop,asm_core/experiments/uid5_han_joint_program_drift.py,30,"self.uid_before[(tick, uid)] = bytes(node.mem[48:])"
+uid_after,DriftProbe,_instr_loop,asm_core/experiments/uid5_han_joint_program_drift.py,45,"self.uid_after[(tick, uid)] = bytes(node.mem[48:])"
+nodes,DriftProbe,_instr_loop,asm_core/experiments/uid5_han_joint_program_drift.py,31,child = self.nodes.get(node.child) if node is not None else None
+reg_source,DriftProbe,_instr_loop,asm_core/experiments/uid5_han_joint_program_drift.py,39,source = self.reg_source.get(uid) or {}
+copy_writes,DriftProbe,_instr_loop,asm_core/experiments/uid5_han_joint_program_drift.py,47,self.copy_writes.append(dict(
+allocations,FollowProbe,__init__,asm_core/experiments/uid7_han_early_seal_followthrough.py,21,self.allocations = []
+nodes,FollowProbe,_instr_loop,asm_core/experiments/uid7_han_early_seal_followthrough.py,28,node = self.nodes[uid]
+events,FollowProbe,_instr_loop,asm_core/experiments/uid7_han_early_seal_followthrough.py,33,prior = len(self.events)
+allocations,FollowProbe,_instr_loop,asm_core/experiments/uid7_han_early_seal_followthrough.py,38,"self.allocations.append((tick, pc, occupied, allocated))"
+events,FollowProbe,_instr_loop,asm_core/experiments/uid7_han_early_seal_followthrough.py,36,allocated = next((e[3] for e in self.events[prior:]
+nodes,FollowProbe,_instr_loop,asm_core/experiments/uid7_han_early_seal_followthrough.py,32,"for n in sorted(self.nodes.values(), key=lambda n: n.uid))"
+writes,Probe,__init__,asm_core/experiments/uid1_joint_seal_successor.py,21,self.writes = []
+stops,Probe,__init__,asm_core/experiments/uid1_joint_seal_successor.py,22,self.stops = []
+nodes,Probe,_instr_loop,asm_core/experiments/uid1_joint_seal_successor.py,31,node = self.nodes[uid]
+nodes,Probe,_instr_loop,asm_core/experiments/uid1_joint_seal_successor.py,32,child = self.nodes.get(node.child)
+reg_source,Probe,_instr_loop,asm_core/experiments/uid1_joint_seal_successor.py,38,source = self.reg_source.get(uid) or {}
+writes,Probe,_instr_loop,asm_core/experiments/uid1_joint_seal_successor.py,44,"self.writes.append(dict(run_id=RUN, tick=tick, uid=child.uid, address=ptr,"
+stops,Probe,_instr_loop,asm_core/experiments/uid1_joint_seal_successor.py,49,"self.stops.append(dict(run_id=RUN, tick=tick, uid=uid, pc=pc,"
+initial_state,BootstrapPool,__init__,asm_core/bootstrap.py,61,self.initial_state = state
+input_law,BootstrapPool,__init__,asm_core/bootstrap.py,62,self.input_law = input_law
+reference,BootstrapPool,__init__,asm_core/bootstrap.py,63,self.reference = reference
+_ran,BootstrapPool,_step,asm_core/bootstrap.py,74,self._ran = True
+capacity,BootstrapPool,profile_record,asm_core/bootstrap.py,96,"initial_program=""0"" * 44, capacity=self.capacity,"
+budget,BootstrapPool,profile_record,asm_core/bootstrap.py,97,"budget=self.budget, ttl=self.ttl,"
+ttl,BootstrapPool,profile_record,asm_core/bootstrap.py,97,"budget=self.budget, ttl=self.ttl,"
+step_fn,BootstrapPool,profile_record,asm_core/bootstrap.py,87,if self.step_fn is steps[0] or self.step_fn is steps[1]:
+step_fn,BootstrapPool,profile_record,asm_core/bootstrap.py,87,if self.step_fn is steps[0] or self.step_fn is steps[1]:
+step_fn,BootstrapPool,profile_record,asm_core/bootstrap.py,88,"law, reference = name, self.step_fn is steps[1]"
+input_law,BootstrapPool,profile_record,asm_core/bootstrap.py,94,"and law == self.input_law and reference == self.reference,"
+reference,BootstrapPool,profile_record,asm_core/bootstrap.py,94,"and law == self.input_law and reference == self.reference,"
+initial_state,BootstrapPool,profile_record,asm_core/bootstrap.py,95,"initial_state="""".join(map(str, self.initial_state)),"
+pair_only,DataflowLeasePool,__init__,asm_core/_bootstrap/dataflow_leases.py,13,"super().__init__(*a,**kw);self.pair_only=pair_only;self.soft_failures=soft_failures"
+soft_failures,DataflowLeasePool,__init__,asm_core/_bootstrap/dataflow_leases.py,13,"super().__init__(*a,**kw);self.pair_only=pair_only;self.soft_failures=soft_failures"
+pair_checked,DataflowLeasePool,__init__,asm_core/_bootstrap/dataflow_leases.py,14,self.pair_checked=0;self.soft_events=[]
+soft_events,DataflowLeasePool,__init__,asm_core/_bootstrap/dataflow_leases.py,14,self.pair_checked=0;self.soft_events=[]
+pair_only,DataflowLeasePool,_fetch_code,asm_core/_bootstrap/dataflow_leases.py,16,"if not self.pair_only:return super()._fetch_code(n,pc)"
+normalize_operands,DataflowLeasePool,_fetch_code,asm_core/_bootstrap/dataflow_leases.py,18,if not self.normalize_operands:return code
+pair_only,DataflowLeasePool,_instr_loop,asm_core/_bootstrap/dataflow_leases.py,30,if self.pair_only:
+pair_checked,DataflowLeasePool,_instr_loop,asm_core/_bootstrap/dataflow_leases.py,36,self.pair_checked=len(self.copy_checks)
+soft_failures,DataflowLeasePool,_instr_loop,asm_core/_bootstrap/dataflow_leases.py,37,if self.soft_failures and eligible and n.uid in self.nodes and n.fault:
+nodes,DataflowLeasePool,_instr_loop,asm_core/_bootstrap/dataflow_leases.py,26,n=self.nodes.get(uid)
+copy_checks,DataflowLeasePool,_instr_loop,asm_core/_bootstrap/dataflow_leases.py,31,for e in self.copy_checks[self.pair_checked:]:
+copy_checks,DataflowLeasePool,_instr_loop,asm_core/_bootstrap/dataflow_leases.py,36,self.pair_checked=len(self.copy_checks)
+nodes,DataflowLeasePool,_instr_loop,asm_core/_bootstrap/dataflow_leases.py,37,if self.soft_failures and eligible and n.uid in self.nodes and n.fault:
+pair_checked,DataflowLeasePool,_instr_loop,asm_core/_bootstrap/dataflow_leases.py,31,for e in self.copy_checks[self.pair_checked:]:
+soft_events,DataflowLeasePool,_instr_loop,asm_core/_bootstrap/dataflow_leases.py,38,"self.soft_events.append(dict(tick=t,uid=uid,pc=pc))"
+leases,DataflowLeasePool,_instr_loop,asm_core/_bootstrap/dataflow_leases.py,35,"self.leases.setdefault(key,set()).update(range(48+4*source_pc,52+4*source_pc))"
+local_next,LocalFlowPool,__init__,asm_core/_bootstrap/local_flow.py,14,self.local_next=local_next;self.relative_flow=relative_flow;self.normalize_operands=normalize_operands
+relative_flow,LocalFlowPool,__init__,asm_core/_bootstrap/local_flow.py,14,self.local_next=local_next;self.relative_flow=relative_flow;self.normalize_operands=normalize_operands
+normalize_operands,LocalFlowPool,__init__,asm_core/_bootstrap/local_flow.py,14,self.local_next=local_next;self.relative_flow=relative_flow;self.normalize_operands=normalize_operands
+boundary_flag,LocalFlowPool,__init__,asm_core/_bootstrap/local_flow.py,15,self.boundary_flag=boundary_flag;self.flow_events=[]
+flow_events,LocalFlowPool,__init__,asm_core/_bootstrap/local_flow.py,15,self.boundary_flag=boundary_flag;self.flow_events=[]
+normalize_operands,LocalFlowPool,_fetch_code,asm_core/_bootstrap/local_flow.py,18,if not self.normalize_operands:return code
+active_steps,LocalFlowPool,_instr_loop,asm_core/_bootstrap/local_flow.py,32,"pc,ptr=n.pc,n.ptr;self.active_steps[uid]+=1"
+nodes,LocalFlowPool,_instr_loop,asm_core/_bootstrap/local_flow.py,26,n=self.nodes.get(uid)
+boundary_flag,LocalFlowPool,_instr_loop,asm_core/_bootstrap/local_flow.py,36,if self.boundary_flag:
+flow_events,LocalFlowPool,_instr_loop,asm_core/_bootstrap/local_flow.py,47,"self.flow_events.append(dict(tick=t,uid=uid,op=op,arg=arg,pc=pc,ptr=ptr,"
+local_next,LocalFlowPool,_instr_loop,asm_core/_bootstrap/local_flow.py,30,"if not ((self.local_next and op==3) or (self.relative_flow and op in [7,8])):"
+relative_flow,LocalFlowPool,_instr_loop,asm_core/_bootstrap/local_flow.py,30,"if not ((self.local_next and op==3) or (self.relative_flow and op in [7,8])):"
+reg_source,LocalFlowPool,_instr_loop,asm_core/_bootstrap/local_flow.py,38,"self.reg_source[uid]=dict(tick=t,op=3,ptr=ptr,value=n.reg)"
+faults,LocalFlowPool,_instr_loop,asm_core/_bootstrap/local_flow.py,41,else:n.fault=True;self.faults+=1
+branches,LocalFlowPool,_instr_loop,asm_core/_bootstrap/local_flow.py,45,"hit=n.reg==0;self.branches.append((t,uid,hit,arg))"
+exploration_entry,ExplorationEntryPool,__init__,asm_core/_bootstrap/exploration_entry.py,12,"super().__init__(*a,**kw);self.exploration_entry=exploration_entry;self.exploration_entries=[]"
+exploration_entries,ExplorationEntryPool,__init__,asm_core/_bootstrap/exploration_entry.py,12,"super().__init__(*a,**kw);self.exploration_entry=exploration_entry;self.exploration_entries=[]"
+nodes,ExplorationEntryPool,_gate_node,asm_core/_bootstrap/exploration_entry.py,14,child=self.nodes.get(n.child)
+exploration_entry,ExplorationEntryPool,_gate_node,asm_core/_bootstrap/exploration_entry.py,17,eligible=bool(self.exploration_entry and not validated_incomplete
+validated,ExplorationEntryPool,_gate_node,asm_core/_bootstrap/exploration_entry.py,15,"validated_incomplete=bool(child and not child.live and (n.uid,n.child) in self.validated"
+exploration_entries,ExplorationEntryPool,_gate_node,asm_core/_bootstrap/exploration_entry.py,24,"self.exploration_entries.append(dict(tick=t,uid=n.uid,old_pc=old,new_pc=n.pc))"
+completion_entry,CompletionEntryPool,__init__,asm_core/_bootstrap/completion_entry.py,12,"super().__init__(*a,**kw);self.completion_entry=completion_entry;self.entries=[]"
+entries,CompletionEntryPool,__init__,asm_core/_bootstrap/completion_entry.py,12,"super().__init__(*a,**kw);self.completion_entry=completion_entry;self.entries=[]"
+nodes,CompletionEntryPool,_gate_node,asm_core/_bootstrap/completion_entry.py,14,child=self.nodes.get(n.child)
+completion_entry,CompletionEntryPool,_gate_node,asm_core/_bootstrap/completion_entry.py,15,eligible=bool(self.completion_entry and (n.fault or n.halt or not 0<=n.pc<11)
+entries,CompletionEntryPool,_gate_node,asm_core/_bootstrap/completion_entry.py,22,"self.entries.append(dict(tick=t,uid=n.uid,old_pc=old,new_pc=n.pc))"
+wrap_missing,CyclicConstructionPool,__init__,asm_core/_bootstrap/cyclic_construction.py,13,"super().__init__(*a,**kw);self.wrap_missing=wrap_missing;self.release_on_full=release_on_full"
+release_on_full,CyclicConstructionPool,__init__,asm_core/_bootstrap/cyclic_construction.py,13,"super().__init__(*a,**kw);self.wrap_missing=wrap_missing;self.release_on_full=release_on_full"
+wraps,CyclicConstructionPool,__init__,asm_core/_bootstrap/cyclic_construction.py,14,self.wraps=[];self.full_snapshots=[];self.full_seen=set()
+full_snapshots,CyclicConstructionPool,__init__,asm_core/_bootstrap/cyclic_construction.py,14,self.wraps=[];self.full_snapshots=[];self.full_seen=set()
+full_seen,CyclicConstructionPool,__init__,asm_core/_bootstrap/cyclic_construction.py,14,self.wraps=[];self.full_snapshots=[];self.full_seen=set()
+release_on_full,CyclicConstructionPool,active_key,asm_core/_bootstrap/cyclic_construction.py,17,if key and self.release_on_full and all(v is not None for v in self.nodes[n.child].mem):return None
+nodes,CyclicConstructionPool,active_key,asm_core/_bootstrap/cyclic_construction.py,17,if key and self.release_on_full and all(v is not None for v in self.nodes[n.child].mem):return None
+nodes,CyclicConstructionPool,_instr_loop,asm_core/_bootstrap/cyclic_construction.py,21,n=self.nodes.get(uid);child=self.nodes.get(n.child) if n else None
+wrap_missing,CyclicConstructionPool,_instr_loop,asm_core/_bootstrap/cyclic_construction.py,22,boundary=bool(self.wrap_missing and n and n.live and not n.fault and not n.halt
+nodes,CyclicConstructionPool,_instr_loop,asm_core/_bootstrap/cyclic_construction.py,26,if boundary and n.uid in self.nodes and n.ptr==92:
+nodes,CyclicConstructionPool,_instr_loop,asm_core/_bootstrap/cyclic_construction.py,21,n=self.nodes.get(uid);child=self.nodes.get(n.child) if n else None
+wraps,CyclicConstructionPool,_instr_loop,asm_core/_bootstrap/cyclic_construction.py,27,"self.wraps.append(dict(tick=t,uid=uid,child=child.uid,missing=[i for i,v in enumerate(child.mem) if v is None]))"
+nodes,CyclicConstructionPool,_step,asm_core/_bootstrap/cyclic_construction.py,31,for n in self.nodes.values():
+full_seen,CyclicConstructionPool,_step,asm_core/_bootstrap/cyclic_construction.py,32,if n.parent>=0 and n.uid not in self.full_seen and all(v is not None for v in n.mem):
+full_seen,CyclicConstructionPool,_step,asm_core/_bootstrap/cyclic_construction.py,33,"self.full_seen.add(n.uid);self.full_snapshots.append(dict(tick=t,uid=n.uid,program=n.mem[48:].copy()))"
+full_snapshots,CyclicConstructionPool,_step,asm_core/_bootstrap/cyclic_construction.py,33,"self.full_seen.add(n.uid);self.full_snapshots.append(dict(tick=t,uid=n.uid,program=n.mem[48:].copy()))"
+protection,ValidatedCopyLeases,__init__,asm_core/_bootstrap/validated_copy_leases.py,14,"super().__init__(*a,**kw);self.protection=protection;self.validated=set();self.leases={};self.blocks=[];self.checked=0"
+validated,ValidatedCopyLeases,__init__,asm_core/_bootstrap/validated_copy_leases.py,14,"super().__init__(*a,**kw);self.protection=protection;self.validated=set();self.leases={};self.blocks=[];self.checked=0"
+leases,ValidatedCopyLeases,__init__,asm_core/_bootstrap/validated_copy_leases.py,14,"super().__init__(*a,**kw);self.protection=protection;self.validated=set();self.leases={};self.blocks=[];self.checked=0"
+blocks,ValidatedCopyLeases,__init__,asm_core/_bootstrap/validated_copy_leases.py,14,"super().__init__(*a,**kw);self.protection=protection;self.validated=set();self.leases={};self.blocks=[];self.checked=0"
+checked,ValidatedCopyLeases,__init__,asm_core/_bootstrap/validated_copy_leases.py,14,"super().__init__(*a,**kw);self.protection=protection;self.validated=set();self.leases={};self.blocks=[];self.checked=0"
+checked,ValidatedCopyLeases,_instr_loop,asm_core/_bootstrap/validated_copy_leases.py,20,self.checked=len(self.copy_checks)
+copy_checks,ValidatedCopyLeases,_instr_loop,asm_core/_bootstrap/validated_copy_leases.py,17,for e in self.copy_checks[self.checked:]:
+copy_checks,ValidatedCopyLeases,_instr_loop,asm_core/_bootstrap/validated_copy_leases.py,20,self.checked=len(self.copy_checks)
+checked,ValidatedCopyLeases,_instr_loop,asm_core/_bootstrap/validated_copy_leases.py,17,for e in self.copy_checks[self.checked:]:
+validated,ValidatedCopyLeases,_instr_loop,asm_core/_bootstrap/validated_copy_leases.py,19,"self.validated.add((e['writer'],e['recipient']))"
+nodes,ValidatedCopyLeases,active_key,asm_core/_bootstrap/validated_copy_leases.py,22,"key=(n.uid,n.child);child=self.nodes.get(n.child)"
+validated,ValidatedCopyLeases,active_key,asm_core/_bootstrap/validated_copy_leases.py,23,return key if key in self.validated and child and not child.live else None
+protection,ValidatedCopyLeases,_fetch_code,asm_core/_bootstrap/validated_copy_leases.py,26,"if self.protection and key is not None:self.leases.setdefault(key,set()).update(range(48+4*pc,52+4*pc))"
+leases,ValidatedCopyLeases,_fetch_code,asm_core/_bootstrap/validated_copy_leases.py,26,"if self.protection and key is not None:self.leases.setdefault(key,set()).update(range(48+4*pc,52+4*pc))"
+protection,ValidatedCopyLeases,_gate_node,asm_core/_bootstrap/validated_copy_leases.py,30,if self.protection and key is not None:
+blocks,ValidatedCopyLeases,_gate_node,asm_core/_bootstrap/validated_copy_leases.py,35,"self.blocks.append(dict(tick=t,uid=n.uid,address=addr,old=n.mem[addr],new=val));return False"
+leases,ValidatedCopyLeases,_gate_node,asm_core/_bootstrap/validated_copy_leases.py,34,"if addr in self.leases.get(key,set()) and n.mem[addr]!=val:"
+trace,TraceCombined,__init__,asm_core/_bootstrap/verify_transfer.py,8,"super().__init__(*a,**kw);self.trace=[];self.reg_source={};self.copy_checks=[]"
+reg_source,TraceCombined,__init__,asm_core/_bootstrap/verify_transfer.py,8,"super().__init__(*a,**kw);self.trace=[];self.reg_source={};self.copy_checks=[]"
+copy_checks,TraceCombined,__init__,asm_core/_bootstrap/verify_transfer.py,8,"super().__init__(*a,**kw);self.trace=[];self.reg_source={};self.copy_checks=[]"
+provenance,TraceCombined,observe,asm_core/_bootstrap/verify_transfer.py,19,source=self.reg_source.get(uid);before=len(self.provenance)
+nodes,TraceCombined,observe,asm_core/_bootstrap/verify_transfer.py,13,n=self.nodes.get(uid)
+reg_source,TraceCombined,observe,asm_core/_bootstrap/verify_transfer.py,19,source=self.reg_source.get(uid);before=len(self.provenance)
+reg_source,TraceCombined,observe,asm_core/_bootstrap/verify_transfer.py,22,"self.reg_source[uid]=dict(tick=t,op=op,pc=pc,ptr=ptr,value=n.reg)"
+provenance,TraceCombined,observe,asm_core/_bootstrap/verify_transfer.py,23,if len(self.provenance)>before:
+provenance,TraceCombined,observe,asm_core/_bootstrap/verify_transfer.py,24,for e in self.provenance[before:]:
+trace,TraceCombined,observe,asm_core/_bootstrap/verify_transfer.py,27,"self.trace.append(dict(tick=t,uid=uid,pc=pc,op=op,arg=arg,ptr=ptr,reg=reg,child=child))"
+copy_checks,TraceCombined,observe,asm_core/_bootstrap/verify_transfer.py,25,"self.copy_checks.append(dict(tick=t,writer=uid,pc=pc,ptr=ptr,recipient=e['recipient'],"
+persistent,CombinedPool,__init__,asm_core/_bootstrap/combined_trial.py,9,"super().__init__(*a,**kw);self.persistent=persistent;self.reused=0"
+reused,CombinedPool,__init__,asm_core/_bootstrap/combined_trial.py,9,"super().__init__(*a,**kw);self.persistent=persistent;self.reused=0"
+persistent,CombinedPool,_instr_loop,asm_core/_bootstrap/combined_trial.py,13,if (self.persistent and n and n.live and not n.fault and not n.halt
+reused,CombinedPool,_instr_loop,asm_core/_bootstrap/combined_trial.py,16,n.pc+=1;self.reused+=1;self.active_steps[uid]+=1;self.allocation_attempts+=1
+allocation_attempts,CombinedPool,_instr_loop,asm_core/_bootstrap/combined_trial.py,16,n.pc+=1;self.reused+=1;self.active_steps[uid]+=1;self.allocation_attempts+=1
+nodes,CombinedPool,_instr_loop,asm_core/_bootstrap/combined_trial.py,12,n=self.nodes.get(uid);child=self.nodes.get(n.child) if n else None
+active_steps,CombinedPool,_instr_loop,asm_core/_bootstrap/combined_trial.py,16,n.pc+=1;self.reused+=1;self.active_steps[uid]+=1;self.allocation_attempts+=1
+nodes,CombinedPool,_instr_loop,asm_core/_bootstrap/combined_trial.py,12,n=self.nodes.get(uid);child=self.nodes.get(n.child) if n else None
+revivals,MutationRevivalPool,__init__,asm_core/_bootstrap/mutation_revival.py,12,"super().__init__(*a,**kw);self.revivals=[]"
+nodes,MutationRevivalPool,instruction_order,asm_core/_bootstrap/mutation_revival.py,18,u=self.nodes.get(uid)
+arm,MutationRevivalPool,instruction_order,asm_core/_bootstrap/mutation_revival.py,22,"fired=self._gate_node(u,t) if self.arm!='baseline' else False"
+gate_isa,MutationRevivalPool,instruction_order,asm_core/_bootstrap/mutation_revival.py,26,if not fired or self.gate_isa=='simultaneous':runnable.append(uid)
+revivals,MutationRevivalPool,instruction_order,asm_core/_bootstrap/mutation_revival.py,24,"self.revivals.append(dict(tick=t,uid=uid,old_pc=u.pc,was_fault=u.fault,was_halt=u.halt))"
+generic_triggers,DistributedGatePool,_gate_node,asm_core/_bootstrap/distributed_gate.py,27,self.generic_triggers += 1
+generic_changed,DistributedGatePool,_gate_node,asm_core/_bootstrap/distributed_gate.py,28,self.generic_changed += int(changed)
+generic_program_changes,DistributedGatePool,_gate_node,asm_core/_bootstrap/distributed_gate.py,29,self.generic_program_changes += int(changed and addr >= 48)
+generic_writes,DistributedGatePool,_gate_node,asm_core/_bootstrap/distributed_gate.py,30,"self.generic_writes.append(dict(tick=t,uid=u.uid,address=addr,old=old,new=val,"
+generic_writes,DistributedGatePool,_gate_node,asm_core/_bootstrap/distributed_gate.py,22,"commit = not self._veto_gate(len(self.generic_writes), t, u.uid, u.pc, addr, old, val,"
+arm,GatedPool,__init__,asm_core/_bootstrap/arms.py,79,self.arm = arm
+gate_isa,GatedPool,__init__,asm_core/_bootstrap/arms.py,84,self.gate_isa = gate_isa
+generic_writes,GatedPool,__init__,asm_core/_bootstrap/arms.py,85,self.generic_writes: List[dict] = []
+generic_triggers,GatedPool,__init__,asm_core/_bootstrap/arms.py,86,self.generic_triggers = 0
+skipped_isa,GatedPool,__init__,asm_core/_bootstrap/arms.py,87,self.skipped_isa = 0
+generic_changed,GatedPool,__init__,asm_core/_bootstrap/arms.py,88,self.generic_changed = 0
+generic_program_changes,GatedPool,__init__,asm_core/_bootstrap/arms.py,89,self.generic_program_changes = 0
+generic_triggers,GatedPool,_gate_node,asm_core/_bootstrap/arms.py,108,self.generic_triggers += 1
+skipped_isa,GatedPool,_gate_node,asm_core/_bootstrap/arms.py,109,self.skipped_isa += 1 if self.gate_isa == 'exclusive' else 0
+generic_changed,GatedPool,_gate_node,asm_core/_bootstrap/arms.py,113,self.generic_changed += 1
+arm,GatedPool,_gate_node,asm_core/_bootstrap/arms.py,96,"if not triggers(self.arm, u.pc, x):"
+arm,GatedPool,_gate_node,asm_core/_bootstrap/arms.py,102,commit = (self.arm != 'sham3' or addr < 48)
+generic_writes,GatedPool,_gate_node,asm_core/_bootstrap/arms.py,103,"if self._veto_gate(len(self.generic_writes), t, u.uid, u.pc, addr, old, val,"
+gate_isa,GatedPool,_gate_node,asm_core/_bootstrap/arms.py,109,self.skipped_isa += 1 if self.gate_isa == 'exclusive' else 0
+generic_program_changes,GatedPool,_gate_node,asm_core/_bootstrap/arms.py,115,self.generic_program_changes += 1
+generic_writes,GatedPool,_gate_node,asm_core/_bootstrap/arms.py,116,self.generic_writes.append({
+arm,GatedPool,_gate_node,asm_core/_bootstrap/arms.py,125,"'gate_policy': self.arm, 'pc_parity': u.pc % 2,"
+gate_isa,GatedPool,_gate_node,asm_core/_bootstrap/arms.py,126,"'native_slot_skipped': 1 if self.gate_isa == 'exclusive' else 0,"
+arm,GatedPool,instruction_order,asm_core/_bootstrap/arms.py,136,if self.arm == 'baseline':
+nodes,GatedPool,instruction_order,asm_core/_bootstrap/arms.py,140,if uid not in self.nodes:
+nodes,GatedPool,instruction_order,asm_core/_bootstrap/arms.py,142,u = self.nodes[uid]
+gate_isa,GatedPool,instruction_order,asm_core/_bootstrap/arms.py,149,if not fired or self.gate_isa == 'simultaneous':
+scheduler,FairPool,__init__,asm_core/_bootstrap/fairpool.py,24,self.scheduler = scheduler
+ttl,FairPool,__init__,asm_core/_bootstrap/fairpool.py,25,self.ttl = ttl
+scheduler_seed,FairPool,__init__,asm_core/_bootstrap/fairpool.py,26,self.scheduler_seed = scheduler_seed
+rng,FairPool,__init__,asm_core/_bootstrap/fairpool.py,27,self.rng = random.Random(scheduler_seed)
+alloc_band,FairPool,__init__,asm_core/_bootstrap/fairpool.py,28,self.alloc_band = {}
+nodes,FairPool,instruction_order,asm_core/_bootstrap/fairpool.py,31,ids = sorted(self.nodes)
+scheduler,FairPool,instruction_order,asm_core/_bootstrap/fairpool.py,32,if self.scheduler == 'uid':
+scheduler,FairPool,instruction_order,asm_core/_bootstrap/fairpool.py,34,if self.scheduler == 'round_robin':
+scheduler,FairPool,instruction_order,asm_core/_bootstrap/fairpool.py,37,if self.scheduler == 'shuffle':
+scheduler,FairPool,instruction_order,asm_core/_bootstrap/fairpool.py,40,raise ValueError(self.scheduler)
+rng,FairPool,instruction_order,asm_core/_bootstrap/fairpool.py,38,self.rng.shuffle(ids)
+ttl,FairPool,_step,asm_core/_bootstrap/fairpool.py,44,if self.ttl is not None:
+nodes,FairPool,_step,asm_core/_bootstrap/fairpool.py,45,for uid in sorted(list(self.nodes)):
+nodes,FairPool,_step,asm_core/_bootstrap/fairpool.py,46,u = self.nodes[uid]
+ttl,FairPool,_step,asm_core/_bootstrap/fairpool.py,47,if t - u.born >= self.ttl:
+nodes,FairPool,_step,asm_core/_bootstrap/fairpool.py,49,del self.nodes[uid]
+removed,FairPool,_step,asm_core/_bootstrap/fairpool.py,48,"self.removed.append((t, uid, u.gen, int(u.live), int(u.halt)))"
+_input_tape,Pool,__init__,asm_core/_bootstrap/pool.py,78,self._input_tape = tape
+capacity,Pool,__init__,asm_core/_bootstrap/pool.py,79,self.capacity = capacity
+budget,Pool,__init__,asm_core/_bootstrap/pool.py,80,self.budget = budget
+mode,Pool,__init__,asm_core/_bootstrap/pool.py,81,self.mode = mode
+step_fn,Pool,__init__,asm_core/_bootstrap/pool.py,82,self.step_fn = step_fn or candidate_step
+_ran,Pool,__init__,asm_core/_bootstrap/pool.py,83,self._ran = False
+_next_tick,Pool,__init__,asm_core/_bootstrap/pool.py,84,self._next_tick = 0
+_stepping,Pool,__init__,asm_core/_bootstrap/pool.py,85,self._stepping = False
+nodes,Pool,__init__,asm_core/_bootstrap/pool.py,86,"self.nodes: Dict[int, Node] = {"
+nextid,Pool,__init__,asm_core/_bootstrap/pool.py,90,self.nextid = len(founders)
+founders,Pool,__init__,asm_core/_bootstrap/pool.py,91,self.founders = len(founders)
+parent_map,Pool,__init__,asm_core/_bootstrap/pool.py,92,"self.parent_map: Dict[int, Tuple[int, int, int]] = {"
+events,Pool,__init__,asm_core/_bootstrap/pool.py,95,self.events: List[tuple] = []
+provenance,Pool,__init__,asm_core/_bootstrap/pool.py,96,self.provenance: List[dict] = []
+branches,Pool,__init__,asm_core/_bootstrap/pool.py,97,self.branches: List[tuple] = []
+denials,Pool,__init__,asm_core/_bootstrap/pool.py,98,self.denials = 0
+faults,Pool,__init__,asm_core/_bootstrap/pool.py,99,self.faults = 0
+allocation_attempts,Pool,__init__,asm_core/_bootstrap/pool.py,100,self.allocation_attempts = 0
+active_steps,Pool,__init__,asm_core/_bootstrap/pool.py,101,self.active_steps: collections.Counter = collections.Counter()
+max_nodes,Pool,__init__,asm_core/_bootstrap/pool.py,102,self.max_nodes = 0
+removed,Pool,__init__,asm_core/_bootstrap/pool.py,103,self.removed: List[tuple] = []
+selfwrites_all,Pool,__init__,asm_core/_bootstrap/pool.py,104,self.selfwrites_all: List[dict] = []
+seal_band,Pool,__init__,asm_core/_bootstrap/pool.py,105,self.seal_band: List[tuple] = []
+_input_tape,Pool,input_tape,asm_core/_bootstrap/pool.py,109,return self._input_tape
+nodes,Pool,_update_states,asm_core/_bootstrap/pool.py,120,for node in list(self.nodes.values()):
+step_fn,Pool,_update_states,asm_core/_bootstrap/pool.py,122,"node.mem[:48] = list(flat(self.step_fn(unpack(node.mem[:48]), ch)))"
+max_nodes,Pool,_instr_loop,asm_core/_bootstrap/pool.py,254,"self.max_nodes = max(self.max_nodes, len(self.nodes))"
+max_nodes,Pool,_instr_loop,asm_core/_bootstrap/pool.py,254,"self.max_nodes = max(self.max_nodes, len(self.nodes))"
+nodes,Pool,_instr_loop,asm_core/_bootstrap/pool.py,126,if uid not in self.nodes:
+nodes,Pool,_instr_loop,asm_core/_bootstrap/pool.py,128,u = self.nodes[uid]
+faults,Pool,_instr_loop,asm_core/_bootstrap/pool.py,133,self.faults += 1
+active_steps,Pool,_instr_loop,asm_core/_bootstrap/pool.py,135,self.active_steps[uid] += 1
+allocation_attempts,Pool,_instr_loop,asm_core/_bootstrap/pool.py,140,self.allocation_attempts += 1
+nextid,Pool,_instr_loop,asm_core/_bootstrap/pool.py,144,j = self.nextid
+nextid,Pool,_instr_loop,asm_core/_bootstrap/pool.py,145,self.nextid += 1
+nodes,Pool,_instr_loop,asm_core/_bootstrap/pool.py,254,"self.max_nodes = max(self.max_nodes, len(self.nodes))"
+capacity,Pool,_instr_loop,asm_core/_bootstrap/pool.py,141,if len(self.nodes) >= self.capacity:
+denials,Pool,_instr_loop,asm_core/_bootstrap/pool.py,142,self.denials += 1
+nodes,Pool,_instr_loop,asm_core/_bootstrap/pool.py,146,"self.nodes[j] = Node(j, uid, u.gen + 1, [None] * N, t, live=False)"
+parent_map,Pool,_instr_loop,asm_core/_bootstrap/pool.py,150,pa = self.parent_map[uid]
+parent_map,Pool,_instr_loop,asm_core/_bootstrap/pool.py,151,"self.parent_map[j] = (uid, pa[1], pa[2] + 1)"
+nodes,Pool,_instr_loop,asm_core/_bootstrap/pool.py,141,if len(self.nodes) >= self.capacity:
+events,Pool,_instr_loop,asm_core/_bootstrap/pool.py,149,"self.events.append(('ALLOC', t, uid, j))"
+alloc_band,Pool,_instr_loop,asm_core/_bootstrap/pool.py,153,self.alloc_band[j] = tuple(u.mem[48:])
+faults,Pool,_instr_loop,asm_core/_bootstrap/pool.py,157,self.faults += 1
+faults,Pool,_instr_loop,asm_core/_bootstrap/pool.py,164,self.faults += 1
+nodes,Pool,_instr_loop,asm_core/_bootstrap/pool.py,167,if u.child not in self.nodes:
+faults,Pool,_instr_loop,asm_core/_bootstrap/pool.py,169,self.faults += 1
+nodes,Pool,_instr_loop,asm_core/_bootstrap/pool.py,171,target = self.nodes[u.child]
+faults,Pool,_instr_loop,asm_core/_bootstrap/pool.py,176,self.faults += 1
+mode,Pool,_instr_loop,asm_core/_bootstrap/pool.py,180,if arg == 1 and self.mode == 'disabled':
+mode,Pool,_instr_loop,asm_core/_bootstrap/pool.py,182,if arg == 1 and self.mode == 'wrong_value':
+selfwrites_all,Pool,_instr_loop,asm_core/_bootstrap/pool.py,186,self.selfwrites_all.append({
+provenance,Pool,_instr_loop,asm_core/_bootstrap/pool.py,192,self.provenance.append({
+faults,Pool,_instr_loop,asm_core/_bootstrap/pool.py,218,self.faults += 1
+faults,Pool,_instr_loop,asm_core/_bootstrap/pool.py,213,self.faults += 1
+nodes,Pool,_instr_loop,asm_core/_bootstrap/pool.py,215,ch = self.nodes.get(u.child)
+events,Pool,_instr_loop,asm_core/_bootstrap/pool.py,226,"self.events.append(('BIRTH', t, uid, ch.uid, ch.gen,"
+alloc_band,Pool,_instr_loop,asm_core/_bootstrap/pool.py,228,"if hasattr(self, 'alloc_band') and ch.uid in self.alloc_band:"
+events,Pool,_instr_loop,asm_core/_bootstrap/pool.py,221,"self.events.append(('RESEAL_IGNORED', t, uid, ch.uid))"
+seal_band,Pool,_instr_loop,asm_core/_bootstrap/pool.py,229,self.seal_band.append(
+nodes,Pool,_instr_loop,asm_core/_bootstrap/pool.py,234,if u.child in self.nodes and self.nodes[u.child].live:
+nodes,Pool,_instr_loop,asm_core/_bootstrap/pool.py,236,del self.nodes[uid]
+faults,Pool,_instr_loop,asm_core/_bootstrap/pool.py,241,self.faults += 1
+nodes,Pool,_instr_loop,asm_core/_bootstrap/pool.py,234,if u.child in self.nodes and self.nodes[u.child].live:
+events,Pool,_instr_loop,asm_core/_bootstrap/pool.py,235,"self.events.append(('RECLAIM', t, uid))"
+faults,Pool,_instr_loop,asm_core/_bootstrap/pool.py,253,self.faults += 1
+alloc_band,Pool,_instr_loop,asm_core/_bootstrap/pool.py,230,"(ch.uid, self.alloc_band[ch.uid] == tuple(ch.mem[48:])))"
+branches,Pool,_instr_loop,asm_core/_bootstrap/pool.py,247,"self.branches.append((t, uid, hit, arg))"
+_ran,Pool,step,asm_core/_bootstrap/pool.py,258,if self._ran:
+_stepping,Pool,step,asm_core/_bootstrap/pool.py,260,if self._stepping:
+_stepping,Pool,step,asm_core/_bootstrap/pool.py,266,self._stepping = True
+_next_tick,Pool,step,asm_core/_bootstrap/pool.py,273,self._next_tick += 1
+_stepping,Pool,step,asm_core/_bootstrap/pool.py,275,self._stepping = False
+_next_tick,Pool,step,asm_core/_bootstrap/pool.py,262,if type(t) is not int or t != self._next_tick:
+_ran,Pool,step,asm_core/_bootstrap/pool.py,270,self._ran = True
+_next_tick,Pool,step,asm_core/_bootstrap/pool.py,263,"raise ValueError(f""expected tick {self._next_tick}, got {t!r}"")"
+events,Pool,_step,asm_core/_bootstrap/pool.py,282,for e in self.events:
+nodes,Pool,_step,asm_core/_bootstrap/pool.py,279,"self._instr_loop(t, sorted(list(self.nodes)))"
+parent_map,Pool,_step,asm_core/_bootstrap/pool.py,283,if e[0] == 'ALLOC' and e[3] not in self.parent_map:
+parent_map,Pool,_step,asm_core/_bootstrap/pool.py,284,pa = self.parent_map[e[2]]
+parent_map,Pool,_step,asm_core/_bootstrap/pool.py,285,"self.parent_map[e[3]] = (e[2], pa[1], pa[2] + 1)"
+_ran,Pool,run,asm_core/_bootstrap/pool.py,293,self._ran = True
+_ran,Pool,run,asm_core/_bootstrap/pool.py,288,if self._ran or self._stepping or self._next_tick:
+_stepping,Pool,run,asm_core/_bootstrap/pool.py,288,if self._ran or self._stepping or self._next_tick:
+_next_tick,Pool,run,asm_core/_bootstrap/pool.py,288,if self._ran or self._stepping or self._next_tick:
+budget,Pool,run,asm_core/_bootstrap/pool.py,294,for t in range(self.budget):
+budget,Pool,run,asm_core/_bootstrap/pool.py,291,if self.input_tape is not None and len(self.input_tape) < self.budget:

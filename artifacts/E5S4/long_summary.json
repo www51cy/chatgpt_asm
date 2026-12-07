@@ -1,0 +1,329 @@
+{
+  "ticks": 65000,
+  "interval": 20000,
+  "committed_recovery_cut": 60000,
+  "recovered_suffix_ticks": 5000,
+  "final_sha256": "755384d40833087699e1938eb1dc75e5e305093311fa3ea7991f2dabf30b4ae9",
+  "events": [
+    [
+      "ALLOC",
+      0,
+      0,
+      1
+    ],
+    [
+      "BIRTH",
+      24270,
+      0,
+      1,
+      1,
+      [
+        0,
+        2,
+        0,
+        0,
+        1,
+        0,
+        2,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        2,
+        2,
+        1,
+        1,
+        0,
+        2,
+        0,
+        1,
+        1,
+        1,
+        0,
+        2,
+        1,
+        1,
+        2,
+        2,
+        0,
+        2,
+        1,
+        0,
+        1,
+        2
+      ]
+    ],
+    [
+      "ALLOC",
+      24273,
+      1,
+      2
+    ],
+    [
+      "RECLAIM",
+      28042,
+      0
+    ],
+    [
+      "BIRTH",
+      31720,
+      1,
+      2,
+      2,
+      [
+        2,
+        2,
+        0,
+        0,
+        1,
+        0,
+        2,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        2,
+        2,
+        1,
+        1,
+        0,
+        2,
+        0,
+        1,
+        1,
+        1,
+        0,
+        2,
+        1,
+        1,
+        2,
+        2,
+        0,
+        2,
+        0,
+        1,
+        2,
+        1
+      ]
+    ],
+    [
+      "ALLOC",
+      31723,
+      2,
+      3
+    ],
+    [
+      "RESEAL_IGNORED",
+      32074,
+      1,
+      2
+    ],
+    [
+      "RESEAL_IGNORED",
+      36330,
+      1,
+      2
+    ],
+    [
+      "BIRTH",
+      38387,
+      2,
+      3,
+      3,
+      [
+        0,
+        2,
+        2,
+        0,
+        1,
+        0,
+        2,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        2,
+        2,
+        1,
+        1,
+        0,
+        2,
+        0,
+        1,
+        1,
+        1,
+        0,
+        2,
+        1,
+        1,
+        2,
+        2,
+        0,
+        2,
+        0,
+        1,
+        0,
+        2
+      ]
+    ],
+    [
+      "RECLAIM",
+      40715,
+      2
+    ],
+    [
+      "ALLOC",
+      40715,
+      3,
+      4
+    ]
+  ],
+  "removed": [
+    [
+      64270,
+      1,
+      1,
+      1,
+      0
+    ]
+  ],
+  "fields": 74,
+  "measurement": [
+    {
+      "label": "capture",
+      "next_tick": 20000,
+      "seconds": 1.108,
+      "peak_rss_kib": 232368,
+      "bytes": 33136957
+    },
+    {
+      "label": "capture",
+      "next_tick": 40000,
+      "seconds": 3.027,
+      "peak_rss_kib": 567912,
+      "bytes": 138917727
+    },
+    {
+      "label": "capture",
+      "next_tick": 60000,
+      "seconds": 4.541,
+      "peak_rss_kib": 784576,
+      "bytes": 287675368
+    },
+    {
+      "label": "capture",
+      "next_tick": 65000,
+      "seconds": 2.456,
+      "peak_rss_kib": 784576,
+      "bytes": 291537615
+    },
+    {
+      "label": "committed_replay",
+      "next_tick": 65000,
+      "seconds": 3.504,
+      "peak_rss_kib": 1185288,
+      "bytes": 291537615
+    },
+    {
+      "label": "recovered_5000_suffix",
+      "next_tick": 65000,
+      "seconds": 3.419,
+      "peak_rss_kib": 1185288,
+      "bytes": 291537615
+    },
+    {
+      "label": "full_delta_replay",
+      "next_tick": 65000,
+      "seconds": 2.077,
+      "peak_rss_kib": 1185288,
+      "bytes": 291537842
+    }
+  ],
+  "total_seconds": 25.676,
+  "checkpoints": [
+    {
+      "file": "checkpoint_next_000000000000.json",
+      "next_tick": 0,
+      "sha256": "6e036c85e7f1612018b89cf64dccc5149e461cda8f979ed144e0d3cc7f94aa91"
+    },
+    {
+      "file": "checkpoint_next_000000020000.json",
+      "next_tick": 20000,
+      "sha256": "5ef4abb58bea9af7b9679bcd7e48558a2f925ac9093dcf4747e37081827d47e6"
+    },
+    {
+      "file": "checkpoint_next_000000040000.json",
+      "next_tick": 40000,
+      "sha256": "5842f8f4dc440aab14563d5dba173e55bc4d3a2af5ae61f145a9235607e5a878"
+    },
+    {
+      "file": "checkpoint_next_000000060000.json",
+      "next_tick": 60000,
+      "sha256": "5dbb81557aff481e7bae492f3d40a65656cf343f77df3c9f63b78c091ebf50c8"
+    }
+  ],
+  "segments": [
+    {
+      "file": "delta_000000000000_000000020000.csv",
+      "from_next_tick": 0,
+      "rows": 4,
+      "sha256": "7d4530c6b1d9ad7ac9e7d7e5ce7ea96618751bf41c09726dc80dd0bbbd108ba1",
+      "to_next_tick": 20000
+    },
+    {
+      "file": "delta_000000020000_000000040000.csv",
+      "from_next_tick": 20000,
+      "rows": 36,
+      "sha256": "f731d33a7c3716ba7aec282ce42bdbd362a0e480831a3cc4650b2986807243ea",
+      "to_next_tick": 40000
+    },
+    {
+      "file": "delta_000000040000_000000060000.csv",
+      "from_next_tick": 40000,
+      "rows": 258,
+      "sha256": "474863f42fbdf7fb6f2097a0dd276c07fa74911e749fad47579540928a578f97",
+      "to_next_tick": 60000
+    },
+    {
+      "file": "delta_000000060000_000000065000.csv",
+      "from_next_tick": 60000,
+      "rows": 25,
+      "sha256": "1dfb43ddd449e175f1dfadc8fb7cc3ae351904b7f27a0ccf60c81be8272f8caa",
+      "to_next_tick": 65000
+    }
+  ],
+  "input_sha256": "f11e5d7bfdc9a4b1f38419e68f322347df997530c2adc1bb036f0cdf4d806bf3"
+}

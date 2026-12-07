@@ -1,0 +1,59 @@
+{
+  "checkpoint_every": 20000,
+  "checkpoints": [
+    {
+      "file": "checkpoint_next_000000000000.json",
+      "next_tick": 0,
+      "sha256": "6e036c85e7f1612018b89cf64dccc5149e461cda8f979ed144e0d3cc7f94aa91"
+    },
+    {
+      "file": "checkpoint_next_000000020000.json",
+      "next_tick": 20000,
+      "sha256": "5ef4abb58bea9af7b9679bcd7e48558a2f925ac9093dcf4747e37081827d47e6"
+    },
+    {
+      "file": "checkpoint_next_000000040000.json",
+      "next_tick": 40000,
+      "sha256": "5842f8f4dc440aab14563d5dba173e55bc4d3a2af5ae61f145a9235607e5a878"
+    },
+    {
+      "file": "checkpoint_next_000000060000.json",
+      "next_tick": 60000,
+      "sha256": "5dbb81557aff481e7bae492f3d40a65656cf343f77df3c9f63b78c091ebf50c8"
+    }
+  ],
+  "current_next_tick": 65000,
+  "run_id": "E5S4-T3",
+  "schema": "asm-incremental-checkpoint-v1",
+  "segments": [
+    {
+      "file": "delta_000000000000_000000020000.csv",
+      "from_next_tick": 0,
+      "rows": 4,
+      "sha256": "7d4530c6b1d9ad7ac9e7d7e5ce7ea96618751bf41c09726dc80dd0bbbd108ba1",
+      "to_next_tick": 20000
+    },
+    {
+      "file": "delta_000000020000_000000040000.csv",
+      "from_next_tick": 20000,
+      "rows": 36,
+      "sha256": "f731d33a7c3716ba7aec282ce42bdbd362a0e480831a3cc4650b2986807243ea",
+      "to_next_tick": 40000
+    },
+    {
+      "file": "delta_000000040000_000000060000.csv",
+      "from_next_tick": 40000,
+      "rows": 258,
+      "sha256": "474863f42fbdf7fb6f2097a0dd276c07fa74911e749fad47579540928a578f97",
+      "to_next_tick": 60000
+    },
+    {
+      "file": "delta_000000060000_000000065000.csv",
+      "from_next_tick": 60000,
+      "rows": 25,
+      "sha256": "1dfb43ddd449e175f1dfadc8fb7cc3ae351904b7f27a0ccf60c81be8272f8caa",
+      "to_next_tick": 65000
+    }
+  ],
+  "start_next_tick": 0
+}

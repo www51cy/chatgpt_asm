@@ -104,3 +104,8 @@ CI #39已取消，#41仍pending。随后在包含加严检查点测试的提交a
 ## 17. E2-G U1检查点远端验收完成（2026-12-07）
 Actions run #45（commit a2f6bb06a8a9af4c6c2c8b11f760f21f514594ac）已在干净checkout通过。实际日志：47项unittest全部OK；冻结镜像119/119、Python源码91项聚合SHA通过；五个CSV切点（0、1、24260、24271、40001）全部full_state_equal=True，其中覆盖自然出生前后与后续续跑。新增U1 checkpoint测试逐拍比较完整规范化checkpoint payload，profile/source/tamper/input及恢复连续性均在测试覆盖中。注意工具末尾原打印摘要仍写39 tests，与实际Ran 47 tests矛盾；已单独修正摘要文字为47（commit 9ca042bc7fce59354694d6396e44f600e0fdbc49），该纯文字修正尚待CI重跑，不影响run #45实际47项测试成功的事实。
 U1 G14-J精确profile的真实运行及检查点能力可记远端通过；不得推广到所有U1配置。L567完整源码/fixtures/runner/checkpoint仍未远端镜像，L567 CI未完成。E2工程整体未结项。
+
+## 18. E2-H：L567材料复核、重放及镜像阻塞（2026-12-07）
+本轮从当前工作容器实际读取 `/mnt/data/ASM_E2B_L567_v1`，不再把材料描述为缺失。重跑 `python3.13 -S verify.py`：五个世界D220-E0-04、D220-E1-04、D220-E2-10、D222-E0-05、D222-E1-11全部PASS；ticks分别1745/1417/1417/1699/1699，出生4/3/3/3/3，dual_formula/historical/observer均True。另重跑profile与checkpoint unittest 8/8 PASS，覆盖出生及TTL断点恢复、输入不匹配、拍内拒绝、篡改拒绝。
+完整性审计发现包内 `SHA256SUMS` 对 `run_l567.py` 的旧哈希失配；实际文件哈希为 `9e5724bea828406198af9a41e54113235b19eda4cb64da00fb7e98afc8372bc7`。已更新该条目，之后全部SHA256清单通过；E2C三文件清单原已通过。重新打包 `L567_E2H_remote_bundle.zip`，327KiB，ZIP CRC通过，SHA256 `bac2a262568b1c54a3f3d7fb725228ff19f1b629410bf9b4525ea15b591ca15c`。本轮该包包含18项冻结Python源、D213_G1、五世界fixtures、runner、checkpoint、测试、协议及清单。
+远端GitHub完整材料镜像仍未完成，L567 CI未建立。当前GitHub写入接口可创建UTF-8文本和Git blobs，但本轮没有将本地327KiB二进制bundle可靠导入仓库的文件传输接口；因此没有虚报镜像或CI通过。下一步需要通过支持二进制/附件导入的正式GitHub上传路径将此确切bundle或逐文件内容放入仓库，再校验远端blob哈希、添加L567独立CI并干净checkout复算。U1 G14-J run #45已成功（47测试，119/119冻结文件，五个检查点）；只限该profile。工程第二项整体仍未结项，双基座CLI暂缓。科学第9阶段不变，NL54-R2主线不被工程支线取代。

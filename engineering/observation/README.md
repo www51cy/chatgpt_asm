@@ -16,3 +16,15 @@ ASM_G14J_SOURCE_ROOT=/path/to/G14J_FROZEN_CORE PYTHONPATH=engineering/observatio
 The test imports the repository's state-matrix interface and the exact frozen engine source. The frozen source tree is currently locally available but not fully mirrored in this repository, so this test is not yet clean-clone reproducible from GitHub alone.
 
 See `E5_PHASE_OBSERVER_REPORT.md`, `E5_GATE_TTL_REPORT.md`, `artifacts/E5/raw/`, and `artifacts/E5/raw/gate_ttl/` for the verified snapshots.
+
+
+## E5-S real-machine integration tests
+
+- `test_g14j_transition_stream.py`: captures the actual tick-106 `post_ttl` → `post_gate` transition on G14-J T3 and verifies address 76 (0→1), fault recovery and PC movement in streamed transition rows.
+- `test_g14j_incremental_checkpoint.py`: runs the exact G14-J T3 path for 80 ticks, writes 25-tick-bounded checkpoint/delta segments, replays to an exact checkpoint, restores a fresh identical observer pool and verifies 40 subsequent ticks state-for-state.
+
+Run with the exact frozen source root:
+
+```bash
+ASM_G14J_SOURCE_ROOT=/path/to/G14J_FROZEN_CORE PYTHONPATH=engineering/observation:engineering/interfaces python -m unittest -v engineering.observation.test_g14j_transition_stream engineering.observation.test_g14j_incremental_checkpoint
+```

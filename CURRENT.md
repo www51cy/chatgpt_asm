@@ -4,12 +4,10 @@
 
 ## 当前工程任务：L567/D222/G1-C4 冻结基座源码入库与独立验证
 
-**状态：部分镜像，缺原始材料。** 在工程分支提交 `b6218f2041c4b6c36858f272de9f077fa84e04bc` 读回 [镜像目录](bases/L567/D222/G1-C4/)，核对了 5 个已提交源码文件的 Git blob 标识。批准包记录含 18 个冻结源文件，仍缺 13 个。Python 3.13.5 加载 `D213_G1.py` 实测报 `ModuleNotFoundError: No module named 'asm_vm.arms'`。
-
-- **必需原件**：`L567_E2J_remote_bundle_v3.zip`，预期 SHA256 为 `bad7a1a19921a6e9a6c375e495a8512d5bf911543b8fe6b8c0aa80692705d700`。历史记录中的 `/mnt/data/L567_E2J_remote_bundle_v3.zip` 在当前环境不可见，工作区、共享下载目录及仓库的 Releases 和 Actions artifacts 中未找到该包。
-- **已确认缺件**：`frozen/asm_vm/arms.py`、`fixtures/worlds.json`、`run_l567.py`、`checkpoint_l567.py`、`profiles.py`、`verify.py`、`test_profiles.py`、`test_checkpoint_l567.py`、`FROZEN.sha256`、`SHA256SUMS`。完整文件名以批准包清单为准。
-- **待验收**：原包及逐文件 SHA256，D220-E0-04、D220-E1-04、D220-E2-10、D222-E0-05、D222-E1-11 五世界复算，profile 和检查点测试，以及工程分支干净 checkout 上的 L567 专属 Actions job。[已核对的绿色 Actions](https://github.com/www51cy/chatgpt_asm/actions/runs/47819629440) 仅执行 U1 G14-J job。第 23 节的五世界与 8 项测试属于历史执行记录。
-- 本轮工程核查未产生新的动力学或科学阶段证据。
+- **来源核验**：对上传的 `L567_E2J_remote_bundle_v3.zip` 实测 SHA256 为 `bad7a1a19921a6e9a6c375e495a8512d5bf911543b8fe6b8c0aa80692705d700`，ZIP CRC 通过。压缩包实际含 33 个文件及 4 个目录条目。[包内清单](bases/L567/D222/G1-C4/SHA256SUMS) 32/32、[冻结源码清单](bases/L567/D222/G1-C4/FROZEN.sha256) 18/18 通过。更早的 D225 恢复原包核验属于[历史记录](artifacts/E2B_L567/REPORT.md)。
+- **独立复算**：Python 3.13.5 在新解压目录运行，D220-E0-04、D220-E1-04、D220-E2-10、D222-E0-05、D222-E1-11 全部通过。候选公式、参考公式、历史记录及启用 CSV 观察的运行一致；生成的 [verification.json](bases/L567/D222/G1-C4/results/verification.json) 与批准包结果逐字节一致。五世界合计每套 7977 拍，观察输出 24277 行。
+- **自动测试**：8/8 通过。D220-E0-04 在拍游标 281、282、566、567、568 恢复后逐拍比较完整状态，覆盖出生及 TTL 移除边界。恢复由 `checkpoint_l567.py` 直接提供，现有 `profiles.py` 仍拒绝经注册表调度 L567 检查点。
+- **远端验收**：批准包逐文件镜像已进入工程分支。新增 [L567 专属 Actions job](.github/workflows/engineering-verify.yml)，待核对干净 checkout 的 SHA256、复算与测试结果。该工程验证限于精确 profile 和历史五世界，未产生新的科学阶段证据。
 
 ## 1. 北极星与科研方法
 固定元法则、持续输入与资源，规则等于内容；机器内生形成、保持、复用、重组有效加工机制，改变后继生成条件，最终开放进化。工程主动构造真实机器；科学在冻结物理下独立验证；数学从真实计算中提取、证明、反证并反馈工程。先机器，后谱系。外部科研能力增长不等于机器内部机制积累。冻结是控制变量，不是正确性保证。
@@ -48,7 +46,7 @@ E5-S9关键事实：自然门写39011使PC6的SEAL成为NEXT；40719执行语义
 
 ## 4. 机器、工程、数学现状
 - U1：独立冻结 G14-J historical-bootstrap-path-b，source pin 510d1520f；[119项原始文件](bases/U1/G14J)及[SHA256](bases/U1/G14J_mirror.sha256)已镜像。92格=48状态+44程序，11条四格指令；真实继承链、资源及执行顺序见[源码审计](engineering/audits/U1_E1_SOURCE_AUDIT.md)。不能推广到全部U1变体。
-- L567：独立冻结，仍为优先自然研究基座。D222/G1-C4 已部分镜像，当前独立运行受缺件阻塞。见上文「当前工程任务」。U1 的 NL54 是既有自然见证的专项审计。
+- L567：独立冻结，仍为优先自然研究基座。D222/G1-C4 已导入批准的 v3 镜像并通过本地独立运行验证，远端验收见上文。见上文「当前工程任务」。U1 的 NL54 是既有自然见证的专项审计。
 - E1—E5：状态矩阵、Unicode输入、事件、运行关系、真实阶段观察、JSON/CSV检查点及矩阵数学原型。见[工程](engineering/README.md)、[接口](engineering/interfaces/README.md)、[数学程序](mathematics/matrix_ops.py)、[E4-I日志](artifacts/E4I/selfcontained_replay.log)。历史运行39项测试+五断点通过；163项复算文件身份核验记录见[清单](artifacts/E4I/verified_git_blobs.tsv)。真正远端干净克隆仍未执行。
 - E5-S4：[报告](artifacts/E5S4/REPORT.md)，65000拍恢复通过，但重复完整历史存储291.54 MB，未解决增长。
 - E5-S5/S6：分别验证外置观察历史、已消费历史；联合适配、真实进程终止/断电恢复、整体资源有界性未验收。

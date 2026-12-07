@@ -34,3 +34,34 @@ jobs:
 
       - name: Verify mirrored frozen source, interfaces, mathematics and five-cut CSV checkpoint replay
         run: python tools/verify_g14j_e4i.py
+
+  l567-frozen-profile:
+    name: Frozen L567 D222 G1-C4 / Python 3.13.5
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: bases/L567/D222/G1-C4
+    steps:
+      - name: Checkout exact commit
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set exact Python runtime
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13.5"
+
+      - name: Verify approved bundle manifest and frozen mirror
+        run: |
+          sha256sum --strict -c SHA256SUMS
+          sha256sum --strict -c FROZEN.sha256
+
+      - name: Replay five historical worlds and compare archived results
+        run: |
+          python -B -S verify.py
+          sha256sum --strict -c SHA256SUMS
+
+      - name: Test profile dispatch and full-state checkpoint restore
+        run: python -B -S -m unittest -v test_profiles test_checkpoint_l567

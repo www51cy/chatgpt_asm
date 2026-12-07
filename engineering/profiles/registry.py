@@ -15,7 +15,7 @@ PROFILES = {
     "L567/D222/G1-C4": Profile("L567/D222/G1-C4", "run", "run_l567.py", 92, 48, 44, False),
     "U1/G14-J/historical-bootstrap-path-b": Profile(
         "U1/G14-J/historical-bootstrap-path-b", "run",
-        "engineering/adapters/u1_g14j.py", 92, 48, 44, False),
+        "engineering/adapters/u1_g14j.py", 92, 48, 44, True),
 }
 
 def resolve_profile(name: str, *, operation: str = "run") -> Profile:

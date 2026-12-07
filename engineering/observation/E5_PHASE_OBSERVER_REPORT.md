@@ -59,3 +59,17 @@ This establishes a real-path observer integration for this exact G14-J class, MR
 ## Decision
 
 E5 phase-observer prototype: PASS within the stated scope. E5 as a whole remains open: stream output, phase-delta normalization, bounded incremental checkpoints, and clean-clone source integration remain. U1 and L567 remain frozen and separate; NL54 remains paused pending engineering integration.
+
+
+## Full 160,000-tick gate/TTL boundary coverage
+
+A second integration test now runs the exact G14-J T3 tape for the full 160,000 ticks. It emits and validates 800,000 phase callbacks (five per tick), with the first changed gate write and first TTL removal captured as raw CSV snapshots.
+
+- First changed gate write: tick 106, UID 0, address 76, 0 → 1.
+- Parent state transitions from PC=11/fault=1 at post_ttl to PC=0/fault=0 at post_gate, then PC=1 after ISA.
+- First TTL removal: tick 64,270, UID 1 absent from the post_ttl execution matrix.
+- Three births: 24,270; 31,720; 38,387. Three TTL removals: 64,270; 78,387; 80,715.
+- events, copy_writes and removed SHA256 fingerprints match the archived 160k T3 baseline; generic_writes count is 3,767.
+- Eighteen gate/TTL phase CSV files are committed individually under `artifacts/E5/raw/gate_ttl/`; remote SHA256 verification is 18/18.
+
+See `E5_GATE_TTL_REPORT.md` for exact fingerprints, scope and limits.

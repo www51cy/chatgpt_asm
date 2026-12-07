@@ -7,7 +7,7 @@
 - **E1：** 对上传的U1来源路径（G14-J / M6c16-A `historical-bootstrap-path-b`）恢复92-trit单元、节点执行字段、有效继承链、输入律、实际门写及单拍顺序。详见 `audits/U1_E1_SOURCE_AUDIT.md`。
 - **E2：** 建立只读92格矩阵/CSV原型，包含输入、内存、执行状态和原始事件。
 - **E3：** 由`state_runtime.py`补齐所检查路径的全局运行配置、MRO/RNG/输入游标、稀疏动态关系及全部list/dict/set观察账本导出。T3边界快照为48条runtime、41条relations、61,643条ledger记录；配对运行导出一致。
-- **E4：** `checkpoint.py`完成版本化JSON检查点、SHA256完整性、严格类/MRO/配置校验及恢复。G14-J T3在tick 24,270后检查点恢复，继续至160,000拍，逐拍状态及最终所有导出账本一致。检查点31.76MB。
+- **E4：** 保留两条独立检查点实现：`engineering/interfaces/checkpoint.py`为版本化JSON检查点，已有tick24,270恢复后续算至160,000拍的证据；`engineering/checkpoints/g14j/checkpoint.py`为CSV完整状态检查点，五个断点、2,112拍续算5/5通过。两者不混称为同一格式。
 
 ## E5：真实阶段观察原型（限定G14-J）
 - 新增 `observation/phase_observer.py`，在真实G14-J DriftProbe MRO的五个方法边界回调：状态律后、TTL后、门写后、ISA后、整拍后。
@@ -17,7 +17,7 @@
 - 测试只证明该G14-J MRO/T3窗口；不是所有U1/L567的通用观察器。E5整体尚未完成。
 
 ## 下一步
-- **E5续项：** 流式输出、阶段delta标准化、有界增量检查点；增加TTL实际删除与其他门触发窗口覆盖。
+- **E5续项：** 流式输出、阶段delta标准化、有界增量检查点；增加更多TTL删除、门写触发及其他MRO窗口覆盖。
 - **E6：** 将矩阵与关系数据接入数学分析接口，形成可追溯的状态、变化、可达性和组织关系研究。
 - **E4-I：** 仍需将精确冻结运行时依赖镜像到远端并完成干净克隆复算；原始E3/E4归档文件镜像也仍不完整。
 

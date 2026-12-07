@@ -8,7 +8,7 @@
 - [工程主线](engineering/README.md)
 - [U1计算结构审计](engineering/audits/U1_E1_SOURCE_AUDIT.md)
 - [CSV与状态矩阵接口](engineering/interfaces/README.md)
-- [冻结基座](bases/README.md)
+- [冻结基座与权威源码位置](bases/README.md)（U1已镜像；L567目标路径及状态明确登记）
 - [科研主线](science/README.md)
 - [演进裁决](decisions/README.md)
 - [执行工具](tools/README.md)

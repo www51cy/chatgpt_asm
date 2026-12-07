@@ -76,3 +76,7 @@ E5-S9关键事实：自然门写39011使PC6的SEAL成为NEXT；40719执行语义
 
 ## 11. E2-B L567 独立运行（本轮）
 [实测报告](artifacts/E2B_L567/REPORT.md)。原始包已取得，294/294哈希通过；五个历史世界双公式完整复算一致；18项冻结源码及五条输入独立提取，本地独立入口与CSV观察验证5/5，7977拍/每套、24277矩阵行。上一轮缺包阻塞解除。完整本地专项包 ASM_E2B_L567_independent_partial_v1.zip，SHA256见报告。尚未迁入远端源码/输入、未实现直接检查点恢复与共享双基座入口、L567 CI未运行。下一轮优先复用现有U1接口实现L567显式适配并验证出生/TTL断点、远端独立复算。保持科学第9阶段未通过，NL54-R2仍为U1科研任务，L567优先自然研究地位不变。
+
+## 12. E2-C 显式双基座profile登记（部分完成）
+新增 `engineering/profiles/registry.py` 与测试。登记精确L567/D222/G1-C4可运行profile；U1/G14-J目前仅登记为verify-only，防止把CI验证器误当自然运行入口。未知profile、跨基座回退及L567检查点请求明确拒绝。L567本地profile注册测试4/4通过，五世界原始双公式/CSV复验5/5仍通过。
+本轮本地包 ASM_E2C_dual_profile_registry_partial_v1.zip，SHA256 7b47d4fa867d3cac047bf2aebd3ab6b5ff49ed3982b1ffba5c947384c4faaba2。此为部分工程产物，不代表共享状态矩阵、双基座统一CLI或L567 checkpoint已经实现。直接恢复仍待开发；L567源码/fixtures尚未完整远端镜像，L567 CI未通过/未运行。下一步为L567严格断点恢复、U1真正run adapter和共用矩阵导出后，再做双profile CI。

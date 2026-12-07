@@ -96,3 +96,7 @@ E2-E上一轮U1真实运行适配器扩展已由GitHub Actions #31实测成功�
 新增 `engineering/adapters/u1_checkpoint.py`：在既有通用检查点模块之上增加精确G14-J profile与冻结源manifest SHA绑定，包装完整pool/Node/RNG/input cursor检查点；restore重建精确BootstrapPool并拒绝profile/source/tamper/input不匹配。新增连续运行逐拍全状态对照和篡改拒绝测试。Profile registry将U1/G14-J标记checkpoint=true，但只适用于此精确profile，不是通用U1。
 E2-F CI run #39（commit 493293505af8195f726ea8d1bad9b971cca673f3）已触发，结果待定；在取得Actions成功前，U1检查点只记为代码已提交、远端验收待定。L567的D222/G1-C4冻结源码/fixtures/runner/checkpoint适配器仍未完整镜像到远端，L567 CI未建成；本轮不得以U1的通过替代L567验收。
 下一步：先核验run #39结果及逐拍恢复测试；若失败按日志修复。然后完成L567精确包的最小必要源码、fixtures、runner、checkpoint与SHA清单远端镜像，添加独立L567 CI。若无法将原始材料安全、逐字节地镜像，保持阻塞并明确列出需补的准确材料，不以二手摘要或重建代码代替。双基座统一CLI仍暂缓。
+
+## 16. E2-F U1检查点独立审查加严（2026-12-07）
+复核U1冻结源码的profile_record，确认source_pin=510d1520f及profile标识与wrapper约束相符。发现初版测试比较的全状态投影仍是手工子集，已加严：测试现在对两条运行分支每个tick调用同一精确源码检查点捕获器，比较完整规范化payload（Pool所有受支持字段、Node、关系/账本、RNG、配置、输入游标、MRO及step身份），而非仅比较人工挑选的状态字段。篡改拒绝测试保留。
+CI #39已取消，#41截至本轮查询仍pending且jobs接口未返回job，不计通过。加严测试提交4de28212030af41518812ee4ed1bdc6ef2445cf6后，未观察到对应Actions运行记录；故远端检查点验收仍待真实CI结果。U1真实运行适配器的#31 success仍有效。L567远端镜像和CI未完成。下一步只接受完整检查点payload逐拍相等且Actions成功作为U1 checkpoint验收；随后再处理L567远端材料镜像。

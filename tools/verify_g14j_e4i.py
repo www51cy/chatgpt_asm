@@ -25,6 +25,7 @@ TESTS = [
     'engineering.observation.test_g14j_incremental_checkpoint',
     'mathematics.test_matrix_ops',
     'engineering.adapters.test_u1_g14j',
+    'engineering.adapters.test_u1_checkpoint',
     'engineering.profiles.test_registry',
 ]
 

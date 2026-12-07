@@ -39,7 +39,7 @@ E5-S9关键事实：自然门写39011使PC6的SEAL成为NEXT；40719执行语义
 
 ## 4. 机器、工程、数学现状
 - U1：独立冻结 G14-J historical-bootstrap-path-b，source pin 510d1520f；[119项原始文件](bases/U1/G14J)及[SHA256](bases/U1/G14J_mirror.sha256)已镜像。92格=48状态+44程序，11条四格指令；真实继承链、资源及执行顺序见[源码审计](engineering/audits/U1_E1_SOURCE_AUDIT.md)。不能推广到全部U1变体。
-- L567：按既有裁决仍为优先自然研究基座，独立冻结；源码未迁入。U1的NL54是既有自然见证的专项审计，不替代L567优先地位。
+- L567：按既有裁决仍为优先自然研究基座，独立冻结；本轮本地恢复与独立运行通过（远端源码未迁入）。U1的NL54是既有自然见证的专项审计，不替代L567优先地位。
 - E1—E5：状态矩阵、Unicode输入、事件、运行关系、真实阶段观察、JSON/CSV检查点及矩阵数学原型。见[工程](engineering/README.md)、[接口](engineering/interfaces/README.md)、[数学程序](mathematics/matrix_ops.py)、[E4-I日志](artifacts/E4I/selfcontained_replay.log)。历史运行39项测试+五断点通过；163项复算文件身份核验记录见[清单](artifacts/E4I/verified_git_blobs.tsv)。真正远端干净克隆仍未执行。
 - E5-S4：[报告](artifacts/E5S4/REPORT.md)，65000拍恢复通过，但重复完整历史存储291.54 MB，未解决增长。
 - E5-S5/S6：分别验证外置观察历史、已消费历史；联合适配、真实进程终止/断电恢复、整体资源有界性未验收。
@@ -73,3 +73,6 @@ E5-S9关键事实：自然门写39011使PC6的SEAL成为NEXT；40719执行语义
 本轮只推进现有工程，不改冻结机器，不重复实现已存在CSV/矩阵/检查点模块。源码审查确认：E1–E5-S已有G14-J限定的只读92格矩阵、输入/事件/runtime/relations/ledger导出、五阶段观察、流式CSV、统一转移流、JSON/CSV检查点及增量重建；39/39测试和五切点历史结果来自已记录本地证据，不能泛化到所有U1/L567。
 新增 `.github/workflows/engineering-verify.yml`：PR、main/engineering分支push、手动触发；Python 3.13.5；运行 `python tools/verify_g14j_e4i.py`，该入口校验119项G14-J冻结镜像、工程/观察/GF(3)测试与五个CSV恢复切点。新增/更新工具与工程README记录准确范围。首次CI尝试在Ubuntu 26.04因runner未提供Python 3.13.5失败；已据日志改为Ubuntu 24.04。随后干净checkout的Actions run #8成功：119/119冻结文件哈希、39/39测试、五个CSV切点连续/恢复全状态一致。仅验收G14-J精确profile。
 本轮尚未形成跨基座通用机器run入口，也未实现L567 adapter。L567源码和直接依赖未迁入，不能用G14-J替代。下一步必须取得并核验L567准确冻结包，分别实现profile adapter，再建立显式拒绝未知/不匹配profile的统一CLI；另完成真实Actions运行、增量日志中断恢复和大账本压力测试。L567历史归档候选文件名：ASM_L567_mainline_recovery_D225v10_complete_v1(1).zip，需收到文件后验证名称、哈希和内容。
+
+## 11. E2-B L567 独立运行（本轮）
+[实测报告](artifacts/E2B_L567/REPORT.md)。原始包已取得，294/294哈希通过；五个历史世界双公式完整复算一致；18项冻结源码及五条输入独立提取，本地独立入口与CSV观察验证5/5，7977拍/每套、24277矩阵行。上一轮缺包阻塞解除。完整本地专项包 ASM_E2B_L567_independent_partial_v1.zip，SHA256见报告。尚未迁入远端源码/输入、未实现直接检查点恢复与共享双基座入口、L567 CI未运行。下一轮优先复用现有U1接口实现L567显式适配并验证出生/TTL断点、远端独立复算。保持科学第9阶段未通过，NL54-R2仍为U1科研任务，L567优先自然研究地位不变。

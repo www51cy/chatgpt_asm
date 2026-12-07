@@ -1,5 +1,5 @@
 # 当前科研与工程现场
-更新：2026-12-07；main仍为v0.1；工程E1—E4实现位于待审PR分支。
+更新：2026-12-07；main仍为v0.1；工程E1—E5原型位于待审PR分支。
 
 ## 北极星与科学坐标
 北极星：固定元法则与持续输入/资源下，内生形成、保留、复用、重组有效加工机制并改变后继生成条件，最终开放进化。
@@ -43,7 +43,8 @@
 - `engineering/observation/phase_observer.py`在真实G14-J MRO上设置post_state_law、post_ttl、post_gate、post_ISA、post_tick五个钩子；sink存于外部WeakKeyDictionary，不增加Pool实例字段。
 - 两台同输入实例各运行24,271拍；每拍比较Node slots和关键动态关系，终端比较全部Pool字段、RNG、step函数及事件。121,355次阶段回调顺序正确，观察组与对照组一致。
 - tick 24,269 post_tick及tick 24,270五阶段快照重新生成，与四份归档CSV逐行多重集一致；首次BIRTH在24,270。
-- E5阶段观察原型在该路径通过；E5整体仍未结项。还需流式输出、有界增量检查点及其他阶段/TTL边界覆盖。
+- 另做完整160,000拍T3阶段运行：800,000次回调；实际捕获tick106门写（UID0地址76，0→1，fault节点在ISA前复活）及tick64,270 TTL删除UID1。events/copy_writes/removed三项SHA256与冻结T3基线一致。
+- 门写/TTL窗口18份原始CSV逐文件提交，远端SHA256 18/18通过。E5阶段观察原型在该路径通过；E5整体仍未结项。还需流式输出、有界增量检查点及更广MRO覆盖。
 
 ## 当前任务
 E1—E5目前仅在已检查的G14-J `historical-bootstrap-path-b`范围有对应实现，不代表所有U1/L567变体。
@@ -58,6 +59,6 @@ NL54保留：P10—P16连续自然组织变化及因果贡献复核。NL54尚未
 
 ## 远端同步状态（2026-12-07）
 - E3/E4原始CSV当前8/25项逐文件镜像在`artifacts/E3E4/raw/`；准确SHA256和字节数见`artifacts/E3E4/RAW_ARTIFACTS.sha256`，明确区分REMOTE/LOCAL ONLY。
-- E5新增四份原始阶段CSV已逐文件提交在`artifacts/E5/raw/`，SHA256见该目录README。
+- E5出生窗口四份原始阶段CSV及门写/TTL窗口18份原始CSV均已逐文件提交；远端SHA256分别4/4和18/18通过。
 - E4-I仍未闭环：完整G14-J冻结源码树尚未镜像；E3/E4原始检查点归档也未全量镜像。五断点测试可由T3和测试程序重新生成，不需要先上传旧checkpoint历史，但远端干净克隆仍需要冻结源码依赖。
 - main未改，PR保持Draft；本轮没有合并。

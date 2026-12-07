@@ -99,4 +99,8 @@ E2-F CI run #39（commit 493293505af8195f726ea8d1bad9b971cca673f3）已触发，
 
 ## 16. E2-F U1检查点独立审查加严（2026-12-07）
 复核U1冻结源码的profile_record，确认source_pin=510d1520f及profile标识与wrapper约束相符。发现初版测试比较的全状态投影仍是手工子集，已加严：测试现在对两条运行分支每个tick调用同一精确源码检查点捕获器，比较完整规范化payload（Pool所有受支持字段、Node、关系/账本、RNG、配置、输入游标、MRO及step身份），而非仅比较人工挑选的状态字段。篡改拒绝测试保留。
-CI #39已取消，#41截至本轮查询仍pending且jobs接口未返回job，不计通过。加严测试提交4de28212030af41518812ee4ed1bdc6ef2445cf6后，未观察到对应Actions运行记录；故远端检查点验收仍待真实CI结果。U1真实运行适配器的#31 success仍有效。L567远端镜像和CI未完成。下一步只接受完整检查点payload逐拍相等且Actions成功作为U1 checkpoint验收；随后再处理L567远端材料镜像。
+CI #39已取消，#41仍pending。随后在包含加严检查点测试的提交a2f6bb06a8a9af4c6c2c8b11f760f21f514594ac上，Actions run #45干净checkout成功：47项unittest通过，119/119冻结文件哈希通过，五个CSV检查点切点full_state_equal均为True。日志中最终摘要仍错误写39 tests，已在提交9ca042bc7fce59354694d6396e44f600e0fdbc49修正为47；该纯摘要修正提交尚待新CI运行。故U1精确profile的完整状态检查点验收现通过。U1其他profile仍不覆盖。L567远端镜像和CI未完成。下一步处理L567远端材料镜像。
+
+## 17. E2-G U1检查点远端验收完成（2026-12-07）
+Actions run #45（commit a2f6bb06a8a9af4c6c2c8b11f760f21f514594ac）已在干净checkout通过。实际日志：47项unittest全部OK；冻结镜像119/119、Python源码91项聚合SHA通过；五个CSV切点（0、1、24260、24271、40001）全部full_state_equal=True，其中覆盖自然出生前后与后续续跑。新增U1 checkpoint测试逐拍比较完整规范化checkpoint payload，profile/source/tamper/input及恢复连续性均在测试覆盖中。注意工具末尾原打印摘要仍写39 tests，与实际Ran 47 tests矛盾；已单独修正摘要文字为47（commit 9ca042bc7fce59354694d6396e44f600e0fdbc49），该纯文字修正尚待CI重跑，不影响run #45实际47项测试成功的事实。
+U1 G14-J精确profile的真实运行及检查点能力可记远端通过；不得推广到所有U1配置。L567完整源码/fixtures/runner/checkpoint仍未远端镜像，L567 CI未完成。E2工程整体未结项。

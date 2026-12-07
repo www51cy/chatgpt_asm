@@ -65,3 +65,30 @@ jobs:
 
       - name: Test profile dispatch and full-state checkpoint restore
         run: python -B -S -m unittest -v test_profiles test_checkpoint_l567
+
+  nl54-r5b-uid41:
+    name: NL54-R5B UID41 evidence and restart
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: artifacts/NL54R5B
+    steps:
+      - name: Check out the research evidence
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set exact Python runtime
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13.5"
+
+      - name: Verify inherited ledgers and replay UID41 from the archived cut
+        run: |
+          sha256sum --strict -c UID41_EVIDENCE.sha256
+          python -B -S uid41_stream.py "$RUNNER_TEMP/uid41-replay"
+          mkdir "$RUNNER_TEMP/uid41-archived"
+          tar -xzf uid41_evidence.tar.gz -C "$RUNNER_TEMP/uid41-archived"
+          cmp uid41_verification.json "$RUNNER_TEMP/uid41-replay/verification.json"
+          diff -qr "$RUNNER_TEMP/uid41-archived" "$RUNNER_TEMP/uid41-replay"

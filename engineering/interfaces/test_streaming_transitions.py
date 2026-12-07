@@ -85,6 +85,27 @@ class StreamingAndTransitionTests(unittest.TestCase):
         self.assertEqual(rows[0]["event_type"], "BIRTH")
         self.assertEqual(json.loads(rows[0]["payload_json"]), [1, 0, 1, [0, 1, 2]])
 
+    def test_program_leases_are_distinguished_by_address(self):
+        def frame(tick, addresses):
+            rows = [
+                {"run_id": "r", "tick": tick, "relation_type": "program_lease",
+                 "source_uid": 0, "target_uid": 1, "attribute": "address",
+                 "value_json": str(address)}
+                for address in addresses
+            ]
+            return snapshot_from_rows((), (), relation_rows=rows)
+
+        before = frame(0, [49, 82])
+        after = frame(1, [82, 90])
+        self.assertEqual(set(before["relations"].values()), {49, 82})
+        self.assertEqual(
+            [(row["entity_id"], row["change_kind"]) for row in iter_transitions(before, after)],
+            [("program_lease|0|1|address|49", "deleted"),
+             ("program_lease|0|1|address|90", "created")],
+        )
+        with self.assertRaisesRegex(ValueError, "duplicate relation key"):
+            frame(0, [49, 49])
+
     def test_runtime_and_relation_changes_are_explicit(self):
         bm, be = capture_node_tables(SimpleNamespace(nodes={0: node(0, [0] * 92)}), run_id="r", tick=0)
         am, ae = capture_node_tables(SimpleNamespace(nodes={0: node(0, [0] * 92)}), run_id="r", tick=1)

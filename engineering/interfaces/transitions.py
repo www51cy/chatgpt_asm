@@ -130,9 +130,13 @@ def snapshot_from_rows(memory_rows, execution_rows, runtime_rows=(), relation_ro
         if set(row) != expected:
             raise ValueError("relation row schema mismatch")
         key = "|".join(str(row[k]) for k in ("relation_type", "source_uid", "target_uid", "attribute"))
+        value = json.loads(row["value_json"])
+        if (row["relation_type"], row["attribute"]) == ("program_lease", "address"):
+            # A writer/recipient pair can hold a lease for each program address.
+            key = f"{key}|{_json(value)}"
         if key in relations:
             raise ValueError(f"duplicate relation key {key}")
-        relations[key] = json.loads(row["value_json"])
+        relations[key] = value
 
     return {"run_id": run_id, "tick": int(tick), "phase": phase,
             "nodes": nodes, "runtime": runtime, "relations": relations}

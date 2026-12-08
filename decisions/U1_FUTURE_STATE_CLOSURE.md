@@ -112,3 +112,49 @@ D仅追加 science/U1_FUTURE_STATE_CLOSURE_AUDIT.md 的第二轮差异审计章�
 ### 全局停止线
 
 科学坐标保持第8阶局部生产因果证据，第9阶持续递归机制积累未通过，第10阶开放进化未证。U1 G14-J冻结，L567独立冻结/归档，Draft PR #1不合并。本轮仅为数学定义和源码调用语义纠偏，不构成新的自然演化阳性。
+## D第二轮独立审计完成；A批准B第三次最小补充（2026-12-08）
+
+- D审计提交/当前审计基线：7c0df7628718d35e7319811a9f65382ad821480f
+- D审计文件blob：701639af41b1b0df77ae7ff0b9ec92fd58812fdc
+- D实际开工HEAD：0b98b62b5bc2addb074b4316e835c5a31547a39b
+- B受审HEAD/blob：9d7cace844090cdd63ce19aa075ffb8acaad16fb / 6ae185d852938ff284b297345036db01097babac
+- 冻结源码：G14-J BootstrapPool / historical-bootstrap-path-b / source pin 510d1520f。
+
+### D第二轮审计结论
+
+| 项目 | D结论 | A判断 |
+|---|---|---|
+| R1 状态/输出契约 | NEEDS_CORRECTION（小修） | 暂不通过 |
+| R2 嵌套阶段 | NEEDS_CORRECTION（小修） | 暂不通过 |
+| R3 残余语言等价 | PASS（带固定tape语义限定） | 通过 |
+| R4 父代WRITE(child) | CONDITIONAL | 暂不通过 |
+| R5 不可达证书 | PASS | 通过 |
+| R6 历史证据边界 | PASS（限域） | 通过 |
+
+D确认B第二轮已修复R3数学核心、R2逐UID关系消费主时序及R4 ptr/取指问题，但仍有三个精确缺口：
+
+1. **R1：**Y_G14J没有明确founders、parent_map、gen的归属；parent_map被未来ALLOC读取，gen影响后代代次/BIRTH输出；founders需纳入来源元数据或说明由profile/初态唯一导出。alloc_band与full_seen应明确为影响seal_band/full_snapshots的未来输出控制状态。
+2. **R2：**LocalFlow特判绕过的是下层`_instr_loop`包装链及TraceCombined.observe/copy_checks生成；但特判前的`_fetch_code`仍沿MRO到ValidatedCopyLeases._fetch_code，在protection=True且active_key有效时可能扩张leases。不得笼统写成“绕过ValidatedCopyLeases”。
+3. **R4：**需补充reg∈{0,1,2}在冻结G14-J合法可达域的归纳不变量：Node初值0；READ/LOAD读取三态内存；当前boundary_flag=False；当前MRO无其他reg写者。并明确Pool WRITE源码显式守卫是`reg is None`，三态约束来自可达域不变量而非源码显式检查。
+
+R3的残余语言定理通过，但固定tape的L_i应明确为“允许观察期限对应的tape前缀集合”；若比较实际完整运行，须同时固定剩余tape后缀、budget和终止语义。该澄清不推翻定理。
+
+### A裁决
+
+**不作最终数学验收。批准B进行第三次、也是本轮最后一次最小补充；随后D仅审这三处差异。**不推倒数学框架，不重做R3，不扩大静态属性扫描，不启动机器运行、反事实、历史重放或输入扩窗。
+
+B仅修改`mathematics/U1_FUTURE_STATE_CLOSURE_REACHABILITY.md`：
+- R1：在已定义Y_G14J内明确founders、parent_map、gen及alloc_band/full_seen的分类；若由其他Y字段无损重建，必须给出明确重建依据。
+- R2：拆开指令循环包装链与取指方法链，准确说明LocalFlow特判仍可能经ValidatedCopyLeases._fetch_code扩张leases。
+- R4：补reg三态可达不变量及归纳依据；区分`reg is None`源码守卫与`reg∈{0,1,2}`可达域性质。
+- R3仅补固定tape观察期限/完整运行语义的短说明，不改变已通过的残余语言证明。
+
+B开工时必须读取实际最新HEAD、AGENTS、CURRENT、HANDOFF和D第二轮审计；提交后给出精确输入HEAD、提交SHA、文件blob及是否运行机器（预期不运行）。B不得更新CURRENT/HANDOFF。
+
+B提交后当前角色切换为D第三轮窄域差异审计，仅审上述R1/R2/R4及R3固定tape语义澄清，绑定精确提交/blob。D只追加原审计文件，不运行机器/反事实/重放，不修改U1/L567。D复审通过后A再作最终限定验收；如仍有实质缺口，停止无休止文字修补并由A裁决是否收窄数学声称。
+
+### 验收边界与停止线
+
+即使上述文字补充通过，验收也仅限：冻结G14-J BootstrapPool指定profile/MRO下的数学定义、残余语言定理、逐UID调用语义与父代WRITE(child)条件契约。**不等于证明完整未来状态闭包已穷尽，不等于求得真实可达集合，不等于证明当前U1结构性不可达，也不等于自然第九阶递归积累阳性。**未知profile、外部覆写和未列消费者继续保持UNKNOWN。
+
+科学坐标保持：第8阶局部生产因果证据保持；第9阶持续递归机制积累未通过；第10阶开放进化未证。U1 G14-J冻结，L567独立冻结/归档，Draft PR #1不合并。

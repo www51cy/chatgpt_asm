@@ -1,0 +1,18 @@
+Python 3.13.5 - offline analysis, zero machine steps
+Fresh decompression 1
+PASS material20.tar.zst SHA256 bc58598c2725bda693978e82f9f6432e663b5744cebab240744c6a89158a395b
+PASS all 17 decompressed files match the sealed archive
+PASS raw phase rows 68592 and ledger rows 6420
+PASS checkpoint and delta hashes 6 + 6, terminal 3eb8b254da42b7b1f4ba85e9248d91220e9b673487563dd1f917a76055e85e38
+PASS transaction 41->42: 608898 ALLOC, 620111 first full, 620112 BIRTH
+PASS 2744 evidence edges; 500 child writes, 37 failed attempts, 92 addresses; 44 non-matching checks
+PASS 43 six-instruction cycles plus final write and successful seal; zero machine steps
+Fresh decompression 2
+PASS material20.tar.zst SHA256 bc58598c2725bda693978e82f9f6432e663b5744cebab240744c6a89158a395b
+PASS all 17 decompressed files match the sealed archive
+PASS raw phase rows 68592 and ledger rows 6420
+PASS checkpoint and delta hashes 6 + 6, terminal 3eb8b254da42b7b1f4ba85e9248d91220e9b673487563dd1f917a76055e85e38
+PASS transaction 41->42: 608898 ALLOC, 620111 first full, 620112 BIRTH
+PASS 2744 evidence edges; 500 child writes, 37 failed attempts, 92 addresses; 44 non-matching checks
+PASS 43 six-instruction cycles plus final write and successful seal; zero machine steps
+PASS extracted tables and summary matched byte for byte (diff -qr)

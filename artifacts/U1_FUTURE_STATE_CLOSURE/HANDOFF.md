@@ -1,9 +1,9 @@
-# U1实际生产可达性：D独立定理审计
+# U1实际生产可达性：C既有真实切点证书实例化
 
-当前唯一执行角色D。开工读最新HEAD、AGENTS、README、CHARTER、CURRENT、本HANDOFF及A裁决第33节。受审B提交 00e25c37e517fb12dc1252890178a7e66b63886d，数学blob 806aa9582da089a3718ebeb44ae8b476f4ae2238，实际输入aad9e2a243b60391ad2539e4d9950ea2a7d33d08。
+当前唯一执行角色C机器与实验研究。开工读实际最新HEAD、AGENTS、README、CHARTER、CURRENT、本HANDOFF、A裁决第34节。B数学提交00e25c37e517fb12dc1252890178a7e66b63886d、blob806aa9582da089a3718ebeb44ae8b476f4ae2238；D审计提交4082f2ad39691386b648ac62159a4c5f1b2936f3、blob feaf147a2fd1014707e6ce94df9418653b662edf；C v1.2 blob c9a4c7ad29771e165503d97969a4fd2aa6d8b6aa。
 
-[B新数学](../../mathematics/U1_PRODUCTION_REACHABILITY_INVARIANTS.md) / [C v1.2](../../science/U1_PHASE_STATE_CONTRACT.json) / [前序D审计](../../science/U1_FUTURE_STATE_CLOSURE_AUDIT.md) / [A详细审计任务](../../decisions/U1_FUTURE_STATE_CLOSURE.md) 第33节。
+[B生产数学](../../mathematics/U1_PRODUCTION_REACHABILITY_INVARIANTS.md) / [D定理审计](../../science/U1_PRODUCTION_REACHABILITY_AUDIT.md) / [C机器契约](../../science/U1_PHASE_STATE_CONTRACT.json) / [A正式任务](../../decisions/U1_FUTURE_STATE_CLOSURE.md) 第34节。
 
-独立读取冻结源码，逐项审I(a-d)、定理A失联、B孔槽寿命、B1首出生185槽及TTL<=184/capacity=1、§4条件正证及§5历史因果。重点反证唯一写者、born/TTL、单槽及全部写者、门与满填释放、同拍已live父写、首出生off-by-one、无live吸收、合法参数域和实际路径证书是否空真；核对引用及不同profile证据边界。提交 science/U1_PRODUCTION_REACHABILITY_AUDIT.md，绑定B精确blob，列PASS/CONDITIONAL/BLOCKER及反例、后续可验证条件。不改B/C/工程/管理文件或冻结物理，不运行机器、反事实、重放、输入搜索。非核心表述限域处理，不无限修文。D后A决定C真实切点证书实例化，不提前批准计算。
+只查已有真实historical candidate BootstrapPool合法历史完整切点和原tape，核对实际MRO/profile/源码/配置/来源，不混入DriftProbe或注入fixture。若合格，按明确选择规则只选一个pending事务，记录父子身份/指针/寿命/孔集/实际PC/reg/ptr/预算/输入及A,L,S，核验既有后续事件、失联/期限/永久障碍或§4正证前提；只在原始门和槽账本充分时验证实际有限路径，记录反证与边界。不调用机器或额外fetch，不续算、不重放、不反事实、不搜索新输入或扩窗。无合格切点则报告OPEN及实际查询、缺失证据和最小合法验证建议，禁止用fixture替代自然证据。
 
-第8阶局部因果保持，第9阶未通过，第10阶未证。U1冻结、L567独立归档，Draft PR #1不合并。
+交付 science/U1_PRODUCTION_REACHABILITY_INSTANCE.md，精确绑定数学/审计/源码及证据路径，提交回读；不改B、既有契约、工程、CURRENT/HANDOFF或冻结物理。A下一轮决定最小真实计算是否授权。B定理已限定验收，不再重复文字修订。第8阶局部因果保持，第9阶未通过，第10阶未证。U1冻结、L567独立归档、Draft PR #1不合并。

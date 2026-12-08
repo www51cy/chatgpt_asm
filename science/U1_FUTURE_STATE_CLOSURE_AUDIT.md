@@ -387,3 +387,176 @@ C的跨周期角色报告列出四格63/62/61/60的父代READ→同址成功子�
 4. R1将alloc_band/full_seen/full_snapshots及其他活动观察字段纳入明确的Y/审计输出分类，或收窄“完整字段契约”声称。
 
 不批准机器运行、反事实、历史重放、C新任务或冻结物理修改。B修订后由D仅审上述差异，A再作最终验收。科学坐标不变：第8阶局部生产因果证据保持；第9阶持续递归机制积累未通过；第10阶开放进化未证。U1 G14-J继续冻结，L567独立冻结归档。
+
+
+---
+
+# D对B第二轮最小修订的独立差异审计（2026-12-08）
+
+- 审计角色：D；仅审A批准的B第二轮R1–R4差异及R5/R6边界
+- 实际分支开工HEAD：\`0b98b62b5bc2addb074b4316e835c5a31547a39b\`
+- B实际输入HEAD：\`4b9a26ec287d3ec24816a2356b984f610c73606a\`
+- B首提交：\`0aee061fd63c9d88eeb114adf46d496c5ebbb9ae\`
+- B最终受审提交：\`9d7cace844090cdd63ce19aa075ffb8acaad16fb\`
+- B文件blob：\`6ae185d852938ff284b297345036db01097babac\`
+- B输入旧文件blob：\`0d482aa1d6994a7bbff4bb3f87faefdb2e4fefe9\`
+- 本轮A裁决/任务：\`decisions/U1_FUTURE_STATE_CLOSURE.md\`；交接：\`artifacts/U1_FUTURE_STATE_CLOSURE/HANDOFF.md\`
+- 冻结对象：G14-J BootstrapPool / historical-bootstrap-path-b / source pin \`510d1520f\`
+- 本轮仅静态数学与源码复核；未运行机器、未重放、未反事实、未修改U1/L567。
+
+## 1. 总裁决
+
+**B第二轮修订已实质修复R3数学核心、R2逐UID消费时序和R4指针/取指问题；但尚不建议A最终验收。R1的Y_G14J字段契约仍未逐项明确founders、parent_map、gen的归属；R2对LocalFlow特判的描述仍把“绕过指令循环包装器”误写成“绕过ValidatedCopyLeases”，忽略特判取指仍会扩张leases；R4尚未明证reg三态可达不变量。**这三处均可最小补充，不需要推倒数学框架或启动新实验。
+
+| 项目 | D裁决 | 依据 |
+|---|---|---|
+| R1 状态/输出契约 | **NEEDS_CORRECTION（小修）** | 活动账本字段基本列全，但founders/parent_map/gen未明确落入已定义Y_G14J；alloc_band/full_seen的输出控制状态分类仍可更精确 |
+| R2 嵌套阶段 | **NEEDS_CORRECTION（小修）** | checked逐UID消费与拍末快照正确；LocalFlow特判绕过的是下层\`_instr_loop\`包装链，不是取指方法链 |
+| R3 残余语言等价 | **PASS（带语义限定）** | 左残余定理证明正确；旧错误推理已被明确废止；有限固定tape的“所有允许前缀”需明确是观察期限集合，不是任意可选输入 |
+| R4 父代WRITE(child) | **CONDITIONAL** | ptr≥0归纳不变量及实际槽取指副作用说明正确；reg∈{0,1,2}尚缺同等不变量证明 |
+| R5 不可达证书 | **PASS** | 仍是未实例化条件充分证书模板 |
+| R6 历史证据边界 | **PASS（限域）** | 构造期P→Q材料传递与Q出生后功能/下一生产严格区分，原NL53身份仍OPEN |
+
+## 2. 受审身份与源码回读
+
+本轮直接读取最新HEAD的README、CHARTER、AGENTS、CURRENT、HANDOFF、A裁决、B数学文件及冻结源码。B最终受审提交仅对数学文件作第二轮修改；管理HEAD在其后由A更新CURRENT/HANDOFF并指定D审计。
+
+冻结源码关键blob（与B所声明source pin一致）：
+
+| 文件 | Blob SHA |
+|---|---|
+| \`bootstrap.py\` | \`e2d04ef938c438e3a9f7cc3fb62a657cfd6f24a8\` |
+| \`node.py\` | \`dc48733cd3f333e8dd87a54b44c25225265cb0a3\` |
+| \`pool.py\` | \`3977419428dd35781f2e7ff950044406332961ae\` |
+| \`fairpool.py\` | \`24cbf49e91736e172f84674b564ba87dd7e52341\` |
+| \`mutation_revival.py\` | \`8671fbaabf7cd2091a0da42e23a73f6dcdc45559\` |
+| \`distributed_gate.py\` | \`28f9caf467dc5cc781cddef803ba6609c49e3e06\` |
+| \`arms.py\` | \`345f3a9567b9dcd182e2672bc207781c03cd82ef\` |
+| \`combined_trial.py\` | \`abf93054bef8e3d31334ab155f234b06cf3cca4b\` |
+| \`validated_copy_leases.py\` | \`af88627b210b18614f7db3022916ddf3ad8ecd57\` |
+| \`cyclic_construction.py\` | \`360cb6d367a1fd0acdb299e8a72c2146eb99d62a\` |
+| \`verify_transfer.py\` | \`3ec7dd8a3b1e8a1a2c1a232169d377eedf9a756a\` |
+| \`dataflow_leases.py\` | \`6eb00364a2a253f702a5cfb15791c5f28f34330e\` |
+| \`local_flow.py\` | \`a0da124dd492ad2910cdaaba88f25500a2371d2f\` |
+| \`isa.py\` | \`add2f8b55027abd25866650de24d03b876fceba0\` |
+
+实际MRO仍为：BootstrapPool → DataflowLeasePool → LocalFlowPool → ExplorationEntryPool → CompletionEntryPool → CyclicConstructionPool → ValidatedCopyLeases → TraceCombined → CombinedPool → MutationRevivalPool → DistributedGatePool → GatedPool → FairPool → Pool。结论只限该冻结入口/MRO，不推广到其他Probe、子类、猴补丁或U1变体。
+
+## 3. R1：字段表基本完成，但Y_G14J尚有三个明确归属缺口
+
+B新增X_dyn、X_api、Y_G14J三层区分，列出了alloc_band、full_seen、full_snapshots、reused、blocks、generic_writes及其计数、revivals、entries/exploration_entries、wraps、soft_events、flow_events、pair_checked、checked、reg_source、copy_checks、validated和leases。此为实质改善。
+
+源码核对：
+- \`Pool._instr_loop\`的ALLOC从\`parent_map[uid]\`读取祖先/深度并写入新child映射；SEAL读取\`alloc_band[child]\`生成\`seal_band\`。
+- \`CyclicConstructionPool._step\`在完整tick后读取\`full_seen\`，决定是否追加\`full_snapshots\`；因此full_seen虽不改变ISA物理转移，却是指定快照输出Y的动态控制状态。
+- \`CombinedPool\`的persistent reuse分支依据父子关系及当前ALLOC指令决定跳过真实ALLOC；\`reused\`计数本身不是守卫，但reuse行为会改变控制流。
+- \`DistributedGatePool._gate_node\`将\`len(generic_writes)\`传入\`_veto_gate\`；冻结GatedPool默认实现返回False，当前调用不因ordinal改变门结果，但Probe覆写必须重新审查。
+- \`Node.gen\`在ALLOC时用于生成child.gen+1，并进入BIRTH事件；不是可以仅按“谱系标签”删除的字段。
+
+**尚未满足A明确要求的点：**
+1. B写“founders、parent_map和gen依指定Y分类”，但没有在Y_G14J定义/表格中明确三者是否纳入。parent_map是未来ALLOC的实际读取状态；若Y包括谱系输出，应纳入Y_G14J的父系/祖先映射，或明确用完整events/provenance作等价替代并证明。gen必须纳入节点/生产身份输出，因为ALLOC读取gen并生成后代代次，BIRTH也输出gen。
+2. founders在当前BootstrapPool固定单创始者profile下不参与后续转移读取；应明确作为初始运行/来源元数据纳入Y_G14J，或说明其由profile与初始状态唯一确定而不单独保存。不能继续只写“依指定Y分类”。
+3. alloc_band和full_seen已列入表，但其角色应明确标为“Y_G14J的未来输出控制状态”：alloc_band内容在SEAL时被读取并改变seal_band比较结果；full_seen决定是否生成满填快照。不能因其“不直接改变ISA物理状态”而将其排除在未来充分状态之外。
+
+**裁决：R1 NEEDS_CORRECTION（小修）。**不要求再扩大静态属性扫描；只需在既有Y契约中逐项明确founders、parent_map、gen及alloc_band/full_seen的分类，并保证投影状态包含所有影响已承诺Y的未来输出控制量。
+
+## 4. R2：逐UID关系消费已纠正，但LocalFlow取指路径仍描述不准
+
+B对正常委派路径的描述正确：
+- FairPool._step先更新状态，再TTL删除；
+- MutationRevivalPool.instruction_order在ISA前完成整批门写/复活及runnable队列；
+- DataflowLeasePool逐UID调用LocalFlowPool._instr_loop(t,[uid])；
+- 非特判UID继续进入CyclicConstructionPool，再进入ValidatedCopyLeases与TraceCombined；
+- TraceCombined.observe在下层指令返回后追加trace/copy_checks；
+- ValidatedCopyLeases随该UID的下层Trace/ISA返回立即消费\`copy_checks[checked:]\`并推进checked；
+- DataflowLeasePool仅在pair_only=True时推进pair_checked；当前BootstrapPool固定pair_only=False，故该游标惰性；
+- 完整扫描返回后，CyclicConstructionPool._step再用full_seen追加满填快照。
+
+**发现一处残余源码表述错误。**B写道LocalFlow的NEXT/relative branch/jump特判“不继续委派到CyclicConstructionPool/ValidatedCopyLeases/TraceCombined”。如果限定为\`_instr_loop\`包装链，这句话成立；但这些特判在分流前执行：
+\`self._fetch_code(n,n.pc)\`。
+当前pair_only=False时，方法分派为：
+\`DataflowLeasePool._fetch_code\` → \`LocalFlowPool._fetch_code\` → MRO继承到 \`ValidatedCopyLeases._fetch_code\` → 读取真实四格。
+而ValidatedCopyLeases._fetch_code在protection=True且active_key有效时，会把当前PC四格加入leases。故特判路径：
+- **绕过**CyclicConstructionPool/ValidatedCopyLeases/TraceCombined的\`_instr_loop\`包装与TraceCombined.observe/copy_checks生成；
+- **没有绕过**ValidatedCopyLeases的\`_fetch_code\`，仍可能扩张leases；
+- 不经过CyclicConstructionPool._instr_loop，因此不会执行该层的wrap_missing边界后处理；
+- 返回DataflowLeasePool后仍执行其pair_only/soft_failures外层后处理（当前pair_only=False）。
+
+这与R4所述“取指有副作用”并不矛盾，但R2必须把“指令循环包装链”和“取指方法链”分开表述，否则会误以为LocalFlow特判没有ValidatedCopyLeases影响。
+
+**裁决：R2 NEEDS_CORRECTION（小修）。**逐UIDchecked消费及拍末快照顺序通过；仅需将LocalFlow特判改述为“绕过下层\`_instr_loop\`及TraceCombined.observe，但其_fetch_code仍经ValidatedCopyLeases._fetch_code，可能扩张leases”。
+
+## 5. R3：残余语言索引定理通过
+
+B定义：
+\[
+X\approx_L X' \iff \forall w\in L,\ Obs_Y(X,w)=Obs_Y(X',w)
+\]
+并令：
+\[
+a^{-1}L=\{v:av\in L\}.
+\]
+在两臂对a均有定义、首步输出相同，且确定性观察满足前缀分解
+\[
+Obs_Y(X,av)=o_a(X)\mathbin{\|}Obs_Y(F_a(X),v)
+\]
+的前提下，由初态L等价，对任意v∈a⁻¹L有av∈L；消去相同首步输出即可得到后继在a⁻¹L上的观察相同。证明正确。拒绝显式化、空残余语言、Σ*左残余恒等及无限轨迹liveness限制均已补入。
+
+B也明确写明该修订替代旧“前缀封闭W足以使同一W等价右不变”推理，旧推理不再作为结论；故未发现未标记的规范性冲突。旧定义仍留在历史正文，但有后续规范性替代说明，属于保留审计轨迹而非双重现行定义。
+
+**有限固定tape语义限定：**B将当前位置语言定义为“剩余tape的所有允许前缀”。这可正确表示固定tape下所有有限观察期限/前缀窗口；但不能不加说明地说成机器可任意选择的未来输入语言，因为BootstrapPool的tape字符是确定的，budget决定实际消费长度。建议明确L_i是“允许观察期限对应的tape前缀集合”，若比较实际完整运行则固定剩余后缀及终止/budget语义一并纳入观察。该澄清不影响残余语言定理本身。
+
+**裁决：R3 PASS（带上述语义限定）。**本轮数学核心错误已修复。
+
+## 6. R4：ptr不变量成立；reg三态不变量需补证明
+
+### 6.1 ptr≥0：源码归纳成立
+
+Node初始化ptr=0。冻结BootstrapPool当前MRO中：
+- LocalFlowPool以local_next=True直接处理所有有效NEXT；
+- arg=0时\`(ptr+1)%92\`；
+- arg=2时非负trit表达式对92取模；
+- arg=3时置0；
+- 非法归一化/分支路径不产生负ptr；
+- 当前MRO未发现其他ptr负值写者。
+
+因此正常合法初态及冻结profile可达状态中ptr≥0归纳成立。Pool WRITE源码显式检查\`ptr>=N\`而非\`ptr<0\`；Python负索引只在外部注入不可达负ptr时相关。B对此说明正确。
+
+### 6.2 reg∈{0,1,2}：结论成立，但B尚未给出归纳依据
+
+Node构造函数默认reg=0；Pool为创始者及新child构造Node时均未传入其他reg。当前MRO中reg的实际赋值路径为：
+- Pool READ：从live节点内存当前ptr读取；
+- Pool TEST/LOAD：从内存地址读取；
+- LocalFlow boundary_flag在BootstrapPool默认配置为False，因此不走其reg赋值分支；
+- branch只读取reg；其余当前冻结类不写reg。
+
+对live节点，48格状态律输出三态；程序带由合法三态初态、三态门写和三态WRITE组成；SEAL前子代所有None槽必须已填为trit。因此在ptr非负且读取地址合法的可达状态中，READ/LOAD写入reg的值属于{0,1,2}。Node初值为0，归纳得到reg始终为三态值，不会为None。
+
+但Pool WRITE源码真正的显式检查是\`u.reg is None\`，不是\`reg in {0,1,2}\`。B应将两者明确区分：前者是源码守卫，后者是固定G14-J合法可达域不变量。这样才能使R4的执行前置条件成为可审计的可达域谓词。
+
+### 6.3 取指副作用及目标守卫
+
+B正确指出TraceCombined观察、LocalFlow分流及底层ISA可能重复取指；当前protection=True、active_key有效时，ValidatedCopyLeases._fetch_code以集合update扩张对应四格leases。对同一key/address集合重复update幂等，但额外取指可能扩张新地址，不能当作无副作用查询。B对实际ISA槽有效字、operand normalization、child仍存在条件，以及child.live/parent不是Pool WRITE(child)显式守卫的区分正确。
+
+**裁决：R4 CONDITIONAL。**ptr与取指部分通过；补reg三态归纳不变量及源码显式\`is None\`守卫后可通过。
+
+## 7. R5/R6：通过，边界未扩大
+
+- R5仍要求真实完整tick初态X0、具体K/φ及覆盖状态律、TTL、批量门/复活、逐UIDISA、关系消费、拍末快照的归纳保持；没有把条件模板冒充当前机器不可达证明。
+- R6仍只把UID42→43构造期间四格程序位的实际READ→同址成功子写视为派生恢复轨迹中的P→Q材料/程序角色传递。未声称UID43出生后实际取指/表达、UID43→44生产或旧新共同生产。
+- 原NL53历史身份仍OPEN：独立SEAL指纹及完整历史切点证据缺失；不能用本次派生恢复轨迹自证。
+- 没有新机器运行、反事实、重放、输入扩窗或U1/L567修改。
+
+**裁决：R5 PASS；R6 PASS（限域）。**
+
+## 8. 最小二次补充及A建议
+
+建议B只补三项，不再改写已通过的数学框架：
+
+1. **R1：**在Y_G14J表内明确：founders是初始来源元数据（纳入或说明由固定profile/初态唯一导出）；parent_map与gen属于谱系/代次输出所需状态（明确纳入，或证明由Y内其他账本无损重建）；alloc_band与full_seen是未来输出控制状态，须保留以复现seal_band/full_snapshots。
+2. **R2：**把LocalFlow特判描述精确限定为绕过下层\`_instr_loop\`及TraceCombined.observe；其\`_fetch_code\`仍通过ValidatedCopyLeases._fetch_code并可能扩张leases。
+3. **R4：**补reg三态归纳证明，并区分Pool显式\`reg is None\`守卫与可达域\`reg∈{0,1,2}\)不变量。
+
+完成后D可仅复审这三处差异；无需机器运行。若A接受上述最小补充，数学框架即可作限定验收，但“完整未来状态闭包已被证明”仍不成立：未知消费者、其他MRO/profile、外部运行时覆写及真实可达集合尚未穷尽。
+
+**本轮D裁决：暂不推荐A最终验收；建议一次最小文字/证明补充后复审。**科学坐标不变：第8阶局部生产因果证据保持；第9阶持续递归机制积累未通过；第10阶开放进化未证。U1 G14-J冻结，L567独立冻结/归档，Draft PR #1不合并。

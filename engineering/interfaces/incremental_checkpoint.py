@@ -157,12 +157,21 @@ def _file_sha(path):
 
 
 def _segment_row_stats(path):
-    """Return ((from_next_tick, to_next_tick), row_count) for a delta segment.
+    """Return ((first_from, last_to), row_count) for a multi-group delta segment.
 
-    Raises if the segment mixes tick groups or the header is not DELTA_FIELDS.
-    Used to cross-check manifest metadata against the SHA-bound file content.
+    A segment file legally packs several per-tick diff groups (each group is one
+    completed-tick advance, ordinals restarting at 0 per group) until
+    ``checkpoint_every`` ticks elapse. This validates that structure: within a
+    group ordinals are contiguous from 0; each group advances strictly forward
+    (to > from); consecutive groups are forward-contiguous (next.from == prev.to);
+    and the header is exactly DELTA_FIELDS. It then returns the first group's
+    start, the last group's end, and the total row count so ``replay_from_manifest``
+    can cross-check declared segment endpoints/rows against SHA-bound content.
     """
-    pair, count = None, 0
+    groups = []
+    current = None
+    expected_ordinal = 0
+    count = 0
     old_limit = csv.field_size_limit()
     csv.field_size_limit(min(sys.maxsize, 256 * 1024 * 1024))
     try:
@@ -171,17 +180,31 @@ def _segment_row_stats(path):
             if tuple(reader.fieldnames or ()) != DELTA_FIELDS:
                 raise ValueError(f"delta schema mismatch: {path}")
             for row in reader:
-                current = (int(row["from_next_tick"]), int(row["to_next_tick"]))
-                if pair is None:
-                    pair = current
-                elif current != pair:
-                    raise ValueError(f"delta segment mixes tick groups: {path}")
+                pair = (int(row["from_next_tick"]), int(row["to_next_tick"]))
+                ordinal = int(row["ordinal"])
+                if current is None:
+                    current = pair
+                    groups.append(pair)
+                elif pair != current:
+                    if pair[0] != current[1]:
+                        raise ValueError(
+                            f"delta segment tick groups are not forward-contiguous: {path}")
+                    current = pair
+                    groups.append(pair)
+                    expected_ordinal = 0
+                if ordinal != expected_ordinal:
+                    raise ValueError(
+                        f"delta segment ordinals are not contiguous within a group: {path}")
+                expected_ordinal += 1
                 count += 1
     finally:
         csv.field_size_limit(old_limit)
-    if pair is None:
+    if not groups:
         raise ValueError(f"delta segment has no rows: {path}")
-    return pair, count
+    for from_tick, to_tick in groups:
+        if to_tick <= from_tick:
+            raise ValueError(f"delta segment group does not advance: {path}")
+    return (groups[0][0], groups[-1][1]), count
 
 
 class IncrementalCheckpointWriter:

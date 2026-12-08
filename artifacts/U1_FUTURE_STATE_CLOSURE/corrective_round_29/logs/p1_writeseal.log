@@ -1,0 +1,182 @@
+{
+  "fixture": "P1_WRITESEAL",
+  "evidence_class": "ENGINEERING_FIXTURE",
+  "profile": "U1/G14-J/historical-bootstrap-path-b",
+  "python": "3.13.5",
+  "mro": [
+    "BootstrapPool",
+    "DataflowLeasePool",
+    "LocalFlowPool",
+    "ExplorationEntryPool",
+    "CompletionEntryPool",
+    "CyclicConstructionPool",
+    "ValidatedCopyLeases",
+    "TraceCombined",
+    "CombinedPool",
+    "MutationRevivalPool",
+    "DistributedGatePool",
+    "GatedPool",
+    "FairPool",
+    "Pool",
+    "object"
+  ],
+  "checks": {
+    "A_write_seal_successor": {
+      "status": "PASS",
+      "seal_birth_event": [
+        [
+          "BIRTH",
+          0,
+          0,
+          1,
+          1,
+          [
+            0,
+            2,
+            0,
+            1,
+            1,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "same_tick_successor_consumption": false,
+      "next_tick_successor_consumption": true,
+      "child_ran_same_tick_active_steps": 0,
+      "child_selfwrite_landed": true,
+      "parent_selfwrite_after_birth": [
+        {
+          "tick": 2,
+          "writer": 0,
+          "ptr": 88,
+          "old": 0,
+          "new": 1,
+          "changed": 1,
+          "reg": 1,
+          "pc": 2,
+          "band": "program"
+        }
+      ],
+      "parent_to_child_write": [
+        {
+          "tick": 3,
+          "writer": 0,
+          "recipient": 1,
+          "generation": 0,
+          "ptr": 88,
+          "old": 0,
+          "new": 1,
+          "source": "READ at pointer",
+          "source_value": 1,
+          "instruction_pc": 3,
+          "selfwrite": 0,
+          "changed": 1
+        }
+      ],
+      "finding": "successor sealed mid-tick executes on the NEXT tick, not the same tick (instruction_order excludes not-yet-live nodes).",
+      "natural_reachability": "UNPROVEN (child fully populated by fixture)"
+    },
+    "B_slot_guard_max_nodes": {
+      "status": "PASS",
+      "trajectory": [
+        {
+          "tick": 0,
+          "len_nodes": 3,
+          "capacity": 3,
+          "max_nodes": 3,
+          "allocation_attempts": 2,
+          "denials": 1,
+          "reused": 0,
+          "nextid": 3
+        },
+        {
+          "tick": 1,
+          "len_nodes": 3,
+          "capacity": 3,
+          "max_nodes": 3,
+          "allocation_attempts": 3,
+          "denials": 2,
+          "reused": 0,
+          "nextid": 3
+        },
+        {
+          "tick": 2,
+          "len_nodes": 3,
+          "capacity": 3,
+          "max_nodes": 3,
+          "allocation_attempts": 4,
+          "denials": 3,
+          "reused": 0,
+          "nextid": 3
+        }
+      ],
+      "successful_allocations": 1,
+      "denials": 3,
+      "max_nodes_is_high_water_mark": true,
+      "slot_guard": "len(nodes) >= capacity (denial when len==capacity)",
+      "max_nodes_gates_allocation": false,
+      "reused": 0,
+      "note": "max_nodes is read+written as max(max_nodes,len(nodes)); the guard reads capacity and len(nodes), never max_nodes."
+    },
+    "C_reuse_bypasses_guard": {
+      "status": "PASS",
+      "reused": 1,
+      "denials": 0,
+      "allocation_attempts": 2,
+      "len_nodes": 2,
+      "nextid": 2,
+      "finding": "ALLOC on a node with a pending unsealed child is C5.reuse (pc advance, no new node, no capacity check) -- the guard is bypassed, so the denial branch needs a childless ALLOC node."
+    }
+  },
+  "overall": "PASS",
+  "budget": {
+    "total_steps": 11,
+    "per_instance": {
+      "writeseal_a": 5,
+      "slot_guard_b": 3,
+      "reuse_c": 3
+    },
+    "caps": {
+      "total": 2000,
+      "instance": 400
+    }
+  }
+}

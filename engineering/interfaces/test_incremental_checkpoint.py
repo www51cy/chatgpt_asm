@@ -64,6 +64,38 @@ class IncrementalCheckpointTests(unittest.TestCase):
             source._next_tick -= 3
             writer.close()
 
+    def test_multi_group_segment_replays_from_start_and_middle(self):
+        # checkpoint_every=4 + record every tick packs 4 per-tick groups into one
+        # segment file; the old single-pair _segment_row_stats rejected this as
+        # "mixes tick groups". Replay from the start and from a middle checkpoint
+        # must both reconstruct the full payload (suffix semantics).
+        source = MiniPool()
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "multi"
+            writer = IncrementalCheckpointWriter(out, checkpoint_every=4, flush_every=1)
+            writer.start(source, run_id="multi-run")
+            for tick in range(9):
+                source._next_tick += 1
+                source.active_steps[0] += 1
+                source.events.append(("STEP", tick, source.active_steps[0]))
+                source.reg_source = {0: {"tick": tick, "value": tick % 3}}
+                writer.record(source)
+            writer.close()
+            manifest = json.loads((out / "manifest.json").read_text())
+            self.assertEqual([c["next_tick"] for c in manifest["checkpoints"]], [2, 6, 10])
+            # First two segments are multi-group.
+            with (out / manifest["segments"][0]["file"]).open(encoding="utf-8-sig", newline="") as s:
+                import csv
+                groups = []
+                for row in csv.DictReader(s):
+                    pair = (int(row["from_next_tick"]), int(row["to_next_tick"]))
+                    if not groups or groups[-1] != pair:
+                        groups.append(pair)
+                self.assertEqual(groups, [(2, 3), (3, 4), (4, 5), (5, 6)])
+            expected = verify_checkpoint(capture_checkpoint(source, run_id="multi-run"))
+            self.assertEqual(verify_checkpoint(replay_from_manifest(out, checkpoint_index=0)), expected)
+            self.assertEqual(verify_checkpoint(replay_from_manifest(out, checkpoint_index=1)), expected)
+
     def test_delta_file_tampering_rejected(self):
         source = MiniPool()
         with tempfile.TemporaryDirectory() as tmp:

@@ -17,6 +17,7 @@ import argparse
 import hashlib
 import json
 import pathlib
+import re
 import sys
 
 EXPECTED_IDS = [
@@ -79,6 +80,42 @@ def _field_names(stage, key):
     return [e.get("field") for e in (stage.get(key) or []) if isinstance(e, dict)]
 
 
+def delta_evidence(root):
+    """Static evidence for C9.delta: production cross-checks AND regression tests.
+
+    Returns a dict with ``production_guards``, ``test_evidence``, and ``ok`` (both
+    present). Kept module-level so tests can feed synthetic roots with
+    independent correct/wrong samples.
+    """
+    root = pathlib.Path(root)
+    inc = root / "engineering/interfaces/incremental_checkpoint.py"
+    code = inc.read_text() if inc.exists() else ""
+    prod = {
+        "runid": ('manifest["run_id"]' in code or "manifest.get(\"run_id\")" in code
+                  or "manifest['run_id']" in code or "manifest.get('run_id')" in code),
+        "rows": ("row count disagrees" in code or
+                 re.search(r"rows\s*!=\s*item\[.rows.\]", code) is not None),
+        "endpoints": ("endpoints disagree" in code or
+                      re.search(r"pair\s*!=\s*\(", code) is not None),
+        "ordinals": "ordinals are not contiguous" in code,
+        "final": ("current_next_tick" in code and "reconstructed" in code.lower()),
+    }
+    prod_ok = all(prod.values())
+
+    tfile = root / "engineering/interfaces/test_incremental_checkpoint.py"
+    tcode = tfile.read_text() if tfile.exists() else ""
+    test = {
+        "runid": "run_id" in tcode and "ManifestMetadataTamperTests" in tcode,
+        "endpoints": "endpoints disagree" in tcode,
+        "rows": "row count disagrees" in tcode,
+        "multi_group": ("multi_group" in tcode or "multi-group" in tcode)
+                       and "replay_from_manifest" in tcode,
+    }
+    test_ok = all(test.values())
+    return {"production_guards": prod, "test_evidence": test,
+            "ok": bool(prod_ok and test_ok)}
+
+
 def validate(contract, root):
     root = pathlib.Path(root)
     checks = []
@@ -110,7 +147,31 @@ def validate(contract, root):
     check("required_stage_fields_present", not missing_fields,
           {"missing": missing_fields})
 
-    # 3. source identity: path exists, git blob matches
+    # 3. every field ref is complete: a dict with a source that carries BOTH a
+    # path and a git blob. A missing path/blob is recorded, never skipped.
+    incomplete_refs = []
+    for s in stages:
+        for kind, entry in _refs(s):
+            if kind == "stage":
+                src = s.get("source")
+                if not isinstance(src, dict) or not src.get("path") or not src.get("blob"):
+                    incomplete_refs.append([s.get("id"), "stage", "missing_source_path_or_blob"])
+                continue
+            if not isinstance(entry, dict):
+                incomplete_refs.append([s.get("id"), kind, "field_ref_not_dict"])
+                continue
+            src = entry.get("source")
+            if not isinstance(src, dict):
+                incomplete_refs.append([s.get("id"), kind, entry.get("field")])
+                continue
+            if not src.get("path"):
+                incomplete_refs.append([s.get("id"), kind, entry.get("field"), "no_path"])
+            if not src.get("blob"):
+                incomplete_refs.append([s.get("id"), kind, entry.get("field"), "no_blob"])
+    check("source_refs_complete", not incomplete_refs, {"incomplete": incomplete_refs})
+
+    # 4. source identity: path exists, git blob matches (no silent skip on a
+    # missing path -- it is recorded as missing, not continued past).
     missing_paths, blob_mismatch, ref_total = [], [], 0
     paths = set()
     for s in stages:
@@ -119,9 +180,10 @@ def validate(contract, root):
                 continue
             src = entry.get("source") or {}
             p = src.get("path")
-            if p is None:
-                continue
             ref_total += 1
+            if p is None:
+                missing_paths.append(entry.get("field"))
+                continue
             paths.add(p)
             fp = root / p
             if not fp.exists():
@@ -131,21 +193,30 @@ def validate(contract, root):
             if expected and git_blob_sha(fp) != expected:
                 blob_mismatch.append({"path": p, "expected": expected,
                                       "actual": git_blob_sha(fp)})
-    # 3a. every referenced source path resolves on disk (independent of pins).
+    # 4a. every referenced source path resolves on disk (independent of pins).
     check("source_refs_resolve", not missing_paths,
           {"total_refs": ref_total, "unique_paths": len(paths),
-           "missing": sorted(set(missing_paths))})
-    # 3b. every referenced source blob still matches the pinned git blob.
+           "missing": sorted(map(str, set(missing_paths)))})
+    # 4b. every referenced source blob still matches the pinned git blob.
     # A resolved path can still fail this after an authorized source edit: the
-    # contract pins pre-fix bytes, so the engineering C9.delta fix to
-    # incremental_checkpoint.py shows up here as an intentional stale pin that
-    # the contract owner must re-pin. Reported, never forced green.
+    # contract pins pre-fix bytes, so an engineering fix to the pinned file shows
+    # up here as a stale pin the contract owner must re-pin. Reported, never
+    # forced green (and never bound to a specific path -- C may re-pin any file).
     check("source_refs_identity", not blob_mismatch,
           {"total_refs": ref_total, "unique_paths": len(paths),
-           "missing": sorted(set(missing_paths)),
+           "missing": sorted(map(str, set(missing_paths))),
            "blob_mismatches": blob_mismatch})
 
-    # 4. symbol token present in the referenced file
+    # 5. symbol structure: each referenced symbol must resolve to an actual
+    # definition/assignment in the file (``def NAME(`` / ``class NAME`` /
+    # ``NAME =``), not merely appear as a substring somewhere.
+    def _defined(text, token):
+        return bool(
+            re.search(r"\bdef\s+%s\s*\(" % re.escape(token), text)
+            or re.search(r"\bclass\s+%s\b" % re.escape(token), text)
+            or re.search(r"\b%s\s*=" % re.escape(token), text)
+        )
+
     symbol_absent = []
     for s in stages:
         for kind, entry in _refs(s):
@@ -156,10 +227,10 @@ def validate(contract, root):
             if not sym or not p or not (root / p).exists():
                 continue
             token = sym.split(".")[-1]
-            if token not in (root / p).read_text(errors="replace"):
+            if not _defined((root / p).read_text(errors="replace"), token):
                 symbol_absent.append({"symbol": sym, "path": p})
     seen = {(d["symbol"], d["path"]) for d in symbol_absent}
-    check("symbol_tokens_present", not seen, {"absent": sorted(seen)})
+    check("symbol_definitions_present", not seen, {"absent": sorted(seen)})
 
     # 5. field classification covers required categories
     cls = contract.get("classification") or {}
@@ -188,27 +259,39 @@ def validate(contract, root):
            "note": "Bootstrap __init__ spans all MRO layers; 8 fields are not the "
                    "full write set. Must expand or mark as transitive summary."})
 
-    # C0.local: input class must expose (n mod 2187, b), not residue alone.
+    # C0.local: input class must expose BOTH the strict residue (n mod 2187) AND
+    # the bit length b. Residue alone is insufficient: law.local uses (1<<b)*w[i].
     c0l = by_id.get("C0.local", {})
     reads = " ".join(str(f) for f in _field_names(c0l, "read_set"))
-    explicit_b = any(tok in reads for tok in ("b", "bit_len", "bitlen", "bit-length"))
-    check("C0_local_keeps_b_in_input_class", explicit_b,
+    has_residue = bool(re.search(
+        r"(n[_ ]?mod[_ ]?2187|n[_ ]?mod[_ ]?3\*\*7|residue|n\s*%\s*2187)", reads, re.I))
+    has_bitlen = bool(re.search(r"\b(b|bit_len|bitlength|bit-length)\b", reads, re.I))
+    input_class_ok = has_residue and has_bitlen
+    check("C0_local_input_class_is_residue_and_bitlen", input_class_ok,
           {"read_fields": _field_names(c0l, "read_set"),
+           "has_residue": has_residue, "has_bitlen": has_bitlen,
            "note": "law.local uses (1<<b)*w[i]; sufficient class is (n mod 2187, b). "
-                   "Contract reads opaque 'ch'; residue alone is insufficient."})
+                   "Contract must read both residue and bit length, not opaque 'ch'."})
 
-    # C6.write / C8.seal: need old max_nodes read and len(nodes) read.
-    def lacks_maxnodes_oldread(sid):
+    # C6.write / C8.seal: must read the OLD max_nodes bound AND len(nodes) -- BOTH,
+    # not either. A capacity guard reads both the pre-update limit and the current
+    # occupancy; recording only one leaves the guard unverifiable.
+    def reads_old_max_nodes_and_len_nodes(sid):
         s = by_id.get(sid, {})
         rd = " ".join(str(f) for f in _field_names(s, "read_set"))
         wr = _field_names(s, "write_set")
-        reads_old = ("max_nodes" in rd) or ("len(nodes)" in rd) or ("len_nodes" in rd)
+        reads_max = bool(re.search(r"\bmax_nodes\b", rd))
+        reads_len = bool(
+            re.search(r"len\s*\(\s*nodes\s*\)", rd)
+            or re.search(r"\blen_nodes\b", rd))
         writes_max = any("max_nodes" in str(f) for f in wr)
-        return reads_old, {"reads": _field_names(s, "read_set"),
-                           "writes": wr, "writes_max_nodes": writes_max}
-    ok6, d6 = lacks_maxnodes_oldread("C6.write")
+        ok = reads_max and reads_len
+        return ok, {"reads": _field_names(s, "read_set"),
+                    "reads_max_nodes": reads_max, "reads_len_nodes": reads_len,
+                    "writes": wr, "writes_max_nodes": writes_max}
+    ok6, d6 = reads_old_max_nodes_and_len_nodes("C6.write")
     check("C6_write_reads_old_max_nodes_and_len_nodes", ok6, d6)
-    ok8, d8 = lacks_maxnodes_oldread("C8.seal")
+    ok8, d8 = reads_old_max_nodes_and_len_nodes("C8.seal")
     check("C8_seal_reads_old_max_nodes_and_len_nodes", ok8, d8)
 
     # C6.live_child: analysis predicates must not be FACT_STATIC direct reads.
@@ -224,14 +307,21 @@ def validate(contract, root):
            "note": "target.live/runnable/slot_index are analysis predicates, "
                    "not direct Pool WRITE reads."})
 
-    # C9.capture: guard text must not say 'not stepping or ran' (ambiguous).
+    # C9.capture: the guard must be an explicit double negation -- "not stepping
+    # AND not ran". The ambiguous phrase "not stepping or ran" is rejected, and
+    # both negations must be stated positively so the AND (not OR) is unambiguous.
     c9cap = by_id.get("C9.capture", {})
     guard_text = str(c9cap.get("guards", ""))
-    ambiguous = "not stepping or ran" in guard_text.lower()
-    check("C9_capture_guard_unambiguous", not ambiguous,
-          {"guards": guard_text,
+    low = guard_text.lower()
+    ambiguous = "not stepping or ran" in low
+    not_stepping = "not stepping" in low or "not _stepping" in low
+    not_ran = "not ran" in low or "not _ran" in low
+    capture_ok = (not ambiguous) and not_stepping and not_ran
+    check("C9_capture_guard_double_negation", capture_ok,
+          {"guards": guard_text, "ambiguous_phrase": ambiguous,
+           "states_not_stepping": not_stepping, "states_not_ran": not_ran,
            "note": "Actual code requires NOT stepping AND NOT ran "
-                   "(capture_checkpoint raises on either)."})
+                   "(capture_checkpoint raises on either); 'or' is ambiguous."})
 
     # C9.restore: must declare failure non-atomicity / discard target.
     c9r = by_id.get("C9.restore", {})
@@ -244,23 +334,17 @@ def validate(contract, root):
            "note": "restore mutates pool.__dict__ then runs post-checks; failure "
                    "does not roll back. Must declare 'discard target on failure'."})
 
-    # C9.delta: replay must cross-check manifest run_id/rows/endpoints/final tick.
-    inc = root / "engineering/interfaces/incremental_checkpoint.py"
-    code = inc.read_text() if inc.exists() else ""
-    has_runid = "manifest" in code and "run_id" in code and (
-        'manifest["run_id"]' in code or "manifest.get(\"run_id\")" in code
-        or "manifest['run_id']" in code or "manifest.get('run_id')" in code)
-    has_rows = "[rows]" in code or "['rows']" in code or '["rows"]' in code
-    has_final = "current_next_tick" in code and "reconstructed" in code.lower() or \
-        ("current_next_tick" in code and "next_tick" in code)
-    delta_fixed = bool(has_runid and has_rows and has_final)
-    check("C9_delta_replay_checks_manifest_semantics", delta_fixed,
-          {"manifest_runid_crosscheck": has_runid,
-           "segment_rows_crosscheck": has_rows,
-           "final_current_next_tick_crosscheck": has_final,
-           "note": "See negative fixture evidence; pre-fix replay accepted a "
-                   "manifest whose declared endpoints/rows/run_id disagree with "
-                   "the actual delta rows."})
+    # C9.delta: PASS is bound to ACTUAL test evidence, not a code string heuristic
+    # alone. The production replay must cross-check manifest run_id / segment
+    # endpoints / row counts / final boundary, AND the regression test file must
+    # carry the tamper tests asserting those specific guard messages (including
+    # the multi-group replay case). A string in production code is not enough.
+    ev = delta_evidence(root)
+    check("C9_delta_replay_checks_manifest_semantics", ev["ok"],
+          {"production_guards": ev["production_guards"],
+           "test_evidence": ev["test_evidence"],
+           "note": "PASS requires both the production cross-checks and the actual "
+                   "tamper/multi-group regression tests asserting their messages."})
 
     blockers = [cid for cid in EXPECTED_IDS if D_VERDICT.get(cid) == "BLOCKER"]
     open_checks = [c["check"] for c in checks if c["status"] == "OPEN"]
@@ -269,11 +353,11 @@ def validate(contract, root):
     # Per-stage acceptance matrix: D verdict + which structural checks touch it.
     check_to_stage = {
         "C0_init_write_set_exhaustive_or_summary": "C0.init",
-        "C0_local_keeps_b_in_input_class": "C0.local",
+        "C0_local_input_class_is_residue_and_bitlen": "C0.local",
         "C6_write_reads_old_max_nodes_and_len_nodes": "C6.write",
         "C6_live_child_analysis_not_fact_static": "C6.live_child",
         "C8_seal_reads_old_max_nodes_and_len_nodes": "C8.seal",
-        "C9_capture_guard_unambiguous": "C9.capture",
+        "C9_capture_guard_double_negation": "C9.capture",
         "C9_restore_declares_failure_semantics": "C9.restore",
         "C9_delta_replay_checks_manifest_semantics": "C9.delta",
     }

@@ -287,7 +287,7 @@ BootstrapPool
 - `MutationRevivalPool.instruction_order`直接调用FairPool.instruction_order并自行先做gate，绕过GatedPool.instruction_order的旧arm触发实现。
 - `DistributedGatePool._gate_node`覆盖GatedPool._gate_node。
 - `ValidatedCopyLeases`、CompletionEntry、ExplorationEntry层在门写前后包装真实门调用。
-- `DataflowLeasePool`、LocalFlow、CyclicConstruction、ValidatedCopyLeases、TraceCombined、CombinedPool逐层包装ISA扫描。
+- `DataflowLeasePool`、LocalFlow、CyclicConstruction、ValidatedCopyLeases、TraceCombined、CombinedPool逐层包装ISA扫描；但LocalFlow和Combined可在外层截获指令，故Trace并非完整ISA轨迹。
 - `FairPool._step`覆盖Pool._step；BootstrapPool._step只包异常安全并调用该实现。
 
 ### 6.2 本profile关键覆盖点
@@ -298,7 +298,7 @@ BootstrapPool
 |instruction_order|MutationRevivalPool；内部调用FairPool|门阶段、休眠节点程序改值复活、ISA runnable筛选|
 |_gate_node|ExplorationEntry → CompletionEntry → ValidatedCopyLeases → DistributedGatePool|休眠入口、关系保护、SHA门写|
 |_fetch_code|DataflowLeasePool → LocalFlowPool → ValidatedCopyLeases|参数归一、真实取指lease扩张|
-|_instr_loop|DataflowLeasePool → LocalFlowPool → CyclicConstruction → ValidatedCopyLeases → TraceCombined → CombinedPool → Pool|软失败、局部控制流、填充边界、关系消费、来源跟踪、persistent ALLOC、基础ISA|
+|_instr_loop|DataflowLeasePool → LocalFlowPool → CyclicConstruction → ValidatedCopyLeases → TraceCombined → CombinedPool → Pool|软失败、局部控制流、填充边界、关系消费、来源跟踪、persistent ALLOC、基础ISA；LocalFlow与Combined的提前截获会绕过下层Trace/Pool|
 |active_key|CyclicConstructionPool → ValidatedCopyLeases|满填释放与父子配对活性|
 |_veto_gate|GatedPool默认False；实验Probe子类可覆盖|当前冻结基础路径无额外拒写策略；实验包装不能反推基础物理|
 
@@ -335,7 +335,7 @@ BootstrapPool
 |events|Pool每拍的ALLOC父图防御性reconciliation；外部世界指纹/分析|有一个元数据回填消费者；ALLOC分支本身已写parent_map，正常路径下历史扫描通常冗余。不是ISA控制输入|
 |provenance|TraceCombined用追加前后长度提取本拍新程序写，生成copy_checks|记录内容被增量消费；旧内容不直接再次参与物理，长度/新增后缀有用途|
 |copy_checks|ValidatedCopyLeases读取`copy_checks[checked:]`|未消费后缀是未来有效输入；已消费前缀在checked推进后主要是历史证据|
-|trace|无冻结执行方法读取|历史观察账本|
+|trace|无冻结执行方法读取|部分ISA历史观察账本；不包含LocalFlow直接执行的NEXT/branch/jump，也不包含Combined直接复用的ALLOC|
 |blocks|无冻结执行方法读取|保护拒写审计记录|
 |generic_writes|长度作为门veto ordinal；记录内容供审计|在当前默认veto恒False时，内容不是物理输入；长度仍传给可覆盖hook|
 |generic_triggers/changed/program_changes/skipped_isa|无后续物理判断读取|统计量|
@@ -468,7 +468,7 @@ flowchart TD
 1. **全域控制流可达性**：需要把PC、ptr、reg、mem、输入律、门写和复活组合成状态空间分析；本轮没有证明任意状态下可达PC集合。
 2. **全部动态消费者闭包**：本轮已核对冻结MRO主路径及其关键字段消费者，但尚未对96文件中所有实验子类、动态猴补丁、所有外部调用者作全仓库形式化调用图。实验Probe必须按各自MRO单独审查。
 3. **输入域与状态律联合可达性**：历史/宽输入律的字符类、48格状态与门SHA触发之间的可达约束尚未联合求解；不能把名义1/27触发率当作每个状态下的保证。
-4. **程序写入来源完整性**：门写、父自写、子写、状态律、实验子类覆写及其他直接mem下标写入需逐个运行路径闭包；当前报告识别核心物理通道，不宣称96文件所有mem访问都穷尽。
+4. **程序写入来源完整性**：门写、父自写、子写、状态律、实验子类覆写及其他直接mem下标写入需逐个运行路径闭包；当前报告识别核心物理通道，不宣称96文件所有mem访问都穷尽。另一个重要观察边界：`TraceCombined.observe`不是全指令观察器。LocalFlow对op3/op7/op8直接执行并只写flow_events；Combined对persistent ALLOC直接推进并只增加reused/active_steps/allocation_attempts；这些路径不会形成同样的trace记录。对于进入Trace的普通ISA指令，Trace在执行前取指一次，Pool实际执行时又通过_fetch_code取指；lease集合为set，重复加入幂等，但取指账本/包装调用次数不能直接当作实际ISA条数。
 5. **保护之外的关系/记忆**：`reg_source`、`copy_checks`游标、`validated`、`leases`已识别；未来是否存在其他子类将历史记录、parent_map或外部输入缓存用于规则决策，需要绑定其具体MRO。
 6. **完整状态检查点**：单独92格矩阵不是完整状态。至少需纳入节点执行寄存器、live/child/时间、输入身份与游标、调度RNG、资源参数、未来有效关系及必要的未消费日志后缀/游标。
 7. **状态律版本**：historical与widened实现不同；同一输入字符串在两律下不能假定同一轨迹。每条自然证据必须绑定`input_law`、step_fn、tape SHA、source pin和配置。

@@ -1,0 +1,415 @@
+# U1 阶段化机器状态读集、写集、守卫与输出契约
+
+- 角色：C · 机器与实验研究
+- 任务：U1阶段化机器状态读集、写集、守卫与输出契约
+- 输入HEAD：`70c4bd567d61bb1b0eabc205a88e86d8415970f0`
+- 分支：`engineering/e1-e2-u1-matrix-contract`（Draft PR #1，main未合并）
+- 冻结对象：G14-J `historical-bootstrap-path-b`，source pin `510d1520f`
+- 关键继承：`science/U1_FUTURE_DEPENDENCY_MAP.md`；`mathematics/NL54_R6_EFFECTIVE_RELATION_LIFECYCLE.md`；`engineering/interfaces/CSV_MATRIX_CONTRACT.md`；`engineering/interfaces/checkpoint.py`；`engineering/interfaces/incremental_checkpoint.py`；`engineering/observation/phase_observer.py`；`artifacts/NL54R6/HANDOFF.md`。
+- 边界：仅冻结源码与已有证据分析；未运行机器、未重放、未做反事实、未修改U1。观察/检查点代码是工程适配器，不属于U1物理规则。
+
+## 0. 契约目的与语义
+
+将机器每个阶段表示为：
+
+`C_i = (R_i, W_i, G_i, O_i, S_i, Pi_i)`
+
+|分量|含义|
+|---|---|
+|R|读集：本阶段直接读取及经真实调用链间接读取的状态|
+|W|写集：本阶段可能修改的节点字段、内存、关系或运行态字段|
+|G|守卫：进入/提交该阶段操作必须满足的条件|
+|O|输出：机器状态输出与可观察输出分开列出|
+|S|副作用：资源、调度、关系、生命周期、计数器和日志影响|
+|Pi|实际源码调用路径，按当前冻结入口的MRO解释|
+
+### 0.1 状态域
+
+- 每节点 `Node`：`uid,parent,gen,mem[0:92],born,live,pc,ptr,reg,child,halt,fault`。
+- 内存：`mem[0:48]` 为状态律区，`mem[48:92]` 为11条×4格程序区；pending child允许None。
+- 全局运行态：`nodes,nextid,capacity,budget,ttl,mode,scheduler,rng,input_tape,_next_tick,_ran,_stepping,step_fn`及profile配置。
+- 动态关系：`reg_source,copy_checks,checked,validated,leases`；其中日志后缀与消费游标必须分别建模。
+- 运行账本：`events,provenance,trace,blocks,generic_writes,removed,revivals,entries,flow_events,soft_events,full_snapshots`等。
+- 外部输入身份：完整输入tape、输入律/step function身份、source pin、Python/类/MRO身份。
+
+### 0.2 状态读写符号
+
+`N`为节点集合；`u`为当前UID；`v=u.child`为当前child指针目标；`M_u[a]`为节点内存格；`P_u`、`Q_u)、`R_u`分别为PC、ptr、reg。集合/字典操作按原生对象语义处理；写集列出“可能改变”，不表示每次必然改变。
+
+### 0.3 固定profile
+
+|配置|冻结入口值|
+|---|---|
+|input_law|historical|
+|默认输入|BootstrapPool显式构造的`乙丙丁甲`循环；非Pool的`甲乙丙丁`回退|
+|scheduler / seed|uid / 960096|
+|capacity / ttl / budget|构造参数；默认3 / 20000 / 60000|
+|mode|repair|
+|arm / gate_isa|default3 / simultaneous|
+|protection / pair_only|true / false|
+|release_on_full|true|
+|completion_entry / exploration_entry|true / false|
+|local_next / relative_flow / normalize_operands|true / true / true|
+|boundary_flag / wrap_missing|false / false|
+|soft_failures / persistent|true / true|
+
+重要：`arm=default3`不代表本路径执行GatedPool的旧触发公式。实际门方法由MRO中的`DistributedGatePool._gate_node`覆盖，使用48格SHA256分段规则。
+
+## 1. 阶段总览与全局顺序
+
+每个成功完成的tick按以下边界组织：
+
+|序号|阶段|边界|主要职责|
+|---:|---|---|---|
+|0|输入解析/状态律|post_state_law|取当前tick字符并更新所有live节点48格|
+|1|TTL与删除|post_ttl|移除到期节点，释放容量|
+|2|门写/入口/复活|post_gate|按调度顺序对节点执行门评估、保护拒写和程序变化入口|
+|3|逐UID ISA及关系消费|post_ISA|按runnable顺序处理指令；每UID可能经多层包装/提前截获|
+|4|拍末构造观察|post_tick|执行CyclicConstruction拍末快照，再由只读observer输出边界|
+
+源码主顺序：
+
+```text
+BootstrapPool._step
+  -> FairPool._step
+       -> _update_states
+       -> TTL removal
+       -> instruction_order
+            -> FairPool.instruction_order
+            -> MutationRevivalPool gate loop (all scheduled UIDs)
+                 -> ExplorationEntry._gate_node
+                 -> CompletionEntry._gate_node
+                 -> ValidatedCopyLeases._gate_node
+                 -> DistributedGatePool._gate_node
+       -> _instr_loop(runnable)
+            -> DataflowLeasePool (per UID)
+            -> LocalFlowPool (per UID; intercept NEXT/branch/jump)
+            -> CyclicConstructionPool (per UID; optional boundary wrap)
+            -> ValidatedCopyLeases (consume new copy_checks)
+            -> TraceCombined (observe yielded UIDs)
+            -> CombinedPool (persistent ALLOC intercept)
+            -> MutationRevival / DistributedGate / Gated / Fair / Pool ISA
+  -> CyclicConstructionPool._step (full snapshots)
+  -> PhaseObserverMixin post_tick callback (observer subclass only)
+```
+
+实际MRO：
+
+```text
+BootstrapPool
+→ DataflowLeasePool
+→ LocalFlowPool
+→ ExplorationEntryPool
+→ CompletionEntryPool
+→ CyclicConstructionPool
+→ ValidatedCopyLeases
+→ TraceCombined
+→ CombinedPool
+→ MutationRevivalPool
+→ DistributedGatePool
+→ GatedPool
+→ FairPool
+→ Pool
+```
+
+**顺序限定：**所有节点门阶段先于ISA扫描；门写与ISA是同拍前后阶段，不是同一原子指令。当前simultaneous配置下门触发不跳过本拍ISA。ISA阶段按包装器逐UID委派，关系消费也在对应的内层调用返回后进行；不能把它粗化成“所有ISA执行完后才验证关系”。
+
+## 2. 阶段契约
+
+### C0 — 输入解析与48格状态律
+
+**调用路径**
+
+`BootstrapPool.__init__ → _LAWS["historical"] → FairPool/Pool`；每拍 `FairPool._step → Pool._update_states → step_fn(unpack(mem[:48]), ch) → flat`。historical具体为`_bootstrap/state.py:candidate_step → _bootstrap/law.py:local → _bootstrap/input_domain.py:char_params`。
+
+|项目|契约|
+|---|---|
+|R|输入tape[t]；`_next_tick`/tick；step_fn身份；每个live节点的48格；状态律内部三段、selector、rule依赖|
+|W|仅每个live节点的`mem[0:48]`|
+|G|输入必须为单Unicode标量且可UTF-8编码；tape长度覆盖当前tick；状态48格为三态值；节点live|
+|O|更新后的48格状态；输入字符/编码可由inputs.csv重建|
+|S|改变后续SHA门触发、READ/LOAD/NEXT地址及控制相关内容；不直接改变程序44格；pending child不更新|
+|Pi|见上方调用路径|
+
+历史输入律把`n mod 3^7`与UTF-8字节长度作为输入参数；不能将widened律的21位三进制窗口混入本契约。BootstrapPool在tape未提供时先构造`乙丙丁甲`循环；直接Pool的无tape回退才是`LETTERS="甲乙丙丁"`。
+
+### C1 — TTL、节点删除与调度序列生成
+
+**调用路径**
+
+`FairPool._step → ttl loop → FairPool.instruction_order`；uid调度为sorted(nodes)。
+
+|项目|契约|
+|---|---|
+|R|tick、ttl、每节点born、nodes键；调度模式；shuffle时rng状态；round_robin时tick与当前UID列表|
+|W|TTL阶段从`nodes`删除到期UID并向`removed`追加记录；shuffle可能推进rng；输出执行顺序列表|
+|G|ttl非None且`tick-born >= ttl`时删除；ttl=None则不删除；scheduler必须是uid/round_robin/shuffle之一|
+|O|TTL后节点集合；当拍候选UID顺序|
+|S|删除释放capacity；不会自动清理`validated`、`leases`、`reg_source`、`parent_map`等关联历史；child指针可能变为悬空；调度影响后续顺序|
+|Pi|`FairPool._step`先状态律、后TTL、再调用`instruction_order`；`FairPool.instruction_order`实现三种调度|
+
+当前profile使用uid，不消耗shuffle RNG；但检查点契约仍保留RNG状态，不能把本profile事实推广到其他调度配置。TTL遍历live与pending节点，不只删除live节点。ALLOC时born设为分配tick；SEAL时born重置为出生tick。
+
+### C2 — 门写、保护拒写、入口定位与复活
+
+**调用路径**
+
+`MutationRevivalPool.instruction_order → self._gate_node`；实际嵌套：
+`ExplorationEntryPool → CompletionEntryPool → ValidatedCopyLeases → DistributedGatePool`。
+
+|项目|契约|
+|---|---|
+|R|节点live/halt/fault/pc；完整程序带快照；48格状态；SHA256；候选地址/值；validated、当前child、child是否存在/live/是否满填、leases；配置protection、entry开关|
+|W|门命中且未被拒绝时写`mem[address]`；更新generic触发/改值/程序改值计数及generic_writes；保护命中时blocks追加；CompletionEntry/ExplorationEntry可能改PC；MutationRevival可能清halt/fault并归一PC；复活/入口账本追加|
+|G|DistributedGate：`int.from_bytes(sha256(bytes(mem[:48]))[:8]) % 27 == 0`触发；地址为digest[8:16]整数模92；值为digest[16:24]整数模3。Validated保护要求当前active_key、protection=true、地址在该pair leases且候选值与旧值不同|
+|O|门返回fired布尔值；更新后的内存/PC/标志；runnable UID列表|
+|S|门写在ISA之前；门可改内容或程序。simultaneous下fired不剥夺ISA槽位。门触发≠值改变；被拒绝/同值/改值必须分开记录|
+|Pi|上述门链；`MutationRevivalPool.instruction_order`对每个调度UID先存程序快照、调用门、比较程序是否变化|
+
+门写命中后，`DistributedGatePool._gate_node`返回True，即使保护层或其他hook拒绝/不改变值的情况需按各层返回语义分别识别；在当前基础路径中，租约拒写发生于Validated层并返回False，底层SHA门未执行。成功触发返回True也可能是同值写，故`fired`不能代替`changed`。
+
+**入口/复活守卫：**
+- CompletionEntry：开启且节点休眠（fault/halt/非法PC）、child存在、pending且满填；若门后程序变化，PC设为首个变化程序格所在指令`i//4`。
+- ExplorationEntry：本profile关闭；开启时要求休眠且不存在validated未满构造；程序变化后PC定位到首个变化指令。
+- MutationRevival：节点休眠且程序带实际发生变化，清fault/halt并令PC模11。内容带单独变化不满足该守卫。
+- 当前CompletionEntry与MutationRevival可能先定位PC再归一；本profile的CompletionEntry定位结果在合法0..10范围内。
+
+### C3 — 逐UID取指与分派
+
+**调用路径**
+
+`DataflowLeasePool._instr_loop → LocalFlowPool._instr_loop → CyclicConstructionPool._instr_loop → ValidatedCopyLeases._instr_loop → TraceCombined._instr_loop/observe → CombinedPool._instr_loop → Pool._instr_loop`。
+
+这是嵌套委派，不是每层对完整order做一次独立ISA扫描。Dataflow、LocalFlow、Cyclic、Combined等层可能逐UID截获或继续调用。
+
+|项目|契约|
+|---|---|
+|R|UID及节点资格；PC；`mem[48+4*PC:52+4*PC]`；ptr/reg/child；当前active_key与配置|
+|W|取指本身不改内存；ValidatedCopyLeases在active_key有效时可扩张leases；TraceCombined可更新trace/reg_source/copy_checks；各操作分支再修改节点|
+|G|节点存在、live、非halt、非fault、PC在0..10；取指字为4个三态格；有效操作数按LocalFlow归一规则解码|
+|O|原始指令字、归一化后的(op,arg)、逐UID处理结果|
+|S|本次实际取指可能增加lease地址；TraceCombined观察会调用_fetch_code，但LocalFlow拦截和Combined持久ALLOC分支不会形成同样的trace|
+|Pi|上述MRO逐层调用路径|
+
+取指地址为`48+4*pc ... 51+4*pc`。LocalFlow在normalize_operands=true时将WRITE参数归一为arg%2，将NEXT参数归一为(0,2,3)[arg%3]；其余操作数保持原始值。当前pair_only=false，DataflowLeasePool的pair_only专用取指分支不生效。
+
+**取指账本边界：**TraceCombined在普通ISA委派前先取指一次以记录op/arg，Pool实际执行时还会经_fetch_code取指；leases为set，重复加入幂等。LocalFlow直接执行NEXT/branch/jump；Combined直接处理persistent ALLOC。这些不应由trace行数推算为完整执行指令总数。
+
+### C4 — PC、ptr、reg及直接内存访问（ISA微操作契约）
+
+|微操作|R（关键）|W（关键）|守卫与输出|副作用/调用|
+|---|---|---|---|---|
+|READ op1|ptr、mem[ptr]|reg|ptr<92；reg=本节点mem[ptr]；PC前进|Trace记录来源候选；之后可能被WRITE消费|
+|TEST/LOAD op6|arg、ptr、mem[arg或ptr]|reg|arg<=7读立即地址，否则读ptr；地址合法|Trace更新reg_source但source.op=6不满足actual_read|
+|WRITE op2|ptr、reg、arg、child、nodes、target.mem[ptr]、mode|目标节点mem[ptr]；可能追加selfwrites/provenance|ptr<92、reg非None；arg0写当前child，arg1写自身；arg非法fault|程序带成功写追加provenance；父自写受mode影响|
+|NEXT op3|ptr、mem[0:5]、arg|ptr、PC；boundary_flag开启时也可写reg/reg_source|当前local_next=true：arg0 ptr=(ptr+1)%92；arg2按mem[0:5]三进制取模92；arg3 ptr=0|由LocalFlow直接执行并记flow_events；本profile不设置boundary_flag|
+|branch op7|reg、PC、arg|PC；branches|reg==0则相对跳转，否则顺序前进；PC=(PC+1+arg)%11或(PC+1)%11|LocalFlow直接执行并记branches/flow_events|
+|jump op8|PC、arg|PC|PC=(PC+1+arg)%11|LocalFlow直接执行并记flow_events|
+|HALT op5|child、nodes、child.live|halt；若child live则删除父节点|节点满足ISA资格|可能RECLAIM并释放capacity|
+|非法操作/非法端口|PC、ptr、reg、child|fault、fault计数|不满足相应操作守卫|soft_failures可能清fault并将PC设为旧PC+1模11|
+
+直接内存消费者还包括：
+- 状态律对48格的整段读写；
+- SHA门对48格读、对92格写；
+- LOAD立即地址0..7；
+- NEXT arg2直接读mem[0..4]；
+- 指令取指读取程序带；
+- WRITE对当前ptr写内存。
+
+### C5 — ALLOC与pending child建立
+
+**调用路径**
+
+普通路径：`CombinedPool._instr_loop → Pool._instr_loop op0`。
+持久复用路径：`CombinedPool._instr_loop`在下层ISA前直接截获。
+
+|项目|契约|
+|---|---|
+|R|当前节点资格/PC；当前指令原始解码op；child指针；nodes/容量/nextid；child.parent/live|
+|W|普通ALLOC成功时创建Node(new_uid,parent=u,gen=u.gen+1,mem=[None]*92,born=t,live=false)，nextid递增，u.child更新，parent_map更新，events追加ALLOC；失败时denials增加；持久复用时PC/reused/active_steps/allocation_attempts更新|
+|G|普通分配要求len(nodes)<capacity；持久复用要求persistent、父节点live可执行、当前child存在且pending、child.parent==uid、原始当前指令op==ALLOC|
+|O|新pending child或已有pending child的复用推进；分配/拒绝统计|
+|S|pending child立即占用容量；分配不等于出生；parent_map只记谱系元数据|
+|Pi|CombinedPool先判断persistent；不匹配才委派到Pool op0|
+
+持久复用命中时不创建新UID、不重置child、不执行Pool ALLOC分支；仅PC推进和统计变化。该检查使用原始`decode_instruction`，不是LocalFlow参数归一后的取指。
+
+### C6 — WRITE与子代逐格加工（包括出生后父代WRITE(child)）
+
+**调用路径**
+
+`Pool._instr_loop op2`；来源与程序写账本由`TraceCombined.observe`在内层执行后回收。
+
+|项目|契约|
+|---|---|
+|R|父节点ptr/reg/child；目标节点是否仍在nodes；目标mem[ptr]旧值；归一化WRITE参数；mode；本次WRITE前reg_source快照|
+|W|arg0时写当前child.mem[ptr]；arg1时写父节点mem[ptr]；父自写追加selfwrites_all；程序带成功写追加provenance；PC前进|
+|G|父节点可执行；ptr<92；reg非None；arg0要求当前child UID仍在nodes；arg1为自身；其他arg fault|
+|O|目标格新值、旧值、是否实际变化；程序带provenance记录|
+|S|同值覆盖与首次填孔都属于成功WRITE，但只有None→trit增加填充覆盖；程序带WRITE可能生成copy_check；内容带WRITE不进入该程序来源验证路径|
+|Pi|Pool._instr_loop → TraceCombined.observe → provenance新增后构造copy_checks|
+
+**关键边界：出生后父代仍可WRITE(child)。**基础WRITE(arg0)只要求`u.child in nodes`，没有要求child必须`live=False`。因此只要父节点仍可执行且当前child UID仍存在，WRITE可修改已出生子代的内存。此时：
+- 子代live，状态律会在本拍状态律阶段先更新它；
+- active_key因child.live为真而失活，原validated/leases不再保护该pair；
+- 父节点若后续重新ALLOC并替换u.child，则后续WRITE(child)指向新child，不再指向旧出生子代；
+- 旧子代仍可独立执行，除非被TTL删除或其他删除路径移除。
+
+这意味着“出生”不是父子内存关系的绝对写保护边界；出生后父代写通道仍可能修改子代，必须纳入后继有效状态与产物身份契约。
+
+### C7 — READ来源、copy_checks与validated/leases关系消费
+
+**调用路径**
+
+`TraceCombined.observe → provenance新增 → copy_checks追加 → ValidatedCopyLeases._instr_loop消费`；取指与门约束分别由`_fetch_code`和`_gate_node`执行。
+
+|项目|契约|
+|---|---|
+|R|本UID先前reg_source；本次执行前reg/ptr/PC；新增provenance；copy_checks[checked:]；validated；父child及child live/孔位；leases|
+|W|READ/LOAD后更新reg_source；符合程序写条件时追加copy_checks；Validated消费时validated加入(writer,recipient)，checked推进至len(copy_checks)；实际取指扩张leases；门保护命中时blocks追加|
+|G|copy_check只由本次执行产生的程序带provenance触发；actual_read要求保存source存在、source.op==1、source.ptr==本次ptr、source.value==执行前reg；validated只吸收actual_read且writer!=recipient|
+|O|新增来源检查、validated配对、当前active_key、租约地址集合、拒写记录|
+|S|validated单调添加；checked推进；leases按实际取指地址单调扩张；满填/child live/删除使active_key失效，但不自动清理validated/leases历史容器|
+|Pi|TraceCombined._instr_loop → observe；ValidatedCopyLeases._instr_loop在其super调用返回后消费新增copy_checks；CyclicConstruction逐UID委派使消费位于每个UID的内层调用之后|
+
+active_key的基础条件：
+`(u.uid,u.child) in validated AND child exists AND not child.live`。
+CyclicConstruction再施加`release_on_full=True`：若child 92格全非None，返回None。
+
+租约地址仅由active_key有效时实际调用_fetch_code产生：`48+4pc ... 51+4pc`。门拒写还要求门触发、目标地址属于leases且候选值与旧值不同。关系记录存在、active_key有效、leases非空、实际拒写发生是四种不同事实。
+
+### C8 — SEAL、BIRTH与满填拍末状态
+
+**调用路径**
+
+`Pool._instr_loop op4 → events BIRTH → CyclicConstructionPool._step full_snapshots`。
+
+|项目|契约|
+|---|---|
+|R|父节点child；nodes中child对象；child.mem全92格；child.live|
+|W|成功时child.live=true、child.born=t、BIRTH事件追加、父PC前进；若child满填且尚无full_seen记录，拍末full_snapshots追加并写入full_seen|
+|G|child存在且92格均非None；若child已live则RESEAL_IGNORED并PC前进；缺child或有None则fault|
+|O|BIRTH的UID、父UID、generation、tick、出生程序带；拍末完整性快照|
+|S|出生后子代从下一拍开始接受状态律和调度/门/ISA；容量仍占用；满填守卫不检查程序是否执行、来源是否validated、是否有功能贡献|
+|Pi|Pool._instr_loop → CyclicConstructionPool._step在super()._step后检查所有当前节点满填状态|
+
+满填与出生是不同边界。最后一个None被WRITE填掉后，SEAL必须在可执行父节点的后续指令中成功执行。若child已满但父节点fault/halt，CompletionEntry可在程序改值后定位入口；若TTL先删除父或child，生产链可能终止。
+
+### C9 — 拍末快照、运行状态与恢复契约
+
+**观察调用路径**
+
+`PhaseObserverMixin._update_states / instruction_order / _instr_loop / _step`分别在真实方法返回后发出：
+`post_state_law, post_ttl, post_gate, post_ISA, post_tick`。
+观察器sink保存在外部WeakKeyDictionary，不增加pool实例属性。此observer是适配器，不是冻结U1 MRO。
+
+**快照输出契约**
+
+|表|最小字段/语义|
+|---|---|
+|inputs.csv|run_id,tick,character,codepoint,utf8_hex；完整输入身份、tape hash、输入律另存manifest/runtime|
+|memory.csv|run_id,tick,phase,uid,m00..m91；每节点92格，pending孔位为\N，不得转成0|
+|execution.csv|run_id,tick,phase,uid,parent_uid,generation,born_tick,live,pc,ptr,reg,child_uid,halt,fault|
+|runtime.csv|配置、MRO、source/input身份、_next_tick、容量/TTL/mode/scheduler、RNG状态、nextid、计数器及运行标志|
+|relations.csv|parent/founder-depth、当前child指针、validated、leases、reg_source等稀疏关系|
+|events.csv|ALLOC/BIRTH/RECLAIM/RESEAL等原生事件，保留原始payload|
+|ledger.csv|provenance、copy_checks、trace、blocks、generic_writes、removed、full_snapshots等账本及其精确顺序|
+
+内存矩阵不是完整机器状态。矩阵快照按UID识别节点，UID不是物理槽位。所有阶段快照必须携带tick和phase；只用tick不足以区分同拍状态。
+
+**检查点恢复读写契约**
+
+`capture_checkpoint`保存：
+- 精确pool class及完整MRO、Node class、RNG class；
+- step_fn身份与profile_record；
+- next_tick/last_completed_tick；
+- 完整pool实例字段（除nodes、rng、step_fn外的所有vars字段，包括input tape、配置、关系容器、账本和游标）；
+- 所有Node slots（包括92格mem、pc/ptr/reg/child/live/halt/fault/born/parent/gen）；
+- RNG完整getstate；
+- 输入tape SHA256；
+- checkpoint envelope SHA256。
+
+`restore_checkpoint`要求：
+- 恢复目标是新建且未运行的同类pool；
+- pool class/MRO、step_fn、profile、Node class、RNG class匹配；
+- 检查点hash通过；
+- tape hash与next_tick一致；
+- 所有动态pool字段和Node字段完整恢复；
+- 不支持跨版本/跨MRO迁移。
+
+**恢复守卫与失败边界**
+- 只允许完整tick边界；`_stepping=True`时拒绝捕获。
+- `_ran=True`时拒绝捕获；Pool.run()一开始就置`_ran=True`，不能把正在run()的进程当作可任意中断检查点。
+- `step(t)`只接受严格连续的`_next_tick`。成功完成后才递增next_tick。
+- 若tick中途抛异常，Pool.step将`_ran=True`，BootstrapPool还捕获BaseException并置`_ran=True`；部分执行拍不能直接重试或按完整拍边界恢复。
+- 增量检查点由一个完整checkpoint加连续delta段构成；段边界、run_id、ordinal、before-value、文件SHA及最终checkpoint SHA均需通过。open segment不等于已封存、可崩溃恢复的完整段。
+- 检查点完整性是已捕获pool实例的完整恢复，不自动证明它是某个外部历史运行的正确检查点；还须验证源文件manifest、输入身份、起始状态、预算、配置、tape及前缀身份。
+
+## 3. 可供计算/校验的统一阶段契约记录格式
+
+后续机器观察器/验证器可将每个阶段规范化为以下字段（这是交换契约，不是新运行时物理）：
+
+```json
+{
+  "contract_version": "u1-phase-state-v1",
+  "profile": "historical-bootstrap-path-b",
+  "source_pin": "510d1520f",
+  "stage": "post_gate",
+  "boundary": {"tick": 0, "phase": "post_gate"},
+  "read_set": ["nodes[*].mem[0:48]", "nodes[*].mem[48:92]", "validated", "leases"],
+  "write_set": ["nodes[*].mem[address]", "nodes[*].pc", "nodes[*].halt", "nodes[*].fault"],
+  "guards": ["live node in scheduler order", "sha256(state48)%27==0", "active lease veto if applicable"],
+  "outputs": ["updated node state", "runnable uid order"],
+  "side_effects": ["generic_writes", "blocks", "revivals", "entries"],
+  "call_path": ["FairPool._step", "MutationRevivalPool.instruction_order", "DistributedGatePool._gate_node"]
+}
+```
+
+字段必须按本节的实际阶段替换，不能将样例的read/write set机械复制到其他阶段。输出契约应同时保留原始事件、状态快照和来源身份；观察账本不能反向成为物理规则。
+
+## 4. 校验不变量与证据等级
+
+### 4.1 可直接从冻结源码检查的不变量（FACT：源码结构）
+
+1. 状态律只写live节点48格，不写程序带。
+2. TTL在状态律后、门写前执行；pending节点也可能到期删除。
+3. 门评估先于ISA扫描；simultaneous门触发不跳过ISA。
+4. 当前门实现由DistributedGatePool覆盖GatedPool，地址空间为0..91。
+5. READ/LOAD与NEXT地址模式存在不同的直接内存读取路径。
+6. persistent ALLOC可绕过基础ALLOC而复用pending child。
+7. SEAL要求92格非None；出生不是自动发生。
+8. 基础WRITE(child)没有child.live=false守卫，故出生后仍可能写入当前child。
+9. validated、active_key、leases、实际拒写是分层条件，不能混称。
+10. 满填可使release_on_full配对失活，但不清理历史关系容器。
+11. 拍末CyclicConstruction快照发生在内层tick之后。
+12. checkpoint需完整pool状态、节点、输入身份和RNG，不能只保存92格矩阵。
+
+### 4.2 已有工程证据（REPORTED/已归档，不是本轮新运行）
+
+- `engineering/interfaces/CSV_MATRIX_CONTRACT.md`记录G14-J五阶段观察、读表导出与24,271拍非干扰配对测试；适用该报告的DriftProbe/T3路径。
+- `engineering/checkpoints/g14j/E3_E4_REPORT.md`记录同一G14-J DriftProbe/T3/Python 3.13.5下五切点续算5/5通过，切点0、1、24260、24271、40001；没有TTL删除，不证明TTL-expiry恢复。
+- `engineering/interfaces/checkpoint.py`与`incremental_checkpoint.py`提供精确版本pool checkpoint及增量delta实现；不是通用跨版本迁移协议。
+- `mathematics/NL54_R6_EFFECTIVE_RELATION_LIFECYCLE.md`证明限定合法事务条件下同一pair满填后直接保护不可再激活；不证明全机历史贡献消失或9b积累。
+- 本轮未运行上述测试，故只继承报告状态，不宣称本轮复测通过。
+
+## 5. 尚未闭合的契约缺口
+
+1. **外部输入生成器广义化**：本profile显式tape已明确；如果其他U1变体使用在线/随机生成器，生成器内部状态、熵源和游标必须单独列入读集/检查点。
+2. **全部直接内存访问闭包**：已列核心READ/LOAD/NEXT/门/状态律/取指/WRITE通道；仍需对冻结source pin下全部96源码文件的动态消费者作机器可读逐符号审计。
+3. **观察hook对BootstrapPool的具体绑定**：PhaseObserverMixin集成测试当前绑定G14-J DriftProbe；五个方法边界与BootstrapPool路径需按完全相同MRO另作静态/已有证据核对，不能直接声称本轮在BootstrapPool上实测非干扰。
+4. **TTL边界恢复**：既有E3/E4五切点运行没有TTL移除；TTL删除后检查点恢复的动态证据尚未由该报告覆盖。
+5. **中途异常/进程崩溃**：完整tick边界checkpoint有契约；partial tick与open delta segment的崩溃恢复不支持或未证明。
+6. **外部运行依赖**：Python版本、源manifest、模块导入路径、外部输入文件、profile构造参数、运行环境均需纳入复算manifest；类名相同不足以确认物理身份。
+7. **后出生父写的实际覆盖**：源码明确允许，但后续历史账本是否存在、频率及其功能影响需依赖真实逐拍记录；本轮不补造实例。
+8. **删除后悬空关系的所有消费者**：TTL/HALT删除节点不清理全部关系容器；当前已知active_key通过节点存在性失效，但所有外部/实验子类消费者仍需逐MRO审计。
+9. **拍末快照的观察完备性**：memory/execution表不包含完整global history；必须和runtime/relations/ledger/events及输入身份联合使用。五个阶段名只适用于真实observer hook，不可自行插入未验证阶段。
+
+## 6. 结论
+
+本轮将整体依赖图细化为九组阶段契约，覆盖输入/状态律、TTL、门写/复活、逐UID取指与ISA、PC/ptr/reg/直接内存访问、ALLOC、WRITE、关系消费、SEAL/BIRTH、拍末快照与检查点恢复。
+
+一个重要的机器事实需要纳入所有后续契约：**子代出生后，父代仍可通过当前child指针执行WRITE(child)，只要该UID仍存在。**出生使validated/lease的active_key失效，不等于父代写通道关闭。因此“出生后不可变”不是U1的结构性质。
+
+本轮交付的是冻结源码级契约，不是已实现的自动验证器，也不是全域最小状态证明。可直接供后续B形式化状态闭包、Codex设计只读校验器及D独立审计；但在新增动态消费者、TTL删除恢复、后出生父写的真实轨迹证据闭合前，不得宣称契约覆盖了所有U1变体或完整可达状态空间。
+
+科学坐标不变：R6单次生产因果阳性保持其限定边界；第9阶持续递归机制积累未通过；第10阶开放进化未证。U1保持冻结，L567独立归档，Draft PR #1不合并。

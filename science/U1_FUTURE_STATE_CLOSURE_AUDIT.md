@@ -784,3 +784,45 @@ canonical脚本明确运行engineering/checkpoints/g14j/test_checkpoint.py，并
 
 ## 6. 交A裁决
 封存身份PASS；B已限定验收不重审；C七项契约OPEN及re-pin保持，另需明确多组增量段语义。工程修复有正向增量，但新引入正常多组段拒绝为BLOCKER、预算违规为BLOCKER、证据覆盖与静态校验为CONDITIONAL。建议A一次性批准最小补证：仅现有接口多组段修复及单组/多组正负例、严格异常断言和完整日志；固定有限historical local/ref_local测试、缺少的合法结构WRITE/SEAL/父写fixture、TTL后恢复及相位逐次记录（若A仍要求）；校验器改严格字段引用及读集/守卫测试，C按实际修复re-pin。所有新增运行须预先分账与硬预算，不调用canonical长程验证；不重跑已证长程、不扩大科学任务、不改冻结物理。D本轮静态及封存证据审计完成，工程最终验收不通过；A决定后续角色。第8阶局部因果保持，第9阶未通过，第10阶未证。未修改工程、B/C、CURRENT/HANDOFF。
+
+
+---
+
+# D联合最终差异复核（2026-12-08，A §31）
+实际开工HEAD 2748613a1ef2bdbc8755f46c4d00ae8dd868d94d；C受审HEAD da24d93749345466d5ae9e1ad70426a458099165，JSON v1.2 blob c9a4c7ad29771e165503d97969a4fd2aa6d8b6aa、MD blob 563b2108493d67452bf67b149a7f6901c9e80a21；Codex bd126942dcef2602f59db76c80f6242c4206a459，RESULT blob 3ec2aaa3c81bea1e80c14c74eabef14cadae2e96；增量接口blob a4686359a5b2b56fb8236220cb8e616de5818e45；B数学锚点3dc4d4a0f744e0e2f595786840d995700f20a969。读取AGENTS、CURRENT、HANDOFF、README、CHARTER、A裁决及此前D报告；继承541a1ad6、1d43a65e，不重审全机数学。零机器拍、零测试重跑、零反事实。
+
+## 1. 封存与身份 PASS
+独立从受审Codex提交读取SHA256SUMS全部20项base64原字节，两批各10项，独立JS SHA256实现先通过abc标准向量；20/20一致，145066字节。首轮20项单调用超过工具次数上限，改两批完成。读取commit API确认25个变更文件：21新增补证文件及4接口/测试文件，无冻结基座、B/C、管理文件。SHA仅证明封存身份，不证明运行来源或结果正确；未复算原始checkpoint/CSV（临时目录未封存），未重验119冻结镜像文件。
+
+## 2. P0多组兼容 PASS（限既定接口及已提交测试）
+直接阅读新_segment_row_stats及replay_incremental/replay_from_manifest：新函数按组切换重置ordinal，从0逐行连续；新组from=旧组to；每组to>from；非空、表头准确；返回首from/末to及行数。仍核对所选checkpoint文件SHA/payload游标/run_id、声明连续正向且有区间上界、段SHA、实际端点/rows、逐组payload游标、行run_id及before值、终点。修复前拒绝合法多组的直接原因已消除；未发现本次改动再次破坏原正常多组路径。组可跨多个拍，不必逐拍record；禁止把每组称为必然单拍。
+独立核对p0_matrix.py构造及日志：MiniPool从2开始，九次推进每次record，every=4得(2,6),(6,10),(10,11)，首两段各4组，checkpoint 2/6/10。prefix拒绝mixes tick groups，postfix接受11；start与middle两个正例程序实际比较verify_checkpoint payload，日志记录ACCEPTED及ok。十个负例的预期/实际原因逐项吻合：单组run_id、内部端点、rows、最终边界；多组gap、overlap、ordinal、rows、文件端点、文件run_id。恶意组mutator重算SHA，rows例保持原SHA；程序检查sha_matches，但driver汇总日志未保留该布尔字段及正例payload_equals_full_checkpoint，ok依赖它们，属代码及运行报告联合支持，不是D独立读取文件验证。12/12、各子进程exit0；full_battery记录8接口测试、14校验器测试OK及对应退出0。N4由较早endpoints disagree拒绝，最后重建边界守卫无独立覆盖。选中checkpoint后缀语义，未认证前缀、其他checkpoint和跨界被忽略段；不认证自然历史。结论：关闭前轮多组兼容BLOCKER，限已测正常writer与受审后缀协议；不声称任意清单或所有writer调用组合均受验证。
+
+## 3. 预算与P1边界
+- 新轮实际脚本/日志分账11+8+4=23次引擎推进/失败拍尝试，另P1(d)两次未计入的被拒step调用（mid_tick及after_run），故按已见程序全部尝试计25拍当量；其中22成功推进、1进入_step后失败、2在API守卫拒绝。run()两拍已预扣。每实例最多6，phase_pool标签合并三个实例并非真实实例计数。各脚本各自StepBudget 2000/400，不构成统一跨进程硬门禁；但点名脚本及日志的有限运行量远低新预算，未见canonical/长程调用证据。严格全局执行历史未独立认证，CONDITIONAL；旧至少44377拍违规永久保留，不追认。
+- P1(a) PASS限输入见证：独立核对日志UTF8字节03/c480对应n=3/50304，50304 mod2187=3；c280/d396对应49792/54166，均mod2187=1678。b=8/16及16/16；第一对local输出不同，第二对相同，四个ref_local逐项一致，各4次调用。数学充分性由固定b及低七位相等推出carry及全部输出相等；不证明输入类划分全局最小性，也不将输入SHA身份商掉。没有重跑函数。
+- P1(b) CONDITIONAL PASS：直接读脚本与日志，手工全填pending UID1在tick0 BIRTH，active_steps=0，tick1执行并自写mem5；父tick2自写88，tick3写已出生UID1程序88旧0新1。此为注入结构fixture，子born=-1、父程序/节点直接注入，不证明合法初态自然可达。子tick2 HALT路径，故没有证明已live后继在父写当拍实际消费；不能从新生儿排除推出所有同拍传播不可能。provenance.source文本READ at pointer不是实际READ证明，父前一读为TEST/LOAD；不把该标签升级为真实读来源。B容量fixture显示三次denial、一次ALLOC及max_nodes=3，C复用reused=1/denials0/len2；没有对不同旧max_nodes做两值隔离，旧值与len读由源码确认，非该fixture因果对照。
+- P1(c) CONDITIONAL PASS：日志与代码一致，tick3 TTL删除uid0、注入uid1仍存，next_tick4 capture、恢复后两臂t4/5，tick5删除uid1；报告明确投影相等和final payload SHA相等。PASS判定只要求投影与TTL，不把sha_equal列入ok，但本次日志为true。无原始checkpoint供独立复算；比较不含所有关系/缓存/别名，不能宣称任意全对象相等；注入未来born的节点不作自然可达见证。
+- P1(d) CONDITIONAL PASS：日志8项为fresh、手工_stepping、step后、run后及真实失败tick（注入非法None导致TypeError）；失败后_ran=True,next_tick=0。异常类型和消息吻合守卫。不是PhaseObserverMixin五相回调逐次记录；未调用该Mixin。repr投影排除rng/step_fn/cache，factory恢复身份不等于独立状态比较。此前五相最后一次拒绝报告仍有效，完整逐次五相验收OPEN。不再因这一非关键覆盖遗留启动补证。
+- 实际MRO日志与冻结14类链一致，P1(c)/(d) profile_record包含historical/reference false、配置、tape SHA；P1(b) MRO及Python版本有记录，但profile只标签、无每臂输入SHA，注入后的节点不是profile_record宣称的初始程序。证据限fixture运行报告。
+
+## 4. C v1.2契约差异 PASS（限定静态研究契约）
+独立解析C JSON，遍历全部对象中source.path，41阶段+435读写+4额外=480；对受审HEAD完整递归树逐项比对blob，0不一致。四额外引用：C5.alloc.node_constructor→Node.__init__（已回读12 slots及默认值）；C6.live_child三分析谓词target.live→Pool._instr_loop、local.runnable→MutationRevivalPool.instruction_order、local.slot_index→DataflowLeasePool._instr_loop，均CONDITIONAL_STATIC/analysis，不是直接源码读。后两者实际变量名称是runnable/order及循环uid，slot_index为分析抽象，不冒充源码局部变量。继承前轮冻结方法源码核验。MD旧表仍列旧增量blob，但§9明示取代冲突且权威JSON已re-pin，非实际身份错误。
+逐项差异：
+|项目|D裁决|依据|
+|---|---|---|
+|C0.init|PASS限摘要|明确MRO传递构造摘要非穷尽，UNKNOWN保留；不能据此删字段|
+|C0.local|PASS|guards明确(n mod2187,bit_len)，读ch/local.n/local.b，原encode_char路径不删；historical范围|
+|C3.invalid/C4.read/load/halt/C5.alloc/C6.write/C8.seal|PASS限静态摘要|old max_nodes与len(nodes)均列读，正常返回公共尾部、continue/skip亦执行，异常可截断；capacity仅len守卫；t/uid/target.uid输出及构造字段已补|
+|C5.reuse/C4.next/branch|PASS|不进入下层Pool槽尾，仍保留外层实际观察/取指副作用；不可对所有UID无条件更新max_nodes|
+|C6.live_child|PASS条件边|分析谓词独立，已live且后续合格槽才可能同拍传播；新出生不在预建队列，实际同拍消费及自然见证OPEN|
+|C9.capture|PASS|not stepping AND not ran，非空run_id、类型/属性/Node/游标/编码检查；profile缓存可能在pool_state采集后物化|
+|C9.restore|PASS|失败非原子，预检缓存与dict更新后检查；丢弃目标，fresh为调用约定，非历史认证|
+|C9.delta|PASS限后缀|多组、ordinal、端点、行数、run_id、实际重建游标；新blob一致；N4边界准确|
+其余前轮CONDITIONAL已实际逐项读取：C1.order标UID惰性t/rng；C2.batch补t/uid与baseline旁路；C2.explore补uid及短路；C2.entry补t/uid；C2.veto参数传入与恒False实际无读取分开；C3.fetch以传入pc为准且引用active_key传递依赖；C7.trace补pre/post reg、t/uid/arg并限定来源匹配不证明版本连续；C8.snapshot补t并排除SEAL前必然性；C9.exception标外置sink BaseException范围；C9.observe无直接写不等于外部回调无写，逐次拒绝OPEN。C3.slot/LocalFlow补t/uid。classification保留gen/parent_map/alloc_band/full_seen及累积计数作为Y_future_control，X_api/identity/惰性/UNKNOWN分账。direct_or_local仍为符号摘要，不是逐访问AST完备性；不将未列字段默认无消费者。B R3的观察分解前提及合法ptr/reg不变量维持。41项不再发现需阻止B开始研究的核心前提错误。
+
+## 5. 校验器限用
+实际读现行u1_phase_contract_validate.py及日志：比旧版改进字段引用缺失检查、定义正则、max_nodes AND len(nodes)、测试样本不锁死旧OPEN；14项报告OK。仍跳过stage引用及四附加项，缺symbol可continue，正则不能核验所属类；capture双否定检查未解析AND逻辑；restore关键词可能把相反语义误判；delta_evidence绑定生产/测试代码token而非运行日志或SHA。C0.local的充分性在guards，校验器只读字段名，可能假OPEN；C0.init summary及C9.restore非原子在side_effects，检查未读取该键，可假OPEN。未执行v1.2校验器，不能宣称其实际结果全绿或具体OPEN数。以人工本轮核验和受审日志为证据，STRUCTURAL_PASS不能作完整语义门禁。无需为使工具全绿改写正确契约。
+
+## 6. 最终D建议
+**联合差异审计完成；建议A限定验收并转B实际生产可达性/不变集研究。** P0前轮多组兼容BLOCKER关闭；C七项纠偏及re-pin通过限定语义审查；20/20证据SHA及480/480引用身份PASS。P1未覆盖、全局硬预算认证、日志未封存原始payload及启发式校验器保持CONDITIONAL/OPEN；旧预算违规不撤销。没有要求本轮再做新工程或自然实验的核心BLOCKER。B可继承冻结profile阶段契约及已验证恢复能力，以UNKNOWN和具体输出约束为前提构造可检验不变量；不得以此声称完整未来闭包、安全相对商、精确可达集、结构不可达或自然跨周期机制积累已成立。不要求消除全部非关键OPEN，不再开启文字/校验器循环。第8阶局部因果保持，第9阶未通过，第10阶未证。未改工程、B/C、CURRENT/HANDOFF、U1/L567；Draft PR #1不合并；最终裁决留A。

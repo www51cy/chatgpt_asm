@@ -3504,7 +3504,7 @@
       ],
       "guards": "ordinary ALLOC: len(nodes)>=capacity denies without PC advance; otherwise allocate; max_nodes not guard",
       "outputs": "ALLOC tuple; new Node all None, pending, born=t, gen=u.gen+1, reg=0 pc=0 ptr=0 child=-1 halt/fault=False; Node constructor fields bound to Node.__init__",
-      "side_effects": "alloc_band saves parent program; parent_map ancestry; consumes capacity; common Pool._instr_loop tail on normal return (including continue/skip branches): max_nodes=max(old max_nodes,len(nodes)); not allocation guard; exceptions can prevent tail",
+      "side_effects": "alloc_band saves parent program; parent_map ancestry; consumes capacity; common Pool._instr_loop tail on normal return (including continue/skip branches): max_nodes=max(old max_nodes,len(nodes)); not allocation guard; exceptions can prevent tail; Node constructor field list is state schema, not all explicit arguments",
       "evidence": "FACT_STATIC",
       "unknown": [],
       "coverage": "bounded_static_branch_summary",
@@ -3828,7 +3828,7 @@
           },
           "symbol": "Pool._instr_loop",
           "evidence": "FACT_STATIC",
-          "dependency_kind": "direct_or_local"
+          "dependency_kind": "inherited_write_contract"
         },
         {
           "field": "nodes",
@@ -3838,7 +3838,7 @@
           },
           "symbol": "Pool._instr_loop",
           "evidence": "FACT_STATIC",
-          "dependency_kind": "direct_or_local"
+          "dependency_kind": "inherited_write_contract"
         },
         {
           "field": "target.mem[u.ptr]",
@@ -3848,7 +3848,7 @@
           },
           "symbol": "Pool._instr_loop",
           "evidence": "FACT_STATIC",
-          "dependency_kind": "direct_or_local"
+          "dependency_kind": "inherited_write_contract"
         }
       ],
       "write_set": [
@@ -3860,7 +3860,7 @@
           },
           "symbol": "Pool._instr_loop",
           "evidence": "FACT_STATIC",
-          "dependency_kind": "direct_or_local"
+          "dependency_kind": "inherited_write_contract"
         }
       ],
       "guards": "same WRITE guard as C6.write; target.live and later runnable slot are analysis predicates, not WRITE branch reads",
@@ -3871,7 +3871,7 @@
         "natural postbirth write witness not established",
         "OPEN: actual same-tick consumption by already-live child and natural postbirth witness"
       ],
-      "coverage": "bounded_static_branch_summary",
+      "coverage": "conditional_analysis_edge_not_extra_instruction",
       "analysis_predicates": [
         {
           "field": "target.live",
@@ -4227,7 +4227,7 @@
           },
           "symbol": "CyclicConstructionPool._instr_loop",
           "evidence": "FACT_STATIC",
-          "dependency_kind": "direct_or_local"
+          "dependency_kind": "conditional_direct"
         },
         {
           "field": "wrap_missing",
@@ -4578,16 +4578,6 @@
           "symbol": "CyclicConstructionPool._step",
           "evidence": "FACT_STATIC",
           "dependency_kind": "direct"
-        },
-        {
-          "field": "uid",
-          "source": {
-            "path": "bases/U1/G14J/source/asm_core/_bootstrap/cyclic_construction.py",
-            "blob": "360cb6d367a1fd0acdb299e8a72c2146eb99d62a"
-          },
-          "symbol": "CyclicConstructionPool._step",
-          "evidence": "FACT_STATIC",
-          "dependency_kind": "direct_or_local"
         }
       ],
       "write_set": [
@@ -4837,7 +4827,7 @@
           "dependency_kind": "direct_or_local"
         }
       ],
-      "guards": "fresh and tape length>=budget",
+      "guards": "not _ran AND not _stepping AND _next_tick==0 (legal nonnegative cursor); tape None or length>=budget",
       "outputs": "_ran=True then _step(t) for range(budget)",
       "side_effects": "does not increment _next_tick; no restart capture",
       "evidence": "FACT_STATIC",
@@ -4936,7 +4926,7 @@
           },
           "symbol": "capture_checkpoint",
           "evidence": "FACT_STATIC",
-          "dependency_kind": "direct_or_local"
+          "dependency_kind": "transitive_summary"
         },
         {
           "field": "rng.getstate",
@@ -5451,7 +5441,7 @@
             "path": "engineering/interfaces/incremental_checkpoint.py",
             "blob": "a4686359a5b2b56fb8236220cb8e616de5818e45"
           },
-          "symbol": "replay_incremental",
+          "symbol": "apply_delta",
           "evidence": "FACT_STATIC",
           "dependency_kind": "transitive"
         },
@@ -5461,7 +5451,7 @@
             "path": "engineering/interfaces/incremental_checkpoint.py",
             "blob": "a4686359a5b2b56fb8236220cb8e616de5818e45"
           },
-          "symbol": "replay_incremental",
+          "symbol": "apply_delta",
           "evidence": "FACT_STATIC",
           "dependency_kind": "transitive"
         }
@@ -5506,7 +5496,8 @@
       "validator": "structural heuristic only, not semantic gate",
       "ttl": "fixture post-delete restore payload equality, not arbitrary object identity",
       "input": "8 local/ref_local calls, separate from ticks"
-    }
+    },
+    "static_semantics": "field paths are symbolic read/write summaries, direct_or_local does not imply AST-exact instance read; conditional, transitive and analysis annotations take precedence; unknown remains open"
   },
   "revision": {
     "prior_json_blob": "540d26adc22730faba85efb8f0add9a303de30a8",

@@ -1,9 +1,9 @@
-# U1未来状态闭包：Codex有限工程计算校验
+# U1未来状态闭包：D独立工程证据与执行偏差审计
 
-当前唯一执行角色：Codex。实际开工重读最新HEAD、AGENTS、README、CHARTER、CURRENT、本HANDOFF、A裁决第27节。审计锚点 541a1ad6591bb2437cf125a15ebc8c7c278393f0，blob b461b5b4b3024411a6868ea3f457a552f06375e8；C JSON/MD blobs 540d26adc22730faba85efb8f0add9a303de30a8 / 5b98cf51e3aef51040d9b5c31e9966b9e4546aaa；B数学blob 3dc4d4a0f744e0e2f595786840d995700f20a969。
+当前唯一角色D。开工读实际最新HEAD、AGENTS、CURRENT、HANDOFF、A裁决第28节。受审Codex提交 4d073ec5e94fca40a5324042df6496dd1f0dc57a，输入d4c8e95e559a95cd2dac9326ed7b5cba6ced66bf；RUN.md blob d52fa26aca52db0bfd813dbbdc30f036e8c4bc47。
 
-[A正式批准的完整协议及验收条件](../../decisions/U1_FUTURE_STATE_CLOSURE.md) 第27节；[D独立审计](../../science/U1_FUTURE_STATE_CLOSURE_AUDIT.md) 最后章节；[C契约](../../science/U1_PHASE_STATE_CONTRACT.json)。
+[RUN](RUN.md) / [SHA256SUMS](SHA256SUMS) / [有界结果](bounded_real_machine.json) / [静态校验](contract_validation_postfix.json) / [A详细偏差及审计清单](../../decisions/U1_FUTURE_STATE_CLOSURE.md) 第28节。
 
-依次执行：基线及现有测试；最小静态校验/41项审计矩阵；8个BLOCKER工程反例（尤其manifest实际端点/run_id/rows、capture/restore失败边界），允许仅对已复现的manifest工程缺口最小修复并回归；真实固定historical/candidate BootstrapPool有限非干扰、完整checkpoint/增量、TTL删除恢复测试。每臂≤1000拍、合计≤10000步；结构fixture单列，不搜索自然输入、不做自然历史重放或因果反事实、不修改冻结U1/L567。不擅改B/C权威成果，不提前宣称全闭包。restore失败原子性只测试与声明丢弃目标。代码/测试复用engineering，证据归artifacts/U1_FUTURE_STATE_CLOSURE/（RUN.md、命令/结果、覆盖、原始证据、SHA256SUMS）。提交并回读，A再决定C最小修订和D核验。Codex不更新CURRENT/HANDOFF。
+独立核验11项SHA256、16文件diff、实际程序和日志一致性、manifest修复及四负例、capture/restore、1258步专门测试与canonical长程总体越界、53/47测试计数、输入律测试缺失、TTL删除后恢复未覆盖、静态校验器启发式和测试锁定旧OPEN等。重点核验负例_build现行5步与prefix next_tick=7/N2三段假设是否相符，拒绝是否由目标守卫触发。明确每项证据等级、实际覆盖、偏差、最小补证；不以汇总报告代替证据。只静态/现有证据审计，不运行机器或长程复算，不修改工程/B/C/CURRENT/HANDOFF，追加science/U1_FUTURE_STATE_CLOSURE_AUDIT.md并绑定受审提交。A后续决定补证与契约修订。不宣称总体预算通过或完整闭包。
 
-数学限定验收，C契约条件准入，不是完整自动证明输入。第8阶局部因果保持，第9阶未通过，第10阶未证。Draft PR #1不合并。
+U1冻结、L567独立归档；第8阶局部因果保持，第9阶未通过，第10阶未证。Draft PR #1不合并。

@@ -413,3 +413,34 @@ CyclicConstruction再施加`release_on_full=True`：若child 92格全非None，�
 本轮交付的是冻结源码级契约，不是已实现的自动验证器，也不是全域最小状态证明。可直接供后续B形式化状态闭包、Codex设计只读校验器及D独立审计；但在新增动态消费者、TTL删除恢复、后出生父写的真实轨迹证据闭合前，不得宣称契约覆盖了所有U1变体或完整可达状态空间。
 
 科学坐标不变：R6单次生产因果阳性保持其限定边界；第9阶持续递归机制积累未通过；第10阶开放进化未证。U1保持冻结，L567独立归档，Draft PR #1不合并。
+
+
+## 7. 关键源码与适配器身份绑定
+
+以下Blob SHA均来自本轮输入HEAD `70c4bd567d61bb1b0eabc205a88e86d8415970f0` 的实际GitHub文件读取。
+
+|职责|源码路径|Blob SHA|
+|---|---|---|
+|Bootstrap入口/配置|bases/U1/G14J/source/asm_core/bootstrap.py|`e2d04ef938c438e3a9f7cc3fb62a657cfd6f24a8`|
+|状态律结构|bases/U1/G14J/source/asm_core/_bootstrap/state.py|`722d96759edaeddd51686809b99d261b1abdeff9`|
+|局部状态律|bases/U1/G14J/source/asm_core/_bootstrap/law.py|`e40f71a107e5f806671a332a9c101afcc499863c`|
+|输入域|bases/U1/G14J/source/asm_core/_bootstrap/input_domain.py|`f1e25d8575714d5eaf9da4e199d9763e36a8b5e3`|
+|Node状态槽|bases/U1/G14J/source/asm_core/_bootstrap/node.py|`dc48733cd3f333e8dd87a54b44c25225265cb0a3`|
+|状态/TTL/调度|bases/U1/G14J/source/asm_core/_bootstrap/fairpool.py|`24cbf49e91736e172f84674b564ba87dd7e52341`|
+|ISA与基础内存操作|bases/U1/G14J/source/asm_core/_bootstrap/pool.py|`3977419428dd35781f2e7ff950044406332961ae`|
+|门写与ISA耦合|distributed_gate.py；mutation_revival.py|`28f9caf467dc5cc781cddef803ba6609c49e3e06`；`8671fbaabf7cd2091a0da42e23a73f6dcdc45559`|
+|软失败/关系路径入口|dataflow_leases.py|`6eb00364a2a253f702a5cfb15791c5f28f34330e`|
+|局部控制流/取指归一|local_flow.py|`a0da124dd492ad2910cdaaba88f25500a2371d2f`|
+|休眠入口|completion_entry.py；exploration_entry.py|`f4200cbb11b841aa47d896d257a743f298722b81`；`9b55afd454af945c9df252fb93a23c9ea022c37b`|
+|关系消费/保护|validated_copy_leases.py|`af88627b210b18614f7db3022916ddf3ad8ecd57`|
+|满填/拍末快照|cyclic_construction.py|`360cb6d367a1fd0acdb299e8a72c2146eb99d62a`|
+|READ来源/provenance|verify_transfer.py|`3ec7dd8a3b1e8a1a2c1a232169d377eedf9a756a`|
+|persistent ALLOC|combined_trial.py|`abf93054bef8e3d31334ab155f234b06cf3cca4b`|
+|阶段观察hook|engineering/observation/phase_observer.py|`611b623a7527b308f622fe07c6916f3ac13db536`|
+|矩阵/执行快照|engineering/interfaces/state_matrix.py|`97594b9dc1e425ecf58cc0e8fc99419938a4b50a`|
+|runtime/relations/ledger|engineering/interfaces/state_runtime.py|`36a7dcd6e0a5618c670b96ac9298018f6b897840`|
+|完整checkpoint|engineering/interfaces/checkpoint.py|`4ead81660f2de56a5f2c2d68100890d3a12e2349`|
+|增量checkpoint|engineering/interfaces/incremental_checkpoint.py|`96a5d7448e6caa431b4e44a4e64e44c64912ed65`|
+|CSV/矩阵总契约|engineering/interfaces/CSV_MATRIX_CONTRACT.md|`0ca3db40a4e857ccb9207da1f52620bd95bdd6e3`|
+
+冻结物理文件以G14-J source pin及源码镜像清单为最终身份；工程观察/CSV/checkpoint文件是适配器，不属于U1物理规则。

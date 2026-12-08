@@ -45,3 +45,32 @@ A-L松弛只给必要机会边界，若m减少同时TTL流逝或ptr变化，S不
 |§5历史作用与积累|CONDITIONAL，非新因果证据|
 |源码17引用及继承证据身份|PASS，R6 commit/blob注明|
 建议A限定验收，授权C时先只查既有historical candidate合法完整切点及原tape身份；选一个pending事务记录UID、父子指针、born/TTL、ptr/reg、孔集、PC、预算、tape、A/L。若有负证与后续已存在BIRTH记录矛盾，优先核对完整合法来源、实际profile、写者及槽时间；若有§4前提，按实际门候选和完整原始槽账本核对，不能另取DriftProbe或fixture替代。无符合切点则OPEN，由A另裁决，不扩窗、不运行新实验。当前仅定理审计完成，具体自然切点、默认机器可达性、精确可达集、完整未来闭包、安全商、递归积累未证。未改B/C/工程/CURRENT/HANDOFF或U1/L567；Draft PR #1不合并。第8阶局部因果保持，第9阶未通过，第10阶未证。
+
+
+---
+
+# §36 D原生短TTL负证独立验收（2026-12-08）
+开工HEAD eea64ab6a9e7f4b029af6fc482fc36981c695d7e；依据AGENTS、CURRENT §36、HANDOFF；受审Codex 09a5bf9415fcd132bfde3bbb071840a6ad92b791，输入dcdf6b43cf99313737c982d6b11ce69b3d83b8d5；RESULT blob af425059e43090293de13b6cba17d031225388d9、脚本 d0d38d0bcc4923bafb93ed53f795d3575a01031f、日志41c5d56512b73d627c7c7e9d8f3ee922d55e7168、清单39117f950596d1efd0f109bdcc728676bbd30987。继承B数学blob806aa9582da089a3718ebeb44ae8b476f4ae2238及D前审计4082f2ad39691386b648ac62159a4c5f1b2936f3/blob feaf147a2fd1014707e6ce94df9418653b662edf，不重审定理。零机器拍、零恢复、零测试重跑、零反事实。证据根 [reachability_native](../artifacts/U1_FUTURE_STATE_CLOSURE/reachability_native/)。
+
+## 1. 原始封存与镜像身份
+PASS：实际从固定受审提交读取SHA256SUMS，三批10/9/9项获取base64原字节，独立JS SHA256先验证abc标准向量，每项原字节散列与清单一致，28/28。对22个checkpoint逐个JSON解析，按checkpoint.py的canonical规则（递归键排序、紧凑JSON、UTF8、非ASCII不转义）独立散列payload，22/22与内层sha256相等。未调用capture/restore或引擎。原字节哈希和内层哈希两层均通过，不代表独立动力学重放。
+实际读取权威bases/U1/G14J_mirror.sha256和内部SHA256SUMS，完整Git递归树(truncated=false)：权威119唯一文件全部存在，内部122条中118存在且与权威对应SHA逐项一致，缺C.json/W.json/ref11.json/trace.json四项不在权威镜像；权威另含SHA256SUMS自身。实际119个镜像blob在输入HEAD与受审提交完全相同，权威清单blob51c4babf961e63740c0f8ed49944abbb502512d6未改变。CONDITIONAL：本轮独立核验的是119项路径、Git blob身份及两份清单的对应摘要，不是119项原字节SHA256复算；受审日志118项原字节匹配属运行报告。由于需逐文件读取119项且本轮工具调用预算有限，未执行该全量字节复算；不得称权威119项运行前门禁已经独立实算验收。四缺件不在权威镜像是独立树证据，不能仅凭名称断言运行环境中绝无其他缺件。
+输入文件原字节1200、SHA256 1aef1d97daefad0086cddc31790b425a4ce027f4afcb280bd6026530f59d2d88通过；脚本固定乙丙丁甲重复100次，400标量；profile记录同一SHA。MRO日志为预期BootstrapPool至Pool的14类及object；profile historical/reference false、capacity3/budget400/ttl20、uid/repair/simultaneous等与固定入口一致；22份payload中的step_fn_id及profile抽取支持该身份，初始92格零、单UID0、ptr/reg/pc0、child=-1、born0、live true。运行身份有代码、封存状态及日志支持，非独立运行时认证。
+
+## 2. 检查点与证书独立核算
+PASS（封存轨迹）：s0..s21逐一解码节点和pool_state；next_tick=s,last_completed_tick=s-1，_next_tick=s,_ran=False,_stepping=False，连续边界。s0唯一创始者；s1首个pending UID1，parent0、父child1、born均0，92个None，ptr/reg0；选择规则与实际首出现一致。s1..20固定同一父子及孔集，程序44格全零，ptr/reg0；s21 nodes为空，事件始终只有ALLOC(0,0,1)，无BIRTH。独立从各边界节点计算：
+- s=1..20：h=21-s，d_p=d_c=20，m=92，r=0属于孔集；A=max(0,20-s)=20-s，L=184，S=-164-s；即s1 A19/S-165，s20 A0/S-184。逐拍与certificates.json全部20行一致，s21目标不存在，不能再计算L或称定理A触发。
+- A<L且寿命剩余不足L，定理B永久事务障碍成立；同UID无后续出生。定理A并未实例化（父与子同拍删除，不存在被观察到的孤儿pending）。
+- s21 removed=[[20,0,0,1,0],[20,1,1,0,0]]，next_tick21，最后完成20；TTL严格边界正确。零live且零节点，依已验收B1吸收证明，在相同物理参数下任意延长期限也无BIRTH；这不是实际运行到无限时间。
+- log内容以certificates.json全文为前缀，额外换行及EXIT_CODE=0；报告21正常调用、22边界，实际封存证据一致。不能将同一程序生成的两份摘要当成两次独立实验。
+
+## 3. 控制与门的实质核验
+s1 ALLOC，s2..11 PC2..11，reused从1到10、allocation_attempts从2到11，固定nextid2；s12 PC11且fault=true、faults1，此后至s20保持，trace长度11。初始程序全零，普通ALLOC后persistent复用与非法PC守卫的解释符合已独立审查的Combined/Pool/LocalFlow/Dataflow源码；非法PC在槽前不符合soft eligibility，故不立即清fault。不是每拍都执行ISA；门仍可对live fault节点作用。
+实际generic_writes两条：tick4 UID0 addr89 old0 new0 changed0，state_sha256 1200cdb40df4341d879abfceb62e8ec1cb89e0dff9ca067389cd9c409c0776fd；tick9 addr41 old2 new1 changed1，state_sha256 f7e942c6e4c5b86951eb95b3117287f18485fefe784b82f1d70401149258463f。程序前后均44零。故两次触发，一次实际内容变更，一次程序同值写，0有效程序变化、0复活；不能说没有门写或所有门均写内容。根据程序字及节点状态支持11次ALLOC类有效执行（含10 reuse），不是完整真实fetch账本，重复取指数未证。未独立重算每拍48格状态律或所有门触发的前像SHA；本轮检查的是封存轨迹和实际门记录，不宣称动力学独立复现。
+
+## 4. 门禁缺陷及影响
+CONDITIONAL：脚本static_verify仅要求内部清单present无mismatch，missing不失败；未使用权威119清单，MRO仅记录不硬比较，reference依赖构造默认而非显式检查。calls在step正常返回后加一，异常/拒绝不计；反证仅末尾检查，异常可返回0；捕获Exception而非BaseException；首pending排除满填且要求父引用，不能测试全部A候选。实际本例正常21次，所有22 checkpoint合法API标志，未出现异常/反证，选择首pending确有92孔，因此这些缺陷不自动否定已封存结果，但脚本不能作为未来通用预算/身份/停止硬门禁。任何后续新运行前须明确修正相关门禁；不要求为了历史脚本完善而重复短TTL计算。协议与产物同一提交不能单独证明执行前冻结，但A §35先于受审计算锁定参数与选择规则。未独立验证实际命令执行环境的全部文件身份。
+无核心证据矛盾；未完成的权威119原字节核验列OPEN，不能将本节称为所有硬门禁通过。
+
+## 5. 最终D建议
+限定验收：28/28外层SHA、22/22内层payload SHA、22边界解析、20个目标证书算术、零出生和TTL吸收证据一致；B/B1在A人为选定ttl20的合法构造参数族上获得一个封存有界运行实例。实际结果PASS（限证据核验），运行前源字节全量身份及脚本硬门禁CONDITIONAL/OPEN；无新的自然可达性、§4正证或历史机制积累。建议A结束短TTL负证路线，不重跑，不调整TTL寻找阳性；若转默认寿命固定输入研究，须先由A授权并锁定实际预算/证据/严格停止条件，重点研究有效槽集合而非把粗寿命上界当生产能力。不修改B/C、工程、Codex证据、CURRENT/HANDOFF或冻结物理；不合并PR。第8阶局部因果保持，9未通过，10未证。

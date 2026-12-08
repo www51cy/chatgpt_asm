@@ -16,3 +16,29 @@
 
 ## 4. 提交经理
 提取与C解释：限定派生账本审计通过；后继：恢复轨迹内事实限定支持、原历史身份未验收；字节22/22通过。真实加工组织有变化，但旧功能保持、旧功能参与新功能形成及共同生产均未识别，9b未通过、10未证。未修改CURRENT/HANDOFF、冻结源码、工程，不扩窗、不重放前缀。经理决定历史缺件处理；不能以本审计替代其裁决。
+
+## 5. 生命周期数学与单一保护诊断协议独立审查（2026-12-08）
+输入HEAD 351d92afc43a2dd4e22ad3eadfe9f8ae832122d1；CURRENT第13节与R6 HANDOFF当前D审批。受审B 9a906d9e60845bdf4b74db7b07833ee78910474c（[数学](../../mathematics/NL54_R6_EFFECTIVE_RELATION_LIFECYCLE.md)）、C 16378fee88e6ad89b4b4cc2fa6ee1aa778bf3a1e（[协议](PROTECTION_CONTRIBUTION.md)）、计算9840d5b1bd1c51920bd22b755e7669359ce001a1。此前会话已实际审查，现补交，不重复计算。继承第1—4节。零新增机器拍、零反事实。
+
+### 5.1 数学与真实调用链
+实际读取preflight.json的17类MRO、observe.py、DriftProbe/FollowProbe/Probe、BootstrapPool、DataflowLeasePool、LocalFlowPool、ExplorationEntryPool、CompletionEntryPool、CyclicConstructionPool、ValidatedCopyLeases、TraceCombined、CombinedPool、MutationRevivalPool、DistributedGatePool、GatedPool、FairPool、Pool及isa.py。源码根 artifacts/NL54R5B/dependency/nl71/asm_core/。配置pair_only=False、protection=True、release_on_full=True、simultaneous、relative_flow=True、completion_entry=True、exploration_entry=False、mode=repair。
+L1限定通过：ValidatedCopyLeases委派ISA后消费copy_checks[checked:]，仅actual_read且writer!=recipient加入validated；checked更新至长度。actual_read是来源谓词，不是独立因果证明。L2限定通过：CyclicConstructionPool.active_key在父子关联、pending、validated基础上排除满填；父存在是调用域条件而非额外检查。真实_fetch_code可由DriftProbe、LocalFlowPool、TraceCombined及底层ISA多次调用，集合并集幂等；不能用执行指令次数代替fetch次数，直接decode不扩张租约。L3限定通过：合法pending写非None、状态律和门只作用live、UID递增、无重新挖孔；满填、出生或删除后同一配对直接保护不可再激活；不是全机历史贡献消失。L4条件通过：同一门前背景、候选不同、active_key及lease命中时阻止分支返回False；解除后底层不否决才写入。L5条件通过：仅在所有未来可达状态失活且删除投影与转移及指定输出相容时成立；没有证明全状态闭包，原始历史输出不得宣称相等。失活不蕴含历史贡献消失。旧新P/Q四臂未识别，不准入，9b不升级。
+
+### 5.2 实际独立派生账本复算
+读取[transaction_edges.jsonl](../../artifacts/NL54R6/successor_nl53/transaction_edges.jsonl) 全4273行（400行分段JSON.parse）；独立聚合55 blocks、32拒写地址、1717成功子写、1474 read_or_load、540 generic_writes。重现45匹配链、45不同拒写记录、29末写目标。实际执行的等价JS如下（rows为原顺序解析的全部记录）：
+```js
+const B=rows.filter(x=>x.edge==="blocks"),W=rows.filter(x=>x.edge==="successful_child_write"),R=rows.filter(x=>x.edge==="read_or_load"),G=rows.filter(x=>x.edge==="generic_writes");
+let last=new Map;for(let w of W)last.set(w.native.address,w);
+let C=B.flatMap(b=>R.filter(r=>r.tick>=b.tick&&r.reg_source?.op===1&&r.reg_source.ptr===b.native.address&&r.reg_source.value===b.native.old&&!G.some(g=>g.tick>b.tick&&g.tick<=r.tick&&g.native.address===b.native.address&&g.native.changed)).flatMap(r=>W.filter(w=>w.reg_source?.tick===r.tick&&last.get(w.native.address)===w).map(w=>({b,r,w}))));
+```
+该筛选复现C口径，不是跨节点通用因果算法；需在原卷核对UID、recipient、阶段、所有写入和完整来源身份，不能仅靠tick或地址连接。45条不是45个独立功能，未排除selfwrites及同值重写。
+唯一末次拒写链实际输出：blocks:54，636391 UID42 addr60 old0 new2；636395/406/417/428四次PC3 READ raw0101，分别读61/14/67/60；636428 trace:14253 的reg_source={op:1,pc:3,ptr:60,tick:636428,value:0}，native.reg=2是读取前寄存器而非结果；636431 copy_writes:2207，writer42 recipient43 address60 old_value=null write_value=0 actual_read=true，source_tick=636428。636427 generic_writes:1180 addr2 changed=0，program_before/after含PC3=0101。依赖此前已审满填636431及BIRTH636499。2101静态解码(7,1)，LocalFlow相对条件分支：reg==0时PC3→5，否则→4；不是已运行反事实。实际首次该字取指、完整版本连续性及原卷阶段语义未验收。
+
+### 5.3 协议审查与计算前硬门禁
+真实顺序FairPool._step状态律→TTL→MutationRevivalPool.instruction_order（UID排序、逐live节点门写、复活）→ISA→CyclicConstructionPool拍末满填记录。门链ExplorationEntryPool→CompletionEntryPool→ValidatedCopyLeases→DistributedGatePool；CombinedPool的MRO经MutationRevivalPool到DistributedGatePool，后者重新计算48格SHA，调用_veto_gate；已读类定义中默认绑定GatedPool._veto_gate返回False，上述探针类无覆盖，仍须恢复实例后核对无实例级覆写。保护拒写不进入底层，不增加generic计数；解除后generic_triggers、generic_changed、generic_program_changes各增1（成功改值条件下），generic_writes追加，blocks少1；门返回True而非False，simultaneous不会因此跳过ISA。外层completion_entry在pending未满时不合资格，exploration_entry=False；MutationRevival仍比较程序前后。不得在整次_gate_node返回后才恢复中介，因为外层检查可能已发生。
+N/S：同一已验收完整切点、输入、缓存、游标、配置、观察路径；逐拍完整原生字段、RNG、节点、事件等价，诊断日志外置，无额外fetch。R：仅在636391 UID42、active_key=(42,43)、地址60、old0 candidate2、lease命中且真实触发条件成立时放行一次保护分支；scoped active_key只允许影响该次保护查询，必须立即恢复，不影响其他UID、后续取指和租约；不删除validated或leases。M：真实R底层门返回后且外层entry及revival检查前恢复单trit=0，保留真实generic日志/计数，不伪造原生记录；V：自然拒写返回后且外层检查前置2，保留blocks日志及计数，明确人工诊断。M/V各需同阶段同值sham。R/M/V日志与返回值并不相同，不能把M称自然状态恢复或把V称完全等价于R。需证明日志/计数/ordinal、缓存及其他消费者不会另行影响指定未来端口，或明确无法分离；默认_veto_gate忽略ordinal不等于全闭包证明。允许后续内生差异，不修改冻结物理。
+硬门禁：原nl53_observation.tar.zst尚未独立解包；此前外层SHA通过不代替内部清单及阶段核验。计算前必须解包核对uid42_slots.csv、phases.csv、ledger.csv、增量检查点；确认门前完整节点及48格SHA、租约及pending孔数、真实PC/字、实际绑定、全部写通道（含其他节点写入、selfwrites及同值重写）、消费者与原生出生指纹；从最近合法完整拍边界恢复，逐拍匹配既有恢复轨迹，核验观察/包装非干扰。未完成不得执行R/M/V；如不能合法分离则停止，不换地址、不扩窗。
+预注册Y：截至636499是否有UID42直接子代出生，另记UID43身份、出生拍及92格输出；中介端口为真实PC3字/有效执行、reg/source、成功WRITE和首次满填拍及636431前后孔数。R造成填孔或生产差异、M恢复指定端口/Y、V重现方向且匹配sham和特异性通过，方支持该次自然约束经程序字参与本周期生产；仅Y不变不能证明永久消失，材料变化不是自动收益；M/V失败则唯一中介未证。禁止推论全保护组织必要性、55次独立贡献或跨周期积累。
+
+### 5.4 提交经理
+B L1—L5限定条件通过；C派生链复算通过；唯一候选有诊断价值，协议条件性准入建议，非计算放行。D本项审查完成，原卷预检及全未来依赖闭包未完成，须由A另行裁决后方可开展批准范围内计算。原NL53历史身份OPEN（见第3节），结论限定派生恢复轨迹；旧新共同生产未识别、9b未通过、10未证。未重复机器运行、未修改CURRENT/HANDOFF或冻结基座。此补交保留此前审计的实际证据和边界。

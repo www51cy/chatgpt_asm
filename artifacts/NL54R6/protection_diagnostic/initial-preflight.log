@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/tmp/asm-current.n6GjS8/repo/artifacts/NL54R6/protection_diagnostic/diagnose.py", line 424, in <module>
+    else:
+  File "/tmp/asm-current.n6GjS8/repo/artifacts/NL54R6/protection_diagnostic/diagnose.py", line 420, in main
+    marked, envelope, terminal = load_boundary(args.raw)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/asm-current.n6GjS8/repo/artifacts/NL54R6/protection_diagnostic/diagnose.py", line 374, in preflight
+    checks = check_write_channels(path / "N")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

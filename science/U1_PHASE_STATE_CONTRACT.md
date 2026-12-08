@@ -466,3 +466,24 @@ X_dyn：节点内存、执行/生命周期、parent复用守卫、资源、输�
 ### 交付核验与边界
 
 本轮只生成契约数据并静态读回，未执行U1、反事实、重放或冻结源码修改。已对JSON作解析、C0–C9覆盖、ID唯一性检查及提交后内容相等核验；不声称自动静态校验器已实现或语义独立审计已通过。上一轮第三次D报告实际由A会话完成，独立性未验证，后续D须独立核验数学锚点和本契约。精确可达集、全消费者穷尽、其他profile/动态hook、任意对象别名恢复及自然出生后父写见证均未闭合。不扩大到96文件扫描；不更新CURRENT/HANDOFF。科学坐标8阶局部证据保留，9阶未通过，10阶未证。C交付待A验收。
+
+
+## 9. §30 一次性纠偏（2026-12-08；取代前文冲突处）
+
+角色C；实际开工HEAD `7f679396bdb743f3409df740c5ccf842a70c4b8d`。依据CURRENT §30、[HANDOFF](../artifacts/U1_FUTURE_STATE_CLOSURE/HANDOFF.md)、B数学blob `3dc4d4a0f744e0e2f595786840d995700f20a969`、D准入及工程审计（541a1ad6591bb2437cf125a15ebc8c7c278393f0 / 1d43a65e0c8c0f6eed044f1dfe57eec86192540c）、Codex补证 `bd126942dcef2602f59db76c80f6242c4206a459`（[RESULT](../artifacts/U1_FUTURE_STATE_CLOSURE/corrective_round_29/RESULT.md)）。JSON v1.2权威文件blob `c9a4c7ad29771e165503d97969a4fd2aa6d8b6aa`，保留41项，435个读写条目、480个含阶段/字段/附加分析及构造引用的源码锚点。引用按本轮Git tree重新绑定；不是自动符号语义证明。
+
+|修订项|实际修订及限定|
+|---|---|
+|C0.init|标传递构造摘要非穷尽，列明API、谱系、计数、RNG、alloc_band、各层容器及UNKNOWN。|
+|C0.local|historical充分输入类(n mod2187,bit_len)，保留ch与encode_char；carry明确含(1<<b)。补证同余异长度输出不同、同类异字符对照相同，各local/ref_local四次；有限见证不是全类最小性证明。|
+|Pool公共尾部|C3.invalid、C4.read/load/halt、C5.alloc、C6.write、C8.seal列旧max_nodes AND len(nodes)读，正常返回含continue/skip时执行max；异常可截断。容量守卫仅len(nodes)>=capacity；LocalFlow特判、persistent复用不直接进入Pool尾部。补t/uid/target.uid及Node构造字段来源。|
+|C6.live_child|把target.live/runnable/slot_index移入分析谓词，不当作WRITE直接读；已live且有后续合格槽时可同拍传播，仅条件结构边。fixture验证出生当拍排除、次拍执行及随后父写；未验证已live子同拍实际消费。|
+|C9.capture|明确(not _stepping) AND (not _ran)，非空字符串run_id、实例/属性覆盖、函数、RNG、Node及游标/tape/编码检查；profile缓存可能物化。|
+|C9.restore|预检profile可物化缓存；替换dict之后仍可能失败，无回滚；失败目标必须丢弃。fresh为调用约定，不强制目标next_tick=0。|
+|C9.delta|re-pin新工程blob `a4686359a5b2b56fb8236220cb8e616de5818e45`；多组CSV正向连续、每组ordinal从0连续、首末端点、总行数、SHA、run_id、选定checkpoint后的后缀、逐组重建边界及最终游标；不认证被忽略前缀及其他checkpoint。N4由更早端点守卫拒绝，不称最终守卫独立覆盖。|
+
+D其余CONDITIONAL处理：UID调度t/rng非活动；门批处理t/uid与baseline边界；exploration关闭仍先计算validated_incomplete且短路休眠判断；entry补日志t/uid；默认veto只返回False、参数传入不等于实际消费；fetch以传入pc为准，active_key为传递调用；Trace区分yield前reg/source与yield后n.reg/provenance，匹配谓词不证明版本连续；拍末快照用n.uid且不保证SEAL前；外置sink的异常可能位于Bootstrap捕获范围之外，Pool.step只捕获Exception，任意回调效应UNKNOWN。固定local_next=True合法可达域ptr在0..91，不能套用基础NEXT递增至92的其他配置。R3只在首步输出可消去分解前提下成立。JSON字段路径为符号化静态摘要，direct_or_local不声称AST精确穷尽；传递/分析/惰性标注优先，未知边保留。
+
+证据分账：P0矩阵12/12、接口8、校验器14及输入律见证为Codex已提交运行证据，待D本轮独立核验；C未重跑。TTL删除后fixture续算支持所比较投影与payload SHA相等，非任意对象别名或字节文件等价。P1(d)为API状态测试，实际五相位逐(tick,phase)拒绝记录仍OPEN。23为报告推进/失败tick计数，不是所有尝试严格计数；各脚本独立预算不等于跨进程统一门禁。旧至少44377拍预算违规永久保留，不追认。校验器仅结构启发式，不能验证完整语义、类作用域、所有引用或实际日志身份；不以STRUCTURAL_PASS作为科学门禁。
+
+本次只修改既有C JSON/MD，不改数学、工程、管理文件或冻结U1/L567；零机器拍、零反事实、零重放。未独立散列Codex新20项证据，未作全域消费者闭包或自然可达性证明。下一角色由A调度D联合差异复核，非关键OPEN不自动启动新补证。第8阶局部因果证据保持，9阶未通过，10阶未证。

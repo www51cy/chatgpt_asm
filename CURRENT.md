@@ -139,3 +139,7 @@ R5B指定UID41任务结项（限定科学问题已回答，非9b通过）。[正
 
 ## 20. U1未来状态数学独立审计与最小修订（2026-12-08）
 [D独立审计](science/U1_FUTURE_STATE_CLOSURE_AUDIT.md)已完成，绑定B提交70679a8b596806a1b7656757aed6c1da0cd0f745及文件blob 197ca75ff7177e1c0f0d06a246900dbedaab3fb3。D确认数学框架方向正确，定理3.3/4.2等一般充分定理在条件下成立；但严格验收暂缓：定义2.1缺G14-J逐字段状态契约及运行API/输出元数据分类；定义2.2须明确状态律→TTL→批量门/复活→ISA逐UID→关系消费→拍末快照；定义3.4共同允许后缀交集域有最小反例，须固定共同全局输入语言并纳入拒绝/终止行为；定义5.1父写子谓词有符号歧义；6.1/6.2/6.4是条件充分模板，不是当前U1结构不可达证明。D核验出生后WRITE(child)源码允许边，但没有自然UID43后继实际生产证据。A接受审计并批准B最小修订，之后D仅审修订差异；修订及复审前不调度C建立阶段读写集契约，不运行机器/反事实/重放。第8阶局部生产因果阳性保持，第9阶持续递归机制积累未通过，第10阶开放进化未证。U1 G14-J冻结，L567独立冻结归档，Draft PR #1不合并。详见[经理裁决](decisions/U1_FUTURE_STATE_CLOSURE.md)与[交接](artifacts/U1_FUTURE_STATE_CLOSURE/HANDOFF.md)。
+
+
+## 21. U1未来状态数学修订提交，转D差异复审（2026-12-08）
+B已提交[数学修订](mathematics/U1_FUTURE_STATE_CLOSURE_REACHABILITY.md)，提交锚点`05f14fef5821496cbc7d1c4a9847dbd69aa132e6`，文件blob `0d482aa1d6994a7bbff4bb3f87faefdb2e4fefe9`。R1–R6分别修订G14-J逐字段状态契约、完整tick阶段顺序、固定输入语言行为等价、父代WRITE(child)守卫、不可达充分证书边界及结论分级。B声明本轮未运行机器、反事实、重放或修改物理。A确认六项有实质文本交付，但暂不最终验收，批准D只审修订差异。D特别核验R3：前缀封闭W的后继可用输入域通常是残余语言W_a={v:av∈W}，不自动等于W；检查右不变性证明是否成立，必要时给出残余语言索引等价族或shift-closure条件。D还须核对R1/R2/R4/R5/R6与源码和原审计。D绑定B精确HEAD/blob，更新原审计并保留历史；不运行机器/反事实/重放。D复审通过前不调度C。U1 G14-J冻结，L567独立归档；第8阶局部因果阳性保持，第9阶持续递归机制积累未通过，第10阶开放进化未证。详见[经理裁决](decisions/U1_FUTURE_STATE_CLOSURE.md)及[交接](artifacts/U1_FUTURE_STATE_CLOSURE/HANDOFF.md)。

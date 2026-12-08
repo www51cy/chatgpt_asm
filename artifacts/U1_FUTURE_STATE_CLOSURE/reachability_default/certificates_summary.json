@@ -1,0 +1,459 @@
+{
+  "task": "§37 reachability_default",
+  "run_id": "reachability-default-bounded",
+  "precheck_anchor_head": "585c27d168167dd4b3cedc3a1824c977cdfaa57e",
+  "precheck": {
+    "mirror": {
+      "entries": 119,
+      "present": 119,
+      "absent": [],
+      "mismatch": []
+    },
+    "mro": [
+      "asm_core.bootstrap.BootstrapPool",
+      "asm_core._bootstrap.dataflow_leases.DataflowLeasePool",
+      "asm_core._bootstrap.local_flow.LocalFlowPool",
+      "asm_core._bootstrap.exploration_entry.ExplorationEntryPool",
+      "asm_core._bootstrap.completion_entry.CompletionEntryPool",
+      "asm_core._bootstrap.cyclic_construction.CyclicConstructionPool",
+      "asm_core._bootstrap.validated_copy_leases.ValidatedCopyLeases",
+      "asm_core._bootstrap.verify_transfer.TraceCombined",
+      "asm_core._bootstrap.combined_trial.CombinedPool",
+      "asm_core._bootstrap.mutation_revival.MutationRevivalPool",
+      "asm_core._bootstrap.distributed_gate.DistributedGatePool",
+      "asm_core._bootstrap.arms.GatedPool",
+      "asm_core._bootstrap.fairpool.FairPool",
+      "asm_core._bootstrap.pool.Pool",
+      "builtins.object"
+    ],
+    "step_fn": "asm_core._bootstrap.state.candidate_step",
+    "profile": {
+      "profile": "historical-bootstrap-path-b",
+      "source_pin": "510d1520f",
+      "input_law": "historical",
+      "reference": false,
+      "configuration_matches_defaults": true,
+      "initial_state": "000000000000000000000000000000000000000000000000",
+      "initial_program": "00000000000000000000000000000000000000000000",
+      "capacity": 3,
+      "budget": 60000,
+      "ttl": 20000,
+      "input_tape_sha256": "a4ee9d159a0cb83ea632980fe36dae1f8d15d38419dc714af6a65881c3c86948",
+      "scheduler": "uid",
+      "scheduler_seed": 960096,
+      "mode": "repair",
+      "arm": "default3",
+      "gate_isa": "simultaneous",
+      "wrap_missing": false,
+      "release_on_full": true,
+      "completion_entry": true,
+      "exploration_entry": false,
+      "local_next": true,
+      "relative_flow": true,
+      "normalize_operands": true,
+      "boundary_flag": false,
+      "pair_only": false,
+      "soft_failures": true,
+      "persistent": true,
+      "protection": true
+    },
+    "tape": {
+      "len_scalars": 60000,
+      "len_utf8": 180000,
+      "sha256_utf8": "a4ee9d159a0cb83ea632980fe36dae1f8d15d38419dc714af6a65881c3c86948",
+      "equals_default_generation": true
+    },
+    "initial_state": "000000000000000000000000000000000000000000000000",
+    "initial_program": "00000000000000000000000000000000000000000000",
+    "checks": {
+      "mirror_119_present": true,
+      "mirror_no_absent": true,
+      "mirror_no_mismatch": true,
+      "mro_matches_expected": true,
+      "step_fn_candidate": true,
+      "profile_historical": true,
+      "profile_reference_false": true,
+      "profile_defaults": true,
+      "initial_state_ok": true,
+      "initial_program_all_zero": true,
+      "capacity_ok": true,
+      "budget_ok": true,
+      "ttl_ok": true,
+      "tape_len_ok": true,
+      "tape_sha_ok": true,
+      "tape_equals_default": true,
+      "input_tape_sha_property": true
+    },
+    "ok": true
+  },
+  "status": "COMPLETED_BOUNDED_WINDOW",
+  "summary": {
+    "step_calls": 20001,
+    "max_steps": 20001,
+    "stopped_reason": "reached_max",
+    "final_boundary_s": 20001,
+    "target_uid": 1,
+    "target_first_boundary_s": 1,
+    "total_births": 2,
+    "target_uid_births": 1,
+    "target_uid_birth_events": [
+      [
+        "BIRTH",
+        8132,
+        0,
+        1,
+        1,
+        [
+          0,
+          2,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          2,
+          0,
+          2,
+          2,
+          2,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          2,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          2,
+          2,
+          1,
+          1,
+          1,
+          1,
+          0
+        ]
+      ]
+    ],
+    "all_birth_events": [
+      [
+        "BIRTH",
+        8132,
+        0,
+        1,
+        1,
+        [
+          0,
+          2,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          2,
+          0,
+          2,
+          2,
+          2,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          2,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          2,
+          2,
+          1,
+          1,
+          1,
+          1,
+          0
+        ]
+      ],
+      [
+        "BIRTH",
+        11586,
+        0,
+        2,
+        1,
+        [
+          0,
+          2,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          2,
+          0,
+          2,
+          2,
+          2,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          2,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          2,
+          2,
+          1,
+          1,
+          1,
+          1,
+          0
+        ]
+      ]
+    ],
+    "generic_triggers": 1323,
+    "generic_program_changes": 349,
+    "effective_program_writes": 349,
+    "first_effective_program_write_tick": 28,
+    "revivals": 67,
+    "first_revival_tick": 28,
+    "first_hole_fill": {
+      "tick": 219,
+      "uid": 1,
+      "m_before": 92,
+      "m_after": 91,
+      "dropped": 1,
+      "by_op": 2,
+      "parent_pc": 10
+    },
+    "removed": [],
+    "nodes_at_end": {
+      "1": {
+        "uid": 1,
+        "parent": 0,
+        "gen": 1,
+        "born": 8132,
+        "live": true,
+        "pc": 9,
+        "ptr": 73,
+        "reg": 1,
+        "child": -1,
+        "halt": true,
+        "fault": false,
+        "mem": "11122200220001100122010100010021202122111202200101101022200022110201000011100210212112222012"
+      },
+      "2": {
+        "uid": 2,
+        "parent": 0,
+        "gen": 1,
+        "born": 11586,
+        "live": true,
+        "pc": 9,
+        "ptr": 35,
+        "reg": 2,
+        "child": 3,
+        "halt": true,
+        "fault": false,
+        "mem": "22021120020200222102012021110220222210211022120122202101111100011110112112200020111012101000"
+      },
+      "3": {
+        "uid": 3,
+        "parent": 2,
+        "gen": 2,
+        "born": 18669,
+        "live": false,
+        "pc": 0,
+        "ptr": 0,
+        "reg": 0,
+        "child": -1,
+        "halt": false,
+        "fault": false,
+        "mem": "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN"
+      }
+    },
+    "V_slot_tally": {
+      "absent": 1332,
+      "dormant": 3514,
+      "reuse": 2210,
+      "revival": 14
+    },
+    "V_op_tally": {
+      "op0": 7877,
+      "op1": 1246,
+      "op2": 2546,
+      "op3": 0,
+      "op4": 3414,
+      "op5": 0,
+      "op6": 69,
+      "op7": 0,
+      "op8": 0
+    },
+    "U_note": "V = 实测本运行父槽实际结果集合/计数；U = 未来超近似，本轮不计算、不宣称；有限观察 V 不能充当全未来 U。"
+  },
+  "milestone_checkpoints": {
+    "initial": {
+      "s": 0,
+      "sha256": "e334139ac0934d27bae83df0818702b50d88d6e457f0a205483662027e36211a"
+    },
+    "first_pending": {
+      "s": 1,
+      "sha256": "0c120cdfa805fad3c329653ddfe726de0edcfd9fcd2010d67b921f2b096a4139"
+    },
+    "first_fault": {
+      "s": 12,
+      "sha256": "f2fce8131c7e9b80f570ae24617e1c6cf51bbdf90f6ba1c3a0061809eb7eeb81"
+    },
+    "first_program_change": {
+      "s": 29,
+      "sha256": "a957f720352107e52e6367a8ebbdda4e29290c63f7b158137321d03c966a3d60"
+    },
+    "first_revival": {
+      "s": 30,
+      "sha256": "b4fe2dcecd727763970a5e56e20262b547fcec7ab85b39f31237357a4399c1f8"
+    },
+    "first_hole_fill": {
+      "s": 220,
+      "sha256": "491e552d6299156cb419af5f87c59c1441542d195071f95102403575642256c1"
+    },
+    "periodic_1000": {
+      "s": 1000,
+      "sha256": "3b1efe2eabb1de6546b5ae95093bf445f7d1b15dfceb26769fa29f6b893973f4"
+    },
+    "periodic_2000": {
+      "s": 2000,
+      "sha256": "d5af96a1f9f5f15cc81c4d4666b5bec71cb00e411fc8bde52d3cdce396bd6070"
+    },
+    "periodic_3000": {
+      "s": 3000,
+      "sha256": "bd5670f451aba4b3283df74295cbc084360d05d397830606f0b13f9fc71267df"
+    },
+    "periodic_4000": {
+      "s": 4000,
+      "sha256": "1149d8afd09457407f4f279cf0570d2411d5f12b24b447618a132c96b374062d"
+    },
+    "periodic_5000": {
+      "s": 5000,
+      "sha256": "091f1a232f2502a0c76834267b2f13947ea6d2afe7044de713e71aa98e848bca"
+    },
+    "periodic_6000": {
+      "s": 6000,
+      "sha256": "71962ce5924c8a85e266b26fb219a0ab1c87a4178eb46b85143cad5c2d0146f9"
+    },
+    "periodic_7000": {
+      "s": 7000,
+      "sha256": "70971e25efab06a18fa2d6dbdc11214034a277e07d62195a770f5061ebbfadbf"
+    },
+    "periodic_8000": {
+      "s": 8000,
+      "sha256": "582c9791eccbda2bf1e7a4bed9c2cce1db9db9db55d2397108d915b857ee9972"
+    },
+    "first_full_fill": {
+      "s": 8132,
+      "sha256": "bac16457f3f7a236205dcd6749fecdbb0ec64c90a6283069112459a65140bfe1"
+    },
+    "first_birth": {
+      "s": 8133,
+      "sha256": "96fa0de33e013a638196eae1c813e803a21e6338c4039cd370aac596a8b26a9e"
+    },
+    "periodic_9000": {
+      "s": 9000,
+      "sha256": "82f1e6f9830033666061c775f88d0f6af9f467a6b268735ec928147e2e7fea64"
+    },
+    "periodic_10000": {
+      "s": 10000,
+      "sha256": "477f4842a7bc227fe351cdb04142c819f96412c4d77a4e122c06539391d55628"
+    },
+    "periodic_11000": {
+      "s": 11000,
+      "sha256": "4bcd58575adb7e4e52b0fc79c0a5128636654f4852e844974daa83f97b615ff9"
+    },
+    "periodic_12000": {
+      "s": 12000,
+      "sha256": "8d7ac4601e6d9e8df1e0c7578f8df45098e662f422968aa4c190501d14f630d4"
+    },
+    "periodic_13000": {
+      "s": 13000,
+      "sha256": "71b4f27b0b2dee199740c705934cec09e00f40d871c1205b73426b8c5b227263"
+    },
+    "periodic_14000": {
+      "s": 14000,
+      "sha256": "5bb76015440256cd42f5c24756c33d4a061a845f5fd9cc36df05bc852e69c1a3"
+    },
+    "periodic_15000": {
+      "s": 15000,
+      "sha256": "5031aac32ae9b3d3ed6b456c5b35ffb1bf763c087815fdb064175342ae94a88c"
+    },
+    "periodic_16000": {
+      "s": 16000,
+      "sha256": "39b686ec5e033327fc4199b5c9420d8e0f202b547f6b85567d2b54d4016280ac"
+    },
+    "periodic_17000": {
+      "s": 17000,
+      "sha256": "3f3ffa4754f4e80c5e1346f02cd1a091c70e9066e19bf456f983030676a6dfba"
+    },
+    "periodic_18000": {
+      "s": 18000,
+      "sha256": "ad4c12601ba8315d721ab7b2c3fa77a7bf16720acf2c84bd62e252b7367bb48b"
+    },
+    "periodic_19000": {
+      "s": 19000,
+      "sha256": "1b409ec2fecc10f5768f1d3231ede4e2a60a99f7dead5330980bba9d65d12b11"
+    },
+    "periodic_20000": {
+      "s": 20000,
+      "sha256": "5ea1275594cbd7fd71789ef58dad820d48bbc7f09187393be2aa0d40f069b7ef"
+    },
+    "terminal": {
+      "s": 20001,
+      "sha256": "ff0a19abceda23c9f62300ea05bf8e8ab80ea1aecc781a12c6efeabaaf53bf37"
+    }
+  }
+}

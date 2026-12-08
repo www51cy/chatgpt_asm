@@ -332,7 +332,7 @@ BootstrapPool
 
 |记录|当前真实消费者|分类|
 |---|---|---|
-|events|Pool每拍的ALLOC父图防御性reconciliation；外部世界指纹/分析|有一个元数据回填消费者；ALLOC分支本身已写parent_map，正常路径下历史扫描通常冗余。不是ISA控制输入|
+|events|当前Bootstrap路径没有冻结执行方法读取；外部世界指纹/分析读取|纯事件历史/外部审计记录。注意Pool._step中的reconciliation在本MRO被FairPool._step覆盖且未调用，不能误算为活动消费者|
 |provenance|TraceCombined用追加前后长度提取本拍新程序写，生成copy_checks|记录内容被增量消费；旧内容不直接再次参与物理，长度/新增后缀有用途|
 |copy_checks|ValidatedCopyLeases读取`copy_checks[checked:]`|未消费后缀是未来有效输入；已消费前缀在checked推进后主要是历史证据|
 |trace|无冻结执行方法读取|部分ISA历史观察账本；不包含LocalFlow直接执行的NEXT/branch/jump，也不包含Combined直接复用的ALLOC|
@@ -345,7 +345,7 @@ BootstrapPool
 |parent_map|ALLOC时读取父代谱系元数据并生成后继元数据|未来元数据依赖；不参与ISA、门写或状态律|
 |founders|初始化/报告元数据|不参与运行中的规则判断|
 
-重要限定：append-only日志不自动等于“纯历史”。`provenance`新后缀会触发copy_checks；`copy_checks`未消费后缀会进入validated；`events`有父图回填消费者。正确分类单位是“字段/游标/新增后缀及其调用点”，不是整个Python容器名称。
+重要限定：append-only日志不自动等于“纯历史”。`provenance`新后缀会触发copy_checks；`copy_checks`未消费后缀会进入validated。当前Bootstrap路径中`events`没有冻结执行消费者；Pool._step的事件回填代码被FairPool._step覆盖绕过。正确分类单位是“字段/游标/新增后缀及其调用点”，不是整个Python容器名称。
 
 ## 8. 真实源码依赖图
 

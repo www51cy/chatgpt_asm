@@ -242,36 +242,37 @@ W_{p\to c}\to c.mem[0:92]\to
 
 # D要求的最小修订（规范性勘误，2026-12-08）
 
-本节是对原文定义2.1、2.2、3.4、5.1及定理6.1/6.2/6.4的**规范性替代**。如前文简写与本节冲突，以本节为准。未改写其余证明与反例。输入锚点：D审计提交 `1c207b9977fdeffb99a0bca483156aefd5debfda`，审计文件blob `f5363dd4dc01d6fafed16bb8bec310adc8803a0d`；A裁决见 `decisions/U1_FUTURE_STATE_CLOSURE.md`。冻结对象仍为G14-J BootstrapPool、source pin `510d1520f`。仅数学与源码分析；无机器运行、反事实、历史重放或物理修改。
+本节规范性替代原文定义2.1、2.2、3.4、5.1及定理6.1/6.2/6.4的解释。如冲突，以本节为准。输入锚点：D审计提交 1c207b9977fdeffb99a0bca483156aefd5debfda，审计文件blob f5363dd4dc01d6fafed16bb8bec310adc8803a0d；A裁决见 decisions/U1_FUTURE_STATE_CLOSURE.md。冻结对象为G14-J BootstrapPool、source pin 510d1520f。仅数学与源码分析；无机器运行、反事实、历史重放或物理修改。
 
 ## R1. G14-J完整状态的逐字段契约（替代定义2.1）
 
-**状态切点约定：**本研究的主转移系统只在完整tick边界取状态，定义为FairPool._step(t)及其当前MRO所有覆盖/包装均返回后的边界。拍内状态不属于本研究的可恢复切点；若未来要研究拍内恢复，必须另加phase ID、门阶段是否完成、runnable队列快照及游标、ISA队列位置、已执行UID集合、包装器暂存状态、关系消费游标和拍末快照标志，不能从tick边界状态推断拍内可恢复性。
+**状态切点约定：**主转移系统只在完整tick边界取状态，即FairPool._step(t)及当前MRO所有覆盖/包装均返回后的边界。拍内状态不属于本研究的可恢复切点。若未来研究拍内恢复，必须另加phase ID、门阶段完成标志、runnable队列快照及游标、ISA队列位置、已执行UID集合、包装器暂存状态、关系消费游标和拍末快照标志。
 
 |状态类别|字段/对象|未来动力学消费者或协议作用|分类裁决|
 |---|---|---|---|
 |节点动态|nodes[uid].mem[0:92], pc, ptr, reg, child, live, halt, fault, born, uid, parent, gen|状态律、门SHA/目标、取指/ISA、ALLOC/WRITE/SEAL、TTL、调度及后继节点|动力学状态；None与trit 0不同|
-|全局动力学/资源|nextid, capacity, ttl, budget, current/next tick, allocation_attempts, denials, faults, active_steps, max_nodes, removed|ALLOC准入及UID生成、TTL删除、预算/停止、运行结果契约|其中nextid/capacity/ttl/budget及时间位置为动力学；其余计数若未被守卫读取则为输出/审计元数据，须逐字段按本MRO核实|
-|输入|_input_tape完整内容及身份/SHA、当前tick索引；若无显式tape则固定LETTERS与索引；step_fn/input_law具体函数身份及配置|_update_states读取当前输入字符并调用step_fn；未来后缀改变状态律及门SHA|动力学状态/环境契约；只保留字符集或tape前缀不充分|
-|调度|scheduler, scheduler_seed, rng内部状态（shuffle时）, instruction_order生成规则|FairPool.instruction_order决定顺序；UID模式按排序；shuffle消耗RNG|调度动力学状态；当前UID profile下seed/RNG不参与实际排序，但仍保留配置身份，不跨scheduler商掉|
+|全局动力学/资源|nextid, capacity, ttl, budget, current/next tick, allocation_attempts, denials, faults, active_steps, max_nodes, removed|ALLOC准入及UID生成、TTL删除、预算/停止、运行结果契约|nextid/capacity/ttl/budget及时间位置为动力学；其余计数若未被守卫读取则为输出/审计元数据，须逐字段按本MRO核实|
+|输入|_input_tape完整内容及身份/SHA、当前tick索引；无显式tape时的LETTERS与索引；step_fn/input_law具体函数身份及配置|_update_states读取当前输入字符并调用step_fn；未来后缀改变状态律及门SHA|动力学状态/环境契约；只保留字符集或tape前缀不充分|
+|调度|scheduler, scheduler_seed, rng内部状态（shuffle时）, instruction_order规则|FairPool.instruction_order决定顺序；UID模式按排序；shuffle消耗RNG|调度动力学状态；当前UID profile下seed/RNG不参与实际排序，但仍保留配置身份，不跨scheduler商掉|
 |配置/物理身份|实际profile、MRO、方法拥有者/覆盖、capacity/budget/ttl/scheduler/mode/step_fn/input_tape、protection、release_on_full、pair_only、simultaneous、gate_isa、completion_entry、exploration_entry、local_next、relative_flow、normalize_operands、boundary_flag、soft_failures、wrap_missing及相关构造参数|决定可用转移、门、指令归一、关系及失败语义|固定环境/物理参数；比较状态前必须相同，不是可任意删除的历史|
-|关系动态|reg_source、copy_checks及checked游标、validated、leases及其地址集、相关实例配置|Trace/Verify包装器产生来源检查；ValidatedCopyLeases消费未消费后缀；active_key/fetch/veto影响门写|凡可改变未来转移者均为动力学状态|
-|跨节点/谱系元数据|founders、parent_map|ALLOC读取parent_map[parent]以派生后代祖先/深度元数据；founders用于初始化/输出说明|若指定输出Y包含谱系/代次/身份，属于输出充分状态；若Y仅限功能轨迹且证明没有其他消费者，可外置。不得把parent_map一概称纯日志|
-|事件/观察/审计|events、provenance、branches、trace、generic_writes、selfwrites_all、seal_band、birth_detail、denials/faults等记录|按实际MRO逐一检查是否被未来守卫/钩子/输出读取；容器长度/身份可能被veto/hook读取，未消费后缀可能被游标读取|不是按名字判定。仅在证明内容、长度、身份、迭代顺序、异常行为、hook及游标均不影响未来动力学后，才可对指定Y外置|
-|Python运行API/检查点协议|_next_tick, _ran, _stepping|step()要求连续tick；run()要求fresh pool；异常时_run状态会改变；_stepping阻止重入|不属于机器ISA内生状态，但属于“该Python对象能否继续step/run”的协议状态。若Y仅为物理未来轨迹且重建器明确接续，可排除；若Y包含API调用可用性/恢复合法性，必须保留|
+|关系动态|reg_source、copy_checks及checked游标、validated、leases及地址集、相关实例配置|Trace/Verify包装器产生来源检查；ValidatedCopyLeases消费未消费后缀；active_key/fetch/veto影响门写|凡可改变未来转移者均为动力学状态|
+|跨节点/谱系元数据|founders、parent_map|ALLOC读取parent_map[parent]以派生后代祖先/深度元数据；founders用于初始化/输出说明|若指定输出Y包含谱系/代次/身份，属于输出充分状态；若Y仅限功能轨迹且证明没有其他消费者，可外置|
+|事件/观察/审计|events、provenance、branches、trace、generic_writes、selfwrites_all、seal_band、birth_detail、denials/faults等记录|按实际MRO检查是否被未来守卫/钩子/输出读取；容器长度/身份可能被veto/hook读取，未消费后缀可能被游标读取|不能按名字判定。仅在证明内容、长度、身份、迭代顺序、异常行为、hook及游标均不影响未来动力学后，才可对指定Y外置|
+|Python运行API/检查点协议|_next_tick, _ran, _stepping|step()要求连续tick；run()要求fresh pool；异常时运行状态改变；_stepping阻止重入|不属于ISA内生状态，但属于Python对象能否继续step/run的协议状态。若Y仅为物理未来轨迹且重建器明确接续，可排除；若Y包含API调用可用性/恢复合法性，必须保留|
 |未实例化拍内局部量|当前t、局部order/runnable列表、当前uid、局部门/ISA临时变量|仅在拍内转移执行期间存在|完整tick边界系统中已被转移函数消耗，不另存；拍内checkpoint则必须显式加入|
 
 补充限定：
-1. `parent_map`在ALLOC中由`pa=self.parent_map[uid]`读取，并写入新UID的祖先/深度元数据；其影响是谱系输出，不等于当前ISA守卫。
-2. `gen`被ALLOC读取以生成`u.gen+1`并写入BIRTH事件；当前冻结转移未发现gen参与状态律、门或ISA控制守卫，但若Y包含generation/BIRTH身份，它不能被商掉。
-3. `Pool._step`中的events回填parent_map代码在G14-J实际Bootstrap路径被`FairPool._step`覆盖；当前路径不执行该回填。不得把被覆盖实现当成本profile消费者。
-4. `generic_writes`长度作为ordinal传入门veto接口；当前GatedPool默认_veto_gate返回False，故在此固定MRO/无实例覆写下长度不改变该决策。但Probe覆写或不同MRO必须重新证明。
+1. parent_map在ALLOC中由pa=self.parent_map[uid]读取，并写入新UID的祖先/深度元数据；其影响是谱系输出，不等于当前ISA守卫。
+2. gen被ALLOC读取以生成u.gen+1并写入BIRTH事件；当前冻结转移未发现gen参与状态律、门或ISA控制守卫，但若Y包含generation/BIRTH身份，它不能被商掉。
+3. Pool._step中的events回填parent_map代码在G14-J实际Bootstrap路径被FairPool._step覆盖；当前路径不执行该回填。不得把被覆盖实现当成本profile消费者。
+4. generic_writes长度作为ordinal传入门veto接口；当前GatedPool默认_veto_gate返回False，故在此固定MRO/无实例覆写下长度不改变该决策。但Probe覆写或不同MRO必须重新证明。
 5. 该表是当前冻结G14-J路径的逐字段分类契约，不声称穷尽外部猴补丁、任意子类或其他U1 profile。
 
 ## R2. 精确tick阶段（替代定义2.2）
 
 对完整tick t，当前G14-J BootstrapPool实际阶段复合定义为：
-`F_tick = F_snapshot ∘ F_relation_consume ∘ F_ISA_scan ∘ F_gate_batch_revival ∘ F_TTL ∘ F_state_law`。
+
+F_tick = F_snapshot ∘ F_relation_consume ∘ F_ISA_scan ∘ F_gate_batch_revival ∘ F_TTL ∘ F_state_law。
 
 1. **状态律**：FairPool._step先调用_update_states(t)，按当前输入更新nodes中所有live节点的48格；halt/fault但仍live者也更新，pending child不更新。
 2. **TTL**：随后按UID顺序删除满足t-born>=ttl的节点，记录removed；删除先于门和ISA。
@@ -280,52 +281,40 @@ W_{p\to c}\to c.mem[0:92]\to
 5. **关系消费**：内层ISA扫描结束后，ValidatedCopyLeases消费checked之后新增的copy_checks后缀并更新validated/checked。该消费不能提前到每个节点ISA之间。
 6. **拍末快照**：CyclicConstructionPool等当前MRO拍末处理记录满填快照/完成信息；与SEAL实际BIRTH事件分开记录。
 
-`Pool._step`中parent_map对events的防御性回填不在当前路径：实际FairPool._step覆盖它，故不属于本profile阶段复合。当前门哈希使用状态律更新后的48格。SHA触发是状态确定的，不可把1/27写成独立随机事件。
+Pool._step中parent_map对events的防御性回填不在当前路径：实际FairPool._step覆盖它，故不属于本profile阶段复合。当前门哈希使用状态律更新后的48格。SHA触发是状态确定的，不可把1/27写成独立随机事件。
 
 ## R3. 固定全局输入语言的行为等价（替代定义3.4）
 
-先固定机器物理配置Θ、输入语言W、指定新输出契约Y及运行/终止协议。W可以是：
-- 一个确定的完整输入tape及其所有前缀；或
-- 明确给定的所有合法输入后缀集合（例如Unicode标量序列），且对所有待比较状态完全相同。
+先固定机器物理配置Theta、输入语言W、指定新输出契约Y及运行/终止协议。W可以是一个确定的完整输入tape及其所有前缀，或明确给定的所有合法输入后缀集合（例如Unicode标量序列）；对所有待比较状态必须完全相同。
 
 不得分别取两个状态各自允许输入语言的交集，再只比较交集上的输出。输入拒绝、非法输入、预算耗尽、tape耗尽、异常/终止类别及是否还能继续step/run，若属于指定运行契约，必须作为输出观察的一部分。
 
-定义：
-[
-X simeq_{W,Y} X'
-iff
-orall win W,quad Obs_Y(X,w)=Obs_Y(X',w),
-]
-其中Obs包含在同一全局输入w下的指定新事件/生产输出及约定纳入的拒绝、终止和协议结果；原始历史仅在其被Y明确要求时比较。
+定义：X ≃_(W,Y) X' 当且仅当对每个w∈W，Obs_Y(X,w)=Obs_Y(X',w)。
 
-若W对前缀封闭，且对等价状态的每一步使用同一个全局环境字母a；并且转移在两臂均定义（若一臂拒绝，拒绝结果本身已由Obs区分），则右不变性证明如下：取任意共同输入后缀w=a·v。由等价定义，首步输出相同；再由确定转移及剩余后缀v仍属于固定W的相应后缀域，若后继状态不等价则存在一个后缀区分它们，与原状态对所有W后缀等价矛盾。因此F_a(X)≃F_a(X')。对w长度归纳，得到每步新输出与终止/拒绝观察一致。无限后缀等价要求对所有有限前缀观察一致并对无限运行的终止/无限输出语义另行固定；仅证明有限期限H内一致只能称H-步等价，不能升级为无限未来等价。
+Obs包含在同一全局输入w下的指定新事件/生产输出及约定纳入的拒绝、终止和协议结果；原始历史仅在其被Y明确要求时比较。
+
+若W对前缀封闭，且对等价状态的每一步使用同一个全局环境字母a；并且转移在两臂均定义（若一臂拒绝，拒绝结果本身已由Obs区分），则右不变性如下。取任意共同输入后缀w=a·v。由等价定义，首步输出相同；再由确定转移及剩余后缀v仍属于固定W的相应后缀域，若后继状态不等价则存在一个后缀区分它们，与原状态对所有W后缀等价矛盾。因此F_a(X)≃F_a(X')。对w长度归纳，得到每步新输出与终止/拒绝观察一致。无限后缀等价要求对所有有限前缀观察一致，并另行固定无限运行的终止/无限输出语义；仅证明有限期限H内一致只能称H-步等价，不能升级为无限未来等价。
 
 ## R4. 父代WRITE(child)执行守卫精确定义（替代定义5.1）
 
-在**批量门/复活阶段完成后、父节点ISA槽开始前**取状态X。令`d=decode_code(_fetch_code(p,p.pc))`，其中_fetch_code及normalize_operands绑定当前G14-J实际MRO。定义：
-[
-W_{p	o c}(X,j,v)=
-mathbf1[pin nodes]mathbf1[p.live]mathbf1[
-eg p.halt]mathbf1[
-eg p.fault]
-mathbf1[0le p.pc<11]mathbf1[0le p.ptr=j<92]
-mathbf1[p.reg=vin{0,1,2}]
-mathbf1[p.childin nodes]mathbf1[d.op=2]mathbf1[d.arg=0].
-]
-此谓词描述当前Pool基础WRITE(child)分支的执行前提；实际成功还需该ISA槽确实执行、fetch/decode无异常且目标节点在写入时仍存在。实现中WRITE(child)不要求目标child.live，也不要求child.parent=p；若研究“真实谱系子代”身份，另定义`LineageChild(p,c): c.uid=p.child ∧ c.parent=p.uid`，不可把它混进Pool指令守卫。p.reg条件表示寄存器值属于trit域，而不是把变量v与非空条件写成有歧义的混合等式。写入效果为`c.mem[p.ptr] := p.reg`。
+在**批量门/复活阶段完成后、父节点ISA槽开始前**取状态X。令d=decode_code(_fetch_code(p,p.pc))，其中_fetch_code及normalize_operands绑定当前G14-J实际MRO。定义父代子写的执行前置谓词：
+
+W_p_to_c(X,j,v) = (p in nodes) AND p.live AND NOT p.halt AND NOT p.fault AND (0 <= p.pc < 11) AND (0 <= p.ptr AND p.ptr == j AND j < 92) AND (p.reg == v AND v in {0,1,2}) AND (p.child in nodes) AND (d.op == 2) AND (d.arg == 0)。
+
+此谓词描述当前Pool基础WRITE(child)分支的执行前提；实际成功还需该ISA槽确实执行、fetch/decode无异常且目标节点在写入时仍存在。实现中WRITE(child)不要求目标child.live，也不要求child.parent=p；若研究真实谱系子代身份，另定义LineageChild(p,c): c.uid=p.child AND c.parent=p.uid，不可把它混进Pool指令守卫。写入效果为c.mem[p.ptr] := p.reg。
 
 ## R5. 可达性定理的证书地位（替代定理6.1/6.2/6.4的解释）
 
 定理6.1、6.2、6.4均为**条件充分证书模板**，不是已对G14-J当前真实初态证明的结构不可达结论。
 
 要把6.1实例化为机器定理，必须同时给出：
-- 明确的真实完整tick边界初态X0及固定Θ/W/Y；
-- 具体、非空且可检验的状态集合K或谓词φ(X)，证明X0∈K；
-- 对R2列出的全部阶段逐一证明：若φ(X)成立，则任意W允许输入下φ(F_tick(X))仍成立；
-- 证明φ排除所有新ALLOC、已有pending填孔、父代/其他节点WRITE(child)、SEAL及任何替代出生路径；
+- 明确的真实完整tick边界初态X0及固定Theta/W/Y；
+- 具体、非空且可检验的状态集合K或谓词phi(X)，证明X0属于K；
+- 对R2列出的全部阶段逐一证明：若phi(X)成立，则任意W允许输入下phi(F_tick(X))仍成立；
+- 证明phi排除所有新ALLOC、已有pending填孔、父代/其他节点WRITE(child)、SEAL及任何替代出生路径；
 - 把TTL删除、复活、门写、队列变更、关系消费、资源释放及拍末处理纳入归纳。
 
-在没有上述具体K/φ和归纳保持证明时，只能说“若存在这样的不变集，则无BIRTH”，不得说当前U1结构上不可能生产。6.2固定事务的无出生条件亦须由所有写者/控制流不可达不变量证明，不能把“所有路径均不能填孔”直接当作已经证明。6.4程序控制封闭须证明控制位置集合、门写与复活均保持封闭，且全部现存pending目标及父子写者被覆盖。
+在没有上述具体K/phi和归纳保持证明时，只能说“若存在这样的不变集，则无BIRTH”，不得说当前U1结构上不可能生产。6.2固定事务的无出生条件亦须由所有写者/控制流不可达不变量证明，不能把“所有路径均不能填孔”直接当作已经证明。6.4程序控制封闭须证明控制位置集合、门写与复活均保持封闭，且全部现存pending目标及父子写者被覆盖。
 
 ## R6. 结论等级及本轮差异
 

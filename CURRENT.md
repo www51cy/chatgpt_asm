@@ -173,3 +173,13 @@ B第三次修订实质提交`fdf3fcb5b1f8d6ed2b663d2dbf7fafe65d5e51f7`，交付�
 **当前唯一执行角色为D：第三轮窄域独立差异审计。** D绑定数学blob `3dc4d4a0f744e0e2f595786840d995700f20a969`，以实际开工HEAD为审计基线，仅审R1/R2/R4/R3补充及R5/R6边界，追加原审计文件；不得修改数学文件/CURRENT/HANDOFF/U1/L567，不运行机器/反事实/重放。D完成后由A最终限定验收。详见[经理裁决](decisions/U1_FUTURE_STATE_CLOSURE.md)及[交接](artifacts/U1_FUTURE_STATE_CLOSURE/HANDOFF.md)。
 
 科学坐标不变：第8阶局部生产因果阳性保持；第9阶持续递归机制积累未通过；第10阶开放进化未证。U1 G14-J冻结，L567独立冻结/归档，Draft PR #1不合并。
+
+## 24. U1未来状态数学限定验收完成，转C阶段化状态契约（2026-12-08）
+
+D第三轮窄域审计已完成并通过：提交`6dd29c72b1b212a8276f2615a6ccef3e13507d5d`，审计blob `57cb3d715d921c26a7e499880019d17b4df0afd3`，实际开工HEAD `5a0d201afa012aa2ae6ee6499fd4b406f86e5a91`。受审B数学提交`fdf3fcb5b1f8d6ed2b663d2dbf7fafe65d5e51f7`，数学blob `3dc4d4a0f744e0e2f595786840d995700f20a969`。D逐项裁决R1/R2/R3补充/R4/R5/R6通过（R4限冻结G14-J合法可达域，R5为条件充分模板，R6限域）。
+
+**A最终裁决：接受本轮数学交付作限定验收，不再要求B第四次文字修补。**范围仅限冻结G14-J BootstrapPool / historical-bootstrap-path-b / source pin 510d1520f指定profile/MRO下的Y_G14J分类、逐UID执行/取指语义、残余语言索引定理及固定tape观察期限解释、reg/ptr可达域不变量、父代WRITE(child)条件契约。全机未来消费者穷尽、其他MRO/profile/外部覆写、精确真实可达集合、结构不可达、UID43出生后功能继承/后继生产、第九阶递归机制积累和第十阶开放进化仍未证明。
+
+**当前唯一执行角色：C。**批准C把既有U1未来依赖图、源码复核与已验收数学契约转为阶段化机器状态读集/写集/守卫/输出结构化契约；每项绑定源码路径、符号、调用路径、阶段、副作用和证据等级，明确X_dyn/X_api/Y、惰性字段及UNKNOWN。只做源码与已有材料分析，不运行机器/反事实/重放，不修改冻结U1/L567；不调度Codex，待C交付后A再裁决静态校验器和后续B不变集研究。详见[最终裁决](decisions/U1_FUTURE_STATE_CLOSURE.md)及[交接](artifacts/U1_FUTURE_STATE_CLOSURE/HANDOFF.md)。
+
+科学坐标保持：第8阶局部生产因果阳性保持，第9阶持续递归机制积累未通过，第10阶开放进化未证。U1 G14-J冻结，L567独立冻结/归档，Draft PR #1不合并。

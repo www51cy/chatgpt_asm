@@ -680,3 +680,72 @@ TraceCombined.observe、LocalFlow分流和Pool底层ISA都可能取指；Validat
 仍未证明：全部未来消费者穷尽、其他MRO/profile/外部覆写闭包、精确真实可达集合、当前U1结构性不可达、自然UID43出生后功能继承或后继生产、第九阶持续递归机制积累、第十阶开放进化。第8阶既有局部生产因果阳性保持；第9阶未通过；第10阶未证。U1 G14-J继续冻结，L567独立冻结/归档，Draft PR #1不合并。
 
 本审计仅追加，不覆盖历史审计；未修改数学文件、CURRENT、HANDOFF或冻结源码。最终科学裁决留给A。
+
+---
+
+# D独立准入审计：B第三次修订及C阶段契约（2026-12-08）
+实际开工HEAD b2c7b38aa009bbd657bd79e887ed2685c02b44ce；C受审HEAD ba9583f73d534f950b5db8623c75cbf89f022891，JSON blob 540d26adc22730faba85efb8f0add9a303de30a8，MD blob 5b98cf51e3aef51040d9b5c31e9966b9e4546aaa；B数学blob 3dc4d4a0f744e0e2f595786840d995700f20a969。依据CURRENT §26及HANDOFF。继承本D会话上一回合未提交的静态审计，补齐实际源码及数学差异审查；不是A代写。零机器拍、零反事实、零重放。上一回合批量工具调用超限，本回合以单次递归树比对替代重复逐文件请求。
+
+## 1. 独立身份核验及数学结论
+实际解析JSON全41子契约，41唯一ID、378读写条目、20源码路径；读取完整递归Git树(truncated=false)，逐项比对全部419条阶段及字段引用的source.blob，无不一致。复算代码核心：refs=j.stages.flatMap(s=>[s,...s.read_set,...s.write_set]); mismatch=refs.filter(x=>treeMap.get(x.source.path)!==x.source.blob)。这是Git身份核验，不是所有字段语义证明。
+独立回读B最终数学文本、上一轮D审计及关键冻结源码；继承本D窗口此前对Pool、Node、Bootstrap、LocalFlow、Dataflow、Validated、Cyclic、Distributed、Gated等的源码审查，本回合直接回读law/state/input_domain、MutationRevival、TraceCombined、Combined、Completion/Exploration、FairPool、Pool API。
+R1 PASS（限定Y）：founders明确纳入，parent_map/gen由ALLOC实际消费，alloc_band/full_seen控制未来Y。但B仍把full_snapshots称为SEAL前观察，这是过强标签：实际在完整ISA后扫描仍存在的满填非创始节点，可能已经出生。采用C的修正语义，不需再启动一轮B文字修订。
+R2 PASS：批量门先于全部ISA，Dataflow→LocalFlow逐UID，特判绕过下层_instr_loop但实际_fetch_code仍可能扩张leases；普通路径Trace生成器yield后记录，Validated消费checked后缀，Cyclic返回后wrap，外层soft处理。pair_only=False不推进pair_checked。注意前一份由A代做审计称ptr可在NEXT达到92，不适用于固定local_next=True正常域；当前NEXT三种更新均保持0..91，wrap_missing关闭。
+R3 PASS（条件定理）：对任意v∈a^{-1}L，有av∈L；确定性观察满足可消去的首步串接，首步输出相同且均可消费a，则后继观察相同。固定tape的全部期限前缀族左残余恰为下一位置前缀族；终点为{ε}。不是机器自由选择输入。终态矩阵或累计输出若不满足所需观察分解，应先定义逐步输出和终止观察，不能直接套定理。旧错误固定W结论已废止。
+R4 PASS（合法域）：联合归纳：初始live内存三态、pending已填格三态、reg初值0；状态律及门写保持三态，WRITE取三态reg，SEAL要求无None，READ/LOAD只执行于live节点，故保持reg三态；ptr初值0及模92/归零保持非负。WRITE显式仅检查ptr上界及reg非None、目标存在及arg；child.live/parent非守卫。无外部非法注入或其他MRO。R5 PASS条件证书模板；R6 PASS限派生构造期材料传递，原NL53身份及UID43后继功能OPEN。由本D窗口独立补核，弥补A代做报告的角色独立性缺口，但不声称技术权限隔离已验证。
+
+## 2. C全部41子契约静态审查索引
+以下PASS指核心语义支持；CONDITIONAL指需要限定或缺字段；BLOCKER指不能作为无漏项机器可读读写规范直接驱动验证。读集必须区分直接读、调用传递读、分析条件、惰性分支及旧值读。所有字段身份已比对，未对每个字段做自动AST符号解析或运行验证。
+
+|ID|裁决|源码依据及差异|
+|---|---|---|
+|C0.init|BLOCKER|Bootstrap构造经全部MRO；仅8个写字段及configuration概括不足，遗漏显式Pool API、founders/parent_map、账本、FairPool RNG/alloc_band及各层关系初始化；应展开或标传递摘要非完整写集|
+|C0.law|PASS|Pool._update_states按tape[t]或fallback，live含halt/fault，pending不更新|
+|C0.local|BLOCKER|law.local明确使用(1<<b)*w[i]；仅n mod2187不足，必须保留b。例ASCII A(n=65,b=8)与合法不同长度同余字符可不同；取w[0]=1,c=w其余0，首位含2^b模3虽相同，后续carry可不同。充分类为(n mod2187,b)，非仅residue；无需声称所有类最小|
+|C0.mix|PASS|candidate_step三14格及T/rule、donor snapshot混合保持三态|
+|C0.encode|PASS|UTF8 scalar，n为大端整数，b=8*len(raw)|
+|C1.ttl|PASS|FairPool删除所有过龄节点，removed含gen/live/halt；无关系清理|
+|C1.order|CONDITIONAL|固定UID路径只排序nodes，不实际读t/rng；应标其他分支非活动读|
+|C2.batch|CONDITIONAL|MutationRevival批量顺序正确；缺uid/t日志依赖、arm baseline分支应保留明确范围|
+|C2.explore|CONDITIONAL|exploration关闭但validated_incomplete先计算，读u.uid遗漏；halt/fault/pc因短路实际不读，属条件非活动读|
+|C2.entry|CONDITIONAL|Completion先取child，eligible后保存program，super返回比较差异并写PC；entries还读t/uid|
+|C2.key|PASS|validated配对且child存在未live|
+|C2.fullkey|PASS|release_on_full且全非None返回None，不删除关系|
+|C2.block|PASS|三段SHA触发、地址和值；提前拒绝不进入底层门计数|
+|C2.gate|PASS|DistributedGate实际日志没有gen；不可误用GatedPool旧日志模式；三个计数读写、ordinal长度正确，True表示触发非一定改值|
+|C2.veto|CONDITIONAL|参数是传入值，默认函数体没有读取任何参数，须区分调用依赖与实际消费|
+|C3.slot|PASS|Dataflow保存eligible/pc，委派后soft恢复；pair_checked惰性|
+|C3.fetch|CONDITIONAL|Validated取指使用传入pc，不保证等于u.pc；active_key传递依赖需引用C2.key/fullkey；租约有副作用|
+|C3.normalize|PASS|LocalFlow仅归一返回字，不改原内存|
+|C3.dispatch|PASS|实际分流先fetch；特判仍经lease方法链|
+|C3.invalid|CONDITIONAL|Pool尾部仍更新max_nodes，读旧max_nodes及len(nodes)需列明；初始非法PC外层不soft恢复|
+|C4.next|PASS|固定归一及local_next下三种ptr更新；boundary_flag关闭，无reg写|
+|C4.branch|PASS|相对branch/jump，trace/checked不经过下层|
+|C4.read|CONDITIONAL|成功PC+1；失败fault后可soft恢复；缺max_nodes旧值及len(nodes)读取|
+|C4.load|CONDITIONAL|立即地址或ptr；失败源记录仍可能更新；缺max_nodes旧值及len(nodes)读取|
+|C4.halt|CONDITIONAL|child存在且live时删除当前父；缺max_nodes旧值及len(nodes)读取|
+|C5.reuse|PASS|Combined直接raw decode op0，pending且child.parent==uid；reused/active_steps/allocation_attempts加1，不走Pool尾部|
+|C5.alloc|CONDITIONAL|parent_map/gen/alloc_band/PC/计数补齐，仍应显式t及Node构造字段绑定；max_nodes旧值已列|
+|C6.write|BLOCKER|目标写语义正确，缺max_nodes旧值、len(nodes)、uid/t及target.uid等输出读；须引用公共Pool槽尾依赖，不能只列写|
+|C6.live_child|BLOCKER|target.live、runnable、slot_index属于分析谓词，不是Pool WRITE源码直接读；拆为分析边，绑定实际调度消费者，不能标全部FACT_STATIC直接读|
+|C7.trace|CONDITIONAL|TraceCombined.observe pre-yield保存source、ptr/reg/pc/child，post-yield读取n.reg及provenance新增后缀，源字典取值非READ版本连续性证据；应标post读取及t/uid/arg，避免把前reg等同后reg|
+|C7.consume|PASS|每次下层调用返回消费全部未消费后缀，非仅该UID新增；跳过UID仍可能消费旧后缀|
+|C7.wrap|PASS|当前wrap_missing关闭，仍取n和child，但无回绕写入|
+|C8.seal|BLOCKER|BIRTH/RESEAL及seal_band语义正确；缺max_nodes旧值/len(nodes)、t/父uid输出依赖；应拆共用尾部读写或完整列明|
+|C8.snapshot|PASS|完整扫描后满填非创始仍存在节点首次观察；不保证SEAL前；需输出t|
+|C9.step|PASS|检查ran/stepping/tape/连续t，成功游标递增；step不检查budget|
+|C9.exception|CONDITIONAL|Bootstrap._step捕获BaseException，但若外置Mixin在super返回后sink抛KeyboardInterrupt，Bootstrap捕获范围已结束；Pool.step只捕获Exception，故外置观察器异常边界须另标UNKNOWN|
+|C9.run|PASS|要求_next_tick为0且未ran/stepping，run置ran后直接_step，不推进游标|
+|C9.observe|CONDITIONAL|外置Mixin非冻结MRO；实际sink任意回调，writes=[]只能解释为包装器自身无直接写，不能保证被调用者无写；post_tick在step API边界之前|
+|C9.capture|BLOCKER|guards写not stepping or ran有歧义；实际要求not stepping AND not ran；另有run_id非空、属性覆盖、key/uid、mem长度、Node同类、游标类型等校验；profile cache可能写|
+|C9.restore|BLOCKER|profile_fn预检可建缓存；清空/更新__dict__之后仍有profile/游标/phase校验，异常无回滚；必须声明失败后目标不能假定原状。fresh只是调用约定|
+|C9.delta|BLOCKER|manifest检查文件SHA/声明连续边界，但replay_incremental只核对实际行组自身边界，不核对每文件实际端点及最终重建next_tick==manifest.current_next_tick；未核对manifest.run_id与checkpoint.run_id、segment.rows。不得承诺完整清单语义验证|
+
+## 3. 最小反例与准入建议
+- C0.local：符号b出现在carry传播项，删b不能从源码推出充分性。独立数学证明可用(n mod2187,b)相同推出七次取位及carry相同，随后j及nc相同。无需运行U1。
+- C6/C8：两状态仅旧max_nodes不同且均大于当前节点数，执行同一成功WRITE或SEAL，Pool尾部max(old,len(nodes))仍不同；Y明确包含max_nodes，故漏旧值读无法支持Y充分投影。
+- C9.capture：_ran=True,_stepping=False满足字面not stepping or ran，却真实抛RuntimeError。
+- C9.restore：合法自哈希payload但其decoded_state._stepping=True，其他条件满足时先替换对象字典，最后phase检查抛错；不能假定失败原子性。此为静态反例非执行测试。
+- C9.delta：构造自洽文件哈希的清单声称segment 0→2，实际CSV只含合法0→1组，manifest.current_next_tick=2；声明连续性通过，实际重建可停1，最后函数直接返回，不作二者相等检查。非声称历史已封存归档存在该问题。
+- Y字段分类应显式区分当前物理、未来输出控制、累积记录、API及外部观察器；JSON classification中gen/parent_map列Y_future_control可接受，但若投影保存Y必须保留它们；copy_checks已消费前缀只能在指定输出/归档及游标映射证明下外置。
+六项§25修订主干已实质完成，尤其父写已出生子代及同拍条件、SHA三段、原始/归一取指、快照时间、profile与历史证据分账。剩余缺项集中在结构化读写覆盖和工程失败语义，不建议继续无限文字修补。建议A允许Codex以现有接口建立静态校验及有限工程反例测试（须A另行授权），把上述BLOCKER作为验收测试目标；在补齐前不得将JSON作为完备自动证明输入。无需重新调度B或修改冻结物理。当前D完成静态准入审计，结论为条件准入候选、完备性验收阻塞；未运行任何测试或机器，不声称动力学验证。第8阶局部因果保持，9b未通过，10未证。未修改B/C、CURRENT/HANDOFF、U1/L567。

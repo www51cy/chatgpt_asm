@@ -155,3 +155,12 @@ B已完成第二轮最小修订：[数学成果](mathematics/U1_FUTURE_STATE_CLO
 A接受B交付进入审计，不作最终数学验收。**当前唯一角色D：第二轮独立差异审计**，绑定上述精确HEAD/blob；重点核对R1的founders/parent_map/gen与Y_G14J范围、R2 pair_only=False及LocalFlow绕过路径、R3残余语言证明与旧定义废止、R4 ptr及reg可达不变量和取指副作用，并复核R5/R6证据边界。D仅追加science/U1_FUTURE_STATE_CLOSURE_AUDIT.md，不运行机器/反事实/重放、不修改U1/L567。D完成后A最终裁决；此前C暂不调度。
 
 全局坐标不变：第8阶局部生产因果证据保持，第9阶持续递归机制积累未通过，第10阶开放进化未证。U1 G14-J冻结，L567独立冻结/归档，Draft PR #1不合并。详见[经理裁决](decisions/U1_FUTURE_STATE_CLOSURE.md)和[任务交接](artifacts/U1_FUTURE_STATE_CLOSURE/HANDOFF.md)。
+## U1未来状态数学：D第二轮审计完成，B第三次最小补充（2026-12-08）
+
+D已完成对B第二轮修订的独立审计，报告追加于[原审计](science/U1_FUTURE_STATE_CLOSURE_AUDIT.md)，D提交`7c0df7628718d35e7319811a9f65382ad821480f`，审计blob `701639af41b1b0df77ae7ff0b9ec92fd58812fdc`。绑定B受审HEAD `9d7cace844090cdd63ce19aa075ffb8acaad16fb`、数学blob `6ae185d852938ff284b297345036db01097babac`；D实际开工HEAD `0b98b62b5bc2addb074b4316e835c5a31547a39b`。D结论：R1需小修、R2需小修、R3通过（固定tape语义需限定）、R4条件通过、R5通过、R6限域通过。
+
+A不作最终数学验收，批准B第三次最小补充，仅改`mathematics/U1_FUTURE_STATE_CLOSURE_REACHABILITY.md`：R1明确founders/parent_map/gen及alloc_band/full_seen在Y_G14J中的归属；R2区分LocalFlow特判绕过下层`_instr_loop`与其`_fetch_code`仍可能经ValidatedCopyLeases扩张leases；R4补reg三态可达不变量并区分`reg is None`源码守卫；R3仅澄清固定tape观察期限与完整运行语义。B开工须重读实际最新HEAD/AGENTS/CURRENT/HANDOFF/D审计。B不得更新CURRENT/HANDOFF。
+
+B提交后转D第三轮窄域差异审计；仅审上述补充，不运行机器/反事实/重放、不修改U1/L567。D完成后A最终限定验收。即使通过，范围也只限冻结G14-J指定profile/MRO的数学定义和调用语义，不代表完整未来状态闭包已穷尽、精确可达集合已求得或第九阶自然递归积累阳性。
+
+科学坐标保持：第8阶局部生产因果证据保持，第9阶持续递归机制积累未通过，第10阶开放进化未证。U1 G14-J冻结，L567独立冻结/归档，Draft PR #1不合并。详见[经理裁决](decisions/U1_FUTURE_STATE_CLOSURE.md)及[交接](artifacts/U1_FUTURE_STATE_CLOSURE/HANDOFF.md)。

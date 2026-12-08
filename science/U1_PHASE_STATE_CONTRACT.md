@@ -166,7 +166,7 @@ BootstrapPool
 |S|门写在ISA之前；门可改内容或程序。simultaneous下fired不剥夺ISA槽位。门触发≠值改变；被拒绝/同值/改值必须分开记录|
 |Pi|上述门链；`MutationRevivalPool.instruction_order`对每个调度UID先存程序快照、调用门、比较程序是否变化|
 
-门写命中后，`DistributedGatePool._gate_node`返回True，即使保护层或其他hook拒绝/不改变值的情况需按各层返回语义分别识别；在当前基础路径中，租约拒写发生于Validated层并返回False，底层SHA门未执行。成功触发返回True也可能是同值写，故`fired`不能代替`changed`。
+若调用到`DistributedGatePool._gate_node`且SHA门触发，该方法返回True；即使提交值与旧值相同也仍是fired。若Validated层先命中租约拒写，则提前返回False，底层DistributedGate没有执行。故`fired`不能代替`committed`或`changed`。
 
 **入口/复活守卫：**
 - CompletionEntry：开启且节点休眠（fault/halt/非法PC）、child存在、pending且满填；若门后程序变化，PC设为首个变化程序格所在指令`i//4`。
@@ -185,15 +185,15 @@ BootstrapPool
 |项目|契约|
 |---|---|
 |R|UID及节点资格；PC；`mem[48+4*PC:52+4*PC]`；ptr/reg/child；当前active_key与配置|
-|W|取指本身不改内存；ValidatedCopyLeases在active_key有效时可扩张leases；TraceCombined可更新trace/reg_source/copy_checks；各操作分支再修改节点|
+|W|取指本身不改内存；每次真实调用`_fetch_code`都可能在active_key有效时扩张leases；TraceCombined可更新trace/reg_source/copy_checks；各操作分支再修改节点|
 |G|节点存在、live、非halt、非fault、PC在0..10；取指字为4个三态格；有效操作数按LocalFlow归一规则解码|
 |O|原始指令字、归一化后的(op,arg)、逐UID处理结果|
-|S|本次实际取指可能增加lease地址；TraceCombined观察会调用_fetch_code，但LocalFlow拦截和Combined持久ALLOC分支不会形成同样的trace|
+|S|TraceCombined在普通指令前预读一次_fetch_code，基础Pool执行时可能再读一次；LocalFlow对NEXT/branch/jump自行取指并直接执行，不进入TraceCombined；Combined的persistent ALLOC由TraceCombined的observe先yield并记trace，再被Combined截获，不进入Pool基础ALLOC|
 |Pi|上述MRO逐层调用路径|
 
 取指地址为`48+4*pc ... 51+4*pc`。LocalFlow在normalize_operands=true时将WRITE参数归一为arg%2，将NEXT参数归一为(0,2,3)[arg%3]；其余操作数保持原始值。当前pair_only=false，DataflowLeasePool的pair_only专用取指分支不生效。
 
-**取指账本边界：**TraceCombined在普通ISA委派前先取指一次以记录op/arg，Pool实际执行时还会经_fetch_code取指；leases为set，重复加入幂等。LocalFlow直接执行NEXT/branch/jump；Combined直接处理persistent ALLOC。这些不应由trace行数推算为完整执行指令总数。
+**取指账本边界：**TraceCombined在普通ISA委派前先调用_fetch_code记录op/arg，Pool实际执行时还会经_fetch_code取指；leases为set，重复加入幂等。LocalFlow对NEXT/branch/jump自行取指并直接执行，绕过TraceCombined。Combined的persistent ALLOC仍经过TraceCombined.observe的yield与trace记录，但被Combined截获而不进入Pool基础ALLOC；因此trace可包含引擎截获的操作，不能等同Pool基础ISA分支计数。
 
 ### C4 — PC、ptr、reg及直接内存访问（ISA微操作契约）
 
@@ -266,7 +266,7 @@ BootstrapPool
 |项目|契约|
 |---|---|
 |R|本UID先前reg_source；本次执行前reg/ptr/PC；新增provenance；copy_checks[checked:]；validated；父child及child live/孔位；leases|
-|W|READ/LOAD后更新reg_source；符合程序写条件时追加copy_checks；Validated消费时validated加入(writer,recipient)，checked推进至len(copy_checks)；实际取指扩张leases；门保护命中时blocks追加|
+|W|READ/LOAD经TraceCombined.observe返回后更新reg_source；普通程序WRITE新增provenance后追加copy_checks；Validated消费时validated加入(writer,recipient)，checked推进至len(copy_checks)；_fetch_code调用扩张leases；门保护命中时blocks追加|
 |G|copy_check只由本次执行产生的程序带provenance触发；actual_read要求保存source存在、source.op==1、source.ptr==本次ptr、source.value==执行前reg；validated只吸收actual_read且writer!=recipient|
 |O|新增来源检查、validated配对、当前active_key、租约地址集合、拒写记录|
 |S|validated单调添加；checked推进；leases按实际取指地址单调扩张；满填/child live/删除使active_key失效，但不自动清理validated/leases历史容器|

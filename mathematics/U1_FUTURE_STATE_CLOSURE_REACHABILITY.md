@@ -254,67 +254,64 @@ W_{p\to c}\to c.mem[0:92]\to
 - 本轮直接回读源码blob：bootstrap.py e2d04ef938c438e3a9f7cc3fb62a657cfd6f24a8；node.py dc48733cd3f333e8dd87a54b44c25225265cb0a3；pool.py 3977419428dd35781f2e7ff950044406332961ae；fairpool.py 24cbf49e91736e172f84674b564ba87dd7e52341；cyclic_construction.py 360cb6d367a1fd0acdb299e8a72c2146eb99d62a；validated_copy_leases.py af88627b210b18614f7db3022916ddf3ad8ecd57；verify_transfer.py 3ec7dd8a3b1e8a1a2c1a232169d377eedf9a756a；dataflow_leases.py 6eb00364a2a253f702a5cfb15791c5f28f34330e；local_flow.py a0da124dd492ad2910cdaaba88f25500a2371d2f；combined_trial.py abf93054bef8e3d31334ab155f234b06cf3cca4b。
 - 本轮仅静态读取数学文本、A/D裁决、HANDOFF与冻结源码；未运行机器、未反事实、未重放、未修改U1/L567。
 
-## R1. 状态分类与明确输出契约Y（修订定义2.1）
+## R1. 状态分类与明确输出契约Y（第三次修订定义2.1）
 
-先区分三个不同对象，避免把“状态完整”“动力学闭包”“输出账本完整”混为一谈：
+本节把未来动力学状态、运行API协议状态和指定输出契约分开。本文只对冻结G14-J BootstrapPool / historical-bootstrap-path-b / source pin 510d1520f及其实际MRO作分类。
 
-1. X_dyn：在固定G14-J profile、输入/资源协议和MRO下，决定未来物理转移的状态。
-2. X_api：Python对象继续调用step/run及在完整tick边界恢复所需的协议状态。
-3. Y_G14J：本研究明确承诺比较/保存的运行结果与审计观察。Y是输出契约，不等同于动力学状态；输出记录是否能外置，仍须检查未来消费者、长度、游标、hook和快照控制。
+### 1.1 三类状态与输出
 
-### 1.1 动力学状态和运行协议
+- \(X_{dyn}\)：决定后续物理转移的状态，包括节点内存/寄存器/控制状态、资源、输入位置、配置、实际动态关系及被未来消费者读取的账本后缀。
+- \(X_{api}\)：决定同一Python对象能否按API继续运行/恢复的协议字段，包括 _next_tick、_ran、_stepping。本模型切点是完整tick边界；不主张支持拍内checkpoint。若要在拍内恢复，必须增加当前phase、runnable队列/游标、已执行UID、局部包装器状态及各账本偏移。
+- \(Y_{G14J}\)：本数学交付明确承诺保留/比较的运行结果。它包括节点/生产/谱系终态与事件、配置/输入身份、SEAL前满填快照及下表列出的审计账本。Y是输出契约，不等于所有字段都是物理状态；但任何影响未来生成Y的控制字段都必须保留在未来充分状态中。
 
-X_dyn至少包含：
-- 每个节点的uid、parent、gen、mem[0:92]（None与0不同）、born、live、pc、ptr、reg、child、halt、fault；
-- nodes成员关系、nextid、capacity、ttl、budget、当前tick；
-- 完整输入tape及其身份/哈希、当前位置；若无显式tape则固定LETTERS及索引；step_fn/input_law及实际函数身份；
-- scheduler、调度种类和需要时的RNG状态；当前UID排序profile中RNG不参与排序，但不能把结论推广到shuffle；
-- 实际profile、MRO、方法覆盖及所有影响转移的配置，包括mode、persistent、protection、release_on_full、pair_only、soft_failures、local_next、relative_flow、normalize_operands、boundary_flag、wrap_missing、completion_entry、exploration_entry、gate_isa等；
-- reg_source、copy_checks及checked、validated、leases及其地址集合，以及当前profile中会改变未来守卫/取指/门写的关系状态。pair_checked仅在pair_only=True路径中消费；当前BootstrapPool配置pair_only=False，该游标在本profile不推进，作为配置相关的惰性字段而非活跃转移状态。
+### 1.2 X_dyn的逐字段归属
 
-X_api至少包含_next_tick、_ran、_stepping。它们不属于ISA内生状态，但决定同一Python对象能否继续step/run。若比较对象重建后的物理未来，必须明示重建/恢复协议；若比较原对象API可继续性，则必须保留这些字段。
+1. **节点状态**：每个节点的 uid、parent、gen、mem[0:92]、born、live、pc、ptr、reg、child、halt、fault；None与trit 0不同。gen同时是节点/生产身份与代次输出字段：ALLOC以父节点gen+1初始化child，BIRTH事件显式输出child.gen。即使当前冻结规则未以gen作分支守卫，也不能在本Y契约中丢弃。
+2. **分配与谱系**：nodes、nextid、capacity、ttl、budget、current tick及parent_map。parent_map不是纯历史：ALLOC实际读取parent_map[uid]以派生新child的祖先/深度元数据并写入新映射；本Y包含父系/祖先映射，所以它是未来动态状态和谱系输出状态。当前FairPool._step覆盖Pool._step，不能误称Pool._step末尾的事件回填在本profile执行；这不改变ALLOC分支直接读写parent_map的事实。
+3. **初始来源元数据**：founders纳入Y_G14J的运行来源记录。当前BootstrapPool固定为单一创始者，且profile_record给出初始状态、空程序、输入律与配置；在这个严格profile中founders可由初始配置唯一导出，但本契约仍将其作为来源元数据纳入Y，不把这一可导出性推广到多创始者Pool。
+4. **输入与调度**：完整输入tape及SHA身份、当前位置/剩余后缀、input_law/step_fn身份；scheduler及其必要轮转/RNG状态。当前UID调度不使用shuffle RNG，但结论不推广至其他调度器。
+5. **规则与MRO**：实际profile、类继承链/MRO、方法覆盖及所有实际配置，包括mode、persistent、protection、release_on_full、pair_only、soft_failures、local_next、relative_flow、normalize_operands、boundary_flag、wrap_missing、completion_entry、exploration_entry、gate_isa等。
+6. **未来关系消费者**：reg_source、copy_checks、checked、validated、leases及其地址集合。当前pair_only=False，故pair_checked不推进，是惰性配置字段；不能把它写成当前活跃游标。若切换pair_only=True，须将其重新纳入动态消费状态。
+7. **输出控制状态**：alloc_band和full_seen虽不直接改变ISA物理转移，却会改变未来Y，必须保留在Y_G14J的未来输出控制状态中。ALLOC时alloc_band保存程序带快照，SEAL读取它生成seal_band；full_seen决定某UID是否追加一次full_snapshots。因此，复现Y所需的未来充分投影必须保留二者，不能仅保存最终节点矩阵。
+8. **外部API**：_next_tick、_ran、_stepping归入X_api，不伪装成ISA内生状态；但若目标是同一对象继续step/run，则它们属于恢复协议必需状态。
 
-founders、parent_map和gen依指定Y分类：ALLOC读取parent_map父项并派生祖先/深度元数据；gen参与新节点gen+1及BIRTH记录。它们未必是当前ISA控制守卫，却不能在谱系/代次输出契约下删除。
+### 1.3 Y_G14J的明确账本契约
 
-### 1.2 明确的Y_G14J输出账本
+下表字段均属于本交付的指定输出契约；标为“输出记录”的字段本身未必是物理守卫，但不得从所承诺的Y中省略。标为“未来输出控制”的字段还必须参与未来充分状态。
 
-本文件将Y_G14J定义为：profile_record与输入身份；节点/资源终态；以及当前BootstrapPool实际MRO暴露的以下事件、生产、控制、关系和诊断账本/计数。字段分组只表示输出语义，不表示它们全是动力学变量。
-
-|来源层|纳入Y_G14J的字段|输出含义及未来影响边界|
+|来源层|纳入Y_G14J的字段|分类与原因|
 |---|---|---|
-|Pool/FairPool|events, provenance, branches, denials, faults, allocation_attempts, active_steps, max_nodes, removed, selfwrites_all, seal_band, alloc_band|生产/失败/写入/谱系与资源账本；alloc_band在SEAL时被读取以生成seal_band，故不是可直接删除的纯日志|
-|GatedPool/DistributedGate|generic_writes, generic_triggers, skipped_isa, generic_changed, generic_program_changes|门触发、门写及程序改变账本；generic_writes长度传入veto hook，当前冻结默认veto恒False，但换MRO/覆写时必须重审|
-|MutationRevivalPool|revivals|复活事件记录|
-|CyclicConstructionPool|wraps, full_seen, full_snapshots|wraps记录边界回绕；full_seen控制某UID是否追加满填快照；full_snapshots是本研究Y中的SEAL前满填快照。它们影响观察账本，不直接改变ISA物理状态|
-|CompletionEntryPool/ExplorationEntryPool|entries, exploration_entries|门写触发的控制入口/PC恢复记录|
-|ValidatedCopyLeases|validated, leases, blocks, checked|validated/leases是X_dyn；blocks是保护拒写账本；checked是关系消费游标，属于X_dyn|
-|TraceCombined|trace, reg_source, copy_checks|trace是观察账本；reg_source/copy_checks及其消费位置是X_dyn|
-|CombinedPool|reused|持久子代复用计数；当前路径中的复用行为本身影响控制流/ALLOC是否执行，计数值作为输出保留|
-|DataflowLeasePool/LocalFlowPool|pair_checked, soft_events, flow_events|pair_checked仅在pair_only=True时是消费游标；当前pair_only=False，游标惰性不推进。soft_events/flow_events为失败与控制流观察记录|
+|Bootstrap/profile|profile_record、founders、initial_state、initial_program、input_law、input_tape_sha256、capacity、budget、ttl、scheduler、MRO/configuration|运行来源与可复算身份；founders在本固定profile可由初态/profile导出，但仍显式记入Y|
+|Node/Pool|节点完整终态、parent_map、gen、events、provenance、branches、denials、faults、allocation_attempts、active_steps、max_nodes、removed、selfwrites_all、seal_band|节点/谱系/生产/失败/资源输出；parent_map与gen既有未来消费者也有输出意义|
+|Pool/Construction|alloc_band、full_seen、full_snapshots|**未来输出控制状态**：alloc_band被SEAL读取以生成seal_band；full_seen控制满填快照是否追加；full_snapshots为Y中的SEAL前满填观察|
+|Gate/DistributedGate|generic_writes、generic_triggers、skipped_isa、generic_changed、generic_program_changes|门触发/写入及程序变化账本；generic_writes长度会传入veto hook，冻结默认hook恒False，但仍按Y保留|
+|MutationRevival|revivals|复活事件输出|
+|Completion/Exploration|entries、exploration_entries|门写触发的执行入口/PC恢复记录|
+|CyclicConstruction|wraps|边界回绕观察记录|
+|ValidatedCopyLeases|validated、leases、blocks、checked|validated/leases/checked是当前关系消费者状态；blocks为保护拒写输出|
+|TraceCombined|trace、reg_source、copy_checks|trace为观察记录；reg_source/copy_checks及checked影响未来关系验证/保护|
+|CombinedPool|reused|持久pending-child复用计数；复用行为改变控制流，计数纳入Y|
+|Dataflow/LocalFlow|pair_checked、soft_events、flow_events|pair_checked在当前pair_only=False惰性不推进；soft_events/flow_events为控制与失败观察输出|
 
-Y_G14J还包含节点终态矩阵、profile_record（实际profile/source pin/input_law/reference/configuration_matches_defaults/初态/输入SHA及资源配置）和本轮约定的完整tick边界。若某次具体实验不导出上表中的某些账本，必须在该实验manifest中缩小Y并列明缺失项；不得把缺失解释为字段不存在或纯历史。
+因此本契约的Y包含：运行来源、节点与父系/代次、事件/生产、门写/保护/复活/控制流账本、SEAL前满填快照和终态。任何具体实验若未导出上述某字段，必须在该实验manifest中明确缩小Y并列出缺失项；不得将缺失解释为字段不存在或纯历史。任何未列出的外部覆写、其他Probe/MRO或未审查消费者均为UNKNOWN。本表不是所有U1子类的全字段穷尽证明。
 
-本表是**冻结G14-J指定profile及其已读取实际MRO的状态/输出分类**，不是所有U1子类、外部猴补丁或未来扩展的全字段穷尽证明。任何未列观察字段均保持UNKNOWN，不得默认归为纯历史。拍内checkpoint仍不在本模型范围；若启用，须增加phase、runnable队列/游标、已执行UID、逐UID包装器局部状态和快照阶段标记。
+## R2. 真实嵌套调用下的tick阶段（第三次修订定义2.2）
 
-## R2. 真实嵌套调用下的tick阶段（修订定义2.2）
+冻结BootstrapPool实际主顺序：
 
-对冻结BootstrapPool，主顺序为：
+状态律 → TTL删除 → 整批门/复活并构造runnable队列 → 逐UID ISA及该UID实际经过的包装器后处理 → 完整扫描返回后的拍末满填快照。
 
-状态律 → TTL删除 → 整批门/复活并构造runnable队列 → ISA按runnable顺序逐UID扫描（含每UID包装器后处理） → CyclicConstructionPool拍末满填快照。
+必须区分**指令循环包装链**与**取指方法链**：
 
-关键不是把所有包装器想象成一次全局后置阶段，而是按实际MRO和单UID委派展开：
+1. FairPool._step先更新live节点状态，再按TTL删除节点，随后调用instruction_order(t)。当前MutationRevivalPool.instruction_order在返回runnable队列前，对调度顺序完成整批门写/复活筛选。因此门/复活整批发生在ISA扫描前。
+2. DataflowLeasePool._instr_loop对runnable顺序逐UID循环；每个UID调用LocalFlowPool._instr_loop(t,[uid])。该调用返回后，Dataflow层才执行pair_only相关的copy_checks消费（仅pair_only=True时）及soft-failure后处理，然后进入下一个UID。当前BootstrapPool固定pair_only=False，故pair_checked不推进。
+3. LocalFlowPool._instr_loop对有效节点在分流前调用self._fetch_code(n,n.pc)，再判断是否由local_next/relative_flow特判直接执行。对NEXT及相对branch/jump特判，确实**绕过下层_instr_loop包装链**：不进入CyclicConstructionPool._instr_loop、ValidatedCopyLeases._instr_loop、TraceCombined._instr_loop/observe，因而该特判本身不生成TraceCombined的copy_checks，也不执行Cyclic层的wrap_missing后处理。
+4. 但上述特判**没有绕过取指方法链**。self._fetch_code由LocalFlowPool调用并经super()沿当前MRO到ValidatedCopyLeases._fetch_code；在protection=True且active_key有效时，该方法仍会把当前PC四格地址并入leases[key]。因此特判可能扩张leases，即使它不经过TraceCombined.observe/copy_checks。不能笼统表述为“特判绕过ValidatedCopyLeases”。
+5. 对未被LocalFlow特判直接处理的UID，LocalFlow将单UID委派到下层CyclicConstruction/ValidatedCopyLeases/TraceCombined链。TraceCombined.observe在底层ISA前记录局部信息，下层执行返回后追加trace及可能的copy_checks；随后ValidatedCopyLeases立即消费该UID处理产生的copy_checks[checked:]，更新validated并推进checked；之后才逐层返回并执行Cyclic层该UID的wrap_missing后处理。消费发生在该UID下层Trace/ISA返回后、下一个UID开始前，不是整轮ISA结束后的统一操作。
+6. 当前pair_only=False，DataflowLeasePool的pair_only专属消费不执行；若另一个profile设为True，Dataflow层会在每个UID的LocalFlow调用返回后消费新增copy_checks并推进pair_checked，仍为逐UID后处理。
+7. 全部runnable UID扫描及逐UID外层后处理结束后，FairPool._step返回；CyclicConstructionPool._step随后遍历nodes，依据full_seen追加full_snapshots。该快照严格晚于完整UID扫描。
 
-1. FairPool._step先更新所有live节点状态，再按TTL删除节点，随后调用instruction_order(t)；当前MutationRevivalPool.instruction_order在返回runnable队列前，已对整份调度顺序完成门写/复活筛选。因此门/复活整批发生在ISA开始前。
-2. BootstrapPool的下层指令扫描经DataflowLeasePool._instr_loop。该方法逐UID循环，对每个uid调用LocalFlowPool._instr_loop(t,[uid])；返回后才处理该UID之后的pair_only相关copy_checks消费/lease扩张（仅pair_only=True时），再进入下一个UID。
-3. LocalFlowPool对单UID先读取当前有效指令以判断local_next/relative_flow特判。当前配置local_next=True、relative_flow=True：NEXT及相对分支/跳转在LocalFlow层直接处理，并不继续委派到CyclicConstructionPool/ValidatedCopyLeases/TraceCombined；这些特判路径本身不生成TraceCombined.copy_checks。其他指令则以单元素order=[uid]向下委派。
-4. 对委派下行的UID，CyclicConstructionPool._instr_loop再以单元素order调用ValidatedCopyLeases._instr_loop(t,[uid])；返回后才执行该UID的wrap_missing边界回绕检查。
-5. ValidatedCopyLeases._instr_loop调用TraceCombined._instr_loop。TraceCombined通过observe生成器在下层执行前读取指令并记录局部信息；下层CombinedPool/ISA处理返回后，observe再记录trace并可能追加copy_checks。随后ValidatedCopyLeases立即遍历本次新增的copy_checks[checked:]，将actual_read且writer≠recipient的配对加入validated，并推进checked=len(copy_checks)。因此，**对确实经过ValidatedCopyLeases的每个UID，关系消费发生在该UID的下层单UIDTrace/ISA处理返回后、下一个UID开始前**；被LocalFlow特判直接处理的UID绕过该层，但该特判不产生copy_checks。
-6. 在当前BootstrapPool配置pair_only=False，DataflowLeasePool的pair_only专属消费分支不执行；pair_checked保持惰性。若pair_only=True，该层会在每个UID的LocalFlow调用返回后消费当时新增的copy_checks并推进pair_checked，仍然是逐UID而非全扫描后统一处理。
-7. 完整UID扫描和逐UID包装器后处理结束后，FairPool._step返回；CyclicConstructionPool._step随后遍历nodes，利用full_seen决定是否追加full_snapshots。这才是拍末满填快照阶段。
-
-因此，当前实际路径的精确表述是：**状态律→TTL→整批门/复活→逐UID执行及该UID实际经过的包装器后处理（ValidatedCopyLeases在其下层单UIDTrace/ISA返回后立即消费copy_checks）→整轮结束后的满填快照。**不得将ValidatedCopyLeases消费写成全体ISA扫描后才统一发生，也不得把LocalFlow直接处理的NEXT/branch/jump误写成一定经过Trace/Validated层。
-
-若未来希望在抽象模型中把逐UID消费合并成tick级后置操作，必须另证对指定Y、异常语义及完整tick转移的交换/观察等价。当前没有该合并证明，故本节保留真实嵌套调用顺序。
+故精确顺序是：状态律→TTL→整批门/复活→逐UID执行（分清每个UID的_instr_loop委派路径与_fetch_code方法路径）及其逐UID后处理→整轮结束后满填快照。任何将ValidatedCopyLeases消费合并为tick末操作的抽象模型，都需要单独证明其对完整Y、异常截断语义及状态转移可交换；本源码事实不支持无证明合并。
 
 ## R3. 残余语言索引的未来行为等价族（替代定义3.4）
 
@@ -344,6 +341,17 @@ F_a(X) ≈_(a⁻¹L) F_a(X')。
 
 此修订替代前文“W前缀封闭即可推出同一个W等价右不变”的说法。该旧推理已由D给出的有限前缀闭语言反例否定，不再作为本研究结论。
 
+
+### 固定tape语义补充（本轮仅澄清定义域）
+
+对BootstrapPool给定完整固定tape \(T=t_0t_1\ldots t_{B-1}\)，在位置i定义：
+\[
+L_i^{obs}=\{\epsilon,\ t_i,\ t_it_{i+1},\ldots,t_i\cdots t_{B-1}\}.
+\]
+这是**同一确定tape所允许观察期限对应的前缀集合**，不是机器可任意选择的未来输入集合，也不表示字符可以被环境替换。消费当前字符\(t_i\)后，左残余\(t_i^{-1}L_i^{obs}\)恰为下一位置的允许观察期限集合（按终止观察约定保留空串）。因此R3残余语言索引定理仍成立，但其有限tape解释是随位置移动的观察期限族。
+
+若比较实际完整运行而非所有有限观察期限，必须同时固定当前位置后的**确切剩余tape后缀**、剩余budget/运行长度，以及tape耗尽、正常终止、fault/halt和拒绝的观察语义；不能只说“未来输入相同”而省略运行终点。完整tape SHA若属于Y，也须固定完整tape身份（包括budget之外的未消费后缀）。本补充不改变R3定理、证明或已通过结论。
+
 ## R4. 父代WRITE(child)谓词、可达ptr不变量及取指副作用（修订定义5.1）
 
 ### 4.1 ptr非负不是Pool WRITE的显式守卫
@@ -369,6 +377,26 @@ Node初始化ptr=0。冻结BootstrapPool实际MRO中，ptr更新路径为：
 - 同一节点/PC/配对在本槽重复取指时，leases以集合update并集扩张，对同一地址集合是幂等的；但这些调用仍是有副作用的状态转移，不能从完整状态转移中删除，也不能把任意额外取指视为纯观察。
 
 故谓词中的指令条件应解释为“实际ISA槽消费的d_slot满足decode.op=WRITE且归一化arg=child”，取指包装器引起的lease变化属于该ISA槽前后转移的一部分。
+
+### 4.3 reg三态可达不变量（新增证明）
+
+在冻结G14-J合法初态、固定BootstrapPool MRO/configuration及无外部对象篡改的可达域内：
+\[
+\boxed{reg\in\{0,1,2\}\quad\text{且}\quad reg\ne None.}
+\]
+
+**归纳基**：Node.__init__的默认寄存器值为0；BootstrapPool创建创始者及ALLOC创建pending child时均使用该默认值。
+
+**归纳步**：对当前MRO静态枚举reg写者：
+- Pool的READ分支把当前节点mem[ptr]读入reg；READ先检查ptr<N。由ptr≥0可达不变量，读取地址在[0,92)。
+- Pool的TEST/LOAD分支先检查0≤address<N，再把当前节点mem[address]读入reg。
+- 当前BootstrapPool配置boundary_flag=False，故LocalFlowPool中给reg赋值的边界标志分支不可达。
+- 当前冻结MRO未发现其他reg写者；branch只读取reg。WRITE把reg写入目标内存，不把目标内存值反向写入reg。
+- 创始者初始92格由_validate_trits验证为三态；live节点的48格状态带由冻结candidate_step/reference_step在模3运算下保持三态；门写值由模3生成；Pool WRITE写入的值来自已归纳为三态的reg。pending child虽可含None，但只有所有92格非None时SEAL才令其live；其所有已填格均来自三态来源。因此任一live节点可被READ/LOAD的内存格均属于{0,1,2}。
+
+于是每个可能的reg赋值都写入三态值；没有其他赋值路径，归纳成立。
+
+**源码守卫与可达域不变量必须区分**：Pool WRITE源码显式检查u.reg is None，并没有显式执行u.reg in {0,1,2}检查。reg∈{0,1,2}是本冻结profile合法可达域上的归纳不变量，不是源码守卫；同理，ptr≥0来自可达域不变量，而Pool WRITE源码仅显式检查ptr>=N。外部直接篡改Node对象、注入非法reg/ptr或换用其他MRO时，上述归纳不适用。
 
 ### 4.3 精确执行前置条件与谱系身份分离
 

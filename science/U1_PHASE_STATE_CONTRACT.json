@@ -1,6 +1,6 @@
 {
-  "contract_version": "u1-phase-state-v1.1",
-  "input_head": "6a7a4bf6d957ab455c2b7a7add3d3e54e324915c",
+  "contract_version": "u1-phase-state-v1.2",
+  "input_head": "7f679396bdb743f3409df740c5ccf842a70c4b8d",
   "role": "C",
   "profile": "historical-bootstrap-path-b",
   "source_pin": "510d1520f",
@@ -107,7 +107,11 @@
       "arbitrary alias preservation",
       "all external consumers",
       "exact reachable set",
-      "natural postbirth write witness"
+      "natural postbirth write witness",
+      "actual same-tick consumption by already-live child",
+      "five actual observer phase refusal records",
+      "independent final delta boundary guard coverage",
+      "constructor full write enumeration"
     ]
   },
   "sequence": [
@@ -139,7 +143,8 @@
             "blob": "e2d04ef938c438e3a9f7cc3fb62a657cfd6f24a8"
           },
           "symbol": "BootstrapPool.__init__",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "input_tape",
@@ -148,7 +153,8 @@
             "blob": "e2d04ef938c438e3a9f7cc3fb62a657cfd6f24a8"
           },
           "symbol": "BootstrapPool.__init__",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "budget",
@@ -157,7 +163,8 @@
             "blob": "e2d04ef938c438e3a9f7cc3fb62a657cfd6f24a8"
           },
           "symbol": "BootstrapPool.__init__",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "input_law",
@@ -166,7 +173,8 @@
             "blob": "e2d04ef938c438e3a9f7cc3fb62a657cfd6f24a8"
           },
           "symbol": "BootstrapPool.__init__",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "reference",
@@ -175,7 +183,8 @@
             "blob": "e2d04ef938c438e3a9f7cc3fb62a657cfd6f24a8"
           },
           "symbol": "BootstrapPool.__init__",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "capacity",
@@ -184,7 +193,8 @@
             "blob": "e2d04ef938c438e3a9f7cc3fb62a657cfd6f24a8"
           },
           "symbol": "BootstrapPool.__init__",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "ttl",
@@ -193,7 +203,8 @@
             "blob": "e2d04ef938c438e3a9f7cc3fb62a657cfd6f24a8"
           },
           "symbol": "BootstrapPool.__init__",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         }
       ],
       "write_set": [
@@ -204,7 +215,8 @@
             "blob": "e2d04ef938c438e3a9f7cc3fb62a657cfd6f24a8"
           },
           "symbol": "BootstrapPool.__init__",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "transitive_summary"
         },
         {
           "field": "input_law",
@@ -213,7 +225,8 @@
             "blob": "e2d04ef938c438e3a9f7cc3fb62a657cfd6f24a8"
           },
           "symbol": "BootstrapPool.__init__",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "transitive_summary"
         },
         {
           "field": "reference",
@@ -222,7 +235,8 @@
             "blob": "e2d04ef938c438e3a9f7cc3fb62a657cfd6f24a8"
           },
           "symbol": "BootstrapPool.__init__",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "transitive_summary"
         },
         {
           "field": "_input_tape",
@@ -231,7 +245,8 @@
             "blob": "e2d04ef938c438e3a9f7cc3fb62a657cfd6f24a8"
           },
           "symbol": "BootstrapPool.__init__",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "transitive_summary"
         },
         {
           "field": "step_fn",
@@ -240,7 +255,8 @@
             "blob": "e2d04ef938c438e3a9f7cc3fb62a657cfd6f24a8"
           },
           "symbol": "BootstrapPool.__init__",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "transitive_summary"
         },
         {
           "field": "nodes",
@@ -249,7 +265,8 @@
             "blob": "e2d04ef938c438e3a9f7cc3fb62a657cfd6f24a8"
           },
           "symbol": "BootstrapPool.__init__",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "transitive_summary"
         },
         {
           "field": "nextid",
@@ -258,7 +275,8 @@
             "blob": "e2d04ef938c438e3a9f7cc3fb62a657cfd6f24a8"
           },
           "symbol": "BootstrapPool.__init__",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "transitive_summary"
         },
         {
           "field": "configuration",
@@ -267,14 +285,18 @@
             "blob": "e2d04ef938c438e3a9f7cc3fb62a657cfd6f24a8"
           },
           "symbol": "BootstrapPool.__init__",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "transitive_summary"
         }
       ],
       "guards": "historical/candidate default; reference selects reference_step; widened explicit separate law; validated scalar tape covers budget",
       "outputs": "single founder, blank program; default 乙丙丁甲 tape",
-      "side_effects": "constructor initializes all Pool and MRO containers",
+      "side_effects": "Summary of MRO constructor writes, not exhaustive; Pool initializes API fields, founders, parent_map, counters and ledgers; FairPool initializes RNG and alloc_band; subsequent layers initialize relations and observation containers.",
       "evidence": "FACT_STATIC",
-      "unknown": []
+      "unknown": [
+        "UNKNOWN: full constructor per-field write enumeration and external constructors not closed."
+      ],
+      "coverage": "transitive_constructor_summary_non_exhaustive"
     },
     {
       "id": "C0.law",
@@ -294,7 +316,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._update_states",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "nodes[*].live",
@@ -303,7 +326,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._update_states",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "nodes[*].mem[0:48]",
@@ -312,7 +336,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._update_states",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "_input_tape",
@@ -321,7 +346,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._update_states",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "t",
@@ -330,7 +356,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._update_states",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "step_fn",
@@ -339,7 +366,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._update_states",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         }
       ],
       "write_set": [
@@ -350,14 +378,16 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._update_states",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         }
       ],
       "guards": "live only; tape[t] or Pool fallback",
       "outputs": "48 trits per live node",
       "side_effects": "halt/fault live still updated",
       "evidence": "FACT_STATIC",
-      "unknown": []
+      "unknown": [],
+      "coverage": "bounded_static_branch_summary"
     },
     {
       "id": "C0.local",
@@ -377,7 +407,8 @@
             "blob": "e40f71a107e5f806671a332a9c101afcc499863c"
           },
           "symbol": "local",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "w[0:7]",
@@ -386,7 +417,8 @@
             "blob": "e40f71a107e5f806671a332a9c101afcc499863c"
           },
           "symbol": "local",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "ch",
@@ -395,7 +427,28 @@
             "blob": "e40f71a107e5f806671a332a9c101afcc499863c"
           },
           "symbol": "local",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
+        },
+        {
+          "field": "local.n",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/law.py",
+            "blob": "e40f71a107e5f806671a332a9c101afcc499863c"
+          },
+          "symbol": "local",
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "local_derived"
+        },
+        {
+          "field": "local.b (bit_len)",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/law.py",
+            "blob": "e40f71a107e5f806671a332a9c101afcc499863c"
+          },
+          "symbol": "local",
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "local_derived"
         }
       ],
       "write_set": [
@@ -406,7 +459,8 @@
             "blob": "e40f71a107e5f806671a332a9c101afcc499863c"
           },
           "symbol": "local",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "local.nw",
@@ -415,14 +469,20 @@
             "blob": "e40f71a107e5f806671a332a9c101afcc499863c"
           },
           "symbol": "local",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         }
       ],
-      "guards": "legal trits and Unicode scalar",
-      "outputs": "14 trits; n,b=encode_char; residue n mod 2187 sufficient",
+      "guards": "historical local only; legal trits and Unicode scalar; sufficient input class (n mod 2187, bit_len), bit_len=b=8*len(UTF8(ch)); ch still passed to encode_char",
+      "outputs": "14 trits; n,b=encode_char(ch); carry uses (1<<b)*w[i]; equal residue and bit_len imply equal local output",
       "side_effects": "pure arithmetic",
       "evidence": "FACT_STATIC",
-      "unknown": []
+      "unknown": [],
+      "coverage": "bounded_static_branch_summary",
+      "evidence_links": [
+        "artifacts/U1_FUTURE_STATE_CLOSURE/corrective_round_29/logs/p1_local_ref_local.log"
+      ],
+      "reported_evidence": "U+0003/U+0100 residue3 different bit_len 8/16 differ; U+0080/U+04D6 residue1678 bit_len16 agree; local/ref_local each four calls. Not global minimality proof."
     },
     {
       "id": "C0.mix",
@@ -442,7 +502,8 @@
             "blob": "722d96759edaeddd51686809b99d261b1abdeff9"
           },
           "symbol": "candidate_step",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "selector[0:3]",
@@ -451,7 +512,8 @@
             "blob": "722d96759edaeddd51686809b99d261b1abdeff9"
           },
           "symbol": "candidate_step",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "rule[0:3]",
@@ -460,7 +522,8 @@
             "blob": "722d96759edaeddd51686809b99d261b1abdeff9"
           },
           "symbol": "candidate_step",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "ch",
@@ -469,7 +532,8 @@
             "blob": "722d96759edaeddd51686809b99d261b1abdeff9"
           },
           "symbol": "candidate_step",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         }
       ],
       "write_set": [
@@ -480,7 +544,8 @@
             "blob": "722d96759edaeddd51686809b99d261b1abdeff9"
           },
           "symbol": "candidate_step",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "local.out",
@@ -489,7 +554,8 @@
             "blob": "722d96759edaeddd51686809b99d261b1abdeff9"
           },
           "symbol": "candidate_step",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "local.newr",
@@ -498,7 +564,8 @@
             "blob": "722d96759edaeddd51686809b99d261b1abdeff9"
           },
           "symbol": "candidate_step",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "local.nt",
@@ -507,14 +574,16 @@
             "blob": "722d96759edaeddd51686809b99d261b1abdeff9"
           },
           "symbol": "candidate_step",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         }
       ],
       "guards": "three sections, historical law",
       "outputs": "48-trit result via flat; cross-section donor mixing",
       "side_effects": "no global mutation",
       "evidence": "FACT_STATIC",
-      "unknown": []
+      "unknown": [],
+      "coverage": "bounded_static_branch_summary"
     },
     {
       "id": "C0.encode",
@@ -534,7 +603,8 @@
             "blob": "f1e25d8575714d5eaf9da4e199d9763e36a8b5e3"
           },
           "symbol": "encode_char",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         }
       ],
       "write_set": [],
@@ -542,7 +612,8 @@
       "outputs": "big-endian integer n, bit length b",
       "side_effects": "none",
       "evidence": "FACT_STATIC",
-      "unknown": []
+      "unknown": [],
+      "coverage": "bounded_static_branch_summary"
     },
     {
       "id": "C1.ttl",
@@ -562,7 +633,8 @@
             "blob": "24cbf49e91736e172f84674b564ba87dd7e52341"
           },
           "symbol": "FairPool._step",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "ttl",
@@ -571,7 +643,8 @@
             "blob": "24cbf49e91736e172f84674b564ba87dd7e52341"
           },
           "symbol": "FairPool._step",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "nodes",
@@ -580,7 +653,8 @@
             "blob": "24cbf49e91736e172f84674b564ba87dd7e52341"
           },
           "symbol": "FairPool._step",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "nodes[*].born",
@@ -589,7 +663,8 @@
             "blob": "24cbf49e91736e172f84674b564ba87dd7e52341"
           },
           "symbol": "FairPool._step",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "nodes[*].gen",
@@ -598,7 +673,8 @@
             "blob": "24cbf49e91736e172f84674b564ba87dd7e52341"
           },
           "symbol": "FairPool._step",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "nodes[*].live",
@@ -607,7 +683,8 @@
             "blob": "24cbf49e91736e172f84674b564ba87dd7e52341"
           },
           "symbol": "FairPool._step",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "nodes[*].halt",
@@ -616,7 +693,8 @@
             "blob": "24cbf49e91736e172f84674b564ba87dd7e52341"
           },
           "symbol": "FairPool._step",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         }
       ],
       "write_set": [
@@ -627,7 +705,8 @@
             "blob": "24cbf49e91736e172f84674b564ba87dd7e52341"
           },
           "symbol": "FairPool._step",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "removed",
@@ -636,14 +715,16 @@
             "blob": "24cbf49e91736e172f84674b564ba87dd7e52341"
           },
           "symbol": "FairPool._step",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         }
       ],
       "guards": "ttl != None and t-born>=ttl",
       "outputs": "removed tuple; surviving nodes",
       "side_effects": "pending included; stale child/relations retained",
       "evidence": "FACT_STATIC",
-      "unknown": []
+      "unknown": [],
+      "coverage": "bounded_static_branch_summary"
     },
     {
       "id": "C1.order",
@@ -663,7 +744,8 @@
             "blob": "24cbf49e91736e172f84674b564ba87dd7e52341"
           },
           "symbol": "FairPool.instruction_order",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "scheduler",
@@ -672,7 +754,8 @@
             "blob": "24cbf49e91736e172f84674b564ba87dd7e52341"
           },
           "symbol": "FairPool.instruction_order",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "t",
@@ -681,7 +764,8 @@
             "blob": "24cbf49e91736e172f84674b564ba87dd7e52341"
           },
           "symbol": "FairPool.instruction_order",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "inactive_branch"
         },
         {
           "field": "rng",
@@ -690,7 +774,8 @@
             "blob": "24cbf49e91736e172f84674b564ba87dd7e52341"
           },
           "symbol": "FairPool.instruction_order",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "inactive_branch"
         }
       ],
       "write_set": [
@@ -701,14 +786,16 @@
             "blob": "24cbf49e91736e172f84674b564ba87dd7e52341"
           },
           "symbol": "FairPool.instruction_order",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         }
       ],
       "guards": "uid fixed",
       "outputs": "sorted UID list",
-      "side_effects": "RNG inert in fixed profile; shuffle outside scope",
+      "side_effects": "UID branch sorts nodes only; t/rng belong to inactive round_robin/shuffle branches",
       "evidence": "FACT_STATIC",
-      "unknown": []
+      "unknown": [],
+      "coverage": "bounded_static_branch_summary"
     },
     {
       "id": "C2.batch",
@@ -728,7 +815,8 @@
             "blob": "8671fbaabf7cd2091a0da42e23a73f6dcdc45559"
           },
           "symbol": "MutationRevivalPool.instruction_order",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "nodes[*].live",
@@ -737,7 +825,8 @@
             "blob": "8671fbaabf7cd2091a0da42e23a73f6dcdc45559"
           },
           "symbol": "MutationRevivalPool.instruction_order",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "nodes[*].pc",
@@ -746,7 +835,8 @@
             "blob": "8671fbaabf7cd2091a0da42e23a73f6dcdc45559"
           },
           "symbol": "MutationRevivalPool.instruction_order",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "nodes[*].halt",
@@ -755,7 +845,8 @@
             "blob": "8671fbaabf7cd2091a0da42e23a73f6dcdc45559"
           },
           "symbol": "MutationRevivalPool.instruction_order",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "nodes[*].fault",
@@ -764,7 +855,8 @@
             "blob": "8671fbaabf7cd2091a0da42e23a73f6dcdc45559"
           },
           "symbol": "MutationRevivalPool.instruction_order",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "nodes[*].mem[48:92]",
@@ -773,7 +865,8 @@
             "blob": "8671fbaabf7cd2091a0da42e23a73f6dcdc45559"
           },
           "symbol": "MutationRevivalPool.instruction_order",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "arm",
@@ -782,7 +875,8 @@
             "blob": "8671fbaabf7cd2091a0da42e23a73f6dcdc45559"
           },
           "symbol": "MutationRevivalPool.instruction_order",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "gate_isa",
@@ -791,7 +885,28 @@
             "blob": "8671fbaabf7cd2091a0da42e23a73f6dcdc45559"
           },
           "symbol": "MutationRevivalPool.instruction_order",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
+        },
+        {
+          "field": "t",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/mutation_revival.py",
+            "blob": "8671fbaabf7cd2091a0da42e23a73f6dcdc45559"
+          },
+          "symbol": "MutationRevivalPool.instruction_order",
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct"
+        },
+        {
+          "field": "uid",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/mutation_revival.py",
+            "blob": "8671fbaabf7cd2091a0da42e23a73f6dcdc45559"
+          },
+          "symbol": "MutationRevivalPool.instruction_order",
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct"
         }
       ],
       "write_set": [
@@ -802,7 +917,8 @@
             "blob": "8671fbaabf7cd2091a0da42e23a73f6dcdc45559"
           },
           "symbol": "MutationRevivalPool.instruction_order",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "nodes[*].pc",
@@ -811,7 +927,8 @@
             "blob": "8671fbaabf7cd2091a0da42e23a73f6dcdc45559"
           },
           "symbol": "MutationRevivalPool.instruction_order",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "nodes[*].halt",
@@ -820,7 +937,8 @@
             "blob": "8671fbaabf7cd2091a0da42e23a73f6dcdc45559"
           },
           "symbol": "MutationRevivalPool.instruction_order",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "nodes[*].fault",
@@ -829,7 +947,8 @@
             "blob": "8671fbaabf7cd2091a0da42e23a73f6dcdc45559"
           },
           "symbol": "MutationRevivalPool.instruction_order",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "revivals",
@@ -838,14 +957,16 @@
             "blob": "8671fbaabf7cd2091a0da42e23a73f6dcdc45559"
           },
           "symbol": "MutationRevivalPool.instruction_order",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         }
       ],
-      "guards": "skip absent/pending; dormant and program changed revives; simultaneous includes every surviving live node even dormant",
+      "guards": "skip absent/pending; dormant and program changed revives; simultaneous includes every surviving live node even dormant; arm baseline bypasses gate, outside fixed default3",
       "outputs": "frozen runnable list after all gates",
       "side_effects": "no new birth admitted to list during ISA",
       "evidence": "FACT_STATIC",
-      "unknown": []
+      "unknown": [],
+      "coverage": "bounded_static_branch_summary"
     },
     {
       "id": "C2.explore",
@@ -865,7 +986,8 @@
             "blob": "9b55afd454af945c9df252fb93a23c9ea022c37b"
           },
           "symbol": "ExplorationEntryPool._gate_node",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "u.child",
@@ -874,7 +996,8 @@
             "blob": "9b55afd454af945c9df252fb93a23c9ea022c37b"
           },
           "symbol": "ExplorationEntryPool._gate_node",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "child.live",
@@ -883,7 +1006,8 @@
             "blob": "9b55afd454af945c9df252fb93a23c9ea022c37b"
           },
           "symbol": "ExplorationEntryPool._gate_node",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "child.mem",
@@ -892,7 +1016,8 @@
             "blob": "9b55afd454af945c9df252fb93a23c9ea022c37b"
           },
           "symbol": "ExplorationEntryPool._gate_node",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "validated",
@@ -901,7 +1026,8 @@
             "blob": "9b55afd454af945c9df252fb93a23c9ea022c37b"
           },
           "symbol": "ExplorationEntryPool._gate_node",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "exploration_entry",
@@ -910,7 +1036,8 @@
             "blob": "9b55afd454af945c9df252fb93a23c9ea022c37b"
           },
           "symbol": "ExplorationEntryPool._gate_node",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "u.pc",
@@ -919,7 +1046,8 @@
             "blob": "9b55afd454af945c9df252fb93a23c9ea022c37b"
           },
           "symbol": "ExplorationEntryPool._gate_node",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "inactive_short_circuit"
         },
         {
           "field": "u.halt",
@@ -928,7 +1056,8 @@
             "blob": "9b55afd454af945c9df252fb93a23c9ea022c37b"
           },
           "symbol": "ExplorationEntryPool._gate_node",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "inactive_short_circuit"
         },
         {
           "field": "u.fault",
@@ -937,15 +1066,27 @@
             "blob": "9b55afd454af945c9df252fb93a23c9ea022c37b"
           },
           "symbol": "ExplorationEntryPool._gate_node",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "inactive_short_circuit"
+        },
+        {
+          "field": "u.uid",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/exploration_entry.py",
+            "blob": "9b55afd454af945c9df252fb93a23c9ea022c37b"
+          },
+          "symbol": "ExplorationEntryPool._gate_node",
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct"
         }
       ],
       "write_set": [],
       "guards": "exploration_entry=false; validated_incomplete still evaluated",
       "outputs": "delegated gate result",
-      "side_effects": "no PC change in fixed profile",
+      "side_effects": "validated_incomplete evaluated even when exploration_entry false; dormant checks short-circuited; no entry mutation",
       "evidence": "FACT_STATIC",
-      "unknown": []
+      "unknown": [],
+      "coverage": "bounded_static_branch_summary"
     },
     {
       "id": "C2.entry",
@@ -965,7 +1106,8 @@
             "blob": "f4200cbb11b841aa47d896d257a743f298722b81"
           },
           "symbol": "CompletionEntryPool._gate_node",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "u.pc",
@@ -974,7 +1116,8 @@
             "blob": "f4200cbb11b841aa47d896d257a743f298722b81"
           },
           "symbol": "CompletionEntryPool._gate_node",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "u.halt",
@@ -983,7 +1126,8 @@
             "blob": "f4200cbb11b841aa47d896d257a743f298722b81"
           },
           "symbol": "CompletionEntryPool._gate_node",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "u.fault",
@@ -992,7 +1136,8 @@
             "blob": "f4200cbb11b841aa47d896d257a743f298722b81"
           },
           "symbol": "CompletionEntryPool._gate_node",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "u.child",
@@ -1001,7 +1146,8 @@
             "blob": "f4200cbb11b841aa47d896d257a743f298722b81"
           },
           "symbol": "CompletionEntryPool._gate_node",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "nodes",
@@ -1010,7 +1156,8 @@
             "blob": "f4200cbb11b841aa47d896d257a743f298722b81"
           },
           "symbol": "CompletionEntryPool._gate_node",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "child.live",
@@ -1019,7 +1166,8 @@
             "blob": "f4200cbb11b841aa47d896d257a743f298722b81"
           },
           "symbol": "CompletionEntryPool._gate_node",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "child.mem",
@@ -1028,7 +1176,8 @@
             "blob": "f4200cbb11b841aa47d896d257a743f298722b81"
           },
           "symbol": "CompletionEntryPool._gate_node",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "u.mem[48:92]",
@@ -1037,7 +1186,28 @@
             "blob": "f4200cbb11b841aa47d896d257a743f298722b81"
           },
           "symbol": "CompletionEntryPool._gate_node",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "conditional_direct"
+        },
+        {
+          "field": "t",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/completion_entry.py",
+            "blob": "f4200cbb11b841aa47d896d257a743f298722b81"
+          },
+          "symbol": "CompletionEntryPool._gate_node",
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct"
+        },
+        {
+          "field": "u.uid",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/completion_entry.py",
+            "blob": "f4200cbb11b841aa47d896d257a743f298722b81"
+          },
+          "symbol": "CompletionEntryPool._gate_node",
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct"
         }
       ],
       "write_set": [
@@ -1048,7 +1218,8 @@
             "blob": "f4200cbb11b841aa47d896d257a743f298722b81"
           },
           "symbol": "CompletionEntryPool._gate_node",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "entries",
@@ -1057,14 +1228,16 @@
             "blob": "f4200cbb11b841aa47d896d257a743f298722b81"
           },
           "symbol": "CompletionEntryPool._gate_node",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         }
       ],
       "guards": "dormant and pending full child; program changed after super",
       "outputs": "PC=first changed program index//4",
       "side_effects": "before outer revival",
       "evidence": "FACT_STATIC",
-      "unknown": []
+      "unknown": [],
+      "coverage": "bounded_static_branch_summary"
     },
     {
       "id": "C2.key",
@@ -1084,7 +1257,8 @@
             "blob": "af88627b210b18614f7db3022916ddf3ad8ecd57"
           },
           "symbol": "ValidatedCopyLeases.active_key",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "u.child",
@@ -1093,7 +1267,8 @@
             "blob": "af88627b210b18614f7db3022916ddf3ad8ecd57"
           },
           "symbol": "ValidatedCopyLeases.active_key",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "nodes",
@@ -1102,7 +1277,8 @@
             "blob": "af88627b210b18614f7db3022916ddf3ad8ecd57"
           },
           "symbol": "ValidatedCopyLeases.active_key",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "child.live",
@@ -1111,7 +1287,8 @@
             "blob": "af88627b210b18614f7db3022916ddf3ad8ecd57"
           },
           "symbol": "ValidatedCopyLeases.active_key",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "validated",
@@ -1120,7 +1297,8 @@
             "blob": "af88627b210b18614f7db3022916ddf3ad8ecd57"
           },
           "symbol": "ValidatedCopyLeases.active_key",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         }
       ],
       "write_set": [],
@@ -1128,7 +1306,8 @@
       "outputs": "pair or None",
       "side_effects": "no mutation",
       "evidence": "FACT_STATIC",
-      "unknown": []
+      "unknown": [],
+      "coverage": "bounded_static_branch_summary"
     },
     {
       "id": "C2.fullkey",
@@ -1148,7 +1327,8 @@
             "blob": "360cb6d367a1fd0acdb299e8a72c2146eb99d62a"
           },
           "symbol": "CyclicConstructionPool.active_key",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "child.mem",
@@ -1157,7 +1337,8 @@
             "blob": "360cb6d367a1fd0acdb299e8a72c2146eb99d62a"
           },
           "symbol": "CyclicConstructionPool.active_key",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "nodes",
@@ -1166,7 +1347,8 @@
             "blob": "360cb6d367a1fd0acdb299e8a72c2146eb99d62a"
           },
           "symbol": "CyclicConstructionPool.active_key",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "u.child",
@@ -1175,7 +1357,8 @@
             "blob": "360cb6d367a1fd0acdb299e8a72c2146eb99d62a"
           },
           "symbol": "CyclicConstructionPool.active_key",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         }
       ],
       "write_set": [],
@@ -1183,7 +1366,8 @@
       "outputs": "None if full else key",
       "side_effects": "does not delete leases",
       "evidence": "FACT_STATIC",
-      "unknown": []
+      "unknown": [],
+      "coverage": "bounded_static_branch_summary"
     },
     {
       "id": "C2.block",
@@ -1203,7 +1387,8 @@
             "blob": "af88627b210b18614f7db3022916ddf3ad8ecd57"
           },
           "symbol": "ValidatedCopyLeases._gate_node",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "active_key",
@@ -1212,7 +1397,8 @@
             "blob": "af88627b210b18614f7db3022916ddf3ad8ecd57"
           },
           "symbol": "ValidatedCopyLeases._gate_node",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "leases",
@@ -1221,7 +1407,8 @@
             "blob": "af88627b210b18614f7db3022916ddf3ad8ecd57"
           },
           "symbol": "ValidatedCopyLeases._gate_node",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "u.mem[0:48]",
@@ -1230,7 +1417,8 @@
             "blob": "af88627b210b18614f7db3022916ddf3ad8ecd57"
           },
           "symbol": "ValidatedCopyLeases._gate_node",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "u.mem[address]",
@@ -1239,7 +1427,8 @@
             "blob": "af88627b210b18614f7db3022916ddf3ad8ecd57"
           },
           "symbol": "ValidatedCopyLeases._gate_node",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "t",
@@ -1248,7 +1437,8 @@
             "blob": "af88627b210b18614f7db3022916ddf3ad8ecd57"
           },
           "symbol": "ValidatedCopyLeases._gate_node",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "u.uid",
@@ -1257,7 +1447,8 @@
             "blob": "af88627b210b18614f7db3022916ddf3ad8ecd57"
           },
           "symbol": "ValidatedCopyLeases._gate_node",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         }
       ],
       "write_set": [
@@ -1268,14 +1459,16 @@
             "blob": "af88627b210b18614f7db3022916ddf3ad8ecd57"
           },
           "symbol": "ValidatedCopyLeases._gate_node",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         }
       ],
       "guards": "active key and SHA trigger and leased address and old!=new",
       "outputs": "False; no bottom gate invocation",
       "side_effects": "no generic_writes or trigger increment",
       "evidence": "FACT_STATIC",
-      "unknown": []
+      "unknown": [],
+      "coverage": "bounded_static_branch_summary"
     },
     {
       "id": "C2.gate",
@@ -1295,7 +1488,8 @@
             "blob": "28f9caf467dc5cc781cddef803ba6609c49e3e06"
           },
           "symbol": "DistributedGatePool._gate_node",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "u.mem[address]",
@@ -1304,7 +1498,8 @@
             "blob": "28f9caf467dc5cc781cddef803ba6609c49e3e06"
           },
           "symbol": "DistributedGatePool._gate_node",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "u.mem[48:92]",
@@ -1313,7 +1508,8 @@
             "blob": "28f9caf467dc5cc781cddef803ba6609c49e3e06"
           },
           "symbol": "DistributedGatePool._gate_node",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "u.uid",
@@ -1322,7 +1518,8 @@
             "blob": "28f9caf467dc5cc781cddef803ba6609c49e3e06"
           },
           "symbol": "DistributedGatePool._gate_node",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "u.pc",
@@ -1331,7 +1528,8 @@
             "blob": "28f9caf467dc5cc781cddef803ba6609c49e3e06"
           },
           "symbol": "DistributedGatePool._gate_node",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "t",
@@ -1340,7 +1538,8 @@
             "blob": "28f9caf467dc5cc781cddef803ba6609c49e3e06"
           },
           "symbol": "DistributedGatePool._gate_node",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "generic_writes.length",
@@ -1349,7 +1548,8 @@
             "blob": "28f9caf467dc5cc781cddef803ba6609c49e3e06"
           },
           "symbol": "DistributedGatePool._gate_node",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "generic_triggers",
@@ -1358,7 +1558,8 @@
             "blob": "28f9caf467dc5cc781cddef803ba6609c49e3e06"
           },
           "symbol": "DistributedGatePool._gate_node",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "generic_changed",
@@ -1367,7 +1568,8 @@
             "blob": "28f9caf467dc5cc781cddef803ba6609c49e3e06"
           },
           "symbol": "DistributedGatePool._gate_node",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "generic_program_changes",
@@ -1376,7 +1578,8 @@
             "blob": "28f9caf467dc5cc781cddef803ba6609c49e3e06"
           },
           "symbol": "DistributedGatePool._gate_node",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         }
       ],
       "write_set": [
@@ -1387,7 +1590,8 @@
             "blob": "28f9caf467dc5cc781cddef803ba6609c49e3e06"
           },
           "symbol": "DistributedGatePool._gate_node",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "generic_triggers",
@@ -1396,7 +1600,8 @@
             "blob": "28f9caf467dc5cc781cddef803ba6609c49e3e06"
           },
           "symbol": "DistributedGatePool._gate_node",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "generic_changed",
@@ -1405,7 +1610,8 @@
             "blob": "28f9caf467dc5cc781cddef803ba6609c49e3e06"
           },
           "symbol": "DistributedGatePool._gate_node",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "generic_program_changes",
@@ -1414,7 +1620,8 @@
             "blob": "28f9caf467dc5cc781cddef803ba6609c49e3e06"
           },
           "symbol": "DistributedGatePool._gate_node",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "generic_writes",
@@ -1423,14 +1630,16 @@
             "blob": "28f9caf467dc5cc781cddef803ba6609c49e3e06"
           },
           "symbol": "DistributedGatePool._gate_node",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         }
       ],
       "guards": "d=SHA256(bytes(state48)); BE(d[0:8])%27==0; address=BE(d[8:16])%92; value=BE(d[16:24])%3; not veto",
       "outputs": "False if no trigger; True if bottom triggered; log old/new/changed/hash/program before-after",
       "side_effects": "same-value commit possible; no skipped_isa increment",
       "evidence": "FACT_STATIC",
-      "unknown": []
+      "unknown": [],
+      "coverage": "bounded_static_branch_summary"
     },
     {
       "id": "C2.veto",
@@ -1450,7 +1659,8 @@
             "blob": "345f3a9567b9dcd182e2672bc207781c03cd82ef"
           },
           "symbol": "GatedPool._veto_gate",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "argument_not_consumed"
         },
         {
           "field": "local.tick",
@@ -1459,7 +1669,8 @@
             "blob": "345f3a9567b9dcd182e2672bc207781c03cd82ef"
           },
           "symbol": "GatedPool._veto_gate",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "argument_not_consumed"
         },
         {
           "field": "local.uid",
@@ -1468,7 +1679,8 @@
             "blob": "345f3a9567b9dcd182e2672bc207781c03cd82ef"
           },
           "symbol": "GatedPool._veto_gate",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "argument_not_consumed"
         },
         {
           "field": "local.pc",
@@ -1477,7 +1689,8 @@
             "blob": "345f3a9567b9dcd182e2672bc207781c03cd82ef"
           },
           "symbol": "GatedPool._veto_gate",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "argument_not_consumed"
         },
         {
           "field": "local.address",
@@ -1486,7 +1699,8 @@
             "blob": "345f3a9567b9dcd182e2672bc207781c03cd82ef"
           },
           "symbol": "GatedPool._veto_gate",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "argument_not_consumed"
         },
         {
           "field": "local.old",
@@ -1495,7 +1709,8 @@
             "blob": "345f3a9567b9dcd182e2672bc207781c03cd82ef"
           },
           "symbol": "GatedPool._veto_gate",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "argument_not_consumed"
         },
         {
           "field": "local.new",
@@ -1504,7 +1719,8 @@
             "blob": "345f3a9567b9dcd182e2672bc207781c03cd82ef"
           },
           "symbol": "GatedPool._veto_gate",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "argument_not_consumed"
         },
         {
           "field": "local.state_sha256",
@@ -1513,7 +1729,8 @@
             "blob": "345f3a9567b9dcd182e2672bc207781c03cd82ef"
           },
           "symbol": "GatedPool._veto_gate",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "argument_not_consumed"
         },
         {
           "field": "local.would_commit",
@@ -1522,17 +1739,19 @@
             "blob": "345f3a9567b9dcd182e2672bc207781c03cd82ef"
           },
           "symbol": "GatedPool._veto_gate",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "argument_not_consumed"
         }
       ],
       "write_set": [],
       "guards": "default method always False",
       "outputs": "False",
-      "side_effects": "ordinal=len(generic_writes); external overrides UNKNOWN",
+      "side_effects": "Default body returns False without reading parameters; caller computes ordinal=len(generic_writes); external override UNKNOWN",
       "evidence": "FACT_STATIC",
       "unknown": [
         "overridden hook behavior"
-      ]
+      ],
+      "coverage": "bounded_static_branch_summary"
     },
     {
       "id": "C3.slot",
@@ -1552,7 +1771,8 @@
             "blob": "6eb00364a2a253f702a5cfb15791c5f28f34330e"
           },
           "symbol": "DataflowLeasePool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "nodes",
@@ -1561,7 +1781,8 @@
             "blob": "6eb00364a2a253f702a5cfb15791c5f28f34330e"
           },
           "symbol": "DataflowLeasePool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "u.live",
@@ -1570,7 +1791,8 @@
             "blob": "6eb00364a2a253f702a5cfb15791c5f28f34330e"
           },
           "symbol": "DataflowLeasePool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "u.halt",
@@ -1579,7 +1801,8 @@
             "blob": "6eb00364a2a253f702a5cfb15791c5f28f34330e"
           },
           "symbol": "DataflowLeasePool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "u.fault",
@@ -1588,7 +1811,8 @@
             "blob": "6eb00364a2a253f702a5cfb15791c5f28f34330e"
           },
           "symbol": "DataflowLeasePool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "u.pc",
@@ -1597,7 +1821,8 @@
             "blob": "6eb00364a2a253f702a5cfb15791c5f28f34330e"
           },
           "symbol": "DataflowLeasePool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "pair_only",
@@ -1606,7 +1831,8 @@
             "blob": "6eb00364a2a253f702a5cfb15791c5f28f34330e"
           },
           "symbol": "DataflowLeasePool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "soft_failures",
@@ -1615,7 +1841,28 @@
             "blob": "6eb00364a2a253f702a5cfb15791c5f28f34330e"
           },
           "symbol": "DataflowLeasePool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
+        },
+        {
+          "field": "t",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/dataflow_leases.py",
+            "blob": "6eb00364a2a253f702a5cfb15791c5f28f34330e"
+          },
+          "symbol": "DataflowLeasePool._instr_loop",
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct"
+        },
+        {
+          "field": "uid",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/dataflow_leases.py",
+            "blob": "6eb00364a2a253f702a5cfb15791c5f28f34330e"
+          },
+          "symbol": "DataflowLeasePool._instr_loop",
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         }
       ],
       "write_set": [
@@ -1626,7 +1873,8 @@
             "blob": "6eb00364a2a253f702a5cfb15791c5f28f34330e"
           },
           "symbol": "DataflowLeasePool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "u.pc",
@@ -1635,7 +1883,8 @@
             "blob": "6eb00364a2a253f702a5cfb15791c5f28f34330e"
           },
           "symbol": "DataflowLeasePool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "soft_events",
@@ -1644,14 +1893,16 @@
             "blob": "6eb00364a2a253f702a5cfb15791c5f28f34330e"
           },
           "symbol": "DataflowLeasePool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         }
       ],
       "guards": "save eligibility and old PC before delegation; after return eligible and uid exists and fault",
       "outputs": "soft clear fault, PC=(oldpc+1)%11",
       "side_effects": "pair_checked inert; failure logs retained; invalid PC initially not eligible",
       "evidence": "FACT_STATIC",
-      "unknown": []
+      "unknown": [],
+      "coverage": "bounded_static_branch_summary"
     },
     {
       "id": "C3.fetch",
@@ -1662,7 +1913,7 @@
         "blob": "af88627b210b18614f7db3022916ddf3ad8ecd57"
       },
       "symbol": "ValidatedCopyLeases._fetch_code",
-      "call_path": "LocalFlow/Trace/Pool → self._fetch_code → ValidatedCopyLeases._fetch_code",
+      "call_path": "DataflowLeasePool._fetch_code → LocalFlowPool._fetch_code → ValidatedCopyLeases._fetch_code → active_key (CyclicConstructionPool → ValidatedCopyLeases)",
       "read_set": [
         {
           "field": "u.mem[48+4pc:52+4pc]",
@@ -1671,16 +1922,8 @@
             "blob": "af88627b210b18614f7db3022916ddf3ad8ecd57"
           },
           "symbol": "ValidatedCopyLeases._fetch_code",
-          "evidence": "FACT_STATIC"
-        },
-        {
-          "field": "u.pc",
-          "source": {
-            "path": "bases/U1/G14J/source/asm_core/_bootstrap/validated_copy_leases.py",
-            "blob": "af88627b210b18614f7db3022916ddf3ad8ecd57"
-          },
-          "symbol": "ValidatedCopyLeases._fetch_code",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "protection",
@@ -1689,7 +1932,8 @@
             "blob": "af88627b210b18614f7db3022916ddf3ad8ecd57"
           },
           "symbol": "ValidatedCopyLeases._fetch_code",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "active_key",
@@ -1698,7 +1942,8 @@
             "blob": "af88627b210b18614f7db3022916ddf3ad8ecd57"
           },
           "symbol": "ValidatedCopyLeases._fetch_code",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "transitive"
         },
         {
           "field": "leases",
@@ -1707,7 +1952,18 @@
             "blob": "af88627b210b18614f7db3022916ddf3ad8ecd57"
           },
           "symbol": "ValidatedCopyLeases._fetch_code",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
+        },
+        {
+          "field": "pc (method argument)",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/validated_copy_leases.py",
+            "blob": "af88627b210b18614f7db3022916ddf3ad8ecd57"
+          },
+          "symbol": "ValidatedCopyLeases._fetch_code",
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct"
         }
       ],
       "write_set": [
@@ -1718,14 +1974,16 @@
             "blob": "af88627b210b18614f7db3022916ddf3ad8ecd57"
           },
           "symbol": "ValidatedCopyLeases._fetch_code",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         }
       ],
-      "guards": "active key and protection",
+      "guards": "protection and active_key (C2.key + C2.fullkey); addresses determined by supplied pc, not necessarily u.pc",
       "outputs": "raw 4 trits",
       "side_effects": "set union four addresses; not pure query",
       "evidence": "FACT_STATIC",
-      "unknown": []
+      "unknown": [],
+      "coverage": "bounded_static_branch_summary"
     },
     {
       "id": "C3.normalize",
@@ -1745,7 +2003,8 @@
             "blob": "a0da124dd492ad2910cdaaba88f25500a2371d2f"
           },
           "symbol": "LocalFlowPool._fetch_code",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "normalize_operands",
@@ -1754,7 +2013,8 @@
             "blob": "a0da124dd492ad2910cdaaba88f25500a2371d2f"
           },
           "symbol": "LocalFlowPool._fetch_code",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         }
       ],
       "write_set": [],
@@ -1762,7 +2022,8 @@
       "outputs": "effective four trits",
       "side_effects": "does not edit raw memory",
       "evidence": "FACT_STATIC",
-      "unknown": []
+      "unknown": [],
+      "coverage": "bounded_static_branch_summary"
     },
     {
       "id": "C3.dispatch",
@@ -1782,7 +2043,8 @@
             "blob": "a0da124dd492ad2910cdaaba88f25500a2371d2f"
           },
           "symbol": "LocalFlowPool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "u.live",
@@ -1791,7 +2053,8 @@
             "blob": "a0da124dd492ad2910cdaaba88f25500a2371d2f"
           },
           "symbol": "LocalFlowPool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "u.halt",
@@ -1800,7 +2063,8 @@
             "blob": "a0da124dd492ad2910cdaaba88f25500a2371d2f"
           },
           "symbol": "LocalFlowPool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "u.fault",
@@ -1809,7 +2073,8 @@
             "blob": "a0da124dd492ad2910cdaaba88f25500a2371d2f"
           },
           "symbol": "LocalFlowPool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "u.pc",
@@ -1818,7 +2083,8 @@
             "blob": "a0da124dd492ad2910cdaaba88f25500a2371d2f"
           },
           "symbol": "LocalFlowPool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "local_next",
@@ -1827,7 +2093,8 @@
             "blob": "a0da124dd492ad2910cdaaba88f25500a2371d2f"
           },
           "symbol": "LocalFlowPool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "relative_flow",
@@ -1836,7 +2103,8 @@
             "blob": "a0da124dd492ad2910cdaaba88f25500a2371d2f"
           },
           "symbol": "LocalFlowPool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "local.effective_word",
@@ -1845,7 +2113,8 @@
             "blob": "a0da124dd492ad2910cdaaba88f25500a2371d2f"
           },
           "symbol": "LocalFlowPool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         }
       ],
       "write_set": [],
@@ -1853,7 +2122,8 @@
       "outputs": "branch choice",
       "side_effects": "special branches bypass lower instr_loop only, not lease fetch",
       "evidence": "FACT_STATIC",
-      "unknown": []
+      "unknown": [],
+      "coverage": "bounded_static_branch_summary"
     },
     {
       "id": "C3.invalid",
@@ -1873,7 +2143,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "u.live",
@@ -1882,7 +2153,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "u.halt",
@@ -1891,7 +2163,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "u.fault",
@@ -1900,7 +2173,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "u.pc",
@@ -1909,7 +2183,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "faults",
@@ -1918,7 +2193,28 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
+        },
+        {
+          "field": "max_nodes",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_old_value"
+        },
+        {
+          "field": "len(nodes)",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct"
         }
       ],
       "write_set": [
@@ -1929,7 +2225,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "faults",
@@ -1938,7 +2235,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "max_nodes",
@@ -1947,14 +2245,25 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         }
       ],
       "guards": "absent/pending/halt/fault skip; invalid PC on otherwise live eligible node sets fault",
       "outputs": "no executed instruction",
-      "side_effects": "outer soft eligibility false for initial invalid PC",
+      "side_effects": "outer soft eligibility false for initial invalid PC; common Pool._instr_loop tail on normal return (including continue/skip branches): max_nodes=max(old max_nodes,len(nodes)); not allocation guard; exceptions can prevent tail",
       "evidence": "FACT_STATIC",
-      "unknown": []
+      "unknown": [],
+      "coverage": "bounded_static_branch_summary",
+      "tail_contract": {
+        "symbol": "Pool._instr_loop",
+        "expression": "max_nodes = max(max_nodes, len(nodes))",
+        "read_fields": [
+          "max_nodes",
+          "len(nodes)"
+        ],
+        "guard": "normal return after loop, including continue/skip; not on exception"
+      }
     },
     {
       "id": "C4.next",
@@ -1974,7 +2283,8 @@
             "blob": "a0da124dd492ad2910cdaaba88f25500a2371d2f"
           },
           "symbol": "LocalFlowPool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "u.pc",
@@ -1983,7 +2293,8 @@
             "blob": "a0da124dd492ad2910cdaaba88f25500a2371d2f"
           },
           "symbol": "LocalFlowPool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "u.mem[0:5]",
@@ -1992,7 +2303,8 @@
             "blob": "a0da124dd492ad2910cdaaba88f25500a2371d2f"
           },
           "symbol": "LocalFlowPool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "local.arg",
@@ -2001,7 +2313,8 @@
             "blob": "a0da124dd492ad2910cdaaba88f25500a2371d2f"
           },
           "symbol": "LocalFlowPool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "active_steps",
@@ -2010,7 +2323,8 @@
             "blob": "a0da124dd492ad2910cdaaba88f25500a2371d2f"
           },
           "symbol": "LocalFlowPool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "boundary_flag",
@@ -2019,7 +2333,28 @@
             "blob": "a0da124dd492ad2910cdaaba88f25500a2371d2f"
           },
           "symbol": "LocalFlowPool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
+        },
+        {
+          "field": "t",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/local_flow.py",
+            "blob": "a0da124dd492ad2910cdaaba88f25500a2371d2f"
+          },
+          "symbol": "LocalFlowPool._instr_loop",
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct"
+        },
+        {
+          "field": "uid",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/local_flow.py",
+            "blob": "a0da124dd492ad2910cdaaba88f25500a2371d2f"
+          },
+          "symbol": "LocalFlowPool._instr_loop",
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         }
       ],
       "write_set": [
@@ -2030,7 +2365,8 @@
             "blob": "a0da124dd492ad2910cdaaba88f25500a2371d2f"
           },
           "symbol": "LocalFlowPool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "u.pc",
@@ -2039,7 +2375,8 @@
             "blob": "a0da124dd492ad2910cdaaba88f25500a2371d2f"
           },
           "symbol": "LocalFlowPool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "active_steps",
@@ -2048,7 +2385,8 @@
             "blob": "a0da124dd492ad2910cdaaba88f25500a2371d2f"
           },
           "symbol": "LocalFlowPool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "flow_events",
@@ -2057,14 +2395,16 @@
             "blob": "a0da124dd492ad2910cdaaba88f25500a2371d2f"
           },
           "symbol": "LocalFlowPool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         }
       ],
       "guards": "arg normalized 0,2,3",
       "outputs": "ptr=(ptr+1)%92 or sum(mem[i]*3**i)%92 or 0; PC=(PC+1)%11",
       "side_effects": "boundary_flag false; no reg write",
       "evidence": "FACT_STATIC",
-      "unknown": []
+      "unknown": [],
+      "coverage": "bounded_static_branch_summary"
     },
     {
       "id": "C4.branch",
@@ -2084,7 +2424,8 @@
             "blob": "a0da124dd492ad2910cdaaba88f25500a2371d2f"
           },
           "symbol": "LocalFlowPool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "u.pc",
@@ -2093,7 +2434,8 @@
             "blob": "a0da124dd492ad2910cdaaba88f25500a2371d2f"
           },
           "symbol": "LocalFlowPool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "u.ptr",
@@ -2102,7 +2444,8 @@
             "blob": "a0da124dd492ad2910cdaaba88f25500a2371d2f"
           },
           "symbol": "LocalFlowPool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "local.arg",
@@ -2111,7 +2454,8 @@
             "blob": "a0da124dd492ad2910cdaaba88f25500a2371d2f"
           },
           "symbol": "LocalFlowPool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "active_steps",
@@ -2120,7 +2464,28 @@
             "blob": "a0da124dd492ad2910cdaaba88f25500a2371d2f"
           },
           "symbol": "LocalFlowPool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
+        },
+        {
+          "field": "t",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/local_flow.py",
+            "blob": "a0da124dd492ad2910cdaaba88f25500a2371d2f"
+          },
+          "symbol": "LocalFlowPool._instr_loop",
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct"
+        },
+        {
+          "field": "uid",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/local_flow.py",
+            "blob": "a0da124dd492ad2910cdaaba88f25500a2371d2f"
+          },
+          "symbol": "LocalFlowPool._instr_loop",
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         }
       ],
       "write_set": [
@@ -2131,7 +2496,8 @@
             "blob": "a0da124dd492ad2910cdaaba88f25500a2371d2f"
           },
           "symbol": "LocalFlowPool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "active_steps",
@@ -2140,7 +2506,8 @@
             "blob": "a0da124dd492ad2910cdaaba88f25500a2371d2f"
           },
           "symbol": "LocalFlowPool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "branches",
@@ -2149,7 +2516,8 @@
             "blob": "a0da124dd492ad2910cdaaba88f25500a2371d2f"
           },
           "symbol": "LocalFlowPool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "flow_events",
@@ -2158,14 +2526,16 @@
             "blob": "a0da124dd492ad2910cdaaba88f25500a2371d2f"
           },
           "symbol": "LocalFlowPool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         }
       ],
       "guards": "op7 condition reg==0; op8 unconditional",
       "outputs": "relative PC mod11",
       "side_effects": "no Trace observation or checked consumption",
       "evidence": "FACT_STATIC",
-      "unknown": []
+      "unknown": [],
+      "coverage": "bounded_static_branch_summary"
     },
     {
       "id": "C4.read",
@@ -2185,7 +2555,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "u.mem[u.ptr]",
@@ -2194,7 +2565,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "u.pc",
@@ -2203,7 +2575,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "active_steps",
@@ -2212,7 +2585,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "faults",
@@ -2221,7 +2595,28 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
+        },
+        {
+          "field": "max_nodes",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_old_value"
+        },
+        {
+          "field": "len(nodes)",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct"
         }
       ],
       "write_set": [
@@ -2232,7 +2627,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "u.pc",
@@ -2241,7 +2637,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "u.fault",
@@ -2250,7 +2647,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "faults",
@@ -2259,7 +2657,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "active_steps",
@@ -2268,7 +2667,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "max_nodes",
@@ -2277,14 +2677,25 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         }
       ],
       "guards": "ptr>=92 fails; otherwise fallback direct read; no _read_value override",
       "outputs": "success reg=mem[ptr], PC+=1",
-      "side_effects": "failed read leaves reg and PC until soft handling; Trace still records source",
+      "side_effects": "failed read leaves reg and PC until soft handling; Trace still records source; common Pool._instr_loop tail on normal return (including continue/skip branches): max_nodes=max(old max_nodes,len(nodes)); not allocation guard; exceptions can prevent tail",
       "evidence": "FACT_STATIC",
-      "unknown": []
+      "unknown": [],
+      "coverage": "bounded_static_branch_summary",
+      "tail_contract": {
+        "symbol": "Pool._instr_loop",
+        "expression": "max_nodes = max(max_nodes, len(nodes))",
+        "read_fields": [
+          "max_nodes",
+          "len(nodes)"
+        ],
+        "guard": "normal return after loop, including continue/skip; not on exception"
+      }
     },
     {
       "id": "C4.load",
@@ -2304,7 +2715,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "u.ptr",
@@ -2313,7 +2725,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "u.mem[address]",
@@ -2322,7 +2735,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "u.pc",
@@ -2331,7 +2745,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "active_steps",
@@ -2340,7 +2755,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "faults",
@@ -2349,7 +2765,28 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
+        },
+        {
+          "field": "max_nodes",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_old_value"
+        },
+        {
+          "field": "len(nodes)",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct"
         }
       ],
       "write_set": [
@@ -2360,7 +2797,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "u.pc",
@@ -2369,7 +2807,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "u.fault",
@@ -2378,7 +2817,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "faults",
@@ -2387,7 +2827,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "active_steps",
@@ -2396,7 +2837,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "max_nodes",
@@ -2405,14 +2847,25 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         }
       ],
       "guards": "address=arg if arg<=7 else ptr; 0<=address<92",
       "outputs": "success reg=mem[address], PC+=1",
-      "side_effects": "Trace source.ptr is old ptr, not necessarily immediate address; failure source still recorded",
+      "side_effects": "Trace source.ptr is old ptr, not necessarily immediate address; failure source still recorded; common Pool._instr_loop tail on normal return (including continue/skip branches): max_nodes=max(old max_nodes,len(nodes)); not allocation guard; exceptions can prevent tail",
       "evidence": "FACT_STATIC",
-      "unknown": []
+      "unknown": [],
+      "coverage": "bounded_static_branch_summary",
+      "tail_contract": {
+        "symbol": "Pool._instr_loop",
+        "expression": "max_nodes = max(max_nodes, len(nodes))",
+        "read_fields": [
+          "max_nodes",
+          "len(nodes)"
+        ],
+        "guard": "normal return after loop, including continue/skip; not on exception"
+      }
     },
     {
       "id": "C4.halt",
@@ -2432,7 +2885,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "nodes",
@@ -2441,7 +2895,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "child.live",
@@ -2450,7 +2905,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "u.uid",
@@ -2459,7 +2915,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "active_steps",
@@ -2468,7 +2925,48 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
+        },
+        {
+          "field": "max_nodes",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_old_value"
+        },
+        {
+          "field": "len(nodes)",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct"
+        },
+        {
+          "field": "t",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct"
+        },
+        {
+          "field": "uid",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         }
       ],
       "write_set": [
@@ -2479,7 +2977,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "nodes",
@@ -2488,7 +2987,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "events",
@@ -2497,7 +2997,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "active_steps",
@@ -2506,7 +3007,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "max_nodes",
@@ -2515,14 +3017,25 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         }
       ],
       "guards": "HALT; reclaim if current child exists and live",
       "outputs": "RECLAIM or halt",
-      "side_effects": "deletion releases slot; no cleanup of historical relations",
+      "side_effects": "deletion releases slot; no cleanup of historical relations; common Pool._instr_loop tail on normal return (including continue/skip branches): max_nodes=max(old max_nodes,len(nodes)); not allocation guard; exceptions can prevent tail",
       "evidence": "FACT_STATIC",
-      "unknown": []
+      "unknown": [],
+      "coverage": "bounded_static_branch_summary",
+      "tail_contract": {
+        "symbol": "Pool._instr_loop",
+        "expression": "max_nodes = max(max_nodes, len(nodes))",
+        "read_fields": [
+          "max_nodes",
+          "len(nodes)"
+        ],
+        "guard": "normal return after loop, including continue/skip; not on exception"
+      }
     },
     {
       "id": "C5.reuse",
@@ -2542,7 +3055,8 @@
             "blob": "abf93054bef8e3d31334ab155f234b06cf3cca4b"
           },
           "symbol": "CombinedPool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "nodes",
@@ -2551,7 +3065,8 @@
             "blob": "abf93054bef8e3d31334ab155f234b06cf3cca4b"
           },
           "symbol": "CombinedPool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "u.live",
@@ -2560,7 +3075,8 @@
             "blob": "abf93054bef8e3d31334ab155f234b06cf3cca4b"
           },
           "symbol": "CombinedPool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "u.halt",
@@ -2569,7 +3085,8 @@
             "blob": "abf93054bef8e3d31334ab155f234b06cf3cca4b"
           },
           "symbol": "CombinedPool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "u.fault",
@@ -2578,7 +3095,8 @@
             "blob": "abf93054bef8e3d31334ab155f234b06cf3cca4b"
           },
           "symbol": "CombinedPool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "u.pc",
@@ -2587,7 +3105,8 @@
             "blob": "abf93054bef8e3d31334ab155f234b06cf3cca4b"
           },
           "symbol": "CombinedPool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "u.child",
@@ -2596,7 +3115,8 @@
             "blob": "abf93054bef8e3d31334ab155f234b06cf3cca4b"
           },
           "symbol": "CombinedPool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "child.live",
@@ -2605,7 +3125,8 @@
             "blob": "abf93054bef8e3d31334ab155f234b06cf3cca4b"
           },
           "symbol": "CombinedPool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "child.parent",
@@ -2614,7 +3135,8 @@
             "blob": "abf93054bef8e3d31334ab155f234b06cf3cca4b"
           },
           "symbol": "CombinedPool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "u.mem[48+4pc:52+4pc]",
@@ -2623,7 +3145,8 @@
             "blob": "abf93054bef8e3d31334ab155f234b06cf3cca4b"
           },
           "symbol": "CombinedPool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "reused",
@@ -2632,7 +3155,8 @@
             "blob": "abf93054bef8e3d31334ab155f234b06cf3cca4b"
           },
           "symbol": "CombinedPool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "active_steps",
@@ -2641,7 +3165,8 @@
             "blob": "abf93054bef8e3d31334ab155f234b06cf3cca4b"
           },
           "symbol": "CombinedPool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "allocation_attempts",
@@ -2650,7 +3175,8 @@
             "blob": "abf93054bef8e3d31334ab155f234b06cf3cca4b"
           },
           "symbol": "CombinedPool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         }
       ],
       "write_set": [
@@ -2661,7 +3187,8 @@
             "blob": "abf93054bef8e3d31334ab155f234b06cf3cca4b"
           },
           "symbol": "CombinedPool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "reused",
@@ -2670,7 +3197,8 @@
             "blob": "abf93054bef8e3d31334ab155f234b06cf3cca4b"
           },
           "symbol": "CombinedPool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "active_steps",
@@ -2679,7 +3207,8 @@
             "blob": "abf93054bef8e3d31334ab155f234b06cf3cca4b"
           },
           "symbol": "CombinedPool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "allocation_attempts",
@@ -2688,14 +3217,16 @@
             "blob": "abf93054bef8e3d31334ab155f234b06cf3cca4b"
           },
           "symbol": "CombinedPool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         }
       ],
       "guards": "pending child with parent==uid and raw op0",
       "outputs": "PC+=1; no new allocation",
       "side_effects": "Trace still appends; no Pool max_nodes update",
       "evidence": "FACT_STATIC",
-      "unknown": []
+      "unknown": [],
+      "coverage": "bounded_static_branch_summary"
     },
     {
       "id": "C5.alloc",
@@ -2715,7 +3246,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "capacity",
@@ -2724,7 +3256,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "nextid",
@@ -2733,7 +3266,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "u.gen",
@@ -2742,7 +3276,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "u.uid",
@@ -2751,7 +3286,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "u.pc",
@@ -2760,7 +3296,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "parent_map[u.uid]",
@@ -2769,7 +3306,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "u.mem[48:92]",
@@ -2778,7 +3316,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "allocation_attempts",
@@ -2787,7 +3326,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "active_steps",
@@ -2796,7 +3336,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "denials",
@@ -2805,7 +3346,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "max_nodes",
@@ -2814,7 +3356,38 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_old_value"
+        },
+        {
+          "field": "len(nodes)",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct"
+        },
+        {
+          "field": "t",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct"
+        },
+        {
+          "field": "uid",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         }
       ],
       "write_set": [
@@ -2825,7 +3398,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "nextid",
@@ -2834,7 +3408,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "u.child",
@@ -2843,7 +3418,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "u.pc",
@@ -2852,7 +3428,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "parent_map",
@@ -2861,7 +3438,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "alloc_band",
@@ -2870,7 +3448,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "events",
@@ -2879,7 +3458,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "allocation_attempts",
@@ -2888,7 +3468,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "active_steps",
@@ -2897,7 +3478,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "denials",
@@ -2906,7 +3488,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "max_nodes",
@@ -2915,14 +3498,46 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         }
       ],
-      "guards": "len(nodes)<capacity; else denial without PC advance",
-      "outputs": "ALLOC tuple; new Node all None, pending, born=t, gen=u.gen+1, reg=0 pc=0 ptr=0 child=-1 halt/fault=False",
-      "side_effects": "alloc_band saves parent program; parent_map ancestry; consumes capacity",
+      "guards": "ordinary ALLOC: len(nodes)>=capacity denies without PC advance; otherwise allocate; max_nodes not guard",
+      "outputs": "ALLOC tuple; new Node all None, pending, born=t, gen=u.gen+1, reg=0 pc=0 ptr=0 child=-1 halt/fault=False; Node constructor fields bound to Node.__init__",
+      "side_effects": "alloc_band saves parent program; parent_map ancestry; consumes capacity; common Pool._instr_loop tail on normal return (including continue/skip branches): max_nodes=max(old max_nodes,len(nodes)); not allocation guard; exceptions can prevent tail",
       "evidence": "FACT_STATIC",
-      "unknown": []
+      "unknown": [],
+      "coverage": "bounded_static_branch_summary",
+      "tail_contract": {
+        "symbol": "Pool._instr_loop",
+        "expression": "max_nodes = max(max_nodes, len(nodes))",
+        "read_fields": [
+          "max_nodes",
+          "len(nodes)"
+        ],
+        "guard": "normal return after loop, including continue/skip; not on exception"
+      },
+      "node_constructor": {
+        "source": {
+          "path": "bases/U1/G14J/source/asm_core/_bootstrap/node.py",
+          "blob": "dc48733cd3f333e8dd87a54b44c25225265cb0a3"
+        },
+        "symbol": "Node.__init__",
+        "fields": [
+          "uid",
+          "parent",
+          "gen",
+          "mem",
+          "born",
+          "live",
+          "pc",
+          "ptr",
+          "reg",
+          "child",
+          "halt",
+          "fault"
+        ]
+      }
     },
     {
       "id": "C6.write",
@@ -2942,7 +3557,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "u.reg",
@@ -2951,7 +3567,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "u.child",
@@ -2960,7 +3577,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "nodes",
@@ -2969,7 +3587,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "local.arg",
@@ -2978,7 +3597,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "target.mem[u.ptr]",
@@ -2987,7 +3607,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "mode",
@@ -2996,7 +3617,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "u.gen",
@@ -3005,7 +3627,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "u.pc",
@@ -3014,7 +3637,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "active_steps",
@@ -3023,7 +3647,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "faults",
@@ -3032,7 +3657,58 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
+        },
+        {
+          "field": "max_nodes",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_old_value"
+        },
+        {
+          "field": "len(nodes)",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct"
+        },
+        {
+          "field": "t",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct"
+        },
+        {
+          "field": "uid",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
+        },
+        {
+          "field": "target.uid",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct"
         }
       ],
       "write_set": [
@@ -3043,7 +3719,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "u.pc",
@@ -3052,7 +3729,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "u.fault",
@@ -3061,7 +3739,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "faults",
@@ -3070,7 +3749,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "active_steps",
@@ -3079,7 +3759,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "max_nodes",
@@ -3088,7 +3769,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "selfwrites_all",
@@ -3097,7 +3779,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "provenance",
@@ -3106,14 +3789,25 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         }
       ],
-      "guards": "ptr>=92 or reg is None fails; arg0 requires child key; arg1 self; normalized arg; no target.live or target.parent guard",
-      "outputs": "success writes reg in repair mode, PC+=1; program provenance if ptr>=48",
-      "side_effects": "same-value commits logged; failure no write; ptr>=0 and reg trit are reachable invariants not explicit guards",
+      "guards": "ptr>=92 or reg is None fails; arg0 requires child key; arg1 self; normalized arg; no target.live or target.parent guard; fixed profile reachable ptr in 0..91 and reg trit, not explicit checks; capacity not tested",
+      "outputs": "success writes reg in repair mode, PC+=1; program provenance if ptr>=48; provenance recipient=target.uid for program writes",
+      "side_effects": "same-value commits logged; failure no write; ptr>=0 and reg trit are reachable invariants not explicit guards; common Pool._instr_loop tail on normal return (including continue/skip branches): max_nodes=max(old max_nodes,len(nodes)); not allocation guard; exceptions can prevent tail",
       "evidence": "FACT_STATIC",
-      "unknown": []
+      "unknown": [],
+      "coverage": "bounded_static_branch_summary",
+      "tail_contract": {
+        "symbol": "Pool._instr_loop",
+        "expression": "max_nodes = max(max_nodes, len(nodes))",
+        "read_fields": [
+          "max_nodes",
+          "len(nodes)"
+        ],
+        "guard": "normal return after loop, including continue/skip; not on exception"
+      }
     },
     {
       "id": "C6.live_child",
@@ -3133,7 +3827,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "nodes",
@@ -3142,16 +3837,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
-        },
-        {
-          "field": "target.live",
-          "source": {
-            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
-            "blob": "3977419428dd35781f2e7ff950044406332961ae"
-          },
-          "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "target.mem[u.ptr]",
@@ -3160,25 +3847,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
-        },
-        {
-          "field": "local.runnable",
-          "source": {
-            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
-            "blob": "3977419428dd35781f2e7ff950044406332961ae"
-          },
-          "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
-        },
-        {
-          "field": "local.slot_index",
-          "source": {
-            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
-            "blob": "3977419428dd35781f2e7ff950044406332961ae"
-          },
-          "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         }
       ],
       "write_set": [
@@ -3189,15 +3859,53 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         }
       ],
-      "guards": "same WRITE guard; target.live is classification only, not source guard",
-      "outputs": "postbirth write; later runnable target can consume modified memory same tick",
-      "side_effects": "queue membership fixed at post_gate; eligibility rechecked; new birth not in queue",
-      "evidence": "FACT_STATIC",
+      "guards": "same WRITE guard as C6.write; target.live and later runnable slot are analysis predicates, not WRITE branch reads",
+      "outputs": "postbirth write allowed; already-live later eligible target may consume changed memory in same tick, conditional structural edge only",
+      "side_effects": "fixture verifies newborn excluded on birth tick, next tick executes and subsequent father write; does not demonstrate already-live child's same-tick actual consumption",
+      "evidence": "CONDITIONAL_STATIC",
       "unknown": [
-        "natural postbirth write witness not established"
+        "natural postbirth write witness not established",
+        "OPEN: actual same-tick consumption by already-live child and natural postbirth witness"
+      ],
+      "coverage": "bounded_static_branch_summary",
+      "analysis_predicates": [
+        {
+          "field": "target.live",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "dependency_kind": "analysis",
+          "evidence": "CONDITIONAL_STATIC"
+        },
+        {
+          "field": "local.runnable",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/mutation_revival.py",
+            "blob": "8671fbaabf7cd2091a0da42e23a73f6dcdc45559"
+          },
+          "symbol": "MutationRevivalPool.instruction_order",
+          "dependency_kind": "analysis",
+          "evidence": "CONDITIONAL_STATIC"
+        },
+        {
+          "field": "local.slot_index",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/dataflow_leases.py",
+            "blob": "6eb00364a2a253f702a5cfb15791c5f28f34330e"
+          },
+          "symbol": "DataflowLeasePool._instr_loop",
+          "dependency_kind": "analysis",
+          "evidence": "CONDITIONAL_STATIC"
+        }
+      ],
+      "evidence_links": [
+        "artifacts/U1_FUTURE_STATE_CLOSURE/corrective_round_29/logs/p1_writeseal.log"
       ]
     },
     {
@@ -3218,7 +3926,8 @@
             "blob": "3ec7dd8a3b1e8a1a2c1a232169d377eedf9a756a"
           },
           "symbol": "TraceCombined.observe",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "u.live",
@@ -3227,7 +3936,8 @@
             "blob": "3ec7dd8a3b1e8a1a2c1a232169d377eedf9a756a"
           },
           "symbol": "TraceCombined.observe",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "u.halt",
@@ -3236,7 +3946,8 @@
             "blob": "3ec7dd8a3b1e8a1a2c1a232169d377eedf9a756a"
           },
           "symbol": "TraceCombined.observe",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "u.fault",
@@ -3245,7 +3956,8 @@
             "blob": "3ec7dd8a3b1e8a1a2c1a232169d377eedf9a756a"
           },
           "symbol": "TraceCombined.observe",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "u.pc",
@@ -3254,7 +3966,9 @@
             "blob": "3ec7dd8a3b1e8a1a2c1a232169d377eedf9a756a"
           },
           "symbol": "TraceCombined.observe",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local",
+          "timing": "pre_yield"
         },
         {
           "field": "u.ptr",
@@ -3263,7 +3977,9 @@
             "blob": "3ec7dd8a3b1e8a1a2c1a232169d377eedf9a756a"
           },
           "symbol": "TraceCombined.observe",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local",
+          "timing": "pre_yield"
         },
         {
           "field": "u.reg",
@@ -3272,7 +3988,9 @@
             "blob": "3ec7dd8a3b1e8a1a2c1a232169d377eedf9a756a"
           },
           "symbol": "TraceCombined.observe",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local",
+          "timing": "pre_yield"
         },
         {
           "field": "u.child",
@@ -3281,7 +3999,9 @@
             "blob": "3ec7dd8a3b1e8a1a2c1a232169d377eedf9a756a"
           },
           "symbol": "TraceCombined.observe",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local",
+          "timing": "pre_yield"
         },
         {
           "field": "reg_source[u.uid]",
@@ -3290,7 +4010,9 @@
             "blob": "3ec7dd8a3b1e8a1a2c1a232169d377eedf9a756a"
           },
           "symbol": "TraceCombined.observe",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local",
+          "timing": "pre_yield"
         },
         {
           "field": "provenance.length",
@@ -3299,7 +4021,9 @@
             "blob": "3ec7dd8a3b1e8a1a2c1a232169d377eedf9a756a"
           },
           "symbol": "TraceCombined.observe",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local",
+          "timing": "pre_yield"
         },
         {
           "field": "provenance[new_suffix]",
@@ -3308,7 +4032,9 @@
             "blob": "3ec7dd8a3b1e8a1a2c1a232169d377eedf9a756a"
           },
           "symbol": "TraceCombined.observe",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local",
+          "timing": "post_yield"
         },
         {
           "field": "local.effective_word",
@@ -3317,7 +4043,49 @@
             "blob": "3ec7dd8a3b1e8a1a2c1a232169d377eedf9a756a"
           },
           "symbol": "TraceCombined.observe",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
+        },
+        {
+          "field": "t",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/verify_transfer.py",
+            "blob": "3ec7dd8a3b1e8a1a2c1a232169d377eedf9a756a"
+          },
+          "symbol": "TraceCombined.observe",
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct"
+        },
+        {
+          "field": "uid",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/verify_transfer.py",
+            "blob": "3ec7dd8a3b1e8a1a2c1a232169d377eedf9a756a"
+          },
+          "symbol": "TraceCombined.observe",
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
+        },
+        {
+          "field": "n.reg (post-yield)",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/verify_transfer.py",
+            "blob": "3ec7dd8a3b1e8a1a2c1a232169d377eedf9a756a"
+          },
+          "symbol": "TraceCombined.observe",
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "conditional_direct",
+          "timing": "post_yield"
+        },
+        {
+          "field": "arg",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/verify_transfer.py",
+            "blob": "3ec7dd8a3b1e8a1a2c1a232169d377eedf9a756a"
+          },
+          "symbol": "TraceCombined.observe",
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "local_derived"
         }
       ],
       "write_set": [
@@ -3328,7 +4096,8 @@
             "blob": "3ec7dd8a3b1e8a1a2c1a232169d377eedf9a756a"
           },
           "symbol": "TraceCombined.observe",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "copy_checks",
@@ -3337,7 +4106,8 @@
             "blob": "3ec7dd8a3b1e8a1a2c1a232169d377eedf9a756a"
           },
           "symbol": "TraceCombined.observe",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "trace",
@@ -3346,14 +4116,16 @@
             "blob": "3ec7dd8a3b1e8a1a2c1a232169d377eedf9a756a"
           },
           "symbol": "TraceCombined.observe",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         }
       ],
       "guards": "valid pre-yield slot; op1/6 updates source even failed read; provenance growth creates checks",
       "outputs": "source={tick,op,pc,ptr,value}; actual_read=source and op1 and same ptr/value as prewrite reg",
-      "side_effects": "source snapshot before yield; persistent reuse traced; no trace on LocalFlow special",
+      "side_effects": "source snapshot before yield; persistent reuse traced; no trace on LocalFlow special; pre-yield source value matching is not READ version continuity or successful consumption proof",
       "evidence": "FACT_STATIC",
-      "unknown": []
+      "unknown": [],
+      "coverage": "bounded_static_branch_summary"
     },
     {
       "id": "C7.consume",
@@ -3373,7 +4145,8 @@
             "blob": "af88627b210b18614f7db3022916ddf3ad8ecd57"
           },
           "symbol": "ValidatedCopyLeases._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "checked",
@@ -3382,7 +4155,8 @@
             "blob": "af88627b210b18614f7db3022916ddf3ad8ecd57"
           },
           "symbol": "ValidatedCopyLeases._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "validated",
@@ -3391,7 +4165,8 @@
             "blob": "af88627b210b18614f7db3022916ddf3ad8ecd57"
           },
           "symbol": "ValidatedCopyLeases._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         }
       ],
       "write_set": [
@@ -3402,7 +4177,8 @@
             "blob": "af88627b210b18614f7db3022916ddf3ad8ecd57"
           },
           "symbol": "ValidatedCopyLeases._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "checked",
@@ -3411,14 +4187,16 @@
             "blob": "af88627b210b18614f7db3022916ddf3ad8ecd57"
           },
           "symbol": "ValidatedCopyLeases._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         }
       ],
       "guards": "each delegated UID, actual_read and writer!=recipient",
       "outputs": "union pairs; checked=len(copy_checks)",
       "side_effects": "before next UID; not global tick-end; may consume existing suffix even skipped UID",
       "evidence": "FACT_STATIC",
-      "unknown": []
+      "unknown": [],
+      "coverage": "bounded_static_branch_summary"
     },
     {
       "id": "C7.wrap",
@@ -3438,7 +4216,8 @@
             "blob": "360cb6d367a1fd0acdb299e8a72c2146eb99d62a"
           },
           "symbol": "CyclicConstructionPool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "u.child",
@@ -3447,7 +4226,8 @@
             "blob": "360cb6d367a1fd0acdb299e8a72c2146eb99d62a"
           },
           "symbol": "CyclicConstructionPool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "wrap_missing",
@@ -3456,7 +4236,8 @@
             "blob": "360cb6d367a1fd0acdb299e8a72c2146eb99d62a"
           },
           "symbol": "CyclicConstructionPool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         }
       ],
       "write_set": [],
@@ -3464,7 +4245,8 @@
       "outputs": "delegation only",
       "side_effects": "no wrap mutation; LocalFlow special bypasses this",
       "evidence": "FACT_STATIC",
-      "unknown": []
+      "unknown": [],
+      "coverage": "bounded_static_branch_summary"
     },
     {
       "id": "C8.seal",
@@ -3484,7 +4266,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "nodes",
@@ -3493,7 +4276,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "child.mem[0:92]",
@@ -3502,7 +4286,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "child.live",
@@ -3511,7 +4296,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "child.gen",
@@ -3520,7 +4306,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "child.uid",
@@ -3529,7 +4316,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "alloc_band",
@@ -3538,7 +4326,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "u.pc",
@@ -3547,7 +4336,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "active_steps",
@@ -3556,7 +4346,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "faults",
@@ -3565,7 +4356,48 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
+        },
+        {
+          "field": "max_nodes",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_old_value"
+        },
+        {
+          "field": "len(nodes)",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct"
+        },
+        {
+          "field": "t",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct"
+        },
+        {
+          "field": "uid",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         }
       ],
       "write_set": [
@@ -3576,7 +4408,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "child.born",
@@ -3585,7 +4418,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "u.pc",
@@ -3594,7 +4428,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "u.fault",
@@ -3603,7 +4438,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "faults",
@@ -3612,7 +4448,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "active_steps",
@@ -3621,7 +4458,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "max_nodes",
@@ -3630,7 +4468,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "events",
@@ -3639,7 +4478,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "seal_band",
@@ -3648,14 +4488,25 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool._instr_loop",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         }
       ],
       "guards": "missing/holes fault; already live reseal ignored; else birth",
       "outputs": "BIRTH(t,parent,child,gen,program44); seal_band comparison if alloc_band key",
-      "side_effects": "no child pointer clearing; no new runnable slot",
+      "side_effects": "no child pointer clearing; no new runnable slot; common Pool._instr_loop tail on normal return (including continue/skip branches): max_nodes=max(old max_nodes,len(nodes)); not allocation guard; exceptions can prevent tail",
       "evidence": "FACT_STATIC",
-      "unknown": []
+      "unknown": [],
+      "coverage": "bounded_static_branch_summary",
+      "tail_contract": {
+        "symbol": "Pool._instr_loop",
+        "expression": "max_nodes = max(max_nodes, len(nodes))",
+        "read_fields": [
+          "max_nodes",
+          "len(nodes)"
+        ],
+        "guard": "normal return after loop, including continue/skip; not on exception"
+      }
     },
     {
       "id": "C8.snapshot",
@@ -3675,7 +4526,8 @@
             "blob": "360cb6d367a1fd0acdb299e8a72c2146eb99d62a"
           },
           "symbol": "CyclicConstructionPool._step",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "nodes[*].parent",
@@ -3684,7 +4536,8 @@
             "blob": "360cb6d367a1fd0acdb299e8a72c2146eb99d62a"
           },
           "symbol": "CyclicConstructionPool._step",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "nodes[*].uid",
@@ -3693,7 +4546,8 @@
             "blob": "360cb6d367a1fd0acdb299e8a72c2146eb99d62a"
           },
           "symbol": "CyclicConstructionPool._step",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "nodes[*].mem[0:92]",
@@ -3702,7 +4556,8 @@
             "blob": "360cb6d367a1fd0acdb299e8a72c2146eb99d62a"
           },
           "symbol": "CyclicConstructionPool._step",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "full_seen",
@@ -3711,7 +4566,28 @@
             "blob": "360cb6d367a1fd0acdb299e8a72c2146eb99d62a"
           },
           "symbol": "CyclicConstructionPool._step",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
+        },
+        {
+          "field": "t",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/cyclic_construction.py",
+            "blob": "360cb6d367a1fd0acdb299e8a72c2146eb99d62a"
+          },
+          "symbol": "CyclicConstructionPool._step",
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct"
+        },
+        {
+          "field": "uid",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/cyclic_construction.py",
+            "blob": "360cb6d367a1fd0acdb299e8a72c2146eb99d62a"
+          },
+          "symbol": "CyclicConstructionPool._step",
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         }
       ],
       "write_set": [
@@ -3722,7 +4598,8 @@
             "blob": "360cb6d367a1fd0acdb299e8a72c2146eb99d62a"
           },
           "symbol": "CyclicConstructionPool._step",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "full_snapshots",
@@ -3731,14 +4608,16 @@
             "blob": "360cb6d367a1fd0acdb299e8a72c2146eb99d62a"
           },
           "symbol": "CyclicConstructionPool._step",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         }
       ],
       "guards": "parent>=0 and not seen and still exists and all nonNone",
-      "outputs": "first observed full program snapshot at tick end",
+      "outputs": "first observed full program snapshot at tick end, not necessarily before SEAL",
       "side_effects": "can coincide with or follow birth; deleted nodes not observed",
       "evidence": "FACT_STATIC",
-      "unknown": []
+      "unknown": [],
+      "coverage": "bounded_static_branch_summary"
     },
     {
       "id": "C9.step",
@@ -3758,7 +4637,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool.step",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "_stepping",
@@ -3767,7 +4647,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool.step",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "_next_tick",
@@ -3776,7 +4657,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool.step",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "t",
@@ -3785,7 +4667,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool.step",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "_input_tape",
@@ -3794,7 +4677,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool.step",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         }
       ],
       "write_set": [
@@ -3805,7 +4689,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool.step",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "_ran",
@@ -3814,7 +4699,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool.step",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "_next_tick",
@@ -3823,14 +4709,16 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool.step",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         }
       ],
       "guards": "not ran/stepping; exact int t==next_tick; tape not exhausted",
       "outputs": "success increments cursor after _step; finally stepping=False",
       "side_effects": "Exception poisons run; budget not checked by step",
       "evidence": "FACT_STATIC",
-      "unknown": []
+      "unknown": [],
+      "coverage": "bounded_static_branch_summary"
     },
     {
       "id": "C9.exception",
@@ -3850,7 +4738,8 @@
             "blob": "e2d04ef938c438e3a9f7cc3fb62a657cfd6f24a8"
           },
           "symbol": "BootstrapPool._step",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         }
       ],
       "write_set": [
@@ -3861,14 +4750,18 @@
             "blob": "e2d04ef938c438e3a9f7cc3fb62a657cfd6f24a8"
           },
           "symbol": "BootstrapPool._step",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         }
       ],
       "guards": "BaseException in super._step",
       "outputs": "rethrow; _ran=True",
       "side_effects": "partial tick not rolled back",
       "evidence": "FACT_STATIC",
-      "unknown": []
+      "unknown": [
+        "UNKNOWN: external observer sink exceptions outside Bootstrap._step catch; Pool.step catches Exception, not arbitrary BaseException; post_tick KeyboardInterrupt may not poison _ran"
+      ],
+      "coverage": "bounded_static_branch_summary"
     },
     {
       "id": "C9.run",
@@ -3888,7 +4781,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool.run",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "_stepping",
@@ -3897,7 +4791,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool.run",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "_next_tick",
@@ -3906,7 +4801,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool.run",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "budget",
@@ -3915,7 +4811,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool.run",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "_input_tape",
@@ -3924,7 +4821,8 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool.run",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         }
       ],
       "write_set": [
@@ -3935,14 +4833,16 @@
             "blob": "3977419428dd35781f2e7ff950044406332961ae"
           },
           "symbol": "Pool.run",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         }
       ],
       "guards": "fresh and tape length>=budget",
       "outputs": "_ran=True then _step(t) for range(budget)",
       "side_effects": "does not increment _next_tick; no restart capture",
       "evidence": "FACT_STATIC",
-      "unknown": []
+      "unknown": [],
+      "coverage": "bounded_static_branch_summary"
     },
     {
       "id": "C9.observe",
@@ -3962,7 +4862,8 @@
             "blob": "611b623a7527b308f622fe07c6916f3ac13db536"
           },
           "symbol": "PhaseObserverMixin._observe_phase",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "pool",
@@ -3971,7 +4872,8 @@
             "blob": "611b623a7527b308f622fe07c6916f3ac13db536"
           },
           "symbol": "PhaseObserverMixin._observe_phase",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "t",
@@ -3980,7 +4882,8 @@
             "blob": "611b623a7527b308f622fe07c6916f3ac13db536"
           },
           "symbol": "PhaseObserverMixin._observe_phase",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "phase",
@@ -3989,17 +4892,20 @@
             "blob": "611b623a7527b308f622fe07c6916f3ac13db536"
           },
           "symbol": "PhaseObserverMixin._observe_phase",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         }
       ],
       "write_set": [],
       "guards": "sink exists",
       "outputs": "post_state_law/post_ttl/post_gate/post_ISA/post_tick",
-      "side_effects": "post_tick before cursor increment; sink arbitrary callable, noninterference not guaranteed",
+      "side_effects": "wrapper has no direct pool writes; arbitrary sink may mutate or throw; noninterference requires separate evidence; post_tick before API cursor increment",
       "evidence": "FACT_STATIC",
       "unknown": [
-        "external sink effects"
-      ]
+        "external sink effects",
+        "OPEN: §29 actual five phase callback refusal per (tick,phase) not covered by API state tests"
+      ],
+      "coverage": "bounded_static_branch_summary"
     },
     {
       "id": "C9.capture",
@@ -4019,7 +4925,8 @@
             "blob": "4ead81660f2de56a5f2c2d68100890d3a12e2349"
           },
           "symbol": "capture_checkpoint",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "vars(pool)",
@@ -4028,7 +4935,8 @@
             "blob": "4ead81660f2de56a5f2c2d68100890d3a12e2349"
           },
           "symbol": "capture_checkpoint",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "rng.getstate",
@@ -4037,7 +4945,8 @@
             "blob": "4ead81660f2de56a5f2c2d68100890d3a12e2349"
           },
           "symbol": "capture_checkpoint",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "step_fn",
@@ -4046,7 +4955,8 @@
             "blob": "4ead81660f2de56a5f2c2d68100890d3a12e2349"
           },
           "symbol": "capture_checkpoint",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "profile_record",
@@ -4055,7 +4965,8 @@
             "blob": "4ead81660f2de56a5f2c2d68100890d3a12e2349"
           },
           "symbol": "capture_checkpoint",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "_ran",
@@ -4064,7 +4975,8 @@
             "blob": "4ead81660f2de56a5f2c2d68100890d3a12e2349"
           },
           "symbol": "capture_checkpoint",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "_stepping",
@@ -4073,7 +4985,8 @@
             "blob": "4ead81660f2de56a5f2c2d68100890d3a12e2349"
           },
           "symbol": "capture_checkpoint",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "_next_tick",
@@ -4082,7 +4995,8 @@
             "blob": "4ead81660f2de56a5f2c2d68100890d3a12e2349"
           },
           "symbol": "capture_checkpoint",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "_input_tape",
@@ -4091,7 +5005,18 @@
             "blob": "4ead81660f2de56a5f2c2d68100890d3a12e2349"
           },
           "symbol": "capture_checkpoint",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
+        },
+        {
+          "field": "run_id",
+          "source": {
+            "path": "engineering/interfaces/checkpoint.py",
+            "blob": "4ead81660f2de56a5f2c2d68100890d3a12e2349"
+          },
+          "symbol": "capture_checkpoint",
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct"
         }
       ],
       "write_set": [
@@ -4102,14 +5027,19 @@
             "blob": "4ead81660f2de56a5f2c2d68100890d3a12e2349"
           },
           "symbol": "capture_checkpoint",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         }
       ],
-      "guards": "not stepping or ran; supported fields and types",
+      "guards": "(not _stepping) AND (not _ran); run_id nonempty str; instance dict and attribute coverage; callable step_fn, RNG getstate, profile; key/UID equal, mem length 92, uniform Node class, next_tick nonnegative exact int, tape None or str, serializable fields",
       "outputs": "typed payload, class/MRO, cursor, tape hash, payload SHA",
-      "side_effects": "profile_record may populate cached_property",
+      "side_effects": "profile_record may materialize input_tape_sha256 cached_property after pool_state collection; capture not pure cache identity",
       "evidence": "FACT_STATIC",
-      "unknown": []
+      "unknown": [],
+      "coverage": "bounded_static_branch_summary",
+      "evidence_links": [
+        "artifacts/U1_FUTURE_STATE_CLOSURE/corrective_round_29/logs/p1_phase_refusal.log"
+      ]
     },
     {
       "id": "C9.restore",
@@ -4129,7 +5059,8 @@
             "blob": "4ead81660f2de56a5f2c2d68100890d3a12e2349"
           },
           "symbol": "restore_checkpoint",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "checkpoint.sha256",
@@ -4138,7 +5069,8 @@
             "blob": "4ead81660f2de56a5f2c2d68100890d3a12e2349"
           },
           "symbol": "restore_checkpoint",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "target.class",
@@ -4147,7 +5079,8 @@
             "blob": "4ead81660f2de56a5f2c2d68100890d3a12e2349"
           },
           "symbol": "restore_checkpoint",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "target.mro",
@@ -4156,7 +5089,8 @@
             "blob": "4ead81660f2de56a5f2c2d68100890d3a12e2349"
           },
           "symbol": "restore_checkpoint",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "target.step_fn",
@@ -4165,7 +5099,8 @@
             "blob": "4ead81660f2de56a5f2c2d68100890d3a12e2349"
           },
           "symbol": "restore_checkpoint",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "target.profile_record",
@@ -4174,7 +5109,8 @@
             "blob": "4ead81660f2de56a5f2c2d68100890d3a12e2349"
           },
           "symbol": "restore_checkpoint",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "target._ran",
@@ -4183,7 +5119,8 @@
             "blob": "4ead81660f2de56a5f2c2d68100890d3a12e2349"
           },
           "symbol": "restore_checkpoint",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "target._stepping",
@@ -4192,7 +5129,8 @@
             "blob": "4ead81660f2de56a5f2c2d68100890d3a12e2349"
           },
           "symbol": "restore_checkpoint",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "node_factory",
@@ -4201,7 +5139,8 @@
             "blob": "4ead81660f2de56a5f2c2d68100890d3a12e2349"
           },
           "symbol": "restore_checkpoint",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "rng_factory",
@@ -4210,7 +5149,8 @@
             "blob": "4ead81660f2de56a5f2c2d68100890d3a12e2349"
           },
           "symbol": "restore_checkpoint",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         }
       ],
       "write_set": [
@@ -4221,7 +5161,8 @@
             "blob": "4ead81660f2de56a5f2c2d68100890d3a12e2349"
           },
           "symbol": "restore_checkpoint",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "nodes",
@@ -4230,7 +5171,8 @@
             "blob": "4ead81660f2de56a5f2c2d68100890d3a12e2349"
           },
           "symbol": "restore_checkpoint",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "rng",
@@ -4239,7 +5181,8 @@
             "blob": "4ead81660f2de56a5f2c2d68100890d3a12e2349"
           },
           "symbol": "restore_checkpoint",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "step_fn",
@@ -4248,14 +5191,18 @@
             "blob": "4ead81660f2de56a5f2c2d68100890d3a12e2349"
           },
           "symbol": "restore_checkpoint",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         }
       ],
-      "guards": "hash/class/MRO/profile/type checks; tape SHA and cursor separately checked; fresh is convention not next_tick==0 check",
+      "guards": "verify envelope; not _stepping AND not _ran; fresh target is convention, not next_tick==0 check; class/MRO/step_fn/profile and factory compatibility; tape SHA when nonNone and cursor checks; after dict replacement recheck profile/cursor/phase",
       "outputs": "restored object",
-      "side_effects": "no proof historical identity; no arbitrary alias guarantee",
+      "side_effects": "failure is NON_ATOMIC: preflight profile may materialize cache; after pool.__dict__.clear/update final checks can fail, no rollback; discard target on failure, never assume unchanged",
       "evidence": "FACT_STATIC",
-      "unknown": []
+      "unknown": [
+        "UNKNOWN: arbitrary alias identity and all failure paths; no historical authentication"
+      ],
+      "coverage": "bounded_static_branch_summary"
     },
     {
       "id": "C9.delta",
@@ -4263,64 +5210,260 @@
       "after": "external checkpoint writer/replay",
       "source": {
         "path": "engineering/interfaces/incremental_checkpoint.py",
-        "blob": "96a5d7448e6caa431b4e44a4e64e44c64912ed65"
+        "blob": "a4686359a5b2b56fb8236220cb8e616de5818e45"
       },
       "symbol": "replay_from_manifest",
-      "call_path": "external checkpoint writer/replay → replay_from_manifest",
+      "call_path": "replay_from_manifest → _segment_row_stats → replay_incremental → apply_delta → verify_checkpoint",
       "read_set": [
         {
           "field": "manifest",
           "source": {
             "path": "engineering/interfaces/incremental_checkpoint.py",
-            "blob": "96a5d7448e6caa431b4e44a4e64e44c64912ed65"
+            "blob": "a4686359a5b2b56fb8236220cb8e616de5818e45"
           },
           "symbol": "replay_from_manifest",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "checkpoint",
           "source": {
             "path": "engineering/interfaces/incremental_checkpoint.py",
-            "blob": "96a5d7448e6caa431b4e44a4e64e44c64912ed65"
+            "blob": "a4686359a5b2b56fb8236220cb8e616de5818e45"
           },
           "symbol": "replay_from_manifest",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "sealed delta files",
           "source": {
             "path": "engineering/interfaces/incremental_checkpoint.py",
-            "blob": "96a5d7448e6caa431b4e44a4e64e44c64912ed65"
+            "blob": "a4686359a5b2b56fb8236220cb8e616de5818e45"
           },
           "symbol": "replay_from_manifest",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         },
         {
           "field": "run_id",
           "source": {
             "path": "engineering/interfaces/incremental_checkpoint.py",
-            "blob": "96a5d7448e6caa431b4e44a4e64e44c64912ed65"
+            "blob": "a4686359a5b2b56fb8236220cb8e616de5818e45"
           },
           "symbol": "replay_from_manifest",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "transitive"
         },
         {
           "field": "ordinals",
           "source": {
             "path": "engineering/interfaces/incremental_checkpoint.py",
-            "blob": "96a5d7448e6caa431b4e44a4e64e44c64912ed65"
+            "blob": "a4686359a5b2b56fb8236220cb8e616de5818e45"
           },
           "symbol": "replay_from_manifest",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "transitive"
         },
         {
           "field": "before-values",
           "source": {
             "path": "engineering/interfaces/incremental_checkpoint.py",
-            "blob": "96a5d7448e6caa431b4e44a4e64e44c64912ed65"
+            "blob": "a4686359a5b2b56fb8236220cb8e616de5818e45"
           },
           "symbol": "replay_from_manifest",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "transitive"
+        },
+        {
+          "field": "checkpoint_index",
+          "source": {
+            "path": "engineering/interfaces/incremental_checkpoint.py",
+            "blob": "a4686359a5b2b56fb8236220cb8e616de5818e45"
+          },
+          "symbol": "replay_from_manifest",
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct"
+        },
+        {
+          "field": "manifest.schema",
+          "source": {
+            "path": "engineering/interfaces/incremental_checkpoint.py",
+            "blob": "a4686359a5b2b56fb8236220cb8e616de5818e45"
+          },
+          "symbol": "replay_from_manifest",
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct"
+        },
+        {
+          "field": "manifest.run_id",
+          "source": {
+            "path": "engineering/interfaces/incremental_checkpoint.py",
+            "blob": "a4686359a5b2b56fb8236220cb8e616de5818e45"
+          },
+          "symbol": "replay_from_manifest",
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct"
+        },
+        {
+          "field": "manifest.current_next_tick",
+          "source": {
+            "path": "engineering/interfaces/incremental_checkpoint.py",
+            "blob": "a4686359a5b2b56fb8236220cb8e616de5818e45"
+          },
+          "symbol": "replay_from_manifest",
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct"
+        },
+        {
+          "field": "manifest.checkpoint_every",
+          "source": {
+            "path": "engineering/interfaces/incremental_checkpoint.py",
+            "blob": "a4686359a5b2b56fb8236220cb8e616de5818e45"
+          },
+          "symbol": "replay_from_manifest",
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct"
+        },
+        {
+          "field": "manifest.segments[].rows",
+          "source": {
+            "path": "engineering/interfaces/incremental_checkpoint.py",
+            "blob": "a4686359a5b2b56fb8236220cb8e616de5818e45"
+          },
+          "symbol": "replay_from_manifest",
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct"
+        },
+        {
+          "field": "manifest.segments[].sha256",
+          "source": {
+            "path": "engineering/interfaces/incremental_checkpoint.py",
+            "blob": "a4686359a5b2b56fb8236220cb8e616de5818e45"
+          },
+          "symbol": "replay_from_manifest",
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct"
+        },
+        {
+          "field": "manifest.segments[].from_next_tick",
+          "source": {
+            "path": "engineering/interfaces/incremental_checkpoint.py",
+            "blob": "a4686359a5b2b56fb8236220cb8e616de5818e45"
+          },
+          "symbol": "replay_from_manifest",
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct"
+        },
+        {
+          "field": "manifest.segments[].to_next_tick",
+          "source": {
+            "path": "engineering/interfaces/incremental_checkpoint.py",
+            "blob": "a4686359a5b2b56fb8236220cb8e616de5818e45"
+          },
+          "symbol": "replay_from_manifest",
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct"
+        },
+        {
+          "field": "checkpoint.payload.next_tick",
+          "source": {
+            "path": "engineering/interfaces/incremental_checkpoint.py",
+            "blob": "a4686359a5b2b56fb8236220cb8e616de5818e45"
+          },
+          "symbol": "replay_from_manifest",
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct"
+        },
+        {
+          "field": "checkpoint.payload.run_id",
+          "source": {
+            "path": "engineering/interfaces/incremental_checkpoint.py",
+            "blob": "a4686359a5b2b56fb8236220cb8e616de5818e45"
+          },
+          "symbol": "replay_from_manifest",
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct"
+        },
+        {
+          "field": "CSV group from/to",
+          "source": {
+            "path": "engineering/interfaces/incremental_checkpoint.py",
+            "blob": "a4686359a5b2b56fb8236220cb8e616de5818e45"
+          },
+          "symbol": "_segment_row_stats",
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "transitive"
+        },
+        {
+          "field": "CSV ordinal",
+          "source": {
+            "path": "engineering/interfaces/incremental_checkpoint.py",
+            "blob": "a4686359a5b2b56fb8236220cb8e616de5818e45"
+          },
+          "symbol": "_segment_row_stats",
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "transitive"
+        },
+        {
+          "field": "CSV row count",
+          "source": {
+            "path": "engineering/interfaces/incremental_checkpoint.py",
+            "blob": "a4686359a5b2b56fb8236220cb8e616de5818e45"
+          },
+          "symbol": "_segment_row_stats",
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "transitive"
+        },
+        {
+          "field": "CSV header",
+          "source": {
+            "path": "engineering/interfaces/incremental_checkpoint.py",
+            "blob": "a4686359a5b2b56fb8236220cb8e616de5818e45"
+          },
+          "symbol": "_segment_row_stats",
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "transitive"
+        },
+        {
+          "field": "row.run_id",
+          "source": {
+            "path": "engineering/interfaces/incremental_checkpoint.py",
+            "blob": "a4686359a5b2b56fb8236220cb8e616de5818e45"
+          },
+          "symbol": "replay_incremental",
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "transitive"
+        },
+        {
+          "field": "payload.next_tick",
+          "source": {
+            "path": "engineering/interfaces/incremental_checkpoint.py",
+            "blob": "a4686359a5b2b56fb8236220cb8e616de5818e45"
+          },
+          "symbol": "replay_incremental",
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "transitive"
+        },
+        {
+          "field": "row.before_json",
+          "source": {
+            "path": "engineering/interfaces/incremental_checkpoint.py",
+            "blob": "a4686359a5b2b56fb8236220cb8e616de5818e45"
+          },
+          "symbol": "replay_incremental",
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "transitive"
+        },
+        {
+          "field": "row.after_json",
+          "source": {
+            "path": "engineering/interfaces/incremental_checkpoint.py",
+            "blob": "a4686359a5b2b56fb8236220cb8e616de5818e45"
+          },
+          "symbol": "replay_incremental",
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "transitive"
         }
       ],
       "write_set": [
@@ -4328,23 +5471,49 @@
           "field": "external.reconstructed_payload",
           "source": {
             "path": "engineering/interfaces/incremental_checkpoint.py",
-            "blob": "96a5d7448e6caa431b4e44a4e64e44c64912ed65"
+            "blob": "a4686359a5b2b56fb8236220cb8e616de5818e45"
           },
           "symbol": "replay_from_manifest",
-          "evidence": "FACT_STATIC"
+          "evidence": "FACT_STATIC",
+          "dependency_kind": "direct_or_local"
         }
       ],
-      "guards": "file hashes, continuous boundaries, interval, ordinals, before-values",
-      "outputs": "reconstructed verified envelope",
-      "side_effects": "open segments not sealed; no dynamics executed",
+      "guards": "selected checkpoint index/schema/file SHA/payload boundary/run_id; selected suffix sorted and declared contiguous positive bounded segments; file SHA; _segment_row_stats exact header/nonempty/multi-group positive forward-contiguous/ordinal restart 0 and consecutive/first-from last-to/row count; actual endpoints and rows equal manifest; replay_incremental checks group boundaries, run_id, ordinal and apply_delta before values; reconstructed final next_tick equals manifest.current_next_tick",
+      "outputs": "verified reconstructed payload envelope, not file-byte equality or full-history authentication",
+      "side_effects": "selected checkpoint suffix only; open segments not sealed; no engine steps; CSV field size limit restored; N4 rejected by earlier endpoint guard, final reconstructed guard not independently covered",
       "evidence": "FACT_STATIC",
-      "unknown": []
+      "unknown": [
+        "OPEN: final reconstructed boundary guard independent coverage; ignored prefix, other checkpoints and cross-boundary discarded segments not authenticated"
+      ],
+      "coverage": "bounded_static_branch_summary",
+      "evidence_links": [
+        "artifacts/U1_FUTURE_STATE_CLOSURE/corrective_round_29/logs/p0_matrix.log",
+        "artifacts/U1_FUTURE_STATE_CLOSURE/corrective_round_29/logs/p0_repro_prefix.log",
+        "artifacts/U1_FUTURE_STATE_CLOSURE/corrective_round_29/logs/p0_repro_postfix.log"
+      ]
     }
   ],
   "evidence_boundary": {
     "machine_ticks": 0,
     "reported": "DriftProbe/T3 observation and checkpoint tests only; not BootstrapPool dynamic evidence",
     "independence": "prior third audit performed in A session; independent D verification pending",
-    "unknown_not_empty": true
+    "unknown_not_empty": true,
+    "corrective_round_29": {
+      "status": "REPORTED_PENDING_D",
+      "machine_advances_or_failed_ticks": 23,
+      "strict_all_attempt_count": "OPEN; per-script gates not aggregate",
+      "old_budget_violation": "at least 44377 ticks, not retroactively accepted",
+      "validator": "structural heuristic only, not semantic gate",
+      "ttl": "fixture post-delete restore payload equality, not arbitrary object identity",
+      "input": "8 local/ref_local calls, separate from ticks"
+    }
+  },
+  "revision": {
+    "prior_json_blob": "540d26adc22730faba85efb8f0add9a303de30a8",
+    "manager": "CURRENT §30",
+    "codex": "bd126942dcef2602f59db76c80f6242c4206a459",
+    "audit": "1d43a65e0c8c0f6eed044f1dfe57eec86192540c",
+    "math_blob": "3dc4d4a0f744e0e2f595786840d995700f20a969",
+    "authority": "structured contract; not exhaustive or automatically proven"
   }
 }

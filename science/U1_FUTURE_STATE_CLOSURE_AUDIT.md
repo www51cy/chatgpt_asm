@@ -749,3 +749,38 @@ R4 PASS（合法域）：联合归纳：初始live内存三态、pending已填�
 - C9.delta：构造自洽文件哈希的清单声称segment 0→2，实际CSV只含合法0→1组，manifest.current_next_tick=2；声明连续性通过，实际重建可停1，最后函数直接返回，不作二者相等检查。非声称历史已封存归档存在该问题。
 - Y字段分类应显式区分当前物理、未来输出控制、累积记录、API及外部观察器；JSON classification中gen/parent_map列Y_future_control可接受，但若投影保存Y必须保留它们；copy_checks已消费前缀只能在指定输出/归档及游标映射证明下外置。
 六项§25修订主干已实质完成，尤其父写已出生子代及同拍条件、SHA三段、原始/归一取指、快照时间、profile与历史证据分账。剩余缺项集中在结构化读写覆盖和工程失败语义，不建议继续无限文字修补。建议A允许Codex以现有接口建立静态校验及有限工程反例测试（须A另行授权），把上述BLOCKER作为验收测试目标；在补齐前不得将JSON作为完备自动证明输入。无需重新调度B或修改冻结物理。当前D完成静态准入审计，结论为条件准入候选、完备性验收阻塞；未运行任何测试或机器，不声称动力学验证。第8阶局部因果保持，9b未通过，10未证。未修改B/C、CURRENT/HANDOFF、U1/L567。
+
+
+---
+
+# D独立工程证据与执行偏差审计（2026-12-08）
+实际开工HEAD 411055fa150798af1b437c67f34349faf527e973；依据CURRENT §28、HANDOFF。受审Codex 4d073ec5e94fca40a5324042df6496dd1f0dc57a，输入d4c8e95e559a95cd2dac9326ed7b5cba6ced66bf，RUN blob d52fa26aca52db0bfd813dbbdc30f036e8c4bc47。继承前次D准入审计541a1ad6591bb2437cf125a15ebc8c7c278393f0。本轮只读证据、源码及diff；零新增机器拍、零重放、零反事实、零测试重跑。
+
+## 1. 身份与封存 PASS
+实际读取受审commit API的16文件diff：12新增artifacts文件、2修改及2新增engineering/interfaces文件，无bases/B/C/管理文件。实际读取SHA256SUMS的11项远端base64原字节并独立JS SHA256（abc标准向量通过），11/11匹配，累计59620字节；包含RUN、baseline、两校验JSON、两负例日志、负例/恢复程序和结果、有界脚本及结果。此为字节实算，不是运行复验；冻结119文件SHA为受审日志报告，本D未重新散列119文件。未封存的临时checkpoint/CSV不能据此宣称独立重建。
+
+## 2. 负例脚本疑点纠正及修复审计
+A所疑_build五步与终点7矛盾，独立读取engineering/interfaces/test_checkpoint.py发现MiniPool初始_next_tick=2而非0。range(5)推进至7，record于tick1/3/4，即next_tick4/6/7；checkpoint_every=2产生三段(2,4),(4,6),(6,7)。N2把中段改(4,5)、末段改(5,7)，声明连续且长度<=2，CSV仍原样；因此N2构造合法，prefix四例ACCEPTED next_tick=7与脚本一致。N4末段从(6,7)改(6,8)，长度2也合法。N1仅改manifest.run_id，N3仅改rows。四例确实针对原实现缺口，不是构造错误。纠正A的疑点，不要求重做旧prefix。
+postfix仅SUMMARY 0 accepted 4 rejected，无逐例异常，_run捕获任意Exception且main始终返回0，不能凭退出码证明拒绝原因。新增unittest的N1/N2/N3分别assertRaisesRegex(run_id/endpoints disagree/row count disagrees)，baseline日志实际列出四项ok，支持目标守卫；N4仅assertRaises(ValueError)，且会先触发端点不一致，不能独立证明最终重建边界检查本身被命中。PASS（静态机制及报告回归），CONDITIONAL（逐例运行原因和独立末端守卫覆盖）。
+新实现_segment_row_stats拒绝混合tick组，这是实质新增回归风险：既有IncrementalCheckpointWriter.record可每拍记录，checkpoint_every=40时同一封存CSV含多组如(0,1),(1,2),...；旧replay_incremental明确支持多组，新函数遇第二组即报错。当前有界测试每40拍才record一次，MiniPool每区间一次，均不覆盖正常多组段。必须用首组起点、末组终点、内部连续组/ordinal及总行数核验，而非要求单组。BLOCKER：不能认定通用增量接口修复验收；建议有限fixture覆盖正常多组和恶意不连续组，保留单组四负例。
+replay_from_manifest核对所选checkpoint的hash、边界、manifest.run_id，筛选from>=所选next_tick的段，逐段SHA、声明连续/区间长度、实际端点和行数，重建后终点一致；replay_incremental核对行run_id与payload、ordinal、before值。选择后部checkpoint时不审此前段及其他checkpoint，这是合法后缀语义，不是全历史验证；清单未交叉核验全部checkpoint、start_next_tick和被筛掉的跨界段。不能以此证明历史身份、全清单真实性或所有恶意payload安全。修复仅工程层，不改物理。
+
+## 3. 实际预算与测试计数 BLOCKER
+baseline_verify.log独立读取：Ran 53 tests in 34.039s / OK，末尾固定47来自tools/verify_g14j_e4i.py硬编码；TESTS不含新增test_u1_phase_contract_validate（8项），RUN所称15测试被canonical全覆盖不成立，单独15项无原始输出，标REPORTED。四manifest新测试已在53项列表中。
+canonical脚本明确运行engineering/checkpoints/g14j/test_checkpoint.py，并要求baseline_ticks=41001、continuation_ticks=2112、五切点0/1/24260/24271/40001；日志五个full_state_equal=True及VERIFY_EXIT=0。仅这部分43113拍已超过10000总预算，且41001单臂超1000，尚未计长程测试与其他前缀复算。不能给精确总体步数，已知最低远超批准。1258仅有界脚本：300×2=600；300+100×2=500；120；3+3=6；10+11×2=32；合计1258，单臂最大400不是300；另restore_capture脚本1+5=6拍未纳入。已知报告总计至少44377拍（43113+1258+6），不含其他基线测试和切点重复前缀；不宣称完整实计总数。基线是T3历史DriftProbe体系而非指定historical candidate BootstrapPool；保留实际结果但记录越权范围，不再重跑。RUN的400 trit应为400 Unicode字符。
+
+## 4. 有界工程结果的实际覆盖
+独立读取bounded_real_machine.py、结果JSON、restore_capture程序及结果。
+- 非干扰 CONDITIONAL PASS：实际构造BootstrapPool与ObservedBootstrap(PhaseObserverMixin,BootstrapPool)，固定historical、默认reference=False、0×48、重复字符tape、capacity3/ttl20000；每拍立即比较所有vars及Node slots、RNG getstate、step_fn module/qualname。state_of容器非深拷贝但即时比较两个独立实例，当前用法并非跨拍历史快照；不能证明任意别名或sink的非干扰，也不能保证相同最终状态排除额外幂等fetch。sink仅追加(tick,phase)，1500回调报告与300×5一致。未封存每拍快照、实际运行MRO/输入SHA/profile输出，代码构造支持身份，运行时精确身份待补。
+- 续算 CONDITIONAL PASS：source先300拍，capture/restore后即时比较，再双方100拍，原source累计400；比较非完整字节，未模拟进程中断/掉电。capture在收集pool_state后profile_fn可能首次填cache，restore末尾profile_record可补cache；当前即时相等支持该案例，不证明所有缓存状态的可逆序列化。
+- 增量 CONDITIONAL PASS：120拍，每40拍record，报告0/40/80/120及三段；verify_checkpoint返回payload作Python相等比较，非逐字节文件对比，临时目录已删除，无原始CSV/manifest/checkpoint独立复算。只覆盖单组段，不能消除第2节多组BLOCKER。
+- 相位拒绝 CONDITIONAL：3拍每拍5次尝试，但outcomes字典按phase覆盖，只有最后一次结果；sink_all_refused只检最终5项且任意Exception算拒绝。3次step返回后capture均成功报告。不能称15次拒绝均实证，需逐(tick,phase)记录及严格RuntimeError理由。
+- TTL CONDITIONAL PASS：next_tick10切点恢复后逐拍跨tick20删除，removed两节点一致、终态无节点；没有在删除之后独立capture/restore再续算。未覆盖出生后父写、有效WRITE/SEAL的明确guard fixture。
+- capture/restore CONDITIONAL PASS：fresh接受、手工_stepping/_ran及空run_id拒绝，_ran是人工置位非真实失败tick；restore篡改capacity3→4并重算payload SHA，预检target profile正常，替换dict后postprofile检查失败，target capacity4/cursor5，与源码及结果一致。确认失败非原子，应丢弃对象；未改API。未证明任意失败路径或缓存无副作用。
+- historical local/ref_local同余异长度与同类回归未见源码或结果，OPEN。不能把静态字符串检查当实际输入律回归。
+
+## 5. 静态校验器 CONDITIONAL / 不能作为准入门禁
+实际阅读validate及8测试：41项顺序和ID、分类键、D verdict矩阵有用；_refs产生stage但两个循环跳过kind=stage，378而非419。缺path/blob/symbol的条目会静默continue；source_refs_identity不检查missing_paths；符号token仅子串，非类/函数绑定；REQUIRED_STAGE_FIELDS不含side_effects/evidence/unknown；UNKNOWN只检查分类键存在。C0.local explicit_b用任意字符b子串；例如无关字段blob可假阳性，亦不验证n residue。C6/C8用max_nodes OR len(nodes)，非两者都存在；writes_max只记录不约束。capture仅排除一条错误短语，空guard或另一错误短语可通过；restore含atomic/rollback等任意词即可通过，甚至声称atomic也可通过，且忽略side_effects。delta检查writer已有run_id/rows/current_next_tick字符串即可误判，并未验证端点、实际调用分支或多组段兼容。测试锁定旧OPEN及唯一旧blob偏移，修订后必须更新；退出码0仅执行完成。建议结构化字段/显式依赖类别与严格缺失检测，语义由实际有限反例测试及人工审计分账；不得声称完整闭包。保留41项矩阵，不重复建设平台。
+
+## 6. 交A裁决
+封存身份PASS；B已限定验收不重审；C七项契约OPEN及re-pin保持，另需明确多组增量段语义。工程修复有正向增量，但新引入正常多组段拒绝为BLOCKER、预算违规为BLOCKER、证据覆盖与静态校验为CONDITIONAL。建议A一次性批准最小补证：仅现有接口多组段修复及单组/多组正负例、严格异常断言和完整日志；固定有限historical local/ref_local测试、缺少的合法结构WRITE/SEAL/父写fixture、TTL后恢复及相位逐次记录（若A仍要求）；校验器改严格字段引用及读集/守卫测试，C按实际修复re-pin。所有新增运行须预先分账与硬预算，不调用canonical长程验证；不重跑已证长程、不扩大科学任务、不改冻结物理。D本轮静态及封存证据审计完成，工程最终验收不通过；A决定后续角色。第8阶局部因果保持，第9阶未通过，第10阶未证。未修改工程、B/C、CURRENT/HANDOFF。

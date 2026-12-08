@@ -1,0 +1,68 @@
+Frozen base: 119/119 raw files, 91 Python files, SHA256 PASS
+test_dynamic_ledgers_export_without_mutation (engineering.interfaces.test_state_matrix.StateMatrixTests.test_dynamic_ledgers_export_without_mutation) ... ok
+test_engine_events_keep_event_identity_and_payload (engineering.interfaces.test_state_matrix.StateMatrixTests.test_engine_events_keep_event_identity_and_payload) ... ok
+test_invalid_trit_rejected (engineering.interfaces.test_state_matrix.StateMatrixTests.test_invalid_trit_rejected) ... ok
+test_mixed_ticks_rejected (engineering.interfaces.test_state_matrix.StateMatrixTests.test_mixed_ticks_rejected) ... ok
+test_node_key_uid_mismatch_rejected (engineering.interfaces.test_state_matrix.StateMatrixTests.test_node_key_uid_mismatch_rejected) ... ok
+test_only_declared_instrumented_phases_are_accepted (engineering.interfaces.test_state_matrix.StateMatrixTests.test_only_declared_instrumented_phases_are_accepted) ... ok
+test_pending_none_is_not_zero_and_csv_roundtrip (engineering.interfaces.test_state_matrix.StateMatrixTests.test_pending_none_is_not_zero_and_csv_roundtrip) ... ok
+test_runtime_state_exports_config_cursor_hash_and_rng (engineering.interfaces.test_state_matrix.StateMatrixTests.test_runtime_state_exports_config_cursor_hash_and_rng) ... ok
+test_sparse_relations_export_ancestry_validation_lease_and_source (engineering.interfaces.test_state_matrix.StateMatrixTests.test_sparse_relations_export_ancestry_validation_lease_and_source) ... ok
+test_streamed_input_and_event_csv (engineering.interfaces.test_state_matrix.StateMatrixTests.test_streamed_input_and_event_csv) ... ok
+test_uid_order_and_92_trit_matrix (engineering.interfaces.test_state_matrix.StateMatrixTests.test_uid_order_and_92_trit_matrix) ... ok
+test_unclassified_pool_attribute_fails_closed (engineering.interfaces.test_state_matrix.StateMatrixTests.test_unclassified_pool_attribute_fails_closed) ... ok
+test_unicode_input_is_one_scalar_per_tick (engineering.interfaces.test_state_matrix.StateMatrixTests.test_unicode_input_is_one_scalar_per_tick) ... ok
+test_uninstrumented_phase_rejected (engineering.interfaces.test_state_matrix.StateMatrixTests.test_uninstrumented_phase_rejected) ... ok
+test_unsupported_ledger_value_fails_closed (engineering.interfaces.test_state_matrix.StateMatrixTests.test_unsupported_ledger_value_fails_closed) ... ok
+test_capture_rejects_mid_tick (engineering.interfaces.test_checkpoint.CheckpointTests.test_capture_rejects_mid_tick) ... ok
+test_checkpoint_integrity_rejects_tampering (engineering.interfaces.test_checkpoint.CheckpointTests.test_checkpoint_integrity_rejects_tampering) ... ok
+test_checkpoint_roundtrip_preserves_counter_and_defaultdict (engineering.interfaces.test_checkpoint.CheckpointTests.test_checkpoint_roundtrip_preserves_counter_and_defaultdict) ... ok
+test_restore_rejects_wrong_profile (engineering.interfaces.test_checkpoint.CheckpointTests.test_restore_rejects_wrong_profile) ... ok
+test_event_suffix_stream_preserves_absolute_ordinals (engineering.interfaces.test_streaming_transitions.StreamingAndTransitionTests.test_event_suffix_stream_preserves_absolute_ordinals) ... ok
+test_node_birth_and_death_are_structural_not_trit_arithmetic (engineering.interfaces.test_streaming_transitions.StreamingAndTransitionTests.test_node_birth_and_death_are_structural_not_trit_arithmetic) ... ok
+test_program_leases_are_distinguished_by_address (engineering.interfaces.test_streaming_transitions.StreamingAndTransitionTests.test_program_leases_are_distinguished_by_address) ... ok
+test_runtime_and_relation_changes_are_explicit (engineering.interfaces.test_streaming_transitions.StreamingAndTransitionTests.test_runtime_and_relation_changes_are_explicit) ... ok
+test_stream_writer_is_incremental_and_checks_append_header (engineering.interfaces.test_streaming_transitions.StreamingAndTransitionTests.test_stream_writer_is_incremental_and_checks_append_header) ... ok
+test_stream_writer_rejects_schema_and_nested_values (engineering.interfaces.test_streaming_transitions.StreamingAndTransitionTests.test_stream_writer_rejects_schema_and_nested_values) ... ok
+test_transition_matrix_distinguishes_fill_clear_and_mod3 (engineering.interfaces.test_streaming_transitions.StreamingAndTransitionTests.test_transition_matrix_distinguishes_fill_clear_and_mod3) ... ok
+test_checkpoint_interval_bound_is_enforced (engineering.interfaces.test_incremental_checkpoint.IncrementalCheckpointTests.test_checkpoint_interval_bound_is_enforced) ... ok
+test_delta_file_tampering_rejected (engineering.interfaces.test_incremental_checkpoint.IncrementalCheckpointTests.test_delta_file_tampering_rejected) ... ok
+test_segmented_deltas_replay_exactly_to_full_checkpoint (engineering.interfaces.test_incremental_checkpoint.IncrementalCheckpointTests.test_segmented_deltas_replay_exactly_to_full_checkpoint) ... ok
+test_manifest_final_boundary_mismatch_rejected (engineering.interfaces.test_incremental_checkpoint.ManifestMetadataTamperTests.test_manifest_final_boundary_mismatch_rejected) ... ok
+test_manifest_interior_endpoint_mismatch_rejected (engineering.interfaces.test_incremental_checkpoint.ManifestMetadataTamperTests.test_manifest_interior_endpoint_mismatch_rejected) ... ok
+test_manifest_run_id_mismatch_rejected (engineering.interfaces.test_incremental_checkpoint.ManifestMetadataTamperTests.test_manifest_run_id_mismatch_rejected) ... ok
+test_manifest_segment_rows_mismatch_rejected (engineering.interfaces.test_incremental_checkpoint.ManifestMetadataTamperTests.test_manifest_segment_rows_mismatch_rejected) ... ok
+test_hooks_follow_real_method_boundaries_in_order (engineering.observation.test_phase_observer.PhaseObserverTests.test_hooks_follow_real_method_boundaries_in_order) ... ok
+test_observer_adds_no_pool_instance_state (engineering.observation.test_phase_observer.PhaseObserverTests.test_observer_adds_no_pool_instance_state) ... ok
+test_real_tick_hooks_noninterference_and_phase_csv_replay (engineering.observation.test_g14j_phase_integration.G14JPhaseIntegrationTests.test_real_tick_hooks_noninterference_and_phase_csv_replay) ... ok
+test_real_phase_hooks_cover_gate_and_ttl_on_full_t3 (engineering.observation.test_g14j_phase_long.G14JPhaseLongTests.test_real_phase_hooks_cover_gate_and_ttl_on_full_t3) ... ok
+test_real_gate_write_exports_typed_transition_rows (engineering.observation.test_g14j_transition_stream.G14JTransitionStreamTests.test_real_gate_write_exports_typed_transition_rows) ... ok
+test_real_machine_checkpoint_delta_replay_and_continuation (engineering.observation.test_g14j_incremental_checkpoint.G14JIncrementalCheckpointTests.test_real_machine_checkpoint_delta_replay_and_continuation) ... ok
+test_delta_matrix_keeps_structural_cells_out_of_gf3 (mathematics.test_matrix_ops.MatrixMathTests.test_delta_matrix_keeps_structural_cells_out_of_gf3) ... ok
+test_gf3_rank_rref_and_nullspace (mathematics.test_matrix_ops.MatrixMathTests.test_gf3_rank_rref_and_nullspace) ... ok
+test_invalid_trits_and_ragged_gf3_matrix_rejected (mathematics.test_matrix_ops.MatrixMathTests.test_invalid_trits_and_ragged_gf3_matrix_rejected) ... ok
+test_relation_adjacency_is_directed_and_type_specific (mathematics.test_matrix_ops.MatrixMathTests.test_relation_adjacency_is_directed_and_type_specific) ... ok
+test_transition_separates_fill_clear_value_and_node_changes (mathematics.test_matrix_ops.MatrixMathTests.test_transition_separates_fill_clear_value_and_node_changes) ... ok
+test_rejects_bad_state (engineering.adapters.test_u1_g14j.U1AdapterTests.test_rejects_bad_state) ... ok
+test_small_real_run_and_exports (engineering.adapters.test_u1_g14j.U1AdapterTests.test_small_real_run_and_exports) ... ok
+test_restore_exact_full_state_and_continue (engineering.adapters.test_u1_checkpoint.U1CheckpointTests.test_restore_exact_full_state_and_continue) ... ok
+test_tamper_rejected (engineering.adapters.test_u1_checkpoint.U1CheckpointTests.test_tamper_rejected) ... ok
+test_l567_checkpoint_resolves (engineering.profiles.test_registry.RegistryTests.test_l567_checkpoint_resolves) ... ok
+test_l567_exact (engineering.profiles.test_registry.RegistryTests.test_l567_exact) ... ok
+test_runners_exist (engineering.profiles.test_registry.RegistryTests.test_runners_exist) ... ok
+test_u1_real_runner_resolves (engineering.profiles.test_registry.RegistryTests.test_u1_real_runner_resolves) ... ok
+test_unknown_profile_rejected (engineering.profiles.test_registry.RegistryTests.test_unknown_profile_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 53 tests in 34.039s
+
+OK
+{'cut': 0, 'end': 1, 'suffix_ticks': 1, 'fields': 73, 'node_slots': 12, 'checkpoint_files': 17210, 'births_before': 0, 'births_after': 0, 'removed_before': 0, 'removed_after': 0, 'full_state_equal': True, 'elapsed_seconds': 0.79}
+{'cut': 1, 'end': 101, 'suffix_ticks': 100, 'fields': 73, 'node_slots': 12, 'checkpoint_files': 18220, 'births_before': 0, 'births_after': 0, 'removed_before': 0, 'removed_after': 0, 'full_state_equal': True, 'elapsed_seconds': 1.6}
+{'cut': 24260, 'end': 24271, 'suffix_ticks': 11, 'fields': 73, 'node_slots': 12, 'checkpoint_files': 9580813, 'births_before': 0, 'births_after': 1, 'removed_before': 0, 'removed_after': 0, 'full_state_equal': True, 'elapsed_seconds': 9.02}
+{'cut': 24271, 'end': 25271, 'suffix_ticks': 1000, 'fields': 73, 'node_slots': 12, 'checkpoint_files': 9587135, 'births_before': 1, 'births_after': 1, 'removed_before': 0, 'removed_after': 0, 'full_state_equal': True, 'elapsed_seconds': 14.59}
+{'cut': 40001, 'end': 41001, 'suffix_ticks': 1000, 'fields': 73, 'node_slots': 12, 'checkpoint_files': 24225139, 'births_before': 3, 'births_after': 3, 'removed_before': 0, 'removed_after': 0, 'full_state_equal': True, 'elapsed_seconds': 30.45}
+PASS
+Frozen base: 119/119 raw files, 91 Python files, SHA256 PASS
+E4-I G14-J/T3 exact-version replay: PASS (47 tests + five CSV cuts)
+VERIFY_EXIT=0

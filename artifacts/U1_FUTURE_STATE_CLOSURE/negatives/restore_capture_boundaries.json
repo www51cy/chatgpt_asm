@@ -1,0 +1,26 @@
+{
+  "fixture": "ENGINEERING_FIXTURE",
+  "profile": "U1/G14-J/historical-bootstrap-path-b",
+  "checks": {
+    "C9_capture_rejection_matrix": {
+      "status": "PASS",
+      "outcomes": {
+        "fresh_between_ticks": "ACCEPTED",
+        "while_stepping": "REFUSED:RuntimeError",
+        "after_failed_tick_ran": "REFUSED:RuntimeError",
+        "empty_run_id": "REFUSED:ValueError"
+      }
+    },
+    "C9_restore_failure_after_mutation": {
+      "status": "PASS",
+      "raised": "ValueError: restored profile differs from checkpoint",
+      "fresh_capacity": 3,
+      "tampered_capacity": 4,
+      "target_capacity_after_failure": 4,
+      "target_next_tick_after_failure": 5,
+      "atomic_rollback": false,
+      "declared_semantics": "non-atomic restore; discard target on failure"
+    }
+  },
+  "overall": "PASS"
+}

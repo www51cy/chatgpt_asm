@@ -156,6 +156,34 @@ def _file_sha(path):
     return h.hexdigest()
 
 
+def _segment_row_stats(path):
+    """Return ((from_next_tick, to_next_tick), row_count) for a delta segment.
+
+    Raises if the segment mixes tick groups or the header is not DELTA_FIELDS.
+    Used to cross-check manifest metadata against the SHA-bound file content.
+    """
+    pair, count = None, 0
+    old_limit = csv.field_size_limit()
+    csv.field_size_limit(min(sys.maxsize, 256 * 1024 * 1024))
+    try:
+        with Path(path).open("r", encoding="utf-8-sig", newline="") as stream:
+            reader = csv.DictReader(stream)
+            if tuple(reader.fieldnames or ()) != DELTA_FIELDS:
+                raise ValueError(f"delta schema mismatch: {path}")
+            for row in reader:
+                current = (int(row["from_next_tick"]), int(row["to_next_tick"]))
+                if pair is None:
+                    pair = current
+                elif current != pair:
+                    raise ValueError(f"delta segment mixes tick groups: {path}")
+                count += 1
+    finally:
+        csv.field_size_limit(old_limit)
+    if pair is None:
+        raise ValueError(f"delta segment has no rows: {path}")
+    return pair, count
+
+
 class IncrementalCheckpointWriter:
     """Write one full checkpoint per interval and bounded delta CSV segments."""
     def __init__(self, directory, *, checkpoint_every: int = 1000, flush_every: int = 1):
@@ -367,6 +395,8 @@ def replay_from_manifest(directory, *, checkpoint_index: int = 0):
     checkpoint_envelope = read_checkpoint(checkpoint_path)
     if checkpoint_envelope["payload"]["next_tick"] != checkpoint["next_tick"]:
         raise ValueError("manifest checkpoint boundary does not match checkpoint payload")
+    if checkpoint_envelope["payload"].get("run_id") != manifest.get("run_id"):
+        raise ValueError("manifest run_id does not match checkpoint payload run_id")
     segments = [item for item in manifest["segments"]
                 if item["from_next_tick"] >= checkpoint["next_tick"]]
     segments.sort(key=lambda item: item["from_next_tick"])
@@ -380,8 +410,16 @@ def replay_from_manifest(directory, *, checkpoint_index: int = 0):
         path = directory / item["file"]
         if _file_sha(path) != item["sha256"]:
             raise ValueError("delta segment SHA256 mismatch")
+        pair, rows = _segment_row_stats(path)
+        if pair != (item["from_next_tick"], item["to_next_tick"]):
+            raise ValueError("manifest segment endpoints disagree with delta file content")
+        if rows != item["rows"]:
+            raise ValueError("manifest segment row count disagrees with delta file content")
         paths.append(path)
         expected_start = item["to_next_tick"]
     if expected_start != manifest["current_next_tick"]:
         raise ValueError("manifest current boundary does not match complete checkpoint/delta history")
-    return replay_incremental(checkpoint_path, paths)
+    result = replay_incremental(checkpoint_path, paths)
+    if result["payload"]["next_tick"] != manifest["current_next_tick"]:
+        raise ValueError("reconstructed final boundary does not match manifest current_next_tick")
+    return result

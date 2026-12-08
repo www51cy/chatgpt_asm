@@ -1,0 +1,488 @@
+{
+  "contract_path": "science/U1_PHASE_STATE_CONTRACT.json",
+  "contract_version": "u1-phase-state-v1.1",
+  "input_head": "6a7a4bf6d957ab455c2b7a7add3d3e54e324915c",
+  "stage_count": 41,
+  "blockers": [
+    "C0.init",
+    "C0.local",
+    "C6.write",
+    "C6.live_child",
+    "C8.seal",
+    "C9.capture",
+    "C9.restore",
+    "C9.delta"
+  ],
+  "source_repoint_required": [
+    "engineering/interfaces/incremental_checkpoint.py"
+  ],
+  "checks": [
+    {
+      "check": "stage_ids_41_unique_in_order",
+      "status": "PASS",
+      "ok": true,
+      "detail": {
+        "count": 41,
+        "unique": 41,
+        "missing": [],
+        "extra": []
+      }
+    },
+    {
+      "check": "required_stage_fields_present",
+      "status": "PASS",
+      "ok": true,
+      "detail": {
+        "missing": []
+      }
+    },
+    {
+      "check": "source_refs_resolve",
+      "status": "PASS",
+      "ok": true,
+      "detail": {
+        "total_refs": 378,
+        "unique_paths": 20,
+        "missing": []
+      }
+    },
+    {
+      "check": "source_refs_identity",
+      "status": "OPEN",
+      "ok": false,
+      "detail": {
+        "total_refs": 378,
+        "unique_paths": 20,
+        "missing": [],
+        "blob_mismatches": [
+          {
+            "path": "engineering/interfaces/incremental_checkpoint.py",
+            "expected": "96a5d7448e6caa431b4e44a4e64e44c64912ed65",
+            "actual": "3a8e6c2f850c342b61ef2056994c4187070d0080"
+          },
+          {
+            "path": "engineering/interfaces/incremental_checkpoint.py",
+            "expected": "96a5d7448e6caa431b4e44a4e64e44c64912ed65",
+            "actual": "3a8e6c2f850c342b61ef2056994c4187070d0080"
+          },
+          {
+            "path": "engineering/interfaces/incremental_checkpoint.py",
+            "expected": "96a5d7448e6caa431b4e44a4e64e44c64912ed65",
+            "actual": "3a8e6c2f850c342b61ef2056994c4187070d0080"
+          },
+          {
+            "path": "engineering/interfaces/incremental_checkpoint.py",
+            "expected": "96a5d7448e6caa431b4e44a4e64e44c64912ed65",
+            "actual": "3a8e6c2f850c342b61ef2056994c4187070d0080"
+          },
+          {
+            "path": "engineering/interfaces/incremental_checkpoint.py",
+            "expected": "96a5d7448e6caa431b4e44a4e64e44c64912ed65",
+            "actual": "3a8e6c2f850c342b61ef2056994c4187070d0080"
+          },
+          {
+            "path": "engineering/interfaces/incremental_checkpoint.py",
+            "expected": "96a5d7448e6caa431b4e44a4e64e44c64912ed65",
+            "actual": "3a8e6c2f850c342b61ef2056994c4187070d0080"
+          },
+          {
+            "path": "engineering/interfaces/incremental_checkpoint.py",
+            "expected": "96a5d7448e6caa431b4e44a4e64e44c64912ed65",
+            "actual": "3a8e6c2f850c342b61ef2056994c4187070d0080"
+          }
+        ]
+      }
+    },
+    {
+      "check": "symbol_tokens_present",
+      "status": "PASS",
+      "ok": true,
+      "detail": {
+        "absent": []
+      }
+    },
+    {
+      "check": "classification_keys_present",
+      "status": "PASS",
+      "ok": true,
+      "detail": {
+        "missing": [],
+        "keys": [
+          "X_dyn",
+          "X_api",
+          "Y_future_control",
+          "Y_identity",
+          "Y_records",
+          "inert",
+          "UNKNOWN"
+        ]
+      }
+    },
+    {
+      "check": "C0_init_write_set_exhaustive_or_summary",
+      "status": "OPEN",
+      "ok": false,
+      "detail": {
+        "writes": [
+          "initial_state",
+          "input_law",
+          "reference",
+          "_input_tape",
+          "step_fn",
+          "nodes",
+          "nextid",
+          "configuration"
+        ],
+        "missing_foundational": [
+          "alloc_band",
+          "events",
+          "founders",
+          "ledgers",
+          "parent_map",
+          "provenance",
+          "removed",
+          "rng",
+          "trace"
+        ],
+        "marked_summary": false,
+        "note": "Bootstrap __init__ spans all MRO layers; 8 fields are not the full write set. Must expand or mark as transitive summary."
+      }
+    },
+    {
+      "check": "C0_local_keeps_b_in_input_class",
+      "status": "OPEN",
+      "ok": false,
+      "detail": {
+        "read_fields": [
+          "c[0:7]",
+          "w[0:7]",
+          "ch"
+        ],
+        "note": "law.local uses (1<<b)*w[i]; sufficient class is (n mod 2187, b). Contract reads opaque 'ch'; residue alone is insufficient."
+      }
+    },
+    {
+      "check": "C6_write_reads_old_max_nodes_and_len_nodes",
+      "status": "OPEN",
+      "ok": false,
+      "detail": {
+        "reads": [
+          "u.ptr",
+          "u.reg",
+          "u.child",
+          "nodes",
+          "local.arg",
+          "target.mem[u.ptr]",
+          "mode",
+          "u.gen",
+          "u.pc",
+          "active_steps",
+          "faults"
+        ],
+        "writes": [
+          "target.mem[u.ptr]",
+          "u.pc",
+          "u.fault",
+          "faults",
+          "active_steps",
+          "max_nodes",
+          "selfwrites_all",
+          "provenance"
+        ],
+        "writes_max_nodes": true
+      }
+    },
+    {
+      "check": "C8_seal_reads_old_max_nodes_and_len_nodes",
+      "status": "OPEN",
+      "ok": false,
+      "detail": {
+        "reads": [
+          "u.child",
+          "nodes",
+          "child.mem[0:92]",
+          "child.live",
+          "child.gen",
+          "child.uid",
+          "alloc_band",
+          "u.pc",
+          "active_steps",
+          "faults"
+        ],
+        "writes": [
+          "child.live",
+          "child.born",
+          "u.pc",
+          "u.fault",
+          "faults",
+          "active_steps",
+          "max_nodes",
+          "events",
+          "seal_band"
+        ],
+        "writes_max_nodes": true
+      }
+    },
+    {
+      "check": "C6_live_child_analysis_not_fact_static",
+      "status": "OPEN",
+      "ok": false,
+      "detail": {
+        "misclassified_fact_static": [
+          "target.live",
+          "local.runnable",
+          "local.slot_index"
+        ],
+        "note": "target.live/runnable/slot_index are analysis predicates, not direct Pool WRITE reads."
+      }
+    },
+    {
+      "check": "C9_capture_guard_unambiguous",
+      "status": "OPEN",
+      "ok": false,
+      "detail": {
+        "guards": "not stepping or ran; supported fields and types",
+        "note": "Actual code requires NOT stepping AND NOT ran (capture_checkpoint raises on either)."
+      }
+    },
+    {
+      "check": "C9_restore_declares_failure_semantics",
+      "status": "OPEN",
+      "ok": false,
+      "detail": {
+        "guards": "hash/class/MRO/profile/type checks; tape SHA and cursor separately checked; fresh is convention not next_tick==0 check",
+        "note": "restore mutates pool.__dict__ then runs post-checks; failure does not roll back. Must declare 'discard target on failure'."
+      }
+    },
+    {
+      "check": "C9_delta_replay_checks_manifest_semantics",
+      "status": "PASS",
+      "ok": true,
+      "detail": {
+        "manifest_runid_crosscheck": true,
+        "segment_rows_crosscheck": true,
+        "final_current_next_tick_crosscheck": true,
+        "note": "See negative fixture evidence; pre-fix replay accepted a manifest whose declared endpoints/rows/run_id disagree with the actual delta rows."
+      }
+    }
+  ],
+  "open_checks": [
+    "source_refs_identity",
+    "C0_init_write_set_exhaustive_or_summary",
+    "C0_local_keeps_b_in_input_class",
+    "C6_write_reads_old_max_nodes_and_len_nodes",
+    "C8_seal_reads_old_max_nodes_and_len_nodes",
+    "C6_live_child_analysis_not_fact_static",
+    "C9_capture_guard_unambiguous",
+    "C9_restore_declares_failure_semantics"
+  ],
+  "acceptance_matrix": [
+    {
+      "id": "C0.init",
+      "d_verdict": "BLOCKER",
+      "targeted_check": "OPEN"
+    },
+    {
+      "id": "C0.law",
+      "d_verdict": "PASS",
+      "targeted_check": "none"
+    },
+    {
+      "id": "C0.local",
+      "d_verdict": "BLOCKER",
+      "targeted_check": "OPEN"
+    },
+    {
+      "id": "C0.mix",
+      "d_verdict": "PASS",
+      "targeted_check": "none"
+    },
+    {
+      "id": "C0.encode",
+      "d_verdict": "PASS",
+      "targeted_check": "none"
+    },
+    {
+      "id": "C1.ttl",
+      "d_verdict": "PASS",
+      "targeted_check": "none"
+    },
+    {
+      "id": "C1.order",
+      "d_verdict": "CONDITIONAL",
+      "targeted_check": "none"
+    },
+    {
+      "id": "C2.batch",
+      "d_verdict": "CONDITIONAL",
+      "targeted_check": "none"
+    },
+    {
+      "id": "C2.explore",
+      "d_verdict": "CONDITIONAL",
+      "targeted_check": "none"
+    },
+    {
+      "id": "C2.entry",
+      "d_verdict": "CONDITIONAL",
+      "targeted_check": "none"
+    },
+    {
+      "id": "C2.key",
+      "d_verdict": "PASS",
+      "targeted_check": "none"
+    },
+    {
+      "id": "C2.fullkey",
+      "d_verdict": "PASS",
+      "targeted_check": "none"
+    },
+    {
+      "id": "C2.block",
+      "d_verdict": "PASS",
+      "targeted_check": "none"
+    },
+    {
+      "id": "C2.gate",
+      "d_verdict": "PASS",
+      "targeted_check": "none"
+    },
+    {
+      "id": "C2.veto",
+      "d_verdict": "CONDITIONAL",
+      "targeted_check": "none"
+    },
+    {
+      "id": "C3.slot",
+      "d_verdict": "PASS",
+      "targeted_check": "none"
+    },
+    {
+      "id": "C3.fetch",
+      "d_verdict": "CONDITIONAL",
+      "targeted_check": "none"
+    },
+    {
+      "id": "C3.normalize",
+      "d_verdict": "PASS",
+      "targeted_check": "none"
+    },
+    {
+      "id": "C3.dispatch",
+      "d_verdict": "PASS",
+      "targeted_check": "none"
+    },
+    {
+      "id": "C3.invalid",
+      "d_verdict": "CONDITIONAL",
+      "targeted_check": "none"
+    },
+    {
+      "id": "C4.next",
+      "d_verdict": "PASS",
+      "targeted_check": "none"
+    },
+    {
+      "id": "C4.branch",
+      "d_verdict": "PASS",
+      "targeted_check": "none"
+    },
+    {
+      "id": "C4.read",
+      "d_verdict": "CONDITIONAL",
+      "targeted_check": "none"
+    },
+    {
+      "id": "C4.load",
+      "d_verdict": "CONDITIONAL",
+      "targeted_check": "none"
+    },
+    {
+      "id": "C4.halt",
+      "d_verdict": "CONDITIONAL",
+      "targeted_check": "none"
+    },
+    {
+      "id": "C5.reuse",
+      "d_verdict": "PASS",
+      "targeted_check": "none"
+    },
+    {
+      "id": "C5.alloc",
+      "d_verdict": "CONDITIONAL",
+      "targeted_check": "none"
+    },
+    {
+      "id": "C6.write",
+      "d_verdict": "BLOCKER",
+      "targeted_check": "OPEN"
+    },
+    {
+      "id": "C6.live_child",
+      "d_verdict": "BLOCKER",
+      "targeted_check": "OPEN"
+    },
+    {
+      "id": "C7.trace",
+      "d_verdict": "CONDITIONAL",
+      "targeted_check": "none"
+    },
+    {
+      "id": "C7.consume",
+      "d_verdict": "PASS",
+      "targeted_check": "none"
+    },
+    {
+      "id": "C7.wrap",
+      "d_verdict": "PASS",
+      "targeted_check": "none"
+    },
+    {
+      "id": "C8.seal",
+      "d_verdict": "BLOCKER",
+      "targeted_check": "OPEN"
+    },
+    {
+      "id": "C8.snapshot",
+      "d_verdict": "PASS",
+      "targeted_check": "none"
+    },
+    {
+      "id": "C9.step",
+      "d_verdict": "PASS",
+      "targeted_check": "none"
+    },
+    {
+      "id": "C9.exception",
+      "d_verdict": "CONDITIONAL",
+      "targeted_check": "none"
+    },
+    {
+      "id": "C9.run",
+      "d_verdict": "PASS",
+      "targeted_check": "none"
+    },
+    {
+      "id": "C9.observe",
+      "d_verdict": "CONDITIONAL",
+      "targeted_check": "none"
+    },
+    {
+      "id": "C9.capture",
+      "d_verdict": "BLOCKER",
+      "targeted_check": "OPEN"
+    },
+    {
+      "id": "C9.restore",
+      "d_verdict": "BLOCKER",
+      "targeted_check": "OPEN"
+    },
+    {
+      "id": "C9.delta",
+      "d_verdict": "BLOCKER",
+      "targeted_check": "PASS"
+    }
+  ],
+  "status": "CONDITIONAL_OPEN",
+  "note": "Static structural validation only; no machine run, no semantic completeness proof. OPEN checks require C revision or, for C9.delta, an engineering manifest-check fix."
+}

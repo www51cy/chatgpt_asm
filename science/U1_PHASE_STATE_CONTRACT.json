@@ -1,0 +1,4350 @@
+{
+  "contract_version": "u1-phase-state-v1.1",
+  "input_head": "6a7a4bf6d957ab455c2b7a7add3d3e54e324915c",
+  "role": "C",
+  "profile": "historical-bootstrap-path-b",
+  "source_pin": "510d1520f",
+  "math_blob": "3dc4d4a0f744e0e2f595786840d995700f20a969",
+  "scope": "BootstrapPool exact default mechanisms; historical candidate default; reference and widened distinct explicit selections, not dynamically validated here",
+  "classification": {
+    "X_dyn": [
+      "nodes.uid",
+      "nodes.parent",
+      "nodes.mem",
+      "nodes.born",
+      "nodes.live",
+      "nodes.pc",
+      "nodes.ptr",
+      "nodes.reg",
+      "nodes.child",
+      "nodes.halt",
+      "nodes.fault",
+      "nodes",
+      "nextid",
+      "capacity",
+      "ttl",
+      "t",
+      "_input_tape",
+      "step_fn",
+      "configuration",
+      "reg_source",
+      "copy_checks[checked:]",
+      "checked",
+      "validated",
+      "leases"
+    ],
+    "X_api": [
+      "_next_tick",
+      "_ran",
+      "_stepping",
+      "budget"
+    ],
+    "Y_future_control": [
+      "nodes.gen",
+      "parent_map",
+      "alloc_band",
+      "full_seen",
+      "all counter values needed for future cumulative output",
+      "generic_writes.length"
+    ],
+    "Y_identity": [
+      "founders",
+      "initial_state",
+      "initial_program",
+      "input_law",
+      "reference",
+      "input_tape_sha256",
+      "profile_record",
+      "MRO",
+      "source pin",
+      "budget",
+      "scheduler_seed"
+    ],
+    "Y_records": [
+      "events",
+      "provenance",
+      "branches",
+      "denials",
+      "faults",
+      "allocation_attempts",
+      "active_steps",
+      "max_nodes",
+      "removed",
+      "selfwrites_all",
+      "seal_band",
+      "full_snapshots",
+      "generic_writes",
+      "generic_triggers",
+      "skipped_isa",
+      "generic_changed",
+      "generic_program_changes",
+      "revivals",
+      "entries",
+      "exploration_entries",
+      "wraps",
+      "validated",
+      "leases",
+      "blocks",
+      "checked",
+      "trace",
+      "reg_source",
+      "copy_checks",
+      "reused",
+      "pair_checked",
+      "soft_events",
+      "flow_events"
+    ],
+    "inert": [
+      "pair_checked",
+      "rng under uid",
+      "boundary_flag branch",
+      "wrap_missing branch",
+      "exploration_entry mutation",
+      "skipped_isa"
+    ],
+    "UNKNOWN": [
+      "other MRO or hooks",
+      "arbitrary alias preservation",
+      "all external consumers",
+      "exact reachable set",
+      "natural postbirth write witness"
+    ]
+  },
+  "sequence": [
+    "C9.step entry",
+    "C0",
+    "C1",
+    "C2 entire batch",
+    "for each frozen runnable UID: C3 prefetch/dispatch → special C4 or C7.trace pre-yield → C5/C4/C6/C8 → C7.trace post-yield → C7.consume → C7.wrap → C3 soft handling",
+    "C8.snapshot",
+    "C9.observe post_tick",
+    "C9.step success cursor increment"
+  ],
+  "stages": [
+    {
+      "id": "C0.init",
+      "stage": "C0",
+      "after": "construction",
+      "source": {
+        "path": "bases/U1/G14J/source/asm_core/bootstrap.py",
+        "blob": "e2d04ef938c438e3a9f7cc3fb62a657cfd6f24a8"
+      },
+      "symbol": "BootstrapPool.__init__",
+      "call_path": "construction → BootstrapPool.__init__",
+      "read_set": [
+        {
+          "field": "state",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/bootstrap.py",
+            "blob": "e2d04ef938c438e3a9f7cc3fb62a657cfd6f24a8"
+          },
+          "symbol": "BootstrapPool.__init__",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "input_tape",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/bootstrap.py",
+            "blob": "e2d04ef938c438e3a9f7cc3fb62a657cfd6f24a8"
+          },
+          "symbol": "BootstrapPool.__init__",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "budget",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/bootstrap.py",
+            "blob": "e2d04ef938c438e3a9f7cc3fb62a657cfd6f24a8"
+          },
+          "symbol": "BootstrapPool.__init__",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "input_law",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/bootstrap.py",
+            "blob": "e2d04ef938c438e3a9f7cc3fb62a657cfd6f24a8"
+          },
+          "symbol": "BootstrapPool.__init__",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "reference",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/bootstrap.py",
+            "blob": "e2d04ef938c438e3a9f7cc3fb62a657cfd6f24a8"
+          },
+          "symbol": "BootstrapPool.__init__",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "capacity",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/bootstrap.py",
+            "blob": "e2d04ef938c438e3a9f7cc3fb62a657cfd6f24a8"
+          },
+          "symbol": "BootstrapPool.__init__",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "ttl",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/bootstrap.py",
+            "blob": "e2d04ef938c438e3a9f7cc3fb62a657cfd6f24a8"
+          },
+          "symbol": "BootstrapPool.__init__",
+          "evidence": "FACT_STATIC"
+        }
+      ],
+      "write_set": [
+        {
+          "field": "initial_state",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/bootstrap.py",
+            "blob": "e2d04ef938c438e3a9f7cc3fb62a657cfd6f24a8"
+          },
+          "symbol": "BootstrapPool.__init__",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "input_law",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/bootstrap.py",
+            "blob": "e2d04ef938c438e3a9f7cc3fb62a657cfd6f24a8"
+          },
+          "symbol": "BootstrapPool.__init__",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "reference",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/bootstrap.py",
+            "blob": "e2d04ef938c438e3a9f7cc3fb62a657cfd6f24a8"
+          },
+          "symbol": "BootstrapPool.__init__",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "_input_tape",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/bootstrap.py",
+            "blob": "e2d04ef938c438e3a9f7cc3fb62a657cfd6f24a8"
+          },
+          "symbol": "BootstrapPool.__init__",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "step_fn",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/bootstrap.py",
+            "blob": "e2d04ef938c438e3a9f7cc3fb62a657cfd6f24a8"
+          },
+          "symbol": "BootstrapPool.__init__",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "nodes",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/bootstrap.py",
+            "blob": "e2d04ef938c438e3a9f7cc3fb62a657cfd6f24a8"
+          },
+          "symbol": "BootstrapPool.__init__",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "nextid",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/bootstrap.py",
+            "blob": "e2d04ef938c438e3a9f7cc3fb62a657cfd6f24a8"
+          },
+          "symbol": "BootstrapPool.__init__",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "configuration",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/bootstrap.py",
+            "blob": "e2d04ef938c438e3a9f7cc3fb62a657cfd6f24a8"
+          },
+          "symbol": "BootstrapPool.__init__",
+          "evidence": "FACT_STATIC"
+        }
+      ],
+      "guards": "historical/candidate default; reference selects reference_step; widened explicit separate law; validated scalar tape covers budget",
+      "outputs": "single founder, blank program; default 乙丙丁甲 tape",
+      "side_effects": "constructor initializes all Pool and MRO containers",
+      "evidence": "FACT_STATIC",
+      "unknown": []
+    },
+    {
+      "id": "C0.law",
+      "stage": "C0",
+      "after": "FairPool._step",
+      "source": {
+        "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+        "blob": "3977419428dd35781f2e7ff950044406332961ae"
+      },
+      "symbol": "Pool._update_states",
+      "call_path": "FairPool._step → Pool._update_states",
+      "read_set": [
+        {
+          "field": "nodes",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._update_states",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "nodes[*].live",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._update_states",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "nodes[*].mem[0:48]",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._update_states",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "_input_tape",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._update_states",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "t",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._update_states",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "step_fn",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._update_states",
+          "evidence": "FACT_STATIC"
+        }
+      ],
+      "write_set": [
+        {
+          "field": "nodes[live].mem[0:48]",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._update_states",
+          "evidence": "FACT_STATIC"
+        }
+      ],
+      "guards": "live only; tape[t] or Pool fallback",
+      "outputs": "48 trits per live node",
+      "side_effects": "halt/fault live still updated",
+      "evidence": "FACT_STATIC",
+      "unknown": []
+    },
+    {
+      "id": "C0.local",
+      "stage": "C0",
+      "after": "Pool._update_states → historical candidate_step",
+      "source": {
+        "path": "bases/U1/G14J/source/asm_core/_bootstrap/law.py",
+        "blob": "e40f71a107e5f806671a332a9c101afcc499863c"
+      },
+      "symbol": "local",
+      "call_path": "Pool._update_states → historical candidate_step → local",
+      "read_set": [
+        {
+          "field": "c[0:7]",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/law.py",
+            "blob": "e40f71a107e5f806671a332a9c101afcc499863c"
+          },
+          "symbol": "local",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "w[0:7]",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/law.py",
+            "blob": "e40f71a107e5f806671a332a9c101afcc499863c"
+          },
+          "symbol": "local",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "ch",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/law.py",
+            "blob": "e40f71a107e5f806671a332a9c101afcc499863c"
+          },
+          "symbol": "local",
+          "evidence": "FACT_STATIC"
+        }
+      ],
+      "write_set": [
+        {
+          "field": "local.nc",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/law.py",
+            "blob": "e40f71a107e5f806671a332a9c101afcc499863c"
+          },
+          "symbol": "local",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "local.nw",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/law.py",
+            "blob": "e40f71a107e5f806671a332a9c101afcc499863c"
+          },
+          "symbol": "local",
+          "evidence": "FACT_STATIC"
+        }
+      ],
+      "guards": "legal trits and Unicode scalar",
+      "outputs": "14 trits; n,b=encode_char; residue n mod 2187 sufficient",
+      "side_effects": "pure arithmetic",
+      "evidence": "FACT_STATIC",
+      "unknown": []
+    },
+    {
+      "id": "C0.mix",
+      "stage": "C0",
+      "after": "Pool._update_states → step_fn",
+      "source": {
+        "path": "bases/U1/G14J/source/asm_core/_bootstrap/state.py",
+        "blob": "722d96759edaeddd51686809b99d261b1abdeff9"
+      },
+      "symbol": "candidate_step",
+      "call_path": "Pool._update_states → step_fn → candidate_step",
+      "read_set": [
+        {
+          "field": "sections[0:3]",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/state.py",
+            "blob": "722d96759edaeddd51686809b99d261b1abdeff9"
+          },
+          "symbol": "candidate_step",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "selector[0:3]",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/state.py",
+            "blob": "722d96759edaeddd51686809b99d261b1abdeff9"
+          },
+          "symbol": "candidate_step",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "rule[0:3]",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/state.py",
+            "blob": "722d96759edaeddd51686809b99d261b1abdeff9"
+          },
+          "symbol": "candidate_step",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "ch",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/state.py",
+            "blob": "722d96759edaeddd51686809b99d261b1abdeff9"
+          },
+          "symbol": "candidate_step",
+          "evidence": "FACT_STATIC"
+        }
+      ],
+      "write_set": [
+        {
+          "field": "local.snap",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/state.py",
+            "blob": "722d96759edaeddd51686809b99d261b1abdeff9"
+          },
+          "symbol": "candidate_step",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "local.out",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/state.py",
+            "blob": "722d96759edaeddd51686809b99d261b1abdeff9"
+          },
+          "symbol": "candidate_step",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "local.newr",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/state.py",
+            "blob": "722d96759edaeddd51686809b99d261b1abdeff9"
+          },
+          "symbol": "candidate_step",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "local.nt",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/state.py",
+            "blob": "722d96759edaeddd51686809b99d261b1abdeff9"
+          },
+          "symbol": "candidate_step",
+          "evidence": "FACT_STATIC"
+        }
+      ],
+      "guards": "three sections, historical law",
+      "outputs": "48-trit result via flat; cross-section donor mixing",
+      "side_effects": "no global mutation",
+      "evidence": "FACT_STATIC",
+      "unknown": []
+    },
+    {
+      "id": "C0.encode",
+      "stage": "C0",
+      "after": "law.local",
+      "source": {
+        "path": "bases/U1/G14J/source/asm_core/_bootstrap/input_domain.py",
+        "blob": "f1e25d8575714d5eaf9da4e199d9763e36a8b5e3"
+      },
+      "symbol": "encode_char",
+      "call_path": "law.local → encode_char",
+      "read_set": [
+        {
+          "field": "ch",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/input_domain.py",
+            "blob": "f1e25d8575714d5eaf9da4e199d9763e36a8b5e3"
+          },
+          "symbol": "encode_char",
+          "evidence": "FACT_STATIC"
+        }
+      ],
+      "write_set": [],
+      "guards": "single scalar UTF-8 encodable",
+      "outputs": "big-endian integer n, bit length b",
+      "side_effects": "none",
+      "evidence": "FACT_STATIC",
+      "unknown": []
+    },
+    {
+      "id": "C1.ttl",
+      "stage": "C1",
+      "after": "after C0",
+      "source": {
+        "path": "bases/U1/G14J/source/asm_core/_bootstrap/fairpool.py",
+        "blob": "24cbf49e91736e172f84674b564ba87dd7e52341"
+      },
+      "symbol": "FairPool._step",
+      "call_path": "after C0 → FairPool._step",
+      "read_set": [
+        {
+          "field": "t",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/fairpool.py",
+            "blob": "24cbf49e91736e172f84674b564ba87dd7e52341"
+          },
+          "symbol": "FairPool._step",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "ttl",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/fairpool.py",
+            "blob": "24cbf49e91736e172f84674b564ba87dd7e52341"
+          },
+          "symbol": "FairPool._step",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "nodes",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/fairpool.py",
+            "blob": "24cbf49e91736e172f84674b564ba87dd7e52341"
+          },
+          "symbol": "FairPool._step",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "nodes[*].born",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/fairpool.py",
+            "blob": "24cbf49e91736e172f84674b564ba87dd7e52341"
+          },
+          "symbol": "FairPool._step",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "nodes[*].gen",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/fairpool.py",
+            "blob": "24cbf49e91736e172f84674b564ba87dd7e52341"
+          },
+          "symbol": "FairPool._step",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "nodes[*].live",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/fairpool.py",
+            "blob": "24cbf49e91736e172f84674b564ba87dd7e52341"
+          },
+          "symbol": "FairPool._step",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "nodes[*].halt",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/fairpool.py",
+            "blob": "24cbf49e91736e172f84674b564ba87dd7e52341"
+          },
+          "symbol": "FairPool._step",
+          "evidence": "FACT_STATIC"
+        }
+      ],
+      "write_set": [
+        {
+          "field": "nodes",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/fairpool.py",
+            "blob": "24cbf49e91736e172f84674b564ba87dd7e52341"
+          },
+          "symbol": "FairPool._step",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "removed",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/fairpool.py",
+            "blob": "24cbf49e91736e172f84674b564ba87dd7e52341"
+          },
+          "symbol": "FairPool._step",
+          "evidence": "FACT_STATIC"
+        }
+      ],
+      "guards": "ttl != None and t-born>=ttl",
+      "outputs": "removed tuple; surviving nodes",
+      "side_effects": "pending included; stale child/relations retained",
+      "evidence": "FACT_STATIC",
+      "unknown": []
+    },
+    {
+      "id": "C1.order",
+      "stage": "C1",
+      "after": "after TTL via MutationRevivalPool.instruction_order",
+      "source": {
+        "path": "bases/U1/G14J/source/asm_core/_bootstrap/fairpool.py",
+        "blob": "24cbf49e91736e172f84674b564ba87dd7e52341"
+      },
+      "symbol": "FairPool.instruction_order",
+      "call_path": "after TTL via MutationRevivalPool.instruction_order → FairPool.instruction_order",
+      "read_set": [
+        {
+          "field": "nodes.keys",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/fairpool.py",
+            "blob": "24cbf49e91736e172f84674b564ba87dd7e52341"
+          },
+          "symbol": "FairPool.instruction_order",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "scheduler",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/fairpool.py",
+            "blob": "24cbf49e91736e172f84674b564ba87dd7e52341"
+          },
+          "symbol": "FairPool.instruction_order",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "t",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/fairpool.py",
+            "blob": "24cbf49e91736e172f84674b564ba87dd7e52341"
+          },
+          "symbol": "FairPool.instruction_order",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "rng",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/fairpool.py",
+            "blob": "24cbf49e91736e172f84674b564ba87dd7e52341"
+          },
+          "symbol": "FairPool.instruction_order",
+          "evidence": "FACT_STATIC"
+        }
+      ],
+      "write_set": [
+        {
+          "field": "local.order",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/fairpool.py",
+            "blob": "24cbf49e91736e172f84674b564ba87dd7e52341"
+          },
+          "symbol": "FairPool.instruction_order",
+          "evidence": "FACT_STATIC"
+        }
+      ],
+      "guards": "uid fixed",
+      "outputs": "sorted UID list",
+      "side_effects": "RNG inert in fixed profile; shuffle outside scope",
+      "evidence": "FACT_STATIC",
+      "unknown": []
+    },
+    {
+      "id": "C2.batch",
+      "stage": "C2",
+      "after": "after C1.order",
+      "source": {
+        "path": "bases/U1/G14J/source/asm_core/_bootstrap/mutation_revival.py",
+        "blob": "8671fbaabf7cd2091a0da42e23a73f6dcdc45559"
+      },
+      "symbol": "MutationRevivalPool.instruction_order",
+      "call_path": "after C1.order → MutationRevivalPool.instruction_order",
+      "read_set": [
+        {
+          "field": "nodes",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/mutation_revival.py",
+            "blob": "8671fbaabf7cd2091a0da42e23a73f6dcdc45559"
+          },
+          "symbol": "MutationRevivalPool.instruction_order",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "nodes[*].live",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/mutation_revival.py",
+            "blob": "8671fbaabf7cd2091a0da42e23a73f6dcdc45559"
+          },
+          "symbol": "MutationRevivalPool.instruction_order",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "nodes[*].pc",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/mutation_revival.py",
+            "blob": "8671fbaabf7cd2091a0da42e23a73f6dcdc45559"
+          },
+          "symbol": "MutationRevivalPool.instruction_order",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "nodes[*].halt",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/mutation_revival.py",
+            "blob": "8671fbaabf7cd2091a0da42e23a73f6dcdc45559"
+          },
+          "symbol": "MutationRevivalPool.instruction_order",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "nodes[*].fault",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/mutation_revival.py",
+            "blob": "8671fbaabf7cd2091a0da42e23a73f6dcdc45559"
+          },
+          "symbol": "MutationRevivalPool.instruction_order",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "nodes[*].mem[48:92]",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/mutation_revival.py",
+            "blob": "8671fbaabf7cd2091a0da42e23a73f6dcdc45559"
+          },
+          "symbol": "MutationRevivalPool.instruction_order",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "arm",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/mutation_revival.py",
+            "blob": "8671fbaabf7cd2091a0da42e23a73f6dcdc45559"
+          },
+          "symbol": "MutationRevivalPool.instruction_order",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "gate_isa",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/mutation_revival.py",
+            "blob": "8671fbaabf7cd2091a0da42e23a73f6dcdc45559"
+          },
+          "symbol": "MutationRevivalPool.instruction_order",
+          "evidence": "FACT_STATIC"
+        }
+      ],
+      "write_set": [
+        {
+          "field": "local.runnable",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/mutation_revival.py",
+            "blob": "8671fbaabf7cd2091a0da42e23a73f6dcdc45559"
+          },
+          "symbol": "MutationRevivalPool.instruction_order",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "nodes[*].pc",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/mutation_revival.py",
+            "blob": "8671fbaabf7cd2091a0da42e23a73f6dcdc45559"
+          },
+          "symbol": "MutationRevivalPool.instruction_order",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "nodes[*].halt",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/mutation_revival.py",
+            "blob": "8671fbaabf7cd2091a0da42e23a73f6dcdc45559"
+          },
+          "symbol": "MutationRevivalPool.instruction_order",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "nodes[*].fault",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/mutation_revival.py",
+            "blob": "8671fbaabf7cd2091a0da42e23a73f6dcdc45559"
+          },
+          "symbol": "MutationRevivalPool.instruction_order",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "revivals",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/mutation_revival.py",
+            "blob": "8671fbaabf7cd2091a0da42e23a73f6dcdc45559"
+          },
+          "symbol": "MutationRevivalPool.instruction_order",
+          "evidence": "FACT_STATIC"
+        }
+      ],
+      "guards": "skip absent/pending; dormant and program changed revives; simultaneous includes every surviving live node even dormant",
+      "outputs": "frozen runnable list after all gates",
+      "side_effects": "no new birth admitted to list during ISA",
+      "evidence": "FACT_STATIC",
+      "unknown": []
+    },
+    {
+      "id": "C2.explore",
+      "stage": "C2",
+      "after": "MutationRevivalPool.instruction_order → self._gate_node",
+      "source": {
+        "path": "bases/U1/G14J/source/asm_core/_bootstrap/exploration_entry.py",
+        "blob": "9b55afd454af945c9df252fb93a23c9ea022c37b"
+      },
+      "symbol": "ExplorationEntryPool._gate_node",
+      "call_path": "MutationRevivalPool.instruction_order → self._gate_node → ExplorationEntryPool._gate_node",
+      "read_set": [
+        {
+          "field": "nodes",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/exploration_entry.py",
+            "blob": "9b55afd454af945c9df252fb93a23c9ea022c37b"
+          },
+          "symbol": "ExplorationEntryPool._gate_node",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "u.child",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/exploration_entry.py",
+            "blob": "9b55afd454af945c9df252fb93a23c9ea022c37b"
+          },
+          "symbol": "ExplorationEntryPool._gate_node",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "child.live",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/exploration_entry.py",
+            "blob": "9b55afd454af945c9df252fb93a23c9ea022c37b"
+          },
+          "symbol": "ExplorationEntryPool._gate_node",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "child.mem",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/exploration_entry.py",
+            "blob": "9b55afd454af945c9df252fb93a23c9ea022c37b"
+          },
+          "symbol": "ExplorationEntryPool._gate_node",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "validated",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/exploration_entry.py",
+            "blob": "9b55afd454af945c9df252fb93a23c9ea022c37b"
+          },
+          "symbol": "ExplorationEntryPool._gate_node",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "exploration_entry",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/exploration_entry.py",
+            "blob": "9b55afd454af945c9df252fb93a23c9ea022c37b"
+          },
+          "symbol": "ExplorationEntryPool._gate_node",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "u.pc",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/exploration_entry.py",
+            "blob": "9b55afd454af945c9df252fb93a23c9ea022c37b"
+          },
+          "symbol": "ExplorationEntryPool._gate_node",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "u.halt",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/exploration_entry.py",
+            "blob": "9b55afd454af945c9df252fb93a23c9ea022c37b"
+          },
+          "symbol": "ExplorationEntryPool._gate_node",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "u.fault",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/exploration_entry.py",
+            "blob": "9b55afd454af945c9df252fb93a23c9ea022c37b"
+          },
+          "symbol": "ExplorationEntryPool._gate_node",
+          "evidence": "FACT_STATIC"
+        }
+      ],
+      "write_set": [],
+      "guards": "exploration_entry=false; validated_incomplete still evaluated",
+      "outputs": "delegated gate result",
+      "side_effects": "no PC change in fixed profile",
+      "evidence": "FACT_STATIC",
+      "unknown": []
+    },
+    {
+      "id": "C2.entry",
+      "stage": "C2",
+      "after": "ExplorationEntryPool._gate_node → super",
+      "source": {
+        "path": "bases/U1/G14J/source/asm_core/_bootstrap/completion_entry.py",
+        "blob": "f4200cbb11b841aa47d896d257a743f298722b81"
+      },
+      "symbol": "CompletionEntryPool._gate_node",
+      "call_path": "ExplorationEntryPool._gate_node → super → CompletionEntryPool._gate_node",
+      "read_set": [
+        {
+          "field": "completion_entry",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/completion_entry.py",
+            "blob": "f4200cbb11b841aa47d896d257a743f298722b81"
+          },
+          "symbol": "CompletionEntryPool._gate_node",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "u.pc",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/completion_entry.py",
+            "blob": "f4200cbb11b841aa47d896d257a743f298722b81"
+          },
+          "symbol": "CompletionEntryPool._gate_node",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "u.halt",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/completion_entry.py",
+            "blob": "f4200cbb11b841aa47d896d257a743f298722b81"
+          },
+          "symbol": "CompletionEntryPool._gate_node",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "u.fault",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/completion_entry.py",
+            "blob": "f4200cbb11b841aa47d896d257a743f298722b81"
+          },
+          "symbol": "CompletionEntryPool._gate_node",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "u.child",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/completion_entry.py",
+            "blob": "f4200cbb11b841aa47d896d257a743f298722b81"
+          },
+          "symbol": "CompletionEntryPool._gate_node",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "nodes",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/completion_entry.py",
+            "blob": "f4200cbb11b841aa47d896d257a743f298722b81"
+          },
+          "symbol": "CompletionEntryPool._gate_node",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "child.live",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/completion_entry.py",
+            "blob": "f4200cbb11b841aa47d896d257a743f298722b81"
+          },
+          "symbol": "CompletionEntryPool._gate_node",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "child.mem",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/completion_entry.py",
+            "blob": "f4200cbb11b841aa47d896d257a743f298722b81"
+          },
+          "symbol": "CompletionEntryPool._gate_node",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "u.mem[48:92]",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/completion_entry.py",
+            "blob": "f4200cbb11b841aa47d896d257a743f298722b81"
+          },
+          "symbol": "CompletionEntryPool._gate_node",
+          "evidence": "FACT_STATIC"
+        }
+      ],
+      "write_set": [
+        {
+          "field": "u.pc",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/completion_entry.py",
+            "blob": "f4200cbb11b841aa47d896d257a743f298722b81"
+          },
+          "symbol": "CompletionEntryPool._gate_node",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "entries",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/completion_entry.py",
+            "blob": "f4200cbb11b841aa47d896d257a743f298722b81"
+          },
+          "symbol": "CompletionEntryPool._gate_node",
+          "evidence": "FACT_STATIC"
+        }
+      ],
+      "guards": "dormant and pending full child; program changed after super",
+      "outputs": "PC=first changed program index//4",
+      "side_effects": "before outer revival",
+      "evidence": "FACT_STATIC",
+      "unknown": []
+    },
+    {
+      "id": "C2.key",
+      "stage": "C2",
+      "after": "gate or fetch → active_key",
+      "source": {
+        "path": "bases/U1/G14J/source/asm_core/_bootstrap/validated_copy_leases.py",
+        "blob": "af88627b210b18614f7db3022916ddf3ad8ecd57"
+      },
+      "symbol": "ValidatedCopyLeases.active_key",
+      "call_path": "gate or fetch → active_key → ValidatedCopyLeases.active_key",
+      "read_set": [
+        {
+          "field": "u.uid",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/validated_copy_leases.py",
+            "blob": "af88627b210b18614f7db3022916ddf3ad8ecd57"
+          },
+          "symbol": "ValidatedCopyLeases.active_key",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "u.child",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/validated_copy_leases.py",
+            "blob": "af88627b210b18614f7db3022916ddf3ad8ecd57"
+          },
+          "symbol": "ValidatedCopyLeases.active_key",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "nodes",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/validated_copy_leases.py",
+            "blob": "af88627b210b18614f7db3022916ddf3ad8ecd57"
+          },
+          "symbol": "ValidatedCopyLeases.active_key",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "child.live",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/validated_copy_leases.py",
+            "blob": "af88627b210b18614f7db3022916ddf3ad8ecd57"
+          },
+          "symbol": "ValidatedCopyLeases.active_key",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "validated",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/validated_copy_leases.py",
+            "blob": "af88627b210b18614f7db3022916ddf3ad8ecd57"
+          },
+          "symbol": "ValidatedCopyLeases.active_key",
+          "evidence": "FACT_STATIC"
+        }
+      ],
+      "write_set": [],
+      "guards": "pair validated, child exists and not live",
+      "outputs": "pair or None",
+      "side_effects": "no mutation",
+      "evidence": "FACT_STATIC",
+      "unknown": []
+    },
+    {
+      "id": "C2.fullkey",
+      "stage": "C2",
+      "after": "active_key → super",
+      "source": {
+        "path": "bases/U1/G14J/source/asm_core/_bootstrap/cyclic_construction.py",
+        "blob": "360cb6d367a1fd0acdb299e8a72c2146eb99d62a"
+      },
+      "symbol": "CyclicConstructionPool.active_key",
+      "call_path": "active_key → super → CyclicConstructionPool.active_key",
+      "read_set": [
+        {
+          "field": "release_on_full",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/cyclic_construction.py",
+            "blob": "360cb6d367a1fd0acdb299e8a72c2146eb99d62a"
+          },
+          "symbol": "CyclicConstructionPool.active_key",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "child.mem",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/cyclic_construction.py",
+            "blob": "360cb6d367a1fd0acdb299e8a72c2146eb99d62a"
+          },
+          "symbol": "CyclicConstructionPool.active_key",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "nodes",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/cyclic_construction.py",
+            "blob": "360cb6d367a1fd0acdb299e8a72c2146eb99d62a"
+          },
+          "symbol": "CyclicConstructionPool.active_key",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "u.child",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/cyclic_construction.py",
+            "blob": "360cb6d367a1fd0acdb299e8a72c2146eb99d62a"
+          },
+          "symbol": "CyclicConstructionPool.active_key",
+          "evidence": "FACT_STATIC"
+        }
+      ],
+      "write_set": [],
+      "guards": "base key truthy and full child",
+      "outputs": "None if full else key",
+      "side_effects": "does not delete leases",
+      "evidence": "FACT_STATIC",
+      "unknown": []
+    },
+    {
+      "id": "C2.block",
+      "stage": "C2",
+      "after": "CompletionEntryPool._gate_node → super",
+      "source": {
+        "path": "bases/U1/G14J/source/asm_core/_bootstrap/validated_copy_leases.py",
+        "blob": "af88627b210b18614f7db3022916ddf3ad8ecd57"
+      },
+      "symbol": "ValidatedCopyLeases._gate_node",
+      "call_path": "CompletionEntryPool._gate_node → super → ValidatedCopyLeases._gate_node",
+      "read_set": [
+        {
+          "field": "protection",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/validated_copy_leases.py",
+            "blob": "af88627b210b18614f7db3022916ddf3ad8ecd57"
+          },
+          "symbol": "ValidatedCopyLeases._gate_node",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "active_key",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/validated_copy_leases.py",
+            "blob": "af88627b210b18614f7db3022916ddf3ad8ecd57"
+          },
+          "symbol": "ValidatedCopyLeases._gate_node",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "leases",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/validated_copy_leases.py",
+            "blob": "af88627b210b18614f7db3022916ddf3ad8ecd57"
+          },
+          "symbol": "ValidatedCopyLeases._gate_node",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "u.mem[0:48]",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/validated_copy_leases.py",
+            "blob": "af88627b210b18614f7db3022916ddf3ad8ecd57"
+          },
+          "symbol": "ValidatedCopyLeases._gate_node",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "u.mem[address]",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/validated_copy_leases.py",
+            "blob": "af88627b210b18614f7db3022916ddf3ad8ecd57"
+          },
+          "symbol": "ValidatedCopyLeases._gate_node",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "t",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/validated_copy_leases.py",
+            "blob": "af88627b210b18614f7db3022916ddf3ad8ecd57"
+          },
+          "symbol": "ValidatedCopyLeases._gate_node",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "u.uid",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/validated_copy_leases.py",
+            "blob": "af88627b210b18614f7db3022916ddf3ad8ecd57"
+          },
+          "symbol": "ValidatedCopyLeases._gate_node",
+          "evidence": "FACT_STATIC"
+        }
+      ],
+      "write_set": [
+        {
+          "field": "blocks",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/validated_copy_leases.py",
+            "blob": "af88627b210b18614f7db3022916ddf3ad8ecd57"
+          },
+          "symbol": "ValidatedCopyLeases._gate_node",
+          "evidence": "FACT_STATIC"
+        }
+      ],
+      "guards": "active key and SHA trigger and leased address and old!=new",
+      "outputs": "False; no bottom gate invocation",
+      "side_effects": "no generic_writes or trigger increment",
+      "evidence": "FACT_STATIC",
+      "unknown": []
+    },
+    {
+      "id": "C2.gate",
+      "stage": "C2",
+      "after": "ValidatedCopyLeases._gate_node → super",
+      "source": {
+        "path": "bases/U1/G14J/source/asm_core/_bootstrap/distributed_gate.py",
+        "blob": "28f9caf467dc5cc781cddef803ba6609c49e3e06"
+      },
+      "symbol": "DistributedGatePool._gate_node",
+      "call_path": "ValidatedCopyLeases._gate_node → super → DistributedGatePool._gate_node",
+      "read_set": [
+        {
+          "field": "u.mem[0:48]",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/distributed_gate.py",
+            "blob": "28f9caf467dc5cc781cddef803ba6609c49e3e06"
+          },
+          "symbol": "DistributedGatePool._gate_node",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "u.mem[address]",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/distributed_gate.py",
+            "blob": "28f9caf467dc5cc781cddef803ba6609c49e3e06"
+          },
+          "symbol": "DistributedGatePool._gate_node",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "u.mem[48:92]",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/distributed_gate.py",
+            "blob": "28f9caf467dc5cc781cddef803ba6609c49e3e06"
+          },
+          "symbol": "DistributedGatePool._gate_node",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "u.uid",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/distributed_gate.py",
+            "blob": "28f9caf467dc5cc781cddef803ba6609c49e3e06"
+          },
+          "symbol": "DistributedGatePool._gate_node",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "u.pc",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/distributed_gate.py",
+            "blob": "28f9caf467dc5cc781cddef803ba6609c49e3e06"
+          },
+          "symbol": "DistributedGatePool._gate_node",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "t",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/distributed_gate.py",
+            "blob": "28f9caf467dc5cc781cddef803ba6609c49e3e06"
+          },
+          "symbol": "DistributedGatePool._gate_node",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "generic_writes.length",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/distributed_gate.py",
+            "blob": "28f9caf467dc5cc781cddef803ba6609c49e3e06"
+          },
+          "symbol": "DistributedGatePool._gate_node",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "generic_triggers",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/distributed_gate.py",
+            "blob": "28f9caf467dc5cc781cddef803ba6609c49e3e06"
+          },
+          "symbol": "DistributedGatePool._gate_node",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "generic_changed",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/distributed_gate.py",
+            "blob": "28f9caf467dc5cc781cddef803ba6609c49e3e06"
+          },
+          "symbol": "DistributedGatePool._gate_node",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "generic_program_changes",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/distributed_gate.py",
+            "blob": "28f9caf467dc5cc781cddef803ba6609c49e3e06"
+          },
+          "symbol": "DistributedGatePool._gate_node",
+          "evidence": "FACT_STATIC"
+        }
+      ],
+      "write_set": [
+        {
+          "field": "u.mem[address]",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/distributed_gate.py",
+            "blob": "28f9caf467dc5cc781cddef803ba6609c49e3e06"
+          },
+          "symbol": "DistributedGatePool._gate_node",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "generic_triggers",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/distributed_gate.py",
+            "blob": "28f9caf467dc5cc781cddef803ba6609c49e3e06"
+          },
+          "symbol": "DistributedGatePool._gate_node",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "generic_changed",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/distributed_gate.py",
+            "blob": "28f9caf467dc5cc781cddef803ba6609c49e3e06"
+          },
+          "symbol": "DistributedGatePool._gate_node",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "generic_program_changes",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/distributed_gate.py",
+            "blob": "28f9caf467dc5cc781cddef803ba6609c49e3e06"
+          },
+          "symbol": "DistributedGatePool._gate_node",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "generic_writes",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/distributed_gate.py",
+            "blob": "28f9caf467dc5cc781cddef803ba6609c49e3e06"
+          },
+          "symbol": "DistributedGatePool._gate_node",
+          "evidence": "FACT_STATIC"
+        }
+      ],
+      "guards": "d=SHA256(bytes(state48)); BE(d[0:8])%27==0; address=BE(d[8:16])%92; value=BE(d[16:24])%3; not veto",
+      "outputs": "False if no trigger; True if bottom triggered; log old/new/changed/hash/program before-after",
+      "side_effects": "same-value commit possible; no skipped_isa increment",
+      "evidence": "FACT_STATIC",
+      "unknown": []
+    },
+    {
+      "id": "C2.veto",
+      "stage": "C2",
+      "after": "DistributedGatePool._gate_node",
+      "source": {
+        "path": "bases/U1/G14J/source/asm_core/_bootstrap/arms.py",
+        "blob": "345f3a9567b9dcd182e2672bc207781c03cd82ef"
+      },
+      "symbol": "GatedPool._veto_gate",
+      "call_path": "DistributedGatePool._gate_node → GatedPool._veto_gate",
+      "read_set": [
+        {
+          "field": "local.ordinal",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/arms.py",
+            "blob": "345f3a9567b9dcd182e2672bc207781c03cd82ef"
+          },
+          "symbol": "GatedPool._veto_gate",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "local.tick",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/arms.py",
+            "blob": "345f3a9567b9dcd182e2672bc207781c03cd82ef"
+          },
+          "symbol": "GatedPool._veto_gate",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "local.uid",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/arms.py",
+            "blob": "345f3a9567b9dcd182e2672bc207781c03cd82ef"
+          },
+          "symbol": "GatedPool._veto_gate",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "local.pc",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/arms.py",
+            "blob": "345f3a9567b9dcd182e2672bc207781c03cd82ef"
+          },
+          "symbol": "GatedPool._veto_gate",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "local.address",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/arms.py",
+            "blob": "345f3a9567b9dcd182e2672bc207781c03cd82ef"
+          },
+          "symbol": "GatedPool._veto_gate",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "local.old",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/arms.py",
+            "blob": "345f3a9567b9dcd182e2672bc207781c03cd82ef"
+          },
+          "symbol": "GatedPool._veto_gate",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "local.new",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/arms.py",
+            "blob": "345f3a9567b9dcd182e2672bc207781c03cd82ef"
+          },
+          "symbol": "GatedPool._veto_gate",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "local.state_sha256",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/arms.py",
+            "blob": "345f3a9567b9dcd182e2672bc207781c03cd82ef"
+          },
+          "symbol": "GatedPool._veto_gate",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "local.would_commit",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/arms.py",
+            "blob": "345f3a9567b9dcd182e2672bc207781c03cd82ef"
+          },
+          "symbol": "GatedPool._veto_gate",
+          "evidence": "FACT_STATIC"
+        }
+      ],
+      "write_set": [],
+      "guards": "default method always False",
+      "outputs": "False",
+      "side_effects": "ordinal=len(generic_writes); external overrides UNKNOWN",
+      "evidence": "FACT_STATIC",
+      "unknown": [
+        "overridden hook behavior"
+      ]
+    },
+    {
+      "id": "C3.slot",
+      "stage": "C3",
+      "after": "after C2.batch; each UID",
+      "source": {
+        "path": "bases/U1/G14J/source/asm_core/_bootstrap/dataflow_leases.py",
+        "blob": "6eb00364a2a253f702a5cfb15791c5f28f34330e"
+      },
+      "symbol": "DataflowLeasePool._instr_loop",
+      "call_path": "after C2.batch; each UID → DataflowLeasePool._instr_loop",
+      "read_set": [
+        {
+          "field": "local.runnable",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/dataflow_leases.py",
+            "blob": "6eb00364a2a253f702a5cfb15791c5f28f34330e"
+          },
+          "symbol": "DataflowLeasePool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "nodes",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/dataflow_leases.py",
+            "blob": "6eb00364a2a253f702a5cfb15791c5f28f34330e"
+          },
+          "symbol": "DataflowLeasePool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "u.live",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/dataflow_leases.py",
+            "blob": "6eb00364a2a253f702a5cfb15791c5f28f34330e"
+          },
+          "symbol": "DataflowLeasePool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "u.halt",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/dataflow_leases.py",
+            "blob": "6eb00364a2a253f702a5cfb15791c5f28f34330e"
+          },
+          "symbol": "DataflowLeasePool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "u.fault",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/dataflow_leases.py",
+            "blob": "6eb00364a2a253f702a5cfb15791c5f28f34330e"
+          },
+          "symbol": "DataflowLeasePool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "u.pc",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/dataflow_leases.py",
+            "blob": "6eb00364a2a253f702a5cfb15791c5f28f34330e"
+          },
+          "symbol": "DataflowLeasePool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "pair_only",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/dataflow_leases.py",
+            "blob": "6eb00364a2a253f702a5cfb15791c5f28f34330e"
+          },
+          "symbol": "DataflowLeasePool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "soft_failures",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/dataflow_leases.py",
+            "blob": "6eb00364a2a253f702a5cfb15791c5f28f34330e"
+          },
+          "symbol": "DataflowLeasePool._instr_loop",
+          "evidence": "FACT_STATIC"
+        }
+      ],
+      "write_set": [
+        {
+          "field": "u.fault",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/dataflow_leases.py",
+            "blob": "6eb00364a2a253f702a5cfb15791c5f28f34330e"
+          },
+          "symbol": "DataflowLeasePool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "u.pc",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/dataflow_leases.py",
+            "blob": "6eb00364a2a253f702a5cfb15791c5f28f34330e"
+          },
+          "symbol": "DataflowLeasePool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "soft_events",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/dataflow_leases.py",
+            "blob": "6eb00364a2a253f702a5cfb15791c5f28f34330e"
+          },
+          "symbol": "DataflowLeasePool._instr_loop",
+          "evidence": "FACT_STATIC"
+        }
+      ],
+      "guards": "save eligibility and old PC before delegation; after return eligible and uid exists and fault",
+      "outputs": "soft clear fault, PC=(oldpc+1)%11",
+      "side_effects": "pair_checked inert; failure logs retained; invalid PC initially not eligible",
+      "evidence": "FACT_STATIC",
+      "unknown": []
+    },
+    {
+      "id": "C3.fetch",
+      "stage": "C3",
+      "after": "LocalFlow/Trace/Pool → self._fetch_code",
+      "source": {
+        "path": "bases/U1/G14J/source/asm_core/_bootstrap/validated_copy_leases.py",
+        "blob": "af88627b210b18614f7db3022916ddf3ad8ecd57"
+      },
+      "symbol": "ValidatedCopyLeases._fetch_code",
+      "call_path": "LocalFlow/Trace/Pool → self._fetch_code → ValidatedCopyLeases._fetch_code",
+      "read_set": [
+        {
+          "field": "u.mem[48+4pc:52+4pc]",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/validated_copy_leases.py",
+            "blob": "af88627b210b18614f7db3022916ddf3ad8ecd57"
+          },
+          "symbol": "ValidatedCopyLeases._fetch_code",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "u.pc",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/validated_copy_leases.py",
+            "blob": "af88627b210b18614f7db3022916ddf3ad8ecd57"
+          },
+          "symbol": "ValidatedCopyLeases._fetch_code",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "protection",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/validated_copy_leases.py",
+            "blob": "af88627b210b18614f7db3022916ddf3ad8ecd57"
+          },
+          "symbol": "ValidatedCopyLeases._fetch_code",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "active_key",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/validated_copy_leases.py",
+            "blob": "af88627b210b18614f7db3022916ddf3ad8ecd57"
+          },
+          "symbol": "ValidatedCopyLeases._fetch_code",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "leases",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/validated_copy_leases.py",
+            "blob": "af88627b210b18614f7db3022916ddf3ad8ecd57"
+          },
+          "symbol": "ValidatedCopyLeases._fetch_code",
+          "evidence": "FACT_STATIC"
+        }
+      ],
+      "write_set": [
+        {
+          "field": "leases",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/validated_copy_leases.py",
+            "blob": "af88627b210b18614f7db3022916ddf3ad8ecd57"
+          },
+          "symbol": "ValidatedCopyLeases._fetch_code",
+          "evidence": "FACT_STATIC"
+        }
+      ],
+      "guards": "active key and protection",
+      "outputs": "raw 4 trits",
+      "side_effects": "set union four addresses; not pure query",
+      "evidence": "FACT_STATIC",
+      "unknown": []
+    },
+    {
+      "id": "C3.normalize",
+      "stage": "C3",
+      "after": "DataflowLeasePool._fetch_code → LocalFlowPool._fetch_code → super",
+      "source": {
+        "path": "bases/U1/G14J/source/asm_core/_bootstrap/local_flow.py",
+        "blob": "a0da124dd492ad2910cdaaba88f25500a2371d2f"
+      },
+      "symbol": "LocalFlowPool._fetch_code",
+      "call_path": "DataflowLeasePool._fetch_code → LocalFlowPool._fetch_code → super → LocalFlowPool._fetch_code",
+      "read_set": [
+        {
+          "field": "local.raw_word",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/local_flow.py",
+            "blob": "a0da124dd492ad2910cdaaba88f25500a2371d2f"
+          },
+          "symbol": "LocalFlowPool._fetch_code",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "normalize_operands",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/local_flow.py",
+            "blob": "a0da124dd492ad2910cdaaba88f25500a2371d2f"
+          },
+          "symbol": "LocalFlowPool._fetch_code",
+          "evidence": "FACT_STATIC"
+        }
+      ],
+      "write_set": [],
+      "guards": "WRITE arg%2; NEXT (0,2,3)[arg%3]",
+      "outputs": "effective four trits",
+      "side_effects": "does not edit raw memory",
+      "evidence": "FACT_STATIC",
+      "unknown": []
+    },
+    {
+      "id": "C3.dispatch",
+      "stage": "C3",
+      "after": "DataflowLeasePool._instr_loop → super",
+      "source": {
+        "path": "bases/U1/G14J/source/asm_core/_bootstrap/local_flow.py",
+        "blob": "a0da124dd492ad2910cdaaba88f25500a2371d2f"
+      },
+      "symbol": "LocalFlowPool._instr_loop",
+      "call_path": "DataflowLeasePool._instr_loop → super → LocalFlowPool._instr_loop",
+      "read_set": [
+        {
+          "field": "nodes",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/local_flow.py",
+            "blob": "a0da124dd492ad2910cdaaba88f25500a2371d2f"
+          },
+          "symbol": "LocalFlowPool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "u.live",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/local_flow.py",
+            "blob": "a0da124dd492ad2910cdaaba88f25500a2371d2f"
+          },
+          "symbol": "LocalFlowPool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "u.halt",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/local_flow.py",
+            "blob": "a0da124dd492ad2910cdaaba88f25500a2371d2f"
+          },
+          "symbol": "LocalFlowPool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "u.fault",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/local_flow.py",
+            "blob": "a0da124dd492ad2910cdaaba88f25500a2371d2f"
+          },
+          "symbol": "LocalFlowPool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "u.pc",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/local_flow.py",
+            "blob": "a0da124dd492ad2910cdaaba88f25500a2371d2f"
+          },
+          "symbol": "LocalFlowPool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "local_next",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/local_flow.py",
+            "blob": "a0da124dd492ad2910cdaaba88f25500a2371d2f"
+          },
+          "symbol": "LocalFlowPool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "relative_flow",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/local_flow.py",
+            "blob": "a0da124dd492ad2910cdaaba88f25500a2371d2f"
+          },
+          "symbol": "LocalFlowPool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "local.effective_word",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/local_flow.py",
+            "blob": "a0da124dd492ad2910cdaaba88f25500a2371d2f"
+          },
+          "symbol": "LocalFlowPool._instr_loop",
+          "evidence": "FACT_STATIC"
+        }
+      ],
+      "write_set": [],
+      "guards": "valid slot fetches before deciding op3/7/8; otherwise delegates",
+      "outputs": "branch choice",
+      "side_effects": "special branches bypass lower instr_loop only, not lease fetch",
+      "evidence": "FACT_STATIC",
+      "unknown": []
+    },
+    {
+      "id": "C3.invalid",
+      "stage": "C3",
+      "after": "LocalFlow delegates → Cyclic → Validated → Trace → Combined → Pool",
+      "source": {
+        "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+        "blob": "3977419428dd35781f2e7ff950044406332961ae"
+      },
+      "symbol": "Pool._instr_loop",
+      "call_path": "LocalFlow delegates → Cyclic → Validated → Trace → Combined → Pool → Pool._instr_loop",
+      "read_set": [
+        {
+          "field": "nodes",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "u.live",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "u.halt",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "u.fault",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "u.pc",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "faults",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        }
+      ],
+      "write_set": [
+        {
+          "field": "u.fault",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "faults",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "max_nodes",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        }
+      ],
+      "guards": "absent/pending/halt/fault skip; invalid PC on otherwise live eligible node sets fault",
+      "outputs": "no executed instruction",
+      "side_effects": "outer soft eligibility false for initial invalid PC",
+      "evidence": "FACT_STATIC",
+      "unknown": []
+    },
+    {
+      "id": "C4.next",
+      "stage": "C4",
+      "after": "C3.dispatch special op3",
+      "source": {
+        "path": "bases/U1/G14J/source/asm_core/_bootstrap/local_flow.py",
+        "blob": "a0da124dd492ad2910cdaaba88f25500a2371d2f"
+      },
+      "symbol": "LocalFlowPool._instr_loop",
+      "call_path": "C3.dispatch special op3 → LocalFlowPool._instr_loop",
+      "read_set": [
+        {
+          "field": "u.ptr",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/local_flow.py",
+            "blob": "a0da124dd492ad2910cdaaba88f25500a2371d2f"
+          },
+          "symbol": "LocalFlowPool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "u.pc",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/local_flow.py",
+            "blob": "a0da124dd492ad2910cdaaba88f25500a2371d2f"
+          },
+          "symbol": "LocalFlowPool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "u.mem[0:5]",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/local_flow.py",
+            "blob": "a0da124dd492ad2910cdaaba88f25500a2371d2f"
+          },
+          "symbol": "LocalFlowPool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "local.arg",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/local_flow.py",
+            "blob": "a0da124dd492ad2910cdaaba88f25500a2371d2f"
+          },
+          "symbol": "LocalFlowPool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "active_steps",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/local_flow.py",
+            "blob": "a0da124dd492ad2910cdaaba88f25500a2371d2f"
+          },
+          "symbol": "LocalFlowPool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "boundary_flag",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/local_flow.py",
+            "blob": "a0da124dd492ad2910cdaaba88f25500a2371d2f"
+          },
+          "symbol": "LocalFlowPool._instr_loop",
+          "evidence": "FACT_STATIC"
+        }
+      ],
+      "write_set": [
+        {
+          "field": "u.ptr",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/local_flow.py",
+            "blob": "a0da124dd492ad2910cdaaba88f25500a2371d2f"
+          },
+          "symbol": "LocalFlowPool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "u.pc",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/local_flow.py",
+            "blob": "a0da124dd492ad2910cdaaba88f25500a2371d2f"
+          },
+          "symbol": "LocalFlowPool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "active_steps",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/local_flow.py",
+            "blob": "a0da124dd492ad2910cdaaba88f25500a2371d2f"
+          },
+          "symbol": "LocalFlowPool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "flow_events",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/local_flow.py",
+            "blob": "a0da124dd492ad2910cdaaba88f25500a2371d2f"
+          },
+          "symbol": "LocalFlowPool._instr_loop",
+          "evidence": "FACT_STATIC"
+        }
+      ],
+      "guards": "arg normalized 0,2,3",
+      "outputs": "ptr=(ptr+1)%92 or sum(mem[i]*3**i)%92 or 0; PC=(PC+1)%11",
+      "side_effects": "boundary_flag false; no reg write",
+      "evidence": "FACT_STATIC",
+      "unknown": []
+    },
+    {
+      "id": "C4.branch",
+      "stage": "C4",
+      "after": "C3.dispatch special op7/8",
+      "source": {
+        "path": "bases/U1/G14J/source/asm_core/_bootstrap/local_flow.py",
+        "blob": "a0da124dd492ad2910cdaaba88f25500a2371d2f"
+      },
+      "symbol": "LocalFlowPool._instr_loop",
+      "call_path": "C3.dispatch special op7/8 → LocalFlowPool._instr_loop",
+      "read_set": [
+        {
+          "field": "u.reg",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/local_flow.py",
+            "blob": "a0da124dd492ad2910cdaaba88f25500a2371d2f"
+          },
+          "symbol": "LocalFlowPool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "u.pc",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/local_flow.py",
+            "blob": "a0da124dd492ad2910cdaaba88f25500a2371d2f"
+          },
+          "symbol": "LocalFlowPool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "u.ptr",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/local_flow.py",
+            "blob": "a0da124dd492ad2910cdaaba88f25500a2371d2f"
+          },
+          "symbol": "LocalFlowPool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "local.arg",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/local_flow.py",
+            "blob": "a0da124dd492ad2910cdaaba88f25500a2371d2f"
+          },
+          "symbol": "LocalFlowPool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "active_steps",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/local_flow.py",
+            "blob": "a0da124dd492ad2910cdaaba88f25500a2371d2f"
+          },
+          "symbol": "LocalFlowPool._instr_loop",
+          "evidence": "FACT_STATIC"
+        }
+      ],
+      "write_set": [
+        {
+          "field": "u.pc",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/local_flow.py",
+            "blob": "a0da124dd492ad2910cdaaba88f25500a2371d2f"
+          },
+          "symbol": "LocalFlowPool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "active_steps",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/local_flow.py",
+            "blob": "a0da124dd492ad2910cdaaba88f25500a2371d2f"
+          },
+          "symbol": "LocalFlowPool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "branches",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/local_flow.py",
+            "blob": "a0da124dd492ad2910cdaaba88f25500a2371d2f"
+          },
+          "symbol": "LocalFlowPool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "flow_events",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/local_flow.py",
+            "blob": "a0da124dd492ad2910cdaaba88f25500a2371d2f"
+          },
+          "symbol": "LocalFlowPool._instr_loop",
+          "evidence": "FACT_STATIC"
+        }
+      ],
+      "guards": "op7 condition reg==0; op8 unconditional",
+      "outputs": "relative PC mod11",
+      "side_effects": "no Trace observation or checked consumption",
+      "evidence": "FACT_STATIC",
+      "unknown": []
+    },
+    {
+      "id": "C4.read",
+      "stage": "C4",
+      "after": "CombinedPool delegates → Pool op1",
+      "source": {
+        "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+        "blob": "3977419428dd35781f2e7ff950044406332961ae"
+      },
+      "symbol": "Pool._instr_loop",
+      "call_path": "CombinedPool delegates → Pool op1 → Pool._instr_loop",
+      "read_set": [
+        {
+          "field": "u.ptr",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "u.mem[u.ptr]",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "u.pc",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "active_steps",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "faults",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        }
+      ],
+      "write_set": [
+        {
+          "field": "u.reg",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "u.pc",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "u.fault",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "faults",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "active_steps",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "max_nodes",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        }
+      ],
+      "guards": "ptr>=92 fails; otherwise fallback direct read; no _read_value override",
+      "outputs": "success reg=mem[ptr], PC+=1",
+      "side_effects": "failed read leaves reg and PC until soft handling; Trace still records source",
+      "evidence": "FACT_STATIC",
+      "unknown": []
+    },
+    {
+      "id": "C4.load",
+      "stage": "C4",
+      "after": "CombinedPool delegates → Pool op6",
+      "source": {
+        "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+        "blob": "3977419428dd35781f2e7ff950044406332961ae"
+      },
+      "symbol": "Pool._instr_loop",
+      "call_path": "CombinedPool delegates → Pool op6 → Pool._instr_loop",
+      "read_set": [
+        {
+          "field": "local.arg",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "u.ptr",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "u.mem[address]",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "u.pc",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "active_steps",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "faults",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        }
+      ],
+      "write_set": [
+        {
+          "field": "u.reg",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "u.pc",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "u.fault",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "faults",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "active_steps",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "max_nodes",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        }
+      ],
+      "guards": "address=arg if arg<=7 else ptr; 0<=address<92",
+      "outputs": "success reg=mem[address], PC+=1",
+      "side_effects": "Trace source.ptr is old ptr, not necessarily immediate address; failure source still recorded",
+      "evidence": "FACT_STATIC",
+      "unknown": []
+    },
+    {
+      "id": "C4.halt",
+      "stage": "C4",
+      "after": "CombinedPool delegates → Pool op5",
+      "source": {
+        "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+        "blob": "3977419428dd35781f2e7ff950044406332961ae"
+      },
+      "symbol": "Pool._instr_loop",
+      "call_path": "CombinedPool delegates → Pool op5 → Pool._instr_loop",
+      "read_set": [
+        {
+          "field": "u.child",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "nodes",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "child.live",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "u.uid",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "active_steps",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        }
+      ],
+      "write_set": [
+        {
+          "field": "u.halt",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "nodes",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "events",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "active_steps",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "max_nodes",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        }
+      ],
+      "guards": "HALT; reclaim if current child exists and live",
+      "outputs": "RECLAIM or halt",
+      "side_effects": "deletion releases slot; no cleanup of historical relations",
+      "evidence": "FACT_STATIC",
+      "unknown": []
+    },
+    {
+      "id": "C5.reuse",
+      "stage": "C5",
+      "after": "TraceCombined.observe yield → CombinedPool",
+      "source": {
+        "path": "bases/U1/G14J/source/asm_core/_bootstrap/combined_trial.py",
+        "blob": "abf93054bef8e3d31334ab155f234b06cf3cca4b"
+      },
+      "symbol": "CombinedPool._instr_loop",
+      "call_path": "TraceCombined.observe yield → CombinedPool → CombinedPool._instr_loop",
+      "read_set": [
+        {
+          "field": "persistent",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/combined_trial.py",
+            "blob": "abf93054bef8e3d31334ab155f234b06cf3cca4b"
+          },
+          "symbol": "CombinedPool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "nodes",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/combined_trial.py",
+            "blob": "abf93054bef8e3d31334ab155f234b06cf3cca4b"
+          },
+          "symbol": "CombinedPool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "u.live",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/combined_trial.py",
+            "blob": "abf93054bef8e3d31334ab155f234b06cf3cca4b"
+          },
+          "symbol": "CombinedPool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "u.halt",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/combined_trial.py",
+            "blob": "abf93054bef8e3d31334ab155f234b06cf3cca4b"
+          },
+          "symbol": "CombinedPool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "u.fault",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/combined_trial.py",
+            "blob": "abf93054bef8e3d31334ab155f234b06cf3cca4b"
+          },
+          "symbol": "CombinedPool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "u.pc",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/combined_trial.py",
+            "blob": "abf93054bef8e3d31334ab155f234b06cf3cca4b"
+          },
+          "symbol": "CombinedPool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "u.child",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/combined_trial.py",
+            "blob": "abf93054bef8e3d31334ab155f234b06cf3cca4b"
+          },
+          "symbol": "CombinedPool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "child.live",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/combined_trial.py",
+            "blob": "abf93054bef8e3d31334ab155f234b06cf3cca4b"
+          },
+          "symbol": "CombinedPool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "child.parent",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/combined_trial.py",
+            "blob": "abf93054bef8e3d31334ab155f234b06cf3cca4b"
+          },
+          "symbol": "CombinedPool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "u.mem[48+4pc:52+4pc]",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/combined_trial.py",
+            "blob": "abf93054bef8e3d31334ab155f234b06cf3cca4b"
+          },
+          "symbol": "CombinedPool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "reused",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/combined_trial.py",
+            "blob": "abf93054bef8e3d31334ab155f234b06cf3cca4b"
+          },
+          "symbol": "CombinedPool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "active_steps",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/combined_trial.py",
+            "blob": "abf93054bef8e3d31334ab155f234b06cf3cca4b"
+          },
+          "symbol": "CombinedPool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "allocation_attempts",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/combined_trial.py",
+            "blob": "abf93054bef8e3d31334ab155f234b06cf3cca4b"
+          },
+          "symbol": "CombinedPool._instr_loop",
+          "evidence": "FACT_STATIC"
+        }
+      ],
+      "write_set": [
+        {
+          "field": "u.pc",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/combined_trial.py",
+            "blob": "abf93054bef8e3d31334ab155f234b06cf3cca4b"
+          },
+          "symbol": "CombinedPool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "reused",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/combined_trial.py",
+            "blob": "abf93054bef8e3d31334ab155f234b06cf3cca4b"
+          },
+          "symbol": "CombinedPool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "active_steps",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/combined_trial.py",
+            "blob": "abf93054bef8e3d31334ab155f234b06cf3cca4b"
+          },
+          "symbol": "CombinedPool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "allocation_attempts",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/combined_trial.py",
+            "blob": "abf93054bef8e3d31334ab155f234b06cf3cca4b"
+          },
+          "symbol": "CombinedPool._instr_loop",
+          "evidence": "FACT_STATIC"
+        }
+      ],
+      "guards": "pending child with parent==uid and raw op0",
+      "outputs": "PC+=1; no new allocation",
+      "side_effects": "Trace still appends; no Pool max_nodes update",
+      "evidence": "FACT_STATIC",
+      "unknown": []
+    },
+    {
+      "id": "C5.alloc",
+      "stage": "C5",
+      "after": "CombinedPool delegates → Pool op0",
+      "source": {
+        "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+        "blob": "3977419428dd35781f2e7ff950044406332961ae"
+      },
+      "symbol": "Pool._instr_loop",
+      "call_path": "CombinedPool delegates → Pool op0 → Pool._instr_loop",
+      "read_set": [
+        {
+          "field": "nodes",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "capacity",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "nextid",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "u.gen",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "u.uid",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "u.pc",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "parent_map[u.uid]",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "u.mem[48:92]",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "allocation_attempts",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "active_steps",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "denials",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "max_nodes",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        }
+      ],
+      "write_set": [
+        {
+          "field": "nodes",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "nextid",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "u.child",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "u.pc",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "parent_map",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "alloc_band",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "events",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "allocation_attempts",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "active_steps",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "denials",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "max_nodes",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        }
+      ],
+      "guards": "len(nodes)<capacity; else denial without PC advance",
+      "outputs": "ALLOC tuple; new Node all None, pending, born=t, gen=u.gen+1, reg=0 pc=0 ptr=0 child=-1 halt/fault=False",
+      "side_effects": "alloc_band saves parent program; parent_map ancestry; consumes capacity",
+      "evidence": "FACT_STATIC",
+      "unknown": []
+    },
+    {
+      "id": "C6.write",
+      "stage": "C6",
+      "after": "CombinedPool delegates → Pool op2",
+      "source": {
+        "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+        "blob": "3977419428dd35781f2e7ff950044406332961ae"
+      },
+      "symbol": "Pool._instr_loop",
+      "call_path": "CombinedPool delegates → Pool op2 → Pool._instr_loop",
+      "read_set": [
+        {
+          "field": "u.ptr",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "u.reg",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "u.child",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "nodes",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "local.arg",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "target.mem[u.ptr]",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "mode",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "u.gen",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "u.pc",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "active_steps",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "faults",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        }
+      ],
+      "write_set": [
+        {
+          "field": "target.mem[u.ptr]",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "u.pc",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "u.fault",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "faults",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "active_steps",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "max_nodes",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "selfwrites_all",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "provenance",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        }
+      ],
+      "guards": "ptr>=92 or reg is None fails; arg0 requires child key; arg1 self; normalized arg; no target.live or target.parent guard",
+      "outputs": "success writes reg in repair mode, PC+=1; program provenance if ptr>=48",
+      "side_effects": "same-value commits logged; failure no write; ptr>=0 and reg trit are reachable invariants not explicit guards",
+      "evidence": "FACT_STATIC",
+      "unknown": []
+    },
+    {
+      "id": "C6.live_child",
+      "stage": "C6",
+      "after": "C6.write arg0 with live target",
+      "source": {
+        "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+        "blob": "3977419428dd35781f2e7ff950044406332961ae"
+      },
+      "symbol": "Pool._instr_loop",
+      "call_path": "C6.write arg0 with live target → Pool._instr_loop",
+      "read_set": [
+        {
+          "field": "u.child",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "nodes",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "target.live",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "target.mem[u.ptr]",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "local.runnable",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "local.slot_index",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        }
+      ],
+      "write_set": [
+        {
+          "field": "target.mem[u.ptr]",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        }
+      ],
+      "guards": "same WRITE guard; target.live is classification only, not source guard",
+      "outputs": "postbirth write; later runnable target can consume modified memory same tick",
+      "side_effects": "queue membership fixed at post_gate; eligibility rechecked; new birth not in queue",
+      "evidence": "FACT_STATIC",
+      "unknown": [
+        "natural postbirth write witness not established"
+      ]
+    },
+    {
+      "id": "C7.trace",
+      "stage": "C7",
+      "after": "CyclicConstruction → Validated → TraceCombined.observe before/after yield",
+      "source": {
+        "path": "bases/U1/G14J/source/asm_core/_bootstrap/verify_transfer.py",
+        "blob": "3ec7dd8a3b1e8a1a2c1a232169d377eedf9a756a"
+      },
+      "symbol": "TraceCombined.observe",
+      "call_path": "CyclicConstruction → Validated → TraceCombined.observe before/after yield → TraceCombined.observe",
+      "read_set": [
+        {
+          "field": "nodes",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/verify_transfer.py",
+            "blob": "3ec7dd8a3b1e8a1a2c1a232169d377eedf9a756a"
+          },
+          "symbol": "TraceCombined.observe",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "u.live",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/verify_transfer.py",
+            "blob": "3ec7dd8a3b1e8a1a2c1a232169d377eedf9a756a"
+          },
+          "symbol": "TraceCombined.observe",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "u.halt",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/verify_transfer.py",
+            "blob": "3ec7dd8a3b1e8a1a2c1a232169d377eedf9a756a"
+          },
+          "symbol": "TraceCombined.observe",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "u.fault",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/verify_transfer.py",
+            "blob": "3ec7dd8a3b1e8a1a2c1a232169d377eedf9a756a"
+          },
+          "symbol": "TraceCombined.observe",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "u.pc",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/verify_transfer.py",
+            "blob": "3ec7dd8a3b1e8a1a2c1a232169d377eedf9a756a"
+          },
+          "symbol": "TraceCombined.observe",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "u.ptr",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/verify_transfer.py",
+            "blob": "3ec7dd8a3b1e8a1a2c1a232169d377eedf9a756a"
+          },
+          "symbol": "TraceCombined.observe",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "u.reg",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/verify_transfer.py",
+            "blob": "3ec7dd8a3b1e8a1a2c1a232169d377eedf9a756a"
+          },
+          "symbol": "TraceCombined.observe",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "u.child",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/verify_transfer.py",
+            "blob": "3ec7dd8a3b1e8a1a2c1a232169d377eedf9a756a"
+          },
+          "symbol": "TraceCombined.observe",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "reg_source[u.uid]",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/verify_transfer.py",
+            "blob": "3ec7dd8a3b1e8a1a2c1a232169d377eedf9a756a"
+          },
+          "symbol": "TraceCombined.observe",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "provenance.length",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/verify_transfer.py",
+            "blob": "3ec7dd8a3b1e8a1a2c1a232169d377eedf9a756a"
+          },
+          "symbol": "TraceCombined.observe",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "provenance[new_suffix]",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/verify_transfer.py",
+            "blob": "3ec7dd8a3b1e8a1a2c1a232169d377eedf9a756a"
+          },
+          "symbol": "TraceCombined.observe",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "local.effective_word",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/verify_transfer.py",
+            "blob": "3ec7dd8a3b1e8a1a2c1a232169d377eedf9a756a"
+          },
+          "symbol": "TraceCombined.observe",
+          "evidence": "FACT_STATIC"
+        }
+      ],
+      "write_set": [
+        {
+          "field": "reg_source[u.uid]",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/verify_transfer.py",
+            "blob": "3ec7dd8a3b1e8a1a2c1a232169d377eedf9a756a"
+          },
+          "symbol": "TraceCombined.observe",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "copy_checks",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/verify_transfer.py",
+            "blob": "3ec7dd8a3b1e8a1a2c1a232169d377eedf9a756a"
+          },
+          "symbol": "TraceCombined.observe",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "trace",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/verify_transfer.py",
+            "blob": "3ec7dd8a3b1e8a1a2c1a232169d377eedf9a756a"
+          },
+          "symbol": "TraceCombined.observe",
+          "evidence": "FACT_STATIC"
+        }
+      ],
+      "guards": "valid pre-yield slot; op1/6 updates source even failed read; provenance growth creates checks",
+      "outputs": "source={tick,op,pc,ptr,value}; actual_read=source and op1 and same ptr/value as prewrite reg",
+      "side_effects": "source snapshot before yield; persistent reuse traced; no trace on LocalFlow special",
+      "evidence": "FACT_STATIC",
+      "unknown": []
+    },
+    {
+      "id": "C7.consume",
+      "stage": "C7",
+      "after": "TraceCombined return → ValidatedCopyLeases._instr_loop",
+      "source": {
+        "path": "bases/U1/G14J/source/asm_core/_bootstrap/validated_copy_leases.py",
+        "blob": "af88627b210b18614f7db3022916ddf3ad8ecd57"
+      },
+      "symbol": "ValidatedCopyLeases._instr_loop",
+      "call_path": "TraceCombined return → ValidatedCopyLeases._instr_loop → ValidatedCopyLeases._instr_loop",
+      "read_set": [
+        {
+          "field": "copy_checks[checked:]",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/validated_copy_leases.py",
+            "blob": "af88627b210b18614f7db3022916ddf3ad8ecd57"
+          },
+          "symbol": "ValidatedCopyLeases._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "checked",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/validated_copy_leases.py",
+            "blob": "af88627b210b18614f7db3022916ddf3ad8ecd57"
+          },
+          "symbol": "ValidatedCopyLeases._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "validated",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/validated_copy_leases.py",
+            "blob": "af88627b210b18614f7db3022916ddf3ad8ecd57"
+          },
+          "symbol": "ValidatedCopyLeases._instr_loop",
+          "evidence": "FACT_STATIC"
+        }
+      ],
+      "write_set": [
+        {
+          "field": "validated",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/validated_copy_leases.py",
+            "blob": "af88627b210b18614f7db3022916ddf3ad8ecd57"
+          },
+          "symbol": "ValidatedCopyLeases._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "checked",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/validated_copy_leases.py",
+            "blob": "af88627b210b18614f7db3022916ddf3ad8ecd57"
+          },
+          "symbol": "ValidatedCopyLeases._instr_loop",
+          "evidence": "FACT_STATIC"
+        }
+      ],
+      "guards": "each delegated UID, actual_read and writer!=recipient",
+      "outputs": "union pairs; checked=len(copy_checks)",
+      "side_effects": "before next UID; not global tick-end; may consume existing suffix even skipped UID",
+      "evidence": "FACT_STATIC",
+      "unknown": []
+    },
+    {
+      "id": "C7.wrap",
+      "stage": "C7",
+      "after": "Validated return → CyclicConstructionPool._instr_loop",
+      "source": {
+        "path": "bases/U1/G14J/source/asm_core/_bootstrap/cyclic_construction.py",
+        "blob": "360cb6d367a1fd0acdb299e8a72c2146eb99d62a"
+      },
+      "symbol": "CyclicConstructionPool._instr_loop",
+      "call_path": "Validated return → CyclicConstructionPool._instr_loop → CyclicConstructionPool._instr_loop",
+      "read_set": [
+        {
+          "field": "nodes",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/cyclic_construction.py",
+            "blob": "360cb6d367a1fd0acdb299e8a72c2146eb99d62a"
+          },
+          "symbol": "CyclicConstructionPool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "u.child",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/cyclic_construction.py",
+            "blob": "360cb6d367a1fd0acdb299e8a72c2146eb99d62a"
+          },
+          "symbol": "CyclicConstructionPool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "wrap_missing",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/cyclic_construction.py",
+            "blob": "360cb6d367a1fd0acdb299e8a72c2146eb99d62a"
+          },
+          "symbol": "CyclicConstructionPool._instr_loop",
+          "evidence": "FACT_STATIC"
+        }
+      ],
+      "write_set": [],
+      "guards": "wrap_missing=false",
+      "outputs": "delegation only",
+      "side_effects": "no wrap mutation; LocalFlow special bypasses this",
+      "evidence": "FACT_STATIC",
+      "unknown": []
+    },
+    {
+      "id": "C8.seal",
+      "stage": "C8",
+      "after": "CombinedPool delegates → Pool op4",
+      "source": {
+        "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+        "blob": "3977419428dd35781f2e7ff950044406332961ae"
+      },
+      "symbol": "Pool._instr_loop",
+      "call_path": "CombinedPool delegates → Pool op4 → Pool._instr_loop",
+      "read_set": [
+        {
+          "field": "u.child",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "nodes",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "child.mem[0:92]",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "child.live",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "child.gen",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "child.uid",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "alloc_band",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "u.pc",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "active_steps",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "faults",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        }
+      ],
+      "write_set": [
+        {
+          "field": "child.live",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "child.born",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "u.pc",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "u.fault",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "faults",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "active_steps",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "max_nodes",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "events",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "seal_band",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool._instr_loop",
+          "evidence": "FACT_STATIC"
+        }
+      ],
+      "guards": "missing/holes fault; already live reseal ignored; else birth",
+      "outputs": "BIRTH(t,parent,child,gen,program44); seal_band comparison if alloc_band key",
+      "side_effects": "no child pointer clearing; no new runnable slot",
+      "evidence": "FACT_STATIC",
+      "unknown": []
+    },
+    {
+      "id": "C8.snapshot",
+      "stage": "C8",
+      "after": "FairPool._step return → CyclicConstructionPool._step",
+      "source": {
+        "path": "bases/U1/G14J/source/asm_core/_bootstrap/cyclic_construction.py",
+        "blob": "360cb6d367a1fd0acdb299e8a72c2146eb99d62a"
+      },
+      "symbol": "CyclicConstructionPool._step",
+      "call_path": "FairPool._step return → CyclicConstructionPool._step → CyclicConstructionPool._step",
+      "read_set": [
+        {
+          "field": "nodes",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/cyclic_construction.py",
+            "blob": "360cb6d367a1fd0acdb299e8a72c2146eb99d62a"
+          },
+          "symbol": "CyclicConstructionPool._step",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "nodes[*].parent",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/cyclic_construction.py",
+            "blob": "360cb6d367a1fd0acdb299e8a72c2146eb99d62a"
+          },
+          "symbol": "CyclicConstructionPool._step",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "nodes[*].uid",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/cyclic_construction.py",
+            "blob": "360cb6d367a1fd0acdb299e8a72c2146eb99d62a"
+          },
+          "symbol": "CyclicConstructionPool._step",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "nodes[*].mem[0:92]",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/cyclic_construction.py",
+            "blob": "360cb6d367a1fd0acdb299e8a72c2146eb99d62a"
+          },
+          "symbol": "CyclicConstructionPool._step",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "full_seen",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/cyclic_construction.py",
+            "blob": "360cb6d367a1fd0acdb299e8a72c2146eb99d62a"
+          },
+          "symbol": "CyclicConstructionPool._step",
+          "evidence": "FACT_STATIC"
+        }
+      ],
+      "write_set": [
+        {
+          "field": "full_seen",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/cyclic_construction.py",
+            "blob": "360cb6d367a1fd0acdb299e8a72c2146eb99d62a"
+          },
+          "symbol": "CyclicConstructionPool._step",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "full_snapshots",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/cyclic_construction.py",
+            "blob": "360cb6d367a1fd0acdb299e8a72c2146eb99d62a"
+          },
+          "symbol": "CyclicConstructionPool._step",
+          "evidence": "FACT_STATIC"
+        }
+      ],
+      "guards": "parent>=0 and not seen and still exists and all nonNone",
+      "outputs": "first observed full program snapshot at tick end",
+      "side_effects": "can coincide with or follow birth; deleted nodes not observed",
+      "evidence": "FACT_STATIC",
+      "unknown": []
+    },
+    {
+      "id": "C9.step",
+      "stage": "C9",
+      "after": "public API before C0 and after C8",
+      "source": {
+        "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+        "blob": "3977419428dd35781f2e7ff950044406332961ae"
+      },
+      "symbol": "Pool.step",
+      "call_path": "public API before C0 and after C8 → Pool.step",
+      "read_set": [
+        {
+          "field": "_ran",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool.step",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "_stepping",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool.step",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "_next_tick",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool.step",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "t",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool.step",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "_input_tape",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool.step",
+          "evidence": "FACT_STATIC"
+        }
+      ],
+      "write_set": [
+        {
+          "field": "_stepping",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool.step",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "_ran",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool.step",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "_next_tick",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool.step",
+          "evidence": "FACT_STATIC"
+        }
+      ],
+      "guards": "not ran/stepping; exact int t==next_tick; tape not exhausted",
+      "outputs": "success increments cursor after _step; finally stepping=False",
+      "side_effects": "Exception poisons run; budget not checked by step",
+      "evidence": "FACT_STATIC",
+      "unknown": []
+    },
+    {
+      "id": "C9.exception",
+      "stage": "C9",
+      "after": "Pool.step → BootstrapPool._step",
+      "source": {
+        "path": "bases/U1/G14J/source/asm_core/bootstrap.py",
+        "blob": "e2d04ef938c438e3a9f7cc3fb62a657cfd6f24a8"
+      },
+      "symbol": "BootstrapPool._step",
+      "call_path": "Pool.step → BootstrapPool._step → BootstrapPool._step",
+      "read_set": [
+        {
+          "field": "local.exception",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/bootstrap.py",
+            "blob": "e2d04ef938c438e3a9f7cc3fb62a657cfd6f24a8"
+          },
+          "symbol": "BootstrapPool._step",
+          "evidence": "FACT_STATIC"
+        }
+      ],
+      "write_set": [
+        {
+          "field": "_ran",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/bootstrap.py",
+            "blob": "e2d04ef938c438e3a9f7cc3fb62a657cfd6f24a8"
+          },
+          "symbol": "BootstrapPool._step",
+          "evidence": "FACT_STATIC"
+        }
+      ],
+      "guards": "BaseException in super._step",
+      "outputs": "rethrow; _ran=True",
+      "side_effects": "partial tick not rolled back",
+      "evidence": "FACT_STATIC",
+      "unknown": []
+    },
+    {
+      "id": "C9.run",
+      "stage": "C9",
+      "after": "public run API",
+      "source": {
+        "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+        "blob": "3977419428dd35781f2e7ff950044406332961ae"
+      },
+      "symbol": "Pool.run",
+      "call_path": "public run API → Pool.run",
+      "read_set": [
+        {
+          "field": "_ran",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool.run",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "_stepping",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool.run",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "_next_tick",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool.run",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "budget",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool.run",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "_input_tape",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool.run",
+          "evidence": "FACT_STATIC"
+        }
+      ],
+      "write_set": [
+        {
+          "field": "_ran",
+          "source": {
+            "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+            "blob": "3977419428dd35781f2e7ff950044406332961ae"
+          },
+          "symbol": "Pool.run",
+          "evidence": "FACT_STATIC"
+        }
+      ],
+      "guards": "fresh and tape length>=budget",
+      "outputs": "_ran=True then _step(t) for range(budget)",
+      "side_effects": "does not increment _next_tick; no restart capture",
+      "evidence": "FACT_STATIC",
+      "unknown": []
+    },
+    {
+      "id": "C9.observe",
+      "stage": "C9",
+      "after": "external PhaseObserverMixin wrapping methods",
+      "source": {
+        "path": "engineering/observation/phase_observer.py",
+        "blob": "611b623a7527b308f622fe07c6916f3ac13db536"
+      },
+      "symbol": "PhaseObserverMixin._observe_phase",
+      "call_path": "external PhaseObserverMixin wrapping methods → PhaseObserverMixin._observe_phase",
+      "read_set": [
+        {
+          "field": "external._SINKS",
+          "source": {
+            "path": "engineering/observation/phase_observer.py",
+            "blob": "611b623a7527b308f622fe07c6916f3ac13db536"
+          },
+          "symbol": "PhaseObserverMixin._observe_phase",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "pool",
+          "source": {
+            "path": "engineering/observation/phase_observer.py",
+            "blob": "611b623a7527b308f622fe07c6916f3ac13db536"
+          },
+          "symbol": "PhaseObserverMixin._observe_phase",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "t",
+          "source": {
+            "path": "engineering/observation/phase_observer.py",
+            "blob": "611b623a7527b308f622fe07c6916f3ac13db536"
+          },
+          "symbol": "PhaseObserverMixin._observe_phase",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "phase",
+          "source": {
+            "path": "engineering/observation/phase_observer.py",
+            "blob": "611b623a7527b308f622fe07c6916f3ac13db536"
+          },
+          "symbol": "PhaseObserverMixin._observe_phase",
+          "evidence": "FACT_STATIC"
+        }
+      ],
+      "write_set": [],
+      "guards": "sink exists",
+      "outputs": "post_state_law/post_ttl/post_gate/post_ISA/post_tick",
+      "side_effects": "post_tick before cursor increment; sink arbitrary callable, noninterference not guaranteed",
+      "evidence": "FACT_STATIC",
+      "unknown": [
+        "external sink effects"
+      ]
+    },
+    {
+      "id": "C9.capture",
+      "stage": "C9",
+      "after": "after successful Pool.step return",
+      "source": {
+        "path": "engineering/interfaces/checkpoint.py",
+        "blob": "4ead81660f2de56a5f2c2d68100890d3a12e2349"
+      },
+      "symbol": "capture_checkpoint",
+      "call_path": "after successful Pool.step return → capture_checkpoint",
+      "read_set": [
+        {
+          "field": "all Node slots",
+          "source": {
+            "path": "engineering/interfaces/checkpoint.py",
+            "blob": "4ead81660f2de56a5f2c2d68100890d3a12e2349"
+          },
+          "symbol": "capture_checkpoint",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "vars(pool)",
+          "source": {
+            "path": "engineering/interfaces/checkpoint.py",
+            "blob": "4ead81660f2de56a5f2c2d68100890d3a12e2349"
+          },
+          "symbol": "capture_checkpoint",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "rng.getstate",
+          "source": {
+            "path": "engineering/interfaces/checkpoint.py",
+            "blob": "4ead81660f2de56a5f2c2d68100890d3a12e2349"
+          },
+          "symbol": "capture_checkpoint",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "step_fn",
+          "source": {
+            "path": "engineering/interfaces/checkpoint.py",
+            "blob": "4ead81660f2de56a5f2c2d68100890d3a12e2349"
+          },
+          "symbol": "capture_checkpoint",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "profile_record",
+          "source": {
+            "path": "engineering/interfaces/checkpoint.py",
+            "blob": "4ead81660f2de56a5f2c2d68100890d3a12e2349"
+          },
+          "symbol": "capture_checkpoint",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "_ran",
+          "source": {
+            "path": "engineering/interfaces/checkpoint.py",
+            "blob": "4ead81660f2de56a5f2c2d68100890d3a12e2349"
+          },
+          "symbol": "capture_checkpoint",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "_stepping",
+          "source": {
+            "path": "engineering/interfaces/checkpoint.py",
+            "blob": "4ead81660f2de56a5f2c2d68100890d3a12e2349"
+          },
+          "symbol": "capture_checkpoint",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "_next_tick",
+          "source": {
+            "path": "engineering/interfaces/checkpoint.py",
+            "blob": "4ead81660f2de56a5f2c2d68100890d3a12e2349"
+          },
+          "symbol": "capture_checkpoint",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "_input_tape",
+          "source": {
+            "path": "engineering/interfaces/checkpoint.py",
+            "blob": "4ead81660f2de56a5f2c2d68100890d3a12e2349"
+          },
+          "symbol": "capture_checkpoint",
+          "evidence": "FACT_STATIC"
+        }
+      ],
+      "write_set": [
+        {
+          "field": "input_tape_sha256 (lazy profile cache)",
+          "source": {
+            "path": "engineering/interfaces/checkpoint.py",
+            "blob": "4ead81660f2de56a5f2c2d68100890d3a12e2349"
+          },
+          "symbol": "capture_checkpoint",
+          "evidence": "FACT_STATIC"
+        }
+      ],
+      "guards": "not stepping or ran; supported fields and types",
+      "outputs": "typed payload, class/MRO, cursor, tape hash, payload SHA",
+      "side_effects": "profile_record may populate cached_property",
+      "evidence": "FACT_STATIC",
+      "unknown": []
+    },
+    {
+      "id": "C9.restore",
+      "stage": "C9",
+      "after": "external restore API",
+      "source": {
+        "path": "engineering/interfaces/checkpoint.py",
+        "blob": "4ead81660f2de56a5f2c2d68100890d3a12e2349"
+      },
+      "symbol": "restore_checkpoint",
+      "call_path": "external restore API → restore_checkpoint",
+      "read_set": [
+        {
+          "field": "checkpoint.payload",
+          "source": {
+            "path": "engineering/interfaces/checkpoint.py",
+            "blob": "4ead81660f2de56a5f2c2d68100890d3a12e2349"
+          },
+          "symbol": "restore_checkpoint",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "checkpoint.sha256",
+          "source": {
+            "path": "engineering/interfaces/checkpoint.py",
+            "blob": "4ead81660f2de56a5f2c2d68100890d3a12e2349"
+          },
+          "symbol": "restore_checkpoint",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "target.class",
+          "source": {
+            "path": "engineering/interfaces/checkpoint.py",
+            "blob": "4ead81660f2de56a5f2c2d68100890d3a12e2349"
+          },
+          "symbol": "restore_checkpoint",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "target.mro",
+          "source": {
+            "path": "engineering/interfaces/checkpoint.py",
+            "blob": "4ead81660f2de56a5f2c2d68100890d3a12e2349"
+          },
+          "symbol": "restore_checkpoint",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "target.step_fn",
+          "source": {
+            "path": "engineering/interfaces/checkpoint.py",
+            "blob": "4ead81660f2de56a5f2c2d68100890d3a12e2349"
+          },
+          "symbol": "restore_checkpoint",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "target.profile_record",
+          "source": {
+            "path": "engineering/interfaces/checkpoint.py",
+            "blob": "4ead81660f2de56a5f2c2d68100890d3a12e2349"
+          },
+          "symbol": "restore_checkpoint",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "target._ran",
+          "source": {
+            "path": "engineering/interfaces/checkpoint.py",
+            "blob": "4ead81660f2de56a5f2c2d68100890d3a12e2349"
+          },
+          "symbol": "restore_checkpoint",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "target._stepping",
+          "source": {
+            "path": "engineering/interfaces/checkpoint.py",
+            "blob": "4ead81660f2de56a5f2c2d68100890d3a12e2349"
+          },
+          "symbol": "restore_checkpoint",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "node_factory",
+          "source": {
+            "path": "engineering/interfaces/checkpoint.py",
+            "blob": "4ead81660f2de56a5f2c2d68100890d3a12e2349"
+          },
+          "symbol": "restore_checkpoint",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "rng_factory",
+          "source": {
+            "path": "engineering/interfaces/checkpoint.py",
+            "blob": "4ead81660f2de56a5f2c2d68100890d3a12e2349"
+          },
+          "symbol": "restore_checkpoint",
+          "evidence": "FACT_STATIC"
+        }
+      ],
+      "write_set": [
+        {
+          "field": "pool.__dict__",
+          "source": {
+            "path": "engineering/interfaces/checkpoint.py",
+            "blob": "4ead81660f2de56a5f2c2d68100890d3a12e2349"
+          },
+          "symbol": "restore_checkpoint",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "nodes",
+          "source": {
+            "path": "engineering/interfaces/checkpoint.py",
+            "blob": "4ead81660f2de56a5f2c2d68100890d3a12e2349"
+          },
+          "symbol": "restore_checkpoint",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "rng",
+          "source": {
+            "path": "engineering/interfaces/checkpoint.py",
+            "blob": "4ead81660f2de56a5f2c2d68100890d3a12e2349"
+          },
+          "symbol": "restore_checkpoint",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "step_fn",
+          "source": {
+            "path": "engineering/interfaces/checkpoint.py",
+            "blob": "4ead81660f2de56a5f2c2d68100890d3a12e2349"
+          },
+          "symbol": "restore_checkpoint",
+          "evidence": "FACT_STATIC"
+        }
+      ],
+      "guards": "hash/class/MRO/profile/type checks; tape SHA and cursor separately checked; fresh is convention not next_tick==0 check",
+      "outputs": "restored object",
+      "side_effects": "no proof historical identity; no arbitrary alias guarantee",
+      "evidence": "FACT_STATIC",
+      "unknown": []
+    },
+    {
+      "id": "C9.delta",
+      "stage": "C9",
+      "after": "external checkpoint writer/replay",
+      "source": {
+        "path": "engineering/interfaces/incremental_checkpoint.py",
+        "blob": "96a5d7448e6caa431b4e44a4e64e44c64912ed65"
+      },
+      "symbol": "replay_from_manifest",
+      "call_path": "external checkpoint writer/replay → replay_from_manifest",
+      "read_set": [
+        {
+          "field": "manifest",
+          "source": {
+            "path": "engineering/interfaces/incremental_checkpoint.py",
+            "blob": "96a5d7448e6caa431b4e44a4e64e44c64912ed65"
+          },
+          "symbol": "replay_from_manifest",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "checkpoint",
+          "source": {
+            "path": "engineering/interfaces/incremental_checkpoint.py",
+            "blob": "96a5d7448e6caa431b4e44a4e64e44c64912ed65"
+          },
+          "symbol": "replay_from_manifest",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "sealed delta files",
+          "source": {
+            "path": "engineering/interfaces/incremental_checkpoint.py",
+            "blob": "96a5d7448e6caa431b4e44a4e64e44c64912ed65"
+          },
+          "symbol": "replay_from_manifest",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "run_id",
+          "source": {
+            "path": "engineering/interfaces/incremental_checkpoint.py",
+            "blob": "96a5d7448e6caa431b4e44a4e64e44c64912ed65"
+          },
+          "symbol": "replay_from_manifest",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "ordinals",
+          "source": {
+            "path": "engineering/interfaces/incremental_checkpoint.py",
+            "blob": "96a5d7448e6caa431b4e44a4e64e44c64912ed65"
+          },
+          "symbol": "replay_from_manifest",
+          "evidence": "FACT_STATIC"
+        },
+        {
+          "field": "before-values",
+          "source": {
+            "path": "engineering/interfaces/incremental_checkpoint.py",
+            "blob": "96a5d7448e6caa431b4e44a4e64e44c64912ed65"
+          },
+          "symbol": "replay_from_manifest",
+          "evidence": "FACT_STATIC"
+        }
+      ],
+      "write_set": [
+        {
+          "field": "external.reconstructed_payload",
+          "source": {
+            "path": "engineering/interfaces/incremental_checkpoint.py",
+            "blob": "96a5d7448e6caa431b4e44a4e64e44c64912ed65"
+          },
+          "symbol": "replay_from_manifest",
+          "evidence": "FACT_STATIC"
+        }
+      ],
+      "guards": "file hashes, continuous boundaries, interval, ordinals, before-values",
+      "outputs": "reconstructed verified envelope",
+      "side_effects": "open segments not sealed; no dynamics executed",
+      "evidence": "FACT_STATIC",
+      "unknown": []
+    }
+  ],
+  "evidence_boundary": {
+    "machine_ticks": 0,
+    "reported": "DriftProbe/T3 observation and checkpoint tests only; not BootstrapPool dynamic evidence",
+    "independence": "prior third audit performed in A session; independent D verification pending",
+    "unknown_not_empty": true
+  }
+}

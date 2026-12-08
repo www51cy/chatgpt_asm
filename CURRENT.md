@@ -146,3 +146,5 @@ B已提交[数学修订](mathematics/U1_FUTURE_STATE_CLOSURE_REACHABILITY.md)，
 
 ## 22. U1未来状态数学第二轮纠错（2026-12-08）
 D对B第一轮修订的独立差异审计已提交：[审计报告](science/U1_FUTURE_STATE_CLOSURE_AUDIT.md)，绑定B提交05f14fef5821496cbc7d1c4a9847dbd69aa132e6及文件blob 0d482aa1d6994a7bbff4bb3f87faefdb2e4fefe9，D审计提交 c72642d2cd015532904e62987058f3f3a8e083a9。D结论：R1条件通过但活动观察字段未穷尽；R2关系消费位置与实际MRO嵌套调用不符；R3固定W右不变性证明错误，前缀封闭不保证后继残余语言等于W；R4条件通过但ptr≥0须标为可达状态不变量，且_fetch_code有lease副作用；R5通过；R6限域通过。A不接受当前最终数学验收，批准B第二次最小修订，仅改数学文件：R3采用残余语言索引等价族或明确更强shift-closure；R2改为逐UID下层ISA/Trace返回后立即消费copy_checks后缀，完整扫描后再快照；R4补ptr不变量和取指副作用；R1列明活动观察字段并明确输出契约Y。禁止新机器、反事实、历史重放、C新任务和物理修改。B提交后D只审第二轮差异，之后A最终裁决。第8阶局部生产因果证据保持，第9阶持续递归机制积累未通过，第10阶开放进化未证。U1 G14-J冻结，L567独立归档，Draft PR #1不合并。详见[经理裁决](decisions/U1_FUTURE_STATE_CLOSURE.md)与[交接](artifacts/U1_FUTURE_STATE_CLOSURE/HANDOFF.md)。
+
+B第二轮修订开工门禁：B须在实际开工时读取当时分支最新HEAD及HANDOFF，不得使用旧管理锚点替代最新HEAD；A裁决锚点为 bacce761032e045a0d33d089c5c791951c7cd7dd。

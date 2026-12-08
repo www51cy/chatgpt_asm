@@ -1,12 +1,9 @@
-# U1未来状态闭包：D独立准入审计
+# U1未来状态闭包：Codex有限工程计算校验
 
-当前唯一执行角色：D独立科学审计（须在独立D窗口实际执行，A不得代写）。开工读取最新HEAD、AGENTS、CURRENT、本HANDOFF、A裁决、B数学、原审计及C JSON/MD。受审C HEAD ba9583f73d534f950b5db8623c75cbf89f022891；JSON blob 540d26adc22730faba85efb8f0add9a303de30a8，MD blob 5b98cf51e3aef51040d9b5c31e9966b9e4546aaa；B数学blob 3dc4d4a0f744e0e2f595786840d995700f20a969。
+当前唯一执行角色：Codex。实际开工重读最新HEAD、AGENTS、README、CHARTER、CURRENT、本HANDOFF、A裁决第27节。审计锚点 541a1ad6591bb2437cf125a15ebc8c7c278393f0，blob b461b5b4b3024411a6868ea3f457a552f06375e8；C JSON/MD blobs 540d26adc22730faba85efb8f0add9a303de30a8 / 5b98cf51e3aef51040d9b5c31e9966b9e4546aaa；B数学blob 3dc4d4a0f744e0e2f595786840d995700f20a969。
 
-- [权威JSON](../../science/U1_PHASE_STATE_CONTRACT.json)
-- [C说明](../../science/U1_PHASE_STATE_CONTRACT.md)
-- [数学成果](../../mathematics/U1_FUTURE_STATE_CLOSURE_REACHABILITY.md)
-- [A详细裁决及审计清单](../../decisions/U1_FUTURE_STATE_CLOSURE.md) 第26节
+[A正式批准的完整协议及验收条件](../../decisions/U1_FUTURE_STATE_CLOSURE.md) 第27节；[D独立审计](../../science/U1_FUTURE_STATE_CLOSURE_AUDIT.md) 最后章节；[C契约](../../science/U1_PHASE_STATE_CONTRACT.json)。
 
-A已实际解析41唯一子契约、378读写条目、20个源码路径，引用blob与树一致；不是语义验收。D一次审计合并独立确认此前A代做的第三轮数学审计及C阶段契约。独立核对R1–R6限域结论及41子契约，优先检查§25六项纠错、字段级符号/实际调用路径、守卫与输出、副作用、状态分类、API恢复及UNKNOWN。具体疑点见A裁决第26节。提交追加原science/U1_FUTURE_STATE_CLOSURE_AUDIT.md，绑定精确受审blob及实际开工HEAD，列PASS/CONDITIONAL/BLOCKER及反例；不修改B/C、CURRENT/HANDOFF或冻结源码。不运行机器、反事实、重放，不全域扫描。D完成后由A裁决是否批准Codex静态校验与有限工程测试。当前Codex未授权。
+依次执行：基线及现有测试；最小静态校验/41项审计矩阵；8个BLOCKER工程反例（尤其manifest实际端点/run_id/rows、capture/restore失败边界），允许仅对已复现的manifest工程缺口最小修复并回归；真实固定historical/candidate BootstrapPool有限非干扰、完整checkpoint/增量、TTL删除恢复测试。每臂≤1000拍、合计≤10000步；结构fixture单列，不搜索自然输入、不做自然历史重放或因果反事实、不修改冻结U1/L567。不擅改B/C权威成果，不提前宣称全闭包。restore失败原子性只测试与声明丢弃目标。代码/测试复用engineering，证据归artifacts/U1_FUTURE_STATE_CLOSURE/（RUN.md、命令/结果、覆盖、原始证据、SHA256SUMS）。提交并回读，A再决定C最小修订和D核验。Codex不更新CURRENT/HANDOFF。
 
-第8阶局部因果保持，第9阶未通过，第10阶未证。U1冻结，L567独立归档，Draft PR #1不合并。
+数学限定验收，C契约条件准入，不是完整自动证明输入。第8阶局部因果保持，第9阶未通过，第10阶未证。Draft PR #1不合并。

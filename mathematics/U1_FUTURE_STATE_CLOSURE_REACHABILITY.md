@@ -424,3 +424,19 @@ Node初始化ptr=0。冻结BootstrapPool实际MRO中，ptr更新路径为：
 - 不运行新机器、不反事实、不重放、不扩窗、不改U1/L567。本轮数学修订不构成第9阶递归机制积累阳性；第8阶既有局部因果证据保持，第9阶未通过，第10阶未证。
 
 **本轮只完成A批准的四项数学/源码语义修订。** 交D仅审R1–R4差异；D复审通过后由A最终验收。B不更新CURRENT.md或HANDOFF.md。
+
+
+---
+
+## 本轮B第三次最小补充交付记录（2026-12-08）
+
+- 角色：B数学研究。
+- 实际输入分支HEAD：292f2a0d34c2fee5b9ddd6390765a1106d42d537。
+- A管理裁决：c8fb5bc2b9665a084258af7f7d6bc9c13271c6dd。
+- D第二轮独立审计：提交7c0df7628718d35e7319811a9f65382ad821480f，审计blob 701639af41b1b0df77ae7ff0b9ec92fd58812fdc。
+- 本轮冻结源码直接回读：bootstrap.py e2d04ef938c438e3a9f7cc3fb62a657cfd6f24a8；node.py dc48733cd3f333e8dd87a54b44c25225265cb0a3；pool.py 3977419428dd35781f2e7ff950044406332961ae；local_flow.py a0da124dd492ad2910cdaaba88f25500a2371d2f；validated_copy_leases.py af88627b210b18614f7db3022916ddf3ad8ecd57；state.py 722d96759edaeddd51686809b99d261b1abdeff9；isa.py add2f8b55027abd25866650de24d03b876fceba0。
+- 实际改动仅本数学文件：R1明确founders/parent_map/gen与alloc_band/full_seen的Y归属；R2区分特判的_instr_loop包装链与_fetch_code方法链；R4补reg三态归纳不变量并区分源码is-None守卫；R3仅补固定tape观察期限及完整运行语义。
+- 未运行机器、未反事实、未历史重放、未修改U1/L567，未更新CURRENT/HANDOFF。
+- 适用范围：仅冻结G14-J BootstrapPool指定profile/MRO；不证明完整未来消费者闭包穷尽、不证明精确可达集合或当前U1结构不可达。外部对象篡改、其他MRO/Profile及未知消费者仍为UNKNOWN。
+- 本轮后续角色：D第三轮窄域差异审计，绑定本轮最终提交与文件blob；D只追加原审计，之后由A最终限定验收。
+

@@ -164,3 +164,12 @@ A不作最终数学验收，批准B第三次最小补充，仅改`mathematics/U1
 B提交后转D第三轮窄域差异审计；仅审上述补充，不运行机器/反事实/重放、不修改U1/L567。D完成后A最终限定验收。即使通过，范围也只限冻结G14-J指定profile/MRO的数学定义和调用语义，不代表完整未来状态闭包已穷尽、精确可达集合已求得或第九阶自然递归积累阳性。
 
 科学坐标保持：第8阶局部生产因果证据保持，第9阶持续递归机制积累未通过，第10阶开放进化未证。U1 G14-J冻结，L567独立冻结/归档，Draft PR #1不合并。详见[经理裁决](decisions/U1_FUTURE_STATE_CLOSURE.md)及[交接](artifacts/U1_FUTURE_STATE_CLOSURE/HANDOFF.md)。
+## 23. U1未来状态数学第三次最小修订已提交，转D第三轮窄域独立审计（2026-12-08）
+
+B第三次修订实质提交`fdf3fcb5b1f8d6ed2b663d2dbf7fafe65d5e51f7`，交付记录提交/受审分支HEAD `7a80a14a4a9d7062c83bc20c9067e906493872f6`，数学文件blob `3dc4d4a0f744e0e2f595786840d995700f20a969`。相对B输入HEAD `292f2a0d34c2fee5b9ddd6390765a1106d42d537`共2个提交，唯一变更文件为数学成果（89 additions / 45 deletions）。
+
+本次修订明确Y_G14J中的founders、parent_map、gen、alloc_band、full_seen；区分LocalFlow特判的_instr_loop包装链与仍可能扩张leases的_fetch_code方法链；补充reg三态可达归纳及源码is-None守卫区别；补充固定tape观察期限前缀族与完整运行语义。B交付记录声明未运行机器、反事实、历史重放、未修改U1/L567。
+
+**当前唯一执行角色为D：第三轮窄域独立差异审计。** D绑定数学blob `3dc4d4a0f744e0e2f595786840d995700f20a969`，以实际开工HEAD为审计基线，仅审R1/R2/R4/R3补充及R5/R6边界，追加原审计文件；不得修改数学文件/CURRENT/HANDOFF/U1/L567，不运行机器/反事实/重放。D完成后由A最终限定验收。详见[经理裁决](decisions/U1_FUTURE_STATE_CLOSURE.md)及[交接](artifacts/U1_FUTURE_STATE_CLOSURE/HANDOFF.md)。
+
+科学坐标不变：第8阶局部生产因果阳性保持；第9阶持续递归机制积累未通过；第10阶开放进化未证。U1 G14-J冻结，L567独立冻结/归档，Draft PR #1不合并。

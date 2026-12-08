@@ -26,7 +26,7 @@
 ### A. 状态定义与阶段转移
 1. 检查定义2.1的状态元组是否遗漏任何未来有效字段/游标：Node所有槽位、nodes/nextid/capacity/TTL/budget/tick、输入带与step_fn身份、调度器及RNG/队列、实际MRO/profile、reg_source、copy_checks/checked、validated/leases、门/复活/完成入口状态、拍内阶段位置。
 2. 检查是否有冗余/重叠字段、定义不清或将日志与动态状态混淆；要求可操作的边界状态定义，而不只是大集合名称。
-3. 对照真实`BootstrapPool → DataflowLeasePool → LocalFlowFlowPool/... → FairPool → Pool`继承链（以实际类名/MRO为准）及方法覆盖，核验`F_state → F_TTL → F_gate → F_ISA → post`顺序和拍内UID执行次序。
+3. 对照真实`BootstrapPool → DataflowLeasePool → LocalFlowPool/... → FairPool → Pool`继承链（以实际类名/MRO为准）及方法覆盖，核验`F_state → F_TTL → F_gate → F_ISA → post`顺序和拍内UID执行次序。
 4. 区分确定性SHA门的真实状态依赖与名义概率；不得把门写视为任意独立随机输入，除非明确标为证明用过近似。
 
 ### B. 定义与定理

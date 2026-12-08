@@ -84,3 +84,31 @@ B必须记录输入HEAD=c72642d2cd015532904e62987058f3f3a8e083a9、本轮改动�
 ### 保持不变的全局裁决
 
 U1 G14-J冻结；L567独立冻结/归档；Draft PR #1不合并。第8阶既有局部生产因果证据保持，第9阶持续递归机制积累未通过，第10阶开放进化未证。本轮增量是数学纠错和源码语义精化，不是新自然演化阳性。
+## B第二次最小修订提交与D第二轮独立复审启动（2026-12-08）
+
+- 本轮管理读取HEAD：4b9a26ec287d3ec24816a2356b984f610c73606a
+- B第二轮修订提交：0aee061fd63c9d88eeb114adf46d496c5ebbb9ae
+- B后续R2精化提交/当前审计HEAD：9d7cace844090cdd63ce19aa075ffb8acaad16fb
+- B成果文件blob：6ae185d852938ff284b297345036db01097babac
+- 本轮比较：4b9a26ec... → 9d7cace...，共2个提交；仅修改 mathematics/U1_FUTURE_STATE_CLOSURE_REACHABILITY.md（129 additions / 58 deletions）。
+
+### A阶段裁决
+
+接受B第二轮数学修订作为待审交付，**不作最终数学验收**。B已对R1–R4作实质修改，R2又以第二个提交补充pair_only与LocalFlow特判边界；成果从B转交D进行第二轮独立差异复审。当前唯一执行角色改为D。C继续暂缓，U1/L567冻结物理均不得修改。
+
+### D第二轮审计的唯一范围
+
+D必须绑定B最终受审提交 9d7cace844090cdd63ce19aa075ffb8acaad16fb 与数学文件blob 6ae185d852938ff284b297345036db01097babac；同时回读B的输入锚点4b9a26ec287d3ec24816a2356b984f610c73606a、D第一轮审计及本裁决。B成果声称仅静态源码/数学审查，未运行机器、反事实、历史重放或物理修改。D不得运行机器、反事实、历史重放或修改U1/L567。
+
+逐项复审：
+1. **R1输出契约**：核验alloc_band、full_seen、full_snapshots、reused、blocks、generic_writes/triggers/changed/program_changes、revivals、entries/exploration_entries、wraps、soft_events/flow_events等活动字段是否与冻结G14-J实际MRO一致；检查alloc_band被SEAL读取、full_seen控制快照、generic_writes长度hook、copy_checks/checked及leases等分类。特别明确founders、parent_map、gen是否纳入Y_G14J，不能只写“依Y分类”而不在已定义Y中落位。核查Y是否包括SEAL前满填快照及完整账本；未穷尽字段必须继续标UNKNOWN，不得推断为纯历史。
+2. **R2真实嵌套时序**：对照FairPool._step、MutationRevivalPool.instruction_order、DataflowLeasePool._instr_loop、LocalFlowPool._instr_loop、CyclicConstructionPool._instr_loop、ValidatedCopyLeases._instr_loop、TraceCombined.observe与CyclicConstructionPool._step。重点确认当前pair_only=False时pair_checked不推进；LocalFlow直接处理NEXT/relative branch/jump会绕过ValidatedCopyLeases/TraceCombined且不生成copy_checks；其他UID经过ValidatedCopyLeases时checked在该UID的Trace/ISA返回后立即消费；完整UID扫描后才full_snapshots。核查逐UID异常截断语义，不得合并为tick末统一消费。
+3. **R3残余语言定理**：独立验证L_a={v:av∈L}与后继等价结论，核对首步定义/输出/拒绝条件、有限固定tape残余语言更新、Σ*特例，以及无限输入/无限轨迹观察的限定。检查旧定义3.4的错误陈述是否被明确规范性废止，文内不存在未标注的相互矛盾定义。必要时给出最小反例或修正。
+4. **R4父代WRITE(child)**：核查ptr≥0是否确为合法初态与全部可达ptr写者下的不变量；同时核对reg∈{0,1,2}是否有相同的可达性依据（不能把Pool源码仅检查reg is not None误写为显式守卫）。核验p.pc、live/halt/fault、child存在、实际ISA槽取指/归一、_fetch_code的lease副作用、WRITE目标查找时仍存在及child.live/parent非守卫的区分。
+5. **R5/R6与证据边界**：确认条件充分证书仍未冒充真实U1不可达证明；UID42→43仅为构造期间READ→同址成功子写的派生恢复轨迹支持，UID43出生后表达、UID43→44生产、共同生产和原NL53身份仍OPEN；不得扩展新实验。
+
+D仅追加 science/U1_FUTURE_STATE_CLOSURE_AUDIT.md 的第二轮差异审计章节，保留历史审计；注明精确HEAD/blob及源码blob。审计结论按逐项PASS / CONDITIONAL / NEEDS_CORRECTION给出，并判断是否足以推荐A最终验收。完成后A最终裁决；未通过前C不启动。
+
+### 全局停止线
+
+科学坐标保持第8阶局部生产因果证据，第9阶持续递归机制积累未通过，第10阶开放进化未证。U1 G14-J冻结，L567独立冻结/归档，Draft PR #1不合并。本轮仅为数学定义和源码调用语义纠偏，不构成新的自然演化阳性。

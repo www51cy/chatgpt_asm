@@ -1,35 +1,45 @@
-# U1整体未来状态闭包与可达性：D复审完成，B第二次最小修订
+# U1整体未来状态闭包与可达性：B第二轮修订已提交，D第二轮独立审计
 
-- 管理基线HEAD：bacce761032e045a0d33d089c5c791951c7cd7dd
-- 当前角色：B数学研究
-- B第二次修订输入HEAD：bacce761032e045a0d33d089c5c791951c7cd7dd
-- B受修订文件：[U1_FUTURE_STATE_CLOSURE_REACHABILITY.md](../../mathematics/U1_FUTURE_STATE_CLOSURE_REACHABILITY.md)
-- D本轮差异审计：[U1_FUTURE_STATE_CLOSURE_AUDIT.md](../../science/U1_FUTURE_STATE_CLOSURE_AUDIT.md)，D审计提交 c72642d2cd015532904e62987058f3f3a8e083a9，文件blob a39b962c15e90849dff410ee069afbf8eb4442a7
-- B第一轮修订：05f14fef5821496cbc7d1c4a9847dbd69aa132e6，文件blob 0d482aa1d6994a7bbff4bb3f87faefdb2e4fefe9
+- 管理基线HEAD：5fcd5492f580a974086627b0bd5eaf06ce50ae73
+- 当前角色：D独立审计（只审B第二轮修订差异）
+- B实际输入HEAD：4b9a26ec287d3ec24816a2356b984f610c73606a
+- B第二轮首提交：0aee061fd63c9d88eeb114adf46d496c5ebbb9ae
+- B最终受审提交：9d7cace844090cdd63ce19aa075ffb8acaad16fb
+- B数学文件blob：6ae185d852938ff284b297345036db01097babac
+- B成果：[U1_FUTURE_STATE_CLOSURE_REACHABILITY.md](../../mathematics/U1_FUTURE_STATE_CLOSURE_REACHABILITY.md)
+- D历史审计：[U1_FUTURE_STATE_CLOSURE_AUDIT.md](../../science/U1_FUTURE_STATE_CLOSURE_AUDIT.md)
+- A本轮裁决：[U1_FUTURE_STATE_CLOSURE.md](../../decisions/U1_FUTURE_STATE_CLOSURE.md)
 - 冻结对象：G14-J BootstrapPool / historical-bootstrap-path-b / source pin 510d1520f
 - 分支：engineering/e1-e2-u1-matrix-contract
 
-## 1. D第一轮修订差异审计裁决
+## 1. B第二轮交付状态
 
-D绑定B第一轮修订提交及文件blob，追加审计并保留原报告。结论：R1状态分类条件通过但活动观察字段未穷尽；R2门批量/ISA主序列正确但ValidatedCopyLeases消费时点错误；R3不通过，前缀封闭W不保证后继残余语言仍为W；R4条件通过，ptr非负来自G14-J可达不变量且_fetch_code有lease副作用；R5通过；R6限域通过。D给出最小Mealy反例，并推荐按残余语言索引的等价族。详见D审计新增章节。
+B已在实际输入HEAD 4b9a26ec287d3ec24816a2356b984f610c73606a上修改数学文件，第一提交0aee061fd63c9d88eeb114adf46d496c5ebbb9ae，随后在9d7cace844090cdd63ce19aa075ffb8acaad16fb精化R2。比较输入HEAD至最终受审HEAD共2个提交，仅修改数学文件，129 additions / 58 deletions。成果blob为6ae185d852938ff284b297345036db01097babac。
 
-## 2. B第二次最小修订（当前唯一任务）
+B修订覆盖：
+- R1：区分X_dyn/X_api/Y_G14J，明确输出账本字段；增加alloc_band、full_seen、full_snapshots等字段；未知字段保留UNKNOWN。
+- R2：按实际MRO展开逐UID包装器时序；区分ValidatedCopyLeases.checked与DataflowLeasePool.pair_checked；说明pair_only=False及LocalFlow特判路径。
+- R3：以残余语言索引等价族替代固定W右不变性，补拒绝/终止、有限tape和无限输入观察边界。
+- R4：把ptr非负标为可达不变量，定义实际ISA槽d_slot并纳入取指lease副作用，区分执行守卫与谱系身份。
+- R5/R6：沿用条件充分证书与历史实验边界，不扩展实验。
 
-B只修改数学文件，不推倒重来，必须完成四项：
+B声明仅静态数学/源码审查，未运行机器、反事实、历史重放或修改U1/L567。A接受其作为待审交付，不作最终数学验收。
 
-1. **R3**：采用残余语言索引等价族。对语言L定义~_L；消费a后转为左残余 a^{-1}L={v:av∈L}，证明 X~_L X' => F_a(X)~_{a^{-1}L}F_a(X')，并处理首步定义、输出、拒绝/终止。或给出更强且明确的shift-closure前提；不得再声称前缀封闭本身足够。固定tape按输入位置更新残余语言；Σ*才保持同一语言。明确无限运行观察语义。
-2. **R2**：ValidatedCopyLeases在每个UID的下层单UIDISA/Trace调用返回后立即消费当时新增的copy_checks[checked:]并推进checked；完整UID扫描结束后才做CyclicConstructionPool满填快照。不得把源码嵌套写成全扫描后统一消费。
-3. **R4**：ptr≥0标为G14-J可达不变量而非Pool WRITE显式守卫；说明Python负索引的外部注入边界。把_fetch_code定义为实际ISA槽取指结果，纳入lease扩张及重复取指副作用。
-4. **R1**：列出alloc_band/full_seen/full_snapshots及D指出的活动观察字段；定义指定输出Y是否含SEAL/full snapshot及其他账本。若不穷尽，收窄完整字段契约声称，不得把未知字段默认归为纯历史。
+## 2. D第二轮独立审计（当前唯一任务）
 
-R6保持现有严格边界，不扩展实验。B开始执行前必须重新读取分支最新HEAD；不得沿用本交接创建前的历史锚点。成果中记录实际读取的精确输入HEAD、文件blob、本轮差异、冻结profile和未做机器运行/反事实/重放。A裁决锚点为 bacce761032e045a0d33d089c5c791951c7cd7dd。不得修改U1/L567物理。
+受审锚点：HEAD 9d7cace844090cdd63ce19aa075ffb8acaad16fb；数学文件blob 6ae185d852938ff284b297345036db01097babac。对照B输入HEAD 4b9a26ec287d3ec24816a2356b984f610c73606a、D第一轮审计及A裁决。
 
-## 3. B提交后的D第二轮差异复审
+逐项审计：
+1. R1：实际MRO观察字段是否完整分类；明确founders、parent_map、gen是否进入Y_G14J；核验alloc_band/full_seen/full_snapshots/reused/blocks/generic账本/revivals/entries/wraps/soft_events/flow_events及游标、hook、输出边界。
+2. R2：复核FairPool、MutationRevivalPool、DataflowLeasePool、LocalFlowPool、CyclicConstructionPool、ValidatedCopyLeases、TraceCombined的真实嵌套调用；特别核验pair_only=False时pair_checked惰性、LocalFlow NEXT/branch/jump直达路径绕过Trace/Validated，以及checked逐UID消费和拍末快照。
+3. R3：独立验证残余语言定理与Obs分解前提、拒绝/终止语义、固定tape残余更新、Σ*特例和无限轨迹限定；检查旧错误定义是否明确废止、是否仍有冲突。
+4. R4：核验ptr≥0及reg∈{0,1,2}可达不变量；区分Pool显式守卫与可达域；核验取指副作用、normalize、实际WRITE槽、目标仍存在条件及child.live/parent非守卫。
+5. R5/R6：确认不可达条件仍是未实例化模板；自然轨迹与UID43后出生后功能/下一生产证据边界未扩大。
 
-D仅审上述R1–R4第二轮修订，绑定新提交及文件blob；核对R3证明、R2真实嵌套调用、R4指令取指副作用、R1输出字段范围。D追加审计，不覆盖既有章节。D不运行机器、反事实或历史重放。
+D只追加 science/U1_FUTURE_STATE_CLOSURE_AUDIT.md 第二轮差异审计章节，不覆盖原审计；绑定精确HEAD/blob和源码blob，逐项给出PASS / CONDITIONAL / NEEDS_CORRECTION，并判断是否足以推荐A最终验收。禁止机器运行、反事实、历史重放和物理修改。
 
-D复审通过后A最终验收。C暂不调度。
+D完成后由A最终裁决；在D通过及A验收前C不调度。
 
-## 4. 全局边界
+## 3. 全局科研边界
 
-北极星：固定元法则、持续输入与资源，规则等于内容，机器内生形成/保持/复用/重组有效机制并改变后继生成条件，最终开放进化。当前科学坐标保持第8阶局部生产因果证据；第9阶递归机制积累未通过；第10阶开放进化未证。U1 G14-J冻结，L567独立冻结/归档，Draft PR #1不合并。
+北极星仍为固定元法则、持续输入与资源下，内生机制形成/保持/复用/重组并改变后继生成条件，最终开放进化。当前第8阶局部生产因果证据保持，第9阶持续递归机制积累未通过，第10阶开放进化未证。U1 G14-J冻结，L567独立冻结/归档，Draft PR #1不合并。

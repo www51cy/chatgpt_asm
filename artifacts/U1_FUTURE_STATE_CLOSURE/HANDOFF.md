@@ -1,81 +1,46 @@
-# U1整体未来状态闭包与可达性：D独立审计交接
+# U1整体未来状态闭包与可达性：B最小修订 → D差异复审
 
-- 当前裁决角色：A科研经理
-- 当前执行角色：D独立科学审计
-- 受审数学提交：`70679a8b596806a1b7656757aed6c1da0cd0f745`
+- 最新裁决输入HEAD：`87b277ce68d1b0eaf892f3b093bc685907b48992`
+- 当前执行角色：B数学研究
+- 后续角色：D独立审计（只审B修订差异）
 - 分支：`engineering/e1-e2-u1-matrix-contract`
-- 冻结对象：G14-J `BootstrapPool`，source pin `510d1520f`
-- A裁决文件：[U1_FUTURE_STATE_CLOSURE.md](../../decisions/U1_FUTURE_STATE_CLOSURE.md)
-- B受审成果：[U1_FUTURE_STATE_CLOSURE_REACHABILITY.md](../../mathematics/U1_FUTURE_STATE_CLOSURE_REACHABILITY.md)
-- C基础依赖图：[U1_FUTURE_DEPENDENCY_MAP.md](../../science/U1_FUTURE_DEPENDENCY_MAP.md)
-- C源码复核补充：[U1_FUTURE_DEPENDENCY_REVIEW.md](../../science/U1_FUTURE_DEPENDENCY_REVIEW.md)
-- 冻结源码目录：`bases/U1/G14J/source/asm_core/`；清单96个源码文件；精确source pin `510d1520f`。
-- 当前HEAD（交接建立时）：`70679a8b596806a1b7656757aed6c1da0cd0f745`
+- 冻结对象：G14-J `BootstrapPool` / `historical-bootstrap-path-b` / source pin `510d1520f`
+- A裁决：[U1_FUTURE_STATE_CLOSURE.md](../../decisions/U1_FUTURE_STATE_CLOSURE.md)
+- B受修订文件：[U1_FUTURE_STATE_CLOSURE_REACHABILITY.md](../../mathematics/U1_FUTURE_STATE_CLOSURE_REACHABILITY.md)
+- D审计：[U1_FUTURE_STATE_CLOSURE_AUDIT.md](../../science/U1_FUTURE_STATE_CLOSURE_AUDIT.md)
+- C依赖图：[U1_FUTURE_DEPENDENCY_MAP.md](../../science/U1_FUTURE_DEPENDENCY_MAP.md)
+- C源码复核：[U1_FUTURE_DEPENDENCY_REVIEW.md](../../science/U1_FUTURE_DEPENDENCY_REVIEW.md)
 
-## 1. 研究问题
+## 1. D已完成独立审计
 
-独立判断B是否正确建立了G14-J冻结执行路径的未来有效状态、阶段转移、消费者闭包、未来充分投影、历史外置及结构性不可达的数学框架；尤其检查出生后父代WRITE(child)是否被完整纳入跨代闭包。区分：
-- 数学一般定理是否证明正确；
-- 前提是否被准确写明；
-- 前提是否由当前冻结源码支持；
-- 前提是否已在实际可达自然轨迹中证实；
-- 结论是否被错误推广到全U1、其他profile或第9阶段。
+D绑定B提交`70679a8b596806a1b7656757aed6c1da0cd0f745`及文件blob`197ca75ff7177e1c0f0d06a246900dbedaab3fb3`；报告记录审计HEAD`34d38f1a6308c6b1abe5d72dc4ba4b7e3a9482c3`。D实际读取C报告与冻结G14-J关键源码并给出MRO；未运行机器、重放、反事实或修改物理，未重新运行96文件SHA清单。
 
-## 2. 必须核验
+结论：数学框架方向正确，定理3.3/4.2等一般充分定理在条件下成立；严格验收暂缓。需修正：
+1. 定义2.1补G14-J逐字段状态契约及运行API/输出元数据分类；
+2. 定义2.2明确状态律→TTL→批量门/复活→ISA逐UID→关系消费→拍末快照；
+3. 定义3.4固定共同全局输入语言并纳入拒绝/终止行为，修复共同允许后缀交集域的反例；
+4. 定义5.1精确写父写子执行守卫，并与谱系身份条件分开；
+5. 定理6.1/6.2/6.4标为条件充分模板，不称当前U1结构不可达；
+6. 不在未证明转移同余前宣称具体相对状态压缩安全。
 
-### A. 状态定义与阶段转移
-1. 检查定义2.1的状态元组是否遗漏任何未来有效字段/游标：Node所有槽位、nodes/nextid/capacity/TTL/budget/tick、输入带与step_fn身份、调度器及RNG/队列、实际MRO/profile、reg_source、copy_checks/checked、validated/leases、门/复活/完成入口状态、拍内阶段位置。
-2. 检查是否有冗余/重叠字段、定义不清或将日志与动态状态混淆；要求可操作的边界状态定义，而不只是大集合名称。
-3. 对照真实`BootstrapPool → DataflowLeasePool → LocalFlowPool/... → FairPool → Pool`继承链（以实际类名/MRO为准）及方法覆盖，核验`F_state → F_TTL → F_gate → F_ISA → post`顺序和拍内UID执行次序。
-4. 区分确定性SHA门的真实状态依赖与名义概率；不得把门写视为任意独立随机输入，除非明确标为证明用过近似。
+源码允许出生后父代WRITE(child)，但无自然UID43后继账本证明其实际参与生产。详见D报告。
 
-### B. 定义与定理
-逐项审查：
-- 定义3.1消费者闭包是否包含读取者、阶段/守卫、影响的后继状态/输出，以及未来写入者/资格变化者；
-- 定义3.2、定理3.3未来充分投影：交换图条件、输出因子条件、终止条件及归纳证明是否充分；
-- 定义3.4行为等价：共同输入后缀域、右不变性、有限期限与无限后缀的区分；
-- 定义4.1、定理4.2历史外置：日志长度、容器身份、hook/veto、未消费后缀/游标等旁路依赖是否全部覆盖；
-- 反例4.3/4.4是否准确对应G14-J的真实消费者；
-- 定义5.1父代子写谓词是否覆盖有效解码、归一化、父子存在性、live/halt/fault、PC/ptr/reg、目标可写性及其他写通道；
-- 定理5.2的因果路径条件是否足够，是否误将结构可用性说成可达事件；
-- 推论5.3、5.4的适用条件及同拍调度次序是否正确；
-- 定理6.1正向不变集无出生证书是否真正包含所有允许输入、门写、TTL、复活、所有节点ISA及拍末副作用；
-- 定理6.2固定事务不出生、6.3资源饱和、6.4程序控制封闭候选是否逻辑充分，是否遗漏已有pending child/其他写者/父写子/子代执行；
-- 第7节相对状态商是否正确处理UID排序、nextid、TTL年龄、born、输入位置、预算及gen输出契约；
-- 第8节反例是否有效且覆盖关键错误缩减。
+## 2. B当前任务：最小修订，不推倒重来
 
-### C. 源码绑定与证据边界
-1. 独立读取C两份报告及冻结源码真实实现，不只复述B引用。
-2. 对出生后父写子路径核对：Pool WRITE(child)守卫、SEAL是否清child引用、active_key失活条件、子代是否继续live更新/ISA、TTL/HALT删除、UID调度队列的实际顺序。
-3. 复核persistent ALLOC仍进入TraceCombined外层观察器的调用路径；区分trace行、ALLOC事件、reused计数。
-4. 核验parent与gen的未来消费者差异，注意gen可能仍属于指定谱系输出Y，即“非控制字段”不等于对所有输出均可删除。
-5. 明确结论仅适用于G14-J冻结BootstrapPool实际MRO/source pin，不推广到实验Probe或其他历史U1配置。
+仅修改`mathematics/U1_FUTURE_STATE_CLOSURE_REACHABILITY.md`：
+- 定义2.1：逐字段列出G14-J状态；区分动力学状态、运行API/检查点协议状态、谱系/输出元数据、观察/审计记录。明确完整tick边界和拍内恢复范围。正确分类`_next_tick`、`_ran`、`_stepping`、`founders`、`parent_map`、`events/provenance/trace/generic_writes`及实例配置/输入身份。
+- 定义2.2：按状态律→TTL→批量门/复活及runnable队列→ISA逐UID扫描→关系消费→拍末满填快照重述；说明Pool._step事件回填被当前FairPool._step覆盖。
+- 定义3.4：固定共同全局环境输入语言W（或要求允许输入语言相同），把拒绝/终止行为纳入输出契约，再证明右不变性；区分有限H与无限后缀等价。
+- 定义5.1：明确父ISA槽前批量门/复活完成后的状态，精确写0≤ptr<92、reg∈{0,1,2}、有效取指/归一化、child∈nodes、decode.op=WRITE(child)；分开Pool执行守卫与child.parent=p谱系身份条件。
+- 定理6.1/6.2/6.4：标为条件充分证书模板；没有真实X0、具体K/不变量及完整阶段归纳证明，不声称当前U1结构不可达。
+- 补parent_map/gen输出契约/API状态限制；不构造未经证明的相对状态商。
 
-### D. 反例与修正
-若发现错误：
-- 给出最小反例/反例状态或具体源码路径；
-- 指出影响的是定义、定理、前提、源码映射还是结论边界；
-- 提供可替代的精确表述/条件；
-- 不直接修改B文件；由B按A后续裁决修订。
-若无法证明某条源码调用闭包，标记OPEN，不把未知字段降为历史记录。
+B须记录精确输入HEAD、差异、前提与边界。禁止机器运行、反事实、历史重放、地址/谱系搜索、物理或L567修改。
 
-## 3. 不在本轮授权范围内
-- 不运行新机器拍、不重放任何历史、不做反事实或地址/谱系搜索。
-- 不改冻结U1/L567，不修改机器规则，不建通用平台。
-- 不更新CURRENT或本HANDOFF；只有A科研经理可维护这两个入口。
-- 不把数学条件定理升级为U1全域可达/不可达事实，不升级第9阶段。
+## 3. D后续差异复审
 
-## 4. 交付与验收
-D将结果提交至：
-`science/U1_FUTURE_STATE_CLOSURE_AUDIT.md`
+B提交后，D只审修订差异并回读原报告，检查六项落实、右不变性证明、真实阶段顺序和字段分类；更新`science/U1_FUTURE_STATE_CLOSURE_AUDIT.md`，追加绑定新提交的修订审计，保留旧审计。D不新增机器运行或实验。D复审后由A最终验收。C暂不调度。
 
-报告必须包含：
-- 精确受审HEAD及文件blob SHA；
-- 实际读取的源码文件/符号和精确MRO；
-- FACT / PROOF / CONDITIONAL / OPEN 分层；
-- 每条定理逐项结论（通过/条件通过/需修正/不通过）；
-- 具体反例或未闭合消费者；
-- 是否建议B修订、是否建议C构造阶段读写集契约；
-- 不得宣称未执行的运行、重放或反事实。
+## 4. 边界
 
-提交后回读核验，向A报告提交SHA与证据边界。A再作最终数学验收及下一角色裁决。
+适用范围仅冻结G14-J BootstrapPool实际MRO/source pin 510d1520f，不推广Probe或其他profile。第8阶局部生产因果阳性保持，第9阶持续递归机制积累未通过，第10阶开放进化未证。U1冻结，L567独立冻结/归档，Draft PR #1不合并。未知消费者保持OPEN，不得把未知当无依赖。

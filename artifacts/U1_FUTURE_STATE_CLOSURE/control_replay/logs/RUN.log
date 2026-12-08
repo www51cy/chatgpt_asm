@@ -1,0 +1,210 @@
+{
+  "task": "§42 control_replay",
+  "status": "COMPLETED_BOUNDED_RESTORE_REPLAY",
+  "stopped_reason": "reached_end",
+  "precheck_anchor_head": "82680a5da813106c2bf4618b6f754fd957e0e94b",
+  "post": {
+    "status_boundary": 19726,
+    "P_at_cut": "22202111111100011200102111200021111011121000",
+    "final_program_uid2": "22202011111100011110102112200020111012101000",
+    "final_program_matches_B_end": true,
+    "program_versions_seen_window": 9,
+    "program_rewrites_window": 8,
+    "uid2_gate_records_total_window": 32,
+    "slot_counts_window": {
+      "ALLOC": 211,
+      "NEXT": 211,
+      "SEAL": 423,
+      "JUMP": 211
+    },
+    "slot_total_window": 1056,
+    "extra_ops_window": {
+      "WRITE": 0,
+      "READ": 0,
+      "HALT": 0,
+      "LOAD": 0
+    },
+    "reuse_count_window": 211,
+    "real_alloc_count_window": 0,
+    "uid3_holes_values_window": [
+      92
+    ],
+    "uid3_final": {
+      "uid": 3,
+      "parent": 2,
+      "gen": 2,
+      "live": false,
+      "pc": 0,
+      "ptr": 0,
+      "reg": 0,
+      "child": -1,
+      "halt": false,
+      "fault": false,
+      "born": 18669,
+      "holes": 92,
+      "program": "NoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNone"
+    },
+    "pc_entries_seen": [
+      0,
+      7,
+      8,
+      9,
+      10
+    ],
+    "steps_executed": 1726
+  },
+  "checks": {
+    "steps_within_budget": true,
+    "reached_terminal_boundary": true,
+    "P_at_cut_is_B": true,
+    "final_program_B_end": true,
+    "slot_total_1056": true,
+    "slot_ALLOC_211": true,
+    "slot_NEXT_211": true,
+    "slot_SEAL_423": true,
+    "slot_JUMP_211": true,
+    "zero_WRITE": true,
+    "only_K_ops": true,
+    "zero_fill_uid3_92": true,
+    "pc_stays_in_K": true,
+    "uid2_gate_records_32": true,
+    "prog_rewrites_8": true,
+    "versions_9": true,
+    "no_ttl_removal": true,
+    "no_ledger_row_mismatch": true,
+    "no_ledger_events_mismatch": true,
+    "no_gate_candidate_mismatch": true,
+    "no_control_mismatch": true,
+    "s19000_recapture_matches": true,
+    "s18670_identity": true,
+    "tick19725_pc8_SEAL_then_pc9": true,
+    "tick19725_gate_85_1to2": true,
+    "all_verifiable": true
+  },
+  "diffs_counts": {
+    "ledger_row_mismatch": 0,
+    "ledger_events_mismatch": 0,
+    "gate_candidate_mismatch": 0,
+    "control_mismatch": 0
+  },
+  "checkpoints": {
+    "s18000": {
+      "sha256": "f66be78fd9bf21b6ad3e7c3821a15f7841168a147f2b5178dc655cfe882bd484"
+    },
+    "s18670": {
+      "sha256": "e127bd54cc145905cc902bd7dcad9c0deb7b582fdf7f83c0ae27394e3594bb14",
+      "P_at_cut": "22202111111100011200102111200021111011121000",
+      "P_matches_B_cut": true,
+      "nodes": {
+        "1": {
+          "uid": 1,
+          "parent": 0,
+          "gen": 1,
+          "live": true,
+          "pc": 4,
+          "ptr": 73,
+          "reg": 1,
+          "child": -1,
+          "halt": false,
+          "fault": false,
+          "born": 8132,
+          "holes": 0,
+          "program": "02121020020002112222000211202210201112122022"
+        },
+        "2": {
+          "uid": 2,
+          "parent": 0,
+          "gen": 1,
+          "live": true,
+          "pc": 8,
+          "ptr": 8,
+          "reg": 2,
+          "child": 3,
+          "halt": false,
+          "fault": false,
+          "born": 11586,
+          "holes": 0,
+          "program": "22202111111100011200102111200021111011121000"
+        },
+        "3": {
+          "uid": 3,
+          "parent": 2,
+          "gen": 2,
+          "live": false,
+          "pc": 0,
+          "ptr": 0,
+          "reg": 0,
+          "child": -1,
+          "halt": false,
+          "fault": false,
+          "born": 18669,
+          "holes": 92,
+          "program": "NoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNone"
+        }
+      }
+    },
+    "s19000": {
+      "sha256": "2a966148c89ab61f9595002bcbf6a481a0de0cbc8808f5a3b1c0bf3a154246fa",
+      "compare_to_orig": {
+        "run_id_replay": "control-replay-bounded",
+        "run_id_orig": "reachability-default-bounded",
+        "equal_modulo_run_id": true,
+        "diff_keys": [],
+        "forced_sha_with_orig_run_id": "1b409ec2fecc10f5768f1d3231ede4e2a60a99f7dead5330980bba9d65d12b11",
+        "recapture_internal_sha": "2a966148c89ab61f9595002bcbf6a481a0de0cbc8808f5a3b1c0bf3a154246fa",
+        "forced_sha_matches_orig_internal": true,
+        "ok": true
+      }
+    },
+    "s19726": {
+      "sha256": "10ed1ab875f832d9e60cf63f25441339cbc59392ad91d96b72b46856b0f27bbd",
+      "nodes": {
+        "1": {
+          "uid": 1,
+          "parent": 0,
+          "gen": 1,
+          "live": true,
+          "pc": 9,
+          "ptr": 73,
+          "reg": 1,
+          "child": -1,
+          "halt": true,
+          "fault": false,
+          "born": 8132,
+          "holes": 0,
+          "program": "01111022200022110201000011100210212112222012"
+        },
+        "2": {
+          "uid": 2,
+          "parent": 0,
+          "gen": 1,
+          "live": true,
+          "pc": 9,
+          "ptr": 35,
+          "reg": 2,
+          "child": 3,
+          "halt": false,
+          "fault": false,
+          "born": 11586,
+          "holes": 0,
+          "program": "22202011111100011110102112200020111012101000"
+        },
+        "3": {
+          "uid": 3,
+          "parent": 2,
+          "gen": 2,
+          "live": false,
+          "pc": 0,
+          "ptr": 0,
+          "reg": 0,
+          "child": -1,
+          "halt": false,
+          "fault": false,
+          "born": 18669,
+          "holes": 92,
+          "program": "NoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNoneNone"
+        }
+      }
+    }
+  }
+}

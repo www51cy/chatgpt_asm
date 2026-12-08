@@ -287,10 +287,10 @@ CyclicConstruction再施加`release_on_full=True`：若child 92格全非None，�
 |项目|契约|
 |---|---|
 |R|父节点child；nodes中child对象；child.mem全92格；child.live|
-|W|成功时child.live=true、child.born=t、BIRTH事件追加、父PC前进；若child满填且尚无full_seen记录，拍末full_snapshots追加并写入full_seen|
+|W|成功时child.live=true、child.born=t、BIRTH事件追加、父PC前进；若拍末仍存在的非创始节点满填且尚无full_seen记录，full_snapshots追加并写入full_seen|
 |G|child存在且92格均非None；若child已live则RESEAL_IGNORED并PC前进；缺child或有None则fault|
 |O|BIRTH的UID、父UID、generation、tick、出生程序带；拍末完整性快照|
-|S|出生后子代从下一拍开始接受状态律和调度/门/ISA；容量仍占用；满填守卫不检查程序是否执行、来源是否validated、是否有功能贡献|
+|S|新出生子代未进入本拍预先形成的runnable列表，从下一拍起才可能接受状态律和调度/门/ISA；容量仍占用；满填守卫不检查程序是否执行、来源是否validated、是否有功能贡献|
 |Pi|Pool._instr_loop → CyclicConstructionPool._step在super()._step后检查所有当前节点满填状态|
 
 满填与出生是不同边界。最后一个None被WRITE填掉后，SEAL必须在可执行父节点的后续指令中成功执行。若child已满但父节点fault/halt，CompletionEntry可在程序改值后定位入口；若TTL先删除父或child，生产链可能终止。
@@ -330,7 +330,7 @@ CyclicConstruction再施加`release_on_full=True`：若child 92格全非None，�
 - checkpoint envelope SHA256。
 
 `restore_checkpoint`要求：
-- 恢复目标是新建且未运行的同类pool；
+- 恢复目标按调用约定为新建同类pool；源码检查_ran/_stepping，但不强制_next_tick==0；
 - pool class/MRO、step_fn、profile、Node class、RNG class匹配；
 - 检查点hash通过；
 - tape hash与next_tick一致；
@@ -406,7 +406,7 @@ CyclicConstruction再施加`release_on_full=True`：若child 92格全非None，�
 
 ## 6. 结论
 
-本轮将整体依赖图细化为九组阶段契约，覆盖输入/状态律、TTL、门写/复活、逐UID取指与ISA、PC/ptr/reg/直接内存访问、ALLOC、WRITE、关系消费、SEAL/BIRTH、拍末快照与检查点恢复。
+本轮将整体依赖图细化为十组阶段契约，覆盖输入/状态律、TTL、门写/复活、逐UID取指与ISA、PC/ptr/reg/直接内存访问、ALLOC、WRITE、关系消费、SEAL/BIRTH、拍末快照与检查点恢复。
 
 一个重要的机器事实需要纳入所有后续契约：**子代出生后，父代仍可通过当前child指针执行WRITE(child)，只要该UID仍存在。**出生使validated/lease的active_key失效，不等于父代写通道关闭。因此“出生后不可变”不是U1的结构性质。
 
@@ -444,3 +444,25 @@ CyclicConstruction再施加`release_on_full=True`：若child 92格全非None，�
 |CSV/矩阵总契约|engineering/interfaces/CSV_MATRIX_CONTRACT.md|`0ca3db40a4e857ccb9207da1f52620bd95bdd6e3`|
 
 冻结物理文件以G14-J source pin及源码镜像清单为最终身份；工程观察/CSV/checkpoint文件是适配器，不属于U1物理规则。
+
+
+## 8. 第25节最小补齐（2026-12-08，取代前文不一致处）
+
+实际开工 HEAD：`6a7a4bf6d957ab455c2b7a7add3d3e54e324915c`。继承A第25节、当前HANDOFF、数学blob `3dc4d4a0f744e0e2f595786840d995700f20a969` 及源码复核。权威结构化成果：[U1_PHASE_STATE_CONTRACT.json](U1_PHASE_STATE_CONTRACT.json)，首次提交 `53e8256c6ea0e0e42d457cedec08edf8eded527b`，blob `540d26adc22730faba85efb8f0add9a303de30a8`。JSON含C0–C9、41条子契约、378个字段读写条目，字段条目关联Git源码路径、blob、符号；集合是按分支可能访问的静态契约，非实际动态轨迹，也非最小闭包。JSON优先于本报告旧概括。
+
+|经理缺口|修订结果|
+|---|---|
+|① ALLOC/SEAL输出控制|普通ALLOC读父gen、parent_map、父程序带，写新节点、nextid、child、PC、parent_map、alloc_band、events及计数；capacity拒绝不推进PC。persistent复用只推进PC及reused/active_steps/allocation_attempts，仍有外层trace。max_nodes只在实际Pool._instr_loop返回路径更新，不能按每条外层指令累加。SEAL读child.gen、完整内存、alloc_band，成功输出BIRTH和条件性seal_band；RESEAL只记忽略事件并推进PC。parent_map为未来谱系输出依赖，不是纯历史。|
+|② 满填观察|CyclicConstructionPool._step在FairPool返回后，对仍存在、parent>=0、满填、未在full_seen中的节点追加程序快照；可以与SEAL同拍或晚于SEAL，不能保证是SEAL前快照，已删除节点不观察。|
+|③ API边界|post_tick是_step返回后的观察回调，仍在Pool.step内；_stepping=True且_next_tick尚未递增。必须在step成功返回后才capture_checkpoint。run()直接调用_step且不推进_next_tick，开始即_ran=True；step(t)检查tape长度但不检查budget。observer sink可执行任意回调，非干扰需另证；profile_record的cached_property可能首次建立input_tape_sha256缓存。恢复fresh为调用约定，不强制_next_tick==0；tape SHA、游标分别核验，不能自证历史身份。|
+|④ 门/取指|SHA摘要三个8字节大端字段分别模27/92/3；默认GatedPool._veto_gate恒False，底层调用读取generic_writes长度为ordinal。保护层提前拒写返回False、不增加底层门计数。取指方法链与指令循环链分离：LocalFlow先fetch分流，Trace再fetch，普通Pool再fetch；归一字不回写内存，租约扩张有副作用。非法PC在下层Pool设fault并计数，初始非法PC不满足外层soft eligibility。|
+|⑤ READ/LOAD/WRITE及跨代|READ显式只检查ptr>=92，LOAD检查0<=address<92；成功均PC+=1，失败保留寄存器和PC、置fault并计数，外层可能软恢复；Trace对失败READ/LOAD也可更新来源，LOAD来源ptr是原指针而非立即地址。WRITE源码只检查ptr上界、reg is None及目标存在等，不额外检查ptr>=0/reg三态/child.live/child.parent；前两者是合法可达域归纳性质。既有live子代若仍在本拍runnable后续位置且通过当时执行资格，父写可影响同拍取指；新出生子代不在本拍预构造队列。此为源码允许边，非自然见证。|
+|⑥ profile/证据|默认historical/candidate；reference及widened为显式选择，不混用其证据。既有DriftProbe/T3测试标REPORTED，不构成本轮BootstrapPool动态验收。|
+
+### 状态和输出分账
+
+X_dyn：节点内存、执行/生命周期、parent复用守卫、资源、输入位置/规则、有效关系及copy_checks未消费后缀。X_api：_next_tick、_ran、_stepping及运行终止预算。Y_G14J另含gen、parent_map、founders、配置身份、全部指定账本及计数；其中gen和parent_map参与未来谱系生成，alloc_band/full_seen参与未来输出控制，不能因不改变ISA而从保Y的充分投影删除。计数器累计值、原生账本偏移/长度也须按指定输出保留；generic_writes长度虽传入hook，固定默认hook不依赖它决定物理。pair_checked、UID调度下的RNG、关闭的边界/探索/回绕分支为指定profile惰性；外部覆盖和未审消费者标UNKNOWN。固定tape观察期限使用B的残余语言族；完整运行还固定budget、剩余tape及拒绝/终止协议，不把字符等价类当作完整输出身份。
+
+### 交付核验与边界
+
+本轮只生成契约数据并静态读回，未执行U1、反事实、重放或冻结源码修改。已对JSON作解析、C0–C9覆盖、ID唯一性检查及提交后内容相等核验；不声称自动静态校验器已实现或语义独立审计已通过。上一轮第三次D报告实际由A会话完成，独立性未验证，后续D须独立核验数学锚点和本契约。精确可达集、全消费者穷尽、其他profile/动态hook、任意对象别名恢复及自然出生后父写见证均未闭合。不扩大到96文件扫描；不更新CURRENT/HANDOFF。科学坐标8阶局部证据保留，9阶未通过，10阶未证。C交付待A验收。

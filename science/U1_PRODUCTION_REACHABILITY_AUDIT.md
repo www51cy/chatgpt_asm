@@ -74,3 +74,32 @@ CONDITIONAL：脚本static_verify仅要求内部清单present无mismatch，missi
 
 ## 5. 最终D建议
 限定验收：28/28外层SHA、22/22内层payload SHA、22边界解析、20个目标证书算术、零出生和TTL吸收证据一致；B/B1在A人为选定ttl20的合法构造参数族上获得一个封存有界运行实例。实际结果PASS（限证据核验），运行前源字节全量身份及脚本硬门禁CONDITIONAL/OPEN；无新的自然可达性、§4正证或历史机制积累。建议A结束短TTL负证路线，不重跑，不调整TTL寻找阳性；若转默认寿命固定输入研究，须先由A授权并锁定实际预算/证据/严格停止条件，重点研究有效槽集合而非把粗寿命上界当生产能力。不修改B/C、工程、Codex证据、CURRENT/HANDOFF或冻结物理；不合并PR。第8阶局部因果保持，9未通过，10未证。
+
+
+---
+
+# §38 D默认寿命原生有效槽证据审计（2026-12-08）
+开工HEAD 3cb954a0a89cc816ec703a588be6adc1c70628e6，依据AGENTS、CURRENT §38、HANDOFF；固定受审证据树02ed7c380bebcf29f4864d8dbbb5ff2b1b0a3b07；预注册585c27d168167dd4b3cedc3a1824c977cdfaa57e；RESULT blob f5d76b0752d2c138549af6f8f1c4a1a90c864c70、脚本2b6b5562bd6073f31d94254090436c73514ec11a、summary78a749b7ddad93d6a2261dab720d436fc8b1a458、清单5ff7bd367405b8ccd0e6b08fca9d4e72fc045c7c。证据根 [reachability_default](../artifacts/U1_FUTURE_STATE_CLOSURE/reachability_default/)。零机器拍、零恢复、零测试重跑、零反事实。
+
+## 1. 身份及覆盖
+独立比较预注册与受审两个完整递归Git树，均truncated=false：38个新增或修改文件，全部在reachability_default目录，无删除；协议与运行脚本blob不变，冻结基座不变。弥补A compare API 422缺口。预注册提交先于证据树是可核事实；实际运行时间及环境来源仍由日志/报告支持。
+实际获取终点checkpoint_s20001.json的36,342,704原字节，独立JS SHA256（abc标准向量通过）外层18c376c055a6efe3c9b32f1b546da728665b395acc3649880c67176add5635d0与清单一致，内层按checkpoint canonical JSON规则复算ff0a19abceda23c9f62300ea05bf8e8ab80ea1aecc781a12c6efeabaaf53bf37与payload及summary一致。完整解析终态原生账本。另直接解析ledger_ticks.json（20001行，t=0..20000，calls=t+1连续）、ledger_events.json和summary。限于本轮执行资源，40项原字节SHA仅完成终点1项；其余39项（28中间checkpoint及11非checkpoint文件）OPEN，28中间payload SHA未独立复算；119镜像逐文件字节SHA亦未独立复算，source_verify/summary报告119/119预检及17判据通过是REPORTED。未逐项核验完整输入原字节；不能宣布全封存验收。终态API next_tick20001,last_completed_tick20000,_ran=False,_stepping=False。报告身份historical candidate、ttl20000、capacity3、budget60000、固定循环输入；未独立重建物理演化。
+
+## 2. 独立原生槽重建及统计纠偏
+从终点pool_state实际解码trace 29496、flow_events 3915，共33411个(tick,uid)互异槽记录，无重复；与active_steps逐UID完全吻合：0=17527、1=9032、2=6852。以下计数为实际原生执行候选/控制路径槽，不是全部成功生产槽。
+|UID|ALLOC/reuse op0|READ op1|WRITE op2|NEXT op3|SEAL op4|HALT op5|LOAD op6|BRANCH op7|JUMP op8|
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+|0|7877|1246|2546|1551|3414|1|69|268|555|
+|1|8039|0|501|35|24|38|32|62|301|
+|2|4263|0|2|588|1425|17|2|0|555|
+TraceCombined先记有效取指候选，LocalFlow特判旁路trace但记录flow_events；合并后仍需对照soft_events（5339条）、events及成功写证据，不能把opcode计数当成功次数。原报告NEXT/BRANCH/JUMP=0是统计遗漏；UID0 HALT删除拍18669实际trace op5=1，非无执行。u0_reused以全池reused增量标记会混入其他节点；dormant含实际旁路控制，原V_slot_tally非互斥且不完整，撤销其作为有效生产槽的解释。复活是门阶段与ISA槽可重叠事件，不加作独立ISA槽。原生关系validated为(0,1),(0,2)，两对各44地址租约，blocks110、checked=1070=copy_checks长度；UID0已删除故两对无未来直接保护活性，不等于历史贡献消失。
+门账本1323条，独立计数349有效程序改写、474有效内容改写、500同值，复活67；首复活真实tick28（old_pc11,was_fault=true），s29为正确拍末切点；脚本write_ck按s去重导致同拍首program_change先登记，first_revival标签次拍s30才写，不应解释为首次复活tick29。未核验每个SHA前像或每次门保护拒绝的因果效果。
+
+## 3. 两次生产及证书
+终点原生events独立确认ALLOC0→1@0、BIRTH0→1@8132、ALLOC0→2@8133、BIRTH0→2@11586、RECLAIM0@18669、ALLOC2→3@18669；两出生gen1且44格逐位相同，full_snapshots分别8131、11585（第二满填早于SEAL一拍，纠正原报告满填+SEAL同拍）。同一父的两次生产不是跨代繁殖。
+UID1紧凑fill表92行，首次219，末8131。首次实际trace为pc9/op2/arg0/ptr3/reg1/child1，故实际首填地址3、值1；表parent_pc10是执行后PC，不能说WRITE@pc10。Pool.provenance只记录ptr>=48的成功写，故不能用其1070条代表所有写；UID1构造期416条程序带子写、44个old=None独特地址，首2370地址62=2、末7031地址78=1；406条actual_read标记，源标记不是值版本因果证书。UID2构造期262条程序带子写、44个old=None独特地址，首8153地址83=0、末11156地址49=2；262条actual_read。第二子填孔全92地址的逐格重建未完成，内容带写需结合trace arg0及soft失败逐条推导，不能以原生provenance缺48格推为无写。
+UID1出生前限定t0..8131对应s1..8132；从逐拍表独立核算A=20000-s、S=A-L全8132行成立，A范围11868..19999，L范围1..184，S范围11867..19815。原报告下界11867/11866误含出生后s8133；pending公式在BIRTH后禁用。尚未逐拍用独立孔地址集合验证L（表m/ptr不足确定r∈M），故完整A/L/S独立重建CONDITIONAL，不声称全部证书原始状态核验。S非负只是粗必要条件未排除生产，不是生产充分证书；实际出生给出该固定轨迹存在性，不是B §4特定有限路径定理实例。
+## 4. 孙代真实阻断：实质纠偏
+原报告“UID2 ALLOC后即HALT”错误。终点trace+flow联合筛选UID2 tick18669..20000，1061实际槽：op0 212、NEXT211、SEAL423、HALT4、JUMP211，WRITE/READ/LOAD/BRANCH均0；423条soft_events与失败SEAL数量一致，目标UID3最终92个None。18669在PC7分配，18670 PC8 SEAL失败、18671 PC9 SEAL失败、18672 PC10 NEXT ptr8→9、18673 PC0 JUMP→7，随后反复复用/失败封存/推进指针/跳转。直到19725门改地址85 1→2使PC9原SEAL字变为HALT，19726实际PC9 op5 arg3 halt；19769/19817/19905三次复活均同拍再次HALT。该阶段11次有效程序门改写；不是16次复活发生在分配之后（16为UID2完整生命周期）。原生provenance在该段无UID2写入且合并槽无WRITE，结合唯一写者定理与终点92孔，可确认UID3无填孔；直接瓶颈是实际控制流不访问WRITE端口，而非立即休眠或寿命不足。末端UID2 live/halt/pc9/ptr35/reg2/child3，born11586；UID3 pending/born18669，寿命边界31586/38669，s20001剩余粗机会11585，L184，S11401（若允许到父TTL且保持原预算/输入；实际批准窗口已结束h=0）。无永久B障碍证书，不能预测再运行是否出生。
+## 5. 执行边界及交A
+脚本已修正调用前计数、BaseException捕获及预检身份守卫；但异常后terminal capture可能因_ran失败并截断保存，反证仅检查上一拍period_not_birthable而非所有既有禁止窗口或A证书。实际封存正常终点和连续20001行支持本例执行预算，无反证迹象；不认证所有未来异常路径。记录上述缺陷，勿重复运行。独立槽及事件重建有实质科学增量，建议A先接受限定终点原始证据及纠偏，C可继承实际控制循环做定向功能差异研究，但全封存门禁仍OPEN：39外层/28内层哈希、119源原字节、输入及完整两事务逐格来源与必要槽V待核，不能宣称§38全部验收完成。未新增机器运行或修改B/C、工程、CURRENT/HANDOFF、冻结物理。第8阶局部因果保持，第9阶未通过，第10阶未证。

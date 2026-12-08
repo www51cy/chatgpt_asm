@@ -158,3 +158,30 @@ B提交后当前角色切换为D第三轮窄域差异审计，仅审上述R1/R2/
 即使上述文字补充通过，验收也仅限：冻结G14-J BootstrapPool指定profile/MRO下的数学定义、残余语言定理、逐UID调用语义与父代WRITE(child)条件契约。**不等于证明完整未来状态闭包已穷尽，不等于求得真实可达集合，不等于证明当前U1结构性不可达，也不等于自然第九阶递归积累阳性。**未知profile、外部覆写和未列消费者继续保持UNKNOWN。
 
 科学坐标保持：第8阶局部生产因果证据保持；第9阶持续递归机制积累未通过；第10阶开放进化未证。U1 G14-J冻结，L567独立冻结/归档，Draft PR #1不合并。
+## B第三次最小修订已提交，转D第三轮窄域审计（2026-12-08）
+
+- B实质修订提交：`fdf3fcb5b1f8d6ed2b663d2dbf7fafe65d5e51f7`（仅修改数学文件）。
+- B交付记录提交/受审分支HEAD：`7a80a14a4a9d7062c83bc20c9067e906493872f6`。
+- 数学文件blob：`3dc4d4a0f744e0e2f595786840d995700f20a969`。
+- B输入HEAD：`292f2a0d34c2fee5b9ddd6390765a1106d42d537`。
+- 本轮相对输入HEAD共2个提交：B数学修订及其交付记录；差异文件仅`mathematics/U1_FUTURE_STATE_CLOSURE_REACHABILITY.md`（89 additions / 45 deletions）。
+- B声明并在交付记录中注明：未运行机器、未反事实、未历史重放、未修改U1/L567、未更新CURRENT/HANDOFF。
+
+### A角色转换裁决
+
+**B第三次最小修订已进入分支；当前唯一执行角色转为D：第三轮窄域独立差异审计。** 不作最终数学验收，不启动C，不运行机器/反事实/重放。
+
+D必须以实际开工时的最新分支HEAD为准，重读AGENTS、CURRENT、HANDOFF、A裁决、D第二轮审计及B数学文件；受审内容绑定上述B数学文件blob `3dc4d4a0f744e0e2f595786840d995700f20a969`，并注明实际开工HEAD。
+
+D只审以下差异并追加至`science/U1_FUTURE_STATE_CLOSURE_AUDIT.md`：
+1. **R1**：founders是否明确纳入Y；parent_map是否正确作为ALLOC未来消费者及谱系输出；gen是否正确纳入代次/BIRTH输出；alloc_band/full_seen是否确为复现seal_band/full_snapshots所需的未来输出控制状态；Y表是否与声明字段一致。
+2. **R2**：逐UID调用顺序是否准确；LocalFlow特判是否只绕过下层`_instr_loop`包装链而其`_fetch_code`仍经ValidatedCopyLeases扩张leases；checked/pair_checked及拍末快照位置是否一致。
+3. **R4**：reg三态归纳是否覆盖全部当前MRO写者、初态、live内存与pending child SEAL条件；区分`reg is None`源码守卫与三态可达域不变量；核对ptr不变量、取指副作用和实际ISA槽谓词。
+4. **R3补充**：固定tape的`L_i^{obs}`是否确为观察期限前缀族，其左残余是否对应下一位置；实际完整运行的剩余tape、budget和终止语义是否充分限定。
+5. **R5/R6**：确认条件证书与自然历史证据边界未被扩大。
+
+D必须绑定精确提交/blob、列出逐项PASS / CONDITIONAL / NEEDS_CORRECTION；不得改数学文件、CURRENT、HANDOFF或U1/L567，不运行任何机器实验。D完成后由A作最终限定验收；如仍有实质缺口，停止无限文字修补并收窄声称。
+
+### 停止线
+
+即使D通过，也仅可能验收冻结G14-J指定profile/MRO下的数学定义、残余语言定理、逐UID调用语义与父代WRITE(child)条件契约；不证明全机未来消费者闭包穷尽、不求得精确可达集合、不证明结构不可达，不升级第九阶自然递归机制积累。第8阶局部因果阳性保持，第9阶未通过，第10阶未证。U1冻结，L567独立冻结/归档，Draft PR #1不合并。

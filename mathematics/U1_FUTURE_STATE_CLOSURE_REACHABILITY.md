@@ -270,7 +270,7 @@ X_dyn至少包含：
 - 完整输入tape及其身份/哈希、当前位置；若无显式tape则固定LETTERS及索引；step_fn/input_law及实际函数身份；
 - scheduler、调度种类和需要时的RNG状态；当前UID排序profile中RNG不参与排序，但不能把结论推广到shuffle；
 - 实际profile、MRO、方法覆盖及所有影响转移的配置，包括mode、persistent、protection、release_on_full、pair_only、soft_failures、local_next、relative_flow、normalize_operands、boundary_flag、wrap_missing、completion_entry、exploration_entry、gate_isa等；
-- reg_source、copy_checks及checked、pair_checked、validated、leases及其地址集合，以及当前profile中会改变未来守卫/取指/门写的关系状态。
+- reg_source、copy_checks及checked、validated、leases及其地址集合，以及当前profile中会改变未来守卫/取指/门写的关系状态。pair_checked仅在pair_only=True路径中消费；当前BootstrapPool配置pair_only=False，该游标在本profile不推进，作为配置相关的惰性字段而非活跃转移状态。
 
 X_api至少包含_next_tick、_ran、_stepping。它们不属于ISA内生状态，但决定同一Python对象能否继续step/run。若比较对象重建后的物理未来，必须明示重建/恢复协议；若比较原对象API可继续性，则必须保留这些字段。
 
@@ -290,7 +290,7 @@ founders、parent_map和gen依指定Y分类：ALLOC读取parent_map父项并派�
 |ValidatedCopyLeases|validated, leases, blocks, checked|validated/leases是X_dyn；blocks是保护拒写账本；checked是关系消费游标，属于X_dyn|
 |TraceCombined|trace, reg_source, copy_checks|trace是观察账本；reg_source/copy_checks及其消费位置是X_dyn|
 |CombinedPool|reused|持久子代复用计数；当前路径中的复用行为本身影响控制流/ALLOC是否执行，计数值作为输出保留|
-|DataflowLeasePool/LocalFlowPool|pair_checked, soft_events, flow_events|pair_checked为消费游标；soft_events/flow_events为失败与控制流观察记录|
+|DataflowLeasePool/LocalFlowPool|pair_checked, soft_events, flow_events|pair_checked仅在pair_only=True时是消费游标；当前pair_only=False，游标惰性不推进。soft_events/flow_events为失败与控制流观察记录|
 
 Y_G14J还包含节点终态矩阵、profile_record（实际profile/source pin/input_law/reference/configuration_matches_defaults/初态/输入SHA及资源配置）和本轮约定的完整tick边界。若某次具体实验不导出上表中的某些账本，必须在该实验manifest中缩小Y并列明缺失项；不得把缺失解释为字段不存在或纯历史。
 
@@ -298,24 +298,23 @@ Y_G14J还包含节点终态矩阵、profile_record（实际profile/source pin/in
 
 ## R2. 真实嵌套调用下的tick阶段（修订定义2.2）
 
-对冻结BootstrapPool，主顺序仍为：
+对冻结BootstrapPool，主顺序为：
 
 状态律 → TTL删除 → 整批门/复活并构造runnable队列 → ISA按runnable顺序逐UID扫描（含每UID包装器后处理） → CyclicConstructionPool拍末满填快照。
 
-关键纠正：ValidatedCopyLeases不是在所有UID的ISA扫描结束后统一消费copy_checks。真实嵌套调用如下：
+关键不是把所有包装器想象成一次全局后置阶段，而是按实际MRO和单UID委派展开：
 
-1. BootstrapPool继承DataflowLeasePool的逐UID包装。
-2. DataflowLeasePool._instr_loop对order逐UID循环；每个UID调用LocalFlowPool._instr_loop(t,[uid])，返回后执行pair_only相关的copy_checks消费/lease更新，并推进pair_checked。
-3. LocalFlowPool对单UID调用下层包装；若指令由local_next/relative_flow特判，则在本层处理，否则委派下层。
-4. CyclicConstructionPool._instr_loop对传入的单UID调用ValidatedCopyLeases._instr_loop(t,[uid])，返回后处理该UID的wrap_missing边界回绕。
-5. ValidatedCopyLeases._instr_loop调用TraceCombined._instr_loop(t,[uid])；下层Trace/Combined/ISA处理返回后，立即遍历copy_checks[checked:]，将符合actual_read且writer≠recipient的配对加入validated，再令checked=len(copy_checks)。
-6. CyclicConstructionPool._step在完整super()._step(t)返回后，才遍历nodes并依据full_seen追加full_snapshots。
+1. FairPool._step先更新所有live节点状态，再按TTL删除节点，随后调用instruction_order(t)；当前MutationRevivalPool.instruction_order在返回runnable队列前，已对整份调度顺序完成门写/复活筛选。因此门/复活整批发生在ISA开始前。
+2. BootstrapPool的下层指令扫描经DataflowLeasePool._instr_loop。该方法逐UID循环，对每个uid调用LocalFlowPool._instr_loop(t,[uid])；返回后才处理该UID之后的pair_only相关copy_checks消费/lease扩张（仅pair_only=True时），再进入下一个UID。
+3. LocalFlowPool对单UID先读取当前有效指令以判断local_next/relative_flow特判。当前配置local_next=True、relative_flow=True：NEXT及相对分支/跳转在LocalFlow层直接处理，并不继续委派到CyclicConstructionPool/ValidatedCopyLeases/TraceCombined；这些特判路径本身不生成TraceCombined.copy_checks。其他指令则以单元素order=[uid]向下委派。
+4. 对委派下行的UID，CyclicConstructionPool._instr_loop再以单元素order调用ValidatedCopyLeases._instr_loop(t,[uid])；返回后才执行该UID的wrap_missing边界回绕检查。
+5. ValidatedCopyLeases._instr_loop调用TraceCombined._instr_loop。TraceCombined通过observe生成器在下层执行前读取指令并记录局部信息；下层CombinedPool/ISA处理返回后，observe再记录trace并可能追加copy_checks。随后ValidatedCopyLeases立即遍历本次新增的copy_checks[checked:]，将actual_read且writer≠recipient的配对加入validated，并推进checked=len(copy_checks)。因此，**对确实经过ValidatedCopyLeases的每个UID，关系消费发生在该UID的下层单UIDTrace/ISA处理返回后、下一个UID开始前**；被LocalFlow特判直接处理的UID绕过该层，但该特判不产生copy_checks。
+6. 在当前BootstrapPool配置pair_only=False，DataflowLeasePool的pair_only专属消费分支不执行；pair_checked保持惰性。若pair_only=True，该层会在每个UID的LocalFlow调用返回后消费当时新增的copy_checks并推进pair_checked，仍然是逐UID而非全扫描后统一处理。
+7. 完整UID扫描和逐UID包装器后处理结束后，FairPool._step返回；CyclicConstructionPool._step随后遍历nodes，利用full_seen决定是否追加full_snapshots。这才是拍末满填快照阶段。
 
-因此，当前实际MRO的精确观察为：**每个UID的下层单UIDISA/Trace处理返回后，ValidatedCopyLeases立即消费当时新增的copy_checks并推进checked；之后逐层返回，执行该UID的回绕/其他外层处理；随后进入下一个UID。整个UID扫描及其包装器后处理完成后，才执行拍末满填快照。**
+因此，当前实际路径的精确表述是：**状态律→TTL→整批门/复活→逐UID执行及该UID实际经过的包装器后处理（ValidatedCopyLeases在其下层单UIDTrace/ISA返回后立即消费copy_checks）→整轮结束后的满填快照。**不得将ValidatedCopyLeases消费写成全体ISA扫描后才统一发生，也不得把LocalFlow直接处理的NEXT/branch/jump误写成一定经过Trace/Validated层。
 
-在当前G14-J配置pair_only=False，DataflowLeasePool不执行pair_only专属lease扩张循环，但仍保留pair_checked字段/配置；ValidatedCopyLeases的checked消费仍按上述逐UID嵌套时点发生。整批门/复活在ISA扫描前完成，因而本拍ISA中新形成的validated不会反向影响同拍门阶段。不得把这一事实误写成消费发生在tick末；逐UID中间状态与异常截断语义仍不同。
-
-若未来希望在某个抽象模型中把逐UID消费合并成一个tick级后置操作，必须单独证明：对指定Y、异常语义及完整tick转移，逐UID消费与合并消费可交换/观察等价。当前没有给出该合并证明，故源码事实必须保留逐UID消费位置。
+若未来希望在抽象模型中把逐UID消费合并成tick级后置操作，必须另证对指定Y、异常语义及完整tick转移的交换/观察等价。当前没有该合并证明，故本节保留真实嵌套调用顺序。
 
 ## R3. 残余语言索引的未来行为等价族（替代定义3.4）
 

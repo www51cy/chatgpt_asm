@@ -42,3 +42,34 @@ N/S：同一已验收完整切点、输入、缓存、游标、配置、观察�
 
 ### 5.4 提交经理
 B L1—L5限定条件通过；C派生链复算通过；唯一候选有诊断价值，协议条件性准入建议，非计算放行。D本项审查完成，原卷预检及全未来依赖闭包未完成，须由A另行裁决后方可开展批准范围内计算。原NL53历史身份OPEN（见第3节），结论限定派生恢复轨迹；旧新共同生产未识别、9b未通过、10未证。未重复机器运行、未修改CURRENT/HANDOFF或冻结基座。此补交保留此前审计的实际证据和边界。
+
+## 6. 七臂正式结果独立科学审计（2026-12-08）
+开工HEAD c8327d7c25a13db91987ef1dfdd3a39513b4c1e3；依据最新CURRENT及R6 HANDOFF，受审计算 e9fa4445a128148903762a19e84148791939a972，批准锚点 de069d4bcb63c4ff94be01f3d3d4d665f786444f；继承第5节及C预注册协议。零新增机器拍、零反事实。以下审计区分独立字节实算、源码审查、派生结果交叉核验及尚未独立验证的原卷。
+
+### 6.1 封存完整性（独立实算）
+从固定受审提交读取 protection_diagnostic/SHA256SUMS，逐项获取远端base64原始字节，解码并独立JS实现SHA256（abc标准向量通过）。17/17匹配，累计8,237,876字节。七卷分别：M 1163001、M_sham 1158236、N 1158365、R 1157917、S 1160466、V 1160813、V_sham 1159168字节；其余10项为RUN.md、diagnose.py、formal.log、formal_results.json、initial-preflight.log、preflight.json、preflight.log、verification.log、verified_results.json、verify.py。全部实际散列与受审清单逐项相等，非复述清单。本次工具仅能读取远端字节，未独立解压七卷或重建增量，未复跑动力学；不能将外层SHA验收替代原卷逐行验收。
+
+### 6.2 两道硬门禁及真实干预路径
+实际阅读[diagnose.py](../../artifacts/NL54R6/protection_diagnostic/diagnose.py)、[verify.py](../../artifacts/NL54R6/protection_diagnostic/verify.py)、[预检](../../artifacts/NL54R6/protection_diagnostic/preflight.json)、首次失败/成功日志、正式及复验结果。
+第一门禁：load_boundary检查18项checkpoint/segment文件散列及两个重建终态，选next_tick=634449，至636499为2051拍。preflight两臂逐拍compare并以zip_longest核对原卷phases、slots、ledger全行及终态checkpoint，原卷出生槽与本轮N/S一致有代码断言。独立解析预检门前child_node确认唯一None为60，并将记录的SHA三段重新取模得(0,60,2)，不是独立从48格重算SHA。预检original_endpoint与原计算9840d5b1bd1c51920bd22b755e7669359ce001a1所继承result.json一致（本次从受审树读取）。预检记录636391拒写，636429/430同值自写60；636396/397同值自写61；PC3实际fetch记录四拍各四次，不能计为16次指令。check_write_channels覆盖generic_writes/blocks/selfwrites_all/copy_writes并匹配UID42；固定程序带不受48格状态律直接改写。原卷实际阶段及全部写通道是否完备仍未独立解包确认。
+初次预检日志确有AssertionError，但栈行文本与最终源码不对应（版本已变），未封存失败时源码/现场。最终代码对before_node和child_node使用deepcopy，消除列表别名导致后续填孔污染门前观察的可能；该修正位置仅观察记录，不改变原生节点。不能凭现有失败日志独立确定唯一失败原因，或证明从未提前执行干预。正式入口要求存在成功preflight证书并核对切点摘要，报告顺序与日志一致；该门禁不具有防伪或独立运行证明效力。
+第二门禁：method_inventory核对真实gate方法拥有者、instruction_order、active_key、_veto_gate绑定及默认False AST；Gate.install只在目标tick/UID/实例进入原生ValidatedCopyLeases._gate_node，断言SHA、原字0101、配对及租约、pending；临时key/veto恢复在finally，实际查询恰一次，validated/leases不变。R/M/M_sham放行真实DistributedGatePool，不手写替代；M/V及其sham在内层返回后、外层entry/revival前写中介，保留原生日志。S/N及V_sham/plain、R/M_sham使用逐拍compare；N本身仍有观察包装，plain才是未包装。fetch_log只委派一次真实fetch，不额外触发租约；观察器读取原始槽不等于实际执行。类方法临时替换为进程内共享，代码串行运行且finally恢复，不能推广到并发执行。
+日志消费者扫描仅AST直接self.attr，不穷尽getattr/别名/外部函数或动态调用；结合前轮真实冻结MRO人工检查、默认veto忽略ordinal、simultaneous不跳ISA、M/V反向对照，支持定域日志路径可分离，不构成全未来状态闭包证明。两道门禁有实质代码和封存报告支持，D尚未独立验证内部原卷，故为限定证据支持而非全部硬门禁独立复验通过。verify.py离线重建及比较，不能代替独立运行；其出生账本检查只比较身份/拍/代，不逐格比对birth事件程序与summary，须原卷核查。
+
+### 6.3 七臂派生结果独立交叉核验
+实际解析verified_results.json、formal_results.json、preflight.json与继承原运行result.json；五个正式臂共有字段逐项相等，四出生臂完整birth.slots与继承原运行相等。固定Y/孔数/实际PC3结果：
+|臂|门返回/内层值/外层值|636395 op与下一PC|636431孔数|Y|终点孔|
+|---|---|---|---|---|---|
+|N|自然（无gate诊断记录）|READ→4|0|1|无|
+|S|False/0/0|READ→4|0|1|无|
+|R|True/2/2|BRANCH→5|1|0|60|
+|M|True/2/0|READ→4|0|1|无|
+|V|False/0/2|BRANCH→5|1|0|60|
+|M_sham|True/2/2|BRANCH→5|1|0|60|
+|V_sham|False/0/0|READ→4|0|1|无|
+四阳性臂copy_writes:2207均为636431 writer42 recipient43 addr60 old=null new0，来源636428 READ60=0、actual_read=true；636499同UID43/gen33及92格。三阴性臂无目标末孔写，UID43仍pending，不能推出永久不育。R/M/M_sham三计数各+1、veto一次False；S/V/V_sham无底层veto、三计数不增；全部skipped_isa增量0、目标查询一次。N/S、R/M_sham、N/V_sham报告终态无原生字段或payload差异且阶段差异0；N/M、R/V阶段差异0、终态仅blocks、generic_changed、generic_program_changes、generic_triggers、generic_writes五字段不同，非完整原生状态相等。
+N/R阶段差异651=636391的post_gate/post_isa/post_tick三行+636392..636499的108×6行，与首末差异边界一致；阶段表仅nodes/reg_source及阶段键，不含所有原生字段。此处独立重算的是摘要数字与时间区间，不是独立读取651行。三组sham逐拍完整字段等价及N/M、R/V阶段逐行等价是受审运行报告和代码支持的事实，尚未由D独立读取原卷全行核实。
+
+### 6.4 科学裁决建议及剩余边界
+预注册方向全部匹配：真实单次解除R使0101 READ变2101相对条件分支，指定填孔及Y消失；保留R日志但恢复程序值M恢复端口/Y；保留自然拒写日志但反向置值V重现R，匹配sham通过报告。支持在已审派生恢复轨迹及固定636499期限内，该自然形成关系的单次实际保护约束经程序字参与成功生产，因果证据为限定阳性，非全组织必要性、非旧新共同生产或跨周期积累证书。双向诊断支持指定值中介，不证明所有可能路径的唯一中介。完整原NL53独立历史指纹仍OPEN；9b未通过，10未证。
+建议A按限定证据验收，不将本轮称为独立原卷复算或全硬门禁独立验收；若要求更强验收，缺项为独立解包七卷及原卷、内部manifest/增量和全行阶段/slot/ledger、原始出生程序核对，以及失败版本出处与执行顺序证据。无权新增计算、扩窗、换靶或修改物理。D本轮指定源码/字节/派生结果审计完成，独立原卷门禁仍未验收；A最终裁决。未更新CURRENT/HANDOFF。

@@ -73,3 +73,31 @@ N/R阶段差异651=636391的post_gate/post_isa/post_tick三行+636392..636499的
 ### 6.4 科学裁决建议及剩余边界
 预注册方向全部匹配：真实单次解除R使0101 READ变2101相对条件分支，指定填孔及Y消失；保留R日志但恢复程序值M恢复端口/Y；保留自然拒写日志但反向置值V重现R，匹配sham通过报告。支持在已审派生恢复轨迹及固定636499期限内，该自然形成关系的单次实际保护约束经程序字参与成功生产，因果证据为限定阳性，非全组织必要性、非旧新共同生产或跨周期积累证书。双向诊断支持指定值中介，不证明所有可能路径的唯一中介。完整原NL53独立历史指纹仍OPEN；9b未通过，10未证。
 建议A按限定证据验收，不将本轮称为独立原卷复算或全硬门禁独立验收；若要求更强验收，缺项为独立解包七卷及原卷、内部manifest/增量和全行阶段/slot/ledger、原始出生程序核对，以及失败版本出处与执行顺序证据。无权新增计算、扩窗、换靶或修改物理。D本轮指定源码/字节/派生结果审计完成，独立原卷门禁仍未验收；A最终裁决。未更新CURRENT/HANDOFF。
+
+## 7. P→Q程序角色传递及跨周期闭合独立审计（2026-12-08）
+开工HEAD a0ec90819ace2d4402212a25530d373baa4dcc41；依据AGENTS、CURRENT第17节及R6 HANDOFF当前D任务。受审C报告 [CROSS_CYCLE_ROLE.md](CROSS_CYCLE_ROLE.md)，输入锚点4e32ff4078cea72ac10721dee9d698afc1acce15；受审后继计算9840d5b1bd1c51920bd22b755e7669359ce001a1、七臂计算e9fa4445a128148903762a19e84148791939a972、前轮审计b78493b622b5f7b3ef77452f96f2f2ac6f7fcd6e。只做既有数据/代码/存储可用性审查，无新增机器拍、无反事实、无重放。
+
+### 7.1 四格来源链（独立读取原始派生边）
+实际从受审HEAD读取并解析完整 successor_nl53/transaction_edges.jsonl，共4273行。直接筛选四个READ tick、四个copy-write tick，逐条核对原生字段、来源指针和值、recipient/writer、地址及事件引用：
+|UID43程序地址|UID42实际READ|成功子写|独立核验字段|
+|---:|---:|---:|---|
+|63|634283，PC3，ptr63，value1|634286，copy_writes:1817|raw_word 0101；actual_read=true；source_tick/address/value=634283/63/1；writer42→recipient43|
+|62|635779，PC3，ptr62，value0|635782，copy_writes:2089|raw_word 0101；actual_read=true；source_tick/address/value=635779/62/0；writer42→recipient43|
+|61|636395，PC3，ptr61，value1|636398，copy_writes:2201|raw_word 0101；actual_read=true；source_tick/address/value=636395/61/1；writer42→recipient43|
+|60|636428，PC3，ptr60，value0|636431，copy_writes:2207|raw_word 0101；actual_read=true；source_tick/address/value=636428/60/0；writer42→recipient43|
+四笔copy写均op=2、source_op=1、同址、目标UID43，且write_value等于对应READ的reg_source.value。由此，UID43出生PC3四格[0,1,0,1]有逐格真实来源链；不是仅由出生快照反推。该链支持恢复轨迹中程序角色P→Q的材料传递。注意四次READ发生在不同拍、读取不同地址；不是同一READ事件被复制四次，也不是四格全来自单一源值。
+
+### 7.2 角色边界与同拍顺序
+636391拒写发生于最后READ前；636428真实READ60=0，636431同址成功写入UID43末孔并满填，随后UID43在636499出生。前轮七臂诊断支持该次保护拒写通过保留父代PC3读取路径参与此恢复轨迹本周期生产；本节不重复将该单周期结论升级为跨周期贡献。636429/636430地址60同值自写晚于636428读取，且晚于636431子写，不能作为UID43地址60最终值的先行来源。四格程序字在出生时组成READ指令，但这仅证明Q被遗传形成；不证明UID43曾经执行它。
+从完整Git tree（recursive=true，truncated=false，672条路径）核查当前分支，后继观察目录仅有UID42的uid42_slots.csv，没有UID43出生后slots/阶段/事务账本；transaction_edges共4273条，筛选结果无tick>636499记录。运行窗口终点就是BIRTH拍末，不能从观察记录证明Q的任何出生后取指、READ消费、成功写入或UID43→UID44生产。静态解码不能替代动态表达；同一四格字也不保证相同上下文、寄存器、指针、资源或配对状态。
+
+### 7.3 原NL53历史身份与资料可用性
+完整递归Git tree中未发现nl53_uid42_continuation_seals.csv、其他历史UID43独立SEAL指纹表、UID43出生后逐拍slots/ledger或可替代的UID43→UID44事务账本。transaction_summary.json的historical_seal_entry为null，verified_historical_program_fingerprint=false；RUN.md及verification.log也明确历史seal缺失。恢复运行计算出的program SHA 6df96962f44772130e6d42e596bdd3bf183ee38bf200544bb245e92c8e5bbb1e是本次派生恢复轨迹的输出，不能自证原NL53。当前仓库源码树也没有历史SEAL CSV。此次只能确认“在当前受审分支树中未找到”，不能断言用户外部存储或其他未连接存储不存在。
+必需缺件仍是独立原始 nl53_uid42_continuation_seals.csv 中 636499,42,43,gen33 对应program_sha256；如需完整92格出生身份，另需该历史原始92格或可信cells摘要。即使补齐出生身份，仍需UID43出生后至其首次成功ALLOC/SEAL、死亡或TTL移除的连续自然账本及输入/检查点身份，才可检验Q实际表达及是否进入UID43→UID44生产。已报告的UID43→44/UID44→45出生时间不是这些事务证据。
+
+### 7.4 审计裁决
+- FACT（限本次派生恢复轨迹）：P的PC3 READ字实际执行；四个程序位分别由该PC3的真实READ值经同址成功子写进入Q；Q在UID43出生程序中完整形成。
+- NOT ESTABLISHED：Q在UID43生命周期内实际取指/执行；Q的输出被消费并进入UID43→UID44生产；旧角色P在新角色形成后仍独立贡献；旧新角色共同生产；原NL53历史身份与未经重绑定原始历史完全等价。
+- C报告关于P→Q“程序位传递”的核心事实经逐条原生边独立读取通过；但其称“跨周期角色传递”须严格限定为跨节点、跨出生边的程序角色材料遗传，不可简称为跨周期功能继承。合格跨周期有效贡献闭合候选仍为0（未识别，不是不存在证明）。
+- 建议A接受本节限定来源链审计，保持原NL53身份门禁OPEN；停止局部P/Q追踪，不批准新增观察、延长窗口或反事实。转机器整体结构边界/未来有效依赖闭包研究须由A另行裁决。第九阶段9b未通过，10未证；U1冻结、L567归档。
+D本轮审计完成：独立解析4273条派生边并逐项复核四条READ→copy-write来源链；完整仓库树可用性核查通过。未独立解包原始tar卷或重跑机器，未更新CURRENT/HANDOFF，留待A裁决。

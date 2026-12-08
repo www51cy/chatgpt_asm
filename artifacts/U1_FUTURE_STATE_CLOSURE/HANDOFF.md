@@ -1,9 +1,6 @@
-# U1实际生产可达性：C既有真实切点证书实例化
+# U1实际生产可达性：Codex一次原生有界负证验证
 
-当前唯一执行角色C机器与实验研究。开工读实际最新HEAD、AGENTS、README、CHARTER、CURRENT、本HANDOFF、A裁决第34节。B数学提交00e25c37e517fb12dc1252890178a7e66b63886d、blob806aa9582da089a3718ebeb44ae8b476f4ae2238；D审计提交4082f2ad39691386b648ac62159a4c5f1b2936f3、blob feaf147a2fd1014707e6ce94df9418653b662edf；C v1.2 blob c9a4c7ad29771e165503d97969a4fd2aa6d8b6aa。
-
-[B生产数学](../../mathematics/U1_PRODUCTION_REACHABILITY_INVARIANTS.md) / [D定理审计](../../science/U1_PRODUCTION_REACHABILITY_AUDIT.md) / [C机器契约](../../science/U1_PHASE_STATE_CONTRACT.json) / [A正式任务](../../decisions/U1_FUTURE_STATE_CLOSURE.md) 第34节。
-
-只查已有真实historical candidate BootstrapPool合法历史完整切点和原tape，核对实际MRO/profile/源码/配置/来源，不混入DriftProbe或注入fixture。若合格，按明确选择规则只选一个pending事务，记录父子身份/指针/寿命/孔集/实际PC/reg/ptr/预算/输入及A,L,S，核验既有后续事件、失联/期限/永久障碍或§4正证前提；只在原始门和槽账本充分时验证实际有限路径，记录反证与边界。不调用机器或额外fetch，不续算、不重放、不反事实、不搜索新输入或扩窗。无合格切点则报告OPEN及实际查询、缺失证据和最小合法验证建议，禁止用fixture替代自然证据。
-
-交付 science/U1_PRODUCTION_REACHABILITY_INSTANCE.md，精确绑定数学/审计/源码及证据路径，提交回读；不改B、既有契约、工程、CURRENT/HANDOFF或冻结物理。A下一轮决定最小真实计算是否授权。B定理已限定验收，不再重复文字修订。第8阶局部因果保持，第9阶未通过，第10阶未证。U1冻结、L567独立归档、Draft PR #1不合并。
+## 35. C历史切点筛查OPEN；批准一次原生有界生产负证验证（2026-12-08）
+A实际读取HEAD 1b3212547385c43de869970bb5df4616a7703068，与2bb8fd455def823cf9d1eaced0a793f9d510e325比较仅1提交新增57行 science/U1_PRODUCTION_REACHABILITY_INSTANCE.md，blob ac0dcc3ac9f28404076899df620a9a24abf66ad7。接受C静态筛查交付，目标实例OPEN；722项筛查是C报告，A未独立遍历或复算原CSV。T3 24269末父0/子1满填、A=L=1、S=0及24270 BIRTH仅为widened DriftProbe排除对照，非目标自然见证。停止历史搜索，不重调B/C，不修物理。B数学blob806aa9582da089a3718ebeb44ae8b476f4ae2238、D审计blob feaf147a2fd1014707e6ce94df9418653b662edf保持限定验收。
+唯一执行角色Codex：一次原生historical candidate合法构造的数学负证验证。复用 artifacts/U1_FUTURE_STATE_CLOSURE/tests/bounded_real_machine.py blob6703b313d49a4216396e66254ee9fef2de10daeb 的TTL构造：原生BootstrapPool、48零状态、44零程序由构造器生成、capacity=3、ttl=20、budget=400、tape="乙丙丁甲"*100、historical/candidate默认机制、uid调度。选择ttl20是A主动选择的既有参数族负证，不是默认ttl或开放进化试验，不调参、不搜输入。仅一个原生实例，严格最多21次step调用（tick0..20），失败/拒绝也计数，提前停止仅在异常或无live；不执行全套基线测试、不恢复续算、不新增观察取指、不注入、不反事实。运行前静态核验冻结源119项、实际MRO、机制、初态及完整tape SHA256/编码/长度、预算；不符即停止。复用现有checkpoint捕获（仅step正常返回后），封存初态与每个完成拍完整payload及事件新增后缀，记录实际调用计数、TTL删除、节点身份/parent/child/live/born/pc/ptr/reg/92格、孔集及输入游标。预先选首个合法出现的pending，固定UID；h=min(21-s,400-s,len(tape)-s)，计算A,L,S及永久寿命障碍，检查后续同UID BIRTH以及B1全机首出生边界。若无pending，只报告B1有界见证及事务OPEN；若异常或反证，保留证据并停止，不扩窗。到tick20正常删除后若无live可结合已证明吸收定理推出该参数轨迹永久无出生，区别实测有限窗口与数学推论。若未到无live不宣称永久实测。无需证明§4正证；不把预设短TTL阴性当默认机器障碍或历史贡献。实际合法原生轨迹属人为选定环境/参数的数学验证，不是第9阶自然积累证据。
+交付 artifacts/U1_FUTURE_STATE_CLOSURE/reachability_native/ 下协议、运行脚本、实际日志、完整checkpoint及输入、逐拍证书表、结果、SHA256SUMS；绑定实际开工HEAD与源身份，回读。若工具或环境不可执行，记录真实阻塞，不用报告代替运行。A后续据结果决定是否需要D定向核验及默认配置研究。不得改工程/冻结基座/B/C成果/CURRENT/HANDOFF，不合并PR。第8阶局部因果保持，第9阶未通过，第10阶未证。

@@ -1,0 +1,56 @@
+{
+ "scope": "§63 SELF-WRITE-COMBINE-V2 engineering budget (one finite corrective pass). Only real machine attempts are billed: direct single-UID _instr_loop calls (cap cumulative <=128) and complete step fixtures (cap cumulative <=64). Failures bill the same as passes. The existing-CI mirror in ci_logs/ is a separate regression line (0 charged here). The natural machine is NOT run and charges 0.",
+ "caps": {"single_slot_cumulative": 128, "step_cumulative": 64},
+ "captured_runs": {
+  "a_fixture_suite": {
+   "file": "engineering/candidates/test_self_write_combine_v2.py",
+   "cmd": "PYTHONPATH=.:mathematics:engineering/interfaces:bases/U1/G14J/source python3 -B engineering/candidates/test_self_write_combine_v2.py",
+   "log": "evidence/a_fixture_suite.log",
+   "result": "Ran 4 tests, OK",
+   "single_slot": 56,
+   "step": 0,
+   "basis": "executed as __main__; self-counted ACTUAL_SINGLE_SLOT_ATTEMPTS 56 (identical to deterministic static plan of the 4 fixtures)"
+  },
+  "v2_harness": {
+   "file": "v2/verify_v2.py",
+   "cmd": "PYTHONPATH=.:mathematics:engineering/interfaces:bases/U1/G14J/source python3 -B artifacts/U1_FUTURE_STATE_CLOSURE/self_write_combine/v2/verify_v2.py",
+   "evidence": "evidence/verify_v2.json",
+   "verdict": "READY_FOR_D",
+   "single_slot": 6,
+   "step": 14,
+   "basis": "in-run attempt counter stored in evidence/verify_v2.json attempt_ledger.verify_v2_harness"
+  }
+ },
+ "cumulative_accounting": {
+  "note": "Each of the two suites was executed more than once during development; the captured final runs are logged above (A suite 56; harness 6/14). Conservative accounting of all executions this round is below; intermediate runs were not individually logged but are counted fully.",
+  "a_fixture_suite_total": {"executions": 2, "single_slot": 112, "step": 0},
+  "v2_harness_total": {"executions": 2, "single_slot": 10, "step": 28},
+  "cumulative_single_slot": 122,
+  "cumulative_step": 28,
+  "within_single_slot_cap": true,
+  "within_step_cap": true,
+  "headroom_single_slot": 6,
+  "headroom_step": 36
+ },
+ "extra_cost": {"natural_step": 0, "input_search": 0, "restore_extension": 0, "extra_fetch": 0, "ci_regression_charged": 0},
+ "source_identity": {
+  "candidate_files_sha256": {
+   "engineering/candidates/self_write_combine.py": "ff9eeb766d5784bf21c1ad96995f0ffd1ecd5aece93e10187a2ee4a6b676e905",
+   "engineering/candidates/test_self_write_combine.py": "ea52c29670ded51f85857bea89b1d29dac8a8e154d24d57fc6ce054d9a952553",
+   "engineering/candidates/u1_self_write_combine_v2.py": "575ddc34f482d7fa39e10a19e9a0ab00a611361c6207f6b4ec78e8f803f6ff14",
+   "engineering/candidates/test_self_write_combine_v2.py": "9db2e464d33b45b04a936ac654d494ebb3cd58d1b568a83aa1203be29880c647",
+   "artifacts/U1_FUTURE_STATE_CLOSURE/self_write_combine/verify_v2_splice.py": "0101ddef0c855de2f46dc389692ce11a102f971d74044430d86a46de8252ddd0",
+   "artifacts/U1_FUTURE_STATE_CLOSURE/self_write_combine/evidence/manager_v2_static.json": "810b179787e89b58265b42e7d9de73a7ea5a036ec800f6b6c7f0a7e39f5314a3",
+   "artifacts/U1_FUTURE_STATE_CLOSURE/self_write_combine/v2/verify_v2.py": "3da1fe0f8436acc2684de2222b10f6cc27c6847944d46b12521b5fa4f4131601",
+   "artifacts/U1_FUTURE_STATE_CLOSURE/self_write_combine/v2/run_natural_v2.py": "e8b339d123bfa65b47e44b54388acb5a963585a35142fda3065478f4b783e4e1",
+   "artifacts/U1_FUTURE_STATE_CLOSURE/self_write_combine/v2/natural_protocol.json": "75ec0567577f8096cdd53ea1024b614c5a4e197352a83a8b709e2e9e40732932",
+   "artifacts/U1_FUTURE_STATE_CLOSURE/self_write_combine/v2/evidence/verify_v2.json": "90eaf788c9bd4a28559130121705efb6f3c87bf40e490681116de7f9ecf02884"
+  },
+  "material": {
+   "contract_sha256": "434ee09754ae099d54c3f40ac311fee5ed507503ebaa3d22848db12b5e5c717d",
+   "input_prefix_sha256": "12d8a9194bc40351f4f2e504613622b84c18d55c6af76be77887d4de21b59b93",
+   "input_prefix_scalars": 68488,
+   "mathematics_matrix_ops_sha256": "94cec32328bba35b5c73ba461bbac8ec1951aa277c4336a2cd028a93d5d8e5bc"
+  }
+ }
+}

@@ -1,0 +1,198 @@
+{
+ "source_identity": {
+  "candidate_files_sha256": {
+   "engineering/candidates/self_write_combine.py": "ff9eeb766d5784bf21c1ad96995f0ffd1ecd5aece93e10187a2ee4a6b676e905",
+   "engineering/candidates/test_self_write_combine.py": "ea52c29670ded51f85857bea89b1d29dac8a8e154d24d57fc6ce054d9a952553",
+   "engineering/candidates/u1_self_write_combine_v2.py": "575ddc34f482d7fa39e10a19e9a0ab00a611361c6207f6b4ec78e8f803f6ff14",
+   "engineering/candidates/test_self_write_combine_v2.py": "9db2e464d33b45b04a936ac654d494ebb3cd58d1b568a83aa1203be29880c647",
+   "artifacts/U1_FUTURE_STATE_CLOSURE/self_write_combine/verify_v2_splice.py": "0101ddef0c855de2f46dc389692ce11a102f971d74044430d86a46de8252ddd0",
+   "artifacts/U1_FUTURE_STATE_CLOSURE/self_write_combine/evidence/manager_v2_static.json": "810b179787e89b58265b42e7d9de73a7ea5a036ec800f6b6c7f0a7e39f5314a3"
+  },
+  "contract_sha256": "434ee09754ae099d54c3f40ac311fee5ed507503ebaa3d22848db12b5e5c717d",
+  "input_prefix": "artifacts/U1_FUTURE_STATE_CLOSURE/register_relative_jump/input/u1_switch_shuffle51042_prefix68488.txt",
+  "input_prefix_sha256": "12d8a9194bc40351f4f2e504613622b84c18d55c6af76be77887d4de21b59b93",
+  "input_prefix_scalars": 68488,
+  "interfaces_sha256": {
+   "budget_gate.py": "48b7bd12600b9ef34795ace1fa12b0691048768a2f35dd6a6f450b320875dbbf",
+   "checkpoint.py": "77ce112ce374f811ba956dbd8c1675406d17b04c6d719c83351ded0193cfc93c",
+   "effective_execution.py": "88b45d9b320f3d9287db76f18c3b32051f1c85024a3fb12335334245af454b8b",
+   "effective_execution_checker.py": "ab0a3d001fd05c5f46f0b5e933d98272b782702204ee615d6a333100ff539ea8",
+   "effective_execution_gate.py": "4a00647759151e6a8e80f8c6082e1dac2453e60dea72d7e6c1145df60334914e",
+   "incremental_checkpoint.py": "cb22cd819bdcdfd8ef8b5efef79cd3f970fac8e5e2a9a535f5ee5ef27317eb8b",
+   "state_matrix.py": "5383e76ae1b7b61293629bd7edde9f3bcd808053698aac0e7c9fa4e63eff94e2",
+   "state_runtime.py": "4668ea3f36d36d8fcff3a12757212518bf5b9a93670d6753509cfcbe0d11938d",
+   "streaming.py": "7919f87f88359319c53f307399d553f5c01f2b59276137e1d52227677b5de47b",
+   "test_checkpoint.py": "f9fb525f076145153c004b7efc7d0995ff25fb2d1a97ebf3b96a7192e23799c9",
+   "test_effective_execution.py": "a429b3e939eda21633c889fb833092b52b181a8eaab26cd4c0e18db095b507c3",
+   "test_effective_execution_gate.py": "deae23cce8374257737ac40fc389e5ca0dfe5674c66717ba73af60b444e31f61",
+   "test_incremental_checkpoint.py": "805675a393dacbba650c4f9d3c3a7afceeeb0d970f697a1e3d149a4a74f56e1d",
+   "test_state_matrix.py": "517beaf511dca0f0afb3fb0e62344ef0359633f6626efb075fdad172ae906402",
+   "test_streaming_transitions.py": "d1cbf566acf553730c148df24628de5f8c8c516f7ed516e792bf5cbeb924810e",
+   "test_u1_phase_contract_validate.py": "23d6dfdb960b5b47e0b50b59d0bfe9d897d3e7868cea5f102726193c2d7bb352",
+   "transitions.py": "30429bd6f0080155d1974c611e4c24fa3c3ba74436a0f5ebd7d4ee7ec9fda7f8",
+   "u1_phase_contract_validate.py": "f04ae730c2bc1b91cc2b40cf58a580f9a03b926d43dbfc39ca0951532a504eee"
+  },
+  "mathematics_matrix_ops_sha256": "94cec32328bba35b5c73ba461bbac8ec1951aa277c4336a2cd028a93d5d8e5bc"
+ },
+ "binding": {
+  "effective_mro": [
+   "engineering.candidates.u1_self_write_combine_v2.SelfWriteCombinePoolV2",
+   "asm_core.bootstrap.BootstrapPool",
+   "asm_core._bootstrap.dataflow_leases.DataflowLeasePool",
+   "asm_core._bootstrap.local_flow.LocalFlowPool",
+   "asm_core._bootstrap.exploration_entry.ExplorationEntryPool",
+   "asm_core._bootstrap.completion_entry.CompletionEntryPool",
+   "asm_core._bootstrap.cyclic_construction.CyclicConstructionPool",
+   "asm_core._bootstrap.validated_copy_leases.ValidatedCopyLeases",
+   "asm_core._bootstrap.verify_transfer.TraceCombined",
+   "asm_core._bootstrap.combined_trial.CombinedPool",
+   "asm_core._bootstrap.mutation_revival.MutationRevivalPool",
+   "asm_core._bootstrap.distributed_gate.DistributedGatePool",
+   "asm_core._bootstrap.arms.GatedPool",
+   "asm_core._bootstrap.fairpool.FairPool",
+   "engineering.candidates.u1_self_write_combine_v2.CombineWritePoint",
+   "asm_core._bootstrap.pool.Pool",
+   "builtins.object"
+  ],
+  "source_pin": "510d1520f",
+  "profile": "U1/G14-J/self-write-combine-v2",
+  "candidate_class": "engineering.candidates.u1_self_write_combine_v2:SelfWriteCombinePoolV2"
+ },
+ "mro_check": {
+  "candidate_mro_minus_insertions": true,
+  "combine_write_point_directly_above_pool": true,
+  "instr_loop_not_in_candidate_dict": true
+ },
+ "algebra": {
+  "tests_run": 6,
+  "failures": 0,
+  "errors": 0,
+  "ok": true
+ },
+ "registry": {
+  "native": [
+   "L567/D222/G1-C4",
+   "U1/G14-J/historical-bootstrap-path-b"
+  ],
+  "candidate_in_native": false
+ },
+ "profile_record": {
+  "profile": "U1/G14-J/self-write-combine-v2",
+  "source_pin": "510d1520f",
+  "input_law": "widened",
+  "reference": false,
+  "configuration_matches_defaults": false,
+  "initial_state": "000000000000000000000000000000000000000000000000",
+  "initial_program": "00000000000000000000000000000000000000000000",
+  "capacity": 3,
+  "budget": 1,
+  "ttl": 40000,
+  "input_tape_sha256": "71530d4c49f12c489dcfc7d6d1b46d53546ca05bfd1775392c9a42b9b7944bbb",
+  "scheduler": "uid",
+  "scheduler_seed": 960096,
+  "mode": "repair",
+  "arm": "default3",
+  "gate_isa": "simultaneous",
+  "wrap_missing": false,
+  "release_on_full": true,
+  "completion_entry": true,
+  "exploration_entry": false,
+  "local_next": true,
+  "relative_flow": true,
+  "normalize_operands": true,
+  "boundary_flag": false,
+  "pair_only": false,
+  "soft_failures": true,
+  "persistent": true,
+  "protection": true,
+  "parent_profile": "historical-bootstrap-path-b",
+  "self_write_semantics": "raw0221_self: new=(old+reg)%3; all other raw words assigned"
+ },
+ "read_source_witness": {
+  "read_reg": 1,
+  "read_source": {
+   "tick": 0,
+   "op": 1,
+   "pc": 0,
+   "ptr": 60,
+   "value": 1
+  },
+  "combine_old": 1,
+  "combine_entry_reg": 1,
+  "combine_value": 2,
+  "combine_reg_source": {
+   "tick": 0,
+   "op": 1,
+   "pc": 0,
+   "ptr": 60,
+   "value": 1
+  },
+  "combined_mem60": 2,
+  "combine_formula_ok": true,
+  "old_was_effective": true,
+  "provenance_new": 2,
+  "provenance_selfwrite": 1,
+  "copy_check_actual_read": true,
+  "copy_check_writer_eq_recipient": true,
+  "validated_unchanged": true,
+  "consumed_reg": 2,
+  "consumption_ok": true,
+  "note": "actual_read=True is a SOURCE record only; self write (writer==recipient) adds no validated rule."
+ },
+ "fetch_count": {
+  "native_fetches": 3,
+  "candidate_fetches": 3,
+  "fetch_log_equal": true,
+  "leases_equal": true,
+  "native_mem60": 2,
+  "candidate_mem60": 0,
+  "note": "V2 goes through LocalFlow+TraceCombined+Pool fetch path: 3 real fetches, identical to native; with old=1,reg=2 the native stores reg=2 while the candidate stores (1+2)%3=0 -> the only difference is the stored value."
+ },
+ "checkpoint": {
+  "roundtrip_equal": true,
+  "continue_equal": true,
+  "combine_ledger_len": 1,
+  "combine_ledger_preserved": true,
+  "native_rejects_candidate_checkpoint": true
+ },
+ "csv_matrix": {
+  "uids": [
+   0,
+   1
+  ],
+  "match": true
+ },
+ "non_interference": {
+  "step_ticks": 3,
+  "step_mismatches": [
+   [],
+   [],
+   []
+  ],
+  "note": "write_value forced to reg at harness; native vs candidate compared over node fields and every shared ledger (combine_writes excluded, candidate-only). Empty mismatches => V2 with all native wrappers reproduces the frozen base byte-for-byte; the real candidate differs only in the stored value."
+ },
+ "real_value_example": {
+  "old": 1,
+  "entry_reg": 2,
+  "stored": 0
+ },
+ "attempt_ledger": {
+  "verify_v2_harness": {
+   "single_slot": 6,
+   "step": 14
+  },
+  "a_fixture_suite": {
+   "single_slot": 56,
+   "step": 0,
+   "basis": "deterministic static plan == actual, 0 failures"
+  },
+  "total_single_slot": 62,
+  "total_step": 14,
+  "caps": {
+   "single_slot_total": 128,
+   "step_total": 64
+  },
+  "within_budget": true
+ },
+ "verdict": "READY_FOR_D"
+}

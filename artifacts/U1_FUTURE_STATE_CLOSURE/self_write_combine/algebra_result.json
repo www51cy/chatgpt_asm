@@ -1,0 +1,48 @@
+{
+  "task": "§62 SELF-WRITE-COMBINE pure algebra",
+  "raw_alias": "0221",
+  "raw_arg": 7,
+  "base_effective_arg": 1,
+  "contract_blob": "be010d33f53e905b5cf0bb7cd6741283c7d0183d",
+  "unchanged_raw_words": 80,
+  "changed_raw_word": 1,
+  "old_value_domain": [
+    0,
+    1,
+    2
+  ],
+  "register_domain": [
+    0,
+    1,
+    2
+  ],
+  "truth_table": [
+    [
+      0,
+      1,
+      2
+    ],
+    [
+      1,
+      2,
+      0
+    ],
+    [
+      2,
+      0,
+      1
+    ]
+  ],
+  "child_assignment_cases": 60,
+  "other_self_assignment_cases": 27,
+  "new_alias_cases": 9,
+  "local_value_differences": 6,
+  "unittest_count": 6,
+  "unittest_status": "PASS actual local Python",
+  "sha256": {
+    "self_write_combine.py": "ff9eeb766d5784bf21c1ad96995f0ffd1ecd5aece93e10187a2ee4a6b676e905",
+    "test_self_write_combine.py": "ea52c29670ded51f85857bea89b1d29dac8a8e154d24d57fc6ce054d9a952553"
+  },
+  "engine_status": "NOT_IMPLEMENTED",
+  "natural_status": "NOT_RUN"
+}

@@ -1,0 +1,54 @@
+{
+  "task": "§62 A independent all-consumer audit of §61 fixed scope",
+  "input_head": "153ed26cfcb365b30578393c8a1f3396e23d9634",
+  "events_blob": "235f388e4c1b59fba046e0eb5171bc98bbcf1992",
+  "derived_blob": "fdf9ebbe18b08e18a1759049ed386c61c64a7db1",
+  "compressed_bytes": 679372,
+  "gzip_crc_ok": true,
+  "scope": {
+    "uid": 1,
+    "ticks": [
+      3340,
+      20180
+    ],
+    "recipient": 3
+  },
+  "slots": 10285,
+  "unique_slots": 10285,
+  "read_count": 104,
+  "reported_key_match": true,
+  "hist": {
+    "COPY": 104
+  },
+  "consumer_counts": {
+    "1": 104
+  },
+  "bad_count": 0,
+  "method": "A fetched base64 raw blob, independently decoded DEFLATE, verified gzip CRC32 and ISIZE, parsed JSON, enumerated all observed WRITE/BRANCH before next READ/LOAD/HALT and checked program provenance, soft flags, source tick and recipient; not a full material-version re-audit. Reproduction Node CLI not separately executed.",
+  "witness": {
+    "next": {
+      "tick": 11705,
+      "pc": 7,
+      "arg": 2,
+      "next_pc": 8,
+      "next_ptr": 78
+    },
+    "read": {
+      "tick": 11707,
+      "pc": 5,
+      "ptr": 78
+    },
+    "write": {
+      "tick": 11708,
+      "pc": 6,
+      "arg": 0,
+      "recipient": 3,
+      "ptr": 78,
+      "old": null,
+      "new": 2,
+      "source_tick": 11707,
+      "actual_read": true
+    }
+  },
+  "boundary": "15 same-version connections are Codex conditional reconstructions; no re-decoding states in A. Same-value gate commits not distinguished from no change by changed flag; later NEXT at same PC does not ensure identical role. First-consumer-only flaw corrected for this fixed window; no full-engine general certification."
+}

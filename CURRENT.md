@@ -1,5 +1,5 @@
 # ASM 科研总路线与累积知识（CURRENT）
-更新：2026-12-09 · §62。唯一当前科学认识与任务入口；完整历史见[§1—57旧CURRENT固定版本](https://github.com/www51cy/chatgpt_asm/blob/e9c01e569ca978ab448579cbac22a5015d9c500c/CURRENT.md)、[详细裁决](decisions/U1_FUTURE_STATE_CLOSURE.md)、[执行约束](AGENTS.md)、[章程](CHARTER.md)。工作分支 engineering/e1-e2-u1-matrix-contract，Draft PR #1 未合并。旧CURRENT 88276字符保留在Git，不再把历史流水账当当前状态。以下是A实际可得范围的首次综合，非全历史重新认证。
+更新：2026-12-09 · §63。唯一当前科学认识与任务入口；完整历史见[§1—57旧CURRENT固定版本](https://github.com/www51cy/chatgpt_asm/blob/e9c01e569ca978ab448579cbac22a5015d9c500c/CURRENT.md)、[详细裁决](decisions/U1_FUTURE_STATE_CLOSURE.md)、[执行约束](AGENTS.md)、[章程](CHARTER.md)。工作分支 engineering/e1-e2-u1-matrix-contract，Draft PR #1 未合并。旧CURRENT 88276字符保留在Git，不再把历史流水账当当前状态。以下是A实际可得范围的首次综合，非全历史重新认证。
 
 ## 1. 北极星、当前能力与坐标
 固定元法则、持续输入与资源，规则等于内容；机器自己形成、保持、复用、重组有效加工方式，改变后继生成条件，最终开放进化。先机器后谱系；工程构造→真实计算→科学→数学→继承性工程发展。U1 G14J historical-bootstrap-path-b（source pin 510d1520f）唯一主动冻结基座；L567/D222/G1-C4独立冻结归档、仅明确假设对照。不跨基座/profile拼接，不将冻结视为永远正确。
@@ -47,7 +47,7 @@
 在同一合法自然历史中，旧的可辨别有效功能A的实际贡献进入新B形成，B形成后A仍有效且A/B共同参与实际生产，后继再次保留并生成新的可辨别贡献。形成桥、后继实际消费、旧新共同生产和下一递归周期须分账；可分离匹配因果及恢复条件须实际成立，不能以同类关系计数、代码字、材料值、出生数、更多资源、反事实植入代替。未识别不等于全域不可达。工程可提出独立候选以继承和发展已知能力，但不能以改变元法则追求预设终点；比较历史候选及反证后才决定。每个新任务须用已有能力解决新缺口，并说明阳性/阴性各自改变何种科研决定。没有决策增量，NO_NEW_INCREMENT，结束而不转给下一角色。
 
 ## 6. 科研方法资产：从历史结论到下一轮实际工作
-本表原位维护，区别RECORDED（已提取、未验证新轮次复用）、REUSED（有后续不同问题的实际应用证据）、REJECTED（有反证）；复用效果不得凭自评升级。方法初始登记为RECORDED。§60已实际复用矩阵运算和CSV，工程反馈产生候选并完成真实双臂与独立审计；§61按负证据拒绝升级，复用81词契约给出选择性载体构造；§62 A实际解压原始事件流核104读的全部消费者，完成独立GF(3)自写组合纯原语及6测试，尚无候选引擎或自然增量。不能宣称稳定跨会话能力或自然积累。
+本表原位维护，区别RECORDED（已提取、未验证新轮次复用）、REUSED（有后续不同问题的实际应用证据）、REJECTED（有反证）；复用效果不得凭自评升级。方法初始登记为RECORDED。§60已实际复用矩阵运算和CSV，工程反馈产生候选并完成真实双臂与独立审计；§61按负证据拒绝升级，复用81词契约给出选择性载体构造；§62 A实际解压原始事件流核104读的全部消费者，完成独立GF(3)自写组合纯原语及6测试，V1候选已实现但D BLOCKED；§63 A构造源可逆单点写入V2，静态检查通过，真实引擎待验，无自然增量。不能宣称稳定跨会话能力或自然积累。
 |方法|适用时的实际动作与停止条件|来源及后继检验|
 |---|---|---|
 |RM1 历史先验消重|先按科学命题检索K1—K8及相关历史原件，把已经解决的现象作为前提；只有新增命题和可改变决策的反证才启动。缺关键历史原件先有限定位，不宣称首次发现|§57重复问题→§58知识综合；后继检验：新任务实际引用前例并改变/排除重复方案|
@@ -56,7 +56,7 @@
 |RM4 一次授权、原子交接与有界停止|继承现有接口和V2实际授权链；A在有新科学决策时介入，管理更新以同一原子提交验证读回；通用门禁与WN1反例已确立停止，不追加第三版或以模拟PASS替代真实入口|§53—58；后继检验：实际复用既有程序/约束，不重复建设，并在失败后真正改变研究路线|
 方法复用记在实际裁决或成果中的证据链接，不新增流水账。下一次A处理当前任务结果时，须实际消费RM1（历史原件与已知缺口）及RM3（知识如何进入下一机器构造），给出因此改变的科学决定；如果仅回读仓库、转派任务或重复上述原则，不算方法复用成功。方法必须能在后来不同任务重新执行，而非依赖本次对话中的提醒。无法完成时标实际阻塞，不承诺自动执行或能力永久不变。
 
-## 7. 当前科研任务：§62 SELF-WRITE-COMBINE
-§59及§60结论、旧OPEN按[§61固定CURRENT](https://github.com/www51cy/chatgpt_asm/blob/99a268b06e03dff5f8b038bffaaeb8059c2bc8ea/CURRENT.md)保留；REGISTER-RELATIVE-JUMP负证据结束、不再跑。
-§61 [Codex报告](artifacts/U1_FUTURE_STATE_CLOSURE/native_selective_carrier/RESULT.md)在UID1 tick3340..20180报告2263 NEXT、104载体READ、15条件同版本候选、无可分离新消费。§62 [A独立原始事件复核](artifacts/U1_FUTURE_STATE_CLOSURE/native_selective_carrier/evidence/manager_all_consumer_audit.json)解压CRC/ISIZE核验，10285唯一槽、104 READ键全匹配；不只看首次消费，104次寄存器生命周期均恰一成功同址复制到UID3（源tick与actual_read、provenance核对），无BRANCH/异址WRITE，结项NOT_IDENTIFIABLE。11705 PC7 NEXT→ptr78、11707 READ→11708成功写子78 None→2为实际见证；原始词版本及继续旧角色为条件派生，A未重解压states；同值门写/词版本及后续同PC不等于同功能。不得升级同址复制为新功能；不扩窗、不修报告工具、不扫其他谱系。
-§62 新独立候选假设：保留原生所有child WRITE、所有NEXT/JUMP/其他操作、其他自写别名；仅成功自写原始0221（raw_arg7）由x'=reg改为x'=(x+reg)%3，x为该地址实际旧三态值；不增内存、槽、目标地址或预装程序，机器通过自身原始材料选择该操作。局部差分对两个输入各非零、固定一输入为置换、三次同reg回原值；这不是信息永久保持或功能积累。A实际完成[纯原语](engineering/candidates/self_write_combine.py)、[6测试](engineering/candidates/test_self_write_combine.py)及[结果](artifacts/U1_FUTURE_STATE_CLOSURE/self_write_combine/algebra_result.json)，真实引擎尚未实现。K1/K4/K5/K7和旧wrong_value实验模式相关但非本二元目标旧值反馈；全历史新颖性未证，不重建历史。依据[HANDOFF](artifacts/U1_FUTURE_STATE_CLOSURE/HANDOFF.md)一次独立候选工程构造→D准入→条件性一次自然候选比较（复用§60封存原生基线）→C解释→必要B→D→A，若工程或科学不通过即结项，不再扫输入/参数/改公式。原U1冻结不变。9a有限证据保持、9b/10未过。
+## 7. 当前科研任务：§63 SELF-WRITE-COMBINE-V2（一次工程纠偏）
+§62原始任务与§61结项见[固定CURRENT](https://github.com/www51cy/chatgpt_asm/blob/ad799659d4cedf72ea8b42e77ede7926dfd27a88/CURRENT.md)。Codex V1 [报告](artifacts/U1_FUTURE_STATE_CLOSURE/self_write_combine/RESULT.md)及D [审计](science/SELF_WRITE_COMBINE/AUDIT.md)实际完成；D受审074e4fd8b7fcdd5482c9a79dd48831ad04396fc9，BLOCKED：目标WRITE实际fetch原生3次/V1 1次；合法旧自写raw3/5应0210/0212，原测试0203/0205非法。原21项本地报告通过不是准入，既有远端CI未含新候选。自然比较未启动、自然因果未知，V1不准运行。旧原料与科学假设不改。
+A实际回读完整类继承声明及冻结Pool方法（blob 3977419428dd35781f2e7ff950044406332961ae）；根据C3计算，把独立CombineWritePoint(Pool)插入FairPool和Pool之间，保留所有原生包装器顺序及其super链；以原生Pool._instr_loop精确源复制仅在实际赋值点增加raw0221选择及观察账本，反向删除唯一替换块精确恢复原方法。交付[独立V2](engineering/candidates/u1_self_write_combine_v2.py)、[静态核验/实际MRO脚本](artifacts/U1_FUTURE_STATE_CLOSURE/self_write_combine/verify_v2_splice.py)、[真实工程夹具](engineering/candidates/test_self_write_combine_v2.py)与[A静态证据](artifacts/U1_FUTURE_STATE_CLOSURE/self_write_combine/evidence/manager_v2_static.json)。A实际执行JS源复原、C3及81词契约检查，未运行Python候选引擎、未实际认证3次fetch；此构造不是动态PASS。明确一次工程纠偏是A决策例外，不是继续通用门禁修补或变更科学公式。原生冻结、原V1、D报告不改；不自动第三版。
+现仅Codex有界真实工程执行，见[HANDOFF](artifacts/U1_FUTURE_STATE_CLOSURE/HANDOFF.md)。自然授权不生效，待D对精确V2版本完成新准入及原料/证据协议；仅满足原§62条件方可一次候选自然比较，不重跑base、不改公式、不换输入。9a有限证据保持，9b/10未过。

@@ -1,0 +1,34 @@
+{
+ "job_g14j_verify": {
+  "cmd": "python3 tools/verify_g14j_e4i.py",
+  "result": "PASS",
+  "detail": "Frozen base 119/119 raw files, 91 Python files SHA256 PASS; E4-I five CSV cuts full_state_equal",
+  "exit": 0,
+  "log": "ci_logs/g14j_verify.log"
+ },
+ "job_g14j_candidate_fixtures": {
+  "cmd": "python3 -B -m unittest -v engineering.candidates.test_register_jump engineering.candidates.test_register_jump_pool",
+  "result": "OK",
+  "detail": "8 tests OK",
+  "exit": 0,
+  "log": "ci_logs/g14j_candidate_fixtures.log"
+ },
+ "job_l567": {
+  "cmd": "sha256sum -c SHA256SUMS; sha256sum -c FROZEN.sha256; verify.py; sha256sum -c SHA256SUMS; unittest test_profiles test_checkpoint_l567",
+  "result": "PASS",
+  "detail": "SHA PASS + 5 worlds PASS + 8 tests OK",
+  "exit": 0,
+  "log": "ci_logs/l567.log"
+ },
+ "job_uid41": {
+  "cmd": "sha256sum -c UID41_EVIDENCE.sha256; uid41_stream.py replay; tar extract; cmp; diff -qr",
+  "result": "PASS",
+  "detail": "214 historical ticks, 16 sealed CSV, restart 608809; cmp/diff empty",
+  "exit": 0,
+  "log": "ci_logs/uid41.log"
+ },
+ "runner": {
+  "python": "3.13.5",
+  "note": "CI invokes 'python'; local box has only 'python3' (same 3.13.5). Commands mirrored otherwise verbatim; L567/UID41 use -B -S as in CI."
+ }
+}

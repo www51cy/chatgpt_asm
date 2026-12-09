@@ -1,0 +1,12 @@
+# local mirror of CI job nl54-r5b (working-dir artifacts/NL54R5B)
+### sha256sum -c UID41_EVIDENCE.sha256
+uid41_evidence.tar.gz: OK
+uid41_verification.json: OK
+EXIT=0
+### uid41_stream.py replay
+PASS 99 inherited source entries, two checkpoints, 2173 paired observer ticks, 11432 consumed-history suffix ticks, 62960 formal primary ticks
+UID41 PASS: 214 historical ticks, 16 sealed CSV files, restart at 608809
+EXIT=0
+### extract archived + compare
+CMP_EXIT=0
+DIFF_EXIT=0

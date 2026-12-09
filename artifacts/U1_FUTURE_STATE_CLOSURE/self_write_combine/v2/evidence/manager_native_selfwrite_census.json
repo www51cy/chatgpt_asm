@@ -1,0 +1,107 @@
+{
+  "task": "§64 A native self-write source census; close V2",
+  "input_head": "20c79e3f76238f8073fc6d0ca29239ee7b35be33",
+  "raw_blob": "235f388e4c1b59fba046e0eb5171bc98bbcf1992",
+  "raw_path": "artifacts/U1_FUTURE_STATE_CLOSURE/register_relative_jump/runs/base_u1/base_u1_events.json.gz",
+  "compressed_bytes": 679372,
+  "decoded_chars": 5614597,
+  "gzip_crc_isize_ok": true,
+  "trace_count": 35193,
+  "flow_count": 12801,
+  "selfwrites": 669,
+  "write_trace_mismatch": 0,
+  "counts": {
+    "READ_same": 195,
+    "READ_diff": 208,
+    "LOAD_same": 204,
+    "LOAD_diff": 61,
+    "UNKNOWN": 1
+  },
+  "changed": {
+    "READ_same": 88,
+    "READ_diff": 148,
+    "LOAD_same": 113,
+    "LOAD_diff": 40,
+    "UNKNOWN": 0
+  },
+  "byband": {
+    "content": {
+      "READ_same": 130,
+      "READ_diff": 206,
+      "LOAD_same": 177,
+      "LOAD_diff": 56,
+      "UNKNOWN": 1
+    },
+    "program": {
+      "READ_same": 65,
+      "READ_diff": 2,
+      "LOAD_diff": 5,
+      "LOAD_same": 27
+    }
+  },
+  "byuid": {
+    "1": {
+      "READ_same": 106,
+      "READ_diff": 196,
+      "LOAD_same": 135,
+      "LOAD_diff": 7
+    },
+    "2": {
+      "READ_same": 25,
+      "READ_diff": 5,
+      "LOAD_diff": 1
+    },
+    "3": {
+      "UNKNOWN": 1,
+      "READ_same": 17,
+      "LOAD_same": 69,
+      "LOAD_diff": 53,
+      "READ_diff": 7
+    },
+    "4": {
+      "READ_same": 47
+    }
+  },
+  "examples": {
+    "READ_diff": {
+      "uid": 2,
+      "source_tick": 8439,
+      "source_address": 3,
+      "write_tick": 8441,
+      "target_address": 4,
+      "old": 2,
+      "new": 1
+    },
+    "LOAD_diff": {
+      "uid": 1,
+      "source_tick": 19177,
+      "source_address": 3,
+      "write_tick": 19178,
+      "target_address": 0,
+      "old": 0,
+      "new": 1
+    }
+  },
+  "runner_source_comparison": {
+    "§60": {
+      "blob": "3719f0d575af61aab4067115f4341bbcfefb2598",
+      "reusable_directory": true,
+      "step_before_attempts": true,
+      "mid_only_checkpoint": true,
+      "list_only_event_export": true,
+      "zip_optional": false,
+      "full_optional": false
+    },
+    "§63": {
+      "blob": "63e4591ffb8ea3fbe6f9c153ddc53a0a8ca0fec1",
+      "reusable_directory": true,
+      "step_before_attempts": true,
+      "mid_only_checkpoint": true,
+      "list_only_event_export": true,
+      "zip_optional": true,
+      "full_optional": true
+    }
+  },
+  "boundary": "Actual raw gzip decoded in JS, CRC/ISIZE verified. Successful selfwrites_all crosschecked with normalized trace and soft event flags. Source addresses reconstructed by latest observed same-UID READ/LOAD (LOAD immediate 0..7 else ptr), if that event not soft; boundary_flag false in frozen profile. Source address is not material version or counterfactual independence. One unclassified. Raw0221 identity not observed. No new candidate invocation or machine steps, no state gzip read or full source SHA audit. Reproduction Python CLI not run by A.",
+  "decision": "close V1/V2, withdraw conditional natural quota; retain write-point insertion and evidence. No third version. Native assignment already uses cross-address register sources; no evidence that absence of cross-address processing is bottleneck. No fresh physical candidate or runner approved."
+}

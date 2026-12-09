@@ -1,0 +1,1898 @@
+{
+  "task_id": "E6-U1-SEMANTICS",
+  "role": "C",
+  "status": "STATIC_CONTRACT_READY",
+  "version": "1.0",
+  "input_head": "358d93641afbf9c67502c00361beadb36624b7ba",
+  "date": "2026-12-09",
+  "scope": {
+    "profile": "historical-bootstrap-path-b",
+    "source_pin": "510d1520f",
+    "input_law": "historical",
+    "reference": false,
+    "step_fn": "asm_core._bootstrap.state.candidate_step",
+    "capacity": 3,
+    "ttl": 20000,
+    "default_budget": 60000,
+    "default_input_cycle": "乙丙丁甲",
+    "configuration": {
+      "scheduler": "uid",
+      "scheduler_seed": 960096,
+      "mode": "repair",
+      "arm": "default3",
+      "gate_isa": "simultaneous",
+      "wrap_missing": false,
+      "release_on_full": true,
+      "completion_entry": true,
+      "exploration_entry": false,
+      "local_next": true,
+      "relative_flow": true,
+      "normalize_operands": true,
+      "boundary_flag": false,
+      "pair_only": false,
+      "soft_failures": true,
+      "persistent": true,
+      "protection": true
+    },
+    "mro": [
+      "BootstrapPool",
+      "DataflowLeasePool",
+      "LocalFlowPool",
+      "ExplorationEntryPool",
+      "CompletionEntryPool",
+      "CyclicConstructionPool",
+      "ValidatedCopyLeases",
+      "TraceCombined",
+      "CombinedPool",
+      "MutationRevivalPool",
+      "DistributedGatePool",
+      "GatedPool",
+      "FairPool",
+      "Pool",
+      "object"
+    ],
+    "domain": {
+      "mem_len": 92,
+      "state_len": 48,
+      "program_len": 44,
+      "word_len": 4,
+      "trits": [
+        0,
+        1,
+        2
+      ],
+      "pending_hole": null,
+      "ptr": [
+        0,
+        91
+      ],
+      "legal_fetch_pc": [
+        0,
+        10
+      ],
+      "dormant_invalid_pc_possible": true
+    },
+    "limitations": [
+      "No alternate mechanisms, laws, wrapper MRO or arbitrary malformed state guarantee",
+      "Observer subclass must record actual MRO and prove noninterference",
+      "Do not infer natural reachability from fixture legality"
+    ]
+  },
+  "inheritance": {
+    "phase_contract": {
+      "path": "science/U1_PHASE_STATE_CONTRACT.json",
+      "blob": "c9a4c7ad29771e165503d97969a4fd2aa6d8b6aa"
+    },
+    "math": {
+      "path": "mathematics/U1_ORGANIZATION_DEVELOPMENT_PRINCIPLES.md",
+      "blob": "eb243fc74853d769a27ee2afc63e0ea03cdf244c"
+    },
+    "audit": {
+      "path": "science/U1_ORGANIZATION_CONTRACT_AUDIT.md",
+      "blob": "41af4658a5606f70d40961337fa42a3f63e7b0ed"
+    },
+    "handoff": {
+      "path": "artifacts/U1_FUTURE_STATE_CLOSURE/HANDOFF.md",
+      "blob": "3c0bc76daa85ba25b9983606a55b4a2c89c26c80"
+    },
+    "observer": {
+      "path": "engineering/observation/phase_observer.py",
+      "blob": "611b623a7527b308f622fe07c6916f3ac13db536"
+    },
+    "verify_base": {
+      "path": "tools/verify_g14j_e4i.py",
+      "blob": "f52a63c4b3442bd6c50aed3e6587b3298a80cc4c"
+    }
+  },
+  "sources": [
+    {
+      "path": "bases/U1/G14J/source/asm_core/bootstrap.py",
+      "blob": "e2d04ef938c438e3a9f7cc3fb62a657cfd6f24a8",
+      "evidence": "FACT_STATIC_FETCHED"
+    },
+    {
+      "path": "bases/U1/G14J/source/asm_core/_bootstrap/isa.py",
+      "blob": "add2f8b55027abd25866650de24d03b876fceba0",
+      "evidence": "FACT_STATIC_FETCHED"
+    },
+    {
+      "path": "bases/U1/G14J/source/asm_core/_bootstrap/local_flow.py",
+      "blob": "a0da124dd492ad2910cdaaba88f25500a2371d2f",
+      "evidence": "FACT_STATIC_FETCHED"
+    },
+    {
+      "path": "bases/U1/G14J/source/asm_core/_bootstrap/combined_trial.py",
+      "blob": "abf93054bef8e3d31334ab155f234b06cf3cca4b",
+      "evidence": "FACT_STATIC_FETCHED"
+    },
+    {
+      "path": "bases/U1/G14J/source/asm_core/_bootstrap/dataflow_leases.py",
+      "blob": "6eb00364a2a253f702a5cfb15791c5f28f34330e",
+      "evidence": "FACT_STATIC_FETCHED"
+    },
+    {
+      "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+      "blob": "3977419428dd35781f2e7ff950044406332961ae",
+      "evidence": "FACT_STATIC_FETCHED"
+    },
+    {
+      "path": "bases/U1/G14J/source/asm_core/_bootstrap/validated_copy_leases.py",
+      "blob": "af88627b210b18614f7db3022916ddf3ad8ecd57",
+      "evidence": "FACT_STATIC_FETCHED"
+    },
+    {
+      "path": "bases/U1/G14J/source/asm_core/_bootstrap/verify_transfer.py",
+      "blob": "3ec7dd8a3b1e8a1a2c1a232169d377eedf9a756a",
+      "evidence": "FACT_STATIC_FETCHED"
+    },
+    {
+      "path": "bases/U1/G14J/source/asm_core/_bootstrap/cyclic_construction.py",
+      "blob": "360cb6d367a1fd0acdb299e8a72c2146eb99d62a",
+      "evidence": "FACT_STATIC_FETCHED"
+    },
+    {
+      "path": "bases/U1/G14J/source/asm_core/_bootstrap/completion_entry.py",
+      "blob": "f4200cbb11b841aa47d896d257a743f298722b81",
+      "evidence": "FACT_STATIC_FETCHED"
+    },
+    {
+      "path": "bases/U1/G14J/source/asm_core/_bootstrap/exploration_entry.py",
+      "blob": "9b55afd454af945c9df252fb93a23c9ea022c37b",
+      "evidence": "FACT_STATIC_FETCHED"
+    },
+    {
+      "path": "bases/U1/G14J/source/asm_core/_bootstrap/mutation_revival.py",
+      "blob": "8671fbaabf7cd2091a0da42e23a73f6dcdc45559",
+      "evidence": "FACT_STATIC_FETCHED"
+    },
+    {
+      "path": "bases/U1/G14J/source/asm_core/_bootstrap/distributed_gate.py",
+      "blob": "28f9caf467dc5cc781cddef803ba6609c49e3e06",
+      "evidence": "FACT_STATIC_FETCHED"
+    },
+    {
+      "path": "bases/U1/G14J/source/asm_core/_bootstrap/fairpool.py",
+      "blob": "24cbf49e91736e172f84674b564ba87dd7e52341",
+      "evidence": "FACT_STATIC_FETCHED"
+    },
+    {
+      "path": "bases/U1/G14J/source/asm_core/_bootstrap/arms.py",
+      "blob": "345f3a9567b9dcd182e2672bc207781c03cd82ef",
+      "evidence": "FACT_STATIC_FETCHED"
+    },
+    {
+      "path": "bases/U1/G14J/source/asm_core/_bootstrap/node.py",
+      "blob": "dc48733cd3f333e8dd87a54b44c25225265cb0a3",
+      "evidence": "FACT_STATIC_FETCHED"
+    }
+  ],
+  "decode": {
+    "raw_address": "48+4*pc",
+    "op": "3*a+b",
+    "raw_arg": "3*c+d",
+    "normalize": {
+      "WRITE": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "NEXT": [
+        0,
+        2,
+        3,
+        0,
+        2,
+        3,
+        0,
+        2,
+        3
+      ],
+      "other": "identity"
+    },
+    "effective_word": "op trits unchanged; encode normalized arg as two base3 trits",
+    "pure": true,
+    "strict_schema": "exact four integer trits; reject bool/null/missing; do not coerce",
+    "not_idempotent": true,
+    "warning": "NEXT effective arg 2 renormalizes to 3, arg 3 to 0; repeated native fetches each use raw memory, never effective output as input",
+    "words": [
+      {
+        "raw": "0000",
+        "op": 0,
+        "raw_arg": 0,
+        "effective_arg": 0,
+        "effective_word": "0000",
+        "operation": "ALLOC",
+        "native_stream": "trace"
+      },
+      {
+        "raw": "0001",
+        "op": 0,
+        "raw_arg": 1,
+        "effective_arg": 1,
+        "effective_word": "0001",
+        "operation": "ALLOC",
+        "native_stream": "trace"
+      },
+      {
+        "raw": "0002",
+        "op": 0,
+        "raw_arg": 2,
+        "effective_arg": 2,
+        "effective_word": "0002",
+        "operation": "ALLOC",
+        "native_stream": "trace"
+      },
+      {
+        "raw": "0010",
+        "op": 0,
+        "raw_arg": 3,
+        "effective_arg": 3,
+        "effective_word": "0010",
+        "operation": "ALLOC",
+        "native_stream": "trace"
+      },
+      {
+        "raw": "0011",
+        "op": 0,
+        "raw_arg": 4,
+        "effective_arg": 4,
+        "effective_word": "0011",
+        "operation": "ALLOC",
+        "native_stream": "trace"
+      },
+      {
+        "raw": "0012",
+        "op": 0,
+        "raw_arg": 5,
+        "effective_arg": 5,
+        "effective_word": "0012",
+        "operation": "ALLOC",
+        "native_stream": "trace"
+      },
+      {
+        "raw": "0020",
+        "op": 0,
+        "raw_arg": 6,
+        "effective_arg": 6,
+        "effective_word": "0020",
+        "operation": "ALLOC",
+        "native_stream": "trace"
+      },
+      {
+        "raw": "0021",
+        "op": 0,
+        "raw_arg": 7,
+        "effective_arg": 7,
+        "effective_word": "0021",
+        "operation": "ALLOC",
+        "native_stream": "trace"
+      },
+      {
+        "raw": "0022",
+        "op": 0,
+        "raw_arg": 8,
+        "effective_arg": 8,
+        "effective_word": "0022",
+        "operation": "ALLOC",
+        "native_stream": "trace"
+      },
+      {
+        "raw": "0100",
+        "op": 1,
+        "raw_arg": 0,
+        "effective_arg": 0,
+        "effective_word": "0100",
+        "operation": "READ",
+        "native_stream": "trace"
+      },
+      {
+        "raw": "0101",
+        "op": 1,
+        "raw_arg": 1,
+        "effective_arg": 1,
+        "effective_word": "0101",
+        "operation": "READ",
+        "native_stream": "trace"
+      },
+      {
+        "raw": "0102",
+        "op": 1,
+        "raw_arg": 2,
+        "effective_arg": 2,
+        "effective_word": "0102",
+        "operation": "READ",
+        "native_stream": "trace"
+      },
+      {
+        "raw": "0110",
+        "op": 1,
+        "raw_arg": 3,
+        "effective_arg": 3,
+        "effective_word": "0110",
+        "operation": "READ",
+        "native_stream": "trace"
+      },
+      {
+        "raw": "0111",
+        "op": 1,
+        "raw_arg": 4,
+        "effective_arg": 4,
+        "effective_word": "0111",
+        "operation": "READ",
+        "native_stream": "trace"
+      },
+      {
+        "raw": "0112",
+        "op": 1,
+        "raw_arg": 5,
+        "effective_arg": 5,
+        "effective_word": "0112",
+        "operation": "READ",
+        "native_stream": "trace"
+      },
+      {
+        "raw": "0120",
+        "op": 1,
+        "raw_arg": 6,
+        "effective_arg": 6,
+        "effective_word": "0120",
+        "operation": "READ",
+        "native_stream": "trace"
+      },
+      {
+        "raw": "0121",
+        "op": 1,
+        "raw_arg": 7,
+        "effective_arg": 7,
+        "effective_word": "0121",
+        "operation": "READ",
+        "native_stream": "trace"
+      },
+      {
+        "raw": "0122",
+        "op": 1,
+        "raw_arg": 8,
+        "effective_arg": 8,
+        "effective_word": "0122",
+        "operation": "READ",
+        "native_stream": "trace"
+      },
+      {
+        "raw": "0200",
+        "op": 2,
+        "raw_arg": 0,
+        "effective_arg": 0,
+        "effective_word": "0200",
+        "operation": "WRITE",
+        "native_stream": "trace"
+      },
+      {
+        "raw": "0201",
+        "op": 2,
+        "raw_arg": 1,
+        "effective_arg": 1,
+        "effective_word": "0201",
+        "operation": "WRITE",
+        "native_stream": "trace"
+      },
+      {
+        "raw": "0202",
+        "op": 2,
+        "raw_arg": 2,
+        "effective_arg": 0,
+        "effective_word": "0200",
+        "operation": "WRITE",
+        "native_stream": "trace"
+      },
+      {
+        "raw": "0210",
+        "op": 2,
+        "raw_arg": 3,
+        "effective_arg": 1,
+        "effective_word": "0201",
+        "operation": "WRITE",
+        "native_stream": "trace"
+      },
+      {
+        "raw": "0211",
+        "op": 2,
+        "raw_arg": 4,
+        "effective_arg": 0,
+        "effective_word": "0200",
+        "operation": "WRITE",
+        "native_stream": "trace"
+      },
+      {
+        "raw": "0212",
+        "op": 2,
+        "raw_arg": 5,
+        "effective_arg": 1,
+        "effective_word": "0201",
+        "operation": "WRITE",
+        "native_stream": "trace"
+      },
+      {
+        "raw": "0220",
+        "op": 2,
+        "raw_arg": 6,
+        "effective_arg": 0,
+        "effective_word": "0200",
+        "operation": "WRITE",
+        "native_stream": "trace"
+      },
+      {
+        "raw": "0221",
+        "op": 2,
+        "raw_arg": 7,
+        "effective_arg": 1,
+        "effective_word": "0201",
+        "operation": "WRITE",
+        "native_stream": "trace"
+      },
+      {
+        "raw": "0222",
+        "op": 2,
+        "raw_arg": 8,
+        "effective_arg": 0,
+        "effective_word": "0200",
+        "operation": "WRITE",
+        "native_stream": "trace"
+      },
+      {
+        "raw": "1000",
+        "op": 3,
+        "raw_arg": 0,
+        "effective_arg": 0,
+        "effective_word": "1000",
+        "operation": "NEXT",
+        "native_stream": "flow_events"
+      },
+      {
+        "raw": "1001",
+        "op": 3,
+        "raw_arg": 1,
+        "effective_arg": 2,
+        "effective_word": "1002",
+        "operation": "NEXT",
+        "native_stream": "flow_events"
+      },
+      {
+        "raw": "1002",
+        "op": 3,
+        "raw_arg": 2,
+        "effective_arg": 3,
+        "effective_word": "1010",
+        "operation": "NEXT",
+        "native_stream": "flow_events"
+      },
+      {
+        "raw": "1010",
+        "op": 3,
+        "raw_arg": 3,
+        "effective_arg": 0,
+        "effective_word": "1000",
+        "operation": "NEXT",
+        "native_stream": "flow_events"
+      },
+      {
+        "raw": "1011",
+        "op": 3,
+        "raw_arg": 4,
+        "effective_arg": 2,
+        "effective_word": "1002",
+        "operation": "NEXT",
+        "native_stream": "flow_events"
+      },
+      {
+        "raw": "1012",
+        "op": 3,
+        "raw_arg": 5,
+        "effective_arg": 3,
+        "effective_word": "1010",
+        "operation": "NEXT",
+        "native_stream": "flow_events"
+      },
+      {
+        "raw": "1020",
+        "op": 3,
+        "raw_arg": 6,
+        "effective_arg": 0,
+        "effective_word": "1000",
+        "operation": "NEXT",
+        "native_stream": "flow_events"
+      },
+      {
+        "raw": "1021",
+        "op": 3,
+        "raw_arg": 7,
+        "effective_arg": 2,
+        "effective_word": "1002",
+        "operation": "NEXT",
+        "native_stream": "flow_events"
+      },
+      {
+        "raw": "1022",
+        "op": 3,
+        "raw_arg": 8,
+        "effective_arg": 3,
+        "effective_word": "1010",
+        "operation": "NEXT",
+        "native_stream": "flow_events"
+      },
+      {
+        "raw": "1100",
+        "op": 4,
+        "raw_arg": 0,
+        "effective_arg": 0,
+        "effective_word": "1100",
+        "operation": "SEAL",
+        "native_stream": "trace"
+      },
+      {
+        "raw": "1101",
+        "op": 4,
+        "raw_arg": 1,
+        "effective_arg": 1,
+        "effective_word": "1101",
+        "operation": "SEAL",
+        "native_stream": "trace"
+      },
+      {
+        "raw": "1102",
+        "op": 4,
+        "raw_arg": 2,
+        "effective_arg": 2,
+        "effective_word": "1102",
+        "operation": "SEAL",
+        "native_stream": "trace"
+      },
+      {
+        "raw": "1110",
+        "op": 4,
+        "raw_arg": 3,
+        "effective_arg": 3,
+        "effective_word": "1110",
+        "operation": "SEAL",
+        "native_stream": "trace"
+      },
+      {
+        "raw": "1111",
+        "op": 4,
+        "raw_arg": 4,
+        "effective_arg": 4,
+        "effective_word": "1111",
+        "operation": "SEAL",
+        "native_stream": "trace"
+      },
+      {
+        "raw": "1112",
+        "op": 4,
+        "raw_arg": 5,
+        "effective_arg": 5,
+        "effective_word": "1112",
+        "operation": "SEAL",
+        "native_stream": "trace"
+      },
+      {
+        "raw": "1120",
+        "op": 4,
+        "raw_arg": 6,
+        "effective_arg": 6,
+        "effective_word": "1120",
+        "operation": "SEAL",
+        "native_stream": "trace"
+      },
+      {
+        "raw": "1121",
+        "op": 4,
+        "raw_arg": 7,
+        "effective_arg": 7,
+        "effective_word": "1121",
+        "operation": "SEAL",
+        "native_stream": "trace"
+      },
+      {
+        "raw": "1122",
+        "op": 4,
+        "raw_arg": 8,
+        "effective_arg": 8,
+        "effective_word": "1122",
+        "operation": "SEAL",
+        "native_stream": "trace"
+      },
+      {
+        "raw": "1200",
+        "op": 5,
+        "raw_arg": 0,
+        "effective_arg": 0,
+        "effective_word": "1200",
+        "operation": "HALT",
+        "native_stream": "trace"
+      },
+      {
+        "raw": "1201",
+        "op": 5,
+        "raw_arg": 1,
+        "effective_arg": 1,
+        "effective_word": "1201",
+        "operation": "HALT",
+        "native_stream": "trace"
+      },
+      {
+        "raw": "1202",
+        "op": 5,
+        "raw_arg": 2,
+        "effective_arg": 2,
+        "effective_word": "1202",
+        "operation": "HALT",
+        "native_stream": "trace"
+      },
+      {
+        "raw": "1210",
+        "op": 5,
+        "raw_arg": 3,
+        "effective_arg": 3,
+        "effective_word": "1210",
+        "operation": "HALT",
+        "native_stream": "trace"
+      },
+      {
+        "raw": "1211",
+        "op": 5,
+        "raw_arg": 4,
+        "effective_arg": 4,
+        "effective_word": "1211",
+        "operation": "HALT",
+        "native_stream": "trace"
+      },
+      {
+        "raw": "1212",
+        "op": 5,
+        "raw_arg": 5,
+        "effective_arg": 5,
+        "effective_word": "1212",
+        "operation": "HALT",
+        "native_stream": "trace"
+      },
+      {
+        "raw": "1220",
+        "op": 5,
+        "raw_arg": 6,
+        "effective_arg": 6,
+        "effective_word": "1220",
+        "operation": "HALT",
+        "native_stream": "trace"
+      },
+      {
+        "raw": "1221",
+        "op": 5,
+        "raw_arg": 7,
+        "effective_arg": 7,
+        "effective_word": "1221",
+        "operation": "HALT",
+        "native_stream": "trace"
+      },
+      {
+        "raw": "1222",
+        "op": 5,
+        "raw_arg": 8,
+        "effective_arg": 8,
+        "effective_word": "1222",
+        "operation": "HALT",
+        "native_stream": "trace"
+      },
+      {
+        "raw": "2000",
+        "op": 6,
+        "raw_arg": 0,
+        "effective_arg": 0,
+        "effective_word": "2000",
+        "operation": "LOAD",
+        "native_stream": "trace"
+      },
+      {
+        "raw": "2001",
+        "op": 6,
+        "raw_arg": 1,
+        "effective_arg": 1,
+        "effective_word": "2001",
+        "operation": "LOAD",
+        "native_stream": "trace"
+      },
+      {
+        "raw": "2002",
+        "op": 6,
+        "raw_arg": 2,
+        "effective_arg": 2,
+        "effective_word": "2002",
+        "operation": "LOAD",
+        "native_stream": "trace"
+      },
+      {
+        "raw": "2010",
+        "op": 6,
+        "raw_arg": 3,
+        "effective_arg": 3,
+        "effective_word": "2010",
+        "operation": "LOAD",
+        "native_stream": "trace"
+      },
+      {
+        "raw": "2011",
+        "op": 6,
+        "raw_arg": 4,
+        "effective_arg": 4,
+        "effective_word": "2011",
+        "operation": "LOAD",
+        "native_stream": "trace"
+      },
+      {
+        "raw": "2012",
+        "op": 6,
+        "raw_arg": 5,
+        "effective_arg": 5,
+        "effective_word": "2012",
+        "operation": "LOAD",
+        "native_stream": "trace"
+      },
+      {
+        "raw": "2020",
+        "op": 6,
+        "raw_arg": 6,
+        "effective_arg": 6,
+        "effective_word": "2020",
+        "operation": "LOAD",
+        "native_stream": "trace"
+      },
+      {
+        "raw": "2021",
+        "op": 6,
+        "raw_arg": 7,
+        "effective_arg": 7,
+        "effective_word": "2021",
+        "operation": "LOAD",
+        "native_stream": "trace"
+      },
+      {
+        "raw": "2022",
+        "op": 6,
+        "raw_arg": 8,
+        "effective_arg": 8,
+        "effective_word": "2022",
+        "operation": "LOAD",
+        "native_stream": "trace"
+      },
+      {
+        "raw": "2100",
+        "op": 7,
+        "raw_arg": 0,
+        "effective_arg": 0,
+        "effective_word": "2100",
+        "operation": "BRANCH",
+        "native_stream": "flow_events"
+      },
+      {
+        "raw": "2101",
+        "op": 7,
+        "raw_arg": 1,
+        "effective_arg": 1,
+        "effective_word": "2101",
+        "operation": "BRANCH",
+        "native_stream": "flow_events"
+      },
+      {
+        "raw": "2102",
+        "op": 7,
+        "raw_arg": 2,
+        "effective_arg": 2,
+        "effective_word": "2102",
+        "operation": "BRANCH",
+        "native_stream": "flow_events"
+      },
+      {
+        "raw": "2110",
+        "op": 7,
+        "raw_arg": 3,
+        "effective_arg": 3,
+        "effective_word": "2110",
+        "operation": "BRANCH",
+        "native_stream": "flow_events"
+      },
+      {
+        "raw": "2111",
+        "op": 7,
+        "raw_arg": 4,
+        "effective_arg": 4,
+        "effective_word": "2111",
+        "operation": "BRANCH",
+        "native_stream": "flow_events"
+      },
+      {
+        "raw": "2112",
+        "op": 7,
+        "raw_arg": 5,
+        "effective_arg": 5,
+        "effective_word": "2112",
+        "operation": "BRANCH",
+        "native_stream": "flow_events"
+      },
+      {
+        "raw": "2120",
+        "op": 7,
+        "raw_arg": 6,
+        "effective_arg": 6,
+        "effective_word": "2120",
+        "operation": "BRANCH",
+        "native_stream": "flow_events"
+      },
+      {
+        "raw": "2121",
+        "op": 7,
+        "raw_arg": 7,
+        "effective_arg": 7,
+        "effective_word": "2121",
+        "operation": "BRANCH",
+        "native_stream": "flow_events"
+      },
+      {
+        "raw": "2122",
+        "op": 7,
+        "raw_arg": 8,
+        "effective_arg": 8,
+        "effective_word": "2122",
+        "operation": "BRANCH",
+        "native_stream": "flow_events"
+      },
+      {
+        "raw": "2200",
+        "op": 8,
+        "raw_arg": 0,
+        "effective_arg": 0,
+        "effective_word": "2200",
+        "operation": "JUMP",
+        "native_stream": "flow_events"
+      },
+      {
+        "raw": "2201",
+        "op": 8,
+        "raw_arg": 1,
+        "effective_arg": 1,
+        "effective_word": "2201",
+        "operation": "JUMP",
+        "native_stream": "flow_events"
+      },
+      {
+        "raw": "2202",
+        "op": 8,
+        "raw_arg": 2,
+        "effective_arg": 2,
+        "effective_word": "2202",
+        "operation": "JUMP",
+        "native_stream": "flow_events"
+      },
+      {
+        "raw": "2210",
+        "op": 8,
+        "raw_arg": 3,
+        "effective_arg": 3,
+        "effective_word": "2210",
+        "operation": "JUMP",
+        "native_stream": "flow_events"
+      },
+      {
+        "raw": "2211",
+        "op": 8,
+        "raw_arg": 4,
+        "effective_arg": 4,
+        "effective_word": "2211",
+        "operation": "JUMP",
+        "native_stream": "flow_events"
+      },
+      {
+        "raw": "2212",
+        "op": 8,
+        "raw_arg": 5,
+        "effective_arg": 5,
+        "effective_word": "2212",
+        "operation": "JUMP",
+        "native_stream": "flow_events"
+      },
+      {
+        "raw": "2220",
+        "op": 8,
+        "raw_arg": 6,
+        "effective_arg": 6,
+        "effective_word": "2220",
+        "operation": "JUMP",
+        "native_stream": "flow_events"
+      },
+      {
+        "raw": "2221",
+        "op": 8,
+        "raw_arg": 7,
+        "effective_arg": 7,
+        "effective_word": "2221",
+        "operation": "JUMP",
+        "native_stream": "flow_events"
+      },
+      {
+        "raw": "2222",
+        "op": 8,
+        "raw_arg": 8,
+        "effective_arg": 8,
+        "effective_word": "2222",
+        "operation": "JUMP",
+        "native_stream": "flow_events"
+      }
+    ]
+  },
+  "operations": [
+    {
+      "id": 0,
+      "name": "ALLOC",
+      "source": "combined_trial.py / pool.py",
+      "route": "trace -> Combined reuse or Pool",
+      "reads": [
+        "child",
+        "nodes",
+        "capacity",
+        "nextid",
+        "gen",
+        "parent_map",
+        "alloc_band"
+      ],
+      "cases": [
+        {
+          "id": "reuse",
+          "guard": "persistent && current child exists && !child.live && child.parent==uid && raw.op==0",
+          "effects": [
+            "pc+=1",
+            "reused+=1",
+            "active_steps[uid]+=1",
+            "allocation_attempts+=1"
+          ],
+          "outcome": "REUSE"
+        },
+        {
+          "id": "denied",
+          "guard": "!reuse && len(nodes)>=capacity",
+          "effects": [
+            "allocation_attempts+=1",
+            "denials+=1",
+            "pc unchanged"
+          ],
+          "outcome": "DENIED"
+        },
+        {
+          "id": "allocate",
+          "guard": "!reuse && len(nodes)<capacity",
+          "effects": [
+            "allocation_attempts+=1",
+            "nextid+=1",
+            "new pending node: mem=[null]*92, parent=uid,gen=parent.gen+1,born=t,pc=ptr=reg=0,child=-1,halt=fault=false",
+            "parent.child=new uid",
+            "pc+=1",
+            "ALLOC event",
+            "parent_map and alloc_band updated"
+          ],
+          "outcome": "SUCCESS"
+        }
+      ],
+      "observations": [
+        "ALLOC event",
+        "reuse/denial counter deltas",
+        "target Node identity"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "READ",
+      "source": "pool.py / verify_transfer.py",
+      "route": "trace -> Pool",
+      "reads": [
+        "ptr",
+        "mem[ptr]"
+      ],
+      "cases": [
+        {
+          "id": "invalid_pointer",
+          "guard": "ptr>=92",
+          "effects": [
+            "fault=true",
+            "faults+=1"
+          ],
+          "outcome": "SOFT_FAILURE"
+        },
+        {
+          "id": "read",
+          "guard": "ptr<92 (legal ptr domain 0..91)",
+          "effects": [
+            "reg=mem[ptr]",
+            "pc+=1"
+          ],
+          "outcome": "SUCCESS"
+        }
+      ],
+      "observations": [
+        "actual source addr=ptr only when executed successful read",
+        "trace.reg is pre-value; capture actual read return",
+        "reg_source updated after yield even if fault"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "WRITE",
+      "source": "pool.py / verify_transfer.py / validated_copy_leases.py",
+      "route": "trace -> Pool",
+      "reads": [
+        "ptr",
+        "reg",
+        "effective_arg",
+        "child",
+        "nodes",
+        "target.mem[ptr]",
+        "reg_source"
+      ],
+      "cases": [
+        {
+          "id": "invalid_write",
+          "guard": "ptr>=92 || reg is null || (effective_arg==0 && child not in nodes)",
+          "effects": [
+            "fault=true",
+            "faults+=1"
+          ],
+          "outcome": "SOFT_FAILURE"
+        },
+        {
+          "id": "child_write",
+          "guard": "legal ptr && reg!=null && effective_arg==0 && child in nodes",
+          "effects": [
+            "target=nodes[child] (pending OR live, no parent guard)",
+            "target.mem[ptr]=reg",
+            "pc+=1",
+            "program provenance iff ptr>=48"
+          ],
+          "outcome": "SUCCESS"
+        },
+        {
+          "id": "self_write",
+          "guard": "legal ptr && reg!=null && effective_arg==1",
+          "effects": [
+            "target=writer",
+            "target.mem[ptr]=reg (repair)",
+            "selfwrites_all append even same value",
+            "pc+=1",
+            "program provenance iff ptr>=48"
+          ],
+          "outcome": "SUCCESS"
+        }
+      ],
+      "observations": [
+        "target actual uid and live flag at write",
+        "before/after/value even same-value writes",
+        "content child writes lack program provenance",
+        "program provenance source string is not read proof",
+        "reg_source is prior record, not actual value history"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "NEXT",
+      "source": "local_flow.py",
+      "route": "flow_events only",
+      "reads": [
+        "ptr",
+        "mem[0:5]",
+        "effective_arg"
+      ],
+      "cases": [
+        {
+          "id": "increment",
+          "guard": "effective_arg==0",
+          "effects": [
+            "ptr=(ptr+1)%92",
+            "pc=(pc+1)%11"
+          ],
+          "outcome": "SUCCESS"
+        },
+        {
+          "id": "content_address",
+          "guard": "effective_arg==2",
+          "effects": [
+            "ptr=sum(mem[i]*3**i,i=0..4)%92",
+            "pc=(pc+1)%11"
+          ],
+          "outcome": "SUCCESS"
+        },
+        {
+          "id": "zero",
+          "guard": "effective_arg==3",
+          "effects": [
+            "ptr=0",
+            "pc=(pc+1)%11"
+          ],
+          "outcome": "SUCCESS"
+        }
+      ],
+      "observations": [
+        "pre ptr/pc, effective arg, post ptr/pc",
+        "boundary_flag false: no reg_source change",
+        "do not normalize effective word again"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "SEAL",
+      "source": "pool.py",
+      "route": "trace -> Pool",
+      "reads": [
+        "child",
+        "nodes",
+        "child.mem",
+        "child.live",
+        "alloc_band"
+      ],
+      "cases": [
+        {
+          "id": "not_full",
+          "guard": "child absent || any cell null",
+          "effects": [
+            "fault=true",
+            "faults+=1"
+          ],
+          "outcome": "SOFT_FAILURE"
+        },
+        {
+          "id": "reseal",
+          "guard": "child exists && full && live",
+          "effects": [
+            "RESEAL_IGNORED event",
+            "pc+=1"
+          ],
+          "outcome": "RESEAL_IGNORED"
+        },
+        {
+          "id": "birth",
+          "guard": "child exists && full && !live",
+          "effects": [
+            "child.live=true",
+            "child.born=t",
+            "BIRTH(t,writer,child,gen,program44)",
+            "seal_band append iff alloc_band key exists",
+            "pc+=1"
+          ],
+          "outcome": "SUCCESS"
+        }
+      ],
+      "observations": [
+        "full != birth",
+        "no validated or addr84/85 guard here",
+        "newborn not in precomputed runnable list",
+        "full_snapshot is tick-end"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "HALT",
+      "source": "pool.py",
+      "route": "trace -> Pool",
+      "reads": [
+        "child",
+        "nodes",
+        "child.live"
+      ],
+      "cases": [
+        {
+          "id": "reclaim",
+          "guard": "child exists && child.live",
+          "effects": [
+            "halt=true on local object",
+            "RECLAIM event",
+            "delete writer from nodes"
+          ],
+          "outcome": "RECLAIM"
+        },
+        {
+          "id": "halt",
+          "guard": "child absent || !child.live",
+          "effects": [
+            "halt=true",
+            "pc unchanged"
+          ],
+          "outcome": "HALT"
+        }
+      ],
+      "observations": [
+        "trace may survive writer deletion",
+        "no global relation cleanup implied"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "LOAD",
+      "source": "pool.py / verify_transfer.py",
+      "route": "trace -> Pool",
+      "reads": [
+        "effective_arg",
+        "ptr",
+        "mem[address]"
+      ],
+      "cases": [
+        {
+          "id": "bad_address",
+          "guard": "address=arg if arg<=7 else ptr; address outside [0,92)",
+          "effects": [
+            "fault=true",
+            "faults+=1"
+          ],
+          "outcome": "SOFT_FAILURE"
+        },
+        {
+          "id": "load",
+          "guard": "address=arg if arg<=7 else ptr; 0<=address<92",
+          "effects": [
+            "reg=mem[address]",
+            "pc+=1"
+          ],
+          "outcome": "SUCCESS"
+        }
+      ],
+      "observations": [
+        "record actual address separate from ptr",
+        "reg_source.ptr records pointer even when immediate",
+        "reg_source op6 never satisfies actual_read predicate"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "BRANCH",
+      "source": "local_flow.py",
+      "route": "flow_events only",
+      "reads": [
+        "reg",
+        "pc",
+        "effective_arg"
+      ],
+      "cases": [
+        {
+          "id": "hit",
+          "guard": "reg==0",
+          "effects": [
+            "branches append (t,uid,true,arg)",
+            "pc=(pc+1+arg)%11"
+          ],
+          "outcome": "SUCCESS"
+        },
+        {
+          "id": "miss",
+          "guard": "reg!=0",
+          "effects": [
+            "branches append (t,uid,false,arg)",
+            "pc=(pc+1)%11"
+          ],
+          "outcome": "SUCCESS"
+        }
+      ],
+      "observations": [
+        "branch condition consumes reg, not source label",
+        "no trace row for default local flow"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "JUMP",
+      "source": "local_flow.py",
+      "route": "flow_events only",
+      "reads": [
+        "pc",
+        "effective_arg"
+      ],
+      "cases": [
+        {
+          "id": "jump",
+          "guard": "eligible",
+          "effects": [
+            "pc=(pc+1+arg)%11"
+          ],
+          "outcome": "SUCCESS"
+        }
+      ],
+      "observations": [
+        "relative not absolute",
+        "no trace row for default local flow"
+      ]
+    }
+  ],
+  "stages": [
+    {
+      "id": "entry",
+      "source": "Pool.step / BootstrapPool._step",
+      "guard": "!_ran && !_stepping && exact integer t==_next_tick && tape[t] exists",
+      "capture": [
+        "attempt ordinal before calling step",
+        "last valid checkpoint ID",
+        "input scalar/tape SHA",
+        "complete run profile"
+      ]
+    },
+    {
+      "id": "post_state_law",
+      "source": "FairPool._step / Pool._update_states",
+      "rule": "all live including halted/faulted; input[t] affects 48 state trits before TTL",
+      "capture": [
+        "full state",
+        "pre TTL live set",
+        "state update evidence"
+      ]
+    },
+    {
+      "id": "post_ttl",
+      "source": "FairPool._step",
+      "rule": "remove all nodes including pending when t-born>=ttl; do not implicitly clean related maps",
+      "capture": [
+        "removed suffix",
+        "surviving nodes",
+        "sorted UID gate opportunity set=surviving live"
+      ]
+    },
+    {
+      "id": "gate_batch",
+      "source": "MutationRevivalPool.instruction_order",
+      "rule": "sorted surviving live nodes, evaluate actual gate and revival for each before ANY ISA; simultaneous includes dormant live nodes",
+      "capture": [
+        "direct per-gate preimage state48",
+        "old target trit",
+        "active pair/lease at gate time",
+        "candidate and block/write outcome",
+        "entry/revival",
+        "frozen returned runnable list"
+      ]
+    },
+    {
+      "id": "post_gate",
+      "source": "PhaseObserverMixin.instruction_order",
+      "rule": "batch finished; no ISA yet; snapshot alone not direct returned order or gate preimage",
+      "capture": [
+        "full state",
+        "gate ledger suffix",
+        "actual returned order if instrumented"
+      ]
+    },
+    {
+      "id": "slot",
+      "source": "DataflowLeasePool -> LocalFlowPool -> CyclicConstructionPool -> ValidatedCopyLeases -> TraceCombined -> CombinedPool -> Pool",
+      "rule": "recheck node presence/live/halt/fault/pc at turn, previous UID can modify current material; one native flow or trace for normal completed eligible slot; count unique (run_id,arm,tick,uid), not fetch count",
+      "capture": [
+        "actual raw memory word immediately before real fetch",
+        "native fetch call/return and actual lease effects if observed",
+        "per-slot pre/post exec fields",
+        "native event suffix",
+        "actual reads/writes and source before/after"
+      ]
+    },
+    {
+      "id": "post_ISA",
+      "source": "PhaseObserverMixin._instr_loop",
+      "rule": "after whole outer instruction loop, including soft handling",
+      "capture": [
+        "full state",
+        "all per-tick native suffixes"
+      ]
+    },
+    {
+      "id": "post_tick",
+      "source": "CyclicConstructionPool._step / PhaseObserverMixin._step",
+      "rule": "first full snapshots after ISA; _next_tick not yet incremented in callback",
+      "capture": [
+        "full_seen",
+        "full_snapshots suffix",
+        "full state"
+      ]
+    },
+    {
+      "id": "success_boundary",
+      "source": "Pool.step",
+      "rule": "cursor advances only after complete _step returns; _stepping false",
+      "capture": [
+        "checkpoint",
+        "delta/CSV manifest",
+        "success log"
+      ]
+    }
+  ],
+  "slot_semantics": {
+    "eligibility": "exists && live && !halt && !fault && 0<=pc<11",
+    "absent_pending_halt_fault": "NO_SLOT; no new trace/flow; not a successful instruction",
+    "invalid_pc": "eligible except PC out of range: Pool sets fault and increments faults, no active_steps, trace or flow; not soft-cleared because outer eligible false",
+    "normal_route": {
+      "local_flow": "LocalFlow prefetch then op3/7/8 executes and logs flow; never TraceCombined",
+      "ordinary": "LocalFlow prefetch; TraceCombined pre-yield fetch then Combined raw ALLOC reuse or Pool fetch; typically 2 actual fetches for reuse, 3 otherwise (normal eligible fixed MRO); actual capture not inferred from count",
+      "invariant": "each native fetch independently reads raw memory; can extend lease; pure external decoder must not call _fetch_code"
+    },
+    "soft_failure": "outer Dataflow saved valid PC and node; after delegate, if node still present and fault true, append soft_events and clear fault, pc=(saved_pc+1)%11; original faults increment retained; no rollback; denied allocation is not soft fault",
+    "active_steps": "delta one per completed eligible normal slot including reuse/denial/soft fail, not per fetch; exceptions may have partial counts",
+    "max_nodes": "Pool._instr_loop only updates when called; not a capacity guard and no inference of exact population peak solely from it",
+    "pc": "ordinary pc+=1 can reach 11; only local flow/soft handling/revival wrap as specified",
+    "actual_gate_opportunities": "surviving live at gate entry even dormant",
+    "actual_slots": "native trace union flow_events appended suffix, keyed uniquely per run/arm/tick/uid; distinguish partial exception"
+  },
+  "relation_semantics": {
+    "source_record": "TraceCombined.observe pre-yield saves ptr,reg,pc,child and source record; post-yield for op1 or 6 sets reg_source={tick,op,pc,ptr,value:n.reg} even on failed instruction; source.ptr is pointer not necessarily LOAD effective address",
+    "source_address": "successful READ: ptr; successful LOAD: arg if arg<=7 else ptr; failed read: no successful address/value evidence; source record may exist",
+    "source_consumers": [
+      "BRANCH uses reg==0",
+      "WRITE uses reg and current ptr",
+      "TraceCombined checks previous source on provenance growth"
+    ],
+    "copy_check": {
+      "producer": "only provenance appended by successful program WRITE, even same value; capture pre-yield reg/source",
+      "native_actual_read": "bool(source && source.op==1 && source.ptr==ptr && source.value==pre_reg)",
+      "qualification": "native predicate is record semantics, not proof of successful READ, continuous version, causal function, or independent contribution"
+    },
+    "validate": {
+      "consumer": "ValidatedCopyLeases after TraceCombined returns for UID",
+      "rule": "for copy_checks[checked:], if actual_read && writer!=recipient add (writer,recipient); checked=len(copy_checks)",
+      "note": "checked suffix is dynamic state; pair set membership may preexist"
+    },
+    "active_key": "(uid,child) in validated && child exists && !child.live && not all child.mem non-null; no check of child.parent here",
+    "lease": "actual _fetch_code for supplied pc while protection && active_key: union four addresses 48+4*pc .. 51+4*pc into leases[key]; no retroactive lease of fetches before validation; key may become active only after consume",
+    "inactive": "full pending, live child, missing child or changed current child makes prior key inactive; do not claim map deletion; compare active before/after transition to establish actual release",
+    "protection": "gate only; not ISA WRITE, not state law; active pair can protect only leased address with unequal target trit",
+    "postbirth_write": "child write guard does not exclude live target; if already live and later in frozen runnable order and eligible then can consume changed material that tick; if newly born this tick then no ISA slot from original list",
+    "full_snapshot": "after outer tick for nonfounder existing full node not in full_seen; not proof of first actual fill or pre-birth ordering"
+  },
+  "gate": {
+    "hash": "SHA256(bytes(48 trits))",
+    "trigger": "BE_u64(d[0:8])%27==0",
+    "address": "BE_u64(d[8:16])%92",
+    "value": "BE_u64(d[16:24])%3",
+    "outcomes": [
+      {
+        "id": "NO_TRIGGER",
+        "guard": "!trigger",
+        "native": "no generic_writes or blocks row"
+      },
+      {
+        "id": "BLOCKED",
+        "guard": "trigger && protection && active_key && addr in lease && old!=value",
+        "native": "blocks row; return false; no generic_writes row"
+      },
+      {
+        "id": "SAME_VALUE",
+        "guard": "trigger && !blocked && old==value",
+        "native": "generic_writes row changed=0; generic_triggers increments"
+      },
+      {
+        "id": "CHANGED",
+        "guard": "trigger && !blocked && old!=value",
+        "native": "generic_writes row changed=1; actual write; changed counters increment"
+      }
+    ],
+    "default_veto": false,
+    "entry": "dormant (halt/fault/invalid pc) with full pending child and actual changed program -> CompletionEntry moves pc to first changed word before MutationRevival clears halt/fault and pc%=11",
+    "revival": "any dormant live node with real program change after gate chain -> revival; content-only or same-value or blocked does not revive",
+    "note": "arm default3 label not active trigger function; no-trigger evidence cannot validate dynamic gate-before-ISA or protection"
+  },
+  "evidence_schema": {
+    "identity": [
+      "schema_version",
+      "task_id",
+      "run_id",
+      "arm",
+      "source_manifest_SHA256",
+      "119-file verification result",
+      "actual full MRO",
+      "actual profile/mechanisms/step_fn",
+      "tape_sha256",
+      "fixture_sha256",
+      "origin_kind",
+      "input_head",
+      "protocol_commit"
+    ],
+    "attempt": [
+      "attempt_ordinal",
+      "tick",
+      "start_checkpoint",
+      "start_cursor",
+      "outcome",
+      "exception_stage",
+      "end_cursor"
+    ],
+    "slot_key": [
+      "run_id",
+      "arm",
+      "tick",
+      "uid"
+    ],
+    "slot_fields": [
+      "runnable_index",
+      "eligible_at_turn",
+      "reason_no_slot",
+      "raw_word",
+      "raw_op",
+      "raw_arg",
+      "effective_word",
+      "effective_op",
+      "effective_arg",
+      "native_stream",
+      "native_row_ordinal",
+      "actual_fetches",
+      "pc_pre",
+      "ptr_pre",
+      "reg_pre",
+      "child_pre",
+      "pc_post",
+      "ptr_post",
+      "reg_post",
+      "child_post",
+      "halt_post",
+      "fault_post",
+      "node_present_post",
+      "outcome",
+      "soft_event",
+      "actual_source_address",
+      "actual_read_success",
+      "actual_read_value",
+      "reg_source_pre",
+      "reg_source_post",
+      "actual_target_uid",
+      "target_live_at_write",
+      "target_addr",
+      "old_value",
+      "new_value",
+      "write_success",
+      "active_key_pre",
+      "active_key_post",
+      "lease_delta",
+      "validation_delta"
+    ],
+    "gate_key": [
+      "run_id",
+      "arm",
+      "tick",
+      "uid"
+    ],
+    "gate_fields": [
+      "state48_before",
+      "digest",
+      "trigger",
+      "address",
+      "value",
+      "old",
+      "active_key",
+      "leased",
+      "block_native_ordinal",
+      "write_native_ordinal",
+      "outcome",
+      "gate_before_ISA_evidence"
+    ],
+    "records": [
+      "events",
+      "trace",
+      "flow_events",
+      "soft_events",
+      "provenance",
+      "selfwrites_all",
+      "copy_checks",
+      "blocks",
+      "generic_writes",
+      "revivals",
+      "entries",
+      "removed",
+      "full_snapshots",
+      "branches"
+    ],
+    "provenance_enum": [
+      "DIRECT",
+      "DERIVED",
+      "UNKNOWN",
+      "NOT_APPLICABLE"
+    ],
+    "rule": "each field records origin or grouped origin with exact evidence pointer; distinguish null (legal pending hole or register) from missing/unknown; unknown never a passing observation; no inference from final state alone; direct hook must preserve actual calls and returns; derivation labels include input observations and formula",
+    "suffix_rule": "capture ordinal ranges [before_len,after_len) for append-only streams; compare prefix and exact suffix to endpoint native ledger; repeated equal events at different ordinals are distinct; cumulative snapshots never concatenate or dedup by value alone",
+    "failure_rules": [
+      {
+        "code": "IDENTITY_MISMATCH",
+        "action": "FAIL_STOP"
+      },
+      {
+        "code": "SCHEMA_INVALID_OR_DUPLICATE_KEY",
+        "action": "FAIL_STOP"
+      },
+      {
+        "code": "BUDGET_OR_CURSOR_VIOLATION",
+        "action": "FAIL_STOP"
+      },
+      {
+        "code": "NATIVE_SUFFIX_OR_BOUNDARY_MISMATCH",
+        "action": "FAIL_STOP"
+      },
+      {
+        "code": "HASH_MISMATCH",
+        "action": "FAIL_STOP"
+      },
+      {
+        "code": "REQUIRED_OBSERVATION_ABSENT",
+        "action": "OPEN_OR_FAIL_STOP_IF_PRE_REGISTERED_MANDATORY"
+      },
+      {
+        "code": "PATH_NOT_EXERCISED",
+        "action": "NOT_REACHED"
+      },
+      {
+        "code": "PARTIAL_EXCEPTION",
+        "action": "FAIL_STOP_AND_SEAL"
+      }
+    ]
+  },
+  "exception": {
+    "rule": "count attempted calls before step; catch BaseException for execution, observer, derivation and sealing; native Bootstrap poisons _ran on exception inside engine; never retry partly executed tick; if _step success but external observer/seal failed still stop",
+    "capture": [
+      "last legal already sealed boundary and its hashes",
+      "all obtainable partial fields/ledger suffixes with explicit stage and completeness",
+      "exception type/message",
+      "attempt counts",
+      "native _ran/_stepping/_next_tick",
+      "nonzero exit"
+    ],
+    "forbidden": "partial snapshot must not be called restorable checkpoint; no additional machine calls for evidence; do not mask missing partial fields"
+  },
+  "acceptance": [
+    {
+      "id": "S81",
+      "type": "STATIC",
+      "test": "81 unique raw words, nine per op; expected static/effective tuples compare isolated native fetch once per word; side effects logged; no re-normalization"
+    },
+    {
+      "id": "NEXT_REGRESSION",
+      "type": "STATIC",
+      "vectors": [
+        [
+          "1000",
+          3,
+          0,
+          0
+        ],
+        [
+          "1001",
+          3,
+          1,
+          2
+        ],
+        [
+          "1002",
+          3,
+          2,
+          3
+        ],
+        [
+          "1010",
+          3,
+          3,
+          0
+        ],
+        [
+          "1011",
+          3,
+          4,
+          2
+        ],
+        [
+          "1012",
+          3,
+          5,
+          3
+        ],
+        [
+          "1020",
+          3,
+          6,
+          0
+        ],
+        [
+          "1021",
+          3,
+          7,
+          2
+        ],
+        [
+          "1022",
+          3,
+          8,
+          3
+        ]
+      ],
+      "expected": "pc/ptr rule depends on effective arg, not raw; do not run old 13-step example"
+    },
+    {
+      "id": "WRITE_NORMALIZATION",
+      "type": "STATIC",
+      "vectors": [
+        [
+          "0200",
+          2,
+          0,
+          0
+        ],
+        [
+          "0201",
+          2,
+          1,
+          1
+        ],
+        [
+          "0222",
+          2,
+          8,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "SOURCE_ADDRESS",
+      "type": "STATIC_CONDITIONAL",
+      "vectors": [
+        {
+          "op": 6,
+          "arg": 3,
+          "ptr": 73,
+          "address": 3,
+          "native_source_ptr": 73,
+          "actual_read": false
+        },
+        {
+          "op": 6,
+          "arg": 8,
+          "ptr": 73,
+          "address": 73,
+          "native_source_ptr": 73,
+          "actual_read": false
+        },
+        {
+          "op": 1,
+          "arg": 8,
+          "ptr": 73,
+          "address": 73,
+          "native_source_ptr": 73,
+          "actual_read": "true iff prior record matches write ptr and pre_reg"
+        }
+      ],
+      "expected": "record != actual address; failed source must not claim successful read"
+    },
+    {
+      "id": "BRANCH",
+      "type": "STATIC_CONDITIONAL",
+      "vectors": [
+        {
+          "pc": 1,
+          "raw": "2101",
+          "reg": 0,
+          "next_pc": 3
+        },
+        {
+          "pc": 1,
+          "raw": "2101",
+          "reg": 1,
+          "next_pc": 2
+        },
+        {
+          "pc": 10,
+          "raw": "2212",
+          "next_pc": 5
+        }
+      ]
+    },
+    {
+      "id": "HISTORICAL_REGRESSION",
+      "type": "REPORTED_INHERITED_D",
+      "expected": {
+        "ticks": 52,
+        "gate_opportunities": 53,
+        "actual_slots": 28,
+        "arm_slots": [
+          6,
+          2,
+          6,
+          14
+        ],
+        "P_lease_addresses": [
+          52,
+          53,
+          54,
+          55,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79
+        ],
+        "new_validated": 0,
+        "gate_triggers": 0,
+        "actual_dynamic_release": "NOT_REACHED",
+        "gate_order_with_trigger": "NOT_REACHED"
+      },
+      "note": "use archived evidence only; cumulative events reconcile by ordinal"
+    },
+    {
+      "id": "NATIVE_GUARDS",
+      "type": "CONDITIONAL_DYNAMIC",
+      "test": "allocate/reuse/deny; pending versus live child write; actual READ vs LOAD source and failed source; control-only flow; invalid PC vs soft fail; full release vs initial inactive; same-value gate vs changed vs blocked; zero trigger NOT_REACHED for order/block"
+    },
+    {
+      "id": "NONINTERFERENCE",
+      "type": "DYNAMIC_PENDING",
+      "test": "paired runs under same authorized budgets, compare full future effective state plus native outputs and complete checkpoint payload modulo explicitly approved observer identity fields; no extra fetch on actual object; log actual MRO; absence of observed gate trigger not dynamic gate proof"
+    },
+    {
+      "id": "EVIDENCE_NEGATIVES",
+      "type": "ENGINEERING_PENDING",
+      "test": "mutate archived evidence not machine: duplicate slot, missing field, wrong source addr, wrong SHA, cumulative event inflation, false dynamic release, mismatched cursor/profile, partial exception; reject or explicit OPEN; no false PASS"
+    },
+    {
+      "id": "RECOVERY",
+      "type": "ENGINEERING_PENDING",
+      "test": "existing checkpoint and incremental CSV replay verify start/end/ordinals/hashes, zero extra step unless preregistered within budget; don't infer legitimate natural origin from successful roundtrip"
+    }
+  ],
+  "budgets": {
+    "C_machine_steps": 0,
+    "C_machine_fetches": 0,
+    "C_restores": 0,
+    "C_interventions": 0,
+    "C_input_search": 0,
+    "C_static_words": 81,
+    "C_static_assertions": "six JS assertions: unique coverage, 9/op, nonidempotence, specific NEXT, full NEXT and WRITE maps; not native fetch comparison",
+    "Codex": "HANDOFF: <=81 isolated fixture fetches, <=128 total step attempts incl pairs/failures/resumes, <=16 per arm, <=8 arms; no old-example repair or natural run"
+  },
+  "open": [
+    "Actual native fixture fetch cross-check pending",
+    "Full 119-byte mirror verification pending",
+    "New direct per-slot observation and gate preimages pending",
+    "Dynamic gate trigger/protection, source failure, dynamic release, exception and noninterference evidence not yet exercised",
+    "General natural reachability and recursive functional accumulation not proved"
+  ],
+  "math_obligation": null,
+  "next_role": "Codex",
+  "scientific_boundary": "FACT_STATIC for extracted source rules only; CONDITIONAL for guard implications; historical counts inherited D, not recalculated; no new machine evidence; stage 8 local positive unchanged, 9 not passed, 10 unproved"
+}

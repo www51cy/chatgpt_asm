@@ -365,6 +365,29 @@ def _direct_suffix(pool, before_idx):
     return out
 
 
+def enrich_source_address(slot):
+    """DERIVED (from already-recorded raw_op/eff_arg/ptr_pre): actual access address.
+
+    READ op1 reads mem[ptr]; LOAD op6 chooses address=eff_arg if <=7 else ptr.
+    The recorded native source ptr is ptr_pre, which may differ from the address.
+    """
+    op = slot.get("raw_op")
+    ptr = slot.get("ptr_pre")
+    eff = slot.get("effective_arg")
+    addr = None
+    read_ok = None
+    if op == 1 and ptr is not None:
+        addr = ptr
+        read_ok = slot.get("reg_post") is not None
+    elif op == 6 and ptr is not None and eff is not None:
+        addr = ee.load_address(eff, ptr)
+        read_ok = False  # LOAD is not an actual program READ
+    slot["actual_source_address"] = addr
+    slot["actual_read_success"] = read_ok
+    slot["record_source_ptr"] = ptr
+    return slot
+
+
 def _slot_from_rows(pre_nodes, post_nodes, rows, run_id, arm, tick):
     slots = []
     for i, row in enumerate(rows):
@@ -399,10 +422,9 @@ def _slot_from_rows(pre_nodes, post_nodes, rows, run_id, arm, tick):
             child_post=post["child"] if post else None,
             fault_post=post["fault"] if post else None,
             outcome=row.get("outcome", "EXECUTED"),
-            actual_source_address=row.get("address"),
-            actual_read_success=row.get("read_success"),
             provenance="DIRECT",
         ))
+        enrich_source_address(slots[-1])
     return slots
 
 
@@ -435,21 +457,25 @@ def run_dynamic_arm(key, spec):
         step_calls += 1
         post_nodes = {str(uid): _node_record(n) for uid, n in pool.nodes.items()}
         direct = _direct_suffix(pool, before_idx)
-        # trace has a row for EVERY dispatched slot (incl op3/7/8, which ALSO land
-        # in flow_events). Build one slot per (tick,uid) from trace, flag flow.
-        flow_uids = {row["uid"] for row in direct["flow_events"]}
+        # Under this MRO a uid is dispatched once per tick and executes exactly one
+        # instruction: op0/1/2/4/5/6 append to trace; op3/7/8 are handled inline by
+        # LocalFlowPool and append ONLY to flow_events (never reach TraceCombined).
+        # So trace and flow_events are disjoint per uid; a slot lives in one stream.
         soft_uids = {row["uid"] for row in direct["soft_events"]}
         executed = []
+        seen = set()
         for row in direct["trace"]:
-            if row["uid"] in flow_uids:
-                outcome = "FLOW"
-            elif row["uid"] in soft_uids:
-                outcome = "SOFT_FAULT_RECOVERED"
-            else:
-                outcome = "EXECUTED"
+            outcome = "SOFT_FAULT_RECOVERED" if row["uid"] in soft_uids else "EXECUTED"
             executed.append(dict(uid=row["uid"], source="trace", op=row["op"],
                                  arg=row["arg"], pc=row["pc"], ptr=row["ptr"],
                                  outcome=outcome))
+            seen.add(row["uid"])
+        for row in direct["flow_events"]:
+            if row["uid"] in seen:
+                continue  # defensive: never double-count a uid
+            executed.append(dict(uid=row["uid"], source="flow", op=row["op"],
+                                 arg=row["arg"], pc=row["pc"], ptr=row["ptr"],
+                                 outcome="FLOW"))
         slots += _slot_from_rows(pre_nodes, post_nodes, executed, run_id, key, t)
         ticks.append(dict(tick=t, pre_nodes=pre_nodes, post_nodes=post_nodes,
                           direct=direct, executed=executed))
@@ -509,8 +535,30 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--emit-fixtures", action="store_true")
     ap.add_argument("--run", action="store_true")
+    ap.add_argument("--resynthesize", action="store_true")
     args = ap.parse_args()
     here = HERE
+
+    if args.resynthesize:
+        # ZERO machine step: rebuild the DERIVED actual_source_address fields in an
+        # already-produced evidence.json from recorded raw observations only.
+        ev = json.loads((here / "evidence.json").read_text(encoding="utf-8"))
+        n = 0
+        for a in ev.get("arms", {}).values():
+            for sl in a.get("slots", []):
+                enrich_source_address(sl); n += 1
+        ev["summary"]["resynthesis"] = dict(
+            zero_machine_step=True,
+            note="actual_source_address/read_success recomputed from recorded "
+                 "raw_op/effective_arg/ptr_pre; no step and no fetch",
+            slots=n)
+        (here / "evidence.json").write_text(
+            json.dumps(ev, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
+        (here / "run_summary.json").write_text(
+            json.dumps(ev["summary"], ensure_ascii=False, indent=1, default=str),
+            encoding="utf-8")
+        print(f"RESYNTHESIZE DONE — zero machine step. enriched {n} slots.")
+        return
 
     if args.emit_fixtures:
         ident = identity_block()

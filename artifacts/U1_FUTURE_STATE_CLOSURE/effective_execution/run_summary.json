@@ -1,0 +1,358 @@
+{
+ "head": "fbfb9e887f0d3e7644bbd67136cdd51662a61661",
+ "identity": {
+  "mirror": {
+   "entries": 119,
+   "present": 119,
+   "absent": [],
+   "mismatch": []
+  },
+  "mro": [
+   "asm_core.bootstrap.BootstrapPool",
+   "asm_core._bootstrap.dataflow_leases.DataflowLeasePool",
+   "asm_core._bootstrap.local_flow.LocalFlowPool",
+   "asm_core._bootstrap.exploration_entry.ExplorationEntryPool",
+   "asm_core._bootstrap.completion_entry.CompletionEntryPool",
+   "asm_core._bootstrap.cyclic_construction.CyclicConstructionPool",
+   "asm_core._bootstrap.validated_copy_leases.ValidatedCopyLeases",
+   "asm_core._bootstrap.verify_transfer.TraceCombined",
+   "asm_core._bootstrap.combined_trial.CombinedPool",
+   "asm_core._bootstrap.mutation_revival.MutationRevivalPool",
+   "asm_core._bootstrap.distributed_gate.DistributedGatePool",
+   "asm_core._bootstrap.arms.GatedPool",
+   "asm_core._bootstrap.fairpool.FairPool",
+   "asm_core._bootstrap.pool.Pool",
+   "builtins.object"
+  ],
+  "mro_match": true,
+  "step_fn": "asm_core._bootstrap.state.candidate_step",
+  "step_fn_match": true,
+  "profile": {
+   "profile": "historical-bootstrap-path-b",
+   "source_pin": "510d1520f",
+   "input_law": "historical",
+   "reference": false,
+   "configuration_matches_defaults": true,
+   "initial_state": "000000000000000000000000000000000000000000000000",
+   "initial_program": "00000000000000000000000000000000000000000000",
+   "capacity": 3,
+   "budget": 60000,
+   "ttl": 20000,
+   "input_tape_sha256": "a4ee9d159a0cb83ea632980fe36dae1f8d15d38419dc714af6a65881c3c86948",
+   "scheduler": "uid",
+   "scheduler_seed": 960096,
+   "mode": "repair",
+   "arm": "default3",
+   "gate_isa": "simultaneous",
+   "wrap_missing": false,
+   "release_on_full": true,
+   "completion_entry": true,
+   "exploration_entry": false,
+   "local_next": true,
+   "relative_flow": true,
+   "normalize_operands": true,
+   "boundary_flag": false,
+   "pair_only": false,
+   "soft_failures": true,
+   "persistent": true,
+   "protection": true
+  },
+  "tape": {
+   "len_scalars": 60000,
+   "sha256_utf8": "a4ee9d159a0cb83ea632980fe36dae1f8d15d38419dc714af6a65881c3c86948",
+   "sha_matches": true
+  },
+  "config": {
+   "capacity": 3,
+   "budget": 60000,
+   "ttl": 20000,
+   "scheduler": "uid",
+   "scheduler_seed": 960096,
+   "mode": "repair",
+   "arm": "default3",
+   "gate_isa": "simultaneous",
+   "persistent": true,
+   "protection": true,
+   "soft_failures": true,
+   "pair_only": false,
+   "local_next": true,
+   "relative_flow": true,
+   "normalize_operands": true,
+   "wrap_missing": false,
+   "release_on_full": true,
+   "completion_entry": true,
+   "exploration_entry": false,
+   "boundary_flag": false
+  },
+  "zero_step": true,
+  "all_ok": true
+ },
+ "contract_static_cap": 81,
+ "budget": {
+  "fetches": 81,
+  "fetches_cap": 81,
+  "steps": 16,
+  "steps_cap": 128,
+  "arms": 8,
+  "arms_cap": 8,
+  "within_budget": true
+ },
+ "s81": {
+  "fetches": 81,
+  "all_match": true,
+  "unique_raw": 81,
+  "per_op": {
+   "0": 9,
+   "1": 9,
+   "2": 9,
+   "3": 9,
+   "4": 9,
+   "5": 9,
+   "6": 9,
+   "7": 9,
+   "8": 9
+  }
+ },
+ "historical": {
+  "expected": {
+   "ticks": 52,
+   "gate_opportunities": 53,
+   "actual_slots": 28,
+   "arm_slots": [
+    6,
+    2,
+    6,
+    14
+   ],
+   "P_lease_addresses": [
+    52,
+    53,
+    54,
+    55,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79
+   ],
+   "new_validated": 0,
+   "gate_triggers": 0,
+   "actual_dynamic_release": "NOT_REACHED",
+   "gate_order_with_trigger": "NOT_REACHED"
+  },
+  "observed": {
+   "ticks": 52,
+   "gate_opportunities": 53,
+   "actual_slots": 28,
+   "arm_slots": [
+    6,
+    2,
+    6,
+    14
+   ],
+   "P_lease_addresses": [
+    52,
+    53,
+    54,
+    55,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79
+   ],
+   "new_validated": 0,
+   "gate_triggers": 0,
+   "actual_dynamic_release": "NOT_REACHED",
+   "gate_order_with_trigger": "NOT_REACHED"
+  },
+  "matches": true
+ },
+ "dynamic": {
+  "A_alloc_chain": {
+   "intent": "ALLOC then persistent reuse (allocate + reused x2)",
+   "steps": 3,
+   "start": "20c0f41ece7e3e3f",
+   "end": "406834d272eef4be",
+   "recovery_ok": true,
+   "checker_status": "PASS",
+   "slot_count": 3,
+   "gate_triggers": 0
+  },
+  "A_alloc_deny": {
+   "intent": "ALLOC denial when node count >= capacity",
+   "steps": 1,
+   "start": "98ead812b1e4ae11",
+   "end": "eade33e4a7468217",
+   "recovery_ok": true,
+   "checker_status": "PASS",
+   "slot_count": 1,
+   "gate_triggers": 0
+  },
+  "A_write": {
+   "intent": "WRITE to pending (non-live) child then WRITE self",
+   "steps": 2,
+   "start": "8b537b368e68d3e1",
+   "end": "801ccdb8ca74e091",
+   "recovery_ok": true,
+   "checker_status": "PASS",
+   "slot_count": 2,
+   "gate_triggers": 0
+  },
+  "A_write_fault_soft": {
+   "intent": "WRITE to absent child -> fault then soft recovery",
+   "steps": 1,
+   "start": "5eda14d9cdf4351f",
+   "end": "7c0fef30f9f8c88b",
+   "recovery_ok": true,
+   "checker_status": "PASS",
+   "slot_count": 1,
+   "gate_triggers": 0
+  },
+  "A_source": {
+   "intent": "READ address (=ptr) vs LOAD immediate address (!=ptr); reg_source",
+   "steps": 2,
+   "start": "b95ebf2d5ef3f623",
+   "end": "12c9c504ae87e281",
+   "recovery_ok": true,
+   "checker_status": "PASS",
+   "slot_count": 2,
+   "gate_triggers": 0
+  },
+  "A_flow": {
+   "intent": "control-only NEXT / BRANCH(hit) / JUMP over flow_events",
+   "steps": 3,
+   "start": "8f515a70cad119de",
+   "end": "d62863f666a96c2c",
+   "recovery_ok": true,
+   "checker_status": "PASS",
+   "slot_count": 3,
+   "gate_triggers": 0
+  },
+  "A_seal_birth": {
+   "intent": "SEAL births a full non-live child, then RESEAL_IGNORED",
+   "steps": 2,
+   "start": "d4de75ea3c8ba35b",
+   "end": "613e3515179e1c57",
+   "recovery_ok": true,
+   "checker_status": "PASS",
+   "slot_count": 3,
+   "gate_triggers": 0
+  },
+  "N_a": {
+   "intent": "non-interference twin of A_write (must match A_write)",
+   "steps": 2,
+   "start": "f0ba3cbffa746d9d",
+   "end": "13e2a8860775e888",
+   "recovery_ok": true,
+   "checker_status": "PASS",
+   "slot_count": 2,
+   "gate_triggers": 0
+  }
+ },
+ "noninterference": {
+  "arm_a": "A_write",
+  "arm_b": "N_a",
+  "first_divergence": null,
+  "native_ledgers_equal": true,
+  "end_checkpoint_equal": true,
+  "end_checkpoint_sha_a": "801ccdb8ca74e091eeecbeb4c60fc8acdd601cc0529c517a25b4a456891c9434",
+  "end_checkpoint_sha_b": "13e2a8860775e8885c15d5751d7a15f01fee5c122c2091f56418ad6e1f3bb60f",
+  "noninterference_ok": true,
+  "note": "same fixture + frozen tape + uid scheduler + fixed seed -> must be identical modulo the observer run_id field"
+ },
+ "negatives": {
+  "baseline_good": {
+   "rejected": false,
+   "status": "PASS"
+  },
+  "duplicate_slot": {
+   "rejected": true,
+   "status": "FAIL"
+  },
+  "missing_field": {
+   "rejected": true,
+   "status": "OPEN"
+  },
+  "wrong_gate_digest": {
+   "rejected": true,
+   "status": "FAIL"
+  },
+  "inflation_duplicate": {
+   "rejected": true,
+   "status": "FAIL"
+  },
+  "false_dynamic_release": {
+   "rejected": true,
+   "status": "OPEN"
+  },
+  "over_budget": {
+   "rejected": true,
+   "status": "FAIL"
+  },
+  "derived_as_direct": {
+   "rejected": true,
+   "status": "FAIL"
+  },
+  "identity_mismatch": {
+   "rejected": true,
+   "status": "FAIL"
+  }
+ },
+ "recovery": {
+  "per_arm": {
+   "A_alloc_chain": true,
+   "A_alloc_deny": true,
+   "A_write": true,
+   "A_write_fault_soft": true,
+   "A_source": true,
+   "A_flow": true,
+   "A_seal_birth": true,
+   "N_a": true
+  },
+  "all_ok": true,
+  "note": "start checkpoint restored into a fresh pool and recaptured; payload equality checked. Zero extra machine step."
+ },
+ "dynamic_gate": {
+  "any_trigger": false,
+  "actual_dynamic_release": "NOT_REACHED",
+  "gate_order_with_trigger": "NOT_REACHED",
+  "note": "no gate seed/preimage searched; trigger only if frozen physics produced it naturally in the fixed fixtures"
+ },
+ "overall_ok": true,
+ "resynthesis": {
+  "zero_machine_step": true,
+  "note": "actual_source_address/read_success recomputed from recorded raw_op/effective_arg/ptr_pre; no step and no fetch",
+  "slots": 17
+ }
+}

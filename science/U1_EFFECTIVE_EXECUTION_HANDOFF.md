@@ -1,0 +1,8 @@
+# E6-U1-SEMANTICS — C交付 / READY
+2026-12-09；角色C；实际开工HEAD `358d93641afbf9c67502c00361beadb36624b7ba`；当前任务§53，HANDOFF blob 3c0bc76daa85ba25b9983606a55b4a2c89c26c80。AGENTS/README/CHARTER/CURRENT/HANDOFF已读；PR#1开工时open/draft/未合并，head一致。未修改管理入口。
+成果：[U1_EFFECTIVE_EXECUTION_CONTRACT.json](U1_EFFECTIVE_EXECUTION_CONTRACT.json)；提交 `4697819318dca420ff61c1e96b7523b9c390430b`；blob `be010d33f53e905b5cf0bb7cd6741283c7d0183d`；已逐字回读。继承v1.2阶段契约 c9a4c7ad29771e165503d97969a4fd2aa6d8b6aa、B原则 eb243fc74853d769a27ee2afc63e0ea03cdf244c、D审计 41af4658a5606f70d40961337fa42a3f63e7b0ed。实际读取16个冻结源文件及现有phase_observer、接口README、verify_base；源blob逐项列于JSON。不是119项字节验证。
+- FACT_STATIC：81原字唯一、9类op每类9操作数，实际静态生成并执行7项JS断言（含9类操作契约），没有调用机器ISA或原生fetch。NEXT归一化非幂等：1001→1002，1002→1010，1010→1000；必须每次从原字独立解码，不能二次归一化。真实fetch可能扩租约；默认LocalFlow直接记录NEXT/BRANCH/JUMP，普通指令经TraceCombined，原始ALLOC reuse不进入Pool普通分配。来源记录与真实读取地址/成功分账；op1/6失败后仍可能更新记录，LOAD即时地址与ptr不同，native actual_read仅为固定记录谓词。出生后父写子合法但新生不在已冻结runnable列表。门全批先ISA；满填失活不是关系删除；无触发不能认证触发顺序。详见9类操作分支、阶段、关系、证据字段、失败门禁和验收向量。
+- CONDITIONAL：所有动态守卫和反例是精确默认MRO的源码分支语义，不是自然轨迹、原生调用实测或新因果证据。§52的52拍/53机会/28槽、24格租约、零新validated和零触发只作为继承D回归期望，不重跑。
+- OPEN：119源原字节、实际81词隔离取指对照、完整门前像/动态拒写/实际来源及部分失败封存、新观察非干扰、CSV增量恢复仍由Codex/D按授权验证；旧OPEN不宣称解决。零机器拍、零恢复、零额外机器fetch、零反事实、零输入搜索。没有新数学义务：现有数学足以支持本有限静态语义表，不要求B证明自然可达。
+- 下一角色 **Codex READY**（不是科学PASS）：按同一HANDOFF预授权，先协议及预算提交回读，再实现独立只读接口及验证器、≤81隔离fixture fetch、≤128总step尝试含配对/失败/续算、每臂≤16且≤8臂。优先复用现有接口与verify_base；不得把派生值冒充直接，禁止修补旧13拍示例或搜索输入/门前像。可按JSON字段选择最小可维护的schema实现；本C自主决定以单一JSON显式表+规则文本/枚举交付，不添加新的执行DSL或平台。实现不应将规则文本直接eval；原生观察及独立测试优先。若证据覆盖不足标OPEN/NOT_REACHED，重大反证/预算/物理变动返回A。
+科学边界：原U1冻结，组织生成物理未验收，8阶局部阳性保持、9未通过、10未证。无新增科学阶梯裁决；不改CURRENT/HANDOFF、冻结物理、旧证据或合并PR。

@@ -1,0 +1,42 @@
+{
+  "input_commit": "0fba4e853750f61f6f278e591451beb67e955c57",
+  "matrix_rows": [
+    "old_edge_not_retained",
+    "old_edge_retained"
+  ],
+  "matrix_cols": [
+    "new_edge_false",
+    "new_edge_true"
+  ],
+  "matrix": [
+    [
+      12,
+      3
+    ],
+    [
+      1,
+      0
+    ]
+  ],
+  "funnel_sum": 290,
+  "source_structural_cases": 6,
+  "rerouted_but_active": [
+    {
+      "t": 3079,
+      "i": 1,
+      "d": 0,
+      "e": 2,
+      "g_d_t": 2,
+      "copy_value": 1,
+      "t1_donor_d": 1,
+      "t1_g_d": 1,
+      "t1_donor_i": 2,
+      "t1_g_i": 1,
+      "t1_entry_r_i": 1,
+      "donor_persists": false,
+      "i_new_active_route": true
+    }
+  ],
+  "new_machine_steps": 0,
+  "boundary": "Recomputed from submitted JSON, not raw state stream. Structural proof only; no natural reachability or causal claims."
+}

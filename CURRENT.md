@@ -1,5 +1,5 @@
 # ASM 科研总路线与累积知识（CURRENT）
-更新：2026-12-09 · §66。唯一当前科学认识与任务入口；完整历史见[§1—57旧CURRENT固定版本](https://github.com/www51cy/chatgpt_asm/blob/e9c01e569ca978ab448579cbac22a5015d9c500c/CURRENT.md)、[详细裁决](decisions/U1_FUTURE_STATE_CLOSURE.md)、[执行约束](AGENTS.md)、[章程](CHARTER.md)。工作分支 engineering/e1-e2-u1-matrix-contract，Draft PR #1 未合并。旧CURRENT 88276字符保留在Git，不再把历史流水账当当前状态。以下是A实际可得范围的首次综合，非全历史重新认证。
+更新：2026-12-09 · §67。唯一当前科学认识与任务入口；完整历史见[§1—57旧CURRENT固定版本](https://github.com/www51cy/chatgpt_asm/blob/e9c01e569ca978ab448579cbac22a5015d9c500c/CURRENT.md)、[详细裁决](decisions/U1_FUTURE_STATE_CLOSURE.md)、[执行约束](AGENTS.md)、[章程](CHARTER.md)。工作分支 engineering/e1-e2-u1-matrix-contract，Draft PR #1 未合并。旧CURRENT 88276字符保留在Git，不再把历史流水账当当前状态。以下是A实际可得范围的首次综合，非全历史重新认证。
 
 ## 1. 北极星、当前能力与坐标
 固定元法则、持续输入与资源，规则等于内容；机器自己形成、保持、复用、重组有效加工方式，改变后继生成条件，最终开放进化。先机器后谱系；工程构造→真实计算→科学→数学→继承性工程发展。U1 G14J historical-bootstrap-path-b（source pin 510d1520f）唯一主动冻结基座；L567/D222/G1-C4独立冻结归档、仅明确假设对照。不跨基座/profile拼接，不将冻结视为永远正确。
@@ -56,5 +56,8 @@
 |RM4 一次授权、原子交接与有界停止|继承现有接口和V2实际授权链；A在有新科学决策时介入，管理更新以同一原子提交验证读回；通用门禁与WN1反例已确立停止，不追加第三版或以模拟PASS替代真实入口|§53—58；后继检验：实际复用既有程序/约束，不重复建设，并在失败后真正改变研究路线|
 方法复用记在实际裁决或成果中的证据链接，不新增流水账。下一次A处理当前任务结果时，须实际消费RM1（历史原件与已知缺口）及RM3（知识如何进入下一机器构造），给出因此改变的科学决定；如果仅回读仓库、转派任务或重复上述原则，不算方法复用成功。方法必须能在后来不同任务重新执行，而非依赖本次对话中的提醒。无法完成时标实际阻塞，不承诺自动执行或能力永久不变。
 
-## 7. 当前裁决：§66 NATIVE-RULE-RELAY 限定结项
+## 7. 上轮裁决：§66 NATIVE-RULE-RELAY 限定结项
 继承§65 [固定CURRENT](https://github.com/www51cy/chatgpt_asm/blob/1181fde21d40c9dcad2a05e4d24a09b8973b8a73/CURRENT.md)，Codex [实际结果](artifacts/U1_FUTURE_STATE_CLOSURE/native_rule_relay/RESULT.md) 输入提交 0fba4e853750f61f6f278e591451beb67e955c57：固定UID1 t=2246..3338，290非同值复制候选，2封存不符、272供体不活跃、15旧边不保持、1无新边、0联合见证。A复核JSON矩阵[[12,3],[1,0]]；3079旧区仍活跃但供体改变，不代表功能保持。A源数学证明：复制i的q_i[0]=0使h_i=0；活跃供体d必须读取唯一第三段e；若d继续同一边而i改选非空新供体，二者必同读e，注入值相等。本拍预混合快照/旧r决定读取与复制，旧加工结果本身不直接进入新规则；并行同源不是加工结果接力。具体[裁决与边界](artifacts/U1_FUTURE_STATE_CLOSURE/native_rule_relay/MANAGER_66.md)、[A复算结果](artifacts/U1_FUTURE_STATE_CLOSURE/native_rule_relay/evidence/manager_66.json)。§65按预注册结项，不扩窗、不换判据、不造新物理、不自动转派。A未重解压原始流、未独立复跑Codex、未新增机器拍；原始包身份、版本及全机因果OPEN。§64自写候选关闭、旧预算撤销不变。RM1/RM3实际消费B正规形/生成桥及失败事件，排除以同源并行为递归积累的构造依据。当前唯一A，暂无新合格实验/候选（NO_NEW_INCREMENT for new task），继续整体科研方向研究；9a有限、9b/10未过。
+
+## 8. 当前裁决：§67 RESULT-RELAY
+独立候选源码及48格契约已提交，实际A有限代数枚举531441组、52488旧贡献桥对照、0反例；非新增模式1417176检查。新增模式使用旧T=r=2消费邻区原生完成结果，更新c6及T，其他42格保持。原生活跃区本拍不被新增阶段直接改写，不证明全机能力保持。不同固定候选元法则，不改冻结U1；局部运算有成本。详见[裁决与限定授权](artifacts/U1_FUTURE_STATE_CLOSURE/result_relay/MANAGER.md)、[当前交接](artifacts/U1_FUTURE_STATE_CLOSURE/result_relay/HANDOFF.md)。下一角色Codex有限工程验证→D独立审查→A决定自然比较；Python套件未实跑、零新增机器拍，9b/10未证。§66结项及其他停止路线不变。

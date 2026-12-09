@@ -1,2 +1,2 @@
-# §66 NATIVE-RULE-RELAY — CLOSED / NOT_IDENTIFIABLE
-A输入HEAD 0fba4e853750f61f6f278e591451beb67e955c57；[§65原授权固定版本](https://github.com/www51cy/chatgpt_asm/blob/1181fde21d40c9dcad2a05e4d24a09b8973b8a73/artifacts/U1_FUTURE_STATE_CLOSURE/HANDOFF.md)。[Codex结果](native_rule_relay/RESULT.md)；[A裁决](native_rule_relay/MANAGER_66.md)；[A实际复算](native_rule_relay/evidence/manager_66.json)。0联合见证，限定结项。三区共同旧新路由若满足原判据必同源并行，不等于旧加工结果形成新机制。3079重组不升级因果。当前唯一A：没有新计算授权，不自动转派、不扩窗、不改判据、不修改冻结U1、不恢复自写候选或旧runner。9a有限、9b/10未证。保留所有既有资产和OPEN。PR draft，不合并。
+# §67 RESULT-RELAY
+Current task [handoff](result_relay/HANDOFF.md). Prior §66 closed; [fixed prior handoff](https://github.com/www51cy/chatgpt_asm/blob/46bc011fb82afa8da3d8ae64ba83b4e59473bcee/artifacts/U1_FUTURE_STATE_CLOSURE/HANDOFF.md).

@@ -1,0 +1,32 @@
+{
+  "authz_id": "WN1-NATURAL-ORG-2026-12",
+  "budget": {
+    "additional_machine_steps": 0,
+    "founders": 1,
+    "instances": 1,
+    "max_live_opportunities": 180000,
+    "max_step_attempts": 60000
+  },
+  "files": {
+    "input_tape": "5878da354a3d0cc1c78ae19c5b3e281b474aff7c63e2eab971746e2f5a082804",
+    "manifest": "a4f77c30aaafb26f3150bbdffed8cfccc996860280fbd0614de6069c4ee40727",
+    "protocol": "fe38d1e0c0af66273a5a213690f8889119cc8121d193087b79ff93c649550612",
+    "runner": "ac8fe6e52109ee7e8f618d4124cde8916a4133c785b9ac21b60767a316876b28"
+  },
+  "input_sha256_utf8": "5878da354a3d0cc1c78ae19c5b3e281b474aff7c63e2eab971746e2f5a082804",
+  "note": "Content-hash pre-registration binding. run_wn1.py re-hashes the four files at startup and refuses (BLOCKED) on any change. D READY_TO_RUN binds to this exact pre-registration; any post-freeze edit requires returning to A.",
+  "physics": {
+    "budget": 60000,
+    "capacity": 3,
+    "engine": "BootstrapPool",
+    "initial_program": "00000000000000000000000000000000000000000000",
+    "initial_state": "000000000000000000000000000000000000000000000000",
+    "input_law": "historical",
+    "reference": false,
+    "source_pin": "510d1520f",
+    "step_fn": "asm_core._bootstrap.state.candidate_step",
+    "ttl": 20000
+  },
+  "run_dir": "/root/chatgpt_asm/artifacts/U1_FUTURE_STATE_CLOSURE/wn1/run",
+  "task": "WN1"
+}

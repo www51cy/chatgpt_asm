@@ -1,0 +1,108 @@
+{
+  "scope": "pure finite projection of the fixed source formulas and static contract, not actual machine steps or global equivalence",
+  "jump_by_reg": [
+    {
+      "reg": 0,
+      "contexts": 11,
+      "target_counts": [
+        9
+      ],
+      "retained_target_counts": [
+        9
+      ],
+      "same_word_edges": 99
+    },
+    {
+      "reg": 1,
+      "contexts": 11,
+      "target_counts": [
+        9
+      ],
+      "retained_target_counts": [
+        7
+      ],
+      "same_word_edges": 0
+    },
+    {
+      "reg": 2,
+      "contexts": 11,
+      "target_counts": [
+        9
+      ],
+      "retained_target_counts": [
+        7
+      ],
+      "same_word_edges": 0
+    }
+  ],
+  "jump_union_count_by_pc": [
+    11
+  ],
+  "next_raw_aliases": [
+    {
+      "effective_arg": 0,
+      "raw_words": [
+        "1000",
+        "1010",
+        "1020"
+      ],
+      "data_trit_offset": 2,
+      "data_values": [
+        0,
+        1,
+        2
+      ],
+      "effective_words": [
+        "1000"
+      ]
+    },
+    {
+      "effective_arg": 2,
+      "raw_words": [
+        "1001",
+        "1011",
+        "1021"
+      ],
+      "data_trit_offset": 2,
+      "data_values": [
+        0,
+        1,
+        2
+      ],
+      "effective_words": [
+        "1002"
+      ]
+    },
+    {
+      "effective_arg": 3,
+      "raw_words": [
+        "1002",
+        "1012",
+        "1022"
+      ],
+      "data_trit_offset": 2,
+      "data_values": [
+        0,
+        1,
+        2
+      ],
+      "effective_words": [
+        "1010"
+      ]
+    }
+  ],
+  "observed": {
+    "completed_steps": [
+      68488,
+      43340
+    ],
+    "births": [
+      7,
+      2
+    ],
+    "candidate_shifted": 9360,
+    "candidate_jump": 9452,
+    "shifted_fraction": 0.9902666102412188,
+    "unused_completed_step_budget": 25148
+  }
+}

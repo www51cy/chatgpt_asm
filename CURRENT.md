@@ -1,5 +1,5 @@
 # ASM 科研总路线与累积知识（CURRENT）
-更新：2026-12-09 · §59。唯一当前科学认识与任务入口；完整历史见[§1—57旧CURRENT固定版本](https://github.com/www51cy/chatgpt_asm/blob/e9c01e569ca978ab448579cbac22a5015d9c500c/CURRENT.md)、[详细裁决](decisions/U1_FUTURE_STATE_CLOSURE.md)、[执行约束](AGENTS.md)、[章程](CHARTER.md)。工作分支 engineering/e1-e2-u1-matrix-contract，Draft PR #1 未合并。旧CURRENT 88276字符保留在Git，不再把历史流水账当当前状态。以下是A实际可得范围的首次综合，非全历史重新认证。
+更新：2026-12-09 · §60。唯一当前科学认识与任务入口；完整历史见[§1—57旧CURRENT固定版本](https://github.com/www51cy/chatgpt_asm/blob/e9c01e569ca978ab448579cbac22a5015d9c500c/CURRENT.md)、[详细裁决](decisions/U1_FUTURE_STATE_CLOSURE.md)、[执行约束](AGENTS.md)、[章程](CHARTER.md)。工作分支 engineering/e1-e2-u1-matrix-contract，Draft PR #1 未合并。旧CURRENT 88276字符保留在Git，不再把历史流水账当当前状态。以下是A实际可得范围的首次综合，非全历史重新认证。
 
 ## 1. 北极星、当前能力与坐标
 固定元法则、持续输入与资源，规则等于内容；机器自己形成、保持、复用、重组有效加工方式，改变后继生成条件，最终开放进化。先机器后谱系；工程构造→真实计算→科学→数学→继承性工程发展。U1 G14J historical-bootstrap-path-b（source pin 510d1520f）唯一主动冻结基座；L567/D222/G1-C4独立冻结归档、仅明确假设对照。不跨基座/profile拼接，不将冻结视为永远正确。
@@ -22,7 +22,7 @@
 |K5 多机制联合|NL54-R P11析因非加性、背景依赖；NL71整格必要与首READ输出必要分离；[R5B数学](mathematics/NL54_R5B_HISTORICAL_CONTRIBUTION.md)功能保持/灭失/替换与积累条件|匹配背景对照限制，不证明P11特异性；共同出现或同值保持不等于共同因果。旧A与新B须同一合法生产路径|
 |K6 资源与真实生产端口|[原生跨代C](science/U1_NATIVE_CROSS_GENERATION_FUNCTION.md)、[组织D](science/U1_ORGANIZATION_FORMATION_AUDIT.md)：同父两次生产(8132/11586)，后继89格加工、无live终止；213来源独立核对，197/202 LOAD子写同一来源；四READ先被BRANCH消费再覆盖；[生产不变量](mathematics/U1_PRODUCTION_REACHABILITY_INVARIANTS.md)、[有限控制](mathematics/U1_NATIVE_CONTROL_REACHABILITY.md)期限槽下界与有序可达|无新validated不推出生产必失败；资源释放时可能无WRITE端口；有限观测不能当全未来不可达，三孔/延寿/旧轨迹扩窗已停|
 |K7 整体未来有效状态与贡献闭包|[未来闭包](mathematics/U1_FUTURE_STATE_CLOSURE_REACHABILITY.md)限定定理、残余允许语言等价；[组织发展原则](mathematics/U1_ORGANIZATION_DEVELOPMENT_PRINCIPLES.md)生成桥D1、形成D2、旧新共同可达、第二递归周期；[阶段契约](science/U1_PHASE_STATE_CONTRACT.json)实际状态层与父代出生后写|纯观察历史与有效动态状态须分开；当前语义等价≠未来等价，局部关系消失不能替代完整闭包；旧证明修正及独立审计范围继承旧CURRENT §19—34|
-|K8 新机器发展与能力继承|允许独立候选，须基于已验证端口/约束、真实资源及可辨别消费者，比较冻结基座|PGL主替换等旧失败按历史待核；§51人工13拍路径未闭合、1002归一化错误；不得以外部预装学习、功能终点、关系标签或修例成功代替内生生成。新候选未批准|
+|K8 新机器发展与能力继承|允许独立候选，须基于已验证端口/约束、真实资源及可辨别消费者，比较冻结基座|PGL主替换等旧失败按历史待核；§51人工13拍路径未闭合、1002归一化错误；不得以外部预装学习、功能终点、关系标签或修例成功代替内生生成。§60独立候选已实现待验收|
 
 ## 3. 早期历史研究：已知线索不等于本次原件验收
 本节依据历史会话检索及《粘贴的文本 (1)(2).txt》；后者记载G14相关七包曾解包、CRC和部分SHA核验，但本次未取得那些原始报告。以下均标REPORTED，不能跨45态/48态候选/U1/L567/CEG等拼接。
@@ -32,7 +32,7 @@
 |B26T/B27T/B28T/B29T|45态可写T、内容↔拓扑反馈；隔离后拓扑差异不独立保持的旧纠偏；对称性/同余|不要把内生路由本身当新发现；原始条件与数学范围待取|
 |B56T—B60T|48态规则带候选及人为复制原语的有限传递|不能并入45态原生证据；复制不等于组织遗传|
 |M52-B/M52-D、M53-A/B/C|旧记录16条续算、5自然写中4次后继拓扑改变；资源增加不保证发展；访问失联及哈希生成条件差异|先核版本、原始对照、负证；不先验宣称哈希门/TTL为根因|
-|CEG2 C/E及L2；RC15/RC16|历史功能参与新机制形成/联合组织；跨代加工及功能复用|当前原始因果报告待迁入，不能视为U1同一自然链闭合|
+|CEG2 C/E及L2；RC15/RC16|历史功能参与新机制形成/联合组织；跨代加工及功能复用|关键C/E及L2原始报告已恢复，不能视为U1同一自然链闭合|
 |L567/D225|历史自然生产/继续生产，独立基座；[E2D](artifacts/E2D_L567/REPORT.md)指定profile 5切点恢复到同一自然终点|不将工程复算当递归积累；其他版本及自然证据待核|
 缺原件≠未研究。已知精确归档名、定位及优先级见[§58裁决](decisions/U1_FUTURE_STATE_CLOSURE.md)与[当前HANDOFF](artifacts/U1_FUTURE_STATE_CLOSURE/HANDOFF.md)，不重复上传已存在的资料。
 
@@ -47,7 +47,7 @@
 在同一合法自然历史中，旧的可辨别有效功能A的实际贡献进入新B形成，B形成后A仍有效且A/B共同参与实际生产，后继再次保留并生成新的可辨别贡献。形成桥、后继实际消费、旧新共同生产和下一递归周期须分账；可分离匹配因果及恢复条件须实际成立，不能以同类关系计数、代码字、材料值、出生数、更多资源、反事实植入代替。未识别不等于全域不可达。工程可提出独立候选以继承和发展已知能力，但不能以改变元法则追求预设终点；比较历史候选及反证后才决定。每个新任务须用已有能力解决新缺口，并说明阳性/阴性各自改变何种科研决定。没有决策增量，NO_NEW_INCREMENT，结束而不转给下一角色。
 
 ## 6. 科研方法资产：从历史结论到下一轮实际工作
-本表原位维护，区别RECORDED（已提取、未验证新轮次复用）、REUSED（有后续不同问题的实际应用证据）、REJECTED（有反证）；复用效果不得凭自评升级。所有条目当前均为RECORDED，已有案例只为来源，不是新会话复用验收。
+本表原位维护，区别RECORDED（已提取、未验证新轮次复用）、REUSED（有后续不同问题的实际应用证据）、REJECTED（有反证）；复用效果不得凭自评升级。方法初始登记为RECORDED。§60已实际复用矩阵运算和CSV，工程化反馈已产生候选代码；尚不能宣称稳定跨会话能力或候选成功。
 |方法|适用时的实际动作与停止条件|来源及后继检验|
 |---|---|---|
 |RM1 历史先验消重|先按科学命题检索K1—K8及相关历史原件，把已经解决的现象作为前提；只有新增命题和可改变决策的反证才启动。缺关键历史原件先有限定位，不宣称首次发现|§57重复问题→§58知识综合；后继检验：新任务实际引用前例并改变/排除重复方案|
@@ -56,6 +56,7 @@
 |RM4 一次授权、原子交接与有界停止|继承现有接口和V2实际授权链；A在有新科学决策时介入，管理更新以同一原子提交验证读回；通用门禁与WN1反例已确立停止，不追加第三版或以模拟PASS替代真实入口|§53—58；后继检验：实际复用既有程序/约束，不重复建设，并在失败后真正改变研究路线|
 方法复用记在实际裁决或成果中的证据链接，不新增流水账。下一次A处理当前任务结果时，须实际消费RM1（历史原件与已知缺口）及RM3（知识如何进入下一机器构造），给出因此改变的科学决定；如果仅回读仓库、转派任务或重复上述原则，不算方法复用成功。方法必须能在后来不同任务重新执行，而非依赖本次对话中的提醒。无法完成时标实际阻塞，不承诺自动执行或能力永久不变。
 
-## 7. 历史原件继承及当前唯一任务
-[七包原文与索引](artifacts/U1_FUTURE_STATE_CLOSURE/knowledge_recovery/RESULT.md)已恢复，历史实验REPORTED；M52-D/B/G14原件及M53A DATA仍缺。B26T有限拓扑反馈、CEG2-C/E因果生成但同一程序字替换（E路径非终端SCC且不可达终端生产SCC）、L2-K边际与联合能力不等价、M53A全27拓扑/15指令类别无积累直接证据，排除重复研究普通规则变化或资源数量。A实际[首拍差分程序](artifacts/U1_FUTURE_STATE_CLOSURE/knowledge_recovery/analyze_m52b.mjs)与[数值结果](artifacts/U1_FUTURE_STATE_CLOSURE/knowledge_recovery/m52b_first_step_analysis.json)：M52B两环境交互e6+e42、T单改首拍仅42，非门/拓扑因果分离；自然shuffle none两连续出生64702/68244，程序差8地址，不证明功能积累。
-当前§59 M52B-RETENTION：Codex直接使用已解包原自然shuffle51042 none后缀与原生账本，检验UID6旧有效角色在新角色形成后是否实际共同参与UID7生产，复用现有程序，交小型可运行分析及证据表。固定唯一历史，不再扫谱系、无机器step/fetch/恢复/反事实、新运行授权为零。无可分离候选即NOT_IDENTIFIABLE；结果回A亲自裁决新因果或独立候选，不调度额外角色。详见[HANDOFF](artifacts/U1_FUTURE_STATE_CLOSURE/HANDOFF.md)。U1冻结，历史profile分账；第9b、10仍未证。
+## 7. 当前科研任务：§60 REGISTER-RELATIVE-JUMP
+[七包历史原件](artifacts/U1_FUTURE_STATE_CLOSURE/knowledge_recovery/RESULT.md)保留；M52-D/B/G14原件、M53A DATA未得。§59 [M52B-RETENTION](artifacts/U1_FUTURE_STATE_CLOSURE/m52b_retention/RESULT.md)限定结项NOT_IDENTIFIABLE：UID6观测7个PC、28程序格跨三边界不变，205次程序区实际READ→WRITE检查报告阳性；差异8格只落在UID6未取指区，不证明全未来死代码或功能中性；UID7未取指、状态区新角色未证；四臂NONE，不扩扫。A实际复用既有GF3及CSV运算得[差分投影](artifacts/U1_FUTURE_STATE_CLOSURE/m52b_retention/evidence/manager_projection.json)秩2→0（观测取指支撑），四项本地纯测试通过。
+§60独立候选[RegisterRelativeJumpPool](engineering/candidates/u1_register_jump.py)，固定三态物质、内存、资源、状态律、输入、门及其余ISA不变，仅JUMP相对位移使用已有reg高位： (pc+1+arg+9reg)%11，None按0。依据是既有局部控制闭集定理与自然见证中已表达代码和未消费差异分离；不是证明该结构导致积累失败，不保证复制保持。无预装功能、目标地址、额外调用、历史选择器或观察标签；工程独立profile，不修改冻结U1，不注册主基座。纯算术实现测试已运行；候选真实引擎/CSV/checkpoint和继承测试加入既有CI，待真实运行结果。
+[HANDOFF](artifacts/U1_FUTURE_STATE_CLOSURE/HANDOFF.md)给出同一候选的有界发展链：Codex复用候选/现有接口、确认源及原始输入、通过测试→D绑定实际实现审查→一次有界共同环境自然比较→C解释→B只对新数学义务→D验收→A裁决。不能为PASS改目标、扩大诊断或换输入；失败结项。第9b/10未通过，无新自然演化证据。

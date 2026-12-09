@@ -35,6 +35,11 @@ jobs:
       - name: Verify mirrored frozen source, interfaces, mathematics and five-cut CSV checkpoint replay
         run: python tools/verify_g14j_e4i.py
 
+      - name: Verify independent register-jump candidate fixtures and inherited matrix evidence
+        env:
+          PYTHONPATH: mathematics:engineering/interfaces:bases/U1/G14J/source
+        run: python -B -m unittest -v engineering.candidates.test_register_jump engineering.candidates.test_register_jump_pool
+
   l567-frozen-profile:
     name: Frozen L567 D222 G1-C4 / Python 3.13.5
     runs-on: ubuntu-24.04

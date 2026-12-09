@@ -1,5 +1,5 @@
 # ASM 科研总路线与累积知识（CURRENT）
-更新：2026-12-09 · §68。唯一当前科学认识与任务入口；完整历史见[§1—57旧CURRENT固定版本](https://github.com/www51cy/chatgpt_asm/blob/e9c01e569ca978ab448579cbac22a5015d9c500c/CURRENT.md)、[详细裁决](decisions/U1_FUTURE_STATE_CLOSURE.md)、[执行约束](AGENTS.md)、[章程](CHARTER.md)。工作分支 engineering/e1-e2-u1-matrix-contract，Draft PR #1 未合并。旧CURRENT 88276字符保留在Git，不再把历史流水账当当前状态。以下是A实际可得范围的首次综合，非全历史重新认证。
+更新：2026-12-09 · §69。唯一当前科学认识与任务入口；完整历史见[§1—57旧CURRENT固定版本](https://github.com/www51cy/chatgpt_asm/blob/e9c01e569ca978ab448579cbac22a5015d9c500c/CURRENT.md)、[详细裁决](decisions/U1_FUTURE_STATE_CLOSURE.md)、[执行约束](AGENTS.md)、[章程](CHARTER.md)。工作分支 engineering/e1-e2-u1-matrix-contract，Draft PR #1 未合并。旧CURRENT 88276字符保留在Git，不再把历史流水账当当前状态。以下是A实际可得范围的首次综合，非全历史重新认证。
 
 ## 1. 北极星、当前能力与坐标
 固定元法则、持续输入与资源，规则等于内容；机器自己形成、保持、复用、重组有效加工方式，改变后继生成条件，最终开放进化。先机器后谱系；工程构造→真实计算→科学→数学→继承性工程发展。U1 G14J historical-bootstrap-path-b（source pin 510d1520f）唯一主动冻结基座；L567/D222/G1-C4独立冻结归档、仅明确假设对照。不跨基座/profile拼接，不将冻结视为永远正确。
@@ -62,5 +62,8 @@
 ## 8. 上轮裁决：§67 RESULT-RELAY
 独立候选源码及48格契约已提交，实际A有限代数枚举531441组、52488旧贡献桥对照、0反例；非新增模式1417176检查。新增模式使用旧T=r=2消费邻区原生完成结果，更新c6及T，其他42格保持。原生活跃区本拍不被新增阶段直接改写，不证明全机能力保持。不同固定候选元法则，不改冻结U1；局部运算有成本。详见[裁决与限定授权](artifacts/U1_FUTURE_STATE_CLOSURE/result_relay/MANAGER.md)、[当前交接](artifacts/U1_FUTURE_STATE_CLOSURE/result_relay/HANDOFF.md)。下一角色Codex有限工程验证→D独立审查→A决定自然比较；Python套件未实跑、零新增机器拍，9b/10未证。§66结项及其他停止路线不变。
 
-## 9. 当前裁决：§68 RESULT-RELAY
+## 9. 上轮裁决：§68 RESULT-RELAY
 Codex有限真实工程验证与D独立数学/身份审查已交付；限定工程接受，累计工程预算NOT_CERTIFIED保留，不补跑。D固定mask可逆性不等于整机或功能保持。A明确承担独立新自然预算决策：一次双臂从开局比较，各68488尝试上限，总136976，旧封存输入、seed、cap3、TTL40000、widened blank44；零拍身份条件满足才开跑，先基座核对§60封存摘要，再候选。实际阶段结果及原生账本封存，失败即停，不补跑、不干预、不扩窗。详见[§68裁决](artifacts/U1_FUTURE_STATE_CLOSURE/result_relay/MANAGER_68.md)和[交接](artifacts/U1_FUTURE_STATE_CLOSURE/result_relay/HANDOFF.md)。当前Codex→C→D→A；9b/10未证，冻结U1不变。
+
+## 10. 当前裁决：§69 RESULT-RELAY结项
+[实际自然计算](artifacts/U1_FUTURE_STATE_CLOSURE/result_relay/RESULT68.md)、[C](science/RESULT_RELAY/NATURAL_68_C.md)、[D](science/RESULT_RELAY/NATURAL_68_D.md)及[A裁决](artifacts/U1_FUTURE_STATE_CLOSURE/result_relay/MANAGER_69.md)：112383次记录尝试，基线复现§60，7 vs 1出生、共同窗3 vs1、候选无live，生产继承NEGATIVE。16091非零中继、5295局部桥、543实际门写条件对照、141程序改变，限定局部阳性，不等于新功能或生产因果。A实际归一统计见[evidence](artifacts/U1_FUTURE_STATE_CLOSURE/result_relay/evidence/manager69.json)。原观察摘要FAIL，D重新绑定原始流；工程累计预算NOT_CERTIFIED及恢复等OPEN保留。冻结U1继续主基座，候选保留不升级；未用24593尝试撤销，不补跑/调参。RM1/RM3：共享48格hash门使局部供体保持不等于生成条件保持；全未来有效状态普遍等价又排除新增可观察行为，下一构造须选择性能力保持契约，不预装目标。当前唯一A，无新增计算授权，不自动变体；9b/10未证。

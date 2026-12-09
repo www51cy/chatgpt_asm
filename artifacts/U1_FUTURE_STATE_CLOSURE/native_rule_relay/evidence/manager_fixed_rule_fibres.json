@@ -1,0 +1,450 @@
+{
+  "task": "§65 A fixed-boundary native state-law fibre calculation",
+  "input_head": "92ea5104303feac0e2c42be58df5e05f5ed334b4",
+  "source_blobs": {
+    "historical_state": "722d96759edaeddd51686809b99d261b1abdeff9",
+    "historical_law": "e40f71a107e5f806671a332a9c101afcc499863c",
+    "historical_input": "f1e25d8575714d5eaf9da4e199d9763e36a8b5e3",
+    "widened_state": "a3ebf1a6941a1c5194426bde01cd2ef34505e701",
+    "widened_law": "aebb826f74455c2204d183f8db722aac10e05191",
+    "widened_input": "969623bd45dfaeca0ca2b521d28b7c1bf75a9ba4"
+  },
+  "historical_checkpoint_blob": "be0936c7c562f125a505da0723d4a46e24b3e50f",
+  "widened": {
+    "states_blob": "7625bca6959f533e2bd2b684ce58535b2b47acd1",
+    "compressed_bytes": 5310657,
+    "decoded_bytes": 52481030,
+    "events_blob": "235f388e4c1b59fba046e0eb5171bc98bbcf1992",
+    "prefix_blob": "cd778cfb670bd7de3dac07b17213c4d62516ac33",
+    "prefix_scalars": 68488,
+    "gzip_crc_isize_ok": true,
+    "selected_ticks": [
+      2245,
+      2246,
+      2247
+    ]
+  },
+  "fixed_boundary_calculations": [
+    {
+      "profile": "historical",
+      "uid": 1,
+      "tick": 8133,
+      "input": "丙",
+      "state48": "002021202211022010100012020120021112100020101122",
+      "q": [
+        [
+          2,
+          2,
+          2,
+          0,
+          2,
+          0,
+          2,
+          1,
+          2,
+          0,
+          2,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          2,
+          2,
+          1,
+          0,
+          2,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          2,
+          2,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0
+        ]
+      ],
+      "T": [
+        1,
+        0,
+        1
+      ],
+      "r": [
+        1,
+        2,
+        2
+      ],
+      "donor": [
+        1,
+        null,
+        null
+      ],
+      "injection": [
+        0,
+        0,
+        0
+      ],
+      "copy": [
+        false,
+        false,
+        false
+      ],
+      "output48": "222020212020101010002210210000222000111010021122",
+      "Tnext": [
+        0,
+        2,
+        1
+      ],
+      "rnext": [
+        1,
+        2,
+        2
+      ],
+      "rule_inputs": 27,
+      "unique_outputs": 24,
+      "baseline_fibre": [
+        "120",
+        "122"
+      ],
+      "collision_fibres": [
+        [
+          "020",
+          "022"
+        ],
+        [
+          "120",
+          "122"
+        ],
+        [
+          "220",
+          "222"
+        ]
+      ],
+      "one_coordinate_differences": {
+        "102": [
+          46
+        ],
+        "112": [
+          46
+        ],
+        "120": [],
+        "121": [
+          34,
+          44,
+          47
+        ],
+        "222": [
+          45
+        ],
+        "022": [
+          45
+        ]
+      },
+      "sealed_end_match": null
+    },
+    {
+      "profile": "widened",
+      "uid": 1,
+      "tick": 2246,
+      "input": "A",
+      "state48": "202020100000122200021000202112002202212011211111",
+      "q": [
+        [
+          2,
+          0,
+          2,
+          2,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          2,
+          0,
+          1,
+          0
+        ],
+        [
+          2,
+          2,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          2,
+          2,
+          1,
+          1
+        ],
+        [
+          1,
+          2,
+          2,
+          1,
+          1,
+          0,
+          0,
+          2,
+          2,
+          0,
+          0,
+          2,
+          1,
+          2
+        ]
+      ],
+      "T": [
+        2,
+        1,
+        1
+      ],
+      "r": [
+        1,
+        1,
+        1
+      ],
+      "donor": [
+        2,
+        2,
+        0
+      ],
+      "injection": [
+        2,
+        2,
+        2
+      ],
+      "copy": [
+        false,
+        false,
+        false
+      ],
+      "output48": "202200011120102200022000221112211022200212220101",
+      "Tnext": [
+        2,
+        2,
+        0
+      ],
+      "rnext": [
+        1,
+        0,
+        1
+      ],
+      "rule_inputs": 27,
+      "unique_outputs": 27,
+      "baseline_fibre": [
+        "111"
+      ],
+      "collision_fibres": [],
+      "one_coordinate_differences": {
+        "101": [
+          46
+        ],
+        "110": [
+          34,
+          44,
+          47
+        ],
+        "112": [
+          34,
+          44,
+          47
+        ],
+        "121": [
+          20,
+          43,
+          46
+        ],
+        "211": [
+          6,
+          42,
+          45
+        ],
+        "011": [
+          6,
+          42,
+          45
+        ]
+      },
+      "sealed_end_match": true,
+      "trace": {
+        "tick": 2246,
+        "uid": 1,
+        "op": 1,
+        "arg": 1,
+        "pc": 0,
+        "ptr": 0,
+        "reg": 0,
+        "child": -1
+      },
+      "generic_writes": [],
+      "selfwrites": [],
+      "parent_program_writes": [],
+      "soft": []
+    },
+    {
+      "profile": "widened",
+      "uid": 1,
+      "tick": 2247,
+      "input": "B",
+      "state48": "202200011120102200022000221112211022200212220101",
+      "q": [
+        [
+          2,
+          0,
+          2,
+          1,
+          0,
+          0,
+          2,
+          0,
+          2,
+          0,
+          1,
+          2,
+          1,
+          0
+        ],
+        [
+          2,
+          2,
+          1,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          2,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          2,
+          1,
+          0,
+          1,
+          2,
+          0,
+          2,
+          2,
+          2,
+          2,
+          2,
+          0,
+          2
+        ]
+      ],
+      "T": [
+        2,
+        2,
+        0
+      ],
+      "r": [
+        1,
+        0,
+        1
+      ],
+      "donor": [
+        2,
+        2,
+        null
+      ],
+      "injection": [
+        2,
+        2,
+        0
+      ],
+      "copy": [
+        false,
+        false,
+        false
+      ],
+      "output48": "202100102012102210022000210012101202222202200021",
+      "Tnext": [
+        2,
+        0,
+        0
+      ],
+      "rnext": [
+        0,
+        2,
+        1
+      ],
+      "rule_inputs": 27,
+      "unique_outputs": 27,
+      "baseline_fibre": [
+        "101"
+      ],
+      "collision_fibres": [],
+      "one_coordinate_differences": {
+        "100": [
+          47
+        ],
+        "102": [
+          47
+        ],
+        "111": [
+          46
+        ],
+        "121": [
+          20,
+          43,
+          46
+        ],
+        "201": [
+          6,
+          42,
+          45
+        ],
+        "001": [
+          6,
+          42,
+          45
+        ]
+      },
+      "sealed_end_match": true,
+      "trace": {
+        "tick": 2247,
+        "uid": 1,
+        "op": 0,
+        "arg": 0,
+        "pc": 1,
+        "ptr": 0,
+        "reg": 2,
+        "child": -1
+      },
+      "generic_writes": [],
+      "selfwrites": [],
+      "parent_program_writes": [],
+      "soft": []
+    }
+  ],
+  "finding": "Widened receiver section1: (T1,r1)=(1,1) at 2246 -> (2,0) at 2247; donor2 and nonzero injection2 retained. Both natural baseline slots have no rule-copy guard. Different donor identity with same injection: r1 alternative 0 at 2246, 1 at 2247 changes only address46, not injected data or selector. Historical fixed-context r=120 and r=122 merge to identical 48 state-law output despite section2 route difference. No cross-profile causal claim.",
+  "method": "A fetched exact remote blobs, independently decoded gzip DEFLATE/CRC32/ISIZE, extracted only selected UID1 boundaries, transcribed the frozen local laws with JS BigInt, evaluated actual state law and all 27 rule triples per boundary. 81 distinct fixed-context inputs; no complete machine step, no engine import, no fetch/restore, no input search. Native Python reproduction entry prepared, not independently run.",
+  "boundary": "Historical output is deterministic reconstruction from actual checkpoint entry, no adjacent full output. Wide reconstructed outputs match actual sealed end-of-tick content; no raw per-phase q logs. Endpoint equality and empty listed gate/self/program-write streams do not certify every within-tick write or material version. Local rule substitutions are mathematical evaluations, not legal full-machine interventions or reachable state claims. A/B here are ASCII scalars on widened profile; differences of two histories cannot establish widened input superiority. No new production causal proof, no independent raw SHA256 rehash or historical archive validation."
+}

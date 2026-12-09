@@ -364,3 +364,6 @@ D实测预算账本四类反例、checker源码反例，E6-GATE-FIX整体FAIL，
 
 ## 56. WN1开工BLOCKED；一次最小核心科学证据纠偏（2026-12-09）
 D独立9/9外SHA及固定60000字符、64/63有效类通过；119独立原字节仍OPEN，现有runner将validated/leases写null，出生checkpoint、逐拍守卫/异常封存/执行身份未满足，D BLOCKED有效。零新增机器拍，原runner禁止运行。保留WN1唯一自然历史、原输入/物理/预算/AUTHZ_ID/运行目录，批准一次零拍任务专用证据采集纠偏wn1_v2，复用state_runtime/原生checkpoint/增量接口，不开发通用平台。Codex→D新准入（须独立119与精确新版绑定）→若READY_TO_RUN执行§55同一次自然run→C→D→A；若再次BLOCKED停回A，不自动第三版。完整授权见[§56裁决](decisions/U1_FUTURE_STATE_CLOSURE.md)与[HANDOFF](artifacts/U1_FUTURE_STATE_CLOSURE/HANDOFF.md)。科学8阶局部阳性、9a有限证据保持、9b未通过、10未证。U1冻结，L567归档。
+
+## 57. WN1暂停；内容规则与跨层加工组织（2026-12-09）
+D新版准入仍BLOCKED：8/8外SHA、8/119源独立字节，真实入口重复marker、关系删除非无损、原生连续性/异常/依赖绑定缺陷。撤销WN1条件性运行授权，零新增机器拍，不批准第三版，保留全部成果。A实读状态律及出生派生CSV：同程序两出生T/r为(101,122)/(001,202)，前者按固定守卫启用区0→供体1，后者无供体，非实际首拍或因果认证。研究实际内容选择/规则→跨区加工与rule更新→后继门/ISA/关系消费，不能预设保护pair是唯一组织。批准有限U1-RULE-BRIDGE，B→C→D→A，零机器计算/恢复/搜索，利用既有数学和有限已封存证据，产出可证伪条件或明确不可识别，不继续工程修补与旧历史扩窗。完整范围见[§57裁决](decisions/U1_FUTURE_STATE_CLOSURE.md)和[HANDOFF](artifacts/U1_FUTURE_STATE_CLOSURE/HANDOFF.md)。U1冻结，L567归档；8阶局部阳性、9a有限证据保持、9b未通过、10未证。

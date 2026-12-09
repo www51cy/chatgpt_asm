@@ -1,0 +1,437 @@
+{
+  "head": "cd63fee1d375e081e3efa8edb4b2a682e1f6f023",
+  "fixture_sha256": "d333eb9929b22bc2ad3a91a7c4397e77c55c52c75013c0aecbc59ce1c3dfc7e0",
+  "total_steps": 52,
+  "total_steps_cap": 52,
+  "total_uid_slots": 53,
+  "uid_slot_cap": 156,
+  "per_arm_steps": {
+    "P": 13,
+    "N1": 13,
+    "N2": 13,
+    "N3": 13
+  },
+  "criteria_table": {
+    "P": {
+      "C1_control": "PASS",
+      "C2_source": "PASS",
+      "C3_verify_consume": "NOT_REACHED",
+      "C4_full_release": "NOT_REACHED",
+      "C5_gate_order": "PASS",
+      "C6_reclaim_alloc": "NOT_REACHED",
+      "C7_old_control_subsequent": "NOT_REACHED",
+      "C8_new_veto": "NOT_REACHED"
+    },
+    "N1": {
+      "C1_control": "NOT_REACHED",
+      "C2_source": "PASS",
+      "C3_verify_consume": "NOT_REACHED",
+      "C4_full_release": "NOT_REACHED",
+      "C5_gate_order": "PASS",
+      "C6_reclaim_alloc": "NOT_REACHED",
+      "C7_old_control_subsequent": "NOT_REACHED",
+      "C8_new_veto": "NOT_REACHED"
+    },
+    "N2": {
+      "C1_control": "PASS",
+      "C2_source": "PASS",
+      "C3_verify_consume": "NOT_REACHED",
+      "C4_full_release": "NOT_REACHED",
+      "C5_gate_order": "PASS",
+      "C6_reclaim_alloc": "NOT_REACHED",
+      "C7_old_control_subsequent": "NOT_REACHED",
+      "C8_new_veto": "NOT_REACHED"
+    },
+    "N3": {
+      "C1_control": "PASS",
+      "C2_source": "PASS",
+      "C3_verify_consume": "NOT_REACHED",
+      "C4_full_release": "PASS",
+      "C5_gate_order": "PASS",
+      "C6_reclaim_alloc": "PASS",
+      "C7_old_control_subsequent": "NOT_REACHED",
+      "C8_new_veto": "NOT_REACHED"
+    }
+  },
+  "summaries": {
+    "P": {
+      "name": "P_positive_C_literal",
+      "step_calls": 13,
+      "end_next_tick": 13,
+      "start_checkpoint_sha": "24657eb3b45134e1865772afa9417d730060f12c26ffcdeb0d494611c0bee47c",
+      "end_checkpoint_sha": "f2f0568dc1e4b0c04407ee2d01992c86425cd1baaa36aaaf79b76d7809e6fcc8",
+      "end_restore_recapture_equal": true,
+      "derived_vs_direct": {
+        "mismatch": 0,
+        "phantom_trigger": 0,
+        "trigger_missing": 0,
+        "veto_mismatch": 0,
+        "triggered": 0,
+        "committed": 0,
+        "vetoed": 0,
+        "untriggered": 13
+      },
+      "seal_attempts": [
+        {
+          "tick": 4,
+          "uid": 0,
+          "status": "FAULT_SOFT_RECOVERED",
+          "birth_uid": null
+        }
+      ],
+      "criteria": {
+        "C1_control": {
+          "status": "PASS",
+          "evidence": "2 relative-control ops executed [3, 7]"
+        },
+        "C2_source": {
+          "status": "PASS",
+          "evidence": "reg_source recorded for read/load ops [1]; 1 source-producing executions"
+        },
+        "C3_verify_consume": {
+          "status": "NOT_REACHED",
+          "evidence": "no new validated pair; no program-band (ptr>=48) WRITE provenance; actual_read copy_checks 0"
+        },
+        "C4_full_release": {
+          "status": "NOT_REACHED",
+          "evidence": "no tick produced active_key None while a validated key's child was pending"
+        },
+        "C5_gate_order": {
+          "status": "PASS",
+          "evidence": "DERIVED==DIRECT (candidates 13, triggered 0, committed 0, vetoed 0, untriggered 13; 0 mismatch/phantom/missing/veto-mismatch)"
+        },
+        "C6_reclaim_alloc": {
+          "status": "NOT_REACHED",
+          "evidence": "no birth->reclaim->successor-ALLOC sequence (birth=0)"
+        },
+        "C7_old_control_subsequent": {
+          "status": "NOT_REACHED",
+          "evidence": "requires a newly formed relation (C3) plus a later real fetch of the old control lease; C3 not reached so this is unreached"
+        },
+        "C8_new_veto": {
+          "status": "NOT_REACHED",
+          "evidence": "blocks=0 (no gate veto on a leased address with differing value)"
+        }
+      },
+      "final_counters": {
+        "faults": 1,
+        "denials": 0,
+        "allocation_attempts": 0,
+        "reused": 0,
+        "generic_triggers": 0,
+        "blocks": 0,
+        "checked": 0,
+        "len_nodes": 2,
+        "nextid": 2
+      },
+      "final_validated": [
+        [
+          0,
+          1
+        ]
+      ],
+      "final_leases": {
+        "0,1": [
+          52,
+          53,
+          54,
+          55,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79
+        ]
+      }
+    },
+    "N1": {
+      "name": "N1_control_word_to_read",
+      "step_calls": 13,
+      "end_next_tick": 13,
+      "start_checkpoint_sha": "1c27be7264f8f7e1957ff89f54160825c3eac09d43e80f97bafbef85081ef857",
+      "end_checkpoint_sha": "46af2e841f60367c7650dbd7f9a8bf643c08648b5d60c3752183601859f8e729",
+      "end_restore_recapture_equal": true,
+      "derived_vs_direct": {
+        "mismatch": 0,
+        "phantom_trigger": 0,
+        "trigger_missing": 0,
+        "veto_mismatch": 0,
+        "triggered": 0,
+        "committed": 0,
+        "vetoed": 0,
+        "untriggered": 13
+      },
+      "seal_attempts": [],
+      "criteria": {
+        "C1_control": {
+          "status": "NOT_REACHED",
+          "evidence": "no op3/7/8 executed (control slot holds a non-control word)"
+        },
+        "C2_source": {
+          "status": "PASS",
+          "evidence": "reg_source recorded for read/load ops [1]; 1 source-producing executions"
+        },
+        "C3_verify_consume": {
+          "status": "NOT_REACHED",
+          "evidence": "no new validated pair; no program-band (ptr>=48) WRITE provenance; actual_read copy_checks 0"
+        },
+        "C4_full_release": {
+          "status": "NOT_REACHED",
+          "evidence": "no tick produced active_key None while a validated key's child was pending"
+        },
+        "C5_gate_order": {
+          "status": "PASS",
+          "evidence": "DERIVED==DIRECT (candidates 13, triggered 0, committed 0, vetoed 0, untriggered 13; 0 mismatch/phantom/missing/veto-mismatch)"
+        },
+        "C6_reclaim_alloc": {
+          "status": "NOT_REACHED",
+          "evidence": "no birth->reclaim->successor-ALLOC sequence (birth=0)"
+        },
+        "C7_old_control_subsequent": {
+          "status": "NOT_REACHED",
+          "evidence": "requires a newly formed relation (C3) plus a later real fetch of the old control lease; C3 not reached so this is unreached"
+        },
+        "C8_new_veto": {
+          "status": "NOT_REACHED",
+          "evidence": "blocks=0 (no gate veto on a leased address with differing value)"
+        }
+      },
+      "final_counters": {
+        "faults": 0,
+        "denials": 0,
+        "allocation_attempts": 0,
+        "reused": 0,
+        "generic_triggers": 0,
+        "blocks": 0,
+        "checked": 0,
+        "len_nodes": 2,
+        "nextid": 2
+      },
+      "final_validated": [
+        [
+          0,
+          1
+        ]
+      ],
+      "final_leases": {
+        "0,1": [
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59
+        ]
+      }
+    },
+    "N2": {
+      "name": "N2_read_word_to_load",
+      "step_calls": 13,
+      "end_next_tick": 13,
+      "start_checkpoint_sha": "d818eb9c800ef9f4980986bf0a297be1f21ea962cae33fa8703238f86653173e",
+      "end_checkpoint_sha": "50a0995e2eced0637f263eaa3afdd621466c944662074979e8fc0bc75812d3df",
+      "end_restore_recapture_equal": true,
+      "derived_vs_direct": {
+        "mismatch": 0,
+        "phantom_trigger": 0,
+        "trigger_missing": 0,
+        "veto_mismatch": 0,
+        "triggered": 0,
+        "committed": 0,
+        "vetoed": 0,
+        "untriggered": 13
+      },
+      "seal_attempts": [
+        {
+          "tick": 4,
+          "uid": 0,
+          "status": "FAULT_SOFT_RECOVERED",
+          "birth_uid": null
+        }
+      ],
+      "criteria": {
+        "C1_control": {
+          "status": "PASS",
+          "evidence": "2 relative-control ops executed [3, 7]"
+        },
+        "C2_source": {
+          "status": "PASS",
+          "evidence": "reg_source recorded for read/load ops [6]; 1 source-producing executions"
+        },
+        "C3_verify_consume": {
+          "status": "NOT_REACHED",
+          "evidence": "no new validated pair; no program-band (ptr>=48) WRITE provenance; actual_read copy_checks 0"
+        },
+        "C4_full_release": {
+          "status": "NOT_REACHED",
+          "evidence": "no tick produced active_key None while a validated key's child was pending"
+        },
+        "C5_gate_order": {
+          "status": "PASS",
+          "evidence": "DERIVED==DIRECT (candidates 13, triggered 0, committed 0, vetoed 0, untriggered 13; 0 mismatch/phantom/missing/veto-mismatch)"
+        },
+        "C6_reclaim_alloc": {
+          "status": "NOT_REACHED",
+          "evidence": "no birth->reclaim->successor-ALLOC sequence (birth=0)"
+        },
+        "C7_old_control_subsequent": {
+          "status": "NOT_REACHED",
+          "evidence": "requires a newly formed relation (C3) plus a later real fetch of the old control lease; C3 not reached so this is unreached"
+        },
+        "C8_new_veto": {
+          "status": "NOT_REACHED",
+          "evidence": "blocks=0 (no gate veto on a leased address with differing value)"
+        }
+      },
+      "final_counters": {
+        "faults": 1,
+        "denials": 0,
+        "allocation_attempts": 0,
+        "reused": 0,
+        "generic_triggers": 0,
+        "blocks": 0,
+        "checked": 0,
+        "len_nodes": 2,
+        "nextid": 2
+      },
+      "final_validated": [
+        [
+          0,
+          1
+        ]
+      ],
+      "final_leases": {
+        "0,1": [
+          52,
+          53,
+          54,
+          55,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79
+        ]
+      }
+    },
+    "N3": {
+      "name": "N3_child_full_activity",
+      "step_calls": 13,
+      "end_next_tick": 13,
+      "start_checkpoint_sha": "f359fc5a51d76b101d7413c80a62ea2f262168864bbf92dbaf2c077bad548d52",
+      "end_checkpoint_sha": "967f4681b8b412658fd3d4236d1e7ad48f41219c9b4a9e5fb206c968469715e9",
+      "end_restore_recapture_equal": true,
+      "derived_vs_direct": {
+        "mismatch": 0,
+        "phantom_trigger": 0,
+        "trigger_missing": 0,
+        "veto_mismatch": 0,
+        "triggered": 0,
+        "committed": 0,
+        "vetoed": 0,
+        "untriggered": 14
+      },
+      "seal_attempts": [
+        {
+          "tick": 4,
+          "uid": 0,
+          "status": "BIRTH",
+          "birth_uid": 1
+        }
+      ],
+      "criteria": {
+        "C1_control": {
+          "status": "PASS",
+          "evidence": "6 relative-control ops executed [3, 7, 8]"
+        },
+        "C2_source": {
+          "status": "PASS",
+          "evidence": "reg_source recorded for read/load ops [1]; 2 source-producing executions"
+        },
+        "C3_verify_consume": {
+          "status": "NOT_REACHED",
+          "evidence": "no new validated pair; no program-band (ptr>=48) WRITE provenance; actual_read copy_checks 0"
+        },
+        "C4_full_release": {
+          "status": "PASS",
+          "evidence": "active_key None at tick 0 for uid 0 (release_on_full / child not pending)"
+        },
+        "C5_gate_order": {
+          "status": "PASS",
+          "evidence": "DERIVED==DIRECT (candidates 14, triggered 0, committed 0, vetoed 0, untriggered 14; 0 mismatch/phantom/missing/veto-mismatch)"
+        },
+        "C6_reclaim_alloc": {
+          "status": "PASS",
+          "evidence": "RECLAIM 1 + ALLOC 1 observed"
+        },
+        "C7_old_control_subsequent": {
+          "status": "NOT_REACHED",
+          "evidence": "requires a newly formed relation (C3) plus a later real fetch of the old control lease; C3 not reached so this is unreached"
+        },
+        "C8_new_veto": {
+          "status": "NOT_REACHED",
+          "evidence": "blocks=0 (no gate veto on a leased address with differing value)"
+        }
+      },
+      "final_counters": {
+        "faults": 0,
+        "denials": 0,
+        "allocation_attempts": 1,
+        "reused": 0,
+        "generic_triggers": 0,
+        "blocks": 0,
+        "checked": 0,
+        "len_nodes": 2,
+        "nextid": 3
+      },
+      "final_validated": [
+        [
+          0,
+          1
+        ]
+      ],
+      "final_leases": {
+        "0,1": [
+          52,
+          53,
+          54,
+          55
+        ]
+      }
+    }
+  },
+  "reclassified": true,
+  "reclassify_note": "Post-run reader fix: C1_control reads flow_events (op3/7/8) instead of trace. Physical evidence and step counts unchanged (total_steps=52, uid_slots=53)."
+}

@@ -577,7 +577,9 @@ def evaluate(trace, flow, prov, cc, blocks, events, removed,
              derived_all, dvd, seal_attempts, active_key_log, validated):
     """Pre-registered 8 sub-criteria -> PASS / FAIL / NOT_REACHED / UNKNOWN."""
     crit = {}
-    control_ops = [tr for tr in trace if tr["op"] in (3, 7, 8)]
+    # op3/7/8 execute in LocalFlowPool._instr_loop and are recorded in flow_events,
+    # NOT trace (TraceCombined.observe is bypassed for them). OP1/6 land in trace.
+    control_ops = [tr for tr in flow if tr["op"] in (3, 7, 8)]
     reads = [tr for tr in trace if tr["op"] in (1, 6)]
     birth = [e for e in events if e[0] == "BIRTH"]
     reclaim = [e for e in events if e[0] == "RECLAIM"]
@@ -706,7 +708,49 @@ def _write_precheck(rep, spec):
     (HERE / "precheck.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
+def reclassify():
+    """Recompute the 8 sub-criteria from the committed per-arm ledgers using the
+    corrected reader (C1 uses flow_events, not trace). ZERO additional machine
+    steps: the single pre-registered 52-step run already consumed the budget and
+    §51 forbids 补跑/扩展预算. This only rewrites criteria fields in the saved
+    arms/<arm>_summary.json and run_summary.json; no pool.step() is called."""
+    overall = json.loads((HERE / "run_summary.json").read_text(encoding="utf-8"))
+    for k in ARM_ORDER:
+        s = json.loads((HERE / "arms" / f"{k}_summary.json").read_text(encoding="utf-8"))
+        ticks = json.loads((HERE / "arms" / f"{k}_ticks.json").read_text(encoding="utf-8"))["ticks"]
+        led = s["ledgers"]
+        derived_all = [c for tk in ticks for c in tk.get("derived_candidates", [])]
+        active_key_log = [dict(tick=tk["tick"], active_key=(tk.get("active_key") or {}))
+                          for tk in ticks]
+        validated = [tuple(x) for x in s["final_validated"]]
+        criteria = evaluate(led["trace"], led["flow"], led["provenance"], led["copy_checks"],
+                            led["blocks"], led["events"], led["removed"], derived_all,
+                            s["derived_vs_direct"], s["seal_attempts"], active_key_log, validated)
+        s["criteria"] = criteria
+        s["reclassified"] = True
+        s["reclassify_note"] = ("C1 reader corrected: op3/7/8 are recorded in flow_events "
+                                "(LocalFlowPool._instr_loop inline), NOT trace. Re-read from "
+                                "committed ledgers; zero machine step re-run.")
+        (HERE / "arms" / f"{k}_summary.json").write_text(
+            json.dumps(s, ensure_ascii=False, indent=2), encoding="utf-8")
+        overall["criteria_table"][k] = {c: v["status"] for c, v in criteria.items()}
+        overall["summaries"][k]["criteria"] = criteria
+        print(f"[{k}] criteria={ {c: v['status'] for c, v in criteria.items()} }")
+    overall["reclassified"] = True
+    overall["reclassify_note"] = ("Post-run reader fix: C1_control reads flow_events (op3/7/8) "
+                                  "instead of trace. Physical evidence and step counts unchanged "
+                                  "(total_steps=%d, uid_slots=%d)."
+                                  % (overall["total_steps"], overall["total_uid_slots"]))
+    (HERE / "run_summary.json").write_text(json.dumps(overall, ensure_ascii=False, indent=2),
+                                           encoding="utf-8")
+    print("RECLASSIFY DONE — zero machine step. total_steps=%d uid_slots=%d"
+          % (overall["total_steps"], overall["total_uid_slots"]))
+    return 0
+
+
 def main():
+    if "--reclassify" in sys.argv[1:]:
+        return reclassify()
     precheck_only = "--precheck-only" in sys.argv[1:]
     if precheck_only:
         rep = precheck()

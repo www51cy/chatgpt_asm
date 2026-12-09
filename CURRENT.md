@@ -358,3 +358,6 @@ A上轮实际解析P/N1/N2/N3 ticks blob66293046fb9d638f4f4d353205b49665e33b8b59
 
 ## 54. E6限定结项；V2续试点零机器拍门禁纠偏（2026-12-09）
 D独立8/8外SHA、81/81静态语义、单批17真实槽限定验收；累计164隔离取指超81，原E6预算/检查器/非干扰设计及异常门禁FAIL，动态缺项OPEN，停止旧runner。V2角色依赖链实际完成但超额未及时BLOCKED。保留有效语义成果，批准一次纯软件纠偏E6-GATE-FIX，Codex→D→A，零step/fetch/恢复/自然运行，不重跑。C/B不调度；完整约束见[正式裁决](decisions/U1_FUTURE_STATE_CLOSURE.md)及[HANDOFF](artifacts/U1_FUTURE_STATE_CLOSURE/HANDOFF.md)。U1冻结，科学8阶局部阳性保持、9未通过、10未证。下一角色按实际交付状态，不以聊天授权。
+
+## 55. 门禁专项停止；WN1固定宽字符自然组织鉴别（2026-12-09）
+D实测预算账本四类反例、checker源码反例，E6-GATE-FIX整体FAIL，保留有限正常测试及静态语义成果，停止通用门禁继续修补，禁止旧runner重跑。转单一新自然历史WN1，原U1零48/44、capacity3/TTL20000/budget60000默认冻结；固定64字/63有效输入类重复至60000标量，一次自然运行≤60000步，须先经D对精确预注册入口的独立READY_TO_RUN，当前Codex只授权零拍准备。无搜索、恢复、注入、反事实、改物理或补跑；以旧有效功能→新组织形成→旧新共同消费候选及合法切点为研究问题，不以出生数作验收。完整授权见[§55裁决](decisions/U1_FUTURE_STATE_CLOSURE.md)及[HANDOFF](artifacts/U1_FUTURE_STATE_CLOSURE/HANDOFF.md)。V2依赖链继续限定试行。科学8阶局部阳性、9a有限证据保持、9b未通过、10未证；工程组织生成未验收。旧OPEN不因路线切换消失。

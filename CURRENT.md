@@ -1,5 +1,5 @@
 # ASM 科研总路线与累积知识（CURRENT）
-更新：2026-12-09 · §58。唯一当前科学认识与任务入口；完整历史见[§1—57旧CURRENT固定版本](https://github.com/www51cy/chatgpt_asm/blob/e9c01e569ca978ab448579cbac22a5015d9c500c/CURRENT.md)、[详细裁决](decisions/U1_FUTURE_STATE_CLOSURE.md)、[执行约束](AGENTS.md)、[章程](CHARTER.md)。工作分支 engineering/e1-e2-u1-matrix-contract，Draft PR #1 未合并。旧CURRENT 88276字符保留在Git，不再把历史流水账当当前状态。以下是A实际可得范围的首次综合，非全历史重新认证。
+更新：2026-12-09 · §59。唯一当前科学认识与任务入口；完整历史见[§1—57旧CURRENT固定版本](https://github.com/www51cy/chatgpt_asm/blob/e9c01e569ca978ab448579cbac22a5015d9c500c/CURRENT.md)、[详细裁决](decisions/U1_FUTURE_STATE_CLOSURE.md)、[执行约束](AGENTS.md)、[章程](CHARTER.md)。工作分支 engineering/e1-e2-u1-matrix-contract，Draft PR #1 未合并。旧CURRENT 88276字符保留在Git，不再把历史流水账当当前状态。以下是A实际可得范围的首次综合，非全历史重新认证。
 
 ## 1. 北极星、当前能力与坐标
 固定元法则、持续输入与资源，规则等于内容；机器自己形成、保持、复用、重组有效加工方式，改变后继生成条件，最终开放进化。先机器后谱系；工程构造→真实计算→科学→数学→继承性工程发展。U1 G14J historical-bootstrap-path-b（source pin 510d1520f）唯一主动冻结基座；L567/D222/G1-C4独立冻结归档、仅明确假设对照。不跨基座/profile拼接，不将冻结视为永远正确。
@@ -56,5 +56,6 @@
 |RM4 一次授权、原子交接与有界停止|继承现有接口和V2实际授权链；A在有新科学决策时介入，管理更新以同一原子提交验证读回；通用门禁与WN1反例已确立停止，不追加第三版或以模拟PASS替代真实入口|§53—58；后继检验：实际复用既有程序/约束，不重复建设，并在失败后真正改变研究路线|
 方法复用记在实际裁决或成果中的证据链接，不新增流水账。下一次A处理当前任务结果时，须实际消费RM1（历史原件与已知缺口）及RM3（知识如何进入下一机器构造），给出因此改变的科学决定；如果仅回读仓库、转派任务或重复上述原则，不算方法复用成功。方法必须能在后来不同任务重新执行，而非依赖本次对话中的提醒。无法完成时标实际阻塞，不承诺自动执行或能力永久不变。
 
-## 7. 当前唯一任务与角色
-§58 KNOWLEDGE-RECOVERY：A已完成当前仓库有限知识综合并纠正科研准入；历史原件综合尚未闭环。暂停§57 D审计（B/C成果保留为待审），不重新研究已有内容规则问题。仅Codex在已有本地/仓库可读历史资产定位并提取最小关键报告，不重跑、不改物理、不新建平台、不迁移大包。详见[HANDOFF](artifacts/U1_FUTURE_STATE_CLOSURE/HANDOFF.md)。完成或BLOCKED均回A亲自综合，之后才批准一个真正新增的机器发展问题；B/C/D暂不调度。没有新增机器计算授权。
+## 7. 历史原件继承及当前唯一任务
+[七包原文与索引](artifacts/U1_FUTURE_STATE_CLOSURE/knowledge_recovery/RESULT.md)已恢复，历史实验REPORTED；M52-D/B/G14原件及M53A DATA仍缺。B26T有限拓扑反馈、CEG2-C/E因果生成但同一程序字替换（E路径非终端SCC且不可达终端生产SCC）、L2-K边际与联合能力不等价、M53A全27拓扑/15指令类别无积累直接证据，排除重复研究普通规则变化或资源数量。A实际[首拍差分程序](artifacts/U1_FUTURE_STATE_CLOSURE/knowledge_recovery/analyze_m52b.mjs)与[数值结果](artifacts/U1_FUTURE_STATE_CLOSURE/knowledge_recovery/m52b_first_step_analysis.json)：M52B两环境交互e6+e42、T单改首拍仅42，非门/拓扑因果分离；自然shuffle none两连续出生64702/68244，程序差8地址，不证明功能积累。
+当前§59 M52B-RETENTION：Codex直接使用已解包原自然shuffle51042 none后缀与原生账本，检验UID6旧有效角色在新角色形成后是否实际共同参与UID7生产，复用现有程序，交小型可运行分析及证据表。固定唯一历史，不再扫谱系、无机器step/fetch/恢复/反事实、新运行授权为零。无可分离候选即NOT_IDENTIFIABLE；结果回A亲自裁决新因果或独立候选，不调度额外角色。详见[HANDOFF](artifacts/U1_FUTURE_STATE_CLOSURE/HANDOFF.md)。U1冻结，历史profile分账；第9b、10仍未证。

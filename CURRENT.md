@@ -355,3 +355,6 @@ A上轮实际解析P/N1/N2/N3 ticks blob66293046fb9d638f4f4d353205b49665e33b8b59
 
 ## 53. V2试点：统一有效执行语义与证据门禁（2026-12-09）
 §51人工示例限定结项；D审计24/24外SHA、8/8内SHA、52拍/53机会/28实际槽，零新validated，完整组织生成未验收。119独立源字节、前像/逐拍来源/异常/非干扰等遗留OPEN。停止修字重试。U1冻结，L567独立归档；科学8阶局部阳性保持、9未通过、10未证。批准单任务V2试点，C→Codex→D→A，B按明确数学义务介入；下游凭实际前序READY直接执行，不需每步A再裁决，重大变更/阻塞返回A。完整边界、预算、验收见[§53正式裁决](decisions/U1_FUTURE_STATE_CLOSURE.md)及[HANDOFF](artifacts/U1_FUTURE_STATE_CLOSURE/HANDOFF.md)。起始角色C；此处为任务启动状态，后续就绪以HANDOFF指定成果实际提交为准。
+
+## 54. E6限定结项；V2续试点零机器拍门禁纠偏（2026-12-09）
+D独立8/8外SHA、81/81静态语义、单批17真实槽限定验收；累计164隔离取指超81，原E6预算/检查器/非干扰设计及异常门禁FAIL，动态缺项OPEN，停止旧runner。V2角色依赖链实际完成但超额未及时BLOCKED。保留有效语义成果，批准一次纯软件纠偏E6-GATE-FIX，Codex→D→A，零step/fetch/恢复/自然运行，不重跑。C/B不调度；完整约束见[正式裁决](decisions/U1_FUTURE_STATE_CLOSURE.md)及[HANDOFF](artifacts/U1_FUTURE_STATE_CLOSURE/HANDOFF.md)。U1冻结，科学8阶局部阳性保持、9未通过、10未证。下一角色按实际交付状态，不以聊天授权。

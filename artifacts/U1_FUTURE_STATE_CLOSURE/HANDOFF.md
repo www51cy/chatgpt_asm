@@ -1,2 +1,2 @@
-# §67 RESULT-RELAY
-Current task [handoff](result_relay/HANDOFF.md). Prior §66 closed; [fixed prior handoff](https://github.com/www51cy/chatgpt_asm/blob/46bc011fb82afa8da3d8ae64ba83b4e59473bcee/artifacts/U1_FUTURE_STATE_CLOSURE/HANDOFF.md).
+# §68 RESULT-RELAY
+Current task [handoff](result_relay/HANDOFF.md). §66 remains closed.

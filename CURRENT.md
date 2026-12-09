@@ -361,3 +361,6 @@ D独立8/8外SHA、81/81静态语义、单批17真实槽限定验收；累计164
 
 ## 55. 门禁专项停止；WN1固定宽字符自然组织鉴别（2026-12-09）
 D实测预算账本四类反例、checker源码反例，E6-GATE-FIX整体FAIL，保留有限正常测试及静态语义成果，停止通用门禁继续修补，禁止旧runner重跑。转单一新自然历史WN1，原U1零48/44、capacity3/TTL20000/budget60000默认冻结；固定64字/63有效输入类重复至60000标量，一次自然运行≤60000步，须先经D对精确预注册入口的独立READY_TO_RUN，当前Codex只授权零拍准备。无搜索、恢复、注入、反事实、改物理或补跑；以旧有效功能→新组织形成→旧新共同消费候选及合法切点为研究问题，不以出生数作验收。完整授权见[§55裁决](decisions/U1_FUTURE_STATE_CLOSURE.md)及[HANDOFF](artifacts/U1_FUTURE_STATE_CLOSURE/HANDOFF.md)。V2依赖链继续限定试行。科学8阶局部阳性、9a有限证据保持、9b未通过、10未证；工程组织生成未验收。旧OPEN不因路线切换消失。
+
+## 56. WN1开工BLOCKED；一次最小核心科学证据纠偏（2026-12-09）
+D独立9/9外SHA及固定60000字符、64/63有效类通过；119独立原字节仍OPEN，现有runner将validated/leases写null，出生checkpoint、逐拍守卫/异常封存/执行身份未满足，D BLOCKED有效。零新增机器拍，原runner禁止运行。保留WN1唯一自然历史、原输入/物理/预算/AUTHZ_ID/运行目录，批准一次零拍任务专用证据采集纠偏wn1_v2，复用state_runtime/原生checkpoint/增量接口，不开发通用平台。Codex→D新准入（须独立119与精确新版绑定）→若READY_TO_RUN执行§55同一次自然run→C→D→A；若再次BLOCKED停回A，不自动第三版。完整授权见[§56裁决](decisions/U1_FUTURE_STATE_CLOSURE.md)与[HANDOFF](artifacts/U1_FUTURE_STATE_CLOSURE/HANDOFF.md)。科学8阶局部阳性、9a有限证据保持、9b未通过、10未证。U1冻结，L567归档。

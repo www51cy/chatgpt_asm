@@ -1,0 +1,165 @@
+{
+ "artifact": "§60 REGISTER-RELATIVE-JUMP one comparison — Codex factual extract (no interpretation)",
+ "authority": "D admission science/U1_REGISTER_RELATIVE_JUMP_PREFLIGHT.md (e231b60), READY_FOR_COMPARISON; single A-approved comparison",
+ "preflight": {
+  "zip_sha256": "c449cd6273f0b3cb1228f4b357ac1b1088ab6934aac2ae5a205c5dee930062cc",
+  "zip_tape_member_sha256": "7dfbd435078cb49d5d9b30a99b7a28f5b0322c2dfa411eb06b12eb135569f021",
+  "full_tape_sha256": "7dfbd435078cb49d5d9b30a99b7a28f5b0322c2dfa411eb06b12eb135569f021",
+  "full_tape_chars": 100000,
+  "prefix_sha256": "12d8a9194bc40351f4f2e504613622b84c18d55c6af76be77887d4de21b59b93",
+  "prefix_chars": 68488,
+  "prefix_equals_full_head": true,
+  "frozen_base_119": "PASS",
+  "candidate_interfaces_matrix_md5": "MATCH prereg",
+  "status": "PASS"
+ },
+ "budget_used": {
+  "base": 68488,
+  "candidate": 43340,
+  "total": 111828,
+  "cap": 136976
+ },
+ "identity": {
+  "base_reproduces_archived_natural_suffix": {
+   "overlap_ticks": 4200,
+   "mismatches": 0,
+   "range": [
+    64288,
+    68487
+   ],
+   "source": "/tmp/asm_sync/x/ASM_RC16_M52B.../newruns/shuffle51042_none_0_states.jsonl.gz"
+  }
+ },
+ "arms": {
+  "base_u1": {
+   "entry_class": "asm_core.bootstrap:BootstrapPool",
+   "step_fn": "asm_core.state:candidate_step",
+   "profile": "historical-bootstrap-path-b",
+   "attempts": 68488,
+   "last_tick_with_any_live": 68487,
+   "births": [
+    [
+     2245,
+     0,
+     1,
+     1
+    ],
+    [
+     3339,
+     1,
+     2,
+     2
+    ],
+    [
+     20180,
+     1,
+     3,
+     2
+    ],
+    [
+     58185,
+     3,
+     4,
+     3
+    ],
+    [
+     61664,
+     4,
+     5,
+     4
+    ],
+    [
+     64702,
+     5,
+     6,
+     5
+    ],
+    [
+     68244,
+     6,
+     7,
+     6
+    ]
+   ],
+   "n_births": 7,
+   "fetches": 35193,
+   "flow_events": 12801,
+   "states_hash": "86803a427dd664d21e4a8ec60fd740258e26de7fc71572260f7ae2963a5654d4",
+   "events_hash": "4aa0007c4966d489a50eb2b0f8471cc5dd42f716e3abf80a3774385441052ce6"
+  },
+  "candidate_reljump": {
+   "entry_class": "engineering.candidates.u1_register_jump:RegisterRelativeJumpPool",
+   "step_fn": "asm_core.state:candidate_step",
+   "profile": "U1/G14-J/register-relative-jump-v1",
+   "attempts": 43340,
+   "last_tick_with_any_live": 43338,
+   "births": [
+    [
+     2245,
+     0,
+     1,
+     1
+    ],
+    [
+     3339,
+     1,
+     2,
+     2
+    ]
+   ],
+   "n_births": 2,
+   "fetches": 28500,
+   "flow_events": 10695,
+   "states_hash": "be005873f70c8fe5354ff269a9985737cc31b3c36a1a38018f1219846219ef9e",
+   "events_hash": "8d3d6b37ec640715f8fbd65f0e4dddbbee4b2e6022f0bf9945b09f20a7ec7a3c"
+  }
+ },
+ "paths": {
+  "common_state_ticks": 43340,
+  "first_state_divergence_tick": 4372,
+  "state_diff_ticks": 38195,
+  "state_equal_ticks": 5145
+ },
+ "first_divergence_detail": {
+  "tick": 4372,
+  "nodes": [
+   {
+    "uid": 0,
+    "fields": [
+     "pc"
+    ],
+    "base": {
+     "pc": 6
+    },
+    "candidate": {
+     "pc": 2
+    }
+   }
+  ],
+  "cause": "single JUMP target shift at uid0 (reg=2): base next_pc=6, candidate next_pc=2; all other fields equal that tick"
+ },
+ "candidate_jump_evidence": {
+  "flow_events": 10695,
+  "reg_distribution": {
+   "None": 1243,
+   "2": 3266,
+   "0": 92,
+   "1": 6094
+  },
+  "jumps_with_shifted_target_reg12": 9360
+ },
+ "checkpoints": {
+  "base_u1": [
+   "cp_16384.json",
+   "cp_4096.json"
+  ],
+  "candidate_reljump": [
+   "cp_16384.json",
+   "cp_4096.json"
+  ],
+  "validated": "read_checkpoint + verify_checkpoint PASS"
+ },
+ "boundaries": [
+  "states are per-tick full node tables; provenance/copy_checks cover program region only; state-region child writes not logged (do not infer no-write from no-record)"
+ ]
+}

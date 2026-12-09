@@ -1,0 +1,160 @@
+{
+ "profile_record": {
+  "profile": "U1/G14-J/self-write-combine-v1",
+  "source_pin": "510d1520f",
+  "input_law": "widened",
+  "reference": false,
+  "configuration_matches_defaults": false,
+  "initial_state": "021200211200222202210201111101000121220222101102",
+  "initial_program": "00000000000000000000000000000000000000000000",
+  "capacity": 3,
+  "budget": 6,
+  "ttl": 40000,
+  "input_tape_sha256": "4c297230fb25545c40f3fc677d14e7b067fb76c8096a71dcd2823db9c7114e44",
+  "scheduler": "uid",
+  "scheduler_seed": 960096,
+  "mode": "repair",
+  "arm": "default3",
+  "gate_isa": "simultaneous",
+  "wrap_missing": false,
+  "release_on_full": true,
+  "completion_entry": true,
+  "exploration_entry": false,
+  "local_next": true,
+  "relative_flow": true,
+  "normalize_operands": true,
+  "boundary_flag": false,
+  "pair_only": false,
+  "soft_failures": true,
+  "persistent": true,
+  "protection": true,
+  "parent_profile": "historical-bootstrap-path-b",
+  "self_write_semantics": "raw0221_self: new=(old+reg)%3; all other raw words assigned"
+ },
+ "registry": {
+  "native": [
+   "L567/D222/G1-C4",
+   "U1/G14-J/historical-bootstrap-path-b"
+  ],
+  "candidate_in_native": false,
+  "native_u1_resolves": true
+ },
+ "checkpoint": {
+  "roundtrip_equal": true,
+  "continue_equal": true,
+  "base_rejects_candidate_checkpoint": true
+ },
+ "csv_matrix": {
+  "uids": [
+   0,
+   1
+  ],
+  "match": true
+ },
+ "smoke_run": {
+  "ticks": 8,
+  "streams": [
+   "active_steps",
+   "blocks",
+   "branches",
+   "copy_checks",
+   "entries",
+   "events",
+   "exploration_entries",
+   "flow_events",
+   "full_snapshots",
+   "generic_writes",
+   "leases",
+   "provenance",
+   "reg_source",
+   "removed",
+   "revivals",
+   "selfwrites_all",
+   "soft_events",
+   "trace",
+   "validated",
+   "wraps",
+   "combine_writes"
+  ],
+  "readable": true,
+  "births_diagnostic_only": 0,
+  "combine_writes_diagnostic_only": 0
+ },
+ "non_interference": {
+  "single_instruction_mismatches": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "step_run_ticks": 3,
+  "step_run_mismatches": [
+   [],
+   [],
+   []
+  ],
+  "note": "write_value forced to reg at harness; compared node fields and every shared ledger. Empty mismatches => manual replay reproduces frozen base; in the real candidate the only difference is the stored value."
+ },
+ "real_value_example": {
+  "old": 1,
+  "reg": 2,
+  "stored": 0
+ },
+ "source_identity": {
+  "candidate_files_sha256": {
+   "engineering/candidates/self_write_combine.py": "ff9eeb766d5784bf21c1ad96995f0ffd1ecd5aece93e10187a2ee4a6b676e905",
+   "engineering/candidates/test_self_write_combine.py": "ea52c29670ded51f85857bea89b1d29dac8a8e154d24d57fc6ce054d9a952553",
+   "engineering/candidates/u1_self_write_combine.py": "70454b1a57101cc902db2ec509bb3b416ebd5461c53340bb4d952c24246ded8a",
+   "engineering/candidates/test_self_write_combine_pool.py": "4c8bb929a816f0250762ae94a67ae024cddf0d2eec14e13fccb6177ded7bfc55"
+  },
+  "contract_sha256": "434ee09754ae099d54c3f40ac311fee5ed507503ebaa3d22848db12b5e5c717d",
+  "input_prefix": "artifacts/U1_FUTURE_STATE_CLOSURE/register_relative_jump/input/u1_switch_shuffle51042_prefix68488.txt",
+  "input_prefix_sha256": "12d8a9194bc40351f4f2e504613622b84c18d55c6af76be77887d4de21b59b93",
+  "input_prefix_scalars": 68488,
+  "interfaces_sha256": {
+   "budget_gate.py": "48b7bd12600b9ef34795ace1fa12b0691048768a2f35dd6a6f450b320875dbbf",
+   "checkpoint.py": "77ce112ce374f811ba956dbd8c1675406d17b04c6d719c83351ded0193cfc93c",
+   "effective_execution.py": "88b45d9b320f3d9287db76f18c3b32051f1c85024a3fb12335334245af454b8b",
+   "effective_execution_checker.py": "ab0a3d001fd05c5f46f0b5e933d98272b782702204ee615d6a333100ff539ea8",
+   "effective_execution_gate.py": "4a00647759151e6a8e80f8c6082e1dac2453e60dea72d7e6c1145df60334914e",
+   "incremental_checkpoint.py": "cb22cd819bdcdfd8ef8b5efef79cd3f970fac8e5e2a9a535f5ee5ef27317eb8b",
+   "state_matrix.py": "5383e76ae1b7b61293629bd7edde9f3bcd808053698aac0e7c9fa4e63eff94e2",
+   "state_runtime.py": "4668ea3f36d36d8fcff3a12757212518bf5b9a93670d6753509cfcbe0d11938d",
+   "streaming.py": "7919f87f88359319c53f307399d553f5c01f2b59276137e1d52227677b5de47b",
+   "test_checkpoint.py": "f9fb525f076145153c004b7efc7d0995ff25fb2d1a97ebf3b96a7192e23799c9",
+   "test_effective_execution.py": "a429b3e939eda21633c889fb833092b52b181a8eaab26cd4c0e18db095b507c3",
+   "test_effective_execution_gate.py": "deae23cce8374257737ac40fc389e5ca0dfe5674c66717ba73af60b444e31f61",
+   "test_incremental_checkpoint.py": "805675a393dacbba650c4f9d3c3a7afceeeb0d970f697a1e3d149a4a74f56e1d",
+   "test_state_matrix.py": "517beaf511dca0f0afb3fb0e62344ef0359633f6626efb075fdad172ae906402",
+   "test_streaming_transitions.py": "d1cbf566acf553730c148df24628de5f8c8c516f7ed516e792bf5cbeb924810e",
+   "test_u1_phase_contract_validate.py": "23d6dfdb960b5b47e0b50b59d0bfe9d897d3e7868cea5f102726193c2d7bb352",
+   "transitions.py": "30429bd6f0080155d1974c611e4c24fa3c3ba74436a0f5ebd7d4ee7ec9fda7f8",
+   "u1_phase_contract_validate.py": "f04ae730c2bc1b91cc2b40cf58a580f9a03b926d43dbfc39ca0951532a504eee"
+  },
+  "mathematics_matrix_ops_sha256": "94cec32328bba35b5c73ba461bbac8ec1951aa277c4336a2cd028a93d5d8e5bc"
+ },
+ "binding": {
+  "effective_mro": [
+   "engineering.candidates.u1_self_write_combine.SelfWriteCombinePool",
+   "asm_core.bootstrap.BootstrapPool",
+   "asm_core._bootstrap.dataflow_leases.DataflowLeasePool",
+   "asm_core._bootstrap.local_flow.LocalFlowPool",
+   "asm_core._bootstrap.exploration_entry.ExplorationEntryPool",
+   "asm_core._bootstrap.completion_entry.CompletionEntryPool",
+   "asm_core._bootstrap.cyclic_construction.CyclicConstructionPool",
+   "asm_core._bootstrap.validated_copy_leases.ValidatedCopyLeases",
+   "asm_core._bootstrap.verify_transfer.TraceCombined",
+   "asm_core._bootstrap.combined_trial.CombinedPool",
+   "asm_core._bootstrap.mutation_revival.MutationRevivalPool",
+   "asm_core._bootstrap.distributed_gate.DistributedGatePool",
+   "asm_core._bootstrap.arms.GatedPool",
+   "asm_core._bootstrap.fairpool.FairPool",
+   "asm_core._bootstrap.pool.Pool",
+   "builtins.object"
+  ],
+  "source_pin": "510d1520f",
+  "profile": "U1/G14-J/self-write-combine-v1",
+  "candidate_class": "engineering.candidates.u1_self_write_combine:SelfWriteCombinePool"
+ },
+ "verdict": "READY_FOR_D"
+}

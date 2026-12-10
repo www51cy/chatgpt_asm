@@ -40,6 +40,16 @@ jobs:
           PYTHONPATH: mathematics:engineering/interfaces:bases/U1/G14J/source
         run: python -B -m unittest -v engineering.candidates.test_register_jump engineering.candidates.test_register_jump_pool
 
+      - name: Verify productive relation candidate fixtures (58 synthetic ISA slots, no natural runs)
+        run: |
+          set -euo pipefail
+          for pair in "81 productive_relation" "82 completion_relation" "83 relation_branch"; do
+            read -r n dir <<< "$pair"
+            p="artifacts/U1_FUTURE_STATE_CLOSURE/$dir"
+            python -B "$p/fixture$n.py" > "$RUNNER_TEMP/fixture$n.json"
+            cmp "$RUNNER_TEMP/fixture$n.json" "$p/fixture$n.json"
+          done
+
   l567-frozen-profile:
     name: Frozen L567 D222 G1-C4 / Python 3.13.5
     runs-on: ubuntu-24.04

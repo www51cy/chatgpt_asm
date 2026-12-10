@@ -24,3 +24,6 @@
 
 ## §83 current
 [RELATION-BRANCH](relation_branch/HANDOFF.md): two fixed natural arms complete, active relation consumer with zero changed branch predicates; no further run authorization. D pending.
+
+## §84 current
+[INTERFACE-REUSE](interface_reuse/HANDOFF.md): actual reuse, no new natural steps; CI extended with existing synthetic fixtures.

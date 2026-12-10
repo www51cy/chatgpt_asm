@@ -1,0 +1,2 @@
+# §84 INTERFACE-REUSE
+[Actual verification and decision](RESULT84.md), [offline script](verify84.py), [evidence](evidence84.json). Four checkpoint roundtrips, sixteen derived CSVs, ten successful birth transactions, 43 variable transaction-address combinations. Existing CI extended with three archived artificial fixtures, no natural runs. No new machine candidate or natural authorization. D pending; independent new CI status to be checked.

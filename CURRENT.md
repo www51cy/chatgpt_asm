@@ -108,3 +108,5 @@ A实际解压同一原始账本并核CRC/长度；固定UID4/5/6事务570个PC4 
 
 ## §77 ORGANIZATION-COMPOSITION / RELATION-ORDER
 [A预注册](artifacts/U1_FUTURE_STATE_CLOSURE/organization_composition/MANAGER.md)：原生门序及内容律/ISA/资源不变，现存双向核对live父子关系按父T0=2反转执行先后，稳定拓扑排序。非旧全局周期/随机调度，探索性固定候选，不预装功能。A一次从开局自然比较授权68488候选尝试、零基线、无重试；继承封存输入和基线，结果待执行。9b/10未证。
+
+§77 实际自然比较：[结果及裁决](artifacts/U1_FUTURE_STATE_CLOSURE/organization_composition/RESULT77.md)。A亲自构造、一次计算43340完成NO_LIVE、4222次列表重排、前两BIRTH完整相同，首节点分歧5269：候选2,1,0的ALLOC先于HALT释放，原生0,1,2先释放使UID1占用空位；原生共同窗3 vs2出生，全程7 vs2、深6 vs2。生产保持限定阴性；非全后续因果。原9文件本地校验、尝试账本全配对，远端部分镜像；D待审。未用25148撤销，不调参/扩容/补跑，下一研究资源释放与消费的组合结构而非排序变体；9b/10不变。

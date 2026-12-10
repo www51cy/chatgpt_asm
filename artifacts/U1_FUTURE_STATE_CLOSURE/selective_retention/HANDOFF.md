@@ -1,2 +1,2 @@
-# §72 SELECTIVE-RETENTION — C bounded dual-consumer discrimination
-[Decision and exact scope](MANAGER_72.md), [A calculation](evidence/manager72.json). C next, offline only fixed570 source instances after qualifying WRITE until next READ/LOAD or birth. D reviews if distinct separable role; A decides actual experiment. Negative/unidentifiable closes route. Zero machine authorization, no physical change, no stage promotion.
+# §73 SELECTIVE-RETENTION — CLOSED bounded shared-register route
+[C result](../../../science/SELECTIVE_RETENTION/CONSUMERS_72.md), [A decision](MANAGER_73.md), [resource bound](evidence/manager73.json). No D trigger, no more windows, no new candidate or computation. A only; NO_NEW_INCREMENT for next candidate. 9b/10 unproved.

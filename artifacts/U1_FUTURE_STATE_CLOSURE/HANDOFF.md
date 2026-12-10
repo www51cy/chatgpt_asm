@@ -1,2 +1,2 @@
-# §72 SELECTIVE-RETENTION
-[Current handoff](selective_retention/HANDOFF.md). C bounded offline discrimination; no machine authorization. §69 closed.
+# §73 SELECTIVE-RETENTION
+[Final handoff](selective_retention/HANDOFF.md). A only, no new machine authorization. §69 and §72 routes closed.

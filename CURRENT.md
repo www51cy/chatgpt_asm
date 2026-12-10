@@ -1,5 +1,5 @@
 # ASM 科研总路线与累积知识（CURRENT）
-更新：2026-12-10 · §72。唯一当前科学认识与任务入口；完整历史见[§1—57旧CURRENT固定版本](https://github.com/www51cy/chatgpt_asm/blob/e9c01e569ca978ab448579cbac22a5015d9c500c/CURRENT.md)、[详细裁决](decisions/U1_FUTURE_STATE_CLOSURE.md)、[执行约束](AGENTS.md)、[章程](CHARTER.md)。工作分支 engineering/e1-e2-u1-matrix-contract，Draft PR #1 未合并。旧CURRENT 88276字符保留在Git，不再把历史流水账当当前状态。以下是A实际可得范围的首次综合，非全历史重新认证。
+更新：2026-12-10 · §73。唯一当前科学认识与任务入口；完整历史见[§1—57旧CURRENT固定版本](https://github.com/www51cy/chatgpt_asm/blob/e9c01e569ca978ab448579cbac22a5015d9c500c/CURRENT.md)、[详细裁决](decisions/U1_FUTURE_STATE_CLOSURE.md)、[执行约束](AGENTS.md)、[章程](CHARTER.md)。工作分支 engineering/e1-e2-u1-matrix-contract，Draft PR #1 未合并。旧CURRENT 88276字符保留在Git，不再把历史流水账当当前状态。以下是A实际可得范围的首次综合，非全历史重新认证。
 
 ## 1. 北极星、当前能力与坐标
 固定元法则、持续输入与资源，规则等于内容；机器自己形成、保持、复用、重组有效加工方式，改变后继生成条件，最终开放进化。先机器后谱系；工程构造→真实计算→科学→数学→继承性工程发展。U1 G14J historical-bootstrap-path-b（source pin 510d1520f）唯一主动冻结基座；L567/D222/G1-C4独立冻结归档、仅明确假设对照。不跨基座/profile拼接，不将冻结视为永远正确。
@@ -74,5 +74,8 @@ A实际读取R6派生4273行，1717子写，44/44程序末写匹配同址READ及
 ## 12. 上轮裁决：§71 原生组织跨周期再形成
 A实际解压§68冻结U1原始事件流5614597字节、CRC32 502c8cfb/ISIZE一致，继承D SHA，未重算SHA。[实算](artifacts/U1_FUTURE_STATE_CLOSURE/selective_retention/evidence/manager71.json)、[裁决](artifacts/U1_FUTURE_STATE_CLOSURE/selective_retention/MANAGER_71.md)。7成功事务均有actual_read检查及其后父节点拒写记录；0→1→3→4→5→6→7六代连续生产，UID2有READ但无新验证/拒写，UID7已有10新检查、终点无拒写。后继首检查58208/61673/64711/68253均PC4 READ→PC1 WRITE来源。自然同类组织再形成限定支持，非独立新增功能/因果必要性；block仅UID/事务窗口关联，版本与全状态桥未证。RM1/RM3据此拒绝自动继承租约、永久保护、扩大验证谓词以解决已具备的同类再生；下一A研究独立新角色与旧有效角色共同形成，不继续广泛材料追踪。零新增机器拍/恢复/候选授权，§69结项不变，9b/10未证。
 
-## 13. 当前裁决：§72 共享读取的双消费者鉴别
+## 13. 上轮裁决：§72 共享读取的双消费者鉴别
 A实际解压同一原始账本并核CRC/长度；固定UID4/5/6事务570个PC4 READ→PC1 WRITE来源记录全部匹配，源无soft及中间trace READ/LOAD，严格源与写之间0 relative BRANCH。限定阴性，不排除写后消费或其他来源。[裁决](artifacts/U1_FUTURE_STATE_CLOSURE/selective_retention/MANAGER_72.md)、[计算](artifacts/U1_FUTURE_STATE_CLOSURE/selective_retention/evidence/manager72.json)。WRITE不清reg，授权C仅同570源的写后至下一READ/LOAD或出生的离线鉴别，若有独立消费者须给可分离因果端口和合法切点，D审查→A决定真实计算；无则结项，不继续扩窗。零新增机器拍/恢复/候选授权，§69结项，9b/10未证。
+
+## 14. 当前裁决：§73 双消费者限定结项
+[C实算](science/SELECTIVE_RETENTION/CONSUMERS_72.md)固定570源写后窗均w+3截止，0 BRANCH/WRITE，570 ALLOC及NEXT。按§72停止，不触发D、不扩窗、不新增计算。A读取源码与B唯一父/当前child不变量，推导活跃保护配对数≤min(L,P)≤floor(cap/2)，cap3最多1；[算术枚举](artifacts/U1_FUTURE_STATE_CLOSURE/selective_retention/evidence/manager73.json)，非自然可达性。cap≥4只是两配对同时活跃必要条件，不是递归积累必要条件；不据此扩容，不以同类配对数量代替功能。详见[A裁决](artifacts/U1_FUTURE_STATE_CLOSURE/selective_retention/MANAGER_73.md)。A唯一，下一候选NO_NEW_INCREMENT，未新增机器拍、未独立重放C账本；U1冻结，9b/10未证。

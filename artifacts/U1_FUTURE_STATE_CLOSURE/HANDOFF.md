@@ -72,3 +72,6 @@
 
 ## §106 closed
 [READ-BOUNDARY-COVERAGE](read_boundary_coverage/HANDOFF.md) — 27/27 routed targets, one birth, old function retention negative; fixed candidate closed, D pending, no new run authorization.
+
+## §107 authorization
+[PRODUCTION-INHERITANCE](production_inheritance/HANDOFF.md) — one fixed eight-arm birth-factorial intervention, max11794 steps.

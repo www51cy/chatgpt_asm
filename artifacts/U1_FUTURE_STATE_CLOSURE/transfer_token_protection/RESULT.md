@@ -13,3 +13,5 @@ PYTHONPATH=.:engineering/interfaces:bases/U1/G14J/source python3 -B artifacts/U1
 ```
 
 Zero whole-machine steps. This is an artificial coexistence witness. Natural expression, successful joint production, recurrence, and stage 9b remain unverified. A separate bounded natural protocol and authorization are required.
+
+Follow-up: §90 archive restored in staging, all nine baseline objects and 11 inherited source hashes checked. Twelve additional artificial ISA slots compared observed and unobserved execution, with exact terminal payload agreement excluding observer identity and its log. The runner defaults to zero-step preflight. The offline verifier passed a sealed synthetic no-witness case. Its positive matches are leads for pointer-continuity verification, not causal verdicts. No candidate natural computation or approval was issued.

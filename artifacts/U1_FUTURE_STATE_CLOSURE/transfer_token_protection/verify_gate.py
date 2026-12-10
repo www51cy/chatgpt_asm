@@ -3,6 +3,8 @@ from hashlib import sha256
 from engineering.interfaces.checkpoint import capture_checkpoint, restore_checkpoint
 from types import SimpleNamespace
 
+from run_candidate import observed_pool_class
+
 from engineering.candidates.u1_address_composition import AddressCompositionPool
 from engineering.candidates.u1_transfer_token_protection import TransferTokenProtectionPool
 
@@ -35,7 +37,7 @@ print("four synthetic gate cases passed", seed, address, value)
 print("zero whole-machine steps or instruction fetches")
 
 
-def verify_transfer_then_gate(cls, remove_token=False):
+def verify_transfer_then_gate(cls, remove_token=False, capture_state=False):
     state = "200000000000000000000000000000000000000001012000"
     pool = cls(state, budget=6, input_law="widened", input_tape="甲" * 6)
     parent = pool.nodes[0]
@@ -71,10 +73,27 @@ def verify_transfer_then_gate(cls, remove_token=False):
     assert pair not in pool.address_token or pool.address_token[pair][0] > 3
     consumes = [event for event in pool.address_events if event["kind"] == "consume"]
     assert [event["token"] for event in consumes] == ([] if remove_token else [(2, 89)])
-    return carried, parent.ptr, len(pool.copy_checks)
+    outcome = carried, parent.ptr, len(pool.copy_checks)
+    if capture_state:
+        payload = capture_checkpoint(pool, run_id="observer-comparison")["payload"]
+        observations = getattr(pool, "token_vetoes", [])
+        payload["pool_state"]["items"] = [
+            item for item in payload["pool_state"]["items"] if item[0] != "token_vetoes"
+        ]
+        for field in ("pool_class", "pool_mro"):
+            del payload[field]
+        return outcome, payload, observations
+    return outcome
 
 
 assert verify_transfer_then_gate(AddressCompositionPool) == (2, 91, 2)
 assert verify_transfer_then_gate(TransferTokenProtectionPool) == (1, 91, 2)
 assert verify_transfer_then_gate(TransferTokenProtectionPool, True) == (2, 2, 1)
 print("three integrated synthetic arms passed, 18 ISA slots, zero machine steps")
+
+plain = verify_transfer_then_gate(TransferTokenProtectionPool, capture_state=True)
+observed = verify_transfer_then_gate(observed_pool_class(), capture_state=True)
+assert observed[:2] == plain[:2]
+assert len(observed[2]) == 1
+assert observed[2][0]["token"] == (2, 89) and observed[2][0]["tick"] == 3
+print("observer matched complete fixture state apart from identity and its output, 12 additional ISA slots")

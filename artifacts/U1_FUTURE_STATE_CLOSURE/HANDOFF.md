@@ -21,3 +21,6 @@
 
 ## §82 current
 [COMPLETION-RELATION](completion_relation/HANDOFF.md): natural expression with saturated lease, retention negative; no further run authorization. D pending.
+
+## §83 current
+[RELATION-BRANCH](relation_branch/HANDOFF.md): two fixed natural arms complete, active relation consumer with zero changed branch predicates; no further run authorization. D pending.

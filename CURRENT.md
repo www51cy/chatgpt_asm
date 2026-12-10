@@ -1,5 +1,5 @@
 # ASM 科研总路线与累积知识（CURRENT）
-更新：2026-12-10 · §73。唯一当前科学认识与任务入口；完整历史见[§1—57旧CURRENT固定版本](https://github.com/www51cy/chatgpt_asm/blob/e9c01e569ca978ab448579cbac22a5015d9c500c/CURRENT.md)、[详细裁决](decisions/U1_FUTURE_STATE_CLOSURE.md)、[执行约束](AGENTS.md)、[章程](CHARTER.md)。工作分支 engineering/e1-e2-u1-matrix-contract，Draft PR #1 未合并。旧CURRENT 88276字符保留在Git，不再把历史流水账当当前状态。以下是A实际可得范围的首次综合，非全历史重新认证。
+更新：2026-12-10 · §74。唯一当前科学认识与任务入口；完整历史见[§1—57旧CURRENT固定版本](https://github.com/www51cy/chatgpt_asm/blob/e9c01e569ca978ab448579cbac22a5015d9c500c/CURRENT.md)、[详细裁决](decisions/U1_FUTURE_STATE_CLOSURE.md)、[执行约束](AGENTS.md)、[章程](CHARTER.md)。工作分支 engineering/e1-e2-u1-matrix-contract，Draft PR #1 未合并。旧CURRENT 88276字符保留在Git，不再把历史流水账当当前状态。以下是A实际可得范围的首次综合，非全历史重新认证。
 
 ## 1. 北极星、当前能力与坐标
 固定元法则、持续输入与资源，规则等于内容；机器自己形成、保持、复用、重组有效加工方式，改变后继生成条件，最终开放进化。先机器后谱系；工程构造→真实计算→科学→数学→继承性工程发展。U1 G14J historical-bootstrap-path-b（source pin 510d1520f）唯一主动冻结基座；L567/D222/G1-C4独立冻结归档、仅明确假设对照。不跨基座/profile拼接，不将冻结视为永远正确。
@@ -77,5 +77,8 @@ A实际解压§68冻结U1原始事件流5614597字节、CRC32 502c8cfb/ISIZE一�
 ## 13. 上轮裁决：§72 共享读取的双消费者鉴别
 A实际解压同一原始账本并核CRC/长度；固定UID4/5/6事务570个PC4 READ→PC1 WRITE来源记录全部匹配，源无soft及中间trace READ/LOAD，严格源与写之间0 relative BRANCH。限定阴性，不排除写后消费或其他来源。[裁决](artifacts/U1_FUTURE_STATE_CLOSURE/selective_retention/MANAGER_72.md)、[计算](artifacts/U1_FUTURE_STATE_CLOSURE/selective_retention/evidence/manager72.json)。WRITE不清reg，授权C仅同570源的写后至下一READ/LOAD或出生的离线鉴别，若有独立消费者须给可分离因果端口和合法切点，D审查→A决定真实计算；无则结项，不继续扩窗。零新增机器拍/恢复/候选授权，§69结项，9b/10未证。
 
-## 14. 当前裁决：§73 双消费者限定结项
+## 14. 上轮裁决：§73 双消费者限定结项
 [C实算](science/SELECTIVE_RETENTION/CONSUMERS_72.md)固定570源写后窗均w+3截止，0 BRANCH/WRITE，570 ALLOC及NEXT。按§72停止，不触发D、不扩窗、不新增计算。A读取源码与B唯一父/当前child不变量，推导活跃保护配对数≤min(L,P)≤floor(cap/2)，cap3最多1；[算术枚举](artifacts/U1_FUTURE_STATE_CLOSURE/selective_retention/evidence/manager73.json)，非自然可达性。cap≥4只是两配对同时活跃必要条件，不是递归积累必要条件；不据此扩容，不以同类配对数量代替功能。详见[A裁决](artifacts/U1_FUTURE_STATE_CLOSURE/selective_retention/MANAGER_73.md)。A唯一，下一候选NO_NEW_INCREMENT，未新增机器拍、未独立重放C账本；U1冻结，9b/10未证。
+
+## 15. 当前裁决：§74 U1-EVO继承性工程发展
+冻结U1保留科学基准；独立工程发展线启动，不因局部失败默认丢弃有效结构，不以工程迭代替代自然证据。[A构造](artifacts/U1_FUTURE_STATE_CLOSURE/u1_evo/MANAGER_74.md)：实际原生保护拒写时，将非零三态差分重定向至SHA后8字节选出的普通48格内容地址；保留原程序拒写、无额外ISA或节点，额外计算成本明确，新的固定候选法则，生产继承待验。[源码](engineering/candidates/u1_evo_collision.py)、[实际原语测试](artifacts/U1_FUTURE_STATE_CLOSURE/u1_evo/evidence/manager74.json)6144组/48地址/4非法拒绝，零机器拍，整机adapter未跑（本地DNS阻塞）。Codex限累计128尝试工程集成→D→A；未授权自然计算，不再开历史诊断。T1—T6外部能力验收分账，9b/10未证。

@@ -1,2 +1,2 @@
-# §73 SELECTIVE-RETENTION
-[Final handoff](selective_retention/HANDOFF.md). A only, no new machine authorization. §69 and §72 routes closed.
+# §74 U1-EVO
+[Current development handoff](u1_evo/HANDOFF.md). Codex limited integration then D then A; no natural computation authorized. [Previous route closed](selective_retention/HANDOFF.md).

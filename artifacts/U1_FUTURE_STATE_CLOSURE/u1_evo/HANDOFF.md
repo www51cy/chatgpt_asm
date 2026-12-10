@@ -1,0 +1,2 @@
+# §74 U1-EVO — collision-v1 engineering
+[Decision and authorization](MANAGER_74.md), [A actual primitive result](evidence/manager74.json). Next Codex integration, cumulative ≤128 attempted pool.step calls; no natural computation authorized. D review exact result → A. Frozen U1 retained, old routes closed. Do not build a general platform. Engineering candidate lineage persists independently of scientific baseline. 9b/10 unproved.

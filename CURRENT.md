@@ -190,3 +190,6 @@ A实际解压同一原始账本并核CRC/长度；固定UID4/5/6事务570个PC4 
 
 ## §103 FULL-COVERAGE-CURSOR
 [A实际整机构造与裁决](artifacts/U1_FUTURE_STATE_CLOSURE/full_coverage_cursor/RESULT103.md)：完整恢复§102切点、零前缀，19056完成，控制节点流及22账本精确。新增内容验证让UID2实际写遍48内容与44程序，34267满92，34269原生SEAL生UID4；对照45/92无生。UID4→5继续85验证/85旧NEXT/43规则传递，末87/92无再生。工程完整覆盖/指定过渡生产阳性、后继实际表达阳性；开局自然表达、共同独立因果、下一完整生产周期未证。保留独立候选，固定比较结项，D待审，9b/10不升级。
+
+## §104 FULL-COVERAGE-NATURAL
+[A固定自然准入](artifacts/U1_FUTURE_STATE_CLOSURE/full_coverage_natural/HANDOFF.md)：复用§103候选，从开局一次原输入≤68488，§97基线零重跑。判定完整覆盖、原生出生、后继再次生产及规则传递能否无外部切换表达；分离因果仍需独立证据。9b/10未证。

@@ -108,3 +108,6 @@
 
 ## §113 authorization
 [INHERITED-FUNCTION-CAUSALITY](inherited_function_causality/HANDOFF.md) — one fixed same-law withdrawal comparison,4082 max steps; no other authorization.
+
+## §113 closed
+[INHERITED-FUNCTION-CAUSALITY](inherited_function_causality/HANDOFF.md) — actual postbirth restoration of removed inherited executable material; same measured production, full state not equivalent. D pending, no additional run authorized.

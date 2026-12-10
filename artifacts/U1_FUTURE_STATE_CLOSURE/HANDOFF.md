@@ -69,3 +69,6 @@
 
 ## §106 authorization
 [READ-BOUNDARY-COVERAGE](read_boundary_coverage/HANDOFF.md) — A bounded fixture then conditional opening candidate; no other run authorization.
+
+## §106 closed
+[READ-BOUNDARY-COVERAGE](read_boundary_coverage/HANDOFF.md) — 27/27 routed targets, one birth, old function retention negative; fixed candidate closed, D pending, no new run authorization.

@@ -1,0 +1,7 @@
+# §95 A natural execution and decision
+
+Executed approval commit `27757e080e278ed90fa241ce1f5a7417104d6082`, inheriting engineering commit `eef4f28449250f4f3b44ad90f8c3642074fa7f3b`. Exact required source blobs and approval materialized from the committed tree; serialized output identity records the actual observer and candidate MRO. Python 3.13.5. One original-tape candidate invocation, 68,488 issued and 68,488 done, BUDGET_COMPLETE; zero §90 baseline attempts. No retry, restore or extension.
+
+Verified the raw run manifest, exact attempt/done sequence, both uncompressed stream hashes, full BIRTH tuples, and the decoded inherited ledgers. The complete state stream SHA256 matches §90. All 21 inherited ledgers are equal, with 6 identical BIRTH records, 1066 address captures, 937 consumes and 2 releases. New veto ledger is empty. Engineering witness retained. Natural new protection expression negative in this fixed domain; no joint productive contribution or descendant recurrence established. The unchanged observed trajectory does not establish preservation under active use or full future-state equivalence.
+
+Decision: close this fixed candidate without tuning, input search, replay or extension. Retain §90, frozen U1 and synthetic evidence. Stage 9b/10 unchanged. D independent audit pending. CI acceptance unverified. The offline ZIP includes the complete sealed candidate run, direct §90 comparator, frozen source and indispensable source/runner dependencies. The remote Git commit stores compact result, identity and raw manifests.

@@ -58,5 +58,5 @@
 ## §94 current
 [BIRTH-COMPATIBILITY](birth_compatibility/HANDOFF.md): actual crossed birth content causal recovery and loss, bounded intervention-conditioned coexistence. Original natural failure retained. No further run authorized. D pending.
 
-## §95 current
-[TRANSFER-TOKEN-PROTECTION](transfer_token_protection/HANDOFF.md) — one bounded natural candidate invocation approved, baseline sealed, zero new steps at authorization.
+## §95 closed
+[TRANSFER-TOKEN-PROTECTION](transfer_token_protection/HANDOFF.md) — 68488 completed; zero natural novel vetoes; no rerun; D pending.

@@ -39,3 +39,6 @@
 
 ## §88 current
 [MATERIAL-CAUSALITY](material_causality/HANDOFF.md): matched birth-state intervention complete; productive path effects and nonadditive interaction, no independent functional accumulation. No further run authorized; D pending.
+
+## §89 current
+[ADDRESS-MEDIATION](address_mediation/HANDOFF.md): crossed actual pointer results, bounded separable validation effect; no new candidate or natural run authorized. D pending.

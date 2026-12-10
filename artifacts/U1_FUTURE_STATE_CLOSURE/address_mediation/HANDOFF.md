@@ -1,0 +1,2 @@
+# §89 ADDRESS-MEDIATION
+[Decision](RESULT89.md), [protocol](protocol89.json), [runner](run89.py), [offline verifier](verify89.py), [evidence](evidence89.json), [raw hashes](run89/SHA256SUMS). 502 actual machine steps, two backgrounds crossed with two real NEXT addresses; program validation and active pair at58208 follows assigned83 in both backgrounds, later block follows background. Native-address arms match 20 ledgers/117 rows each. No new candidate/natural run or independent functional accumulation. D pending; no further run authorization.

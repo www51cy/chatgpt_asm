@@ -6,3 +6,6 @@
 
 ## §77 current
 [RELATION-ORDER](organization_composition/HANDOFF.md) A preregistered one bounded candidate comparison; no other run authorization.
+
+## §78 current
+[RESOURCE-COMPOSITION](resource_composition/HANDOFF.md): A completed one candidate run; finite native trajectory retention, independent audit pending. No new run authorization.

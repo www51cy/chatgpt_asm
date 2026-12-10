@@ -102,3 +102,6 @@
 
 ## §112 authorization
 [INHERITED-EXECUTION](inherited_execution/HANDOFF.md) — five artificial ISA slots then conditional fixed candidate continuation, max23088; no other run authorized.
+
+## §112 closed
+[INHERITED-EXECUTION](inherited_execution/HANDOFF.md) — actual bounded continuation; inherited SEAL executed without child, new SEAL produced birth; productive inheritance unproved. D pending, no additional run authorized.

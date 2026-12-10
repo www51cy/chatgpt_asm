@@ -87,3 +87,6 @@
 
 ## §109 authorization
 [RULE-INITIALIZATION](production_inheritance/HANDOFF.md) — one bounded matched candidate at existing counterfactual cut,1194 steps, no natural run.
+
+## §109 blocked / §110 authorization
+[Rule initialization](production_inheritance/HANDOFF.md) — zero-step startup error preserved; separate corrected bounded authorization after actual zero-step preflight.

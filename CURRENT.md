@@ -1,5 +1,5 @@
 # ASM 科研总路线与累积知识（CURRENT）
-更新：2026-12-09 · §69。唯一当前科学认识与任务入口；完整历史见[§1—57旧CURRENT固定版本](https://github.com/www51cy/chatgpt_asm/blob/e9c01e569ca978ab448579cbac22a5015d9c500c/CURRENT.md)、[详细裁决](decisions/U1_FUTURE_STATE_CLOSURE.md)、[执行约束](AGENTS.md)、[章程](CHARTER.md)。工作分支 engineering/e1-e2-u1-matrix-contract，Draft PR #1 未合并。旧CURRENT 88276字符保留在Git，不再把历史流水账当当前状态。以下是A实际可得范围的首次综合，非全历史重新认证。
+更新：2026-12-10 · §70。唯一当前科学认识与任务入口；完整历史见[§1—57旧CURRENT固定版本](https://github.com/www51cy/chatgpt_asm/blob/e9c01e569ca978ab448579cbac22a5015d9c500c/CURRENT.md)、[详细裁决](decisions/U1_FUTURE_STATE_CLOSURE.md)、[执行约束](AGENTS.md)、[章程](CHARTER.md)。工作分支 engineering/e1-e2-u1-matrix-contract，Draft PR #1 未合并。旧CURRENT 88276字符保留在Git，不再把历史流水账当当前状态。以下是A实际可得范围的首次综合，非全历史重新认证。
 
 ## 1. 北极星、当前能力与坐标
 固定元法则、持续输入与资源，规则等于内容；机器自己形成、保持、复用、重组有效加工方式，改变后继生成条件，最终开放进化。先机器后谱系；工程构造→真实计算→科学→数学→继承性工程发展。U1 G14J historical-bootstrap-path-b（source pin 510d1520f）唯一主动冻结基座；L567/D222/G1-C4独立冻结归档、仅明确假设对照。不跨基座/profile拼接，不将冻结视为永远正确。
@@ -65,5 +65,8 @@
 ## 9. 上轮裁决：§68 RESULT-RELAY
 Codex有限真实工程验证与D独立数学/身份审查已交付；限定工程接受，累计工程预算NOT_CERTIFIED保留，不补跑。D固定mask可逆性不等于整机或功能保持。A明确承担独立新自然预算决策：一次双臂从开局比较，各68488尝试上限，总136976，旧封存输入、seed、cap3、TTL40000、widened blank44；零拍身份条件满足才开跑，先基座核对§60封存摘要，再候选。实际阶段结果及原生账本封存，失败即停，不补跑、不干预、不扩窗。详见[§68裁决](artifacts/U1_FUTURE_STATE_CLOSURE/result_relay/MANAGER_68.md)和[交接](artifacts/U1_FUTURE_STATE_CLOSURE/result_relay/HANDOFF.md)。当前Codex→C→D→A；9b/10未证，冻结U1不变。
 
-## 10. 当前裁决：§69 RESULT-RELAY结项
+## 10. 上轮裁决：§69 RESULT-RELAY结项
 [实际自然计算](artifacts/U1_FUTURE_STATE_CLOSURE/result_relay/RESULT68.md)、[C](science/RESULT_RELAY/NATURAL_68_C.md)、[D](science/RESULT_RELAY/NATURAL_68_D.md)及[A裁决](artifacts/U1_FUTURE_STATE_CLOSURE/result_relay/MANAGER_69.md)：112383次记录尝试，基线复现§60，7 vs 1出生、共同窗3 vs1、候选无live，生产继承NEGATIVE。16091非零中继、5295局部桥、543实际门写条件对照、141程序改变，限定局部阳性，不等于新功能或生产因果。A实际归一统计见[evidence](artifacts/U1_FUTURE_STATE_CLOSURE/result_relay/evidence/manager69.json)。原观察摘要FAIL，D重新绑定原始流；工程累计预算NOT_CERTIFIED及恢复等OPEN保留。冻结U1继续主基座，候选保留不升级；未用24593尝试撤销，不补跑/调参。RM1/RM3：共享48格hash门使局部供体保持不等于生成条件保持；全未来有效状态普遍等价又排除新增可观察行为，下一构造须选择性能力保持契约，不预装目标。当前唯一A，无新增计算授权，不自动变体；9b/10未证。
+
+## 11. 当前裁决：§70 SELECTIVE-RETENTION
+A实际读取R6派生4273行，1717子写，44/44程序末写匹配同址READ及出生值，11/11程序字；PC2/3/9四格各有历史拒写候选，非完整版本或因果认证。[计算](artifacts/U1_FUTURE_STATE_CLOSURE/selective_retention/evidence/manager70.json)、[裁决](artifacts/U1_FUTURE_STATE_CLOSURE/selective_retention/MANAGER_70.md)。R6原NL53身份OPEN，UID43出生后表达未证。选择性保持构造约束：材料传递C→真实表达E→新关系生成V→实际保护消费L及独立生产贡献，不能复制旧pair代替。现有原生端口允许间接重建，不证明实际完成。当前A唯一，优先现存封存后继实际消费者证据，不扩旧窗、不造lease继承或新候选、不新增机器拍；无可识别路径则候选NO_NEW_INCREMENT。§69结项不变，9b/10未证。

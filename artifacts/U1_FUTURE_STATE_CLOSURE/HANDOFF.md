@@ -105,3 +105,6 @@
 
 ## §112 closed
 [INHERITED-EXECUTION](inherited_execution/HANDOFF.md) — actual bounded continuation; inherited SEAL executed without child, new SEAL produced birth; productive inheritance unproved. D pending, no additional run authorized.
+
+## §113 authorization
+[INHERITED-FUNCTION-CAUSALITY](inherited_function_causality/HANDOFF.md) — one fixed same-law withdrawal comparison,4082 max steps; no other authorization.

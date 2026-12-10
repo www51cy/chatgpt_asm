@@ -105,3 +105,6 @@ A实际解压同一原始账本并核CRC/长度；固定UID4/5/6事务570个PC4 
 §76 后继消费者限定筛查：[实算](artifacts/U1_FUTURE_STATE_CLOSURE/paired_port/CONSUMER_REVIEW.md)。299双非零人工端口×3固定输入×4臂，3588原生及参考全匹配；差分秩2/1/0=637/234/26，597四臂输出可区分，269非零交互。限定局部消费阳性、普遍保持反证；非整机生产因果。结束固定筛查，不调参、不安装、不新增自然计算；旧生产能力保持未证，9b/10不变。
 
 §76 原生生产接口筛查结项：[实际计算](artifacts/U1_FUTURE_STATE_CLOSURE/paired_port/NATIVE_INTERFACE_REVIEW.md)。固定原生UID1成功生产1094拍，36原门提案全匹配，候选逐拍独立提案16差（10失/6增），4实际READ地址重叠；236端口偏离同快照原生选择器恒等式。非整机反事实或生产因果。继承§69/75负证，PAIRED-PORT保留原语结项、不安装/调参/扩窗；下一结构研究关注材料与执行生成接口耦合，未实现新整机，零新增机器拍，9b/10不变。
+
+## §77 ORGANIZATION-COMPOSITION / RELATION-ORDER
+[A预注册](artifacts/U1_FUTURE_STATE_CLOSURE/organization_composition/MANAGER.md)：原生门序及内容律/ISA/资源不变，现存双向核对live父子关系按父T0=2反转执行先后，稳定拓扑排序。非旧全局周期/随机调度，探索性固定候选，不预装功能。A一次从开局自然比较授权68488候选尝试、零基线、无重试；继承封存输入和基线，结果待执行。9b/10未证。

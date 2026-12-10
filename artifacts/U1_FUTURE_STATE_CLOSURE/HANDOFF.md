@@ -3,3 +3,6 @@
 
 ## §76 current exploratory construction
 [PAIRED-PORT](paired_port/HANDOFF.md) — algebra prototype tested, no machine integration or new natural run authorized. §75 raw independent audit remains open.
+
+## §77 current
+[RELATION-ORDER](organization_composition/HANDOFF.md) A preregistered one bounded candidate comparison; no other run authorization.

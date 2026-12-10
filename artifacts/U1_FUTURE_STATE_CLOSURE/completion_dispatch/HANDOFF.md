@@ -1,3 +1,3 @@
 # §96 COMPLETION-DISPATCH
 
-A authorizes one bounded matched counterfactual based on engineering commit `e50bbe5e8e70c670d7cce458bd38242875cc20d4`. Reconstruct original prefix through 2032 (2033 steps). Fork the full state, control §90 and pulse §90 plus completion-dispatch only at tick 2033, each through fixed tick 3339 inclusive (1307 each), total cap 4647. No retry, extension or tuning. Exact control must match sealed §95 node rows. Check whether local gate-to-WRITE effect persists through birth and into descendant production. This intervention cannot establish natural joint contribution or 9b. [Executable authorization](approval.json) and [runner](run96.py).
+Closed fixed counterfactual. [A result](RESULT96.md), [evidence](evidence96.json), [raw manifest](run96/SHA256SUMS), [archive SHA256](archive96.sha256). Executed authorization `a7f8086358748c8faf34d58ffed56a0562dd1304`. 4647 completed. Bounded production retention negative. No retry or extension. D pending.

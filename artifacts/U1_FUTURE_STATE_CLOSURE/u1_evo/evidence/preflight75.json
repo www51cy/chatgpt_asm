@@ -1,0 +1,44 @@
+{
+  "budget": 68488,
+  "candidate_mro": [
+    "engineering.candidates.u1_evo_collision:EvoCollisionPool",
+    "asm_core.bootstrap:BootstrapPool",
+    "asm_core._bootstrap.dataflow_leases:DataflowLeasePool",
+    "asm_core._bootstrap.local_flow:LocalFlowPool",
+    "asm_core._bootstrap.exploration_entry:ExplorationEntryPool",
+    "asm_core._bootstrap.completion_entry:CompletionEntryPool",
+    "asm_core._bootstrap.cyclic_construction:CyclicConstructionPool",
+    "asm_core._bootstrap.validated_copy_leases:ValidatedCopyLeases",
+    "asm_core._bootstrap.verify_transfer:TraceCombined",
+    "asm_core._bootstrap.combined_trial:CombinedPool",
+    "asm_core._bootstrap.mutation_revival:MutationRevivalPool",
+    "asm_core._bootstrap.distributed_gate:DistributedGatePool",
+    "asm_core._bootstrap.arms:GatedPool",
+    "asm_core._bootstrap.fairpool:FairPool",
+    "asm_core._bootstrap.pool:Pool",
+    "builtins:object"
+  ],
+  "in_memory_parity": {
+    "candidate_profile": "U1/G14-J/evo-collision-v1",
+    "candidate_profile_is_PROFILE": true,
+    "native_cfg_defaults": true,
+    "next_tick_zero": true,
+    "ns_equal": true,
+    "rng_state_equal": true,
+    "step_fn_identity": true,
+    "type_ok": true,
+    "vars_keyset_ok": true,
+    "vars_value_diff": []
+  },
+  "input_head_run": "5ca07c8 (A §75) / reviewed engineering 6e67308",
+  "manifest_lines": 119,
+  "manifest_sha_ok": true,
+  "preflight": "§75 zero-step source/runner preflight (no pool.step)",
+  "source_sha_ok": {
+    "engineering/candidates/evo_collision.py": true,
+    "engineering/candidates/u1_evo_collision.py": true,
+    "engineering/interfaces/checkpoint.py": true
+  },
+  "tape_len": 68488,
+  "tape_sha_ok": true
+}

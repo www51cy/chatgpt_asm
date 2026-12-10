@@ -45,3 +45,6 @@
 
 ## §90 current
 [ADDRESS-COMPOSITION](address_composition/HANDOFF.md): actual endogenous address-state regeneration under engineered rule; partial production retention, D pending; no additional run authorized.
+
+## §91 current
+[ADDRESS-CAUSALITY](address_causality/HANDOFF.md): actual matched removal, original export failure preserved and separate remove completed; immediate effect positive, measured birth necessity negative. D pending; no extra run authorized.

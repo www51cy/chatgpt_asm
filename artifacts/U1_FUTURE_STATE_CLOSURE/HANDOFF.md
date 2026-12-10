@@ -33,3 +33,6 @@
 
 ## §86 current
 [RELATION-LATCH](relation_latch/HANDOFF.md): real capture and exact prior node history, zero natural consumption; no new run authorization. D pending.
+
+## §87 current
+[MATERIAL-COMPOSITION](material_composition/HANDOFF.md): natural material incorporation and local law response, partial production retention, §86 nonempty recovery exact. No additional run authorization. D pending.

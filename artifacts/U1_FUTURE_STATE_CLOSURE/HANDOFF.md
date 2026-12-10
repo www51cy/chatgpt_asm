@@ -81,3 +81,6 @@
 
 ## §108 authorization
 [PRODUCTION-INHERITANCE corrected bounded experiment](production_inheritance/HANDOFF.md) — new explicit 9545-step authorization after zero-step preflight; no old budget carryover.
+
+## §108 closed
+[PRODUCTION-INHERITANCE](production_inheritance/HANDOFF.md) — eight arms complete, conditional content causality and rule initialization admission gap, no natural repair or new run authorization. D pending.

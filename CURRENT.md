@@ -187,3 +187,6 @@ A实际解压同一原始账本并核CRC/长度；固定UID4/5/6事务570个PC4 
 
 ## §102 VERIFIED-COVERAGE-CURSOR
 [A实际构造与裁决](artifacts/U1_FUTURE_STATE_CLOSURE/verified_coverage_cursor/RESULT102.md)：52868完成，控制节点及22账本一致。规则互素步长条件性全覆盖，有限遍历夹具25392单孔/276全满通过。反事实候选44次实际验证覆盖44程序格（34027齐全），峰值45/92；控制1906次仅1格。候选内容WRITE实际1862次均22，冻结程序区provenance未为其产出copy_check，持续覆盖因此断在内容接口。双方无UID2→UID4规则传递或出生。固定构造结项，保留程序覆盖；下一构造从实际内容READ→WRITE语义接续，先验证双区覆盖及原生出生守卫。D待审、零新增自然授权、9b/10未升级。
+
+## §103 FULL-COVERAGE-CURSOR
+[A固定工程构造及反事实](artifacts/U1_FUTURE_STATE_CLOSURE/full_coverage_cursor/HANDOFF.md)：继承§102程序全覆盖及内容copy_check缺口，候选通过原生指令、READ来源、实际执行及写入后值核验内容WRITE，再用同一选择器推进。恢复§102完整切点33812，双臂各9528至43339、总上限19056，零前缀重算。验收真实内容覆盖、92格与原生出生。零新增自然授权，9b/10未证。

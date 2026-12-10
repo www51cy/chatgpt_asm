@@ -1,0 +1,2 @@
+# §85 RECIPROCAL-TRANSFER
+[Decision](RESULT85.md), [protocol](protocol85.json), [source](../../../engineering/candidates/u1_reciprocal_transfer.py), [fixture](fixture85.py), [fixture result](fixture85.json), [runner](run85.py), [verification](verify85.py), [evidence](evidence85.json), [raw hashes](original/SHA256SUMS). Actual55140 ticks NO_LIVE;46 exchanges,43 read witnesses,3 births vs comparator7. Fixed candidate closed, no further run authorization. D pending. U1 frozen, §78 independent asset.

@@ -27,3 +27,6 @@
 
 ## §84 current
 [INTERFACE-REUSE](interface_reuse/HANDOFF.md): actual reuse, no new natural steps; CI extended with existing synthetic fixtures.
+
+## §85 current
+[RECIPROCAL-TRANSFER](reciprocal_transfer/HANDOFF.md): actual natural exchange/read witnesses, sustained retention negative; no further run authorization. D pending. §75 raw original now mirrored by concurrent commit4fc1d387; independent review remains open.

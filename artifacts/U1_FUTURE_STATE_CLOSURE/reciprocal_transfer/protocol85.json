@@ -1,0 +1,38 @@
+{
+  "id": "U1-RECIPROCAL-TRANSFER-85",
+  "input_head": "aff0c0e2cf372b485e58ff4fcbd0f210fa97a5f5",
+  "authorization": "A 24 synthetic ISA slots then one original tape candidate max68488; no baseline replay or retry",
+  "question": "Does actual repeated validated transfer consume displaced child material as a reciprocal exchange and retain production?",
+  "shared": {
+    "seed": "021200211200222202210201111101000121220222101102",
+    "blank44": true,
+    "initial_program": "44 zero trits (mem[48:92] all 0)",
+    "capacity": 3,
+    "ttl": 40000,
+    "input_law": "widened",
+    "reference": false,
+    "start": "from the opening state (no historical restore / no continuation)",
+    "mechanisms": "U1 _MECHANISMS unchanged (scheduler=uid, scheduler_seed=960096, mode=repair, arm=default3, gate_isa=simultaneous, release_on_full, completion_entry, local_next, relative_flow, normalize_operands, soft_failures, persistent, protection; boundary_flag=False, pair_only=False)"
+  },
+  "frozen_manifest_sha256": "4c1cdab79e213d7331be7784c9a98a5106ba4f49d90767918524dcb4aa4e5de3",
+  "budget_per_arm": 68488,
+  "source_sha256": {
+    "engineering/candidates/u1_resource_composition.py": "d1a6bc9ffa8a952271169c5e36c90a7c427af521a5c30ec2c85ec22ee37409b3",
+    "engineering/candidates/u1_relation_order.py": "3447aad6e1a6397e5943eea71ec627f5950288d1e50389d191ee7526b78b3a53",
+    "engineering/interfaces/checkpoint.py": "77ce112ce374f811ba956dbd8c1675406d17b04c6d719c83351ded0193cfc93c",
+    "engineering/interfaces/state_runtime.py": "4668ea3f36d36d8fcff3a12757212518bf5b9a93670d6753509cfcbe0d11938d",
+    "engineering/interfaces/state_matrix.py": "5383e76ae1b7b61293629bd7edde9f3bcd808053698aac0e7c9fa4e63eff94e2",
+    "engineering/candidates/u1_reciprocal_transfer.py": "e9d6efafa3e685dd4d7caf6fb920eb8995fbf141c02a1a2e73990a3791b01a18",
+    "artifacts/U1_FUTURE_STATE_CLOSURE/reciprocal_transfer/fixture85.py": "0ea4f210d45e3a1777109142c74d30e6584fbe92970d0510b23ad097d0043b73",
+    "artifacts/U1_FUTURE_STATE_CLOSURE/reciprocal_transfer/run85.py": "a5f3b64f8910e97132277c69b06f564644cb9984a01334a6a878aea520818704"
+  },
+  "criteria": "Verify original copy and reciprocal material conservation, actual downstream read or fetch, natural births and retention; no claim of independent new function from exchange alone.",
+  "stop": "fixture failure, identity mismatch, exception, no live or budget; no tuning",
+  "inputs": {
+    "original": {
+      "path": "artifacts/U1_FUTURE_STATE_CLOSURE/register_relative_jump/input/u1_switch_shuffle51042_prefix68488.txt",
+      "sha256": "12d8a9194bc40351f4f2e504613622b84c18d55c6af76be77887d4de21b59b93",
+      "chars": 68488
+    }
+  }
+}

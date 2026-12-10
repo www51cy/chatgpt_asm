@@ -51,3 +51,6 @@
 
 ## §92 current
 [JOINT-RELATION](joint_relation/HANDOFF.md): matched factorial of native lease cell and engineered address token, old protection necessary for measured birth, new token local effect only. D pending; no additional run authorized.
+
+## §93 current
+[DUAL-CONSUMER](dual_consumer/HANDOFF.md): distinct engineered consumer, natural joint retention negative; no further run authorization. D pending.

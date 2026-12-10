@@ -1,2 +1,5 @@
 # §75 U1-EVO — natural candidate comparison
 [Decision](MANAGER_75.md), [frozen protocol](natural75.json), [runner](run_natural75.py). Codex one candidate run ≤68488 attempts, zero new baseline attempts, sealed baseline digest check. No restore/retry/extension; C interpretation then D audit then A. Engineering deviation retained, remaining budget cancelled. No stage promotion.
+
+## A independent replication
+[Provisional A result](MANAGER_75_A.md), [runner](run_natural75_A_replication.py), [result](runs75_A_replication/result.json), [expected hashes](runs75_A_replication/SHA256SUMS). BLOCKED_RAW_SYNC: eight original output files still local; C/D analysis after raw sync, no new run. Original Codex run remains separate.

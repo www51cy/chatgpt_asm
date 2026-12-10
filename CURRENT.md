@@ -85,3 +85,7 @@ A实际解压同一原始账本并核CRC/长度；固定UID4/5/6事务570个PC4 
 
 ## 16. 当前裁决：§75 U1-EVO自然准入
 [Codex](artifacts/U1_FUTURE_STATE_CLOSURE/u1_evo/RESULT74.md)、[D](science/U1_FUTURE_STATE_CLOSURE/U1_EVO_74_D.md)限定工程接受；A实际复核23+30=53尝试/完成配对，重跑授权偏离不追认、累计完整性未认证、余75取消。合成原生拒写→内容单格变化、无拒写10拍一致、有限恢复，READ/fetch/完整参考动态等OPEN。A独立批准[§75](artifacts/U1_FUTURE_STATE_CLOSURE/u1_evo/MANAGER_75.md)一次候选自然68488尝试上限，复用§68已封存原生基线（零新增基线拍），[协议](artifacts/U1_FUTURE_STATE_CLOSURE/u1_evo/natural75.json)、[runner](artifacts/U1_FUTURE_STATE_CLOSURE/u1_evo/run_natural75.py)已写未运行。Codex零拍身份与入口审查后一次执行→C→D→A，不重跑/恢复/扩窗。T1–T6分账，9b/10未证。
+
+
+## §75-A A独立自然复算（限定、待审）
+[A实际复算与裁决](artifacts/U1_FUTURE_STATE_CLOSURE/u1_evo/MANAGER_75_A.md)：43166完成、NO_LIVE，候选1出生 vs 原生7（共同窗1 vs3），三次自然碰撞，首差1621，首代44格程序相同。生产继承限定阴性；新功能及共同生产未证。A本地原始账本已封存并复核，远端仅部分同步，C/D待原始账本；Codex原§75结果仍缺。冻结U1、候选不升级，无新增计算授权，9b/10未证。

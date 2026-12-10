@@ -9,3 +9,6 @@
 
 ## §78 current
 [RESOURCE-COMPOSITION](resource_composition/HANDOFF.md): A completed one candidate run; finite native trajectory retention, independent audit pending. No new run authorization.
+
+## §79 current
+[ORGANIZATION-EXPRESSION](organization_expression/HANDOFF.md): completed bounded dual-arm fixed new environment comparison. No further run authorization; independent audit pending.

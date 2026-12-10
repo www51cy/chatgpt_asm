@@ -178,3 +178,6 @@ A实际解压同一原始账本并核CRC/长度；固定UID4/5/6事务570个PC4 
 
 ## §99 RULE-CARRY-PRODUCTION
 [A实际反事实与裁决](artifacts/U1_FUTURE_STATE_CLOSURE/rule_carry_production/RESULT99.md)：4755完成全配对，控制节点及22账本匹配；1924仅撤UID1尚待生的格45，完整单JSON差分。1925—1929仅此规则格异，1930真实程序验证再次传递规则1并汇合；后继44实际验证、24规则传递、两完整BIRTH一致，终点仅运行标签与额外规则账本不同。该次早期传递的固定窗口生产必要性阴性；同一待生事务重建旧值，不是后继功能递归。结项，不以补跑扩窗搜阳性，D待审，9b/10不升级。
+
+## §100 RULE-CARRY-BIRTH-CAUSALITY
+[A固定反事实](artifacts/U1_FUTURE_STATE_CLOSURE/rule_carry_birth_causality/HANDOFF.md)：继承§99的出生前自然补偿反证，切点改到真实UID1出生后2245，仅撤规则45，JSON增量重建完整前像。2246前缀+双臂1094，固定3339、共4434上限。验收UID1后继真实验证、规则传递与完整出生，不授权自然运行，9b/10未证。

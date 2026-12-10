@@ -1,0 +1,3 @@
+# §100 RULE-CARRY-BIRTH-CAUSALITY
+
+A authorizes a single matched counterfactual. Inherit §98 live effect and §99 observed prebirth recarry. Same §97 complete state through actual UID1 birth at tick 2245. Control unchanged; intervention replaces only UID1 rule cell 45 from 1 to historical pre-carry value 2. Prove one JSON delta and replay the complete start. 2246 prefix steps, 1094 each through fixed tick 3339, total cap 4434. Exact factual node and ledger comparisons, §97 machine unchanged. Check actual validation, new rule transfer, and complete birth separately. Stop on mismatch or failure; no retry, tuning, extension or natural run. [Runner](run100.py), [approval](approval.json).

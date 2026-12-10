@@ -60,3 +60,6 @@
 
 ## §95 closed
 [TRANSFER-TOKEN-PROTECTION](transfer_token_protection/HANDOFF.md) — 68488 completed; zero natural novel vetoes; no rerun; D pending.
+
+## §105 authorization
+[MATURE-COVERAGE](mature_coverage/HANDOFF.md) — A conditional fixture and single fixed natural candidate; no other run authorization.

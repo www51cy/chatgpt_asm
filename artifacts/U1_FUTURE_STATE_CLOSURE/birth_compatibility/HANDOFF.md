@@ -1,0 +1,2 @@
+# §94 BIRTH-COMPATIBILITY
+[Decision](RESULT94.md), [protocol](protocol94.json), [runner](run94.py), [zero-step failed preflight](preflight_failed/traceback.txt), [offline verifier](verify94.py), [evidence](evidence94.json), [summary](run94/summary.json), [raw manifest](run94/SHA256SUMS). Actual76232 steps, crossed birth content determines fixed-window UID1 production in both backgrounds. §93 background with §90 content expresses both consumers but artificial intervention; natural original negative retained. No new run authorization. D pending.

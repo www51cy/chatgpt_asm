@@ -54,3 +54,6 @@
 
 ## §93 current
 [DUAL-CONSUMER](dual_consumer/HANDOFF.md): distinct engineered consumer, natural joint retention negative; no further run authorization. D pending.
+
+## §94 current
+[BIRTH-COMPATIBILITY](birth_compatibility/HANDOFF.md): actual crossed birth content causal recovery and loss, bounded intervention-conditioned coexistence. Original natural failure retained. No further run authorized. D pending.

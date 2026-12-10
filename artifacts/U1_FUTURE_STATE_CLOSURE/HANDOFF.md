@@ -66,3 +66,6 @@
 
 ## §105 closed
 [MATURE-COVERAGE](mature_coverage/HANDOFF.md) — natural program coverage twice completed, old functional retention negative; actual archive and matrix evidence recorded. D pending. No new run authorization.
+
+## §106 authorization
+[READ-BOUNDARY-COVERAGE](read_boundary_coverage/HANDOFF.md) — A bounded fixture then conditional opening candidate; no other run authorization.

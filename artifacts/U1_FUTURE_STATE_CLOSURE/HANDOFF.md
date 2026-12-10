@@ -15,3 +15,6 @@
 
 ## §80 current
 [ORGANIZATION-CAUSALITY](organization_causality/HANDOFF.md): matched intervention complete, no extra run authorized. A next structural productive relation construction; independent audit pending.
+
+## §81 current
+[LEASE-ADDRESS](productive_relation/HANDOFF.md): completed fixture and one natural candidate, no activation. Prototype closed; no further run authorized. D pending.

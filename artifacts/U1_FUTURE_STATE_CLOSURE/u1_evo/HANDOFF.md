@@ -7,3 +7,5 @@
 [Internal successor review](MANAGER_75_SUCCESSOR.md) and [derived evidence](evidence/manager75_successor.json): local raw analysis complete, independent D pending raw sync. No new run or candidate authorized.
 
 [Structural local computation](MANAGER_75_STRUCTURAL.md), [reproducible code](verify75_structural.py), [evidence](evidence/manager75_structural.json). Identity mirrored; seven original output files remain missing. No new run or candidate authorized.
+
+[Incremental archive validation](MANAGER_75_DELTA.md), [evidence](evidence/manager75_delta.json), [verification](verify75_delta.py). Local structural research may proceed without redundant full checkpoint upload; external D requires original or verified equivalent evidence. Seven files still absent remotely; no new natural run or candidate authorized.

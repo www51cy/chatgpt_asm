@@ -1,0 +1,47 @@
+{
+  "checkpoints": [
+    {
+      "name": "initial.json",
+      "next_tick": 0,
+      "raw_bytes": 202766,
+      "gzip_bytes": 11151,
+      "payload_sha256": "d7d214d4f8a132211bfa6e88f82c08150704454d4df4b38e64b28535ba03822a"
+    },
+    {
+      "name": "cp_4096.json",
+      "next_tick": 4097,
+      "raw_bytes": 3120115,
+      "gzip_bytes": 53909,
+      "payload_sha256": "7b17cd5acda787db285048387f2879bd5bf21355c5771aeaf7230745450d83f6",
+      "delta_ops": 35,
+      "delta_gzip_bytes": 27689,
+      "replay_equal": true
+    },
+    {
+      "name": "cp_16384.json",
+      "next_tick": 16385,
+      "raw_bytes": 4634681,
+      "gzip_bytes": 89162,
+      "payload_sha256": "aa76886f0d7b9953bb6b7d0369d8588ee30f3c1a92e2aaaecbebe57ea1f4f391",
+      "delta_ops": 32,
+      "delta_gzip_bytes": 29750,
+      "replay_equal": true
+    },
+    {
+      "name": "end.json",
+      "next_tick": 43166,
+      "raw_bytes": 13260021,
+      "gzip_bytes": 216302,
+      "payload_sha256": "9834a691264595e6f668c49e8fce6a5138b928264cdf111ecf4580b36da3340d",
+      "delta_ops": 28,
+      "delta_gzip_bytes": 89987,
+      "replay_equal": true
+    }
+  ],
+  "original_9_hashes_verified": true,
+  "full_machine_steps": 0,
+  "scope": "four sealed checkpoint payloads only; no intermediate history reconstruction",
+  "state_gzip_bytes": 1895080,
+  "event_gzip_bytes": 199564,
+  "attempt_gzip_bytes": 295800
+}

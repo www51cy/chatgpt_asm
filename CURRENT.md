@@ -122,3 +122,6 @@ A实际解压同一原始账本并核CRC/长度；固定UID4/5/6事务570个PC4 
 
 ## §81 PRODUCTIVE-RELATION-COMPOSITION / LEASE-ADDRESS
 [A实际构造/实验/裁决](artifacts/U1_FUTURE_STATE_CLOSURE/productive_relation/RESULT81.md)：继承§78，普通READ raw8在有效旧保护关系非空时用旧地址集合重定向ptr，原生READ/WRITE/验证。三臂18人工ISA槽，真实验证/lease形成后ptr50/reg0→62/1，后继真实WRITE/actual_read，移除旧lease回50/0；同父子pair，非独立新功能，无gate试验。一次新候选自然68488拍，零激活，全部节点行及19原生账本与§79候选相同；116 raw8 READ、19前序验证pair，前拍投影0同时待生未满，非精确拍内前像。工程限定阳性、自然表达阴性，不以未激活状态相等为有效保持。U1冻结、§78独立候选、§81原型结项；不换operand/扩保护期/自动继承/搜索输入/补跑。下一构造需处理真实生产操作与关系可用期，不再盲目增加入口；9b/10未证。A本地预注册后远端同步，D待审。
+
+## §82 COMPLETION-RELATION
+[A实际构造/计算/裁决](artifacts/U1_FUTURE_STATE_CLOSURE/completion_relation/RESULT82.md)：继承§78，原生末次补空WRITE前取有效lease，完成后以子代前5格选择旧地址写入子代已有ptr；不扩保护期/不改出生守卫。24人工ISA槽三臂ptr0/60/0、READ0/1/0，人工预填含覆盖旧地址49。一次自然44872拍NO_LIVE，两次激活1935/3249，ptr75/54，均保留到出生后READ；UID1实际READ2246→验证WRITE2248给UID2，UID2后继验证首写为self。首差仅ptr、首出生92格及完整BIRTH同§79；共同窗2 vs3出生、404 vs256实际READ检查（含self），终点无live。两次lease均44格全满，p=48+s mod44，未证关系特异历史结构传递。自然表达限定阳性、生产保持阴性、9b/10未证；不调ptr/输入/operand/保护期/容量/补跑，余23616撤销。保留原型与反证，§78独立资产、U1冻结。下一构造须有区别于集合饱和的真实历史关系贡献及实际消费者。A本地预注册、远端事后同步，D待审。

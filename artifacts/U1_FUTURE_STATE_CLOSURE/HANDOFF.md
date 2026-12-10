@@ -18,3 +18,6 @@
 
 ## §81 current
 [LEASE-ADDRESS](productive_relation/HANDOFF.md): completed fixture and one natural candidate, no activation. Prototype closed; no further run authorized. D pending.
+
+## §82 current
+[COMPLETION-RELATION](completion_relation/HANDOFF.md): natural expression with saturated lease, retention negative; no further run authorization. D pending.

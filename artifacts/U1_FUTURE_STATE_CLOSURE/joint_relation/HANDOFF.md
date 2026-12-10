@@ -1,0 +1,2 @@
+# §92 JOINT-RELATION
+[Decision](RESULT92.md), [protocol](protocol92.json), [runner](run92.py), [verifier](verify92.py), [evidence](evidence92.json), [raw hashes](run92/SHA256SUMS). Actual31688 steps, four arms. Single lease address80 required for fixed UID3 birth, address token changes pointer independently but birth not necessary. Both protected arms same birth and endpoint node row; no full future equivalence or independent joint production. U1 frozen; §78/87/90 independent. No additional run authorized. D pending.

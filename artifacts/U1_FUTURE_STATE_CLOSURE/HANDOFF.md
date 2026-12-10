@@ -48,3 +48,6 @@
 
 ## §91 current
 [ADDRESS-CAUSALITY](address_causality/HANDOFF.md): actual matched removal, original export failure preserved and separate remove completed; immediate effect positive, measured birth necessity negative. D pending; no extra run authorized.
+
+## §92 current
+[JOINT-RELATION](joint_relation/HANDOFF.md): matched factorial of native lease cell and engineered address token, old protection necessary for measured birth, new token local effect only. D pending; no additional run authorized.

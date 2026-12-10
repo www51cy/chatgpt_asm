@@ -1,2 +1,2 @@
-# §71 SELECTIVE-RETENTION — NATIVE REGENERATION
-[Decision](MANAGER_71.md), [actual raw-event aggregation](evidence/manager71.json). A only; native same-type relation renewal observed across successful generations, independent new role and causal bridge OPEN. No candidate or new machine authorization; §69 closed. Next A considers concrete independent role construction using actual repeated consumer; no further broad material survey. 9b/10 unproved.
+# §72 SELECTIVE-RETENTION — C bounded dual-consumer discrimination
+[Decision and exact scope](MANAGER_72.md), [A calculation](evidence/manager72.json). C next, offline only fixed570 source instances after qualifying WRITE until next READ/LOAD or birth. D reviews if distinct separable role; A decides actual experiment. Negative/unidentifiable closes route. Zero machine authorization, no physical change, no stage promotion.

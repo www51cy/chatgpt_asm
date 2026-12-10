@@ -42,3 +42,6 @@
 
 ## §89 current
 [ADDRESS-MEDIATION](address_mediation/HANDOFF.md): crossed actual pointer results, bounded separable validation effect; no new candidate or natural run authorized. D pending.
+
+## §90 current
+[ADDRESS-COMPOSITION](address_composition/HANDOFF.md): actual endogenous address-state regeneration under engineered rule; partial production retention, D pending; no additional run authorized.

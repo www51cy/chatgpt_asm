@@ -75,3 +75,6 @@
 
 ## §107 authorization
 [PRODUCTION-INHERITANCE](production_inheritance/HANDOFF.md) — one fixed eight-arm birth-factorial intervention, max11794 steps.
+
+## §107 blocked
+[PRODUCTION-INHERITANCE](production_inheritance/HANDOFF.md) — 3158 completed, unclocked ledger comparison failure; 7 arms unstarted, no retry or further run authorized. D pending.

@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/mnt/data/asm107/artifacts/U1_FUTURE_STATE_CLOSURE/production_inheritance/run107.py", line 63, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/mnt/data/asm107/artifacts/U1_FUTURE_STATE_CLOSURE/production_inheritance/run107.py", line 54, in main
+    for k,v in ev.items():assert v==[x for x in events[bg][k] if cut<tick(x)<=end],k
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: seal_band

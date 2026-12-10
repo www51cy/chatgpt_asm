@@ -1,0 +1,2 @@
+# §88 MATERIAL-CAUSALITY
+[Decision](RESULT88.md), [protocol](protocol88.json), [runner](run88.py), [offline verifier](verify88.py), [evidence](evidence88.json), [raw manifest](run88/SHA256SUMS). 83009 actual completed steps; factual full endpoint match; four arms two subsequent births each, distinct programs and actual productive paths, nonadditive timing. No independent functional accumulation proof. U1 frozen; retain §78/§87 independently. D pending, no additional run authorized.

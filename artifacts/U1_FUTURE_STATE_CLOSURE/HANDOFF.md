@@ -36,3 +36,6 @@
 
 ## §87 current
 [MATERIAL-COMPOSITION](material_composition/HANDOFF.md): natural material incorporation and local law response, partial production retention, §86 nonempty recovery exact. No additional run authorization. D pending.
+
+## §88 current
+[MATERIAL-CAUSALITY](material_causality/HANDOFF.md): matched birth-state intervention complete; productive path effects and nonadditive interaction, no independent functional accumulation. No further run authorized; D pending.

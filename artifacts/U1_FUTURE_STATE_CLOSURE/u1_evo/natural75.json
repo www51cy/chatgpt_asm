@@ -1,0 +1,48 @@
+{
+  "id": "U1-EVO-NATURAL-75",
+  "input_head": "674388ac8ce4fb1a73def616603d44d8489c1d45",
+  "engineering_commit": "6e6730891b0fcaebdb1c5e7f4ede99d59990fe01",
+  "audit_commit": "674388ac8ce4fb1a73def616603d44d8489c1d45",
+  "status": "A_AUTHORIZED_ONCE_CONDITIONAL",
+  "input": {
+    "path": "artifacts/U1_FUTURE_STATE_CLOSURE/register_relative_jump/input/u1_switch_shuffle51042_prefix68488.txt",
+    "chars": 68488,
+    "utf8_bytes": 174323,
+    "sha256": "12d8a9194bc40351f4f2e504613622b84c18d55c6af76be77887d4de21b59b93",
+    "prefix_equals_full_tape_head": true,
+    "rule": "first 68488 Unicode scalars of the full shuffle51042 tape; identical to M52B comparison input"
+  },
+  "shared": {
+    "seed": "021200211200222202210201111101000121220222101102",
+    "blank44": true,
+    "initial_program": "44 zero trits (mem[48:92] all 0)",
+    "capacity": 3,
+    "ttl": 40000,
+    "input_law": "widened",
+    "reference": false,
+    "start": "from the opening state (no historical restore / no continuation)",
+    "mechanisms": "U1 _MECHANISMS unchanged (scheduler=uid, scheduler_seed=960096, mode=repair, arm=default3, gate_isa=simultaneous, release_on_full, completion_entry, local_next, relative_flow, normalize_operands, soft_failures, persistent, protection; boundary_flag=False, pair_only=False)"
+  },
+  "frozen_manifest_sha256": "4c1cdab79e213d7331be7784c9a98a5106ba4f49d90767918524dcb4aa4e5de3",
+  "source_sha256": {
+    "engineering/candidates/evo_collision.py": "7c2bb70ea355194288fee1903146d8a30a4c3c47f9525dd3d14e7084c30ca72e",
+    "engineering/candidates/u1_evo_collision.py": "7a782f96054f55edefdad212b14edbb8a69021eae20b5eef98cf14507db743e1",
+    "engineering/interfaces/checkpoint.py": "77ce112ce374f811ba956dbd8c1675406d17b04c6d719c83351ded0193cfc93c"
+  },
+  "baseline": {
+    "reuse_sealed": true,
+    "source": "artifacts/U1_FUTURE_STATE_CLOSURE/result_relay/runs68/base_u1",
+    "states_hash": "86803a427dd664d21e4a8ec60fd740258e26de7fc71572260f7ae2963a5654d4",
+    "events_hash": "4aa0007c4966d489a50eb2b0f8471cc5dd42f716e3abf80a3774385441052ce6",
+    "births": 7
+  },
+  "budget": {
+    "candidate_attempts": 68488,
+    "baseline_attempts": 0,
+    "invocations": 1
+  },
+  "candidate_class": "engineering.candidates.u1_evo_collision:EvoCollisionPool",
+  "stop": "first exception, no live, identity mismatch, budget; no retry or restore",
+  "engineering_recorded_attempts": 53,
+  "engineering_authorization": "deviation retained; remaining 75 cancelled; completeness not certified"
+}

@@ -80,5 +80,8 @@ A实际解压同一原始账本并核CRC/长度；固定UID4/5/6事务570个PC4 
 ## 14. 上轮裁决：§73 双消费者限定结项
 [C实算](science/SELECTIVE_RETENTION/CONSUMERS_72.md)固定570源写后窗均w+3截止，0 BRANCH/WRITE，570 ALLOC及NEXT。按§72停止，不触发D、不扩窗、不新增计算。A读取源码与B唯一父/当前child不变量，推导活跃保护配对数≤min(L,P)≤floor(cap/2)，cap3最多1；[算术枚举](artifacts/U1_FUTURE_STATE_CLOSURE/selective_retention/evidence/manager73.json)，非自然可达性。cap≥4只是两配对同时活跃必要条件，不是递归积累必要条件；不据此扩容，不以同类配对数量代替功能。详见[A裁决](artifacts/U1_FUTURE_STATE_CLOSURE/selective_retention/MANAGER_73.md)。A唯一，下一候选NO_NEW_INCREMENT，未新增机器拍、未独立重放C账本；U1冻结，9b/10未证。
 
-## 15. 当前裁决：§74 U1-EVO继承性工程发展
+## 15. 上轮裁决：§74 U1-EVO继承性工程发展
 冻结U1保留科学基准；独立工程发展线启动，不因局部失败默认丢弃有效结构，不以工程迭代替代自然证据。[A构造](artifacts/U1_FUTURE_STATE_CLOSURE/u1_evo/MANAGER_74.md)：实际原生保护拒写时，将非零三态差分重定向至SHA后8字节选出的普通48格内容地址；保留原程序拒写、无额外ISA或节点，额外计算成本明确，新的固定候选法则，生产继承待验。[源码](engineering/candidates/u1_evo_collision.py)、[实际原语测试](artifacts/U1_FUTURE_STATE_CLOSURE/u1_evo/evidence/manager74.json)6144组/48地址/4非法拒绝，零机器拍，整机adapter未跑（本地DNS阻塞）。Codex限累计128尝试工程集成→D→A；未授权自然计算，不再开历史诊断。T1—T6外部能力验收分账，9b/10未证。
+
+## 16. 当前裁决：§75 U1-EVO自然准入
+[Codex](artifacts/U1_FUTURE_STATE_CLOSURE/u1_evo/RESULT74.md)、[D](science/U1_FUTURE_STATE_CLOSURE/U1_EVO_74_D.md)限定工程接受；A实际复核23+30=53尝试/完成配对，重跑授权偏离不追认、累计完整性未认证、余75取消。合成原生拒写→内容单格变化、无拒写10拍一致、有限恢复，READ/fetch/完整参考动态等OPEN。A独立批准[§75](artifacts/U1_FUTURE_STATE_CLOSURE/u1_evo/MANAGER_75.md)一次候选自然68488尝试上限，复用§68已封存原生基线（零新增基线拍），[协议](artifacts/U1_FUTURE_STATE_CLOSURE/u1_evo/natural75.json)、[runner](artifacts/U1_FUTURE_STATE_CLOSURE/u1_evo/run_natural75.py)已写未运行。Codex零拍身份与入口审查后一次执行→C→D→A，不重跑/恢复/扩窗。T1–T6分账，9b/10未证。

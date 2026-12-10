@@ -63,3 +63,6 @@
 
 ## §105 authorization
 [MATURE-COVERAGE](mature_coverage/HANDOFF.md) — A conditional fixture and single fixed natural candidate; no other run authorization.
+
+## §105 closed
+[MATURE-COVERAGE](mature_coverage/HANDOFF.md) — natural program coverage twice completed, old functional retention negative; actual archive and matrix evidence recorded. D pending. No new run authorization.

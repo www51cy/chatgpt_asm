@@ -1,0 +1,43 @@
+{
+  "input_commit": "7693ec79c4ab77ac56aa2ff459a118aea74a5950",
+  "scope": "offline sealed node rows and trace; no new step",
+  "window_age": 1094,
+  "baseline": {
+    "birth": 2245,
+    "first_read_reg": 2,
+    "read": 549,
+    "write": 237,
+    "checks": 88,
+    "actual_read_checks": 88,
+    "halt_end_rows": 0,
+    "revivals": 0,
+    "first_halt_trace": 6194,
+    "child2_full": 3252,
+    "child2_birth": 3339,
+    "age_window_fill": 92,
+    "max_pending_fill": 92
+  },
+  "candidate": {
+    "birth": 3165,
+    "first_read_reg": 1,
+    "read": 39,
+    "write": 16,
+    "checks": 0,
+    "actual_read_checks": 0,
+    "halt_end_rows": 1009,
+    "revivals": 9,
+    "first_halt_trace": 3251,
+    "child2_full": null,
+    "child2_birth": null,
+    "age_window_fill": 7,
+    "max_pending_fill": 65,
+    "first_seal_trace": 6195,
+    "fill_at_first_seal_end": 7,
+    "soft_seal_trace_matches": 1023
+  },
+  "birth_content_hamming": 15,
+  "birth_program_hamming": 0,
+  "local_output_hash_checks": "9/9",
+  "baseline_uncompressed_hash_checks": "2/2",
+  "limitations": "age-aligned different absolute input times; trace does not cover all executed instructions; no intervention, no independent audit; original raw outputs still local"
+}

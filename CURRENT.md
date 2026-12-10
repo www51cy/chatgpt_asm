@@ -170,3 +170,6 @@ A实际解压同一原始账本并核CRC/长度；固定UID4/5/6事务570个PC4 
 
 ## §97 VERIFIED-RULE-CARRY
 [A实际自然运行与裁决](artifacts/U1_FUTURE_STATE_CLOSURE/verified_rule_carry/RESULT97.md)：候选一次60181完成NO_LIVE，基线零拍，余8307撤销。真实169规则传递，五个规则值持续见于UID1/2出生，首差1462；186旧NEXT槽消费、前三完整BIRTH同§90，共同窗3 vs4、全程3 vs6。自然规则材料跨两代传递阳性，旧生产部分保持，未证跨代功能同一、规则对后继再形成的实际因果或共同生产。固定实验结项，不调参/扩窗/重跑，D待审，9b/10不升级。
+
+## §98 RULE-CARRY-CAUSALITY
+[A固定反事实](artifacts/U1_FUTURE_STATE_CLOSURE/rule_carry_causality/HANDOFF.md)：§97与§90的UID1出生节点完全相同，不做空交换。撤销UID2在3230的实际规则格47传递；用现有JSON差分核验唯一改动。3231前缀+双臂270，固定终点3500、上限3771。比较跨出生保持、非规则输出及实际ISA消费。9b/10未证。

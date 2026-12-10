@@ -30,3 +30,6 @@
 
 ## §85 current
 [RECIPROCAL-TRANSFER](reciprocal_transfer/HANDOFF.md): actual natural exchange/read witnesses, sustained retention negative; no further run authorization. D pending. §75 raw original now mirrored by concurrent commit4fc1d387; independent review remains open.
+
+## §86 current
+[RELATION-LATCH](relation_latch/HANDOFF.md): real capture and exact prior node history, zero natural consumption; no new run authorization. D pending.

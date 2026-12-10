@@ -1,0 +1,2 @@
+# §86 RELATION-LATCH
+[Decision](RESULT86.md), [protocol](protocol86.json), [source](../../../engineering/candidates/u1_relation_latch.py), [fixture](fixture86.py), [fixture result](fixture86.json), [runner](run86.py), [verification](verify86.py), [evidence](evidence86.json), [raw hashes](original/SHA256SUMS). Actual68488 BUDGET_COMPLETE, 44 captures/5 releases/0 consumes, 7 births and common node/ledger history exact. Fixed candidate closed; no further run authorization. D pending. U1 frozen, §78 independent asset.

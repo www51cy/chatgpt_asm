@@ -50,6 +50,14 @@ jobs:
             cmp "$RUNNER_TEMP/fixture$n.json" "$p/fixture$n.json"
           done
 
+      - name: Verify transfer-token protection and checkpoint fixture
+        env:
+          PYTHONPATH: .:engineering/interfaces:bases/U1/G14J/source
+        run: |
+          p="artifacts/U1_FUTURE_STATE_CLOSURE/transfer_token_protection"
+          python -B "$p/verify_gate.py" > "$RUNNER_TEMP/transfer-token-protection.txt"
+          cmp "$RUNNER_TEMP/transfer-token-protection.txt" "$p/gate_verification.txt"
+
   l567-frozen-profile:
     name: Frozen L567 D222 G1-C4 / Python 3.13.5
     runs-on: ubuntu-24.04

@@ -78,3 +78,6 @@
 
 ## §107 blocked
 [PRODUCTION-INHERITANCE](production_inheritance/HANDOFF.md) — 3158 completed, unclocked ledger comparison failure; 7 arms unstarted, no retry or further run authorized. D pending.
+
+## §108 authorization
+[PRODUCTION-INHERITANCE corrected bounded experiment](production_inheritance/HANDOFF.md) — new explicit 9545-step authorization after zero-step preflight; no old budget carryover.

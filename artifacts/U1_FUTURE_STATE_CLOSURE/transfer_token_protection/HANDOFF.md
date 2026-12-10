@@ -1,0 +1,7 @@
+# §95 TRANSFER-TOKEN-PROTECTION
+
+A execution decision. Exact engineering input `eef4f28449250f4f3b44ad90f8c3642074fa7f3b`. See [fixed protocol](NATURAL_PROTOCOL_DRAFT.md), [approval](approval.json), [runner](run_candidate.py), [engineering evidence](RESULT.md), and [verifier](verify_run.py).
+
+§94 bounded coexistence and §92 separated protection and address effects motivate checking a shared token at two actual consumers. Candidate changes a gate decision without modifying birth contents directly or introducing a slot. The synthetic gate/NEXT and observer cases passed. §90 archive and all nine baseline objects verified. Remote CI acceptance has not been established and is tracked separately.
+
+Authorize a single original-tape natural candidate invocation, maximum 68488 attempts, with zero baseline attempts. Execute only on an exact checkout carrying this approval and after input, source, comparator and initial identity checks. Stop at no live nodes, budget, integrity failure or exception. No retry, parameter changes, restore or extension. Preserve partial evidence. Distinguish natural veto, same-token NEXT, actual downstream production and additional descendant use. Any proposed connection must establish pointer continuity before promotion to a witness. Completion of this probe does not establish joint causal necessity or stage 9b. A records result and bounded decision, D independently audits the executed commit.

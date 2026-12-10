@@ -1,5 +1,6 @@
 """Execute the sealed §95 validation slot and one pure widened law evaluation."""
 
+import csv
 import gzip
 import hashlib
 import json
@@ -12,7 +13,7 @@ from engineering.candidates.u1_address_composition import AddressCompositionPool
 from engineering.candidates.u1_verified_rule_carry import VerifiedRuleCarryPool
 
 
-def verify(directory):
+def verify(directory, csv_path=None):
     tick = 1462
     raw = gzip.decompress((directory / "events.json.gz").read_bytes())
     assert hashlib.sha256(raw).hexdigest() == "dfc8e3750da6c8ccb2ad219e6baab738e8727a6fc5c24c6a10102fb28ec1ecc8"
@@ -55,6 +56,7 @@ def verify(directory):
     assert restored == snapshot(native)
 
     effects = {}
+    differences = []
     for symbol in "甲乙丙丁":
         outputs = []
         for pool in (native, candidate):
@@ -63,10 +65,21 @@ def verify(directory):
             assert derived == reference_step(state, symbol)
             outputs.append(flat(derived))
         effects[symbol] = [i for i, pair in enumerate(zip(*outputs)) if pair[0] != pair[1]]
+        differences.extend(
+            (tick, 1, symbol, index, outputs[0][index], outputs[1][index],
+             (outputs[1][index] - outputs[0][index]) % 3)
+            for index in effects[symbol]
+        )
     assert any(index < 45 for indexes in effects.values() for index in indexes)
+    if csv_path is not None:
+        with csv_path.open("w", newline="", encoding="utf-8") as stream:
+            writer = csv.writer(stream, lineterminator="\n")
+            writer.writerow(("source_tick", "child_uid", "input", "output_cell", "control", "carry", "delta_mod3"))
+            writer.writerows(differences)
     return {"tick": tick, "rule": [1, 2], "slot_count": 2,
             "state_law_difference_cells": effects, "whole_machine_steps": 0}
 
 
 if __name__ == "__main__":
-    print(json.dumps(verify(Path(sys.argv[1])), ensure_ascii=False, sort_keys=True))
+    destination = Path(sys.argv[2]) if len(sys.argv) > 2 else None
+    print(json.dumps(verify(Path(sys.argv[1]), destination), ensure_ascii=False, sort_keys=True))

@@ -1,0 +1,7 @@
+# §101 Repeated-transfer cursor | A construction decision
+
+Executed authorization `0147b6eb31471df0f5ebfc38a94d5be7d267be3a` exactly once. Prefix 33812 and two arms of 9528, all 52868 attempt/done pairs verified. Frozen U1 manifest and pinned source checks passed. Both arms used exact cloned checkpoints, with §101 class used only on the pulse arm at tick 33812. Thereafter both used §97. Control node rows and all 22 control ledger slices matched the sealed run. All output hashes checked.
+
+The pulse predicts q=53 plus 1+r with r=0, giving 54. Verification compares full tick rows and finds precisely UID2 ptr 53→54 at the pulse. A real validated transfer to new address 54 occurs at 33817. The control has 1906 verified transfers to 53. The pulse has one to 53 and 1905 to 54. Neither arm has a UID2→UID4 rule carry or birth. This is genuine independent manipulation of a transfer address, but one change relocates the repeated address rather than establishing sustained coverage or production.
+
+Decision: close the fixed pulse without extension or more single-site pulses. A plausible next construction obligation is a recurring rule-dependent progress mechanism: verify with existing actual READ→WRITE operations that previously uncovered addresses become reachable while addresses already filled remain valid, and then seek actual full formation and birth. The current two-address witness cannot establish the whole mechanism's performance. No authority for new natural computation; no productive recursion, 9b/10 unchanged. Independent D audit pending.

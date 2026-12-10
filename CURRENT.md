@@ -184,3 +184,6 @@ A实际解压同一原始账本并核CRC/长度；固定UID4/5/6事务570个PC4 
 
 ## §101 REPEAT-TRANSFER-CURSOR
 [A实际工程构造与反事实](artifacts/U1_FUTURE_STATE_CLOSURE/repeat_transfer_cursor/RESULT101.md)：52868完成、控制节点及22账本一致；33812仅UID2指针53→54，33817真实新址验证。控制1906次全址53，单拍臂53一次、54共1905次，双方无规则传递或出生。局部地址因果阳性、持续覆盖与生产阴性；关闭单次推进路线。下一构造须用真实READ→WRITE维持已填地址和持续覆盖，不能以指针变化替代生产。D待审，9b/10不升级。
+
+## §102 VERIFIED-COVERAGE-CURSOR
+[A固定构造验证](artifacts/U1_FUTURE_STATE_CLOSURE/verified_coverage_cursor/HANDOFF.md)：继承§101真实地址53→54但无持续覆盖的反证，实际验证WRITE后以互素步长选择待生子中未填地址，先44程序后48内容，固定33812切点至43339；52868尝试上限。检验真实覆盖与出生。零新增自然委托，9b/10未证。

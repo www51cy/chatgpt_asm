@@ -1,0 +1,9 @@
+# §103 A verified full coverage and native birth
+
+Executed authorization `e54f667c67facf503240e4f95669e0e7c8fcd207` once. Restored the exact §102 checkpoint and recaptured it, with zero prefix steps. Two arms of 9528 each, all 19056 attempt/done pairs and raw SHA256 verified. Factual §102 arm: exact full node stream and 22 inherited ledgers. Candidate class only in the intervention arm after the fixed checkpoint, with frozen U1 and source hashes checked.
+
+Control UID2→UID4 reaches 45/92. Candidate uses actual content READ-provenance WRITE and post-dispatch checks to cover all 48 content and 44 program addresses, reaching 92/92 at 34267. Native SEAL (op4, PC1) produces UID4 at 34269. No material or birth outcome is installed. Verified actual content transfers comprise 66 write dispatches over all 48 addresses; rule cells 45,46,47 are filled through actual content writes. At birth rule values are (0,0,2).
+
+Thereafter UID4→UID5 performs 85 actual program validations, 85 old NEXT token consumes and 43 rule carries; UID5 is 87/92 at the fixed endpoint with no further BIRTH. This is actual formation and bounded downstream expression under an engineered switch at a sealed historical cut. It does not establish expression from the opening state, separate inherited rule effects from the coverage construction in this lineage, show joint productive necessity, or prove a second completed recursive cycle.
+
+Decision: engineering full coverage and native production passed on this fixed trajectory. Keep the independent candidate and the §102 interface counterexample. Close the fixed comparison without extension or restarting. Next decision is a bounded test of autonomous expression from opening, or an explicit causal separation of the inherited rule and coverage contributions on this real birth; neither is authorized here. D pending. Stage 9b/10 unchanged.

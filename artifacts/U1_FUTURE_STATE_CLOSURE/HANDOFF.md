@@ -12,3 +12,6 @@
 
 ## §79 current
 [ORGANIZATION-EXPRESSION](organization_expression/HANDOFF.md): completed bounded dual-arm fixed new environment comparison. No further run authorization; independent audit pending.
+
+## §80 current
+[ORGANIZATION-CAUSALITY](organization_causality/HANDOFF.md): matched intervention complete, no extra run authorized. A next structural productive relation construction; independent audit pending.

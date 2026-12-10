@@ -1,2 +1,2 @@
-# §70 SELECTIVE-RETENTION — A organization construction research
-[Decision](MANAGER_70.md), [actual derived ledger calculation](evidence/manager70.json). Current A only. No new machine/candidate authorization; §69 closed. Next seek existing sealed actual postbirth expression/formation/consumer path; if absent no candidate admission. 9b/10 unproved.
+# §71 SELECTIVE-RETENTION — NATIVE REGENERATION
+[Decision](MANAGER_71.md), [actual raw-event aggregation](evidence/manager71.json). A only; native same-type relation renewal observed across successful generations, independent new role and causal bridge OPEN. No candidate or new machine authorization; §69 closed. Next A considers concrete independent role construction using actual repeated consumer; no further broad material survey. 9b/10 unproved.

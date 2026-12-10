@@ -175,3 +175,6 @@ A实际解压同一原始账本并核CRC/长度；固定UID4/5/6事务570个PC4 
 [A实际匹配反事实](artifacts/U1_FUTURE_STATE_CLOSURE/rule_carry_causality/RESULT98.md)：3771全配对，控制完整节点行/22类账本匹配§97。3230仅撤UID2规则47，单JSON差分精确重建。3339完整出生记录一致、出生状态仅格47异；3345首次非规则差6/42，GF(3)差(1,1)，UID2门9 vs6、首ISA参数差3425。原生传递规则对活体后继实际计算有固定范围因果；窗内UID2无后继验证/出生，未闭合共同生产或递归。固定对照结项，D待审，零新增自然拍，9b/10未升级。
 
 §98 全局裁决：[科学坐标与下一方向](decisions/U1_RULE_CARRY_SCIENTIFIC_POSITION.md)。功能增量为自然承载的规则对活体后继计算的有限因果，强化第4阶继承和第2阶实际加工，所测规则的第5阶生产贡献仍OPEN，9a先验限定结论保留、9b/10未证。零拍复核选定§97 UID1确实产出UID2的固定自然链：1924格45规则传递保留到2245，实际宽字符A的2246局部状态律控制全48格匹配，撤销值的非规则差见[CSV](artifacts/U1_FUTURE_STATE_CLOSURE/rule_carry_causality/handoff_source_relation.csv)。下一方向是此成功父代的匹配因果检验，固定3339生产端点；无运行授权，不扩§98。
+
+## §99 RULE-CARRY-PRODUCTION
+[A固定反事实](artifacts/U1_FUTURE_STATE_CLOSURE/rule_carry_production/HANDOFF.md)：继承§98裁决及首拍有限数学，撤1924自然传递的UID1规则45（1→2），完整检查点单JSON差分，1925前缀+双臂1415，固定3339、上限4755。旧生产与后继规则传递实际检验，不授权自然运行。9b/10未证。

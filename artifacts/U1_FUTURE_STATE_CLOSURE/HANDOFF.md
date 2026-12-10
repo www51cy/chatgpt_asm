@@ -99,3 +99,6 @@
 
 ## §111 closed
 [PRODUCTION-ORGANIZATION](production_organization/HANDOFF.md) — matched causal separation of material formation and completion control; fixed comparison closed; D pending, no further run authorization.
+
+## §112 authorization
+[INHERITED-EXECUTION](inherited_execution/HANDOFF.md) — five artificial ISA slots then conditional fixed candidate continuation, max23088; no other run authorized.

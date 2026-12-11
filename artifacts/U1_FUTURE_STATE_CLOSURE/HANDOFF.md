@@ -219,3 +219,6 @@
 
 ## §131 closed — causal competition of consumer and allocation roles
 [RESOURCE-FUNCTION-CONFLICT](resource_function_conflict/HANDOFF.md) — one actual veto removes allocation while retaining WRITE expression; both arms zero new verification/birth, same release. No new machine law, no further authorization. CI suspended, D pending.
+
+## §132 authorization — waiting organization and existing resource arc
+[ORGANIZATION-RESOURCE-ARC](organization_resource_arc/HANDOFF.md) — one fixed5690-step suffix,35 local tests and exact checkpoint/matrix before run; CI suspended. No other authorization.

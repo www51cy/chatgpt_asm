@@ -186,3 +186,6 @@
 
 ## §126 authorization — earlier-history fixed integration
 [INTEGRATED-REENTRY](integrated_reentry/HANDOFF.md) — one fixed continuation3352..26245, max22894, existing policies enabled once at3351, 24 local tests and restore preflight, CI suspended. No other authorization.
+
+## §126 closed — fixed integration retention negative
+[INTEGRATED-REENTRY](integrated_reentry/HANDOFF.md) — real full earlier-history integration loses inherited PC6 and second production despite one birth. Preserve §125 bounded witness and §126 counterexample; reconcile dataflow and productive control retention. CI suspended, D pending. No additional authorization.

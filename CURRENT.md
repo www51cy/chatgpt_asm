@@ -307,3 +307,6 @@ A实际解压同一原始账本并核CRC/长度；固定UID4/5/6事务570个PC4 
 
 ## §139 跨址传递重组分配与供值角色
 [A实算裁决](artifacts/U1_FUTURE_STATE_CLOSURE/allocation_arc_continuity/RESULT139.md)。通过原始READ、覆盖推进、WRITE、逐拍UID矩阵独立重建UID9全部44个程序格，23个同址末写、21个跨址末写，23独立READ收据。§138同址验收保持23/44。跨址PC9把格72的READ值写至73，使后继PC6解码原生ALLOC并实际表达30次，均容量满拒绝；同一机制格76→77替换父代供值READ7，UID9窗口内无实际READ或成功分配。固定事件图关联矩阵秩23，未做动力学反事实。此结果要求下一候选同时具备真正可达的独立分配与实际供值/写入关系，拒绝把同址率或ALLOC数量当生产及递归积累代理，不为UID9定址修补。冻结U1、CI暂停维持，D待审，9b/10未通过，零新运行授权。
+
+## §140 SOURCE-CURSOR-DEFERRAL
+[A预注册](artifacts/U1_FUTURE_STATE_CLOSURE/source_cursor_deferral/HANDOFF.md)。用§139已核实的真实游标与读写关系，限定延后一条会删除实际供值READ的跨址游标转移；另一条形成ALLOC的真实夹具可通过。22565同前像至26245，双臂最多7360拍，D待审。

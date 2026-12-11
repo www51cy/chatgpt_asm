@@ -1,0 +1,15 @@
+{
+  "id": "U1-PAIR-PROTECTION-124",
+  "input_head": "8a185fb396161358d9a330dc527e423cc50c16a8",
+  "cut": 13427,
+  "end": 26245,
+  "max_steps": 12818,
+  "source_sha256": {
+    "artifacts/U1_FUTURE_STATE_CLOSURE/pair_protection/run124.py": "fcfee77d168f3b66ba21c1001a17b570d13fea0abbba73c5d6f49739f904456e",
+    "artifacts/U1_FUTURE_STATE_CLOSURE/pair_protection/test_pair124.py": "71c6eb54eb784f966572ae51e43691dcdfaab8e3a8056528f2648c36d05756d6"
+  },
+  "intervention": "existing pair_only=True and pair_checked=len(copy_checks) at exact cut; no active pair at cut, no retroactive leases; all future pairs use inherited native policy",
+  "criteria": "first program validation and material retention, actual protection scope, control escape and subsequent verified production; inherited prefix not retested",
+  "stop": "identity failure, exception, no live or endpoint; no retries or extensions",
+  "ci": "temporarily suspended; local regression before run"
+}

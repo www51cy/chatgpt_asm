@@ -298,3 +298,6 @@ A实际解压同一原始账本并核CRC/长度；固定UID4/5/6事务570个PC4 
 
 ## §137 RECOMBINED-ALLOCATION-CARRY
 [A固定构造授权](artifacts/U1_FUTURE_STATE_CLOSURE/recombined_allocation_carry/HANDOFF.md)：§136独立资源角色有限因果后，§134实际22694破坏已执行ALLOC3，发生在60/61验证写入前。以真实继承/READ→ALLOC门变和真实分配定义资格，与实际来源READ/WRITE分离，只保持两操作码格至本事务真实验证传完或状态失效。零拍前置及UID矩阵/增量重建通过。22565同前像至26245，双臂各3680、上限7360。验收实际交付及后继消费，零自然授权，9b/10未证。
+
+## §137 最终裁决
+[A实算裁决](artifacts/U1_FUTURE_STATE_CLOSURE/recombined_allocation_carry/RESULT137.md)。候选实现真实交付与后继两次表达，均因容量满拒绝；分配角色在首次空位前305拍失效，后继成功分配及实际生产为零。保留限定候选，冻结U1、9b/10裁决及CI暂停不变。下一构造须检验转入后继的角色与资源机会的交集，零新运行授权，D待审。

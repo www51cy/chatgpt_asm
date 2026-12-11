@@ -129,3 +129,6 @@
 
 ## §116 complementary evidence
 [NATIVE-COMPOSITION](native_composition/HANDOFF.md) — actual frozen pure-law panel; independent distributed expression, not productive retention. Existing RULE-SUPERPOSITION authorization unchanged; no additional whole-machine steps authorized by this supplement.
+
+## §116 RULE-SUPERPOSITION closed
+[RULE-SUPERPOSITION](rule_superposition/HANDOFF.md) — actual two-source response and bounded productive inherited completion; not full joint retention or recursive accumulation. Preserve NATIVE-COMPOSITION supplement. Fixed run closed. D pending; no additional run authorized.

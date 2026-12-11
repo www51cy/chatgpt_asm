@@ -301,3 +301,6 @@ A实际解压同一原始账本并核CRC/长度；固定UID4/5/6事务570个PC4 
 
 ## §137 最终裁决
 [A实算裁决](artifacts/U1_FUTURE_STATE_CLOSURE/recombined_allocation_carry/RESULT137.md)。候选实现真实交付与后继两次表达，均因容量满拒绝；分配角色在首次空位前305拍失效，后继成功分配及实际生产为零。保留限定候选，冻结U1、9b/10裁决及CI暂停不变。下一构造须检验转入后继的角色与资源机会的交集，零新运行授权，D待审。
+
+## §138 ALLOCATION-ARC-CONTINUITY
+[A预注册与运行范围](artifacts/U1_FUTURE_STATE_CLOSURE/allocation_arc_continuity/HANDOFF.md)。实读§137：UID7在23064重新形成§132等待组织；23066格81的JUMP→BRANCH使路径集合由{3}变空，先于ALLOC本身失效。独立候选限定保持已真实交付且满容量拒绝过的独立分配入口仍属于当前等待路径，原生路由及容量规则不改。固定双臂最多7360拍，D待审，9b/10未证。

@@ -250,3 +250,6 @@
 [RECOMBINED-ALLOCATION-CARRY](recombined_allocation_carry/HANDOFF.md) — one sanctioned matched comparison of demonstrated allocation-role retention through transfer.
 
 §137已结项，见 [A实算裁决](recombined_allocation_carry/RESULT137.md)。D待审，无新运行授权。
+
+## §138 current
+[ALLOCATION-ARC-CONTINUITY](allocation_arc_continuity/HANDOFF.md) — one fixed matched comparison of path retention after an actual new grant.

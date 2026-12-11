@@ -225,3 +225,6 @@
 
 ## §132 closed — waiting organization opens existing resource entry
 [ORGANIZATION-RESOURCE-ARC](organization_resource_arc/HANDOFF.md) — actual grant, two gate vetoes, native PC9 allocation, revival and three further native births each final44/44 verified. One formation, no whole-opening or ablation proof. Priority independent candidate, U1 frozen. CI suspended, D pending. No further authorization.
+
+## §133 authorization — original opening of unchanged joint organization law
+[ORGANIZATION-OPENING](organization_opening/HANDOFF.md) — fixed0..26245, max26246,35 tests and exact checkpoint/matrix preflight, CI suspended. No other authorization.

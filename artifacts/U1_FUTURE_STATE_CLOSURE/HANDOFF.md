@@ -177,3 +177,6 @@
 
 ## §124 closed — pair-only protection
 [PAIR-PROTECTION](pair_protection/HANDOFF.md) — retained real validation and protected source/consumer words; HALT escape, real relation/address consumers, pending10/92, no second birth. CI suspended. No additional authorization.
+
+## §125 authorization — reuse of protected content-processing relation
+[ACTIVE-CONTENT-REENTRY](active_content_reentry/HANDOFF.md) — fixed continuation from actual13430 validated state, max12815 ticks, 24 local tests pre-run, CI suspended. No other authorization.

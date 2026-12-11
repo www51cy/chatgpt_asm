@@ -77,16 +77,19 @@ def prepare():
     row = dict(op=operation, path=path, before_json=canonical_json(before), after_json=canonical_json(after))
     assert apply_delta(copy.deepcopy(fact["payload"]), row) == veto["payload"]
 
-    return factual, old_events, fresh, reference_offsets, fact, veto, row
+    arms = []
+    for arm, cp in (("fact", fact), ("withdraw", veto)):
+        machine = prior.f.restore(cp, lambda: fresh(MatchedRoleWithdrawal))
+        assert r.capture_checkpoint(machine, run_id=cp["payload"]["run_id"]) == cp
+        arms.append((arm, cp, machine))
+    return factual, old_events, reference_offsets, row, arms
 
 
 def main():
-    factual, old_events, fresh, reference_offsets, fact, veto, row = prepare()
+    factual, old_events, reference_offsets, row, arms = prepare()
     OUT.mkdir(exist_ok=False)
     (OUT / "start-delta.json").write_text(json.dumps(row) + "\n")
-    for arm, cp in (("fact", fact), ("withdraw", veto)):
-        machine = prior.f.restore(cp, lambda: fresh(MatchedRoleWithdrawal))
-        assert r.capture_checkpoint(machine, run_id=run_id) == cp
+    for arm, cp, machine in arms:
         target = OUT / arm
         target.mkdir()
         r.write_checkpoint(target / "start.json", cp)

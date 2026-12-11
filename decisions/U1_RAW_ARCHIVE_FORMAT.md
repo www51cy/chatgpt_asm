@@ -1,6 +1,6 @@
 # U1 原始件远端存储格式（Codex 工程约定）
 
-把需要远端核验的原始逐拍账本与检查点（`attempts.jsonl`、`start.json`、`end.json`、`events.json.gz`、`states.jsonl.gz`）以**单文件无损 gzip** 形式提交进普通 git，`<run>/SHA256SUMS` 保留归档的原始文件名与内容哈希。本文件说明理由与核验口径，不改变任何物理、运行授权或科学裁决。
+新节的原始逐拍账本与检查点（`attempts.jsonl`、`start.json`、`end.json`、`events.json.gz`、`states.jsonl.gz`）**默认**以**单文件无损 gzip** 形式提交进普通 git，`<run>/SHA256SUMS` 保留归档的原始文件名与内容哈希；只有明确标注「无需远端核验」并说明理由才允许分离存放，不得默认分离。本文件说明理由与核验口径，不改变任何物理、运行授权或科学裁决。
 
 ## 为什么要放远端
 

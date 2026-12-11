@@ -243,5 +243,5 @@
 ## §135 closed — invalid intervention
 [ALLOCATION-ROLE-RECOMBINATION](allocation_role_recombination/HANDOFF.md) — factual role conversion and forward production observed, causal withdrawal not activated and no new budget.
 
-## §136 current
-[ALLOCATION-ROLE-CAUSALITY](allocation_role_causality/HANDOFF.md) — one corrected gate-phase matched intervention on verified role conversion.
+## §136 closed
+[ALLOCATION-ROLE-CAUSALITY](allocation_role_causality/HANDOFF.md) — exact causal contribution of a separate productive allocation role, retained source-consumer on factual path, no new run.

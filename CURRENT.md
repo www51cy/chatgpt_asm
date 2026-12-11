@@ -294,4 +294,4 @@ A实际解压同一原始账本并核CRC/长度；固定UID4/5/6事务570个PC4 
 [A实算与裁决](artifacts/U1_FUTURE_STATE_CLOSURE/allocation_role_recombination/RESULT135.md)：§134源账本核对，UID6由真实验证传入的PC3 READ在22569实执行，22671门变后22674成为实际独立ALLOC；旧READ7→WRITE5仍供45真实验证及23055原生SEAL出生。此为有限角色转化见证。§135两次零拍故障后，执行提交`f381c518dae5a3070003483a4274ace691c24a41`共980全配对、事实复现。干预门前PC实际11，预注册误用了复活后ISA PC0，钩子未命中，撤销臂终态/事件未导出。INVALID_INTERVENTION，双臂节点一致不作阴性，预算用尽、禁止重跑；失败原件SHA与离线证据复核。下一因果比较须绑定门阶段收据并当拍校验命中。D待审，9b/10未证。
 
 ## §136 ALLOCATION-ROLE-CAUSALITY
-[A固定因果复核](artifacts/U1_FUTURE_STATE_CLOSURE/allocation_role_causality/HANDOFF.md)：纠正§135失效，门阶段真实指纹ordinal971/PC11，与复活后执行PC0分开。以真实digest模运算还原触发/地址/值，完整检查点和UID矩阵验证仅干预开关有差。22565至23055双臂490，上限980，目标拍未命中即停。无自然授权，9b/10未证。
+[A实际匹配因果与裁决](artifacts/U1_FUTURE_STATE_CLOSURE/allocation_role_causality/RESULT136.md)：980全配对、单JSON开关/完整恢复与UID矩阵只读通过，控制节点与旧账本切片匹配§134；22671门PC11/ordinal971精确撤销1次。事实22674 PC3分配、旧READ7→WRITE5真实45验证覆盖44、23055原生出生；撤销臂22692 READ7变ALLOC、22814 PC7分配、0验证及0出生、UID7末1/92。限定独立ALLOC角色参与生产因果，不能由资源有无解释；单事件总效应，未隔离全部中介或证明分离角色普遍充分。继承材料的不同作用实际消费，未证新增组织进一步再形成/跨代功能积累。原包重新解压证据/CSV逐字节及零拍前置复算通过。结项，无自然运行/安装/扩窗授权，D待审，9b/10未证。

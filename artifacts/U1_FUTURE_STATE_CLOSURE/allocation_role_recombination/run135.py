@@ -22,11 +22,11 @@ OUT = P / "run135"
 class MatchedRoleWithdrawal(prior.FactorialOrganizationPool):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.withdraw_role = False
+        self.withdraw = {"enabled": False}
         self.role_withdrawals = []
 
     def _veto_gate(self, ordinal, tick, uid, pc, address, old, new, state_sha256, would_commit):
-        if self.withdraw_role and (tick, uid, pc, address, old, new, state_sha256, would_commit) == (
+        if self.withdraw["enabled"] and (tick, uid, pc, address, old, new, state_sha256, would_commit) == (
             TARGET, 6, 0, 61, 1, 0, DIGEST, True
         ):
             assert not self.role_withdrawals
@@ -40,7 +40,7 @@ def load_states(path):
         return dict(map(json.loads, stream))
 
 
-def main():
+def prepare():
     spec = json.loads((P / "protocol135.json").read_text())
     assert (spec["cut"], spec["target"], spec["end"], spec["max_steps"]) == (CUT, TARGET, END, 980)
     for name, digest in spec["source_sha256"].items():
@@ -65,11 +65,11 @@ def main():
     reference_offsets = {k: len(v) - len(r.logs(initial)[k]) for k, v in r.logs(pool).items()}
 
     pool.__class__ = MatchedRoleWithdrawal
-    pool.withdraw_role = False
+    pool.withdraw = {"enabled": False}
     pool.role_withdrawals = []
     run_id = "135-matched-start"
     fact = r.capture_checkpoint(pool, run_id=run_id)
-    pool.withdraw_role = True
+    pool.withdraw = {"enabled": True}
     veto = r.capture_checkpoint(pool, run_id=run_id)
     delta, = list(_diff(fact["payload"], veto["payload"]))
     operation, path, before, after = delta
@@ -77,6 +77,11 @@ def main():
     row = dict(op=operation, path=path, before_json=canonical_json(before), after_json=canonical_json(after))
     assert apply_delta(copy.deepcopy(fact["payload"]), row) == veto["payload"]
 
+    return factual, old_events, fresh, reference_offsets, fact, veto, row
+
+
+def main():
+    factual, old_events, fresh, reference_offsets, fact, veto, row = prepare()
     OUT.mkdir(exist_ok=False)
     (OUT / "start-delta.json").write_text(json.dumps(row) + "\n")
     for arm, cp in (("fact", fact), ("withdraw", veto)):
@@ -116,4 +121,9 @@ def main():
 
 if __name__ == "__main__":
     assert sys.flags.optimize == 0
-    main()
+    if sys.argv[1:] == ["--preflight"]:
+        prepare()
+        print("PASS exact start and single delta; zero machine steps")
+    else:
+        assert not sys.argv[1:]
+        main()

@@ -216,3 +216,6 @@
 
 ## §131 authorization — function/resource competition
 [RESOURCE-FUNCTION-CONFLICT](resource_function_conflict/HANDOFF.md) — two fixed matched suffixes, total11380 ticks, one exact gate proposal veto, 32 local tests and checkpoint preflight. CI suspended. No other authorization.
+
+## §131 closed — causal competition of consumer and allocation roles
+[RESOURCE-FUNCTION-CONFLICT](resource_function_conflict/HANDOFF.md) — one actual veto removes allocation while retaining WRITE expression; both arms zero new verification/birth, same release. No new machine law, no further authorization. CI suspended, D pending.

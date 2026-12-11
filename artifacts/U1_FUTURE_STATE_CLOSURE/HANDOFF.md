@@ -120,3 +120,6 @@
 
 ## §115 authorization
 [LIVE-RULE-CARRY](live_rule_carry/HANDOFF.md) — six artificial ISA slots then conditional fixed continuation max23088; no other authorization.
+
+## §115 closed
+[LIVE-RULE-CARRY](live_rule_carry/HANDOFF.md) — actual live-child rule transfer changes dynamics, productive retention negative; fixed candidate closed, D pending, no additional run authorized.

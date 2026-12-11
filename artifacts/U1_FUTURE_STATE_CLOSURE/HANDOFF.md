@@ -111,3 +111,6 @@
 
 ## §113 closed
 [INHERITED-FUNCTION-CAUSALITY](inherited_function_causality/HANDOFF.md) — actual postbirth restoration of removed inherited executable material; same measured production, full state not equivalent. D pending, no additional run authorized.
+
+## §114 authorization
+[RESTORATION-CAUSALITY](restoration_causality/HANDOFF.md) — finite two-event restoration intervention,3911 max; no other run authorized.

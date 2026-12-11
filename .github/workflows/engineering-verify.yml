@@ -61,7 +61,7 @@ jobs:
       - name: Verify inherited joint-response and relation-consumer mathematical contract
         env:
           PYTHONPATH: .:engineering/interfaces:bases/U1/G14J/source
-        run: python -B -m unittest -v engineering.candidates.test_joint_relation_contract engineering.candidates.test_source_continuation
+        run: python -B -m unittest -v engineering.candidates.test_joint_relation_contract engineering.candidates.test_source_continuation engineering.candidates.test_source_port_contract
 
   l567-frozen-profile:
     name: Frozen L567 D222 G1-C4 / Python 3.13.5

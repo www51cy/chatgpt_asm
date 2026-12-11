@@ -239,3 +239,6 @@
 
 ## §134 closed — joint causal contribution after formation
 [ORGANIZATION-FACTORIAL](organization_factorial/HANDOFF.md) — four fixed arms22528 ticks, only11 forms three verified downstream relations and births; 00/01/10 no checks/births although all allocate. No new waiting grant, no recursive accumulation claim. CI suspended, D pending, no further authorization.
+
+## §135 current
+[ALLOCATION-ROLE-RECOMBINATION](allocation_role_recombination/HANDOFF.md) — one fixed matched causal comparison of inherited material repurposed as an independent ALLOC role.

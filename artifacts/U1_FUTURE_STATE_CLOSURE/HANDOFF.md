@@ -245,3 +245,6 @@
 
 ## §136 closed
 [ALLOCATION-ROLE-CAUSALITY](allocation_role_causality/HANDOFF.md) — exact causal contribution of a separate productive allocation role, retained source-consumer on factual path, no new run.
+
+## §137 current
+[RECOMBINED-ALLOCATION-CARRY](recombined_allocation_carry/HANDOFF.md) — one sanctioned matched comparison of demonstrated allocation-role retention through transfer.

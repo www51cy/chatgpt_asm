@@ -295,3 +295,6 @@ A实际解压同一原始账本并核CRC/长度；固定UID4/5/6事务570个PC4 
 
 ## §136 ALLOCATION-ROLE-CAUSALITY
 [A实际匹配因果与裁决](artifacts/U1_FUTURE_STATE_CLOSURE/allocation_role_causality/RESULT136.md)：980全配对、单JSON开关/完整恢复与UID矩阵只读通过，控制节点与旧账本切片匹配§134；22671门PC11/ordinal971精确撤销1次。事实22674 PC3分配、旧READ7→WRITE5真实45验证覆盖44、23055原生出生；撤销臂22692 READ7变ALLOC、22814 PC7分配、0验证及0出生、UID7末1/92。限定独立ALLOC角色参与生产因果，不能由资源有无解释；单事件总效应，未隔离全部中介或证明分离角色普遍充分。继承材料的不同作用实际消费，未证新增组织进一步再形成/跨代功能积累。原包重新解压证据/CSV逐字节及零拍前置复算通过。结项，无自然运行/安装/扩窗授权，D待审，9b/10未证。
+
+## §137 RECOMBINED-ALLOCATION-CARRY
+[A固定构造授权](artifacts/U1_FUTURE_STATE_CLOSURE/recombined_allocation_carry/HANDOFF.md)：§136独立资源角色有限因果后，§134实际22694破坏已执行ALLOC3，发生在60/61验证写入前。以真实继承/READ→ALLOC门变和真实分配定义资格，与实际来源READ/WRITE分离，只保持两操作码格至本事务真实验证传完或状态失效。零拍前置及UID矩阵/增量重建通过。22565同前像至26245，双臂各3680、上限7360。验收实际交付及后继消费，零自然授权，9b/10未证。

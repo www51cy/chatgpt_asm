@@ -207,3 +207,6 @@
 
 ## §129 closed — fixed history-selected integration
 [HISTORY-SELECTED-PROTECTION](history_selected_protection/HANDOFF.md) — matched entire §125 path under fixed law; separate opening real 44-cell inheritance then control loss before new validation, pending40/92. Retain bounded positive and negative, no primary replacement; CI suspended, D pending. No new authorization.
+
+## §130 authorization — inheritance before validation
+[INHERITED-SEAL-CONTINUITY](inherited_seal_continuity/HANDOFF.md) — two fixed arms, max49140 ticks, 30 pre-run tests, exact restore and matrix, CI suspended. No other authorization.

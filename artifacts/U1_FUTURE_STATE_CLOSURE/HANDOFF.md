@@ -222,3 +222,6 @@
 
 ## §132 authorization — waiting organization and existing resource arc
 [ORGANIZATION-RESOURCE-ARC](organization_resource_arc/HANDOFF.md) — one fixed5690-step suffix,35 local tests and exact checkpoint/matrix before run; CI suspended. No other authorization.
+
+## §132 closed — waiting organization opens existing resource entry
+[ORGANIZATION-RESOURCE-ARC](organization_resource_arc/HANDOFF.md) — actual grant, two gate vetoes, native PC9 allocation, revival and three further native births each final44/44 verified. One formation, no whole-opening or ablation proof. Priority independent candidate, U1 frozen. CI suspended, D pending. No further authorization.

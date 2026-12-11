@@ -126,3 +126,6 @@
 
 ## §116 authorization
 [RULE-SUPERPOSITION](rule_superposition/HANDOFF.md) — pure response nonclosure witnesses; six artificial ISA slots/three updates then conditional fixed continuation max23088. No other authorization.
+
+## §116 complementary evidence
+[NATIVE-COMPOSITION](native_composition/HANDOFF.md) — actual frozen pure-law panel; independent distributed expression, not productive retention. Existing RULE-SUPERPOSITION authorization unchanged; no additional whole-machine steps authorized by this supplement.

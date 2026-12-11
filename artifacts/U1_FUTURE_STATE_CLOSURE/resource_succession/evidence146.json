@@ -1,0 +1,135 @@
+{
+  "attempt_rows": 7360,
+  "births": [
+    [
+      "BIRTH",
+      23055,
+      6,
+      7,
+      7
+    ],
+    [
+      "BIRTH",
+      24230,
+      7,
+      8,
+      8
+    ],
+    [
+      "BIRTH",
+      25793,
+      8,
+      9,
+      9
+    ]
+  ],
+  "changed_writes": 60,
+  "child_content_writes": 102,
+  "equal_prefix_rows": 3234,
+  "first_node_diff": 25800,
+  "lost_parent_live_child_writes": [
+    {
+      "arg": 0,
+      "child": 9,
+      "op": 2,
+      "pc": 8,
+      "ptr": 24,
+      "reg": 2,
+      "tick": 26047,
+      "uid": 8
+    },
+    {
+      "arg": 0,
+      "child": 9,
+      "op": 2,
+      "pc": 9,
+      "ptr": 24,
+      "reg": 2,
+      "tick": 26048,
+      "uid": 8
+    }
+  ],
+  "lost_parent_revival": [
+    {
+      "old_pc": 11,
+      "tick": 26040,
+      "uid": 8,
+      "was_fault": true,
+      "was_halt": false
+    }
+  ],
+  "lost_parent_slots": 9,
+  "max_occupancy": 3,
+  "native_verified_checks": 0,
+  "new_alloc": [
+    "ALLOC",
+    25801,
+    9,
+    10
+  ],
+  "new_births": 0,
+  "new_content_cells": 36,
+  "new_steps": 3680,
+  "organization_events_equal": true,
+  "program_cells": 0,
+  "release": {
+    "address": 0,
+    "birth_tick": 25793,
+    "child": 9,
+    "occupancy_after": 2,
+    "occupancy_before": 3,
+    "parent": 8,
+    "parent_fault": true,
+    "parent_pc": 11,
+    "refusal": {
+      "next_pc": 7,
+      "occupancy": 3,
+      "pc": 6,
+      "tick": 25800,
+      "uid": 9
+    },
+    "source": {
+      "op": 6,
+      "pc": 4,
+      "ptr": 0,
+      "tick": 25798,
+      "value": 0
+    },
+    "tick": 25800,
+    "trace": [
+      {
+        "arg": 0,
+        "child": -1,
+        "op": 6,
+        "pc": 4,
+        "ptr": 0,
+        "reg": 0,
+        "tick": 25798,
+        "uid": 9
+      },
+      {
+        "arg": 0,
+        "child": -1,
+        "op": 2,
+        "pc": 5,
+        "ptr": 0,
+        "reg": 0,
+        "tick": 25799,
+        "uid": 9
+      },
+      {
+        "arg": 0,
+        "child": -1,
+        "op": 0,
+        "pc": 6,
+        "ptr": 0,
+        "reg": 0,
+        "tick": 25800,
+        "uid": 9
+      }
+    ]
+  },
+  "same_address_load_writes": 8,
+  "terminal_pending_cells": 36,
+  "verdict": "LIMITED_RESOURCE_AND_CONTENT_POSITIVE_REJECT_REPLACEMENT"
+}

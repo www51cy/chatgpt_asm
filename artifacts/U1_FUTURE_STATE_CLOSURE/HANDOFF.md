@@ -198,3 +198,6 @@
 
 ## §128 authorization — conditional historical source return
 [SOURCE-RETURN](source_return/HANDOFF.md) — one fixed continuation3352..26245 max22894;30 pre-run local tests, CI suspended. No other authorization.
+
+## §128 closed — source renewal, address phase mismatch
+[SOURCE-RETURN](source_return/HANDOFF.md) — retained original PC6 and two births; 92 actual distinct READ ticks but all44 program checks false due to source/consumer lag. Keep bounded witness; CI suspended, D pending. No additional authorization.

@@ -123,3 +123,6 @@
 
 ## §115 closed
 [LIVE-RULE-CARRY](live_rule_carry/HANDOFF.md) — actual live-child rule transfer changes dynamics, productive retention negative; fixed candidate closed, D pending, no additional run authorized.
+
+## §116 authorization
+[RULE-SUPERPOSITION](rule_superposition/HANDOFF.md) — pure response nonclosure witnesses; six artificial ISA slots/three updates then conditional fixed continuation max23088. No other authorization.

@@ -257,5 +257,5 @@
 ## §139 closed
 [Cross-address transfer and role competition](allocation_arc_continuity/RESULT139.md) — all 44 program sources reconstructed from original §138 receipts. Allocation expressed under full occupancy and the prior READ role lost. Zero new machine ticks, D pending.
 
-## §140 current
-[SOURCE-CURSOR-DEFERRAL](source_cursor_deferral/HANDOFF.md) — fixed comparison of selective cursor deferral after a real source receipt.
+## §140 closed
+[SOURCE-CURSOR-DEFERRAL](source_cursor_deferral/HANDOFF.md) — eight correct cursor deferrals, parent halted and the child did not reach birth. Candidate rejected; D pending, no new run.

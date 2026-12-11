@@ -165,3 +165,6 @@
 
 ## §122 bounded analysis closed — new machine admission blocked
 [SOURCE-PORT-CONTRACT](source_port_contract/HANDOFF.md) — actual temporal version/source reconstruction, executable mathematical admission tests, new physical run not authorized; remote CI unresolved. Preserve §121 witness and frozen U1.
+
+## §123 authorization — user temporarily suspends CI
+[CONTENT-RELATION-BOOTSTRAP](content_relation_bootstrap/HANDOFF.md) — fixed inherited source/coverage composition, 19 local tests before run, max22894 ticks. CI not a gate this round; existing workflow retained. No other authorization.

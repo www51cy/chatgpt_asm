@@ -213,3 +213,6 @@
 
 ## §130 closed — inherited completion continuity before verification
 [INHERITED-SEAL-CONTINUITY](inherited_seal_continuity/HANDOFF.md) — matched §125 history preserved; opening four births, two new complete verified program source sets; UID4 allocates but no WRITE after allocation. Conditional independent candidate; CI suspended, D pending. No additional authorization.
+
+## §131 authorization — function/resource competition
+[RESOURCE-FUNCTION-CONFLICT](resource_function_conflict/HANDOFF.md) — two fixed matched suffixes, total11380 ticks, one exact gate proposal veto, 32 local tests and checkpoint preflight. CI suspended. No other authorization.

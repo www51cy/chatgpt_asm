@@ -253,3 +253,6 @@
 
 ## §138 closed
 [ALLOCATION-ARC-CONTINUITY](allocation_arc_continuity/HANDOFF.md) — one fixed comparison complete. A bounded waiting arc was consumed in a later generation; the next birth used another path. D pending, no new run.
+
+## §139 closed
+[Cross-address transfer and role competition](allocation_arc_continuity/RESULT139.md) — all 44 program sources reconstructed from original §138 receipts. Allocation expressed under full occupancy and the prior READ role lost. Zero new machine ticks, D pending.

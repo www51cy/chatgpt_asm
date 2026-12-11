@@ -262,3 +262,9 @@
 
 ## §141 current
 [SOURCE-CURSOR-PREIMAGE](source_cursor_preimage/HANDOFF.md) — one fixed comparison of repeated cursor-offer composition with NEXT0 before a READ.
+
+## §141 closed
+[SOURCE-CURSOR-PREIMAGE](source_cursor_preimage/RESULT141.md) — reported full92/92, no native completion or birth. No further run authorized.
+
+## §142 partial — completion role admission
+[COMPLETION-ROLE-ADMISSION](completion_role_admission/HANDOFF.md) — actual §130 raw recomputation and six tests; current candidate already inherits old SEAL guard. Latest §138/141 raw archives missing; no new candidate or full machine run, D pending, CI suspended.

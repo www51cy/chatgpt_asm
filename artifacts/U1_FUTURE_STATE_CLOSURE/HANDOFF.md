@@ -150,3 +150,6 @@
 
 ## §119 closed
 [JOINT-RELATION-CONSUMER](joint_relation_consumer/HANDOFF.md) — actual inherited §83+§116 construction,22894 ticks,75 relation consumers/34 changed branch decisions, old inherited PC6 productive control retained and successor actual allocation; no second birth, independent productive causality unproved. No new run authorized; D/CI pending.
+
+## §120 authorization
+[RELATION-CAUSALITY](relation_causality/HANDOFF.md) — one fixed whole relation-consumer withdrawal max22894; dedicated engineering regression/CI; no other authorization.

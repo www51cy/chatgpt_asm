@@ -58,6 +58,11 @@ jobs:
           python -B "$p/verify_gate.py" > "$RUNNER_TEMP/transfer-token-protection.txt"
           cmp "$RUNNER_TEMP/transfer-token-protection.txt" "$p/gate_verification.txt"
 
+      - name: Verify inherited joint-response and relation-consumer mathematical contract
+        env:
+          PYTHONPATH: .:engineering/interfaces:bases/U1/G14J/source
+        run: python -B -m unittest -v engineering.candidates.test_joint_relation_contract
+
   l567-frozen-profile:
     name: Frozen L567 D222 G1-C4 / Python 3.13.5
     runs-on: ubuntu-24.04

@@ -114,3 +114,6 @@
 
 ## §114 authorization
 [RESTORATION-CAUSALITY](restoration_causality/HANDOFF.md) — finite two-event restoration intervention,3911 max; no other run authorized.
+
+## §114 closed
+[RESTORATION-CAUSALITY](restoration_causality/HANDOFF.md) — finite two-event withdrawal eliminates inherited completion expression but not measured new production; route closed, D pending, no further run authorized.

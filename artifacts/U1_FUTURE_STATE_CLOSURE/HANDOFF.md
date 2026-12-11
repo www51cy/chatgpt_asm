@@ -228,3 +228,6 @@
 
 ## §133 authorization — original opening of unchanged joint organization law
 [ORGANIZATION-OPENING](organization_opening/HANDOFF.md) — fixed0..26245, max26246,35 tests and exact checkpoint/matrix preflight, CI suspended. No other authorization.
+
+## §133 closed — unchanged organization policy from original opening
+[ORGANIZATION-OPENING](organization_opening/HANDOFF.md) — 26246 ticks, seven births final44/44 each, exact §130 prefix and §132 suffix/full state projection, one organization formation only. Priority independent integrated candidate, U1 frozen. CI suspended, D pending. No further authorization.

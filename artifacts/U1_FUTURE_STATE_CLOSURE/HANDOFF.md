@@ -141,3 +141,6 @@
 
 ## §118 authorization
 [DONOR-FACTORIAL](donor_factorial/HANDOFF.md) — fixed second-composition output-factorial, reuse prior arms, max2745 new ticks, successor source ledger offline. No other authorization.
+
+## §118 closed
+[DONOR-FACTORIAL](donor_factorial/HANDOFF.md) — actual bounded output factorial, both-off reconverges with factual productive inheritance, single-route failure conditional; actual successor source ledger complete. No new run authorized; D pending.

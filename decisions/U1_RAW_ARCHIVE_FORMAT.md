@@ -1,0 +1,39 @@
+# U1 原始件远端存储格式（Codex 工程约定）
+
+把需要远端核验的原始逐拍账本与检查点（`attempts.jsonl`、`start.json`、`end.json`、`events.json.gz`、`states.jsonl.gz`）以**单文件无损 gzip** 形式提交进普通 git，`<run>/SHA256SUMS` 保留归档的原始文件名与内容哈希。本文件说明理由与核验口径，不改变任何物理、运行授权或科学裁决。
+
+## 为什么要放远端
+
+源码不足以核验「从检查点续跑」类实验：`start.json`/`end.json` 是恢复前像，`start-delta.json` 是对某个基准检查点的 RFC-6902 增量，离开基准不可独用。只有原文与源码同仓，后续窗口才能不依赖离线包逐字节复算。此前 §140/§141 的 raw 只在离线包，导致远端缺口；§137 起改为 raw 入仓。
+
+## 为什么用单文件 .gz，不用 zip
+
+- zip 是容器归档：git 层面是单个不透明二进制，无法去重、无法部分取用，且与「仓库保存源码+证据、原件单独封装」的归档纪律冲突；每次更新都要重打整包。
+- 单文件 `.gz` 与源码同级、按文件名可读，`git` 对其按 blob 处理；单文件小（本批每个 run 目录约 1.9 MB，最大单文件 <0.5 MB），远低于 GitHub 100 MB/文件硬限。
+- gzip 通用：Python 标准库、7-Zip、Windows 资源管理器均可解；无需额外工具。
+
+## 具体口径
+
+- 明文件（`attempts.jsonl`/`start.json`/`end.json`）用 `gzip -9 -n` 产出确定性 `.gz`（无时间戳、无原名），磁盘名为 `<name>.gz`。
+- 本已是 gzip 的 `events.json.gz`/`states.jsonl.gz` **原样拷贝**，不重复压缩（保证字节等同归档原件）。
+- `<run>/SHA256SUMS` 内容与离线包内 `runNNN/SHA256SUMS`、以及节级 `runNNN.sha256` 逐字节一致：列**原始文件名**与哈希。其中：
+  - `attempts.jsonl`/`start.json`/`end.json` 条目哈希对应**解压后明文内容**；
+  - `events.json.gz`/`states.jsonl.gz` 条目哈希对应**存储的 .gz 字节**。
+- 核验：对 `.gz` 条目直接 `sha256sum`（比存储字节）；对明文条目先解压再 `sha256sum`，与清单所列原文件名比对。
+- 节级 `runNNN.sha256`（RESULT 中「原件哈希/账本与检查点哈希」链接）与 `<run>/SHA256SUMS` 内容相同，二者可互为参照；原始件紧邻其清单存放于 `<run>/<arm>/`。
+
+## 不回改老节
+
+已提交的大检查点（如 51.9 MB 的 `cp_end.json`）不回溯重压缩：git 历史不可变，重压缩会打断既有证据链哈希绑定，收益有限；且它们已在硬限内。约定只对**新增**需要远端核验的节生效。
+
+## 本批落盘
+
+- §138 `allocation_arc_continuity/run138/`（arc、control）
+- §140 `source_cursor_deferral/run140/`（deferral、control）
+- §141 `source_cursor_preimage/run141/`（preimage、control）
+
+每节 12 条清单项均已解压复算通过（明文解压后、已 gz 原字节两类均与 `SHA256SUMS` 一致）。§137 此前已按同一口径落盘（`run137/SHA256SUMS`），无需改动。
+
+## 边界
+
+纯存储与核验格式约定，零机器拍、零物理改动。不升级任何科学阶段；D 对 §138/§140/§141 的审计仍待完成。

@@ -23,6 +23,6 @@ A 科研经理裁决。输入 `e65d57f6eab9854786490e872d1b9d15c29c27a1`，预�
 
 从实际计算得到的约束是用整段原生控制的合成判断目标地址是否会被消费。对于实际出现的 NEXT0，游标提出的 (b) 经原生指令变成 (g(b)=(b+1)\bmod92)。本轮七次 (g(77)=78)，所以局部回避写入并没有增加 77 的有效 READ 机会。后续构造须先识别下一次真实读与后继写的可达性，并核验有效写入能继续减少全 92 格的剩余义务；停用针对个别格的延后或限次补丁。是否能在更一般轨迹中安全调度由新对照决定。本结项无新增运行授权。
 
-[派生证据](evidence140.json) · [对照 CSV](production140.csv) · [完整起点增量](start-delta.json) · [原件哈希](run140.sha256) · [预注册](protocol140.json)
+[派生证据](evidence140.json) · [对照 CSV](production140.csv) · [完整起点增量](start-delta.json) · [原件哈希](run140/SHA256SUMS) · [预注册](protocol140.json)
 
-使用离线包根目录 `sha256sum -c SHA256SUMS`，设置 `PYTHONPATH=.:engineering/interfaces:bases/U1/G14J/source`，以 `run140.py --preflight` 复查前置，`verify140.py rebuilt.csv` 重建结果并将 JSON 输出至标准输出。从新解压的包实际重跑动力学未执行。
+使用离线包根目录 `sha256sum -c SHA256SUMS`，设置 `PYTHONPATH=.:engineering/interfaces:bases/U1/G14J/source`，以 `run140.py --preflight` 复查前置，`verify140.py rebuilt.csv` 重建结果并将 JSON 输出至标准输出。原始检查点和尝试账本远端采用无损 gzip（`run140/{deferral,control}/*.gz`），按 `run140/SHA256SUMS` 所列原文件名解压后核验。从新解压的包实际重跑动力学未执行。

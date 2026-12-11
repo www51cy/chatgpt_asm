@@ -23,6 +23,6 @@ A 科研经理裁决。输入 `dce592a2ef212b2e5223e90e8f47182656788ce1`，预�
 
 冻结 U1 不替换，9b/10 未通过，D 独立审计待完成，CI 暂停，零新运行授权。总策略效果限于一个匹配历史和一个原生 NEXT 实际命中；未隔离其后所有门变异的独立贡献。从重解压的离线包实际重跑动力学未执行。
 
-[原始事件派生结果](evidence141.json) · [对照 CSV](production141.csv) · [完整起点增量](start-delta.json) · [原件哈希](run141.sha256) · [预注册](protocol141.json)
+[原始事件派生结果](evidence141.json) · [对照 CSV](production141.csv) · [完整起点增量](start-delta.json) · [原件哈希](run141/SHA256SUMS) · [预注册](protocol141.json)
 
-从同轮离线包根目录执行 `sha256sum -c SHA256SUMS`，以 `PYTHONPATH=.:engineering/interfaces:bases/U1/G14J/source` 运行该目录中的任务脚本 `run141.py --preflight` 和 `verify141.py rebuilt.csv`。复算输出 JSON 到标准输出。完整原件离线交付，GitHub 保存候选源码和派生证据。
+从同轮离线包根目录执行 `sha256sum -c SHA256SUMS`，以 `PYTHONPATH=.:engineering/interfaces:bases/U1/G14J/source` 运行该目录中的任务脚本 `run141.py --preflight` 和 `verify141.py rebuilt.csv`。复算输出 JSON 到标准输出。原始检查点和尝试账本远端采用无损 gzip（`run141/{preimage,control}/*.gz`），按 `run141/SHA256SUMS` 所列原文件名解压后核验；GitHub 同时保存候选源码和派生证据。

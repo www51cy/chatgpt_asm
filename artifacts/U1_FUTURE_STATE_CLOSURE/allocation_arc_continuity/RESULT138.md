@@ -24,6 +24,6 @@ UID8 在 24239 拍从实际拒绝和加工历史再次形成同型等待组织�
 
 下一项针对第二条路径的实际机制。利用 UID8 的旧 SEAL6、门变异得到的 ALLOC6、改用的 WRITE8/9 和 SEAL10，检查是否存在可分离的新旧功能贡献，以及 23/44 来源缺口属于哪类实际写入。先消费已有证据，分清已完成生产与积累判据，停止继续给同一等待路径加保护。本裁决没有授予新增机器拍。
 
-[计数与原始收据](evidence138.json) · [事件对照 CSV](continuity138.csv) · [起点增量](start-delta.json) · [账本与检查点哈希](run138.sha256) · [预注册](protocol138.json)
+[计数与原始收据](evidence138.json) · [事件对照 CSV](continuity138.csv) · [起点增量](start-delta.json) · [账本与检查点哈希](run138/SHA256SUMS) · [预注册](protocol138.json)
 
-从同轮离线包解压后执行 `sha256sum -c SHA256SUMS`，随后在顶层将 `PYTHONPATH` 设为 `.:engineering/interfaces:bases/U1/G14J/source`，运行 `run138.py --preflight` 和 `verify138.py rebuilt.csv`。全部真实逐拍和检查点以离线包交付，GitHub 保存程序、派生证据、哈希以及已公开归档的 §137 输入入口。本轮从新解压的包实际重跑动力学未执行。
+从同轮离线包解压后执行 `sha256sum -c SHA256SUMS`，随后在顶层将 `PYTHONPATH` 设为 `.:engineering/interfaces:bases/U1/G14J/source`，运行 `run138.py --preflight` 和 `verify138.py rebuilt.csv`。原始检查点和尝试账本远端采用无损 gzip（`run138/{arc,control}/*.gz`），按 `run138/SHA256SUMS` 所列原文件名解压后核验；GitHub 同时保存程序、派生证据、哈希以及已公开归档的 §137 输入入口。本轮从新解压的包实际重跑动力学未执行。

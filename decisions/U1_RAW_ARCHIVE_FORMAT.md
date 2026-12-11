@@ -41,6 +41,8 @@
 - §142 依赖 raw `inherited_seal_continuity/run130/opening/`（清单 11 项，含 4 个 `birth*.json`、`selection.json`、`summary.json` 明文）
 - §144 派生/桥接 `reciprocal_rule_composition/` 的 `arc_end_{execution,memory}.csv`、`reciprocal_end_{execution,memory}.csv`、`bridge_manifest144.json`
 - §145 派生/桥接 `birth_boundary_composition/` 的 `arc_end_{execution,memory}.csv`、`boundary_end_{execution,memory}.csv`、`bridge_manifest145.json`、`bridge_reuse145.json`
+- §146 `resource_succession/run146/`（单臂；清单 6 项 `attempts/end/events/start-delta/start/states`，`start-delta.json` 按清单存明文）与派生/桥接 `succession_end_{execution,memory}.csv`、`arc_end_{execution,memory}.csv`、`bridge_manifest146.json`、`bridge_reuse146.json`
+- §138/§140/§141 补全：各 `runNNN/SHA256SUMS` 列 12 项（10 个臂 `.gz` + `eligibility.json` + `start-delta.json`），补入后三节均 12/12 通过
 
 每节清单项均已解压复算通过（明文解压后、已 gz 原字节、start-delta/小 json 明文直比三类均与 `SHA256SUMS` 一致）；派生/桥接 CSV 与 JSON 经 sha256 与离线包原件逐字节比对一致。§137 此前已按同一口径落盘（`run137/SHA256SUMS`），无需改动。§142 `completion_role_admission` 自身无 run raw（其 partial 状态指科学上缺 raw 输入，非包截断），其依赖的 run130/opening raw 已按上列补入；§146 `resource_succession` 属后续待补，其离线包就绪后同口径入库。
 

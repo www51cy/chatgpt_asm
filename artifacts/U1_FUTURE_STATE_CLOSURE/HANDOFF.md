@@ -251,5 +251,5 @@
 
 §137已结项，见 [A实算裁决](recombined_allocation_carry/RESULT137.md)。D待审，无新运行授权。
 
-## §138 current
-[ALLOCATION-ARC-CONTINUITY](allocation_arc_continuity/HANDOFF.md) — one fixed matched comparison of path retention after an actual new grant.
+## §138 closed
+[ALLOCATION-ARC-CONTINUITY](allocation_arc_continuity/HANDOFF.md) — one fixed comparison complete. A bounded waiting arc was consumed in a later generation; the next birth used another path. D pending, no new run.

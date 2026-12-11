@@ -310,3 +310,6 @@ A实际解压同一原始账本并核CRC/长度；固定UID4/5/6事务570个PC4 
 
 ## §140 SOURCE-CURSOR-DEFERRAL
 [A实算裁决](artifacts/U1_FUTURE_STATE_CLOSURE/source_cursor_deferral/RESULT140.md)。22565同前像至26245双臂7360拍，控制完整复现§138。零拍实际夹具76→77判暂缓、72→73留原路径。候选25421首差仅UID8指针，8次延后均随原生同址WRITE；7次原游标又提77而实际NEXT0转到78。待生UID9终点43/44程序、17/48内容；候选父机25689原生HALT、未执行SEAL。控制25793实际出生；候选无出生、无后继功能消费。限定总策略生产反证，停止此延后候选，不以局部保护增加代数或扩窗补跑。下一构造义务为当前游标与下一实际READ/WRITE的有序可达、整92格余项减少及生产联合验收。196个离线包成员哈希、零拍前置和CSV/JSON逐字节复算通过；原件保留离线。§138保留，U1冻结、CI继续暂停，9b/10未通过，D待审，零新运行授权。
+
+## §141 SOURCE-CURSOR-PREIMAGE
+[A预注册](artifacts/U1_FUTURE_STATE_CLOSURE/source_cursor_preimage/HANDOFF.md)。用§140实测的重复提出→NEXT0→READ入口关系，检验游标目标的模92前像能否进入原生读取和写入。§140阴性仅作控制；22565同前像至26245，双臂最多7360拍，D待审。

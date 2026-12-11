@@ -259,3 +259,6 @@
 
 ## §140 closed
 [SOURCE-CURSOR-DEFERRAL](source_cursor_deferral/HANDOFF.md) — eight correct cursor deferrals, parent halted and the child did not reach birth. Candidate rejected; D pending, no new run.
+
+## §141 current
+[SOURCE-CURSOR-PREIMAGE](source_cursor_preimage/HANDOFF.md) — one fixed comparison of repeated cursor-offer composition with NEXT0 before a READ.

@@ -183,3 +183,6 @@
 
 ## §125 closed — actual second complete production in composed history
 [ACTIVE-CONTENT-REENTRY](active_content_reentry/HANDOFF.md) — actual reentry, verified repeat, mature coverage, full92, BIRTH24360; successor no new allocation/validation. Conditional candidate, stage9 advance,9b/10 unproved; CI suspended, D pending. No new authorization.
+
+## §126 authorization — earlier-history fixed integration
+[INTEGRATED-REENTRY](integrated_reentry/HANDOFF.md) — one fixed continuation3352..26245, max22894, existing policies enabled once at3351, 24 local tests and restore preflight, CI suspended. No other authorization.

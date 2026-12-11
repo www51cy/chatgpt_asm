@@ -1,0 +1,15 @@
+# §143 OFFER-CONSUMPTION-CONTRACT — production incompatibility counterexample
+A manager. Input HEAD 8ef4c9a0eab0f72a497b95db0b8d60d8d1dad54a; preregistration 122da7e1d6fb83d834c66fd40f29cb7f32fe8108. §138/141 raw archive SHA256SUMS pass. Actual candidate/runner hashes match the preregistered HANDOFF. Independent subclass of §138, no change to frozen U1 or earlier candidates. One exact matched checkpoint from §138, 22566..26245 inclusive, 3680 new steps, archived control reused. Exact start delta, start and end checkpoint restoration and noninterfering node matrices pass.
+
+## Result
+The new contract separates a verified coverage address offer from the previous READ value. If an immediately following child WRITE would consume the stale source at an empty offered address, it consumes its normal slot and falls through without native WRITE or synthetic trace. No cursor edit, no role-specific protection or forced birth. 56 explicit refusals (36 program, 20 content); all matched actual prior coverage and READ receipts, no native trace/copy check at refusal, target stayed empty that slot. First 2806 node rows equal; first divergence 25372 only child9 cell53: 0 vs empty. Parent8 first node divergence 25461 (ptr50 vs91), native NEXT 25463 subsequently yields51 vs0. Original gate 25791 address89 0→1 is absent in candidate; original native SEAL10 25793 births UID9, candidate no transaction SEAL. This is a fixed-policy total effect, not independent causal isolation of later transitions.
+
+| pair | birth old/new | true checks old/new | final same-address program cells old/new |
+|---|---|---|---|
+|6→7|23055 / 23055|45 / 45|44 / 44|
+|7→8|24230 / 24230|45 / 45|44 / 44|
+|8→9|25793 / none|24 / 59|23 / 44 (pending)|
+All three allocations unchanged. Organization events exactly equal. Third transaction full at 25772 vs25929; both 92/92; candidate pending at 26245. 44/44 is receipt and terminal-value agreement, not functional identity, and not a birth. 7360 attempt/done rows, six new run-file hashes, 56 refusal receipts verified; raw evidence included in offline archive.
+
+## Decision
+Reject §143 as replacement: no improvement in joint production, loss of prior third birth. Retain the source-admission counterexample. Stronger source congruence and material coverage do not imply production or recursive mechanism accumulation. §138 remains independent candidate; §141 limited full-coverage asset; frozen U1 and CI pause maintained. Do not repair §143 by protecting SEAL or tuning addresses/windows. Next task must examine shared historical coupling of child material, subsequent parent control/content/gate and later role formation, then construct a role-neutral joint organization rather than universal rejection of cross-address transfers. No further run authorized. No new machine capability accepted, stage9 current, 9b/10 not passed; D independent audit pending. Candidate and fixed comparison selected by A, not endogenous discovery of a new meta-law; one matched input, no opening or broader generalization. Full historical causal chain from cursor to content and gate not independently isolated.

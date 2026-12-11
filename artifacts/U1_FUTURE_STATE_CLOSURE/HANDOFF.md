@@ -117,3 +117,6 @@
 
 ## §114 closed
 [RESTORATION-CAUSALITY](restoration_causality/HANDOFF.md) — finite two-event withdrawal eliminates inherited completion expression but not measured new production; route closed, D pending, no further run authorized.
+
+## §115 authorization
+[LIVE-RULE-CARRY](live_rule_carry/HANDOFF.md) — six artificial ISA slots then conditional fixed continuation max23088; no other authorization.

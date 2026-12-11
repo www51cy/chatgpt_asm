@@ -1,0 +1,27 @@
+{
+  "id": "U1-LIVE-RULE-CARRY-115",
+  "input_head": "ef6fe548f1b0192b4b3d53bb382b549a67510572",
+  "cut": 3157,
+  "end": 26245,
+  "max_steps": 23088,
+  "fixture_slots": 6,
+  "start_sha256": "d1fe750ad62c8295177e106e7cc9c4d8314756f14951a8c8a9a5347f37d33314",
+  "source_sha256": {
+    "engineering/candidates/u1_resource_composition.py": "d1a6bc9ffa8a952271169c5e36c90a7c427af521a5c30ec2c85ec22ee37409b3",
+    "engineering/candidates/u1_relation_order.py": "3447aad6e1a6397e5943eea71ec627f5950288d1e50389d191ee7526b78b3a53",
+    "engineering/interfaces/checkpoint.py": "77ce112ce374f811ba956dbd8c1675406d17b04c6d719c83351ded0193cfc93c",
+    "engineering/interfaces/state_runtime.py": "4668ea3f36d36d8fcff3a12757212518bf5b9a93670d6753509cfcbe0d11938d",
+    "engineering/interfaces/state_matrix.py": "5383e76ae1b7b61293629bd7edde9f3bcd808053698aac0e7c9fa4e63eff94e2",
+    "engineering/candidates/u1_material_composition.py": "53a60d537c0221896f5bf3ffac28673597d5856b0bce60289fb7067df23b0083",
+    "engineering/candidates/u1_address_composition.py": "34bece672b8928b6671062ce1bb36b23c06fe5143501ddc9b017ca4ce92ac562",
+    "engineering/candidates/u1_verified_rule_carry.py": "8395cd7e2f864a5d2d6d88e0177a61aac46684d979c5b3d6422efedef5177c4d",
+    "engineering/candidates/u1_verified_coverage_cursor.py": "cdb960d04e802835bc16ffeab93776e9b167d70b15cf49597d4ce4c0ea847f85",
+    "engineering/candidates/u1_mature_coverage.py": "323ddc4c4115a8ca2d2fbd54cf8a6638113af11c994175d7e5910f220246a813",
+    "engineering/candidates/u1_allocation_refusal.py": "ce289f97661e69a1fe485d586d279cc1ace1a69207d552e0bffd2030ab9a83ff",
+    "engineering/candidates/u1_live_rule_carry.py": "a473f678b339f015311307481027887d04a51843d31b7f4011ddf9d22438b79d",
+    "artifacts/U1_FUTURE_STATE_CLOSURE/live_rule_carry/fixture115.py": "15e94cbe192b4dcec02606c9b6a91958ba3213dd2b2ec945dc532613e461165d",
+    "artifacts/U1_FUTURE_STATE_CLOSURE/live_rule_carry/run115.py": "d1b6e282e1ad31526c16ae64be80034f092c2a0cd4a4e8951d4169d396fe5317"
+  },
+  "criteria": "actual live-rule carry, successor dynamics, validated production and retained completion; no functional accumulation from count alone",
+  "stop": "fixture failure, identity mismatch, exception, no live or endpoint; no retry or opening run"
+}

@@ -138,3 +138,6 @@
 
 ## §117 closed
 [JOINT-CONTRIBUTION](joint_contribution/HANDOFF.md) — actual two matched one-time token withdrawals and bounded inherited completion causality; no further run authorization, D pending.
+
+## §118 authorization
+[DONOR-FACTORIAL](donor_factorial/HANDOFF.md) — fixed second-composition output-factorial, reuse prior arms, max2745 new ticks, successor source ledger offline. No other authorization.

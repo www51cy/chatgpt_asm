@@ -1,0 +1,120 @@
+{
+  "ablation_ops": {
+    "0": 90,
+    "2": 54,
+    "4": 14,
+    "6": 18
+  },
+  "ablation_trace_count": 176,
+  "attempt_rows": 7360,
+  "differing_rows": 198,
+  "end": {
+    "content_diff": 29,
+    "execution_fields": [
+      6,
+      7,
+      8,
+      10
+    ],
+    "program_diff": 7,
+    "tick": 26245
+  },
+  "equal_prefix_rows": 3482,
+  "events_equal": true,
+  "first_execution_diff": {
+    "content_diff": 34,
+    "execution_fields": [
+      8
+    ],
+    "program_diff": 2,
+    "tick": 26076
+  },
+  "first_node_diff": 26048,
+  "first_program_diff": {
+    "content_diff": 25,
+    "execution_fields": [],
+    "program_diff": 1,
+    "tick": 26056
+  },
+  "first_trace_diff": {
+    "ablation": {
+      "arg": 0,
+      "child": -1,
+      "op": 2,
+      "pc": 5,
+      "ptr": 19,
+      "reg": 1,
+      "tick": 26066,
+      "uid": 9
+    },
+    "original": {
+      "arg": 0,
+      "child": -1,
+      "op": 0,
+      "pc": 5,
+      "ptr": 19,
+      "reg": 1,
+      "tick": 26066,
+      "uid": 9
+    },
+    "tick": 26066
+  },
+  "new_allocations": 0,
+  "new_births": 0,
+  "new_steps": 3680,
+  "organization_events_equal": true,
+  "original_ops": {
+    "0": 54,
+    "2": 19,
+    "4": 10,
+    "5": 1,
+    "6": 9
+  },
+  "original_trace_count": 93,
+  "other_nodes_equal": true,
+  "receipts": [
+    {
+      "address": 24,
+      "before": 2,
+      "changed": false,
+      "child": 9,
+      "native_after": 2,
+      "pc": 8,
+      "restored": 2,
+      "tick": 26047,
+      "trace": {
+        "arg": 0,
+        "child": 9,
+        "op": 2,
+        "pc": 8,
+        "ptr": 24,
+        "reg": 2,
+        "tick": 26047,
+        "uid": 8
+      },
+      "uid": 8
+    },
+    {
+      "address": 24,
+      "before": 0,
+      "changed": true,
+      "child": 9,
+      "native_after": 2,
+      "pc": 9,
+      "restored": 0,
+      "tick": 26048,
+      "trace": {
+        "arg": 0,
+        "child": 9,
+        "op": 2,
+        "pc": 9,
+        "ptr": 24,
+        "reg": 2,
+        "tick": 26048,
+        "uid": 8
+      },
+      "uid": 8
+    }
+  ],
+  "verdict": "CAUSAL_STATE_AND_EXECUTION_EFFECT_NOT_PRODUCTIVE_NECESSITY"
+}

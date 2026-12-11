@@ -153,3 +153,6 @@
 
 ## §120 authorization
 [RELATION-CAUSALITY](relation_causality/HANDOFF.md) — one fixed whole relation-consumer withdrawal max22894; dedicated engineering regression/CI; no other authorization.
+
+## §120 closed — comparison complete, CI open
+[RELATION-CAUSALITY](relation_causality/HANDOFF.md) — actual 22894-tick whole-law withdrawal, inherited PC6 productive in both, successor initiation/write conditional causal positive, no second birth. Local mathematical contract passes; actual remote CI failed, cause unavailable. D pending, no further run authorized.

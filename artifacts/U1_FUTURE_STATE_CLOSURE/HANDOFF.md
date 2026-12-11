@@ -174,3 +174,6 @@
 
 ## §124 authorization — existing pair-only protection
 [PAIR-PROTECTION](pair_protection/HANDOFF.md) — one fixed continuation from13427, max12818 ticks, 21 local tests passed before run, CI suspended. No other authorization.
+
+## §124 closed — pair-only protection
+[PAIR-PROTECTION](pair_protection/HANDOFF.md) — retained real validation and protected source/consumer words; HALT escape, real relation/address consumers, pending10/92, no second birth. CI suspended. No additional authorization.

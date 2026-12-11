@@ -31,8 +31,10 @@
 - §138 `allocation_arc_continuity/run138/`（arc、control）
 - §140 `source_cursor_deferral/run140/`（deferral、control）
 - §141 `source_cursor_preimage/run141/`（preimage、control）
+- §143 `offer_consumption_contract/run143/`（单臂；清单含 `start-delta.json`）
+- §144 `reciprocal_rule_composition/run144/`（单臂；`run144/SHA256SUMS` 与节级 `run144_SHA256SUMS` 相同）
 
-每节 12 条清单项均已解压复算通过（明文解压后、已 gz 原字节两类均与 `SHA256SUMS` 一致）。§137 此前已按同一口径落盘（`run137/SHA256SUMS`），无需改动。
+每节清单项均已解压复算通过（明文解压后、已 gz 原字节、start-delta 明文直比三类均与 `SHA256SUMS` 一致）。§137 此前已按同一口径落盘（`run137/SHA256SUMS`），无需改动。§142 `completion_role_admission` 自身无 run raw（其 partial 状态指科学上缺 raw 输入，非包截断），故无 raw 可入库。
 
 ## 与冻结基座的关系
 

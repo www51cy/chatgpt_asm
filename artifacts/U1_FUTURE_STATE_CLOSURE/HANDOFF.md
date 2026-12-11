@@ -210,3 +210,6 @@
 
 ## §130 authorization — inheritance before validation
 [INHERITED-SEAL-CONTINUITY](inherited_seal_continuity/HANDOFF.md) — two fixed arms, max49140 ticks, 30 pre-run tests, exact restore and matrix, CI suspended. No other authorization.
+
+## §130 closed — inherited completion continuity before verification
+[INHERITED-SEAL-CONTINUITY](inherited_seal_continuity/HANDOFF.md) — matched §125 history preserved; opening four births, two new complete verified program source sets; UID4 allocates but no WRITE after allocation. Conditional independent candidate; CI suspended, D pending. No additional authorization.

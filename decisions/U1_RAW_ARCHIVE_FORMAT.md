@@ -14,12 +14,10 @@
 
 ## 具体口径
 
-- 明文件（`attempts.jsonl`/`start.json`/`end.json`）用 `gzip -9 -n` 产出确定性 `.gz`（无时间戳、无原名），磁盘名为 `<name>.gz`。
+- 体积较大的明文（`attempts.jsonl`/`start.json`/`end.json`，以及 `split.json` 等数十 MB 级的大检查点）用 `gzip -9 -n` 产出确定性 `.gz`（无时间戳、无原名），磁盘名为 `<name>.gz`；小明文（`start-delta.json`、`birth*.json`、`selection.json`、`summary.json`、`eligibility.json` 等）原样存明文。
 - 本已是 gzip 的 `events.json.gz`/`states.jsonl.gz` **原样拷贝**，不重复压缩（保证字节等同归档原件）。
-- `<run>/SHA256SUMS` 内容与离线包内 `runNNN/SHA256SUMS`、以及节级 `runNNN.sha256` 逐字节一致：列**原始文件名**与哈希。其中：
-  - `attempts.jsonl`/`start.json`/`end.json` 条目哈希对应**解压后明文内容**；
-  - `events.json.gz`/`states.jsonl.gz` 条目哈希对应**存储的 .gz 字节**。
-- 核验：对 `.gz` 条目直接 `sha256sum`（比存储字节）；对明文条目先解压再 `sha256sum`，与清单所列原文件名比对。
+- `<run>/SHA256SUMS` 内容与离线包内 `runNNN/SHA256SUMS`、以及节级 `runNNN.sha256` 逐字节一致：列**原始文件名**与哈希。
+- 核验按**清单所列原文件名**判定哈希口径，再按磁盘存储形态取值：条目名以 `.gz` 结尾（`events.json.gz`/`states.jsonl.gz`）→ 哈希对应**存储的 .gz 字节**，直接比对；条目名为明文（`attempts/start/end/split/start-delta/birth*` 等）→ 哈希对应**明文内容**，磁盘为明文 `<name>` 则直比、磁盘为 `<name>.gz`（大文件）则解压后比。清单始终只列原文件名。
 - 节级 `runNNN.sha256`（RESULT 中「原件哈希/账本与检查点哈希」链接）与 `<run>/SHA256SUMS` 内容相同，二者可互为参照；原始件紧邻其清单存放于 `<run>/<arm>/`。
 
 ## 不回改老节
@@ -43,8 +41,9 @@
 - §145 派生/桥接 `birth_boundary_composition/` 的 `arc_end_{execution,memory}.csv`、`boundary_end_{execution,memory}.csv`、`bridge_manifest145.json`、`bridge_reuse145.json`
 - §146 `resource_succession/run146/`（单臂；清单 6 项 `attempts/end/events/start-delta/start/states`，`start-delta.json` 按清单存明文）与派生/桥接 `succession_end_{execution,memory}.csv`、`arc_end_{execution,memory}.csv`、`bridge_manifest146.json`、`bridge_reuse146.json`
 - §138/§140/§141 补全：各 `runNNN/SHA256SUMS` 列 12 项（10 个臂 `.gz` + `eligibility.json` + `start-delta.json`），补入后三节均 12/12 通过
+- §147–§149（另一窗口入仓）：`postbirth_write_causality/run147/`（6 项）、`topological_resource_exchange/run148/`（两臂 + `split.json` 大检查点 + `ablation-delta.json`，共 13 项）、`resident_resource_relation/run149/`（6 项）；四节（含 §146）按 manifest 复算 6/6、6/6、13/13、6/6 通过。`run148/split.json` 为 ~30 MB 大检查点，按大明文口径存 `.gz`、清单列明文名与明文哈希，核验时解压比对。
 
-每节清单项均已解压复算通过（明文解压后、已 gz 原字节、start-delta/小 json 明文直比三类均与 `SHA256SUMS` 一致）；派生/桥接 CSV 与 JSON 经 sha256 与离线包原件逐字节比对一致。§137 此前已按同一口径落盘（`run137/SHA256SUMS`），无需改动。§142 `completion_role_admission` 自身无 run raw（其 partial 状态指科学上缺 raw 输入，非包截断），其依赖的 run130/opening raw 已按上列补入；§146 `resource_succession` 属后续待补，其离线包就绪后同口径入库。
+每节清单项均已解压复算通过（明文解压后、已 gz 原字节、start-delta/小 json 明文直比三类均与 `SHA256SUMS` 一致）；派生/桥接 CSV 与 JSON 经 sha256 与离线包原件逐字节比对一致。§137 此前已按同一口径落盘（`run137/SHA256SUMS`），无需改动。§142 `completion_role_admission` 自身无 run raw（其 partial 状态指科学上缺 raw 输入，非包截断），其依赖的 run130/opening raw 已按上列补入；§146–§149 raw 均已按上列入 git。
 
 ## 与冻结基座的关系
 

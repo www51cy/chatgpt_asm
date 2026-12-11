@@ -201,3 +201,6 @@
 
 ## §128 closed — source renewal, address phase mismatch
 [SOURCE-RETURN](source_return/HANDOFF.md) — retained original PC6 and two births; 92 actual distinct READ ticks but all44 program checks false due to source/consumer lag. Keep bounded witness; CI suspended, D pending. No additional authorization.
+
+## §129 authorization — fixed history-selected protection, return to §125
+[HISTORY-SELECTED-PROTECTION](history_selected_protection/HANDOFF.md) — matched3351 continuation and separate original opening, total49140 ticks max; 27 pre-run tests and exact checkpoints/matrix, CI suspended. No other authorization.

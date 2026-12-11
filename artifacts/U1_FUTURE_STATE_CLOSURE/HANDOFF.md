@@ -159,3 +159,6 @@
 
 ## §121 authorization
 [SOURCE-CONTINUATION](source_continuation/HANDOFF.md) — one fixed new source-contingent WRITE control continuation, max22894; no other authorization.
+
+## §121 closed — content-source contribution, CI open
+[SOURCE-CONTINUATION](source_continuation/HANDOFF.md) — actual new READ→JUMP→WRITE to pending content, retained old production/next allocation, no verified program transfer or second birth; D and remote CI open. No new run authorized.

@@ -233,3 +233,6 @@
 [ORGANIZATION-OPENING](organization_opening/HANDOFF.md) — 26246 ticks, seven births final44/44 each, exact §130 prefix and §132 suffix/full state projection, one organization formation only. Priority independent integrated candidate, U1 frozen. CI suspended, D pending. No further authorization.
 
 §133 supplemental acceptance: [zero-step recheck](organization_opening/RECHECK133.md), original archive unchanged; monitored machine execution entries zero, no additional authorization, D pending.
+
+## §134 authorization — post-grant 2x2 contribution separation
+[ORGANIZATION-FACTORIAL](organization_factorial/HANDOFF.md) — fixed four suffixes,22528 maximum ticks;37 local tests and four exact checkpoint/matrix preflight, CI suspended. No other authorization.

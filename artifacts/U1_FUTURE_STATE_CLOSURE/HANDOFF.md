@@ -204,3 +204,6 @@
 
 ## §129 authorization — fixed history-selected protection, return to §125
 [HISTORY-SELECTED-PROTECTION](history_selected_protection/HANDOFF.md) — matched3351 continuation and separate original opening, total49140 ticks max; 27 pre-run tests and exact checkpoints/matrix, CI suspended. No other authorization.
+
+## §129 closed — fixed history-selected integration
+[HISTORY-SELECTED-PROTECTION](history_selected_protection/HANDOFF.md) — matched entire §125 path under fixed law; separate opening real 44-cell inheritance then control loss before new validation, pending40/92. Retain bounded positive and negative, no primary replacement; CI suspended, D pending. No new authorization.

@@ -195,3 +195,6 @@
 
 ## §127 closed — inherited completion control retained, source collapse
 [TRANSACTION-CONTROL-LEASE](transaction_control_lease/HANDOFF.md) — two real births under fixed policy, inherited PC6 restored, second all-zero material from one source; no successor verification. Retain bounded control witness and recursive negative; CI suspended, D pending. No new authorization.
+
+## §128 authorization — conditional historical source return
+[SOURCE-RETURN](source_return/HANDOFF.md) — one fixed continuation3352..26245 max22894;30 pre-run local tests, CI suspended. No other authorization.

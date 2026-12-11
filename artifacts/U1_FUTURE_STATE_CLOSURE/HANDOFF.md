@@ -135,3 +135,6 @@
 
 ## §117 authorization
 [JOINT-CONTRIBUTION](joint_contribution/HANDOFF.md) — one bounded factual reconstruction plus two event-token withdrawals, 8524 total max steps, no other authorization.
+
+## §117 closed
+[JOINT-CONTRIBUTION](joint_contribution/HANDOFF.md) — actual two matched one-time token withdrawals and bounded inherited completion causality; no further run authorization, D pending.

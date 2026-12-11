@@ -132,3 +132,6 @@
 
 ## §116 RULE-SUPERPOSITION closed
 [RULE-SUPERPOSITION](rule_superposition/HANDOFF.md) — actual two-source response and bounded productive inherited completion; not full joint retention or recursive accumulation. Preserve NATIVE-COMPOSITION supplement. Fixed run closed. D pending; no additional run authorized.
+
+## §117 authorization
+[JOINT-CONTRIBUTION](joint_contribution/HANDOFF.md) — one bounded factual reconstruction plus two event-token withdrawals, 8524 total max steps, no other authorization.

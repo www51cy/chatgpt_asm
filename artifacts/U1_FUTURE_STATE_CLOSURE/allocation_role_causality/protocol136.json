@@ -1,0 +1,26 @@
+{
+  "criteria": "Actual live-phase receipt matches ordinal, uid, tick, PC, address, old/new, and digest. Abort at the target after a missing or unexpected hit. Compare independently usable ALLOC, real READ-fed WRITE and native BIRTH under otherwise unchanged semantics. One launch, no retries or extensions.",
+  "cut": 22565,
+  "direct_input_sha256": {
+    "birth22565.json": "ab500e1842a59867f35d27749a6d42a67acced8bac7fec05dd0946656614b513",
+    "events.json.gz": "dfaf65e80bd65ca4b148b387cf5a1006ded30d21f86a0f877cd479fe7fa23c54",
+    "start.json": "c1b81a031f6a82deda0c1dca1affcb299e9ba5413d03bb81dbcfdb7d9dd92aff",
+    "states.jsonl.gz": "01bdbecc68a85ca6a42ca613a2a1a369e4743e8acf8cb6574bc0ef02e46c4464"
+  },
+  "end": 23055,
+  "gate_ordinal": 971,
+  "gate_pc": 11,
+  "id": "U1-ALLOCATION-ROLE-CAUSALITY-136",
+  "input_head": "81eeb4ce416ce5f90e36252f3481e37976ef9d62",
+  "max_steps": 980,
+  "source_sha256": {
+    "artifacts/U1_FUTURE_STATE_CLOSURE/allocation_role_causality/run136.py": "a098f0fcc832cd45663398a7319295be3e447c5696b495f0e3df1f39c8bab43b",
+    "artifacts/U1_FUTURE_STATE_CLOSURE/organization_factorial/run134.py": "123f071f88b1fcca85ee5d99291dd8eb491a88595ace61fede0d9103f0d57955",
+    "artifacts/U1_FUTURE_STATE_CLOSURE/organization_factorial/test134.py": "58024e86c9351cac9494a4a99d67404723ae61d46be2bb1ea168049e480d6f78",
+    "engineering/candidates/u1_organization_factorial.py": "eb44a243b051d3d5061d944416cd1a8259510b1a4b0f47e61c4cb4d6aeb83b02",
+    "engineering/candidates/u1_organization_resource_arc.py": "2af6f6f47ec80eabbd869e219233a6442dd268eb07e061b37fabf7f68c40533a",
+    "engineering/interfaces/incremental_checkpoint.py": "cb22cd819bdcdfd8ef8b5efef79cd3f970fac8e5e2a9a535f5ee5ef27317eb8b",
+    "engineering/interfaces/streaming.py": "7919f87f88359319c53f307399d553f5c01f2b59276137e1d52227677b5de47b"
+  },
+  "target": 22671
+}

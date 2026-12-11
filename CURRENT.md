@@ -292,3 +292,6 @@ A实际解压同一原始账本并核CRC/长度；固定UID4/5/6事务570个PC4 
 
 ## §135 ALLOCATION-ROLE-RECOMBINATION
 [A实算与裁决](artifacts/U1_FUTURE_STATE_CLOSURE/allocation_role_recombination/RESULT135.md)：§134源账本核对，UID6由真实验证传入的PC3 READ在22569实执行，22671门变后22674成为实际独立ALLOC；旧READ7→WRITE5仍供45真实验证及23055原生SEAL出生。此为有限角色转化见证。§135两次零拍故障后，执行提交`f381c518dae5a3070003483a4274ace691c24a41`共980全配对、事实复现。干预门前PC实际11，预注册误用了复活后ISA PC0，钩子未命中，撤销臂终态/事件未导出。INVALID_INTERVENTION，双臂节点一致不作阴性，预算用尽、禁止重跑；失败原件SHA与离线证据复核。下一因果比较须绑定门阶段收据并当拍校验命中。D待审，9b/10未证。
+
+## §136 ALLOCATION-ROLE-CAUSALITY
+[A固定因果复核](artifacts/U1_FUTURE_STATE_CLOSURE/allocation_role_causality/HANDOFF.md)：纠正§135失效，门阶段真实指纹ordinal971/PC11，与复活后执行PC0分开。以真实digest模运算还原触发/地址/值，完整检查点和UID矩阵验证仅干预开关有差。22565至23055双臂490，上限980，目标拍未命中即停。无自然授权，9b/10未证。

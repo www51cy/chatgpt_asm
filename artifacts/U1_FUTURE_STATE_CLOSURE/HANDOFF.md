@@ -189,3 +189,6 @@
 
 ## §126 closed — fixed integration retention negative
 [INTEGRATED-REENTRY](integrated_reentry/HANDOFF.md) — real full earlier-history integration loses inherited PC6 and second production despite one birth. Preserve §125 bounded witness and §126 counterexample; reconcile dataflow and productive control retention. CI suspended, D pending. No additional authorization.
+
+## §127 authorization — actual transaction guard opcode protection
+[TRANSACTION-CONTROL-LEASE](transaction_control_lease/HANDOFF.md) — one fixed continuation3352..26245 max22894; 27 pre-run local tests, CI suspended. No other authorization.

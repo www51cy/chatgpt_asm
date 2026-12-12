@@ -1,0 +1,49 @@
+# §155 HANDOFF — RECURSIVE-DELIVERY-WORK-RECYCLE
+
+Role: A科研经理. Input commit `434006d5fba930f710158be34fee3198e7dec782`.
+Branch: `engineering/e1-e2-u1-matrix-contract`.
+Authorization: `A155-ONE-SHOT-PRODUCTIVE-ORGANIZATION`.
+
+## Why this is a construction, not another diagnosis
+
+§153 established the bounded history chain O78→P8→O89→P9. §154 separated the next closure into resource Q, future-effective history H and program-delivery relation G_P. Q is already positive in §146/148; H is causally positive in §147 and remains active in §148; all resource-open arms have zero child program writes. The new variable is therefore a concrete G_P plus explicit work recycling, not another measurement of the same deficit.
+
+## Executable relation
+
+At a native birth, compile the final actual program-transfer relation of that producer/child pair. For each destination keep only its final transfer. If a surviving cross-address relation has offset
+
+[
+s=(d-a)mod N,qquad gcd(s,N)=1,
+]
+
+store one bounded stride token on the born child. Later, only when that child owns an actual pending child and executes a real source-backed child WRITE, reuse the token:
+
+[
+p_{next}=(p+s)mod N.
+]
+
+No fixed UID, tick, program address, target opcode or desired output enters the candidate.
+
+§148's topology exchange retires one live node to free capacity. §155 additionally represents that lost instruction opportunity as one bounded work credit for the requesting descendant. At most one extra requester instruction may execute per tick while its child is pending; verifier requires total native trace slots per tick ≤ capacity=3. The relation builder is bounded to the current program destinations; after birth it is compiled to one stride token. Audit ledgers are never read to decide future transitions.
+
+## Exact inputs
+
+- §138 arc start checkpoint: `allocation_arc_continuity/run138/arc/start.json.gz`, cut 22565.
+- Archived §148 exchange arm is the matched control and is not rerun.
+- Candidate blob: `cbc1b7be4a32265345d8c2753a63b290381b0594`.
+- Runner blob: `5a5ad4cca1ee279e43019d2a1401e5de03cabb3a`.
+- Verifier blob: `f8f22fe6a3a34dcfd086e0e6a27d4f60b77cb9f3`.
+- Protocol blob: `5f8983de0179251f91dc02505ddf6329afe918dc`.
+- Frozen Pool blob remains `3977419428dd35781f2e7ff950044406332961ae`.
+
+## One-shot authorization
+
+Exactly one candidate continuation, ticks 22566..26245 inclusive = 3680 machine steps. No second arm, no retry, no horizon extension, no capacity change. Before dynamics the runner must pass a zero-step checkpoint/matrix preflight and show that the earlier 7→8 final program relation does not seed the token while the 8→9 actual relation does. Any preflight failure cancels the run.
+
+Positive admission requires a history-derived relation grant, real resource exchange, real successor allocation and at least one actual program-band child WRITE. Strong success is native 9→10 BIRTH plus a relation re-grant to UID10 from completed delivery history.
+
+Negative result closes this exact construction family; do not tune stride, address or window. Positive result freezes the candidate and moves to matched causal separation and D audit before promotion.
+
+## Evidence and archive
+
+New raw must be written under `recursive_delivery_work/run155/` using the current per-file gzip convention and original-filename `SHA256SUMS`. The workflow uploads the run artifact before attempting git writeback. Raw/evidence writeback is an engineering transport action, not a scientific verdict. A alone writes the final RESULT/CURRENT decision after reading the actual evidence.

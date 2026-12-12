@@ -283,3 +283,7 @@
 
 ## §154 closed — organization bottleneck decomposition
 [Raw/evidence synthesis](productive_organization_bottleneck/RESULT154.md). Resource release can allocate UID10 and the O89 parent write causally changes P9/grandchild processing, but every resource-open arm has zero program-band writes and zero birth. Native ALLOC/SEAL semantics make program delivery an explicit completion obligation. No concrete new physics admitted; zero ticks, D pending.
+
+
+## §155 authorized — recursive delivery + conserved work recycle
+[Task handoff](recursive_delivery_work/HANDOFF.md) · [protocol](recursive_delivery_work/protocol155.json). A authorizes exactly one 22566..26245 candidate continuation from the §138 cut, reusing archived §148 exchange as control. New physics compiles an actual surviving cross-address production relation into one bounded coprime stride token and reuses it only on real source-backed pending-child WRITEs; one retired live slot becomes at most one requester work credit per tick, with total trace slots bounded by capacity=3. No fixed UID/tick/target address, hard READ, capacity increase, replay, retry or horizon extension. Preflight failure cancels the run. Positive gate requires real program-band delivery; strong gate is native successor BIRTH plus relation re-grant. Raw must use current per-file gzip format. D remains pending.

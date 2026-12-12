@@ -1,0 +1,67 @@
+{
+  "section": 155,
+  "task": "RECURSIVE-DELIVERY-WORK-RECYCLE",
+  "role": "A科研经理",
+  "input_commit": "434006d5fba930f710158be34fee3198e7dec782",
+  "branch": "engineering/e1-e2-u1-matrix-contract",
+  "authz_id": "A155-ONE-SHOT-PRODUCTIVE-ORGANIZATION",
+  "frozen_u1": true,
+  "candidate_blob": "cbc1b7be4a32265345d8c2753a63b290381b0594",
+  "runner_blob": "5a5ad4cca1ee279e43019d2a1401e5de03cabb3a",
+  "verifier_blob": "f8f22fe6a3a34dcfd086e0e6a27d4f60b77cb9f3",
+  "frozen_pool_blob": "3977419428dd35781f2e7ff950044406332961ae",
+  "inherited_control": {
+    "section": 148,
+    "events_blob": "d7404e4d1e2b73fc3ebc6961e78dfdf5b2a6e2c8",
+    "resource_path": "artifacts/U1_FUTURE_STATE_CLOSURE/topological_resource_exchange/run148/exchange"
+  },
+  "input_checkpoint": {
+    "section": 138,
+    "cut": 22565,
+    "start_path": "artifacts/U1_FUTURE_STATE_CLOSURE/allocation_arc_continuity/run138/arc/start.json.gz"
+  },
+  "run": {
+    "first_tick": 22566,
+    "last_tick": 26245,
+    "max_new_steps": 3680,
+    "arms": [
+      "candidate"
+    ],
+    "archived_control_reused": true,
+    "retry": false,
+    "extension": false,
+    "capacity": 3,
+    "max_trace_slots_per_tick": 3
+  },
+  "construction": {
+    "relation": "compile one coprime address stride from the final surviving cross-address program relation that actually produced a node; reuse it only on actual source-backed pending-child WRITE",
+    "work": "when the §148 topology exchange retires one live node, preserve that one instruction opportunity as one bounded requester work credit until its pending child becomes live",
+    "forbidden": [
+      "fixed UID rule",
+      "fixed tick rule",
+      "fixed target address",
+      "hard-installed READ",
+      "capacity increase",
+      "future trace replay",
+      "hidden retired node",
+      "program prefill"
+    ]
+  },
+  "positive_gate": {
+    "required": [
+      "history-derived relation grant",
+      "real resource exchange",
+      "real UID9 child allocation",
+      "actual program-band child WRITE"
+    ],
+    "strong": [
+      "native UID9->UID10 BIRTH",
+      "relation re-grant to UID10 from completed delivery history"
+    ]
+  },
+  "stop": {
+    "on_negative": "record machine counterexample; do not tune stride/address/window in the same run family",
+    "on_positive": "freeze candidate and move to matched causality + independent D audit before any promotion"
+  },
+  "evidence_boundary": "Engineered fixed meta-law candidate on one matched historical input. A positive is machine capability, not opening-state generality or autonomous invention of the meta-law."
+}

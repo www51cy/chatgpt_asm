@@ -374,3 +374,8 @@ The original §155 Actions run and one infrastructure rerun both failed before a
 ## §173 实算结项 / §174 角色贡献实算纠偏
 
 [§173 HANDOFF](waiting_source_writer/HANDOFF.md) 已结项：一次68488拍，13出生和39生后亲代写保留，回收后90次实际READ供值子写，UID14未出生。§174 [A实算裁决](native_successor_closure/RESULT174_ROLE_PROJECTION.md) 取实际输入9f60424f，原始states/events两件远端压缩SHA及CRC通过，90条供值重放与92格终态匹配；去除角色保留选址的条件投影覆盖不变而契约匹配10→4，64格不同。实际CSV、两矩阵、复算程序见裁决。明确68026程序门改变、68319复活再HALT。否决强制补格/SEAL准入，停止指定UID修补；下一构造须由实际旧新关系的可重新生成与共同生产支撑，先具体构造与合法完整前像再定预算。冻结U1、CI暂停、D待审，9a保持、9b/10未通过；无新整机或机器拍授权。
+
+
+## §175 A 限定原件计算
+
+[结果](native_successor_closure/RESULT175_ROLE_HISTORY.md) · [组件](native_successor_closure/role_history_join175.py) · [夹具](native_successor_closure/fixture175.json)。同§173历史材料版本跨代对齐，44格末写仅三READ源；15条保守版本再用全部同一个旧READ。旧WRITE与新READ实际共同表达但旧READ角色被替换；四语义臂为组件而非合法动态消融。停止重复多步长/补格；新构造须有可分离新旧有效转换与共同生产。冻结U1、CI暂停、D待审，9a有限增强，9b/10未通过。零新增机器拍，无新整机或运行授权。

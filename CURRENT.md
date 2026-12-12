@@ -373,3 +373,6 @@ A实际解压同一原始账本并核CRC/长度；固定UID4/5/6事务570个PC4 
 
 ## §158 EFFECTIVE-SOURCE-INHERITANCE — 有效来源交付，后继未消费
 [A实算裁决](artifacts/U1_FUTURE_STATE_CLOSURE/effective_source_inheritance/RESULT158.md)。预注册ce0ee149，§157同前像同窗一次3679拍。全部节点逐拍一致、原四次出生及44格程序材料匹配。唯一变化为关系账本和终态token。真实26148 LOAD6（指针1）、26151 WRITE83，44末写中21有效地址互素，实际26182出生授予6→83、步长77，源自机器收据，保持原8→9的90→49。UID10出生已有ALLOC8，实际6槽、3取值，停于26188 HALT5，未执行ALLOC；窗内未见后继存活期间拍末空位、无后继分配或关系消费。工程与有效跨代交付阳性，保留§158及§157生产证据，9b/10未通过、D待审、U1冻结、CI暂停。下一对象是控制可达与真实资源机会的联合消费，停止调来源步长，无新机器授权。186成员离线SHA及解压后零拍CSV/JSON复算通过，原始单文件gzip入库。
+
+## §159 WITNESSED-WRITER-HANDOFF
+[A预注册](artifacts/U1_FUTURE_STATE_CLOSURE/witnessed_writer_handoff/HANDOFF.md)。§158原件显示UID10出生后63份状态均无WRITE。以第一笔真实父代子写收据约束事务游标的保留指令字，以原生实际供值落实交付。零拍固定序列库能完整填充但不是动力学。原§158同前像及窗口一次3679拍，出生和后继实际WRITE分账，D待审。

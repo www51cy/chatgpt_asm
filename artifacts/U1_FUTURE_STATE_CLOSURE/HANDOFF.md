@@ -362,3 +362,7 @@ The original §155 Actions run and one infrastructure rerun both failed before a
 ## §171 原始开局联合生产角色传递
 
 [§171 A 限定结项](witnessed_production_roles/RESULT171.md)。一次原始开局68488拍，原12次出生保留，新增出生及四角色实际传递、继承后表达。同一自然谱系完成三次关系消费、生产与再授予。后继61次ALLOC全满拒，零后继关系消费。保留独立整机证据，冻结U1，9b/10未过，D待审，零新增运行授权。
+
+## §172 原生资源回收交棒
+
+[当前 A 授权任务](native_resource_handoff/HANDOFF.md)。原生开局一次固定试验，在保持实际已有贡献的条件下按真实满拒建立等待，用原生 HALT 释放空间并检验后继真实生产。

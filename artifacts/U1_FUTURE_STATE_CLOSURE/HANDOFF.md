@@ -268,3 +268,6 @@
 
 ## §142 partial — completion role admission
 [COMPLETION-ROLE-ADMISSION](completion_role_admission/HANDOFF.md) — actual §130 raw recomputation and six tests; current candidate already inherits old SEAL guard. Latest §138/141 raw archives missing; no new candidate or full machine run, D pending, CI suspended.
+
+## §150 closed
+[Successor admission decision](../../decisions/U1_RESIDENT_SUCCESSOR_ADMISSION_150.md) — raw screening finds no eligible second consumer within the resident candidate window. Close this candidate family in that scope. Zero new ticks, D pending.

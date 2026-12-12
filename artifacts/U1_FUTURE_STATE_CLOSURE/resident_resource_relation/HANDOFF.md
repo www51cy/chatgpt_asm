@@ -3,3 +3,5 @@ Input bd763e43e79f27f71a48ae1db61152c080fa8720; prereg 7b064653cf57e24cee9438812
 Raw/evidence commit 6867d7089492dafe4cc944a175bc3fc2fd12978f; six of six original raw files mirrored and full base64 readback matches local verified compressed bytes. See TRANSPORT149.md. No unresolved raw byte mirror for §149; D still pending.
 
 补档复验：原件6/6实际远端读回与逻辑SHA通过；start-delta.json 改明文，双清单一致。 数据提交 e22cac2ef0c163863f850116a81b977c493c4a9c；详见 decisions/U1_RAW_BACKFILL_146_149.md。D待审，科学裁决不变。
+
+§150 A zero-step successor admission closed. All 74 recipient child-WRITE slots are soft failures to the absent child. [Decision](../../../decisions/U1_RESIDENT_SUCCESSOR_ADMISSION_150.md) · [Reproducible screen](verify150.py) · [Evidence](evidence150.json). No successor run authorized.

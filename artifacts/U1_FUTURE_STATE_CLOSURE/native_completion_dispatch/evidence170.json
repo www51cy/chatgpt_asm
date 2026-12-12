@@ -1,0 +1,392 @@
+{
+  "birth_material": [
+    {
+      "birth": [
+        "BIRTH",
+        65254,
+        12,
+        13,
+        12
+      ],
+      "program_same_address": 0,
+      "program_source_backed": 44
+    }
+  ],
+  "control": {
+    "advances": 562,
+    "births": [],
+    "distinct_advance_cells": 90,
+    "first_full": null,
+    "first_halt": 65162,
+    "first_write": 64438,
+    "halts": 1,
+    "last_write": 65450,
+    "max_filled": 90,
+    "max_program": 42,
+    "writes": 562,
+    "writes_after_birth": 0
+  },
+  "dispatch": [
+    {
+      "action": "read",
+      "address": 27,
+      "before_pc": 4,
+      "native_slot": {
+        "arg": 4,
+        "child": 13,
+        "op": 1,
+        "pc": 7,
+        "ptr": 27,
+        "reg": 1,
+        "tick": 64573,
+        "uid": 12
+      },
+      "obligations": [
+        [
+          68,
+          0
+        ],
+        [
+          69,
+          2
+        ]
+      ],
+      "op": 1,
+      "pair": [
+        12,
+        13
+      ],
+      "pc": 7,
+      "preview": 0,
+      "tick": 64573
+    },
+    {
+      "action": "write",
+      "address": 27,
+      "before_pc": 9,
+      "native_slot": {
+        "arg": 0,
+        "child": 13,
+        "op": 2,
+        "pc": 5,
+        "ptr": 68,
+        "reg": 0,
+        "tick": 64574,
+        "uid": 12
+      },
+      "obligations": [
+        [
+          68,
+          0
+        ],
+        [
+          69,
+          2
+        ]
+      ],
+      "pair": [
+        12,
+        13
+      ],
+      "pc": 5,
+      "source": {
+        "op": 1,
+        "pc": 7,
+        "ptr": 27,
+        "tick": 64573,
+        "value": 0
+      },
+      "tick": 64574
+    },
+    {
+      "action": "read",
+      "address": 38,
+      "before_pc": 1,
+      "native_slot": {
+        "arg": 4,
+        "child": 13,
+        "op": 1,
+        "pc": 7,
+        "ptr": 38,
+        "reg": 1,
+        "tick": 64578,
+        "uid": 12
+      },
+      "obligations": [
+        [
+          69,
+          2
+        ]
+      ],
+      "op": 1,
+      "pair": [
+        12,
+        13
+      ],
+      "pc": 7,
+      "preview": 2,
+      "tick": 64578
+    },
+    {
+      "action": "write",
+      "address": 38,
+      "before_pc": 9,
+      "native_slot": {
+        "arg": 0,
+        "child": 13,
+        "op": 2,
+        "pc": 5,
+        "ptr": 69,
+        "reg": 2,
+        "tick": 64579,
+        "uid": 12
+      },
+      "obligations": [
+        [
+          69,
+          2
+        ]
+      ],
+      "pair": [
+        12,
+        13
+      ],
+      "pc": 5,
+      "source": {
+        "op": 1,
+        "pc": 7,
+        "ptr": 38,
+        "tick": 64578,
+        "value": 2
+      },
+      "tick": 64579
+    }
+  ],
+  "first_dispatch": 64573,
+  "first_state_difference": 64573,
+  "identical_prefix": 137,
+  "intervention": {
+    "advances": 480,
+    "births": [
+      [
+        "BIRTH",
+        65254,
+        12,
+        13,
+        12
+      ]
+    ],
+    "distinct_advance_cells": 92,
+    "first_full": 64579,
+    "first_halt": 65162,
+    "first_write": 64438,
+    "halts": 1,
+    "last_write": 65161,
+    "max_filled": 92,
+    "max_program": 44,
+    "writes": 480,
+    "writes_after_birth": 39
+  },
+  "last_obligations": [
+    {
+      "address": 68,
+      "expected": 0,
+      "real_delivery": {
+        "address": 27,
+        "pc": 5,
+        "source": {
+          "op": 1,
+          "pc": 7,
+          "ptr": 27,
+          "tick": 64573,
+          "value": 0
+        },
+        "tick": 64574
+      }
+    },
+    {
+      "address": 69,
+      "expected": 2,
+      "real_delivery": {
+        "address": 38,
+        "pc": 5,
+        "source": {
+          "op": 1,
+          "pc": 7,
+          "ptr": 38,
+          "tick": 64578,
+          "value": 2
+        },
+        "tick": 64579
+      }
+    }
+  ],
+  "lifecycle": {
+    "advances": 480,
+    "allocation_ticks": [],
+    "births": [
+      [
+        "BIRTH",
+        65254,
+        12,
+        13,
+        12
+      ]
+    ],
+    "distinct_written_addresses": 92,
+    "effective_source_checks": 44,
+    "eligible_last_program_writes": 22,
+    "successor_allocations": [],
+    "successor_grant": [
+      {
+        "destination": 69,
+        "kind": "grant",
+        "origin": "final_cross_program_relation",
+        "producer": 12,
+        "relation_tick": 64579,
+        "source": 38,
+        "state_cost": "one stride token",
+        "stride": 31,
+        "tick": 65254,
+        "uid": 13
+      }
+    ],
+    "successor_halting_ticks": [
+      66761,
+      66858,
+      66922,
+      66988,
+      67106,
+      67188,
+      67392,
+      67493,
+      67708,
+      67717,
+      67787,
+      67966,
+      67968,
+      67976,
+      67984,
+      68026,
+      68319
+    ],
+    "successor_relation_uses": 0,
+    "successor_slots": 659,
+    "successor_write_expressions": [
+      65260,
+      65421,
+      65507,
+      65583,
+      65707,
+      65752,
+      65811,
+      65922,
+      66040,
+      66104,
+      66126,
+      66139,
+      66256,
+      66261,
+      66267,
+      66272,
+      66278,
+      66283,
+      66289,
+      66294,
+      66300,
+      66305,
+      66311,
+      66316,
+      66322,
+      66327,
+      66333,
+      66338,
+      66344,
+      66349,
+      66355,
+      66360,
+      66366,
+      66371,
+      66377,
+      66382,
+      66388,
+      66394,
+      66399,
+      66405,
+      66410,
+      66416,
+      66421,
+      66427,
+      66432,
+      66438,
+      66444,
+      66450,
+      66455,
+      66461,
+      66467,
+      66472,
+      66478,
+      66484,
+      66489,
+      66495,
+      66501,
+      66506,
+      66512,
+      66517,
+      66523,
+      66528,
+      66534,
+      66539,
+      66545,
+      66550,
+      66556,
+      66561,
+      66567,
+      66573,
+      66578,
+      66584,
+      66589,
+      66595,
+      66601,
+      66606,
+      66612,
+      66617,
+      66623,
+      66628,
+      66634,
+      66640,
+      66645,
+      66651,
+      66656,
+      66662,
+      66667,
+      66673,
+      66678,
+      66684,
+      66693,
+      66698,
+      66704,
+      66709,
+      66715,
+      66720,
+      66726,
+      66731,
+      66737,
+      66742,
+      66748,
+      66753,
+      66759
+    ],
+    "target_writes": 519
+  },
+  "new_allocations": [],
+  "onward_production": [],
+  "peak_slots": 3,
+  "raw_checks": 7,
+  "steps": 4052,
+  "trit_counts": {
+    "0": 1,
+    "1": 90,
+    "2": 389
+  }
+}

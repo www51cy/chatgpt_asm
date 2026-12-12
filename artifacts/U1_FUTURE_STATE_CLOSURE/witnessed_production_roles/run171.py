@@ -115,7 +115,10 @@ def run():
     done = 0
     peak = 0
     journal = OUT / "attempts.jsonl"
-    with journal.open("x", encoding="utf-8", buffering=1) as trace, +            gzip.open(OUT / "states.jsonl.gz", "wt", encoding="utf-8") as states:
+    with (
+        journal.open("x", encoding="utf-8", buffering=1) as trace,
+        gzip.open(OUT / "states.jsonl.gz", "wt", encoding="utf-8") as states,
+    ):
         for tick in range(spec["end"] + 1):
             if not any(node.live for node in pool.nodes.values()):
                 break

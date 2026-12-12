@@ -367,3 +367,6 @@ A实际解压同一原始账本并核CRC/长度；固定UID4/5/6事务570个PC4 
 
 ## §156 DELIVERY-CURSOR-SCOPE — 持续交付阳性，完成未过
 [A实算裁决](artifacts/U1_FUTURE_STATE_CLOSURE/delivery_cursor_scope/RESULT156.md)，[raw](artifacts/U1_FUTURE_STATE_CLOSURE/delivery_cursor_scope/run156/SHA256SUMS)。执行预注册af58a4b9；§155同前像独立单臂3680拍。25833原子写推进共享ptr60，25836原生自写将WRITE3变HALT3，25837实际HALT。新候选把历史stride51限定真实LOAD供值子WRITE的事务游标，保持普通指针。前3238行相等，首差25804；25836自写实际在内容0，固定窗UID9零HALT。60真实子WRITE、60不同格，终点30内容+30程序，对照6+6；81次真实SEAL未满、无新增出生或关系授予。25941原生门变使旧WRITE3→ALLOC；26078自写PC0经实际门变接手子写，31次。真实额外445槽（435常规trace、10原生flow），总执行逐拍≤3，实际开销有变化。冻结U1，保留§156独立候选，9b/10未通过，D待审，CI暂停。后续围绕真实替代写端口接手前的中断及32格剩余义务，停止调步长、扩窗、增槽或强制完成。171成员离线哈希及解压后零拍复算通过，原始单文件gzip入库。无新动态授权。
+
+## §157 COMPLETION-WRITER-CONTINUITY
+[A预注册](artifacts/U1_FUTURE_STATE_CLOSURE/completion_writer_continuity/HANDOFF.md)。从§156两次真实门提议提取活的LOAD→WRITE关系非空判据。只有已真实执行SEAL且材料未满的事务可保留最后一个实际交付关系；其他门变化照原行为。固定§156同前像单臂3680拍，验收全92格及原生出生，D待审。

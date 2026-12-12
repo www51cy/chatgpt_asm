@@ -303,3 +303,6 @@ The original §155 Actions run and one infrastructure rerun both failed before a
 
 ## §156 closed
 [DELIVERY-CURSOR-SCOPE](delivery_cursor_scope/HANDOFF.md) — one fixed run complete. Shared-pointer collision avoided, actual child delivery reaches 60/92 across a writer-role change, no birth. D pending, no new run.
+
+## §157 current
+[COMPLETION-WRITER-CONTINUITY](completion_writer_continuity/HANDOFF.md) — fixed continuation of a witnessed pending delivery route with original SEAL.

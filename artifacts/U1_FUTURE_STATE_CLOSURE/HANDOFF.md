@@ -306,3 +306,6 @@ The original §155 Actions run and one infrastructure rerun both failed before a
 
 ## §157 closed
 [COMPLETION-WRITER-CONTINUITY](completion_writer_continuity/HANDOFF.md) — one failed attempt and 3679 completed ticks under the same aggregate attempt cap. First full child and native UID9→UID10 birth. The recorded re-grant uses an invalid source address, so strong recursion remains open. D pending, no new run.
+
+## §158 current
+[EFFECTIVE-SOURCE-INHERITANCE](effective_source_inheritance/HANDOFF.md) — one fixed compiler correction trial with production and actual-use gates.

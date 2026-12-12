@@ -274,3 +274,6 @@
 
 ## §151 closed — fixed-source topology constraint
 [Result and executable analysis](source_topology_constraint/RESULT151.md). Two raw §138 archives hash checked and read; both birth programs rebuilt. Static source coupling blocks READ at five PCs and every isolated READ opcode edit under the fixed topology. No new machine run, no candidate installed, D pending. Reuse as a construction constraint; §150 second-consumer admission still applies.
+
+## §152 bounded component — two-source composition
+[Construct and actual fixtures](two_source_composition/RESULT152.md). Rank-2 local reversible arithmetic implemented and tested on all trit combinations and actual archived source receipts; not a machine installation or new production. §150 admission and resource/work budget remain; no new ticks, D pending.

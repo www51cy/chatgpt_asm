@@ -1,0 +1,118 @@
+{
+  "actual_parent_grant": {
+    "destination": 91,
+    "kind": "grant",
+    "origin": "final_cross_program_relation",
+    "producer": 10,
+    "relation_tick": 54895,
+    "source": 6,
+    "state_cost": "one stride token",
+    "stride": 85,
+    "tick": 54912,
+    "uid": 12
+  },
+  "checks": 12,
+  "control": {
+    "advances": 0,
+    "births": [],
+    "distinct_advance_cells": 0,
+    "first_full": null,
+    "first_halt": 65162,
+    "first_write": 64438,
+    "halts": 1,
+    "last_write": 65450,
+    "max_filled": 1,
+    "max_program": 0,
+    "writes": 562,
+    "writes_after_birth": 0
+  },
+  "dependent_grants": [],
+  "distinct_read_receipts": 1,
+  "factual": {
+    "exact_end": "31c1eb9891bbfccaf5e4acf0c7998a3d4ba52b5098343a9bf88a3b23bc4e584a",
+    "identical_rows": 68488,
+    "ledger_families": 42,
+    "steps": 68488
+  },
+  "first_read_advance": {
+    "address": 27,
+    "kind": "advance",
+    "pair": [
+      12,
+      13
+    ],
+    "program_write": false,
+    "source": {
+      "op": 1,
+      "pc": 9,
+      "ptr": 6,
+      "tick": 64436,
+      "value": 1
+    },
+    "stride": 85,
+    "target": 20,
+    "tick": 64438,
+    "work": "one bounded pointer relation update"
+  },
+  "first_state_difference": 64440,
+  "intervention": {
+    "advances": 562,
+    "births": [],
+    "distinct_advance_cells": 90,
+    "first_full": null,
+    "first_halt": 65162,
+    "first_write": 64438,
+    "halts": 1,
+    "last_write": 65450,
+    "max_filled": 90,
+    "max_program": 42,
+    "writes": 562,
+    "writes_after_birth": 0
+  },
+  "intervention_steps": 4052,
+  "missing_cells": [
+    68,
+    69
+  ],
+  "missing_word_obligations": [
+    {
+      "address": 68,
+      "expected": 0,
+      "observed_supply": 0
+    },
+    {
+      "address": 69,
+      "expected": 2,
+      "observed_supply": 0
+    }
+  ],
+  "new_read_advances": 562,
+  "peak_slots": 3,
+  "read_source_values": [
+    1
+  ],
+  "successor_real_uses": [],
+  "supplied_value_counts": {
+    "1": 562
+  },
+  "total_steps": 72540,
+  "writer_witness": [
+    {
+      "base": 68,
+      "kind": "witness",
+      "pair": [
+        12,
+        13
+      ],
+      "source_tick": 64436,
+      "tick": 64438,
+      "word": [
+        0,
+        2,
+        1,
+        1
+      ],
+      "writer_pc": 5
+    }
+  ]
+}

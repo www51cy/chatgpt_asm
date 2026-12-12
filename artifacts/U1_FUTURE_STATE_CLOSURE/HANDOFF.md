@@ -350,5 +350,7 @@ The original §155 Actions run and one infrastructure rerun both failed before a
 ## §166 限定结项
 [§166](pending_slot_reuse/HANDOFF.md)固定整机原始开局68488拍，实际第二槽2295，首次十一出生保持。已继承的关系助同一事务实满92格并在54912原生生产及再授予。后继85在观察域未消费。9b／10未过，冻结U1，D待审，零新机器授权。
 
-## §168 限定裁决与 §169 当前执行
+## §168 限定裁决与 §169 实算结项
 [§168](pending_slot_step/HANDOFF.md)证明计费门槛非必要。纠正旧诊断对步长持有者和READ/LOAD的混淆。[§169](read_delivery_scope/HANDOFF.md)以单次真实切点对照检验已发生的READ是否可进入实际生产。
+
+§169 真实READ准入使原1/92的待生事务达到90/92，零出生。真实供值单一，缺程序两格所需的0和2。D待审，9b/10未过，零新运行授权。[原始账本及复算](read_delivery_scope/RESULT169.md)

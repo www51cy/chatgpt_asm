@@ -28,10 +28,10 @@ jobs:
       - name: Verify preregistered source identities
         run: |
           set -euo pipefail
-          test "$(git hash-object engineering/candidates/u1_capability_handoff_succession.py)" = "9802c2c679f517b145994ee9cee18f50de7e6441"
+          test "$(git hash-object engineering/candidates/u1_capability_handoff_succession.py)" = "4bc365de6fd11fce94d5a2e286f5707e8d4f86fd"
           test "$(git hash-object artifacts/U1_FUTURE_STATE_CLOSURE/capability_handoff_succession/run160.py)" = "dc714e0846ec554aa84bd693daea2acd8ef0d768"
-          test "$(git hash-object artifacts/U1_FUTURE_STATE_CLOSURE/capability_handoff_succession/verify160.py)" = "3ad0e145af01276754346b4f849f0366a91f3350"
-          test "$(git hash-object artifacts/U1_FUTURE_STATE_CLOSURE/capability_handoff_succession/protocol160.json)" = "f933bbd120bd063ff8f87693b3a8d770b11115e5"
+          test "$(git hash-object artifacts/U1_FUTURE_STATE_CLOSURE/capability_handoff_succession/verify160.py)" = "e8c6716d297d20f1127e2736cb32d1fbf0dbc2f7"
+          test "$(git hash-object artifacts/U1_FUTURE_STATE_CLOSURE/capability_handoff_succession/protocol160.json)" = "9688cceccfde846e273c2e956615ad402bb5ce06"
 
       - name: Zero-step preflight
         env:

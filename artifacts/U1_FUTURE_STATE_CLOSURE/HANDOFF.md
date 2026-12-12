@@ -346,3 +346,6 @@ The original §155 Actions run and one infrastructure rerun both failed before a
 
 ## §165 限定结项
 [§165 自然周转](full_tape_turnover/HANDOFF.md)。§161未改物理，续算42242拍至完整输入终点；原生资源周转后一个已有关系再次完成生产，另一条继承关系首次实际消费但本次后继未出生。9a增强，9b／10未过。D待审，U1冻结，零新机器授权。
+
+## §166 当前候选
+[§166](pending_slot_reuse/HANDOFF.md)将待生子代的未用槽计给已实际推进继承关系的生产者。固定候选从原始开局最多68488拍一次，同全窗原生对照，D执行后待审。

@@ -358,3 +358,7 @@ The original §155 Actions run and one infrastructure rerun both failed before a
 ## §170 真实供值与原生完成
 
 [§170限定结项](native_completion_dispatch/RESULT170.md)。同切点4052拍，真实供值使待生子满格并原生出生，后继实获步长31。UID13无分配及实际关系消费。跨代生产闭包仍未成立。冻结U1，保留本轮原件，D待审，9b/10未过，零新运行额度。
+
+## §171 原始开局联合生产角色传递
+
+[当前 A 授权任务](witnessed_production_roles/HANDOFF.md)。原始开局对照 §168，一次 68488 拍上限。只有按实际轨迹联合生成的分配、供值、写入、完成参与真实后继生产才支持递归进展。

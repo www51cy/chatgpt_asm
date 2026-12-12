@@ -65,7 +65,7 @@ ck("D3 all 4 grants tied to their uid's birth tick; no grant for UID13",
 by_pair = Counter(tuple(x["pair"]) for x in advances)
 ck("D4 (12,13) advances == 0", by_pair[12, 13] == 0, f"{dict(by_pair)}")
 
-# D5 - no source-fed child writes for UID12; the first cycle had them.
+# D5 - no program-band copy_checks for UID12; content writes are not recorded here.
 def checks_between(writer, recipient):
     return [c for c in events["copy_checks"]
             if c["writer"] == writer and c["recipient"] == recipient]
@@ -79,16 +79,17 @@ ck("D5 copy_checks 10->12 = 106 over 44 program cells 48..91, 12->13 = 0",
    and len(cc_2) == 0,
    f"first={len(cc_1)}/{len(ptrs_1)} cells second={len(cc_2)}")
 
-# D6 - UID12's second-cycle behaviour: one write target, repeated SEAL.
+# D6 - count native READ and LOAD separately before interpreting write provenance.
 tr2 = [t for t in events["trace"] if t["uid"] == 12 and t.get("child") == 13]
 wr = [t for t in tr2 if t["op"] == 2 and t["arg"] == 0]
 seals = [t for t in tr2 if t["op"] == 4]
-loads = [t for t in tr2 if t["op"] == 1]
-ck("D6 UID12->13: 562 writes all ptr 27/reg 1, 556 SEAL attempts, 1 LOAD",
+reads = [t for t in tr2 if t["op"] == 1]
+loads = [t for t in tr2 if t["op"] == 6]
+ck("D6 UID12->13: 562 writes all ptr 27/reg 1, 557 SEAL attempts, first READ before first LOAD",
    len(wr) == 562 and {t["ptr"] for t in wr} == {27} and {t["reg"] for t in wr} == {1}
-   and len(seals) == 557 and len(loads) == 1,
+   and len(seals) == 557 and len(reads) == 1 and loads and reads[0]["tick"] < wr[0]["tick"] < loads[0]["tick"],
    f"writes={len(wr)} ptr={sorted({t['ptr'] for t in wr})} reg={sorted({t['reg'] for t in wr})} "
-   f"seals={len(seals)} loads={len(loads)}")
+   f"seals={len(seals)} reads={len(reads)} loads={len(loads)}")
 
 # D7 - the second cycle did receive its extra slots.
 owner = Counter((r["tick"], r["uid"])

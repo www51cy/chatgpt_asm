@@ -291,3 +291,6 @@
 
 ## §155 execution adapter v2 — zero-step infrastructure correction
 The original §155 Actions run and one infrastructure rerun both failed before any job step; zero machine steps were executed. Candidate physics is unchanged. Direct sealed-checkpoint adapter is now pinned by the section protocol and may execute the same single 22566..26245 authorization through Bridge/local Python. This is not a second scientific arm or result-dependent edit.
+
+## §155 execution lock — no new science section before machine result
+[Decision](../decisions/U1_SECTION155_EXECUTION_LOCK.md). Candidate physics is frozen. All available GitHub Actions/Bridge runs failed before step zero, so §155 machine steps remain 0 and no scientific outcome exists. Until raw §155 output exists, do not open §156, design another candidate, tune stride/address/window, or replace machine execution with further diagnosis. Only execution recovery, the single frozen run, and raw verification are authorized. Direct chat attachment of `ASM_U1_ALLOCATION_ARC_CONTINUITY_138_complete_v1(1).zip` is the shortest byte-access unblock in the current environment.

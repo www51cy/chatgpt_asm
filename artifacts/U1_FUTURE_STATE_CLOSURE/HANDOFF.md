@@ -354,3 +354,7 @@ The original §155 Actions run and one infrastructure rerun both failed before a
 [§168](pending_slot_step/HANDOFF.md)证明计费门槛非必要。纠正旧诊断对步长持有者和READ/LOAD的混淆。[§169](read_delivery_scope/HANDOFF.md)以单次真实切点对照检验已发生的READ是否可进入实际生产。
 
 §169 真实READ准入使原1/92的待生事务达到90/92，零出生。真实供值单一，缺程序两格所需的0和2。D待审，9b/10未过，零新运行授权。[原始账本及复算](read_delivery_scope/RESULT169.md)
+
+## §170 真实供值与原生完成
+
+[当前唯一计算任务](native_completion_dispatch/HANDOFF.md)。原生槽有真实供值和见证写端时，以待生缺格需求连接两者。一次匹配实验，原始输入终点停止，以实际生产裁决。

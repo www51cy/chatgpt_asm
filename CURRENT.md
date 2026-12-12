@@ -1,5 +1,5 @@
 # ASM 科研总路线与累积知识（CURRENT）
-更新：2026-12-12 · §168 复核归并及 §169 匹配试验实算结项。唯一当前科学认识与任务入口；完整历史见[§1—57旧CURRENT固定版本](https://github.com/www51cy/chatgpt_asm/blob/e9c01e569ca978ab448579cbac22a5015d9c500c/CURRENT.md)、[详细裁决](decisions/U1_FUTURE_STATE_CLOSURE.md)、[执行约束](AGENTS.md)、[章程](CHARTER.md)。工作分支 engineering/e1-e2-u1-matrix-contract，Draft PR #1 未合并。旧CURRENT 88276字符保留在Git，不再把历史流水账当当前状态。以下是A实际可得范围的首次综合，非全历史重新认证。
+更新：2026-12-12 · §170 真实供值与原生完成。唯一当前科学认识与任务入口；完整历史见[§1—57旧CURRENT固定版本](https://github.com/www51cy/chatgpt_asm/blob/e9c01e569ca978ab448579cbac22a5015d9c500c/CURRENT.md)、[详细裁决](decisions/U1_FUTURE_STATE_CLOSURE.md)、[执行约束](AGENTS.md)、[章程](CHARTER.md)。工作分支 engineering/e1-e2-u1-matrix-contract，Draft PR #1 未合并。旧CURRENT 88276字符保留在Git，不再把历史流水账当当前状态。以下是A实际可得范围的首次综合，非全历史重新认证。
 
 ## 1. 北极星、当前能力与坐标
 固定元法则、持续输入与资源，规则等于内容；机器自己形成、保持、复用、重组有效加工方式，改变后继生成条件，最终开放进化。先机器后谱系；工程构造→真实计算→科学→数学→继承性工程发展。U1 G14J historical-bootstrap-path-b（source pin 510d1520f）唯一主动冻结基座；L567/D222/G1-C4独立冻结归档、仅明确假设对照。不跨基座/profile拼接，不将冻结视为永远正确。
@@ -44,6 +44,8 @@
 - 保留全部冻结基座、历史原始资产、B/C/D证据和详细裁决；不得在新任务中复制历史大包。未来计算使用明确科学问题所需最小原生入口与证据，身份/预算/必要数据先校准，不能为追求通用完美长期停工，也不能丢核心科学证据。
 
 ## 5. 第九阶段的唯一核心缺口与下一轮决策标准
+
+**§170 当前任务（A）**：以§169 真实CSV、矩阵及64435整机检查点，构造缺格需求调度。仅调度可用原生READ/LOAD、见证WRITE、满格后已观察SEAL，不写入材料或加入执行槽。保留§169为现成对照，一次至68487（≤4052拍）。以真实最后写入、原生出生、真实再授予/消费分项验收。未出结果前不另开路线；阴性也固定结项，冻结U1、CI暂停。[实验与验收](artifacts/U1_FUTURE_STATE_CLOSURE/native_completion_dispatch/HANDOFF.md)
 
 **§168 继承裁决（A）**：该代码在待生子代存在时由 _step 独立计费，有效改变执行后保持54912原生出生和44/44来源。首消费以前必须计费准入的门槛非必要，关系消费本身仍实际发生。再下一代虽获3961追加槽却只有1/92和零推进；不再调槽。31项原件复算属非D独立实现，D待审。[新增代码及事实](artifacts/U1_FUTURE_STATE_CLOSURE/pending_slot_step/RESULT168.md)
 

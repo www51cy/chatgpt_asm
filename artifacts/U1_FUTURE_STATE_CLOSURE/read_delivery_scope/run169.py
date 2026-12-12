@@ -95,15 +95,20 @@ def run():
     dump(OUT / "fact.json", dict(steps=spec["end"] + 1, ledger_families=len(replayed),
                                  identical_rows=len(control), exact_end=original_end["sha256"]))
 
+    run_arm(spec, fresh, cut)
+
+
+def run_arm(spec, fresh, cut):
+    assert not (OUT / "start.json.gz").exists() and not (OUT / "attempts.jsonl").exists()
     pool = assert_restore(cut, fresh)
     pool.__class__ = ReadDeliveryScopePool
-    pool.read_scope_pair = tuple(spec["pair"])
+    pool.read_scope_pair = list(spec["pair"])
     arm = capture_checkpoint(pool, run_id=cut["payload"]["run_id"])
     checkpoint_delta(cut, arm, ("pool_class", "pool_mro", "profile_record"), (), ("read_scope_pair",))
     def fresh_intervention():
         candidate = fresh()
         candidate.__class__ = ReadDeliveryScopePool
-        candidate.read_scope_pair = ()
+        candidate.read_scope_pair = []
         return candidate
 
     pool = assert_restore(arm, fresh_intervention)
@@ -144,14 +149,39 @@ def run():
         path = OUT / name
         data = path.read_bytes() if path.exists() else gzip.decompress(path.with_name(name + ".gz").read_bytes())
         lines.append(f"{H(data)}  {name}\n")
+    if (OUT / "failure.json").exists():
+        lines.append(f"{H((OUT / 'failure.json').read_bytes())}  failure.json\n")
     (OUT / "SHA256SUMS").write_text("".join(lines))
     print(enc(result), flush=True)
+
+
+def resume_arm():
+    spec, _, start, fresh, reference_end, states, events, _ = prepare()
+    failure = json.loads((OUT / "failure.json").read_text())
+    for name, digest in failure["preserved_artifacts"].items():
+        assert H((OUT / name).read_bytes()) == digest, name
+    assert failure["arm_steps"] == 0
+    assert load(OUT / "factual_start.json.gz") == start
+    fact = json.loads((OUT / "fact.json").read_text())
+    assert fact["steps"] == fact["identical_rows"] == len(states)
+    assert fact["ledger_families"] == len(events) and fact["exact_end"] == reference_end["sha256"]
+    with gzip.open(OUT / "factual_attempts.jsonl.gz", "rt") as trace:
+        for tick in states:
+            assert json.loads(next(trace)) == ["attempt", tick]
+            assert json.loads(next(trace)) == ["done", tick]
+        assert not trace.read()
+    cut = load(OUT / "cut.json.gz")
+    recovered = assert_restore(cut, fresh)
+    assert recovered._next_tick == spec["cut"] + 1 and ns(recovered) == states[spec["cut"]]
+    run_arm(spec, fresh, cut)
 
 
 if __name__ == "__main__":
     assert __debug__
     if sys.argv[1:] == ["--preflight"]:
         print(enc(prepare()[-1]))
+    elif sys.argv[1:] == ["--resume-arm"]:
+        resume_arm()
     else:
         assert not sys.argv[1:]
         run()

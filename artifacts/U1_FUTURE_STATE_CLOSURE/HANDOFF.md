@@ -366,3 +366,7 @@ The original §155 Actions run and one infrastructure rerun both failed before a
 ## §172 原生资源回收交棒
 
 [§172 A 限定结项](native_resource_handoff/RESULT172.md)。原始开局一次68488拍，亲代39真实贡献保留，67713实际HALT释放及同拍后继分配。待生阶段无合法子写端，终点0/92。资源交棒已核，联合生产仍须验收。冻结U1，9b/10未过，D待审，零新增运行额度。
+
+## §173 等待期间的真实供值写端
+
+[A 单次原始开局授权](waiting_source_writer/HANDOFF.md)

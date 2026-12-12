@@ -14,3 +14,6 @@ D review of exact §161/162 raw and this implementation is the remaining prerequ
 
 ## A 单次执行授权
 [D 准入](../../../science/production_relation_causality/AUDIT.md) 绑定 340462a 和既有 runner。A 批准固定 26246+452+441 拍上限，沿用同一公开协议和源码。先完整事实对齐，后两次匹配反事实。Python 3.13.5 正常断言模式，由固定模块入口调用 `run163.run(run163.preflight())` 一次。若事实门失败立即停止；保留尝试账本，不重跑、不扩窗。原始 gzip、完整前像和终态以及顶层哈希清单随结果交付。
+
+## A 执行结项
+27139 拍固定试验结项。事实重现开局及全部原件。撤步长只剩19内容格并无出生，关闭写端专用路由仍出生并将实际重授从47改为77、后继WRITE从5降至0。后继消费未观察到。D执行后独立验收已落盘。保留 §161 候选，9b／10 未通过，零新运行授权。[结果](RESULT163.md) · [D 结果核验](../../../science/production_relation_causality/AUDIT.md) · [原始清单](run163/SHA256SUMS)

@@ -337,3 +337,6 @@ The original §155 Actions run and one infrastructure rerun both failed before a
 
 ## §163 additional executable successor-relation observable
 [Result](production_relation_causality/RESULT163_SUCCESSOR_PROJECTION.md). Zero-step existing compiler outputs joint factual47, conditional stride-only77, native none, 92 real supplies and 44 actual program checks; no new birth or dynamic causal evidence. Original runner/protocol unchanged; D is the next role, review exact commit and original evidence, then A determines existing fixed run authorization. No repeated preflight, no extra gate, U1 frozen, 9a bounded, 9b/10 unproved.
+
+## §163 已执行并结项
+[§163 结果](production_relation_causality/RESULT163.md) · [交接](production_relation_causality/HANDOFF.md)。现有固定对照一次27139拍。旧步长在匹配窗口内影响原生生产，写端路由改变后继功能及实际授予而同拍出生仍成立。D独立核验通过。9a增强，9b／10未通过。保持§161，零新机器授权。

@@ -328,3 +328,6 @@ The original §155 Actions run and one infrastructure rerun both failed before a
 
 ## §161 closed — integrated original opening
 [Result](integrated_opening/RESULT161.md) · [Handoff](integrated_opening/HANDOFF.md). Preregistered 16beb821d6cb486b764fc91c97cdd9c291daf485. Existing §159 law from original opening, 26246 ticks, 10 native births, 3679/3679 prior suffix states and 41/41 ledger families, 440/440 source-backed program cells. Fixed engineered candidate, 9a strengthened, 9b/10 unproved; D pending. No new machine authorization. Current raw local mirror incomplete remotely; no §160 retry or UID-specific repair. Next scientific obligation is matched historical contribution and joint old/new organization causal separation. U1 frozen.
+
+## §162 closed — source-fixed production relation factorization
+[Result](production_relation_factorization/RESULT162.md) · [Handoff](production_relation_factorization/HANDOFF.md). Exact §161 raw 92 writes and matrices, conditional 8/92/92 coverage, child WRITE 0/0/1, two grants recomputed. Existing functions used in regression, five supply permutations and negative fixture. No dynamic counterfactual or new machine law; writer-only arm structurally inadmissible. No new machine authorization; raw mirror and D pending. U1 frozen, §161 priority candidate, 9a bounded, 9b/10 unproved.

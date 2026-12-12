@@ -1,10 +1,10 @@
-"""Release a faulted direct parent only after capability handoff is expressed.
+"""Capability handoff followed by bounded ancestor resource succession.
 
-Independent §160 candidate on top of §159. A writer receipt is transferred at
-native birth from the pending-pair handoff contract into one bounded child
-token. The child must also hold an inherited delivery stride and actually
-execute that inherited writer before a later full-capacity native ALLOC refusal
-may retire its faulted direct parent. The refused ALLOC is never replayed.
+§160 v2. The direct producer is preserved. After a born child has dynamically
+received the witnessed writer receipt, holds an inherited delivery relation,
+and has actually executed that writer, a later full-capacity native ALLOC
+refusal may retire only the older faulted ancestor of that direct producer.
+The refused ALLOC is never replayed.
 """
 
 from .u1_witnessed_writer_handoff import WitnessedWriterHandoffPool
@@ -18,14 +18,16 @@ class CapabilityHandoffSuccessionPool(WitnessedWriterHandoffPool):
         self.capability_succession_events = []
 
     def _prune_relation_state(self, tick):
+        # Capture the pending-pair writer contract at the native birth boundary
+        # before §159 prunes that pending-pair state.
         for pair, contract in list(self.writer_handoffs.items()):
-            parent = self.nodes.get(pair[0])
+            producer = self.nodes.get(pair[0])
             child = self.nodes.get(pair[1])
-            if (parent is not None and child is not None and child.live
-                    and parent.child == child.uid and child.parent == parent.uid):
+            if (producer is not None and child is not None and child.live
+                    and producer.child == child.uid and child.parent == producer.uid):
                 pc = (contract["base"] - 48) // 4
                 receipt = dict(
-                    producer=parent.uid,
+                    producer=producer.uid,
                     birth_tick=child.born,
                     writer_pc=pc,
                     base=contract["base"],
@@ -50,13 +52,14 @@ class CapabilityHandoffSuccessionPool(WitnessedWriterHandoffPool):
         ]
         if len(hits) == 1:
             hit = hits[0]
-            self.writer_expression[uid] = dict(
+            expression = dict(
                 tick=tick, pc=hit["pc"], ptr=hit["ptr"],
                 reg=hit["reg"], child=hit["child"],
             )
-            self.capability_succession_events.append(dict(
-                kind="writer_expression", uid=uid, **self.writer_expression[uid]
-            ))
+            self.writer_expression[uid] = expression
+            self.capability_succession_events.append(
+                dict(kind="writer_expression", uid=uid, **expression)
+            )
 
     def _step(self, tick):
         refusal_offset = len(self.refusal_events)
@@ -66,51 +69,74 @@ class CapabilityHandoffSuccessionPool(WitnessedWriterHandoffPool):
             if not (child and child.live and not child.halt and not child.fault
                     and child.child == -1 and len(self.nodes) == self.capacity):
                 continue
+
             receipt = self.inherited_writer_receipts.get(child.uid)
             expression = self.writer_expression.get(child.uid)
             if receipt is None or expression is None:
                 continue
             if child.uid not in self.delivery_stride:
                 continue
-            parent = self.nodes.get(child.parent)
-            if not (parent and parent.live and parent.fault
-                    and parent.uid == receipt["producer"]
-                    and parent.child == child.uid
-                    and self.active_key(parent) is None
-                    and parent.uid not in self.waiting_organizations):
+
+            producer = self.nodes.get(child.parent)
+            if not (producer and producer.live and producer.fault
+                    and producer.uid == receipt["producer"]
+                    and producer.child == child.uid
+                    and self.active_key(producer) is None
+                    and producer.uid not in self.waiting_organizations):
                 continue
-            birth = next(
+
+            ancestor = self.nodes.get(producer.parent)
+            if not (ancestor and ancestor.live and ancestor.fault
+                    and ancestor.child == producer.uid
+                    and self.active_key(ancestor) is None
+                    and ancestor.uid not in self.waiting_organizations):
+                continue
+
+            producer_birth = next(
                 (event for event in reversed(self.events)
                  if event[0] == "BIRTH"
-                 and tuple(event[2:4]) == (parent.uid, child.uid)),
+                 and tuple(event[2:4]) == (producer.uid, child.uid)),
                 None,
             )
-            if birth is None or birth[1] != child.born:
+            ancestor_birth = next(
+                (event for event in reversed(self.events)
+                 if event[0] == "BIRTH"
+                 and tuple(event[2:4]) == (ancestor.uid, producer.uid)),
+                None,
+            )
+            if (producer_birth is None or producer_birth[1] != child.born
+                    or ancestor_birth is None or ancestor_birth[1] != producer.born):
                 continue
+
+            # Removing the ancestor may leave producer.parent as historical identity,
+            # as in existing succession candidates, but no other live node may point
+            # to the retiring ancestor.
             if any(
-                node.uid not in (parent.uid, child.uid)
-                and (node.parent == parent.uid or node.child == parent.uid)
+                node.uid not in (ancestor.uid, producer.uid)
+                and (node.parent == ancestor.uid or node.child == ancestor.uid)
                 for node in self.nodes.values()
             ):
                 continue
+
             old_ids = sorted(self.nodes)
             event = dict(
                 kind="resource_handoff",
                 tick=tick,
-                parent=parent.uid,
+                retired_ancestor=ancestor.uid,
+                producer=producer.uid,
                 child=child.uid,
                 writer_receipt=receipt.copy(),
                 writer_expression=expression.copy(),
                 stride=self.delivery_stride[child.uid],
                 refusal=refusal.copy(),
                 old_ids=old_ids,
-                new_ids=[uid for uid in old_ids if uid != parent.uid],
+                new_ids=[uid for uid in old_ids if uid != ancestor.uid],
                 occupancy_before=len(self.nodes),
                 occupancy_after=len(self.nodes) - 1,
                 replayed_alloc=False,
             )
             self.capability_succession_events.append(event)
-            del self.nodes[parent.uid]
+            del self.nodes[ancestor.uid]
         self._prune_capability_state()
 
     def _prune_capability_state(self):
@@ -124,12 +150,12 @@ class CapabilityHandoffSuccessionPool(WitnessedWriterHandoffPool):
         profile = super().profile_record()
         profile.update(
             parent_profile=profile["profile"],
-            profile="U1/G14-J/capability-handoff-succession-v1",
+            profile="U1/G14-J/capability-handoff-succession-v2",
             capability_handoff_succession=(
-                "after a native full ALLOC refusal, retire only the faulted "
-                "direct producer whose delivered writer and delivery relation "
-                "are both already held by the child and whose inherited writer "
-                "has been actually executed; never replay the refused ALLOC"
+                "after a native full ALLOC refusal, retire only the older "
+                "faulted ancestor while preserving the direct producer, and only "
+                "after the child holds relation+writer receipt and actually "
+                "executed the inherited writer; never replay the refused ALLOC"
             ),
         )
         return profile

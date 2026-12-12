@@ -319,3 +319,6 @@ The original §155 Actions run and one infrastructure rerun both failed before a
 
 
 §160 execution attempt: preregistered commit adb109565. GitHub Actions run 48925985015 failed on the initial job and one infrastructure-only rerun before any step existed; machine attempts/steps remain zero. Candidate/window/gates stay frozen. Do not open §161 or alter §160 from this failure; only execute the same preregistration on a functioning executor and then verify raw.
+
+
+§160 v1 zero-step admission rejection: archived §159 graph 8→9→10 makes the v1 direct-producer retirement guard unreachable because UID8 still references producer9; v1 has no prior node-changing transition. No machine step was spent. Same §160 v2 now preserves the direct producer and may retire only the older faulted ancestor after relation+writer handoff and actual writer expression. Horizon/verdict ladder unchanged; no machine result yet.

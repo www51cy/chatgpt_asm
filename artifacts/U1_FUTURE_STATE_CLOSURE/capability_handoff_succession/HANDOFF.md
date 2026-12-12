@@ -35,3 +35,14 @@ A科研经理。输入提交 `5226d2bbe1b5184f4b34006d92fbd179ddeaff2b`。本节
 ## Execution status
 
 GitHub Actions run `48925985015` failed twice before any job step: initial job `150476462888`, then one infrastructure-only rerun job `150476649856`. Both exposed an empty step list. Machine attempts/steps remain 0. Candidate/protocol/window are unchanged. This is infrastructure failure, not a scientific verdict. [Exact status](EXECUTION160.md).
+
+
+## v1 zero-step rejection and v2 correction
+
+[v1 precheck proof](PRECHECK160_V1.md) · [machine-readable proof](PRECHECK160_V1.json).
+
+Before any §160 machine step, A checked the v1 resource guard against the archived §159 post-birth matrix. At every UID10 full refusal the resident graph is 8→9→10; v1 proposed retiring direct producer UID9 only when no other live node referenced it, but UID8.child==9 at every such point. v1 changes no node before this guard, so its resource transition is structurally unreachable. It is rejected at zero machine steps rather than wasting the fixed run.
+
+§160 v2 keeps the same scientific variable, fixed horizon, and verdict ladder but preserves the direct producer. After UID10 dynamically receives the writer receipt, holds the inherited delivery relation, and actually expresses the writer, a later full ALLOC refusal may retire only the older faulted ancestor (the structural grandparent), with direct producer retained. The refused ALLOC is still not replayed. No writer/stride/capacity/work-slot/SEAL change.
+
+v2 pinned identities: candidate `4bc365de6fd11fce94d5a2e286f5707e8d4f86fd`; runner unchanged `dc714e0846ec554aa84bd693daea2acd8ef0d768`; verifier `e8c6716d297d20f1127e2736cb32d1fbf0dbc2f7`; protocol `9688cceccfde846e273c2e956615ad402bb5ce06`. No §160 machine result exists yet.

@@ -1,4 +1,4 @@
-"""§160 zero-step verifier and machine-outcome classifier."""
+"""§160 v2 zero-step verifier and machine-outcome classifier."""
 
 from collections import Counter
 import csv
@@ -58,12 +58,14 @@ def verify(csv_path):
                    if x.get("kind") == "writer_expression"]
 
     handoff = succession[0] if succession else None
-    parent = handoff["parent"] if handoff else None
+    producer = handoff["producer"] if handoff else None
     child = handoff["child"] if handoff else None
-    assert handoff is None or handoff["replayed_alloc"] is False
+    retired = handoff["retired_ancestor"] if handoff else None
     if handoff:
+        assert handoff["replayed_alloc"] is False
         assert handoff["occupancy_before"] == 3 and handoff["occupancy_after"] == 2
-        assert any(x["uid"] == child and x["producer"] == parent for x in receipts)
+        assert retired not in handoff["new_ids"] and producer in handoff["new_ids"] and child in handoff["new_ids"]
+        assert any(x["uid"] == child and x["producer"] == producer for x in receipts)
         assert any(x["uid"] == child and x["tick"] < handoff["tick"] for x in expressions)
 
     allocations = []
@@ -78,7 +80,7 @@ def verify(csv_path):
     material = []
     births = []
     grants = []
-    child_writer_receipts = []
+    writer_regrants = []
     if grandchild is not None:
         consumption = [e for e in events.get("delivery_events", [])
                        if e.get("kind") == "advance" and e.get("pair") == [child, grandchild]]
@@ -90,8 +92,8 @@ def verify(csv_path):
         grants = [e for e in events.get("delivery_events", [])
                   if e.get("kind") == "grant" and e.get("uid") == grandchild
                   and e.get("producer") == child]
-        child_writer_receipts = [e for e in receipts
-                                 if e.get("uid") == grandchild and e.get("producer") == child]
+        writer_regrants = [e for e in receipts
+                           if e.get("uid") == grandchild and e.get("producer") == child]
 
     unique_addresses = sorted({e["address"] for e in consumption})
     full_tick = None
@@ -112,7 +114,7 @@ def verify(csv_path):
         verdict = "RELATION_CONSUMPTION_NO_NATIVE_BIRTH"
     elif not grants:
         verdict = "NATIVE_BIRTH_NO_RELATION_REGRANT"
-    elif not child_writer_receipts:
+    elif not writer_regrants:
         verdict = "RELATION_REGRANT_NO_WRITER_REGRANT"
     else:
         verdict = "RECURSIVE_PRODUCTION_AND_CAPABILITY_REFORMATION_POSITIVE"
@@ -144,12 +146,14 @@ def verify(csv_path):
         grandchild_first_full=full_tick,
         native_births=births,
         relation_regrants=grants,
-        writer_regrants=child_writer_receipts,
+        writer_regrants=writer_regrants,
         verdict=verdict,
         boundary=(
-            "One engineered fixed candidate on the sealed §159 history. "
-            "A positive proves bounded capability/resource succession in this history, "
-            "not opening-state generality or autonomous invention of the meta-law."
+            "One engineered fixed v2 candidate on the sealed §159 history. "
+            "The direct producer is preserved and only the older faulted ancestor "
+            "may retire after dynamic capability handoff. A positive proves bounded "
+            "succession in this history, not opening-state generality or autonomous "
+            "invention of the meta-law."
         ),
     )
 

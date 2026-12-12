@@ -370,3 +370,5 @@ A实际解压同一原始账本并核CRC/长度；固定UID4/5/6事务570个PC4 
 
 ## §157 COMPLETION-WRITER-CONTINUITY
 [A预注册](artifacts/U1_FUTURE_STATE_CLOSURE/completion_writer_continuity/HANDOFF.md)。从§156两次真实门提议提取活的LOAD→WRITE关系非空判据。只有已真实执行SEAL且材料未满的事务可保留最后一个实际交付关系；其他门变化照原行为。固定§156同前像单臂3680拍，验收全92格及原生出生，D待审。
+
+§157首次调度因新增辅助方法遮蔽祖先接口中止，尝试1、完成0。A只纠正方法名并补零拍接口核验；保留原件，剩余对照固定至26244，合计最多3680尝试。

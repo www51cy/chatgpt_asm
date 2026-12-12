@@ -19,9 +19,9 @@ from engineering.candidates.u1_completion_writer_continuity import (
     CompletionWriterContinuityPool, valid_writer_routes,
 )
 
-CUT, END = 22565, 26245
+CUT, END = 22565, 26244
 SOURCE = previous.OUT / "candidate"
-OUT = P / "run157"
+OUT = P / "run157_recovery"
 
 
 def load(path):
@@ -65,6 +65,10 @@ def prepare():
         rebuilt = apply_delta(rebuilt, row)
         rows.append(row)
     assert rebuilt == new
+    first = next(iter(machine.nodes.values()))
+    assert machine._pending.__func__ is inherited._pending.__func__
+    assert machine._pending(first) is None
+    assert machine._next_tick == CUT + 1
 
     fixture = copy.deepcopy(machine)
     fixtures = []

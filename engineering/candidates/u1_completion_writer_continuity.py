@@ -21,7 +21,7 @@ class CompletionWriterContinuityPool(DeliveryCursorScopePool):
         self.witnessed_child_seals = {}
         self.completion_continuity_events = []
 
-    def _pending(self, pair):
+    def _completion_is_pending(self, pair):
         parent, child = (self.nodes.get(uid) for uid in pair)
         return (parent and child and parent.live and not parent.halt and not parent.fault
                 and not child.live and parent.child == child.uid and child.parent == parent.uid
@@ -32,7 +32,7 @@ class CompletionWriterContinuityPool(DeliveryCursorScopePool):
         super()._after_slot(tick, uid, trace_offset, check_offset, source)
         for event in self.delivery_events[offset:]:
             pair = tuple(event["pair"])
-            if not self._pending(pair):
+            if not self._completion_is_pending(pair):
                 continue
             writer, = [x["pc"] for x in self.trace[trace_offset:]
                        if x["uid"] == uid and x["tick"] == tick and x["op"] == 2 and x["arg"] == 0
@@ -45,10 +45,10 @@ class CompletionWriterContinuityPool(DeliveryCursorScopePool):
         for event in self.trace[offset:]:
             if event["op"] == 4:
                 pair = event["uid"], event["child"]
-                if self._pending(pair):
+                if self._completion_is_pending(pair):
                     self.witnessed_child_seals.setdefault(pair, set()).add(event["pc"])
         for pair in self.witnessed_child_writers.keys() | self.witnessed_child_seals.keys():
-            if not self._pending(pair):
+            if not self._completion_is_pending(pair):
                 self.witnessed_child_writers.pop(pair, None)
                 self.witnessed_child_seals.pop(pair, None)
                 continue
@@ -70,7 +70,7 @@ class CompletionWriterContinuityPool(DeliveryCursorScopePool):
         if not (node and would_commit and old != new and address >= 48):
             return False
         pair = uid, node.child
-        if not self._pending(pair):
+        if not self._completion_is_pending(pair):
             return False
         routes = self.witnessed_child_writers.get(pair, ())
         seals = self.witnessed_child_seals.get(pair, ())

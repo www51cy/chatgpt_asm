@@ -7,3 +7,6 @@ For each reciprocal pending pair, remember the source/WRITE slots of actual scop
 Zero-step fixtures use the real 25827 and 25941 gate material. The first proposal can remove a writer because a real route remains. The second would remove both witnessed source edges to the last writer and is rejected. Restored complete input, UID-aligned matrix without interference, and exact JSON migration passed. Candidate budget 3680 ticks once. Require both complete 92-cell coverage and a native BIRTH for productive acceptance; a new grant can only be counted following actual native birth. No rerun, tuning, CI, horizon extension or restarts. D independent audit pending.
 
 [Protocol](protocol157.json) · [Runner](run157.py) · [§156 raw and result](../delivery_cursor_scope/RESULT156.md)
+
+## Recorded recovery
+First launch under d468dc3 attempted the first tick and completed zero. [Failure and preserved ledger](run157/failure.json). The new helper inadvertently overrode the ancestor Node-signature method. A corrects only that method name and checks the inherited method at zero steps. The failed attempt is charged. The remaining execution is 22566–26244 once, 3679 maximum complete ticks, with aggregate maximum 3680 attempts. Preserve the sealed §156 control cropped to that same endpoint. No other recovery, change to eligibility, scientific tuning, or additional attempt.

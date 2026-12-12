@@ -1,5 +1,5 @@
 # ASM 科研总路线与累积知识（CURRENT）
-更新：2026-12-12 · §172 原生资源交棒实算结项。唯一当前科学认识与任务入口；完整历史见[§1—57旧CURRENT固定版本](https://github.com/www51cy/chatgpt_asm/blob/e9c01e569ca978ab448579cbac22a5015d9c500c/CURRENT.md)、[详细裁决](decisions/U1_FUTURE_STATE_CLOSURE.md)、[执行约束](AGENTS.md)、[章程](CHARTER.md)。工作分支 engineering/e1-e2-u1-matrix-contract，Draft PR #1 未合并。旧CURRENT 88276字符保留在Git，不再把历史流水账当当前状态。以下是A实际可得范围的首次综合，非全历史重新认证。
+更新：2026-12-12 · §173 原始开局实算结项，§174 角色贡献条件投影与经理纠偏结项。唯一当前科学认识与任务入口；完整历史见[§1—57旧CURRENT固定版本](https://github.com/www51cy/chatgpt_asm/blob/e9c01e569ca978ab448579cbac22a5015d9c500c/CURRENT.md)、[详细裁决](decisions/U1_FUTURE_STATE_CLOSURE.md)、[执行约束](AGENTS.md)、[章程](CHARTER.md)。工作分支 engineering/e1-e2-u1-matrix-contract，Draft PR #1 未合并。旧CURRENT 88276字符保留在Git，不再把历史流水账当当前状态。以下是A实际可得范围的首次综合，非全历史重新认证。
 
 ## 1. 北极星、当前能力与坐标
 固定元法则、持续输入与资源，规则等于内容；机器自己形成、保持、复用、重组有效加工方式，改变后继生成条件，最终开放进化。先机器后谱系；工程构造→真实计算→科学→数学→继承性工程发展。U1 G14J historical-bootstrap-path-b（source pin 510d1520f）唯一主动冻结基座；L567/D222/G1-C4独立冻结归档、仅明确假设对照。不跨基座/profile拼接，不将冻结视为永远正确。
@@ -45,7 +45,9 @@
 
 ## 5. 第九阶段的唯一核心缺口与下一轮决策标准
 
-**§173 当前 A 任务**　在 §172 的实际满拒等待期检验最后一条真实供值写端的保持，从原始开局一次固定实算。[协议](artifacts/U1_FUTURE_STATE_CLOSURE/waiting_source_writer/HANDOFF.md)
+**§174 当前 A 裁决（零新增机器拍）**：[实际角色投影与纠偏](artifacts/U1_FUTURE_STATE_CLOSURE/native_successor_closure/RESULT174_ROLE_PROJECTION.md)；[90行CSV](artifacts/U1_FUTURE_STATE_CLOSURE/native_successor_closure/projection174.csv)、[两92格矩阵与证据](artifacts/U1_FUTURE_STATE_CLOSURE/native_successor_closure/projection174.json)、[复算程序](artifacts/U1_FUTURE_STATE_CLOSURE/native_successor_closure/role_projection174.py)。输入9f60424f。两份§173远端原始gzip重新SHA256与CRC核验，68488状态行。真实90次READ供值写入，原步长31、初游标88，90次事实地址及92格终态一致；同供值去除角色保留选址仍90格，但10格契约10→4，64格不同，非动力学消融。Python派生夹具实跑；仓库原件版尚未本地端到端跑。68026门写81使PC8 BRANCH→HALT，68029首次HALT，68319真实复活再HALT；纠正旧“永不恢复”断言。程序50非内容，UID14出生与UID14→15后续生产分账。保留§173候选及功能资产，否决当前强制HALT前补齐、强制SEAL方案的准入；停止缺格/指定UID/扩窗修补。下一构造义务是真实事件产生的后继可重新形成与消费的不同控制加工关系，旧新共同贡献须可反证；不把外置目标完成当内生机制。U1冻结、CI暂停、D待审、9a维持、9b/10未过。无新机器能力或运行授权。
+
+**§173 A 原开局实算结项**：一次68488拍，67493实际拦截保持真实供值写端；67713原生回收并分配；13条既有出生与39条亲代生后写入保留；(13,14)真实推进90次，终点90/92，UID14未出生。见[§173实算](artifacts/U1_FUTURE_STATE_CLOSURE/waiting_source_writer/RESULT173.md)与[交接](artifacts/U1_FUTURE_STATE_CLOSURE/waiting_source_writer/HANDOFF.md)。
 
 **§172 A 原开局实算**：同§171输入一次68488拍，66758首差，原13次完整出生及39条亲代生后子写保持。实际满拒后一次门写拦截保留ALLOC。67713原生HALT回收UID12，UID13同拍原生分配UID14。真实槽与容量均≤3。子写端在67493已失效，分配后775份待生状态与任何合法子写端均不重叠，UID14终点0/92，步长31零消费。保留有限资源交棒证据及§171整机，下一构造须同时验证资源与真实供值写端，停止单独调资源、缺格或窗口。冻结U1、CI暂停、D待审，9b/10未过，零新增运行授权。[原始账本与裁决](artifacts/U1_FUTURE_STATE_CLOSURE/native_resource_handoff/RESULT172.md)
 

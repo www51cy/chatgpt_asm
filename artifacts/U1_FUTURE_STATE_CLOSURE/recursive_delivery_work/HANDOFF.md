@@ -47,3 +47,16 @@ Negative result closes this exact construction family; do not tune stride, addre
 ## Evidence and archive
 
 New raw must be written under `recursive_delivery_work/run155/` using the current per-file gzip convention and original-filename `SHA256SUMS`. The workflow uploads the run artifact before attempting git writeback. Raw/evidence writeback is an engineering transport action, not a scientific verdict. A alone writes the final RESULT/CURRENT decision after reading the actual evidence.
+
+
+## v2 execution adapter — frozen before step zero
+
+Both GitHub Actions attempts for the v1 preregistration failed before checkout/preflight; the repository's ordinary engineering workflow failed at the same runner boundary. No §155 machine step or candidate observation exists. Candidate physics remains blob `cbc1b7be4a32265345d8c2753a63b290381b0594`.
+
+The v2 runner removes the historical runner import chain. It verifies the sealed §138 start checkpoint Git blob and internal checkpoint SHA, decodes node/runtime/RNG/input-tape state, instantiates exactly the same RecursiveDeliveryPool methods through class migration, and adds only the nine empty §148/§155 candidate-state fields. Full inherited node memory is asserted equal to the checkpoint payload before any step.
+
+Runner: `baa952af16eae11233c601e2868333d19ba7083b`.
+Verifier: `7de4dc8298d2a94d1cdc7211dafebd88b66c4a79`.
+Protocol: `deb6aa9c816f884efe75f21d60dae0ca652c0568`.
+
+The original one-shot authorization is unchanged: one candidate, 3680 steps maximum, no machine retry or horizon extension.

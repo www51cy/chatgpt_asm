@@ -287,3 +287,7 @@
 
 ## §155 authorized — recursive delivery + conserved work recycle
 [Task handoff](recursive_delivery_work/HANDOFF.md) · [protocol](recursive_delivery_work/protocol155.json). A authorizes exactly one 22566..26245 candidate continuation from the §138 cut, reusing archived §148 exchange as control. New physics compiles an actual surviving cross-address production relation into one bounded coprime stride token and reuses it only on real source-backed pending-child WRITEs; one retired live slot becomes at most one requester work credit per tick, with total trace slots bounded by capacity=3. No fixed UID/tick/target address, hard READ, capacity increase, replay, retry or horizon extension. Preflight failure cancels the run. Positive gate requires real program-band delivery; strong gate is native successor BIRTH plus relation re-grant. Raw must use current per-file gzip format. D remains pending.
+
+
+## §155 execution adapter v2 — zero-step infrastructure correction
+The original §155 Actions run and one infrastructure rerun both failed before any job step; zero machine steps were executed. Candidate physics is unchanged. Direct sealed-checkpoint adapter is now pinned by the section protocol and may execute the same single 22566..26245 authorization through Bridge/local Python. This is not a second scientific arm or result-dependent edit.

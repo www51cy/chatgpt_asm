@@ -1,5 +1,5 @@
 # ASM 科研总路线与累积知识（CURRENT）
-更新：2026-12-10 · §74。唯一当前科学认识与任务入口；完整历史见[§1—57旧CURRENT固定版本](https://github.com/www51cy/chatgpt_asm/blob/e9c01e569ca978ab448579cbac22a5015d9c500c/CURRENT.md)、[详细裁决](decisions/U1_FUTURE_STATE_CLOSURE.md)、[执行约束](AGENTS.md)、[章程](CHARTER.md)。工作分支 engineering/e1-e2-u1-matrix-contract，Draft PR #1 未合并。旧CURRENT 88276字符保留在Git，不再把历史流水账当当前状态。以下是A实际可得范围的首次综合，非全历史重新认证。
+更新：2026-12-12 · §159。唯一当前科学认识与任务入口；完整历史见[§1—57旧CURRENT固定版本](https://github.com/www51cy/chatgpt_asm/blob/e9c01e569ca978ab448579cbac22a5015d9c500c/CURRENT.md)、[详细裁决](decisions/U1_FUTURE_STATE_CLOSURE.md)、[执行约束](AGENTS.md)、[章程](CHARTER.md)。工作分支 engineering/e1-e2-u1-matrix-contract，Draft PR #1 未合并。旧CURRENT 88276字符保留在Git，不再把历史流水账当当前状态。以下是A实际可得范围的首次综合，非全历史重新认证。
 
 ## 1. 北极星、当前能力与坐标
 固定元法则、持续输入与资源，规则等于内容；机器自己形成、保持、复用、重组有效加工方式，改变后继生成条件，最终开放进化。先机器后谱系；工程构造→真实计算→科学→数学→继承性工程发展。U1 G14J historical-bootstrap-path-b（source pin 510d1520f）唯一主动冻结基座；L567/D222/G1-C4独立冻结归档、仅明确假设对照。不跨基座/profile拼接，不将冻结视为永远正确。
@@ -374,5 +374,6 @@ A实际解压同一原始账本并核CRC/长度；固定UID4/5/6事务570个PC4 
 ## §158 EFFECTIVE-SOURCE-INHERITANCE — 有效来源交付，后继未消费
 [A实算裁决](artifacts/U1_FUTURE_STATE_CLOSURE/effective_source_inheritance/RESULT158.md)。预注册ce0ee149，§157同前像同窗一次3679拍。全部节点逐拍一致、原四次出生及44格程序材料匹配。唯一变化为关系账本和终态token。真实26148 LOAD6（指针1）、26151 WRITE83，44末写中21有效地址互素，实际26182出生授予6→83、步长77，源自机器收据，保持原8→9的90→49。UID10出生已有ALLOC8，实际6槽、3取值，停于26188 HALT5，未执行ALLOC；窗内未见后继存活期间拍末空位、无后继分配或关系消费。工程与有效跨代交付阳性，保留§158及§157生产证据，9b/10未通过、D待审、U1冻结、CI暂停。下一对象是控制可达与真实资源机会的联合消费，停止调来源步长，无新机器授权。186成员离线SHA及解压后零拍CSV/JSON复算通过，原始单文件gzip入库。
 
-## §159 WITNESSED-WRITER-HANDOFF
-[A预注册](artifacts/U1_FUTURE_STATE_CLOSURE/witnessed_writer_handoff/HANDOFF.md)。§158原件显示UID10出生后63份状态均无WRITE。以第一笔真实父代子写收据约束事务游标的保留指令字，以原生实际供值落实交付。零拍固定序列库能完整填充但不是动力学。原§158同前像及窗口一次3679拍，出生和后继实际WRITE分账，D待审。
+## §159 WITNESSED-WRITER-HANDOFF — 写端真实跨代交付与表达
+
+[A实算裁决](artifacts/U1_FUTURE_STATE_CLOSURE/witnessed_writer_handoff/RESULT159.md)、[完整检查点与原始账本](artifacts/U1_FUTURE_STATE_CLOSURE/witnessed_writer_handoff/run159/SHA256SUMS)。预注册454bdf648，§158同完整前像单次3679拍。§158出生后63份状态均无WRITE。候选把UID9首笔真实子写见证的PC3四格指令字作为事务游标保留义务，四次原生供值在25832拍前交付；92个不同地址终在26178填满，26182原生出生，44格程序来源可复核。UID10由6槽增至62槽，5次实际表达WRITE，均无待生子代；12次实际ALLOC均满拒。有效关系6→53、步长47如期授予，仍未发生消费。前三次完整出生账本与四次出生时间均保持。保留独立候选；9a维持，9b／10未通过，D待审。定向检验同预算下保全祖代未来贡献的资源交接与后继真实生产，停止调写端位置、步长及扩窗。冻结U1、CI暂停，零新增运行授权。193项离线SHA，重解压后的完整检查点、UID矩阵、增量及CSV／JSON零拍复算通过；原始单文件gzip入库。

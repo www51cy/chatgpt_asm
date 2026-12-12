@@ -310,5 +310,5 @@ The original §155 Actions run and one infrastructure rerun both failed before a
 ## §158 closed
 [EFFECTIVE-SOURCE-INHERITANCE](effective_source_inheritance/HANDOFF.md) — single fixed 3679-tick run. Valid native effective-source token reaches UID10 with exact preservation of existing production. No actual use in descendant production. D pending, no new run.
 
-## §159 current
-[WITNESSED-WRITER-HANDOFF](witnessed_writer_handoff/HANDOFF.md) — fixed trial of native material handoff of an actually used writer.
+## §159 closed
+[WITNESSED-WRITER-HANDOFF](witnessed_writer_handoff/HANDOFF.md) — single fixed 3679-tick run. Native birth and five descendant writer slots verified. Twelve allocation refusals at capacity prevented a successor production transaction in this window. D pending, no new run.

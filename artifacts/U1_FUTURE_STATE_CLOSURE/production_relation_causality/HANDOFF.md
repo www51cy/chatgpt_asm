@@ -11,3 +11,6 @@ D review of exact §161/162 raw and this implementation is the remaining prerequ
 
 ## §163 整机继承证据核对（A，零拍）
 [实际比较](RESULT163_INTEGRATED_CONTRIBUTION.md) · [CSV](integrated_contribution163.csv) · [JSON](integrated_contribution163.json)。§161 保留了 §148 的 26048 真实祖代写入，原有 26056／26066 控制中介未复现。§163 现有两层干预只验本历史中的步长与写端路由贡献，不能移植 §148 的祖代因果结论。保持 runner、协议、D 前置与预算。
+
+## A 单次执行授权
+[D 准入](../../../science/production_relation_causality/AUDIT.md) 绑定 340462a 和既有 runner。A 批准固定 26246+452+441 拍上限，沿用同一公开协议和源码。先完整事实对齐，后两次匹配反事实。Python 3.13.5 正常断言模式，由固定模块入口调用 `run163.run(run163.preflight())` 一次。若事实门失败立即停止；保留尝试账本，不重跑、不扩窗。原始 gzip、完整前像和终态以及顶层哈希清单随结果交付。

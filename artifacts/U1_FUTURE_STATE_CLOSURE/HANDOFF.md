@@ -301,5 +301,5 @@ The original §155 Actions run and one infrastructure rerun both failed before a
 ## §155 closed
 [Actual manager result](recursive_delivery_work/RESULT155.md). One 3680-tick run completed: actual source-backed program delivery, 6/44 program and 6/48 content at endpoint, no birth. Machine budget consumed. Separate completion relation problem, D pending, no renewed run.
 
-## §156 current
-[DELIVERY-CURSOR-SCOPE](delivery_cursor_scope/HANDOFF.md) — one fixed continuation of the completion relation with a scoped delivery pointer.
+## §156 closed
+[DELIVERY-CURSOR-SCOPE](delivery_cursor_scope/HANDOFF.md) — one fixed run complete. Shared-pointer collision avoided, actual child delivery reaches 60/92 across a writer-role change, no birth. D pending, no new run.

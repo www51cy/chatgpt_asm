@@ -10,3 +10,5 @@ Zero-step fixtures use the real 25827 and 25941 gate material. The first proposa
 
 ## Recorded recovery
 First launch under d468dc3 attempted the first tick and completed zero. [Failure and preserved ledger](run157/failure.json). The new helper inadvertently overrode the ancestor Node-signature method. A corrects only that method name and checks the inherited method at zero steps. The failed attempt is charged. The remaining execution is 22566–26244 once, 3679 maximum complete ticks, with aggregate maximum 3680 attempts. Preserve the sealed §156 control cropped to that same endpoint. No other recovery, change to eligibility, scientific tuning, or additional attempt.
+
+Final disposition: [RESULT157](RESULT157.md). Completed 3679 ticks after first accounted failure. Real child material reached 92/92 and native SEAL produced UID10. The re-grant did not encode an effective LOAD source address and was not consumed. [Raw hashes](run157_recovery/SHA256SUMS) · [Offline ZIP hash](archive157.sha256). Clean archive hash and zero-step checks pass. No further run.

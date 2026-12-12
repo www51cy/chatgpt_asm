@@ -304,5 +304,5 @@ The original §155 Actions run and one infrastructure rerun both failed before a
 ## §156 closed
 [DELIVERY-CURSOR-SCOPE](delivery_cursor_scope/HANDOFF.md) — one fixed run complete. Shared-pointer collision avoided, actual child delivery reaches 60/92 across a writer-role change, no birth. D pending, no new run.
 
-## §157 current
-[COMPLETION-WRITER-CONTINUITY](completion_writer_continuity/HANDOFF.md) — fixed continuation of a witnessed pending delivery route with original SEAL.
+## §157 closed
+[COMPLETION-WRITER-CONTINUITY](completion_writer_continuity/HANDOFF.md) — one failed attempt and 3679 completed ticks under the same aggregate attempt cap. First full child and native UID9→UID10 birth. The recorded re-grant uses an invalid source address, so strong recursion remains open. D pending, no new run.

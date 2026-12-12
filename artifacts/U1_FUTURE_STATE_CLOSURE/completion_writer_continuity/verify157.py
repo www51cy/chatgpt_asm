@@ -4,6 +4,7 @@ from collections import Counter
 import csv
 import gzip
 import json
+from math import gcd
 from pathlib import Path
 import sys
 
@@ -24,6 +25,38 @@ def coverage(node):
     values = node[3]
     return dict(content=sum(x is not None for x in values[:48]),
                 program=sum(x is not None for x in values[48:]), live=node[5])
+
+
+def validate_regrant(birth, events):
+    parent, child = birth[2:4]
+    final = {x["ptr"]:x for x in events["copy_checks"]
+             if (x["writer"],x["recipient"])==(parent,child) and x["tick"]<=birth[1]}
+    assert sorted(final) == list(range(48,92))
+    trace = {(x["uid"],x["tick"],x["pc"],x["op"]):x for x in events["trace"]}
+    resolved = []
+    for address, write in final.items():
+        s = write["source"]
+        slot = trace[parent,s["tick"],s["pc"],s["op"]]
+        native_write = trace[parent,write["tick"],write["pc"],2]
+        assert native_write["child"] == child and native_write["ptr"] == address
+        assert native_write["reg"] == s["value"] == birth[5][address-48]
+        effective = slot["arg"] if slot["op"] == 6 and slot["arg"] != 8 else slot["ptr"]
+        stride = (address-effective) % 92
+        resolved.append(dict(write_tick=write["tick"], address=address, source_tick=s["tick"],
+                             source_pointer=s["ptr"], effective_source_address=effective,
+                             source_op=slot["op"], source_arg=slot["arg"], stride=stride,
+                             gcd_92=gcd(stride,92)))
+    grants = [x for x in events["delivery_events"] if x["kind"]=="grant" and x["uid"]==child]
+    if not grants:
+        return dict(program_values_verified=len(resolved), grant=None)
+    grant, = grants
+    event, = [x for x in resolved if x["write_tick"]==grant["relation_tick"]
+              and x["address"]==grant["destination"]]
+    legal = [x for x in resolved if x["gcd_92"]==1]
+    return dict(program_values_verified=len(resolved), grant=grant, actual_grant_receipt=event,
+                emitted_stride_matches_effective=(grant["stride"]==event["stride"] and event["gcd_92"]==1),
+                effective_coprime_receipts=len(legal),
+                latest_effective_coprime=max(legal,key=lambda x:(x["write_tick"],x["address"])) if legal else None)
 
 
 def verify(csv_path):
@@ -117,9 +150,13 @@ def verify(csv_path):
                     and all(v is not None for v in nodes[10][3])),None)
     seals = [x for x in e["trace"] if x["uid"]==9 and x["child"]==10 and x["op"]==4]
     uid10 = [x for x in e["trace"] if x["uid"] == 10]
+    uid10_flow = [x for x in e["flow_events"] if x["uid"] == 10]
     uid10_source = [x for x in uid10 if x["op"] in (1,6)]
     return dict(steps=len(data), vetoes=vetoes, uid10_native_slots=len(uid10),
+                uid10_native_trace_plus_flow=len(uid10)+len(uid10_flow),
                 uid10_real_sources=len(uid10_source),
+                uid10_halts=[x["tick"] for x in uid10 if x["op"]==5],
+                regrant_validation=validate_regrant(born10[0],e) if born10 else None,
                 uid10_native_allocations=[x[:4] for x in e["events"] if x[0]=="ALLOC" and x[2]==10],
                 common_rows=first-CUT-1 if first is not None else len(data),
                 first_difference=first, first_full=first_full, scoped_load_writes=len(rows),

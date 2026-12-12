@@ -280,3 +280,6 @@
 
 ## §153 closed — productive organization lineage
 [Actual trace theorem and verifier](productive_organization_lineage/RESULT153.md). The same §138 history contains O78→P8→O89→P9 with a re-formed old waiting relation and later role reassignment (SEAL6→ALLOC6, JUMP8→WRITE8, LOAD10→SEAL10), while READ7 remains an actual source. This is a bounded productive organizational-recursion witness, not sustained 9b accumulation; zero new ticks, D pending.
+
+## §154 closed — organization bottleneck decomposition
+[Raw/evidence synthesis](productive_organization_bottleneck/RESULT154.md). Resource release can allocate UID10 and the O89 parent write causally changes P9/grandchild processing, but every resource-open arm has zero program-band writes and zero birth. Native ALLOC/SEAL semantics make program delivery an explicit completion obligation. No concrete new physics admitted; zero ticks, D pending.

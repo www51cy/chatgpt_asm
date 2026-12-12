@@ -343,3 +343,6 @@ The original §155 Actions run and one infrastructure rerun both failed before a
 
 ## §164 限定结项
 [§164](reciprocal_relation_use/HANDOFF.md) 原始开局固定26246拍。十次原生出生保持，26214实际回送，26215旧生产者状态律消费。无进一步生产或新组织。冻结U1，保留§161，9b／10未过，D待审，零新机器授权。
+
+## §165 当前执行
+[§165 自然周转](full_tape_turnover/HANDOFF.md)。恢复§161完整原始终点，最多42242新拍，观察既定寿命下的原生资源释放及后继真实生产。§161 物理和输入保持，D待审，U1冻结。

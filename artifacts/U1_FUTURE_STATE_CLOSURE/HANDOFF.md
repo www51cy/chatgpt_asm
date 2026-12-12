@@ -277,3 +277,6 @@
 
 ## §152 bounded component — two-source composition
 [Construct and actual fixtures](two_source_composition/RESULT152.md). Rank-2 local reversible arithmetic implemented and tested on all trit combinations and actual archived source receipts; not a machine installation or new production. §150 admission and resource/work budget remain; no new ticks, D pending.
+
+## §153 closed — productive organization lineage
+[Actual trace theorem and verifier](productive_organization_lineage/RESULT153.md). The same §138 history contains O78→P8→O89→P9 with a re-formed old waiting relation and later role reassignment (SEAL6→ALLOC6, JUMP8→WRITE8, LOAD10→SEAL10), while READ7 remains an actual source. This is a bounded productive organizational-recursion witness, not sustained 9b accumulation; zero new ticks, D pending.

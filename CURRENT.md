@@ -1,5 +1,5 @@
 # ASM 科研总路线与累积知识（CURRENT）
-更新：2026-12-12 · §171 四类生产角色联合传递实算结项。唯一当前科学认识与任务入口；完整历史见[§1—57旧CURRENT固定版本](https://github.com/www51cy/chatgpt_asm/blob/e9c01e569ca978ab448579cbac22a5015d9c500c/CURRENT.md)、[详细裁决](decisions/U1_FUTURE_STATE_CLOSURE.md)、[执行约束](AGENTS.md)、[章程](CHARTER.md)。工作分支 engineering/e1-e2-u1-matrix-contract，Draft PR #1 未合并。旧CURRENT 88276字符保留在Git，不再把历史流水账当当前状态。以下是A实际可得范围的首次综合，非全历史重新认证。
+更新：2026-12-12 · §172 原生资源交棒实算结项。唯一当前科学认识与任务入口；完整历史见[§1—57旧CURRENT固定版本](https://github.com/www51cy/chatgpt_asm/blob/e9c01e569ca978ab448579cbac22a5015d9c500c/CURRENT.md)、[详细裁决](decisions/U1_FUTURE_STATE_CLOSURE.md)、[执行约束](AGENTS.md)、[章程](CHARTER.md)。工作分支 engineering/e1-e2-u1-matrix-contract，Draft PR #1 未合并。旧CURRENT 88276字符保留在Git，不再把历史流水账当当前状态。以下是A实际可得范围的首次综合，非全历史重新认证。
 
 ## 1. 北极星、当前能力与坐标
 固定元法则、持续输入与资源，规则等于内容；机器自己形成、保持、复用、重组有效加工方式，改变后继生成条件，最终开放进化。先机器后谱系；工程构造→真实计算→科学→数学→继承性工程发展。U1 G14J historical-bootstrap-path-b（source pin 510d1520f）唯一主动冻结基座；L567/D222/G1-C4独立冻结归档、仅明确假设对照。不跨基座/profile拼接，不将冻结视为永远正确。
@@ -45,7 +45,7 @@
 
 ## 5. 第九阶段的唯一核心缺口与下一轮决策标准
 
-**§172 A 当前任务**：实际§171谱系CSV、矩阵与账本显示亲代可用HALT迟于后继ALLOC消失，且39次已发生亲代内容贡献在前。按真实满拒保留后继ALLOC两格，在已有贡献、当前无子写端、实际HALT槽后完成原生回收及后继分配。原开局固定候选一次68488拍，按原生回收、真实分配、关系消费、生产与形成分项验收。冻结U1、CI暂停。[任务与反证条件](artifacts/U1_FUTURE_STATE_CLOSURE/native_resource_handoff/HANDOFF.md)
+**§172 A 原开局实算**：同§171输入一次68488拍，66758首差，原13次完整出生及39条亲代生后子写保持。实际满拒后一次门写拦截保留ALLOC。67713原生HALT回收UID12，UID13同拍原生分配UID14。真实槽与容量均≤3。子写端在67493已失效，分配后775份待生状态与任何合法子写端均不重叠，UID14终点0/92，步长31零消费。保留有限资源交棒证据及§171整机，下一构造须同时验证资源与真实供值写端，停止单独调资源、缺格或窗口。冻结U1、CI暂停、D待审，9b/10未过，零新增运行授权。[原始账本与裁决](artifacts/U1_FUTURE_STATE_CLOSURE/native_resource_handoff/RESULT172.md)
 
 **§171 A 原开局实算**：同§168输入一次68488拍，64438首差，原12次完整出生保留。按§169/170真实证据导出四角色十格义务，7次真实槽重定向，481次真实推进，第64579拍92格，第65254拍原生SEAL新增UID13并授予31。44/44程序来源、四角色10/10真实写入，后继四角色均表达。整条8→9→10→12→13同一历史，关系51→47→85→31，前三次继承消费后再生产和再形成。UID13的61次ALLOC全容量满拒，固定窗无真实后继分配与消费。保留§171独立整机；同类关系重组、四角色保持与不同有效机制积累分账。下一研究聚焦保留真实历史贡献的原生资源周转，停止缺格和槽修补。冻结U1、CI暂停、D待审，9b/10未过，零新增运行授权。[原始账本与裁决](artifacts/U1_FUTURE_STATE_CLOSURE/witnessed_production_roles/RESULT171.md)
 

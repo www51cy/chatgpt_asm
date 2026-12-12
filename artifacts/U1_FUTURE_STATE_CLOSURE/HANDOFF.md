@@ -365,4 +365,4 @@ The original §155 Actions run and one infrastructure rerun both failed before a
 
 ## §172 原生资源回收交棒
 
-[当前 A 授权任务](native_resource_handoff/HANDOFF.md)。原生开局一次固定试验，在保持实际已有贡献的条件下按真实满拒建立等待，用原生 HALT 释放空间并检验后继真实生产。
+[§172 A 限定结项](native_resource_handoff/RESULT172.md)。原始开局一次68488拍，亲代39真实贡献保留，67713实际HALT释放及同拍后继分配。待生阶段无合法子写端，终点0/92。资源交棒已核，联合生产仍须验收。冻结U1，9b/10未过，D待审，零新增运行额度。

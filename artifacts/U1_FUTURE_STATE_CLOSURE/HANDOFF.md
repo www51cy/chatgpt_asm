@@ -307,5 +307,5 @@ The original §155 Actions run and one infrastructure rerun both failed before a
 ## §157 closed
 [COMPLETION-WRITER-CONTINUITY](completion_writer_continuity/HANDOFF.md) — one failed attempt and 3679 completed ticks under the same aggregate attempt cap. First full child and native UID9→UID10 birth. The recorded re-grant uses an invalid source address, so strong recursion remains open. D pending, no new run.
 
-## §158 current
-[EFFECTIVE-SOURCE-INHERITANCE](effective_source_inheritance/HANDOFF.md) — one fixed compiler correction trial with production and actual-use gates.
+## §158 closed
+[EFFECTIVE-SOURCE-INHERITANCE](effective_source_inheritance/HANDOFF.md) — single fixed 3679-tick run. Valid native effective-source token reaches UID10 with exact preservation of existing production. No actual use in descendant production. D pending, no new run.

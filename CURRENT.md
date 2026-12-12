@@ -371,5 +371,5 @@ A实际解压同一原始账本并核CRC/长度；固定UID4/5/6事务570个PC4 
 ## §157 COMPLETION-WRITER-CONTINUITY — 92格完整生产与原生出生
 [A实算裁决](artifacts/U1_FUTURE_STATE_CLOSURE/completion_writer_continuity/RESULT157.md)。首次[d468dc3固定试验](artifacts/U1_FUTURE_STATE_CLOSURE/completion_writer_continuity/run157/failure.json)调用祖先接口异常，首次尝试1、完成0；6a45cf44仅修辅助方法名并扣除该尝试。22566..26244一次完成3679拍，合计3680尝试，§156同前像封存对照截同终点。首3375行一致，25941仅拒真实格61 2→0提议，门摘要与事实一致，保留最后真实LOAD→WRITE交付。92不同格真实写入、26178全满，26182原生SEAL10完成UID9→UID10出生，44/44程序材料可逐格追溯，既有三生和祖先贡献收据保持。实际381额外槽，逐拍总≤3。新token虽实际授予但使用LOAD指针5，实际读格6→72差66与92不互素；44末写中21个真实有效地址互素对，最后者6→83差77仅零拍计算。UID10实际6槽和3供值，26188 HALT，无后继分配或消费。生产限域因果阳性，保留§157独立候选；强继承/9b/10未过。后续仅考虑有效地址重建及真实后继消费，不重复调保护、扩窗或重跑。185成员离线SHA及解压后零拍复算通过，原始单文件gzip入库。冻结U1、CI暂停、D待审，零新动态授权。
 
-## §158 EFFECTIVE-SOURCE-INHERITANCE
-[A预注册](artifacts/U1_FUTURE_STATE_CLOSURE/effective_source_inheritance/HANDOFF.md)。§157保留生产，新关系编译以真实READ/LOAD有效地址消除指针误归因。零拍四次出生夹具通过，8→9历史关系保持，9→10由原件推导6→83。与§157同前像、同窗固定3679拍一次，D待审。
+## §158 EFFECTIVE-SOURCE-INHERITANCE — 有效来源交付，后继未消费
+[A实算裁决](artifacts/U1_FUTURE_STATE_CLOSURE/effective_source_inheritance/RESULT158.md)。预注册ce0ee149，§157同前像同窗一次3679拍。全部节点逐拍一致、原四次出生及44格程序材料匹配。唯一变化为关系账本和终态token。真实26148 LOAD6（指针1）、26151 WRITE83，44末写中21有效地址互素，实际26182出生授予6→83、步长77，源自机器收据，保持原8→9的90→49。UID10出生已有ALLOC8，实际6槽、3取值，停于26188 HALT5，未执行ALLOC；窗内未见后继存活期间拍末空位、无后继分配或关系消费。工程与有效跨代交付阳性，保留§158及§157生产证据，9b/10未通过、D待审、U1冻结、CI暂停。下一对象是控制可达与真实资源机会的联合消费，停止调来源步长，无新机器授权。186成员离线SHA及解压后零拍CSV/JSON复算通过，原始单文件gzip入库。

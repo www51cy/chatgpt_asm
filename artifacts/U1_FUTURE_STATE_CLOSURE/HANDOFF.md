@@ -322,3 +322,6 @@ The original §155 Actions run and one infrastructure rerun both failed before a
 
 
 §160 v1 zero-step admission rejection: archived §159 graph 8→9→10 makes the v1 direct-producer retirement guard unreachable because UID8 still references producer9; v1 has no prior node-changing transition. No machine step was spent. Same §160 v2 now preserves the direct producer and may retire only the older faulted ancestor after relation+writer handoff and actual writer expression. Horizon/verdict ladder unchanged; no machine result yet.
+
+## §160 closed — actual result supersedes prior authorization; next route
+[Actual result](capability_handoff_succession/RESULT160.md) and [CURRENT](../../CURRENT.md): 4651 completed ticks, NO_RESOURCE_HANDOFF; v2 closed, no remaining run authorization. The expression receipt depended on a pending child, making resource handoff unreachable in this observed history. Retain §133 fixed-law original-opening evidence and bounded §138/153/155–159 engineering evidence separately. A shall integrate compatible capabilities into a unified independent candidate and define original-opening fixed-law acceptance before authorizing a new experiment, not keep repairing a named descendant. No §161 or new machine ticks authorized by this note. Raw mirror incomplete; D pending.

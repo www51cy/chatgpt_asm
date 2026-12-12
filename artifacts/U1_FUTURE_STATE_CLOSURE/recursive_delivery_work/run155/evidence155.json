@@ -1,0 +1,103 @@
+{
+  "allocation_9_to_10": [
+    "ALLOC",
+    25801,
+    9,
+    10
+  ],
+  "birth_9_to_10": [],
+  "boundary": "One engineered fixed meta-law on the preregistered matched historical input; no opening-state generality or autonomous invention claim.",
+  "delivery": {
+    "advances": 12,
+    "child_writes": 12,
+    "program_addresses": [
+      50,
+      51,
+      61,
+      71,
+      81,
+      91
+    ],
+    "program_writes": 6,
+    "unique_program_addresses": 6
+  },
+  "endpoint_child10_filled": 12,
+  "history_relation_seed": {
+    "destination": 49,
+    "kind": "grant",
+    "origin": "final_cross_program_relation",
+    "producer": 8,
+    "relation_tick": 25582,
+    "source": 90,
+    "state_cost": "one stride token",
+    "stride": 51,
+    "tick": 25793,
+    "uid": 9
+  },
+  "manifest": {
+    "attempts.jsonl": "2c6c48a8e582a220013046d356c7bb49dcc309215dc6bd1e03f3c3d64132fe4b",
+    "end.json": "dd7f812ff4bac87ce64f701ac2f53ada6c8f0986b1f6dd881328c4c51b5c2109",
+    "events.json.gz": "2e850d0e0ebcb7f6e2ffe6495432481d293b0e1433b6d441ea19c1f3bd686d0e",
+    "migration.json": "b7592af10cc5f214ff472de7712a7c3d140552ad85ed5c0abbac2c0efbedd144",
+    "preflight.json": "75074565194b4a105119ea2e8a55d795e8d69c13f209342aa7e678e02b5d143c",
+    "start-delta.json": "46951e2d5a35b6c0033165cefedb4c51fd5444df30495e2d0653c9aad6df7aba",
+    "start.json": "68e488403c699dcc089b84e899bbb735f5ede709107f79b14ade1604d145dd7d",
+    "states.jsonl.gz": "06b8d1a2f1fa6f66f3ee5aa76ef490bba62b5ba9ba0657b1350080c447df02b2"
+  },
+  "new_steps": 3680,
+  "postbirth_parent_contributions": [
+    {
+      "ablate": false,
+      "actual_after": 2,
+      "address": 24,
+      "before": 0,
+      "child": 9,
+      "native_after": 2,
+      "parent": 8,
+      "tick": 26047,
+      "trace": {
+        "arg": 0,
+        "child": 9,
+        "op": 2,
+        "pc": 8,
+        "ptr": 24,
+        "reg": 2,
+        "tick": 26047,
+        "uid": 8
+      }
+    },
+    {
+      "ablate": false,
+      "actual_after": 2,
+      "address": 24,
+      "before": 1,
+      "child": 9,
+      "native_after": 2,
+      "parent": 8,
+      "tick": 26048,
+      "trace": {
+        "arg": 0,
+        "child": 9,
+        "op": 2,
+        "pc": 9,
+        "ptr": 24,
+        "reg": 2,
+        "tick": 26048,
+        "uid": 8
+      }
+    }
+  ],
+  "prereg_commit": "ca89a9baf7d01db792bbfbfb7d475f375c3df089",
+  "recursive_relation_grants": [],
+  "resource_exchange": {
+    "child": 9,
+    "parent": 8,
+    "retired": 5,
+    "tick": 25800
+  },
+  "verdict": "PROGRAM_DELIVERY_POSITIVE_NO_BIRTH",
+  "work": {
+    "executed_extra_slots": 37,
+    "max_trace_slots_per_tick": 3
+  }
+}

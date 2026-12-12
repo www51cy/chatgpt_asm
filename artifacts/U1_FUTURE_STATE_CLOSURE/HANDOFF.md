@@ -297,3 +297,6 @@ The original §155 Actions run and one infrastructure rerun both failed before a
 
 ## §155 v3 execution adapter
 [Task handoff](recursive_delivery_work/HANDOFF.md). At zero machine steps, sealed §138 input recovered locally and checkpoint serialization repaired using the existing typed interface. Frozen candidate and one-shot budget remain fixed.
+
+## §155 closed
+[Actual manager result](recursive_delivery_work/RESULT155.md). One 3680-tick run completed: actual source-backed program delivery, 6/44 program and 6/48 content at endpoint, no birth. Machine budget consumed. Separate completion relation problem, D pending, no renewed run.

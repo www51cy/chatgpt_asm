@@ -44,3 +44,6 @@ A科研经理，输入 0e2adcfc8816a38b5a39aa5f864779f5d5bdbc55。本文件不�
 若GitHub Actions runner先恢复，也可直接使用同一冻结commit/协议执行；不得借执行器恢复修改候选。
 
 科学坐标保持：9a已有同历史生产组织递归见证；9b持续递归积累未证。下一科学事实必须由§155机器结果产生，而不是下一份诊断报告。
+
+## 执行完成
+唯一机器额度已执行完毕，实际裁决及证据见 [§155 RESULT](../artifacts/U1_FUTURE_STATE_CLOSURE/recursive_delivery_work/RESULT155.md)。原始账本已形成。候选未升格，无自动新增运行授权。

@@ -1,0 +1,244 @@
+{
+  "actual_returns": [
+    {
+      "after": 2,
+      "before": 1,
+      "producer": 9,
+      "sender": 10,
+      "source_address": 0,
+      "source_tick": 26212,
+      "stride": 47,
+      "target": 47,
+      "tick": 26214,
+      "value": 1,
+      "writer_pc": 3
+    }
+  ],
+  "actual_step_function": "asm_core.state:candidate_step",
+  "baseline_births": [
+    [
+      "BIRTH",
+      2248,
+      0,
+      1,
+      1
+    ],
+    [
+      "BIRTH",
+      3124,
+      1,
+      2,
+      2
+    ],
+    [
+      "BIRTH",
+      20007,
+      2,
+      3,
+      3
+    ],
+    [
+      "BIRTH",
+      20555,
+      3,
+      4,
+      4
+    ],
+    [
+      "BIRTH",
+      22131,
+      4,
+      5,
+      5
+    ],
+    [
+      "BIRTH",
+      22565,
+      5,
+      6,
+      6
+    ],
+    [
+      "BIRTH",
+      23055,
+      6,
+      7,
+      7
+    ],
+    [
+      "BIRTH",
+      24230,
+      7,
+      8,
+      8
+    ],
+    [
+      "BIRTH",
+      25793,
+      8,
+      9,
+      9
+    ],
+    [
+      "BIRTH",
+      26182,
+      9,
+      10,
+      10
+    ]
+  ],
+  "births": [
+    [
+      "BIRTH",
+      2248,
+      0,
+      1,
+      1
+    ],
+    [
+      "BIRTH",
+      3124,
+      1,
+      2,
+      2
+    ],
+    [
+      "BIRTH",
+      20007,
+      2,
+      3,
+      3
+    ],
+    [
+      "BIRTH",
+      20555,
+      3,
+      4,
+      4
+    ],
+    [
+      "BIRTH",
+      22131,
+      4,
+      5,
+      5
+    ],
+    [
+      "BIRTH",
+      22565,
+      5,
+      6,
+      6
+    ],
+    [
+      "BIRTH",
+      23055,
+      6,
+      7,
+      7
+    ],
+    [
+      "BIRTH",
+      24230,
+      7,
+      8,
+      8
+    ],
+    [
+      "BIRTH",
+      25793,
+      8,
+      9,
+      9
+    ],
+    [
+      "BIRTH",
+      26182,
+      9,
+      10,
+      10
+    ]
+  ],
+  "common_complete_births": 10,
+  "control_producer_gates": [
+    {
+      "address": 42,
+      "changed": 1,
+      "new": 2,
+      "old": 0,
+      "program_after": "02111020002202002000021000200000202000021121",
+      "program_before": "02111020002202002000021000200000202000021121",
+      "state_sha256": "e41eb66fa044a342f96e08c3016c04c27f6366d195d95954f07cbe8744f28dc9",
+      "tick": 26224,
+      "uid": 9
+    },
+    {
+      "address": 52,
+      "changed": 0,
+      "new": 1,
+      "old": 1,
+      "program_after": "02111020002202002000021000200000202000021121",
+      "program_before": "02111020002202002000021000200000202000021121",
+      "state_sha256": "243e81d7626caf4d4100886d26f03030755fde67a431a9c383f86182df0bce4c",
+      "tick": 26230,
+      "uid": 9
+    },
+    {
+      "address": 15,
+      "changed": 1,
+      "new": 1,
+      "old": 0,
+      "program_after": "02111020002202002000021000200000202000021121",
+      "program_before": "02111020002202002000021000200000202000021121",
+      "state_sha256": "2a7b8b69ede63618103ea3d4612aaa438b457a57e85a86d9706a70f2f5ee02a1",
+      "tick": 26240,
+      "uid": 9
+    }
+  ],
+  "first_difference": 26214,
+  "native_law_effect": [
+    [
+      45,
+      1,
+      2
+    ],
+    [
+      47,
+      1,
+      2
+    ]
+  ],
+  "native_law_effect_tick": 26215,
+  "new_allocations_after_return": [],
+  "original_lifecycle_preserved": true,
+  "peak_residents": 3,
+  "peak_slots": 3,
+  "producer_first_program_difference": null,
+  "producer_gates": [
+    {
+      "address": 28,
+      "changed": 1,
+      "new": 0,
+      "old": 1,
+      "program_after": "02111020002202002000021000200000202000021121",
+      "program_before": "02111020002202002000021000200000202000021121",
+      "state_sha256": "d6d6f605cccd9e1ddd89475fc1e6f498383b1c7fead8b9ee4bc37264326ffb2e",
+      "tick": 26244,
+      "uid": 9
+    }
+  ],
+  "producer_new_slots": [],
+  "raw_checks": 6,
+  "receipt_source_slot": {
+    "arg": 8,
+    "child": -1,
+    "op": 1,
+    "pc": 1,
+    "ptr": 0,
+    "reg": 2,
+    "tick": 26212,
+    "uid": 10
+  },
+  "steps": 26246,
+  "subsequent_ordinary_relation_advances": []
+}

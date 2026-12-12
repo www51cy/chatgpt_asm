@@ -341,5 +341,5 @@ The original §155 Actions run and one infrastructure rerun both failed before a
 ## §163 已执行并结项
 [§163 结果](production_relation_causality/RESULT163.md) · [交接](production_relation_causality/HANDOFF.md)。现有固定对照一次27139拍。旧步长在匹配窗口内影响原生生产，写端路由改变后继功能及实际授予而同拍出生仍成立。D独立核验通过。9a增强，9b／10未通过。保持§161，零新机器授权。
 
-## §164 当前候选
-[§164](reciprocal_relation_use/HANDOFF.md) 从 §163 两条真实出生对照及供值CSV提取回送约束。A 固定授权原始开局26246拍一次，确认旧生产保持、新关系实际消费与旧生产者后续作用。U1冻结，D执行后待审。
+## §164 限定结项
+[§164](reciprocal_relation_use/HANDOFF.md) 原始开局固定26246拍。十次原生出生保持，26214实际回送，26215旧生产者状态律消费。无进一步生产或新组织。冻结U1，保留§161，9b／10未过，D待审，零新机器授权。

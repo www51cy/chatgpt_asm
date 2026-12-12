@@ -271,3 +271,6 @@
 
 ## §150 closed
 [Successor admission decision](../../decisions/U1_RESIDENT_SUCCESSOR_ADMISSION_150.md) — raw screening finds no eligible second consumer within the resident candidate window. Close this candidate family in that scope. Zero new ticks, D pending.
+
+## §151 closed — fixed-source topology constraint
+[Result and executable analysis](source_topology_constraint/RESULT151.md). Two raw §138 archives hash checked and read; both birth programs rebuilt. Static source coupling blocks READ at five PCs and every isolated READ opcode edit under the fixed topology. No new machine run, no candidate installed, D pending. Reuse as a construction constraint; §150 second-consumer admission still applies.

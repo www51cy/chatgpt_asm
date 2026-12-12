@@ -1,0 +1,411 @@
+{
+  "common_states": 3679,
+  "delivery_addresses": 92,
+  "delivery_advance_count": 92,
+  "delivery_grants": [
+    {
+      "destination": 49,
+      "kind": "grant",
+      "origin": "final_cross_program_relation",
+      "producer": 8,
+      "relation_tick": 25582,
+      "source": 90,
+      "state_cost": "one stride token",
+      "stride": 51,
+      "tick": 25793,
+      "uid": 9
+    },
+    {
+      "destination": 53,
+      "kind": "grant",
+      "origin": "final_cross_program_relation",
+      "producer": 9,
+      "relation_tick": 26177,
+      "source": 6,
+      "state_cost": "one stride token",
+      "stride": 47,
+      "tick": 26182,
+      "uid": 10
+    }
+  ],
+  "descendant_delivery_consumption": 0,
+  "descendant_full_refusals": 12,
+  "descendant_writes": 5,
+  "extra_machine_steps": 0,
+  "matched_ledger_families": 41,
+  "matched_ledger_records": 13498,
+  "materials": [
+    {
+      "child": 1,
+      "filled": 92,
+      "load_backed": 0,
+      "parent": 0,
+      "same_address": 44,
+      "source_backed": 44,
+      "tick": 2248
+    },
+    {
+      "child": 2,
+      "filled": 92,
+      "load_backed": 0,
+      "parent": 1,
+      "same_address": 44,
+      "source_backed": 44,
+      "tick": 3124
+    },
+    {
+      "child": 3,
+      "filled": 92,
+      "load_backed": 0,
+      "parent": 2,
+      "same_address": 44,
+      "source_backed": 44,
+      "tick": 20007
+    },
+    {
+      "child": 4,
+      "filled": 92,
+      "load_backed": 0,
+      "parent": 3,
+      "same_address": 44,
+      "source_backed": 44,
+      "tick": 20555
+    },
+    {
+      "child": 5,
+      "filled": 92,
+      "load_backed": 0,
+      "parent": 4,
+      "same_address": 44,
+      "source_backed": 44,
+      "tick": 22131
+    },
+    {
+      "child": 6,
+      "filled": 92,
+      "load_backed": 0,
+      "parent": 5,
+      "same_address": 44,
+      "source_backed": 44,
+      "tick": 22565
+    },
+    {
+      "child": 7,
+      "filled": 92,
+      "load_backed": 0,
+      "parent": 6,
+      "same_address": 44,
+      "source_backed": 44,
+      "tick": 23055
+    },
+    {
+      "child": 8,
+      "filled": 92,
+      "load_backed": 0,
+      "parent": 7,
+      "same_address": 44,
+      "source_backed": 44,
+      "tick": 24230
+    },
+    {
+      "child": 9,
+      "filled": 92,
+      "load_backed": 0,
+      "parent": 8,
+      "same_address": 23,
+      "source_backed": 44,
+      "tick": 25793
+    },
+    {
+      "child": 10,
+      "filled": 92,
+      "load_backed": 44,
+      "parent": 9,
+      "same_address": 0,
+      "source_backed": 44,
+      "tick": 26182
+    }
+  ],
+  "organizations": [
+    {
+      "allocations": [
+        [
+          "ALLOC",
+          21541,
+          4,
+          5
+        ]
+      ],
+      "grant": 20613,
+      "release": 21541,
+      "roles": [
+        7,
+        5,
+        8
+      ],
+      "routes": [
+        21540
+      ],
+      "uid": 4
+    },
+    {
+      "allocations": [
+        [
+          "ALLOC",
+          23856,
+          7,
+          8
+        ]
+      ],
+      "grant": 23064,
+      "release": 23856,
+      "roles": [
+        7,
+        5,
+        8
+      ],
+      "routes": [
+        23855
+      ],
+      "uid": 7
+    },
+    {
+      "allocations": [],
+      "grant": 24239,
+      "release": 24582,
+      "roles": [
+        7,
+        5,
+        8
+      ],
+      "routes": [],
+      "uid": 8
+    }
+  ],
+  "same_address_total": 375,
+  "source_backed_total": 440,
+  "suffix_offsets": {
+    "active_reentry_events": {
+      "matched_records": 0,
+      "remaining": 0,
+      "start_offset": 0
+    },
+    "address_events": {
+      "matched_records": 117,
+      "remaining": 0,
+      "start_offset": 304
+    },
+    "allocator_carry_events": {
+      "matched_records": 5,
+      "remaining": 0,
+      "start_offset": 0
+    },
+    "arc_continuity_events": {
+      "matched_records": 2,
+      "remaining": 0,
+      "start_offset": 0
+    },
+    "blocks": {
+      "matched_records": 3,
+      "remaining": 0,
+      "start_offset": 37
+    },
+    "branches": {
+      "matched_records": 24,
+      "remaining": 0,
+      "start_offset": 256
+    },
+    "completion_continuity_events": {
+      "matched_records": 1,
+      "remaining": 0,
+      "start_offset": 0
+    },
+    "composition_events": {
+      "matched_records": 0,
+      "remaining": 0,
+      "start_offset": 1
+    },
+    "content_bootstrap_events": {
+      "matched_records": 0,
+      "remaining": 0,
+      "start_offset": 4
+    },
+    "contribution_events": {
+      "matched_records": 2,
+      "remaining": 0,
+      "start_offset": 0
+    },
+    "copy_checks": {
+      "matched_records": 223,
+      "remaining": 0,
+      "start_offset": 684
+    },
+    "coverage_events": {
+      "matched_records": 230,
+      "remaining": 0,
+      "start_offset": 485
+    },
+    "cursor_scope_events": {
+      "matched_records": 92,
+      "remaining": 0,
+      "start_offset": 0
+    },
+    "delivery_events": {
+      "matched_records": 94,
+      "remaining": 0,
+      "start_offset": 0
+    },
+    "entries": {
+      "matched_records": 0,
+      "remaining": 0,
+      "start_offset": 0
+    },
+    "events": {
+      "matched_records": 511,
+      "remaining": 0,
+      "start_offset": 491
+    },
+    "exchange_events": {
+      "matched_records": 1,
+      "remaining": 0,
+      "start_offset": 0
+    },
+    "exploration_entries": {
+      "matched_records": 0,
+      "remaining": 0,
+      "start_offset": 0
+    },
+    "flow_events": {
+      "matched_records": 2166,
+      "remaining": 0,
+      "start_offset": 3280
+    },
+    "full_snapshots": {
+      "matched_records": 4,
+      "remaining": 0,
+      "start_offset": 6
+    },
+    "generic_writes": {
+      "matched_records": 339,
+      "remaining": 0,
+      "start_offset": 969
+    },
+    "inherited_seal_events": {
+      "matched_records": 6,
+      "remaining": 0,
+      "start_offset": 14
+    },
+    "joint_events": {
+      "matched_records": 0,
+      "remaining": 0,
+      "start_offset": 394
+    },
+    "order_events": {
+      "matched_records": 867,
+      "remaining": 1,
+      "start_offset": 1613
+    },
+    "organization_events": {
+      "matched_records": 6,
+      "remaining": 0,
+      "start_offset": 5
+    },
+    "protection_selection_events": {
+      "matched_records": 0,
+      "remaining": 0,
+      "start_offset": 1
+    },
+    "provenance": {
+      "matched_records": 223,
+      "remaining": 0,
+      "start_offset": 684
+    },
+    "refusal_events": {
+      "matched_records": 108,
+      "remaining": 0,
+      "start_offset": 452
+    },
+    "relation_branch_events": {
+      "matched_records": 0,
+      "remaining": 0,
+      "start_offset": 0
+    },
+    "removed": {
+      "matched_records": 0,
+      "remaining": 0,
+      "start_offset": 0
+    },
+    "resource_events": {
+      "matched_records": 108,
+      "remaining": 0,
+      "start_offset": 452
+    },
+    "revivals": {
+      "matched_records": 4,
+      "remaining": 0,
+      "start_offset": 107
+    },
+    "rule_carries": {
+      "matched_records": 16,
+      "remaining": 0,
+      "start_offset": 70
+    },
+    "seal_band": {
+      "matched_records": 4,
+      "remaining": 0,
+      "start_offset": 6
+    },
+    "selfwrites_all": {
+      "matched_records": 292,
+      "remaining": 0,
+      "start_offset": 59
+    },
+    "soft_events": {
+      "matched_records": 1514,
+      "remaining": 0,
+      "start_offset": 1493
+    },
+    "source_continuation_events": {
+      "matched_records": 1,
+      "remaining": 0,
+      "start_offset": 125
+    },
+    "trace": {
+      "matched_records": 6147,
+      "remaining": 1,
+      "start_offset": 10744
+    },
+    "work_events": {
+      "matched_records": 383,
+      "remaining": 0,
+      "start_offset": 0
+    },
+    "wraps": {
+      "matched_records": 0,
+      "remaining": 0,
+      "start_offset": 0
+    },
+    "writer_handoff_events": {
+      "matched_records": 5,
+      "remaining": 0,
+      "start_offset": 0
+    }
+  },
+  "writer_witness": {
+    "base": 60,
+    "kind": "witness",
+    "pair": [
+      9,
+      10
+    ],
+    "source_tick": 25798,
+    "tick": 25804,
+    "word": [
+      0,
+      2,
+      0,
+      0
+    ],
+    "writer_pc": 3
+  }
+}

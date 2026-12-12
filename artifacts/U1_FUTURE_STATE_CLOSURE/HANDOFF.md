@@ -312,3 +312,7 @@ The original §155 Actions run and one infrastructure rerun both failed before a
 
 ## §159 closed
 [WITNESSED-WRITER-HANDOFF](witnessed_writer_handoff/HANDOFF.md) — single fixed 3679-tick run. Native birth and five descendant writer slots verified. Twelve allocation refusals at capacity prevented a successor production transaction in this window. D pending, no new run.
+
+
+## §160 authorization — capability handoff before resource handoff
+[Task handoff](capability_handoff_succession/HANDOFF.md). Exact input HEAD 5226d2b. One fixed 22566..27216 candidate only. The new rule may retire a faulted direct producer only after the born child dynamically received the §159 writer receipt, holds an inherited delivery relation, and actually executed that inherited writer; the triggering full ALLOC remains refused and is never replayed. No capacity/work-slot/stride/writer tuning. Outcome is classified through native allocation, relation consumption, material delivery, native birth, relation regrant and writer regrant. No retry or horizon extension. D pending.

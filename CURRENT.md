@@ -377,3 +377,7 @@ A实际解压同一原始账本并核CRC/长度；固定UID4/5/6事务570个PC4 
 ## §159 WITNESSED-WRITER-HANDOFF — 写端真实跨代交付与表达
 
 [A实算裁决](artifacts/U1_FUTURE_STATE_CLOSURE/witnessed_writer_handoff/RESULT159.md)、[完整检查点与原始账本](artifacts/U1_FUTURE_STATE_CLOSURE/witnessed_writer_handoff/run159/SHA256SUMS)。预注册454bdf648，§158同完整前像单次3679拍。§158出生后63份状态均无WRITE。候选把UID9首笔真实子写见证的PC3四格指令字作为事务游标保留义务，四次原生供值在25832拍前交付；92个不同地址终在26178填满，26182原生出生，44格程序来源可复核。UID10由6槽增至62槽，5次实际表达WRITE，均无待生子代；12次实际ALLOC均满拒。有效关系6→53、步长47如期授予，仍未发生消费。前三次完整出生账本与四次出生时间均保持。保留独立候选；9a维持，9b／10未通过，D待审。定向检验同预算下保全祖代未来贡献的资源交接与后继真实生产，停止调写端位置、步长及扩窗。冻结U1、CI暂停，零新增运行授权。193项离线SHA，重解压后的完整检查点、UID矩阵、增量及CSV／JSON零拍复算通过；原始单文件gzip入库。
+
+
+## §160 CAPABILITY-HANDOFF-SUCCESSION — 已预注册，等待同一固定试验机器裁决
+[A预注册](artifacts/U1_FUTURE_STATE_CLOSURE/capability_handoff_succession/HANDOFF.md)。继承§159：后继已真实取得并表达writer，但12次ALLOC均3/3满拒。新候选不再改writer/stride，而把“能力已经交棒并实际表达”作为资源交棒前提：出生时由真实writer handoff生成有界writer receipt；后继还须持有实际delivery relation并亲自执行该writer；之后原生满拒时，仅可退出其fault直接父代且不得重放该ALLOC。capacity=3、既有工作预算、SEAL和执行槽不变，无UID/tick硬编码。固定22566..27216共4651拍，窗口由§159实际writer周期11与92次交付义务预先计算，禁止扩窗。验收链固定为resource handoff→后续原生ALLOC→relation消费/材料写入→原生出生→relation再形成→writer再形成；强阳性也只进入匹配因果+D审计，不直接判9b PASS。候选/runner/verifier/protocol已冻结，当前尚无§160机器结果。

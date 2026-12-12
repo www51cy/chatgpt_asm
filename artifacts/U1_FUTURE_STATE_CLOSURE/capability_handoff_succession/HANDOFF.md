@@ -1,0 +1,32 @@
+# §160 CAPABILITY-HANDOFF-SUCCESSION
+
+A科研经理。输入提交 `5226d2bbe1b5184f4b34006d92fbd179ddeaff2b`。本节从§159原始机器事实直接构造，不再研究writer位置、来源步长或扩窗。
+
+## 原始约束
+
+§159已实测：UID10在26182原生出生；其继承writer PC3在26192首次真实表达；随后26195原生ALLOC仍在3/3容量满拒；后续原生ALLOC/WRITE继续周期性出现。UID10同时持有由UID9真实生产收据形成的有效delivery relation。§159中writer真实表达和资源满拒已经同时成立，但没有待生子代，因此relation没有消费。
+
+本轮把缺口写成一条机器约束：**只有在能力已经交棒并被后继实际表达之后，资源才允许交棒。**
+
+## 候选物理
+
+候选 `CapabilityHandoffSuccessionPool` 继承§159。pending pair在原生出生时，把§159实际writer handoff contract编译成一个有界writer receipt留给出生节点；该节点还必须持有实际delivery stride，并亲自执行过这个writer。之后它发生原生满容量ALLOC拒绝时，若直接父代仍live但fault、保持直接父子关系、无active/waiting状态且没有其他当前节点引用，才删除这个直接父代释放一槽。
+
+拒绝的ALLOC**不重放**；下一次分配必须由后继程序自己再次到达。§160不增capacity、不新增work credit、不加指令槽、不修改writer/stride/SEAL、不写死UID或tick。新增状态只有writer receipt、首次表达收据和审计事件。
+
+## 固定窗口与反证
+
+从同一22565完整前像开始，单候选22566..27216，共4651拍。窗口在运行前由§159实际相位固定：26192首次writer表达→26195下一满拒→26199下一原生ALLOC位置→26203下一WRITE；已观测writer周期11拍，因此92次交付机会的界为27204，再保留一个周期至27216。禁止扩窗。
+
+结果严格分级：
+1. 无resource handoff：构造阴性；
+2. handoff后无后续原生ALLOC成功：资源交棒不足；
+3. 原生ALLOC成功但relation无实际消费：消费阴性；
+4. relation真实消费但无原生出生：生产完成阴性；
+5. 原生出生但无有效relation再授予：关系再形成阴性；
+6. relation再授予但无writer receipt再形成：功能再形成阴性；
+7. 出生、relation再形成、writer再形成均成立：`RECURSIVE_PRODUCTION_AND_CAPABILITY_REFORMATION_POSITIVE`。
+
+无论哪种结果，本构造不在本节调writer、stride或窗口。若强阳性，冻结候选，进入匹配因果拆分与D独立审计；**不因一次阳性直接宣布9b PASS**。
+
+[协议](protocol160.json) · [候选](../../../engineering/candidates/u1_capability_handoff_succession.py) · [运行器](run160.py) · [零拍验收器](verify160.py)

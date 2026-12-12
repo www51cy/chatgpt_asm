@@ -1,0 +1,71 @@
+{
+  "section": 160,
+  "id": "A160-CAPABILITY-HANDOFF-SUCCESSION",
+  "role": "A科研经理",
+  "base_sha": "5226d2bbe1b5184f4b34006d92fbd179ddeaff2b",
+  "cut": 22565,
+  "end": 27216,
+  "max_steps": 4651,
+  "frozen_u1": true,
+  "candidate_blob": "9802c2c679f517b145994ee9cee18f50de7e6441",
+  "runner_blob": "dc714e0846ec554aa84bd693daea2acd8ef0d768",
+  "verifier_blob": "3ad0e145af01276754346b4f849f0366a91f3350",
+  "source_sha256": {
+    "artifacts/U1_FUTURE_STATE_CLOSURE/witnessed_writer_handoff/run159.py": "a803894f3d83215e7870d2c994c33368f53830c3040256a34966956dfb6d0e20",
+    "artifacts/U1_FUTURE_STATE_CLOSURE/witnessed_writer_handoff/evidence159.json": "45251f3e3e68120586e7ca50faf84039459303a6c9b356367e3e4a91e781cd7c",
+    "engineering/candidates/u1_witnessed_writer_handoff.py": "80967440f32eff183a07550bbd43dd4084af2d0d8a40d34667876c5b9da7fbfe"
+  },
+  "construction": {
+    "rule": "A born child receives one bounded writer receipt from the actual pending-pair handoff at birth. A full native ALLOC refusal may retire only its faulted direct producer after the child also holds the inherited delivery relation and has actually executed that inherited writer. The refused ALLOC is never replayed.",
+    "resource_accounting": "capacity remains 3; no extra work credit is created by §160; inherited §155 work accounting remains unchanged",
+    "state_cost": [
+      "one bounded inherited-writer receipt per live recipient",
+      "one first-expression receipt",
+      "audit events"
+    ],
+    "forbidden": [
+      "fixed UID",
+      "fixed tick trigger",
+      "forced allocation",
+      "replayed refused allocation",
+      "capacity increase",
+      "extra instruction slot",
+      "stride tuning",
+      "writer-position tuning",
+      "future trace replay"
+    ]
+  },
+  "fixed_horizon": {
+    "basis": "§159 actual successor phase: first inherited writer expression, next full refusal, next native ALLOC site, then one 11-tick writer cycle. 92 delivery opportunities plus one post-completion cycle.",
+    "archived_first_expression": 26192,
+    "archived_first_eligible_refusal": 26195,
+    "archived_next_alloc": 26199,
+    "archived_first_write_after_alloc": 26203,
+    "observed_writer_period": 11,
+    "end": 27216,
+    "no_extension": true
+  },
+  "gates": [
+    "resource_handoff_after_actual_writer_expression",
+    "later_native_allocation_without_replay",
+    "actual_inherited_relation_consumption",
+    "actual_material_writes",
+    "native_birth",
+    "effective_relation_regrant",
+    "writer_receipt_regrant"
+  ],
+  "verdicts": [
+    "NO_RESOURCE_HANDOFF",
+    "RESOURCE_HANDOFF_NO_NATIVE_ALLOCATION",
+    "NATIVE_ALLOCATION_NO_RELATION_CONSUMPTION",
+    "RELATION_CONSUMPTION_NO_NATIVE_BIRTH",
+    "NATIVE_BIRTH_NO_RELATION_REGRANT",
+    "RELATION_REGRANT_NO_WRITER_REGRANT",
+    "RECURSIVE_PRODUCTION_AND_CAPABILITY_REFORMATION_POSITIVE"
+  ],
+  "stop": {
+    "negative": "Close this exact construction; do not tune writer/stride/window inside §160.",
+    "positive": "Freeze candidate. Do not declare 9b PASS until matched causal separation and D independent audit."
+  },
+  "evidence_boundary": "Engineered fixed meta-law on the sealed §159 historical input. No opening-state generality, no autonomous invention claim."
+}

@@ -30,3 +30,8 @@ A科研经理。输入提交 `5226d2bbe1b5184f4b34006d92fbd179ddeaff2b`。本节
 无论哪种结果，本构造不在本节调writer、stride或窗口。若强阳性，冻结候选，进入匹配因果拆分与D独立审计；**不因一次阳性直接宣布9b PASS**。
 
 [协议](protocol160.json) · [候选](../../../engineering/candidates/u1_capability_handoff_succession.py) · [运行器](run160.py) · [零拍验收器](verify160.py)
+
+
+## Execution status
+
+GitHub Actions run `48925985015` failed twice before any job step: initial job `150476462888`, then one infrastructure-only rerun job `150476649856`. Both exposed an empty step list. Machine attempts/steps remain 0. Candidate/protocol/window are unchanged. This is infrastructure failure, not a scientific verdict. [Exact status](EXECUTION160.md).

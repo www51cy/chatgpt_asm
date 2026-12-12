@@ -316,3 +316,6 @@ The original §155 Actions run and one infrastructure rerun both failed before a
 
 ## §160 authorization — capability handoff before resource handoff
 [Task handoff](capability_handoff_succession/HANDOFF.md). Exact input HEAD 5226d2b. One fixed 22566..27216 candidate only. The new rule may retire a faulted direct producer only after the born child dynamically received the §159 writer receipt, holds an inherited delivery relation, and actually executed that inherited writer; the triggering full ALLOC remains refused and is never replayed. No capacity/work-slot/stride/writer tuning. Outcome is classified through native allocation, relation consumption, material delivery, native birth, relation regrant and writer regrant. No retry or horizon extension. D pending.
+
+
+§160 execution attempt: preregistered commit adb109565. GitHub Actions run 48925985015 failed on the initial job and one infrastructure-only rerun before any step existed; machine attempts/steps remain zero. Candidate/window/gates stay frozen. Do not open §161 or alter §160 from this failure; only execute the same preregistration on a functioning executor and then verify raw.

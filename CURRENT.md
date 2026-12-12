@@ -381,3 +381,6 @@ A实际解压同一原始账本并核CRC/长度；固定UID4/5/6事务570个PC4 
 
 ## §160 CAPABILITY-HANDOFF-SUCCESSION — 已预注册，等待同一固定试验机器裁决
 [A预注册](artifacts/U1_FUTURE_STATE_CLOSURE/capability_handoff_succession/HANDOFF.md)。继承§159：后继已真实取得并表达writer，但12次ALLOC均3/3满拒。新候选不再改writer/stride，而把“能力已经交棒并实际表达”作为资源交棒前提：出生时由真实writer handoff生成有界writer receipt；后继还须持有实际delivery relation并亲自执行该writer；之后原生满拒时，仅可退出其fault直接父代且不得重放该ALLOC。capacity=3、既有工作预算、SEAL和执行槽不变，无UID/tick硬编码。固定22566..27216共4651拍，窗口由§159实际writer周期11与92次交付义务预先计算，禁止扩窗。验收链固定为resource handoff→后续原生ALLOC→relation消费/材料写入→原生出生→relation再形成→writer再形成；强阳性也只进入匹配因果+D审计，不直接判9b PASS。候选/runner/verifier/protocol已冻结，当前尚无§160机器结果。
+
+
+§160执行状态纠偏：预注册提交adb109565后，GitHub Actions run 48925985015首job 150476462888及一次仅因step0前失败而允许的基础设施重启job 150476649856均以**空steps列表**失败；checkout/preflight/机器均未开始，故§160机器attempt/step=0。候选、窗口与验收树保持冻结，不能把该失败计为科学阴性，也不因此开启§161或另一个候选。当前唯一科学义务仍是用可工作的执行器运行同一预注册§160并零拍verify。

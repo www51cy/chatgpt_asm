@@ -294,3 +294,6 @@ The original §155 Actions run and one infrastructure rerun both failed before a
 
 ## §155 execution lock — no new science section before machine result
 [Decision](../decisions/U1_SECTION155_EXECUTION_LOCK.md). Candidate physics is frozen. All available GitHub Actions/Bridge runs failed before step zero, so §155 machine steps remain 0 and no scientific outcome exists. Until raw §155 output exists, do not open §156, design another candidate, tune stride/address/window, or replace machine execution with further diagnosis. Only execution recovery, the single frozen run, and raw verification are authorized. Direct chat attachment of `ASM_U1_ALLOCATION_ARC_CONTINUITY_138_complete_v1(1).zip` is the shortest byte-access unblock in the current environment.
+
+## §155 v3 execution adapter
+[Task handoff](recursive_delivery_work/HANDOFF.md). At zero machine steps, sealed §138 input recovered locally and checkpoint serialization repaired using the existing typed interface. Frozen candidate and one-shot budget remain fixed.

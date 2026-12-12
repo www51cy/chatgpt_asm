@@ -8,14 +8,18 @@ import copy, gzip, hashlib, json, random, sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
+from checkpoint import capture_checkpoint, restore_checkpoint
+from incremental_checkpoint import _diff, apply_delta, canonical_json
+from state_matrix import capture_node_tables, memory_rows_to_matrix
 from asm_core._bootstrap.node import Node
 from asm_core._bootstrap.state import candidate_step as bootstrap_candidate_step
 from asm_core.state import candidate_step as widened_candidate_step
-from engineering.candidates.u1_recursive_delivery import RecursiveDeliveryPool
+from engineering.candidates.u1_recursive_delivery import RecursiveDeliveryPool, derive_stride
 
 P=Path(__file__).resolve().parent
 CUT,END=22565,26245
 SOURCE=P.parent/"allocation_arc_continuity"/"run138"/"arc"/"start.json.gz"
+SOURCE_EVENTS=SOURCE.with_name("events.json.gz")
 OUT=P/"run155"
 NODE_FIELDS=("uid","parent","gen","mem","born","live","pc","ptr","reg","child","halt","fault")
 
@@ -119,17 +123,41 @@ def list_ledgers(pool):
     return {k:v for k,v in vars(pool).items() if isinstance(v,list)}
 
 
-def checkpoint_snapshot(pool,run_id):
-    # A simple lossless scientific snapshot; the sealed input remains the canonical restart source.
-    return {"run_id":run_id,"last_completed_tick":pool._next_tick-1,
-            "next_tick":pool._next_tick,"nodes":ns(pool),
-            "rng_state":repr(pool.rng.getstate()),
-            "input_cursor":pool._next_tick,
-            "input_tape_sha256":hashlib.sha256(pool._input_tape.encode()).hexdigest(),
-            "profile":pool.profile_record(),
-            "runtime":{k:v for k,v in vars(pool).items()
-                       if k not in {"nodes","rng","step_fn","_input_tape"}
-                       and not isinstance(v,list)}}
+def checkpoint_snapshot(pool, run_id):
+    snapshot = capture_checkpoint(pool, run_id=run_id)
+    clone, _, _ = reconstruct_candidate()
+    restore_checkpoint(clone, json.loads(canonical(snapshot)))
+    assert capture_checkpoint(clone, run_id=run_id) == snapshot
+    table, _ = capture_node_tables(pool, run_id=run_id, tick=pool._next_tick - 1)
+    uids, matrix = memory_rows_to_matrix(table)
+    assert list(uids) == sorted(pool.nodes)
+    assert [list(row) for row in matrix] == [n[3] for n in ns(clone)]
+    assert capture_checkpoint(pool, run_id=run_id) == snapshot
+    return snapshot
+
+
+def migration_delta(original, start):
+    old = original["payload"]
+    new = start["payload"]
+    old_fields = dict(old["pool_state"]["items"])
+    new_fields = dict(new["pool_state"]["items"])
+    assert set(new_fields) - set(old_fields) == {
+        "exchange_events", "contribution_events", "exchange_config", "relation_builders",
+        "delivery_stride", "delivery_counts", "work_credit", "delivery_events", "work_events",
+    }
+    assert all(new_fields[k] == v for k, v in old_fields.items())
+    assert all(old[k] == new[k] for k in old
+               if k not in {"run_id", "pool_class", "pool_mro", "profile_record", "pool_state"})
+    rebuilt = copy.deepcopy(old)
+    rows = []
+    for op, path, before, after in _diff(old, new):
+        row = dict(op=op, path=path,
+                   before_json="" if op == "add" else canonical_json(before),
+                   after_json="" if op == "remove" else canonical_json(after))
+        rebuilt = apply_delta(rebuilt, row)
+        rows.append(row)
+    assert rebuilt == new
+    return rows
 
 
 def gz_write(path,data):
@@ -141,20 +169,41 @@ def gz_write(path,data):
 def h(path): return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def preflight():
-    pool,cp,p= reconstruct_candidate()
-    assert cp["sha256"]==sha256_bytes(canonical(p))
-    assert len(pool.nodes)<=pool.capacity
-    # No target UID/address/tick is configured in the candidate.
+def prepare():
+    pool, cp, payload = reconstruct_candidate()
+    assert len(pool.nodes) <= pool.capacity == 3
     assert not pool.delivery_stride and not pool.work_credit and not pool.relation_builders
-    print(enc({"preflight":"PASS","cut":CUT,"nodes":[x[0] for x in ns(pool)],
-               "input_checkpoint_sha256":cp["sha256"],
-               "candidate_profile":pool.profile_record()["profile"]}))
+    start = checkpoint_snapshot(pool, "155-start")
+    delta = migration_delta(cp, start)
+    raw = SOURCE_EVENTS.read_bytes()
+    assert git_blob_sha(raw) == "b408323ed1e4f2e85902eae79c64d34fd34fe690"
+    events = json.loads(gzip.decompress(raw))
+    fixture, _, _ = reconstruct_candidate()
+    grants = []
+    for producer, child in ((7, 8), (8, 9)):
+        birth, = [e for e in events["events"] if e[0] == "BIRTH" and e[2:4] == [producer, child]]
+        reads = [e for e in events["copy_checks"] if e["writer"] == producer
+                 and e["recipient"] == child and e["tick"] <= birth[1]]
+        expected = None if child == 8 else dict(tick=25582, destination=49, source=90, stride=51)
+        assert derive_stride(reads) == expected
+        for receipt in reads:
+            fixture._update_relation_builder(receipt)
+        fixture._grant_birth_relation(birth[1], producer, child)
+        assert fixture.delivery_stride.get(child) == (None if expected is None else expected["stride"])
+        grants.append(dict(pair=[producer, child], relation=expected))
+    report = dict(preflight="PASS", cut=CUT, nodes=sorted(pool.nodes),
+                  input_checkpoint_sha256=cp["sha256"], start_checkpoint_sha256=start["sha256"],
+                  candidate_profile=pool.profile_record()["profile"], expected_relations=grants)
+    return pool, cp, start, delta, report
+
+
+def preflight():
+    print(enc(prepare()[-1]))
 
 
 def run():
-    pool,cp,payload=reconstruct_candidate()
     assert not OUT.exists()
+    pool, cp, start, delta, admission = prepare()
     arm=OUT/"candidate"; arm.mkdir(parents=True)
     migration={
       "input_checkpoint_git_blob":"eab082c2db58c6d2e63eacca3584be1181d15736",
@@ -163,23 +212,27 @@ def run():
       "added_state":["exchange_events","contribution_events","exchange_config","relation_builders",
                      "delivery_stride","delivery_counts","work_credit","delivery_events","work_events"],
       "physics_change":False,
-      "reason":"direct checkpoint adapter after Actions failed before step zero"
+      "reason":"typed full checkpoint adapter at zero machine steps"
     }
     (OUT/"migration.json").write_text(json.dumps(migration,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    start=checkpoint_snapshot(pool,"155-start")
+    (OUT/"start-delta.json").write_text(enc(delta)+"\n",encoding="utf-8")
+    (OUT/"preflight.json").write_text(enc(admission)+"\n",encoding="utf-8")
     start_bytes=(json.dumps(start,ensure_ascii=False,sort_keys=True,indent=2)+"\n").encode()
     gz_write(arm/"start.json.gz",start_bytes)
 
     ledgers=list_ledgers(pool); offsets={k:len(v) for k,v in ledgers.items()}
-    attempts=[]
-    with (arm/"states.jsonl.gz").open("wb") as raw:
-      with gzip.GzipFile(filename="",mode="wb",fileobj=raw,compresslevel=9,mtime=0) as z:
-        for t in range(CUT+1,END+1):
-          attempts.append(["attempt",t])
-          pool.step(t)
-          attempts.append(["done",t])
-          z.write((enc([t,ns(pool)])+"\n").encode())
-    gz_write(arm/"attempts.jsonl.gz",("".join(enc(x)+"\n" for x in attempts)).encode())
+    attempt_spool = arm/"attempts.jsonl.partial"
+    with attempt_spool.open("x", encoding="utf-8", buffering=1) as attempts:
+      with (arm/"states.jsonl.gz").open("wb") as raw:
+        with gzip.GzipFile(filename="",mode="wb",fileobj=raw,compresslevel=9,mtime=0) as z:
+          for t in range(CUT+1,END+1):
+            attempts.write(enc(["attempt",t])+"\n")
+            pool.step(t)
+            attempts.write(enc(["done",t])+"\n")
+            z.write((enc([t,ns(pool)])+"\n").encode())
+    gz_write(arm/"attempts.jsonl.gz",attempt_spool.read_bytes())
+    attempt_spool.unlink()
+
 
     ledgers2=list_ledgers(pool)
     events={k:ledgers2[k][offsets.get(k,0):] for k in sorted(ledgers2)}
@@ -194,10 +247,12 @@ def run():
       "end.json":sha256_bytes(end_bytes),
       "events.json.gz":h(arm/"events.json.gz"),
       "migration.json":h(OUT/"migration.json"),
+      "preflight.json":h(OUT/"preflight.json"),
+      "start-delta.json":h(OUT/"start-delta.json"),
       "start.json":sha256_bytes(start_bytes),
       "states.jsonl.gz":h(arm/"states.jsonl.gz")
     }
-    order=["attempts.jsonl","end.json","events.json.gz","migration.json","start.json","states.jsonl.gz"]
+    order=sorted(logical)
     (OUT/"SHA256SUMS").write_text("".join(f"{logical[n]}  {n}\n" for n in order),encoding="utf-8")
 
     births=[e for e in events.get("events",[]) if e[0]=="BIRTH"]

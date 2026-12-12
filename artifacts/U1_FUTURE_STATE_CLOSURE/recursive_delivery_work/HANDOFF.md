@@ -60,3 +60,9 @@ Verifier: `7de4dc8298d2a94d1cdc7211dafebd88b66c4a79`.
 Protocol: `deb6aa9c816f884efe75f21d60dae0ca652c0568`.
 
 The original one-shot authorization is unchanged: one candidate, 3680 steps maximum, no machine retry or horizon extension.
+
+## v3 lossless execution adapter
+
+A reauthorizes the same single execution after the v2 start-serializer blocker was reproduced at zero steps. The exact §138 checkpoint is accessible locally and verifies against the pinned Git blob. v3 uses the existing typed full-checkpoint capture/restore interface, verifies noninterference of the UID-aligned matrix and rebuilds the complete start payload from the original and a JSON delta. It preserves attempt/done rows immediately to disk. No candidate code, input, tick, resource rule, budget or scientific acceptance threshold changed. v3 runner blob `3889e671d71c72d6d79f71298f8e2c88e3198e5e`, verifier blob `0f7a59370c9c1d79e5729eac7563e40a5a493bea`, protocol blob `8a4bfad6c5a692d9424deab0f12a0d6703e438dc`.
+
+The verified archived fixture includes 44 final receipts and 20 qualifying offsite coprime receipts. Frozen code selects the latest qualifying receipt at 25582, 90→49, stride 51. The 25572 86→89 stride-3 receipt also qualifies but does not win. The 7→8 fixture grants no stride. Zero-step input and complete start restoration passed. This updates documentation of the pinned policy; no stride is configured. The one 22566..26245 execution remains the only authorized run.

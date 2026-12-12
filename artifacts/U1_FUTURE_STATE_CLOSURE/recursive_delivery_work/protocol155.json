@@ -1,6 +1,6 @@
 {
   "section": 155,
-  "revision": "v2-direct-checkpoint-adapter",
+  "revision": "v3-lossless-checkpoint-adapter",
   "task": "RECURSIVE-DELIVERY-WORK-RECYCLE",
   "role": "A科研经理",
   "parent_prereg_commit": "4af4b82715df70e1366cf198d135ffb62d8c975a",
@@ -9,8 +9,8 @@
   "authz_id": "A155-ONE-SHOT-PRODUCTIVE-ORGANIZATION",
   "frozen_u1": true,
   "candidate_blob": "cbc1b7be4a32265345d8c2753a63b290381b0594",
-  "runner_blob": "baa952af16eae11233c601e2868333d19ba7083b",
-  "verifier_blob": "7de4dc8298d2a94d1cdc7211dafebd88b66c4a79",
+  "runner_blob": "3889e671d71c72d6d79f71298f8e2c88e3198e5e",
+  "verifier_blob": "0f7a59370c9c1d79e5729eac7563e40a5a493bea",
   "frozen_pool_blob": "3977419428dd35781f2e7ff950044406332961ae",
   "input_checkpoint": {
     "section": 138,
@@ -21,8 +21,14 @@
   "execution_adapter": {
     "changed": true,
     "physics_changed": false,
-    "reason": "GitHub Actions attempts 1 and 2 failed before any job step or preflight; zero §155 machine steps were executed. v2 directly verifies/decodes the sealed checkpoint and migrates only the Python class plus empty candidate state.",
-    "forbidden_feedback": "No §155 machine outcome existed when v2 was frozen."
+    "reason": "v2 start JSON rejects inherited sets and tuple keys before first step. v3 reuses typed restartable checkpoints, checks restoration and migration delta, and records attempt/done before polishing outputs.",
+    "forbidden_feedback": "No machine step existed when v3 was frozen. Candidate code, inputs and scientific budget are identical.",
+    "receipt": {
+      "tick": 25582,
+      "source": 90,
+      "destination": 49,
+      "stride": 51
+    }
   },
   "run": {
     "first_tick": 22566,

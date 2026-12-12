@@ -3,6 +3,10 @@ from __future__ import annotations
 import gzip,hashlib,json,os
 from collections import Counter,defaultdict
 from pathlib import Path
+
+from checkpoint import verify_checkpoint
+from incremental_checkpoint import apply_delta
+from run155 import SOURCE, checkpoint_snapshot, decode, ns, reconstruct_candidate, restore_checkpoint
 P=Path(__file__).resolve().parent; RUN=P/"run155"; ARM=RUN/"candidate"
 CUT,END,CAPACITY,PROGRAM_BASE=22565,26245,3,48
 
@@ -15,11 +19,12 @@ def manifest():
     d={}
     for line in (RUN/"SHA256SUMS").read_text().splitlines():
         h,n=line.split(maxsplit=1);d[n]=h
-    assert set(d)=={"attempts.jsonl","end.json","events.json.gz","migration.json","start.json","states.jsonl.gz"}
+    assert set(d)=={"attempts.jsonl","end.json","events.json.gz","migration.json","preflight.json","start-delta.json","start.json","states.jsonl.gz"}
     assert H(gun(ARM/"attempts.jsonl.gz"))==d["attempts.jsonl"]
     assert H(gun(ARM/"end.json.gz"))==d["end.json"]
     assert H((ARM/"events.json.gz").read_bytes())==d["events.json.gz"]
-    assert H((RUN/"migration.json").read_bytes())==d["migration.json"]
+    for name in ("migration.json","preflight.json","start-delta.json"):
+        assert H((RUN/name).read_bytes())==d[name]
     assert H(gun(ARM/"start.json.gz"))==d["start.json"]
     assert H((ARM/"states.jsonl.gz").read_bytes())==d["states.jsonl.gz"]
     return d
@@ -29,12 +34,26 @@ def main():
     mig=json.loads((RUN/"migration.json").read_text())
     assert mig["input_checkpoint_git_blob"]=="eab082c2db58c6d2e63eacca3584be1181d15736"
     assert mig["cut"]==CUT and mig["physics_change"] is False
+    start = loadgz(ARM/"start.json.gz")
+    end = loadgz(ARM/"end.json.gz")
+    start_payload = verify_checkpoint(start)
+    end_payload = verify_checkpoint(end)
+    old = verify_checkpoint(loadgz(SOURCE))
+    for row in json.loads((RUN/"start-delta.json").read_text()):
+        old = apply_delta(old, row)
+    assert old == start_payload
+    assert start_payload["next_tick"] == CUT+1 and end_payload["next_tick"] == END+1
+    for cp in (start, end):
+        target,_,_ = reconstruct_candidate()
+        restore_checkpoint(target, cp)
+        assert checkpoint_snapshot(target, cp["payload"]["run_id"]) == cp
     attempts=linesgz(ARM/"attempts.jsonl.gz")
     assert len(attempts)==2*(END-CUT)
     for i,t in enumerate(range(CUT+1,END+1)):
         assert attempts[2*i]==["attempt",t] and attempts[2*i+1]==["done",t]
     states=linesgz(ARM/"states.jsonl.gz")
     assert len(states)==END-CUT and [x[0] for x in states]==list(range(CUT+1,END+1))
+    assert ns(target)==states[-1][1]
     events=loadgz(ARM/"events.json.gz")
     trace=events.get("trace",[])
     per=Counter(e["tick"] for e in trace)
@@ -49,7 +68,9 @@ def main():
     delivery=events.get("delivery_events",[])
     grants=[e for e in delivery if e.get("kind")=="grant"]
     seed=next(e for e in grants if e.get("uid")==9 and e.get("origin")=="final_cross_program_relation")
-    assert seed["producer"]==8 and seed["stride"]>0
+    assert (seed["producer"], seed["relation_tick"], seed["source"], seed["destination"], seed["stride"]) == (
+        8, 25582, 90, 49, 51,
+    )
     advances=[e for e in delivery if e.get("kind")=="advance"]
     idx=defaultdict(list)
     for e in trace: idx[(e["tick"],e["uid"])].append(e)
@@ -64,8 +85,7 @@ def main():
     recursive=[e for e in grants if e.get("uid")==10 and e.get("origin")=="completed_delivery_relation"]
     work=events.get("work_events",[])
     spends=[e for e in work if e.get("kind")=="spend" and e.get("executed")]
-    end=json.loads(gun(ARM/"end.json.gz"))
-    end10=next((n for n in end["nodes"] if n[0]==10),None)
+    end10=next((n for n in map(decode,end_payload["nodes"]) if n["uid"]==10),None)
     if b910:
         assert len(paddr)==44 and end10 is not None
         verdict="PRODUCTIVE_RECURSIVE_ORGANIZATION_POSITIVE" if recursive else "PRODUCTIVE_BIRTH_WITHOUT_RELATION_REGRANT"
@@ -83,7 +103,7 @@ def main():
       "delivery":{"advances":len(advances),"child_writes":len(writes),"program_writes":len(pw),"unique_program_addresses":len(paddr),"program_addresses":paddr},
       "postbirth_parent_contributions":events.get("contribution_events",[]),
       "birth_9_to_10":b910,"recursive_relation_grants":recursive,
-      "endpoint_child10_filled":sum(v is not None for v in end10[3]) if end10 else None,
+      "endpoint_child10_filled":sum(v is not None for v in end10["mem"]) if end10 else None,
       "verdict":verdict,
       "boundary":"One engineered fixed meta-law on the preregistered matched historical input; no opening-state generality or autonomous invention claim."
     }

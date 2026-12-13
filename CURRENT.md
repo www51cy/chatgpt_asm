@@ -45,6 +45,9 @@
 
 ## 5. 第九阶段的唯一核心缺口与下一轮决策标准
 
+**§192 A 机制因果实算**　继承远端 d08c0e2 与 §191 同环境完整 57344 起点，匹配一次 11144 拍仅撤销 73 的实际子写交付作用域。65097 首差，旧13条完整出生及73授予保持。控制92格、UID14原生出生、授予83及下一事务消费2次。撤销臂332次原生写、终点9/92，后继出生、再授予、再消费均零。旧机制参与自然接力具有有限因果证据，同类接力与不同机制积累分开验收，9b/10待证，D待审。[实算与裁决](artifacts/U1_FUTURE_STATE_CLOSURE/old_delivery_causal/RESULT192.md)
+
+
 **§176 A 来源相位传递组件（零新增机器拍）**：[真实源码与回归裁决](artifacts/U1_FUTURE_STATE_CLOSURE/native_successor_closure/RESULT176_SOURCE_PHASE.md)，[实算程序](artifacts/U1_FUTURE_STATE_CLOSURE/native_successor_closure/verify176_phase.py)，[证据](artifacts/U1_FUTURE_STATE_CLOSURE/native_successor_closure/evidence176_phase.json)，[逐笔CSV](artifacts/U1_FUTURE_STATE_CLOSURE/native_successor_closure/transfers176_phase.csv)，[独立整机子类](engineering/candidates/u1_source_phase_pool.py)。输入08d04f75，四项依赖Git blob精确核验；新增不指定角色的程序相位选址，仅细化未保留空程序格，保持既有契约优先，真实来源认证与供值，额外查找扫描有成本。Python实际固定90供值回归，90/92与10/10保留，程序43→44而内容47→46，直接改选四次、终态41格不同，来源同相位8/13→7/9（分母变化），严格历史版本程序交付8→8；人工同状态四来源选择52/53/54/83、失认证不改选。源码语法编译过，完整MRO/合法检查点与动态反事实未恢复，无新增整机能力验收；不以程序满格或比例充当机制积累。保留独立构件及阴性边界，不替换§173、不调相位/缺格。CI暂停，D待审，U1冻结、9a维持、9b/10未过；零新机器授权。
 
 **§175 A 限定原件计算（零新增机器拍）**：[实际版本连接及旧新端口组合](artifacts/U1_FUTURE_STATE_CLOSURE/native_successor_closure/RESULT175_ROLE_HISTORY.md)，[复算组件](artifacts/U1_FUTURE_STATE_CLOSURE/native_successor_closure/role_history_join175.py)、[实际派生夹具](artifacts/U1_FUTURE_STATE_CLOSURE/native_successor_closure/fixture175.json)。同一§173历史原件重新解压CRC及68488拍序核验，481→90真实推进；出生44末写材料仅三READ收据38/4/2；34程序供值中20值连续未变、15同时无门提议/原生程序写记录，保守版本候选全部同源64436 ptr6（7源格、8写到程序带、1写到角色格）。另19非保守保持不等于已覆盖。PC4从出生1111到0121实际READ，PC5出生0211 WRITE保留、实际67715→67716共同表达；旧READ PC9已变，不能认作独立机制积累。90行同源址同值15组目标冲突。四语义臂实际夹具复算仅联合成立，非整机消融。停止多步长/历史标签及指定后代补格路线；新构造须有实际旧功能保持与可分离新状态转换共同生产。原件计算在授权接口侧、Python派生夹具实跑，原件版未本地端到端、未恢复合法检查点。冻结U1、CI暂停、D待审、9a有限增强、9b/10未过；零新整机验收和机器运行授权。

@@ -383,3 +383,7 @@ The original §155 Actions run and one infrastructure rerun both failed before a
 ## §176 A 实现来源相位传递组件（限定）
 
 [候选源码和结果](native_successor_closure/RESULT176_SOURCE_PHASE.md) · [实算回归](native_successor_closure/verify176_phase.py) · [证据](native_successor_closure/evidence176_phase.json) · [逐笔CSV](native_successor_closure/transfers176_phase.csv)。精确继承§174/175实际派生数据及两项旧源码；本地Python实际90供值回归，10/10契约与90/92保持，程序43→44但内容47→46，严格历史版本程序交付8→8，无独立加工贡献增量验收。完整MRO未加载、合法检查点未恢复，零机器拍。保留组件与反证边界，不替换§173、不调相位和缺格；无新动态授权。CI暂停、冻结U1、D待审、9b/10未过。
+
+## §176 后整机运行恢复（A工程验收）
+
+[实算程序、回读及裁决](runtime_restore176/RESULT.md) · [实测收据](runtime_restore176/receipt.json)。固定输入00b74baf；公开仓库独立Actions旧/批量版两个4,601,350字节ZIP自动落地，244/244 Git身份通过，44层完整机器加载，开局/终点及92格矩阵非干扰通过。唯一一次原§173轨迹Python实算68488/68488，四原始账本解压逐字节一致、13出生/39生后亲代写/90交付保持；非新候选或新自然演化证据。工具分支修正f89c17a8，科研CI仍暂停。冻结U1、§173保留、§176反证保留、D待审，9a保持、9b/10未过。无新候选运行授权。停止工具专项和重复局部补孔/调步长；后继研究优先既有真实源侧地址组合与目的侧交付游标的可分离贡献及新关系形成。

@@ -420,3 +420,7 @@ A实际解压同一原始账本并核CRC/长度；固定UID4/5/6事务570个PC4 
 ## §160 CAPABILITY-HANDOFF-SUCCESSION — v2固定实算阴性，关闭
 
 [A实算裁决](artifacts/U1_FUTURE_STATE_CLOSURE/capability_handoff_succession/RESULT160.md)、[执行记录](artifacts/U1_FUTURE_STATE_CLOSURE/capability_handoff_succession/EXECUTION160.md)、[机器证据](artifacts/U1_FUTURE_STATE_CLOSURE/capability_handoff_succession/raw_evidence160.json)。v1零拍结构反证保留；v2原四冻结对象未变，远端启动失败后上传§159完整包外层SHA及193成员精确核验，Python3.13.5，22565完整前像恢复，22566..27216单臂4651拍完成。9302尝试完成行、7项原始逻辑SHA及终点完整检查点回读；冻结verifier误把节点行列表当字典，独立零拍读回复算修正版通过，无机器重跑。3679共同节点行完全相同，四次原生出生保持，UID10出生时实际writer receipt及stride47，后22次继承PC3 WRITE均child=-1，156次ALLOC均满拒，expression receipt0、资源交接0、后继实际分配及出生0，容量及实际trace+flow每拍最多3。预注册一级NO_RESOURCE_HANDOFF。真实结构反证：继承DeliveryCursorScopePool仅在已有待生子代的_scope命中后调用_after_slot，而v2将表达收据作为无子满拒后的资源交接前提，导致本历史中先分配才可认证、先认证才可释放的循环。关闭v2，不重跑不扩窗不调参。后续结构义务：真实继承WRITE表达与待生子实际交付消费分离；本轮不批准新候选或新机器计算。U1冻结、§159保留，9a维持，9b/10未证，D待审。完整离线包214项成员SHA与CRC通过，远端报告及逻辑清单先入库，原始gzip和CSV矩阵仍需实际镜像，部分远端交付。工程候选匹配历史非原始开局或自然规则发明。
+
+## §176 后整机运行恢复（A工程验收）
+
+[实算程序、回读及裁决](artifacts/U1_FUTURE_STATE_CLOSURE/runtime_restore176/RESULT.md) · [实测收据](artifacts/U1_FUTURE_STATE_CLOSURE/runtime_restore176/receipt.json)。固定输入00b74baf；公开仓库独立Actions旧/批量版两个4,601,350字节ZIP自动落地，244/244 Git身份通过，44层完整机器加载，开局/终点及92格矩阵非干扰通过。唯一一次原§173轨迹Python实算68488/68488，四原始账本解压逐字节一致、13出生/39生后亲代写/90交付保持；非新候选或新自然演化证据。工具分支修正f89c17a8，科研CI仍暂停。冻结U1、§173保留、§176反证保留、D待审，9a保持、9b/10未过。无新候选运行授权。停止工具专项和重复局部补孔/调步长；后继研究优先既有真实源侧地址组合与目的侧交付游标的可分离贡献及新关系形成。

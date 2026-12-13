@@ -623,3 +623,8 @@ A输入023d3ce6，预注册2d89c22d。继承§191自然历史、§192–194交�
 A输入3f3236af，预注册93e02e19。普通材料的部分writer操作数决定后续合法补全集合，固定既有原生偶数归一化，未增加ISA/供值/槽。单次固定原始开局68488拍全部attempt/done与节点行落盘；首差64625，3863拍不同，候选待生UID13词实际补全5→2→1，出生WRITE raw arg4→8仍同一归一化语义，首12次可见出生身份/时刻/程序保持。UID13晚57拍出生，UID14虽分配但终点仅1/92格未出生；可见出生14→13。局部同语义不是整机功能保持充分条件，不晋升。19项接口测试及零拍复核/重解压一致通过；终点capture/restore/序列化阶段调用超时，缺end/events，不能独立验证原生slot/条件事件与终点未来状态。§198为部分归档，不补跑、不调参、不扩窗。保留冻结U1/§180/§197；9a保持，9b/10未通过。下一对象：整机未来有效状态中的规则功能身份及跨层消费者兼容条件，先依据已有完整检查点提取可反证关系。D待审，CI暂停。
 
 离线现存证据包 ASM_U1_CONTENT_CONDITION_LANGUAGE_198_partial_CORE_v1.zip，8223229字节，172成员，SHA256 4c6459c1058dbe4adde1536905e92977de3f600d857244618cdaa5f9826a036f。Git DNS失败，远端原始三gzip及大派生矩阵/JSON未镜像；不得声称完整入仓。详见[裁决](content_condition_language/RESULT198.md)、[协议](content_condition_language/protocol198.json)、[实算](content_condition_language/run198.py)、[零拍核验](content_condition_language/verify198_partial.py)、[部分词CSV](content_condition_language/word198_partial.csv)、[原件清单](content_condition_language/run198/SHA256SUMS)、[复算](content_condition_language/REPRODUCE198.md)。
+
+
+## §199 跨层功能身份：A 单次匹配反事实预注册
+
+[固定协议](cross_layer_rule_identity/protocol199.json)。继承§198部分词CSV实际出现的两个同归一化WRITE编码与§197完整合法切点，而不是优化编码。以§191完整历史为控制，从§197封存65097拍前检查点恢复（11项原件SHA、48类原账本前缀及前拍节点全等），仅人为替换本次契约实际writer的操作数(1,1)→(2,2)，其他全部pool、RNG、节点字段、输入、MRO相等。D_native相等但编译与其他消费者可能不等价。固定§180物理，复用§191对照，唯一新增后缀3391拍，不搜索、不重跑、不扩窗。验收实际契约形成、归一化WRITE执行、实际写入及后继生产；排除§198出生延迟与新调度的混杂，非自然规则改写。阳性否定该切点局部语义保持充分性；阴性限该历史，不能证明全域等价。无新的整机物理候选，D待审，CI暂停。

@@ -657,3 +657,12 @@ A输入15b99eec，预注册b6058f49。固定原开局68488拍，136976 attempt/d
 
 继承§200完整远端原件。全68488拍实际状态与原生账本对齐，30改变程序自写，20版本有匹配取指；28归一化语义改变，18实际消费。50次后续改写程序（1自写49子写），37笔材料保持到出生和后代取指，32笔第三节点程序写保持到出生和实际取指（UID2→3→4）；仅拍边界值版本和原生记录观察，不冒充精确slot前像或独立因果。此轮不增专用解释器，按全历史三节点见证中最早起源选15358实际自写格57 0→2，使PC2 ALLOC→WRITE；在15359完整恢复点一次还原为0，不抹历史，唯一后缀6773拍，前缀15359拍重建，固定终点22132（含既有UID4→5出生及32实际取指），不重试/扩窗。D待审，CI暂停。协议绑定源及实算census哈希，零其他动态授权。
 [协议](native_recursive_rule_chain/protocol201.json)。
+
+
+## §201 原生自写程序的递归加工链与生产总因果贡献
+
+A输入bbd32e57，预注册28aa4ec1。继承§200完整原件，不增加专用解释器或物理。全68488拍原生版本与取指对齐：30笔改变程序自写，28归一化语义变更，18变更版本实际取指；50笔后继改变程序（1自写49子写），37笔材料保持到子代出生和实际取指，32笔第三节点写保持到出生和实际取指（UID2→3→4）。均实际写事件，非32独立机制；拍边界连续与账本支持但不是完整slot前像。最早起源15358 UID2格57自写0→2，PC2 ALLOC→WRITE；16215该版本写UID3格69，UID3于20007出生、20016执行含该材料的WRITE，20190写UID4格49，UID4于20555出生、20556实际READ，22131 UID5出生。按全量见证最早起源只在15359切点还原该格，保留真实历史及其余完整状态，唯一22132拍（前缀15359、后缀6773）；49类13297条原生前缀及节点一致，起点/干预/终点完整恢复及非干扰、13逻辑原件、44264尝试完成行、1656矩阵行、19接口测试通过。15369实际WRITE0→ALLOC4，撤销臂15408再出现WRITE0；首两完整出生相等，UID3出生20007→21346、UID4与UID5固定窗内消失，UID2/3/4改变子代程序的原生写62/44/44→66/0/0，总出生5→3。撤销终点UID4待生0/92。限定此历史生产总因果贡献，不证独立中介必要性、永久丧失或机器主动撤销。无新物理候选，控制22132终点仅节点行非完整checkpoint。保留冻结U1/§180、§197/199和§200兼容阳性/表达阴性；§201为重点自然原生链及限域因果资产，9a强化、9b/10未通过。关闭专用解释器与局部调参；下一步继承真实原生链，检验旧/新加工机制共同贡献及后代自主再形成而非仅传递，分离自身变化与环境/门写贡献。新预算须另行预注册。D待审，全接口未跑，CI暂停。
+
+离线完整包 ASM_U1_NATIVE_RECURSIVE_RULE_CHAIN_201_complete_CORE_v1.zip，5131157字节，171文件，SHA256 f4f961e3236a37b2ea50bcf33605bcd5996fa0ebe3abf93dac35c56f5e203417，新解压全量链提取与零拍复核一致。通过分段文件读取及Git Blob接口18项本地原件与派生证据全部字节匹配，7项本轮raw均入git。直接控制§200六项原件已在前次提交入库，不重跑补档。
+
+[裁决](native_recursive_rule_chain/RESULT201.md) · [协议](native_recursive_rule_chain/protocol201.json) · [全量提取](native_recursive_rule_chain/extract201.py) · [自然链证据](native_recursive_rule_chain/evidence201.json) · [实算](native_recursive_rule_chain/run201.py) · [零拍核验](native_recursive_rule_chain/verify201.py) · [因果证据](native_recursive_rule_chain/verified201.json) · [链CSV](native_recursive_rule_chain/chains201.csv) · [矩阵](native_recursive_rule_chain/matrix201.csv) · [原件清单](native_recursive_rule_chain/run201/SHA256SUMS) · [复算](native_recursive_rule_chain/REPRODUCE201.md) · [上传清单](native_recursive_rule_chain/archive201.json)。

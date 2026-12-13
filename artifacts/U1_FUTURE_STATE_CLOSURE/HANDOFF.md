@@ -602,3 +602,12 @@ A 审视输入 403a62d，零新增机器拍。继承[自然谱系 CSV](environme
 ## §197 继承内容参与条件形成：A 单次匹配反事实预注册
 
 [固定协议](inherited_condition_formation/protocol197.json)。继承§191自然臂及§196已证条件消费；不再重复65102相等测试撤销。由§196封存status确定祖代写入的writer trit及其65097首次生产契约形成，在同一实际57344检查点及固定输入至68488，仅撤销一次编译输出中的该格，不改变原生内容、ISA、资源、RNG；其保留地址也随之取消，因此不能归因于纯相等谓词。F固定，匹配一次形成输出的反事实，旧自然臂直接复用。验收实际后继程序字、取指、下一分配/交付/出生、旧能力保持，区分既有工程编译器和内生规则形成。固定11144拍（前7753拍重建切点），不搜索、不重跑、不扩窗。若无下一代生产及再表达，不验收9b。独立D待审，CI暂停。
+
+
+## §197 条件形成反事实：后继实际规则改变与完整生产阳性，递归再表达未证
+
+A输入023d3ce6，预注册2d89c22d。继承§191自然历史、§192–194交付/分支因果资产、§195整机功能继承失败及§196限域条件消费因果证据（接纳其独立对抗性审计，不替代D正式签署）。§197不重复65102相等撤销，而在65097首次生产契约编译时一次撤销祖代实际写入的(69,2)一项，同时取消保留资格，非纯谓词干预。固定57344..68487实算11144拍；7753拍前缀重建，首节点差65102，3386拍差，峰值3。首13次完整出生一致、首14身份/时刻一致；UID14实际PC5 WRITE→ALLOC，UID13→14均92次交付，UID14→15交付2→91，67089新增完整出生及步长91，67090实际HALT且无后继生产。五个出生程序字变化，不能归因单PC；人为形成撤销不是自主改写。保留冻结U1/§180和§197因果资产，9a强化，9b/10未通过，停止指定地址、步长、HALT、本谱系调参。下一对象：普通可读写内容控制既有加工机制生效条件的形成与改写，固定原开局验收旧功能、后代形成/使用/再生产及后续实际消费；新动态计算须另行预注册。D待审，CI暂停。
+
+本地原件24/24、两检查点精确恢复及非干扰、1380矩阵格行、19项相关单测通过。全接口103项中11项缺science/U1_PHASE_STATE_CONTRACT.json报错、1跳过、91通过。离线完整包8094669字节，174成员，SHA256 4cd231f2dba71366c92c5ff9dc8f962ead40600acb6121c28087c25b00cb4cc3，重新解压复核通过。Git DNS失败，远端raw仅words.csv 1/7，其他原件及matrix197.csv尚未镜像；不得声称完整入仓，不重跑补档。
+
+[裁决](inherited_condition_formation/RESULT197.md) · [协议](inherited_condition_formation/protocol197.json) · [实算](inherited_condition_formation/run197.py) · [零拍核验](inherited_condition_formation/verify197.py) · [证据](inherited_condition_formation/verified197.json) · [程序字CSV](inherited_condition_formation/run197/words.csv) · [原件清单（待完整镜像）](inherited_condition_formation/run197/SHA256SUMS) · [离线包身份](inherited_condition_formation/archive197.json) · [复算](inherited_condition_formation/REPRODUCE197.md)。

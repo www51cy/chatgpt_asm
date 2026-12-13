@@ -666,3 +666,9 @@ A输入bbd32e57，预注册28aa4ec1。继承§200完整原件，不增加专用�
 离线完整包 ASM_U1_NATIVE_RECURSIVE_RULE_CHAIN_201_complete_CORE_v1.zip，5131157字节，171文件，SHA256 f4f961e3236a37b2ea50bcf33605bcd5996fa0ebe3abf93dac35c56f5e203417，新解压全量链提取与零拍复核一致。通过分段文件读取及Git Blob接口18项本地原件与派生证据全部字节匹配，7项本轮raw均入git。直接控制§200六项原件已在前次提交入库，不重跑补档。
 
 [裁决](native_recursive_rule_chain/RESULT201.md) · [协议](native_recursive_rule_chain/protocol201.json) · [全量提取](native_recursive_rule_chain/extract201.py) · [自然链证据](native_recursive_rule_chain/evidence201.json) · [实算](native_recursive_rule_chain/run201.py) · [零拍核验](native_recursive_rule_chain/verify201.py) · [因果证据](native_recursive_rule_chain/verified201.json) · [链CSV](native_recursive_rule_chain/chains201.csv) · [矩阵](native_recursive_rule_chain/matrix201.csv) · [原件清单](native_recursive_rule_chain/run201/SHA256SUMS) · [复算](native_recursive_rule_chain/REPRODUCE201.md) · [上传清单](native_recursive_rule_chain/archive201.json)。
+
+
+## §202 原生规则共同生产：A 两个固定补充反事实预注册
+
+输入997ff02a。§200/201十三项原件及全自然链重提取一致；新零拍审计发现UID2旧PC5与新PC2连续版本分别41/12笔改变子代程序的实际WRITE（排除同拍指令字变化）。37条遗传消费见证未见继承的完整字版本直接执行改变自身程序的WRITE；不排除间接控制流贡献。旧PC5的原生门写起源10544格68 2→0。复用§201共同检查点15359，不重跑前缀或已有两臂；旧规则格68还原2、双规则格68还原2且格57还原0，各一次6773拍，终点22132，预算13546拍。仅单格历史值还原，不等同完整历史指令前像。固定物理、其他状态不变；检验总因果贡献和交互，非独立中介必要性。D待审；不扩大窗口、不重试、CI暂停。
+[协议](native_rule_coexistence/protocol202.json)。

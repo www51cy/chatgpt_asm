@@ -16,3 +16,11 @@
 仓库架构持续迭代；工程验证、数学结论和自然演化证据分别记账。
 
 当前开发证据在 [Draft PR #1](https://github.com/www51cy/chatgpt_asm/pull/1) 的 engineering/e1-e2-u1-matrix-contract 分支，main尚未合并。新执行者先确认实际分支，再读章程、CURRENT与执行约束。
+
+## 许可
+
+- **代码**：[Apache License 2.0](LICENSE)；版权与归属见 [NOTICE](NOTICE)。
+- **研究数据与证据产物**（如 `artifacts/` 下的账本、CSV/JSON、证据与报告文档）：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)（需署名）。
+
+Copyright 2026 www51cy.
+

@@ -616,3 +616,10 @@ A输入023d3ce6，预注册2d89c22d。继承§191自然历史、§192–194交�
 ## §198 内容形成生效条件：A 固定原开局单次预注册
 
 [协议](content_condition_language/protocol198.json)。继承[§197实证](inherited_condition_formation/verified197.json)中形成条件改变后继程序与出生的因果事实；不再修指定谱系。将旧生产契约的writer操作数两个固定字面等式改为实际普通待生子代材料的可完成关系 A_i(m)={v:存在其余三值使(3a+b)%2=0}，保持其他角色、原生解码与供值、容量及调度层；固定元约束来自现有WRITE归一化。实际WRITE而非观察表决定下一合法值集合；空槽允许0/1/2，写入1则另一格只允许1，写入0/2则另一格允许0/2。既有契约优先匹配顺序/非保留格回退保留；义务调度使用相同合法集合。额外状态仅一次slot内前像与账本；不指定UID/PC/地址/拍，不注入内容、不额外槽。固定§195原始开局迁移仅类及四空比较字段→两空条件字段，同§191输入和容量，68488拍。对照前57344取§195存档（该前缀同§180为既有报告）、后11144取§191。源与runner SHA见协议，预检12原始项与起点精确恢复、16种部分词枚举和禁止非法回退夹具通过。验收条件形成/实际消费/后代取指与生产、旧生产保持及后代重新形成；固定外部关系不等于自主发明元规则。仅一次固定候选运行；异常停，不重跑/调参/扩窗。D待审，CI暂停。
+
+
+## §198 内容形成生效条件：实算旧生产继承阴性，终点归档部分完成
+
+A输入3f3236af，预注册93e02e19。普通材料的部分writer操作数决定后续合法补全集合，固定既有原生偶数归一化，未增加ISA/供值/槽。单次固定原始开局68488拍全部attempt/done与节点行落盘；首差64625，3863拍不同，候选待生UID13词实际补全5→2→1，出生WRITE raw arg4→8仍同一归一化语义，首12次可见出生身份/时刻/程序保持。UID13晚57拍出生，UID14虽分配但终点仅1/92格未出生；可见出生14→13。局部同语义不是整机功能保持充分条件，不晋升。19项接口测试及零拍复核/重解压一致通过；终点capture/restore/序列化阶段调用超时，缺end/events，不能独立验证原生slot/条件事件与终点未来状态。§198为部分归档，不补跑、不调参、不扩窗。保留冻结U1/§180/§197；9a保持，9b/10未通过。下一对象：整机未来有效状态中的规则功能身份及跨层消费者兼容条件，先依据已有完整检查点提取可反证关系。D待审，CI暂停。
+
+离线现存证据包 ASM_U1_CONTENT_CONDITION_LANGUAGE_198_partial_CORE_v1.zip，8223229字节，172成员，SHA256 4c6459c1058dbe4adde1536905e92977de3f600d857244618cdaa5f9826a036f。Git DNS失败，远端原始三gzip及大派生矩阵/JSON未镜像；不得声称完整入仓。详见[裁决](content_condition_language/RESULT198.md)、[协议](content_condition_language/protocol198.json)、[实算](content_condition_language/run198.py)、[零拍核验](content_condition_language/verify198_partial.py)、[部分词CSV](content_condition_language/word198_partial.csv)、[原件清单](content_condition_language/run198/SHA256SUMS)、[复算](content_condition_language/REPRODUCE198.md)。

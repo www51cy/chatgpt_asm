@@ -404,3 +404,8 @@ The original §155 Actions run and one infrastructure rerun both failed before a
 ## §178 PRODUCTIVE-CONTRIBUTION-CARRY — A 单次固定试验授权
 
 继承§173完整开局与已验收原始轨迹，实际复用§177九条CSV并与原生交付核对、276格矩阵Git身份重建、7/7 raw SHA与完整开局/终点恢复、矩阵非干扰、4项checkpoint测试。候选仅将真实§177新令牌消费的差值传入同一合法待生事务的既有delivery_cursor，q'=(q+result-native) mod92；不改冻结U1、不增槽、不直接写材料、不按UID/PC选址、不增永久保护。原有生产角色路由仍可能覆盖该差值，必须分别验收实际carry、后继WRITE材料差、生产及新组织再形成。候选开局236394d6849fe43932cb5cd4db29bae2be5de04d488b60109b44dd629b0a95a4；源码SHA256 8c1de0ead6c31a4598e5ced54316526026ef578e27f0c97f3089aeec7af245ab；runner SHA256 1502c15a39babb26ba7088f7ed51c4f704bbae94cc6b36e8fa5ef59d12f136fe；本地冻结协议SHA256 08afb5d86bd17dae9bbf94e15a20859781002bd2ee3329e1efc1e9ed92839eca。A批准本次唯一原始开局0..68487固定比较，首新令牌前节点偏差、恢复或容量异常、无live节点或输入终点即停；不扩窗不重跑不调参。13出生、39生后亲代写保持单独检查。无独立撤销则不宣称独立因果；D待审，CI暂停，9a保持、9b/10未通过。程序及实际结果后续同节入库；未完成不得结项。
+
+
+## §178 PRODUCTIVE-CONTRIBUTION-CARRY — 跨覆盖材料贡献阳性，新增生产阴性
+
+[实算裁决](productive_contribution_carry/RESULT178.md) · [证据](productive_contribution_carry/evidence178.json) · [回读](productive_contribution_carry/raw_mirror178.json)。输入18701c08d、预注册1f9baf3a、原件提交ebbae8af。单次固定原开局68488/68488拍，40.497秒，峰值3槽；13完整出生和39生后亲代写保持。8次真实形成及carry，67797真实NEXT消费使独立生产游标22→13；67798原生ptr均19且两臂67798/67799完整节点行全等（非完整pool等价），67799同真实供值1，67800真实WRITE目标22→13且两格前像均None、拍末材料不同，首跨覆盖材料差成立；67807实际新令牌75而§177为84。90交付/90格覆盖与10/10角色契约保持，但程序材料43→42、内容47→48、终点41格差异、孔19/50→57/88，无新增出生或有效生产递归；不宣称独立令牌因果，未执行匹配撤销。冻结U1、§173保留、§178保留独立工程候选不升级；关闭继续调游标/地址补孔/扩窗/指定角色保护。后继研究必须让实际加工产物进入功能消费、与已有贡献共同生产并再形成有效组织，不以新地址令牌或材料差计积累。9a保持、9b/10未通过、D待审、CI暂停、零新动态授权。两臂7/7原件清单及136976尝试完成行、完整检查点恢复、矩阵非干扰、4项checkpoint测试和A零拍原始账本复核通过。Bridge v3.7实际原件8/8远端回读的SHA256、大小、Git blob匹配；attempts复用旧§173 gzip（逻辑字节一致），states差异传输后为完整gzip，8项源码/派生结果逐字节回读，旧CSV同blob复用。科研结果与完整原件入库，不以工程归档替代科学验收。

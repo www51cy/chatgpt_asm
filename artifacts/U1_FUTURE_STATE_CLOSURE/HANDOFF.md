@@ -642,3 +642,12 @@ A输入1a3e943d，预注册032c25d4。继承§197完整65097切点与§198实际
 ## §200 并存加工条件：A 固定原开局预注册
 
 [协议](coexisting_branch_condition/protocol200.json)。继承§199跨层功能反证，不再替换生产契约或同义字。既有同址关系BRANCH优先；仅当待生子代当前ptr为空、原active_key有效且最近一次真实READ交付的源址等于ptr、异址目标现值和末次原生WRITE见证一致时，令已有BRANCH比较reg与该真实产物。其余退回原生路径。固定关系 b=(reg-value) mod3=0，不写寄存器结果、不加槽、不注入值、不指定UID/拍/地址。候选仅新日志并复用旧历史，固定原开局、同输入68488拍，§195前缀及§191后缀为控制，12项直接原件及开局精确恢复已通过。验收实际条件消费/控制流、旧生产及再表达；未触发或无生产贡献不晋升。单次，不重跑/调参/扩窗，终点先落盘再恢复核验，CI暂停，D待审。
+
+
+## §200 并存加工条件：整机兼容阳性，新功能自然表达阴性
+
+A输入15b99eec，预注册b6058f49。固定原开局68488拍，136976 attempt/done；候选保留同址关系分支，仅以机器真实READ→WRITE异址产物作有条件回退。全部节点行一致，14完整出生、15分配、1041交付、100原关系分支、48类原账本92191条、终点共有非账本pool字段、节点/RNG全等。新增替代分支0次消费，不证明实际消费时兼容或新增加工功能，不晋升。保留冻结U1、§180、§197/199和§198限定反证。关闭异址触发/同义编码/指定地址与HALT修补；下一对象回归原生可读写程序自身形成、修改、控制及后继再生产，先以真实历史判定可达消费，不再增加专用解释器。9a保持，9b/10未通过。独立D待审，全接口未跑，CI暂停，零新增动态授权。
+
+本轮6项逻辑原件、起止完整恢复及非干扰、552矩阵行、19相关接口测试、离线重解压复核通过（此前实算归档）；离线包 ASM_U1_COEXISTING_BRANCH_CONDITION_200_complete_CORE_v1.zip SHA256 7bc2a2b53717ebf4d4e8b42cc8c42af0d49680ad95979dca3a6739252733f151。本次续执行零机器拍，通过会话文件分段读取→base64→Git Blob精确上传，15项Blob与本地预先封存manifest相等，补齐本轮全部六项原件，原RESULT中未镜像描述保留为当时历史状态。远端直接依赖§195/191的镜像完整性另行核验，不据此宣称全历史已齐。
+
+[裁决](coexisting_branch_condition/RESULT200.md) · [协议](coexisting_branch_condition/protocol200.json) · [实算](coexisting_branch_condition/run200.py) · [复算](coexisting_branch_condition/verify200.py) · [证据](coexisting_branch_condition/verified200.json) · [矩阵](coexisting_branch_condition/matrix200.csv) · [原件清单](coexisting_branch_condition/run200/SHA256SUMS) · [复现](coexisting_branch_condition/REPRODUCE200.md) · [上传清单](coexisting_branch_condition/archive200.json)。

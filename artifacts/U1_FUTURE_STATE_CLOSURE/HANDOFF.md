@@ -399,3 +399,8 @@ The original §155 Actions run and one infrastructure rerun both failed before a
 ### §177 原始件补齐验收（A）
 
 [完整远端raw固定提交](https://github.com/www51cy/chatgpt_asm/tree/8ff5119018d5de2caa66513f1635083cb54ad0ea/artifacts/U1_FUTURE_STATE_CLOSURE/delivery_address_bridge/run177) · [回读收据](delivery_address_bridge/raw_mirror177.json)。本轮将缺失4件单文件gzip（4,052,327字节）全部按本地原件精确Git blob提交；原尝试账本复用§173 gzip，已核验解压逻辑字节与§177真实原件一致。7/7原始清单本地核验；远端8/8文件实际下载字节与相应本地SHA256、大小、Git blob全部一致，清单原字节保持。至此§177完整raw已入库，前述部分交付状态解除。Bridge v3.7继承既有上传准备及CAS；states仅传差异但生成的Git对象为完整原始gzip，非增量文件。零新增机器拍、未改变科学结果或冻结U1；D待审，9a保持、9b/10未通过。科研CI仍暂停，不自动批准新运行。
+
+
+## §178 PRODUCTIVE-CONTRIBUTION-CARRY — A 单次固定试验授权
+
+继承§173完整开局与已验收原始轨迹，实际复用§177九条CSV并与原生交付核对、276格矩阵Git身份重建、7/7 raw SHA与完整开局/终点恢复、矩阵非干扰、4项checkpoint测试。候选仅将真实§177新令牌消费的差值传入同一合法待生事务的既有delivery_cursor，q'=(q+result-native) mod92；不改冻结U1、不增槽、不直接写材料、不按UID/PC选址、不增永久保护。原有生产角色路由仍可能覆盖该差值，必须分别验收实际carry、后继WRITE材料差、生产及新组织再形成。候选开局236394d6849fe43932cb5cd4db29bae2be5de04d488b60109b44dd629b0a95a4；源码SHA256 8c1de0ead6c31a4598e5ced54316526026ef578e27f0c97f3089aeec7af245ab；runner SHA256 1502c15a39babb26ba7088f7ed51c4f704bbae94cc6b36e8fa5ef59d12f136fe；本地冻结协议SHA256 08afb5d86bd17dae9bbf94e15a20859781002bd2ee3329e1efc1e9ed92839eca。A批准本次唯一原始开局0..68487固定比较，首新令牌前节点偏差、恢复或容量异常、无live节点或输入终点即停；不扩窗不重跑不调参。13出生、39生后亲代写保持单独检查。无独立撤销则不宣称独立因果；D待审，CI暂停，9a保持、9b/10未通过。程序及实际结果后续同节入库；未完成不得结项。

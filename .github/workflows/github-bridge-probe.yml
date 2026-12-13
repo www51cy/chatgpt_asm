@@ -8,57 +8,17 @@ permissions:
 jobs:
   snapshot:
     runs-on: ubuntu-latest
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: |
             .github/bridge-request.json
+            .github/bridge-export.py
           sparse-checkout-cone-mode: false
           fetch-depth: 1
-      - name: Export pinned Git objects without executing target code
-        shell: bash
-        run: |
-          python - <<'PY'
-          import hashlib,json,re,subprocess
-          from pathlib import Path,PurePosixPath
-          q=json.loads(Path('.github/bridge-request.json').read_text())
-          sha=q['commit']
-          assert re.fullmatch(r'[a-f0-9]{40}',sha)
-          paths=q.get('paths',[])
-          prefixes=q.get('prefixes',[])
-          def safe(s):
-              p=PurePosixPath(s)
-              return s and str(p)==s and not p.is_absolute() and '\\' not in s and all(x.lower() not in ('..','.git','.bridge-manifest.json') for x in p.parts)
-          assert type(paths) is list and type(prefixes) is list and all(type(x) is str and safe(x) for x in paths+prefixes)
-          assert paths or prefixes
-          cap=q.get('maxBytes',80000000)
-          assert type(cap) is int and 0<cap<=80000000
-          subprocess.run(['git','fetch','--depth=1','--filter=blob:none','origin',sha],check=True)
-          assert subprocess.check_output(['git','rev-parse',sha+'^{commit}']).decode().strip()==sha
-          raw=subprocess.check_output(['git','ls-tree','-r','-z','-l',sha])
-          entries=[]
-          for line in raw.split(b'\0'):
-              if not line: continue
-              meta, name=line.split(b'\t',1)
-              mode,kind,oid,size=meta.decode().split()
-              name=name.decode('utf-8')
-              if name not in paths and not any(name==p or name.startswith(p+'/') for p in prefixes): continue
-              assert safe(name) and kind=='blob' and mode in ('100644','100755')
-              entries.append((name,oid,int(size)))
-          assert entries and all(any(n==p for n,_,_ in entries) for p in paths)
-          assert all(any(n==p or n.startswith(p+'/') for n,_,_ in entries) for p in prefixes)
-          assert sum(s for _,_,s in entries)<=cap
-          out=Path('bridge-out')
-          out.mkdir()
-          (out/'HEAD').write_text(sha+'\n')
-          for name,oid,size in entries:
-              data=subprocess.check_output(['git','cat-file','blob',oid])
-              assert len(data)==size and hashlib.sha1(b'blob '+str(size).encode()+b'\0'+data).hexdigest()==oid
-              p=out/'payload'/name
-              p.parent.mkdir(parents=True,exist_ok=True)
-              p.write_bytes(data)
-          print('exported',len(entries),'files',sum(s for _,_,s in entries),'bytes')
-          PY
+      - name: Export pinned selected Git blobs in batches
+        run: python .github/bridge-export.py
       - uses: actions/upload-artifact@v4
         with:
           name: github-bridge-snapshot

@@ -1,5 +1,5 @@
 # ASM 科研总路线与累积知识（CURRENT）
-更新：2026-12-12 · §173 原始开局实算结项，§174 角色贡献条件投影与经理纠偏结项，§175 旧新端口与材料版本限定计算。唯一当前科学认识与任务入口；完整历史见[§1—57旧CURRENT固定版本](https://github.com/www51cy/chatgpt_asm/blob/e9c01e569ca978ab448579cbac22a5015d9c500c/CURRENT.md)、[详细裁决](decisions/U1_FUTURE_STATE_CLOSURE.md)、[执行约束](AGENTS.md)、[章程](CHARTER.md)。工作分支 engineering/e1-e2-u1-matrix-contract，Draft PR #1 未合并。旧CURRENT 88276字符保留在Git，不再把历史流水账当当前状态。以下是A实际可得范围的首次综合，非全历史重新认证。
+更新：2026-12-13 · §176 来源相位传递候选组件限定实跑，§173 原始开局实算结项，§174 角色贡献条件投影与经理纠偏结项，§175 旧新端口与材料版本限定计算。唯一当前科学认识与任务入口；完整历史见[§1—57旧CURRENT固定版本](https://github.com/www51cy/chatgpt_asm/blob/e9c01e569ca978ab448579cbac22a5015d9c500c/CURRENT.md)、[详细裁决](decisions/U1_FUTURE_STATE_CLOSURE.md)、[执行约束](AGENTS.md)、[章程](CHARTER.md)。工作分支 engineering/e1-e2-u1-matrix-contract，Draft PR #1 未合并。旧CURRENT 88276字符保留在Git，不再把历史流水账当当前状态。以下是A实际可得范围的首次综合，非全历史重新认证。
 
 ## 1. 北极星、当前能力与坐标
 固定元法则、持续输入与资源，规则等于内容；机器自己形成、保持、复用、重组有效加工方式，改变后继生成条件，最终开放进化。先机器后谱系；工程构造→真实计算→科学→数学→继承性工程发展。U1 G14J historical-bootstrap-path-b（source pin 510d1520f）唯一主动冻结基座；L567/D222/G1-C4独立冻结归档、仅明确假设对照。不跨基座/profile拼接，不将冻结视为永远正确。
@@ -44,6 +44,8 @@
 - 保留全部冻结基座、历史原始资产、B/C/D证据和详细裁决；不得在新任务中复制历史大包。未来计算使用明确科学问题所需最小原生入口与证据，身份/预算/必要数据先校准，不能为追求通用完美长期停工，也不能丢核心科学证据。
 
 ## 5. 第九阶段的唯一核心缺口与下一轮决策标准
+
+**§176 A 来源相位传递组件（零新增机器拍）**：[真实源码与回归裁决](artifacts/U1_FUTURE_STATE_CLOSURE/native_successor_closure/RESULT176_SOURCE_PHASE.md)，[实算程序](artifacts/U1_FUTURE_STATE_CLOSURE/native_successor_closure/verify176_phase.py)，[证据](artifacts/U1_FUTURE_STATE_CLOSURE/native_successor_closure/evidence176_phase.json)，[逐笔CSV](artifacts/U1_FUTURE_STATE_CLOSURE/native_successor_closure/transfers176_phase.csv)，[独立整机子类](engineering/candidates/u1_source_phase_pool.py)。输入08d04f75，四项依赖Git blob精确核验；新增不指定角色的程序相位选址，仅细化未保留空程序格，保持既有契约优先，真实来源认证与供值，额外查找扫描有成本。Python实际固定90供值回归，90/92与10/10保留，程序43→44而内容47→46，直接改选四次、终态41格不同，来源同相位8/13→7/9（分母变化），严格历史版本程序交付8→8；人工同状态四来源选择52/53/54/83、失认证不改选。源码语法编译过，完整MRO/合法检查点与动态反事实未恢复，无新增整机能力验收；不以程序满格或比例充当机制积累。保留独立构件及阴性边界，不替换§173、不调相位/缺格。CI暂停，D待审，U1冻结、9a维持、9b/10未过；零新机器授权。
 
 **§175 A 限定原件计算（零新增机器拍）**：[实际版本连接及旧新端口组合](artifacts/U1_FUTURE_STATE_CLOSURE/native_successor_closure/RESULT175_ROLE_HISTORY.md)，[复算组件](artifacts/U1_FUTURE_STATE_CLOSURE/native_successor_closure/role_history_join175.py)、[实际派生夹具](artifacts/U1_FUTURE_STATE_CLOSURE/native_successor_closure/fixture175.json)。同一§173历史原件重新解压CRC及68488拍序核验，481→90真实推进；出生44末写材料仅三READ收据38/4/2；34程序供值中20值连续未变、15同时无门提议/原生程序写记录，保守版本候选全部同源64436 ptr6（7源格、8写到程序带、1写到角色格）。另19非保守保持不等于已覆盖。PC4从出生1111到0121实际READ，PC5出生0211 WRITE保留、实际67715→67716共同表达；旧READ PC9已变，不能认作独立机制积累。90行同源址同值15组目标冲突。四语义臂实际夹具复算仅联合成立，非整机消融。停止多步长/历史标签及指定后代补格路线；新构造须有实际旧功能保持与可分离新状态转换共同生产。原件计算在授权接口侧、Python派生夹具实跑，原件版未本地端到端、未恢复合法检查点。冻结U1、CI暂停、D待审、9a有限增强、9b/10未过；零新整机验收和机器运行授权。
 

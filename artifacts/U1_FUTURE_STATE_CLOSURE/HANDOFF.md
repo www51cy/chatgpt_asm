@@ -379,3 +379,7 @@ The original §155 Actions run and one infrastructure rerun both failed before a
 ## §175 A 限定原件计算
 
 [结果](native_successor_closure/RESULT175_ROLE_HISTORY.md) · [组件](native_successor_closure/role_history_join175.py) · [夹具](native_successor_closure/fixture175.json)。同§173历史材料版本跨代对齐，44格末写仅三READ源；15条保守版本再用全部同一个旧READ。旧WRITE与新READ实际共同表达但旧READ角色被替换；四语义臂为组件而非合法动态消融。停止重复多步长/补格；新构造须有可分离新旧有效转换与共同生产。冻结U1、CI暂停、D待审，9a有限增强，9b/10未通过。零新增机器拍，无新整机或运行授权。
+
+## §176 A 实现来源相位传递组件（限定）
+
+[候选源码和结果](native_successor_closure/RESULT176_SOURCE_PHASE.md) · [实算回归](native_successor_closure/verify176_phase.py) · [证据](native_successor_closure/evidence176_phase.json) · [逐笔CSV](native_successor_closure/transfers176_phase.csv)。精确继承§174/175实际派生数据及两项旧源码；本地Python实际90供值回归，10/10契约与90/92保持，程序43→44但内容47→46，严格历史版本程序交付8→8，无独立加工贡献增量验收。完整MRO未加载、合法检查点未恢复，零机器拍。保留组件与反证边界，不替换§173、不调相位和缺格；无新动态授权。CI暂停、冻结U1、D待审、9b/10未过。

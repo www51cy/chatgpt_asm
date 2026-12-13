@@ -637,3 +637,8 @@ A输入1a3e943d，预注册032c25d4。继承§197完整65097切点与§198实际
 17项直接原始SHA、6782尝试完成行、资源槽/驻留峰值3、原切点/干预起点/两臂终点精确恢复及非干扰、48类终点账本交叉、2116矩阵格行、19项相关单测和离线包重解压复核通过。全接口未跑。离线完整包 ASM_U1_CROSS_LAYER_RULE_IDENTITY_199_complete_CORE_v1.zip，6081292字节，172成员，171成员SHA，SHA256 83b5130dd89b340bc978ecfa84c8a93c3c35a9d9ac9c0e5c80a81d03c79ffcc6。公共Git DNS实测失败，远端原件仅status.json 1/6，五件gzip及matrix199.csv未镜像；不得声称完整入仓，不重跑补档。
 
 [裁决](cross_layer_rule_identity/RESULT199.md) · [协议](cross_layer_rule_identity/protocol199.json) · [实算](cross_layer_rule_identity/run199.py) · [零拍核验](cross_layer_rule_identity/verify199.py) · [证据](cross_layer_rule_identity/verified199.json) · [因果链CSV](cross_layer_rule_identity/chain199.csv) · [原件清单（待完整镜像）](cross_layer_rule_identity/run199/SHA256SUMS) · [离线包身份](cross_layer_rule_identity/archive199.json) · [复算](cross_layer_rule_identity/REPRODUCE199.md)。
+
+
+## §200 并存加工条件：A 固定原开局预注册
+
+[协议](coexisting_branch_condition/protocol200.json)。继承§199跨层功能反证，不再替换生产契约或同义字。既有同址关系BRANCH优先；仅当待生子代当前ptr为空、原active_key有效且最近一次真实READ交付的源址等于ptr、异址目标现值和末次原生WRITE见证一致时，令已有BRANCH比较reg与该真实产物。其余退回原生路径。固定关系 b=(reg-value) mod3=0，不写寄存器结果、不加槽、不注入值、不指定UID/拍/地址。候选仅新日志并复用旧历史，固定原开局、同输入68488拍，§195前缀及§191后缀为控制，12项直接原件及开局精确恢复已通过。验收实际条件消费/控制流、旧生产及再表达；未触发或无生产贡献不晋升。单次，不重跑/调参/扩窗，终点先落盘再恢复核验，CI暂停，D待审。

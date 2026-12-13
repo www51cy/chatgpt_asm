@@ -651,3 +651,9 @@ A输入15b99eec，预注册b6058f49。固定原开局68488拍，136976 attempt/d
 本轮6项逻辑原件、起止完整恢复及非干扰、552矩阵行、19相关接口测试、离线重解压复核通过（此前实算归档）；离线包 ASM_U1_COEXISTING_BRANCH_CONDITION_200_complete_CORE_v1.zip SHA256 7bc2a2b53717ebf4d4e8b42cc8c42af0d49680ad95979dca3a6739252733f151。本次续执行零机器拍，通过会话文件分段读取→base64→Git Blob精确上传，15项Blob与本地预先封存manifest相等，补齐本轮全部六项原件，原RESULT中未镜像描述保留为当时历史状态。远端直接依赖§195/191的镜像完整性另行核验，不据此宣称全历史已齐。
 
 [裁决](coexisting_branch_condition/RESULT200.md) · [协议](coexisting_branch_condition/protocol200.json) · [实算](coexisting_branch_condition/run200.py) · [复算](coexisting_branch_condition/verify200.py) · [证据](coexisting_branch_condition/verified200.json) · [矩阵](coexisting_branch_condition/matrix200.csv) · [原件清单](coexisting_branch_condition/run200/SHA256SUMS) · [复现](coexisting_branch_condition/REPRODUCE200.md) · [上传清单](coexisting_branch_condition/archive200.json)。
+
+
+## §201 原生递归程序链：A 单次匹配反事实预注册
+
+继承§200完整远端原件。全68488拍实际状态与原生账本对齐，30改变程序自写，20版本有匹配取指；28归一化语义改变，18实际消费。50次后续改写程序（1自写49子写），37笔材料保持到出生和后代取指，32笔第三节点程序写保持到出生和实际取指（UID2→3→4）；仅拍边界值版本和原生记录观察，不冒充精确slot前像或独立因果。此轮不增专用解释器，按全历史三节点见证中最早起源选15358实际自写格57 0→2，使PC2 ALLOC→WRITE；在15359完整恢复点一次还原为0，不抹历史，唯一后缀6773拍，前缀15359拍重建，固定终点22132（含既有UID4→5出生及32实际取指），不重试/扩窗。D待审，CI暂停。协议绑定源及实算census哈希，零其他动态授权。
+[协议](native_recursive_rule_chain/protocol201.json)。

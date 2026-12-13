@@ -1,0 +1,195 @@
+{
+  "attempt_done_rows": 8092,
+  "common_steps": 794,
+  "arm_steps": 813,
+  "checkpoint_restore": "PASS",
+  "matrix_noninterference": "PASS",
+  "keep_rows_and_six_ledgers": "PASS",
+  "roles": [
+    {
+      "tick": 25356,
+      "address": 48,
+      "old_word": [
+        7,
+        3
+      ],
+      "new_word": [
+        1,
+        3
+      ]
+    },
+    {
+      "tick": 25366,
+      "address": 52,
+      "old_word": [
+        6,
+        6
+      ],
+      "new_word": [
+        0,
+        6
+      ]
+    }
+  ],
+  "old_read7_present_at_birth": true,
+  "arms": {
+    "11": {
+      "births": [
+        [
+          "BIRTH",
+          25793,
+          8,
+          9,
+          9
+        ],
+        [
+          "BIRTH",
+          26182,
+          9,
+          10,
+          10
+        ]
+      ],
+      "child9_coverage": 92,
+      "child9_content": 48,
+      "child9_program": 44,
+      "changed_program_selfwrites": 0,
+      "certified_old_read7_to_child9": 22,
+      "certified_new_read0_to_self8": 38,
+      "uid8_slots": 434,
+      "deliveries_9_10": 92,
+      "grants": [
+        {
+          "destination": 49,
+          "kind": "grant",
+          "origin": "final_cross_program_relation",
+          "producer": 8,
+          "relation_tick": 25582,
+          "source": 90,
+          "state_cost": "one stride token",
+          "stride": 51,
+          "tick": 25793,
+          "uid": 9
+        },
+        {
+          "destination": 53,
+          "kind": "grant",
+          "origin": "final_cross_program_relation",
+          "producer": 9,
+          "relation_tick": 26177,
+          "source": 6,
+          "state_cost": "one stride token",
+          "stride": 47,
+          "tick": 26182,
+          "uid": 10
+        }
+      ]
+    },
+    "01": {
+      "births": [],
+      "child9_coverage": 43,
+      "child9_content": 16,
+      "child9_program": 27,
+      "changed_program_selfwrites": 10,
+      "certified_old_read7_to_child9": 16,
+      "certified_new_read0_to_self8": 0,
+      "uid8_slots": 130,
+      "deliveries_9_10": 0,
+      "grants": [],
+      "first_slot_difference": [
+        {
+          "arg": 3,
+          "child": 9,
+          "op": 1,
+          "pc": 0,
+          "ptr": 54,
+          "reg": 0,
+          "tick": 25374,
+          "uid": 8
+        },
+        {
+          "arg": 3,
+          "fault": false,
+          "next_pc": 4,
+          "next_ptr": 54,
+          "op": 7,
+          "pc": 0,
+          "ptr": 54,
+          "tick": 25374,
+          "uid": 8
+        }
+      ]
+    },
+    "10": {
+      "births": [],
+      "child9_coverage": 41,
+      "child9_content": 16,
+      "child9_program": 25,
+      "changed_program_selfwrites": 8,
+      "certified_old_read7_to_child9": 12,
+      "certified_new_read0_to_self8": 0,
+      "uid8_slots": 125,
+      "deliveries_9_10": 0,
+      "grants": [],
+      "first_slot_difference": [
+        {
+          "arg": 0,
+          "child": 9,
+          "op": 2,
+          "pc": 8,
+          "ptr": 52,
+          "reg": 0,
+          "tick": 25371,
+          "uid": 8
+        },
+        {
+          "arg": 0,
+          "child": 9,
+          "op": 2,
+          "pc": 8,
+          "ptr": 52,
+          "reg": 2,
+          "tick": 25371,
+          "uid": 8
+        }
+      ]
+    },
+    "00": {
+      "births": [],
+      "child9_coverage": 39,
+      "child9_content": 16,
+      "child9_program": 23,
+      "changed_program_selfwrites": 16,
+      "certified_old_read7_to_child9": 9,
+      "certified_new_read0_to_self8": 0,
+      "uid8_slots": 813,
+      "deliveries_9_10": 0,
+      "grants": [],
+      "first_slot_difference": [
+        {
+          "arg": 0,
+          "child": 9,
+          "op": 2,
+          "pc": 8,
+          "ptr": 52,
+          "reg": 0,
+          "tick": 25371,
+          "uid": 8
+        },
+        {
+          "arg": 0,
+          "child": 9,
+          "op": 2,
+          "pc": 8,
+          "ptr": 52,
+          "reg": 2,
+          "tick": 25371,
+          "uid": 8
+        }
+      ]
+    }
+  },
+  "birth_count_interaction": 2,
+  "child9_coverage_interaction": 47,
+  "scope": "One-time two-trit post-history intervention. Both content values are necessary conditional on this cut and realized fixed window; role-specific mediation not isolated because trits are also data. No claim of independent D or original-opening new machine."
+}

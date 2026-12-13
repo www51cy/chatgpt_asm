@@ -611,3 +611,8 @@ A输入023d3ce6，预注册2d89c22d。继承§191自然历史、§192–194交�
 本地原件24/24、两检查点精确恢复及非干扰、1380矩阵格行、19项相关单测通过。全接口103项中11项缺science/U1_PHASE_STATE_CONTRACT.json报错、1跳过、91通过。离线完整包8094669字节，174成员，SHA256 4cd231f2dba71366c92c5ff9dc8f962ead40600acb6121c28087c25b00cb4cc3，重新解压复核通过。Git DNS失败，远端raw仅words.csv 1/7，其他原件及matrix197.csv尚未镜像；不得声称完整入仓，不重跑补档。
 
 [裁决](inherited_condition_formation/RESULT197.md) · [协议](inherited_condition_formation/protocol197.json) · [实算](inherited_condition_formation/run197.py) · [零拍核验](inherited_condition_formation/verify197.py) · [证据](inherited_condition_formation/verified197.json) · [程序字CSV](inherited_condition_formation/run197/words.csv) · [原件清单（待完整镜像）](inherited_condition_formation/run197/SHA256SUMS) · [离线包身份](inherited_condition_formation/archive197.json) · [复算](inherited_condition_formation/REPRODUCE197.md)。
+
+
+## §198 内容形成生效条件：A 固定原开局单次预注册
+
+[协议](content_condition_language/protocol198.json)。继承[§197实证](inherited_condition_formation/verified197.json)中形成条件改变后继程序与出生的因果事实；不再修指定谱系。将旧生产契约的writer操作数两个固定字面等式改为实际普通待生子代材料的可完成关系 A_i(m)={v:存在其余三值使(3a+b)%2=0}，保持其他角色、原生解码与供值、容量及调度层；固定元约束来自现有WRITE归一化。实际WRITE而非观察表决定下一合法值集合；空槽允许0/1/2，写入1则另一格只允许1，写入0/2则另一格允许0/2。既有契约优先匹配顺序/非保留格回退保留；义务调度使用相同合法集合。额外状态仅一次slot内前像与账本；不指定UID/PC/地址/拍，不注入内容、不额外槽。固定§195原始开局迁移仅类及四空比较字段→两空条件字段，同§191输入和容量，68488拍。对照前57344取§195存档（该前缀同§180为既有报告）、后11144取§191。源与runner SHA见协议，预检12原始项与起点精确恢复、16种部分词枚举和禁止非法回退夹具通过。验收条件形成/实际消费/后代取指与生产、旧生产保持及后代重新形成；固定外部关系不等于自主发明元规则。仅一次固定候选运行；异常停，不重跑/调参/扩窗。D待审，CI暂停。

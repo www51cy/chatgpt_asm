@@ -74,7 +74,7 @@ def prepare():
     with (REFERENCE / 'chain191.csv').open() as stream:
         first, second, third = list(csv.DictReader(stream))
     pair = [int(first[k]) for k in ('parent', 'child')]
-    assert int(first['child']) == pair[0] and int(second['child']) == int(third['parent'])
+    assert int(second['parent']) == pair[1] and int(second['child']) == int(third['parent'])
     events = load(RAW / 'events.json.gz')
     advances = [e for e in events['delivery_events'] if e['kind'] == 'advance' and e['pair'] == pair]
     assert len(advances) == int(first['advances'])

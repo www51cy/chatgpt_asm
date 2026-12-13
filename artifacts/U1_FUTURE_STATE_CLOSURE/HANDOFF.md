@@ -391,3 +391,7 @@ The original §155 Actions run and one infrastructure rerun both failed before a
 ## §177 A 单次候选准入：交付关系→已有源侧地址组合
 
 继承固定§173原开局完整复算（68,488拍）、§174 90条投影CSV、§175 34条来源夹具与§176 90条回归CSV，实际本地交叉对齐通过；复用数学D1/D2和原生NEXT消费端。真实联合事件67793/67933；前一实际交付 a→(a+s)%92 与下一真实异址程序供值写入同一后继目标时，在原有合法active_key且原令牌空闲的条件下形成已有地址令牌(t,address)，原消费者 NEXT 仍计算 (native+address)%92。无指定UID、补格、增槽、预装令牌或修改冻结U1。新候选显式改变生成守卫，是工程发展，不声称机器发明元法则。前置程序 SHA256 09540b3867181691ba8f176b0153eef2da02ee587994671584742d0e16bba314；开局 672451116433c80754e45e973086d9a5e42431f8256e8d1872fe49e443586fe5，原输入 SHA256 12d8a9194bc40351f4f2e504613622b84c18d55c6af76be77887d4de21b59b93，原始材料及完整恢复非干扰前检PASS。[协议](delivery_address_bridge/protocol177.json) [源码](../../engineering/candidates/u1_delivery_address_bridge.py)。A仅批准单次0..68487固定整机比较；首形成前偏离、容量或恢复不合格即停，不扩窗不调参。13出生、39生后亲代写保持、真实新令牌消费、生产/再形成分别验收；因果独立性需后续合法对照，D待审。科研CI暂停，原§173及冻结U1保持。
+
+## §177 DELIVERY-ADDRESS-BRIDGE — 新关系形成/消费阳性，生产增量阴性
+
+[A实算裁决](delivery_address_bridge/RESULT177.md) · [实算程序](delivery_address_bridge/run177.py) · [CSV](delivery_address_bridge/bridge177.csv) · [矩阵](delivery_address_bridge/matrix177.json) · [重置反证](delivery_address_bridge/washout177.json)。预注册c38ade82，原开局一次68488拍完成，峰值3槽；13完整出生、39生后亲代写、90真实交付保持；9新增地址令牌实际形成且9次消费，首形成67796、首差67797。8次源侧ptr差异被内容型NEXT重置，最后一次终点ptr15→64但无后继供值；全部交付/来源账本及三驻留92格材料相同，UID14仍90/92、无新出生。保留独立工程候选及重置反证，不升级§173；停止增加地址组合次数、补孔、调步长和扩窗，下一构造必须有跨覆盖的真实生产消费路径，不能以形成或消费计数替代生产贡献。9a保持、9b/10未过，U1冻结、CI暂停、D待审，零新动态授权。完整离线包268成员SHA/CRC通过；远端派生证据、程序、清单已入库，四新gzip未镜像，部分远端交付，未声明完整。

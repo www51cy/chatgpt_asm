@@ -628,3 +628,12 @@ A输入3f3236af，预注册93e02e19。普通材料的部分writer操作数决定
 ## §199 跨层功能身份：A 单次匹配反事实预注册
 
 [固定协议](cross_layer_rule_identity/protocol199.json)。继承§198部分词CSV实际出现的两个同归一化WRITE编码与§197完整合法切点，而不是优化编码。以§191完整历史为控制，从§197封存65097拍前检查点恢复（11项原件SHA、48类原账本前缀及前拍节点全等），仅人为替换本次契约实际writer的操作数(1,1)→(2,2)，其他全部pool、RNG、节点字段、输入、MRO相等。D_native相等但编译与其他消费者可能不等价。固定§180物理，复用§191对照，唯一新增后缀3391拍，不搜索、不重跑、不扩窗。验收实际契约形成、归一化WRITE执行、实际写入及后继生产；排除§198出生延迟与新调度的混杂，非自然规则改写。阳性否定该切点局部语义保持充分性；阴性限该历史，不能证明全域等价。无新的整机物理候选，D待审，CI暂停。
+
+
+## §199 跨层规则功能身份：归一化同义字的匹配反事实
+
+A输入1a3e943d，预注册032c25d4。继承§197完整65097切点与§198实际词CSV，原§180物理、环境和其它完整状态不变，只人为将已有writer操作数(1,1)→(2,2)，raw arg4/8均归一化WRITE0。11项起点/控制原件、48类原账本前缀及前拍节点核验；唯一3391拍实际完成。65097原生WRITE全等，但实际生产契约70/71预期1→2。65135首个非直接干预节点差，同供值2、同前次推进目标46，实际WRITE址46→70，真实production_destination由上一拍共同待生内存与契约复算一致；不是完整槽前像或独立中介消融。首13次完整出生相等，两臂UID13→14均92/92交付、10/10角色、同授83；UID14出生65719→65598，程序差20格，首PC0 BRANCH2→JUMP1；14完整出生各自保持，但后继ALLOC记录70→175、成功分配1→0、交付2→0。两臂均无UID15出生，未证永久丧失或单PC独立归因。此为单历史因果反证：局部归一化语义、角色满足和授予均非后继生产保持充分条件。冻结U1/§180/§197保留，§198限定部分证据保留，不晋升。关闭同义字替换与地址/步长/HALT修补；下一构造应避免新条件强制替换旧生产通道，探索普通内容形成、选择和消费的并存加工条件，固定原开局验收旧生产及新功能再表达。9a保持、9b/10未通过。D待审，CI暂停，零新增动态授权。
+
+17项直接原始SHA、6782尝试完成行、资源槽/驻留峰值3、原切点/干预起点/两臂终点精确恢复及非干扰、48类终点账本交叉、2116矩阵格行、19项相关单测和离线包重解压复核通过。全接口未跑。离线完整包 ASM_U1_CROSS_LAYER_RULE_IDENTITY_199_complete_CORE_v1.zip，6081292字节，172成员，171成员SHA，SHA256 83b5130dd89b340bc978ecfa84c8a93c3c35a9d9ac9c0e5c80a81d03c79ffcc6。公共Git DNS实测失败，远端原件仅status.json 1/6，五件gzip及matrix199.csv未镜像；不得声称完整入仓，不重跑补档。
+
+[裁决](cross_layer_rule_identity/RESULT199.md) · [协议](cross_layer_rule_identity/protocol199.json) · [实算](cross_layer_rule_identity/run199.py) · [零拍核验](cross_layer_rule_identity/verify199.py) · [证据](cross_layer_rule_identity/verified199.json) · [因果链CSV](cross_layer_rule_identity/chain199.csv) · [原件清单（待完整镜像）](cross_layer_rule_identity/run199/SHA256SUMS) · [离线包身份](cross_layer_rule_identity/archive199.json) · [复算](cross_layer_rule_identity/REPRODUCE199.md)。

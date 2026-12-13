@@ -9,3 +9,7 @@
 保留独立候选及形成桥与控制重置反证；不升级§173主候选。9a保持、9b/10未通过，D待审。关闭继续增加组合次数、补孔、步长、扩窗、时机搜索。下一构造必要条件：旧关系产物在覆盖之前有实际改变生产输入的消费者，或写入跨覆盖保持且可再生成的真实状态；原有能力保持、生产及第二次递归生成仍待验收。不预装功能，不按UID或PC特判。零新动态授权。
 
 完整离线包 ASM_U1_DELIVERY_ADDRESS_BRIDGE_177_complete_v1.zip，8484681字节，268成员含校验清单，SHA256 c270943cdeeee77ed0cfb5d723cda22b99b5a596ea71074a0bc744a210d9680d，全部成员SHA及CRC通过。两臂原件7/7清单本地验算。远端部分交付：本次程序、派生CSV/矩阵/JSON、preflight、status、SHA256SUMS入库；attempts的逻辑字节与旧§173相同，可复用旧blob，另外四件新gzip（start/end/states/events）暂未远端镜像，禁止标完整远端验收。离线包含实际全量新原件；待实际回读才能宣布远端完整。复算须先从固定输入版本恢复已验证scope及原§173原始件，并将 native_successor_closure 中的 projection174.csv、fixture175.json、transfers176_phase.csv、evidence176_phase.json 原字节放入本节目录（离线包已含，git不复制历史原件）。使用Python3.13.5与 PYTHONPATH=.:engineering/interfaces:bases/U1/G14J/source，运行 run177.py（输出目录不得已存在），随后 audit177.py、washout177.py。已有证据无需新拍；复算须另行明确授权。
+
+### §177 原始件补齐验收（A）
+
+[完整远端raw固定提交](https://github.com/www51cy/chatgpt_asm/tree/8ff5119018d5de2caa66513f1635083cb54ad0ea/artifacts/U1_FUTURE_STATE_CLOSURE/delivery_address_bridge/run177) · [回读收据](raw_mirror177.json)。本轮将缺失4件单文件gzip（4,052,327字节）全部按本地原件精确Git blob提交；原尝试账本复用§173 gzip，已核验解压逻辑字节与§177真实原件一致。7/7原始清单本地核验；远端8/8文件实际下载字节与相应本地SHA256、大小、Git blob全部一致，清单原字节保持。至此§177完整raw已入库，前述部分交付状态解除。Bridge v3.7继承既有上传准备及CAS；states仅传差异但生成的Git对象为完整原始gzip，非增量文件。零新增机器拍、未改变科学结果或冻结U1；D待审，9a保持、9b/10未通过。科研CI仍暂停，不自动批准新运行。

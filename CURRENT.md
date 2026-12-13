@@ -428,3 +428,7 @@ A实际解压同一原始账本并核CRC/长度；固定UID4/5/6事务570个PC4 
 ## §177 DELIVERY-ADDRESS-BRIDGE — 新关系形成/消费阳性，生产增量阴性
 
 [A实算裁决](artifacts/U1_FUTURE_STATE_CLOSURE/delivery_address_bridge/RESULT177.md) · [实算程序](artifacts/U1_FUTURE_STATE_CLOSURE/delivery_address_bridge/run177.py) · [CSV](artifacts/U1_FUTURE_STATE_CLOSURE/delivery_address_bridge/bridge177.csv) · [矩阵](artifacts/U1_FUTURE_STATE_CLOSURE/delivery_address_bridge/matrix177.json) · [重置反证](artifacts/U1_FUTURE_STATE_CLOSURE/delivery_address_bridge/washout177.json)。预注册c38ade82，原开局一次68488拍完成，峰值3槽；13完整出生、39生后亲代写、90真实交付保持；9新增地址令牌实际形成且9次消费，首形成67796、首差67797。8次源侧ptr差异被内容型NEXT重置，最后一次终点ptr15→64但无后继供值；全部交付/来源账本及三驻留92格材料相同，UID14仍90/92、无新出生。保留独立工程候选及重置反证，不升级§173；停止增加地址组合次数、补孔、调步长和扩窗，下一构造必须有跨覆盖的真实生产消费路径，不能以形成或消费计数替代生产贡献。9a保持、9b/10未过，U1冻结、CI暂停、D待审，零新动态授权。完整离线包268成员SHA/CRC通过；远端派生证据、程序、清单已入库，四新gzip未镜像，部分远端交付，未声明完整。
+
+### §177 原始件补齐验收（A）
+
+[完整远端raw固定提交](https://github.com/www51cy/chatgpt_asm/tree/8ff5119018d5de2caa66513f1635083cb54ad0ea/artifacts/U1_FUTURE_STATE_CLOSURE/delivery_address_bridge/run177) · [回读收据](artifacts/U1_FUTURE_STATE_CLOSURE/delivery_address_bridge/raw_mirror177.json)。本轮将缺失4件单文件gzip（4,052,327字节）全部按本地原件精确Git blob提交；原尝试账本复用§173 gzip，已核验解压逻辑字节与§177真实原件一致。7/7原始清单本地核验；远端8/8文件实际下载字节与相应本地SHA256、大小、Git blob全部一致，清单原字节保持。至此§177完整raw已入库，前述部分交付状态解除。Bridge v3.7继承既有上传准备及CAS；states仅传差异但生成的Git对象为完整原始gzip，非增量文件。零新增机器拍、未改变科学结果或冻结U1；D待审，9a保持、9b/10未通过。科研CI仍暂停，不自动批准新运行。

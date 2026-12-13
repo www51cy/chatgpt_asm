@@ -1,0 +1,76 @@
+{
+  "section": 177,
+  "kind": "raw archive completion; no new machine dynamics",
+  "bridge": "v3.7 inherited push preparation + exact Git blob stage and CAS, scoped byte reuse for states",
+  "source_commit": "c505406a2b5bf4c55261bd041e84d55ed6bce128",
+  "raw_commit": "8ff5119018d5de2caa66513f1635083cb54ad0ea",
+  "raw_tree": "002212fdd15b8bba6538f9e6ea1ba7ca4b4ae08c",
+  "local_original_manifest_checks": "7/7 PASS",
+  "remote_readback": "8/8 complete file byte SHA256 checked against local; all Git blob and lengths checked",
+  "verified": [
+    {
+      "name": "start.json.gz",
+      "bytes": 13214,
+      "blob": "e75115a620a0d25b5f66f85d31e5b0575103028e",
+      "sha256": "da23dafb4137a008994fb983e9ede50865c22412028b9b1550d3d97e0ed03339"
+    },
+    {
+      "name": "end.json.gz",
+      "bytes": 693051,
+      "blob": "c11e0ef38798b5d011fba6e3f346f4f9b836680d",
+      "sha256": "8b8aeba311062979730c237b41575291429b382f8ff3c98bea7bc627687de5f6"
+    },
+    {
+      "name": "events.json.gz",
+      "bytes": 665735,
+      "blob": "ee9ae26a3d0efed2dcec1967bf6a992756fc8267",
+      "sha256": "8dd445c2df1ef041aba28fafdd5829abe5f13a0466ab30360771b063aa509c2d"
+    },
+    {
+      "name": "states.jsonl.gz",
+      "bytes": 2680327,
+      "blob": "2af1dde65f00241290c40268bae94e175c826db2",
+      "sha256": "0988540522675e2e10888e4931cc7d8f0729902d53b648cc8719cca1c06c6c51"
+    },
+    {
+      "name": "attempts.jsonl.gz",
+      "bytes": 323797,
+      "blob": "60074d8be59592b2e26e996217499c6928069f6c",
+      "sha256": "5b4d307b1feff855c06ac7e9900ef8b440bb4cb2777dd390e80dc36a2028da75"
+    },
+    {
+      "name": "preflight.json",
+      "bytes": 4273,
+      "blob": "aefb8ec3a94f59858062a869d87144621cddd54e",
+      "sha256": "3b35d4ff73f705f55059de8d4b5b1365fd6c95fdfafbc33d693da9c4bee34dcb"
+    },
+    {
+      "name": "status.json",
+      "bytes": 545,
+      "blob": "9a3fa72ac3799d345f39d4edc8fcd9f153738340",
+      "sha256": "61521235383f2ee3598af25a2539b97fe2ad7785844e716ab9fde233bf32da82"
+    },
+    {
+      "name": "SHA256SUMS",
+      "bytes": 555,
+      "blob": "b2de32517953740c102a98aca5899ed6f423c51e",
+      "sha256": "6bf059c0fb72ce0aa5e841611072241a937505708a69b78f8ae7d08aa19241cf"
+    }
+  ],
+  "attempts": "reused §173 gzip; decompressed bytes verified identical to actual §177 attempts and original-name SHA256",
+  "states_transfer": {
+    "old_blob": "0231ca8dcf2550e15d2275e5992cfc162b671788",
+    "reuse_byte_interval": [
+      24,
+      2650275
+    ],
+    "interval_semantics": "half-open",
+    "transferred_base64_chars": 40104,
+    "final_blob_exact": true
+  },
+  "new_raw_bytes": 4052327,
+  "total_stored_bytes": 4381497,
+  "steps_executed": 0,
+  "independent_science_audit": "pending",
+  "status": "RAW_MIRROR_VERIFIED"
+}

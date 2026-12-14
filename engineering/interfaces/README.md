@@ -38,3 +38,9 @@ Run all interface tests from this directory:
 ```bash
 python -m unittest -v test_state_matrix.py test_checkpoint.py test_streaming_transitions.py test_incremental_checkpoint.py
 ```
+
+## §205 production projections (v1; archived §200 profile only)
+
+- `production_projection.py` / `test_production_projection.py`: read-only functional projections from verified actual state/attempt/native event archives; reuse CsvStreamWriter, checkpoint verifier, ISA decoder. No change to canonical CSV/checkpoint/physical semantics.
+- Six joined views: opportunity intervals, production transactions, 92-cell material endpoints, generator versions, boundary consumption, generator products. Preserve native list ordinals, raw/effective operands and prior READ/LOAD separately from the native source label. Counts are records, not automatically unique slots or causal mechanisms.
+- [Contract, actual full-history evidence and reproduction](../../artifacts/U1_FUTURE_STATE_CLOSURE/production_opportunity_closure/interface_v1/README.md). 68,488 confirmed ticks; 28 live UID vacancy intervals; 15 allocations/14 births; 1,380 material rows; 30 origins; 1,406 boundary fetch-record matches; 49 child-write links. Four new tests and 27 existing regression tests passed. Only verified §200 archive profile; new candidates require matching schema/MRO and validation. No new machine steps.

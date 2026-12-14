@@ -1,0 +1,89 @@
+{
+  "budget": 68488,
+  "changed_child_program_writes_equal": 520,
+  "complete_segments": 7,
+  "confirmed_attempt_done": 57344,
+  "end_checkpoint": "c7f7319b8c1973ed22af02e30b5ac3af7056904fc03d694125e366c727e514c4",
+  "event_classes_compared": 49,
+  "event_prefix_equal": 49,
+  "extra_delivery_events": [
+    {
+      "destination": 70,
+      "kind": "grant",
+      "origin": "two_hop_material_relation",
+      "producer": 3,
+      "relation_tick": 20354,
+      "source": 69,
+      "state_cost": "one stride token",
+      "stride": 1,
+      "tick": 20555,
+      "uid": 4
+    },
+    {
+      "kind": "release",
+      "stride": 1,
+      "tick": 22333,
+      "uid": 4
+    }
+  ],
+  "first_node_difference": null,
+  "full_birth_records_equal": 10,
+  "input_head": "38e02dbe0172ac96af06fc40e23d9a307d02cc41",
+  "mismatches": {},
+  "never_started_budget": 35720,
+  "new_grants": [
+    {
+      "birth_tick": 20555,
+      "candidates": 2,
+      "child": 4,
+      "destination": 70,
+      "grandparent": 2,
+      "intermediate": 70,
+      "origin_read": 16213,
+      "origin_tick": 16218,
+      "producer": 3,
+      "read_tick": 20352,
+      "source": 69,
+      "stride": 1,
+      "tick": 20354,
+      "value": 2
+    }
+  ],
+  "node_rows": 66984,
+  "number_of_differing_ticks": 0,
+  "partial_files": [
+    [
+      "attempts.jsonl.gz",
+      0,
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ],
+    [
+      "start.json.gz",
+      299728,
+      "5f93b37f92b958e0c65b52f58b7847660584f3082b4ef92f27747d636d56ceb0"
+    ],
+    [
+      "states.jsonl.gz",
+      30317,
+      "4787d5fd467bd97b376ed6e1c8565887033163ef3c8b5c43a8a2b6a3d6e29df9"
+    ]
+  ],
+  "remaining_unconfirmed_budget": 39816,
+  "scope": "sealed prefix only, no full-tape result; preceding READ trace source classification supplemented by program copy_checks; no full slot preimage or independent D audit",
+  "sealed_ticks": 28672,
+  "status": "INTERRUPTED",
+  "terminal_matrix_cells": 276,
+  "terminal_matrix_equal": 276,
+  "uid4_child_allocation": 21541,
+  "uid4_child_birth": 22131,
+  "uid4_grant_birth": 20555,
+  "uid4_pending_write_count": 93,
+  "uid4_program_copy_checks": 45,
+  "uid4_relation_advances": 0,
+  "uid4_release": 22333,
+  "uid4_write_preceding_native_source_counts": {
+    "1": 93
+  },
+  "uncommitted_segment": 7,
+  "uncommitted_segment_upper_bound": 4096
+}

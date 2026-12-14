@@ -953,3 +953,16 @@ UID3出生PC8=2221 JUMP7（420次出生版本取指），无完整2021 LOAD7；P
 ## §223 A 预注册：两段原生材料路径携带关系的继承性构造
 
 §217–222数学反馈机器：正常关系授予优先，只有真实出生无原授予时，才从同一连续程序材料的前代异址READ→WRITE与后代同址READ→WRITE推导合成位移r=(j-q) mod92，互素则使用原有一个步长通道。两段真实收据、源与产物连续性、实际出生共同准入；不伪造单地址READ、不增ISA/槽、无指定UID/拍/地址，既有运行历史检索有工作和状态成本。探索扫描非盲检，§200 14次出生仅UID4有两个合格路径；§220 transfers220.csv两笔真实证据同根。旧§184/185多关系选址反证不重复，§221实际生产可达、§222真实授予与消费作为验收。固定原开局完整68488拍，17封存段≤4096，单次无重试/扩窗，归档原始账本；无新的自然规律预装或自然9b声明。完整开局恢复/矩阵非干扰、8构造+23接口测试通过。候选及运行器、SHA和固定反证条件见 [PREREG223.json](ancestral_relation_composition/PREREG223.json)。A批准本次固定预算，D待审，CI暂停。
+
+
+## §223 A 数学反馈整机构造：材料祖先关系合成授予阳性、实际消费阴性（INTERRUPTED）
+
+输入38e02dbe0172ac96af06fc40e23d9a307d02cc41，事前预注册32ca184d73b78f6b538b5950d4ba946a04a252d6。RM1/RM2/RM3实际继承§200六逻辑原件、§205六投影、§220/221/222 CSV及历史反事实约束。§216包SHA复核，§216至输入HEAD相关221源码路径无改。独立AncestralRelationCompositionPool正常授予优先，实际出生无原授予时，仅真实先代异址native READ→WRITE连续材料经亲代native同址READ→WRITE至出生，合成r=(j-q) mod92且互素，使用原有一个stride token，不增加ISA/slot/指定UID/拍/地址、不把复合来源冒充native。实际运行历史查询有成本，外部固定物理构造不是自主元法则形成。事前探索§200的14次出生仅一个无原授予出生有两个合格路径；8构造及23既有接口测试通过，完整tick0迁移仅类及空额外日志不同、节点/RNG/其它状态同，完整恢复与矩阵非干扰。
+
+固定68488原始开局预算17段≤4096。首次streaming调用在执行前拒绝；非流式实际7段[0,28672) COMMITTED，57344尝试完成行、66984节点行全等于§200，扣除新增grant/release两项后49类原生事件有序前缀全等，520/520改变子代程序写、10/10完整出生、276/276末端矩阵格相同，七段端点完整恢复及非干扰。未有完整同期对照pool checkpoint，不宣称全未来等价。实际20555 UID4授予stride1，源UID2 READ16213→WRITE16218格69→70，UID3 READ20352→WRITE20354格70→70、同值2、§220同根gate:451。后续21541分配UID5，22131出生保持；93条待生期原生子WRITE前序源均READ，45程序收据均READ，另50条出生后WRITE不计待生。旧无契约通道需要LOAD，READ契约入路须已有recursive slot eligibility/ownership等条件，实际无UID4 charge、无advance、22333释放。全关系驻留期间零消费，新增关系态不等于新增有效生产；反证本具体构造，不是普遍不可能。
+
+第8段组合工具调用超时，seg07 start与上段终点一致，attempts 0字节、states 30317字节未封存，缺end/events/status/逻辑清单；实际额外执行0..4096未知。39816拍未确认（35720未开始），按预注册关闭不补跑。独立解压256项SHA前后一致、7派生结果逐字节复算；最初缺§205投影及审计tuple/list、出生后记录误计已纠正，无动态重复。完整原开局验收NOT_REACHED。冻结U1/§200，§223保留有限授予工程资产及非消费反证，不替换、不晋升；9a保持、9b/10未通过。下一构造应把真实材料关系、实际可达消费者及生产/生成转换联立，不按UID4补READ/LOAD入口或强制消费；优先§192/221生产与控制因果证据，拒绝无因果依据路由放宽。D待审，CI暂停；无新增动态授权。
+
+本轮实际中断包 ASM_U1_ANCESTRAL_RELATION_COMPOSITION_223_partial_CORE_v1.zip，7299630字节，257成员/256清单，SHA256 fa6e76007cbad160c9b92c9b605a04027b7e399394794c7bffa1df124c14615b。7封存段及全部已存在的中断字节、程序与证据以独立原件单文件gzip存Git；root run223/SHA256SUMS 50完整逻辑条目、PARTIAL_SHA256SUMS 3字节原件，不把未封存数据作完整逻辑文件。74结项文件分批按本地预先封存Blob身份校验，首次大批调用超限后分批完成。旧原件按固定路径引用，不重复上传；§215/216旧远端原件缺口仍在。
+
+[RESULT223.md](ancestral_relation_composition/RESULT223.md) · [PREREG223.json](ancestral_relation_composition/PREREG223.json) · [REPRODUCE223.md](ancestral_relation_composition/REPRODUCE223.md) · [verify223.py](ancestral_relation_composition/verify223.py) · [verified223.json](ancestral_relation_composition/verified223.json) · [segments223.csv](ancestral_relation_composition/segments223.csv) · [consumer223.csv](ancestral_relation_composition/consumer223.csv) · [event_parity223.csv](ancestral_relation_composition/event_parity223.csv) · [births223.csv](ancestral_relation_composition/births223.csv) · [matrix223.csv](ancestral_relation_composition/matrix223.csv) · [run223/SHA256SUMS](ancestral_relation_composition/run223/SHA256SUMS) · [run223/PARTIAL_SHA256SUMS](ancestral_relation_composition/run223/PARTIAL_SHA256SUMS)

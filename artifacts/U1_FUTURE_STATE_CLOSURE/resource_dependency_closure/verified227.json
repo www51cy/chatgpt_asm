@@ -1,0 +1,341 @@
+{
+  "equal_horizon_22132": {
+    "224": {
+      "exchange": true,
+      "lifecycle": false,
+      "program_pairs": false
+    },
+    "225-both": {
+      "exchange": true,
+      "lifecycle": true,
+      "program_pairs": true
+    }
+  },
+  "input_head": "e15ea6d3fbf46f07cb7d74fcc1b3068e369c1443",
+  "original_manifests": {
+    "coexisting_branch_condition/run200": 6,
+    "cross_source_generator_composition/run224": 22,
+    "material_history_separation/run225 (both only)": 15,
+    "postproduction_feedback/run226": 43
+  },
+  "results": [
+    {
+      "allocations": 15,
+      "anonymous_matchings": 2,
+      "births": 14,
+      "changed_program_writes": 677,
+      "cross_resource_path_program_writes": 1377,
+      "directed_program_matrix": [
+        [
+          0,
+          246,
+          0
+        ],
+        [
+          340,
+          0,
+          517
+        ],
+        [
+          124,
+          150,
+          0
+        ]
+      ],
+      "distinct_residencies": 29,
+      "feasible": 3,
+      "forced_release_alloc": 13,
+      "label": "200",
+      "minima": [
+        710,
+        376,
+        8,
+        0,
+        0
+      ],
+      "minimum_program_cut": {
+        "cost": [
+          710,
+          376,
+          8,
+          0,
+          0
+        ],
+        "domain_one": [
+          0,
+          3,
+          6,
+          8,
+          11
+        ]
+      },
+      "nodes": 16,
+      "occupancy": {
+        "2": 24164,
+        "3": 44324
+      },
+      "program_writes": 1377,
+      "resource_paths": [
+        [
+          0,
+          3,
+          6,
+          8,
+          11
+        ],
+        [
+          1,
+          4,
+          7,
+          9,
+          12,
+          14
+        ],
+        [
+          2,
+          5,
+          10,
+          13,
+          15
+        ]
+      ],
+      "retirements": 13,
+      "tested": 65534,
+      "ticks": 68488,
+      "work_grants": 5,
+      "zero_interface": 0
+    },
+    {
+      "allocations": 5,
+      "anonymous_matchings": 2,
+      "births": 4,
+      "changed_program_writes": 250,
+      "cross_resource_path_program_writes": 672,
+      "directed_program_matrix": [
+        [
+          0,
+          109,
+          0
+        ],
+        [
+          0,
+          0,
+          349
+        ],
+        [
+          98,
+          116,
+          0
+        ]
+      ],
+      "distinct_residencies": 9,
+      "feasible": 3,
+      "forced_release_alloc": 3,
+      "label": "224",
+      "minima": [
+        207,
+        122,
+        2,
+        0,
+        0
+      ],
+      "minimum_program_cut": {
+        "cost": [
+          207,
+          122,
+          2,
+          0,
+          0
+        ],
+        "domain_one": [
+          0,
+          3
+        ]
+      },
+      "nodes": 6,
+      "occupancy": {
+        "2": 18022,
+        "3": 4110
+      },
+      "program_writes": 672,
+      "resource_paths": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          5
+        ]
+      ],
+      "retirements": 3,
+      "tested": 62,
+      "ticks": 22132,
+      "work_grants": 0,
+      "zero_interface": 0
+    },
+    {
+      "allocations": 5,
+      "anonymous_matchings": 2,
+      "births": 5,
+      "changed_program_writes": 239,
+      "cross_resource_path_program_writes": 627,
+      "directed_program_matrix": [
+        [
+          0,
+          154,
+          0
+        ],
+        [
+          0,
+          0,
+          394
+        ],
+        [
+          79,
+          0,
+          0
+        ]
+      ],
+      "distinct_residencies": 10,
+      "feasible": 3,
+      "forced_release_alloc": 3,
+      "label": "225-both",
+      "minima": [
+        233,
+        150,
+        3,
+        0,
+        0
+      ],
+      "minimum_program_cut": {
+        "cost": [
+          233,
+          150,
+          3,
+          0,
+          0
+        ],
+        "domain_one": [
+          0,
+          3
+        ]
+      },
+      "nodes": 6,
+      "occupancy": {
+        "2": 18275,
+        "3": 3857
+      },
+      "program_writes": 627,
+      "resource_paths": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          5
+        ]
+      ],
+      "retirements": 4,
+      "tested": 62,
+      "ticks": 22132,
+      "work_grants": 0,
+      "zero_interface": 0
+    },
+    {
+      "allocations": 14,
+      "anonymous_matchings": 2,
+      "births": 14,
+      "changed_program_writes": 682,
+      "cross_resource_path_program_writes": 1400,
+      "directed_program_matrix": [
+        [
+          0,
+          246,
+          0
+        ],
+        [
+          340,
+          0,
+          516
+        ],
+        [
+          124,
+          174,
+          0
+        ]
+      ],
+      "distinct_residencies": 27,
+      "feasible": 3,
+      "forced_release_alloc": 12,
+      "label": "226",
+      "minima": [
+        710,
+        376,
+        8,
+        0,
+        0
+      ],
+      "minimum_program_cut": {
+        "cost": [
+          710,
+          376,
+          8,
+          0,
+          0
+        ],
+        "domain_one": [
+          0,
+          3,
+          6,
+          8,
+          11
+        ]
+      },
+      "nodes": 15,
+      "occupancy": {
+        "2": 24162,
+        "3": 44326
+      },
+      "program_writes": 1400,
+      "resource_paths": [
+        [
+          0,
+          3,
+          6,
+          8,
+          11
+        ],
+        [
+          1,
+          4,
+          7,
+          9,
+          12,
+          14
+        ],
+        [
+          2,
+          5,
+          10,
+          13
+        ]
+      ],
+      "retirements": 12,
+      "tested": 32766,
+      "ticks": 68488,
+      "work_grants": 4,
+      "zero_interface": 0
+    }
+  ],
+  "scope": "relaxed finite static partition of observed resident histories; anonymous capacity tokens; no dynamics or independent causal intervention"
+}

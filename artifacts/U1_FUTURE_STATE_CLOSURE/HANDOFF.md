@@ -824,3 +824,8 @@ UID3出生PC8=2221 JUMP7（420次出生版本取指），无完整2021 LOAD7；P
 裁决：材料恒等操作不等于完整状态恒等操作，必须保留已有实际有效的状态转换及多重贡献，不能以当前材料不变或覆盖+1证明生产保持。淘汰§212整机替换，保留独立构造反证与两次真实交付；冻结U1/§200及§203/209/210因果资产保持，9a保持、9b/10未通过。关闭4172拍预算，不修改该候选、不修指定地址/指针/伪造同址收据、不延寿或增资源。下一构造义务：以原生生产操作实际控制/关系贡献和材料贡献的共同作用为输入，寻找真实可共同表达的生产和生成组织；不将材料等价、同值写或自写数量当作动力学等价及递归积累。不批准尚未事前裁决的新预算；未验收新整机原始开局，D待审，CI暂停。
 
 [裁决](generator_blank_delivery/RESULT212.md) · [事前协议](generator_blank_delivery/PREREG212.json) · [实算](generator_blank_delivery/run212.py) · [核验](generator_blank_delivery/verify212.py) · [证据](generator_blank_delivery/derived/verified212.json) · [路由](generator_blank_delivery/derived/routes212.csv) · [首次分歧](generator_blank_delivery/derived/divergent_trace212.csv) · [逐拍对比](generator_blank_delivery/derived/row_comparison212.csv) · [92格矩阵](generator_blank_delivery/derived/matrix212.csv) · [原件逻辑清单](generator_blank_delivery/run212/SHA256SUMS) · [复算](generator_blank_delivery/REPRODUCE212.md) · [归档](generator_blank_delivery/archive212.json)
+
+
+## §213 A 原生生产关系保持下的门生控制产物（事前授权）
+
+继承§212淘汰条件、§200完整账本、§205投影、§210 keep终点20556。实际20144 UID3门写格56 0→2，0211→2211，20292真实同址READ、20294 WRITE到UID4，20555出生、20558 JUMP4实际取指、22131 UID5出生。不同于§201上游自写总效应，检验已自然形成并经完整生产交付的具体后继控制产物的材料总效应，不安装生成器、不重定向任何WRITE。固定§206物理，两个臂从相同完整出生切点20556至22132，各1576拍，3152新授权；仅restore臂UID4格56恢复0。控制逐拍及原生列表前缀须与§200一致；主要判据UID4→UID5完整出生，另验收实际ALLOC/子写/执行/覆盖。控制不符即无效，无重试扩窗；单格反事实不是合法自然出生，门写不等于程序自写，阳性不蕴含独立中介或9b。先验已查看历史，非盲检。CI暂停，D待审。[协议](production_control_product/PREREG213.json)，runner SHA256 `26dc74010f219aefe65644a8146613e3274406dc6a8aeed34026a45fb2a9b3e9`。

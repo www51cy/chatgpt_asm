@@ -989,3 +989,16 @@ UID3出生PC8=2221 JUMP7（420次出生版本取指），无完整2021 LOAD7；P
 ## §225 A 预注册：材料还原与真实历史贡献分离
 
 继承§224首个封存端点18432，真实生成已发生、尚无后继出生，全部原始历史和固定物理保持。复用§200同拍节点行、§224实际保留臂，三个一次性反事实分别还原父代2格、待生子代4格、全部6格材料；不修改寄存器、控制、资源、RNG或历史账本，不是候选修补，不作自然演化声明。用相同物理的保留臂和三臂总效应分离当前材料与剩余历史状态是否充分，§200参照不同物理。固定每臂3700拍，18432→20480→22132，共11100拍，完整检查点、矩阵非干扰、实际事件、真父子生产及原有生成消费验收；禁止重试或扩窗。预检已核验§200清单、§224三段、三个起点。A批准该固定预算，D待审，CI暂停。[PREREG225.json](material_history_separation/PREREG225.json)
+
+
+## §225 A 材料与历史分离：联合还原恢复原生产，非新增机制积累
+
+输入f7da6f920c788fcb8265ee332a633c33bf8545bc，事前预注册b28964be7a4d124d8ca75cfd0fd06f06debec9e5。实际继承RM1/RM2/RM3、§200六逻辑原件、§224三完整分段和18432完整checkpoint 74786c3d772aa7599d493d6ec607ea39c1027aa80a02ff549b61fd4f52bb0498、§223真实20480 checkpoint。固定CrossSourceGeneratorPool不改物理，首封存尚未新出生切点（非盲选），分别一次还原父代2格82/87:1/2→2/0、待生子代4格1/61/82/87:1/1/1/2→0/0/2/0、全部6格。精确核对其它完整pool/node字段及RNG/输入相同，覆盖形状不变。§224历史保留臂复用，§200参照不同固定物理。三臂各3700拍18432→20480→22132，总11100拍，22200 attempt/done、6/6 COMMITTED、完整起止恢复、矩阵非干扰、列表偏移与逻辑SHA通过，无重试扩窗。
+
+keep/parent/child/both出生2/2/2/3，完整§200出生记录匹配0/0/0/3，新出生最大generation3/4/3/5，改变子程序写127/76/126/116、改变自程序写2/0/2/0、新跨供值合成0/0/0/0。仅子代还原的UID3出生44格程序全等§200但延迟185拍、后继仍为2→4兄弟谱系；仅父代还原2→3@20007程序差2格、3→4@20568迟13拍程序差4格、无第三出生。共同还原2→3@20007、3→4@20555、4→5@22131完整出生记录全等。出生数四点交互1、完整出生匹配交互3。非单格必要性、普遍充分性或纯中介证明。共同臂前150拍状态差异，18582..22131连续3550拍全部节点行等于§200，124 copy_checks/124 provenance/29 selfwrites_all/224 generic_writes/387 events完全相等，3492 trace同数量仅18582首READ进入reg1/0差异，另§223继承的20555 stride1授予、无advance。实际20480共同臂与§223完整checkpoint节点及RNG全等但六个list历史字段不同、relation_builders self-pair(2,2)有82:(16933,1,81) vs87:(17288,4,83)，另cross_source_events保留16933真实收据。有限功能恢复不等于完整未来状态相等，未证明残余状态未来效果、未证明历史不可逆或永久消失。
+
+裁决：冻结U1/§200，§223/224独立工程与反证保留；§225联合材料恢复为新因果资产，不晋升。证明这一历史局部材料/单侧恢复不足，联合恢复可使原有功能再次表达，即使旧历史仍保留；不是机器主动恢复，也无新增有效加工与再形成。关闭11100拍预算，不做六格补丁、重复还原、调LOAD/联合数值。下一构造将供体真实有效供值、产物真实消费及完整旧生产贡献联立，以不替换旧功能的独立新加工及其再次生成作为验收；先从已有真实组织寻找可共同表达路径，不为局部材料或更多自写直接安装候选。9a有界，9b/10未通过；D待审，CI暂停，§215/216旧远端原件缺口仍在。
+
+离线完整包 ASM_U1_MATERIAL_HISTORY_SEPARATION_225_complete_CORE_v1.zip，7963533字节，258文件/257清单，SHA256 69f33ba0bca8b2c3b38bd6fe8d18d0140300654a7e4d5bb53da172dac3a4a451。独立解压前后257项SHA、8派生结果逐字节复算通过。首次复核缺私有helper导入、非list全状态JSON转换错误已修正，未重复机器计算。本轮58项结项文件（46项run225文件含根清单）按本地封存Git Blob身份归档；旧原件按固定SHA引用，不重复上传。
+
+[RESULT225.md](material_history_separation/RESULT225.md) · [PREREG225.json](material_history_separation/PREREG225.json) · [REPRODUCE225.md](material_history_separation/REPRODUCE225.md) · [verify225.py](material_history_separation/verify225.py) · [verified225.json](material_history_separation/verified225.json) · [arm_summary225.csv](material_history_separation/arm_summary225.csv) · [births225.csv](material_history_separation/births225.csv) · [edits225.csv](material_history_separation/edits225.csv) · [matrix225.csv](material_history_separation/matrix225.csv) · [suffix_event_parity225.csv](material_history_separation/suffix_event_parity225.csv) · [state_difference225.csv](material_history_separation/state_difference225.csv) · [segments225.csv](material_history_separation/segments225.csv) · [run225/SHA256SUMS](material_history_separation/run225/SHA256SUMS)

@@ -1,0 +1,153 @@
+{
+  "actual_loads": [
+    12,
+    12
+  ],
+  "arms": [
+    {
+      "arm": "control",
+      "births": 3,
+      "changed_child_program": 138,
+      "producer_pairs": {
+        "2->3": 50,
+        "3->4": 44,
+        "4->5": 44
+      },
+      "selfwrites": 3
+    },
+    {
+      "arm": "candidate",
+      "births": 2,
+      "changed_child_program": 146,
+      "producer_pairs": {
+        "2->3": 63,
+        "2->4": 83
+      },
+      "selfwrites": 5
+    }
+  ],
+  "attempt_done": 11496,
+  "candidate_node_rows": 13431,
+  "changed_product_values": 6,
+  "changed_products_candidate": 5,
+  "changed_products_control": 8,
+  "complete_segments": 3,
+  "confirmed_ticks": 5748,
+  "control_rows_match_223": 5748,
+  "different_ticks": 5199,
+  "endpoint": "b16da0db54666464019d655d78d14df3836fc383d9cd5f5d2fc2198fcd787cc9",
+  "first_node_difference": 16933,
+  "next_selfwrite": {
+    "candidate_value": 2,
+    "control_value": 0,
+    "source_tick": 17287,
+    "tick": 17288
+  },
+  "node_difference_rows": {
+    "2": 4936,
+    "3": 4851,
+    "4": 2121,
+    "5": 591
+  },
+  "receipt": {
+    "child": 3,
+    "extra_reads": 1,
+    "native": 2,
+    "old": 0,
+    "pc": 9,
+    "product": {
+      "changed": 1,
+      "generation": 2,
+      "instruction_pc": 5,
+      "new": 2,
+      "old": null,
+      "ptr": 82,
+      "recipient": 3,
+      "selfwrite": 0,
+      "source": "READ at pointer",
+      "source_value": 2,
+      "tick": 16929,
+      "writer": 2
+    },
+    "product_source": {
+      "op": 1,
+      "pc": 0,
+      "ptr": 79,
+      "tick": 16924,
+      "value": 2
+    },
+    "ptr": 82,
+    "result": 1,
+    "source": {
+      "op": 6,
+      "pc": 8,
+      "ptr": 82,
+      "tick": 16932,
+      "value": 2
+    },
+    "tick": 16933,
+    "uid": 2,
+    "word_after": [
+      2,
+      0,
+      1,
+      1
+    ],
+    "word_before": [
+      2,
+      0,
+      0,
+      1
+    ]
+  },
+  "root_selfwrite": {
+    "band": "program",
+    "changed": 1,
+    "new": 2,
+    "old": 0,
+    "pc": 9,
+    "ptr": 79,
+    "reg": 2,
+    "tick": 16579,
+    "writer": 2
+  },
+  "same_slot_child_products": 11,
+  "scope": "fixed 16384..22132 matched engineering suffix, not natural original-opening acceptance; no D audit",
+  "segments": [
+    {
+      "checkpoint": "74786c3d772aa7599d493d6ec607ea39c1027aa80a02ff549b61fd4f52bb0498",
+      "end": 18432,
+      "segment": 0,
+      "start": 16384,
+      "steps": 2048
+    },
+    {
+      "checkpoint": "3c6f02f31caf2e6627c014f29cbbad5bd3a1f610231bca6f897d93546540d3ef",
+      "end": 20480,
+      "segment": 1,
+      "start": 18432,
+      "steps": 2048
+    },
+    {
+      "checkpoint": "b16da0db54666464019d655d78d14df3836fc383d9cd5f5d2fc2198fcd787cc9",
+      "end": 22132,
+      "segment": 2,
+      "start": 20480,
+      "steps": 1652
+    }
+  ],
+  "uid3_birth_54_61": [
+    [
+      "0",
+      "0"
+    ],
+    [
+      "0",
+      "0"
+    ]
+  ],
+  "uid3_birth_program_diff": [
+    82,
+    87
+  ]
+}

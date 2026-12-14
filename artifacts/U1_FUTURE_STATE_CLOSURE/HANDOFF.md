@@ -735,3 +735,8 @@ A输入c4a150ca，预注册4fc32a4c，证据提交dde274c1。继承§203离线�
 离线零拍复算包 ASM_U1_PRODUCTION_OPPORTUNITY_CLOSURE_205_complete_CORE_v1.zip，7247524字节、173成员，SHA256 800f7bf1631184200c17c143747920c5fa5f3b20a0d20c660504915a7e81bbe9；新解压172项清单、证据CSV/JSON复算字节一致、30测试通过。§204原动态试验仍为INTERRUPTED。
 
 **§205 CSV/矩阵接口继承补充**：实际输入§200的六项逻辑SHA和确认状态/尝试/事件，统一生成六张关系投影；旧92格内存矩阵和完整检查点契约不变。下一机器构造使用 [统一投影说明](production_opportunity_closure/interface_v1/README.md)、[投影清单](production_opportunity_closure/interface_v1/projection/manifest.json) 和 [程序](../../engineering/interfaces/production_projection.py)；以实际生产事务与材料来源、生成/消费/产物关联为回归输入，不能用记录匹配代替因果或跨MRO验收。四新增测试及27旧接口测试通过，新解压复算一致；零新增拍，未批准新物理、预算或阶段晋升。§204仍INTERRUPTED，D待审。
+
+## §206 A 单次候选工程后缀预注册
+
+继承§203完整27422共同切点与§200自然控制、§205六表哈希。§200 UID9新LOAD0源于27715自写，随后实际供值；旧见证writer材料须保持。仅完整覆盖后，将真实新生成且已消费的供值字同PC中非保留差异格交给已有源值匹配的原生子WRITE；不增加槽/容量/供值/指定UID。数学约束：填满、旧保留格不交叠、真实源字单次自写且无后续改写、实际源收据匹配、目标格需匹配当前真实供值。候选单次5203拍，27422→30022→32625；逐段完整检查点、原生事件与尝试账本，不重试不扩窗。新字出生保持且旧保留材料及完整出生保持才算限定工程阳性；未验收原始开局或功能递归，后续需另行预算。D待审，CI暂停。
+[预注册及源码/完整协议哈希](generator_supplier_coexistence/PREREG206.json)。

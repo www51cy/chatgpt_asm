@@ -1,0 +1,36 @@
+test_dynamic_ledgers_export_without_mutation (test_state_matrix.StateMatrixTests.test_dynamic_ledgers_export_without_mutation) ... ok
+test_engine_events_keep_event_identity_and_payload (test_state_matrix.StateMatrixTests.test_engine_events_keep_event_identity_and_payload) ... ok
+test_invalid_trit_rejected (test_state_matrix.StateMatrixTests.test_invalid_trit_rejected) ... ok
+test_mixed_ticks_rejected (test_state_matrix.StateMatrixTests.test_mixed_ticks_rejected) ... ok
+test_node_key_uid_mismatch_rejected (test_state_matrix.StateMatrixTests.test_node_key_uid_mismatch_rejected) ... ok
+test_only_declared_instrumented_phases_are_accepted (test_state_matrix.StateMatrixTests.test_only_declared_instrumented_phases_are_accepted) ... ok
+test_pending_none_is_not_zero_and_csv_roundtrip (test_state_matrix.StateMatrixTests.test_pending_none_is_not_zero_and_csv_roundtrip) ... ok
+test_runtime_state_exports_config_cursor_hash_and_rng (test_state_matrix.StateMatrixTests.test_runtime_state_exports_config_cursor_hash_and_rng) ... ok
+test_sparse_relations_export_ancestry_validation_lease_and_source (test_state_matrix.StateMatrixTests.test_sparse_relations_export_ancestry_validation_lease_and_source) ... ok
+test_streamed_input_and_event_csv (test_state_matrix.StateMatrixTests.test_streamed_input_and_event_csv) ... ok
+test_uid_order_and_92_trit_matrix (test_state_matrix.StateMatrixTests.test_uid_order_and_92_trit_matrix) ... ok
+test_unclassified_pool_attribute_fails_closed (test_state_matrix.StateMatrixTests.test_unclassified_pool_attribute_fails_closed) ... ok
+test_unicode_input_is_one_scalar_per_tick (test_state_matrix.StateMatrixTests.test_unicode_input_is_one_scalar_per_tick) ... ok
+test_uninstrumented_phase_rejected (test_state_matrix.StateMatrixTests.test_uninstrumented_phase_rejected) ... ok
+test_unsupported_ledger_value_fails_closed (test_state_matrix.StateMatrixTests.test_unsupported_ledger_value_fails_closed) ... ok
+test_capture_rejects_mid_tick (test_checkpoint.CheckpointTests.test_capture_rejects_mid_tick) ... ok
+test_checkpoint_integrity_rejects_tampering (test_checkpoint.CheckpointTests.test_checkpoint_integrity_rejects_tampering) ... ok
+test_checkpoint_roundtrip_preserves_counter_and_defaultdict (test_checkpoint.CheckpointTests.test_checkpoint_roundtrip_preserves_counter_and_defaultdict) ... ok
+test_restore_rejects_wrong_profile (test_checkpoint.CheckpointTests.test_restore_rejects_wrong_profile) ... ok
+test_checkpoint_interval_bound_is_enforced (test_incremental_checkpoint.IncrementalCheckpointTests.test_checkpoint_interval_bound_is_enforced) ... ok
+test_delta_file_tampering_rejected (test_incremental_checkpoint.IncrementalCheckpointTests.test_delta_file_tampering_rejected) ... ok
+test_multi_group_segment_replays_from_start_and_middle (test_incremental_checkpoint.IncrementalCheckpointTests.test_multi_group_segment_replays_from_start_and_middle) ... ok
+test_segmented_deltas_replay_exactly_to_full_checkpoint (test_incremental_checkpoint.IncrementalCheckpointTests.test_segmented_deltas_replay_exactly_to_full_checkpoint) ... ok
+test_manifest_final_boundary_mismatch_rejected (test_incremental_checkpoint.ManifestMetadataTamperTests.test_manifest_final_boundary_mismatch_rejected) ... ok
+test_manifest_interior_endpoint_mismatch_rejected (test_incremental_checkpoint.ManifestMetadataTamperTests.test_manifest_interior_endpoint_mismatch_rejected) ... ok
+test_manifest_run_id_mismatch_rejected (test_incremental_checkpoint.ManifestMetadataTamperTests.test_manifest_run_id_mismatch_rejected) ... ok
+test_manifest_segment_rows_mismatch_rejected (test_incremental_checkpoint.ManifestMetadataTamperTests.test_manifest_segment_rows_mismatch_rejected) ... ok
+test_attempt_rejects_unconfirmed_state (test_production_projection.ProjectionTest.test_attempt_rejects_unconfirmed_state) ... ok
+test_full_archive (test_production_projection.ProjectionTest.test_full_archive) ... ok
+test_manifest_rejects_tampering (test_production_projection.ProjectionTest.test_manifest_rejects_tampering) ... ok
+test_normalization (test_production_projection.ProjectionTest.test_normalization) ... ok
+
+----------------------------------------------------------------------
+Ran 31 tests in 9.597s
+
+OK

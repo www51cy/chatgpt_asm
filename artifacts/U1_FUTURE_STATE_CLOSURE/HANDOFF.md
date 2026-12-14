@@ -984,3 +984,8 @@ UID3出生PC8=2221 JUMP7（420次出生版本取指），无完整2021 LOAD7；P
 离线完整包 ASM_U1_CROSS_SOURCE_GENERATOR_COMPOSITION_224_complete_CORE_v1.zip，6478201字节、229成员/228清单，SHA256 4c1982a83838c92efbfdd555e52e073d24ec710cae8ef46b31379d0885684dcf。独立解压前后228项SHA、7派生输出逐字节复算、27测试通过。首次零拍核验非list状态JSON序列化失败后修正，无动力学重复。run224/SHA256SUMS列22逻辑原件，三段全部原始文件独立gzip；34结项文件（23个run224文件含根清单）按本地封存Blob提交，旧原件按固定SHA引用，不重复入库；大批传输一次工具调用数限制后分批完成。
 
 [RESULT224.md](cross_source_generator_composition/RESULT224.md) · [PREREG224.json](cross_source_generator_composition/PREREG224.json) · [REPRODUCE224.md](cross_source_generator_composition/REPRODUCE224.md) · [verify224.py](cross_source_generator_composition/verify224.py) · [verified224.json](cross_source_generator_composition/verified224.json) · [routes224.csv](cross_source_generator_composition/routes224.csv) · [births224.csv](cross_source_generator_composition/births224.csv) · [formations224.csv](cross_source_generator_composition/formations224.csv) · [matrix224.csv](cross_source_generator_composition/matrix224.csv) · [row_comparison224.csv](cross_source_generator_composition/row_comparison224.csv) · [segments224.csv](cross_source_generator_composition/segments224.csv) · [run224/SHA256SUMS](cross_source_generator_composition/run224/SHA256SUMS)
+
+
+## §225 A 预注册：材料还原与真实历史贡献分离
+
+继承§224首个封存端点18432，真实生成已发生、尚无后继出生，全部原始历史和固定物理保持。复用§200同拍节点行、§224实际保留臂，三个一次性反事实分别还原父代2格、待生子代4格、全部6格材料；不修改寄存器、控制、资源、RNG或历史账本，不是候选修补，不作自然演化声明。用相同物理的保留臂和三臂总效应分离当前材料与剩余历史状态是否充分，§200参照不同物理。固定每臂3700拍，18432→20480→22132，共11100拍，完整检查点、矩阵非干扰、实际事件、真父子生产及原有生成消费验收；禁止重试或扩窗。预检已核验§200清单、§224三段、三个起点。A批准该固定预算，D待审，CI暂停。[PREREG225.json](material_history_separation/PREREG225.json)

@@ -764,3 +764,13 @@ A输入c4a150ca，预注册4fc32a4c，证据提交dde274c1。继承§203离线�
 ## §208 A 受体控制可达组织单次工程试验预注册
 
 继承§203完整27422切点、§200对照、§205六投影及§207直接消费错序反证。只改变§206供值字交付位置的物理条件：用受体当前完整程序的原生相对控制图BFS选择可达且非保留字，完整替换试算不得丢失此前可达保留PC，实际原生供值匹配才写，同一来源一次选址。无指定UID/PC、强制取指、延寿、容量或新增槽；静态图只是构造约束，不保证真实可达或功能无损。固定13538拍，2048上界，终点40960；不重试、不扩窗。验收实际交付、旧出生/角色、继承完整字实际消费和后续生产贡献，不以材料或取指冒充递归。非原始开局，D待审，CI暂停。[预注册](recipient_control_organization/PREREG208.json)。
+
+## §208 A 受体控制可达组织（限定工程功能消费阳性，生产积累阴性）
+
+输入34ca2175，事前预注册b2ab912c13df24816ac898e670c7565bffd56634。实际继承§203完整27422共同checkpoint、§200六逻辑原件、§205六投影哈希及§207版本/控制错序反证。独立RecipientControlOrganizationPool用受体原生相对控制图BFS选址，仅真实供值匹配写入、非保留格、全字替换试算保持原可达保留PC、同一来源一次选址；不强制PC、不增加槽/资源/供值、不指定UID/PC/时刻。静态图非实际可达或全功能保持证明。固定13538拍，27422→40960，2048上界，7段全部COMMITTED，27076尝试/完成记录，实际容量/槽上界、完整起止恢复、矩阵非干扰、原生事件偏移及逻辑SHA通过。两次全量汇总审计均输出完整结果及六派生文件后触及工具退出时限，非正常退出；原段均正常完成，新解压231项清单及六份派生文件逐字节相等。新增4构造测试及38接口测试通过（缺测试模块从缓存恢复并与当前Git Blob匹配），非全科研测试/CI。
+
+27715亲代UID9原生自写LOAD0，29138/29142/29146三次原生源匹配WRITE送到受体PC1格53/54/55，trace/provenance/copy_checks逐条匹配。32624出生92/92且旧0211 WRITE0、新2000 LOAD0保持；仅3程序格差，11出生身份/时刻同对照、10完整tuple同（前10来自共同前缀）。初始控制[0,1,10,2]→[0,1,2]，原JUMP及PC10路径替换，非全部旧功能保持。32626首LOAD0实际reg0→1，32627原生JUMP8→0，32628旧WRITE0用1软执行。旧完整字首变33055、新字首变34982；105条完整出生新字匹配取指，87条新LOAD→JUMP→旧完整WRITE链，59条LOAD实际改变自身前reg，全部87条无子代软执行。26 ALLOC均满容量拒绝，97个拍末空位的54次次拍取指无ALLOC。13内容自写、零程序自写（对照同类内容自写），零成功受体分配/出生。首差29138、末差37282，仅UID11 8145行；37283后至40959节点行全等，不证明完整未来有效状态等价。限定真实功能消费阳性，生产/递归验收阴性，无新原始开局或独立中介反事实。
+
+裁决：冻结U1/§200/206保持，§208独立工程资产保留，不批准替换§200；9a保持、9b/10未通过。关闭本轮预算，不继续同一受体换址/保护或强制资源/控制。下一构造转向已有自然成功生产组织本身，检验旧供值/写入/控制组织内生形成不同有效加工关系、共同贡献于实际合法生产事务并被后继再次使用；以六投影筛选真实共同生产见证、完整检查点作可分离反证。新的动态预算需事前裁决，D待审，CI暂停。
+
+[候选源码](../../engineering/candidates/u1_recipient_control_organization.py) · [预注册](recipient_control_organization/PREREG208.json) · [完整协议](recipient_control_organization/protocol208.json) · [裁决](recipient_control_organization/RESULT208.md) · [实算](recipient_control_organization/run208.py) · [零拍核验](recipient_control_organization/verify208.py) · [证据](recipient_control_organization/verified208.json) · [路由CSV](recipient_control_organization/routes208.csv) · [出生矩阵](recipient_control_organization/birth_matrix208.csv) · [实际新字消费](recipient_control_organization/generator_consumption208.csv) · [共同消费链](recipient_control_organization/joint_consumption208.csv) · [机会矩阵](recipient_control_organization/opportunity208.csv) · [原件逻辑SHA](recipient_control_organization/run208/SHA256SUMS) · [复算](recipient_control_organization/REPRODUCE208.md)。离线完整包 ASM_U1_RECIPIENT_CONTROL_ORGANIZATION_208_complete_CORE_v1.zip，9911705字节、232成员，SHA256 3b2c4369f6a12d285d8935bbb970a64649e157542c5fcd027ca8e3b10736ed7b。

@@ -858,3 +858,8 @@ UID3出生PC8=2221 JUMP7（420次出生版本取指），无完整2021 LOAD7；P
 输入 066665ea50c3fa2cb8964f65ebaa6c7047004e80，事前提交 0f0e4e641003e0a9cac1fef29df6e51a4cd6f934。§203真实27422切点，单次固定5203拍，3/3段、10406尝试完成行、6完整检查点恢复、50账本类别、552矩阵行。9构造+38旧接口测试。27640/27694/27736/27793四次真实LOAD与先前子代生产产物复合自写，新增4次读取，2次改变、2次同值；连续版本实际取指3/32/0/261。均未产生局部归一化新功能。28393原生WRITE轨迹一致但原始操作数8→0使既有续接PC9→PC1，UID9控制差2975拍。所有UID10/11节点行与原档一致；原生子写633→694，改变子代程序34→34逐条全等；32624完整UID9→11出生时刻、身份、材料及原生事件保持，零新增生产。360门提案指定字段全等，全三UID内容拍末全等，终点唯UID9格70差2→1。候选新工程通道真实表达且保留旧生产，但无新有效生产贡献；不晋升，冻结U1/§200，9a保持、9b/10未通过。不能将固定候选工程通道视为内生创造，也不将61额外写等同生产增益。关闭5203预算，不重试不扩窗。D待审，CI暂停。下一构造义务是继承原生产同时形成不同的实际有效加工贡献，不围绕本编码或指针修补。
 
 [裁决](artifacts/U1_FUTURE_STATE_CLOSURE/production_product_selfwrite/RESULT215.md) · [实际复合供值](artifacts/U1_FUTURE_STATE_CLOSURE/production_product_selfwrite/routes215.csv) · [版本消费](artifacts/U1_FUTURE_STATE_CLOSURE/production_product_selfwrite/consumption215.csv) · [续接差异](artifacts/U1_FUTURE_STATE_CLOSURE/production_product_selfwrite/continuation215.csv) · [逻辑原件清单](artifacts/U1_FUTURE_STATE_CLOSURE/production_product_selfwrite/run215/SHA256SUMS)。离线完整包 ASM_U1_PRODUCTION_PRODUCT_SELFWRITE_215_complete_CORE_v1.zip，6693308字节，217成员（216清单），SHA256 36fc5137f1f50712d61d7c37f3d52593b3fc3e62feac08d6e5d3e0a9de49decf。独立解压零拍复算及全清单再核验通过；远端本次仅源码/协议/裁决/部分CSV/逻辑清单，raw与其他本地复算文件未镜像，不能称完整远端归档。
+
+
+## §216 A §215固定候选原始开局验收（事前授权）
+
+§215完整包清单核验，原候选不改一字，继承§200真实tick0完整检查点、固定原输入与资源；不在27422拍安装。新单臂固定0→32625共32625拍，8段，每段≤4096。此为新的原始开局兼容及递归表达问题，不续§215预算；终点同§215，不声称全68488拍。验收原11次完整出生及逐拍生产贡献、实际复合自写与新机制消费/再形成，不能以更多写入或材料等价晋升。无重试/扩窗/调参；若不变量失败只认已封存前缀。D待审，CI暂停。[协议](product_selfwrite_opening/PREREG216.json)。

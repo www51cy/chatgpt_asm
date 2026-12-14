@@ -1,3 +1,9 @@
+# 当前交接：ASM 系统详细设计（2026-12-14）
+
+项目负责人已批准阶段转换。A当前唯一活动是D02基础物理与元法则详细设计。开工读真实HEAD、AGENTS、README、CHARTER、CURRENT、[设计入口](../../design/README.md)、[D01需求规格](../../design/D01_REQUIREMENTS.md)、[D08追溯](../../design/D08_TRACEABILITY.csv)及所涉固定来源。前期锚点 `f4b511f7e3dd1eaa820c8d292637683b47c02d24`；[前期完整交接固定版本](https://github.com/www51cy/chatgpt_asm/blob/f4b511f7e3dd1eaa820c8d292637683b47c02d24/artifacts/U1_FUTURE_STATE_CLOSURE/HANDOFF.md)。D01需求基线已形成17项，独立审查待办；D02—D07/D09未完成，D08持续扩展。先机器后谱系，先需求与设计再实现；保留所有原有科学与工程资产，不重跑已关闭实验。现阶段无新机器授权，CI暂停；必要定向验证须另行明确问题、协议及预算。任何新设计不得以旧UID、地址、精确出生轨迹作未经论证的普遍物理目标；按可辨别有效功能保持及形成验收。历史D待审、缺档与科学边界不变。D02需给出实际物理映射、必要/可选/待证假设、资源及执行语义和反证，不能只交提纲。下方保留全部前期历史交接，不构成当前运行指令。
+
+---
+
 # §75 U1-EVO
 [Current development handoff](u1_evo/HANDOFF.md). Codex one bounded natural candidate run, C→D→A. Frozen U1 retained.
 

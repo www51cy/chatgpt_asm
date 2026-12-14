@@ -863,3 +863,12 @@ UID3出生PC8=2221 JUMP7（420次出生版本取指），无完整2021 LOAD7；P
 ## §216 A §215固定候选原始开局验收（事前授权）
 
 §215完整包清单核验，原候选不改一字，继承§200真实tick0完整检查点、固定原输入与资源；不在27422拍安装。新单臂固定0→32625共32625拍，8段，每段≤4096。此为新的原始开局兼容及递归表达问题，不续§215预算；终点同§215，不声称全68488拍。验收原11次完整出生及逐拍生产贡献、实际复合自写与新机制消费/再形成，不能以更多写入或材料等价晋升。无重试/扩窗/调参；若不变量失败只认已封存前缀。D待审，CI暂停。[协议](product_selfwrite_opening/PREREG216.json)。
+
+
+## §216 A §215固定候选原始开局验收（有限兼容阳性，递归积累未证）
+
+输入 ef233fa6a3631257679fc231f86258212eab31d7；事前授权 d5232d28a181339cc9a9470c506efc90d1f82904。§215离线包SHA与216项清单核验；候选不改一字，继承§200真实tick0开局，固定0→32625共32625新增拍、8/8封存段、65250尝试完成行、16起止恢复、矩阵非干扰、50账本类别、47/47继承测试。前27640拍全部节点一致，4次复合自写与§215收据相同；27422→32625共5203重叠节点行全等，终点完整payload除run_id外与§215完全相同。11/11出生事件与节点出生状态完全保持，520/520改变子代程序原生provenance逐条相同，全UID内容拍末相等。UID9节点差4985、执行状态差2975，其他UID零差；原生WRITE0 trace 4994/5055，自写改变21/19，分配11/11，出生11/11。新增61笔trace不构成新增有效生产。证明中途安装不是§215局部共存结果必要条件；固定工程物理的原始开局有限兼容，不是内生发明该物理、全68488拍兼容或递归积累证明。冻结U1/§200，§215保留为独立科研资产，不批准替换；9a保持、9b/10未通过。关闭本轮32625拍预算。下一构造须实际改变生产性生成贡献，继承旧贡献并检验新贡献参与再生成；停止调四次自写、原始操作数或追求trace数量。D待审，CI暂停。
+
+离线完整包 ASM_U1_PRODUCT_SELFWRITE_OPENING_216_complete_CORE_v1.zip，8629305字节、248成员、247项清单，SHA256 a44f02f52c6f61091fef5b5dd460541cc19ff7165e312243d0a5a29bd023e875。独立解压全清单及零拍复算通过。容器GitHub DNS失败；本轮提交复算程序、5派生CSV、校验、裁决、复算说明、逻辑清单与8段状态/清单。41个原始gzip文件及其他未传文本仍需镜像，§215原件缺口仍在，禁止重跑补档。不能称远端完整归档。
+
+[裁决](product_selfwrite_opening/RESULT216.md) · [事前协议](product_selfwrite_opening/PREREG216.json) · [实算](product_selfwrite_opening/run216.py) · [零拍核验](product_selfwrite_opening/verify216.py) · [证据](product_selfwrite_opening/verified216.json) · [出生](product_selfwrite_opening/births216.csv) · [逐拍比较](product_selfwrite_opening/row_comparison216.csv) · [92格矩阵](product_selfwrite_opening/matrix216.csv) · [复合自写](product_selfwrite_opening/routes216.csv) · [分段](product_selfwrite_opening/segments216.csv) · [原件逻辑清单](product_selfwrite_opening/run216/SHA256SUMS) · [复算](product_selfwrite_opening/REPRODUCE216.md)

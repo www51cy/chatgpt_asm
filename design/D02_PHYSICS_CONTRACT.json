@@ -1,8 +1,8 @@
 {
-  "format": "ASM-D02-PHYSICS-CONTRACT-v1.0",
+  "format": "ASM-D02-PHYSICS-CONTRACT-v1.1",
   "input_commit": "2e587c51bfd414086002107dd3a1a3f88c957523",
-  "d01_base": "a81db0e5a53f5556822739efa37a3f3951a0d91b",
-  "status": "DESIGN_BASELINE_PENDING_INDEPENDENT_REVIEW_NOT_IMPLEMENTED",
+  "d01_base": "v1.2",
+  "status": "DESIGN_BASELINE_REVISED_PENDING_INDEPENDENT_REVIEW_NOT_IMPLEMENTED",
   "scope": "abstract physical contract and reference inheritance choices; concrete D04 implementation remains unselected",
   "reference_profiles": {
     "historical_U1": "BootstrapPool historical, source pin 510d1520f",
@@ -22,7 +22,7 @@
     },
     {
       "id": "G",
-      "type": "finite effective relation carriers and endpoint/eligibility/lifetime state, representation may reside in M,C,H"
+      "type": "finite relation carriers, endpoint/eligibility/lifetime; latent, expressed and effective statuses distinct; representation may reside in M,C,H"
     },
     {
       "id": "B",
@@ -34,7 +34,7 @@
     },
     {
       "id": "I",
-      "type": "input source identity/cursor, external supply protocol state, clock/phase, RNG and scheduler state"
+      "type": "internal input cursor/source identity, supply protocol state, clock/phase, RNG and scheduler state; external u is not this state"
     }
   ],
   "transition": {
@@ -53,9 +53,10 @@
     },
     "resource": {
       "stock": "for each capacity type j: K_j=F_j+U_j, nonnegative; admission A_j<=F_j, release L_j<=U_j; U'_j=U_j+A_j-L_j, K'_j=K_j+external_supply_j-external_withdrawal_j; F'_j=K'_j-U'_j>=0. Any withdrawal requires enough free capacity after ordered actions.",
-      "work": "W_t from fixed supply rule; each attempted operation charges declared nonnegative costs (failed attempt also charged when executed); sum costs<=W_t; consumed work not released as storage; carry if explicitly defined.",
-      "history": "count physical representation and query work, including any runtime log scans. No claim §200 implements this complete accounting."
-    }
+      "work": "Each primitive/guard/attempt has a bounded execution model and declared cost by size, accesses, computation or a proved worst-case bound. Reserve or meter before executing. A failed executed attempt pays its actual declared cost. Admission and rejection itself must have bounded accounted work; exhausted budget cannot trigger hidden host scans. Work credits replenished only by fixed declared supply rule; release of storage is not work refund.",
+      "history": "Count physical representation and access/maintenance work, including indexing, serialization, hashing and all runtime log scans. No unit-cost unbounded query, arbitrary-length integer or hidden wrapper; use bounded primitive inputs or size-dependent cost and legal refusal. D04 specifies cost units/primitive bounds, supply and resource accounting; no claim old profile already satisfies."
+    },
+    "input_signature": "(X_next,E)=Phi(X,u), X in Q, u external allowed protocol input; all in-flight and failed outcomes explicit"
   },
   "rules": [
     {
@@ -79,7 +80,25 @@
         "S41",
         "S42"
       ],
-      "acceptance": "值域封闭、空缺/0区别、读写端口及版本身份；D04决定布局。"
+      "acceptance": "值域封闭、空缺/0区别、读写端口及版本身份；D04决定布局。",
+      "requirement_links": [
+        {
+          "requirement": "R03",
+          "kind": "DIRECT"
+        },
+        {
+          "requirement": "R04",
+          "kind": "DIRECT"
+        },
+        {
+          "requirement": "R07",
+          "kind": "DIRECT"
+        },
+        {
+          "requirement": "R17",
+          "kind": "DIRECT"
+        }
+      ]
     },
     {
       "id": "P02",
@@ -104,7 +123,25 @@
         "S35",
         "S36"
       ],
-      "acceptance": "全域编码无碰撞；共同合法零代数前像分离；同真实种子甲/例差10格；后续新物理必须保留可辨别输入作用。"
+      "acceptance": "全域编码无碰撞；共同合法零代数前像分离；同真实种子甲/例差10格；后续新物理必须保留可辨别输入作用。",
+      "requirement_links": [
+        {
+          "requirement": "R01",
+          "kind": "DIRECT"
+        },
+        {
+          "requirement": "R02",
+          "kind": "DIRECT"
+        },
+        {
+          "requirement": "R04",
+          "kind": "DIRECT"
+        },
+        {
+          "requirement": "R15",
+          "kind": "CONTEXT"
+        }
+      ]
     },
     {
       "id": "P03",
@@ -129,7 +166,29 @@
         "S28",
         "S33"
       ],
-      "acceptance": "逐事件认证真实读/形成/消费；同背景对照；改变路由而不改实际贡献的反例保留。"
+      "acceptance": "逐事件认证真实读/形成/消费；同背景对照；改变路由而不改实际贡献的反例保留。",
+      "requirement_links": [
+        {
+          "requirement": "R01",
+          "kind": "DIRECT"
+        },
+        {
+          "requirement": "R04",
+          "kind": "DIRECT"
+        },
+        {
+          "requirement": "R05",
+          "kind": "CONTEXT"
+        },
+        {
+          "requirement": "R08",
+          "kind": "DIRECT"
+        },
+        {
+          "requirement": "R12",
+          "kind": "CONTEXT"
+        }
+      ]
     },
     {
       "id": "P04",
@@ -142,7 +201,7 @@
         "R10",
         "R15"
       ],
-      "semantics": "完整状态含材料、关系、控制、资源、输入及调度、有效历史和消费游标。历史日志只要被运行时查询即属物理；只有未来充分投影证明后可外置。",
+      "semantics": "完整状态含材料、关系、控制、资源、输入及调度、有效历史和消费游标。历史日志只要被运行时查询即属物理；只有未来充分投影证明后可外置。 X属于Q；重叠视图服从Q1—Q6一致性；外部u与内部I分离。",
       "alternatives_and_boundary": "矩阵或出生内存、当前节点相同均非未来等价；禁止未计费查询离线记录。",
       "sources": [
         "S08",
@@ -157,7 +216,29 @@
         "S37",
         "S38"
       ],
-      "acceptance": "完整检查点及真实读写者闭包，逐阶段消费者、偏移、动态profile核对；D03证明充分投影。"
+      "acceptance": "完整检查点及真实读写者闭包，逐阶段消费者、偏移、动态profile核对；D03证明充分投影。 实际字段一致性/合法初态/所有提交保持Q；观察输出状态分账。",
+      "requirement_links": [
+        {
+          "requirement": "R05",
+          "kind": "CONTEXT"
+        },
+        {
+          "requirement": "R06",
+          "kind": "DIRECT"
+        },
+        {
+          "requirement": "R09",
+          "kind": "CONTEXT"
+        },
+        {
+          "requirement": "R10",
+          "kind": "DIRECT"
+        },
+        {
+          "requirement": "R15",
+          "kind": "CONTEXT"
+        }
+      ]
     },
     {
       "id": "P05",
@@ -188,7 +269,29 @@
         "S39",
         "S46"
       ],
-      "acceptance": "记录phase/slot/ordinal、队列快照与实际前后状态；非法、拒绝及耗尽有明确语义；D04冻结具体实现。"
+      "acceptance": "记录phase/slot/ordinal、队列快照与实际前后状态；非法、拒绝及耗尽有明确语义；D04冻结具体实现。",
+      "requirement_links": [
+        {
+          "requirement": "R01",
+          "kind": "DIRECT"
+        },
+        {
+          "requirement": "R06",
+          "kind": "DIRECT"
+        },
+        {
+          "requirement": "R07",
+          "kind": "DIRECT"
+        },
+        {
+          "requirement": "R15",
+          "kind": "CONTEXT"
+        },
+        {
+          "requirement": "R16",
+          "kind": "CONTEXT"
+        }
+      ]
     },
     {
       "id": "P06",
@@ -216,7 +319,33 @@
         "S33",
         "S41"
       ],
-      "acceptance": "数据源版本、有效地址、提交/拒绝、控制落点与资源变化；对照证明真实消费者；D04选择门律/执行核。"
+      "acceptance": "数据源版本、有效地址、提交/拒绝、控制落点与资源变化；对照证明真实消费者；D04选择门律/执行核。",
+      "requirement_links": [
+        {
+          "requirement": "R03",
+          "kind": "DIRECT"
+        },
+        {
+          "requirement": "R04",
+          "kind": "DIRECT"
+        },
+        {
+          "requirement": "R05",
+          "kind": "CONTEXT"
+        },
+        {
+          "requirement": "R08",
+          "kind": "DIRECT"
+        },
+        {
+          "requirement": "R10",
+          "kind": "DIRECT"
+        },
+        {
+          "requirement": "R12",
+          "kind": "CONTEXT"
+        }
+      ]
     },
     {
       "id": "P07",
@@ -230,7 +359,7 @@
         "R11",
         "R14"
       ],
-      "semantics": "按物理类型明确容量、免费量、占用、不可逆耗费、补给及释放；至少计材料驻留、关系/有效历史表示、读取与计算机会。任何物理操作在提交前检查预算/资格。每拍资源有限；跨时扩展只能由预冻结环境/资源律或合法内生获得。",
+      "semantics": "按物理类型明确容量、免费量、占用、不可逆耗费、补给及释放；至少计材料驻留、关系/有效历史表示、读取与计算机会。任何物理操作在提交前检查预算/资格。每拍资源有限；跨时扩展只能由预冻结环境/资源律或合法内生获得。 原语、守卫、失败、包装器与查询须有有限输入/执行上界或按实际大小及访问计费；计索引维护，不允许unit-cost无界宿主操作。",
       "alternatives_and_boundary": "cap=3/4仅参考配置；固定无界宿主trace是已有工程实现，不是免费物理。不同资源不假定可互换。",
       "sources": [
         "S08",
@@ -243,7 +372,33 @@
         "S37",
         "S38"
       ],
-      "acceptance": "逐事件资源不变量、成本与失败处理，实际共同路径；D03推导、D04确定计费函数和容量。"
+      "acceptance": "逐事件资源不变量、成本与失败处理，实际共同路径；D03推导、D04确定计费函数和容量。 明确拒绝本身成本及耗尽边界，逐微事件检查无隐形工作。",
+      "requirement_links": [
+        {
+          "requirement": "R02",
+          "kind": "DIRECT"
+        },
+        {
+          "requirement": "R06",
+          "kind": "DIRECT"
+        },
+        {
+          "requirement": "R07",
+          "kind": "DIRECT"
+        },
+        {
+          "requirement": "R08",
+          "kind": "DIRECT"
+        },
+        {
+          "requirement": "R11",
+          "kind": "CONTEXT"
+        },
+        {
+          "requirement": "R14",
+          "kind": "DIRECT"
+        }
+      ]
     },
     {
       "id": "P08",
@@ -259,7 +414,7 @@
         "R11",
         "R12"
       ],
-      "semantics": "关系载体具有有限内生表示、合法读/写/形成/组合/失活端口，端口可以经普通材料与执行间接实现；每个动态实例有实际消费者和有效期。独立关系图不是必需结构。",
+      "semantics": "关系载体具有有限内生表示、合法读/写/形成/组合/失活端口，端口可以经普通材料与执行间接实现；区分潜在载体、实际表达、有效作用及生产性贡献。潜在载体不要求已经有消费者，但必须实际表示并计费。普通合法加工形成实例，不预装目标组织生成器；独立关系图不是必需结构。",
       "alternatives_and_boundary": "validated/lease集合与固定资格守卫是原机制；记录增长、复制标签或永久保护不证明关系内生重组。",
       "sources": [
         "S12",
@@ -273,7 +428,41 @@
         "S37",
         "S38"
       ],
-      "acceptance": "提供生产者→载体→消费者→新形成的联合可达路径，独立贡献与资源闭合；D03/04落实表示和组合。"
+      "acceptance": "提供生产者→载体→消费者→新形成的联合可达路径，独立贡献与资源闭合；D03/04落实表示和组合。 对潜在、已表达、有效及生产性分别举证；无消费者不等于不存在载体，也不算有效关系。",
+      "requirement_links": [
+        {
+          "requirement": "R04",
+          "kind": "DIRECT"
+        },
+        {
+          "requirement": "R05",
+          "kind": "CONTEXT"
+        },
+        {
+          "requirement": "R06",
+          "kind": "DIRECT"
+        },
+        {
+          "requirement": "R07",
+          "kind": "DIRECT"
+        },
+        {
+          "requirement": "R08",
+          "kind": "DIRECT"
+        },
+        {
+          "requirement": "R10",
+          "kind": "DIRECT"
+        },
+        {
+          "requirement": "R11",
+          "kind": "CONTEXT"
+        },
+        {
+          "requirement": "R12",
+          "kind": "CONTEXT"
+        }
+      ]
     },
     {
       "id": "P09",
@@ -300,7 +489,33 @@
         "S31",
         "S32"
       ],
-      "acceptance": "实际来源、共同路径、功能端口、合法跨界因果对照；不允许事后改旧角色集合。"
+      "acceptance": "实际来源、共同路径、功能端口、合法跨界因果对照；不允许事后改旧角色集合。",
+      "requirement_links": [
+        {
+          "requirement": "R08",
+          "kind": "DIRECT"
+        },
+        {
+          "requirement": "R09",
+          "kind": "CONTEXT"
+        },
+        {
+          "requirement": "R10",
+          "kind": "DIRECT"
+        },
+        {
+          "requirement": "R11",
+          "kind": "CONTEXT"
+        },
+        {
+          "requirement": "R12",
+          "kind": "CONTEXT"
+        },
+        {
+          "requirement": "R13",
+          "kind": "CONTEXT"
+        }
+      ]
     },
     {
       "id": "P10",
@@ -314,7 +529,7 @@
         "R16",
         "R17"
       ],
-      "semantics": "冻结物理身份、完整初态、输入和资源协议；允许必要种子及基础操作，禁止预置验收目标；自然运行与干预分账；实验评分/科学验收不可被物理读取。",
+      "semantics": "冻结物理身份、完整初态、输入和资源协议；允许必要种子及基础操作，禁止预置验收目标；自然运行与干预分账；实验评分/科学验收不可被物理读取。 内部I与外部u分离；冻结环境反馈信息白名单及资源供给/撤回律，即便冻结的目标导向反馈也禁止。",
       "alternatives_and_boundary": "全0程序是U1参考初态，编码0对应ALLOC而非无语义空白；不能将其视为绝对无预装物理。",
       "sources": [
         "S06",
@@ -324,7 +539,33 @@
         "S28",
         "S34"
       ],
-      "acceptance": "开局状态与可用原语公开；来源证明后生功能；不按目标UID、时间或生产数量指定运行行为。"
+      "acceptance": "开局状态与可用原语公开；来源证明后生功能；不按目标UID、时间或生产数量指定运行行为。 验证外部信息边界、反馈来源及供给律，不读评分/验收目标/目标谱系。",
+      "requirement_links": [
+        {
+          "requirement": "R01",
+          "kind": "DIRECT"
+        },
+        {
+          "requirement": "R02",
+          "kind": "DIRECT"
+        },
+        {
+          "requirement": "R03",
+          "kind": "DIRECT"
+        },
+        {
+          "requirement": "R14",
+          "kind": "DIRECT"
+        },
+        {
+          "requirement": "R16",
+          "kind": "CONTEXT"
+        },
+        {
+          "requirement": "R17",
+          "kind": "DIRECT"
+        }
+      ]
     },
     {
       "id": "P11",
@@ -337,7 +578,7 @@
         "R14",
         "R16"
       ],
-      "semantics": "局部有限字母与有限单拍资源不排除发展；若完整有效状态空间与可辨别角色空间永久有限，则严格新增不可能无限持续。允许由固定供给律支持合法扩展的设计族；有限窗口仅作有界验收。",
+      "semantics": "局部有限字母与有限单拍资源不排除发展；若完整有效状态空间与可辨别角色空间永久有限，则严格新增不可能无限持续。允许由固定供给律支持合法扩展的设计族；有限窗口仅作有界验收。 R13严格保持只在事前固定角色域中作为9b有限证书，R14不要求全部自然演化单调。",
       "alternatives_and_boundary": "无界历史记录、更多槽或更多出生不等于组织生成条件发展；固定周期输入下有限确定状态最终周期。",
       "sources": [
         "S24",
@@ -345,7 +586,29 @@
         "S31",
         "S33"
       ],
-      "acceptance": "D03给有限性条件及扩展边界；D07预注册跨域发展，不声称有限实验证明无限。"
+      "acceptance": "D03给有限性条件及扩展边界；D07预注册跨域发展，不声称有限实验证明无限。 区分损失、替换和严格积累，不以开放性要求永恒单调。",
+      "requirement_links": [
+        {
+          "requirement": "R07",
+          "kind": "DIRECT"
+        },
+        {
+          "requirement": "R12",
+          "kind": "CONTEXT"
+        },
+        {
+          "requirement": "R13",
+          "kind": "CONTEXT"
+        },
+        {
+          "requirement": "R14",
+          "kind": "DIRECT"
+        },
+        {
+          "requirement": "R16",
+          "kind": "CONTEXT"
+        }
+      ]
     },
     {
       "id": "P12",
@@ -370,7 +633,25 @@
         "S44",
         "S45"
       ],
-      "acceptance": "D05验证非干扰、完全恢复、失败边界及原件；不以新设计晋升科学阶梯。"
+      "acceptance": "D05验证非干扰、完全恢复、失败边界及原件；不以新设计晋升科学阶梯。",
+      "requirement_links": [
+        {
+          "requirement": "R06",
+          "kind": "DIRECT"
+        },
+        {
+          "requirement": "R15",
+          "kind": "CONTEXT"
+        },
+        {
+          "requirement": "R16",
+          "kind": "CONTEXT"
+        },
+        {
+          "requirement": "R17",
+          "kind": "DIRECT"
+        }
+      ]
     }
   ],
   "source_identities": {
@@ -616,5 +897,38 @@
     "restore": 0,
     "ci": false,
     "new_machine": false
+  },
+  "revision": {
+    "prior_design_commit": "d7a425694f10a8d97f33602b95f8ba1f3d7efdb7",
+    "audit_commit": "d6b7a7bafe67a0ac429d0ad95562e536f2cccc52",
+    "audit_path": "science/D01_D02_DESIGN/AUDIT.md",
+    "audit_blob": "3f0ecf5f21c0480ee651581a0c140bfd747df29e",
+    "disposition": "A revisions supplied; independent D re-review pending",
+    "unchanged_evidence": "verified_d02.json is the original v1.0 verification; no repeat machine or archive run"
+  },
+  "legal_state_contract": {
+    "domain": "Q subset of typed representations, not unrestricted Cartesian product; legal initial state and all committed transitions must belong to Q",
+    "canonical_representation": "M,C,G,B,H,I are logical views over canonical storage. Aliases refer to one value/version; derived views are recomputed from canonical state or have explicit synchronization invariant and charged maintenance. No duplicate storage charge for one object; actual duplicate indexes cost resources.",
+    "predicates": {
+      "Q1": "material values, holes, residency and lifecycle consistent; no physical access to absent objects except explicit rejected or declared stale-reference semantics",
+      "Q2": "execution actor, PC/register/queue and phase valid under frozen profile; references resolve to eligible endpoints or explicitly typed stale/absent state; identity and write authority unambiguous",
+      "Q3": "relation carrier representation, version, endpoints and lifecycle agree with canonical material/control/history; latent carriers allowed; eligibility does not assert expression or effectiveness",
+      "Q4": "resource capacity/free/occupancy/work counters agree with actual canonical allocation and any physically accessed indexes; no uncharged alias copies",
+      "Q5": "effective history includes all runtime readers, consumer cursors and ordering; observer-only state is separate, never read by physical transition; reproducible output-control state retained in observation contract",
+      "Q6": "internal I contains protocol cursor, internal clock, random/scheduler and resource-credit state; exogenous u_t is a separate declared input; all legal transition inputs and terminal/failure outcomes specified"
+    },
+    "transition": "For X in Q and declared external input u, (X_next,E)=Phi(X,u), fixed profile. Successful and specified failed commits remain in Q; undefined/disallowed inputs have declared rejection/termination semantics. No arbitrary independent editing of logical views."
+  },
+  "environment_boundary": {
+    "external_state": "e_t outside physical X; I stores only internal protocol state",
+    "supply": "u_t=(raw scalar, declared resource increments/withdrawals, permitted external random symbols or other physical input); supply law and limits fixed before run",
+    "feedback": "u_t and e_next generated only from e_t, declared external schedule and predeclared physical efflux z_t on a whitelist. No access to science scoring, evaluation role mapping, target UID/lineage, desired output, audit-only records, or human adaptive selection to achieve target; frozen target-aware functions also fail.",
+    "audit": "record external inputs, supply/withdrawals, feedback source and whitelist/version; use common allowed environment protocol in matched comparisons; prove no prohibited information path"
+  },
+  "relation_lifecycle": {
+    "latent": "legal carrier representation available, possibly never consumed; still accounted",
+    "expressed": "actual eligible physical consumer reads/uses carrier in a real event",
+    "effective": "expressed carrier has independently certified effect in declared context; productive additionally changes declared subsequent formation/production outcome",
+    "formation": "ordinary legal internal processing must produce instances; no dedicated target organization generator, external graph, or evaluation feedback; carriers can become inactive without erasing all mediated contributions"
   }
 }

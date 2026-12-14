@@ -1,0 +1,17 @@
+{
+  "section": 215,
+  "input_commit": "066665ea50c3fa2cb8964f65ebaa6c7047004e80",
+  "base_checkpoint": "3ec35fe08f51f36bcf844e2e022f18844fff0a20b5a94c0558c3b951a7875964",
+  "start_checkpoint": "061a734d7ab86d368ce4513c50485eecec10e5163073df1b0ad37074c584f580",
+  "candidate_sha256": "3233f340d406a02d8d50e6ae2297ab64f8db358f4c3c03cbe96a4fca9d814108",
+  "runner_sha256": "863fccf6107c1cb1b2692fc92b1cc834b24accdffc60074692c0cdef248cd0f2",
+  "test_sha256": "1f8720303c3fe311e737a67fa5caef5f58d551a6f16de4a7f1f2216e7e319e12",
+  "bounds": [27422, 29470, 31518, 32625],
+  "new_tick_budget": 5203,
+  "arms": ["candidate"],
+  "control": "archived §200 same physical history; §203 common cut; no replay of old budget",
+  "construction": "Existing native program self-WRITE with real LOAD reg; extra read from own pending child's same-address latest changed native LOAD-fed WRITE product. Add mod3, scope operand only, restore native register/source; no child write redirection, new slot, protection, resource or forced execution. Composite source explicitly uncertified as single native source.",
+  "exploratory_boundary_ticks": [27640, 27694, 27736, 27793],
+  "acceptance": "Actual native compound self-WRITE with exact product receipts; old complete UID9->11 production preserved in fixed window (identity and coverage, report timing); novel effective changed word with continuous version and subsequent actual fetch/production contribution. Compare archived node rows, actual allocation/child writes, 92-cell endpoints and full checkpoints. All required for positive inherited whole-machine candidate; additional recurrence not assumed.",
+  "stop": "one fixed candidate, no retry/extension; preflight or invariant failure stops; incomplete segments are not evidence of full run. Independent candidate engineering change at checkpoint, not fixed original opening, not endogenous invention of operand rule. D pending, CI paused."
+}

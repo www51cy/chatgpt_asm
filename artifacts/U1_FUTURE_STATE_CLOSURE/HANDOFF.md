@@ -846,3 +846,8 @@ UID3出生PC8=2221 JUMP7（420次出生版本取指），无完整2021 LOAD7；P
 输入 `a63473099279dab53158efff77af40d6e1352a7f`，继承§210四臂及§213，Bridge独立传输补齐三臂；32原件逻辑清单、四臂起止检查点/矩阵非干扰、唯一材料差异及50类事件偏移验收，keep 548节点行与§200一致。2192已归档拍，按实际输入/step_fn重算门感知状态及哈希，94/94提案与原生记录匹配，新增机器拍0。四臂UID3内容相等548/548/430/430行，撤销61两臂首差20438。20144四臂同一哈希、格56 0→2及2211 JUMP4均形成，真实交付与完整出生仅前两臂；反证本例生产关系是生成该产物必要条件的解释。20013前两臂继承SEAL grant，20091同哈希格73=2提案被阻断，后两臂无grant、1121 SEAL7→1221 HALT7，20093原生PC6取指4/4/5/5，20554前两臂release。已有生产关系可改变选择与传递，不能推出改变提案生成；出生材料总效应，不是独立grant消融、通用全态等价或新自然实验。保持冻结U1/§200，§212反证、§213资产及§203自主生成资产保持，9a保持、9b/10未通过，无新增整机能力。停止本JUMP个案及以保护/转移代替生成；下一构造必须有真实加工影响新规则形成的可执行见证，并保留原生产关系；优先使用已有内容响应与§203实际生成因果资产，先检索旧结果，不做重复实验。零新增动态预算，D待审，CI暂停。
 
 [裁决](production_generation_boundary/RESULT214.md) · [可执行复算](production_generation_boundary/verify214.py) · [94条门提案](production_generation_boundary/gate_projection214.csv) · [四臂摘要](production_generation_boundary/arms214.csv) · [校验](production_generation_boundary/verified214.json) · [复算说明](production_generation_boundary/REPRODUCE214.md)
+
+
+## §215 A 真实生产产物参与原生自写的继承性候选（事前授权）
+
+继承§203共同27422完整检查点、§200原始自然对照、§214生成/选择区分及§212不得夺走原子WRITE的反证。新变量为同一待生生产事务内先前真实LOAD-fed changed子WRITE产物作为原生LOAD-fed program self-WRITE的第二三进制供值，r'=(r+m_child[ptr]) mod3；既有子写不改址、不伪造同址READ，不增ISA/槽、保护、资源、指定UID/PC或时刻；实际增加一次三进制材料读取，临时寄存器及来源恢复，复合来源不得当单原生来源。候选继承§200固定CoexistingBranchPool；工程新物理并非内生发明元法则。前拍边界扫描四个宽松机会，非盲检或槽前像；9构造测试+38旧接口测试通过。单次固定27422→29470→31518→32625共5203新增拍，复用§200归档对照不重复运行。必须有实际原生复合自写、原UID9→11完整生产保持、新语义版本实际消费及生产贡献；任何不符不晋升。源码/runner/test SHA绑定协议，失败即停，不重试不扩窗。D待审，CI暂停。[协议](production_product_selfwrite/PREREG215.json)。

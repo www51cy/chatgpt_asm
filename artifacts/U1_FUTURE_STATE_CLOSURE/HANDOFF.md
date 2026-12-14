@@ -782,3 +782,7 @@ A输入c4a150ca，预注册4fc32a4c，证据提交dde274c1。继承§203离线�
 UID3出生PC8=2221 JUMP7（420次出生版本取指），无完整2021 LOAD7；PC9=0220 WRITE0，无出生后该位置实际取指。共同生产阳性不蕴含双规则组织共同功能遗传。冻结U1/§200/206保持、§207/208独立工程反证和§209因果资产保留，9a强化、9b/10未通过。没有构造或批准新整机替换；此为既有固定物理中的新因果知识，不是新增机器能力。关闭本轮预算。下一构造以已成功生产组织中实际供值→交付关系的功能继承、后继生产及内生再形成为对象，保留原生产可达与内容覆盖条件，不针对失败受体换址、指定UID/PC、延寿、强制资源或取指，不引入专用解释器。新动态预算另行预注册。事前协议已提交且runner Blob匹配；HANDOFF本节为事后补记，非声称事前HANDOFF更新。
 
 [裁决](productive_supplier_writer/RESULT209.md) · [事前协议](productive_supplier_writer/PREREG209.json) · [实算](productive_supplier_writer/run209.py) · [核验](productive_supplier_writer/verify209.py) · [证据](productive_supplier_writer/verified209.json) · [联合来源链](productive_supplier_writer/chains209.csv) · [92格矩阵](productive_supplier_writer/matrix209.csv) · [原件逻辑清单](productive_supplier_writer/run209/SHA256SUMS) · [复算](productive_supplier_writer/REPRODUCE209.md) · [接口测试](productive_supplier_writer/tests209.log)
+
+## §210 A 成功生产关系产物的后继生产因果检验（事前授权）
+
+继承§209完成的20008完整checkpoint及联合链CSV，§200六逻辑原件、§205六投影，原生记录筛得两条共同产物保持至出生：17730格54与18378格61，均1→0；格61位于出生PC3的实际ALLOC字，格54为SEAL参数。历史原件及§201–204已核对，不重复供体撤销或失败受体诊断。数学关系：在相同完整出生状态、输入和物理下，Y(a,b)=后继真实生产结果，a,b分别为上述两格保持或恢复前值；四臂固定20008→20556，各548拍，2192拍新授权；控制与§200原件逐拍及事件前缀匹配，原生ALLOC/子WRITE/出生与92格矩阵验收。仅出生切点材料干预，不改物理或历史，不是合法替代出生；不重跑§209/207/208。若控制不匹配即停止；不重试扩窗。阳性说明产物介导后继生产的有限材料总效应，不能声称相同完整字功能遗传、纯中介必要性或再形成；阴性不构造强制补丁。仍需新整机递归验收，D待审，CI暂停。[事前协议](productive_relation_reception/PREREG210.json)。

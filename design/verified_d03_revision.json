@@ -1,0 +1,89 @@
+{
+  "scope": "A finite mathematical regression fixtures and contract/trace checks; not natural dynamics, independent review or raw archive audit",
+  "input_commit": "075aa7431c18086a929e1dc53f9cf1ed98fb1538",
+  "tests": {
+    "AUD01_full_zero_inverse_boundary": "PASS",
+    "AUD01_q_zero_alone_counterexample": "PASS",
+    "AUD02_clamped_common_input_passes": "PASS",
+    "AUD02_hidden_efflux_invalidates_quotient": "PASS",
+    "AUD02_composed_projection_passes_with_efflux_and_environment": "PASS",
+    "AUD02_omitted_environment_or_termination_rejected": "PASS",
+    "AUD03_ordered_word_not_coexistence": "PASS",
+    "AUD03_two_certified_extensions_fixture": "PASS",
+    "AUD03_loss_after_production_cannot_be_repaired": "PASS",
+    "AUD03_certified_equivalent_replacement_retains_role": "PASS",
+    "AUD03_wrong_transaction_or_duplicate_receipt_rejected": "PASS",
+    "AUD03_missing_cause_and_stale_version_are_open": "PASS",
+    "AUD03_unknown_witness_not_pass": "PASS",
+    "AUD04_constant_fiber_can_have_cross_machine_new_output": "PASS",
+    "AUD04_reference_coverage_and_domain": "PASS",
+    "AUD05_typed_difference_and_version": "PASS",
+    "AUD05_unaligned_profile_input_and_units": "PASS",
+    "AUD06_trace_coverage_and_explicit_membership": "PASS",
+    "all_six_revision_obligations_and_scope": "PASS"
+  },
+  "tests_passed": 19,
+  "unicode_zero_prestate_boundary_cases": 10,
+  "q_zero_counterexample": {
+    "input_digits": [
+      2,
+      0,
+      1,
+      2,
+      0,
+      0,
+      0
+    ],
+    "neighborhood": [
+      0,
+      2,
+      2,
+      2,
+      0,
+      1,
+      0
+    ]
+  },
+  "feedback_counterexample": {
+    "clamped": [
+      0,
+      0
+    ],
+    "closed_loop": [
+      0,
+      1
+    ]
+  },
+  "monitor": {
+    "ordered_replacement_accepted_by_prefix": true,
+    "ordered_replacement_rejected": {
+      "state": "FAIL",
+      "why": "lost required role A",
+      "accepted_rounds": 0
+    },
+    "two_extensions": {
+      "state": "PASS",
+      "why": "terminal required set retained",
+      "accepted_rounds": 2
+    },
+    "equivalent_replacement": {
+      "state": "PASS",
+      "why": "terminal required set retained",
+      "accepted_rounds": 1
+    }
+  },
+  "constant_fiber_new_output": {
+    "within": "CONSTANT",
+    "cross": "NEW_OUTPUT_IN_DOMAIN",
+    "endogenous": "UNPROVED"
+  },
+  "traceability": {
+    "rows": 196,
+    "normative": 113,
+    "sourceRefs": 83,
+    "outside": 86
+  },
+  "machine_steps": 0,
+  "restore": 0,
+  "fetch_instruction": 0
+}

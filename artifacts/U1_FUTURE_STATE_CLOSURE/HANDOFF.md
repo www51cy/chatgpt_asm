@@ -800,3 +800,13 @@ UID3出生PC8=2221 JUMP7（420次出生版本取指），无完整2021 LOAD7；P
 ## §211 A 原生生成通道的继承性构造准入（零新增拍，事前固定正式检验）
 
 §209/210已有共同生产及后继ALLOC因果阳性，不再重做。实际复用§200 68488拍、§205六投影及§210直接包（SHA已核）、§201/203自写链。前期探索性静态扫描已发现成功支系常满覆盖即出生，故本节不是盲检。具体构造：把出生前可达的首ALLOC之前冗余WRITE0的一个参数三进制格，经真实原生供值的冗余子WRITE改成WRITE1；保留其他字、整个确定性静态PC轨道及独立READ/LOAD→WRITE0→SEAL生产环；不强制取指、资源、保护，不新增槽/供值/解释器，不指定UID/PC。数学关系 P(m')=P(m)，唯一规范化字差(2,0)→(2,1)，且生产环不含ALLOC；已有真实供值必须匹配新值，原目的格已同值、不得减少覆盖；供体曾实际改变自身程序。以历史拍末为边界而非slot精确前像，穷举14出生字及68488拍确认记录中的原生WRITE机会；无匹配则淘汰该有限构造，不宣称一般不可能；有匹配再要求slot前像及新动态预算。正式代码SHA事前封存，零新增动力学，CI暂停，D待审。[协议](native_generator_channel/PREREG211.json)。
+
+## §211 A 原生生成通道的继承性构造准入（有限构造族淘汰，零新增动力学）
+
+输入 `8157aefbbed33593c7fcf894f6289a1f5c601310`，Draft PR #1；前期探索扫描后固定正式代码与协议/HANDOFF `ab88b0a54c91ec8b91d50308bf0b7b47fdbc1bfc`（非盲检），12项新证据提交 `279dca8869bd4089ca82eb39d5c1de3e4c8a8f4f`，路径、大小与Blob身份一致。§210输入包228项清单及外SHA核验，§200六逻辑原件、§205六投影实际消费；§210产品/生产CSV及92格矩阵、20008完整checkpoint精确恢复与矩阵非干扰。构造族E(m,v)要求一格真实供值使首ALLOC前冗余WRITE0→WRITE1，其他规范化字、完整确定性静态PC轨道/循环入口不变，独立READ/LOAD→WRITE0→SEAL生产环且无循环ALLOC；原目的格前拍已同值、不增加槽/供值、不强制取指/保护/指定UID。固定物理归一化的两参数三进制格穷举，有限静态构造族，不是全态动力学定理。
+
+正式扫描68488确认拍/136976尝试完成记录，14出生15分配、12出生节点后来完整生产。只有UID3/7各4种静态单格方案（0211→0201/0221/0210/0212）；§210 UID3四案实际矩阵中均保持格61及0002 ALLOC2完整字。UID3–8六次成功出生中，前拍已满覆盖的实际子WRITE记录各0。全档实际子WRITE trace且前拍亲子待生条件3432条，659前拍满覆盖、1273原目标同值、589兼有供体此前改变程序自写，265还匹配原生程序copy_checks源收据；589宽边界集合静态构造与值匹配0条。前拍边界不是slot精确前像，不能宣称所有合法路由不可达。补充固定观测slot ptr/reg代数：UID3@20010 ptr0 reg1四案仅内容写；UID7@23058 ptr58 reg0四案中同值1、语义不变1、WRITE1→WRITE0两案。不是动态反事实，不能排除后续形成。§210因果生产条件实际进入构造排除；无新物理、无新整机能力、零新增机器拍。8构造+38接口测试通过，新解压186清单、5派生证据字节一致、46测试通过。离线包 ASM_U1_NATIVE_GENERATOR_CHANNEL_211_complete_CORE_v1.zip，4293710字节、187成员，SHA256 c6ad4c77361c7ed5715a836c999b88be90b276efe682598a6e5a79761238a525。
+
+裁决：淘汰本有限构造族在所观察历史中的准入，不批准运行；不是一般不可能定理。§206/208满覆盖后拼接条件不能直接迁移成功早期生产链。下一构造义务改为在实际生产事务尚未闭合时内生形成可共同表达的生产与生成组织，并使真实供给、可交付机会、可执行控制、程序目标和改变后语义共同成立，保持旧有效生产。此为待验证构造约束，不是充分条件；不把直接供体自写当普适遗传要求，允许§210产物转化。停止本单格方案、失败受体换址及重复历史诊断，不为无决策增量开动态预算；保持冻结U1/§200，§209/210及§203因果资产保留，9a保持、9b/10未通过。独立D待审，CI暂停。
+
+[裁决](native_generator_channel/RESULT211.md) · [事前协议](native_generator_channel/PREREG211.json) · [构造检验](native_generator_channel/construct211.py) · [复核](native_generator_channel/verify211.py) · [出生约束](native_generator_channel/derived/birth_feasibility211.csv) · [单格方案](native_generator_channel/derived/single_edit211.csv) · [供给机会](native_generator_channel/derived/supply_opportunities211.csv) · [条件代数](native_generator_channel/derived/first_slot211.csv) · [结果](native_generator_channel/derived/feasibility211.json) · [复算](native_generator_channel/REPRODUCE211.md) · [归档](native_generator_channel/archive211.json)

@@ -1043,3 +1043,7 @@ keep/parent/child/both出生2/2/2/3，完整§200出生记录匹配0/0/0/3，新
 离线 CORE `ASM_U1_SHARED_DELIVERY_ADMISSION_228_complete_CORE_v1.zip`，4654088字节，121成员/120清单，SHA256 `783e1566436ba7ca67bddb4558d973d8713f17e0931ffccf0b1e6061657fcedb`；独立工作根复算5派生结果及120清单匹配，ZIP CRC通过。远端本轮4派生CSV按单文件gzip存储，SHA256SUMS列原逻辑文件名；旧原始账本按固定HEAD引用，无新增raw。
 
 [RESULT228.md](shared_delivery_admission/RESULT228.md) · [shared228.py](shared_delivery_admission/shared228.py) · [result228.json](shared_delivery_admission/result228.json) · [REPRODUCE228.md](shared_delivery_admission/REPRODUCE228.md) · [deliveries228.csv.gz](shared_delivery_admission/deliveries228.csv.gz) · [versions228.csv.gz](shared_delivery_admission/versions228.csv.gz) · [program_relays228.csv.gz](shared_delivery_admission/program_relays228.csv.gz) · [scalar_alternatives228.csv.gz](shared_delivery_admission/scalar_alternatives228.csv.gz) · [SHA256SUMS](shared_delivery_admission/SHA256SUMS)
+
+## §229 A 预注册：普通内容的不同接收区共同响应
+
+从§228转向已有§116实际token与不同接收端数学，固定§200原始开局、输入、容量及全部既有候选链，只在已真实形成joint_token、目标区原生route为空、额外供体route非空且非零、另一区原有非零route存在时使用既有response函数，保留其余46格及原规则更新，不增token/ISA/资源、不指定UID/拍/地址。基线探索8个机会，非盲检。六逻辑原件及204 Python源码身份、完整起点恢复及矩阵非干扰前置通过。A批准一次68488拍，按原14完整出生记录及真实交付/资源保持、额外真实消费与再次生成裁决，不调参、重跑或扩窗；D待审，CI暂停。代码SHA和起点固定见[PREREG229.json](content_route_coexistence/PREREG229.json)。

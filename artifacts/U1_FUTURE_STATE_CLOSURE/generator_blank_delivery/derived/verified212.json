@@ -1,0 +1,188 @@
+{
+  "analysis_ticks": 0,
+  "candidate_advance": [],
+  "candidate_allocations": [],
+  "candidate_births": [],
+  "candidate_end": "3f60979768f035d75ee7d56e94ebf1cab1dafce6c1570a0d869e9defc9cb5066",
+  "candidate_final": [
+    {
+      "filled": 92,
+      "live": true,
+      "parent": 1,
+      "pc": 1,
+      "ptr": 53,
+      "uid": 2
+    },
+    {
+      "filled": 21,
+      "live": false,
+      "parent": 2,
+      "pc": 0,
+      "ptr": 0,
+      "uid": 3
+    }
+  ],
+  "candidate_selfwrite_at_divergence": {
+    "band": "program",
+    "changed": 1,
+    "new": 0,
+    "old": 2,
+    "pc": 9,
+    "ptr": 82,
+    "reg": 0,
+    "tick": 17288,
+    "writer": 2
+  },
+  "candidate_start": "09f1cf81a26fd068ac9402639629de972fff92e97049f0d12338d419eeea8db2",
+  "changed_node_rows": {
+    "2": 3275,
+    "3": 3275,
+    "4": 545
+  },
+  "compared_ledgers": 50,
+  "control_advance": {
+    "address": 82,
+    "kind": "advance",
+    "pair": [
+      2,
+      3
+    ],
+    "target": 87,
+    "tick": 17281
+  },
+  "control_allocations": [
+    [
+      "ALLOC",
+      20011,
+      3,
+      4
+    ]
+  ],
+  "control_births": [
+    [
+      "BIRTH",
+      20007,
+      2,
+      3,
+      3
+    ],
+    [
+      "BIRTH",
+      20555,
+      3,
+      4,
+      4
+    ]
+  ],
+  "control_causal_birth_regression": false,
+  "control_end": "fb4596fab2f742d3702abe02368b5d4c9163dee0d7bedb5ac001907251e049c4",
+  "control_final": [
+    {
+      "filled": 92,
+      "live": true,
+      "parent": 1,
+      "pc": 3,
+      "ptr": 10,
+      "uid": 2
+    },
+    {
+      "filled": 92,
+      "live": true,
+      "parent": 2,
+      "pc": 7,
+      "ptr": 41,
+      "uid": 3
+    },
+    {
+      "filled": 92,
+      "live": true,
+      "parent": 3,
+      "pc": 0,
+      "ptr": 0,
+      "uid": 4
+    }
+  ],
+  "control_selfwrite_at_divergence": {
+    "band": "program",
+    "changed": 1,
+    "new": 0,
+    "old": 1,
+    "pc": 9,
+    "ptr": 87,
+    "reg": 0,
+    "tick": 17288,
+    "writer": 2
+  },
+  "equal_ledgers": 28,
+  "first_difference": 17281,
+  "first_parent_difference": 17281,
+  "matrix_rows": 460,
+  "new_machine_accepted": false,
+  "other_new_supplier_routes": 0,
+  "program_selfwrites": {
+    "candidate": 9,
+    "control": 3
+  },
+  "routes": [
+    {
+      "actual_read": 0,
+      "after": 17,
+      "before": 16,
+      "candidate_post_ptr": 82,
+      "child": 3,
+      "control_coverage_after": 16,
+      "control_coverage_before": 16,
+      "control_post_ptr": 87,
+      "destination": 85,
+      "generator_word": "0221",
+      "origin_tick": 16933,
+      "original": 82,
+      "parent": 2,
+      "provenance_index": 491,
+      "source_tick": 17279,
+      "tick": 17281,
+      "value": 2
+    },
+    {
+      "actual_read": 0,
+      "after": 18,
+      "before": 17,
+      "candidate_post_ptr": 82,
+      "child": 3,
+      "control_coverage_after": 17,
+      "control_coverage_before": 17,
+      "control_post_ptr": 88,
+      "destination": 84,
+      "generator_word": "0221",
+      "origin_tick": 17288,
+      "original": 82,
+      "parent": 2,
+      "provenance_index": 494,
+      "source_tick": 17444,
+      "tick": 17446,
+      "value": 0
+    }
+  ],
+  "segments": [
+    {
+      "end": 18432,
+      "end_sha": "47a27ebfce49c28f0b1d3959b61142f45d91c9ce60a9a6e85e9a3a92fd186ea0",
+      "start": 16384,
+      "start_sha": "09f1cf81a26fd068ac9402639629de972fff92e97049f0d12338d419eeea8db2"
+    },
+    {
+      "end": 20480,
+      "end_sha": "319ca5bf6acec777006f327e557b3119f40c21aaf72f0939a10cc9b18540ae89",
+      "start": 18432,
+      "start_sha": "47a27ebfce49c28f0b1d3959b61142f45d91c9ce60a9a6e85e9a3a92fd186ea0"
+    },
+    {
+      "end": 20556,
+      "end_sha": "3f60979768f035d75ee7d56e94ebf1cab1dafce6c1570a0d869e9defc9cb5066",
+      "start": 20480,
+      "start_sha": "319ca5bf6acec777006f327e557b3119f40c21aaf72f0939a10cc9b18540ae89"
+    }
+  ],
+  "source_checkpoint": "ebc729c9835b5c6bf151cbaee689720a4f874503751380e241dedc2936b0cc72",
+  "steps": 4172
+}

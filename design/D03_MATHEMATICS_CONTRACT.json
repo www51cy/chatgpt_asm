@@ -1,0 +1,492 @@
+{
+  "format": "asm-d03-mathematics/1.0",
+  "input_commit": "c5958440717fcd152ae66545f27400b09c8c8eb8",
+  "status": "BASELINE_FORMED_PENDING_INDEPENDENT_REVIEW",
+  "authorization": {
+    "machine_steps": 0,
+    "restore": 0,
+    "fetch_instruction": 0,
+    "ci": "paused",
+    "new_physics": false
+  },
+  "rules": [
+    {
+      "id": "M01",
+      "name": "完整状态与有序阶段",
+      "physical": [
+        "P01",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P10",
+        "P12"
+      ],
+      "requirements": [
+        "R01",
+        "R03",
+        "R04",
+        "R05",
+        "R06",
+        "R15",
+        "R16",
+        "R17"
+      ],
+      "sources": [
+        "S02",
+        "S03",
+        "S06",
+        "S10",
+        "S11",
+        "S21",
+        "S22",
+        "S23"
+      ],
+      "d04_obligation": "字段级读写者、失败/终止、输入与输出边界；不得默认92格闭包；实现Q1—Q6，分离内部I与外生u"
+    },
+    {
+      "id": "M02",
+      "name": "宽字符完整分离",
+      "physical": [
+        "P02",
+        "P10"
+      ],
+      "requirements": [
+        "R01",
+        "R02",
+        "R04",
+        "R15"
+      ],
+      "sources": [
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S21",
+        "S22",
+        "S23"
+      ],
+      "d04_obligation": "保留全合法scalar独立编码与共同合法前像分离；historical仅独立旧profile；环境供给遵守冻结白名单和非目标反馈"
+    },
+    {
+      "id": "M03",
+      "name": "非线性差分与版本",
+      "physical": [
+        "P01",
+        "P03",
+        "P05",
+        "P06",
+        "P12"
+      ],
+      "requirements": [
+        "R04",
+        "R05",
+        "R06",
+        "R08",
+        "R09",
+        "R15"
+      ],
+      "sources": [
+        "S05",
+        "S07",
+        "S12",
+        "S13",
+        "S18",
+        "S19",
+        "S20"
+      ],
+      "d04_obligation": "三值共存格做GF3差分，空缺/生命周期/来源另记；秩不作角色数"
+    },
+    {
+      "id": "M04",
+      "name": "未来充分商与残余语言",
+      "physical": [
+        "P04",
+        "P05",
+        "P09",
+        "P10",
+        "P12"
+      ],
+      "requirements": [
+        "R05",
+        "R06",
+        "R09",
+        "R10",
+        "R15",
+        "R16"
+      ],
+      "sources": [
+        "S06",
+        "S07",
+        "S08",
+        "S14",
+        "S15"
+      ],
+      "d04_obligation": "允许输入、终止、输出及后继商；全部未来读者与生后写闭包；不明保留计费"
+    },
+    {
+      "id": "M05",
+      "name": "资源守恒、前缀与共享组织",
+      "physical": [
+        "P05",
+        "P07",
+        "P09",
+        "P11"
+      ],
+      "requirements": [
+        "R02",
+        "R07",
+        "R08",
+        "R10",
+        "R11",
+        "R14"
+      ],
+      "sources": [
+        "S10",
+        "S11",
+        "S15",
+        "S16",
+        "S17",
+        "S21",
+        "S22",
+        "S23"
+      ],
+      "d04_obligation": "实际逐事件计费；释放不退还工作；跨域读写允许且计费；守卫、失败、索引、历史查询均按有界实际工作计费"
+    },
+    {
+      "id": "M06",
+      "name": "联合可达与生成路径",
+      "physical": [
+        "P03",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09"
+      ],
+      "requirements": [
+        "R04",
+        "R07",
+        "R08",
+        "R10",
+        "R11",
+        "R12"
+      ],
+      "sources": [
+        "S06",
+        "S09",
+        "S10",
+        "S11",
+        "S16",
+        "S17",
+        "S18"
+      ],
+      "d04_obligation": "同一合法路径满足顺序、期限、版本、资源与实际消费者；旧槽界仅限旧物理"
+    },
+    {
+      "id": "M07",
+      "name": "贡献保持与条件消失",
+      "physical": [
+        "P03",
+        "P04",
+        "P08",
+        "P09"
+      ],
+      "requirements": [
+        "R05",
+        "R08",
+        "R09",
+        "R10",
+        "R12",
+        "R16"
+      ],
+      "sources": [
+        "S06",
+        "S07",
+        "S08",
+        "S09",
+        "S14",
+        "S15"
+      ],
+      "d04_obligation": "冻结角色域、合法对照和映射；两臂模拟保留签名；同充分商证明指定未来消失"
+    },
+    {
+      "id": "M08",
+      "name": "保持纤维及新增自由度",
+      "physical": [
+        "P03",
+        "P06",
+        "P07",
+        "P08",
+        "P09"
+      ],
+      "requirements": [
+        "R04",
+        "R07",
+        "R09",
+        "R11",
+        "R12"
+      ],
+      "sources": [
+        "S05",
+        "S07",
+        "S12",
+        "S16",
+        "S17",
+        "S18",
+        "S19"
+      ],
+      "d04_obligation": "在合法共同域求旧功能保持纤维内新作用分离；线性核仅筛选"
+    },
+    {
+      "id": "M09",
+      "name": "形成因果、共同作用与递归",
+      "physical": [
+        "P03",
+        "P08",
+        "P09",
+        "P10",
+        "P11"
+      ],
+      "requirements": [
+        "R03",
+        "R08",
+        "R09",
+        "R10",
+        "R11",
+        "R12",
+        "R13",
+        "R14",
+        "R16"
+      ],
+      "sources": [
+        "S07",
+        "S08",
+        "S09",
+        "S14",
+        "S15",
+        "S18",
+        "S21",
+        "S22",
+        "S23"
+      ],
+      "d04_obligation": "旧有效角色单射保持、严格新增、真实内生形成并共同消费；再次形成并保持全集；潜在载体、表达、有效与生产贡献分别认证"
+    },
+    {
+      "id": "M10",
+      "name": "有限性与证据分账",
+      "physical": [
+        "P04",
+        "P07",
+        "P10",
+        "P11",
+        "P12"
+      ],
+      "requirements": [
+        "R01",
+        "R02",
+        "R06",
+        "R07",
+        "R13",
+        "R14",
+        "R15",
+        "R16",
+        "R17"
+      ],
+      "sources": [
+        "S01",
+        "S02",
+        "S03",
+        "S06",
+        "S09",
+        "S16",
+        "S18",
+        "S21",
+        "S22",
+        "S23"
+      ],
+      "d04_obligation": "有限固定角色商禁止无限扩张；周期需有限增强状态及周期输入；开放供给不等同开放进化；严格保持仅限预定R13角色域，不是普遍单调演化"
+    }
+  ],
+  "source_identities": {
+    "S01": {
+      "path": "design/D01_REQUIREMENTS.md",
+      "commit": "c5958440717fcd152ae66545f27400b09c8c8eb8",
+      "blob": "f173a675e42e09f9cf17a136c39d637f476432bf"
+    },
+    "S02": {
+      "path": "design/D02_PHYSICS_CONTRACT.json",
+      "commit": "c5958440717fcd152ae66545f27400b09c8c8eb8",
+      "blob": "db541cff094bbe21066a10db3f6cb18f3ef8f5d8"
+    },
+    "S03": {
+      "path": "design/D02_PHYSICS.md",
+      "commit": "c5958440717fcd152ae66545f27400b09c8c8eb8",
+      "blob": "2dabcb0e513eade33af3b3b5fb7c19668a573470"
+    },
+    "S04": {
+      "path": "design/verified_d02.json",
+      "commit": "d7a425694f10a8d97f33602b95f8ba1f3d7efdb7",
+      "blob": "c7cd342922c6ae50ef3db5880a325975d537cad0",
+      "size": 3567
+    },
+    "S05": {
+      "path": "mathematics/U1_RULE_BRIDGE.md",
+      "commit": "d7a425694f10a8d97f33602b95f8ba1f3d7efdb7",
+      "blob": "e7deff37e5ad7d4f12c348c432395c13750a273b",
+      "size": 13073
+    },
+    "S06": {
+      "path": "mathematics/U1_FUTURE_STATE_CLOSURE_REACHABILITY.md",
+      "commit": "d7a425694f10a8d97f33602b95f8ba1f3d7efdb7",
+      "blob": "3dc4d4a0f744e0e2f595786840d995700f20a969",
+      "size": 42190
+    },
+    "S07": {
+      "path": "mathematics/NL54_R5B_HISTORICAL_CONTRIBUTION.md",
+      "commit": "d7a425694f10a8d97f33602b95f8ba1f3d7efdb7",
+      "blob": "86138522a09f44a37ff4c17cfa3a2cf53913dfb5",
+      "size": 14898
+    },
+    "S08": {
+      "path": "mathematics/NL54_R6_EFFECTIVE_RELATION_LIFECYCLE.md",
+      "commit": "d7a425694f10a8d97f33602b95f8ba1f3d7efdb7",
+      "blob": "128046f4d34f63a4b524f625d2cde1c4a36dd170",
+      "size": 11701
+    },
+    "S09": {
+      "path": "mathematics/U1_ORGANIZATION_DEVELOPMENT_PRINCIPLES.md",
+      "commit": "d7a425694f10a8d97f33602b95f8ba1f3d7efdb7",
+      "blob": "eb243fc74853d769a27ee2afc63e0ea03cdf244c",
+      "size": 15047
+    },
+    "S10": {
+      "path": "mathematics/U1_NATIVE_CONTROL_REACHABILITY.md",
+      "commit": "d7a425694f10a8d97f33602b95f8ba1f3d7efdb7",
+      "blob": "136f359523ef071c15f9e1caf42febbf2dc90ff3",
+      "size": 19002
+    },
+    "S11": {
+      "path": "mathematics/U1_PRODUCTION_REACHABILITY_INVARIANTS.md",
+      "commit": "d7a425694f10a8d97f33602b95f8ba1f3d7efdb7",
+      "blob": "806aa9582da089a3718ebeb44ae8b476f4ae2238",
+      "size": 20945
+    },
+    "S12": {
+      "path": "mathematics/matrix_ops.py",
+      "commit": "d7a425694f10a8d97f33602b95f8ba1f3d7efdb7",
+      "blob": "d276f44b185282d0f74f7e8b8d503a7913bfeb31",
+      "size": 7165
+    },
+    "S13": {
+      "path": "mathematics/test_matrix_ops.py",
+      "commit": "d7a425694f10a8d97f33602b95f8ba1f3d7efdb7",
+      "blob": "ac4f89751adf45734758c88a21dd4a0fe9d81c5b",
+      "size": 2803
+    },
+    "S14": {
+      "path": "artifacts/U1_FUTURE_STATE_CLOSURE/material_history_separation/RESULT225.md",
+      "commit": "d7a425694f10a8d97f33602b95f8ba1f3d7efdb7",
+      "blob": "a01ca5aeddedcb8ff632d3367971d44cf6035014",
+      "size": 4304
+    },
+    "S15": {
+      "path": "artifacts/U1_FUTURE_STATE_CLOSURE/postproduction_feedback/RESULT226.md",
+      "commit": "d7a425694f10a8d97f33602b95f8ba1f3d7efdb7",
+      "blob": "40a9eb8ace7cc5639b80a579308f18fa0eefd568",
+      "size": 6519
+    },
+    "S16": {
+      "path": "artifacts/U1_FUTURE_STATE_CLOSURE/resource_dependency_closure/RESULT227.md",
+      "commit": "d7a425694f10a8d97f33602b95f8ba1f3d7efdb7",
+      "blob": "a315a00736305231bb8eb9afb420f6827c794fbe",
+      "size": 5367
+    },
+    "S17": {
+      "path": "artifacts/U1_FUTURE_STATE_CLOSURE/shared_delivery_admission/RESULT228.md",
+      "commit": "d7a425694f10a8d97f33602b95f8ba1f3d7efdb7",
+      "blob": "445427807dbea32c65353c19ccde9552e232ffd7",
+      "size": 3612
+    },
+    "S18": {
+      "path": "artifacts/U1_FUTURE_STATE_CLOSURE/content_route_coexistence/RESULT230.md",
+      "commit": "d7a425694f10a8d97f33602b95f8ba1f3d7efdb7",
+      "blob": "3e0585dd5d305d7701f1c471cf598b87181f6844",
+      "size": 4323
+    },
+    "S19": {
+      "path": "artifacts/U1_FUTURE_STATE_CLOSURE/content_route_coexistence/routes230.csv",
+      "commit": "d7a425694f10a8d97f33602b95f8ba1f3d7efdb7",
+      "blob": "6ef73b7819c94ec3974946175e9c2098593de14c",
+      "size": 768
+    },
+    "S20": {
+      "path": "artifacts/U1_FUTURE_STATE_CLOSURE/content_route_coexistence/relations230.csv",
+      "commit": "d7a425694f10a8d97f33602b95f8ba1f3d7efdb7",
+      "blob": "d1079e1a23067019abaacd090a59baddd50045b0",
+      "size": 175
+    },
+    "S21": {
+      "path": "science/D01_D02_DESIGN/AUDIT.md",
+      "commit": "d6b7a7bafe67a0ac429d0ad95562e536f2cccc52",
+      "blob": "3f0ecf5f21c0480ee651581a0c140bfd747df29e"
+    },
+    "S22": {
+      "path": "design/D01_D02_AUDIT_RESPONSE.md",
+      "commit": "c5958440717fcd152ae66545f27400b09c8c8eb8",
+      "blob": "9b714bb0f4b7f38a71e74a286adbb957f795b7bb"
+    },
+    "S23": {
+      "path": "design/verified_d02_revision.json",
+      "commit": "c5958440717fcd152ae66545f27400b09c8c8eb8",
+      "blob": "44de4303cdf75d2eb11dc142c4759b60a9b00f2c"
+    }
+  },
+  "traceability": {
+    "rows": 187,
+    "format": "typed links, not cross product or independent proof"
+  },
+  "reported_inputs": {
+    "resource_matrix_227": [
+      [
+        0,
+        246,
+        0
+      ],
+      [
+        340,
+        0,
+        517
+      ],
+      [
+        124,
+        150,
+        0
+      ]
+    ],
+    "shared_scalar_228": {
+      "deliveries": 98,
+      "program": 43,
+      "content": 55,
+      "old": 1
+    },
+    "d02_unicode": {
+      "scalars": 1112064,
+      "historical_classes": 5876,
+      "ternary_width": 21,
+      "max_utf8_integer": 4103061439
+    }
+  },
+  "open": [
+    "actual field-level consumer closure",
+    "D04 architecture, capacity, costs and scheduler",
+    "natural joint reachability and legal causal interventions",
+    "D01/D02/D03 independent review",
+    "stage9b and stage10"
+  ],
+  "initial_analysis_commit": "d7a425694f10a8d97f33602b95f8ba1f3d7efdb7",
+  "independent_audit": {
+    "commit": "d6b7a7bafe67a0ac429d0ad95562e536f2cccc52",
+    "status": "CONDITIONAL_REVISIONS_REQUIRED; A revision committed; independent re-review pending"
+  }
+}

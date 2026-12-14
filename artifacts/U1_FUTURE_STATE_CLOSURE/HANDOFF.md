@@ -710,3 +710,18 @@ A输入50aeb5c8，预注册d5b78df4，证据提交943a5fbc。§202四臂复核�
 
 输入c4a150ca，复核§203离线包、20原件、19单测。自然新证据：UID9自写27793后的PC0连续版本29笔改变子代程序，全部来自同一27671真实LOAD（寄存器1→2），非READ复制，29格均保持至UID11出生32624；22格所在字在该格首变前实际取指，但首个后代自写44690前29格均已变。UID11两次程序自写44690/66088的四格取指前像最后变化全来自出生后门写；新WRITE0实际22次软无子消费，新JUMP实际2次。633次ALLOC均满容量拒绝，四段拍末空位5132行中下一拍125实际取指而零ALLOC（拍末非slot证明）。本轮不重复§203供体撤销；复用27422完整共同checkpoint重建5203拍至32625，保留真实出生后仅将29个实际批次格的2置为27671 LOAD前寄存器值1。此非受体历史前像/合法替代出生；检验批次材料对受体后续生成与生产的总效应。固定既有原始输入终点68488，唯一35863拍后缀，合计41066拍；不改物理、不重试、不扩窗。完整起止恢复、矩阵非干扰、自然原件和共同账本核验。D待审，CI暂停。
 [协议](native_generator_product_reception/protocol204.json)。
+
+
+## §204 生成器产物的受体历史贡献与生产机会 — INTERRUPTED（有限证据保留）
+
+A输入c4a150ca，预注册4fc32a4c，证据提交dde274c1。继承§203离线包SHA、20逻辑原件及19单测复核。不重做§202/203反事实。固定§200候选。
+
+自然全68488拍新事实：UID9在27793自写PC0 WRITE1→WRITE0，连续版本29笔改变UID11程序，全为27671实际LOAD供值2（寄存器1→2），非READ复制，29格保持至32624出生；22格所在字在该格首变前实际取指，44690首自写前29格均已变。UID11两次改变程序自写44690/66088的取指四格最后变化均是出生后门写，无同拍门改该字。首新WRITE0实际22次软无子消费，次新JUMP实际2次。633实际ALLOC与633满容量拒绝一致，零分配/子写/出生；四段拍末空位5132行，下一拍125实际取指而零ALLOC。空位拍末非slot证明。不能排除继承材料间接控制流贡献。
+
+受体批次反事实保留UID11出生，27422共同完整checkpoint恢复5203拍至32625，49类47736条原账本前缀及节点行一致，仅实际29批次格2→LOAD前寄存器值1，其它完整状态不变；非受体历史前像/合法替代出生。单次固定预算41066拍。容器120秒超时，进程终止，未到终点、截断gzip；两份完整共同/干预checkpoint落盘并精确恢复/矩阵非干扰。依协议不重试、不扩窗。共同确认28672拍（27422..56093），后缀23469；57344条attempt/done，31697状态行中的3025行不具共同确认，剩余12394预算未确认而非证明未执行。首个非直接编辑字段差32626，PC10→2；23469行UID11节点差，其他UID节点行全等。29格均曾离开各自初值（自然43054/干预40910），后续节点差仍持续；56093拍内存差61（33内容28程序）；非HALT拍末6132/10745，程序材料变化拍300/285，不能归因自写。两臂未见UID11后代，另一支系UID12均54912首见live。1104矩阵行，19相关接口测试通过，新解压零拍复核一致。缺后缀原生事件与完整终点，不能声称全实验PASS；原始截断压缩字节单列SHA保留，互证前缀为派生gzip。
+
+裁决：§204自然来源与限域历史状态效应保留，动态任务INTERRUPTED。初始格值连续性消失不蕴含反事实节点差消失，但非功能保持/独立生成器遗传/永久效应证明。固定容量下生成组织、有效消费与合法资源机会须共同可达；不增加写入次数、指定格补全、外部解释器、容量或强制调度。冻结U1/§180/§197/199/200/201/202/203保持；9a保持，9b/10未通过。没有新增整机候选。下一研究先使用可精确继承的完整检查点及逐段原生账本落盘，避免再次丢失运行尾证据；构造约束为原生生成器与原有完整生产组织及合法资源机会的相容性。旧预算不自动重跑/续跑，新动态预算须事前裁决。D独立审计待办，CI暂停。
+
+本轮实际21项新文件Git Blob与本地清单逐项一致，已提交、远端树回读路径/大小/Blob全等，父提交协议Blob一致。离线部分包 ASM_U1_NATIVE_GENERATOR_PRODUCT_RECEPTION_204_partial_CORE_v1.zip，8944941字节、178成员，SHA256 6b0f2892d99b58e139f4102dc713f917530f38d0c4e2e06d006fd53b2fc0d03e；独立解压成员校验、截断原件与互证前缀及矩阵复核通过。完整实验未交付。
+
+[裁决](native_generator_product_reception/RESULT204_PARTIAL.md) · [协议](native_generator_product_reception/protocol204.json) · [程序](native_generator_product_reception/study204.py) · [自然证据](native_generator_product_reception/census204.json) · [部分复核](native_generator_product_reception/verify_partial204.py) · [部分证据](native_generator_product_reception/verified204_partial.json) · [矩阵](native_generator_product_reception/matrix204_partial.csv) · [中断状态](native_generator_product_reception/run204/status.json) · [逻辑SHA](native_generator_product_reception/run204/SHA256SUMS) · [截断原件字节SHA](native_generator_product_reception/run204/interrupted/SHA256SUMS) · [复算](native_generator_product_reception/REPRODUCE204_PARTIAL.md) · [归档](native_generator_product_reception/archive204_partial.json)。

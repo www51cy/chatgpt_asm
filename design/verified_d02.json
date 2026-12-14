@@ -1,0 +1,145 @@
+{
+  "archived_tape": {
+    "distinct_historical_classes": 25,
+    "distinct_scalars": 25,
+    "length": 68488
+  },
+  "checkpoints": [
+    {
+      "capacity": 3,
+      "classes_excluding_object": 49,
+      "input_law": "widened",
+      "list_rows": 0,
+      "logical_sha256": "2217a3da925423611dc9df9fe2ed669fd6110df98d3159201b038272def3fc80",
+      "node_records": 1,
+      "pair_only": false,
+      "payload_sha256": "9d5daa3c2f5b7b35d9ecc902752c61c528e8186fd6de045e77dd4e78d70bac59",
+      "selected_sizes": {
+        "copy_checks": 0,
+        "delivery_events": 0,
+        "events": 0,
+        "parent_map": 1,
+        "relation_builders": 0,
+        "trace": 0
+      },
+      "state_fields": 120,
+      "step_fn": "asm_core.state:candidate_step",
+      "tick": 0,
+      "ttl": 40000
+    },
+    {
+      "capacity": 3,
+      "classes_excluding_object": 49,
+      "input_law": "widened",
+      "list_rows": 92191,
+      "logical_sha256": "611c34747d67dc6666dde3cbfb7144fb70882eb8a659c027a67fbbfd4e2650ff",
+      "node_records": 3,
+      "pair_only": true,
+      "payload_sha256": "02df8d6ac54d8f10e7c9266f9cabc6c67219b38cbb1378486e300f26103059c2",
+      "selected_sizes": {
+        "copy_checks": 1473,
+        "delivery_events": 1051,
+        "events": 1340,
+        "parent_map": 16,
+        "relation_builders": 2,
+        "trace": 34877
+      },
+      "state_fields": 120,
+      "step_fn": "asm_core.state:candidate_step",
+      "tick": 68488,
+      "ttl": 40000
+    },
+    {
+      "capacity": 3,
+      "classes_excluding_object": 50,
+      "input_law": "widened",
+      "list_rows": 58575,
+      "logical_sha256": "70562ce43f25ac0858158e05d4556005c8f0170b20a84e4cd741256dec41cc0c",
+      "node_records": 2,
+      "pair_only": true,
+      "payload_sha256": "db72dae00b6b71146bc59780e57d0d65a1d622665e6786431960c21a341dbb40",
+      "selected_sizes": {
+        "copy_checks": 1146,
+        "delivery_events": 688,
+        "events": 606,
+        "parent_map": 8,
+        "relation_builders": 1,
+        "trace": 18538
+      },
+      "state_fields": 121,
+      "step_fn": "asm_core.state:candidate_step",
+      "tick": 49152,
+      "ttl": 40000
+    }
+  ],
+  "historical_input_classes": {
+    "classes": 5876,
+    "distribution": {
+      "8": 128,
+      "16": 1374,
+      "24": 2187,
+      "32": 2187
+    },
+    "rows": 5876,
+    "sha256": "2ff0dc8fa6958432a27c612f46963968a7aa16bf236899bc74eb41170f38ba9f"
+  },
+  "input_witness": {
+    "chars": [
+      "甲",
+      "例"
+    ],
+    "historical_diff": [],
+    "sigma": [
+      1289,
+      24
+    ],
+    "widened_diff": [
+      6,
+      15,
+      16,
+      21,
+      22,
+      23,
+      25,
+      42,
+      43,
+      46
+    ],
+    "widened_parameters": [
+      [
+        15176882,
+        24
+      ],
+      [
+        14990987,
+        24
+      ]
+    ]
+  },
+  "logical_manifest_entries": 7,
+  "pool_steps": 0,
+  "runtime_read_witnesses": {
+    "InheritedSealContinuityPool._birth_source": [
+      "events",
+      "trace"
+    ],
+    "ProductFeedbackConsumerPool._read_value": [
+      "_active_feedback",
+      "_next_tick",
+      "feedback_events",
+      "feedback_products",
+      "nodes",
+      "trace"
+    ]
+  },
+  "scope": "sealed archives and pure local algebra only; no pool steps or restore",
+  "source_identities": 204,
+  "widened_unicode": {
+    "max_integer": 4103061439,
+    "scalars": 1112064,
+    "scope": "encoding enumeration plus zero-prestate algebraic separating proof; no natural reachability claim",
+    "ternary_digits": 21,
+    "unique_utf8_integers": 1112064,
+    "zero_state_witnesses": 6
+  }
+}

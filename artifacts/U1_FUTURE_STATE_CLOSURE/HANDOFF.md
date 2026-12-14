@@ -750,3 +750,13 @@ A输入c4a150ca，预注册4fc32a4c，证据提交dde274c1。继承§203离线�
 ## §207 A 原始开局单次自然验收预注册
 
 冻结§206候选源码不变，§200原始开局及全部68488输入拍，完整开局节点、RNG与动态状态相等（仅候选class及空新增账本不同）。使用§205六表作为基准回归输入，§205分段适配器与§206实际恢复接口。预算68488拍，分段8192，末段2952；不重试、不扩窗、不改参数，不授权因果臂。验证真实路由、原生产贡献保持、出生后完整新字实际消费和后继生产/新机制再形成；材料共存或出生数不替代递归验收。完整协议、候选、runner SHA见[预注册](supplier_original_opening/PREREG207.json)。D待审，CI暂停。
+
+## §207 A 原始开局验收：材料共存阳性、直接功能继承反证（INTERRUPTED）
+
+输入55b3b44c，预注册2f0ea181d1aedad2b6963977f0d6cf6df95c3a0d。固定§206候选源码不变，§200原始开局完整状态、RNG与输入带相同，仅候选class及空新增账本不同；实际继承§205六投影哈希、分段适配器及§206恢复接口。预算68488拍，9段；前7段57344拍完整COMMITTED，7个完整终点及原生事件后缀、逻辑SHA和偏移验收。第8段45秒容器超时，8192逐拍状态及16384尝试/完成记录完整gzip并逐拍验证，但缺终点、原生事件及COMMITTED；第9段未开始。65536拍状态/尝试支持，57344拍完整可继承，2952拍无确认状态、11144拍无完整分段验收；旧预算关闭，不重试不扩窗。新解压226项清单及四份派生证据字节一致。
+
+固定原始开局重现27715自写LOAD0、29138/29142/29146三次原生源匹配WRITE至77/78/79，trace/provenance/copy_checks逐项匹配；32624完整出生UID11，旧0211与新2000共存。12完整出生身份/时刻相等、11个完整出生tuple相等，1104格出生矩阵仅UID11三格不同。首差29138、末差37104，共7967 UID11差异节点行；34382实际READ格78使寄存器2→0四行，34386下一READ汇合，无此窗受体provenance写。35155原生门写2000→2010，37105两臂同2210及全部节点行相等，持续至65535（后8192仅状态/尝试）。37478首次PC7实际JUMP0，57344完整证据内PC7共509取指记录、LOAD0零，UID11程序自写一次44690且无成功子分配/出生；64964 UID13首见live状态但不计原生出生tuple。材料参与实际数据加工阳性、直接继承LOAD0规则消费阴性；节点汇合非完整未来有效状态闭包。旧能力仅在确认窗保持，不证全窗整机保持或递归积累。
+
+裁决：保留冻结U1、§200基座及§206/207材料相容工程资产，9a保持、9b/10未通过。生成器材料交付须与后继合法控制流实际消费及版本有效期共同可达；本见证出生32624、首次改写35155、首取指37478错序，不能靠增加传递字数或强制保护解决。下一构造利用已有实际READ数据效应、控制可达数学及生产组织，拒绝指定UID/PC/地址补丁、固定延迟、强制取指、容量扩展、外置语义。新动态预算需事前裁决，缩小分段边界或分离重型序列化/审计，不续跑旧预算；D待审，CI暂停。
+
+[裁决](supplier_original_opening/RESULT207.md) · [事前协议](supplier_original_opening/PREREG207.json) · [完整协议](supplier_original_opening/protocol207.json) · [实算](supplier_original_opening/run207.py) · [零拍核验](supplier_original_opening/verify207.py) · [证据](supplier_original_opening/verified207.json) · [路由CSV](supplier_original_opening/routes207.csv) · [出生矩阵](supplier_original_opening/birth_matrix207.csv) · [受体矩阵](supplier_original_opening/recipient_matrix207.csv) · [原件逻辑SHA](supplier_original_opening/run207/SHA256SUMS) · [中断](supplier_original_opening/run207/interruption.json) · [复算](supplier_original_opening/REPRODUCE207.md)。离线部分包 ASM_U1_SUPPLIER_ORIGINAL_OPENING_207_partial_CORE_v1.zip，11071143字节、227成员，SHA256 7b008ea27550a171494281a45d4f219b4c4c0476cdedeb93fbf29ac276a2fc1e。

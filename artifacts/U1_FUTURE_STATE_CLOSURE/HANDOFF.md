@@ -704,3 +704,9 @@ A输入50aeb5c8，预注册d5b78df4，证据提交943a5fbc。§202四臂复核�
 本轮21项新入库文件全部原字节回读相等，含7项新raw；预注册协议在父提交，Git Blob与本地协议匹配。离线完整包 ASM_U1_NATIVE_GENERATOR_INHERITANCE_203_complete_CORE_v1.zip，6843928字节、180成员，SHA256 671730da903bd995de03ed0735c087aff1e421a3b82d2f0b6f2b057970843099；新解压全成员校验、自然链/两臂零拍复核和19单测通过。仅本轮及直接复算依赖，不重复消耗§200/202已完成试验或历史包全量。
 
 [裁决](native_generator_inheritance/RESULT203.md) · [协议](native_generator_inheritance/protocol203.json) · [全出生生成器审计](native_generator_inheritance/census203.py) · [自然证据](native_generator_inheritance/evidence203.json) · [生成器CSV](native_generator_inheritance/generators203.csv) · [实算](native_generator_inheritance/run203.py) · [零拍核验](native_generator_inheritance/verify203.py) · [因果证据](native_generator_inheritance/verified203.json) · [矩阵](native_generator_inheritance/matrix203.csv) · [消费CSV](native_generator_inheritance/consumption203.csv) · [原件清单](native_generator_inheritance/run203/SHA256SUMS) · [复算](native_generator_inheritance/REPRODUCE203.md) · [上传清单](native_generator_inheritance/archive203.json)。
+
+
+## §204 生成器产物的受体历史贡献：A 固定批次反事实预注册
+
+输入c4a150ca，复核§203离线包、20原件、19单测。自然新证据：UID9自写27793后的PC0连续版本29笔改变子代程序，全部来自同一27671真实LOAD（寄存器1→2），非READ复制，29格均保持至UID11出生32624；22格所在字在该格首变前实际取指，但首个后代自写44690前29格均已变。UID11两次程序自写44690/66088的四格取指前像最后变化全来自出生后门写；新WRITE0实际22次软无子消费，新JUMP实际2次。633次ALLOC均满容量拒绝，四段拍末空位5132行中下一拍125实际取指而零ALLOC（拍末非slot证明）。本轮不重复§203供体撤销；复用27422完整共同checkpoint重建5203拍至32625，保留真实出生后仅将29个实际批次格的2置为27671 LOAD前寄存器值1。此非受体历史前像/合法替代出生；检验批次材料对受体后续生成与生产的总效应。固定既有原始输入终点68488，唯一35863拍后缀，合计41066拍；不改物理、不重试、不扩窗。完整起止恢复、矩阵非干扰、自然原件和共同账本核验。D待审，CI暂停。
+[协议](native_generator_product_reception/protocol204.json)。

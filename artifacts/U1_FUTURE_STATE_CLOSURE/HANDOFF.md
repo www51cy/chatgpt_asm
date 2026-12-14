@@ -1055,3 +1055,13 @@ keep/parent/child/both出生2/2/2/3，完整§200出生记录匹配0/0/0/3，新
 ## §230 A 预注册：§229不变物理的完整原始开局独立试验
 
 §229额度关闭，不续跑缺失检查点。新一轮仅修改运行器：真实动态pair_only恢复适配、先原子封存再验收，全部8192旧前缀逐帧对齐；不改候选源码或输入。204源文件、§200六逻辑原件、§229原始起点与§200终点恢复回归均通过。A批准一次68488拍，按原14完整出生、旧供值控制资源贡献及独立新增消费再形成验收；不调参、重跑或扩窗，D待审，CI暂停。[PREREG230.json](content_route_coexistence/PREREG230.json)
+
+## §230 A 裁决：共同响应原始开局验收，早期加速与旧生产保持反证（INTERRUPTED）
+
+输入803c4c18e254ca5aa60fff50f3244fb5c1d28800，预注册cebfd4086903325670539095a15057a36762c453。实际继承§229 CORE247项、204源文件及§200六逻辑原件，候选物理SHA不变；仅运行器动态pair_only恢复适配及先封存后验收。真实新原开局单次执行六完整段49152/68488拍、98304 attempt/done；6检查点逐字节恢复/矩阵非干扰、列表账本前缀、8192旧帧复现全部通过。首次差3961，峰值3。同步接口超时，进程已停；第7段两gzip不闭合，3579尝试/完成记录至attempt50941、1189状态至50340，仅原始残片，不计入验收、未回退重跑。最后完整payload db72dae00b6b71146bc59780e57d0d65a1d622665e6786431960c21a341dbb40。
+
+同49152拍§200/230出生11/6，generation10/6，ALLOC12/7，advance761/681，程序自写改变23/19，完整出生匹配2。UID3出生20007→8837，25/44程序格差；旧精确保持事前条件已经失败，不由未达终点而恢复。13真实新增响应均1→2（3961..4585），逐笔原生copy_check/capture/expire及两格mod3核验，后续无跨代新响应再形成。4455 READ42→4457 native WRITE42(2)真实bootstrap及pair_only切换，原15079→4457；不是完整中介必要性。既有关系分支0→2133，全部flow匹配，1768次同槽原生零谓词落点差；3→4集中2113/1764/40推进，局部谓词表达不等于新增生产贡献，非全轨迹消融。冻结U1/§200，§229/230独立工程资产与有限反证，拒绝替换、关闭余预算，不调参或凑终点。下一构造以有效事务推进与真实跨代控制贡献为组织单元，不以分支次数、提前出生替代机制积累。9a有界强化、9b/10未通过；D待审，CI暂停。
+
+离线现存完整证据包 ASM_U1_CONTENT_ROUTE_COEXISTENCE_230_partial_CORE_v1.zip，7274095字节、281成员/280清单，SHA256 a40e28fd51079e64cc92b3cc9a3819263d467a353517ef65cc56711d6027f609；独立解压280项前后哈希、零拍复算通过。远端源码、派生CSV及JSON gzip、原始逻辑/残片哈希入库；原始27文件（25封存+2残片）二进制镜像尚未齐，§229旧原件和身份清单亦在离线依赖中，不能称远端可独立复算。科研CI不启动。
+
+[RESULT230.md](content_route_coexistence/RESULT230.md) · [REPRODUCE230.md](content_route_coexistence/REPRODUCE230.md) · [PREREG230.json](content_route_coexistence/PREREG230.json) · [run230.py](content_route_coexistence/run230.py) · [verify230.py](content_route_coexistence/verify230.py) · [relations230.py](content_route_coexistence/relations230.py) · [archive230.py](content_route_coexistence/archive230.py) · [births230.csv](content_route_coexistence/births230.csv) · [relations230.csv](content_route_coexistence/relations230.csv) · [segments230.csv](content_route_coexistence/segments230.csv) · [routes230.csv](content_route_coexistence/routes230.csv) · [verified230.json.gz](content_route_coexistence/verified230.json.gz) · [raw_identities230.json.gz](content_route_coexistence/raw_identities230.json.gz) · [run230/SHA256SUMS](content_route_coexistence/run230/SHA256SUMS) · [run230/INTERRUPTED_SHA256SUMS](content_route_coexistence/run230/INTERRUPTED_SHA256SUMS)

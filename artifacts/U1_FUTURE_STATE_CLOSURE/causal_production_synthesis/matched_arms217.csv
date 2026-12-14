@@ -1,0 +1,13 @@
+section,arm,factor_a,factor_b,start,end_exclusive,parent,child,parent_allocations,native_child_writes,changed_program_writes,parent_specific_coverage,birth,changed_program_selfwrites
+209,both,1,1,17289,20008,2,3,0,55,44,92,1,0
+209,supplier_revert,0,1,17289,20008,2,3,0,39,35,31,0,0
+209,writer_revert,1,0,17289,20008,2,3,0,13,10,21,0,6
+209,both_revert,0,0,17289,20008,2,3,0,6,6,22,0,2
+210,keep,1,1,20008,20556,3,4,1,45,44,92,1,0
+210,restore54,0,1,20008,20556,3,4,1,45,44,92,1,0
+210,restore61,1,0,20008,20556,3,4,0,0,0,0,0,0
+210,restore_both,0,0,20008,20556,3,4,0,0,0,0,0,0
+213,keep,1,,20556,22132,4,5,1,45,44,92,1,0
+213,restore,0,,20556,22132,4,5,1,0,0,0,0,0
+203,natural,1,,27422,32625,9,11,0,282,34,92,1,14
+203,withdrawal,0,,27422,32625,9,11,0,8,8,32,0,0

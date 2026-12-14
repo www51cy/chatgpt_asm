@@ -1,0 +1,50 @@
+{
+  "section": 209,
+  "role": "A",
+  "input_head": "292df60b17feb2570033dbaddd9164ffc6e420b2",
+  "question": "In an already successful production transaction, do two distinct self-generated supplier and writer versions jointly contribute to actual production? Test the UID2 PC8 LOAD1→LOAD7 and PC9 WRITE1→WRITE0 material total effects, distinct from §202 PC2/PC5 writer factors.",
+  "prior": "§200 original archive and §205 six projections; §207 completed segment 01 checkpoint of fixed §206 class; no resumption of §207/208 budget. New matched intervention study, not original-opening evolution.",
+  "source_checkpoint": "ebc729c9835b5c6bf151cbaee689720a4f874503751380e241dedc2936b0cc72",
+  "source_version": "2021",
+  "writer_version": "0220",
+  "control": "reconstruct 16384..17288 with exact checkpoint and §200 state and all event prefix parity; generated_supplier_events empty; stop on mismatch",
+  "runner_sha256": "7ea7f9109f319129393e9bcb64a473434063c88e539fcc32d7262ac1bf2f7f47",
+  "runner_git_blob": "bf2f77c4b38acea7c915332ab7f06ff10bf4ef6a",
+  "helper_sha256": "e6788b15c0dbfc52676d579f05e58148bba2e138c7f55ba8866ca46269dda98d",
+  "segment_sha256": "9dee72f6ea46394c808a6924956efea3d51d639ddf1bdd0361c9c8c06e9c182b",
+  "candidate_sha256": "1bdfdacd58aa9f9122be40a6d8b335aca3095c462d5696a0f8a0a6fc7c1ba085",
+  "bounds": [
+    17289,
+    19337,
+    20008
+  ],
+  "arms": {
+    "both": [],
+    "supplier_revert": [
+      [
+        82,
+        0
+      ]
+    ],
+    "writer_revert": [
+      [
+        87,
+        1
+      ]
+    ],
+    "both_revert": [
+      [
+        82,
+        0
+      ],
+      [
+        87,
+        1
+      ]
+    ]
+  },
+  "intervention": "UID2 material restoration at common cut only, no claim of historical preimage; no forced fetch, no extension, no capacity or resource change, no new physical rule.",
+  "budget": 11781,
+  "acceptance": "Control parity to archived §200 over fixed window; compare actual source provenance, changed child writes, filled 92 cells, birth events and complete checkpoints; factorial interaction only finite total effect; if no positive contribution do not install new candidate. No retry or expansion. Stage 9b requires later actual productive inheritance and recurrent formation; this test alone cannot promote.",
+  "status": "PRE_REGISTERED; new A authorization limited to one fixed four-arm test; D audit pending; CI paused."
+}

@@ -760,3 +760,7 @@ A输入c4a150ca，预注册4fc32a4c，证据提交dde274c1。继承§203离线�
 裁决：保留冻结U1、§200基座及§206/207材料相容工程资产，9a保持、9b/10未通过。生成器材料交付须与后继合法控制流实际消费及版本有效期共同可达；本见证出生32624、首次改写35155、首取指37478错序，不能靠增加传递字数或强制保护解决。下一构造利用已有实际READ数据效应、控制可达数学及生产组织，拒绝指定UID/PC/地址补丁、固定延迟、强制取指、容量扩展、外置语义。新动态预算需事前裁决，缩小分段边界或分离重型序列化/审计，不续跑旧预算；D待审，CI暂停。
 
 [裁决](supplier_original_opening/RESULT207.md) · [事前协议](supplier_original_opening/PREREG207.json) · [完整协议](supplier_original_opening/protocol207.json) · [实算](supplier_original_opening/run207.py) · [零拍核验](supplier_original_opening/verify207.py) · [证据](supplier_original_opening/verified207.json) · [路由CSV](supplier_original_opening/routes207.csv) · [出生矩阵](supplier_original_opening/birth_matrix207.csv) · [受体矩阵](supplier_original_opening/recipient_matrix207.csv) · [原件逻辑SHA](supplier_original_opening/run207/SHA256SUMS) · [中断](supplier_original_opening/run207/interruption.json) · [复算](supplier_original_opening/REPRODUCE207.md)。离线部分包 ASM_U1_SUPPLIER_ORIGINAL_OPENING_207_partial_CORE_v1.zip，11071143字节、227成员，SHA256 7b008ea27550a171494281a45d4f219b4c4c0476cdedeb93fbf29ac276a2fc1e。
+
+## §208 A 受体控制可达组织单次工程试验预注册
+
+继承§203完整27422切点、§200对照、§205六投影及§207直接消费错序反证。只改变§206供值字交付位置的物理条件：用受体当前完整程序的原生相对控制图BFS选择可达且非保留字，完整替换试算不得丢失此前可达保留PC，实际原生供值匹配才写，同一来源一次选址。无指定UID/PC、强制取指、延寿、容量或新增槽；静态图只是构造约束，不保证真实可达或功能无损。固定13538拍，2048上界，终点40960；不重试、不扩窗。验收实际交付、旧出生/角色、继承完整字实际消费和后续生产贡献，不以材料或取指冒充递归。非原始开局，D待审，CI暂停。[预注册](recipient_control_organization/PREREG208.json)。

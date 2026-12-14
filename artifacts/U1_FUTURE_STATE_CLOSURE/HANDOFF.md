@@ -948,3 +948,8 @@ UID3出生PC8=2221 JUMP7（420次出生版本取指），无完整2021 LOAD7；P
 离线完整包 ASM_U1_FEEDBACK_RELATION_SELECTION_222_complete_CORE_v1.zip，13383802字节、182文件/181清单，SHA256 e6951355b77c98dc51dd64dc09ac6414eb12da1424e39426586371324aa6fdf2。独立解压前后181项校验、8派生结果逐字节相同；两次分析调用完整输出后触及工具时限，正常进程退出未确认，另一次流式封包调用在执行前被拒绝，已非流式封包核验；没有机器执行。12本轮新增文件提交，旧原件按固定SHA引用，不重复入库；大派生CSV gzip无损，逻辑SHA见DERIVED_SHA256SUMS。
 
 [DERIVED_SHA256SUMS](feedback_relation_selection/DERIVED_SHA256SUMS) · [REPRODUCE222.md](feedback_relation_selection/REPRODUCE222.md) · [RESULT222.md](feedback_relation_selection/RESULT222.md) · [actual_grants222.csv](feedback_relation_selection/actual_grants222.csv) · [arms222.csv](feedback_relation_selection/arms222.csv) · [builder_updates222.csv.gz](feedback_relation_selection/builder_updates222.csv.gz) · [delivery_pairs222.csv](feedback_relation_selection/delivery_pairs222.csv) · [feedback222.py](feedback_relation_selection/feedback222.py) · [feedback_receipts222.csv](feedback_relation_selection/feedback_receipts222.csv) · [new_selfwrites222.csv](feedback_relation_selection/new_selfwrites222.csv) · [selector_comparison222.csv](feedback_relation_selection/selector_comparison222.csv) · [verified222.json](feedback_relation_selection/verified222.json)
+
+
+## §223 A 预注册：两段原生材料路径携带关系的继承性构造
+
+§217–222数学反馈机器：正常关系授予优先，只有真实出生无原授予时，才从同一连续程序材料的前代异址READ→WRITE与后代同址READ→WRITE推导合成位移r=(j-q) mod92，互素则使用原有一个步长通道。两段真实收据、源与产物连续性、实际出生共同准入；不伪造单地址READ、不增ISA/槽、无指定UID/拍/地址，既有运行历史检索有工作和状态成本。探索扫描非盲检，§200 14次出生仅UID4有两个合格路径；§220 transfers220.csv两笔真实证据同根。旧§184/185多关系选址反证不重复，§221实际生产可达、§222真实授予与消费作为验收。固定原开局完整68488拍，17封存段≤4096，单次无重试/扩窗，归档原始账本；无新的自然规律预装或自然9b声明。完整开局恢复/矩阵非干扰、8构造+23接口测试通过。候选及运行器、SHA和固定反证条件见 [PREREG223.json](ancestral_relation_composition/PREREG223.json)。A批准本次固定预算，D待审，CI暂停。

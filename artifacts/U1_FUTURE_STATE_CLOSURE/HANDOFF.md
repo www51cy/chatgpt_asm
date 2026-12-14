@@ -685,3 +685,9 @@ A输入997ff02a，预注册60e4f822，证据提交234b154a。继承§200/201原�
 26项新入库文件全部实际原字节回读相等，含12项新raw；预注册协议已在父提交。离线完整包 ASM_U1_NATIVE_RULE_COEXISTENCE_202_complete_CORE_v1.zip，6127984字节、186成员，SHA256 092870e9ecd7e4aa0b1cb5c5e1f9ddb200e084a2560f690c403fd3d939f7bc1c；新解压全成员校验、自然链/四臂零拍复核和19单测通过。仅本轮及直接复算依赖，未重复消耗§200/201拍。
 
 [裁决](native_rule_coexistence/RESULT202.md) · [协议](native_rule_coexistence/protocol202.json) · [自然版本审计](native_rule_coexistence/census202.py) · [自然证据](native_rule_coexistence/evidence202.json) · [实算](native_rule_coexistence/run202.py) · [零拍核验](native_rule_coexistence/verify202.py) · [四臂证据](native_rule_coexistence/verified202.json) · [矩阵](native_rule_coexistence/matrix202.csv) · [写入CSV](native_rule_coexistence/writes202.csv) · [原件清单](native_rule_coexistence/run202/SHA256SUMS) · [复算](native_rule_coexistence/REPRODUCE202.md) · [上传清单](native_rule_coexistence/archive202.json)。
+
+
+## §203 原生生成器材料继承：A 固定受体反事实预注册
+
+输入50aeb5c8。§202归档哈希、四臂复核和19单测通过。继承§182已有UID8两项自写共同生产反证，不重做；§203全自然出生程序审查发现4个出生自WRITE字均由亲代原生写入全部4格，其中UID8 PC2连续出生完整字实际执行两次改变程序自写，UID9 PC0出生操作码两格持续到14次改变程序自写（完整字非连续，两次同拍操作数改变）。UID8自写25356格48 2→0，经25360 READ、25361 WRITE进入UID9格48并持续至27793。新变量为受体UID9在UID10已出生后对继承格的反事实：从§201完整15359检查点恢复自然前缀12063拍，固定27422切点仅将UID9格48置为供体自写前值2，余完整状态不变；一次5203拍至32625，合计17266拍；已有自然后缀作对照，不重做§182/202。检验实际生成/消费及UID11出生总效应，非受体历史前像或独立中介。固定物理，不扩窗、不重试、D待审，CI暂停。
+[协议](native_generator_inheritance/protocol203.json)。

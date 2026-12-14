@@ -1,0 +1,656 @@
+{
+  "admitted": false,
+  "authorized": 68488,
+  "bootstrap": {
+    "child": 3,
+    "new": 2,
+    "next_pc": 4,
+    "next_ptr": 89,
+    "old": 0,
+    "pc": 8,
+    "ptr": 42,
+    "source": {
+      "op": 1,
+      "pc": 4,
+      "ptr": 42,
+      "tick": 4455,
+      "value": 2
+    },
+    "tick": 4457,
+    "uid": 2
+  },
+  "candidate": {
+    "allocations": 7,
+    "births": 6,
+    "delivery_advances": 681,
+    "max_generation": 6,
+    "program_selfwrite_changes": 19,
+    "protection_selection": [
+      {
+        "bootstrap": {
+          "child": 3,
+          "new": 2,
+          "next_pc": 4,
+          "next_ptr": 89,
+          "old": 0,
+          "pc": 8,
+          "ptr": 42,
+          "source": {
+            "op": 1,
+            "pc": 4,
+            "ptr": 42,
+            "tick": 4455,
+            "value": 2
+          },
+          "tick": 4457,
+          "uid": 2
+        },
+        "checked": 407,
+        "pair": [
+          2,
+          3
+        ],
+        "tick": 4457
+      }
+    ],
+    "relation_branches": 2133
+  },
+  "candidate_births": [
+    [
+      "BIRTH",
+      2248,
+      0,
+      1,
+      1
+    ],
+    [
+      "BIRTH",
+      3124,
+      1,
+      2,
+      2
+    ],
+    [
+      "BIRTH",
+      8837,
+      2,
+      3,
+      3
+    ],
+    [
+      "BIRTH",
+      26921,
+      3,
+      4,
+      4
+    ],
+    [
+      "BIRTH",
+      38799,
+      4,
+      5,
+      5
+    ],
+    [
+      "BIRTH",
+      45800,
+      5,
+      6,
+      6
+    ]
+  ],
+  "control": {
+    "allocations": 12,
+    "births": 11,
+    "delivery_advances": 761,
+    "max_generation": 10,
+    "program_selfwrite_changes": 23,
+    "protection_selection": [
+      {
+        "bootstrap": {
+          "child": 3,
+          "new": 1,
+          "next_pc": 1,
+          "next_ptr": 91,
+          "old": 2,
+          "pc": 5,
+          "ptr": 0,
+          "source": {
+            "op": 1,
+            "pc": 1,
+            "ptr": 0,
+            "tick": 15075,
+            "value": 1
+          },
+          "tick": 15079,
+          "uid": 2
+        },
+        "checked": 458,
+        "pair": [
+          2,
+          3
+        ],
+        "tick": 15079
+      }
+    ],
+    "relation_branches": 0
+  },
+  "control_births": [
+    [
+      "BIRTH",
+      2248,
+      0,
+      1,
+      1
+    ],
+    [
+      "BIRTH",
+      3124,
+      1,
+      2,
+      2
+    ],
+    [
+      "BIRTH",
+      20007,
+      2,
+      3,
+      3
+    ],
+    [
+      "BIRTH",
+      20555,
+      3,
+      4,
+      4
+    ],
+    [
+      "BIRTH",
+      22131,
+      4,
+      5,
+      5
+    ],
+    [
+      "BIRTH",
+      22565,
+      5,
+      6,
+      6
+    ],
+    [
+      "BIRTH",
+      23055,
+      6,
+      7,
+      7
+    ],
+    [
+      "BIRTH",
+      24230,
+      7,
+      8,
+      8
+    ],
+    [
+      "BIRTH",
+      25793,
+      8,
+      9,
+      9
+    ],
+    [
+      "BIRTH",
+      26182,
+      9,
+      10,
+      10
+    ],
+    [
+      "BIRTH",
+      32624,
+      9,
+      11,
+      10
+    ]
+  ],
+  "different_ticks": 45191,
+  "exact_birth_matches": 2,
+  "first_difference": 3961,
+  "incomplete": {
+    "attempts.jsonl.gz": {
+      "complete_json_lines": 3579,
+      "compressed_sha256": "771d8e17b62aa431a7238d7aac209e6d23e4dc173fbb66f6ee59a89db78ba5f7",
+      "gzip_complete": false,
+      "last_record": [
+        "attempt",
+        50941
+      ]
+    },
+    "states.jsonl.gz": {
+      "complete_json_lines": 1189,
+      "compressed_sha256": "fe7282d88b0026e45ccbb77e1e1d6e222ad0c5b4c634fb22c332de125e1703af",
+      "gzip_complete": false,
+      "last_record": 50340
+    }
+  },
+  "matched_ticks": 3961,
+  "peak": 3,
+  "prefix229_equal": 8192,
+  "route_count": 13,
+  "route_first": 3961,
+  "route_last": 4585,
+  "route_links": [
+    {
+      "addresses": [
+        6,
+        42
+      ],
+      "after": [
+        0,
+        0
+      ],
+      "before": [
+        1,
+        1
+      ],
+      "capture_tick": 3960,
+      "pair": [
+        1,
+        2
+      ],
+      "route_tick": 3961,
+      "source_read": {
+        "op": 1,
+        "pc": 4,
+        "ptr": 48,
+        "tick": 3956,
+        "value": 0
+      }
+    },
+    {
+      "addresses": [
+        6,
+        42
+      ],
+      "after": [
+        2,
+        2
+      ],
+      "before": [
+        1,
+        1
+      ],
+      "capture_tick": 4140,
+      "pair": [
+        1,
+        2
+      ],
+      "route_tick": 4141,
+      "source_read": {
+        "op": 1,
+        "pc": 4,
+        "ptr": 48,
+        "tick": 4136,
+        "value": 0
+      }
+    },
+    {
+      "addresses": [
+        6,
+        42
+      ],
+      "after": [
+        1,
+        0
+      ],
+      "before": [
+        0,
+        2
+      ],
+      "capture_tick": 4170,
+      "pair": [
+        1,
+        2
+      ],
+      "route_tick": 4171,
+      "source_read": {
+        "op": 1,
+        "pc": 4,
+        "ptr": 48,
+        "tick": 4166,
+        "value": 0
+      }
+    },
+    {
+      "addresses": [
+        6,
+        42
+      ],
+      "after": [
+        2,
+        0
+      ],
+      "before": [
+        0,
+        1
+      ],
+      "capture_tick": 4173,
+      "pair": [
+        1,
+        2
+      ],
+      "route_tick": 4174,
+      "source_read": {
+        "op": 1,
+        "pc": 4,
+        "ptr": 48,
+        "tick": 4172,
+        "value": 0
+      }
+    },
+    {
+      "addresses": [
+        6,
+        42
+      ],
+      "after": [
+        2,
+        0
+      ],
+      "before": [
+        1,
+        2
+      ],
+      "capture_tick": 4182,
+      "pair": [
+        1,
+        2
+      ],
+      "route_tick": 4183,
+      "source_read": {
+        "op": 1,
+        "pc": 4,
+        "ptr": 48,
+        "tick": 4178,
+        "value": 0
+      }
+    },
+    {
+      "addresses": [
+        6,
+        42
+      ],
+      "after": [
+        1,
+        2
+      ],
+      "before": [
+        0,
+        1
+      ],
+      "capture_tick": 4251,
+      "pair": [
+        1,
+        2
+      ],
+      "route_tick": 4252,
+      "source_read": {
+        "op": 1,
+        "pc": 4,
+        "ptr": 48,
+        "tick": 4250,
+        "value": 0
+      }
+    },
+    {
+      "addresses": [
+        6,
+        42
+      ],
+      "after": [
+        2,
+        2
+      ],
+      "before": [
+        1,
+        1
+      ],
+      "capture_tick": 4263,
+      "pair": [
+        1,
+        2
+      ],
+      "route_tick": 4264,
+      "source_read": {
+        "op": 1,
+        "pc": 4,
+        "ptr": 48,
+        "tick": 4262,
+        "value": 0
+      }
+    },
+    {
+      "addresses": [
+        6,
+        42
+      ],
+      "after": [
+        1,
+        1
+      ],
+      "before": [
+        0,
+        0
+      ],
+      "capture_tick": 4269,
+      "pair": [
+        1,
+        2
+      ],
+      "route_tick": 4270,
+      "source_read": {
+        "op": 1,
+        "pc": 4,
+        "ptr": 48,
+        "tick": 4268,
+        "value": 0
+      }
+    },
+    {
+      "addresses": [
+        6,
+        42
+      ],
+      "after": [
+        1,
+        1
+      ],
+      "before": [
+        2,
+        2
+      ],
+      "capture_tick": 4281,
+      "pair": [
+        1,
+        2
+      ],
+      "route_tick": 4282,
+      "source_read": {
+        "op": 1,
+        "pc": 4,
+        "ptr": 48,
+        "tick": 4280,
+        "value": 0
+      }
+    },
+    {
+      "addresses": [
+        6,
+        42
+      ],
+      "after": [
+        1,
+        1
+      ],
+      "before": [
+        0,
+        0
+      ],
+      "capture_tick": 4293,
+      "pair": [
+        1,
+        2
+      ],
+      "route_tick": 4294,
+      "source_read": {
+        "op": 1,
+        "pc": 4,
+        "ptr": 48,
+        "tick": 4292,
+        "value": 0
+      }
+    },
+    {
+      "addresses": [
+        6,
+        42
+      ],
+      "after": [
+        1,
+        2
+      ],
+      "before": [
+        2,
+        0
+      ],
+      "capture_tick": 4356,
+      "pair": [
+        1,
+        2
+      ],
+      "route_tick": 4357,
+      "source_read": {
+        "op": 1,
+        "pc": 3,
+        "ptr": 48,
+        "tick": 4351,
+        "value": 0
+      }
+    },
+    {
+      "addresses": [
+        6,
+        42
+      ],
+      "after": [
+        1,
+        2
+      ],
+      "before": [
+        0,
+        1
+      ],
+      "capture_tick": 4566,
+      "pair": [
+        1,
+        2
+      ],
+      "route_tick": 4567,
+      "source_read": {
+        "op": 1,
+        "pc": 3,
+        "ptr": 48,
+        "tick": 4561,
+        "value": 0
+      }
+    },
+    {
+      "addresses": [
+        6,
+        42
+      ],
+      "after": [
+        1,
+        0
+      ],
+      "before": [
+        0,
+        2
+      ],
+      "capture_tick": 4584,
+      "pair": [
+        1,
+        2
+      ],
+      "route_tick": 4585,
+      "source_read": {
+        "op": 1,
+        "pc": 3,
+        "ptr": 48,
+        "tick": 4579,
+        "value": 0
+      }
+    }
+  ],
+  "route_pairs": [
+    [
+      1,
+      2
+    ]
+  ],
+  "sealed_attempt_done": 98304,
+  "sealed_steps": 49152,
+  "segments": [
+    {
+      "births": 2,
+      "hi": 8192,
+      "lo": 0,
+      "pair_only": true,
+      "routes": 13,
+      "sha256": "719aa64f45ff26c6eef2d618f9c69d3c2e89af2cbff6853031539474e21d3d24"
+    },
+    {
+      "births": 3,
+      "hi": 16384,
+      "lo": 8192,
+      "pair_only": true,
+      "routes": 13,
+      "sha256": "51a794cfe2fd945a9e54b0904f61f95ec8133abc3f2a5ba7f500ba6c6fd34bb2"
+    },
+    {
+      "births": 3,
+      "hi": 24576,
+      "lo": 16384,
+      "pair_only": true,
+      "routes": 13,
+      "sha256": "bd346a9bf0a0ff6ad4704c7a1604c863174fc3921bb61b2dadcc0e8415feed56"
+    },
+    {
+      "births": 4,
+      "hi": 32768,
+      "lo": 24576,
+      "pair_only": true,
+      "routes": 13,
+      "sha256": "b7a3b1ad6db9e9d11329bc55cc09fa14b101aa977fddfaed5a8164e1278545bd"
+    },
+    {
+      "births": 5,
+      "hi": 40960,
+      "lo": 32768,
+      "pair_only": true,
+      "routes": 13,
+      "sha256": "8f9d3abef9f1c863905449b003ae8cfef3b6b44555854fe0376900b3ba35564e"
+    },
+    {
+      "births": 6,
+      "hi": 49152,
+      "lo": 40960,
+      "pair_only": true,
+      "routes": 13,
+      "sha256": "db72dae00b6b71146bc59780e57d0d65a1d622665e6786431960c21a341dbb40"
+    }
+  ],
+  "status": "INTERRUPTED_PLATFORM_TIMEOUT",
+  "uid3_program_difference": 25
+}

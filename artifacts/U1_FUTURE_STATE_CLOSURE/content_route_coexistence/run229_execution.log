@@ -1,0 +1,17 @@
+{"start": "29d926bda1403511913d90a9c19e50396d37b98d01c4bcd9871c18273e48e607", "opportunities": [{"tick": 3961, "pair": [1, 2], "token": [3960, 0, 1], "new_route": 2, "terms": [0, 0, 2], "old_active": [1], "addresses": [6, 42], "before": [1, 1], "after": [0, 0]}, {"tick": 4147, "pair": [1, 2], "token": [4146, 0, 0], "new_route": 1, "terms": [1, 1, 2], "old_active": [2], "addresses": [6, 42], "before": [2, 2], "after": [0, 0]}, {"tick": 4168, "pair": [1, 2], "token": [4167, 0, 0], "new_route": 2, "terms": [1, 0, 2], "old_active": [1], "addresses": [6, 42], "before": [0, 0], "after": [2, 2]}, {"tick": 4294, "pair": [1, 2], "token": [4293, 0, 0], "new_route": 2, "terms": [1, 1, 1], "old_active": [2], "addresses": [6, 42], "before": [1, 2], "after": [2, 0]}, {"tick": 4297, "pair": [1, 2], "token": [4296, 0, 0], "new_route": 2, "terms": [0, 0, 1], "old_active": [1], "addresses": [6, 42], "before": [1, 2], "after": [2, 0]}, {"tick": 4405, "pair": [1, 2], "token": [4404, 0, 0], "new_route": 2, "terms": [1, 0, 1], "old_active": [1, 2], "addresses": [6, 42], "before": [2, 0], "after": [0, 1]}, {"tick": 4558, "pair": [1, 2], "token": [4557, 0, 0], "new_route": 1, "terms": [0, 2, 0], "old_active": [2], "addresses": [6, 42], "before": [2, 0], "after": [1, 2]}, {"tick": 4576, "pair": [1, 2], "token": [4575, 0, 0], "new_route": 2, "terms": [1, 0, 1], "old_active": [2], "addresses": [6, 42], "before": [2, 2], "after": [0, 0]}]}
+first difference 3961
+Traceback (most recent call last):
+  File "/mnt/data/ASM_runtime_new/artifacts/U1_FUTURE_STATE_CLOSURE/content_route_coexistence/run229.py", line 64, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/mnt/data/ASM_runtime_new/artifacts/U1_FUTURE_STATE_CLOSURE/content_route_coexistence/run229.py", line 55, in main
+    ck=check(p,cp['payload']['run_id']);save(f'checkpoint{t+1}.json',ck);st.flush();at.flush();print(t+1,'births',sum(e[0]=='BIRTH' for e in p.events),'new routes',len(p.content_route_events),flush=True)
+  File "/mnt/data/ASM_runtime_new/artifacts/U1_FUTURE_STATE_CLOSURE/content_route_coexistence/run229.py", line 19, in check
+    p.input_tape_sha256; a=capture_checkpoint(p,run_id=run_id);m,_=capture_node_tables(p,run_id=run_id,tick=p._next_tick,phase='post_tick' if p._next_tick else 'initial');u,x=memory_rows_to_matrix(m);assert u==tuple(r[0] for r in rows(p)) and x==tuple(tuple(r[3]) for r in rows(p));assert a==capture_checkpoint(p,run_id=run_id);exact(a,type(p));return a
+                                                                                                                                                                                                                                                                                                                                        ~~~~~^^^^^^^^^^^
+  File "/mnt/data/ASM_runtime_new/artifacts/U1_FUTURE_STATE_CLOSURE/content_route_coexistence/run229.py", line 17, in exact
+    s=_decode(verify_checkpoint(cp)['pool_state']);p=new(cls,s);restore_checkpoint(p,cp);assert capture_checkpoint(p,run_id=cp['payload']['run_id'])==cp;return p
+                                                                ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/mnt/data/ASM_runtime_new/engineering/interfaces/checkpoint.py", line 209, in restore_checkpoint
+    raise ValueError("target profile/configuration does not match checkpoint")
+ValueError: target profile/configuration does not match checkpoint

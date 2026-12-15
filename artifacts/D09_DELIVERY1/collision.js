@@ -1,0 +1,21 @@
+'use strict'
+// Simulate a different pre-existing receipt in a fresh test namespace.
+const fs=require('node:fs'),path=require('node:path'),A=require('node:assert/strict')
+const {configureDense}=require('../../engineering/d09/assembly')
+const base=fs.mkdtempSync(path.join(process.cwd(),'.collision-'))
+const dir=path.join(base,'test'),w=configureDense(dir)
+const dest=path.join(dir,'units','000000000001.unit'),before=w.head()
+fs.writeFileSync(dest,'different receipt\n',{flag:'wx'})
+A.throws(()=>w.advance(1,before.digest),{code:'EEXIST'})
+A.equal(fs.readFileSync(dest,'utf8'),'different receipt\n')
+A.deepEqual(w.head(),{...before,stopped:true})
+A.throws(()=>w.advance(1,before.digest),{code:'RECOVERY_REQUIRED'})
+const dir2=path.join(base,'corrupt')
+const m=configureDense(dir2,{inject:s=>{
+ if(s==='durable')fs.appendFileSync(path.join(dir2,'stage','000000000001.unit'),'x')
+}})
+A.throws(()=>m.advance(1,before.digest),{code:'BAD_IDENTITY'})
+A.deepEqual(fs.readdirSync(path.join(dir2,'units')),[])
+A.deepEqual(m.head(),{...before,stopped:true})
+fs.rmSync(base,{recursive:true})
+console.log(JSON.stringify({collision:'EEXIST',unchanged:true,stagingTamper:'BAD_IDENTITY',newPublished:0,stopped:2},null,2))

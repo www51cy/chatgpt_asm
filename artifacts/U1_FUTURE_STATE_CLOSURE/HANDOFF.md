@@ -1,6 +1,10 @@
 # 当前交接：ASM 系统详细设计（2026-12-15）
 
-**2026-12-15 A 最新裁决** [D三项增量复审](../../science/D04_ARCHITECTURE/REVIEW_SYSTEM_INCREMENT.md)限定设计通过。接受be71a85f设计及D08增补，批准[D09交付1工程协议](../../artifacts/D09_DELIVERY1/PROTOCOL.md)。仅原dense合成正例、旧夹具准入负例、原始根零推进，原引擎与日志不变。I1/I2待验，CI及自然运行未授权。
+**2026-12-15 A 最新裁决** [D独立增量审查](../../science/D04_ARCHITECTURE/REVIEW_SYSTEM_INCREMENT.md)三项设计阻断解除，接受be71a85f及38件绑定的限定设计。[D09交付1](../../artifacts/D09_DELIVERY1/README.md)已实施合成工程回归，243槽1217单元字节一致，原始根零推进。下一交付I-04/05独立权威及恢复，I1/I2未整体通过。CI暂停，未授权自然实验，9a有界，9b/10未通过。以下旧状态以本条为准。
+
+继承 engineering/d09/assembly.js 与 artifacts/D09_DELIVERY1/result.json、phases.csv。原合成回执仅用于试验。下一交付用D05 §9及D09 §9约束真实权威，D=U且O(U)及其余守卫全满足才可继续，旧五臂和三探针仅核旧域。
+
+**2026-12-15 A 上轮裁决** [D三项增量复审](../../science/D04_ARCHITECTURE/REVIEW_SYSTEM_INCREMENT.md)限定设计通过。接受be71a85f设计及D08增补，批准[D09交付1工程协议](../../artifacts/D09_DELIVERY1/PROTOCOL.md)。仅原dense合成正例、旧夹具准入负例、原始根零推进，原引擎与日志不变。I1/I2待验，CI及自然运行未授权。
 
 **2026-12-15 A 上轮裁决** [整体设计三项修订及增量复审](../../design/SYSTEM_REVISION_RECHECK.md) · [生效文件](../../design/D08_SYSTEM_REVISION.json)。a5f23f3d经理复算通过已知反例，来源缺证OPEN且0轮，Q+排除预置待封存控制，观察确认与恢复共用守卫。268a4482及6afba19e不变。D独立增量签批待，整体暂不冻结，D09正式实施和自然运行未授权，CI暂停，9a有界。以下旧状态说明以本次修订为准。
 

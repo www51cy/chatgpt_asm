@@ -1,0 +1,103 @@
+{
+  "origin": {
+    "identity": {
+      "format": "asm-d04-design-le-v1",
+      "engine": "268a448263b85f8d73541653824f50b371a14f4360fbbb8992aa24319a408cc0",
+      "profile": "D04-v04/word",
+      "C": 3,
+      "run": "D04-origin-200-v1",
+      "tape21LE": "85d4f67ddd1a48f326b8fd38b3c4855cac41b8ca210f4bd9966347f3cf13cc11",
+      "words": "68488",
+      "observerBytes": 0,
+      "observerSHA": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "journal": "6afba19e4a508d450eeea187ca006f517c39ee4e5dc753170b48d1a05bccdb00"
+    },
+    "root": "a13d7ab292472a052714c68fcac44728dc0649da00778eabc036463579219636",
+    "unitsAllowed": 0
+  },
+  "negative": [
+    "delivery-211",
+    "delivery-201",
+    "delivery-111",
+    "delivery-101",
+    "delivery-210",
+    "changed",
+    "same",
+    "age",
+    "changed root",
+    "wrong tape",
+    "low budget",
+    "gap",
+    "wrong before",
+    "missing confirm",
+    "wrong digest",
+    "past window"
+  ],
+  "cuts": [
+    "micro",
+    "computed",
+    "partial",
+    "synced",
+    "linked",
+    "durable",
+    "validated"
+  ],
+  "phases": {
+    "ADMIT": {
+      "units": 1,
+      "cost": 13,
+      "actions": 252,
+      "last": "e75c29536c656087f9317e7776a8e4d20199e3e4ce9249c04517b5f3799d73c3"
+    },
+    "SNAPSHOT": {
+      "units": 243,
+      "cost": 2917,
+      "actions": 64185,
+      "last": "cb8be0cf87ff882aa8429aefb37ab8cfbc4594e973c64f06b9d547bf05d86f33"
+    },
+    "INPUT": {
+      "units": 243,
+      "cost": 345790,
+      "actions": 7456095,
+      "last": "69573fd3fd26f5b6c629f3b8dbd08f23c366ee8302c8ceb277fce92917d24746"
+    },
+    "AGE": {
+      "units": 243,
+      "cost": 11908,
+      "actions": 204866,
+      "last": "87a107dfc9de1b479f6f24aa5913e8f9200e9dcec3c329f983c976ac735ae5e5"
+    },
+    "GATE": {
+      "units": 243,
+      "cost": 956934,
+      "actions": 20570449,
+      "last": "925929ea144db01f8f76b5b6b60af1a8dd2034f25816aa50bbba7ab7415ba1b5"
+    },
+    "ISA": {
+      "units": 243,
+      "cost": 315416,
+      "actions": 6234671,
+      "last": "31bc9e789557e1bf657598a9b17511337561d0bc52ddb9863fb84af972645ff5"
+    },
+    "FINISH": {
+      "units": 1,
+      "cost": 47,
+      "actions": 821,
+      "last": "b7518b4001c4a0b92168e7d4ec3fe3f3766a3f4815cd26c0d7544ad7511e2f05"
+    }
+  },
+  "units": 1217,
+  "bytes": 21095490,
+  "cost": 1633025,
+  "actions": 34531339,
+  "peak": 32,
+  "duplicates": 1217,
+  "head": {
+    "index": 1217,
+    "confirmedFixtureIndex": 1217,
+    "digest": "b7518b4001c4a0b92168e7d4ec3fe3f3766a3f4815cd26c0d7544ad7511e2f05",
+    "state": "af93124acd712d7ed0d7872f877ad1feb49066fd289dcabd4bf31aeab2e08d71",
+    "stopped": false
+  },
+  "archiveSHA256": "a8c82d1cf2611abce8f5bd1bc303a385e7a9d7365c39ec0b161a6edd6c551af6"
+}

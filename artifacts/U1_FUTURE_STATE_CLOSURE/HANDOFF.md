@@ -1,9 +1,6 @@
 # 当前交接：ASM 系统详细设计（2026-12-15）
 
-**A 当前工程授权** [交付2协议](../D09_DELIVERY2/PROTOCOL.md)限定合成前缀接续和故障回归，禁止自然运行。
-**2026-12-15 A 最新裁决** [D独立增量审查](../../science/D04_ARCHITECTURE/REVIEW_SYSTEM_INCREMENT.md)三项设计阻断解除，接受be71a85f及38件绑定的限定设计。[D09交付1](../../artifacts/D09_DELIVERY1/README.md)已实施合成工程回归，243槽1217单元字节一致，原始根零推进。下一交付I-04/05独立权威及恢复，I1/I2未整体通过。CI暂停，未授权自然实验，9a有界，9b/10未通过。以下旧状态以本条为准。
-
-继承 engineering/d09/assembly.js 与 artifacts/D09_DELIVERY1/result.json、phases.csv。原合成回执仅用于试验。下一交付用D05 §9及D09 §9约束真实权威，D=U且O(U)及其余守卫全满足才可继续，旧五臂和三探针仅核旧域。
+**2026-12-15 A 最新裁决** 继承[D独立增量审查](../../science/D04_ARCHITECTURE/REVIEW_SYSTEM_INCREMENT.md)限定设计。[D09交付2](../../artifacts/D09_DELIVERY2/README.md)在[交付1](../../artifacts/D09_DELIVERY1/README.md)合成原件上完成进程级持久确认、归档回收及全前缀恢复。导入1215，原引擎接续2，三次强杀，回收后1217条原字节一致。I1跨设备防回退和断电未验，正式部署关闭。下一开发为I-06/07真实观察与非干扰验收，须保留D05 §9全前缀守卫。I1/I2未整体通过，CI暂停，自然运行未授权，9a有界，9b/10未通过。以下旧状态以本条为准。
 
 **2026-12-15 A 上轮裁决** [D三项增量复审](../../science/D04_ARCHITECTURE/REVIEW_SYSTEM_INCREMENT.md)限定设计通过。接受be71a85f设计及D08增补，批准[D09交付1工程协议](../../artifacts/D09_DELIVERY1/PROTOCOL.md)。仅原dense合成正例、旧夹具准入负例、原始根零推进，原引擎与日志不变。I1/I2待验，CI及自然运行未授权。
 

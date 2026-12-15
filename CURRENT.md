@@ -1,5 +1,7 @@
 # ASM 科研总路线与累积知识（CURRENT）
 
+**2026-12-15 A 最新裁决（D09交付4原件回读）** [回读与接续裁决](artifacts/D09_DELIVERY4/READBACK.md)：固定a35e1d93，Bridge598/598；两库完整、14unit/issued/obs、34请求摘要/token、4段raw/manifest、2冲突锁停一致；11208微指令记录、83814工作字访问、4100字段访问、202对应、1288材料格复核，末态唯一格80差异。0新机器单元。保留统一入口及原送审提交；D独立工程审查尚无远端原件，待science/D09_INTEGRATION/AUDIT.md。未重跑故障、未核D4现场目录/原gzip、未验部署/断电/跨设备防回退或全路径非干扰。I1/I2不升，正式自然运行及CI未授权，9a有界。
+
 **2026-12-15 A 最新裁决** [D09交付3](artifacts/D09_DELIVERY3/README.md)继承[交付2](artifacts/D09_DELIVERY2/README.md)原件。七阶段重演7条、两条新合成臂14条观察开关字节全等，实际字访问重建21个后态。同值WRITE确有提交。自然生产与功能因果未验，扩张0轮。下一项交付4合成装配，I-08统一真实观察确认、恢复和失败保全，须独立工程审查。I1跨设备与断电、I2整体未过。正式部署、自然运行及CI未授权，9a有界，9b/10未过。以下旧状态以本条为准。
 
 **2026-12-15 A 上轮裁决** [D三项增量复审](science/D04_ARCHITECTURE/REVIEW_SYSTEM_INCREMENT.md)限定设计通过。接受be71a85f设计及D08增补，批准[D09交付1工程协议](artifacts/D09_DELIVERY1/PROTOCOL.md)。仅原dense合成正例、旧夹具准入负例、原始根零推进，原引擎与日志不变。I1/I2待验，CI及自然运行未授权。

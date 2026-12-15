@@ -1,6 +1,8 @@
 # ASM 科研总路线与累积知识（CURRENT）
 
-**2026-12-15 A 最新裁决** [整体设计三项修订及增量复审](design/SYSTEM_REVISION_RECHECK.md) · [生效文件](design/D08_SYSTEM_REVISION.json)。a5f23f3d经理复算通过已知反例，来源缺证OPEN且0轮，Q+排除预置待封存控制，观察确认与恢复共用守卫。268a4482及6afba19e不变。D独立增量签批待，整体暂不冻结，D09正式实施和自然运行未授权，CI暂停，9a有界。以下旧状态说明以本次修订为准。
+**2026-12-15 A 最新裁决** [D三项增量复审](science/D04_ARCHITECTURE/REVIEW_SYSTEM_INCREMENT.md)限定设计通过。接受be71a85f设计及D08增补，批准[D09交付1工程协议](artifacts/D09_DELIVERY1/PROTOCOL.md)。仅原dense合成正例、旧夹具准入负例、原始根零推进，原引擎与日志不变。I1/I2待验，CI及自然运行未授权。
+
+**2026-12-15 A 上轮裁决** [整体设计三项修订及增量复审](design/SYSTEM_REVISION_RECHECK.md) · [生效文件](design/D08_SYSTEM_REVISION.json)。a5f23f3d经理复算通过已知反例，来源缺证OPEN且0轮，Q+排除预置待封存控制，观察确认与恢复共用守卫。268a4482及6afba19e不变。D独立增量签批待，整体暂不冻结，D09正式实施和自然运行未授权，CI暂停，9a有界。以下旧状态说明以本次修订为准。
 
 **2026-12-15 A 上轮裁决（整体详细设计送审收口）** A按真实源码补齐[D05 §8](design/D05_INTERFACE.md)权威持久事务、历史回执及恢复/观察继续条件；[D06/D07](design/D06_D07_ACCEPTANCE_DESIGN.md)明确可信ADMIT配对臂入口、固定词带及绝对tick、拍内不合法对照OPEN；[D09 §8](design/D09_INTEGRATION_DESIGN.md)明确具体兼容实现与四交付验收。 [整体审查裁决](design/D04_SYSTEM_ACCEPTANCE.md)：停止无明确缺项的设计扩展，交D按本提交后的固定对象独立审查，结果归 science/D04_ARCHITECTURE/REVIEW_SYSTEM_DESIGN.md。G/I/S不升级、不豁免；D09正式实施/自然运行未授权、CI暂停，9a有界。
 

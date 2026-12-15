@@ -39,3 +39,81 @@ U=(run/root/完整identity,index,digest,state)；A在同一身份增加manifest�
 原Bridge已验收根及上一轮实际segments目录：
     python design/verify_d05_interface.py /path/to/bridge_verified_repo /path/to/previous_stream_output > /tmp/d05-result.json
 若无派生段，从已入库的d04_stream_archive.py按D04_STREAM_ARCHIVE复算至新目录（纯外部归档，不执行机器）；以该目录为第二参数。程序输出cache身份随核验仓库范围变化，模型计数及原摘要不变。实际程序SHA256 95b15cc37e36c96d162d0c3fb48a99d1163f1e2f3963942408b20b8f5b476c99，结果SHA256 10bc85957bb238e5406dd5ca95031a3c228a3e5532ea850e34f9ed8733a662a2。
+
+
+## 6. 现行系统接口详细规格（A，2026-12-15，输入 dade19aab1d4b0fefdd0a1eb4208c59211308b7c）
+
+本节是前述接口在首版整机中的具体设计分配，而非新实验或新物理。继承原 [word journal](d04_word_journal.js) 的 context/session/open/advance/head/checkpoint、[codec](d04_resume.js)、[分段器](d04_stream_archive.py) 及 [材料版本定义](D04_VERSION_EDGES.md)。原单元 JSON+LF 不改变。新增运行协调器、确认权威及观察适配器均属 D09 待实施外部部件，不可被机器读取。与第2—4节有歧义时，本节以更严格的首版提交/接续条件细化，不取消原可信链义务。
+
+### 6.1 数据及接口边界
+
+|类型|字段/约束|
+|---|---|
+|RunKey|完整不可变context.identity（format、engine、journal、profile、C、run、tape21LE、words、observerBytes、observerSHA）及独立可信root摘要；run名称不是唯一授权凭据|
+|StatePacket|规范根或已提交单元的state原bytes及SHA256；包含完整状态和固定context身份，不能由92格矩阵重建代替|
+|UnitRef|RunKey、index、digest（原JSON+LF）、before、after；index自1，0只用于根锚；原unit字段沿用原journal|
+|UnitReceipt|UnitRef、原receipt.cost/actions/peak、原events；本地持久回执与权威确认状态分别返回，不把前者冒充后者|
+|UnitToken|RunKey、index、digest、state（after）；权威身份、epoch和单调版本另附于外部记录；索引0对应可信根|
+|SegmentManifest|沿用first,last,previous,firstBefore,lastDigest,lastState,bytes,sha256,previousSegment；manifest摘要取现有规范序列化，不改变原归档身份|
+|ArchiveToken|UnitToken加manifest摘要；index为已确认完整段末；根处manifest为根摘要|
+|RunResult|RunKey、物理终止码或外部状态、最后可信U/A、R、原件清单、观察覆盖状态、机器及宿主资源计量；不得将未确认末端称为已完成|
+
+原journal使用JS安全整数及12位补零单元文件名，open按文件名排序。首版兼容实现的明确接收范围为 0<=index<=999999999999，不能让第13位破坏原字典序。预检按正常完整拍5C+2个单元、最多一额外终止准入，核对预注册上界；用整数安全运算，超过该范围、宿主词带可分配容量或资源预算时在configure拒绝，不改物理64位时钟，也不制造EOF。后续若需扩大工程范围，须单独版本化序号/目录格式，不能静默变更原journal。
+
+### 6.2 系统事务和控制状态
+
+设计选择：首版采用一个外部协调器串行推进每个run，固定单写者；每次仅允许一个新未确认单元。令D为持久产生边界，U为权威单元确认边界，A为权威归档末端，R为源回收前缀。除原不变量0<=R<=A<=M<=B<=U<=D外，正常在线协调器强制 D-U<=1。旧离线多单元尾部仅走明确的兼容恢复、逐条认证流程，不作为新在线模式。该选择限制外部在途事务，不改变机器允许状态、资源或输入。
+
+|状态|进入条件|允许的下一操作|
+|---|---|---|
+|UNCONFIGURED|无已认证运行|configure；若为已有run则recover，不能覆盖原根|
+|READY|D=U且可信完整前缀已认证；机器尚非物理终止|advance(U+1)，或对已确认历史单元重试、观察、归档、正常外部暂停|
+|PENDING_CONFIRM|新unit已持久发布而U尚未推进，或提交结果不确定|查询权威和持久原件，重试同一单元的确认/恢复；禁止advance(U+2)|
+|PAUSED|外部主动暂停且完整确认边界保留|recover后回READY；已终止则进入TERMINATED|
+|RECOVERY_REQUIRED|中断、响应丢失、持久性不明、权威不可用|仅恢复和只读诊断；不接受新计算；确认可核验后回READY或TERMINATED|
+|TERMINATED|已确认后态phase=TERMINAL且物理码1/2/3|禁止新计算；允许历史查询、观察、归档及finish|
+|FAILED|可信前缀缺失、身份冲突、非法状态或真实不可解除外部失败|保留原件和最后可证边界；不自动回退或重启；人工裁决后仅按合法recover|
+
+这些是工程控制状态，不添加到D04规范机器字段。首版不允许并发执行、归档回收与恢复修改同一run；归档可在READY/TERMINATED/PAUSED串行执行，只读观察只消费已认证单元；归档失败不改变已确认物理状态，保留源并在资源策略要求时暂停。协调器进程状态不是可信证明，重启按持久根、U/A和原件重建。若已发布但未确认的单元是物理终止，仍先进入PENDING_CONFIRM，确认后才可报告TERMINATED。
+
+### 6.3 实施方法签名与责任分配
+
+以下为语言无关方法合同，JS/Python适配器的实际签名须保持字段含义、原字节与错误边界；不是已运行的API。
+
+|操作|输入→结果|首版实现约束|
+|---|---|---|
+|configure|RunKey、可信根、词带原bytes、资源策略→RunKey+根U/A+READY|I-01验证独立可信根与实际source identity；I-04权威仅在新run不存在时原子登记，已存在只允许完整身份匹配后recover|
+|advance|RunKey、index、expectedU→本地UnitReceipt及PENDING_CONFIRM或已认证历史回执|I-02/I-03仅在READY且index=U+1时调用旧journal.advance；已存在同序号从原件校验返回，不重复提交；本地checkpoint/head不是权威确认|
+|confirmUnit|RunKey、expectedU、UnitRef及持久来源→新UnitToken|I-04从可信旧U独立认证连续性、before/after、原bytes及合法边界；原子CAS记录token与历史索引，持久成功后协调器更新READY/TERMINATED；响应丢失按原键查询，禁止重新执行|
+|packSegment|RunKey、expectedA、last<=U、策略→候选原manifest/body|I-04从A+1逐字节封存，先原body后manifest持久发布，核对独立U历史；不要求未来manifest预知|
+|confirmArchive|RunKey、expectedA、候选manifest及原body→ArchiveToken|I-04验证完整段、连续链、末端不超U、认证历史及持久来源，CAS推进A；保留原段历史token供回收|
+|reclaim|RunKey、已确认段token、源范围→回收结果|I-04从权威核验真实段历史并readback；仅移除对应源副本、目录同步；部分删除后重新核对剩余副本，R只表示连续已回收前缀|
+|recover|RunKey、独立最新U/A、可信根及原件→完整确认状态及协调器状态|I-05优先使用原open兼容路径；认证前缀和实际可重演尾部见6.4|
+|observe|RunKey、确认区间、observer配置/版本→证据包+覆盖状态|I-06只读已确认原件，按6.5输出；不可修改物理、输入或调度；缺失证据明确OPEN|
+|finish|RunKey、停止请求或已确认终止、资源/证据清单→RunResult|I-08区分暂停、外部失败、物理终止与全部工程交付；物理结束仍可有未归档源，但必须如实列出A/U/R和保全义务|
+
+错误返回为外部结构（operation、RunKey或可解析身份、error类别、lastTrustedU/A、是否可恢复、原件位置）。至少区分 BAD_IDENTITY、BAD_SEQUENCE、STALE_TOKEN、UNCONFIRMED、MISSING_PREFIX、INVALID_STATE、RESOURCE_LIMIT、AUTHORITY_UNAVAILABLE、IO_FAILURE、PHYSICAL_TERMINATED、OBSERVATION_INCOMPLETE。仅PHYSICAL_TERMINATED引用已确认后态的真实终止码，不写入新物理字段。旧原件身份不变；新协调器/权威协议及观察格式单独版本化。
+
+### 6.4 恢复与部署选择
+
+首版部署为单计算writer及独立持久确认权威；权威有自己的可信持久域、身份及epoch，按run串行原子CAS写入当前token和历史确认记录。需要明确该权威不随writer快照共同回退；若部署无法提供这个条件，拒绝正式运行准入。具体数据库/设备可选，但须在D09实施前以独立持久事务与防回退依据确定，不把同目录JSON当独立权威。非恶意单写、可信本地目录是既有假设，不能扩张为任意拜占庭容错或跨设备掉电已证。
+
+恢复首先读取权威最新U/A，验证root与identity，按A历史从可信原段重建连续1..A，连接保留的A+1..U源，校验每个原unit及末端状态。U=0时旧open不传confirmed（原接口仅接受正index）；U>0时只传旧接口所需的index/digest并额外比对外层state。若存在D>U且原件齐全，复制到独立恢复目录，调用旧open核对前缀并逐字节重演尾部；不能直接把旧open最终head视为U。尾部每条独立确认至新U后才允许新计算；不匹配或缺已确认原件立即FAILED。恢复目录须预检全前缀空间及ack内存，若需重新回收其副本，按同一归档确认规则执行。原段/可信源保留到接续验收；不得将段末当新ADMIT根。首版不优化中间态接续，不构建另一内核。
+
+### 6.5 统一观察与D06/D07的交付数据结构
+
+现有材料版本记录保持write/change区别及原事件序号。为覆盖控制、资源和真实组织生成，I-06必须交付以下外部数据，而不是由科学验收器猜测缺失的因果父节点：
+
+|记录|必需字段及意义|
+|---|---|
+|Boundary|RunKey、unit index、before/after摘要、tick/phase/slot、完整规范状态引用、实际成本及前后资源|
+|EventRef|RunKey、unit index/digest、原ordinal、subindex；subindex必须对应原事件内确定的真实子项，不得任意增加计数|
+|Endpoint|GLOBAL(field)/MATERIAL(slot,epoch,cell)/CONTROL(slot,epoch,field)/RESOURCE(field或驻留身份)/ENV(tape摘要,index)/FIXED(engine,ROM位置)，按类型编码；HOLE/无端点/缺证据分开|
+|VersionRef|Endpoint、生成EventRef或可信root/ALLOC初始锚、最后write与最后change；非材料字段也须按真实写入、守卫及消费定义，不以数值相同代替同源|
+|Dependency|真实读取/守卫/控制选择/资源可用或拒绝/实际写入的源VersionRef、目标EventRef/Endpoint、前后类型值、实际ROM或原事件位置、守卫结果、证据来源和覆盖状态|
+|Lifecycle|ALLOC/SEAL/AGE/RELEASE/STATUS原事件、handle、owner/child链接、前后状态及实际引用版本，槽复用隔离旧身份|
+|Coverage|固定观察器版本、声明的原端口/字段域、已认证/缺失/冲突的记录范围、原始证据摘要；缺失不得由标签补全|
+
+实际写入与尝试（含同值GATE尝试）、实际读取与可推测依赖分别标记。旧unit未直接记录的真实控制/寄存器/资源依赖不得假造：首版I-06应从原只读微程序visit与完整前后态提取实际证据，验证观察非干扰；若原日志及允许观察入口不足，需独立版本的外部观察原件、明确绑定原unit及实际执行，不能改写旧unit，也不能声称仅靠后像补齐。对旧账本只能导出已有证据支持的字段，缺失标OPEN。D06/D07消费认证EventRef及Coverage，不以派生图路径单独证明因果。证书内多源真实消费的唯一键采用结构化(RunKey,index,digest,ordinal,subindex)；角色/版本/载体证明键单独存储，重复原事件不得冒充新事实。
+
+D05实现验收仍属I1/I2，G4为本节接口/信任/故障和数据结构的设计审查。以上为设计决策，未部署权威、未执行新机器或复算。具体依赖/成本精化和科学因果义务继续保留。

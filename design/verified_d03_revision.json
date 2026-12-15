@@ -15,6 +15,8 @@
     "AUD03_wrong_transaction_or_duplicate_receipt_rejected": "PASS",
     "AUD03_missing_cause_and_stale_version_are_open": "PASS",
     "AUD03_unknown_witness_not_pass": "PASS",
+    "AUD03_receipt_id_cannot_forge_other_role": "PASS",
+    "AUD03_receipt_replay_across_extensions_rejected": "PASS",
     "AUD04_constant_fiber_can_have_cross_machine_new_output": "PASS",
     "AUD04_reference_coverage_and_domain": "PASS",
     "AUD05_typed_difference_and_version": "PASS",
@@ -22,7 +24,7 @@
     "AUD06_trace_coverage_and_explicit_membership": "PASS",
     "all_six_revision_obligations_and_scope": "PASS"
   },
-  "tests_passed": 19,
+  "tests_passed": 21,
   "unicode_zero_prestate_boundary_cases": 10,
   "q_zero_counterexample": {
     "input_digits": [

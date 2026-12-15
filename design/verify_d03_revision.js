@@ -31,7 +31,8 @@ function verifyD03Revision(c,doc,csv){
  // Each record is one micro-event boundary. Fixture certificates are given, not discovered.
  function prefix(events,word){let k=0;for(const e of events)if(e.kind===word[k])k++;return k===word.length}
  function monitor(start,events,rounds){
-  let required=new Set(start),last=new Map(),pending=null,round=0,txn=null,used=new Set();
+  let required=new Set(start),last=new Map(),pending=null,round=0,txn=null,consumed=new Set();
+  const usedReceipts=new Set(),roleKey=(role,version,carrier)=>JSON.stringify([role,version,carrier]);
   const status=(state,why)=>({state,why,accepted_rounds:round});
   function liveAt(e){
    if(!e.live||e.live.some(x=>x.known!==true||x.effective===undefined))return {error:"OPEN"};
@@ -53,21 +54,21 @@ function verifyD03Revision(c,doc,csv){
     if(!live.has(e.role)||e.endogenous!==true||e.sourceCertified!==true||e.formationCause!==true)return status("OPEN","new formation unverified");
     // Certified source list must contain all required roles for this fixture.
     if(![...required].every(r=>e.sources?.some(x=>x.role===r&&x.version===last.get(r)?.version&&x.certified===true)))return status("OPEN","formation sources not bound");
-    pending=e.role;txn=e.txn;used=new Set();if(!txn)return status("OPEN","missing transaction")
+    pending=e.role;txn=e.txn;consumed=new Set();if(!txn)return status("OPEN","missing transaction")
    }else if(e.kind==="consume"){
     if(!pending||e.txn!==txn)return status("FAIL","wrong transaction");
     const roles=new Set([...required,pending]);const seenReceipts=new Set();
     if(!Array.isArray(e.receipts)||!e.receipts.length)return status("OPEN","missing receipts");
     for(const r of e.receipts){
-     if(!roles.has(r.role)||r.version!==live.get(r.role)?.version||r.carrier!==live.get(r.role)?.carrier||r.actual!==true||r.dependent!==true||!r.id||seenReceipts.has(r.id)||used.has(r.id))return status("OPEN","unbound or duplicate consumption");
-     seenReceipts.add(r.id);used.add(r.id);
+     if(!roles.has(r.role)||r.version!==live.get(r.role)?.version||r.carrier!==live.get(r.role)?.carrier||r.actual!==true||r.dependent!==true||typeof r.id!=="string"||!r.id||seenReceipts.has(r.id)||usedReceipts.has(r.id))return status("OPEN","unbound or duplicate consumption");
+     seenReceipts.add(r.id);usedReceipts.add(r.id);
      // Keep a role-version proof; an equivalent replacement before output must be reconsumed
      // or supported by an explicit bridge; fixture takes the stronger reconsumption rule.
-     used.add("role:"+r.role+":"+r.version+":"+r.carrier);
+     consumed.add(roleKey(r.role,r.version,r.carrier));
     }
    }else if(e.kind==="produce"){
     if(!pending||e.txn!==txn||e.productive!==true||e.dependencyCertified!==true)return status("OPEN","unverified production");
-    if(![...required,pending].every(r=>used.has("role:"+r+":"+live.get(r)?.version+":"+live.get(r)?.carrier)))return status("OPEN","not all roles consumed with live version");
+    if(![...required,pending].every(r=>consumed.has(roleKey(r,live.get(r)?.version,live.get(r)?.carrier))))return status("OPEN","not all roles consumed with live version");
     required.add(pending);pending=null;txn=null;round++;
    }
    last=live;
@@ -92,6 +93,9 @@ function verifyD03Revision(c,doc,csv){
  test("AUD03_wrong_transaction_or_duplicate_receipt_rejected",()=>monitor(["A"],[...r1.slice(0,2),consume([A,B],"bad","r-"),r1[3]],["B"]).state==="FAIL"&&monitor(["A"],[...r1.slice(0,2),{...r1[2],receipts:[receipt(A,"same"),receipt(B,"same")]},r1[3]],["B"]).state==="OPEN");
  test("AUD03_missing_cause_and_stale_version_are_open",()=>monitor(["A"],[init,{...r1[1],formationCause:false},...r1.slice(2)],["B"]).state==="OPEN"&&monitor(["A"],[...r1.slice(0,3),repl,produce([A2,B],"T1")],["B"]).state==="OPEN");
  test("AUD03_unknown_witness_not_pass",()=>monitor(["A"],[...r1,{kind:"observe",live:[A,{...B,known:false}]}],["B"]).state==="OPEN");
+ // G2/G5 boundary: receipt identity and role-version proof use disjoint namespaces.
+ test("AUD03_receipt_id_cannot_forge_other_role",()=>monitor(["A"],[...r1.slice(0,2),{...r1[2],receipts:[receipt(A,"role:B:B1:cell-B1")]},r1[3]],["B"]).state==="OPEN");
+ test("AUD03_receipt_replay_across_extensions_rejected",()=>monitor(["A"],[...r2.slice(0,5),{...r2[5],receipts:[receipt(A,"r1-0"),receipt(B,"r2-1"),receipt(C,"r2-2")]},r2[6]],["B","C"]).state==="OPEN");
  // AUD-04. Distinguish within-fiber variation, reference-set difference, and unproved nature.
  function novelty(domain,k0,ref){
   const fiber=domain.filter(x=>eq(x.K,k0));if(!fiber.length)return{within:"EMPTY",cross:"OPEN",endogenous:"UNPROVED"};

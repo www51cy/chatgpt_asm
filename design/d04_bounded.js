@@ -11,7 +11,7 @@ function commit(a,external={},opts={}){
  if(available<cap)throw Error('reserve')
  const max=Math.min(cap,opts.limit??cap)
  let cost=0,reads=0,writes=0,splitReads=0,splitWrites=0,puts=0
- function charge(){if(cost>=max)throw Error('cap');cost++}
+ function charge(op){if(opts.audit)opts.audit.begin(op);if(cost>=max)throw Error('cap');cost++}
  // At most ten global words and two records touching <=8 words each.
  // External undo, not resident state. Never expose a journal to machine code.
  const indices=new Uint16Array(26),old=new BigUint64Array(26)
@@ -22,7 +22,7 @@ function commit(a,external={},opts={}){
   indices[used]=i;old[used++]=a.w[i]
  }
  const bus=packed(a,save,()=>{if(++puts===opts.interrupt)throw Error('interrupt')},
-  split=>{reads++;if(split)splitReads++},split=>{writes++;if(split)splitWrites++})
+  split=>{reads++;if(split)splitReads++},split=>{writes++;if(split)splitWrites++},opts.audit)
  const load=f=>{charge();return bus.read(...G[f])}
  const store=(f,x)=>{charge();bus.write(...G[f],BigInt(x))}
  const clear=()=>{for(let k=0;k<2048;k+=64){charge();bus.write(S+k,64,0n)}}
@@ -75,6 +75,7 @@ function commit(a,external={},opts={}){
    store('tick_cursor',t+1n);store('phase',0);charge()
   }
   // End-of-unit materialization of the counter, included in debit semantics.
+  if(opts.audit)opts.audit.end()
   bus.write(...G.work_remaining,terminal||phase===6?0n:BigInt(available-cost))
   return {cost,cap,used,puts,reads,writes,splitReads,splitWrites}
  }catch(err){
@@ -84,7 +85,7 @@ function commit(a,external={},opts={}){
   throw err
  }
 }
-function packed(a,save,afterWord,onRead,onWrite){
+function packed(a,save,afterWord,onRead,onWrite,audit){
  function writeWord(i,mask,v,canonical){
   if(canonical)save(i)
   a.w[i]=(a.w[i]&(M^mask))|v
@@ -92,13 +93,18 @@ function packed(a,save,afterWord,onRead,onWrite){
  }
  const bus={
   read(p,n){
-   onRead((p&63)+n>64)
+   const q=a.address?a.address(p,n):p
+   if(audit)audit.access(q,n,false)
+   onRead((q&63)+n>64)
    return a.read(p,n)
   },
   write(p,n,x){
    if(!Number.isInteger(p)||p<0||p+n>a.bits||!Number.isInteger(n)||n<1||n>64||x<0n||x>>BigInt(n))throw Error('range')
    if((p<S&&p+n>S)||(p<B&&p+n>B))throw Error('region')
-   const i=p>>6,k=p&63,l=Math.min(n,64-k),mask=(1n<<BigInt(l))-1n,saveOld=p<S||p>=B
+   const saveOld=p<S||p>=B
+   if(a.address)p=a.address(p,n)
+   if(audit)audit.access(p,n,true)
+   const i=p>>6,k=p&63,l=Math.min(n,64-k),mask=(1n<<BigInt(l))-1n
    onWrite(l<n)
    writeWord(i,mask<<BigInt(k),(x&mask)<<BigInt(k),saveOld)
    if(l<n){writeWord(i+1,(1n<<BigInt(n-l))-1n,x>>BigInt(l),saveOld)}

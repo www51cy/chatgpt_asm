@@ -1,7 +1,8 @@
 'use strict'
-const assert=require('node:assert/strict'),{commit}=require('./d04_bounded')
+const assert=require('node:assert/strict')
 const {Words,B,N,G,F,sg,gf,ss,sf,handle,cell,free}=require('./d04_composition')
 const {transaction,Q}=require('./d04_transaction')
+function verify(commit=require("./d04_bounded").commit){
 const phases=Array.from({length:7},()=>({cases:0,maxCost:0,maxUndo:0,reads:0,writes:0,splitReads:0,splitWrites:0,minSlack:Infinity}))
 let samples=new Map()
 function test(a,ext,prior){
@@ -70,4 +71,6 @@ function refResult(a){
 const consumption=suite.stats.consumption.map(x=>[x.bypass,x.missing,x.rows.at(-1).slice(1,8)])
 assert.deepEqual(consumption,inherited.consumption)
 const summary={inherited:totalInherited,cascades:4,cuts,creditFailures:21,chained,consumption}
-console.log(JSON.stringify(summary,null,2))
+return summary}
+module.exports=verify
+if(require.main===module)console.log(JSON.stringify(verify(),null,2))

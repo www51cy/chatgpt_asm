@@ -1,0 +1,63 @@
+{
+  "engine": "268a448263b85f8d73541653824f50b371a14f4360fbbb8992aa24319a408cc0",
+  "format": "6afba19e4a508d450eeea187ca006f517c39ee4e5dc753170b48d1a05bccdb00",
+  "credit_proof": {
+    "admit": 243,
+    "normal_suffix": 148230,
+    "threshold_endpoint_checks": 1781676,
+    "finish_expire": 243
+  },
+  "min_interval_width": 9679,
+  "archive": {
+    "boundary_states": 2212,
+    "slot_states": 298956,
+    "credit_transitions": 2203,
+    "phase_frame_transitions": 2203,
+    "changed_slot_frames": 326,
+    "changed_payload_event_matches": 5609,
+    "runs": 9
+  },
+  "phase_units": {
+    "ADMIT": 59,
+    "SNAPSHOT": 417,
+    "INPUT": 417,
+    "AGE": 417,
+    "GATE": 417,
+    "ISA": 417,
+    "FINISH": 59
+  },
+  "changed_slots": {
+    "ADMIT": 0,
+    "SNAPSHOT": 0,
+    "INPUT": 243,
+    "AGE": 2,
+    "GATE": 1,
+    "ISA": 80,
+    "FINISH": 0
+  },
+  "status_edges": {
+    "ISA:1->2": 4,
+    "ISA:2->0": 4,
+    "ISA:0->1": 4,
+    "ISA:2->3": 1,
+    "AGE:2->0": 1,
+    "AGE:1->0": 1
+  },
+  "event_counts": {
+    "GATE": 304,
+    "FETCH": 299,
+    "WRITE": 21,
+    "READ": 5,
+    "SEAL": 4,
+    "RELEASE": 4,
+    "ALLOC": 4,
+    "LOAD": 2,
+    "STATUS": 1,
+    "INPUT": 243,
+    "AGE": 2
+  },
+  "min_observed_suffix_margin": 22787,
+  "machine_units": 0,
+  "restore": 0,
+  "fetch": 0
+}

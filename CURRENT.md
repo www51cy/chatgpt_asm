@@ -1,6 +1,8 @@
 # ASM 科研总路线与累积知识（CURRENT）
 
-**2026-12-15 A 最新裁决** [D04等位宽对齐](design/D04_ALIGNED.md) · [布局结果](design/verified_d04_aligned.json) · [成本结果](design/verified_d04_actions.json)。3262单元跨字2461694→66342，信用与规范状态一致。保留候选，规范格式不变。GATE/ISA模型峰值32无余量；A继续落实动态写与计费控制，D复核待。D04未最终接受，无自然运行授权，CI暂停。
+**2026-12-15 A 最新裁决** [D04控制与准入](design/D04_CONTROL.md) · [控制证据](design/verified_d04_control.json) · [矩阵反例](design/verified_d04_projection.json)。1367827次逐动作扣费与原余额相同，动态写条件峰值32。相同材料仅p1不同可改变后继写入。停止布局优化，A推进完整规范边界往返与后继等价、阶段临时资源；D复核待。D04未最终接受，D05只做接口准备，CI暂停，无自然运行授权。
+
+**2026-12-15 A 前轮裁决** [D04等位宽对齐](design/D04_ALIGNED.md) · [布局结果](design/verified_d04_aligned.json) · [成本结果](design/verified_d04_actions.json)。3262单元跨字2461694→66342，信用与规范状态一致。保留候选，规范格式不变。GATE/ISA模型峰值32无余量；A继续落实动态写与计费控制，D复核待。D04未最终接受，无自然运行授权，CI暂停。
 
 **2026-12-15 A 前轮裁决** [D04 七阶段原位提交](design/D04_BOUNDED.md) · [程序](design/d04_bounded.js) · [验证](design/verify_d04_bounded.js) · [结果](design/verified_d04_bounded.json)。3262单元对照，七个试具10819写入切点回滚。独占执行与外部26字撤销表有界，未证明32动作上界及崩溃持久性。D独立复核待，A推进同一指令流的操作成本与等价表示。无自然运行授权，D04未最终接受，CI暂停。
 

@@ -11,7 +11,7 @@ function commit(a,external={},opts={}){
  if(available<cap)throw Error('reserve')
  const max=Math.min(cap,opts.limit??cap)
  let cost=0,reads=0,writes=0,splitReads=0,splitWrites=0,puts=0
- function charge(op){if(opts.audit)opts.audit.begin(op);if(cost>=max)throw Error('cap');cost++}
+ function charge(op){if(opts.audit)opts.audit.begin(op);if(control)control.debit(phase===0&&cost===0);else if(cost>=max)throw Error('cap');cost++}
  // At most ten global words and two records touching <=8 words each.
  // External undo, not resident state. Never expose a journal to machine code.
  const indices=new Uint16Array(26),old=new BigUint64Array(26)
@@ -21,8 +21,11 @@ function commit(a,external={},opts={}){
   if(used===26)throw Error('undo overflow')
   indices[used]=i;old[used++]=a.w[i]
  }
- const bus=packed(a,save,()=>{if(++puts===opts.interrupt)throw Error('interrupt')},
+ const after=()=>{if(++puts===opts.interrupt)throw Error('interrupt')}
+ const control=opts.direct?require('./d04_control').controller(a,available,max,save,after,opts.report):null
+ const bus=packed(a,save,after,
   split=>{reads++;if(split)splitReads++},split=>{writes++;if(split)splitWrites++},opts.audit)
+ if(control)bus.control=(table,ip,base)=>{let next=control.store(table,ip,base);cost++;return next}
  const load=f=>{charge();return bus.read(...G[f])}
  const store=(f,x)=>{charge();bus.write(...G[f],BigInt(x))}
  const clear=()=>{for(let k=0;k<2048;k+=64){charge();bus.write(S+k,64,0n)}}
@@ -33,7 +36,7 @@ function commit(a,external={},opts={}){
  let terminal=0
  try{
   if(phase===0){
-   store('work_remaining',available)
+   if(control)charge('GRANT');else store('work_remaining',available)
    let t=load('tick_cursor');charge();charge()
    if(t===M)terminal=3
    else{
@@ -76,6 +79,10 @@ function commit(a,external={},opts={}){
   }
   // End-of-unit materialization of the counter, included in debit semantics.
   if(opts.audit)opts.audit.end()
+  if(control){
+   if(terminal||phase===6)control.expire()
+   return {cost,cap,used,puts,...control.summary()}
+  }
   bus.write(...G.work_remaining,terminal||phase===6?0n:BigInt(available-cost))
   return {cost,cap,used,puts,reads,writes,splitReads,splitWrites}
  }catch(err){

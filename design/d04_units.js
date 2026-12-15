@@ -55,6 +55,7 @@ function gate(){
  label("publish");for(let i=0;i<387;i+=64){let w=Math.min(64,387-i);emit("LD",3,"s",1536+i,w);emit("ST","m",i,w,R(3))}
  label("tail");emit("LD",9,"g",G.slot_cursor,8);emit("ADD",9,R(9),1);emit("LT",8,R(9),"C");emit("JZ",R(8),"last");emit("ST","g",G.slot_cursor,8,R(9));emit("JMP","clear");label("last");emit("ST","g",G.slot_cursor,8,0);emit("ST","g",G.phase,3,5);label("clear");for(let i=0;i<2048;i+=64)emit("ST","s",i,64,0);emit("END");
  const rr=(u,b)=>((u>>>b)|(u<<(32-b)))>>>0;
+ let controlROM
  function run(m,g,C,packed,meter,base){
  const rd=(word,off,width)=>packed?packed.read((word==="record"?base:0)+off,width):(word>>BigInt(off))&M(width)
  const wr=(word,off,width,value)=>{
@@ -65,7 +66,12 @@ function gate(){
  let pc=0,n=0,sha=0,attempt=false,done=false;const t=i=>{A(Number.isInteger(i)&&i>=0&&i<12,"register index");return rd(g,G.scratch+768+64*i,64)},put=(i,x)=>{A(i>=0&&i<12&&x>=0n&&x<=M(64),"register");g=wr(g,G.scratch+768+64*i,64,x)},v=a=>Array.isArray(a)?t(a[1])+BigInt(a[2]||0):a==="C"?BigInt(C):BigInt(a);
  function access(b,o,w,x){A(Number.isInteger(o)&&w>0&&w<=64&&o>=0&&o+w<=(b==="m"?387:b==="s"?2048:617),"access");let k=b==="s"?G.scratch+o:o;if(x===undefined)return rd(b==="m"?m:g,k,w);if(b==="m")m=wr(m,k,w,x);else g=wr(g,k,w,x)}
  if(!packed)A(rd(g,G.phase,3)===4n&&rd(g,G.scratch,2048)===0n&&rd(g,G.work_remaining,32)>=6144n,"prestate");
- while(!done){let ins=P[pc++];A(ins&&++n<=6144,"pc/cap");if(packed)meter(ins[0]);else g=wr(g,G.work_remaining,32,rd(g,G.work_remaining,32)-1n);let [o,d,a,b,z]=ins;
+ while(!done){
+ if(packed?.control){
+  controlROM??=require('./d04_control').gateTable(P)
+  if(controlROM[pc]){pc=packed.control(controlROM,pc,base);n++;continue}
+ }
+ let ins=P[pc++];A(ins&&++n<=6144,"pc/cap");if(packed)meter(ins[0]);else g=wr(g,G.work_remaining,32,rd(g,G.work_remaining,32)-1n);let [o,d,a,b,z]=ins;
  if(o==="LD")put(d,access(a,Number(v(b)),z));else if(o==="ST")access(d,Number(v(a)),b,v(z));else if(o==="ADD")put(d,v(a)+v(b));else if(o==="LT")put(d,BigInt(v(a)<v(b)));else if(o==="EQ")put(d,BigInt(v(a)===v(b)));else if(o==="JZ"||o==="JNZ"){if((v(d)===0n)===(o==="JZ"))pc=L[a]}else if(o==="JMP")pc=L[d];else if(o==="END")done=true;else if(o==="SHA"){
  sha++;const [q,j,k,l]=d;let x;
  if(q==="LD")put(j,k==="X"?access("m",F.payload+2*l,2):access("s",(k==="R"?0:512)+32*l,32));else if(q==="ST")access("s",(j==="R"?0:512)+32*k,32,t(l));else if(q==="IMM")put(j,BigInt(k));else{const u=Number(t(k)),w=["ADD","XOR","AND","OR"].includes(q)?Number(t(l)):0;switch(q){case"ADD":x=(u+w)>>>0;break;case"XOR":x=(u^w)>>>0;break;case"AND":x=(u&w)>>>0;break;case"OR":x=(u|w)>>>0;break;case"NOT":x=(~u)>>>0;break;case"ROTR":x=rr(u,l);break;case"SHR":x=u>>>l;break;case"SHL":x=(u<<l)>>>0;break;case"MODI":x=u%l;break;case"MULI":x=u*l;break;default:throw Error(q)}A(Number.isInteger(x)&&x>=0&&x<=0xffffffff,"sha word");put(j,BigInt(x))}if(!packed&&sha===p.operations.length)attempt=t(0)===0n;

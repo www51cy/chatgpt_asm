@@ -131,6 +131,7 @@ function build(){
 }
 const {rom,labels,copies}=build()
 const regs='j a pc idx code arg slot b s x y dst h tmp e v'.split(' ')
+let controlROM
 function run(a,C,charge){
  const addr=r=>{let i=regs.indexOf(r);if(i<0)throw Error(r);return S+64*i}
  const v=x=>x==='C'?BigInt(C):typeof x==='string'?a.read(addr(x),64):BigInt(x)
@@ -138,6 +139,13 @@ function run(a,C,charge){
  for(;;){
   // Observer only: 7 LD/ST pairs per copied record.
   if(copies.has(ip)){if(edited)throw Error('late copy');copyEnd=ip+14}
+  if(a.control){
+   controlROM??=require('./d04_control').isaTable(rom,regs)
+   if(controlROM[ip]){
+    if(rom[ip][1]==='idx'||rom[ip][1]==='dst')edited=true
+    ip=a.control(controlROM,ip);continue
+   }
+  }
   let [op,d,x,y,z]=rom[ip++];charge(op)
   if(op==='END')return
   if(op==='ST'){
@@ -166,4 +174,4 @@ function run(a,C,charge){
   a.write(addr(d),64,out)
  }
 }
-module.exports={run,rom,labels}
+module.exports={run,rom,labels,regs}

@@ -1,6 +1,6 @@
 'use strict'
 const A=require('node:assert/strict'),{Words,cell,project:reference,wide,put,B,N,G,sf,ss,gf,sg,handle,free}=require('./d04_composition')
-function suite(project=reference){
+function suite(project=reference,snapshot){
 const get=(a,i,k)=>Number(a.read(cell(i,k),2)),set=(a,i,k,v)=>a.write(cell(i,k),2,BigInt(v))
 function init(C=3){
  let a=new Words(B+N*C)
@@ -146,6 +146,7 @@ for(let bypass of [false,true])for(let missing of [false,true]){
  let rows=[]
  for(let k=0;k<8;k++){
   let u=compose(a,0x110000,bypass&&k===3);a=u.a
+  if(snapshot)snapshot(a,bypass,missing,k)
   let row=['status','pc','p0','p1'].map(f=>Number(sf(a,1,f)))
   rows.push([k,...row,get(a,1,68),get(a,1,63),Number(sf(a,0,'status')),u.costs])
   if(k===5)A.deepEqual(row,missing?[1,0,0,0]:[2,0,0,0])

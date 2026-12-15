@@ -1,5 +1,7 @@
 # ASM 科研总路线与累积知识（CURRENT）
 
+**2026-12-15 A 最新裁决（整体详细设计送审收口）** A按真实源码补齐[D05 §8](design/D05_INTERFACE.md)权威持久事务、历史回执及恢复/观察继续条件；[D06/D07](design/D06_D07_ACCEPTANCE_DESIGN.md)明确可信ADMIT配对臂入口、固定词带及绝对tick、拍内不合法对照OPEN；[D09 §8](design/D09_INTEGRATION_DESIGN.md)明确具体兼容实现与四交付验收。 [整体审查裁决](design/D04_SYSTEM_ACCEPTANCE.md)：停止无明确缺项的设计扩展，交D按本提交后的固定对象独立审查，结果归 science/D04_ARCHITECTURE/REVIEW_SYSTEM_DESIGN.md。G/I/S不升级、不豁免；D09正式实施/自然运行未授权、CI暂停，9a有界。
+
 **2026-12-15 A 最新裁决（D01—D09跨层设计分配）** [39项系统分配](design/D08_SYSTEM_ALLOCATION.csv)绑定17R/12P/10M到规格、部件、验收及原Blob；[D04 §8](design/D04_CURRENT_SPEC.md)明确六逻辑视图、真实端口、资源及有限边界；[D05 §7](design/D05_INTERFACE.md)明确原事件/真实微动作独立证据、CSV矩阵及覆盖；[D06/D07](design/D06_D07_ACCEPTANCE_DESIGN.md)区分生产、组织、递归并规定声明连续边界；[D09 §7](design/D09_INTEGRATION_DESIGN.md)落实责任。送审稿形成，G/I/S不升级或免除，D09正式实施与自然运行未授权，CI暂停，9a有界。
 
 **2026-12-15 A 最新裁决（D04—D09系统装配接口详细设计）** [D05 §6](design/D05_INTERFACE.md)形成运行控制、类型化接口、首版串行确认/恢复和真实观察数据规格；[D06/D07](design/D06_D07_ACCEPTANCE_DESIGN.md)形成生产、角色、功能、扩张与开放性输出配合；[D09 §6](design/D09_INTEGRATION_DESIGN.md)明确8模块装配责任及4次实际集成交付；[D08](design/D08_D05_D09_DECISIONS.csv)11项设计选择追溯。D04物理不改，FINISH入口/拍末字段澄清。设计优先、无新实验，G/I/S状态不升级，D09正式实施及自然运行未授权、CI暂停，9a有界。

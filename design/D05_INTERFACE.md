@@ -135,3 +135,38 @@ D03 M01/M03/M04/M09与D06/D07连续保持验收要求，不能用旧journal原ev
 **CSV、矩阵与恢复交付。** I-06使用同一RunKey和确认边界导出按(slot,epoch)对齐的92格矩阵（空缺、未驻留分列），实际事件CSV保留原证据坐标及前后值；三态共存格差分按mod3，控制/资源按同类单位，身份及分类差异单列。完整StatePacket及context是恢复唯一输入，矩阵不能反推完整状态。增量差分仅可在两已认证规范边界间作为外部派生件，需重建原bytes并核对摘要。实际尝试、输入、状态、源版本、资源与控制数据应按固定策略归档，缺覆盖即明确OPEN，不增加隐藏历史读者。该接口承担R15/P12的实物交付，而非新的机器物理。
 
 本节细化第6.5节EventRef：新增独立微动作证据坐标，不放宽原事件唯一性。D03证书对同一真实事实的唯一键需通过认证的对应关系去重；D06/D07按预注册的边界域消费。I2待实现及非干扰验收，G4/G5待独立审查。
+
+
+## 8. 首版运行装配的持久协议与失败处理（A，2026-12-15，输入 df4668c9e393e0f35f9bd6097f55836cfbc156c6）
+
+A整体设计审查发现：原journal.advance实际返回{index,digest}而非完整事件；open仅接受可信ADMIT根及完整连续文件目录；原Segment.add/finish能生成manifest，但publish要求已给expected；旧reclaim只核验外部给定的段末，并不产生独立权威。以上是源接口限制，不是原引擎故障。以下直接规定兼容实现，不改变原unit和引擎身份。
+
+### 8.1 外部权威的具体实现设计
+
+首版选择一个独立于计算writer快照回退域的权威服务，单服务写者，SQLite本地持久数据库、事务同步提交（journal_mode=DELETE、synchronous=EXTRA，数据库所在文件系统和设备持久语义须I1实测）；不在writer目录复制数据库作为权威。采用经认证的请求/响应传输，权限按注册run隔离；部署须验证双方身份、独立存储及权威不会随计算端回退。SQLite本身不证明防回退、设备断电可靠或拜占庭容错。没有满足此条件的部署即拒绝正式运行。当前仅为实施选择，未创建数据库或服务。
+
+|持久表（外部）|主键及最小内容|
+|---|---|
+|runs|run_id；原identity规范bytes、root摘要、authority_id/epoch、U/A当前token、单调revision；首次登记不得覆盖|
+|unit_history|run_id,index；digest,before,after、持久认证来源、确认revision；索引0为根锚；原事件及后态仍存原unit|
+|archive_history|run_id,last；first,previous,firstBefore,lastDigest,lastState,manifest摘要、previousSegment、持久原段定位、确认revision；索引0为根锚|
+|observation_history|run_id,index,observer_spec,sidecar_digest；所绑定unit digest、覆盖域、持久来源及认证结果；不替代unit_history|
+|request_history|run_id,operation,request_id；规范请求摘要、原结果token/revision；重试时同键异内容拒绝|
+
+上述表内所有摘要使用32字节原SHA256或64位十六进制表示，接口约定固定；序号为0..999999999999的非负整数，64位机器时钟及epoch相关字段按原规范字符串/位编码，不转JS浮点。新run_id采用ASCII字母数字开头、其后字母数字/点/下划线/连字符，1—64字符；只作首版外部路径及传输约束，不改变旧历史身份，不将run名称单独当授权。注册时保留原context identity的原序列化字段及独立root摘要；外部observer_spec单独绑定，不重解释旧observerBytes/observerSHA。旧原件的JSON+LF及manifest固定字段次序保持，绝不通过通用排序JSON重算旧身份。
+
+confirmUnit与confirmArchive：首先以当前可信锚读取候选不可变原件、核验完整前驱、实际状态及身份，核对可信writer持久发布依据及现行合法域；随后单个数据库事务内再次比较expected token和revision，插入历史记录并更新对应水位，同时登记请求结果，提交后才回复。若已提交响应丢失，查询请求历史或已认证原序号，返回原确认，绝不降低水位或执行第二次物理转移；同序号异内容拒绝。归档确认须核对段内每个unit的历史摘要（包括前/后态）及持久readback。独立权威认证的是非恶意可信writer产生的原件和持久连续性，不单凭摘要链证明实际物理转移；I2仍须对照实际引擎执行和Q。若威胁模型要求抵御恶意writer，需要另外的独立转移验证协议，本设计不声称提供。
+
+### 8.2 兼容旧源的实际装配次序
+
+新自然run从经独立批准的D04原根/context调用word_journal.open；其advance(i)仅返回本地{index,digest}。I-03在持久发布后读取该原.unit字节，核验摘要，再解析完整UnitReceipt/StatePacket，不由head猜造事件。对已确认历史序号，I-04按unit_history定位：若源存在，验证原bytes；若已回收，读取已认证段内对应行，校验同一digest并返回原回执；两处同时存在时必须一致。查询不调用advance重新执行，不要求旧open的内存ack永久在场。
+
+在线packSegment先按已确认历史选择连续源，以原Segment.add/finish生成候选manifest及末锚，再调用原publish(...,expected,source)保持既有body/manifest持久化及readback；这里expected是本次候选而非未来先验可信确认。confirmArchive独立查unit_history才建立可信A；reclaim_copies仅在原段token经权威历史验证后调用。源与已归档段允许物理重叠，恢复时逻辑选择归档1..A及源A+1..U；重叠原件有差异即停止，不能任意择一。R只表示连续确认已删源副本前缀；不把暂存文件、重建副本的清理误作物理状态推进。旧open只接受完整1..n目录，因此I-05在独立工作目录恢复原根、完整前缀及待确认尾；不得将archive末状态直接设为新自然根。
+
+若原journal在调用后持久产生超行限或无法确认的unit，则保留该原件，进入RECOVERY_REQUIRED/RESOURCE_LIMIT，最后可信U不推进，禁止新计算；不能截断、修改原记录或把资源失败当物理EOF。源与段容量、全前缀临时目录、ack内存、权威数据库及观察原件资源都在预检分账。实际耗时/磁盘/内存/掉电测试仍属I1。
+
+### 8.3 观察策略与证据完成边界
+
+运行前固定observer_spec、声明域及其REQUIRED/OPTIONAL策略。对需要完整实际微动作证据的科学窗口，首版选择REQUIRED：原unit与对应sidecar分别不可变发布和认证；U可独立认证原物理事实，但必须同时具有该unit的必需观察确认才允许协调器启动下一unit。任何缺失或冲突停止新的计算、保留U和原始字节，标观察未完成/相关科学OPEN。此处是外部证据准入，不改变物理转移或信用；不能根据观察结果选择性暂停或补输入。OPTIONAL域仅可作预声明不依赖完整观察的工程测试/有限科学事实；不以事后改策略补证。确定性后缀复算生成的派生观察必须标REPLAY_DERIVED、绑定原输入/前态及实际字节比较，不能冒充原自然运行中实时保存的原件；是否足够支持特定主张由D06/D07预注册及D审查决定。
+
+本节不授权实施或自然运行。上述具体适配选择提交G4/G6审查，真实权威、断电、并发拒绝、全前缀和观察资源/非干扰留I1/I2。原有可信链、合法域及科学义务不减。

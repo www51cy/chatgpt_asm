@@ -3,11 +3,13 @@ function safedump(a){return ["pc","status","child","fault"].map(f=>sf(a,0,f))}
 const assert=require('node:assert/strict'),fs=require('node:fs')
 const ref=require('./d04_composition'),{Q,transaction}=require('./d04_transaction')
 const {sg,gf,ss,sf,cell,handle,G,wide}=ref
+function verification(observe){
 const report={rom:require('./d04_isa_rom').rom.length,phases:Array.from({length:7},()=>({count:0,max:0,minSlack:Infinity})),interruptions:0,shortCredit:0}
 const seen=new Set()
 function compare(a,ext){
  const pre=a.w.slice(),p=Number(gf(a,'phase')),C=(a.bits-ref.B)/ref.N
  const old=ref.project(a,ext),u=transaction(a,ext)
+ if(observe)observe(a,ext,u,old.result)
  const norm=u.a.clone();sg(norm,'work_remaining',gf(old.a,'work_remaining'))
  if(norm.w.some((v,i)=>v!==old.a.w[i]))console.error(safedump(a),safedump(norm),safedump(old.a),u.hist)
  assert.deepEqual(norm.w,old.a.w)
@@ -100,4 +102,6 @@ const raw=ref.project(zero).a
 assert.equal(sf(raw,1,'parent'),1n)
 assert.throws(()=>Q(zero),/occupied epoch zero/)
 report.zeroEpoch={actor:0,allocatedParent:Number(sf(raw,1,'parent')),decodedEpoch:0}
-console.log(JSON.stringify(report,null,2))
+return report}
+module.exports=verification
+if(require.main===module)console.log(JSON.stringify(verification(),null,2))

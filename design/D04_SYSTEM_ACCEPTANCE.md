@@ -20,3 +20,7 @@ python bridge39.py doctor PASS（Python3.13.5）；status FILES_VERIFIED固定�
     python design/verify_d04_system_acceptance.py . /tmp/d04-system-check > /tmp/d04-system-check/result.json
     cmp /tmp/d04-system-check/result.json design/verified_d04_system_acceptance.json
 派生contract_index.json本地生成，SHA256 e9b72330a8a2cbe9580932d3d79621507b0448ef739ea67f30a6c8f8d25d23bf；无需重复入库。
+
+## 跨层设计分配与评审对象（2026-12-15，A）
+
+本轮固定输入 17c2745cb46989293e0a5691bbc2458d3056da60，实际读取D01、D02、D03合同、D04规格及生命周期、现行word/codec/journal、D05接口、D06/D07与D09。新增[D08系统分配表](D08_SYSTEM_ALLOCATION.csv)，17 R+12 P+10 M每项一行，绑定原source Blob、规格、实现责任、验收及剩余边界；与既有矩阵逐ID对齐，18 A/6 Q原记录不改。原有496跨层引用、算术和夹具结果不重复验证，也不因本表重计。设计增量：D04六逻辑视图/物理端口及有限边界；D05真实微动作观察原件与原events分离、证据对应/去重/覆盖及CSV矩阵；D06/D07生产事实与组织功能和递归分开、声明连续边界；D09具体责任。选择原子提交单元为首版保持证书域，细粒度主张需真实细粒度观察，D独立审查适用性。保留G1—G6、I1/I2、S1—S3原义务和状态，设计完整性待独立审查。零新增机器单元、恢复、取指、科研CI；未作动力学验证或部署。下一步针对设计审查的明确缺项修订而非重新展开局部研究；正式实施另裁决。

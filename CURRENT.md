@@ -1,5 +1,7 @@
 # ASM 科研总路线与累积知识（CURRENT）
 
+**2026-12-15 A 最新裁决（D01—D09跨层设计分配）** [39项系统分配](design/D08_SYSTEM_ALLOCATION.csv)绑定17R/12P/10M到规格、部件、验收及原Blob；[D04 §8](design/D04_CURRENT_SPEC.md)明确六逻辑视图、真实端口、资源及有限边界；[D05 §7](design/D05_INTERFACE.md)明确原事件/真实微动作独立证据、CSV矩阵及覆盖；[D06/D07](design/D06_D07_ACCEPTANCE_DESIGN.md)区分生产、组织、递归并规定声明连续边界；[D09 §7](design/D09_INTEGRATION_DESIGN.md)落实责任。送审稿形成，G/I/S不升级或免除，D09正式实施与自然运行未授权，CI暂停，9a有界。
+
 **2026-12-15 A 最新裁决（D04—D09系统装配接口详细设计）** [D05 §6](design/D05_INTERFACE.md)形成运行控制、类型化接口、首版串行确认/恢复和真实观察数据规格；[D06/D07](design/D06_D07_ACCEPTANCE_DESIGN.md)形成生产、角色、功能、扩张与开放性输出配合；[D09 §6](design/D09_INTEGRATION_DESIGN.md)明确8模块装配责任及4次实际集成交付；[D08](design/D08_D05_D09_DECISIONS.csv)11项设计选择追溯。D04物理不改，FINISH入口/拍末字段澄清。设计优先、无新实验，G/I/S状态不升级，D09正式实施及自然运行未授权、CI暂停，9a有界。
 
 **2026-12-15 A 最新裁决（详细设计主线纠偏）** 按D01—D09重整[设计入口](design/README.md)，形成[D04现行整机详细规格](design/D04_CURRENT_SPEC.md)、[D09集成实施设计草案](design/D09_INTEGRATION_DESIGN.md)及[D08原目录用途清单](design/D08_DESIGN_INVENTORY.md)。详细设计为主体，必要验证服务于具体设计决定；先完成相互一致、可指导实施的规格及责任分配，设计/实施/科学验收分开。所有原件原路径保留，G/I/S不升级不豁免，D09正式实施与自然运行未授权，CI暂停，9a有界。

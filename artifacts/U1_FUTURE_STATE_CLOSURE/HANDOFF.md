@@ -2,6 +2,10 @@
 
 A当前D04 v0.4开放边界/通用控制/SHA48算术设计已形成，待独立复审；D05暂缓正式接受。开工确认HEAD/AGENTS/README/CHARTER/CURRENT、[设计入口](../../design/README.md)、[D01](../../design/D01_REQUIREMENTS.md)、[D02](../../design/D02_PHYSICS.md)、[开放边界增补](../../design/D01_D02_OPEN_ENVIRONMENT_AMENDMENT.md)、[D03 v1.1](../../design/D03_MATHEMATICS.md)、[D04 v0.4](../../design/D04_ARCHITECTURE.md)、[结构](../../design/D04_ARCHITECTURE_CONTRACT.json)、[生成/生命周期](../../design/D04_GENERATION_LIFECYCLE_CONTRACT.json)、[环境控制](../../design/D04_ENVIRONMENT_CONTROL_CONTRACT.json)、[SHA微程序](../../design/D04_SHA48_MICROPROGRAM.json)、[算术核验](../../design/verified_d04_sha48.json)、[v0.4核验](../../design/verified_d04_v04.json)、[追溯](../../design/D08_D04_DECISIONS.csv)。D04 v0.4落实可选内容与资源分账：21位合法ABSENT=0x110000，与NUL/EOF/非法分离；2,097,152词全域分类，保持1,112,064 Unicode标量。原§200输入不变；缺内容时INPUT计费跳过，其余物理照常，不自动切门或添加目标。继承真实local_flow共同域，取消NEXT固定PC6/9，双指针/PC圆形，branch/jump相对；NEXT2024、branch396、jump99、普通PC11代数核对。SHA48逐条算术3889 ops、612组/4896 digest字/1836 residue值零差异，GATE6144留2255控制信用，1923/2048位工作区；C/W不增，243配置算术预算保持。9项静态核验、53固定来源/434追溯。无自然运行、无完整控制/AGE/ISA实际微程序、无首生或内生世界证明。D01/D02原接受基线不动，开放边界增补和D03完整复审待；v0.3原件/所有权证据按d46f326745485d96c00edda40ea9a930fef2087a，v0.2按653f0e1bfac5fe529ca11658ce61a218782a7184。下一实质工作：GATE控制/提交/清理与AGE/ISA及边界具体微指令、实际位访问/成本/Q、完整门兼容共同路径；D05现有接口与词带身份准备，不代替物理验收；D06/D07区别无内容与资源，禁止事后选择门退出时机。冻结U1/L567/§200、§230反证不变，§229/230 31项远端补档Blob匹配、逻辑复核OPEN，§214/215/216待逐项核验，§230终点不存在，不重跑。科学9a有界，9b/10未过；0新机器拍/恢复/取指，CI暂停，不授权整机实施或运行。下方历史不构成当前运行指令。
 
+
+## D04 v0.4 后继A裁决（2026-12-15）
+继承[独立复审](../../science/D04_ARCHITECTURE/REVIEW_V03_V04.md)及[A后继设计](../../design/D04_GATE_CONTROLLER_REFINEMENT.md)，[复算程序](../../design/verify_d04_gate_controller.js)、[实际结果](../../design/verified_d04_gate_controller.json)。3985投影零差异；GATE逻辑路径3977/6144，1923位布局；新READ符号旁路1/0、旧格2保持。上述仅参考设计，不是实际物理或自然轨迹。D04仍未最终接受，D05暂缓。FINISH入口保留token、退出清零；下一步AGE/ISA、ADMIT/SNAPSHOT/FINISH实际微程序与packed/原子/计费/Q。D独立复审下一增量待。0机器拍、恢复或真实ISA取指；CI暂停。
+
 ---
 
 # §75 U1-EVO

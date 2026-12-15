@@ -1,5 +1,7 @@
 # 当前交接：ASM 系统详细设计（2026-12-15）
 
+**A 当前设计验证：** [流式分段协议](../../design/D04_STREAM_ARCHIVE_PROTOCOL.md)，继承Bridge固定原件、原单元摘要、分段持久化，验证五臂及dense全账本，不授权机器运行。
+
 **2026-12-15 A 最新裁决（详细设计）** [D04分段持久化](../../design/D04_SEGMENT_PERSISTENCE.md) · [实际输出](../../design/segment_persistence/result.txt)。原五臂第一臂4条真实已归档单元、2段；本地22次SIGKILL重试及7负测通过，原后继锚与末状态一致。小段外部存储验证，非全带、掉电、机器恢复或自然验收；实际版本边、GATE/AGE覆盖、全带分段流式集成仍待。D04未冻结，D05限接口，D03/字控制Q复审待，0新机器单元，CI暂停。
 
 **A 当前设计验证预注册：** [分段持久化协议](../../design/D04_SEGMENT_PERSISTENCE_PROTOCOL.md)，使用原五臂第一臂小段与后继prev，检查原unit摘要链、分段原子发布与可信确认；无机器运行授权。

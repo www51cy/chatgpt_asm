@@ -1,7 +1,7 @@
 {
-  "format": "asm-d04-architecture/0.1",
-  "status": "CANDIDATE_DESIGN_STATICALLY_CHECKED_PENDING_REVIEW_NOT_IMPLEMENTED",
-  "input_commit": "251dfd17441805a9e39f40a81d09a4718e771fc9",
+  "format": "asm-d04-architecture/0.2",
+  "status": "DETAILED_DESIGN_STATIC_CERTIFICATES_PENDING_INDEPENDENT_REVIEW_NOT_IMPLEMENTED",
+  "input_commit": "ee1ef17c3b28ce12c443e1acfe1f419f1a7cb89e",
   "authorization": {
     "machine_steps": 0,
     "restore": 0,
@@ -9,7 +9,7 @@
     "ci": "paused",
     "implementation": false
   },
-  "profile": "D04-SHARED-TRIT-PORTS-v0.1",
+  "profile": "D04-SHARED-TRIT-PORTS-v0.2",
   "sources": {
     "S01": {
       "path": "design/D01_REQUIREMENTS.md",
@@ -140,6 +140,16 @@
       "path": "engineering/candidates/u1_coexisting_branch_condition.py",
       "commit": "251dfd17441805a9e39f40a81d09a4718e771fc9",
       "blob": "4aba3bb2bcb657f17a2444448fb2bf70ce410ab5"
+    },
+    "S23": {
+      "path": "design/D04_ARCHITECTURE_CONTRACT.json",
+      "commit": "ee1ef17c3b28ce12c443e1acfe1f419f1a7cb89e",
+      "blob": "e8fe957d70ad26fa8f682c586f6b02802a892c98"
+    },
+    "S24": {
+      "path": "design/D04_ARCHITECTURE.md",
+      "commit": "ee1ef17c3b28ce12c443e1acfe1f419f1a7cb89e",
+      "blob": "ee3e436a18d4645759ef734e8e915d33abf316db"
     }
   },
   "parameters": {
@@ -167,7 +177,9 @@
     "p1_select": "sum(mem[7+i]*3^i,i=0..4) mod 92",
     "stock_formula": "C*slot_bits + global_bits, all slots reserved including free; logical occupancy per slot tracked separately; no extra unmetered cache",
     "scratch_bits": 2048,
-    "physical_scope": "proposed bounded comparison architecture; exact microprogram cost proof, founder manifest and implementation OPEN; design not final accepted"
+    "physical_scope": "v0.2 design-level bounded arithmetic lowering, cost envelopes and Q case proof; executable whole candidate and compiled parity OPEN",
+    "tape_storage": "immutable bounded external scalar array, length <=2^64-1, direct bounded indexed read; exact UTF8 bytes and identity verified outside dynamics, no host scanning per tick",
+    "work_unit": "metered bounded microinstruction credit (v0.2 refinement), not elementary unmetered v0.1 op or CPU cycle"
   },
   "fields": [
     {
@@ -176,13 +188,13 @@
       "view": "B/I",
       "writers": "allocation",
       "readers": "ALLOC; handle resolution",
-      "invariant": "FREE slots retain epoch; checked increment, no wrap"
+      "invariant": "FREE slots retain epoch; checked increment, no wrap; no future epoch references admitted"
     },
     {
       "name": "status",
       "bits": 2,
       "view": "B/C",
-      "writers": "ALLOC/SEAL/HALT/RELEASE",
+      "writers": "ALLOC/SEAL/HALT/RELEASE; fault",
       "readers": "scheduler, access, resource",
       "invariant": "FREE/PENDING/LIVE/STOPPED; stopped content still updates, no execute"
     },
@@ -192,7 +204,7 @@
       "view": "M/G/H",
       "writers": "ALLOC/INPUT/WRITE/RELEASE",
       "readers": "INPUT, fetch, READ, LOAD, address decode, SEAL",
-      "invariant": "92 x 2 bits: 0/1/2/HOLE; free canonical holes"
+      "invariant": "92 x 2 bits: 0/1/2/HOLE; free canonical holes; aliased actor/target updates merged before one publication"
     },
     {
       "name": "pc",
@@ -240,7 +252,7 @@
       "view": "C/G",
       "writers": "ALLOC/RELEASE",
       "readers": "pending access guard",
-      "invariant": "valid bit+8-bit slot+32-bit epoch; absent or stale allowed on live/stopped"
+      "invariant": "valid bit+8-bit slot+32-bit epoch; absent or stale allowed on live/stopped; absent=all zero; present epoch<=current target slot_epoch; all resolving child handles to PENDING are reciprocal owner handles"
     },
     {
       "name": "child",
@@ -248,7 +260,7 @@
       "view": "C/G",
       "writers": "ALLOC/RELEASE",
       "readers": "WRITE/SEAL/HALT/ALLOC",
-      "invariant": "same handle format; stale is rejected, not rebound"
+      "invariant": "same handle format; stale is rejected, not rebound; absent=all zero; present epoch<=current target slot_epoch; all resolving child handles to PENDING are reciprocal owner handles"
     },
     {
       "name": "fault",
@@ -320,7 +332,7 @@
       "name": "scratch",
       "bits": 2048,
       "view": "B/C",
-      "writers": "current bounded transaction",
+      "writers": "bounded microinstruction operands, old/snap/new, staged records; clear at every unit boundary",
       "readers": "current bounded transaction; cleared at boundary"
     }
   ],
@@ -738,6 +750,114 @@
       ],
       "decision": "拒绝49层专用覆盖、静态资源隔离和单标量置换作为主构造；保留基座",
       "boundary": "条件反证只覆盖原限定域；候选不替代U1"
+    },
+    {
+      "id": "A10",
+      "name": "宽字符有界微指令",
+      "physical": [
+        "P02",
+        "P04",
+        "P05",
+        "P07"
+      ],
+      "math": [
+        "M01",
+        "M02",
+        "M03",
+        "M05"
+      ],
+      "requirements": [
+        "R02",
+        "R04",
+        "R05",
+        "R07",
+        "R15",
+        "R17"
+      ],
+      "sources": [
+        "S02",
+        "S03",
+        "S05",
+        "S06",
+        "S21",
+        "S23"
+      ],
+      "decision": "冻结公式静态展开1283微指令；SSA分配10工作字、区间和初始化证明；48格输出完整",
+      "boundary": "不执行动力学；实际实现逐值等价、计费与临时空间复核仍待"
+    },
+    {
+      "id": "A11",
+      "name": "合法引用与所有权",
+      "physical": [
+        "P04",
+        "P07",
+        "P08",
+        "P09"
+      ],
+      "math": [
+        "M01",
+        "M04",
+        "M05",
+        "M06"
+      ],
+      "requirements": [
+        "R05",
+        "R06",
+        "R07",
+        "R08",
+        "R09",
+        "R10",
+        "R15"
+      ],
+      "sources": [
+        "S02",
+        "S03",
+        "S09",
+        "S23",
+        "S24"
+      ],
+      "decision": "禁止未来epoch、pending唯一互指、释放守卫、actor-target合并；两槽抽象所有权枚举和一般情形归纳",
+      "boundary": "抽象图不等于完整Q或机器执行；源码验证待实现"
+    },
+    {
+      "id": "A12",
+      "name": "物理阶段与计费边界",
+      "physical": [
+        "P04",
+        "P05",
+        "P07",
+        "P10",
+        "P12"
+      ],
+      "math": [
+        "M01",
+        "M04",
+        "M05",
+        "M06",
+        "M08",
+        "M09"
+      ],
+      "requirements": [
+        "R02",
+        "R05",
+        "R06",
+        "R07",
+        "R11",
+        "R12",
+        "R15",
+        "R16",
+        "R17"
+      ],
+      "sources": [
+        "S02",
+        "S03",
+        "S13",
+        "S17",
+        "S23",
+        "S24"
+      ],
+      "decision": "细化逐微指令工作信用、供给在准入前、提交/清理计费、掩码/游标守卫及符号程序改写端口",
+      "boundary": "非输入为有界操作表与语义合同，不是完整可执行微程序；旧生产保持/自然路径仍OPEN"
     }
   ],
   "phases": [
@@ -749,8 +869,8 @@
     "TERMINAL"
   ],
   "cost": {
-    "unit": "one bounded primitive: read/write one <=64-bit field, arithmetic/comparison/branch on <=64-bit operands, or one addressed <=64-bit access",
-    "meter": "all physical accesses, comparisons, control, guards, decode, address resolution, allocation scan and releases counted; no unbounded host primitive; reserve fixed cap before each phase unit, refund only unused reservation; executed work never refunded",
+    "unit": "One logical work credit is a metered bounded microinstruction, not the v0.1 unmetered elementary operation nor a host CPU cycle. Direct bounded packed-field LOAD/STORE, integer ALU, SELECT, branch, or bounded controller action. <=3 word operands, <=1 result, <=1 bounded addressed access; packed access may span two words. Fixed read/extract/merge/write, control and meter overhead conservatively bounded by 32 elementary <=64-bit actions under this abstract word machine. The counter debit is part of the microtransition; no recursive accounting. All controller guard/dispatch/copy/cleanup actions explicitly charged; no host scans or arbitrary-length arithmetic. Refinement of work unit explicitly changes candidate cost semantics, not a claim of equal old physical effort.",
+    "meter": "Canonical bits, packed fields <=64; 323-bit records in five 64-bit and one 3-bit chunks; 243-bit masks in three 64-bit and one 51-bit chunk; 2048-bit scratch in 32 words. No padding is physical state. Constants and static instruction/control addresses immutable; running program's mutable PC/control in X. Bounded microcode controller uses statically unrolled labels; at unit boundaries no extra controller state; transient branch/index/address registers included in 16-word scratch allocation. The input SSA allocator uses 10 words, remaining six available for bounded phase context. Cost lists for noninput are upper envelopes of specified ordered recipes, not executable microcode or instruction interpreter.",
     "caps": {
       "admit": 1024,
       "snapshot_per_slot": 32,
@@ -759,27 +879,56 @@
       "finish": 1024
     },
     "inequality": "1024+32*C+4096*C+(4096+32*C)*C+1024 <= 4096+16384*C for 1<=C<=243",
-    "boundary": "caps are implementation budgets, not proved cost bounds of Python; bounded microprogram must prove completion or reject before partial commit; if exceeded terminal COST_CONTRACT_VIOLATION, no successful tick claimed Snapshot mask clears/sets are charged per slot. Each bounded transaction checks reserve and uses bounded scratch, which is physically charged separately.",
-    "reservation_protocol": "At ADMIT obtain fixed work credit (including malformed/EOF admission); reserve cap before bounded unit, use charged primitives, preserve a fixed charged cleanup/abort tail inside cap. Stage changes in charged scratch; if reserve or operation budget cannot suffice, reject unit before commit, clear scratch, enter terminal COST_CONTRACT_VIOLATION, retain previous committed prefix and actual spent work; no free cleanup or successful tick claim. Unused reserved work returns to remaining credit, not consumed work. FINISH clears masks/scratch and increments cursor; no carryover.",
-    "scratch_layout": "2048 reserved bits: at most two staged slot records (646), local 48-trit old/new and 3x14 snap (276), bounded arithmetic workspace 16x64 (1024), 102 remaining; phase uses only its necessary portions. This is a proposed allocation bound; implementation must prove no extra physically read buffer.",
-    "arithmetic_bound": "n<=4103061439, b<=32, w<=2, carry<=2^32 (by induction), x<=3*2^32+2 <2^34; n+q<2^33, 3^21<2^34. Fixed <=64-bit operations suffice for inherited local arithmetic; actual compiled microprogram cap still must be proved."
+    "boundary": "Static bound is for listed bounded abstract microinstruction recipes, not compiled host code. Fixed raw action ceiling is a design primitive contract, not measured host work. Any implementation must refine all recipes, certify cost and parity and not read hidden state. Cost violation is failed implementation, no fabricated physical terminal or completed tick.",
+    "reservation_protocol": "ADMIT first grants W by fixed environment action (the grant itself is charged), then admission checks. Before a phase unit, check available credit against the declared cap; all admissible running prefixes have sufficient credit by the static sum proof. Debit one credit for each microinstruction including checks, meter/control actions, commit/cleanup and cursor updates. No physical temporary reserve counter needed: cap is an immutable proof obligation, not an extra mutable reservation. Entire commit/cleanup suffix included in cap, so after guard and computation no partial publication due to resource exhaustion. Unused credits remain until FINISH, then expire; no release refund. A conforming design cannot reach cost exhaustion on legal Q. An implementation violation is an external failed run at last sealed boundary, never fabricate a legal terminal or completed tick. An atomic publication is a boundary abstraction: bounded physical writes during commit are ordered and charged, no concurrent consumer/observer sees partial state; external crash invalidates in-flight suffix. EOF/invalid/cursor-limit admission consumes its actual bounded operations, expires remainder on terminal; expired credits are not counted as spent.",
+    "scratch_layout": "2048 bits total: two packed 323-bit records=646; old48+snap42+new48 trits=276; 16x64 words=1024; spare102. INPUT SSA assigned10 words and leaves6 for phase context; noninput bounded recipes must realize same allocation without hidden state. One record for actor-target alias; no padding counted as state.",
+    "arithmetic_bound": "Original selected n<=4103061439; widened carry<=2^32 by induction. Conservative interval of full branchless lowering incl unused encoding variants max12879010303<2^34. All generated indexed accesses initialized/in-range. Proof is static, not runtime equivalence of compiled candidate.",
+    "design_bounds": {
+      "at3": {
+        "C": 3,
+        "ADMIT": 73,
+        "SNAPSHOT": 28,
+        "INPUT": 1432,
+        "ISA": 415,
+        "FINISH": 57,
+        "sum": 5755,
+        "capSum": 27008,
+        "W": 53248,
+        "margin": 47493
+      },
+      "at243": {
+        "C": 243,
+        "ADMIT": 73,
+        "SNAPSHOT": 28,
+        "INPUT": 1432,
+        "ISA": 2844,
+        "FINISH": 57,
+        "sum": 1046002,
+        "capSum": 3890048,
+        "W": 3985408,
+        "margin": 2939406
+      },
+      "checked_capacity_cases": 243,
+      "scope": "declared design recipe upper bounds"
+    }
   },
   "lifecycle": {
-    "FREE": "canonical holes; epoch persists",
-    "PENDING": "allocated, all holes initially; owner parent handle must resolve to LIVE or STOPPED; only owner's child WRITE allowed; no input or instruction",
-    "LIVE": "all trits present; input then one ISA slot if in initial live mask",
+    "FREE": "canonical all HOLE and zero metadata except monotone epoch; no future handle allowed",
+    "PENDING": "allocated, holes initially; child absent; unique reciprocal owner LIVE/STOPPED; only owner child WRITE permitted; no input or instruction",
+    "LIVE": "all trits present; INPUT then at most one ISA unit if in original active mask and still LIVE at slot entry",
     "STOPPED": "all trits present; input continues; no ISA; can be peer read/write; no spontaneous resume",
-    "alloc": "Scan first FREE slot with occupied_at_start_mask=0 and epoch<4294967295. If current child PENDING or no eligible FREE slot, reject hold PC. Otherwise create pending canonical blank, increment epoch, r0=r1=p0=p1=pc=0, fault=0, parent=actor handle, child absent; actor child updated; PC+1. Pending ownership is unique and reciprocal with actor.child.",
+    "alloc": "Scan first FREE slot with occupied_at_start_mask=0 and epoch<4294967295. If current child PENDING or no eligible FREE slot, reject hold PC. Otherwise create pending canonical blank, increment epoch, r0=r1=p0=p1=pc=0, fault=0, parent=actor handle, child absent; actor child updated; PC+1. Pending ownership is unique and reciprocal with actor.child. Reject future handle representations at initialization; first eligible free epoch increment cannot revive old refs.",
     "seal": "Current child PENDING and parent handle equals actor handle and all 92 trits present -> LIVE, PC+1; resolving LIVE/STOPPED child -> no-op PC+1; otherwise fault.",
     "halt": "op5 arg0: if resolving child LIVE/STOPPED release actor, otherwise STOPPED; if current pending child then STOPPED owning pending (can deadlock); no auto reclaim",
     "release": "op5 arg1: if current child PENDING reject hold PC; otherwise release actor; canonical clear except epoch; live descendants parent handles become stale, not rebound",
     "fault": "on illegal operand/address/HOLE write/invalid fetch: STOPPED fault=1, no target mutation, PC unchanged; physical work charged",
-    "schedule": "snapshot two masks: active_mask for original LIVE/STOPPED, occupied_at_start_mask for any original non-FREE. INPUT processes active_mask before ISA; ISA visits original active mask, executes only still LIVE; original resident slots cannot be reallocated until next tick. Pending-at-start and new actors never execute this tick."
+    "schedule": "One slot at cursor: read status, write occupied bit and active bit, advance cursor, transition to INPUT cursor0 at end. No scratch needed beyond fixed controller temporaries; if controller uses scratch words, clear them within cap. Unprocessed and outside-C mask bits remain zero. One original active slot per unit: if inactive, skip; otherwise execute input_program. All reads from stable slot or old/snap scratch, no canonical write before 48 outputs ready. Commit 48 content trits; program/metadata unchanged. Scratch clear, advance cursor; at end ISA cursor0. Read original active bit; skip unless still LIVE. Validate PC and actual 4 trits; resolve all operand sources and target before any target staging, read values from canonical slot-entry state. No target access if failed resolution. Stage actor and at most one distinct target only after guard; self/peer/child alias coalesces to one record, merging PC and material updates. On fault stage actor status STOPPED fault1 only; reject keeps state except meter/cursor. On success commit merged records, clear scratch; advance cursor in all cases including skip/reject/fault, then FINISH after C slots. Cost envelope charges two record copies and two publishes even though many paths use fewer. ALLOC target staged from FREE record, increment after guard; no other actor target is scanned into scratch. All loop and dispatch paths charged. Clear masks, scalar placeholder0, cursor0; increment tick (ADMIT excludes max cursor), clear scratch; charge remaining finish actions, expire unused credit as last atomic boundary action, phase ADMIT. No work carryover."
   },
   "open": [
     "D03 v1.1 independent review",
-    "D04 architecture independent review",
-    "actual source-level cost caps and Q invariants",
+    "D04 v0.2 independent review",
+    "noninput concrete executable microinstruction refinement and runtime scratch/cost/phase/Q validation",
+    "compiled widened microprogram parity against actual frozen functions",
     "exact founder/tape manifest and migration (D05/D09)",
     "legacy differential/production compatibility",
     "natural endogenous formation and two-cycle causal proof",
@@ -787,9 +936,9 @@
   ],
   "gate": "No SHA/TTL or target-specific gate in selected independent candidate; self/peer WRITE to program is actual replacement affordance, not evidence of equivalent historical gate behavior. Compare against frozen old gate profiles; if actual old effective capabilities lost, reject replacement.",
   "ownership": "parent/child are allocation handles only, not scientific roles; no target UID/role/score or external audit labels in dynamics",
-  "trace_rows": 187,
+  "trace_rows": 253,
   "instruction_semantics": {
-    "common": "At each eligible ISA slot fetch 4 present trits from 48+4*pc; decode op=3a+b,arg=3c+d. Resolve addresses, peer and register values from pre-slot canonical state. All writes/PC updates commit atomically after guard and metering. Normal PC+1 except specified branches/NEXT0/jump/HALT/release. PC 11 is sentinel; on next eligible slot invalid PC faults. Illegal input/fetch is not interpreted as zero. For HALT with live/stopped child, release subject to no pending owner invariant. All fault commits preserve material/control except actor status and fault flag; any staged target changes discarded.",
+    "common": "At each eligible ISA slot fetch 4 present trits from 48+4*pc; decode op=3a+b,arg=3c+d. Resolve addresses, peer and register values from pre-slot canonical state. All writes/PC updates commit atomically after guard and metering. Normal PC+1 except specified branches/NEXT0/jump/HALT/release. PC 11 is sentinel; on next eligible slot invalid PC faults. Illegal input/fetch is not interpreted as zero. For HALT with live/stopped child, release subject to no pending owner invariant. All fault commits preserve material/control except actor status and fault flag; any staged target changes discarded. Resolve before staging; actor-target alias merges all updates into one record. PC11 is sentinel; BRANCH on HOLE r0 is nonzero test false, thus fallthrough. Skip/reject/fault each advance scheduler cursor, not necessarily actor PC.",
     "READ": "R source pointer register: self or live/stopped peer; address 0..91; reads actual payload, destination reg; no pending read; missing endpoint or bad ptr faults",
     "MIX": "r1=(r0+r1) mod3; either HOLE faults; r0 unchanged",
     "WRITE": "W target pointer register: self or live/stopped peer or resolving child (pending only if its parent matches actor; live/stopped child allowed); ptr 0..91, reg trit; ordinary content/program write; same-value write real event; no access via stale handle",
@@ -807,34 +956,42 @@
     "JUMP": "pc=arg",
     "ILLEGAL": "fault",
     "INPUT": "apply exact frozen widened candidate_step to each original live/stopped content48, same input scalar; no program mutation in this phase; no cross-actor snapshot dependency",
-    "end": "ADMIT supplies fixed W including admission check. EOF/invalid scalar/cursor exhausted terminal, no INPUT/ISA, retain committed prefix. Valid scalar stored as codepoint; exact UTF-8 reconstructed in bounded work. FINISH clears masks/scratch and increments tick; no carryover. No target-driven termination, no automatic zero-population stop, no environment feedback."
+    "end": "Only at ADMIT. Fixed environment grants W before the first charged admission microinstruction. Check cursor limit, length and bounded external scalar/EOF. Tape is immutable array of Unicode scalar words, direct bounded index; external UTF8 decoding and validation before start, not a runtime hidden variable-length scan. For malformed protocol word/EOF, no INPUT/ISA; terminal and scratch/masks canonical, remaining credit expires. Valid scalar stored; phase SNAPSHOT cursor0; masks initially zero. Clear masks, scalar placeholder0, cursor0; increment tick (ADMIT excludes max cursor), clear scratch; charge remaining finish actions, expire unused credit as last atomic boundary action, phase ADMIT. No work carryover."
   },
   "initialization": {
     "capacity": "C=3 selected first comparison; freeze exact original founder and input manifest at D05/D09, not authorized or silently generated here",
     "slots": "initial chosen founder slots LIVE epoch=1, filled 92 trits, pc=p0=p1=r0=r1=0, no parent/child, fault=0; others FREE epoch=0, canonical cleared",
     "boundary": "phase ADMIT, tick=0, masks=0, scratch=0, work=0, terminal=0, input_scalar=0 placeholder; fixed tape identity and length are immutable profile inputs, cursor in X; no runtime source labels",
-    "reject": "invalid founder or missing exact manifest rejects integration; no new run"
+    "reject": "Invalid founder or future-epoch/ownership/mask representation or missing exact manifest rejects integration before runtime; no run or physical terminal fabricated."
   },
   "legal_domain": {
-    "Q1": "FREE canonical holes/zero metadata except epoch; PENDING may have holes; LIVE/STOPPED full; status and occupancy agree",
-    "Q2": "handle absent canonical or in-range slot + nonzero epoch; stale allowed except pending owner must resolve and be reciprocal. p0/p1 0..92, pc 0..11, r0/r1 trit or HOLE. Fault flag only STOPPED. Every pending slot has one resolving owner with child==its handle; ALLOC cannot replace pending; release cannot orphan pending.",
-    "Q3": "relation is actual mutable program/content/register/pointer representation; no separate role table; access to peer recomputed from actual content at slot entry; epoch identifies residency not write identity",
-    "Q4": "reserved fixed C slots and globals, occupied count derived charged scan if needed; all physical work metered; no hidden variable-size heap or unbounded counter",
-    "Q5": "all persistent physical state in fields table plus immutable profile/tape; no event logs read; audit-only event coordinates outside X; runtime write identity not required by proposed semantics; stale handles checked",
-    "Q6": "two masks, slot cursor, scalar, phase, tick, work and terminal fully specified; fixed tape residual; no feedback, no RNG; scratch zero at microevent commit boundaries"
+    "Q1": "FREE canonical all HOLE with zero metadata except epoch. PENDING may have holes and no child. LIVE/STOPPED full. Only legal material WRITE can fill a hole or modify a trit; input results 48 trits; seal checks all 92 before commit; release canonicalizes.",
+    "Q2": "Every present handle nonfuture: 1<=h.epoch<=slot[h.slot].epoch, h.slot<C. Epoch increments only on ALLOC, never wraps. Resolve iff nonFREE and equal epoch. PENDING unique owner LIVE/STOPPED, reciprocal owner.child, no child of its own; any resolving child handle to PENDING is its owner. ALLOC refuses existing pending; release refuses pending ownership; seal removes pending obligation. Stale handles remain stale after future reuse. Fault changes only actor status/fault. PC and pointers bounded including sentinels. Absent handle has all bits zero. Pending status has absent child; all resolving child handles to pending must be reciprocal. No future handle fabrication, including initial/migrated checkpoint.",
+    "Q3": "No role table or cached resolved pointer; pre-slot content/handle resolve actual endpoint. A peer slot number is a position selector, deliberately not a persistent identity; self/peer alias uses one staged record and coalesces pc and material updates. If actor==target, never publish two stale copies. All reads pre-slot, merged writes committed once. All success/failure guards read canonical prestate; no event-based query. Resolve before staging; merge all actor-target aliases.",
+    "Q4": "Reserved slot count fixed; U derived, one ALLOC increases by1, one release decreases by1, guards ensure nonnegative. Scratch bounded and cleared at boundaries; work capped and counted; physical bit model excludes observer-only streams. ADMIT grants work before checks, FINISH expires only after all charged actions; no unaffordable legal admission. No state claiming a physical cost violation from a failed host implementation.",
+    "Q5": "All data inputs to recipes are canonical fields, fixed table or immutable bounded external scalar/length; no access to logs, UID, score or role labels. Full boundary state and fixed tape residual determine next declared transition; proof conditional on faithful implementation, not old machine closure. The immutable tape is a bounded random-access scalar array (length <=2^64-1); source bytes/identity are externally verified, not consulted by dynamics.",
+    "Q6": "Only at ADMIT. Fixed environment grants W before the first charged admission microinstruction. Check cursor limit, length and bounded external scalar/EOF. Tape is immutable array of Unicode scalar words, direct bounded index; external UTF8 decoding and validation before start, not a runtime hidden variable-length scan. For malformed protocol word/EOF, no INPUT/ISA; terminal and scratch/masks canonical, remaining credit expires. Valid scalar stored; phase SNAPSHOT cursor0; masks initially zero. At ADMIT masks zero, cursor zero; snapshot writes only cursor bit pair then advances, unprocessed bits zero; active subset occupied. INPUT no occupancy change; ISA visits ascending original active bits once; original occupied slots cannot be reused, pending-at-start not active, new slots not active. Cursor advances atomically with state or skip/reject/fault; FINISH clears masks and cursor and increments tick; phase-specific terminal retains committed prefix. Terminal not running, no further step. At each commit scratch zero, no unrecorded partial transactions. Initial validation external before starting; no machine run if invalid. Clear masks, scalar placeholder0, cursor0; increment tick (ADMIT excludes max cursor), clear scratch; charge remaining finish actions, expire unused credit as last atomic boundary action, phase ADMIT. No work carryover."
   },
   "terminal_codes": {
     "RUNNING": 0,
     "EOF": 1,
     "INVALID_INPUT": 2,
     "CURSOR_LIMIT": 3,
-    "COST_CONTRACT_VIOLATION": 4,
-    "INVALID_INITIAL_STATE": 5
+    "RESERVED_IMPLEMENTATION_FAILURE_NOT_PHYSICAL": 4,
+    "RESERVED_INVALID_INITIAL_STATE_NOT_PHYSICAL": 5
   },
   "resources": {
     "reserved_bits": "323*C+2665 (includes free slots and scratch)",
     "occupied_slot_units": "U=# non-FREE, F=C-U; allocate/release exactly one reserved slot",
-    "work": "4096+16384*C per admission, no carryover; reserve caps per unit; actual spent work never refunded",
+    "work": "4096+16384*C per admission, each metered microinstruction charged including guard/commit/cleanup, no carryover or release refund; expired remainder is not spent work.",
     "supply": "fixed external scalar stream and work credit; no in-run capacity changes, capacity family 1..243 only separate frozen profiles"
+  },
+  "prior_design_input_commit": "251dfd17441805a9e39f40a81d09a4718e771fc9",
+  "companion_microprogram": {
+    "path": "design/D04_MICROPROGRAM_CONTRACT.json",
+    "blob": "5776cf95941466cc0756a1f049eb2acc02afcfea",
+    "verification": "design/verified_d04_microprogram.json",
+    "scope": "static design-level microcode lowering and abstract proof checks only; no physical execution or machine implementation",
+    "precedence": "v0.2 phase recipes and clarified guards govern over historical v0.1 envelopes"
   }
 }

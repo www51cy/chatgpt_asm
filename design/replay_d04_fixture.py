@@ -4,7 +4,7 @@ import json
 import subprocess
 from verify_d04_delta import HERE, apply_delta, words, packet, sha
 
-def main():
+def load_frames():
     manifest = json.loads((HERE/'D04_RESUME_FIXTURE.json').read_bytes())
     path = HERE/'D04_RESUME_DELTA.csv'
     if sha(path.read_bytes()) != manifest['deltaSHA256']:
@@ -30,6 +30,10 @@ def main():
             k += 1
     if cursor != len(rows) or len(frames) != 69:
         raise ValueError('incomplete replay')
+    return frames
+
+def main():
+    frames = load_frames()
     program = """
 const fs=require('node:fs'),A=require('node:assert/strict'),r=require('./d04_resume')
 const {gf}=require('./d04_composition')

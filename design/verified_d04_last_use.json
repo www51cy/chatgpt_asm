@@ -1,0 +1,174 @@
+{
+  "prior": "18ae6f4943cced898b86fcad9a29d3a94e0b785741c1a79bacbd92014de76d55",
+  "source": "8ddc0d20476c0477d47d662e250dbd54d9636486cfb5bdd2034e2e03a8146875",
+  "slots": 29646,
+  "fields": 576,
+  "phases": [
+    {
+      "entry": 26,
+      "exit": 16,
+      "cases": 92,
+      "cost": 1188,
+      "tail": 0,
+      "stores": 0,
+      "earlyRejected": 0,
+      "peak": 0
+    },
+    {
+      "entry": 27,
+      "exit": 13,
+      "cases": 257,
+      "cost": 3173,
+      "tail": 0,
+      "stores": 0,
+      "earlyRejected": 0,
+      "peak": 0
+    },
+    {
+      "entry": 27,
+      "exit": 13,
+      "cases": 257,
+      "cost": 15051,
+      "tail": 257,
+      "stores": 0,
+      "earlyRejected": 257,
+      "peak": 0
+    },
+    {
+      "entry": 27,
+      "exit": 13,
+      "cases": 257,
+      "cost": 12277,
+      "tail": 257,
+      "stores": 0,
+      "earlyRejected": 257,
+      "peak": 0
+    },
+    {
+      "entry": 27,
+      "exit": 13,
+      "cases": 257,
+      "cost": 363145,
+      "tail": 257,
+      "stores": 80,
+      "earlyRejected": 257,
+      "peak": 32
+    },
+    {
+      "entry": 28,
+      "exit": 13,
+      "cases": 2053,
+      "cost": 968810,
+      "tail": 2053,
+      "stores": 15170,
+      "earlyRejected": 2053,
+      "peak": 32
+    },
+    {
+      "entry": 27,
+      "exit": 16,
+      "cases": 89,
+      "cost": 4183,
+      "tail": 445,
+      "stores": 0,
+      "earlyRejected": 89,
+      "peak": 0
+    }
+  ],
+  "faults": 80,
+  "peak": {
+    "ip": 1601,
+    "cross": true,
+    "n": 64,
+    "steps": [
+      "FETCH",
+      "INC",
+      "AND",
+      "DISPATCH",
+      "LD",
+      "NOT",
+      "LD",
+      "AND",
+      "GT",
+      "BR",
+      "SUB",
+      "ST",
+      "LD",
+      "LD",
+      "ADD",
+      "SHR",
+      "AND",
+      "LUT",
+      "DISPATCH",
+      "LD",
+      "SHL",
+      "SHR",
+      "SHL",
+      "OR",
+      "ST",
+      "ADD",
+      "LD",
+      "SHR",
+      "SHL",
+      "SHR",
+      "OR",
+      "ST"
+    ]
+  },
+  "engine": "b6541ddbf839899082c06e54c946b3f49b86cf901ba4caa681bf66f28d0628a2",
+  "chain": 3142,
+  "arms": [
+    [
+      false,
+      false,
+      [
+        2,
+        4,
+        0,
+        1,
+        2,
+        1,
+        0
+      ]
+    ],
+    [
+      false,
+      true,
+      [
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        3
+      ]
+    ],
+    [
+      true,
+      false,
+      [
+        2,
+        4,
+        1,
+        0,
+        2,
+        0,
+        0
+      ]
+    ],
+    [
+      true,
+      true,
+      [
+        1,
+        0,
+        0,
+        0,
+        2,
+        0,
+        3
+      ]
+    ]
+  ]
+}

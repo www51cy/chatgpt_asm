@@ -1,8 +1,9 @@
 'use strict'
 const fs=require('node:fs'),path=require('node:path'),zlib=require('node:zlib'),os=require('node:os')
 const A=require('node:assert/strict'),{execFileSync}=require('node:child_process')
-const r=require('./d04_resume'),{B,N,Words,gf,sg,sf,ss,cell,free}=require('./d04_composition')
-const {encode,decode}=require('./d04_aligned'),{commit}=require('./d04_bounded')
+const lastMode=process.argv.includes('--last-use')
+const r={...require('./d04_resume'),...(lastMode?require('./d04_last_resume'):{})},{B,N,Words,gf,sg,sf,ss,cell,free}=require('./d04_composition')
+const {encode,decode}=require('./d04_aligned'),{commit}=require(lastMode?'./d04_last_use':'./d04_bounded')
 const {pack,unpack,tape,context,seal,restore,advance,prefix,hash}=r
 const fixed=[0,0x4e2d,0x110000,0x10ffff,0xd800],log=Buffer.from('observer:0\n')
 const ctx=context(3,tape(fixed),'cold',log)
@@ -132,7 +133,7 @@ try{
  for(let i of [0,1,4,7,10,13,16]){
   const s=saved[i],file=path.join(temp,'checkpoint.json')
   fs.writeFileSync(file,s.bytes,{flush:true})
-  const got=JSON.parse(execFileSync(process.execPath,[__filename,'child',file,s.digest],{encoding:'utf8'}))
+  const got=JSON.parse(execFileSync(process.execPath,[__filename,'child',file,s.digest,...(lastMode?['--last-use']:[])],{encoding:'utf8'}))
   const a=restore(s.bytes,s.digest,ctx),receipt=advance(a,ctx)
   A.deepEqual(got,{receipt,post:seal(a,ctx).digest});report.cold++
  }

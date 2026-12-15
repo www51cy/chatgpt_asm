@@ -1,6 +1,6 @@
-# D04｜整机架构及详细结构 v0.2：共享三态加工端口
+# D04｜整机架构及详细结构 v0.3：共享三态加工端口
 
-A，2026-12-14，输入HEAD 251dfd17441805a9e39f40a81d09a4718e771fc9，Draft PR #1。D01 v1.2/D02 v1.1设计基线D通过/A接受；D03 v1.1六项修订及34项A有限检查已形成，独立复审仍待。冻结U1、L567和§200不变。**v0.1历史结构及其原证据如下，v0.2细化以第8节和当前JSON/MICROPROGRAM合同为准。** 具体候选尚未实现；D03/D04独立复审/审查及实际实现验收仍待。 0 Pool拍、0恢复、0额外取指、CI暂停。[机器可读结构合同](D04_ARCHITECTURE_CONTRACT.json) · [逐项追溯](D08_D04_DECISIONS.csv) · [验证程序](verify_d04.js) · [实际结果](verified_d04.json)。
+A，2026-12-14，输入HEAD 251dfd17441805a9e39f40a81d09a4718e771fc9，Draft PR #1。D01 v1.2/D02 v1.1设计基线D通过/A接受；D03 v1.1六项修订及34项A有限检查已形成，独立复审仍待。冻结U1、L567和§200不变。**第1—8节为v0.1/v0.2历史设计；当前v0.3以第9节和结构/生成生命周期合同为准。** 具体候选尚未实现；D03/D04独立复审/审查及实际实现验收仍待。 0 Pool拍、0恢复、0额外取指、CI暂停。[机器可读结构合同](D04_ARCHITECTURE_CONTRACT.json) · [逐项追溯](D08_D04_DECISIONS.csv) · [验证程序](verify_d04.js) · [实际结果](verified_d04.json)。
 
 ## 1. 实际继承与构造选择
 
@@ -10,7 +10,7 @@ A，2026-12-14，输入HEAD 251dfd17441805a9e39f40a81d09a4718e771fc9，Draft PR 
 
 ## 2. 具体状态与结构
 
-首选对比profile D04-SHARED-TRIT-PORTS-v0.2，C=3，维持历史对照容量，不以增节点凑结果。容量族1..243仅供分立设计比较，运行中不扩容。每驻留槽一个统一三态材料阵列92格：48 content按原三段14+T3+rule3处理；44 program为11条4-trit指令，二者通过同一普通READ/WRITE地址0..91访问。空缺为第四编码，不是0。材料位置固定只是当前候选，不是根本需求。指令、地址选择和规则都是可被实际加工的材料。两个指针p0,p1与寄存器r0,r1为有界物理状态；角色和审计版本不在物理字段内。父子handle仅用于分配、pending访问及SEAL，普通live/stopped跨槽访问由材料决定，不靠目标UID或谱系。
+首选对比profile D04-SHARED-TRIT-PORTS-v0.2（历史配置），C=3，维持历史对照容量，不以增节点凑结果。容量族1..243仅供分立设计比较，运行中不扩容。每驻留槽一个统一三态材料阵列92格：48 content按原三段14+T3+rule3处理；44 program为11条4-trit指令，二者通过同一普通READ/WRITE地址0..91访问。空缺为第四编码，不是0。材料位置固定只是当前候选，不是根本需求。指令、地址选择和规则都是可被实际加工的材料。两个指针p0,p1与寄存器r0,r1为有界物理状态；角色和审计版本不在物理字段内。父子handle仅用于分配、pending访问及SEAL，普通live/stopped跨槽访问由材料决定，不靠目标UID或谱系。
 
 字段精确位宽：slot_epoch=32，status=2，payload=184，pc=4，p0=7，p1=7，r0=2，r1=2，parent=41，child=41，fault=1；合计323 bits/槽。全局：phase=3，tick_cursor=64，input_scalar=21，active_mask=243，slot_cursor=8，work_remaining=32，terminal=3，occupied_at_start_mask=243，scratch=2048；2665 bits，含2048位有界事务scratch。总保留状态位数323C+2665，C=3为3634位；这是设计逻辑存储预算，不是Python对象实际RAM。空槽也保留slot_epoch及固定预留空间；禁止宿主动态索引及免费运行历史；实际需要的额外物理缓冲必须纳入合同。配置/tape为冻结外部参数，内部游标计入；输出流及只读审计状态分账。Q1—Q6具体约束、字段级读写者和初始化契约在JSON。handle=有效位+8位slot+32位epoch；空槽释放后不重绑定旧引用，epoch耗尽不回绕。live/stopped材料完整；pending可空缺，唯一拥有者和child互指；释放不可遗弃pending。旧node UID、generation、写版本等可从实际事件外部追踪，不作为免费物理查询；新候选如需读取任何版本字段必须增列计费。原候选已有日志消费者并未被证明可外置，因此不宣称删除旧日志保持等价。
 
@@ -80,3 +80,43 @@ INPUT已给出逐条SSA和物理工作字序列；非INPUT是明确有序语义�
 
 ### 8.5 本轮结项边界
 原14项静态检查及新增10项静态/抽象关系检查通过；24固定来源（22既有+2固定v0.1文件）、253条追溯、12项设计决策，覆盖12P/10M/17R。复算 node design/verify_d04.js . ; node design/verify_d04_microprogram.js . 。D04 v0.2完成本轮设计级细化，提交D独立审查；D05计算接口设计可基于此开展，不能绕过D03/D04最终设计接受。非INPUT实际微程序、编译/实现成本和Q、原开局迁移、旧能力兼容性仍OPEN，不启动候选实现/运行或重跑旧实验。工程坐标未新增实际整机，科学9a有界，9b/10未过。冻结源码/原件及§230反证不变，0机器拍、0恢复、0取指、CI暂停。
+
+## 9. v0.3｜基础生成与生命周期物理修订（2026-12-15，A）
+
+实际输入HEAD b96dfc0aa315c9b82bff9aaec63ed81c66f1412e。项目负责人认可目标为构造能经自身历史持续发展有效加工能力的机器，不以最弱仪器、人工评分或预定模型功能为目标。固定元法则、规则即内容、不装目标复制器与评分反馈不变。D的[AUDIT](../science/D04_ARCHITECTURE/AUDIT.md)及[REVIEW_V02](../science/D04_ARCHITECTURE/REVIEW_V02.md)均阻塞最终架构接受；后者受审六Blob与本轮实际输入v0.2一致，报告的旧ref/树差异不当作新版本审核。A接受D独立3434组INPUT/164832格零差异、有限所有权复核作为设计资产。第1—8节是历史v0.1/v0.2；当前以本节、[结构合同](D04_ARCHITECTURE_CONTRACT.json)、[生成生命周期合同](D04_GENERATION_LIFECYCLE_CONTRACT.json)为准。旧微程序及旧14/10项验证按固定提交653f0e1bfac5fe529ca11658ce61a218782a7184复算，不把旧位宽/成本检验冒充v0.3检验。
+
+### 9.1 实际原件和源码改变设计选择
+
+从远端取§200 run200/start.json.gz（Blob0588713d0a26f32de4313624f95458210c47bc65）独立DEFLATE解压：13503压缩字节→197356逻辑字节，CRC32 476c1745和ISIZE一致。实际逻辑SHA256 2217a3da925423611dc9df9fe2ed669fd6110df98d3159201b038272def3fc80与SHA256SUMS一致；payload SHA256 9d5daa3c2f5b7b35d9ecc902752c61c528e8186fd6de045e77dd4e78d70bac59与协议一致。实际原开局为单一UID0、48格内容、44零程序、pc/ptr/reg=0、无child、widened、C3、TTL40000、budget68488；tape实际重算174323 UTF8字节、68488标量、SHA256 0e38f9619b72950fb391ac99b4e22483b7f1c25b478dc43cc1fcd1827dec5063与协议一致。详见[原件核验](d04_v03_origin_evidence.json)，纯读取无restore/step/fetch。
+
+接受D的反证：v0.2全零程序首ALLOC后pending存在而PC1重复ALLOC拒绝，无WRITE/SEAL；对任意输入无法出生。保留原48格及全零程序，不预装复制器或任意最小程序。实际读取原arms.py代数门、distributed_gate.py、mutation_revival.py、fairpool.py、bootstrap.py、local_flow.py及§200实际MRO/协议。选择继承distributed SHA门而不另造触发器；原default3代数门保留对照，旧49层和原有效能力仍保留科研资产，不默认全轨迹等价。
+
+实际消费E5 post_ttl memory、gate_writes、post_ttl/post_gate/post_ISA execution CSV。在历史tick106的实际48-trit前像重新计算SHA256 70690aae72653f6e1d945f9715d7d14cb6e0fa61f1e8882e95573070318ca3fd，首64位%27=0、次64位%92=76、第三64位%3=1，与记录0→1程序写一致。pc7词0000(ALLOC)→1000(NEXT0)。原PC11/fault1→PC0/fault0→PC1/fault0三阶段记录吻合。E5是历史实验，不是§200 widened同一自然路径；本轮复算的是实际固定门映射。全零程序不再对所有合法门前像吸收；尚未证明§200原开局自然到达该前像或首生。v0.3 pending拒绝与原控制不同，不把E5同拍PC1作为新机结果。
+
+### 9.2 新版固定物理
+
+保留48+44、原widened INPUT 1283微指令、双地址/供值、81编码、共享端口及非未来epoch不变量。8阶段编码：ADMIT→SNAPSHOT→INPUT→AGE→GATE→ISA→FINISH，TERMINAL为独立状态。两原始掩码不变，各phase按物理槽升序；INPUT原LIVE/STOPPED，AGE原驻留且仍非FREE，GATE原活跃且仍LIVE/STOPPED，ISA原活跃且仍LIVE。原驻留槽本拍不能重新分配，新SEAL不在原活跃mask。固定tape与W，不增加ISA槽。
+
+GATE对48个三态值的48字节（非ASCII字符）作SHA256单块；首8字节大端u64%27=0触发，次8字节%92选地址，第三8字节%3选值，最多一笔普通材料写；内容及程序均可写，停驻体也参加。无目标、PC、谱系、评分、历史日志或旧veto/lease默认继承；同值写不等于变化，哈希不是随机源，不保证均匀分布。所有GATE先于任何ISA。
+
+REVIVE：STOPPED驻留对象的program经合法GATE或普通WRITE实际改变，则同一事务LIVE/fault0/pc=pc mod11，保留epoch、指针寄存器、关系与born_tick。同值或仅内容写不复活，pending不复活。普通WRITE复活是新设计选择，旧MutationRevival只证明门变程序的恢复机制。GATE复活在ISA之前；ISA跨槽复活仅原活跃且其槽未经过者可执行本拍，已过不重试。
+
+AGE：实际TTL40000，born_tick为64位；INIT/ALLOC置创建拍，首次SEAL置出生拍，RESEAL/WRITE/REVIVE不续寿。INPUT后、GATE前，原驻留每槽若t-born_tick>=40000则释放，合法born_tick<=t。统一CLEAR保留epoch、92格置HOLE、其余规范字段清零，HALT释放/RELEASE/AGE同用。owner到期且仍互指PENDING时原子释放两者；pending自身先到期则owner.child为合法stale，live/stopped后继不级联。cascade是新候选通用所有权选择，非旧FairPool完整等价。只要继续合法入拍且未终止，停止owner及其仍拥有pending最迟owner born_tick+40000 AGE释放；允许自然死亡/全灭，不保证出生、功能保持或永续发展，不搜索TTL/时刻。
+
+### 9.3 状态、资源及实际提交条件
+
+新增born_tick64，slot=387 bits，总387C+2665，C3=3826；scratch仍2048，phase互斥复用：INPUT1300、AGE/ISA1798、GATE1923（16×32 SHA环512、8×32 hash状态256、12×64工作字768、1条记录387），其他1024。非INPUT实际寄存器分配仍待证明。字段表显式INIT/CLEAR/HALT/AGE/REVIVE；guard和真实源解析→copy唯一相关记录→stage→alias merge→publish→clear；禁止stage后copy覆盖，实际有界提交与封存待实现。Q扩展born_tick和AGE/REVIVE，非未来handle与原mask不变。
+
+W=4096+16384C不变；每阶段cap重配为ADMIT1024、SNAPSHOT32/槽、INPUT2048/槽（旧上界1432）、AGE512/槽、GATE6144/槽、ISA(1024+16C)/槽、FINISH1024。总2048+C(9760+16C)<=W全243配置通过。C3=31472/53248，C243=3318512/3985408。SHA单块命名操作预算148+8+48×24+64×48+24+256=4660；这是**设计额度的算术包络，不是逐条SHA微程序成本证明**，具体位访问、环寄存器分配、实际计费、清理与持久化均待非INPUT实现验收。不增加C/W，不以预算通过代替实际机器通过。
+
+### 9.4 有序加工条件与数学边界
+
+补AUD05的条件符号路径：共同前像r0=1,p0=68,p1=59，r1=0/1，父体68=1，pending child59/68为空，pc0..3词0200、0210、0100、0202。pc0旧WRITE child68=1；pc1自写59=r1改变pc2最后一trit；pc2按arg0读父68进r0或arg1读刚写59进r1；pc3 child59=r1。两臂旧值1及r0保持，新供值0/1区别，四个actor槽跨四拍。要求合法同一pending、无到期、无相关门/peer覆盖且调度有效。验证仅为条件端口代数，无ISA取指/实际机器步骤；完整合法输入/门路径、真实自然形成、共同生产和旧角色因果未证。不得把fixture程序预装创始体。旧NEXT0固定PC6/9、绝对branch/jump与§200 local_flow相容性保留为最终冻结前义务；不能把固定复制骨架当自然机制。
+
+### 9.5 验证结果和逐项审计响应
+
+[验证器](verify_d04_v03.js)实际同一函数12项PASS，[结果](verified_d04_v03.json)；两槽epoch0..2合法投影5261/到期组合15783/cascade96/复活投影5062，三槽epoch1合法投影37137/到期组合259959/cascade3600/复活投影53448。合计42398图、275742到期组合，无所有权不变量失败；不是完整状态空间。一般所有权保持：pending无child，清pending不影响其他pending唯一owner；清owner同时清唯一互指pending，live/stopped后继允许stale；CLEAR不改epoch、非未来handle禁令排除误复活；REVIVE在允许owner状态集合内，互指不变。45固定来源在3个非截断固定树逐项Blob匹配，352 typed trace，15决定覆盖17R/12P/10M。复算 node design/verify_d04_v03.js .；本轮在连接器JS执行纯字节解压/SHA及同一验证函数，Node CLI封装未独立本地运行。纯字节工具[d04_v03_byte_checks.js](d04_v03_byte_checks.js)保留。
+
+AUD01：全域吸收结构原因去除，原开局自然首生OPEN。AUD02：有限占位及材料变化复活设计形成，生产机会、自然保持待证。AUD03：字段/释放/alias顺序及投影补强，完整Q实现待验。AUD04：D有限INPUT独立对照通过；非INPUT完整微程序、实际成本及原子持久化OPEN。AUD05：条件有序端口而非完整自然联合路径。AUD06：固定有限配置只作9b候选，D07/D09需可扩展供给/表示，不能声称stage10。
+
+A接受v0.2 INPUT与所有权修订为设计资产；v0.3具体生成/生命周期设计形成，D复审前不批准最终架构/实施。D05暂缓正式设计接受，可准备已有接口但不代替缺失物理；D03 v1.1完整独立复审仍待。下一步收口D04非INPUT真实逐操作微程序、通用控制继承和完整门兼容有序路径设计证明。若需要动力学另立预注册授权。冻结U1/L567/§200及历史反证保留；零新机器拍/恢复/取指，CI暂停。科学9a有界，9b/10未过，工程新整机未实现。

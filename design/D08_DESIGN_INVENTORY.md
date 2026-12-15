@@ -1,0 +1,246 @@
+# D08｜design 文件用途清单
+
+固定盘点提交：2bed889449e03cf1b8b5e0ce0e91312947de9ac3；Git tree 4ff9bd37b9dfaca3a0c491a09ebf120255eab48e；198 个文件，2780876 bytes。以下为实际远端完整树的文件用途分类，每个原路径恰好列一次；不表示每个文件已逐内容审计。版本归属以各规格及固定身份为准；参考实现组包含前代、现行及派生工具，不能整组直接装入运行时。原文件不迁移、不删除、不改名。新设计入口及整合规格见 [README](README.md)。
+
+|用途|文件数|
+|---|---:|
+|设计导航|1|
+|主体规格与合同|13|
+|现行增补与接口细化|7|
+|D08追溯|6|
+|综合验收|2|
+|参考实现与派生工具（版本见规格）|25|
+|过程设计、审查响应与验证记录|19|
+|验证协议|19|
+|验证/复算程序|44|
+|证据与试具|62|
+
+## 设计导航
+
+- [README.md](README.md)
+
+## 主体规格与合同
+
+- [D01_REQUIREMENTS.md](D01_REQUIREMENTS.md)
+- [D02_PHYSICS.md](D02_PHYSICS.md)
+- [D02_PHYSICS_CONTRACT.json](D02_PHYSICS_CONTRACT.json)
+- [D03_MATHEMATICS.md](D03_MATHEMATICS.md)
+- [D03_MATHEMATICS_CONTRACT.json](D03_MATHEMATICS_CONTRACT.json)
+- [D04_ARCHITECTURE.md](D04_ARCHITECTURE.md)
+- [D04_ARCHITECTURE_CONTRACT.json](D04_ARCHITECTURE_CONTRACT.json)
+- [D04_ENVIRONMENT_CONTROL_CONTRACT.json](D04_ENVIRONMENT_CONTROL_CONTRACT.json)
+- [D04_GENERATION_LIFECYCLE_CONTRACT.json](D04_GENERATION_LIFECYCLE_CONTRACT.json)
+- [D04_MICROPROGRAM_CONTRACT.json](D04_MICROPROGRAM_CONTRACT.json)
+- [D04_SHA48_MICROPROGRAM.json](D04_SHA48_MICROPROGRAM.json)
+- [D05_INTERFACE.md](D05_INTERFACE.md)
+- [D06_D07_ACCEPTANCE_DESIGN.md](D06_D07_ACCEPTANCE_DESIGN.md)
+
+## 现行增补与接口细化
+
+- [D01_D02_OPEN_ENVIRONMENT_AMENDMENT.md](D01_D02_OPEN_ENVIRONMENT_AMENDMENT.md)
+- [D04_ORIGIN.md](D04_ORIGIN.md)
+- [D04_STREAM_ARCHIVE.md](D04_STREAM_ARCHIVE.md)
+- [D04_VERSION_ARCHIVE.md](D04_VERSION_ARCHIVE.md)
+- [D04_VERSION_EDGES.md](D04_VERSION_EDGES.md)
+- [D04_WORD.md](D04_WORD.md)
+- [D04_WORD_JOURNAL.md](D04_WORD_JOURNAL.md)
+
+## D08追溯
+
+- [D08_D02_DECISIONS.csv](D08_D02_DECISIONS.csv)
+- [D08_D03_DECISIONS.csv](D08_D03_DECISIONS.csv)
+- [D08_D04_DECISIONS.csv](D08_D04_DECISIONS.csv)
+- [D08_EVIDENCE_INDEX.csv](D08_EVIDENCE_INDEX.csv)
+- [D08_EVIDENCE_INDEX.md](D08_EVIDENCE_INDEX.md)
+- [D08_TRACEABILITY.csv](D08_TRACEABILITY.csv)
+
+## 综合验收
+
+- [D04_SYSTEM_ACCEPTANCE.md](D04_SYSTEM_ACCEPTANCE.md)
+- [D04_SYSTEM_ACCEPTANCE_MATRIX.json](D04_SYSTEM_ACCEPTANCE_MATRIX.json)
+
+## 参考实现与派生工具（版本见规格）
+
+- [d04_admission.js](d04_admission.js)
+- [d04_aligned.js](d04_aligned.js)
+- [d04_bounded.js](d04_bounded.js)
+- [d04_composition.js](d04_composition.js)
+- [d04_control.js](d04_control.js)
+- [d04_isa_rom.js](d04_isa_rom.js)
+- [d04_journal.js](d04_journal.js)
+- [d04_last_resume.js](d04_last_resume.js)
+- [d04_last_use.js](d04_last_use.js)
+- [d04_latch.js](d04_latch.js)
+- [d04_latch_resume.js](d04_latch_resume.js)
+- [d04_origin.js](d04_origin.js)
+- [d04_resume.js](d04_resume.js)
+- [d04_stream_archive.py](d04_stream_archive.py)
+- [d04_transaction.js](d04_transaction.js)
+- [d04_units.js](d04_units.js)
+- [d04_v03_byte_checks.js](d04_v03_byte_checks.js)
+- [d04_version_edges.py](d04_version_edges.py)
+- [d04_version_probes.js](d04_version_probes.js)
+- [d04_word.js](d04_word.js)
+- [d04_word_guard.js](d04_word_guard.js)
+- [d04_word_journal.js](d04_word_journal.js)
+- [d04_word_rom.js](d04_word_rom.js)
+- [d04_word_static.js](d04_word_static.js)
+- [segment_persistence/fixture.py](segment_persistence/fixture.py)
+
+## 过程设计、审查响应与验证记录
+
+- [D01_D02_AUDIT_RESPONSE.md](D01_D02_AUDIT_RESPONSE.md)
+- [D03_AUDIT_RESPONSE.md](D03_AUDIT_RESPONSE.md)
+- [D03_GATE_RECHECK.md](D03_GATE_RECHECK.md)
+- [D04_ADMISSION.md](D04_ADMISSION.md)
+- [D04_AGE_BOUNDARY_REFINEMENT.md](D04_AGE_BOUNDARY_REFINEMENT.md)
+- [D04_ALIGNED.md](D04_ALIGNED.md)
+- [D04_BOUNDED.md](D04_BOUNDED.md)
+- [D04_CONTROL.md](D04_CONTROL.md)
+- [D04_CREDIT_CLOSURE.md](D04_CREDIT_CLOSURE.md)
+- [D04_ENVIRONMENT_BOUNDARY_RECHECK.md](D04_ENVIRONMENT_BOUNDARY_RECHECK.md)
+- [D04_GATE_CONTROLLER_REFINEMENT.md](D04_GATE_CONTROLLER_REFINEMENT.md)
+- [D04_ISA_COMPOSITION.md](D04_ISA_COMPOSITION.md)
+- [D04_JOURNAL.md](D04_JOURNAL.md)
+- [D04_LAST_USE.md](D04_LAST_USE.md)
+- [D04_LATCH.md](D04_LATCH.md)
+- [D04_RESUME.md](D04_RESUME.md)
+- [D04_SCRATCH_FLOW.md](D04_SCRATCH_FLOW.md)
+- [D04_SEGMENT_PERSISTENCE.md](D04_SEGMENT_PERSISTENCE.md)
+- [D04_TRANSACTION.md](D04_TRANSACTION.md)
+
+## 验证协议
+
+- [D04_ADMISSION_PROTOCOL.md](D04_ADMISSION_PROTOCOL.md)
+- [D04_ALIGNED_PROTOCOL.md](D04_ALIGNED_PROTOCOL.md)
+- [D04_BOUNDED_PROTOCOL.md](D04_BOUNDED_PROTOCOL.md)
+- [D04_CONTROL_PROTOCOL.md](D04_CONTROL_PROTOCOL.md)
+- [D04_ISA_PROTOCOL.md](D04_ISA_PROTOCOL.md)
+- [D04_JOURNAL_PROTOCOL.md](D04_JOURNAL_PROTOCOL.md)
+- [D04_LAST_USE_PROTOCOL.md](D04_LAST_USE_PROTOCOL.md)
+- [D04_LATCH_PROTOCOL.md](D04_LATCH_PROTOCOL.md)
+- [D04_ORIGIN_PROTOCOL.md](D04_ORIGIN_PROTOCOL.md)
+- [D04_RESUME_PROTOCOL.md](D04_RESUME_PROTOCOL.md)
+- [D04_SEGMENT_PERSISTENCE_PROTOCOL.md](D04_SEGMENT_PERSISTENCE_PROTOCOL.md)
+- [D04_STREAM_ARCHIVE_PROTOCOL.md](D04_STREAM_ARCHIVE_PROTOCOL.md)
+- [D04_SYSTEM_ACCEPTANCE_PROTOCOL.md](D04_SYSTEM_ACCEPTANCE_PROTOCOL.md)
+- [D04_TRANSACTION_PROTOCOL.md](D04_TRANSACTION_PROTOCOL.md)
+- [D04_VERSION_ARCHIVE_PROTOCOL.md](D04_VERSION_ARCHIVE_PROTOCOL.md)
+- [D04_VERSION_EDGES_PROTOCOL.md](D04_VERSION_EDGES_PROTOCOL.md)
+- [D04_WORD_JOURNAL_PROTOCOL.md](D04_WORD_JOURNAL_PROTOCOL.md)
+- [D04_WORD_PROTOCOL.md](D04_WORD_PROTOCOL.md)
+- [D05_INTERFACE_PROTOCOL.md](D05_INTERFACE_PROTOCOL.md)
+
+## 验证/复算程序
+
+- [audit_d04_consumption.js](audit_d04_consumption.js)
+- [audit_d04_word_archive.py](audit_d04_word_archive.py)
+- [replay_d04_fixture.py](replay_d04_fixture.py)
+- [segment_persistence/verify_d04_segment_persistence.py](segment_persistence/verify_d04_segment_persistence.py)
+- [verify_d02.py](verify_d02.py)
+- [verify_d02_revision.js](verify_d02_revision.js)
+- [verify_d03.js](verify_d03.js)
+- [verify_d03_revision.js](verify_d03_revision.js)
+- [verify_d04.js](verify_d04.js)
+- [verify_d04_actions.js](verify_d04_actions.js)
+- [verify_d04_admission.js](verify_d04_admission.js)
+- [verify_d04_age_packed.js](verify_d04_age_packed.js)
+- [verify_d04_aligned.js](verify_d04_aligned.js)
+- [verify_d04_boundaries.js](verify_d04_boundaries.js)
+- [verify_d04_bounded.js](verify_d04_bounded.js)
+- [verify_d04_bus.js](verify_d04_bus.js)
+- [verify_d04_composition.js](verify_d04_composition.js)
+- [verify_d04_control.js](verify_d04_control.js)
+- [verify_d04_credit_closure.py](verify_d04_credit_closure.py)
+- [verify_d04_delta.py](verify_d04_delta.py)
+- [verify_d04_envelope.js](verify_d04_envelope.js)
+- [verify_d04_environment_boundary.js](verify_d04_environment_boundary.js)
+- [verify_d04_gate_controller.js](verify_d04_gate_controller.js)
+- [verify_d04_journal.js](verify_d04_journal.js)
+- [verify_d04_last_resume.js](verify_d04_last_resume.js)
+- [verify_d04_last_use.js](verify_d04_last_use.js)
+- [verify_d04_latch.js](verify_d04_latch.js)
+- [verify_d04_lifetime.js](verify_d04_lifetime.js)
+- [verify_d04_microprogram.js](verify_d04_microprogram.js)
+- [verify_d04_origin.py](verify_d04_origin.py)
+- [verify_d04_projection.py](verify_d04_projection.py)
+- [verify_d04_publish.js](verify_d04_publish.js)
+- [verify_d04_resume.js](verify_d04_resume.js)
+- [verify_d04_scratch_flow.js](verify_d04_scratch_flow.js)
+- [verify_d04_sha48.js](verify_d04_sha48.js)
+- [verify_d04_system_acceptance.py](verify_d04_system_acceptance.py)
+- [verify_d04_transaction.js](verify_d04_transaction.js)
+- [verify_d04_v03.js](verify_d04_v03.js)
+- [verify_d04_v04.js](verify_d04_v04.js)
+- [verify_d04_version_archive.js](verify_d04_version_archive.js)
+- [verify_d04_word.js](verify_d04_word.js)
+- [verify_d04_word_capacity.js](verify_d04_word_capacity.js)
+- [verify_d04_word_journal.js](verify_d04_word_journal.js)
+- [verify_d05_interface.py](verify_d05_interface.py)
+
+## 证据与试具
+
+- [D04_RESUME_DELTA.csv](D04_RESUME_DELTA.csv)
+- [D04_RESUME_FIXTURE.json](D04_RESUME_FIXTURE.json)
+- [d04_consumption.csv](d04_consumption.csv)
+- [d04_journal_arms.jsonl.gz](d04_journal_arms.jsonl.gz)
+- [d04_origin_fills.csv](d04_origin_fills.csv)
+- [d04_origin_lineage.csv](d04_origin_lineage.csv)
+- [d04_origin_root.json](d04_origin_root.json)
+- [d04_origin_tape.le21.gz](d04_origin_tape.le21.gz)
+- [d04_v03_origin_evidence.json](d04_v03_origin_evidence.json)
+- [d04_word_arms.jsonl.gz](d04_word_arms.jsonl.gz)
+- [d04_word_dense.jsonl.gz](d04_word_dense.jsonl.gz)
+- [replayed_d04_independent.json](replayed_d04_independent.json)
+- [segment_persistence/result.txt](segment_persistence/result.txt)
+- [verified_d02.json](verified_d02.json)
+- [verified_d02_revision.json](verified_d02_revision.json)
+- [verified_d03.json](verified_d03.json)
+- [verified_d03_revision.json](verified_d03_revision.json)
+- [verified_d04.json](verified_d04.json)
+- [verified_d04_actions.json](verified_d04_actions.json)
+- [verified_d04_admission.json](verified_d04_admission.json)
+- [verified_d04_age_packed.json](verified_d04_age_packed.json)
+- [verified_d04_aligned.json](verified_d04_aligned.json)
+- [verified_d04_boundaries.json](verified_d04_boundaries.json)
+- [verified_d04_bounded.json](verified_d04_bounded.json)
+- [verified_d04_bus.json](verified_d04_bus.json)
+- [verified_d04_composition.json](verified_d04_composition.json)
+- [verified_d04_control.json](verified_d04_control.json)
+- [verified_d04_credit_closure.json](verified_d04_credit_closure.json)
+- [verified_d04_delta.json](verified_d04_delta.json)
+- [verified_d04_envelope.json](verified_d04_envelope.json)
+- [verified_d04_environment_boundary.json](verified_d04_environment_boundary.json)
+- [verified_d04_gate_controller.json](verified_d04_gate_controller.json)
+- [verified_d04_inheritance.json](verified_d04_inheritance.json)
+- [verified_d04_journal.json](verified_d04_journal.json)
+- [verified_d04_last_full.json](verified_d04_last_full.json)
+- [verified_d04_last_resume.json](verified_d04_last_resume.json)
+- [verified_d04_last_use.json](verified_d04_last_use.json)
+- [verified_d04_latch.json](verified_d04_latch.json)
+- [verified_d04_lifetime.json](verified_d04_lifetime.json)
+- [verified_d04_microprogram.json](verified_d04_microprogram.json)
+- [verified_d04_origin.json](verified_d04_origin.json)
+- [verified_d04_projection.json](verified_d04_projection.json)
+- [verified_d04_publish.json](verified_d04_publish.json)
+- [verified_d04_resume.json](verified_d04_resume.json)
+- [verified_d04_scratch_flow.json](verified_d04_scratch_flow.json)
+- [verified_d04_sha48.json](verified_d04_sha48.json)
+- [verified_d04_stream_archive.json](verified_d04_stream_archive.json)
+- [verified_d04_system_acceptance.json](verified_d04_system_acceptance.json)
+- [verified_d04_transaction.json](verified_d04_transaction.json)
+- [verified_d04_v03.json](verified_d04_v03.json)
+- [verified_d04_v04.json](verified_d04_v04.json)
+- [verified_d04_version_archive.json](verified_d04_version_archive.json)
+- [verified_d04_word.json](verified_d04_word.json)
+- [verified_d04_word_archive.json](verified_d04_word_archive.json)
+- [verified_d04_word_capacity.json](verified_d04_word_capacity.json)
+- [verified_d04_word_journal.json](verified_d04_word_journal.json)
+- [verified_d05_interface.json](verified_d05_interface.json)
+- [version_edges/SHA256SUMS](version_edges/SHA256SUMS)
+- [version_edges/d04_version_probes.jsonl.gz](version_edges/d04_version_probes.jsonl.gz)
+- [version_edges/edges.json](version_edges/edges.json)
+- [version_edges/probes.json](version_edges/probes.json)
+- [version_edges/version_samples.jsonl](version_edges/version_samples.jsonl)
+
+本表为盘点时点快照，新增 D04_CURRENT_SPEC.md、D09_INTEGRATION_DESIGN.md 和本表不计入上述原件数。后续新增设计必须归入对应主体规格或证据类别，不增加平行任务体系。

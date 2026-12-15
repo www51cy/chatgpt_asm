@@ -1,6 +1,10 @@
 # 当前交接：ASM 系统详细设计（2026-12-15）
 
-**2026-12-15 A 最新裁决** [D04字控制日志与恢复](../../design/D04_WORD_JOURNAL.md) · [进程中断](../../design/verified_d04_word_journal.json) · [243槽整拍](../../design/verified_d04_word_capacity.json)。268a4482独立身份五臂935单元原事件与状态一致，175次SIGKILL恢复通过。外部可信确认仍必需以识别尾删。63/68联合交付阴性保持。D独立复核字控制、Q及日志待，A对齐原始开局映射和继承验收条件。D04未最终冻结，D05限接口，CI暂停，未授权自然运行。
+**2026-12-15 A 最新裁决** [D04原始开局与验收](../../design/D04_ORIGIN.md) · [根身份](../../design/verified_d04_origin.json) · [生产谱系](../../design/d04_origin_lineage.csv)。268a4482已接通§200单创始体及68488词，零新增拍。§200出生者1288格首次填入与WRITE全匹配，UID1满后改写74格并执行对应字。合成四次封存均无完整生产链。D复核D03、字控制、Q及日志待。A下一步接通逐格版本验收和全带归档预算。D04未冻结，D05限接口，CI暂停，未授权自然运行。
+
+继承 coexisting_branch_condition/run200/start.json.gz 与 states、events，复算见上。用 ../../design/d04_origin.js 的 load() 取得可信根及上下文。对每个新分配句柄 h=(槽,epoch)，W(h) 从空集开始，每笔所有者WRITE并入地址，SEAL前要求 W(h)=0..91，另核最后版本和首次消费。以 d04_word_arms.jsonl.gz 和 UID1 第74格作负例和同值重写见证。
+
+**2026-12-15 A 上轮裁决** [D04字控制日志与恢复](../../design/D04_WORD_JOURNAL.md) · [进程中断](../../design/verified_d04_word_journal.json) · [243槽整拍](../../design/verified_d04_word_capacity.json)。268a4482独立身份五臂935单元原事件与状态一致，175次SIGKILL恢复通过。外部可信确认仍必需以识别尾删。63/68联合交付阴性保持。D独立复核字控制、Q及日志待，A对齐原始开局映射和继承验收条件。D04未最终冻结，D05限接口，CI暂停，未授权自然运行。
 
 **2026-12-15 A 上轮裁决** [D04字控制与Q归纳](../../design/D04_WORD.md) · [计算证据](../../design/verified_d04_word.json)。七阶段7375位置全部触达。发现原占用位375局部反例，补入分配所有者已执行条件；935个旧后继一致，63/68联合交付仍未通过。固定268a4482候选供D复核动作成本、存活与Q。A下一步按新身份接通日志和整拍中断恢复，不更改消费者。D03复审待，D04未最终冻结，D05限接口，CI暂停，未授权自然运行。
 

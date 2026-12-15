@@ -8,11 +8,13 @@
     "G1": {
       "stage": "DESIGN",
       "state": "OPEN",
-      "obligation": "独立复审开放环境增补；完整Unicode、ABSENT/EOF/非法、资源/内容分离。原D01/D02基线已接受，增补不自动继承PASS。",
+      "obligation": "独立复审开放环境增补；完整Unicode、ABSENT/EOF/非法、资源/内容分离。原D01/D02基线已接受，增补不自动继承PASS。 A已核验实际tape及ROM准入全21位词域、INPUT分支与原词带派生件；D独立审查仍OPEN。",
       "evidence": [
         "design/D01_D02_OPEN_ENVIRONMENT_AMENDMENT.md",
         "science/D01_D02_DESIGN/REVIEW_V12_V11.md",
-        "design/verified_d04_v04.json"
+        "design/verified_d04_v04.json",
+        "design/D04_ENVIRONMENT_BOUNDARY_RECHECK.md",
+        "design/verified_d04_environment_boundary.json"
       ]
     },
     "G2": {
@@ -54,7 +56,7 @@
     "G5": {
       "stage": "DESIGN",
       "state": "OPEN",
-      "obligation": "D06/D07验收设计独立审查：冻结候选、合法自然实验与匹配反事实、角色发现/验证分离、保持及递归证书、资源和终止口径；具体自然运行另行授权。 收据唯一键必须绑定真实原始事件及身份；角色证明键隔离，跨轮重复原始收据不得计作新增消费。",
+      "obligation": "D06/D07验收设计独立审查：冻结候选、合法自然实验与匹配反事实、角色发现/验证分离、保持及递归证书、资源和终止口径；具体自然运行另行授权。 收据唯一键必须绑定真实原始事件及身份；角色证明键隔离，跨轮重复原始收据不得计作新增消费。 PRESENT/ABSENT固定供给规则相同，不要求实际耗费相同；真实资源中介与外部中断分账。",
       "evidence": [
         "design/D01_REQUIREMENTS.md",
         "design/D03_MATHEMATICS.md",

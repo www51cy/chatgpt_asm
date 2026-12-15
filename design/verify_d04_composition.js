@@ -1,5 +1,6 @@
 'use strict'
-const A=require('node:assert/strict'),{Words,cell,project,wide,put,B,N,G,sf,ss,gf,sg,handle,free}=require('./d04_composition')
+const A=require('node:assert/strict'),{Words,cell,project:reference,wide,put,B,N,G,sf,ss,gf,sg,handle,free}=require('./d04_composition')
+function suite(project=reference){
 const get=(a,i,k)=>Number(a.read(cell(i,k),2)),set=(a,i,k,v)=>a.write(cell(i,k),2,BigInt(v))
 function init(C=3){
  let a=new Words(B+N*C)
@@ -155,4 +156,6 @@ for(let bypass of [false,true])for(let missing of [false,true]){
  A.equal(sf(a,0,'status'),missing?3n:0n)
  stats.consumption.push({bypass,missing,rows})
 }
-console.log(JSON.stringify(stats,null,2))
+return {stats,init,word,pending,mask,start,compose}}
+module.exports=suite
+if(require.main===module)console.log(JSON.stringify(suite().stats,null,2))

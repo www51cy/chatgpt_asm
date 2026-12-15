@@ -99,10 +99,11 @@ function isa(a,C,j){
  chunks(2048,(k,w)=>W(S+k,w,0))
  return {result,trace}
 }
-function widened(a,j){
+function widened(a,j,charge=()=>{}){
  const offset={old:S,snap:S+96,new:S+180,content:cell(j,0)}
  const reg=i=>S+320+64*i
  for(let {op,dst,args} of input){
+  charge(op)
   let [x,y,z]=args.map(v=>typeof v==='object'?a.read(reg(v.word),64):typeof v==='number'?BigInt(v):v)
   if(op==='STORE'){assert(z<3n);a.write(offset[x]+2*Number(y),2,z);continue}
   let v
@@ -124,7 +125,7 @@ function widened(a,j){
   }
   a.write(reg(dst),64,v)
  }
- for(let k=0;k<48;k++)a.write(cell(j,k),2,a.read(offset.new+2*k,2))
+ for(let k=0;k<48;k++){charge("LD");let v=a.read(offset.new+2*k,2);charge("ST");a.write(cell(j,k),2,v)}
 }
 function project(before,external={}){
  let a=before.clone(),C=(a.bits-B)/N,j=Number(gf(a,'slot_cursor')),p=Number(gf(a,'phase')),cost,result,trace
@@ -155,4 +156,4 @@ function project(before,external={}){
  assert(cost<=cap&&wide(a,S,2048)===0n)
  return {a,cost,result,trace}
 }
-module.exports={...U,cell,project,wide,put}
+module.exports={...U,widened,cell,project,wide,put}

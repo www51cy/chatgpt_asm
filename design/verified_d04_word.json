@@ -1,0 +1,409 @@
+{
+  "engine": "709c1c5f673d3799da5311e081bff17f156708881cec20d0ec69a2fab873cd08",
+  "entry": [
+    0,
+    25,
+    39,
+    1464,
+    1645,
+    5626,
+    7328
+  ],
+  "length": 7375,
+  "bounds": {
+    "GRANT": 30,
+    "LD": 32,
+    "ALU": 24,
+    "BR": 20,
+    "FIX": 31,
+    "BIT": 30,
+    "DYN": 32,
+    "CLEAR": 16,
+    "END": 21
+  },
+  "phases": [
+    {
+      "n": 92,
+      "cost": 1188,
+      "peak": 30,
+      "total": 23044
+    },
+    {
+      "n": 257,
+      "cost": 3173,
+      "peak": 31,
+      "total": 69361
+    },
+    {
+      "n": 257,
+      "cost": 15051,
+      "peak": 32,
+      "total": 267485
+    },
+    {
+      "n": 257,
+      "cost": 12277,
+      "peak": 32,
+      "total": 209377
+    },
+    {
+      "n": 257,
+      "cost": 363145,
+      "peak": 32,
+      "total": 7788187
+    },
+    {
+      "n": 2053,
+      "cost": 968810,
+      "peak": 32,
+      "total": 20149968
+    },
+    {
+      "n": 89,
+      "cost": 4183,
+      "peak": 30,
+      "total": 73069
+    }
+  ],
+  "coverage": [
+    25,
+    14,
+    1425,
+    181,
+    3981,
+    1702,
+    47
+  ],
+  "arms": 5,
+  "static": {
+    "ports": {
+      "operands": 3,
+      "fields": 1,
+      "results": 1
+    },
+    "byClass": {
+      "GRANT": {
+        "sites": 1,
+        "peak": 29
+      },
+      "LD": {
+        "sites": 1799,
+        "peak": 31
+      },
+      "ALU": {
+        "sites": 3816,
+        "peak": 22
+      },
+      "BR": {
+        "sites": 275,
+        "peak": 16
+      },
+      "FIX": {
+        "sites": 1278,
+        "peak": 30
+      },
+      "END": {
+        "sites": 10,
+        "peak": 17
+      },
+      "BIT": {
+        "sites": 2,
+        "peak": 28
+      },
+      "DYN": {
+        "sites": 94,
+        "peak": 32
+      },
+      "CLEAR": {
+        "sites": 100,
+        "peak": 16
+      }
+    },
+    "reachable": 7375,
+    "longest": [
+      13,
+      13,
+      1424,
+      142,
+      3979,
+      453,
+      47
+    ],
+    "loop": 12,
+    "slack": 14409,
+    "largest": {
+      "C": 243,
+      "W": 3985408,
+      "total": 2166405,
+      "max": [
+        13,
+        13,
+        1424,
+        142,
+        3979,
+        3357,
+        47
+      ]
+    },
+    "registerPorts": [
+      [
+        0
+      ],
+      [
+        0
+      ],
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        31
+      ],
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        31
+      ],
+      [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        31
+      ],
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        31
+      ],
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        31
+      ]
+    ]
+  },
+  "history": {
+    "matrix": [
+      [
+        0,
+        246,
+        0
+      ],
+      [
+        340,
+        0,
+        517
+      ],
+      [
+        124,
+        150,
+        0
+      ]
+    ],
+    "forced": 13,
+    "short": [
+      {
+        "allocation": 21541,
+        "gap": 1,
+        "earliest": 1
+      },
+      {
+        "allocation": 23856,
+        "gap": 2,
+        "earliest": 1
+      },
+      {
+        "allocation": 25801,
+        "gap": 1,
+        "earliest": 1
+      },
+      {
+        "allocation": 65092,
+        "gap": 1,
+        "earliest": 1
+      },
+      {
+        "allocation": 66769,
+        "gap": 2,
+        "earliest": 1
+      }
+    ]
+  },
+  "sources": {
+    "d04_resume.js": "adb07df2200fd324073da9f4cc47614aae04ad75e3d935977ad4d352ee9eda7c",
+    "d04_bounded.js": "981bcf411a5b7222daf981c6ef96d1dd2473c8ab3351cad25ab7d126e46bffa3",
+    "d04_control.js": "75db4ca26d1359fc1c1e7a244c54540661ed8c2fa2e2890b714ef215d7ea8dde",
+    "d04_aligned.js": "90302a435316d8929c359b267c37e58c50f1dc003594a1c5422c4129182d48b2",
+    "d04_units.js": "63b8230e6d98e5a8708c36dd96d763574da5dad0019e10e0c4a4bda8c81b7779",
+    "d04_isa_rom.js": "7e979e2e46bce0216c4a757d3c177eada8497349d5efddaa830447e527dcf38e",
+    "d04_transaction.js": "9a3154a9bd39d6aba6cdbcdb8ca9ec1b1c4b331998c11dc219c3154f4d23c36e",
+    "d04_composition.js": "2e2a3a28e2357d8c579a6a0683c255c8a86b3570ca084011600861bcef382ff9",
+    "D04_ARCHITECTURE_CONTRACT.json": "997c5cc4ae125a09e46ac5a146560a0e76cef2342da8f3f674979736b03bdbcb",
+    "D04_GENERATION_LIFECYCLE_CONTRACT.json": "b97315450c5d5b830b8b140b326c3757df739be68bcf6344c6c744207daa15f7",
+    "D04_ENVIRONMENT_CONTROL_CONTRACT.json": "cbc08552c8bdae41f879295214876c141268a8cf8d3bde5ee21b34c32bd928c3",
+    "D04_MICROPROGRAM_CONTRACT.json": "10c07c4bf98bc32165f97db5b9d0e94d84ef0ee5fcda4a402f4812da34a12d4d",
+    "D04_SHA48_MICROPROGRAM.json": "bb536f149291990824f22defcac6333af5b151636073141d8ef1e3155037b27f",
+    "d04_last_use.js": "8ddc0d20476c0477d47d662e250dbd54d9636486cfb5bdd2034e2e03a8146875",
+    "d04_last_resume.js": "e11d9cbe9dfb48e96da1547717675ad9eed556bf7e8f86a437676d7c84202b49",
+    "d04_admission.js": "46b3917e5b1d1a4dc5f890df4972f7eecf98737222f42fa7374880f8d91a329a",
+    "d04_latch.js": "801e87429ae7d79f09662f31da4d0d7514d3c7c4fb3d2a803a401fdf8ec19a2c",
+    "d04_latch_resume.js": "f456edd3f04c37319495b88f15dc707d2065061f34145c1a34317577f59601c4",
+    "d04_word.js": "c618a8dac42a8499528f3dd562579797b20efe62eb17f93349175560cf2af9a2",
+    "d04_word_rom.js": "7f76d5fa6f82106416932383f6f83914d9ca3e01333547eaca3c3cee93b48a71",
+    "d04_word_guard.js": "8cf7b99126053e1e05d645e1bb7f6e358f8239d09b2b2e2f86ad910bbd88450c"
+  },
+  "candidate": "268a448263b85f8d73541653824f50b371a14f4360fbbb8992aa24319a408cc0",
+  "ssa": [
+    1283,
+    10,
+    12879010303
+  ],
+  "archived": 935,
+  "aborts": 51,
+  "witness": {
+    "bit": 375,
+    "before": "BQAAAAAAAAAAAIgBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAkPwDAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAQAAAAAAAAAAAAAACgAAAAAAAAAAAAAAAAAAAAAAAAMCAAAAAAAAAAAAAAAEAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAECAAAAAAAAAAAAAAAAAAAAAAAA==",
+    "flipped": "BQAAAAAAAAAAAIgBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAkPwDAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAQAAAAAAAAAAAAAACgAAAAAAAAAAAAAAAAAAAAAAAAMCAAAAAAAAAAAAAAAEAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAECAAAAAAAAAAAAAAAAAAAAAAAA==",
+    "after": "BQAAAAAAAAAAAIgBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIqO4DAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAQAAAAAAAAAAAAAACgAAAAAAAAAAAAACAAAAAAAAAAMCAAAAAAAAAAAAAAAEAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAECAAAAAAAAAAAAAAAAAAAAAAAA==",
+    "legitimate": "BQAAAAAAAAAAAIgBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIqO4DAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAQAAAAAAAAAAAAAACgAAAAAAAAAAAAACAAAAAAAAAAMCAAAAAAAAAAAAAAAEAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAECAAAAAAAAAAAAAAAAAAAAAAAA=="
+  },
+  "projection": {
+    "accepted": 3888,
+    "rejected": 1944,
+    "oldFailures": 54
+  },
+  "age": [
+    141,
+    142,
+    141,
+    142
+  ],
+  "full": [
+    {
+      "dense": false,
+      "cost": 49697,
+      "actions": 900373
+    },
+    {
+      "dense": true,
+      "cost": 1633025,
+      "actions": 34531339
+    }
+  ],
+  "independentInputs": 4455,
+  "boundaries": [
+    1,
+    2,
+    2,
+    3,
+    0,
+    0
+  ]
+}

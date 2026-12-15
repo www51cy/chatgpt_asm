@@ -1,5 +1,7 @@
 # ASM 科研总路线与累积知识（CURRENT）
 
+**2026-12-15 A 最新裁决（详细设计整合）** [D01—D05整体详细设计验收](design/D04_SYSTEM_ACCEPTANCE.md) · [验收矩阵](design/D04_SYSTEM_ACCEPTANCE_MATRIX.json) · [D06/D07验收设计](design/D06_D07_ACCEPTANCE_DESIGN.md)。Bridge旧532文件重验、21源身份、63合同/496引用、243容量算术一致；1616624双指针抽象更新核验，空分配后封存至少183拍，owner最晚分配必要界born+39816；非自然可达证明。6设计关口/2实施/3科学关口未验收，D03/开放增补/字控制Q独立完整复审优先，D05在线接口设计待收口。63/68联合阴性、0完整自主生产保持；0新机器单元，未冻结、未授权自然运行，CI暂停，9a有界。
+
 **2026-12-15 A 最新裁决（详细设计）** [D04/D05版本边与固定夹具](design/D04_VERSION_EDGES.md) · [原始探针](design/version_edges/d04_version_probes.jsonl.gz) · [实际结果](design/version_edges/edges.json)。Bridge39 doctor PASS、旧532文件身份重验零差异，最新远端依赖未变。51+51固定GATE/AGE设计单元配对一致，2203观察单元/27479388格零差异，64284版本记录/引用顺序唯一性0错，11680此前事件版本消费；4预填封存仍无自主生产，63/68联合阴性保持。零自然运行。停止重复小段/观察测试，下一步D01—D05整体验收矩阵、D03/字控制Q独立复审及D06/D07因果协议收口；D04未冻结、D05限接口、CI暂停、9a有界。
 
 **2026-12-15 A 最新裁决（详细设计）** [D04/D05流式分段持久化](design/D04_STREAM_ARCHIVE.md) · [真实计算](design/verified_d04_stream_archive.json)。Bridge39实际FILES_VERIFIED 532/532（design165），原版本Node本地复算逐字节一致；2152旧单元31段实际gzip落盘、25后缀、35拒绝、2152测试副本回收、6可信末端一致，0新机器单元。C243最大17699 bytes反证统一16KiB，独立行限/段限；未证在线可信确认、机器续算、全带或掉电。停止重复小段试验；下一步版本边/已存GATE与AGE夹具、D03/字控制Q复审与详细设计整合。D04未冻结，D05限接口，CI暂停，9a有界/9b、10未过。

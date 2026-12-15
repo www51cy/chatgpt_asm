@@ -40,12 +40,14 @@
     "G4": {
       "stage": "DESIGN",
       "state": "OPEN",
-      "obligation": "统一外部计算接口合同：规范全态/固定词带、原单位/段身份、可信确认服务与崩溃边界、完整输出/资源/版本/控制依赖，D05设计独立审查；在线集成测试分入I1。",
+      "obligation": "D05双确认水位及兼容接续合同已形成，有限段级模型通过；独立审查完整接口、信任/恢复及因果输出义务，在线实施和真实故障测试留I1/I2。",
       "evidence": [
         "design/D04_ORIGIN.md",
         "design/D04_WORD_JOURNAL.md",
         "design/D04_STREAM_ARCHIVE.md",
-        "design/D04_VERSION_EDGES.md"
+        "design/D04_VERSION_EDGES.md",
+        "design/D05_INTERFACE.md",
+        "design/verified_d05_interface.json"
       ]
     },
     "G5": {
@@ -74,7 +76,8 @@
       "obligation": "D09实现D05在线可信段确认、原单元日志接续、合法状态Q校验/恢复、崩溃注入及可用磁盘/RAM/时间；不以离线样本当全带或掉电证明。",
       "evidence": [
         "design/D04_STREAM_ARCHIVE.md",
-        "design/D04_WORD_JOURNAL.md"
+        "design/D04_WORD_JOURNAL.md",
+        "design/D05_INTERFACE.md"
       ]
     },
     "I2": {

@@ -1,7 +1,7 @@
 {
-  "format": "asm-d04-generation-lifecycle/0.3",
-  "input_commit": "b96dfc0aa315c9b82bff9aaec63ed81c66f1412e",
-  "status": "DESIGN_REVISION_PENDING_INDEPENDENT_REVIEW",
+  "format": "asm-d04-generation-lifecycle/0.4",
+  "input_commit": "d46f326745485d96c00edda40ea9a930fef2087a",
+  "status": "OPTIONAL_CONTENT_GENERIC_CONTROL_SHA_ARITHMETIC_DESIGN_PENDING_REVIEW",
   "prior_v02": {
     "commit": "653f0e1bfac5fe529ca11658ce61a218782a7184",
     "blobs": {
@@ -181,9 +181,9 @@
   },
   "revival": {
     "trigger": "a committed actual changed program trit (address48..91) of a STOPPED resident by GATE or ordinary authorized WRITE",
-    "action": "same transaction status LIVE, fault0, pc=pc mod11; preserve age, epoch, material except actual write, p0/p1/r0/r1 and parent/child. Pending never resumes; live unaffected. Content-only or same-value program writes never resume.",
+    "action": "same transaction LIVE,fault0, pc unchanged in 0..10 (pc mod11 is identity); preserve age, epoch, other control and material except write",
     "schedule": "GATE revival before all ISA; ISA revival of original active resident can execute this tick only if its slot has not passed, at most one. Newly sealed pending remains outside original active mask. No retry or extra slot.",
-    "difference": "frozen MutationRevivalPool handles changed gate program; extension to any legitimate program WRITE is a declared design choice, not historical proof"
+    "difference": "frozen MutationRevivalPool handles changed gate program; extension to any legitimate program WRITE is a declared design choice, not historical proof v0.4 circular canonical pc makes old sentinel normalization unnecessary."
   },
   "lifetime": {
     "ttl": 40000,
@@ -271,7 +271,16 @@
     "gate_envelope": 4660,
     "age_envelope": 512,
     "isa_envelope": "1024+16*C",
-    "scope": "design reservation and conservative named recipe budget, not executable nonINPUT cost or measured performance; caps redistributed, no increased W or C. SHA ring 16 words, static round/index, ROTR32/ADD32 mod2^32, <=64-bit words, digest modulo 64-bit. Explicit controller/packed access/actual gate microprogram allocation and cost proof OPEN."
+    "scope": "GATE arithmetic now explicit and finitely cross-checked; non-arithmetic controller, AGE/ISA and boundary microprogram proof OPEN; no C/W change. Old named recipe parts not certified individually.",
+    "sha48_arithmetic": {
+      "program": "design/D04_SHA48_MICROPROGRAM.json",
+      "blob": "a3bce08ebba43032018ed4b8e6aaf4c294d349bc",
+      "operations": 3889,
+      "controller_remaining": 2255,
+      "parity_cases": 612,
+      "scope": "finite arithmetic parity and literal bounded program; actual controller/packed access/atomic publish/cost implementation OPEN"
+    },
+    "gate_envelope_scope": "4660 historical v0.3 allocation estimate only; new explicit arithmetic 3889 plus controller not fully lowered"
   },
   "commit": {
     "sequence": "guard and resolve canonical prestate -> copy relevant unique records -> stage updates -> merge aliases -> publish ordered writes atomically at boundary -> clear scratch -> charge/cursor transition; all guards and clear cost included in respective phase cap. No copy after staged edits. Failure rejects current commit; implementation crash not physical terminal.",
@@ -318,12 +327,25 @@
     "AUD06": "finite comparison only; scalable supply family required later; no infinite proof"
   },
   "open": [
-    "independent review v0.3 and D03 v1.1",
-    "exact full candidate implementation and nonINPUT microprogram costs/actual scratch allocation",
-    "actual fixed natural origin run; old effective production compatibility",
-    "full ordered gate-compatible natural joint path",
-    "D05-D09 detailed design and final acceptance",
-    "finite bounded profile cannot establish stage10",
-    "legacy NEXT0 privileged reference destinations 6/9 and absolute branch/jump versus actual §200 local_flow; compare generic control inheritance before final freeze, no silent target-loop equivalence"
-  ]
+    "D03 v1.1 full review; D01/D02 open environment amendment review; D04 v0.4 independent review",
+    "nonINPUT complete controller/AGE/ISA concrete microprograms, packed access, metering/atomic publication, full Q",
+    "D05/D09 exact word-tape serialization and actual runtime parity",
+    "original blank founder natural first birth, old effective production compatibility and complete gate-compatible joint path",
+    "D06/D07 matched absence and gate-dependence tests not authorized; no endogenous world or 9b/10 claim",
+    "finite bounded profile; scalable frozen supply/representation family for stage10"
+  ],
+  "previous_v03": {
+    "commit": "d46f326745485d96c00edda40ea9a930fef2087a",
+    "blobs": {
+      "arch": "92c41af468faae6bc89797576ae4fc3da3242745",
+      "generation": "26b6e817ab12ebdfa592566c0f334a8bc2c3b32b",
+      "verify": "0afed4333500644ae886f29a72403e2e0b581972",
+      "result": "8d02a74f0b7a62681f08dafcd740a27c7e4291e9",
+      "trace": "3b857016ab275bdf15d183f797adddc61d863a2e"
+    }
+  },
+  "environment_control": {
+    "path": "design/D04_ENVIRONMENT_CONTROL_CONTRACT.json",
+    "scope": "normative v0.4 input/control specifics"
+  }
 }

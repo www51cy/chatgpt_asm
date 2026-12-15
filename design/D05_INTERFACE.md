@@ -67,10 +67,10 @@ U=(run/root/完整identity,index,digest,state)；A在同一身份增加manifest�
 |状态|进入条件|允许的下一操作|
 |---|---|---|
 |UNCONFIGURED|无已认证运行|configure；若为已有run则recover，不能覆盖原根|
-|READY|D=U且可信完整前缀已认证；机器尚非物理终止|advance(U+1)，或对已确认历史单元重试、观察、归档、正常外部暂停|
+|READY|D=U且可信完整前缀已认证，满足§9观察守卫；机器尚非物理终止|advance(U+1)，或对已确认历史单元重试、观察、归档、正常外部暂停|
 |PENDING_CONFIRM|新unit已持久发布而U尚未推进，或提交结果不确定|查询权威和持久原件，重试同一单元的确认/恢复；禁止advance(U+2)|
-|PAUSED|外部主动暂停且完整确认边界保留|recover后回READY；已终止则进入TERMINATED|
-|RECOVERY_REQUIRED|中断、响应丢失、持久性不明、权威不可用|仅恢复和只读诊断；不接受新计算；确认可核验后回READY或TERMINATED|
+|PAUSED|外部主动暂停且完整确认边界保留|recover后按§9重判|
+|RECOVERY_REQUIRED|中断、响应丢失、持久性不明、权威不可用|仅恢复和只读诊断；不接受新计算；确认可核验后按§9重判|
 |TERMINATED|已确认后态phase=TERMINAL且物理码1/2/3|禁止新计算；允许历史查询、观察、归档及finish|
 |FAILED|可信前缀缺失、身份冲突、非法状态或真实不可解除外部失败|保留原件和最后可证边界；不自动回退或重启；人工裁决后仅按合法recover|
 
@@ -84,7 +84,7 @@ U=(run/root/完整identity,index,digest,state)；A在同一身份增加manifest�
 |---|---|---|
 |configure|RunKey、可信根、词带原bytes、资源策略→RunKey+根U/A+READY|I-01验证独立可信根与实际source identity；I-04权威仅在新run不存在时原子登记，已存在只允许完整身份匹配后recover|
 |advance|RunKey、index、expectedU→本地UnitReceipt及PENDING_CONFIRM或已认证历史回执|I-02/I-03仅在READY且index=U+1时调用旧journal.advance；已存在同序号从原件校验返回，不重复提交；本地checkpoint/head不是权威确认|
-|confirmUnit|RunKey、expectedU、UnitRef及持久来源→新UnitToken|I-04从可信旧U独立认证连续性、before/after、原bytes及合法边界；原子CAS记录token与历史索引，持久成功后协调器更新READY/TERMINATED；响应丢失按原键查询，禁止重新执行|
+|confirmUnit|RunKey、expectedU、UnitRef及持久来源→新UnitToken|I-04从可信旧U独立认证连续性、before/after、原bytes及合法边界；原子CAS记录token与历史索引，持久成功后按§9重判，缺观察时禁止推进；响应丢失按原键查询，禁止重新执行|
 |packSegment|RunKey、expectedA、last<=U、策略→候选原manifest/body|I-04从A+1逐字节封存，先原body后manifest持久发布，核对独立U历史；不要求未来manifest预知|
 |confirmArchive|RunKey、expectedA、候选manifest及原body→ArchiveToken|I-04验证完整段、连续链、末端不超U、认证历史及持久来源，CAS推进A；保留原段历史token供回收|
 |reclaim|RunKey、已确认段token、源范围→回收结果|I-04从权威核验真实段历史并readback；仅移除对应源副本、目录同步；部分删除后重新核对剩余副本，R只表示连续已回收前缀|
@@ -147,10 +147,10 @@ A整体设计审查发现：原journal.advance实际返回{index,digest}而非�
 
 |持久表（外部）|主键及最小内容|
 |---|---|
-|runs|run_id；原identity规范bytes、root摘要、authority_id/epoch、U/A当前token、单调revision；首次登记不得覆盖|
+|runs|run_id；原identity规范bytes、root摘要、不可变观察策略摘要和必需分片函数、authority_id/epoch、U/A当前token、单调revision；首次登记不得覆盖|
 |unit_history|run_id,index；digest,before,after、持久认证来源、确认revision；索引0为根锚；原事件及后态仍存原unit|
 |archive_history|run_id,last；first,previous,firstBefore,lastDigest,lastState,manifest摘要、previousSegment、持久原段定位、确认revision；索引0为根锚|
-|observation_history|run_id,index,observer_spec,sidecar_digest；所绑定unit digest、覆盖域、持久来源及认证结果；不替代unit_history|
+|observation_history|run_id,index,observer_spec,part；唯一绑定sidecar_digest、unit digest、覆盖域、持久来源及认证结果；不替代unit_history|
 |request_history|run_id,operation,request_id；规范请求摘要、原结果token/revision；重试时同键异内容拒绝|
 
 上述表内所有摘要使用32字节原SHA256或64位十六进制表示，接口约定固定；序号为0..999999999999的非负整数，64位机器时钟及epoch相关字段按原规范字符串/位编码，不转JS浮点。新run_id采用ASCII字母数字开头、其后字母数字/点/下划线/连字符，1—64字符；只作首版外部路径及传输约束，不改变旧历史身份，不将run名称单独当授权。注册时保留原context identity的原序列化字段及独立root摘要；外部observer_spec单独绑定，不重解释旧observerBytes/observerSHA。旧原件的JSON+LF及manifest固定字段次序保持，绝不通过通用排序JSON重算旧身份。
@@ -170,3 +170,13 @@ confirmUnit与confirmArchive：首先以当前可信锚读取候选不可变原�
 运行前固定observer_spec、声明域及其REQUIRED/OPTIONAL策略。对需要完整实际微动作证据的科学窗口，首版选择REQUIRED：原unit与对应sidecar分别不可变发布和认证；U可独立认证原物理事实，但必须同时具有该unit的必需观察确认才允许协调器启动下一unit。任何缺失或冲突停止新的计算、保留U和原始字节，标观察未完成/相关科学OPEN。此处是外部证据准入，不改变物理转移或信用；不能根据观察结果选择性暂停或补输入。OPTIONAL域仅可作预声明不依赖完整观察的工程测试/有限科学事实；不以事后改策略补证。确定性后缀复算生成的派生观察必须标REPLAY_DERIVED、绑定原输入/前态及实际字节比较，不能冒充原自然运行中实时保存的原件；是否足够支持特定主张由D06/D07预注册及D审查决定。
 
 本节不授权实施或自然运行。上述具体适配选择提交G4/G6审查，真实权威、断电、并发拒绝、全前缀和观察资源/非干扰留I1/I2。原有可信链、合法域及科学义务不减。
+
+## 9. D-SYS-03 观察确认与统一恢复判据
+
+本节优先于§6、§8的简写。configure把不可变策略、版本、所需覆盖及每一序号预定的必需分片集合 Req(i) 绑定到受认证run。不得按运行结果改选分片。首版可用单分片all。运行控制以Q+为入口和已提交状态的附加准入条件，适用D04 §9。原件先持久发布及回读，U仍可单独确认物理事实。
+
+新增 confirmObservation(RunKey,index,unitDigest,spec,part,bodyDigest,location,request_id,expectedRevision) 和只读 getObservation(RunKey,index,spec,part)。认证端核原件字节、版本、覆盖、来源及已确认unit_history；拒绝派生重演顶替原件。独立权威在同一写事务内复查策略、身份、序号、revision和请求历史，按§8.1的唯一逻辑位置保存绑定及原回执、推进revision并登记请求，持久提交后回复。旧请求同内容查原回执，不降低水位；同位置同摘要幂等，异摘要拒绝覆盖，在独立冲突表保存两摘要及来源并持久锁停，旧回执不能清除冲突。不同分片只有预注册时才可分列。错误请求身份不取得写权限。无权威时仅保全。禁止回收唯一必需观察原件。
+
+每次确认、重启、恢复、暂停返回及advance前用同一判据。先验权威、防回退及完整物理链，非法前缀或冲突停机。令 O(U) 表示对每个 1≤i≤U 的每个 Req(i) 均有唯一有效绑定、原件可读且摘要一致、实际覆盖符合声明。只有非终止、D=U、O(U)、资源可用且无其他停止条件才READY。U=0时观察条件为空真。D>U保留原尾、仅按§6.4恢复确认，禁止计算新单元。O(U)失败进入OBSERVATION_INCOMPLETE，只许核对原始留存、补交已存在原件、恢复或结束。终止码单独保留，缺证终止返回TERMINATED_INCOMPLETE，覆盖OPEN，不可推进。冲突时即使查询到历史成功也禁止继续。观察结果内容不能选择物理路径。
+
+[有限事务模型](verify_d05_observation.py)和[结果](verified_d05_observation.json)只验证一个受信运行、两个单元和单分片的绑定、重开、幂等、冲突及前缀条件。测试用摘要及对象代表已经认证的上游，未实现网络服务、请求历史、独立持久域或真实断电。I1必须实测这些义务，I2须验证观察非干扰。

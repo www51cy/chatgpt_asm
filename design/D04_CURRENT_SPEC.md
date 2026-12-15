@@ -25,15 +25,15 @@ C整数1—243，比较C=3，TTL=40000；在一次运行中不扩容。每槽387
 |---|---:|---:|---|---|
 |slot_epoch|0|32|INIT; ALLOC only; CLEAR preserves|ALLOC; handle resolution|
 |status|32|2|ALLOC/SEAL/HALT/RELEASE; fault; INIT; CLEAR (HALT/RELEASE/AGE); REVIVE on actual program change|scheduler, access, resource|
-|payload|34|184|ALLOC/INPUT/WRITE/RELEASE; INIT; CLEAR (HALT/RELEASE/AGE); GATE|INPUT, fetch, READ, LOAD, address decode, SEAL; GATE (X first48)|
+|payload|34|184|ALLOC/INPUT/WRITE/RELEASE; INIT; CLEAR (HALT/RELEASE/AGE); GATE|INPUT, fetch, READ, LOAD, address decode, SEAL; GATE (X first48 and old target); WRITE old target|
 |pc|218|4|ALLOC/ISA/RELEASE; INIT; CLEAR (HALT/RELEASE/AGE); REVIVE on actual program change|fetch, dispatch|
-|p0|222|7|ALLOC/NEXT/RELEASE; INIT; CLEAR (HALT/RELEASE/AGE)|READ/WRITE/LOAD|
-|p1|229|7|ALLOC/NEXT/RELEASE; INIT; CLEAR (HALT/RELEASE/AGE)|READ/WRITE|
+|p0|222|7|ALLOC/op3/RELEASE; INIT; CLEAR (HALT/RELEASE/AGE)|READ/WRITE/LOAD p0、NEXT0、COPY01、SWAP及op3保留|
+|p1|229|7|ALLOC/op3/RELEASE; INIT; CLEAR (HALT/RELEASE/AGE)|READ/WRITE、NEXT1、COPY10、SWAP及op3保留|
 |r0|236|2|ALLOC/READ/LOAD/RELEASE; INIT; CLEAR (HALT/RELEASE/AGE)|WRITE/BRANCH/MIX|
 |r1|238|2|ALLOC/READ/MIX/RELEASE; INIT; CLEAR (HALT/RELEASE/AGE)|WRITE/MIX|
-|parent|240|41|ALLOC/RELEASE; INIT; CLEAR (HALT/RELEASE/AGE)|pending access guard|
-|child|281|41|ALLOC/RELEASE; INIT; CLEAR (HALT/RELEASE/AGE)|WRITE/SEAL/HALT/ALLOC|
-|fault|322|1|ALLOC/failed ISA/RELEASE; INIT; CLEAR (HALT/RELEASE/AGE); REVIVE on actual program change|scheduler|
+|parent|240|41|ALLOC/RELEASE; INIT; CLEAR (HALT/RELEASE/AGE)|pending owner guard、AGE级联验证|
+|child|281|41|ALLOC/RELEASE; INIT; CLEAR (HALT/RELEASE/AGE)|child WRITE/SEAL/HALT/ALLOC/RELEASE、AGE|
+|fault|322|1|ALLOC/failed ISA/RELEASE; INIT; CLEAR (HALT/RELEASE/AGE); REVIVE on actual program change|故障证据、Q+；不参与调度|
 |born_tick|323|64|INIT; ALLOC; first SEAL; CLEAR (HALT/RELEASE/AGE)|AGE; checkpoint|
 
 全局位偏移（规范编码）：
@@ -41,12 +41,12 @@ C整数1—243，比较C=3，TTL=40000；在一次运行中不扩容。每槽387
 |字段|位偏移|位宽|写者|读者|
 |---|---:|---:|---|---|
 |phase|0|3|phase sequencer|input/slot scheduler|
-|tick_cursor|3|64|finish|input schedule/end|
+|tick_cursor|3|64|finish|准入/EOF、AGE、ALLOC、首封、FINISH|
 |input_scalar|67|21|ADMIT validated scalar or ABSENT token; FINISH/terminal clear|INPUT phase dispatch: scalar→unchanged widened kernel; ABSENT→metered skip|
 |active_mask|88|243|start tick snapshot|INPUT; GATE; ISA; original active mask|
 |slot_cursor|331|8|scheduler|scheduler|
 |work_remaining|339|32|admit/charge|all physical operations|
-|terminal|371|3|admit/end/fault|scheduler|
+|terminal|371|3|ADMIT终止|终止检查；ISA故障不写全局终止|
 |occupied_at_start_mask|374|243|start tick snapshot|AGE; allocation guard|
 |scratch|617|2048|phase-exclusive bounded scratch layout; clear at unit boundaries|current bounded transaction; cleared at boundary|
 
@@ -124,3 +124,24 @@ D04负责完整规范状态、固定context下的实际单unit加工、资源扣
 **固定生成与开放边界。** SHA48是固定元法则内的实际内容变换（48字节trit、固定触发/地址/值），不是机器新生规则，不是外部宽字符，也未证明它在启动后可以退出。保留它及普通内生写通道，不新增关闭开关。R02的全域输入能力包含共同全零合法代数前像的真实widened输出分离，不止编码；D03 M02的逆式适用完整48-trit全零前像，不推广到任意状态或自然可达。现行C≤243、32位epoch、有限时钟及固定有限词带意味着本候选是有界研究机；D01 R14不是本机已经达到的性质。未来若有内生资源/组织空间发展证据，另按固定法则设计可扩展候选，不自动扩容，不预装开放性机制。
 
 独立G3仍须审查实际微动作、地址/值、控制字和Q精化；I2承担实现符合性，S1—S3承担真实自然与因果结果。本节不证明任意自然可达路径。
+
+## 9. D-SYS-02 现行域及字段勘误
+
+本节与[精化推导](D04_REFINEMENT_PROOF.md)为受审候选的外部合同增补，在准入和读写关系方面优先于历史JSON中的简表。保留已签源字节。历史结构JSON独用不足以实施本版，D08增量清单绑定增补及原件。旧引擎、裸invariant、旧journal均不单独代表新准入。
+
+定义 Q+ = word_guard.invariant ∧ (fault ⇒ STOPPED) ∧ (PENDING ⇒ pc=p0=p1=r0=r1=0 且 owner.born_tick≤born_tick)。[可执行谓词](d04_strict_domain.js)用于自然根、配对臂及每一待认证边界。外部须另验完整身份、不可变词带、来源、物理前驱、时钟及合法干预域。只有自然根的连续后继可称自然史。匹配臂不得改调度、身份、资源、时钟或补造待封存控制材料。合成旧版证据仍可只读复核，不能按本版新臂准入。
+
+§2中写者按逻辑作用理解。ALLOC利用FREE已规范化的零控制及空材料，未重新写每一位。REVIVE保留PC。故障标志由故障置位，复活及CLEAR清零，非资格判断。以下关系覆盖语义读、拒绝及保留，补充§2。
+
+|单元|实际决定及读取|写入或拒绝|
+|---|---|---|
+|共同|phase、C、slot_cursor、ROM、工作余额、控制字、局部暂存及当前字段的保留位|阶段/槽后继、信用、暂存清理；保留位无独立因果消费|
+|ADMIT|时间、词带长度、合法位置原词|授额、当前词或终止码；时钟上限优先|
+|SNAPSHOT|状态及槽号|对应原占用、活跃位|
+|INPUT|原活跃位、当前词、原48格及暂存|仅该槽前48格，缺席或无资格跳过|
+|AGE|占用快照、状态、时间、出生、child、两端epoch及子parent|到期单清或互指双清，保留epoch|
+|GATE|原活跃、现状态、内容、目标旧值、摘要余数|改变才写；程序改值且停止时复活|
+|ISA|原活跃、现LIVE、PC和四格、§4端口、对端状态、owner/child及epoch、原占用、时间|拒绝含分配无位、已有pending、持有pending时RELEASE；非法操作停驻；按下文合并|
+|FINISH|时钟、余额及控制状态|清理掩码、词和余额，推进时间|
+
+ISA的SET读0—4或7—11，peer选址读14—18。NEXT自增，COPY10读p1，COPY01读p0，SWAP同时读二者，ZERO覆盖一侧；op3实现总装入两指针，保留另一侧不等于新贡献。READ/WRITE按§4指针及寄存器，LOAD立即地址或p0，MIX双寄存器，BRANCH读r0。旧值比较还用于WRITE复活。SEAL读全部材料直至发现孔，ALLOC扫描读占用、状态和epoch。句柄解析先验有效位、槽域、epoch、状态，pending还验互指。HALT检查当前子状态。跨代普通写持续至关系失效。除上述及显式固定环境，无历史账本读口。

@@ -17,6 +17,10 @@
     "AUD03_unknown_witness_not_pass": "PASS",
     "AUD03_receipt_id_cannot_forge_other_role": "PASS",
     "AUD03_receipt_replay_across_extensions_rejected": "PASS",
+    "AUD03_no_anchor_no_source": "PASS",
+    "AUD03_source_tuple_required": "PASS",
+    "AUD03_incomplete_is_not_loss": "PASS",
+    "AUD03_explicit_loss": "PASS",
     "AUD04_constant_fiber_can_have_cross_machine_new_output": "PASS",
     "AUD04_reference_coverage_and_domain": "PASS",
     "AUD05_typed_difference_and_version": "PASS",
@@ -24,7 +28,7 @@
     "AUD06_trace_coverage_and_explicit_membership": "PASS",
     "all_six_revision_obligations_and_scope": "PASS"
   },
-  "tests_passed": 21,
+  "tests_passed": 25,
   "unicode_zero_prestate_boundary_cases": 10,
   "q_zero_counterexample": {
     "input_digits": [
@@ -60,7 +64,7 @@
     "ordered_replacement_accepted_by_prefix": true,
     "ordered_replacement_rejected": {
       "state": "FAIL",
-      "why": "lost required role A",
+      "why": "lost or unverified role A",
       "accepted_rounds": 0
     },
     "two_extensions": {

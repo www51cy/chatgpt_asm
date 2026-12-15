@@ -34,17 +34,29 @@ function verifyD03Revision(c,doc,csv){
   let required=new Set(start),last=new Map(),pending=null,round=0,txn=null,consumed=new Set();
   const usedReceipts=new Set(),roleKey=(role,version,carrier)=>JSON.stringify([role,version,carrier]);
   const status=(state,why)=>({state,why,accepted_rounds:round});
+  const key=x=>typeof x==="string"&&x.trim().length>0;
+  if(!required.size||required.size!==start.length||!start.every(key)||events[0]?.kind!=="init"||events[0].complete!==true)
+   return status("OPEN","missing initial coverage");
   function liveAt(e){
-   if(!e.live||e.live.some(x=>x.known!==true||x.effective===undefined))return {error:"OPEN"};
-   const live=new Map();const carriers=new Set();
-   for(const x of e.live){if(!x.effective)continue;if(!x.role||!x.version||!x.carrier||live.has(x.role)||carriers.has(x.carrier))return {error:"FAIL"};live.set(x.role,x);carriers.add(x.carrier)}
-   return {live}
+   if(!Array.isArray(e.live))return {error:"OPEN"};
+   const live=new Map(),carriers=new Set(),lost=new Set();
+   for(const x of e.live){
+    if(!x||x.known!==true||typeof x.effective!=="boolean"||![x.role,x.version,x.carrier].every(key)
+       ||live.has(x.role)||lost.has(x.role))return {error:"OPEN"};
+    if(!x.effective){lost.add(x.role);continue}
+    if(carriers.has(x.carrier))return {error:"FAIL"};
+    live.set(x.role,x);carriers.add(x.carrier)
+   }
+   return {live,lost}
   }
-  for(const e of events){
+  for(const [i,e] of events.entries()){
+   if(!e||!["init","form","consume","produce","replace","observe","gap"].includes(e.kind)||(i&&e.kind==="init"))
+    return status("OPEN","unknown boundary");
    const f=liveAt(e);if(f.error)return status(f.error,"unverified/ambiguous live witness");
-   const live=f.live;const keep=new Set(required);if(pending)keep.add(pending);
+   const live=f.live,keep=new Set(required);if(pending)keep.add(pending);
    for(const role of keep){
-    const x=live.get(role),p=last.get(role);if(!x)return status("FAIL","lost required role "+role);
+    const x=live.get(role),p=last.get(role);
+    if(!x)return status(i&&(f.lost.has(role)||e.complete===true)?"FAIL":"OPEN","lost or unverified role "+role);
     if(p&&(p.version!==x.version||p.carrier!==x.carrier)){
      if(!e.replacements?.some(r=>r.role===role&&r.from===p.version&&r.to===x.version&&r.fromCarrier===p.carrier&&r.toCarrier===x.carrier&&r.equivalent===true&&r.endogenous===true))return status("OPEN","replacement not certified "+role)
     }
@@ -53,7 +65,9 @@ function verifyD03Revision(c,doc,csv){
     if(round>=rounds.length||pending||e.role!==rounds[round]||required.has(e.role))return status("FAIL","not a strict planned extension");
     if(!live.has(e.role)||e.endogenous!==true||e.sourceCertified!==true||e.formationCause!==true)return status("OPEN","new formation unverified");
     // Certified source list must contain all required roles for this fixture.
-    if(![...required].every(r=>e.sources?.some(x=>x.role===r&&x.version===last.get(r)?.version&&x.certified===true)))return status("OPEN","formation sources not bound");
+    if(last.has(e.role)||!Array.isArray(e.sources)||e.sources.length!==required.size||
+       ![...required].every(r=>last.has(r)&&e.sources.some(x=>x?.role===r&&x.version===last.get(r).version&&
+         x.carrier===last.get(r).carrier&&x.certified===true)))return status("OPEN","formation sources not bound");
     pending=e.role;txn=e.txn;consumed=new Set();if(!txn)return status("OPEN","missing transaction")
    }else if(e.kind==="consume"){
     if(!pending||e.txn!==txn)return status("FAIL","wrong transaction");
@@ -78,15 +92,15 @@ function verifyD03Revision(c,doc,csv){
  const role=(r,v=r+"1")=>({role:r,version:v,carrier:"cell-"+v,known:true,effective:true});
  const A=role("A"),B=role("B"),C=role("C"),A2=role("A","A2");
  const receipt=(r,i)=>({role:r.role,version:r.version,carrier:r.carrier,id:i,actual:true,dependent:true});
- const form=(r,live,old,txn)=>({kind:"form",role:r.role,live,txn,endogenous:true,sourceCertified:true,formationCause:true,sources:old.map(x=>({role:x.role,version:x.version,certified:true}))});
+ const form=(r,live,old,txn)=>({kind:"form",role:r.role,live,txn,endogenous:true,sourceCertified:true,formationCause:true,sources:old.map(x=>({role:x.role,version:x.version,carrier:x.carrier,certified:true}))});
  const consume=(live,txn,pre)=>({kind:"consume",live,txn,receipts:live.map((x,i)=>receipt(x,pre+i))});
  const produce=(live,txn)=>({kind:"produce",live,txn,productive:true,dependencyCertified:true});
- const init={kind:"A",live:[A]},swap=[init,{kind:"B",live:[B]}];
- test("AUD03_ordered_word_not_coexistence",()=>prefix(swap,["A","B"])&&monitor(["A"],swap,["B"]).state==="FAIL");
+ const init={kind:"init",complete:true,live:[A]},swap=[init,{kind:"observe",complete:true,live:[B]}];
+ test("AUD03_ordered_word_not_coexistence",()=>prefix(swap,["init","observe"])&&monitor(["A"],swap,["B"]).state==="FAIL");
  const r1=[init,form(B,[A,B],[A],"T1"),consume([A,B],"T1","r1-"),produce([A,B],"T1")];
  const r2=[...r1,form(C,[A,B,C],[A,B],"T2"),consume([A,B,C],"T2","r2-"),produce([A,B,C],"T2")];
  test("AUD03_two_certified_extensions_fixture",()=>eq(monitor(["A"],r2,["B","C"]),{state:"PASS",why:"terminal required set retained",accepted_rounds:2}));
- test("AUD03_loss_after_production_cannot_be_repaired",()=>monitor(["A"],[...r1,{kind:"gap",live:[B]},...r2.slice(4)],["B","C"]).state==="FAIL"&&monitor(["A"],[...r1,{kind:"gap",live:[A]}],["B"]).state==="FAIL");
+ test("AUD03_loss_after_production_cannot_be_repaired",()=>monitor(["A"],[...r1,{kind:"gap",complete:true,live:[B]},...r2.slice(4)],["B","C"]).state==="FAIL"&&monitor(["A"],[...r1,{kind:"gap",complete:true,live:[A]}],["B"]).state==="FAIL");
  const repl={kind:"replace",live:[A2,B],replacements:[{role:"A",from:A.version,to:A2.version,fromCarrier:A.carrier,toCarrier:A2.carrier,equivalent:true,endogenous:true}]};
  const rrep=[...r1.slice(0,2),repl,consume([A2,B],"T1","rr-"),produce([A2,B],"T1")];
  test("AUD03_certified_equivalent_replacement_retains_role",()=>monitor(["A"],rrep,["B"]).state==="PASS"&&monitor(["A"],rrep.map(e=>e.kind==="replace"?{...e,replacements:[]}:e),["B"]).state==="OPEN");
@@ -96,6 +110,12 @@ function verifyD03Revision(c,doc,csv){
  // G2/G5 boundary: receipt identity and role-version proof use disjoint namespaces.
  test("AUD03_receipt_id_cannot_forge_other_role",()=>monitor(["A"],[...r1.slice(0,2),{...r1[2],receipts:[receipt(A,"role:B:B1:cell-B1")]},r1[3]],["B"]).state==="OPEN");
  test("AUD03_receipt_replay_across_extensions_rejected",()=>monitor(["A"],[...r2.slice(0,5),{...r2[5],receipts:[receipt(A,"r1-0"),receipt(B,"r2-1"),receipt(C,"r2-2")]},r2[6]],["B","C"]).state==="OPEN");
+ test("AUD03_no_anchor_no_source",()=>{const e=structuredClone(r2.slice(1));delete e[0].sources[0].version;
+  const z=monitor(["A"],e,["B","C"]);return z.state==="OPEN"&&z.accepted_rounds===0});
+ test("AUD03_source_tuple_required",()=>["version","carrier","certified","role"].every(k=>{
+  const e=structuredClone(r2);delete e[1].sources[0][k];return monitor(["A"],e,["B","C"]).state==="OPEN"}));
+ test("AUD03_incomplete_is_not_loss",()=>monitor(["A"],[...r1,{kind:"observe",live:[B]}],["B"]).state==="OPEN");
+ test("AUD03_explicit_loss",()=>monitor(["A"],[...r1,{kind:"observe",live:[{...A,effective:false},B]}],["B"]).state==="FAIL");
  // AUD-04. Distinguish within-fiber variation, reference-set difference, and unproved nature.
  function novelty(domain,k0,ref){
   const fiber=domain.filter(x=>eq(x.K,k0));if(!fiber.length)return{within:"EMPTY",cross:"OPEN",endogenous:"UNPROVED"};
@@ -138,7 +158,7 @@ function verifyD03Revision(c,doc,csv){
  }
  test("AUD06_trace_coverage_and_explicit_membership",()=>rows.length===c.traceability.rows&&rows.length===c.rules.reduce((n,r)=>n+r.physical.length+r.requirements.length+r.sources.length,0)&&eq({normative,rule_sources:sourceRefs,normative_outside_sources:outside},c.traceability.counts)&&normative===113&&outside===86);
  test("all_six_revision_obligations_and_scope",()=>Object.keys(c.revision_contract).length===6&&c.authorization.machine_steps===0&&c.authorization.restore===0&&c.authorization.fetch_instruction===0&&c.independent_audit.d01_d02.status.startsWith("PASS_DESIGN_BASELINE_ONLY")&&c.independent_audit.d03.status.includes("D re-review pending"));
- return {scope:"A finite mathematical regression fixtures and contract/trace checks; not natural dynamics, independent review or raw archive audit",input_commit:c.input_commit,tests,tests_passed:Object.keys(tests).length,unicode_zero_prestate_boundary_cases:inputs.length,q_zero_counterexample:{input_digits:window(65,0),neighborhood:nonzero},feedback_counterexample:{clamped:[0,0],closed_loop:[0,1]},monitor:{ordered_replacement_accepted_by_prefix:prefix(swap,["A","B"]),ordered_replacement_rejected:monitor(["A"],swap,["B"]),two_extensions:monitor(["A"],r2,["B","C"]),equivalent_replacement:monitor(["A"],rrep,["B"])},constant_fiber_new_output:novelty(cand,1,{compatible:true,complete:true,values:[0]}),traceability:{rows:rows.length,normative,sourceRefs,outside},machine_steps:0,restore:0,fetch_instruction:0}
+ return {scope:"A finite mathematical regression fixtures and contract/trace checks; not natural dynamics, independent review or raw archive audit",input_commit:c.input_commit,tests,tests_passed:Object.keys(tests).length,unicode_zero_prestate_boundary_cases:inputs.length,q_zero_counterexample:{input_digits:window(65,0),neighborhood:nonzero},feedback_counterexample:{clamped:[0,0],closed_loop:[0,1]},monitor:{ordered_replacement_accepted_by_prefix:prefix(swap,["init","observe"]),ordered_replacement_rejected:monitor(["A"],swap,["B"]),two_extensions:monitor(["A"],r2,["B","C"]),equivalent_replacement:monitor(["A"],rrep,["B"])},constant_fiber_new_output:novelty(cand,1,{compatible:true,complete:true,values:[0]}),traceability:{rows:rows.length,normative,sourceRefs,outside},machine_steps:0,restore:0,fetch_instruction:0}
 }
 module.exports={verifyD03Revision};
 if(require.main===module){const fs=require("node:fs"),path=require("node:path"),root=process.argv[2]||path.resolve(__dirname,".."),read=p=>fs.readFileSync(path.join(root,"design",p),"utf8");console.log(JSON.stringify(verifyD03Revision(JSON.parse(read("D03_MATHEMATICS_CONTRACT.json")),read("D03_MATHEMATICS.md"),read("D08_D03_DECISIONS.csv")),null,2));}

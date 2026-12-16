@@ -1,2 +1,2 @@
 # M4-ORIGIN64 HANDOFF（A）
-当前状态：COMPUTATION_COMPLETE_PENDING_D_AND_RAW_GIT，正式验收PARTIAL。授权[RESUME_PROTOCOL.md](RESUME_PROTOCOL.md)，原始断点[RESULT.md](RESULT.md)。同一历史113..1088实际执行976次新增advance，64拍1088单元逐字节一致、1088观察/2240回执/64归档；旧230回执原样保持。113未发布私有计算单列并确定性重演一致；545未确认尾及272/544/816/1088重启认证通过。源现场不改。完整结果[RESULT_COMPLETE.md](RESULT_COMPLETE.md)、[audit_complete.json](audit_complete.json)、[summary_complete.json](summary_complete.json)。程序已入库；新增raw待将RAW_GIT包解至仓库根并回读3572原件及清单。下一关D正式独立复审，不新增拍、不重跑、不扩窗、CI/部署暂停。D通过后A裁决下一段同根合法接续规模及权威容量与密封资源契约；无出生、9a有界、9b/10未过。
+正式收口：D [独立审计](../../science/D09_M4/AUDIT.md) 在0b95fe75限域接受、无阻断；d717d863原件同步并3572/3572核验；接受[完整结果](RESULT_COMPLETE.md)的64拍计算。停止重跑。继承同一权威历史的下一活动[M5协议](../D09_M5_ORIGIN128/PROTOCOL.md)，原物理与M4冻结；科学9a有界、9b/10未过。

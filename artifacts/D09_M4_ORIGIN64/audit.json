@@ -1,0 +1,90 @@
+{
+  "status": "PARTIAL_HOST_TIMEOUT",
+  "reference_units": 1088,
+  "reference_head": {
+    "index": 1088,
+    "digest": "278877c573ea898ad98a6adce3066f4c3ec69aa95927cb1a8a123e60064ee8e0",
+    "state": "bf3a29c9e2456dc99401d020daac7fe665029d490dc6e3449e4bbcf9c0de579c"
+  },
+  "reference_events": {
+    "INPUT": 64,
+    "GATE": 64,
+    "FETCH": 64,
+    "ALLOC": 1
+  },
+  "reference_versions": {
+    "run": "D04-origin-200-v1",
+    "units": 1088,
+    "compared": 300288,
+    "counts": {
+      "ROOT": 92,
+      "INPUT_ATTEMPT": 3072,
+      "INPUT_COMMIT": 3072,
+      "same_commit": 1213,
+      "GATE_READ": 3072,
+      "consumed_event_version": 3072,
+      "FETCH": 256,
+      "ALLOC": 92,
+      "GATE_ATTEMPT": 2,
+      "GATE_COMMIT": 1
+    },
+    "sealed_fetch": []
+  },
+  "confirmed": {
+    "u": 112,
+    "a": 102,
+    "v": 230,
+    "unit": "dde10a3cd61cc8be972989e2b5ec2bf77498c5f78052de68665e77f49d4e4004",
+    "archive": "5d88c2a120a126ebce38ab6882f8f76a9e35733a7255e94d515d0f0b9efa909f",
+    "locked": false
+  },
+  "confirmed_head": {
+    "index": 112,
+    "digest": "dde10a3cd61cc8be972989e2b5ec2bf77498c5f78052de68665e77f49d4e4004",
+    "state": "2f0be755b445a8b9f2eccb7a4365df08742fe33be425d4798b3d7834d0365960"
+  },
+  "complete_ticks": 6,
+  "partial_tick_units": 10,
+  "byte_equal_units": 112,
+  "verified_observations": 112,
+  "verified_receipts": 230,
+  "archived_segments": 6,
+  "words": 277806,
+  "ports": 13679,
+  "event_links": 649,
+  "events": {
+    "INPUT": 7,
+    "GATE": 6,
+    "FETCH": 6,
+    "ALLOC": 1
+  },
+  "versions": {
+    "run": "D04-origin-200-v1",
+    "units": 112,
+    "compared": 30912,
+    "counts": {
+      "ROOT": 92,
+      "INPUT_ATTEMPT": 336,
+      "INPUT_COMMIT": 336,
+      "same_commit": 140,
+      "GATE_READ": 288,
+      "consumed_event_version": 288,
+      "FETCH": 24,
+      "ALLOC": 92
+    },
+    "sealed_fetch": []
+  },
+  "private_unissued_observation": {
+    "path": "integrated/writer/m3-active-z6_rmfw3/D04-origin-200-v1-113.gz",
+    "gzip_sha256": "da88cf46296e471c9a8813858e803c8f50b7559f6a3630140f1631a22d697e32",
+    "raw_sha256": "956ce35502df38895f4a3980cf5d72f1d2bac1df655d9b6be936c55b54489b52",
+    "size": 191989,
+    "index": 113,
+    "reference_unit": "643d9ca430341204013eabdc7fbd9ee29ac02743dcf7223f96cc9dbaae357938",
+    "word_accesses": 29668,
+    "ports": 1458,
+    "event_links": 48
+  },
+  "ledger_sha256": "5f68d27224083f922218479b228a2843e29d478d5d6867659fcd8f3c333ca9cc",
+  "candidate_timing_complete": false
+}

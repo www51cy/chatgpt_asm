@@ -1,0 +1,274 @@
+{
+  "status": "REOPEN_2193_ZERO_ADVANCE_PASS",
+  "old_candidate_rejection": "watermarks",
+  "token": {
+    "a": 2193,
+    "archive": "da3efc9d5866abb83b9dbc33928bb0c637e24b46a24f32a7f39f9bc57d4ffaa9",
+    "locked": false,
+    "u": 2193,
+    "unit": "d31bf4bf9cacafc8c307a81eeb7b232c9c5b1d6d2c334cfba1ddb47159606e6a",
+    "v": 4515
+  },
+  "head": {
+    "digest": "d31bf4bf9cacafc8c307a81eeb7b232c9c5b1d6d2c334cfba1ddb47159606e6a",
+    "index": 2193,
+    "state": "307a68f8bb063603abb5d76955c7f8fcdf1af8778174d19df11dc49bda20e91a"
+  },
+  "history_rows": 2193,
+  "leases": 27,
+  "requests": 4515,
+  "before": {
+    "Integrated._full_auth": {
+      "copied": true,
+      "values": {
+        "BOUNDARY_POINTS": [
+          1088,
+          1360,
+          1632,
+          1904,
+          2176
+        ],
+        "BUDGET": 2176
+      }
+    },
+    "Integrated._record_boundary": {
+      "copied": true,
+      "values": {
+        "BOUNDARY_POINTS": [
+          1088,
+          1360,
+          1632,
+          1904,
+          2176
+        ]
+      }
+    },
+    "StreamingResident.start_worker": {
+      "copied": false,
+      "values": {
+        "HERE": "m7tail"
+      }
+    },
+    "StreamingResident._full_auth": {
+      "copied": false,
+      "values": {
+        "BOUNDARY_POINTS": [
+          2176,
+          2448
+        ],
+        "BUDGET": 2448
+      }
+    },
+    "StreamingResident.inspect": {
+      "copied": false,
+      "values": {
+        "BUDGET": 2448
+      }
+    },
+    "StreamingResident.recover_published_tail": {
+      "copied": false,
+      "values": {
+        "BUDGET": 2448
+      }
+    },
+    "StreamingResident._record_boundary": {
+      "copied": false,
+      "values": {
+        "BOUNDARY_POINTS": [
+          2176,
+          2448
+        ]
+      }
+    },
+    "System.__init__": {
+      "copied": false,
+      "values": {
+        "HERE": "multi"
+      }
+    },
+    "System.inspect": {
+      "copied": false,
+      "values": {
+        "BUDGET": 2448,
+        "HERE": "multi"
+      }
+    },
+    "System.act": {
+      "copied": false,
+      "values": {
+        "BUDGET": 2448
+      }
+    }
+  },
+  "after": {
+    "Integrated._full_auth": {
+      "copied": true,
+      "values": {
+        "BOUNDARY_POINTS": [
+          2176,
+          2193,
+          2448
+        ],
+        "BUDGET": 2448
+      }
+    },
+    "Integrated._record_boundary": {
+      "copied": true,
+      "values": {
+        "BOUNDARY_POINTS": [
+          2176,
+          2193,
+          2448
+        ]
+      }
+    },
+    "StreamingResident.start_worker": {
+      "copied": false,
+      "values": {
+        "HERE": "m7tail"
+      }
+    },
+    "StreamingResident._full_auth": {
+      "copied": false,
+      "values": {
+        "BOUNDARY_POINTS": [
+          2176,
+          2193,
+          2448
+        ],
+        "BUDGET": 2448
+      }
+    },
+    "StreamingResident.inspect": {
+      "copied": false,
+      "values": {
+        "BUDGET": 2448
+      }
+    },
+    "StreamingResident.recover_published_tail": {
+      "copied": false,
+      "values": {
+        "BUDGET": 2448
+      }
+    },
+    "StreamingResident._record_boundary": {
+      "copied": false,
+      "values": {
+        "BOUNDARY_POINTS": [
+          2176,
+          2193,
+          2448
+        ]
+      }
+    },
+    "System.__init__": {
+      "copied": false,
+      "values": {
+        "HERE": "multi"
+      }
+    },
+    "System.inspect": {
+      "copied": false,
+      "values": {
+        "BUDGET": 2448,
+        "HERE": "multi"
+      }
+    },
+    "System.act": {
+      "copied": false,
+      "values": {
+        "BUDGET": 2448
+      }
+    }
+  },
+  "guard_negative": "effective config Integrated._full_auth:BUDGET",
+  "negative": {
+    "advance:2194": "NO_ADVANCE_AUTHORIZATION",
+    "advance:2449": "bounded index",
+    "confirmUnit:2194": "NO_ADVANCE_AUTHORIZATION",
+    "observe:2194": "NO_ADVANCE_AUTHORIZATION",
+    "packSegment:2210": "NO_ADVANCE_AUTHORIZATION",
+    "publish": "NO_PUBLICATION_AUTHORIZATION"
+  },
+  "full_auths": [
+    {
+      "iid": 1,
+      "u": 2193,
+      "a": 2193,
+      "has_tail": false,
+      "tail_unit": null,
+      "reason": "initialize",
+      "rows_validated": 2193,
+      "archive_rows": 2193,
+      "spool_rows": 0,
+      "history_rows": 2193,
+      "observation_sealed": 2193,
+      "observation_missing": 0,
+      "sealed_files": 27,
+      "sealed_counts": {
+        "files": 27,
+        "bytes": 231213106
+      },
+      "worker_pid": 5029,
+      "ns": 1503107867
+    }
+  ],
+  "boundaries": [
+    {
+      "source": "full_auth",
+      "iid": 1,
+      "boundary": 2193,
+      "u": 2193,
+      "a": 2193,
+      "v": 4515,
+      "spool_files": 0,
+      "spool_bytes": 0,
+      "stage_files": 0,
+      "stage_bytes": 0,
+      "active_files": 0,
+      "active_bytes": 0,
+      "archive_segments": 129,
+      "archive_raw_bytes": 3705814,
+      "archive_compressed_bytes": 394759,
+      "db_bytes": 3702784,
+      "observation_files": 2193,
+      "observation_bytes": 230484997,
+      "retained_fault_original_files": 0,
+      "retained_fault_original_bytes": 0,
+      "sealed_files": 27,
+      "sealed_bytes": 231213106,
+      "checkpoint_row_bytes": 1624,
+      "snapshot_index_bytes": 331865,
+      "snapshot_units": 2193,
+      "snapshot_observations": 2193,
+      "sealed_metadata_index_bytes": 2008,
+      "worker_checkpoint_bytes": 1100,
+      "worker_tail_bytes": 0,
+      "driver_rss_kib": 163420,
+      "worker_rss_kib": 161756,
+      "peaks": {
+        "worker_rss_kib": 161756,
+        "worker_checkpoint_bytes": 1100,
+        "worker_tail_bytes": 0,
+        "history_row_max_bytes": 2188,
+        "worker_request_bytes": 38889,
+        "worker_batch_rows": 17,
+        "archive_body_compressed_bytes": 3113,
+        "observation_raw_bytes": 1254985
+      },
+      "bounds": {
+        "STREAM_BATCH": 17,
+        "SIDE_GZ_BOUND": 4259840,
+        "STAGE_BOUND": 4325376,
+        "ACTIVE_SPOOL_FILES": 18,
+        "ACTIVE_SPOOL_BYTES": 1179648,
+        "ACTIVE_MEM_BOUND_KIB": 262144
+      }
+    }
+  ],
+  "new_advances": 0,
+  "source_files": 2233,
+  "copy_files": 2233,
+  "source_and_copy_unchanged": true,
+  "stopped_marker_preserved": true
+}

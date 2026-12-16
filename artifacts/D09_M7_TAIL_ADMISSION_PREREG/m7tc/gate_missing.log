@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/mnt/data/m6work/m7tc/resume.py", line 82, in <module>
+    if __name__=='__main__':main(*(Path(x).resolve() for x in sys.argv[1:]))
+                            ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/m6work/m7tc/resume.py", line 29, in main
+    ah=gate(approval)
+  File "/mnt/data/m6work/m7tc/resume.py", line 17, in gate
+    need(approval.is_file(),'NO_NEW_AUTHORIZATION')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/m6work/m7/dynamic_publish.py", line 11, in need
+    if not ok: raise ValueError(msg)
+               ^^^^^^^^^^^^^^^^^^^^^
+ValueError: NO_NEW_AUTHORIZATION

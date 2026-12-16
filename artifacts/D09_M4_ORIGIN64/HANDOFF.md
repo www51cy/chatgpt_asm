@@ -1,2 +1,2 @@
 # M4-ORIGIN64 HANDOFF（A）
-当前授权与停止条件：[RESUME_PROTOCOL.md](RESUME_PROTOCOL.md)。源结果：[RESULT.md](RESULT.md)、[audit.json](audit.json)。原始离线包身份及恢复程序精确SHA见协议。A已实测零advance恢复准入；仅执行同一历史113..1088，先核对程序、残留与完整权威前缀，113重演例外单列。完成后D独立审查新增恢复、原始开局和全账本；未完成不得标PASS。原始数据尚未入库，CI及扩窗暂停。
+当前状态：COMPUTATION_COMPLETE_PENDING_D_AND_RAW_GIT，正式验收PARTIAL。授权[RESUME_PROTOCOL.md](RESUME_PROTOCOL.md)，原始断点[RESULT.md](RESULT.md)。同一历史113..1088实际执行976次新增advance，64拍1088单元逐字节一致、1088观察/2240回执/64归档；旧230回执原样保持。113未发布私有计算单列并确定性重演一致；545未确认尾及272/544/816/1088重启认证通过。源现场不改。完整结果[RESULT_COMPLETE.md](RESULT_COMPLETE.md)、[audit_complete.json](audit_complete.json)、[summary_complete.json](summary_complete.json)。程序已入库；新增raw待将RAW_GIT包解至仓库根并回读3572原件及清单。下一关D正式独立复审，不新增拍、不重跑、不扩窗、CI/部署暂停。D通过后A裁决下一段同根合法接续规模及权威容量与密封资源契约；无出生、9a有界、9b/10未过。

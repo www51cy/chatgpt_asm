@@ -23,3 +23,6 @@
 
 
 **A M7-T-D 实际尾部只读资格（WAIT_D）** [结果](m7td/qualification.json) · [裁决](m7td/RESULT.md) · [协议](m7td/PROTOCOL.md) · [恢复候选](m7td/close_tail.py)。实际U2227/A2210/v4583，34原观察（含2227）经原微动作核验通过，17原unit候选段摘要固定；2325原件不变，0新增推进/0权威事务。下一D独立后审131及候选准入，通过后A另行授权仅补观察和归档两事务达2227/v4585。旧授权停止，不重跑、无新advance。M5保持，冻结物理、CI/部署暂停。
+
+
+**A M7-T-D真实worker补充实证（WAIT_D）** [结果](m7td_preflight/preflight.json) · [复算](m7td_preflight/preflight.py) · [裁决](m7td_preflight/RESULT.md)。bd54fb18冻结候选未改；实际2227全历史认证、OBSERVATION_INCOMPLETE、62租约、2325原件保持、0 advance/0权威事务；D后审及候选准入后A另行授权两确认事务，未执行正向路径。禁止重算/清marker/重试/扩窗，M5保持。

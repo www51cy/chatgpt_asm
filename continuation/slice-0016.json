@@ -1,0 +1,1197 @@
+{
+  "initial": {
+    "u": 1088,
+    "a": 1088,
+    "v": 2240,
+    "unit": "278877c573ea898ad98a6adce3066f4c3ec69aa95927cb1a8a123e60064ee8e0",
+    "archive": "c4cdd543d1c3d20c6940e0b473a14fffa91b44182a884063933f42a703d71808",
+    "locked": false
+  },
+  "final": {
+    "u": 1088,
+    "a": 1088,
+    "v": 2240,
+    "unit": "278877c573ea898ad98a6adce3066f4c3ec69aa95927cb1a8a123e60064ee8e0",
+    "archive": "c4cdd543d1c3d20c6940e0b473a14fffa91b44182a884063933f42a703d71808",
+    "locked": false
+  },
+  "log": [
+    [
+      "recover",
+      0,
+      "BUDGET_END",
+      1088,
+      1088,
+      2240
+    ],
+    [
+      "finish",
+      0,
+      "BUDGET_END",
+      1088,
+      1088,
+      2240
+    ]
+  ],
+  "timings": [],
+  "seconds": 3.528159255999981,
+  "preflight": {
+    "free_bytes": 31877967872,
+    "free_inodes": 2092989,
+    "rlimit_nofile": [
+      16384,
+      16384
+    ],
+    "simultaneous_read_leases": null
+  },
+  "stats": {
+    "normal": {
+      "boundary_records": 1,
+      "sealed_metadata_checks": 2432,
+      "sealed_valid_checks": 2,
+      "db_version_checks": 2,
+      "spool_samples": 2,
+      "inspect_ns": 2994855565,
+      "inspect_calls": 1,
+      "root_reads": 1,
+      "root_bytes": 1100,
+      "history_calls": 1,
+      "segment_calls": 64,
+      "segment_ns": 421084680,
+      "segment_rows": 1088,
+      "segment_compressed_bytes": 195801,
+      "history_ns": 468792376,
+      "history_result_rows": 1088,
+      "history_result_bytes": 1837719
+    },
+    "restart": {
+      "db_version_baselines": 1,
+      "inspect_calls": 1,
+      "root_reads": 2,
+      "root_bytes": 2200,
+      "full_auth_runs": 1,
+      "worker_spawns": 1,
+      "worker_spawn_ns": 381297635,
+      "manifest_reads": 64,
+      "manifest_hashes": 64,
+      "manifest_bytes": 33087,
+      "archive_manifest_seals": 64,
+      "history_rows": 1088,
+      "history_row_bytes": 1837719,
+      "worker_validate_calls": 64,
+      "worker_validate_rows": 1088,
+      "worker_validate_wall_ns": 1466507449,
+      "archive_body_reads": 64,
+      "archive_compressed_bytes": 195801,
+      "worker_init_calls": 1,
+      "worker_init_wall_ns": 2520731,
+      "worker_init_tails": 0,
+      "confirmed_observation_reads": 1088,
+      "confirmed_observation_hashes": 1088,
+      "confirmed_observation_rows": 1088,
+      "confirmed_observation_bytes": 114356049,
+      "sealed_metadata_checks": 1216,
+      "sealed_valid_checks": 1,
+      "full_auth_ns": 2924716155
+    }
+  },
+  "full_auths": [
+    {
+      "iid": 1,
+      "u": 1088,
+      "a": 1088,
+      "has_tail": false,
+      "tail_unit": null,
+      "reason": "initialize",
+      "rows_validated": 1088,
+      "archive_rows": 1088,
+      "spool_rows": 0,
+      "history_rows": 1088,
+      "observation_sealed": 1088,
+      "observation_missing": 0,
+      "sealed_files": 1216,
+      "sealed_counts": {
+        "files": 1216,
+        "bytes": 114584937
+      },
+      "worker_pid": 1207,
+      "ns": 2924716155
+    }
+  ],
+  "boundaries": [
+    {
+      "source": "full_auth",
+      "iid": 1,
+      "boundary": 1088,
+      "u": 1088,
+      "a": 1088,
+      "v": 2240,
+      "spool_files": 0,
+      "spool_bytes": 0,
+      "stage_files": 0,
+      "stage_bytes": 0,
+      "active_files": 0,
+      "active_bytes": 0,
+      "archive_segments": 64,
+      "archive_raw_bytes": 1837719,
+      "archive_compressed_bytes": 195801,
+      "db_bytes": 1855488,
+      "observation_files": 1088,
+      "observation_bytes": 114356049,
+      "retained_fault_original_files": 0,
+      "retained_fault_original_bytes": 0,
+      "sealed_files": 1216,
+      "sealed_bytes": 114584937,
+      "checkpoint_row_bytes": 1623,
+      "snapshot_index_bytes": 163515,
+      "snapshot_units": 1088,
+      "snapshot_observations": 1088,
+      "sealed_metadata_index_bytes": 90127,
+      "worker_checkpoint_bytes": 1100,
+      "worker_tail_bytes": 0,
+      "driver_rss_kib": 105228,
+      "worker_rss_kib": 104460,
+      "peaks": {
+        "worker_rss_kib": 104460,
+        "worker_checkpoint_bytes": 1100,
+        "worker_tail_bytes": 0,
+        "history_row_max_bytes": 2186,
+        "worker_request_bytes": 38850,
+        "worker_batch_rows": 17,
+        "archive_body_compressed_bytes": 3113,
+        "observation_raw_bytes": 1267672
+      },
+      "bounds": {
+        "STREAM_BATCH": 17,
+        "SIDE_GZ_BOUND": 4259840,
+        "STAGE_BOUND": 4325376,
+        "ACTIVE_SPOOL_FILES": 18,
+        "ACTIVE_SPOOL_BYTES": 1179648,
+        "ACTIVE_MEM_BOUND_KIB": 262144
+      }
+    }
+  ],
+  "peaks": {
+    "worker_rss_kib": 104460,
+    "worker_checkpoint_bytes": 1100,
+    "worker_tail_bytes": 0,
+    "history_row_max_bytes": 2186,
+    "worker_request_bytes": 38850,
+    "worker_batch_rows": 17,
+    "archive_body_compressed_bytes": 3113,
+    "observation_raw_bytes": 1267672,
+    "active_spool_files": 0,
+    "active_spool_bytes": 0
+  },
+  "worker_calls": [
+    {
+      "kind": "ready",
+      "iid": 1,
+      "phase": "restart",
+      "wall": 381297635,
+      "profile": {
+        "init": 374366393,
+        "rows": 0,
+        "tails": 0,
+        "starts": 1
+      },
+      "rss": 104460,
+      "rows": 0,
+      "tails": 0,
+      "starts": 1,
+      "cache": {
+        "checkpointBytes": 0,
+        "tailBytes": 0
+      }
+    },
+    {
+      "kind": "validate",
+      "iid": 1,
+      "phase": "restart",
+      "wall": 94052894,
+      "profile": {
+        "validate": 86069495,
+        "rows": 17,
+        "bytes": 28796
+      },
+      "rss": 104460,
+      "rows": 17,
+      "tails": 0,
+      "starts": 0
+    },
+    {
+      "kind": "validate",
+      "iid": 1,
+      "phase": "restart",
+      "wall": 65986689,
+      "profile": {
+        "validate": 63645579,
+        "rows": 17,
+        "bytes": 28680
+      },
+      "rss": 104460,
+      "rows": 17,
+      "tails": 0,
+      "starts": 0
+    },
+    {
+      "kind": "validate",
+      "iid": 1,
+      "phase": "restart",
+      "wall": 62637008,
+      "profile": {
+        "validate": 57693553,
+        "rows": 17,
+        "bytes": 28680
+      },
+      "rss": 104460,
+      "rows": 17,
+      "tails": 0,
+      "starts": 0
+    },
+    {
+      "kind": "validate",
+      "iid": 1,
+      "phase": "restart",
+      "wall": 56279540,
+      "profile": {
+        "validate": 54380637,
+        "rows": 17,
+        "bytes": 28680
+      },
+      "rss": 104460,
+      "rows": 17,
+      "tails": 0,
+      "starts": 0
+    },
+    {
+      "kind": "validate",
+      "iid": 1,
+      "phase": "restart",
+      "wall": 31938013,
+      "profile": {
+        "validate": 26559462,
+        "rows": 17,
+        "bytes": 28680
+      },
+      "rss": 104460,
+      "rows": 17,
+      "tails": 0,
+      "starts": 0
+    },
+    {
+      "kind": "validate",
+      "iid": 1,
+      "phase": "restart",
+      "wall": 19938187,
+      "profile": {
+        "validate": 18314128,
+        "rows": 17,
+        "bytes": 28683
+      },
+      "rss": 104460,
+      "rows": 17,
+      "tails": 0,
+      "starts": 0
+    },
+    {
+      "kind": "validate",
+      "iid": 1,
+      "phase": "restart",
+      "wall": 20520414,
+      "profile": {
+        "validate": 16963091,
+        "rows": 17,
+        "bytes": 28697
+      },
+      "rss": 104460,
+      "rows": 17,
+      "tails": 0,
+      "starts": 0
+    },
+    {
+      "kind": "validate",
+      "iid": 1,
+      "phase": "restart",
+      "wall": 24773919,
+      "profile": {
+        "validate": 22840774,
+        "rows": 17,
+        "bytes": 28697
+      },
+      "rss": 104460,
+      "rows": 17,
+      "tails": 0,
+      "starts": 0
+    },
+    {
+      "kind": "validate",
+      "iid": 1,
+      "phase": "restart",
+      "wall": 18203790,
+      "profile": {
+        "validate": 15252450,
+        "rows": 17,
+        "bytes": 28697
+      },
+      "rss": 104460,
+      "rows": 17,
+      "tails": 0,
+      "starts": 0
+    },
+    {
+      "kind": "validate",
+      "iid": 1,
+      "phase": "restart",
+      "wall": 8899509,
+      "profile": {
+        "validate": 7263472,
+        "rows": 17,
+        "bytes": 28697
+      },
+      "rss": 104460,
+      "rows": 17,
+      "tails": 0,
+      "starts": 0
+    },
+    {
+      "kind": "validate",
+      "iid": 1,
+      "phase": "restart",
+      "wall": 18865236,
+      "profile": {
+        "validate": 16699200,
+        "rows": 17,
+        "bytes": 28714
+      },
+      "rss": 104460,
+      "rows": 17,
+      "tails": 0,
+      "starts": 0
+    },
+    {
+      "kind": "validate",
+      "iid": 1,
+      "phase": "restart",
+      "wall": 21078754,
+      "profile": {
+        "validate": 18674799,
+        "rows": 17,
+        "bytes": 28714
+      },
+      "rss": 104460,
+      "rows": 17,
+      "tails": 0,
+      "starts": 0
+    },
+    {
+      "kind": "validate",
+      "iid": 1,
+      "phase": "restart",
+      "wall": 9938235,
+      "profile": {
+        "validate": 8382449,
+        "rows": 17,
+        "bytes": 28714
+      },
+      "rss": 104460,
+      "rows": 17,
+      "tails": 0,
+      "starts": 0
+    },
+    {
+      "kind": "validate",
+      "iid": 1,
+      "phase": "restart",
+      "wall": 16658819,
+      "profile": {
+        "validate": 13477523,
+        "rows": 17,
+        "bytes": 28714
+      },
+      "rss": 104460,
+      "rows": 17,
+      "tails": 0,
+      "starts": 0
+    },
+    {
+      "kind": "validate",
+      "iid": 1,
+      "phase": "restart",
+      "wall": 17676884,
+      "profile": {
+        "validate": 15943932,
+        "rows": 17,
+        "bytes": 28714
+      },
+      "rss": 104460,
+      "rows": 17,
+      "tails": 0,
+      "starts": 0
+    },
+    {
+      "kind": "validate",
+      "iid": 1,
+      "phase": "restart",
+      "wall": 20403245,
+      "profile": {
+        "validate": 17500468,
+        "rows": 17,
+        "bytes": 28714
+      },
+      "rss": 104460,
+      "rows": 17,
+      "tails": 0,
+      "starts": 0
+    },
+    {
+      "kind": "validate",
+      "iid": 1,
+      "phase": "restart",
+      "wall": 7192435,
+      "profile": {
+        "validate": 6083082,
+        "rows": 17,
+        "bytes": 28714
+      },
+      "rss": 104460,
+      "rows": 17,
+      "tails": 0,
+      "starts": 0
+    },
+    {
+      "kind": "validate",
+      "iid": 1,
+      "phase": "restart",
+      "wall": 6089312,
+      "profile": {
+        "validate": 4771004,
+        "rows": 17,
+        "bytes": 28714
+      },
+      "rss": 104460,
+      "rows": 17,
+      "tails": 0,
+      "starts": 0
+    },
+    {
+      "kind": "validate",
+      "iid": 1,
+      "phase": "restart",
+      "wall": 7987274,
+      "profile": {
+        "validate": 7216622,
+        "rows": 17,
+        "bytes": 28714
+      },
+      "rss": 104460,
+      "rows": 17,
+      "tails": 0,
+      "starts": 0
+    },
+    {
+      "kind": "validate",
+      "iid": 1,
+      "phase": "restart",
+      "wall": 7135981,
+      "profile": {
+        "validate": 5806675,
+        "rows": 17,
+        "bytes": 28714
+      },
+      "rss": 104460,
+      "rows": 17,
+      "tails": 0,
+      "starts": 0
+    },
+    {
+      "kind": "validate",
+      "iid": 1,
+      "phase": "restart",
+      "wall": 15367552,
+      "profile": {
+        "validate": 13927601,
+        "rows": 17,
+        "bytes": 28714
+      },
+      "rss": 104460,
+      "rows": 17,
+      "tails": 0,
+      "starts": 0
+    },
+    {
+      "kind": "validate",
+      "iid": 1,
+      "phase": "restart",
+      "wall": 6009251,
+      "profile": {
+        "validate": 4994361,
+        "rows": 17,
+        "bytes": 28714
+      },
+      "rss": 104460,
+      "rows": 17,
+      "tails": 0,
+      "starts": 0
+    },
+    {
+      "kind": "validate",
+      "iid": 1,
+      "phase": "restart",
+      "wall": 12816445,
+      "profile": {
+        "validate": 11145125,
+        "rows": 17,
+        "bytes": 28714
+      },
+      "rss": 104460,
+      "rows": 17,
+      "tails": 0,
+      "starts": 0
+    },
+    {
+      "kind": "validate",
+      "iid": 1,
+      "phase": "restart",
+      "wall": 8955935,
+      "profile": {
+        "validate": 7041277,
+        "rows": 17,
+        "bytes": 28714
+      },
+      "rss": 104460,
+      "rows": 17,
+      "tails": 0,
+      "starts": 0
+    },
+    {
+      "kind": "validate",
+      "iid": 1,
+      "phase": "restart",
+      "wall": 10065648,
+      "profile": {
+        "validate": 9042846,
+        "rows": 17,
+        "bytes": 28714
+      },
+      "rss": 104460,
+      "rows": 17,
+      "tails": 0,
+      "starts": 0
+    },
+    {
+      "kind": "validate",
+      "iid": 1,
+      "phase": "restart",
+      "wall": 14726836,
+      "profile": {
+        "validate": 12395541,
+        "rows": 17,
+        "bytes": 28714
+      },
+      "rss": 104460,
+      "rows": 17,
+      "tails": 0,
+      "starts": 0
+    },
+    {
+      "kind": "validate",
+      "iid": 1,
+      "phase": "restart",
+      "wall": 14208194,
+      "profile": {
+        "validate": 13011540,
+        "rows": 17,
+        "bytes": 28714
+      },
+      "rss": 104460,
+      "rows": 17,
+      "tails": 0,
+      "starts": 0
+    },
+    {
+      "kind": "validate",
+      "iid": 1,
+      "phase": "restart",
+      "wall": 25536004,
+      "profile": {
+        "validate": 23290038,
+        "rows": 17,
+        "bytes": 28714
+      },
+      "rss": 104460,
+      "rows": 17,
+      "tails": 0,
+      "starts": 0
+    },
+    {
+      "kind": "validate",
+      "iid": 1,
+      "phase": "restart",
+      "wall": 8429580,
+      "profile": {
+        "validate": 7263633,
+        "rows": 17,
+        "bytes": 28714
+      },
+      "rss": 104460,
+      "rows": 17,
+      "tails": 0,
+      "starts": 0
+    },
+    {
+      "kind": "validate",
+      "iid": 1,
+      "phase": "restart",
+      "wall": 7055949,
+      "profile": {
+        "validate": 6012086,
+        "rows": 17,
+        "bytes": 28714
+      },
+      "rss": 104460,
+      "rows": 17,
+      "tails": 0,
+      "starts": 0
+    },
+    {
+      "kind": "validate",
+      "iid": 1,
+      "phase": "restart",
+      "wall": 23950765,
+      "profile": {
+        "validate": 22512456,
+        "rows": 17,
+        "bytes": 28714
+      },
+      "rss": 104460,
+      "rows": 17,
+      "tails": 0,
+      "starts": 0
+    },
+    {
+      "kind": "validate",
+      "iid": 1,
+      "phase": "restart",
+      "wall": 18705535,
+      "profile": {
+        "validate": 15602486,
+        "rows": 17,
+        "bytes": 28764
+      },
+      "rss": 104460,
+      "rows": 17,
+      "tails": 0,
+      "starts": 0
+    },
+    {
+      "kind": "validate",
+      "iid": 1,
+      "phase": "restart",
+      "wall": 20464888,
+      "profile": {
+        "validate": 18547307,
+        "rows": 17,
+        "bytes": 28714
+      },
+      "rss": 104460,
+      "rows": 17,
+      "tails": 0,
+      "starts": 0
+    },
+    {
+      "kind": "validate",
+      "iid": 1,
+      "phase": "restart",
+      "wall": 50401369,
+      "profile": {
+        "validate": 41300676,
+        "rows": 17,
+        "bytes": 28714
+      },
+      "rss": 104460,
+      "rows": 17,
+      "tails": 0,
+      "starts": 0
+    },
+    {
+      "kind": "validate",
+      "iid": 1,
+      "phase": "restart",
+      "wall": 21896407,
+      "profile": {
+        "validate": 18302699,
+        "rows": 17,
+        "bytes": 28714
+      },
+      "rss": 104460,
+      "rows": 17,
+      "tails": 0,
+      "starts": 0
+    },
+    {
+      "kind": "validate",
+      "iid": 1,
+      "phase": "restart",
+      "wall": 11715625,
+      "profile": {
+        "validate": 9405863,
+        "rows": 17,
+        "bytes": 28714
+      },
+      "rss": 104460,
+      "rows": 17,
+      "tails": 0,
+      "starts": 0
+    },
+    {
+      "kind": "validate",
+      "iid": 1,
+      "phase": "restart",
+      "wall": 13582511,
+      "profile": {
+        "validate": 11722546,
+        "rows": 17,
+        "bytes": 28714
+      },
+      "rss": 104460,
+      "rows": 17,
+      "tails": 0,
+      "starts": 0
+    },
+    {
+      "kind": "validate",
+      "iid": 1,
+      "phase": "restart",
+      "wall": 34741426,
+      "profile": {
+        "validate": 32683512,
+        "rows": 17,
+        "bytes": 28714
+      },
+      "rss": 104460,
+      "rows": 17,
+      "tails": 0,
+      "starts": 0
+    },
+    {
+      "kind": "validate",
+      "iid": 1,
+      "phase": "restart",
+      "wall": 74474317,
+      "profile": {
+        "validate": 68536624,
+        "rows": 17,
+        "bytes": 28714
+      },
+      "rss": 104460,
+      "rows": 17,
+      "tails": 0,
+      "starts": 0
+    },
+    {
+      "kind": "validate",
+      "iid": 1,
+      "phase": "restart",
+      "wall": 17644836,
+      "profile": {
+        "validate": 13749453,
+        "rows": 17,
+        "bytes": 28714
+      },
+      "rss": 104460,
+      "rows": 17,
+      "tails": 0,
+      "starts": 0
+    },
+    {
+      "kind": "validate",
+      "iid": 1,
+      "phase": "restart",
+      "wall": 11879933,
+      "profile": {
+        "validate": 8993381,
+        "rows": 17,
+        "bytes": 28714
+      },
+      "rss": 104460,
+      "rows": 17,
+      "tails": 0,
+      "starts": 0
+    },
+    {
+      "kind": "validate",
+      "iid": 1,
+      "phase": "restart",
+      "wall": 20887725,
+      "profile": {
+        "validate": 18505764,
+        "rows": 17,
+        "bytes": 28714
+      },
+      "rss": 104460,
+      "rows": 17,
+      "tails": 0,
+      "starts": 0
+    },
+    {
+      "kind": "validate",
+      "iid": 1,
+      "phase": "restart",
+      "wall": 39013397,
+      "profile": {
+        "validate": 30931231,
+        "rows": 17,
+        "bytes": 28714
+      },
+      "rss": 104460,
+      "rows": 17,
+      "tails": 0,
+      "starts": 0
+    },
+    {
+      "kind": "validate",
+      "iid": 1,
+      "phase": "restart",
+      "wall": 27224061,
+      "profile": {
+        "validate": 22121997,
+        "rows": 17,
+        "bytes": 28714
+      },
+      "rss": 104460,
+      "rows": 17,
+      "tails": 0,
+      "starts": 0
+    },
+    {
+      "kind": "validate",
+      "iid": 1,
+      "phase": "restart",
+      "wall": 41512034,
+      "profile": {
+        "validate": 39461913,
+        "rows": 17,
+        "bytes": 28714
+      },
+      "rss": 104460,
+      "rows": 17,
+      "tails": 0,
+      "starts": 0
+    },
+    {
+      "kind": "validate",
+      "iid": 1,
+      "phase": "restart",
+      "wall": 20961907,
+      "profile": {
+        "validate": 17844638,
+        "rows": 17,
+        "bytes": 28714
+      },
+      "rss": 104460,
+      "rows": 17,
+      "tails": 0,
+      "starts": 0
+    },
+    {
+      "kind": "validate",
+      "iid": 1,
+      "phase": "restart",
+      "wall": 44000667,
+      "profile": {
+        "validate": 38606703,
+        "rows": 17,
+        "bytes": 28714
+      },
+      "rss": 104460,
+      "rows": 17,
+      "tails": 0,
+      "starts": 0
+    },
+    {
+      "kind": "validate",
+      "iid": 1,
+      "phase": "restart",
+      "wall": 21706550,
+      "profile": {
+        "validate": 18148575,
+        "rows": 17,
+        "bytes": 28714
+      },
+      "rss": 104460,
+      "rows": 17,
+      "tails": 0,
+      "starts": 0
+    },
+    {
+      "kind": "validate",
+      "iid": 1,
+      "phase": "restart",
+      "wall": 13056958,
+      "profile": {
+        "validate": 10644951,
+        "rows": 17,
+        "bytes": 28714
+      },
+      "rss": 104460,
+      "rows": 17,
+      "tails": 0,
+      "starts": 0
+    },
+    {
+      "kind": "validate",
+      "iid": 1,
+      "phase": "restart",
+      "wall": 21235851,
+      "profile": {
+        "validate": 16620250,
+        "rows": 17,
+        "bytes": 28714
+      },
+      "rss": 104460,
+      "rows": 17,
+      "tails": 0,
+      "starts": 0
+    },
+    {
+      "kind": "validate",
+      "iid": 1,
+      "phase": "restart",
+      "wall": 13516611,
+      "profile": {
+        "validate": 11293549,
+        "rows": 17,
+        "bytes": 28714
+      },
+      "rss": 104460,
+      "rows": 17,
+      "tails": 0,
+      "starts": 0
+    },
+    {
+      "kind": "validate",
+      "iid": 1,
+      "phase": "restart",
+      "wall": 15436977,
+      "profile": {
+        "validate": 12539038,
+        "rows": 17,
+        "bytes": 28714
+      },
+      "rss": 104460,
+      "rows": 17,
+      "tails": 0,
+      "starts": 0
+    },
+    {
+      "kind": "validate",
+      "iid": 1,
+      "phase": "restart",
+      "wall": 12194197,
+      "profile": {
+        "validate": 10166710,
+        "rows": 17,
+        "bytes": 28714
+      },
+      "rss": 104460,
+      "rows": 17,
+      "tails": 0,
+      "starts": 0
+    },
+    {
+      "kind": "validate",
+      "iid": 1,
+      "phase": "restart",
+      "wall": 25024123,
+      "profile": {
+        "validate": 22774701,
+        "rows": 17,
+        "bytes": 28714
+      },
+      "rss": 104460,
+      "rows": 17,
+      "tails": 0,
+      "starts": 0
+    },
+    {
+      "kind": "validate",
+      "iid": 1,
+      "phase": "restart",
+      "wall": 32308217,
+      "profile": {
+        "validate": 23942301,
+        "rows": 17,
+        "bytes": 28714
+      },
+      "rss": 104460,
+      "rows": 17,
+      "tails": 0,
+      "starts": 0
+    },
+    {
+      "kind": "validate",
+      "iid": 1,
+      "phase": "restart",
+      "wall": 10306801,
+      "profile": {
+        "validate": 8193165,
+        "rows": 17,
+        "bytes": 28714
+      },
+      "rss": 104460,
+      "rows": 17,
+      "tails": 0,
+      "starts": 0
+    },
+    {
+      "kind": "validate",
+      "iid": 1,
+      "phase": "restart",
+      "wall": 35983658,
+      "profile": {
+        "validate": 29518219,
+        "rows": 17,
+        "bytes": 28714
+      },
+      "rss": 104460,
+      "rows": 17,
+      "tails": 0,
+      "starts": 0
+    },
+    {
+      "kind": "validate",
+      "iid": 1,
+      "phase": "restart",
+      "wall": 14966157,
+      "profile": {
+        "validate": 12396472,
+        "rows": 17,
+        "bytes": 28714
+      },
+      "rss": 104460,
+      "rows": 17,
+      "tails": 0,
+      "starts": 0
+    },
+    {
+      "kind": "validate",
+      "iid": 1,
+      "phase": "restart",
+      "wall": 15195212,
+      "profile": {
+        "validate": 12499608,
+        "rows": 17,
+        "bytes": 28718
+      },
+      "rss": 104460,
+      "rows": 17,
+      "tails": 0,
+      "starts": 0
+    },
+    {
+      "kind": "validate",
+      "iid": 1,
+      "phase": "restart",
+      "wall": 28311409,
+      "profile": {
+        "validate": 24123595,
+        "rows": 17,
+        "bytes": 28731
+      },
+      "rss": 104460,
+      "rows": 17,
+      "tails": 0,
+      "starts": 0
+    },
+    {
+      "kind": "validate",
+      "iid": 1,
+      "phase": "restart",
+      "wall": 11586091,
+      "profile": {
+        "validate": 9284780,
+        "rows": 17,
+        "bytes": 28731
+      },
+      "rss": 104460,
+      "rows": 17,
+      "tails": 0,
+      "starts": 0
+    },
+    {
+      "kind": "validate",
+      "iid": 1,
+      "phase": "restart",
+      "wall": 15250456,
+      "profile": {
+        "validate": 13576702,
+        "rows": 17,
+        "bytes": 28731
+      },
+      "rss": 104460,
+      "rows": 17,
+      "tails": 0,
+      "starts": 0
+    },
+    {
+      "kind": "validate",
+      "iid": 1,
+      "phase": "restart",
+      "wall": 11717649,
+      "profile": {
+        "validate": 9729491,
+        "rows": 17,
+        "bytes": 28731
+      },
+      "rss": 104460,
+      "rows": 17,
+      "tails": 0,
+      "starts": 0
+    },
+    {
+      "kind": "validate",
+      "iid": 1,
+      "phase": "restart",
+      "wall": 16225597,
+      "profile": {
+        "validate": 11692531,
+        "rows": 17,
+        "bytes": 28768
+      },
+      "rss": 104460,
+      "rows": 17,
+      "tails": 0,
+      "starts": 0
+    },
+    {
+      "kind": "init",
+      "iid": 1,
+      "phase": "restart",
+      "wall": 2520731,
+      "profile": {
+        "init": 374366393,
+        "open": 0,
+        "validate": 0,
+        "rows": 0,
+        "tails": 0,
+        "tailNs": 0,
+        "starts": 1
+      },
+      "rss": 104460,
+      "rows": 0,
+      "tails": 0,
+      "starts": 0,
+      "head": {
+        "index": 1088,
+        "digest": "278877c573ea898ad98a6adce3066f4c3ec69aa95927cb1a8a123e60064ee8e0",
+        "state": "bf3a29c9e2456dc99401d020daac7fe665029d490dc6e3449e4bbcf9c0de579c"
+      },
+      "cache": {
+        "checkpointBytes": 1100,
+        "tailBytes": 0
+      }
+    }
+  ],
+  "private113_exact": false
+}

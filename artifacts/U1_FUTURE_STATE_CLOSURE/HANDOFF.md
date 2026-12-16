@@ -1,5 +1,7 @@
 # 当前交接：ASM 系统详细设计（2026-12-15）
 
+**2026-12-16 A M2-T2授权** [同域非空前缀、二次中断及真实后继验收](../D09_M2/tail_continuation/PROTOCOL.md)。依据工程侧独立复算eec275d0，原M2/T不变；限M1原19单元，零自然拍，D签批仍待，不批准替换、部署、CI或扩大窗口。
+
 **2026-12-16 A M2-T交D** [隔离候选实测](../D09_M2/tail_candidate/RESULT.md) · [协议](../D09_M2/tail_candidate/PROTOCOL.md) · [结果](../D09_M2/tail_candidate/result.json)。原M2不改，实际首单元三发布断点及9负例；完整尾保持暂存原件并通过原journal一次认证重演后恢复确认，回执与M1一致，重启READY。D绑定原M2 e9c0e56f、经理补验24dffa22及本提交增量，复算原协议及M2-T，审查非空前缀、Q+/实际观察、权威水位、保留目录、rename/fsync二次中断等边界；未授权扩大科学窗口。A据独立D结论裁决是否替换并进入长历史认证与有界存储；经理结果不是D签批。I1/I2未过、9a有界、9b/10未过，CI、部署、自然演化暂停。
 
 **2026-12-16 A M2补验交D** [结果](../D09_M2/manager_review/RESULT.md) · [事务断点](../D09_M2/manager_review/transactions.json) · [发布断点](../D09_M2/manager_review/publication.json)。受审原候选e9c0e56f不改。A同域实测6个提交断点、1个worker失效、3个发布断点；完整发布尾因残留inflight仍不能确认。D先独立核M2原性能与等价证据，再检查本轮真实断点及是否需完整尾认证接续；不得跳过必需观察/Q+/全链认证或自动删除未知暂存。A按D裁决最小修订，部分发布及身份不一致须锁停。经理补验不构成D PASS；无M3扩大窗口、无CI/自然运行/部署授权。

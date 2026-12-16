@@ -1,0 +1,162 @@
+{
+  "scope": "M1_SYNTHETIC_ONLY",
+  "input_head": "77759e29454b1fa457cb740758b1dc41203fdcee",
+  "m1_evidence": "407b19f738967f8f684b1418c1b502ffbd72da97",
+  "bridge_files": 614,
+  "bridge_manifest": "73a0594d50957b4791622e2223f2a52ec9038881d79846bd2b7ffd81bc19d149",
+  "bridge_run": 49693802195,
+  "arms": {
+    "baseline": {
+      "seconds": 95.57635730499999,
+      "operations": 227,
+      "worker_totals": {
+        "init": 46497532057,
+        "open": 5696194335,
+        "validate": 14799477506,
+        "side": 1598018514,
+        "core": 1256873407,
+        "rows": 15284,
+        "tails": 137,
+        "starts": 439,
+        "wall": 82446270290
+      },
+      "python_ns": {
+        "history": 2349537483,
+        "authenticate": 2326252184,
+        "confirm": 1845436219,
+        "observation": 4231688532
+      },
+      "python_counts": {
+        "history": 442,
+        "authenticate": 136,
+        "confirm": 140,
+        "observation": 15249
+      },
+      "python": "3.13.5",
+      "node": "v22.16.0",
+      "driver_max_rss_kib": 127096,
+      "worker_max_rss_kib": 127096,
+      "verified_sha256": "91b0f45f651bbe0a1e6473805e93cb404a9a617968eee9236f69132f9f53e899",
+      "raw_sha256": {
+        "profile.json": "0d9c6a13d207c08fe405a790653ee6af7624c768677ad6a80f34a972109b0b28",
+        "measured.json": "4acc9a627d07151e32be515e566d34703371a71236b2478d47bb13d503b63742"
+      }
+    },
+    "resident": {
+      "seconds": 13.394105251000042,
+      "operations": 227,
+      "worker_totals": {
+        "init": 587412916,
+        "open": 51923366,
+        "validate": 135599273,
+        "side": 1384029679,
+        "core": 695276970,
+        "rows": 188,
+        "tails": 1,
+        "starts": 6,
+        "wall": 3133582525
+      },
+      "python_ns": {
+        "history": 2064975873,
+        "stage_prepare": 17369589,
+        "authenticate": 2108991636,
+        "confirm": 1681785323,
+        "observation": 3945584313
+      },
+      "python_counts": {
+        "history": 442,
+        "stage_prepare": 6,
+        "authenticate": 136,
+        "confirm": 140,
+        "observation": 15249
+      },
+      "python": "3.13.5",
+      "node": "v22.16.0",
+      "driver_max_rss_kib": 126832,
+      "worker_max_rss_kib": 124648,
+      "verified_sha256": "91b0f45f651bbe0a1e6473805e93cb404a9a617968eee9236f69132f9f53e899",
+      "raw_sha256": {
+        "profile.json": "b809ec1e21e0219641d66886c09bb0ec5e1243847ce2ea0f05ade091f54a0d08",
+        "measured.json": "58848adcd83d3824e4ae7d1130adccba8a2780fd341aae9b3d6741569d28264d"
+      }
+    }
+  },
+  "faults": {
+    "scope": "same_history_completed_copy",
+    "additional_machine_units": 0,
+    "tests": {
+      "worker_sigkill_reopen": {
+        "reloaded": 68,
+        "same_token": true
+      },
+      "root_tamper": "wrong root",
+      "missing_observation": "OBSERVATION_INCOMPLETE",
+      "observation_tamper": "OBSERVATION_INCOMPLETE",
+      "archive_truncated": "Compressed file ended before the end-of-stream marker was reached",
+      "residual_stage": "PRESERVED_STAGE",
+      "cache_disagreement": "cached prefix disagreement",
+      "conflict_lock": "incomplete",
+      "conflict_persistent": true
+    }
+  },
+  "independent_review": "PENDING",
+  "natural_units": 0,
+  "equality": {
+    "scope": "M1_SYNTHETIC_ONLY",
+    "units": 68,
+    "observations": 68,
+    "segments": [
+      {
+        "file": "000000000001-000000000017.jsonl.gz",
+        "raw": "b499ac344916f38f8ee9413fd93799c55c6d95cc9769cc7564b1dc975489c3db",
+        "stored_equal": true
+      },
+      {
+        "file": "000000000018-000000000034.jsonl.gz",
+        "raw": "2ee0fb5a1fb5efd52a20eeb3ec9f7495ef804a09efad1a94a16ba258d79c5cbc",
+        "stored_equal": true
+      },
+      {
+        "file": "000000000035-000000000051.jsonl.gz",
+        "raw": "182dc9bf89fd5274c6c3c3736b3c172bfda76169eb9dc25364b6924cadf3b7ed",
+        "stored_equal": true
+      },
+      {
+        "file": "000000000052-000000000068.jsonl.gz",
+        "raw": "2a5b765e0820ef10593bc024ea4e4758be0e494f8a46f26c19692a8e603ce9a2",
+        "stored_equal": true
+      }
+    ],
+    "tables": {
+      "runs": 1,
+      "units": 69,
+      "archives": 5,
+      "obs": 68,
+      "conflicts": 0,
+      "requests": 140,
+      "issued": 68
+    },
+    "operations": 227,
+    "csvs": {
+      "events.csv": "78b9d34eaa12d9d4cab32b0a3e0ff8755dc9e7e39f3cb83c3861fb40e98684ed",
+      "links.csv": "680425941d887ba9062f1046c13efb85aea5f8d44add120da4f71782b9189335",
+      "matrix.csv": "74ff69d7f0ed43a6cec1829913ed8908e0bdaf6d1ff4000a8580e8f6d97bd8b8"
+    },
+    "final": {
+      "token": {
+        "u": 68,
+        "a": 68,
+        "v": 140,
+        "unit": "71a8be8dd3f1a37d4abeb560481d9145d4380eda8c6b5cafd59b2a8991e213da",
+        "archive": "122b69f4bb4832140f223997c84fe14736b1544faa57cfbbecd0f2f4a7d12043",
+        "locked": false
+      },
+      "status": "BUDGET_END"
+    },
+    "db_storage_equal": false
+  },
+  "speedup": 7.135703021137898,
+  "wall_reduction": 0.8598596386315788,
+  "raw_timing_sha256": "c151d3e8c8da635069123616536a4e6a284b37998d06d9bf7002aba844834df0",
+  "raw_timing_gzip_sha256": "19cbb0fb81a247407a01d3d44e0516717f330559a6c5d6d098b5f1dc8c4799c7"
+}

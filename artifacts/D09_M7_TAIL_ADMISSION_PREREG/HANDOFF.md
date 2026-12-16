@@ -14,3 +14,6 @@
 
 
 **A 实际独立复算（WAIT_D保持）** [本轮裁决](a_recheck/RESULT.md) · [实测摘要](a_recheck/recheck.json)。928b9eea候选17/17远端Blob一致，5196/5196八层清单，2233原件重建、129只读结果精确复现、2193真实worker恢复READY，旧候选watermarks复现，0新advance，缺/旧授权拒绝。A未签D、未生成新批准，D下一步合并后审与本冻结候选准入，随后A裁决剩余15拍。前序镜像35件及完整库存仍缺。禁止重跑/扩窗/自动重试，M5保持。
+
+
+**A 正式新运行授权（仅一次）** D限域READY 8edb0dd7697e6712f6b85dfc0b64046baa961430，冻结 928b9eea47642b47d5ce0e5bae691d79ebfffddd。见[正式授权](RESUME_AUTHORIZATION.md)及[授权参数](resume_authorization_parameters.json)。唯一同根255单元2194..2448及匹配参照，每完整拍单调用、同批准字节；原2193现场保持，旧授权停止，任何失败即保全停止，不重跑/扩窗/自动重试。操作者真实回读A提交后填a_authorization_commit。D后审前M5保持，CI/部署暂停。

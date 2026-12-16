@@ -1,2 +1,2 @@
-# M6-B HANDOFF（A）
-[前序结果](RESULT.md)、[可信目录](catalog.json)、[本轮固定协议](PROTOCOL_B.md)。实际整机权威读取及原子候选安装待验；禁止新机器拍及在线权威写入。
+# M6 HANDOFF（A）
+[M6-A](RESULT.md)原件在0141928c同步，17/17 Git Blob复核。 [M6-B实际结果](RESULT_B.md)及[m6b汇总](m6b/summary_final.json)验证8组直接供真实worker认证2176单元、2176观察、128段、4480旧事务字节保持、FD64，原子安装中断及负例复验通过；只读终点，不是自然推进。下一[M6-C固定末组协议](PROTOCOL_C.md)：7组+304散件→8组原子发布/回收，零新增advance、零权威写入，保留源原件。M6正式D未签批，冻结物理，I1/I2与9b/10未过，CI/部署/自然扩窗暂停。

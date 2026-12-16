@@ -1,2 +1,2 @@
 # M5-ORIGIN128 HANDOFF（A）
-[协议](PROTOCOL.md)按5a793adf；[实际结果](RESULT.md)、[完整复核](audit.json)、[运行汇总](summary.json)、[前缀校验](prefix.json)。累计128拍U=A=2176/v4480。d9492f6d已同步原始2350增量文件；[A远端身份核验](REMOTE_IDENTITY.json)实测原名解压哈希2350/2350、旧前缀2309/2309，独立Git子树与远端完全一致，旧权威键及2240回执保持。远端原件关口闭合，正式D仍缺，状态WAIT_D。D审计绑定62be8c1b及d9492f6d，核对工程扩容及原件、恢复/观察/资源，不以A核验冒充D。停止重跑与扩窗；D通过后A才裁决长程历史归档/认证构造与固定自然窗口。Bridge39 doctor PASS，但旧§230发现范围不含当前D09，PLAN未完成且machineReady=false，不能用旧自动发现当当前依赖闭包。冻结物理，I1/I2未过，9a有界、9b/10未过，CI/部署暂停。
+正式收口：[D独立复审](../../science/D09_M5/AUDIT.md) 080a0adf LIMITED ACCEPTANCE无阻断；[结果](RESULT.md)、[原件](REMOTE_IDENTITY.json)均保留。停止重复128拍；下一[M6协议](../D09_M6_PACK16/PROTOCOL.md)固定原终点零推进。冻结物理，I1/I2与9b/10未过。

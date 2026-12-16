@@ -20,3 +20,6 @@
 
 
 **A M7-T-C 实际运行STOPPED（新授权结束）** [结果](live131_stopped/result.json) · [裁决](live131_stopped/RESULT.md) · [原件清单](live131_stopped/RAW_SHA256SUMS)。130完整2210/v4550，131宿主中断U2227/A2210/v4583，34新unit/34原始观察/33确认；第2227观察未确认、131未归档、IN_PROGRESS保留。原2233及4515事务保持，2325精确重建。c5ae688e停止，不重试或删除marker，不重算；D独立后审并审查D05合法尾部处置，A再裁决。离线CORE完整，远端镜像未齐，M5保持，冻结物理、CI/部署暂停。
+
+
+**A M7-T-D 实际尾部只读资格（WAIT_D）** [结果](m7td/qualification.json) · [裁决](m7td/RESULT.md) · [协议](m7td/PROTOCOL.md) · [恢复候选](m7td/close_tail.py)。实际U2227/A2210/v4583，34原观察（含2227）经原微动作核验通过，17原unit候选段摘要固定；2325原件不变，0新增推进/0权威事务。下一D独立后审131及候选准入，通过后A另行授权仅补观察和归档两事务达2227/v4585。旧授权停止，不重跑、无新advance。M5保持，冻结物理、CI/部署暂停。

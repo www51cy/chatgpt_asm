@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/mnt/data/m7td/close_tail.py", line 62, in <module>
+    if __name__=='__main__':main(*(Path(x).resolve() for x in sys.argv[1:]))
+                            ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/m7td/close_tail.py", line 28, in main
+    ah=gate(approval);need(not work.exists() and not work.is_relative_to(source) and not source.is_relative_to(work),'fresh distinct work')
+  File "/mnt/data/m7td/close_tail.py", line 16, in gate
+    need(path.is_file(),'NO_NEW_RECOVERY_AUTHORIZATION');a=json.loads(path.read_bytes());here=Path(__file__).resolve().parent
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/m7td/close_tail.py", line 12, in need
+    if not b:raise ValueError(s)
+             ^^^^^^^^^^^^^^^^^^^
+ValueError: NO_NEW_RECOVERY_AUTHORIZATION

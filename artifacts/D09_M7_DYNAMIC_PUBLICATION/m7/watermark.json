@@ -1,0 +1,105 @@
+{
+  "status": "HISTORICAL_WATERMARK_FIXTURE_PASS",
+  "first": {
+    "record": {
+      "schema": "ASM-DYNAMIC-PUBLICATION-v1",
+      "group": 3,
+      "prior": "706d6d428be8d1c45730c388ff8a59a0bc3a6be0902db7c3b21f74a6e0aff03a",
+      "run_sha256": "81600084048298c719faa44aa27f79ab34cccb2aa99d1d28c88c85b89a13d26f",
+      "root": "a13d7ab292472a052714c68fcac44728dc0649da00778eabc036463579219636",
+      "first": {
+        "index": 816,
+        "digest": "d174d504b84e18c977af709a66ec35c82a0c404412653934a913c4103ac48ca4",
+        "state": "0657a612690bd7472cf6e44d896027b98706b32c2b51917899e19ca664d1e7a7",
+        "manifest": "a343a3357a7358501e8410712dd76d59052992610bf7c8d572400fefb668c7b4"
+      },
+      "last": {
+        "index": 1088,
+        "digest": "278877c573ea898ad98a6adce3066f4c3ec69aa95927cb1a8a123e60064ee8e0",
+        "state": "bf3a29c9e2456dc99401d020daac7fe665029d490dc6e3449e4bbcf9c0de579c",
+        "manifest": "c4cdd543d1c3d20c6940e0b473a14fffa91b44182a884063933f42a703d71808"
+      },
+      "confirmed": {
+        "a": 1088,
+        "u": 1088,
+        "v": 2240
+      },
+      "pack_sha256": "95740a6d38266872f3373b5425ed368a4f5949166f3da7e020543f5500c2e616",
+      "index_sha256": "234a0f5599c307b9391766b605d7e5578dcf64f2399bd7327bfeb4599689a1a7",
+      "bytes": 28678261,
+      "observations": 272,
+      "units": 272,
+      "segments": 16
+    },
+    "commit_sha256": "7bb77115e589ec9860bb4eec742c5f331bbbd2e2a4a933c7086c998de4bfb03a",
+    "removed": 304,
+    "remaining": 0,
+    "new_machine_advances": 0
+  },
+  "second": {
+    "record": {
+      "schema": "ASM-DYNAMIC-PUBLICATION-v1",
+      "group": 4,
+      "prior": "7bb77115e589ec9860bb4eec742c5f331bbbd2e2a4a933c7086c998de4bfb03a",
+      "run_sha256": "81600084048298c719faa44aa27f79ab34cccb2aa99d1d28c88c85b89a13d26f",
+      "root": "a13d7ab292472a052714c68fcac44728dc0649da00778eabc036463579219636",
+      "first": {
+        "index": 1088,
+        "digest": "278877c573ea898ad98a6adce3066f4c3ec69aa95927cb1a8a123e60064ee8e0",
+        "state": "bf3a29c9e2456dc99401d020daac7fe665029d490dc6e3449e4bbcf9c0de579c",
+        "manifest": "c4cdd543d1c3d20c6940e0b473a14fffa91b44182a884063933f42a703d71808"
+      },
+      "last": {
+        "index": 1360,
+        "digest": "df02225b8e6ba4681412938a915c3cf2a074368b64d2be2b21e165dfb69eb0b7",
+        "state": "dabc59fe294a3edf29db2dfa9ab3dbd15cc2efc73a86b4c22609c60876400244",
+        "manifest": "a118d967e3dd1a30ca83e24250f21e6d8f2f9cd759481a53746d57c1eec1f079"
+      },
+      "confirmed": {
+        "a": 2176,
+        "u": 2176,
+        "v": 4480
+      },
+      "pack_sha256": "30f25bbe67e52c31392dc1ba7650df4fe1c172c4204c921b0ef6e0a71f17beb6",
+      "index_sha256": "dd326ce34279c3d5afe5f3a226b54f98f11c0dad6486ab1676d8ab1d1d8e82d1",
+      "bytes": 28675390,
+      "observations": 272,
+      "units": 272,
+      "segments": 16
+    },
+    "commit_sha256": "7a9b13c36f2460561a947deb6fd6d92f00cb715f5bf8f2a332064ee9d5990c0f",
+    "removed": 304,
+    "remaining": 0,
+    "new_machine_advances": 0
+  },
+  "old_commit_unchanged": true,
+  "exact_authority_rows": {
+    "units": [
+      1089,
+      2177
+    ],
+    "archives": [
+      65,
+      129
+    ],
+    "obs": [
+      1088,
+      2176
+    ],
+    "requests": [
+      2240,
+      4480
+    ],
+    "issued": [
+      1088,
+      2176
+    ],
+    "conflicts": [
+      0,
+      0
+    ]
+  },
+  "source_authorities_unchanged": true,
+  "new_machine_advances": 0,
+  "scope": "Transplant already-confirmed M4-to-M5 extension on a copied ledger; no online runtime, no new natural history"
+}

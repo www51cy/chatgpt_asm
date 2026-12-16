@@ -1,0 +1,111 @@
+{
+  "status": "FIXTURE_DYNAMIC_COMMIT_PASS",
+  "record": {
+    "schema": "ASM-DYNAMIC-PUBLICATION-v1",
+    "group": 7,
+    "prior": "0d6d0bbaf1715db8f7c6d70964e7fbf37378892d001225bbfada22a4bdabdf5f",
+    "run_sha256": "81600084048298c719faa44aa27f79ab34cccb2aa99d1d28c88c85b89a13d26f",
+    "root": "a13d7ab292472a052714c68fcac44728dc0649da00778eabc036463579219636",
+    "first": {
+      "index": 1904,
+      "digest": "f9a298835b47e9daf287f74e5fb1df83048642b88f93b286a2171a4e13bfd5c4",
+      "state": "461a8451e79bf37a30c6afcec6e17f005bd9d7e8c134d65abecf05d54a1207b5",
+      "manifest": "18de6f78d1cc685531fe2b3f129f7cf14d04fdd28457bb97f25870897dad56e6"
+    },
+    "last": {
+      "index": 2176,
+      "digest": "70c4edc3b09c7cad85b0424f0555b8426029376856bb414c78b9406926bce6ee",
+      "state": "219220b48973addb30a2d962581b12c1178beebbe7ca5f0b75b7c4deec391972",
+      "manifest": "30573a2d059effbc32be1d8d0c1ba5bcad707ce013bf90b2485c0551281e22f9"
+    },
+    "confirmed": {
+      "u": 2176,
+      "a": 2176,
+      "v": 4480
+    },
+    "pack_sha256": "10c490ba7438a3d315c8ef30e6343023c4a6304154b512236b7a7a8a03a62bf0",
+    "index_sha256": "9308559429a595e7546932c42b0b976ee371849cbd1b75e28306674ec3075d22",
+    "bytes": 28684059,
+    "observations": 272,
+    "units": 272,
+    "segments": 16
+  },
+  "commit_sha256": "0682a458a080de5359913deda494533ba71911621718af4c3c7e212eed191bba",
+  "cuts": {
+    "stage": {
+      "before": [
+        0,
+        304
+      ],
+      "after": [
+        1,
+        0
+      ],
+      "commit_sha256": "0682a458a080de5359913deda494533ba71911621718af4c3c7e212eed191bba"
+    },
+    "rename": {
+      "before": [
+        0,
+        304
+      ],
+      "after": [
+        1,
+        0
+      ],
+      "commit_sha256": "0682a458a080de5359913deda494533ba71911621718af4c3c7e212eed191bba"
+    },
+    "before_commit": {
+      "before": [
+        0,
+        304
+      ],
+      "after": [
+        1,
+        0
+      ],
+      "commit_sha256": "0682a458a080de5359913deda494533ba71911621718af4c3c7e212eed191bba"
+    },
+    "after_commit": {
+      "before": [
+        1,
+        304
+      ],
+      "after": [
+        1,
+        0
+      ],
+      "commit_sha256": "0682a458a080de5359913deda494533ba71911621718af4c3c7e212eed191bba"
+    },
+    "half": {
+      "before": [
+        1,
+        152
+      ],
+      "after": [
+        1,
+        0
+      ],
+      "commit_sha256": "0682a458a080de5359913deda494533ba71911621718af4c3c7e212eed191bba"
+    }
+  },
+  "negative": {
+    "logical_equivalent_replacement": "published byte identity",
+    "missing_committed_group": "regular pack",
+    "tampered_commit": "commit identity",
+    "conflicting_residual": "duplicate conflict",
+    "precommit_alternate_not_source": "source bytes"
+  },
+  "logical_counts": [
+    2177,
+    2176,
+    129,
+    4480,
+    2176
+  ],
+  "normal_removed": 304,
+  "alternate_pack_sha256": "cfa67c27611f4c84a1d80b83a702195a9d3bf875ac0b240ecc3ae5d109a15170",
+  "source_db_sha256": "a5e78b405bc3c2c98d0f97eb9fff9d0104e10e0b660e04ce04a5a98bdbfb8931",
+  "new_machine_advances": 0,
+  "original_authority_writes": 0,
+  "scope": "historical group 7 fixture only; copied ledger publication table; trusted exclusive local filesystem; no runtime integration or arbitrary rollback protection"
+}

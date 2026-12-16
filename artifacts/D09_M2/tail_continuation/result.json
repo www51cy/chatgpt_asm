@@ -1,0 +1,102 @@
+{
+  "cuts": {
+    "after_fsync": {
+      "receipt_sha256": {
+        "confirmUnit": "4388a52f1cd99845e727e577b282a164ad8b34754e16d970415c7ecb36a94ba4",
+        "observe": "62ec8be368527b103d237b5f046f92d46e5a8fc35e4fcdf5886e2a7cf6cf0390"
+      },
+      "restart_replays": 1,
+      "retained_unchanged": true,
+      "signal": "SIGKILL",
+      "watermarks": [
+        18,
+        17,
+        37
+      ]
+    },
+    "after_rename": {
+      "receipt_sha256": {
+        "confirmUnit": "4388a52f1cd99845e727e577b282a164ad8b34754e16d970415c7ecb36a94ba4",
+        "observe": "62ec8be368527b103d237b5f046f92d46e5a8fc35e4fcdf5886e2a7cf6cf0390"
+      },
+      "restart_replays": 1,
+      "retained_unchanged": true,
+      "signal": "SIGKILL",
+      "watermarks": [
+        18,
+        17,
+        37
+      ]
+    },
+    "before_rename": {
+      "receipt_sha256": {
+        "confirmUnit": "4388a52f1cd99845e727e577b282a164ad8b34754e16d970415c7ecb36a94ba4",
+        "observe": "62ec8be368527b103d237b5f046f92d46e5a8fc35e4fcdf5886e2a7cf6cf0390"
+      },
+      "restart_replays": 1,
+      "retained_unchanged": true,
+      "signal": "SIGKILL",
+      "watermarks": [
+        18,
+        17,
+        37
+      ]
+    }
+  },
+  "explicit_advances": 19,
+  "input": "1572c01e439c71667b9ebf742f1905a866cd1168",
+  "natural_units": 0,
+  "negative": {
+    "corrupt_archive": {
+      "rejected": "Compressed file ended before the end-of-stream marker was reached",
+      "stage_unchanged": true,
+      "watermarks": [
+        17,
+        17,
+        35
+      ]
+    },
+    "missing_prior_observation": {
+      "rejected": "[Errno 2] No such file or directory: '/tmp/m2-t2-def2r1g9/missing_prior_observation/writer/obs/000000000001.unit'",
+      "stage_unchanged": true,
+      "watermarks": [
+        17,
+        17,
+        35
+      ]
+    }
+  },
+  "publication": {
+    "confirmed_prefix": 17,
+    "observation18": "34f82b2061880cf19d055d54c57061bf021fb937e70507ef721371a2f465786a",
+    "prefix_archive_sha256": "176ae01276db9126fbfaf99590573b869cfd7b45f52215ffda1b9e1417430af9",
+    "signal": "SIGKILL",
+    "stage": {
+      "000000000018.unit": "2a3c39d52998efc9e2395c83862925d0d6561db74cea277ba466c8f8d24c18b2",
+      "m1-cycle-18.gz": "32e812689746110fe0e321f2a79a1ed6ae5121d0b14aad0207409912e807dd7e"
+    },
+    "unit18": "2a3c39d52998efc9e2395c83862925d0d6561db74cea277ba466c8f8d24c18b2",
+    "watermarks": [
+      17,
+      17,
+      35
+    ]
+  },
+  "role": "A_NOT_D",
+  "scope": "M1_FIXED_UNITS_1_TO_19",
+  "successor": {
+    "observation_sha256": "8bd13902b8ae301231a623e727deba849f7e8a1322dd563bb492aefa91418363",
+    "receipt_sha256": {
+      "confirmUnit": "6eae05fe73830688645b7e1801327a79c4a6aafa6f85c56d0ba104f670282541",
+      "observe": "fd50764d4f0eaccd3697c4fc99419ed3fb3a46174f9d4c1991e7b8faacceea1e"
+    },
+    "status": "READY",
+    "unit": 19,
+    "unit_sha256": "b4db99c306501f96d6e88af5e7375a27d5b5de41192456651cf6e49e14439768",
+    "watermarks": [
+      19,
+      17,
+      39
+    ]
+  }
+}

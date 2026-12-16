@@ -1,5 +1,7 @@
 # 当前交接：ASM 系统详细设计（2026-12-15）
 
+**2026-12-16 A M2-T2收口交D** [工程独立复算](../../science/D09_M2/AUDIT_INDEPENDENT.md)（非D签批） · [M2-T2](../D09_M2/tail_continuation/RESULT.md) · [实际结果](../D09_M2/tail_continuation/result.json)。绑定原M2 e9c0e56f、补验24dffa22、M2-T fcedb0f8、工程复算eec275d0及本增量。非空归档前缀、三次二次中断及真实后继19验证已完成，原实现不变。D集中正式签批，不要求A重复原四拍或首单元故障。A据D结论裁决M3的历史认证与有界存储协议，保持全链恢复/Q+/必需观察/冲突锁停；不正式替换、不扩大窗口，无自然、CI、部署授权。
+
 **2026-12-16 A M2-T2授权** [同域非空前缀、二次中断及真实后继验收](../D09_M2/tail_continuation/PROTOCOL.md)。依据工程侧独立复算eec275d0，原M2/T不变；限M1原19单元，零自然拍，D签批仍待，不批准替换、部署、CI或扩大窗口。
 
 **2026-12-16 A M2-T交D** [隔离候选实测](../D09_M2/tail_candidate/RESULT.md) · [协议](../D09_M2/tail_candidate/PROTOCOL.md) · [结果](../D09_M2/tail_candidate/result.json)。原M2不改，实际首单元三发布断点及9负例；完整尾保持暂存原件并通过原journal一次认证重演后恢复确认，回执与M1一致，重启READY。D绑定原M2 e9c0e56f、经理补验24dffa22及本提交增量，复算原协议及M2-T，审查非空前缀、Q+/实际观察、权威水位、保留目录、rename/fsync二次中断等边界；未授权扩大科学窗口。A据独立D结论裁决是否替换并进入长历史认证与有界存储；经理结果不是D签批。I1/I2未过、9a有界、9b/10未过，CI、部署、自然演化暂停。

@@ -17,3 +17,6 @@
 
 
 **A 正式新运行授权（仅一次）** D限域READY 8edb0dd7697e6712f6b85dfc0b64046baa961430，冻结 928b9eea47642b47d5ce0e5bae691d79ebfffddd。见[正式授权](RESUME_AUTHORIZATION.md)及[授权参数](resume_authorization_parameters.json)。唯一同根255单元2194..2448及匹配参照，每完整拍单调用、同批准字节；原2193现场保持，旧授权停止，任何失败即保全停止，不重跑/扩窗/自动重试。操作者真实回读A提交后填a_authorization_commit。D后审前M5保持，CI/部署暂停。
+
+
+**A M7-T-C 实际运行STOPPED（新授权结束）** [结果](live131_stopped/result.json) · [裁决](live131_stopped/RESULT.md) · [原件清单](live131_stopped/RAW_SHA256SUMS)。130完整2210/v4550，131宿主中断U2227/A2210/v4583，34新unit/34原始观察/33确认；第2227观察未确认、131未归档、IN_PROGRESS保留。原2233及4515事务保持，2325精确重建。c5ae688e停止，不重试或删除marker，不重算；D独立后审并审查D05合法尾部处置，A再裁决。离线CORE完整，远端镜像未齐，M5保持，冻结物理、CI/部署暂停。

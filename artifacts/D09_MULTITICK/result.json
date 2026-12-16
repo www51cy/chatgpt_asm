@@ -1,0 +1,84 @@
+{
+  "scope": "SYNTHETIC_ONLY",
+  "units": 68,
+  "revisions": 140,
+  "events": 23,
+  "links": 605,
+  "words": 259597,
+  "fields": 12839,
+  "steps": 34812,
+  "actions": 742770,
+  "lifecycle": [
+    [
+      14,
+      "ALLOC",
+      [
+        1,
+        1
+      ]
+    ],
+    [
+      31,
+      "WRITE",
+      [
+        1,
+        1
+      ]
+    ],
+    [
+      42,
+      "AGE",
+      [
+        0,
+        1
+      ]
+    ],
+    [
+      42,
+      "AGE",
+      [
+        1,
+        1
+      ]
+    ],
+    [
+      67,
+      "ALLOC",
+      [
+        0,
+        2
+      ]
+    ]
+  ],
+  "versions": {
+    "run": "m1-cycle",
+    "units": 68,
+    "compared": 18768,
+    "counts": {
+      "ROOT": 184,
+      "INPUT_ATTEMPT": 288,
+      "INPUT_COMMIT": 288,
+      "same_commit": 164,
+      "GATE_READ": 288,
+      "consumed_event_version": 288,
+      "FETCH": 24,
+      "ALLOC": 184,
+      "WRITE_ATTEMPT": 1,
+      "WRITE_COMMIT": 1,
+      "AGE": 184
+    },
+    "sealed_fetch": []
+  },
+  "unitBytes": 116704,
+  "obsBytes": 10552742,
+  "compressedObsBytes": 1580759,
+  "dbBytes": 155648,
+  "plainCoreMs": 326.592981,
+  "observedCoreMs": 1039.400621,
+  "controllerSeconds": 104.34740662299998,
+  "driverKiB": 41884,
+  "workerMaxKiB": 90944,
+  "plainMaxKiB": 71108,
+  "production": 0,
+  "recursion": "OPEN"
+}

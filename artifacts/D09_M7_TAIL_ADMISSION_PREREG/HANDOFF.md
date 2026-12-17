@@ -47,3 +47,6 @@
 
 
 **A M7-T-E实际132拍再次中断（STOPPED，宿主迁移）** [实测](live132_stopped/result.json) · [裁决](live132_stopped/RESULT.md) · [复算](live132_stopped/README.md)。8b47eb77授权停止；U2240/A2227/v4610、13实际单元、12观察确认及2240原obs、17参考（2241..2244仅参考），48原件恢复2359文件。D独立后审后最小中途接续，保留原2240、已有参考及旧marker，剩余208实算单元；停止本聊天宿主整拍正向执行，优先稳定科研主机/Codex并实核资源，D新入口准入后A新授权，不重跑/扩窗/自动重试。远端4/48原件、其余离线DELTA，M5保持。
+
+
+**A 实际2240零推进重开及科研主机交接（WAIT_D/WAIT_HOST）** [实测](live132_stopped/host_handoff/preflight2240.json) · [迁移入口](live132_stopped/host_handoff/RESULT.md)。真实2240/2227/4610、77租约、2359源文件不变，4参考仅参考，0 advance/事务。mirror132.py用原DELTA镜像，隔离Git验证48/48、重复0新增、冲突拒绝；需联网端取得原DELTA并实际提交，未镜像完成。D后审后最小接续入口及新宿主实际资格，A另行授权。旧授权停止、M5保持。

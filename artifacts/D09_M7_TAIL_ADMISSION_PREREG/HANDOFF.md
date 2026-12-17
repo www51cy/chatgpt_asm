@@ -44,3 +44,6 @@
 
 
 **A M7-T-E D正式READY，唯一13拍授权** [授权](m7te/AUTHORIZATION.md) · [参数](m7te/authorization_parameters.json)。D 0bfa07beb2b100aac5ba934bcf8a092245a37981，冻结 190627daa410892af75d597e224326434be9c9ab；同一新副本原入口逐拍132..144、各221单元，真实读回本授权提交填a_authorization_commit。每拍同步timeout>=120s，记录实际资源，任何失败保全停止，不重跑/扩窗/自动重试，D后审前M5保持。
+
+
+**A M7-T-E实际132拍再次中断（STOPPED，宿主迁移）** [实测](live132_stopped/result.json) · [裁决](live132_stopped/RESULT.md) · [复算](live132_stopped/README.md)。8b47eb77授权停止；U2240/A2227/v4610、13实际单元、12观察确认及2240原obs、17参考（2241..2244仅参考），48原件恢复2359文件。D独立后审后最小中途接续，保留原2240、已有参考及旧marker，剩余208实算单元；停止本聊天宿主整拍正向执行，优先稳定科研主机/Codex并实核资源，D新入口准入后A新授权，不重跑/扩窗/自动重试。远端4/48原件、其余离线DELTA，M5保持。

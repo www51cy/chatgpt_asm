@@ -32,3 +32,6 @@
 
 
 **A M7-T-D D正式READY，唯一零推进闭合授权** [授权](TAIL_CLOSE_AUTHORIZATION.md) · [参数](tail_close_parameters.json)。D 14fef6414c097ddb05fc3e499858ec5267eff363，冻结 bd54fb18eefdc566d36e29fd9a8cb52a04999de5，源e30734ac；仅准协议五操作、新副本U2227保持、A2210→2227、v4583→4585。读回实际授权提交填a_authorization_commit，禁止旧批准/重算/新advance/自动重试/新组；D后审前不裁决后13拍，M5保持。
+
+
+**A M7-T-D真实131拍完整闭合（WAIT_D后审）** [实测](m7td_closed2227/verified.json) · [裁决](m7td_closed2227/RESULT.md) · [复算](m7td_closed2227/README.md)。277be85c授权一次执行，U=A2227/v4585、0 advance、2确认、旧原件/8pack保持；独立重建2312文件。D只后审真实闭合（可用966087B增量及已审v2），后A裁决132..144，禁止重跑及提前推进。远端镜像未全，M5保持，CI/部署暂停。

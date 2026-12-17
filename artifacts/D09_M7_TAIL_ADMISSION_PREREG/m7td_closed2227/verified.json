@@ -1,0 +1,65 @@
+{
+  "added_rows": {
+    "archives": 1,
+    "conflicts": 0,
+    "issued": 0,
+    "obs": 1,
+    "publication": 0,
+    "requests": 2,
+    "units": 0
+  },
+  "changed_files": [
+    "integrated/authority/ledger.db",
+    "integrated/writer/segments/000000002211-000000002227.json",
+    "integrated/writer/segments/000000002211-000000002227.jsonl.gz",
+    "recovery_operations.jsonl",
+    "recovery_result.json"
+  ],
+  "counts": {
+    "archives": 132,
+    "conflicts": 0,
+    "issued": 2227,
+    "obs": 2227,
+    "publication": 1,
+    "requests": 4585,
+    "units": 2228
+  },
+  "final": {
+    "a": 2227,
+    "archive": "8a778448eab125174476a52ff2428fd2490c99ee7c841316d6e190a8e54c9d77",
+    "locked": false,
+    "u": 2227,
+    "unit": "d906a843232b82204fbc0694c298433e131f42a7d483aa5a7f5e68cc8088d992",
+    "v": 4585
+  },
+  "final_db_sha256": "ceeae690172d8006eaa3fa2553769b9686e4606a9b127a966848bc46fb88feee",
+  "final_files": 2312,
+  "head": {
+    "digest": "d906a843232b82204fbc0694c298433e131f42a7d483aa5a7f5e68cc8088d992",
+    "index": 2227,
+    "state": "4f45980aee1b3dff1a87e42d38c5dd0ea9e476f2a91395b02c4011e523f987c7"
+  },
+  "new_advances": 0,
+  "new_authority_transactions": 2,
+  "old_marker_preserved": true,
+  "old_packs_preserved": 8,
+  "plain_history_preserved": 2227,
+  "preserved_rows": {
+    "archives": 131,
+    "conflicts": 0,
+    "issued": 2227,
+    "obs": 2226,
+    "publication": 1,
+    "requests": 4583,
+    "units": 2228
+  },
+  "reclaimed_files": 17,
+  "source_db_sha256": "2e4f78822822e37e8bf4d5972d4fb70d4e141cc4a1f332bfccc3db528267ecab",
+  "source_files": 2325,
+  "status": "CLOSED_2227_ZERO_ADVANCE",
+  "worker_calls": {
+    "init": 1,
+    "ready": 1,
+    "validate": 131
+  }
+}

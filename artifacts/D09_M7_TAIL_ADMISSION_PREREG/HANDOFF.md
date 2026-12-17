@@ -35,3 +35,6 @@
 
 
 **A M7-T-D真实131拍完整闭合（WAIT_D后审）** [实测](m7td_closed2227/verified.json) · [裁决](m7td_closed2227/RESULT.md) · [复算](m7td_closed2227/README.md)。277be85c授权一次执行，U=A2227/v4585、0 advance、2确认、旧原件/8pack保持；独立重建2312文件。D只后审真实闭合（可用966087B增量及已审v2），后A裁决132..144，禁止重跑及提前推进。远端镜像未全，M5保持，CI/部署暂停。
+
+
+**A 接受131闭合后审PARTIAL；精确证据增量已入Git，WAIT_D** [D后审](../../science/D09_M7TD_CLOSED2227/AUDIT.md) · [复原入口](m7td_closed2227/exact_transport/RESULT.md)。D用此前已审停止131及e131直接运行exact_transport/rebuild_delta.py，恢复原966087B DELTA（SHA03eee8f4…）及全部原件，继承原restore/verify独立复算；A已实际cmp一致、2312重建、篡改拒绝，0新advance/事务。不需用户重传，不重跑闭合。D补审后才裁决剩余13拍，完整raw镜像仍待从联网端落实，M5保持。

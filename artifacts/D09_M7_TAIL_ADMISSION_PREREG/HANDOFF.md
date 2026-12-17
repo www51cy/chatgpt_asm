@@ -26,3 +26,6 @@
 
 
 **A M7-T-D真实worker补充实证（WAIT_D）** [结果](m7td_preflight/preflight.json) · [复算](m7td_preflight/preflight.py) · [裁决](m7td_preflight/RESULT.md)。bd54fb18冻结候选未改；实际2227全历史认证、OBSERVATION_INCOMPLETE、62租约、2325原件保持、0 advance/0权威事务；D后审及候选准入后A另行授权两确认事务，未执行正向路径。禁止重算/清marker/重试/扩窗，M5保持。
+
+
+**A 接受D PARTIAL，E-1原件交付（WAIT_D）** [D审计](../../science/D09_M7TD/AUDIT.md) · [交付核验](e1_delivery/RESULT.md)。本地完整v2及十层清单实核，142原件全部核验，生成轻量增量镜像包并通过隔离Git试验；实际远端大件未传输，D未取得原件。下一唯一动作送达真实原件并D增量补审，READY后另行授权两确认事务。禁止重复机器计算或修改冻结候选。

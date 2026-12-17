@@ -62,3 +62,6 @@
 
 
 **A 合成短调用原件补齐；M7-T-F仍WAIT_D** [原件清单](host_sliced_20261217/RAW_SHA256SUMS) · [复算说明](host_sliced_20261217/README.md)。12原始gzip已按本地blob身份入库，未重跑。D尚未提交真实停止132及冻结候选后审，原44件仍须提供停止DELTA或完整CORE；保持2240及旧授权停止，D通过后才另行批准六次正向短调用。
+
+
+**A 接受D PARTIAL，精确交付实际停止132 E-1（WAIT_D补审）** [D审计](../../science/D09_M7TF/AUDIT.md)24451919 · [复原入口](live132_stopped/exact_transport/README.md) · [A实测](live132_stopped/exact_transport/RESULT.md)。5流26624B/15块入Git；A从已审closed2227独立重建48原件+2359场，原DELTA SHA5d1f0c54…与原包cmp完全同，原check_stopped和verify_candidate输出字节同，篡改拒绝。D用既有已审现场与本数据直接复算，不需用户重传、不重演/推进，44原件直接镜像仍待联网端按mirror132。D补审READY前保持原授权停止；后A另行授权六调用，M5保持。

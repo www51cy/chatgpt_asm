@@ -41,3 +41,6 @@
 
 
 **A M7-T-D正式结项，M7-T-E实际2227接续准入（WAIT_D）** [裁决](m7te/RESULT.md) · [真实重开](m7te/qualification.json) · [接续程序](m7te/continue2227.py) · [协议](m7te/PROTOCOL.md)。D a2eb51a9独立闭合PASS，A实际READY2227/v4585、65租约、2312文件及目录不变，拒绝5未授权操作和缺/旧批准。D下一步仅审新入口及只读复算（复用此前精确重建closed2227及evidence，禁止重跑恢复），核对13拍接续/停止/动态第9组；READY后A另行授权一次各221单元。无正向执行、0新advance，M5保持。
+
+
+**A M7-T-E D正式READY，唯一13拍授权** [授权](m7te/AUTHORIZATION.md) · [参数](m7te/authorization_parameters.json)。D 0bfa07beb2b100aac5ba934bcf8a092245a37981，冻结 190627daa410892af75d597e224326434be9c9ab；同一新副本原入口逐拍132..144、各221单元，真实读回本授权提交填a_authorization_commit。每拍同步timeout>=120s，记录实际资源，任何失败保全停止，不重跑/扩窗/自动重试，D后审前M5保持。

@@ -1,0 +1,218 @@
+{
+  "alloc_fetch_outcomes": 145,
+  "complete_natural_production": 0,
+  "coverage_flags": {
+    "I06_SOURCE_PROJECTION_DIVERGENCE": 862,
+    "NO_I06_MATERIAL_READ_RECORD": 639,
+    "NO_I06_MATERIAL_WRITE_RECORD": 274,
+    "OBSERVER_PRELOOP_READ_UNTRACKED": 5040,
+    "SAME_VALUE_EXTRA_WRITEBACK": 274
+  },
+  "gate_change_lifetimes": {
+    "u:2102:0": {
+      "active": false,
+      "birth": {
+        "cell": 33,
+        "endpoint": "MATERIAL.slot_0.epoch_1.cell_33",
+        "flags": [],
+        "index": 2102,
+        "sidecar": "250f6fc09f5ce86d7bc246609171cc602f20e41e620d89bad44ee10ebe6ddea6",
+        "source": [
+          "u:2096:0:33",
+          "u:2096:0:33",
+          0
+        ],
+        "step": 3924,
+        "target": [
+          "u:2102:0",
+          "u:2102:0",
+          1
+        ],
+        "unit": "5f0e9e467bc4d22fda11b0949fba39b19382a1f55291b1e049b241bedb4e3d5c",
+        "witness": [
+          8,
+          9,
+          10,
+          11
+        ]
+      },
+      "changed_writes": [
+        {
+          "access": 7,
+          "after": 0,
+          "before": 1,
+          "index": 2113,
+          "length": 2,
+          "start": 2765,
+          "step": 1357,
+          "tag": "put"
+        }
+      ],
+      "end": {
+        "access": 7,
+        "after": 0,
+        "before": 1,
+        "index": 2113,
+        "length": 2,
+        "start": 2765,
+        "step": 1357,
+        "tag": "put"
+      },
+      "reads": [
+        {
+          "access": 5,
+          "after": 1,
+          "before": 1,
+          "index": 2113,
+          "length": 2,
+          "start": 2765,
+          "step": 120,
+          "tag": "ld"
+        }
+      ],
+      "same_value_writes": [],
+      "start": {
+        "access": 7,
+        "after": 1,
+        "before": 0,
+        "index": 2102,
+        "length": 64,
+        "start": 2729,
+        "step": 3924,
+        "tag": "put"
+      },
+      "value": 0
+    },
+    "u:538:0": {
+      "active": true,
+      "birth": {
+        "cell": 49,
+        "endpoint": "MATERIAL.slot_0.epoch_1.cell_49",
+        "flags": [
+          "I06_SOURCE_PROJECTION_DIVERGENCE"
+        ],
+        "index": 538,
+        "sidecar": "b8988cc82eecdab42a60ff82e882d1e4ce62417373c16d7b413e92aec4d05357",
+        "source": [
+          "micro:u:14:s:125:a:1026:t:0",
+          "root:0:1:49",
+          0
+        ],
+        "step": 3929,
+        "target": [
+          "u:538:0",
+          "u:538:0",
+          1
+        ],
+        "unit": "079beb077ecc5d81d64fd1d43aad48c2109db396e73d7bac24f046ce9253f91e",
+        "witness": [
+          8,
+          9,
+          10,
+          11
+        ]
+      },
+      "changed_writes": [],
+      "end": null,
+      "reads": [
+        {
+          "access": 5,
+          "after": 1,
+          "before": 1,
+          "index": 1082,
+          "length": 64,
+          "start": 2793,
+          "step": 3903,
+          "tag": "ld"
+        },
+        {
+          "access": 5,
+          "after": 1,
+          "before": 1,
+          "index": 1728,
+          "length": 64,
+          "start": 2793,
+          "step": 3903,
+          "tag": "ld"
+        },
+        {
+          "access": 5,
+          "after": 1,
+          "before": 1,
+          "index": 2102,
+          "length": 64,
+          "start": 2793,
+          "step": 3903,
+          "tag": "ld"
+        },
+        {
+          "access": 5,
+          "after": 1,
+          "before": 1,
+          "index": 2425,
+          "length": 64,
+          "start": 2793,
+          "step": 3903,
+          "tag": "ld"
+        }
+      ],
+      "same_value_writes": [
+        {
+          "access": 7,
+          "after": 1,
+          "before": 1,
+          "index": 2102,
+          "length": 64,
+          "start": 2793,
+          "step": 3926,
+          "tag": "put"
+        }
+      ],
+      "start": {
+        "access": 7,
+        "after": 1,
+        "before": 0,
+        "index": 538,
+        "length": 64,
+        "start": 2793,
+        "step": 3929,
+        "tag": "put"
+      },
+      "value": 1
+    }
+  },
+  "input_old_read_bindings": [
+    {
+      "binding": "u:2113:0:33",
+      "endpoint": "MATERIAL.slot_0.epoch_1.cell_33",
+      "flags": [],
+      "index": 2113,
+      "source": [
+        "u:2102:0",
+        "u:2102:0",
+        1
+      ],
+      "step": 120,
+      "witness": [
+        6
+      ]
+    }
+  ],
+  "key_records": 158776,
+  "key_segments": 9,
+  "new_advances": 0,
+  "new_authority_transactions": 0,
+  "new_reference": 0,
+  "raw_events": {
+    "ALLOC": 1,
+    "FETCH": 144,
+    "GATE": 144,
+    "INPUT": 144
+  },
+  "recursive": "OPEN",
+  "role_certificates": "OPEN_NO_CERTIFIED_PRODUCTION_OR_MATCHED_ARMS",
+  "scope": "explicit material-overlapping read/write ports; change lifetime not latest write identity; not proof of causal contribution",
+  "source_commit": "3dd72c90a934365ea5d42431b1ebfcac9468ac94",
+  "strict_expansions_certified": 0,
+  "units": 2448
+}

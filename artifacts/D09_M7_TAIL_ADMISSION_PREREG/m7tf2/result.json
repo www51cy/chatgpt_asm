@@ -1,0 +1,112 @@
+{
+  "a_expected_sha256": {
+    "PROTOCOL.md": "6a0ad939ea067e25f3fd75fbd23f1f87139b45d77d4b2f6a4aeef2501c7df465",
+    "slice132.py": "f7b55af712d9a6299cc4132bf71da7ec8e100b42ef038b2e4ece4050b5b8ddf6",
+    "verify_candidate.py": "d764aeb447336c1a86f75e79579a7d66cc937734e7fbe7ac5645f88c96905d32"
+  },
+  "actual_sha256": {
+    "PROTOCOL.md": "865f36b86f7448f661f07b1b2ed2b68d828314fc4584adeb35264e181d95db49",
+    "slice132.py": "9c7af0bbc9313b0e3239deade29de8c751e78bcdb3d98ec8dea5e0b6196fa155",
+    "verify_candidate.py": "e9bae9451e1bbb9c95f3b6396d5da7498b4efcc820cd781c61dc28ed305cc624"
+  },
+  "existing_reference_only": [
+    {
+      "sha256": "362440c0fd4a4a50ce1c187b4aa5046a08b60285ee7dff83fe71970ddafe810b",
+      "unit": 2241
+    },
+    {
+      "sha256": "c36189e196db8bf8cbc3a293bd9ae7c640ee66f7d83ae294f257df1ee977094d",
+      "unit": 2242
+    },
+    {
+      "sha256": "037b82c0e8b404a563c328dce9e80a4478750d6bd5360b139234e671432dbef2",
+      "unit": 2243
+    },
+    {
+      "sha256": "6f36b002d8c1b2bc9ab95f73e89c9fb2c840842461ae02354036da1a19c87d44",
+      "unit": 2244
+    }
+  ],
+  "guards": {
+    "host:boot_id": {
+      "error": "host identity",
+      "lock_created": false,
+      "rejected": true,
+      "work_created": false
+    },
+    "host:hostname": {
+      "error": "host identity",
+      "lock_created": false,
+      "rejected": true,
+      "work_created": false
+    },
+    "host:machine_id": {
+      "error": "host identity",
+      "lock_created": false,
+      "rejected": true,
+      "work_created": false
+    },
+    "parent": {
+      "error": "work parent missing",
+      "lock_created": false,
+      "rejected": true,
+      "work_created": false
+    }
+  },
+  "host_identity": {
+    "boot_id": "9afa5472-9280-40fc-a5e6-5f1911aebac8",
+    "hostname": "d282-run",
+    "machine_id": "e801c4db80a644fda3962a0280812f08"
+  },
+  "host_identity_verified": true,
+  "initial": [
+    2240,
+    2227,
+    4610
+  ],
+  "m7tf_originals_unchanged": true,
+  "matches_a_expected": {
+    "PROTOCOL.md": false,
+    "slice132.py": false,
+    "verify_candidate.py": false
+  },
+  "negative": {
+    "-1": {
+      "error": "slice range",
+      "rejected": true
+    },
+    "6": {
+      "error": "slice range",
+      "rejected": true
+    },
+    "missing": {
+      "error": "NO_NEW_AUTHORIZATION",
+      "exit": 1,
+      "lock_created": false,
+      "work_created": false
+    },
+    "old": {
+      "error": "NO_NEW_AUTHORIZATION",
+      "exit": 1,
+      "lock_created": false,
+      "work_created": false
+    }
+  },
+  "new_advances": 0,
+  "new_authority_transactions": 0,
+  "new_reference": 0,
+  "plan_byte_identical_to_m7tf": true,
+  "planned_advances": 4,
+  "planned_final": [
+    2244,
+    2244,
+    4620
+  ],
+  "planned_slices": 6,
+  "planned_transactions": 10,
+  "positive_path_executed": false,
+  "source_db_sha256": "eac170968250cd1f63e721b80dc5235000493d26e00441e94e673ebfe216dd53",
+  "source_files": 2359,
+  "source_unchanged": true,
+  "status": "RECONSTRUCTION_CANDIDATE_DIFFERS_FROM_A_SHA"
+}

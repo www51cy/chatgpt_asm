@@ -38,3 +38,6 @@
 
 
 **A 接受131闭合后审PARTIAL；精确证据增量已入Git，WAIT_D** [D后审](../../science/D09_M7TD_CLOSED2227/AUDIT.md) · [复原入口](m7td_closed2227/exact_transport/RESULT.md)。D用此前已审停止131及e131直接运行exact_transport/rebuild_delta.py，恢复原966087B DELTA（SHA03eee8f4…）及全部原件，继承原restore/verify独立复算；A已实际cmp一致、2312重建、篡改拒绝，0新advance/事务。不需用户重传，不重跑闭合。D补审后才裁决剩余13拍，完整raw镜像仍待从联网端落实，M5保持。
+
+
+**A M7-T-D正式结项，M7-T-E实际2227接续准入（WAIT_D）** [裁决](m7te/RESULT.md) · [真实重开](m7te/qualification.json) · [接续程序](m7te/continue2227.py) · [协议](m7te/PROTOCOL.md)。D a2eb51a9独立闭合PASS，A实际READY2227/v4585、65租约、2312文件及目录不变，拒绝5未授权操作和缺/旧批准。D下一步仅审新入口及只读复算（复用此前精确重建closed2227及evidence，禁止重跑恢复），核对13拍接续/停止/动态第9组；READY后A另行授权一次各221单元。无正向执行、0新advance，M5保持。

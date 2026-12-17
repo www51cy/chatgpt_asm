@@ -1,0 +1,95 @@
+{
+  "status": "ARM_SPEC_ROOT_VALIDATION_LIMITED_WAIT_D",
+  "source_commit": "e84d21b3f46d28251ec4883ab504da7a8832a1e8",
+  "source_result_sha256": "5bd533e32c727a99c821497aa74d6b7a11877da5ff0320075ceda71fc1831906",
+  "result_sha256": "a1f44f0fe7e08e28654fe4b34d886cb50a58b6d1a78647ccf05ead9d7fa07775",
+  "result_bytes": 32222,
+  "repeat_byte_identical": true,
+  "engine": "268a448263b85f8d73541653824f50b371a14f4360fbbb8992aa24319a408cc0",
+  "journal": "6afba19e4a508d450eeea187ca006f517c39ee4e5dc753170b48d1a05bccdb00",
+  "cases": [
+    {
+      "formation_unit": 2102,
+      "cell": 33,
+      "source_index": 2108,
+      "read_index": 2113,
+      "tick": 124,
+      "changed_bits": [
+        2765
+      ],
+      "roots": {
+        "sham": "490e89e77b5e3ada32b742f70c0724b6ec81c8ab6142599fab6fd2600548b33d",
+        "counterfactual": "5d545f1bdd4c41b21dcb9e1edb6aed2dae36e8f101c2c35c50880370f1a46f03",
+        "restore_control": "9e49a22d7abba245290ff2373b46888a625918c891d577b35e3dbabedc58e310"
+      }
+    },
+    {
+      "formation_unit": 538,
+      "cell": 49,
+      "source_index": 1071,
+      "read_index": 1082,
+      "tick": 63,
+      "changed_bits": [
+        2797
+      ],
+      "roots": {
+        "sham": "f9708a6fb52d720240dfa55646e8d3238d479b88544f9ec36c6fd45821386ef0",
+        "counterfactual": "f02515b86612f3e744767106ee29737646a7c213cd6f900cbe91ff95eed37d57",
+        "restore_control": "296fd7f6c57eb32fe692f25b366989a98bea7f4b532f21410d6c8247828c4193"
+      }
+    },
+    {
+      "formation_unit": 538,
+      "cell": 49,
+      "source_index": 1717,
+      "read_index": 1728,
+      "tick": 101,
+      "changed_bits": [
+        2797
+      ],
+      "roots": {
+        "sham": "b63df42dbce96cd2dac51b585fcb0d27108747304d16b9b8022432c1d505889d",
+        "counterfactual": "e1a048b2773c5182ed256d6739e1d8b25c6298075fd6d557ef8f915e5f9ff0b0",
+        "restore_control": "363e3f375f7449842f541d8c3e443f1f0c25c98077cb43459a0b2cf3d8f1b43c"
+      }
+    },
+    {
+      "formation_unit": 538,
+      "cell": 49,
+      "source_index": 2091,
+      "read_index": 2102,
+      "tick": 123,
+      "changed_bits": [
+        2797
+      ],
+      "roots": {
+        "sham": "6ffbee610c3a448b314a6997127986213e73d8f5ceb81a428e017474fc6553f9",
+        "counterfactual": "560244aef9d11f213786d256f85907be477397e478484d5863600b220cc640f8",
+        "restore_control": "b4f2d4efd9619053ce11ed9004d210456f469f6b2e48004f6e877e45eb220f93"
+      }
+    },
+    {
+      "formation_unit": 538,
+      "cell": 49,
+      "source_index": 2414,
+      "read_index": 2425,
+      "tick": 142,
+      "changed_bits": [
+        2797
+      ],
+      "roots": {
+        "sham": "10252a096c215b23025d74974e6ac35f8a567dab87801883aeb836a9b3d243ea",
+        "counterfactual": "e55603fbcbf902cd86fc3a2bffbb1281c2690e8194897a04947624623eab3c42",
+        "restore_control": "55c36f14594763e26270b2e311b47b9854ad73a22727a7731891f1316ad781d9"
+      }
+    }
+  ],
+  "negative_rejected": 20,
+  "root_candidates": 15,
+  "new_advances": 0,
+  "new_authority_transactions": 0,
+  "new_reference": 0,
+  "causal_certificates": 0,
+  "strict_expansions_certified": 0,
+  "authorization": "NONE"
+}

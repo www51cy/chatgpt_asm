@@ -86,3 +86,6 @@
 
 
 **A I06语义交付，I07实际消费纠偏** [实测](../D09_I07_ORIGIN144/SEMANTIC_CONSUMPTION.md) · [外部补证授权](../D09_I07_ORIGIN144/SEMANTIC_RECONCILIATION_AUTHORIZATION.md)。3dd72c90 I06外部结果，A实核2448原件+158776关键记录，原零材料独立READ口径修正：538后4次块读取及同值回写，2102后2113精确old_read再覆盖。0新增物理。只授权原旗标逐项跨层对齐及去重候选，缺证OPEN；D独立终点及I06/I07后审并行，禁止新拍/反事实/重演，M5保持。
+
+
+**A I07实际合法匹配根有限构造（非运行授权）** [实测](../D09_I07_ORIGIN144/arm_roots/RESULT.md) · [摘要](../D09_I07_ORIGIN144/arm_roots/summary.json)。五真实读点对应五真实ADMIT起点，15候选根，5反事实仅目标位变化，20拒绝、两次复算一致。0新物理，待D及原跨层补证；不追加外部计算、不提前批准反事实，保持I08主线。

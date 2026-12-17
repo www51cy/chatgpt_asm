@@ -1,4 +1,4 @@
-"""M7-T-F2 stable-host six short calls for interrupted 132nd tick; no default live run."""
+"""Stable-host six-cut continuation of tick132; no default live run."""
 import fcntl, hashlib, json, os, resource, shutil, socket, sqlite3, sys, time
 from pathlib import Path
 H=lambda b:hashlib.sha256(b).hexdigest()
@@ -7,10 +7,6 @@ HERE=Path(__file__).resolve().parent
 INV='0e9538808be0239ab5db150d944aa39162cb343cea3b1e973da3fda4288dbf4d'
 DB='eac170968250cd1f63e721b80dc5235000493d26e00441e94e673ebfe216dd53'
 SOURCE='a2c4bfee45dc1bd3b6c4b22db1676474eb4cb943'
-FAILED='03ba1cb700823a6fe83dfa09ba3cf2a2e97fc119'
-HOST='d282-run'
-ENV_BLOB='32d4e14a7613ba2d030e756c88d06411d5752ecf'
-HOST_ENV=HERE.parent/'external_host_preflight_20261217/environment.json'
 PRIOR='0682a458a080de5359913deda494533ba71911621718af4c3c7e212eed191bba'
 ROOT='a13d7ab292472a052714c68fcac44728dc0649da00778eabc036463579219636'
 CLOSURE='c8893a78a6044180bfe99d5807dee1a8743cc501aa6d0f6fdaebf5588ec7f9cd'
@@ -40,15 +36,11 @@ def plan(k):
     return (i-1,2227,v),(i,2227,v+2),(('advance',i,'PENDING_CONFIRM'),('confirmUnit',i,'OBSERVATION_INCOMPLETE'),('observe',i,'READY'))
 def gate(approval):
     need(approval.is_file(),'NO_NEW_AUTHORIZATION');a=json.loads(approval.read_bytes())
-    want=dict(decision='A_SLICE132_TF2_AFTER_D_READY',source_commit=SOURCE,start_db_sha256=DB,inventory_sha256=INV,root=ROOT,prior=PRIOR,range=[2241,2244],slices=[0,1,2,3,4,5],reference_sha256=REF,failure_commit=FAILED,authorized_host=HOST,host_environment_git_blob=ENV_BLOB)
+    want=dict(decision='A_STABLE_HOST_SLICE132_AFTER_D_READY',failed_attempt_commit='03ba1cb700823a6fe83dfa09ba3cf2a2e97fc119',authorized_host='d282-run',source_commit=SOURCE,start_db_sha256=DB,inventory_sha256=INV,root=ROOT,prior=PRIOR,range=[2241,2244],slices=[0,1,2,3,4,5],reference_sha256=REF)
     need(all(a.get(k)==v for k,v in want.items()),'NO_NEW_AUTHORIZATION')
     need(all(isinstance(a.get(k),str) and len(a[k])==40 and all(c in '0123456789abcdef' for c in a[k]) for k in ('stopped_d_commit','frozen_commit','d_review_commit','a_authorization_commit')),'commit identity')
     need(a.get('sha256')=={'slice132.py':sha(HERE/'slice132.py'),'PROTOCOL.md':sha(HERE/'PROTOCOL.md'),'closure.py':CLOSURE,'resume.py':RESUME},'frozen source identity')
     return sha(approval)
-def host_check():
-    e=json.loads(HOST_ENV.read_bytes())
-    got=dict(hostname=socket.gethostname(),machine_id=Path('/etc/machine-id').read_text().strip(),boot_id=Path('/proc/sys/kernel/random/boot_id').read_text().strip())
-    need(got=={k:e.get(k) for k in got},'host identity')
 def source_check(root,source,evidence):
     need(sha(evidence/'inventory.json')==INV,'source inventory identity');x=json.loads((evidence/'inventory.json').read_bytes())
     need(len(x['files'])==2359 and inventory(source)==x['files'] and dirs(source)==x['dirs'],'source exact inventory')
@@ -69,8 +61,8 @@ def original_files(source,work,x,k):
 def run(root,source,evidence,work,approval,k):
     start=time.monotonic();ah=gate(approval);initial,final,ops=plan(k)
     need(not work.is_relative_to(source) and not source.is_relative_to(work) and not work.is_relative_to(evidence) and not evidence.is_relative_to(work),'distinct work')
-    need(work.parent.is_dir(),'work parent missing')
-    host_check()
+    need(work.parent.is_dir() and not work.parent.is_symlink(),'work parent must exist')
+    need(socket.gethostname()=='d282-run' and Path('/etc/machine-id').read_text().strip()=='e801c4db80a644fda3962a0280812f08' and Path('/proc/sys/kernel/random/boot_id').read_text().strip()=='9afa5472-9280-40fc-a5e6-5f1911aebac8','qualified host identity')
     x=source_check(root,source,evidence)
     resource.setrlimit(resource.RLIMIT_NOFILE,(512,resource.getrlimit(resource.RLIMIT_NOFILE)[1]))
     sys.path.insert(0,str(root/'m7tc'));import closure as c

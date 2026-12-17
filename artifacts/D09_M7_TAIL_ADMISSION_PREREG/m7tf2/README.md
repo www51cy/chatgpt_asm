@@ -1,5 +1,10 @@
-# M7-T-F2 stable-host reconstruction (BLOCKED at A-candidate SHA comparison)
+# M7-T-F2 local verified candidate increment (not live authorized)
 
-This directory contains an independent reconstruction of the M7-T-F2 minimal revision specified by `../STABLE_HOST_CORRECTION.md`. Frozen `../m7tf/` is untouched. The reconstruction verifies functionally (plan byte-identical, read-only source check, two negative approval rejections, four isolated guards), but its source/protocol/verifier/result SHA256 values differ from the A local candidate hashes stated in STABLE_HOST_CORRECTION.md; the A local ZIP is absent from this repo/host. Per §10 no new approval was generated and no positive slice was run.
+The parent attempt 03ba1cb700823a6fe83dfa09ba3cf2a2e97fc119 stopped before any mutation. Retain its evidence and never use the old approval. This increment contains the candidate, protocol, actual local negative/byte-delta verifier and result, and the failure recheck. It has not been independently approved by D and has not executed the positive path.
 
-Files: `slice132.py` (reconstructed script), `PROTOCOL.md`, `verify_candidate.py`, `plan.json` (byte-identical copy of `m7tf/plan.json`), `result.json` (actual verifier output), `verify.time` (GNU time), `RESULT.md`. `SHA256SUMS` lists file hashes. See `RESULT.md` for comparison table and boundaries.
+Reuse the frozen M7-T-F source and actual old approval from Git. From this extracted directory, run:
+
+    python -B verify_revision.py /path/to/m7tf/slice132.py /path/to/live132_sliced/logs/approval.json > checked.json
+    cmp checked.json qualification.json
+
+The two authorization refusal cases use the real program. The four parent/host/range cases use an isolated mock gate return, with source access forbidden, so no legal live approval was generated and no ASM operation was executed. The failure recheck used the old DELTA's database gzip after matching its Git blob with both remote DB objects, and the three remote marker gzip bytes (SHA checked), SQLite read-only counts/integrity/token. The source archive identity and failed copy must remain unchanged. See the actual failure directory in Git for full independent reconstruction. Do not run until the A conditional authorization and D independent READY are satisfied.

@@ -1,0 +1,39 @@
+{
+  "command": [
+    "python3",
+    "-B",
+    "artifacts/D09_M7_TAIL_ADMISSION_PREREG/host_acceptance_20261217/probe.py",
+    "run",
+    "/tmp/asm_ext_host_preflight_20261217/fixture180",
+    "--seconds",
+    "180"
+  ],
+  "end_utc": "2026-12-17T06:07:11Z",
+  "end_wall_ns": 1797487631494869428,
+  "exit_code": 0,
+  "probe_sha256": "184f4eb207d635bc15d48d363838c620c56d20d4303f0f1d63b70194b040ff7e",
+  "probe_source": "artifacts/D09_M7_TAIL_ADMISSION_PREREG/host_acceptance_20261217/probe.py",
+  "run.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "run.stdout": {
+    "bytes": 193,
+    "sha256": "a2a45d7308bba1bdf19efa27d8b28c4747d7a1c0d3d3de10d3eeae5994ce231d"
+  },
+  "start_utc": "2026-12-17T06:04:11Z",
+  "start_wall_ns": 1797487451432928911,
+  "verify_command": [
+    "python3",
+    "-B",
+    "artifacts/D09_M7_TAIL_ADMISSION_PREREG/host_acceptance_20261217/probe.py",
+    "verify",
+    "/tmp/asm_ext_host_preflight_20261217/fixture180"
+  ],
+  "verify_exit": 0,
+  "verify_stderr_bytes": 0,
+  "verify_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "verify_stdout_bytes": 213,
+  "verify_stdout_sha256": "520717c118f905ca005c498fc60b02b8e8eab5a1040c7188668a7f5cf12a9269",
+  "wall_elapsed_s": 180.061941
+}

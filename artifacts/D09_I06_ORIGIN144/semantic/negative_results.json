@@ -1,0 +1,511 @@
+{
+  "dependency_validation": {
+    "alloc_fetch_outcome_rows": 145,
+    "coverage_rows": 2448,
+    "coverage_totals_checked": {
+      "atoms": 7090223,
+      "divergence_atoms": 862,
+      "event_refs": 42732,
+      "i06_bindings": 28325,
+      "material_changed_atoms": 4162,
+      "material_read_atoms": 15044,
+      "material_write_atoms": 7280,
+      "raw_entries": 6358551,
+      "records": 7089119,
+      "segment_bytes": 5032904518,
+      "units": 2448,
+      "witness_refs": 6358551
+    },
+    "derived_artifacts": {
+      "alloc_fetch_outcomes.jsonl.gz": {
+        "gz_bytes": 7157,
+        "gz_sha256": "6db49ca75ae81b5c5e612ba25c04e388a636c49d336055c4f74d2cc0d78ed48f",
+        "logical_bytes": 39228,
+        "logical_sha256": "503f94c1d037d1f1d7f0e78c3adb8d8be81a7e8d7bcef0d8521717cb5402c7df"
+      },
+      "dependency_coverage.csv": {
+        "bytes": 1711122,
+        "sha256": "edc58a2097ba10d22977e4d454e50e62d2398c2bfdd07e926d2efb24bc7b63de"
+      },
+      "dependency_coverage_matrix.csv": {
+        "bytes": 33722,
+        "sha256": "a534e440425fc9832b280bf04d254245f685c782431ba42568ac8b8e46e862cc"
+      },
+      "key_unit_dependencies.jsonl.gz": {
+        "gz_bytes": 3852294,
+        "gz_sha256": "dbdfc35a23b4a3a014db88c16bac366115263c3014c9a425ec27710db7aa1ff9",
+        "logical_bytes": 112874157,
+        "logical_sha256": "8ef8e1c59378065de0541983f9cfe5f6bf6599a8da0a86a91b22f4b7eda4c453"
+      }
+    },
+    "full_stream_note": "full 5,032,904,518-byte logical micro stream is not stored; generator asserted every atom against pinned originals during run; retained 9 key units (112,874,157 logical bytes) revalidated here including raw witness completeness, version chains, I06 binding fields, event refs, coverage counts and segment digests",
+    "guard_stats": {
+      "debit_guard_accepted": 856718,
+      "debit_guards": 856718,
+      "debit_writes": 856718,
+      "external_length": 144,
+      "external_word": 144,
+      "init_reserve_guards": 2448,
+      "phase_p_0": 144,
+      "phase_p_1": 432,
+      "phase_p_2": 432,
+      "phase_p_3": 432,
+      "phase_p_4": 432,
+      "phase_p_5": 432,
+      "phase_p_6": 144,
+      "reserve_writes": 144,
+      "units_reserve_ok": 2448
+    },
+    "key_records_total": 158776,
+    "key_unit_record_counts": {
+      "1": 100,
+      "1082": 33193,
+      "11": 33032,
+      "14": 1359,
+      "2102": 33336,
+      "2113": 11854,
+      "31": 689,
+      "5": 11854,
+      "538": 33359
+    },
+    "key_units_validated": [
+      1,
+      5,
+      11,
+      14,
+      31,
+      538,
+      1082,
+      2102,
+      2113
+    ],
+    "matrix_rows": 556,
+    "open_flags": {
+      "I06_SOURCE_PROJECTION_DIVERGENCE": 862,
+      "NO_I06_MATERIAL_READ_RECORD": 639,
+      "NO_I06_MATERIAL_WRITE_RECORD": 274,
+      "OBSERVER_PRELOOP_READ_UNTRACKED": 5040,
+      "SAME_VALUE_EXTRA_WRITEBACK": 274
+    }
+  },
+  "input_pins": {
+    "dep_schema_version": "D09-I06-dep-v1",
+    "i06_material_versions_sha256": "e39dbb29b85b10b119a56397e5fce56168b1409612b55dc32b876923a8fe7e54",
+    "m5_zip_sha256": "e8a13146289e9aabc1bd39d7e67314b17c4bea18a42c25827a540b5ddc42a766",
+    "observer_adapter_sha256": "f46f613bdb18621f5a630d1a578bd29340fdb632fe5292b807fa09d765b01148",
+    "origin_tape_decompressed_sha256": "85d4f67ddd1a48f326b8fd38b3c4855cac41b8ca210f4bd9966347f3cf13cc11",
+    "pack_decompressed_sha256": "6499246edbf92071fc93aa65c6b5a11544efbb12f47080e4cb87766afb813771",
+    "root_sha256": "a13d7ab292472a052714c68fcac44728dc0649da00778eabc036463579219636",
+    "terminal_db_decompressed_sha256": "b0570b4d68f911ec46cf58b32500d915a753278cf1cef3576a76dd7a17be5b69"
+  },
+  "new_advances": 0,
+  "new_authority_transactions": 0,
+  "new_reference": 0,
+  "noninterference": {
+    "db_attestation": {
+      "db_bytes": 4120576,
+      "db_decompressed_sha256": "b0570b4d68f911ec46cf58b32500d915a753278cf1cef3576a76dd7a17be5b69",
+      "db_gz_sha256": "77ba5777a115891a75e2d5b2fa64ca02802e469b74d723939f13e77e16de5eca",
+      "integrity_check": "ok",
+      "issued": 2448,
+      "max_index": 2448,
+      "obs": 2448,
+      "root_row": "a13d7ab292472a052714c68fcac44728dc0649da00778eabc036463579219636",
+      "units": 2449,
+      "watermark": {
+        "a": 2448,
+        "rev": 5040,
+        "u": 2448
+      }
+    },
+    "package_files_count": 522,
+    "snapshot_after_sha256": "1e92b4dc082010f17f7b5d3781cf43a782141d09a358538d1003a1b522be3b4b",
+    "snapshot_before_sha256": "1e92b4dc082010f17f7b5d3781cf43a782141d09a358538d1003a1b522be3b4b",
+    "snapshot_files_count": 562,
+    "unchanged": true,
+    "watermark_after": {
+      "a": 2448,
+      "rev": 5040,
+      "u": 2448
+    },
+    "watermark_before": {
+      "a": 2448,
+      "rev": 5040,
+      "u": 2448
+    }
+  },
+  "open_obligations": [
+    "I2_complete_NOT_CLAIMED",
+    "cross_original_deduplication_OPEN",
+    "full_control_register_resource_semantics_only_schema_bound_and_flagged",
+    "observer_preloop_reads_untracked_OPEN_flag_5040",
+    "unbound_extra_material_reads_639_OPEN_flag",
+    "unbound_same_value_material_writes_274_OPEN_flag",
+    "I06_source_projection_divergence_862_OPEN_flag",
+    "science_9b_10_I1_I2_not_passed",
+    "new_units_needed_for_positive_causal_questions_NOT_RUN"
+  ],
+  "probe_counts": {
+    "checker": 12,
+    "controls_accepted": 4,
+    "dependency": 19,
+    "expected_reject": 27,
+    "rejected": 27,
+    "total": 31
+  },
+  "probes": [
+    {
+      "actual": "ACCEPTED",
+      "exception_message": "",
+      "exception_type": null,
+      "expected": "ACCEPT",
+      "id": "checker_baseline_control_unit5",
+      "layer": "effective_checker",
+      "mutation": "none (actual original unit/sidecar)",
+      "rejected": false,
+      "target_unit": 5
+    },
+    {
+      "actual": "ACCEPTED",
+      "exception_message": "",
+      "exception_type": null,
+      "expected": "ACCEPT",
+      "id": "checker_baseline_control_unit14",
+      "layer": "effective_checker",
+      "mutation": "none (actual original unit/sidecar)",
+      "rejected": false,
+      "target_unit": 14
+    },
+    {
+      "actual": "ACCEPTED",
+      "exception_message": "",
+      "exception_type": null,
+      "expected": "ACCEPT",
+      "id": "checker_baseline_control_unit538",
+      "layer": "effective_checker",
+      "mutation": "none (actual original unit/sidecar)",
+      "rejected": false,
+      "target_unit": 538
+    },
+    {
+      "actual": "REJECTED",
+      "exception_message": "",
+      "exception_type": "AssertionError",
+      "expected": "REJECT",
+      "id": "checker_wrong_root_arg",
+      "layer": "effective_checker",
+      "mutation": "checker root argument replaced with 0*64",
+      "rejected": true,
+      "target_unit": 5
+    },
+    {
+      "actual": "REJECTED",
+      "exception_message": "",
+      "exception_type": "AssertionError",
+      "expected": "REJECT",
+      "id": "checker_wrong_unit_sha",
+      "layer": "effective_checker",
+      "mutation": "token.unit sha replaced with 0*64",
+      "rejected": true,
+      "target_unit": 5
+    },
+    {
+      "actual": "REJECTED",
+      "exception_message": "",
+      "exception_type": "AssertionError",
+      "expected": "REJECT",
+      "id": "checker_wrong_index",
+      "layer": "effective_checker",
+      "mutation": "token.index changed 5->6",
+      "rejected": true,
+      "target_unit": 5
+    },
+    {
+      "actual": "REJECTED",
+      "exception_message": "",
+      "exception_type": "AssertionError",
+      "expected": "REJECT",
+      "id": "checker_wrong_sidecar_sha",
+      "layer": "effective_checker",
+      "mutation": "token.sha256 sidecar replaced with 0*64",
+      "rejected": true,
+      "target_unit": 5
+    },
+    {
+      "actual": "REJECTED",
+      "exception_message": "",
+      "exception_type": "AssertionError",
+      "expected": "REJECT",
+      "id": "checker_missing_sidecar_file",
+      "layer": "effective_checker",
+      "mutation": "token.file points to nonexistent sidecar",
+      "rejected": true,
+      "target_unit": 5
+    },
+    {
+      "actual": "REJECTED",
+      "exception_message": "'receipt'",
+      "exception_type": "KeyError",
+      "expected": "REJECT",
+      "id": "checker_missing_receipt",
+      "layer": "effective_checker",
+      "mutation": "unit.receipt removed with consistent sidecar metadata",
+      "rejected": true,
+      "target_unit": 5
+    },
+    {
+      "actual": "REJECTED",
+      "exception_message": "",
+      "exception_type": "AssertionError",
+      "expected": "REJECT",
+      "id": "checker_wrong_epoch_state",
+      "layer": "effective_checker",
+      "mutation": "unit14 state slot1 epoch bit flipped; metadata hashes made consistent; replay must reject",
+      "rejected": true,
+      "target_unit": 14
+    },
+    {
+      "actual": "REJECTED",
+      "exception_message": "",
+      "exception_type": "AssertionError",
+      "expected": "REJECT",
+      "id": "checker_wrong_step_order",
+      "layer": "effective_checker",
+      "mutation": "unit5 first two sidecar steps swapped with consistent hashes",
+      "rejected": true,
+      "target_unit": 5
+    },
+    {
+      "actual": "REJECTED",
+      "exception_message": "",
+      "exception_type": "AssertionError",
+      "expected": "REJECT",
+      "id": "checker_wrong_control_next",
+      "layer": "effective_checker",
+      "mutation": "unit5 step1 next target incremented with consistent hashes",
+      "rejected": true,
+      "target_unit": 5
+    },
+    {
+      "actual": "REJECTED",
+      "exception_message": "",
+      "exception_type": "AssertionError",
+      "expected": "REJECT",
+      "id": "dep_wrong_root",
+      "layer": "dependency_validator",
+      "mutation": "record.root replaced with 0*64",
+      "rejected": true,
+      "target_unit": 14
+    },
+    {
+      "actual": "REJECTED",
+      "exception_message": "",
+      "exception_type": "AssertionError",
+      "expected": "REJECT",
+      "id": "dep_wrong_unit_sha",
+      "layer": "dependency_validator",
+      "mutation": "record.us replaced with 0*64",
+      "rejected": true,
+      "target_unit": 14
+    },
+    {
+      "actual": "REJECTED",
+      "exception_message": "",
+      "exception_type": "AssertionError",
+      "expected": "REJECT",
+      "id": "dep_wrong_sidecar_sha",
+      "layer": "dependency_validator",
+      "mutation": "record.sa replaced with 0*64",
+      "rejected": true,
+      "target_unit": 14
+    },
+    {
+      "actual": "REJECTED",
+      "exception_message": "",
+      "exception_type": "AssertionError",
+      "expected": "REJECT",
+      "id": "dep_wrong_version",
+      "layer": "dependency_validator",
+      "mutation": "record.v namespace version changed",
+      "rejected": true,
+      "target_unit": 14
+    },
+    {
+      "actual": "REJECTED",
+      "exception_message": "('version chain', 14, 867, 2, 'MATERIAL.slot_1.epoch_0.cell_0', None, ['root_free_state:a13d7ab292472a052714c68fcac44728dc0649da00778eabc036463579219636:slot_1:epoch_0:cell_0', 'root_free_state:a13d7ab292472a052714c68fcac44728dc0649da00778eabc036463579219636:slot_1:epoch_0:cell_0', 3])",
+      "exception_type": "AssertionError",
+      "expected": "REJECT",
+      "id": "dep_wrong_epoch",
+      "layer": "dependency_validator",
+      "mutation": "ALLOC atom endpoint epoch_1 changed to epoch_0",
+      "rejected": true,
+      "target_unit": 14
+    },
+    {
+      "actual": "REJECTED",
+      "exception_message": "('access ordinal sequence', 14)",
+      "exception_type": "AssertionError",
+      "expected": "REJECT",
+      "id": "dep_wrong_order",
+      "layer": "dependency_validator",
+      "mutation": "records 10 and 11 swapped",
+      "rejected": true,
+      "target_unit": 14
+    },
+    {
+      "actual": "REJECTED",
+      "exception_message": "('record count', 14, 1360, '1359')",
+      "exception_type": "AssertionError",
+      "expected": "REJECT",
+      "id": "dep_duplicate_record_fact",
+      "layer": "dependency_validator",
+      "mutation": "last record duplicated",
+      "rejected": true,
+      "target_unit": 14
+    },
+    {
+      "actual": "REJECTED",
+      "exception_message": "('duplicate binding consumption', 14, 104, 0, ('FETCH', 'u:14:0:48', 'material_read'))",
+      "exception_type": "AssertionError",
+      "expected": "REJECT",
+      "id": "dep_duplicate_binding_fact",
+      "layer": "dependency_validator",
+      "mutation": "first binding duplicated on same atom",
+      "rejected": true,
+      "target_unit": 14
+    },
+    {
+      "actual": "REJECTED",
+      "exception_message": "('atom keys', 14, 2, 0, ['a', 'b', 'c', 'e', 'rw'])",
+      "exception_type": "AssertionError",
+      "expected": "REJECT",
+      "id": "dep_missing_source_version",
+      "layer": "dependency_validator",
+      "mutation": "read atom source version s removed",
+      "rejected": true,
+      "target_unit": 14
+    },
+    {
+      "actual": "REJECTED",
+      "exception_message": "('binding record missing', 14, 104, 0, 'FETCH', 'u:9999:0:0')",
+      "exception_type": "AssertionError",
+      "expected": "REJECT",
+      "id": "dep_missing_i06_binding_record",
+      "layer": "dependency_validator",
+      "mutation": "binding id changed to nonexistent I06 record",
+      "rejected": true,
+      "target_unit": 14
+    },
+    {
+      "actual": "REJECTED",
+      "exception_message": "('witness set mismatch', 14, 0, 8, 9)",
+      "exception_type": "AssertionError",
+      "expected": "REJECT",
+      "id": "dep_missing_raw_witness",
+      "layer": "dependency_validator",
+      "mutation": "record witness list cleared",
+      "rejected": true,
+      "target_unit": 14
+    },
+    {
+      "actual": "REJECTED",
+      "exception_message": "('witness', 14, 0, 999999)",
+      "exception_type": "AssertionError",
+      "expected": "REJECT",
+      "id": "dep_wrong_raw_witness",
+      "layer": "dependency_validator",
+      "mutation": "record witness index out of range",
+      "rejected": true,
+      "target_unit": 14
+    },
+    {
+      "actual": "REJECTED",
+      "exception_message": "('ev ref mismatch', 31, 104, 0, {'o': 0, 'op': 'FETCH', 'p': 'cells[0]', 'v': 53})",
+      "exception_type": "AssertionError",
+      "expected": "REJECT",
+      "id": "dep_wrong_event_ref",
+      "layer": "dependency_validator",
+      "mutation": "event ref value incremented",
+      "rejected": true,
+      "target_unit": 31
+    },
+    {
+      "actual": "REJECTED",
+      "exception_message": "('same value change!=pre change', 14, 7, 0, 'REG.scratch_word_0', ['micro:u:14:s:0:a:7:t:0', 'micro:u:14:s:0:a:7:t:0', 0], ['micro:u:13:s:12:a:99:t:0', 'micro:u:11:s:3905:a:32805:t:0', 0])",
+      "exception_type": "AssertionError",
+      "expected": "REJECT",
+      "id": "dep_same_value_different_source",
+      "layer": "dependency_validator",
+      "mutation": "same-value write change id replaced by its own source id",
+      "rejected": true,
+      "target_unit": 14
+    },
+    {
+      "actual": "REJECTED",
+      "exception_message": "('binding claimed fields', 14, 867, 2, 'u:14:1:0', {'k': 'ALLOC', 'id': 'u:14:1:0', 'r': 'alloc_init_write', 'h': [1, 1], 'c': 0, 's': None, 'ch': None, 'v': 4}, {'run': 'D04-origin-200-v1', 'root': 'a13d7ab292472a052714c68fcac44728dc0649da00778eabc036463579219636', 'kind': 'ALLOC', 'id': 'u:14:1:0', 'handle': [1, 1], 'cell': 0, 'value': 3, 'source': None, 'change': None})",
+      "exception_type": "AssertionError",
+      "expected": "REJECT",
+      "id": "dep_forged_binding_value",
+      "layer": "dependency_validator",
+      "mutation": "binding value field incremented",
+      "rejected": true,
+      "target_unit": 14
+    },
+    {
+      "actual": "REJECTED",
+      "exception_message": "('ov shape', 31, 104, 0, 'MATERIAL.slot_0.epoch_1.cell_52', [])",
+      "exception_type": "AssertionError",
+      "expected": "REJECT",
+      "id": "dep_missing_divergence_flag",
+      "layer": "dependency_validator",
+      "mutation": "divergence open flag removed from projected atom",
+      "rejected": true,
+      "target_unit": 31
+    },
+    {
+      "actual": "REJECTED",
+      "exception_message": "('atom values', 14, 0, 0, 'REG.exec_ip', 0, 5626, 0)",
+      "exception_type": "AssertionError",
+      "expected": "REJECT",
+      "id": "dep_wrong_changed_bit",
+      "layer": "dependency_validator",
+      "mutation": "atom changed flag forced to 0 on changed value",
+      "rejected": true,
+      "target_unit": 14
+    },
+    {
+      "actual": "REJECTED",
+      "exception_message": "('step ip/op', 14, 0)",
+      "exception_type": "AssertionError",
+      "expected": "REJECT",
+      "id": "dep_wrong_step_ip",
+      "layer": "dependency_validator",
+      "mutation": "record ip does not match sidecar step ip",
+      "rejected": true,
+      "target_unit": 14
+    },
+    {
+      "actual": "ACCEPTED",
+      "exception_message": "",
+      "exception_type": null,
+      "expected": "ACCEPT",
+      "id": "dependency_baseline_control_all_key_units",
+      "layer": "dependency_validator",
+      "mutation": "none (actual retained key-unit records validated)",
+      "rejected": false,
+      "target_unit": [
+        1,
+        5,
+        11,
+        14,
+        31,
+        538,
+        1082,
+        2102,
+        2113
+      ]
+    }
+  ],
+  "schema": "D09-I07-negatives-results-v1",
+  "source_commit": "da05511679932f1fd2bea90394b77180b33a4acc"
+}

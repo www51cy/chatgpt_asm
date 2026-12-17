@@ -1,0 +1,83 @@
+{
+  "adapter_program": {
+    "path": "artifacts/D09_I06_ORIGIN144/semantic/dependency_adapter.py",
+    "sha256": "67c51802cf77c676a05b7d9d4440539436ff0ec08f06beacbe6df9e1c0f074bc"
+  },
+  "command_template": "python3 -B artifacts/D09_I06_ORIGIN144/semantic/dependency_adapter.py <M5_ZIP> <PACKAGE_DIR> <OUT_DIR>",
+  "deterministic_outputs": {
+    "alloc_fetch_outcomes.jsonl.gz": {
+      "bytes": 7157,
+      "sha256": "6db49ca75ae81b5c5e612ba25c04e388a636c49d336055c4f74d2cc0d78ed48f"
+    },
+    "dependency_coverage.csv": {
+      "bytes": 1711122,
+      "sha256": "edc58a2097ba10d22977e4d454e50e62d2398c2bfdd07e926d2efb24bc7b63de"
+    },
+    "dependency_coverage_matrix.csv": {
+      "bytes": 33722,
+      "sha256": "a534e440425fc9832b280bf04d254245f685c782431ba42568ac8b8e46e862cc"
+    },
+    "dependency_schema.json": {
+      "bytes": 12311,
+      "sha256": "d8a16310ff6066a4cf220d7785459662692334d4063e293736071f7412469b80"
+    },
+    "dependency_summary.json": {
+      "bytes": 5882,
+      "sha256": "51183dc095e48587d878db5b773ba3887ffd6f314236263b06da3e6f75ae2ea3"
+    },
+    "key_unit_dependencies.jsonl.gz": {
+      "bytes": 3852294,
+      "sha256": "dbdfc35a23b4a3a014db88c16bac366115263c3014c9a425ec27710db7aa1ff9"
+    }
+  },
+  "large_derived_streams": {
+    "canonical_micro_records_total": 7089119,
+    "canonical_stream_bytes": 5032904518,
+    "note": "full canonical stream is recomputable from pinned originals by running this adapter; only key units are retained as gzip original-name payload; per-unit segment digests in coverage CSV"
+  },
+  "new_advances": 0,
+  "new_authority_transactions": 0,
+  "new_reference": 0,
+  "open_obligations": [
+    "I2_complete_NOT_CLAIMED",
+    "full_control_register_resource_dependency_semantics_schema_bound_but_I06_material_only",
+    "cross_original_deduplication",
+    "observer_preloop_reads_untracked_flag",
+    "unbound_material_extra_writebacks_and_record_chunk_reads_flagged",
+    "new_advances_0",
+    "new_authority_transactions_0",
+    "new_reference_0"
+  ],
+  "pinned_inputs": {
+    "i06_material_versions": {
+      "path": "/tmp/i06_rerun_check/material_versions.jsonl",
+      "sha256": "e39dbb29b85b10b119a56397e5fce56168b1409612b55dc32b876923a8fe7e54"
+    },
+    "m5_zip": {
+      "path": "/tmp/ASM_M5_ORIGIN128_complete_CORE.zip",
+      "sha256": "e8a13146289e9aabc1bd39d7e67314b17c4bea18a42c25827a540b5ddc42a766"
+    },
+    "observer_adapter_sha256": "f46f613bdb18621f5a630d1a578bd29340fdb632fe5292b807fa09d765b01148",
+    "pack_decompressed_sha256": "6499246edbf92071fc93aa65c6b5a11544efbb12f47080e4cb87766afb813771",
+    "pack_gz": {
+      "path": "artifacts/D09_M7_TAIL_ADMISSION_PREREG/m7tg_2448/delta/integrated/packs/group-08.pack.gz",
+      "sha256": "911defabccc98077b8bb2309eb98e3c94bc7e6aa6f2962cdad358c3e9419cab9"
+    },
+    "rom_js": {
+      "path": "m5/design/d04_word_rom.js",
+      "sha256": "7f76d5fa6f82106416932383f6f83914d9ca3e01333547eaca3c3cee93b48a71"
+    },
+    "root_sha256": "a13d7ab292472a052714c68fcac44728dc0649da00778eabc036463579219636",
+    "tape_decompressed_sha256": "85d4f67ddd1a48f326b8fd38b3c4855cac41b8ca210f4bd9966347f3cf13cc11",
+    "tape_gz": {
+      "path": "m5/design/d04_origin_tape.le21.gz",
+      "sha256": "cdee7601150cea51c5c996023358e69bcc61d29b44c791420303b0a86c24a5cd"
+    },
+    "version_edges": {
+      "path": "design/d04_version_edges.py",
+      "sha256": "0efc900c0948e9e8aa934d17b73fc20bf7307a75cb3a809af7b1272638454a8d"
+    }
+  },
+  "schema": "D09-I06-dependency-manifest-v1",
+  "source_commit": "da05511679932f1fd2bea90394b77180b33a4acc"
+}

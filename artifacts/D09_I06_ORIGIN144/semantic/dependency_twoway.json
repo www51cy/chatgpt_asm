@@ -1,0 +1,39 @@
+{
+  "all_deterministic_match": true,
+  "files": {
+    "alloc_fetch_outcomes.jsonl.gz": {
+      "bytes": 7157,
+      "match": true,
+      "sha256": "6db49ca75ae81b5c5e612ba25c04e388a636c49d336055c4f74d2cc0d78ed48f"
+    },
+    "dependency_coverage.csv": {
+      "bytes": 1711122,
+      "match": true,
+      "sha256": "edc58a2097ba10d22977e4d454e50e62d2398c2bfdd07e926d2efb24bc7b63de"
+    },
+    "dependency_coverage_matrix.csv": {
+      "bytes": 33722,
+      "match": true,
+      "sha256": "a534e440425fc9832b280bf04d254245f685c782431ba42568ac8b8e46e862cc"
+    },
+    "dependency_schema.json": {
+      "bytes": 12311,
+      "match": true,
+      "sha256": "d8a16310ff6066a4cf220d7785459662692334d4063e293736071f7412469b80"
+    },
+    "dependency_summary.json": {
+      "bytes": 5882,
+      "match": true,
+      "sha256": "51183dc095e48587d878db5b773ba3887ffd6f314236263b06da3e6f75ae2ea3"
+    },
+    "key_unit_dependencies.jsonl.gz": {
+      "bytes": 3852294,
+      "match": true,
+      "sha256": "dbdfc35a23b4a3a014db88c16bac366115263c3014c9a425ec27710db7aa1ff9"
+    }
+  },
+  "nondeterministic": [
+    "dependency_run.json"
+  ],
+  "schema": "D09-I07-dependency-twoway-v1"
+}

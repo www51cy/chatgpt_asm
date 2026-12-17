@@ -1,0 +1,75 @@
+{
+  "artifacts": {
+    "micro_certification.jsonl": {
+      "bytes": 2595857,
+      "gz_bytes": 350494,
+      "gz_sha256": "44ec8a0c5785a554346124313aa59162fc12d6da5e4e5dacb0ff073d73df63e4",
+      "sha256": "97f4a67cae9a6a709ba58c6cfa0af358084146441dc9f83dc31f821403838440",
+      "stored_as": "micro_certification.jsonl.gz"
+    },
+    "micro_certification_coverage.csv": {
+      "bytes": 1338068,
+      "sha256": "50d528c9322071a2ab25891f5bb76bfb8c0053adcc10709338502777604b0280"
+    }
+  },
+  "checker_program": "engineering/d09/multi/access.py (sha256 889a9fb21ac0d83c7affb83e25315c11c0d3ed7e1f876857685d56e23fc92a77) configured via m7tc/closure.py (sha256 c8893a78a6044180bfe99d5807dee1a8743cc501aa6d0f6fdaebf5588ec7f9cd) and engineering/d09/m4/run_origin64.py (sha256 3d4f04172a9b561d740bf79ca88e4a782abe8f94e39ebc75084e671c9e82a0c5) with START=0, kind=ORIGIN_LIVE, real tape design/d04_origin_tape.le21.gz (sha256 cdee7601150cea51c5c996023358e69bcc61d29b44c791420303b0a86c24a5cd, decompressed sha256 85d4f67ddd1a48f326b8fd38b3c4855cac41b8ca210f4bd9966347f3cf13cc11, 68488 words) and engineering/d09/m3/m3.py (sha256 2a266a303923baba9f300187f1c196fae3305ff89c50c84bb3e92f02995e8d1c)",
+  "configured_BOUNDARY_POINTS": [
+    2176,
+    2193,
+    2448
+  ],
+  "configured_BUDGET": 2448,
+  "configured_WIDTH": 17,
+  "failures": [],
+  "m5_zip_sha256": "e8a13146289e9aabc1bd39d7e67314b17c4bea18a42c25827a540b5ddc42a766",
+  "new_advances": 0,
+  "new_authority_transactions": 0,
+  "new_reference": 0,
+  "observer_adapter_sha256": "f46f613bdb18621f5a630d1a578bd29340fdb632fe5292b807fa09d765b01148",
+  "open_obligations": [
+    "full_control_register_resource_semantics",
+    "cross_original_deduplication",
+    "I2_complete",
+    "new_advances_0"
+  ],
+  "pack_sha256": "6499246edbf92071fc93aa65c6b5a11544efbb12f47080e4cb87766afb813771",
+  "root": "a13d7ab292472a052714c68fcac44728dc0649da00778eabc036463579219636",
+  "schema": "D09-I06-micro-certification-v1",
+  "source_commit": "da05511679932f1fd2bea90394b77180b33a4acc",
+  "terminal_db_sha256": "b0570b4d68f911ec46cf58b32500d915a753278cf1cef3576a76dd7a17be5b69",
+  "totals": {
+    "access:base": 22225,
+    "access:bit": 864,
+    "access:expire": 144,
+    "access:external": 288,
+    "access:fix": 136423,
+    "access:ld": 170004,
+    "access:next": 856718,
+    "access:put": 6942,
+    "access:r": 903044,
+    "access:rd": 3790392,
+    "access:w": 701389,
+    "access:wr": 2568159,
+    "accesses": 9156592,
+    "event:ALLOC": 1,
+    "event:FETCH": 144,
+    "event:GATE": 144,
+    "event:INPUT": 144,
+    "events": 433,
+    "links": 14401,
+    "opcodes:ALU": 498553,
+    "opcodes:BIT": 864,
+    "opcodes:BR": 7356,
+    "opcodes:CLEAR": 33984,
+    "opcodes:DYN": 6942,
+    "opcodes:END": 2448,
+    "opcodes:FIX": 136423,
+    "opcodes:GRANT": 144,
+    "opcodes:LD": 170004,
+    "ports": 314233,
+    "steps": 856718,
+    "words": 6358551
+  },
+  "units_attempted": 2448,
+  "units_certified": 2448
+}

@@ -1,0 +1,99 @@
+{
+  "access_kinds": {
+    "base": 22225,
+    "bit": 864,
+    "expire": 144,
+    "external": 288,
+    "fix": 136423,
+    "ld": 170004,
+    "next": 856718,
+    "put": 6942,
+    "r": 903044,
+    "rd": 3790392,
+    "w": 701389,
+    "wr": 2568159
+  },
+  "artifacts": {
+    "boundary.csv": {
+      "bytes": 829983,
+      "sha256": "388eb03d96ad0f997e18bdcbcda169880e595de19701a2562aa6310a15f25081"
+    },
+    "coverage.csv": {
+      "bytes": 641524,
+      "sha256": "d5fde9c28c7eb4f865d53f45199730cbd1e401023131d5d06da88a1e36271205"
+    },
+    "events.jsonl": {
+      "bytes": 257099,
+      "sha256": "afe76930f463910ab6977c6bd8f854c17e1262e9da1d06865d3ba552773e2f11"
+    },
+    "material_versions.jsonl": {
+      "bytes": 5370265,
+      "sha256": "e39dbb29b85b10b119a56397e5fce56168b1409612b55dc32b876923a8fe7e54"
+    },
+    "matrix92.csv": {
+      "bytes": 1914909,
+      "sha256": "4eca92d804d90a17f8442b37febc8e53dfa46b0e4011670ce8cf7475a445a569"
+    }
+  },
+  "complete_autonomous_production": 0,
+  "full_control_resource_causal_coverage": "OPEN",
+  "group8_pack_sha256": "6499246edbf92071fc93aa65c6b5a11544efbb12f47080e4cb87766afb813771",
+  "head": {
+    "digest": "9af729c8b918b137bceed1ba5e33d15e2a2f2d953a76bdbacf6a2a29d4f68331",
+    "index": 2448,
+    "state": "758521de23b4865ecf3ecbc799fb4779c02bd0864047dc36caab3d91abe744a2"
+  },
+  "m5_sha256": "e8a13146289e9aabc1bd39d7e67314b17c4bea18a42c25827a540b5ddc42a766",
+  "material_graph": {
+    "compared": 675648,
+    "counts": {
+      "ALLOC": 92,
+      "FETCH": 576,
+      "GATE_ATTEMPT": 5,
+      "GATE_COMMIT": 2,
+      "GATE_READ": 6912,
+      "INPUT_ATTEMPT": 6912,
+      "INPUT_COMMIT": 6912,
+      "ROOT": 92,
+      "consumed_event_version": 6912,
+      "same_commit": 2752
+    },
+    "run": "D04-origin-200-v1",
+    "sealed_fetch": [],
+    "units": 2448
+  },
+  "matrix_rows_including_root": 7347,
+  "micro_accesses_indexed": 9156592,
+  "micro_action_semantic_recheck_this_program": false,
+  "micro_opcodes": {
+    "ALU": 498553,
+    "BIT": 864,
+    "BR": 7356,
+    "CLEAR": 33984,
+    "DYN": 6942,
+    "END": 2448,
+    "FIX": 136423,
+    "GRANT": 144,
+    "LD": 170004
+  },
+  "micro_steps_indexed": 856718,
+  "new_advances": 0,
+  "new_authority_transactions": 0,
+  "new_reference": 0,
+  "nonordinal_ip_steps": 854846,
+  "observer_sha256": "0efc900c0948e9e8aa934d17b73fc20bf7307a75cb3a809af7b1272638454a8d",
+  "raw_events": {
+    "ALLOC": 1,
+    "FETCH": 144,
+    "GATE": 144,
+    "INPUT": 144
+  },
+  "repeated_ip_units": 1,
+  "root": "a13d7ab292472a052714c68fcac44728dc0649da00778eabc036463579219636",
+  "sidecar_bindings": 2448,
+  "source_commit": "27ee7aebeece421f336728a28b19ae16e36f2823",
+  "status": "I06_MATERIAL_PROJECTION_LIMITED_WAIT_D",
+  "terminal_db_sha256": "b0570b4d68f911ec46cf58b32500d915a753278cf1cef3576a76dd7a17be5b69",
+  "units": 2448,
+  "version_records": 21503
+}

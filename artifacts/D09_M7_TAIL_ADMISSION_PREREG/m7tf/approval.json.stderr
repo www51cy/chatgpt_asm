@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/mnt/data/m7tf/slice132.py", line 123, in <module>
+    elif len(args)==7 and args[0]=='run':run(*(Path(x).resolve() for x in args[1:6]),int(args[6]))
+                                         ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/m7tf/slice132.py", line 62, in run
+    start=time.monotonic();ah=gate(approval);initial,final,ops=plan(k)
+                              ~~~~^^^^^^^^^^
+  File "/mnt/data/m7tf/slice132.py", line 40, in gate
+    need(all(a.get(k)==v for k,v in want.items()),'NO_NEW_AUTHORIZATION')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/m7tf/slice132.py", line 19, in need
+    if not b:raise ValueError(s)
+             ^^^^^^^^^^^^^^^^^^^
+ValueError: NO_NEW_AUTHORIZATION

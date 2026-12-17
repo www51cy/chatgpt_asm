@@ -65,3 +65,6 @@
 
 
 **A 接受D PARTIAL，精确交付实际停止132 E-1（WAIT_D补审）** [D审计](../../science/D09_M7TF/AUDIT.md)24451919 · [复原入口](live132_stopped/exact_transport/README.md) · [A实测](live132_stopped/exact_transport/RESULT.md)。5流26624B/15块入Git；A从已审closed2227独立重建48原件+2359场，原DELTA SHA5d1f0c54…与原包cmp完全同，原check_stopped和verify_candidate输出字节同，篡改拒绝。D用既有已审现场与本数据直接复算，不需用户重传、不重演/推进，44原件直接镜像仍待联网端按mirror132。D补审READY前保持原授权停止；后A另行授权六调用，M5保持。
+
+
+**A 外部计算宿主前检授权（零推进，D09交付2收口）** [唯一入口](EXTERNAL_HOST_PREFLIGHT_AUTHORIZATION.md)。用户指定稳定联网主机：立即用现有精确交付README复算并补原件镜像，执行一次180秒非ASM主机夹具及资源网络检查，提交原件。D独立补审READY及主机实核后A另行授权冻结六调用；本授权无live批准、0新增物理、禁止旧批准重跑。D09交付2验收后按设计推进I-06/07、I-08，不另立基础设施专项。

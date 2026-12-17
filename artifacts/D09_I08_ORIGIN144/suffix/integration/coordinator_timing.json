@@ -1,0 +1,58 @@
+{
+  "inventories": {
+    "src2244_files": 2360,
+    "src2448_files": 2515,
+    "stage_files": 2549
+  },
+  "main": {
+    "cold_authenticate_s": 8.641909786034375,
+    "open_suffix_s": 0.23024013987742364,
+    "process_12_ticks_s": 1.1561151249334216,
+    "stage_build_s": 1.73206691397354,
+    "tick_seconds": {
+      "133": 0.0984201948158443,
+      "134": 0.0975632700137794,
+      "135": 0.09660214092582464,
+      "136": 0.09734155097976327,
+      "137": 0.0980445509776473,
+      "138": 0.0961621010210365,
+      "139": 0.09107670793309808,
+      "140": 0.09084677184000611,
+      "141": 0.09075643890537322,
+      "142": 0.09038123511709273,
+      "143": 0.09494437999092042,
+      "144": 0.09248928516171873
+    },
+    "total_s": 110.5179549921304
+  },
+  "tests": {
+    "changed_old_row": {
+      "passed": true,
+      "seconds": 27.618129729060456
+    },
+    "duplicate_receipt_idempotency": {
+      "passed": true,
+      "seconds": 8.932782208779827
+    },
+    "missing_confirmation": {
+      "passed": true,
+      "seconds": 8.79967068717815
+    },
+    "reclaim_guard": {
+      "passed": true,
+      "seconds": 8.894015661906451
+    },
+    "reopen_broken_chain": {
+      "passed": true,
+      "seconds": 19.685665159020573
+    },
+    "unrelated_group_replacement": {
+      "passed": true,
+      "seconds": 8.932689909124747
+    },
+    "wrong_old_token": {
+      "passed": true,
+      "seconds": 8.731141431024298
+    }
+  }
+}

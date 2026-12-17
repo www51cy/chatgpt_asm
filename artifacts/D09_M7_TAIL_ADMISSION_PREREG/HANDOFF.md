@@ -29,3 +29,6 @@
 
 
 **A 接受D PARTIAL，E-1原件交付（WAIT_D）** [D审计](../../science/D09_M7TD/AUDIT.md) · [交付核验](e1_delivery/RESULT.md)。本地完整v2及十层清单实核，142原件全部核验，生成轻量增量镜像包并通过隔离Git试验；实际远端大件未传输，D未取得原件。下一唯一动作送达真实原件并D增量补审，READY后另行授权两确认事务。禁止重复机器计算或修改冻结候选。
+
+
+**A M7-T-D D正式READY，唯一零推进闭合授权** [授权](TAIL_CLOSE_AUTHORIZATION.md) · [参数](tail_close_parameters.json)。D 14fef6414c097ddb05fc3e499858ec5267eff363，冻结 bd54fb18eefdc566d36e29fd9a8cb52a04999de5，源e30734ac；仅准协议五操作、新副本U2227保持、A2210→2227、v4583→4585。读回实际授权提交填a_authorization_commit，禁止旧批准/重算/新advance/自动重试/新组；D后审前不裁决后13拍，M5保持。

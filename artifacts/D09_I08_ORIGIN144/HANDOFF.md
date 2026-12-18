@@ -1,6 +1,10 @@
 # D09 I08 HANDOFF（A，2026-12-18）
 
-## 2026-12-18 A 最新裁决
+## 2026-12-18 A 最新裁决 · 转独立 D
+
+[经理复算](suffix/live_integration/A_REPACK.md)。fbc2bce2 外场 V2 零推进交付限定接受，取消下文重复 qualify 任务。第九组 16 段重压、整包和发布记录全等。D 分别后审 27ee7aeb 的 2448 终点及第九组、审查 1efd0d2d 的 V2 和真实批量守卫及 fbc2bce2 资格证据。两项通过后由 A 实核原授权条件。当前不签发批准、不执行204、不生成参考、不运行145拍。I06 原补证不变，CI 与部署暂停。
+
+## 上次裁决
 
 输入 20997c0b8bfc4708249f6c967e61f8724289a561。[经理复核](suffix/live_integration/A_REVIEW.md) · [修订入口](suffix/live_integration/regression_v2.py) · [实际复算](suffix/live_integration/cuts.json)。已收到真实2240双臂、2244/2448只读和旧入口资格，限定接受，停止重复旧交付。旧入口因跨拍前缀计数错误退出准入。以下先前接入任务由本段更新。
 

@@ -1,0 +1,147 @@
+{
+  "advance": 0,
+  "columns": [
+    "tick",
+    "start_u",
+    "old_count_condition",
+    "v2_prefix_check"
+  ],
+  "cuts": [
+    [
+      133,
+      2244,
+      true,
+      true
+    ],
+    [
+      134,
+      2261,
+      false,
+      true
+    ],
+    [
+      135,
+      2278,
+      false,
+      true
+    ],
+    [
+      136,
+      2295,
+      false,
+      true
+    ],
+    [
+      137,
+      2312,
+      false,
+      true
+    ],
+    [
+      138,
+      2329,
+      false,
+      true
+    ],
+    [
+      139,
+      2346,
+      false,
+      true
+    ],
+    [
+      140,
+      2363,
+      false,
+      true
+    ],
+    [
+      141,
+      2380,
+      false,
+      true
+    ],
+    [
+      142,
+      2397,
+      false,
+      true
+    ],
+    [
+      143,
+      2414,
+      false,
+      true
+    ],
+    [
+      144,
+      2431,
+      false,
+      true
+    ]
+  ],
+  "entry_sha256": "cd4cb64c7d3b239741d54b19e2a8036f07d6c81d6f359088ae06209768e1d1b1",
+  "external_inspect": {
+    "candidate": [
+      2176,
+      228699533,
+      19852
+    ],
+    "original": [
+      2176,
+      228699533,
+      335244
+    ]
+  },
+  "faults": {
+    "catalog_tamper": [
+      "catalog identity"
+    ],
+    "inter_batch_real_lease_invalidation": [
+      "lease/path identity"
+    ],
+    "inter_batch_real_path_swap": [
+      "lease/path identity"
+    ],
+    "intra_batch_real_path_replace": [
+      "lease/path identity"
+    ],
+    "packed_original_tamper": [
+      "sealed content mismatch"
+    ],
+    "preserved_active_residue": [
+      "PRESERVED_ACTIVE_RESIDUE",
+      "PRESERVED_ACTIVE_RESIDUE"
+    ],
+    "preserved_stage": [
+      "PRESERVED_STAGE",
+      "PRESERVED_STAGE"
+    ],
+    "root_tamper_after_auth": [
+      "wrong root",
+      "wrong root"
+    ],
+    "wrong_authority_observation_hash": [
+      "packed observation"
+    ]
+  },
+  "input_commit": "20997c0b8bfc4708249f6c967e61f8724289a561",
+  "live_execution": false,
+  "negative": [
+    "missing",
+    "future",
+    "off_by_one",
+    "wrong_tick",
+    "receipt_byte",
+    "publication",
+    "operation",
+    "archive_byte",
+    "approval_missing"
+  ],
+  "publication": "6d474ed24b26bab8d9508ed2d236d09b0aa8bfa8f2939d8457b4afab28cbe4fa",
+  "receipts": 420,
+  "reference": 0,
+  "segments": 12,
+  "transactions": 0,
+  "units": 204
+}

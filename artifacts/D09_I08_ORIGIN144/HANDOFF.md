@@ -1,4 +1,12 @@
 # D09 I08 HANDOFF（A，2026-12-18）
+
+## 2026-12-18 A 最新裁决
+
+输入 20997c0b8bfc4708249f6c967e61f8724289a561。[经理复核](suffix/live_integration/A_REVIEW.md) · [修订入口](suffix/live_integration/regression_v2.py) · [实际复算](suffix/live_integration/cuts.json)。已收到真实2240双臂、2244/2448只读和旧入口资格，限定接受，停止重复旧交付。旧入口因跨拍前缀计数错误退出准入。以下先前接入任务由本段更新。
+
+授权 d282-run 只做修订版零推进 qualify 及跨拍检查。沿用原依赖与原场，在仓库根执行 python -B artifacts/D09_I08_ORIGIN144/suffix/live_integration/regression_v2.py qualify --output /tmp/i08-v2-result.json --timings /tmp/i08-v2-timing.json（使用空闲新输出路径），按经理复核文档比对 cuts.json。针对真实只读恢复后历史核验、确认前对照隔离、压缩字节一致性、操作和收据、资源计时、失败保全进行增量核查。提交原件、实测与读回。D 独立完成原2448终点与第九组后审，并对真实批量守卫及精确 V2 提交和新资格审查。两项通过后由 A 实核激活原唯一204工程预算。当前不得签发或使用新批准，不启动 run、不重算参考、不运行145拍。M5保持，I06原补证不变，CI与部署暂停。
+
+## 前次交接记录
 输入9fea91e19ab797aac361552d198ac6c27c2a1e02。目标仍为真实权威整机连续活动尾及长程资源能力，不为诊断或离线证书自身延伸。原M5权威冻结；D09交付2的2448终点独立后审未到，I06跨层补证原授权不变。
 
 - 已有真实证据：[M7-T-G原执行](../D09_M7_TAIL_ADMISSION_PREREG/m7tg_2448/README.md)；[I08零推进外部交付](suffix/integration/RESULT.md)；[A实际原件及新有限构造](suffix/integration/active_obs/RESULT.md)、[程序](suffix/integration/active_obs/live_obs_batch.py)、[复算](suffix/integration/active_obs/verify_live_obs_batch.py)、[实测](suffix/integration/active_obs/result.json)。离线full-terminal coordinator不具备尚未生成真实unit/obs时的写入接续路径，不能作为实时权威或触发回归，保留作历史验收器。

@@ -1,0 +1,9 @@
+# D09 I08 HANDOFF（A，2026-12-18）
+输入9fea91e19ab797aac361552d198ac6c27c2a1e02。目标仍为真实权威整机连续活动尾及长程资源能力，不为诊断或离线证书自身延伸。原M5权威冻结；D09交付2的2448终点独立后审未到，I06跨层补证原授权不变。
+
+- 已有真实证据：[M7-T-G原执行](../D09_M7_TAIL_ADMISSION_PREREG/m7tg_2448/README.md)；[I08零推进外部交付](suffix/integration/RESULT.md)；[A实际原件及新有限构造](suffix/integration/active_obs/RESULT.md)、[程序](suffix/integration/active_obs/live_obs_batch.py)、[复算](suffix/integration/active_obs/verify_live_obs_batch.py)、[实测](suffix/integration/active_obs/result.json)。离线full-terminal coordinator不具备尚未生成真实unit/obs时的写入接续路径，不能作为实时权威或触发回归，保留作历史验收器。
+- 数学约束：原真实204个确认切点，原controller源每个缺观察状态至少两次重复检查，原2176已确认包内观察须逐件hash绑定。候选仅合并17对象的全租约检查，全部原字节仍核；正常完整观察、真实D05状态转换、事务回执与故障守卫不可取消，错绑定、外部路径或租约变化拒绝，不能确认或回收。
+- **立即授权现有稳定外部科研主机（d282-run优先）仅零推进实际整机接入验证。** 不重复已完成正常2244/2448分离历史回放。用本次build_for_resident在同冻结M7-T-G实际MRO的独立派生类只替换有效Tail._obs_complete；绑定实际源码/依赖SHA，原worker/权威/观察/物理不变。在原已封存真实U2240/A2227/v4610 OBSERVATION_INCOMPLETE现场独立副本，按已验证只读实际接续入口分别运行原和候选，两臂实际冷认证及相同热检查，精确比对status/token/head、旧全部原件、DB/回执不变、实际lease/content计数与墙钟；保留原故障负例，增测批间/批内真实路径/租约失效及错误权威hash。只读READY/BUDGET_END对照可复用外部既有真实2244/2448入口，实际整机类核对新旧结果；不生成unit/事务/参考，不修改原现场、不清marker。无法继承真实场则BLOCKED，不重跑物理构造夹具。
+- 结合原M7-T-G实际run_locked构造最小真实回归入口，不创建分离预测协调器：使用真实resident同一权限域、真实DB/worker/确认路径；既有未来204原件仅为独立只读对照，严禁提供引擎/作为尾部输入；原reference144.js真生成调用不进入新回归，须将新引擎的真实unit及实际obs在确认前与封存对照逐字节核验。原启动/失败/归档回收/发布/观察/旧原件/恢复义务全部保持，真实异常停。完整计时包括外部inventory/preserved、真实操作互斥分层及I/O；目前只准构造、原件资格与零推进实测，不生成新批准。
+- D独立：先完成原2448终点＋第九组正式后审；另对实际接入、原故障边界及冻结精确候选的零推进证据作增量审查，明确批首尾guard间隔及失败语义。既有[EXTERNAL_AUTHORIZATION](suffix/EXTERNAL_AUTHORIZATION.md)的唯一204实际/420确认/12归档/一次第9组/0参考条件授权范围保持、不增量；本次明确分离候选不是该真实执行入口、不能以其READY启动。原D条件、独立主机/资源/原件、真实固定候选全部满足且A核对后才使用唯一工程对照。原自然历史预算耗尽，禁止145拍、反事实、重算参考、改物理/旧原件、CI/部署。I1/I2、9b/10未过，M5唯一正式权威。
+- 原I06跨层补证仍按原授权交付，勿重复派发。提交实际程序、原件身份、实际结果和日志，读回后A收口，不用局部结构或样本替代整机验收。

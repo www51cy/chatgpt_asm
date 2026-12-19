@@ -1,5 +1,7 @@
 # ASM 科研总路线与累积知识（CURRENT）
 
+**2026-12-19 A · 第二宿主预检交接** [执行说明](artifacts/D09_I08_ORIGIN144/host_handoff/README.md)。执行端仅回传四份测量原件。当前未收到另一台机器的测量，原根零推进，M5 保持，冻结自然执行仍未授权。
+
 **2026-12-19 A · 接受 D 限域通过，冻结自然基线保持，时间窗口待核实** [D 运行器审计](science/D09_I08_ORIGIN144_NATURAL_RUNNER/AUDIT.md) · [历史调度](artifacts/D09_I08_ORIGIN144/transfer/RESULT.md) · [宿主双测](artifacts/D09_I08_ORIGIN144/transfer/HOST.md) · [交接](artifacts/D09_I08_ORIGIN144/HANDOFF.md)。§200 的3516个同体同拍第二动作全部对应额外机会，含188次首次填格；每体每拍一条且完整保序时四次出生不能按原拍复现。未证明自然能力退化。D 四项及派生运行器均限域通过，实盘两次合成预检通过身份和复制恢复，连续可用时长未核实。原根零推进，NOT_AUTHORIZED。M5保持，9a有界，9b/10未过。
 
 **2026-12-19 A · 冻结派生自然运行器提交 D 独立审计，零自然拍未授权** [送审](artifacts/D09_I08_ORIGIN144_NATURAL_RUNNER_D_SUBMISSION/D_SUBMISSION.md) · [清单](artifacts/D09_I08_ORIGIN144_NATURAL_RUNNER_D_SUBMISSION/submission.json) · [冻结包](artifacts/D09_I08_ORIGIN144_NATURAL_RUNNER_FREEZE/RESULT.md) · [交接](artifacts/D09_I08_ORIGIN144/HANDOFF.md)。将冻结派生自然运行器（提交 `b6c1a865`，`freeze.json` `44266640…`、`verified.json` `117d90f6…`）正式送 D 独立审计，请核六项：3+3 补丁最小性与冻结身份未改、派生入口路径与身份保持、未授权门与授权文档逐字段校验及无绕过（程序层开关非密码学强制边界由 D 判）、协议语义/EOF/恢复/停止/逐代分账/端口标记保持、91 项只读+合成核验充分性与 D F4 边界保留、执行门机制判断。D 只读零自然单元、禁设令牌/禁运行 `run`；结论归 `science/D09_I08_ORIGIN144_NATURAL_RUNNER/AUDIT.md`。通过后 A 再作真实宿主资源预检与身份读回并另签发执行授权。本轮零自然拍、原根 `86926d72…` 零推进、`NOT_AUTHORIZED`、冻结包 `UNAUDITED`；M5 唯一权威，9a 有界，9b/10 未过。

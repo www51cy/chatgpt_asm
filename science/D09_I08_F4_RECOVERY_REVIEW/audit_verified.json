@@ -1,0 +1,114 @@
+{
+  "all_cross_checks_pass": true,
+  "authority_matrix": {
+    "frozen_confirm_bound_substituted_only": true,
+    "frozen_recover_prepare_not_claimed": true,
+    "long_full_state_matches_primary_fixture": true,
+    "long_negative_faults": 11,
+    "segments": 16,
+    "serve_negative_faults": 7,
+    "serve_path_units": 4352
+  },
+  "checkpoint_contract": {
+    "checkpoint_bytes": 2079,
+    "identity_rejections_with_recomputed_digest": 3,
+    "malformed_state_rejected": "2/2",
+    "malicious_structure_rejected": "6/6",
+    "semantic_mutation_accepted_demonstrates_trusted_digest_precondition": true,
+    "single_byte_flip_rejected": "2079/2079",
+    "truncation_rejected": "2079/2079"
+  },
+  "commit_binding": {
+    "package_unchanged_after_submission": true,
+    "primary_evidence_commit": "024353bb667f4e8095b891dfdd3602b0acfd49c2",
+    "primary_evidence_tree_unchanged_except_allowed_submission_docs": true,
+    "prior_audit_and_current_handoff_untouched": true,
+    "prior_audit_commit": "3056c18d5f76d07a90a424bb684693cdd6a4000d",
+    "submission_commit": "e59924061cd53a9b35e4b48be8e57692229b7538",
+    "submission_files_added": 14,
+    "verified_head": "e59924061cd53a9b35e4b48be8e57692229b7538"
+  },
+  "crash_matrix": {
+    "archive_crash_stages": 12,
+    "origin_scenarios": 6,
+    "origin_zero_transition": true,
+    "pending_residue_rule_explicit": true,
+    "postcommit_resume_state_matches": true,
+    "precommit_rollback_state_matches": true
+  },
+  "frozen_bindings": {
+    "all_pinned_hashes_match": true,
+    "authority_py_sha256": "b7a63ddef61466e1ef6979e5598d7509da853783434f72f4fa3509043cba10a0",
+    "primary_evidence_files": 40,
+    "primary_implementation_files": 24,
+    "stream_archive_py_sha256": "c3b5ebbbf4ae0ac0f5f8c2577a1a66b124d7812815f633d870e7bb1c673f4586"
+  },
+  "independent_primary_recompute": {
+    "fixture_bytes": 3123,
+    "fixture_final_state": {
+      "a": 4352,
+      "archive": "6829ad90790017c385d59615cb53f788d5b88a4b07008a1e2772cbc348908ee4",
+      "locked": false,
+      "u": 4352,
+      "unit": "9bc43238c9f34e07f04d603911527327a331270c90a6ef5aee444551457572e2",
+      "v": 8720
+    },
+    "fixture_root_sha256": "591586ca88f731899a7fed4f35db47bfa38eac364f0d3c4d3917270e38e7ac9b",
+    "history_rows": 4352,
+    "history_sha256": "21a66f22eed943ea73c1d949f5df91c783040674117f6973f22c882d1cc479a3",
+    "origin_state": {
+      "a": 0,
+      "archive": "0574eb1c510e2a7a169b1b860564ce9f74674bb74d5841918e9fb9aceafbecbb",
+      "locked": false,
+      "u": 0,
+      "unit": "0574eb1c510e2a7a169b1b860564ce9f74674bb74d5841918e9fb9aceafbecbb",
+      "v": 0
+    }
+  },
+  "package_sums": {
+    "all_match_sha256sums": true,
+    "files": 13
+  },
+  "port_semantics": {
+    "acceptance_decision_status": "RECORDED_BY_IMPLEMENTER_FOR_D_REVIEW",
+    "decision_recorded_not_formally_adopted_by_d": true,
+    "grid_total": 21384,
+    "marked": 2376,
+    "marked_all_differ_from_unified_candidate": "2376/2376",
+    "regular": 19008
+  },
+  "source_guards": {
+    "confirm_bound_substitution_only": true,
+    "explicit_pending_cleanup_rule_in_crash_matrix": true,
+    "frozen_hashes_asserted_in_service": true,
+    "reproduce_isolation": "mktemp -d copy, scripts and outputs outside repo, trap cleanup",
+    "reproduce_runs_five_tests_diffs_and_checks_sums": true,
+    "root_natural_advance_forbidden": true
+  },
+  "storage_matrix": {
+    "corruption_exceptions": {
+      "archive_body_bitflip": "ValueError",
+      "archive_body_truncated": "EOFError",
+      "archive_manifest_corrupt": "ValueError",
+      "archive_manifest_missing": "FileNotFoundError",
+      "obs_tail_corrupt": "AssertionError",
+      "obs_tail_missing": "FileNotFoundError",
+      "spool_tail_corrupt": "ValueError"
+    },
+    "corruption_rejection_cases": 7,
+    "explicit_model_boundaries": 5,
+    "injected_errors": [
+      "ENOSPC",
+      "ENOSPC",
+      "EROFS",
+      "ENOSPC"
+    ],
+    "injected_fault_scenarios": 4,
+    "retry_converges_to_baseline": true
+  },
+  "zero_natural_scope": {
+    "all_naturalUnits_fields_zero": true,
+    "all_scopes_declare_zero_natural_ticks": true,
+    "natural_run_data_created": false
+  }
+}

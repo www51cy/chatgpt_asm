@@ -1,0 +1,162 @@
+{
+  "format": "d09-i08-natural-runner-freeze-v1",
+  "status": "FROZEN_PENDING_INDEPENDENT_D_AUDIT",
+  "auditStatus": "UNAUDITED_PENDING_INDEPENDENT_D_AUDIT",
+  "naturalUnits": 0,
+  "originRootAdvancement": 0,
+  "execution": "NOT_AUTHORIZED",
+  "identity": {
+    "engine": "10c503609a61ca57a58d0f824d6472551289b343586d01a0bea3e8bd755459e0",
+    "journal": "2cf7519b616f237f00b17b1f22b85324e070682676d48990fa2ebdbd698dfc35",
+    "run": "I08-origin-v1",
+    "tape": "85d4f67ddd1a48f326b8fd38b3c4855cac41b8ca210f4bd9966347f3cf13cc11"
+  },
+  "root": "86926d72c434fb5a4b561583eb585027e05554fc067ef7c5e22a61cfcb5a1d13",
+  "rootBytes": 2079,
+  "stateSha256": "5e1961e024929161750233df570891f879dd711ba21df3724894bf3b723b4304",
+  "schedule": {
+    "ticks": 68488,
+    "unitsPerFullTick": 17,
+    "normalUnits": 1164296,
+    "eofAdmissionIndex": 1164297,
+    "physicalWindowUnits": 1164297,
+    "indexOf": "17t + (p===0 ? 1 : p===6 ? 17 : 2 + 3(p-1) + s)",
+    "segmentPolicy": {
+      "adoptedFrom": "frozen long/ledger.py B=272 (16 ticks)",
+      "unitsPerSegment": 272,
+      "ticksPerSegment": 16,
+      "fullSegments": 4280,
+      "tailUnitsNormalHorizon": 136,
+      "tailUnitsWithEofAdmission": 137,
+      "designMemoNote": "4352 units/segment design memo is reference only, not this run policy"
+    }
+  },
+  "observer": {
+    "spec": "I08-required-events-slots-receipt-v1",
+    "workerSha256": "e07edb3fb79ccd43112fa20e82d4c82a2c3779d2e93cc6c67d742c4776aa7a53"
+  },
+  "derivedPatches": {
+    "bridge": [
+      {
+        "from": "const limit=natural?1164296:4352",
+        "to": "const limit=natural?1164297:4352"
+      },
+      {
+        "from": " A.equal(n,limit);console.log(JSON.stringify({n,identity,root:root.digest}));process.exit(0)",
+        "to": " A.equal(n,1164296);A.equal(indexOf(68488,0,0),limit);console.log(JSON.stringify({n,identity,root:root.digest,eofAdmission:limit}));process.exit(0)"
+      },
+      {
+        "from": " // Origin is connected for restore only. No natural transition before separate admission.\n A(!natural,'WAIT_D')",
+        "to": " // Origin is connected for restore only. Natural transition requires explicit A authorization token.\n A(!natural||process.env.D09_NATURAL_AUTHORIZATION==='AUTHORIZED','NATURAL_AUTHORIZATION_REQUIRED')"
+      }
+    ],
+    "ledger": [
+      {
+        "from": "self.limit=N if mode=='origin' else 4352",
+        "to": "self.limit=N+1 if mode=='origin' else 4352"
+      },
+      {
+        "from": "self.p=subprocess.Popen(['node',here/'bridge.js',mode],stdin=subprocess.PIPE,stdout=subprocess.PIPE)",
+        "to": "self.p=subprocess.Popen(['node',os.environ['D09_DERIVED_BRIDGE_ENTRY'],mode],stdin=subprocess.PIPE,stdout=subprocess.PIPE)"
+      },
+      {
+        "from": "assert self.mode=='fixture' and self.index<self.limit",
+        "to": "assert (self.mode=='fixture' or (self.mode=='origin' and os.environ.get('D09_NATURAL_AUTHORIZATION')=='AUTHORIZED')) and self.index<self.limit"
+      }
+    ]
+  },
+  "derivedHashes": {
+    "frozenBridgeSha256": "2cf7519b616f237f00b17b1f22b85324e070682676d48990fa2ebdbd698dfc35",
+    "frozenLedgerSha256": "0ce70ae2686b7432e338c7814d3f00d633abb75d33476f5b6259d4c58169b18b",
+    "derivedBridgeSourceSha256": "30571af8429e9e798f50e8bae52bf6499a22e091ccfc9ab9664963d2ba4c8cd5",
+    "derivedLedgerSourceSha256": "55c0c93e797a97dca916513b92613678a53153306bfa1fb4934a5b5072be9de3",
+    "derivedBridgeEntrySha256": "834700dff95837cb9a1a1c762cb62b444f16c601f7e6ea760604dcadb1d4fe0e",
+    "naturalRunnerSha256": "a78315563d93bdd6fd46137eb61915753fa833b0fad68da57eb9cc336b630b90",
+    "verifyFreezeSha256": "36d58d6b931d23526b792fa6f1cf2a415fac8f97f4a83b1002053368580371d5",
+    "protocolJsonSha256": "312b07ffcb4a16e266652acbb7f862edccd3d7142298b23d45968965cd432f75",
+    "startupVerifiedJsonSha256": "193d81cdb620124f4e44b5fab04a721baa32d34aecc505cb9c1add00b1297b34"
+  },
+  "authorizationGate": {
+    "format": "d09-i08-natural-execution-authorization-v1",
+    "requiredFields": [
+      "format",
+      "issuer",
+      "decision",
+      "issuedAt",
+      "bindings",
+      "scope",
+      "hostPreflight"
+    ],
+    "issuer": "A",
+    "decision": "EXECUTION_AUTHORIZED",
+    "bindings": {
+      "protocolSha256": "312b07ffcb4a16e266652acbb7f862edccd3d7142298b23d45968965cd432f75",
+      "startupVerifiedSha256": "193d81cdb620124f4e44b5fab04a721baa32d34aecc505cb9c1add00b1297b34",
+      "freezeJsonSha256": "sha256 of this freeze.json (validated at runtime)",
+      "derivedBridgeSourceSha256": "30571af8429e9e798f50e8bae52bf6499a22e091ccfc9ab9664963d2ba4c8cd5",
+      "derivedBridgeEntrySha256": "834700dff95837cb9a1a1c762cb62b444f16c601f7e6ea760604dcadb1d4fe0e",
+      "derivedLedgerSourceSha256": "55c0c93e797a97dca916513b92613678a53153306bfa1fb4934a5b5072be9de3",
+      "naturalRunnerSha256": "a78315563d93bdd6fd46137eb61915753fa833b0fad68da57eb9cc336b630b90",
+      "identity": {
+        "engine": "10c503609a61ca57a58d0f824d6472551289b343586d01a0bea3e8bd755459e0",
+        "journal": "2cf7519b616f237f00b17b1f22b85324e070682676d48990fa2ebdbd698dfc35",
+        "run": "I08-origin-v1",
+        "tape": "85d4f67ddd1a48f326b8fd38b3c4855cac41b8ca210f4bd9966347f3cf13cc11"
+      }
+    },
+    "scope": {
+      "normalUnits": 1164296,
+      "eofAdmissionIndex": 1164297,
+      "physicalWindowUnits": 1164297,
+      "segmentUnits": 272
+    },
+    "hostPreflight": {
+      "checkedBy": "A",
+      "passed": true,
+      "reportPath": "inside repository, existing file",
+      "reportSha256": "sha256 of report file"
+    },
+    "tokenEnv": "D09_NATURAL_AUTHORIZATION=AUTHORIZED set only in-process by natural_runner.py after validation"
+  },
+  "derivedFiles": {
+    "FREEZE.md": "28c89e5455688121afbb7ead03ca05edda7734ac4e00dc25d0b6104cdf7a7f36",
+    "RESULT.md": "9e40ab9432a560988b4a39ef13c2f720e82dbb6771345c42946b2839da0907f1",
+    "derived_bridge.source.js": "30571af8429e9e798f50e8bae52bf6499a22e091ccfc9ab9664963d2ba4c8cd5",
+    "derived_bridge_entry.js": "834700dff95837cb9a1a1c762cb62b444f16c601f7e6ea760604dcadb1d4fe0e",
+    "derived_ledger.source.py": "55c0c93e797a97dca916513b92613678a53153306bfa1fb4934a5b5072be9de3",
+    "natural_runner.py": "a78315563d93bdd6fd46137eb61915753fa833b0fad68da57eb9cc336b630b90",
+    "verify_freeze.py": "36d58d6b931d23526b792fa6f1cf2a415fac8f97f4a83b1002053368580371d5"
+  },
+  "portMarkerFallback": {
+    "id": "F4-PORT-FALLBACK-BOUNDED-ACCEPTANCE",
+    "reporting": "count FETCH events with extended=true per unit and by ISA op in port_markers.jsonl; report trigger-dependent scientific effects separately; no equivalence claim"
+  },
+  "accounting": "material fill, same-value historical contribution, delivery and downstream actual consumption are reported separately per generation and never substituted",
+  "stopRules": [
+    "identity/root/tape/engine/journal mismatch stops immediately and preserves originals",
+    "missing/conflicting confirmation or observation stops new computation and preserves originals",
+    "archive/chain/observation verification failure, resource limit, authority unavailable, storage ENOSPC/EROFS or partial write, dual writer, or frozen protocol violation stops immediately",
+    "no retry, no resume, no tape substitution, no fabricated EOF; only machine/ledger-confirmed EOF (terminal=1, phase=7 at index 1164297) or illegal-input/cursor/TTL/cost terminal codes are physical terminations"
+  ],
+  "explicitBoundaries": [
+    "I1 real power-loss/device-reorder/torn-sector/filesystem-log semantics not modeled",
+    "real mount-level ENOSPC/EROFS not measured (syscall/path error injection only)",
+    "multi-host/network filesystem/protocol-external concurrent writers out of scope",
+    "untrusted checkpoint accepted only with external trusted digest; checkpoint binds engine/tape but not run identity (cross-run replay protection relies on receiver ledger/manifest)",
+    "frozen M5 dense path recover()/prepare() hardcodes 1217/1215, not adapted or tested under 4352",
+    "production long-horizon throughput and deployment not certified"
+  ],
+  "prohibitions": [
+    "no natural units before independent D audit and A authorization",
+    "no modification of frozen physics/candidate/primary evidence/old audit records/prereg package",
+    "no deployment/CI; no direct ledger/origin tape fabrication or fixture/UID-directed word substitution",
+    "no connecting old fields, stitching projections, injecting history ledgers into runtime, or merging per-generation accounts",
+    "M5 remains sole formal authority; 9a bounded synthetic only; 9b/10 not passed"
+  ],
+  "nextGates": [
+    "independent D audit of this frozen derived natural runner package",
+    "A real-host resource preflight and identity readback",
+    "A formal d09-i08-natural-execution-authorization-v1 authorization bound to this package and host preflight report",
+    "only then natural_runner.py run <auth.json> <new-data-dir> from origin root 86926d72..."
+  ]
+}

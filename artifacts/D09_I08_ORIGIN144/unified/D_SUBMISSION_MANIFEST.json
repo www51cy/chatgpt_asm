@@ -1,0 +1,95 @@
+{
+  "format": "d09-unified-d-audit-submission-v1",
+  "date": "2026-12-19",
+  "role": "A manager submission to D independent scientific audit (not an audit verdict)",
+  "evidence_commit": "6ceb455a1ae512a205c6043386bb119650d6bec7",
+  "branch": "engineering/e1-e2-u1-matrix-contract",
+  "frozen_candidate": {
+    "manifest_sha256": "46458c7bb2679aafdcd5a816887cd24a3d747f648f9955ffff6199e785c719bf",
+    "candidate_tree_sha256": "122462a95759516f208f7cd3a699d9c71fcaf0613d822f92a0eda01cbc02cda4",
+    "design_files": 217,
+    "patched_files": [
+      "d04_composition.js",
+      "d04_isa_rom.js"
+    ],
+    "source_zip_sha256": "e8a13146289e9aabc1bd39d7e67314b17c4bea18a42c25827a540b5ddc42a766"
+  },
+  "evidence_sha256": {
+    "RESULT.md": "ff71cd93c555ac5baefc60d330eac173c456717e5c5c47d1dfe54ed63fd5a5af",
+    "SHA256SUMS": "630d686034499eed96b381f669a29b106f8ed922545e11c253ecee24cafe01b1",
+    "result.json": "c4e2e8595260310b9c46bb5ef3aed94bc1daa11852793880939be2e2c28a044c",
+    "paired.csv.gz": "e118f93b0809a8a01db10dbb032a349564382a30901e054e4e010c30cf66d9ac",
+    "regress.py": "da3e2d5f59f140f12ba73d1dc7ec01839c659bc521082af3d9922a6595117c1b",
+    "regress.js": "edfa8ac31b85ed97572a42afa422cdd0c4dc027f0b97e853a54127a4e9ff5ead",
+    "freeze_candidate.py": "5c122d602b2b5c72530698fb844e16af726423732422dfe6c58fabff3eea30a5",
+    "manifest.json": "46458c7bb2679aafdcd5a816887cd24a3d747f648f9955ffff6199e785c719bf"
+  },
+  "source_inputs": {
+    "run200_sha256sums": "95c2e19c063eebeb310658ba464c96dd1caa5012b8275de929d2b276ce7fb62c",
+    "run200_states_lines": 68488,
+    "trace_rows": 34877,
+    "flow_rows": 18783,
+    "production_rows": 53660
+  },
+  "candidate_recovery_files_sha256": {
+    "d04_resume.js": "adb07df2200fd324073da9f4cc47614aae04ad75e3d935977ad4d352ee9eda7c",
+    "d04_admission.js": "46b3917e5b1d1a4dc5f890df4972f7eecf98737222f42fa7374880f8d91a329a",
+    "d04_origin.js": "c834719308fc989c9df858b5983fb5b2627fc0ee5d91aac6ec20ed148571ab19",
+    "d04_word.js": "c618a8dac42a8499528f3dd562579797b20efe62eb17f93349175560cf2af9a2",
+    "d04_word_guard.js": "8cf7b99126053e1e05d645e1bb7f6e358f8239d09b2b2e2f86ad910bbd88450c"
+  },
+  "audit_focus": [
+    {
+      "id": "F1",
+      "name": "historical_causal_contribution",
+      "requirements": [
+        "independently recompute 53660 production rows and 68488 old replay ticks with zero mismatch",
+        "verify same-preimage raw pre-fetch word retained, Node input only pre key, zero ledger/UID-targeted data or edits",
+        "verify 1290 fills, 14 births, 8191 soft failures, 15 allocations, 1884 refusals, 12 reclaim clears, 28 revival boundaries, 100 relation branches, 1032 temp pointers",
+        "verify ALLOC pending-child retention is the sole policy divergence and all discarded/non-lossless mapping items are registered",
+        "reject full-old-machine equivalence, spliced projections, or long-range natural inheritance claims from this regression"
+      ]
+    },
+    {
+      "id": "F2",
+      "name": "execution_cost",
+      "requirements": [
+        "verify per-row cost range 117..457, total 7069053, phase5 cap 1072, scratch peak 32/cap, debit identity, and cap/peak checks",
+        "verify no off-books cost or cap bypass and no mixing of different physical/projection cost baselines",
+        "record that physical wall-clock/memory/throughput and long-horizon natural compute cost are not established by this evidence"
+      ]
+    },
+    {
+      "id": "F3",
+      "name": "observation_completeness",
+      "requirements": [
+        "verify full 479-byte/3826-bit canonical pre/post state packets and canonical roundtrip for every row",
+        "verify dual pointers/registers (excluding 12 release_clear actor-slot boundaries), shared-write targets, fill/birth target changes, age < 40000, ownership handles, unchanged masks, post-failure control, pending retention/refusal continuation",
+        "verify old post-tick special events are replay-only and never fed to runtime, and no unobserved hidden state or truncated fields exist"
+      ]
+    },
+    {
+      "id": "F4",
+      "name": "long_range_recovery_capability",
+      "requirements": [
+        "audit exact patched candidate tree recovery/admission/origin/transaction contracts and canonical full-state save/restore, unit-boundary capture, digest/tape/prefix binding, tamper/invalid-state rejection",
+        "state explicitly that single-step historical row regression is not itself long-range recovery or raw-origin natural lineage certification",
+        "if existing recovery evidence is insufficient under the patched candidate, return FAIL/PARTIAL with exact bounded synthetic recovery tests required before raw-origin natural lineage computation"
+      ]
+    }
+  ],
+  "pass_condition": "D returns PASS for all four audit_focus items on the exact evidence_commit with no blocking counterexample; otherwise audit is not passed.",
+  "post_pass_next": {
+    "condition": "only after all four D audit items PASS with no blocking finding",
+    "action": "enter raw-origin natural lineage computation from candidate/d04_origin_root.json and candidate/d04_origin_tape.le21.gz with fixed physics and separately frozen budget/stop/observation/recovery protocol",
+    "prohibited": [
+      "splice old field or historical ledger/projection into raw-origin run",
+      "new natural ticks during this audit step",
+      "rerun 204 or 145",
+      "deploy or alter frozen physics/old records"
+    ],
+    "started_in_this_submission": false
+  },
+  "d_output": "science/D09_I08_ORIGIN144/AUDIT.md",
+  "a_self_check_status": "UNAUDITED until D independent verdict"
+}

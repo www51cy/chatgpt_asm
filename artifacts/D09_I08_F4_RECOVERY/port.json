@@ -1,0 +1,372 @@
+{
+  "scope": "synthetic port-marker grid only; zero natural ticks",
+  "selectionRule": {
+    "trigger": "both marker words at (pc+9)%11 and (pc+10)%11 equal 0022 (each 8) AND op in {1,2,3,5}",
+    "selectedCoreWhenTriggered": "classic M5 design (M5_DESIGN/d04_word.js) on unpacked pre-state",
+    "selectedCoreOtherwise": "unified candidate (unified/candidate/d04_word.js)"
+  },
+  "grid": {
+    "pairs": 6,
+    "pcs": 11,
+    "masks": 4,
+    "words": 81,
+    "total": 21384,
+    "marked": 2376,
+    "regular": 19008
+  },
+  "selection": {
+    "matched": 21384,
+    "selectedCoreMatchesClassic": 2376,
+    "candidateCoreMatchesUnmarked": 19008,
+    "unmarkedMatchesCandidate": 19008
+  },
+  "selectedMarked": {
+    "marked": 2376,
+    "postEqual": 0,
+    "postDiff": 2376,
+    "coreReceiptEqual": 0,
+    "coreReceiptDiff": 2376,
+    "byOp": {
+      "1": {
+        "rawArgs": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "cases": 594,
+        "postEqual": 0,
+        "postDiff": 594,
+        "receiptEqual": 0,
+        "receiptDiff": 594,
+        "diffRawN": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ]
+      },
+      "2": {
+        "rawArgs": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "cases": 594,
+        "postEqual": 0,
+        "postDiff": 594,
+        "receiptEqual": 0,
+        "receiptDiff": 594,
+        "diffRawN": [
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26
+        ]
+      },
+      "3": {
+        "rawArgs": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "cases": 594,
+        "postEqual": 0,
+        "postDiff": 594,
+        "receiptEqual": 0,
+        "receiptDiff": 594,
+        "diffRawN": [
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35
+        ]
+      },
+      "5": {
+        "rawArgs": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "cases": 594,
+        "postEqual": 0,
+        "postDiff": 594,
+        "receiptEqual": 0,
+        "receiptDiff": 594,
+        "diffRawN": [
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53
+        ]
+      }
+    },
+    "diffExamples": [
+      {
+        "i": 0,
+        "j": 1,
+        "pc": 0,
+        "mask": 3,
+        "n": 9,
+        "op": 1,
+        "arg": 0,
+        "postEqual": false,
+        "receiptDiffKeys": [
+          "actions",
+          "cost"
+        ],
+        "selectedCore": "classic",
+        "candidatePostSha": "55b3829a37ed4cf5112a27ca17b2cf8b06e46718ecf6c12bea5e70616017d6f6",
+        "classicPostSha": "4148ff02cb4369a2cbdac119df28ab823aaad13b4096f219d12c2da00613859a"
+      },
+      {
+        "i": 0,
+        "j": 1,
+        "pc": 0,
+        "mask": 3,
+        "n": 10,
+        "op": 1,
+        "arg": 1,
+        "postEqual": false,
+        "receiptDiffKeys": [
+          "actions",
+          "cost"
+        ],
+        "selectedCore": "classic",
+        "candidatePostSha": "a26d7b2d8d95d26ee9edb7db11811d9d730efbdfb1b2256609324a29ac5cd884",
+        "classicPostSha": "041b3757b29b3c38f579e40db320fe43c9a76c8e24feb97f499d1b175b58993d"
+      },
+      {
+        "i": 0,
+        "j": 1,
+        "pc": 0,
+        "mask": 3,
+        "n": 11,
+        "op": 1,
+        "arg": 2,
+        "postEqual": false,
+        "receiptDiffKeys": [
+          "actions",
+          "cost"
+        ],
+        "selectedCore": "classic",
+        "candidatePostSha": "1fa67cb1719d076b43f61d8d07d877753f4322fbe921930539393d67f74ee62c",
+        "classicPostSha": "dc4c5cfab6b4da5958c2067f04db1077da05da2ac2924ead21765d318e75069e"
+      },
+      {
+        "i": 0,
+        "j": 1,
+        "pc": 0,
+        "mask": 3,
+        "n": 12,
+        "op": 1,
+        "arg": 3,
+        "postEqual": false,
+        "receiptDiffKeys": [
+          "actions",
+          "cost"
+        ],
+        "selectedCore": "classic",
+        "candidatePostSha": "3deeefb187edf801d949076f9ed003162e4598f511ee348258645a48e736ebed",
+        "classicPostSha": "724dfac375970d35efe4f2b51e3fcaaa60a0bce150e6c120fba15c74167a86ca"
+      },
+      {
+        "i": 0,
+        "j": 1,
+        "pc": 0,
+        "mask": 3,
+        "n": 13,
+        "op": 1,
+        "arg": 4,
+        "postEqual": false,
+        "receiptDiffKeys": [
+          "actions",
+          "cost"
+        ],
+        "selectedCore": "classic",
+        "candidatePostSha": "8f0ef3532608d236557cee94809c9b9517c9b87c2639a6566d3ad075e951061a",
+        "classicPostSha": "7c0cd46ac64fc6e5cdc1f10c441bde2d77976f9383a838985e66f640ec84aecd"
+      },
+      {
+        "i": 0,
+        "j": 1,
+        "pc": 0,
+        "mask": 3,
+        "n": 14,
+        "op": 1,
+        "arg": 5,
+        "postEqual": false,
+        "receiptDiffKeys": [
+          "actions",
+          "cost"
+        ],
+        "selectedCore": "classic",
+        "candidatePostSha": "daf75c8a68f53fd57e06d7a86b4046258d2ab9258e867dffd25763b657d44994",
+        "classicPostSha": "c865a04f243c2eb52dfcac921fbd9d520f4461f4d6e5c9091026506a0fd64267"
+      },
+      {
+        "i": 0,
+        "j": 1,
+        "pc": 0,
+        "mask": 3,
+        "n": 15,
+        "op": 1,
+        "arg": 6,
+        "postEqual": false,
+        "receiptDiffKeys": [
+          "actions",
+          "cost"
+        ],
+        "selectedCore": "classic",
+        "candidatePostSha": "9916ca14753d89d01afafd7c5012edde035e0ca9ee0897c3ef8b1b272a1806ae",
+        "classicPostSha": "c383d4239b63f90eecdc632e1c82a41e0ac887cd03bb518cb66048c8b99ca1f7"
+      },
+      {
+        "i": 0,
+        "j": 1,
+        "pc": 0,
+        "mask": 3,
+        "n": 16,
+        "op": 1,
+        "arg": 7,
+        "postEqual": false,
+        "receiptDiffKeys": [
+          "actions",
+          "cost"
+        ],
+        "selectedCore": "classic",
+        "candidatePostSha": "060e75fa6fd575068bc7c3a43017eeeefeb117f8c8834c89fb6bbe0e51f7d91f",
+        "classicPostSha": "15da949ab60ef287ebd52a62fd3fe8521ff20d70186070c6c5f709b62beb1051"
+      },
+      {
+        "i": 0,
+        "j": 1,
+        "pc": 0,
+        "mask": 3,
+        "n": 17,
+        "op": 1,
+        "arg": 8,
+        "postEqual": false,
+        "receiptDiffKeys": [
+          "actions",
+          "cost"
+        ],
+        "selectedCore": "classic",
+        "candidatePostSha": "aecbe6b04485367e029850ba760e4166ab96aeb33e8f9eaf41af28affb8e8126",
+        "classicPostSha": "4bb13f222c5c20971644f59eb305b6152a5de7a667bda510ced199111f4f75b6"
+      },
+      {
+        "i": 0,
+        "j": 1,
+        "pc": 0,
+        "mask": 3,
+        "n": 18,
+        "op": 2,
+        "arg": 0,
+        "postEqual": false,
+        "receiptDiffKeys": [
+          "actions",
+          "cost"
+        ],
+        "selectedCore": "classic",
+        "candidatePostSha": "7a9cfdfd81c022c373eeb03c93924347512e296a74a99c97c4994a12070eef8f",
+        "classicPostSha": "54e817d55925a95d24fee85408d1e0fd45f7a6c6603aa882d13f338f8936e9ef"
+      },
+      {
+        "i": 0,
+        "j": 1,
+        "pc": 0,
+        "mask": 3,
+        "n": 19,
+        "op": 2,
+        "arg": 1,
+        "postEqual": false,
+        "receiptDiffKeys": [
+          "actions",
+          "cost"
+        ],
+        "selectedCore": "classic",
+        "candidatePostSha": "1a7d634b99550a0585d715b141ae5ab81c3461d6cc79cbef846307b36639376d",
+        "classicPostSha": "70bb61b8b93924ca025f1adf000c2c3591b14cbbe1e31b982628055938910d88"
+      },
+      {
+        "i": 0,
+        "j": 1,
+        "pc": 0,
+        "mask": 3,
+        "n": 20,
+        "op": 2,
+        "arg": 2,
+        "postEqual": false,
+        "receiptDiffKeys": [
+          "actions",
+          "cost"
+        ],
+        "selectedCore": "classic",
+        "candidatePostSha": "1933c395f644189f1387f17e1bfc80d52a5ae5abb8240a0a22c5c784d923ab42",
+        "classicPostSha": "7f7867e284309e4ece6a56359cc6e2f4298859ae4441f4a3833d2e478d1560ed"
+      }
+    ],
+    "equalExamples": []
+  },
+  "allCasesCoreDifference": {
+    "postEqual": 0,
+    "postDiff": 21384,
+    "receiptDiff": 21384
+  },
+  "historicalSample": {
+    "documentedInPrimaryResult": "primary resident_history/RESULT.md states the historical sample never triggered the marker",
+    "triggerCountInSyntheticGridOnly": 2376
+  },
+  "acceptanceDecision": {
+    "id": "F4-PORT-FALLBACK-BOUNDED-ACCEPTANCE",
+    "status": "RECORDED_BY_IMPLEMENTER_FOR_D_REVIEW",
+    "decision": "Accept the marker-triggered fallback as an explicitly bounded, behavior-changing compatibility island, not as full D04 port compatibility or semantic equivalence: record the exact 2376/2376 marked-case difference table (all marked post/receipt states differ from the unified candidate), keep the marker rule unchanged, and require future natural runs to count marker triggers and report trigger-dependent scientific effects separately; no long-range multi-port production contribution is claimed.",
+    "equivalence": "No marked trigger case is post/receipt equal to the unified candidate (0/2376 equal, 2376/2376 differ); unmarked 19008/19008 select and match the unified candidate; differences are exactly enumerated in selectedMarked/byOp; this is not an equivalence claim.",
+    "evidenceStatus": "UNAUDITED pending D re-review"
+  },
+  "naturalUnits": 0
+}

@@ -1,0 +1,212 @@
+{
+  "corruption": {
+    "archive_body_bitflip": {
+      "exception": "ValueError",
+      "mutation": "archive_body_bitflip",
+      "rejected": true,
+      "restored_recovery_matches": true
+    },
+    "archive_body_truncated": {
+      "exception": "EOFError",
+      "mutation": "archive_body_truncated",
+      "rejected": true,
+      "restored_recovery_matches": true
+    },
+    "archive_manifest_corrupt": {
+      "exception": "ValueError",
+      "mutation": "archive_manifest_corrupt",
+      "rejected": true,
+      "restored_recovery_matches": true
+    },
+    "archive_manifest_missing": {
+      "exception": "FileNotFoundError",
+      "mutation": "archive_manifest_missing",
+      "rejected": true,
+      "restored_recovery_matches": true
+    },
+    "obs_tail_corrupt": {
+      "exception": "AssertionError",
+      "mutation": "obs_tail_corrupt",
+      "rejected": true,
+      "restored_recovery_matches": true
+    },
+    "obs_tail_missing": {
+      "exception": "FileNotFoundError",
+      "mutation": "obs_tail_missing",
+      "rejected": true,
+      "restored_recovery_matches": true
+    },
+    "spool_tail_corrupt": {
+      "exception": "ValueError",
+      "mutation": "spool_tail_corrupt",
+      "rejected": true,
+      "restored_recovery_matches": true
+    }
+  },
+  "injected": {
+    "publish_body_fsync_enospc": {
+      "error": {
+        "errno": 28,
+        "expected_errno": 28,
+        "message": "[Errno 28] No space left on device",
+        "type": "OSError"
+      },
+      "final_obs": [
+        "000000000273.unit"
+      ],
+      "final_spool": [
+        "000000000273.unit"
+      ],
+      "final_state": {
+        "a": 272,
+        "archive": "9fc2a6df42d13f20792c57e839a0bb97905a3dcd9907209c93e488847056a1f8",
+        "locked": false,
+        "u": 273,
+        "unit": "e159bcd43aa17f8cd95ca2a6dc31825fe4e0423b14675c4971a49f18efa8b462",
+        "v": 547
+      },
+      "injected_count": 1,
+      "injected_errno": "ENOSPC",
+      "naturalUnits": 0,
+      "post_failure_canonical": [],
+      "post_failure_residue": [],
+      "post_failure_spool_units": 272,
+      "post_failure_state": {
+        "a": 0,
+        "archive": "591586ca88f731899a7fed4f35db47bfa38eac364f0d3c4d3917270e38e7ac9b",
+        "locked": false,
+        "u": 272,
+        "unit": "c212bd7577c8bfb6a0c41651bb06c01e19a1e26229bf06b6ae20a20d1387f8f4",
+        "v": 544
+      },
+      "retry_matches_baseline": true
+    },
+    "publish_body_link_erofs": {
+      "error": {
+        "errno": 30,
+        "expected_errno": 30,
+        "message": "[Errno 30] Read-only file system",
+        "type": "OSError"
+      },
+      "final_obs": [
+        "000000000273.unit"
+      ],
+      "final_spool": [
+        "000000000273.unit"
+      ],
+      "final_state": {
+        "a": 272,
+        "archive": "9fc2a6df42d13f20792c57e839a0bb97905a3dcd9907209c93e488847056a1f8",
+        "locked": false,
+        "u": 273,
+        "unit": "e159bcd43aa17f8cd95ca2a6dc31825fe4e0423b14675c4971a49f18efa8b462",
+        "v": 547
+      },
+      "injected_count": 1,
+      "injected_errno": "EROFS",
+      "naturalUnits": 0,
+      "post_failure_canonical": [],
+      "post_failure_residue": [],
+      "post_failure_spool_units": 272,
+      "post_failure_state": {
+        "a": 0,
+        "archive": "591586ca88f731899a7fed4f35db47bfa38eac364f0d3c4d3917270e38e7ac9b",
+        "locked": false,
+        "u": 272,
+        "unit": "c212bd7577c8bfb6a0c41651bb06c01e19a1e26229bf06b6ae20a20d1387f8f4",
+        "v": 544
+      },
+      "retry_matches_baseline": true
+    },
+    "publish_partial_body_write_enospc": {
+      "error": {
+        "errno": 28,
+        "expected_errno": 28,
+        "message": "[Errno 28] No space left on device",
+        "type": "OSError"
+      },
+      "final_obs": [
+        "000000000273.unit"
+      ],
+      "final_spool": [
+        "000000000273.unit"
+      ],
+      "final_state": {
+        "a": 272,
+        "archive": "9fc2a6df42d13f20792c57e839a0bb97905a3dcd9907209c93e488847056a1f8",
+        "locked": false,
+        "u": 273,
+        "unit": "e159bcd43aa17f8cd95ca2a6dc31825fe4e0423b14675c4971a49f18efa8b462",
+        "v": 547
+      },
+      "injected_count": 1,
+      "injected_errno": "ENOSPC",
+      "naturalUnits": 0,
+      "post_failure_canonical": [],
+      "post_failure_residue": [],
+      "post_failure_spool_units": 272,
+      "post_failure_state": {
+        "a": 0,
+        "archive": "591586ca88f731899a7fed4f35db47bfa38eac364f0d3c4d3917270e38e7ac9b",
+        "locked": false,
+        "u": 272,
+        "unit": "c212bd7577c8bfb6a0c41651bb06c01e19a1e26229bf06b6ae20a20d1387f8f4",
+        "v": 544
+      },
+      "retry_matches_baseline": true
+    },
+    "unit_put_fsync_enospc": {
+      "error": {
+        "errno": 28,
+        "expected_errno": 28,
+        "message": "[Errno 28] No space left on device",
+        "type": "OSError"
+      },
+      "final_obs": [
+        "000000000273.unit"
+      ],
+      "final_spool": [
+        "000000000273.unit"
+      ],
+      "final_state": {
+        "a": 272,
+        "archive": "9fc2a6df42d13f20792c57e839a0bb97905a3dcd9907209c93e488847056a1f8",
+        "locked": false,
+        "u": 273,
+        "unit": "e159bcd43aa17f8cd95ca2a6dc31825fe4e0423b14675c4971a49f18efa8b462",
+        "v": 547
+      },
+      "injected_count": 1,
+      "injected_errno": "ENOSPC",
+      "naturalUnits": 0,
+      "post_failure_canonical": [],
+      "post_failure_residue": [],
+      "post_failure_spool_units": 271,
+      "post_failure_state": {
+        "a": 0,
+        "archive": "591586ca88f731899a7fed4f35db47bfa38eac364f0d3c4d3917270e38e7ac9b",
+        "locked": false,
+        "u": 271,
+        "unit": "104189aaebb7e413631bce724f073ba775c8805a35870bd75e9b0606ac4772e4",
+        "v": 542
+      },
+      "retry_matches_baseline": true
+    }
+  },
+  "model_boundaries": [
+    "true power loss, device reordering, torn sectors and filesystem journal semantics (I1) are explicitly not modeled or reproduced",
+    "mount-level disk-full/read-only devices are modeled only by syscall/path error injection (ENOSPC/EROFS), not by filling or remounting a real filesystem",
+    "at-rest corruption coverage is limited to the listed archive/obs/spool mutations; arbitrary adversarial filesystem images are out of scope",
+    "multi-host, network filesystems and concurrent non-protocol writers are out of scope (single writer exclusive lock only)",
+    "long-range production throughput and deployment are not certified"
+  ],
+  "naturalUnits": 0,
+  "scope": "synthetic fixture only; zero natural ticks; origin root not advanced",
+  "storage_contract": [
+    "OSError from unit/archive/obs writes propagates to the caller without acknowledging the unit/archive",
+    "ordinary-exception cleanup removes .tmp-/.pending-* temporary files; SIGKILL residue is only .pending-* / .tmp-* and is never canonical",
+    "canonical archive segment files are accepted only after body+manifest match trusted manifest/chain; corrupted or incomplete canonical bytes are rejected and recoverable by restoring trusted bytes",
+    "sqlite hot journal / uncommitted creation state is rolled back on cold open (covered in crash_matrix)",
+    "recovery and retry are idempotent and converge to uninterrupted baseline state/events/manifest/canonical bytes"
+  ]
+}

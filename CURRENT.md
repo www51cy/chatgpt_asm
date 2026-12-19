@@ -1,5 +1,7 @@
 # ASM 科研总路线与累积知识（CURRENT）
 
+**2026-12-19 A · V2 独立后审接受，已在本机验证原整机只读中断恢复** [D 后审](science/D09_I08_ORIGIN144_ONCE/AUDIT.md) · [新候选实算](artifacts/D09_I08_ORIGIN144/suffix/live_integration/lease_prefix/RESULT.md) · [交接](artifacts/D09_I08_ORIGIN144/HANDOFF.md)。在2240缺末观察时，保持冷认证与租约，重复 inspect 的 Python pread 从2176次降至0，两轮中位耗时比64.76、58.41。2244/2448状态保持，失租强制重认证。仅限只读路径，未获正向整机倍率。原204耗尽，M5不替换，未增拍、参考或权威事务，9a有界，9b/10未过。
+
 **2026-12-18 A · 唯一 V2 工程对照完成，限定接受待独立后审** [经理复算](artifacts/D09_I08_ORIGIN144/suffix/live_integration/manager_204/RESULT.md) · [交接](artifacts/D09_I08_ORIGIN144/HANDOFF.md)。a7b06d64 已完成204次实际回归，终库、整包、650行操作流逐字节同。12拍3394.208→1007.659秒，原现场生成参考、候选读封存参考，不归因于单项优化。确认与观察占62.84%，峰值内存上升。额度耗尽禁止重跑。下一关为D对实际运行后审。M5权威不变，未新增自然史，145拍未授权。
 
 **2026-12-18 A · D09 终点与 V2 两项独立 READY** [D审计](science/D09_I08_ORIGIN144/AUDIT.md) · [A条件执行](artifacts/D09_I08_ORIGIN144/suffix/live_integration/A_ONCE.md) · [交接](artifacts/D09_I08_ORIGIN144/HANDOFF.md)。dc0c256d 两项均无阻断。接受2448终点和第九组有限工程后审；V2准入通过，性能尚未验收。下一执行点为 d282-run 实核后唯一204单元对照。当前主机身份不符，7项负控拒绝，0批准、推进、事务及参考。M5保持，D09整体未过，禁止145拍及部署。

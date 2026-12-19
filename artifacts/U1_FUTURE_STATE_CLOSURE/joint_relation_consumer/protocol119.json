@@ -1,0 +1,22 @@
+{
+  "id": "U1-JOINT-RELATION-CONSUMER-119",
+  "input_head": "948ccbf47a32ed502c95a69cc2b4a2a0f365ec5e",
+  "cut": 3351,
+  "end": 26245,
+  "max_steps": 22894,
+  "source_sha256": {
+    "engineering/candidates/u1_relation_branch.py": "394bdeb2f440caa87349acbf2d139ab7f111881af93863f8a50fe9d72bd879dc",
+    "engineering/candidates/u1_joint_relation_branch.py": "c5ea5564c76bf3b3d1753bcfac4c3c0efd2b96c87cd2b976f2d5d25997e722cc",
+    "artifacts/U1_FUTURE_STATE_CLOSURE/joint_relation_consumer/run119.py": "5db97d40d9fb0f0b34ffe946926c7cbce95d6a589a113c625268443bf08e3ec5",
+    "artifacts/U1_FUTURE_STATE_CLOSURE/joint_contribution/run117.py": "d465ac1d6593956e6e4016b7e333de6f26356963e897b0f26ba3e454d299a661",
+    "artifacts/U1_FUTURE_STATE_CLOSURE/joint_contribution/protocol117.json": "858cf26f807e1893556f978d4971e4eb7da58ef5c69a5fec909212c654215cf8"
+  },
+  "fact_sha256": {
+    "cut3351.json": "695b2b9473230d9e749048ae1e3208b7f644ece7131e34b84290861adafa3200",
+    "states.jsonl.gz": "327d050b26028ff05b9ba71d68960fdafc90e21a997b15e57c1e5cb8a6465f6f",
+    "events.json.gz": "c1489ee4591943933081af4706994cba5e08e98f937aefa5574b262174e6f8fc",
+    "end.json": "e4d3fe491c60c1688f645b03253e414f45aa5edbfd504bc788380fce86c316bc"
+  },
+  "criteria": "actual branch effects, preserve prior inherited-PC6 productive outcome or identify loss; successor source and actual consumption; no claims from birth count",
+  "stop": "identity mismatch/no live/exception/endpoint; no retry or parameter changes"
+}

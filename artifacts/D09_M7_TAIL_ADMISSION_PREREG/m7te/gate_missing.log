@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/mnt/data/m7td_live/m7te/continue2227.py", line 118, in <module>
+    elif mode=='run' and len(args)==5:run(*(Path(x).resolve() for x in args[:4]),int(args[4]))
+                                      ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/m7td_live/m7te/continue2227.py", line 73, in run
+    ah=gate(approval);need(132<=tick<=144,'tick range');x,r=source_check(source,evidence)
+  File "/mnt/data/m7td_live/m7te/continue2227.py", line 31, in gate
+    need(approval.is_file(),'NO_NEW_AUTHORIZATION');a=json.loads(approval.read_bytes())
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/m7td_live/m7/dynamic_publish.py", line 11, in need
+    if not ok: raise ValueError(msg)
+               ^^^^^^^^^^^^^^^^^^^^^
+ValueError: NO_NEW_AUTHORIZATION

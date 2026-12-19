@@ -1,0 +1,11 @@
+# §158 EFFECTIVE-SOURCE-INHERITANCE
+
+A authorizes one fixed 22566–26244 continuation from the exact §157 start checkpoint at 22565. Sealed §157 supplies the archived control. It witnessed complete native UID9→UID10 production but incorrectly treated a LOAD pointer as the native source address when compiling the next relation. This trial changes only how actual source receipts enter the inherited relation builder.
+
+Let a be the effective address identified by matching the supplier's actual native UID, tick, PC, opcode and trace pointer. READ and LOAD8 use the pointer, whereas LOAD0–7 use the executed immediate operand. For final destination d, use (d−a) mod 92 and retain the original coprime selection and final-write ordering. Missing native source evidence clears the destination candidate. The runtime reads the existing trace back to the source tick and adds no new candidate-state fields. CPU lookup cost is distinct from the native instruction budget.
+
+Archived zero-step fixtures verify all four prior births, the unchanged earlier grant 90→49 and the corrected latest qualified 6→83. The source value was actually loaded at address 6, as distinguished from the observed pointer field. Complete checkpoint restoration, original state-field equality, UID-aligned matrix and JSON migration passed. The one 3679-tick run keeps all previous physics, cursor execution, resource arbitration, work cap and window. Require exact production retention and actual valid re-grant. For downstream consumption require native allocation and actual use in a child's WRITE, with further birth separately reported. A grant without consumption closes the compiler obligation only. No dynamic retry, extension, capacity/work change, opcode installation, or CI. D independent audit pending.
+
+[Protocol](protocol158.json) · [Runner](run158.py) · [§157 actual source boundary](../completion_writer_continuity/RESULT157.md)
+
+Final disposition: [RESULT158](RESULT158.md). Four exact births, 3679 matched node rows, valid 6→83 re-grant. UID10 halted before allocation; no descendant consumption. [Raw hashes](run158/SHA256SUMS) · [Offline archive hash](archive158.sha256). Clean archive SHA and zero-step checks pass. D pending, no further run.

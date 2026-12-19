@@ -1,0 +1,15 @@
+{
+  "id": "U1-CONTENT-RELATION-BOOTSTRAP-123",
+  "input_head": "ccda56de1cf4f072e71a5c38201be77b1628a96c",
+  "cut": 3351,
+  "end": 26245,
+  "max_steps": 22894,
+  "source_sha256": {
+    "artifacts/U1_FUTURE_STATE_CLOSURE/content_relation_bootstrap/run123.py": "d82d557d0663b91b6c02c49c918c519589e1b9cdf9a00f192c60317a78b0fdad",
+    "engineering/candidates/u1_content_relation_bootstrap.py": "3beceb5461b2e2131ade2953c0898e2294a5e34993dc0d6f9b74d546dfb3d5a5",
+    "engineering/candidates/test_content_relation_bootstrap.py": "e59c242aa5abc22788cbadb10213055cac79234074897b61a46d917cca2587fd"
+  },
+  "criteria": "actual native content transfer retained; first true program READ-fed pending child WRITE, old inherited completion and successor initiation retained; second production separate",
+  "stop": "identity failure, exception, no live or endpoint; no retries or extensions",
+  "ci": "temporarily not used by user; local tests before run"
+}

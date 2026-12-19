@@ -1,0 +1,214 @@
+{
+  "baseline_new_births": [
+    [
+      "BIRTH",
+      32624,
+      9,
+      11,
+      10
+    ]
+  ],
+  "births": [
+    [
+      "BIRTH",
+      2248,
+      0,
+      1,
+      1
+    ],
+    [
+      "BIRTH",
+      3124,
+      1,
+      2,
+      2
+    ],
+    [
+      "BIRTH",
+      20007,
+      2,
+      3,
+      3
+    ],
+    [
+      "BIRTH",
+      20555,
+      3,
+      4,
+      4
+    ],
+    [
+      "BIRTH",
+      22131,
+      4,
+      5,
+      5
+    ],
+    [
+      "BIRTH",
+      22565,
+      5,
+      6,
+      6
+    ],
+    [
+      "BIRTH",
+      23055,
+      6,
+      7,
+      7
+    ],
+    [
+      "BIRTH",
+      24230,
+      7,
+      8,
+      8
+    ],
+    [
+      "BIRTH",
+      25793,
+      8,
+      9,
+      9
+    ],
+    [
+      "BIRTH",
+      26182,
+      9,
+      10,
+      10
+    ],
+    [
+      "BIRTH",
+      32624,
+      9,
+      11,
+      10
+    ],
+    [
+      "BIRTH",
+      54912,
+      10,
+      12,
+      11
+    ]
+  ],
+  "candidate": {
+    "advances": 101,
+    "births": [
+      [
+        "BIRTH",
+        54912,
+        10,
+        12,
+        11
+      ]
+    ],
+    "distinct_advance_cells": 91,
+    "first_full": 54885,
+    "first_halt": 36548,
+    "first_write": 33259,
+    "halts": 220,
+    "last_write": 54910,
+    "max_filled": 92,
+    "max_program": 44,
+    "writes": 925,
+    "writes_after_birth": 968
+  },
+  "charged_pairs": [
+    {
+      "actual_second_slots": 2295,
+      "first_charge": 33259,
+      "first_second_slot": 33259,
+      "pair": [
+        10,
+        12
+      ],
+      "release": 54912
+    }
+  ],
+  "control": {
+    "advances": 21,
+    "births": [],
+    "distinct_advance_cells": 21,
+    "first_full": null,
+    "first_halt": 34416,
+    "first_write": 33259,
+    "halts": 253,
+    "last_write": 62717,
+    "max_filled": 24,
+    "max_program": 11,
+    "writes": 25,
+    "writes_after_birth": 0
+  },
+  "first_pair_birth_material": [
+    {
+      "birth": [
+        "BIRTH",
+        54912,
+        10,
+        12,
+        11
+      ],
+      "program_same_address": 0,
+      "program_source_backed": 44
+    }
+  ],
+  "first_pair_native_seals": [
+    {
+      "arg": 1,
+      "child": 12,
+      "op": 4,
+      "pc": 9,
+      "ptr": 0,
+      "reg": 1,
+      "tick": 54912,
+      "uid": 10
+    }
+  ],
+  "first_state_difference": 33259,
+  "new_pair_grants": [
+    {
+      "destination": 91,
+      "kind": "grant",
+      "origin": "final_cross_program_relation",
+      "producer": 10,
+      "relation_tick": 54895,
+      "source": 6,
+      "state_cost": "one stride token",
+      "stride": 85,
+      "tick": 54912,
+      "uid": 12
+    }
+  ],
+  "new_pair_successor_allocations": [
+    [
+      "ALLOC",
+      64435,
+      12,
+      13
+    ]
+  ],
+  "new_pair_successor_production": [
+    {
+      "advances": 0,
+      "births": [],
+      "distinct_advance_cells": 0,
+      "first_full": null,
+      "first_halt": 65164,
+      "first_write": 64448,
+      "halts": 1,
+      "last_write": 65447,
+      "max_filled": 1,
+      "max_program": 0,
+      "writes": 278,
+      "writes_after_birth": 0
+    }
+  ],
+  "new_pair_successor_uses": [],
+  "peak_slots": 3,
+  "preserved_baseline_full_births": 11,
+  "raw_checks": 7,
+  "steps": 68488
+}

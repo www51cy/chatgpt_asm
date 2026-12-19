@@ -1,0 +1,12 @@
+decision_id,requirements_contracts,source_commit,source_path,source_blob,design_choice,spec_location,implementation_owner,acceptance_gates,boundary
+"D05-01","R01;R06;R15;P04;P12","dade19aab1d4b0fefdd0a1eb4208c59211308b7c","design/d04_word_journal.js","e49730cce75c04715067500e649535fbb790bc61","原本地回执不等于外部确认；一个在途未确认单元","D05 §6.2/6.3","I-03/I-04/I-08","G4;I1;I2","设计选择，非已实现"
+"D05-02","R06;R07;R15;P07;P12","dade19aab1d4b0fefdd0a1eb4208c59211308b7c","design/d04_word_journal.js","e49730cce75c04715067500e649535fbb790bc61","旧12位文件序号接收范围；超限外部拒绝","D05 §6.1","I-01/I-08","G4;I1","旧格式约束，不改物理时钟"
+"D05-03","R06;R15;R16;P04;P12","dade19aab1d4b0fefdd0a1eb4208c59211308b7c","design/D05_INTERFACE.md","21b15b9bd425f748b5fcecaff45845bde6910c52","独立U/A权威、历史认证、完整前缀接续","D05 §6.4","I-04/I-05","G4;I1","持久域条件待部署验证"
+"D05-04","R15;R17;P07;P12","dade19aab1d4b0fefdd0a1eb4208c59211308b7c","design/D04_STREAM_ARCHIVE.md","e763be9ceaffb38e3a75cdc5fc24dbecdae314b1","原段格式与实际资源接收策略保留","D05 §6.1/6.4","I-04/I-05/I-08","G4;I1","样本非全带性能"
+"D05-05","R05;R06;R09;R11;R12;P06;M04;M09","dade19aab1d4b0fefdd0a1eb4208c59211308b7c","design/D04_VERSION_EDGES.md","fc2337ff21cd5494806edc09bdebea3ac3dd589a","观察统一端点、版本、事件、控制/资源依赖和Coverage","D05 §6.5","I-06","G4;G5;I2","现有材料边不等于完整图"
+"D06-01","R08;R10;R15;R16;M09","dade19aab1d4b0fefdd0a1eb4208c59211308b7c","design/D04_ORIGIN.md","0ac09995f1137bef3d74ddf726342ca9b8e69839","空分配—完整首填—封存—消费生产表","D06/D07 接口装配","I-07","G5;I2;S1","历史阳性非新机阈值"
+"D06-02","R09;R11;R12;R16;M07;M09","dade19aab1d4b0fefdd0a1eb4208c59211308b7c","design/D06_D07_ACCEPTANCE_DESIGN.md","3c19221294784cf0bd1a2d0e5b1c5242a7dd976d","自然发现与合法匹配功能认证分离","D06/D07 接口装配","I-07","G5;I2;S2","合法对照与角色预注册仍待"
+"D07-01","R13;R16;M09","dade19aab1d4b0fefdd0a1eb4208c59211308b7c","design/D03_GATE_RECHECK.md","48774b4fe08358ddd70988bfe70ae3e0458f700a","全窗口真实事件键与角色证明键分离","D05 §6.5 / D06/D07 接口装配","I-06/I-07","G2;G5;I2;S3","夹具反例，不是实际递归证据"
+"D07-02","R02;R07;R14;P11;M10","dade19aab1d4b0fefdd0a1eb4208c59211308b7c","design/D01_D02_OPEN_ENVIRONMENT_AMENDMENT.md","f1ca67e124ef40c7959144d842d980c3e0f83c1a","环境族、固定供给与实际耗费、四层开放性结果","D06/D07 接口装配","I-07","G1;G5;S3","有限验收，不证明无限"
+"D09-01","R01;R15;R17;P12","dade19aab1d4b0fefdd0a1eb4208c59211308b7c","design/D04_CURRENT_SPEC.md","e91c5daf8479db0b07c8ca5894e823fccfd48ca0","八逻辑模块接口及现行固定候选继承","D09 §6","I-01—08","G3;G6;I1;I2","逻辑分配，非新实现"
+"D09-02","R07;R15;R17;P07;P12","dade19aab1d4b0fefdd0a1eb4208c59211308b7c","design/D09_INTEGRATION_DESIGN.md","6e7db0664ea75c3985b8bdd0d01986b54f1a4a03","兼容恢复优先；四次实际集成交付与外部资源前检","D09 §6.1/6.2","I-01—08","G6;I1;I2","实施未授权"

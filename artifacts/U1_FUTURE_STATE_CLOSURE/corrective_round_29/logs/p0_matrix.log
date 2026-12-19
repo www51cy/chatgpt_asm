@@ -1,0 +1,119 @@
+{
+  "fixture": "P0_MATRIX",
+  "machine_steps": 0,
+  "task_input_head": "d2283964d3d67eb11a2273f0ea5ef3adaac42c6c",
+  "interface_baseline_commit": "4d073ec5e94fca40a5324042df6496dd1f0dc57a",
+  "cases": [
+    {
+      "case": "pos_multi_group_from_start",
+      "exit_code": 0,
+      "outcome": "ACCEPTED",
+      "expected": "ACCEPTED and payload==full",
+      "message": "next_tick=11",
+      "ok": true,
+      "stderr": null
+    },
+    {
+      "case": "pos_multi_group_from_middle",
+      "exit_code": 0,
+      "outcome": "ACCEPTED",
+      "expected": "ACCEPTED and payload==full",
+      "message": "next_tick=11",
+      "ok": true,
+      "stderr": null
+    },
+    {
+      "case": "neg_single_run_id",
+      "exit_code": 0,
+      "outcome": "REJECTED",
+      "expected": "REJECTED containing 'run_id'",
+      "message": "ValueError: manifest run_id does not match checkpoint payload run_id",
+      "ok": true,
+      "stderr": null
+    },
+    {
+      "case": "neg_single_interior_endpoint",
+      "exit_code": 0,
+      "outcome": "REJECTED",
+      "expected": "REJECTED containing 'endpoints disagree'",
+      "message": "ValueError: manifest segment endpoints disagree with delta file content",
+      "ok": true,
+      "stderr": null
+    },
+    {
+      "case": "neg_single_segment_rows",
+      "exit_code": 0,
+      "outcome": "REJECTED",
+      "expected": "REJECTED containing 'row count disagrees'",
+      "message": "ValueError: manifest segment row count disagrees with delta file content",
+      "ok": true,
+      "stderr": null
+    },
+    {
+      "case": "neg_single_final_boundary",
+      "exit_code": 0,
+      "outcome": "REJECTED",
+      "expected": "REJECTED containing 'endpoints disagree'",
+      "message": "ValueError: manifest segment endpoints disagree with delta file content",
+      "ok": true,
+      "stderr": null
+    },
+    {
+      "case": "mal_group_gap",
+      "exit_code": 0,
+      "outcome": "REJECTED",
+      "expected": "REJECTED containing 'not forward-contiguous' (SHA recomputed)",
+      "message": "ValueError: delta segment tick groups are not forward-contiguous: /tmp/tmpqm834hg_/inc/delta_000000000002_000000000006.csv",
+      "ok": true,
+      "stderr": null
+    },
+    {
+      "case": "mal_group_overlap",
+      "exit_code": 0,
+      "outcome": "REJECTED",
+      "expected": "REJECTED containing 'not forward-contiguous' (SHA recomputed)",
+      "message": "ValueError: delta segment tick groups are not forward-contiguous: /tmp/tmppp3rr1cy/inc/delta_000000000002_000000000006.csv",
+      "ok": true,
+      "stderr": null
+    },
+    {
+      "case": "mal_ordinal",
+      "exit_code": 0,
+      "outcome": "REJECTED",
+      "expected": "REJECTED containing 'ordinals are not contiguous' (SHA recomputed)",
+      "message": "ValueError: delta segment ordinals are not contiguous within a group: /tmp/tmpbx2jhq7m/inc/delta_000000000002_000000000006.csv",
+      "ok": true,
+      "stderr": null
+    },
+    {
+      "case": "mal_rows_manifest",
+      "exit_code": 0,
+      "outcome": "REJECTED",
+      "expected": "REJECTED containing 'row count disagrees' (file SHA intact)",
+      "message": "ValueError: manifest segment row count disagrees with delta file content",
+      "ok": true,
+      "stderr": null
+    },
+    {
+      "case": "mal_endpoint_file",
+      "exit_code": 0,
+      "outcome": "REJECTED",
+      "expected": "REJECTED containing 'endpoints disagree' (SHA recomputed)",
+      "message": "ValueError: manifest segment endpoints disagree with delta file content",
+      "ok": true,
+      "stderr": null
+    },
+    {
+      "case": "mal_run_id_file",
+      "exit_code": 0,
+      "outcome": "REJECTED",
+      "expected": "REJECTED containing 'run identity mismatch' (SHA recomputed)",
+      "message": "ValueError: delta run identity mismatch",
+      "ok": true,
+      "stderr": null
+    }
+  ],
+  "all_ok": true,
+  "passed": 12,
+  "total": 12
+}

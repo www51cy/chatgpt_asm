@@ -1,0 +1,190 @@
+{
+  "format": "d09-whole-machine-d-audit-submission-v2",
+  "date": "2026-12-19",
+  "role": "A manager submission to D independent scientific audit (not an audit verdict)",
+  "retarget_note": "Object retargeted to remote mainline whole machine with bounded resident history; prior v1 submission targeted only the 217-file unified candidate, which is now the baseline/historical-semantics reference layer and cannot substitute for whole-machine continuous-execution or long-range recovery conclusions.",
+  "branch": "engineering/e1-e2-u1-matrix-contract",
+  "primary_object": {
+    "name": "remote mainline D04 whole machine with bounded resident finite history",
+    "evidence_commit": "024353bb667f4e8095b891dfdd3602b0acfd49c2",
+    "inherits_commits": [
+      "ba594054e31de5627c2ab39d2e642a303453a20f",
+      "1cd8730171bbe9fff440e14ce63c969888ff3227"
+    ],
+    "later_remote_commits_do_not_change_object": [
+      "2fb79a611fc26d5d586a0d0b9a0c7b1a46a231a7",
+      "f624dc22f7f28acb08f72585300c87deda6df106"
+    ],
+    "later_remote_note": "HANDOFF-only read-only temporal inheritance pre-registration and ownership supplement; zero new machine runs, zero natural ticks, no new reference/counterfactual, does not change audit object.",
+    "evidence_files_sha256": {
+      "long/RESULT.md": "f4e7ea05ada831c0086468cc11473508ad82651c2bdfe3fbd9699e9075fba5f5",
+      "long/schedule.json": "509659e4554ef03931ce650a60ac9cd9f15d9776bf970538ab72cd9e2b83953f",
+      "long/result.json": "444c50e29f639620f5228202aec50bcbb332f4009437a982533c19828d2452e7",
+      "long/cause.json": "ca6da45a7106c28744dcfaa68931339655a6e1873d0aeb77a45b00a75da7dfe3",
+      "long/join.json": "6643e8335adf9fe3c7fb965f6ab32bc69f079be9d11bd513cfb56323db550e5d",
+      "long/tail.json": "ce992d65eb20fc42ddbc6eb3cb48267692b0fc7d00af0beab60b93efc9eb03aa",
+      "long/production.csv": "3a8e873e591893e8492c09ec6bed55ebe97b59e7dad05d39176b440f328299da",
+      "long/production.json": "bef3fb7e0bd60d966601f2c9244c491bd86722bdefddf698c561ce03083c96ee",
+      "long/segments.json": "4624c1c30c0a87f899ba9d8c8e2e41a2605426797a342d97f15587f97d7016e8",
+      "long/SHA256SUMS": "a6de876b9986be917be77d52b3ce8219a1487095719cbcd34c3729aa34b75a7b",
+      "long/reproduce.sh": "661f265e32a3d4e7586c6e2e6dbeb4b065c2a135b0a1fabbacb3ae2041d41c7b",
+      "long/verified.jsonl.gz": "a234a40d0879518607e5660102b08c433e78763daf08294b9ead570186639406",
+      "long/controls.jsonl.gz": "23e30b24e4bafbd7dc7d28b4a915ac8f47a1ac4787b2f15238c99ba5e59aadb7",
+      "long/offset.jsonl.gz": "7b81dde87951fb2e44e13ad0f0fc43587c73347c1127239130435a98d78f07b5",
+      "metered/RESULT.md": "2471c15cf61b95a4314725742c6805854a3c994b2848fea2a9650d67cb302976",
+      "metered/admission.json": "b2b832d0a7bdc0f9c1b43b729c5e28715fea7c595edfe7b789135ffc0acbccbb",
+      "metered/d05.json": "1f117e5c7d5ae1255e4185e5050b2ddf0478f67827329922d9651efcd0946242",
+      "metered/consumption.json": "09242297fe60ab1df013f2e30fdc88da94ea6402aa571467ebdfd1a3bfb90d61",
+      "metered/ports.json": "650f0c63dc08197328522ae10261e01b8de38cd8206057ac5205656f1a705a94",
+      "metered/replay.json": "bc995285f7af7d284a9ff5272bb76e7868bb3ff45a84aff988d8b748a263e394",
+      "metered/static.json": "5aa5ed5e4043ac89916223ef8602326c9c1fcc4dadd07e4d3fca93b896117b80",
+      "metered/audit.json": "4be470c84fa34a4796b923471f0bbab79ec393cd20458ec8d7dde08f7b73868f",
+      "metered/SHA256SUMS": "8ba37d10a00acb465c73c91f325cfb514d8a8f09affd0238c8c70c27d31686d1",
+      "metered/reproduce.sh": "9a099491f5dc7c9b53593dfe8b2179b5308372db001a2ca320fe1cfcb3f9d527",
+      "metered/d05.jsonl.gz": "7bae0fc848d28b6c6e35f82b72259c1b004bd5536fa5f9c451f24c50d6757d7b",
+      "metered/meter.csv.gz": "8ceef11ac49ef9259f299889a244211c69783ac30147f2212eec8379c136ddaa",
+      "metered/removed53.jsonl.gz": "03ce91c007fed6506a43b5751eb6d935470c91ca25cb7b4c9c79647c338bdc22",
+      "resident_history/RESULT.md": "552599fb90a783c6e30cfcc4a138715157aa1f8357fa671227060beb9c17e4f2",
+      "resident_history/replay.json": "1d0bc32c6b10e1327c6117e9be692c99dc22f3de94c4fa5f80d434db2e27c582",
+      "resident_history/restart.json": "df1a28a00ca45b762829d33633f957016e7720a0b7570551f052134c6b5983a0",
+      "resident_history/origin.json": "54a1d595517b0f22a398d2a4ccf96b6030f1427a019361a8df50d05e611a817f",
+      "resident_history/continuous.json": "03bed0550ba6a584a6cb712305d1f21be509846795de9f80b31788558ecf420a",
+      "resident_history/test.json": "0baab442c299835bfc01591a65acacb8aedcb0240db9398d565b168c914c9352",
+      "resident_history/verified.json": "92d18c020976777f6865cc8248fcc737e79d176024fe25cb8b9d2e2939426ca4",
+      "resident_history/SHA256SUMS": "f089ac40ce30ebc00539ae1229b703c456d9ddea535deb4c75f47a216ccd7642",
+      "resident_history/reproduce.sh": "dc4e93309cbfa5d67e6e83e9cee75c9f6231fafb0fb8127bf73fcecb838be682",
+      "resident_history/replay.csv.gz": "c258864ec24d1c1e8c67439b9d1f288746e7bb1d6165d4adf0d956077603be17",
+      "resident_history/actual.jsonl.gz": "1993b4486b3ee8f618bf1740d8fab2f7f9d28e239a230b991f8fd9079dbed8ae",
+      "resident_history/removed.jsonl.gz": "deebe375e1adbb50efed0dfe2f25d67fea847caac7be56b0a3860a0a508d55df",
+      "resident_history/units.jsonl.gz": "9e0668e5c82b62871e2c55c8dfad6c77b9143994adf9b0b6477d1c964e50db8e"
+    },
+    "implementation_files_sha256": {
+      "long/bridge.js": "2cf7519b616f237f00b17b1f22b85324e070682676d48990fa2ebdbd698dfc35",
+      "long/ledger.py": "0ce70ae2686b7432e338c7814d3f00d633abb75d33476f5b6259d4c58169b18b",
+      "long/cause.js": "c0fdc19d37e6026f7183bbc5f0ba6923c836b46b04b0c4931311ac732e3f0f19",
+      "long/join.py": "6ec417b6792267a92296ebf6d0262848a50bbbc900b0fac9aba25cd51cd01692",
+      "long/tail.py": "6a344f46bea4a4dd821a8c77016627ed1a6f7af2e49758598bf26a5b9149c549",
+      "long/attribution.py": "011786a9f910198728eba41e7a6c59a52fe2e73d4b879ada3553b8e0d85e4151",
+      "metered/rom.js": "ca5731490d8b80469c89797914ec15d58048a80f0bcad088abec27da7ea42802",
+      "metered/engine.js": "2117660720847ded02588eeabd4074445cc4d94dfc791c90fc459fc04e77b5e6",
+      "metered/admission.js": "6767bf1d54bf9c9f9642d44381415a4411ef3c0068dd85a280c6cee567c03559",
+      "metered/worker.js": "e07edb3fb79ccd43112fa20e82d4c82a2c3779d2e93cc6c67d742c4776aa7a53",
+      "metered/authority_test.py": "4536da9211a9f4d8b21f2a920de4ea671d7da052dc14c180de203e2fdf980528",
+      "metered/consumption.js": "34edfb2ab3df6b3fde1d192d3f8bfff4c641d528de2c308ff50a430a6632b706",
+      "metered/check.js": "6f96ad70b5c3c568de6c4858c279d72a323a12d04195ae0e8dc0e59d886eca9c",
+      "metered/static.js": "ce727d23a797216ea8a7498fb81982357c52c361c17a1963b7945325fe44c381",
+      "metered/ports.js": "64a7d43d9c96b0a54c8708173f67b2be88244963ec3f69fb51e359ecc69c149c",
+      "resident_history/machine.js": "c21372a96d111d01d169c5c4db7f62de46b9aa43527e1508687fcf2e996815f7",
+      "resident_history/continuous.js": "36c28cc500ad193cb07abe1d0328c7952a3962a56e493f817e645722a11e15cf",
+      "resident_history/verify.py": "a43f2455c309bb6d61ef958e0113ce20c14dea2b3c511633929a88c1c282c29b",
+      "resident_history/replay.js": "59e293c2cc3813d2d0c8c6bcf118931a7f97d4edefc5db62118da9871989fff7",
+      "resident_history/restart.js": "c2d1455be0b8f0911ca561096d0328254f9f3be4178a773d5a31faab0bbcb8da",
+      "resident_history/test.js": "a1983bc9ab3f07ac3596e759e70d7c080c8455ccfb9a045d8dbfcf00c8fc29b0",
+      "resident_history/origin.js": "f4dcde10e1317759242f4d22d665dc2eba0e62af5cab8b9c3d91638448d8affe",
+      "unified/candidate/d04_composition.js": "d4d0274d1670501e62663bab2ff8e53b5952109015df2e24773ca691f6ff6441",
+      "unified/candidate/d04_isa_rom.js": "4830fe66b82cac7220ba77bfbd22d7ffddbb71f2589a531b491d4c61e11e9143"
+    },
+    "whole_machine_claims_to_verify": {
+      "history_continuity": "two synthetic seals: keep-91 vs clear-0 arms, 95 writes/92 fills/seal tick210/deliver53/45 fetches vs 115 writes/1 fill/no seal/0 fetch; tick207 source2 writes cell55 giving stride53 coprime to 92; 11-tick fixture 6/1/6 fills and targets 55,54 vs 60,61",
+      "same_value_interventions": "unit31 restore cell91 source: delivery91 vs none at unit48; unit3534 restore cell55 source time 207->10 (supply cell2): delivery53 vs 59 selecting tick205 cell60; unit3568 restore 55,54,52 same effective change as only 55 differs; base 543 bytes equal and one history byte differs at each seal; join at unit48 bytewise; two arms 4304 units each full state/events/cost equal",
+      "production_attribution": "column slot@epoch; 1@1 writes 92 holes and 3 same-value writes to 2@1, then 20 cells to 0@2; no evidence 2@1 consumed 53 in measured window; no evidence 59 creates new capability",
+      "consumption_negative": "paired check of slot2 stride 53->0 from unit3585 to 4352: 767 comparisons zero other byte/cost delta, slot2 45 fetches, zero ALLOC, 7 soft failures, 20 first fills from slot1; window-limited only",
+      "historical_replay": "53660 effective preimages, word postimages, history digests, six strides, 1290 first fills, 1032 temp pointers, 100 relation comparisons; extended port hit zero; max usage 1098; not natural continuous run",
+      "port_encoding": "if circular first two tape words both 0022 use M5 original ports for opcodes 1,2,3,5 else unified candidate; 21384 cases, 2376 extended, 66 target cells; changes some legal program semantics and not guaranteed full D04 compatibility; long-term production contribution unknown"
+    }
+  },
+  "baseline_layer": {
+    "name": "217-file unified frozen candidate with historical single-step regression (reference only)",
+    "evidence_commit": "6ceb455a1ae512a205c6043386bb119650d6bec7",
+    "path": "artifacts/D09_I08_ORIGIN144/unified",
+    "manifest_sha256": "46458c7bb2679aafdcd5a816887cd24a3d747f648f9955ffff6199e785c719bf",
+    "candidate_tree_sha256": "122462a95759516f208f7cd3a699d9c71fcaf0613d822f92a0eda01cbc02cda4",
+    "design_files": 217,
+    "patched_files": [
+      "d04_composition.js",
+      "d04_isa_rom.js"
+    ],
+    "evidence_sha256": {
+      "RESULT.md": "ff71cd93c555ac5baefc60d330eac173c456717e5c5c47d1dfe54ed63fd5a5af",
+      "SHA256SUMS": "630d686034499eed96b381f669a29b106f8ed922545e11c253ecee24cafe01b1",
+      "result.json": "c4e2e8595260310b9c46bb5ef3aed94bc1daa11852793880939be2e2c28a044c",
+      "paired.csv.gz": "e118f93b0809a8a01db10dbb032a349564382a30901e054e4e010c30cf66d9ac",
+      "regress.py": "da3e2d5f59f140f12ba73d1dc7ec01839c659bc521082af3d9922a6595117c1b",
+      "regress.js": "edfa8ac31b85ed97572a42afa422cdd0c4dc027f0b97e853a54127a4e9ff5ead",
+      "freeze_candidate.py": "5c122d602b2b5c72530698fb844e16af726423732422dfe6c58fabff3eea30a5",
+      "manifest.json": "46458c7bb2679aafdcd5a816887cd24a3d747f648f9955ffff6199e785c719bf"
+    },
+    "substitution_boundary": "Single-step historical row regression (53660 rows, 68488 ticks) is baseline/historical-semantics evidence only; it is not whole-machine continuous execution, natural lineage long-range recovery, or a substitute for the primary object's audit."
+  },
+  "source_inputs": {
+    "m5_core_zip": "e8a13146289e9aabc1bd39d7e67314b17c4bea18a42c25827a540b5ddc42a766",
+    "run200_sha256sums": "95c2e19c063eebeb310658ba464c96dd1caa5012b8275de929d2b276ce7fb62c",
+    "run200_states_lines": 68488,
+    "trace_rows": 34877,
+    "flow_rows": 18783,
+    "production_rows": 53660
+  },
+  "registered_temporal_gap": {
+    "same_uid_multi_row_same_tick": "initial count 3516 same-UID double-row groups, max 3 rows/tick, original work_events 3550 spends; whole machine executes one ISA unit per slot per tick, so old rows cannot be embedded verbatim at original ticks",
+    "preregistered_read_only_check": "commits 2fb79a61/f624dc22 register static timing inheritance check (e_i=max(t_i,e_{i-1}+1), map second row to owned/unborn free execution position, classify same-value/heterogeneous/fill/later-overwrite); no natural execution, no new reference/counterfactual, does not change audit object",
+    "prohibition": "Do not treat per-row unified regression as continuous whole-machine execution or use it to offset primary-object limitations."
+  },
+  "audit_focus": [
+    {
+      "id": "F1",
+      "name": "historical_causal_contribution",
+      "requirements": [
+        "independently recompute resident continuous two-seal branches, stride selection, 11-tick fixture, and all per-unit full-state/cost archives",
+        "independently verify same-value provenance interventions at units 31/3534/3568, base-machine equality, join bytewise continuity, 4304-unit paired arms, and interpret as historical-field necessity not material new formation",
+        "verify slot@epoch production attribution, window-limited second-delivery consumption negative (767 comparisons), and no overclaim of 59 capability or later consumption",
+        "verify 53660 historical replay projection, ports marker semantics 21384 cases, six strides, 1290 fills, 1032 temp pointers, 100 relation branches, extended hit zero; reject direct embedding/continuous-run claims from row-wise replay or ledger-fed runtime/UID-targeted edits",
+        "reject claims that synthetic fixture is natural evidence or that single seal upgrades scientific phase; 9a bounded only, 9b/10 not passed"
+      ]
+    },
+    {
+      "id": "F2",
+      "name": "execution_cost",
+      "requirements": [
+        "independently audit rom.js/engine.js/admission.json/static.json/ports.js and resident accounting: 4096 per active ISA, 128 per AGE unit, inner/outer identity binding, 2582 conservative vs 4096 budget, branch 1574/428, AGE 121+4+3 actual 128 no slack, 44144/53248 budgets, measured continuity max 17233, history usage max 1098, scratch 472-482 cleared before commit",
+        "verify no off-books cost, cap bypass, debit/credit/peak identity failure, and no mixing of original D04 word-level caps with history extension quota across baselines/projections",
+        "record that action table is a model assumption, host checks/copy omitted, added fee is candidate quota not per-microinstruction cost proof; physical wall-clock/memory/throughput/long-horizon natural cost and production throughput are not established and require separate measurement/preregistration"
+      ]
+    },
+    {
+      "id": "F3",
+      "name": "observation_completeness",
+      "requirements": [
+        "independently verify per-unit three-slot pre/post epoch/status full state packets, 2079-byte checkpoint = 64-byte identity + 479-byte D04 + 1536-byte history, 512-byte history/slot, 68488-scalar root and schedule.json identity, canonical hashes and decompressed SHA256SUMS",
+        "verify fixed observation body/engine bridge, full events/state/status coverage, no observation feedback into runtime, no ledger injection, old side events replay-check only, no truncation/hidden state or effective-word-only observation",
+        "verify authority recovery observation: four kills before/after confirm giving PENDING/OBSERVATION_INCOMPLETE/OBSERVATION_INCOMPLETE/READY, 8704 unit/observation confirms, 16x272 publish/reclaim, three reopens, two corruptions rejected, cold-open validation/reconstruction from originals, pending/missing-observation/truncated archive rejected",
+        "record boundary: observation covers events and state, not every microinstruction; same-host trusted single writer only; production M7 recovery, multi-service isolation, full DB rollback and production throughput not certified; explain how independent recomputation verifies no unobserved physical bits from frozen contracts and packet structure"
+      ]
+    },
+    {
+      "id": "F4",
+      "name": "long_range_recovery_capability",
+      "requirements": [
+        "audit exact patched candidate code (resident machine/continuous/verify/replay/restart; metered rom/engine/admission/worker/authority_test/consumption; long bridge/ledger/cause/join/tail/attribution) for full canonical save/restore, unit-boundary sealing, digest/tape/prefix binding, tamper/wrong-history/invalid-state rejection, 2079 single-bit flips rejected, 8656-unit independent recomputation, Python verify without importing transition implementation",
+        "verify 272-unit authority segments, 4280 full segments + 136-unit tail exhaustive 1164296 schedule indices, cold-open root with zero advance, Node/Python root entries forbid advancement, 4352 synthetic units full image/events/cost match, 16 temp DB reclamation, interruption/reopen/reclaim controls",
+        "state explicitly that synthetic fixtures/historical row regression are not raw-origin long-range natural lineage certification; original root has zero natural advance",
+        "if existing recovery evidence is insufficient under patched candidate (including untested D05 full dynamic publish/storage crash/authorized recovery, no full legality proof for arbitrary untrusted states, port semantic choice, untested multi-service/rollback/throughput), return FAIL/PARTIAL with exact bounded zero-natural-tick synthetic recovery tests required before raw-origin natural lineage computation"
+      ]
+    }
+  ],
+  "pass_condition": "D returns PASS for all four audit_focus items on the exact primary object evidence with no blocking counterexample; otherwise audit is not passed. Later HANDOFF-only commits that leave primary object file SHA unchanged do not create a new object; D should record actual verified commit and SHA.",
+  "post_pass_next": {
+    "condition": "only after all four D audit items PASS with no blocking finding; A separately verifies actual startup differences, root/tape identity, and freezes budget/stop/observation/recovery protocol before authorizing/ruling",
+    "action": "enter raw-origin natural lineage computation from frozen original root and original 68488 tape with fixed physics and separately frozen protocol; distinguish material fill, same-value historical contribution, delivery, and actual later consumption",
+    "prohibited": [
+      "splice old field, historical ledger or projection into raw-origin run",
+      "new natural ticks during this audit step",
+      "rerun 204 or 145",
+      "deploy or alter frozen physics/old records",
+      "UID-targeted or fixture-based word edits"
+    ],
+    "original_root_state": "established and cold-opened zero units; zero natural advance; Node and Python root entries forbid advancement",
+    "started_in_this_submission": false
+  },
+  "d_output": "science/D09_I08_ORIGIN144/AUDIT.md",
+  "a_self_check_status": "UNAUDITED until D independent verdict; M5 remains sole formal authority; old records untouched; 9a bounded only, 9b/10 not passed"
+}

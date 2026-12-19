@@ -1,0 +1,254 @@
+...................................................s.....................................EEEEE...EEEEEE
+======================================================================
+ERROR: test_c0_local_input_class_residue_and_bitlen (test_u1_phase_contract_validate.CorrectWrongSampleTests.test_c0_local_input_class_residue_and_bitlen)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/ASM_runtime_new/engineering/interfaces/test_u1_phase_contract_validate.py", line 115, in test_c0_local_input_class_residue_and_bitlen
+    src = self._source_of_first_ref(_load_contract())
+                                    ~~~~~~~~~~~~~~^^
+  File "/mnt/data/ASM_runtime_new/engineering/interfaces/test_u1_phase_contract_validate.py", line 33, in _load_contract
+    contract = json.loads(CONTRACT.read_text(encoding="utf-8"))
+                          ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/pathlib/_local.py", line 548, in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/pathlib/_abc.py", line 632, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/pathlib/_local.py", line 539, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/ASM_runtime_new/science/U1_PHASE_STATE_CONTRACT.json'
+
+======================================================================
+ERROR: test_c6_and_c8_read_both_max_nodes_and_len_nodes (test_u1_phase_contract_validate.CorrectWrongSampleTests.test_c6_and_c8_read_both_max_nodes_and_len_nodes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/ASM_runtime_new/engineering/interfaces/test_u1_phase_contract_validate.py", line 134, in test_c6_and_c8_read_both_max_nodes_and_len_nodes
+    src = self._source_of_first_ref(_load_contract())
+                                    ~~~~~~~~~~~~~~^^
+  File "/mnt/data/ASM_runtime_new/engineering/interfaces/test_u1_phase_contract_validate.py", line 33, in _load_contract
+    contract = json.loads(CONTRACT.read_text(encoding="utf-8"))
+                          ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/pathlib/_local.py", line 548, in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/pathlib/_abc.py", line 632, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/pathlib/_local.py", line 539, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/ASM_runtime_new/science/U1_PHASE_STATE_CONTRACT.json'
+
+======================================================================
+ERROR: test_c9_capture_double_negation (test_u1_phase_contract_validate.CorrectWrongSampleTests.test_c9_capture_double_negation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/ASM_runtime_new/engineering/interfaces/test_u1_phase_contract_validate.py", line 161, in test_c9_capture_double_negation
+    _, ok = _run(correct)
+            ~~~~^^^^^^^^^
+  File "/mnt/data/ASM_runtime_new/engineering/interfaces/test_u1_phase_contract_validate.py", line 39, in _run
+    contract = _load_contract()
+  File "/mnt/data/ASM_runtime_new/engineering/interfaces/test_u1_phase_contract_validate.py", line 33, in _load_contract
+    contract = json.loads(CONTRACT.read_text(encoding="utf-8"))
+                          ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/pathlib/_local.py", line 548, in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/pathlib/_abc.py", line 632, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/pathlib/_local.py", line 539, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/ASM_runtime_new/science/U1_PHASE_STATE_CONTRACT.json'
+
+======================================================================
+ERROR: test_source_refs_complete (test_u1_phase_contract_validate.CorrectWrongSampleTests.test_source_refs_complete)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/ASM_runtime_new/engineering/interfaces/test_u1_phase_contract_validate.py", line 179, in test_source_refs_complete
+    _, bad = _run(wrong)
+             ~~~~^^^^^^^
+  File "/mnt/data/ASM_runtime_new/engineering/interfaces/test_u1_phase_contract_validate.py", line 39, in _run
+    contract = _load_contract()
+  File "/mnt/data/ASM_runtime_new/engineering/interfaces/test_u1_phase_contract_validate.py", line 33, in _load_contract
+    contract = json.loads(CONTRACT.read_text(encoding="utf-8"))
+                          ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/pathlib/_local.py", line 548, in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/pathlib/_abc.py", line 632, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/pathlib/_local.py", line 539, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/ASM_runtime_new/science/U1_PHASE_STATE_CONTRACT.json'
+
+======================================================================
+ERROR: test_symbol_definitions (test_u1_phase_contract_validate.CorrectWrongSampleTests.test_symbol_definitions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/ASM_runtime_new/engineering/interfaces/test_u1_phase_contract_validate.py", line 191, in test_symbol_definitions
+    _, bad = _run(wrong)
+             ~~~~^^^^^^^
+  File "/mnt/data/ASM_runtime_new/engineering/interfaces/test_u1_phase_contract_validate.py", line 39, in _run
+    contract = _load_contract()
+  File "/mnt/data/ASM_runtime_new/engineering/interfaces/test_u1_phase_contract_validate.py", line 33, in _load_contract
+    contract = json.loads(CONTRACT.read_text(encoding="utf-8"))
+                          ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/pathlib/_local.py", line 548, in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/pathlib/_abc.py", line 632, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/pathlib/_local.py", line 539, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/ASM_runtime_new/science/U1_PHASE_STATE_CONTRACT.json'
+
+======================================================================
+ERROR: test_acceptance_matrix_covers_all_stages (test_u1_phase_contract_validate.RealContractStructureTests.test_acceptance_matrix_covers_all_stages)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/ASM_runtime_new/engineering/interfaces/test_u1_phase_contract_validate.py", line 56, in setUp
+    self.report, self.by_name = _run()
+                                ~~~~^^
+  File "/mnt/data/ASM_runtime_new/engineering/interfaces/test_u1_phase_contract_validate.py", line 39, in _run
+    contract = _load_contract()
+  File "/mnt/data/ASM_runtime_new/engineering/interfaces/test_u1_phase_contract_validate.py", line 33, in _load_contract
+    contract = json.loads(CONTRACT.read_text(encoding="utf-8"))
+                          ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/pathlib/_local.py", line 548, in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/pathlib/_abc.py", line 632, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/pathlib/_local.py", line 539, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/ASM_runtime_new/science/U1_PHASE_STATE_CONTRACT.json'
+
+======================================================================
+ERROR: test_delta_pass_bound_to_test_evidence (test_u1_phase_contract_validate.RealContractStructureTests.test_delta_pass_bound_to_test_evidence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/ASM_runtime_new/engineering/interfaces/test_u1_phase_contract_validate.py", line 56, in setUp
+    self.report, self.by_name = _run()
+                                ~~~~^^
+  File "/mnt/data/ASM_runtime_new/engineering/interfaces/test_u1_phase_contract_validate.py", line 39, in _run
+    contract = _load_contract()
+  File "/mnt/data/ASM_runtime_new/engineering/interfaces/test_u1_phase_contract_validate.py", line 33, in _load_contract
+    contract = json.loads(CONTRACT.read_text(encoding="utf-8"))
+                          ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/pathlib/_local.py", line 548, in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/pathlib/_abc.py", line 632, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/pathlib/_local.py", line 539, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/ASM_runtime_new/science/U1_PHASE_STATE_CONTRACT.json'
+
+======================================================================
+ERROR: test_eight_blockers_have_targeted_checks (test_u1_phase_contract_validate.RealContractStructureTests.test_eight_blockers_have_targeted_checks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/ASM_runtime_new/engineering/interfaces/test_u1_phase_contract_validate.py", line 56, in setUp
+    self.report, self.by_name = _run()
+                                ~~~~^^
+  File "/mnt/data/ASM_runtime_new/engineering/interfaces/test_u1_phase_contract_validate.py", line 39, in _run
+    contract = _load_contract()
+  File "/mnt/data/ASM_runtime_new/engineering/interfaces/test_u1_phase_contract_validate.py", line 33, in _load_contract
+    contract = json.loads(CONTRACT.read_text(encoding="utf-8"))
+                          ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/pathlib/_local.py", line 548, in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/pathlib/_abc.py", line 632, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/pathlib/_local.py", line 539, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/ASM_runtime_new/science/U1_PHASE_STATE_CONTRACT.json'
+
+======================================================================
+ERROR: test_stage_index_is_41_unique (test_u1_phase_contract_validate.RealContractStructureTests.test_stage_index_is_41_unique)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/ASM_runtime_new/engineering/interfaces/test_u1_phase_contract_validate.py", line 56, in setUp
+    self.report, self.by_name = _run()
+                                ~~~~^^
+  File "/mnt/data/ASM_runtime_new/engineering/interfaces/test_u1_phase_contract_validate.py", line 39, in _run
+    contract = _load_contract()
+  File "/mnt/data/ASM_runtime_new/engineering/interfaces/test_u1_phase_contract_validate.py", line 33, in _load_contract
+    contract = json.loads(CONTRACT.read_text(encoding="utf-8"))
+                          ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/pathlib/_local.py", line 548, in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/pathlib/_abc.py", line 632, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/pathlib/_local.py", line 539, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/ASM_runtime_new/science/U1_PHASE_STATE_CONTRACT.json'
+
+======================================================================
+ERROR: test_status_matches_open_checks (test_u1_phase_contract_validate.RealContractStructureTests.test_status_matches_open_checks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/ASM_runtime_new/engineering/interfaces/test_u1_phase_contract_validate.py", line 56, in setUp
+    self.report, self.by_name = _run()
+                                ~~~~^^
+  File "/mnt/data/ASM_runtime_new/engineering/interfaces/test_u1_phase_contract_validate.py", line 39, in _run
+    contract = _load_contract()
+  File "/mnt/data/ASM_runtime_new/engineering/interfaces/test_u1_phase_contract_validate.py", line 33, in _load_contract
+    contract = json.loads(CONTRACT.read_text(encoding="utf-8"))
+                          ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/pathlib/_local.py", line 548, in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/pathlib/_abc.py", line 632, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/pathlib/_local.py", line 539, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/ASM_runtime_new/science/U1_PHASE_STATE_CONTRACT.json'
+
+======================================================================
+ERROR: test_structural_identity_is_complete (test_u1_phase_contract_validate.RealContractStructureTests.test_structural_identity_is_complete)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/ASM_runtime_new/engineering/interfaces/test_u1_phase_contract_validate.py", line 56, in setUp
+    self.report, self.by_name = _run()
+                                ~~~~^^
+  File "/mnt/data/ASM_runtime_new/engineering/interfaces/test_u1_phase_contract_validate.py", line 39, in _run
+    contract = _load_contract()
+  File "/mnt/data/ASM_runtime_new/engineering/interfaces/test_u1_phase_contract_validate.py", line 33, in _load_contract
+    contract = json.loads(CONTRACT.read_text(encoding="utf-8"))
+                          ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/pathlib/_local.py", line 548, in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/pathlib/_abc.py", line 632, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/pathlib/_local.py", line 539, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/ASM_runtime_new/science/U1_PHASE_STATE_CONTRACT.json'
+
+----------------------------------------------------------------------
+Ran 103 tests in 0.195s
+
+FAILED (errors=11, skipped=1)

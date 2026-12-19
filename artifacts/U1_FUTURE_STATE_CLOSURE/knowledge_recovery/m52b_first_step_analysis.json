@@ -1,0 +1,317 @@
+{
+  "source_blob": "a55f6ec8bfe61f1509ad5f16e0ba06c9a1c5813b",
+  "scope": "Arithmetic on archived M52-B reported first snapshots; no simulation or independent historical source certification.",
+  "results": [
+    {
+      "mode": "cycle",
+      "initial_T_rule": [
+        1,
+        0,
+        0,
+        2,
+        2,
+        2
+      ],
+      "arms": [
+        {
+          "diag": "none",
+          "first_delta": [],
+          "proposal": [
+            false,
+            91,
+            1
+          ],
+          "births": [
+            [
+              65059,
+              5,
+              6,
+              5
+            ]
+          ],
+          "child_writes": 183
+        },
+        {
+          "diag": "T",
+          "first_delta": [
+            [
+              42,
+              2
+            ]
+          ],
+          "proposal": [
+            false,
+            16,
+            0
+          ],
+          "births": [
+            [
+              65122,
+              5,
+              6,
+              5
+            ],
+            [
+              67859,
+              6,
+              7,
+              6
+            ]
+          ],
+          "child_writes": 271
+        },
+        {
+          "diag": "rule",
+          "first_delta": [
+            [
+              6,
+              2
+            ],
+            [
+              42,
+              2
+            ],
+            [
+              45,
+              1
+            ],
+            [
+              46,
+              1
+            ],
+            [
+              47,
+              1
+            ]
+          ],
+          "proposal": [
+            false,
+            72,
+            2
+          ],
+          "births": [
+            [
+              66676,
+              5,
+              6,
+              5
+            ]
+          ],
+          "child_writes": 240
+        },
+        {
+          "diag": "both",
+          "first_delta": [
+            [
+              42,
+              2
+            ],
+            [
+              45,
+              1
+            ],
+            [
+              46,
+              1
+            ],
+            [
+              47,
+              1
+            ]
+          ],
+          "proposal": [
+            false,
+            68,
+            0
+          ],
+          "births": [
+            [
+              67159,
+              5,
+              6,
+              5
+            ]
+          ],
+          "child_writes": 225
+        }
+      ],
+      "interaction": [
+        [
+          6,
+          1
+        ],
+        [
+          42,
+          1
+        ]
+      ],
+      "natural_birth_program_different_addresses": null
+    },
+    {
+      "mode": "shuffle51042",
+      "initial_T_rule": [
+        1,
+        0,
+        0,
+        2,
+        2,
+        2
+      ],
+      "arms": [
+        {
+          "diag": "none",
+          "first_delta": [],
+          "proposal": [
+            false,
+            78,
+            0
+          ],
+          "births": [
+            [
+              64702,
+              5,
+              6,
+              5
+            ],
+            [
+              68244,
+              6,
+              7,
+              6
+            ]
+          ],
+          "child_writes": 245
+        },
+        {
+          "diag": "T",
+          "first_delta": [
+            [
+              42,
+              2
+            ]
+          ],
+          "proposal": [
+            false,
+            57,
+            2
+          ],
+          "births": [
+            [
+              65164,
+              5,
+              6,
+              5
+            ],
+            [
+              68377,
+              6,
+              7,
+              6
+            ]
+          ],
+          "child_writes": 222
+        },
+        {
+          "diag": "rule",
+          "first_delta": [
+            [
+              6,
+              2
+            ],
+            [
+              42,
+              2
+            ],
+            [
+              45,
+              1
+            ],
+            [
+              46,
+              1
+            ],
+            [
+              47,
+              1
+            ]
+          ],
+          "proposal": [
+            false,
+            86,
+            1
+          ],
+          "births": [
+            [
+              64807,
+              5,
+              6,
+              5
+            ],
+            [
+              68454,
+              6,
+              7,
+              6
+            ]
+          ],
+          "child_writes": 227
+        },
+        {
+          "diag": "both",
+          "first_delta": [
+            [
+              42,
+              2
+            ],
+            [
+              45,
+              1
+            ],
+            [
+              46,
+              1
+            ],
+            [
+              47,
+              1
+            ]
+          ],
+          "proposal": [
+            false,
+            82,
+            0
+          ],
+          "births": [
+            [
+              64856,
+              5,
+              6,
+              5
+            ]
+          ],
+          "child_writes": 501
+        }
+      ],
+      "interaction": [
+        [
+          6,
+          1
+        ],
+        [
+          42,
+          1
+        ]
+      ],
+      "natural_birth_program_different_addresses": [
+        72,
+        74,
+        81,
+        82,
+        84,
+        85,
+        86,
+        87
+      ]
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "fixture": "P1_PHASE_REFUSAL",
+  "evidence_class": "ENGINEERING_FIXTURE",
+  "profile": "U1/G14-J/historical-bootstrap-path-b",
+  "profile_record": {
+    "profile": "historical-bootstrap-path-b",
+    "source_pin": "510d1520f",
+    "input_law": "historical",
+    "reference": false,
+    "configuration_matches_defaults": true,
+    "initial_state": "000000000000000000000000000000000000000000000000",
+    "initial_program": "00000000000000000000000000000000000000000000",
+    "capacity": 3,
+    "budget": 3,
+    "ttl": 20,
+    "input_tape_sha256": "2f4be7790292444c5c8c79462d208fa139dba32b55f63b6db4130a4f009deec2",
+    "scheduler": "uid",
+    "scheduler_seed": 960096,
+    "mode": "repair",
+    "arm": "default3",
+    "gate_isa": "simultaneous",
+    "wrap_missing": false,
+    "release_on_full": true,
+    "completion_entry": true,
+    "exploration_entry": false,
+    "local_next": true,
+    "relative_flow": true,
+    "normalize_operands": true,
+    "boundary_flag": false,
+    "pair_only": false,
+    "soft_failures": true,
+    "persistent": true,
+    "protection": true
+  },
+  "tape_sha256": "2f4be7790292444c5c8c79462d208fa139dba32b55f63b6db4130a4f009deec2",
+  "mro": [
+    "asm_core.bootstrap:BootstrapPool",
+    "asm_core._bootstrap.dataflow_leases:DataflowLeasePool",
+    "asm_core._bootstrap.local_flow:LocalFlowPool",
+    "asm_core._bootstrap.exploration_entry:ExplorationEntryPool",
+    "asm_core._bootstrap.completion_entry:CompletionEntryPool",
+    "asm_core._bootstrap.cyclic_construction:CyclicConstructionPool",
+    "asm_core._bootstrap.validated_copy_leases:ValidatedCopyLeases",
+    "asm_core._bootstrap.verify_transfer:TraceCombined",
+    "asm_core._bootstrap.combined_trial:CombinedPool",
+    "asm_core._bootstrap.mutation_revival:MutationRevivalPool",
+    "asm_core._bootstrap.distributed_gate:DistributedGatePool",
+    "asm_core._bootstrap.arms:GatedPool",
+    "asm_core._bootstrap.fairpool:FairPool",
+    "asm_core._bootstrap.pool:Pool",
+    "builtins:object"
+  ],
+  "recorded_checks": {
+    "fresh_capture_succeeds": true,
+    "mid_tick_capture_refused_during_tick": true,
+    "mid_tick_step_refused": true,
+    "post_step_capture_succeeds": true,
+    "post_step_restore_full_state_match": true,
+    "after_run_capture_refused": true,
+    "after_run_step_refused": true,
+    "failed_tick_raised_then_capture_refused": true
+  },
+  "phases": [
+    {
+      "tick": 0,
+      "phase": "fresh_before_first_tick",
+      "op": "capture",
+      "raised": false,
+      "type": null,
+      "message": null,
+      "success": true,
+      "sha256": "ffc534848c298161c72a0551e51a7e657fd4c1bcb0f4ecc40258a33a75b207bb"
+    },
+    {
+      "tick": 0,
+      "phase": "mid_tick(_stepping=True,flag-injected)",
+      "op": "capture",
+      "raised": true,
+      "type": "RuntimeError",
+      "message": "cannot checkpoint during a tick",
+      "success": false
+    },
+    {
+      "tick": 0,
+      "phase": "mid_tick(_stepping=True,flag-injected)",
+      "op": "step",
+      "raised": true,
+      "type": "RuntimeError",
+      "message": "cannot step while a tick is in progress",
+      "success": false
+    },
+    {
+      "tick": 0,
+      "phase": "post_step",
+      "op": "capture",
+      "raised": false,
+      "type": null,
+      "message": null,
+      "success": true,
+      "sha256": "7b8697d652996b93ad524a5aa644dbf796fae34cfe36b3fb2742fd94f869018e",
+      "restore_full_state_match": true
+    },
+    {
+      "tick": 2,
+      "phase": "after_run(_ran=True)",
+      "op": "capture",
+      "raised": true,
+      "type": "RuntimeError",
+      "message": "cannot checkpoint a pool after run() or a failed tick",
+      "success": false
+    },
+    {
+      "tick": 2,
+      "phase": "after_run(_ran=True)",
+      "op": "step",
+      "raised": true,
+      "type": "RuntimeError",
+      "message": "cannot step a pool after run() or a failed tick",
+      "success": false
+    },
+    {
+      "tick": 0,
+      "phase": "after_failed_tick(_ran=True)",
+      "op": "step",
+      "raised": true,
+      "type": "TypeError",
+      "message": "unsupported operand type(s) for %: 'NoneType' and 'int'",
+      "success": false
+    },
+    {
+      "tick": 0,
+      "phase": "after_failed_tick(_ran=True)",
+      "op": "capture",
+      "raised": true,
+      "type": "RuntimeError",
+      "message": "cannot checkpoint a pool after run() or a failed tick",
+      "success": false,
+      "_ran_after": true,
+      "_next_tick_after": 0
+    }
+  ],
+  "full_state_method": "pool_state dict minus {nodes,rng,step_fn}; input_tape_sha256 cached_property excluded (call-order dependent); plus per-node (mem,born,pc,ptr,reg,halt,fault,gen,parent,child). Compared via repr projection.",
+  "cache": {
+    "alloc_band": "dict, captured in pool_state (covered)",
+    "input_tape_sha256": "cached_property; may or may not be in pool_state depending on call order; recomputed on demand (partly covered)",
+    "rng": "recreated via factory + setstate (covered by identity)",
+    "step_fn": "bound by identity on restore (covered by callable id check)"
+  },
+  "uncovered": [
+    "_stepping transient phase flag (cannot capture mid-tick by design)",
+    "cached_property materialisation timing (input_tape_sha256 presence)",
+    "per-tick scheduler RNG draws inside a tick (only boundary RNG state captured)"
+  ],
+  "status": "PASS",
+  "budget": {
+    "total_steps": 4,
+    "per_instance": {
+      "phase_pool": 4
+    },
+    "caps": {
+      "total": 2000,
+      "instance": 400
+    }
+  }
+}

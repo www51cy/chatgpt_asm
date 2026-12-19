@@ -1,0 +1,67 @@
+{
+  "scope": "static structural/encoding/guard arithmetic only; no candidate machine, no transition execution, no historical raw audit",
+  "input_commit": "ee1ef17c3b28ce12c443e1acfe1f419f1a7cb89e",
+  "tests": {
+    "normative_coverage": "PASS",
+    "canonical_bit_layout": "PASS",
+    "address_and_counter_widths": "PASS",
+    "all_81_decodes_total": "PASS",
+    "legacy_port_subset": "PASS",
+    "all_capacity_peer_selectors_and_92_addresses": "PASS",
+    "all_243_work_reservation_arithmetic": "PASS",
+    "bounded_input_arithmetic": "PASS",
+    "two_independent_port_values_static_fiber": "PASS",
+    "stale_handle_does_not_rebind": "PASS",
+    "stock_guard_arithmetic": "PASS",
+    "trace_exact_coverage": "PASS",
+    "same_frozen_pool_blob_not_same_full_profile": "PASS",
+    "scope_and_no_dynamics": "PASS"
+  },
+  "tests_passed": 14,
+  "source_count": 24,
+  "trace_rows": 253,
+  "decode_cases": 81,
+  "illegal_encodings": 7,
+  "selector_cases": 59049,
+  "capacities_checked": 243,
+  "comparison_capacity": {
+    "C": 3,
+    "supply": 53248,
+    "required": 27008,
+    "margin": 26240
+  },
+  "max_capacity": {
+    "C": 243,
+    "supply": 3985408,
+    "required": 3890048,
+    "margin": 95360
+  },
+  "slot_bits": 323,
+  "global_bits": 2665,
+  "comparison_reserved_bits": 3634,
+  "static_fiber": {
+    "old_direct_rows": 98,
+    "old_rank": 1,
+    "joint_rank": 2,
+    "old_kernel_dimension": 1,
+    "values": [
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "scope": "declared abstract same-guard port values, not reachable or production proof"
+  },
+  "allocation_guard_cases": 21,
+  "machine_steps": 0,
+  "restore": 0,
+  "fetch_instruction": 0
+}

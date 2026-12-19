@@ -1,0 +1,54 @@
+{
+  "input_head": "100a7770fa9370d65439d69da8c2500ec8e3bcad",
+  "method": "actual JS recomputation of sealed manifest summaries, not raw stream replication",
+  "rows": [
+    {
+      "label": "base_u1",
+      "live": 114643,
+      "births": 7,
+      "attempts": 68488,
+      "depth": 6,
+      "pending": [
+        {
+          "uid": 8,
+          "holes": 63
+        }
+      ],
+      "per1000": {
+        "generic_writes": 36.31272733616532,
+        "copy_checks": 13.284718648325672,
+        "blocks": 0.9333321703025915
+      }
+    },
+    {
+      "label": "candidate_relay",
+      "live": 80001,
+      "births": 1,
+      "attempts": 43895,
+      "depth": 1,
+      "pending": [
+        {
+          "uid": 2,
+          "holes": 79
+        },
+        {
+          "uid": 3,
+          "holes": 58
+        }
+      ],
+      "per1000": {
+        "generic_writes": 33.13708578642767,
+        "copy_checks": 1.4749815627304659,
+        "blocks": 3.0374620317246035
+      }
+    }
+  ],
+  "ratios": {
+    "generic_writes": 0.9125474239282794,
+    "copy_checks": 0.11102843814583638,
+    "blocks": 3.2544276607757356
+  },
+  "recorded_attempts": 112383,
+  "unused": 24593,
+  "new_machine_steps": 0
+}

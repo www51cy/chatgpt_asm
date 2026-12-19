@@ -1,0 +1,120 @@
+{
+  "before": {
+    "direct_constructor": {
+      "returncode": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    from pathlib import Path;import sys,packed_authority as b;m,c=b.configure(Path(sys.argv[1]));c(Path(sys.argv[2]))\n                                                                                                 ~^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/data/m6b/packed_authority.py\", line 34, in __init__\n    if not home.is_dir() or home.name.endswith('.stage') or home.is_symlink():raise ValueError('not published')\n                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: not published\n"
+    },
+    "kill_returncode": -9,
+    "published": false,
+    "stage_exists": true,
+    "verify_returncode": 1,
+    "verification": "Traceback (most recent call last):\n  File \"/mnt/data/m6b/packed_authority.py\", line 131, in <module>\n    elif op=='verify':verify(*map(Path,args[:3]),args[3])\n                      ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/data/m6b/packed_authority.py\", line 109, in verify\n    assert dest.is_dir() and not dest.name.endswith('.stage'),'not published'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: not published\n"
+  },
+  "after": {
+    "direct_constructor": null,
+    "kill_returncode": -9,
+    "published": true,
+    "stage_exists": false,
+    "verify_returncode": 0,
+    "verification": {
+      "mode": "short",
+      "status": "PASS",
+      "state": {
+        "u": 2176,
+        "a": 2176,
+        "v": 4480,
+        "unit": "70c4edc3b09c7cad85b0424f0555b8426029376856bb414c78b9406926bce6ee",
+        "archive": "30573a2d059effbc32be1d8d0c1ba5bcad707ce013bf90b2485c0551281e22f9",
+        "locked": false
+      },
+      "head": {
+        "index": 2176,
+        "digest": "70c4edc3b09c7cad85b0424f0555b8426029376856bb414c78b9406926bce6ee",
+        "state": "219220b48973addb30a2d962581b12c1178beebbe7ca5f0b75b7c4deec391972"
+      },
+      "leases": 8,
+      "fd_limit": 64,
+      "worker_calls": 130,
+      "worker_validate_rows": 2176,
+      "new_advances": 0,
+      "auth": [
+        {
+          "iid": 1,
+          "u": 2176,
+          "a": 2176,
+          "has_tail": false,
+          "tail_unit": null,
+          "reason": "initialize",
+          "rows_validated": 2176,
+          "archive_rows": 2176,
+          "spool_rows": 0,
+          "history_rows": 2176,
+          "observation_sealed": 2176,
+          "observation_missing": 0,
+          "sealed_files": 8,
+          "sealed_counts": {
+            "files": 8,
+            "bytes": 229424058
+          },
+          "worker_pid": 5516,
+          "ns": 3634026623
+        }
+      ],
+      "boundaries": [
+        {
+          "source": "full_auth",
+          "iid": 1,
+          "boundary": 2176,
+          "u": 2176,
+          "a": 2176,
+          "v": 4480,
+          "spool_files": 0,
+          "spool_bytes": 0,
+          "stage_files": 0,
+          "stage_bytes": 0,
+          "active_files": 0,
+          "active_bytes": 0,
+          "archive_segments": 128,
+          "archive_raw_bytes": 3677066,
+          "archive_compressed_bytes": 391694,
+          "db_bytes": 3670016,
+          "observation_files": 2176,
+          "observation_bytes": 228699533,
+          "retained_fault_original_files": 0,
+          "retained_fault_original_bytes": 0,
+          "sealed_files": 8,
+          "sealed_bytes": 229424058,
+          "checkpoint_row_bytes": 1624,
+          "snapshot_index_bytes": 329275,
+          "snapshot_units": 2176,
+          "snapshot_observations": 2176,
+          "sealed_metadata_index_bytes": 445,
+          "worker_checkpoint_bytes": 1100,
+          "worker_tail_bytes": 0,
+          "driver_rss_kib": 109316,
+          "worker_rss_kib": 104964,
+          "peaks": {
+            "worker_rss_kib": 104964,
+            "worker_checkpoint_bytes": 1100,
+            "worker_tail_bytes": 0,
+            "history_row_max_bytes": 2188,
+            "worker_request_bytes": 38889,
+            "worker_batch_rows": 17,
+            "archive_body_compressed_bytes": 3113,
+            "observation_raw_bytes": 1267672
+          },
+          "bounds": {
+            "STREAM_BATCH": 17,
+            "SIDE_GZ_BOUND": 4259840,
+            "STAGE_BOUND": 4325376,
+            "ACTIVE_SPOOL_FILES": 18,
+            "ACTIVE_SPOOL_BYTES": 1179648,
+            "ACTIVE_MEM_BOUND_KIB": 262144
+          }
+        }
+      ],
+      "read_objects": 2560,
+      "elapsed": 3.875220984000407
+    }
+  }
+}

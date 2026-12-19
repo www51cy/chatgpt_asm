@@ -1,0 +1,15 @@
+{
+  "id": "U1-TRANSACTION-CONTROL-LEASE-127",
+  "input_head": "a8fc0105baf30bfe982e425bacede5351df705a3",
+  "cut": 3351,
+  "end": 26245,
+  "max_steps": 22894,
+  "source_sha256": {
+    "artifacts/U1_FUTURE_STATE_CLOSURE/transaction_control_lease/run127.py": "4736442fd37d23dcd4790048376c70a17a9e5b9d1e69884a09c3260e81ba87d6",
+    "artifacts/U1_FUTURE_STATE_CLOSURE/transaction_control_lease/test_control127.py": "4724e8f97b813e2a660e4dbdd5380f46cc75101107a6a6fbb444d923538ab99a",
+    "engineering/candidates/u1_transaction_control_lease.py": "93a9ffddd1d760a5d3504b6d6eb0049b239c122e6c9e8f92427426fd43549be1"
+  },
+  "criteria": "old inherited PC6 productive birth, actual successor relationship and second production under fixed policy; guard opcode preservation is not functional proof",
+  "stop": "identity failure, exception, no live or endpoint; no retries or extensions",
+  "ci": "temporarily suspended; local regression before run"
+}

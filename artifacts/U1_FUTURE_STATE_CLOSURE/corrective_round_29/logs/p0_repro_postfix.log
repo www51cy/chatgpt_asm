@@ -1,0 +1,79 @@
+{
+  "fixture": "P0_REPRO_MULTI_GROUP",
+  "manifest_checkpoints": [
+    2,
+    6,
+    10
+  ],
+  "segment_shapes": [
+    {
+      "file": "delta_000000000002_000000000006.csv",
+      "declared": [
+        2,
+        6
+      ],
+      "groups": [
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ]
+      ]
+    },
+    {
+      "file": "delta_000000000006_000000000010.csv",
+      "declared": [
+        6,
+        10
+      ],
+      "groups": [
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ]
+      ]
+    },
+    {
+      "file": "delta_000000000010_000000000011.csv",
+      "declared": [
+        10,
+        11
+      ],
+      "groups": [
+        [
+          10,
+          11
+        ]
+      ]
+    }
+  ],
+  "multi_group_files": [
+    "delta_000000000002_000000000006.csv",
+    "delta_000000000006_000000000010.csv"
+  ],
+  "outcome": "ACCEPTED",
+  "reason": "next_tick=11"
+}

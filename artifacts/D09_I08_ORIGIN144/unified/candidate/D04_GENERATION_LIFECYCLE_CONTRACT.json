@@ -1,0 +1,351 @@
+{
+  "format": "asm-d04-generation-lifecycle/0.4",
+  "input_commit": "d46f326745485d96c00edda40ea9a930fef2087a",
+  "status": "OPTIONAL_CONTENT_GENERIC_CONTROL_SHA_ARITHMETIC_DESIGN_PENDING_REVIEW",
+  "prior_v02": {
+    "commit": "653f0e1bfac5fe529ca11658ce61a218782a7184",
+    "blobs": {
+      "arch": "3102559d76d6f3def81ba3e2c25d84e35c4e3f38",
+      "micro": "5776cf95941466cc0756a1f049eb2acc02afcfea",
+      "verify": "691b99798ec4ec0cf886826ba80384c0d1ba4891",
+      "result": "3a963797648cef7b5a18c807d2f8e82817ebf8ea",
+      "trace": "c50e8a02e16333c20758ea922664867ae7dc8036"
+    },
+    "input_parity_review": {
+      "source": "S26",
+      "cases": 3434,
+      "cells": 164832,
+      "mismatches": 0,
+      "scope": "finite independent local arithmetic parity, not all states or machine replay"
+    }
+  },
+  "authorization": {
+    "machine_steps": 0,
+    "restore": 0,
+    "fetch_instruction": 0,
+    "implementation": false,
+    "ci": "paused"
+  },
+  "source_evidence": "design/d04_v03_origin_evidence.json",
+  "origin": {
+    "preserve_exact_founder_material": true,
+    "content": [
+      0,
+      2,
+      1,
+      2,
+      0,
+      0,
+      2,
+      1,
+      1,
+      2,
+      0,
+      0,
+      2,
+      2,
+      2,
+      2,
+      0,
+      2,
+      2,
+      1,
+      0,
+      2,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      2,
+      1,
+      2,
+      2,
+      0,
+      2,
+      2,
+      2,
+      1,
+      0,
+      1,
+      1,
+      0,
+      2
+    ],
+    "program": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "capacity": 3,
+    "ttl": 40000,
+    "tape_sha256": "0e38f9619b72950fb391ac99b4e22483b7f1c25b478dc43cc1fcd1827dec5063",
+    "opening_payload_sha256": "9d5daa3c2f5b7b35d9ecc902752c61c528e8186fd6de045e77dd4e78d70bac59",
+    "scope": "founder content, program, pc/ptr/r0 and original tape identity preserved; new physical state initialized explicitly, not restore or exact profile equivalence",
+    "tape_scalars": 68488,
+    "tape_recomputed_sha256": "0e38f9619b72950fb391ac99b4e22483b7f1c25b478dc43cc1fcd1827dec5063"
+  },
+  "choices": {
+    "selected": "inherit frozen distributed SHA gate exactly on its input/digest mapping; generic mutation-responsive execution and finite resident age, with ownership-safe release",
+    "alternatives": [
+      {
+        "name": "v0.2 no gate",
+        "decision": "REJECT_FOR_BLANK_ORIGIN",
+        "reason": "zero-program invariant proved by D"
+      },
+      {
+        "name": "legacy default3 algebraic gate",
+        "decision": "REFERENCE_ONLY",
+        "reason": "actual arms.py rule bounded and generic but not the effective distributed gate of §200; no reason to replace inherited hash law for convenience"
+      },
+      {
+        "name": "preload minimal instruction or replicator",
+        "decision": "NOT_SELECTED",
+        "reason": "changes origin domain; replicator preloads target, minimal seed needs independent necessity proof"
+      },
+      {
+        "name": "full 49-layer §200 clone",
+        "decision": "PRESERVE_REFERENCE",
+        "reason": "effective gate/TTL plus other real mechanisms remain valuable; do not silently claim full equivalence or copy unbounded log readers"
+      }
+    ]
+  },
+  "phases": [
+    "ADMIT",
+    "SNAPSHOT",
+    "INPUT",
+    "AGE",
+    "GATE",
+    "ISA",
+    "FINISH",
+    "TERMINAL"
+  ],
+  "gate": {
+    "id": "G-SHA48",
+    "source": "S27",
+    "prestate": "original active mask and current status LIVE or STOPPED, after all original input updates and AGE; no pending/free; at most one per original active slot in ascending slot order; all gate units before any ISA",
+    "hash": "SHA256 of exactly 48 bytes, one byte per trit in order, not ASCII digits, padding length384 bits, single block",
+    "trigger": "big_endian_u64(digest[0:8]) % 27 == 0",
+    "address": "big_endian_u64(digest[8:16]) % 92",
+    "value": "big_endian_u64(digest[16:24]) % 3",
+    "commit": "unconditional generic write on trigger to addressed existing trit; no target check, veto, goal, history log, PC condition or score. Same value is attempted write but not a change; program or content address allowed. Only actual change of program invokes common revival rule for STOPPED. No change to other registers, pointer, ownership, age; no extra ISA slot.",
+    "comparison": "exact local digest/trigger/address/value inheritance, not old wrapper/veto/lease or trajectory equivalence; SHA fixed as physical transform, not random source; no probability guarantee"
+  },
+  "revival": {
+    "trigger": "a committed actual changed program trit (address48..91) of a STOPPED resident by GATE or ordinary authorized WRITE",
+    "action": "same transaction LIVE,fault0, pc unchanged in 0..10 (pc mod11 is identity); preserve age, epoch, other control and material except write",
+    "schedule": "GATE revival before all ISA; ISA revival of original active resident can execute this tick only if its slot has not passed, at most one. Newly sealed pending remains outside original active mask. No retry or extra slot.",
+    "difference": "frozen MutationRevivalPool handles changed gate program; extension to any legitimate program WRITE is a declared design choice, not historical proof v0.4 circular canonical pc makes old sentinel normalization unnecessary."
+  },
+  "lifetime": {
+    "ttl": 40000,
+    "source": "S29 and actual S36/S38 opening",
+    "field": "born_tick unsigned64 (birth of resident or pending allocation)",
+    "init": "founder born_tick=0; ALLOC born_tick=t; SEAL pending->LIVE resets born_tick=t; RESEAL does not reset; revival or WRITE does not reset; FREE born_tick=0",
+    "age": "after INPUT before GATE, original occupied slots in ascending order, if still nonFREE and t-born_tick>=40000, expire. Check born_tick<=t before subtract. If expiring owner has resolving reciprocal PENDING child, atomically expire both; if pending independently expires, owner.child remains stale nonfuture. No cascade through LIVE/STOPPED descendants, no orphan pending. Canonical CLEAR primitive for all release paths. Skip already cleared slot; original occupied mask prevents same-tick reuse.",
+    "scope": "uniform fixed resident age; old FairPool removes per-node without explicit reciprocal pending cascade. Cascade new design; no immortal stopped pair, but machine may die, lose roles or fail to produce. Finite epoch/clock limits remain.",
+    "bound": "conditional on continuing admitted ticks without terminal, any STOPPED owner+PENDING pair without revival/seal/other release loses owner (and any still owned pending) no later than owner born_tick+40000 AGE. Not a guarantee of surviving actor, available input, new birth or natural accumulation."
+  },
+  "scratch": {
+    "bits": 2048,
+    "phase_exclusive": true,
+    "layouts": {
+      "INPUT": [
+        [
+          "old_snap_new_trits",
+          276
+        ],
+        [
+          "work_words16x64",
+          1024
+        ]
+      ],
+      "AGE_ISA": [
+        [
+          "actor_or_owner_record",
+          387
+        ],
+        [
+          "distinct_target_or_pending_record",
+          387
+        ],
+        [
+          "work_words16x64",
+          1024
+        ]
+      ],
+      "GATE": [
+        [
+          "ring16x32",
+          512
+        ],
+        [
+          "hash_state8x32",
+          256
+        ],
+        [
+          "work_words12x64",
+          768
+        ],
+        [
+          "staged_resident",
+          387
+        ]
+      ],
+      "OTHER": [
+        [
+          "work_words16x64",
+          1024
+        ]
+      ]
+    },
+    "scope": "phase overlays, no simultaneous layouts; SSA INPUT actual allocation 10 words inherited. GATE/AGE/ISA concrete register allocation and exact packed access still to prove at implementation."
+  },
+  "work": {
+    "supply": "4096+16384*C",
+    "caps": {
+      "ADMIT": 1024,
+      "SNAPSHOT": 32,
+      "INPUT": 2048,
+      "AGE": 512,
+      "GATE": 6144,
+      "ISA": "1024+16*C",
+      "FINISH": 1024
+    },
+    "gate_bound_parts": {
+      "pack_message": 148,
+      "init_state": 8,
+      "schedule": "48*24",
+      "rounds": "64*48",
+      "final_digest": 24,
+      "guard_stage_write_revive_cleanup": 256
+    },
+    "gate_envelope": 4660,
+    "age_envelope": 512,
+    "isa_envelope": "1024+16*C",
+    "scope": "GATE arithmetic now explicit and finitely cross-checked; non-arithmetic controller, AGE/ISA and boundary microprogram proof OPEN; no C/W change. Old named recipe parts not certified individually.",
+    "sha48_arithmetic": {
+      "program": "design/D04_SHA48_MICROPROGRAM.json",
+      "blob": "a3bce08ebba43032018ed4b8e6aaf4c294d349bc",
+      "operations": 3889,
+      "controller_remaining": 2255,
+      "parity_cases": 612,
+      "scope": "finite arithmetic parity and literal bounded program; actual controller/packed access/atomic publish/cost implementation OPEN"
+    },
+    "gate_envelope_scope": "4660 historical v0.3 allocation estimate only; new explicit arithmetic 3889 plus controller not fully lowered"
+  },
+  "commit": {
+    "sequence": "guard and resolve canonical prestate -> copy relevant unique records -> stage updates -> merge aliases -> publish ordered writes atomically at boundary -> clear scratch -> charge/cursor transition; all guards and clear cost included in respective phase cap. No copy after staged edits. Failure rejects current commit; implementation crash not physical terminal.",
+    "release_primitive": "CLEAR retains epoch, all other fields canonical zero except payload all HOLE; INIT sets all fields explicitly, ALLOC sets born_tick=t, SEAL resets, HALT release and RELEASE use CLEAR, AGE owner+pending uses same primitive on each distinct slot."
+  },
+  "conditional_ordered_port_witness": {
+    "scope": "symbolic guarded ISA path only; NOT full natural path or gate/input sequence certification. Four consecutive eligible slots of same actor across four ticks with no relevant gate/peer write, no expiry, no additional competing actor, valid child and pending target. These background conditions not proved reachable.",
+    "prestate": {
+      "pc": 0,
+      "p0": 68,
+      "p1": 59,
+      "r0": 1,
+      "r1_cases": [
+        0,
+        1
+      ],
+      "parent_cell68": 1,
+      "child_holes": [
+        59,
+        68
+      ],
+      "program_words": [
+        "0200",
+        "0210",
+        "0100",
+        "0202"
+      ],
+      "correction": "pc1 is W self p1 r1 (op2 arg3 = 0210); pc0 W child p0 r0; pc2 READ arg0 can become arg1; pc3 W child p1 r1. Supplied conditional fixture only."
+    },
+    "ordered_obligations": [
+      "pc0 old child write68=1 both cases",
+      "pc1 ordinary self write59=r1 modifies pc2 arg last trit",
+      "pc2 READ arg0 or arg1, r0 remains1; r1 remains0 or reads own changed program trit1",
+      "pc3 child write59=r1, old child68 remains1; distinct output value0 vs1"
+    ],
+    "boundary": "two fixture arms with given program and values, not preinstalled in natural founder; no actual runtime instruction fetched, no old §228 98 deliveries or role retention proof."
+  },
+  "audit_response": {
+    "AUD01": "zero-program absorbing-set proof broken on general legal gate prestate with real historical E5 nonzero program witness. Exact §200 founder/tape migrated symbolically, actual natural first birth/reachability OPEN",
+    "AUD02": "STOPPED change-responsive recovery and finite age bound with ownership-safe cascade. Does not guarantee production or survival",
+    "AUD03": "writer table includes INIT/CLEAR/AGE/REVIVE and explicit phase/alias order, actual complete Q implementation proof OPEN",
+    "AUD04": "actual inherited finite INPUT parity, phase overlay and explicit caps; nonINPUT executable microprogram/atomic persistence proof OPEN",
+    "AUD05": "conditional four-slot ISA path with old child value held; complete natural full-gate path and productive role causality OPEN",
+    "AUD06": "finite comparison only; scalable supply family required later; no infinite proof"
+  },
+  "open": [
+    "D03 v1.1 full review; D01/D02 open environment amendment review; D04 v0.4 independent review",
+    "nonINPUT complete controller/AGE/ISA concrete microprograms, packed access, metering/atomic publication, full Q",
+    "D05/D09 exact word-tape serialization and actual runtime parity",
+    "original blank founder natural first birth, old effective production compatibility and complete gate-compatible joint path",
+    "D06/D07 matched absence and gate-dependence tests not authorized; no endogenous world or 9b/10 claim",
+    "finite bounded profile; scalable frozen supply/representation family for stage10"
+  ],
+  "previous_v03": {
+    "commit": "d46f326745485d96c00edda40ea9a930fef2087a",
+    "blobs": {
+      "arch": "92c41af468faae6bc89797576ae4fc3da3242745",
+      "generation": "26b6e817ab12ebdfa592566c0f334a8bc2c3b32b",
+      "verify": "0afed4333500644ae886f29a72403e2e0b581972",
+      "result": "8d02a74f0b7a62681f08dafcd740a27c7e4291e9",
+      "trace": "3b857016ab275bdf15d183f797adddc61d863a2e"
+    }
+  },
+  "environment_control": {
+    "path": "design/D04_ENVIRONMENT_CONTROL_CONTRACT.json",
+    "scope": "normative v0.4 input/control specifics"
+  }
+}

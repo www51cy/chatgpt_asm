@@ -1,0 +1,2 @@
+# §146 archive acceptance
+ASM_U1_RESOURCE_SUCCESSION_146_complete_v1.zip: 4628618 bytes, SHA256 c1b698cb4c3c40e5bca3996ea634c4002864423630791219a3fcf1e1d63d1e5f. 203 SHA256 member checks before/after fresh extraction; verify146 evidence byte-identical, both endpoint CSV matrices read back and complete checkpoints unchanged. Zero additional machine steps in recheck. Includes frozen base, current run and directly required archived control/replay dependencies; prior §145 trajectory removed. Raw binary mirror to remote remains incomplete, not independent D audit.

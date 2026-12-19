@@ -1,0 +1,258 @@
+{
+  "candidate_static_and_plan": {
+    "candidate_sha256": "0b934ead5778346df56a04d1acda54917b28b3609c02ad0f01f86db6a0d1634b",
+    "gate_negative": {
+      "missing": {
+        "exit": 1,
+        "lock_created": false,
+        "work_created": false
+      },
+      "old": {
+        "exit": 1,
+        "lock_created": false,
+        "work_created": false
+      }
+    },
+    "plan_byte_equal": true,
+    "plan_ticks": 12,
+    "planned_actual": 204,
+    "planned_publications": 1,
+    "planned_reference": 204,
+    "planned_transactions": 420,
+    "prereg_qualification_equal": true,
+    "protocol_sha256": "d5317b1e4e67e29791e7e99a5c3962598c0edfb915522bbb50b83d0b088d55cf"
+  },
+  "commits": {
+    "a_correction": "8eb345e25706d78828e3e08f83faa823434befc0",
+    "a_prereg": "0f7f47cf64c9e65cc8c10df92222b57da6099bed",
+    "candidate_commit": "237c9ef36e1978da1ef29a8d5bc1b625b1f823bc",
+    "d_ready_tf2": "a0fcf339875d1254f4e3312c570c0d7e8c909ab5",
+    "failed_attempt": "03ba1cb700823a6fe83dfa09ba3cf2a2e97fc119",
+    "qualify_evidence": "fdb736402ec7d102848e8371c48032b1e7ffca29",
+    "successful_run": "eb8ef9dd2b7301df1a797062457c0a07b113ad1a"
+  },
+  "micro_actions": {
+    "negative": [
+      "wrong_unit_even_with_new_digest",
+      "altered_access_even_with_new_digest"
+    ],
+    "observations_verified": 17,
+    "total_links": 100,
+    "total_ports": 2181,
+    "total_words": 44145
+  },
+  "new_advances": 0,
+  "new_authority_transactions": 0,
+  "new_reference": 0,
+  "positive_path_executed": false,
+  "qualification": {
+    "actual": {
+      "exit_code": 0,
+      "external_wall_elapsed_s": 14.742541348,
+      "history_rows": 2244,
+      "leases": 84,
+      "max_rss_kib": 96080,
+      "requests": 4620,
+      "status": "READY_2244_ZERO_ADVANCE_WAIT_D"
+    },
+    "independent_qualify": {
+      "exit_code": 0,
+      "source_unchanged": true,
+      "stdout_byte_equal": true
+    },
+    "negative": {
+      "advance": "NO_ADVANCE_AUTHORIZATION",
+      "confirmUnit": "NO_ADVANCE_AUTHORIZATION",
+      "observe": "NO_ADVANCE_AUTHORIZATION",
+      "packSegment": "NO_ADVANCE_AUTHORIZATION",
+      "publish": "NO_PUBLICATION_AUTHORIZATION"
+    },
+    "static_guards": 20,
+    "sums": {
+      "exact_coverage": true,
+      "listed": 12,
+      "present": 12
+    },
+    "verify_qualify_sha_matches": true
+  },
+  "reopen": {
+    "D_equals_U": true,
+    "O_of_U": true,
+    "advance_worker_calls": 0,
+    "copy_unchanged": true,
+    "head": {
+      "digest": "6f36b002d8c1b2bc9ab95f73e89c9fb2c840842461ae02354036da1a19c87d44",
+      "index": 2244,
+      "state": "fd632d960a7a57e0393f355051e03533d47b3d7963cfcb1d27630f02e8b3ea70"
+    },
+    "history_rows": 2244,
+    "negative": {
+      "advance": "NO_ADVANCE_AUTHORIZATION",
+      "confirmUnit": "NO_ADVANCE_AUTHORIZATION",
+      "observe": "NO_ADVANCE_AUTHORIZATION",
+      "packSegment": "NO_ADVANCE_AUTHORIZATION",
+      "publish": "NO_PUBLICATION_AUTHORIZATION"
+    },
+    "new_advances": 0,
+    "new_authority_transactions": 0,
+    "reference_runs": 0,
+    "requests": 4620,
+    "spool_empty": true,
+    "status": "READY",
+    "token": {
+      "a": 2244,
+      "archive": "6968f45d48d3ea5a41939a4fa1b098838646e8067e1bdde90a181fda9c999e79",
+      "locked": false,
+      "u": 2244,
+      "unit": "6f36b002d8c1b2bc9ab95f73e89c9fb2c840842461ae02354036da1a19c87d44",
+      "v": 4620
+    },
+    "worker_startup_calls": 134
+  },
+  "segment": {
+    "body_sha256": "3e686e4191c6315a9748175dd8a34088981993c8aca7848e8c3fbb9e07b73867",
+    "bytes": 28748,
+    "last_digest": "6f36b002d8c1b2bc9ab95f73e89c9fb2c840842461ae02354036da1a19c87d44",
+    "last_state": "fd632d960a7a57e0393f355051e03533d47b3d7963cfcb1d27630f02e8b3ea70",
+    "manifest_sha256": "6968f45d48d3ea5a41939a4fa1b098838646e8067e1bdde90a181fda9c999e79",
+    "reproduced": true,
+    "rows": 17
+  },
+  "status": "READY_D_POSTAUDIT_AND_CANDIDATE_ADMISSION",
+  "stopped_and_terminal": {
+    "added_files": 14,
+    "db_changed": 1,
+    "old_rows_subset_all_tables": true,
+    "preserved_old_files": 2345,
+    "reclaimed_removed": 13,
+    "stopped_counts": {
+      "archives": 132,
+      "conflicts": 0,
+      "issued": 2240,
+      "obs": 2239,
+      "publication": 1,
+      "publication_base": 1,
+      "requests": 4610,
+      "units": 2241
+    },
+    "stopped_raw_files": 48,
+    "stopped_sums": {
+      "exact_coverage": false,
+      "listed": 59,
+      "present": 89
+    },
+    "terminal_counts": {
+      "archives": 133,
+      "conflicts": 0,
+      "issued": 2244,
+      "obs": 2244,
+      "publication": 1,
+      "publication_base": 1,
+      "requests": 4620,
+      "units": 2245
+    },
+    "terminal_db_sha256": "81aa9e4ecf69121fc76828f884d5ee9b41fbc0ab5f8d9ec504526c75c70356e0",
+    "terminal_dirs": 11,
+    "terminal_files": 2360
+  },
+  "successful_run": {
+    "approval_sha256": "b19914e4ef63664b6e51a8c3ae1b41ad13e0c4bedbd91827ca10f3250c2d77f8",
+    "operations": 16,
+    "raw_files": 15,
+    "slices": [
+      {
+        "exit": 0,
+        "final": [
+          2240,
+          2227,
+          4611
+        ],
+        "rss_kib": 110272,
+        "slice": 0,
+        "wall_s": 24.719904502
+      },
+      {
+        "exit": 0,
+        "final": [
+          2241,
+          2227,
+          4613
+        ],
+        "rss_kib": 110896,
+        "slice": 1,
+        "wall_s": 23.903906878
+      },
+      {
+        "exit": 0,
+        "final": [
+          2242,
+          2227,
+          4615
+        ],
+        "rss_kib": 99836,
+        "slice": 2,
+        "wall_s": 23.845690143
+      },
+      {
+        "exit": 0,
+        "final": [
+          2243,
+          2227,
+          4617
+        ],
+        "rss_kib": 111080,
+        "slice": 3,
+        "wall_s": 24.295395705
+      },
+      {
+        "exit": 0,
+        "final": [
+          2244,
+          2227,
+          4619
+        ],
+        "rss_kib": 102608,
+        "slice": 4,
+        "wall_s": 24.492985125
+      },
+      {
+        "exit": 0,
+        "final": [
+          2244,
+          2244,
+          4620
+        ],
+        "rss_kib": 109748,
+        "slice": 5,
+        "wall_s": 15.77716519
+      }
+    ],
+    "sums": {
+      "exact_coverage": true,
+      "listed": 50,
+      "present": 50
+    },
+    "terminal_counts": {
+      "archives": 133,
+      "conflicts": 0,
+      "issued": 2244,
+      "obs": 2244,
+      "publication": 1,
+      "requests": 4620,
+      "units": 2245
+    },
+    "terminal_db_sha256": "81aa9e4ecf69121fc76828f884d5ee9b41fbc0ab5f8d9ec504526c75c70356e0",
+    "terminal_publication": [
+      {
+        "digest": "0682a458a080de5359913deda494533ba71911621718af4c3c7e212eed191bba",
+        "g": 7
+      }
+    ],
+    "terminal_token": {
+      "a": 2244,
+      "u": 2244,
+      "v": 4620
+    },
+    "verify_success_sha_matches": true
+  }
+}

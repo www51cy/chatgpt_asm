@@ -1,0 +1,538 @@
+{
+  "atom_keys": [
+    "e(endpoint id)",
+    "b(before endpoint bits)",
+    "a(after endpoint bits)",
+    "c(changed flag)",
+    "rw(role)",
+    "s([source_version_id,source_change_id,value] or null for new epoch write)",
+    "t([target_version_id,target_change_id,new_value], writes only)",
+    "bnd(list of I06 bindings optional)",
+    "ev(list of original-event refs optional)",
+    "ov(sorted open flags optional)",
+    "dacc(derived-from access ordinal optional)"
+  ],
+  "binding_fields_note": "binding k/id/r/h/c/s/ch/v copied directly from I06 material_versions.jsonl record; extra fields abbreviated o=old,d=changed,m=committed,ac=actor,pc=pc; divergence flag compares claimed s/ch to actual micro pre-version",
+  "binding_keys": [
+    "k(kind)",
+    "id",
+    "r(role)",
+    "h(handle)",
+    "c(cell)",
+    "s(claimed source)",
+    "ch(claimed change)",
+    "v(record value)",
+    "o(old value optional)",
+    "d(changed bool optional)",
+    "m(committed bool optional)",
+    "ac(actor optional)",
+    "pc(pc optional)"
+  ],
+  "endpoint_classes": [
+    "CONTROL",
+    "ENV",
+    "FIXED",
+    "LIFECYCLE",
+    "MATERIAL",
+    "POINTER",
+    "REG",
+    "RESOURCE",
+    "UNMAPPED"
+  ],
+  "endpoint_registry": [
+    {
+      "class": "REG",
+      "id": "REG.scratch_word_0",
+      "length_bits": 64,
+      "start_bits": 0
+    },
+    {
+      "class": "REG",
+      "id": "REG.scratch_word_1",
+      "length_bits": 64,
+      "start_bits": 64
+    },
+    {
+      "class": "REG",
+      "id": "REG.scratch_word_2",
+      "length_bits": 64,
+      "start_bits": 128
+    },
+    {
+      "class": "REG",
+      "id": "REG.scratch_word_3",
+      "length_bits": 64,
+      "start_bits": 192
+    },
+    {
+      "class": "REG",
+      "id": "REG.scratch_word_4",
+      "length_bits": 64,
+      "start_bits": 256
+    },
+    {
+      "class": "REG",
+      "id": "REG.scratch_word_5",
+      "length_bits": 64,
+      "start_bits": 320
+    },
+    {
+      "class": "REG",
+      "id": "REG.scratch_word_6",
+      "length_bits": 64,
+      "start_bits": 384
+    },
+    {
+      "class": "REG",
+      "id": "REG.scratch_word_7",
+      "length_bits": 64,
+      "start_bits": 448
+    },
+    {
+      "class": "REG",
+      "id": "REG.scratch_word_8",
+      "length_bits": 64,
+      "start_bits": 512
+    },
+    {
+      "class": "REG",
+      "id": "REG.scratch_word_9",
+      "length_bits": 64,
+      "start_bits": 576
+    },
+    {
+      "class": "REG",
+      "id": "REG.scratch_word_10",
+      "length_bits": 64,
+      "start_bits": 640
+    },
+    {
+      "class": "REG",
+      "id": "REG.scratch_word_11",
+      "length_bits": 64,
+      "start_bits": 704
+    },
+    {
+      "class": "REG",
+      "id": "REG.scratch_word_12",
+      "length_bits": 64,
+      "start_bits": 768
+    },
+    {
+      "class": "REG",
+      "id": "REG.scratch_word_13",
+      "length_bits": 64,
+      "start_bits": 832
+    },
+    {
+      "class": "REG",
+      "id": "REG.scratch_word_14",
+      "length_bits": 64,
+      "start_bits": 896
+    },
+    {
+      "class": "REG",
+      "id": "REG.scratch_word_15",
+      "length_bits": 64,
+      "start_bits": 960
+    },
+    {
+      "class": "REG",
+      "id": "REG.scratch_word_16",
+      "length_bits": 64,
+      "start_bits": 1024
+    },
+    {
+      "class": "REG",
+      "id": "REG.scratch_word_17",
+      "length_bits": 64,
+      "start_bits": 1088
+    },
+    {
+      "class": "REG",
+      "id": "REG.scratch_word_18",
+      "length_bits": 64,
+      "start_bits": 1152
+    },
+    {
+      "class": "REG",
+      "id": "REG.scratch_word_19",
+      "length_bits": 64,
+      "start_bits": 1216
+    },
+    {
+      "class": "REG",
+      "id": "REG.scratch_word_20",
+      "length_bits": 64,
+      "start_bits": 1280
+    },
+    {
+      "class": "REG",
+      "id": "REG.scratch_word_21",
+      "length_bits": 64,
+      "start_bits": 1344
+    },
+    {
+      "class": "REG",
+      "id": "REG.scratch_word_22",
+      "length_bits": 64,
+      "start_bits": 1408
+    },
+    {
+      "class": "REG",
+      "id": "REG.scratch_word_23",
+      "length_bits": 64,
+      "start_bits": 1472
+    },
+    {
+      "class": "REG",
+      "id": "REG.scratch_word_24",
+      "length_bits": 64,
+      "start_bits": 1536
+    },
+    {
+      "class": "REG",
+      "id": "REG.scratch_word_25",
+      "length_bits": 64,
+      "start_bits": 1600
+    },
+    {
+      "class": "REG",
+      "id": "REG.scratch_word_26",
+      "length_bits": 64,
+      "start_bits": 1664
+    },
+    {
+      "class": "REG",
+      "id": "REG.scratch_word_27",
+      "length_bits": 64,
+      "start_bits": 1728
+    },
+    {
+      "class": "REG",
+      "id": "REG.scratch_word_28",
+      "length_bits": 64,
+      "start_bits": 1792
+    },
+    {
+      "class": "REG",
+      "id": "REG.scratch_word_29",
+      "length_bits": 64,
+      "start_bits": 1856
+    },
+    {
+      "class": "REG",
+      "id": "REG.exec_ip",
+      "length_bits": 64,
+      "start_bits": 1920
+    },
+    {
+      "class": "REG",
+      "id": "REG.threshold_base",
+      "length_bits": 64,
+      "start_bits": 1984
+    },
+    {
+      "class": "CONTROL",
+      "id": "CONTROL.phase",
+      "length_bits": 3,
+      "start_bits": 2048
+    },
+    {
+      "class": "CONTROL",
+      "id": "CONTROL.tick_cursor",
+      "length_bits": 64,
+      "start_bits": 2051
+    },
+    {
+      "class": "REG",
+      "id": "REG.input_scalar",
+      "length_bits": 21,
+      "start_bits": 2115
+    },
+    {
+      "class": "CONTROL",
+      "id": "CONTROL.active_mask",
+      "length_bits": 243,
+      "start_bits": 2136
+    },
+    {
+      "class": "POINTER",
+      "id": "POINTER.slot_cursor",
+      "length_bits": 8,
+      "start_bits": 2379
+    },
+    {
+      "class": "RESOURCE",
+      "id": "RESOURCE.work_remaining",
+      "length_bits": 32,
+      "start_bits": 2387
+    },
+    {
+      "class": "CONTROL",
+      "id": "CONTROL.terminal",
+      "length_bits": 3,
+      "start_bits": 2419
+    },
+    {
+      "class": "RESOURCE",
+      "id": "RESOURCE.occupied_at_start_mask",
+      "length_bits": 243,
+      "start_bits": 2422
+    },
+    {
+      "class": "LIFECYCLE",
+      "id": "LIFECYCLE.slot_0.epoch",
+      "length_bits": 32,
+      "start_bits": 2665
+    },
+    {
+      "class": "LIFECYCLE",
+      "id": "LIFECYCLE.slot_0.status",
+      "length_bits": 2,
+      "start_bits": 2697
+    },
+    {
+      "class": "CONTROL",
+      "id": "CONTROL.slot_0.pc",
+      "length_bits": 4,
+      "start_bits": 2883
+    },
+    {
+      "class": "CONTROL",
+      "id": "CONTROL.slot_0.p0",
+      "length_bits": 7,
+      "start_bits": 2887
+    },
+    {
+      "class": "CONTROL",
+      "id": "CONTROL.slot_0.p1",
+      "length_bits": 7,
+      "start_bits": 2894
+    },
+    {
+      "class": "CONTROL",
+      "id": "CONTROL.slot_0.r0",
+      "length_bits": 2,
+      "start_bits": 2901
+    },
+    {
+      "class": "CONTROL",
+      "id": "CONTROL.slot_0.r1",
+      "length_bits": 2,
+      "start_bits": 2903
+    },
+    {
+      "class": "CONTROL",
+      "id": "CONTROL.slot_0.parent",
+      "length_bits": 41,
+      "start_bits": 2905
+    },
+    {
+      "class": "CONTROL",
+      "id": "CONTROL.slot_0.child",
+      "length_bits": 41,
+      "start_bits": 2946
+    },
+    {
+      "class": "CONTROL",
+      "id": "CONTROL.slot_0.fault",
+      "length_bits": 1,
+      "start_bits": 2987
+    },
+    {
+      "class": "LIFECYCLE",
+      "id": "LIFECYCLE.slot_0.born_tick",
+      "length_bits": 64,
+      "start_bits": 2988
+    },
+    {
+      "class": "LIFECYCLE",
+      "id": "LIFECYCLE.slot_1.epoch",
+      "length_bits": 32,
+      "start_bits": 3052
+    },
+    {
+      "class": "LIFECYCLE",
+      "id": "LIFECYCLE.slot_1.status",
+      "length_bits": 2,
+      "start_bits": 3084
+    },
+    {
+      "class": "CONTROL",
+      "id": "CONTROL.slot_1.pc",
+      "length_bits": 4,
+      "start_bits": 3270
+    },
+    {
+      "class": "CONTROL",
+      "id": "CONTROL.slot_1.p0",
+      "length_bits": 7,
+      "start_bits": 3274
+    },
+    {
+      "class": "CONTROL",
+      "id": "CONTROL.slot_1.p1",
+      "length_bits": 7,
+      "start_bits": 3281
+    },
+    {
+      "class": "CONTROL",
+      "id": "CONTROL.slot_1.r0",
+      "length_bits": 2,
+      "start_bits": 3288
+    },
+    {
+      "class": "CONTROL",
+      "id": "CONTROL.slot_1.r1",
+      "length_bits": 2,
+      "start_bits": 3290
+    },
+    {
+      "class": "CONTROL",
+      "id": "CONTROL.slot_1.parent",
+      "length_bits": 41,
+      "start_bits": 3292
+    },
+    {
+      "class": "CONTROL",
+      "id": "CONTROL.slot_1.child",
+      "length_bits": 41,
+      "start_bits": 3333
+    },
+    {
+      "class": "CONTROL",
+      "id": "CONTROL.slot_1.fault",
+      "length_bits": 1,
+      "start_bits": 3374
+    },
+    {
+      "class": "LIFECYCLE",
+      "id": "LIFECYCLE.slot_1.born_tick",
+      "length_bits": 64,
+      "start_bits": 3375
+    },
+    {
+      "class": "LIFECYCLE",
+      "id": "LIFECYCLE.slot_2.epoch",
+      "length_bits": 32,
+      "start_bits": 3439
+    },
+    {
+      "class": "LIFECYCLE",
+      "id": "LIFECYCLE.slot_2.status",
+      "length_bits": 2,
+      "start_bits": 3471
+    },
+    {
+      "class": "CONTROL",
+      "id": "CONTROL.slot_2.pc",
+      "length_bits": 4,
+      "start_bits": 3657
+    },
+    {
+      "class": "CONTROL",
+      "id": "CONTROL.slot_2.p0",
+      "length_bits": 7,
+      "start_bits": 3661
+    },
+    {
+      "class": "CONTROL",
+      "id": "CONTROL.slot_2.p1",
+      "length_bits": 7,
+      "start_bits": 3668
+    },
+    {
+      "class": "CONTROL",
+      "id": "CONTROL.slot_2.r0",
+      "length_bits": 2,
+      "start_bits": 3675
+    },
+    {
+      "class": "CONTROL",
+      "id": "CONTROL.slot_2.r1",
+      "length_bits": 2,
+      "start_bits": 3677
+    },
+    {
+      "class": "CONTROL",
+      "id": "CONTROL.slot_2.parent",
+      "length_bits": 41,
+      "start_bits": 3679
+    },
+    {
+      "class": "CONTROL",
+      "id": "CONTROL.slot_2.child",
+      "length_bits": 41,
+      "start_bits": 3720
+    },
+    {
+      "class": "CONTROL",
+      "id": "CONTROL.slot_2.fault",
+      "length_bits": 1,
+      "start_bits": 3761
+    },
+    {
+      "class": "LIFECYCLE",
+      "id": "LIFECYCLE.slot_2.born_tick",
+      "length_bits": 64,
+      "start_bits": 3762
+    },
+    {
+      "class": "UNMAPPED",
+      "id": "UNMAPPED.state_padding",
+      "length_bits": 14,
+      "start_bits": 3826
+    }
+  ],
+  "guard_kinds": [
+    "unit_start_reserve_guard",
+    "reserve_write",
+    "debit_guard_read",
+    "debit_guard_apply"
+  ],
+  "material_template": "MATERIAL.slot_{slot}.epoch_{handle_epoch}.cell_{cell} of 2 bits; handle epoch is dynamic from decoded state (new epoch on same access epoch transition)",
+  "namespaces": {
+    "MICRO": "D09-I06-dep-v1",
+    "ORIGINAL_EVENT": "unit.events[ordinal] fields (o/op/p/v refs); separate from micro record ordinal a"
+  },
+  "open_flag_meanings": {
+    "I06_SOURCE_PROJECTION_DIVERGENCE": "I06 claimed source/change differs from actual micro pre-version after extra micro writebacks",
+    "NO_I06_MATERIAL_READ_RECORD": "material read atom with no I06 material record (record-chunk extra read)",
+    "NO_I06_MATERIAL_WRITE_RECORD": "material write atom with no I06 write record (extra same-value chunk writeback)",
+    "OBSERVER_PRELOOP_READ_UNTRACKED": "init setup write depends on observer-untracked pre-loop reads (phase word32, head word37, ext.length)",
+    "SAME_VALUE_EXTRA_WRITEBACK": "unbound material write with unchanged value (chunk writeback)"
+  },
+  "record_keys": [
+    "v",
+    "ns",
+    "run",
+    "root",
+    "i",
+    "us",
+    "sa",
+    "ad",
+    "os",
+    "tick",
+    "ph",
+    "sl",
+    "s",
+    "ip",
+    "op",
+    "a",
+    "tag",
+    "w",
+    "atoms",
+    "guard(optional)"
+  ],
+  "record_ns_note": "micro records namespace keyed by (run, unit sha, unit index, step ordinal, access ordinal, atom ord); original I06/event namespace kept in bnd/ev fields only",
+  "record_version": "D09-I06-dep-v1",
+  "schema": "D09-I06-dependency-adapter-schema-v1",
+  "special_endpoints": {
+    "DERIVED.base_pointer": "dslice from threshold_base &131071, dacc=rd31 access",
+    "ENV.tape.length": "tape length 68488",
+    "ENV.tape.word": "tape word at unit tick",
+    "FIXED.rom.control_selection": "ROM next target for step ip"
+  },
+  "w_field": "indices into original step access array (unit sidecar steps[step][3]) of paired/unpaired raw witnesses; witness refs total must equal sidecar raw entries"
+}

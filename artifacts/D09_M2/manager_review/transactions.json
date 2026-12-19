@@ -1,0 +1,156 @@
+{
+  "input": "e9c0e56fb24746319a9e617f6c699c9d22258244",
+  "role": "A_MANAGER_SUPPLEMENT_NOT_D",
+  "scope": "M1_SYNTHETIC_ONLY",
+  "new_natural_units": 0,
+  "primary_prefix_units": 17,
+  "worker_cut_computed_units": 1,
+  "transactions": [
+    {
+      "op": "confirmUnit",
+      "index": 1,
+      "cut": "before",
+      "before": [
+        0,
+        0,
+        0
+      ],
+      "after_kill": [
+        0,
+        0,
+        0
+      ],
+      "recovery": "PENDING_CONFIRM",
+      "after_retry": [
+        1,
+        0,
+        1
+      ],
+      "receipt_sha256": "e1889aeb1a4991ec8ed75bdd58edb2056e9936f206ae5d2adb8e4f4cd59a1371"
+    },
+    {
+      "op": "confirmUnit",
+      "index": 1,
+      "cut": "after",
+      "before": [
+        0,
+        0,
+        0
+      ],
+      "after_kill": [
+        1,
+        0,
+        1
+      ],
+      "recovery": "OBSERVATION_INCOMPLETE",
+      "after_retry": [
+        1,
+        0,
+        1
+      ],
+      "receipt_sha256": "e1889aeb1a4991ec8ed75bdd58edb2056e9936f206ae5d2adb8e4f4cd59a1371"
+    },
+    {
+      "op": "observe",
+      "index": 1,
+      "cut": "before",
+      "before": [
+        1,
+        0,
+        1
+      ],
+      "after_kill": [
+        1,
+        0,
+        1
+      ],
+      "recovery": "OBSERVATION_INCOMPLETE",
+      "after_retry": [
+        1,
+        0,
+        2
+      ],
+      "receipt_sha256": "2555e8328825f789f73350c4a86da4a357b868fe871ef68530b0cded0cae0faf"
+    },
+    {
+      "op": "observe",
+      "index": 1,
+      "cut": "after",
+      "before": [
+        1,
+        0,
+        1
+      ],
+      "after_kill": [
+        1,
+        0,
+        2
+      ],
+      "recovery": "READY",
+      "after_retry": [
+        1,
+        0,
+        2
+      ],
+      "receipt_sha256": "2555e8328825f789f73350c4a86da4a357b868fe871ef68530b0cded0cae0faf"
+    },
+    {
+      "op": "confirmArchive",
+      "index": 17,
+      "cut": "before",
+      "before": [
+        17,
+        0,
+        34
+      ],
+      "after_kill": [
+        17,
+        0,
+        34
+      ],
+      "recovery": "READY",
+      "after_retry": [
+        17,
+        17,
+        35
+      ],
+      "receipt_sha256": "b2ce727e1e87921f4b69f297f1750b1aeb9656be2d6e8b4d35c9fa2b9d32ecac"
+    },
+    {
+      "op": "confirmArchive",
+      "index": 17,
+      "cut": "after",
+      "before": [
+        17,
+        0,
+        34
+      ],
+      "after_kill": [
+        17,
+        17,
+        35
+      ],
+      "recovery": "READY",
+      "after_retry": [
+        17,
+        17,
+        35
+      ],
+      "receipt_sha256": "b2ce727e1e87921f4b69f297f1750b1aeb9656be2d6e8b4d35c9fa2b9d32ecac"
+    }
+  ],
+  "worker_cut": {
+    "authority": [
+      0,
+      0,
+      0
+    ],
+    "issued": 0,
+    "spool": 0,
+    "observations": 0,
+    "recovery": "PRESERVED_STAGE",
+    "advance": "REJECT"
+  },
+  "prefix_units_equal": 17,
+  "prefix_observations_equal": 17
+}

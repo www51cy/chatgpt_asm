@@ -1,0 +1,220 @@
+{
+  "ablation": {
+    "changed": 60,
+    "content": 36,
+    "first_fills": 36,
+    "new_births": 0,
+    "program": 0,
+    "writes": 102
+  },
+  "ablation_contribution": [
+    {
+      "ablate": true,
+      "actual_after": 2,
+      "address": 24,
+      "before": 2,
+      "child": 9,
+      "native_after": 2,
+      "parent": 8,
+      "tick": 26047,
+      "trace": {
+        "arg": 0,
+        "child": 9,
+        "op": 2,
+        "pc": 8,
+        "ptr": 24,
+        "reg": 2,
+        "tick": 26047,
+        "uid": 8
+      }
+    },
+    {
+      "ablate": true,
+      "actual_after": 0,
+      "address": 24,
+      "before": 0,
+      "child": 9,
+      "native_after": 2,
+      "parent": 8,
+      "tick": 26048,
+      "trace": {
+        "arg": 0,
+        "child": 9,
+        "op": 2,
+        "pc": 9,
+        "ptr": 24,
+        "reg": 2,
+        "tick": 26048,
+        "uid": 8
+      }
+    }
+  ],
+  "ablation_steps": 445,
+  "birth_ticks": [
+    23055,
+    24230,
+    25793
+  ],
+  "candidate_steps": 3680,
+  "contribution": [
+    {
+      "ablate": false,
+      "actual_after": 2,
+      "address": 24,
+      "before": 2,
+      "child": 9,
+      "native_after": 2,
+      "parent": 8,
+      "tick": 26047,
+      "trace": {
+        "arg": 0,
+        "child": 9,
+        "op": 2,
+        "pc": 8,
+        "ptr": 24,
+        "reg": 2,
+        "tick": 26047,
+        "uid": 8
+      }
+    },
+    {
+      "ablate": false,
+      "actual_after": 2,
+      "address": 24,
+      "before": 0,
+      "child": 9,
+      "native_after": 2,
+      "parent": 8,
+      "tick": 26048,
+      "trace": {
+        "arg": 0,
+        "child": 9,
+        "op": 2,
+        "pc": 9,
+        "ptr": 24,
+        "reg": 2,
+        "tick": 26048,
+        "uid": 8
+      }
+    }
+  ],
+  "differing_rows": 198,
+  "edge_preserved": true,
+  "exchange": {
+    "changed": 39,
+    "content": 27,
+    "first_fills": 27,
+    "new_births": 0,
+    "program": 0,
+    "writes": 78
+  },
+  "first_exchange": 25800,
+  "first_grandchild_diff": 26066,
+  "first_material_diff": 26048,
+  "first_program_diff": 26056,
+  "grandchild_first_difference": {
+    "ablation": 1,
+    "ablation_trace": {
+      "arg": 0,
+      "child": 10,
+      "op": 2,
+      "pc": 5,
+      "ptr": 19,
+      "reg": 1,
+      "tick": 26066,
+      "uid": 9
+    },
+    "address": 19,
+    "exchange": 0,
+    "exchange_trace": {
+      "arg": 0,
+      "child": 10,
+      "op": 0,
+      "pc": 5,
+      "ptr": 19,
+      "reg": 1,
+      "tick": 26066,
+      "uid": 9
+    }
+  },
+  "lost_retired_node": {
+    "changed_gate_writes": 14,
+    "refusals": 27,
+    "slots": 387
+  },
+  "new_steps": 4125,
+  "release": {
+    "address": 0,
+    "child": 9,
+    "demand": [
+      {
+        "arg": 0,
+        "child": -1,
+        "op": 6,
+        "pc": 4,
+        "ptr": 0,
+        "reg": 0,
+        "tick": 25798,
+        "uid": 9
+      },
+      {
+        "arg": 0,
+        "child": -1,
+        "op": 2,
+        "pc": 5,
+        "ptr": 0,
+        "reg": 0,
+        "tick": 25799,
+        "uid": 9
+      },
+      {
+        "arg": 0,
+        "child": -1,
+        "op": 0,
+        "pc": 6,
+        "ptr": 0,
+        "reg": 0,
+        "tick": 25800,
+        "uid": 9
+      }
+    ],
+    "new_ids": [
+      8,
+      9
+    ],
+    "old_ids": [
+      5,
+      8,
+      9
+    ],
+    "parent": 8,
+    "refusal": {
+      "next_pc": 7,
+      "occupancy": 3,
+      "pc": 6,
+      "tick": 25800,
+      "uid": 9
+    },
+    "retired": 5,
+    "retired_child": 6,
+    "retired_last": {
+      "arg": 1,
+      "child": 6,
+      "op": 4,
+      "pc": 6,
+      "ptr": 47,
+      "reg": 1,
+      "tick": 25800,
+      "uid": 5
+    },
+    "source": {
+      "op": 6,
+      "pc": 4,
+      "ptr": 0,
+      "tick": 25798,
+      "value": 0
+    },
+    "tick": 25800
+  },
+  "verdict": "JOINT_EXPRESSION_CAUSAL_CONFLICT_REJECT_REPLACEMENT"
+}

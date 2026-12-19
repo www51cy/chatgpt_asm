@@ -1,0 +1,55 @@
+{
+  "counts": {
+    "active_ports": 355,
+    "active_ticks": 326,
+    "both_nonzero_ports": 146,
+    "candidate_gate": 32,
+    "changed_ticks": 288,
+    "gate_added": 6,
+    "gate_changed": 16,
+    "gate_lost": 10,
+    "gate_retargeted": 0,
+    "native_blocks": 6,
+    "native_gate": 36,
+    "read_address_overlap": 4,
+    "read_overlap_both_gate_off": 4,
+    "recorded_reads": 549,
+    "selector_residual_ports": 236,
+    "ticks": 1094
+  },
+  "examples": {
+    "gate_difference": {
+      "candidate": null,
+      "changed": [
+        19,
+        20
+      ],
+      "native": [
+        83,
+        1
+      ],
+      "tick": 2358
+    },
+    "read_overlap": {
+      "candidate": 2,
+      "native": 1,
+      "ptr": 19,
+      "tick": 2461
+    }
+  },
+  "rows_sha256": "4286b231ad0f658553f62c49d9311eafa5bcd564e1333bedce2dffb3c688f2cd",
+  "window": [
+    2246,
+    3339
+  ],
+  "input_commit": "c91969678a40c045cecbbcd08afcfad0c3410804",
+  "script_sha256": "0283259d0a3dc07d81275d14c1ee9b625dc0ac720dc7742a63c04ee87c0d80a1",
+  "paired_port_sha256": "3a7981ca6313a4dbfabe30739b7f724a87c4fc94b642bc983a56b83c8e94649f",
+  "read_overlap_ticks": [
+    2461,
+    2613,
+    3319,
+    3330
+  ],
+  "machine_steps": 0
+}

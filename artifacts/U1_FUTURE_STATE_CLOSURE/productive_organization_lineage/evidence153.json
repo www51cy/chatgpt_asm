@@ -1,0 +1,524 @@
+{
+  "input_commit": "cce75b8d67d26a04e88b9352f7a14677f3ce5304",
+  "input_blobs": {
+    "events": "b408323ed1e4f2e85902eae79c64d34fd34fe690",
+    "states": "e3c7b748e06f844a6a6faa502502a77cf27599c8"
+  },
+  "inherited_sha256": {
+    "events.json.gz": "6cbcb0875f1fd546881545bcedc82319ac81fe14cc338f3ca46c53a68f5ad652",
+    "states.jsonl.gz": "bb83f68b2b0b0f741c6ec9a32c283c4dcf579f1e1cf4e3150c562cef7e073864"
+  },
+  "new_machine_steps": 0,
+  "transactions": [
+    {
+      "parent": 6,
+      "child": 7,
+      "allocation_tick": 22674,
+      "allocation_pc": 3,
+      "birth_tick": 23055,
+      "seal_pc": 6,
+      "read_pcs": [
+        0,
+        7
+      ],
+      "write_pcs": [
+        2,
+        5
+      ],
+      "program_checks": 46,
+      "true_checks": 45,
+      "final_same_address": 44,
+      "birth_program": [
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        2,
+        1,
+        0,
+        2,
+        1,
+        1,
+        0,
+        0,
+        0,
+        2,
+        2,
+        2,
+        0,
+        1,
+        0,
+        2,
+        0,
+        2,
+        1,
+        1,
+        2,
+        1,
+        0,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        1,
+        0,
+        1,
+        1,
+        1,
+        2,
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "parent": 7,
+      "child": 8,
+      "allocation_tick": 23856,
+      "allocation_pc": 3,
+      "birth_tick": 24230,
+      "seal_pc": 6,
+      "read_pcs": [
+        7
+      ],
+      "write_pcs": [
+        5
+      ],
+      "program_checks": 45,
+      "true_checks": 45,
+      "final_same_address": 44,
+      "birth_program": [
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        2,
+        1,
+        0,
+        2,
+        2,
+        1,
+        0,
+        0,
+        0,
+        2,
+        2,
+        2,
+        0,
+        1,
+        0,
+        2,
+        0,
+        2,
+        1,
+        1,
+        2,
+        1,
+        0,
+        1,
+        1,
+        0,
+        2,
+        2,
+        2,
+        1,
+        0,
+        2,
+        2,
+        1,
+        2,
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "parent": 8,
+      "child": 9,
+      "allocation_tick": 24992,
+      "allocation_pc": 6,
+      "birth_tick": 25793,
+      "seal_pc": 10,
+      "read_pcs": [
+        7
+      ],
+      "write_pcs": [
+        8,
+        9
+      ],
+      "program_checks": 46,
+      "true_checks": 24,
+      "final_same_address": 23,
+      "birth_program": [
+        0,
+        2,
+        1,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        2,
+        2,
+        0,
+        2,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        1,
+        2,
+        1,
+        1,
+        2,
+        1
+      ]
+    }
+  ],
+  "organization_events": {
+    "uid7": [
+      {
+        "denied_tick": 23059,
+        "jump_tick": 23063,
+        "kind": "grant",
+        "roles": [
+          7,
+          5,
+          8
+        ],
+        "source": {
+          "op": 1,
+          "pc": 7,
+          "ptr": 58,
+          "tick": 23062,
+          "value": 1
+        },
+        "tick": 23064,
+        "uid": 7,
+        "write_tick": 23064
+      },
+      {
+        "address": 70,
+        "digest": "d07ec55c392a3b5c6af676be79ac09eeb4eba1b2c069e43f13023c5d7c19dab9",
+        "kind": "block",
+        "new": 1,
+        "old": 0,
+        "roles": [
+          7,
+          5,
+          8
+        ],
+        "tick": 23305,
+        "uid": 7
+      },
+      {
+        "kind": "route",
+        "native_pc": 5,
+        "next_pc": 3,
+        "roles": [
+          7,
+          5,
+          8
+        ],
+        "source": {
+          "op": 1,
+          "pc": 7,
+          "ptr": 58,
+          "tick": 23854,
+          "value": 2
+        },
+        "tick": 23855,
+        "uid": 7
+      },
+      {
+        "kind": "release",
+        "tick": 23856,
+        "uid": 7
+      }
+    ],
+    "uid8": [
+      {
+        "denied_tick": 24234,
+        "jump_tick": 24238,
+        "kind": "grant",
+        "roles": [
+          7,
+          5,
+          8
+        ],
+        "source": {
+          "op": 1,
+          "pc": 7,
+          "ptr": 17,
+          "tick": 24237,
+          "value": 1
+        },
+        "tick": 24239,
+        "uid": 8,
+        "write_tick": 24239
+      },
+      {
+        "kind": "release",
+        "tick": 24582,
+        "uid": 8
+      }
+    ]
+  },
+  "uid8_birth_roles": [
+    {
+      "pc": 6,
+      "op": 4,
+      "arg": 7
+    },
+    {
+      "pc": 7,
+      "op": 1,
+      "arg": 3
+    },
+    {
+      "pc": 8,
+      "op": 8,
+      "arg": 7
+    },
+    {
+      "pc": 9,
+      "op": 2,
+      "arg": 7
+    },
+    {
+      "pc": 10,
+      "op": 6,
+      "arg": 6
+    }
+  ],
+  "uid8_opcode_role_changes": [
+    {
+      "tick": 24348,
+      "address": 73,
+      "pc": 6,
+      "before_op": 4,
+      "after_op": 3,
+      "old": 1,
+      "new": 0
+    },
+    {
+      "tick": 24530,
+      "address": 88,
+      "pc": 10,
+      "before_op": 6,
+      "after_op": 3,
+      "old": 2,
+      "new": 1
+    },
+    {
+      "tick": 24626,
+      "address": 52,
+      "pc": 1,
+      "before_op": 3,
+      "after_op": 6,
+      "old": 1,
+      "new": 2
+    },
+    {
+      "tick": 24992,
+      "address": 72,
+      "pc": 6,
+      "before_op": 3,
+      "after_op": 0,
+      "old": 1,
+      "new": 0
+    },
+    {
+      "tick": 25001,
+      "address": 73,
+      "pc": 6,
+      "before_op": 0,
+      "after_op": 2,
+      "old": 0,
+      "new": 2
+    },
+    {
+      "tick": 25012,
+      "address": 48,
+      "pc": 0,
+      "before_op": 4,
+      "after_op": 7,
+      "old": 1,
+      "new": 2
+    },
+    {
+      "tick": 25199,
+      "address": 80,
+      "pc": 8,
+      "before_op": 8,
+      "after_op": 2,
+      "old": 2,
+      "new": 0
+    },
+    {
+      "tick": 25553,
+      "address": 73,
+      "pc": 6,
+      "before_op": 2,
+      "after_op": 1,
+      "old": 2,
+      "new": 1
+    },
+    {
+      "tick": 25607,
+      "address": 57,
+      "pc": 2,
+      "before_op": 2,
+      "after_op": 1,
+      "old": 2,
+      "new": 1
+    },
+    {
+      "tick": 25703,
+      "address": 57,
+      "pc": 2,
+      "before_op": 1,
+      "after_op": 0,
+      "old": 1,
+      "new": 0
+    },
+    {
+      "tick": 25791,
+      "address": 89,
+      "pc": 10,
+      "before_op": 3,
+      "after_op": 4,
+      "old": 0,
+      "new": 1
+    }
+  ],
+  "uid8_productive_receipts": {
+    "alloc": {
+      "pc": 6,
+      "tick": 24992,
+      "op": 0
+    },
+    "read": {
+      "pc": 7,
+      "tick": 25360,
+      "op": 1
+    },
+    "write8": {
+      "pc": 8,
+      "tick": 25361,
+      "op": 2
+    },
+    "write9": {
+      "pc": 9,
+      "tick": 25362,
+      "op": 2
+    },
+    "seal": {
+      "pc": 10,
+      "tick": 25793,
+      "op": 4
+    }
+  },
+  "theorem": {
+    "chain": "O67 -> P7 -> O78 -> P8 -> O89 -> P9",
+    "O78": {
+      "A": 3,
+      "R": [
+        7
+      ],
+      "W": [
+        5
+      ],
+      "S": 6,
+      "waiting_roles": [
+        7,
+        5,
+        8
+      ],
+      "grant": 23064,
+      "route": 23855,
+      "allocation": 23856,
+      "birth": 24230
+    },
+    "O89": {
+      "A": 6,
+      "R": [
+        7
+      ],
+      "W": [
+        8,
+        9
+      ],
+      "S": 10,
+      "allocation": 24992,
+      "birth": 25793
+    },
+    "inherited_relation_reformation": {
+      "roles": [
+        7,
+        5,
+        8
+      ],
+      "grant": 24239,
+      "release": 24582,
+      "consumed": false
+    },
+    "preserved_role": [
+      "READ@PC7"
+    ],
+    "repurposed_sites": [
+      {
+        "pc": 6,
+        "from": "SEAL",
+        "to": "ALLOC"
+      },
+      {
+        "pc": 8,
+        "from": "JUMP",
+        "to": "WRITE"
+      },
+      {
+        "pc": 10,
+        "from": "LOAD",
+        "to": "SEAL"
+      }
+    ],
+    "existing_site_role": [
+      "WRITE@PC9"
+    ],
+    "static_role_complete_ticks": 785,
+    "static_role_window_ticks": 1564,
+    "downstream": {
+      "uid9_read_slots": 0,
+      "uid9_births": 0
+    }
+  }
+}

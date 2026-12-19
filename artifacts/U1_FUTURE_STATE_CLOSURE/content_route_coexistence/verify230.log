@@ -1,0 +1,254 @@
+{"old_start": "29d926bda1403511913d90a9c19e50396d37b98d01c4bcd9871c18273e48e607", "new_start": "2cd034581d02d3fbe4bf68f30c66d54c34d9f79ba37896f512f82b0b14c79d0e", "archived_end_restore": "02df8d6ac54d8f10e7c9266f9cabc6c67219b38cbb1378486e300f26103059c2", "opportunities": 8}
+{
+  "status": "INTERRUPTED_PLATFORM_TIMEOUT",
+  "authorized": 68488,
+  "sealed_steps": 49152,
+  "sealed_attempt_done": 98304,
+  "matched_ticks": 3961,
+  "different_ticks": 45191,
+  "first_difference": 3961,
+  "peak": 3,
+  "prefix229_equal": 8192,
+  "control": {
+    "births": 11,
+    "max_generation": 10,
+    "delivery_advances": 761,
+    "program_selfwrite_changes": 23,
+    "allocations": 12,
+    "relation_branches": 0,
+    "protection_selection": [
+      {
+        "bootstrap": {
+          "child": 3,
+          "new": 1,
+          "next_pc": 1,
+          "next_ptr": 91,
+          "old": 2,
+          "pc": 5,
+          "ptr": 0,
+          "source": {
+            "op": 1,
+            "pc": 1,
+            "ptr": 0,
+            "tick": 15075,
+            "value": 1
+          },
+          "tick": 15079,
+          "uid": 2
+        },
+        "checked": 458,
+        "pair": [
+          2,
+          3
+        ],
+        "tick": 15079
+      }
+    ]
+  },
+  "candidate": {
+    "births": 6,
+    "max_generation": 6,
+    "delivery_advances": 681,
+    "program_selfwrite_changes": 19,
+    "allocations": 7,
+    "relation_branches": 2133,
+    "protection_selection": [
+      {
+        "tick": 4457,
+        "pair": [
+          2,
+          3
+        ],
+        "checked": 407,
+        "bootstrap": {
+          "tick": 4457,
+          "uid": 2,
+          "child": 3,
+          "pc": 8,
+          "ptr": 42,
+          "old": 0,
+          "new": 2,
+          "source": {
+            "tick": 4455,
+            "op": 1,
+            "pc": 4,
+            "ptr": 42,
+            "value": 2
+          },
+          "next_pc": 4,
+          "next_ptr": 89
+        }
+      }
+    ]
+  },
+  "exact_birth_matches": 2,
+  "control_births": [
+    [
+      "BIRTH",
+      2248,
+      0,
+      1,
+      1
+    ],
+    [
+      "BIRTH",
+      3124,
+      1,
+      2,
+      2
+    ],
+    [
+      "BIRTH",
+      20007,
+      2,
+      3,
+      3
+    ],
+    [
+      "BIRTH",
+      20555,
+      3,
+      4,
+      4
+    ],
+    [
+      "BIRTH",
+      22131,
+      4,
+      5,
+      5
+    ],
+    [
+      "BIRTH",
+      22565,
+      5,
+      6,
+      6
+    ],
+    [
+      "BIRTH",
+      23055,
+      6,
+      7,
+      7
+    ],
+    [
+      "BIRTH",
+      24230,
+      7,
+      8,
+      8
+    ],
+    [
+      "BIRTH",
+      25793,
+      8,
+      9,
+      9
+    ],
+    [
+      "BIRTH",
+      26182,
+      9,
+      10,
+      10
+    ],
+    [
+      "BIRTH",
+      32624,
+      9,
+      11,
+      10
+    ]
+  ],
+  "candidate_births": [
+    [
+      "BIRTH",
+      2248,
+      0,
+      1,
+      1
+    ],
+    [
+      "BIRTH",
+      3124,
+      1,
+      2,
+      2
+    ],
+    [
+      "BIRTH",
+      8837,
+      2,
+      3,
+      3
+    ],
+    [
+      "BIRTH",
+      26921,
+      3,
+      4,
+      4
+    ],
+    [
+      "BIRTH",
+      38799,
+      4,
+      5,
+      5
+    ],
+    [
+      "BIRTH",
+      45800,
+      5,
+      6,
+      6
+    ]
+  ],
+  "uid3_program_difference": 25,
+  "route_count": 13,
+  "route_pairs": [
+    [
+      1,
+      2
+    ]
+  ],
+  "route_first": 3961,
+  "route_last": 4585,
+  "bootstrap": {
+    "tick": 4457,
+    "uid": 2,
+    "child": 3,
+    "pc": 8,
+    "ptr": 42,
+    "old": 0,
+    "new": 2,
+    "source": {
+      "tick": 4455,
+      "op": 1,
+      "pc": 4,
+      "ptr": 42,
+      "value": 2
+    },
+    "next_pc": 4,
+    "next_ptr": 89
+  },
+  "incomplete": {
+    "attempts.jsonl.gz": {
+      "complete_json_lines": 3579,
+      "last_record": [
+        "attempt",
+        50941
+      ],
+      "compressed_sha256": "771d8e17b62aa431a7238d7aac209e6d23e4dc173fbb66f6ee59a89db78ba5f7",
+      "gzip_complete": false
+    },
+    "states.jsonl.gz": {
+      "complete_json_lines": 1189,
+      "last_record": 50340,
+      "compressed_sha256": "fe7282d88b0026e45ccbb77e1e1d6e222ad0c5b4c634fb22c332de125e1703af",
+      "gzip_complete": false
+    }
+  },
+  "admitted": false
+}

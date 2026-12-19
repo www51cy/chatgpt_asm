@@ -1,0 +1,165 @@
+{
+  "input_checkpoint": "de12dd96486cdb6d08e1426d15561d5b3184ed7b585633aa0be0d127faa90d81",
+  "steps": 2192,
+  "attempt_done_rows": 4384,
+  "segments": 4,
+  "control_state_rows": 548,
+  "matrix_rows": 1840,
+  "products": [
+    {
+      "address": 54,
+      "source_tick": 17729,
+      "write_tick": 17730,
+      "old": 1,
+      "new": 0,
+      "birth_word": "1102",
+      "restored_word": "1112",
+      "birth_decode": "(4, 2)",
+      "restored_decode": "(4, 5)",
+      "recipient_first_tick": 20009,
+      "recipient_first_op": 4,
+      "recipient_first_arg": 2,
+      "provenance_index": 502
+    },
+    {
+      "address": 61,
+      "source_tick": 18377,
+      "write_tick": 18378,
+      "old": 1,
+      "new": 0,
+      "birth_word": "0002",
+      "restored_word": "0102",
+      "birth_decode": "(0, 2)",
+      "restored_decode": "(1, 2)",
+      "recipient_first_tick": 20011,
+      "recipient_first_op": 0,
+      "recipient_first_arg": 2,
+      "provenance_index": 514
+    }
+  ],
+  "results": {
+    "keep": {
+      "steps": 548,
+      "actual_alloc_fetches": 1,
+      "actual_child_write_fetches": 136,
+      "allocations": 1,
+      "births": 1,
+      "child_writes": 45,
+      "changed_child_writes": 44,
+      "uid4_parent": 3,
+      "uid4_coverage": 92,
+      "uid3_child_coverage": 92,
+      "birth_events": [
+        [
+          "BIRTH",
+          20555,
+          3,
+          4,
+          4
+        ]
+      ],
+      "other_events": [],
+      "end_sha256": "fb4596fab2f742d3702abe02368b5d4c9163dee0d7bedb5ac001907251e049c4"
+    },
+    "restore54": {
+      "steps": 548,
+      "actual_alloc_fetches": 1,
+      "actual_child_write_fetches": 136,
+      "allocations": 1,
+      "births": 1,
+      "child_writes": 45,
+      "changed_child_writes": 44,
+      "uid4_parent": 3,
+      "uid4_coverage": 92,
+      "uid3_child_coverage": 92,
+      "birth_events": [
+        [
+          "BIRTH",
+          20555,
+          3,
+          4,
+          4
+        ]
+      ],
+      "other_events": [],
+      "end_sha256": "f2ce720b46b2a430a5b84e58fa31a48bd007a1fe0fc0f981ff19bbbc10a166cb"
+    },
+    "restore61": {
+      "steps": 548,
+      "actual_alloc_fetches": 0,
+      "actual_child_write_fetches": 58,
+      "allocations": 0,
+      "births": 0,
+      "child_writes": 0,
+      "changed_child_writes": 0,
+      "uid4_parent": 2,
+      "uid4_coverage": 1,
+      "uid3_child_coverage": null,
+      "birth_events": [],
+      "other_events": [
+        [
+          "ALLOC",
+          20436,
+          2,
+          4
+        ]
+      ],
+      "end_sha256": "8e489599c22e774c58007e24d6da4be53662dcc0d201e7154fc28fdb0fed8ac6"
+    },
+    "restore_both": {
+      "steps": 548,
+      "actual_alloc_fetches": 0,
+      "actual_child_write_fetches": 58,
+      "allocations": 0,
+      "births": 0,
+      "child_writes": 0,
+      "changed_child_writes": 0,
+      "uid4_parent": 2,
+      "uid4_coverage": 1,
+      "uid3_child_coverage": null,
+      "birth_events": [],
+      "other_events": [
+        [
+          "ALLOC",
+          20436,
+          2,
+          4
+        ]
+      ],
+      "end_sha256": "28a0340a0385981e763b495072b10b696266e0d90e3807101b07fbaf64726d3f"
+    }
+  },
+  "birth_interaction": 0,
+  "scope": "birth-cut material total effects, not mediated natural intervention or full hereditary mechanism; no new physics, independent D pending",
+  "same_birth_time_not_same_material": {
+    "program_birth_diff": [
+      [
+        54,
+        0,
+        1
+      ]
+    ],
+    "actual_carry": [
+      {
+        "arm": "keep",
+        "tick": 20198,
+        "writer": 3,
+        "recipient": 4,
+        "address": 54,
+        "value": 0,
+        "source_tick": 20196,
+        "source_ptr": 54
+      },
+      {
+        "arm": "restore54",
+        "tick": 20198,
+        "writer": 3,
+        "recipient": 4,
+        "address": 54,
+        "value": 1,
+        "source_tick": 20196,
+        "source_ptr": 54
+      }
+    ]
+  }
+}

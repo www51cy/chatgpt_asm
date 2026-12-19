@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/root/chatgpt_asm/artifacts/D09_M7_TAIL_ADMISSION_PREREG/m7tf/slice132.py", line 123, in <module>
+    elif len(args)==7 and args[0]=='run':run(*(Path(x).resolve() for x in args[1:6]),int(args[6]))
+                                         ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/chatgpt_asm/artifacts/D09_M7_TAIL_ADMISSION_PREREG/m7tf/slice132.py", line 94, in run
+    need(time.monotonic()-start<12,'no time reserve for mutating group')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/chatgpt_asm/artifacts/D09_M7_TAIL_ADMISSION_PREREG/m7tf/slice132.py", line 19, in need
+    if not b:raise ValueError(s)
+             ^^^^^^^^^^^^^^^^^^^
+ValueError: no time reserve for mutating group

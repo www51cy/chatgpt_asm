@@ -1,0 +1,4 @@
+# §148 TOPOLOGICAL-RESOURCE-EXCHANGE — completed finite contrast, reject replacement
+Input f53ec0896e3fa5833dd0b3473419571a74b8240b; prereg 99e079ee8c161bce87e35ed046ca5b18264da870. [Result](RESULT148.md), [runner](run148.py), [verifier](verify148.py), [evidence](evidence148.json), [matrices](matrices148.py). 3680+445 actual steps, 3 old births, retained parent causal contribution reaches grandchild, 78 vs102 writes and 27 vs36 content cells, zero new birth/program; lost UID5 future activity. Reject replacement, keep §138, freeze U1, CI paused, D pending, stage9b/10 unpassed. No further run authorized. Complete raw evidence offline; remote raw mirror incomplete. Original preregistration in Git.
+
+补档复验：原件13/13实际远端读回与逻辑SHA通过，缺件及派生CSV已补齐；split.json 是大检查点，存 split.json.gz 并解压至原名核验；ablation-delta.json 明文，双清单一致。 数据提交 e22cac2ef0c163863f850116a81b977c493c4a9c；详见 decisions/U1_RAW_BACKFILL_146_149.md。D待审，科学裁决不变。

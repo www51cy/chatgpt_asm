@@ -1,0 +1,112 @@
+{
+  "scope": "synthetic fixture checkpoint only; zero natural ticks",
+  "engineHeader": {
+    "bytes": 2079,
+    "headerBytes": 64,
+    "historyBytes": 1536,
+    "stateBytes": 479,
+    "engine": "c21372a96d111d01d169c5c4db7f62de46b9aa43527e1508687fcf2e996815f7",
+    "tapeSha": "a4ef4afc685f29dc56d6f43b38b1820dccb773863a3b73440cf1fa3f5a74ff9e"
+  },
+  "legalRoundtrip": {
+    "ok": true,
+    "digest": "1ef9343d4f19cfb3cd0b558941318cf3da9b9cb5355f9b7e199154a025784daa",
+    "length": 2079
+  },
+  "truncation": {
+    "tested": 2079,
+    "rejected": 2079
+  },
+  "singleByteFlip": {
+    "tested": 2079,
+    "rejected": 2079
+  },
+  "identity": {
+    "headerByteWithRecomputedDigest": {
+      "rejected": true,
+      "exception": "AssertionError",
+      "why": "header-byte-recomputed-digest"
+    },
+    "crossTapeWithRecomputedDigest": {
+      "rejected": true,
+      "exception": "AssertionError",
+      "why": "cross-tape-header"
+    },
+    "crossRunDigestMismatch": {
+      "rejected": true,
+      "exception": "AssertionError",
+      "why": "cross-run-digest"
+    },
+    "runIdentityBinding": {
+      "restoreHasRunArgument": false,
+      "boundDirectlyByHeader": [
+        "engine",
+        "tape.sha"
+      ],
+      "conclusion": "run identity is not encoded in checkpoint bytes; acceptance requires trusted digest provenance (manifest/ledger/journal chain), not untrusted bytes or same untrusted channel"
+    }
+  },
+  "maliciousStructure": {
+    "history0_reserved_470": {
+      "rejected": true,
+      "exception": "AssertionError",
+      "why": "history0_reserved_470"
+    },
+    "history0_reserved_last": {
+      "rejected": true,
+      "exception": "AssertionError",
+      "why": "history0_reserved_last"
+    },
+    "history0_stride_ge_92": {
+      "rejected": true,
+      "exception": "AssertionError",
+      "why": "history0_stride_ge_92"
+    },
+    "history0_status_out_of_set": {
+      "rejected": true,
+      "exception": "AssertionError",
+      "why": "history0_status_out_of_set"
+    },
+    "history0_epoch_mismatch": {
+      "rejected": true,
+      "exception": "AssertionError",
+      "why": "history0_epoch_mismatch"
+    },
+    "history1_reserved_470": {
+      "rejected": true,
+      "exception": "AssertionError",
+      "why": "history1_reserved_470"
+    }
+  },
+  "malformedState": {
+    "zeroedStateWithRecomputedDigest": {
+      "rejected": true,
+      "exception": "AssertionError",
+      "why": "zeroed-state-recomputed-digest"
+    },
+    "stateRegionShortened": {
+      "rejected": true,
+      "exception": "AssertionError",
+      "why": "state-region-shortened"
+    }
+  },
+  "semanticMutation": {
+    "field": "history[0][6]",
+    "from": 0,
+    "to": 1,
+    "attackerRecomputedDigest": "70e46995e3d5263059f0a735634b22b9c8e023aea7253b923cab3d04cc82bb47",
+    "accepted": true,
+    "implication": "restore does not establish full untrusted-history semantic legality; the expected digest is a trusted precondition from an externally accepted record (ledger/manifest/journal), never derived from untrusted bytes over the same untrusted channel"
+  },
+  "contract": {
+    "trustedDigestPrecondition": "restore(bytes, expected, ctx) requires expected = SHA256(bytes) to come from an authority-accepted trusted record (ledger checkpoint/anchor/manifest/journal chain); untrusted bytes or untrusted storage cannot supply expected",
+    "lengthCheck": "exactly 2079 bytes; all 2079 truncation lengths rejected",
+    "digestCheck": "SHA256(bytes) must equal caller expected; all 2079 single-byte flips rejected",
+    "identityCheck": "header must equal engine||tape.sha; cross-tape and header mutation rejected even with recomputed digest",
+    "structuralCheck": "state unpack + invariant + per-slot history field/reserved/epoch/pending checks reject listed malicious mutations with recomputed digest",
+    "runIdentity": "run identity is not encoded in checkpoint bytes; cross-run replay protection requires trusted digest provenance in the accepting ledger/manifest",
+    "openBoundary": "acceptance of structurally legal but semantically altered history under a trusted-but-malicious digest is not closed by restore alone (trusted input assumption)",
+    "naturalUnits": 0
+  },
+  "naturalUnits": 0
+}

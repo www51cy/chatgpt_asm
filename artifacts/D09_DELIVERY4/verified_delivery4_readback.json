@@ -1,0 +1,79 @@
+{
+  "inputCommit": "a35e1d93ba3bff598480004eee5df6d875c67663",
+  "scope": "A_READ_ONLY_ARCHIVE_RECONSTRUCTION",
+  "engineCalls": 0,
+  "arms": [
+    {
+      "run": "d3-sham",
+      "dbSha256": "3e11a51a7a89cd4107a4df9d0293db9134997bb5c6d8deaf2a5cc1c2b8eb9b62",
+      "originalRawSha256": "3ab6ae21fde3eef58dbdbf3c04b24dc05574be10f00824032666197850a3e998",
+      "integrity": "ok",
+      "units": 7,
+      "issued": 7,
+      "observations": 7,
+      "requestHashes": 17,
+      "segments": 2,
+      "conflicts": 1,
+      "steps": 5604,
+      "wordAccesses": 41907,
+      "fieldAccesses": 2050,
+      "eventLinks": 101,
+      "events": 4,
+      "materialCells": 644,
+      "finalCell80": 0,
+      "finalToken": {
+        "u": 7,
+        "a": 7,
+        "v": 17,
+        "unit": "5011b0ad243638bcc155f6a336eb9d454299ef69cdffe20b08fe823e216b2790",
+        "archive": "fe4fff4e49f88a2de5a80c5ca689b00cf777e821ec7aa9577b0e00354a3ba304",
+        "locked": true
+      }
+    },
+    {
+      "run": "d3-cf",
+      "dbSha256": "cd3b00c1fcf11eea5b16843068861c10d41740744bfa50754a892eb6d844bbf9",
+      "originalRawSha256": "677ea3d51eaa23e494989d330e18f48baef85db6742ea8316da2bfd39fcbe2df",
+      "integrity": "ok",
+      "units": 7,
+      "issued": 7,
+      "observations": 7,
+      "requestHashes": 17,
+      "segments": 2,
+      "conflicts": 1,
+      "steps": 5604,
+      "wordAccesses": 41907,
+      "fieldAccesses": 2050,
+      "eventLinks": 101,
+      "events": 4,
+      "materialCells": 644,
+      "finalCell80": 1,
+      "finalToken": {
+        "u": 7,
+        "a": 7,
+        "v": 17,
+        "unit": "6d0e1d022293a3ce141cbbe63971be1550aab754422074e847b97614c6833948",
+        "archive": "318758fa03425a311ee6bcba05dc9b52bb72f640cffc22d7caeece79bbab413e",
+        "locked": true
+      }
+    }
+  ],
+  "totals": {
+    "units": 14,
+    "issued": 14,
+    "observations": 14,
+    "requestHashes": 34,
+    "segments": 4,
+    "conflicts": 2,
+    "steps": 11208,
+    "wordAccesses": 83814,
+    "fieldAccesses": 4100,
+    "eventLinks": 202,
+    "events": 8,
+    "materialCells": 1288
+  },
+  "matrixDifference": [
+    80
+  ],
+  "boundary": "Reconstructed raw segment bodies from D3 bytes and verified D4 authority manifests; no original D4 compressed segment files or live D4 directory audited. Not independent D review or deployment/physics acceptance."
+}

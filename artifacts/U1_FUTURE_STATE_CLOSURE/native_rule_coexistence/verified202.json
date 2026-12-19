@@ -1,0 +1,322 @@
+{
+  "arms": {
+    "both_present": {
+      "births": [
+        [
+          "BIRTH",
+          20007,
+          2,
+          3,
+          3
+        ],
+        [
+          "BIRTH",
+          20555,
+          3,
+          4,
+          4
+        ],
+        [
+          "BIRTH",
+          22131,
+          4,
+          5,
+          5
+        ]
+      ],
+      "max_uid3_coverage": 92,
+      "max_uid3_program": 44,
+      "new_pc2_first": {
+        "arg": 0,
+        "child": 3,
+        "op": 2,
+        "pc": 2,
+        "ptr": 57,
+        "reg": 2,
+        "tick": 15369,
+        "uid": 2
+      },
+      "old_pc5_first": {
+        "arg": 0,
+        "child": 3,
+        "op": 2,
+        "pc": 5,
+        "ptr": 60,
+        "reg": 2,
+        "tick": 15372,
+        "uid": 2
+      },
+      "program_writes": [
+        62,
+        44,
+        44
+      ],
+      "terminal": [
+        [
+          4,
+          true,
+          92
+        ],
+        [
+          5,
+          true,
+          92
+        ]
+      ],
+      "terminal_checkpoint": false,
+      "uid3_missing": null
+    },
+    "both_removed": {
+      "births": [],
+      "max_uid3_coverage": 44,
+      "max_uid3_program": 40,
+      "new_pc2_first": {
+        "arg": 4,
+        "child": 3,
+        "op": 0,
+        "pc": 2,
+        "ptr": 57,
+        "reg": 0,
+        "tick": 15369,
+        "uid": 2
+      },
+      "old_pc5_first": {
+        "arg": 6,
+        "fault": false,
+        "next_pc": 1,
+        "next_ptr": 57,
+        "op": 8,
+        "pc": 5,
+        "ptr": 57,
+        "tick": 15372,
+        "uid": 2
+      },
+      "program_writes": [
+        648,
+        0,
+        0
+      ],
+      "terminal": [
+        [
+          2,
+          true,
+          92
+        ],
+        [
+          3,
+          false,
+          44
+        ]
+      ],
+      "terminal_checkpoint": true,
+      "uid3_missing": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        76,
+        79,
+        84,
+        86
+      ]
+    },
+    "new_removed": {
+      "births": [
+        [
+          "BIRTH",
+          21346,
+          2,
+          3,
+          3
+        ]
+      ],
+      "max_uid3_coverage": 92,
+      "max_uid3_program": 44,
+      "new_pc2_first": {
+        "arg": 4,
+        "child": 3,
+        "op": 0,
+        "pc": 2,
+        "ptr": 57,
+        "reg": 0,
+        "tick": 15369,
+        "uid": 2
+      },
+      "old_pc5_first": {
+        "arg": 0,
+        "child": 3,
+        "op": 2,
+        "pc": 5,
+        "ptr": 57,
+        "reg": 0,
+        "tick": 15372,
+        "uid": 2
+      },
+      "program_writes": [
+        66,
+        0,
+        0
+      ],
+      "terminal": [
+        [
+          2,
+          true,
+          92
+        ],
+        [
+          3,
+          true,
+          92
+        ],
+        [
+          4,
+          false,
+          0
+        ]
+      ],
+      "terminal_checkpoint": true,
+      "uid3_missing": []
+    },
+    "old_removed": {
+      "births": [],
+      "max_uid3_coverage": 44,
+      "max_uid3_program": 40,
+      "new_pc2_first": {
+        "arg": 0,
+        "child": 3,
+        "op": 2,
+        "pc": 2,
+        "ptr": 57,
+        "reg": 2,
+        "tick": 15369,
+        "uid": 2
+      },
+      "old_pc5_first": {
+        "arg": 6,
+        "fault": false,
+        "next_pc": 1,
+        "next_ptr": 60,
+        "op": 8,
+        "pc": 5,
+        "ptr": 60,
+        "tick": 15372,
+        "uid": 2
+      },
+      "program_writes": [
+        648,
+        0,
+        0
+      ],
+      "terminal": [
+        [
+          2,
+          true,
+          92
+        ],
+        [
+          3,
+          false,
+          44
+        ]
+      ],
+      "terminal_checkpoint": true,
+      "uid3_missing": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        76,
+        79,
+        84,
+        86
+      ]
+    }
+  },
+  "birth_interaction": 2,
+  "input_hashes": 13,
+  "matrix_rows": 1564,
+  "new_hashes": 12,
+  "prefix_classes": 49,
+  "prefix_records": 13297,
+  "write_rows": 1512
+}

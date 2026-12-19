@@ -1,0 +1,368 @@
+{
+  "authority_transactions": 0,
+  "bare_ids": 12,
+  "bindings": 28325,
+  "counts": {
+    "BLOCK_READ": 639,
+    "CHANGE": 4162,
+    "SAME_WRITE": 3118,
+    "attempt_observed_read": 5,
+    "init_exec_ip": 2448,
+    "init_reserve_work_remaining": 144,
+    "init_threshold_base": 2448,
+    "material_read": 7488,
+    "old_read": 6912
+  },
+  "coverage": "edc58a2097ba10d22977e4d454e50e62d2398c2bfdd07e926d2efb24bc7b63de",
+  "divergence_by_role": {
+    "CHANGE": 87,
+    "SAME_WRITE": 57,
+    "attempt_observed_read": 3,
+    "material_read": 572,
+    "old_read": 143
+  },
+  "dropped_by_bare_id": 262,
+  "endpoint_qualified": 274,
+  "endpoints_per_extra_write_id": {
+    "micro:u:14:s:121:a:992:t:0": 15,
+    "micro:u:14:s:123:a:1009:t:0": 32,
+    "micro:u:14:s:125:a:1026:t:0": 32,
+    "micro:u:14:s:127:a:1043:t:0": 13,
+    "micro:u:2102:s:3922:a:32955:t:0": 15,
+    "micro:u:2102:s:3924:a:32972:t:0": 31,
+    "micro:u:2102:s:3926:a:32989:t:0": 32,
+    "micro:u:2102:s:3928:a:33006:t:0": 13,
+    "micro:u:538:s:3925:a:32978:t:0": 15,
+    "micro:u:538:s:3927:a:32995:t:0": 32,
+    "micro:u:538:s:3929:a:33012:t:0": 31,
+    "micro:u:538:s:3931:a:33029:t:0": 13
+  },
+  "event_ids": 21503,
+  "evidence_rows": 6820,
+  "flagged_atoms": 6815,
+  "flags": {
+    "I06_SOURCE_PROJECTION_DIVERGENCE": 862,
+    "NO_I06_MATERIAL_READ_RECORD": 639,
+    "NO_I06_MATERIAL_WRITE_RECORD": 274,
+    "OBSERVER_PRELOOP_READ_UNTRACKED": 5040,
+    "SAME_VALUE_EXTRA_WRITEBACK": 274
+  },
+  "focus": [
+    [
+      538,
+      "49",
+      "attempt_observed_read",
+      [
+        "micro:u:14:s:125:a:1026:t:0",
+        "root:0:1:49",
+        0
+      ],
+      null,
+      [
+        14,
+        125,
+        1026,
+        2
+      ],
+      [
+        538,
+        3903,
+        32795,
+        2
+      ]
+    ],
+    [
+      538,
+      "49",
+      "CHANGE",
+      [
+        "micro:u:14:s:125:a:1026:t:0",
+        "root:0:1:49",
+        0
+      ],
+      [
+        "u:538:0",
+        "u:538:0",
+        1
+      ],
+      [
+        14,
+        125,
+        1026,
+        2
+      ],
+      [
+        538,
+        3929,
+        33012,
+        2
+      ]
+    ],
+    [
+      1082,
+      "49",
+      "BLOCK_READ",
+      [
+        "u:538:0",
+        "u:538:0",
+        1
+      ],
+      null,
+      [
+        538,
+        3929,
+        33012,
+        2
+      ],
+      [
+        1082,
+        3903,
+        32795,
+        2
+      ]
+    ],
+    [
+      1728,
+      "49",
+      "BLOCK_READ",
+      [
+        "u:538:0",
+        "u:538:0",
+        1
+      ],
+      null,
+      [
+        538,
+        3929,
+        33012,
+        2
+      ],
+      [
+        1728,
+        3903,
+        32795,
+        2
+      ]
+    ],
+    [
+      2102,
+      "33",
+      "material_read",
+      [
+        "u:2096:0:33",
+        "u:2096:0:33",
+        0
+      ],
+      null,
+      [
+        2096,
+        1357,
+        11351,
+        0
+      ],
+      [
+        2102,
+        99,
+        856,
+        0
+      ]
+    ],
+    [
+      2102,
+      "33",
+      "attempt_observed_read",
+      [
+        "u:2096:0:33",
+        "u:2096:0:33",
+        0
+      ],
+      null,
+      [
+        2096,
+        1357,
+        11351,
+        0
+      ],
+      [
+        2102,
+        3901,
+        32778,
+        18
+      ]
+    ],
+    [
+      2102,
+      "49",
+      "BLOCK_READ",
+      [
+        "u:538:0",
+        "u:538:0",
+        1
+      ],
+      null,
+      [
+        538,
+        3929,
+        33012,
+        2
+      ],
+      [
+        2102,
+        3903,
+        32795,
+        2
+      ]
+    ],
+    [
+      2102,
+      "33",
+      "CHANGE",
+      [
+        "u:2096:0:33",
+        "u:2096:0:33",
+        0
+      ],
+      [
+        "u:2102:0",
+        "u:2102:0",
+        1
+      ],
+      [
+        2096,
+        1357,
+        11351,
+        0
+      ],
+      [
+        2102,
+        3924,
+        32972,
+        18
+      ]
+    ],
+    [
+      2102,
+      "49",
+      "SAME_WRITE",
+      [
+        "u:538:0",
+        "u:538:0",
+        1
+      ],
+      [
+        "micro:u:2102:s:3926:a:32989:t:0",
+        "u:538:0",
+        1
+      ],
+      [
+        538,
+        3929,
+        33012,
+        2
+      ],
+      [
+        2102,
+        3926,
+        32989,
+        2
+      ]
+    ],
+    [
+      2113,
+      "33",
+      "old_read",
+      [
+        "u:2102:0",
+        "u:2102:0",
+        1
+      ],
+      null,
+      [
+        2102,
+        3924,
+        32972,
+        18
+      ],
+      [
+        2113,
+        120,
+        1013,
+        0
+      ]
+    ],
+    [
+      2113,
+      "33",
+      "CHANGE",
+      [
+        "u:2102:0",
+        "u:2102:0",
+        1
+      ],
+      [
+        "u:2113:0:33",
+        "u:2113:0:33",
+        0
+      ],
+      [
+        2102,
+        3924,
+        32972,
+        18
+      ],
+      [
+        2113,
+        1357,
+        11351,
+        0
+      ]
+    ],
+    [
+      2425,
+      "49",
+      "BLOCK_READ",
+      [
+        "micro:u:2102:s:3926:a:32989:t:0",
+        "u:538:0",
+        1
+      ],
+      null,
+      [
+        2102,
+        3926,
+        32989,
+        2
+      ],
+      [
+        2425,
+        3903,
+        32795,
+        2
+      ]
+    ]
+  ],
+  "input_commit": "f08729b4ff4054effdcc0aaa245cd42d224f8260",
+  "linked_by_writer": {
+    "14": 218,
+    "538": 465,
+    "2102": 179
+  },
+  "material": "e39dbb29b85b10b119a56397e5fce56168b1409612b55dc32b876923a8fe7e54",
+  "material_atoms": 22324,
+  "negative": [
+    "root",
+    "unit",
+    "epoch",
+    "source",
+    "source",
+    "order",
+    "duplicate",
+    "no function certificate"
+  ],
+  "new_advances": 0,
+  "new_reference": 0,
+  "raw_sha256": "babe4a2b320d1e8e8c3d58ea25b3f3fa314634303a2843e6b95611b1c9396a12",
+  "referenced_extra_writes": 157,
+  "selected": "bdca9f2221efb5c3e7f68d2e4b411370f791e1311242d2d04bcb7d250e257113",
+  "setup_read_receipts": "OPEN"
+}

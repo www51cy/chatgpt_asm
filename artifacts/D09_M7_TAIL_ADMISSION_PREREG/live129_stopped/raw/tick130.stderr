@@ -1,0 +1,28 @@
+Traceback (most recent call last):
+  File "/mnt/data/m6work/m7tail/run_extension.py", line 65, in <module>
+    if __name__=='__main__':main(Path(sys.argv[1]).resolve(),Path(sys.argv[2]).resolve())
+                            ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/m6work/m7tail/run_extension.py", line 36, in main
+    need(a.act('recover')==dict(token=start,status='READY'),'recovery')
+         ~~~~~^^^^^^^^^^^
+  File "/mnt/data/m6work/m7tail/tail.py", line 56, in act
+    result=m.StreamingResident.act(self,op,i,cut)
+  File "/mnt/data/m6work/m5/engineering/d09/m3/m3.py", line 951, in act
+    return super().act(op, i, cut)
+           ~~~~~~~~~~~^^^^^^^^^^^^
+  File "/mnt/data/m6work/m5/engineering/d09/multi/controller.py", line 169, in act
+    status=self.inspect()
+  File "/mnt/data/m6work/m7tail/tail.py", line 51, in inspect
+    return m.StreamingResident.inspect(self,go)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/mnt/data/m6work/m5/engineering/d09/m3/m3.py", line 781, in inspect
+    self._ensure_verified(root_checked=True)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/m6work/m5/engineering/d09/m3/m3.py", line 245, in _ensure_verified
+    self._full_auth('initialize')
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "<M7 _full_auth>", line 14, in _full_auth
+  File "/mnt/data/m6work/m5/design/d04_stream_archive.py", line 13, in require
+    if not x: raise ValueError(msg)
+              ^^^^^^^^^^^^^^^^^^^^^
+ValueError: watermarks

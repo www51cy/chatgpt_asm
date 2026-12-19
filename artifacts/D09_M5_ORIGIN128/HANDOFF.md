@@ -1,0 +1,2 @@
+# M5-ORIGIN128 HANDOFF（A）
+正式收口：[D独立复审](../../science/D09_M5/AUDIT.md) 080a0adf LIMITED ACCEPTANCE无阻断；[结果](RESULT.md)、[原件](REMOTE_IDENTITY.json)均保留。停止重复128拍；下一[M6协议](../D09_M6_PACK16/PROTOCOL.md)固定原终点零推进。冻结物理，I1/I2与9b/10未过。

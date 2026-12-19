@@ -1,0 +1,142 @@
+{
+  "scope": "DISPOSABLE_COMPLETED_ARM_AND_FIXED_PREFIX17_PUBLISHED_TAIL",
+  "additional_natural_units": 0,
+  "tests": {
+    "worker_sigkill_reopen": {
+      "reloaded": 68,
+      "same_token": true,
+      "new_pid": true,
+      "starts": 1,
+      "rows": 68
+    },
+    "root_tamper": "wrong root",
+    "root_tamper_restored": true,
+    "missing_observation": "OBSERVATION_INCOMPLETE",
+    "observation_tamper": "OBSERVATION_INCOMPLETE",
+    "archive_truncated": "Compressed file ended before the end-of-stream marker was reached",
+    "archive_missing": "[Errno 2] No such file or directory: '/tmp/m3-faults-ce21hee0/tmpcy5urlkt/worker/integrated/writer/segments/000000000001-000000000017.jsonl.gz'",
+    "residual_stage": "PRESERVED_STAGE",
+    "sealed_observation_lease_break": {
+      "child_errno": 11,
+      "sigio_breaks": 1,
+      "reauth_reason": "seal_invalidation",
+      "new_fulls": 1
+    },
+    "sealed_observation_replaced": "OBSERVATION_INCOMPLETE",
+    "sealed_archive_lease_break": {
+      "child_errno": 11,
+      "sigio_breaks": 1,
+      "reauth_reason": "seal_invalidation",
+      "new_fulls": 1
+    },
+    "sealed_archive_replaced": "Compressed file ended before the end-of-stream marker was reached",
+    "sealed_archive_restored": true,
+    "snapshot_cache_disagreement": "snapshot",
+    "seal_metadata_checks_before_close": 2242,
+    "wrong_watermark": "watermarks",
+    "wrong_issued_identity": "issued unit",
+    "sealed_observation_db_binding_tamper": "OBSERVATION_INCOMPLETE",
+    "conflict_lock": "incomplete",
+    "conflict_persistent": true,
+    "conflict_v": 141,
+    "resource_limit": "RESOURCE_LIMIT"
+  },
+  "tail_tests": {
+    "published_tail": {
+      "stage_files": [
+        "000000000018.unit",
+        "m1-cycle-18.gz"
+      ],
+      "unit18": "2a3c39d52998efc9e2395c83862925d0d6561db74cea277ba466c8f8d24c18b2",
+      "obs18": "34f82b2061880cf19d055d54c57061bf021fb937e70507ef721371a2f465786a",
+      "side_gz": "32e812689746110fe0e321f2a79a1ed6ae5121d0b14aad0207409912e807dd7e",
+      "watermarks": [
+        17,
+        17,
+        35
+      ]
+    },
+    "cut_before_rename": {
+      "cut": "before_rename",
+      "restart_replays": 1,
+      "retained_unchanged": true,
+      "watermarks": [
+        17,
+        17,
+        35
+      ],
+      "confirm18_receipt": "4388a52f1cd99845e727e577b282a164ad8b34754e16d970415c7ecb36a94ba4",
+      "observe18_receipt": "62ec8be368527b103d237b5f046f92d46e5a8fc35e4fcdf5886e2a7cf6cf0390",
+      "refused_advance_before_confirm": "stopped PENDING_CONFIRM"
+    },
+    "cut_after_rename": {
+      "cut": "after_rename",
+      "restart_replays": 1,
+      "retained_unchanged": true,
+      "watermarks": [
+        17,
+        17,
+        35
+      ],
+      "confirm18_receipt": "4388a52f1cd99845e727e577b282a164ad8b34754e16d970415c7ecb36a94ba4",
+      "observe18_receipt": "62ec8be368527b103d237b5f046f92d46e5a8fc35e4fcdf5886e2a7cf6cf0390",
+      "refused_advance_before_confirm": "stopped PENDING_CONFIRM"
+    },
+    "cut_after_fsync": {
+      "cut": "after_fsync",
+      "restart_replays": 1,
+      "retained_unchanged": true,
+      "watermarks": [
+        17,
+        17,
+        35
+      ],
+      "confirm18_receipt": "4388a52f1cd99845e727e577b282a164ad8b34754e16d970415c7ecb36a94ba4",
+      "observe18_receipt": "62ec8be368527b103d237b5f046f92d46e5a8fc35e4fcdf5886e2a7cf6cf0390",
+      "refused_advance_before_confirm": "stopped PENDING_CONFIRM",
+      "successor": {
+        "unit": 19,
+        "unit_sha256": "b4db99c306501f96d6e88af5e7375a27d5b5de41192456651cf6e49e14439768",
+        "observation_sha256": "8bd13902b8ae301231a623e727deba849f7e8a1322dd563bb492aefa91418363",
+        "status": "READY",
+        "watermarks": [
+          19,
+          17,
+          39
+        ],
+        "receipt_sha256": {
+          "confirmUnit": "6eae05fe73830688645b7e1801327a79c4a6aafa6f85c56d0ba104f670282541",
+          "observe": "fd50764d4f0eaccd3697c4fc99419ed3fb3a46174f9d4c1991e7b8faacceea1e"
+        },
+        "worker_head_tamper": "worker head"
+      }
+    },
+    "negative_missing_prior_observation": {
+      "rejected": "ValueError: missing prior observation",
+      "stage_unchanged": true,
+      "watermarks": [
+        17,
+        17,
+        35
+      ]
+    },
+    "negative_corrupt_stage_observation": {
+      "rejected": "EOFError: Compressed file ended before the end-of-stream marker was reached",
+      "stage_unchanged": true,
+      "watermarks": [
+        17,
+        17,
+        35
+      ]
+    },
+    "negative_corrupt_archive": {
+      "rejected": "EOFError: Compressed file ended before the end-of-stream marker was reached",
+      "stage_unchanged": true,
+      "watermarks": [
+        17,
+        17,
+        35
+      ]
+    }
+  }
+}

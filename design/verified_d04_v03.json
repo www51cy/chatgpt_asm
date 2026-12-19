@@ -1,0 +1,89 @@
+{
+  "input_commit": "b96dfc0aa315c9b82bff9aaec63ed81c66f1412e",
+  "scope": "raw opening identity record, independently recomputed historical gate, symbolic/finite ownership projections and cap arithmetic only",
+  "tests": {
+    "raw_opening_identity_and_seed": "PASS",
+    "historical_gate_digest_and_write": "PASS",
+    "historical_revival_phase_rows": "PASS",
+    "zero_program_noninvariant_in_legal_gate_domain": "PASS",
+    "canonical_slot_and_phase_layouts": "PASS",
+    "gate_envelope_arithmetic": "PASS",
+    "243_redistributed_caps_without_supply_increase": "PASS",
+    "ownership_expiry_revival_projection": "PASS",
+    "ttl_edges_and_no_revival_renewal": "PASS",
+    "conditional_ordered_port_algebra": "PASS",
+    "trace_and_normative_coverage": "PASS",
+    "scope_zero_dynamics": "PASS"
+  },
+  "tests_passed": 12,
+  "gate_witness": {
+    "address": 76,
+    "value": 1,
+    "program_pc": 7,
+    "before": [
+      0,
+      0
+    ],
+    "after": [
+      3,
+      0
+    ]
+  },
+  "slot_bits": 387,
+  "global_bits": 2665,
+  "C3_bits": 3826,
+  "layouts": {
+    "INPUT": 1300,
+    "AGE_ISA": 1798,
+    "GATE": 1923,
+    "OTHER": 1024
+  },
+  "budgets_C3": {
+    "C": 3,
+    "W": 53248,
+    "required": 31472,
+    "margin": 21776
+  },
+  "budgets_C243": {
+    "C": 243,
+    "W": 3985408,
+    "required": 3318512,
+    "margin": 666896
+  },
+  "capacity_cases": 243,
+  "ownership_two_slot": {
+    "graphs": 5261,
+    "expiryCases": 15783,
+    "cascades": 96,
+    "stoppedPairs": 32,
+    "revivalCases": 5062
+  },
+  "ownership_three_slot_epoch1": {
+    "graphs": 37137,
+    "expiryCases": 259959,
+    "cascades": 3600,
+    "stoppedPairs": 600,
+    "revivalCases": 53448
+  },
+  "conditional_port_arms": [
+    {
+      "old_delivery": 1,
+      "formed_arg": 0,
+      "r0_after": 1,
+      "r1_after": 0,
+      "new_delivery": 0
+    },
+    {
+      "old_delivery": 1,
+      "formed_arg": 1,
+      "r0_after": 1,
+      "r1_after": 1,
+      "new_delivery": 1
+    }
+  ],
+  "trace_rows": 352,
+  "sources": 45,
+  "machine_steps": 0,
+  "restore": 0,
+  "fetch_instruction": 0
+}

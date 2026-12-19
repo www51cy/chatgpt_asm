@@ -1,0 +1,30 @@
+PASS 7 arms, checkpoint/delta hashes and three clean control comparisons
+N Y= True full= 636431 holes= {'636430': 1, '636431': 0} first_pc3= ('636395', '{"arg":1,"child":43,"op":1,"pc":3,"ptr":61,"reg":0,"tick":636395,"uid":42}')
+S Y= True full= 636431 holes= {'636430': 1, '636431': 0} first_pc3= ('636395', '{"arg":1,"child":43,"op":1,"pc":3,"ptr":61,"reg":0,"tick":636395,"uid":42}')
+R Y= False full= None holes= {'636430': 1, '636431': 1} first_pc3= ('636395', '{"arg":1,"fault":false,"next_pc":5,"next_ptr":61,"op":7,"pc":3,"ptr":61,"tick":636395,"uid":42}')
+M Y= True full= 636431 holes= {'636430': 1, '636431': 0} first_pc3= ('636395', '{"arg":1,"child":43,"op":1,"pc":3,"ptr":61,"reg":0,"tick":636395,"uid":42}')
+V Y= False full= None holes= {'636430': 1, '636431': 1} first_pc3= ('636395', '{"arg":1,"fault":false,"next_pc":5,"next_ptr":61,"op":7,"pc":3,"ptr":61,"tick":636395,"uid":42}')
+M_sham Y= False full= None holes= {'636430': 1, '636431': 1} first_pc3= ('636395', '{"arg":1,"fault":false,"next_pc":5,"next_ptr":61,"op":7,"pc":3,"ptr":61,"tick":636395,"uid":42}')
+V_sham Y= True full= 636431 holes= {'636430': 1, '636431': 0} first_pc3= ('636395', '{"arg":1,"child":43,"op":1,"pc":3,"ptr":61,"reg":0,"tick":636395,"uid":42}')
+N S [] 0
+R M_sham [] 0
+N V_sham [] 0
+N M ['blocks', 'generic_changed', 'generic_program_changes', 'generic_triggers', 'generic_writes'] 0
+R V ['blocks', 'generic_changed', 'generic_program_changes', 'generic_triggers', 'generic_writes'] 0
+N R ['allocation_attempts', 'blocks', 'branches', 'checked', 'copy_checks', 'copy_writes', 'events', 'flow_events', 'full_seen', 'full_snapshots', 'generic_changed', 'generic_program_changes', 'generic_triggers', 'generic_writes', 'provenance', 'reg_source', 'reused', 'seal_band', 'selfwrites_all', 'trace', 'uid_after', 'uid_before'] 651
+
+Clean decompression rerun
+PASS 7 arms, checkpoint/delta hashes and three clean control comparisons
+N Y= True full= 636431 holes= {'636430': 1, '636431': 0} first_pc3= ('636395', '{"arg":1,"child":43,"op":1,"pc":3,"ptr":61,"reg":0,"tick":636395,"uid":42}')
+S Y= True full= 636431 holes= {'636430': 1, '636431': 0} first_pc3= ('636395', '{"arg":1,"child":43,"op":1,"pc":3,"ptr":61,"reg":0,"tick":636395,"uid":42}')
+R Y= False full= None holes= {'636430': 1, '636431': 1} first_pc3= ('636395', '{"arg":1,"fault":false,"next_pc":5,"next_ptr":61,"op":7,"pc":3,"ptr":61,"tick":636395,"uid":42}')
+M Y= True full= 636431 holes= {'636430': 1, '636431': 0} first_pc3= ('636395', '{"arg":1,"child":43,"op":1,"pc":3,"ptr":61,"reg":0,"tick":636395,"uid":42}')
+V Y= False full= None holes= {'636430': 1, '636431': 1} first_pc3= ('636395', '{"arg":1,"fault":false,"next_pc":5,"next_ptr":61,"op":7,"pc":3,"ptr":61,"tick":636395,"uid":42}')
+M_sham Y= False full= None holes= {'636430': 1, '636431': 1} first_pc3= ('636395', '{"arg":1,"fault":false,"next_pc":5,"next_ptr":61,"op":7,"pc":3,"ptr":61,"tick":636395,"uid":42}')
+V_sham Y= True full= 636431 holes= {'636430': 1, '636431': 0} first_pc3= ('636395', '{"arg":1,"child":43,"op":1,"pc":3,"ptr":61,"reg":0,"tick":636395,"uid":42}')
+N S [] 0
+R M_sham [] 0
+N V_sham [] 0
+N M ['blocks', 'generic_changed', 'generic_program_changes', 'generic_triggers', 'generic_writes'] 0
+R V ['blocks', 'generic_changed', 'generic_program_changes', 'generic_triggers', 'generic_writes'] 0
+N R ['allocation_attempts', 'blocks', 'branches', 'checked', 'copy_checks', 'copy_writes', 'events', 'flow_events', 'full_seen', 'full_snapshots', 'generic_changed', 'generic_program_changes', 'generic_triggers', 'generic_writes', 'provenance', 'reg_source', 'reused', 'seal_band', 'selfwrites_all', 'trace', 'uid_after', 'uid_before'] 651

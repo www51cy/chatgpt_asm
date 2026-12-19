@@ -1,0 +1,58 @@
+[
+  {
+    "cls": "DriftProbe",
+    "method": "__init__",
+    "field": "copy_writes",
+    "line": 22,
+    "expression": "self.copy_writes = []"
+  },
+  {
+    "cls": "DriftProbe",
+    "method": "__init__",
+    "field": "uid_before",
+    "line": 23,
+    "expression": "self.uid_before = {}"
+  },
+  {
+    "cls": "DriftProbe",
+    "method": "__init__",
+    "field": "uid_after",
+    "line": 24,
+    "expression": "self.uid_after = {}"
+  },
+  {
+    "cls": "DriftProbe",
+    "method": "_instr_loop",
+    "field": "uid_before",
+    "line": 30,
+    "expression": "self.uid_before[(tick, uid)] = bytes(node.mem[48:])"
+  },
+  {
+    "cls": "DriftProbe",
+    "method": "_instr_loop",
+    "field": "uid_after",
+    "line": 45,
+    "expression": "self.uid_after[(tick, uid)] = bytes(node.mem[48:])"
+  },
+  {
+    "cls": "DriftProbe",
+    "method": "_instr_loop",
+    "field": "copy_writes",
+    "line": 47,
+    "expression": "self.copy_writes.append(dict("
+  },
+  {
+    "cls": "TraceCombined",
+    "method": "__init__",
+    "field": "trace",
+    "line": 8,
+    "expression": "super().__init__(*a,**kw);self.trace=[];self.reg_source={};self.copy_checks=[]"
+  },
+  {
+    "cls": "TraceCombined",
+    "method": "observe",
+    "field": "trace",
+    "line": 27,
+    "expression": "self.trace.append(dict(tick=t,uid=uid,pc=pc,op=op,arg=arg,ptr=ptr,reg=reg,child=child))"
+  }
+]

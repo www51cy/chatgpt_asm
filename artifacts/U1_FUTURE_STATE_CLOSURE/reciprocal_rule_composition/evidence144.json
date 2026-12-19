@@ -1,0 +1,258 @@
+{
+  "attempt_rows": 7360,
+  "candidate": [
+    {
+      "allocation": 22674,
+      "birth": 23055,
+      "checks": 46,
+      "content": 48,
+      "first_full": 23052,
+      "pair": [
+        6,
+        7
+      ],
+      "program": 44,
+      "seals": 93,
+      "true_checks": 45,
+      "verified_last_program": 44
+    },
+    {
+      "allocation": 23856,
+      "birth": 24230,
+      "checks": 45,
+      "content": 48,
+      "first_full": 24229,
+      "pair": [
+        7,
+        8
+      ],
+      "program": 44,
+      "seals": 94,
+      "true_checks": 45,
+      "verified_last_program": 44
+    },
+    {
+      "allocation": 24992,
+      "birth": null,
+      "checks": 50,
+      "content": 48,
+      "first_full": 25751,
+      "pair": [
+        8,
+        9
+      ],
+      "program": 44,
+      "seals": 0,
+      "true_checks": 28,
+      "verified_last_program": 24
+    }
+  ],
+  "composition": {
+    "after": [
+      2,
+      2,
+      2,
+      2,
+      0,
+      2,
+      2,
+      1,
+      0,
+      2,
+      2,
+      2,
+      0,
+      0,
+      2,
+      2,
+      2,
+      2,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      1,
+      2,
+      0,
+      0,
+      2,
+      0,
+      1,
+      1,
+      1,
+      2,
+      1,
+      2,
+      1,
+      1,
+      1,
+      0,
+      1
+    ],
+    "before": [
+      2,
+      2,
+      2,
+      2,
+      0,
+      2,
+      2,
+      1,
+      0,
+      2,
+      2,
+      2,
+      0,
+      0,
+      2,
+      2,
+      2,
+      2,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      1,
+      2,
+      0,
+      1,
+      2,
+      0,
+      1,
+      1,
+      1,
+      2,
+      1,
+      2,
+      1,
+      2,
+      1,
+      0,
+      1
+    ],
+    "kind": "compose",
+    "new_route": 1,
+    "old_route": 0,
+    "pair": [
+      8,
+      9
+    ],
+    "terms": [
+      2,
+      2,
+      0
+    ],
+    "tick": 25592,
+    "token": [
+      25591,
+      2,
+      0,
+      1,
+      [
+        25591,
+        50
+      ]
+    ]
+  },
+  "first_diff": [
+    [
+      8,
+      34,
+      1,
+      0
+    ],
+    [
+      8,
+      44,
+      2,
+      1
+    ]
+  ],
+  "first_gate_receipt_difference": 25607,
+  "first_node_diff": 25592,
+  "gate_candidate": null,
+  "gate_original": {
+    "address": 57,
+    "changed": 1,
+    "new": 1,
+    "old": 2,
+    "program_after": "01120020012100002201020201010100022002111020",
+    "program_before": "01120020022100002201020201010100022002111020",
+    "state_sha256": "d9be58ea74c2308643ef0f1ad4d18e490884eac1da2a367aea842d69e18ae33d",
+    "tick": 25607,
+    "uid": 8
+  },
+  "new_steps": 3680,
+  "organization_events_equal": true,
+  "original": [
+    {
+      "allocation": 22674,
+      "birth": 23055,
+      "checks": 46,
+      "content": 48,
+      "first_full": 23052,
+      "pair": [
+        6,
+        7
+      ],
+      "program": 44,
+      "seals": 93,
+      "true_checks": 45,
+      "verified_last_program": 44
+    },
+    {
+      "allocation": 23856,
+      "birth": 24230,
+      "checks": 45,
+      "content": 48,
+      "first_full": 24229,
+      "pair": [
+        7,
+        8
+      ],
+      "program": 44,
+      "seals": 94,
+      "true_checks": 45,
+      "verified_last_program": 44
+    },
+    {
+      "allocation": 24992,
+      "birth": 25793,
+      "checks": 46,
+      "content": 48,
+      "first_full": 25772,
+      "pair": [
+        8,
+        9
+      ],
+      "program": 44,
+      "seals": 1,
+      "true_checks": 24,
+      "verified_last_program": 23
+    }
+  ],
+  "return_events": {
+    "capture": 16,
+    "compose": 1,
+    "expire": 15
+  },
+  "verdict": "REJECT_REPLACEMENT_LIMITED_FEEDBACK_POSITIVE"
+}

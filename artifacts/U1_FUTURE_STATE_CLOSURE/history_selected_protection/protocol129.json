@@ -1,0 +1,19 @@
+{
+  "id": "U1-HISTORY-SELECTED-PROTECTION-129",
+  "input_head": "51f91b8bd40daa772d82a696e86589750e58b9aa",
+  "cut": 3351,
+  "end": 26245,
+  "max_steps": 49140,
+  "arms": {
+    "matched": 22894,
+    "opening": 26246
+  },
+  "source_sha256": {
+    "artifacts/U1_FUTURE_STATE_CLOSURE/history_selected_protection/run129.py": "f16e1aa0f0f231a8e8eba6ecc86e593921a841de68219db6b81d7d33b8128731",
+    "artifacts/U1_FUTURE_STATE_CLOSURE/history_selected_protection/test_history129.py": "943e5da5885c8209f9ff9f580150d6a11ff097e2b3e2861ef533aad3492b27f4",
+    "engineering/candidates/u1_history_selected_protection.py": "6267c64b15036d8fef3ecd838a734e15df1e987878d1acdec6645a83159a8f86"
+  },
+  "criteria": "Fixed state-dependent protection selection reproduces staged \u00a7125 without external switches; separate fixed candidate opening tests inherited productive relation formation and successor actual expression, not birth counts.",
+  "stop": "Identity mismatch, exception, no live or fixed endpoint; no retries, horizon or capacity changes.",
+  "ci": "temporarily suspended; local regression before run"
+}

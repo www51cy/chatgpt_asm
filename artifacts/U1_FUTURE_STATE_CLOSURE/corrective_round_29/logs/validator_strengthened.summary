@@ -1,0 +1,17 @@
+
+SUMMARY status=CONDITIONAL_OPEN stages=41 blockers=8 open_checks=8
+  [PASS] stage_ids_41_unique_in_order
+  [PASS] required_stage_fields_present
+  [PASS] source_refs_complete
+  [PASS] source_refs_resolve
+  [OPEN] source_refs_identity
+  [PASS] symbol_definitions_present
+  [PASS] classification_keys_present
+  [OPEN] C0_init_write_set_exhaustive_or_summary
+  [OPEN] C0_local_input_class_is_residue_and_bitlen
+  [OPEN] C6_write_reads_old_max_nodes_and_len_nodes
+  [OPEN] C8_seal_reads_old_max_nodes_and_len_nodes
+  [OPEN] C6_live_child_analysis_not_fact_static
+  [OPEN] C9_capture_guard_double_negation
+  [OPEN] C9_restore_declares_failure_semantics
+  [PASS] C9_delta_replay_checks_manifest_semantics

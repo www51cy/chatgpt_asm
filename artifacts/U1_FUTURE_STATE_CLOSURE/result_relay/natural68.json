@@ -1,0 +1,77 @@
+{
+  "id": "RESULT-RELAY-NATURAL-68",
+  "status": "A_AUTHORIZED_ONCE_CONDITIONAL_ZERO_STEP_IDENTITY",
+  "audit_commit": "0116a33a446dd584daddeccbed1fdf232861571d",
+  "engineering_commit": "6baa70d530275315e5ccd40d337bccd1454813bc",
+  "candidate_source_sha256": {
+    "engineering/candidates/result_relay.py": "8b8c9cd8b46d1a24b26154ea17cd6781d60edf36d23d36155a7b3e4e4de48617",
+    "engineering/candidates/u1_result_relay.py": "e250363b8e843328636e5644fce348f1a368b550da311a1b9ef874ce94793440",
+    "engineering/candidates/test_result_relay.py": "d5c3880836d8aef348b6e141c5de125ae88491d6032f9d37fca869e554ca6541"
+  },
+  "interfaces_sha256": {
+    "budget_gate.py": "48b7bd12600b9ef34795ace1fa12b0691048768a2f35dd6a6f450b320875dbbf",
+    "checkpoint.py": "77ce112ce374f811ba956dbd8c1675406d17b04c6d719c83351ded0193cfc93c",
+    "effective_execution.py": "88b45d9b320f3d9287db76f18c3b32051f1c85024a3fb12335334245af454b8b",
+    "effective_execution_checker.py": "ab0a3d001fd05c5f46f0b5e933d98272b782702204ee615d6a333100ff539ea8",
+    "effective_execution_gate.py": "4a00647759151e6a8e80f8c6082e1dac2453e60dea72d7e6c1145df60334914e",
+    "incremental_checkpoint.py": "cb22cd819bdcdfd8ef8b5efef79cd3f970fac8e5e2a9a535f5ee5ef27317eb8b",
+    "state_matrix.py": "5383e76ae1b7b61293629bd7edde9f3bcd808053698aac0e7c9fa4e63eff94e2",
+    "state_runtime.py": "4668ea3f36d36d8fcff3a12757212518bf5b9a93670d6753509cfcbe0d11938d",
+    "streaming.py": "7919f87f88359319c53f307399d553f5c01f2b59276137e1d52227677b5de47b",
+    "test_checkpoint.py": "f9fb525f076145153c004b7efc7d0995ff25fb2d1a97ebf3b96a7192e23799c9",
+    "test_effective_execution.py": "a429b3e939eda21633c889fb833092b52b181a8eaab26cd4c0e18db095b507c3",
+    "test_effective_execution_gate.py": "deae23cce8374257737ac40fc389e5ca0dfe5674c66717ba73af60b444e31f61",
+    "test_incremental_checkpoint.py": "805675a393dacbba650c4f9d3c3a7afceeeb0d970f697a1e3d149a4a74f56e1d",
+    "test_state_matrix.py": "517beaf511dca0f0afb3fb0e62344ef0359633f6626efb075fdad172ae906402",
+    "test_streaming_transitions.py": "d1cbf566acf553730c148df24628de5f8c8c516f7ed516e792bf5cbeb924810e",
+    "test_u1_phase_contract_validate.py": "23d6dfdb960b5b47e0b50b59d0bfe9d897d3e7868cea5f102726193c2d7bb352",
+    "transitions.py": "30429bd6f0080155d1974c611e4c24fa3c3ba74436a0f5ebd7d4ee7ec9fda7f8",
+    "u1_phase_contract_validate.py": "f04ae730c2bc1b91cc2b40cf58a580f9a03b926d43dbfc39ca0951532a504eee"
+  },
+  "frozen_manifest_sha256": "4c1cdab79e213d7331be7784c9a98a5106ba4f49d90767918524dcb4aa4e5de3",
+  "input": {
+    "path": "artifacts/U1_FUTURE_STATE_CLOSURE/register_relative_jump/input/u1_switch_shuffle51042_prefix68488.txt",
+    "chars": 68488,
+    "utf8_bytes": 174323,
+    "sha256": "12d8a9194bc40351f4f2e504613622b84c18d55c6af76be77887d4de21b59b93",
+    "prefix_equals_full_tape_head": true,
+    "rule": "first 68488 Unicode scalars of the full shuffle51042 tape; identical to M52B comparison input"
+  },
+  "shared": {
+    "seed": "021200211200222202210201111101000121220222101102",
+    "blank44": true,
+    "initial_program": "44 zero trits (mem[48:92] all 0)",
+    "capacity": 3,
+    "ttl": 40000,
+    "input_law": "widened",
+    "reference": false,
+    "start": "from the opening state (no historical restore / no continuation)",
+    "mechanisms": "U1 _MECHANISMS unchanged (scheduler=uid, scheduler_seed=960096, mode=repair, arm=default3, gate_isa=simultaneous, release_on_full, completion_entry, local_next, relative_flow, normalize_operands, soft_failures, persistent, protection; boundary_flag=False, pair_only=False)"
+  },
+  "arms": [
+    {
+      "label": "base_u1",
+      "class": "asm_core.bootstrap:BootstrapPool",
+      "step_fn": "asm_core.state:candidate_step"
+    },
+    {
+      "label": "candidate_relay",
+      "class": "engineering.candidates.u1_result_relay:ResultRelayPool",
+      "step_fn": "engineering.candidates.u1_result_relay:relay_step"
+    }
+  ],
+  "budget": {
+    "per_arm_attempts": 68488,
+    "total_attempts": 136976,
+    "invocations": 1,
+    "stop": "no live or first exception or identity mismatch; no retry, restore, extra smoke, parameter or input search"
+  },
+  "reuse": "reuse §60 run_comparison.py run_arm logic and accepted checkpoint interfaces; do not execute old runner or reuse its authorization; new isolated output directory runs68, exclusive creation",
+  "observations": [
+    "pre-state 48 trits and input for each live UID, actual post-state-law 48 trits, native y and mask/delta as derived from same pre-state without extra fetch or state mutation",
+    "per-tick full node slots, all native appended ledgers, actual birth events, recoverable initial/4096/16384/end checkpoints",
+    "attempt recorded before each call, completion after successful call, durable on failure; no overwriting prior output",
+    "baseline compare against sealed §60 state and event digests where schema identical; mismatch BLOCKED before candidate"
+  ],
+  "interpretation": "single natural history comparison, no causal intervention; distinguish relay use from independent new function; no stage upgrade from counts"
+}

@@ -1,0 +1,104 @@
+{
+  "input_commit": "4d725bc930c99ef4472604c4090b20eae7839ae9",
+  "input_blobs": {
+    "base_events": "b408323ed1e4f2e85902eae79c64d34fd34fe690",
+    "resource146_events": "ba2c7dc435be43ea2ca0a9bf8ab1dfdba964612b",
+    "exchange148_events": "d7404e4d1e2b73fc3ebc6961e78dfdf5b2a6e2c8",
+    "ablation148_events": "3d84767ee1b5a6be84bfe3d3c19916438fc2fa2b",
+    "evidence146": "53a543e4e9b7142df34db8f3309357cfe2bdaaa8",
+    "evidence147": "974bee8f71af95d6146c61b96bd8ed4c1a300c80",
+    "evidence148": "cd6b2ef631826fc209888055553680f1a3a39278",
+    "pool": "3977419428dd35781f2e7ff950044406332961ae"
+  },
+  "new_machine_steps": 0,
+  "arms": [
+    {
+      "name": "base138",
+      "resource_open": false,
+      "specific_parent_contribution": true,
+      "allocation_success": 0,
+      "uid9_reads": 0,
+      "child_writes": 0,
+      "max_child_ptr": -1,
+      "program_writes": 0,
+      "new_births": 0,
+      "organization_events": 0
+    },
+    {
+      "name": "resource146",
+      "resource_open": true,
+      "specific_parent_contribution": false,
+      "allocation_success": 1,
+      "uid9_reads": 0,
+      "child_writes": 102,
+      "max_child_ptr": 35,
+      "program_writes": 0,
+      "new_births": 0,
+      "organization_events": 0
+    },
+    {
+      "name": "exchange148",
+      "resource_open": true,
+      "specific_parent_contribution": true,
+      "allocation_success": 1,
+      "uid9_reads": 0,
+      "child_writes": 78,
+      "max_child_ptr": 26,
+      "program_writes": 0,
+      "new_births": 0,
+      "organization_events": 0
+    },
+    {
+      "name": "ablation148",
+      "resource_open": true,
+      "specific_parent_contribution": false,
+      "allocation_success": 1,
+      "uid9_reads": 0,
+      "child_writes": 102,
+      "max_child_ptr": 35,
+      "program_writes": 0,
+      "new_births": 0,
+      "organization_events": 0
+    }
+  ],
+  "matched_causal": {
+    "postbirth_parent_write": {
+      "material_diff_tick": 26048,
+      "program_diff_tick": 26056,
+      "trace_diff_tick": 26066,
+      "original_role": "PC5 ALLOC",
+      "ablation_role": "PC5 WRITE",
+      "new_births": [
+        0,
+        0
+      ]
+    },
+    "resource_plus_contribution": {
+      "exchange_content_cells": 27,
+      "ablation_content_cells": 36,
+      "marginal_content_cells": -9,
+      "exchange_writes": 78,
+      "ablation_writes": 102,
+      "marginal_writes": -24,
+      "program_cells": [
+        0,
+        0
+      ],
+      "new_births": [
+        0,
+        0
+      ]
+    }
+  },
+  "native_completion_obligation": {
+    "allocation_semantics": "new child mem=[None]*N",
+    "seal_guard": "fault if child is absent or any child cell is None",
+    "program_band": [
+      48,
+      91
+    ],
+    "theorem": "For a freshly allocated child, zero program-band writes leaves all 44 program cells None; native SEAL therefore cannot produce BIRTH."
+  },
+  "boundary": "The arms are not a single 2x2 factorial because lifecycle laws differ. Only §147/§148 matched comparisons support causal effect claims. Cross-experiment synthesis supports an engineering admission constraint, not causal additivity.",
+  "decision": "Next candidate must create an actual program-band delivery relation to the pending child under the same resource/work accounting while retaining at least one future-effective historical contribution; resource release or contribution retention alone is insufficient."
+}

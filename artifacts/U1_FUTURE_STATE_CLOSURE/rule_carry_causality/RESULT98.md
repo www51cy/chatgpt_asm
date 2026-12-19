@@ -1,0 +1,7 @@
+# §98 A rule-carry withdrawal
+
+Executed authorization `f295ebf5d8fc552070805139222d4c134b9d279d` once. 3231 prefix, two arms of 270, 3771 attempts and completions. Same §97 runtime/MRO in both arms. The only intervention was after tick 3230, returning UID2 rule cell 47 from 1 to 0. The one-operation JSON delta exactly reconstructed the intervention checkpoint. Control rows and all 22 control ledger slices matched the sealed run. All output hashes and paired attempts passed. Birth record at 3339 was identical.
+
+At the matched birth, the UID2 48-trit state differs only at cell 47. At tick 3345 the first observed ordinary content/selector differences in UID2 are cells 6 and 42, control values (0,1) and withdrawal (1,2), hence delta (1,1) in GF(3). This constructs a bounded causal link from a naturally carried rule trit to actual live descendant state. The difference also reaches gate execution (nine vs six UID2 gate records). The first logged instruction operand difference is tick 3425. Neither arm has a UID2 validated transfer or birth in this window. Therefore no causal claim of further rule formation, joint production, or recurrent accumulation.
+
+Decision: retain this bounded function evidence and close the fixed pulse. The unresolved obligation is a real descendant production consumer and third transfer. No expansion, retry, tuning, natural authorization, or stage promotion. D pending.

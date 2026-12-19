@@ -1,0 +1,43 @@
+{
+  "section": 160,
+  "revision": "v1-precheck-rejection",
+  "input_commit": "bc7825ddad2ab190d39fd30d68029893dead4cfd",
+  "machine_steps": 0,
+  "facts": {
+    "refusal_ticks": [
+      26184,
+      26188,
+      26195,
+      26199,
+      26206,
+      26210,
+      26217,
+      26221,
+      26228,
+      26232,
+      26239,
+      26243
+    ],
+    "resident_ids": [
+      8,
+      9,
+      10
+    ],
+    "requester": 10,
+    "direct_producer": 9,
+    "other_reference": {
+      "uid": 8,
+      "field": "child",
+      "value": 9
+    },
+    "v1_guard": "reject if any current node outside producer/requester references producer"
+  },
+  "proof": [
+    "§160 v1 has no node-changing transition before its resource_handoff.",
+    "At every archived §159 UID10 refusal, UID8.child == UID9.",
+    "Therefore the v1 other-reference guard is true before every possible resource_handoff.",
+    "Hence v1 cannot fire in the fixed history without another prior physical change."
+  ],
+  "decision": "PRECHECK_REJECT_V1_WITHOUT_MACHINE_RUN",
+  "correction": "retain direct producer UID9 and retire the older faulted ancestor UID8 only after UID10 holds relation+writer receipt and actually expresses the writer; triggering ALLOC remains refused and is not replayed."
+}

@@ -1,0 +1,86 @@
+{
+  "scope": "M1_UNIT1_ONLY",
+  "input": "b15565a44f49fc95b8d3b0a82f6a92043c94387d",
+  "role": "A_NOT_D",
+  "cuts": {
+    "issued": {
+      "signal": "SIGKILL",
+      "rejected": "incomplete publication",
+      "stage_preserved": true
+    },
+    "observation": {
+      "signal": "SIGKILL",
+      "rejected": "incomplete publication",
+      "stage_preserved": true
+    },
+    "spool": {
+      "signal": "SIGKILL",
+      "recovery": "PENDING_CONFIRM",
+      "replays": 1,
+      "retained_files": {
+        "000000000001.unit": "0d4278b3236f8547ecca82bfd3ec4059882d57fd8923682a31c031f701aa8935",
+        "m1-cycle-1.gz": "e82f4e92c9b739ab20d248ff5fe5e2fadbe20219ebd3008a44351a97fc05e488"
+      },
+      "unit_receipt_sha256": "e1889aeb1a4991ec8ed75bdd58edb2056e9936f206ae5d2adb8e4f4cd59a1371",
+      "observation_receipt_sha256": "2555e8328825f789f73350c4a86da4a357b868fe871ef68530b0cded0cae0faf",
+      "final": {
+        "u": 1,
+        "a": 0,
+        "v": 2,
+        "unit": "0d4278b3236f8547ecca82bfd3ec4059882d57fd8923682a31c031f701aa8935",
+        "archive": "7e0a4a82752590cd22aa0187c6d0ce9c2e7ff5bf82d06a65eef93fd91451b1bd",
+        "locked": false
+      }
+    }
+  },
+  "negative": {
+    "missing_observation": {
+      "rejected": "incomplete publication",
+      "stage_preserved": true,
+      "authority_unchanged": true
+    },
+    "missing_unit": {
+      "rejected": "incomplete publication",
+      "stage_preserved": true,
+      "authority_unchanged": true
+    },
+    "tampered_unit": {
+      "rejected": "stage unit mismatch",
+      "stage_preserved": true,
+      "authority_unchanged": true
+    },
+    "tampered_observation": {
+      "rejected": "stage observation mismatch",
+      "stage_preserved": true,
+      "authority_unchanged": true
+    },
+    "tampered_stage_unit": {
+      "rejected": "stage unit mismatch",
+      "stage_preserved": true,
+      "authority_unchanged": true
+    },
+    "extra_stage": {
+      "rejected": "stage inventory",
+      "stage_preserved": true,
+      "authority_unchanged": true
+    },
+    "issued_mismatch": {
+      "rejected": "issued observation",
+      "stage_preserved": true,
+      "authority_unchanged": true
+    },
+    "retained_collision": {
+      "rejected": "retained stage exists",
+      "stage_preserved": true,
+      "authority_unchanged": true
+    },
+    "extra_spool": {
+      "rejected": "spool gap",
+      "stage_preserved": true,
+      "authority_unchanged": true
+    }
+  },
+  "reopen": "READY; original receipts unchanged",
+  "explicit_advances": 3,
+  "new_natural_units": 0
+}

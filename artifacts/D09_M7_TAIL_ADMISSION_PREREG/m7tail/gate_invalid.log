@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/mnt/data/m6work/m7tail/run_extension.py", line 65, in <module>
+    if __name__=='__main__':main(Path(sys.argv[1]).resolve(),Path(sys.argv[2]).resolve())
+                            ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/m6work/m7tail/run_extension.py", line 16, in main
+    a0=json.loads(approval.read_bytes());need(a0.get('decision')=='A_AUTHORIZED_AFTER_D_READY' and a0.get('range')==[2177,2448] and a0.get('root')==p.ROOT and a0.get('prior')=='0682a458a080de5359913deda494533ba71911621718af4c3c7e212eed191bba','NO_LIVE_AUTHORIZATION')
+                                         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/m6work/m7tail/run_extension.py", line 8, in need
+    if not ok:raise ValueError(msg)
+              ^^^^^^^^^^^^^^^^^^^^^
+ValueError: NO_LIVE_AUTHORIZATION

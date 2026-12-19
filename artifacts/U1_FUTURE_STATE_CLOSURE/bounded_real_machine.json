@@ -1,0 +1,89 @@
+{
+  "fixture": "ENGINEERING_FIXTURE",
+  "profile": "U1/G14-J/historical-bootstrap-path-b",
+  "state": "000000000000000000000000000000000000000000000000",
+  "checks": {
+    "noninterference": {
+      "status": "PASS",
+      "ticks": 300,
+      "phase_callbacks": 1500,
+      "phase_sequence_ok": true,
+      "no_extra_instance_attrs": true,
+      "final_state_equal": true,
+      "final_reason": ""
+    },
+    "checkpoint_continuation": {
+      "status": "PASS",
+      "boundary_next_tick": 300,
+      "continuation_ticks": 100,
+      "homomorphism": true
+    },
+    "incremental_seal": {
+      "status": "PASS",
+      "checkpoints": [
+        0,
+        40,
+        80,
+        120
+      ],
+      "segments": [
+        [
+          0,
+          40
+        ],
+        [
+          40,
+          80
+        ],
+        [
+          80,
+          120
+        ]
+      ],
+      "replay_equals_full_checkpoint": true,
+      "restored_state_equal": true,
+      "reason": ""
+    },
+    "post_tick_refusal": {
+      "status": "PASS",
+      "phase_sink_outcomes": {
+        "post_state_law": "REFUSED:RuntimeError",
+        "post_ttl": "REFUSED:RuntimeError",
+        "post_gate": "REFUSED:RuntimeError",
+        "post_ISA": "REFUSED:RuntimeError",
+        "post_tick": "REFUSED:RuntimeError"
+      },
+      "all_phase_sink_capture_refused": true,
+      "step_boundary_capture_ok": [
+        true,
+        true,
+        true
+      ]
+    },
+    "ttl_before_after_restore": {
+      "status": "PASS",
+      "removed": [
+        [
+          20,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          20,
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "ttl_deletion_occurred": true,
+      "removed_equal_after_restore": true,
+      "nodes_remaining": 0
+    }
+  },
+  "total_engine_steps": 1258,
+  "budget_ok_le_10000": true,
+  "overall": "PASS"
+}

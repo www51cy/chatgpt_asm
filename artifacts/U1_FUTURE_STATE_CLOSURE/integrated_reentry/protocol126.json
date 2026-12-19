@@ -1,0 +1,15 @@
+{
+  "id": "U1-INTEGRATED-REENTRY-126",
+  "input_head": "f739faeefc6f1b5d1a3305f7a58ae9ac259a39fb",
+  "cut": 3351,
+  "end": 26245,
+  "max_steps": 22894,
+  "source_sha256": {
+    "artifacts/U1_FUTURE_STATE_CLOSURE/integrated_reentry/run126.py": "a7ba6a7bb8e8938e5bf3b3c931538e8057068527efd8d2989893c04ae97d4d60",
+    "engineering/candidates/u1_active_content_reentry.py": "02ddbc643cf727cd54a12e59e91bf33a463677ab5e32b88048d7c58171a20e06"
+  },
+  "intervention": "enable existing pair_only and synchronize pair_checked=212; activate existing reentry from earlier cut; no subsequent switches",
+  "criteria": "independent earlier productive control, successor formation and complete second production; no birth-count substitution",
+  "stop": "identity failure, exception, no live or endpoint; no retries or extensions",
+  "ci": "temporarily suspended; local regression before run"
+}

@@ -1,0 +1,186 @@
+{
+  "format": "d09-i08-natural-runner-d-audit-submission-v1",
+  "date": "2026-12-19",
+  "role": "A manager submission to D independent scientific audit (not an audit verdict, not execution authorization, no READY signature)",
+  "branch": "engineering/e1-e2-u1-matrix-contract",
+  "state_at_submission": {
+    "naturalUnits": 0,
+    "originRootAdvancement": 0,
+    "execution": "NOT_AUTHORIZED",
+    "auditStatus": "UNAUDITED_PENDING_INDEPENDENT_D_AUDIT"
+  },
+  "auditObject": {
+    "name": "frozen derived natural runner (origin-derived bridge + ledger + entry + runner, reading frozen origin root/tape/engine/journal)",
+    "packagePath": "artifacts/D09_I08_ORIGIN144_NATURAL_RUNNER_FREEZE",
+    "freezeCommit": "b6c1a8655e5db2e71bbb599edabd6fe9d42e2477",
+    "preregProtocol": {
+      "protocolPath": "artifacts/D09_I08_ORIGIN144_NATURAL_PREREG/protocol.json",
+      "protocolSha256": "312b07ffcb4a16e266652acbb7f862edccd3d7142298b23d45968965cd432f75",
+      "startupVerifiedPath": "artifacts/D09_I08_ORIGIN144_NATURAL_PREREG/startup_verified.json",
+      "startupVerifiedSha256": "193d81cdb620124f4e44b5fab04a721baa32d34aecc505cb9c1add00b1297b34",
+      "preregCommit": "4cc82456"
+    },
+    "priorDF4RecoveryReview": {
+      "auditPath": "science/D09_I08_F4_RECOVERY_REVIEW/AUDIT.md",
+      "commit": "b9c730c7f78a70483ff6e81e814715c6644e4626",
+      "verdict": "PASS bounded synthetic (F4 PASS limited to synthetic; whole-machine PASSED limited synthetic)"
+    },
+    "packageFilesSha256": {
+      "FREEZE.md": "28c89e5455688121afbb7ead03ca05edda7734ac4e00dc25d0b6104cdf7a7f36",
+      "RESULT.md": "9e40ab9432a560988b4a39ef13c2f720e82dbb6771345c42946b2839da0907f1",
+      "derived_bridge.source.js": "30571af8429e9e798f50e8bae52bf6499a22e091ccfc9ab9664963d2ba4c8cd5",
+      "derived_bridge_entry.js": "834700dff95837cb9a1a1c762cb62b444f16c601f7e6ea760604dcadb1d4fe0e",
+      "derived_ledger.source.py": "55c0c93e797a97dca916513b92613678a53153306bfa1fb4934a5b5072be9de3",
+      "freeze.json": "4426664071a0baaed7fcedbe8563b574886057812c305e1c48750a53e4742cf3",
+      "natural_runner.py": "a78315563d93bdd6fd46137eb61915753fa833b0fad68da57eb9cc336b630b90",
+      "verified.json": "117d90f67dfb5c1cbbdcd4ce3874970a705b4b7fd7bdb484817d8185a2d1b067",
+      "verify_freeze.py": "36d58d6b931d23526b792fa6f1cf2a415fac8f97f4a83b1002053368580371d5",
+      "SHA256SUMS": "3d971c8468ab7612930e630739b12775f65bda7b9ae21fca36bd971cb8e4681d"
+    },
+    "packageSummary": {
+      "freezeJsonSha256": "4426664071a0baaed7fcedbe8563b574886057812c305e1c48750a53e4742cf3",
+      "verifiedJsonSha256": "117d90f67dfb5c1cbbdcd4ce3874970a705b4b7fd7bdb484817d8185a2d1b067",
+      "sha256sumsSha256": "3d971c8468ab7612930e630739b12775f65bda7b9ae21fca36bd971cb8e4681d",
+      "freezeStatus": "FROZEN_PENDING_INDEPENDENT_D_AUDIT",
+      "auditStatus": "UNAUDITED_PENDING_INDEPENDENT_D_AUDIT",
+      "naturalUnits": 0,
+      "originRootAdvancement": 0,
+      "execution": "NOT_AUTHORIZED"
+    },
+    "identity": {
+      "run": "I08-origin-v1",
+      "engineSha256": "10c503609a61ca57a58d0f824d6472551289b343586d01a0bea3e8bd755459e0",
+      "journalSha256": "2cf7519b616f237f00b17b1f22b85324e070682676d48990fa2ebdbd698dfc35",
+      "tapeSha256": "85d4f67ddd1a48f326b8fd38b3c4855cac41b8ca210f4bd9966347f3cf13cc11",
+      "originRootSha256": "86926d72c434fb5a4b561583eb585027e05554fc067ef7c5e22a61cfcb5a1d13",
+      "originRootBytes": 2079,
+      "initialStateSha256": "5e1961e024929161750233df570891f879dd711ba21df3724894bf3b723b4304",
+      "observerWorkerSha256": "e07edb3f"
+    },
+    "schedule": {
+      "normalWindowUnits": 1164296,
+      "eofAdmissionIndex": 1164297,
+      "physicalWindowUnits": 1164297,
+      "segmentUnits": 272,
+      "fullSegments": 4280,
+      "tailUnits": 136,
+      "tailUnitsWithEof": 137
+    },
+    "derivedPatches": {
+      "bridgePatches": 3,
+      "ledgerPatches": 3,
+      "authorizationToken": "D09_NATURAL_AUTHORIZATION=AUTHORIZED",
+      "authorizationDocFormat": "d09-i08-natural-execution-authorization-v1",
+      "authorizationDocValidator": "natural_runner.py",
+      "authorizationNote": "D09_NATURAL_AUTHORIZATION is a program/process explicit execution gate against accidental/uncoordinated advancement, not cryptographic enforcement against an operator with shell access; authorization enforcement depends on authorization-document validation plus role/process discipline. D independently judges whether this satisfies the protocol execution gate."
+    }
+  },
+  "submissionDocument": {
+    "path": "artifacts/D09_I08_ORIGIN144_NATURAL_RUNNER_D_SUBMISSION/D_SUBMISSION.md",
+    "sha256": "35b6402f7bb907993d3b5ad5b5bcf6fbd92a341e4ae0b7530f55ffd528ad6122"
+  },
+  "auditQuestions": [
+    {
+      "id": "Q1",
+      "topic": "derived patch minimality and correctness",
+      "requiredChecks": [
+        "derived bridge has exactly 3 patches (limit=1164297; schedule check 1164296/eof index; D09_NATURAL_AUTHORIZATION gate) and derived ledger has exactly 3 patches (limit=N+1; derived bridge entry replacement; origin advance token gate)",
+        "frozen sources reconstruct each derived file by patch equivalence",
+        "frozen long/bridge.js, long/ledger.py, metered/*, resident_history/machine.js, origin root, original tape, D04 candidate and primary evidence are unmodified by SHA256"
+      ]
+    },
+    {
+      "id": "Q2",
+      "topic": "derived entry and identity preservation",
+      "requiredChecks": [
+        "derived_bridge_entry.js compiles derived source under frozen long/bridge.js path (preserving __dirname, relative require, journal identity 2cf7519b...)",
+        "runtime identity engine/journal/tape/run matches protocol",
+        "D09_DERIVED_BRIDGE_ENTRY changes only startup entry and does not modify frozen bridge file"
+      ]
+    },
+    {
+      "id": "Q3",
+      "topic": "unauthorized gate and authorization document validation",
+      "requiredChecks": [
+        "without token: frozen bridge WAIT_D, derived bridge NATURAL_AUTHORIZATION_REQUIRED, derived ledger origin advance assert refuses",
+        "natural_runner.py validates authorization document fields: issuer=A, decision=EXECUTION_AUTHORIZED, protocol/prereg/freeze-manifest/derived-source/entry/runner/identity bindings, scope numbers, hostPreflight.checkedBy=A, passed=true, in-repo report exists and SHA matches; missing or incomplete forged documents rejected",
+        "token set only in-process after validation and cleared at end; run_natural requires fresh data directory outside frozen package and outside submission package",
+        "no path bypassing authorization gate to execute natural units; error/abort preserves originals; failures faithfully STOPPED_ERROR"
+      ]
+    },
+    {
+      "id": "Q4",
+      "topic": "protocol semantics preservation",
+      "requiredChecks": [
+        "observer remains frozen metered/worker.js (SHA e07edb3f...), observer identity I08-required-events-slots-receipt-v1",
+        "per-unit validation of identity/index/2079-byte checkpoints/header/digests/state",
+        "EOF termination confirmed only by machine/ledger (terminal=1, phase=7, tick=1 synthetic verification)",
+        "ledger archive/reclaim/cold-open recovery semantics identical to frozen except three patches",
+        "stop rules, per-generation accounting declarations, port markers (extended=true FETCH per-unit/per-op record) and F4-PORT-FALLBACK-BOUNDED-ACCEPTANCE preserved"
+      ]
+    },
+    {
+      "id": "Q5",
+      "topic": "verification adequacy and explicit boundaries",
+      "requiredChecks": [
+        "verify_freeze.py -> verified.json read-only and temp-dir synthetic checks (91 checks pass, including 4352 synthetic fixture, interruption/archive/truncation regression, synthetic 1-word tape EOF at unit 18, d05 302 FETCH / 0 extended)",
+        "verification does not impersonate natural evidence",
+        "D F4 explicit boundaries retained: I1 real power-loss/device/log semantics; real mount-level ENOSPC/EROFS; multi-host/network/out-of-protocol writers; untrusted checkpoint accepted only with external trusted digest and not bound to run identity; M5 secret chars 1217/1215 not adapted for 4352; long-range throughput/deployment uncertified"
+      ]
+    },
+    {
+      "id": "Q6",
+      "topic": "execution-gate mechanism judgment",
+      "requiredChecks": [
+        "D independently judges whether token + authorization-document validation + role/process discipline satisfies the protocol execution gate despite not being cryptographic enforcement against shell-capable operators",
+        "if not satisfied or evidence insufficient: mark corresponding item FAIL or list bounded zero-natural synthetic/recovery tests required"
+      ]
+    }
+  ],
+  "dBoundaries": {
+    "readOnlyAudit": true,
+    "syntheticTempOnly": true,
+    "naturalUnitsAllowed": 0,
+    "prohibited": [
+      "setting D09_NATURAL_AUTHORIZATION=AUTHORIZED",
+      "running natural_runner.py run",
+      "executing any natural unit",
+      "rerunning 204/145 or producing new natural reference",
+      "modifying frozen physics/candidate/primary evidence/old audit records/frozen package/prereg package",
+      "deployment or CI",
+      "word substitution by fixture/UID",
+      "issuing A authorization document"
+    ],
+    "optionalZeroNaturalCommands": [
+      "python3 -B artifacts/D09_I08_ORIGIN144_NATURAL_RUNNER_FREEZE/verify_freeze.py",
+      "python3 -B artifacts/D09_I08_ORIGIN144_NATURAL_RUNNER_FREEZE/natural_runner.py check",
+      "cd artifacts/D09_I08_ORIGIN144_NATURAL_RUNNER_FREEZE && sha256sum -c SHA256SUMS"
+    ],
+    "environmentNote": "M5_DESIGN=/root/chatgpt_asm/design (verify_freeze.py sets it automatically; direct node calls must set it)"
+  },
+  "expectedDAuditOutput": "science/D09_I08_ORIGIN144_NATURAL_RUNNER/AUDIT.md",
+  "dMustNotModify": [
+    "CURRENT.md",
+    "HANDOFF.md",
+    "artifacts/D09_I08_ORIGIN144_NATURAL_RUNNER_D_SUBMISSION/",
+    "artifacts/D09_I08_ORIGIN144_NATURAL_RUNNER_FREEZE/",
+    "artifacts/D09_I08_ORIGIN144_NATURAL_PREREG/"
+  ],
+  "afterDPass": {
+    "nextActor": "A",
+    "nextSteps": [
+      "real-host resource preflight",
+      "real-host identity/root/tape readback",
+      "separately issue d09-i08-natural-execution-authorization-v1 binding package SHA and host preflight report SHA",
+      "only after authorization document validated by natural_runner.py, run natural computation from origin root 86926d72... with a fresh data dir"
+    ]
+  },
+  "standingBoundaries": {
+    "M5": "sole formal authority",
+    "9a": "bounded synthetic evidence only",
+    "9b": "not passed",
+    "10": "not passed",
+    "perGenerationAccounting": "material fill, same-value historical contribution, delivery and successor actual consumption listed separately, not substituted",
+    "portMarkerFallback": "F4-PORT-FALLBACK-BOUNDED-ACCEPTANCE; future natural runs must separately report trigger-related scientific effects, no equivalence claim"
+  }
+}

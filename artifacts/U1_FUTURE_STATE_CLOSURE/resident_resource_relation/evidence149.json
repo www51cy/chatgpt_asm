@@ -1,0 +1,203 @@
+{
+  "attempt_rows": 7360,
+  "birth_ticks": [
+    23055,
+    24230,
+    25793
+  ],
+  "candidate_receiver": {
+    "changed_gate_writes": 8,
+    "read_slots": 74,
+    "refusals": 0,
+    "slots": 371
+  },
+  "changed_transfers": 39,
+  "different_ledgers": [
+    "flow_events",
+    "generic_writes",
+    "refusal_events",
+    "resource_events",
+    "soft_events",
+    "trace"
+  ],
+  "differing_rows": 438,
+  "end_content_diff": 35,
+  "end_program_diff": 6,
+  "equal_ledgers": [
+    "active_reentry_events",
+    "address_events",
+    "allocator_carry_events",
+    "arc_continuity_events",
+    "blocks",
+    "branches",
+    "composition_events",
+    "content_bootstrap_events",
+    "copy_checks",
+    "coverage_events",
+    "entries",
+    "events",
+    "exploration_entries",
+    "full_snapshots",
+    "inherited_seal_events",
+    "joint_events",
+    "order_events",
+    "organization_events",
+    "protection_selection_events",
+    "provenance",
+    "relation_branch_events",
+    "removed",
+    "revivals",
+    "rule_carries",
+    "seal_band",
+    "selfwrites_all",
+    "source_continuation_events",
+    "wraps"
+  ],
+  "equal_prefix_rows": 3242,
+  "first_diff": 25808,
+  "first_opcode_trace_diff": {
+    "candidate": {
+      "arg": 8,
+      "child": 6,
+      "op": 1,
+      "pc": 3,
+      "ptr": 47,
+      "reg": 1,
+      "tick": 25959,
+      "uid": 5
+    },
+    "original": {
+      "arg": 0,
+      "child": 6,
+      "op": 2,
+      "pc": 0,
+      "ptr": 47,
+      "reg": 2,
+      "tick": 25959,
+      "uid": 5
+    },
+    "tick": 25959
+  },
+  "first_pc_diff": 25958,
+  "first_program_diff": 25834,
+  "first_reg_diff": 25816,
+  "first_trace_diff": {
+    "candidate": {
+      "arg": 0,
+      "child": 6,
+      "op": 2,
+      "pc": 5,
+      "ptr": 47,
+      "reg": 0,
+      "tick": 25817,
+      "uid": 5
+    },
+    "original": {
+      "arg": 0,
+      "child": 6,
+      "op": 2,
+      "pc": 5,
+      "ptr": 47,
+      "reg": 2,
+      "tick": 25817,
+      "uid": 5
+    },
+    "tick": 25817
+  },
+  "grant": {
+    "address": 0,
+    "demand": [
+      {
+        "arg": 0,
+        "child": -1,
+        "op": 6,
+        "pc": 4,
+        "ptr": 0,
+        "reg": 0,
+        "tick": 25798,
+        "uid": 9
+      },
+      {
+        "arg": 0,
+        "child": -1,
+        "op": 2,
+        "pc": 5,
+        "ptr": 0,
+        "reg": 0,
+        "tick": 25799,
+        "uid": 9
+      },
+      {
+        "arg": 0,
+        "child": -1,
+        "op": 0,
+        "pc": 6,
+        "ptr": 0,
+        "reg": 0,
+        "tick": 25800,
+        "uid": 9
+      }
+    ],
+    "kind": "grant",
+    "occupancy": 3,
+    "parent": 8,
+    "partner": 5,
+    "partner_last": {
+      "arg": 1,
+      "child": 6,
+      "op": 4,
+      "pc": 6,
+      "ptr": 47,
+      "reg": 1,
+      "tick": 25800,
+      "uid": 5
+    },
+    "refusal": {
+      "next_pc": 7,
+      "occupancy": 3,
+      "pc": 6,
+      "tick": 25800,
+      "uid": 9
+    },
+    "reg_source": {
+      "op": 6,
+      "pc": 4,
+      "ptr": 0,
+      "tick": 25798,
+      "value": 0
+    },
+    "source": 9,
+    "tick": 25800
+  },
+  "lineage_equal": true,
+  "max_occupancy": 3,
+  "native_events_equal": true,
+  "new_allocations": 0,
+  "new_births": 0,
+  "new_steps": 3680,
+  "original_receiver": {
+    "changed_gate_writes": 14,
+    "read_slots": 58,
+    "refusals": 27,
+    "slots": 387
+  },
+  "other_nodes_equal": true,
+  "receiver_recurrence_rows": 890,
+  "release": {
+    "kind": "release",
+    "partner": 5,
+    "source": 9,
+    "tick": 26017
+  },
+  "retained_parent_write_ticks": [
+    26047,
+    26048
+  ],
+  "same_address_transfers": 8,
+  "source_ops": {
+    "6": 57
+  },
+  "transfers": 57,
+  "unique_addresses": 18,
+  "verdict": "RESIDENT_RELATION_CAUSAL_EFFECT_NOT_PRODUCTIVE_RECURSION"
+}

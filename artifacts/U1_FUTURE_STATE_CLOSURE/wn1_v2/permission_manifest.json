@@ -1,0 +1,102 @@
+{
+  "task": "WN1",
+  "title": "固定宽字符自然组织鉴别 — 观测/证据层预注册修订（§56 step 1）",
+  "authz_id": "WN1-NATURAL-ORG-2026-12",
+  "run_dir_absolute": "/root/chatgpt_asm/artifacts/U1_FUTURE_STATE_CLOSURE/wn1/run",
+  "relation_to_v1": {
+    "v1_dir": "artifacts/U1_FUTURE_STATE_CLOSURE/wn1/",
+    "v1_commit": "a490e68",
+    "v1_status": "preserved as-is, NOT to be run",
+    "scope": "ONLY the observation/evidence layer and the startup ordering change; frozen physics, authorization id, absolute run dir and authoritative input tape are inherited unchanged",
+    "no_new_run_permission": "the new code directory is NOT a new natural-run permission; a run is enabled only by a D READY_TO_RUN on this exact v2 pre-registration SHA"
+  },
+  "prereg_binding": {
+    "note": "run_wn1.py re-hashes the five bound sibling files against PREREG.json at startup; any mismatch -> BLOCKED, no step. PREREG.json does NOT hash itself.",
+    "files_in_PREREG.json": ["input_tape", "protocol", "runner", "manifest", "source_identity"]
+  },
+  "physics_frozen": {
+    "engine": "BootstrapPool (path-b historical candidate)",
+    "source_pin": "510d1520f",
+    "input_law": "historical",
+    "reference": false,
+    "initial_state": "0 x48",
+    "initial_program": "0 x44",
+    "capacity": 3,
+    "ttl": 20000,
+    "budget": 60000,
+    "mechanisms": "bootstrap._MECHANISMS default (scheduler=uid, seed=960096, mode=repair, arm=default3, gate_isa=simultaneous, release_on_full=true, completion_entry=true, local_next=true, relative_flow=true, normalize_operands=true, soft_failures=true, persistent=true, protection=true, wrap_missing=false, exploration_entry=false, boundary_flag=false, pair_only=false)",
+    "expected_mro_first": "asm_core.bootstrap.BootstrapPool",
+    "expected_mro_last_engine": "asm_core._bootstrap.pool.Pool",
+    "expected_step_fn": "asm_core._bootstrap.state.candidate_step",
+    "source_of_truth": "SOURCE_IDENTITY.json (full 15-class MRO + step_fn + profile_record declaration)"
+  },
+  "input": {
+    "referenced_not_copied": true,
+    "tape_path": "/root/chatgpt_asm/artifacts/U1_FUTURE_STATE_CLOSURE/wn1/input_tape.txt",
+    "source": "千字文 opening, A-selected, 64 distinct Unicode scalars",
+    "construction": "(64-char sequence repeated) truncated to exactly 60000 scalars, no separators / punctuation / newline, no substitution, no filtering",
+    "scalars": 60000,
+    "distinct_scalars": 64,
+    "distinct_effective_classes": 63,
+    "bit_lengths": [24],
+    "sha256_utf8": "5878da354a3d0cc1c78ae19c5b3e281b474aff7c63e2eab971746e2f5a082804",
+    "sigma_law": "(int.from_bytes(utf8,'big') mod 2187, 8*len(utf8)); engine input_domain f1e25d8575714d5eaf9da4e199d9763e36a8b5e3 authoritative"
+  },
+  "budget_frozen": {
+    "max_step_attempts": 60000,
+    "max_live_opportunities": 180000,
+    "founders": 1,
+    "instances": 1,
+    "additional_machine_steps": 0
+  },
+  "v2_revisions": {
+    "blocker_1_typed_relations": "use accepted engineering/interfaces/state_runtime.capture_relation_rows (reads real set/dict types); emit typed ancestry/child_pointer/validated_copy/program_lease/register_source rows; per-tick add/remove deltas; blocks kept as a native list stream separate from relation existence",
+    "blocker_2_per_tick_guard": "re-check 92-cell legal domain, live/pending, UID & slot uniqueness (trace/flow/copy suffix uniqueness), event key/arity/tick, native-suffix monotonicity, cursor, capacity/attempt ceilings every tick; missing required stream -> EvidenceBreakage raised (never silent null)",
+    "blocker_3_birth_checkpoints_bounded": "accepted incremental_checkpoint.IncrementalCheckpointWriter (initial + interval + lossless SHA-bound delta segments) + explicit full native checkpoint at every birth tick (all births bound to one boundary, birth_index.jsonl) + explicit terminal checkpoint; every file indexed with size+sha256; hard <= 100 MiB ceiling",
+    "blocker_4_first_exception_guard": "preserve last legal boundary, partial post-failure nodes, full native relations, cursor, failing tick/ordinal, marked PARTIAL; never call normal capture on a _ran-latched pool; first failure reason kept; non-zero exit",
+    "blocker_5_startup_identity_order": "verify D gate (READY_TO_RUN, audited_commit ancestor of HEAD) and raw+git-blob binding of every fixed file BEFORE any engine build/overwritable log; then legal dir; then O_EXCL marker (refuse duplicate before build); then 119-mirror re-check; then zero-step engine build + MRO/step_fn/profile/tape identity; strict int (bool rejected) budgets/ordinals/ticks"
+  },
+  "allowed": [
+    "single manual loop of native Pool.step(t) for t=0,1,2,... consecutively",
+    "read native per-tick ledgers: events, trace, flow_events, soft_events, provenance, copy_checks, blocks, generic_writes, revivals, removed, validated, leases, reg_source",
+    "native capture_checkpoint (initial / per-birth / final), zero step consumed",
+    "accepted state_runtime.capture_relation_rows / capture_runtime_rows for typed evidence (read-only)",
+    "accepted incremental_checkpoint.IncrementalCheckpointWriter (lossless SHA-bound segments)",
+    "pure effective_execution decoder for boundary-derived gate fields, labelled DERIVED",
+    "per-step ordinal+tick ledger with flush+fsync",
+    "stop / exception / partial logs",
+    "static file hashing (119 mirror, tape, prereg binding)"
+  ],
+  "forbidden": [
+    "Pool.run()",
+    "native fetch beyond the per-step _fetch_code the engine performs inside step(t)",
+    "recovery / restore_checkpoint / restarting or deleting the run marker",
+    "counterfactual runs",
+    "input search / substitution / filtering",
+    "gate-preimage search (no enumeration of state48 for a trigger)",
+    "observer hooks / _instr_loop override / MRO change / monkeypatching",
+    "unaccepted generic effective_execution_gate / budget_gate",
+    "re-running a failed authorization; historical budget carry-over",
+    "editing CURRENT.md / HANDOFF.md / frozen physics / old evidence"
+  ],
+  "stop_conditions": [
+    "step attempts reach 60000",
+    "no live nodes",
+    "live opportunities exceed 180000",
+    "first exception (BaseException) — preserve native side effects and last legal boundary, do not continue",
+    "EVIDENCE_BREAKAGE — key evidence continuity / legal-domain / missing-stream breakage",
+    "evidence file exceeding the 100 MiB ceiling"
+  ],
+  "one_time_start": {
+    "marker": "<run_dir>/WN1-NATURAL-ORG-2026-12.RUN_STARTED",
+    "mode": "O_CREAT|O_EXCL; non-overwritable; no restart / reset / delete path"
+  },
+  "honest_boundaries": [
+    "not a sandbox against arbitrary OS tampering; trusted executor + fixed directory boundary",
+    "deleting the whole run directory / marker is an OS-level action outside the harness promise",
+    "gatepreimage/fetch raw recomputable only from boundary -> DERIVED or UNKNOWN, never DIRECT",
+    "non-interference and dynamic recovery remain OPEN (no new observer); old OPEN items persist",
+    "the pure test suite proves ONLY the control/evidence layer; it never loads the engine and is not a substitute for the real run",
+    "step 1 does not execute any machine path; real run only after D READY_TO_RUN on the exact v2 pre-registration commit"
+  ]
+}

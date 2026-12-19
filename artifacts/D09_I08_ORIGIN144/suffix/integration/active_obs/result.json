@@ -1,0 +1,116 @@
+{
+  "actual_original_pair_order_verified": true,
+  "complete_prefix_match": true,
+  "conditional_locator_checks": {
+    "assumption": "84 initial leases +19 per completed new tick + confirmed earlier obs within current tick; two incomplete inspect calls per real confirm/observe pair; packed checks only; not measured live",
+    "batch": 20524032,
+    "original": 348908544
+  },
+  "controller_sha256": "64f29e4ab5102d81734131dd4235ed6d416cadac3d04614006fefb1d3f5867f5",
+  "cut_projection": {
+    "rev": 4481,
+    "status": "actual receipt; read-only as-of SQL projection, not live authority",
+    "u": 2177
+  },
+  "fixed_inputs": {
+    "catalog.json": "1cab21daf71e35327754aa2b181da1c9c22c267c4aaea8dd158e7788fac31905",
+    "coordinator.py": "b8b50de15c8e1e9d138e50bc790ab4870e9a5c2932645c8bb9400590c917296b",
+    "db2244.db": "81aa9e4ecf69121fc76828f884d5ee9b41fbc0ab5f8d9ec504526c75c70356e0",
+    "db2448.db": "b0570b4d68f911ec46cf58b32500d915a753278cf1cef3576a76dd7a17be5b69",
+    "integrate.py": "9d3d5da6a4dc7378e475ebdf9d762e4cbafe167ae8e86118aa337196efda8203",
+    "m3.py": "2a266a303923baba9f300187f1c196fae3305ff89c50c84bb3e92f02995e8d1c",
+    "original_continue2244.py": "0b934ead5778346df56a04d1acda54917b28b3609c02ad0f01f86db6a0d1634b",
+    "store.py": "39d8d3e5ae835972782791ff68b70725bf3f2f8f3ce947ae468f484c21cdcc03",
+    "tail.py": "e1b23cdf870be02eb3db2d416d620863181844f14700dfd6876a5ac0ea0f0552"
+  },
+  "m5_sha256": "e8a13146289e9aabc1bd39d7e67314b17c4bea18a42c25827a540b5ddc42a766",
+  "measurements": [
+    {
+      "checks": 34816,
+      "content_bytes": 228699533,
+      "label": "actual_8_packs",
+      "leases": 8,
+      "mode": "original",
+      "observations": 2176,
+      "result": false
+    },
+    {
+      "checks": 2048,
+      "content_bytes": 228699533,
+      "label": "actual_8_packs",
+      "leases": 8,
+      "mode": "batch",
+      "observations": 2176,
+      "result": false
+    },
+    {
+      "checks": 2048,
+      "content_bytes": 228699533,
+      "label": "actual_8_packs",
+      "leases": 8,
+      "mode": "batch_repeat",
+      "observations": 2176,
+      "result": false
+    },
+    {
+      "checks": 365568,
+      "content_bytes": 228699533,
+      "label": "84_lease_sensitivity_nonlive",
+      "leases": 84,
+      "mode": "original",
+      "observations": 2176,
+      "result": false
+    },
+    {
+      "checks": 21504,
+      "content_bytes": 228699533,
+      "label": "84_lease_sensitivity_nonlive",
+      "leases": 84,
+      "mode": "batch",
+      "observations": 2176,
+      "result": false
+    },
+    {
+      "checks": 21504,
+      "content_bytes": 228699533,
+      "label": "84_lease_sensitivity_nonlive",
+      "leases": 84,
+      "mode": "batch_repeat",
+      "observations": 2176,
+      "result": false
+    }
+  ],
+  "minimum_source_implied_fallback_calls": 408,
+  "negative": {
+    "unrelated_pack_replacement": "lease/path identity",
+    "wrong_authority_digest": "packed observation identity",
+    "wrong_cached_member_digest": "packed observation identity",
+    "wrong_effective_method": "unexpected effective observation method co_code"
+  },
+  "observed_real_cuts": 204,
+  "operations_log_sha256": "4846847d4075628545042ccd3a27ec6e18e0e9bf9421b1cb5e040b84c62b6524",
+  "pack_pins": [
+    "c894183fd95e25a090e1a4af14789051f4e4c7cf50ac9da4f12a56aa441b39f5",
+    "d21e9a86befcee9a1768ee2c701e334078e518d13783c01241cf59af7988ff59",
+    "706d6d428be8d1c45730c388ff8a59a0bc3a6be0902db7c3b21f74a6e0aff03a",
+    "95740a6d38266872f3373b5425ed368a4f5949166f3da7e020543f5500c2e616",
+    "30f25bbe67e52c31392dc1ba7650df4fe1c172c4204c921b0ef6e0a71f17beb6",
+    "2f7c6a73c6f76ea6b6a32143afb3acef1bc8196a7dcdd720e66418badb949952",
+    "0d6d0bbaf1715db8f7c6d70964e7fbf37378892d001225bbfada22a4bdabdf5f",
+    "10c490ba7438a3d315c8ef30e6343023c4a6304154b512236b7a7a8a03a62bf0"
+  ],
+  "packed_member_reads_and_bytes_per_original_path": {
+    "bytes": 93309409464,
+    "reads": 887808
+  },
+  "packed_obs": 2176,
+  "packed_obs_bytes": 228699533,
+  "packed_obs_digest_chain": "9d9c7dbd77fb0b912aa08f1a765e818a36721a193311187c2d7c7b4cd59981fd",
+  "source_preserved": true,
+  "status": "FINITE_PACKED_OBSERVATION_FALLBACK_CANDIDATE_WAIT_D",
+  "zeros": {
+    "advance": 0,
+    "authority_transactions": 0,
+    "reference": 0
+  }
+}

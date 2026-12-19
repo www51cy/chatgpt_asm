@@ -1,0 +1,16 @@
+# A 科研经理裁决｜I-08真实全史整拍批量读取有限候选
+2026-12-17；输入 7b83e48a0a8653abe4d91283392cf5c737e0b5bc，Draft PR #1，分支 engineering/e1-e2-u1-matrix-contract。读取HEAD/AGENTS/README/CHARTER/CURRENT/HANDOFF、D09设计及实际M7 reader/租约实现。上一轮匹配根只获构造结果，反事实授权NONE；I06跨层补证仍在原已签发范围内，D独立后审尚无新提交，不重复派发或扩大两格局部研究。并行处理长程工程成本，不改变交付3尚OPEN和I1/I2义务。
+
+## 实际计算
+继承真实2448终点（27ee7aeb）、原M5 CORE及八个已存PACK原件、实际g8和终库。固定输入：ASM_M7_TF_SLICE132_PREREG_complete_CORE.zip SHA256 385970665b036913e641de5d1a0423f0d15a8169d7f46392e9a412df520f2abf；ASM_M5_ORIGIN128_complete_CORE.zip SHA256 e8a13146289e9aabc1bd39d7e67314b17c4bea18a42c25827a540b5ddc42a766；原catalog 1cab21daf71e35327754aa2b181da1c9c22c267c4aaea8dd158e7788fac31905；终DB b0570b4d68f911ec46cf58b32500d915a753278cf1cef3576a76dd7a17be5b69；原store.py 39d8d3e5ae835972782791ff68b70725bf3f2f8f3ce947ae468f484c21cdcc03。实际读原嵌套CORE并恢复到临时目录，复用真实Sealed实现、9 pack的内容SHA、publication_base和两次实际publication链、index extent、终库immutable只读、2448行unit/obs/issued和144段manifest的逐项身份及前后态链。未运行引擎、未修改冻结候选、未替代D终点后审。
+
+本轮batch_read.py内的single是对现有Mixed.read逐件guard/pread/内容哈希/guard的独立复现，不是实际全机运行器。新batch对固定完整拍的19对象（17观察、manifest、gzip段体）先全组guard，每个对象仍用固定offset/size/hash核对并暂存，再全组guard后交付；在只读、独占的固定归档快照范围测试。逐件一次、批量两次实际全史读取，各2736原对象、257802686B、144段、2448单元，按实际unit与sidecar及终库绑定重算，三次按对象SHA组成的序列摘要完全一致 d2ebeb98fc86726aedb7f8a4dd82cc4d2eeb7691559f014f69d65ac804ab4f53。每次全局元数据逐文件检查49248→2592（19倍次数减少、94.74%），实测原始单批缓冲峰值1813202B；不是整个程序RSS或长程内存上界。最终计时单件3.304084231s、批量3.439446000s和3.231747166s，未取得可证总体提速，不能外推整机耗时。提取、全包认证、负例测试不包含在这三项计时内。初次将unit实际prev误写为previous，原程序拒绝，修正字段后重跑；最终六项拒绝实测通过：非整拍、越界、缺成员、错成员摘要、批内替换无关包路径、实际翻转副本包末字节。所有临时包及DB原SHA恢复，原两CORE前后相同；原远端源仅读。0新advance、0新权威事务、0新参考。
+
+## 可复算入口
+在仓库根：
+    python3 -B artifacts/D09_I08_ORIGIN144/batch_read/batch_read.py /actual/ASM_M7_TF_SLICE132_PREREG_complete_CORE.zip /actual/ASM_M5_ORIGIN128_complete_CORE.zip artifacts/D09_M7_TAIL_ADMISSION_PREREG/m7tg_2448 > checked.json 2> measured_timing.json
+    cmp checked.json artifacts/D09_I08_ORIGIN144/batch_read/result.json
+timing.json为实际一次的原始计时记录，重跑计时不要求相同。源码SHA e4e2226a70d63893505d68e0b1a0a81128fbf3d749d1fd96620778cc2a704726；结果 bdb8168b5f84a249e92b344d60cfa7dbbaffb67e664b3e5a61b13ab3edabc1de；计时 439afc014f483618160e2fcb71d3fe9991a00f7abe0dcc4b6563ca35b8254272。纯派生证据与固定原件引用，不重复镜像历史包。
+
+## 裁决
+仅保留READ_ONLY_BATCH_CANDIDATE_WAIT_D；不批准替换M7 live reader、全前缀恢复、权威事务路径或归档回收守卫。批内短暂路径替换又复原、并发写、服务独立、断电、活跃尾和长程状态成本未获本试验证明；最终guard不能代替每次真实事务的身份与版本验证。未证速度收益不应引发更多局部读取优化。下一步I08以完整整机实际接口和资源验收为中心，优先保留已验证常驻worker与真实事务守卫，针对每拍重复认证/全史重复扫描实际成本建立有界增量接续条件和故障反证；新live试验另立范围并经D，不能从当前批量候选推导准入。已有外部补证授权 artifacts/D09_I07_ORIGIN144/SEMANTIC_RECONCILIATION_AUTHORIZATION.md 继续有效，当前不增加新外部计算；D独立2448终点及I06/I07后审仍待。M5保持，9a有界、9b/10及I1/I2未通过，CI/部署暂停，禁止145拍和反事实推进。

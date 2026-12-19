@@ -1,0 +1,183 @@
+{
+  "P11": {
+    "start": 591020,
+    "end": 591900,
+    "ticks": 881,
+    "phase_calls": 2643,
+    "attributes": 73,
+    "births": []
+  },
+  "P59": {
+    "start": 816049,
+    "end": 817126,
+    "ticks": 1078,
+    "phase_calls": 3234,
+    "attributes": 73,
+    "births": []
+  },
+  "actual_ticks": 3918,
+  "classes": [
+    [
+      "DriftProbe",
+      "dependency/nl71/asm_core/experiments/uid5_han_joint_program_drift.py",
+      19
+    ],
+    [
+      "FollowProbe",
+      "dependency/nl71/asm_core/experiments/uid7_han_early_seal_followthrough.py",
+      15
+    ],
+    [
+      "Probe",
+      "dependency/nl71/asm_core/experiments/uid1_joint_seal_successor.py",
+      14
+    ],
+    [
+      "BootstrapPool",
+      "dependency/nl71/asm_core/bootstrap.py",
+      34
+    ],
+    [
+      "DataflowLeasePool",
+      "dependency/nl71/asm_core/_bootstrap/dataflow_leases.py",
+      11
+    ],
+    [
+      "LocalFlowPool",
+      "dependency/nl71/asm_core/_bootstrap/local_flow.py",
+      11
+    ],
+    [
+      "ExplorationEntryPool",
+      "dependency/nl71/asm_core/_bootstrap/exploration_entry.py",
+      10
+    ],
+    [
+      "CompletionEntryPool",
+      "dependency/nl71/asm_core/_bootstrap/completion_entry.py",
+      10
+    ],
+    [
+      "CyclicConstructionPool",
+      "dependency/nl71/asm_core/_bootstrap/cyclic_construction.py",
+      11
+    ],
+    [
+      "ValidatedCopyLeases",
+      "dependency/nl71/asm_core/_bootstrap/validated_copy_leases.py",
+      12
+    ],
+    [
+      "TraceCombined",
+      "dependency/nl71/asm_core/_bootstrap/verify_transfer.py",
+      6
+    ],
+    [
+      "CombinedPool",
+      "dependency/nl71/asm_core/_bootstrap/combined_trial.py",
+      7
+    ],
+    [
+      "MutationRevivalPool",
+      "dependency/nl71/asm_core/_bootstrap/mutation_revival.py",
+      10
+    ],
+    [
+      "DistributedGatePool",
+      "dependency/nl71/asm_core/_bootstrap/distributed_gate.py",
+      11
+    ],
+    [
+      "GatedPool",
+      "dependency/nl71/asm_core/_bootstrap/arms.py",
+      65
+    ],
+    [
+      "FairPool",
+      "dependency/nl71/asm_core/_bootstrap/fairpool.py",
+      12
+    ],
+    [
+      "Pool",
+      "dependency/nl71/asm_core/_bootstrap/pool.py",
+      48
+    ]
+  ],
+  "attributes": [
+    "_input_tape",
+    "_next_tick",
+    "_ran",
+    "_stepping",
+    "active_steps",
+    "alloc_band",
+    "allocation_attempts",
+    "allocations",
+    "arm",
+    "blocks",
+    "boundary_flag",
+    "branches",
+    "budget",
+    "capacity",
+    "checked",
+    "completion_entry",
+    "copy_checks",
+    "copy_writes",
+    "denials",
+    "entries",
+    "events",
+    "exploration_entries",
+    "exploration_entry",
+    "faults",
+    "flow_events",
+    "founders",
+    "full_seen",
+    "full_snapshots",
+    "gate_isa",
+    "generic_changed",
+    "generic_program_changes",
+    "generic_triggers",
+    "generic_writes",
+    "initial_state",
+    "input_law",
+    "leases",
+    "local_next",
+    "max_nodes",
+    "mode",
+    "nextid",
+    "nodes",
+    "normalize_operands",
+    "pair_checked",
+    "pair_only",
+    "parent_map",
+    "persistent",
+    "protection",
+    "provenance",
+    "reference",
+    "reg_source",
+    "relative_flow",
+    "release_on_full",
+    "removed",
+    "reused",
+    "revivals",
+    "rng",
+    "scheduler",
+    "scheduler_seed",
+    "seal_band",
+    "selfwrites_all",
+    "skipped_isa",
+    "soft_events",
+    "soft_failures",
+    "step_fn",
+    "stops",
+    "trace",
+    "ttl",
+    "uid_after",
+    "uid_before",
+    "validated",
+    "wrap_missing",
+    "wraps",
+    "writes"
+  ],
+  "static_self_access_sites": 297,
+  "scope": "exact equality of all instance attributes except added observer methods; node slots and RNG compared explicitly; restored windows only, not universal observation proof or projection sufficiency"
+}

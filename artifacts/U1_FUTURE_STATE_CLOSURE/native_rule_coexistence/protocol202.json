@@ -1,0 +1,32 @@
+{
+  "section": 202,
+  "input_commit": "997ff02a9b3698bd0164682fe63716b0be193f59",
+  "common": "60334c58a0eb2a3817e3aecde1aa45bbcda32be603448117dc690fb093e7dc29",
+  "runner_sha256": "4d1fa8e2373c93eb960d77eb44904d6d556429193ebbd7e4b8815507ed34caca",
+  "census_sha256": "786f4b237a5e119d89cb26b3e55048d2b58a2ee0d87068d9fe75752326757c1a",
+  "evidence_sha256": "01d2bd5e5bf8348a657d74e2dd0b8dc9fe0a4660f30b95dbc18812a8a854a70d",
+  "cut": 15359,
+  "end_exclusive": 22132,
+  "arms": {
+    "control": "§200 existing",
+    "new_removed": "§201 existing",
+    "old_removed": {
+      "uid": 2,
+      "edit": {
+        "68": 2
+      }
+    },
+    "both_removed": {
+      "uid": 2,
+      "edit": {
+        "57": 0,
+        "68": 2
+      }
+    }
+  },
+  "selection": "PC5 child-WRITE actual before PC2 self-formation, observed continuous prior word and 41 changed child program writes versus PC2 12. Gate at 10544 changed cell68 2→0, current word [0,2,2,0]. Single-cell restoration changes WRITE0 to JUMP raw6, not full historical instruction or exact historical preimage.",
+  "law": "unchanged §200 frozen candidate, no new physics, all common checkpoint fields except specified node trits and run ID identical",
+  "budget": 13546,
+  "acceptance": "complete restore and noninterference, exact two additional 6773-tick suffixes, compare actual writes and births in fixed window; contrast total effects and interaction, not isolated pathway necessity or autonomous recurrence",
+  "stop": "one run each; no retry or expanded window; retain all results, including negative; no CI"
+}

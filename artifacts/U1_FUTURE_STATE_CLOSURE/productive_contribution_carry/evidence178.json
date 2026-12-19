@@ -1,0 +1,81 @@
+{
+  "raw_manifests": [
+    7,
+    7
+  ],
+  "attempt_rows": 136976,
+  "done": 68488,
+  "peak_slots": 3,
+  "original_births_preserved": 13,
+  "postbirth_parent_writes_preserved": 39,
+  "same_node_rows": 67799,
+  "first_node_difference": 67797,
+  "first_material_difference": 67800,
+  "reset_tick": 67798,
+  "common_reset_pointer": 19,
+  "first_carry": {
+    "formation": 67796,
+    "consume": 67797,
+    "ptr_native": 33,
+    "ptr_result": 24,
+    "cursor_before": 22,
+    "cursor_after": 13,
+    "delta": 83,
+    "next_write_tick": 67800,
+    "new_address": 13,
+    "old_write_tick": 67800,
+    "old_address": 22,
+    "new_value": 1,
+    "old_value": 1,
+    "prior177_address": 83
+  },
+  "first_new_formation_after_carry": {
+    "tick": 67807,
+    "prior177_address": 84,
+    "new_address": 75
+  },
+  "formations": 8,
+  "carries": 8,
+  "delivery_advances": [
+    90,
+    90
+  ],
+  "program_deliveries": [
+    43,
+    42
+  ],
+  "role_contract_matches": [
+    10,
+    10
+  ],
+  "terminal_material_differences": 41,
+  "terminal_missing": [
+    [
+      19,
+      50
+    ],
+    [
+      57,
+      88
+    ]
+  ],
+  "terminal_coverage": [
+    90,
+    90
+  ],
+  "new_births": 0,
+  "changed_event_keys": [
+    "address_events",
+    "branches",
+    "carry_events",
+    "copy_checks",
+    "cursor_scope_events",
+    "delivery_address_events",
+    "delivery_events",
+    "flow_events",
+    "provenance",
+    "relation_branch_events",
+    "trace"
+  ],
+  "boundary": "Fixed candidate comparison, not independent token withdrawal; material and relation formation changed, no new completed production or productive recursive mechanism."
+}

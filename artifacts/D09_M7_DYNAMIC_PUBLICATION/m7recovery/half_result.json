@@ -1,0 +1,53 @@
+{
+  "status": "REAL_WORKER_PUBLICATION_RECOVERY_PASS",
+  "cuts": {
+    "half": {
+      "before": {
+        "commits": 1,
+        "loose": 152,
+        "stage": false,
+        "pack": true,
+        "active": 0
+      },
+      "after": {
+        "commits": 1,
+        "loose": 0,
+        "stage": false,
+        "pack": true,
+        "active": 0
+      },
+      "result": {
+        "commit": "0682a458a080de5359913deda494533ba71911621718af4c3c7e212eed191bba",
+        "reference_rows": 2176,
+        "original_table_rows": {
+          "runs": 1,
+          "units": 2177,
+          "archives": 129,
+          "obs": 2176,
+          "requests": 4480,
+          "issued": 2176,
+          "conflicts": 0
+        },
+        "leases": 8,
+        "auths": 2,
+        "head": {
+          "index": 2176,
+          "digest": "70c4edc3b09c7cad85b0424f0555b8426029376856bb414c78b9406926bce6ee",
+          "state": "219220b48973addb30a2d962581b12c1178beebbe7ca5f0b75b7c4deec391972"
+        },
+        "token": {
+          "u": 2176,
+          "a": 2176,
+          "v": 4480,
+          "unit": "70c4edc3b09c7cad85b0424f0555b8426029376856bb414c78b9406926bce6ee",
+          "archive": "30573a2d059effbc32be1d8d0c1ba5bcad707ce013bf90b2485c0551281e22f9",
+          "locked": false
+        }
+      }
+    }
+  },
+  "negative": {},
+  "source_db_sha256": "a5e78b405bc3c2c98d0f97eb9fff9d0104e10e0b660e04ce04a5a98bdbfb8931",
+  "new_machine_advances": 0,
+  "scope": "fixed M5 history; real authority/worker; no live tail or new physics"
+}

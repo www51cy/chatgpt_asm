@@ -1,0 +1,808 @@
+{
+  "archive_phase_slot_ledger_and_terminal_match": true,
+  "bound_veto": "GatedPool._veto_gate",
+  "cut": {
+    "file": "checkpoint_next_000000634449.json",
+    "next_tick": 634449,
+    "sha256": "619d6b331e9e77b9f65d34a8632500bc791e7c1666ba449fa22bb6a72921a45c"
+  },
+  "cut_payload_sha256": "1e11298374e21c48172514344162da483abc23d01e2ab9dd542aa03ae1e32af7",
+  "gate_chain": [
+    "ExplorationEntryPool",
+    "CompletionEntryPool",
+    "ValidatedCopyLeases",
+    "DistributedGatePool",
+    "GatedPool"
+  ],
+  "head": "de069d4bcb63c4ff94be01f3d3d4d665f786444f",
+  "log_and_counter_source_accesses": {
+    "blocks": [
+      "ValidatedCopyLeases.__init__",
+      "ValidatedCopyLeases._gate_node"
+    ],
+    "generic_changed": [
+      "DistributedGatePool._gate_node",
+      "GatedPool.__init__",
+      "GatedPool._gate_node"
+    ],
+    "generic_program_changes": [
+      "DistributedGatePool._gate_node",
+      "GatedPool.__init__",
+      "GatedPool._gate_node"
+    ],
+    "generic_triggers": [
+      "DistributedGatePool._gate_node",
+      "GatedPool.__init__",
+      "GatedPool._gate_node"
+    ],
+    "generic_writes": [
+      "DistributedGatePool._gate_node",
+      "GatedPool.__init__",
+      "GatedPool._gate_node"
+    ],
+    "skipped_isa": [
+      "GatedPool.__init__",
+      "GatedPool._gate_node"
+    ]
+  },
+  "matched_native_fields_ticks": 2051,
+  "mro_fingerprints": {
+    "BootstrapPool": {
+      "module": "asm_core.bootstrap",
+      "source_sha256": "cd23b72941c149f921fc1fd1b0d8d194b0e88888fae7e241b23d5fd649ab1229"
+    },
+    "CombinedPool": {
+      "module": "asm_core._bootstrap.combined_trial",
+      "source_sha256": "350edcf0d7720dbff5de8be6851a86081af06ce5cc645cea630e96ca84eddc83"
+    },
+    "CompletionEntryPool": {
+      "module": "asm_core._bootstrap.completion_entry",
+      "source_sha256": "1e72bae1e46bcd7b50c0918d43683907b890c5a97b9e3c40fe70bbb21ee9380d"
+    },
+    "CyclicConstructionPool": {
+      "module": "asm_core._bootstrap.cyclic_construction",
+      "source_sha256": "f372ab34d123821964c467722a73dccc15ccd52bd79b07405e4f9fb3c11475ca"
+    },
+    "DataflowLeasePool": {
+      "module": "asm_core._bootstrap.dataflow_leases",
+      "source_sha256": "f9845b55be9b23f9529e4cc7a61364cceb00b0401ecb8e76534a0b3ef2db5892"
+    },
+    "DistributedGatePool": {
+      "module": "asm_core._bootstrap.distributed_gate",
+      "source_sha256": "5941efee825976a1e05b5c156fc13a18774048ccccb9ff12618158e7de6c6a17"
+    },
+    "DriftProbe": {
+      "module": "asm_core.experiments.uid5_han_joint_program_drift",
+      "source_sha256": "1d164830cbc6a67126cad294462d79c599b0b4b36db5b66a6b081bed579345c8"
+    },
+    "ExplorationEntryPool": {
+      "module": "asm_core._bootstrap.exploration_entry",
+      "source_sha256": "80fecfb3f831c986a60ca5ce45e6cbabf5aae7f3d46a87767e1bece2a2f5944d"
+    },
+    "FairPool": {
+      "module": "asm_core._bootstrap.fairpool",
+      "source_sha256": "3c6b2ce0ff7c26fd0db29254a0dbdd2f646baab4eced1e559a7d965ed212c1bd"
+    },
+    "FollowProbe": {
+      "module": "asm_core.experiments.uid7_han_early_seal_followthrough",
+      "source_sha256": "c876b039e96f3febe051e76ef5322799714694d75e2c802b6abab09e9f0fd0aa"
+    },
+    "GatedPool": {
+      "module": "asm_core._bootstrap.arms",
+      "source_sha256": "f2366d5400eb53d975e37441a113490f76fb2e5a5f6bf73849d7a0be24c0d503"
+    },
+    "LocalFlowPool": {
+      "module": "asm_core._bootstrap.local_flow",
+      "source_sha256": "e625e7a791e4367ef2340fe6a0e4451b250bde5b2db1764dc99ec2836673ee53"
+    },
+    "MutationRevivalPool": {
+      "module": "asm_core._bootstrap.mutation_revival",
+      "source_sha256": "2218a98976b061aca06605d741e2b529c63bfda1baa3a4eb8e42f8ce7e955df7"
+    },
+    "Pool": {
+      "module": "asm_core._bootstrap.pool",
+      "source_sha256": "a1a6ae870d3cb1ea9a25780c476e4b7c44230e6b19bdfc03e070f3856110fffc"
+    },
+    "Probe": {
+      "module": "asm_core.experiments.uid1_joint_seal_successor",
+      "source_sha256": "a05853950080c07df54f7b216437471c6c88fca69b8b8b274609a0ff321cf402"
+    },
+    "TraceCombined": {
+      "module": "asm_core._bootstrap.verify_transfer",
+      "source_sha256": "561761ea9fbf3dc75dc47ad8b5e3c24257f8eb2e791fcdb5207bc97af7a6acc7"
+    },
+    "ValidatedCopyLeases": {
+      "module": "asm_core._bootstrap.validated_copy_leases",
+      "source_sha256": "ff93c4c2e26f774ddcd21b867fa3d50a4324e1721d2c79358da8216b27f908e3"
+    }
+  },
+  "natural_pc3_actual_fetches": [
+    [
+      636395,
+      [
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    [
+      636395,
+      [
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    [
+      636395,
+      [
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    [
+      636395,
+      [
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    [
+      636406,
+      [
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    [
+      636406,
+      [
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    [
+      636406,
+      [
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    [
+      636406,
+      [
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    [
+      636417,
+      [
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    [
+      636417,
+      [
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    [
+      636417,
+      [
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    [
+      636417,
+      [
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    [
+      636428,
+      [
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    [
+      636428,
+      [
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    [
+      636428,
+      [
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    [
+      636428,
+      [
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ]
+  ],
+  "natural_pc3_execution_ticks": [
+    636395,
+    636406,
+    636417,
+    636428
+  ],
+  "observation_commit": "9840d5b1bd1c51920bd22b755e7669359ce001a1",
+  "original_endpoint": {
+    "cells_sha256": "f1873661a0f3a588b78944357eb85e20ef76e99f932a1e0834a5d09b2a799488",
+    "child": 43,
+    "generation": 33,
+    "parent": 42,
+    "program_sha256": "6df96962f44772130e6d42e596bdd3bf183ee38bf200544bb245e92c8e5bbb1e",
+    "slots": [
+      43,
+      42,
+      33,
+      [
+        2,
+        1,
+        1,
+        0,
+        0,
+        2,
+        1,
+        2,
+        1,
+        0,
+        1,
+        2,
+        1,
+        2,
+        1,
+        2,
+        2,
+        1,
+        0,
+        1,
+        2,
+        1,
+        1,
+        2,
+        0,
+        2,
+        1,
+        0,
+        2,
+        0,
+        2,
+        1,
+        2,
+        2,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        2,
+        2,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        2,
+        1,
+        2,
+        0,
+        2,
+        0,
+        2,
+        1,
+        0,
+        2,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        2,
+        1,
+        2,
+        0,
+        2,
+        1,
+        2,
+        0,
+        2,
+        0,
+        0,
+        0,
+        1,
+        2,
+        1,
+        1,
+        0,
+        2,
+        0,
+        1,
+        0,
+        2,
+        2,
+        1,
+        0,
+        1,
+        0
+      ],
+      636499,
+      true,
+      0,
+      0,
+      0,
+      -1,
+      false,
+      false
+    ],
+    "tick": 636499
+  },
+  "pc3_word_channels": [
+    {
+      "ledger": "blocks",
+      "ordinal": "54",
+      "record": "{\"address\":60,\"new\":2,\"old\":0,\"tick\":636391,\"uid\":42}",
+      "tick": "636391"
+    },
+    {
+      "ledger": "selfwrites_all",
+      "ordinal": "2129",
+      "record": "{\"band\":\"program\",\"changed\":0,\"new\":1,\"old\":1,\"pc\":4,\"ptr\":61,\"reg\":1,\"tick\":636396,\"writer\":42}",
+      "tick": "636396"
+    },
+    {
+      "ledger": "selfwrites_all",
+      "ordinal": "2130",
+      "record": "{\"band\":\"program\",\"changed\":0,\"new\":1,\"old\":1,\"pc\":5,\"ptr\":61,\"reg\":1,\"tick\":636397,\"writer\":42}",
+      "tick": "636397"
+    },
+    {
+      "ledger": "selfwrites_all",
+      "ordinal": "2138",
+      "record": "{\"band\":\"program\",\"changed\":0,\"new\":0,\"old\":0,\"pc\":4,\"ptr\":60,\"reg\":0,\"tick\":636429,\"writer\":42}",
+      "tick": "636429"
+    },
+    {
+      "ledger": "selfwrites_all",
+      "ordinal": "2139",
+      "record": "{\"band\":\"program\",\"changed\":0,\"new\":0,\"old\":0,\"pc\":5,\"ptr\":60,\"reg\":0,\"tick\":636430,\"writer\":42}",
+      "tick": "636430"
+    }
+  ],
+  "target_inside_gate": {
+    "arm": "S",
+    "before_node": [
+      42,
+      41,
+      32,
+      [
+        2,
+        2,
+        1,
+        0,
+        0,
+        1,
+        1,
+        2,
+        2,
+        2,
+        1,
+        2,
+        0,
+        1,
+        1,
+        2,
+        1,
+        0,
+        1,
+        2,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        2,
+        0,
+        2,
+        0,
+        2,
+        1,
+        1,
+        0,
+        2,
+        0,
+        1,
+        2,
+        2,
+        0,
+        2,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        2,
+        1,
+        2,
+        0,
+        2,
+        0,
+        2,
+        1,
+        0,
+        2,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        2,
+        1,
+        2,
+        0,
+        2,
+        1,
+        2,
+        0,
+        2,
+        0,
+        0,
+        0,
+        1,
+        2,
+        1,
+        1,
+        0,
+        2,
+        0,
+        1,
+        0,
+        2,
+        2,
+        1,
+        0,
+        1,
+        0
+      ],
+      620112,
+      true,
+      10,
+      0,
+      0,
+      43,
+      false,
+      false
+    ],
+    "child_node": [
+      43,
+      42,
+      33,
+      [
+        2,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        2,
+        0,
+        2,
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        1,
+        2,
+        0,
+        2,
+        1,
+        0,
+        2,
+        0,
+        2,
+        1,
+        2,
+        2,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        2,
+        2,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        2,
+        1,
+        2,
+        0,
+        2,
+        0,
+        2,
+        1,
+        0,
+        2,
+        1,
+        null,
+        1,
+        0,
+        1,
+        0,
+        2,
+        1,
+        2,
+        0,
+        2,
+        1,
+        2,
+        0,
+        2,
+        0,
+        0,
+        0,
+        1,
+        2,
+        1,
+        1,
+        0,
+        2,
+        0,
+        1,
+        0,
+        2,
+        2,
+        1,
+        0,
+        1,
+        0
+      ],
+      626638,
+      false,
+      0,
+      0,
+      0,
+      -1,
+      false,
+      false
+    ],
+    "counter_delta": {
+      "generic_changed": 0,
+      "generic_program_changes": 0,
+      "generic_triggers": 0,
+      "skipped_isa": 0
+    },
+    "gate_return": false,
+    "lease_set": [
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91
+    ],
+    "ledger_offsets": {
+      "blocks": 54,
+      "generic_writes": 1180
+    },
+    "native_records": {
+      "blocks": [
+        {
+          "address": 60,
+          "new": 2,
+          "old": 0,
+          "tick": 636391,
+          "uid": 42
+        }
+      ],
+      "generic_writes": []
+    },
+    "pair": [
+      42,
+      43
+    ],
+    "pending_holes": 1,
+    "query": [
+      {
+        "actual": [
+          42,
+          43
+        ],
+        "uid": 42
+      }
+    ],
+    "raw_inner_return_trit": 0,
+    "state48_sha256": "dd877df3c60a1e9dc94601ad08a84f04b13ada59fef10d68a97e48c8c0dedddf",
+    "tick": 636391,
+    "value_returned_to_outer_gate": 0,
+    "veto_calls": []
+  },
+  "write_channels": [
+    {
+      "ledger": "blocks",
+      "ordinal": "54",
+      "record": "{\"address\":60,\"new\":2,\"old\":0,\"tick\":636391,\"uid\":42}",
+      "tick": "636391"
+    },
+    {
+      "ledger": "selfwrites_all",
+      "ordinal": "2138",
+      "record": "{\"band\":\"program\",\"changed\":0,\"new\":0,\"old\":0,\"pc\":4,\"ptr\":60,\"reg\":0,\"tick\":636429,\"writer\":42}",
+      "tick": "636429"
+    },
+    {
+      "ledger": "selfwrites_all",
+      "ordinal": "2139",
+      "record": "{\"band\":\"program\",\"changed\":0,\"new\":0,\"old\":0,\"pc\":5,\"ptr\":60,\"reg\":0,\"tick\":636430,\"writer\":42}",
+      "tick": "636430"
+    }
+  ]
+}

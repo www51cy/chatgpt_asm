@@ -1,0 +1,66 @@
+{
+  "existing_reference_only": [
+    {
+      "sha256": "362440c0fd4a4a50ce1c187b4aa5046a08b60285ee7dff83fe71970ddafe810b",
+      "unit": 2241
+    },
+    {
+      "sha256": "c36189e196db8bf8cbc3a293bd9ae7c640ee66f7d83ae294f257df1ee977094d",
+      "unit": 2242
+    },
+    {
+      "sha256": "037b82c0e8b404a563c328dce9e80a4478750d6bd5360b139234e671432dbef2",
+      "unit": 2243
+    },
+    {
+      "sha256": "6f36b002d8c1b2bc9ab95f73e89c9fb2c840842461ae02354036da1a19c87d44",
+      "unit": 2244
+    }
+  ],
+  "initial": [
+    2240,
+    2227,
+    4610
+  ],
+  "negative": {
+    "-1": {
+      "error": "slice range",
+      "rejected": true
+    },
+    "6": {
+      "error": "slice range",
+      "rejected": true
+    },
+    "missing": {
+      "error": "NO_NEW_AUTHORIZATION",
+      "exit": 1,
+      "lock_created": false,
+      "work_created": false
+    },
+    "stopped": {
+      "error": "NO_NEW_AUTHORIZATION",
+      "exit": 1,
+      "lock_created": false,
+      "work_created": false
+    }
+  },
+  "new_advances": 0,
+  "new_authority_transactions": 0,
+  "new_reference": 0,
+  "planned_advances": 4,
+  "planned_final": [
+    2244,
+    2244,
+    4620
+  ],
+  "planned_slices": 6,
+  "planned_transactions": 10,
+  "positive_path_executed": false,
+  "preflight_byte_identical": true,
+  "readonly_peak_rss_kib": 160892,
+  "readonly_reopen_elapsed_s": 9.77,
+  "source_db_sha256": "eac170968250cd1f63e721b80dc5235000493d26e00441e94e673ebfe216dd53",
+  "source_files": 2359,
+  "source_unchanged": true,
+  "status": "CANDIDATE_WAIT_D"
+}

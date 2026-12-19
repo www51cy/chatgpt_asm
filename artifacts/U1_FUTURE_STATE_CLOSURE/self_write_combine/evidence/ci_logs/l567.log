@@ -1,0 +1,69 @@
+FROZEN.sha256: OK
+PROTOCOL.md: OK
+README.md: OK
+fixtures/worlds.json: OK
+frozen/D213_G1.py: OK
+frozen/asm_vm/__init__.py: OK
+frozen/asm_vm/arms.py: OK
+frozen/asm_vm/certificates.py: OK
+frozen/asm_vm/constants.py: OK
+frozen/asm_vm/fairpool.py: OK
+frozen/asm_vm/forecast.py: OK
+frozen/asm_vm/input_domain.py: OK
+frozen/asm_vm/isa.py: OK
+frozen/asm_vm/law.py: OK
+frozen/asm_vm/node.py: OK
+frozen/asm_vm/observations.py: OK
+frozen/asm_vm/observed.py: OK
+frozen/asm_vm/pool.py: OK
+frozen/asm_vm/prospective.py: OK
+frozen/asm_vm/reachability.py: OK
+frozen/asm_vm/state.py: OK
+frozen/asm_vm/world.py: OK
+run_l567.py: OK
+verify.py: OK
+profiles.py: OK
+checkpoint_l567.py: OK
+test_profiles.py: OK
+test_checkpoint_l567.py: OK
+E2D_CHECKPOINT_REPORT.md: OK
+results/verification.json: OK
+results/run.log: OK
+results/tests.log: OK
+frozen/D213_G1.py: OK
+frozen/asm_vm/__init__.py: OK
+frozen/asm_vm/arms.py: OK
+frozen/asm_vm/certificates.py: OK
+frozen/asm_vm/constants.py: OK
+frozen/asm_vm/fairpool.py: OK
+frozen/asm_vm/forecast.py: OK
+frozen/asm_vm/input_domain.py: OK
+frozen/asm_vm/isa.py: OK
+frozen/asm_vm/law.py: OK
+frozen/asm_vm/node.py: OK
+frozen/asm_vm/observations.py: OK
+frozen/asm_vm/observed.py: OK
+frozen/asm_vm/pool.py: OK
+frozen/asm_vm/prospective.py: OK
+frozen/asm_vm/reachability.py: OK
+frozen/asm_vm/state.py: OK
+frozen/asm_vm/world.py: OK
+{'id': 'D220-E0-04', 'ticks': 1745, 'births': 4, 'matrix_rows': 6211, 'dual_formula': True, 'historical': True, 'observer': True}
+{'id': 'D220-E1-04', 'ticks': 1417, 'births': 3, 'matrix_rows': 4233, 'dual_formula': True, 'historical': True, 'observer': True}
+{'id': 'D220-E2-10', 'ticks': 1417, 'births': 3, 'matrix_rows': 4233, 'dual_formula': True, 'historical': True, 'observer': True}
+{'id': 'D222-E0-05', 'ticks': 1699, 'births': 3, 'matrix_rows': 4800, 'dual_formula': True, 'historical': True, 'observer': True}
+{'id': 'D222-E1-11', 'ticks': 1699, 'births': 3, 'matrix_rows': 4800, 'dual_formula': True, 'historical': True, 'observer': True}
+PASS 5
+test_l567_checkpoint_is_explicitly_blocked (test_profiles.ProfileRegistryTests.test_l567_checkpoint_is_explicitly_blocked) ... ok
+test_l567_exact_profile_resolves (test_profiles.ProfileRegistryTests.test_l567_exact_profile_resolves) ... ok
+test_no_cross_base_fallback (test_profiles.ProfileRegistryTests.test_no_cross_base_fallback) ... ok
+test_u1_verification_is_not_misrepresented_as_run (test_profiles.ProfileRegistryTests.test_u1_verification_is_not_misrepresented_as_run) ... ok
+test_birth_and_ttl_boundary_resume_full_state (test_checkpoint_l567.L567CheckpointTests.test_birth_and_ttl_boundary_resume_full_state) ... ok
+test_input_mismatch_rejected (test_checkpoint_l567.L567CheckpointTests.test_input_mismatch_rejected) ... ok
+test_mid_tick_rejected (test_checkpoint_l567.L567CheckpointTests.test_mid_tick_rejected) ... ok
+test_tamper_rejected (test_checkpoint_l567.L567CheckpointTests.test_tamper_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 52.129s
+
+OK

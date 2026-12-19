@@ -1,0 +1,72 @@
+name: Section 155 one-shot productive organization run
+
+on:
+  push:
+    branches:
+      - engineering/e1-e2-u1-matrix-contract
+
+permissions:
+  contents: write
+
+jobs:
+  run155:
+    if: contains(github.event.head_commit.message, '[run155]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Checkout preregistered commit
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+          fetch-depth: 1
+
+      - name: Set exact Python runtime
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13.5"
+
+      - name: Verify preregistered source identities
+        run: |
+          set -euo pipefail
+          test "$(git hash-object engineering/candidates/u1_recursive_delivery.py)" = "cbc1b7be4a32265345d8c2753a63b290381b0594"
+          test "$(git hash-object artifacts/U1_FUTURE_STATE_CLOSURE/recursive_delivery_work/run155.py)" = "5a5ad4cca1ee279e43019d2a1401e5de03cabb3a"
+          test "$(git hash-object artifacts/U1_FUTURE_STATE_CLOSURE/recursive_delivery_work/verify155.py)" = "f8f22fe6a3a34dcfd086e0e6a27d4f60b77cb9f3"
+          test "$(git hash-object artifacts/U1_FUTURE_STATE_CLOSURE/recursive_delivery_work/protocol155.json)" = "5f8983de0179251f91dc02505ddf6329afe918dc"
+
+      - name: Zero-step preflight
+        env:
+          PYTHONPATH: .:engineering/interfaces:bases/U1/G14J/source
+        run: python -B artifacts/U1_FUTURE_STATE_CLOSURE/recursive_delivery_work/run155.py --preflight
+
+      - name: Execute the single authorized candidate arm
+        env:
+          PYTHONPATH: .:engineering/interfaces:bases/U1/G14J/source
+        run: python -B artifacts/U1_FUTURE_STATE_CLOSURE/recursive_delivery_work/run155.py
+
+      - name: Verify raw records and classify outcome without new steps
+        env:
+          PYTHONPATH: .:engineering/interfaces:bases/U1/G14J/source
+          SECTION155_PREREG_COMMIT: ${{ github.sha }}
+        run: |
+          python -B artifacts/U1_FUTURE_STATE_CLOSURE/recursive_delivery_work/verify155.py > artifacts/U1_FUTURE_STATE_CLOSURE/recursive_delivery_work/evidence155.json
+          cat artifacts/U1_FUTURE_STATE_CLOSURE/recursive_delivery_work/evidence155.json
+
+      - name: Upload immutable run artifact before repository writeback
+        uses: actions/upload-artifact@v4
+        with:
+          name: section155-${{ github.sha }}
+          if-no-files-found: error
+          retention-days: 30
+          path: |
+            artifacts/U1_FUTURE_STATE_CLOSURE/recursive_delivery_work/run155
+            artifacts/U1_FUTURE_STATE_CLOSURE/recursive_delivery_work/evidence155.json
+
+      - name: Commit raw evidence back to the research branch
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add artifacts/U1_FUTURE_STATE_CLOSURE/recursive_delivery_work/run155
+          git add artifacts/U1_FUTURE_STATE_CLOSURE/recursive_delivery_work/evidence155.json
+          git commit -m "§155 raw: one-shot recursive delivery work result [skip ci]"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

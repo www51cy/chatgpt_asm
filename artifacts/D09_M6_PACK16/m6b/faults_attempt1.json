@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "tests": {
+    "missing_group_recover": "FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/m6b/fault/packs/group-00.pack'",
+    "tampered_group_recover": "Invalid: sealed content mismatch",
+    "live_same_bytes_replacement_receipt": "ValueError: lease/path identity",
+    "loose_history_not_admitted": "AssertionError: loose history or spool prohibited",
+    "write_open_blocked": "[Errno 11] Resource temporarily unavailable: '/mnt/data/m6b/fault/packs/group-00.pack'",
+    "kernel_lease_break_receipt": "ValueError: lease/path identity"
+  },
+  "authority_unchanged": true,
+  "advance_calls": 0
+}

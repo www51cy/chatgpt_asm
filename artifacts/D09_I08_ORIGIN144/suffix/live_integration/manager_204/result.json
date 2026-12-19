@@ -1,0 +1,209 @@
+{
+  "byte_equal": [
+    "ledger.db",
+    "group-08.pack",
+    "operations.jsonl"
+  ],
+  "confirm_observe_percent": 62.84420070162347,
+  "faster_ticks": 12,
+  "final": {
+    "a": 2448,
+    "archive": "395b8d6c52ff70f8049408c43f177af81bc1ed9e37269f50c97ef5de0e27600d",
+    "locked": false,
+    "u": 2448,
+    "unit": "9af729c8b918b137bceed1ba5e33d15e2a2f2d953a76bdbacf6a2a29d4f68331",
+    "v": 5040
+  },
+  "op_samples": {
+    "advance": {
+      "calls": 204,
+      "driver_cpu_ns": 6539214321,
+      "rchar": 58259602,
+      "read_bytes": 0,
+      "wall_ns": 11920048614,
+      "wchar": 29553994,
+      "write_bytes": 0
+    },
+    "confirmArchive": {
+      "calls": 12,
+      "driver_cpu_ns": 349535215,
+      "rchar": 1660462,
+      "read_bytes": 0,
+      "wall_ns": 349978470,
+      "wchar": 535176,
+      "write_bytes": 0
+    },
+    "confirmUnit": {
+      "calls": 204,
+      "driver_cpu_ns": 314653090847,
+      "rchar": 46670657706,
+      "read_bytes": 0,
+      "wall_ns": 314732143514,
+      "wchar": 9139048,
+      "write_bytes": 0
+    },
+    "finish": {
+      "calls": 1,
+      "driver_cpu_ns": 4500399,
+      "rchar": 2699,
+      "read_bytes": 0,
+      "wall_ns": 4500291,
+      "wchar": 0,
+      "write_bytes": 0
+    },
+    "observe": {
+      "calls": 204,
+      "driver_cpu_ns": 318435575820,
+      "rchar": 46781604892,
+      "read_bytes": 0,
+      "wall_ns": 318523048256,
+      "wchar": 13385984,
+      "write_bytes": 0
+    },
+    "packSegment": {
+      "calls": 12,
+      "driver_cpu_ns": 362704256,
+      "rchar": 1212466,
+      "read_bytes": 0,
+      "wall_ns": 363050430,
+      "wchar": 42951,
+      "write_bytes": 0
+    },
+    "publish": {
+      "calls": 1,
+      "driver_cpu_ns": 9456587585,
+      "rchar": 840466141,
+      "read_bytes": 0,
+      "wall_ns": 10946818843,
+      "wchar": 34617164,
+      "write_bytes": 0
+    },
+    "reclaim": {
+      "calls": 12,
+      "driver_cpu_ns": 269342265,
+      "rchar": 1259500,
+      "read_bytes": 0,
+      "wall_ns": 269376986,
+      "wchar": 0,
+      "write_bytes": 0
+    }
+  },
+  "other_ns": 265573091783,
+  "pair_rchar": 93452262598,
+  "paired_advances": 204,
+  "recover_ns": 84976859149,
+  "recovered_from_pack": 76,
+  "speedup": 3.3684097116223146,
+  "subject": "a7b06d646aadf4eec407b094bda6c9483451e785",
+  "ticks": [
+    {
+      "base_ns": 188460006106,
+      "leases": 103,
+      "other_ns": 21716147346,
+      "pair_ns": 46915192660,
+      "recover_ns": 6688133463,
+      "tick": 133,
+      "v2_ns": 76347290140
+    },
+    {
+      "base_ns": 206295725886,
+      "leases": 122,
+      "other_ns": 21216670457,
+      "pair_ns": 48035682262,
+      "recover_ns": 6742612093,
+      "tick": 134,
+      "v2_ns": 77030144039
+    },
+    {
+      "base_ns": 221294517237,
+      "leases": 141,
+      "other_ns": 21455506240,
+      "pair_ns": 49189664553,
+      "recover_ns": 6826801117,
+      "tick": 135,
+      "v2_ns": 78542179821
+    },
+    {
+      "base_ns": 240158244041,
+      "leases": 160,
+      "other_ns": 21797183434,
+      "pair_ns": 49997536101,
+      "recover_ns": 6849353248,
+      "tick": 136,
+      "v2_ns": 79722194051
+    },
+    {
+      "base_ns": 255168796697,
+      "leases": 179,
+      "other_ns": 21731981489,
+      "pair_ns": 51148063070,
+      "recover_ns": 6956440180,
+      "tick": 137,
+      "v2_ns": 80886304936
+    },
+    {
+      "base_ns": 273050745897,
+      "leases": 198,
+      "other_ns": 22045664769,
+      "pair_ns": 52277429514,
+      "recover_ns": 7017371961,
+      "tick": 138,
+      "v2_ns": 82409869610
+    },
+    {
+      "base_ns": 291016290207,
+      "leases": 217,
+      "other_ns": 22219907471,
+      "pair_ns": 53267640567,
+      "recover_ns": 7081064697,
+      "tick": 139,
+      "v2_ns": 83639630947
+    },
+    {
+      "base_ns": 308079226187,
+      "leases": 236,
+      "other_ns": 22351466647,
+      "pair_ns": 54587381444,
+      "recover_ns": 7162798864,
+      "tick": 140,
+      "v2_ns": 85202467011
+    },
+    {
+      "base_ns": 323709155342,
+      "leases": 255,
+      "other_ns": 22786809642,
+      "pair_ns": 55424887693,
+      "recover_ns": 7243404554,
+      "tick": 141,
+      "v2_ns": 86524934816
+    },
+    {
+      "base_ns": 340273186603,
+      "leases": 274,
+      "other_ns": 22872926002,
+      "pair_ns": 56294324661,
+      "recover_ns": 7352884036,
+      "tick": 142,
+      "v2_ns": 87622527199
+    },
+    {
+      "base_ns": 362298774044,
+      "leases": 293,
+      "other_ns": 23026178592,
+      "pair_ns": 57744368756,
+      "recover_ns": 7504532850,
+      "tick": 143,
+      "v2_ns": 89392767944
+    },
+    {
+      "base_ns": 384403411542,
+      "leases": 9,
+      "other_ns": 22352649694,
+      "pair_ns": 58373020489,
+      "recover_ns": 7551462086,
+      "tick": 144,
+      "v2_ns": 100338605822
+    }
+  ],
+  "wall_drop_percent": 70.31240004594412
+}

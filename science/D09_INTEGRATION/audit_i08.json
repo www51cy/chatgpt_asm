@@ -1,0 +1,157 @@
+{
+  "input": "a35e1d93ba3bff598480004eee5df6d875c67663",
+  "runs": {
+    "d3-sham": {
+      "db": "3e11a51a7a89cd4107a4df9d0293db9134997bb5c6d8deaf2a5cc1c2b8eb9b62",
+      "segments": 2,
+      "observations": 7,
+      "early": [
+        [
+          "configure",
+          0,
+          "READY"
+        ],
+        [
+          "recover",
+          0,
+          "wrong root"
+        ],
+        [
+          "recover",
+          0,
+          "PRESERVED_STAGE"
+        ],
+        [
+          "advance",
+          1,
+          "stopped PRESERVED_STAGE"
+        ],
+        [
+          "advance",
+          1,
+          "PENDING_CONFIRM"
+        ],
+        [
+          "confirmUnit",
+          1,
+          "issued unit"
+        ],
+        [
+          "confirmUnit",
+          1,
+          "OBSERVATION_INCOMPLETE"
+        ],
+        [
+          "advance",
+          2,
+          "stopped OBSERVATION_INCOMPLETE"
+        ],
+        [
+          "observe",
+          1,
+          "READY"
+        ],
+        [
+          "observe",
+          1,
+          "CONFLICT"
+        ],
+        [
+          "observe",
+          1,
+          "CONFLICT"
+        ],
+        [
+          "confirmUnit",
+          1,
+          "CONFLICT"
+        ],
+        [
+          "advance",
+          2,
+          "stopped CONFLICT"
+        ]
+      ],
+      "gzip": {
+        "000000000001-000000000004.jsonl.gz": "f3aa1cf20d2c906740896f977f85beff05f0dc2b776de1a7389a23803d911e81",
+        "000000000005-000000000007.jsonl.gz": "03bb977995b531f67fe7fd329ae7ef5e9edca2ae18d662b542eaebd303803259"
+      }
+    },
+    "d3-cf": {
+      "db": "cd3b00c1fcf11eea5b16843068861c10d41740744bfa50754a892eb6d844bbf9",
+      "segments": 2,
+      "observations": 7,
+      "early": [
+        [
+          "configure",
+          0,
+          "READY"
+        ],
+        [
+          "recover",
+          0,
+          "wrong root"
+        ],
+        [
+          "recover",
+          0,
+          "PRESERVED_STAGE"
+        ],
+        [
+          "advance",
+          1,
+          "stopped PRESERVED_STAGE"
+        ],
+        [
+          "advance",
+          1,
+          "PENDING_CONFIRM"
+        ],
+        [
+          "confirmUnit",
+          1,
+          "issued unit"
+        ],
+        [
+          "confirmUnit",
+          1,
+          "OBSERVATION_INCOMPLETE"
+        ],
+        [
+          "advance",
+          2,
+          "stopped OBSERVATION_INCOMPLETE"
+        ],
+        [
+          "observe",
+          1,
+          "READY"
+        ],
+        [
+          "observe",
+          1,
+          "CONFLICT"
+        ],
+        [
+          "observe",
+          1,
+          "CONFLICT"
+        ],
+        [
+          "confirmUnit",
+          1,
+          "CONFLICT"
+        ],
+        [
+          "advance",
+          2,
+          "stopped CONFLICT"
+        ]
+      ],
+      "gzip": {
+        "000000000001-000000000004.jsonl.gz": "69878570c9cf5cdbe07cef6db1b3025ddb57bf94b14f89a4835e8dd7b89a7961",
+        "000000000005-000000000007.jsonl.gz": "172ea04398f3671c96334dbc180cf9200e9d90c96368b5af64502f42e9498ce6"
+      }
+    }
+  }
+}

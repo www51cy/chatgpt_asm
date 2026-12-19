@@ -1,0 +1,43 @@
+test_check_binding_matching_and_missing (test_wn1_v2.BindingTests.test_check_binding_matching_and_missing) ... ok
+test_missing_prereg_blocks (test_wn1_v2.BindingTests.test_missing_prereg_blocks) ... ok
+test_frozen_constants (test_wn1_v2.ConstantsTests.test_frozen_constants) ... ok
+test_static_identity_tape_and_mirror (test_wn1_v2.ConstantsTests.test_static_identity_tape_and_mirror) ... ok
+test_cap_reached (test_wn1_v2.ExecuteTests.test_cap_reached) ... ok
+test_duplicate_start_refused (test_wn1_v2.ExecuteTests.test_duplicate_start_refused) ... ok
+test_evidence_breakage_stops_nonzero (test_wn1_v2.ExecuteTests.test_evidence_breakage_stops_nonzero) ... ok
+test_exception_preserves_partial_first_reason (test_wn1_v2.ExecuteTests.test_exception_preserves_partial_first_reason) ... ok
+test_file_size_ceiling_enforced (test_wn1_v2.ExecuteTests.test_file_size_ceiling_enforced) ... ok
+test_incremental_store_replays_final_boundary (test_wn1_v2.ExecuteTests.test_incremental_store_replays_final_boundary) ... ok
+test_no_live_stops_without_step (test_wn1_v2.ExecuteTests.test_no_live_stops_without_step) ... ok
+test_normal_run_writes_typed_evidence (test_wn1_v2.ExecuteTests.test_normal_run_writes_typed_evidence) ... ok
+test_blob_mismatch_blocks (test_wn1_v2.GateTests.test_blob_mismatch_blocks) ... ok
+test_dirty_worktree_blocks (test_wn1_v2.GateTests.test_dirty_worktree_blocks) ... ok
+test_empty_binding_blocks (test_wn1_v2.GateTests.test_empty_binding_blocks) ... ok
+test_extra_file_blocks (test_wn1_v2.GateTests.test_extra_file_blocks) ... ok
+test_missing_file_blocks (test_wn1_v2.GateTests.test_missing_file_blocks) ... ok
+test_missing_gate_blocks (test_wn1_v2.GateTests.test_missing_gate_blocks) ... ok
+test_non_ancestor_blocks (test_wn1_v2.GateTests.test_non_ancestor_blocks) ... ok
+test_raw_mismatch_blocks (test_wn1_v2.GateTests.test_raw_mismatch_blocks) ... ok
+test_valid_gate_passes (test_wn1_v2.GateTests.test_valid_gate_passes) ... ok
+test_wrong_verdict_blocks (test_wn1_v2.GateTests.test_wrong_verdict_blocks) ... ok
+test_capacity_exceeded_raises (test_wn1_v2.GuardTests.test_capacity_exceeded_raises) ... ok
+test_clean_pool_passes (test_wn1_v2.GuardTests.test_clean_pool_passes) ... ok
+test_cursor_mismatch_raises (test_wn1_v2.GuardTests.test_cursor_mismatch_raises) ... ok
+test_duplicate_birth_uid_raises (test_wn1_v2.GuardTests.test_duplicate_birth_uid_raises) ... ok
+test_duplicate_trace_uid_raises (test_wn1_v2.GuardTests.test_duplicate_trace_uid_raises) ... ok
+test_illegal_trit_raises (test_wn1_v2.GuardTests.test_illegal_trit_raises) ... ok
+test_live_with_none_raises (test_wn1_v2.GuardTests.test_live_with_none_raises) ... ok
+test_missing_list_stream_raises (test_wn1_v2.GuardTests.test_missing_list_stream_raises) ... ok
+test_mistyped_relation_raises (test_wn1_v2.GuardTests.test_mistyped_relation_raises) ... ok
+test_rejects_bool_and_gaps (test_wn1_v2.LedgerTests.test_rejects_bool_and_gaps) ... ok
+test_reopen_with_records_refused (test_wn1_v2.LedgerTests.test_reopen_with_records_refused) ... ok
+test_module_top_level_has_no_engine_import (test_wn1_v2.NoEngineTests.test_module_top_level_has_no_engine_import) ... ok
+test_no_engine_module_loaded (test_wn1_v2.NoEngineTests.test_no_engine_module_loaded) ... ok
+test_driver_writes_relation_add_rows (test_wn1_v2.RelationTypedCaptureTests.test_driver_writes_relation_add_rows) ... ok
+test_typed_relations_are_not_null (test_wn1_v2.RelationTypedCaptureTests.test_typed_relations_are_not_null) ... ok
+test_duplicate_start_rejected (test_wn1_v2.StartMarkerTests.test_duplicate_start_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 38 tests in 0.196s
+
+OK

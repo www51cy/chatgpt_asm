@@ -1,0 +1,235 @@
+{
+  "actual_step_function": "asm_core.state:candidate_step",
+  "allocations": [
+    [
+      "ALLOC",
+      27326,
+      9,
+      11
+    ],
+    [
+      "ALLOC",
+      33255,
+      10,
+      12
+    ],
+    [
+      "ALLOC",
+      67568,
+      11,
+      13
+    ]
+  ],
+  "births": [
+    {
+      "birth": [
+        "BIRTH",
+        32624,
+        9,
+        11,
+        10
+      ],
+      "program_same_address": 0,
+      "program_source_backed": 44
+    }
+  ],
+  "done": 42242,
+  "exchange_events": [],
+  "first_end_tick_with_room": 27318,
+  "first_new_grant_advance": null,
+  "halt_reclaims": [
+    [
+      "RECLAIM",
+      27318,
+      8
+    ],
+    [
+      "RECLAIM",
+      33158,
+      9
+    ]
+  ],
+  "last": 68487,
+  "new_grant_advance_count": 0,
+  "new_grants": [
+    {
+      "destination": 61,
+      "kind": "grant",
+      "origin": "final_cross_program_relation",
+      "producer": 9,
+      "relation_tick": 32377,
+      "source": 2,
+      "state_cost": "one stride token",
+      "stride": 59,
+      "tick": 32624,
+      "uid": 11
+    }
+  ],
+  "old_grant": {
+    "destination": 53,
+    "kind": "grant",
+    "origin": "final_cross_program_relation",
+    "producer": 9,
+    "relation_tick": 26177,
+    "source": 6,
+    "state_cost": "one stride token",
+    "stride": 47,
+    "tick": 26182,
+    "uid": 10
+  },
+  "old_grant_actual_allocations": [
+    [
+      33255,
+      12
+    ]
+  ],
+  "old_grant_advance_count": 21,
+  "old_grant_childless_write_expressions": 136,
+  "old_grant_distinct_addresses_by_child": [
+    {
+      "cells": 21,
+      "child": 12
+    }
+  ],
+  "old_grant_first_advance_at_inherited_pc": {
+    "address": 78,
+    "kind": "advance",
+    "pair": [
+      10,
+      12
+    ],
+    "program_write": true,
+    "source": {
+      "op": 6,
+      "pc": 1,
+      "ptr": 25,
+      "tick": 34049,
+      "value": 2
+    },
+    "stride": 47,
+    "target": 33,
+    "tick": 34051,
+    "work": "one bounded pointer relation update"
+  },
+  "old_grant_first_advance_word": [
+    0,
+    2,
+    1,
+    1
+  ],
+  "old_grant_full_refusals": 144,
+  "old_grant_inherited_writer_pc": 3,
+  "old_grant_production_births": [],
+  "old_grant_writer_at_allocation": [
+    0,
+    7
+  ],
+  "peak_resident": 3,
+  "peak_slots": 3,
+  "previous_checkpoint": "70757bf01cd1073eeeb44666e5501daf618238bdd643d9bb54aaaee391f805fa",
+  "raw_checks": 7,
+  "stop": "TAPE_COMPLETE",
+  "transactions": [
+    {
+      "actual_child_writes": 659,
+      "allocation": 27326,
+      "end_content_filled": 48,
+      "end_program_filled": 44,
+      "first_advance": {
+        "address": 20,
+        "kind": "advance",
+        "pair": [
+          9,
+          11
+        ],
+        "program_write": false,
+        "source": {
+          "op": 6,
+          "pc": 9,
+          "ptr": 43,
+          "tick": 27330,
+          "value": 1
+        },
+        "stride": 51,
+        "target": 71,
+        "tick": 27332,
+        "work": "one bounded pointer relation update"
+      },
+      "pair": [
+        9,
+        11
+      ],
+      "scoped_advances": 650,
+      "scoped_distinct_cells": 92,
+      "scoped_pcs": {
+        "0": 209,
+        "3": 17,
+        "6": 55,
+        "7": 1,
+        "9": 368
+      }
+    },
+    {
+      "actual_child_writes": 25,
+      "allocation": 33255,
+      "end_content_filled": 13,
+      "end_program_filled": 11,
+      "first_advance": {
+        "address": 90,
+        "kind": "advance",
+        "pair": [
+          10,
+          12
+        ],
+        "program_write": true,
+        "source": {
+          "op": 6,
+          "pc": 4,
+          "ptr": 89,
+          "tick": 33256,
+          "value": 0
+        },
+        "stride": 47,
+        "target": 45,
+        "tick": 33259,
+        "work": "one bounded pointer relation update"
+      },
+      "pair": [
+        10,
+        12
+      ],
+      "scoped_advances": 21,
+      "scoped_distinct_cells": 21,
+      "scoped_pcs": {
+        "0": 5,
+        "3": 6,
+        "4": 1,
+        "6": 2,
+        "7": 7
+      }
+    },
+    {
+      "actual_child_writes": 0,
+      "allocation": 67568,
+      "end_content_filled": 0,
+      "end_program_filled": 0,
+      "first_advance": null,
+      "pair": [
+        11,
+        13
+      ],
+      "scoped_advances": 0,
+      "scoped_distinct_cells": 0,
+      "scoped_pcs": {}
+    }
+  ],
+  "ttl_removals": [
+    [
+      66182,
+      10,
+      10,
+      1,
+      1
+    ]
+  ]
+}

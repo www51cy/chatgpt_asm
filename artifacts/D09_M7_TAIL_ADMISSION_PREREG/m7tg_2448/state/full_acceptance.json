@@ -1,0 +1,77 @@
+{
+  "db_counts": {
+    "archives": 145,
+    "conflicts": 0,
+    "issued": 2448,
+    "obs": 2448,
+    "publication": 2,
+    "publication_base": 1,
+    "requests": 5040,
+    "units": 2449
+  },
+  "db_integrity": "ok",
+  "db_sha256": "b0570b4d68f911ec46cf58b32500d915a753278cf1cef3576a76dd7a17be5b69",
+  "elapsed_s": 21.162386894226074,
+  "micro_actions": {
+    "negative": [
+      "wrong_unit_even_with_new_digest",
+      "altered_access_even_with_new_digest"
+    ],
+    "observations_verified": 204,
+    "total_links": 1200,
+    "total_ports": 26187,
+    "total_words": 529888
+  },
+  "old_rows_subset_all_tables": true,
+  "original_inventory_dirs": 11,
+  "original_inventory_files": 2515,
+  "original_scene_unchanged": true,
+  "publication": [
+    {
+      "digest": "0682a458a080de5359913deda494533ba71911621718af4c3c7e212eed191bba",
+      "g": 7
+    },
+    {
+      "digest": "6d474ed24b26bab8d9508ed2d236d09b0aa8bfa8f2939d8457b4afab28cbe4fa",
+      "g": 8
+    }
+  ],
+  "reopen": {
+    "D_equals_U": true,
+    "O_of_U": true,
+    "advance_worker_calls": 0,
+    "copy_unchanged": true,
+    "head": {
+      "digest": "9af729c8b918b137bceed1ba5e33d15e2a2f2d953a76bdbacf6a2a29d4f68331",
+      "index": 2448,
+      "state": "758521de23b4865ecf3ecbc799fb4779c02bd0864047dc36caab3d91abe744a2"
+    },
+    "history_rows": 2448,
+    "negative": {
+      "advance": "bounded index",
+      "confirmUnit": "bounded index",
+      "observe": "bounded index",
+      "packSegment": "bounded index",
+      "publish": "NO_PUBLICATION_AUTHORIZATION"
+    },
+    "new_advances": 0,
+    "new_authority_transactions": 0,
+    "requests": 5040,
+    "spool_empty": true,
+    "status": "BUDGET_END",
+    "token": {
+      "a": 2448,
+      "archive": "395b8d6c52ff70f8049408c43f177af81bc1ed9e37269f50c97ef5de0e27600d",
+      "locked": false,
+      "u": 2448,
+      "unit": "9af729c8b918b137bceed1ba5e33d15e2a2f2d953a76bdbacf6a2a29d4f68331",
+      "v": 5040
+    },
+    "worker_startup_calls": 146
+  },
+  "runs": {
+    "a": 2448,
+    "rev": 5040,
+    "u": 2448
+  }
+}

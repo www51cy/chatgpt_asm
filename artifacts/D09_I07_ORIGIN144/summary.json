@@ -1,0 +1,132 @@
+{
+  "actual_allocations": [
+    {
+      "alloc": [
+        "D04-origin-200-v1",
+        "a13d7ab292472a052714c68fcac44728dc0649da00778eabc036463579219636",
+        14,
+        "930f6c17e93e235a4928debc45c3bd9fef9b8d833c23747e169f1af0b750988a",
+        1
+      ],
+      "complete_empty_production": false,
+      "fetch": null,
+      "handle": [
+        1,
+        1
+      ],
+      "initial_holes": 92,
+      "owner": [
+        0,
+        1
+      ],
+      "owner_first_fill_count": 0,
+      "release": null,
+      "seal": null,
+      "terminal_holes": 92,
+      "terminal_status": 1
+    }
+  ],
+  "actual_counts": {
+    "ALLOC": 1,
+    "FETCH": 144,
+    "FETCH_ALLOC_advance": 1,
+    "FETCH_ALLOC_refuse": 143,
+    "GATE": 144,
+    "INPUT": 144
+  },
+  "actual_units": 2448,
+  "control_resource_coverage": "OPEN",
+  "fixtures": [
+    {
+      "complete_empty_production": 0,
+      "natural_production": 0,
+      "run": "delivery-211",
+      "seal_fetch": 1,
+      "units": 187
+    },
+    {
+      "complete_empty_production": 0,
+      "natural_production": 0,
+      "run": "delivery-201",
+      "seal_fetch": 1,
+      "units": 187
+    },
+    {
+      "complete_empty_production": 0,
+      "natural_production": 0,
+      "run": "delivery-111",
+      "seal_fetch": 1,
+      "units": 187
+    },
+    {
+      "complete_empty_production": 0,
+      "natural_production": 0,
+      "run": "delivery-101",
+      "seal_fetch": 1,
+      "units": 187
+    },
+    {
+      "complete_empty_production": 0,
+      "natural_production": 0,
+      "run": "delivery-210",
+      "seal_fetch": 0,
+      "units": 187
+    }
+  ],
+  "function": "OPEN",
+  "gate_versions": [
+    {
+      "cell": 49,
+      "handle": [
+        0,
+        1
+      ],
+      "observed_material_reads": [],
+      "old": 0,
+      "ref": [
+        "D04-origin-200-v1",
+        "a13d7ab292472a052714c68fcac44728dc0649da00778eabc036463579219636",
+        538,
+        "079beb077ecc5d81d64fd1d43aad48c2109db396e73d7bac24f046ce9253f91e",
+        0
+      ],
+      "replaced_by": [],
+      "scope": "MATERIAL_ONLY",
+      "value": 1,
+      "version": "u:538:0"
+    },
+    {
+      "cell": 33,
+      "handle": [
+        0,
+        1
+      ],
+      "observed_material_reads": [],
+      "old": 0,
+      "ref": [
+        "D04-origin-200-v1",
+        "a13d7ab292472a052714c68fcac44728dc0649da00778eabc036463579219636",
+        2102,
+        "5f0e9e467bc4d22fda11b0949fba39b19382a1f55291b1e049b241bedb4e3d5c",
+        0
+      ],
+      "replaced_by": [
+        "u:2113:0:33"
+      ],
+      "scope": "MATERIAL_ONLY",
+      "value": 1,
+      "version": "u:2102:0"
+    }
+  ],
+  "material_sha256": "e39dbb29b85b10b119a56397e5fce56168b1409612b55dc32b876923a8fe7e54",
+  "missing_seal_rejected": true,
+  "new_advances": 0,
+  "new_authority_transactions": 0,
+  "new_reference": 0,
+  "program_sha256": "17bd43101267c1cc37306672cb5b41baebcc66dfc5dc1e5dd74d4a7d63cb59ca",
+  "recursive": "OPEN",
+  "repeat_byte_identical": true,
+  "result_bytes": 222718,
+  "result_sha256": "a05824d91e577e52fb2cd8a9c9b38b443f92f71b881235e797b7931c27edefe3",
+  "source_commit": "7e3fd17804c12d8a29a6ead1946cd4d2f1a0e3a2"
+}

@@ -1,0 +1,2 @@
+# §69 RESULT-RELAY — CLOSED / RETENTION_NEGATIVE
+A final [decision](MANAGER_69.md), [A actual summary recomputation](evidence/manager69.json), [Codex natural run](RESULT68.md), [C](../../../science/RESULT_RELAY/NATURAL_68_C.md), [D](../../../science/RESULT_RELAY/NATURAL_68_D.md). Local relay/gate positive, production retention negative. No upgrade or rerun; remaining budget cancelled. Current A only, selective retention construction research, no new machine steps authorized. Frozen U1 unchanged, 9b/10 unproved.

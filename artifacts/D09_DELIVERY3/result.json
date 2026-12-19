@@ -1,0 +1,460 @@
+{
+  "scope": "SYNTHETIC_ONLY",
+  "runs": [
+    {
+      "name": "dense-word",
+      "kind": "REPLAY_DERIVED",
+      "root": "c7776520bdfeb393827ee0c638520ad5658cf68a8b8ac2aa2aacbe99a70bd6cf",
+      "head": {
+        "index": 1217,
+        "digest": "b7518b4001c4a0b92168e7d4ec3fe3f3766a3f4815cd26c0d7544ad7511e2f05",
+        "state": "af93124acd712d7ed0d7872f877ad1feb49066fd289dcabd4bf31aeab2e08d71"
+      },
+      "events": {
+        "INPUT": 243,
+        "GATE": 243,
+        "FETCH": 243
+      },
+      "versionCheck": {
+        "run": "dense-word",
+        "units": 1217,
+        "compared": 27207252,
+        "counts": {
+          "ROOT": 22356,
+          "INPUT_ATTEMPT": 11664,
+          "INPUT_COMMIT": 11664,
+          "same_commit": 6075,
+          "GATE_READ": 11664,
+          "consumed_event_version": 11664,
+          "FETCH": 972
+        },
+        "sealed_fetch": []
+      },
+      "observed": [
+        {
+          "index": 1,
+          "phase": "ADMIT",
+          "cost": 13,
+          "actions": 252,
+          "peak": 30,
+          "words": 88,
+          "ports": 3,
+          "links": 0
+        },
+        {
+          "index": 2,
+          "phase": "SNAPSHOT",
+          "cost": 12,
+          "actions": 264,
+          "peak": 31,
+          "words": 89,
+          "ports": 5,
+          "links": 0
+        },
+        {
+          "index": 245,
+          "phase": "INPUT",
+          "cost": 1423,
+          "actions": 30686,
+          "peak": 32,
+          "words": 10528,
+          "ports": 488,
+          "links": 48
+        },
+        {
+          "index": 488,
+          "phase": "AGE",
+          "cost": 49,
+          "actions": 843,
+          "peak": 31,
+          "words": 314,
+          "ports": 6,
+          "links": 0
+        },
+        {
+          "index": 731,
+          "phase": "GATE",
+          "cost": 3938,
+          "actions": 84653,
+          "peak": 31,
+          "words": 29668,
+          "ports": 1458,
+          "links": 48
+        },
+        {
+          "index": 974,
+          "phase": "ISA",
+          "cost": 1298,
+          "actions": 25654,
+          "peak": 31,
+          "words": 8838,
+          "ports": 283,
+          "links": 4
+        },
+        {
+          "index": 1217,
+          "phase": "FINISH",
+          "cost": 47,
+          "actions": 821,
+          "peak": 30,
+          "words": 321,
+          "ports": 13,
+          "links": 0
+        }
+      ],
+      "coverage": "PARTIAL_REPLAY",
+      "production": [],
+      "complete": 0,
+      "roleCandidates": [],
+      "roleEligibility": "OPEN"
+    },
+    {
+      "name": "d3-sham",
+      "kind": "SYNTHETIC_LIVE",
+      "root": "3fe8636effc47729c75e78c70bf18d6cd2cc73ec297bb70d099e6c28ccf0c657",
+      "head": {
+        "index": 7,
+        "digest": "5011b0ad243638bcc155f6a336eb9d454299ef69cdffe20b08fe823e216b2790",
+        "state": "0d3484d9c73c0ebfbda393e827e66497e009b6e88cdd87fbb9a3a2a8fc6f8a34"
+      },
+      "events": {
+        "INPUT": 1,
+        "GATE": 1,
+        "FETCH": 1,
+        "WRITE": 1
+      },
+      "versionCheck": {
+        "run": "d3-sham",
+        "units": 7,
+        "compared": 644,
+        "counts": {
+          "ROOT": 92,
+          "INPUT_ATTEMPT": 48,
+          "INPUT_COMMIT": 48,
+          "same_commit": 26,
+          "GATE_READ": 48,
+          "consumed_event_version": 48,
+          "FETCH": 4,
+          "WRITE_ATTEMPT": 1,
+          "WRITE_COMMIT": 1
+        },
+        "sealed_fetch": []
+      },
+      "observed": [
+        {
+          "index": 1,
+          "phase": "ADMIT",
+          "cost": 13,
+          "actions": 252,
+          "peak": 30,
+          "words": 88,
+          "ports": 3,
+          "links": 0
+        },
+        {
+          "index": 2,
+          "phase": "SNAPSHOT",
+          "cost": 13,
+          "actions": 281,
+          "peak": 31,
+          "words": 95,
+          "ports": 6,
+          "links": 0
+        },
+        {
+          "index": 3,
+          "phase": "INPUT",
+          "cost": 1424,
+          "actions": 30703,
+          "peak": 32,
+          "words": 10534,
+          "ports": 489,
+          "links": 48
+        },
+        {
+          "index": 4,
+          "phase": "AGE",
+          "cost": 50,
+          "actions": 860,
+          "peak": 31,
+          "words": 320,
+          "ports": 7,
+          "links": 0
+        },
+        {
+          "index": 5,
+          "phase": "GATE",
+          "cost": 3938,
+          "actions": 84655,
+          "peak": 31,
+          "words": 29669,
+          "ports": 1459,
+          "links": 48
+        },
+        {
+          "index": 6,
+          "phase": "ISA",
+          "cost": 119,
+          "actions": 2521,
+          "peak": 32,
+          "words": 880,
+          "ports": 73,
+          "links": 5
+        },
+        {
+          "index": 7,
+          "phase": "FINISH",
+          "cost": 47,
+          "actions": 821,
+          "peak": 30,
+          "words": 321,
+          "ports": 13,
+          "links": 0
+        }
+      ],
+      "coverage": "ALL_SYNTHETIC_UNITS",
+      "production": [],
+      "complete": 0,
+      "roleCandidates": [],
+      "roleEligibility": "OPEN"
+    },
+    {
+      "name": "d3-cf",
+      "kind": "SYNTHETIC_LIVE",
+      "root": "9a66ea2d89b4cd9daf405748d366d829d6d478c5678a12bb2bf5f54c91e8e1d6",
+      "head": {
+        "index": 7,
+        "digest": "6d0e1d022293a3ce141cbbe63971be1550aab754422074e847b97614c6833948",
+        "state": "662fd23538bbc05e4dbb428e9cfddb35fd47ad8a578884988265365084f8667b"
+      },
+      "events": {
+        "INPUT": 1,
+        "GATE": 1,
+        "FETCH": 1,
+        "WRITE": 1
+      },
+      "versionCheck": {
+        "run": "d3-cf",
+        "units": 7,
+        "compared": 644,
+        "counts": {
+          "ROOT": 92,
+          "INPUT_ATTEMPT": 48,
+          "INPUT_COMMIT": 48,
+          "same_commit": 25,
+          "GATE_READ": 48,
+          "consumed_event_version": 48,
+          "FETCH": 4,
+          "WRITE_ATTEMPT": 1,
+          "WRITE_COMMIT": 1
+        },
+        "sealed_fetch": []
+      },
+      "observed": [
+        {
+          "index": 1,
+          "phase": "ADMIT",
+          "cost": 13,
+          "actions": 252,
+          "peak": 30,
+          "words": 88,
+          "ports": 3,
+          "links": 0
+        },
+        {
+          "index": 2,
+          "phase": "SNAPSHOT",
+          "cost": 13,
+          "actions": 281,
+          "peak": 31,
+          "words": 95,
+          "ports": 6,
+          "links": 0
+        },
+        {
+          "index": 3,
+          "phase": "INPUT",
+          "cost": 1424,
+          "actions": 30703,
+          "peak": 32,
+          "words": 10534,
+          "ports": 489,
+          "links": 48
+        },
+        {
+          "index": 4,
+          "phase": "AGE",
+          "cost": 50,
+          "actions": 860,
+          "peak": 31,
+          "words": 320,
+          "ports": 7,
+          "links": 0
+        },
+        {
+          "index": 5,
+          "phase": "GATE",
+          "cost": 3938,
+          "actions": 84655,
+          "peak": 31,
+          "words": 29669,
+          "ports": 1459,
+          "links": 48
+        },
+        {
+          "index": 6,
+          "phase": "ISA",
+          "cost": 119,
+          "actions": 2521,
+          "peak": 32,
+          "words": 880,
+          "ports": 73,
+          "links": 5
+        },
+        {
+          "index": 7,
+          "phase": "FINISH",
+          "cost": 47,
+          "actions": 821,
+          "peak": 30,
+          "words": 321,
+          "ports": 13,
+          "links": 0
+        }
+      ],
+      "coverage": "ALL_SYNTHETIC_UNITS",
+      "production": [],
+      "complete": 0,
+      "roleCandidates": [],
+      "roleEligibility": "OPEN"
+    }
+  ],
+  "checks": {
+    "D03": {
+      "blob": "24edd0097dbebb7fd721ec37348730b4946c00b6",
+      "control": {
+        "state": "PASS",
+        "why": "terminal required set retained",
+        "accepted_rounds": 2
+      },
+      "noInitialOrSourceVersion": {
+        "state": "OPEN",
+        "why": "missing initial coverage",
+        "accepted_rounds": 0
+      },
+      "missingLiveRow": {
+        "state": "OPEN",
+        "why": "lost or unverified role A",
+        "accepted_rounds": 1
+      },
+      "repeat": {
+        "state": "OPEN",
+        "why": "unbound or duplicate consumption",
+        "accepted_rounds": 1
+      },
+      "missingReceipt": {
+        "state": "OPEN",
+        "why": "not all roles consumed with live version",
+        "accepted_rounds": 0
+      }
+    },
+    "gate": [
+      "missing",
+      "truncated",
+      "conflict",
+      "locked_after_original_retry"
+    ]
+  },
+  "pair": [
+    {
+      "ordinal": 1,
+      "op": "WRITE",
+      "from": [
+        0,
+        1
+      ],
+      "reg": "r0",
+      "to": [
+        0,
+        1
+      ],
+      "cell": 80,
+      "old": 0,
+      "value": 0,
+      "same": true,
+      "ip": 1629
+    },
+    {
+      "ordinal": 1,
+      "op": "WRITE",
+      "from": [
+        0,
+        1
+      ],
+      "reg": "r0",
+      "to": [
+        0,
+        1
+      ],
+      "cell": 80,
+      "old": 0,
+      "value": 1,
+      "same": false,
+      "ip": 1629
+    }
+  ],
+  "scientific": [
+    {
+      "run": "dense-word",
+      "production": 0,
+      "missing": [
+        "natural history",
+        "independent role mapping",
+        "matched causal probes",
+        "complete production",
+        "original continuous observation"
+      ],
+      "function": "OPEN",
+      "recursion": {
+        "state": "OPEN",
+        "why": "missing initial coverage",
+        "accepted_rounds": 0
+      },
+      "open_evolution": "OPEN"
+    },
+    {
+      "run": "d3-sham",
+      "production": 0,
+      "missing": [
+        "natural history",
+        "independent role mapping",
+        "matched causal probes",
+        "complete production"
+      ],
+      "function": "OPEN",
+      "recursion": {
+        "state": "OPEN",
+        "why": "missing initial coverage",
+        "accepted_rounds": 0
+      },
+      "open_evolution": "OPEN"
+    },
+    {
+      "run": "d3-cf",
+      "production": 0,
+      "missing": [
+        "natural history",
+        "independent role mapping",
+        "matched causal probes",
+        "complete production"
+      ],
+      "function": "OPEN",
+      "recursion": {
+        "state": "OPEN",
+        "why": "missing initial coverage",
+        "accepted_rounds": 0
+      },
+      "open_evolution": "OPEN"
+    }
+  ]
+}

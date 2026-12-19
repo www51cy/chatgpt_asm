@@ -1,0 +1,37 @@
+{
+  "input_head": "0b1a0965ceb45f66ede66352d470a797d983229c",
+  "source": "artifacts/U1_FUTURE_STATE_CLOSURE/result_relay/runs68/base_u1/base_u1_events.json.gz",
+  "blob": "59b111f982dde949f7128beb3817b40a21fb9f99",
+  "crc32": "502c8cfb",
+  "uncompressed_bytes": 5614597,
+  "rows": [
+    {
+      "uid": 4,
+      "ch": 5,
+      "checks": 175,
+      "valid": 175,
+      "joint": 0,
+      "distinct": 0
+    },
+    {
+      "uid": 5,
+      "ch": 6,
+      "checks": 191,
+      "valid": 191,
+      "joint": 0,
+      "distinct": 0
+    },
+    {
+      "uid": 6,
+      "ch": 7,
+      "checks": 204,
+      "valid": 204,
+      "joint": 0,
+      "distinct": 0
+    }
+  ],
+  "total": 570,
+  "method": "actual JS decompression and native trace/flow join",
+  "scope": "strictly between source READ and qualifying WRITE; no claim about after WRITE, other sources, actual register value continuity outside recorded source predicate, or causal necessity",
+  "new_machine_steps": 0
+}

@@ -1,0 +1,44 @@
+test_authz_mismatch_rejected (test_effective_execution_gate.BudgetGateTests.test_authz_mismatch_rejected) ... ok
+test_concurrency_never_exceeds (test_effective_execution_gate.BudgetGateTests.test_concurrency_never_exceeds) ... ok
+test_corrupt_state_rejected (test_effective_execution_gate.BudgetGateTests.test_corrupt_state_rejected) ... ok
+test_fetch_cap (test_effective_execution_gate.BudgetGateTests.test_fetch_cap) ... ok
+test_interruption_stays_billed (test_effective_execution_gate.BudgetGateTests.test_interruption_stays_billed) ... ok
+test_missing_state_under_manifest_rejected (test_effective_execution_gate.BudgetGateTests.test_missing_state_under_manifest_rejected) ... ok
+test_orphan_state_rejected (test_effective_execution_gate.BudgetGateTests.test_orphan_state_rejected) ... ok
+test_per_arm_cap_across_instances (test_effective_execution_gate.BudgetGateTests.test_per_arm_cap_across_instances) ... ok
+test_reject_before_exceed_does_not_charge (test_effective_execution_gate.BudgetGateTests.test_reject_before_exceed_does_not_charge) ... ok
+test_reserve_within_cap (test_effective_execution_gate.BudgetGateTests.test_reserve_within_cap) ... ok
+test_restart_persists_and_cannot_reset (test_effective_execution_gate.BudgetGateTests.test_restart_persists_and_cannot_reset) ... ok
+test_unknown_arm_rejected (test_effective_execution_gate.BudgetGateTests.test_unknown_arm_rejected) ... ok
+test_no_engine_import_at_module_level (test_effective_execution_gate.NoEngineTests.test_no_engine_import_at_module_level) ... ok
+test_no_engine_module_loaded (test_effective_execution_gate.NoEngineTests.test_no_engine_module_loaded) ... ok
+test_count_inconsistency_fails (test_effective_execution_gate.StrictCheckerTests.test_count_inconsistency_fails) ... ok
+test_duplicate_slot_fails (test_effective_execution_gate.StrictCheckerTests.test_duplicate_slot_fails) ... ok
+test_empty_bundle_and_empty_contract_fail (test_effective_execution_gate.StrictCheckerTests.test_empty_bundle_and_empty_contract_fail) ... ok
+test_empty_expected_contract_fails (test_effective_execution_gate.StrictCheckerTests.test_empty_expected_contract_fails) ... ok
+test_fabricated_direct_without_source_is_open (test_effective_execution_gate.StrictCheckerTests.test_fabricated_direct_without_source_is_open) ... ok
+test_forged_outcome_on_untriggered_fails (test_effective_execution_gate.StrictCheckerTests.test_forged_outcome_on_untriggered_fails) ... ok
+test_gate_order_pass_with_zero_triggers_is_open (test_effective_execution_gate.StrictCheckerTests.test_gate_order_pass_with_zero_triggers_is_open) ... ok
+test_identity_pin_mismatch_fails (test_effective_execution_gate.StrictCheckerTests.test_identity_pin_mismatch_fails) ... ok
+test_identity_pin_not_hex_fails (test_effective_execution_gate.StrictCheckerTests.test_identity_pin_not_hex_fails) ... ok
+test_illegal_raw_word_fails (test_effective_execution_gate.StrictCheckerTests.test_illegal_raw_word_fails) ... ok
+test_missing_attempts_is_open (test_effective_execution_gate.StrictCheckerTests.test_missing_attempts_is_open) ... ok
+test_missing_gate_preimage_field_is_open (test_effective_execution_gate.StrictCheckerTests.test_missing_gate_preimage_field_is_open) ... ok
+test_missing_stream_when_required_is_open (test_effective_execution_gate.StrictCheckerTests.test_missing_stream_when_required_is_open) ... ok
+test_no_scope_is_fail (test_effective_execution_gate.StrictCheckerTests.test_no_scope_is_fail) ... ok
+test_opportunity_count_mismatch_fails (test_effective_execution_gate.StrictCheckerTests.test_opportunity_count_mismatch_fails) ... ok
+test_over_budget_fails (test_effective_execution_gate.StrictCheckerTests.test_over_budget_fails) ... ok
+test_raw_effective_inconsistent_fails (test_effective_execution_gate.StrictCheckerTests.test_raw_effective_inconsistent_fails) ... ok
+test_real_old_e6_evidence_is_not_pass (test_effective_execution_gate.StrictCheckerTests.test_real_old_e6_evidence_is_not_pass) ... ok
+test_reconstructed_direct_fails (test_effective_execution_gate.StrictCheckerTests.test_reconstructed_direct_fails) ... ok
+test_release_pass_independent_of_trigger_count (test_effective_execution_gate.StrictCheckerTests.test_release_pass_independent_of_trigger_count) ... ok
+test_release_pass_without_release_evidence_is_open (test_effective_execution_gate.StrictCheckerTests.test_release_pass_without_release_evidence_is_open) ... ok
+test_synthetic_positive_passes (test_effective_execution_gate.StrictCheckerTests.test_synthetic_positive_passes) ... ok
+test_trigger_true_but_no_trigger_outcome_fails (test_effective_execution_gate.StrictCheckerTests.test_trigger_true_but_no_trigger_outcome_fails) ... ok
+test_untriggered_record_without_outcome_is_open (test_effective_execution_gate.StrictCheckerTests.test_untriggered_record_without_outcome_is_open) ... ok
+test_wrong_gate_digest_fails (test_effective_execution_gate.StrictCheckerTests.test_wrong_gate_digest_fails) ... ok
+
+----------------------------------------------------------------------
+Ran 39 tests in 0.047s
+
+OK

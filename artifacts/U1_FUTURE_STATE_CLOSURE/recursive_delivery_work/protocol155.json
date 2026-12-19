@@ -1,0 +1,77 @@
+{
+  "section": 155,
+  "revision": "v3-lossless-checkpoint-adapter",
+  "task": "RECURSIVE-DELIVERY-WORK-RECYCLE",
+  "role": "A科研经理",
+  "parent_prereg_commit": "4af4b82715df70e1366cf198d135ffb62d8c975a",
+  "input_science_commit": "434006d5fba930f710158be34fee3198e7dec782",
+  "branch": "engineering/e1-e2-u1-matrix-contract",
+  "authz_id": "A155-ONE-SHOT-PRODUCTIVE-ORGANIZATION",
+  "frozen_u1": true,
+  "candidate_blob": "cbc1b7be4a32265345d8c2753a63b290381b0594",
+  "runner_blob": "3889e671d71c72d6d79f71298f8e2c88e3198e5e",
+  "verifier_blob": "0f7a59370c9c1d79e5729eac7563e40a5a493bea",
+  "frozen_pool_blob": "3977419428dd35781f2e7ff950044406332961ae",
+  "input_checkpoint": {
+    "section": 138,
+    "cut": 22565,
+    "path": "artifacts/U1_FUTURE_STATE_CLOSURE/allocation_arc_continuity/run138/arc/start.json.gz",
+    "git_blob": "eab082c2db58c6d2e63eacca3584be1181d15736"
+  },
+  "execution_adapter": {
+    "changed": true,
+    "physics_changed": false,
+    "reason": "v2 start JSON rejects inherited sets and tuple keys before first step. v3 reuses typed restartable checkpoints, checks restoration and migration delta, and records attempt/done before polishing outputs.",
+    "forbidden_feedback": "No machine step existed when v3 was frozen. Candidate code, inputs and scientific budget are identical.",
+    "receipt": {
+      "tick": 25582,
+      "source": 90,
+      "destination": 49,
+      "stride": 51
+    }
+  },
+  "run": {
+    "first_tick": 22566,
+    "last_tick": 26245,
+    "max_new_steps": 3680,
+    "arms": [
+      "candidate"
+    ],
+    "archived_control_reused": true,
+    "retry_machine": false,
+    "extension": false,
+    "capacity": 3,
+    "max_trace_slots_per_tick": 3
+  },
+  "construction": {
+    "relation": "compile one coprime address stride from the final surviving cross-address program relation that actually produced a node; reuse only on actual source-backed pending-child WRITE",
+    "work": "one instruction opportunity from the §148 retired live node is reassigned to the requesting descendant while its child is pending; verifier enforces total trace slots per tick <= capacity",
+    "forbidden": [
+      "fixed UID rule",
+      "fixed tick rule",
+      "fixed target address",
+      "hard-installed READ",
+      "capacity increase",
+      "future trace replay",
+      "hidden retired node",
+      "program prefill"
+    ]
+  },
+  "positive_gate": {
+    "required": [
+      "history-derived relation grant",
+      "real resource exchange",
+      "real UID9 child allocation",
+      "actual program-band child WRITE"
+    ],
+    "strong": [
+      "native UID9->UID10 BIRTH",
+      "relation re-grant to UID10 from completed delivery history"
+    ]
+  },
+  "stop": {
+    "on_negative": "record machine counterexample; do not tune stride/address/window in this family",
+    "on_positive": "freeze candidate; matched causality and D audit before promotion"
+  },
+  "evidence_boundary": "Engineered fixed meta-law candidate on one matched historical input; positive result is machine capability, not opening-state generality or autonomous invention of the meta-law."
+}

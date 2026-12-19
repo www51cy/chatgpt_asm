@@ -1,0 +1,2 @@
+# §93 DUAL-CONSUMER
+[Decision](RESULT93.md), [protocol](protocol93.json), [source](../../../engineering/candidates/u1_dual_consumer.py), [fixture](fixture93.py), [runner](run93.py), [verification](verify93.py), [evidence](evidence93.json), [raw hashes](original/SHA256SUMS). 21 artificial ISA slots; 42246 actual natural steps NO_LIVE; 42 dual events,13 changes,10 retained to first birth, zero original NEXT consumption, one birth vs six. Natural joint retention negative. Fixed candidate closed, no new run authorization. D pending. U1 frozen; §78/87/90 independent assets.

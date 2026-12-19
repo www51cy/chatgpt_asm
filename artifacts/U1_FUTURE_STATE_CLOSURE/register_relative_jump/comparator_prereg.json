@@ -1,0 +1,129 @@
+{
+  "artifact": "§60 REGISTER-RELATIVE-JUMP — single scientific comparison pre-registration",
+  "role": "Codex (bounded engineering in artifacts/): candidate verification + freezing the comparison conditions. This file does NOT run the comparison.",
+  "status": "PENDING_D",
+  "gated_on": "D independent engineering pass on the actual candidate: only-JUMP change vs frozen U1, original capability regression, same-profile checkpoint restore, source identity, input SHA, budget. Per HANDOFF §60 the one scientific comparison needs NO re-approval after D passes; until then this comparison MUST NOT be executed.",
+  "prepared_at_head": "adf904c910e3ce50ed3c7a2f7b13360f831106c1",
+  "branch": "engineering/e1-e2-u1-matrix-contract",
+  "source_identity": {
+    "candidate_files_sha256": {
+      "engineering/candidates/register_jump.py": "4b196fc9c97bc57220fd370897266035510d5ac3b5d934ae29f940ffad565a73",
+      "engineering/candidates/u1_register_jump.py": "6074fd28391a5fe6216889c1824eb3e739c3dc8a6362e80bcd8ea3193165687e",
+      "engineering/candidates/test_register_jump.py": "ff7590d2ece911fff69ff5b1626d1ed6ea1c9d687c1016632a02f0f114395afa",
+      "engineering/candidates/test_register_jump_pool.py": "eb2f8d6c5481955e992263ea3f1f5365b5d422599c71022063e7bb6c60ed3c60",
+      "engineering/candidates/retention_projection.py": "cd2ce558423677aa845b65cf5627d88e5533baff0f1e60b9628e2767689c5e0a"
+    },
+    "interfaces_sha256": {
+      "budget_gate.py": "48b7bd12600b9ef34795ace1fa12b0691048768a2f35dd6a6f450b320875dbbf",
+      "checkpoint.py": "77ce112ce374f811ba956dbd8c1675406d17b04c6d719c83351ded0193cfc93c",
+      "effective_execution.py": "88b45d9b320f3d9287db76f18c3b32051f1c85024a3fb12335334245af454b8b",
+      "effective_execution_checker.py": "ab0a3d001fd05c5f46f0b5e933d98272b782702204ee615d6a333100ff539ea8",
+      "effective_execution_gate.py": "4a00647759151e6a8e80f8c6082e1dac2453e60dea72d7e6c1145df60334914e",
+      "incremental_checkpoint.py": "cb22cd819bdcdfd8ef8b5efef79cd3f970fac8e5e2a9a535f5ee5ef27317eb8b",
+      "state_matrix.py": "5383e76ae1b7b61293629bd7edde9f3bcd808053698aac0e7c9fa4e63eff94e2",
+      "state_runtime.py": "4668ea3f36d36d8fcff3a12757212518bf5b9a93670d6753509cfcbe0d11938d",
+      "streaming.py": "7919f87f88359319c53f307399d553f5c01f2b59276137e1d52227677b5de47b",
+      "test_checkpoint.py": "f9fb525f076145153c004b7efc7d0995ff25fb2d1a97ebf3b96a7192e23799c9",
+      "test_effective_execution.py": "a429b3e939eda21633c889fb833092b52b181a8eaab26cd4c0e18db095b507c3",
+      "test_effective_execution_gate.py": "deae23cce8374257737ac40fc389e5ca0dfe5674c66717ba73af60b444e31f61",
+      "test_incremental_checkpoint.py": "805675a393dacbba650c4f9d3c3a7afceeeb0d970f697a1e3d149a4a74f56e1d",
+      "test_state_matrix.py": "517beaf511dca0f0afb3fb0e62344ef0359633f6626efb075fdad172ae906402",
+      "test_streaming_transitions.py": "d1cbf566acf553730c148df24628de5f8c8c516f7ed516e792bf5cbeb924810e",
+      "test_u1_phase_contract_validate.py": "23d6dfdb960b5b47e0b50b59d0bfe9d897d3e7868cea5f102726193c2d7bb352",
+      "transitions.py": "30429bd6f0080155d1974c611e4c24fa3c3ba74436a0f5ebd7d4ee7ec9fda7f8",
+      "u1_phase_contract_validate.py": "f04ae730c2bc1b91cc2b40cf58a580f9a03b926d43dbfc39ca0951532a504eee"
+    },
+    "mathematics_matrix_ops_sha256": "94cec32328bba35b5c73ba461bbac8ec1951aa277c4336a2cd028a93d5d8e5bc",
+    "frozen_base": {
+      "profile": "U1/G14-J/historical-bootstrap-path-b",
+      "source_pin": "510d1520f",
+      "g14j_verify": "PASS: 119/119 raw files, 91 Python files, SHA256 PASS; E4-I five-cut CSV replay full_state_equal (see evidence/ci_logs/g14j_verify.log)"
+    }
+  },
+  "input": {
+    "full_tape": {
+      "path": "/tmp/asm_sync/x/ASM_RC16_M52B_selector_rule_joint_causality_complete_v1/tapes/u1_switch_shuffle51042.txt",
+      "chars": 100000,
+      "utf8_bytes": 268859,
+      "sha256": "7dfbd435078cb49d5d9b30a99b7a28f5b0322c2dfa411eb06b12eb135569f021"
+    },
+    "cycle_tape": {
+      "chars": 100000,
+      "sha256": "604c8267657a45a63129069e7410404ad54e02ea45eb42f5fd1236649400603c"
+    },
+    "comparison_prefix": {
+      "path": "artifacts/U1_FUTURE_STATE_CLOSURE/register_relative_jump/input/u1_switch_shuffle51042_prefix68488.txt",
+      "chars": 68488,
+      "utf8_bytes": 174323,
+      "sha256": "12d8a9194bc40351f4f2e504613622b84c18d55c6af76be77887d4de21b59b93",
+      "prefix_equals_full_tape_head": true,
+      "rule": "first 68488 Unicode scalars of the full shuffle51042 tape; identical to M52B comparison input"
+    }
+  },
+  "arms": [
+    {
+      "name": "frozen_u1",
+      "class": "asm_core.bootstrap:BootstrapPool",
+      "profile": "U1/G14-J/historical-bootstrap-path-b",
+      "source_pin": "510d1520f"
+    },
+    {
+      "name": "candidate",
+      "class": "engineering.candidates.u1_register_jump:RegisterRelativeJumpPool",
+      "profile": "U1/G14-J/register-relative-jump-v1",
+      "parent_profile": "historical-bootstrap-path-b",
+      "single_change": "JUMP (op8) relative target (pc+1+arg)%11 -> (pc+1+arg+9*reg)%11, reg=None->0; no new memory/instruction/stage/slot"
+    }
+  ],
+  "shared_parameters": {
+    "seed": "021200211200222202210201111101000121220222101102",
+    "blank44": true,
+    "initial_program": "44 zero trits (mem[48:92] all 0)",
+    "capacity": 3,
+    "ttl": 40000,
+    "input_law": "widened",
+    "reference": false,
+    "start": "from the opening state (no historical restore / no continuation)",
+    "mechanisms": "U1 _MECHANISMS unchanged (scheduler=uid, scheduler_seed=960096, mode=repair, arm=default3, gate_isa=simultaneous, release_on_full, completion_entry, local_next, relative_flow, normalize_operands, soft_failures, persistent, protection; boundary_flag=False, pair_only=False)"
+  },
+  "budget": {
+    "per_arm_max_steps": 68488,
+    "total_max_steps": 136976,
+    "note": "each arm natural execution only; no intervention, no rerun/supplement, no input search, no other parameters/inputs"
+  },
+  "reuse_rule": "An existing M52B natural baseline may be reused directly only if identity, full state and record interfaces are completely equivalent; otherwise record an explicit new baseline comparison. The old archive's natural identity MUST NOT be spliced into the candidate arm.",
+  "non_interference_precheck": {
+    "method": "force candidate jump target to base formula (pc+1+arg)%11 at the harness and compare all instance attributes of base vs candidate over 400 ticks",
+    "result": "PASS: physical_first_divergence_tick=null; full_attr_equivalence=true; nodes/rng/next_tick/other ledgers equal; flow_events equal after removing observation keys {jump_reg,base_next_pc}",
+    "evidence": "evidence/verify_candidate.json:non_interference"
+  },
+  "run_dir": "artifacts/U1_FUTURE_STATE_CLOSURE/register_relative_jump/runs/  (to be created by the executor only after D passes)",
+  "output_schema": {
+    "reuse_interfaces": [
+      "state_matrix (node tables / memory CSV)",
+      "checkpoint",
+      "streaming",
+      "transitions",
+      "matrix_ops",
+      "existing source guards"
+    ],
+    "machine_readable": [
+      "memory/execution tables",
+      "recoverable checkpoints",
+      "events/flow_events/provenance/copy_checks/generic_writes (actual source consumer, read/write/jump, resources, births)"
+    ],
+    "observation_vs_dynamics": "jump_reg and base_next_pc are OBSERVATION keys only; they must not be installed as dynamics"
+  },
+  "stop_conditions": {
+    "no_live": "normal stop; do not supplement run",
+    "missing_critical_evidence_or_incompatible": "BLOCKED; report, do not fill forward"
+  },
+  "forbidden": [
+    "intervention of any kind",
+    "rerun / supplemental run / historical restore continuation",
+    "input search",
+    "any other parameter or input",
+    "editing frozen physics/base or natural experiment conditions",
+    "installing observation fields as dynamics"
+  ]
+}

@@ -1,0 +1,7 @@
+# §96 Completion-dispatch pulse | A result
+
+Execution authorization: `a7f8086358748c8faf34d58ffed56a0562dd1304`. Engineering input: `e50bbe5e8e70c670d7cce458bd38242875cc20d4`. One launch, 2033 prefix + 1307 control + 1307 pulse steps, 4647 attempt/done pairs. At tick 2033 only, the pulse uses CompletionDispatchPool and then returns to the identical §90 class. Both arms begin from a deepcopy with an exact recaptured checkpoint. The intervention is counterfactual. No retry, tuning or extension.
+
+Control reproduces all fixed-window reference node rows and 21 inherited ledger slices. Both arms retain the first birth program. The pulse advances the first birth from 2245 to 2243. Through tick 3339 the control has two births and 44 actual UID1 cross-node validations, versus one birth and zero such validations in the pulse arm. Neither arm expresses an address-slot NEXT consumption in this window. All files and attempt records verified.
+
+Decision: observed production is not preserved by the pulse at this fixed horizon. Close this construction probe. The two-tick material effect persists into a distinct production trajectory, but the intervention bundles a different local instruction, register, write and timing; the result does not isolate which downstream mediator accounts for the second birth difference or exclude later births. No natural or independent joint-production claim. Stage 9b/10 unchanged. D audit pending.

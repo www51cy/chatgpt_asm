@@ -1,0 +1,156 @@
+=== P0 matrix (12 cases) ===
+{
+  "fixture": "P0_MATRIX",
+  "machine_steps": 0,
+  "input_commit": "4d073ec5e94fca40a5324042df6496dd1f0dc57a",
+  "cases": [
+    {
+      "case": "pos_multi_group_from_start",
+      "exit_code": 0,
+      "outcome": "ACCEPTED",
+      "expected": "ACCEPTED and payload==full",
+      "message": "next_tick=11",
+      "ok": true,
+      "stderr": null
+    },
+    {
+      "case": "pos_multi_group_from_middle",
+      "exit_code": 0,
+      "outcome": "ACCEPTED",
+      "expected": "ACCEPTED and payload==full",
+      "message": "next_tick=11",
+      "ok": true,
+      "stderr": null
+    },
+    {
+      "case": "neg_single_run_id",
+      "exit_code": 0,
+      "outcome": "REJECTED",
+      "expected": "REJECTED containing 'run_id'",
+      "message": "ValueError: manifest run_id does not match checkpoint payload run_id",
+      "ok": true,
+      "stderr": null
+    },
+    {
+      "case": "neg_single_interior_endpoint",
+      "exit_code": 0,
+      "outcome": "REJECTED",
+      "expected": "REJECTED containing 'endpoints disagree'",
+      "message": "ValueError: manifest segment endpoints disagree with delta file content",
+      "ok": true,
+      "stderr": null
+    },
+    {
+      "case": "neg_single_segment_rows",
+      "exit_code": 0,
+      "outcome": "REJECTED",
+      "expected": "REJECTED containing 'row count disagrees'",
+      "message": "ValueError: manifest segment row count disagrees with delta file content",
+      "ok": true,
+      "stderr": null
+    },
+    {
+      "case": "neg_single_final_boundary",
+      "exit_code": 0,
+      "outcome": "REJECTED",
+      "expected": "REJECTED containing 'endpoints disagree'",
+      "message": "ValueError: manifest segment endpoints disagree with delta file content",
+      "ok": true,
+      "stderr": null
+    },
+    {
+      "case": "mal_group_gap",
+      "exit_code": 0,
+      "outcome": "REJECTED",
+      "expected": "REJECTED containing 'not forward-contiguous' (SHA recomputed)",
+      "message": "ValueError: delta segment tick groups are not forward-contiguous: /tmp/tmphcl7bnr8/inc/delta_000000000002_000000000006.csv",
+      "ok": true,
+      "stderr": null
+    },
+    {
+      "case": "mal_group_overlap",
+      "exit_code": 0,
+      "outcome": "REJECTED",
+      "expected": "REJECTED containing 'not forward-contiguous' (SHA recomputed)",
+      "message": "ValueError: delta segment tick groups are not forward-contiguous: /tmp/tmpuikxo053/inc/delta_000000000002_000000000006.csv",
+      "ok": true,
+      "stderr": null
+    },
+    {
+      "case": "mal_ordinal",
+      "exit_code": 0,
+      "outcome": "REJECTED",
+      "expected": "REJECTED containing 'ordinals are not contiguous' (SHA recomputed)",
+      "message": "ValueError: delta segment ordinals are not contiguous within a group: /tmp/tmpdyqpc29j/inc/delta_000000000002_000000000006.csv",
+      "ok": true,
+      "stderr": null
+    },
+    {
+      "case": "mal_rows_manifest",
+      "exit_code": 0,
+      "outcome": "REJECTED",
+      "expected": "REJECTED containing 'row count disagrees' (file SHA intact)",
+      "message": "ValueError: manifest segment row count disagrees with delta file content",
+      "ok": true,
+      "stderr": null
+    },
+    {
+      "case": "mal_endpoint_file",
+      "exit_code": 0,
+      "outcome": "REJECTED",
+      "expected": "REJECTED containing 'endpoints disagree' (SHA recomputed)",
+      "message": "ValueError: manifest segment endpoints disagree with delta file content",
+      "ok": true,
+      "stderr": null
+    },
+    {
+      "case": "mal_run_id_file",
+      "exit_code": 0,
+      "outcome": "REJECTED",
+      "expected": "REJECTED containing 'run identity mismatch' (SHA recomputed)",
+      "message": "ValueError: delta run identity mismatch",
+      "ok": true,
+      "stderr": null
+    }
+  ],
+  "all_ok": true,
+  "passed": 12,
+  "total": 12
+}
+P0_EXIT=0
+=== P0 unit (incremental) ===
+test_checkpoint_interval_bound_is_enforced (test_incremental_checkpoint.IncrementalCheckpointTests.test_checkpoint_interval_bound_is_enforced) ... ok
+test_delta_file_tampering_rejected (test_incremental_checkpoint.IncrementalCheckpointTests.test_delta_file_tampering_rejected) ... ok
+test_multi_group_segment_replays_from_start_and_middle (test_incremental_checkpoint.IncrementalCheckpointTests.test_multi_group_segment_replays_from_start_and_middle) ... ok
+test_segmented_deltas_replay_exactly_to_full_checkpoint (test_incremental_checkpoint.IncrementalCheckpointTests.test_segmented_deltas_replay_exactly_to_full_checkpoint) ... ok
+test_manifest_final_boundary_mismatch_rejected (test_incremental_checkpoint.ManifestMetadataTamperTests.test_manifest_final_boundary_mismatch_rejected) ... ok
+test_manifest_interior_endpoint_mismatch_rejected (test_incremental_checkpoint.ManifestMetadataTamperTests.test_manifest_interior_endpoint_mismatch_rejected) ... ok
+test_manifest_run_id_mismatch_rejected (test_incremental_checkpoint.ManifestMetadataTamperTests.test_manifest_run_id_mismatch_rejected) ... ok
+test_manifest_segment_rows_mismatch_rejected (test_incremental_checkpoint.ManifestMetadataTamperTests.test_manifest_segment_rows_mismatch_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.117s
+
+OK
+P0UNIT_EXIT=0
+=== P1e unit (validator) ===
+test_c0_local_input_class_residue_and_bitlen (test_u1_phase_contract_validate.CorrectWrongSampleTests.test_c0_local_input_class_residue_and_bitlen) ... ok
+test_c6_and_c8_read_both_max_nodes_and_len_nodes (test_u1_phase_contract_validate.CorrectWrongSampleTests.test_c6_and_c8_read_both_max_nodes_and_len_nodes) ... ok
+test_c9_capture_double_negation (test_u1_phase_contract_validate.CorrectWrongSampleTests.test_c9_capture_double_negation) ... ok
+test_source_refs_complete (test_u1_phase_contract_validate.CorrectWrongSampleTests.test_source_refs_complete) ... ok
+test_symbol_definitions (test_u1_phase_contract_validate.CorrectWrongSampleTests.test_symbol_definitions) ... ok
+test_correct_sample_passes (test_u1_phase_contract_validate.DeltaEvidenceTests.test_correct_sample_passes) ... ok
+test_missing_production_guard_opens (test_u1_phase_contract_validate.DeltaEvidenceTests.test_missing_production_guard_opens) ... ok
+test_missing_test_evidence_opens (test_u1_phase_contract_validate.DeltaEvidenceTests.test_missing_test_evidence_opens) ... ok
+test_acceptance_matrix_covers_all_stages (test_u1_phase_contract_validate.RealContractStructureTests.test_acceptance_matrix_covers_all_stages) ... ok
+test_delta_pass_bound_to_test_evidence (test_u1_phase_contract_validate.RealContractStructureTests.test_delta_pass_bound_to_test_evidence) ... ok
+test_eight_blockers_have_targeted_checks (test_u1_phase_contract_validate.RealContractStructureTests.test_eight_blockers_have_targeted_checks) ... ok
+test_stage_index_is_41_unique (test_u1_phase_contract_validate.RealContractStructureTests.test_stage_index_is_41_unique) ... ok
+test_status_matches_open_checks (test_u1_phase_contract_validate.RealContractStructureTests.test_status_matches_open_checks) ... ok
+test_structural_identity_is_complete (test_u1_phase_contract_validate.RealContractStructureTests.test_structural_identity_is_complete) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 1.673s
+
+OK
+P1E_EXIT=0

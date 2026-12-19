@@ -1,0 +1,119 @@
+{
+  "ablation_run_ids": [
+    "148-ablation-split",
+    "ablation-start"
+  ],
+  "checked_raw_entries": 20,
+  "contribution": {
+    "ablate": false,
+    "actual_after": 2,
+    "address": 24,
+    "before": 0,
+    "child": 9,
+    "native_after": 2,
+    "parent": 8,
+    "tick": 26048,
+    "trace": {
+      "arg": 0,
+      "child": 9,
+      "op": 2,
+      "pc": 9,
+      "ptr": 24,
+      "reg": 2,
+      "tick": 26048,
+      "uid": 8
+    }
+  },
+  "integrated_corresponding_gate": false,
+  "integrated_relation_cycles": [
+    {
+      "allocation_ticks": [
+        25801
+      ],
+      "births": [
+        [
+          "BIRTH",
+          26182,
+          9,
+          10,
+          10
+        ]
+      ],
+      "grant_tick": 25793,
+      "scoped_writes": 92,
+      "stride": 51,
+      "uid": 9
+    },
+    {
+      "allocation_ticks": [],
+      "births": [],
+      "grant_tick": 26182,
+      "scoped_writes": 0,
+      "stride": 47,
+      "uid": 10
+    }
+  ],
+  "integrated_same_pc_execution": false,
+  "integrated_same_tick_slots": [
+    {
+      "arg": 2,
+      "child": 10,
+      "op": 0,
+      "pc": 9,
+      "ptr": 0,
+      "reg": 1,
+      "tick": 26066,
+      "uid": 9
+    },
+    {
+      "arg": 7,
+      "child": 10,
+      "op": 4,
+      "pc": 10,
+      "ptr": 0,
+      "reg": 1,
+      "tick": 26066,
+      "uid": 9
+    }
+  ],
+  "machine_ticks": 0,
+  "matched_opening_birth_source_rows": 92,
+  "old_ablation_checkpoint_delta": true,
+  "old_grandchild_change": {
+    "ablated": {
+      "arg": 0,
+      "child": 10,
+      "op": 2,
+      "pc": 5,
+      "ptr": 19,
+      "reg": 1,
+      "tick": 26066,
+      "uid": 9
+    },
+    "addresses": [
+      19
+    ],
+    "factual": {
+      "arg": 0,
+      "child": 10,
+      "op": 0,
+      "pc": 5,
+      "ptr": 19,
+      "reg": 1,
+      "tick": 26066,
+      "uid": 9
+    },
+    "tick": 26066
+  },
+  "old_program_change": {
+    "address": 69,
+    "changed": 1,
+    "new": 0,
+    "old": 2,
+    "program_after": "02200020002202002000000000001000002000121121",
+    "program_before": "02200020002202002000020000001000002000121121",
+    "state_sha256": "0572133e69feb43289edfaa51c4940019bec9917f61862beeee813e5012ef639",
+    "tick": 26056,
+    "uid": 9
+  }
+}

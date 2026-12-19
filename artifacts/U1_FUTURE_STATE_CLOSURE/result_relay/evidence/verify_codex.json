@@ -1,0 +1,194 @@
+{
+ "source_identity": {
+  "candidate_files_sha256": {
+   "engineering/candidates/result_relay.py": "8b8c9cd8b46d1a24b26154ea17cd6781d60edf36d23d36155a7b3e4e4de48617",
+   "engineering/candidates/u1_result_relay.py": "e250363b8e843328636e5644fce348f1a368b550da311a1b9ef874ce94793440",
+   "engineering/candidates/test_result_relay.py": "d5c3880836d8aef348b6e141c5de125ae88491d6032f9d37fca869e554ca6541",
+   "artifacts/U1_FUTURE_STATE_CLOSURE/result_relay/MANAGER.md": "36a081bbaadf232f1e663a49207c34f5afc9ed27935d86fbd8eb1d60aa61cb95",
+   "artifacts/U1_FUTURE_STATE_CLOSURE/result_relay/HANDOFF.md": "d3f0407a11c72d2cdcc709ac7822edb61625c83db16bf6bc398396140471eb2f",
+   "artifacts/U1_FUTURE_STATE_CLOSURE/result_relay/evidence/manager.json": "9dba7d7cc677828ce105729b018b4c9fd3c2ec5dc447a3da86911414dbb4201b"
+  },
+  "interfaces_sha256": {
+   "budget_gate.py": "48b7bd12600b9ef34795ace1fa12b0691048768a2f35dd6a6f450b320875dbbf",
+   "checkpoint.py": "77ce112ce374f811ba956dbd8c1675406d17b04c6d719c83351ded0193cfc93c",
+   "effective_execution.py": "88b45d9b320f3d9287db76f18c3b32051f1c85024a3fb12335334245af454b8b",
+   "effective_execution_checker.py": "ab0a3d001fd05c5f46f0b5e933d98272b782702204ee615d6a333100ff539ea8",
+   "effective_execution_gate.py": "4a00647759151e6a8e80f8c6082e1dac2453e60dea72d7e6c1145df60334914e",
+   "incremental_checkpoint.py": "cb22cd819bdcdfd8ef8b5efef79cd3f970fac8e5e2a9a535f5ee5ef27317eb8b",
+   "state_matrix.py": "5383e76ae1b7b61293629bd7edde9f3bcd808053698aac0e7c9fa4e63eff94e2",
+   "state_runtime.py": "4668ea3f36d36d8fcff3a12757212518bf5b9a93670d6753509cfcbe0d11938d",
+   "streaming.py": "7919f87f88359319c53f307399d553f5c01f2b59276137e1d52227677b5de47b",
+   "test_checkpoint.py": "f9fb525f076145153c004b7efc7d0995ff25fb2d1a97ebf3b96a7192e23799c9",
+   "test_effective_execution.py": "a429b3e939eda21633c889fb833092b52b181a8eaab26cd4c0e18db095b507c3",
+   "test_effective_execution_gate.py": "deae23cce8374257737ac40fc389e5ca0dfe5674c66717ba73af60b444e31f61",
+   "test_incremental_checkpoint.py": "805675a393dacbba650c4f9d3c3a7afceeeb0d970f697a1e3d149a4a74f56e1d",
+   "test_state_matrix.py": "517beaf511dca0f0afb3fb0e62344ef0359633f6626efb075fdad172ae906402",
+   "test_streaming_transitions.py": "d1cbf566acf553730c148df24628de5f8c8c516f7ed516e792bf5cbeb924810e",
+   "test_u1_phase_contract_validate.py": "23d6dfdb960b5b47e0b50b59d0bfe9d897d3e7868cea5f102726193c2d7bb352",
+   "transitions.py": "30429bd6f0080155d1974c611e4c24fa3c3ba74436a0f5ebd7d4ee7ec9fda7f8",
+   "u1_phase_contract_validate.py": "f04ae730c2bc1b91cc2b40cf58a580f9a03b926d43dbfc39ca0951532a504eee"
+  },
+  "frozen_manifest_sha256": "4c1cdab79e213d7331be7784c9a98a5106ba4f49d90767918524dcb4aa4e5de3",
+  "input_prefix_sha256": "12d8a9194bc40351f4f2e504613622b84c18d55c6af76be77887d4de21b59b93",
+  "input_prefix_scalars": 68488
+ },
+ "binding": {
+  "effective_mro": [
+   "engineering.candidates.u1_result_relay.ResultRelayPool",
+   "asm_core.bootstrap.BootstrapPool",
+   "asm_core._bootstrap.dataflow_leases.DataflowLeasePool",
+   "asm_core._bootstrap.local_flow.LocalFlowPool",
+   "asm_core._bootstrap.exploration_entry.ExplorationEntryPool",
+   "asm_core._bootstrap.completion_entry.CompletionEntryPool",
+   "asm_core._bootstrap.cyclic_construction.CyclicConstructionPool",
+   "asm_core._bootstrap.validated_copy_leases.ValidatedCopyLeases",
+   "asm_core._bootstrap.verify_transfer.TraceCombined",
+   "asm_core._bootstrap.combined_trial.CombinedPool",
+   "asm_core._bootstrap.mutation_revival.MutationRevivalPool",
+   "asm_core._bootstrap.distributed_gate.DistributedGatePool",
+   "asm_core._bootstrap.arms.GatedPool",
+   "asm_core._bootstrap.fairpool.FairPool",
+   "asm_core._bootstrap.pool.Pool",
+   "builtins.object"
+  ],
+  "mro_minus_result_relay_equals_bootstrap_mro": true,
+  "step_fn_id": "engineering.candidates.u1_result_relay:relay_step",
+  "source_pin": "510d1520f",
+  "profile": "U1/G14-J/result-relay-v1",
+  "candidate_class": "engineering.candidates.u1_result_relay:ResultRelayPool",
+  "rejects_non_widened_input_law": true
+ },
+ "profile_record": {
+  "profile": "U1/G14-J/result-relay-v1",
+  "source_pin": "510d1520f",
+  "input_law": "widened",
+  "reference": false,
+  "configuration_matches_defaults": false,
+  "initial_state": "021200211200222202210201111101000121220222222222",
+  "initial_program": "00000000000000000000000000000000000000000000",
+  "capacity": 3,
+  "budget": 1,
+  "ttl": 20000,
+  "input_tape_sha256": "c680a614513fa8a73542527bd934fca22d0a198eec669fa288f12053150cd7e7",
+  "scheduler": "uid",
+  "scheduler_seed": 960096,
+  "mode": "repair",
+  "arm": "default3",
+  "gate_isa": "simultaneous",
+  "wrap_missing": false,
+  "release_on_full": true,
+  "completion_entry": true,
+  "exploration_entry": false,
+  "local_next": true,
+  "relative_flow": true,
+  "normalize_operands": true,
+  "boundary_flag": false,
+  "pair_only": false,
+  "soft_failures": true,
+  "persistent": true,
+  "protection": true,
+  "parent_profile": "historical-bootstrap-path-b",
+  "relay_semantics": "old T=r=2; snapshot y[i+1]; add to c6 and T"
+ },
+ "registry": {
+  "native": [
+   "L567/D222/G1-C4",
+   "U1/G14-J/historical-bootstrap-path-b"
+  ],
+  "candidate_in_native": false
+ },
+ "candidate_suite": {
+  "tests_run": 3,
+  "failures": [],
+  "errors": [],
+  "ok": true,
+  "smoke_ticks": "12 candidate + 12 reference (test_pool)"
+ },
+ "summary_exhaustive": {
+  "combinations": 19683,
+  "bad": 0
+ },
+ "full_coordinates": {
+  "checked": 512,
+  "coordinate_errors": 0,
+  "identity_errors": 0
+ },
+ "non_interference": {
+  "ticks": 3,
+  "mismatch_ticks": [],
+  "note": "relay_coordinates forced to identity at the harness (candidate source unchanged); native widened == candidate across nodes, events, provenance, ledgers, relations and counters."
+ },
+ "complete_machine_structural": {
+  "ticks": [
+   {
+    "tick": 0,
+    "shared_prestate": true,
+    "mask": [
+     1,
+     1,
+     1
+    ],
+    "diff_coords": [
+     6,
+     34,
+     42,
+     44
+    ],
+    "exact_delta_ok": true
+   },
+   {
+    "tick": 1,
+    "shared_prestate": false,
+    "mask": [
+     0,
+     0,
+     0
+    ],
+    "law_ok": true,
+    "note": "trajectories have legitimately diverged"
+   },
+   {
+    "tick": 2,
+    "shared_prestate": false,
+    "mask": [
+     1,
+     0,
+     1
+    ],
+    "law_ok": true,
+    "note": "trajectories have legitimately diverged"
+   }
+  ],
+  "law_mismatches": 0,
+  "structural_delta_bad": 0,
+  "relay_fired_ticks": [
+   0,
+   2
+  ],
+  "note": "native = BootstrapPool(input_law=widened); each pool's mem[0:48] advances exactly by its own step law (ALLOC writes no content). At the shared tick-0 pre-state the candidate differs from native only at {c6_i} u {T_i} with the exact snapshot delta."
+ },
+ "checkpoint": {
+  "roundtrip_equal": true,
+  "continue_mismatches": 0,
+  "relayed_mem_preserved": true,
+  "candidate_rejects_native_base_checkpoint": true,
+  "native_base_rejects_candidate_checkpoint": true
+ },
+ "csv_matrix": {
+  "uids": [
+   0,
+   1
+  ],
+  "match": true
+ },
+ "attempt_ledger": {
+  "harness_pool_steps": {
+   "count": 22
+  },
+  "cap": 64,
+  "within_budget": true,
+  "committed_suite_smoke_ticks": 24,
+  "natural_comparison_ticks": 0
+ },
+ "verdict": "READY_FOR_D"
+}

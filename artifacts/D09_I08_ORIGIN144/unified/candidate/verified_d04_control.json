@@ -1,0 +1,176 @@
+{
+  "isaEntries": 17,
+  "patterns": 12288,
+  "fieldMax": 19,
+  "controlMax": 32,
+  "peakExample": {
+    "key": "isa/64/split",
+    "ip": 1601,
+    "p": 3052,
+    "trace": [
+      "FETCH",
+      "INC",
+      "AND",
+      "DISPATCH",
+      "LD",
+      "AND",
+      "GT",
+      "BR",
+      "SUB",
+      "ST",
+      "LD",
+      "LD",
+      "ADD",
+      "SHR",
+      "AND",
+      "SUB",
+      "GT",
+      "BR",
+      "LD",
+      "SHL",
+      "SHR",
+      "SHL",
+      "OR",
+      "ST",
+      "ADD",
+      "SUB",
+      "LD",
+      "SHR",
+      "SHL",
+      "SHR",
+      "OR",
+      "ST"
+    ]
+  },
+  "types": {
+    "isa/64/split": {
+      "count": 12774,
+      "max": 32
+    },
+    "isa/3/single": {
+      "count": 2125,
+      "max": 25
+    },
+    "isa/2/single": {
+      "count": 239,
+      "max": 25
+    },
+    "isa/3/split": {
+      "count": 8,
+      "max": 32
+    },
+    "isa/64/single": {
+      "count": 24,
+      "max": 25
+    },
+    "gate-stage/2/single": {
+      "count": 10,
+      "max": 25
+    },
+    "gate-record/64/split": {
+      "count": 60,
+      "max": 31
+    },
+    "gate-record/3/single": {
+      "count": 10,
+      "max": 24
+    }
+  },
+  "phases": [
+    {
+      "cases": 92,
+      "debits": 1188,
+      "stores": 0
+    },
+    {
+      "cases": 257,
+      "debits": 3173,
+      "stores": 0
+    },
+    {
+      "cases": 257,
+      "debits": 15051,
+      "stores": 0
+    },
+    {
+      "cases": 257,
+      "debits": 12277,
+      "stores": 0
+    },
+    {
+      "cases": 257,
+      "debits": 363145,
+      "stores": 80
+    },
+    {
+      "cases": 2053,
+      "debits": 968810,
+      "stores": 15170
+    },
+    {
+      "cases": 89,
+      "debits": 4183,
+      "stores": 0
+    }
+  ],
+  "rollbacks": 50,
+  "chained": 3142,
+  "consumption": [
+    [
+      false,
+      false,
+      [
+        2,
+        4,
+        0,
+        1,
+        2,
+        1,
+        0
+      ]
+    ],
+    [
+      false,
+      true,
+      [
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        3
+      ]
+    ],
+    [
+      true,
+      false,
+      [
+        2,
+        4,
+        1,
+        0,
+        2,
+        0,
+        0
+      ]
+    ],
+    [
+      true,
+      true,
+      [
+        1,
+        0,
+        0,
+        0,
+        2,
+        0,
+        3
+      ]
+    ]
+  ],
+  "extraSplit": {
+    "pointer": 13,
+    "interrupts": 348
+  }
+}

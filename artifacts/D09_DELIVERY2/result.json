@@ -1,0 +1,267 @@
+{
+  "scope": "dense-word/synthetic",
+  "epoch": "f44707364be74625aef6c7e6c8fc85cb",
+  "spec": "cbeeda5231893ddb4141926b362311feed1753d98c64fe23c28558241289821c",
+  "input": "a8c82d1cf2611abce8f5bd1bc303a385e7a9d7365c39ec0b161a6edd6c551af6",
+  "root": "c7776520bdfeb393827ee0c638520ad5658cf68a8b8ac2aa2aacbe99a70bd6cf",
+  "sqlite": "3.55.0",
+  "log": [
+    {
+      "label": "exclusive",
+      "seconds": 3.29
+    },
+    {
+      "label": "Q+ import",
+      "seconds": 14.613,
+      "head": {
+        "phase": 5,
+        "index": 1215,
+        "digest": "2d0c2a42a96e22f2804880ff1d721a8908bc48a16299ce632106a8cafbbbf11b",
+        "state": "4902994c7f0df88c945fd70c703110271c47ce70c7ddcda4dfca2eba7d0605d4"
+      }
+    },
+    {
+      "label": "unconfirmed archive",
+      "seconds": 32.846
+    },
+    {
+      "label": "archive order",
+      "seconds": 32.847
+    },
+    {
+      "label": "overlap",
+      "seconds": 33.703
+    },
+    {
+      "label": "reclaimed",
+      "seconds": 35.246,
+      "last": 1200
+    },
+    {
+      "label": "request conflict",
+      "seconds": 35.896
+    },
+    {
+      "label": "stale",
+      "seconds": 35.897
+    },
+    {
+      "label": "FileNotFoundError",
+      "seconds": 36.342
+    },
+    {
+      "label": "rollback rejected",
+      "seconds": 37.054,
+      "token": {
+        "u": 1215,
+        "a": 1200,
+        "v": 2431,
+        "unit": "2d0c2a42a96e22f2804880ff1d721a8908bc48a16299ce632106a8cafbbbf11b",
+        "archive": "abdb0b8a6ed7dd59714960483bf80beb7482b8ab83ca3f293238334df6100107",
+        "locked": false
+      }
+    },
+    {
+      "label": "recover",
+      "seconds": 49.812,
+      "status": "RECOVERY_REQUIRED",
+      "u": 1215,
+      "d": 1216,
+      "head": {
+        "phase": 6,
+        "index": 1216,
+        "digest": "31bc9e789557e1bf657598a9b17511337561d0bc52ddb9863fb84af972645ff5",
+        "state": "cd1dbebe5efb1287a762d3299c520f1cd72233832874f5cd99f1973e83c14623"
+      },
+      "stageBytes": 21061156
+    },
+    {
+      "label": "recover",
+      "seconds": 61.772,
+      "status": "RECOVERY_REQUIRED",
+      "u": 1215,
+      "d": 1216,
+      "head": {
+        "phase": 6,
+        "index": 1216,
+        "digest": "31bc9e789557e1bf657598a9b17511337561d0bc52ddb9863fb84af972645ff5",
+        "state": "cd1dbebe5efb1287a762d3299c520f1cd72233832874f5cd99f1973e83c14623"
+      },
+      "stageBytes": 21078404
+    },
+    {
+      "label": "SIGKILL-before",
+      "seconds": 61.846,
+      "token": {
+        "u": 1215,
+        "a": 1200,
+        "v": 2431,
+        "unit": "2d0c2a42a96e22f2804880ff1d721a8908bc48a16299ce632106a8cafbbbf11b",
+        "archive": "abdb0b8a6ed7dd59714960483bf80beb7482b8ab83ca3f293238334df6100107",
+        "locked": false
+      }
+    },
+    {
+      "label": "recover",
+      "seconds": 74.386,
+      "status": "RECOVERY_REQUIRED",
+      "u": 1215,
+      "d": 1216,
+      "head": {
+        "phase": 6,
+        "index": 1216,
+        "digest": "31bc9e789557e1bf657598a9b17511337561d0bc52ddb9863fb84af972645ff5",
+        "state": "cd1dbebe5efb1287a762d3299c520f1cd72233832874f5cd99f1973e83c14623"
+      },
+      "stageBytes": 21078404
+    },
+    {
+      "label": "SIGKILL-after",
+      "seconds": 74.463,
+      "token": {
+        "u": 1216,
+        "a": 1200,
+        "v": 2432,
+        "unit": "31bc9e789557e1bf657598a9b17511337561d0bc52ddb9863fb84af972645ff5",
+        "archive": "abdb0b8a6ed7dd59714960483bf80beb7482b8ab83ca3f293238334df6100107",
+        "locked": false
+      }
+    },
+    {
+      "label": "recover",
+      "seconds": 87.09,
+      "status": "OBSERVATION_INCOMPLETE",
+      "u": 1216,
+      "d": 1216,
+      "head": {
+        "phase": 6,
+        "index": 1216,
+        "digest": "31bc9e789557e1bf657598a9b17511337561d0bc52ddb9863fb84af972645ff5",
+        "state": "cd1dbebe5efb1287a762d3299c520f1cd72233832874f5cd99f1973e83c14623"
+      },
+      "stageBytes": 21078404
+    },
+    {
+      "label": "binding",
+      "seconds": 87.092
+    },
+    {
+      "label": "SIGKILL-after",
+      "seconds": 87.183,
+      "token": {
+        "u": 1216,
+        "a": 1200,
+        "v": 2433,
+        "unit": "31bc9e789557e1bf657598a9b17511337561d0bc52ddb9863fb84af972645ff5",
+        "archive": "abdb0b8a6ed7dd59714960483bf80beb7482b8ab83ca3f293238334df6100107",
+        "locked": false
+      }
+    },
+    {
+      "label": "recover",
+      "seconds": 100.488,
+      "status": "OBSERVATION_INCOMPLETE",
+      "u": 1216,
+      "d": 1216,
+      "head": {
+        "phase": 6,
+        "index": 1216,
+        "digest": "31bc9e789557e1bf657598a9b17511337561d0bc52ddb9863fb84af972645ff5",
+        "state": "cd1dbebe5efb1287a762d3299c520f1cd72233832874f5cd99f1973e83c14623"
+      },
+      "stageBytes": 21078404
+    },
+    {
+      "label": "recover",
+      "seconds": 113.039,
+      "status": "RECOVERY_REQUIRED",
+      "u": 1216,
+      "d": 1217,
+      "head": {
+        "phase": 0,
+        "index": 1217,
+        "digest": "b7518b4001c4a0b92168e7d4ec3fe3f3766a3f4815cd26c0d7544ad7511e2f05",
+        "state": "af93124acd712d7ed0d7872f877ad1feb49066fd289dcabd4bf31aeab2e08d71"
+      },
+      "stageBytes": 21078404
+    },
+    {
+      "label": "unconfirmed archive",
+      "seconds": 113.087
+    },
+    {
+      "label": "reclaimed",
+      "seconds": 113.118,
+      "last": 1217
+    },
+    {
+      "label": "recover",
+      "seconds": 125.543,
+      "status": "BUDGET_END",
+      "u": 1217,
+      "d": 1217,
+      "head": {
+        "phase": 0,
+        "index": 1217,
+        "digest": "b7518b4001c4a0b92168e7d4ec3fe3f3766a3f4815cd26c0d7544ad7511e2f05",
+        "state": "af93124acd712d7ed0d7872f877ad1feb49066fd289dcabd4bf31aeab2e08d71"
+      },
+      "stageBytes": 21095490
+    },
+    {
+      "label": "all receipts",
+      "seconds": 126.278,
+      "count": 1217,
+      "token": {
+        "u": 1217,
+        "a": 1217,
+        "v": 2437,
+        "unit": "b7518b4001c4a0b92168e7d4ec3fe3f3766a3f4815cd26c0d7544ad7511e2f05",
+        "archive": "b33348c1eb4384feeabfff9b64764a7db0fa1f9c5dae5da1dd3dae3c02c5dea7",
+        "locked": false
+      }
+    },
+    {
+      "label": "recover",
+      "seconds": 126.407,
+      "status": "CONFLICT"
+    },
+    {
+      "label": "locked",
+      "seconds": 126.408
+    }
+  ],
+  "manifests": [
+    {
+      "first": 1,
+      "last": 1200,
+      "previous": "c7776520bdfeb393827ee0c638520ad5658cf68a8b8ac2aa2aacbe99a70bd6cf",
+      "firstBefore": "c7776520bdfeb393827ee0c638520ad5658cf68a8b8ac2aa2aacbe99a70bd6cf",
+      "lastDigest": "d5dd159e22cc7416a286beac6c2849e5718229efcf9780b9e53c9fea825a7027",
+      "lastState": "5d611af65d0949d8ffcaa113b34d28fa02c4259b1aa8cd39c0629cf965085c3f",
+      "bytes": 20802436,
+      "sha256": "715e7525227330fb173d5c441dd01cb81d2ada3d913ca3f054ea4388d87e7ec8",
+      "previousSegment": "c7776520bdfeb393827ee0c638520ad5658cf68a8b8ac2aa2aacbe99a70bd6cf"
+    },
+    {
+      "first": 1201,
+      "last": 1217,
+      "previous": "d5dd159e22cc7416a286beac6c2849e5718229efcf9780b9e53c9fea825a7027",
+      "firstBefore": "5d611af65d0949d8ffcaa113b34d28fa02c4259b1aa8cd39c0629cf965085c3f",
+      "lastDigest": "b7518b4001c4a0b92168e7d4ec3fe3f3766a3f4815cd26c0d7544ad7511e2f05",
+      "lastState": "af93124acd712d7ed0d7872f877ad1feb49066fd289dcabd4bf31aeab2e08d71",
+      "bytes": 293054,
+      "sha256": "ad636a858dfa9a30d2d9b8a435777fa81ca9beb1bb1c5309cadbda70eb9c98f9",
+      "previousSegment": "abdb0b8a6ed7dd59714960483bf80beb7482b8ab83ca3f293238334df6100107"
+    }
+  ],
+  "bytes": {
+    "authority": 1777664,
+    "segments": 291744,
+    "originalObservations": 615636
+  },
+  "rssKiB": {
+    "driver": 106736,
+    "maxChild": 134216
+  }
+}

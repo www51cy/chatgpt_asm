@@ -1,0 +1,2 @@
+# §81 PRODUCTIVE-RELATION-COMPOSITION
+[Decision](RESULT81.md), [protocol](protocol81.json), [candidate](../../../engineering/candidates/u1_lease_address.py), [fixture](fixture81.py), [fixture result](fixture81.json), [runner](run81.py), [verification](verify81.py), [evidence](evidence81.json), [raw manifest](candidate/SHA256SUMS). 18 artificial ISA slots positive; single natural candidate 68488 completed, zero activations and exact old trajectory. Prototype closed, no tuning or new run authorization. D independent review pending. U1 frozen; §78 independent engineering asset.

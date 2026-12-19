@@ -1,0 +1,119 @@
+{
+  "fixture": "P1_TTL_AFTER_RESTORE",
+  "evidence_class": "ENGINEERING_FIXTURE",
+  "profile": "U1/G14-J/historical-bootstrap-path-b",
+  "profile_record": {
+    "profile": "historical-bootstrap-path-b",
+    "source_pin": "510d1520f",
+    "input_law": "historical",
+    "reference": false,
+    "configuration_matches_defaults": true,
+    "initial_state": "000000000000000000000000000000000000000000000000",
+    "initial_program": "00000000000000000000000000000000000000000000",
+    "capacity": 3,
+    "budget": 6,
+    "ttl": 3,
+    "input_tape_sha256": "2b6c3095f9988ccb2d7fcef6f246d9f648ae1e479cc6feaa42f0af01a577e210",
+    "scheduler": "uid",
+    "scheduler_seed": 960096,
+    "mode": "repair",
+    "arm": "default3",
+    "gate_isa": "simultaneous",
+    "wrap_missing": false,
+    "release_on_full": true,
+    "completion_entry": true,
+    "exploration_entry": false,
+    "local_next": true,
+    "relative_flow": true,
+    "normalize_operands": true,
+    "boundary_flag": false,
+    "pair_only": false,
+    "soft_failures": true,
+    "persistent": true,
+    "protection": true
+  },
+  "tape_sha256": "2b6c3095f9988ccb2d7fcef6f246d9f648ae1e479cc6feaa42f0af01a577e210",
+  "ttl": 3,
+  "trajectory": [
+    {
+      "tick": 0,
+      "nodes": [
+        0,
+        1
+      ],
+      "removed": []
+    },
+    {
+      "tick": 1,
+      "nodes": [
+        0,
+        1
+      ],
+      "removed": []
+    },
+    {
+      "tick": 2,
+      "nodes": [
+        0,
+        1
+      ],
+      "removed": []
+    },
+    {
+      "tick": 3,
+      "nodes": [
+        1
+      ],
+      "removed": [
+        [
+          3,
+          0,
+          0,
+          1,
+          1
+        ]
+      ]
+    }
+  ],
+  "ttl_deleted_founder_at_tick3": true,
+  "survivor_uid1_alive_at_boundary": true,
+  "boundary_next_tick": 4,
+  "boundary_restore_full_state_match": true,
+  "continue_ticks": [
+    4,
+    5
+  ],
+  "post_continue_full_state_match": true,
+  "checkpoint_sha256": "b027bb21bc5c270bfe483aaa6ee447c4f9a0ec9f282ebf99ed5dc9b3d4733b3a",
+  "final_payload_sha_equal": true,
+  "source_removed": [
+    [
+      3,
+      0,
+      0,
+      1,
+      1
+    ],
+    [
+      5,
+      1,
+      0,
+      1,
+      0
+    ]
+  ],
+  "full_state_method": "explicit dict: next_tick, events, removed, selfwrites_all, provenance, active_steps, max_nodes, nextid, denials, faults, reused, allocation_attempts, per-node(mem,born,live,pc,ptr,reg,halt,fault,gen,parent,child)",
+  "natural_reachability": "UNPROVEN (later-born survivor injected by fixture)",
+  "status": "PASS",
+  "budget": {
+    "total_steps": 8,
+    "per_instance": {
+      "ttl_source": 6,
+      "ttl_target": 2
+    },
+    "caps": {
+      "total": 2000,
+      "instance": 400
+    }
+  }
+}

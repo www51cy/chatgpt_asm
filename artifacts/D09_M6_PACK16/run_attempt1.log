@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/mnt/data/m6_pack16/pack16.py", line 168, in <module>
+    ap=argparse.ArgumentParser();ap.add_argument('repo',type=Path);ap.add_argument('source',type=Path);ap.add_argument('out',type=Path);a=ap.parse_args();main(a.repo.resolve(),a.source.resolve(),a.out.resolve())
+                                                                                                                                                          ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/m6_pack16/pack16.py", line 164, in main
+    after={str(p.relative_to(source)):filehash(p) for p in source.rglob('*') if p.is_file()};require(source_before==after,'source run mutated');require(len(neg)==9,'negative coverage')
+                                                                                                                                                ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/m6_pack16/pack16.py", line 16, in require
+    if not ok: raise ValueError(msg)
+               ^^^^^^^^^^^^^^^^^^^^^
+ValueError: negative coverage

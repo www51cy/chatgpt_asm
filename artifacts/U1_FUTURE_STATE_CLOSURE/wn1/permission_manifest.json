@@ -1,0 +1,83 @@
+{
+  "task": "WN1",
+  "title": "固定宽字符自然组织鉴别 — 固定许可清单（§55）",
+  "authz_id": "WN1-NATURAL-ORG-2026-12",
+  "run_dir_absolute": "/root/chatgpt_asm/artifacts/U1_FUTURE_STATE_CLOSURE/wn1/run",
+  "prereg_binding": {
+    "note": "run_wn1.py re-hashes input_tape.txt / PROTOCOL.md / run_wn1.py / permission_manifest.json against PREREG.json at startup; any mismatch -> BLOCKED, no step.",
+    "files_in_PREREG.json": ["input_tape", "protocol", "runner", "manifest"]
+  },
+  "physics_frozen": {
+    "engine": "BootstrapPool (path-b historical candidate)",
+    "source_pin": "510d1520f",
+    "input_law": "historical",
+    "reference": false,
+    "initial_state": "0 x48",
+    "initial_program": "0 x44",
+    "capacity": 3,
+    "ttl": 20000,
+    "budget": 60000,
+    "mechanisms": "bootstrap._MECHANISMS default (scheduler=uid, seed=960096, mode=repair, arm=default3, gate_isa=simultaneous, release_on_full=true, completion_entry=true, local_next=true, relative_flow=true, normalize_operands=true, soft_failures=true, persistent=true, protection=true, wrap_missing=false, exploration_entry=false, boundary_flag=false, pair_only=false)",
+    "expected_mro_first": "asm_core.bootstrap.BootstrapPool",
+    "expected_mro_last_engine": "asm_core._bootstrap.pool.Pool",
+    "expected_step_fn": "asm_core._bootstrap.state.candidate_step"
+  },
+  "input": {
+    "source": "千字文 opening, A-selected, 64 distinct Unicode scalars",
+    "tape_file": "input_tape.txt",
+    "construction": "(64-char sequence repeated) truncated to exactly 60000 scalars, no separators / punctuation / newline, no substitution, no filtering",
+    "scalars": 60000,
+    "distinct_scalars": 64,
+    "distinct_effective_classes": 63,
+    "bit_lengths": [24],
+    "sigma_law": "(int.from_bytes(utf8,'big') mod 2187, 8*len(utf8)); engine input_domain f1e25d8575714d5eaf9da4e199d9763e36a8b5e3 authoritative",
+    "sha256_utf8": "5878da354a3d0cc1c78ae19c5b3e281b474aff7c63e2eab971746e2f5a082804"
+  },
+  "budget_frozen": {
+    "max_step_attempts": 60000,
+    "max_live_opportunities": 180000,
+    "founders": 1,
+    "instances": 1,
+    "additional_machine_steps": 0
+  },
+  "allowed": [
+    "single manual loop of native Pool.step(t) for t=0,1,2,... consecutively",
+    "read native per-tick ledgers: events, trace, flow_events, soft_events, provenance, copy_checks, blocks, generic_writes, revivals, removed, validated, leases, reg_source",
+    "native capture_checkpoint (initial / per-birth / final), zero step consumed",
+    "pure effective_execution decoder for boundary-derived gate fields, labelled DERIVED",
+    "per-step ordinal+tick ledger with flush+fsync",
+    "stop and exception logs",
+    "static file hashing (119 mirror, tape, prereg binding)"
+  ],
+  "forbidden": [
+    "Pool.run()",
+    "native fetch beyond the per-step _fetch_code the engine performs inside step(t)",
+    "recovery / restore_checkpoint / restarting or deleting the run marker",
+    "counterfactual runs",
+    "input search / substitution / filtering",
+    "gate-preimage search (no enumeration of state48 for a trigger)",
+    "observer hooks / _instr_loop override / MRO change / monkeypatching",
+    "unaccepted generic effective_execution_gate / budget_gate",
+    "re-running a failed authorization; historical budget carry-over",
+    "editing CURRENT.md / HANDOFF.md / frozen physics / old evidence",
+    "git push"
+  ],
+  "stop_conditions": [
+    "step attempts reach 60000",
+    "no live nodes",
+    "live opportunities exceed 180000",
+    "first exception (BaseException) — preserve native side effects and last legal boundary, do not continue",
+    "key evidence continuity / legal-domain breakage"
+  ],
+  "one_time_start": {
+    "marker": "<run_dir>/WN1-NATURAL-ORG-2026-12.RUN_STARTED",
+    "mode": "O_CREAT|O_EXCL; non-overwritable; no restart / reset / delete path"
+  },
+  "honest_boundaries": [
+    "not a sandbox against arbitrary OS tampering; trusted executor + fixed directory boundary",
+    "deleting the whole run directory / marker is an OS-level action outside the harness promise",
+    "gatepreimage/fetch raw recomputable only from boundary -> DERIVED or UNKNOWN, never DIRECT",
+    "non-interference and dynamic recovery remain OPEN (no new observer); old OPEN items persist",
+    "step 1 does not execute any machine path; real run only after D READY_TO_RUN on exact prereg"
+  ]
+}

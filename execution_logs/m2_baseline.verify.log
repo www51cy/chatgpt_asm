@@ -1,0 +1,55 @@
+{"scope": "SYNTHETIC_ONLY", "units": 68, "revisions": 140, "events": 23, "links": 605, "words": 259597, "fields": 12839, "steps": 34812, "actions": 742770, "lifecycle": [[14, "ALLOC", [1, 1]], [31, "WRITE", [1, 1]], [42, "AGE", [0, 1]], [42, "AGE", [1, 1]], [67, "ALLOC", [0, 2]]], "versions": {"run": "m1-cycle", "units": 68, "compared": 18768, "counts": {"ROOT": 184, "INPUT_ATTEMPT": 288, "INPUT_COMMIT": 288, "same_commit": 164, "GATE_READ": 288, "consumed_event_version": 288, "FETCH": 24, "ALLOC": 184, "WRITE_ATTEMPT": 1, "WRITE_COMMIT": 1, "AGE": 184}, "sealed_fetch": []}, "unitBytes": 116704, "obsBytes": 10552742, "compressedObsBytes": 1580759, "dbBytes": 155648, "plainCoreMs": 326.592981, "observedCoreMs": 1256.873407, "controllerSeconds": 95.57635730499999, "driverKiB": 127096, "workerMaxKiB": 127096, "plainMaxKiB": 71108, "production": 0, "recursion": "OPEN"}
+{
+  "scope": "M1_SYNTHETIC_ONLY",
+  "units": 68,
+  "observations": 68,
+  "segments": [
+    {
+      "file": "000000000001-000000000017.jsonl.gz",
+      "raw": "b499ac344916f38f8ee9413fd93799c55c6d95cc9769cc7564b1dc975489c3db",
+      "stored_equal": true
+    },
+    {
+      "file": "000000000018-000000000034.jsonl.gz",
+      "raw": "2ee0fb5a1fb5efd52a20eeb3ec9f7495ef804a09efad1a94a16ba258d79c5cbc",
+      "stored_equal": true
+    },
+    {
+      "file": "000000000035-000000000051.jsonl.gz",
+      "raw": "182dc9bf89fd5274c6c3c3736b3c172bfda76169eb9dc25364b6924cadf3b7ed",
+      "stored_equal": true
+    },
+    {
+      "file": "000000000052-000000000068.jsonl.gz",
+      "raw": "2a5b765e0820ef10593bc024ea4e4758be0e494f8a46f26c19692a8e603ce9a2",
+      "stored_equal": true
+    }
+  ],
+  "tables": {
+    "runs": 1,
+    "units": 69,
+    "archives": 5,
+    "obs": 68,
+    "conflicts": 0,
+    "requests": 140,
+    "issued": 68
+  },
+  "operations": 227,
+  "csvs": {
+    "events.csv": "78b9d34eaa12d9d4cab32b0a3e0ff8755dc9e7e39f3cb83c3861fb40e98684ed",
+    "links.csv": "680425941d887ba9062f1046c13efb85aea5f8d44add120da4f71782b9189335",
+    "matrix.csv": "74ff69d7f0ed43a6cec1829913ed8908e0bdaf6d1ff4000a8580e8f6d97bd8b8"
+  },
+  "final": {
+    "token": {
+      "u": 68,
+      "a": 68,
+      "v": 140,
+      "unit": "71a8be8dd3f1a37d4abeb560481d9145d4380eda8c6b5cafd59b2a8991e213da",
+      "archive": "122b69f4bb4832140f223997c84fe14736b1544faa57cfbbecd0f2f4a7d12043",
+      "locked": false
+    },
+    "status": "BUDGET_END"
+  },
+  "db_storage_equal": false
+}

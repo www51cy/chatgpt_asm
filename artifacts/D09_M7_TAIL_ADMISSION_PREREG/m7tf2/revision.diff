@@ -1,0 +1,45 @@
+--- m7tf/slice132.py
++++ m7tf2/slice132.py
+@@ -1,5 +1,5 @@
+-"""Proposed six short calls for the interrupted 132nd tick; no default live run."""
+-import fcntl, hashlib, json, os, resource, shutil, sqlite3, sys, time
++"""Stable-host six-cut continuation of tick132; no default live run."""
++import fcntl, hashlib, json, os, resource, shutil, socket, sqlite3, sys, time
+ from pathlib import Path
+ H=lambda b:hashlib.sha256(b).hexdigest()
+ J=lambda x:(json.dumps(x,sort_keys=True,separators=(',',':'))+'\n').encode()
+@@ -36,7 +36,7 @@
+     return (i-1,2227,v),(i,2227,v+2),(('advance',i,'PENDING_CONFIRM'),('confirmUnit',i,'OBSERVATION_INCOMPLETE'),('observe',i,'READY'))
+ def gate(approval):
+     need(approval.is_file(),'NO_NEW_AUTHORIZATION');a=json.loads(approval.read_bytes())
+-    want=dict(decision='A_SLICE132_AFTER_D_READY',source_commit=SOURCE,start_db_sha256=DB,inventory_sha256=INV,root=ROOT,prior=PRIOR,range=[2241,2244],slices=[0,1,2,3,4,5],reference_sha256=REF)
++    want=dict(decision='A_STABLE_HOST_SLICE132_AFTER_D_READY',failed_attempt_commit='03ba1cb700823a6fe83dfa09ba3cf2a2e97fc119',authorized_host='d282-run',source_commit=SOURCE,start_db_sha256=DB,inventory_sha256=INV,root=ROOT,prior=PRIOR,range=[2241,2244],slices=[0,1,2,3,4,5],reference_sha256=REF)
+     need(all(a.get(k)==v for k,v in want.items()),'NO_NEW_AUTHORIZATION')
+     need(all(isinstance(a.get(k),str) and len(a[k])==40 and all(c in '0123456789abcdef' for c in a[k]) for k in ('stopped_d_commit','frozen_commit','d_review_commit','a_authorization_commit')),'commit identity')
+     need(a.get('sha256')=={'slice132.py':sha(HERE/'slice132.py'),'PROTOCOL.md':sha(HERE/'PROTOCOL.md'),'closure.py':CLOSURE,'resume.py':RESUME},'frozen source identity')
+@@ -61,6 +61,8 @@
+ def run(root,source,evidence,work,approval,k):
+     start=time.monotonic();ah=gate(approval);initial,final,ops=plan(k)
+     need(not work.is_relative_to(source) and not source.is_relative_to(work) and not work.is_relative_to(evidence) and not evidence.is_relative_to(work),'distinct work')
++    need(work.parent.is_dir() and not work.parent.is_symlink(),'work parent must exist')
++    need(socket.gethostname()=='d282-run' and Path('/etc/machine-id').read_text().strip()=='e801c4db80a644fda3962a0280812f08' and Path('/proc/sys/kernel/random/boot_id').read_text().strip()=='9afa5472-9280-40fc-a5e6-5f1911aebac8','qualified host identity')
+     x=source_check(root,source,evidence)
+     resource.setrlimit(resource.RLIMIT_NOFILE,(512,resource.getrlimit(resource.RLIMIT_NOFILE)[1]))
+     sys.path.insert(0,str(root/'m7tc'));import closure as c
+@@ -91,7 +93,6 @@
+                 old=list(a.w.glob('m3-active-*'));need(len(old)==1 and old[0].name==RESIDUE and old[0].is_dir() and not old[0].is_symlink() and not list(old[0].iterdir()),'residue identity');old[0].rename(a.w/('preserved-'+RESIDUE));sync(a.w)
+             c.check(m,Restricted);r=a.act('recover');need(tok(r['token'])==initial and r['status']==('OBSERVATION_INCOMPLETE' if k==0 else 'READY'),'reopen')
+             need(a.worker_head['index']==initial[0] and a.worker_head['digest']==sha(work/'plain'/m.name(initial[0])),'reopen head')
+-            need(time.monotonic()-start<12,'no time reserve for mutating group')
+             for op,i,status in ops:
+                 c.check(m,Restricted);z=a.act(op,i);need(z['status']==status,'unexpected '+op)
+                 if op=='advance':need((a.l.s/m.name(i)).read_bytes()==(work/'plain'/m.name(i)).read_bytes(),'reference disagreement')
+@@ -106,7 +107,7 @@
+             advances=sum(w['kind']=='advance' for w in m.WORKER_CALLS);need(advances==int(1<=k<=4),'advance count')
+             head=a.worker_head; a.close();a=None
+             found=original_files(source,work,x,k);found.pop(MARK)
+-            elapsed=time.monotonic()-start;need(elapsed<20,'slice wall limit exceeded')
++            elapsed=time.monotonic()-start
+             put(work/cut(k),dict(slice=k,initial=initial,final=final,head=head,approval_sha256=ah,inventory_sha256=H(J(found)),dirs=dirs(work),new_advances=advances,elapsed_s=round(elapsed,6)))
+             (work/MARK).unlink();sync(work)
+             print((work/cut(k)).read_text(),end='')

@@ -1,0 +1,81 @@
+{
+  "section": 160,
+  "revision": "v2-zero-step-precheck-correction",
+  "id": "A160-CAPABILITY-HANDOFF-SUCCESSION",
+  "role": "A科研经理",
+  "base_sha": "5226d2bbe1b5184f4b34006d92fbd179ddeaff2b",
+  "cut": 22565,
+  "end": 27216,
+  "max_steps": 4651,
+  "frozen_u1": true,
+  "prereg_v1": "adb109565b400c435f674270c79f352ed90243ae",
+  "v1_machine_steps": 0,
+  "v1_precheck": "PRECHECK160_V1.json",
+  "candidate_blob": "4bc365de6fd11fce94d5a2e286f5707e8d4f86fd",
+  "runner_blob": "dc714e0846ec554aa84bd693daea2acd8ef0d768",
+  "verifier_blob": "e8c6716d297d20f1127e2736cb32d1fbf0dbc2f7",
+  "source_sha256": {
+    "artifacts/U1_FUTURE_STATE_CLOSURE/witnessed_writer_handoff/run159.py": "a803894f3d83215e7870d2c994c33368f53830c3040256a34966956dfb6d0e20",
+    "artifacts/U1_FUTURE_STATE_CLOSURE/witnessed_writer_handoff/evidence159.json": "45251f3e3e68120586e7ca50faf84039459303a6c9b356367e3e4a91e781cd7c",
+    "engineering/candidates/u1_witnessed_writer_handoff.py": "80967440f32eff183a07550bbd43dd4084af2d0d8a40d34667876c5b9da7fbfe"
+  },
+  "precheck_correction": {
+    "reason": "v1 direct-producer retirement is structurally unreachable because the older live ancestor still has child=producer at every archived full refusal; v1 changes no node before that guard.",
+    "evidence": "§159 states/evidence; zero §160 machine steps",
+    "correction": "preserve direct producer; retire only its older faulted ancestor after dynamic relation+writer handoff and actual writer expression"
+  },
+  "construction": {
+    "rule": "At native birth capture the pending-pair writer contract as a bounded writer receipt. A later full native ALLOC refusal may retire only the older faulted ancestor of the direct producer, while preserving the direct producer, and only after the child holds the inherited delivery relation and actually executed that inherited writer. The refused ALLOC is never replayed.",
+    "resource_accounting": "capacity remains 3; no §160 extra work slot/credit; inherited work accounting unchanged",
+    "state_cost": [
+      "one bounded writer receipt per live recipient",
+      "one first-expression receipt",
+      "audit events"
+    ],
+    "forbidden": [
+      "fixed UID",
+      "fixed tick trigger",
+      "forced allocation",
+      "replayed refused allocation",
+      "capacity increase",
+      "extra instruction slot",
+      "stride tuning",
+      "writer-position tuning",
+      "future trace replay",
+      "retire direct producer"
+    ]
+  },
+  "fixed_horizon": {
+    "basis": "§159 actual phase: first inherited writer expression 26192, next refusal 26195, next native ALLOC 26199, next WRITE 26203; writer period 11. 92 opportunities plus one post-completion cycle.",
+    "archived_first_expression": 26192,
+    "archived_first_eligible_refusal": 26195,
+    "archived_next_alloc": 26199,
+    "archived_first_write_after_alloc": 26203,
+    "observed_writer_period": 11,
+    "end": 27216,
+    "no_extension": true
+  },
+  "gates": [
+    "resource_handoff_after_actual_writer_expression",
+    "later_native_allocation_without_replay",
+    "actual_inherited_relation_consumption",
+    "actual_material_writes",
+    "native_birth",
+    "effective_relation_regrant",
+    "writer_receipt_regrant"
+  ],
+  "verdicts": [
+    "NO_RESOURCE_HANDOFF",
+    "RESOURCE_HANDOFF_NO_NATIVE_ALLOCATION",
+    "NATIVE_ALLOCATION_NO_RELATION_CONSUMPTION",
+    "RELATION_CONSUMPTION_NO_NATIVE_BIRTH",
+    "NATIVE_BIRTH_NO_RELATION_REGRANT",
+    "RELATION_REGRANT_NO_WRITER_REGRANT",
+    "RECURSIVE_PRODUCTION_AND_CAPABILITY_REFORMATION_POSITIVE"
+  ],
+  "stop": {
+    "negative": "Close this exact v2 construction; do not tune writer/stride/window inside §160.",
+    "positive": "Freeze candidate; matched causal separation and D audit before any 9b PASS claim."
+  },
+  "evidence_boundary": "Engineered fixed meta-law on one sealed §159 history; no opening-state generality or autonomous invention claim."
+}

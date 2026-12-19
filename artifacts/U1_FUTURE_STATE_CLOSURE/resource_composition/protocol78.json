@@ -1,0 +1,17 @@
+{
+  "id": "U1-RESOURCE-COMPOSITION-78",
+  "input_head": "157b57dce4542a97a664b8d0132ca8d9c7fc839d",
+  "authorization": "A one candidate run, 68488 attempts maximum, zero baseline, no retry",
+  "source_sha256": {
+    "engineering/candidates/u1_resource_composition.py": "d1a6bc9ffa8a952271169c5e36c90a7c427af521a5c30ec2c85ec22ee37409b3",
+    "engineering/candidates/u1_relation_order.py": "3447aad6e1a6397e5943eea71ec627f5950288d1e50389d191ee7526b78b3a53",
+    "artifacts/U1_FUTURE_STATE_CLOSURE/resource_composition/run78.py": "2d37f99524f81dc7620f9e866c89d10f79a65e1d7a3f99d5958d0fe10b3023ac",
+    "engineering/interfaces/checkpoint.py": "77ce112ce374f811ba956dbd8c1675406d17b04c6d719c83351ded0193cfc93c",
+    "engineering/interfaces/state_runtime.py": "4668ea3f36d36d8fcff3a12757212518bf5b9a93670d6753509cfcbe0d11938d",
+    "engineering/interfaces/state_matrix.py": "5383e76ae1b7b61293629bd7edde9f3bcd808053698aac0e7c9fa4e63eff94e2"
+  },
+  "design": "Full new ALLOC slot deferred once within same tick; native UID priority in deferred phase, fresh fetch; no persistent queue, capacity unchanged.",
+  "stop": "no live, exception, budget or identity failure; no retry",
+  "acceptance": "Compare sealed U1 and \u00a777 first conflict, births, actual resource events; no inference of recursive accumulation from birth count.",
+  "preflight_correction": "First Python import failed before main, zero issued machine attempts; restore missing direct checkpoint dependencies from prior sealed snapshot, no candidate or runner change."
+}

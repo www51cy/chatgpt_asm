@@ -1,0 +1,60 @@
+{
+  "source": {
+    "rom": "7f76d5fa6f82106416932383f6f83914d9ca3e01333547eaca3c3cee93b48a71",
+    "resume": "adb07df2200fd324073da9f4cc47614aae04ad75e3d935977ad4d352ee9eda7c",
+    "word": "c618a8dac42a8499528f3dd562579797b20efe62eb17f93349175560cf2af9a2",
+    "contract": "cbc08552c8bdae41f879295214876c141268a8cf8d3bde5ee21b34c32bd928c3"
+  },
+  "counts": {
+    "scalar": 1112064,
+    "absent": 1,
+    "invalid": 985087
+  },
+  "roundtrip": 2097152,
+  "admitBoundaryCases": 9,
+  "rejectedOutsideEncoding": 7,
+  "immutableTape": true,
+  "inputRouteCases": 24,
+  "inputPaths": {
+    "inactive": {
+      "ip": 1425,
+      "steps": 4
+    },
+    "activePresent": {
+      "ip": 46,
+      "steps": 7
+    },
+    "activeAbsent": {
+      "ip": 1425,
+      "steps": 7
+    }
+  },
+  "skippedTailWrites": [
+    [
+      2379,
+      8,
+      "1"
+    ],
+    [
+      2379,
+      8,
+      "0"
+    ],
+    [
+      2048,
+      3,
+      "3"
+    ]
+  ],
+  "capacityCases": 243,
+  "minReservedCreditMargin": 8656,
+  "origin": {
+    "words": 68488,
+    "distinct": 25,
+    "utf8": "0e38f9619b72950fb391ac99b4e22483b7f1c25b478dc43cc1fcd1827dec5063",
+    "tape21LE": "85d4f67ddd1a48f326b8fd38b3c4855cac41b8ca210f4bd9966347f3cf13cc11"
+  },
+  "machine_units": 0,
+  "restore": 0,
+  "fetch": 0
+}

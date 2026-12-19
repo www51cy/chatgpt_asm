@@ -1,0 +1,462 @@
+{
+  "boundaries": [
+    "D independent post-audit only; no rerun of the 204-unit comparison, no advance, no new approval, no new authority transaction, no new reference, no 145 tick.",
+    "Live site and durable one-shot claim preserved untouched; no marker removed; wrapper one-shot refusal remains in force.",
+    "M5 remains sole formal authority; 9a bounded; 9b/10 and I1/I2 not passed; CI/deployment paused. Single paired run cannot identify batching causality; cost claims are limited to this paired run on d282-run."
+  ],
+  "commits": {
+    "a_execution_authorization": "aa06b534aa4f916fcd46b19b3d179653884c94d0",
+    "execution_archive_commit": "a7b06d646aadf4eec407b094bda6c9483451e785",
+    "manager_comparison_commit": "2a2e62f1475ef25d1e5a0854da56ad0646208256",
+    "prior_d_audit": "dc0c256d464a288d13c3d21c6e87ea943220d79a",
+    "tf2_source_run_commit": "eb8ef9dd2b7301df1a797062457c0a07b113ad1a",
+    "tg_terminal_2448_commit": "27ee7aebeece421f336728a28b19ae16e36f2823",
+    "v2_entry_commit": "1efd0d2dcf8a0b1e2438dd266a2a99172f282613",
+    "v2_qualification_commit": "fbc2bce2fd65cf05e6ab8a41eb48e8813dff73e2"
+  },
+  "cost_accounting": {
+    "baseline_external_ns": 3394208079789,
+    "baseline_external_seconds": 3394.208079789,
+    "baseline_inner_reported_rounded": 3376.161,
+    "baseline_inner_seconds_full": 3376.1611255917232,
+    "external_ratio": 0.29687599954055877,
+    "faster_ticks": 12,
+    "leases": [
+      103,
+      122,
+      141,
+      160,
+      179,
+      198,
+      217,
+      236,
+      255,
+      274,
+      293,
+      9
+    ],
+    "manager_result_independent_equal": true,
+    "manager_result_sha256": "5f549b275b865fe918bf2d3f2e50208a5fb1af8c58cf13c2d21833cdf6aedd5a",
+    "other_seconds": 265.573,
+    "pair": {
+      "first_tick_seconds": 46.92,
+      "last_tick_seconds": 58.37,
+      "pair_rchar": 93452262598,
+      "percent_of_v2": 62.84420070162347,
+      "total_ns": 633255191770
+    },
+    "per_tick": [
+      {
+        "base_ns": 188460006106,
+        "leases": 103,
+        "other_ns": 21716147346,
+        "pair_ns": 46915192660,
+        "recover_ns": 6688133463,
+        "tick": 133,
+        "v2_ns": 76347290140
+      },
+      {
+        "base_ns": 206295725886,
+        "leases": 122,
+        "other_ns": 21216670457,
+        "pair_ns": 48035682262,
+        "recover_ns": 6742612093,
+        "tick": 134,
+        "v2_ns": 77030144039
+      },
+      {
+        "base_ns": 221294517237,
+        "leases": 141,
+        "other_ns": 21455506240,
+        "pair_ns": 49189664553,
+        "recover_ns": 6826801117,
+        "tick": 135,
+        "v2_ns": 78542179821
+      },
+      {
+        "base_ns": 240158244041,
+        "leases": 160,
+        "other_ns": 21797183434,
+        "pair_ns": 49997536101,
+        "recover_ns": 6849353248,
+        "tick": 136,
+        "v2_ns": 79722194051
+      },
+      {
+        "base_ns": 255168796697,
+        "leases": 179,
+        "other_ns": 21731981489,
+        "pair_ns": 51148063070,
+        "recover_ns": 6956440180,
+        "tick": 137,
+        "v2_ns": 80886304936
+      },
+      {
+        "base_ns": 273050745897,
+        "leases": 198,
+        "other_ns": 22045664769,
+        "pair_ns": 52277429514,
+        "recover_ns": 7017371961,
+        "tick": 138,
+        "v2_ns": 82409869610
+      },
+      {
+        "base_ns": 291016290207,
+        "leases": 217,
+        "other_ns": 22219907471,
+        "pair_ns": 53267640567,
+        "recover_ns": 7081064697,
+        "tick": 139,
+        "v2_ns": 83639630947
+      },
+      {
+        "base_ns": 308079226187,
+        "leases": 236,
+        "other_ns": 22351466647,
+        "pair_ns": 54587381444,
+        "recover_ns": 7162798864,
+        "tick": 140,
+        "v2_ns": 85202467011
+      },
+      {
+        "base_ns": 323709155342,
+        "leases": 255,
+        "other_ns": 22786809642,
+        "pair_ns": 55424887693,
+        "recover_ns": 7243404554,
+        "tick": 141,
+        "v2_ns": 86524934816
+      },
+      {
+        "base_ns": 340273186603,
+        "leases": 274,
+        "other_ns": 22872926002,
+        "pair_ns": 56294324661,
+        "recover_ns": 7352884036,
+        "tick": 142,
+        "v2_ns": 87622527199
+      },
+      {
+        "base_ns": 362298774044,
+        "leases": 293,
+        "other_ns": 23026178592,
+        "pair_ns": 57744368756,
+        "recover_ns": 7504532850,
+        "tick": 143,
+        "v2_ns": 89392767944
+      },
+      {
+        "base_ns": 384403411542,
+        "leases": 9,
+        "other_ns": 22352649694,
+        "pair_ns": 58373020489,
+        "recover_ns": 7551462086,
+        "tick": 144,
+        "v2_ns": 100338605822
+      }
+    ],
+    "recover_seconds": 84.977,
+    "rss": {
+      "baseline_max_rss_kib": 150364,
+      "increase_percent": 17.66380250591897,
+      "v2_max_rss_kib": 176924
+    },
+    "speedup": 3.3684097116223146,
+    "time": {
+      "baseline_sys_s": 1225.49,
+      "baseline_user_s": 2177.26,
+      "v2_sys_s": 135.32,
+      "v2_user_s": 878.23
+    },
+    "v2_external_ns": 1007658916336,
+    "v2_external_seconds": 1007.658916336,
+    "v2_inner_seconds": 1005.8712656204589,
+    "wall_drop_percent": 70.31240004594412
+  },
+  "live_preservation": {
+    "claim": {
+      "head": "aa06b534aa4f916fcd46b19b3d179653884c94d0",
+      "present": true,
+      "work": "/tmp/asm_i08_v2_once_dc0c256d"
+    },
+    "failure_and_145_markers_absent": true,
+    "live_run_logs_match_archive": 50,
+    "live_run_present": true,
+    "live_work_counts": {
+      "dirs": 11,
+      "files": 2299
+    },
+    "live_work_inventory_equals_archive": true,
+    "source_db_sha256": "81aa9e4ecf69121fc76828f884d5ee9b41fbc0ab5f8d9ec504526c75c70356e0",
+    "source_inventory_matches_source": true,
+    "source_tree_counts": {
+      "bytes": 244373512,
+      "dirs": 11,
+      "files": 2360,
+      "pycache_dirs": 0,
+      "symlinks": 0
+    },
+    "source_tree_matches_pin": true,
+    "source_tree_sha256": "0f07d42b04dd307f916d0425b9f91fe02c4a63d2a028cd970c8c9c889204008c",
+    "wrapper_one_shot_static": {
+      "baseline_pinned": true,
+      "completed_status": true,
+      "durable_claim": true,
+      "exact_12_ticks_range": true,
+      "requires_head_parent_prior_d": true,
+      "unused_claim_and_run_check": true
+    }
+  },
+  "logs": {
+    "approval_sha256": "a3360842c9f1463c6bc07dbdf03fbeb0254fbb154505dae6e8c08851eab5593e",
+    "completed": {
+      "approval_sha256": "a3360842c9f1463c6bc07dbdf03fbeb0254fbb154505dae6e8c08851eab5593e",
+      "baseline_seconds": 3394.208079789,
+      "external_seconds": 1007.658916336,
+      "final": {
+        "a": 2448,
+        "archive": "395b8d6c52ff70f8049408c43f177af81bc1ed9e37269f50c97ef5de0e27600d",
+        "locked": false,
+        "u": 2448,
+        "unit": "9af729c8b918b137bceed1ba5e33d15e2a2f2d953a76bdbacf6a2a29d4f68331",
+        "v": 5040
+      },
+      "status": "WAIT_POSTAUDIT",
+      "wall_ns": [
+        76347290140,
+        77030144039,
+        78542179821,
+        79722194051,
+        80886304936,
+        82409869610,
+        83639630947,
+        85202467011,
+        86524934816,
+        87622527199,
+        89392767944,
+        100338605822
+      ]
+    },
+    "host": "d282-run",
+    "outer_exit": 0,
+    "outer_stdout_stderr_empty": true,
+    "stdout_json_equals_raw_tick": true,
+    "tick_exits_all_zero": true,
+    "tick_logs": 12,
+    "time_totals": {
+      "max_rss_kib": 176924,
+      "per_tick_rss_kib": [
+        122996,
+        121420,
+        111924,
+        114432,
+        129260,
+        111844,
+        113636,
+        114308,
+        111764,
+        111788,
+        113800,
+        176924
+      ],
+      "sys_s": 135.32,
+      "user_s": 878.23
+    }
+  },
+  "pins": {
+    "artifacts/D09_I08_ORIGIN144/suffix/integration/active_obs/live_obs_batch.py": "a5d9f501235d907e57b6f7186ea11232a4be3f172b3a9514d24cf919ec420c78",
+    "artifacts/D09_I08_ORIGIN144/suffix/live_integration/execute_once.py": "2799c3579f705f81bb8697f91bee11204af52083988807b0bdea636be1564cd5",
+    "artifacts/D09_I08_ORIGIN144/suffix/live_integration/manager_204/RESULT.md": "b48dd62480a27de387fac1c0324676e69eaa0b96f1e8fe46234f2c6de083c01a",
+    "artifacts/D09_I08_ORIGIN144/suffix/live_integration/manager_204/compare.py": "e47179e2ab59c5519fd0d457bb952c1514cdf1a9c6c1f8d90937808daa18dff8",
+    "artifacts/D09_I08_ORIGIN144/suffix/live_integration/manager_204/result.json": "5f549b275b865fe918bf2d3f2e50208a5fb1af8c58cf13c2d21833cdf6aedd5a",
+    "artifacts/D09_I08_ORIGIN144/suffix/live_integration/once_aa06b534/RESULT.md": "cb58f2c3899c019a3cb9d08ce419cbf0cc29a7932f1652244e69bf72c5811751",
+    "artifacts/D09_I08_ORIGIN144/suffix/live_integration/once_aa06b534/verified.json": "7ffe975a9b2032e2a8bb5115f6f93f67f700a86311bd9dda070be104381fdf38",
+    "artifacts/D09_I08_ORIGIN144/suffix/live_integration/once_aa06b534/verify_once.py": "14f14e966652c0c9706936876554eb811169a70d9acc3704fe3f0ef47f3dcdcc",
+    "artifacts/D09_I08_ORIGIN144/suffix/live_integration/regression_v2.py": "cd4cb64c7d3b239741d54b19e2a8036f07d6c81d6f359088ae06209768e1d1b1"
+  },
+  "positive_path": {
+    "archives_chain_ok": 145,
+    "counts": {
+      "archives": 145,
+      "conflicts": 0,
+      "issued": 2448,
+      "obs": 2448,
+      "publication": 2,
+      "publication_base": 1,
+      "requests": 5040,
+      "units": 2449
+    },
+    "db_sha256": "b0570b4d68f911ec46cf58b32500d915a753278cf1cef3576a76dd7a17be5b69",
+    "gap_rejections": [
+      [
+        2,
+        "rowid contiguity"
+      ],
+      [
+        4620,
+        "rowid contiguity"
+      ],
+      [
+        4622,
+        "rowid contiguity"
+      ],
+      [
+        5039,
+        "rowid contiguity"
+      ]
+    ],
+    "new_receipts": {
+      "by_op": {
+        "archive": 12,
+        "obs": 204,
+        "unit": 204
+      },
+      "count": 420,
+      "rows": "4621..5040"
+    },
+    "ops_log": {
+      "advance_ops": 204,
+      "confirm_archive_ops": 12,
+      "confirm_unit_ops": 204,
+      "equals_tg_raw": true,
+      "lines": 650,
+      "observe_ops": 204,
+      "pack_manifest_matches": 12,
+      "pack_segment_ops": 12,
+      "reclaim_ops": 12,
+      "tail": [
+        "finish",
+        "publish"
+      ]
+    },
+    "publication": {
+      "g7_digest": "0682a458a080de5359913deda494533ba71911621718af4c3c7e212eed191bba",
+      "g8_bytes": 28678472,
+      "g8_digest": "6d474ed24b26bab8d9508ed2d236d09b0aa8bfa8f2939d8457b4afab28cbe4fa",
+      "g8_observations": 272,
+      "g8_pack_sha256": "6499246edbf92071fc93aa65c6b5a11544efbb12f47080e4cb87766afb813771",
+      "g8_record_sha256": "6d474ed24b26bab8d9508ed2d236d09b0aa8bfa8f2939d8457b4afab28cbe4fa",
+      "g8_segments": 16,
+      "g8_units": 272
+    },
+    "receipt_replay": {
+      "aliases_all": 2448,
+      "aliases_suffix": 204,
+      "receipts": 5040,
+      "receipts_archive": 144,
+      "receipts_obs": 2448,
+      "receipts_unit": 2448
+    },
+    "rev_formulas_ok": true,
+    "runs": [
+      2448,
+      2448,
+      5040
+    ],
+    "unit_obs_issued_bindings_ok": 204
+  },
+  "publication_recovery": {
+    "inventory_composition_exact": true,
+    "new_reference_files": 0,
+    "obs": {
+      "new_tg_match": 204,
+      "old_source_match": 68
+    },
+    "pack": {
+      "bytes": 28678472,
+      "equals_tg_raw": true,
+      "magic": "ASMPACK1",
+      "obs_objects": 272,
+      "rows": 304,
+      "segment_objects": 32,
+      "segments": 16,
+      "sha256": "6499246edbf92071fc93aa65c6b5a11544efbb12f47080e4cb87766afb813771"
+    },
+    "removed_categories": {
+      "integrated/writer/obs": 68,
+      "integrated/writer/segments": 8
+    },
+    "removed_recovered_from_pack": 76,
+    "rg_origin_identity_exact": true,
+    "segments": {
+      "count": 16,
+      "lines_each": 17,
+      "manifest_checks_ok": true,
+      "new_tg_match": 12,
+      "old_source_match": 4
+    },
+    "source_references_unchanged": [
+      "reference-129.json",
+      "reference-130.json",
+      "reference-131.json",
+      "tail-reference-132.json"
+    ],
+    "terminal_check_exact": true,
+    "work_diff_exact": true
+  },
+  "submitted_verifiers": {
+    "compare_exact": true,
+    "compare_result_sha256": "5f549b275b865fe918bf2d3f2e50208a5fb1af8c58cf13c2d21833cdf6aedd5a",
+    "compare_runs": 2,
+    "once_manifest": {
+      "exact_coverage": true,
+      "files_total": 79,
+      "listed": 78
+    },
+    "once_raw_entries": 16,
+    "verify_once_exact": true,
+    "verify_once_runs": 2,
+    "verify_once_summary": {
+      "added": 15,
+      "advance_calls": 204,
+      "approval_sha256": "a3360842c9f1463c6bc07dbdf03fbeb0254fbb154505dae6e8c08851eab5593e",
+      "baseline_external_seconds": 3394.208079789,
+      "changed": 1,
+      "db_sha256": "b0570b4d68f911ec46cf58b32500d915a753278cf1cef3576a76dd7a17be5b69",
+      "delta_files": 16,
+      "external_seconds": 1007.658916336,
+      "final": {
+        "a": 2448,
+        "archive": "395b8d6c52ff70f8049408c43f177af81bc1ed9e37269f50c97ef5de0e27600d",
+        "locked": false,
+        "u": 2448,
+        "unit": "9af729c8b918b137bceed1ba5e33d15e2a2f2d953a76bdbacf6a2a29d4f68331",
+        "v": 5040
+      },
+      "group8_sha256": "6499246edbf92071fc93aa65c6b5a11544efbb12f47080e4cb87766afb813771",
+      "inner_seconds": 1005.8712656204589,
+      "max_rss_kib": 176924.0,
+      "ok": true,
+      "ratio": 0.29687599954055877,
+      "removed": 76,
+      "ticks": 12
+    }
+  },
+  "ticks_chain": {
+    "advance_worker_heads_checked_per_arm": 204,
+    "auths_dynamic_publication_recovery": 1,
+    "auths_initialize": 12,
+    "auths_total": 13,
+    "leases": [
+      103,
+      122,
+      141,
+      160,
+      179,
+      198,
+      217,
+      236,
+      255,
+      274,
+      293,
+      9
+    ],
+    "once_vs_tg_initial_final_equal": true,
+    "tg_reference_chain_ok": true,
+    "tick_summary_exact": true,
+    "ticks": 12
+  },
+  "verdict": {
+    "actual_once_204_run_and_manager_comparison_postaudit": "READY"
+  }
+}

@@ -1,0 +1,37 @@
+{
+ "scope": "Existing CI regression mirrored verbatim from .github/workflows/engineering-verify.yml. Separate line from the §63 single-slot/step fixture budget: these do NOT run the V2 candidate test suite and add 0 to the 128/64 corrective budget.",
+ "jobs": {
+  "job_g14j_verify": {
+   "cmd": "python3 tools/verify_g14j_e4i.py",
+   "result": "PASS",
+   "detail": "Frozen base 119/119 raw files, 91 Python files SHA256 PASS; E4-I five CSV cuts full_state_equal (47 tests + five cuts)",
+   "exit": 0,
+   "log": "ci_logs/g14j_verify.log"
+  },
+  "job_g14j_candidate_fixtures": {
+   "cmd": "PYTHONPATH=mathematics:engineering/interfaces:bases/U1/G14J/source python3 -B -m unittest -v engineering.candidates.test_register_jump engineering.candidates.test_register_jump_pool",
+   "result": "OK",
+   "detail": "8 tests OK (pre-existing register-jump fixtures unaffected by V2 candidate)",
+   "exit": 0,
+   "log": "ci_logs/g14j_candidate_fixtures.log"
+  },
+  "job_l567": {
+   "cmd": "sha256sum --strict -c SHA256SUMS; sha256sum --strict -c FROZEN.sha256; python3 -B -S verify.py; sha256sum -c SHA256SUMS; python3 -B -S -m unittest -v test_profiles test_checkpoint_l567",
+   "result": "PASS",
+   "detail": "SHA PASS + 5 worlds PASS + 8 tests OK",
+   "exit": 0,
+   "log": "ci_logs/l567.log"
+  },
+  "job_uid41": {
+   "cmd": "sha256sum --strict -c UID41_EVIDENCE.sha256; python3 -B -S uid41_stream.py; tar extract; cmp; diff -qr",
+   "result": "PASS",
+   "detail": "214 historical ticks, 16 sealed CSV, restart 608809; cmp/diff empty (UID41_ALL_EQUAL)",
+   "exit": 0,
+   "log": "ci_logs/uid41.log"
+  }
+ },
+ "runner": {
+  "python": "3.13.5",
+  "note": "CI invokes 'python'; local box has only 'python3' (same 3.13.5). Commands otherwise mirrored verbatim; L567/UID41 use -B -S as in CI."
+ }
+}

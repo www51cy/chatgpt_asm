@@ -1,0 +1,2 @@
+# §82 COMPLETION-RELATION
+[Decision](RESULT82.md), [protocol](protocol82.json), [source](../../../engineering/candidates/u1_completion_relation.py), [fixture](fixture82.py), [fixture result](fixture82.json), [runner](run82.py), [verify](verify82.py), [evidence](evidence82.json), [raw hashes](candidate/SHA256SUMS). Actual 44872 completed NO_LIVE, two natural activations and child READ, two births. Both address sets saturated (44/44); retention negative vs sealed §79. Prototype closed, no further run authorization, D pending. U1 frozen; §78 independent asset.

@@ -1,0 +1,38 @@
+{
+  "id": "U1-PRODUCTIVE-RELATION-81",
+  "input_head": "d5ce7c8991e2f67ab4a1abe8089cdcec2f67736c",
+  "authorization": "A: one three-arm synthetic fixture 18 ISA slots, zero full steps; if pass, one candidate natural run max68488 attempts; zero comparator replay, no retries",
+  "question": "Can active native lease material be consumed by ordinary READ raw8 and create a distinct validated transfer while native protection remains? Does it express naturally under fixed §79 input?",
+  "input": {
+    "path": "artifacts/U1_FUTURE_STATE_CLOSURE/organization_expression/input79.txt",
+    "sha256": "3b49cf5c7c87948ae30bcaa01b523906a5da321137be4900587dd6601e4e797e",
+    "chars": 68488,
+    "rule": "keep first 3340 characters (ticks 0..3339), reverse remaining characters exactly once; preserve histogram; no search"
+  },
+  "shared": {
+    "seed": "021200211200222202210201111101000121220222101102",
+    "blank44": true,
+    "initial_program": "44 zero trits (mem[48:92] all 0)",
+    "capacity": 3,
+    "ttl": 40000,
+    "input_law": "widened",
+    "reference": false,
+    "start": "from the opening state (no historical restore / no continuation)",
+    "mechanisms": "U1 _MECHANISMS unchanged (scheduler=uid, scheduler_seed=960096, mode=repair, arm=default3, gate_isa=simultaneous, release_on_full, completion_entry, local_next, relative_flow, normalize_operands, soft_failures, persistent, protection; boundary_flag=False, pair_only=False)"
+  },
+  "frozen_manifest_sha256": "4c1cdab79e213d7331be7784c9a98a5106ba4f49d90767918524dcb4aa4e5de3",
+  "budget_per_arm": 68488,
+  "source_sha256": {
+    "engineering/candidates/u1_resource_composition.py": "d1a6bc9ffa8a952271169c5e36c90a7c427af521a5c30ec2c85ec22ee37409b3",
+    "engineering/candidates/u1_relation_order.py": "3447aad6e1a6397e5943eea71ec627f5950288d1e50389d191ee7526b78b3a53",
+    "engineering/interfaces/checkpoint.py": "77ce112ce374f811ba956dbd8c1675406d17b04c6d719c83351ded0193cfc93c",
+    "engineering/interfaces/state_runtime.py": "4668ea3f36d36d8fcff3a12757212518bf5b9a93670d6753509cfcbe0d11938d",
+    "engineering/interfaces/state_matrix.py": "5383e76ae1b7b61293629bd7edde9f3bcd808053698aac0e7c9fa4e63eff94e2",
+    "artifacts/U1_FUTURE_STATE_CLOSURE/organization_expression/run79.py": "3103d905f916ec05c40313b14b89bc845c14740aef3b37d046d22637d22995b5",
+    "engineering/candidates/u1_lease_address.py": "09ef01ebfa7891ce6a4a8bc9f3dae51380f04184ee52fcea0c710460a26f40ef",
+    "artifacts/U1_FUTURE_STATE_CLOSURE/productive_relation/fixture81.py": "c8deac3c14f0e4d5b3aced2f4d8e7c1a18ff5a4f11706f73abe50794b7e78fe8",
+    "artifacts/U1_FUTURE_STATE_CLOSURE/productive_relation/run81.py": "dad5114b49b62a17396c2e8c482a4373939810b1e5e6da4c1834f8ca2abbca6a"
+  },
+  "criteria": "Fixture native vs candidate vs lease removal. Natural compare sealed §79 candidate; record first activation, effective pointer and subsequent actual READ validations, birth tuples, retention or loss. No inference of new independent productive function from address change. No tuning or new input.",
+  "stop": "Fixture assertion, identity mismatch, exception, no live or budget. No repeat or new variant."
+}

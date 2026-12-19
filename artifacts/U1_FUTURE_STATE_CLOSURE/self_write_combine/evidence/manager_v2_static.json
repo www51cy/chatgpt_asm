@@ -1,0 +1,106 @@
+{
+  "task": "§63 A write-point reconstruction",
+  "input_head": "0ba8f528f6b853d5ff3758b56c96fad19f23c6b9",
+  "pool_blob": "3977419428dd35781f2e7ff950044406332961ae",
+  "source_splice_reversible": true,
+  "native_method_lines": 131,
+  "added_lines": 11,
+  "c3_calculated_from_read_class_declarations": {
+    "base": [
+      "BootstrapPool",
+      "DataflowLeasePool",
+      "LocalFlowPool",
+      "ExplorationEntryPool",
+      "CompletionEntryPool",
+      "CyclicConstructionPool",
+      "ValidatedCopyLeases",
+      "TraceCombined",
+      "CombinedPool",
+      "MutationRevivalPool",
+      "DistributedGatePool",
+      "GatedPool",
+      "FairPool",
+      "Pool",
+      "object"
+    ],
+    "v2": [
+      "SelfWriteCombinePoolV2",
+      "BootstrapPool",
+      "DataflowLeasePool",
+      "LocalFlowPool",
+      "ExplorationEntryPool",
+      "CompletionEntryPool",
+      "CyclicConstructionPool",
+      "ValidatedCopyLeases",
+      "TraceCombined",
+      "CombinedPool",
+      "MutationRevivalPool",
+      "DistributedGatePool",
+      "GatedPool",
+      "FairPool",
+      "CombineWritePoint",
+      "Pool",
+      "object"
+    ]
+  },
+  "native_wrappers_order_preserved": true,
+  "write_aliases": [
+    {
+      "raw": "0200",
+      "raw_arg": 0,
+      "recipient": "child",
+      "combine": false
+    },
+    {
+      "raw": "0201",
+      "raw_arg": 1,
+      "recipient": "self",
+      "combine": false
+    },
+    {
+      "raw": "0202",
+      "raw_arg": 2,
+      "recipient": "child",
+      "combine": false
+    },
+    {
+      "raw": "0210",
+      "raw_arg": 3,
+      "recipient": "self",
+      "combine": false
+    },
+    {
+      "raw": "0211",
+      "raw_arg": 4,
+      "recipient": "child",
+      "combine": false
+    },
+    {
+      "raw": "0212",
+      "raw_arg": 5,
+      "recipient": "self",
+      "combine": false
+    },
+    {
+      "raw": "0220",
+      "raw_arg": 6,
+      "recipient": "child",
+      "combine": false
+    },
+    {
+      "raw": "0221",
+      "raw_arg": 7,
+      "recipient": "self",
+      "combine": true
+    },
+    {
+      "raw": "0222",
+      "raw_arg": 8,
+      "recipient": "child",
+      "combine": false
+    }
+  ],
+  "static_status": "PASS (actual JS source splice reversal, C3 and contract enumeration)",
+  "runtime_status": "NOT_RUN",
+  "limitations": "No Python import or real-engine run in A; source-derived implementation and new fixtures require actual execution. No independent confirmation of original candidate or baseline full bytes. D BLOCKED remains. Exact three fetches expected by delegation, not dynamically certified."
+}

@@ -1,0 +1,225 @@
+{
+  "attempt_cap": 128,
+  "attempts_total": 30,
+  "authorization": "artifacts/U1_FUTURE_STATE_CLOSURE/u1_evo/MANAGER_74.md",
+  "candidate_sources": {
+    "engineering/candidates/evo_collision.py": "7c2bb70ea355194288fee1903146d8a30a4c3c47f9525dd3d14e7084c30ca72e",
+    "engineering/candidates/u1_evo_collision.py": "7a782f96054f55edefdad212b14edbb8a69021eae20b5eef98cf14507db743e1",
+    "engineering/interfaces/checkpoint.py": "77ce112ce374f811ba956dbd8c1675406d17b04c6d719c83351ded0193cfc93c"
+  },
+  "frozen_sources": {
+    "bases/U1/G14J/source/asm_core/_bootstrap/fairpool.py": "3c6b2ce0ff7c26fd0db29254a0dbdd2f646baab4eced1e559a7d965ed212c1bd",
+    "bases/U1/G14J/source/asm_core/_bootstrap/mutation_revival.py": "2218a98976b061aca06605d741e2b529c63bfda1baa3a4eb8e42f8ce7e955df7",
+    "bases/U1/G14J/source/asm_core/_bootstrap/pool.py": "a1a6ae870d3cb1ea9a25780c476e4b7c44230e6b19bdfc03e070f3856110fffc",
+    "bases/U1/G14J/source/asm_core/_bootstrap/validated_copy_leases.py": "ff93c4c2e26f774ddcd21b867fa3d50a4324e1721d2c79358da8216b27f908e3",
+    "bases/U1/G14J/source/asm_core/bootstrap.py": "cd23b72941c149f921fc1fd1b0d8d194b0e88888fae7e241b23d5fd649ab1229",
+    "bases/U1/G14J/source/asm_core/state.py": "5111bbcc376f86bf7464da78a243c545cf6e8951c9b6d7790d3700c102fea144"
+  },
+  "harness": "verify_u1_evo.py",
+  "input_head": "7ed64fbbff82566b9bc2a42f1b8491074f29c667",
+  "natural_computation": false,
+  "run_tag": "integration74_run2",
+  "section": "74",
+  "synthetic": true,
+  "synthetic_boundary": {
+    "collision_content_address": 44,
+    "collision_expected_value": 2,
+    "founder_state": [
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      1,
+      2,
+      1,
+      2,
+      2,
+      2,
+      2,
+      0,
+      0,
+      2,
+      2,
+      2,
+      1,
+      2,
+      2,
+      1,
+      0,
+      2,
+      1,
+      2,
+      0,
+      1,
+      0,
+      2,
+      2,
+      2,
+      1,
+      2,
+      1,
+      2,
+      1,
+      1,
+      2,
+      1,
+      2,
+      0,
+      0,
+      2,
+      1,
+      1,
+      1,
+      0
+    ],
+    "gate_program_address": 50,
+    "gate_value": 2,
+    "note": "x2 = frozen widened law applied to (x0, tape[0]); search is pure, 0 pool.step",
+    "pc_block": 0,
+    "post_update_state_x2": [
+      0,
+      1,
+      2,
+      1,
+      1,
+      2,
+      1,
+      1,
+      0,
+      1,
+      0,
+      2,
+      2,
+      0,
+      2,
+      1,
+      1,
+      2,
+      1,
+      2,
+      0,
+      0,
+      2,
+      1,
+      0,
+      2,
+      0,
+      1,
+      2,
+      1,
+      2,
+      2,
+      0,
+      1,
+      1,
+      2,
+      2,
+      0,
+      1,
+      0,
+      2,
+      1,
+      2,
+      1,
+      0,
+      2,
+      0,
+      1
+    ],
+    "search_iterations": 150
+  },
+  "tests": {
+    "A_no_block_native_parity": {
+      "active_steps_base": {
+        "0": 10
+      },
+      "active_steps_candidate": {
+        "0": 10
+      },
+      "blocks_base": 0,
+      "blocks_candidate": 0,
+      "collision_events": 0,
+      "ticks": 10,
+      "verdict": "PASS"
+    },
+    "B_block_identity_one_content_change": {
+      "active_steps": {},
+      "block": {
+        "address": 50,
+        "new": 2,
+        "old": 0,
+        "tick": 0,
+        "uid": 0
+      },
+      "collision_event": {
+        "address": 44,
+        "block_index": 0,
+        "new": 2,
+        "old": 0,
+        "rejected_address": 50,
+        "rejected_new": 2,
+        "rejected_old": 0,
+        "tick": 0,
+        "uid": 0
+      },
+      "content_diff_addresses": [
+        44
+      ],
+      "program_unchanged": true,
+      "verdict": "PASS"
+    },
+    "C_real_execution_slot": {
+      "active_steps_equal": {
+        "0": 1
+      },
+      "base_content_equals_x2": true,
+      "block_equal": true,
+      "content_diff_vs_base": [
+        44
+      ],
+      "events_equal": true,
+      "frozen_persistent_reuse": 1,
+      "verdict": "PASS"
+    },
+    "D_checkpoint_event_stream": {
+      "collision_events_after_tick0": [
+        {
+          "address": 44,
+          "block_index": 0,
+          "new": 2,
+          "old": 0,
+          "rejected_address": 50,
+          "rejected_new": 2,
+          "rejected_old": 0,
+          "tick": 0,
+          "uid": 0
+        }
+      ],
+      "continued_ticks": [
+        1,
+        2,
+        3
+      ],
+      "cross_class_rejection": {
+        "base_into_evo": "TypeError",
+        "evo_into_base": "TypeError"
+      },
+      "restore_equality": true,
+      "verdict": "PASS"
+    },
+    "E_candidate_reference_phase_parity": {
+      "cases": 12288,
+      "machine_ticks": 0,
+      "verdict": "PASS"
+    },
+    "identity_inheritance": {
+      "mro_parent": "BootstrapPool",
+      "profile": "U1/G14-J/evo-collision-v1",
+      "step_fn_id": "asm_core.state:candidate_step",
+      "verdict": "PASS"
+    }
+  },
+  "verdict": "PASS"
+}

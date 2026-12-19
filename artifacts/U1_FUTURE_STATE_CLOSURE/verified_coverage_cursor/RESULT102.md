@@ -1,0 +1,9 @@
+# §102 A sustained verified coverage construction
+
+Executed authorization `15bb35d66ad87d1fba6153d1b655df3fea0dfaaf`. Single fixed fork, 33812 factual prefix and 9528 per arm, 52868 paired attempts and completions. Exact starting checkpoint clones, §97 control and §102 candidate from the fixed cut, pinned source and frozen manifest checked. Control full node rows and 22 ledger slices match the sealed trajectory. No retry, extension, or new natural run.
+
+Selection mathematics: the rule-dependent stride is coprime to its band width, so each finite scan covers the entire band. Exhaustively checked 25392 single-hole cases and 276 full cases. This guarantees discovery of an existing hole conditional on entering the selector. It does not guarantee another authorized transfer or a post-transfer trigger.
+
+Actual control: 1906 verified writes, one program address, 1/92 peak. Actual candidate: 44 verified writes at 44 distinct program addresses, full program at 34027, peak 45/92 with one content cell. Both arms have zero UID2→UID4 rule carries and births. Native dispatch repeatedly executes content WRITE at address 22, but frozen pool program WRITE provenance is emitted only for ptr>=48; TraceCombined copy_checks consumes that provenance. Therefore the implemented cursor has no verified event on which to advance after the band switch. This is a real runtime/observation-interface boundary, not evidence of a missing machine content WRITE. [Boundary evidence](boundary102.json) and complete comparison CSV.
+
+Decision: retain completed program coverage as a bounded engineering result. Close the fixed candidate comparison with full production negative. Next construction must recognize actual content READ→WRITE using existing per-slot execution and register provenance with exact post-dispatch verification, before reusing the coverage selector. Keep frozen recording semantics unchanged. No further computation authorized; D pending and 9b/10 unchanged.

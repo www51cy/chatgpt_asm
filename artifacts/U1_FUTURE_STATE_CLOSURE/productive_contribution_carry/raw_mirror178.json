@@ -1,0 +1,89 @@
+{
+  "input": "18701c08db990ac8db45cf4a9c0a873259df0bbc",
+  "pre_registration": "1f9baf3a2126beb397a18041cd4443fc64bf3a83",
+  "raw_commit": "ebbae8afd369451c8c73d41280fbc2102e584b7f",
+  "tree": "c32ace09a2cb50d99fd303d3bd31e367b86573ef",
+  "method": "Bridge v3.7 verified staged blobs, CAS, pinned path base64 readback; SHA256 computed from returned bytes and compared to local SHA256, size and Git blob",
+  "raw": [
+    {
+      "path": "SHA256SUMS",
+      "bytes": 555,
+      "blob": "5e536937d41dc2d92faab2dfdeccc349b44a06be",
+      "sha256": "dcfd3629aa1f6501ce1843099b691e546a7ec9d51ae76ec3bbe4fa964d3661d2",
+      "ok": true
+    },
+    {
+      "path": "attempts.jsonl.gz",
+      "bytes": 323797,
+      "blob": "60074d8be59592b2e26e996217499c6928069f6c",
+      "sha256": "5b4d307b1feff855c06ac7e9900ef8b440bb4cb2777dd390e80dc36a2028da75",
+      "ok": true
+    },
+    {
+      "path": "end.json.gz",
+      "bytes": 693440,
+      "blob": "2e3f0cb84c1121a3e6d7af362e48b6ff00f621da",
+      "sha256": "1d7beb8e4680cf025b9e2a1f1b9a6ace91ae69d9c58e16f1ca76c6ae538786f7",
+      "ok": true
+    },
+    {
+      "path": "events.json.gz",
+      "bytes": 666127,
+      "blob": "a5e00fb3ca8e1ecf16c92a3323b4484a9ab41dbe",
+      "sha256": "f7935f1c9348a8a8ac25c6c42423c7c9af257e97fb8c50c712dce0eef328ebc4",
+      "ok": true
+    },
+    {
+      "path": "preflight.json",
+      "bytes": 3619,
+      "blob": "59b2dd8dc7681a389bc544cc957d11732123de8e",
+      "sha256": "78b915918644c371ee59f9c9a4d979427f7d6de59f4bbaa40fd8cf7743ec21f0",
+      "ok": true
+    },
+    {
+      "path": "start.json.gz",
+      "bytes": 13345,
+      "blob": "497422be00e824621b3848ea7e685ddd3d60be73",
+      "sha256": "feff613ce674ff35d762ab34fe741ea22ad1fd28a9d6174690386b57ef3d525e",
+      "ok": true
+    },
+    {
+      "path": "states.jsonl.gz",
+      "bytes": 2680329,
+      "blob": "f6767bb031649418599682c8fede3934d499db20",
+      "sha256": "1a6cd45c855b57b0eaccf1fad91ab8e1c2858eed4988328e6145b2f15054ea35",
+      "ok": true
+    },
+    {
+      "path": "status.json",
+      "bytes": 557,
+      "blob": "3a983fe359aa49e056b8e714b6d7dc7db7677721",
+      "sha256": "9edb8e3bbb6bba599edb76530787791ae5058f4f59b98bc7925da9adb5e1971f",
+      "ok": true
+    }
+  ],
+  "raw_count": 8,
+  "derived_exact_byte_count": 8,
+  "reused_csv": {
+    "blob": "cc397ef77b7ebd0050b88ec8bfbb0cb66e670d6a",
+    "ok": true
+  },
+  "attempts_reuse": {
+    "old_blob": "60074d8be59592b2e26e996217499c6928069f6c",
+    "logical_sha256": "fcd418c38b7389dce055f096f21bdd6aaedf50f34684dc0cbf086bc524f90002",
+    "local_new_gzip_sha256": "de0c43ee4da75a7904f3422bdfebc62900c28dc891527f8cfd3c18d03d7b09d6",
+    "logical_bytes_equal": true
+  },
+  "states_transfer": {
+    "old_blob": "0231ca8dcf2550e15d2275e5992cfc162b671788",
+    "copy_range": [
+      9,
+      2631042
+    ],
+    "new_tail_bytes": 49287,
+    "full_blob_bytes": 2680329,
+    "remote_full_blob": true
+  },
+  "status": "VERIFIED",
+  "independent_D": "PENDING"
+}

@@ -1,0 +1,145 @@
+{
+  "baseline_candidate": {
+    "all_217_match_manifest": true,
+    "candidate_tree_sha256": "122462a95759516f208f7cd3a699d9c71fcaf0613d822f92a0eda01cbc02cda4",
+    "design_files": 217,
+    "manifest_sha256": "46458c7bb2679aafdcd5a816887cd24a3d747f648f9955ffff6199e785c719bf",
+    "patched_files": [
+      "d04_composition.js",
+      "d04_isa_rom.js"
+    ],
+    "reference_only": true
+  },
+  "commit_binding": {
+    "inherited_commits": [
+      "ba594054e31de5627c2ab39d2e642a303453a20f",
+      "1cd8730171bbe9fff440e14ce63c969888ff3227"
+    ],
+    "paths_changed_after_primary_commit": [
+      "artifacts/D09_I08_ORIGIN144/HANDOFF.md",
+      "artifacts/D09_I08_ORIGIN144/unified/D_SUBMISSION.md",
+      "artifacts/D09_I08_ORIGIN144/unified/D_SUBMISSION_MANIFEST.json"
+    ],
+    "primary_evidence_commit": "024353bb667f4e8095b891dfdd3602b0acfd49c2",
+    "primary_evidence_tree_unchanged": true,
+    "verified_head": "a0b54c967ad37dfc0a030e7161163bf74219f533"
+  },
+  "evidence_cross_checks": {
+    "all_cross_checks_pass": true,
+    "fixture_image": "e6b88b1ba1791dd1759eeb29f4100eb8570d5237dab4a74354672ea564ec9ea1",
+    "fixture_units": 4352,
+    "natural_units": 0,
+    "origin_units": 0,
+    "primary_units": 1164296,
+    "replay_comparisons": 767,
+    "replay_rows": 53660,
+    "restart_units": 8656,
+    "schedule_indices": 1164296,
+    "schedule_phases": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        5,
+        1
+      ],
+      [
+        5,
+        2
+      ],
+      [
+        6,
+        0
+      ]
+    ],
+    "segments": 4280,
+    "single_bit_corruptions_rejected": 2079,
+    "tail_units": 136
+  },
+  "manifest_hashes": {
+    "all_pinned_hashes_match": true,
+    "evidence_files": 40,
+    "implementation_files": 24,
+    "m5_core_zip": "e8a13146289e9aabc1bd39d7e67314b17c4bea18a42c25827a540b5ddc42a766",
+    "run200_sha256sums": "95c2e19c063eebeb310658ba464c96dd1caa5012b8275de929d2b276ce7fb62c"
+  },
+  "sha256sums": {
+    "long": {
+      "exact_gz_coverage": true,
+      "listed": 3
+    },
+    "metered": {
+      "exact_gz_coverage": true,
+      "listed": 3
+    },
+    "resident_history": {
+      "exact_gz_coverage": true,
+      "listed": 15
+    },
+    "unified": {
+      "exact_gz_coverage": false,
+      "listed": 7
+    }
+  },
+  "source_guards": {
+    "checkpoint_length_assertion_2079": true,
+    "fee_and_used_cap_assertions": true,
+    "independent_python_verifier_no_transition_import": true,
+    "m5_authority_hashes_bound": true,
+    "root_natural_advance_node_forbidden": true,
+    "root_natural_advance_python_fixture_only": true
+  }
+}

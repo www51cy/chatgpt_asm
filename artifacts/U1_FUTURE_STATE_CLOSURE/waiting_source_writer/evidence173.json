@@ -1,0 +1,227 @@
+{
+  "births": [
+    [
+      "BIRTH",
+      2248,
+      0,
+      1,
+      1
+    ],
+    [
+      "BIRTH",
+      3124,
+      1,
+      2,
+      2
+    ],
+    [
+      "BIRTH",
+      20007,
+      2,
+      3,
+      3
+    ],
+    [
+      "BIRTH",
+      20555,
+      3,
+      4,
+      4
+    ],
+    [
+      "BIRTH",
+      22131,
+      4,
+      5,
+      5
+    ],
+    [
+      "BIRTH",
+      22565,
+      5,
+      6,
+      6
+    ],
+    [
+      "BIRTH",
+      23055,
+      6,
+      7,
+      7
+    ],
+    [
+      "BIRTH",
+      24230,
+      7,
+      8,
+      8
+    ],
+    [
+      "BIRTH",
+      25793,
+      8,
+      9,
+      9
+    ],
+    [
+      "BIRTH",
+      26182,
+      9,
+      10,
+      10
+    ],
+    [
+      "BIRTH",
+      32624,
+      9,
+      11,
+      10
+    ],
+    [
+      "BIRTH",
+      54912,
+      10,
+      12,
+      11
+    ],
+    [
+      "BIRTH",
+      65254,
+      12,
+      13,
+      12
+    ]
+  ],
+  "blocks": [
+    {
+      "address": 69,
+      "new": 1,
+      "old": 2,
+      "ordinal": 4689,
+      "receipt": {
+        "source": {
+          "op": 1,
+          "pc": 4,
+          "ptr": 13,
+          "tick": 67486,
+          "value": 0
+        },
+        "tick": 67487,
+        "writer": 5
+      },
+      "tick": 67493,
+      "uid": 13
+    }
+  ],
+  "first_effect": 67493,
+  "handoffs": [
+    {
+      "kind": "eligible",
+      "parent": 12,
+      "tick": 65254,
+      "uid": 13
+    },
+    {
+      "kind": "request",
+      "next_pc": 8,
+      "occupancy": 3,
+      "pc": 7,
+      "tick": 65262,
+      "uid": 13
+    },
+    {
+      "address": 77,
+      "digest": "a9e2b3dfe8702c00448117b74cb6fa496fd53bc8cd6cd233e654742b104ae0a5",
+      "kind": "retain",
+      "new": 2,
+      "old": 0,
+      "ordinal": 4625,
+      "pc": 7,
+      "tick": 66758,
+      "uid": 13
+    },
+    {
+      "action": "halt",
+      "actor": 12,
+      "before_pc": 0,
+      "kind": "redirect",
+      "pc": 3,
+      "tick": 67713,
+      "uid": 13
+    },
+    {
+      "contribution": {
+        "arg": 0,
+        "child": 13,
+        "op": 2,
+        "pc": 5,
+        "ptr": 38,
+        "reg": 2,
+        "tick": 65447,
+        "uid": 12
+      },
+      "kind": "release",
+      "parent": 12,
+      "request_tick": 65262,
+      "tick": 67713,
+      "uid": 13
+    },
+    {
+      "child": 14,
+      "kind": "allocation",
+      "released": 67713,
+      "tick": 67713,
+      "uid": 13
+    }
+  ],
+  "original_births_preserved": true,
+  "peak_slots": 3,
+  "prior_writes": [
+    {
+      "current": 39,
+      "exact": true,
+      "prior": 39
+    }
+  ],
+  "steps": 68488,
+  "transactions": [
+    {
+      "lineage": {
+        "advances": 90,
+        "allocation_ticks": [
+          67713
+        ],
+        "births": [],
+        "distinct_written_addresses": 90,
+        "effective_source_checks": 43,
+        "eligible_last_program_writes": 0,
+        "successor_allocations": [],
+        "successor_grant": [],
+        "successor_halting_ticks": [],
+        "successor_relation_uses": 0,
+        "successor_slots": 0,
+        "successor_write_expressions": [],
+        "target_writes": 90
+      },
+      "material": [],
+      "pair": [
+        13,
+        14
+      ],
+      "production": {
+        "advances": 90,
+        "births": [],
+        "distinct_advance_cells": 90,
+        "first_full": null,
+        "first_halt": 68029,
+        "first_write": 67716,
+        "halts": 2,
+        "last_write": 68027,
+        "max_filled": 90,
+        "max_program": 43,
+        "writes": 90,
+        "writes_after_birth": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/mnt/data/asm108/artifacts/U1_FUTURE_STATE_CLOSURE/production_inheritance/run109.py", line 50, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/mnt/data/asm108/artifacts/U1_FUTURE_STATE_CLOSURE/production_inheritance/run109.py", line 20, in main
+    (out/'identity.json').write_text(enc(dict(protocol=H(P/'protocol109.json'),runner=H(Path(__file__)),candidate=H(ROOT/'engineering/candidates/u1_rule_initialization.py'),dependency=H(D/'SHA256SUMS')))+'\n')
+                                                                                        ^^^^
+NameError: name 'Path' is not defined

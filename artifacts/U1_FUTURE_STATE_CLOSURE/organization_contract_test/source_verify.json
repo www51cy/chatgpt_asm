@@ -1,0 +1,346 @@
+{
+  "mirror": {
+    "entries": 119,
+    "present": 119,
+    "absent": [],
+    "mismatch": []
+  },
+  "mro_match": true,
+  "step_fn": "asm_core._bootstrap.state.candidate_step",
+  "step_fn_match": true,
+  "profile": {
+    "profile": "historical-bootstrap-path-b",
+    "source_pin": "510d1520f",
+    "input_law": "historical",
+    "reference": false,
+    "configuration_matches_defaults": true,
+    "initial_state": "122100000000000000000000000000000000000000000000",
+    "initial_program": "00000000000000000000000000000000000000000000",
+    "capacity": 3,
+    "budget": 60000,
+    "ttl": 20000,
+    "input_tape_sha256": "a4ee9d159a0cb83ea632980fe36dae1f8d15d38419dc714af6a65881c3c86948",
+    "scheduler": "uid",
+    "scheduler_seed": 960096,
+    "mode": "repair",
+    "arm": "default3",
+    "gate_isa": "simultaneous",
+    "wrap_missing": false,
+    "release_on_full": true,
+    "completion_entry": true,
+    "exploration_entry": false,
+    "local_next": true,
+    "relative_flow": true,
+    "normalize_operands": true,
+    "boundary_flag": false,
+    "pair_only": false,
+    "soft_failures": true,
+    "persistent": true,
+    "protection": true
+  },
+  "tape": {
+    "len_scalars": 60000,
+    "len_utf8": 180000,
+    "sha256_utf8": "a4ee9d159a0cb83ea632980fe36dae1f8d15d38419dc714af6a65881c3c86948",
+    "sha_matches": true
+  },
+  "arms": {
+    "P": {
+      "name": "P_positive_C_literal",
+      "capture_sha": "24657eb3b45134e1",
+      "restore_recapture_equal": true,
+      "start_nodes": {
+        "0": {
+          "parent": -1,
+          "gen": 0,
+          "live": true,
+          "halt": false,
+          "fault": false,
+          "pc": 1,
+          "ptr": 0,
+          "reg": 0,
+          "child": 1,
+          "born": 0,
+          "holes": [],
+          "program": "00002101120010020100020011001200000000000000"
+        },
+        "1": {
+          "parent": 0,
+          "gen": 1,
+          "live": false,
+          "halt": false,
+          "fault": false,
+          "pc": 0,
+          "ptr": 0,
+          "reg": 0,
+          "child": -1,
+          "born": 0,
+          "holes": [
+            52
+          ],
+          "program": "0000N101120010020100020022120000000000000000"
+        }
+      },
+      "validated": [
+        [
+          0,
+          1
+        ]
+      ],
+      "leases": {
+        "0,1": [
+          52,
+          53,
+          54,
+          55
+        ]
+      },
+      "config": {
+        "capacity": 3,
+        "budget": 60000,
+        "ttl": 20000,
+        "scheduler": "uid",
+        "scheduler_seed": 960096,
+        "mode": "repair",
+        "arm": "default3",
+        "gate_isa": "simultaneous",
+        "persistent": true,
+        "protection": true,
+        "soft_failures": true,
+        "pair_only": false,
+        "local_next": true,
+        "relative_flow": true,
+        "normalize_operands": true,
+        "wrap_missing": false,
+        "release_on_full": true,
+        "completion_entry": true,
+        "exploration_entry": false,
+        "boundary_flag": false
+      },
+      "next_tick": 0
+    },
+    "N1": {
+      "name": "N1_control_word_to_read",
+      "capture_sha": "1c27be7264f8f7e1",
+      "restore_recapture_equal": true,
+      "start_nodes": {
+        "0": {
+          "parent": -1,
+          "gen": 0,
+          "live": true,
+          "halt": false,
+          "fault": false,
+          "pc": 1,
+          "ptr": 0,
+          "reg": 0,
+          "child": 1,
+          "born": 0,
+          "holes": [],
+          "program": "00000101120010020100020011001200000000000000"
+        },
+        "1": {
+          "parent": 0,
+          "gen": 1,
+          "live": false,
+          "halt": false,
+          "fault": false,
+          "pc": 0,
+          "ptr": 0,
+          "reg": 0,
+          "child": -1,
+          "born": 0,
+          "holes": [
+            52
+          ],
+          "program": "0000N101120010020100020022120000000000000000"
+        }
+      },
+      "validated": [
+        [
+          0,
+          1
+        ]
+      ],
+      "leases": {
+        "0,1": [
+          52,
+          53,
+          54,
+          55
+        ]
+      },
+      "config": {
+        "capacity": 3,
+        "budget": 60000,
+        "ttl": 20000,
+        "scheduler": "uid",
+        "scheduler_seed": 960096,
+        "mode": "repair",
+        "arm": "default3",
+        "gate_isa": "simultaneous",
+        "persistent": true,
+        "protection": true,
+        "soft_failures": true,
+        "pair_only": false,
+        "local_next": true,
+        "relative_flow": true,
+        "normalize_operands": true,
+        "wrap_missing": false,
+        "release_on_full": true,
+        "completion_entry": true,
+        "exploration_entry": false,
+        "boundary_flag": false
+      },
+      "next_tick": 0
+    },
+    "N2": {
+      "name": "N2_read_word_to_load",
+      "capture_sha": "d818eb9c800ef9f4",
+      "restore_recapture_equal": true,
+      "start_nodes": {
+        "0": {
+          "parent": -1,
+          "gen": 0,
+          "live": true,
+          "halt": false,
+          "fault": false,
+          "pc": 1,
+          "ptr": 0,
+          "reg": 0,
+          "child": 1,
+          "born": 0,
+          "holes": [],
+          "program": "00002101120010022000020011001200000000000000"
+        },
+        "1": {
+          "parent": 0,
+          "gen": 1,
+          "live": false,
+          "halt": false,
+          "fault": false,
+          "pc": 0,
+          "ptr": 0,
+          "reg": 0,
+          "child": -1,
+          "born": 0,
+          "holes": [
+            52
+          ],
+          "program": "0000N101120010020100020022120000000000000000"
+        }
+      },
+      "validated": [
+        [
+          0,
+          1
+        ]
+      ],
+      "leases": {
+        "0,1": [
+          52,
+          53,
+          54,
+          55
+        ]
+      },
+      "config": {
+        "capacity": 3,
+        "budget": 60000,
+        "ttl": 20000,
+        "scheduler": "uid",
+        "scheduler_seed": 960096,
+        "mode": "repair",
+        "arm": "default3",
+        "gate_isa": "simultaneous",
+        "persistent": true,
+        "protection": true,
+        "soft_failures": true,
+        "pair_only": false,
+        "local_next": true,
+        "relative_flow": true,
+        "normalize_operands": true,
+        "wrap_missing": false,
+        "release_on_full": true,
+        "completion_entry": true,
+        "exploration_entry": false,
+        "boundary_flag": false
+      },
+      "next_tick": 0
+    },
+    "N3": {
+      "name": "N3_child_full_activity",
+      "capture_sha": "f359fc5a51d76b10",
+      "restore_recapture_equal": true,
+      "start_nodes": {
+        "0": {
+          "parent": -1,
+          "gen": 0,
+          "live": true,
+          "halt": false,
+          "fault": false,
+          "pc": 1,
+          "ptr": 0,
+          "reg": 0,
+          "child": 1,
+          "born": 0,
+          "holes": [],
+          "program": "00002101120010020100020011001200000000000000"
+        },
+        "1": {
+          "parent": 0,
+          "gen": 1,
+          "live": false,
+          "halt": false,
+          "fault": false,
+          "pc": 0,
+          "ptr": 0,
+          "reg": 0,
+          "child": -1,
+          "born": 0,
+          "holes": [],
+          "program": "00002101120010020100020022120000000000000000"
+        }
+      },
+      "validated": [
+        [
+          0,
+          1
+        ]
+      ],
+      "leases": {
+        "0,1": [
+          52,
+          53,
+          54,
+          55
+        ]
+      },
+      "config": {
+        "capacity": 3,
+        "budget": 60000,
+        "ttl": 20000,
+        "scheduler": "uid",
+        "scheduler_seed": 960096,
+        "mode": "repair",
+        "arm": "default3",
+        "gate_isa": "simultaneous",
+        "persistent": true,
+        "protection": true,
+        "soft_failures": true,
+        "pair_only": false,
+        "local_next": true,
+        "relative_flow": true,
+        "normalize_operands": true,
+        "wrap_missing": false,
+        "release_on_full": true,
+        "completion_entry": true,
+        "exploration_entry": false,
+        "boundary_flag": false
+      },
+      "next_tick": 0
+    }
+  },
+  "fixture_sha256": "669acd269b28bf516b361294cf5cceb4a54eb0a3034f2664f9745c032abf8318",
+  "zero_step": true,
+  "all_ok": true
+}

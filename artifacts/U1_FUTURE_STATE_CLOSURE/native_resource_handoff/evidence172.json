@@ -1,0 +1,249 @@
+{
+  "baseline": {
+    "birth": 65254,
+    "first_halt": 67713,
+    "first_refusal": {
+      "next_pc": 8,
+      "occupancy": 3,
+      "pc": 7,
+      "tick": 65262,
+      "uid": 13
+    },
+    "last_allocator": 66757,
+    "last_post_birth_write": {
+      "arg": 0,
+      "child": 13,
+      "op": 2,
+      "pc": 5,
+      "ptr": 38,
+      "reg": 2,
+      "tick": 65447,
+      "uid": 12
+    },
+    "overlap": 0,
+    "pair": [
+      12,
+      13
+    ],
+    "post_birth_contributions": 39,
+    "reference": "86c703b76f190f9af615dddd6e68e60ea8152c42097f07aea4b83525c62a07ba",
+    "refusals": 61,
+    "start": "7d76029fdcf51a1713b065935b87a2ef7c012ea98be81200a8c89b106bd1bc4b"
+  },
+  "baseline_births_preserved": true,
+  "births": [
+    [
+      "BIRTH",
+      2248,
+      0,
+      1,
+      1
+    ],
+    [
+      "BIRTH",
+      3124,
+      1,
+      2,
+      2
+    ],
+    [
+      "BIRTH",
+      20007,
+      2,
+      3,
+      3
+    ],
+    [
+      "BIRTH",
+      20555,
+      3,
+      4,
+      4
+    ],
+    [
+      "BIRTH",
+      22131,
+      4,
+      5,
+      5
+    ],
+    [
+      "BIRTH",
+      22565,
+      5,
+      6,
+      6
+    ],
+    [
+      "BIRTH",
+      23055,
+      6,
+      7,
+      7
+    ],
+    [
+      "BIRTH",
+      24230,
+      7,
+      8,
+      8
+    ],
+    [
+      "BIRTH",
+      25793,
+      8,
+      9,
+      9
+    ],
+    [
+      "BIRTH",
+      26182,
+      9,
+      10,
+      10
+    ],
+    [
+      "BIRTH",
+      32624,
+      9,
+      11,
+      10
+    ],
+    [
+      "BIRTH",
+      54912,
+      10,
+      12,
+      11
+    ],
+    [
+      "BIRTH",
+      65254,
+      12,
+      13,
+      12
+    ]
+  ],
+  "downstream": [
+    {
+      "alloc": {
+        "child": 14,
+        "kind": "allocation",
+        "released": 67713,
+        "tick": 67713,
+        "uid": 13
+      },
+      "birth_material": [],
+      "native": {
+        "advances": 0,
+        "allocation_ticks": [
+          67713
+        ],
+        "births": [],
+        "distinct_written_addresses": 0,
+        "effective_source_checks": 0,
+        "eligible_last_program_writes": 0,
+        "successor_allocations": [],
+        "successor_grant": [],
+        "successor_halting_ticks": [],
+        "successor_relation_uses": 0,
+        "successor_slots": 0,
+        "successor_write_expressions": [],
+        "target_writes": 0
+      },
+      "production": {
+        "advances": 0,
+        "births": [],
+        "distinct_advance_cells": 0,
+        "first_full": null,
+        "first_halt": 68029,
+        "first_write": null,
+        "halts": 2,
+        "last_write": null,
+        "max_filled": 0,
+        "max_program": 0,
+        "writes": 0,
+        "writes_after_birth": 0
+      }
+    }
+  ],
+  "first_intervention": 66758,
+  "first_state_difference": 66758,
+  "identical_prefix": 66758,
+  "interventions": [
+    {
+      "address": 77,
+      "digest": "a9e2b3dfe8702c00448117b74cb6fa496fd53bc8cd6cd233e654742b104ae0a5",
+      "kind": "retain",
+      "new": 2,
+      "old": 0,
+      "ordinal": 4625,
+      "pc": 7,
+      "tick": 66758,
+      "uid": 13
+    },
+    {
+      "action": "halt",
+      "actor": 12,
+      "before_pc": 0,
+      "kind": "redirect",
+      "pc": 3,
+      "tick": 67713,
+      "uid": 13
+    }
+  ],
+  "peak_slots": 3,
+  "previous_contributions": [
+    {
+      "candidate": 39,
+      "control": 39,
+      "exact": true,
+      "pair": [
+        12,
+        13
+      ]
+    }
+  ],
+  "raw_checks": 7,
+  "releases": [
+    {
+      "contribution": {
+        "arg": 0,
+        "child": 13,
+        "op": 2,
+        "pc": 5,
+        "ptr": 38,
+        "reg": 2,
+        "tick": 65447,
+        "uid": 12
+      },
+      "end_occupancy": 3,
+      "kind": "release",
+      "native_halt": {
+        "arg": 0,
+        "child": 13,
+        "op": 5,
+        "pc": 3,
+        "ptr": 49,
+        "reg": 1,
+        "tick": 67713,
+        "uid": 12
+      },
+      "parent": 12,
+      "request_tick": 65262,
+      "tick": 67713,
+      "uid": 13
+    }
+  ],
+  "requests": [
+    {
+      "kind": "request",
+      "next_pc": 8,
+      "occupancy": 3,
+      "pc": 7,
+      "tick": 65262,
+      "uid": 13
+    }
+  ],
+  "steps": 68488
+}

@@ -1,0 +1,21 @@
+{
+  "run1": {
+    "input": "original_bridge_zip",
+    "wall_seconds": 1.44,
+    "peak_rss_kib": 169516,
+    "exit": 0
+  },
+  "run2": {
+    "input": "original_db_gzip",
+    "wall_seconds": 1.44,
+    "peak_rss_kib": 169280,
+    "exit": 0
+  },
+  "result_byte_equal": true,
+  "first_failures": [
+    "closed SQLite connection inside context",
+    "publish has no i field"
+  ],
+  "new_advances": 0,
+  "new_authority_transactions": 0
+}

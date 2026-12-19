@@ -1,0 +1,161 @@
+{
+  "factual": {
+    "advances": 92,
+    "allocation_ticks": [
+      25801
+    ],
+    "births": [
+      [
+        "BIRTH",
+        26182,
+        9,
+        10,
+        10
+      ]
+    ],
+    "distinct_written_addresses": 92,
+    "effective_source_checks": 44,
+    "eligible_last_program_writes": 21,
+    "successor_allocations": [],
+    "successor_grant": [
+      {
+        "destination": 53,
+        "kind": "grant",
+        "origin": "final_cross_program_relation",
+        "producer": 9,
+        "relation_tick": 26177,
+        "source": 6,
+        "state_cost": "one stride token",
+        "stride": 47,
+        "tick": 26182,
+        "uid": 10
+      }
+    ],
+    "successor_halting_ticks": [],
+    "successor_relation_uses": 0,
+    "successor_slots": 63,
+    "successor_write_expressions": [
+      26192,
+      26203,
+      26214,
+      26225,
+      26236
+    ],
+    "target_writes": 92
+  },
+  "raw_checksum_entries": 24,
+  "stride_off": {
+    "advances": 0,
+    "allocation_ticks": [
+      25801
+    ],
+    "births": [],
+    "cut": 25793,
+    "distinct_written_addresses": 19,
+    "done": 452,
+    "effective_source_checks_in_observed_span": 0,
+    "eligible_last_program_writes": 0,
+    "first_hit": null,
+    "first_node_difference": 25805,
+    "max_filled": 19,
+    "max_program": 0,
+    "occupancy": 3,
+    "peak_slots": 3,
+    "successor_allocations": [],
+    "successor_grant": [],
+    "successor_halting_ticks": [],
+    "successor_relation_uses": 0,
+    "successor_slots": 0,
+    "successor_write_expressions": [],
+    "suppression_hits": 0,
+    "target_writes": 60
+  },
+  "total_completed_ticks": 27139,
+  "writer_use_off": {
+    "advances": 91,
+    "allocation_ticks": [],
+    "alternative_writer_decode": [
+      8,
+      0
+    ],
+    "alternative_writer_word": [
+      2,
+      2,
+      0,
+      0
+    ],
+    "births": [
+      [
+        "BIRTH",
+        26182,
+        9,
+        10,
+        10
+      ]
+    ],
+    "cut": 25804,
+    "distinct_written_addresses": 91,
+    "done": 441,
+    "effective_source_checks_in_observed_span": 44,
+    "eligible_last_program_writes": 21,
+    "equal_birth_cells": 36,
+    "equal_destinations": 1,
+    "factual_writer_decode": [
+      2,
+      0
+    ],
+    "factual_writer_word": [
+      0,
+      2,
+      0,
+      0
+    ],
+    "first_hit": {
+      "joint_address": 61,
+      "pair": [
+        9,
+        10
+      ],
+      "pc": 5,
+      "source": {
+        "op": 6,
+        "pc": 4,
+        "ptr": 0,
+        "tick": 25805,
+        "value": 2
+      },
+      "stride_address": 51,
+      "tick": 25805,
+      "trace_offset": 16085
+    },
+    "first_node_difference": 25805,
+    "max_filled": 92,
+    "max_program": 44,
+    "occupancy": 3,
+    "peak_slots": 3,
+    "shared_supply_receipts": 92,
+    "successor_allocations": [],
+    "successor_grant": [
+      {
+        "destination": 83,
+        "kind": "grant",
+        "origin": "final_cross_program_relation",
+        "producer": 9,
+        "relation_tick": 26151,
+        "source": 6,
+        "state_cost": "one stride token",
+        "stride": 77,
+        "tick": 26182,
+        "uid": 10
+      }
+    ],
+    "successor_halting_ticks": [
+      26188
+    ],
+    "successor_relation_uses": 0,
+    "successor_slots": 6,
+    "successor_write_expressions": [],
+    "suppression_hits": 31,
+    "target_writes": 91
+  }
+}

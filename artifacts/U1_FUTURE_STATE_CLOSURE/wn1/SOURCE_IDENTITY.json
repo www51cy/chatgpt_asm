@@ -1,0 +1,63 @@
+{
+  "authz_id": "WN1-NATURAL-ORG-2026-12",
+  "expected_mro": [
+    "asm_core.bootstrap.BootstrapPool",
+    "asm_core._bootstrap.dataflow_leases.DataflowLeasePool",
+    "asm_core._bootstrap.local_flow.LocalFlowPool",
+    "asm_core._bootstrap.exploration_entry.ExplorationEntryPool",
+    "asm_core._bootstrap.completion_entry.CompletionEntryPool",
+    "asm_core._bootstrap.cyclic_construction.CyclicConstructionPool",
+    "asm_core._bootstrap.validated_copy_leases.ValidatedCopyLeases",
+    "asm_core._bootstrap.verify_transfer.TraceCombined",
+    "asm_core._bootstrap.combined_trial.CombinedPool",
+    "asm_core._bootstrap.mutation_revival.MutationRevivalPool",
+    "asm_core._bootstrap.distributed_gate.DistributedGatePool",
+    "asm_core._bootstrap.arms.GatedPool",
+    "asm_core._bootstrap.fairpool.FairPool",
+    "asm_core._bootstrap.pool.Pool",
+    "builtins.object"
+  ],
+  "expected_profile": {
+    "budget": 60000,
+    "capacity": 3,
+    "configuration_matches_defaults": true,
+    "initial_program": "00000000000000000000000000000000000000000000",
+    "initial_state": "000000000000000000000000000000000000000000000000",
+    "input_law": "historical",
+    "input_tape_sha256": "5878da354a3d0cc1c78ae19c5b3e281b474aff7c63e2eab971746e2f5a082804",
+    "profile": "historical-bootstrap-path-b",
+    "reference": false,
+    "source_pin": "510d1520f",
+    "ttl": 20000
+  },
+  "expected_step_fn": "asm_core._bootstrap.state.candidate_step",
+  "mirror": {
+    "absent": [],
+    "entries": 119,
+    "mismatch": [],
+    "present": 119
+  },
+  "note": "MRO/step_fn/profile are declared expectations checked statically by D and re-verified zero-step at real-run startup; step 1 does not import the engine.",
+  "physics": {
+    "budget": 60000,
+    "cap": 3,
+    "initial_program": "00000000000000000000000000000000000000000000",
+    "initial_state": "000000000000000000000000000000000000000000000000",
+    "input_law": "historical",
+    "reference": false,
+    "ttl": 20000
+  },
+  "run_dir": "/root/chatgpt_asm/artifacts/U1_FUTURE_STATE_CLOSURE/wn1/run",
+  "tape": {
+    "bit_lengths": [
+      24
+    ],
+    "distinct_effective_classes": 63,
+    "distinct_scalars": 64,
+    "has_newline": false,
+    "path": "/root/chatgpt_asm/artifacts/U1_FUTURE_STATE_CLOSURE/wn1/input_tape.txt",
+    "scalars": 60000,
+    "sha256_utf8": "5878da354a3d0cc1c78ae19c5b3e281b474aff7c63e2eab971746e2f5a082804"
+  },
+  "task": "WN1"
+}

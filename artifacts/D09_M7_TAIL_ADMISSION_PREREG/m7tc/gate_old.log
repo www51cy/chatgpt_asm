@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/mnt/data/m6work/m7tc/resume.py", line 82, in <module>
+    if __name__=='__main__':main(*(Path(x).resolve() for x in sys.argv[1:]))
+                            ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/m6work/m7tc/resume.py", line 29, in main
+    ah=gate(approval)
+  File "/mnt/data/m6work/m7tc/resume.py", line 19, in gate
+    need(a.get('decision')=='A_RESUME_2193_AFTER_D_READY' and a.get('range')==[2194,2448] and a.get('root')==p.ROOT and a.get('prior')==PRIOR and a.get('start_db_sha256')==START_DB and a.get('stopped_approval_sha256')==OLD_APPROVAL,'NO_NEW_AUTHORIZATION')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/m6work/m7/dynamic_publish.py", line 11, in need
+    if not ok: raise ValueError(msg)
+               ^^^^^^^^^^^^^^^^^^^^^
+ValueError: NO_NEW_AUTHORIZATION

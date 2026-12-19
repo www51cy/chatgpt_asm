@@ -1,0 +1,130 @@
+{
+  "counts": {
+    "pending_prior_word_diff": 2,
+    "pc10": 35,
+    "single": 1656,
+    "old_next": 1640,
+    "old_mod": 1605,
+    "old_hold": 0,
+    "fill_prior_word_diff": 975,
+    "even_write": 1288,
+    "raw_0200": 315,
+    "prior_end_word_same": 1288,
+    "fill_same_tick_multi": 246,
+    "fill_prior_child_port": 315,
+    "seal_prior_word_diff": 1,
+    "raw_0220": 170,
+    "raw_0211": 235,
+    "no_child_write": 2183,
+    "matched_soft": 2183,
+    "isolated_no_child": 2183,
+    "continued_no_child": 2168,
+    "raw_0222": 174,
+    "raw_0202": 394,
+    "reserved": 4,
+    "raw_0210": 1,
+    "reuse_prior_word_diff": 0,
+    "raw_1202": 1,
+    "states": 68488,
+    "units": 2448,
+    "trace": 34877,
+    "first144_fetch": 22,
+    "first144_fault": 122,
+    "first144_holes_min": 92,
+    "prior_delivered": 35
+  },
+  "stats": {
+    "actual": {
+      "n": 144,
+      "changed": 143,
+      "max0": 171,
+      "max1": 171,
+      "outcomes": {
+        "advance/advance": 1,
+        "refuse/advance": 143
+      }
+    },
+    "pending": {
+      "n": 2731,
+      "changed": 2731,
+      "max0": 90,
+      "max1": 120,
+      "outcomes": {
+        "refuse/advance": 2731
+      }
+    },
+    "fill": {
+      "n": 1290,
+      "changed": 0,
+      "max0": 176,
+      "max1": 176,
+      "outcomes": {
+        "advance/advance": 1290
+      }
+    },
+    "seal": {
+      "n": 14,
+      "changed": 0,
+      "max0": 445,
+      "max1": 445,
+      "outcomes": {
+        "advance/advance": 14
+      }
+    },
+    "prior": {
+      "n": 975,
+      "changed": 0,
+      "max0": 176,
+      "max1": 176,
+      "outcomes": {
+        "advance/advance": 830,
+        "fault/fault": 145
+      }
+    },
+    "reuse": {
+      "n": 5,
+      "changed": 0,
+      "max0": 121,
+      "max1": 121,
+      "outcomes": {
+        "fault/fault": 5
+      }
+    },
+    "pending_control": {
+      "n": 9,
+      "changed": 9,
+      "max0": 90,
+      "max1": 120,
+      "outcomes": {
+        "refuse/advance": 9
+      }
+    },
+    "full": {
+      "n": 9,
+      "changed": 0,
+      "max0": 98,
+      "max1": 98,
+      "outcomes": {
+        "refuse/refuse": 9
+      }
+    },
+    "other": {
+      "n": 72,
+      "changed": 0,
+      "max0": 176,
+      "max1": 176,
+      "outcomes": {
+        "advance/advance": 47,
+        "fault/fault": 23,
+        "halt/halt": 1,
+        "refuse/refuse": 1
+      }
+    }
+  },
+  "rows": 5249,
+  "sha": "487420f6dc3c4d25a0e1dbd8ad1fbf495d14279d583b05736c7e397f544b07ea",
+  "candidate": [
+    "14e7ba89edfd714e28f7e029622de9063445e663723490a220cedaea53636348",
+    "d767a1318977f2e43e02f710d018d4bbbd81f1a02b2b9c5aeca328a9c5e4e873"
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "inherited": [
+    {
+      "cases": 92,
+      "maxCost": 13,
+      "maxUndo": 3,
+      "reads": 92,
+      "writes": 368,
+      "splitReads": 92,
+      "splitWrites": 0,
+      "minSlack": 1011
+    },
+    {
+      "cases": 257,
+      "maxCost": 13,
+      "maxUndo": 3,
+      "reads": 514,
+      "writes": 1117,
+      "splitReads": 0,
+      "splitWrites": 0,
+      "minSlack": 19
+    },
+    {
+      "cases": 257,
+      "maxCost": 1423,
+      "maxUndo": 3,
+      "reads": 5824,
+      "writes": 12820,
+      "splitReads": 4350,
+      "splitWrites": 11665,
+      "minSlack": 625
+    },
+    {
+      "cases": 257,
+      "maxCost": 91,
+      "maxUndo": 9,
+      "reads": 1096,
+      "writes": 8965,
+      "splitReads": 400,
+      "splitWrites": 8344,
+      "minSlack": 421
+    },
+    {
+      "cases": 257,
+      "maxCost": 3979,
+      "maxUndo": 8,
+      "reads": 490830,
+      "writes": 361691,
+      "splitReads": 450158,
+      "splitWrites": 334372,
+      "minSlack": 2165
+    },
+    {
+      "cases": 2053,
+      "maxCost": 3063,
+      "maxUndo": 16,
+      "reads": 1138853,
+      "writes": 700188,
+      "splitReads": 959946,
+      "splitWrites": 688629,
+      "minSlack": 627
+    },
+    {
+      "cases": 89,
+      "maxCost": 47,
+      "maxUndo": 10,
+      "reads": 89,
+      "writes": 4005,
+      "splitReads": 89,
+      "splitWrites": 3649,
+      "minSlack": 977
+    }
+  ],
+  "cascades": 4,
+  "cuts": [
+    {
+      "p": 0,
+      "puts": 4,
+      "cross": 0,
+      "cost": 13,
+      "undo": 3
+    },
+    {
+      "p": 1,
+      "puts": 5,
+      "cross": 0,
+      "cost": 13,
+      "undo": 3
+    },
+    {
+      "p": 2,
+      "puts": 2544,
+      "cross": 1179,
+      "cost": 1423,
+      "undo": 3
+    },
+    {
+      "p": 3,
+      "puts": 153,
+      "cross": 73,
+      "cost": 141,
+      "undo": 16
+    },
+    {
+      "p": 4,
+      "puts": 7635,
+      "cross": 3666,
+      "cost": 3979,
+      "undo": 8
+    },
+    {
+      "p": 5,
+      "puts": 392,
+      "cross": 192,
+      "cost": 243,
+      "undo": 16
+    },
+    {
+      "p": 6,
+      "puts": 86,
+      "cross": 41,
+      "cost": 47,
+      "undo": 10
+    }
+  ],
+  "creditFailures": 21,
+  "chained": 3142,
+  "consumption": [
+    [
+      false,
+      false,
+      [
+        2,
+        4,
+        0,
+        1,
+        2,
+        1,
+        0
+      ]
+    ],
+    [
+      false,
+      true,
+      [
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        3
+      ]
+    ],
+    [
+      true,
+      false,
+      [
+        2,
+        4,
+        1,
+        0,
+        2,
+        0,
+        0
+      ]
+    ],
+    [
+      true,
+      true,
+      [
+        1,
+        0,
+        0,
+        0,
+        2,
+        0,
+        3
+      ]
+    ]
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "id": "U1-ORGANIZATION-EXPRESSION-79",
+  "input_head": "6312e2a567a2a520c33ea09c6f73b42618074c93",
+  "authorization": "A two arms once each, 68488 maximum each, stop on exception/no live/budget; no retries",
+  "question": "Does relation order plus bounded deferral express non-equivalent material/production behavior under fixed changed environment after two known births?",
+  "input": {
+    "path": "artifacts/U1_FUTURE_STATE_CLOSURE/organization_expression/input79.txt",
+    "sha256": "3b49cf5c7c87948ae30bcaa01b523906a5da321137be4900587dd6601e4e797e",
+    "chars": 68488,
+    "rule": "keep first 3340 characters (ticks 0..3339), reverse remaining characters exactly once; preserve histogram; no search"
+  },
+  "shared": {
+    "seed": "021200211200222202210201111101000121220222101102",
+    "blank44": true,
+    "initial_program": "44 zero trits (mem[48:92] all 0)",
+    "capacity": 3,
+    "ttl": 40000,
+    "input_law": "widened",
+    "reference": false,
+    "start": "from the opening state (no historical restore / no continuation)",
+    "mechanisms": "U1 _MECHANISMS unchanged (scheduler=uid, scheduler_seed=960096, mode=repair, arm=default3, gate_isa=simultaneous, release_on_full, completion_entry, local_next, relative_flow, normalize_operands, soft_failures, persistent, protection; boundary_flag=False, pair_only=False)"
+  },
+  "frozen_manifest_sha256": "4c1cdab79e213d7331be7784c9a98a5106ba4f49d90767918524dcb4aa4e5de3",
+  "budget_per_arm": 68488,
+  "source_sha256": {
+    "engineering/candidates/u1_resource_composition.py": "d1a6bc9ffa8a952271169c5e36c90a7c427af521a5c30ec2c85ec22ee37409b3",
+    "engineering/candidates/u1_relation_order.py": "3447aad6e1a6397e5943eea71ec627f5950288d1e50389d191ee7526b78b3a53",
+    "engineering/interfaces/checkpoint.py": "77ce112ce374f811ba956dbd8c1675406d17b04c6d719c83351ded0193cfc93c",
+    "engineering/interfaces/state_runtime.py": "4668ea3f36d36d8fcff3a12757212518bf5b9a93670d6753509cfcbe0d11938d",
+    "engineering/interfaces/state_matrix.py": "5383e76ae1b7b61293629bd7edde9f3bcd808053698aac0e7c9fa4e63eff94e2",
+    "artifacts/U1_FUTURE_STATE_CLOSURE/organization_expression/run79.py": "3103d905f916ec05c40313b14b89bc845c14740aef3b37d046d22637d22995b5"
+  },
+  "criteria": "compare exact node rows, birth tuples, first divergence event/trace; new difference is not new productive function; no divergence closes this fixed probe"
+}

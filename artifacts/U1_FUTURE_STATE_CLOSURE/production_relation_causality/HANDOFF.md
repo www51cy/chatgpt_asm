@@ -1,0 +1,19 @@
+# §163 — production-relation causality, A preparation complete (zero machine ticks)
+
+Input raw archive commit `0f3879d30be067dee1513ff526dd518e48fd781c`; §160 original raw archive commit `558797d247940df40a32ecef6844ca3d44d82cf4`. Both on the working branch. §161 12/12 new files byte-verified, 7/7 logical original checksums match. Historical §160/161 incomplete-remote statements are superseded only for raw mirroring. D independent review remains pending.
+
+[Executable](run163.py) · [Protocol](protocol163.json) · [Pinned inputs](INPUT_SHA256SUMS) · [Actual preflight](preflight163.json) · [A result](RESULT163_PREPARATION.md). Directly calls §162 `replay` with its CSV supply rows and birth matrix, then calls actual inherited `_scope` in a synthetic slot fixture based on §161 raw. Conditional row 2 distinguishes joint address 61 from stride-only 51 at tick25805. The writer-use arm retains the naturally formed contract and suppresses only its address selection, avoiding an invalid one-time deletion followed by automatic reformation; no writer-only arm. Opening/end full checkpoint recovery, UID matrices, target/no-target/invalid-source slot checks and new checkpoint schema test passed at zero ticks. No natural intermediate checkpoint has yet been reconstructed.
+
+D review of exact §161/162 raw and this implementation is the remaining prerequisite. Future fixed run is one 26246-tick exact factual opening replay (every state, every ledger, complete original end identity), capture complete cuts after25793 and25804; then at most 452 and441 matched counterfactual ticks, respectively. Total proposed maximum27139. No new dynamics authorized here; CLI accepts only `--preflight`. `run()` is a prepared, unexecuted implementation requiring a subsequent explicit A authorization after D review. No change to frozen U1 or natural candidate, no retry, horizon extension, UID-specific engineering repair or stage upgrade. No new raw run was produced; no run163 directory exists.
+
+## §163 successor-relation observable (A; no new dynamics)
+[Executed compiler projection](RESULT163_SUCCESSOR_PROJECTION.md), [program](verify_successor163.py), [276 rows](successor_relation163.csv), [result](successor_relation163.json). With actual 92 supplies and 44 factual program checks, existing compiler emits factual grant47 exactly, stride-only projected grant77, native projection none. Both complete projections have 21 eligible final program cells. Conditional compiler fixture holds birth/source receipts fixed, not new birth or dynamic trajectory. Writer-use-off suppresses whole special routing including empty-cell scan, not only word priority. Keep runner/protocol/physics unchanged. D should assess exact reviewed commit, actual §161/162 originals, full-state factual replay/cut and intervention isolation, and this supplemental observable. Actual dynamic outcomes must distinguish no/same/different grant and real future consumption, without expecting 77 as a predetermined result. Existing D prerequisite remains; no machine ticks authorized here. No further repetitive A preflight before D review.
+
+## §163 整机继承证据核对（A，零拍）
+[实际比较](RESULT163_INTEGRATED_CONTRIBUTION.md) · [CSV](integrated_contribution163.csv) · [JSON](integrated_contribution163.json)。§161 保留了 §148 的 26048 真实祖代写入，原有 26056／26066 控制中介未复现。§163 现有两层干预只验本历史中的步长与写端路由贡献，不能移植 §148 的祖代因果结论。保持 runner、协议、D 前置与预算。
+
+## A 单次执行授权
+[D 准入](../../../science/production_relation_causality/AUDIT.md) 绑定 340462a 和既有 runner。A 批准固定 26246+452+441 拍上限，沿用同一公开协议和源码。先完整事实对齐，后两次匹配反事实。Python 3.13.5 正常断言模式，由固定模块入口调用 `run163.run(run163.preflight())` 一次。若事实门失败立即停止；保留尝试账本，不重跑、不扩窗。原始 gzip、完整前像和终态以及顶层哈希清单随结果交付。
+
+## A 执行结项
+27139 拍固定试验结项。事实重现开局及全部原件。撤步长只剩19内容格并无出生，关闭写端专用路由仍出生并将实际重授从47改为77、后继WRITE从5降至0。后继消费未观察到。D执行后独立验收已落盘。保留 §161 候选，9b／10 未通过，零新运行授权。[结果](RESULT163.md) · [D 结果核验](../../../science/production_relation_causality/AUDIT.md) · [原始清单](run163/SHA256SUMS)

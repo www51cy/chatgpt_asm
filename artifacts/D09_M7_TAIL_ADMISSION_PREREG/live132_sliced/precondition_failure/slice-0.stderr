@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/root/chatgpt_asm/artifacts/D09_M7_TAIL_ADMISSION_PREREG/m7tf/slice132.py", line 123, in <module>
+    elif len(args)==7 and args[0]=='run':run(*(Path(x).resolve() for x in args[1:6]),int(args[6]))
+                                         ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/chatgpt_asm/artifacts/D09_M7_TAIL_ADMISSION_PREREG/m7tf/slice132.py", line 75, in run
+    fd=os.open(lockpath,os.O_WRONLY|os.O_CREAT|os.O_NOFOLLOW,0o600)
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/asm_ext_host_sliced_20261217/work132.tf.lock'

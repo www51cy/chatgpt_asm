@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/mnt/data/m6b/packed_authority.py", line 129, in <module>
+    elif op=='verify':verify(*map(Path,args[:3]),args[3])
+                      ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/m6b/packed_authority.py", line 107, in verify
+    assert dest.is_dir() and not dest.name.endswith('.stage'),'not published'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: not published

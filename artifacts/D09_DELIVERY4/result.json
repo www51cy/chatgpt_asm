@@ -1,0 +1,1405 @@
+{
+  "scope": "SYNTHETIC_ONLY",
+  "spec": "2b41827f575dfe24d8fa2aae2d8c08f5cf4dc46a3ecdeb84cd13ff713bcf8276",
+  "naturalRejected": true,
+  "arms": [
+    {
+      "run": "d3-sham",
+      "log": [
+        [
+          "configure",
+          0,
+          "READY",
+          0,
+          0,
+          0
+        ],
+        [
+          "advance",
+          2,
+          "REJECT",
+          "sequence"
+        ],
+        [
+          "recover",
+          0,
+          "RESOURCE_LIMIT",
+          0,
+          0,
+          0
+        ],
+        [
+          "advance",
+          1,
+          "REJECT",
+          "RESOURCE_LIMIT"
+        ],
+        [
+          "advance",
+          1,
+          "PENDING_CONFIRM",
+          0,
+          0,
+          0
+        ],
+        [
+          "confirmUnit",
+          1,
+          "OBSERVATION_INCOMPLETE",
+          1,
+          0,
+          1
+        ],
+        [
+          "observe",
+          1,
+          "READY",
+          1,
+          0,
+          2
+        ],
+        [
+          "advance",
+          2,
+          "PENDING_CONFIRM",
+          1,
+          0,
+          2
+        ],
+        [
+          "confirmUnit",
+          2,
+          "OBSERVATION_INCOMPLETE",
+          2,
+          0,
+          3
+        ],
+        [
+          "observe",
+          2,
+          "READY",
+          2,
+          0,
+          4
+        ],
+        [
+          "advance",
+          3,
+          "PENDING_CONFIRM",
+          2,
+          0,
+          4
+        ],
+        [
+          "recover",
+          0,
+          "PENDING_CONFIRM",
+          2,
+          0,
+          4
+        ],
+        [
+          "advance",
+          3,
+          "REJECT",
+          "PENDING_CONFIRM"
+        ],
+        [
+          "confirmUnit",
+          3,
+          "SIGKILL",
+          "before"
+        ],
+        [
+          "recover",
+          0,
+          "PENDING_CONFIRM",
+          2,
+          0,
+          4
+        ],
+        [
+          "confirmUnit",
+          3,
+          "SIGKILL",
+          "after"
+        ],
+        [
+          "recover",
+          0,
+          "OBSERVATION_INCOMPLETE",
+          3,
+          0,
+          5
+        ],
+        [
+          "confirmUnit",
+          3,
+          "OBSERVATION_INCOMPLETE",
+          3,
+          0,
+          5
+        ],
+        [
+          "confirmUnit",
+          3,
+          "OBSERVATION_INCOMPLETE",
+          3,
+          0,
+          5
+        ],
+        [
+          "advance",
+          4,
+          "REJECT",
+          "OBSERVATION_INCOMPLETE"
+        ],
+        [
+          "observe",
+          3,
+          "REJECT",
+          "issued identity"
+        ],
+        [
+          "observe",
+          3,
+          "SIGKILL",
+          "after"
+        ],
+        [
+          "observe",
+          3,
+          "READY",
+          3,
+          0,
+          6
+        ],
+        [
+          "observe",
+          3,
+          "READY",
+          3,
+          0,
+          6
+        ],
+        [
+          "advance",
+          4,
+          "PENDING_CONFIRM",
+          3,
+          0,
+          6
+        ],
+        [
+          "confirmUnit",
+          4,
+          "OBSERVATION_INCOMPLETE",
+          4,
+          0,
+          7
+        ],
+        [
+          "observe",
+          4,
+          "READY",
+          4,
+          0,
+          8
+        ],
+        [
+          "packSegment",
+          4,
+          "READY",
+          4,
+          0,
+          8
+        ],
+        [
+          "reclaim",
+          4,
+          "REJECT",
+          "unconfirmed archive"
+        ],
+        [
+          "confirmArchive",
+          4,
+          "READY",
+          4,
+          4,
+          9
+        ],
+        [
+          "reclaim",
+          4,
+          "READY",
+          4,
+          4,
+          9
+        ],
+        [
+          "reclaim",
+          4,
+          "READY",
+          4,
+          4,
+          9
+        ],
+        [
+          "recover",
+          0,
+          "OBSERVATION_INCOMPLETE",
+          4,
+          4,
+          9
+        ],
+        [
+          "advance",
+          5,
+          "REJECT",
+          "OBSERVATION_INCOMPLETE"
+        ],
+        [
+          "advance",
+          5,
+          "REJECT",
+          "end-of-stream"
+        ],
+        [
+          "recover",
+          0,
+          "READY",
+          4,
+          4,
+          9
+        ],
+        [
+          "advance",
+          5,
+          "PENDING_CONFIRM",
+          4,
+          4,
+          9
+        ],
+        [
+          "confirmUnit",
+          5,
+          "OBSERVATION_INCOMPLETE",
+          5,
+          4,
+          10
+        ],
+        [
+          "observe",
+          5,
+          "READY",
+          5,
+          4,
+          11
+        ],
+        [
+          "advance",
+          6,
+          "PENDING_CONFIRM",
+          5,
+          4,
+          11
+        ],
+        [
+          "confirmUnit",
+          6,
+          "OBSERVATION_INCOMPLETE",
+          6,
+          4,
+          12
+        ],
+        [
+          "observe",
+          6,
+          "READY",
+          6,
+          4,
+          13
+        ],
+        [
+          "advance",
+          7,
+          "PENDING_CONFIRM",
+          6,
+          4,
+          13
+        ],
+        [
+          "confirmUnit",
+          7,
+          "OBSERVATION_INCOMPLETE",
+          7,
+          4,
+          14
+        ],
+        [
+          "observe",
+          7,
+          "BUDGET_END",
+          7,
+          4,
+          15
+        ],
+        [
+          "packSegment",
+          7,
+          "BUDGET_END",
+          7,
+          4,
+          15
+        ],
+        [
+          "reclaim",
+          7,
+          "REJECT",
+          "unconfirmed archive"
+        ],
+        [
+          "confirmArchive",
+          7,
+          "BUDGET_END",
+          7,
+          7,
+          16
+        ],
+        [
+          "reclaim",
+          7,
+          "BUDGET_END",
+          7,
+          7,
+          16
+        ],
+        [
+          "reclaim",
+          7,
+          "BUDGET_END",
+          7,
+          7,
+          16
+        ],
+        [
+          "finish",
+          0,
+          "BUDGET_END",
+          7,
+          7,
+          16
+        ],
+        [
+          "advance",
+          8,
+          "REJECT",
+          "index"
+        ],
+        [
+          "receipt",
+          1,
+          "BUDGET_END",
+          7,
+          7,
+          16
+        ],
+        [
+          "receipt",
+          2,
+          "BUDGET_END",
+          7,
+          7,
+          16
+        ],
+        [
+          "receipt",
+          3,
+          "BUDGET_END",
+          7,
+          7,
+          16
+        ],
+        [
+          "receipt",
+          4,
+          "BUDGET_END",
+          7,
+          7,
+          16
+        ],
+        [
+          "receipt",
+          5,
+          "BUDGET_END",
+          7,
+          7,
+          16
+        ],
+        [
+          "receipt",
+          6,
+          "BUDGET_END",
+          7,
+          7,
+          16
+        ],
+        [
+          "receipt",
+          7,
+          "BUDGET_END",
+          7,
+          7,
+          16
+        ],
+        [
+          "conflict",
+          1,
+          "CONFLICT",
+          7,
+          7,
+          17
+        ],
+        [
+          "recover",
+          0,
+          "CONFLICT",
+          7,
+          7,
+          17
+        ],
+        [
+          "observe",
+          1,
+          "CONFLICT",
+          7,
+          7,
+          17
+        ],
+        [
+          "finish",
+          0,
+          "REJECT",
+          "incomplete"
+        ]
+      ],
+      "units": [
+        {
+          "index": 1,
+          "unit": "6fc8337e7f9b602e5c3b4fd4ab0a0f890708c9fe04f73329ef18af13751b0b1c",
+          "observation": "9fa634c0fd995953a707a3476f615580c2d0a52cc4a5db120804db5e2239d3d9",
+          "state": "b8c36fb335c3c5fcc4f252b289909e351e8db2b8badd9eef163257dfe7c5562c",
+          "cost": 13,
+          "actions": 252,
+          "peak": 30
+        },
+        {
+          "index": 2,
+          "unit": "cd5b08e99871517d4063afa0f1b1767477e73c4dedfef51e7932fbd67fa32a38",
+          "observation": "1dfa78f179e3cf794f421e5c82311334af05b67b32d5aea82cf75e2fc2ee92df",
+          "state": "9bae0c1c90fc6e6eda6241d48f3c95d3118b4c4eec0e1bbf9a798a170e3019b5",
+          "cost": 13,
+          "actions": 281,
+          "peak": 31
+        },
+        {
+          "index": 3,
+          "unit": "844e4b0abfb5ad6c05b6f636e536f90c9f5f10a3e8cae629316f463713d8368a",
+          "observation": "c2f75d1ee9f81b537361ba73656eff17d4e5a5bae1d0234b4e7891f3321bc72e",
+          "state": "d8a8172d0dbc125dda8850b05c24c23160c7458cb59818bf6525103f5e7bc35e",
+          "cost": 1424,
+          "actions": 30703,
+          "peak": 32
+        },
+        {
+          "index": 4,
+          "unit": "b177f22c956ef43739c0ebd9ec7bdef69fb15e540397c12981625100810b3f6b",
+          "observation": "d1cf8203e7f95495c39c3c6d3ef50fa65ec076d5a158a27443f21c162f52660b",
+          "state": "0dfc56698dea923a88ccdd1b14ed98d44fab16b14a5043ee8f19bd8ac1a4e27e",
+          "cost": 50,
+          "actions": 860,
+          "peak": 31
+        },
+        {
+          "index": 5,
+          "unit": "013862f5f7a1c57b868c249b8654d21e4644335d7b4e642bd7eddfe9ac679730",
+          "observation": "a31229bdec355ffe4c0ed4402142acbd0387476e1ffef000d5ed4ff91a65675f",
+          "state": "7de90e7fdc57537dbe82a0fa57a91aed3f9390b2c12b0c060baad4d5047fbff5",
+          "cost": 3938,
+          "actions": 84655,
+          "peak": 31
+        },
+        {
+          "index": 6,
+          "unit": "af5e1ac9e0b17275024a024b33b689e3dacca8decd9ea5b73306cef9e4022919",
+          "observation": "9a9d1bd0143d35fe8bdd0210d2de4fe6367784dbd54a91d7e35ed7efb9857dd0",
+          "state": "eb2fec9ac9651b19c0d686be6d9eb6f965ce5641562a5f4d78394bb0a22dd81b",
+          "cost": 119,
+          "actions": 2521,
+          "peak": 32
+        },
+        {
+          "index": 7,
+          "unit": "5011b0ad243638bcc155f6a336eb9d454299ef69cdffe20b08fe823e216b2790",
+          "observation": "d6805a7a17ecb5f4207ab89254f0956d8624bbc85547f5762512ac365f226327",
+          "state": "0d3484d9c73c0ebfbda393e827e66497e009b6e88cdd87fbb9a3a2a8fc6f8a34",
+          "cost": 47,
+          "actions": 821,
+          "peak": 30
+        }
+      ],
+      "archive": "3ab6ae21fde3eef58dbdbf3c04b24dc05574be10f00824032666197850a3e998",
+      "versions": {
+        "run": "d3-sham",
+        "units": 7,
+        "compared": 644,
+        "counts": {
+          "ROOT": 92,
+          "INPUT_ATTEMPT": 48,
+          "INPUT_COMMIT": 48,
+          "same_commit": 26,
+          "GATE_READ": 48,
+          "consumed_event_version": 48,
+          "FETCH": 4,
+          "WRITE_ATTEMPT": 1,
+          "WRITE_COMMIT": 1
+        },
+        "sealed_fetch": []
+      },
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        2,
+        2,
+        1,
+        1,
+        2,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        2,
+        1,
+        1,
+        0,
+        1,
+        2,
+        2,
+        0,
+        2,
+        2,
+        0,
+        0,
+        2,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finished": {
+        "token": {
+          "u": 7,
+          "a": 7,
+          "v": 16,
+          "unit": "5011b0ad243638bcc155f6a336eb9d454299ef69cdffe20b08fe823e216b2790",
+          "archive": "fe4fff4e49f88a2de5a80c5ca689b00cf777e821ec7aa9577b0e00354a3ba304",
+          "locked": false
+        },
+        "status": "BUDGET_END"
+      },
+      "db": "3e11a51a7a89cd4107a4df9d0293db9134997bb5c6d8deaf2a5cc1c2b8eb9b62",
+      "authorityBytes": 49152,
+      "writerBytes": 1700264,
+      "seconds": 14.763
+    },
+    {
+      "run": "d3-cf",
+      "log": [
+        [
+          "configure",
+          0,
+          "READY",
+          0,
+          0,
+          0
+        ],
+        [
+          "advance",
+          2,
+          "REJECT",
+          "sequence"
+        ],
+        [
+          "recover",
+          0,
+          "RESOURCE_LIMIT",
+          0,
+          0,
+          0
+        ],
+        [
+          "advance",
+          1,
+          "REJECT",
+          "RESOURCE_LIMIT"
+        ],
+        [
+          "advance",
+          1,
+          "PENDING_CONFIRM",
+          0,
+          0,
+          0
+        ],
+        [
+          "confirmUnit",
+          1,
+          "OBSERVATION_INCOMPLETE",
+          1,
+          0,
+          1
+        ],
+        [
+          "observe",
+          1,
+          "READY",
+          1,
+          0,
+          2
+        ],
+        [
+          "advance",
+          2,
+          "PENDING_CONFIRM",
+          1,
+          0,
+          2
+        ],
+        [
+          "confirmUnit",
+          2,
+          "OBSERVATION_INCOMPLETE",
+          2,
+          0,
+          3
+        ],
+        [
+          "observe",
+          2,
+          "READY",
+          2,
+          0,
+          4
+        ],
+        [
+          "advance",
+          3,
+          "PENDING_CONFIRM",
+          2,
+          0,
+          4
+        ],
+        [
+          "recover",
+          0,
+          "PENDING_CONFIRM",
+          2,
+          0,
+          4
+        ],
+        [
+          "advance",
+          3,
+          "REJECT",
+          "PENDING_CONFIRM"
+        ],
+        [
+          "confirmUnit",
+          3,
+          "SIGKILL",
+          "before"
+        ],
+        [
+          "recover",
+          0,
+          "PENDING_CONFIRM",
+          2,
+          0,
+          4
+        ],
+        [
+          "confirmUnit",
+          3,
+          "SIGKILL",
+          "after"
+        ],
+        [
+          "recover",
+          0,
+          "OBSERVATION_INCOMPLETE",
+          3,
+          0,
+          5
+        ],
+        [
+          "confirmUnit",
+          3,
+          "OBSERVATION_INCOMPLETE",
+          3,
+          0,
+          5
+        ],
+        [
+          "confirmUnit",
+          3,
+          "OBSERVATION_INCOMPLETE",
+          3,
+          0,
+          5
+        ],
+        [
+          "advance",
+          4,
+          "REJECT",
+          "OBSERVATION_INCOMPLETE"
+        ],
+        [
+          "observe",
+          3,
+          "REJECT",
+          "issued identity"
+        ],
+        [
+          "observe",
+          3,
+          "SIGKILL",
+          "after"
+        ],
+        [
+          "observe",
+          3,
+          "READY",
+          3,
+          0,
+          6
+        ],
+        [
+          "observe",
+          3,
+          "READY",
+          3,
+          0,
+          6
+        ],
+        [
+          "advance",
+          4,
+          "PENDING_CONFIRM",
+          3,
+          0,
+          6
+        ],
+        [
+          "confirmUnit",
+          4,
+          "OBSERVATION_INCOMPLETE",
+          4,
+          0,
+          7
+        ],
+        [
+          "observe",
+          4,
+          "READY",
+          4,
+          0,
+          8
+        ],
+        [
+          "packSegment",
+          4,
+          "READY",
+          4,
+          0,
+          8
+        ],
+        [
+          "reclaim",
+          4,
+          "REJECT",
+          "unconfirmed archive"
+        ],
+        [
+          "confirmArchive",
+          4,
+          "READY",
+          4,
+          4,
+          9
+        ],
+        [
+          "reclaim",
+          4,
+          "READY",
+          4,
+          4,
+          9
+        ],
+        [
+          "reclaim",
+          4,
+          "READY",
+          4,
+          4,
+          9
+        ],
+        [
+          "recover",
+          0,
+          "OBSERVATION_INCOMPLETE",
+          4,
+          4,
+          9
+        ],
+        [
+          "advance",
+          5,
+          "REJECT",
+          "OBSERVATION_INCOMPLETE"
+        ],
+        [
+          "advance",
+          5,
+          "REJECT",
+          "end-of-stream"
+        ],
+        [
+          "recover",
+          0,
+          "READY",
+          4,
+          4,
+          9
+        ],
+        [
+          "advance",
+          5,
+          "PENDING_CONFIRM",
+          4,
+          4,
+          9
+        ],
+        [
+          "confirmUnit",
+          5,
+          "OBSERVATION_INCOMPLETE",
+          5,
+          4,
+          10
+        ],
+        [
+          "observe",
+          5,
+          "READY",
+          5,
+          4,
+          11
+        ],
+        [
+          "advance",
+          6,
+          "PENDING_CONFIRM",
+          5,
+          4,
+          11
+        ],
+        [
+          "confirmUnit",
+          6,
+          "OBSERVATION_INCOMPLETE",
+          6,
+          4,
+          12
+        ],
+        [
+          "observe",
+          6,
+          "READY",
+          6,
+          4,
+          13
+        ],
+        [
+          "advance",
+          7,
+          "PENDING_CONFIRM",
+          6,
+          4,
+          13
+        ],
+        [
+          "confirmUnit",
+          7,
+          "OBSERVATION_INCOMPLETE",
+          7,
+          4,
+          14
+        ],
+        [
+          "observe",
+          7,
+          "BUDGET_END",
+          7,
+          4,
+          15
+        ],
+        [
+          "packSegment",
+          7,
+          "BUDGET_END",
+          7,
+          4,
+          15
+        ],
+        [
+          "reclaim",
+          7,
+          "REJECT",
+          "unconfirmed archive"
+        ],
+        [
+          "confirmArchive",
+          7,
+          "BUDGET_END",
+          7,
+          7,
+          16
+        ],
+        [
+          "reclaim",
+          7,
+          "BUDGET_END",
+          7,
+          7,
+          16
+        ],
+        [
+          "reclaim",
+          7,
+          "BUDGET_END",
+          7,
+          7,
+          16
+        ],
+        [
+          "finish",
+          0,
+          "BUDGET_END",
+          7,
+          7,
+          16
+        ],
+        [
+          "advance",
+          8,
+          "REJECT",
+          "index"
+        ],
+        [
+          "receipt",
+          1,
+          "BUDGET_END",
+          7,
+          7,
+          16
+        ],
+        [
+          "receipt",
+          2,
+          "BUDGET_END",
+          7,
+          7,
+          16
+        ],
+        [
+          "receipt",
+          3,
+          "BUDGET_END",
+          7,
+          7,
+          16
+        ],
+        [
+          "receipt",
+          4,
+          "BUDGET_END",
+          7,
+          7,
+          16
+        ],
+        [
+          "receipt",
+          5,
+          "BUDGET_END",
+          7,
+          7,
+          16
+        ],
+        [
+          "receipt",
+          6,
+          "BUDGET_END",
+          7,
+          7,
+          16
+        ],
+        [
+          "receipt",
+          7,
+          "BUDGET_END",
+          7,
+          7,
+          16
+        ],
+        [
+          "conflict",
+          1,
+          "CONFLICT",
+          7,
+          7,
+          17
+        ],
+        [
+          "recover",
+          0,
+          "CONFLICT",
+          7,
+          7,
+          17
+        ],
+        [
+          "observe",
+          1,
+          "CONFLICT",
+          7,
+          7,
+          17
+        ],
+        [
+          "finish",
+          0,
+          "REJECT",
+          "incomplete"
+        ]
+      ],
+      "units": [
+        {
+          "index": 1,
+          "unit": "b247e9472fe6be90911e9a2482e0772d787de40f83228453b02b5c497965b61c",
+          "observation": "57455316fdf237269ea3d7270da0f1f120c3c5c7f0ce8dcc1792f1fde6e2acfc",
+          "state": "916e26d4bf8a399b54d232b976ddc5ade2c2766fae5b0b590083dcf75a4ce3c5",
+          "cost": 13,
+          "actions": 252,
+          "peak": 30
+        },
+        {
+          "index": 2,
+          "unit": "ec5edff393dd2c15a19773d871d67a0854a322b13cae55d97f4b713b3c1e343a",
+          "observation": "07a5e920652051b974186880fe1b95dbd44f99a314acfd1f559001381824ab95",
+          "state": "38699b63e4df746dc7c79936cda7706c195dcb44c0e7399bccaf6d084a537284",
+          "cost": 13,
+          "actions": 281,
+          "peak": 31
+        },
+        {
+          "index": 3,
+          "unit": "0ecb383ed6401c8d85dfb807e5df985526c387d136e67e1d94188092738b21e0",
+          "observation": "04b6cbe7e8a362b8b93da77eff28f13a466f107cd9cf8eecbfd6c36680e3c2b8",
+          "state": "799f631f5978670c2b7ad103b4b59c8146072d68b9c1b5b58ce847f816a7ce0e",
+          "cost": 1424,
+          "actions": 30703,
+          "peak": 32
+        },
+        {
+          "index": 4,
+          "unit": "4fe5f7a8e1daf5f1be77df917fdeb6f4cf7b43b072660c3b741075d9205797e2",
+          "observation": "1b13c7d11d008e72fd0d4904f63dfcdaec39ae0175ba7788373bd1bdbc3bf736",
+          "state": "f5d4cb1ecaceed6732d9df5910b3d792d49b244a7f27df4491e2fc0412ce15cf",
+          "cost": 50,
+          "actions": 860,
+          "peak": 31
+        },
+        {
+          "index": 5,
+          "unit": "e4ae5bb6be073a4e2e83e7521f8b714e01dcaa14a96db500149cf26bcfee2614",
+          "observation": "d8eb2ce89f45e73cb68657ed9cff0db4ec9e2597ecb8582d0c8c48c3de1ddc5a",
+          "state": "43ce691980a0ba32764f000d5df8c88c0f6c2e3881ae627582fde1e8d4cdfbc5",
+          "cost": 3938,
+          "actions": 84655,
+          "peak": 31
+        },
+        {
+          "index": 6,
+          "unit": "edb52d9ff603ec504b575be33e564ba0d52f8f0293254ef4a686d67b0b39d346",
+          "observation": "61040bf9e9a2af05bb8f9f2398b710fdbaf1e6c89003d2ccd667bc0608432035",
+          "state": "91edf776ff6deca657b7d0beecf1f62a5f2dabc725b2fcad60d4fd872e7cbf2d",
+          "cost": 119,
+          "actions": 2521,
+          "peak": 32
+        },
+        {
+          "index": 7,
+          "unit": "6d0e1d022293a3ce141cbbe63971be1550aab754422074e847b97614c6833948",
+          "observation": "f6cde310e5ac039714856db4d9339513dbf0336489808d79680bf0dc71aa202a",
+          "state": "662fd23538bbc05e4dbb428e9cfddb35fd47ad8a578884988265365084f8667b",
+          "cost": 47,
+          "actions": 821,
+          "peak": 30
+        }
+      ],
+      "archive": "677ea3d51eaa23e494989d330e18f48baef85db6742ea8316da2bfd39fcbe2df",
+      "versions": {
+        "run": "d3-cf",
+        "units": 7,
+        "compared": 644,
+        "counts": {
+          "ROOT": 92,
+          "INPUT_ATTEMPT": 48,
+          "INPUT_COMMIT": 48,
+          "same_commit": 25,
+          "GATE_READ": 48,
+          "consumed_event_version": 48,
+          "FETCH": 4,
+          "WRITE_ATTEMPT": 1,
+          "WRITE_COMMIT": 1
+        },
+        "sealed_fetch": []
+      },
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        2,
+        2,
+        1,
+        1,
+        2,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        2,
+        1,
+        1,
+        0,
+        1,
+        2,
+        2,
+        0,
+        2,
+        2,
+        0,
+        0,
+        2,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finished": {
+        "token": {
+          "u": 7,
+          "a": 7,
+          "v": 16,
+          "unit": "6d0e1d022293a3ce141cbbe63971be1550aab754422074e847b97614c6833948",
+          "archive": "318758fa03425a311ee6bcba05dc9b52bb72f640cffc22d7caeece79bbab413e",
+          "locked": false
+        },
+        "status": "BUDGET_END"
+      },
+      "db": "cd3b00c1fcf11eea5b16843068861c10d41740744bfa50754a892eb6d844bbf9",
+      "authorityBytes": 49152,
+      "writerBytes": 1700349,
+      "seconds": 14.692
+    }
+  ],
+  "rechecked_system_revision.json": {
+    "revision": "a5f23f3dd01f05009022ed5cdaafa5a9fd8309e3",
+    "verifiedFiles": 38,
+    "monitor": {
+      "blob": "24edd0097dbebb7fd721ec37348730b4946c00b6",
+      "control": {
+        "state": "PASS",
+        "why": "terminal required set retained",
+        "accepted_rounds": 2
+      },
+      "noInitialOrSourceVersion": {
+        "state": "OPEN",
+        "why": "missing initial coverage",
+        "accepted_rounds": 0
+      },
+      "missingLiveRow": {
+        "state": "OPEN",
+        "why": "lost or unverified role A",
+        "accepted_rounds": 1
+      },
+      "repeat": {
+        "state": "OPEN",
+        "why": "unbound or duplicate consumption",
+        "accepted_rounds": 1
+      },
+      "missingReceipt": {
+        "state": "OPEN",
+        "why": "not all roles consumed with live version",
+        "accepted_rounds": 0
+      }
+    },
+    "sourceMutations": 36,
+    "ownerPairs": 6,
+    "badDomainRejected": 48,
+    "units": 0
+  },
+  "rechecked_observation.json": {
+    "revision": "a5f23f3dd01f05009022ed5cdaafa5a9fd8309e3",
+    "cases": 467,
+    "states": {
+      "READY": 4,
+      "PENDING_CONFIRM": 4,
+      "OBSERVATION_INCOMPLETE": 162,
+      "TERMINATED_INCOMPLETE": 81,
+      "TERMINATED": 3,
+      "CONFLICT": 213
+    }
+  },
+  "maxRSSKiB": [
+    50828,
+    88292
+  ]
+}

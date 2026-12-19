@@ -1,0 +1,120 @@
+{
+  "admitted": false,
+  "branch_events": 100,
+  "branch_hit": 97,
+  "fixed_scalar_alternatives": [
+    [
+      1,
+      0,
+      98,
+      43,
+      55
+    ],
+    [
+      1,
+      2,
+      98,
+      43,
+      55
+    ]
+  ],
+  "frames": 68488,
+  "later_reads": 123,
+  "matrix_checks": 19280,
+  "other_read_intervals": {
+    "alloc_slots": 15,
+    "child_write_slots": 3,
+    "new_allocations": 0,
+    "reads": 23,
+    "seal_slots": 1,
+    "write_with_child_ref": 0
+  },
+  "pair_total_advances": 104,
+  "postbirth": 373,
+  "relay_addresses": 86,
+  "relay_content": 55,
+  "relay_delivery": 58870,
+  "relay_program": 43,
+  "relay_program_changed": 38,
+  "relay_versions": 1,
+  "resource_after_birth": {
+    "200": [
+      [
+        "BIRTH",
+        64964,
+        12,
+        13
+      ],
+      [
+        "RECLAIM",
+        65091,
+        12
+      ],
+      [
+        "ALLOC",
+        65092,
+        13,
+        14
+      ],
+      [
+        "BIRTH",
+        65719,
+        13,
+        14
+      ],
+      [
+        "RECLAIM",
+        66767,
+        13
+      ],
+      [
+        "ALLOC",
+        66769,
+        14,
+        15
+      ]
+    ],
+    "226": [
+      [
+        "BIRTH",
+        64964,
+        12,
+        13
+      ],
+      [
+        "RECLAIM",
+        65089,
+        12
+      ],
+      [
+        "ALLOC",
+        65090,
+        13,
+        14
+      ],
+      [
+        "BIRTH",
+        67879,
+        13,
+        14
+      ]
+    ]
+  },
+  "same_value": 336,
+  "screen": {
+    "no_later_read": 355,
+    "no_word_fetch_before_or_at_first_read": 9,
+    "word_fetched_before_or_at_first_read": 9
+  },
+  "shared_prefix226": {
+    "copy_checks": 1425,
+    "delivery_events": 954,
+    "events": 1249,
+    "provenance": 1425,
+    "relation_branch_events": 100,
+    "trace": 33088
+  },
+  "source_birth": 54912,
+  "target_birth": 64964,
+  "zero_machine_steps": true
+}

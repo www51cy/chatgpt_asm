@@ -1,0 +1,193 @@
+{
+  "engine": "b6541ddbf839899082c06e54c946b3f49b86cf901ba4caa681bf66f28d0628a2",
+  "dispatch": 4,
+  "debit": 8,
+  "rom": {
+    "INPUT": {
+      "length": 1283,
+      "classes": {
+        "read": 247,
+        "other": 895,
+        "fixed": 141
+      },
+      "opcodes": {
+        "LOAD": 247,
+        "LT": 30,
+        "SHR": 9,
+        "ADD": 336,
+        "MUL": 51,
+        "BAND": 6,
+        "SELECT": 63,
+        "SHL": 1,
+        "STORE": 141,
+        "MOD": 174,
+        "DIV": 42,
+        "EQ": 63,
+        "SUB": 84,
+        "AND": 33,
+        "OR": 3
+      }
+    },
+    "GATE": {
+      "length": 3979,
+      "classes": {
+        "read": 850,
+        "other": 2485,
+        "fixed": 636,
+        "dynamic": 8
+      },
+      "opcodes": {
+        "LD": 850,
+        "ADD": 607,
+        "JZ": 3,
+        "LT": 3,
+        "JNZ": 4,
+        "SHL": 36,
+        "OR": 36,
+        "ST": 644,
+        "IMM": 84,
+        "ROTR": 576,
+        "XOR": 640,
+        "AND": 320,
+        "NOT": 64,
+        "SHR": 96,
+        "MODI": 9,
+        "MULI": 3,
+        "EQ": 2,
+        "JMP": 1,
+        "END": 1
+      }
+    },
+    "ISA": {
+      "length": 1702,
+      "classes": {
+        "read": 594,
+        "other": 663,
+        "fixed": 428,
+        "dynamic": 17
+      },
+      "opcodes": {
+        "LD": 594,
+        "MUL": 86,
+        "ADD": 96,
+        "Z": 12,
+        "EQ": 121,
+        "MOV": 47,
+        "NZ": 142,
+        "MOD": 32,
+        "TABLE": 1,
+        "J": 91,
+        "LT": 19,
+        "ST": 445,
+        "SHR": 2,
+        "AND": 1,
+        "SHL": 6,
+        "OR": 6,
+        "END": 1
+      }
+    }
+  },
+  "units": 3262,
+  "phases": [
+    {
+      "units": 92,
+      "credits": 1188,
+      "max": 13,
+      "minSlack": 1011,
+      "dynamic": 0,
+      "peak": 26,
+      "ordinaryRecord": 0,
+      "split": 0,
+      "tablePeak": 0
+    },
+    {
+      "units": 257,
+      "credits": 3173,
+      "max": 13,
+      "minSlack": 19,
+      "dynamic": 0,
+      "peak": 27,
+      "ordinaryRecord": 0,
+      "split": 0,
+      "tablePeak": 0
+    },
+    {
+      "units": 257,
+      "credits": 15051,
+      "max": 1423,
+      "minSlack": 625,
+      "dynamic": 0,
+      "peak": 27,
+      "ordinaryRecord": 144,
+      "split": 3,
+      "tablePeak": 17,
+      "first": {
+        "q": 2751,
+        "n": 2,
+        "generic": 35,
+        "table": 32
+      }
+    },
+    {
+      "units": 257,
+      "credits": 12277,
+      "max": 91,
+      "minSlack": 421,
+      "dynamic": 0,
+      "peak": 27,
+      "ordinaryRecord": 42,
+      "split": 36,
+      "tablePeak": 17,
+      "first": {
+        "q": 2665,
+        "n": 64,
+        "generic": 35,
+        "table": 32
+      }
+    },
+    {
+      "units": 257,
+      "credits": 363145,
+      "max": 3979,
+      "minSlack": 2165,
+      "dynamic": 80,
+      "peak": 32,
+      "ordinaryRecord": 0,
+      "split": 0,
+      "tablePeak": 0
+    },
+    {
+      "units": 2053,
+      "credits": 968810,
+      "max": 3063,
+      "minSlack": 627,
+      "dynamic": 15170,
+      "peak": 32,
+      "ordinaryRecord": 0,
+      "split": 0,
+      "tablePeak": 0
+    },
+    {
+      "units": 89,
+      "credits": 4183,
+      "max": 47,
+      "minSlack": 977,
+      "dynamic": 0,
+      "peak": 27,
+      "ordinaryRecord": 0,
+      "split": 0,
+      "tablePeak": 0
+    }
+  ],
+  "ageProbe": {
+    "ordinaryRecord": 7,
+    "split": 6,
+    "tablePeak": 17,
+    "first": {
+      "q": 2665,
+      "n": 64,
+      "generic": 35,
+      "table": 32
+    }
+  }
+}

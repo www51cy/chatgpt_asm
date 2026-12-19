@@ -1,0 +1,121 @@
+{
+  "ticks": 65000,
+  "interval": 1000,
+  "restore_cut": 60000,
+  "continuation": 5000,
+  "chunks": 65,
+  "source_access": [
+    {
+      "cls": "DriftProbe",
+      "method": "__init__",
+      "field": "copy_writes",
+      "line": 22,
+      "expression": "self.copy_writes = []"
+    },
+    {
+      "cls": "DriftProbe",
+      "method": "__init__",
+      "field": "uid_before",
+      "line": 23,
+      "expression": "self.uid_before = {}"
+    },
+    {
+      "cls": "DriftProbe",
+      "method": "__init__",
+      "field": "uid_after",
+      "line": 24,
+      "expression": "self.uid_after = {}"
+    },
+    {
+      "cls": "DriftProbe",
+      "method": "_instr_loop",
+      "field": "uid_before",
+      "line": 30,
+      "expression": "self.uid_before[(tick, uid)] = bytes(node.mem[48:])"
+    },
+    {
+      "cls": "DriftProbe",
+      "method": "_instr_loop",
+      "field": "uid_after",
+      "line": 45,
+      "expression": "self.uid_after[(tick, uid)] = bytes(node.mem[48:])"
+    },
+    {
+      "cls": "DriftProbe",
+      "method": "_instr_loop",
+      "field": "copy_writes",
+      "line": 47,
+      "expression": "self.copy_writes.append(dict("
+    },
+    {
+      "cls": "TraceCombined",
+      "method": "__init__",
+      "field": "trace",
+      "line": 8,
+      "expression": "super().__init__(*a,**kw);self.trace=[];self.reg_source={};self.copy_checks=[]"
+    },
+    {
+      "cls": "TraceCombined",
+      "method": "observe",
+      "field": "trace",
+      "line": 27,
+      "expression": "self.trace.append(dict(tick=t,uid=uid,pc=pc,op=op,arg=arg,ptr=ptr,reg=reg,child=child))"
+    }
+  ],
+  "peak_candidate_records": {
+    "trace": 2976,
+    "uid_before": 3000,
+    "uid_after": 3000,
+    "copy_writes": 112
+  },
+  "full_candidate_records": {
+    "trace": 40517,
+    "uid_before": 103649,
+    "uid_after": 103649,
+    "copy_writes": 2178
+  },
+  "metrics": [
+    {
+      "tick": 20000,
+      "reduced_bytes": 1114898,
+      "full_bytes": 8229271,
+      "archive_bytes": 8513839
+    },
+    {
+      "tick": 40000,
+      "reduced_bytes": 3163516,
+      "full_bytes": 25089586,
+      "archive_bytes": 26582176
+    },
+    {
+      "tick": 60000,
+      "reduced_bytes": 3988493,
+      "full_bytes": 40599116,
+      "archive_bytes": 44220507
+    },
+    {
+      "tick": 65000,
+      "reduced_bytes": 4094073,
+      "full_bytes": 44126472,
+      "archive_bytes": 48339342
+    }
+  ],
+  "final_sha256": "ae16d351d0c234ba29cd2ade5025b0f4861fc9b064ec5cf04643e595ea21d33e",
+  "births": [
+    24270,
+    31720,
+    38387
+  ],
+  "removed": [
+    [
+      64270,
+      1,
+      1,
+      1,
+      0
+    ]
+  ],
+  "tamper_rejected": true,
+  "seconds": 22.919,
+  "peak_rss_kib": 832072
+}

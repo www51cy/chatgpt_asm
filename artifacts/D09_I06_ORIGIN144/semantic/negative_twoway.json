@@ -1,0 +1,19 @@
+{
+  "all_deterministic_match": true,
+  "files": {
+    "negative_results.json": {
+      "bytes": 17166,
+      "match": true,
+      "sha256": "a5af4deb60ffdc6773f3c069796f73773b70edef0766ed065a4f2a1ffbbc46c1"
+    },
+    "noninterference_attestation.json": {
+      "bytes": 158822,
+      "match": true,
+      "sha256": "08b3aea9f6ba0ead8deb4a0e747d694d9367e82727754959d738fd9354620a81"
+    }
+  },
+  "nondeterministic": [
+    "negative_run.json"
+  ],
+  "schema": "D09-I07-negatives-twoway-v1"
+}

@@ -1,2 +1,62 @@
-# 冻结基座
-计划 U1/、L567/ 及其他独立版本。当前未迁入实际源码。原始 U1 为当前科研主基座，L567 独立保留。每个正式版本记录源归档、提交、SHA256、运行契约、依赖与验证；候选不得覆盖原版本。未经字节核验不得标记冻结版本已入库。
+# 冻结基座目录规范
+
+本目录只放机器基座及其精确版本的冻结来源。机器源码与工程适配器、数学程序、实验结果分开管理。
+
+## 当前权威位置
+
+### U1
+
+- 精确profile：`U1/G14J`
+- 原始机器源码入口：`U1/G14J/source/asm_core/bootstrap.py`
+- 主要状态/执行实现：`U1/G14J/source/asm_core/`
+- 冻结文件清单：`U1/G14J_mirror.sha256`
+- source pin：`510d1520f`
+- 当前工程验收仅覆盖：`historical-bootstrap-path-b`
+
+**不要移动、复制或重命名现有U1源码目录。** U1运行适配器在 `../engineering/adapters/u1_g14j.py`，检查点适配器在 `../engineering/adapters/u1_checkpoint.py`；它们不是机器源码。
+
+### L567
+
+L567 的精确 profile 是 [L567/D222/G1-C4](L567/D222/G1-C4/)。工程分支已按批准的 v3 包镜像，并通过本地复算及检查点测试。远端验收状态见 [CURRENT](../CURRENT.md)。
+
+批准包的镜像布局：
+
+```
+bases/
+  L567/
+    D222/
+      G1-C4/
+        frozen/
+          D213_G1.py
+          asm_vm/
+        fixtures/
+          worlds.json
+        run_l567.py
+        checkpoint_l567.py
+        profiles.py
+        verify.py
+        test_profiles.py
+        test_checkpoint_l567.py
+        FROZEN.sha256
+        SHA256SUMS
+        README.md
+        PROTOCOL.md
+        E2D_CHECKPOINT_REPORT.md
+        results/
+```
+
+该目录采用独立profile bundle布局，因为当前L567运行器使用相对目录 `frozen/`、`fixtures/`；镜像时保留其相对布局可避免无必要改写运行代码。这里的 `frozen/` 才是L567原始机器源码；同目录的runner、fixtures、测试和报告是该profile的可复算封装，不是物理内核源码。
+
+正式镜像输入只能使用已复核的 `L567_E2J_remote_bundle_v3.zip`，SHA256：
+
+`bad7a1a19921a6e9a6c375e495a8512d5bf911543b8fe6b8c0aa80692705d700`
+
+远端逐文件哈希核验及L567 Actions通过前，不得把L567标记为远端已入库。
+
+## 规则
+
+1. 一台机器一个权威基座目录；精确profile/版本作为子目录。
+2. 冻结源码只保留一份权威副本，不放入 `engineering/`。
+3. 适配器、统一接口放 `engineering/`；数学定义与证明放 `mathematics/`；实验账本放 `artifacts/`。
+4. 不把不同profile的源码混在同一目录；不以共享92格表示推断物理相同。
+5. 冻结清单必须逐文件校验；任何变更建立新profile/候选，不覆盖冻结版本。

@@ -1,0 +1,110 @@
+{
+  "arms": {
+    "keep": {
+      "allocations": [
+        [
+          "ALLOC",
+          21541,
+          4,
+          5
+        ]
+      ],
+      "births": [
+        [
+          "BIRTH",
+          22131,
+          4,
+          5,
+          5
+        ]
+      ],
+      "end": "25b94243a2311a0e33fda1429c73f7f3bc721c0490d1c1304fbba04e57623330",
+      "nodes": [
+        {
+          "fault": false,
+          "filled": 92,
+          "live": true,
+          "parent": 3,
+          "pc": 7,
+          "ptr": 43,
+          "uid": 4
+        },
+        {
+          "fault": false,
+          "filled": 92,
+          "live": true,
+          "parent": 4,
+          "pc": 0,
+          "ptr": 0,
+          "uid": 5
+        }
+      ],
+      "start": "d1e525746116b5c5440e88df539d207d7a9493d9f7872407c157f5efccdda2ed",
+      "uid4_program_child_writes": 44
+    },
+    "restore": {
+      "allocations": [
+        [
+          "ALLOC",
+          21544,
+          4,
+          5
+        ]
+      ],
+      "births": [],
+      "end": "0aa11024c0c80b08e29f183af1b9335656385eb16182d8c08fb2a57dc3c109d4",
+      "nodes": [
+        {
+          "fault": false,
+          "filled": 92,
+          "live": true,
+          "parent": 3,
+          "pc": 2,
+          "ptr": 0,
+          "uid": 4
+        },
+        {
+          "fault": false,
+          "filled": 0,
+          "live": false,
+          "parent": 4,
+          "pc": 0,
+          "ptr": 0,
+          "uid": 5
+        }
+      ],
+      "start": "ec88089e31e484401c99a770b93e73cf4dfeb6c24b8be324479ee87d8a898a20",
+      "uid4_program_child_writes": 0
+    }
+  },
+  "control_rows": 1576,
+  "derived_sha256": {
+    "control_product213.csv": "5c097f38e4dc69390f606698fa769b525e61fbcc37c5b577c9aade4fe3e8a1ba",
+    "matrix213.csv": "8fdc176ea1e49e4c56b61e71710c7dcb2dc5b0ee3081fba3432aa948d5a6a814",
+    "row_comparison213.csv": "009621732f3172c11a0e281f0a5345266f9a1e2386558821b244b48585593ac1",
+    "verified213.json": "7eed29cc43558853890d2d54a704cd0b7975707d07a724e33bf8a0d134a80e67"
+  },
+  "first_difference": 20556,
+  "first_effective_slot_difference": 20558,
+  "matrix_rows": 368,
+  "source": "fb4596fab2f742d3702abe02368b5d4c9163dee0d7bedb5ac001907251e049c4",
+  "source_chain": {
+    "address": 56,
+    "birth_tick": 20555,
+    "changed_program_selfwrites_in_parent_production": 0,
+    "child": 4,
+    "child_write_tick": 20294,
+    "complete_word_tick": 20298,
+    "fetch_tick": 20558,
+    "gate_tick": 20144,
+    "new": 2,
+    "old": 0,
+    "parent": 3,
+    "same_address_receipts": 4,
+    "source_read_tick": 20292,
+    "word_after": "2211",
+    "word_before": "0211"
+  },
+  "steps": 3152,
+  "tests_pass": 46
+}

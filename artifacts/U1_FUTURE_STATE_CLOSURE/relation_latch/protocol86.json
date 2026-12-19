@@ -1,0 +1,38 @@
+{
+  "id": "U1-RELATION-LATCH-86",
+  "input_head": "d8329ec8bc93eeac1f2f9116c7728c0fff426856",
+  "authorization": "A 27 artificial ISA slots, then one candidate original tape max68488; no baseline replay/retry",
+  "question": "Can a bounded physical latch separate displaced historical material consumption from native executable memory?",
+  "shared": {
+    "seed": "021200211200222202210201111101000121220222101102",
+    "blank44": true,
+    "initial_program": "44 zero trits (mem[48:92] all 0)",
+    "capacity": 3,
+    "ttl": 40000,
+    "input_law": "widened",
+    "reference": false,
+    "start": "from the opening state (no historical restore / no continuation)",
+    "mechanisms": "U1 _MECHANISMS unchanged (scheduler=uid, scheduler_seed=960096, mode=repair, arm=default3, gate_isa=simultaneous, release_on_full, completion_entry, local_next, relative_flow, normalize_operands, soft_failures, persistent, protection; boundary_flag=False, pair_only=False)"
+  },
+  "frozen_manifest_sha256": "4c1cdab79e213d7331be7784c9a98a5106ba4f49d90767918524dcb4aa4e5de3",
+  "budget_per_arm": 68488,
+  "source_sha256": {
+    "engineering/candidates/u1_resource_composition.py": "d1a6bc9ffa8a952271169c5e36c90a7c427af521a5c30ec2c85ec22ee37409b3",
+    "engineering/candidates/u1_relation_order.py": "3447aad6e1a6397e5943eea71ec627f5950288d1e50389d191ee7526b78b3a53",
+    "engineering/interfaces/checkpoint.py": "77ce112ce374f811ba956dbd8c1675406d17b04c6d719c83351ded0193cfc93c",
+    "engineering/interfaces/state_runtime.py": "4668ea3f36d36d8fcff3a12757212518bf5b9a93670d6753509cfcbe0d11938d",
+    "engineering/interfaces/state_matrix.py": "5383e76ae1b7b61293629bd7edde9f3bcd808053698aac0e7c9fa4e63eff94e2",
+    "engineering/candidates/u1_relation_latch.py": "7946c643f4251083f55f595538d6d2e19080da4c5104e591e48587b844d9cc34",
+    "artifacts/U1_FUTURE_STATE_CLOSURE/relation_latch/fixture86.py": "9fcc8064f4f4a5f241735ed9fca55c6355e67a99ef85560767620644ba8adfad",
+    "artifacts/U1_FUTURE_STATE_CLOSURE/relation_latch/run86.py": "5e7a20c517479c68ef5fa9f2f0c4daee5707c405e81d84c518671fdffeb373cf"
+  },
+  "criteria": "Actual LOAD contribution, old native READ provenance, births and checkpoint state; no new function claim from register difference alone.",
+  "stop": "fixture failure, exception, no live, budget; no tuning",
+  "inputs": {
+    "original": {
+      "path": "artifacts/U1_FUTURE_STATE_CLOSURE/register_relative_jump/input/u1_switch_shuffle51042_prefix68488.txt",
+      "sha256": "12d8a9194bc40351f4f2e504613622b84c18d55c6af76be77887d4de21b59b93",
+      "chars": 68488
+    }
+  }
+}

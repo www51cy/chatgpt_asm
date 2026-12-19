@@ -1,0 +1,28 @@
+{
+  "acceptance": "exact common fields and edit set, full restore, matrix noninterference, real events, compare true production pairs and generator consumption; material sufficiency only within tested cut",
+  "arms": [
+    "parent",
+    "child",
+    "both"
+  ],
+  "base": "74786c3d772aa7599d493d6ec607ea39c1027aa80a02ff549b61fd4f52bb0498",
+  "bounds": [
+    18432,
+    20480,
+    22132
+  ],
+  "budget": 11100,
+  "candidate_sha256": "3dc569cbfe87afda2de058fec607c170d2853634312635a7948abd5aa24fd762",
+  "design": "same fixed \u00a7224 physics; once restore all differing resident parent or pending-child trits to same-tick \u00a7200 observed values, or both; do not erase actual history or restore control, registers, RNG, resources; existing \u00a7224 keep and \u00a7200 reference reused",
+  "input_head": "f7da6f920c788fcb8265ee332a633c33bf8545bc",
+  "runner_sha256": "887c9393276d8a440b4f452e186c8f905d254218c0af42f33e437186a6b63edd",
+  "section": 225,
+  "selection": "first sealed \u00a7224 endpoint before any new birth; identity and coverage match; not blind, not a new candidate or repair proposal",
+  "starts": {
+    "both": "fe1f27aaec4334fec9381596a5610255e558372e2ffdcddea54dbffa21dd0e7b",
+    "child": "986044ae382e49fda0c0e65035065d6160f4308a23cebea5fb6433ab86190ec3",
+    "parent": "c613db01a96d237e9917e4cc6fd8c345584e46aa6e375e08069f5d0cfba4063a"
+  },
+  "stop": "one run per arm, no retry/extension; retain incomplete bytes; no scientific CI",
+  "tape": "0e38f9619b72950fb391ac99b4e22483b7f1c25b478dc43cc1fcd1827dec5063"
+}

@@ -1,0 +1,243 @@
+{
+  "actual_composition": {
+    "child": 13,
+    "child_birth": 64964,
+    "extra_reads": 1,
+    "native": 0,
+    "old": 2,
+    "pc": 7,
+    "product": {
+      "changed": 1,
+      "generation": 11,
+      "instruction_pc": 5,
+      "new": 1,
+      "old": null,
+      "ptr": 48,
+      "recipient": 13,
+      "selfwrite": 0,
+      "source": "READ at pointer",
+      "source_value": 1,
+      "tick": 64688,
+      "writer": 12
+    },
+    "product_source": {
+      "op": 1,
+      "pc": 4,
+      "ptr": 65,
+      "tick": 64688,
+      "value": 1
+    },
+    "ptr": 48,
+    "result": 1,
+    "source": {
+      "op": 1,
+      "pc": 9,
+      "ptr": 58,
+      "tick": 65080,
+      "value": 0
+    },
+    "tick": 65085,
+    "uid": 12,
+    "word_after": [
+      1,
+      2,
+      1,
+      2
+    ],
+    "word_before": [
+      2,
+      2,
+      1,
+      2
+    ]
+  },
+  "arms": [
+    [
+      "control",
+      14,
+      2,
+      14,
+      15,
+      3,
+      7,
+      112,
+      198,
+      2,
+      3
+    ],
+    [
+      "candidate",
+      14,
+      2,
+      13,
+      14,
+      2,
+      8,
+      117,
+      196,
+      3,
+      3
+    ]
+  ],
+  "attempt_done": 22288,
+  "births": [
+    [
+      "control",
+      64964,
+      12,
+      13,
+      12,
+      1,
+      0,
+      "11111111111111210111021111110011111111111111"
+    ],
+    [
+      "control",
+      65719,
+      13,
+      14,
+      13,
+      1,
+      0,
+      "21022211022111000111021121110021022221010202"
+    ],
+    [
+      "candidate",
+      64964,
+      12,
+      13,
+      12,
+      1,
+      0,
+      "11111111111111210111021111110011111111111111"
+    ],
+    [
+      "candidate",
+      67879,
+      13,
+      14,
+      13,
+      0,
+      23,
+      "22210012200011000111021110210020111200120000"
+    ]
+  ],
+  "delivery": [
+    [
+      "control",
+      64964,
+      12,
+      13,
+      73,
+      64961,
+      4,
+      77,
+      92,
+      92
+    ],
+    [
+      "control",
+      65719,
+      13,
+      14,
+      83,
+      65680,
+      0,
+      83,
+      2,
+      2
+    ],
+    [
+      "candidate",
+      64964,
+      12,
+      13,
+      73,
+      64961,
+      4,
+      77,
+      92,
+      92
+    ],
+    [
+      "candidate",
+      67879,
+      13,
+      14,
+      77,
+      67878,
+      13,
+      90,
+      0,
+      0
+    ]
+  ],
+  "different_ticks": 3403,
+  "endpoint": "da5eca55170588d0b6a419710525a35c644e177d56f05be5e7757dfcae2f5c10",
+  "first_diff": 65085,
+  "first_diff_by_uid": {
+    "12": [
+      65085,
+      [
+        [
+          48,
+          0,
+          1
+        ]
+      ],
+      []
+    ],
+    "13": [
+      65090,
+      [],
+      [
+        [
+          6,
+          5,
+          8
+        ],
+        [
+          9,
+          -1,
+          14
+        ]
+      ]
+    ],
+    "14": [
+      65090,
+      [],
+      [
+        "absent_control"
+      ]
+    ],
+    "15": [
+      66769,
+      [],
+      [
+        "absent_candidate"
+      ]
+    ]
+  },
+  "input_head": "54f7d82a298d78aae6a62b6866d25cb269fcc20d",
+  "new_ticks": 11144,
+  "node_rows": 28399,
+  "prereg": "adbab2ed15cf123f88ab76d7ae7d88c1d0c25b46",
+  "resources": [
+    [
+      "control",
+      65091,
+      65092,
+      65093,
+      65097
+    ],
+    [
+      "candidate",
+      65089,
+      65090,
+      65091,
+      65095
+    ]
+  ],
+  "scope": "matched engineering suffix; no fresh original opening; no isolated mediator ablation",
+  "segments": 6
+}

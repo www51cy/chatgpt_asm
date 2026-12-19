@@ -1,0 +1,691 @@
+diff --git a/engineering/interfaces/incremental_checkpoint.py b/engineering/interfaces/incremental_checkpoint.py
+index 3a8e6c2..a468635 100644
+--- a/engineering/interfaces/incremental_checkpoint.py
++++ b/engineering/interfaces/incremental_checkpoint.py
+@@ -157,12 +157,21 @@ def _file_sha(path):
+ 
+ 
+ def _segment_row_stats(path):
+-    """Return ((from_next_tick, to_next_tick), row_count) for a delta segment.
+-
+-    Raises if the segment mixes tick groups or the header is not DELTA_FIELDS.
+-    Used to cross-check manifest metadata against the SHA-bound file content.
++    """Return ((first_from, last_to), row_count) for a multi-group delta segment.
++
++    A segment file legally packs several per-tick diff groups (each group is one
++    completed-tick advance, ordinals restarting at 0 per group) until
++    ``checkpoint_every`` ticks elapse. This validates that structure: within a
++    group ordinals are contiguous from 0; each group advances strictly forward
++    (to > from); consecutive groups are forward-contiguous (next.from == prev.to);
++    and the header is exactly DELTA_FIELDS. It then returns the first group's
++    start, the last group's end, and the total row count so ``replay_from_manifest``
++    can cross-check declared segment endpoints/rows against SHA-bound content.
+     """
+-    pair, count = None, 0
++    groups = []
++    current = None
++    expected_ordinal = 0
++    count = 0
+     old_limit = csv.field_size_limit()
+     csv.field_size_limit(min(sys.maxsize, 256 * 1024 * 1024))
+     try:
+@@ -171,17 +180,31 @@ def _segment_row_stats(path):
+             if tuple(reader.fieldnames or ()) != DELTA_FIELDS:
+                 raise ValueError(f"delta schema mismatch: {path}")
+             for row in reader:
+-                current = (int(row["from_next_tick"]), int(row["to_next_tick"]))
+-                if pair is None:
+-                    pair = current
+-                elif current != pair:
+-                    raise ValueError(f"delta segment mixes tick groups: {path}")
++                pair = (int(row["from_next_tick"]), int(row["to_next_tick"]))
++                ordinal = int(row["ordinal"])
++                if current is None:
++                    current = pair
++                    groups.append(pair)
++                elif pair != current:
++                    if pair[0] != current[1]:
++                        raise ValueError(
++                            f"delta segment tick groups are not forward-contiguous: {path}")
++                    current = pair
++                    groups.append(pair)
++                    expected_ordinal = 0
++                if ordinal != expected_ordinal:
++                    raise ValueError(
++                        f"delta segment ordinals are not contiguous within a group: {path}")
++                expected_ordinal += 1
+                 count += 1
+     finally:
+         csv.field_size_limit(old_limit)
+-    if pair is None:
++    if not groups:
+         raise ValueError(f"delta segment has no rows: {path}")
+-    return pair, count
++    for from_tick, to_tick in groups:
++        if to_tick <= from_tick:
++            raise ValueError(f"delta segment group does not advance: {path}")
++    return (groups[0][0], groups[-1][1]), count
+ 
+ 
+ class IncrementalCheckpointWriter:
+diff --git a/engineering/interfaces/test_incremental_checkpoint.py b/engineering/interfaces/test_incremental_checkpoint.py
+index 8ce81bc..fad8f22 100644
+--- a/engineering/interfaces/test_incremental_checkpoint.py
++++ b/engineering/interfaces/test_incremental_checkpoint.py
+@@ -64,6 +64,38 @@ class IncrementalCheckpointTests(unittest.TestCase):
+             source._next_tick -= 3
+             writer.close()
+ 
++    def test_multi_group_segment_replays_from_start_and_middle(self):
++        # checkpoint_every=4 + record every tick packs 4 per-tick groups into one
++        # segment file; the old single-pair _segment_row_stats rejected this as
++        # "mixes tick groups". Replay from the start and from a middle checkpoint
++        # must both reconstruct the full payload (suffix semantics).
++        source = MiniPool()
++        with tempfile.TemporaryDirectory() as tmp:
++            out = Path(tmp) / "multi"
++            writer = IncrementalCheckpointWriter(out, checkpoint_every=4, flush_every=1)
++            writer.start(source, run_id="multi-run")
++            for tick in range(9):
++                source._next_tick += 1
++                source.active_steps[0] += 1
++                source.events.append(("STEP", tick, source.active_steps[0]))
++                source.reg_source = {0: {"tick": tick, "value": tick % 3}}
++                writer.record(source)
++            writer.close()
++            manifest = json.loads((out / "manifest.json").read_text())
++            self.assertEqual([c["next_tick"] for c in manifest["checkpoints"]], [2, 6, 10])
++            # First two segments are multi-group.
++            with (out / manifest["segments"][0]["file"]).open(encoding="utf-8-sig", newline="") as s:
++                import csv
++                groups = []
++                for row in csv.DictReader(s):
++                    pair = (int(row["from_next_tick"]), int(row["to_next_tick"]))
++                    if not groups or groups[-1] != pair:
++                        groups.append(pair)
++                self.assertEqual(groups, [(2, 3), (3, 4), (4, 5), (5, 6)])
++            expected = verify_checkpoint(capture_checkpoint(source, run_id="multi-run"))
++            self.assertEqual(verify_checkpoint(replay_from_manifest(out, checkpoint_index=0)), expected)
++            self.assertEqual(verify_checkpoint(replay_from_manifest(out, checkpoint_index=1)), expected)
++
+     def test_delta_file_tampering_rejected(self):
+         source = MiniPool()
+         with tempfile.TemporaryDirectory() as tmp:
+diff --git a/engineering/interfaces/test_u1_phase_contract_validate.py b/engineering/interfaces/test_u1_phase_contract_validate.py
+index 9c67d1b..fd7d5e4 100644
+--- a/engineering/interfaces/test_u1_phase_contract_validate.py
++++ b/engineering/interfaces/test_u1_phase_contract_validate.py
+@@ -1,52 +1,72 @@
+ """Tests for the static U1 phase-state contract validator.
+ 
+-These assert structural identity is fully resolved and that each D-adjudicated
+-BLOCKER has a targeted check. They do NOT declare the contract semantically
+-complete: the seven contract-revision items remain OPEN until C revises the JSON.
+-C9.delta is an engineering-check item and is expected PASS once the manifest
+-replay cross-checks are in place.
++Two layers:
++
++* Real-contract structural tests: the 41-stage index, the per-ref completeness,
++  path resolution, symbol definitions, classification, the eight blockers'
++  targeted checks, and the acceptance matrix. These do NOT lock which specific
++  checks are OPEN nor the exact stale-pin path -- C may revise/re-pin any of them.
++
++* Independent correct/wrong samples: for each strengthened check a deep copy of
++  the contract is mutated into a *correct* shape (check must PASS) and a *wrong*
++  shape (check must OPEN). ``delta_evidence`` is exercised against synthetic
++  roots with and without the required production guards / regression tests.
++
++They do NOT declare the contract semantically complete: the contract-revision
++items remain OPEN until C revises the JSON.
+ """
++import copy
+ import json
+ import pathlib
++import tempfile
+ import unittest
+ 
+-from u1_phase_contract_validate import validate, D_VERDICT, EXPECTED_IDS
++from u1_phase_contract_validate import (
++    validate, delta_evidence, D_VERDICT, EXPECTED_IDS,
++)
+ 
+ ROOT = pathlib.Path(__file__).resolve().parents[2]
+ CONTRACT = ROOT / "science/U1_PHASE_STATE_CONTRACT.json"
+ 
+ 
+-class ContractValidatorTests(unittest.TestCase):
++def _load_contract():
++    contract = json.loads(CONTRACT.read_text(encoding="utf-8"))
++    contract["_path"] = str(CONTRACT)
++    return contract
++
++
++def _run(mutator=None):
++    contract = _load_contract()
++    if mutator is not None:
++        mutator(contract)
++    report = validate(contract, ROOT)
++    return report, {c["check"]: c for c in report["checks"]}
++
++
++def _stage(contract, sid):
++    return next(s for s in contract["stages"] if s["id"] == sid)
++
++
++def _append_read(stage, field, source):
++    stage.setdefault("read_set", []).append({"field": field, "source": dict(source)})
++
++
++class RealContractStructureTests(unittest.TestCase):
+     def setUp(self):
+-        contract = json.loads(CONTRACT.read_text(encoding="utf-8"))
+-        contract["_path"] = str(CONTRACT)
+-        self.report = validate(contract, ROOT)
+-        self.by_name = {c["check"]: c for c in self.report["checks"]}
++        self.report, self.by_name = _run()
+ 
+     def test_stage_index_is_41_unique(self):
+         self.assertEqual(self.report["stage_count"], 41)
+         self.assertEqual(self.by_name["stage_ids_41_unique_in_order"]["status"], "PASS")
+ 
+-    def test_structural_identity_resolves(self):
+-        # Field/symbol/classification identity and path resolvability must all
+-        # hold. Blob identity is checked separately below: the authorized
+-        # C9.delta engineering fix edits incremental_checkpoint.py, so its pinned
+-        # pre-fix blob is intentionally stale and the contract owner must re-pin.
+-        for name in ("required_stage_fields_present", "source_refs_resolve",
+-                     "symbol_tokens_present", "classification_keys_present"):
++    def test_structural_identity_is_complete(self):
++        # Every field ref carries path+blob, every path resolves, every symbol
++        # resolves to an actual definition, and classification keys are present.
++        for name in ("source_refs_complete", "source_refs_resolve",
++                     "symbol_definitions_present",
++                     "classification_keys_present"):
+             self.assertEqual(self.by_name[name]["status"], "PASS", name)
+-        resolve = self.by_name["source_refs_resolve"]["detail"]
+-        self.assertEqual(resolve["missing"], [])
+-
+-    def test_only_authorized_source_blob_delta(self):
+-        detail = self.by_name["source_refs_identity"]["detail"]
+-        self.assertEqual(detail["missing"], [])
+-        self.assertEqual(
+-            {m["path"] for m in detail["blob_mismatches"]},
+-            {"engineering/interfaces/incremental_checkpoint.py"})
+-        self.assertEqual(
+-            self.report["source_repoint_required"],
+-            ["engineering/interfaces/incremental_checkpoint.py"])
++        self.assertEqual(self.by_name["source_refs_complete"]["detail"]["incomplete"], [])
+ 
+     def test_eight_blockers_have_targeted_checks(self):
+         self.assertEqual(sorted(self.report["blockers"]), sorted([
+@@ -55,41 +75,169 @@ class ContractValidatorTests(unittest.TestCase):
+         ]))
+         targeted = {
+             "C0_init_write_set_exhaustive_or_summary",
+-            "C0_local_keeps_b_in_input_class",
++            "C0_local_input_class_is_residue_and_bitlen",
+             "C6_write_reads_old_max_nodes_and_len_nodes",
+             "C6_live_child_analysis_not_fact_static",
+             "C8_seal_reads_old_max_nodes_and_len_nodes",
+-            "C9_capture_guard_unambiguous",
++            "C9_capture_guard_double_negation",
+             "C9_restore_declares_failure_semantics",
+             "C9_delta_replay_checks_manifest_semantics",
+         }
+         self.assertTrue(targeted.issubset(self.by_name))
+ 
+-    def test_contract_revision_items_remain_open(self):
+-        # C has not revised the JSON; these stay OPEN and are the required
+-        # revision targets for the next C task.
+-        for name in ("C0_init_write_set_exhaustive_or_summary",
+-                     "C0_local_keeps_b_in_input_class",
+-                     "C6_write_reads_old_max_nodes_and_len_nodes",
+-                     "C6_live_child_analysis_not_fact_static",
+-                     "C8_seal_reads_old_max_nodes_and_len_nodes",
+-                     "C9_capture_guard_unambiguous",
+-                     "C9_restore_declares_failure_semantics"):
+-            self.assertEqual(self.by_name[name]["status"], "OPEN", name)
+-
+-    def test_delta_replay_gap_closed_by_engineering_check(self):
+-        # After the minimal manifest-check fix this must PASS.
+-        self.assertEqual(
+-            self.by_name["C9_delta_replay_checks_manifest_semantics"]["status"],
+-            "PASS")
+-
+     def test_acceptance_matrix_covers_all_stages(self):
+         matrix = self.report["acceptance_matrix"]
+         self.assertEqual([row["id"] for row in matrix], EXPECTED_IDS)
+         self.assertTrue(all(row["d_verdict"] == D_VERDICT[row["id"]] for row in matrix))
+ 
+-    def test_status_is_conditional_open(self):
+-        self.assertEqual(self.report["status"], "CONDITIONAL_OPEN")
++    def test_status_matches_open_checks(self):
++        # Invariant, not a locked verdict: CONDITIONAL_OPEN iff some check is OPEN.
++        expected = "CONDITIONAL_OPEN" if self.report["open_checks"] else "STRUCTURAL_PASS"
++        self.assertEqual(self.report["status"], expected)
++
++    def test_delta_pass_bound_to_test_evidence(self):
++        self.assertEqual(
++            self.by_name["C9_delta_replay_checks_manifest_semantics"]["status"], "PASS")
++
++
++class CorrectWrongSampleTests(unittest.TestCase):
++    """Each strengthened check has an independent correct (PASS) and wrong (OPEN)
++    sample built by mutating a deep copy of the contract."""
++
++    def _source_of_first_ref(self, contract):
++        for s in contract["stages"]:
++            for e in (s.get("read_set") or []):
++                if isinstance(e, dict) and e.get("source"):
++                    return e["source"]
++        raise AssertionError("no source ref found")
++
++    def test_c0_local_input_class_residue_and_bitlen(self):
++        src = self._source_of_first_ref(_load_contract())
++
++        def correct(c):
++            st = _stage(c, "C0.local")
++            _append_read(st, "n mod 2187", src)
++            _append_read(st, "b", src)
++
++        _, ok = _run(correct)
++        self.assertEqual(ok["C0_local_input_class_is_residue_and_bitlen"]["status"], "PASS")
++
++        # Wrong: only residue, no bit length -> OPEN.
++        def wrong(c):
++            st = _stage(c, "C0.local")
++            _append_read(st, "n mod 2187", src)
++
++        _, bad = _run(wrong)
++        self.assertEqual(bad["C0_local_input_class_is_residue_and_bitlen"]["status"], "OPEN")
++
++    def test_c6_and_c8_read_both_max_nodes_and_len_nodes(self):
++        src = self._source_of_first_ref(_load_contract())
++
++        def correct(c):
++            for sid in ("C6.write", "C8.seal"):
++                st = _stage(c, sid)
++                _append_read(st, "max_nodes", src)
++                _append_read(st, "len(nodes)", src)
++
++        _, ok = _run(correct)
++        for sid in ("C6_write", "C8_seal"):
++            self.assertEqual(
++                ok[f"{sid}_reads_old_max_nodes_and_len_nodes"]["status"], "PASS", sid)
++
++        # Wrong: only max_nodes -> OPEN (len(nodes) missing).
++        def wrong(c):
++            for sid in ("C6.write", "C8.seal"):
++                _append_read(_stage(c, sid), "max_nodes", src)
++
++        _, bad = _run(wrong)
++        for sid in ("C6_write", "C8_seal"):
++            self.assertEqual(
++                bad[f"{sid}_reads_old_max_nodes_and_len_nodes"]["status"], "OPEN", sid)
++
++    def test_c9_capture_double_negation(self):
++        def correct(c):
++            _stage(c, "C9.capture")["guards"] = "not stepping and not ran"
++
++        _, ok = _run(correct)
++        self.assertEqual(ok["C9_capture_guard_double_negation"]["status"], "PASS")
++
++        def wrong(c):
++            _stage(c, "C9.capture")["guards"] = "not stepping or ran"
++
++        _, bad = _run(wrong)
++        self.assertEqual(bad["C9_capture_guard_double_negation"]["status"], "OPEN")
++
++    def test_source_refs_complete(self):
++        def wrong(c):
++            # Drop a blob from one field ref -> incomplete.
++            for s in c["stages"]:
++                for e in (s.get("read_set") or []):
++                    if isinstance(e, dict) and e.get("source"):
++                        e["source"].pop("blob", None)
++                        return
++
++        _, bad = _run(wrong)
++        self.assertEqual(bad["source_refs_complete"]["status"], "OPEN")
++        self.assertEqual(bad["source_refs_identity"]["status"], "OPEN")
++
++    def test_symbol_definitions(self):
++        def wrong(c):
++            for s in c["stages"]:
++                for e in (s.get("read_set") or []):
++                    if isinstance(e, dict) and e.get("symbol"):
++                        e["symbol"] = e["symbol"].rsplit(".", 1)[0] + ".definitely_undefined_xyz"
++                        return
++
++        _, bad = _run(wrong)
++        self.assertEqual(bad["symbol_definitions_present"]["status"], "OPEN")
++
++
++class DeltaEvidenceTests(unittest.TestCase):
++    PROD = (
++        'x = manifest.get("run_id")\n'
++        'raise ValueError("manifest segment row count disagrees with delta file content")\n'
++        'raise ValueError("manifest segment endpoints disagree with delta file content")\n'
++        'raise ValueError("delta segment ordinals are not contiguous within a group")\n'
++        'y = result["payload"]["next_tick"] != manifest["current_next_tick"]\n'
++        '# reconstructed final boundary check\n'
++    )
++    TEST_OK = (
++        'class ManifestMetadataTamperTests:\n'
++        '    # run_id\n'
++        '    # endpoints disagree\n'
++        '    # row count disagrees\n'
++        '    def test_multi_group_segment_replays(self):\n'
++        '        replay_from_manifest(out)\n'
++    )
++
++    def _root(self, tmp, *, prod, test):
++        base = pathlib.Path(tmp) / "engineering" / "interfaces"
++        base.mkdir(parents=True)
++        (base / "incremental_checkpoint.py").write_text(prod, encoding="utf-8")
++        (base / "test_incremental_checkpoint.py").write_text(test, encoding="utf-8")
++        return pathlib.Path(tmp)
++
++    def test_correct_sample_passes(self):
++        with tempfile.TemporaryDirectory() as tmp:
++            root = self._root(tmp, prod=self.PROD, test=self.TEST_OK)
++            self.assertTrue(delta_evidence(root)["ok"])
++
++    def test_missing_test_evidence_opens(self):
++        with tempfile.TemporaryDirectory() as tmp:
++            # Production guards present, but no multi-group regression test.
++            root = self._root(tmp, prod=self.PROD,
++                              test="class ManifestMetadataTamperTests:\n    pass\n")
++            ev = delta_evidence(root)
++            self.assertFalse(ev["ok"])
++            self.assertTrue(ev["production_guards"]["endpoints"])
++            self.assertFalse(ev["test_evidence"]["multi_group"])
++
++    def test_missing_production_guard_opens(self):
++        with tempfile.TemporaryDirectory() as tmp:
++            root = self._root(tmp, prod="# nothing here\n", test=self.TEST_OK)
++            ev = delta_evidence(root)
++            self.assertFalse(ev["ok"])
++            self.assertFalse(ev["production_guards"]["endpoints"])
+ 
+ 
+ if __name__ == "__main__":
+diff --git a/engineering/interfaces/u1_phase_contract_validate.py b/engineering/interfaces/u1_phase_contract_validate.py
+index 33e8195..bd6832a 100644
+--- a/engineering/interfaces/u1_phase_contract_validate.py
++++ b/engineering/interfaces/u1_phase_contract_validate.py
+@@ -17,6 +17,7 @@ import argparse
+ import hashlib
+ import json
+ import pathlib
++import re
+ import sys
+ 
+ EXPECTED_IDS = [
+@@ -79,6 +80,42 @@ def _field_names(stage, key):
+     return [e.get("field") for e in (stage.get(key) or []) if isinstance(e, dict)]
+ 
+ 
++def delta_evidence(root):
++    """Static evidence for C9.delta: production cross-checks AND regression tests.
++
++    Returns a dict with ``production_guards``, ``test_evidence``, and ``ok`` (both
++    present). Kept module-level so tests can feed synthetic roots with
++    independent correct/wrong samples.
++    """
++    root = pathlib.Path(root)
++    inc = root / "engineering/interfaces/incremental_checkpoint.py"
++    code = inc.read_text() if inc.exists() else ""
++    prod = {
++        "runid": ('manifest["run_id"]' in code or "manifest.get(\"run_id\")" in code
++                  or "manifest['run_id']" in code or "manifest.get('run_id')" in code),
++        "rows": ("row count disagrees" in code or
++                 re.search(r"rows\s*!=\s*item\[.rows.\]", code) is not None),
++        "endpoints": ("endpoints disagree" in code or
++                      re.search(r"pair\s*!=\s*\(", code) is not None),
++        "ordinals": "ordinals are not contiguous" in code,
++        "final": ("current_next_tick" in code and "reconstructed" in code.lower()),
++    }
++    prod_ok = all(prod.values())
++
++    tfile = root / "engineering/interfaces/test_incremental_checkpoint.py"
++    tcode = tfile.read_text() if tfile.exists() else ""
++    test = {
++        "runid": "run_id" in tcode and "ManifestMetadataTamperTests" in tcode,
++        "endpoints": "endpoints disagree" in tcode,
++        "rows": "row count disagrees" in tcode,
++        "multi_group": ("multi_group" in tcode or "multi-group" in tcode)
++                       and "replay_from_manifest" in tcode,
++    }
++    test_ok = all(test.values())
++    return {"production_guards": prod, "test_evidence": test,
++            "ok": bool(prod_ok and test_ok)}
++
++
+ def validate(contract, root):
+     root = pathlib.Path(root)
+     checks = []
+@@ -110,7 +147,31 @@ def validate(contract, root):
+     check("required_stage_fields_present", not missing_fields,
+           {"missing": missing_fields})
+ 
+-    # 3. source identity: path exists, git blob matches
++    # 3. every field ref is complete: a dict with a source that carries BOTH a
++    # path and a git blob. A missing path/blob is recorded, never skipped.
++    incomplete_refs = []
++    for s in stages:
++        for kind, entry in _refs(s):
++            if kind == "stage":
++                src = s.get("source")
++                if not isinstance(src, dict) or not src.get("path") or not src.get("blob"):
++                    incomplete_refs.append([s.get("id"), "stage", "missing_source_path_or_blob"])
++                continue
++            if not isinstance(entry, dict):
++                incomplete_refs.append([s.get("id"), kind, "field_ref_not_dict"])
++                continue
++            src = entry.get("source")
++            if not isinstance(src, dict):
++                incomplete_refs.append([s.get("id"), kind, entry.get("field")])
++                continue
++            if not src.get("path"):
++                incomplete_refs.append([s.get("id"), kind, entry.get("field"), "no_path"])
++            if not src.get("blob"):
++                incomplete_refs.append([s.get("id"), kind, entry.get("field"), "no_blob"])
++    check("source_refs_complete", not incomplete_refs, {"incomplete": incomplete_refs})
++
++    # 4. source identity: path exists, git blob matches (no silent skip on a
++    # missing path -- it is recorded as missing, not continued past).
+     missing_paths, blob_mismatch, ref_total = [], [], 0
+     paths = set()
+     for s in stages:
+@@ -119,9 +180,10 @@ def validate(contract, root):
+                 continue
+             src = entry.get("source") or {}
+             p = src.get("path")
++            ref_total += 1
+             if p is None:
++                missing_paths.append(entry.get("field"))
+                 continue
+-            ref_total += 1
+             paths.add(p)
+             fp = root / p
+             if not fp.exists():
+@@ -131,21 +193,30 @@ def validate(contract, root):
+             if expected and git_blob_sha(fp) != expected:
+                 blob_mismatch.append({"path": p, "expected": expected,
+                                       "actual": git_blob_sha(fp)})
+-    # 3a. every referenced source path resolves on disk (independent of pins).
++    # 4a. every referenced source path resolves on disk (independent of pins).
+     check("source_refs_resolve", not missing_paths,
+           {"total_refs": ref_total, "unique_paths": len(paths),
+-           "missing": sorted(set(missing_paths))})
+-    # 3b. every referenced source blob still matches the pinned git blob.
++           "missing": sorted(map(str, set(missing_paths)))})
++    # 4b. every referenced source blob still matches the pinned git blob.
+     # A resolved path can still fail this after an authorized source edit: the
+-    # contract pins pre-fix bytes, so the engineering C9.delta fix to
+-    # incremental_checkpoint.py shows up here as an intentional stale pin that
+-    # the contract owner must re-pin. Reported, never forced green.
++    # contract pins pre-fix bytes, so an engineering fix to the pinned file shows
++    # up here as a stale pin the contract owner must re-pin. Reported, never
++    # forced green (and never bound to a specific path -- C may re-pin any file).
+     check("source_refs_identity", not blob_mismatch,
+           {"total_refs": ref_total, "unique_paths": len(paths),
+-           "missing": sorted(set(missing_paths)),
++           "missing": sorted(map(str, set(missing_paths))),
+            "blob_mismatches": blob_mismatch})
+ 
+-    # 4. symbol token present in the referenced file
++    # 5. symbol structure: each referenced symbol must resolve to an actual
++    # definition/assignment in the file (``def NAME(`` / ``class NAME`` /
++    # ``NAME =``), not merely appear as a substring somewhere.
++    def _defined(text, token):
++        return bool(
++            re.search(r"\bdef\s+%s\s*\(" % re.escape(token), text)
++            or re.search(r"\bclass\s+%s\b" % re.escape(token), text)
++            or re.search(r"\b%s\s*=" % re.escape(token), text)
++        )
++
+     symbol_absent = []
+     for s in stages:
+         for kind, entry in _refs(s):
+@@ -156,10 +227,10 @@ def validate(contract, root):
+             if not sym or not p or not (root / p).exists():
+                 continue
+             token = sym.split(".")[-1]
+-            if token not in (root / p).read_text(errors="replace"):
++            if not _defined((root / p).read_text(errors="replace"), token):
+                 symbol_absent.append({"symbol": sym, "path": p})
+     seen = {(d["symbol"], d["path"]) for d in symbol_absent}
+-    check("symbol_tokens_present", not seen, {"absent": sorted(seen)})
++    check("symbol_definitions_present", not seen, {"absent": sorted(seen)})
+ 
+     # 5. field classification covers required categories
+     cls = contract.get("classification") or {}
+@@ -188,27 +259,39 @@ def validate(contract, root):
+            "note": "Bootstrap __init__ spans all MRO layers; 8 fields are not the "
+                    "full write set. Must expand or mark as transitive summary."})
+ 
+-    # C0.local: input class must expose (n mod 2187, b), not residue alone.
++    # C0.local: input class must expose BOTH the strict residue (n mod 2187) AND
++    # the bit length b. Residue alone is insufficient: law.local uses (1<<b)*w[i].
+     c0l = by_id.get("C0.local", {})
+     reads = " ".join(str(f) for f in _field_names(c0l, "read_set"))
+-    explicit_b = any(tok in reads for tok in ("b", "bit_len", "bitlen", "bit-length"))
+-    check("C0_local_keeps_b_in_input_class", explicit_b,
++    has_residue = bool(re.search(
++        r"(n[_ ]?mod[_ ]?2187|n[_ ]?mod[_ ]?3\*\*7|residue|n\s*%\s*2187)", reads, re.I))
++    has_bitlen = bool(re.search(r"\b(b|bit_len|bitlength|bit-length)\b", reads, re.I))
++    input_class_ok = has_residue and has_bitlen
++    check("C0_local_input_class_is_residue_and_bitlen", input_class_ok,
+           {"read_fields": _field_names(c0l, "read_set"),
++           "has_residue": has_residue, "has_bitlen": has_bitlen,
+            "note": "law.local uses (1<<b)*w[i]; sufficient class is (n mod 2187, b). "
+-                   "Contract reads opaque 'ch'; residue alone is insufficient."})
++                   "Contract must read both residue and bit length, not opaque 'ch'."})
+ 
+-    # C6.write / C8.seal: need old max_nodes read and len(nodes) read.
+-    def lacks_maxnodes_oldread(sid):
++    # C6.write / C8.seal: must read the OLD max_nodes bound AND len(nodes) -- BOTH,
++    # not either. A capacity guard reads both the pre-update limit and the current
++    # occupancy; recording only one leaves the guard unverifiable.
++    def reads_old_max_nodes_and_len_nodes(sid):
+         s = by_id.get(sid, {})
+         rd = " ".join(str(f) for f in _field_names(s, "read_set"))
+         wr = _field_names(s, "write_set")
+-        reads_old = ("max_nodes" in rd) or ("len(nodes)" in rd) or ("len_nodes" in rd)
++        reads_max = bool(re.search(r"\bmax_nodes\b", rd))
++        reads_len = bool(
++            re.search(r"len\s*\(\s*nodes\s*\)", rd)
++            or re.search(r"\blen_nodes\b", rd))
+         writes_max = any("max_nodes" in str(f) for f in wr)
+-        return reads_old, {"reads": _field_names(s, "read_set"),
+-                           "writes": wr, "writes_max_nodes": writes_max}
+-    ok6, d6 = lacks_maxnodes_oldread("C6.write")
++        ok = reads_max and reads_len
++        return ok, {"reads": _field_names(s, "read_set"),
++                    "reads_max_nodes": reads_max, "reads_len_nodes": reads_len,
++                    "writes": wr, "writes_max_nodes": writes_max}
++    ok6, d6 = reads_old_max_nodes_and_len_nodes("C6.write")
+     check("C6_write_reads_old_max_nodes_and_len_nodes", ok6, d6)
+-    ok8, d8 = lacks_maxnodes_oldread("C8.seal")
++    ok8, d8 = reads_old_max_nodes_and_len_nodes("C8.seal")
+     check("C8_seal_reads_old_max_nodes_and_len_nodes", ok8, d8)
+ 
+     # C6.live_child: analysis predicates must not be FACT_STATIC direct reads.
+@@ -224,14 +307,21 @@ def validate(contract, root):
+            "note": "target.live/runnable/slot_index are analysis predicates, "
+                    "not direct Pool WRITE reads."})
+ 
+-    # C9.capture: guard text must not say 'not stepping or ran' (ambiguous).
++    # C9.capture: the guard must be an explicit double negation -- "not stepping
++    # AND not ran". The ambiguous phrase "not stepping or ran" is rejected, and
++    # both negations must be stated positively so the AND (not OR) is unambiguous.
+     c9cap = by_id.get("C9.capture", {})
+     guard_text = str(c9cap.get("guards", ""))
+-    ambiguous = "not stepping or ran" in guard_text.lower()
+-    check("C9_capture_guard_unambiguous", not ambiguous,
+-          {"guards": guard_text,
++    low = guard_text.lower()
++    ambiguous = "not stepping or ran" in low
++    not_stepping = "not stepping" in low or "not _stepping" in low
++    not_ran = "not ran" in low or "not _ran" in low
++    capture_ok = (not ambiguous) and not_stepping and not_ran
++    check("C9_capture_guard_double_negation", capture_ok,
++          {"guards": guard_text, "ambiguous_phrase": ambiguous,
++           "states_not_stepping": not_stepping, "states_not_ran": not_ran,
+            "note": "Actual code requires NOT stepping AND NOT ran "
+-                   "(capture_checkpoint raises on either)."})
++                   "(capture_checkpoint raises on either); 'or' is ambiguous."})
+ 
+     # C9.restore: must declare failure non-atomicity / discard target.
+     c9r = by_id.get("C9.restore", {})
+@@ -244,23 +334,17 @@ def validate(contract, root):
+            "note": "restore mutates pool.__dict__ then runs post-checks; failure "
+                    "does not roll back. Must declare 'discard target on failure'."})
+ 
+-    # C9.delta: replay must cross-check manifest run_id/rows/endpoints/final tick.
+-    inc = root / "engineering/interfaces/incremental_checkpoint.py"
+-    code = inc.read_text() if inc.exists() else ""
+-    has_runid = "manifest" in code and "run_id" in code and (
+-        'manifest["run_id"]' in code or "manifest.get(\"run_id\")" in code
+-        or "manifest['run_id']" in code or "manifest.get('run_id')" in code)
+-    has_rows = "[rows]" in code or "['rows']" in code or '["rows"]' in code
+-    has_final = "current_next_tick" in code and "reconstructed" in code.lower() or \
+-        ("current_next_tick" in code and "next_tick" in code)
+-    delta_fixed = bool(has_runid and has_rows and has_final)
+-    check("C9_delta_replay_checks_manifest_semantics", delta_fixed,
+-          {"manifest_runid_crosscheck": has_runid,
+-           "segment_rows_crosscheck": has_rows,
+-           "final_current_next_tick_crosscheck": has_final,
+-           "note": "See negative fixture evidence; pre-fix replay accepted a "
+-                   "manifest whose declared endpoints/rows/run_id disagree with "
+-                   "the actual delta rows."})
++    # C9.delta: PASS is bound to ACTUAL test evidence, not a code string heuristic
++    # alone. The production replay must cross-check manifest run_id / segment
++    # endpoints / row counts / final boundary, AND the regression test file must
++    # carry the tamper tests asserting those specific guard messages (including
++    # the multi-group replay case). A string in production code is not enough.
++    ev = delta_evidence(root)
++    check("C9_delta_replay_checks_manifest_semantics", ev["ok"],
++          {"production_guards": ev["production_guards"],
++           "test_evidence": ev["test_evidence"],
++           "note": "PASS requires both the production cross-checks and the actual "
++                   "tamper/multi-group regression tests asserting their messages."})
+ 
+     blockers = [cid for cid in EXPECTED_IDS if D_VERDICT.get(cid) == "BLOCKER"]
+     open_checks = [c["check"] for c in checks if c["status"] == "OPEN"]
+@@ -269,11 +353,11 @@ def validate(contract, root):
+     # Per-stage acceptance matrix: D verdict + which structural checks touch it.
+     check_to_stage = {
+         "C0_init_write_set_exhaustive_or_summary": "C0.init",
+-        "C0_local_keeps_b_in_input_class": "C0.local",
++        "C0_local_input_class_is_residue_and_bitlen": "C0.local",
+         "C6_write_reads_old_max_nodes_and_len_nodes": "C6.write",
+         "C6_live_child_analysis_not_fact_static": "C6.live_child",
+         "C8_seal_reads_old_max_nodes_and_len_nodes": "C8.seal",
+-        "C9_capture_guard_unambiguous": "C9.capture",
++        "C9_capture_guard_double_negation": "C9.capture",
+         "C9_restore_declares_failure_semantics": "C9.restore",
+         "C9_delta_replay_checks_manifest_semantics": "C9.delta",
+     }

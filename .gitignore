@@ -1,0 +1,6 @@
+# 本地持久归档目录：存放不可入版本库的 ZIP 原始件（tmpfs /tmp 重启即丢）。
+# 起源件走归档 SHA256SUMS 校验；不入远端、不改变归档纪律。
+local-archive/
+
+# Python 字节码缓存（运行 verify/run 脚本产生，不入库）
+__pycache__/

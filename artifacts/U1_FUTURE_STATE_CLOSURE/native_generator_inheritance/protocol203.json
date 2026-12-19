@@ -1,0 +1,21 @@
+{
+  "section": 203,
+  "input_commit": "50aeb5c8bf2abf4b23ec3d048615b561c1502ca8",
+  "base_checkpoint": "60334c58a0eb2a3817e3aecde1aa45bbcda32be603448117dc690fb093e7dc29",
+  "runner_sha256": "f13af74d7b4b3a7603b228427ab6c682824ed0532f391a94d8e8bf6632b63a38",
+  "census_sha256": "99ed7c8a08184c9bbfc2d466ad5b2e2ab5b46c6a13af3e97d5c466e2fa2568d2",
+  "evidence_sha256": "e1d61b9f9771a1b2033f07ee2916893fa7e4a48656de97d672112010285440e7",
+  "prefix_start": 15359,
+  "cut": 27422,
+  "end_exclusive": 32625,
+  "edit": {
+    "uid": 9,
+    "address": 48,
+    "old": 0,
+    "new": 2
+  },
+  "selection": "UID8 birth PC2 complete native parent writes; continuous word executes changed program selfwrite at 25356; actual READ25360 and WRITE25361 copy cell48 to UID9. UID9 birth PC0 self-WRITE with opcode cells continuous to 27793; full word interrupted by gate changes. Use first restored birth word at 27421 immediately before observed program selfwrite burst after UID10 birth. Restore inherited opcode trit to donor pre-selfwrite value, not historical recipient preimage.",
+  "budget": 17266,
+  "acceptance": "one prefix 12063 steps exact archived states and all event-list prefixes; one suffix 5203 steps; exact checkpoint and matrix noninterference; compare first real instruction, changed program selfwrites, consumed generated words, UID11 coverage/birth; total effect only, no claim of independent pathway necessity or autonomous recurrence",
+  "stop": "one attempt; no retry or expanded window; no new physics, CI paused; D pending"
+}

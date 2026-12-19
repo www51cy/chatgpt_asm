@@ -1,0 +1,46 @@
+# D · 独立科学审计员｜M7-T 实际第129拍后审与 M7-T-C 冻结纠偏/剩余运行器增量复审（READY，限域）
+
+审计日：2026-12-16。审计对象：远端 HEAD `f1ce984a062c1daa43891356d489b02f55c8fda1`；实际停止证据提交 `dd6dac87`（`artifacts/D09_M7_TAIL_ADMISSION_PREREG/live129_stopped/`）；A 正式授权 `76fa31d90c864d02842a84ec479d27ede3580124`；M7-T 冻结候选 `6ae24d1`（D 前轮 READY `480f031`）；M7-T-C 冻结候选 `928b9eea47642b47d5ce0e5bae691d79ebfffddd`（`m7tc/`，含 `closure.py`/`resume.py`/`test_closure.py`/`PROTOCOL.md`）；A 复算摘要 `f1ce984`（`a_recheck/`）。继承：M5 最终权威 `U=A=2176/v4480`、unit `70c4edc3…`、state `219220b4…`、账本 `a5e78b40…`、旧承诺 `0682a458…`；D 前轮 READY 仅指零推进准入，不是 live 授权。D 未修改任何 A 文件/冻结源码/原件。
+
+## 一句结论
+
+A 已补齐此前缺失的两个离线 CORE（stopped `c06299a1…`、M7-T-C `2fc2b574…`）。D 在全新目录 `/tmp/d09_m7tc_core_audit`、`/tmp/d09_m7tc_core` 独立解压并核验全部清单（stopped 55/55、M7-T-C 18/18、嵌套 M7-T 18/18、M5 5043/5043、M6-A 16/16），用 `restore.py` 从已验证 M5/M6-A 依赖精确恢复 2233 个停止原件（与 `work_inventory.json` 哈希 `b64c9e2f…` 一致），`RAW_SHA256SUMS` 47/47 原件（含 `ledger.db` 与 17 个 obs/17 个 plain）逐字节命中，`check_failure.py` 输出与提交 `result.json` **逐字节相同**。D 独立运行 `test_closure.py` 通过：旧候选 `watermarks` 拒绝，M7-T-C 在真实 2193 副本上 READY，2193 行历史逐字节一致、27 租约、4515 请求、边界 2193、6 项未授权拒绝与注入拒绝全部成立，源/副本 2233 文件不变、`FAILURE.json` 保留、0 新增 advance；结果与提交 `m7tc/result.json` 规范化后完全相同（仅宿主机 PID/耗时/RSS/路径相关 `sealed_metadata_index_bytes` 差值）。缺失/旧批准经 `resume.py` 均拒绝且不创建运行目录。**未发现阻断性缺陷。对冻结候选 `928b9ee` 的零推进重开纠偏与剩余 2194..2448 运行器给出限域 READY。** 该裁决不是 live 运行授权，**不**授权第 2194..2448 推进、实际运行或 M5 权威替换；A 须读取本提交后另行绑定授权，live 后须 D 独立后审。0 新增 advance；M5 唯一正式权威；9a 有界、9b/10 与 I1/I2 未过，冻结物理、CI/部署暂停。
+
+## 1. 身份绑定与离线 CORE 核验
+
+- 冻结候选源码 SHA256（D 独立核对）：`m7tc/closure.py` `c8893a78a6044180bfe99d5807dee1a8743cc501aa6d0f6fdaebf5588ec7f9cd`、`m7tc/resume.py` `340c996a…`、`m7tc/test_closure.py` `4004424c…`、`m7tc/PROTOCOL.md` `ab99748d…`、`m7tc/result.json` `f5cb358b…`；`m7tail/tail.py` `e1b23cdf…`、`reference144.js` `0532f4d8…`、`stream_worker.js` `94a173e8…`。
+- **stopped CORE**：`ASM_M7_T_LIVE129_STOPPED_complete_CORE.zip` SHA256 `c06299a161c00035e0910b315c85564cabe318f741444b46c1a7446bdcd17243`（与 `m7tc` 清单依赖行一致），56 成员；内部 `SHA256SUMS` 55/55 通过；嵌套 `dependency/ASM_M7_TAIL_ADMISSION_PREREG_complete_CORE.zip` SHA256 `effec787ffcfe2a1961258fa179969e82797c3d92cad941c7718530b829f93e7`，其内部清单 18/18 通过（D 前轮已核 M7-R 28/28）。`RAW_SHA256SUMS` 47 项经 `delta/**/*.gz` 单层解压后 **47/47** 哈希命中，包括 `ledger.db` `87344d3a275b512db401f198e1f0f1b532aaca48bb84b7a92c9cf993c36fa0be`、17 个 `integrated/writer/obs/000000002177..2193.unit`、17 个 `plain` 单元、段 json/gz、`operations.jsonl`、`reference-129.json`、`tick-129.json`、tick129/130 stdout/stderr、`FAILURE.json` `e081e340…`、`approval.json` `f24ca59e…`。`work_inventory.json` SHA256 `b64c9e2ff751324be8aa7049da2254a0c93ef4d9d1c3fb4c5179e7d4c2b752d2`（2233 文件清单），`result.json` `f407f1b2f6503dfa6691d95858c5c95e02e464a495cf20751b94bc34beb79fc9`。
+- **M7-T-C CORE**：`ASM_M7_TC_REOPEN2193_PREREG_complete_CORE.zip` SHA256 `2fc2b5741d0e9ae6c6f1ae0a4ff278324b2f0b253bca05c62e09078ae21c3104`，19 成员，内部 `SHA256SUMS` 18/18 通过；嵌套 `dependency/ASM_M7_T_LIVE129_STOPPED_complete_CORE.zip` 哈希 `c06299a1…` 与上述一致。
+- **依赖重建**：从 `local-archive/` 的已存 CORE 全新解压 M5（`ASM_M5_ORIGIN128_complete_CORE.zip`，`PACKAGE_SHA256SUMS` 5043/5043 通过）与 M6-A（`ASM_M6_PACK16_complete_CORE.zip`，`SHA256SUMS` 16/16 通过）。`restore.py /tmp/d09_m7tc_core_audit /tmp/d09_m7tc_core/stopped_work` 输出 `exact stopped files 2233`；`inventory(stopped_work)` 与 `work_inventory.json` 的 2233 个键和哈希完全相等。两 CORE 已按委方归档规则收入 `local-archive/` 并追加 `SHA256SUMS`（不入 Git）。
+
+## 2. 第129拍独立后审（证据闭合）
+
+1. **确定性参考复算**：D 独立运行 `node m7tail/reference144.js <M5 plain> 2177 2193`，输出 `before`=M5 终点（index 2176/state `219220b4…`/digest `70c4edc3…`）、`head`=index 2193/state `307a68f8…`/digest `d31bf4bf…`、`advances=17`；与提交 `reference-129.json` 解析同值（原始字节序列化不同属格式差异）。独立生成的 17 个 plain 单元哈希与 `RAW_SHA256SUMS` 的 17 项 **17/17 相同**（与 stopped CORE 中 17 个 `plain/*.unit.gz` 解压字节相同）。
+2. **段与观察单元**：stopped CORE `delta/integrated/writer/segments/000000002177-000000002193.jsonl.gz.gz` 解两层得 17 行段体，与独立参考生成的 17 个 plain 单元**逐字节相同**；段清单 `.json` SHA256 `da3efc9d…`（与 2193 归档摘要同值）、`jsonl.gz` 文件 `b09a6704…`、解压 raw `d9065480…` 与 `result.json`/`RAW_SHA256SUMS` 对应字段一致。17 个 `obs` 在 `RAW_SHA256SUMS` 与 `work_inventory.json` 中分别列出并逐字节命中。
+3. **失败与授权链**：`FAILURE.json`（A 手工停止标记 `A_STOPPED_NO_RETRY`，非 runner 原始异常输出）、`approval.json`（A 授权 `76fa31d`，字段与 `authorization_parameters.json` 一致）、`tick130.stderr`（冻结 `run_extension.py` 行 36/65 → `a.act('recover')` → `controller.act` → `inspect` → `_ensure_verified` → `_full_auth` → `watermarks`）哈希全部命中；`tick-129.json` 记录边界仅 2176（旧表 `(2176,2448)`），`operations.jsonl` 54 行（17×advance/confirmUnit/observe + 2193 的 packSegment/confirmArchive/reclaim）与 token 2193/v4515/archive `da3efc9d…` 自洽。
+4. **`check_failure.py` 独立复算**：在 D 重建的精确 stopped 副本上运行退出 0，输出与 stopped CORE 的 `result.json` **字节级相等**（`cmp` 通过），确认 `STOPPED_REOPEN_WATERMARKS`、17 观察/17 参考、`table_counts` units 2194/archives 130/obs 2193/requests 4515/issued 2193/conflicts 0、增量 units+17/archives+1/obs+17/requests+35/issued+17、候选 DB 摘要 `87344d3a…`、旧承诺 `0682a458…`、27 租约。
+5. **缺陷根因独立复现**：旧候选 `m7tail/tail.configure` 后模块 `BUDGET=2448`/`BOUNDARY_POINTS=(2176,2448)`，但适配 `Integrated._full_auth`/`_record_boundary` 复制的 globals 仍是 `BUDGET=2176` 与旧边界 `(1088,1360,1632,1904,2176)`；2176 首次认证通过，2193 重开 `require(0<=a<=u<=BUDGET)` 触发 `watermarks`。非物理失败或自然递归结果。
+
+## 3. M7-T-C 冻结纠偏与剩余运行器审查
+
+- **`closure.py`**：断言 `tail.py` 哈希 `e1b23cdf…`，调用 `tail.configure` 后用 `dis` 递归扫描 `cls.__mro__` 中模块 globals 属 `m`/`m1` 的函数对 `BUDGET/BOUNDARY_POINTS/HERE` 的使用；将 `m.BOUNDARY_POINTS=(2176,2193,2448)`，仅允许复制消费者 `Integrated._full_auth`（BUDGET+BOUNDARY）与 `Integrated._record_boundary`（BOUNDARY），从 canonical 模块字典同步并 `check()` 断言全部生效全局一致。D 在全新根目录独立执行 `closure.configure`，before/after 快照与提交 `result.json` 除路径归一外逐键一致；注入 `_full_auth.__globals__['BUDGET']=2176` 后 `check` 立即以 `effective config Integrated._full_auth:BUDGET` 拒绝，恢复后通过。语法 `py_compile` 通过。
+- **`test_closure.py` 已在真实 2193 副本独立执行**：把 stopped CORE 的 2233 文件按 `work_inventory.json` 验证并复制到新 work，先用旧 `tail.configure` 对副本 `recover`，实测 `ValueError: watermarks` 且无 advance worker 调用；再用 `closure.configure` 副本 `recover` 成功 `READY`（token 2193/v4515、head `307a68f8…`/`d31bf4bf…`），27 租约、`_obs_complete()` 真、2193 行历史与 `plain/` 逐字节一致、`BOUNDARIES` 仅 1 个且 boundary=2193/sealed=27/observation=2193、requests=4515、publication g=7 摘要=`0682a458…`；`advance:2194`/`advance:2449`/`confirmUnit:2194`/`observe:2194`/`packSegment:2210` 与 `publish` 六项拒绝映射正确；注入旧 BUDGET 拒绝；源与副本各 2233 文件哈希不变、`FAILURE.json` 保留、`new_advances=0`。D 运行输出 `d09_m7tc_core_audit/test_closure.out` 与提交 `m7tc/result.json` 在排除 `worker_pid`/`ns`/`driver_rss_kib`/`worker_rss_kib`（含 peaks）/`sealed_metadata_index_bytes` 后**完全相等**；排除项为宿主机进程/耗时/RSS 与路径相关元数据索引字节（README 已声明归一化口径）。
+- **`resume.py`**：审查 gate 绑定 `A_RESUME_2193_AFTER_D_READY`、`range=[2194,2448]`、`root`、`prior=0682a458…`、`start_db_sha256=87344d3a…`、`stopped_approval_sha256=f24ca59e…`、三 40hex 提交号及 `closure.py/resume.py/test_closure.py/PROTOCOL.md` 四文件 SHA 映射；要求源与工作目录不同，复制源后仅把副本 `FAILURE.json` 改名 `inherited_FAILURE.json`，保留 M5 原账本/旧 8 pack/旧评估，durable marker 先于 recovery/reference/advance，每完整拍 17 单元 2194..2448（15 拍），逐字节参考比较，2448 时动态发布第 9 组并核旧记录/旧 pack/旧五表超集/原 8 组/源原件不变，最终 finish/全 2448 历史。D 实测缺失批准与拿旧停止 `approval.json` 顶替均退出 1 `ValueError: NO_NEW_AUTHORIZATION` 且不创建运行目录；未生成新批准、未执行正向路径。静态未发现绕过 2448 上界或阻断推进的缺陷。
+- 资源/守卫：沿用 FD 软限 512、盘≥12GiB、完整预发布边界预计 ≤312 密封件、发布瞬时 313、末态 9 租约；D 实测 2193 边界 27 密封件/27 租约（231,213,106 B 密封字节）。仍是固定试具资格，不是未来在线峰值；原 M5 FD≥2496/2432 守卫仍为降级状态。
+
+## 4. 非阻断观察（OBS）
+
+- **OBS-1（批准与身份传输）**：新 approval 只绑定 `closure.py/resume.py/test_closure.py/PROTOCOL.md` 四个文件哈希；未直接列出的 `reference144.js`/`stream_worker.js`/`m7tail/tail.py`（由 closure 启动哈希钉住）及 M7/M7-I/M7-R/M6-A/M5 传递依赖需操作者按 PROTOCOL 另核真实远端提交与清单；本地 JSON 无签名，不是密码学身份。
+- **OBS-2（closure 扫描范围）**：只同步被扫描到名称属 `m`/`m1` 且 MRO 内使用三键的函数；本次实测 10 个消费者/2 个复制命名空间，`_record_boundary` 复制字典中未使用的 `BUDGET` 仍为 2176（未 `LOAD_GLOBAL`，不影响语义）。未来新增适配函数/动态导入需重新扫描，不宣称对所有依赖静态封闭。
+- **OBS-3（参考 JSON 字节格式）**：`reference-129.json` 与 D 独立 node 输出解析值一致，原始字节序列化不同，不影响语义。
+- **OBS-4（资源实测口径）**：D 独立运行测得 driver RSS 88380 KiB、worker RSS/peak 110176 KiB、`sealed_metadata_index_bytes` 2116，与 A 提交 163120/161584/2062 不同；差异属宿主/路径相关，其余边界数值完全一致。后续 15 拍仍以实际守卫测量为准，不以本轮资格代替。
+- **OBS-5（手工停止标记）**：`FAILURE.json` 为 A 在失败后手工添加的 `A_STOPPED_NO_RETRY`，不是 runner 原始异常输出格式，但哈希纳入 `RAW_SHA256SUMS` 与 `resume.py` 的 `OLD_STOP`；不改变授权已停止、不得靠旧批准续跑的边界。
+- **OBS-6（裁决范围与授权）**：本 READY 仅覆盖冻结 M7-T-C 候选 `928b9ee` 的零推进重开纠偏与剩余 2194..2448 运行器；不构成 live 运行或推进授权。A 读取本提交后须另行记录绑定候选提交的授权；live 运行（15 拍至 2448、动态第 9 组、全历史与旧表/旧 pack/原账本保持）完成后须 D 独立后审，才可讨论替换 M5。9a 有界、9b/10 与 I1/I2 未过，冻结物理、CI/部署暂停。
+
+## 5. 正式裁决
+
+- **实际第129拍证据与根因后审**：PASS（限域）——47/47 原件哈希、2233 清单、`check_failure.py` 输出与提交逐字节相同，17 个 plain 与段逐字节一致，`watermarks` 根因独立复现；0 新增 advance。
+- **停止 2193 零推进重认证与 M7-T-C 纠偏（`closure.py`/`test_closure.py`）**：PASS（限域）——D 独立从 CORE 重建真实 stopped 副本运行 `test_closure.py` 退出 0，旧候选拒绝、纠偏候选 READY、全部负例与注入拒绝、源/副本不变与 `FAILURE.json` 保留均成立，结果与提交规范化后完全一致。
+- **剩余运行器 `resume.py` 与授权门**：PASS（限域）——源码未见阻断缺陷；缺失/旧批准实测 `NO_NEW_AUTHORIZATION` 拒绝且无写入；正向 live 路径未执行、未授权。
+- **阻断性缺陷：无。**
+- **正式裁决：READY（限域）**，绑定冻结候选 `928b9eea47642b47d5ce0e5bae691d79ebfffddd`（零推进 2193 重开纠偏与 2194..2448 剩余运行器预审通过）。此裁决不是 live 运行授权，**不授权第 2194..2448 单元推进、实际发布第 9 组或替换 M5 权威**；A 须读取本提交后另行授权，且 live 运行后须 D 独立后审。**0 新增 advance；M5 唯一正式权威；9a 有界、9b/10 与 I1/I2 未过，冻结物理、CI/部署暂停。**

@@ -1,0 +1,25 @@
+{
+  "section": 212,
+  "role": "A",
+  "input_head": "9ba330b36d6a049e3ae0f979625f3ad4491d6dc5",
+  "question": "Can an already occurring unscoped, source-backed idempotent native child WRITE fill a missing trit of a continuously witnessed native generator word during the pending production transaction, maintaining old production and allowing later generator expression?",
+  "prior": "§211 excluded complete-word postcoverage construction; exploratory archived boundary scan yielded 3 loose opportunities, not exact slot or blind prediction. §209/210 fixed control proves original production. §205 projections and §211 rejection supply constraints. No re-run closed budgets.",
+  "construct": "At actual native WRITE0 slot with original destination already equal to actual source trit v, unscoped, child pending and incomplete: choose blank cell in same-PC full current WRITE1 word which actually previously changed a program trit and has no subsequent changed word cell. Filled recipient trits of that word must agree. Real native WRITE supplies v. Deterministic latest witness / lowest matching blank cell. Restore original pointer after slot; no new fetch/slot/value/protection/UID/PC/time target, no change to existing scoped routes. The runtime sees only past ledger and current state. Changed copy relation is real, not asserted invariant.",
+  "math": "If child[d]=v and child[j]=None, W_d(v) is idempotent; W_j(v) preserves every filled cell and increases coverage by 1. Parent generator word compatibility and historical actual program selfwrite are required; local invariant not whole-machine preservation.",
+  "source_checkpoint": "ebc729c9835b5c6bf151cbaee689720a4f874503751380e241dedc2936b0cc72",
+  "source_checkpoint_gzip_sha256": "5641cd3fb109187e266db6340f625d40a06fda7f294e0737484b780cb5b62f9b",
+  "candidate_checkpoint": "09f1cf81a26fd068ac9402639629de972fff92e97049f0d12338d419eeea8db2",
+  "input_tape_sha256": "0e38f9619b72950fb391ac99b4e22483b7f1c25b478dc43cc1fcd1827dec5063",
+  "runner_sha256": "6ee6fede90c5bb2143a6d481c9cab91f2af87e1c7c4172d119cfa314d701e3c1",
+  "candidate_sha256": "af21d112e18037fc95bed67b8899e78a2a0ad7a5908152e7a7952ee1518a2351",
+  "test_sha256": "0b831b1282fb7e4d051ab86836bc860dd09a0a988366b4425ceb88be238495aa",
+  "bounds": [
+    16384,
+    18432,
+    20480,
+    20556
+  ],
+  "budget": 4172,
+  "control": "Use verified §200 archived dynamics and §209/210 matched unchanged controls, compare all rows/events and births. Only new candidate arm. Full exact migration, per-segment restore and matrix non-interference, actual event ledgers and capacity check.",
+  "acceptance": "Real redirected blank fill must occur, all prior observed births in window retain parent identity, 92/92 coverage and §210 causal production ALLOC and actual successful next production; additionally report born generator word, actual consumption and changed program selfwrite, any new mechanism formation and production. If absent or old production lost, do not approve replacement; preserve local engineering result if verified. No restart, expansion or parameter search. D audit pending, CI paused. Not original-opening natural evolution."
+}

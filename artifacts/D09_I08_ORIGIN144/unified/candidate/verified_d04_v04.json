@@ -1,0 +1,44 @@
+{
+  "input_commit": "d46f326745485d96c00edda40ea9a930fef2087a",
+  "tests": {
+    "all_21_bit_token_classes": "PASS",
+    "nul_absent_invalid_distinct": "PASS",
+    "absence_not_eof": "PASS",
+    "absent_same_admitted_schedule": "PASS",
+    "generic_control_total_and_common_legacy_domain": "PASS",
+    "no_additional_physical_bits": "PASS",
+    "unchanged_caps_and_sha_arithmetic": "PASS",
+    "trace_and_requirements": "PASS",
+    "no_dynamics_or_feedback": "PASS"
+  },
+  "tests_passed": 9,
+  "token_cases": 2097152,
+  "token_counts": {
+    "SCALAR": 1112064,
+    "ABSENT": 1,
+    "INVALID": 985087
+  },
+  "control": {
+    "next_cases": 2024,
+    "legacy_next_common_cases": 1012,
+    "old_fixed_next_differences": 921,
+    "branch_cases": 396,
+    "jump_cases": 99,
+    "ordinary_pc_cases": 11
+  },
+  "resource": {
+    "slot_bits": 387,
+    "global_bits": 2665,
+    "C3_bits": 3826,
+    "capacity_cases": 243,
+    "min_margin": 8656
+  },
+  "sha_arithmetic_cases": 612,
+  "sha_arithmetic_ops": 3889,
+  "trace_rows": 434,
+  "sources": 53,
+  "machine_steps": 0,
+  "restore": 0,
+  "fetch_instruction": 0,
+  "scope": "static admission classification, generic control algebra and contract/trace checks; not actual ISA, input execution, absence trajectory, or natural proof"
+}

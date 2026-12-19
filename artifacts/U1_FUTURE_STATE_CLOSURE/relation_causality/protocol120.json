@@ -1,0 +1,13 @@
+{
+  "id": "U1-RELATION-CAUSALITY-120",
+  "input_head": "687656b20f90f6831ddeeb95b6172b9adc4ddb85",
+  "cut": 3351,
+  "end": 26245,
+  "max_steps": 22894,
+  "source_sha256": {
+    "artifacts/U1_FUTURE_STATE_CLOSURE/relation_causality/run120.py": "10275ac8311c91c7376018427d108074686d3081e2687788e363cc867e8c13ac",
+    "engineering/candidates/test_joint_relation_contract.py": "96d62fc6482e8859821855f4cfdb57eafeb87e6399d61dd99b2976e66e116dbb"
+  },
+  "intervention": "bypass only RelationBranchPool._instr_loop for fixed continuation; retain all lower MRO, reuse sealed \u00a7119 factual",
+  "stop": "identity failure, exception, no live or endpoint; no retries or extensions"
+}

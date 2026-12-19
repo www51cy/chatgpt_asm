@@ -1,0 +1,248 @@
+{
+  "format": "d09-i08-natural-prereg-v1",
+  "date": "2026-12-19",
+  "role": "A research-manager startup-difference ruling and frozen natural-computation protocol (not a D audit; not an execution authorization)",
+  "status": "FROZEN_PREREG_NOT_EXECUTED",
+  "naturalUnits": 0,
+  "executionGate": {
+    "state": "NOT_AUTHORIZED",
+    "currentFrozenImplementationBlocksNatural": true,
+    "blockingFacts": [
+      "long/bridge.js:43 A(!natural,'WAIT_D')",
+      "long/ledger.py:98 advance asserts self.mode=='fixture' and self.index<self.limit",
+      "metered/worker.js:16 A(index<=4352)"
+    ],
+    "requiredBeforeAnyNaturalUnit": [
+      "separately frozen derived natural runner bound to the same root/tape/engine/journal identity and this protocol",
+      "independent D audit of the derived natural runner's natural path",
+      "A formal execution authorization after host resource preflight and identity readback"
+    ],
+    "naturalUnitsExecuted": 0,
+    "originRootAdvancement": 0
+  },
+  "bindings": {
+    "d_f4_review": {
+      "path": "science/D09_I08_F4_RECOVERY_REVIEW/AUDIT.md",
+      "sha256": "dcf243eafd6293c8906ff9203eea98c82522066a4af385b1f72a85b637b6afed",
+      "commit": "b9c730c7f78a70483ff6e81e814715c6644e4626",
+      "conclusion": "F4 PASS (bounded synthetic); overall audit PASSED (bounded synthetic)"
+    },
+    "prior_whole_machine_audit": {
+      "path": "science/D09_I08_ORIGIN144_WHOLE_MACHINE/AUDIT.md",
+      "commit": "3056c18d5f76d07a90a424bb684693cdd6a4000d",
+      "conclusion": "F1/F2/F3 PASS (bounded), F4 PARTIAL, overall NOT PASSED before remediation"
+    },
+    "f4_remediation": {
+      "dir": "artifacts/D09_I08_F4_RECOVERY",
+      "commit": "e59924061cd53a9b35e4b48be8e57692229b7538",
+      "result_sha256": "592c0713227ee3d76b48a51be5279126f01f6044bcfc79ea1a441be375ed4082"
+    },
+    "primary_object": {
+      "dir": "artifacts/D09_I08_ORIGIN144",
+      "evidence_commit": "024353bb667f4e8095b891dfdd3602b0acfd49c2",
+      "inherits_commits": [
+        "ba594054e31de5627c2ab39d2e642a303453a20f",
+        "1cd8730171bbe9fff440e14ce63c969888ff3227"
+      ],
+      "submission_path": "artifacts/D09_I08_ORIGIN144/unified/D_SUBMISSION.md",
+      "submission_sha256": "ceea95325438836c357cef999cb02598ddea582f7c46df3471469fdb3940151c",
+      "manifest_path": "artifacts/D09_I08_ORIGIN144/unified/D_SUBMISSION_MANIFEST.json",
+      "manifest_sha256": "73286411c373f5dcfc84a3bf3b6f6be25caed0122835adf56d477f653f9a44a5"
+    },
+    "frozen_baseline": "M5 remains sole formal authority; 217-file unified candidate remains baseline/historical-semantics reference only"
+  },
+  "identity": {
+    "run": "I08-origin-v1",
+    "engine": "10c503609a61ca57a58d0f824d6472551289b343586d01a0bea3e8bd755459e0",
+    "engineComposition": "sha256(machine_sha_ascii_hex || metered/engine.js || metered/rom.js); used by schedule/admission/run identity",
+    "checkpointHeaderEngineSha256": "c21372a96d111d01d169c5c4db7f62de46b9aa43527e1508687fcf2e996815f7",
+    "checkpointHeaderEngineNote": "sha256(resident_history/machine.js); first 32 bytes of the 64-byte checkpoint header are this value decoded from its hex string, followed by the 32-byte tape sha",
+    "journal": "2cf7519b616f237f00b17b1f22b85324e070682676d48990fa2ebdbd698dfc35",
+    "tape": "85d4f67ddd1a48f326b8fd38b3c4855cac41b8ca210f4bd9966347f3cf13cc11",
+    "root": "86926d72c434fb5a4b561583eb585027e05554fc067ef7c5e22a61cfcb5a1d13",
+    "rootBytes": 2079,
+    "headerBytes": 64,
+    "stateBytes": 479,
+    "stateSha256": "5e1961e024929161750233df570891f879dd711ba21df3724894bf3b723b4304",
+    "historyBytes": 1536,
+    "historyLayout": "3 slots x 512 bytes; initial slot0 byte0=1, all other history bytes zero"
+  },
+  "startupDifference": {
+    "oldD04Root": {
+      "path": "artifacts/D09_I08_ORIGIN144/unified/candidate/d04_origin_root.json",
+      "sha256": "a13d7ab292472a052714c68fcac44728dc0649da00778eabc036463579219636",
+      "format": "asm-d04-design-le-v1 sealed JSON identity + base64 479-byte state",
+      "engine": "268a448263b85f8d73541653824f50b371a14f4360fbbb8992aa24319a408cc0",
+      "journal": "6afba19e4a508d450eeea187ca006f517c39ee4e5dc753170b48d1a05bccdb00",
+      "run": "D04-origin-200-v1",
+      "tape": "85d4f67ddd1a48f326b8fd38b3c4855cac41b8ca210f4bd9966347f3cf13cc11",
+      "stateSha256": "5e1961e024929161750233df570891f879dd711ba21df3724894bf3b723b4304"
+    },
+    "newWholeMachineRoot": {
+      "path": "artifacts/D09_I08_ORIGIN144/long/origin.json",
+      "sha256": "1b2d796ad71c8c41c853bf10517dc5960c9cf271fea2dfa8612af8b56dd043a0",
+      "run": "I08-origin-v1",
+      "engine": "10c503609a61ca57a58d0f824d6472551289b343586d01a0bea3e8bd755459e0",
+      "journal": "2cf7519b616f237f00b17b1f22b85324e070682676d48990fa2ebdbd698dfc35",
+      "rootBytes": 2079,
+      "rootDigest": "86926d72c434fb5a4b561583eb585027e05554fc067ef7c5e22a61cfcb5a1d13"
+    },
+    "sameCanonical479ByteState": true,
+    "differences": [
+      "root representation and digest: 479-byte JSON state root a13d7ab2... vs 2079-byte binary checkpoint root 86926d72...",
+      "engine identity changes 268a4482... -> 10c50360...",
+      "journal identity changes 6afba19e... -> 2cf7519b...",
+      "run identity changes D04-origin-200-v1 -> I08-origin-v1",
+      "resident history added: 3 x 512 bytes; initial only slot0 history byte0=1",
+      "raw input tape identity is unchanged (85d4f67d...)"
+    ],
+    "ruling": "The old D04 root is a historical/baseline relation only and is not the natural startup root; the natural startup root is the 2079-byte whole-machine root 86926d72... with the frozen I08 engine/journal/run identity above."
+  },
+  "originInitialState": {
+    "ticks": 0,
+    "u": 0,
+    "a": 0,
+    "v": 0,
+    "unit": "0574eb1c510e2a7a169b1b860564ce9f74674bb74d5841918e9fb9aceafbecbb",
+    "archive": "0574eb1c510e2a7a169b1b860564ce9f74674bb74d5841918e9fb9aceafbecbb",
+    "globalsAllZero": true,
+    "slot0": "slot_epoch=1,status=2(LIVE),pc=p0=p1=r0=r1=parent=child=fault=born_tick=0, 92 nonempty cells (48 original cells + 44 material zeros)",
+    "slot1": "slot_epoch=0,status=0, all fields 0, 92 empty cells",
+    "slot2": "slot_epoch=0,status=0, all fields 0, 92 empty cells"
+  },
+  "tapeFacts": {
+    "path": "artifacts/D09_I08_ORIGIN144/unified/candidate/d04_origin_tape.le21.gz",
+    "compressedSha256": "cdee7601150cea51c5c996023358e69bcc61d29b44c791420303b0a86c24a5cd",
+    "rawBytes": 205464,
+    "rawSha256": "85d4f67ddd1a48f326b8fd38b3c4855cac41b8ca210f4bd9966347f3cf13cc11",
+    "scalars": 68488,
+    "encoding": "3-byte little-endian 21-bit words",
+    "distinctValues": 25,
+    "min": 65,
+    "max": 128512,
+    "absentCount": 0,
+    "allValidUnicodeScalars": true
+  },
+  "fixture": {
+    "path": "artifacts/D09_I08_ORIGIN144/long/fixture.json",
+    "sha256": "591586ca88f731899a7fed4f35db47bfa38eac364f0d3c4d3917270e38e7ac9b",
+    "run": "I08-fixture-v1",
+    "tape": "e5d5a5a0d538c5ffdcf668f99cf9e2dc8dcc1528df110f5814abd7c7f25ff4fa",
+    "root": "e823e277bcec547d8e177e049deecdf7c890c60d5af18478f136ae43a3f7f2ae",
+    "syntheticOnly": true,
+    "rule": "fixture is synthetic-only and must never be treated as natural origin, spliced, or used to edit words by fixture/UID"
+  },
+  "schedule": {
+    "normalUnits": 1164296,
+    "ticks": 68488,
+    "phases": 7,
+    "unitsPerFullTick": 17,
+    "indexFormula": "indexOf(t,p,s) = 17*t + (p===0 ? 1 : p===6 ? 17 : 2 + 3*(p-1) + s); t=0..68487, p=0..6, s ranges 1/3/3/3/3/3/1",
+    "eofAdmission": {
+      "units": 1,
+      "index": 1164297,
+      "policy": "one physical EOF admission after the normal horizon when the original tape is exhausted; EOF is a physical termination, distinct from invalid input, ABSENT, host/resource failure, or cursor-limit terminal"
+    },
+    "totalPhysicalWindowUnits": 1164297,
+    "evidenceFiles": {
+      "long/schedule.json": "509659e4554ef03931ce650a60ac9cd9f15d9776bf970538ab72cd9e2b83953f",
+      "long/result.json": "444c50e29f639620f5228202aec50bcbb332f4009437a982533c19828d2452e7",
+      "metered/admission.json": "b2b832d0a7bdc0f9c1b43b729c5e28715fea7c595edfe7b789135ffc0acbccbb",
+      "resident_history/origin.json": "54a1d595517b0f22a398d2a4ccf96b6030f1427a019361a8df50d05e611a817f"
+    }
+  },
+  "segmentPolicy": {
+    "adoptedForNaturalProtocol": {
+      "unitsPerSegment": 272,
+      "ticksPerSegment": 16,
+      "fullSegmentsForNormalHorizon": 4280,
+      "tailUnitsNormalHorizon": 136,
+      "tailUnitsWithEofAdmission": 137,
+      "basis": "audited frozen whole-machine implementation long/ledger.py B=272 and long/result.json segments=4280, tail=136, units=1164296"
+    },
+    "notAdoptedAsRunPolicy": {
+      "unitsPerSegment": 4352,
+      "designMemo": "D04_VERSION_ARCHIVE/D05 design-policy note of 256 ticks / 4352 units per segment, 268 segments, 1,164,297 units; alternate design-policy figure only, not the frozen natural run policy; changing to it requires separate protocol revision and audit",
+      "rawFullTapeEstimateBytes": 19075842048
+    },
+    "externalReceiptPolicyLimits": {
+      "perUnitRawBytes": 16384,
+      "perSegmentRawBytes": 71303168,
+      "note": "external storage receipt policy limits only, not physical record bounds and not proof of full-tape resources; actual host/resource preflight required; over-limit stops and preserves evidence, never treated as EOF"
+    }
+  },
+  "budgetAndEndpoint": {
+    "normalHorizonUnits": 1164296,
+    "policyCredit": "per active ISA fixed 4096 additional credit; per AGE unit 128; active 4096 / p=3 128; model cost caps per submission",
+    "endpoint": "normal horizon complete after unit 1,164,296 confirmed; one EOF admission unit 1,164,297 is the physical EOF terminal boundary; TTL=40000 ticks and capacity C=3 unchanged",
+    "noExtension": "no extra units, no adaptive input selection, no extension, no retry of a failed natural run, no re-seeding, no fallback to fixture or old field",
+    "resourcePreflight": "before execution: verify actual available disk/RAM/time for original plus double copy/rebuild and archive/observation storage; insufficient resource stops and preserves original evidence; resource failure is not machine EOF"
+  },
+  "observation": {
+    "required": "per unit: complete 2079-byte equivalent full state (three slots epoch/status, complete materials, packed canonical state), events, receipt/fee, hash chain and unit/observation confirmation",
+    "rule": "missing/conflicting observation stops new computation, preserves U and raw bytes, marks OBSERVATION_INCOMPLETE; observer does not feed back into runtime; derived observations must be labeled REPLAY_DERIVED and cannot impersonate live originals",
+    "observerSpec": "I08-required-events-slots-receipt-v1 as used by frozen long/ledger.py",
+    "sourceObserver": "frozen metered/worker.js hash e07edb3fb79ccd43112fa20e82d4c82a2c3779d2e93cc6c67d742c4776aa7a53"
+  },
+  "recovery": {
+    "scope": "trusted single writer, authoritative confirmation storage plus archive/observation chain as audited in F4 review",
+    "rules": [
+      "cold open/recovery verifies root/identity, archived prefix 1..A, and unconfirmed tail A+1..U against original units; checks observation coverage",
+      "reject missing/corrupt/truncated archive, wrong epoch, stale/alternate/conflict/locked, unconfirmed archive/reclaim, overlap, source mismatch, duplicate writer",
+      "duplicate confirmations are idempotent; recovery does not advance machine state or fabricate EOF",
+      "non-canonical .pending-*/.tmp-* cleanup and isolation follow explicit audited rules; original confirmed bytes are not altered"
+    ],
+    "explicitBounds": [
+      "real power loss, device reordering, torn sectors, filesystem journal semantics (I1) are not modeled",
+      "real mount-level ENOSPC/EROFS not tested; storage faults injected as syscall/path errors only",
+      "multi-host/network filesystem/protocol-external concurrent writers out of scope",
+      "untrusted checkpoints accepted only with expected trusted external digest; checkpoint binds engine/tape/digest but not run identity; semantic legality of arbitrary untrusted history not established",
+      "frozen M5 dense-word recover()/prepare() hardcodes 1217/1215 and was not adapted or tested at 4352; whole-machine recovery path is long/ledger.py Path B",
+      "production long-range throughput/deployment not certified"
+    ]
+  },
+  "stopRules": {
+    "physicalTermination": "EOF, invalid input, cursor-limit/TTL/cost violation are recorded as physical terminal states only when confirmed by the machine/ledger",
+    "immediateStopAndPreserve": [
+      "identity/root/tape/engine/journal mismatch",
+      "missing or conflicting confirmation or observation bytes",
+      "archive/chain/observation verification failure",
+      "resource limit, host/unavailable authority, or storage ENOSPC/EROFS/partial-write failure",
+      "dual writer or protocol-external concurrent writer",
+      "any violation of the frozen natural protocol or candidate contract"
+    ],
+    "never": [
+      "treat host/resource failure as physical EOF",
+      "restart or reseed the run from a deselected input or fixture",
+      "splice projections, inject history ledgers, continue the old field, or edit words by fixture/UID",
+      "modify frozen physics/candidate/primary evidence/old records"
+    ]
+  },
+  "portMarkerFallback": {
+    "rule": "both marker words 0022 and op in {1,2,3,5} selects classic M5 port core; otherwise unified candidate core is selected",
+    "acceptance": "F4-PORT-FALLBACK-BOUNDED-ACCEPTANCE recorded; 2376/2376 marked synthetic cases differ from unified candidate (0 equal) and 19008 unmarked select/match candidate",
+    "naturalRunRequirement": "future natural runs must count marker-trigger occurrences and report trigger-dependent scientific effects separately; no equivalence or long-range multi-port production claim"
+  },
+  "prohibitions": [
+    "no continuation of the old field or old 204/145 runs",
+    "no projection splicing or injection of history ledgers into runtime",
+    "no fixture- or UID-targeted word edits",
+    "no modification of frozen physics, frozen candidate, main evidence files, or old audit records",
+    "no deployment/CI or new reference/counterfactual in the natural run",
+    "account material fill, same-value historical contribution, delivery, and downstream actual consumption separately per generation"
+  ],
+  "evidenceStatus": {
+    "9a": "bounded synthetic evidence only, including D F4 PASS bounded synthetic",
+    "9b": "not passed",
+    "10": "not passed",
+    "m5": "sole formal authority unchanged",
+    "naturalRun": "not executed; naturalUnits=0; origin root zero advancement pending derived runner, independent audit, A authorization"
+  },
+  "startupVerification": {
+    "script": "startup_verify.py",
+    "output": "startup_verified.json",
+    "command": "python3 -B artifacts/D09_I08_ORIGIN144_NATURAL_PREREG/startup_verify.py",
+    "allCrossChecksPass": true,
+    "naturalUnits": 0
+  }
+}

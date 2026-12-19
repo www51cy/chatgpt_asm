@@ -1,0 +1,13 @@
+{
+  "pre_registered_head": "c60bce9145927b39363cf3c7686690a04aa535eb",
+  "workflow": ".github/workflows/engineering-verify.yml",
+  "dedicated_test": "engineering.candidates.test_joint_relation_contract",
+  "local": {"tests": 6, "passed": 6},
+  "runs": [
+    {"event":"push","id":48698544644,"status":"completed","conclusion":"failure","jobs":[149691965988,149691966216,149691966290]},
+    {"event":"pull_request","id":48698560938,"status":"completed","conclusion":"failure","jobs":[149692025058,149692025386,149692025395]}
+  ],
+  "observed_push_job_steps": [],
+  "job_log_download": "404 BlobNotFound on 149691965988,149691966216,149692025386",
+  "boundary": "Remote workflow failed; root cause unavailable. Dedicated remote test execution unconfirmed; no remote CI pass claimed. No automatic rerun."
+}

@@ -1,0 +1,1 @@
+Partial L2-K reproducibility bundle. Run python run.py then python audit.py from this directory (numpy required). MODEL.json and CAPS.npz are direct L2-J inputs. extend.py and extend_equal.py are unfinished exploratory searches; timeout logs are retained. This is not a completed recursive accumulation experiment.

@@ -1,0 +1,55 @@
+{
+  "input": "f2e74ed6ac4c5f1fe6a78864a5aff856bc8880ec",
+  "units": 0,
+  "origin": {
+    "engine": "268a448263b85f8d73541653824f50b371a14f4360fbbb8992aa24319a408cc0",
+    "journal": "6afba19e4a508d450eeea187ca006f517c39ee4e5dc753170b48d1a05bccdb00",
+    "words": 68488,
+    "distinct": 25,
+    "scalars": 1112064
+  },
+  "monitor": {
+    "blob": "6854bfbbc09ad69c0f3ba56a895538b303e54605",
+    "control": {
+      "state": "PASS",
+      "why": "terminal required set retained",
+      "accepted_rounds": 2
+    },
+    "noInitialOrSourceVersion": {
+      "state": "PASS",
+      "why": "terminal required set retained",
+      "accepted_rounds": 2
+    },
+    "missingLiveRow": {
+      "state": "FAIL",
+      "why": "lost required role A",
+      "accepted_rounds": 1
+    },
+    "repeat": {
+      "state": "OPEN",
+      "why": "unbound or duplicate consumption",
+      "accepted_rounds": 1
+    },
+    "missingReceipt": {
+      "state": "OPEN",
+      "why": "not all roles consumed with live version",
+      "accepted_rounds": 0
+    }
+  },
+  "localAdmitPhase": {
+    "normal": 0,
+    "liveFault": 0,
+    "pendingFault": 0
+  },
+  "directPointerLoads": 36,
+  "pointerReaders": [
+    "READ/WRITE/LOAD",
+    "READ/WRITE"
+  ],
+  "control": {
+    "thresholdCases": 830088,
+    "minSlack": 14409,
+    "sites": 7375,
+    "loop": 12
+  }
+}

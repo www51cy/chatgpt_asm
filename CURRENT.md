@@ -1,5 +1,7 @@
 # ASM 科研总路线与累积知识（CURRENT）
 
+**2026-12-19 A · 取指改变与子体交付已区分** [实算及反证](artifacts/D09_I08_ORIGIN144/suffix/live_integration/lease_prefix/isa_domain/RESULT.md) · [交接](artifacts/D09_I08_ORIGIN144/HANDOFF.md)。原144个父ISA后像完全相同。零基142拍写到55格但同值。143个拒绝前像各184个单格投影中4个前进、1个首填，三种直接子写均只能写地址0，后继字仍为 ALLOC。无自然首填，后续分开验收首次写与不同地址覆盖增长。仅条件投影，未增加机器拍，M5及9a有界、9b/10未过保持。
+
 **2026-12-19 A · 驻留批读限定接受，原始开局144拍未交付子体材料** [实测与解码](artifacts/D09_I08_ORIGIN144/suffix/live_integration/lease_prefix/resident/RESULT.md) · [交接](artifacts/D09_I08_ORIGIN144/HANDOFF.md)。两个真实终场分别只认证一次，340次返回，5个失效批被拒。核对2448原生单元，初次分配后143次 ALLOC 均因已有未完成子体拒绝，第三槽空闲，子体92格全空。两次门写未改当前字。下一科学问题为固定物理能否改变取指并实际交付材料。未证明永久停滞，未新增拍，连续写与长程验收仍未过。M5、9a有界及9b/10未过保持。
 
 **2026-12-19 A · 2240 历史单条确认限定接受** [实测与证明](artifacts/D09_I08_ORIGIN144/suffix/live_integration/lease_prefix/confirm2240/RESULT.md) · [交接](artifacts/D09_I08_ORIGIN144/HANDOFF.md)。候选在真实副本上确认、重取及提交两侧进程中断恢复均与原回执一致，六库同字节，缺失和错观察均拒绝。冷恢复加确认及重取三项计时比1.44，未证长程吞吐。下一步查驻留复用和失效保护。M5保持，正式新增拍为零，9a有界，9b/10未过。

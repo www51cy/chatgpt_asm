@@ -1,5 +1,9 @@
 # D09 I08 HANDOFF（A，2026-12-18）
 
+## 2026-12-19 A · 由消融进入历史状态构造
+
+38922cac 实测453次首次填格丢失、100次分支改变。RM3 追加限域构造，沿用同批独立前像，恢复存储指针和寄存器。按[既有供值](../../engineering/candidates/u1_effective_source_inheritance.py)、[跨代步长](../../engineering/candidates/u1_recursive_delivery.py)、[写字交付](../../engineering/candidates/u1_witnessed_writer_handoff.py)及[关系分支](../../engineering/candidates/u1_relation_branch.py)，从先前读写构造 d=(目标−来源) mod 92，互素步长在封存时传递，当前分支比较寄存器与未完成子体材料。逐行对照原目标和后继PC；仅推进派生的历史状态，不串接物理投影，不用当前有效地址或分支标签决定动作，不调参。保留所有退化。
+
 ## 2026-12-19 A · 历史投影依赖与实际日志准入预登记
 
 继承 6ceb455a [冻结候选](unified/RESULT.md) 和 [§200 原件](../U1_FUTURE_STATE_CLOSURE/coexisting_branch_condition/run200/SHA256SUMS)。RM1/2 复核原结果与逐格首次填入。RM3 逐行独立比较 T(pre) 与 T(pre[p0←存储指针,r0←存储寄存器])，其余位固定，统计首次填入目标值、分支后 PC、实际材料差异，零差则限域保留，存在差异则不认定自主产生。实测字级日志入口与原始根，若身份或观察器失配，只在隔离副本按实际执行解码修正，逐项比较带日志与原后像及费用。不得把对照结果或账本接入运行。零新增自然拍，不部署，不续旧场，不代签独立 D。

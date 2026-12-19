@@ -1,5 +1,7 @@
 # ASM 科研总路线与累积知识（CURRENT）
 
+**2026-12-19 A · 已交付的保留字没有被实际取指，合成限定** [逐字逐格证据](artifacts/D09_I08_ORIGIN144/readers/RESULT.md) · [第二宿主交接](artifacts/D09_I08_ORIGIN144/host_handoff/README.md)。2@1 取 PC2 的0200零次，七次写尝试来自 PC7 的0222且均软失败。出生程序无 ALLOC 和 SEAL。自然基线未启动，待实际宿主预检回传。
+
 **2026-12-19 A · 第二宿主预检交接** [执行说明](artifacts/D09_I08_ORIGIN144/host_handoff/README.md)。执行端仅回传四份测量原件。当前未收到另一台机器的测量，原根零推进，M5 保持，冻结自然执行仍未授权。
 
 **2026-12-19 A · 接受 D 限域通过，冻结自然基线保持，时间窗口待核实** [D 运行器审计](science/D09_I08_ORIGIN144_NATURAL_RUNNER/AUDIT.md) · [历史调度](artifacts/D09_I08_ORIGIN144/transfer/RESULT.md) · [宿主双测](artifacts/D09_I08_ORIGIN144/transfer/HOST.md) · [交接](artifacts/D09_I08_ORIGIN144/HANDOFF.md)。§200 的3516个同体同拍第二动作全部对应额外机会，含188次首次填格；每体每拍一条且完整保序时四次出生不能按原拍复现。未证明自然能力退化。D 四项及派生运行器均限域通过，实盘两次合成预检通过身份和复制恢复，连续可用时长未核实。原根零推进，NOT_AUTHORIZED。M5保持，9a有界，9b/10未过。

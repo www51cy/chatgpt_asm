@@ -1,5 +1,9 @@
 # D09 I08 HANDOFF（A，2026-12-18）
 
+## 2026-12-19 A · 接受 D 限域结果，宿主时间待核验
+
+继承 3dc871e5、2fb79a61、f624dc22。[历史时序与归属](transfer/RESULT.md) · [实际宿主双测](transfer/HOST.md)。D 运行器及 F4 限域通过。冻结对象保持。原始根未推进，M5 保持，未签发执行授权。当前交互宿主无可核验的连续墙钟窗口，合成外推约3.83–4.08小时另加复制、重验与增长。下一步 A 在可核验时长的实际执行宿主运行 bash artifacts/D09_I08_ORIGIN144/transfer/preflight.sh host_measurement，核实资源与可用时间、复读身份，满足冻结协议后单独签发授权。禁复用其他宿主报告。自然基线需分账执行机会、实际执行、材料、同值历史、交付及消费，旧机同拍双行作为继承对照，不预改物理。
+
 ## 2026-12-19 A · 提交 D 独立审计冻结派生自然运行器（零自然拍、NOT_AUTHORIZED）
 
 按冻结自然协议下一步门，将 A 已冻结的派生自然运行器（冻结包 `artifacts/D09_I08_ORIGIN144_NATURAL_RUNNER_FREEZE/`，冻结提交 `b6c1a865`，`freeze.json` SHA `44266640…`、`verified.json` SHA `117d90f6…`、`SHA256SUMS` SHA `3d971c84…`）正式提交 D 独立科学审计：[送审裁决与边界](D09_I08_ORIGIN144_NATURAL_RUNNER_D_SUBMISSION/D_SUBMISSION.md)（SHA `35b6402f…`） · [机器可读送审清单](D09_I08_ORIGIN144_NATURAL_RUNNER_D_SUBMISSION/submission.json)。请 D 只读/临时目录独立核验六项：①3+3 补丁最小性与正确性、冻结源/身份/根/词带/主证据未改；②派生入口保持冻结桥路径与身份/相对 require；③未授权门与授权文档逐字段校验（含 `D09_NATURAL_AUTHORIZATION` 为程序层开关非密码学强制的边界判断、无绕过路径、错误/中止保留原件、失败如实 `STOPPED_ERROR`）；④协议语义保持（冻结观察 worker `e07edb3f…`、逐单元校验、EOF 合成终态、归档/恢复、停止规则、逐代分账、端口标记回退与触发计数）；⑤91 项只读+合成核验充分性及 D F4 全部显式边界保留；⑥执行门机制是否满足协议。D 禁止设令牌、运行 `natural_runner.py run`、执行任何自然单元、改冻结包/预注册/主证据/旧审计记录、部署/CI、签发 A 授权；结论建议归 `science/D09_I08_ORIGIN144_NATURAL_RUNNER/AUDIT.md`。本轮零自然拍、原根 `86926d72…` 零推进、`execution: NOT_AUTHORIZED`、冻结包 `UNAUDITED` 待 D；D 通过后 A 再作真实宿主资源预检与身份读回并另行签发执行授权，才可启动自然计算。M5 唯一正式权威；9a 有界；9b/10 未过。

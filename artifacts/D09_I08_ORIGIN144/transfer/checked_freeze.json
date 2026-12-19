@@ -1,0 +1,497 @@
+{
+  "format": "d09-i08-natural-runner-freeze-verification-v1",
+  "scope": "read-only + synthetic-only verification of the frozen derived natural runner; zero natural units; origin root not advanced; no repository file modified",
+  "naturalUnits": 0,
+  "originRootAdvancement": 0,
+  "syntheticFixtureUnits": 4352,
+  "execution": "NOT_AUTHORIZED",
+  "checks": {
+    "file_sha256::artifacts/D09_I08_ORIGIN144/long/bridge.js": {
+      "pass": true,
+      "detail": "2cf7519b616f237f00b17b1f22b85324e070682676d48990fa2ebdbd698dfc35"
+    },
+    "file_sha256::artifacts/D09_I08_ORIGIN144/long/ledger.py": {
+      "pass": true,
+      "detail": "0ce70ae2686b7432e338c7814d3f00d633abb75d33476f5b6259d4c58169b18b"
+    },
+    "file_sha256::artifacts/D09_I08_ORIGIN144/long/origin.json": {
+      "pass": true,
+      "detail": "1b2d796ad71c8c41c853bf10517dc5960c9cf271fea2dfa8612af8b56dd043a0"
+    },
+    "file_sha256::artifacts/D09_I08_ORIGIN144/long/fixture.json": {
+      "pass": true,
+      "detail": "591586ca88f731899a7fed4f35db47bfa38eac364f0d3c4d3917270e38e7ac9b"
+    },
+    "file_sha256::artifacts/D09_I08_ORIGIN144/long/schedule.json": {
+      "pass": true,
+      "detail": "509659e4554ef03931ce650a60ac9cd9f15d9776bf970538ab72cd9e2b83953f"
+    },
+    "file_sha256::artifacts/D09_I08_ORIGIN144/long/result.json": {
+      "pass": true,
+      "detail": "444c50e29f639620f5228202aec50bcbb332f4009437a982533c19828d2452e7"
+    },
+    "file_sha256::artifacts/D09_I08_ORIGIN144/metered/admission.json": {
+      "pass": true,
+      "detail": "b2b832d0a7bdc0f9c1b43b729c5e28715fea7c595edfe7b789135ffc0acbccbb"
+    },
+    "file_sha256::artifacts/D09_I08_ORIGIN144/metered/worker.js": {
+      "pass": true,
+      "detail": "e07edb3fb79ccd43112fa20e82d4c82a2c3779d2e93cc6c67d742c4776aa7a53"
+    },
+    "file_sha256::artifacts/D09_I08_ORIGIN144/metered/engine.js": {
+      "pass": true,
+      "detail": "2117660720847ded02588eeabd4074445cc4d94dfc791c90fc459fc04e77b5e6"
+    },
+    "file_sha256::artifacts/D09_I08_ORIGIN144/metered/rom.js": {
+      "pass": true,
+      "detail": "ca5731490d8b80469c89797914ec15d58048a80f0bcad088abec27da7ea42802"
+    },
+    "file_sha256::artifacts/D09_I08_ORIGIN144/resident_history/machine.js": {
+      "pass": true,
+      "detail": "c21372a96d111d01d169c5c4db7f62de46b9aa43527e1508687fcf2e996815f7"
+    },
+    "file_sha256::artifacts/D09_I08_ORIGIN144/resident_history/origin.json": {
+      "pass": true,
+      "detail": "54a1d595517b0f22a398d2a4ccf96b6030f1427a019361a8df50d05e611a817f"
+    },
+    "file_sha256::artifacts/D09_I08_ORIGIN144/unified/candidate/d04_origin_tape.le21.gz": {
+      "pass": true,
+      "detail": "cdee7601150cea51c5c996023358e69bcc61d29b44c791420303b0a86c24a5cd"
+    },
+    "file_sha256::artifacts/D09_I08_ORIGIN144/unified/candidate/d04_origin_root.json": {
+      "pass": true,
+      "detail": "a13d7ab292472a052714c68fcac44728dc0649da00778eabc036463579219636"
+    },
+    "file_sha256::artifacts/D09_I08_ORIGIN144_NATURAL_PREREG/protocol.json": {
+      "pass": true,
+      "detail": "312b07ffcb4a16e266652acbb7f862edccd3d7142298b23d45968965cd432f75"
+    },
+    "file_sha256::artifacts/D09_I08_ORIGIN144_NATURAL_PREREG/startup_verified.json": {
+      "pass": true,
+      "detail": "193d81cdb620124f4e44b5fab04a721baa32d34aecc505cb9c1add00b1297b34"
+    },
+    "file_sha256::engineering/d09/authority.py": {
+      "pass": true,
+      "detail": "b7a63ddef61466e1ef6979e5598d7509da853783434f72f4fa3509043cba10a0"
+    },
+    "file_sha256::design/d04_resume.js": {
+      "pass": true,
+      "detail": "adb07df2200fd324073da9f4cc47614aae04ad75e3d935977ad4d352ee9eda7c"
+    },
+    "file_sha256::design/d04_word.js": {
+      "pass": true,
+      "detail": "c618a8dac42a8499528f3dd562579797b20efe62eb17f93349175560cf2af9a2"
+    },
+    "file_sha256::design/d04_isa_rom.js": {
+      "pass": true,
+      "detail": "7e979e2e46bce0216c4a757d3c177eada8497349d5efddaa830447e527dcf38e"
+    },
+    "file_sha256::design/d04_composition.js": {
+      "pass": true,
+      "detail": "2e2a3a28e2357d8c579a6a0683c255c8a86b3570ca084011600861bcef382ff9"
+    },
+    "file_sha256::design/d04_stream_archive.py": {
+      "pass": true,
+      "detail": "c3b5ebbbf4ae0ac0f5f8c2577a1a66b124d7812815f633d870e7bb1c673f4586"
+    },
+    "freeze::format": {
+      "pass": true,
+      "detail": "d09-i08-natural-runner-freeze-v1"
+    },
+    "freeze::status": {
+      "pass": true,
+      "detail": "FROZEN_PENDING_INDEPENDENT_D_AUDIT"
+    },
+    "freeze::zero_natural": {
+      "pass": true,
+      "detail": "naturalUnits=0 originRootAdvancement=0"
+    },
+    "freeze::execution_gate": {
+      "pass": true,
+      "detail": "NOT_AUTHORIZED"
+    },
+    "freeze::identity": {
+      "pass": true,
+      "detail": "freeze identity matches frozen protocol"
+    },
+    "freeze::root": {
+      "pass": true,
+      "detail": "86926d72c434fb5a4b561583eb585027e05554fc067ef7c5e22a61cfcb5a1d13"
+    },
+    "freeze::derived_files": {
+      "pass": true,
+      "detail": "['FREEZE.md', 'RESULT.md', 'derived_bridge.source.js', 'derived_bridge_entry.js', 'derived_ledger.source.py', 'natural_runner.py', 'verify_freeze.py']"
+    },
+    "derived::patch_counts": {
+      "pass": true,
+      "detail": "{'bridgePatches': 3, 'ledgerPatches': 3, 'derivedBridgeSha256': '30571af8429e9e798f50e8bae52bf6499a22e091ccfc9ab9664963d2ba4c8cd5', 'derivedLedgerSha256': '55c0c93e797a97dca916513b92613678a53153306bfa1fb4934a5b5072be9de3'}"
+    },
+    "derived::hashes": {
+      "pass": true,
+      "detail": "{'bridgePatches': 3, 'ledgerPatches': 3, 'derivedBridgeSha256': '30571af8429e9e798f50e8bae52bf6499a22e091ccfc9ab9664963d2ba4c8cd5', 'derivedLedgerSha256': '55c0c93e797a97dca916513b92613678a53153306bfa1fb4934a5b5072be9de3'}"
+    },
+    "derived::bridge_eof_limit": {
+      "pass": true,
+      "detail": "derived bridge natural limit 1164297"
+    },
+    "derived::ledger_eof_limit": {
+      "pass": true,
+      "detail": "derived ledger origin limit N+1"
+    },
+    "derived::bridge_auth_token": {
+      "pass": true,
+      "detail": "derived bridge requires A token for natural mode"
+    },
+    "derived::ledger_auth_token": {
+      "pass": true,
+      "detail": "derived ledger requires A token for natural origin advance"
+    },
+    "derived::entry_bindings": {
+      "pass": true,
+      "detail": "derived bridge entry compiles derived source under frozen path"
+    },
+    "frozen::bridge_wait_d": {
+      "pass": true,
+      "detail": "frozen bridge remains natural-blocked at 1164296"
+    },
+    "frozen::ledger_fixture_only": {
+      "pass": true,
+      "detail": "frozen ledger origin advance remains fixture-only"
+    },
+    "frozen::worker_4352": {
+      "pass": true,
+      "detail": "frozen worker synthetic limit unchanged"
+    },
+    "identity::engine_composition": {
+      "pass": true,
+      "detail": "10c503609a61ca57a58d0f824d6472551289b343586d01a0bea3e8bd755459e0"
+    },
+    "identity::journal": {
+      "pass": true,
+      "detail": "2cf7519b616f237f00b17b1f22b85324e070682676d48990fa2ebdbd698dfc35"
+    },
+    "origin::identity": {
+      "pass": true,
+      "detail": "{'engine': '10c503609a61ca57a58d0f824d6472551289b343586d01a0bea3e8bd755459e0', 'journal': '2cf7519b616f237f00b17b1f22b85324e070682676d48990fa2ebdbd698dfc35', 'run': 'I08-origin-v1', 'tape': '85d4f67ddd1a48f326b8fd38b3c4855cac41b8ca210f4bd9966347f3cf13cc11'}"
+    },
+    "origin::digest": {
+      "pass": true,
+      "detail": "86926d72c434fb5a4b561583eb585027e05554fc067ef7c5e22a61cfcb5a1d13"
+    },
+    "origin::image_length": {
+      "pass": true,
+      "detail": "2079"
+    },
+    "origin::image_sha": {
+      "pass": true,
+      "detail": "86926d72c434fb5a4b561583eb585027e05554fc067ef7c5e22a61cfcb5a1d13"
+    },
+    "origin::header": {
+      "pass": true,
+      "detail": "c21372a96d111d01d169c5c4db7f62de46b9aa43527e1508687fcf2e996815f785d4f67ddd1a48f326b8fd38b3c4855cac41b8ca210f4bd9966347f3cf13cc11"
+    },
+    "origin::state_sha": {
+      "pass": true,
+      "detail": "5e1961e024929161750233df570891f879dd711ba21df3724894bf3b723b4304"
+    },
+    "origin::history_slot0": {
+      "pass": true,
+      "detail": "slot0 byte0=1; slots1/2 zero"
+    },
+    "origin::globals_zero": {
+      "pass": true,
+      "detail": "{'phase': 0, 'tick_cursor': 0, 'input_scalar': 0, 'slot_cursor': 0, 'work_remaining': 0, 'terminal': 0, 'occupied_at_start_mask': 0, 'active_mask': 0}"
+    },
+    "origin::slot0": {
+      "pass": true,
+      "detail": "{'slot_epoch': 1, 'status': 2, 'pc': 0, 'p0': 0, 'p1': 0, 'r0': 0, 'r1': 0, 'parent': 0, 'child': 0, 'fault': 0, 'born_tick': 0, 'nonempty_cells': 92}"
+    },
+    "origin::slot1": {
+      "pass": true,
+      "detail": "{'slot_epoch': 0, 'status': 0, 'pc': 0, 'p0': 0, 'p1': 0, 'r0': 0, 'r1': 0, 'parent': 0, 'child': 0, 'fault': 0, 'born_tick': 0, 'nonempty_cells': 0}"
+    },
+    "origin::slot2": {
+      "pass": true,
+      "detail": "{'slot_epoch': 0, 'status': 0, 'pc': 0, 'p0': 0, 'p1': 0, 'r0': 0, 'r1': 0, 'parent': 0, 'child': 0, 'fault': 0, 'born_tick': 0, 'nonempty_cells': 0}"
+    },
+    "tape::raw_length": {
+      "pass": true,
+      "detail": "205464"
+    },
+    "tape::raw_sha": {
+      "pass": true,
+      "detail": "85d4f67ddd1a48f326b8fd38b3c4855cac41b8ca210f4bd9966347f3cf13cc11"
+    },
+    "tape::scalars": {
+      "pass": true,
+      "detail": "68488"
+    },
+    "tape::valid_unicode": {
+      "pass": true,
+      "detail": "all scalars legal Unicode"
+    },
+    "tape::no_absent": {
+      "pass": true,
+      "detail": "0"
+    },
+    "tape::distinct": {
+      "pass": true,
+      "detail": "25"
+    },
+    "tape::range": {
+      "pass": true,
+      "detail": "(65, 128512)"
+    },
+    "fixture::identity": {
+      "pass": true,
+      "detail": "{'engine': '10c503609a61ca57a58d0f824d6472551289b343586d01a0bea3e8bd755459e0', 'journal': '2cf7519b616f237f00b17b1f22b85324e070682676d48990fa2ebdbd698dfc35', 'run': 'I08-fixture-v1', 'tape': 'e5d5a5a0d538c5ffdcf668f99cf9e2dc8dcc1528df110f5814abd7c7f25ff4fa'}"
+    },
+    "fixture::distinct": {
+      "pass": true,
+      "detail": "e823e277bcec547d8e177e049deecdf7c890c60d5af18478f136ae43a3f7f2ae"
+    },
+    "protocol::natural_zero": {
+      "pass": true,
+      "detail": "protocol naturalUnits=0, executionGate NOT_AUTHORIZED"
+    },
+    "protocol::identity": {
+      "pass": true,
+      "detail": "protocol identity matches"
+    },
+    "protocol::schedule": {
+      "pass": true,
+      "detail": "protocol schedule 1164296 + EOF at 1164297"
+    },
+    "schedule::index_enumeration": {
+      "pass": true,
+      "detail": "1164296"
+    },
+    "schedule::eof_index": {
+      "pass": true,
+      "detail": "1164297"
+    },
+    "schedule::segments": {
+      "pass": true,
+      "detail": "B=272; 4280 full segments; tail 136 normal / 137 with EOF"
+    },
+    "derived_entry::schedule_rc": {
+      "pass": true,
+      "detail": ""
+    },
+    "derived_entry::schedule_fields": {
+      "pass": true,
+      "detail": "{'n': 1164296, 'identity': {'engine': '10c503609a61ca57a58d0f824d6472551289b343586d01a0bea3e8bd755459e0', 'journal': '2cf7519b616f237f00b17b1f22b85324e070682676d48990fa2ebdbd698dfc35', 'run': 'I08-origin-v1', 'tape': '85d4f67ddd1a48f326b8fd38b3c4855cac41b8ca210f4bd9966347f3cf13cc11'}, 'root': '86926d72c434fb5a4b561583eb585027e05554fc067ef7c5e22a61cfcb5a1d13', 'eofAdmission': 1164297}"
+    },
+    "gate::frozen_bridge_root": {
+      "pass": true,
+      "detail": "{\"identity\":{\"engine\":\"10c503609a61ca57a58d0f824d6472551289b343586d01a0bea3e8bd755459e0\",\"journal\":\"2cf7519b616f237f00b1"
+    },
+    "gate::frozen_bridge_wait_d": {
+      "pass": true,
+      "detail": "{'returncode': 1, 'stderr_tail': \"onStreamRead (node:internal/stream_base_commons:194:23) {\\n  generatedMessage: false,\\n  code: 'ERR_ASSERTION',\\n  actual: false,\\n  expected: true,\\n  operator: '==',\\n  diff: 'simple'\\n}\\n\\nNode.js v24.24.0\\n\"}"
+    },
+    "gate::derived_bridge_root": {
+      "pass": true,
+      "detail": "{\"identity\":{\"engine\":\"10c503609a61ca57a58d0f824d6472551289b343586d01a0bea3e8bd755459e0\",\"journal\":\"2cf7519b616f237f00b1"
+    },
+    "gate::derived_bridge_requires_token": {
+      "pass": true,
+      "detail": "{'returncode': 1, 'stderr_tail': \"onStreamRead (node:internal/stream_base_commons:194:23) {\\n  generatedMessage: false,\\n  code: 'ERR_ASSERTION',\\n  actual: false,\\n  expected: true,\\n  operator: '==',\\n  diff: 'simple'\\n}\\n\\nNode.js v24.24.0\\n\"}"
+    },
+    "ledger_origin::limit": {
+      "pass": true,
+      "detail": "1164297"
+    },
+    "ledger_origin::root": {
+      "pass": true,
+      "detail": "root line equals long/origin.json"
+    },
+    "ledger_origin::zero_state": {
+      "pass": true,
+      "detail": "{'u': 0, 'a': 0, 'v': 0, 'unit': '0574eb1c510e2a7a169b1b860564ce9f74674bb74d5841918e9fb9aceafbecbb', 'archive': '0574eb1c510e2a7a169b1b860564ce9f74674bb74d5841918e9fb9aceafbecbb', 'locked': False}"
+    },
+    "ledger_origin::advance_refused_without_token": {
+      "pass": true,
+      "detail": "{'refused': True, 'index': 0}"
+    },
+    "runner_cli::check_rc": {
+      "pass": true,
+      "detail": ""
+    },
+    "runner_cli::check_fields": {
+      "pass": true,
+      "detail": "{'status': 'DERIVED_RUNNER_PATCHES_OK', 'naturalUnits': 0, 'originRootAdvancement': 0, 'execution': 'NOT_AUTHORIZED', 'freezeJsonSha256': '4426664071a0baaed7fcedbe8563b574886057812c305e1c48750a53e4742cf3'}"
+    },
+    "runner_cli::missing_authorization_refused": {
+      "pass": true,
+      "detail": "{'returncode': 1, 'stderr': 'RuntimeError: authorization file missing: /nonexistent/D09_AUTH.json'}"
+    },
+    "authorization::incomplete_forgery_refused": {
+      "pass": true,
+      "detail": "missing bindings rejected"
+    },
+    "synthetic_ledger::arithmetic": {
+      "pass": true,
+      "detail": "{'segments': 4280, 'tail': 136, 'units': 1164296, 'naturalUnits': 0}"
+    },
+    "synthetic_ledger::interruptions": {
+      "pass": true,
+      "detail": "[[48, 'pending'], [272, 'archive'], [3536, 'archive'], [3585, 'observation'], [4352, 'archive']]"
+    },
+    "synthetic_ledger::origin_zero": {
+      "pass": true,
+      "detail": "{'u': 0, 'a': 0, 'v': 0, 'unit': '0574eb1c510e2a7a169b1b860564ce9f74674bb74d5841918e9fb9aceafbecbb', 'archive': '0574eb1c510e2a7a169b1b860564ce9f74674bb74d5841918e9fb9aceafbecbb', 'locked': False}"
+    },
+    "synthetic_ledger::fixture_final": {
+      "pass": true,
+      "detail": "{'fixture': {'u': 4352, 'a': 4352, 'v': 8720, 'unit': '9bc43238c9f34e07f04d603911527327a331270c90a6ef5aee444551457572e2', 'archive': '6829ad90790017c385d59615cb53f788d5b88a4b07008a1e2772cbc348908ee4', 'locked': False}, 'last': 'e6b88b1ba1791dd1759eeb29f4100eb8570d5237dab4a74354672ea564ec9ea1', 'truncated': 'EOFError'}"
+    },
+    "port_marker::tally_synthetic": {
+      "pass": true,
+      "detail": "{'triggers': [{'slot': 0, 'pc': 1, 'op': 1, 'arg': 1, 'result': 'advance'}], 'by_op': {'1': 1}}"
+    },
+    "port_marker::d05_synthetic_zero_extended": {
+      "pass": true,
+      "detail": "{'lines': 4352, 'fetch': 302, 'extendedTrue': 0}"
+    },
+    "synthetic_eof::rc": {
+      "pass": true,
+      "detail": ""
+    },
+    "synthetic_eof::tape": {
+      "pass": true,
+      "detail": "{'tapeSha': '0f0f06e9528be639e4e6d55981aa56e2d0f9950acf1fe74295f735a39c0a3674', 'length': '1', 'units': 18}"
+    },
+    "synthetic_eof::progression": {
+      "pass": true,
+      "detail": "[(0, 1, 0), (0, 1, 1), (0, 1, 2), (0, 2, 0), (0, 2, 1), (0, 2, 2), (0, 3, 0), (0, 3, 1), (0, 3, 2), (0, 4, 0), (0, 4, 1), (0, 4, 2), (0, 5, 0), (0, 5, 1), (0, 5, 2), (0, 6, 0), (1, 0, 0), (1, 7, 0)]"
+    },
+    "synthetic_eof::terminals": {
+      "pass": true,
+      "detail": "[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]"
+    }
+  },
+  "verified": {
+    "identity": {
+      "engine": "10c503609a61ca57a58d0f824d6472551289b343586d01a0bea3e8bd755459e0",
+      "journal": "2cf7519b616f237f00b17b1f22b85324e070682676d48990fa2ebdbd698dfc35",
+      "run": "I08-origin-v1",
+      "tape": "85d4f67ddd1a48f326b8fd38b3c4855cac41b8ca210f4bd9966347f3cf13cc11"
+    },
+    "root": "86926d72c434fb5a4b561583eb585027e05554fc067ef7c5e22a61cfcb5a1d13",
+    "rootBytes": 2079,
+    "stateSha256": "5e1961e024929161750233df570891f879dd711ba21df3724894bf3b723b4304",
+    "originInitial": {
+      "phase": 0,
+      "tick_cursor": 0,
+      "input_scalar": 0,
+      "slot_cursor": 0,
+      "work_remaining": 0,
+      "terminal": 0,
+      "occupied_at_start_mask": 0,
+      "active_mask": 0,
+      "scratch_zero": true,
+      "slots": [
+        {
+          "slot_epoch": 1,
+          "status": 2,
+          "pc": 0,
+          "p0": 0,
+          "p1": 0,
+          "r0": 0,
+          "r1": 0,
+          "parent": 0,
+          "child": 0,
+          "fault": 0,
+          "born_tick": 0,
+          "nonempty_cells": 92
+        },
+        {
+          "slot_epoch": 0,
+          "status": 0,
+          "pc": 0,
+          "p0": 0,
+          "p1": 0,
+          "r0": 0,
+          "r1": 0,
+          "parent": 0,
+          "child": 0,
+          "fault": 0,
+          "born_tick": 0,
+          "nonempty_cells": 0
+        },
+        {
+          "slot_epoch": 0,
+          "status": 0,
+          "pc": 0,
+          "p0": 0,
+          "p1": 0,
+          "r0": 0,
+          "r1": 0,
+          "parent": 0,
+          "child": 0,
+          "fault": 0,
+          "born_tick": 0,
+          "nonempty_cells": 0
+        }
+      ]
+    },
+    "schedule": {
+      "normalUnits": 1164296,
+      "eofAdmissionIndex": 1164297,
+      "physicalWindowUnits": 1164297,
+      "segmentUnits": 272,
+      "fullSegments": 4280,
+      "tailNormal": 136,
+      "tailWithEof": 137
+    },
+    "freezeJsonSha256": "4426664071a0baaed7fcedbe8563b574886057812c305e1c48750a53e4742cf3",
+    "derived": {
+      "bridgePatches": 3,
+      "ledgerPatches": 3,
+      "derivedBridgeSha256": "30571af8429e9e798f50e8bae52bf6499a22e091ccfc9ab9664963d2ba4c8cd5",
+      "derivedLedgerSha256": "55c0c93e797a97dca916513b92613678a53153306bfa1fb4934a5b5072be9de3"
+    },
+    "unauthorizedGates": {
+      "frozenBridge": "WAIT_D",
+      "derivedBridge": "NATURAL_AUTHORIZATION_REQUIRED",
+      "derivedLedgerOriginAdvance": "fixture-only unless A token",
+      "runnerCheckExecution": "NOT_AUTHORIZED"
+    },
+    "synthetic": {
+      "fixtureUnits": 4352,
+      "fixtureSegments": 4280,
+      "fixtureTailNormal": 136,
+      "originZeroState": {
+        "u": 0,
+        "a": 0,
+        "v": 0,
+        "unit": "0574eb1c510e2a7a169b1b860564ce9f74674bb74d5841918e9fb9aceafbecbb",
+        "archive": "0574eb1c510e2a7a169b1b860564ce9f74674bb74d5841918e9fb9aceafbecbb",
+        "locked": false
+      },
+      "fixtureFinalState": {
+        "u": 4352,
+        "a": 4352,
+        "v": 8720,
+        "unit": "9bc43238c9f34e07f04d603911527327a331270c90a6ef5aee444551457572e2",
+        "archive": "6829ad90790017c385d59615cb53f788d5b88a4b07008a1e2772cbc348908ee4",
+        "locked": false
+      },
+      "eofTapeUnits": 18,
+      "eofFinal": {
+        "k": 18,
+        "tick": 1,
+        "phase": 7,
+        "slot": 0,
+        "terminal": 1
+      },
+      "portMarkerD05": {
+        "lines": 4352,
+        "fetch": 302,
+        "extendedTrue": 0
+      }
+    }
+  },
+  "all_cross_checks_pass": true
+}

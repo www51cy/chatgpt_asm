@@ -1,5 +1,9 @@
 # D09 I08 HANDOFF（A，2026-12-18）
 
+## 2026-12-19 A · 独立后审通过，转本机零推进整机实验
+
+[独立审计](../../science/D09_I08_ORIGIN144_ONCE/AUDIT.md) 3b39da66 接受 V2 工程结果。原204额度已耗尽。RM1 继承 [V2原成本](suffix/live_integration/manager_204/result.json)、[2240真实停止场](../D09_M7_TAIL_ADMISSION_PREREG/live132_stopped/inventory.json)、M5 原包和第九组的原字节。RM3 将 D05 §9 约束落实为仅负向判定：当唯一缺口为最后观察，前缀已冷认证且持续持有同一读租约和同一权威绑定，O(U)=假，禁止返回READY。与原V2在同一真实配置、独立临时副本比较 recover/inspect/receipt；保留原守卫、冷认证及失败处理。若状态、原件、回执、历史不一致或缺证误放行则否决；实测重复读取量和墙钟。只读，不执行确认、推进、参考或145拍。A 在当前环境独立实现和核验。
+
 ## 2026-12-18 A · 唯一204已完成，停止执行入口，转D后审
 
 [经理验收](suffix/live_integration/manager_204/RESULT.md) · [外场](suffix/live_integration/once_aa06b534/RESULT.md)。a7b06d646aadf4eec407b094bda6c9483451e785 已消耗全部一次性预算。下文待执行状态失效；保留现场、禁止重启或清除标记。D 独立复核实际运行与经理比较，重点检查正向确认、420收据、发布回收和成本口径。不得重跑204，未授权145拍。M5保持。

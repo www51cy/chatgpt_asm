@@ -1,5 +1,7 @@
 # ASM 科研总路线与累积知识（CURRENT）
 
+**2026-12-19 A · 自然启动差异核验与自然计算协议冻结，零自然拍** [协议](artifacts/D09_I08_ORIGIN144_NATURAL_PREREG/PROTOCOL.md) · [结果](artifacts/D09_I08_ORIGIN144_NATURAL_PREREG/RESULT.md) · [核验](artifacts/D09_I08_ORIGIN144_NATURAL_PREREG/startup_verified.json) · [交接](artifacts/D09_I08_ORIGIN144/HANDOFF.md)。D `b9c730c7` 复核 F4 限域合成 PASS、整机 PASSED。A 核验新根 2079B `86926d72…` 与旧 D04 根同态不同身份，原词带 68488 标量；冻结正常窗 1,164,296 + EOF 准入、B=272 分段及 D 全部显式边界/端口标记触发计数。冻结候选仍 WAIT_D/仅夹具/≤4352 阻断，零自然拍、原根零推进、NOT_AUTHORIZED；须派生运行器 → D 审计 → A 资源预检授权。M5 唯一权威，9a 有界，9b/10 未过。
+
 **2026-12-19 A · 同值历史可改变后继生产，合成限定** [原始证据](artifacts/D09_I08_ORIGIN144/long/RESULT.md) · [交接](artifacts/D09_I08_ORIGIN144/HANDOFF.md)。更正前两轮合成待生槽1实际已满92格。仅复原同值写的来源记录即消除91交付，完整状态衔接已归档两臂，后继覆盖92→1；另一同值写仅复原时间使交付53→59。未证明再消费。原根零拍冷开，4352合成单元回归。M5保持，9a有界，9b/10未过，待独立D。
 
 **2026-12-19 A · 第二次交付未见下游贡献** [证据](artifacts/D09_I08_ORIGIN144/metered/RESULT.md) · [交接](artifacts/D09_I08_ORIGIN144/HANDOFF.md)。合成窗口内清除步长53后767单元无其他状态差异。20格新填入来自旧生产者。历史53660行及合成8656单元保持，权威恢复仅验证合成4352单元，AGE预算无余量。原始根零推进，长程接入及独立准入未完成。M5保持，9a有界，9b/10未过。

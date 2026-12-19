@@ -1,5 +1,9 @@
 # D09 I08 HANDOFF（A，2026-12-18）
 
+## 2026-12-19 A · 自然启动差异核验与自然计算协议冻结，零自然拍
+
+[D 独立复核](../../science/D09_I08_F4_RECOVERY_REVIEW/AUDIT.md) 已于 `b9c730c7` 将 F4 由 PARTIAL 更新为 PASS（限域合成）、整机整体 PASSED（限域合成），六项阻断闭合；该结论仅限 `024353bb` 主对象与 `e5992406` 补测包。按送审“通过后下一步”，A 本轮只读核验实际启动差异、原根/词带身份、预算/终点/观察/恢复/停止规则，并冻结自然计算协议：[冻结协议](../D09_I08_ORIGIN144_NATURAL_PREREG/PROTOCOL.md) · [结果](../D09_I08_ORIGIN144_NATURAL_PREREG/RESULT.md) · [机器可读参数](../D09_I08_ORIGIN144_NATURAL_PREREG/protocol.json) · [只读核验输出](../D09_I08_ORIGIN144_NATURAL_PREREG/startup_verified.json)（72 项检查全过，`all_cross_checks_pass: true`）。整机新根 2079 字节 `86926d72…`（64 字节头 machine SHA `c21372a9…` + 词带 `85d4f67d…`、479 字节规范状态 `5e1961e0…`、3×512 驻留历史槽0首字节1）；旧 D04 根 `a13d7ab2…` 仅同 479 字节状态而表示/engine/journal/run 不同，非本次自然启动根；原词带 `cdee7601…` 解压 68,488 个合法 Unicode 标量。协议冻结正常窗 1,164,296 单元 + 1 次 EOF 准入（索引 1,164,297），采用已审 `B=272` 单元（16 拍）分段（4,280 满段 + 136 尾；含 EOF 137），4352 设计备忘仅参照非运行政策；保留 D F4 全部显式边界与 `F4-PORT-FALLBACK-BOUNDED-ACCEPTANCE` 触发计数/分账要求。但冻结候选仍以 `long/bridge.js:43` `WAIT_D`、`long/ledger.py:98` 仅夹具 `advance`、`metered/worker.js:16` `index<=4352` 阻断自然推进，故本轮**零自然拍、原根零推进、执行 NOT_AUTHORIZED**；未重跑 204/145、未部署、未改冻结物理/候选/主证据。下一步须另行冻结派生自然运行器 → 独立 D 审计 → A 资源预检与正式执行授权，才可从 `86926d72…` 启动固定物理自然计算。M5 唯一正式权威，9a 有界，9b/10 未过。
+
 ## 2026-12-19 A · 送审对象对齐远端主对象，旧217候选降基线层
 
 [送审裁决、边界与复算](unified/D_SUBMISSION.md) · [机器可读送审清单](unified/D_SUBMISSION_MANIFEST.json)。按远端为主裁决，D 独立科学审计的正式主对象改为远端主线带有限驻留历史的整机：证据层 `024353bb` 的 [long/RESULT.md](long/RESULT.md)，继承 `ba594054` [metered](metered/RESULT.md) 与 `1cd87301` [resident_history](resident_history/RESULT.md)。四项重点（历史因果贡献、执行成本、观察完整性、长程恢复能力）已按主对象证据重述；`2fb79a61`/`f624dc22` 仅追加 HANDOFF 只读时序核查预登记，零新执行、不改送审对象。较早 `6ceb455a` 的 217 文件统一候选（`unified/`）降为基线/历史语义参照层，其逐行回归不得充当整机连续执行或长程恢复结论。旧账本同 UID 同拍多行按已登记时序缺口处理，禁止逐字嵌入原拍。D 独立结论建议归 `science/D09_I08_ORIGIN144/AUDIT.md`。本送审零自然拍、不重跑 204/145、不部署、原根零推进；四项全部 PASS 且无阻断后仍由 A 另行核验实际启动差异并裁决，才可从原始开局固定物理进入自然谱系计算。M5 唯一正式权威；旧记录未改；证据保持 UNAUDITED。

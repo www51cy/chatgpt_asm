@@ -1,0 +1,123 @@
+{
+  "origin": {
+    "gate_details": [
+      [
+        "31",
+        [
+          [
+            49,
+            0,
+            1
+          ]
+        ]
+      ],
+      [
+        "63",
+        []
+      ],
+      [
+        "101",
+        []
+      ],
+      [
+        "123",
+        [
+          [
+            33,
+            0,
+            1
+          ]
+        ]
+      ],
+      [
+        "142",
+        []
+      ]
+    ],
+    "rows": 2448,
+    "events": {
+      "INPUT": 144,
+      "GATE": 144,
+      "FETCH": 144,
+      "ALLOC": 1
+    },
+    "fetch": {
+      "(0, 'ALLOC', 'advance')": 1,
+      "(1, 'ALLOC', 'refuse')": 143
+    },
+    "gate_attempts": 5,
+    "gate_changes": 2,
+    "stable_projection_from_14": [
+      [
+        2,
+        1,
+        515,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        513,
+        0,
+        92
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        92
+      ]
+    ]
+  },
+  "ticks": [
+    128,
+    143
+  ],
+  "events": {
+    "INPUT": 16,
+    "GATE": 16,
+    "FETCH": 16
+  },
+  "fetch": {
+    "([0, 1], 1, 'ALLOC', 'refuse')": 16
+  },
+  "stable": {
+    "2244": {
+      "count": 68,
+      "cold_ms": 2236.461351,
+      "batch_total_ms": 276.106265,
+      "mean_ms": 4.0604,
+      "calls": 134,
+      "auths": 1
+    },
+    "2448": {
+      "count": 272,
+      "cold_ms": 2627.930608,
+      "batch_total_ms": 1103.132884,
+      "mean_ms": 4.0556,
+      "calls": 146,
+      "auths": 1
+    }
+  },
+  "unique": 2448,
+  "overlap": 68,
+  "controls": {
+    "lease": "lease/path identity",
+    "worker": "worker",
+    "version": "version",
+    "restore": "version",
+    "pack": "lease/path identity"
+  },
+  "resumed_rows": 85,
+  "db_header_offsets": [
+    27,
+    95,
+    98,
+    99
+  ]
+}

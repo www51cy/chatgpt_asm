@@ -1,0 +1,59 @@
+{
+  "scope": "design-level static SSA/interval/resource recipe and exhaustive two-slot ownership projection; not full machine transition execution or compiled code parity",
+  "input_commit": "ee1ef17c3b28ce12c443e1acfe1f419f1a7cb89e",
+  "tests": {
+    "SSA_allocation_no_clobber": "PASS",
+    "input_interval_and_initialization": "PASS",
+    "scratch_layout_and_reserved_word_bound": "PASS",
+    "all_243_bounded_design_costs": "PASS",
+    "all_81_dispatch_recipes": "PASS",
+    "finite_ownership_projection_preservation": "PASS",
+    "future_epoch_rejected_and_counterexample": "PASS",
+    "actor_target_alias_merge": "PASS",
+    "symbolic_program_rewrite_port": "PASS",
+    "frozen_sources_and_authorization": "PASS"
+  },
+  "tests_passed": 10,
+  "input_microinstructions": 1283,
+  "allocated_words": 10,
+  "max_intermediate": 12879010303,
+  "stores": 141,
+  "output_cells": 48,
+  "costs_at_C3": {
+    "C": 3,
+    "ADMIT": 73,
+    "SNAPSHOT": 28,
+    "INPUT": 1432,
+    "ISA": 415,
+    "FINISH": 57,
+    "sum": 5755,
+    "capSum": 27008,
+    "W": 53248,
+    "margin": 47493
+  },
+  "costs_at_C243": {
+    "C": 243,
+    "ADMIT": 73,
+    "SNAPSHOT": 28,
+    "INPUT": 1432,
+    "ISA": 2844,
+    "FINISH": 57,
+    "sum": 1046002,
+    "capSum": 3890048,
+    "W": 3985408,
+    "margin": 2939406
+  },
+  "capacity_cases": 243,
+  "ownership": {
+    "graphs": 5261,
+    "allocate": 76,
+    "release": 5030,
+    "seal": 32,
+    "stop": 5062,
+    "pending_refusals": 32,
+    "stale_handle_checks": 28
+  },
+  "machine_steps": 0,
+  "restore": 0,
+  "fetch_instruction": 0
+}

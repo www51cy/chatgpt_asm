@@ -1,0 +1,112 @@
+{
+  "engine": "18ae6f4943cced898b86fcad9a29d3a94e0b785741c1a79bacbd92014de76d55",
+  "sources": {
+    "d04_resume.js": "adb07df2200fd324073da9f4cc47614aae04ad75e3d935977ad4d352ee9eda7c",
+    "d04_bounded.js": "981bcf411a5b7222daf981c6ef96d1dd2473c8ab3351cad25ab7d126e46bffa3",
+    "d04_control.js": "75db4ca26d1359fc1c1e7a244c54540661ed8c2fa2e2890b714ef215d7ea8dde",
+    "d04_aligned.js": "90302a435316d8929c359b267c37e58c50f1dc003594a1c5422c4129182d48b2",
+    "d04_units.js": "63b8230e6d98e5a8708c36dd96d763574da5dad0019e10e0c4a4bda8c81b7779",
+    "d04_isa_rom.js": "7e979e2e46bce0216c4a757d3c177eada8497349d5efddaa830447e527dcf38e",
+    "d04_transaction.js": "9a3154a9bd39d6aba6cdbcdb8ca9ec1b1c4b331998c11dc219c3154f4d23c36e",
+    "d04_composition.js": "2e2a3a28e2357d8c579a6a0683c255c8a86b3570ca084011600861bcef382ff9",
+    "D04_ARCHITECTURE_CONTRACT.json": "997c5cc4ae125a09e46ac5a146560a0e76cef2342da8f3f674979736b03bdbcb",
+    "D04_GENERATION_LIFECYCLE_CONTRACT.json": "b97315450c5d5b830b8b140b326c3757df739be68bcf6344c6c744207daa15f7",
+    "D04_ENVIRONMENT_CONTROL_CONTRACT.json": "cbc08552c8bdae41f879295214876c141268a8cf8d3bde5ee21b34c32bd928c3",
+    "D04_MICROPROGRAM_CONTRACT.json": "10c07c4bf98bc32165f97db5b9d0e94d84ef0ee5fcda4a402f4812da34a12d4d",
+    "D04_SHA48_MICROPROGRAM.json": "bb536f149291990824f22defcac6333af5b151636073141d8ef1e3155037b27f"
+  },
+  "projections": 3262,
+  "notFreshCredit": 1787,
+  "admitted": [
+    41,
+    110,
+    108,
+    108,
+    108,
+    110,
+    36,
+    3
+  ],
+  "next": 621,
+  "prefixes": 618,
+  "rejected": [
+    "tamper",
+    "same-current-different-future",
+    "offset",
+    "ledger",
+    "run",
+    "capacity",
+    "source",
+    "profile",
+    "extra",
+    "padding",
+    "scratch",
+    "input",
+    "credit-low",
+    "credit-high",
+    "future",
+    "pc",
+    "valid-bits-wrong-history"
+  ],
+  "arms": [
+    {
+      "bypass": false,
+      "missing": false,
+      "child": [
+        2,
+        4,
+        0,
+        1
+      ]
+    },
+    {
+      "bypass": false,
+      "missing": true,
+      "child": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "bypass": true,
+      "missing": false,
+      "child": [
+        2,
+        4,
+        1,
+        0
+      ]
+    },
+    {
+      "bypass": true,
+      "missing": true,
+      "child": [
+        1,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "tape": {
+    "scalars": 68488,
+    "utf8": "0e38f9619b72950fb391ac99b4e22483b7f1c25b478dc43cc1fcd1827dec5063",
+    "le21": "85d4f67ddd1a48f326b8fd38b3c4855cac41b8ca210f4bd9966347f3cf13cc11"
+  },
+  "capacities": 243,
+  "p1": [
+    {
+      "j": 42,
+      "pre": "807258849d1729903391bcca5f154f64f4b3edb9f376323f716317cbfb8f8ec5",
+      "post": "afcf56c8d2fbba49f9e891d212d11546d86a53ae6bed5736f38d9a128c173621"
+    },
+    {
+      "j": 43,
+      "pre": "d26bec6bea548d9768c352b596bd6075c9093d84c7ed09222ee90a9ff3abd091",
+      "post": "fa644736f7b149a8b3680b9d99dd60982a40dd9a21e2ebf720fdc4433643a392"
+    }
+  ],
+  "cold": 7
+}

@@ -1,0 +1,244 @@
+{
+  "engine": "709c1c5f673d3799da5311e081bff17f156708881cec20d0ec69a2fab873cd08",
+  "isa": 4455,
+  "isaMax": 445,
+  "alloc": 729,
+  "allocMax": 3063,
+  "minSlack": 885,
+  "worst": {
+    "C": 243,
+    "mode": "last-eligible",
+    "cost": 3063,
+    "cap": 4912
+  },
+  "full": [
+    {
+      "dense": false,
+      "units": 1217,
+      "total": 49697,
+      "phaseCost": [
+        13,
+        2917,
+        11346,
+        10214,
+        14828,
+        10332,
+        47
+      ]
+    },
+    {
+      "dense": true,
+      "units": 1217,
+      "total": 1633025,
+      "phaseCost": [
+        13,
+        2917,
+        345790,
+        11908,
+        956934,
+        315416,
+        47
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "complete": true,
+      "bypass": false,
+      "units": 136,
+      "rows": [
+        {
+          "tick": 4,
+          "status": 1,
+          "pc": 0,
+          "p0": 0,
+          "p1": 0,
+          "c63": 1,
+          "c68": 2,
+          "parentStatus": 2
+        },
+        {
+          "tick": 5,
+          "status": 2,
+          "pc": 0,
+          "p0": 0,
+          "p1": 0,
+          "c63": 1,
+          "c68": 2,
+          "parentStatus": 2
+        },
+        {
+          "tick": 6,
+          "status": 2,
+          "pc": 3,
+          "p0": 0,
+          "p1": 0,
+          "c63": 1,
+          "c68": 2,
+          "parentStatus": 0
+        },
+        {
+          "tick": 7,
+          "status": 2,
+          "pc": 4,
+          "p0": 0,
+          "p1": 1,
+          "c63": 1,
+          "c68": 2,
+          "parentStatus": 0
+        }
+      ]
+    },
+    {
+      "complete": true,
+      "bypass": true,
+      "units": 136,
+      "rows": [
+        {
+          "tick": 4,
+          "status": 1,
+          "pc": 0,
+          "p0": 0,
+          "p1": 0,
+          "c63": 0,
+          "c68": 2,
+          "parentStatus": 2
+        },
+        {
+          "tick": 5,
+          "status": 2,
+          "pc": 0,
+          "p0": 0,
+          "p1": 0,
+          "c63": 0,
+          "c68": 2,
+          "parentStatus": 2
+        },
+        {
+          "tick": 6,
+          "status": 2,
+          "pc": 3,
+          "p0": 0,
+          "p1": 0,
+          "c63": 0,
+          "c68": 2,
+          "parentStatus": 0
+        },
+        {
+          "tick": 7,
+          "status": 2,
+          "pc": 4,
+          "p0": 1,
+          "p1": 0,
+          "c63": 0,
+          "c68": 2,
+          "parentStatus": 0
+        }
+      ]
+    },
+    {
+      "complete": false,
+      "bypass": false,
+      "units": 136,
+      "rows": [
+        {
+          "tick": 4,
+          "status": 1,
+          "pc": 0,
+          "p0": 0,
+          "p1": 0,
+          "c63": 1,
+          "c68": 2,
+          "parentStatus": 2
+        },
+        {
+          "tick": 5,
+          "status": 1,
+          "pc": 0,
+          "p0": 0,
+          "p1": 0,
+          "c63": 1,
+          "c68": 2,
+          "parentStatus": 3
+        },
+        {
+          "tick": 6,
+          "status": 1,
+          "pc": 0,
+          "p0": 0,
+          "p1": 0,
+          "c63": 1,
+          "c68": 2,
+          "parentStatus": 3
+        },
+        {
+          "tick": 7,
+          "status": 1,
+          "pc": 0,
+          "p0": 0,
+          "p1": 0,
+          "c63": 1,
+          "c68": 2,
+          "parentStatus": 3
+        }
+      ]
+    },
+    {
+      "complete": false,
+      "bypass": true,
+      "units": 136,
+      "rows": [
+        {
+          "tick": 4,
+          "status": 1,
+          "pc": 0,
+          "p0": 0,
+          "p1": 0,
+          "c63": 0,
+          "c68": 2,
+          "parentStatus": 2
+        },
+        {
+          "tick": 5,
+          "status": 1,
+          "pc": 0,
+          "p0": 0,
+          "p1": 0,
+          "c63": 0,
+          "c68": 2,
+          "parentStatus": 3
+        },
+        {
+          "tick": 6,
+          "status": 1,
+          "pc": 0,
+          "p0": 0,
+          "p1": 0,
+          "c63": 0,
+          "c68": 2,
+          "parentStatus": 3
+        },
+        {
+          "tick": 7,
+          "status": 1,
+          "pc": 0,
+          "p0": 0,
+          "p1": 0,
+          "c63": 0,
+          "c68": 2,
+          "parentStatus": 3
+        }
+      ]
+    }
+  ],
+  "interruptChecks": 121,
+  "resume": 24,
+  "forgeries": [
+    "AssertionError [ERR_ASSERTION]: pending active",
+    "AssertionError [ERR_ASSERTION]: prefix mismatch\n+ actual - expected\n... Skipped lines\n\n  [\n    0n,\n    0n,\n    0n,\n    0n,\n...\n    5n,\n+   25690112n,\n-   59244544n,\n    0n,\n    0n,\n    0n,\n    54043212417337344n,\n    0n,\n"
+  ],
+  "replays": 2,
+  "observerIdentity": "6a6b05e55a9a948355aa89b85753fbcaeaf47cc021ee599813b33c367c5e5c72",
+  "observerBytes": 12,
+  "scope": "synthetic design reference; no historical Pool, natural founder run, or CI"
+}

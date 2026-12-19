@@ -1,0 +1,1525 @@
+{
+  "format": "asm-d04-architecture/0.4",
+  "status": "OPTIONAL_CONTENT_GENERIC_CONTROL_SHA_ARITHMETIC_DESIGN_PENDING_REVIEW",
+  "input_commit": "d46f326745485d96c00edda40ea9a930fef2087a",
+  "authorization": {
+    "machine_steps": 0,
+    "restore": 0,
+    "fetch_instruction": 0,
+    "ci": "paused",
+    "implementation": false
+  },
+  "profile": "D04-SHARED-TRIT-PORTS-v0.4",
+  "sources": {
+    "S01": {
+      "path": "design/D01_REQUIREMENTS.md",
+      "commit": "251dfd17441805a9e39f40a81d09a4718e771fc9",
+      "blob": "f173a675e42e09f9cf17a136c39d637f476432bf",
+      "size": 20993
+    },
+    "S02": {
+      "path": "design/D02_PHYSICS_CONTRACT.json",
+      "commit": "251dfd17441805a9e39f40a81d09a4718e771fc9",
+      "blob": "db541cff094bbe21066a10db3f6cb18f3ef8f5d8",
+      "size": 35720
+    },
+    "S03": {
+      "path": "design/D03_MATHEMATICS_CONTRACT.json",
+      "commit": "251dfd17441805a9e39f40a81d09a4718e771fc9",
+      "blob": "2b28a7e52e8848cdaba7a5229353f318fd7f4011",
+      "size": 18363
+    },
+    "S04": {
+      "path": "design/D03_AUDIT_RESPONSE.md",
+      "commit": "251dfd17441805a9e39f40a81d09a4718e771fc9",
+      "blob": "f6106f3a488de133eed261d079aea8daf1421ac4",
+      "size": 2575
+    },
+    "S05": {
+      "path": "bases/U1/G14J/source/asm_core/law.py",
+      "commit": "251dfd17441805a9e39f40a81d09a4718e771fc9",
+      "blob": "aebb826f74455c2204d183f8db722aac10e05191",
+      "size": 3168
+    },
+    "S06": {
+      "path": "bases/U1/G14J/source/asm_core/state.py",
+      "commit": "251dfd17441805a9e39f40a81d09a4718e771fc9",
+      "blob": "a3ebf1a6941a1c5194426bde01cd2ef34505e701",
+      "size": 3178
+    },
+    "S07": {
+      "path": "bases/U1/G14J/source/asm_core/_bootstrap/isa.py",
+      "commit": "251dfd17441805a9e39f40a81d09a4718e771fc9",
+      "blob": "add2f8b55027abd25866650de24d03b876fceba0",
+      "size": 977
+    },
+    "S08": {
+      "path": "bases/U1/G14J/source/asm_core/_bootstrap/pool.py",
+      "commit": "251dfd17441805a9e39f40a81d09a4718e771fc9",
+      "blob": "3977419428dd35781f2e7ff950044406332961ae",
+      "size": 12449
+    },
+    "S09": {
+      "path": "bases/U1/G14J/source/asm_core/_bootstrap/node.py",
+      "commit": "251dfd17441805a9e39f40a81d09a4718e771fc9",
+      "blob": "dc48733cd3f333e8dd87a54b44c25225265cb0a3",
+      "size": 984
+    },
+    "S10": {
+      "path": "bases/L567/D222/G1-C4/frozen/asm_vm/pool.py",
+      "commit": "251dfd17441805a9e39f40a81d09a4718e771fc9",
+      "blob": "3977419428dd35781f2e7ff950044406332961ae",
+      "size": 12449
+    },
+    "S11": {
+      "path": "artifacts/U1_FUTURE_STATE_CLOSURE/coexisting_branch_condition/RESULT200.md",
+      "commit": "251dfd17441805a9e39f40a81d09a4718e771fc9",
+      "blob": "37697529e8adeead584a8998c25857375a6763e6",
+      "size": 2609
+    },
+    "S12": {
+      "path": "artifacts/U1_FUTURE_STATE_CLOSURE/resource_dependency_closure/RESULT227.md",
+      "commit": "251dfd17441805a9e39f40a81d09a4718e771fc9",
+      "blob": "a315a00736305231bb8eb9afb420f6827c794fbe",
+      "size": 5367
+    },
+    "S13": {
+      "path": "artifacts/U1_FUTURE_STATE_CLOSURE/shared_delivery_admission/RESULT228.md",
+      "commit": "251dfd17441805a9e39f40a81d09a4718e771fc9",
+      "blob": "445427807dbea32c65353c19ccde9552e232ffd7",
+      "size": 3612
+    },
+    "S14": {
+      "path": "artifacts/U1_FUTURE_STATE_CLOSURE/content_route_coexistence/RESULT230.md",
+      "commit": "251dfd17441805a9e39f40a81d09a4718e771fc9",
+      "blob": "3e0585dd5d305d7701f1c471cf598b87181f6844",
+      "size": 4323
+    },
+    "S15": {
+      "path": "engineering/candidates/u1_content_route_coexistence.py",
+      "commit": "251dfd17441805a9e39f40a81d09a4718e771fc9",
+      "blob": "d90a1a13ae60628e527f1fdf86511a0aa4cc5998",
+      "size": 2560
+    },
+    "S16": {
+      "path": "engineering/candidates/u1_waiting_source_writer.py",
+      "commit": "251dfd17441805a9e39f40a81d09a4718e771fc9",
+      "blob": "4b0933bc14160a300d31253455d4da8ca23b60e9",
+      "size": 2761
+    },
+    "S17": {
+      "path": "design/verified_d03_revision.json",
+      "commit": "251dfd17441805a9e39f40a81d09a4718e771fc9",
+      "blob": "ca662edb9ce16d5974fe12b7c7edea4eb82c49a5",
+      "size": 2489
+    },
+    "S18": {
+      "path": "bases/L567/D222/G1-C4/README.md",
+      "commit": "251dfd17441805a9e39f40a81d09a4718e771fc9",
+      "blob": "8c88ba9b0fb1fd1090bcdb381ba2ddcf3dda7e5c",
+      "size": 1640
+    },
+    "S19": {
+      "path": "bases/U1/README.md",
+      "commit": "251dfd17441805a9e39f40a81d09a4718e771fc9",
+      "blob": "b97f00a8dbdb6ad23bda3d4cf0a5d55ad206e1ae",
+      "size": 704
+    },
+    "S20": {
+      "path": "science/D01_D02_DESIGN/REVIEW_V12_V11.md",
+      "commit": "251dfd17441805a9e39f40a81d09a4718e771fc9",
+      "blob": "5d0687bb97b1524a4d4a157ca0bac8d8dde45a7c",
+      "size": 2791
+    },
+    "S21": {
+      "path": "bases/U1/G14J/source/asm_core/input_domain.py",
+      "commit": "251dfd17441805a9e39f40a81d09a4718e771fc9",
+      "blob": "969623bd45dfaeca0ca2b521d28b7c1bf75a9ba4"
+    },
+    "S22": {
+      "path": "engineering/candidates/u1_coexisting_branch_condition.py",
+      "commit": "251dfd17441805a9e39f40a81d09a4718e771fc9",
+      "blob": "4aba3bb2bcb657f17a2444448fb2bf70ce410ab5"
+    },
+    "S23": {
+      "path": "design/D04_ARCHITECTURE_CONTRACT.json",
+      "commit": "ee1ef17c3b28ce12c443e1acfe1f419f1a7cb89e",
+      "blob": "e8fe957d70ad26fa8f682c586f6b02802a892c98"
+    },
+    "S24": {
+      "path": "design/D04_ARCHITECTURE.md",
+      "commit": "ee1ef17c3b28ce12c443e1acfe1f419f1a7cb89e",
+      "blob": "ee3e436a18d4645759ef734e8e915d33abf316db"
+    },
+    "S25": {
+      "path": "science/D04_ARCHITECTURE/AUDIT.md",
+      "commit": "b96dfc0aa315c9b82bff9aaec63ed81c66f1412e",
+      "blob": "80fa2ac25a14389bb6bc9456c8ab2bf6122fc4f5",
+      "size": 5387
+    },
+    "S26": {
+      "path": "science/D04_ARCHITECTURE/REVIEW_V02.md",
+      "commit": "b96dfc0aa315c9b82bff9aaec63ed81c66f1412e",
+      "blob": "5d60cb7f3dc47d3d44bf0b7ec740211e8d562690",
+      "size": 5854
+    },
+    "S27": {
+      "path": "bases/U1/G14J/source/asm_core/_bootstrap/distributed_gate.py",
+      "commit": "b96dfc0aa315c9b82bff9aaec63ed81c66f1412e",
+      "blob": "28f9caf467dc5cc781cddef803ba6609c49e3e06",
+      "size": 1528
+    },
+    "S28": {
+      "path": "bases/U1/G14J/source/asm_core/_bootstrap/mutation_revival.py",
+      "commit": "b96dfc0aa315c9b82bff9aaec63ed81c66f1412e",
+      "blob": "8671fbaabf7cd2091a0da42e23a73f6dcdc45559",
+      "size": 1114
+    },
+    "S29": {
+      "path": "bases/U1/G14J/source/asm_core/_bootstrap/fairpool.py",
+      "commit": "b96dfc0aa315c9b82bff9aaec63ed81c66f1412e",
+      "blob": "24cbf49e91736e172f84674b564ba87dd7e52341",
+      "size": 3026
+    },
+    "S30": {
+      "path": "bases/U1/G14J/source/asm_core/bootstrap.py",
+      "commit": "b96dfc0aa315c9b82bff9aaec63ed81c66f1412e",
+      "blob": "e2d04ef938c438e3a9f7cc3fb62a657cfd6f24a8",
+      "size": 4605
+    },
+    "S31": {
+      "path": "artifacts/E5/raw/gate_ttl/gate_post_ttl_memory.csv",
+      "commit": "b96dfc0aa315c9b82bff9aaec63ed81c66f1412e",
+      "blob": "1c277c3bc51665e514401402ae8ca2e6dbfbc369",
+      "size": 924
+    },
+    "S32": {
+      "path": "artifacts/E5/raw/gate_ttl/gate_writes.csv",
+      "commit": "b96dfc0aa315c9b82bff9aaec63ed81c66f1412e",
+      "blob": "b0fb2be377774c14d622944ba3e7afd04585f363",
+      "size": 250
+    },
+    "S33": {
+      "path": "artifacts/E5/raw/gate_ttl/gate_post_ttl_execution.csv",
+      "commit": "b96dfc0aa315c9b82bff9aaec63ed81c66f1412e",
+      "blob": "092185e472bf886ef5cd1ce49ecf635deb6e7b58",
+      "size": 208
+    },
+    "S34": {
+      "path": "artifacts/E5/raw/gate_ttl/gate_post_gate_execution.csv",
+      "commit": "b96dfc0aa315c9b82bff9aaec63ed81c66f1412e",
+      "blob": "09b2a5e007097e8710fe5f0931c53075dc8159c4",
+      "size": 209
+    },
+    "S35": {
+      "path": "artifacts/E5/raw/gate_ttl/gate_post_ISA_execution.csv",
+      "commit": "b96dfc0aa315c9b82bff9aaec63ed81c66f1412e",
+      "blob": "931e3089a4bc11389f64c44bbb006a20bda73c9d",
+      "size": 207
+    },
+    "S36": {
+      "path": "artifacts/U1_FUTURE_STATE_CLOSURE/coexisting_branch_condition/run200/start.json.gz",
+      "commit": "b96dfc0aa315c9b82bff9aaec63ed81c66f1412e",
+      "blob": "0588713d0a26f32de4313624f95458210c47bc65",
+      "size": 13503
+    },
+    "S37": {
+      "path": "artifacts/U1_FUTURE_STATE_CLOSURE/coexisting_branch_condition/run200/SHA256SUMS",
+      "commit": "b96dfc0aa315c9b82bff9aaec63ed81c66f1412e",
+      "blob": "d88e662c0cbaadbf83a733dc6f3324fa6fb62703",
+      "size": 468
+    },
+    "S38": {
+      "path": "artifacts/U1_FUTURE_STATE_CLOSURE/coexisting_branch_condition/protocol200.json",
+      "commit": "b96dfc0aa315c9b82bff9aaec63ed81c66f1412e",
+      "blob": "da47ea162518fe82f01160a8c27bc26b81fedd44",
+      "size": 1438
+    },
+    "S39": {
+      "path": "artifacts/U1_FUTURE_STATE_CLOSURE/coexisting_branch_condition/run200/status.json",
+      "commit": "b96dfc0aa315c9b82bff9aaec63ed81c66f1412e",
+      "blob": "2df47b03d40c1c5d151154d8ad7928487f647d3c",
+      "size": 4017
+    },
+    "S40": {
+      "path": "bases/U1/G14J/source/asm_core/_bootstrap/arms.py",
+      "commit": "b96dfc0aa315c9b82bff9aaec63ed81c66f1412e",
+      "blob": "345f3a9567b9dcd182e2672bc207781c03cd82ef",
+      "size": 6504
+    },
+    "S41": {
+      "path": "bases/U1/G14J/source/asm_core/_bootstrap/local_flow.py",
+      "commit": "b96dfc0aa315c9b82bff9aaec63ed81c66f1412e",
+      "blob": "a0da124dd492ad2910cdaaba88f25500a2371d2f",
+      "size": 2346
+    },
+    "S42": {
+      "path": "design/D04_ARCHITECTURE_CONTRACT.json",
+      "commit": "b96dfc0aa315c9b82bff9aaec63ed81c66f1412e",
+      "blob": "3102559d76d6f3def81ba3e2c25d84e35c4e3f38",
+      "size": 38775
+    },
+    "S43": {
+      "path": "design/D04_MICROPROGRAM_CONTRACT.json",
+      "commit": "b96dfc0aa315c9b82bff9aaec63ed81c66f1412e",
+      "blob": "5776cf95941466cc0756a1f049eb2acc02afcfea",
+      "size": 405016
+    },
+    "S44": {
+      "path": "artifacts/E5/raw/gate_ttl/README.md",
+      "commit": "b96dfc0aa315c9b82bff9aaec63ed81c66f1412e",
+      "blob": "d62bc3a674dea11fe697973cdd72c69954bf0a16",
+      "size": 934
+    },
+    "S45": {
+      "path": "artifacts/E5/raw/gate_ttl/ttl_removed.csv",
+      "commit": "b96dfc0aa315c9b82bff9aaec63ed81c66f1412e",
+      "blob": "892955e3ed0902f9ffd302f1c06b763c758aaeb7",
+      "size": 49
+    },
+    "S46": {
+      "path": "design/D04_ARCHITECTURE_CONTRACT.json",
+      "commit": "d46f326745485d96c00edda40ea9a930fef2087a",
+      "blob": "92c41af468faae6bc89797576ae4fc3da3242745",
+      "size": 49689
+    },
+    "S47": {
+      "path": "design/D04_GENERATION_LIFECYCLE_CONTRACT.json",
+      "commit": "d46f326745485d96c00edda40ea9a930fef2087a",
+      "blob": "26b6e817ab12ebdfa592566c0f334a8bc2c3b32b",
+      "size": 12567
+    },
+    "S48": {
+      "path": "design/verified_d04_v03.json",
+      "commit": "d46f326745485d96c00edda40ea9a930fef2087a",
+      "blob": "8d02a74f0b7a62681f08dafcd740a27c7e4291e9",
+      "size": 2062
+    },
+    "S49": {
+      "path": "design/D01_REQUIREMENTS.md",
+      "commit": "d46f326745485d96c00edda40ea9a930fef2087a",
+      "blob": "f173a675e42e09f9cf17a136c39d637f476432bf",
+      "size": 20993
+    },
+    "S50": {
+      "path": "design/D02_PHYSICS.md",
+      "commit": "d46f326745485d96c00edda40ea9a930fef2087a",
+      "blob": "2dabcb0e513eade33af3b3b5fb7c19668a573470",
+      "size": 25969
+    },
+    "S51": {
+      "path": "design/D03_MATHEMATICS.md",
+      "commit": "d46f326745485d96c00edda40ea9a930fef2087a",
+      "blob": "548200abb15425869ecab79b2fb582fbdfbeb9db",
+      "size": 19579
+    },
+    "S52": {
+      "path": "CHARTER.md",
+      "commit": "d46f326745485d96c00edda40ea9a930fef2087a",
+      "blob": "66ec9606fed81c252c8305d0e7aa8c00ba22b8a1",
+      "size": 4651
+    },
+    "S53": {
+      "path": "design/d04_v03_byte_checks.js",
+      "commit": "d46f326745485d96c00edda40ea9a930fef2087a",
+      "blob": "c90e8561b437484c3c1d6d2a4511c41bf51b6067",
+      "size": 5076
+    }
+  },
+  "parameters": {
+    "comparison_capacity": 3,
+    "capacity_domain": [
+      1,
+      243
+    ],
+    "payload_trits": 92,
+    "content_trits": 48,
+    "program_trits": 44,
+    "instructions": 11,
+    "trits_per_instruction": 4,
+    "slot_bits": 387,
+    "global_bits": 2665,
+    "work_per_tick_formula": "4096+16384*C",
+    "slot_epoch_max": 4294967295,
+    "tick_cursor_max": "2^64-1",
+    "capacity_change_during_run": false,
+    "input_scope": "CLAMPED_FIXED_WORD_TAPE_WITH_ABSENT",
+    "feedback": "NONE",
+    "rng": "NONE",
+    "addressing": "peer_slot = sum(mem[14+i]*3^i,i=0..4) mod C; peer must LIVE or STOPPED; resolution at slot entry; self allowed",
+    "p0_select": "sum(mem[i]*3^i,i=0..4) mod 92",
+    "p1_select": "sum(mem[7+i]*3^i,i=0..4) mod 92",
+    "stock_formula": "C*slot_bits + global_bits, all slots reserved including free; logical occupancy per slot tracked separately; no extra unmetered cache",
+    "scratch_bits": 2048,
+    "physical_scope": "v0.4 design: v0.3 gate/age/ownership, optional content input, generic circular control and explicit SHA arithmetic; no machine runtime",
+    "tape_storage": "immutable bounded external 21-bit word array, length <=2^64-1; valid words Unicode scalar or ABSENT=0x110000; EOF distinct; exact original scalar tape reference retained; no hidden scans",
+    "work_unit": "metered bounded microinstruction credit (v0.2 refinement), not elementary unmetered v0.1 op or CPU cycle",
+    "ttl": 40000
+  },
+  "fields": [
+    {
+      "name": "slot_epoch",
+      "bits": 32,
+      "view": "B/I",
+      "writers": "INIT; ALLOC only; CLEAR preserves",
+      "readers": "ALLOC; handle resolution",
+      "invariant": "FREE slots retain epoch; checked increment, no wrap; no future epoch references admitted"
+    },
+    {
+      "name": "status",
+      "bits": 2,
+      "view": "B/C",
+      "writers": "ALLOC/SEAL/HALT/RELEASE; fault; INIT; CLEAR (HALT/RELEASE/AGE); REVIVE on actual program change",
+      "readers": "scheduler, access, resource",
+      "invariant": "FREE/PENDING/LIVE/STOPPED; stopped content and GATE continue; no ISA until qualifying revival"
+    },
+    {
+      "name": "payload",
+      "bits": 184,
+      "view": "M/G/H",
+      "writers": "ALLOC/INPUT/WRITE/RELEASE; INIT; CLEAR (HALT/RELEASE/AGE); GATE",
+      "readers": "INPUT, fetch, READ, LOAD, address decode, SEAL; GATE (X first48)",
+      "invariant": "92 x 2 bits: 0/1/2/HOLE; free canonical holes; aliased actor/target updates merged before one publication"
+    },
+    {
+      "name": "pc",
+      "bits": 4,
+      "view": "C",
+      "writers": "ALLOC/ISA/RELEASE; INIT; CLEAR (HALT/RELEASE/AGE); REVIVE on actual program change",
+      "readers": "fetch, dispatch",
+      "invariant": "0..10 circular PC; v0.3 sentinel11 not legal"
+    },
+    {
+      "name": "p0",
+      "bits": 7,
+      "view": "C/G",
+      "writers": "ALLOC/NEXT/RELEASE; INIT; CLEAR (HALT/RELEASE/AGE)",
+      "readers": "READ/WRITE/LOAD",
+      "invariant": "0..91 circular address; v0.3 sentinel92 not legal"
+    },
+    {
+      "name": "p1",
+      "bits": 7,
+      "view": "C/G",
+      "writers": "ALLOC/NEXT/RELEASE; INIT; CLEAR (HALT/RELEASE/AGE)",
+      "readers": "READ/WRITE",
+      "invariant": "0..91 circular address; v0.3 sentinel92 not legal"
+    },
+    {
+      "name": "r0",
+      "bits": 2,
+      "view": "C/M/H",
+      "writers": "ALLOC/READ/LOAD/RELEASE; INIT; CLEAR (HALT/RELEASE/AGE)",
+      "readers": "WRITE/BRANCH/MIX",
+      "invariant": "0/1/2/HOLE"
+    },
+    {
+      "name": "r1",
+      "bits": 2,
+      "view": "C/M/H",
+      "writers": "ALLOC/READ/MIX/RELEASE; INIT; CLEAR (HALT/RELEASE/AGE)",
+      "readers": "WRITE/MIX",
+      "invariant": "0/1/2/HOLE"
+    },
+    {
+      "name": "parent",
+      "bits": 41,
+      "view": "C/G",
+      "writers": "ALLOC/RELEASE; INIT; CLEAR (HALT/RELEASE/AGE)",
+      "readers": "pending access guard",
+      "invariant": "valid bit+8-bit slot+32-bit epoch; absent or stale allowed on live/stopped; absent=all zero; present epoch<=current target slot_epoch; all resolving child handles to PENDING are reciprocal owner handles"
+    },
+    {
+      "name": "child",
+      "bits": 41,
+      "view": "C/G",
+      "writers": "ALLOC/RELEASE; INIT; CLEAR (HALT/RELEASE/AGE)",
+      "readers": "WRITE/SEAL/HALT/ALLOC",
+      "invariant": "same handle format; stale is rejected, not rebound; absent=all zero; present epoch<=current target slot_epoch; all resolving child handles to PENDING are reciprocal owner handles"
+    },
+    {
+      "name": "fault",
+      "bits": 1,
+      "view": "C",
+      "writers": "ALLOC/failed ISA/RELEASE; INIT; CLEAR (HALT/RELEASE/AGE); REVIVE on actual program change",
+      "readers": "scheduler",
+      "invariant": "stopped fault flag distinct from halt"
+    },
+    {
+      "name": "born_tick",
+      "bits": 64,
+      "view": "C/B/I",
+      "writers": "INIT; ALLOC; first SEAL; CLEAR (HALT/RELEASE/AGE)",
+      "readers": "AGE; checkpoint",
+      "invariant": "FREE=0; occupied born_tick<=tick_cursor; never reset by revival or ordinary writes"
+    }
+  ],
+  "global_fields": [
+    {
+      "name": "phase",
+      "bits": 3,
+      "view": "I",
+      "writers": "phase sequencer",
+      "readers": "input/slot scheduler"
+    },
+    {
+      "name": "tick_cursor",
+      "bits": 64,
+      "view": "I",
+      "writers": "finish",
+      "readers": "input schedule/end"
+    },
+    {
+      "name": "input_scalar",
+      "bits": 21,
+      "view": "I/M",
+      "writers": "ADMIT validated scalar or ABSENT token; FINISH/terminal clear",
+      "readers": "INPUT phase dispatch: scalar→unchanged widened kernel; ABSENT→metered skip"
+    },
+    {
+      "name": "active_mask",
+      "bits": 243,
+      "view": "C/I",
+      "writers": "start tick snapshot",
+      "readers": "INPUT; GATE; ISA; original active mask"
+    },
+    {
+      "name": "slot_cursor",
+      "bits": 8,
+      "view": "C/I",
+      "writers": "scheduler",
+      "readers": "scheduler"
+    },
+    {
+      "name": "work_remaining",
+      "bits": 32,
+      "view": "B/I",
+      "writers": "admit/charge",
+      "readers": "all physical operations"
+    },
+    {
+      "name": "terminal",
+      "bits": 3,
+      "view": "I",
+      "writers": "admit/end/fault",
+      "readers": "scheduler"
+    },
+    {
+      "name": "occupied_at_start_mask",
+      "bits": 243,
+      "view": "C/I",
+      "writers": "start tick snapshot",
+      "readers": "AGE; allocation guard"
+    },
+    {
+      "name": "scratch",
+      "bits": 2048,
+      "view": "B/C",
+      "writers": "phase-exclusive bounded scratch layout; clear at unit boundaries",
+      "readers": "current bounded transaction; cleared at boundary"
+    }
+  ],
+  "op_table": [
+    [
+      "ALLOC",
+      "ALLOC",
+      "ALLOC",
+      "ALLOC",
+      "ALLOC",
+      "ALLOC",
+      "ALLOC",
+      "ALLOC",
+      "ALLOC"
+    ],
+    [
+      "R self p0 r0",
+      "R self p1 r1",
+      "R peer p0 r0",
+      "R peer p1 r1",
+      "R self p1 r0",
+      "R self p0 r1",
+      "R peer p1 r0",
+      "R peer p0 r1",
+      "MIX r1"
+    ],
+    [
+      "W child p0 r0",
+      "W self p0 r0",
+      "W child p1 r1",
+      "W self p1 r1",
+      "W peer p0 r0",
+      "W peer p1 r1",
+      "W self p0 r1",
+      "W peer p0 r1",
+      "W child p0 r1"
+    ],
+    [
+      "NEXT0",
+      "NEXT1",
+      "SET0",
+      "ZERO0",
+      "SET1",
+      "ZERO1",
+      "COPY10",
+      "COPY01",
+      "SWAP"
+    ],
+    [
+      "SEAL",
+      "SEAL",
+      "SEAL",
+      "SEAL",
+      "SEAL",
+      "SEAL",
+      "SEAL",
+      "SEAL",
+      "SEAL"
+    ],
+    [
+      "HALT",
+      "RELEASE",
+      "ILLEGAL",
+      "ILLEGAL",
+      "ILLEGAL",
+      "ILLEGAL",
+      "ILLEGAL",
+      "ILLEGAL",
+      "ILLEGAL"
+    ],
+    [
+      "LOAD 0",
+      "LOAD 1",
+      "LOAD 2",
+      "LOAD 3",
+      "LOAD 4",
+      "LOAD 5",
+      "LOAD 6",
+      "LOAD 7",
+      "LOAD p0"
+    ],
+    [
+      "BRANCH 0",
+      "BRANCH 1",
+      "BRANCH 2",
+      "BRANCH 3",
+      "BRANCH 4",
+      "BRANCH 5",
+      "BRANCH 6",
+      "BRANCH 7",
+      "BRANCH 8"
+    ],
+    [
+      "JUMP 0",
+      "JUMP 1",
+      "JUMP 2",
+      "JUMP 3",
+      "JUMP 4",
+      "JUMP 5",
+      "JUMP 6",
+      "JUMP 7",
+      "JUMP 8"
+    ]
+  ],
+  "decisions": [
+    {
+      "id": "A01",
+      "name": "规范存储与引用",
+      "physical": [
+        "P01",
+        "P04",
+        "P07",
+        "P08"
+      ],
+      "math": [
+        "M01",
+        "M03",
+        "M04",
+        "M05"
+      ],
+      "requirements": [
+        "R04",
+        "R05",
+        "R06",
+        "R07",
+        "R08",
+        "R15",
+        "R17"
+      ],
+      "sources": [
+        "S02",
+        "S03",
+        "S08",
+        "S09"
+      ],
+      "decision": "统一92个2-bit物质单元；独立寄存器/指针/handle；显式空缺与epoch",
+      "boundary": "保留48+44布局为首个比较候选；不称必然架构"
+    },
+    {
+      "id": "A02",
+      "name": "完整宽字符",
+      "physical": [
+        "P02",
+        "P03",
+        "P05",
+        "P10"
+      ],
+      "math": [
+        "M02",
+        "M01"
+      ],
+      "requirements": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R15"
+      ],
+      "sources": [
+        "S02",
+        "S05",
+        "S06",
+        "S17",
+        "S21"
+      ],
+      "decision": "直接复用widened 48-trit纯函数；共同全零前像分离",
+      "boundary": "historical独立旧profile；无自然可达声称"
+    },
+    {
+      "id": "A03",
+      "name": "固定九类解码与通用端口",
+      "physical": [
+        "P03",
+        "P06",
+        "P08",
+        "P09"
+      ],
+      "math": [
+        "M03",
+        "M06",
+        "M08",
+        "M09"
+      ],
+      "requirements": [
+        "R03",
+        "R04",
+        "R08",
+        "R09",
+        "R10",
+        "R11",
+        "R12"
+      ],
+      "sources": [
+        "S07",
+        "S08",
+        "S11",
+        "S12",
+        "S13",
+        "S14"
+      ],
+      "decision": "保持4-trit/9×9编码；普通程序可读写；双独立寄存器/地址及显式peer",
+      "boundary": "新增模式是工程原语而非内生机制；旧精确轨迹未证"
+    },
+    {
+      "id": "A04",
+      "name": "共享资源与生命周期",
+      "physical": [
+        "P05",
+        "P07",
+        "P09",
+        "P11"
+      ],
+      "math": [
+        "M05",
+        "M06",
+        "M10"
+      ],
+      "requirements": [
+        "R02",
+        "R07",
+        "R10",
+        "R11",
+        "R14"
+      ],
+      "sources": [
+        "S08",
+        "S10",
+        "S12",
+        "S13"
+      ],
+      "decision": "统一空位池、pending/SEAL/释放，peer跨任意live/stopped地址",
+      "boundary": "首个C=3比较设计，不为过关扩容；非全局拓扑定理"
+    },
+    {
+      "id": "A05",
+      "name": "有界工作与环境",
+      "physical": [
+        "P04",
+        "P05",
+        "P07",
+        "P10",
+        "P11"
+      ],
+      "math": [
+        "M01",
+        "M04",
+        "M05",
+        "M10"
+      ],
+      "requirements": [
+        "R01",
+        "R02",
+        "R05",
+        "R06",
+        "R07",
+        "R14",
+        "R15"
+      ],
+      "sources": [
+        "S02",
+        "S03",
+        "S12"
+      ],
+      "decision": "固定输入tape及每拍有界work，逐原语成本；拒绝付费；无目标反馈",
+      "boundary": "后续闭环或扩容属另profile；不以供给证明演化"
+    },
+    {
+      "id": "A06",
+      "name": "实际来源与历史",
+      "physical": [
+        "P04",
+        "P06",
+        "P08",
+        "P09",
+        "P12"
+      ],
+      "math": [
+        "M03",
+        "M04",
+        "M06",
+        "M07",
+        "M09"
+      ],
+      "requirements": [
+        "R05",
+        "R06",
+        "R08",
+        "R09",
+        "R10",
+        "R12",
+        "R15",
+        "R16"
+      ],
+      "sources": [
+        "S02",
+        "S03",
+        "S13",
+        "S14",
+        "S15",
+        "S16",
+        "S22"
+      ],
+      "decision": "物理历史存于真实trit/寄存器/控制；审计事件不回流；原候选日志消费者不直接继承",
+      "boundary": "不宣称原机日志可删；新设计闭包需源码验收"
+    },
+    {
+      "id": "A07",
+      "name": "生成与保持纤维",
+      "physical": [
+        "P03",
+        "P06",
+        "P08",
+        "P09"
+      ],
+      "math": [
+        "M06",
+        "M07",
+        "M08",
+        "M09"
+      ],
+      "requirements": [
+        "R08",
+        "R09",
+        "R10",
+        "R11",
+        "R12",
+        "R13",
+        "R16"
+      ],
+      "sources": [
+        "S03",
+        "S11",
+        "S12",
+        "S13",
+        "S14",
+        "S17"
+      ],
+      "decision": "双地址供值的结构自由度，普通WRITE可改变下一取指与路由；跨界真实消费",
+      "boundary": "结构静态见证非自然路径、有效贡献或9b"
+    },
+    {
+      "id": "A08",
+      "name": "观测和版本",
+      "physical": [
+        "P04",
+        "P05",
+        "P10",
+        "P12"
+      ],
+      "math": [
+        "M01",
+        "M03",
+        "M04",
+        "M07",
+        "M09"
+      ],
+      "requirements": [
+        "R05",
+        "R06",
+        "R09",
+        "R13",
+        "R15",
+        "R16",
+        "R17"
+      ],
+      "sources": [
+        "S02",
+        "S03",
+        "S11",
+        "S14",
+        "S17"
+      ],
+      "decision": "只读原生事件与完整检查点；T3-R外部证书",
+      "boundary": "D05实际恢复/非干扰、D06/07自然因果"
+    },
+    {
+      "id": "A09",
+      "name": "候选比较与替代拒绝",
+      "physical": [
+        "P03",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P11"
+      ],
+      "math": [
+        "M05",
+        "M06",
+        "M08",
+        "M09",
+        "M10"
+      ],
+      "requirements": [
+        "R01",
+        "R03",
+        "R11",
+        "R12",
+        "R13",
+        "R14",
+        "R16",
+        "R17"
+      ],
+      "sources": [
+        "S08",
+        "S10",
+        "S11",
+        "S12",
+        "S13",
+        "S14",
+        "S15",
+        "S16",
+        "S18",
+        "S19"
+      ],
+      "decision": "拒绝49层专用覆盖、静态资源隔离和单标量置换作为主构造；保留基座",
+      "boundary": "条件反证只覆盖原限定域；候选不替代U1"
+    },
+    {
+      "id": "A10",
+      "name": "宽字符有界微指令",
+      "physical": [
+        "P02",
+        "P04",
+        "P05",
+        "P07"
+      ],
+      "math": [
+        "M01",
+        "M02",
+        "M03",
+        "M05"
+      ],
+      "requirements": [
+        "R02",
+        "R04",
+        "R05",
+        "R07",
+        "R15",
+        "R17"
+      ],
+      "sources": [
+        "S02",
+        "S03",
+        "S05",
+        "S06",
+        "S21",
+        "S23"
+      ],
+      "decision": "冻结公式静态展开1283微指令；SSA分配10工作字、区间和初始化证明；48格输出完整",
+      "boundary": "不执行动力学；实际实现逐值等价、计费与临时空间复核仍待"
+    },
+    {
+      "id": "A11",
+      "name": "合法引用与所有权",
+      "physical": [
+        "P04",
+        "P07",
+        "P08",
+        "P09"
+      ],
+      "math": [
+        "M01",
+        "M04",
+        "M05",
+        "M06"
+      ],
+      "requirements": [
+        "R05",
+        "R06",
+        "R07",
+        "R08",
+        "R09",
+        "R10",
+        "R15"
+      ],
+      "sources": [
+        "S02",
+        "S03",
+        "S09",
+        "S23",
+        "S24"
+      ],
+      "decision": "禁止未来epoch、pending唯一互指、释放守卫、actor-target合并；两槽抽象所有权枚举和一般情形归纳",
+      "boundary": "抽象图不等于完整Q或机器执行；源码验证待实现"
+    },
+    {
+      "id": "A12",
+      "name": "物理阶段与计费边界",
+      "physical": [
+        "P04",
+        "P05",
+        "P07",
+        "P10",
+        "P12"
+      ],
+      "math": [
+        "M01",
+        "M04",
+        "M05",
+        "M06",
+        "M08",
+        "M09"
+      ],
+      "requirements": [
+        "R02",
+        "R05",
+        "R06",
+        "R07",
+        "R11",
+        "R12",
+        "R15",
+        "R16",
+        "R17"
+      ],
+      "sources": [
+        "S02",
+        "S03",
+        "S13",
+        "S17",
+        "S23",
+        "S24"
+      ],
+      "decision": "细化逐微指令工作信用、供给在准入前、提交/清理计费、掩码/游标守卫及符号程序改写端口",
+      "boundary": "非输入为有界操作表与语义合同，不是完整可执行微程序；旧生产保持/自然路径仍OPEN"
+    },
+    {
+      "id": "A13",
+      "name": "内生可执行材料生成",
+      "physical": [
+        "P01",
+        "P02",
+        "P03",
+        "P05",
+        "P06",
+        "P08",
+        "P10"
+      ],
+      "math": [
+        "M01",
+        "M02",
+        "M06",
+        "M07",
+        "M08",
+        "M09"
+      ],
+      "requirements": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R08",
+        "R09",
+        "R12",
+        "R15",
+        "R17"
+      ],
+      "sources": [
+        "S25",
+        "S26",
+        "S27",
+        "S30",
+        "S31",
+        "S32",
+        "S36",
+        "S37",
+        "S38",
+        "S39",
+        "S40",
+        "S42"
+      ],
+      "decision": "继承真实distributed SHA48通用门，INPUT/AGE之后ISA之前；核对§200原开局全零与实际E5门写前像；不预装目标复制器",
+      "boundary": "打破全零程序普遍吸收性，不保证原始开局自然可达或出生；不继承旧veto/lease等全轨迹"
+    },
+    {
+      "id": "A14",
+      "name": "生命循环与资源释放",
+      "physical": [
+        "P04",
+        "P05",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "P11"
+      ],
+      "math": [
+        "M01",
+        "M04",
+        "M05",
+        "M06",
+        "M09",
+        "M10"
+      ],
+      "requirements": [
+        "R02",
+        "R05",
+        "R06",
+        "R07",
+        "R09",
+        "R10",
+        "R11",
+        "R12",
+        "R14",
+        "R15",
+        "R17"
+      ],
+      "sources": [
+        "S25",
+        "S26",
+        "S28",
+        "S29",
+        "S33",
+        "S34",
+        "S35",
+        "S36",
+        "S44",
+        "S45"
+      ],
+      "decision": "继承实际TTL40000；显式born_tick；普通改程序复活；AGE原子清理owner和pending，全部释放共用CLEAR",
+      "boundary": "复活扩展和cascade为新设计；死亡允许，资源循环机会不等于生产或功能保持"
+    },
+    {
+      "id": "A15",
+      "name": "生成生命周期有界工作与有序端口",
+      "physical": [
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P12"
+      ],
+      "math": [
+        "M01",
+        "M03",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M09"
+      ],
+      "requirements": [
+        "R04",
+        "R05",
+        "R06",
+        "R07",
+        "R08",
+        "R11",
+        "R12",
+        "R13",
+        "R15",
+        "R16",
+        "R17"
+      ],
+      "sources": [
+        "S26",
+        "S27",
+        "S28",
+        "S41",
+        "S42",
+        "S43"
+      ],
+      "decision": "保留W/C、重分配phase cap；phase-overlay scratch；guard-copy-stage-publish；四槽位条件符号旧新写入及消费者",
+      "boundary": "非INPUT仍需实际微程序与逐操作计费/分配证明；完整自然门兼容路径与因果验收OPEN"
+    },
+    {
+      "id": "A16",
+      "name": "可选内容输入与资源分账",
+      "physical": [
+        "P02",
+        "P04",
+        "P05",
+        "P07",
+        "P10",
+        "P11",
+        "P12"
+      ],
+      "math": [
+        "M01",
+        "M02",
+        "M04",
+        "M05",
+        "M09",
+        "M10"
+      ],
+      "requirements": [
+        "R01",
+        "R02",
+        "R05",
+        "R06",
+        "R07",
+        "R12",
+        "R13",
+        "R14",
+        "R15",
+        "R16"
+      ],
+      "sources": [
+        "S46",
+        "S47",
+        "S49",
+        "S50",
+        "S51",
+        "S52"
+      ],
+      "decision": "在旧21位input_scalar中保留独立ABSENT=0x110000，区别NUL/EOF/非法；缺内容不停止其余固定物理和资源计费；原scalar tape不改变；R02/R14定向修订",
+      "boundary": "输入独立性不是开放进化定义；未证明自然内生世界，额外无输入试验须预注册授权；有限完整状态与时钟边界保持"
+    },
+    {
+      "id": "A17",
+      "name": "通用循环控制与程序内生决定路径",
+      "physical": [
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P08"
+      ],
+      "math": [
+        "M01",
+        "M03",
+        "M06",
+        "M08",
+        "M09"
+      ],
+      "requirements": [
+        "R03",
+        "R04",
+        "R05",
+        "R06",
+        "R08",
+        "R10",
+        "R11",
+        "R12",
+        "R17"
+      ],
+      "sources": [
+        "S07",
+        "S08",
+        "S30",
+        "S41",
+        "S46",
+        "S47"
+      ],
+      "decision": "继承local_flow共同域的NEXT圆形递增/相对跳转，取消NEXT固定6/9；两个pointer与全部成功普通fallthrough圆形；canonical不含旧哨兵",
+      "boundary": "通用扩展不同于完整历史profile，实际旧能力继承和自然路径待验"
+    },
+    {
+      "id": "A18",
+      "name": "固定门SHA48逐条算术微程序",
+      "physical": [
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P12"
+      ],
+      "math": [
+        "M01",
+        "M02",
+        "M05",
+        "M08"
+      ],
+      "requirements": [
+        "R01",
+        "R02",
+        "R04",
+        "R06",
+        "R07",
+        "R08",
+        "R12",
+        "R15",
+        "R16",
+        "R17"
+      ],
+      "sources": [
+        "S27",
+        "S31",
+        "S32",
+        "S43",
+        "S46",
+        "S47",
+        "S48",
+        "S53"
+      ],
+      "decision": "单块SHA按固定32位环状态及12个工作字展开3889条，有限612组与独立SHA映射零差异；不增W/C或scratch",
+      "boundary": "实际门算术有程序，guard/commit/cleanup及其他控制尚未逐条实现；有限等价非全域机器证明"
+    }
+  ],
+  "phases": [
+    "ADMIT",
+    "SNAPSHOT",
+    "INPUT",
+    "AGE",
+    "GATE",
+    "ISA",
+    "FINISH",
+    "TERMINAL"
+  ],
+  "cost": {
+    "unit": "One logical work credit is a metered bounded microinstruction, not the v0.1 unmetered elementary operation nor a host CPU cycle. Direct bounded packed-field LOAD/STORE, integer ALU, SELECT, branch, or bounded controller action. <=3 word operands, <=1 result, <=1 bounded addressed access; packed access may span two words. Fixed read/extract/merge/write, control and meter overhead conservatively bounded by 32 elementary <=64-bit actions under this abstract word machine. The counter debit is part of the microtransition; no recursive accounting. All controller guard/dispatch/copy/cleanup actions explicitly charged; no host scans or arbitrary-length arithmetic. Refinement of work unit explicitly changes candidate cost semantics, not a claim of equal old physical effort.",
+    "meter": "v0.2 bounded microinstruction credit. GATE arithmetic literal 3889 charged ops, fixed 32-bit ring/state and 12 working words, cap6144 leaves2255 for phase guard/copy/publish/cleanup. Actual remaining controller and packed access proof OPEN.",
+    "caps": {
+      "ADMIT": 1024,
+      "SNAPSHOT": 32,
+      "INPUT": 2048,
+      "AGE": 512,
+      "GATE": 6144,
+      "ISA": "1024+16*C",
+      "FINISH": 1024
+    },
+    "inequality": "2048+C*(9760+16*C)<=4096+16384*C for all integer 1<=C<=243 (v0.3 cap sum; old v0.2 cap sum historical only)",
+    "boundary": "GATE arithmetic now explicit and finitely cross-checked; non-arithmetic controller, AGE/ISA and boundary microprogram proof OPEN; no C/W change. Old named recipe parts not certified individually.",
+    "reservation_protocol": "v0.2 metered unit retained; v0.3 phase caps as generation/lifecycle contract; debit guard, commit, scratch cleanup and cursor; W unchanged; illegal implementation deviation external failure. No extra allocation/ISA on gate/revival.",
+    "scratch_layout": {
+      "bits": 2048,
+      "phase_exclusive": true,
+      "layouts": {
+        "INPUT": [
+          [
+            "old_snap_new_trits",
+            276
+          ],
+          [
+            "work_words16x64",
+            1024
+          ]
+        ],
+        "AGE_ISA": [
+          [
+            "actor_or_owner_record",
+            387
+          ],
+          [
+            "distinct_target_or_pending_record",
+            387
+          ],
+          [
+            "work_words16x64",
+            1024
+          ]
+        ],
+        "GATE": [
+          [
+            "ring16x32",
+            512
+          ],
+          [
+            "hash_state8x32",
+            256
+          ],
+          [
+            "work_words12x64",
+            768
+          ],
+          [
+            "staged_resident",
+            387
+          ]
+        ],
+        "OTHER": [
+          [
+            "work_words16x64",
+            1024
+          ]
+        ]
+      },
+      "scope": "phase overlays, no simultaneous layouts; SSA INPUT actual allocation 10 words inherited. GATE/AGE/ISA concrete register allocation and exact packed access still to prove at implementation."
+    },
+    "arithmetic_bound": "Original selected n<=4103061439; widened carry<=2^32 by induction. Conservative interval of full branchless lowering incl unused encoding variants max12879010303<2^34. All generated indexed accesses initialized/in-range. Proof is static, not runtime equivalence of compiled candidate.",
+    "design_bounds": {
+      "gate_envelope": 4660,
+      "scope": "design reservation and conservative named recipe budget, not executable nonINPUT cost or measured performance; caps redistributed, no increased W or C. SHA ring 16 words, static round/index, ROTR32/ADD32 mod2^32, <=64-bit words, digest modulo 64-bit. Explicit controller/packed access/actual gate microprogram allocation and cost proof OPEN.",
+      "sha48_arithmetic_ops": 3889,
+      "sha48_controller_remaining": 2255,
+      "sha48_scope": "literal allocated arithmetic program incl digest and residues, not controller proof; old 4660 estimate retained only as v0.3 historical envelope"
+    }
+  },
+  "lifecycle": {
+    "FREE": "canonical CLEAR, retain monotone epoch; payload HOLE, other metadata zero",
+    "PENDING": "allocated, holes initially; child absent; unique reciprocal owner LIVE/STOPPED; only owner child WRITE permitted; no input or instruction",
+    "LIVE": "all trits present; INPUT then at most one ISA unit if in original active mask and still LIVE at slot entry",
+    "STOPPED": "a committed actual changed program trit (address48..91) of a STOPPED resident by GATE or ordinary authorized WRITE -> same transaction LIVE,fault0, pc unchanged in 0..10 (pc mod11 is identity); preserve age, epoch, other control and material except write; pending never resumes; live unchanged; content-only or same-value program writes never resume.",
+    "alloc": "Scan first FREE slot with occupied_at_start_mask=0 and epoch<4294967295. If current child PENDING or no eligible FREE slot, reject hold PC. Otherwise create pending canonical blank, increment epoch, r0=r1=p0=p1=pc=0, fault=0, parent=actor handle, child absent; actor child updated; circular PC advance. Pending ownership is unique and reciprocal with actor.child. Reject future handle representations at initialization; first eligible free epoch increment cannot revive old refs. born_tick=t; fixed age applies to pending.",
+    "seal": "Current child PENDING and parent handle equals actor handle and all 92 trits present -> LIVE, circular PC advance; resolving LIVE/STOPPED child -> no-op circular PC advance; otherwise fault. First SEAL sets born_tick=t; reseal leaves age.",
+    "halt": "op5 arg0: if resolving child LIVE/STOPPED, release actor using CLEAR; otherwise STOPPED retaining pc; pending owner can remain stopped until material change or AGE. No immediate target-driven reclaim.",
+    "release": "op5 arg1: if current child PENDING refuse, hold PC; otherwise CLEAR retains epoch and clears other fields incl born_tick; descendant parent handles become stale, never rebound.",
+    "fault": "on illegal operand/address/HOLE write/invalid fetch: STOPPED fault=1, no target mutation, PC unchanged; physical work charged",
+    "schedule": "ADMIT valid scalar or ABSENT -> SNAPSHOT -> INPUT -> AGE -> GATE -> ISA -> FINISH -> ADMIT; EOF/invalid/cursor limit at ADMIT -> TERMINAL. Snapshot original masks; INPUT original active (ABSENT metered skip); AGE original occupied; GATE original active still live/stopped; ISA original active still LIVE; ascending each; no reuse original occupied until next tick; newly sealed not eligible. All ordinary success advance circular; no sentinel."
+  },
+  "open": [
+    "D03 v1.1 full review; D01/D02 open environment amendment review; D04 v0.4 independent review",
+    "nonINPUT complete controller/AGE/ISA concrete microprograms, packed access, metering/atomic publication, full Q",
+    "D05/D09 exact word-tape serialization and actual runtime parity",
+    "original blank founder natural first birth, old effective production compatibility and complete gate-compatible joint path",
+    "D06/D07 matched absence and gate-dependence tests not authorized; no endogenous world or 9b/10 claim",
+    "finite bounded profile; scalable frozen supply/representation family for stage10"
+  ],
+  "gate": {
+    "id": "G-SHA48",
+    "source": "S27",
+    "prestate": "original active mask and current status LIVE or STOPPED, after all original input updates and AGE; no pending/free; at most one per original active slot in ascending slot order; all gate units before any ISA",
+    "hash": "SHA256 of exactly 48 bytes, one byte per trit in order, not ASCII digits, padding length384 bits, single block",
+    "trigger": "big_endian_u64(digest[0:8]) % 27 == 0",
+    "address": "big_endian_u64(digest[8:16]) % 92",
+    "value": "big_endian_u64(digest[16:24]) % 3",
+    "commit": "unconditional generic write on trigger to addressed existing trit; no target check, veto, goal, history log, PC condition or score. Same value is attempted write but not a change; program or content address allowed. Only actual change of program invokes common revival rule for STOPPED. No change to other registers, pointer, ownership, age; no extra ISA slot.",
+    "comparison": "exact local digest/trigger/address/value inheritance, not old wrapper/veto/lease or trajectory equivalence; SHA fixed as physical transform, not random source; no probability guarantee"
+  },
+  "ownership": "parent/child are allocation handles only, not scientific roles; no target UID/role/score or external audit labels in dynamics",
+  "trace_rows": 434,
+  "instruction_semantics": {
+    "common": "At eligible ISA slot fetch actual four present trits at 48+4*pc; decode op=3a+b,arg=3c+d. Resolve address, peer, value and guard from canonical pre-slot state, copy unique records before stage; alias merge then atomic publish, clear, meter and scheduler advance. All successful instructions requiring normal advance use (pc+1)%11; ALLOC/RELEASE refusal holds PC; HALT STOPPED retains PC, release CLEAR; BRANCH/JUMP relative; fault preserves material/control except STOPPED/fault1. PC in 0..10, pointers0..91; no sentinel11/92. BRANCH on HOLE false. Skip/refusal/fault always advances scheduler cursor. Actual controller implementation pending.",
+    "READ": "R source pointer register: self or live/stopped peer; address 0..91; reads actual payload, destination reg; no pending read; missing endpoint or bad ptr faults",
+    "MIX": "r1=(r0+r1) mod3; either HOLE faults; r0 unchanged",
+    "WRITE": "W target pointer register: self or live/stopped peer or resolving child (pending only if its parent matches actor; live/stopped child allowed); ptr 0..91, reg trit; ordinary content/program write; same-value write real event; no access via stale handle After valid changed program write to STOPPED target, common revival in same transaction; no new slot.",
+    "NEXT0": "p0=(p0+1)%92; pc=(pc+1)%11; registers unchanged",
+    "NEXT1": "p1=(p1+1)%92; pc=(pc+1)%11; registers unchanged",
+    "SET0": "content[0:5] little-endian base3 modulo92",
+    "SET1": "content[7:12] little-endian base3 modulo92",
+    "ZERO0": "p0=0",
+    "ZERO1": "p1=0",
+    "COPY10": "p0=p1",
+    "COPY01": "p1=p0",
+    "SWAP": "swap p0,p1",
+    "LOAD": "arg0..7 read actual self payload[address=arg] into r0; arg8 read actual self payload[p0] into r0; not literal constant loading; normal circular PC advance",
+    "BRANCH": "r0==0 -> pc=(pc+1+arg)%11; otherwise pc=(pc+1)%11, including HOLE",
+    "JUMP": "pc=(pc+1+arg)%11",
+    "ILLEGAL": "fault",
+    "INPUT": "ADMIT valid scalar including U+0000; identical v0.2 allocated widened INPUT kernel, first48 only; ADMIT valid ABSENT token; INPUT phase per original active slot charges eligibility check and skip, all 48 content trits unchanged by INPUT; no call to widened kernel; AGE,GATE,ISA,FINISH still run under identical caps and schedule. No implicit prior scalar, NUL, blank, random character or externally injected program.",
+    "end": "ADMIT grants W before charged checks, validates tick/length and token. Length exhausted is terminal, distinct from ABSENT. A profile intending an absence suffix supplies an explicit fixed sequence of ABSENT words within a declared horizon; no automatic EOF extension or adaptive intervention. Other 21-bit tokens invalid; reject/terminal as frozen protocol, no INPUT or ISA Valid scalar or ABSENT stored and phase SNAPSHOT. input_scalar field retains 21 bits but name means admitted token; ADMIT/FINISH/TERMINAL canonical placeholder 0 with no semantic input outside admitted phases; phase disambiguates. tick_cursor indexes fixed array of 21-bit words. Scalar-only §200 original tape converted bijectively from Unicode scalar sequence; original raw SHA retained; token sequence hash/serializer frozen at D05/D09, no altered old tape. ABSENT must not be encoded as UTF8 scalar. FINISH charges cleanup, clears token/masks/cursor/scratch, advances tick, expires unused credit, phase ADMIT. Terminal admission no tick increment."
+  },
+  "initialization": {
+    "capacity": "C=3, ttl40000 and exact original tape SHA/scalar count68488 independently recomputed from §200 raw. Independent candidate, not restored original machine. D05/D09 freeze actual initialization serializer and exact tape.",
+    "slots": "Exact §200 original founder content and zero program from verified raw, LIVE epoch1, born_tick0, pc=p0=r0=0, p1=r1=0, absent handles, fault0; remaining FREE epoch0, canonical CLEAR; full old pool history is not migrated into new physical profile.",
+    "boundary": "phase ADMIT, tick0, masks/scratch/work/terminal=0, input_scalar=0 placeholder; fixed immutable word tape/length and profile identity; original scalar sequence fixed; no semantic scalar outside admitted phases",
+    "reject": "Invalid founder or future-epoch/ownership/mask representation or missing exact manifest rejects integration before runtime; no run or physical terminal fabricated. Reject v0.3 sentinel pc11/p92 in v0.4 migration; original founder is within domain."
+  },
+  "legal_domain": {
+    "Q1": "FREE canonical all HOLE with zero metadata except epoch. PENDING may have holes and no child. LIVE/STOPPED full. Only legal material WRITE can fill a hole or modify a trit; input results 48 trits; seal checks all 92 before commit; release canonicalizes. AGE uses CLEAR on all expired slots and any still-owned pending.",
+    "Q2": "Every present handle nonfuture: 1<=h.epoch<=slot[h.slot].epoch, h.slot<C. Epoch increments only on ALLOC, never wraps. Resolve iff nonFREE and equal epoch. PENDING unique owner LIVE/STOPPED, reciprocal owner.child, no child of its own; any resolving child handle to PENDING is its owner. ALLOC refuses existing pending; release refuses pending ownership; seal removes pending obligation. Stale handles remain stale after future reuse. Fault changes only actor status/fault. PC 0..10 and both pointers0..91; no sentinels. Absent handle has all bits zero. Pending status has absent child; all resolving child handles to pending must be reciprocal. No future handle fabrication, including initial/migrated checkpoint. Occupied born_tick<=tick_cursor; CLEAR can delete pending only or owner and reciprocal pending atomically; no future handle, no epoch wrap. REVIVE only STOPPED->LIVE and pc unchanged/fault0, ownership unchanged.",
+    "Q3": "No role table or cached resolved pointer; pre-slot content/handle resolve actual endpoint. A peer slot number is a position selector, deliberately not a persistent identity; self/peer alias uses one staged record and coalesces pc and material updates. If actor==target, never publish two stale copies. All reads pre-slot, merged writes committed once. All success/failure guards read canonical prestate; no event-based query. Resolve before staging; merge all actor-target aliases. GATE uses actual post-INPUT/AGE content, fixed digest mapping, writes canonical trit; actual program changed triggers same-transaction revival.",
+    "Q4": "Reserved slot count fixed; U derived, one ALLOC increases by1, ordinary release decreases by1, AGE cascade decreases by2, guards ensure nonnegative. Scratch bounded and cleared at boundaries; work capped and counted; physical bit model excludes observer-only streams. ADMIT grants work before checks, FINISH expires only after all charged actions; no unaffordable legal admission. No state claiming a physical cost violation from a failed host implementation. New slot bitwidth387, phase-exclusive scratch; cost caps redistributed, W unchanged; no dynamic capacity change. Content absence does not affect fixed W or grant free work; material and energy/compute remain separate.",
+    "Q5": "All physical read sources canonical fields, fixed table or immutable external validated word array/length, no logs/score/UID labels. Full boundary state and fixed residual word tape determine next transition conditional on actual implementation. ABSENT is typed no-content, not scalar; original tape raw identity retained, token serializer D05/D09. No hidden external search or free history.",
+    "Q6": "ADMIT valid scalar or ABSENT -> SNAPSHOT -> INPUT -> AGE -> GATE -> ISA -> FINISH -> ADMIT or terminal admission. INPUT absent branch preserves first48 and charges check/skip; no other phase skipped by absence. Both original masks unchanged until FINISH; original occupied cannot be reused same tick; original active still occupied for gate/ISA checked before processing. Revival does not grant extra slots. Slot cursor advances once for every phase unit incl skip/refusal/fault. All commits scratch zero; expired owner+pending atomic; terminal admission no subsequent phase; input cursor unchanged on terminal."
+  },
+  "terminal_codes": {
+    "RUNNING": 0,
+    "EOF": 1,
+    "INVALID_INPUT": 2,
+    "CURSOR_LIMIT": 3,
+    "RESERVED_IMPLEMENTATION_FAILURE_NOT_PHYSICAL": 4,
+    "RESERVED_INVALID_INITIAL_STATE_NOT_PHYSICAL": 5
+  },
+  "resources": {
+    "reserved_bits": "387*C+2665 (C=3:3826 bits); includes preallocated slots and phase-overlay scratch",
+    "occupied_slot_units": "U=# non-FREE, F=C-U; ALLOC+1, ordinary CLEAR-1, AGE owner+pending atomic CLEAR-2 where applicable; all finite.",
+    "work": "4096+16384*C per admission; revised caps; same unit and supply as v0.2",
+    "supply": "fixed word tape permitting ABSENT and separate fixed W supply per admission; no in-run capacity change"
+  },
+  "prior_design_input_commit": "251dfd17441805a9e39f40a81d09a4718e771fc9",
+  "companion_microprogram": {
+    "path": "design/D04_MICROPROGRAM_CONTRACT.json",
+    "blob": "5776cf95941466cc0756a1f049eb2acc02afcfea",
+    "scope": "immutable v0.2 INPUT microprogram and old recipe certificates; historical verifier uses fixed v0.2 architecture, not v0.3 nonINPUT",
+    "prior_architecture_blob": "3102559d76d6f3def81ba3e2c25d84e35c4e3f38",
+    "v03_companion": "design/D04_GENERATION_LIFECYCLE_CONTRACT.json"
+  },
+  "revival": {
+    "trigger": "a committed actual changed program trit (address48..91) of a STOPPED resident by GATE or ordinary authorized WRITE",
+    "action": "same transaction LIVE,fault0, pc unchanged in 0..10 (pc mod11 is identity); preserve age, epoch, other control and material except write",
+    "schedule": "GATE revival before all ISA; ISA revival of original active resident can execute this tick only if its slot has not passed, at most one. Newly sealed pending remains outside original active mask. No retry or extra slot.",
+    "difference": "frozen MutationRevivalPool handles changed gate program; extension to any legitimate program WRITE is a declared design choice, not historical proof"
+  },
+  "lifetime": {
+    "ttl": 40000,
+    "source": "S29 and actual S36/S38 opening",
+    "field": "born_tick unsigned64 (birth of resident or pending allocation)",
+    "init": "founder born_tick=0; ALLOC born_tick=t; SEAL pending->LIVE resets born_tick=t; RESEAL does not reset; revival or WRITE does not reset; FREE born_tick=0",
+    "age": "after INPUT before GATE, original occupied slots in ascending order, if still nonFREE and t-born_tick>=40000, expire. Check born_tick<=t before subtract. If expiring owner has resolving reciprocal PENDING child, atomically expire both; if pending independently expires, owner.child remains stale nonfuture. No cascade through LIVE/STOPPED descendants, no orphan pending. Canonical CLEAR primitive for all release paths. Skip already cleared slot; original occupied mask prevents same-tick reuse.",
+    "scope": "uniform fixed resident age; old FairPool removes per-node without explicit reciprocal pending cascade. Cascade new design; no immortal stopped pair, but machine may die, lose roles or fail to produce. Finite epoch/clock limits remain.",
+    "bound": "conditional on continuing admitted ticks without terminal, any STOPPED owner+PENDING pair without revival/seal/other release loses owner (and any still owned pending) no later than owner born_tick+40000 AGE. Not a guarantee of surviving actor, available input, new birth or natural accumulation."
+  },
+  "commit": {
+    "sequence": "guard and resolve canonical prestate -> copy relevant unique records -> stage updates -> merge aliases -> publish ordered writes atomically at boundary -> clear scratch -> charge/cursor transition; all guards and clear cost included in respective phase cap. No copy after staged edits. Failure rejects current commit; implementation crash not physical terminal.",
+    "release_primitive": "CLEAR retains epoch, all other fields canonical zero except payload all HOLE; INIT sets all fields explicitly, ALLOC sets born_tick=t, SEAL resets, HALT release and RELEASE use CLEAR, AGE owner+pending uses same primitive on each distinct slot."
+  },
+  "companion_generation": {
+    "path": "design/D04_GENERATION_LIFECYCLE_CONTRACT.json",
+    "previous_v03_blob": "26b6e817ab12ebdfa592566c0f334a8bc2c3b32b",
+    "previous_v03_commit": "d46f326745485d96c00edda40ea9a930fef2087a",
+    "scope": "current v0.4 environment/control overlay and unchanged generation/lifecycle"
+  },
+  "companion_environment": {
+    "path": "design/D04_ENVIRONMENT_CONTROL_CONTRACT.json",
+    "scope": "normative v0.4 input/control specifics",
+    "amendment_blob": "f1ca67e124ef40c7959144d842d980c3e0f83c1a"
+  },
+  "companion_sha48": {
+    "path": "design/D04_SHA48_MICROPROGRAM.json",
+    "blob": "a3bce08ebba43032018ed4b8e6aaf4c294d349bc",
+    "scope": "actual arithmetic microprogram, no machine transition"
+  }
+}

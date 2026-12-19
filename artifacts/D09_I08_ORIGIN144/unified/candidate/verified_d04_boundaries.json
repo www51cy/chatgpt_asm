@@ -1,0 +1,27 @@
+{
+  "admissions": 1944,
+  "snapshots": 118584,
+  "finishes": 5832,
+  "totals": {
+    "valid": 972,
+    "eof": 243,
+    "invalid": 486,
+    "cursor": 243
+  },
+  "max": {
+    "ADMIT": 13,
+    "SNAPSHOT": 12,
+    "FINISH": 47
+  },
+  "terminalPriority": [
+    "CURSOR_LIMIT",
+    "EOF",
+    "INVALID_INPUT",
+    "VALID"
+  ],
+  "finish": "retain admitted token at entry; clear token/masks/cursor/scratch and advance tick on atomic exit; expire unused credit",
+  "scope": "logical boundary reference, CLASSIFY and addressed mask store are bounded semantic operations not yet fully lowered; terminal expiry and pre-debit checks require explicit controller refinement; no actual runtime, physical atomicity or full Q",
+  "machine_steps": 0,
+  "restore": 0,
+  "fetch_instruction": 0
+}

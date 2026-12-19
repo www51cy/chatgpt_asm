@@ -1,0 +1,731 @@
+{
+  "format": "asm-d04-system-acceptance/1",
+  "input": "fb479fff4b86d39126bc278fe2c0c4c6109bb46d",
+  "fixed_engine": "268a448263b85f8d73541653824f50b371a14f4360fbbb8992aa24319a408cc0",
+  "status": "DESIGN_INTEGRATED_NOT_ACCEPTED",
+  "interpretation": "baseline denotes design or evidence class, not per-row PASS. All listed gates remain open or not reached; no natural authorization. Q rows not part of original R/P/M/A cross-reference graph. G1–G6 are design acceptance obligations; I/S not prerequisites for declaring design specified, but are later implementation and scientific gates.",
+  "gates": {
+    "G1": {
+      "stage": "DESIGN",
+      "state": "OPEN",
+      "obligation": "独立复审开放环境增补；完整Unicode、ABSENT/EOF/非法、资源/内容分离。原D01/D02基线已接受，增补不自动继承PASS。 A已核验实际tape及ROM准入全21位词域、INPUT分支与原词带派生件；D独立审查仍OPEN。",
+      "evidence": [
+        "design/D01_D02_OPEN_ENVIRONMENT_AMENDMENT.md",
+        "science/D01_D02_DESIGN/REVIEW_V12_V11.md",
+        "design/verified_d04_v04.json",
+        "design/D04_ENVIRONMENT_BOUNDARY_RECHECK.md",
+        "design/verified_d04_environment_boundary.json"
+      ]
+    },
+    "G2": {
+      "stage": "DESIGN",
+      "state": "OPEN",
+      "obligation": "D03 v1.1六项定向修订完整独立复审；T1固定词带域，T2条件前缀，T3-R保持角色，T4合法纤维，T5有限性。 A复算15+21项；已修正T3-R夹具收据/角色键碰撞及跨轮重复收据，D须复审新Blob与证书真实来源。",
+      "evidence": [
+        "design/D03_AUDIT_RESPONSE.md",
+        "science/D03_MATHEMATICS/AUDIT.md",
+        "design/verified_d03_revision.json",
+        "design/D03_GATE_RECHECK.md"
+      ]
+    },
+    "G3": {
+      "stage": "DESIGN",
+      "state": "OPEN",
+      "obligation": "固定268a4482全微程序计价、临时活跃状态、完整读写闭包、Q1—Q6具体精化与合法初态归纳独立复审；明确逻辑动作成本非宿主实际指令成本。 A已复算7375位置静态成本，仍非独立全路径归纳。 A已形成条件信用后缀归纳、148230接续边界及2203旧归档转移的只读Q/净写核验；剩余全路径微动作精化、临时存活及实际读者闭包，D复审。 A已完成7375位置条件位定义/存活静态验证；ISA粗图119疑点经21705抽象状态细分消除；GATE尾3位投影写支配读。剩余动态地址域、值级精化、控制字30/31、完整读者图及D独立成本/Q复审。 D04 §8明确六逻辑视图及端口/有限边界，实际精化义务不变。",
+      "evidence": [
+        "design/D04_WORD.md",
+        "design/d04_word.js",
+        "design/d04_word_guard.js",
+        "design/verified_d04_word.json",
+        "science/D04_ARCHITECTURE/REVIEW_ORIGIN_INHERITANCE.md",
+        "design/D04_CREDIT_CLOSURE.md",
+        "design/verified_d04_credit_closure.json",
+        "design/D04_SCRATCH_FLOW.md",
+        "design/verified_d04_scratch_flow.json",
+        "design/D04_CURRENT_SPEC.md"
+      ]
+    },
+    "G4": {
+      "stage": "DESIGN",
+      "state": "OPEN",
+      "obligation": "D05双确认水位及兼容接续合同已形成，有限段级模型通过；独立审查完整接口、信任/恢复及因果输出义务，在线实施和真实故障测试留I1/I2。 首版D05 §6具体化单writer、一个在途未确认单元、typed接口、兼容恢复与观察输出；设计独立审查待。 D05 §7原事件与微动作观察原件分离、覆盖/去重/完整状态接口待审。 A整体审查补齐D05 §8权威事务/回执取回/归档重叠/必需观察策略，D独立审查待。",
+      "evidence": [
+        "design/D04_ORIGIN.md",
+        "design/D04_WORD_JOURNAL.md",
+        "design/D04_STREAM_ARCHIVE.md",
+        "design/D04_VERSION_EDGES.md",
+        "design/D05_INTERFACE.md",
+        "design/verified_d05_interface.json"
+      ]
+    },
+    "G5": {
+      "stage": "DESIGN",
+      "state": "OPEN",
+      "obligation": "D06/D07验收设计独立审查：冻结候选、合法自然实验与匹配反事实、角色发现/验证分离、保持及递归证书、资源和终止口径；具体自然运行另行授权。 收据唯一键必须绑定真实原始事件及身份；角色证明键隔离，跨轮重复原始收据不得计作新增消费。 PRESENT/ABSENT固定供给规则相同，不要求实际耗费相同；真实资源中介与外部中断分账。 D06/D07与D05认证事件、Coverage及生产/角色/扩张结果结构明确对接；不改变自然或因果判据。 D06/D07明确完整生产与组织/递归分层，首版声明连续提交边界、细域另证，待D审查。 现行可信ADMIT入口的ArmSpec及同词带绝对tick匹配对照细化，合法性与科学义务不减。",
+      "evidence": [
+        "design/D01_REQUIREMENTS.md",
+        "design/D03_MATHEMATICS.md",
+        "design/D06_D07_ACCEPTANCE_DESIGN.md",
+        "design/D03_GATE_RECHECK.md"
+      ]
+    },
+    "G6": {
+      "stage": "DESIGN",
+      "state": "OPEN",
+      "obligation": "D08最终追溯与整合独立验收，来源及适用边界；当前索引不是230节独立审计，保留历史缺档；D09实施清单绑定冻结候选及验证。 D08追加D05—D09本轮11项选择的固定Blob、实现责任及验收映射；D09集成草案细化。 39项R/P/M跨层分配及实现责任已形成，非独立验收。 A完成送审收口，D09 §8具体装配与四交付验收待独立整体审查。",
+      "evidence": [
+        "design/D08_EVIDENCE_INDEX.md",
+        "design/D08_D04_DECISIONS.csv",
+        "design/verified_d04_system_acceptance.json",
+        "design/D08_D05_D09_DECISIONS.csv",
+        "design/D09_INTEGRATION_DESIGN.md",
+        "design/D08_SYSTEM_ALLOCATION.csv"
+      ]
+    },
+    "I1": {
+      "stage": "IMPLEMENTATION",
+      "state": "OPEN",
+      "obligation": "D09实现D05在线可信段确认、原单元日志接续、合法状态Q校验/恢复、崩溃注入及可用磁盘/RAM/时间；不以离线样本当全带或掉电证明。 首版按D05 §6部署独立持久权威、串行提交及兼容全前缀恢复；实际测试未开始。 D05 §8具体权威部署/事务、历史回执、归档恢复与真实资源/故障验收待实施。",
+      "evidence": [
+        "design/D04_STREAM_ARCHIVE.md",
+        "design/D04_WORD_JOURNAL.md",
+        "design/D05_INTERFACE.md",
+        "design/D09_INTEGRATION_DESIGN.md"
+      ]
+    },
+    "I2": {
+      "stage": "IMPLEMENTATION",
+      "state": "OPEN",
+      "obligation": "固定候选完整实现及回归、观察非干扰、真实全态恢复、原始输入及资源预算；独立前检。详细设计冻结不自动批准运行。 按D09 §6实现八逻辑模块、D05证据Coverage及D06/D07消费；实际符合性仍待。 D05 §7真实访问观察、CSV/矩阵及对应去重需实际实现并非干扰验证。 真实REQUIRED观察及ArmSpec合法ADMIT入口、非干扰与差分回归待实施。",
+      "evidence": [
+        "design/D04_WORD.md",
+        "design/D04_ORIGIN.md",
+        "design/D04_VERSION_EDGES.md",
+        "design/D09_INTEGRATION_DESIGN.md",
+        "design/D06_D07_ACCEPTANCE_DESIGN.md",
+        "design/D05_INTERFACE.md"
+      ]
+    },
+    "S1": {
+      "stage": "SCIENCE",
+      "state": "NOT_REACHED",
+      "obligation": "从单创始体原始开局形成空分配—92格交付—封存—实际消费—后继生产，证明内生来源；旧§200 14出生不是新机器阈值。",
+      "evidence": [
+        "design/verified_d04_inheritance.json",
+        "design/version_edges/edges.json",
+        "design/verified_d04_system_acceptance.json"
+      ]
+    },
+    "S2": {
+      "stage": "SCIENCE",
+      "state": "OPEN",
+      "obligation": "在冻结角色域、合法匹配背景及共同路径验证保持、共同生产和新形成，63/68联合阴性不能升级。",
+      "evidence": [
+        "design/d04_consumption.csv",
+        "design/D04_VERSION_EDGES.md",
+        "design/D03_MATHEMATICS.md"
+      ]
+    },
+    "S3": {
+      "stage": "SCIENCE",
+      "state": "NOT_REACHED",
+      "obligation": "同一固定物理自然历史连续两次严格保持型有效扩张；预注册多环境扩展仅有限开放证据。",
+      "evidence": [
+        "design/D03_MATHEMATICS.md",
+        "design/D01_D02_OPEN_ENVIRONMENT_AMENDMENT.md"
+      ]
+    }
+  },
+  "rows": [
+    {
+      "id": "R01",
+      "name": "固定元法则",
+      "baseline": "ACCEPTED_BASELINE_R02_R14_AMENDED",
+      "gates": [
+        "G3",
+        "I2"
+      ]
+    },
+    {
+      "id": "R02",
+      "name": "开放环境与资源输入",
+      "baseline": "ACCEPTED_BASELINE_R02_R14_AMENDED",
+      "gates": [
+        "G1",
+        "G3",
+        "G4",
+        "I2"
+      ]
+    },
+    {
+      "id": "R03",
+      "name": "最小开局与非预装功能终点",
+      "baseline": "ACCEPTED_BASELINE_R02_R14_AMENDED",
+      "gates": [
+        "G3",
+        "G5",
+        "S1"
+      ]
+    },
+    {
+      "id": "R04",
+      "name": "规则等于内容",
+      "baseline": "ACCEPTED_BASELINE_R02_R14_AMENDED",
+      "gates": [
+        "G3",
+        "S1"
+      ]
+    },
+    {
+      "id": "R05",
+      "name": "历史进入未来加工",
+      "baseline": "ACCEPTED_BASELINE_R02_R14_AMENDED",
+      "gates": [
+        "G2",
+        "G4",
+        "S2"
+      ]
+    },
+    {
+      "id": "R06",
+      "name": "完整未来有效状态",
+      "baseline": "ACCEPTED_BASELINE_R02_R14_AMENDED",
+      "gates": [
+        "G2",
+        "G3",
+        "G4",
+        "I1"
+      ]
+    },
+    {
+      "id": "R07",
+      "name": "有限物理约束与资源循环",
+      "baseline": "ACCEPTED_BASELINE_R02_R14_AMENDED",
+      "gates": [
+        "G3",
+        "I2"
+      ]
+    },
+    {
+      "id": "R08",
+      "name": "自然形成有效加工组织",
+      "baseline": "ACCEPTED_BASELINE_R02_R14_AMENDED",
+      "gates": [
+        "G5",
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "id": "R09",
+      "name": "有效贡献保持与可变载体",
+      "baseline": "ACCEPTED_BASELINE_R02_R14_AMENDED",
+      "gates": [
+        "G2",
+        "G5",
+        "S2"
+      ]
+    },
+    {
+      "id": "R10",
+      "name": "自然传递与后继组织",
+      "baseline": "ACCEPTED_BASELINE_R02_R14_AMENDED",
+      "gates": [
+        "G3",
+        "G5",
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "id": "R11",
+      "name": "有效机制复用与重组",
+      "baseline": "ACCEPTED_BASELINE_R02_R14_AMENDED",
+      "gates": [
+        "G2",
+        "G5",
+        "S2"
+      ]
+    },
+    {
+      "id": "R12",
+      "name": "历史改变后继生成条件",
+      "baseline": "ACCEPTED_BASELINE_R02_R14_AMENDED",
+      "gates": [
+        "G2",
+        "G5",
+        "S2"
+      ]
+    },
+    {
+      "id": "R13",
+      "name": "持续递归积累",
+      "baseline": "ACCEPTED_BASELINE_R02_R14_AMENDED",
+      "gates": [
+        "G2",
+        "G5",
+        "S3"
+      ]
+    },
+    {
+      "id": "R14",
+      "name": "开放进化",
+      "baseline": "ACCEPTED_BASELINE_R02_R14_AMENDED",
+      "gates": [
+        "G1",
+        "G2",
+        "G5",
+        "S3"
+      ]
+    },
+    {
+      "id": "R15",
+      "name": "真实可观察、可复算计算",
+      "baseline": "ACCEPTED_BASELINE_R02_R14_AMENDED",
+      "gates": [
+        "G4",
+        "I1",
+        "I2"
+      ]
+    },
+    {
+      "id": "R16",
+      "name": "证据分级与可证伪比较",
+      "baseline": "ACCEPTED_BASELINE_R02_R14_AMENDED",
+      "gates": [
+        "G2",
+        "G5",
+        "G6"
+      ]
+    },
+    {
+      "id": "R17",
+      "name": "继承性实现与版本边界",
+      "baseline": "ACCEPTED_BASELINE_R02_R14_AMENDED",
+      "gates": [
+        "G6",
+        "I2"
+      ]
+    },
+    {
+      "id": "P01",
+      "name": "物质与空缺",
+      "baseline": "ACCEPTED_BASELINE_ENVIRONMENT_AMENDED",
+      "gates": [
+        "G3"
+      ]
+    },
+    {
+      "id": "P02",
+      "name": "完整宽字符输入",
+      "baseline": "ACCEPTED_BASELINE_ENVIRONMENT_AMENDED",
+      "gates": [
+        "G1",
+        "G3"
+      ]
+    },
+    {
+      "id": "P03",
+      "name": "固定相互作用与动态规则",
+      "baseline": "ACCEPTED_BASELINE_ENVIRONMENT_AMENDED",
+      "gates": [
+        "G3",
+        "S1"
+      ]
+    },
+    {
+      "id": "P04",
+      "name": "状态与历史闭包",
+      "baseline": "ACCEPTED_BASELINE_ENVIRONMENT_AMENDED",
+      "gates": [
+        "G2",
+        "G3",
+        "G4"
+      ]
+    },
+    {
+      "id": "P05",
+      "name": "时间与合法转移",
+      "baseline": "ACCEPTED_BASELINE_ENVIRONMENT_AMENDED",
+      "gates": [
+        "G3"
+      ]
+    },
+    {
+      "id": "P06",
+      "name": "真实材料与控制通道",
+      "baseline": "ACCEPTED_BASELINE_ENVIRONMENT_AMENDED",
+      "gates": [
+        "G3",
+        "S2"
+      ]
+    },
+    {
+      "id": "P07",
+      "name": "有限物理资源",
+      "baseline": "ACCEPTED_BASELINE_ENVIRONMENT_AMENDED",
+      "gates": [
+        "G3",
+        "I2"
+      ]
+    },
+    {
+      "id": "P08",
+      "name": "关系载体与生命周期",
+      "baseline": "ACCEPTED_BASELINE_ENVIRONMENT_AMENDED",
+      "gates": [
+        "G3",
+        "G5",
+        "S2"
+      ]
+    },
+    {
+      "id": "P09",
+      "name": "组织边界与自然传递",
+      "baseline": "ACCEPTED_BASELINE_ENVIRONMENT_AMENDED",
+      "gates": [
+        "G5",
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "id": "P10",
+      "name": "开局与环境隔离",
+      "baseline": "ACCEPTED_BASELINE_ENVIRONMENT_AMENDED",
+      "gates": [
+        "G1",
+        "G3",
+        "G5"
+      ]
+    },
+    {
+      "id": "P11",
+      "name": "开放性与有限性",
+      "baseline": "ACCEPTED_BASELINE_ENVIRONMENT_AMENDED",
+      "gates": [
+        "G1",
+        "G2",
+        "G5",
+        "S3"
+      ]
+    },
+    {
+      "id": "P12",
+      "name": "可观察与可复算",
+      "baseline": "ACCEPTED_BASELINE_ENVIRONMENT_AMENDED",
+      "gates": [
+        "G4",
+        "I1",
+        "I2"
+      ]
+    },
+    {
+      "id": "M01",
+      "name": "完整状态与有序阶段",
+      "baseline": "CONDITIONAL_MATH_PENDING_D_REVIEW",
+      "gates": [
+        "G2",
+        "G3"
+      ]
+    },
+    {
+      "id": "M02",
+      "name": "宽字符完整分离",
+      "baseline": "CONDITIONAL_MATH_PENDING_D_REVIEW",
+      "gates": [
+        "G1",
+        "G2",
+        "G3"
+      ]
+    },
+    {
+      "id": "M03",
+      "name": "非线性差分与版本",
+      "baseline": "CONDITIONAL_MATH_PENDING_D_REVIEW",
+      "gates": [
+        "G2",
+        "G4"
+      ]
+    },
+    {
+      "id": "M04",
+      "name": "未来充分商与残余语言",
+      "baseline": "CONDITIONAL_MATH_PENDING_D_REVIEW",
+      "gates": [
+        "G2",
+        "G3",
+        "G4"
+      ]
+    },
+    {
+      "id": "M05",
+      "name": "资源守恒、前缀与共享组织",
+      "baseline": "CONDITIONAL_MATH_PENDING_D_REVIEW",
+      "gates": [
+        "G2",
+        "G3"
+      ]
+    },
+    {
+      "id": "M06",
+      "name": "联合可达与生成路径",
+      "baseline": "CONDITIONAL_MATH_PENDING_D_REVIEW",
+      "gates": [
+        "G2",
+        "G3",
+        "G5",
+        "S1"
+      ]
+    },
+    {
+      "id": "M07",
+      "name": "贡献保持与条件消失",
+      "baseline": "CONDITIONAL_MATH_PENDING_D_REVIEW",
+      "gates": [
+        "G2",
+        "G5",
+        "S2"
+      ]
+    },
+    {
+      "id": "M08",
+      "name": "保持纤维及新增自由度",
+      "baseline": "CONDITIONAL_MATH_PENDING_D_REVIEW",
+      "gates": [
+        "G2",
+        "G5",
+        "S2"
+      ]
+    },
+    {
+      "id": "M09",
+      "name": "形成因果、共同作用与递归",
+      "baseline": "CONDITIONAL_MATH_PENDING_D_REVIEW",
+      "gates": [
+        "G2",
+        "G5",
+        "S2",
+        "S3"
+      ]
+    },
+    {
+      "id": "M10",
+      "name": "有限性与证据分账",
+      "baseline": "CONDITIONAL_MATH_PENDING_D_REVIEW",
+      "gates": [
+        "G2",
+        "G5",
+        "S3"
+      ]
+    },
+    {
+      "id": "A01",
+      "name": "规范存储与引用",
+      "baseline": "FORMED_DESIGN_BOUNDED_EVIDENCE",
+      "gates": [
+        "G3"
+      ]
+    },
+    {
+      "id": "A02",
+      "name": "完整宽字符",
+      "baseline": "FORMED_DESIGN_BOUNDED_EVIDENCE",
+      "gates": [
+        "G1",
+        "G3"
+      ]
+    },
+    {
+      "id": "A03",
+      "name": "固定九类解码与通用端口",
+      "baseline": "FORMED_DESIGN_BOUNDED_EVIDENCE",
+      "gates": [
+        "G3",
+        "G5",
+        "S2"
+      ]
+    },
+    {
+      "id": "A04",
+      "name": "共享资源与生命周期",
+      "baseline": "FORMED_DESIGN_BOUNDED_EVIDENCE",
+      "gates": [
+        "G3"
+      ]
+    },
+    {
+      "id": "A05",
+      "name": "有界工作与环境",
+      "baseline": "FORMED_DESIGN_BOUNDED_EVIDENCE",
+      "gates": [
+        "G3"
+      ]
+    },
+    {
+      "id": "A06",
+      "name": "实际来源与历史",
+      "baseline": "FORMED_DESIGN_BOUNDED_EVIDENCE",
+      "gates": [
+        "G2",
+        "G4",
+        "S2"
+      ]
+    },
+    {
+      "id": "A07",
+      "name": "生成与保持纤维",
+      "baseline": "FORMED_DESIGN_BOUNDED_EVIDENCE",
+      "gates": [
+        "G2",
+        "G5",
+        "S2"
+      ]
+    },
+    {
+      "id": "A08",
+      "name": "观测和版本",
+      "baseline": "FORMED_DESIGN_BOUNDED_EVIDENCE",
+      "gates": [
+        "G4"
+      ]
+    },
+    {
+      "id": "A09",
+      "name": "候选比较与替代拒绝",
+      "baseline": "FORMED_DESIGN_BOUNDED_EVIDENCE",
+      "gates": [
+        "G6",
+        "G5",
+        "S3"
+      ]
+    },
+    {
+      "id": "A10",
+      "name": "宽字符有界微指令",
+      "baseline": "FORMED_DESIGN_BOUNDED_EVIDENCE",
+      "gates": [
+        "G3"
+      ]
+    },
+    {
+      "id": "A11",
+      "name": "合法引用与所有权",
+      "baseline": "FORMED_DESIGN_BOUNDED_EVIDENCE",
+      "gates": [
+        "G3"
+      ]
+    },
+    {
+      "id": "A12",
+      "name": "物理阶段与计费边界",
+      "baseline": "FORMED_DESIGN_BOUNDED_EVIDENCE",
+      "gates": [
+        "G3",
+        "G4"
+      ]
+    },
+    {
+      "id": "A13",
+      "name": "内生可执行材料生成",
+      "baseline": "FORMED_DESIGN_BOUNDED_EVIDENCE",
+      "gates": [
+        "G3",
+        "S1"
+      ]
+    },
+    {
+      "id": "A14",
+      "name": "生命循环与资源释放",
+      "baseline": "FORMED_DESIGN_BOUNDED_EVIDENCE",
+      "gates": [
+        "G3"
+      ]
+    },
+    {
+      "id": "A15",
+      "name": "生成生命周期有界工作与有序端口",
+      "baseline": "FORMED_DESIGN_BOUNDED_EVIDENCE",
+      "gates": [
+        "G3",
+        "G5",
+        "S1"
+      ]
+    },
+    {
+      "id": "A16",
+      "name": "可选内容输入与资源分账",
+      "baseline": "FORMED_DESIGN_BOUNDED_EVIDENCE",
+      "gates": [
+        "G1",
+        "G3"
+      ]
+    },
+    {
+      "id": "A17",
+      "name": "通用循环控制与程序内生决定路径",
+      "baseline": "FORMED_DESIGN_BOUNDED_EVIDENCE",
+      "gates": [
+        "G3"
+      ]
+    },
+    {
+      "id": "A18",
+      "name": "固定门SHA48逐条算术微程序",
+      "baseline": "FORMED_DESIGN_BOUNDED_EVIDENCE",
+      "gates": [
+        "G3"
+      ]
+    },
+    {
+      "id": "Q1",
+      "name": "Q1 现行合法域",
+      "baseline": "CONTRACT_AND_BOUNDED_REGRESSION",
+      "gates": [
+        "G3"
+      ]
+    },
+    {
+      "id": "Q2",
+      "name": "Q2 现行合法域",
+      "baseline": "CONTRACT_AND_BOUNDED_REGRESSION",
+      "gates": [
+        "G3"
+      ]
+    },
+    {
+      "id": "Q3",
+      "name": "Q3 现行合法域",
+      "baseline": "CONTRACT_AND_BOUNDED_REGRESSION",
+      "gates": [
+        "G3"
+      ]
+    },
+    {
+      "id": "Q4",
+      "name": "Q4 现行合法域",
+      "baseline": "CONTRACT_AND_BOUNDED_REGRESSION",
+      "gates": [
+        "G3"
+      ]
+    },
+    {
+      "id": "Q5",
+      "name": "Q5 现行合法域",
+      "baseline": "CONTRACT_AND_BOUNDED_REGRESSION",
+      "gates": [
+        "G2",
+        "G3",
+        "G4"
+      ]
+    },
+    {
+      "id": "Q6",
+      "name": "Q6 现行合法域",
+      "baseline": "CONTRACT_AND_BOUNDED_REGRESSION",
+      "gates": [
+        "G3"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,225 @@
+{
+  "runs": [
+    {
+      "run": "delivery-211",
+      "units": 187,
+      "compared": 51612,
+      "counts": {
+        "ROOT": 184,
+        "GATE_READ": 576,
+        "FETCH": 48,
+        "WRITE_ATTEMPT": 4,
+        "WRITE_COMMIT": 4,
+        "consumed_event_version": 4,
+        "READ": 1,
+        "sealed": 1,
+        "SEAL": 92,
+        "RELEASE": 92,
+        "ALLOC": 92,
+        "LOAD": 1
+      },
+      "sealed_fetch": [
+        {
+          "handle": [
+            1,
+            1
+          ],
+          "seal": 99,
+          "fetch": 117
+        }
+      ]
+    },
+    {
+      "run": "delivery-201",
+      "units": 187,
+      "compared": 51612,
+      "counts": {
+        "ROOT": 184,
+        "GATE_READ": 576,
+        "FETCH": 48,
+        "WRITE_ATTEMPT": 4,
+        "WRITE_COMMIT": 4,
+        "same_commit": 1,
+        "consumed_event_version": 3,
+        "READ": 1,
+        "sealed": 1,
+        "SEAL": 92,
+        "RELEASE": 92,
+        "ALLOC": 92,
+        "LOAD": 1
+      },
+      "sealed_fetch": [
+        {
+          "handle": [
+            1,
+            1
+          ],
+          "seal": 99,
+          "fetch": 117
+        }
+      ]
+    },
+    {
+      "run": "delivery-111",
+      "units": 187,
+      "compared": 51612,
+      "counts": {
+        "ROOT": 184,
+        "GATE_READ": 576,
+        "FETCH": 48,
+        "WRITE_ATTEMPT": 4,
+        "WRITE_COMMIT": 4,
+        "consumed_event_version": 4,
+        "READ": 1,
+        "sealed": 1,
+        "SEAL": 92,
+        "RELEASE": 92,
+        "ALLOC": 92
+      },
+      "sealed_fetch": [
+        {
+          "handle": [
+            1,
+            1
+          ],
+          "seal": 99,
+          "fetch": 117
+        }
+      ]
+    },
+    {
+      "run": "delivery-101",
+      "units": 187,
+      "compared": 51612,
+      "counts": {
+        "ROOT": 184,
+        "GATE_READ": 576,
+        "FETCH": 48,
+        "WRITE_ATTEMPT": 4,
+        "WRITE_COMMIT": 4,
+        "same_commit": 1,
+        "consumed_event_version": 3,
+        "READ": 1,
+        "sealed": 1,
+        "SEAL": 92,
+        "RELEASE": 92,
+        "ALLOC": 92
+      },
+      "sealed_fetch": [
+        {
+          "handle": [
+            1,
+            1
+          ],
+          "seal": 99,
+          "fetch": 117
+        }
+      ]
+    },
+    {
+      "run": "delivery-210",
+      "units": 187,
+      "compared": 51612,
+      "counts": {
+        "ROOT": 184,
+        "GATE_READ": 528,
+        "FETCH": 24,
+        "WRITE_ATTEMPT": 3,
+        "WRITE_COMMIT": 3,
+        "consumed_event_version": 2,
+        "READ": 1
+      },
+      "sealed_fetch": []
+    },
+    {
+      "run": "dense-word",
+      "units": 1217,
+      "compared": 27207252,
+      "counts": {
+        "ROOT": 22356,
+        "INPUT_ATTEMPT": 11664,
+        "INPUT_COMMIT": 11664,
+        "same_commit": 6075,
+        "GATE_READ": 11664,
+        "consumed_event_version": 11664,
+        "FETCH": 972
+      },
+      "sealed_fetch": []
+    },
+    {
+      "run": "changed",
+      "units": 17,
+      "compared": 4692,
+      "counts": {
+        "ROOT": 184,
+        "GATE_READ": 48,
+        "GATE_ATTEMPT": 1,
+        "GATE_COMMIT": 1,
+        "FETCH": 4,
+        "WRITE_ATTEMPT": 1,
+        "WRITE_COMMIT": 1
+      },
+      "sealed_fetch": []
+    },
+    {
+      "run": "same",
+      "units": 17,
+      "compared": 4692,
+      "counts": {
+        "ROOT": 184,
+        "GATE_READ": 48,
+        "GATE_ATTEMPT": 1,
+        "FETCH": 4,
+        "WRITE_ATTEMPT": 1,
+        "WRITE_COMMIT": 1
+      },
+      "sealed_fetch": []
+    },
+    {
+      "run": "age",
+      "units": 17,
+      "compared": 4692,
+      "counts": {
+        "ROOT": 184,
+        "AGE": 184
+      },
+      "sealed_fetch": []
+    }
+  ],
+  "units": 2203,
+  "compared": 27479388,
+  "edges": 64284,
+  "edgeBytes": 14506791,
+  "edgeSHA256": "d0024b7381ef532bedb449a3df5484349a52d3c97748f06085d91c144b656422",
+  "sampleCount": 24,
+  "sampleSHA256": "e7608c71142f6aee094e0fe7a8689086ed5596a14280b4bc4921b0d96bcd4500",
+  "totals": {
+    "ROOT": 23828,
+    "GATE_READ": 14592,
+    "FETCH": 1196,
+    "WRITE_ATTEMPT": 21,
+    "WRITE_COMMIT": 21,
+    "consumed_event_version": 11680,
+    "READ": 5,
+    "sealed": 4,
+    "SEAL": 368,
+    "RELEASE": 368,
+    "ALLOC": 368,
+    "LOAD": 2,
+    "same_commit": 6077,
+    "INPUT_ATTEMPT": 11664,
+    "INPUT_COMMIT": 11664,
+    "GATE_ATTEMPT": 2,
+    "GATE_COMMIT": 1,
+    "AGE": 184
+  },
+  "rejected": [
+    "missing_same",
+    "wrong_epoch",
+    "wrong_value",
+    "wrong_order"
+  ],
+  "newObserved": 51,
+  "newPlain": 51,
+  "naturalUnits": 0
+}

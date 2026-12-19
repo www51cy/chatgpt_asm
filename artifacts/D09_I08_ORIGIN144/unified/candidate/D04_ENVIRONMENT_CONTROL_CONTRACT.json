@@ -1,0 +1,74 @@
+{
+  "format": "asm-d04-environment-control/0.4",
+  "input_commit": "d46f326745485d96c00edda40ea9a930fef2087a",
+  "status": "DESIGN_PENDING_INDEPENDENT_REVIEW",
+  "authorization": {
+    "machine_steps": 0,
+    "restore": 0,
+    "fetch_instruction": 0,
+    "implementation": false,
+    "ci": "paused"
+  },
+  "scope": "fixed finite profile design, not a run; optional external content does not remove resource supply or prove endogenous world",
+  "requirements": {
+    "amendment": "design/D01_D02_OPEN_ENVIRONMENT_AMENDMENT.md",
+    "previous_D01": "f173a675e42e09f9cf17a136c39d637f476432bf",
+    "previous_D02": "db541cff094bbe21066a10db3f6cb18f3ef8f5d8",
+    "physical": "P02,P07,P10,P11; original scalar parity/injective encoding unchanged",
+    "mathematical": "T1 common allowed word; T1-F closed-loop only if environment state included; T3-R two actual cycles; T5 finite bound",
+    "amendment_blob": "f1ca67e124ef40c7959144d842d980c3e0f83c1a"
+  },
+  "environment": {
+    "content_word_bits": 21,
+    "scalar_domain": "0..0x10FFFF excluding 0xD800..0xDFFF",
+    "absent": 1114112,
+    "absent_semantics": "ADMIT valid ABSENT token; INPUT phase per original active slot charges eligibility check and skip, all 48 content trits unchanged by INPUT; no call to widened kernel; AGE,GATE,ISA,FINISH still run under identical caps and schedule. No implicit prior scalar, NUL, blank, random character or externally injected program.",
+    "present_semantics": "ADMIT valid scalar including U+0000; identical v0.2 allocated widened INPUT kernel, first48 only",
+    "invalid": "Other 21-bit tokens invalid; reject/terminal as frozen protocol, no INPUT or ISA",
+    "eof": "Length exhausted is terminal, distinct from ABSENT. A profile intending an absence suffix supplies an explicit fixed sequence of ABSENT words within a declared horizon; no automatic EOF extension or adaptive intervention.",
+    "resource": "Separate fixed W=4096+16384*C credit each attempted admission; C and TTL unchanged, no requirement that content arrive to grant normal admitted credit; unused expires. Absence is not free computation, zero resources or closed physical system.",
+    "boundary": "input_scalar field retains 21 bits but name means admitted token; ADMIT/FINISH/TERMINAL canonical placeholder 0 with no semantic input outside admitted phases; phase disambiguates. tick_cursor indexes fixed array of 21-bit words. Scalar-only §200 original tape converted bijectively from Unicode scalar sequence; original raw SHA retained; token sequence hash/serializer frozen at D05/D09, no altered old tape. ABSENT must not be encoded as UTF8 scalar.",
+    "profile_default": "Original §200 exact scalar sequence remains first comparison, no ABSENT inserted there. Additional absence/no new information profiles separately frozen before any runtime, not authorized now.",
+    "feedback": "NONE; environment schedule independent of history and scores in this design. Future causal physical efflux environment requires T1-F and a separate frozen profile."
+  },
+  "control": {
+    "source": "bases/U1/G14J/source/asm_core/_bootstrap/local_flow.py",
+    "domain": {
+      "pc": [
+        0,
+        10
+      ],
+      "p0": [
+        0,
+        91
+      ],
+      "p1": [
+        0,
+        91
+      ],
+      "register": "0,1,2,HOLE"
+    },
+    "normal": "all successful non-control instructions that keep actor resident and require PC advance use (pc+1)%11; refused ALLOC/RELEASE keep pc; HALT STOPPED retains pc; releases CLEAR; faults preserve pc and set STOPPED/fault. Successful reseal normal advance.",
+    "NEXT0": "p0=(p0+1)%92; pc=(pc+1)%11; registers unchanged",
+    "NEXT1": "p1=(p1+1)%92; pc=(pc+1)%11; registers unchanged",
+    "SET_ZERO_COPY_SWAP": "same v0.3 pointer effects, normal circular fallthrough",
+    "BRANCH": "r0==0 -> pc=(pc+1+arg)%11; otherwise pc=(pc+1)%11, including HOLE",
+    "JUMP": "pc=(pc+1+arg)%11",
+    "revive": "changed program on STOPPED, status LIVE, fault0, pc stays in legal 0..10 (pc%11 identical); no reset by external evaluator",
+    "sentinels": "v0.3 pc11/ptr92 are no longer legal v0.4 canonical states; reject migration that has them rather than silently normalizing; original §200 founder 0/0 compatible. Historical E5 pc11 revival remains old-source evidence only.",
+    "inheritance": "NEXT0/SET0/ZERO0 and relative branch/jump match local_flow.py for common actual operands and boundary_flag=False. Extend circular NEXT to p1 and circular successful fallthrough to all general ISA; these are new choices, not claim full historical trace parity. Old arg normalization not adopted, dual ports require distinct args.",
+    "reason": "remove hardwired PC6/9 copy-loop skeleton; program contents must determine loop/control relations; no new target instruction, no machine score."
+  },
+  "science": {
+    "starter": "SHA gate remains fixed content-driven physics, not external character input and not automatically a temporary starter. No threshold to turn it off, no new dynamic switch. Whether endogenous ordinary writes become sufficient to form future roles is empirical.",
+    "separate_claims": [
+      "survival/activity with no new external character",
+      "actual generation and consumption of new effective roles in an absence window",
+      "R13 two-cycle retention+formation+joint productive consequence in same history",
+      "causal dependence on fixed gate vs earlier endogenous role under separately disclosed matched intervention"
+    ],
+    "counterfactual": "If later authorized, fixed common natural prefix and exact fork state, prespecified equal resources and horizon, compare present vs ABSENT schedules and independently ordinary role-source interventions. Gate suppression is intervention (not fixed natural history), must charge matching work/keep other physics and not stitch to natural arm. No post hoc cut from observed success. D06/D07 define roles/controls; no test execution now.",
+    "finite_theorem": "With finite complete state and finite deterministic environment on constant/periodic input, trajectory terminates or eventually repeats; here finite tick limit implies termination even if no repetition. Nonrepeating clocks and output logs alone are not new effective roles. If live state quotient finite and stationary, strict role growth is bounded (T5). Infinite endogenous development needs an expandable effective state/role space or other explicit nonfinite condition; local finiteness not a global bound. Neither absence nor continuous input proves openness.",
+    "stagnation": "If ABSENT leaves content unchanged and no material-changing ISA/gate event occurs, next hash is same; fixed gate may repeatedly no-op or never trigger, and TTL may terminate all residents. This is legal negative, not automatic rescue. No claim absent input creates novelty."
+  }
+}

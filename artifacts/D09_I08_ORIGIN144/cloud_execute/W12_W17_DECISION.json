@@ -1,0 +1,34 @@
+{
+  "schema": "I08-CONTINUATION-DECISION-1",
+  "decision": "EXECUTION_AUTHORIZED",
+  "issuer": "user (委方)",
+  "recordedBy": "Claude Code",
+  "issuedAt": "2026-12-20",
+  "scope": "Sequential W12-W17 continuation of I08-origin-v1 through the original GitHub Actions cloud single-window workflow and frozen driver.",
+  "authorizationNote": "委方明确指示：如果技术上没有问题，由 Claude 在本机或走原方案完成 W12-W17。本文件记录该授权；冻结物理、驱动、窗口大小、授权文件与协议不变。",
+  "bindings": {
+    "root": "86926d72c434fb5a4b561583eb585027e05554fc067ef7c5e22a61cfcb5a1d13",
+    "authorizationSHA": "49d578b456fa4f78ecabb9d460073dcd4dbc037b6ff70fccf5a0a4b8b700d5bc",
+    "dataBranch": "i08-natural-data-20261220",
+    "controlBranch": "i08-natural-control-20261220"
+  },
+  "start": {
+    "priorStateHead": "493d6e8015536c65fffbd2505391e71cd0be3d91",
+    "u": 765952,
+    "manifestSHA": "75a658eb35a314df9175b7e6c476654751ea4924b9f876efc8412f21358132d9",
+    "anchor": "a41c0d5c5167ee8482ebf8f6fd9a360023224016a3bbf5c9575ed101a4289c79",
+    "windows": [
+      {"window": "W12", "first": 765953, "last": 835584},
+      {"window": "W13", "first": 835585, "last": 905216},
+      {"window": "W14", "first": 905217, "last": 974848},
+      {"window": "W15", "first": 974849, "last": 1044480},
+      {"window": "W16", "first": 1044481, "last": 1114112},
+      {"window": "W17", "first": 1114113, "last": 1164297}
+    ]
+  },
+  "conditions": [
+    "Proceed only after the preceding window is PUBLISHED or EOF with the exact expected u, manifestSHA, and anchor.",
+    "Each window uses one unique request commit on i08-natural-control-20261220; no automatic retry or replay.",
+    "Stop on driver failure, early pause, identity/binding error, or any unexpected state."
+  ]
+}

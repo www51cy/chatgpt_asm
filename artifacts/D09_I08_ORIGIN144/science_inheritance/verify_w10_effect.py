@@ -1,0 +1,19 @@
+import json,gzip,hashlib,collections
+from pathlib import Path
+P=Path(__file__).resolve().parent
+H=lambda x:hashlib.sha256(x).hexdigest()
+read=lambda x:json.loads((P/x).read_bytes())
+a=read('w10effects/writes-w04-w10.json');b=read('w10effects/state-effect-w10.json');s=read('W10_VERIFIED.json');art=read('W10_effect_artifact.json')
+assert H((P/'W10-effects.zip').read_bytes())==art['digest'].removeprefix('sha256:')
+assert a['manifest']==b['manifest']==s['manifest'] and a['rawSHA']==b['rawSHA']==s['rawSHA'] and a['units']==b['units']==696320
+p=json.loads(gzip.decompress((P/'W09_STATE_EFFECT.json.gz').read_bytes()));q=json.loads(gzip.decompress((P/'W04_W09_SELFWRITE.json.gz').read_bytes()))
+assert b['records'][:len(p['records'])]==p['records'];assert all(b['groups'][k]==p['groups'][k] for k in p['groups'])
+assert a['writes'][:len(q['writes'])]==q['writes']
+w=[r for r in b['records'] if r['unit']>=208897];assert len(w)==len(a['writes'])
+for x,y in zip(a['writes'],w):
+    assert all(x[k]==y[k] for k in ('unit','tick','fetch','write','target')) and x['pre']==y['before'] and x['post']==y['after']
+new=[r for r in w if r['unit']>=626689];assert len(new)==s['newPostbirthWrites']
+c=[x for x in a['selfProgramCandidates'] if x['writeUnit']>=626689];assert len(c)==sum(x['target']==[1,1] and x['write']['k']>=48 and x['write']['old']!=x['write']['value'] for x in new)
+out=dict(manifest=s['manifest'],rawSHA=s['rawSHA'],units=s['units'],sourceData=s['sourceData'],observerCommit=art['workflow_run']['head_sha'],run=art['workflow_run']['id'],artifactId=art['id'],artifactSHA256=H((P/'W10-effects.zip').read_bytes()),priorW09RecordsExact=len(p['records']),crossMatchedNewWrites=len(new),newSelfWrites=sum(x['target']==[1,1] for x in new),targets=dict(collections.Counter(str(x['target']) for x in new)),newProgramCandidates=len(c),newContinuousConsumption=sum(x.get('terminal')=='fetched' and x.get('observedWordEqual') and x.get('allFourObservedContinuity') for x in c),groups=b['groups'],boundary='Full-state committed-unit observation and independent matching, no paired causal intervention.')
+(P/'W10_WRITE_EFFECT_VERIFIED.json').write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\n')
+print(json.dumps({k:v for k,v in out.items() if k!='groups'}|{'W10':b['groups']['W10']}))

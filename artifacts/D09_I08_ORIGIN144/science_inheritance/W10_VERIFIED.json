@@ -1,0 +1,78 @@
+{
+  "manifest": "84fb98274e2bc6cb03dd247024d358c510fc50ed48cfadaf11afa63a6cb4f853",
+  "rawSHA": "9af46b86132008280cc2db68926298c511e99f47b0a1a4ad27a48ba60e9ac63e",
+  "units": 696320,
+  "segments": 2560,
+  "materialCellsCompared": 192184320,
+  "materialChanges": 2157686,
+  "sourceData": "da6fd106c9940499a54c9507f7427105401d085e",
+  "observerCommit": "c797edbb30cd23c5cb4f7e0c731c4a366b48f708",
+  "run": 50626803651,
+  "artifactId": 17366746244,
+  "artifactSHA256": "eb966ee1986e97b4d97eaa6aec78c3d1f7cfd903d7c7b8135b62b23f9e88953a",
+  "priorSciencePrefixesExact": true,
+  "priorRolePrefixesExact": true,
+  "newPostbirthFetches": 322,
+  "newFetchOperations": {
+    "5:halt": 38,
+    "2:advance": 65,
+    "7:advance": 66,
+    "1:advance": 10,
+    "2:soft_fault": 4,
+    "0:refuse_advance": 4,
+    "8:advance": 65,
+    "4:soft_fault": 69,
+    "0:advance": 1
+  },
+  "newPostbirthWrites": 65,
+  "newFirstfills": 3,
+  "newFirstfillActors": {
+    "[0, 1]": 3
+  },
+  "newBirths": 0,
+  "completeBirths": 1,
+  "newPostbirthFirstfillCandidates": 0,
+  "newReleases": 2,
+  "firstfills": 170,
+  "postbirthFetches": 17501,
+  "postbirthWrites": 1266,
+  "newPending": {
+    "handle": [
+      0,
+      2
+    ],
+    "owner": [
+      1,
+      1
+    ],
+    "allocated": 695060,
+    "fill": 0
+  },
+  "endpoint": [
+    {
+      "handle": [
+        0,
+        2
+      ],
+      "status": 1,
+      "nonhole": 0
+    },
+    {
+      "handle": [
+        1,
+        1
+      ],
+      "status": 3,
+      "nonhole": 92
+    },
+    {
+      "handle": [
+        2,
+        1
+      ],
+      "status": 0,
+      "nonhole": 0
+    }
+  ],
+  "boundary": "Exact full raw observer and local prefix/endpoint/lifecycle cross-check. Production allocation is real; no subsequent material fill by offspring and no new birth. No paired causal intervention."
+}

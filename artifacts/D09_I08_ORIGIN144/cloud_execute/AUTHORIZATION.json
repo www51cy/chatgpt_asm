@@ -1,0 +1,70 @@
+{
+  "bindings": {
+    "derivedBridgeEntrySha256": "834700dff95837cb9a1a1c762cb62b444f16c601f7e6ea760604dcadb1d4fe0e",
+    "derivedBridgeSourceSha256": "30571af8429e9e798f50e8bae52bf6499a22e091ccfc9ab9664963d2ba4c8cd5",
+    "derivedLedgerSourceSha256": "55c0c93e797a97dca916513b92613678a53153306bfa1fb4934a5b5072be9de3",
+    "freezeJsonSha256": "4426664071a0baaed7fcedbe8563b574886057812c305e1c48750a53e4742cf3",
+    "identity": {
+      "engine": "10c503609a61ca57a58d0f824d6472551289b343586d01a0bea3e8bd755459e0",
+      "journal": "2cf7519b616f237f00b17b1f22b85324e070682676d48990fa2ebdbd698dfc35",
+      "run": "I08-origin-v1",
+      "tape": "85d4f67ddd1a48f326b8fd38b3c4855cac41b8ca210f4bd9966347f3cf13cc11"
+    },
+    "naturalRunnerSha256": "a78315563d93bdd6fd46137eb61915753fa833b0fad68da57eb9cc336b630b90",
+    "protocolSha256": "312b07ffcb4a16e266652acbb7f862edccd3d7142298b23d45968965cd432f75",
+    "startupVerifiedSha256": "193d81cdb620124f4e44b5fab04a721baa32d34aecc505cb9c1add00b1297b34"
+  },
+  "cloudExecution": {
+    "N": 1164297,
+    "W": 69632,
+    "automaticTailRetry": false,
+    "budgetCommit": "35710580f314c845e2ecfa9ecac84f978fa7c7f7",
+    "controlBranch": "i08-natural-control-20261220",
+    "controlReviewedCommit": "cb665e731bbe3fe6d7f1a2fd05754700e10f4fcb",
+    "dataBranch": "i08-natural-data-20261220",
+    "driverSHA": "fef7e25808558ef5933a29eb5596b1a15991a687e64b36d356e98d0cc60a437d",
+    "hostExecution": "GitHub-hosted Ubuntu 24.04 Linux job-local filesystem",
+    "hostPreflightCommit": "a20bca09c8d44e5dc422fe50dc9783efc12605cb",
+    "hostReportSHA": "6826c1a0aaad09d2f35ba2f7d50af55a89743232f7c3bff02030d0f5a5eaf33e",
+    "jobTimeoutMinutes": 90,
+    "leaseCommit": "7fabe7c4cb9865f3639dc47ab40edf673b2e01b5",
+    "readyCommit": "cb2bca3403844fe052f0388a456e93832e731a97",
+    "readyWorkflow": "50592944480",
+    "scopeNote": "One unique natural trajectory; this decision requests first window only. No automatic or pre-publication replay, later windows only separate externally registered request and A decision. 45-minute safe pause request plus available publishing margin within 90-minute job limit. New process resource and remote readback gates mandatory.",
+    "tailAuditSHA": "ed2fc5791e318822cd9a749a0de58ad809bd2cabb56d95534c9b2c18d0134760",
+    "workflowSHA": "959cf34586e703d7954a09f777902552ea73374a8ef40138c1989905fc330ed1"
+  },
+  "continuityRemoteWindow": {
+    "review": "PASS",
+    "reviewSHA": "4a73de20251866f0f1b2f22ca95f6621f4598a9572890a25e3c3f150334762b6",
+    "sourceSHA": "0c8173bd264384716a068bb5c86957a8869dfac2404ccceced67d6846cd3bba6"
+  },
+  "continuityV2": {
+    "identity": {
+      "driver": "8885ea4c9a4386c376f4273a2d482d65b6954ea183fcfcb48092de800d179d76",
+      "protocol": "d22090eee5c8970ebf6c17b3266445bb0240bc8ef3b5af1f7b50601edb07cfcd",
+      "runner": "a78315563d93bdd6fd46137eb61915753fa833b0fad68da57eb9cc336b630b90"
+    },
+    "location": "local",
+    "review": "PASS",
+    "reviewSha256": "a296bb30aee51bb254871c89e3dabd7d1bc1eada1be5d65bcfa7298c047c3a99",
+    "windowTicks": 4096
+  },
+  "decision": "EXECUTION_AUTHORIZED",
+  "format": "d09-i08-natural-execution-authorization-v1",
+  "hostPreflight": {
+    "checkedBy": "A",
+    "passed": true,
+    "qualification": "limited measured cloud resource and 90-minute configured job envelope; not guaranteed uninterrupted availability",
+    "reportPath": "artifacts/D09_I08_ORIGIN144/cloud_preflight/hosted-preflight.json",
+    "reportSha256": "6826c1a0aaad09d2f35ba2f7d50af55a89743232f7c3bff02030d0f5a5eaf33e"
+  },
+  "issuedAt": "2026-12-20",
+  "issuer": "A",
+  "scope": {
+    "eofAdmissionIndex": 1164297,
+    "normalUnits": 1164296,
+    "physicalWindowUnits": 1164297,
+    "segmentUnits": 272
+  }
+}

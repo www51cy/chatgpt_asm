@@ -1,0 +1,59 @@
+{
+  "sourceMain": "c737ff1de5c9ec3cf688c8dbc4d6b0b83e7646a6",
+  "sourceData": "4a8fb446c7dec3143af2542b249790c1769c3f3f",
+  "manifest": "35aeea93981032cbdd204ae5e3f250d1af53dfb53073012c1eb7f86df736a784",
+  "run": 50596875852,
+  "observerCommit": "071042903c2b81e766829fc89539f39af3b3df66",
+  "artifact": {
+    "id": 17353528111,
+    "name": "i08-W03-full-state-write-effect",
+    "size_in_bytes": 9180,
+    "url": "https://api.github.com/repos/www51cy/chatgpt_asm/actions/artifacts/17353528111",
+    "archive_download_url": "https://api.github.com/repos/www51cy/chatgpt_asm/actions/artifacts/17353528111/zip",
+    "expired": false,
+    "created_at": "2026-12-20T07:32:27Z",
+    "expires_at": "2026-12-27T07:32:26Z",
+    "updated_at": "2026-12-20T07:32:27Z",
+    "digest": "sha256:a99ee0629f264ff4599b6d86db1a79ace443862c2433f9f84aed4a632d5bbd2b",
+    "workflow_run": {
+      "id": 50596875852,
+      "repository_id": 1486420958,
+      "head_repository_id": 1486420958,
+      "head_branch": "i08-natural-observation-w03-20261220",
+      "head_sha": "071042903c2b81e766829fc89539f39af3b3df66"
+    }
+  },
+  "rawSHA": "c5980c318d5604499165e12809c4c12313762b26b92df1417c26114c69fb0bca",
+  "units": 208896,
+  "stateBytes": 2079,
+  "historyBytes": 1536,
+  "matchedWriteEvents": 87,
+  "W02": {
+    "writes": 7,
+    "materialChanged": 7,
+    "historyChanged": 0,
+    "changedCoreFields": [
+      "G.slot_cursor",
+      "G.work_remaining",
+      "1.payload",
+      "1.pc"
+    ],
+    "workDelta": 29554
+  },
+  "W03": {
+    "writes": 80,
+    "materialChanged": 0,
+    "historyChanged": 0,
+    "changedCoreFields": [
+      "G.slot_cursor",
+      "G.work_remaining",
+      "1.pc"
+    ],
+    "workDelta": 337760,
+    "historyControllerFee": 327680,
+    "coreFee": 10080
+  },
+  "derivedRawSHA": "efc074fa3a142aa328f6aeec7fd9e45c5d8f34d583ff2b9483778b3b7c4e62fe",
+  "derivedGzipSHA": "6827fdb0d0dd64d2d5fa9953cc9465214696871878d37da2437c29ff4f9bde8e",
+  "boundary": "Exact full checkpoint state at committed unit boundaries only; no independent intervention, transient microstep effects or later functional effect unproven."
+}

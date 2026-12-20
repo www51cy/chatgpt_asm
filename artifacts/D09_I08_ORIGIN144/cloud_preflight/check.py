@@ -13,7 +13,7 @@ def main():
     assert 'D09_NATURAL_AUTHORIZATION' not in os.environ
     current=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
     assert current==os.environ['GITHUB_SHA']
-    assert subprocess.check_output(['git','rev-parse','HEAD^'],text=True).strip()=='cc5b9081b4806580e679c80e544b43063b636ad6'
+    assert subprocess.check_output(['git','rev-parse','HEAD^'],text=True).strip()=='36c1268006f825d420ea7443630f1f85a7cf096f'
     assert not (ROOT/'i08-local-authority-v2').exists()
     check=p.n.check();assert check['naturalUnits']==0
     ptr=json.loads(read(WP/'LATEST.json'))
@@ -30,7 +30,7 @@ def main():
         # Read-only reconstruction of prior published synthetic trajectory.
         t=time.monotonic()
         restored=work/'restored'
-        proof=p.restore(src,restored,ptr['anchor'],ptr['anchor'],prior,ptr['previous'],'fixture')
+        proof=p.restore(src,restored,ptr['manifestSHA'],ptr['manifestSHA'],prior,ptr['previous'],'fixture')
         assert proof['units']==4352
         cold=dict(files=len(json.loads(raw)['files']),objects=len(ptr['objects']),seconds=time.monotonic()-t,rawSHA=proof['rawSHA'])
         measured=host.main(restored)

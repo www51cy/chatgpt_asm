@@ -1,5 +1,7 @@
 # ASM 科研总路线与累积知识（CURRENT）
 
+**2026-12-20 A · GitHub Actions云端零拍实际宿主预检有限通过。隔离首作业50592048613调用者错传seal anchor、冻结恢复器拒绝；一次纠偏ecd1a7df后真实run50592154087成功，artifact17352675702实际下载ZIP与内部摘要、日志一致。可用90.985GB磁盘/15.661GB内存；6GB真实块预留；120.933秒56次32MiB写读核验共1.879GB；旧4352原件40对象冷开全行哈希一致、40文件完整复制、原根零拍冷开、缺授权拒绝。云端已实际执行非自然预检，30min任务限时不等于未来持续保证。仅余正式真实自然票/单写者/逐窗CAS发布执行装配与A授权；不重复既有独立审计或预检。自然/合成新增0，M5唯一权威、9a有界、9b/10未过，NOT_AUTHORIZED。** [结果](artifacts/D09_I08_ORIGIN144/cloud_preflight/RESULT.md) · [原件](artifacts/D09_I08_ORIGIN144/cloud_preflight/hosted-preflight.json)。
+
 **2026-12-20 A · D专项84/84限域PASS正式接收；恢复支线收束，§200科学继承对照实算。全68488拍、34877 trace、14自然出生、1290首填逐条对齐；出生后33581取指、9482 WRITE尝试、1198首填，12出生体有后继出生；其中78首填符合出生字值/拍前字值/单取指/非软的联合必要资格，非版本连续或因果认证。UID10五次0200均无子体软失败，不升级为生产成功。两次复算4/4字节一致、3负控拒绝；新自然验收据handle/ordinal及真实版本接入D06/D07。旧14次出生不作阈值。当前未核实连续宿主时间、正式自然票及单写者，不发自然许可；不再重复同一审计或夹具。零机器单元、M5唯一权威、9a有界、9b/10未过。** [D专项](science/D09_I08_REMOTE_WINDOW/TAIL_BUDGET_AUDIT.md) · [结果](artifacts/D09_I08_ORIGIN144/science_inheritance/RESULT.md) · [出生](artifacts/D09_I08_ORIGIN144/science_inheritance/births.csv) · [首填](artifacts/D09_I08_ORIGIN144/science_inheritance/firstfills.csv)。
 
 **2026-12-20 A · 外部CAS隔离演练实证：真实GitHub原尝试4be6bc6f→补票9a0c2d99；同候选9e48e235旧期望HEAD拒绝、正确期望HEAD接受，冷删除重拉2/2票据SHA一致；2/2重建字节一致、12/12负控拒绝。模拟失场非实际故障，零机器单元；不得把fixture票当自然许可。专项D仍待对预算与外部票据联合审查，旧进程退出及真实持续宿主时间未获证，不启动自然。M5权威、9a有界、9b/10未过。** [证据](artifacts/D09_I08_ORIGIN144/window_publish/LEASE_REHEARSAL.md)。

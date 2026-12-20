@@ -1,0 +1,49 @@
+name: I08 W11 read-only science and WRITE effects
+on:
+  push:
+    branches: ['i08-natural-observation-w11-20261220']
+    paths: ['.github/workflows/i08-w11-observation.yml']
+permissions:
+  contents: read
+jobs:
+  science:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            artifacts/D09_I08_ORIGIN144/cloud_natural_data
+            artifacts/D09_I08_ORIGIN144/science_inheritance
+      - run: |
+          python -B artifacts/D09_I08_ORIGIN144/science_inheritance/cloud_scan_w11.py artifacts/D09_I08_ORIGIN144/cloud_natural_data 75a658eb35a314df9175b7e6c476654751ea4924b9f876efc8412f21358132d9 science-w11.json
+          python -B artifacts/D09_I08_ORIGIN144/science_inheritance/cloud_role_track.py artifacts/D09_I08_ORIGIN144/cloud_natural_data 75a658eb35a314df9175b7e6c476654751ea4924b9f876efc8412f21358132d9 role-w11.json 765952
+          sha256sum science-w11.json role-w11.json > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: i08-w11-science
+          path: |
+            science-w11.json
+            role-w11.json
+            SHA256SUMS
+  effects:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            artifacts/D09_I08_ORIGIN144/cloud_natural_data
+            artifacts/D09_I08_ORIGIN144/science_inheritance
+      - run: |
+          python -B artifacts/D09_I08_ORIGIN144/science_inheritance/cloud_selfwrite_w11.py artifacts/D09_I08_ORIGIN144/cloud_natural_data 75a658eb35a314df9175b7e6c476654751ea4924b9f876efc8412f21358132d9 writes-w04-w11.json
+          python -B artifacts/D09_I08_ORIGIN144/science_inheritance/cloud_state_effect_w11.py artifacts/D09_I08_ORIGIN144/cloud_natural_data 75a658eb35a314df9175b7e6c476654751ea4924b9f876efc8412f21358132d9 state-effect-w11.json
+          sha256sum writes-w04-w11.json state-effect-w11.json > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: i08-w11-write-effects
+          path: |
+            writes-w04-w11.json
+            state-effect-w11.json
+            SHA256SUMS
+

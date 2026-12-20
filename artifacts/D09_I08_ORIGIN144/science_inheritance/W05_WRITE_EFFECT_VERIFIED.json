@@ -1,0 +1,187 @@
+{
+  "data": "124cc3abd50e320a8c27d5a1611015c3b2badca6",
+  "observerCommit": "51d7b25211853c3f099db6fe630b435230fa788b",
+  "run": 50616349351,
+  "artifactId": 17362306132,
+  "artifactSHA256": "f54812b2536415a88a7f3a5878dbf4dd1dee000014ad2798f9e4d193f8ca3639",
+  "manifest": "907153f6c93326bdaf23d73ab15fc626c2318d2f7efa18a98a9bbd9deba5008a",
+  "rawSHA": "28a945d8d7ad074cbddaf8bd710bf7bb7c39f031d495d683b3bae86752d06cb5",
+  "units": 348160,
+  "priorW03RecordsExact": 87,
+  "crossMatchedNewWrites": 344,
+  "groups": {
+    "W02": {
+      "writes": 7,
+      "changedMaterial": 7,
+      "changedHistory": 0,
+      "changedHistoryBytes": 0,
+      "changedCoreFields": {
+        "G.slot_cursor": 7,
+        "G.work_remaining": 7,
+        "1.payload": 7,
+        "1.pc": 7
+      },
+      "changedFieldSets": {
+        "G.slot_cursor|G.work_remaining|1.payload|1.pc": 7
+      },
+      "resourceFee": 28672,
+      "workDelta": 29554
+    },
+    "W03": {
+      "writes": 80,
+      "changedMaterial": 0,
+      "changedHistory": 0,
+      "changedHistoryBytes": 0,
+      "changedCoreFields": {
+        "G.slot_cursor": 80,
+        "G.work_remaining": 80,
+        "1.pc": 80
+      },
+      "changedFieldSets": {
+        "G.slot_cursor|G.work_remaining|1.pc": 80
+      },
+      "resourceFee": 327680,
+      "workDelta": 337760
+    },
+    "W04": {
+      "writes": 238,
+      "changedMaterial": 6,
+      "changedHistory": 0,
+      "changedHistoryBytes": 0,
+      "changedCoreFields": {
+        "G.slot_cursor": 238,
+        "G.work_remaining": 238,
+        "1.pc": 238,
+        "1.payload": 6
+      },
+      "changedFieldSets": {
+        "G.slot_cursor|G.work_remaining|1.pc": 232,
+        "G.slot_cursor|G.work_remaining|1.payload|1.pc": 6
+      },
+      "resourceFee": 974848,
+      "workDelta": 1004836
+    },
+    "W05": {
+      "writes": 106,
+      "changedMaterial": 16,
+      "changedHistory": 0,
+      "changedHistoryBytes": 0,
+      "changedCoreFields": {
+        "G.slot_cursor": 106,
+        "G.work_remaining": 106,
+        "1.payload": 16,
+        "1.pc": 106
+      },
+      "changedFieldSets": {
+        "G.slot_cursor|G.work_remaining|1.payload|1.pc": 16,
+        "G.slot_cursor|G.work_remaining|1.pc": 90
+      },
+      "resourceFee": 434176,
+      "workDelta": 447532
+    }
+  },
+  "counts": {
+    "writes": 344,
+    "selfWrites": 344,
+    "sameValue": 322,
+    "programWrites": 313,
+    "programChanged": 3,
+    "consumedWithoutObservedOverwrite": 0
+  },
+  "programCandidates": [
+    {
+      "writeUnit": 237522,
+      "tick": 13971,
+      "cell": 63,
+      "pc": 3,
+      "before": [
+        2,
+        2,
+        1,
+        1
+      ],
+      "after": [
+        2,
+        2,
+        1,
+        0
+      ],
+      "decodedBefore": [
+        8,
+        null
+      ],
+      "decodedAfter": [
+        8,
+        null
+      ],
+      "terminal": "fetched",
+      "observedWordEqual": true,
+      "allFourObservedContinuity": false,
+      "fetchUnit": 243251,
+      "interveningExplicitEvents": 83
+    },
+    {
+      "writeUnit": 317252,
+      "tick": 18661,
+      "cell": 63,
+      "pc": 3,
+      "before": [
+        2,
+        1,
+        1,
+        2
+      ],
+      "after": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "decodedBefore": [
+        7,
+        null
+      ],
+      "decodedAfter": [
+        7,
+        null
+      ],
+      "terminal": "fetched",
+      "observedWordEqual": false,
+      "allFourObservedContinuity": false,
+      "fetchUnit": 343534,
+      "interveningExplicitEvents": 83
+    },
+    {
+      "writeUnit": 329832,
+      "tick": 19401,
+      "cell": 63,
+      "pc": 3,
+      "before": [
+        2,
+        1,
+        1,
+        2
+      ],
+      "after": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "decodedBefore": [
+        7,
+        null
+      ],
+      "decodedAfter": [
+        7,
+        null
+      ],
+      "terminal": "fetched",
+      "observedWordEqual": false,
+      "allFourObservedContinuity": false,
+      "fetchUnit": 343534,
+      "interveningExplicitEvents": 80
+    }
+  ],
+  "boundary": "Exact committed-unit effects, all recorded new WRITE target own slot (1,1). No continuity-qualified consumption of three new self-program value changes. A same-valued final word is not a continuous version. No matched counterfactual and no later function-equivalence claim."
+}

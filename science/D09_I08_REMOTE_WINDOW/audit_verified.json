@@ -1,0 +1,407 @@
+{
+  "all_checks_pass": true,
+  "audit": "D09_I08_REMOTE_WINDOW independent audit verification",
+  "boundCommits": {
+    "hostEvidence": "9002932cbcf1d7b8c70018629e134c69c98e502e",
+    "hostPrereg": "e52620a2ac4d59bcfd765c71719ba58d60bc5ae4",
+    "prereg": "9f52d30d34b3406eaa1d3ec62f820ba06b0114e9",
+    "published2177": "3e9acd56ceba42fb328c2e4e430ce1b05ac8c76e",
+    "publishedTerminal": "a4d6eb23d812fadfa37ccda2a45ba7a9b3b6c728",
+    "submitted": "5c1359654ddc67e5043866d82e5dbcc9964afe13"
+  },
+  "checkCount": 21,
+  "checks": [
+    {
+      "detail": [
+        "A: verify exact DB delta cold reconstruction and bounded V2 pause capture",
+        "A: preregister general paused-window remote continuation fixture",
+        "A: publish real fixture pause at 2177 including active tail",
+        "A: publish fixture terminal after independent remote cold continuation",
+        "A: verify arbitrary pause remote continuation and cold recovery after host loss; submit D",
+        "A: preregister zero-step persistent-volume admission without natural authorization",
+        "A: verify actual persistent-volume zero-step admission; retain D and window blockers"
+      ],
+      "name": "commits::head_and_ancestry",
+      "ok": true
+    },
+    {
+      "detail": {
+        "RESULT.md": "d703cf6d75f17f69a9d351fe4597f9d80be9fb50195dd4aa1a161d948aa6af4d",
+        "end_repack.json": "266a758fe3d48f05240527ea6546def4bd9f459beb69d326fc2477c8f6f14481",
+        "end_restore.json": "cb50c182cff42cf3e0b69707eb0e11aea03eb80b2067c53ca44ea10af59d3bb3",
+        "mid_repack.json": "5405de417a33b3c33fb51b3035c4b13b466322d97c72befe83b4267cdcde9d34",
+        "mid_restore.json": "b378760b102b56e603cb4c8b9f40027d2668363b9c779081821972cc6e460f69",
+        "negative.json": "1fd0a67ce78f088d07b91c0f09a4003b3ad7a8d530e3d5fd7b3034ea8d348fa3",
+        "observed_before_rehost.json": "5b876e5c1176217ddf9aa973948df4df90c07c58b52e991c515ef3db343b902a",
+        "publish.py": "0c8173bd264384716a068bb5c86957a8869dfac2404ccceced67d6846cd3bba6",
+        "recovery_receipt.json": "0129479907d1a4273b87bae96efdff2cd9e5d8e9480b908426be698b7d865f9b",
+        "resource.json": "34a5e1587032e9267031b548e965f910b857d208a106c4adbce908351f56f293",
+        "resource.py": "77168ad403cb8461c21cb1ef956ee0d3f43fbb664b8b543b58db40a8661fe1ca",
+        "verified.json": "85e3b48f9aa45d0130e760462287df7cde49f68bc599d32ea4b52f9066fc4f13",
+        "verify.py": "1100425355f8d265c44b46ad1b9040926cc6a2137279da99d3782a67230e24b4"
+      },
+      "name": "files::window_publish_sha256sums",
+      "ok": true
+    },
+    {
+      "detail": {
+        "HOST_ADMISSION.md": "2b5a2bac8d801c9c0ed24c67565d847f139a6aa566b6d3ef5a65f992a286fdf4",
+        "host_admission.json": "1bbfbcc5e4a76ac72a2ad0f373375aa26d908567d8f55915fcbfcd50170a595f",
+        "host_admission.py": "e7c62fe8fc017cc2a3f39ef634099dde84c28cbc97fe9ba962e947d75890eaf7"
+      },
+      "name": "files::host_admission_sha256sums",
+      "ok": true
+    },
+    {
+      "detail": {
+        "bound_5c135965": [
+          "RESULT.md",
+          "end_repack.json",
+          "end_restore.json",
+          "mid_repack.json",
+          "mid_restore.json",
+          "negative.json",
+          "observed_before_rehost.json",
+          "publish.py",
+          "recovery_receipt.json",
+          "resource.json",
+          "resource.py",
+          "verified.json",
+          "verify.py"
+        ],
+        "bound_9002932c": 4
+      },
+      "name": "files::commit_blob_bindings",
+      "ok": true
+    },
+    {
+      "detail": {
+        "end_new_bytes": 826,
+        "end_new_objects": 1,
+        "mid_new_bytes": 679109,
+        "mid_new_objects": 5
+      },
+      "name": "commits::diff_content_expected",
+      "ok": true
+    },
+    {
+      "detail": {
+        "changed_after_00cd": 29,
+        "protected_unchanged": true
+      },
+      "name": "protected::frozen_prior_audits_unchanged",
+      "ok": true
+    },
+    {
+      "detail": {
+        "end_files": 40,
+        "mid_files": 25
+      },
+      "name": "manifests::structure_chain_state",
+      "ok": true
+    },
+    {
+      "detail": {
+        "latest_objects": 40,
+        "receipt_bytes": 2847107,
+        "union": 44
+      },
+      "name": "objects::latest_receipt_git_binding",
+      "ok": true
+    },
+    {
+      "detail": {
+        "end_encoded_bytes": 2168824,
+        "end_new": 1,
+        "end_reused": 39,
+        "mid_cold_bytes": 1090385,
+        "mid_new": 5,
+        "mid_reused": 19
+      },
+      "name": "objects::commit_reuse_and_sizes",
+      "ok": true
+    },
+    {
+      "detail": {
+        "new_extra_file": [
+          "seals/000000002177.json"
+        ],
+        "store_files": 36
+      },
+      "name": "manifests::old_v3_store_equivalence",
+      "ok": true
+    },
+    {
+      "detail": {
+        "localHoursLinear": 1.2273947949346407,
+        "twoRawPlusEncoded": 4377062208
+      },
+      "name": "resource::linear_model_recompute",
+      "ok": true
+    },
+    {
+      "detail": {
+        "host_freezeSHA": "4426664071a0baaed7fcedbe8563b574886057812c305e1c48750a53e4742cf3",
+        "host_origin_root": "86926d72c434fb5a4b561583eb585027e05554fc067ef7c5e22a61cfcb5a1d13",
+        "host_reservation_seconds": 0.005428759999972499
+      },
+      "name": "host_admission::evidence_internal_consistency",
+      "ok": true
+    },
+    {
+      "detail": {
+        "sources_scanned": [
+          "publish.py",
+          "verify.py",
+          "resource.py",
+          "host_admission.py"
+        ]
+      },
+      "name": "sources::static_required_features",
+      "ok": true
+    },
+    {
+      "detail": {
+        "bad_mode": "AssertionError: ",
+        "fixed_natural_dir_absent": true,
+        "fixture_with_authfile": "AssertionError: ",
+        "origin_empty": "RuntimeError: authorization format",
+        "origin_malformed": "RuntimeError: authorization JSON invalid: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)",
+        "origin_missing": "RuntimeError: authorization file missing: /tmp/d_remote_window_auth__7r72mq3/missing.json",
+        "remote_audit_doc_preexisting": false,
+        "window_cli_missing_authority": {
+          "rc": 1,
+          "stderr_last": "RuntimeError: authorization file missing: /tmp/d_remote_window_cli_1ydm935j/missing_cli.json"
+        }
+      },
+      "name": "auth::missing_malformed_and_fixture_rejected",
+      "ok": true
+    },
+    {
+      "detail": {
+        "files": 25,
+        "rawSHA": "fbe18fd8d5230df105288c8d9f71f2f49b0847f0664544584af98d19f6bb2896",
+        "sealStatus": "PAUSED",
+        "seconds": 1.9312258791178465,
+        "storeInventory": "5405664d7b75d2bba61f09b2f80d65dfdcfae277824eff224dbb951fdb6e520d",
+        "token": {
+          "a": 2176,
+          "archive": "8d3d826c75f023d57574958dcae70add972b9925145e43ac59719f1d4a796358",
+          "locked": false,
+          "u": 2177,
+          "unit": "f7a998ff1a60d84f320c40a73eec2a68a9c692178978ecba441e4dd90d631791",
+          "v": 4362
+        },
+        "treeInventory": "33c447b5e19129f7ec48f519630443bc5e6c6cd6a41fb2891df997f7bd78be68",
+        "units": 2177
+      },
+      "name": "restore::mid_2177_from_published_manifest",
+      "ok": true
+    },
+    {
+      "detail": {
+        "byteExactManifest": false,
+        "dHostManifestSHA": "42c8c0b1aad43cbb0c603a91f55afa0cfcfaabea50b08eee2ab99511e9383f97",
+        "encodedBytes": 1090385,
+        "files": 25,
+        "headerOsByteDifferences": 17,
+        "hostPython": "3.13.5",
+        "manifestSHA": "42c8c0b1aad43cbb0c603a91f55afa0cfcfaabea50b08eee2ab99511e9383f97",
+        "objects": 24,
+        "patchedChunksEqualPublished": 17,
+        "rawBytes": 3579436,
+        "seconds": 0.5732921978924423,
+        "units": 2177
+      },
+      "name": "pack::mid_2177_logical_repack_and_compressor_identity",
+      "ok": true
+    },
+    {
+      "detail": {
+        "files": 40,
+        "rawSHA": "21a66f22eed943ea73c1d949f5df91c783040674117f6973f22c882d1cc479a3",
+        "sealStatus": "FIXTURE_END",
+        "seconds": 3.489514868007973,
+        "storeInventory": "cf7b3501037710aa6d38c9b24bca4a8e8c8ec019c0856c5c796993ad5a2ad595",
+        "token": {
+          "a": 4352,
+          "archive": "6829ad90790017c385d59615cb53f788d5b88a4b07008a1e2772cbc348908ee4",
+          "locked": false,
+          "u": 4352,
+          "unit": "9bc43238c9f34e07f04d603911527327a331270c90a6ef5aee444551457572e2",
+          "v": 8720
+        },
+        "treeInventory": "da227d32a39aa4bbd939f1726e2cbd95bafc2a2a1393bdc4b87545269005bb14",
+        "units": 4352
+      },
+      "name": "restore::terminal_4352_from_published_manifest",
+      "ok": true
+    },
+    {
+      "detail": {
+        "byteExactManifest": false,
+        "dHostManifestSHA": "bf22c3466a057586a6cf93ca866bb273e3040cd496c28bf7b7d556c918bf5549",
+        "encodedBytes": 2168824,
+        "files": 40,
+        "headerOsByteDifferences": 24,
+        "hostPython": "3.13.5",
+        "manifestSHA": "bf22c3466a057586a6cf93ca866bb273e3040cd496c28bf7b7d556c918bf5549",
+        "objects": 40,
+        "patchedChunksEqualPublished": 24,
+        "rawBytes": 7096050,
+        "seconds": 1.0513243349269032,
+        "units": 4352
+      },
+      "name": "pack::terminal_4352_logical_repack_and_compressor_identity",
+      "ok": true
+    },
+    {
+      "detail": {
+        "tape_full": "21a66f22eed943ea73c1d949f5df91c783040674117f6973f22c882d1cc479a3",
+        "tape_lines": 4352,
+        "tape_prefix_2177": "fbe18fd8d5230df105288c8d9f71f2f49b0847f0664544584af98d19f6bb2896"
+      },
+      "name": "continuity::frozen_tape_prefix_and_full_sha",
+      "ok": true
+    },
+    {
+      "detail": {
+        "busy_writer": "BlockingIOError: [Errno 11] Resource temporarily unavailable",
+        "corrupt_object": "AssertionError: ",
+        "error_stop_check": "AssertionError: ",
+        "fixture_with_authfile": "AssertionError: ",
+        "missing_active_tail_at_pack": "AssertionError: ",
+        "missing_object": "AssertionError: ",
+        "natural_missing_authority": "RuntimeError: authorization file missing: /tmp/d_remote_window_2_5va_d5/noauth.json",
+        "stale_latest": "AssertionError: ",
+        "wrong_expected_previous": "AssertionError: ",
+        "wrong_local_anchor": "AssertionError: ",
+        "wrong_previous_sha": "AssertionError: ",
+        "wrong_prior_manifest_bytes": "AssertionError: "
+      },
+      "name": "negative::independent_12_probes",
+      "ok": true
+    },
+    {
+      "detail": {
+        "naturalUnits": 0,
+        "rejections": [
+          "busy_writer",
+          "corrupt_active_tail",
+          "error_stop",
+          "missing_active_tail",
+          "missing_tail_at_pack",
+          "natural_missing_authority",
+          "stale_latest",
+          "wrong_local_anchor",
+          "wrong_previous"
+        ]
+      },
+      "name": "negative::a_verify_py_tail_controls_reproduced",
+      "ok": true
+    }
+  ],
+  "execution": "NOT_AUTHORIZED",
+  "head": "9002932cbcf1d7b8c70018629e134c69c98e502e",
+  "naturalAuthorizationIssued": false,
+  "naturalUnits": 0,
+  "observedEvidenceNotIndependentlyVerifiable": [
+    "mid/end local runSeconds 7.205/8.279 and cold 23.783s tool-observed only; original local receipts lost after host switch",
+    "host_admission /workspace ext4 freeBytes/memory/missing-auth timing are A-local observations; internal arithmetic and hashes validated",
+    "recovery_receipt wallMs 28.619s tool transcript; object bytes/hashes/git blobs independently bound at commit a4d6eb23",
+    "earlier local adapter source identity not persisted remotely; current source 0c8173bd matches byte-exact repacks from published manifests"
+  ],
+  "originRootAdvancement": 0,
+  "results": {
+    "independent_rejections": {
+      "busy_writer": "BlockingIOError: [Errno 11] Resource temporarily unavailable",
+      "corrupt_object": "AssertionError: ",
+      "error_stop_check": "AssertionError: ",
+      "fixture_with_authfile": "AssertionError: ",
+      "missing_active_tail_at_pack": "AssertionError: ",
+      "missing_object": "AssertionError: ",
+      "natural_missing_authority": "RuntimeError: authorization file missing: /tmp/d_remote_window_2_5va_d5/noauth.json",
+      "stale_latest": "AssertionError: ",
+      "wrong_expected_previous": "AssertionError: ",
+      "wrong_local_anchor": "AssertionError: ",
+      "wrong_previous_sha": "AssertionError: ",
+      "wrong_prior_manifest_bytes": "AssertionError: "
+    },
+    "repack_end": {
+      "byteExactManifest": false,
+      "dHostManifestSHA": "bf22c3466a057586a6cf93ca866bb273e3040cd496c28bf7b7d556c918bf5549",
+      "encodedBytes": 2168824,
+      "files": 40,
+      "headerOsByteDifferences": 24,
+      "hostPython": "3.13.5",
+      "manifestSHA": "bf22c3466a057586a6cf93ca866bb273e3040cd496c28bf7b7d556c918bf5549",
+      "objects": 40,
+      "patchedChunksEqualPublished": 24,
+      "rawBytes": 7096050,
+      "seconds": 1.0513243349269032,
+      "units": 4352
+    },
+    "repack_mid": {
+      "byteExactManifest": false,
+      "dHostManifestSHA": "42c8c0b1aad43cbb0c603a91f55afa0cfcfaabea50b08eee2ab99511e9383f97",
+      "encodedBytes": 1090385,
+      "files": 25,
+      "headerOsByteDifferences": 17,
+      "hostPython": "3.13.5",
+      "manifestSHA": "42c8c0b1aad43cbb0c603a91f55afa0cfcfaabea50b08eee2ab99511e9383f97",
+      "objects": 24,
+      "patchedChunksEqualPublished": 17,
+      "rawBytes": 3579436,
+      "seconds": 0.5732921978924423,
+      "units": 2177
+    },
+    "restore_end": {
+      "files": 40,
+      "rawSHA": "21a66f22eed943ea73c1d949f5df91c783040674117f6973f22c882d1cc479a3",
+      "sealStatus": "FIXTURE_END",
+      "seconds": 3.489514868007973,
+      "storeInventory": "cf7b3501037710aa6d38c9b24bca4a8e8c8ec019c0856c5c796993ad5a2ad595",
+      "token": {
+        "a": 4352,
+        "archive": "6829ad90790017c385d59615cb53f788d5b88a4b07008a1e2772cbc348908ee4",
+        "locked": false,
+        "u": 4352,
+        "unit": "9bc43238c9f34e07f04d603911527327a331270c90a6ef5aee444551457572e2",
+        "v": 8720
+      },
+      "treeInventory": "da227d32a39aa4bbd939f1726e2cbd95bafc2a2a1393bdc4b87545269005bb14",
+      "units": 4352
+    },
+    "restore_mid": {
+      "files": 25,
+      "rawSHA": "fbe18fd8d5230df105288c8d9f71f2f49b0847f0664544584af98d19f6bb2896",
+      "sealStatus": "PAUSED",
+      "seconds": 1.9312258791178465,
+      "storeInventory": "5405664d7b75d2bba61f09b2f80d65dfdcfae277824eff224dbb951fdb6e520d",
+      "token": {
+        "a": 2176,
+        "archive": "8d3d826c75f023d57574958dcae70add972b9925145e43ac59719f1d4a796358",
+        "locked": false,
+        "u": 2177,
+        "unit": "f7a998ff1a60d84f320c40a73eec2a68a9c692178978ecba441e4dd90d631791",
+        "v": 4362
+      },
+      "treeInventory": "33c447b5e19129f7ec48f519630443bc5e6c6cd6a41fb2891df997f7bd78be68",
+      "units": 2177
+    },
+    "verify_py_rejections": {
+      "naturalUnits": 0,
+      "rejections": [
+        "busy_writer",
+        "corrupt_active_tail",
+        "error_stop",
+        "missing_active_tail",
+        "missing_tail_at_pack",
+        "natural_missing_authority",
+        "stale_latest",
+        "wrong_local_anchor",
+        "wrong_previous"
+      ]
+    }
+  }
+}

@@ -1,0 +1,28 @@
+name: I08 W04 read-only science
+on:
+  push:
+    branches: ['i08-natural-observation-w04-20261220']
+    paths: ['artifacts/D09_I08_ORIGIN144/science_inheritance/cloud_scan.py']
+permissions:
+  contents: read
+jobs:
+  observe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            artifacts/D09_I08_ORIGIN144/cloud_natural_data
+            artifacts/D09_I08_ORIGIN144/science_inheritance
+      - run: |
+          python -B artifacts/D09_I08_ORIGIN144/science_inheritance/cloud_scan.py artifacts/D09_I08_ORIGIN144/cloud_natural_data e52ae353a054a6aaf42e7505d05bd3884798a40976a2262344db147d79e66471 science-w04.json
+          python -B artifacts/D09_I08_ORIGIN144/science_inheritance/cloud_role_track.py artifacts/D09_I08_ORIGIN144/cloud_natural_data e52ae353a054a6aaf42e7505d05bd3884798a40976a2262344db147d79e66471 role-w04.json 278528
+          sha256sum science-w04.json role-w04.json > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: i08-w04-science
+          path: |
+            science-w04.json
+            role-w04.json
+            SHA256SUMS

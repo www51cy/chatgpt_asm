@@ -1,0 +1,322 @@
+{
+  "format": "d09-i08-continuity-recovery-d-audit-submission-v1",
+  "date": "2026-12-20",
+  "role": "A manager submission to D independent scientific audit (not an audit verdict, not execution authorization, no READY signature)",
+  "branch": "engineering/e1-e2-u1-matrix-contract",
+  "state_at_submission": {
+    "naturalUnits": 0,
+    "originRootAdvancement": 0,
+    "execution": "NOT_AUTHORIZED",
+    "auditStatus": "UNAUDITED_PENDING_INDEPENDENT_D_AUDIT",
+    "v3EngineeringLimitedAcceptance": "synthetic fixture only; no natural entry"
+  },
+  "auditObject": {
+    "name": "joint V2 local windowed continuity and V3 remote Git-publication durable recovery (synthetic fixtures only)",
+    "v2": {
+      "packagePath": "artifacts/D09_I08_ORIGIN144/continuity",
+      "evidenceCommit": "e0e8b3ccd9ded8a20e10fbd3f1ce2e6329b8e413",
+      "preregCommit": "27ec29e891ebc3b97d29c7487c7f597287541df2",
+      "inputCommit": "8ee2d73d650fc462c69231a65e851d3495262085",
+      "packageFilesSha256": {
+        "PROTOCOL.md": "d22090eee5c8970ebf6c17b3266445bb0240bc8ef3b5af1f7b50601edb07cfcd",
+        "RESULT.md": "106ebf9a0759079d114a21d4a983fe27be9bc51e190d3056a0df768ca252b45d",
+        "SHA256SUMS": "4329eed3795377de02c65a813c85017f39fe332c4c300a790fc1764a26670083",
+        "window.py": "8885ea4c9a4386c376f4273a2d482d65b6954ea183fcfcb48092de800d179d76",
+        "verify.py": "1872b0ff31ca6e98d6e54f16c65d56a193bd42cb5c775a9f1c95f4083518c61d",
+        "reconcile.py": "e294857ad95d22903d3cd317239b98a79961406e0036e846fbd27f43328e45ed",
+        "reproduce.sh": "002b00e8904194ee202fbab7ba85109c3035c4a90f51e9f7bf77357854aada9a",
+        "seals.json": "7ddd22bcff92a09ff77d48847477e6fb8face09ca0c76a0ec42f489035693db2",
+        "reconciled.json": "15b1807332eae9f87e9c8aadadd7d1bc0691c197d35b942d9cd9494ec108c846",
+        "verified.json": "1bb98201c90ec05780bd5207c492f7a8385f64863e88671a9d0d051f1fa14408",
+        "budget.py": "7fa92087a62210fa3f8392a5ef4cb5b4d364260d67cc8776839b81452ec3d27c",
+        "budget.json": "0e39f5ac0a41db6af7fb9b83aaf720c930e7bae2607427987c551505d65f4c3b",
+        "local_host.json": "c3ef913df4139d540e7c3dce05c1cbb3b0b132779bdc8e7420f246848b61b82b"
+      },
+      "codeBindings": {
+        "protocol": "d22090eee5c8970ebf6c17b3266445bb0240bc8ef3b5af1f7b50601edb07cfcd",
+        "driver": "8885ea4c9a4386c376f4273a2d482d65b6954ea183fcfcb48092de800d179d76",
+        "runner": "a78315563d93bdd6fd46137eb61915753fa833b0fad68da57eb9cc336b630b90"
+      },
+      "syntheticEvidence": {
+        "verifiedUnits": 4352,
+        "rawSHA": "21a66f22eed943ea73c1d949f5df91c783040674117f6973f22c882d1cc479a3",
+        "anchorChain": "7ddd22bcff92a09ff77d48847477e6fb8face09ca0c76a0ec42f489035693db2",
+        "rejections": [
+          "wrong_anchor",
+          "missing_obs",
+          "extra_tail",
+          "error_stop",
+          "power_cut_after_unit",
+          "stale",
+          "archive_damage",
+          "terminal_reopen"
+        ],
+        "windowSeconds": [
+          [48, 1.0378],
+          [272, 3.5467],
+          [1904, 21.9049],
+          [3585, 21.5413],
+          [4352, 10.6316]
+        ],
+        "naturalUnits": 0
+      },
+      "scheduleAndBudget": {
+        "windows": 17,
+        "windowEnds": [69632, 139264, 208896, 278528, 348160, 417792, 487424, 557056, 626688, 696320, 765952, 835584, 905216, 974848, 1044480, 1114112, 1164297],
+        "historyUnitsPerFullWindow": 69632,
+        "normalTail": 50184,
+        "tailEOF": 1,
+        "directTotalHours": 8.306654843047896,
+        "directPeakMinutes": 35.348,
+        "segmentedSampleTotalHours": 6.300934181991677,
+        "segmentedSamplePeakMinutes": 28.15074666666667,
+        "coldAndBackupHours": 1.9414864246961805,
+        "estimatedBytes": 5840519040,
+        "availableBytes": 19171614720,
+        "availableRAM": 9754656768,
+        "continuousWindowVerified": false,
+        "execution": "NOT_AUTHORIZED"
+      }
+    },
+    "v3": {
+      "packagePath": "artifacts/D09_I08_ORIGIN144/remote_recovery",
+      "inputHead": "e0e8b3ccd9ded8a20e10fbd3f1ce2e6329b8e413",
+      "preregCommit": "62dc778ee6955880c86a8e9a3669dc0148754378",
+      "published272Commit": "890a0bcd2f085f31f4bbf29b590231769e883611",
+      "evidenceCommit": "4fc3d4202ff5582c4dddd609bfab31a18e194370",
+      "closeCommit": "cee6fd1a7d9db8f03c1aa9d24e063e9aeb6a26a7",
+      "packageFilesSha256": {
+        "RESULT.md": "b6bb34daaf1e03860cc071991db71a346c17aa4a1c1800117ca8b4a6e1c33f2a",
+        "verified.json": "7a190b52194f9f78949c552a0c1568e01a9df4f079d7ea44cdcffbe9739ef33d",
+        "LATEST.json": "06a54c07ee00cb57d1aab399a8e7b185ada2afb0e82cac0a20a389f328d9e557",
+        "publication.json": "78e448fdaa4672ba56c831ae47d81f64ef83b7f436ba5e72ee4e2dac67c60501",
+        "remote.py": "d24763b798166c7bce1b2e967af95a2c8f20dc7777efb64de4643c2cdfb745fe",
+        "pull_git.py": "862ffaabaffb9bb5a82fb87ef063f99c81f07138e444308de456f0b8676d7c2b",
+        "negative.py": "2e91a33cd9d1b12b451f5c487a4e118ef6d8954cc141e2e5526e19ffc05e9499",
+        "SHA256SUMS-272": "0ec6a1118f8af7d091566bd0e317fe16a4328b6bd27dec63b9ad0c851d4a1b44",
+        "SHA256SUMS-4352": "e3f16b2c933792bcdae2498451ab21f65ca03e2c5c33100c5ddbd0a0ea22ed50",
+        "run/272.json": "82f06daf9e116d66d82c1385367f9a2abfafec252ef5bf8fcb52bbe6a87d3efa",
+        "run/4352.json": "54e7bfdac7005134a004871c8c3158358a678b3e5a4cf1977a6ab632e57973f8"
+      },
+      "objects": {
+        "directory": "objects/",
+        "files": 49,
+        "manifest272Files": 8,
+        "manifest272Chunks": 8,
+        "manifest272UniqueObjects": 6,
+        "manifest4352Files": 39,
+        "manifest4352Chunks": 50,
+        "manifest4352UniqueObjects": 48,
+        "naming": "filename is SHA256 of content-addressed chunk"
+      },
+      "fixtureIdentity": {
+        "run": "I08-fixture-v1",
+        "tape": "e5d5a5a0d538c5ffdcf668f99cf9e2dc8dcc1528df110f5814abd7c7f25ff4fa",
+        "root": "e823e277bcec547d8e177e049deecdf7c890c60d5af18478f136ae43a3f7f2ae",
+        "mode": "fixture",
+        "auth": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "syntheticEvidence": {
+        "firstAnchor": "a53a06850d9ab47724a99b41333f636a551accaab911018b8d56a4b45da6af0b",
+        "firstToken": {"u": 272, "a": 272, "v": 545},
+        "unpublishedTailAnchor": "237b7c76965f72dcf73bdee991b62659a95fc31db5f31c7007f29203025a0832",
+        "unpublishedTailToken": {"u": 300, "a": 272, "v": 601},
+        "deletedRuntimeAndStage": true,
+        "remoteReadbackObjects": 6,
+        "restoredAnchor": "a53a06850d9ab47724a99b41333f636a551accaab911018b8d56a4b45da6af0b",
+        "restoredRawSHA": "6af4d20744ae8cba6ee3467ccc1dd594d6b63478d5e1b5f7f96c1e291d67f392",
+        "terminalAnchor": "ecaea99a67a1b54d9ccee4e28acf26a51cd735b791e156d34b520fa7a9950ca8",
+        "terminalToken": {"u": 4352, "a": 4352, "v": 8720},
+        "terminalUnit": "9bc43238c9f34e07f04d603911527327a331270c90a6ef5aee444551457572e2",
+        "terminalArchive": "6829ad90790017c385d59615cb53f788d5b88a4b07008a1e2772cbc348908ee4",
+        "terminalImage": "e6b88b1ba1791dd1759eeb29f4100eb8570d5237dab4a74354672ea564ec9ea1",
+        "verifiedUnits": 4352,
+        "rawSHA": "21a66f22eed943ea73c1d949f5df91c783040674117f6973f22c882d1cc479a3",
+        "actualFixtureUnitExecutions": 4380,
+        "recomputedUnpublishedTailUnits": 28,
+        "terminalFiles": 39,
+        "terminalObjects": 48,
+        "publication272SHA": "82f06daf9e116d66d82c1385367f9a2abfafec252ef5bf8fcb52bbe6a87d3efa",
+        "publication4352SHA": "54e7bfdac7005134a004871c8c3158358a678b3e5a4cf1977a6ab632e57973f8",
+        "negativePassed": 10,
+        "negativeRejections": [
+          "wrong_manifest_digest",
+          "stale_publication",
+          "missing_object",
+          "corrupt_object",
+          "extra_object",
+          "path_escape",
+          "wrong_anchor",
+          "wrong_raw_digest",
+          "duplicate_path",
+          "stopped_error"
+        ],
+        "firstReadback": 9,
+        "terminalReadback": 56,
+        "oldPublicationRejectedAgainstActualLatest": true,
+        "latest": {
+          "unit": 4352,
+          "manifestSHA": "54e7bfdac7005134a004871c8c3158358a678b3e5a4cf1977a6ab632e57973f8",
+          "anchor": "ecaea99a67a1b54d9ccee4e28acf26a51cd735b791e156d34b520fa7a9950ca8",
+          "previous": "82f06daf9e116d66d82c1385367f9a2abfafec252ef5bf8fcb52bbe6a87d3efa"
+        },
+        "sourceFileSHA": "50dbd601",
+        "sourceFileNote": "attachment 1(1).pdf is Microsoft XPS OPC/ZIP, not PDF/checkpoint, not used as machine input",
+        "naturalUnits": 0,
+        "originRootAdvancement": 0
+      }
+    },
+    "priorContextReadOnly": {
+      "naturalProtocolSha256": "312b07ffcb4a16e266652acbb7f862edccd3d7142298b23d45968965cd432f75",
+      "startupVerifiedSha256": "193d81cdb620124f4e44b5fab04a721baa32d34aecc505cb9c1add00b1297b34",
+      "runnerFreezeCommit": "b6c1a8655e5db2e71bbb599edabd6fe9d42e2477",
+      "runnerAuditCommit": "3dc871e5",
+      "runnerAuditScope": "limited PASS for that audited object only; does not automatically cover V2 or V3",
+      "hostMeasurementCommit": "4f66042f30ec4e7640993b1e02a38d166dea9c27",
+      "hostReceiptSha256": "69a34c2c21252be48f8c9f3db439e57dd28948bdc3da96ee04de502b119f5ae4",
+      "hostReceiptNote": "operator-declared window hours 0; execution NOT_AUTHORIZED; second-host measurement not an execution basis for current workspace V2",
+      "naturalIdentity": {
+        "run": "I08-origin-v1",
+        "engineSha256": "10c503609a61ca57a58d0f824d6472551289b343586d01a0bea3e8bd755459e0",
+        "journalSha256": "2cf7519b616f237f00b17b1f22b85324e070682676d48990fa2ebdbd698dfc35",
+        "tapeSha256": "85d4f67ddd1a48f326b8fd38b3c4855cac41b8ca210f4bd9966347f3cf13cc11",
+        "originRootSha256": "86926d72c434fb5a4b561583eb585027e05554fc067ef7c5e22a61cfcb5a1d13",
+        "originRootBytes": 2079
+      },
+      "naturalSchedule": {
+        "normalWindowUnits": 1164296,
+        "eofAdmissionIndex": 1164297,
+        "physicalWindowUnits": 1164297,
+        "maxTicks": 68488,
+        "segmentUnits": 272
+      },
+      "longRawEvidence": {
+        "path": "artifacts/D09_I08_ORIGIN144/long/verified.jsonl.gz",
+        "rawSHA": "21a66f22eed943ea73c1d949f5df91c783040674117f6973f22c882d1cc479a3"
+      }
+    }
+  },
+  "submissionDocument": {
+    "path": "artifacts/D09_I08_ORIGIN144_CONTINUITY_D_SUBMISSION/D_SUBMISSION.md",
+    "sha256": "1609da1e2a97793957eb26d50d1707790ff69a79598f268201fb7546ff52cf93"
+  },
+  "auditQuestions": [
+    {
+      "id": "Q1",
+      "topic": "V2 protocol difference and windowed continuity correctness",
+      "requiredChecks": [
+        "V2 adds only pause/reopen after a committed and double-confirmed unit; preserves single origin root, fixed three-slot physics, tape, TTL, engine, journal, observation, double confirmation, 272-unit segments, full prefix re-verification, port counting and per-generation accounting",
+        "pause only after a fully confirmed unit; external SIGINT/SIGTERM requests early pause after current unit safely ends and still points to the planned next window end; window length/process switches/observations do not affect dynamics",
+        "continuation invariants a=b*floor(u/b), v=2u+floor(u/b) with b=272; next unit must be u+1; reopen checks origin root/version/authorization/SQLite/all file digests/per-window seal chain and invokes frozen Run.recover over segments/tail/observations/fee originals/latest state matching u, a, v, unit digest, archive digest, 2079-byte state, cursors and port records",
+        "hard interrupt without valid external latest PAUSED anchor, crash and failure do not auto-resume or roll back to old copy; only externally saved/latest verified PAUSED anchor may resume",
+        "17 planned windows: 69,632 units per full window, 16 full windows, tail 50,184 normal units plus one EOF at 1,164,297; EOF only at legal terminal; data dir fixed to i08-local-authority-v2; per-window backup and external latest seal digest registration; no old anchor restart/concurrency/authorization reuse/prefix skip/manual token",
+        "implementation matches documentation across window.py/verify.py/reconcile.py/reproduce.sh"
+      ]
+    },
+    {
+      "id": "Q2",
+      "topic": "V2 synthetic evidence and budget adequacy",
+      "requiredChecks": [
+        "running bash reproduce.sh in an isolated copy reproduces five process boundaries, two SIGTERM after confirmation, two planned segment-end stops, directory copy cold-open, byte-identical 4352 raw rows versus continuous rawSHA 21a66f22..., five seal points and seal chain in seals.json, reconciled.json delivery/53-clear origin, and 8 rejections",
+        "recompute 17-window linear budget from measured continuous 85.652 s, segmented sum 58.662 s and 1.513 s copy/4352-unit cold-open; judge whether 6.30-8.31 h plus ~1.94 h backup/re-verify is reasonable, whether database growth/extra file hashing/waits/handoff/per-window prefix re-verification are undercounted, and whether it is explicitly a non-upper-bound estimate",
+        "continuousWindowVerified is false and no actual job window is claimed; check 19.17 GB available versus 5.84 GB double-plus-rebuild estimate and rolling single-latest-backup discipline (no permanent stacking, historical originals not removed)",
+        "if evidence is insufficient: require FAIL or list bounded zero-natural synthetic follow-up tests"
+      ]
+    },
+    {
+      "id": "Q3",
+      "topic": "V3 remote publication semantics, object reconstruction and negative controls",
+      "requiredChecks": [
+        "remote.py/negative.py/pull_git.py match RESULT semantics: per-logical-file gzip (existing .gz keeps original bytes), <=120000 B content-addressed chunks with dedup, manifest original name/size/original SHA/ordered chunks, LATEST+manifest+objects in one Git commit, no force push and expected-HEAD check, byte-exact readback",
+        "actual 272 publication commit 890a0bcd... (9 readback items), unpublished tail 273..300 (u=300,a=272,v=601) in verified.json, deletion of isolated dir and upload staging, refetch of 6 objects from the fixed commit and restore/validation, continuation 273..4352 matching continuous original, terminal u=a=4352/v=8720 and full image, 4,380 actual fixture executions including 28 pre-registered unpublished-tail recomputations, terminal commit 4fc3d420... 56 readback items, publication.json added at cee6fd1a... as close only, actual latest 4352 rejecting old 272 publication",
+        "independently reproduce all 10 negative rejections as real rejections, not declarations",
+        "objects/ 49 objects versus manifest sets (272: 8 logical files/8 chunk refs/6 unique; 4352: 39 logical files/50 chunk refs/48 unique); restore enforces exact object set, unique paths, no path escape, digests and latest",
+        "fixture identity I08-fixture-v1/e5d5a5a0.../e823e277... is fully separate from natural identity; origin root advancement 0"
+      ]
+    },
+    {
+      "id": "Q4",
+      "topic": "V2/V3 joint difference and explicit boundaries",
+      "requiredChecks": [
+        "shared deterministic/prefix/state/double-confirmation/window/port invariants and proof conditions (fixed execution code, trusted latest external anchor, no hidden state, single writer)",
+        "V3 relative to V2 adds only remote logical-publication and recovery boundary; prototype remains a synthetic fixture; frozen physics/runner/evidence unmodified",
+        "published prefix must not be recomputed; only pre-registered unpublished tail may be recomputed; rollback/selective republish/prefix skip prohibited, consistent strict budget across V2 and V3",
+        "V3 has no natural entry; V2 natural authorization does not carry over; old D authorization does not automatically cover V2/V3",
+        "RESULT explicitly states unverified boundaries: real power loss/device/log semantics, multi-host concurrency or malicious host, trusted latestness depends on trusted branch and single-executor discipline (not anti-malicious-rewrite proof), natural-scale remote data volume/object count/publication frequency/upload and readback time/recovery cost unmeasured, V3 has no natural-scale budget, 6.3-8.3 h is only the old V2 estimate and no completion-time guarantee"
+      ]
+    },
+    {
+      "id": "Q5",
+      "topic": "authorization gate, port counting and scientific boundaries",
+      "requiredChecks": [
+        "window.py validates authorization/version and creates no execution directory on missing or malformed authorization",
+        "natural fixture and natural root not mixed; natural units 0, origin root advancement 0, 204/145 not started, no token/no natural run",
+        "per-generation accounting (material fill, same-value historical contribution, delivery and successor actual consumption separated) and port markers with F4-PORT-FALLBACK-BOUNDED-ACCEPTANCE trigger counting/accounting preserved; EOF rules preserved",
+        "frozen physics/origin root/tape/natural protocol/frozen runner and existing evidence unmodified by SHA comparison"
+      ]
+    },
+    {
+      "id": "Q6",
+      "topic": "program-enforced versus process-discipline boundary judgment",
+      "requiredChecks": [
+        "D independently judges whether external latest PAUSED anchor + trusted local workspace + single-executor discipline suffices for the V2 engineering gate, and whether trusted branch latest commit + expected HEAD + single-executor discipline suffices for the V3 engineering gate, given no cryptographic/multi-host/real-power-loss verification",
+        "if insufficient: mark corresponding item FAIL or list bounded zero-natural isolated-synthetic follow-up tests, and state which conclusions require later real-host and natural-scale verification"
+      ]
+    }
+  ],
+  "dBoundaries": {
+    "readOnlyAudit": true,
+    "syntheticTempOnly": true,
+    "naturalUnitsAllowed": 0,
+    "prohibited": [
+      "setting D09_NATURAL_AUTHORIZATION=AUTHORIZED",
+      "running natural_runner.py run",
+      "executing any natural unit",
+      "rerunning 204/145 or producing new natural reference",
+      "starting any natural lineage computation",
+      "modifying frozen physics/candidate/origin root/tape/primary evidence/old audit records/V2 or V3 packages/prereg packages/this submission",
+      "deployment or CI",
+      "word substitution by fixture or UID",
+      "issuing A authorization"
+    ],
+    "optionalZeroNaturalCommands": [
+      "cd artifacts/D09_I08_ORIGIN144/continuity && sha256sum -c SHA256SUMS",
+      "bash artifacts/D09_I08_ORIGIN144/continuity/reproduce.sh",
+      "cd artifacts/D09_I08_ORIGIN144/remote_recovery && sha256sum -c SHA256SUMS-272 && sha256sum -c SHA256SUMS-4352"
+    ],
+    "notes": [
+      "V3 LATEST.json currently points to terminal 4352; independent re-verification of old 272 publication must explicitly fix commit 890a0bcd... as historical fixture, not claim it is current latest",
+      "remote.py restore terminal argument performs read-only terminal reconstruction; terminal must never be reopened for advancement",
+      "synthetic tests must use isolated copies with fresh data directories and must not write into repository evidence directories"
+    ]
+  },
+  "expectedDAuditOutput": "science/D09_I08_CONTINUITY/AUDIT.md",
+  "dMustNotModify": [
+    "CURRENT.md",
+    "HANDOFF.md",
+    "artifacts/D09_I08_ORIGIN144/continuity/",
+    "artifacts/D09_I08_ORIGIN144/remote_recovery/",
+    "artifacts/D09_I08_ORIGIN144_CONTINUITY_D_SUBMISSION/",
+    "artifacts/D09_I08_ORIGIN144_NATURAL_RUNNER_FREEZE/",
+    "artifacts/D09_I08_ORIGIN144_NATURAL_PREREG/"
+  ],
+  "afterDPass": {
+    "nextActor": "A",
+    "nextSteps": [
+      "verify remote publication frequency, object/data volume, upload and readback time, resource and time budget required for long-range natural-scale runs",
+      "verify actual current-workspace available window and rolling backup readiness",
+      "separately issue authorization bound to protocol version and actual host report only after admission conditions are met",
+      "then authorize a single 68,488-tick origin-start natural lineage computation (1,164,296 normal units plus EOF admission index 1,164,297)",
+      "examine inheritance of existing scientific capabilities and cross-generation reuse and recursive accumulation of effective processing mechanisms"
+    ]
+  },
+  "standingBoundaries": {
+    "M5": "sole formal authority",
+    "9a": "bounded synthetic evidence only",
+    "9b": "not passed",
+    "10": "not passed",
+    "perGenerationAccounting": "material fill, same-value historical contribution, delivery and successor actual consumption listed separately, not substituted",
+    "portMarkerFallback": "F4-PORT-FALLBACK-BOUNDED-ACCEPTANCE; future natural runs must separately report trigger-related scientific effects, no equivalence claim",
+    "noNaturalExecution": "naturalUnits 0; originRootAdvancement 0; execution NOT_AUTHORIZED; 204/145 not started"
+  }
+}

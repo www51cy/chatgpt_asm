@@ -1,5 +1,9 @@
 # D09 I08 HANDOFF（A，2026-12-18）
 
+## 2026-12-20 A · V3 限定验收通过；V2/V3 联合提交 D 独立审计
+
+[送审裁决](../D09_I08_ORIGIN144_CONTINUITY_D_SUBMISSION/D_SUBMISSION.md) · [机器清单](../D09_I08_ORIGIN144_CONTINUITY_D_SUBMISSION/submission.json) · V2 [协议](continuity/PROTOCOL.md) / [结果](continuity/RESULT.md) · V3 [结果](remote_recovery/RESULT.md) / [回读](remote_recovery/publication.json)。V2 证据 e0e8b3cc（预登记 27ec29e8，输入 8ee2d73d）；V3 预登记 62dc778e、原 272 发布 890a0bcd、实证 4fc3d420、A 收口 cee6fd1a。A 对 V3 仅作合成工程能力限定验收，无自然入口。D 请绑定实际提交在 science/D09_I08_CONTINUITY/AUDIT.md 联合独立审查：V2 窗口/锚/全状态/恢复/备份/EOF/授权/端口/预算及程序与流程边界；V3 发布语义/对象清单与重建/原子性或预期 HEAD/未发布尾严格预算/10 负控/实际最新拒绝旧发布、自然级资源缺口、V2 与 V3 差异；两者合成夹具身份与原根零推进。仅只读和隔离合成复算；禁止设令牌、自然执行、204/145、启动自然谱系、改冻结物理或既有证据、代签。D 通过后 A 另行核实长程远端发布频率、资源与时间预算及当前工作区实际窗口与滚动备份，满足准入条件才另裁唯一一次 68,488 拍原始开局自然谱系计算及科学能力继承/有效加工跨代复用与递归积累检验。当前零自然单元、原根零推进、NOT_AUTHORIZED；M5 保持，9a 有界，9b/10 未过。
+
 ## 2026-12-20 A · V3远端持久接续有限实证完成，转D独立审查
 
 [结果](remote_recovery/RESULT.md) · [原件](remote_recovery/verified.json) · [回读](remote_recovery/publication.json)。受审证据 4fc3d4202ff5582c4dddd609bfab31a18e194370，原272发布 890a0bcd2f085f31f4bbf29b590231769e883611。实际从远端失场恢复、未发布28单元按事前约定重算、4352行字节相同、十拒绝及实际最新拒绝旧发布。D审查V2/V3差异、对象/封存链、发布原子性、未发布尾预算与真实故障区别，以及自然级资源。只允许独立零自然审查；V3无自然入口，A后续评估后另行裁决。禁止启动自然、204/145、变物理或代签；M5和科学阶梯保持。

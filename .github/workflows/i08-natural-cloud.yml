@@ -18,6 +18,7 @@ jobs:
           fetch-depth: 1
           persist-credentials: true
           sparse-checkout: |
+            .github/workflows
             artifacts/D09_I08_ORIGIN144
             artifacts/D09_I08_ORIGIN144_NATURAL_RUNNER_FREEZE
             artifacts/D09_I08_ORIGIN144_NATURAL_PREREG

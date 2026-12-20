@@ -1,0 +1,133 @@
+{
+  "adapterSHA": "0c8173bd264384716a068bb5c86957a8869dfac2404ccceced67d6846cd3bba6",
+  "continuousWindowVerified": false,
+  "derived": {
+    "bridgePatches": 3,
+    "derivedBridgeSha256": "30571af8429e9e798f50e8bae52bf6499a22e091ccfc9ab9664963d2ba4c8cd5",
+    "derivedLedgerSha256": "55c0c93e797a97dca916513b92613678a53153306bfa1fb4934a5b5072be9de3",
+    "ledgerPatches": 3
+  },
+  "fixtureUnits": 0,
+  "freeBytesAfter": 19132706816,
+  "freeBytesBefore": 19132706816,
+  "freeInodes": 1300118,
+  "freezeSHA": "4426664071a0baaed7fcedbe8563b574886057812c305e1c48750a53e4742cf3",
+  "historicalCopy": {
+    "bytes": 7096050,
+    "files": 40,
+    "inventory": "da227d32a39aa4bbd939f1726e2cbd95bafc2a2a1393bdc4b87545269005bb14",
+    "sameVolume": true,
+    "seconds": 0.08737188400004925
+  },
+  "memoryAvailable": 9816272896,
+  "missingAuthorizationReject": {
+    "seconds": 0.062437048999981926,
+    "status": 1,
+    "stderr": "RuntimeError: authorization file missing: /workspace/scratch/fda331a98ea8/i08-host-zero-xzbgneln/missing_auth.json"
+  },
+  "mount": {
+    "device": "/dev/vdb",
+    "filesystem": "ext4",
+    "mount": "/workspace"
+  },
+  "naturalUnits": 0,
+  "node": "v24.24.0",
+  "origin": [
+    {
+      "bytes": 2079,
+      "create": true,
+      "mro": [
+        "Run",
+        "object"
+      ],
+      "seconds": 0.3807814790000066,
+      "state": {
+        "globals": {
+          "active_mask": 0,
+          "input_scalar": 0,
+          "occupied_at_start_mask": 0,
+          "phase": 0,
+          "scratch_zero": true,
+          "slot_cursor": 0,
+          "terminal": 0,
+          "tick_cursor": 0,
+          "work_remaining": 0
+        },
+        "identity": {
+          "engine": "10c503609a61ca57a58d0f824d6472551289b343586d01a0bea3e8bd755459e0",
+          "journal": "2cf7519b616f237f00b17b1f22b85324e070682676d48990fa2ebdbd698dfc35",
+          "run": "I08-origin-v1",
+          "tape": "85d4f67ddd1a48f326b8fd38b3c4855cac41b8ca210f4bd9966347f3cf13cc11"
+        },
+        "image": "86926d72c434fb5a4b561583eb585027e05554fc067ef7c5e22a61cfcb5a1d13",
+        "root": "86926d72c434fb5a4b561583eb585027e05554fc067ef7c5e22a61cfcb5a1d13",
+        "token": {
+          "a": 0,
+          "archive": "0574eb1c510e2a7a169b1b860564ce9f74674bb74d5841918e9fb9aceafbecbb",
+          "locked": false,
+          "u": 0,
+          "unit": "0574eb1c510e2a7a169b1b860564ce9f74674bb74d5841918e9fb9aceafbecbb",
+          "v": 0
+        }
+      }
+    },
+    {
+      "bytes": 2079,
+      "create": false,
+      "mro": [
+        "Run",
+        "object"
+      ],
+      "seconds": 0.28971434499999305,
+      "state": {
+        "globals": {
+          "active_mask": 0,
+          "input_scalar": 0,
+          "occupied_at_start_mask": 0,
+          "phase": 0,
+          "scratch_zero": true,
+          "slot_cursor": 0,
+          "terminal": 0,
+          "tick_cursor": 0,
+          "work_remaining": 0
+        },
+        "identity": {
+          "engine": "10c503609a61ca57a58d0f824d6472551289b343586d01a0bea3e8bd755459e0",
+          "journal": "2cf7519b616f237f00b17b1f22b85324e070682676d48990fa2ebdbd698dfc35",
+          "run": "I08-origin-v1",
+          "tape": "85d4f67ddd1a48f326b8fd38b3c4855cac41b8ca210f4bd9966347f3cf13cc11"
+        },
+        "image": "86926d72c434fb5a4b561583eb585027e05554fc067ef7c5e22a61cfcb5a1d13",
+        "root": "86926d72c434fb5a4b561583eb585027e05554fc067ef7c5e22a61cfcb5a1d13",
+        "token": {
+          "a": 0,
+          "archive": "0574eb1c510e2a7a169b1b860564ce9f74674bb74d5841918e9fb9aceafbecbb",
+          "locked": false,
+          "u": 0,
+          "unit": "0574eb1c510e2a7a169b1b860564ce9f74674bb74d5841918e9fb9aceafbecbb",
+          "v": 0
+        }
+      }
+    }
+  ],
+  "originAuthorityCreated": false,
+  "python": "3.12.16",
+  "reservation": {
+    "allocatedBytes": 6000005120,
+    "freeAfterRelease": 19132702720,
+    "freeBefore": 19132702720,
+    "freeDuring": 13132697600,
+    "passed": true,
+    "requestedBytes": 6000000000,
+    "seconds": 0.005428759999972499
+  },
+  "root": "/workspace/scratch/fda331a98ea8",
+  "seconds": 0.914805931999922,
+  "source": "/workspace/scratch/fda331a98ea8/window_end_restored",
+  "storageModelBytes": 4377062208,
+  "windowIdentity": {
+    "driver": "8885ea4c9a4386c376f4273a2d482d65b6954ea183fcfcb48092de800d179d76",
+    "protocol": "d22090eee5c8970ebf6c17b3266445bb0240bc8ef3b5af1f7b50601edb07cfcd",
+    "runner": "a78315563d93bdd6fd46137eb61915753fa833b0fad68da57eb9cc336b630b90"
+  }
+}

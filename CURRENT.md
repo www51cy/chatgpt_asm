@@ -1,5 +1,7 @@
 # ASM 科研总路线与累积知识（CURRENT）
 
+**2026-12-20 A · W07唯一尝试已实际登记且正在执行。** 数据分支RUNNING99f71b78，run50617589969/attempt1，绑定W06已发布f249639b及原manifest/anchor，417793..487424（目标28672拍）；未PUBLISHED前不得重发/补跑。下一执行点：从本票继续验收实际发布与科学原件，非重复诊断。 [真实运行票](artifacts/D09_I08_ORIGIN144/cloud_execute/W07_RUNNING_STATE.json)。
+
 **2026-12-20 A · W06完整科学验收：内生自改程序连续消费复现，生产资源门仍阻塞。** 只读run50617444275，1536段/417792原单元，115310592材料格前后比对、1286259改值；真实ZIP及内部SHA匹配，W05科学/角色前缀精确相同，431条旧WRITE精确保持，新增523条两独立提取匹配。新增1228后生FETCH、523自身WRITE（506同值、17改值、驻留历史0）；3次程序改值均连续全四格至实取指，其中20831拍unit354142格53 0→2，pc1字2021→2221，解码6→8，unit354176读取新字；另两例解码保持。PC2另出现24330拍READ，累计420次，不能据此判旧加工功能等价恢复。新增38首填均非后生生产，新增出生0；累计1出生、131首填、13449后生FETCH/954 WRITE。生产机会逐次前像累计1259/1259 ALLOC无空槽且无自身待生产子体、全拒绝；W05的1258行逐字节前缀一致，W06新增1次。保持固定容量与自然生命周期，不启动匹配反事实、不把操作改写等同机制递归或后继生产；9a有界、9b/10未过。 [全量核验](artifacts/D09_I08_ORIGIN144/science_inheritance/W06_VERIFIED.json) · [WRITE全态](artifacts/D09_I08_ORIGIN144/science_inheritance/W06_WRITE_EFFECT_VERIFIED.json) · [生产机会](artifacts/D09_I08_ORIGIN144/science_inheritance/W06_ALLOC_FRONTIER_VERIFIED.json)。
 
 **2026-12-20 A · W06唯一实际自然续算封存及独立回读通过，累计24576拍/417792单元。** run50616212940成功，W05 PUBLISHED124cc3ab→RUNNING57d1fd55→STAGED9c5b8501→PUBLISHEDf249639b，真正收据ZIP SHA与W05/W06清单SHA吻合，2569旧不可变清单项全同，仅ledger.db变动；3083文件/3327对象/681853781原始字节，冻结根/身份/输入/代码/前锚精确保持。A仅批准同轨迹W07连续417793..487424（目标28672拍），绑定PUBLISHEDf249639b、原auth49d578b4、manifest99c9c131及anchor3fac876f；实际冷开/资源门/唯一尝试票，失败不补跑。W06只读科学与WRITE全态提取已提交682d67af，待原件验收；不提前判科学成果。9a有界、9b/10未过。 [实际续算验收](artifacts/D09_I08_ORIGIN144/cloud_execute/W06_ACCEPTANCE.json)

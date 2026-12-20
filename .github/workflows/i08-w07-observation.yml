@@ -1,0 +1,48 @@
+name: I08 W07 read-only science and WRITE effects
+on:
+  push:
+    branches: ['i08-natural-observation-w07-20261220']
+    paths: ['.github/workflows/i08-w07-observation.yml']
+permissions:
+  contents: read
+jobs:
+  science:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            artifacts/D09_I08_ORIGIN144/cloud_natural_data
+            artifacts/D09_I08_ORIGIN144/science_inheritance
+      - run: |
+          python -B artifacts/D09_I08_ORIGIN144/science_inheritance/cloud_scan.py artifacts/D09_I08_ORIGIN144/cloud_natural_data 7d1b0214887267a35e9f1c0d6411e5ad02d48eeca98a42dae0fd3e3d450066d4 science-w07.json
+          python -B artifacts/D09_I08_ORIGIN144/science_inheritance/cloud_role_track.py artifacts/D09_I08_ORIGIN144/cloud_natural_data 7d1b0214887267a35e9f1c0d6411e5ad02d48eeca98a42dae0fd3e3d450066d4 role-w07.json 487424
+          sha256sum science-w07.json role-w07.json > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: i08-w07-science
+          path: |
+            science-w07.json
+            role-w07.json
+            SHA256SUMS
+  effects:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            artifacts/D09_I08_ORIGIN144/cloud_natural_data
+            artifacts/D09_I08_ORIGIN144/science_inheritance
+      - run: |
+          python -B artifacts/D09_I08_ORIGIN144/science_inheritance/cloud_selfwrite_w07.py artifacts/D09_I08_ORIGIN144/cloud_natural_data 7d1b0214887267a35e9f1c0d6411e5ad02d48eeca98a42dae0fd3e3d450066d4 writes-w04-w07.json
+          python -B artifacts/D09_I08_ORIGIN144/science_inheritance/cloud_state_effect_w07.py artifacts/D09_I08_ORIGIN144/cloud_natural_data 7d1b0214887267a35e9f1c0d6411e5ad02d48eeca98a42dae0fd3e3d450066d4 state-effect-w07.json
+          sha256sum writes-w04-w07.json state-effect-w07.json > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: i08-w07-write-effects
+          path: |
+            writes-w04-w07.json
+            state-effect-w07.json
+            SHA256SUMS

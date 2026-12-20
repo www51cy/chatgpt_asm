@@ -1,0 +1,247 @@
+{
+  "newFirstfillActors": {
+    "0:1->2:1": 36
+  },
+  "newFirstfillCells": [
+    2,
+    3,
+    4,
+    5,
+    7,
+    8,
+    11,
+    16,
+    18,
+    20,
+    22,
+    23,
+    25,
+    26,
+    29,
+    31,
+    38,
+    41,
+    48,
+    49,
+    50,
+    51,
+    54,
+    55,
+    56,
+    62,
+    65,
+    67,
+    68,
+    71,
+    79,
+    81,
+    82,
+    85,
+    89,
+    91
+  ],
+  "newFetchOperations": {
+    "5:halt": 30,
+    "8:advance": 383,
+    "6:advance": 137,
+    "1:advance": 4,
+    "4:soft_fault": 110,
+    "0:refuse_advance": 382,
+    "3:advance": 248,
+    "7:advance": 352,
+    "2:soft_fault": 104
+  },
+  "sourceData": "f9053754a36360d71d311d66b4a3d72edd6d9ac9",
+  "observerCommit": "4ac8f800e1283883e347801df736fe3dd7d38243",
+  "run": 50619207208,
+  "artifactId": 17362574046,
+  "artifactSHA256": "34493ce30f1487724c032131122648c965fc52599107c4dbbe445d37486d7221",
+  "manifest": "7d1b0214887267a35e9f1c0d6411e5ad02d48eeca98a42dae0fd3e3d450066d4",
+  "rawSHA": "a98c0bc198c7791f8ce328a458fa6c1ac296a495957add43812fcad9b43f917e",
+  "units": 487424,
+  "segments": 1792,
+  "materialCellsCompared": 134529024,
+  "materialChanges": 1511203,
+  "priorSciencePrefixesExact": true,
+  "priorRolePrefixesExact": true,
+  "completeBirths": 1,
+  "firstfills": 167,
+  "postbirthFetches": 15199,
+  "newPostbirthFetches": 1750,
+  "postbirthWrites": 954,
+  "newPostbirthWrites": 0,
+  "newOtherPCReads": 1,
+  "pc2ReadTotal": 423,
+  "pc2LastRead": 26972,
+  "pc2NewOperations": {
+    "1:advance": 3,
+    "7:advance": 104
+  },
+  "pc2NewWordChanges": [
+    {
+      "unit": 442386,
+      "tick": 26022,
+      "phase": 4,
+      "slot": 1,
+      "before": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "after": [
+        0,
+        1,
+        2,
+        1
+      ],
+      "material": [
+        [
+          58,
+          1,
+          2
+        ]
+      ],
+      "writes": [],
+      "events": [
+        {
+          "ordinal": 0,
+          "op": "STATUS",
+          "j": 1,
+          "from": 3,
+          "to": 2
+        },
+        {
+          "ordinal": 1,
+          "op": "MATERIAL",
+          "j": 1,
+          "cells": [
+            [
+              58,
+              1,
+              2
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "unit": 444953,
+      "tick": 26173,
+      "phase": 4,
+      "slot": 1,
+      "before": [
+        0,
+        1,
+        2,
+        1
+      ],
+      "after": [
+        0,
+        1,
+        2,
+        0
+      ],
+      "material": [
+        [
+          59,
+          1,
+          0
+        ]
+      ],
+      "writes": [],
+      "events": [
+        {
+          "ordinal": 0,
+          "op": "STATUS",
+          "j": 1,
+          "from": 3,
+          "to": 2
+        },
+        {
+          "ordinal": 1,
+          "op": "MATERIAL",
+          "j": 1,
+          "cells": [
+            [
+              59,
+              1,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "unit": 458876,
+      "tick": 26992,
+      "phase": 4,
+      "slot": 1,
+      "before": [
+        0,
+        1,
+        2,
+        0
+      ],
+      "after": [
+        2,
+        1,
+        2,
+        0
+      ],
+      "material": [
+        [
+          56,
+          0,
+          2
+        ]
+      ],
+      "writes": [],
+      "events": [
+        {
+          "ordinal": 0,
+          "op": "MATERIAL",
+          "j": 1,
+          "cells": [
+            [
+              56,
+              0,
+              2
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "newBirths": 0,
+  "newFirstfills": 36,
+  "newPostbirthFirstfillCandidates": 0,
+  "endpoint": [
+    {
+      "handle": [
+        0,
+        1
+      ],
+      "status": 3,
+      "nonhole": 92
+    },
+    {
+      "handle": [
+        1,
+        1
+      ],
+      "status": 2,
+      "nonhole": 92
+    },
+    {
+      "handle": [
+        2,
+        1
+      ],
+      "status": 1,
+      "nonhole": 75
+    }
+  ],
+  "released": 0,
+  "boundary": "Hosted full raw read-only observation; local identity/prefix/reception check; not matched causal counterfactual. No new physical advance by observer."
+}

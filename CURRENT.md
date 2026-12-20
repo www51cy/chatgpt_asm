@@ -1,5 +1,7 @@
 # ASM 科研总路线与累积知识（CURRENT）
 
+**2026-12-20 A · 真实第二宿主预检未满足时间条件** [原件](artifacts/D09_I08_ORIGIN144/host_handoff/measurement/receipt.json) · [复算与执行端下一步](artifacts/D09_I08_ORIGIN144/host_review/README.md)。原始根与身份一致，合成双确认完成。该卷线性外推约21.8天，未声明连续可用小时。保持冻结自然基线，先在真实执行端定位工作卷与确认耗时，不因性能重写科学物理。零新增自然拍，M5、9a有界及9b/10未过保持。
+
 **2026-12-19 A · 已交付的保留字没有被实际取指，合成限定** [逐字逐格证据](artifacts/D09_I08_ORIGIN144/readers/RESULT.md) · [第二宿主交接](artifacts/D09_I08_ORIGIN144/host_handoff/README.md)。2@1 取 PC2 的0200零次，七次写尝试来自 PC7 的0222且均软失败。出生程序无 ALLOC 和 SEAL。自然基线未启动，待实际宿主预检回传。
 
 **2026-12-19 A · 第二宿主预检交接** [执行说明](artifacts/D09_I08_ORIGIN144/host_handoff/README.md)。执行端仅回传四份测量原件。当前未收到另一台机器的测量，原根零推进，M5 保持，冻结自然执行仍未授权。

@@ -1,0 +1,47 @@
+{
+  "schema": "ASM-LEASE-REHEARSAL-EVIDENCE-1",
+  "scope": "fixture-only; simulated classified loss; real remote CAS",
+  "source": "3e9acd56ceba42fb328c2e4e430ce1b05ac8c76e",
+  "branch": "i08-window-lease-rehearsal-20261220",
+  "attempt": {
+    "commit": "4be6bc6f6f5262d613a4f9ab82f22a39c36ced80",
+    "stateSHA": "f2f11486f95e09d7f3e45c3c5d589428832458dc3d6a7d9b490d6a9d06120ee0",
+    "gitBlob": "5648d1dd1fd994e81ffc30bbb9c1c2e79cf1b544",
+    "verifiedReadback": true
+  },
+  "reservation": {
+    "commit": "9a0c2d9950bacbbc3d193415ded16ed39d338733",
+    "stateSHA": "fc4cf90385a5a6b616eb6f366ce8757644ed48dd9168b68021c6a658d5182f1b",
+    "gitBlob": "da232240bd120d9fd12a00593275fb07f4efbeed",
+    "verifiedReadback": true
+  },
+  "stale": {
+    "expectedStale": "4be6bc6f6f5262d613a4f9ab82f22a39c36ced80",
+    "attemptedDescendant": "03b180823ad539f0dd8580e659bc859aea2619ef",
+    "actual": "9a0c2d9950bacbbc3d193415ded16ed39d338733",
+    "response": {
+      "error": "Action failed",
+      "error_code": "UNKNOWN"
+    },
+    "failedAsIntended": true
+  },
+  "sameCandidateCAS": {
+    "target": "9e48e23544a8150c670bd6fb8f61848ee6e7631c",
+    "stale": "4be6bc6f6f5262d613a4f9ab82f22a39c36ced80",
+    "head": "9a0c2d9950bacbbc3d193415ded16ed39d338733",
+    "staleResult": {
+      "error": "Action failed",
+      "error_code": "UNKNOWN"
+    },
+    "headAfterStale": "9a0c2d9950bacbbc3d193415ded16ed39d338733",
+    "correctResult": {
+      "success": true
+    },
+    "headAfterCorrect": "9e48e23544a8150c670bd6fb8f61848ee6e7631c",
+    "stateBlob": "da232240bd120d9fd12a00593275fb07f4efbeed",
+    "passed": true
+  },
+  "deletedAndRefetchedStates": 2,
+  "machineUnits": 0,
+  "authorized": false
+}

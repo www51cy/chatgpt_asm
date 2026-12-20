@@ -1,0 +1,693 @@
+{
+  "commit_binding": {
+    "audited_head_before_d_commit": "476a7e7ff21cac605e9b30bc1cabcedbd591c840",
+    "submission_commit": "476a7e7ff21cac605e9b30bc1cabcedbd591c840",
+    "commits": {
+      "v2Input": "8ee2d73d650fc462c69231a65e851d3495262085",
+      "v2Prereg": "27ec29e891ebc3b97d29c7487c7f597287541df2",
+      "v2Evidence": "e0e8b3ccd9ded8a20e10fbd3f1ce2e6329b8e413",
+      "v3Prereg": "62dc778ee6955880c86a8e9a3669dc0148754378",
+      "v3Published272": "890a0bcd2f085f31f4bbf29b590231769e883611",
+      "v3Evidence": "4fc3d4202ff5582c4dddd609bfab31a18e194370",
+      "v3Close": "cee6fd1a7d9db8f03c1aa9d24e063e9aeb6a26a7",
+      "submission": "476a7e7ff21cac605e9b30bc1cabcedbd591c840"
+    }
+  },
+  "v2_evidence": {
+    "verifiedUnits": 4352,
+    "rawSHA": "21a66f22eed943ea73c1d949f5df91c783040674117f6973f22c882d1cc479a3",
+    "anchorChain": "7ddd22bcff92a09ff77d48847477e6fb8face09ca0c76a0ec42f489035693db2",
+    "rejections": [
+      "wrong_anchor",
+      "missing_obs",
+      "extra_tail",
+      "error_stop",
+      "power_cut_after_unit",
+      "stale",
+      "archive_damage",
+      "terminal_reopen"
+    ],
+    "windowSeconds": [
+      [
+        48,
+        1.0378
+      ],
+      [
+        272,
+        3.5467
+      ],
+      [
+        1904,
+        21.9049
+      ],
+      [
+        3585,
+        21.5413
+      ],
+      [
+        4352,
+        10.6316
+      ]
+    ],
+    "naturalUnits": 0,
+    "specific_seals": [
+      {
+        "cut": 48,
+        "a": 0,
+        "v": 96,
+        "status": "PAUSED",
+        "requested": true,
+        "anchor": "ce2a9d8c76c629ba5161b3439d86663f3c6fe1858da78d0821731ad011d8f421"
+      },
+      {
+        "cut": 272,
+        "a": 272,
+        "v": 545,
+        "status": "PAUSED",
+        "requested": false,
+        "anchor": "c50715b4c168408564f82b08c5c1f75acd0052d33449a3c7d4a086d82ec99166"
+      },
+      {
+        "cut": 1904,
+        "a": 1904,
+        "v": 3815,
+        "status": "PAUSED",
+        "requested": false,
+        "anchor": "bf05d31776612a7f16941fd343c8f1eb79c7934fd82d3e87728aceaf3ad1e33b"
+      },
+      {
+        "cut": 3585,
+        "a": 3536,
+        "v": 7183,
+        "status": "PAUSED",
+        "requested": true,
+        "anchor": "832c58ac427ca8bfab0d809f12a88900742a8d61b9216790fcc0711371f5eb5e"
+      },
+      {
+        "cut": 4352,
+        "a": 4352,
+        "v": 8720,
+        "status": "FIXTURE_END",
+        "requested": false,
+        "anchor": "213b1f223f552934c7a8f159d8e5e3a592aa7c0ef52cb37deae61619a220a866"
+      }
+    ]
+  },
+  "v2_budget": {
+    "local_host_node": "v24.24.0",
+    "local_host_python": "3.12.16",
+    "fixtureSeconds": 85.652,
+    "copyColdSeconds": 1.513,
+    "segmentedSampleSumSeconds": 58.6623,
+    "direct": {
+      "coreHours": 6.365168418351717,
+      "totalHours": 8.306654843047896,
+      "peakMinutes": 35.348
+    },
+    "segmentedSample": {
+      "coreHours": 4.359447757295495,
+      "totalHours": 6.300934181991677,
+      "peakMinutes": 28.15074666666667
+    },
+    "coldAndBackupHours": 1.9414864246961805,
+    "estimatedBytes": 5840519040,
+    "availableBytes": 19171614720,
+    "ratio_available_to_estimate": 3.2825190002291302,
+    "continuousWindowVerified": false,
+    "execution": "NOT_AUTHORIZED",
+    "not_an_upper_bound": true
+  },
+  "natural_gate_probes": {
+    "missing_auth": "rejected before data directory creation",
+    "malformed_auth": "rejected before data directory creation",
+    "data_dir": "i08-local-authority-v2",
+    "data_dir_exists": false,
+    "naturalUnits": 0
+  },
+  "v3_reported_readback_counts": {
+    "firstReadback": 9,
+    "tree_890a0bcd_files": 9,
+    "terminalReadback": 56,
+    "tree_4fc3d420_files_total": 59,
+    "tree_4fc3d420_objects": 49,
+    "tree_4fc3d420_nonobjects": 10,
+    "note": "firstReadback=9 matches tree file count at 890a0bcd; terminalReadback=56 is an A process observation not derivable from tree counts (59=49+10) or commit change count (51); all tree files/objects were independently hash-checked."
+  },
+  "v3_restore_and_negative": {
+    "manifest272": {
+      "files": 8,
+      "refs": 8,
+      "unique": 6,
+      "dirs": 8
+    },
+    "manifest4352": {
+      "files": 39,
+      "refs": 50,
+      "unique": 48,
+      "dirs": 8
+    },
+    "objects_total": 49,
+    "refs_intersection": 5,
+    "restore272_proof_matches_verified": true,
+    "restore272_rawSHA": "6af4d20744ae8cba6ee3467ccc1dd594d6b63478d5e1b5f7f96c1e291d67f392",
+    "checksums272": "8/8 OK",
+    "negative": {
+      "rejections": [
+        "wrong_manifest_digest",
+        "stale_publication",
+        "missing_object",
+        "corrupt_object",
+        "extra_object",
+        "path_escape",
+        "wrong_anchor",
+        "wrong_raw_digest",
+        "duplicate_path",
+        "stopped_error"
+      ],
+      "passed": 10,
+      "naturalUnits": 0
+    },
+    "old272_rejected_against_latest4352": true,
+    "restore4352_terminal_proof_matches_verified": true,
+    "restore4352_rawSHA": "21a66f22eed943ea73c1d949f5df91c783040674117f6973f22c882d1cc479a3",
+    "checksums4352": "39/39 OK",
+    "latest_binding": {
+      "unit": 4352,
+      "manifestSHA": "54e7bfdac7005134a004871c8c3158358a678b3e5a4cf1977a6ab632e57973f8",
+      "anchor": "ecaea99a67a1b54d9ccee4e28acf26a51cd735b791e156d34b520fa7a9950ca8",
+      "previous": "82f06daf9e116d66d82c1385367f9a2abfafec252ef5bf8fcb52bbe6a87d3efa"
+    },
+    "unpublished_tail": {
+      "u": 300,
+      "a": 272,
+      "v": 601,
+      "anchor": "237b7c76965f72dcf73bdee991b62659a95fc31db5f31c7007f29203025a0832",
+      "observed_units": 28
+    },
+    "fixture_identity": {
+      "run": "I08-fixture-v1",
+      "tape": "e5d5a5a0d538c5ffdcf668f99cf9e2dc8dcc1528df110f5814abd7c7f25ff4fa",
+      "root": "e823e277bcec547d8e177e049deecdf7c890c60d5af18478f136ae43a3f7f2ae",
+      "mode": "fixture",
+      "auth": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "natural_origin_not_used": "86926d72c434fb5a4b561583eb585027e05554fc067ef7c5e22a61cfcb5a1d13",
+    "naturalUnits": 0,
+    "originRootAdvancement": 0
+  },
+  "checks": {
+    "submission::doc_sha": {
+      "pass": true,
+      "detail": "1609da1e2a97793957eb26d50d1707790ff69a79598f268201fb7546ff52cf93"
+    },
+    "submission::json_sha": {
+      "pass": true,
+      "detail": "ad3cc610b1b414615bf47e0d604a631269ee518a5628e7bcedecc1fbb4a743f0"
+    },
+    "submission::format": {
+      "pass": true,
+      "detail": ""
+    },
+    "submission::document_binding": {
+      "pass": true,
+      "detail": "{'path': 'artifacts/D09_I08_ORIGIN144_CONTINUITY_D_SUBMISSION/D_SUBMISSION.md', 'sha256': '1609da1e2a97793957eb26d50d1707790ff69a79598f268201fb7546ff52cf93'}"
+    },
+    "submission::zero_state": {
+      "pass": true,
+      "detail": "{'naturalUnits': 0, 'originRootAdvancement': 0, 'execution': 'NOT_AUTHORIZED', 'auditStatus': 'UNAUDITED_PENDING_INDEPENDENT_D_AUDIT', 'v3EngineeringLimitedAcceptance': 'synthetic fixture only; no natural entry'}"
+    },
+    "commit::v2Input_exists": {
+      "pass": true,
+      "detail": "8ee2d73d650fc462c69231a65e851d3495262085"
+    },
+    "commit::v2Input_ancestor": {
+      "pass": true,
+      "detail": "8ee2d73d650fc462c69231a65e851d3495262085"
+    },
+    "commit::v2Prereg_exists": {
+      "pass": true,
+      "detail": "27ec29e891ebc3b97d29c7487c7f597287541df2"
+    },
+    "commit::v2Prereg_ancestor": {
+      "pass": true,
+      "detail": "27ec29e891ebc3b97d29c7487c7f597287541df2"
+    },
+    "commit::v2Evidence_exists": {
+      "pass": true,
+      "detail": "e0e8b3ccd9ded8a20e10fbd3f1ce2e6329b8e413"
+    },
+    "commit::v2Evidence_ancestor": {
+      "pass": true,
+      "detail": "e0e8b3ccd9ded8a20e10fbd3f1ce2e6329b8e413"
+    },
+    "commit::v3Prereg_exists": {
+      "pass": true,
+      "detail": "62dc778ee6955880c86a8e9a3669dc0148754378"
+    },
+    "commit::v3Prereg_ancestor": {
+      "pass": true,
+      "detail": "62dc778ee6955880c86a8e9a3669dc0148754378"
+    },
+    "commit::v3Published272_exists": {
+      "pass": true,
+      "detail": "890a0bcd2f085f31f4bbf29b590231769e883611"
+    },
+    "commit::v3Published272_ancestor": {
+      "pass": true,
+      "detail": "890a0bcd2f085f31f4bbf29b590231769e883611"
+    },
+    "commit::v3Evidence_exists": {
+      "pass": true,
+      "detail": "4fc3d4202ff5582c4dddd609bfab31a18e194370"
+    },
+    "commit::v3Evidence_ancestor": {
+      "pass": true,
+      "detail": "4fc3d4202ff5582c4dddd609bfab31a18e194370"
+    },
+    "commit::v3Close_exists": {
+      "pass": true,
+      "detail": "cee6fd1a7d9db8f03c1aa9d24e063e9aeb6a26a7"
+    },
+    "commit::v3Close_ancestor": {
+      "pass": true,
+      "detail": "cee6fd1a7d9db8f03c1aa9d24e063e9aeb6a26a7"
+    },
+    "commit::submission_exists": {
+      "pass": true,
+      "detail": "476a7e7ff21cac605e9b30bc1cabcedbd591c840"
+    },
+    "commit::submission_ancestor": {
+      "pass": true,
+      "detail": "476a7e7ff21cac605e9b30bc1cabcedbd591c840"
+    },
+    "commit::v2_evidence_sha": {
+      "pass": true,
+      "detail": ""
+    },
+    "commit::v2_prereg_sha": {
+      "pass": true,
+      "detail": ""
+    },
+    "commit::v3_published272_sha": {
+      "pass": true,
+      "detail": ""
+    },
+    "commit::v3_evidence_sha": {
+      "pass": true,
+      "detail": ""
+    },
+    "commit::v3_close_sha": {
+      "pass": true,
+      "detail": ""
+    },
+    "commit::v2_evidence_ancestor_of_v3_prereg": {
+      "pass": true,
+      "detail": ""
+    },
+    "commit::submission_added": {
+      "pass": true,
+      "detail": "[('M', 'CURRENT.md'), ('M', 'artifacts/D09_I08_ORIGIN144/HANDOFF.md'), ('A', 'artifacts/D09_I08_ORIGIN144_CONTINUITY_D_SUBMISSION/D_SUBMISSION.md'), ('A', 'artifacts/D09_I08_ORIGIN144_CONTINUITY_D_SUBMISSION/submission.json')]"
+    },
+    "commit::submission_modified": {
+      "pass": true,
+      "detail": "[('M', 'CURRENT.md'), ('M', 'artifacts/D09_I08_ORIGIN144/HANDOFF.md'), ('A', 'artifacts/D09_I08_ORIGIN144_CONTINUITY_D_SUBMISSION/D_SUBMISSION.md'), ('A', 'artifacts/D09_I08_ORIGIN144_CONTINUITY_D_SUBMISSION/submission.json')]"
+    },
+    "commit::v3_close_only_report_and_current": {
+      "pass": true,
+      "detail": "[('M', 'CURRENT.md'), ('M', 'artifacts/D09_I08_ORIGIN144/HANDOFF.md'), ('A', 'artifacts/D09_I08_ORIGIN144/remote_recovery/publication.json')]"
+    },
+    "frozen::v2_package_unchanged_since_evidence": {
+      "pass": true,
+      "detail": ""
+    },
+    "frozen::v3_package_unchanged_since_close": {
+      "pass": true,
+      "detail": ""
+    },
+    "frozen::physics_runner_prereg_evidence_unchanged_since_runner_freeze": {
+      "pass": true,
+      "detail": ""
+    },
+    "v2::package_sha::PROTOCOL.md": {
+      "pass": true,
+      "detail": "d22090eee5c8970ebf6c17b3266445bb0240bc8ef3b5af1f7b50601edb07cfcd"
+    },
+    "v2::package_sha::RESULT.md": {
+      "pass": true,
+      "detail": "106ebf9a0759079d114a21d4a983fe27be9bc51e190d3056a0df768ca252b45d"
+    },
+    "v2::package_sha::SHA256SUMS": {
+      "pass": true,
+      "detail": "4329eed3795377de02c65a813c85017f39fe332c4c300a790fc1764a26670083"
+    },
+    "v2::package_sha::window.py": {
+      "pass": true,
+      "detail": "8885ea4c9a4386c376f4273a2d482d65b6954ea183fcfcb48092de800d179d76"
+    },
+    "v2::package_sha::verify.py": {
+      "pass": true,
+      "detail": "1872b0ff31ca6e98d6e54f16c65d56a193bd42cb5c775a9f1c95f4083518c61d"
+    },
+    "v2::package_sha::reconcile.py": {
+      "pass": true,
+      "detail": "e294857ad95d22903d3cd317239b98a79961406e0036e846fbd27f43328e45ed"
+    },
+    "v2::package_sha::reproduce.sh": {
+      "pass": true,
+      "detail": "002b00e8904194ee202fbab7ba85109c3035c4a90f51e9f7bf77357854aada9a"
+    },
+    "v2::package_sha::seals.json": {
+      "pass": true,
+      "detail": "7ddd22bcff92a09ff77d48847477e6fb8face09ca0c76a0ec42f489035693db2"
+    },
+    "v2::package_sha::reconciled.json": {
+      "pass": true,
+      "detail": "15b1807332eae9f87e9c8aadadd7d1bc0691c197d35b942d9cd9494ec108c846"
+    },
+    "v2::package_sha::verified.json": {
+      "pass": true,
+      "detail": "1bb98201c90ec05780bd5207c492f7a8385f64863e88671a9d0d051f1fa14408"
+    },
+    "v2::package_sha::budget.py": {
+      "pass": true,
+      "detail": "7fa92087a62210fa3f8392a5ef4cb5b4d364260d67cc8776839b81452ec3d27c"
+    },
+    "v2::package_sha::budget.json": {
+      "pass": true,
+      "detail": "0e39f5ac0a41db6af7fb9b83aaf720c930e7bae2607427987c551505d65f4c3b"
+    },
+    "v2::package_sha::local_host.json": {
+      "pass": true,
+      "detail": "c3ef913df4139d540e7c3dce05c1cbb3b0b132779bdc8e7420f246848b61b82b"
+    },
+    "v2::sha256sums_all_ok": {
+      "pass": true,
+      "detail": ""
+    },
+    "v2::code_identity": {
+      "pass": true,
+      "detail": "{'protocol': 'd22090eee5c8970ebf6c17b3266445bb0240bc8ef3b5af1f7b50601edb07cfcd', 'driver': '8885ea4c9a4386c376f4273a2d482d65b6954ea183fcfcb48092de800d179d76', 'runner': 'a78315563d93bdd6fd46137eb61915753fa833b0fad68da57eb9cc336b630b90'}"
+    },
+    "v2::frozen_runner_sha": {
+      "pass": true,
+      "detail": ""
+    },
+    "v2::long_raw_sha": {
+      "pass": true,
+      "detail": ""
+    },
+    "v2::verified_summary": {
+      "pass": true,
+      "detail": "{'verifiedUnits': 4352, 'rawSHA': '21a66f22eed943ea73c1d949f5df91c783040674117f6973f22c882d1cc479a3', 'naturalUnits': 0, 'anchorChain': '7ddd22bcff92a09ff77d48847477e6fb8face09ca0c76a0ec42f489035693db2'}"
+    },
+    "v2::verified_rejections_8": {
+      "pass": true,
+      "detail": "['wrong_anchor', 'missing_obs', 'extra_tail', 'error_stop', 'power_cut_after_unit', 'stale', 'archive_damage', 'terminal_reopen']"
+    },
+    "v2::seals_chain_and_invariants": {
+      "pass": true,
+      "detail": ""
+    },
+    "v2::terminal_token_matches_long_result": {
+      "pass": true,
+      "detail": ""
+    },
+    "v2::reconcile_rc": {
+      "pass": true,
+      "detail": ""
+    },
+    "v2::reconcile_output_equals_reconciled_json": {
+      "pass": true,
+      "detail": "15b1807332eae9f87e9c8aadadd7d1bc0691c197d35b942d9cd9494ec108c846"
+    },
+    "v2::reconciled_origin_grants": {
+      "pass": true,
+      "detail": "{'grantSeals': [[48, 1, 91, '4d6d2042eac7245445f18814c28a933aa65a504bf77a0b73b50f76825fecf37b'], [3585, 2, 53, '6f386fd13da7480b45b1ebc3c52ea5e2bf1666dfccbd7db00aadb8d5adb74656']], 'bytesChain': '21a66f22eed943ea73c1d949f5df91c783040674117f6973f22c882d1cc479a3', 'units': 4352}"
+    },
+    "v2::local_host_zero_natural": {
+      "pass": true,
+      "detail": ""
+    },
+    "v2::local_host_fixture_head_matches_seal": {
+      "pass": true,
+      "detail": "{'u': 4352, 'a': 4352, 'v': 8720, 'unit': '9bc43238c9f34e07f04d603911527327a331270c90a6ef5aee444551457572e2', 'archive': '6829ad90790017c385d59615cb53f788d5b88a4b07008a1e2772cbc348908ee4', 'locked': False}"
+    },
+    "v2::local_host_natural_origin": {
+      "pass": true,
+      "detail": ""
+    },
+    "v2::window_plan_17": {
+      "pass": true,
+      "detail": "[69632, 139264, 208896, 278528, 348160, 417792, 487424, 557056, 626688, 696320, 765952, 835584, 905216, 974848, 1044480, 1114112, 1164297]"
+    },
+    "v2::cold_and_backup_hours": {
+      "pass": true,
+      "detail": "1.9414864246961805"
+    },
+    "v2::budget_direct_coreHours": {
+      "pass": true,
+      "detail": "{'recomputed': 6.365168418351717, 'stored': 6.365168418351716}"
+    },
+    "v2::budget_direct_totalHours": {
+      "pass": true,
+      "detail": "{'recomputed': 8.306654843047896, 'stored': 8.306654843047896}"
+    },
+    "v2::budget_direct_peakMinutes": {
+      "pass": true,
+      "detail": "{'recomputed': 35.348, 'stored': 35.348}"
+    },
+    "v2::budget_segmented_coreHours": {
+      "pass": true,
+      "detail": "{'recomputed': 4.359447757295495, 'stored': 4.359447757295497}"
+    },
+    "v2::budget_segmented_totalHours": {
+      "pass": true,
+      "detail": "{'recomputed': 6.300934181991677, 'stored': 6.300934181991677}"
+    },
+    "v2::budget_segmented_peakMinutes": {
+      "pass": true,
+      "detail": "{'recomputed': 28.15074666666667, 'stored': 28.15074666666667}"
+    },
+    "v2::budget_zero_natural_and_open": {
+      "pass": true,
+      "detail": ""
+    },
+    "v2::double_plus_rebuild_derivation": {
+      "pass": true,
+      "detail": "{'derived_double': 5840519040, 'twoCopiesBytes': 14528512, 'twoCopiesMinus2Final': 45056}"
+    },
+    "v2::budget_not_upper_bound_declaration": {
+      "pass": true,
+      "detail": ""
+    },
+    "v2::window_static_features": {
+      "pass": true,
+      "detail": "[]"
+    },
+    "v2::auth_validation_precedes_mkdir": {
+      "pass": true,
+      "detail": ""
+    },
+    "v3::remote_static_features": {
+      "pass": true,
+      "detail": "[]"
+    },
+    "v3::no_origin_mode_in_remote": {
+      "pass": true,
+      "detail": ""
+    },
+    "natural::dir_absent_before_probe": {
+      "pass": true,
+      "detail": ""
+    },
+    "v2::natural_gate_missing_rejected": {
+      "pass": true,
+      "detail": "acts/D09_I08_ORIGIN144_NATURAL_RUNNER_FREEZE/natural_runner.py\", line 93, in require\n    raise RuntimeError(message)\nRuntimeError: authorization file missing: /tmp/d_audit_probe_npkwgwdw/missing.json\n"
+    },
+    "v2::natural_gate_missing_created_no_dir": {
+      "pass": true,
+      "detail": ""
+    },
+    "v2::natural_gate_malformed_rejected": {
+      "pass": true,
+      "detail": "^^^^^^^^^^^^^^^^\n  File \"/root/chatgpt_asm/artifacts/D09_I08_ORIGIN144_NATURAL_RUNNER_FREEZE/natural_runner.py\", line 93, in require\n    raise RuntimeError(message)\nRuntimeError: authorization format\n"
+    },
+    "v2::natural_gate_malformed_created_no_dir": {
+      "pass": true,
+      "detail": ""
+    },
+    "natural::dir_absent_after_probes": {
+      "pass": true,
+      "detail": ""
+    },
+    "v3::package_sha::RESULT.md": {
+      "pass": true,
+      "detail": "b6bb34daaf1e03860cc071991db71a346c17aa4a1c1800117ca8b4a6e1c33f2a"
+    },
+    "v3::package_sha::verified.json": {
+      "pass": true,
+      "detail": "7a190b52194f9f78949c552a0c1568e01a9df4f079d7ea44cdcffbe9739ef33d"
+    },
+    "v3::package_sha::LATEST.json": {
+      "pass": true,
+      "detail": "06a54c07ee00cb57d1aab399a8e7b185ada2afb0e82cac0a20a389f328d9e557"
+    },
+    "v3::package_sha::publication.json": {
+      "pass": true,
+      "detail": "78e448fdaa4672ba56c831ae47d81f64ef83b7f436ba5e72ee4e2dac67c60501"
+    },
+    "v3::package_sha::remote.py": {
+      "pass": true,
+      "detail": "d24763b798166c7bce1b2e967af95a2c8f20dc7777efb64de4643c2cdfb745fe"
+    },
+    "v3::package_sha::pull_git.py": {
+      "pass": true,
+      "detail": "862ffaabaffb9bb5a82fb87ef063f99c81f07138e444308de456f0b8676d7c2b"
+    },
+    "v3::package_sha::negative.py": {
+      "pass": true,
+      "detail": "2e91a33cd9d1b12b451f5c487a4e118ef6d8954cc141e2e5526e19ffc05e9499"
+    },
+    "v3::package_sha::SHA256SUMS-272": {
+      "pass": true,
+      "detail": "0ec6a1118f8af7d091566bd0e317fe16a4328b6bd27dec63b9ad0c851d4a1b44"
+    },
+    "v3::package_sha::SHA256SUMS-4352": {
+      "pass": true,
+      "detail": "e3f16b2c933792bcdae2498451ab21f65ca03e2c5c33100c5ddbd0a0ea22ed50"
+    },
+    "v3::package_sha::run/272.json": {
+      "pass": true,
+      "detail": "82f06daf9e116d66d82c1385367f9a2abfafec252ef5bf8fcb52bbe6a87d3efa"
+    },
+    "v3::package_sha::run/4352.json": {
+      "pass": true,
+      "detail": "54e7bfdac7005134a004871c8c3158358a678b3e5a4cf1977a6ab632e57973f8"
+    },
+    "v3::zero_natural": {
+      "pass": true,
+      "detail": ""
+    },
+    "v3::verified_bindings": {
+      "pass": true,
+      "detail": "{'inputHead': 'e0e8b3ccd9ded8a20e10fbd3f1ce2e6329b8e413', 'prereg': '62dc778ee6955880c86a8e9a3669dc0148754378', 'published272': '890a0bcd2f085f31f4bbf29b590231769e883611', 'verifiedUnits': 4352, 'remoteReadbackObjects': 6}"
+    },
+    "v3::objects_count_49": {
+      "pass": true,
+      "detail": "49"
+    },
+    "v3::objects_content_addressed": {
+      "pass": true,
+      "detail": ""
+    },
+    "v3::commit_890a0bcd_9_files": {
+      "pass": true,
+      "detail": "9"
+    },
+    "v3::commit_4fc3d420_tree_shape": {
+      "pass": true,
+      "detail": "{'total': 59, 'objects': 49}"
+    },
+    "v3::publication_bindings": {
+      "pass": true,
+      "detail": "{'input': '890a0bcd2f085f31f4bbf29b590231769e883611', 'firstReadback': 9, 'terminal': '4fc3d4202ff5582c4dddd609bfab31a18e194370', 'terminalReadback': 56, 'latest': {'unit': 4352, 'manifestSHA': '54e7bfdac7005134a004871c8c3158358a678b3e5a4cf1977a6ab632e57973f8', 'anchor': 'ecaea99a67a1b54d9ccee4e28acf26a51cd735b791e156d34b520fa7a9950ca8', 'previous': '82f06daf9e116d66d82c1385367f9a2abfafec252ef5bf8fcb52bbe6a87d3efa'}, 'oldPublicationRejectedAgainstActualLatest': True, 'rawSHA': '21a66f22eed943ea73c1d949f5df91c783040674117f6973f22c882d1cc479a3', 'naturalUnits': 0}"
+    },
+    "v3::latest_stored_matches_commit": {
+      "pass": true,
+      "detail": ""
+    },
+    "v3::manifest272_sha": {
+      "pass": true,
+      "detail": ""
+    },
+    "v3::manifest272_counts": {
+      "pass": true,
+      "detail": "{'files': 8, 'refs': 8, 'unique': 6, 'dirs': 8}"
+    },
+    "v3::restore272_rc": {
+      "pass": true,
+      "detail": ""
+    },
+    "v3::restore272_proof_matches_verified": {
+      "pass": true,
+      "detail": "a53a06850d9ab47724a99b41333f636a551accaab911018b8d56a4b45da6af0b"
+    },
+    "v3::checksums272_ok": {
+      "pass": true,
+      "detail": ""
+    },
+    "v3::negative_rc": {
+      "pass": true,
+      "detail": ""
+    },
+    "v3::negative_exact_10": {
+      "pass": true,
+      "detail": "{'rejections': ['wrong_manifest_digest', 'stale_publication', 'missing_object', 'corrupt_object', 'extra_object', 'path_escape', 'wrong_anchor', 'wrong_raw_digest', 'duplicate_path', 'stopped_error'], 'passed': 10, 'naturalUnits': 0}"
+    },
+    "v3::old272_rejected_against_latest4352": {
+      "pass": true,
+      "detail": ""
+    },
+    "v3::manifest4352_sha": {
+      "pass": true,
+      "detail": ""
+    },
+    "v3::manifest4352_counts": {
+      "pass": true,
+      "detail": "{'files': 39, 'refs': 50, 'unique': 48, 'dirs': 8}"
+    },
+    "v3::object_union_exact": {
+      "pass": true,
+      "detail": "{'intersection': 5, 'union': 49}"
+    },
+    "v3::restore4352_terminal_rc": {
+      "pass": true,
+      "detail": ""
+    },
+    "v3::restore4352_proof_matches_verified": {
+      "pass": true,
+      "detail": "ecaea99a67a1b54d9ccee4e28acf26a51cd735b791e156d34b520fa7a9950ca8"
+    },
+    "v3::checksums4352_ok": {
+      "pass": true,
+      "detail": ""
+    },
+    "v3::manifest_proofs_match_restores": {
+      "pass": true,
+      "detail": ""
+    },
+    "v3::latest_binding": {
+      "pass": true,
+      "detail": ""
+    },
+    "v3::unpublished_tail_identity": {
+      "pass": true,
+      "detail": ""
+    },
+    "v3::restored_seals_only_published": {
+      "pass": true,
+      "detail": "['000000000272.json', '000000004352.json']"
+    },
+    "v3::terminal_seal_state": {
+      "pass": true,
+      "detail": ""
+    },
+    "v3::fixture_identity_separate_from_natural": {
+      "pass": true,
+      "detail": "{'engine': '10c503609a61ca57a58d0f824d6472551289b343586d01a0bea3e8bd755459e0', 'journal': '2cf7519b616f237f00b17b1f22b85324e070682676d48990fa2ebdbd698dfc35', 'run': 'I08-fixture-v1', 'tape': 'e5d5a5a0d538c5ffdcf668f99cf9e2dc8dcc1528df110f5814abd7c7f25ff4fa'}"
+    },
+    "readonly::protected_paths_clean": {
+      "pass": true,
+      "detail": ""
+    },
+    "readonly::natural_data_dir_absent": {
+      "pass": true,
+      "detail": ""
+    }
+  },
+  "all_checks_pass": true,
+  "naturalUnits": 0,
+  "originRootAdvancement": 0,
+  "execution": "NOT_AUTHORIZED",
+  "scope": "D independent read-only verification of joint V2 local windowed continuity and V3 remote fixture recovery submission; zero natural units; synthetic temp dirs only; no repository protected path modified."
+}

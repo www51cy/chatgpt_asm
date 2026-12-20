@@ -1,5 +1,7 @@
 # ASM 科研总路线与累积知识（CURRENT）
 
+**2026-12-20 A · V3 远端持久化恢复合成验收完成，待独立D** [实测裁决](artifacts/D09_I08_ORIGIN144/remote_recovery/RESULT.md) · [原件及比较](artifacts/D09_I08_ORIGIN144/remote_recovery/verified.json) · [远端回读](artifacts/D09_I08_ORIGIN144/remote_recovery/publication.json)。发布272（890a0bcd），实际推进300但不发布，删除隔离目录及上传暂存，从GitHub重新取回6对象，恢复272后实际续算至4352，4352行原始字节、终权威 u=a=4352/v=8720、旧后像一致。10负控拒绝，终点4fc3d420含56项回读匹配；实际最新4352拒绝旧272发布。仅合成，28未发布单元事前登记重算；自然硬中断恢复、跨机、实际自然级资源及新授权仍未过，V3仅工程候选。D须绑定实证提交审查V2/V3差异，A另行准入，原根零推进、M5保持，9a有界，9b/10未过。
+
 **2026-12-20 A · 本地单谱系分段接续候选待审** [协议](artifacts/D09_I08_ORIGIN144/continuity/PROTOCOL.md) · [核验](artifacts/D09_I08_ORIGIN144/continuity/RESULT.md) · [交接](artifacts/D09_I08_ORIGIN144/HANDOFF.md)。改回当前工作区，停止外机交接。4352合成单元、4次换目录恢复、两次交付后像与旧连续轨迹一致。无已发布可信暂停点的硬中断不自动续算。17个计划窗累计估计6.3–8.3小时。V2待独立复审及本地准入，零新增自然单元，M5和9a有界保持，9b及10未过。
 
 **2026-12-20 A · 真实第二宿主预检未满足时间条件** [原件](artifacts/D09_I08_ORIGIN144/host_handoff/measurement/receipt.json) · [复算与执行端下一步](artifacts/D09_I08_ORIGIN144/host_review/README.md)。原始根与身份一致，合成双确认完成。该卷线性外推约21.8天，未声明连续可用小时。保持冻结自然基线，先在真实执行端定位工作卷与确认耗时，不因性能重写科学物理。零新增自然拍，M5、9a有界及9b/10未过保持。

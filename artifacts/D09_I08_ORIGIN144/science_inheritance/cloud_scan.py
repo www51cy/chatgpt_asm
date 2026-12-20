@@ -8,7 +8,7 @@ def need(x,msg):
 def packet(p):
     raw=base64.b64decode(p['image'],validate=True)
     need(len(raw)==2079 and H(raw)==p['digest'],'image')
-    need(raw[:64].hex()==p['identity']['engine']+p['identity']['tape'],'header')
+    need(raw[:64].hex()=='c21372a96d111d01d169c5c4db7f62de46b9aa43527e1508687fcf2e996815f7'+p['identity']['tape'],'header')
     bus=int.from_bytes(raw[64:543],'little')
     def get(j,k,w):return (bus>>(2665+387*j+k))&((1<<w)-1)
     out=[]

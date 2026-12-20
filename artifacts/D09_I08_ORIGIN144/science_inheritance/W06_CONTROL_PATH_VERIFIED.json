@@ -1,0 +1,207 @@
+{
+  "manifest": "99c9c1312ce664257af03bf4423b18b72900e6f70c1011dab303e4f48469bd98",
+  "rawSHA": "d4b757e17478159c56225f57a77d177ad1747532ab0960fc583673b5b2274020",
+  "units": 417792,
+  "sourceSHA256": {
+    "W06_SCIENCE.json.gz": "ca2c713302c62dd920c74c4c67b69a91e54b3da177b74415c14626ca16f2fd73",
+    "W04_W06_SELFWRITE.json.gz": "f71a42c8698c3f8a10e9f757a4b4ba64aa6b131d24968f5a7f71ceee92a0b974",
+    "W06_STATE_EFFECT.json.gz": "d1bca4af7bb891b1ba9685639438575fa382daf64f931bb2c07d9212789c9895"
+  },
+  "romSHA256": "4830fe66b82cac7220ba77bfbd22d7ffddbb71f2589a531b491d4c61e11e9143",
+  "compositionSHA256": "d4d0274d1670501e62663bab2ff8e53b5952109015df2e24773ca691f6ff6441",
+  "witnesses": [
+    {
+      "writeUnit": 353581,
+      "writeTick": 20798,
+      "cell": 50,
+      "pc": 0,
+      "before": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "after": [
+        0,
+        1,
+        1,
+        2
+      ],
+      "fullDecodeBefore": [
+        1,
+        0
+      ],
+      "fullDecodeAfter": [
+        1,
+        0
+      ],
+      "fetchUnit": 353598,
+      "nextFetchUnit": 353615,
+      "oldWordControlProjection": 1,
+      "newWordControlProjection": 1,
+      "actualNextFetchedPC": 1
+    },
+    {
+      "writeUnit": 354142,
+      "writeTick": 20831,
+      "cell": 53,
+      "pc": 1,
+      "before": [
+        2,
+        0,
+        2,
+        1
+      ],
+      "after": [
+        2,
+        2,
+        2,
+        1
+      ],
+      "fullDecodeBefore": [
+        6,
+        7
+      ],
+      "fullDecodeAfter": [
+        8,
+        7
+      ],
+      "fetchUnit": 354176,
+      "nextFetchUnit": 354193,
+      "oldWordControlProjection": 2,
+      "newWordControlProjection": 9,
+      "actualNextFetchedPC": 9
+    },
+    {
+      "writeUnit": 354278,
+      "writeTick": 20839,
+      "cell": 55,
+      "pc": 1,
+      "before": [
+        2,
+        2,
+        2,
+        1
+      ],
+      "after": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "fullDecodeBefore": [
+        8,
+        7
+      ],
+      "fullDecodeAfter": [
+        8,
+        8
+      ],
+      "fetchUnit": 354312,
+      "nextFetchUnit": 354329,
+      "oldWordControlProjection": 9,
+      "newWordControlProjection": 10,
+      "actualNextFetchedPC": 10
+    }
+  ],
+  "priorActualOp6Control": [
+    {
+      "unit": 353615,
+      "nextUnit": 353632,
+      "nextPC": 2
+    },
+    {
+      "unit": 353802,
+      "nextUnit": 353819,
+      "nextPC": 2
+    },
+    {
+      "unit": 353989,
+      "nextUnit": 354006,
+      "nextPC": 2
+    }
+  ],
+  "loops": [
+    {
+      "start": 354176,
+      "endExclusive": 354312,
+      "firstTick": 20833,
+      "lastTick": 20840,
+      "pcPattern": [
+        1,
+        9,
+        10,
+        0
+      ],
+      "cycles": 2,
+      "fetches": 8,
+      "writeCount": 2,
+      "changedMaterialWrites": 1,
+      "writeCredit": 8444,
+      "writeHistoryFee": 8192,
+      "writeCountsByPC": {
+        "10": 2
+      },
+      "endFetch": {
+        "handle": [
+          1,
+          1
+        ],
+        "unit": 354312,
+        "tick": 20841,
+        "ordinal": 0,
+        "pc": 1,
+        "word": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "version_unchanged": false,
+        "result": "advance"
+      }
+    },
+    {
+      "start": 354312,
+      "endExclusive": 368184,
+      "firstTick": 20841,
+      "lastTick": 21656,
+      "pcPattern": [
+        1,
+        10,
+        0
+      ],
+      "cycles": 272,
+      "fetches": 816,
+      "writeCount": 487,
+      "changedMaterialWrites": 0,
+      "writeCredit": 2056114,
+      "writeHistoryFee": 1994752,
+      "writeCountsByPC": {
+        "10": 272,
+        "0": 215
+      },
+      "endFetch": {
+        "handle": [
+          1,
+          1
+        ],
+        "unit": 368184,
+        "tick": 21657,
+        "ordinal": 0,
+        "pc": 1,
+        "word": [
+          0,
+          2,
+          2,
+          2
+        ],
+        "version_unchanged": false,
+        "result": "soft_fault"
+      }
+    }
+  ],
+  "negativeOpcodeOnlyIdentityRejected": true,
+  "boundary": "Observed next FETCH and frozen ROM local control projection; no matched counterfactual execution. Repeated fetched words do not establish invisible intermediate write identity. Only successful WRITE committed boundaries assessed; other instructions and other residents may change state. Loop is neither full-state recurrence nor productive recursive accumulation.",
+  "csvSHA256": "8edecae00eedab6ab99f9edf4cb95f9f3ab10c95458e497924123f36cef924af"
+}

@@ -1,0 +1,201 @@
+{
+  "data": "f249639b96a449c324f05c31e9f1f784dba38137",
+  "observerCommit": "682d67af372a19b6a211e003e3ac608b7effcde1",
+  "run": 50617444275,
+  "artifactId": 17362463109,
+  "artifactSHA256": "2be9040268e0a2545c78b8e559686fd75e66783395d62510c6de410313c6c9af",
+  "manifest": "99c9c1312ce664257af03bf4423b18b72900e6f70c1011dab303e4f48469bd98",
+  "rawSHA": "d4b757e17478159c56225f57a77d177ad1747532ab0960fc583673b5b2274020",
+  "units": 417792,
+  "priorW05RecordsExact": 431,
+  "crossMatchedNewWrites": 523,
+  "groups": {
+    "W02": {
+      "writes": 7,
+      "changedMaterial": 7,
+      "changedHistory": 0,
+      "changedHistoryBytes": 0,
+      "changedCoreFields": {
+        "G.slot_cursor": 7,
+        "G.work_remaining": 7,
+        "1.payload": 7,
+        "1.pc": 7
+      },
+      "changedFieldSets": {
+        "G.slot_cursor|G.work_remaining|1.payload|1.pc": 7
+      },
+      "resourceFee": 28672,
+      "workDelta": 29554
+    },
+    "W03": {
+      "writes": 80,
+      "changedMaterial": 0,
+      "changedHistory": 0,
+      "changedHistoryBytes": 0,
+      "changedCoreFields": {
+        "G.slot_cursor": 80,
+        "G.work_remaining": 80,
+        "1.pc": 80
+      },
+      "changedFieldSets": {
+        "G.slot_cursor|G.work_remaining|1.pc": 80
+      },
+      "resourceFee": 327680,
+      "workDelta": 337760
+    },
+    "W04": {
+      "writes": 238,
+      "changedMaterial": 6,
+      "changedHistory": 0,
+      "changedHistoryBytes": 0,
+      "changedCoreFields": {
+        "G.slot_cursor": 238,
+        "G.work_remaining": 238,
+        "1.pc": 238,
+        "1.payload": 6
+      },
+      "changedFieldSets": {
+        "G.slot_cursor|G.work_remaining|1.pc": 232,
+        "G.slot_cursor|G.work_remaining|1.payload|1.pc": 6
+      },
+      "resourceFee": 974848,
+      "workDelta": 1004836
+    },
+    "W05": {
+      "writes": 106,
+      "changedMaterial": 16,
+      "changedHistory": 0,
+      "changedHistoryBytes": 0,
+      "changedCoreFields": {
+        "G.slot_cursor": 106,
+        "G.work_remaining": 106,
+        "1.payload": 16,
+        "1.pc": 106
+      },
+      "changedFieldSets": {
+        "G.slot_cursor|G.work_remaining|1.payload|1.pc": 16,
+        "G.slot_cursor|G.work_remaining|1.pc": 90
+      },
+      "resourceFee": 434176,
+      "workDelta": 447532
+    },
+    "W06": {
+      "writes": 523,
+      "changedMaterial": 17,
+      "changedHistory": 0,
+      "changedHistoryBytes": 0,
+      "changedCoreFields": {
+        "G.slot_cursor": 523,
+        "G.work_remaining": 523,
+        "1.pc": 523,
+        "1.payload": 17
+      },
+      "changedFieldSets": {
+        "G.slot_cursor|G.work_remaining|1.pc": 506,
+        "G.slot_cursor|G.work_remaining|1.payload|1.pc": 17
+      },
+      "resourceFee": 2142208,
+      "workDelta": 2208106
+    }
+  },
+  "newSelfWrites": 523,
+  "newSameValue": 506,
+  "newProgramCandidates": 3,
+  "newContinuousConsumption": 3,
+  "programCandidates": [
+    {
+      "writeUnit": 353581,
+      "tick": 20798,
+      "cell": 50,
+      "pc": 0,
+      "before": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "after": [
+        0,
+        1,
+        1,
+        2
+      ],
+      "decodedBefore": [
+        1,
+        0
+      ],
+      "decodedAfter": [
+        1,
+        0
+      ],
+      "terminal": "fetched",
+      "observedWordEqual": true,
+      "allFourObservedContinuity": true,
+      "fetchUnit": 353598,
+      "interveningExplicitEvents": 0
+    },
+    {
+      "writeUnit": 354142,
+      "tick": 20831,
+      "cell": 53,
+      "pc": 1,
+      "before": [
+        2,
+        0,
+        2,
+        1
+      ],
+      "after": [
+        2,
+        2,
+        2,
+        1
+      ],
+      "decodedBefore": [
+        6,
+        null
+      ],
+      "decodedAfter": [
+        8,
+        null
+      ],
+      "terminal": "fetched",
+      "observedWordEqual": true,
+      "allFourObservedContinuity": true,
+      "fetchUnit": 354176,
+      "interveningExplicitEvents": 0
+    },
+    {
+      "writeUnit": 354278,
+      "tick": 20839,
+      "cell": 55,
+      "pc": 1,
+      "before": [
+        2,
+        2,
+        2,
+        1
+      ],
+      "after": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "decodedBefore": [
+        8,
+        null
+      ],
+      "decodedAfter": [
+        8,
+        null
+      ],
+      "terminal": "fetched",
+      "observedWordEqual": true,
+      "allFourObservedContinuity": true,
+      "fetchUnit": 354312,
+      "interveningExplicitEvents": 0
+    }
+  ],
+  "boundary": "Exact committed-unit effects and observed subsequent fetch continuity only; no matched counterfactual, causal functional identity or proof of production. Previously pending candidates may resolve later."
+}

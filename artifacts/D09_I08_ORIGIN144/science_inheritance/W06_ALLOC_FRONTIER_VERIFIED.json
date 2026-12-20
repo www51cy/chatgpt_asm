@@ -1,0 +1,123 @@
+{
+  "manifest": "99c9c1312ce664257af03bf4423b18b72900e6f70c1011dab303e4f48469bd98",
+  "units": 417792,
+  "rawSHA": "d4b757e17478159c56225f57a77d177ad1747532ab0960fc583673b5b2274020",
+  "sourceScienceSHA": "ca2c713302c62dd920c74c4c67b69a91e54b3da177b74415c14626ca16f2fd73",
+  "sourceMachineSHA": "c21372a96d111d01d169c5c4db7f62de46b9aa43527e1508687fcf2e996815f7",
+  "sourceROMSHA": "4830fe66b82cac7220ba77bfbd22d7ffddbb71f2589a531b491d4c61e11e9143",
+  "sourceCompositionSHA": "d4d0274d1670501e62663bab2ff8e53b5952109015df2e24773ca691f6ff6441",
+  "allocAttempts": 1259,
+  "noVacancy": 1259,
+  "noVacancyNoPending": 1259,
+  "refused": 1259,
+  "birthVersionUnchanged": 344,
+  "successfulAllocationPositiveControl": [
+    {
+      "unit": 14,
+      "handle": [
+        1,
+        1
+      ],
+      "owner": [
+        0,
+        1
+      ],
+      "vacancies": 2
+    },
+    {
+      "unit": 38162,
+      "handle": [
+        2,
+        1
+      ],
+      "owner": [
+        0,
+        1
+      ],
+      "vacancies": 1
+    }
+  ],
+  "descendantFetchesWithVacancy": [
+    {
+      "unit": 38146,
+      "tick": 2243,
+      "handle": [
+        1,
+        1
+      ],
+      "opcode": 1,
+      "vacancies": 1
+    }
+  ],
+  "groups": {
+    "W01": {
+      "attempts": 302,
+      "no_vacancy": 302,
+      "no_vacancy_no_pending": 302,
+      "refused": 302
+    },
+    "W02": {
+      "attempts": 251,
+      "no_vacancy": 251,
+      "no_vacancy_no_pending": 251,
+      "refused": 251
+    },
+    "W03": {
+      "attempts": 540,
+      "no_vacancy": 540,
+      "no_vacancy_no_pending": 540,
+      "refused": 540
+    },
+    "W04": {
+      "attempts": 136,
+      "no_vacancy": 136,
+      "no_vacancy_no_pending": 136,
+      "refused": 136
+    },
+    "W05": {
+      "attempts": 29,
+      "no_vacancy": 29,
+      "no_vacancy_no_pending": 29,
+      "refused": 29
+    },
+    "W06": {
+      "attempts": 1,
+      "no_vacancy": 1,
+      "no_vacancy_no_pending": 1,
+      "refused": 1
+    }
+  },
+  "first": {
+    "unit": 38163,
+    "tick": 2244,
+    "handle": [
+      1,
+      1
+    ],
+    "pc": 1,
+    "word": "0000",
+    "result": "refuse_advance",
+    "vacancies": 0,
+    "occupied": 3,
+    "pending_owned": 0,
+    "birth_version_unchanged": true
+  },
+  "last": {
+    "unit": 413676,
+    "tick": 24333,
+    "handle": [
+      1,
+      1
+    ],
+    "pc": 5,
+    "word": "0002",
+    "result": "refuse_advance",
+    "vacancies": 0,
+    "occupied": 3,
+    "pending_owned": 0,
+    "birth_version_unchanged": false
+  },
+  "csvSHA256": "b9d24c0923093e3bfd3448410f23ad8d7c7d55bf150531c751994802059fc3e5",
+  "csvGzipSHA256": "2898768b566c29b7a24ed22e0cc158ad8c7d15cabcf70be282cb2c456015e0ee",
+  "boundary": "Derived from complete verified D06 lineage and observed FETCH records. C=3 and no current vacancy is a sufficient blocker under the frozen scan guard; no-vacancy is not a counterfactual claim that increasing capacity would cause production. Other gate conditions also apply; no new physical step."
+}

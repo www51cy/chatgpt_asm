@@ -1,0 +1,51 @@
+name: I08 single cloud window
+on:
+  push:
+    branches: ['i08-natural-control-20261220']
+    paths: ['artifacts/D09_I08_ORIGIN144/cloud_execute/request.json']
+permissions:
+  contents: write
+concurrency:
+  group: i08-origin-natural-unique-20261220
+  cancel-in-progress: false
+jobs:
+  single-window:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: true
+          sparse-checkout: |
+            artifacts/D09_I08_ORIGIN144
+            artifacts/D09_I08_ORIGIN144_NATURAL_RUNNER_FREEZE
+            artifacts/D09_I08_ORIGIN144_NATURAL_PREREG
+            engineering/d09
+            design
+            science/D09_I08_CONTINUITY
+            science/D09_I08_REMOTE_WINDOW
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.16'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.3'
+      - name: One externally registered window or readiness transaction
+        run: python -B artifacts/D09_I08_ORIGIN144/cloud_execute/driver.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: i08-cloud-transaction-receipt
+          path: cloud-execution-receipt.json
+          if-no-files-found: warn
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: i08-stopped-originals-no-retry
+          path: |
+            i08-local-authority-v2/
+            i08-unpublished-backup/
+          if-no-files-found: warn
+          retention-days: 7

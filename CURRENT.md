@@ -1,5 +1,7 @@
 # ASM 科研总路线与累积知识（CURRENT）
 
+**2026-12-20 A · 首个自然窗实际成功封存，唯一轨迹 I08-origin-v1 已完成4096拍/69632单元。** run50593460033成功，RUNNING 1f31c5ea→STAGED e7e814ad→PUBLISHED 786832f7；云端异库冷拉、原authority移出后完整恢复及seal一致，A实际重下载收据ZIP/SHA、清单SHA及两端原始544行（2/2文件SHA匹配）。518文件/557唯一对象/113602572原始字节；u=a=69632,v=139520,tick=4096，anchor83c68d4c。样本存在真实FETCH/READ/WRITE（tick4087 unit69493 slot0→j2 k0 2→1），不等同功能继承或自然出生总数；全量只读科学提取继续。A仅授权同一轨迹第二窗69633..139264，绑定PUBLISHED 786832f7及原auth49d578b4、原manifest/anchor，须实际冷开、资源检查、外部票CAS，再计算；失败不擅自补跑、第三窗另核。冻结物理不改，M5既有权威、9a有界、9b/10未通过。 [真实收据与原件核验](artifacts/D09_I08_ORIGIN144/cloud_execute/W01_ACCEPTANCE.json)。
+
 **2026-12-20 A · 唯一首窗真实云端作业已提交且实施尝试票CAS。纠偏控制81538618，数据ARMED 4534571c→RUNNING 1f31c5ea，实际run50593460033/attempt1、first=1,last=69632、NEW原根、auth49d578b4；A从远端实际回读登记票。当前作业进行中、u=0为已发布权威前缀，不是实时计算量。只等待该作业并核对STAGED→PUBLISHED/EOF及原件，禁止重新提交/重跑/并发另启或使用失场补票（首窗）。若运行异常保留原始证据，不自动恢复。冻结物理不变，当前未取得新增科学证据。** [实际票](artifacts/D09_I08_ORIGIN144/cloud_execute/RUNNING_TICKET.json)。
 
 **2026-12-20 A · 首次云端自然请求前置拒绝、零物理调用。run50593289182/job156111693999，控制a9f672d，因sparse-checkout漏取workflow文件使授权绑定FileNotFoundError，未到尝试票CAS/Run，数据5f3c5f8仍ARMED/u=0，无自然原件目录。仅加入.github/workflows checkout，旧auth a5c0f42f撤销由49d578b4替代，冻结authorize-check通过；A允许一次前置纠偏请求，仍唯一1..69632首窗，无自然补跑或新增预算。实际自然票登记后任何失败不得再次发起。冻结物理与driver未变，原失败日志已归档。** [原件与授权](artifacts/D09_I08_ORIGIN144/cloud_execute/RESULT.md)。

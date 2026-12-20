@@ -1,0 +1,50 @@
+{
+  "receipt": {
+    "anchor": "83c68d4c0b5c98c9d3868ab33d4545f22a8e28f44fb90df67f08fb220ea04e25",
+    "first": 1,
+    "head": "786832f750f4a4b219618642f556ce16b725d4cc",
+    "last": 69632,
+    "manifestSHA": "16eaf50111a7cd0df97108e3fdafbfa77f1a08c0c9f49bd837d6c766a24f92b6",
+    "mode": "origin",
+    "rawSHA": "06a8dad77f603e651f4ba77b0d9028f33953c03cb4e01d61e4982bc0944b1d8f",
+    "run": "50593460033",
+    "schema": "I08-CLOUD-EXECUTION-RECEIPT-1",
+    "source": "81538618d7781f8cf79861fb3c3cfb79caca1912",
+    "stagedHead": "e7e814ad89f36b1e84df7e3e6d413c148298949f",
+    "status": "PAUSED",
+    "ticketHead": "1f31c5eafda22e976e4d5a0e952c56fbd9419984"
+  },
+  "artifactId": 17353180991,
+  "artifactSHA256": "70bb9bfc603201822c641b5512af439dcfbe8018a9edd0d904e6c89912d342c3",
+  "dataHead": "786832f750f4a4b219618642f556ce16b725d4cc",
+  "manifestSHA256": "16eaf50111a7cd0df97108e3fdafbfa77f1a08c0c9f49bd837d6c766a24f92b6",
+  "manifestFiles": 518,
+  "uniqueObjects": 557,
+  "rawBytes": 113602572,
+  "token": {
+    "a": 69632,
+    "archive": "6b0c0c6dfcba0395d5733ed83f2510a840dc7d3ce14745d67a41c409ca823b2c",
+    "locked": false,
+    "u": 69632,
+    "unit": "6e7e1b8ef5f38cf0e5e5238dac2d12a01a5e828689d0dc439944d6816a457ffb",
+    "v": 139520
+  },
+  "globals": {
+    "active_mask": 0,
+    "input_scalar": 0,
+    "occupied_at_start_mask": 0,
+    "phase": 0,
+    "scratch_zero": true,
+    "slot_cursor": 0,
+    "terminal": 0,
+    "tick_cursor": 4096,
+    "work_remaining": 0
+  },
+  "localSampleFileSHA256": [
+    "64ed063f565b8858f33237549584be024335ffa723b80e5a6a7cfd8bf8ceb105",
+    "f35498d2baa4fdb433b13ee0fa47ff7a70179618a2c843ab793e9f528a7c1c21"
+  ],
+  "localSampleRows": 544,
+  "naturalEvidence": "Samples only: first 16 ticks STATUS slot1 0→1; last 16 ticks contains 32 FETCH, 10 READ, 1 WRITE (unit69493 tick4087 slot0 j2 k0 old2 value1); no claim of birth count or inheritance.",
+  "fullColdRestore": "Hosted driver moved original authority aside and restored freshly fetched STAGED objects, compared seal+units, then published and fresh-read final state; local A independently downloaded receipt ZIP, manifest and two exact raw segments; not independent full local restoration."
+}

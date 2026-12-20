@@ -1,5 +1,7 @@
 # ASM 科研总路线与累积知识（CURRENT）
 
+**2026-12-20 A · D专项84/84限域PASS正式接收；恢复支线收束，§200科学继承对照实算。全68488拍、34877 trace、14自然出生、1290首填逐条对齐；出生后33581取指、9482 WRITE尝试、1198首填，12出生体有后继出生；其中78首填符合出生字值/拍前字值/单取指/非软的联合必要资格，非版本连续或因果认证。UID10五次0200均无子体软失败，不升级为生产成功。两次复算4/4字节一致、3负控拒绝；新自然验收据handle/ordinal及真实版本接入D06/D07。旧14次出生不作阈值。当前未核实连续宿主时间、正式自然票及单写者，不发自然许可；不再重复同一审计或夹具。零机器单元、M5唯一权威、9a有界、9b/10未过。** [D专项](science/D09_I08_REMOTE_WINDOW/TAIL_BUDGET_AUDIT.md) · [结果](artifacts/D09_I08_ORIGIN144/science_inheritance/RESULT.md) · [出生](artifacts/D09_I08_ORIGIN144/science_inheritance/births.csv) · [首填](artifacts/D09_I08_ORIGIN144/science_inheritance/firstfills.csv)。
+
 **2026-12-20 A · 外部CAS隔离演练实证：真实GitHub原尝试4be6bc6f→补票9a0c2d99；同候选9e48e235旧期望HEAD拒绝、正确期望HEAD接受，冷删除重拉2/2票据SHA一致；2/2重建字节一致、12/12负控拒绝。模拟失场非实际故障，零机器单元；不得把fixture票当自然许可。专项D仍待对预算与外部票据联合审查，旧进程退出及真实持续宿主时间未获证，不启动自然。M5权威、9a有界、9b/10未过。** [证据](artifacts/D09_I08_ORIGIN144/window_publish/LEASE_REHEARSAL.md)。
 
 **2026-12-20 A · 接收独立D通用窗限域PASS；未发布尾有界预算送D（未授权）** [独立D](science/D09_I08_REMOTE_WINDOW/AUDIT.md) · [候选](artifacts/D09_I08_ORIGIN144/window_publish/TAIL_BUDGET.md) · [实算](artifacts/D09_I08_ORIGIN144/window_publish/tail_budget.json)。D371d7f66绑定5c135965/9002932c，21/21、12独立及9原负控，两个冷恢复全态通过；跨Python gzip OS头不同不影响原件恢复，不改接口。A预登记fbbf57df，真实272→2177→4352清单接续核对及1164296正锚位置穷举，17逻辑窗；候选仅允许一次已发布PAUSED后的已证基础设施失场额外调用，按整剩余窗收费≤69632，总调用≤1233929，唯一接受轨迹仍1164297含EOF；无首发布、科学异常/未知原因/旧锚/第二失场/无票/并发均停，13假设票负控拒。实际最新与票据CAS依赖外部可信流程，非实际授权。候选逐窗发布至多34次含提前暂停；连续执行窗口未获证，待D专项审查及A实际准入，不修改物理或重复夹具。零机器单元、M5唯一权威、9a有界，9b/10未过，NOT_AUTHORIZED。

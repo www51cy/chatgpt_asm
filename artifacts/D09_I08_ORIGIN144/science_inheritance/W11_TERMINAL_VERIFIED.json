@@ -1,0 +1,102 @@
+{
+  "prior": {
+    "manifestSHA": "84fb98274e2bc6cb03dd247024d358c510fc50ed48cfadaf11afa63a6cb4f853",
+    "segmentSHA": "f0ef47fa21b2b66823da94ec95dc5a3a6c341127544c2bd4348b0b0f09f01a39",
+    "units": 696320,
+    "tick": 40960,
+    "terminalImageSHA": "ad3288b10e99c7cc6eb984dc8a4c56c495f467bd8b8dba7352b7a42e93868d21",
+    "terminalRowSHA": "ad37725379a7ebc3105f1dde0046c1886737b4930d56fcc2941b1c9e850573a6",
+    "verifiedSegmentRows": 272,
+    "anchor": "c1c70d811074c04df3dc5f68ccea2347cb36a74df54336bad9f2efa371fa75ac"
+  },
+  "current": {
+    "manifestSHA": "75a658eb35a314df9175b7e6c476654751ea4924b9f876efc8412f21358132d9",
+    "segmentSHA": "fed00fc32dd912beb10967859542f4fa7fd278c224fb7181d17e068e90ca6495",
+    "units": 765952,
+    "tick": 45056,
+    "terminalImageSHA": "5cba551e0df41010e8b72182aa23222d9ad5a7d26c52267fd17f17fa07f34777",
+    "terminalRowSHA": "e99e8c67fbfd65feae47aab0aef0a5e7d2bea3536e5a66b8cc32148aad5faa9e",
+    "verifiedSegmentRows": 272,
+    "anchor": "a41c0d5c5167ee8482ebf8f6fd9a360023224016a3bbf5c9575ed101a4289c79"
+  },
+  "slots": [
+    {
+      "slot": 0,
+      "prior": {
+        "slot": 0,
+        "epoch": 2,
+        "status": 1,
+        "pc": 0,
+        "birthOrAllocationTick": 40885,
+        "parent": 515,
+        "child": 0
+      },
+      "current": {
+        "slot": 0,
+        "epoch": 2,
+        "status": 0,
+        "pc": 0,
+        "birthOrAllocationTick": 0,
+        "parent": 0,
+        "child": 0
+      },
+      "sameResident": false,
+      "priorNonhole": 0,
+      "currentNonhole": 0,
+      "changedCells": 0
+    },
+    {
+      "slot": 1,
+      "prior": {
+        "slot": 1,
+        "epoch": 1,
+        "status": 3,
+        "pc": 6,
+        "birthOrAllocationTick": 2242,
+        "parent": 513,
+        "child": 1025
+      },
+      "current": {
+        "slot": 1,
+        "epoch": 1,
+        "status": 0,
+        "pc": 0,
+        "birthOrAllocationTick": 0,
+        "parent": 0,
+        "child": 0
+      },
+      "sameResident": false,
+      "priorNonhole": 92,
+      "currentNonhole": 0,
+      "changedCells": 92
+    },
+    {
+      "slot": 2,
+      "prior": {
+        "slot": 2,
+        "epoch": 1,
+        "status": 0,
+        "pc": 0,
+        "birthOrAllocationTick": 0,
+        "parent": 0,
+        "child": 0
+      },
+      "current": {
+        "slot": 2,
+        "epoch": 1,
+        "status": 0,
+        "pc": 0,
+        "birthOrAllocationTick": 0,
+        "parent": 0,
+        "child": 0
+      },
+      "sameResident": false,
+      "priorNonhole": 0,
+      "currentNonhole": 0,
+      "changedCells": 0
+    }
+  ],
+  "matrixRows": 276,
+  "matrixSHA": "94733f1d48c6ad16d75549262ae4e4aa6919aaa5e334f740bd1df51f32e62393",
+  "boundary": "Slot comparison is not resident identity if released or epoch changed; endpoint alone does not prove chronological event or cause."
+}

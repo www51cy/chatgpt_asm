@@ -1,0 +1,94 @@
+{
+  "inputManifest": "0133775153c72893e926bdc01a47c9fab0207425a2f67e068dec95884624d068",
+  "sourceSegments": [
+    {
+      "path": "store/writer/segments/000000075073-000000075344.jsonl.gz",
+      "sha": "a51be373d1be11e08f3f5aab890e6ccb90a9e387281cab8d56182ecede85751a"
+    },
+    {
+      "path": "store/writer/segments/000000075345-000000075616.jsonl.gz",
+      "sha": "f6573d7c0ec1dd344d4bccda0a1da6bc2096982b86dea946e6f1182c16f84084"
+    },
+    {
+      "path": "store/writer/segments/000000075617-000000075888.jsonl.gz",
+      "sha": "67e10c371e69822c04f4db26343cd8562730a426e98612c89e51f38bdfa85ddd"
+    },
+    {
+      "path": "store/writer/segments/000000075889-000000076160.jsonl.gz",
+      "sha": "288336a1c1bcd647cde77db12fe295b0d56993c86318c65b96ce82a4e6d40a7d"
+    },
+    {
+      "path": "store/writer/segments/000000076161-000000076432.jsonl.gz",
+      "sha": "530f251b5af653620577c925c6a9508bf4b51d5f28538425a0b521a2fd4fa8b1"
+    },
+    {
+      "path": "store/writer/segments/000000076433-000000076704.jsonl.gz",
+      "sha": "a9b559e7ceaa517953cb464de4117e87d0ee174bb83adcad548dfcb71894a2e6"
+    }
+  ],
+  "sourceRows": "W02_SELF_PROGRAM_CONSUMPTION.json",
+  "checks": [
+    {
+      "writeUnit": 75716,
+      "fetchUnit": 75733,
+      "cell": 62,
+      "pc": 3,
+      "pre": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "post": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "fetchPre": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "interveningExplicitWritesOrChangesInAllFourCells": 0,
+      "actualDecodedOpBefore": 3,
+      "actualDecodedOpAfter": 3,
+      "actualDecodedArgBefore": 0,
+      "actualDecodedArgAfter": 0,
+      "classification": "representation change; no observed effective opcode/arg change"
+    },
+    {
+      "writeUnit": 76447,
+      "fetchUnit": 76634,
+      "cell": 57,
+      "pc": 2,
+      "pre": [
+        0,
+        2,
+        1,
+        2
+      ],
+      "post": [
+        0,
+        1,
+        1,
+        2
+      ],
+      "fetchPre": [
+        0,
+        1,
+        1,
+        2
+      ],
+      "interveningExplicitWritesOrChangesInAllFourCells": 0,
+      "actualDecodedOpBefore": 2,
+      "actualDecodedOpAfter": 1,
+      "actualDecodedArgBefore": 1,
+      "actualDecodedArgAfter": 0,
+      "classification": "observed future execution changed W→READ; actual READ of own cell12"
+    }
+  ],
+  "math": "op=3*w0+w1; frozen non-extended decode maps op2 raw arg mod2, op1 arg=0, op3 arg=[0,2,3][raw%3]. No machine transition executed for this arithmetic; actual events supply before/after and fetch.",
+  "boundary": "Value continuity along recorded material changes and explicit WRITE, not full same-value gate attempts or independent causal intervention; no descendant production proof."
+}

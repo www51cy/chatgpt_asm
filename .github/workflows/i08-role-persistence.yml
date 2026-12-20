@@ -1,0 +1,27 @@
+name: I08 read-only PC2 role persistence
+on:
+  push:
+    branches: ['i08-natural-observation-w02-20261220']
+    paths: ['artifacts/D09_I08_ORIGIN144/science_inheritance/cloud_role_track.py']
+permissions:
+  contents: read
+jobs:
+  track:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          sparse-checkout: |
+            artifacts/D09_I08_ORIGIN144/cloud_natural_data
+            artifacts/D09_I08_ORIGIN144/science_inheritance
+      - name: Track exact born PC2 program changes and actual read/write events
+        run: python -B artifacts/D09_I08_ORIGIN144/science_inheritance/cloud_role_track.py artifacts/D09_I08_ORIGIN144/cloud_natural_data 0133775153c72893e926bdc01a47c9fab0207425a2f67e068dec95884624d068 role-w02.json 139264
+      - uses: actions/upload-artifact@v4
+        with:
+          name: i08-w02-role-persistence
+          path: role-w02.json
+          if-no-files-found: error
+          retention-days: 7

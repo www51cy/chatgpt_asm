@@ -1,0 +1,48 @@
+name: I08 isolated zero-step cloud host preflight
+on:
+  push:
+    branches: ['i08-cloud-host-preflight-20261220']
+    paths: ['.github/workflows/i08-cloud-host-preflight.yml']
+permissions:
+  contents: read
+concurrency:
+  group: i08-cloud-host-preflight-20261220
+  cancel-in-progress: false
+jobs:
+  zero-step:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout: |
+            artifacts/D09_I08_ORIGIN144
+            artifacts/D09_I08_ORIGIN144_NATURAL_RUNNER_FREEZE
+            artifacts/D09_I08_ORIGIN144_NATURAL_PREREG
+            engineering/d09
+            design
+            science/D09_I08_CONTINUITY
+            science/D09_I08_REMOTE_WINDOW
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Run pinned zero-step preflight
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -B artifacts/D09_I08_ORIGIN144/cloud_preflight/check.py hosted-preflight.json
+          sha256sum hosted-preflight.json > hosted-preflight.sha256
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: i08-zero-step-host-receipt
+          path: |
+            hosted-preflight.json
+            hosted-preflight.sha256
+          if-no-files-found: warn
+          retention-days: 7

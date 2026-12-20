@@ -1,0 +1,216 @@
+{
+  "sourceData": "124cc3abd50e320a8c27d5a1611015c3b2badca6",
+  "observerCommit": "c22a178e386cbf32e525eaea8e0fa6bf859a783d",
+  "run": 50616251088,
+  "artifactId": 17362545073,
+  "artifactSHA256": "9f58fe49c0c986192be66f9c9f531258b84bdfc910780c2cdd94f29229d341df",
+  "manifest": "907153f6c93326bdaf23d73ab15fc626c2318d2f7efa18a98a9bbd9deba5008a",
+  "rawSHA": "28a945d8d7ad074cbddaf8bd710bf7bb7c39f031d495d683b3bae86752d06cb5",
+  "units": 348160,
+  "segments": 1280,
+  "materialCellsCompared": 96092160,
+  "materialChanges": 1061639,
+  "priorSciencePrefixesExact": true,
+  "priorRolePrefixesExact": true,
+  "completeBirths": 1,
+  "firstfills": 93,
+  "postbirthFetches": 12221,
+  "newPostbirthFetches": 1125,
+  "postbirthWrites": 431,
+  "newPostbirthWrites": 106,
+  "newOtherPCReads": 67,
+  "pc2ReadTotal": 419,
+  "pc2LastRead": 8520,
+  "pc2NoNewReadThrough": 20480,
+  "pc2NewOperations": {
+    "3:advance": 5,
+    "6:advance": 21
+  },
+  "pc2NewWordChanges": [
+    {
+      "unit": 287550,
+      "tick": 16914,
+      "phase": 4,
+      "slot": 1,
+      "before": [
+        1,
+        2,
+        0,
+        0
+      ],
+      "after": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "material": [
+        [
+          57,
+          2,
+          1
+        ]
+      ],
+      "writes": [],
+      "events": [
+        {
+          "ordinal": 0,
+          "op": "STATUS",
+          "j": 1,
+          "from": 3,
+          "to": 2
+        },
+        {
+          "ordinal": 1,
+          "op": "MATERIAL",
+          "j": 1,
+          "cells": [
+            [
+              57,
+              2,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "unit": 296968,
+      "tick": 17468,
+      "phase": 4,
+      "slot": 1,
+      "before": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "after": [
+        1,
+        1,
+        0,
+        2
+      ],
+      "material": [
+        [
+          59,
+          0,
+          2
+        ]
+      ],
+      "writes": [],
+      "events": [
+        {
+          "ordinal": 0,
+          "op": "STATUS",
+          "j": 1,
+          "from": 3,
+          "to": 2
+        },
+        {
+          "ordinal": 1,
+          "op": "MATERIAL",
+          "j": 1,
+          "cells": [
+            [
+              59,
+              0,
+              2
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "unit": 317147,
+      "tick": 18655,
+      "phase": 4,
+      "slot": 1,
+      "before": [
+        1,
+        1,
+        0,
+        2
+      ],
+      "after": [
+        1,
+        0,
+        0,
+        2
+      ],
+      "material": [
+        [
+          57,
+          1,
+          0
+        ]
+      ],
+      "writes": [],
+      "events": [
+        {
+          "ordinal": 0,
+          "op": "STATUS",
+          "j": 1,
+          "from": 3,
+          "to": 2
+        },
+        {
+          "ordinal": 1,
+          "op": "MATERIAL",
+          "j": 1,
+          "cells": [
+            [
+              57,
+              1,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "unit": 344432,
+      "tick": 20260,
+      "phase": 4,
+      "slot": 1,
+      "before": [
+        1,
+        0,
+        0,
+        2
+      ],
+      "after": [
+        2,
+        0,
+        0,
+        2
+      ],
+      "material": [
+        [
+          56,
+          1,
+          2
+        ]
+      ],
+      "writes": [],
+      "events": [
+        {
+          "ordinal": 0,
+          "op": "MATERIAL",
+          "j": 1,
+          "cells": [
+            [
+              56,
+              1,
+              2
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "newBirths": 0,
+  "newFirstfills": 0,
+  "newOffspring": 0,
+  "boundary": "Exact recorded carrier-specific READ non-recovery, other actual opcodes do not establish equivalent functional replacement. Subsequent WRITE full-state effect and causal contribution remain open; no new physical step in observer."
+}

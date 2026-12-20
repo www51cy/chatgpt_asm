@@ -1,0 +1,27 @@
+name: I08 W03 all offspring WRITE contribution trace
+on:
+  push:
+    branches: ['i08-natural-observation-w03-20261220']
+    paths: ['artifacts/D09_I08_ORIGIN144/science_inheritance/cloud_selfwrite_track.py']
+permissions:
+  contents: read
+jobs:
+  track:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          sparse-checkout: |
+            artifacts/D09_I08_ORIGIN144/cloud_natural_data
+            artifacts/D09_I08_ORIGIN144/science_inheritance
+      - name: Read-only new offspring WRITE targets and future program consumption
+        run: python -B artifacts/D09_I08_ORIGIN144/science_inheritance/cloud_selfwrite_track.py artifacts/D09_I08_ORIGIN144/cloud_natural_data 35aeea93981032cbdd204ae5e3f250d1af53dfb53073012c1eb7f86df736a784 selfwrite-w03.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: i08-w03-new-write-contributions
+          path: selfwrite-w03.json
+          if-no-files-found: error
+          retention-days: 7

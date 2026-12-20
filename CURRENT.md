@@ -1,5 +1,7 @@
 # ASM 科研总路线与累积知识（CURRENT）
 
+**2026-12-20 A · 首次云端自然请求前置拒绝、零物理调用。run50593289182/job156111693999，控制a9f672d，因sparse-checkout漏取workflow文件使授权绑定FileNotFoundError，未到尝试票CAS/Run，数据5f3c5f8仍ARMED/u=0，无自然原件目录。仅加入.github/workflows checkout，旧auth a5c0f42f撤销由49d578b4替代，冻结authorize-check通过；A允许一次前置纠偏请求，仍唯一1..69632首窗，无自然补跑或新增预算。实际自然票登记后任何失败不得再次发起。冻结物理与driver未变，原失败日志已归档。** [原件与授权](artifacts/D09_I08_ORIGIN144/cloud_execute/RESULT.md)。
+
 **2026-12-20 A · 正式云端真实单写者READY且授权首个自然窗。正式数据分支b3b03a9f→cb2bca34真实云端CAS，run50592944480，64KiB实际新对象独立Git冷拉及A blob下载SHA相同，旧HEAD拒绝，artifact17351784019实际下载及摘要匹配；零拍。A以既有D84项限域验收及新外层实际事务、云端资源与90min作业时限（45min安全暂停请求）裁决唯一I08-origin-v1首窗1..69632条件许可，AUTH SHA a5c0f42f，已过冻结运行器authorize-check及publication授权门。真实HEAD/auth/资源/票据冷拉前置失败则零推进，首发布前失场/异常不补跑，未启用尾恢复票。只第一窗请求，其余A另核最新。自然结果未取得；未改冻结物理、M5唯一权威、9a有界、9b/10未过。** [裁决](artifacts/D09_I08_ORIGIN144/cloud_execute/RESULT.md) · [授权](artifacts/D09_I08_ORIGIN144/cloud_execute/AUTHORIZATION.json)。
 
 **2026-12-20 A · GitHub Actions云端零拍实际宿主预检有限通过。隔离首作业50592048613调用者错传seal anchor、冻结恢复器拒绝；一次纠偏ecd1a7df后真实run50592154087成功，artifact17352675702实际下载ZIP与内部摘要、日志一致。可用90.985GB磁盘/15.661GB内存；6GB真实块预留；120.933秒56次32MiB写读核验共1.879GB；旧4352原件40对象冷开全行哈希一致、40文件完整复制、原根零拍冷开、缺授权拒绝。云端已实际执行非自然预检，30min任务限时不等于未来持续保证。仅余正式真实自然票/单写者/逐窗CAS发布执行装配与A授权；不重复既有独立审计或预检。自然/合成新增0，M5唯一权威、9a有界、9b/10未过，NOT_AUTHORIZED。** [结果](artifacts/D09_I08_ORIGIN144/cloud_preflight/RESULT.md) · [原件](artifacts/D09_I08_ORIGIN144/cloud_preflight/hosted-preflight.json)。

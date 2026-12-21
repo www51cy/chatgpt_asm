@@ -1,0 +1,26 @@
+name: I08 EOF read-only final science
+on:
+  push:
+    branches: ['i08-natural-observation-eof-20261221']
+    paths: ['.github/workflows/i08-eof-observation.yml']
+permissions:
+  contents: read
+jobs:
+  eof-science:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            artifacts/D09_I08_ORIGIN144/cloud_natural_data
+            artifacts/D09_I08_ORIGIN144/science_inheritance
+      - run: |
+          python -B artifacts/D09_I08_ORIGIN144/science_inheritance/verify_eof_tail.py artifacts/D09_I08_ORIGIN144/cloud_natural_data EOF_TAIL_VERIFIED.json
+          sha256sum EOF_TAIL_VERIFIED.json > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: i08-eof-tail-science
+          path: |
+            EOF_TAIL_VERIFIED.json
+            SHA256SUMS

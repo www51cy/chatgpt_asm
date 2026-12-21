@@ -1,0 +1,7398 @@
+{
+  "status": "FINITE_ENGINEERING_ONLY",
+  "raw_segments": 20,
+  "raw_rows": 5440,
+  "fixed_cuts": 97,
+  "counts": {
+    "r0_singleton_exact": 82,
+    "soft_guard_rejected": 7,
+    "order_invariant": 291,
+    "exact_atomic_union": 291,
+    "contested_fields": 452,
+    "rejected_relations": 1668,
+    "accepted_relations": 1516,
+    "same_value_merged_writes": 823,
+    "accepted_rw_overlap_pairs": 3135,
+    "old_READ_total": 38,
+    "old_READ_accepted": 19,
+    "rejected_invalid_proposals": 291,
+    "scan_only_budget_controls": 97,
+    "no_scan_budget_controls": 97,
+    "intermediate_reverts": 201,
+    "old_LOAD_total": 16,
+    "old_LOAD_accepted": 6,
+    "old_WRITE_total": 16,
+    "old_WRITE_accepted": 16,
+    "old_NEXT0_total": 6,
+    "old_NEXT0_accepted": 2,
+    "old_ZERO0_total": 1,
+    "old_ZERO0_accepted": 1,
+    "old_SET0_total": 5,
+    "old_SET0_accepted": 0
+  },
+  "classes": {
+    "historical": {
+      "rounds": 246,
+      "old_relation_accepted": 44,
+      "old_effect_present": 58,
+      "old_full_projection_match": 15,
+      "first_round_fill_cuts": 5,
+      "first_round_filled_cells": 5,
+      "three_round_fill_cuts": 6,
+      "three_round_new_cells": 13,
+      "single_source_trials": 6,
+      "single_source_loss": 4,
+      "coalition_source_trials": 5,
+      "coalition_source_loss": 5,
+      "intermediate_reverts": 171,
+      "actual_consumer_relations": 422,
+      "functional_consumer_witnesses": 54,
+      "productive_consumer_witnesses": 11,
+      "old_firstfill_total": 2,
+      "old_firstfill_preserved": 2
+    },
+    "W11": {
+      "rounds": 45,
+      "first_round_fill_cuts": 15,
+      "first_round_filled_cells": 15,
+      "single_source_trials": 19,
+      "single_source_loss": 11,
+      "coalition_source_trials": 15,
+      "coalition_source_loss": 15,
+      "intermediate_reverts": 30,
+      "actual_consumer_relations": 49,
+      "functional_consumer_witnesses": 12,
+      "three_round_fill_cuts": 15,
+      "three_round_new_cells": 15,
+      "legacy_R0_trials": 4,
+      "legacy_R0_loss": 4
+    }
+  },
+  "source_interventions": [
+    {
+      "class": "historical",
+      "unit": 6100,
+      "target": [
+        1,
+        0
+      ],
+      "value": 2,
+      "kind": "single",
+      "sources": [
+        [
+          0,
+          56
+        ]
+      ],
+      "factual": 2,
+      "withdrawn": 3,
+      "restored": 2,
+      "loss": true
+    },
+    {
+      "class": "historical",
+      "unit": 6100,
+      "target": [
+        1,
+        0
+      ],
+      "value": 2,
+      "kind": "coalition",
+      "sources": [
+        [
+          0,
+          56
+        ]
+      ],
+      "factual": 2,
+      "withdrawn": 3,
+      "restored": 2,
+      "loss": true
+    },
+    {
+      "class": "historical",
+      "unit": 6151,
+      "target": [
+        1,
+        0
+      ],
+      "value": 1,
+      "kind": "single",
+      "sources": [
+        [
+          0,
+          56
+        ]
+      ],
+      "factual": 1,
+      "withdrawn": 3,
+      "restored": 1,
+      "loss": true
+    },
+    {
+      "class": "historical",
+      "unit": 6151,
+      "target": [
+        1,
+        0
+      ],
+      "value": 1,
+      "kind": "coalition",
+      "sources": [
+        [
+          0,
+          56
+        ]
+      ],
+      "factual": 1,
+      "withdrawn": 3,
+      "restored": 1,
+      "loss": true
+    },
+    {
+      "class": "historical",
+      "unit": 6185,
+      "target": [
+        1,
+        0
+      ],
+      "value": 0,
+      "kind": "single",
+      "sources": [
+        [
+          0,
+          56
+        ]
+      ],
+      "factual": 0,
+      "withdrawn": 3,
+      "restored": 0,
+      "loss": true
+    },
+    {
+      "class": "historical",
+      "unit": 6185,
+      "target": [
+        1,
+        0
+      ],
+      "value": 0,
+      "kind": "coalition",
+      "sources": [
+        [
+          0,
+          56
+        ]
+      ],
+      "factual": 0,
+      "withdrawn": 3,
+      "restored": 0,
+      "loss": true
+    },
+    {
+      "class": "historical",
+      "unit": 6219,
+      "target": [
+        1,
+        0
+      ],
+      "value": 2,
+      "kind": "single",
+      "sources": [
+        [
+          0,
+          56
+        ]
+      ],
+      "factual": 2,
+      "withdrawn": 3,
+      "restored": 2,
+      "loss": true
+    },
+    {
+      "class": "historical",
+      "unit": 6219,
+      "target": [
+        1,
+        0
+      ],
+      "value": 2,
+      "kind": "coalition",
+      "sources": [
+        [
+          0,
+          56
+        ]
+      ],
+      "factual": 2,
+      "withdrawn": 3,
+      "restored": 2,
+      "loss": true
+    },
+    {
+      "class": "historical",
+      "unit": 38179,
+      "target": [
+        2,
+        0
+      ],
+      "value": 0,
+      "kind": "single",
+      "sources": [
+        [
+          0,
+          56
+        ]
+      ],
+      "factual": 0,
+      "withdrawn": 0,
+      "restored": 0,
+      "loss": false
+    },
+    {
+      "class": "historical",
+      "unit": 38179,
+      "target": [
+        2,
+        0
+      ],
+      "value": 0,
+      "kind": "single",
+      "sources": [
+        [
+          0,
+          80
+        ]
+      ],
+      "factual": 0,
+      "withdrawn": 0,
+      "restored": 0,
+      "loss": false
+    },
+    {
+      "class": "historical",
+      "unit": 38179,
+      "target": [
+        2,
+        0
+      ],
+      "value": 0,
+      "kind": "coalition",
+      "sources": [
+        [
+          0,
+          56
+        ],
+        [
+          0,
+          80
+        ]
+      ],
+      "factual": 0,
+      "withdrawn": 3,
+      "restored": 0,
+      "loss": true
+    },
+    {
+      "class": "W11",
+      "unit": 695077,
+      "target": [
+        0,
+        29
+      ],
+      "value": 0,
+      "kind": "single",
+      "sources": [
+        [
+          1,
+          76
+        ]
+      ],
+      "factual": 0,
+      "withdrawn": 3,
+      "restored": 0,
+      "loss": true
+    },
+    {
+      "class": "W11",
+      "unit": 695077,
+      "target": [
+        0,
+        29
+      ],
+      "value": 0,
+      "kind": "coalition",
+      "sources": [
+        [
+          1,
+          76
+        ]
+      ],
+      "factual": 0,
+      "withdrawn": 3,
+      "restored": 0,
+      "loss": true
+    },
+    {
+      "class": "W11",
+      "unit": 696216,
+      "target": [
+        0,
+        29
+      ],
+      "value": 0,
+      "kind": "single",
+      "sources": [
+        [
+          1,
+          76
+        ]
+      ],
+      "factual": 0,
+      "withdrawn": 3,
+      "restored": 0,
+      "loss": true
+    },
+    {
+      "class": "W11",
+      "unit": 696216,
+      "target": [
+        0,
+        29
+      ],
+      "value": 0,
+      "kind": "coalition",
+      "sources": [
+        [
+          1,
+          76
+        ]
+      ],
+      "factual": 0,
+      "withdrawn": 3,
+      "restored": 0,
+      "loss": true
+    },
+    {
+      "class": "W11",
+      "unit": 696454,
+      "target": [
+        0,
+        29
+      ],
+      "value": 0,
+      "kind": "single",
+      "sources": [
+        [
+          1,
+          76
+        ]
+      ],
+      "factual": 0,
+      "withdrawn": 3,
+      "restored": 0,
+      "loss": true
+    },
+    {
+      "class": "W11",
+      "unit": 696454,
+      "target": [
+        0,
+        29
+      ],
+      "value": 0,
+      "kind": "coalition",
+      "sources": [
+        [
+          1,
+          76
+        ]
+      ],
+      "factual": 0,
+      "withdrawn": 3,
+      "restored": 0,
+      "loss": true
+    },
+    {
+      "class": "W11",
+      "unit": 696777,
+      "target": [
+        0,
+        29
+      ],
+      "value": 0,
+      "kind": "single",
+      "sources": [
+        [
+          1,
+          76
+        ]
+      ],
+      "factual": 0,
+      "withdrawn": 3,
+      "restored": 0,
+      "loss": true
+    },
+    {
+      "class": "W11",
+      "unit": 696777,
+      "target": [
+        0,
+        29
+      ],
+      "value": 0,
+      "kind": "coalition",
+      "sources": [
+        [
+          1,
+          76
+        ]
+      ],
+      "factual": 0,
+      "withdrawn": 3,
+      "restored": 0,
+      "loss": true
+    },
+    {
+      "class": "W11",
+      "unit": 698069,
+      "target": [
+        0,
+        29
+      ],
+      "value": 0,
+      "kind": "single",
+      "sources": [
+        [
+          1,
+          76
+        ]
+      ],
+      "factual": 0,
+      "withdrawn": 3,
+      "restored": 0,
+      "loss": true
+    },
+    {
+      "class": "W11",
+      "unit": 698069,
+      "target": [
+        0,
+        29
+      ],
+      "value": 0,
+      "kind": "coalition",
+      "sources": [
+        [
+          1,
+          76
+        ]
+      ],
+      "factual": 0,
+      "withdrawn": 3,
+      "restored": 0,
+      "loss": true
+    },
+    {
+      "class": "W11",
+      "unit": 699684,
+      "target": [
+        0,
+        29
+      ],
+      "value": 0,
+      "kind": "single",
+      "sources": [
+        [
+          1,
+          56
+        ]
+      ],
+      "factual": 0,
+      "withdrawn": 0,
+      "restored": 0,
+      "loss": false
+    },
+    {
+      "class": "W11",
+      "unit": 699684,
+      "target": [
+        0,
+        29
+      ],
+      "value": 0,
+      "kind": "single",
+      "sources": [
+        [
+          1,
+          76
+        ]
+      ],
+      "factual": 0,
+      "withdrawn": 0,
+      "restored": 0,
+      "loss": false
+    },
+    {
+      "class": "W11",
+      "unit": 699684,
+      "target": [
+        0,
+        29
+      ],
+      "value": 0,
+      "kind": "coalition",
+      "sources": [
+        [
+          1,
+          56
+        ],
+        [
+          1,
+          76
+        ]
+      ],
+      "factual": 0,
+      "withdrawn": 3,
+      "restored": 0,
+      "loss": true
+    },
+    {
+      "class": "W11",
+      "unit": 700041,
+      "target": [
+        0,
+        29
+      ],
+      "value": 0,
+      "kind": "single",
+      "sources": [
+        [
+          1,
+          56
+        ]
+      ],
+      "factual": 0,
+      "withdrawn": 0,
+      "restored": 0,
+      "loss": false
+    },
+    {
+      "class": "W11",
+      "unit": 700041,
+      "target": [
+        0,
+        29
+      ],
+      "value": 0,
+      "kind": "single",
+      "sources": [
+        [
+          1,
+          76
+        ]
+      ],
+      "factual": 0,
+      "withdrawn": 0,
+      "restored": 0,
+      "loss": false
+    },
+    {
+      "class": "W11",
+      "unit": 700041,
+      "target": [
+        0,
+        29
+      ],
+      "value": 0,
+      "kind": "coalition",
+      "sources": [
+        [
+          1,
+          56
+        ],
+        [
+          1,
+          76
+        ]
+      ],
+      "factual": 0,
+      "withdrawn": 3,
+      "restored": 0,
+      "loss": true
+    },
+    {
+      "class": "W11",
+      "unit": 701894,
+      "target": [
+        0,
+        29
+      ],
+      "value": 0,
+      "kind": "single",
+      "sources": [
+        [
+          1,
+          56
+        ]
+      ],
+      "factual": 0,
+      "withdrawn": 0,
+      "restored": 0,
+      "loss": false
+    },
+    {
+      "class": "W11",
+      "unit": 701894,
+      "target": [
+        0,
+        29
+      ],
+      "value": 0,
+      "kind": "single",
+      "sources": [
+        [
+          1,
+          76
+        ]
+      ],
+      "factual": 0,
+      "withdrawn": 0,
+      "restored": 0,
+      "loss": false
+    },
+    {
+      "class": "W11",
+      "unit": 701894,
+      "target": [
+        0,
+        29
+      ],
+      "value": 0,
+      "kind": "coalition",
+      "sources": [
+        [
+          1,
+          56
+        ],
+        [
+          1,
+          76
+        ]
+      ],
+      "factual": 0,
+      "withdrawn": 3,
+      "restored": 0,
+      "loss": true
+    },
+    {
+      "class": "W11",
+      "unit": 703492,
+      "target": [
+        0,
+        29
+      ],
+      "value": 0,
+      "kind": "single",
+      "sources": [
+        [
+          1,
+          56
+        ]
+      ],
+      "factual": 0,
+      "withdrawn": 0,
+      "restored": 0,
+      "loss": false
+    },
+    {
+      "class": "W11",
+      "unit": 703492,
+      "target": [
+        0,
+        29
+      ],
+      "value": 0,
+      "kind": "single",
+      "sources": [
+        [
+          1,
+          76
+        ]
+      ],
+      "factual": 0,
+      "withdrawn": 0,
+      "restored": 0,
+      "loss": false
+    },
+    {
+      "class": "W11",
+      "unit": 703492,
+      "target": [
+        0,
+        29
+      ],
+      "value": 0,
+      "kind": "coalition",
+      "sources": [
+        [
+          1,
+          56
+        ],
+        [
+          1,
+          76
+        ]
+      ],
+      "factual": 0,
+      "withdrawn": 3,
+      "restored": 0,
+      "loss": true
+    },
+    {
+      "class": "W11",
+      "unit": 704665,
+      "target": [
+        0,
+        29
+      ],
+      "value": 0,
+      "kind": "single",
+      "sources": [
+        [
+          1,
+          56
+        ]
+      ],
+      "factual": 0,
+      "withdrawn": 3,
+      "restored": 0,
+      "loss": true
+    },
+    {
+      "class": "W11",
+      "unit": 704665,
+      "target": [
+        0,
+        29
+      ],
+      "value": 0,
+      "kind": "coalition",
+      "sources": [
+        [
+          1,
+          56
+        ]
+      ],
+      "factual": 0,
+      "withdrawn": 3,
+      "restored": 0,
+      "loss": true
+    },
+    {
+      "class": "W11",
+      "unit": 704665,
+      "target": [
+        0,
+        29
+      ],
+      "value": 0,
+      "kind": "legacy_R0_single",
+      "sources": [
+        [
+          1,
+          56
+        ]
+      ],
+      "factual": 0,
+      "withdrawn": 3,
+      "restored": 0,
+      "loss": true
+    },
+    {
+      "class": "W11",
+      "unit": 704903,
+      "target": [
+        0,
+        29
+      ],
+      "value": 0,
+      "kind": "single",
+      "sources": [
+        [
+          1,
+          56
+        ]
+      ],
+      "factual": 0,
+      "withdrawn": 3,
+      "restored": 0,
+      "loss": true
+    },
+    {
+      "class": "W11",
+      "unit": 704903,
+      "target": [
+        0,
+        29
+      ],
+      "value": 0,
+      "kind": "coalition",
+      "sources": [
+        [
+          1,
+          56
+        ]
+      ],
+      "factual": 0,
+      "withdrawn": 3,
+      "restored": 0,
+      "loss": true
+    },
+    {
+      "class": "W11",
+      "unit": 704903,
+      "target": [
+        0,
+        29
+      ],
+      "value": 0,
+      "kind": "legacy_R0_single",
+      "sources": [
+        [
+          1,
+          56
+        ]
+      ],
+      "factual": 0,
+      "withdrawn": 3,
+      "restored": 0,
+      "loss": true
+    },
+    {
+      "class": "W11",
+      "unit": 705532,
+      "target": [
+        0,
+        29
+      ],
+      "value": 0,
+      "kind": "single",
+      "sources": [
+        [
+          1,
+          56
+        ]
+      ],
+      "factual": 0,
+      "withdrawn": 3,
+      "restored": 0,
+      "loss": true
+    },
+    {
+      "class": "W11",
+      "unit": 705532,
+      "target": [
+        0,
+        29
+      ],
+      "value": 0,
+      "kind": "coalition",
+      "sources": [
+        [
+          1,
+          56
+        ]
+      ],
+      "factual": 0,
+      "withdrawn": 3,
+      "restored": 0,
+      "loss": true
+    },
+    {
+      "class": "W11",
+      "unit": 705532,
+      "target": [
+        0,
+        29
+      ],
+      "value": 0,
+      "kind": "legacy_R0_single",
+      "sources": [
+        [
+          1,
+          56
+        ]
+      ],
+      "factual": 0,
+      "withdrawn": 3,
+      "restored": 0,
+      "loss": true
+    },
+    {
+      "class": "W11",
+      "unit": 707198,
+      "target": [
+        0,
+        29
+      ],
+      "value": 0,
+      "kind": "single",
+      "sources": [
+        [
+          1,
+          56
+        ]
+      ],
+      "factual": 0,
+      "withdrawn": 3,
+      "restored": 0,
+      "loss": true
+    },
+    {
+      "class": "W11",
+      "unit": 707198,
+      "target": [
+        0,
+        29
+      ],
+      "value": 0,
+      "kind": "coalition",
+      "sources": [
+        [
+          1,
+          56
+        ]
+      ],
+      "factual": 0,
+      "withdrawn": 3,
+      "restored": 0,
+      "loss": true
+    },
+    {
+      "class": "W11",
+      "unit": 707198,
+      "target": [
+        0,
+        29
+      ],
+      "value": 0,
+      "kind": "legacy_R0_single",
+      "sources": [
+        [
+          1,
+          56
+        ]
+      ],
+      "factual": 0,
+      "withdrawn": 3,
+      "restored": 0,
+      "loss": true
+    },
+    {
+      "class": "W11",
+      "unit": 709221,
+      "target": [
+        0,
+        29
+      ],
+      "value": 0,
+      "kind": "single",
+      "sources": [
+        [
+          1,
+          56
+        ]
+      ],
+      "factual": 0,
+      "withdrawn": 3,
+      "restored": 0,
+      "loss": true
+    },
+    {
+      "class": "W11",
+      "unit": 709221,
+      "target": [
+        0,
+        29
+      ],
+      "value": 0,
+      "kind": "coalition",
+      "sources": [
+        [
+          1,
+          56
+        ]
+      ],
+      "factual": 0,
+      "withdrawn": 3,
+      "restored": 0,
+      "loss": true
+    },
+    {
+      "class": "W11",
+      "unit": 714338,
+      "target": [
+        0,
+        29
+      ],
+      "value": 0,
+      "kind": "single",
+      "sources": [
+        [
+          1,
+          56
+        ]
+      ],
+      "factual": 0,
+      "withdrawn": 3,
+      "restored": 0,
+      "loss": true
+    },
+    {
+      "class": "W11",
+      "unit": 714338,
+      "target": [
+        0,
+        29
+      ],
+      "value": 0,
+      "kind": "coalition",
+      "sources": [
+        [
+          1,
+          56
+        ]
+      ],
+      "factual": 0,
+      "withdrawn": 3,
+      "restored": 0,
+      "loss": true
+    }
+  ],
+  "causal_witnesses": [
+    {
+      "class": "historical",
+      "unit": 6100,
+      "round": 2,
+      "producer_field": [
+        0,
+        4
+      ],
+      "old": 2,
+      "produced": 1,
+      "consumer": [
+        0,
+        56
+      ],
+      "consumer_kind": "WRITE",
+      "counterpart_accepted": true,
+      "changed_outputs": [
+        [
+          [
+            1,
+            9
+          ],
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "class": "historical",
+      "unit": 6151,
+      "round": 2,
+      "producer_field": [
+        0,
+        2
+      ],
+      "old": 0,
+      "produced": 1,
+      "consumer": [
+        0,
+        56
+      ],
+      "consumer_kind": "WRITE",
+      "counterpart_accepted": true,
+      "changed_outputs": [
+        [
+          [
+            1,
+            10
+          ],
+          0,
+          3
+        ]
+      ]
+    },
+    {
+      "class": "historical",
+      "unit": 6151,
+      "round": 2,
+      "producer_field": [
+        0,
+        4
+      ],
+      "old": 1,
+      "produced": 0,
+      "consumer": [
+        0,
+        56
+      ],
+      "consumer_kind": "WRITE",
+      "counterpart_accepted": true,
+      "changed_outputs": [
+        [
+          [
+            1,
+            10
+          ],
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "class": "historical",
+      "unit": 6151,
+      "round": 3,
+      "producer_field": [
+        0,
+        2
+      ],
+      "old": 1,
+      "produced": 2,
+      "consumer": [
+        0,
+        56
+      ],
+      "consumer_kind": "WRITE",
+      "counterpart_accepted": true,
+      "changed_outputs": [
+        [
+          [
+            1,
+            11
+          ],
+          0,
+          3
+        ]
+      ]
+    },
+    {
+      "class": "historical",
+      "unit": 6185,
+      "round": 2,
+      "producer_field": [
+        0,
+        2
+      ],
+      "old": 0,
+      "produced": 1,
+      "consumer": [
+        0,
+        56
+      ],
+      "consumer_kind": "WRITE",
+      "counterpart_accepted": true,
+      "changed_outputs": [
+        [
+          [
+            1,
+            10
+          ],
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "class": "historical",
+      "unit": 6185,
+      "round": 2,
+      "producer_field": [
+        0,
+        4
+      ],
+      "old": 0,
+      "produced": 2,
+      "consumer": [
+        0,
+        56
+      ],
+      "consumer_kind": "WRITE",
+      "counterpart_accepted": true,
+      "changed_outputs": [
+        [
+          [
+            1,
+            10
+          ],
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "class": "historical",
+      "unit": 6185,
+      "round": 3,
+      "producer_field": [
+        0,
+        2
+      ],
+      "old": 1,
+      "produced": 2,
+      "consumer": [
+        0,
+        56
+      ],
+      "consumer_kind": "WRITE",
+      "counterpart_accepted": true,
+      "changed_outputs": [
+        [
+          [
+            1,
+            11
+          ],
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "class": "historical",
+      "unit": 6219,
+      "round": 2,
+      "producer_field": [
+        0,
+        2
+      ],
+      "old": 0,
+      "produced": 1,
+      "consumer": [
+        0,
+        56
+      ],
+      "consumer_kind": "WRITE",
+      "counterpart_accepted": true,
+      "changed_outputs": [
+        [
+          [
+            1,
+            10
+          ],
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "class": "historical",
+      "unit": 6219,
+      "round": 2,
+      "producer_field": [
+        0,
+        4
+      ],
+      "old": 2,
+      "produced": 1,
+      "consumer": [
+        0,
+        56
+      ],
+      "consumer_kind": "WRITE",
+      "counterpart_accepted": true,
+      "changed_outputs": [
+        [
+          [
+            1,
+            10
+          ],
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "class": "historical",
+      "unit": 6219,
+      "round": 3,
+      "producer_field": [
+        0,
+        2
+      ],
+      "old": 1,
+      "produced": 2,
+      "consumer": [
+        0,
+        56
+      ],
+      "consumer_kind": "WRITE",
+      "counterpart_accepted": true,
+      "changed_outputs": [
+        [
+          [
+            1,
+            11
+          ],
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "class": "historical",
+      "unit": 6236,
+      "round": 2,
+      "producer_field": [
+        0,
+        2
+      ],
+      "old": 0,
+      "produced": 1,
+      "consumer": [
+        0,
+        56
+      ],
+      "consumer_kind": "WRITE",
+      "counterpart_accepted": true,
+      "changed_outputs": [
+        [
+          [
+            1,
+            10
+          ],
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "class": "historical",
+      "unit": 6236,
+      "round": 3,
+      "producer_field": [
+        0,
+        2
+      ],
+      "old": 1,
+      "produced": 2,
+      "consumer": [
+        0,
+        56
+      ],
+      "consumer_kind": "WRITE",
+      "counterpart_accepted": true,
+      "changed_outputs": [
+        [
+          [
+            1,
+            11
+          ],
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "class": "historical",
+      "unit": 38094,
+      "round": 2,
+      "producer_field": [
+        0,
+        4
+      ],
+      "old": 2,
+      "produced": 1,
+      "consumer": [
+        0,
+        56
+      ],
+      "consumer_kind": "WRITE",
+      "counterpart_accepted": true,
+      "changed_outputs": [
+        [
+          [
+            1,
+            9
+          ],
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "class": "historical",
+      "unit": 38094,
+      "round": 2,
+      "producer_field": [
+        0,
+        4
+      ],
+      "old": 2,
+      "produced": 1,
+      "consumer": [
+        0,
+        80
+      ],
+      "consumer_kind": "WRITE",
+      "counterpart_accepted": true,
+      "changed_outputs": [
+        [
+          [
+            1,
+            9
+          ],
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "class": "historical",
+      "unit": 38111,
+      "round": 2,
+      "producer_field": [
+        0,
+        4
+      ],
+      "old": 2,
+      "produced": 1,
+      "consumer": [
+        0,
+        56
+      ],
+      "consumer_kind": "WRITE",
+      "counterpart_accepted": true,
+      "changed_outputs": [
+        [
+          [
+            1,
+            9
+          ],
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "class": "historical",
+      "unit": 38111,
+      "round": 2,
+      "producer_field": [
+        0,
+        4
+      ],
+      "old": 2,
+      "produced": 1,
+      "consumer": [
+        0,
+        80
+      ],
+      "consumer_kind": "WRITE",
+      "counterpart_accepted": true,
+      "changed_outputs": [
+        [
+          [
+            1,
+            9
+          ],
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "class": "historical",
+      "unit": 38145,
+      "round": 2,
+      "producer_field": [
+        0,
+        4
+      ],
+      "old": 1,
+      "produced": 0,
+      "consumer": [
+        0,
+        56
+      ],
+      "consumer_kind": "WRITE",
+      "counterpart_accepted": true,
+      "changed_outputs": [
+        [
+          [
+            1,
+            9
+          ],
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "class": "historical",
+      "unit": 38145,
+      "round": 2,
+      "producer_field": [
+        0,
+        4
+      ],
+      "old": 1,
+      "produced": 0,
+      "consumer": [
+        0,
+        80
+      ],
+      "consumer_kind": "WRITE",
+      "counterpart_accepted": true,
+      "changed_outputs": [
+        [
+          [
+            1,
+            9
+          ],
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "class": "historical",
+      "unit": 38179,
+      "round": 2,
+      "producer_field": [
+        0,
+        4
+      ],
+      "old": 0,
+      "produced": 2,
+      "consumer": [
+        0,
+        56
+      ],
+      "consumer_kind": "WRITE",
+      "counterpart_accepted": true,
+      "changed_outputs": [
+        [
+          [
+            2,
+            9
+          ],
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "class": "historical",
+      "unit": 38179,
+      "round": 2,
+      "producer_field": [
+        0,
+        4
+      ],
+      "old": 0,
+      "produced": 2,
+      "consumer": [
+        0,
+        80
+      ],
+      "consumer_kind": "WRITE",
+      "counterpart_accepted": true,
+      "changed_outputs": [
+        [
+          [
+            2,
+            9
+          ],
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "class": "historical",
+      "unit": 38197,
+      "round": 2,
+      "producer_field": [
+        0,
+        4
+      ],
+      "old": 0,
+      "produced": 1,
+      "consumer": [
+        0,
+        56
+      ],
+      "consumer_kind": "WRITE",
+      "counterpart_accepted": true,
+      "changed_outputs": [
+        [
+          [
+            2,
+            9
+          ],
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "class": "historical",
+      "unit": 38197,
+      "round": 2,
+      "producer_field": [
+        0,
+        4
+      ],
+      "old": 0,
+      "produced": 1,
+      "consumer": [
+        0,
+        80
+      ],
+      "consumer_kind": "WRITE",
+      "counterpart_accepted": true,
+      "changed_outputs": [
+        [
+          [
+            2,
+            9
+          ],
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "class": "historical",
+      "unit": 38213,
+      "round": 2,
+      "producer_field": [
+        0,
+        4
+      ],
+      "old": 0,
+      "produced": 1,
+      "consumer": [
+        0,
+        56
+      ],
+      "consumer_kind": "WRITE",
+      "counterpart_accepted": true,
+      "changed_outputs": [
+        [
+          [
+            2,
+            9
+          ],
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "class": "historical",
+      "unit": 38213,
+      "round": 2,
+      "producer_field": [
+        0,
+        4
+      ],
+      "old": 0,
+      "produced": 1,
+      "consumer": [
+        0,
+        80
+      ],
+      "consumer_kind": "WRITE",
+      "counterpart_accepted": true,
+      "changed_outputs": [
+        [
+          [
+            2,
+            9
+          ],
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "class": "historical",
+      "unit": 38247,
+      "round": 2,
+      "producer_field": [
+        0,
+        4
+      ],
+      "old": 1,
+      "produced": 2,
+      "consumer": [
+        0,
+        56
+      ],
+      "consumer_kind": "WRITE",
+      "counterpart_accepted": true,
+      "changed_outputs": [
+        [
+          [
+            2,
+            9
+          ],
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "class": "historical",
+      "unit": 38247,
+      "round": 2,
+      "producer_field": [
+        0,
+        4
+      ],
+      "old": 1,
+      "produced": 2,
+      "consumer": [
+        0,
+        80
+      ],
+      "consumer_kind": "WRITE",
+      "counterpart_accepted": true,
+      "changed_outputs": [
+        [
+          [
+            2,
+            9
+          ],
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "class": "historical",
+      "unit": 38264,
+      "round": 2,
+      "producer_field": [
+        0,
+        4
+      ],
+      "old": 2,
+      "produced": 1,
+      "consumer": [
+        0,
+        56
+      ],
+      "consumer_kind": "WRITE",
+      "counterpart_accepted": true,
+      "changed_outputs": [
+        [
+          [
+            2,
+            9
+          ],
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "class": "historical",
+      "unit": 38264,
+      "round": 2,
+      "producer_field": [
+        0,
+        4
+      ],
+      "old": 2,
+      "produced": 1,
+      "consumer": [
+        0,
+        80
+      ],
+      "consumer_kind": "WRITE",
+      "counterpart_accepted": true,
+      "changed_outputs": [
+        [
+          [
+            2,
+            9
+          ],
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "class": "historical",
+      "unit": 38298,
+      "round": 2,
+      "producer_field": [
+        0,
+        4
+      ],
+      "old": 1,
+      "produced": 2,
+      "consumer": [
+        0,
+        56
+      ],
+      "consumer_kind": "WRITE",
+      "counterpart_accepted": true,
+      "changed_outputs": [
+        [
+          [
+            2,
+            9
+          ],
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "class": "historical",
+      "unit": 38298,
+      "round": 2,
+      "producer_field": [
+        0,
+        4
+      ],
+      "old": 1,
+      "produced": 2,
+      "consumer": [
+        0,
+        80
+      ],
+      "consumer_kind": "WRITE",
+      "counterpart_accepted": true,
+      "changed_outputs": [
+        [
+          [
+            2,
+            9
+          ],
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "class": "historical",
+      "unit": 75647,
+      "round": 2,
+      "producer_field": [
+        0,
+        4
+      ],
+      "old": 1,
+      "produced": 0,
+      "consumer": [
+        0,
+        52
+      ],
+      "consumer_kind": "WRITE",
+      "counterpart_accepted": true,
+      "changed_outputs": [
+        [
+          [
+            2,
+            9
+          ],
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "class": "historical",
+      "unit": 75647,
+      "round": 2,
+      "producer_field": [
+        0,
+        4
+      ],
+      "old": 1,
+      "produced": 0,
+      "consumer": [
+        0,
+        56
+      ],
+      "consumer_kind": "WRITE",
+      "counterpart_accepted": true,
+      "changed_outputs": [
+        [
+          [
+            2,
+            9
+          ],
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "class": "historical",
+      "unit": 75749,
+      "round": 2,
+      "producer_field": [
+        1,
+        72
+      ],
+      "old": 0,
+      "produced": 1,
+      "consumer": [
+        1,
+        60
+      ],
+      "consumer_kind": "SET0",
+      "counterpart_accepted": false,
+      "changed_outputs": [
+        [
+          [
+            1,
+            2
+          ],
+          19,
+          63
+        ]
+      ]
+    },
+    {
+      "class": "historical",
+      "unit": 75749,
+      "round": 3,
+      "producer_field": [
+        1,
+        2
+      ],
+      "old": 63,
+      "produced": 19,
+      "consumer": [
+        1,
+        56
+      ],
+      "consumer_kind": "WRITE",
+      "counterpart_accepted": true,
+      "changed_outputs": [
+        [
+          [
+            1,
+            28
+          ],
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "class": "historical",
+      "unit": 75750,
+      "round": 2,
+      "producer_field": [
+        1,
+        72
+      ],
+      "old": 0,
+      "produced": 1,
+      "consumer": [
+        1,
+        60
+      ],
+      "consumer_kind": "SET0",
+      "counterpart_accepted": false,
+      "changed_outputs": [
+        [
+          [
+            1,
+            2
+          ],
+          19,
+          63
+        ]
+      ]
+    },
+    {
+      "class": "historical",
+      "unit": 75750,
+      "round": 3,
+      "producer_field": [
+        1,
+        2
+      ],
+      "old": 63,
+      "produced": 19,
+      "consumer": [
+        1,
+        56
+      ],
+      "consumer_kind": "WRITE",
+      "counterpart_accepted": true,
+      "changed_outputs": [
+        [
+          [
+            1,
+            28
+          ],
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "class": "historical",
+      "unit": 75766,
+      "round": 2,
+      "producer_field": [
+        0,
+        4
+      ],
+      "old": 0,
+      "produced": 2,
+      "consumer": [
+        0,
+        52
+      ],
+      "consumer_kind": "WRITE",
+      "counterpart_accepted": true,
+      "changed_outputs": [
+        [
+          [
+            2,
+            9
+          ],
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "class": "historical",
+      "unit": 75766,
+      "round": 2,
+      "producer_field": [
+        0,
+        4
+      ],
+      "old": 0,
+      "produced": 2,
+      "consumer": [
+        0,
+        56
+      ],
+      "consumer_kind": "WRITE",
+      "counterpart_accepted": true,
+      "changed_outputs": [
+        [
+          [
+            2,
+            9
+          ],
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "class": "historical",
+      "unit": 75800,
+      "round": 2,
+      "producer_field": [
+        0,
+        4
+      ],
+      "old": 2,
+      "produced": 1,
+      "consumer": [
+        0,
+        52
+      ],
+      "consumer_kind": "WRITE",
+      "counterpart_accepted": true,
+      "changed_outputs": [
+        [
+          [
+            2,
+            9
+          ],
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "class": "historical",
+      "unit": 75800,
+      "round": 2,
+      "producer_field": [
+        0,
+        4
+      ],
+      "old": 2,
+      "produced": 1,
+      "consumer": [
+        0,
+        56
+      ],
+      "consumer_kind": "WRITE",
+      "counterpart_accepted": true,
+      "changed_outputs": [
+        [
+          [
+            2,
+            9
+          ],
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "class": "historical",
+      "unit": 75852,
+      "round": 2,
+      "producer_field": [
+        0,
+        4
+      ],
+      "old": 1,
+      "produced": 2,
+      "consumer": [
+        0,
+        52
+      ],
+      "consumer_kind": "WRITE",
+      "counterpart_accepted": true,
+      "changed_outputs": [
+        [
+          [
+            2,
+            9
+          ],
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "class": "historical",
+      "unit": 75852,
+      "round": 2,
+      "producer_field": [
+        0,
+        4
+      ],
+      "old": 1,
+      "produced": 2,
+      "consumer": [
+        0,
+        56
+      ],
+      "consumer_kind": "WRITE",
+      "counterpart_accepted": true,
+      "changed_outputs": [
+        [
+          [
+            2,
+            9
+          ],
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "class": "historical",
+      "unit": 76446,
+      "round": 2,
+      "producer_field": [
+        0,
+        4
+      ],
+      "old": 0,
+      "produced": 2,
+      "consumer": [
+        0,
+        52
+      ],
+      "consumer_kind": "WRITE",
+      "counterpart_accepted": true,
+      "changed_outputs": [
+        [
+          [
+            2,
+            9
+          ],
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "class": "historical",
+      "unit": 76446,
+      "round": 2,
+      "producer_field": [
+        0,
+        4
+      ],
+      "old": 0,
+      "produced": 2,
+      "consumer": [
+        0,
+        56
+      ],
+      "consumer_kind": "WRITE",
+      "counterpart_accepted": true,
+      "changed_outputs": [
+        [
+          [
+            2,
+            9
+          ],
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "class": "historical",
+      "unit": 76498,
+      "round": 2,
+      "producer_field": [
+        0,
+        4
+      ],
+      "old": 2,
+      "produced": 1,
+      "consumer": [
+        0,
+        52
+      ],
+      "consumer_kind": "WRITE",
+      "counterpart_accepted": true,
+      "changed_outputs": [
+        [
+          [
+            2,
+            9
+          ],
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "class": "historical",
+      "unit": 76498,
+      "round": 2,
+      "producer_field": [
+        0,
+        4
+      ],
+      "old": 2,
+      "produced": 1,
+      "consumer": [
+        0,
+        56
+      ],
+      "consumer_kind": "WRITE",
+      "counterpart_accepted": true,
+      "changed_outputs": [
+        [
+          [
+            2,
+            9
+          ],
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "class": "historical",
+      "unit": 76515,
+      "round": 2,
+      "producer_field": [
+        0,
+        4
+      ],
+      "old": 2,
+      "produced": 1,
+      "consumer": [
+        0,
+        52
+      ],
+      "consumer_kind": "WRITE",
+      "counterpart_accepted": true,
+      "changed_outputs": [
+        [
+          [
+            2,
+            9
+          ],
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "class": "historical",
+      "unit": 76515,
+      "round": 2,
+      "producer_field": [
+        0,
+        4
+      ],
+      "old": 2,
+      "produced": 1,
+      "consumer": [
+        0,
+        56
+      ],
+      "consumer_kind": "WRITE",
+      "counterpart_accepted": true,
+      "changed_outputs": [
+        [
+          [
+            2,
+            9
+          ],
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "class": "historical",
+      "unit": 76532,
+      "round": 2,
+      "producer_field": [
+        0,
+        4
+      ],
+      "old": 2,
+      "produced": 1,
+      "consumer": [
+        0,
+        52
+      ],
+      "consumer_kind": "WRITE",
+      "counterpart_accepted": true,
+      "changed_outputs": [
+        [
+          [
+            2,
+            9
+          ],
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "class": "historical",
+      "unit": 76532,
+      "round": 2,
+      "producer_field": [
+        0,
+        4
+      ],
+      "old": 2,
+      "produced": 1,
+      "consumer": [
+        0,
+        56
+      ],
+      "consumer_kind": "WRITE",
+      "counterpart_accepted": true,
+      "changed_outputs": [
+        [
+          [
+            2,
+            9
+          ],
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "class": "historical",
+      "unit": 76684,
+      "round": 2,
+      "producer_field": [
+        0,
+        4
+      ],
+      "old": 0,
+      "produced": 1,
+      "consumer": [
+        0,
+        52
+      ],
+      "consumer_kind": "WRITE",
+      "counterpart_accepted": true,
+      "changed_outputs": [
+        [
+          [
+            2,
+            9
+          ],
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "class": "historical",
+      "unit": 76684,
+      "round": 2,
+      "producer_field": [
+        0,
+        4
+      ],
+      "old": 0,
+      "produced": 1,
+      "consumer": [
+        0,
+        56
+      ],
+      "consumer_kind": "WRITE",
+      "counterpart_accepted": true,
+      "changed_outputs": [
+        [
+          [
+            2,
+            9
+          ],
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "class": "historical",
+      "unit": 76702,
+      "round": 2,
+      "producer_field": [
+        0,
+        4
+      ],
+      "old": 1,
+      "produced": 0,
+      "consumer": [
+        0,
+        52
+      ],
+      "consumer_kind": "WRITE",
+      "counterpart_accepted": true,
+      "changed_outputs": [
+        [
+          [
+            2,
+            9
+          ],
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "class": "historical",
+      "unit": 76702,
+      "round": 2,
+      "producer_field": [
+        0,
+        4
+      ],
+      "old": 1,
+      "produced": 0,
+      "consumer": [
+        0,
+        56
+      ],
+      "consumer_kind": "WRITE",
+      "counterpart_accepted": true,
+      "changed_outputs": [
+        [
+          [
+            2,
+            9
+          ],
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "class": "W11",
+      "unit": 695077,
+      "round": 2,
+      "producer_field": [
+        1,
+        4
+      ],
+      "old": 0,
+      "produced": 2,
+      "consumer": [
+        1,
+        76
+      ],
+      "consumer_kind": "WRITE",
+      "counterpart_accepted": true,
+      "changed_outputs": [
+        [
+          [
+            0,
+            38
+          ],
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "class": "W11",
+      "unit": 696454,
+      "round": 2,
+      "producer_field": [
+        1,
+        4
+      ],
+      "old": 0,
+      "produced": 1,
+      "consumer": [
+        1,
+        76
+      ],
+      "consumer_kind": "WRITE",
+      "counterpart_accepted": true,
+      "changed_outputs": [
+        [
+          [
+            0,
+            38
+          ],
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "class": "W11",
+      "unit": 698069,
+      "round": 2,
+      "producer_field": [
+        1,
+        4
+      ],
+      "old": 0,
+      "produced": 2,
+      "consumer": [
+        1,
+        56
+      ],
+      "consumer_kind": "WRITE",
+      "counterpart_accepted": true,
+      "changed_outputs": [
+        [
+          [
+            1,
+            38
+          ],
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "class": "W11",
+      "unit": 698069,
+      "round": 2,
+      "producer_field": [
+        1,
+        4
+      ],
+      "old": 0,
+      "produced": 2,
+      "consumer": [
+        1,
+        76
+      ],
+      "consumer_kind": "WRITE",
+      "counterpart_accepted": true,
+      "changed_outputs": [
+        [
+          [
+            0,
+            38
+          ],
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "class": "W11",
+      "unit": 698069,
+      "round": 2,
+      "producer_field": [
+        1,
+        38
+      ],
+      "old": 2,
+      "produced": 0,
+      "consumer": [
+        1,
+        52
+      ],
+      "consumer_kind": "READ",
+      "counterpart_accepted": true,
+      "changed_outputs": [
+        [
+          [
+            1,
+            4
+          ],
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "class": "W11",
+      "unit": 698069,
+      "round": 3,
+      "producer_field": [
+        1,
+        4
+      ],
+      "old": 2,
+      "produced": 0,
+      "consumer": [
+        1,
+        56
+      ],
+      "consumer_kind": "WRITE",
+      "counterpart_accepted": true,
+      "changed_outputs": [
+        [
+          [
+            1,
+            38
+          ],
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "class": "W11",
+      "unit": 698069,
+      "round": 3,
+      "producer_field": [
+        1,
+        4
+      ],
+      "old": 2,
+      "produced": 0,
+      "consumer": [
+        1,
+        76
+      ],
+      "consumer_kind": "WRITE",
+      "counterpart_accepted": true,
+      "changed_outputs": [
+        [
+          [
+            0,
+            38
+          ],
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "class": "W11",
+      "unit": 698069,
+      "round": 3,
+      "producer_field": [
+        1,
+        38
+      ],
+      "old": 0,
+      "produced": 2,
+      "consumer": [
+        1,
+        52
+      ],
+      "consumer_kind": "READ",
+      "counterpart_accepted": true,
+      "changed_outputs": [
+        [
+          [
+            1,
+            4
+          ],
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "class": "W11",
+      "unit": 700041,
+      "round": 2,
+      "producer_field": [
+        1,
+        4
+      ],
+      "old": 0,
+      "produced": 2,
+      "consumer": [
+        1,
+        56
+      ],
+      "consumer_kind": "WRITE",
+      "counterpart_accepted": true,
+      "changed_outputs": [
+        [
+          [
+            0,
+            38
+          ],
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "class": "W11",
+      "unit": 700041,
+      "round": 2,
+      "producer_field": [
+        1,
+        4
+      ],
+      "old": 0,
+      "produced": 2,
+      "consumer": [
+        1,
+        76
+      ],
+      "consumer_kind": "WRITE",
+      "counterpart_accepted": true,
+      "changed_outputs": [
+        [
+          [
+            0,
+            38
+          ],
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "class": "W11",
+      "unit": 709221,
+      "round": 2,
+      "producer_field": [
+        1,
+        4
+      ],
+      "old": 0,
+      "produced": 1,
+      "consumer": [
+        1,
+        56
+      ],
+      "consumer_kind": "WRITE",
+      "counterpart_accepted": true,
+      "changed_outputs": [
+        [
+          [
+            0,
+            38
+          ],
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "class": "W11",
+      "unit": 714338,
+      "round": 2,
+      "producer_field": [
+        1,
+        4
+      ],
+      "old": 0,
+      "produced": 1,
+      "consumer": [
+        1,
+        56
+      ],
+      "consumer_kind": "WRITE",
+      "counterpart_accepted": true,
+      "changed_outputs": [
+        [
+          [
+            0,
+            38
+          ],
+          1,
+          0
+        ]
+      ]
+    }
+  ],
+  "productive_causal_witnesses": [
+    {
+      "class": "historical",
+      "unit": 6151,
+      "round": 2,
+      "producer_field": [
+        0,
+        2
+      ],
+      "old": 0,
+      "produced": 1,
+      "consumer": [
+        0,
+        56
+      ],
+      "consumer_kind": "WRITE",
+      "counterpart_accepted": true,
+      "changed_outputs": [
+        [
+          [
+            1,
+            10
+          ],
+          0,
+          3
+        ]
+      ]
+    },
+    {
+      "class": "historical",
+      "unit": 6151,
+      "round": 2,
+      "producer_field": [
+        0,
+        4
+      ],
+      "old": 1,
+      "produced": 0,
+      "consumer": [
+        0,
+        56
+      ],
+      "consumer_kind": "WRITE",
+      "counterpart_accepted": true,
+      "changed_outputs": [
+        [
+          [
+            1,
+            10
+          ],
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "class": "historical",
+      "unit": 6151,
+      "round": 3,
+      "producer_field": [
+        0,
+        2
+      ],
+      "old": 1,
+      "produced": 2,
+      "consumer": [
+        0,
+        56
+      ],
+      "consumer_kind": "WRITE",
+      "counterpart_accepted": true,
+      "changed_outputs": [
+        [
+          [
+            1,
+            11
+          ],
+          0,
+          3
+        ]
+      ]
+    },
+    {
+      "class": "historical",
+      "unit": 6185,
+      "round": 2,
+      "producer_field": [
+        0,
+        2
+      ],
+      "old": 0,
+      "produced": 1,
+      "consumer": [
+        0,
+        56
+      ],
+      "consumer_kind": "WRITE",
+      "counterpart_accepted": true,
+      "changed_outputs": [
+        [
+          [
+            1,
+            10
+          ],
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "class": "historical",
+      "unit": 6185,
+      "round": 2,
+      "producer_field": [
+        0,
+        4
+      ],
+      "old": 0,
+      "produced": 2,
+      "consumer": [
+        0,
+        56
+      ],
+      "consumer_kind": "WRITE",
+      "counterpart_accepted": true,
+      "changed_outputs": [
+        [
+          [
+            1,
+            10
+          ],
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "class": "historical",
+      "unit": 6185,
+      "round": 3,
+      "producer_field": [
+        0,
+        2
+      ],
+      "old": 1,
+      "produced": 2,
+      "consumer": [
+        0,
+        56
+      ],
+      "consumer_kind": "WRITE",
+      "counterpart_accepted": true,
+      "changed_outputs": [
+        [
+          [
+            1,
+            11
+          ],
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "class": "historical",
+      "unit": 6219,
+      "round": 2,
+      "producer_field": [
+        0,
+        2
+      ],
+      "old": 0,
+      "produced": 1,
+      "consumer": [
+        0,
+        56
+      ],
+      "consumer_kind": "WRITE",
+      "counterpart_accepted": true,
+      "changed_outputs": [
+        [
+          [
+            1,
+            10
+          ],
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "class": "historical",
+      "unit": 6219,
+      "round": 2,
+      "producer_field": [
+        0,
+        4
+      ],
+      "old": 2,
+      "produced": 1,
+      "consumer": [
+        0,
+        56
+      ],
+      "consumer_kind": "WRITE",
+      "counterpart_accepted": true,
+      "changed_outputs": [
+        [
+          [
+            1,
+            10
+          ],
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "class": "historical",
+      "unit": 6219,
+      "round": 3,
+      "producer_field": [
+        0,
+        2
+      ],
+      "old": 1,
+      "produced": 2,
+      "consumer": [
+        0,
+        56
+      ],
+      "consumer_kind": "WRITE",
+      "counterpart_accepted": true,
+      "changed_outputs": [
+        [
+          [
+            1,
+            11
+          ],
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "class": "historical",
+      "unit": 6236,
+      "round": 2,
+      "producer_field": [
+        0,
+        2
+      ],
+      "old": 0,
+      "produced": 1,
+      "consumer": [
+        0,
+        56
+      ],
+      "consumer_kind": "WRITE",
+      "counterpart_accepted": true,
+      "changed_outputs": [
+        [
+          [
+            1,
+            10
+          ],
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "class": "historical",
+      "unit": 6236,
+      "round": 3,
+      "producer_field": [
+        0,
+        2
+      ],
+      "old": 1,
+      "produced": 2,
+      "consumer": [
+        0,
+        56
+      ],
+      "consumer_kind": "WRITE",
+      "counterpart_accepted": true,
+      "changed_outputs": [
+        [
+          [
+            1,
+            11
+          ],
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "causal_distinct_cuts": 32,
+  "productive_distinct_cuts": 4,
+  "cuts": [
+    {
+      "class": "historical",
+      "unit": 5998,
+      "tick": 352,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 3,
+          "rejected": 0,
+          "credit_after": 938,
+          "fills": [],
+          "state_sha": "9fd85cc56daf403934bd05d39735ff2187bfc079638dfbc50039230f64dd483d",
+          "changed_fields": 0
+        },
+        {
+          "round": 2,
+          "accepted": 3,
+          "rejected": 0,
+          "credit_after": 876,
+          "fills": [],
+          "state_sha": "c81b5a12aa88e0547e7502fffd38e081043b66a51e841c1242cfaf8585b2b7d6",
+          "changed_fields": 0
+        },
+        {
+          "round": 3,
+          "accepted": 3,
+          "rejected": 0,
+          "credit_after": 814,
+          "fills": [],
+          "state_sha": "78e1256e9632482f9f925f178e7eabefdb01424468ca32588d0434788beb28ca",
+          "changed_fields": 0
+        }
+      ],
+      "old": {
+        "kind": "READ",
+        "location": 48,
+        "accepted": true,
+        "effect_present": true,
+        "full_projection_match": true
+      },
+      "final_pending_nonhole": 0,
+      "new_pending_cells": 0
+    },
+    {
+      "class": "historical",
+      "unit": 6100,
+      "tick": 358,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 4,
+          "rejected": 0,
+          "credit_after": 923,
+          "fills": [
+            [
+              1,
+              0,
+              2
+            ]
+          ],
+          "state_sha": "40e3cc3cdf841a18cedb96df068e05a03311d47f3ae8d90cd0bac71963e45808",
+          "changed_fields": 2
+        },
+        {
+          "round": 2,
+          "accepted": 4,
+          "rejected": 0,
+          "credit_after": 846,
+          "fills": [],
+          "state_sha": "685b3491990cdcda9715dc9baaafb2c39e133ddb281b522dc503ac4c9c62da62",
+          "changed_fields": 1
+        },
+        {
+          "round": 3,
+          "accepted": 4,
+          "rejected": 0,
+          "credit_after": 769,
+          "fills": [],
+          "state_sha": "62d9f4a3a2fc6a5d5e9ce4c31728b480fd313a4159aa0b4c03c65c8dba390e14",
+          "changed_fields": 0
+        }
+      ],
+      "old": {
+        "kind": "READ",
+        "location": 72,
+        "accepted": true,
+        "effect_present": true,
+        "full_projection_match": false
+      },
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 1
+    },
+    {
+      "class": "historical",
+      "unit": 6151,
+      "tick": 361,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 5,
+          "rejected": 0,
+          "credit_after": 915,
+          "fills": [
+            [
+              1,
+              0,
+              1
+            ]
+          ],
+          "state_sha": "788fed3e77510241f3777fcf2a2973b0b438ad81b1cff9606c92ecec52ee4f33",
+          "changed_fields": 3
+        },
+        {
+          "round": 2,
+          "accepted": 5,
+          "rejected": 0,
+          "credit_after": 830,
+          "fills": [
+            [
+              1,
+              1,
+              0
+            ]
+          ],
+          "state_sha": "d90103ec9df3e5fbbe9891107c7cb0ff52111345c2578b60e8a1f9fb732e5fb6",
+          "changed_fields": 2
+        },
+        {
+          "round": 3,
+          "accepted": 5,
+          "rejected": 0,
+          "credit_after": 745,
+          "fills": [
+            [
+              1,
+              2,
+              0
+            ]
+          ],
+          "state_sha": "7d15966c421263ea3c857a6ac69f1b7a2b31ef06f6f6f8512e36115967134b0c",
+          "changed_fields": 2
+        }
+      ],
+      "old": {
+        "kind": "LOAD",
+        "location": 84,
+        "accepted": true,
+        "effect_present": true,
+        "full_projection_match": false
+      },
+      "final_pending_nonhole": 3,
+      "new_pending_cells": 3
+    },
+    {
+      "class": "historical",
+      "unit": 6185,
+      "tick": 363,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 5,
+          "rejected": 0,
+          "credit_after": 915,
+          "fills": [
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "state_sha": "7f5f00786a88c937f008fa4c61333a7d29848215d67b09bcbb837ee26c814614",
+          "changed_fields": 3
+        },
+        {
+          "round": 2,
+          "accepted": 5,
+          "rejected": 0,
+          "credit_after": 830,
+          "fills": [
+            [
+              1,
+              1,
+              2
+            ]
+          ],
+          "state_sha": "6ed0acc99ce0522339f432dc88f9e7d4433746b88f9a40220a9cdfa061c87804",
+          "changed_fields": 2
+        },
+        {
+          "round": 3,
+          "accepted": 2,
+          "rejected": 3,
+          "credit_after": 774,
+          "fills": [
+            [
+              1,
+              2,
+              2
+            ]
+          ],
+          "state_sha": "e00c0af666e7c67cfb00f59706bf2a9bb77846019d0a916ed77fbe021d52f27c",
+          "changed_fields": 2
+        }
+      ],
+      "old": {
+        "kind": "READ",
+        "location": 48,
+        "accepted": true,
+        "effect_present": true,
+        "full_projection_match": false
+      },
+      "final_pending_nonhole": 3,
+      "new_pending_cells": 3
+    },
+    {
+      "class": "historical",
+      "unit": 6219,
+      "tick": 365,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 5,
+          "rejected": 0,
+          "credit_after": 915,
+          "fills": [
+            [
+              1,
+              0,
+              2
+            ]
+          ],
+          "state_sha": "ca25b60e4c575db4326efe38b1b2afc31c80f0ed44897b5ea170b602cf51427f",
+          "changed_fields": 3
+        },
+        {
+          "round": 2,
+          "accepted": 2,
+          "rejected": 3,
+          "credit_after": 859,
+          "fills": [
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          "state_sha": "57e86380535b82a40bd0e348ccead12c8d97c76aaa7b74807f159e76355bc460",
+          "changed_fields": 2
+        },
+        {
+          "round": 3,
+          "accepted": 5,
+          "rejected": 0,
+          "credit_after": 774,
+          "fills": [
+            [
+              1,
+              2,
+              1
+            ]
+          ],
+          "state_sha": "6ddfd2f3ac107c4da0cf2208c48947ec162d575cf4f3c8d177f5934cc8ce03a6",
+          "changed_fields": 2
+        }
+      ],
+      "old": {
+        "kind": "WRITE",
+        "location": 56,
+        "accepted": true,
+        "effect_present": true,
+        "full_projection_match": false,
+        "firstfill": true
+      },
+      "final_pending_nonhole": 3,
+      "new_pending_cells": 3
+    },
+    {
+      "class": "historical",
+      "unit": 6236,
+      "tick": 366,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 5,
+          "rejected": 0,
+          "credit_after": 915,
+          "fills": [],
+          "state_sha": "82277c676de3387ef68fc673ca9aa7659a77ee6677133edbe990779130ba02f3",
+          "changed_fields": 1
+        },
+        {
+          "round": 2,
+          "accepted": 2,
+          "rejected": 3,
+          "credit_after": 859,
+          "fills": [
+            [
+              1,
+              1,
+              2
+            ]
+          ],
+          "state_sha": "7ff6489f34859964fe5f0091ee6504ad5e6df53388f5347940fd1ff2cbc2a69f",
+          "changed_fields": 2
+        },
+        {
+          "round": 3,
+          "accepted": 2,
+          "rejected": 3,
+          "credit_after": 803,
+          "fills": [
+            [
+              1,
+              2,
+              2
+            ]
+          ],
+          "state_sha": "72b8d2fa607d247f56bd161ce9feb44d10511c9d2bf4f3188fa7c63d6a2e7d38",
+          "changed_fields": 2
+        }
+      ],
+      "old": {
+        "kind": "NEXT0",
+        "location": 60,
+        "accepted": true,
+        "effect_present": true,
+        "full_projection_match": true
+      },
+      "final_pending_nonhole": 3,
+      "new_pending_cells": 2
+    },
+    {
+      "class": "historical",
+      "unit": 38094,
+      "tick": 2240,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 8,
+          "rejected": 0,
+          "credit_after": 880,
+          "fills": [],
+          "state_sha": "d0540466863568d3ed686184e59707dd7b2f90b85f2f068ac22d73491663dc38",
+          "changed_fields": 2
+        },
+        {
+          "round": 2,
+          "accepted": 8,
+          "rejected": 0,
+          "credit_after": 760,
+          "fills": [],
+          "state_sha": "2f14f867cd6b4c0910f39e3391483344d620f65832a9bc2e732d395a4489ad34",
+          "changed_fields": 1
+        },
+        {
+          "round": 3,
+          "accepted": 8,
+          "rejected": 0,
+          "credit_after": 640,
+          "fills": [],
+          "state_sha": "c679bcb1dd4a16744d535d292bbd9fbb811c8d6634f71062c3a76ade274c27c1",
+          "changed_fields": 0
+        }
+      ],
+      "old": {
+        "kind": "WRITE",
+        "location": 80,
+        "accepted": true,
+        "effect_present": true,
+        "full_projection_match": false
+      },
+      "final_pending_nonhole": 92,
+      "new_pending_cells": 0
+    },
+    {
+      "class": "historical",
+      "unit": 38111,
+      "tick": 2241,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 8,
+          "rejected": 0,
+          "credit_after": 880,
+          "fills": [],
+          "state_sha": "76991ff9eb749dd7035da32906ab9869cf02f12800c1d7c59a770885fe39e4e9",
+          "changed_fields": 1
+        },
+        {
+          "round": 2,
+          "accepted": 8,
+          "rejected": 0,
+          "credit_after": 760,
+          "fills": [],
+          "state_sha": "b24fcff436e21fe5f0ab9485e9ce78a98baffbd2f17ad1639b7edb85660bd2b4",
+          "changed_fields": 1
+        },
+        {
+          "round": 3,
+          "accepted": 8,
+          "rejected": 0,
+          "credit_after": 640,
+          "fills": [],
+          "state_sha": "b3f768c21b95f04f85041cc50a4d59df9afb9577524cd8fad36a0a1abf16e9d7",
+          "changed_fields": 0
+        }
+      ],
+      "old": {
+        "kind": "LOAD",
+        "location": 84,
+        "accepted": true,
+        "effect_present": true,
+        "full_projection_match": true
+      },
+      "final_pending_nonhole": 92,
+      "new_pending_cells": 0
+    },
+    {
+      "class": "historical",
+      "unit": 38145,
+      "tick": 2243,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 14,
+          "rejected": 0,
+          "credit_after": 827,
+          "fills": [],
+          "state_sha": "6f7357cc0ed40081a03738c8e2f750e6562b8ec8b6660513cd56e67bf02ff51b",
+          "changed_fields": 4
+        },
+        {
+          "round": 2,
+          "accepted": 9,
+          "rejected": 5,
+          "credit_after": 703,
+          "fills": [],
+          "state_sha": "c5c7b328434560f2774157bb0cf71258cb3bf0e54d3b24797e0c7a7ba967feda",
+          "changed_fields": 2
+        },
+        {
+          "round": 3,
+          "accepted": 9,
+          "rejected": 5,
+          "credit_after": 579,
+          "fills": [],
+          "state_sha": "64283bf29fd0ae20ef88824f4a7e99caf1f4c6d6780ce646ace933f6198089c4",
+          "changed_fields": 1
+        }
+      ],
+      "old": {
+        "kind": "READ",
+        "location": 48,
+        "accepted": true,
+        "effect_present": true,
+        "full_projection_match": false
+      },
+      "final_pending_nonhole": 0,
+      "new_pending_cells": 0
+    },
+    {
+      "class": "historical",
+      "unit": 38146,
+      "tick": 2243,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 14,
+          "rejected": 0,
+          "credit_after": 827,
+          "fills": [],
+          "state_sha": "a7f6f2925bb3b94c4ff4ff4408cb5afd54230ba6259dea47504591c751a61ee0",
+          "changed_fields": 3
+        },
+        {
+          "round": 2,
+          "accepted": 9,
+          "rejected": 5,
+          "credit_after": 703,
+          "fills": [],
+          "state_sha": "c5c7b328434560f2774157bb0cf71258cb3bf0e54d3b24797e0c7a7ba967feda",
+          "changed_fields": 1
+        },
+        {
+          "round": 3,
+          "accepted": 9,
+          "rejected": 5,
+          "credit_after": 579,
+          "fills": [],
+          "state_sha": "64283bf29fd0ae20ef88824f4a7e99caf1f4c6d6780ce646ace933f6198089c4",
+          "changed_fields": 1
+        }
+      ],
+      "old": {
+        "kind": "READ",
+        "location": 48,
+        "accepted": true,
+        "effect_present": true,
+        "full_projection_match": false
+      },
+      "final_pending_nonhole": 0,
+      "new_pending_cells": 0
+    },
+    {
+      "class": "historical",
+      "unit": 38179,
+      "tick": 2245,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 14,
+          "rejected": 0,
+          "credit_after": 823,
+          "fills": [
+            [
+              2,
+              0,
+              0
+            ]
+          ],
+          "state_sha": "a7f2a7e152ecfa1d03991f525d7531faa459a4e1dfa5a64f0f5daac6af6662f2",
+          "changed_fields": 4
+        },
+        {
+          "round": 2,
+          "accepted": 9,
+          "rejected": 5,
+          "credit_after": 695,
+          "fills": [],
+          "state_sha": "6b04eb7439abd71f75446850721322a46ebb28e43dc5ae2aaaf98e7f7fae9384",
+          "changed_fields": 2
+        },
+        {
+          "round": 3,
+          "accepted": 9,
+          "rejected": 5,
+          "credit_after": 567,
+          "fills": [],
+          "state_sha": "dd4b62f4236e3e70521ee41eeecb674e9b3bb2a73b426d45205c0b52882c68dc",
+          "changed_fields": 1
+        }
+      ],
+      "old": {
+        "kind": "WRITE",
+        "location": 56,
+        "accepted": true,
+        "effect_present": true,
+        "full_projection_match": false,
+        "firstfill": true
+      },
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 1
+    },
+    {
+      "class": "historical",
+      "unit": 38197,
+      "tick": 2246,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 14,
+          "rejected": 0,
+          "credit_after": 823,
+          "fills": [],
+          "state_sha": "4350f3e203ca58c4aff300d22ca942bbf98f38a91c7643bfaf5188221fd112db",
+          "changed_fields": 3
+        },
+        {
+          "round": 2,
+          "accepted": 14,
+          "rejected": 0,
+          "credit_after": 646,
+          "fills": [],
+          "state_sha": "e637f9df47873f72c9330d002228ad4cef2ce0dd0ad6d8929c63ce6cca7ae7b8",
+          "changed_fields": 2
+        },
+        {
+          "round": 3,
+          "accepted": 9,
+          "rejected": 5,
+          "credit_after": 518,
+          "fills": [],
+          "state_sha": "6610316013d8635a84011571334b4381dca05a20f22aa187f0173f1bfd92d94a",
+          "changed_fields": 1
+        }
+      ],
+      "old": {
+        "kind": "READ",
+        "location": 60,
+        "accepted": true,
+        "effect_present": true,
+        "full_projection_match": false
+      },
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 0
+    },
+    {
+      "class": "historical",
+      "unit": 38213,
+      "tick": 2247,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 14,
+          "rejected": 0,
+          "credit_after": 823,
+          "fills": [],
+          "state_sha": "7b383f3afe327ae9e021abaa19021d1dc2e0f7ba7f37f62a3fea1486a7632547",
+          "changed_fields": 3
+        },
+        {
+          "round": 2,
+          "accepted": 9,
+          "rejected": 5,
+          "credit_after": 695,
+          "fills": [],
+          "state_sha": "9533b781c4408f2ac17fd1db0f6ea9db9d84c4f0f3473df3135048aaa383aaf6",
+          "changed_fields": 2
+        },
+        {
+          "round": 3,
+          "accepted": 9,
+          "rejected": 5,
+          "credit_after": 567,
+          "fills": [],
+          "state_sha": "459d3101c627f6d2144b8199e1ff6770eeed79091ec56d28ec359a9058a6ff99",
+          "changed_fields": 1
+        }
+      ],
+      "old": {
+        "kind": "READ",
+        "location": 64,
+        "accepted": true,
+        "effect_present": true,
+        "full_projection_match": false
+      },
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 0
+    },
+    {
+      "class": "historical",
+      "unit": 38214,
+      "tick": 2247,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 14,
+          "rejected": 0,
+          "credit_after": 823,
+          "fills": [],
+          "state_sha": "f26300645cbdee37770402a470c2207f0f45592f0f2cb95e5e5aa0e0157e792f",
+          "changed_fields": 3
+        },
+        {
+          "round": 2,
+          "accepted": 9,
+          "rejected": 5,
+          "credit_after": 695,
+          "fills": [],
+          "state_sha": "9533b781c4408f2ac17fd1db0f6ea9db9d84c4f0f3473df3135048aaa383aaf6",
+          "changed_fields": 1
+        },
+        {
+          "round": 3,
+          "accepted": 9,
+          "rejected": 5,
+          "credit_after": 567,
+          "fills": [],
+          "state_sha": "459d3101c627f6d2144b8199e1ff6770eeed79091ec56d28ec359a9058a6ff99",
+          "changed_fields": 1
+        }
+      ],
+      "old": {
+        "kind": "READ",
+        "location": 64,
+        "accepted": true,
+        "effect_present": true,
+        "full_projection_match": false
+      },
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 0
+    },
+    {
+      "class": "historical",
+      "unit": 38230,
+      "tick": 2248,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 14,
+          "rejected": 0,
+          "credit_after": 823,
+          "fills": [],
+          "state_sha": "c01e3e4595277553b5c6561f8e1a0f84ac2c75261d57add3a09098a78f969a4a",
+          "changed_fields": 2
+        },
+        {
+          "round": 2,
+          "accepted": 14,
+          "rejected": 0,
+          "credit_after": 646,
+          "fills": [],
+          "state_sha": "191244454c1d4e6d78200523ad1329489f4f0cb2e038bb0ed7b9d5f841074169",
+          "changed_fields": 1
+        },
+        {
+          "round": 3,
+          "accepted": 9,
+          "rejected": 5,
+          "credit_after": 518,
+          "fills": [],
+          "state_sha": "e418063e14e370c1a3fa4d675450805f2c5e2d93312d79ac5a6f1f156b29da59",
+          "changed_fields": 1
+        }
+      ],
+      "old": {
+        "kind": "ZERO0",
+        "location": 68,
+        "accepted": true,
+        "effect_present": true,
+        "full_projection_match": false
+      },
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 0
+    },
+    {
+      "class": "historical",
+      "unit": 38247,
+      "tick": 2249,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 14,
+          "rejected": 0,
+          "credit_after": 823,
+          "fills": [],
+          "state_sha": "250439dc952fd202ab145bc418b785e55f8865d55303585aa4b7b3c479c6a50c",
+          "changed_fields": 4
+        },
+        {
+          "round": 2,
+          "accepted": 9,
+          "rejected": 5,
+          "credit_after": 695,
+          "fills": [],
+          "state_sha": "fbd6c9f15e898bfa3d0458053b4af6d3751e611545db342e1efc6a158d6443c1",
+          "changed_fields": 2
+        },
+        {
+          "round": 3,
+          "accepted": 14,
+          "rejected": 0,
+          "credit_after": 518,
+          "fills": [],
+          "state_sha": "8ef237771e26b06e2625ed5381bb32b001afceb443a35f8dbd42f9b37113eaaa",
+          "changed_fields": 1
+        }
+      ],
+      "old": {
+        "kind": "READ",
+        "location": 72,
+        "accepted": true,
+        "effect_present": true,
+        "full_projection_match": false
+      },
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 0
+    },
+    {
+      "class": "historical",
+      "unit": 38248,
+      "tick": 2249,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 14,
+          "rejected": 0,
+          "credit_after": 823,
+          "fills": [],
+          "state_sha": "af0aaff86008a7823b2deb6ba94edf46675bc36b2e6e8ab70282785b7f42f764",
+          "changed_fields": 3
+        },
+        {
+          "round": 2,
+          "accepted": 9,
+          "rejected": 5,
+          "credit_after": 695,
+          "fills": [],
+          "state_sha": "fbd6c9f15e898bfa3d0458053b4af6d3751e611545db342e1efc6a158d6443c1",
+          "changed_fields": 1
+        },
+        {
+          "round": 3,
+          "accepted": 14,
+          "rejected": 0,
+          "credit_after": 518,
+          "fills": [],
+          "state_sha": "8ef237771e26b06e2625ed5381bb32b001afceb443a35f8dbd42f9b37113eaaa",
+          "changed_fields": 1
+        }
+      ],
+      "old": {
+        "kind": "READ",
+        "location": 72,
+        "accepted": true,
+        "effect_present": true,
+        "full_projection_match": false
+      },
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 0
+    },
+    {
+      "class": "historical",
+      "unit": 38264,
+      "tick": 2250,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 14,
+          "rejected": 0,
+          "credit_after": 823,
+          "fills": [],
+          "state_sha": "f514cac3d6bee323b79236dfa4cf38803a400e45a2aa10c9d3419c5b208e7235",
+          "changed_fields": 4
+        },
+        {
+          "round": 2,
+          "accepted": 14,
+          "rejected": 0,
+          "credit_after": 646,
+          "fills": [],
+          "state_sha": "07c672750efa690ebdb883c7d8bcbff34834bb3031663e2f00b9b0004e735145",
+          "changed_fields": 2
+        },
+        {
+          "round": 3,
+          "accepted": 9,
+          "rejected": 5,
+          "credit_after": 518,
+          "fills": [],
+          "state_sha": "62894be8184245b06f351aafac177b25b34e9e2d82cd3432e51e7cf429b615f1",
+          "changed_fields": 1
+        }
+      ],
+      "old": {
+        "kind": "READ",
+        "location": 76,
+        "accepted": true,
+        "effect_present": true,
+        "full_projection_match": false
+      },
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 0
+    },
+    {
+      "class": "historical",
+      "unit": 38281,
+      "tick": 2251,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 14,
+          "rejected": 0,
+          "credit_after": 823,
+          "fills": [],
+          "state_sha": "e6617603afa6ba104c4e1d5059d92ab0bed0e9940ec508ab20db147898d2baca",
+          "changed_fields": 3
+        },
+        {
+          "round": 2,
+          "accepted": 14,
+          "rejected": 0,
+          "credit_after": 646,
+          "fills": [],
+          "state_sha": "213e1a6dbd8cee895eb3c9abac0e0af4a506a84900b124178136dd0a36332c8d",
+          "changed_fields": 1
+        },
+        {
+          "round": 3,
+          "accepted": 14,
+          "rejected": 0,
+          "credit_after": 469,
+          "fills": [],
+          "state_sha": "0322d97a122db057cb88d286da9f367f53fffed40897a9d958c7e632d4df699b",
+          "changed_fields": 1
+        }
+      ],
+      "old": {
+        "kind": "WRITE",
+        "location": 80,
+        "accepted": true,
+        "effect_present": true,
+        "full_projection_match": false
+      },
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 0
+    },
+    {
+      "class": "historical",
+      "unit": 38298,
+      "tick": 2252,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 14,
+          "rejected": 0,
+          "credit_after": 823,
+          "fills": [],
+          "state_sha": "c994fcf76a7f89ce05dbc25b2d0246b051e22d6b12a1156fcc5d32d38d9ecd7c",
+          "changed_fields": 3
+        },
+        {
+          "round": 2,
+          "accepted": 14,
+          "rejected": 0,
+          "credit_after": 646,
+          "fills": [],
+          "state_sha": "fd5720d8dff76e726fd891f81c45dd91ba9b62151be7145fb599accaea3a6c25",
+          "changed_fields": 2
+        },
+        {
+          "round": 3,
+          "accepted": 14,
+          "rejected": 0,
+          "credit_after": 469,
+          "fills": [],
+          "state_sha": "424a0456217980b5f378a5d86557a11cf5ebf053e374224f71b4c3035fa5054e",
+          "changed_fields": 1
+        }
+      ],
+      "old": {
+        "kind": "LOAD",
+        "location": 84,
+        "accepted": true,
+        "effect_present": true,
+        "full_projection_match": false
+      },
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 0
+    },
+    {
+      "class": "historical",
+      "unit": 38299,
+      "tick": 2252,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 14,
+          "rejected": 0,
+          "credit_after": 823,
+          "fills": [],
+          "state_sha": "ae78fa5825cc4d279959e19924ddfba48308f499844a92a8f0a07de0ec3a42eb",
+          "changed_fields": 3
+        },
+        {
+          "round": 2,
+          "accepted": 14,
+          "rejected": 0,
+          "credit_after": 646,
+          "fills": [],
+          "state_sha": "fd5720d8dff76e726fd891f81c45dd91ba9b62151be7145fb599accaea3a6c25",
+          "changed_fields": 1
+        },
+        {
+          "round": 3,
+          "accepted": 14,
+          "rejected": 0,
+          "credit_after": 469,
+          "fills": [],
+          "state_sha": "424a0456217980b5f378a5d86557a11cf5ebf053e374224f71b4c3035fa5054e",
+          "changed_fields": 1
+        }
+      ],
+      "old": {
+        "kind": "LOAD",
+        "location": 84,
+        "accepted": true,
+        "effect_present": true,
+        "full_projection_match": false
+      },
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 0
+    },
+    {
+      "class": "historical",
+      "unit": 38316,
+      "tick": 2253,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 14,
+          "rejected": 0,
+          "credit_after": 823,
+          "fills": [],
+          "state_sha": "9344466050e3fd7c89ad68812c998d115d928694481ecb9e5c948a10dae8af1c",
+          "changed_fields": 2
+        },
+        {
+          "round": 2,
+          "accepted": 14,
+          "rejected": 0,
+          "credit_after": 646,
+          "fills": [],
+          "state_sha": "4ad45124baf6d7b9e8e3c97627516928fb90ca846e76dc719f13cdf92b45780f",
+          "changed_fields": 1
+        },
+        {
+          "round": 3,
+          "accepted": 14,
+          "rejected": 0,
+          "credit_after": 469,
+          "fills": [],
+          "state_sha": "7e8bda02d9cec91a9d8f0b2d7936432b6f37672ca174acb75bad164b74f9a466",
+          "changed_fields": 1
+        }
+      ],
+      "old": {
+        "kind": "NEXT0",
+        "location": 88,
+        "accepted": true,
+        "effect_present": true,
+        "full_projection_match": false
+      },
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 0
+    },
+    {
+      "class": "historical",
+      "unit": 38332,
+      "tick": 2254,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 14,
+          "rejected": 0,
+          "credit_after": 823,
+          "fills": [],
+          "state_sha": "81209ad66c8b9e9288524fb7e03e1d1f28a4a5aadbf3b0800c6042bf54609985",
+          "changed_fields": 3
+        },
+        {
+          "round": 2,
+          "accepted": 9,
+          "rejected": 5,
+          "credit_after": 695,
+          "fills": [],
+          "state_sha": "cf0654f2353e81659064405d296f62f8ff85b07f5634a3ed52609209c4505025",
+          "changed_fields": 1
+        },
+        {
+          "round": 3,
+          "accepted": 9,
+          "rejected": 5,
+          "credit_after": 567,
+          "fills": [],
+          "state_sha": "2d9e413e933d4bc3c98b29f1d69e4069a412050fda3e1926df676d7d1058ec12",
+          "changed_fields": 1
+        }
+      ],
+      "old": {
+        "kind": "READ",
+        "location": 48,
+        "accepted": true,
+        "effect_present": true,
+        "full_projection_match": false
+      },
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 0
+    },
+    {
+      "class": "historical",
+      "unit": 38333,
+      "tick": 2254,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 14,
+          "rejected": 0,
+          "credit_after": 823,
+          "fills": [],
+          "state_sha": "81209ad66c8b9e9288524fb7e03e1d1f28a4a5aadbf3b0800c6042bf54609985",
+          "changed_fields": 3
+        },
+        {
+          "round": 2,
+          "accepted": 9,
+          "rejected": 5,
+          "credit_after": 695,
+          "fills": [],
+          "state_sha": "cf0654f2353e81659064405d296f62f8ff85b07f5634a3ed52609209c4505025",
+          "changed_fields": 1
+        },
+        {
+          "round": 3,
+          "accepted": 9,
+          "rejected": 5,
+          "credit_after": 567,
+          "fills": [],
+          "state_sha": "2d9e413e933d4bc3c98b29f1d69e4069a412050fda3e1926df676d7d1058ec12",
+          "changed_fields": 1
+        }
+      ],
+      "old": {
+        "kind": "READ",
+        "location": 48,
+        "accepted": true,
+        "effect_present": true,
+        "full_projection_match": false
+      },
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 0
+    },
+    {
+      "class": "historical",
+      "unit": 75086,
+      "tick": 4416,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 2,
+          "rejected": 10,
+          "credit_after": 937,
+          "fills": [],
+          "state_sha": "70b9329e562a9fec5d1b78c3ab3091f62664b58c8e556df30e00a14c2433684d",
+          "changed_fields": 1
+        },
+        {
+          "round": 2,
+          "accepted": 2,
+          "rejected": 10,
+          "credit_after": 874,
+          "fills": [],
+          "state_sha": "f0ce70c5270fe4833c978c55a22f3df2b14f7bc8074c2fd39ae8a140c3a2f985",
+          "changed_fields": 0
+        },
+        {
+          "round": 3,
+          "accepted": 2,
+          "rejected": 10,
+          "credit_after": 811,
+          "fills": [],
+          "state_sha": "cc39fa59bdd52f35fccb00fc1eeb02f0b5edc4c981d0ee5f0335c6d07271f151",
+          "changed_fields": 0
+        }
+      ],
+      "old": {
+        "kind": "READ",
+        "location": 80,
+        "accepted": false,
+        "effect_present": false,
+        "full_projection_match": false
+      },
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 0
+    },
+    {
+      "class": "historical",
+      "unit": 75104,
+      "tick": 4417,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 2,
+          "rejected": 10,
+          "credit_after": 937,
+          "fills": [],
+          "state_sha": "beca87cff524b0cb6c6efdceb45b16f8b9450e89c66fe6c573c5e297708d761a",
+          "changed_fields": 1
+        },
+        {
+          "round": 2,
+          "accepted": 2,
+          "rejected": 10,
+          "credit_after": 874,
+          "fills": [],
+          "state_sha": "af42c541610a0dca94db67c761968c235815a9fb9340f2b30af8c1019243a77b",
+          "changed_fields": 0
+        },
+        {
+          "round": 3,
+          "accepted": 2,
+          "rejected": 10,
+          "credit_after": 811,
+          "fills": [],
+          "state_sha": "5b4a1a755d44fb4d7614d82ad3805b09184954b4b13f790da0350d1803d4d54e",
+          "changed_fields": 0
+        }
+      ],
+      "old": {
+        "kind": "LOAD",
+        "location": 84,
+        "accepted": false,
+        "effect_present": true,
+        "full_projection_match": false
+      },
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 0
+    },
+    {
+      "class": "historical",
+      "unit": 75121,
+      "tick": 4418,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 2,
+          "rejected": 10,
+          "credit_after": 937,
+          "fills": [],
+          "state_sha": "a33a12c2bc472ce7f1a97b5169afe43570799ab3488784ff6e5315ae668dcc69",
+          "changed_fields": 1
+        },
+        {
+          "round": 2,
+          "accepted": 2,
+          "rejected": 10,
+          "credit_after": 874,
+          "fills": [],
+          "state_sha": "9e57c3c1516b5787cc7d7020be45370e4207f48fdddd38ff481c7c9ad2c27943",
+          "changed_fields": 0
+        },
+        {
+          "round": 3,
+          "accepted": 2,
+          "rejected": 10,
+          "credit_after": 811,
+          "fills": [],
+          "state_sha": "5cbe78e90844934753d97b894fc3b00fec06a5d3ff3cf5b85e9fa8080260b243",
+          "changed_fields": 0
+        }
+      ],
+      "old": {
+        "kind": "SET0",
+        "location": 88,
+        "accepted": false,
+        "effect_present": false,
+        "full_projection_match": false
+      },
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 0
+    },
+    {
+      "class": "historical",
+      "unit": 75154,
+      "tick": 4420,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 2,
+          "rejected": 10,
+          "credit_after": 937,
+          "fills": [],
+          "state_sha": "7c3e103dd296117c117cb919bb412805e5f2b92ce8d076b23c4f84ed1f9686c1",
+          "changed_fields": 1
+        },
+        {
+          "round": 2,
+          "accepted": 2,
+          "rejected": 10,
+          "credit_after": 874,
+          "fills": [],
+          "state_sha": "04f8ba6adae956e3e076058e2438039fd2509023e6bee9beb2676eb55fd523a0",
+          "changed_fields": 0
+        },
+        {
+          "round": 3,
+          "accepted": 2,
+          "rejected": 10,
+          "credit_after": 811,
+          "fills": [],
+          "state_sha": "8f479c4e9947f44a906ba67c9ec43a4ef5cba7b67c1d054675f05c6d740db6d1",
+          "changed_fields": 0
+        }
+      ],
+      "old": {
+        "kind": "WRITE",
+        "location": 52,
+        "accepted": true,
+        "effect_present": true,
+        "full_projection_match": true
+      },
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 0
+    },
+    {
+      "class": "historical",
+      "unit": 75171,
+      "tick": 4421,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 2,
+          "rejected": 10,
+          "credit_after": 937,
+          "fills": [],
+          "state_sha": "27d5bc6dfebaadb332c06ab70487c55f97ce9e4025a062daca17fb3d81dad5da",
+          "changed_fields": 0
+        },
+        {
+          "round": 2,
+          "accepted": 2,
+          "rejected": 10,
+          "credit_after": 874,
+          "fills": [],
+          "state_sha": "4b7947f3fafa1c4271730a2f115627acbe46ffbb808ed1e2e05ba1125189216d",
+          "changed_fields": 0
+        },
+        {
+          "round": 3,
+          "accepted": 2,
+          "rejected": 10,
+          "credit_after": 811,
+          "fills": [],
+          "state_sha": "da67be08466e68bc034f53aa81118fd9e1d2e960161d9ba765084f60cd13fc89",
+          "changed_fields": 0
+        }
+      ],
+      "old": {
+        "kind": "WRITE",
+        "location": 56,
+        "accepted": true,
+        "effect_present": true,
+        "full_projection_match": true
+      },
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 0
+    },
+    {
+      "class": "historical",
+      "unit": 75188,
+      "tick": 4422,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 2,
+          "rejected": 10,
+          "credit_after": 937,
+          "fills": [],
+          "state_sha": "d10c8173b1858bdb9c06f7c214058588698f646ffa0c186683f36160419ecd5a",
+          "changed_fields": 0
+        },
+        {
+          "round": 2,
+          "accepted": 2,
+          "rejected": 10,
+          "credit_after": 874,
+          "fills": [],
+          "state_sha": "68ae5310ce3f9a00a1aba0ca26564115d2664ac46c4df1cfd11c44ecfbc4ccfd",
+          "changed_fields": 0
+        },
+        {
+          "round": 3,
+          "accepted": 2,
+          "rejected": 10,
+          "credit_after": 811,
+          "fills": [],
+          "state_sha": "db9a3f05f2359ab1a36ba83c8ea4cc738dfc85d1014210dcad871869ddeabb5e",
+          "changed_fields": 0
+        }
+      ],
+      "old": {
+        "kind": "LOAD",
+        "location": 60,
+        "accepted": false,
+        "effect_present": false,
+        "full_projection_match": false
+      },
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 0
+    },
+    {
+      "class": "historical",
+      "unit": 75189,
+      "tick": 4422,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 2,
+          "rejected": 10,
+          "credit_after": 937,
+          "fills": [],
+          "state_sha": "ad96c1cf3006d807c527825d6dabfbe17a8fccba60539b63be62b0eda744c8d9",
+          "changed_fields": 1
+        },
+        {
+          "round": 2,
+          "accepted": 2,
+          "rejected": 10,
+          "credit_after": 874,
+          "fills": [],
+          "state_sha": "f4f4a1022ea5a5eb063f5bfd476c836a60729083bd4d756f817ea0a75c1a996f",
+          "changed_fields": 0
+        },
+        {
+          "round": 3,
+          "accepted": 2,
+          "rejected": 10,
+          "credit_after": 811,
+          "fills": [],
+          "state_sha": "7cc2eb5f7320e00b2480d320a9c36a3cbd742c1601fe61028de31ef8d98434e3",
+          "changed_fields": 0
+        }
+      ],
+      "old": {
+        "kind": "NEXT0",
+        "location": 60,
+        "accepted": false,
+        "effect_present": false,
+        "full_projection_match": false
+      },
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 0
+    },
+    {
+      "class": "historical",
+      "unit": 75206,
+      "tick": 4423,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 2,
+          "rejected": 10,
+          "credit_after": 937,
+          "fills": [],
+          "state_sha": "d02868a27dc6924e6ebce5ba6e7d81a20650e2c7ad05f428bf1103e1ae7e0004",
+          "changed_fields": 1
+        },
+        {
+          "round": 2,
+          "accepted": 2,
+          "rejected": 10,
+          "credit_after": 874,
+          "fills": [],
+          "state_sha": "8c24d97cea7324b7754394f2578d2093cfc1c512610e3bab71b43673a23432f0",
+          "changed_fields": 0
+        },
+        {
+          "round": 3,
+          "accepted": 2,
+          "rejected": 10,
+          "credit_after": 811,
+          "fills": [],
+          "state_sha": "d7bb2b59ef110f03791bd996c53e86930b3b919ba84412c4d2482340cf70f7fe",
+          "changed_fields": 0
+        }
+      ],
+      "old": {
+        "kind": "READ",
+        "location": 64,
+        "accepted": false,
+        "effect_present": false,
+        "full_projection_match": false
+      },
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 0
+    },
+    {
+      "class": "historical",
+      "unit": 75222,
+      "tick": 4424,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 2,
+          "rejected": 10,
+          "credit_after": 937,
+          "fills": [],
+          "state_sha": "39cb083089ae681f2571279cfb644c8eebd9fe5597837f5c51cfcc9c460c997d",
+          "changed_fields": 1
+        },
+        {
+          "round": 2,
+          "accepted": 2,
+          "rejected": 10,
+          "credit_after": 874,
+          "fills": [],
+          "state_sha": "2d101a42b7217ffdac3de1e0de2e0cc974c12be18b841f7fbf73a90d3383f9f4",
+          "changed_fields": 0
+        },
+        {
+          "round": 3,
+          "accepted": 2,
+          "rejected": 10,
+          "credit_after": 811,
+          "fills": [],
+          "state_sha": "17cd7b5f695353d7bc1d4fa7d2a478ee45b17a7117735ed3452f6bb89963a082",
+          "changed_fields": 0
+        }
+      ],
+      "old": {
+        "kind": "READ",
+        "location": 72,
+        "accepted": false,
+        "effect_present": false,
+        "full_projection_match": false
+      },
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 0
+    },
+    {
+      "class": "historical",
+      "unit": 75223,
+      "tick": 4424,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 2,
+          "rejected": 10,
+          "credit_after": 937,
+          "fills": [],
+          "state_sha": "0611be27f51e21886c24dabdc87de4c00aa91e3a471db07e29c242a170f9d4fb",
+          "changed_fields": 0
+        },
+        {
+          "round": 2,
+          "accepted": 2,
+          "rejected": 10,
+          "credit_after": 874,
+          "fills": [],
+          "state_sha": "87d243272e722545a29a6f237d3c97276945b7e12ccaa5db59b2a2e85a917d38",
+          "changed_fields": 0
+        },
+        {
+          "round": 3,
+          "accepted": 2,
+          "rejected": 10,
+          "credit_after": 811,
+          "fills": [],
+          "state_sha": "3518af6cdd2e315e6c43b0bc9e9f2ca336808a2816ad52b389ac92409925edf0",
+          "changed_fields": 0
+        }
+      ],
+      "old": {
+        "kind": "READ",
+        "location": 68,
+        "accepted": false,
+        "effect_present": true,
+        "full_projection_match": true
+      },
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 0
+    },
+    {
+      "class": "historical",
+      "unit": 75240,
+      "tick": 4425,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 2,
+          "rejected": 10,
+          "credit_after": 937,
+          "fills": [],
+          "state_sha": "d07718501bf157a49f9675eb1fb2f22e2cf440d6250693f1585339b4fd3b029c",
+          "changed_fields": 0
+        },
+        {
+          "round": 2,
+          "accepted": 2,
+          "rejected": 10,
+          "credit_after": 874,
+          "fills": [],
+          "state_sha": "5b0a987d1f689b088732a1ba560ce420a0f97f978b8866f7b085e0ab865fbe78",
+          "changed_fields": 0
+        },
+        {
+          "round": 3,
+          "accepted": 2,
+          "rejected": 10,
+          "credit_after": 811,
+          "fills": [],
+          "state_sha": "49e3ee8e8cf12995b0d73212013928f78bbf1c699b327b7435d84af598969cee",
+          "changed_fields": 0
+        }
+      ],
+      "old": {
+        "kind": "READ",
+        "location": 72,
+        "accepted": false,
+        "effect_present": true,
+        "full_projection_match": true
+      },
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 0
+    },
+    {
+      "class": "historical",
+      "unit": 75256,
+      "tick": 4426,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 2,
+          "rejected": 10,
+          "credit_after": 937,
+          "fills": [],
+          "state_sha": "5cec3994333f0fdf60244bacb2be7030108e24d3b4fa7ac434b4db589279d7d6",
+          "changed_fields": 0
+        },
+        {
+          "round": 2,
+          "accepted": 2,
+          "rejected": 10,
+          "credit_after": 874,
+          "fills": [],
+          "state_sha": "e7f70ece3743ad82a6c3a12f5eb51efea9829f52dd8deece057856cec4c2ce48",
+          "changed_fields": 0
+        },
+        {
+          "round": 3,
+          "accepted": 2,
+          "rejected": 10,
+          "credit_after": 811,
+          "fills": [],
+          "state_sha": "58c7a9e792b57c568c9f36b1e13c4cc46f9cfcee9573d6aba2b2c12baf5355d7",
+          "changed_fields": 0
+        }
+      ],
+      "old": {
+        "kind": "READ",
+        "location": 80,
+        "accepted": false,
+        "effect_present": true,
+        "full_projection_match": true
+      },
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 0
+    },
+    {
+      "class": "historical",
+      "unit": 75257,
+      "tick": 4426,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 2,
+          "rejected": 10,
+          "credit_after": 937,
+          "fills": [],
+          "state_sha": "5cec3994333f0fdf60244bacb2be7030108e24d3b4fa7ac434b4db589279d7d6",
+          "changed_fields": 0
+        },
+        {
+          "round": 2,
+          "accepted": 2,
+          "rejected": 10,
+          "credit_after": 874,
+          "fills": [],
+          "state_sha": "e7f70ece3743ad82a6c3a12f5eb51efea9829f52dd8deece057856cec4c2ce48",
+          "changed_fields": 0
+        },
+        {
+          "round": 3,
+          "accepted": 2,
+          "rejected": 10,
+          "credit_after": 811,
+          "fills": [],
+          "state_sha": "58c7a9e792b57c568c9f36b1e13c4cc46f9cfcee9573d6aba2b2c12baf5355d7",
+          "changed_fields": 0
+        }
+      ],
+      "old": {
+        "kind": "LOAD",
+        "location": 76,
+        "accepted": false,
+        "effect_present": false,
+        "full_projection_match": false
+      },
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 0
+    },
+    {
+      "class": "historical",
+      "unit": 75291,
+      "tick": 4428,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 2,
+          "rejected": 10,
+          "credit_after": 937,
+          "fills": [],
+          "state_sha": "a41a947d147babba7dcb6bbbf220b5d069cb4d6af69f55b15e7a50357e181a7f",
+          "changed_fields": 0
+        },
+        {
+          "round": 2,
+          "accepted": 2,
+          "rejected": 10,
+          "credit_after": 874,
+          "fills": [],
+          "state_sha": "f5459832b51fbc38661440a75f61e17d7a3bd8a22f3e14fd95e37c9a8cc1bb19",
+          "changed_fields": 0
+        },
+        {
+          "round": 3,
+          "accepted": 2,
+          "rejected": 10,
+          "credit_after": 811,
+          "fills": [],
+          "state_sha": "5aeeb6e83178f1b8eae57e1875a44bf5e91117a66258ef538b7f0d8be2911878",
+          "changed_fields": 0
+        }
+      ],
+      "old": {
+        "kind": "LOAD",
+        "location": 84,
+        "accepted": false,
+        "effect_present": true,
+        "full_projection_match": true
+      },
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 0
+    },
+    {
+      "class": "historical",
+      "unit": 75308,
+      "tick": 4429,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 3,
+          "rejected": 10,
+          "credit_after": 927,
+          "fills": [],
+          "state_sha": "34caad9cad0de98a95b45e3ab3b91a00770b754be8146062f7d59deeddf4a099",
+          "changed_fields": 1
+        },
+        {
+          "round": 2,
+          "accepted": 7,
+          "rejected": 5,
+          "credit_after": 815,
+          "fills": [],
+          "state_sha": "c5253a6f483f8c72f68b2a928ff93fb26226887ed2c55f4a2d876e013136a073",
+          "changed_fields": 0
+        },
+        {
+          "round": 3,
+          "accepted": 7,
+          "rejected": 5,
+          "credit_after": 703,
+          "fills": [],
+          "state_sha": "6f1bbe8384f57e38bd048de15282fec9fb34e510a35eee97db4465c007b0928b",
+          "changed_fields": 0
+        }
+      ],
+      "old": {
+        "kind": "SET0",
+        "location": 88,
+        "accepted": false,
+        "effect_present": false,
+        "full_projection_match": false
+      },
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 0
+    },
+    {
+      "class": "historical",
+      "unit": 75324,
+      "tick": 4430,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 3,
+          "rejected": 10,
+          "credit_after": 927,
+          "fills": [],
+          "state_sha": "b6d6541c90a8340a8d71ccefabcbefeb9a8ad20ac7f2931555bde6ce86da731e",
+          "changed_fields": 1
+        },
+        {
+          "round": 2,
+          "accepted": 3,
+          "rejected": 10,
+          "credit_after": 854,
+          "fills": [],
+          "state_sha": "a3b23dc1e54c6453c3ae8903fe2c169afadf411026788c1f708d48744e307e1e",
+          "changed_fields": 0
+        },
+        {
+          "round": 3,
+          "accepted": 3,
+          "rejected": 10,
+          "credit_after": 781,
+          "fills": [],
+          "state_sha": "3d19d9ae170f32763069979acc8370823dfec8c850409ee00eb2595765e929d0",
+          "changed_fields": 0
+        }
+      ],
+      "old": {
+        "kind": "WRITE",
+        "location": 52,
+        "accepted": true,
+        "effect_present": true,
+        "full_projection_match": false
+      },
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 0
+    },
+    {
+      "class": "historical",
+      "unit": 75341,
+      "tick": 4431,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 3,
+          "rejected": 10,
+          "credit_after": 927,
+          "fills": [],
+          "state_sha": "c55e0a781ffa00b66476b18e07cab567b23cf3e91feacd30b6f70ef2b9d4e81a",
+          "changed_fields": 1
+        },
+        {
+          "round": 2,
+          "accepted": 3,
+          "rejected": 10,
+          "credit_after": 854,
+          "fills": [],
+          "state_sha": "5229662a72cbc43c8cf0504f137c6626eea8f6e19a2f79e14deccf840e0b15a1",
+          "changed_fields": 0
+        },
+        {
+          "round": 3,
+          "accepted": 3,
+          "rejected": 10,
+          "credit_after": 781,
+          "fills": [],
+          "state_sha": "15f4babecaf3dd5ef13006c1fc7d889a329a5e8cc30343376e96f6fbf4d948ae",
+          "changed_fields": 0
+        }
+      ],
+      "old": {
+        "kind": "WRITE",
+        "location": 56,
+        "accepted": true,
+        "effect_present": true,
+        "full_projection_match": false
+      },
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 0
+    },
+    {
+      "class": "historical",
+      "unit": 75342,
+      "tick": 4431,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 3,
+          "rejected": 10,
+          "credit_after": 927,
+          "fills": [],
+          "state_sha": "c55e0a781ffa00b66476b18e07cab567b23cf3e91feacd30b6f70ef2b9d4e81a",
+          "changed_fields": 1
+        },
+        {
+          "round": 2,
+          "accepted": 3,
+          "rejected": 10,
+          "credit_after": 854,
+          "fills": [],
+          "state_sha": "5229662a72cbc43c8cf0504f137c6626eea8f6e19a2f79e14deccf840e0b15a1",
+          "changed_fields": 0
+        },
+        {
+          "round": 3,
+          "accepted": 3,
+          "rejected": 10,
+          "credit_after": 781,
+          "fills": [],
+          "state_sha": "15f4babecaf3dd5ef13006c1fc7d889a329a5e8cc30343376e96f6fbf4d948ae",
+          "changed_fields": 0
+        }
+      ],
+      "old": {
+        "kind": "WRITE",
+        "location": 56,
+        "accepted": true,
+        "effect_present": true,
+        "full_projection_match": true
+      },
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 0
+    },
+    {
+      "class": "historical",
+      "unit": 75630,
+      "tick": 4448,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 3,
+          "rejected": 10,
+          "credit_after": 927,
+          "fills": [],
+          "state_sha": "3b9dd2fa61e11c1d40a642371838c51b75933266c49008db5ca74152b5f25426",
+          "changed_fields": 1
+        },
+        {
+          "round": 2,
+          "accepted": 3,
+          "rejected": 10,
+          "credit_after": 854,
+          "fills": [],
+          "state_sha": "7fc054d95573a91373d8e3218f1abd92c432ec81d46f3a9027e25fd40290e17b",
+          "changed_fields": 0
+        },
+        {
+          "round": 3,
+          "accepted": 3,
+          "rejected": 10,
+          "credit_after": 781,
+          "fills": [],
+          "state_sha": "6bff3a82f12b2a3a37e565019ba67f3da04abb6e318fda88514a31351ac9a360",
+          "changed_fields": 0
+        }
+      ],
+      "old": {
+        "kind": "WRITE",
+        "location": 56,
+        "accepted": true,
+        "effect_present": true,
+        "full_projection_match": false
+      },
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 0
+    },
+    {
+      "class": "historical",
+      "unit": 75647,
+      "tick": 4449,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 6,
+          "rejected": 7,
+          "credit_after": 898,
+          "fills": [],
+          "state_sha": "817e9011ba9e29f127ae550b91f222ce1cfc582bd604a686fbd1cef5f00b53c7",
+          "changed_fields": 2
+        },
+        {
+          "round": 2,
+          "accepted": 6,
+          "rejected": 7,
+          "credit_after": 796,
+          "fills": [],
+          "state_sha": "6db4eedcef4bb811c9b5838b069f0ed86d07b5b688c8590610325965d0214816",
+          "changed_fields": 1
+        },
+        {
+          "round": 3,
+          "accepted": 6,
+          "rejected": 7,
+          "credit_after": 694,
+          "fills": [],
+          "state_sha": "1f334d2e8540296252e8b4a1ab5ac2e725dd366149457eacf00351d241dc5421",
+          "changed_fields": 0
+        }
+      ],
+      "old": {
+        "kind": "LOAD",
+        "location": 60,
+        "accepted": true,
+        "effect_present": true,
+        "full_projection_match": false
+      },
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 0
+    },
+    {
+      "class": "historical",
+      "unit": 75648,
+      "tick": 4449,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 6,
+          "rejected": 7,
+          "credit_after": 898,
+          "fills": [],
+          "state_sha": "ca6fe4875046cbbf43e346eaddc21d1e33e2216891f464105ed04ec96a3da81e",
+          "changed_fields": 2
+        },
+        {
+          "round": 2,
+          "accepted": 6,
+          "rejected": 7,
+          "credit_after": 796,
+          "fills": [],
+          "state_sha": "6db4eedcef4bb811c9b5838b069f0ed86d07b5b688c8590610325965d0214816",
+          "changed_fields": 0
+        },
+        {
+          "round": 3,
+          "accepted": 6,
+          "rejected": 7,
+          "credit_after": 694,
+          "fills": [],
+          "state_sha": "1f334d2e8540296252e8b4a1ab5ac2e725dd366149457eacf00351d241dc5421",
+          "changed_fields": 0
+        }
+      ],
+      "old": {
+        "kind": "LOAD",
+        "location": 84,
+        "accepted": false,
+        "effect_present": false,
+        "full_projection_match": false
+      },
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 0
+    },
+    {
+      "class": "historical",
+      "unit": 75665,
+      "tick": 4450,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 3,
+          "rejected": 10,
+          "credit_after": 927,
+          "fills": [],
+          "state_sha": "8a84aafc1eba6bc4d5ec06a3b05276f3309904abddfaa5cbcf378973e419af91",
+          "changed_fields": 1
+        },
+        {
+          "round": 2,
+          "accepted": 3,
+          "rejected": 10,
+          "credit_after": 854,
+          "fills": [],
+          "state_sha": "3d9ba5d7935e523b82fdd8d9c969313f60bb93506a85e168c296c34a2f725546",
+          "changed_fields": 0
+        },
+        {
+          "round": 3,
+          "accepted": 3,
+          "rejected": 10,
+          "credit_after": 781,
+          "fills": [],
+          "state_sha": "fea845b1dcc2c0a9b574e8851ffd0508295948863f060f61b449892a26735b1e",
+          "changed_fields": 0
+        }
+      ],
+      "old": {
+        "kind": "SET0",
+        "location": 88,
+        "accepted": false,
+        "effect_present": false,
+        "full_projection_match": false
+      },
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 0
+    },
+    {
+      "class": "historical",
+      "unit": 75681,
+      "tick": 4451,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 3,
+          "rejected": 10,
+          "credit_after": 927,
+          "fills": [],
+          "state_sha": "f0fb8ef6c3dfcac3b89a8dc60d171bb49dd464c04cffa33a27d888664bdc5b8b",
+          "changed_fields": 2
+        },
+        {
+          "round": 2,
+          "accepted": 3,
+          "rejected": 10,
+          "credit_after": 854,
+          "fills": [],
+          "state_sha": "6186443602ead4fc4db3a6574b9e25fd5c8f6e424c9e931e8d0a4f1e55610b64",
+          "changed_fields": 0
+        },
+        {
+          "round": 3,
+          "accepted": 3,
+          "rejected": 10,
+          "credit_after": 781,
+          "fills": [],
+          "state_sha": "bb724e7b8be83d341727ce6785d0ecae3652f16f6ff67f338278e490bb893c96",
+          "changed_fields": 0
+        }
+      ],
+      "old": {
+        "kind": "READ",
+        "location": 72,
+        "accepted": false,
+        "effect_present": true,
+        "full_projection_match": false
+      },
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 0
+    },
+    {
+      "class": "historical",
+      "unit": 75716,
+      "tick": 4453,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 3,
+          "rejected": 10,
+          "credit_after": 927,
+          "fills": [],
+          "state_sha": "16464c337ba1cb010c7250a77ff289a1e46a912f552a32e38f61a70aeed926ae",
+          "changed_fields": 2
+        },
+        {
+          "round": 2,
+          "accepted": 3,
+          "rejected": 10,
+          "credit_after": 854,
+          "fills": [],
+          "state_sha": "13a509ea54278df79be5d6f753ce229c3e4e4c83fd8c85fe7eb320b8b672c709",
+          "changed_fields": 0
+        },
+        {
+          "round": 3,
+          "accepted": 3,
+          "rejected": 10,
+          "credit_after": 781,
+          "fills": [],
+          "state_sha": "5c2cc495004f92d1497f0dbdc96c7c59f4b694a6d883e8aad9881d5af318e651",
+          "changed_fields": 0
+        }
+      ],
+      "old": {
+        "kind": "WRITE",
+        "location": 56,
+        "accepted": true,
+        "effect_present": true,
+        "full_projection_match": false
+      },
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 0
+    },
+    {
+      "class": "historical",
+      "unit": 75732,
+      "tick": 4454,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 3,
+          "rejected": 10,
+          "credit_after": 927,
+          "fills": [],
+          "state_sha": "5a2ed2f8d31927d6fd633ea5230c1a4c4c4a8a4003d4453545dba52f453d85e2",
+          "changed_fields": 1
+        },
+        {
+          "round": 2,
+          "accepted": 3,
+          "rejected": 10,
+          "credit_after": 854,
+          "fills": [],
+          "state_sha": "57753e2bf246006cfb364bae09b58cd52a1c6f5e7f71ca9c965ad054d27a9873",
+          "changed_fields": 0
+        },
+        {
+          "round": 3,
+          "accepted": 3,
+          "rejected": 10,
+          "credit_after": 781,
+          "fills": [],
+          "state_sha": "7f42096cba1f96908b9c9369ddb040e3e1b4ae1f9633b0948504199d9823f9fc",
+          "changed_fields": 0
+        }
+      ],
+      "old": {
+        "kind": "WRITE",
+        "location": 52,
+        "accepted": true,
+        "effect_present": true,
+        "full_projection_match": true
+      },
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 0
+    },
+    {
+      "class": "historical",
+      "unit": 75733,
+      "tick": 4454,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 3,
+          "rejected": 10,
+          "credit_after": 927,
+          "fills": [],
+          "state_sha": "5a2ed2f8d31927d6fd633ea5230c1a4c4c4a8a4003d4453545dba52f453d85e2",
+          "changed_fields": 0
+        },
+        {
+          "round": 2,
+          "accepted": 3,
+          "rejected": 10,
+          "credit_after": 854,
+          "fills": [],
+          "state_sha": "57753e2bf246006cfb364bae09b58cd52a1c6f5e7f71ca9c965ad054d27a9873",
+          "changed_fields": 0
+        },
+        {
+          "round": 3,
+          "accepted": 3,
+          "rejected": 10,
+          "credit_after": 781,
+          "fills": [],
+          "state_sha": "7f42096cba1f96908b9c9369ddb040e3e1b4ae1f9633b0948504199d9823f9fc",
+          "changed_fields": 0
+        }
+      ],
+      "old": {
+        "kind": "NEXT0",
+        "location": 60,
+        "accepted": false,
+        "effect_present": false,
+        "full_projection_match": false
+      },
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 0
+    },
+    {
+      "class": "historical",
+      "unit": 75749,
+      "tick": 4455,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 6,
+          "rejected": 7,
+          "credit_after": 898,
+          "fills": [],
+          "state_sha": "f8bb1a2690180f89117d098ce75eef72b3188caa67f6f34dbe5673801fa46f7c",
+          "changed_fields": 1
+        },
+        {
+          "round": 2,
+          "accepted": 8,
+          "rejected": 5,
+          "credit_after": 770,
+          "fills": [],
+          "state_sha": "bc7b7692811f00788ed37096c78fa3806b71b575d09a5526cc2e1e333fbe58bc",
+          "changed_fields": 1
+        },
+        {
+          "round": 3,
+          "accepted": 8,
+          "rejected": 5,
+          "credit_after": 642,
+          "fills": [],
+          "state_sha": "07c76213e1552e1eb47c8b5fdea443b1d30ded59860e137be354f61c8e4a0c99",
+          "changed_fields": 1
+        }
+      ],
+      "old": {
+        "kind": "WRITE",
+        "location": 56,
+        "accepted": true,
+        "effect_present": true,
+        "full_projection_match": false
+      },
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 0
+    },
+    {
+      "class": "historical",
+      "unit": 75750,
+      "tick": 4455,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 6,
+          "rejected": 7,
+          "credit_after": 898,
+          "fills": [],
+          "state_sha": "f8bb1a2690180f89117d098ce75eef72b3188caa67f6f34dbe5673801fa46f7c",
+          "changed_fields": 1
+        },
+        {
+          "round": 2,
+          "accepted": 8,
+          "rejected": 5,
+          "credit_after": 770,
+          "fills": [],
+          "state_sha": "bc7b7692811f00788ed37096c78fa3806b71b575d09a5526cc2e1e333fbe58bc",
+          "changed_fields": 1
+        },
+        {
+          "round": 3,
+          "accepted": 8,
+          "rejected": 5,
+          "credit_after": 642,
+          "fills": [],
+          "state_sha": "07c76213e1552e1eb47c8b5fdea443b1d30ded59860e137be354f61c8e4a0c99",
+          "changed_fields": 1
+        }
+      ],
+      "old": {
+        "kind": "READ",
+        "location": 64,
+        "accepted": false,
+        "effect_present": false,
+        "full_projection_match": false
+      },
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 0
+    },
+    {
+      "class": "historical",
+      "unit": 75766,
+      "tick": 4456,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 6,
+          "rejected": 7,
+          "credit_after": 898,
+          "fills": [],
+          "state_sha": "69f86fc7255e6af404898b974dcc27897bd228e7cfa25e06034ccb6460bd5502",
+          "changed_fields": 1
+        },
+        {
+          "round": 2,
+          "accepted": 6,
+          "rejected": 7,
+          "credit_after": 796,
+          "fills": [],
+          "state_sha": "3493e327c3c8d45f8b8f34bc605ada8ed997a5a6f3f64419e4e82484dfa318cd",
+          "changed_fields": 1
+        },
+        {
+          "round": 3,
+          "accepted": 6,
+          "rejected": 7,
+          "credit_after": 694,
+          "fills": [],
+          "state_sha": "e962b75a0d9980180b60053564f7ae98190f852bb8d8d1bbdedb19d6bfc2af88",
+          "changed_fields": 0
+        }
+      ],
+      "old": {
+        "kind": "LOAD",
+        "location": 60,
+        "accepted": true,
+        "effect_present": true,
+        "full_projection_match": true
+      },
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 0
+    },
+    {
+      "class": "historical",
+      "unit": 75767,
+      "tick": 4456,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 6,
+          "rejected": 7,
+          "credit_after": 898,
+          "fills": [],
+          "state_sha": "94c89faa8d6c9c70eb252535bb99fd23caf109cabb44c70d8c00b873d879b473",
+          "changed_fields": 1
+        },
+        {
+          "round": 2,
+          "accepted": 6,
+          "rejected": 7,
+          "credit_after": 796,
+          "fills": [],
+          "state_sha": "3493e327c3c8d45f8b8f34bc605ada8ed997a5a6f3f64419e4e82484dfa318cd",
+          "changed_fields": 0
+        },
+        {
+          "round": 3,
+          "accepted": 6,
+          "rejected": 7,
+          "credit_after": 694,
+          "fills": [],
+          "state_sha": "e962b75a0d9980180b60053564f7ae98190f852bb8d8d1bbdedb19d6bfc2af88",
+          "changed_fields": 0
+        }
+      ],
+      "old": {
+        "kind": "READ",
+        "location": 68,
+        "accepted": false,
+        "effect_present": true,
+        "full_projection_match": false
+      },
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 0
+    },
+    {
+      "class": "historical",
+      "unit": 75784,
+      "tick": 4457,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 11,
+          "rejected": 2,
+          "credit_after": 850,
+          "fills": [],
+          "state_sha": "085d3df4f64814381d09056c16e3069a0e5504e016b054d3c5ca4d143322bf1a",
+          "changed_fields": 1
+        },
+        {
+          "round": 2,
+          "accepted": 11,
+          "rejected": 2,
+          "credit_after": 700,
+          "fills": [],
+          "state_sha": "8a6b432ecbe5215645ebb67818cb0034aa0cd339366d81e184a3e0c5a6748ef0",
+          "changed_fields": 0
+        },
+        {
+          "round": 3,
+          "accepted": 11,
+          "rejected": 2,
+          "credit_after": 550,
+          "fills": [],
+          "state_sha": "cbecd6d607362272e4ae7033eb39cd87cd7a7e0db574424e7c3f93571e89659b",
+          "changed_fields": 0
+        }
+      ],
+      "old": {
+        "kind": "READ",
+        "location": 72,
+        "accepted": true,
+        "effect_present": true,
+        "full_projection_match": false
+      },
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 0
+    },
+    {
+      "class": "historical",
+      "unit": 75800,
+      "tick": 4458,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 6,
+          "rejected": 7,
+          "credit_after": 898,
+          "fills": [],
+          "state_sha": "451596d8e498627c04a8c4908ce1f5038d2251afa7e74078ced91c188bc432be",
+          "changed_fields": 2
+        },
+        {
+          "round": 2,
+          "accepted": 6,
+          "rejected": 7,
+          "credit_after": 796,
+          "fills": [],
+          "state_sha": "8efcdf7c16967ff8a6be7949b3110523105a507fb4ff76c7d9d1aa01fe2ab804",
+          "changed_fields": 1
+        },
+        {
+          "round": 3,
+          "accepted": 6,
+          "rejected": 7,
+          "credit_after": 694,
+          "fills": [],
+          "state_sha": "3209e91f2db8eebb295d480872847186795120299077d56391bbeb9e4dbb72c2",
+          "changed_fields": 0
+        }
+      ],
+      "old": {
+        "kind": "READ",
+        "location": 72,
+        "accepted": true,
+        "effect_present": true,
+        "full_projection_match": false
+      },
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 0
+    },
+    {
+      "class": "historical",
+      "unit": 75801,
+      "tick": 4458,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 6,
+          "rejected": 7,
+          "credit_after": 898,
+          "fills": [],
+          "state_sha": "c8bc7dc17cf7a2a8a53bba567746d460b2595273f5e70d532556dd0b270382d7",
+          "changed_fields": 1
+        },
+        {
+          "round": 2,
+          "accepted": 6,
+          "rejected": 7,
+          "credit_after": 796,
+          "fills": [],
+          "state_sha": "8efcdf7c16967ff8a6be7949b3110523105a507fb4ff76c7d9d1aa01fe2ab804",
+          "changed_fields": 0
+        },
+        {
+          "round": 3,
+          "accepted": 6,
+          "rejected": 7,
+          "credit_after": 694,
+          "fills": [],
+          "state_sha": "3209e91f2db8eebb295d480872847186795120299077d56391bbeb9e4dbb72c2",
+          "changed_fields": 0
+        }
+      ],
+      "old": {
+        "kind": "LOAD",
+        "location": 76,
+        "accepted": false,
+        "effect_present": true,
+        "full_projection_match": false
+      },
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 0
+    },
+    {
+      "class": "historical",
+      "unit": 75834,
+      "tick": 4460,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 6,
+          "rejected": 7,
+          "credit_after": 898,
+          "fills": [],
+          "state_sha": "5f3241093f4548a8ae08fa66b08f6baf3795530107fe83d259ba8d3ae25150e7",
+          "changed_fields": 1
+        },
+        {
+          "round": 2,
+          "accepted": 6,
+          "rejected": 7,
+          "credit_after": 796,
+          "fills": [],
+          "state_sha": "62513ff7e32121713ab4393fc63f33172080f380a555764165c303d9d25a002e",
+          "changed_fields": 0
+        },
+        {
+          "round": 3,
+          "accepted": 6,
+          "rejected": 7,
+          "credit_after": 694,
+          "fills": [],
+          "state_sha": "df148dcaa00682f9e3ac6234f8488516943cee8af8ecd394eced6d2f89c8f0c2",
+          "changed_fields": 0
+        }
+      ],
+      "old": {
+        "kind": "READ",
+        "location": 80,
+        "accepted": true,
+        "effect_present": true,
+        "full_projection_match": false
+      },
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 0
+    },
+    {
+      "class": "historical",
+      "unit": 75835,
+      "tick": 4460,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 6,
+          "rejected": 7,
+          "credit_after": 898,
+          "fills": [],
+          "state_sha": "5f3241093f4548a8ae08fa66b08f6baf3795530107fe83d259ba8d3ae25150e7",
+          "changed_fields": 1
+        },
+        {
+          "round": 2,
+          "accepted": 6,
+          "rejected": 7,
+          "credit_after": 796,
+          "fills": [],
+          "state_sha": "62513ff7e32121713ab4393fc63f33172080f380a555764165c303d9d25a002e",
+          "changed_fields": 0
+        },
+        {
+          "round": 3,
+          "accepted": 6,
+          "rejected": 7,
+          "credit_after": 694,
+          "fills": [],
+          "state_sha": "df148dcaa00682f9e3ac6234f8488516943cee8af8ecd394eced6d2f89c8f0c2",
+          "changed_fields": 0
+        }
+      ],
+      "old": {
+        "kind": "LOAD",
+        "location": 84,
+        "accepted": false,
+        "effect_present": false,
+        "full_projection_match": false
+      },
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 0
+    },
+    {
+      "class": "historical",
+      "unit": 75852,
+      "tick": 4461,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 6,
+          "rejected": 7,
+          "credit_after": 898,
+          "fills": [],
+          "state_sha": "abdfa497868c21604021c09b21f8442b11e85d1f611a219b54917489c6b434b4",
+          "changed_fields": 3
+        },
+        {
+          "round": 2,
+          "accepted": 6,
+          "rejected": 7,
+          "credit_after": 796,
+          "fills": [],
+          "state_sha": "53e216faec00113f4e975990af750af5c0bd21735b54ee71b6c0095e84428de5",
+          "changed_fields": 1
+        },
+        {
+          "round": 3,
+          "accepted": 6,
+          "rejected": 7,
+          "credit_after": 694,
+          "fills": [],
+          "state_sha": "e6da10c950688a0e687e5aacd425ad96f8c1389fe7c4d4e9c9e4bd6627aae809",
+          "changed_fields": 0
+        }
+      ],
+      "old": {
+        "kind": "SET0",
+        "location": 88,
+        "accepted": false,
+        "effect_present": false,
+        "full_projection_match": false
+      },
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 0
+    },
+    {
+      "class": "historical",
+      "unit": 76446,
+      "tick": 4496,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 6,
+          "rejected": 8,
+          "credit_after": 899,
+          "fills": [],
+          "state_sha": "01e3b1ef87df9ef5e2c8b6560b0cea554c66b981768a48e354bb847d91bfa798",
+          "changed_fields": 2
+        },
+        {
+          "round": 2,
+          "accepted": 5,
+          "rejected": 9,
+          "credit_after": 807,
+          "fills": [],
+          "state_sha": "ab87f2e30720d774a84f31fb4d548a5113950af54ce227d11f36e798ccdbf5b1",
+          "changed_fields": 1
+        },
+        {
+          "round": 3,
+          "accepted": 5,
+          "rejected": 9,
+          "credit_after": 715,
+          "fills": [],
+          "state_sha": "1e9bcab4b6c52c1883e73a0398929fcb4e526004aa4463e6091c862220ef720c",
+          "changed_fields": 0
+        }
+      ],
+      "old": {
+        "kind": "READ",
+        "location": 72,
+        "accepted": true,
+        "effect_present": true,
+        "full_projection_match": false
+      },
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 0
+    },
+    {
+      "class": "historical",
+      "unit": 76447,
+      "tick": 4496,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 6,
+          "rejected": 8,
+          "credit_after": 899,
+          "fills": [],
+          "state_sha": "f0fb7e6e7182ade64fe501220a5488d47db7dbb4a98003a1d6c9da0856714ffb",
+          "changed_fields": 2
+        },
+        {
+          "round": 2,
+          "accepted": 5,
+          "rejected": 9,
+          "credit_after": 807,
+          "fills": [],
+          "state_sha": "ab87f2e30720d774a84f31fb4d548a5113950af54ce227d11f36e798ccdbf5b1",
+          "changed_fields": 0
+        },
+        {
+          "round": 3,
+          "accepted": 5,
+          "rejected": 9,
+          "credit_after": 715,
+          "fills": [],
+          "state_sha": "1e9bcab4b6c52c1883e73a0398929fcb4e526004aa4463e6091c862220ef720c",
+          "changed_fields": 0
+        }
+      ],
+      "old": {
+        "kind": "WRITE",
+        "location": 56,
+        "accepted": true,
+        "effect_present": true,
+        "full_projection_match": false
+      },
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 0
+    },
+    {
+      "class": "historical",
+      "unit": 76464,
+      "tick": 4497,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 5,
+          "rejected": 9,
+          "credit_after": 908,
+          "fills": [],
+          "state_sha": "b4c0a75d878c1e7614f9f7fd571504bb22ef358150fcf68a89cdc47a2f7f1cc5",
+          "changed_fields": 1
+        },
+        {
+          "round": 2,
+          "accepted": 5,
+          "rejected": 9,
+          "credit_after": 816,
+          "fills": [],
+          "state_sha": "ace244e03d9f3a8f62dbf467c2df3fc3454d5412385a4b739eb4f2d54ec10bb7",
+          "changed_fields": 0
+        },
+        {
+          "round": 3,
+          "accepted": 5,
+          "rejected": 9,
+          "credit_after": 724,
+          "fills": [],
+          "state_sha": "08b8ed351e9f0ca455f19f02c7dea17bf1fedbef79f4cb665a872b42b99ede28",
+          "changed_fields": 0
+        }
+      ],
+      "old": {
+        "kind": "NEXT0",
+        "location": 60,
+        "accepted": false,
+        "effect_present": false,
+        "full_projection_match": false
+      },
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 0
+    },
+    {
+      "class": "historical",
+      "unit": 76480,
+      "tick": 4498,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 5,
+          "rejected": 9,
+          "credit_after": 908,
+          "fills": [],
+          "state_sha": "8477381e88318af742e5d3a05500339de8021ca13f647cbf4fe7579d33255dbc",
+          "changed_fields": 1
+        },
+        {
+          "round": 2,
+          "accepted": 5,
+          "rejected": 9,
+          "credit_after": 816,
+          "fills": [],
+          "state_sha": "9a1187fd97e779e826c6e606bd083118c08545bd212646c37d5b376fd99eab58",
+          "changed_fields": 0
+        },
+        {
+          "round": 3,
+          "accepted": 5,
+          "rejected": 9,
+          "credit_after": 724,
+          "fills": [],
+          "state_sha": "1fee7ed031e62232bb8ec1013f89f6b13a65aa38e97fadee67a179ad0707d1cc",
+          "changed_fields": 0
+        }
+      ],
+      "old": {
+        "kind": "READ",
+        "location": 80,
+        "accepted": true,
+        "effect_present": true,
+        "full_projection_match": false
+      },
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 0
+    },
+    {
+      "class": "historical",
+      "unit": 76481,
+      "tick": 4498,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 5,
+          "rejected": 9,
+          "credit_after": 908,
+          "fills": [],
+          "state_sha": "8477381e88318af742e5d3a05500339de8021ca13f647cbf4fe7579d33255dbc",
+          "changed_fields": 1
+        },
+        {
+          "round": 2,
+          "accepted": 5,
+          "rejected": 9,
+          "credit_after": 816,
+          "fills": [],
+          "state_sha": "9a1187fd97e779e826c6e606bd083118c08545bd212646c37d5b376fd99eab58",
+          "changed_fields": 0
+        },
+        {
+          "round": 3,
+          "accepted": 5,
+          "rejected": 9,
+          "credit_after": 724,
+          "fills": [],
+          "state_sha": "1fee7ed031e62232bb8ec1013f89f6b13a65aa38e97fadee67a179ad0707d1cc",
+          "changed_fields": 0
+        }
+      ],
+      "old": {
+        "kind": "READ",
+        "location": 64,
+        "accepted": false,
+        "effect_present": true,
+        "full_projection_match": false
+      },
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 0
+    },
+    {
+      "class": "historical",
+      "unit": 76498,
+      "tick": 4499,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 5,
+          "rejected": 9,
+          "credit_after": 908,
+          "fills": [],
+          "state_sha": "5708789db0968b36f1f69e7a0104cfbcef92293a18d8b34ec3814df4f5ad2da6",
+          "changed_fields": 2
+        },
+        {
+          "round": 2,
+          "accepted": 5,
+          "rejected": 9,
+          "credit_after": 816,
+          "fills": [],
+          "state_sha": "c5709d82283e8dc96b0f2ba918759b4c6c005e3df3f6a1d52fa001159682511e",
+          "changed_fields": 1
+        },
+        {
+          "round": 3,
+          "accepted": 5,
+          "rejected": 9,
+          "credit_after": 724,
+          "fills": [],
+          "state_sha": "2016d1cdc75e60ac1aee24683f85a7aeab526141a3ab8f14943376aa83441df0",
+          "changed_fields": 0
+        }
+      ],
+      "old": {
+        "kind": "READ",
+        "location": 68,
+        "accepted": false,
+        "effect_present": true,
+        "full_projection_match": false
+      },
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 0
+    },
+    {
+      "class": "historical",
+      "unit": 76515,
+      "tick": 4500,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 5,
+          "rejected": 9,
+          "credit_after": 908,
+          "fills": [],
+          "state_sha": "ebe1126993d34b7846dd697b88e5c777123b5e0aa23ecff09a32f127f275665a",
+          "changed_fields": 2
+        },
+        {
+          "round": 2,
+          "accepted": 5,
+          "rejected": 9,
+          "credit_after": 816,
+          "fills": [],
+          "state_sha": "ddea384ff06d0a75881ab01e097812c45dbea273dd4286f4025b79f0212e25bf",
+          "changed_fields": 1
+        },
+        {
+          "round": 3,
+          "accepted": 5,
+          "rejected": 9,
+          "credit_after": 724,
+          "fills": [],
+          "state_sha": "38e46982dfc31d1a28ca7d8d7b8012d9df47aaff91b440d3370b51bb9ce5b012",
+          "changed_fields": 0
+        }
+      ],
+      "old": {
+        "kind": "READ",
+        "location": 72,
+        "accepted": false,
+        "effect_present": true,
+        "full_projection_match": false
+      },
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 0
+    },
+    {
+      "class": "historical",
+      "unit": 76532,
+      "tick": 4501,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 5,
+          "rejected": 9,
+          "credit_after": 908,
+          "fills": [],
+          "state_sha": "35a9fd0922f271dedebc419bdff3214c2a9b48f62e0067f371e57dedf24dacb1",
+          "changed_fields": 2
+        },
+        {
+          "round": 2,
+          "accepted": 5,
+          "rejected": 9,
+          "credit_after": 816,
+          "fills": [],
+          "state_sha": "b1cba7793016d346b14678364e8f8e0f59ff0521a615feb6b23a1fd3574357b0",
+          "changed_fields": 1
+        },
+        {
+          "round": 3,
+          "accepted": 5,
+          "rejected": 9,
+          "credit_after": 724,
+          "fills": [],
+          "state_sha": "62951d0be87db28ed0cad998ce2307f26b20fa9595e3137044a256d9a0262677",
+          "changed_fields": 0
+        }
+      ],
+      "old": {
+        "kind": "LOAD",
+        "location": 76,
+        "accepted": false,
+        "effect_present": false,
+        "full_projection_match": false
+      },
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 0
+    },
+    {
+      "class": "historical",
+      "unit": 76548,
+      "tick": 4502,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 5,
+          "rejected": 9,
+          "credit_after": 908,
+          "fills": [],
+          "state_sha": "d33a28fe80f1a2cb33c72c2ae90eda3a82dc6a43315e33496b91ec2b0a072478",
+          "changed_fields": 1
+        },
+        {
+          "round": 2,
+          "accepted": 5,
+          "rejected": 9,
+          "credit_after": 816,
+          "fills": [],
+          "state_sha": "563563f479511d83eba8589cabf89cd65d769455bbe0c22ae99a0883eecd80d1",
+          "changed_fields": 0
+        },
+        {
+          "round": 3,
+          "accepted": 5,
+          "rejected": 9,
+          "credit_after": 724,
+          "fills": [],
+          "state_sha": "c60779c92eeb33e633343a099d583bdf620f952c3b467da888cc1415c25d95ee",
+          "changed_fields": 0
+        }
+      ],
+      "old": {
+        "kind": "WRITE",
+        "location": 52,
+        "accepted": true,
+        "effect_present": true,
+        "full_projection_match": true
+      },
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 0
+    },
+    {
+      "class": "historical",
+      "unit": 76549,
+      "tick": 4502,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 5,
+          "rejected": 9,
+          "credit_after": 908,
+          "fills": [],
+          "state_sha": "d33a28fe80f1a2cb33c72c2ae90eda3a82dc6a43315e33496b91ec2b0a072478",
+          "changed_fields": 0
+        },
+        {
+          "round": 2,
+          "accepted": 5,
+          "rejected": 9,
+          "credit_after": 816,
+          "fills": [],
+          "state_sha": "563563f479511d83eba8589cabf89cd65d769455bbe0c22ae99a0883eecd80d1",
+          "changed_fields": 0
+        },
+        {
+          "round": 3,
+          "accepted": 5,
+          "rejected": 9,
+          "credit_after": 724,
+          "fills": [],
+          "state_sha": "c60779c92eeb33e633343a099d583bdf620f952c3b467da888cc1415c25d95ee",
+          "changed_fields": 0
+        }
+      ],
+      "old": {
+        "kind": "READ",
+        "location": 80,
+        "accepted": false,
+        "effect_present": false,
+        "full_projection_match": false
+      },
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 0
+    },
+    {
+      "class": "historical",
+      "unit": 76565,
+      "tick": 4503,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 2,
+          "rejected": 12,
+          "credit_after": 937,
+          "fills": [],
+          "state_sha": "a50db1c449f0bd5f5008aec6e6d14546f0a96f8cf3263d234d330cbd5d49321d",
+          "changed_fields": 0
+        },
+        {
+          "round": 2,
+          "accepted": 2,
+          "rejected": 12,
+          "credit_after": 874,
+          "fills": [],
+          "state_sha": "ef2c220a606c7bcbccfcc5b9cabd029236769cde522c915d6497beb36dd7005d",
+          "changed_fields": 0
+        },
+        {
+          "round": 3,
+          "accepted": 2,
+          "rejected": 12,
+          "credit_after": 811,
+          "fills": [],
+          "state_sha": "6e3e52f4339a37abf9ecf926fd0ded55380c6b44819b9e0e8b09adad6c7a67a4",
+          "changed_fields": 0
+        }
+      ],
+      "old": {
+        "kind": "WRITE",
+        "location": 56,
+        "accepted": true,
+        "effect_present": true,
+        "full_projection_match": true
+      },
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 0
+    },
+    {
+      "class": "historical",
+      "unit": 76566,
+      "tick": 4503,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 2,
+          "rejected": 12,
+          "credit_after": 937,
+          "fills": [],
+          "state_sha": "a50db1c449f0bd5f5008aec6e6d14546f0a96f8cf3263d234d330cbd5d49321d",
+          "changed_fields": 0
+        },
+        {
+          "round": 2,
+          "accepted": 2,
+          "rejected": 12,
+          "credit_after": 874,
+          "fills": [],
+          "state_sha": "ef2c220a606c7bcbccfcc5b9cabd029236769cde522c915d6497beb36dd7005d",
+          "changed_fields": 0
+        },
+        {
+          "round": 3,
+          "accepted": 2,
+          "rejected": 12,
+          "credit_after": 811,
+          "fills": [],
+          "state_sha": "6e3e52f4339a37abf9ecf926fd0ded55380c6b44819b9e0e8b09adad6c7a67a4",
+          "changed_fields": 0
+        }
+      ],
+      "old": {
+        "kind": "LOAD",
+        "location": 84,
+        "accepted": false,
+        "effect_present": true,
+        "full_projection_match": true
+      },
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 0
+    },
+    {
+      "class": "historical",
+      "unit": 76582,
+      "tick": 4504,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 9,
+          "rejected": 5,
+          "credit_after": 870,
+          "fills": [],
+          "state_sha": "7058b7d5726df9e4d38a56f4eeb8db13bd0b502651b7e34561813e75fb3d6223",
+          "changed_fields": 0
+        },
+        {
+          "round": 2,
+          "accepted": 9,
+          "rejected": 5,
+          "credit_after": 740,
+          "fills": [],
+          "state_sha": "6dc1d388017181811404ee7fb403ddb34c5d1f426f60d29b791e76471e308c26",
+          "changed_fields": 0
+        },
+        {
+          "round": 3,
+          "accepted": 9,
+          "rejected": 5,
+          "credit_after": 610,
+          "fills": [],
+          "state_sha": "6580d973114295616fb17fe1b54c5b43f9c437cdf53836da3b785e7315ea30a0",
+          "changed_fields": 0
+        }
+      ],
+      "old": {
+        "kind": "LOAD",
+        "location": 60,
+        "accepted": false,
+        "effect_present": false,
+        "full_projection_match": false
+      },
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 0
+    },
+    {
+      "class": "historical",
+      "unit": 76583,
+      "tick": 4504,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 9,
+          "rejected": 5,
+          "credit_after": 870,
+          "fills": [],
+          "state_sha": "92cc70deab2b02e2d392b334c6456b4166027775af31fbbd79c9b7ebc8399edd",
+          "changed_fields": 1
+        },
+        {
+          "round": 2,
+          "accepted": 9,
+          "rejected": 5,
+          "credit_after": 740,
+          "fills": [],
+          "state_sha": "155fe2b3b614baad8dcca5b4ff9eded883b2ca0de148bf696b7c5e3398387610",
+          "changed_fields": 0
+        },
+        {
+          "round": 3,
+          "accepted": 9,
+          "rejected": 5,
+          "credit_after": 610,
+          "fills": [],
+          "state_sha": "da82654d367b8cba826fddffebea99a7ca37640577560fbf0f9d265f3d67e390",
+          "changed_fields": 0
+        }
+      ],
+      "old": {
+        "kind": "SET0",
+        "location": 88,
+        "accepted": false,
+        "effect_present": false,
+        "full_projection_match": false
+      },
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 0
+    },
+    {
+      "class": "historical",
+      "unit": 76616,
+      "tick": 4506,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 2,
+          "rejected": 12,
+          "credit_after": 937,
+          "fills": [],
+          "state_sha": "fe223fddc60cd84d32d319442ad8bd8b01897cfbd7c7b56b717278bbb937f2b6",
+          "changed_fields": 1
+        },
+        {
+          "round": 2,
+          "accepted": 2,
+          "rejected": 12,
+          "credit_after": 874,
+          "fills": [],
+          "state_sha": "b9d4f4bc1c40c6f6cdb97d2ff0d38ef8084ec3a5d98d2294ec1c8571c4226a23",
+          "changed_fields": 0
+        },
+        {
+          "round": 3,
+          "accepted": 2,
+          "rejected": 12,
+          "credit_after": 811,
+          "fills": [],
+          "state_sha": "0fd817074ca80f04b01ce37f5edc7af48e08ed51a4f12fa29c3250b8d2522084",
+          "changed_fields": 0
+        }
+      ],
+      "old": {
+        "kind": "READ",
+        "location": 72,
+        "accepted": false,
+        "effect_present": false,
+        "full_projection_match": false
+      },
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 0
+    },
+    {
+      "class": "historical",
+      "unit": 76634,
+      "tick": 4507,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 2,
+          "rejected": 12,
+          "credit_after": 937,
+          "fills": [],
+          "state_sha": "9f26c758c1cfde28f95ef971e430538569ed1faa8a6f29570c8d9dcbfbb174f4",
+          "changed_fields": 1
+        },
+        {
+          "round": 2,
+          "accepted": 2,
+          "rejected": 12,
+          "credit_after": 874,
+          "fills": [],
+          "state_sha": "9e8a8230001859d696b3b2071a52ba36e6a43d04759f038acb08fb8a13a50f3c",
+          "changed_fields": 0
+        },
+        {
+          "round": 3,
+          "accepted": 2,
+          "rejected": 12,
+          "credit_after": 811,
+          "fills": [],
+          "state_sha": "530690f1009a37a2cb9be204c1b50401317d17356e2d23fadc9910cc8c0728ee",
+          "changed_fields": 0
+        }
+      ],
+      "old": {
+        "kind": "READ",
+        "location": 56,
+        "accepted": false,
+        "effect_present": true,
+        "full_projection_match": false
+      },
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 0
+    },
+    {
+      "class": "historical",
+      "unit": 76650,
+      "tick": 4508,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 2,
+          "rejected": 12,
+          "credit_after": 937,
+          "fills": [],
+          "state_sha": "06c257435ad2cd4b395c2dfebc9a1291f12a963bb42f396dd1f23ac6e18bde51",
+          "changed_fields": 1
+        },
+        {
+          "round": 2,
+          "accepted": 2,
+          "rejected": 12,
+          "credit_after": 874,
+          "fills": [],
+          "state_sha": "00a62c3ff1ef22e8aac4245b7055ae6b24121f7eb6dc953f65a57c072bcb063a",
+          "changed_fields": 0
+        },
+        {
+          "round": 3,
+          "accepted": 2,
+          "rejected": 12,
+          "credit_after": 811,
+          "fills": [],
+          "state_sha": "07e1f384ccd5931e4ad0cfdbf23ffc46a4c3feede5551098e6711862efd01b13",
+          "changed_fields": 0
+        }
+      ],
+      "old": {
+        "kind": "READ",
+        "location": 80,
+        "accepted": false,
+        "effect_present": false,
+        "full_projection_match": false
+      },
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 0
+    },
+    {
+      "class": "historical",
+      "unit": 76651,
+      "tick": 4508,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 2,
+          "rejected": 12,
+          "credit_after": 937,
+          "fills": [],
+          "state_sha": "95bd3e4af5da981cece208b1ef0f24c1f67ca9a26a49228969c7406bb6b15c70",
+          "changed_fields": 1
+        },
+        {
+          "round": 2,
+          "accepted": 2,
+          "rejected": 12,
+          "credit_after": 874,
+          "fills": [],
+          "state_sha": "b765e7a62dbda8d70c5d70a561675bf85aae4401716052d9faeeafc75a620d20",
+          "changed_fields": 0
+        },
+        {
+          "round": 3,
+          "accepted": 2,
+          "rejected": 12,
+          "credit_after": 811,
+          "fills": [],
+          "state_sha": "0a3dce26578e347291462b43167b269333a616f223f05917546906e32e44b755",
+          "changed_fields": 0
+        }
+      ],
+      "old": {
+        "kind": "NEXT0",
+        "location": 60,
+        "accepted": false,
+        "effect_present": false,
+        "full_projection_match": false
+      },
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 0
+    },
+    {
+      "class": "historical",
+      "unit": 76668,
+      "tick": 4509,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 5,
+          "rejected": 9,
+          "credit_after": 908,
+          "fills": [],
+          "state_sha": "9487edfcb0e23725b25371061465941e5cd0884627c29cd09efe8d4720d312c2",
+          "changed_fields": 1
+        },
+        {
+          "round": 2,
+          "accepted": 5,
+          "rejected": 9,
+          "credit_after": 816,
+          "fills": [],
+          "state_sha": "a5e53e3bdbc9e3eef7080d80405fe8ab7771e3929250ed0c1893ef69e130e9a6",
+          "changed_fields": 0
+        },
+        {
+          "round": 3,
+          "accepted": 5,
+          "rejected": 9,
+          "credit_after": 724,
+          "fills": [],
+          "state_sha": "9c795e862d43b077f84f62c9817438099e8c0b921d8009decbdbe7b41bec88c8",
+          "changed_fields": 0
+        }
+      ],
+      "old": {
+        "kind": "READ",
+        "location": 64,
+        "accepted": false,
+        "effect_present": false,
+        "full_projection_match": false
+      },
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 0
+    },
+    {
+      "class": "historical",
+      "unit": 76684,
+      "tick": 4510,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 5,
+          "rejected": 9,
+          "credit_after": 908,
+          "fills": [],
+          "state_sha": "db1dc8b8c0ff9bad833e77f0c00e42241d2526c29f54122560eaadadd23cef7c",
+          "changed_fields": 2
+        },
+        {
+          "round": 2,
+          "accepted": 5,
+          "rejected": 9,
+          "credit_after": 816,
+          "fills": [],
+          "state_sha": "fda21590420fe2e7521dbf80512763dd466961464b41be04e1b7752754541117",
+          "changed_fields": 1
+        },
+        {
+          "round": 3,
+          "accepted": 5,
+          "rejected": 9,
+          "credit_after": 724,
+          "fills": [],
+          "state_sha": "7603692884edba182b4e45e8b19af468bf9e97504dc360abc65002aae6825e35",
+          "changed_fields": 0
+        }
+      ],
+      "old": {
+        "kind": "READ",
+        "location": 72,
+        "accepted": true,
+        "effect_present": true,
+        "full_projection_match": false
+      },
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 0
+    },
+    {
+      "class": "historical",
+      "unit": 76685,
+      "tick": 4510,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 5,
+          "rejected": 9,
+          "credit_after": 908,
+          "fills": [],
+          "state_sha": "e2dc0ca2fc43a044cd52ca099b8ce284733431b54ae1b67ef911bb7c2eb657f2",
+          "changed_fields": 1
+        },
+        {
+          "round": 2,
+          "accepted": 5,
+          "rejected": 9,
+          "credit_after": 816,
+          "fills": [],
+          "state_sha": "fda21590420fe2e7521dbf80512763dd466961464b41be04e1b7752754541117",
+          "changed_fields": 0
+        },
+        {
+          "round": 3,
+          "accepted": 5,
+          "rejected": 9,
+          "credit_after": 724,
+          "fills": [],
+          "state_sha": "7603692884edba182b4e45e8b19af468bf9e97504dc360abc65002aae6825e35",
+          "changed_fields": 0
+        }
+      ],
+      "old": {
+        "kind": "READ",
+        "location": 68,
+        "accepted": false,
+        "effect_present": true,
+        "full_projection_match": false
+      },
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 0
+    },
+    {
+      "class": "historical",
+      "unit": 76702,
+      "tick": 4511,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 5,
+          "rejected": 9,
+          "credit_after": 908,
+          "fills": [],
+          "state_sha": "e0d9cd97ce160317626b06dd80e2a3496af43e894fbcd30f97b73f80a65ab4f2",
+          "changed_fields": 2
+        },
+        {
+          "round": 2,
+          "accepted": 5,
+          "rejected": 9,
+          "credit_after": 816,
+          "fills": [],
+          "state_sha": "280367646d95af9cf690c6383de514c3fad78bfbcb433b8261901d34b76edc97",
+          "changed_fields": 1
+        },
+        {
+          "round": 3,
+          "accepted": 5,
+          "rejected": 9,
+          "credit_after": 724,
+          "fills": [],
+          "state_sha": "b4777685c7d3f6071cca2070ec51e18dead2f78c1fb0853be0a4bb3de4cfb285",
+          "changed_fields": 0
+        }
+      ],
+      "old": {
+        "kind": "READ",
+        "location": 72,
+        "accepted": false,
+        "effect_present": false,
+        "full_projection_match": false
+      },
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 0
+    },
+    {
+      "class": "W11",
+      "unit": 695077,
+      "tick": 40886,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 3,
+          "rejected": 0,
+          "credit_after": 932,
+          "fills": [
+            [
+              0,
+              29,
+              0
+            ]
+          ],
+          "state_sha": "1aab66a1d3d86db3664b866a8914957b705eb9dbe0faffce9204e868bfde2e03",
+          "changed_fields": 2
+        },
+        {
+          "round": 2,
+          "accepted": 3,
+          "rejected": 0,
+          "credit_after": 864,
+          "fills": [],
+          "state_sha": "d7b2cf165c84edb58c792490a35c53c4bf97a7479a6985d99d08556ffdceb4e8",
+          "changed_fields": 1
+        },
+        {
+          "round": 3,
+          "accepted": 3,
+          "rejected": 0,
+          "credit_after": 796,
+          "fills": [],
+          "state_sha": "a1a16475dfbbce90eb7568cbd10bcfeb007a205ed3955c0a72df783229fcbc67",
+          "changed_fields": 0
+        }
+      ],
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 1
+    },
+    {
+      "class": "W11",
+      "unit": 696216,
+      "tick": 40953,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 3,
+          "rejected": 0,
+          "credit_after": 932,
+          "fills": [
+            [
+              0,
+              29,
+              0
+            ]
+          ],
+          "state_sha": "a85776e118ca78752c2d46d2c14f457ab57619bf8e6c1458edd555f62d9cf53c",
+          "changed_fields": 1
+        },
+        {
+          "round": 2,
+          "accepted": 3,
+          "rejected": 0,
+          "credit_after": 864,
+          "fills": [],
+          "state_sha": "8360cc2845cc99f9ceb4072e542f53134d430c6f98b62d924d3bdbe5be0ff5a1",
+          "changed_fields": 0
+        },
+        {
+          "round": 3,
+          "accepted": 3,
+          "rejected": 0,
+          "credit_after": 796,
+          "fills": [],
+          "state_sha": "4fae06a2f4e6890b6600a1b05925ada62b84aca7930a9ee511c79927fa65f522",
+          "changed_fields": 0
+        }
+      ],
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 1
+    },
+    {
+      "class": "W11",
+      "unit": 696454,
+      "tick": 40967,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 3,
+          "rejected": 0,
+          "credit_after": 932,
+          "fills": [
+            [
+              0,
+              29,
+              0
+            ]
+          ],
+          "state_sha": "7708a103a637cb8d46d30e4796dd7c950ce8729d734cc23a86dd98e0e95a4b64",
+          "changed_fields": 2
+        },
+        {
+          "round": 2,
+          "accepted": 3,
+          "rejected": 0,
+          "credit_after": 864,
+          "fills": [],
+          "state_sha": "7362a8371947be56aca5a94c739b7f45725b28da2bb36302a7552a841e306d2e",
+          "changed_fields": 1
+        },
+        {
+          "round": 3,
+          "accepted": 3,
+          "rejected": 0,
+          "credit_after": 796,
+          "fills": [],
+          "state_sha": "e2ec557ab25854f6bf508bf56e1eb4ebe607706ce108a7689f0b90ef6b96809d",
+          "changed_fields": 0
+        }
+      ],
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 1
+    },
+    {
+      "class": "W11",
+      "unit": 696777,
+      "tick": 40986,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 3,
+          "rejected": 0,
+          "credit_after": 932,
+          "fills": [
+            [
+              0,
+              29,
+              0
+            ]
+          ],
+          "state_sha": "8d437adf500c1522929b7ce0ffd6e862424c1930731df17d16005fa3531de51a",
+          "changed_fields": 1
+        },
+        {
+          "round": 2,
+          "accepted": 3,
+          "rejected": 0,
+          "credit_after": 864,
+          "fills": [],
+          "state_sha": "9077bd5d482ac34d4506ce732576f2cdf97d97f922b7f4f25fe74ef08450d81b",
+          "changed_fields": 0
+        },
+        {
+          "round": 3,
+          "accepted": 3,
+          "rejected": 0,
+          "credit_after": 796,
+          "fills": [],
+          "state_sha": "71e68a86a6e2e70ceb068b2923d89afd12daae8f94283d00207a8c4f7487fc6f",
+          "changed_fields": 0
+        }
+      ],
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 1
+    },
+    {
+      "class": "W11",
+      "unit": 698069,
+      "tick": 41062,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 3,
+          "rejected": 0,
+          "credit_after": 932,
+          "fills": [
+            [
+              0,
+              29,
+              0
+            ]
+          ],
+          "state_sha": "3f59d03a8df3541da73388faf7d45b03e59929905e78a3ce7ded021e05231054",
+          "changed_fields": 3
+        },
+        {
+          "round": 2,
+          "accepted": 3,
+          "rejected": 0,
+          "credit_after": 864,
+          "fills": [],
+          "state_sha": "74f715be0295db4688896f551547bc1b218398dd996172298be97a8e1bce5da2",
+          "changed_fields": 3
+        },
+        {
+          "round": 3,
+          "accepted": 3,
+          "rejected": 0,
+          "credit_after": 796,
+          "fills": [],
+          "state_sha": "ffa7b4c4e152ce0ebb730d4aed9eca58a2930cc9e7f6aeb67193bba52f534a4f",
+          "changed_fields": 3
+        }
+      ],
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 1
+    },
+    {
+      "class": "W11",
+      "unit": 699684,
+      "tick": 41157,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 3,
+          "rejected": 0,
+          "credit_after": 927,
+          "fills": [
+            [
+              0,
+              29,
+              0
+            ]
+          ],
+          "state_sha": "7b4357010adf0403fbbf144bf556c30bf18d38f37511e38cf3018c39ef9edaa0",
+          "changed_fields": 1
+        },
+        {
+          "round": 2,
+          "accepted": 3,
+          "rejected": 0,
+          "credit_after": 854,
+          "fills": [],
+          "state_sha": "bdbdd81bcf55b200a43b8cb231f8d7a29276f122b20aff18c5b2a76cde1cdb17",
+          "changed_fields": 0
+        },
+        {
+          "round": 3,
+          "accepted": 3,
+          "rejected": 0,
+          "credit_after": 781,
+          "fills": [],
+          "state_sha": "c4c2e19e65a19bddfe07e3220e992ae48964d810c9b3700e0e55626fc63c83aa",
+          "changed_fields": 0
+        }
+      ],
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 1
+    },
+    {
+      "class": "W11",
+      "unit": 700041,
+      "tick": 41178,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 3,
+          "rejected": 0,
+          "credit_after": 927,
+          "fills": [
+            [
+              0,
+              29,
+              0
+            ]
+          ],
+          "state_sha": "96f0273a23acc36cc44d9b09d39d851e967fc09158061c7563c4da8bd98ba70a",
+          "changed_fields": 2
+        },
+        {
+          "round": 2,
+          "accepted": 3,
+          "rejected": 0,
+          "credit_after": 854,
+          "fills": [],
+          "state_sha": "36c5c0c4a8aca05557302e3532ca59574bf6762f76cb3eb17dd64e42c1ed0fee",
+          "changed_fields": 1
+        },
+        {
+          "round": 3,
+          "accepted": 3,
+          "rejected": 0,
+          "credit_after": 781,
+          "fills": [],
+          "state_sha": "290fc05212df6d04ee1b6d17f6ff42e6e61cc1caeee5ba3f5164ec4206f81a79",
+          "changed_fields": 0
+        }
+      ],
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 1
+    },
+    {
+      "class": "W11",
+      "unit": 701894,
+      "tick": 41287,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 2,
+          "rejected": 0,
+          "credit_after": 937,
+          "fills": [
+            [
+              0,
+              29,
+              0
+            ]
+          ],
+          "state_sha": "e0c552bd706f099da52c79be060dd36da29d5a56abfb01c0c96aad48c25a218c",
+          "changed_fields": 1
+        },
+        {
+          "round": 2,
+          "accepted": 2,
+          "rejected": 0,
+          "credit_after": 874,
+          "fills": [],
+          "state_sha": "7924bcfd1dbe9a17e8d7de8514de4892a57bce711a697791675ada4499856e1c",
+          "changed_fields": 0
+        },
+        {
+          "round": 3,
+          "accepted": 2,
+          "rejected": 0,
+          "credit_after": 811,
+          "fills": [],
+          "state_sha": "43f64c989dfc37e4b7acff38ee2068f79dc9c738b4ccdb89c8b098b0c7f3739b",
+          "changed_fields": 0
+        }
+      ],
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 1
+    },
+    {
+      "class": "W11",
+      "unit": 703492,
+      "tick": 41381,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 2,
+          "rejected": 0,
+          "credit_after": 937,
+          "fills": [
+            [
+              0,
+              29,
+              0
+            ]
+          ],
+          "state_sha": "970d7b9bb4f9554398c5b76847932dd48a8b916fd1cc56e923e9c84dbb46abe7",
+          "changed_fields": 1
+        },
+        {
+          "round": 2,
+          "accepted": 2,
+          "rejected": 0,
+          "credit_after": 874,
+          "fills": [],
+          "state_sha": "c24e88f5da5d9cf9bd05452dcb282569e01906e0e91bb4cba7ae5c3de6f14dee",
+          "changed_fields": 0
+        },
+        {
+          "round": 3,
+          "accepted": 2,
+          "rejected": 0,
+          "credit_after": 811,
+          "fills": [],
+          "state_sha": "fa9756c26f541cb6bb430da05f618f1a3a1a1dd0f4ef99b1b9cf6c05cc223559",
+          "changed_fields": 0
+        }
+      ],
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 1
+    },
+    {
+      "class": "W11",
+      "unit": 704665,
+      "tick": 41450,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 1,
+          "rejected": 0,
+          "credit_after": 952,
+          "fills": [
+            [
+              0,
+              29,
+              0
+            ]
+          ],
+          "state_sha": "a1df20ed155f935bcf624e97386192ddfab368697063c5a155e10dd6aafdefce",
+          "changed_fields": 1
+        },
+        {
+          "round": 2,
+          "accepted": 1,
+          "rejected": 0,
+          "credit_after": 904,
+          "fills": [],
+          "state_sha": "c73896933546b78720434aab7750072396980760a6d69bdb959d9368393e2965",
+          "changed_fields": 0
+        },
+        {
+          "round": 3,
+          "accepted": 1,
+          "rejected": 0,
+          "credit_after": 856,
+          "fills": [],
+          "state_sha": "faac8a9799e4f1685013584b188fb23a2efed345ffa4dbdc568e336d696505b1",
+          "changed_fields": 0
+        }
+      ],
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 1
+    },
+    {
+      "class": "W11",
+      "unit": 704903,
+      "tick": 41464,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 1,
+          "rejected": 0,
+          "credit_after": 952,
+          "fills": [
+            [
+              0,
+              29,
+              0
+            ]
+          ],
+          "state_sha": "d34db1ea8eb65080a0c6b307947e6ff73852b54dff168b52183e49e345b41d33",
+          "changed_fields": 1
+        },
+        {
+          "round": 2,
+          "accepted": 1,
+          "rejected": 0,
+          "credit_after": 904,
+          "fills": [],
+          "state_sha": "8643d85ac6c5861edfdba9d0f663e01b5d80de78b5954e137a6f1a2d7933c36c",
+          "changed_fields": 0
+        },
+        {
+          "round": 3,
+          "accepted": 1,
+          "rejected": 0,
+          "credit_after": 856,
+          "fills": [],
+          "state_sha": "d66c7025d90bc1dc5db9da60cc3bc808a4ce8168216204c193f1098fff2fce93",
+          "changed_fields": 0
+        }
+      ],
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 1
+    },
+    {
+      "class": "W11",
+      "unit": 705532,
+      "tick": 41501,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 1,
+          "rejected": 0,
+          "credit_after": 952,
+          "fills": [
+            [
+              0,
+              29,
+              0
+            ]
+          ],
+          "state_sha": "0ce2c0af43a6f99072d03ff10b35b289e16295aa727dad9ba0496ed1580640cb",
+          "changed_fields": 1
+        },
+        {
+          "round": 2,
+          "accepted": 1,
+          "rejected": 0,
+          "credit_after": 904,
+          "fills": [],
+          "state_sha": "22fe6075c3416b6d1e84b91ac0a2993ffe1285ba66003ecb77a2c08b80ca2010",
+          "changed_fields": 0
+        },
+        {
+          "round": 3,
+          "accepted": 1,
+          "rejected": 0,
+          "credit_after": 856,
+          "fills": [],
+          "state_sha": "4f2431c5b9070f2ec8c187ec3afa5da34ffac9bf14bf38749eebdc0315998f68",
+          "changed_fields": 0
+        }
+      ],
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 1
+    },
+    {
+      "class": "W11",
+      "unit": 707198,
+      "tick": 41599,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 1,
+          "rejected": 0,
+          "credit_after": 952,
+          "fills": [
+            [
+              0,
+              29,
+              0
+            ]
+          ],
+          "state_sha": "0abaebfc8b5f342476bfc099668a21fd4b70817f3ff3f85b4b31b4c597cd4a26",
+          "changed_fields": 1
+        },
+        {
+          "round": 2,
+          "accepted": 1,
+          "rejected": 0,
+          "credit_after": 904,
+          "fills": [],
+          "state_sha": "8e9b752bb725a3b2674ecd2202742548999be9511f66916639d20c1b517e7b57",
+          "changed_fields": 0
+        },
+        {
+          "round": 3,
+          "accepted": 1,
+          "rejected": 0,
+          "credit_after": 856,
+          "fills": [],
+          "state_sha": "b1fcf6743b5d061b966def37061f55787341d84c6de909bcf6a31ba91c73ee26",
+          "changed_fields": 0
+        }
+      ],
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 1
+    },
+    {
+      "class": "W11",
+      "unit": 709221,
+      "tick": 41718,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 2,
+          "rejected": 0,
+          "credit_after": 942,
+          "fills": [
+            [
+              0,
+              29,
+              0
+            ]
+          ],
+          "state_sha": "b243954a78a4e37fc6acdd3b690a16f63dfd412d3363b9c67453d535672fc055",
+          "changed_fields": 2
+        },
+        {
+          "round": 2,
+          "accepted": 2,
+          "rejected": 0,
+          "credit_after": 884,
+          "fills": [],
+          "state_sha": "2638d82bd3ee118b25721fffc54cffca355a6db4b570b983576b2e1daba64b60",
+          "changed_fields": 1
+        },
+        {
+          "round": 3,
+          "accepted": 2,
+          "rejected": 0,
+          "credit_after": 826,
+          "fills": [],
+          "state_sha": "12b5e2b9aed2391a6f692a50021b9463548feb3f19c3c685438d65cf6d402a9c",
+          "changed_fields": 0
+        }
+      ],
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 1
+    },
+    {
+      "class": "W11",
+      "unit": 714338,
+      "tick": 42019,
+      "rounds": [
+        {
+          "round": 1,
+          "accepted": 2,
+          "rejected": 0,
+          "credit_after": 942,
+          "fills": [
+            [
+              0,
+              29,
+              0
+            ]
+          ],
+          "state_sha": "cd4bb6d8f2638534e421c42d7c021012213251a6a5d4512dd6a8264f70f1efe7",
+          "changed_fields": 2
+        },
+        {
+          "round": 2,
+          "accepted": 2,
+          "rejected": 0,
+          "credit_after": 884,
+          "fills": [],
+          "state_sha": "7b08d1da52ce103ed6853e925e82d80e6c93435ecc417e4a0fcb124bc644251c",
+          "changed_fields": 1
+        },
+        {
+          "round": 3,
+          "accepted": 2,
+          "rejected": 0,
+          "credit_after": 826,
+          "fills": [],
+          "state_sha": "b0c40e5e81e54297edbfae0fccbc14edd5ad3ef0bf782dad1a4c1b47b813a432",
+          "changed_fields": 0
+        }
+      ],
+      "final_pending_nonhole": 1,
+      "new_pending_cells": 1
+    }
+  ],
+  "ledger_sha256_uncompressed": "595d3f81937a33a0852dcdcb9dd00674fa45de99e9999b83b3e2c6a819b5dfb9",
+  "boundary": "R1 bounded strictly synchronous data projection; unsupported lifecycle, control, INPUT/GATE, actual physical costs, complete state and autonomous natural runs are excluded. Explicit engineering interventions."
+}

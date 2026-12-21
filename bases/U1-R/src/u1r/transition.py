@@ -3,7 +3,7 @@ from dataclasses import dataclass
 from .state import S, E, C, GRANT
 from .physics import input_one, age_one, gate_one
 from .relations import derive, _compose_derived
-from .resources import work_cost
+from .resources import work_cost, arithmetic_usage
 
 @dataclass(frozen=True)
 class Trace:
@@ -36,12 +36,23 @@ def physical(w):
         if e is not None:gates.append(tuple(e))
     return rows,token,active,occ,after_input,tuple(releases),tuple(gates)
 
-def prepare(w,reverse=False):
+def prepare(w,reverse=False,*,dependencies=None):
     rows,token,active,occ,after_input,releases,gates=physical(w)
     windows=range(48 if w.profile=='compat' else 0,92,4)
-    rels=tuple(r for j in active for k in windows if (r:=derive(rows,j,k,w.tick,occ,active)) is not None)
+    if dependencies is None:
+        rels=tuple(r for j in active for k in windows if (r:=derive(rows,j,k,w.tick,occ,active)) is not None)
+    else:
+        found=[]
+        for j in active:
+            for k in windows:
+                audit={}
+                r=derive(rows,j,k,w.tick,occ,active,audit=audit)
+                dependencies.append(audit)
+                if r is not None:found.append(r)
+        rels=tuple(found)
     if reverse:rels=tuple(reversed(rels))
     cost=work_cost(active,occ,token,windows)
+    arithmetic_usage(active,token,releases)
     return rows,token,active,occ,after_input,releases,gates,rels,cost
 
 def evolve(w,reverse=False):
@@ -57,10 +68,16 @@ def advance_state(w,reverse=False):
 
 FIXED_HISTORY_COST=2*C*102
 
-def evolve_history(w,reverse=False,*,record=True):
+def evolve_history(w,reverse=False,*,record=True,dependencies=None,consumed_trial=False):
     """G1 physical transition using exactly the same preparation and composition."""
     b=w.base; t=b.tick
-    X,token,active,occ,after_input,releases,gates,rels,base_cost=prepare(b,reverse)
+    if consumed_trial and dependencies is None:dependencies=[]
+    if dependencies is None:
+        X,token,active,occ,after_input,releases,gates,rels,base_cost=prepare(b,reverse)
+    else:
+        X,token,active,occ,after_input,releases,gates,rels,base_cost=prepare(b,reverse,dependencies=dependencies)
+    if consumed_trial:
+        actual={(d['actor'],d['address']):d['consumed'] for d in dependencies}
     compare_cost=sum(1+len(r.reads) for r in rels)
     delta={(j,k):(h,x) for j in range(C) for k,(h,x) in enumerate(zip(w.history[j],X[j])) if h!=x}
     support=[];eligible=[]
@@ -71,7 +88,7 @@ def evolve_history(w,reverse=False,*,record=True):
     else:
         cost=base_cost+FIXED_HISTORY_COST+compare_cost
         for r in rels:
-            reads={k for k,_ in r.reads}|{(r.actor,E)}
+            reads={k for k,_ in (actual[r.actor,r.address] if consumed_trial else r.reads)}|{(r.actor,E)}
             keys=reads.intersection(delta)
             decision=bool(r.writes and keys)
             if record:

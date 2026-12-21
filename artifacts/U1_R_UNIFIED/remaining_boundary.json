@@ -1,0 +1,20 @@
+{
+  "boundary": "Trusted process and local single-writer fixture; not runtime attestation or natural-run authorization.",
+  "checks": {
+    "after_import_source_change_rejected": 2,
+    "bad_replay_input_rejected": 6,
+    "durable_valid_roundtrip": 1,
+    "invalid_base_factory_rejected": 4,
+    "invalid_composition_boundary_rejected": 6,
+    "invalid_publish_rejected": 8,
+    "invalid_raw_receipt_rejected": 4,
+    "invalid_read_rejected": 8,
+    "noncanonical_relation_rejected": 7,
+    "nonregular_read_publish_rejected": 6,
+    "observation_independent_projection": 1,
+    "overflow_replay_rejected": 1
+  },
+  "input_commit": "714baf1cd377062919e4a210046cf117dbf9c347",
+  "law": "101bc01314d51b08cee954f47b501c84d852ac47b326701c2164598da1d8c485",
+  "status": "BOUNDED_BOUNDARY_AUDIT_PASS"
+}

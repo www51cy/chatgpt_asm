@@ -27,6 +27,8 @@ R0、R1、G0、G0A、G1 的现行独立目录、兼容导入和旧专用测试�
 python -I bases/U1-R/tests/verify_repair.py
 python -I bases/U1-R/tests/verify_closure.py
 python -I bases/U1-R/tests/verify_boundary_audit.py
+python -I bases/U1-R/tests/verify_remaining.py
+python -I bases/U1-R/tests/verify_q_stream.py
 ```
 
 当前包在不存在旧源码的独立临时根实际恢复并回归320/320拍；原G0/G1各320拍、历史重置320及合法回置46复现，原统一归档回归结果逐字节一致。历史统一窗口20个终点仍无LIVE，不能把整合当科学突破。
@@ -40,3 +42,5 @@ D01—D09 为现有设计约束，遵从仓库[CURRENT](../../CURRENT.md)与[AGE
 [缺陷修复与待裁决清单](../../artifacts/U1_R_UNIFIED/REPAIR_REVIEW.md) · [实际修复验收](../../artifacts/U1_R_UNIFIED/repair_result.json)。修复不改变合法态固定物理，未闭合问题明确OPEN；原始历史清单按其登记提交复核。
 
 [清理后源码边界复审与保留问题](../../artifacts/U1_R_UNIFIED/BOUNDARY_AUDIT.md)：v2收据按确切源身份复算，不跨版本直接确认；v1状态与事件保持。
+
+[B01—B09 实际构造与验收](../../artifacts/U1_R_UNIFIED/REMAINING_RESULT.md)：真实GATE执行D04 SHA48既有算术ROM；continuity.iter_generate为逐条未确认收据流；journal.py仅外部本地独立确认/存储协调器，不是物理机器，未获自然运行授权。

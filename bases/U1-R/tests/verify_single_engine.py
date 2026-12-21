@@ -62,7 +62,7 @@ def run():
     # No R0/R1, G0 world.py, G0A or G1 source is installed in this root.
     with tempfile.TemporaryDirectory(prefix='u1r-canonical-') as tmp:
         isolated=pathlib.Path(tmp)
-        for original in sorted((SRC/'u1r').glob('*.py'))+[P/'verify_single_engine.py',folder/'world.jsonl.gz',folder/'SHA256SUMS',ROOT/'artifacts/D09_I08_ORIGIN144/unified/candidate/D04_MICROPROGRAM_CONTRACT.json']:
+        for original in sorted((SRC/'u1r').glob('*.py'))+[P/'verify_single_engine.py',folder/'world.jsonl.gz',folder/'SHA256SUMS',ROOT/'artifacts/D09_I08_ORIGIN144/unified/candidate/D04_MICROPROGRAM_CONTRACT.json',ROOT/'design/D04_SHA48_MICROPROGRAM.json']:
             dst=isolated/original.relative_to(ROOT)
             dst.parent.mkdir(parents=True,exist_ok=True)
             shutil.copyfile(original,dst)

@@ -53,6 +53,7 @@ def open_context(world,expected_root,expected_law):
     return Context(expected_root,digest(world.base.tape),expected_law,world.base.profile)
 
 def _state(w,ctx):
+    if type(w) is not World or w.base.profile!=ctx.profile:raise ValueError("state profile differs from context")
     b=w.base
     return digest((ctx.identity(),b.rows,b.tick,b.cursor,b.credit,w.history))
 
@@ -98,15 +99,37 @@ def replay(root,expected_root,expected_law,records,expected_head):
     if head!=expected_head:raise ValueError('unconfirmed head')
     return w
 
-def generate(root,expected_root,expected_law,count):
-    """Engineering-only bounded replay; returns *unconfirmed* receipts and evidence."""
+def _generation_context(root,expected_root,expected_law,count):
     if type(root) is not World or type(count) is not int or count<0 or count>min(len(root.base.tape)-root.base.cursor,2**64-1-root.base.tick):raise ValueError('invalid replay length')
-    ctx=open_context(root,expected_root,expected_law)
-    w=root;head=ctx.identity();records=[];events=[]
+    return open_context(root,expected_root,expected_law)
+
+def _iter_context(root,ctx,count):
+    w=root;head=ctx.identity()
     for _ in range(count):
-        w,rec,evt=_record(w,ctx,head)
-        records.append(rec);events.append(evt);head=digest(rec)
+        w,rec,evt=_record(w,ctx,head);head=digest(rec)
+        yield w,rec,evt,head
+
+def iter_generate(root,expected_root,expected_law,count):
+    """Bounded-state engineering iterator; each yielded record is unconfirmed."""
+    ctx=_generation_context(root,expected_root,expected_law,count)
+    yield from _iter_context(root,ctx,count)
+
+def generate(root,expected_root,expected_law,count):
+    """Compatibility collector; prefer iter_generate for long engineering runs."""
+    ctx=_generation_context(root,expected_root,expected_law,count)
+    w=root;head=ctx.identity();records=[];events=[]
+    for w,rec,evt,head in _iter_context(root,ctx,count):
+        records.append(rec);events.append(evt)
     return w,records,events,head
+
+def component_ids():
+    """Distinct source identities; not proof that changes preserve a law."""
+    full=physics_id()
+    pins=dict(_LOADED_CORE_PINS)
+    physical=('state.py','physics.py','relations.py','resources.py','transition.py','sha48_microprogram','microprogram')
+    return {'transition_sources':digest([(k,pins[k]) for k in physical]),
+            'observer_source':pins['observe.py'],'receipt_adapter_source':_LOADED_ADAPTER_PIN,
+            'entry_source':pins['__init__.py'],'v2_implementation':full}
 
 def _read_regular(path):
     # Refuse non-regular objects before reading; O_NOFOLLOW/O_NONBLOCK also

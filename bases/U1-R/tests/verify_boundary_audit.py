@@ -76,7 +76,7 @@ def run():
     for target in ('transition.py','continuity.py'):
         with tempfile.TemporaryDirectory() as td:
             root=pathlib.Path(td)
-            for path in [*sorted((SRC/'u1r').glob('*.py')),ph.MICRO]:
+            for path in [*sorted((SRC/'u1r').glob('*.py')),ph.MICRO,ph.SHA_MICRO]:
                 to=root/path.relative_to(ROOT);to.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(path,to)
             code=f"""import sys,pathlib
 sys.path.insert(0,{str(root/SRC.relative_to(ROOT))!r})

@@ -92,6 +92,7 @@ def run():
         root=pathlib.Path(tmp)
         for p in (SRC/'u1r').glob('*.py'):
             dest=root/p.relative_to(ROOT);dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(p,dest)
+        sha_dest=root/ph.SHA_MICRO.relative_to(ROOT);sha_dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ph.SHA_MICRO,sha_dest)
         dest=root/ph.MICRO.relative_to(ROOT);dest.parent.mkdir(parents=True,exist_ok=True)
         raw=ph.MICRO.read_bytes();dest.write_bytes(raw+b' ')
         proc=subprocess.run([sys.executable,'-O','-I','-c',f'import sys;sys.path.insert(0,{str(root/SRC.relative_to(ROOT))!r});import u1r'],capture_output=True,text=True)

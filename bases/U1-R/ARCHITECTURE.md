@@ -5,11 +5,12 @@
 |现行模块|真实职责|
 |---|---|
 |[state.py](src/u1r/state.py)|基础材料、控制、资源、输入边界及完整有效历史，合法域与检查点|
-|[physics.py](src/u1r/physics.py)|继承D04固定宽字符微程序、AGE、SHA门写|
+|[physics.py](src/u1r/physics.py)|继承D04固定宽字符微程序、AGE、实际SHA48算术ROM门写|
 |[relations.py](src/u1r/relations.py)|继承R0关系推导、R1同快照原子组合|
 |[resources.py](src/u1r/resources.py)|原有限抽象信用包络|
 |[transition.py](src/u1r/transition.py)|唯一当前G1实际转移、共享准备及历史守卫；G0历史回归函数同一模块|
 |[observe.py](src/u1r/observe.py)|事件投影；不反馈物理|
+|[journal.py](src/u1r/journal.py)|外部D05本地SQLite双确认/段归档/回收/恢复原型，不反馈物理|
 |[continuity.py](src/u1r/continuity.py)|外部锚定的紧凑工程接续与持久化；不反馈物理|
 |[__init__.py](src/u1r/__init__.py)|唯一当前整机公开入口|
 

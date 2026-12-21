@@ -12,11 +12,24 @@ class Rel:
     reads:tuple
     writes:tuple
 
-def derive(rows,j,k,t,occupied,active):
+def derive(rows,j,k,t,occupied,active,*,audit=None):
     if type(j) is not int or not 0<=j<C or type(k) is not int or k not in range(0,92,4):raise ValueError("invalid actor or material window")
-    if j not in active or rows[j][S]!=2:return None
-    reads={};w={}
-    def get(a,b):v=rows[a][b];reads[a,b]=v;return v
+    reads={};w={};consumed={} if audit is not None else None;guards=[] if audit is not None else None
+    def get(a,b):
+        v=rows[a][b];reads[a,b]=v
+        if audit is not None:consumed[a,b]=v
+        return v
+    def guard(name,key,value):
+        if audit is not None:guards.append((name,key,value))
+        return value
+    def done(r,reason):
+        if audit is not None:
+            audit.update(actor=j,address=k,reason=reason,consumed=tuple(sorted(consumed.items())),
+                         old_only=tuple(sorted((key,v) for key,v in reads.items() if key not in consumed)),
+                         guards=tuple(guards),writes=tuple(sorted(w.items())))
+        return r
+    if not guard('active',j,j in active):return done(None,'inactive')
+    if get(j,S)!=2:return done(None,'not-live')
     def put(a,b,v):w[a,b]=v
     def cell(a,b):return get(a,M+b)
     def addr(a,begin,mod):return sum(cell(a,begin+i)*3**i for i in range(5))%mod
@@ -25,21 +38,21 @@ def derive(rows,j,k,t,occupied,active):
         return i if h&1 and i<C and get(i,E)==h>>9 and get(i,S)!=0 else None
     get(j,S)
     word=tuple(cell(j,i) for i in range(k,k+4))
-    if 3 in word:return None
+    if 3 in word:return done(None,"hole-word")
     op=3*word[0]+word[1];arg=3*word[2]+word[3]
     if op in (1,2):
         i=j;p=get(j,P0);reg=R0
         if op==2 and arg%2==0:
             i=child()
-            if i is None:return None
+            if i is None:return done(None,"child-unavailable")
         status=get(i,S)
         if status<2:
-            if not (op==2 and arg%2==0 and status==1 and get(i,PARENT)==handle(j,get(j,E))):return None
+            if not (op==2 and arg%2==0 and status==1 and get(i,PARENT)==handle(j,get(j,E))):return done(None,"target-guard")
         old=cell(i,p)
         if op==1:kind='READ';put(j,reg,old)
         else:
             kind='WRITE';v=get(j,reg)
-            if v==3:return None
+            if v==3:return done(None,"hole-supply")
             put(i,M+p,v)
             if status==3 and p>=48 and old!=v:put(i,S,2);put(i,FAULT,0)
     elif op==3:
@@ -55,19 +68,19 @@ def derive(rows,j,k,t,occupied,active):
                 for b,v in enumerate(free(get(j,E))):put(j,b,v)
         elif op==4:
             if s<2:
-                if s!=1 or get(i,PARENT)!=handle(j,get(j,E)) or any(cell(i,b)==3 for b in range(92)):return None
-                put(i,S,2);put(i,BORN,t)
+                if s!=1 or get(i,PARENT)!=handle(j,get(j,E)) or any(cell(i,b)==3 for b in range(92)):return done(None,"seal-guard")
+                put(i,S,2);put(i,BORN,guard("tick",0,t))
         elif s!=1:
             for n in range(C):
-                if n in occupied or get(n,S)!=0 or get(n,E)==MAX_EPOCH:continue
+                if guard("occupied",n,n in occupied) or get(n,S)!=0 or get(n,E)==MAX_EPOCH:continue
                 e=get(n,E)+1
-                new=list(free(e));new[S]=1;new[PARENT]=handle(j,get(j,E));new[BORN]=t
+                new=list(free(e));new[S]=1;new[PARENT]=handle(j,get(j,E));new[BORN]=guard("tick",0,t)
                 for b,v in enumerate(new):put(n,b,v)
                 put(j,CHILD,handle(n,e));break
-    else:return None # BRANCH/JUMP require replacement, never silently emulate PC
+    else:return done(None,"unsupported-control") # BRANCH/JUMP require replacement, never silently emulate PC
     for a,b in w:
-        if (a,b) not in reads:get(a,b)
-    return Rel(j,k,word,kind,tuple(sorted(reads.items())),tuple(sorted(w.items())))
+        if (a,b) not in reads:reads[a,b]=rows[a][b]
+    return done(Rel(j,k,word,kind,tuple(sorted(reads.items())),tuple(sorted(w.items()))),"offered" if w else "empty-write")
 
 def _exact_relation(r):
     # Python equality allows bool/float aliases for integers. Source identity

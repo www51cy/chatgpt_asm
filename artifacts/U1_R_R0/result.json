@@ -1,0 +1,617 @@
+{
+  "status": "FINITE_ENGINEERING_ONLY",
+  "raw_segments": 20,
+  "raw_rows": 5440,
+  "historical_projection": {
+    "observed_writes": 1266,
+    "changed_payload_exact": 273,
+    "content_change": 265,
+    "program_change": 8,
+    "source_word_changed": 1,
+    "same_value_without_full_payload": 993,
+    "binding_changes": 101,
+    "binding_signature_ambiguities": 4,
+    "binding_signature_min_errors": 4,
+    "single_intervening_unchanged": 214
+  },
+  "data_replay": {
+    "READ": 38,
+    "LOAD": 16,
+    "WRITE": 16,
+    "firstfill": 2,
+    "NEXT0": 6,
+    "guard_rejections": 7,
+    "ZERO0": 1,
+    "SET0": 5,
+    "program_change": 2
+  },
+  "examples": {
+    "READ": 5998,
+    "LOAD": 6151,
+    "firstfill": 6219,
+    "WRITE": 6219,
+    "NEXT0": 6236,
+    "ZERO0": 38230,
+    "SET0": 75121,
+    "program_change": 75716
+  },
+  "negative_controls": 328,
+  "budget_rejections": 82,
+  "historical_firstfill_rounds": [
+    {
+      "unit": 6219,
+      "target": 1,
+      "cell": 0,
+      "value": 2,
+      "old_actual_firstfill_preserved": false,
+      "offered": 5,
+      "chosen": 0
+    },
+    {
+      "unit": 38179,
+      "target": 2,
+      "cell": 0,
+      "value": 0,
+      "old_actual_firstfill_preserved": false,
+      "offered": 14,
+      "chosen": 0
+    }
+  ],
+  "historical_firstfill_preserved": 0,
+  "material_withdrawal_arms": [
+    {
+      "unit": 704665,
+      "source_address": 56,
+      "word": [
+        0,
+        2,
+        2,
+        0
+      ],
+      "target": 29,
+      "factual": 0,
+      "withdrawn": 3,
+      "restored": 0
+    },
+    {
+      "unit": 704903,
+      "source_address": 56,
+      "word": [
+        0,
+        2,
+        2,
+        0
+      ],
+      "target": 29,
+      "factual": 0,
+      "withdrawn": 3,
+      "restored": 0
+    },
+    {
+      "unit": 705532,
+      "source_address": 56,
+      "word": [
+        0,
+        2,
+        2,
+        0
+      ],
+      "target": 29,
+      "factual": 0,
+      "withdrawn": 3,
+      "restored": 0
+    },
+    {
+      "unit": 707198,
+      "source_address": 56,
+      "word": [
+        0,
+        2,
+        2,
+        0
+      ],
+      "target": 29,
+      "factual": 0,
+      "withdrawn": 3,
+      "restored": 0
+    }
+  ],
+  "material_withdrawal_loss": 4,
+  "conflicting_pairs_rejected": 23,
+  "compatible_pairs_commute": 2,
+  "W11_cuts": 15,
+  "W11_singleton_firstfill_cuts": 15,
+  "W11_isolated_firstfill_cuts": 4,
+  "W11_arms": [
+    {
+      "unit": 695077,
+      "tick": 40886,
+      "offered": 3,
+      "types": {
+        "READ": 2,
+        "WRITE": 1
+      },
+      "isolated_count": 0,
+      "actual_child_filled": 0,
+      "isolated_child_filled": 0,
+      "singleton_firstfill": [
+        {
+          "location": 76,
+          "word": [
+            0,
+            2,
+            2,
+            2
+          ],
+          "cells": [
+            29
+          ],
+          "values": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "unit": 696216,
+      "tick": 40953,
+      "offered": 3,
+      "types": {
+        "READ": 2,
+        "WRITE": 1
+      },
+      "isolated_count": 0,
+      "actual_child_filled": 0,
+      "isolated_child_filled": 0,
+      "singleton_firstfill": [
+        {
+          "location": 76,
+          "word": [
+            0,
+            2,
+            2,
+            2
+          ],
+          "cells": [
+            29
+          ],
+          "values": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "unit": 696454,
+      "tick": 40967,
+      "offered": 3,
+      "types": {
+        "READ": 2,
+        "WRITE": 1
+      },
+      "isolated_count": 0,
+      "actual_child_filled": 0,
+      "isolated_child_filled": 0,
+      "singleton_firstfill": [
+        {
+          "location": 76,
+          "word": [
+            0,
+            2,
+            2,
+            2
+          ],
+          "cells": [
+            29
+          ],
+          "values": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "unit": 696777,
+      "tick": 40986,
+      "offered": 3,
+      "types": {
+        "READ": 1,
+        "WRITE": 2
+      },
+      "isolated_count": 0,
+      "actual_child_filled": 0,
+      "isolated_child_filled": 0,
+      "singleton_firstfill": [
+        {
+          "location": 76,
+          "word": [
+            0,
+            2,
+            2,
+            2
+          ],
+          "cells": [
+            29
+          ],
+          "values": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "unit": 698069,
+      "tick": 41062,
+      "offered": 3,
+      "types": {
+        "READ": 1,
+        "WRITE": 2
+      },
+      "isolated_count": 0,
+      "actual_child_filled": 0,
+      "isolated_child_filled": 0,
+      "singleton_firstfill": [
+        {
+          "location": 76,
+          "word": [
+            0,
+            2,
+            2,
+            2
+          ],
+          "cells": [
+            29
+          ],
+          "values": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "unit": 699684,
+      "tick": 41157,
+      "offered": 3,
+      "types": {
+        "READ": 1,
+        "WRITE": 2
+      },
+      "isolated_count": 0,
+      "actual_child_filled": 0,
+      "isolated_child_filled": 0,
+      "singleton_firstfill": [
+        {
+          "location": 56,
+          "word": [
+            0,
+            2,
+            2,
+            0
+          ],
+          "cells": [
+            29
+          ],
+          "values": [
+            0
+          ]
+        },
+        {
+          "location": 76,
+          "word": [
+            0,
+            2,
+            2,
+            2
+          ],
+          "cells": [
+            29
+          ],
+          "values": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "unit": 700041,
+      "tick": 41178,
+      "offered": 3,
+      "types": {
+        "READ": 1,
+        "WRITE": 2
+      },
+      "isolated_count": 0,
+      "actual_child_filled": 0,
+      "isolated_child_filled": 0,
+      "singleton_firstfill": [
+        {
+          "location": 56,
+          "word": [
+            0,
+            2,
+            2,
+            0
+          ],
+          "cells": [
+            29
+          ],
+          "values": [
+            0
+          ]
+        },
+        {
+          "location": 76,
+          "word": [
+            0,
+            2,
+            2,
+            2
+          ],
+          "cells": [
+            29
+          ],
+          "values": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "unit": 701894,
+      "tick": 41287,
+      "offered": 2,
+      "types": {
+        "WRITE": 2
+      },
+      "isolated_count": 0,
+      "actual_child_filled": 0,
+      "isolated_child_filled": 0,
+      "singleton_firstfill": [
+        {
+          "location": 56,
+          "word": [
+            0,
+            2,
+            2,
+            0
+          ],
+          "cells": [
+            29
+          ],
+          "values": [
+            0
+          ]
+        },
+        {
+          "location": 76,
+          "word": [
+            0,
+            2,
+            2,
+            2
+          ],
+          "cells": [
+            29
+          ],
+          "values": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "unit": 703492,
+      "tick": 41381,
+      "offered": 2,
+      "types": {
+        "WRITE": 2
+      },
+      "isolated_count": 0,
+      "actual_child_filled": 0,
+      "isolated_child_filled": 0,
+      "singleton_firstfill": [
+        {
+          "location": 56,
+          "word": [
+            0,
+            2,
+            2,
+            0
+          ],
+          "cells": [
+            29
+          ],
+          "values": [
+            0
+          ]
+        },
+        {
+          "location": 76,
+          "word": [
+            0,
+            2,
+            2,
+            2
+          ],
+          "cells": [
+            29
+          ],
+          "values": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "unit": 704665,
+      "tick": 41450,
+      "offered": 1,
+      "types": {
+        "WRITE": 1
+      },
+      "isolated_count": 1,
+      "actual_child_filled": 0,
+      "isolated_child_filled": 1,
+      "singleton_firstfill": [
+        {
+          "location": 56,
+          "word": [
+            0,
+            2,
+            2,
+            0
+          ],
+          "cells": [
+            29
+          ],
+          "values": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "unit": 704903,
+      "tick": 41464,
+      "offered": 1,
+      "types": {
+        "WRITE": 1
+      },
+      "isolated_count": 1,
+      "actual_child_filled": 0,
+      "isolated_child_filled": 1,
+      "singleton_firstfill": [
+        {
+          "location": 56,
+          "word": [
+            0,
+            2,
+            2,
+            0
+          ],
+          "cells": [
+            29
+          ],
+          "values": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "unit": 705532,
+      "tick": 41501,
+      "offered": 1,
+      "types": {
+        "WRITE": 1
+      },
+      "isolated_count": 1,
+      "actual_child_filled": 0,
+      "isolated_child_filled": 1,
+      "singleton_firstfill": [
+        {
+          "location": 56,
+          "word": [
+            0,
+            2,
+            2,
+            0
+          ],
+          "cells": [
+            29
+          ],
+          "values": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "unit": 707198,
+      "tick": 41599,
+      "offered": 1,
+      "types": {
+        "WRITE": 1
+      },
+      "isolated_count": 1,
+      "actual_child_filled": 0,
+      "isolated_child_filled": 1,
+      "singleton_firstfill": [
+        {
+          "location": 56,
+          "word": [
+            0,
+            2,
+            2,
+            0
+          ],
+          "cells": [
+            29
+          ],
+          "values": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "unit": 709221,
+      "tick": 41718,
+      "offered": 2,
+      "types": {
+        "WRITE": 1,
+        "READ": 1
+      },
+      "isolated_count": 0,
+      "actual_child_filled": 0,
+      "isolated_child_filled": 0,
+      "singleton_firstfill": [
+        {
+          "location": 56,
+          "word": [
+            0,
+            2,
+            2,
+            0
+          ],
+          "cells": [
+            29
+          ],
+          "values": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "unit": 714338,
+      "tick": 42019,
+      "offered": 2,
+      "types": {
+        "WRITE": 1,
+        "READ": 1
+      },
+      "isolated_count": 0,
+      "actual_child_filled": 0,
+      "isolated_child_filled": 0,
+      "singleton_firstfill": [
+        {
+          "location": 56,
+          "word": [
+            0,
+            2,
+            2,
+            0
+          ],
+          "cells": [
+            29
+          ],
+          "values": [
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "boundary": "R0 data-path projection only, no PC in candidate, observed selector for singleton replay, abstract credit; complete physical state, lifecycle, INPUT/GATE, control and autonomous scheduling not implemented; matched engineering projection not new natural evolution."
+}

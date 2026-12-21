@@ -1,0 +1,9 @@
+# G0 实施物理（工程候选，不冻结）
+
+代码权威：[src/world.py](src/world.py)。状态由三个有限槽、时钟、固定输入带/游标、候选profile、剩余工程信用组成。每槽有epoch、FREE/PENDING/LIVE/STOPPED、p0/p1、r0/r1、父子代际句柄、fault、92格材料、born_tick。HOLE=3不是第三种材料之外的可执行第四值。合法态要求FREE规范、LIVE/STOPPED无HOLE、PENDING具互指有效所有者；时钟、句柄、地址及值有界。
+
+固定一拍：冻结active/occupied快照 → 宽字符INPUT → AGE释放 → SHA GATE → 材料关系推导 → 同快照组合与Q约束 → 提交时钟/游标。输入解释固定D04 1283条微操作，固定blob 5776cf95941466cc0756a1f049eb2acc02afcfea；保留实际48格内容输入、SHA-256门写、程序区实际变化恢复执行、40000拍TTL以及到期父体与其pending子体联合释放。正常缺输入ABSENT与有限带结束EOF分离；EOF不执行新拍。GATE输入仍仅48格。已出生子体不随父体释放。
+
+两固定profile：compat扫描48..91的11个对齐四格字；unified扫描0..91的23字；每个LIVE槽按同一快照推导，均无PC，非固定关系图。保留共同p0/r0和代际槽边界作为当前继承脚手架，不宣称统一全物理已经成立。BRANCH/JUMP未实现，不假装为原操作。ALLOC按有限可用槽，SEAL必须完整待生材料，HALT继承历史停止/释放功能；不指定目标UID或词保护。
+
+每拍抽象信用上界53248；工程计费为2048+32C+6144|active|+512|occupied|+2048|active|（非ABSENT项）+256C×窗口数，超额拒绝。不是D04微程序逐指令成本等价或资源守恒完整证明；不据此授权自然计算。

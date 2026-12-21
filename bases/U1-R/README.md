@@ -18,6 +18,10 @@
 - 固定97个真实历史切点×3轮实际291轮；旧首填2/2保持，W11首填15/15，撤除全来源集合15/15消失；实际6219前像跨三轮填0/1/2格并有前轮供值及地址回置因果。仍仅44/82旧真实数据关系获准整批提交，W11三轮仅1格，不接受整机竞争规则。
 - [R1预注册](../../artifacts/U1_R_R1/HANDOFF.md) · [实际裁决](../../artifacts/U1_R_R1/RESULT.md) · [实算结果](../../artifacts/U1_R_R1/result.json)。R0原报告和README摘要绑定历史提交907ee1dd，R0源码与原证据保持。
 
+## G0A 整体架构（同物理的执行分解）
+
+[整体架构权威入口](ARCHITECTURE.md)明确固定物理、动态世界与内生组织三个不同层面，目标架构与实际已实现G0A分开。实际运行入口 [src/g0a](src/g0a/__init__.py)，分离state、physics、relations、resources、transition、observe；原G0单文件继续保留精确参考。320/320每拍状态和事件复现；原G0三个证据逐字节相同，320/320关闭/重复观察及篡改输出的状态非干扰检验。不是新物理、未形成持久关系世界。 [实际结果](../../artifacts/U1_R_ARCH0/RESULT.md)。
+
 ## G0 整机实际构造与验收
 
 - [继承](INHERITANCE.md) · [物理](PHYSICS.md) · [数学](MATHEMATICS.md) · [结构](ARCHITECTURE.md) · [验收](ACCEPTANCE.md) · [证据](evidence/README.md)。

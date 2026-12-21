@@ -1,9 +1,34 @@
-# U1-R 整体架构：固定物理、可变材料、内生加工组织
+# U1-R 整体架构：唯一当前整机，继承迭代
 
-**北极星不变。** U1-R不是人工搭建一个关系网，也不是取消PC后把所有内容解释为程序。它是一个有限开放材料世界，研究有效加工组织能否在固定元法则下由历史形成、保持、使用、重组并促成后继组织形成。L567/U1/I08为原有冻结对照。
+**当前唯一源码权威： [src/u1r/](src/u1r/__init__.py)。** 没有第二套当前机器实现。公共入口 `u1r.World / u1r.step / u1r.advance_state`，G1/v1 完整世界及 G0/v1 基础状态格式保持。
 
-## 当前统一工程入口
-[src/u1r.py](src/u1r.py) 的 World/step/advance_state 为唯一当前入口，保持G1/v1检查点及固定物理。G0A与G1历史回归入口分别调用同一个 [transition.prepare](src/g0a/transition.py)（原INPUT/AGE/GATE/derive/work_cost），并共享compose；G1差分守卫与状态提交在evolve_history，观察在observe_history，均无观察反馈。原G0/R0/R1源不动；G0A/G1变更前源码、原清单与原账本按固定旧HEAD引用。实际各320拍完整原件回归、40/40各自分段恢复，历史干预复现；[整合验收](../../artifacts/U1_R_UNIFIED/RESULT.md)。以下G0A/G1描述保留历史结构及物理语义；不表示两个独立当前整机权威。设计D02/D03/D04/D05/D09仍约束统一入口，非全设计验收。
+|现行模块|真实职责|
+|---|---|
+|[state.py](src/u1r/state.py)|基础材料、控制、资源、输入边界及完整有效历史，合法域与检查点|
+|[physics.py](src/u1r/physics.py)|继承D04固定宽字符微程序、AGE、SHA门写|
+|[relations.py](src/u1r/relations.py)|继承R0关系推导、R1同快照原子组合|
+|[resources.py](src/u1r/resources.py)|原有限抽象信用包络|
+|[transition.py](src/u1r/transition.py)|唯一当前G1实际转移、共享准备及历史守卫；G0历史回归函数同一模块|
+|[observe.py](src/u1r/observe.py)|事件投影；不反馈物理|
+|[__init__.py](src/u1r/__init__.py)|唯一当前整机公开入口|
+
+```mermaid
+flowchart TD
+    W[完整机器状态 W=B,H]
+    P[INPUT AGE GATE]
+    R[材料关系推导]
+    H[历史差分激活]
+    C[关系组合和资源守卫]
+    N[完整合法后态 W']
+    O[只读观察]
+    W --> P --> R --> H --> C --> N
+    N -->|下一拍| W
+    N -.-> O
+```
+
+原g0a六模块仅是当前模块的同一对象别名；g1.World/transition/advance_state 与当前API对象相同。R0/R1/G0参考源不在当前依赖闭包。源包在无旧机源码的独立临时根320/320完整事件、后态、恢复真实回归，上一轮640拍与366次因果干预结果逐字节复现。[实际收口结果](../../artifacts/U1_R_UNIFIED/SINGLE_ENGINE_RESULT.md)。
+
+下列分阶段结构说明为历史语义、事实及目标约束；旧实现的精确原件见 [e2de1d6c](https://github.com/www51cy/chatgpt_asm/tree/e2de1d6ca7f308988f61663782810b0b135d5e3a/bases/U1-R)。它们不是并行的当前整机，也不允许各自发展。
 
 ## 1. 三种结构不可混同
 
@@ -40,7 +65,7 @@ flowchart TD
 
 下一代核心要求：统一材料表达、可因历史改变的激活/目标/供值条件、真实的消费与再生成、有限资源与边界。有效组织身份以实际加工贡献和可反证的未来作用认定，不提前指定“个体”。不以保留U1槽/PC或移除它们本身作为科学终点。
 
-## 3. G0A 目前真正可执行的结构
+## 3. G0A 历史可执行结构（现已纳入统一源码包）
 
 G0原实现为单文件 [src/world.py](src/world.py)，保留为精确历史参考。G0A是它的同法则结构分解，不引入新机制。实际调用入口 [src/g0a/__init__.py](src/g0a/__init__.py)；唯一新实现的边界状态转换为 transition.evolve，观测从已完成转换产生，不反向决定动力学。
 
@@ -84,7 +109,7 @@ G0A World(profile,rows,tick,tape,cursor,credit)。rows 仍由固定三槽组成�
 
 冻结原活动与占用集合 → INPUT → AGE → GATE → 从实际材料和共享绑定推导关系集 → 固定信用上界 → 同快照写值竞争拒绝/合并，Q守卫 → 下一合法边界、游标及时钟。只有边界提交结果进入下一拍，Trace/观察不进入状态。EOF与ABSENT不同；前者不进行新拍，后者允许无输入加工。见[物理](PHYSICS.md)和[数学](MATHEMATICS.md)。
 
-## 4. G1 动态历史进入真实机器（实际实现，不是目标架构完成）
+## 4. G1 动态历史进入真实机器（现已纳入统一源码包）
 
 G1在G0A上新增有限实际历史H，完整机器状态(World,H)，其中H是上一拍关系推导之前的槽状态，初始工程前像H=当前槽投影。H不是观察历史，不从外部注入关系图。当前X经原固定INPUT/AGE/GATE得到，已记账读支撑U(r)含来源槽epoch；只允许真实非空写关系且U(r)与差分字段集合有交集时进入组合。提交后H'=X。由此实际前轮加工改变下一次成立条件。完整状态检查点含H，未增加独立持久关系身份；保持原共享p0/r0、固定三槽和词窗口。([源码](src/g1/__init__.py))
 

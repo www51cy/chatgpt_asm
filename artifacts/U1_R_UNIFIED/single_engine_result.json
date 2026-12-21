@@ -1,0 +1,68 @@
+{
+  "boundary": "Same physical law and checkpoint schema; archived engineering replay, no new natural trajectory or scientific stage.",
+  "canonical_modules": [
+    "u1r",
+    "u1r.observe",
+    "u1r.physics",
+    "u1r.relations",
+    "u1r.resources",
+    "u1r.state",
+    "u1r.transition"
+  ],
+  "canonical_source_sha256": {
+    "bases/U1-R/src/u1r/__init__.py": "6af2f9d00d80955f1a23b05d53ee494d939df6d53e4de939db4a7328a75bbda8",
+    "bases/U1-R/src/u1r/observe.py": "c73005d39f8c7ae691df4ca720eb6de71d75ad47c0aa506c95b8486a0f2c6bda",
+    "bases/U1-R/src/u1r/physics.py": "e43aaa4db445dc463035cb0c59da5ffa47c5cfecad9cc2fe814cf4a9ccb2e345",
+    "bases/U1-R/src/u1r/relations.py": "0b7c29bc08e2c8d2449c2f05c92f96d2bb3d9b73c0d65907ccd8b79bdfa4e890",
+    "bases/U1-R/src/u1r/resources.py": "3904a8dc01fe4934427d32bcf94a61b1473556ede8ede2fdb0eea1e2ff4f17f1",
+    "bases/U1-R/src/u1r/state.py": "0fa93a39f332492aa33d15a08b921ec50edfa79c4b4ea166cdb85bbf0fae9f82",
+    "bases/U1-R/src/u1r/transition.py": "78c1ed12f6ac9965b83142b98a344fbd42a34e67f132e5dd9afeed93a9c754b8"
+  },
+  "cold_current_exact_ticks": 320,
+  "cold_current_restore_ticks": 320,
+  "cold_current_windows": 40,
+  "current_entry": "u1r.step",
+  "input_commit": "e2de1d6ca7f308988f61663782810b0b135d5e3a",
+  "isolated_without_legacy_source": {
+    "modules": [
+      "u1r",
+      "u1r.observe",
+      "u1r.physics",
+      "u1r.relations",
+      "u1r.resources",
+      "u1r.state",
+      "u1r.transition"
+    ],
+    "restore": 320,
+    "ticks": 320,
+    "windows": 40
+  },
+  "legacy_g0_api_identity": 3,
+  "legacy_g1_api_identity": 3,
+  "legacy_imports_during_canonical_replay": [],
+  "legacy_module_identity_aliases": 6,
+  "prior_regression_counts": {
+    "G0_EOF": 40,
+    "G0_exact": 320,
+    "G0_observation": 320,
+    "G0_restore": 320,
+    "G0_reverse": 320,
+    "G0_single_preparation": 320,
+    "G0_split": 40,
+    "G1_EOF": 40,
+    "G1_exact": 320,
+    "G1_observation": 320,
+    "G1_restore": 320,
+    "G1_reverse": 320,
+    "G1_single_preparation": 320,
+    "G1_split": 40,
+    "authenticated_initial_boundaries": 40,
+    "history_reset_exact": 320,
+    "invalid_history": 40,
+    "mutable_history": 40,
+    "prior_intervention_exact": 46
+  },
+  "prior_regression_result_byte_identical": true,
+  "prior_regression_result_sha256": "a9bd6e81eed4c19dd36a82c2cfb1418f8abc5e3505bd0f3b22eb25f9b2af823d",
+  "status": "BOUNDED_SINGLE_ENGINE_PASS"
+}

@@ -18,3 +18,6 @@
 
 ## 实际执行与接续
 已完成原位整合的限定回归；见 [RESULT.md](RESULT.md)、[result.json](result.json)、[验收器](../../bases/U1-R/tests/verify_unified.py)。G0/G1 320/320各自全态和事件等同；观察非干扰、复算恢复、历史因果原件保持。独立D待审，统一窗口无LIVE反证未解除，9b/10未通过。后继从现有u1r.step发展D02/P08、D03/M09、D04真实绑定身份与消费闭合，不能另造候选平台或启动新自然历史；旧工程回归是基线。
+
+## 委方单一工程迭代裁决及实际收口
+继承 e2de1d6c：当前唯一源码包为 [src/u1r](../../bases/U1-R/src/u1r/__init__.py)。原 g0a/g1 只兼容，R0/R1/G0仅历史参考。冷启动及物理隔离旧源码的真实回归各320拍全状态事件吻合；原640拍和366因果回归结果逐字节复现。见 [收口结果](SINGLE_ENGINE_RESULT.md)、[实际JSON](single_engine_result.json)、[验收器](../../bases/U1-R/tests/verify_single_engine.py)。以后直接在当前包内继承迭代，不建立平行当前候选；仍遵守固定自然实验身份及独立审计要求。下一构造义务不变。

@@ -1,5 +1,7 @@
 # G0 实施物理（工程候选，不冻结）
 
+**当前统一工程说明：** 以下为G0时期原有设计/验收依据，非并行机器权威。现行唯一实现为 [src/u1r](src/u1r/__init__.py)，继承原G1有效历史。历史原件可在固定提交 e2de1d6c 回查；当前整合及实证见 [单一整机验收](../../artifacts/U1_R_UNIFIED/SINGLE_ENGINE_RESULT.md)。
+
 代码权威：[src/world.py](src/world.py)。状态由三个有限槽、时钟、固定输入带/游标、候选profile、剩余工程信用组成。每槽有epoch、FREE/PENDING/LIVE/STOPPED、p0/p1、r0/r1、父子代际句柄、fault、92格材料、born_tick。HOLE=3不是第三种材料之外的可执行第四值。合法态要求FREE规范、LIVE/STOPPED无HOLE、PENDING具互指有效所有者；时钟、句柄、地址及值有界。
 
 固定一拍：冻结active/occupied快照 → 宽字符INPUT → AGE释放 → SHA GATE → 材料关系推导 → 同快照组合与Q约束 → 提交时钟/游标。输入解释固定D04 1283条微操作，固定blob 5776cf95941466cc0756a1f049eb2acc02afcfea；保留实际48格内容输入、SHA-256门写、程序区实际变化恢复执行、40000拍TTL以及到期父体与其pending子体联合释放。正常缺输入ABSENT与有限带结束EOF分离；EOF不执行新拍。GATE输入仍仅48格。已出生子体不随父体释放。

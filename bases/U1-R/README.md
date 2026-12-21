@@ -23,7 +23,7 @@
 从仓库根执行：
 
 ```sh
-python -I bases/U1-R/tests/verify_single_engine.py
+python -I bases/U1-R/tests/verify_repair.py
 ```
 
 当前包在不存在旧源码的独立临时根实际恢复并回归320/320拍；原G0/G1各320拍、历史重置320及合法回置46复现，上轮结果逐字节一致。历史统一窗口20个终点仍无LIVE，不能把整合当科学突破。
@@ -31,3 +31,7 @@ python -I bases/U1-R/tests/verify_single_engine.py
 ## 迭代约束
 
 D01—D09 为现有设计约束，遵从仓库[CURRENT](../../CURRENT.md)与[AGENTS](../../AGENTS.md)。新能力直接在当前src/u1r构造并保持已验证能力；每个自然试验必须事先冻结实际版本、输入、状态及资源，不跨版本拼历史。下一构造是实际绑定身份与激活/消费闭合；不以指定UID/HALT/地址保护、改TTL、扩大资源或预装组织代替。9a有界，9b/10未通过，独立D待审。
+
+## 当前源码审查
+
+[缺陷修复与待裁决清单](../../artifacts/U1_R_UNIFIED/REPAIR_REVIEW.md) · [实际修复验收](../../artifacts/U1_R_UNIFIED/repair_result.json)。修复不改变合法态固定物理，未闭合问题明确OPEN；原始历史清单按其登记提交复核。

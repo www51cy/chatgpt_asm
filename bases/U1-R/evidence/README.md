@@ -8,3 +8,8 @@
 - [G0实际结果](../../../artifacts/U1_R_G0/result.json) · [AGE释放实证](../../../artifacts/U1_R_G0/age_boundary.json) · [逐拍账本](../../../artifacts/U1_R_G0/world.jsonl.gz) · [复算命令和裁决](../../../artifacts/U1_R_G0/RESULT.md) · [SHA](../../../artifacts/U1_R_G0/SHA256SUMS)
 
 - [G1预注册](../../../artifacts/U1_R_G1/HANDOFF.md) · [实际计算](../../../artifacts/U1_R_G1/result.json) · [裁决及复算](../../../artifacts/U1_R_G1/RESULT.md) · [真实账本含干预](../../../artifacts/U1_R_G1/world.jsonl.gz) · [SHA](../../../artifacts/U1_R_G1/SHA256SUMS)
+
+- [统一整机收口](../../../artifacts/U1_R_UNIFIED/SINGLE_ENGINE_RESULT.md) · [单一工程实际回归](../../../artifacts/U1_R_UNIFIED/single_engine_result.json) · [历史原SHA](../../../artifacts/U1_R_UNIFIED/SINGLE_ENGINE_SHA256SUMS)
+- [现行源码修复及待裁决](../../../artifacts/U1_R_UNIFIED/REPAIR_REVIEW.md) · [实际修复回归](../../../artifacts/U1_R_UNIFIED/repair_result.json) · [宿主基准](../../../artifacts/U1_R_UNIFIED/repair_benchmark.json) · [修复版本SHA](../../../artifacts/U1_R_UNIFIED/REPAIR_SHA256SUMS)
+
+历史源码SHA必须在对应冻结提交核验；现行修复不覆盖旧manifest或旧实验结果。

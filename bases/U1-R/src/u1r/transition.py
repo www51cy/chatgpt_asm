@@ -1,6 +1,6 @@
 """Shared G0/G1 state-transition authority; no observation dependency."""
 from dataclasses import dataclass
-from .state import World, S, E, C, GRANT
+from .state import S, E, C, GRANT
 from .physics import input_one, age_one, gate_one
 from .relations import derive, compose
 from .resources import work_cost
@@ -48,7 +48,7 @@ def evolve(w,reverse=False):
     rows,token,active,occ,after_input,releases,gates,rels,cost=prepare(w,reverse)
     pre_rel=rows
     rows,accepted,conflict,status=compose(rows,rels,w.tick)
-    after=World(w.profile,rows,w.tick+1,w.tape,w.cursor+1,GRANT-cost)
+    after=w._successor(rows,GRANT-cost)
     return after,Trace(token,active,occ,after_input,tuple(releases),tuple(gates),pre_rel,rels,accepted,conflict,status,cost)
 
 def advance_state(w,reverse=False):
@@ -77,6 +77,6 @@ def evolve_history(w,reverse=False):
             support.append((r.actor,r.address,causes,decision))
             if decision:eligible.append(r)
         rows,accepted,conflict,status=compose(X,eligible,t)
-    after=type(w)(World(b.profile,rows,t+1,b.tape,b.cursor+1,GRANT-cost),X)
+    after=type(w)(b._successor(rows,GRANT-cost),X)
     trace=Trace(token,active,occ,after_input,releases,gates,X,rels,accepted,conflict,status,cost)
     return after,trace,base_cost,compare_cost,delta,tuple(support),tuple(eligible)

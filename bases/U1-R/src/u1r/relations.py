@@ -1,7 +1,7 @@
 """Transient G0 material relations and atomic snapshot composition. No persistent relation network."""
 from dataclasses import dataclass
 from collections import defaultdict
-from .state import C, E, S, P0, R0, PARENT, CHILD, FAULT, M, BORN, MAX_EPOCH, handle, free, patch, legal
+from .state import C, E, S, P0, R0, PARENT, CHILD, FAULT, M, BORN, MAX_EPOCH, handle, free, patch, legal, field_key
 
 @dataclass(frozen=True)
 class Rel:
@@ -13,6 +13,7 @@ class Rel:
     writes:tuple
 
 def derive(rows,j,k,t,occupied,active):
+    if type(j) is not int or not 0<=j<C or type(k) is not int or k not in range(0,92,4):raise ValueError("invalid actor or material window")
     if j not in active or rows[j][S]!=2:return None
     reads={};w={}
     def get(a,b):v=rows[a][b];reads[a,b]=v;return v
@@ -72,14 +73,17 @@ def compose(rows,rels,t):
     rels=tuple(sorted(rels,key=lambda r:(r.actor,r.address)))
     values=defaultdict(set)
     for r in rels:
-        for k,v in r.reads:assert rows[k[0]][k[1]]==v
-        for k,v in r.writes:values[k].add(v)
+        for k,v in r.reads:
+            if not field_key(k) or type(v) is not int or rows[k[0]][k[1]]!=v:raise ValueError('invalid or stale relation read')
+        for k,v in r.writes:
+            if not field_key(k) or type(v) is not int:raise ValueError('invalid relation write')
+            values[k].add(v)
     conflict={k for k,v in values.items() if len(v)>1}
     accepted=tuple(r for r in rels if not any(k in conflict for k,v in r.writes))
     union={}
     for r in accepted:
         for k,v in r.writes:
-            if k in union:assert union[k]==v
+            if k in union and union[k]!=v:raise ValueError('incompatible accepted writes')
             union[k]=v
     result=patch(rows,union)
     if not legal(result,t):return rows,(),tuple(sorted(conflict)),'Q_REJECT'

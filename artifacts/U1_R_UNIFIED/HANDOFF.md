@@ -21,3 +21,6 @@
 
 ## 委方单一工程迭代裁决及实际收口
 继承 e2de1d6c：当前唯一源码包为 [src/u1r](../../bases/U1-R/src/u1r/__init__.py)。原 g0a/g1 只兼容，R0/R1/G0仅历史参考。冷启动及物理隔离旧源码的真实回归各320拍全状态事件吻合；原640拍和366因果回归结果逐字节复现。见 [收口结果](SINGLE_ENGINE_RESULT.md)、[实际JSON](single_engine_result.json)、[验收器](../../bases/U1-R/tests/verify_single_engine.py)。以后直接在当前包内继承迭代，不建立平行当前候选；仍遵守固定自然实验身份及独立审计要求。下一构造义务不变。
+
+## 当前源码审查及修复
+输入d226a16c；现行U1-R完成确定缺陷F01—F10修复，原640回归拍及366因果回归全部原样保持、548输入对照、隔离运行与非法约束负控通过；继承结果见 [REPAIR_REVIEW.md](REPAIR_REVIEW.md)、[repair_result.json](repair_result.json)。Q01—Q12待委方裁决，未改变合法态固定物理或自然运行授权。下一轮优先确认低层关系来源及可信历史界面，然后结合D02/D03/D04推进绑定/消费闭合；不另造机器。

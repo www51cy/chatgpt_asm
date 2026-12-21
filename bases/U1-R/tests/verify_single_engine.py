@@ -1,4 +1,5 @@
 """Cold canonical U1-R import, production dependency closure, archived replay."""
+if not __debug__:raise RuntimeError('acceptance requires enabled assertions; do not use -O')
 import gzip, hashlib, importlib, json, pathlib, subprocess, sys, shutil, tempfile
 P=pathlib.Path(__file__).resolve().parent
 ROOT=P.parents[2]

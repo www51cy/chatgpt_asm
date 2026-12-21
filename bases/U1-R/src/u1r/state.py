@@ -20,10 +20,12 @@ def resolve(rows,h):
     return j if h&1 and j<len(rows) and rows[j][E]==h>>9 and rows[j][S] else None
 
 def legal(rows,t):
-    if len(rows)!=C or type(t)is not int or not 0<=t<2**64:return False
-    for j,r in enumerate(rows):
-        if len(r)!=102 or any(type(x)is not int for x in r):return False
+    # Validate the entire shape before following any cross-slot reference.
+    if type(rows) is not tuple or len(rows)!=C or type(t)is not int or not 0<=t<2**64:return False
+    for r in rows:
+        if type(r) is not tuple or len(r)!=102 or any(type(x)is not int for x in r):return False
         if not (0<=r[E]<=MAX_EPOCH and r[S] in range(4) and all(0<=x<92 for x in r[P0:P1+1]) and all(x in range(4) for x in r[R0:R1+1]) and r[FAULT] in (0,1) and 0<=r[BORN]<=t and all(v in range(4) for v in r[M:BORN])):return False
+    for j,r in enumerate(rows):
         if r[S]==0:
             if r!=free(r[E]):return False
             continue
@@ -38,10 +40,51 @@ def legal(rows,t):
         if k is not None and rows[k][S]==1 and rows[k][PARENT]!=handle(j,r[E]):return False
     return True
 
+def field_key(key):
+    return (type(key) is tuple and len(key)==2 and
+            type(key[0]) is int and 0<=key[0]<C and
+            type(key[1]) is int and 0<=key[1]<=BORN)
+
 def patch(rows,writes):
-    r=[list(x) for x in rows]
-    for (j,k),v in writes.items():r[j][k]=v
-    return tuple(map(tuple,r))
+    # Copy only affected rows; no-op returns the immutable input.
+    changed={}
+    for key,v in writes.items():
+        if not field_key(key) or type(v) is not int:raise ValueError('invalid field write')
+        j,k=key
+        if rows[j][k]==v:continue
+        if j not in changed:changed[j]=list(rows[j])
+        changed[j][k]=v
+    if not changed:return rows
+    return tuple(tuple(changed[j]) if j in changed else r for j,r in enumerate(rows))
+
+def _unique_object(pairs):
+    result={}
+    for k,v in pairs:
+        if k in result:raise ValueError('duplicate checkpoint key')
+        result[k]=v
+    return result
+
+def _checkpoint_image(data):
+    try:
+        if type(data) not in (bytes,str,bytearray):raise ValueError('checkpoint type')
+        doc=json.loads(data,object_pairs_hook=_unique_object)
+        if type(doc) is not dict or set(doc)!= {'image','sha256'}:raise ValueError('checkpoint envelope')
+        img=doc['image']
+        if type(img) is not dict or type(doc['sha256']) is not str or doc['sha256']!=sha256(enc(img)).hexdigest():raise ValueError('checkpoint identity')
+        return img
+    except (TypeError,KeyError,UnicodeError,RecursionError) as e:
+        raise ValueError('invalid checkpoint') from e
+
+def _rows_from_image(rows):
+    if type(rows) is not list or any(type(r) is not list for r in rows):
+        raise ValueError('checkpoint rows')
+    return tuple(map(tuple,rows))
+
+def _checkpoint(img):
+    payload=enc(img)
+    # Exact canonical envelope: keys image then sha256.
+    return b'{"image":'+payload+b',"sha256":"'+sha256(payload).hexdigest().encode()+b'"}'
+
 
 @dataclass(frozen=True)
 class World:
@@ -51,16 +94,32 @@ class World:
     tape:tuple
     cursor:int=0
     credit:int=0
+    def _validate_boundary(self):
+        if type(self.profile) is not str or self.profile not in ('compat','unified') or not legal(self.rows,self.tick) or type(self.cursor)is not int or not 0<=self.cursor<=len(self.tape) or type(self.credit)is not int or not 0<=self.credit<=GRANT:raise ValueError('illegal world')
+
     def __post_init__(self):
-        if self.profile not in ('compat','unified') or not legal(self.rows,self.tick) or type(self.cursor)is not int or not 0<=self.cursor<=len(self.tape) or not all(valid_token(x) for x in self.tape) or type(self.credit)is not int or not 0<=self.credit<=GRANT:raise ValueError('illegal world')
+        if type(self.tape) is not tuple or not all(valid_token(x) for x in self.tape):raise ValueError('illegal input tape')
+        self._validate_boundary()
+
+    def _successor(self,rows,credit):
+        """Internal successor keeps the exact, already validated immutable tape."""
+        result=object.__new__(World)
+        for key,value in (('profile',self.profile),('rows',rows),('tick',self.tick+1),
+                          ('tape',self.tape),('cursor',self.cursor+1),('credit',credit)):
+            object.__setattr__(result,key,value)
+        result._validate_boundary()
+        return result
+
     def image(self):return {'schema':'U1-R-G0/v1','profile':self.profile,'rows':self.rows,'tick':self.tick,'tape':self.tape,'cursor':self.cursor,'credit':self.credit}
     def digest(self):return sha256(enc(self.image())).hexdigest()
-    def checkpoint(self):return enc({'image':self.image(),'sha256':self.digest()})
+    def checkpoint(self):return _checkpoint(self.image())
+    @classmethod
+    def _from_image(cls,s):
+        if type(s) is not dict or set(s)!= {'schema','profile','rows','tick','tape','cursor','credit'} or s['schema']!='U1-R-G0/v1' or type(s['tape']) is not list:raise ValueError('G0 checkpoint image')
+        return cls(s['profile'],_rows_from_image(s['rows']),s['tick'],tuple(s['tape']),s['cursor'],s['credit'])
     @classmethod
     def restore(cls,b):
-        x=json.loads(b);s=x['image']
-        if x['sha256']!=sha256(enc(s)).hexdigest() or s['schema']!='U1-R-G0/v1' or set(s)!=set(('schema','profile','rows','tick','tape','cursor','credit')):raise ValueError('checkpoint identity')
-        return cls(s['profile'],tuple(map(tuple,s['rows'])),s['tick'],tuple(s['tape']),s['cursor'],s['credit'])
+        return cls._from_image(_checkpoint_image(b))
 
 
 @dataclass(frozen=True)
@@ -69,9 +128,7 @@ class HistoryWorld:
     history:tuple
 
     def __post_init__(self):
-        if (not isinstance(self.base,World) or type(self.base.rows) is not tuple or any(type(r) is not tuple for r in self.base.rows)
-            or type(self.base.tape) is not tuple or type(self.history) is not tuple
-            or any(type(r) is not tuple for r in self.history) or not legal(self.history,self.base.tick)):
+        if type(self.base) is not World or not legal(self.history,self.base.tick):
             raise ValueError('illegal G1 history domain')
 
     @classmethod
@@ -82,13 +139,10 @@ class HistoryWorld:
         return {'schema':'U1-R-G1/v1','base':self.base.image(),'history':self.history}
 
     def digest(self):return sha256(enc(self.image())).hexdigest()
-    def checkpoint(self):return enc({'image':self.image(),'sha256':self.digest()})
+    def checkpoint(self):return _checkpoint(self.image())
 
     @classmethod
     def restore(cls,data):
-        x=json.loads(data);img=x['image']
-        if x['sha256']!=sha256(enc(img)).hexdigest() or img['schema']!='U1-R-G1/v1' or set(img)!=set(('schema','base','history')):
-            raise ValueError('G1 checkpoint identity')
-        s=img['base']
-        base=World.restore(enc({'image':s,'sha256':sha256(enc(s)).hexdigest()}))
-        return cls(base,tuple(map(tuple,img['history'])))
+        img=_checkpoint_image(data)
+        if set(img)!= {'schema','base','history'} or img['schema']!='U1-R-G1/v1':raise ValueError('G1 checkpoint image')
+        return cls(World._from_image(img['base']),_rows_from_image(img['history']))

@@ -6,17 +6,21 @@ from .state import ABSENT, TTL, S, M, BORN, CHILD, PARENT, E, FAULT, valid_token
 
 ROOT=Path(__file__).resolve().parents[4]
 MICRO=ROOT/'artifacts/D09_I08_ORIGIN144/unified/candidate/D04_MICROPROGRAM_CONTRACT.json'
-raw=MICRO.read_bytes()
-assert sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='5776cf95941466cc0756a1f049eb2acc02afcfea'
-PROGRAM=json.loads(raw)['input_program']['allocated'];assert len(PROGRAM)==1283
+_raw=MICRO.read_bytes()
+if sha1(b'blob '+str(len(_raw)).encode()+b'\0'+_raw).hexdigest()!='5776cf95941466cc0756a1f049eb2acc02afcfea':raise ValueError('fixed input microprogram identity')
+_program=json.loads(_raw)['input_program']['allocated']
+if len(_program)!=1283:raise ValueError('fixed input microprogram length')
+# Decode immutable operands once instead of inspecting dictionaries on every operation.
+PROGRAM=tuple((op['op'],op.get('dst'),tuple((isinstance(x,dict),x['word'] if isinstance(x,dict) else x) for x in op['args'])) for op in _program)
+del _program,_raw
 
 def widened(cells,token):
     if not valid_token(token):raise ValueError('Unicode scalar/ABSENT')
+    if type(cells) not in (tuple,list) or len(cells)!=48 or any(type(x) is not int or x not in (0,1,2) for x in cells):raise ValueError('input material')
     if token==ABSENT:return tuple(cells)
-    if len(cells)!=48 or any(x not in (0,1,2) for x in cells):raise ValueError('input material')
     a={'old':[0]*48,'snap':[0]*42,'new':[0]*48,'content':list(cells)};reg=[0]*16
-    for op in PROGRAM:
-        k,d=op['op'],op.get('dst');v=[reg[x['word']] if isinstance(x,dict) else x for x in op['args']]
+    for k,d,args in PROGRAM:
+        v=[reg[x] if isreg else x for isreg,x in args]
         if k=='STORE':a[v[0]][v[1]]=v[2];continue
         if k=='LOAD':z=token if v[0]=='input_scalar' else a[v[0]][v[1]]
         elif k=='EQ':z=int(v[0]==v[1])
@@ -33,7 +37,7 @@ def widened(cells,token):
         elif k=='SHR':z=v[0]>>v[1]
         else:raise ValueError(k)
         reg[d]=z&((1<<64)-1)
-    assert all(x in (0,1,2) for x in a['new'])
+    if not all(x in (0,1,2) for x in a['new']):raise ValueError('invalid input output')
     return tuple(a['new'])
 
 def input_one(rows,j,token,active):

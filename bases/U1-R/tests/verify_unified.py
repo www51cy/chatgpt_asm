@@ -1,4 +1,5 @@
 """Recompute the preregistered archived G0/G1 windows; no natural execution."""
+if not __debug__:raise RuntimeError('acceptance requires enabled assertions; do not use -O')
 import collections,gzip,json,pathlib,sys
 from unittest.mock import patch
 import importlib

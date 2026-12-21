@@ -1,0 +1,32 @@
+{
+  "boundary": "synthetic empty state and archived engineering fixture; tracemalloc host allocation, not physical resources",
+  "checks": {
+    "archive_overlap_rejected": 1,
+    "archive_retry_exact": 1,
+    "invalid_head_rejected": 3,
+    "invalid_writer_before_publish_rejected": 1,
+    "long_segment_exact": 512,
+    "noncanonical_filename_rejected": 2,
+    "reclaim_changed_source_rejected": 1,
+    "reclaim_preflight_no_delete": 2,
+    "root_corruption_rejected": 2,
+    "same_writer_recover_resume": 1
+  },
+  "component_ids": {
+    "entry_source": "c359377aab7371acfc99ce37dd5cdca28d90ddfbf7d38600a543c7679633b686",
+    "journal_source": "a6419169ffca61b9d04f25ae46e405ea941c38e3ccc4b6d159beab58af3e55fd",
+    "observer_source": "ff3adbdb87454ca6c39cc388e3f7b37060b46d4fd0b736d73531a17118d377f4",
+    "receipt_adapter_source": "0d34b5eeed9a08110aaf577f36920269387cd26878b455fc0fada7c68c1fe7f6",
+    "transition_sources": "e22b38e921014184b4f5770c59b4d7255733bdabb9f6f10e0d714426531df768",
+    "v2_implementation": "101bc01314d51b08cee954f47b501c84d852ac47b326701c2164598da1d8c485"
+  },
+  "input_commit": "76e8ff735fc0db230fa9e2dd9538a5dae9119f7d",
+  "segment": {
+    "body_sha256": "28b8076b69f87ec19a48dcd2eb4c88d4713c00176a170a3fc3296b6828274c33",
+    "previous_read_peak_bytes": 84094452,
+    "raw_bytes": 1300040,
+    "raw_sha256": "f00cdf02b737031350bfffff9cc2856116609e45b996b007e19065d51d0d3a51",
+    "streamed_read_peak_bytes": 884157,
+    "units": 512
+  }
+}

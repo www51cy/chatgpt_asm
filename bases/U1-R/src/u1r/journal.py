@@ -4,7 +4,7 @@ No natural-run approval; both paths are local prototype storage. Independent
 authority means writer data rollback cannot roll back its separate database
 under this trust assumption, not a deployed independent service or power-loss proof.
 """
-import gzip,json,os,sqlite3,tempfile,stat
+import gzip,json,os,sqlite3,tempfile,stat,io,errno
 from pathlib import Path
 from . import continuity as co
 from .state import enc, World as BaseWorld, _rows_from_image
@@ -13,6 +13,8 @@ MAX_SEGMENT=4352
 MAX_EVENT_BYTES=256*1024 # host I/O policy, not physical credit
 MAX_BYTES=64*1024*1024 # bounded combined receipt/event segment
 MAX_ANCHOR_BYTES=16384
+MAX_INDEX=999999999999
+MAX_LINE_BYTES=MAX_EVENT_BYTES+co._MAX_RECEIPT_BYTES+4
 _JOURNAL_SOURCE=Path(__file__)
 _JOURNAL_ID=co.sha256(_JOURNAL_SOURCE.read_bytes()).hexdigest()
 
@@ -24,8 +26,18 @@ def _sync(folder):
 def _blob(path,max_bytes):
     path=Path(path)
     if not stat.S_ISREG(path.lstat().st_mode):raise ValueError('not regular journal object')
-    with path.open('rb') as f:raw=f.read(max_bytes+1)
-    if len(raw)>max_bytes:raise ValueError('segment exceeds bound')
+    flags=os.O_RDONLY|getattr(os,'O_NOFOLLOW',0)|getattr(os,'O_NONBLOCK',0)|getattr(os,'O_BINARY',0)
+    try:fd=os.open(path,flags)
+    except OSError as e:
+        if e.errno==errno.ELOOP:raise ValueError('not regular journal object') from e
+        raise
+    with os.fdopen(fd,'rb') as f:
+        info=os.fstat(f.fileno())
+        if not stat.S_ISREG(info.st_mode):raise ValueError('not regular journal object')
+        if not 0<=info.st_size<=max_bytes:raise ValueError('segment exceeds bound')
+        # Do not allocate the entire ceiling for a small on-disk object.
+        raw=f.read(info.st_size+1)
+        if len(raw)!=info.st_size or f.read(1):raise ValueError('journal object size changed')
     return raw
 
 def _publish(path,raw):
@@ -67,6 +79,12 @@ def _restore_anchor(raw,root,ctx,u):
     return w
 
 def _unitname(i):return f'{i:012d}.json'
+def _index(name):
+    if len(name)!=17 or not name.endswith('.json') or not name[:12].isascii() or not name[:12].isdigit():
+        raise ValueError('bad unit/event filename')
+    i=int(name[:12])
+    if not 1<=i<=MAX_INDEX:raise ValueError('bad unit/event index')
+    return i
 def _segname(first,last):return f'{first:012d}-{last:012d}'
 
 class Authority:
@@ -79,32 +97,39 @@ class Authority:
         if create:
             fd=os.open(self.path,os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600);os.close(fd)
         elif not self.path.is_file():raise ValueError('authority missing: recovery blocked')
-        self.db=sqlite3.connect(self.path,isolation_level=None)
-        self.db.execute('PRAGMA synchronous=FULL')
-        if create:
-            self.db.executescript('''BEGIN IMMEDIATE;
-              CREATE TABLE metadata(identity TEXT NOT NULL, context TEXT NOT NULL, writer TEXT NOT NULL, journal TEXT NOT NULL);
-              CREATE TABLE units(i INTEGER PRIMARY KEY, digest TEXT NOT NULL, state TEXT NOT NULL);
-              CREATE TABLE anchor(singleton INTEGER PRIMARY KEY CHECK(singleton=0), i INTEGER NOT NULL, image BLOB NOT NULL);
-              CREATE TABLE segments(first INTEGER PRIMARY KEY, last INTEGER UNIQUE NOT NULL, manifest TEXT NOT NULL);
-              COMMIT;''')
-            with self.db:
-                self.db.execute('BEGIN IMMEDIATE')
-                self.db.execute('INSERT INTO metadata VALUES(?,?,?,?)',(identity,self.key,str(self.writer),_JOURNAL_ID))
-                self.db.execute('INSERT INTO units VALUES(0,?,?)',(self.key,co._state(root,self.ctx)))
-                self.db.execute('INSERT INTO anchor VALUES(0,0,?)',(_anchor(root,self.ctx),))
-            _sync(self.path.parent)
-        if self.db.execute('SELECT identity,context,writer,journal FROM metadata').fetchall()!=[(identity,self.key,str(self.writer),_JOURNAL_ID)]:
-            raise ValueError('authority identity mismatch')
-        self.head()
+        # Existing authority must never silently become a new empty database.
+        self.db=sqlite3.connect(self.path.as_uri()+'?mode=rw',uri=True,isolation_level=None)
+        try:
+            self.db.execute('PRAGMA synchronous=FULL')
+            if create:
+                self.db.executescript('''BEGIN IMMEDIATE;
+                  CREATE TABLE metadata(identity TEXT NOT NULL, context TEXT NOT NULL, writer TEXT NOT NULL, journal TEXT NOT NULL);
+                  CREATE TABLE units(i INTEGER PRIMARY KEY, digest TEXT NOT NULL, state TEXT NOT NULL);
+                  CREATE TABLE anchor(singleton INTEGER PRIMARY KEY CHECK(singleton=0), i INTEGER NOT NULL, image BLOB NOT NULL);
+                  CREATE TABLE segments(first INTEGER PRIMARY KEY, last INTEGER UNIQUE NOT NULL, manifest TEXT NOT NULL);
+                  ''')
+                with self.db:
+                    self.db.execute('INSERT INTO metadata VALUES(?,?,?,?)',(identity,self.key,str(self.writer),_JOURNAL_ID))
+                    self.db.execute('INSERT INTO units VALUES(0,?,?)',(self.key,co._state(root,self.ctx)))
+                    self.db.execute('INSERT INTO anchor VALUES(0,0,?)',(_anchor(root,self.ctx),))
+                _sync(self.path.parent)
+            if self.db.execute('SELECT identity,context,writer,journal FROM metadata').fetchall()!=[(identity,self.key,str(self.writer),_JOURNAL_ID)]:
+                raise ValueError('authority identity mismatch')
+            u,_=self.head();self.anchor(u)
+        except BaseException:
+            self.db.close()
+            raise
     def close(self):self.db.close()
     def head(self):
         if co.sha256(_JOURNAL_SOURCE.read_bytes()).hexdigest()!=_JOURNAL_ID or co.physics_id()!=self.ctx.law:raise ValueError('journal or implementation source changed')
         u=self.db.execute('SELECT i,digest,state FROM units ORDER BY i DESC LIMIT 1').fetchone()
         a=self.db.execute('SELECT last,manifest FROM segments ORDER BY last DESC LIMIT 1').fetchone()
-        if u is None or u[0]>999999999999:raise ValueError('invalid authority head')
+        if self.unit(0)!=(self.key,co._state(self.root,self.ctx)):raise ValueError('authority root mismatch')
+        limit=min(MAX_INDEX,len(self.root.base.tape)-self.root.base.cursor,2**64-1-self.root.base.tick)
+        if u is None or type(u[0]) is not int or not 0<=u[0]<=limit or not all(co._is_digest(x) for x in u[1:]):
+            raise ValueError('invalid authority head')
         if a is None:a=(0,self.key)
-        if a[0]>u[0]:raise ValueError('archive exceeds confirmed units')
+        if type(a[0]) is not int or not 0<=a[0]<=u[0] or not co._is_digest(a[1]):raise ValueError('invalid archive head')
         return u,a
     def anchor(self,u):
         row=self.db.execute('SELECT i,image FROM anchor WHERE singleton=0').fetchone()
@@ -124,7 +149,7 @@ class Authority:
             raise ValueError('unit differs from authority')
         return record
     def confirm_unit(self,i,expected,w,path):
-        if type(i) is not int or not 1<=i<=999999999999 or Path(path).absolute()!=self.writer/'units'/_unitname(i):raise ValueError('unit location or index')
+        if type(i) is not int or not 1<=i<=MAX_INDEX or Path(path).absolute()!=self.writer/'units'/_unitname(i):raise ValueError('unit location or index')
         rec=co.read(path)
         with self.db:
             self.db.execute('BEGIN IMMEDIATE')
@@ -158,19 +183,21 @@ class Authority:
             raise ValueError('segment identity mismatch')
         mh=co.sha256(raw_m).hexdigest()
         if expected_manifest is not None and mh!=expected_manifest:raise ValueError('unconfirmed manifest')
-        import io
-        with gzip.GzipFile(fileobj=io.BytesIO(body),mode='rb') as f:raw=f.read(MAX_BYTES+1)
-        if len(raw)>MAX_BYTES or m['raw_bytes']!=len(raw) or m['raw_sha']!=co.sha256(raw).hexdigest():
-            raise ValueError('archive raw identity')
-        lines=raw.splitlines(keepends=True)
-        if len(lines)!=last-first+1:raise ValueError('archive line count')
-        records=[]
-        for i,line in enumerate(lines,first):
-            pair=json.loads(line)
-            if type(pair) is not list or len(pair)!=2 or enc(pair)+b'\n'!=line:raise ValueError('archive record bytes')
-            rec,evt=pair
-            self.authenticate(i,rec);_event(enc(evt),rec)
-            records.append((rec,evt) if include_events else rec)
+        # Bound decoded bytes per line; ordinary recovery retains only receipts.
+        records=[];size=0;h=co.sha256()
+        with gzip.GzipFile(fileobj=io.BytesIO(body),mode='rb') as f:
+            for i in range(first,last+1):
+                line=f.readline(MAX_LINE_BYTES+1)
+                size+=len(line)
+                if not line or len(line)>MAX_LINE_BYTES or size>m['raw_bytes']:raise ValueError('archive line/size bound')
+                h.update(line)
+                pair=json.loads(line)
+                if type(pair) is not list or len(pair)!=2 or enc(pair)+b'\n'!=line:raise ValueError('archive record bytes')
+                rec,evt=pair
+                self.authenticate(i,rec);_event(enc(evt),rec)
+                records.append((rec,evt) if include_events else rec)
+            if f.read(1):raise ValueError('extra archive bytes')
+        if size!=m['raw_bytes'] or h.hexdigest()!=m['raw_sha']:raise ValueError('archive raw identity')
         return m,mh,records
     def confirm_archive(self,folder,first,last,expected):
         if type(first) is not int or type(last) is not int or not 1<=first<=last:raise ValueError('archive sequence')
@@ -227,9 +254,7 @@ class Journal:
         pending=[]
         for p in self.units.iterdir():
             if p.name.startswith('.receipt-'):continue # uncommitted temp, not authority
-            if len(p.name)!=17 or not p.name.endswith('.json') or not p.name[:12].isdigit():raise ValueError('bad unit filename')
-            i=int(p.name[:12])
-            if i<1:raise ValueError("invalid root unit filename")
+            i=_index(p.name)
             if i>u[0]:
                 pending.append(i)
                 if len(pending)>1:raise ValueError("multiple unconfirmed units")
@@ -242,18 +267,19 @@ class Journal:
             self.a.event(pending[0],rec)
         for p in self.events.iterdir():
             if p.name.startswith('.segment-'):continue
-            if len(p.name)!=17 or not p.name.endswith('.json') or not p.name[:12].isdigit() or not 1<=int(p.name[:12])<=u[0]+1:raise ValueError('bad event filename')
+            if _index(p.name)>u[0]+1:raise ValueError('bad event index')
             # A single event-only suffix is unpublished; advance must reproduce it exactly.
         orphan=self.events/_unitname(u[0]+1)
         if not pending and os.path.lexists(orphan):
             if w.base.cursor==len(w.base.tape) or w.base.tick==2**64-1:raise ValueError('event beyond physical boundary')
             _,actual,_=co._record(w,self.a.ctx,u[1]);self.a.event(u[0]+1,actual)
+        self.w,self.u=w,u
         return w,u
     def advance(self,*,fault=None):
         u,_=self.a.head()
-        if u!=self.u:raise ValueError('writer must recover')
+        if u!=self.u or self.w!=self.a.anchor(u):raise ValueError('writer must recover')
         i=u[0]+1
-        if i>999999999999:raise ValueError('journal index bound')
+        if i>MAX_INDEX:raise ValueError('journal index bound')
         after,rec,evt=co._record(self.w,self.a.ctx,u[1])
         raw=enc(evt);_event(raw,rec)
         _publish(self.events/_unitname(i),raw)
@@ -266,16 +292,25 @@ class Journal:
         return rec,self.u
     def pack(self,last,*,fault=None):
         u,a=self.a.head();first=a[0]+1
-        if type(last) is not int or not first<=last<=u[0] or last-first+1>MAX_SEGMENT:raise ValueError('archive bounds')
-        lines=[];size=0
-        for i in range(first,last+1):
-            r=self.a.authenticate(i,co.read(self.units/_unitname(i)));line=enc([r,self.a.event(i,r)])+b'\n'
-            size+=len(line)
-            if size>MAX_BYTES:raise ValueError('segment exceeds bound')
-            lines.append(line)
-        raw=b''.join(lines);body=gzip.compress(raw,mtime=0);stem=_segname(first,last)
+        if type(last) is not int or not 1<=last<=u[0]:raise ValueError('archive bounds')
+        if last<=a[0]:
+            old=self.a.db.execute('SELECT first,manifest FROM segments WHERE last=?',(last,)).fetchone()
+            if old is None:raise ValueError('archive overlap')
+            self.a.segment_records(self.archive,old[0],last,old[1])
+            return old[0],last,old[1]
+        if last-first+1>MAX_SEGMENT:raise ValueError('archive bounds')
+        # Stream canonical lines into the compressed body; do not retain raw
+        # segment or list of decoded events in memory.
+        size=0;h=co.sha256();buf=io.BytesIO()
+        with gzip.GzipFile(fileobj=buf,mode='wb',mtime=0) as f:
+            for i in range(first,last+1):
+                r=self.a.authenticate(i,co.read(self.units/_unitname(i)));line=enc([r,self.a.event(i,r)])+b'\n'
+                size+=len(line)
+                if size>MAX_BYTES or len(line)>MAX_LINE_BYTES:raise ValueError('segment exceeds bound')
+                h.update(line);f.write(line)
+        body=buf.getvalue();stem=_segname(first,last)
         m={'context':self.a.key,'first':first,'last':last,'previous':self.a.unit(first-1)[0],
-           'head':self.a.unit(last)[0],'raw_bytes':len(raw),'raw_sha':co.sha256(raw).hexdigest(),
+           'head':self.a.unit(last)[0],'raw_bytes':size,'raw_sha':h.hexdigest(),
            'body_sha':co.sha256(body).hexdigest(),'previous_segment':a[1]}
         _publish(self.archive/(stem+'.gz'),body)
         _publish(self.archive/(stem+'.json'),enc(m))
@@ -284,15 +319,20 @@ class Journal:
         if fault:fault('after_archive_confirm')
         return first,last,mh
     def reclaim(self,first,last,*,fault=None):
+        self.a.head()
+        if type(first) is not int or type(last) is not int or not 1<=first<=last:raise ValueError('archive sequence')
         row=self.a.db.execute('SELECT manifest FROM segments WHERE first=? AND last=?',(first,last)).fetchone()
         if row is None:raise ValueError('archive not confirmed')
-        _,_,records=self.a.segment_records(self.archive,first,last,row[0],include_events=True)
-        for i,(r,evt) in enumerate(records,first):
-            path=self.units/_unitname(i)
-            ep=self.events/_unitname(i)
-            if os.path.lexists(ep) and enc(self.a.event(i,r))!=enc(evt):raise ValueError('source event differs from archive')
+        _,_,records=self.a.segment_records(self.archive,first,last,row[0])
+        # First authenticate ALL remaining sources. No deletion until every
+        # source passes, while allowing partially reclaimed sources after crash.
+        for i,r in enumerate(records,first):
+            path=self.units/_unitname(i);ep=self.events/_unitname(i)
+            if os.path.lexists(ep):self.a.event(i,r)
+            if os.path.lexists(path) and co.read(path)!=r:raise ValueError('source differs from archive')
+        for i in range(first,last+1):
+            path=self.units/_unitname(i);ep=self.events/_unitname(i)
             if os.path.lexists(path):
-                if co.read(path)!=r:raise ValueError('source differs from archive')
                 path.unlink()
                 if fault:fault("after_reclaim_delete")
             if os.path.lexists(ep):

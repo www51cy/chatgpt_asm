@@ -18,3 +18,5 @@
 ## 源码历史与当前回归
 
 旧源码及其专用验收器从[删除前固定版本 38577b24](https://github.com/www51cy/chatgpt_asm/tree/38577b24f293277aa5e8b9b217251dde58411b5c/bases/U1-R)恢复。上列历史报告与SHA清单保持原件，不应在清理后的工作树直接执行已归档的旧命令。当前回归入口见 [README](../README.md)。
+
+- [SHA48及实际消费审查](../../../artifacts/U1_R_UNIFIED/REMAINING_RESULT.md) · [可信锚与紧凑原事件](../../../artifacts/U1_R_UNIFIED/ANCHOR_RESULT.md) · [最新源码复审](../../../artifacts/U1_R_UNIFIED/JOURNAL_REVIEW.md) · [复审SHA](../../../artifacts/U1_R_UNIFIED/JOURNAL_REVIEW_SHA256SUMS)。

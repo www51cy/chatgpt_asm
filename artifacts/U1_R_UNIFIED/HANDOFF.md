@@ -1,0 +1,17 @@
+# A · U1-R UNIFIED · 原位合并预注册
+精确起点：ce921a478503702fdf9d00a2c9883b5e4212813b，Draft PR1 工程分支；冻结 U1/L567/I08 完全不改。R0/R1 源码与既有证据只保留原件及 SHA 链；不删除、不移动、不复制、不过度宣称直接全局等价。目标是现有 U1-R 唯一整机工程入口，不是 G2 或另一台独立候选。
+
+## 原有资产作为代码及实际试验输入
+- R0 decoder 和读写足迹→现有 g0a/relations.py 中 derive；保留原 R0 独立原语及其实际见证。
+- R1 同快照、同值并集、异值竞争整事务拒绝→现有 g0a/relations.py 中 compose；保留 R1 的有限旧证据及未保全的旧关系反证。
+- G0 状态与 INPUT/AGE/GATE、资源和关系物理→g0a 模块，原 src/world.py 精确参考不变。
+- G0A 分层及观察非干扰→同一个 g0a/transition.py，观察仍只读。
+- G1 动态历史 H 与关系激活→原 g1.World 和原 checkpoint U1-R-G1/v1 格式，统一入口使用这一完整状态；不重复执行 INPUT/AGE/GATE、关系枚举、成本计算。
+- 原件：artifacts/U1_R_G0/world.jsonl.gz、artifacts/U1_R_G1/world.jsonl.gz；它们在已提交原仓中，无须重新启动自然动力学。
+
+## 数学、状态转移及实际验收
+统一状态 W=(B,H)，B=G0A.World(profile,rows,tick,tape,cursor,credit)，H 为有限上一拍关系前快照。固定物理准备 P(B)=(X,token,active,occupied,input,age,gate,window,all R,base cost)。原 G0A 步进 F0=compose(X,R)；原 G1 步进 F1=compose(X,{r in R: W(r)非空且(read(r)∪epoch)∩delta(H,X)非空})，成本及完整后态保持原算法，H'=X。这里 F0/F1 仍分别作为历史回归入口，真正当前 U1-R 唯一官方入口 u1r.step=F1；两者只调用同一个 P 和同一个 R0/R1 派生关系/合成原语。绝不把 G0/G1 两种运行拼成一条自然历史。
+
+工程夹具：从 G1 归档320条逐拍记录的每组首条 H 与 tick 重建20原段×2profile的真实前边界和后续8个原外部符号；用 G0 和 G1 两份原始账本对照，每拍比较当前新实现的完整事件与原件、完整后态、检查点与逆枚举；4+4 恢复、观察非干扰、非法历史及 EOF 控制，附 SHA256 输出。历史归档先核对 SHA256SUMS。旧真实数据来源只作固定工程切点，非新自然运行；若前边界的历史或输入无法无歧义重建则拒绝而不猜测。
+
+有一项差异即 FAIL，停止接受新权威入口；原引用、冻结基座及原始证据原地保留。不改变 profile、材料窗口、竞争规则、成本及阈值，不加入 UID、HALT 或目标保护。实际验收成功也只批准同法则工程去重，不声称9b/10或完整原始自然开局。独立D待审。

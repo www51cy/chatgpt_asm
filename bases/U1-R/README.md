@@ -51,3 +51,5 @@ D01—D09 为现有设计约束，遵从仓库[CURRENT](../../CURRENT.md)与[AGE
 [可信动态锚与原紧凑事件](../../artifacts/U1_R_UNIFIED/ANCHOR_RESULT.md)：当前 journal 默认基于独立本地权威 U/A 验证全收据/事件前缀并恢复合法动态锚；`recover(verify_physics=True)` 可从根独立全重演。当前 journal 源身份不同，不自动打开旧 DB；上一版本从 76e8ff73 回查，不影响物理收据兼容。成功的 recover() 同步当前写入器；回收全段源预检后删除。工程验收：`python -I bases/U1-R/tests/verify_anchor_events.py`。
 
 [最新源码复审与保留问题](../../artifacts/U1_R_UNIFIED/JOURNAL_REVIEW.md)：仅外部工程纠偏，不替换现行物理。
+
+[材料表达/竞争/真实GATE形成候选](../../artifacts/U1_R_UNIFIED/FORMATION_RESULT.md)：私有 `transition.evolve_history(..., formation_trial=True)` 在同一共享内核实际工程验收600拍，保37旧首填、增2、两组统一LIVE 0→2并有匹配因果证据；新增抽象信用预留仍需D04物理精化/独立D。公开step默认律未替换，无自然授权。核心源身份变化，旧v2收据按旧源复算。

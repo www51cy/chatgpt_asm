@@ -1,0 +1,2824 @@
+{
+  "archive_sha256": {
+    "gzip": "4b938e583df5334783964badc241ccb0b234dada79842f7012c4936964fab04c",
+    "raw": "519b0ad2ba027f3aaaaa5a7f233427808ce6cf781aeae931a89763293747fa80"
+  },
+  "arms": {
+    "both": {
+      "extended": {
+        "decoded_selected": 36,
+        "extended_committed": 41,
+        "extended_firstfill_producer": 4,
+        "extended_selected": 44,
+        "gate_selected": 10
+      },
+      "gained": 5,
+      "lost": 2,
+      "new": 22,
+      "new_live": 11,
+      "old": 19,
+      "old_live": 10,
+      "status": "REJECT",
+      "unified_new_live": 1,
+      "unified_old_live": 0
+    },
+    "decoded": {
+      "extended": {
+        "decoded_selected": 36,
+        "extended_committed": 33,
+        "extended_selected": 36,
+        "gate_selected": 2
+      },
+      "gained": 6,
+      "lost": 3,
+      "new": 22,
+      "new_live": 11,
+      "old": 19,
+      "old_live": 10,
+      "status": "REJECT",
+      "unified_new_live": 1,
+      "unified_old_live": 0
+    },
+    "gate": {
+      "extended": {
+        "decoded_selected": 2,
+        "extended_committed": 10,
+        "extended_firstfill_producer": 4,
+        "extended_selected": 10,
+        "gate_selected": 10
+      },
+      "gained": 2,
+      "lost": 2,
+      "new": 19,
+      "new_live": 20,
+      "old": 19,
+      "old_live": 10,
+      "status": "REJECT",
+      "unified_new_live": 10,
+      "unified_old_live": 0
+    },
+    "literal": {
+      "extended": {},
+      "gained": 3,
+      "lost": 3,
+      "new": 19,
+      "new_live": 20,
+      "old": 19,
+      "old_live": 10,
+      "status": "REJECT",
+      "unified_new_live": 10,
+      "unified_old_live": 0
+    }
+  },
+  "boundary": "fixed 40x8 archived engineering windows, test-only eligibility; no full physical cost proof or natural run",
+  "checks": {
+    "base_event_exact": 320,
+    "checkpoint_exact": 1280,
+    "prior_literal_exact": 320,
+    "reverse_exact": 1280
+  },
+  "component_ids": {
+    "entry_source": "c359377aab7371acfc99ce37dd5cdca28d90ddfbf7d38600a543c7679633b686",
+    "observer_source": "ff3adbdb87454ca6c39cc388e3f7b37060b46d4fd0b736d73531a17118d377f4",
+    "receipt_adapter_source": "0d34b5eeed9a08110aaf577f36920269387cd26878b455fc0fada7c68c1fe7f6",
+    "transition_sources": "e22b38e921014184b4f5770c59b4d7255733bdabb9f6f10e0d714426531df768",
+    "v2_implementation": "101bc01314d51b08cee954f47b501c84d852ac47b326701c2164598da1d8c485"
+  },
+  "decoder_classes": 18,
+  "decoder_words": 81,
+  "input_commit": "a353bdef93833ccbc40f1fd9510e5ec55bbb87a8",
+  "prior_loss_sources": [
+    {
+      "key": [
+        "store/writer/segments/000000694961-000000695232.jsonl.gz",
+        "unified",
+        694977
+      ],
+      "original_producers": [
+        {
+          "actor": 1,
+          "address": 36,
+          "kind": "WRITE",
+          "word": [
+            0,
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "actor": 1,
+          "address": 76,
+          "kind": "WRITE",
+          "word": [
+            0,
+            2,
+            2,
+            2
+          ]
+        }
+      ],
+      "signature": [
+        40882,
+        0,
+        2,
+        29,
+        0
+      ]
+    },
+    {
+      "key": [
+        "store/writer/segments/000000697953-000000698224.jsonl.gz",
+        "unified",
+        697969
+      ],
+      "original_producers": [
+        {
+          "actor": 1,
+          "address": 76,
+          "kind": "WRITE",
+          "word": [
+            0,
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "actor": 1,
+          "address": 80,
+          "kind": "WRITE",
+          "word": [
+            0,
+            2,
+            0,
+            2
+          ]
+        }
+      ],
+      "signature": [
+        41064,
+        0,
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "key": [
+        "store/writer/segments/000000005985-000000006256.jsonl.gz",
+        "compat",
+        6001
+      ],
+      "original_producers": [
+        {
+          "actor": 0,
+          "address": 56,
+          "kind": "WRITE",
+          "word": [
+            0,
+            2,
+            0,
+            0
+          ]
+        }
+      ],
+      "signature": [
+        355,
+        1,
+        1,
+        0,
+        2
+      ]
+    }
+  ],
+  "windows": {
+    "both": [
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000694961-000000695232.jsonl.gz",
+          "compat",
+          694977
+        ],
+        "lost": [],
+        "new": 0,
+        "new_live": 1,
+        "old": 0,
+        "old_live": 1
+      },
+      {
+        "extended": {
+          "decoded_selected": 2,
+          "extended_committed": 2,
+          "extended_selected": 2
+        },
+        "gained": [
+          [
+            40882,
+            0,
+            2,
+            0,
+            1
+          ]
+        ],
+        "key": [
+          "store/writer/segments/000000694961-000000695232.jsonl.gz",
+          "unified",
+          694977
+        ],
+        "lost": [
+          [
+            40882,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "new": 1,
+        "new_live": 0,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000696049-000000696320.jsonl.gz",
+          "compat",
+          696065
+        ],
+        "lost": [],
+        "new": 0,
+        "new_live": 0,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000696049-000000696320.jsonl.gz",
+          "unified",
+          696065
+        ],
+        "lost": [],
+        "new": 0,
+        "new_live": 0,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "extended": {
+          "decoded_selected": 1,
+          "extended_committed": 1,
+          "extended_selected": 1,
+          "gate_selected": 1
+        },
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000696321-000000696592.jsonl.gz",
+          "compat",
+          696337
+        ],
+        "lost": [],
+        "new": 1,
+        "new_live": 0,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "extended": {
+          "decoded_selected": 2,
+          "extended_committed": 2,
+          "extended_selected": 2,
+          "gate_selected": 1
+        },
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000696321-000000696592.jsonl.gz",
+          "unified",
+          696337
+        ],
+        "lost": [],
+        "new": 1,
+        "new_live": 0,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000696593-000000696864.jsonl.gz",
+          "compat",
+          696609
+        ],
+        "lost": [],
+        "new": 0,
+        "new_live": 0,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000696593-000000696864.jsonl.gz",
+          "unified",
+          696609
+        ],
+        "lost": [],
+        "new": 0,
+        "new_live": 0,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "extended": {
+          "extended_committed": 1,
+          "extended_selected": 1,
+          "gate_selected": 1
+        },
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000697953-000000698224.jsonl.gz",
+          "compat",
+          697969
+        ],
+        "lost": [],
+        "new": 1,
+        "new_live": 0,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "extended": {
+          "decoded_selected": 4,
+          "extended_committed": 5,
+          "extended_selected": 5,
+          "gate_selected": 1
+        },
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000697953-000000698224.jsonl.gz",
+          "unified",
+          697969
+        ],
+        "lost": [
+          [
+            41064,
+            0,
+            2,
+            0,
+            0
+          ]
+        ],
+        "new": 1,
+        "new_live": 0,
+        "old": 2,
+        "old_live": 0
+      },
+      {
+        "extended": {
+          "extended_committed": 1,
+          "extended_firstfill_producer": 1,
+          "extended_selected": 1,
+          "gate_selected": 1
+        },
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000699585-000000699856.jsonl.gz",
+          "compat",
+          699601
+        ],
+        "lost": [],
+        "new": 1,
+        "new_live": 0,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "extended": {
+          "decoded_selected": 2,
+          "extended_committed": 3,
+          "extended_firstfill_producer": 1,
+          "extended_selected": 3,
+          "gate_selected": 1
+        },
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000699585-000000699856.jsonl.gz",
+          "unified",
+          699601
+        ],
+        "lost": [],
+        "new": 1,
+        "new_live": 0,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000699857-000000700128.jsonl.gz",
+          "compat",
+          699873
+        ],
+        "lost": [],
+        "new": 0,
+        "new_live": 0,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000699857-000000700128.jsonl.gz",
+          "unified",
+          699873
+        ],
+        "lost": [],
+        "new": 0,
+        "new_live": 0,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000701761-000000702032.jsonl.gz",
+          "compat",
+          701777
+        ],
+        "lost": [],
+        "new": 1,
+        "new_live": 0,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "extended": {
+          "decoded_selected": 3,
+          "extended_committed": 3,
+          "extended_selected": 3
+        },
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000701761-000000702032.jsonl.gz",
+          "unified",
+          701777
+        ],
+        "lost": [],
+        "new": 1,
+        "new_live": 0,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000703393-000000703664.jsonl.gz",
+          "compat",
+          703409
+        ],
+        "lost": [],
+        "new": 1,
+        "new_live": 0,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "extended": {
+          "decoded_selected": 1,
+          "extended_committed": 1,
+          "extended_selected": 1
+        },
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000703393-000000703664.jsonl.gz",
+          "unified",
+          703409
+        ],
+        "lost": [],
+        "new": 1,
+        "new_live": 0,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000704481-000000704752.jsonl.gz",
+          "compat",
+          704497
+        ],
+        "lost": [],
+        "new": 0,
+        "new_live": 0,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000704481-000000704752.jsonl.gz",
+          "unified",
+          704497
+        ],
+        "lost": [],
+        "new": 0,
+        "new_live": 0,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000704753-000000705024.jsonl.gz",
+          "compat",
+          704769
+        ],
+        "lost": [],
+        "new": 1,
+        "new_live": 0,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000704753-000000705024.jsonl.gz",
+          "unified",
+          704769
+        ],
+        "lost": [],
+        "new": 1,
+        "new_live": 0,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000705297-000000705568.jsonl.gz",
+          "compat",
+          705313
+        ],
+        "lost": [],
+        "new": 0,
+        "new_live": 0,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000705297-000000705568.jsonl.gz",
+          "unified",
+          705313
+        ],
+        "lost": [],
+        "new": 0,
+        "new_live": 0,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000706929-000000707200.jsonl.gz",
+          "compat",
+          706945
+        ],
+        "lost": [],
+        "new": 0,
+        "new_live": 0,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000706929-000000707200.jsonl.gz",
+          "unified",
+          706945
+        ],
+        "lost": [],
+        "new": 0,
+        "new_live": 0,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "extended": {
+          "extended_committed": 1,
+          "extended_selected": 1,
+          "gate_selected": 1
+        },
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000709105-000000709376.jsonl.gz",
+          "compat",
+          709121
+        ],
+        "lost": [],
+        "new": 1,
+        "new_live": 0,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "extended": {
+          "extended_committed": 1,
+          "extended_selected": 1,
+          "gate_selected": 1
+        },
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000709105-000000709376.jsonl.gz",
+          "unified",
+          709121
+        ],
+        "lost": [],
+        "new": 1,
+        "new_live": 0,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000714273-000000714544.jsonl.gz",
+          "compat",
+          714289
+        ],
+        "lost": [],
+        "new": 1,
+        "new_live": 0,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000714273-000000714544.jsonl.gz",
+          "unified",
+          714289
+        ],
+        "lost": [],
+        "new": 1,
+        "new_live": 0,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "extended": {
+          "extended_committed": 1,
+          "extended_firstfill_producer": 1,
+          "extended_selected": 1,
+          "gate_selected": 1
+        },
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000005985-000000006256.jsonl.gz",
+          "compat",
+          6001
+        ],
+        "lost": [],
+        "new": 1,
+        "new_live": 1,
+        "old": 1,
+        "old_live": 1
+      },
+      {
+        "extended": {
+          "decoded_selected": 1,
+          "extended_committed": 2,
+          "extended_firstfill_producer": 1,
+          "extended_selected": 2,
+          "gate_selected": 1
+        },
+        "gained": [
+          [
+            355,
+            1,
+            1,
+            0,
+            2
+          ],
+          [
+            357,
+            1,
+            1,
+            46,
+            1
+          ]
+        ],
+        "key": [
+          "store/writer/segments/000000005985-000000006256.jsonl.gz",
+          "unified",
+          6001
+        ],
+        "lost": [],
+        "new": 2,
+        "new_live": 1,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000038081-000000038352.jsonl.gz",
+          "compat",
+          38097
+        ],
+        "lost": [],
+        "new": 0,
+        "new_live": 2,
+        "old": 0,
+        "old_live": 2
+      },
+      {
+        "extended": {
+          "decoded_selected": 10,
+          "extended_committed": 10,
+          "extended_selected": 10
+        },
+        "gained": [
+          [
+            2244,
+            2,
+            1,
+            0,
+            0
+          ]
+        ],
+        "key": [
+          "store/writer/segments/000000038081-000000038352.jsonl.gz",
+          "unified",
+          38097
+        ],
+        "lost": [],
+        "new": 1,
+        "new_live": 0,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000075073-000000075344.jsonl.gz",
+          "compat",
+          75089
+        ],
+        "lost": [],
+        "new": 0,
+        "new_live": 2,
+        "old": 0,
+        "old_live": 2
+      },
+      {
+        "extended": {
+          "decoded_selected": 3,
+          "extended_committed": 2,
+          "extended_selected": 3
+        },
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000075073-000000075344.jsonl.gz",
+          "unified",
+          75089
+        ],
+        "lost": [],
+        "new": 0,
+        "new_live": 0,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000075617-000000075888.jsonl.gz",
+          "compat",
+          75633
+        ],
+        "lost": [],
+        "new": 0,
+        "new_live": 2,
+        "old": 0,
+        "old_live": 2
+      },
+      {
+        "extended": {
+          "decoded_selected": 5,
+          "extended_committed": 3,
+          "extended_selected": 5
+        },
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000075617-000000075888.jsonl.gz",
+          "unified",
+          75633
+        ],
+        "lost": [],
+        "new": 0,
+        "new_live": 0,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000076433-000000076704.jsonl.gz",
+          "compat",
+          76449
+        ],
+        "lost": [],
+        "new": 0,
+        "new_live": 2,
+        "old": 0,
+        "old_live": 2
+      },
+      {
+        "extended": {
+          "decoded_selected": 2,
+          "extended_committed": 2,
+          "extended_selected": 2
+        },
+        "gained": [
+          [
+            4498,
+            2,
+            1,
+            74,
+            2
+          ]
+        ],
+        "key": [
+          "store/writer/segments/000000076433-000000076704.jsonl.gz",
+          "unified",
+          76449
+        ],
+        "lost": [],
+        "new": 1,
+        "new_live": 0,
+        "old": 0,
+        "old_live": 0
+      }
+    ],
+    "decoded": [
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000694961-000000695232.jsonl.gz",
+          "compat",
+          694977
+        ],
+        "lost": [],
+        "new": 0,
+        "new_live": 1,
+        "old": 0,
+        "old_live": 1
+      },
+      {
+        "extended": {
+          "decoded_selected": 2,
+          "extended_committed": 2,
+          "extended_selected": 2
+        },
+        "gained": [
+          [
+            40882,
+            0,
+            2,
+            0,
+            1
+          ]
+        ],
+        "key": [
+          "store/writer/segments/000000694961-000000695232.jsonl.gz",
+          "unified",
+          694977
+        ],
+        "lost": [
+          [
+            40882,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "new": 1,
+        "new_live": 0,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000696049-000000696320.jsonl.gz",
+          "compat",
+          696065
+        ],
+        "lost": [],
+        "new": 0,
+        "new_live": 0,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000696049-000000696320.jsonl.gz",
+          "unified",
+          696065
+        ],
+        "lost": [],
+        "new": 0,
+        "new_live": 0,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "extended": {
+          "decoded_selected": 1,
+          "extended_committed": 1,
+          "extended_selected": 1,
+          "gate_selected": 1
+        },
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000696321-000000696592.jsonl.gz",
+          "compat",
+          696337
+        ],
+        "lost": [],
+        "new": 1,
+        "new_live": 0,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "extended": {
+          "decoded_selected": 2,
+          "extended_committed": 2,
+          "extended_selected": 2,
+          "gate_selected": 1
+        },
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000696321-000000696592.jsonl.gz",
+          "unified",
+          696337
+        ],
+        "lost": [],
+        "new": 1,
+        "new_live": 0,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000696593-000000696864.jsonl.gz",
+          "compat",
+          696609
+        ],
+        "lost": [],
+        "new": 0,
+        "new_live": 0,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000696593-000000696864.jsonl.gz",
+          "unified",
+          696609
+        ],
+        "lost": [],
+        "new": 0,
+        "new_live": 0,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000697953-000000698224.jsonl.gz",
+          "compat",
+          697969
+        ],
+        "lost": [],
+        "new": 1,
+        "new_live": 0,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "extended": {
+          "decoded_selected": 4,
+          "extended_committed": 4,
+          "extended_selected": 4
+        },
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000697953-000000698224.jsonl.gz",
+          "unified",
+          697969
+        ],
+        "lost": [
+          [
+            41064,
+            0,
+            2,
+            0,
+            0
+          ]
+        ],
+        "new": 1,
+        "new_live": 0,
+        "old": 2,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000699585-000000699856.jsonl.gz",
+          "compat",
+          699601
+        ],
+        "lost": [],
+        "new": 1,
+        "new_live": 0,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "extended": {
+          "decoded_selected": 2,
+          "extended_committed": 2,
+          "extended_selected": 2
+        },
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000699585-000000699856.jsonl.gz",
+          "unified",
+          699601
+        ],
+        "lost": [],
+        "new": 1,
+        "new_live": 0,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000699857-000000700128.jsonl.gz",
+          "compat",
+          699873
+        ],
+        "lost": [],
+        "new": 0,
+        "new_live": 0,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000699857-000000700128.jsonl.gz",
+          "unified",
+          699873
+        ],
+        "lost": [],
+        "new": 0,
+        "new_live": 0,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000701761-000000702032.jsonl.gz",
+          "compat",
+          701777
+        ],
+        "lost": [],
+        "new": 1,
+        "new_live": 0,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "extended": {
+          "decoded_selected": 3,
+          "extended_committed": 3,
+          "extended_selected": 3
+        },
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000701761-000000702032.jsonl.gz",
+          "unified",
+          701777
+        ],
+        "lost": [],
+        "new": 1,
+        "new_live": 0,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000703393-000000703664.jsonl.gz",
+          "compat",
+          703409
+        ],
+        "lost": [],
+        "new": 1,
+        "new_live": 0,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "extended": {
+          "decoded_selected": 1,
+          "extended_committed": 1,
+          "extended_selected": 1
+        },
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000703393-000000703664.jsonl.gz",
+          "unified",
+          703409
+        ],
+        "lost": [],
+        "new": 1,
+        "new_live": 0,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000704481-000000704752.jsonl.gz",
+          "compat",
+          704497
+        ],
+        "lost": [],
+        "new": 0,
+        "new_live": 0,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000704481-000000704752.jsonl.gz",
+          "unified",
+          704497
+        ],
+        "lost": [],
+        "new": 0,
+        "new_live": 0,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000704753-000000705024.jsonl.gz",
+          "compat",
+          704769
+        ],
+        "lost": [],
+        "new": 1,
+        "new_live": 0,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000704753-000000705024.jsonl.gz",
+          "unified",
+          704769
+        ],
+        "lost": [],
+        "new": 1,
+        "new_live": 0,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000705297-000000705568.jsonl.gz",
+          "compat",
+          705313
+        ],
+        "lost": [],
+        "new": 0,
+        "new_live": 0,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000705297-000000705568.jsonl.gz",
+          "unified",
+          705313
+        ],
+        "lost": [],
+        "new": 0,
+        "new_live": 0,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000706929-000000707200.jsonl.gz",
+          "compat",
+          706945
+        ],
+        "lost": [],
+        "new": 0,
+        "new_live": 0,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000706929-000000707200.jsonl.gz",
+          "unified",
+          706945
+        ],
+        "lost": [],
+        "new": 0,
+        "new_live": 0,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000709105-000000709376.jsonl.gz",
+          "compat",
+          709121
+        ],
+        "lost": [],
+        "new": 1,
+        "new_live": 0,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000709105-000000709376.jsonl.gz",
+          "unified",
+          709121
+        ],
+        "lost": [],
+        "new": 1,
+        "new_live": 0,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000714273-000000714544.jsonl.gz",
+          "compat",
+          714289
+        ],
+        "lost": [],
+        "new": 1,
+        "new_live": 0,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000714273-000000714544.jsonl.gz",
+          "unified",
+          714289
+        ],
+        "lost": [],
+        "new": 1,
+        "new_live": 0,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [
+          [
+            356,
+            1,
+            1,
+            0,
+            1
+          ]
+        ],
+        "key": [
+          "store/writer/segments/000000005985-000000006256.jsonl.gz",
+          "compat",
+          6001
+        ],
+        "lost": [
+          [
+            355,
+            1,
+            1,
+            0,
+            2
+          ]
+        ],
+        "new": 1,
+        "new_live": 1,
+        "old": 1,
+        "old_live": 1
+      },
+      {
+        "extended": {
+          "decoded_selected": 1,
+          "extended_committed": 1,
+          "extended_selected": 1
+        },
+        "gained": [
+          [
+            356,
+            1,
+            1,
+            0,
+            1
+          ],
+          [
+            357,
+            1,
+            1,
+            46,
+            1
+          ]
+        ],
+        "key": [
+          "store/writer/segments/000000005985-000000006256.jsonl.gz",
+          "unified",
+          6001
+        ],
+        "lost": [],
+        "new": 2,
+        "new_live": 1,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000038081-000000038352.jsonl.gz",
+          "compat",
+          38097
+        ],
+        "lost": [],
+        "new": 0,
+        "new_live": 2,
+        "old": 0,
+        "old_live": 2
+      },
+      {
+        "extended": {
+          "decoded_selected": 10,
+          "extended_committed": 10,
+          "extended_selected": 10
+        },
+        "gained": [
+          [
+            2244,
+            2,
+            1,
+            0,
+            0
+          ]
+        ],
+        "key": [
+          "store/writer/segments/000000038081-000000038352.jsonl.gz",
+          "unified",
+          38097
+        ],
+        "lost": [],
+        "new": 1,
+        "new_live": 0,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000075073-000000075344.jsonl.gz",
+          "compat",
+          75089
+        ],
+        "lost": [],
+        "new": 0,
+        "new_live": 2,
+        "old": 0,
+        "old_live": 2
+      },
+      {
+        "extended": {
+          "decoded_selected": 3,
+          "extended_committed": 2,
+          "extended_selected": 3
+        },
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000075073-000000075344.jsonl.gz",
+          "unified",
+          75089
+        ],
+        "lost": [],
+        "new": 0,
+        "new_live": 0,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000075617-000000075888.jsonl.gz",
+          "compat",
+          75633
+        ],
+        "lost": [],
+        "new": 0,
+        "new_live": 2,
+        "old": 0,
+        "old_live": 2
+      },
+      {
+        "extended": {
+          "decoded_selected": 5,
+          "extended_committed": 3,
+          "extended_selected": 5
+        },
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000075617-000000075888.jsonl.gz",
+          "unified",
+          75633
+        ],
+        "lost": [],
+        "new": 0,
+        "new_live": 0,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000076433-000000076704.jsonl.gz",
+          "compat",
+          76449
+        ],
+        "lost": [],
+        "new": 0,
+        "new_live": 2,
+        "old": 0,
+        "old_live": 2
+      },
+      {
+        "extended": {
+          "decoded_selected": 2,
+          "extended_committed": 2,
+          "extended_selected": 2
+        },
+        "gained": [
+          [
+            4498,
+            2,
+            1,
+            74,
+            2
+          ]
+        ],
+        "key": [
+          "store/writer/segments/000000076433-000000076704.jsonl.gz",
+          "unified",
+          76449
+        ],
+        "lost": [],
+        "new": 1,
+        "new_live": 0,
+        "old": 0,
+        "old_live": 0
+      }
+    ],
+    "gate": [
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000694961-000000695232.jsonl.gz",
+          "compat",
+          694977
+        ],
+        "lost": [],
+        "new": 0,
+        "new_live": 1,
+        "old": 0,
+        "old_live": 1
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000694961-000000695232.jsonl.gz",
+          "unified",
+          694977
+        ],
+        "lost": [
+          [
+            40882,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "new": 0,
+        "new_live": 1,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000696049-000000696320.jsonl.gz",
+          "compat",
+          696065
+        ],
+        "lost": [],
+        "new": 0,
+        "new_live": 0,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000696049-000000696320.jsonl.gz",
+          "unified",
+          696065
+        ],
+        "lost": [],
+        "new": 0,
+        "new_live": 0,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "extended": {
+          "decoded_selected": 1,
+          "extended_committed": 1,
+          "extended_selected": 1,
+          "gate_selected": 1
+        },
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000696321-000000696592.jsonl.gz",
+          "compat",
+          696337
+        ],
+        "lost": [],
+        "new": 1,
+        "new_live": 0,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "extended": {
+          "decoded_selected": 1,
+          "extended_committed": 1,
+          "extended_selected": 1,
+          "gate_selected": 1
+        },
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000696321-000000696592.jsonl.gz",
+          "unified",
+          696337
+        ],
+        "lost": [],
+        "new": 1,
+        "new_live": 0,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000696593-000000696864.jsonl.gz",
+          "compat",
+          696609
+        ],
+        "lost": [],
+        "new": 0,
+        "new_live": 0,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000696593-000000696864.jsonl.gz",
+          "unified",
+          696609
+        ],
+        "lost": [],
+        "new": 0,
+        "new_live": 0,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "extended": {
+          "extended_committed": 1,
+          "extended_selected": 1,
+          "gate_selected": 1
+        },
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000697953-000000698224.jsonl.gz",
+          "compat",
+          697969
+        ],
+        "lost": [],
+        "new": 1,
+        "new_live": 0,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "extended": {
+          "extended_committed": 1,
+          "extended_selected": 1,
+          "gate_selected": 1
+        },
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000697953-000000698224.jsonl.gz",
+          "unified",
+          697969
+        ],
+        "lost": [
+          [
+            41064,
+            0,
+            2,
+            0,
+            0
+          ]
+        ],
+        "new": 1,
+        "new_live": 0,
+        "old": 2,
+        "old_live": 0
+      },
+      {
+        "extended": {
+          "extended_committed": 1,
+          "extended_firstfill_producer": 1,
+          "extended_selected": 1,
+          "gate_selected": 1
+        },
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000699585-000000699856.jsonl.gz",
+          "compat",
+          699601
+        ],
+        "lost": [],
+        "new": 1,
+        "new_live": 0,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "extended": {
+          "extended_committed": 1,
+          "extended_firstfill_producer": 1,
+          "extended_selected": 1,
+          "gate_selected": 1
+        },
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000699585-000000699856.jsonl.gz",
+          "unified",
+          699601
+        ],
+        "lost": [],
+        "new": 1,
+        "new_live": 0,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000699857-000000700128.jsonl.gz",
+          "compat",
+          699873
+        ],
+        "lost": [],
+        "new": 0,
+        "new_live": 0,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000699857-000000700128.jsonl.gz",
+          "unified",
+          699873
+        ],
+        "lost": [],
+        "new": 0,
+        "new_live": 0,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000701761-000000702032.jsonl.gz",
+          "compat",
+          701777
+        ],
+        "lost": [],
+        "new": 1,
+        "new_live": 0,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000701761-000000702032.jsonl.gz",
+          "unified",
+          701777
+        ],
+        "lost": [],
+        "new": 1,
+        "new_live": 0,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000703393-000000703664.jsonl.gz",
+          "compat",
+          703409
+        ],
+        "lost": [],
+        "new": 1,
+        "new_live": 0,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000703393-000000703664.jsonl.gz",
+          "unified",
+          703409
+        ],
+        "lost": [],
+        "new": 1,
+        "new_live": 0,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000704481-000000704752.jsonl.gz",
+          "compat",
+          704497
+        ],
+        "lost": [],
+        "new": 0,
+        "new_live": 0,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000704481-000000704752.jsonl.gz",
+          "unified",
+          704497
+        ],
+        "lost": [],
+        "new": 0,
+        "new_live": 0,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000704753-000000705024.jsonl.gz",
+          "compat",
+          704769
+        ],
+        "lost": [],
+        "new": 1,
+        "new_live": 0,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000704753-000000705024.jsonl.gz",
+          "unified",
+          704769
+        ],
+        "lost": [],
+        "new": 1,
+        "new_live": 0,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000705297-000000705568.jsonl.gz",
+          "compat",
+          705313
+        ],
+        "lost": [],
+        "new": 0,
+        "new_live": 0,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000705297-000000705568.jsonl.gz",
+          "unified",
+          705313
+        ],
+        "lost": [],
+        "new": 0,
+        "new_live": 0,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000706929-000000707200.jsonl.gz",
+          "compat",
+          706945
+        ],
+        "lost": [],
+        "new": 0,
+        "new_live": 0,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000706929-000000707200.jsonl.gz",
+          "unified",
+          706945
+        ],
+        "lost": [],
+        "new": 0,
+        "new_live": 0,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "extended": {
+          "extended_committed": 1,
+          "extended_selected": 1,
+          "gate_selected": 1
+        },
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000709105-000000709376.jsonl.gz",
+          "compat",
+          709121
+        ],
+        "lost": [],
+        "new": 1,
+        "new_live": 0,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "extended": {
+          "extended_committed": 1,
+          "extended_selected": 1,
+          "gate_selected": 1
+        },
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000709105-000000709376.jsonl.gz",
+          "unified",
+          709121
+        ],
+        "lost": [],
+        "new": 1,
+        "new_live": 0,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000714273-000000714544.jsonl.gz",
+          "compat",
+          714289
+        ],
+        "lost": [],
+        "new": 1,
+        "new_live": 0,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000714273-000000714544.jsonl.gz",
+          "unified",
+          714289
+        ],
+        "lost": [],
+        "new": 1,
+        "new_live": 0,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "extended": {
+          "extended_committed": 1,
+          "extended_firstfill_producer": 1,
+          "extended_selected": 1,
+          "gate_selected": 1
+        },
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000005985-000000006256.jsonl.gz",
+          "compat",
+          6001
+        ],
+        "lost": [],
+        "new": 1,
+        "new_live": 1,
+        "old": 1,
+        "old_live": 1
+      },
+      {
+        "extended": {
+          "extended_committed": 1,
+          "extended_firstfill_producer": 1,
+          "extended_selected": 1,
+          "gate_selected": 1
+        },
+        "gained": [
+          [
+            355,
+            1,
+            1,
+            0,
+            2
+          ]
+        ],
+        "key": [
+          "store/writer/segments/000000005985-000000006256.jsonl.gz",
+          "unified",
+          6001
+        ],
+        "lost": [],
+        "new": 1,
+        "new_live": 1,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000038081-000000038352.jsonl.gz",
+          "compat",
+          38097
+        ],
+        "lost": [],
+        "new": 0,
+        "new_live": 2,
+        "old": 0,
+        "old_live": 2
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000038081-000000038352.jsonl.gz",
+          "unified",
+          38097
+        ],
+        "lost": [],
+        "new": 0,
+        "new_live": 2,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000075073-000000075344.jsonl.gz",
+          "compat",
+          75089
+        ],
+        "lost": [],
+        "new": 0,
+        "new_live": 2,
+        "old": 0,
+        "old_live": 2
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000075073-000000075344.jsonl.gz",
+          "unified",
+          75089
+        ],
+        "lost": [],
+        "new": 0,
+        "new_live": 2,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000075617-000000075888.jsonl.gz",
+          "compat",
+          75633
+        ],
+        "lost": [],
+        "new": 0,
+        "new_live": 2,
+        "old": 0,
+        "old_live": 2
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000075617-000000075888.jsonl.gz",
+          "unified",
+          75633
+        ],
+        "lost": [],
+        "new": 0,
+        "new_live": 2,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000076433-000000076704.jsonl.gz",
+          "compat",
+          76449
+        ],
+        "lost": [],
+        "new": 0,
+        "new_live": 2,
+        "old": 0,
+        "old_live": 2
+      },
+      {
+        "extended": {},
+        "gained": [
+          [
+            4498,
+            2,
+            1,
+            74,
+            2
+          ]
+        ],
+        "key": [
+          "store/writer/segments/000000076433-000000076704.jsonl.gz",
+          "unified",
+          76449
+        ],
+        "lost": [],
+        "new": 1,
+        "new_live": 2,
+        "old": 0,
+        "old_live": 0
+      }
+    ],
+    "literal": [
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000694961-000000695232.jsonl.gz",
+          "compat",
+          694977
+        ],
+        "lost": [],
+        "new": 0,
+        "new_live": 1,
+        "old": 0,
+        "old_live": 1
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000694961-000000695232.jsonl.gz",
+          "unified",
+          694977
+        ],
+        "lost": [
+          [
+            40882,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "new": 0,
+        "new_live": 1,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000696049-000000696320.jsonl.gz",
+          "compat",
+          696065
+        ],
+        "lost": [],
+        "new": 0,
+        "new_live": 0,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000696049-000000696320.jsonl.gz",
+          "unified",
+          696065
+        ],
+        "lost": [],
+        "new": 0,
+        "new_live": 0,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000696321-000000696592.jsonl.gz",
+          "compat",
+          696337
+        ],
+        "lost": [],
+        "new": 1,
+        "new_live": 0,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000696321-000000696592.jsonl.gz",
+          "unified",
+          696337
+        ],
+        "lost": [],
+        "new": 1,
+        "new_live": 0,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000696593-000000696864.jsonl.gz",
+          "compat",
+          696609
+        ],
+        "lost": [],
+        "new": 0,
+        "new_live": 0,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000696593-000000696864.jsonl.gz",
+          "unified",
+          696609
+        ],
+        "lost": [],
+        "new": 0,
+        "new_live": 0,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000697953-000000698224.jsonl.gz",
+          "compat",
+          697969
+        ],
+        "lost": [],
+        "new": 1,
+        "new_live": 0,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000697953-000000698224.jsonl.gz",
+          "unified",
+          697969
+        ],
+        "lost": [
+          [
+            41064,
+            0,
+            2,
+            0,
+            0
+          ]
+        ],
+        "new": 1,
+        "new_live": 0,
+        "old": 2,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000699585-000000699856.jsonl.gz",
+          "compat",
+          699601
+        ],
+        "lost": [],
+        "new": 1,
+        "new_live": 0,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000699585-000000699856.jsonl.gz",
+          "unified",
+          699601
+        ],
+        "lost": [],
+        "new": 1,
+        "new_live": 0,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000699857-000000700128.jsonl.gz",
+          "compat",
+          699873
+        ],
+        "lost": [],
+        "new": 0,
+        "new_live": 0,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000699857-000000700128.jsonl.gz",
+          "unified",
+          699873
+        ],
+        "lost": [],
+        "new": 0,
+        "new_live": 0,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000701761-000000702032.jsonl.gz",
+          "compat",
+          701777
+        ],
+        "lost": [],
+        "new": 1,
+        "new_live": 0,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000701761-000000702032.jsonl.gz",
+          "unified",
+          701777
+        ],
+        "lost": [],
+        "new": 1,
+        "new_live": 0,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000703393-000000703664.jsonl.gz",
+          "compat",
+          703409
+        ],
+        "lost": [],
+        "new": 1,
+        "new_live": 0,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000703393-000000703664.jsonl.gz",
+          "unified",
+          703409
+        ],
+        "lost": [],
+        "new": 1,
+        "new_live": 0,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000704481-000000704752.jsonl.gz",
+          "compat",
+          704497
+        ],
+        "lost": [],
+        "new": 0,
+        "new_live": 0,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000704481-000000704752.jsonl.gz",
+          "unified",
+          704497
+        ],
+        "lost": [],
+        "new": 0,
+        "new_live": 0,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000704753-000000705024.jsonl.gz",
+          "compat",
+          704769
+        ],
+        "lost": [],
+        "new": 1,
+        "new_live": 0,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000704753-000000705024.jsonl.gz",
+          "unified",
+          704769
+        ],
+        "lost": [],
+        "new": 1,
+        "new_live": 0,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000705297-000000705568.jsonl.gz",
+          "compat",
+          705313
+        ],
+        "lost": [],
+        "new": 0,
+        "new_live": 0,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000705297-000000705568.jsonl.gz",
+          "unified",
+          705313
+        ],
+        "lost": [],
+        "new": 0,
+        "new_live": 0,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000706929-000000707200.jsonl.gz",
+          "compat",
+          706945
+        ],
+        "lost": [],
+        "new": 0,
+        "new_live": 0,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000706929-000000707200.jsonl.gz",
+          "unified",
+          706945
+        ],
+        "lost": [],
+        "new": 0,
+        "new_live": 0,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000709105-000000709376.jsonl.gz",
+          "compat",
+          709121
+        ],
+        "lost": [],
+        "new": 1,
+        "new_live": 0,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000709105-000000709376.jsonl.gz",
+          "unified",
+          709121
+        ],
+        "lost": [],
+        "new": 1,
+        "new_live": 0,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000714273-000000714544.jsonl.gz",
+          "compat",
+          714289
+        ],
+        "lost": [],
+        "new": 1,
+        "new_live": 0,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000714273-000000714544.jsonl.gz",
+          "unified",
+          714289
+        ],
+        "lost": [],
+        "new": 1,
+        "new_live": 0,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [
+          [
+            356,
+            1,
+            1,
+            0,
+            1
+          ]
+        ],
+        "key": [
+          "store/writer/segments/000000005985-000000006256.jsonl.gz",
+          "compat",
+          6001
+        ],
+        "lost": [
+          [
+            355,
+            1,
+            1,
+            0,
+            2
+          ]
+        ],
+        "new": 1,
+        "new_live": 1,
+        "old": 1,
+        "old_live": 1
+      },
+      {
+        "extended": {},
+        "gained": [
+          [
+            356,
+            1,
+            1,
+            0,
+            1
+          ]
+        ],
+        "key": [
+          "store/writer/segments/000000005985-000000006256.jsonl.gz",
+          "unified",
+          6001
+        ],
+        "lost": [],
+        "new": 1,
+        "new_live": 1,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000038081-000000038352.jsonl.gz",
+          "compat",
+          38097
+        ],
+        "lost": [],
+        "new": 0,
+        "new_live": 2,
+        "old": 0,
+        "old_live": 2
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000038081-000000038352.jsonl.gz",
+          "unified",
+          38097
+        ],
+        "lost": [],
+        "new": 0,
+        "new_live": 2,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000075073-000000075344.jsonl.gz",
+          "compat",
+          75089
+        ],
+        "lost": [],
+        "new": 0,
+        "new_live": 2,
+        "old": 0,
+        "old_live": 2
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000075073-000000075344.jsonl.gz",
+          "unified",
+          75089
+        ],
+        "lost": [],
+        "new": 0,
+        "new_live": 2,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000075617-000000075888.jsonl.gz",
+          "compat",
+          75633
+        ],
+        "lost": [],
+        "new": 0,
+        "new_live": 2,
+        "old": 0,
+        "old_live": 2
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000075617-000000075888.jsonl.gz",
+          "unified",
+          75633
+        ],
+        "lost": [],
+        "new": 0,
+        "new_live": 2,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "extended": {},
+        "gained": [],
+        "key": [
+          "store/writer/segments/000000076433-000000076704.jsonl.gz",
+          "compat",
+          76449
+        ],
+        "lost": [],
+        "new": 0,
+        "new_live": 2,
+        "old": 0,
+        "old_live": 2
+      },
+      {
+        "extended": {},
+        "gained": [
+          [
+            4498,
+            2,
+            1,
+            74,
+            2
+          ]
+        ],
+        "key": [
+          "store/writer/segments/000000076433-000000076704.jsonl.gz",
+          "unified",
+          76449
+        ],
+        "lost": [],
+        "new": 1,
+        "new_live": 2,
+        "old": 0,
+        "old_live": 0
+      }
+    ]
+  }
+}

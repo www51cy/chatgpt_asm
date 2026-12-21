@@ -1,5 +1,7 @@
 # ASM 科研总路线与累积知识（CURRENT）
 
+**2026-12-21 A · U1-R 真实形成资格/竞争先行联合构造限定工程阳性。** 输入a353bdef；从原材料保持丢3签名的真实前像提取解码保持、GATE来源形成、全请求竞争及真实STOPPED→LIVE控制资格，7负臂拒绝、固定最终候选40×8保19增1统一LIVE0→2；重取20原生段5440记录及40旧根认证，第9FINISH后的20×2×7留出保18增1统一LIVE0→2。**共享内核私有formation_trial实际600拍两组共保37增2，固定信用新增330240、最大4480/拍、0拒绝；46匹配回置24非空/33旧作用及1首填失去保持，2新增首填各实际来源撤除/供值干预/恢复阳性。** 两增量同一原生段不同切点，非自然谱系。默认step/旧事件字节保持，核心实施身份改变；接受候选进入D04完整控制/资源成本精化与独立D，不替换公开法则、不启动自然运行；9a有界、9b/10未过。 [裁决与证据](artifacts/U1_R_UNIFIED/FORMATION_RESULT.md) · [实际集成](artifacts/U1_R_UNIFIED/formation_integration_result.json) · [因果](artifacts/U1_R_UNIFIED/formation_causality_result.json)。
+
 **2026-12-21 A · U1-R 源码复审与确定缺陷纠偏。** 输入76e8ff73；同一writer成功恢复同步、全段回收源预检、根及头认证、发布前动态锚及归档幂等、规范索引/安全读取/SQLite初始化、流式段归档与文档纠偏。新增14项检查及512合成工程单位归档同值；宿主读段峰值84094452→884157字节（非物理成本），原320事件、80冷恢复、640完整重演、7真实退出及历史整机回归保持。物理与收据身份不改，journal旧DB须按旧源复算，不自动迁移。S01—S11待审；自然生产/活力及因果、完整资源与独立部署仍OPEN，9a有界、9b/10未过；无自然运行。 [复审结果](artifacts/U1_R_UNIFIED/JOURNAL_REVIEW.md) · [验证](artifacts/U1_R_UNIFIED/journal_review_result.json)。
 
 **2026-12-21 A · U1-R 可信中间态与原紧凑事件实际接通。** 输入e7be91b9；原journal CAS独立重演原子保存最新动态锚、原事件与收据共同认证归档，320原事件回读，80混合/全档冷恢复零确认物理重算、640拍全重演端点全等，7实际退出、8新增坏锚/事件负控拒绝。唯一u1r.step及v1/v2物理/事件不变，旧journal不自动迁移。B02第三材料保持候选统一LIVE 0→10但丢3旧首填签名/增3，拒绝替换。B04/B06局部闭合；全阶段消费、非算术物理精化、自然可达/活性及独立外部部署未验收。9a有界、9b/10未通过，无自然运行。 [实际结果](artifacts/U1_R_UNIFIED/ANCHOR_RESULT.md) · [验证](artifacts/U1_R_UNIFIED/anchor_result.json) · [材料保持试验](artifacts/U1_R_UNIFIED/retained_result.json)。

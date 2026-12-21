@@ -109,7 +109,7 @@ def compose(rows,rels,t,*,base=None):
         seen.add(r)
     return _compose_derived(snapshot,rels,t)
 
-def _compose_derived(rows,rels,t):
+def _compose_derived(rows,rels,t,*,permit=None):
     rels=tuple(sorted(rels,key=lambda r:(r.actor,r.address)))
     values=defaultdict(set)
     for r in rels:
@@ -119,7 +119,7 @@ def _compose_derived(rows,rels,t):
             if not field_key(k) or type(v) is not int:raise ValueError('invalid relation write')
             values[k].add(v)
     conflict={k for k,v in values.items() if len(v)>1}
-    accepted=tuple(r for r in rels if not any(k in conflict for k,v in r.writes))
+    accepted=tuple(r for r in rels if not any(k in conflict for k,v in r.writes) and (permit is None or permit(r)))
     union={}
     for r in accepted:
         for k,v in r.writes:

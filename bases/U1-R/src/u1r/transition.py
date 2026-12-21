@@ -1,6 +1,6 @@
 """Shared G0/G1 state-transition authority; no observation dependency."""
 from dataclasses import dataclass
-from .state import S, E, C, GRANT
+from .state import S, E, M, C, GRANT
 from .physics import input_one, age_one, gate_one
 from .relations import derive, _compose_derived
 from .resources import work_cost, arithmetic_usage
@@ -67,10 +67,36 @@ def advance_state(w,reverse=False):
     return evolve(w,reverse)[0]
 
 FIXED_HISTORY_COST=2*C*102
+# Candidate-only abstract credit reservation. Not a D04 word-level cost proof.
+FORMATION_PER_OFFER=128
 
-def evolve_history(w,reverse=False,*,record=True,dependencies=None,consumed_trial=False):
+def _decoded_expression(word):
+    if any(v not in (0,1,2) for v in word):return None
+    op,arg=3*word[0]+word[1],3*word[2]+word[3]
+    if op in (0,1,4,5):return op,0
+    if op==2:return op,arg%2
+    if op==3:return op,arg%3
+    if op==6:return op,arg
+    return None
+
+def _formation_permit(w,X,after_input,gates,r):
+    j,k=r.actor,r.address
+    h,b,x,i=w.history[j],w.base.rows[j],X[j],after_input[j]
+    if not h[E]==b[E]==x[E]:return False
+    wh,wb,wx,wi=(a[M+k:M+k+4] for a in (h,b,x,i))
+    if wx in (wh,wb):return True
+    code=_decoded_expression(wx)
+    if code is not None and code in (_decoded_expression(wh),_decoded_expression(wb)):return True
+    for actor,p,old,v in gates:
+        if actor!=j or old==v:continue
+        if wi==wb and wi!=wx and k<=p<k+4:return True
+        if i[S]==3 and x[S]==2 and p>=48:return True
+    return False
+
+def evolve_history(w,reverse=False,*,record=True,dependencies=None,consumed_trial=False,formation_trial=False):
     """G1 physical transition using exactly the same preparation and composition."""
     b=w.base; t=b.tick
+    if consumed_trial and formation_trial:raise ValueError("distinct engineering trials")
     if consumed_trial and dependencies is None:dependencies=[]
     if dependencies is None:
         X,token,active,occ,after_input,releases,gates,rels,base_cost=prepare(b,reverse)
@@ -79,6 +105,7 @@ def evolve_history(w,reverse=False,*,record=True,dependencies=None,consumed_tria
     if consumed_trial:
         actual={(d['actor'],d['address']):d['consumed'] for d in dependencies}
     compare_cost=sum(1+len(r.reads) for r in rels)
+    if formation_trial:compare_cost+=FORMATION_PER_OFFER*len(rels)
     delta={(j,k):(h,x) for j in range(C) for k,(h,x) in enumerate(zip(w.history[j],X[j])) if h!=x}
     support=[];eligible=[]
     if base_cost+FIXED_HISTORY_COST+compare_cost>GRANT:
@@ -95,7 +122,9 @@ def evolve_history(w,reverse=False,*,record=True,dependencies=None,consumed_tria
                 causes=tuple((key,*delta[key]) for key in sorted(keys))
                 support.append((r.actor,r.address,causes,decision))
             if decision:eligible.append(r)
-        rows,accepted,conflict,status=_compose_derived(X,eligible,t)
+        if formation_trial:
+            rows,accepted,conflict,status=_compose_derived(X,eligible,t,permit=lambda r:_formation_permit(w,X,after_input,gates,r))
+        else:rows,accepted,conflict,status=_compose_derived(X,eligible,t)
     after=type(w)(b._successor(rows,GRANT-cost),X)
     if not record:return (after,)
     trace=Trace(token,active,occ,after_input,releases,gates,X,rels,accepted,conflict,status,cost)

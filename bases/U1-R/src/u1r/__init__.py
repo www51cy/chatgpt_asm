@@ -12,4 +12,4 @@ def step(w,reverse=False):
 def advance_state(w,reverse=False):
     """Same physical submission, without event observation."""
     if type(w) is not World:raise ValueError("complete U1-R World required")
-    return evolve_history(w,reverse)[0]
+    return evolve_history(w,reverse,record=False)[0]

@@ -69,7 +69,19 @@ def derive(rows,j,k,t,occupied,active):
         if (a,b) not in reads:get(a,b)
     return Rel(j,k,word,kind,tuple(sorted(reads.items())),tuple(sorted(w.items())))
 
-def compose(rows,rels,t):
+def compose(rows,rels,t,*,base=None):
+    """External composition requires exact prepared snapshot and derived relations."""
+    from .state import World
+    from .transition import prepare
+    if type(base) is not World or t!=base.tick:raise ValueError('authenticated preparation required')
+    snapshot,*_,offered,cost=prepare(base)
+    if rows!=snapshot:raise ValueError('invalid preparation snapshot')
+    rels=tuple(rels)
+    if any(type(r) is not Rel or r not in offered for r in rels) or len(set(rels))!=len(rels):
+        raise ValueError('unproven relation')
+    return _compose_derived(rows,rels,t)
+
+def _compose_derived(rows,rels,t):
     rels=tuple(sorted(rels,key=lambda r:(r.actor,r.address)))
     values=defaultdict(set)
     for r in rels:

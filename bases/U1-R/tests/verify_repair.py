@@ -50,8 +50,8 @@ def run():
             counts['rehashed_invalid_checkpoint_rejected']+=1
     for key in [(-1,0),(0,-1),(3,0),(0,102),(True,0),(0,True)]:
         reject(lambda:st.patch(empty,{key:0}));counts['invalid_field_patch_rejected']+=1
-        reject(lambda:rel.compose(empty,[rel.Rel(0,0,(0,0,0,0),'BAD',(),((key,0),))],0));counts['invalid_relation_write_rejected']+=1
-    reject(lambda:rel.compose(empty,[rel.Rel(0,0,(0,0,0,0),'STALE',(((0,st.E),1),),())],0))
+        reject(lambda:rel._compose_derived(empty,[rel.Rel(0,0,(0,0,0,0),'BAD',(),((key,0),))],0));counts['invalid_relation_write_rejected']+=1
+    reject(lambda:rel._compose_derived(empty,[rel.Rel(0,0,(0,0,0,0),'STALE',(((0,st.E),1),),())],0))
     counts['stale_relation_rejected']+=1
     assert st.patch(empty,{}) is empty and st.patch(empty,{(0,st.M):3}) is empty
     changed=st.patch(empty,{(1,st.E):5})
@@ -94,22 +94,21 @@ def run():
         proc=subprocess.run([sys.executable,'-O','-I','-c',f'import sys;sys.path.insert(0,{str(root/SRC.relative_to(ROOT))!r});import u1r'],capture_output=True,text=True)
         assert proc.returncode!=0 and 'fixed input microprogram identity' in proc.stderr
         counts['optimized_tampered_program_rejected']+=1
-    proc=subprocess.run([sys.executable,'-O','-I','-c',f'import sys;sys.path.insert(0,{str(SRC)!r});from u1r import state as st,relations as r; rows=(st.free(0),)*3; r.compose(rows,[r.Rel(0,0,(0,0,0,0),"STALE",(((0,st.E),1),),())],0)'],capture_output=True,text=True)
+    proc=subprocess.run([sys.executable,'-O','-I','-c',f'import sys;sys.path.insert(0,{str(SRC)!r});from u1r import state as st,relations as r; rows=(st.free(0),)*3; r._compose_derived(rows,[r.Rel(0,0,(0,0,0,0),"STALE",(((0,st.E),1),),())],0)'],capture_output=True,text=True)
     assert proc.returncode!=0 and 'invalid or stale relation read' in proc.stderr
     counts['optimized_stale_relation_rejected']+=1
     for script in ('verify_unified.py','verify_single_engine.py','verify_repair.py'):
         proc=subprocess.run([sys.executable,'-O','-I',str(P/script)],capture_output=True,text=True)
         assert proc.returncode!=0 and 'acceptance requires enabled assertions' in proc.stderr
         counts['optimized_acceptance_rejected']+=1
-    # Review-only counterexamples, deliberately not fixed pending physical/interface decision.
     h=(st.free(100),)*3
-    hypothetical=u1r.World(base,h)
+    reject(lambda:u1r.World(base,h))
     forged=rel.Rel(0,0,(0,0,0,0),'FORGED',(((0,st.E),0),),(((0,st.E),7),))
-    forged_after=rel.compose(empty,[forged],0)[0]
-    review={'history_epoch_exceeds_current':hypothetical.history[0][st.E]>base.rows[0][st.E],
-            'external_unproven_relation_changes_epoch':forged_after[0][st.E]}
-    assert review=={'history_epoch_exceeds_current':True,'external_unproven_relation_changes_epoch':7}
+    reject(lambda:rel.compose(empty,[forged],0))
+    reject(lambda:rel.compose(empty,[forged],0,base=base))
+    assert rel.compose(empty,[],0,base=base)[0]==empty
+    review={'history_epoch_rejected':True,'unproven_relation_rejected':True}
     # Full original G0/G1 regression, independent isolated G1 replay, and observations.
     result=json.loads(subprocess.check_output([sys.executable,'-I',str(P/'verify_single_engine.py')]))
-    print(json.dumps({'status':'BOUNDED_REPAIR_PASS','input_commit':'d226a16e49376c4d4554b5f1210e9e48a98804a6','repair_checks':dict(counts),'review_only_counterexamples':review,'regression':result,'boundary':'Engineering fixtures only; no new natural trajectory or changed valid-state physical law.'},sort_keys=True,indent=2))
+    print(json.dumps({'status':'BOUNDED_REPAIR_PASS','input_commit':'c625b73d0511a7f5a5a68765ae66cc65cf7e4bc5','repair_checks':dict(counts),'closed_counterexamples':review,'regression':result,'boundary':'Engineering fixtures only; no new natural trajectory or changed valid-state physical law.'},sort_keys=True,indent=2))
 if __name__=='__main__':run()

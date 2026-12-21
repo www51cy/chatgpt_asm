@@ -130,6 +130,8 @@ class HistoryWorld:
     def __post_init__(self):
         if type(self.base) is not World or not legal(self.history,self.base.tick):
             raise ValueError('illegal G1 history domain')
+        if any(not 0<=r[E]-h[E]<=1 for r,h in zip(self.base.rows,self.history)):
+            raise ValueError('history epoch incompatible with boundary')
 
     @classmethod
     def from_base(cls,base):

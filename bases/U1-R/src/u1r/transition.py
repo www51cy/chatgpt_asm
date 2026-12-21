@@ -2,7 +2,7 @@
 from dataclasses import dataclass
 from .state import S, E, C, GRANT
 from .physics import input_one, age_one, gate_one
-from .relations import derive, compose
+from .relations import derive, _compose_derived
 from .resources import work_cost
 
 @dataclass(frozen=True)
@@ -47,7 +47,7 @@ def prepare(w,reverse=False):
 def evolve(w,reverse=False):
     rows,token,active,occ,after_input,releases,gates,rels,cost=prepare(w,reverse)
     pre_rel=rows
-    rows,accepted,conflict,status=compose(rows,rels,w.tick)
+    rows,accepted,conflict,status=_compose_derived(rows,rels,w.tick)
     after=w._successor(rows,GRANT-cost)
     return after,Trace(token,active,occ,after_input,tuple(releases),tuple(gates),pre_rel,rels,accepted,conflict,status,cost)
 
@@ -57,7 +57,7 @@ def advance_state(w,reverse=False):
 
 FIXED_HISTORY_COST=2*C*102
 
-def evolve_history(w,reverse=False):
+def evolve_history(w,reverse=False,*,record=True):
     """G1 physical transition using exactly the same preparation and composition."""
     b=w.base; t=b.tick
     X,token,active,occ,after_input,releases,gates,rels,base_cost=prepare(b,reverse)
@@ -72,11 +72,14 @@ def evolve_history(w,reverse=False):
         cost=base_cost+FIXED_HISTORY_COST+compare_cost
         for r in rels:
             reads={k for k,_ in r.reads}|{(r.actor,E)}
-            causes=tuple((key,*delta[key]) for key in sorted(reads.intersection(delta)))
-            decision=bool(r.writes and causes)
-            support.append((r.actor,r.address,causes,decision))
+            keys=reads.intersection(delta)
+            decision=bool(r.writes and keys)
+            if record:
+                causes=tuple((key,*delta[key]) for key in sorted(keys))
+                support.append((r.actor,r.address,causes,decision))
             if decision:eligible.append(r)
-        rows,accepted,conflict,status=compose(X,eligible,t)
+        rows,accepted,conflict,status=_compose_derived(X,eligible,t)
     after=type(w)(b._successor(rows,GRANT-cost),X)
+    if not record:return (after,)
     trace=Trace(token,active,occ,after_input,releases,gates,X,rels,accepted,conflict,status,cost)
     return after,trace,base_cost,compare_cost,delta,tuple(support),tuple(eligible)

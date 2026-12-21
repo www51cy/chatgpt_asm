@@ -2,6 +2,9 @@
 
 **北极星不变。** U1-R不是人工搭建一个关系网，也不是取消PC后把所有内容解释为程序。它是一个有限开放材料世界，研究有效加工组织能否在固定元法则下由历史形成、保持、使用、重组并促成后继组织形成。L567/U1/I08为原有冻结对照。
 
+## 当前统一工程入口
+[src/u1r.py](src/u1r.py) 的 World/step/advance_state 为唯一当前入口，保持G1/v1检查点及固定物理。G0A与G1历史回归入口分别调用同一个 [transition.prepare](src/g0a/transition.py)（原INPUT/AGE/GATE/derive/work_cost），并共享compose；G1差分守卫与状态提交在evolve_history，观察在observe_history，均无观察反馈。原G0/R0/R1源不动；G0A/G1变更前源码、原清单与原账本按固定旧HEAD引用。实际各320拍完整原件回归、40/40各自分段恢复，历史干预复现；[整合验收](../../artifacts/U1_R_UNIFIED/RESULT.md)。以下G0A/G1描述保留历史结构及物理语义；不表示两个独立当前整机权威。设计D02/D03/D04/D05/D09仍约束统一入口，非全设计验收。
+
 ## 1. 三种结构不可混同
 
 |层|机器构造职责|不属于该层|

@@ -10,6 +10,7 @@
 |[resources.py](src/u1r/resources.py)|原有限抽象信用包络|
 |[transition.py](src/u1r/transition.py)|唯一当前G1实际转移、共享准备及历史守卫；G0历史回归函数同一模块|
 |[observe.py](src/u1r/observe.py)|事件投影；不反馈物理|
+|[continuity.py](src/u1r/continuity.py)|外部锚定的紧凑工程接续与持久化；不反馈物理|
 |[__init__.py](src/u1r/__init__.py)|唯一当前整机公开入口|
 
 ```mermaid
@@ -26,9 +27,7 @@ flowchart TD
     N -.-> O
 ```
 
-原g0a六模块仅是当前模块的同一对象别名；g1.World/transition/advance_state 与当前API对象相同。R0/R1/G0参考源不在当前依赖闭包。源包在无旧机源码的独立临时根320/320完整事件、后态、恢复真实回归，上一轮640拍与366次因果干预结果逐字节复现。[实际收口结果](../../artifacts/U1_R_UNIFIED/SINGLE_ENGINE_RESULT.md)。
-
-下列分阶段结构说明为历史语义、事实及目标约束；旧实现的精确原件见 [e2de1d6c](https://github.com/www51cy/chatgpt_asm/tree/e2de1d6ca7f308988f61663782810b0b135d5e3a/bases/U1-R)。它们不是并行的当前整机，也不允许各自发展。
+旧R0/R1/G0/G0A/G1实现及兼容导入已从当前工作树删除，当前工程和验收器均直接使用唯一源码包。旧语义和精确参考原件见[删除前固定提交](https://github.com/www51cy/chatgpt_asm/tree/38577b24f293277aa5e8b9b217251dde58411b5c/bases/U1-R)。原始证据仍保留；640拍与366次因果干预仍逐项复算。
 
 ## 1. 三种结构不可混同
 
@@ -67,7 +66,7 @@ flowchart TD
 
 ## 3. G0A 历史可执行结构（现已纳入统一源码包）
 
-G0原实现为单文件 [src/world.py](src/world.py)，保留为精确历史参考。G0A是它的同法则结构分解，不引入新机制。实际调用入口 [src/g0a/__init__.py](src/g0a/__init__.py)；唯一新实现的边界状态转换为 transition.evolve，观测从已完成转换产生，不反向决定动力学。
+原G0单文件及G0A分层的历史参考均在固定提交保留。当前相同基础投影只由共享 transition.evolve 供旧证据复算，观测从已完成转换产生，不反向决定动力学。
 
 ```mermaid
 flowchart TD
@@ -90,12 +89,12 @@ flowchart TD
 
 |实际职责|代码权威|输入 → 输出|
 |---|---|---|
-|状态域和边界身份|[state.py](src/g0a/state.py)|槽状态、环境符号、tick、游标、信用 → Q判定/完整边界/检查点|
-|固定继承物理|[physics.py](src/g0a/physics.py)|合法快照及环境输入 → 材料改变、AGE释放、GATE改写|
-|关系物理|[relations.py](src/g0a/relations.py)|当拍材料及绑定 → Rel(actor,address,word,reads,writes) → 同快照兼容并集|
-|有限资源|[resources.py](src/g0a/resources.py)|活动/占用数量、输入、窗口 → 抽象工作信用；超额拒绝|
-|统一边界|[transition.py](src/g0a/transition.py)|World → next World + 只读 Trace；advance_state 不执行观察|
-|观察接口|[observe.py](src/g0a/observe.py)|before/after/Trace → 事件字典；没有物理提交权限|
+|状态域和边界身份|[state.py](src/u1r/state.py)|槽状态、环境符号、tick、游标、信用 → Q判定/完整边界/检查点|
+|固定继承物理|[physics.py](src/u1r/physics.py)|合法快照及环境输入 → 材料改变、AGE释放、GATE改写|
+|关系物理|[relations.py](src/u1r/relations.py)|当拍材料及绑定 → Rel(actor,address,word,reads,writes) → 同快照兼容并集|
+|有限资源|[resources.py](src/u1r/resources.py)|活动/占用数量、输入、窗口 → 抽象工作信用；超额拒绝|
+|统一边界|[transition.py](src/u1r/transition.py)|World → next World + 只读 Trace；advance_state 不执行观察|
+|观察接口|[observe.py](src/u1r/observe.py)|before/after/Trace → 事件字典；没有物理提交权限|
 
 依赖方向：physics/relations/resources 均依赖 state；transition 依赖四者，**不依赖 observe**；观察依赖 state 和只读 trace 输入；公开入口 advance 先转换后观察。原G0的检查点schema和编码、完整事件对象保持一致，因此科学证据能逐拍对比。
 
@@ -111,7 +110,7 @@ G0A World(profile,rows,tick,tape,cursor,credit)。rows 仍由固定三槽组成�
 
 ## 4. G1 动态历史进入真实机器（现已纳入统一源码包）
 
-G1在G0A上新增有限实际历史H，完整机器状态(World,H)，其中H是上一拍关系推导之前的槽状态，初始工程前像H=当前槽投影。H不是观察历史，不从外部注入关系图。当前X经原固定INPUT/AGE/GATE得到，已记账读支撑U(r)含来源槽epoch；只允许真实非空写关系且U(r)与差分字段集合有交集时进入组合。提交后H'=X。由此实际前轮加工改变下一次成立条件。完整状态检查点含H，未增加独立持久关系身份；保持原共享p0/r0、固定三槽和词窗口。([源码](src/g1/__init__.py))
+G1在G0A上新增有限实际历史H，完整机器状态(World,H)，其中H是上一拍关系推导之前的槽状态，初始工程前像H=当前槽投影。H不是观察历史，不从外部注入关系图。当前X经原固定INPUT/AGE/GATE得到，已记账读支撑U(r)含来源槽epoch；只允许真实非空写关系且U(r)与差分字段集合有交集时进入组合。提交后H'=X。由此实际前轮加工改变下一次成立条件。完整状态检查点含H，未增加独立持久关系身份；保持原共享p0/r0、固定三槽和词窗口。([现行源码](src/u1r/transition.py))
 
 20前像两profile固定320拍实际计算：原G0兼容首填9/9保持；统一窗口9/10保持并有1新首填身份；历史干预67/320实际槽输出改变、19首填变化，46合法前轮贡献回置中25改变其他后轮输出且1改变生产首填值。但统一窗口全部20个终点仍无LIVE，兼容分配1→0。限定接受动态历史和跨轮供值作用，不接受整体扫描差分激活为最终控制物理。下一代必须发展真实绑定身份、激活/消费共同形成，而非扩大历史/解释窗口或预装组织。
 

@@ -6,17 +6,18 @@
 - 当前公开入口 `u1r.World`、`u1r.step`、`u1r.advance_state`；`u1r.BaseWorld` 是完整世界中的基础状态，不是另一台当前机器。检查点保持 U1-R-G1/v1。
 - [本轮单一工程实算](../../artifacts/U1_R_UNIFIED/SINGLE_ENGINE_RESULT.md) · [结果JSON](../../artifacts/U1_R_UNIFIED/single_engine_result.json) · [验收器](tests/verify_single_engine.py) · [唯一交接](../../artifacts/U1_R_UNIFIED/HANDOFF.md)。
 
-## 继承资产而非并行机器
+## 单一源码与历史追溯
 
-|历史研究资产|已纳入当前实现|历史用途|
-|---|---|---|
-|R0|关系推导、真实读写足迹|[原局部原语](R0/relations.py)，仅历史参考|
-|R1|同快照竞争、兼容并集|[原局部组合](R1/relations.py)，仅历史参考|
-|G0|宽字符、AGE、GATE、资源、整机边界|[原整机](src/world.py)，仅历史精确参考|
-|G0A|分层、共享执行与非干扰观察|[兼容入口](src/g0a/__init__.py)，模块别名，无独立实现|
-|G1|动态历史H、关系激活、完整检查点|[兼容入口](src/g1/__init__.py)，调用当前U1-R，无独立实现|
+R0、R1、G0、G0A、G1 的现行独立目录、兼容导入和旧专用测试已移除。不再维护旧机器入口，仅使用 `src/u1r/`。
 
-旧法则及证据路径不删除、不混为同一自然轨迹。原上轮代码和设计描述 [固定提交 e2de1d6c](https://github.com/www51cy/chatgpt_asm/tree/e2de1d6ca7f308988f61663782810b0b135d5e3a/bases/U1-R) 可逐字节回查。
+|继承能力|唯一现行实现|
+|---|---|
+|关系推导、竞争与组合|[relations.py](src/u1r/relations.py)|
+|宽字符、AGE、GATE|[physics.py](src/u1r/physics.py)|
+|完整状态与历史激活|[state.py](src/u1r/state.py)、[transition.py](src/u1r/transition.py)|
+|有限资源、无干扰观察与接续|[resources.py](src/u1r/resources.py)、[observe.py](src/u1r/observe.py)、[continuity.py](src/u1r/continuity.py)|
+
+历史源码和旧专用测试统一从[删除前固定提交 38577b24](https://github.com/www51cy/chatgpt_asm/tree/38577b24f293277aa5e8b9b217251dde58411b5c/bases/U1-R)恢复，不在当前目录复制；原始科学数据、账本与反证在 [evidence/README.md](evidence/README.md) 索引中保留。历史G0基础状态与G1完整状态checkpoint schema不改，历史基础投影仅在现行共享内核中供验收使用，不能作为另一个公开整机。
 
 ## 运行及验收
 
@@ -24,9 +25,10 @@
 
 ```sh
 python -I bases/U1-R/tests/verify_repair.py
+python -I bases/U1-R/tests/verify_closure.py
 ```
 
-当前包在不存在旧源码的独立临时根实际恢复并回归320/320拍；原G0/G1各320拍、历史重置320及合法回置46复现，上轮结果逐字节一致。历史统一窗口20个终点仍无LIVE，不能把整合当科学突破。
+当前包在不存在旧源码的独立临时根实际恢复并回归320/320拍；原G0/G1各320拍、历史重置320及合法回置46复现，原统一归档回归结果逐字节一致。历史统一窗口20个终点仍无LIVE，不能把整合当科学突破。
 
 ## 迭代约束
 

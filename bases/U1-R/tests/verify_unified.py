@@ -2,15 +2,19 @@
 if not __debug__:raise RuntimeError('acceptance requires enabled assertions; do not use -O')
 import collections,gzip,json,pathlib,sys
 from unittest.mock import patch
-import importlib
 from dataclasses import replace
 P=pathlib.Path(__file__).resolve().parent
 ROOT=P.parents[2]
 sys.path.insert(0,str(P.parent/'src'))
-import g0a as g0
-import g1,u1r
-from g0a import state as st
+import u1r
+from u1r import state as st, transition as kernel
+from u1r.observe import observe
 from hashlib import sha256
+
+def replay_base(w,reverse=False):
+    """Historical base projection using the shared canonical kernel only."""
+    after,trace=kernel.evolve(w,reverse)
+    return after,observe(w,after,trace)
 
 def eq(a,b):
     assert st.enc(a)==st.enc(b)
@@ -48,18 +52,16 @@ def run():
     g0s,z0,r0=archive('G0');g1s,z1,r1=archive('G1')
     assert g0s.keys()==g1s.keys()
     stats=collections.Counter();profiles=collections.defaultdict(collections.Counter)
-    assert u1r.step is g1.transition and u1r.World is g1.World
-    kernel=importlib.import_module('g0a.transition')
     for key,rs in g1s.items():
         old=g0s[key];a=rs[0];profile=a['profile']
         assert [(r['tick'],r['token'],r['original_admit']) for r in rs]==[(r['tick'],r['token'],r['original_admit']) for r in old]
         tape=tuple(r['token'] for r in rs)
-        base=g0.World(profile,tuple(map(tuple,a['history'])),a['tick'],tape)
+        base=u1r.BaseWorld(profile,tuple(map(tuple,a['history'])),a['tick'],tape)
         w=u1r.World.from_base(base)
         assert base.digest()==old[0]['before'] and w.digest()==a['before']
         stats['authenticated_initial_boundaries']+=1
         for i,(r0e,r1e) in enumerate(zip(old,rs)):
-            for mode,w0,ref,step,unobserved in [('G0',base,r0e,g0.advance,g0.advance_state),('G1',w,r1e,u1r.step,u1r.advance_state)]:
+            for mode,w0,ref,step,unobserved in [('G0',base,r0e,replay_base,kernel.advance_state),('G1',w,r1e,u1r.step,u1r.advance_state)]:
                 before=w0.checkpoint()
                 with patch.object(kernel,'prepare',wraps=kernel.prepare) as prep, patch.object(kernel,'physical',wraps=kernel.physical) as physical, patch.object(kernel,'work_cost',wraps=kernel.work_cost) as cost:
                     after,event=step(w0)
@@ -102,7 +104,7 @@ def run():
                         stats['prior_intervention_exact']+=1
                     w=after
             if i==3:saved0,saved1=base.checkpoint(),w.checkpoint()
-        for mode,seed,end,step in [('G0',saved0,base,g0.advance),('G1',saved1,w,u1r.step)]:
+        for mode,seed,end,step in [('G0',saved0,base,replay_base),('G1',saved1,w,u1r.step)]:
             cur=type(end).restore(seed)
             for ref in (old[4:] if mode=='G0' else rs[4:]):
                 cur,event=step(cur);eq(event,{k:ref[k] for k in event})

@@ -31,3 +31,7 @@
 
 ## Q01—Q12 实际裁决
 见 [CLOSURE_RESULT.md](CLOSURE_RESULT.md)、[closure_result.json](closure_result.json)、[closure_regression.json](closure_regression.json)。Q01接口及Q08有限工程修复；Q11保留历史参考决策。Q02/Q03/Q05/Q07/Q09/Q10/Q12有限补齐；Q04/Q06直接双端口移植被真实旧生产反证拒绝。后继在原u1r工程解决实际完整消费闭包、微动作费用与D05独立确认，不启动自然历史或把归档工程切点拼接为自然历史。
+
+
+## 委方目录清理
+当前旧 R0/R1/G0/G0A/G1 源码与兼容入口删除；历史源码从固定 38577b24 回查，原计算数据及历史清单保留。当前所有测试直接使用 u1r，历史基础投影仅供共享内核回归；见 [CLEANUP.md](CLEANUP.md) 和 [cleanup_regression.json](cleanup_regression.json)。不改变后继科研构造目标及自然授权。

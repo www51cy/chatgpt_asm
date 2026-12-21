@@ -7,7 +7,10 @@ if not __debug__:raise RuntimeError('acceptance requires enabled assertions; do 
 sys.path.insert(0,str(SRC))
 import u1r
 from u1r import state as st,physics as ph,relations as rel
-import world as reference  # frozen G0 input interpreter, independent historical oracle
+# Ordered input/output digest captured from historical world.py at 38577b24
+# (Git blob bb1ce5a1a022864189e7813c17a283c16b8c6789), before deleting it.
+# Independent fixed answer, not generated from the current interpreter.
+INPUT_ORACLE_SHA256='0877a628cd28c0529650e76eae3b2c6ad81bc256cc0c226d0fb8908783166e9b' 
 
 def reject(fn):
     try:fn()
@@ -66,9 +69,9 @@ def run():
         token=rng.randrange(0x110000)
         if 0xd800<=token<=0xdfff:token=0xe000
         probes.append((tuple(rng.randrange(3) for _ in range(48)),token))
-    for cells,token in probes:
-        assert ph.widened(cells,token)==reference.widened(cells,token)
-        counts['input_microprogram_exact']+=1
+    actual=[(cells,token,ph.widened(cells,token)) for cells,token in probes]
+    assert hashlib.sha256(st.enc(actual)).hexdigest()==INPUT_ORACLE_SHA256
+    counts['input_microprogram_exact']=len(actual)
     # Structural performance proof: one validation on admission; zero tape-token
     # validations on successor construction, with unchanged tape identity.
     tape=(65,)*68488
@@ -110,5 +113,5 @@ def run():
     review={'history_epoch_rejected':True,'unproven_relation_rejected':True}
     # Full original G0/G1 regression, independent isolated G1 replay, and observations.
     result=json.loads(subprocess.check_output([sys.executable,'-I',str(P/'verify_single_engine.py')]))
-    print(json.dumps({'status':'BOUNDED_REPAIR_PASS','input_commit':'c625b73d0511a7f5a5a68765ae66cc65cf7e4bc5','repair_checks':dict(counts),'closed_counterexamples':review,'regression':result,'boundary':'Engineering fixtures only; no new natural trajectory or changed valid-state physical law.'},sort_keys=True,indent=2))
+    print(json.dumps({'status':'BOUNDED_REPAIR_PASS','input_commit':'38577b24f293277aa5e8b9b217251dde58411b5c','repair_checks':dict(counts),'closed_counterexamples':review,'regression':result,'boundary':'Engineering fixtures only; no new natural trajectory or changed valid-state physical law.'},sort_keys=True,indent=2))
 if __name__=='__main__':run()

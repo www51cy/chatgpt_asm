@@ -1,6 +1,6 @@
 """Cold canonical U1-R import, production dependency closure, archived replay."""
 if not __debug__:raise RuntimeError('acceptance requires enabled assertions; do not use -O')
-import gzip, hashlib, importlib, json, pathlib, subprocess, sys, shutil, tempfile
+import gzip, hashlib, importlib.util, json, pathlib, subprocess, sys, shutil, tempfile
 P=pathlib.Path(__file__).resolve().parent
 ROOT=P.parents[2]
 SRC=P.parent/'src'
@@ -69,23 +69,19 @@ def run():
         assert not any((isolated/path).exists() for path in ('bases/U1-R/R0','bases/U1-R/R1','bases/U1-R/src/world.py','bases/U1-R/src/g0a','bases/U1-R/src/g1'))
         isolated_result=json.loads(subprocess.check_output([sys.executable,'-I',str(isolated/P.relative_to(ROOT)/'verify_single_engine.py'),'--canonical-only']))
         assert isolated_result=={'windows':windows,'ticks':ticks,'restore':restores,'modules':sorted(expected)}
-    # Historical ports available only on explicit import; verify identity, not merely equality.
-    import g0a,g1
-    aliases=0
-    for name in ('state','physics','relations','resources','transition','observe'):
-        assert importlib.import_module('g0a.'+name) is importlib.import_module('u1r.'+name)
-        aliases+=1
-    assert g1.World is u1r.World and g1.transition is u1r.step and g1.advance_state is u1r.advance_state
-    assert g0a.World is u1r.BaseWorld
-    assert g0a.derive is u1r.relations.derive and g0a.compose is u1r.relations.compose
+    # Verify repository removal, not just absence from sys.modules.
+    removed_paths=('R0','R1','src/world.py','src/g0a','src/g1')
+    assert all(not (P.parent/path).exists() for path in removed_paths)
+    for name in ('world','g0a','g1'):
+        assert importlib.util.find_spec(name) is None,name
     # In a second cold process, the unchanged prior G0/G1 and causal verifier
     # must reproduce its entire archived result byte-for-byte, not a subset.
     previous=(ROOT/'artifacts/U1_R_UNIFIED/result.json').read_bytes()
     result=subprocess.check_output([sys.executable,'-I',str(P/'verify_unified.py')])
     assert result==previous
-    report={'status':'BOUNDED_SINGLE_ENGINE_PASS','input_commit':'e2de1d6ca7f308988f61663782810b0b135d5e3a',
+    report={'status':'BOUNDED_SINGLE_ENGINE_PASS','input_commit':'38577b24f293277aa5e8b9b217251dde58411b5c',
       'current_entry':'u1r.step','canonical_modules':sorted(expected),'legacy_imports_during_canonical_replay':[],
-      'legacy_module_identity_aliases':aliases,'legacy_g1_api_identity':3,'legacy_g0_api_identity':3,
+      'legacy_paths_absent':list(removed_paths),'legacy_imports_unavailable':3,
       'isolated_without_legacy_source':isolated_result,'cold_current_windows':windows,'cold_current_exact_ticks':ticks,'cold_current_restore_ticks':restores,
       'prior_regression_result_byte_identical':True,'prior_regression_result_sha256':sha(result),
       'prior_regression_counts':json.loads(result)['counts'],

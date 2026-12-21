@@ -13,3 +13,8 @@
 - [现行源码修复及待裁决](../../../artifacts/U1_R_UNIFIED/REPAIR_REVIEW.md) · [实际修复回归](../../../artifacts/U1_R_UNIFIED/repair_result.json) · [宿主基准](../../../artifacts/U1_R_UNIFIED/repair_benchmark.json) · [修复版本SHA](../../../artifacts/U1_R_UNIFIED/REPAIR_SHA256SUMS)
 
 历史源码SHA必须在对应冻结提交核验；现行修复不覆盖旧manifest或旧实验结果。
+
+
+## 源码历史与当前回归
+
+旧源码及其专用验收器从[删除前固定版本 38577b24](https://github.com/www51cy/chatgpt_asm/tree/38577b24f293277aa5e8b9b217251dde58411b5c/bases/U1-R)恢复。上列历史报告与SHA清单保持原件，不应在清理后的工作树直接执行已归档的旧命令。当前回归入口见 [README](../README.md)。

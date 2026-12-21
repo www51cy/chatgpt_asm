@@ -1,0 +1,105 @@
+{
+  "boundary": "Engineering fixtures only; no new natural trajectory or changed valid-state physical law.",
+  "closed_counterexamples": {
+    "history_epoch_rejected": true,
+    "unproven_relation_rejected": true
+  },
+  "input_commit": "38577b24f293277aa5e8b9b217251dde58411b5c",
+  "regression": {
+    "boundary": "Same physical law and checkpoint schema; archived engineering replay, no new natural trajectory or scientific stage.",
+    "canonical_modules": [
+      "u1r",
+      "u1r.observe",
+      "u1r.physics",
+      "u1r.relations",
+      "u1r.resources",
+      "u1r.state",
+      "u1r.transition"
+    ],
+    "canonical_source_sha256": {
+      "bases/U1-R/src/u1r/__init__.py": "f8c4fe9fa0877fef9573582ffae546baa67c37f3a8786bf7134386db5fbbce36",
+      "bases/U1-R/src/u1r/continuity.py": "dbb23802f97fb5ead9523712c38d4f9eda4a33dfa149c1039c0c1946472b38bd",
+      "bases/U1-R/src/u1r/observe.py": "c01e7e64b00c27d1ddcd76eaa0d3e093797f3c908464792f2e8976bf1521f523",
+      "bases/U1-R/src/u1r/physics.py": "9e06604c82b4ed0be0aa3e4c174200a473df407e0b78ed2f378bdb2ebdce3434",
+      "bases/U1-R/src/u1r/relations.py": "2467a283c952bcebc9b4dfe89eb0fa05099e02d745fa8f0ebde5cd31df102fda",
+      "bases/U1-R/src/u1r/resources.py": "3904a8dc01fe4934427d32bcf94a61b1473556ede8ede2fdb0eea1e2ff4f17f1",
+      "bases/U1-R/src/u1r/state.py": "69eedec2a040c9fb2d262aeeffcb0ded3522752ca83ad16cea8cf981f6d2c2a7",
+      "bases/U1-R/src/u1r/transition.py": "57ce4e6410fa2c1851861a0444b9a6ae053821b055a29a9bdee4b432d1fad815"
+    },
+    "cold_current_exact_ticks": 320,
+    "cold_current_restore_ticks": 320,
+    "cold_current_windows": 40,
+    "current_entry": "u1r.step",
+    "input_commit": "38577b24f293277aa5e8b9b217251dde58411b5c",
+    "isolated_without_legacy_source": {
+      "modules": [
+        "u1r",
+        "u1r.observe",
+        "u1r.physics",
+        "u1r.relations",
+        "u1r.resources",
+        "u1r.state",
+        "u1r.transition"
+      ],
+      "restore": 320,
+      "ticks": 320,
+      "windows": 40
+    },
+    "legacy_imports_during_canonical_replay": [],
+    "legacy_imports_unavailable": 3,
+    "legacy_paths_absent": [
+      "R0",
+      "R1",
+      "src/world.py",
+      "src/g0a",
+      "src/g1"
+    ],
+    "prior_regression_counts": {
+      "G0_EOF": 40,
+      "G0_exact": 320,
+      "G0_observation": 320,
+      "G0_restore": 320,
+      "G0_reverse": 320,
+      "G0_single_preparation": 320,
+      "G0_split": 40,
+      "G1_EOF": 40,
+      "G1_exact": 320,
+      "G1_observation": 320,
+      "G1_restore": 320,
+      "G1_reverse": 320,
+      "G1_single_preparation": 320,
+      "G1_split": 40,
+      "authenticated_initial_boundaries": 40,
+      "history_reset_exact": 320,
+      "invalid_history": 40,
+      "mutable_history": 40,
+      "prior_intervention_exact": 46
+    },
+    "prior_regression_result_byte_identical": true,
+    "prior_regression_result_sha256": "a9bd6e81eed4c19dd36a82c2cfb1418f8abc5e3505bd0f3b22eb25f9b2af823d",
+    "status": "BOUNDED_SINGLE_ENGINE_PASS"
+  },
+  "repair_checks": {
+    "admission_token_checks": 68488,
+    "checkpoint_exact_roundtrip": 2,
+    "incomplete_current_world_rejected": 2,
+    "input_microprogram_exact": 548,
+    "invalid_absent_material_rejected": 6,
+    "invalid_field_patch_rejected": 6,
+    "invalid_relation_window_rejected": 7,
+    "invalid_relation_write_rejected": 6,
+    "invalid_tape_rejected": 7,
+    "invalid_world_rejected": 8,
+    "long_tape_engineering_steps": 100,
+    "malformed_checkpoint_rejected": 22,
+    "malformed_state_rejected": 8,
+    "optimized_acceptance_rejected": 3,
+    "optimized_stale_relation_rejected": 1,
+    "optimized_tampered_program_rejected": 1,
+    "rehashed_invalid_checkpoint_rejected": 16,
+    "snapshot_copy_checks": 3,
+    "stale_relation_rejected": 1,
+    "successor_token_checks": 0
+  },
+  "status": "BOUNDED_REPAIR_PASS"
+}

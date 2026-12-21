@@ -35,3 +35,6 @@
 
 ## 委方目录清理
 当前旧 R0/R1/G0/G0A/G1 源码与兼容入口删除；历史源码从固定 38577b24 回查，原计算数据及历史清单保留。当前所有测试直接使用 u1r，历史基础投影仅供共享内核回归；见 [CLEANUP.md](CLEANUP.md) 和 [cleanup_regression.json](cleanup_regression.json)。不改变后继科研构造目标及自然授权。
+
+## 清理后源码边界复审
+继承714baf1c，A01—A08确定缺陷修复，54项新边界验收及原640拍/366干预/548输入对照/320紧凑接续保持，观察宿主基准5.36倍；新v2身份与原件不同，旧链仍按历史固定提交复算。见 [BOUNDARY_AUDIT.md](BOUNDARY_AUDIT.md) 及 [audit_boundary.json](audit_boundary.json)，B01—B09为审查保留缺口，非新自然运行授权。

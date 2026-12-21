@@ -6,20 +6,39 @@ independently, not from the untrusted journal. A receipt hash is not a signature
 from hashlib import sha256
 from pathlib import Path
 from dataclasses import dataclass
-import os,json,tempfile
-from . import World
+import os,json,tempfile,stat,errno
+from . import World, _core_source_pins, _LOADED_CORE_PINS
 from .state import enc,E,S,GRANT,C
-from .physics import MICRO
 from .transition import evolve_history,FIXED_HISTORY_COST
 from .observe import observe_history
 
 def digest(value):return sha256(enc(value)).hexdigest()
 
+_ADAPTER=Path(__file__)
+_LOADED_ADAPTER_PIN=sha256(_ADAPTER.read_bytes()).hexdigest()
+
 def physics_id():
-    folder=Path(__file__).parent
-    return digest([(name,sha256((folder/name).read_bytes()).hexdigest())
-                   for name in ('__init__.py','state.py','physics.py','relations.py','resources.py','transition.py','observe.py','continuity.py')]
-                  + [('microprogram',sha256(MICRO.read_bytes()).hexdigest())])
+    try:core=_core_source_pins();adapter=sha256(_ADAPTER.read_bytes()).hexdigest()
+    except OSError as e:raise ValueError('source unavailable since process startup') from e
+    if core!=_LOADED_CORE_PINS or adapter!=_LOADED_ADAPTER_PIN:
+        raise ValueError('source changed since process startup')
+    return digest([*core[:-1],('continuity.py',adapter),core[-1]])
+
+_RECEIPT_FIELDS=frozenset(('schema','context','previous','tick','cursor','before','after','event'))
+_HASH_FIELDS=('context','previous','before','after','event')
+_MAX_RECEIPT_BYTES=2048  # Host I/O bound for this fixed v2 schema, not machine credit.
+
+def _is_digest(value):
+    return type(value) is str and len(value)==64 and all(c in '0123456789abcdef' for c in value)
+
+def _validate_receipt(record):
+    if (type(record) is not dict or set(record)!=_RECEIPT_FIELDS or
+        type(record['schema']) is not str or record['schema']!='U1-R-receipt/v2' or
+        any(type(k) is not str for k in record) or
+        any(not _is_digest(record[k]) for k in _HASH_FIELDS) or
+        any(type(record[k]) is not int or not 0<=record[k]<2**64 for k in ('tick','cursor'))):
+        raise ValueError('invalid receipt schema')
+    return record
 
 @dataclass(frozen=True)
 class Context:
@@ -30,7 +49,7 @@ class Context:
     def identity(self):return digest(('U1-R-context/v2',self.root,self.tape,self.law,self.profile))
 
 def open_context(world,expected_root,expected_law):
-    if type(world) is not World or world.digest()!=expected_root or physics_id()!=expected_law:raise ValueError('untrusted root or physics')
+    if type(world) is not World or not _is_digest(expected_root) or not _is_digest(expected_law) or world.digest()!=expected_root or physics_id()!=expected_law:raise ValueError('untrusted root or physics')
     return Context(expected_root,digest(world.base.tape),expected_law,world.base.profile)
 
 def _state(w,ctx):
@@ -63,8 +82,16 @@ def _record(w,ctx,prev):
 def replay(root,expected_root,expected_law,records,expected_head):
     """Verify exact records against real computation and independent confirmed head."""
     ctx=open_context(root,expected_root,expected_law)
+    if not _is_digest(expected_head):raise ValueError('invalid confirmation head')
     w=root;head=ctx.identity()
+    try:records=iter(records)
+    except TypeError as e:raise ValueError('invalid receipt sequence') from e
     for rec in records:
+        _validate_receipt(rec)
+        if (w.base.cursor==len(w.base.tape) or w.base.tick==2**64-1 or
+            rec['context']!=ctx.identity() or rec['previous']!=head or
+            rec['tick']!=w.base.tick or rec['cursor']!=w.base.cursor or rec['before']!=_state(w,ctx)):
+            raise ValueError('invalid receipt boundary')
         w,actual,_=_record(w,ctx,head)
         if enc(rec)!=enc(actual):raise ValueError('receipt replay mismatch')
         head=digest(actual)
@@ -73,7 +100,7 @@ def replay(root,expected_root,expected_law,records,expected_head):
 
 def generate(root,expected_root,expected_law,count):
     """Engineering-only bounded replay; returns *unconfirmed* receipts and evidence."""
-    if type(count) is not int or count<0 or count>len(root.base.tape)-root.base.cursor:raise ValueError('invalid replay length')
+    if type(root) is not World or type(count) is not int or count<0 or count>min(len(root.base.tape)-root.base.cursor,2**64-1-root.base.tick):raise ValueError('invalid replay length')
     ctx=open_context(root,expected_root,expected_law)
     w=root;head=ctx.identity();records=[];events=[]
     for _ in range(count):
@@ -81,22 +108,40 @@ def generate(root,expected_root,expected_law,count):
         records.append(rec);events.append(evt);head=digest(rec)
     return w,records,events,head
 
+def _read_regular(path):
+    # Refuse non-regular objects before reading; O_NOFOLLOW/O_NONBLOCK also
+    # guard the open on platforms that support them. Trusted local directory,
+    # one writer: not a multi-writer hostile-filesystem security protocol.
+    if not stat.S_ISREG(os.lstat(path).st_mode):raise ValueError('receipt is not a regular file')
+    flags=os.O_RDONLY|getattr(os,'O_NOFOLLOW',0)|getattr(os,'O_NONBLOCK',0)|getattr(os,'O_BINARY',0)
+    try:fd=os.open(path,flags)
+    except OSError as e:
+        if e.errno==errno.ELOOP:raise ValueError('receipt is not a regular file') from e
+        raise
+    with os.fdopen(fd,'rb') as f:
+        if not stat.S_ISREG(os.fstat(f.fileno()).st_mode):raise ValueError('receipt is not a regular file')
+        raw=f.read(_MAX_RECEIPT_BYTES+1)
+    if len(raw)>_MAX_RECEIPT_BYTES:raise ValueError('receipt exceeds fixed schema bound')
+    return raw
+
 def publish(path,record):
-    """One-writer atomic, no overwrite, idempotent on identical canonical bytes."""
-    path=Path(path);payload=enc(record)
+    """One-writer atomic, no overwrite, idempotent on identical valid bytes."""
+    path=Path(path);payload=enc(_validate_receipt(record))
     fd,tmp=tempfile.mkstemp(dir=path.parent,prefix='.receipt-')
     try:
         with os.fdopen(fd,'wb') as f:f.write(payload);f.flush();os.fsync(f.fileno())
         try:os.link(tmp,path)
         except FileExistsError:
-            if path.read_bytes()!=payload:raise ValueError('receipt conflict')
-        d=os.open(path.parent,os.O_RDONLY)
-        try:os.fsync(d)
-        finally:os.close(d)
+            if _read_regular(path)!=payload:raise ValueError('receipt conflict')
     finally:os.unlink(tmp)
+    # Both publication and successful temporary-file cleanup precede sync.
+    d=os.open(path.parent,os.O_RDONLY)
+    try:os.fsync(d)
+    finally:os.close(d)
 
 def read(path):
-    raw=Path(path).read_bytes()
-    record=json.loads(raw)
+    raw=_read_regular(path)
+    try:record=_validate_receipt(json.loads(raw))
+    except (UnicodeError,RecursionError) as e:raise ValueError('invalid receipt encoding') from e
     if enc(record)!=raw:raise ValueError('noncanonical receipt')
     return record

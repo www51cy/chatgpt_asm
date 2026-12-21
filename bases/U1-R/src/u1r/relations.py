@@ -69,17 +69,32 @@ def derive(rows,j,k,t,occupied,active):
         if (a,b) not in reads:get(a,b)
     return Rel(j,k,word,kind,tuple(sorted(reads.items())),tuple(sorted(w.items())))
 
+def _exact_relation(r):
+    # Python equality allows bool/float aliases for integers. Source identity
+    # requires the exact immutable schema before equality or hashing.
+    if (type(r) is not Rel or type(r.actor) is not int or
+        type(r.address) is not int or type(r.kind) is not str or
+        type(r.word) is not tuple or len(r.word)!=4 or
+        any(type(v) is not int or v not in (0,1,2) for v in r.word)):
+        return False
+    return all(type(items) is tuple and all(
+        type(item) is tuple and len(item)==2 and field_key(item[0]) and
+        type(item[1]) is int for item in items) for items in (r.reads,r.writes))
+
 def compose(rows,rels,t,*,base=None):
-    """External composition requires exact prepared snapshot and derived relations."""
+    """External low-level comparison; not a current-world submission API."""
     from .state import World
     from .transition import prepare
-    if type(base) is not World or t!=base.tick:raise ValueError('authenticated preparation required')
-    snapshot,*_,offered,cost=prepare(base)
-    if rows!=snapshot:raise ValueError('invalid preparation snapshot')
-    rels=tuple(rels)
-    if any(type(r) is not Rel or r not in offered for r in rels) or len(set(rels))!=len(rels):
-        raise ValueError('unproven relation')
-    return _compose_derived(rows,rels,t)
+    if type(base) is not World or type(t) is not int or t!=base.tick:raise ValueError('authenticated preparation required')
+    snapshot,*_,offered,_cost=prepare(base)
+    if not legal(rows,t) or rows!=snapshot:raise ValueError('invalid preparation snapshot')
+    try:rels=tuple(rels)
+    except TypeError as e:raise ValueError('invalid relation collection') from e
+    allowed=set(offered);seen=set()
+    for r in rels:
+        if not _exact_relation(r) or r not in allowed or r in seen:raise ValueError('unproven relation')
+        seen.add(r)
+    return _compose_derived(snapshot,rels,t)
 
 def _compose_derived(rows,rels,t):
     rels=tuple(sorted(rels,key=lambda r:(r.actor,r.address)))

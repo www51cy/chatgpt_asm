@@ -1,7 +1,20 @@
-"""Single current U1-R machine. G0/G0A/G1 are historical regression interfaces."""
+"""Single current U1-R machine; old implementations exist only in Git history."""
 from .state import HistoryWorld as World, World as BaseWorld
 from .transition import evolve_history
 from .observe import observe_history
+from .physics import MICRO as _MICRO
+from hashlib import sha256 as _sha256
+from pathlib import Path as _Path
+
+def _core_source_pins():
+    folder=_Path(__file__).parent
+    return tuple((name,_sha256((folder/name).read_bytes()).hexdigest())
+        for name in ('__init__.py','state.py','physics.py','relations.py','resources.py','transition.py','observe.py')
+        )+(('microprogram',_sha256(_MICRO.read_bytes()).hexdigest()),)
+
+# Trusted-process startup pin, not runtime attestation. The physical core
+# does not require the optional continuity adapter to exist or be imported.
+_LOADED_CORE_PINS=_core_source_pins()
 
 def step(w,reverse=False):
     """Advance the existing complete G1 law; preserve U1-R-G1/v1 checkpoint."""

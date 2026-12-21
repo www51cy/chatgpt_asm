@@ -135,6 +135,7 @@ class HistoryWorld:
 
     @classmethod
     def from_base(cls,base):
+        if type(base) is not World:raise ValueError("complete base World required")
         return cls(base,base.rows)
 
     def image(self):

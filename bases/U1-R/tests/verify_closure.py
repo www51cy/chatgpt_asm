@@ -61,7 +61,9 @@ def dual(rows,j,k,t,occupied,active):
     return rel.Rel(j,k,word,kind,tuple(sorted(reads.items())),tuple(sorted(writes.items())))
 
 def main():
-    raw=[]
+    if len(sys.argv)==3 and sys.argv[1]=='--raw':raw=[]
+    elif len(sys.argv)==1:raw=None
+    else:raise ValueError('usage: verify_closure.py [--raw PATH]')
     groups,_,_=archive('G1');law=co.physics_id();stats=collections.Counter();experiments=[]
     for key,rs in groups.items():
         a=rs[0];b=st.World(a['profile'],tuple(map(tuple,a['history'])),a['tick'],tuple(r['token'] for r in rs))
@@ -86,7 +88,7 @@ def main():
         reject(lambda:co.replay(root,pin,'0'*64,records,head))
         stats['wrong_root_or_law_rejected']+=2
         for receipt,e,r in zip(records,events,rs):
-            raw.append({'key':key,'arm':'current','receipt':receipt,'event':e,'archived_before':r['before'],'archived_after':r['after']})
+            if raw is not None:raw.append({'key':key,'arm':'current','receipt':receipt,'event':e,'archived_before':r['before'],'archived_after':r['after']})
             c=e['credit_ledger']
             assert c['base']+c['history_delta']+c['compare_consumed']+c['remaining']==c['grant']
             assert e['firstfill']==[tuple(x) for x in r['firstfill']]
@@ -100,7 +102,7 @@ def main():
             for _ in rs:
                 cur,e=u1r.step(cur)
                 new.update((e['tick'],*x) for x in fillid(e))
-                raw.append({'key':key,'arm':'dual_test','event':e})
+                if raw is not None:raw.append({'key':key,'arm':'dual_test','event':e})
         experiments.append({'key':key,'old':len(old),'new':len(new),'lost':len(old-new),'gained':len(new-old),
                             'old_live':sum(r[S]==2 for r in end.base.rows),'new_live':sum(r[S]==2 for r in cur.base.rows)})
     # Exhaustive external token-classifier domain (21-bit), not SHA/INPUT full mapping.
@@ -123,9 +125,8 @@ def main():
             n,e=u1r.step(w);assert n==u1r.advance_state(w) and n==u1r.step(w,True)[0]
             assert st.legal(n.base.rows,n.base.tick) and n.history==tuple(e['pre_rel'])
             counts[e['status']]+=1;w=n
-    if len(sys.argv)==3 and sys.argv[1]=='--raw':
+    if raw is not None:
         pathlib.Path(sys.argv[2]).write_bytes(gzip.compress(b''.join(st.enc(r)+b'\n' for r in raw),mtime=0))
-    elif len(sys.argv)!=1:raise ValueError('usage: verify_closure.py [--raw PATH]')
     print(json.dumps({'status':'LIMITED_ENGINEERING_PASS','law':law,'checks':dict(stats),'synthetic_transition_status':dict(counts),
       'dual_port_proposal':{'status':'REJECT' if any(r['lost'] for r in experiments) else 'NOT_PROVEN','windows':experiments,
       'total':{k:sum(r[k] for r in experiments) for k in ('old','new','lost','gained','old_live','new_live')}},

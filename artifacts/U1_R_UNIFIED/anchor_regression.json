@@ -1,0 +1,576 @@
+{
+  "boundary": "Archived engineering replay only. Local separate SQLite transaction authority, no deployed independent service or power-loss guarantee. SHA48 arithmetic actual; controller and full physical credit refinement still open.",
+  "checks": {
+    "abrupt_exit_recovered": 5,
+    "actual_gate_arithmetic_operations": 1470042,
+    "actual_input_rom_operations": 484974,
+    "archive_cas_reclaim": 80,
+    "archive_cas_rejected": 1,
+    "archive_only_recovery": 40,
+    "archived_exact": 320,
+    "attempt_child-unavailable": 49,
+    "attempt_empty-write": 184,
+    "attempt_not-live": 5043,
+    "attempt_offered": 780,
+    "attempt_seal-guard": 164,
+    "attempt_unsupported-control": 230,
+    "attempts": 6450,
+    "consumed_read_fields": 16350,
+    "context_guard_reads": 6629,
+    "corrupt_archive_rejected": 1,
+    "forged_receipt_rejected": 1,
+    "lost_authority_rejected": 1,
+    "old_only_read_fields": 3079,
+    "premature_reclaim_rejected": 40,
+    "sha48_rom_parity": 612,
+    "stale_unit_cas_rejected": 1,
+    "unit_cas_exact": 320,
+    "writer_rollback_rejected": 1,
+    "wrong_profile_before_rejected": 1,
+    "wrong_unit_location_rejected": 1
+  },
+  "component_ids": {
+    "entry_source": "c359377aab7371acfc99ce37dd5cdca28d90ddfbf7d38600a543c7679633b686",
+    "journal_source": "a2e735e206898a984e1869b97e5cc881c5f843c086bd50212427dcd28f537b74",
+    "observer_source": "ff3adbdb87454ca6c39cc388e3f7b37060b46d4fd0b736d73531a17118d377f4",
+    "receipt_adapter_source": "0d34b5eeed9a08110aaf577f36920269387cd26878b455fc0fada7c68c1fe7f6",
+    "transition_sources": "e22b38e921014184b4f5770c59b4d7255733bdabb9f6f10e0d714426531df768",
+    "v2_implementation": "101bc01314d51b08cee954f47b501c84d852ac47b326701c2164598da1d8c485"
+  },
+  "input_commit": "5569b4990837a160dbcb2346a352c7d9f0c59832",
+  "trial": {
+    "status": "REJECT",
+    "totals": {
+      "gained": 0,
+      "lost": 0,
+      "new": 19,
+      "new_live": 10,
+      "old": 19,
+      "old_live": 10
+    },
+    "unified_new_live": 0,
+    "unified_old_live": 0,
+    "windows": [
+      {
+        "gained": 0,
+        "key": [
+          "store/writer/segments/000000694961-000000695232.jsonl.gz",
+          "compat",
+          694977
+        ],
+        "lost": 0,
+        "new": 0,
+        "new_live": 1,
+        "old": 0,
+        "old_live": 1
+      },
+      {
+        "gained": 0,
+        "key": [
+          "store/writer/segments/000000694961-000000695232.jsonl.gz",
+          "unified",
+          694977
+        ],
+        "lost": 0,
+        "new": 1,
+        "new_live": 0,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "gained": 0,
+        "key": [
+          "store/writer/segments/000000696049-000000696320.jsonl.gz",
+          "compat",
+          696065
+        ],
+        "lost": 0,
+        "new": 0,
+        "new_live": 0,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "gained": 0,
+        "key": [
+          "store/writer/segments/000000696049-000000696320.jsonl.gz",
+          "unified",
+          696065
+        ],
+        "lost": 0,
+        "new": 0,
+        "new_live": 0,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "gained": 0,
+        "key": [
+          "store/writer/segments/000000696321-000000696592.jsonl.gz",
+          "compat",
+          696337
+        ],
+        "lost": 0,
+        "new": 1,
+        "new_live": 0,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "gained": 0,
+        "key": [
+          "store/writer/segments/000000696321-000000696592.jsonl.gz",
+          "unified",
+          696337
+        ],
+        "lost": 0,
+        "new": 1,
+        "new_live": 0,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "gained": 0,
+        "key": [
+          "store/writer/segments/000000696593-000000696864.jsonl.gz",
+          "compat",
+          696609
+        ],
+        "lost": 0,
+        "new": 0,
+        "new_live": 0,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "gained": 0,
+        "key": [
+          "store/writer/segments/000000696593-000000696864.jsonl.gz",
+          "unified",
+          696609
+        ],
+        "lost": 0,
+        "new": 0,
+        "new_live": 0,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "gained": 0,
+        "key": [
+          "store/writer/segments/000000697953-000000698224.jsonl.gz",
+          "compat",
+          697969
+        ],
+        "lost": 0,
+        "new": 1,
+        "new_live": 0,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "gained": 0,
+        "key": [
+          "store/writer/segments/000000697953-000000698224.jsonl.gz",
+          "unified",
+          697969
+        ],
+        "lost": 0,
+        "new": 2,
+        "new_live": 0,
+        "old": 2,
+        "old_live": 0
+      },
+      {
+        "gained": 0,
+        "key": [
+          "store/writer/segments/000000699585-000000699856.jsonl.gz",
+          "compat",
+          699601
+        ],
+        "lost": 0,
+        "new": 1,
+        "new_live": 0,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "gained": 0,
+        "key": [
+          "store/writer/segments/000000699585-000000699856.jsonl.gz",
+          "unified",
+          699601
+        ],
+        "lost": 0,
+        "new": 1,
+        "new_live": 0,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "gained": 0,
+        "key": [
+          "store/writer/segments/000000699857-000000700128.jsonl.gz",
+          "compat",
+          699873
+        ],
+        "lost": 0,
+        "new": 0,
+        "new_live": 0,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "gained": 0,
+        "key": [
+          "store/writer/segments/000000699857-000000700128.jsonl.gz",
+          "unified",
+          699873
+        ],
+        "lost": 0,
+        "new": 0,
+        "new_live": 0,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "gained": 0,
+        "key": [
+          "store/writer/segments/000000701761-000000702032.jsonl.gz",
+          "compat",
+          701777
+        ],
+        "lost": 0,
+        "new": 1,
+        "new_live": 0,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "gained": 0,
+        "key": [
+          "store/writer/segments/000000701761-000000702032.jsonl.gz",
+          "unified",
+          701777
+        ],
+        "lost": 0,
+        "new": 1,
+        "new_live": 0,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "gained": 0,
+        "key": [
+          "store/writer/segments/000000703393-000000703664.jsonl.gz",
+          "compat",
+          703409
+        ],
+        "lost": 0,
+        "new": 1,
+        "new_live": 0,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "gained": 0,
+        "key": [
+          "store/writer/segments/000000703393-000000703664.jsonl.gz",
+          "unified",
+          703409
+        ],
+        "lost": 0,
+        "new": 1,
+        "new_live": 0,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "gained": 0,
+        "key": [
+          "store/writer/segments/000000704481-000000704752.jsonl.gz",
+          "compat",
+          704497
+        ],
+        "lost": 0,
+        "new": 0,
+        "new_live": 0,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "gained": 0,
+        "key": [
+          "store/writer/segments/000000704481-000000704752.jsonl.gz",
+          "unified",
+          704497
+        ],
+        "lost": 0,
+        "new": 0,
+        "new_live": 0,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "gained": 0,
+        "key": [
+          "store/writer/segments/000000704753-000000705024.jsonl.gz",
+          "compat",
+          704769
+        ],
+        "lost": 0,
+        "new": 1,
+        "new_live": 0,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "gained": 0,
+        "key": [
+          "store/writer/segments/000000704753-000000705024.jsonl.gz",
+          "unified",
+          704769
+        ],
+        "lost": 0,
+        "new": 1,
+        "new_live": 0,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "gained": 0,
+        "key": [
+          "store/writer/segments/000000705297-000000705568.jsonl.gz",
+          "compat",
+          705313
+        ],
+        "lost": 0,
+        "new": 0,
+        "new_live": 0,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "gained": 0,
+        "key": [
+          "store/writer/segments/000000705297-000000705568.jsonl.gz",
+          "unified",
+          705313
+        ],
+        "lost": 0,
+        "new": 0,
+        "new_live": 0,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "gained": 0,
+        "key": [
+          "store/writer/segments/000000706929-000000707200.jsonl.gz",
+          "compat",
+          706945
+        ],
+        "lost": 0,
+        "new": 0,
+        "new_live": 0,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "gained": 0,
+        "key": [
+          "store/writer/segments/000000706929-000000707200.jsonl.gz",
+          "unified",
+          706945
+        ],
+        "lost": 0,
+        "new": 0,
+        "new_live": 0,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "gained": 0,
+        "key": [
+          "store/writer/segments/000000709105-000000709376.jsonl.gz",
+          "compat",
+          709121
+        ],
+        "lost": 0,
+        "new": 1,
+        "new_live": 0,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "gained": 0,
+        "key": [
+          "store/writer/segments/000000709105-000000709376.jsonl.gz",
+          "unified",
+          709121
+        ],
+        "lost": 0,
+        "new": 1,
+        "new_live": 0,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "gained": 0,
+        "key": [
+          "store/writer/segments/000000714273-000000714544.jsonl.gz",
+          "compat",
+          714289
+        ],
+        "lost": 0,
+        "new": 1,
+        "new_live": 0,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "gained": 0,
+        "key": [
+          "store/writer/segments/000000714273-000000714544.jsonl.gz",
+          "unified",
+          714289
+        ],
+        "lost": 0,
+        "new": 1,
+        "new_live": 0,
+        "old": 1,
+        "old_live": 0
+      },
+      {
+        "gained": 0,
+        "key": [
+          "store/writer/segments/000000005985-000000006256.jsonl.gz",
+          "compat",
+          6001
+        ],
+        "lost": 0,
+        "new": 1,
+        "new_live": 1,
+        "old": 1,
+        "old_live": 1
+      },
+      {
+        "gained": 0,
+        "key": [
+          "store/writer/segments/000000005985-000000006256.jsonl.gz",
+          "unified",
+          6001
+        ],
+        "lost": 0,
+        "new": 0,
+        "new_live": 0,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "gained": 0,
+        "key": [
+          "store/writer/segments/000000038081-000000038352.jsonl.gz",
+          "compat",
+          38097
+        ],
+        "lost": 0,
+        "new": 0,
+        "new_live": 2,
+        "old": 0,
+        "old_live": 2
+      },
+      {
+        "gained": 0,
+        "key": [
+          "store/writer/segments/000000038081-000000038352.jsonl.gz",
+          "unified",
+          38097
+        ],
+        "lost": 0,
+        "new": 0,
+        "new_live": 0,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "gained": 0,
+        "key": [
+          "store/writer/segments/000000075073-000000075344.jsonl.gz",
+          "compat",
+          75089
+        ],
+        "lost": 0,
+        "new": 0,
+        "new_live": 2,
+        "old": 0,
+        "old_live": 2
+      },
+      {
+        "gained": 0,
+        "key": [
+          "store/writer/segments/000000075073-000000075344.jsonl.gz",
+          "unified",
+          75089
+        ],
+        "lost": 0,
+        "new": 0,
+        "new_live": 0,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "gained": 0,
+        "key": [
+          "store/writer/segments/000000075617-000000075888.jsonl.gz",
+          "compat",
+          75633
+        ],
+        "lost": 0,
+        "new": 0,
+        "new_live": 2,
+        "old": 0,
+        "old_live": 2
+      },
+      {
+        "gained": 0,
+        "key": [
+          "store/writer/segments/000000075617-000000075888.jsonl.gz",
+          "unified",
+          75633
+        ],
+        "lost": 0,
+        "new": 0,
+        "new_live": 0,
+        "old": 0,
+        "old_live": 0
+      },
+      {
+        "gained": 0,
+        "key": [
+          "store/writer/segments/000000076433-000000076704.jsonl.gz",
+          "compat",
+          76449
+        ],
+        "lost": 0,
+        "new": 0,
+        "new_live": 2,
+        "old": 0,
+        "old_live": 2
+      },
+      {
+        "gained": 0,
+        "key": [
+          "store/writer/segments/000000076433-000000076704.jsonl.gz",
+          "unified",
+          76449
+        ],
+        "lost": 0,
+        "new": 0,
+        "new_live": 0,
+        "old": 0,
+        "old_live": 0
+      }
+    ]
+  }
+}

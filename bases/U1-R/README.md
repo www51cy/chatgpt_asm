@@ -44,3 +44,5 @@ D01—D09 为现有设计约束，遵从仓库[CURRENT](../../CURRENT.md)与[AGE
 [清理后源码边界复审与保留问题](../../artifacts/U1_R_UNIFIED/BOUNDARY_AUDIT.md)：v2收据按确切源身份复算，不跨版本直接确认；v1状态与事件保持。
 
 [B01—B09 实际构造与验收](../../artifacts/U1_R_UNIFIED/REMAINING_RESULT.md)：真实GATE执行D04 SHA48既有算术ROM；continuity.iter_generate为逐条未确认收据流；journal.py仅外部本地独立确认/存储协调器，不是物理机器，未获自然运行授权。
+
+[可信动态锚与原紧凑事件](../../artifacts/U1_R_UNIFIED/ANCHOR_RESULT.md)：当前 journal 默认基于独立本地权威 U/A 验证全收据/事件前缀并恢复合法动态锚；`recover(verify_physics=True)` 可从根独立全重演。新 journal 不自动打开旧 DB；旧版本从 e7be91b9 回查，不影响物理收据兼容。工程验收：`python -I bases/U1-R/tests/verify_anchor_events.py`。

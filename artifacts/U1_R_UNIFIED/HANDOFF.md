@@ -133,3 +133,7 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-22 A · 统一私有候选实算：等价但无新能力，优化路线停止
 
 在“接受固定字表 D 限定验收；共享 ALLOC 作用预注册”与 D [共享ALLOC审计](../../science/U1_R_UNIFIED/SHARED_ALLOC_AUDIT.md) 后实际运行 `python3 -B -I bases/U1-R/tests/verify_packed_trial.py artifacts/U1_R_UNIFIED/packed_trial_result.json`，见 [PACKED_TRIAL_RESULT.md](PACKED_TRIAL_RESULT.md) 与 JSON。私有模块 `u1r/packed_trial.py` 组合 shared ALLOC、28×64 位字表、逐关系派生/激活/permit/冲突排序/原子合成/legal Q/检查点恢复：320 默认 +600 formation 事件逐字段精确，920 逆序/恢复，69 offer 固定 GRANT 仍 CREDIT_REJECT（46532，余6716）。旧600/280/320回归保持。结论：只等价、无真实整机能力增量；成本反例未解除；停止单点优化路线并保留反证，不改变公开入口、GRANT、冻结物理或自然授权；后继只能另行版本化结构反演候选。
+
+## 2026-12-22 A · 结构反演候选 SR-01：直接规则继承被旧能力反证拒绝
+
+[D 审计复算](PACKED_TRIAL_REAUDIT.md)已闭合统一候选统计条件。依目标进入有界结构候选：私有 [structural_trial.py](../../bases/U1-R/src/u1r/structural_trial.py) 仅改变 48-law 的 rule donor 复制条件（原 `snap[i][0]==0` 条件改为 donor 存在即复制；保持 92 格/公开入口/GRANT/冻结原件不变），见 [STRUCTURAL_TRIAL_RESULT.md](STRUCTURAL_TRIAL_RESULT.md)、JSON。实际固定 G1 320 + formation 600：baseline law 与 physics.widened 256 例一致；候选旧首填签名58→保留13/丢失45（default 18/19、formation27/39丢失），事件差 285/320+520/600，LIVE 无改善（10→10，23→23）；候选自身逆序/恢复 920/920。结论：拒绝 SR-01，不进入下一构造，不改公开/冻结物理；后继结构反演须保留旧能力或明确代价，不得以改变 law 复制度冒充阳性。

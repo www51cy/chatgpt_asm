@@ -1,0 +1,2626 @@
+{
+  "archive": {
+    "G1_gzip": "4b938e583df5334783964badc241ccb0b234dada79842f7012c4936964fab04c",
+    "G1_raw": "519b0ad2ba027f3aaaaa5a7f233427808ce6cf781aeae931a89763293747fa80",
+    "formation_gzip": "8c4f34afa8188087a519b03521f256d0229e9aa2889fbd1e4c39eb4d4656e2db",
+    "formation_raw": "6e9cd98b0cdb761d6b71c3f2de7a488bf2da12944652054351d5c890e99bb0e0"
+  },
+  "boundary": "SR-01 only changes rule donor inheritance in private input law; frozen U1/main/public step unchanged. Fixed sealed windows only, no natural run.",
+  "candidate": "SR-01-direct-rule-inheritance",
+  "checks": {
+    "baseline_ticks": 920,
+    "candidate_restore": 920,
+    "candidate_reverse_equal": 920,
+    "candidate_ticks": 920
+  },
+  "divergence_samples": [
+    {
+      "key": [
+        "store/writer/segments/000000694961-000000695232.jsonl.gz",
+        "compat",
+        694977
+      ],
+      "label": "default",
+      "tick": 40881
+    },
+    {
+      "key": [
+        "store/writer/segments/000000694961-000000695232.jsonl.gz",
+        "unified",
+        694977
+      ],
+      "label": "default",
+      "tick": 40881
+    },
+    {
+      "key": [
+        "store/writer/segments/000000696049-000000696320.jsonl.gz",
+        "compat",
+        696065
+      ],
+      "label": "default",
+      "tick": 40946
+    },
+    {
+      "key": [
+        "store/writer/segments/000000696049-000000696320.jsonl.gz",
+        "unified",
+        696065
+      ],
+      "label": "default",
+      "tick": 40946
+    },
+    {
+      "key": [
+        "store/writer/segments/000000696321-000000696592.jsonl.gz",
+        "compat",
+        696337
+      ],
+      "label": "default",
+      "tick": 40961
+    },
+    {
+      "key": [
+        "store/writer/segments/000000696321-000000696592.jsonl.gz",
+        "unified",
+        696337
+      ],
+      "label": "default",
+      "tick": 40961
+    },
+    {
+      "key": [
+        "store/writer/segments/000000696593-000000696864.jsonl.gz",
+        "compat",
+        696609
+      ],
+      "label": "default",
+      "tick": 40977
+    },
+    {
+      "key": [
+        "store/writer/segments/000000696593-000000696864.jsonl.gz",
+        "unified",
+        696609
+      ],
+      "label": "default",
+      "tick": 40977
+    },
+    {
+      "key": [
+        "store/writer/segments/000000697953-000000698224.jsonl.gz",
+        "compat",
+        697969
+      ],
+      "label": "default",
+      "tick": 41057
+    },
+    {
+      "key": [
+        "store/writer/segments/000000697953-000000698224.jsonl.gz",
+        "unified",
+        697969
+      ],
+      "label": "default",
+      "tick": 41057
+    },
+    {
+      "key": [
+        "store/writer/segments/000000699585-000000699856.jsonl.gz",
+        "compat",
+        699601
+      ],
+      "label": "default",
+      "tick": 41153
+    },
+    {
+      "key": [
+        "store/writer/segments/000000699585-000000699856.jsonl.gz",
+        "unified",
+        699601
+      ],
+      "label": "default",
+      "tick": 41153
+    },
+    {
+      "key": [
+        "store/writer/segments/000000699857-000000700128.jsonl.gz",
+        "compat",
+        699873
+      ],
+      "label": "default",
+      "tick": 41169
+    },
+    {
+      "key": [
+        "store/writer/segments/000000699857-000000700128.jsonl.gz",
+        "unified",
+        699873
+      ],
+      "label": "default",
+      "tick": 41169
+    },
+    {
+      "key": [
+        "store/writer/segments/000000701761-000000702032.jsonl.gz",
+        "compat",
+        701777
+      ],
+      "label": "default",
+      "tick": 41283
+    },
+    {
+      "key": [
+        "store/writer/segments/000000701761-000000702032.jsonl.gz",
+        "unified",
+        701777
+      ],
+      "label": "default",
+      "tick": 41283
+    },
+    {
+      "key": [
+        "store/writer/segments/000000703393-000000703664.jsonl.gz",
+        "compat",
+        703409
+      ],
+      "label": "default",
+      "tick": 41379
+    },
+    {
+      "key": [
+        "store/writer/segments/000000703393-000000703664.jsonl.gz",
+        "unified",
+        703409
+      ],
+      "label": "default",
+      "tick": 41379
+    },
+    {
+      "key": [
+        "store/writer/segments/000000704481-000000704752.jsonl.gz",
+        "compat",
+        704497
+      ],
+      "label": "default",
+      "tick": 41442
+    },
+    {
+      "key": [
+        "store/writer/segments/000000704481-000000704752.jsonl.gz",
+        "unified",
+        704497
+      ],
+      "label": "default",
+      "tick": 41442
+    }
+  ],
+  "kept": 13,
+  "law_baseline_checks": 256,
+  "lost": 45,
+  "old_signature_total": 58,
+  "schema": "u1r-structural-trial-v1",
+  "source_sha256": {
+    "physics.py": "2814b5ae1523ec64feb053beef6c67d6b6bf9040f8ecdeda04dab9e5d999c1ca",
+    "relations.py": "431f3f6e51f93496fbaab65633b286a5345ba695ee580feb408c70097df24eeb",
+    "structural_trial.py": "e099414694cf233f77324c44c7535cabf067324f2e68104c7edd480a2eb94793",
+    "transition.py": "fde052e5802c4b6ae91d1b385fe8557b4ab693182412fafac5348d9cd0f28a05"
+  },
+  "status": "REJECTED_OLD_CAPABILITY_LOSS",
+  "summary": {
+    "default": {
+      "baseline_live": 10,
+      "baseline_signatures": 19,
+      "candidate_live": 10,
+      "candidate_signatures": 3,
+      "different_event_ticks": 285,
+      "gained": 2,
+      "kept": 1,
+      "lost": 18,
+      "windows": 40
+    },
+    "formation": {
+      "baseline_live": 23,
+      "baseline_signatures": 39,
+      "candidate_live": 23,
+      "candidate_signatures": 14,
+      "different_event_ticks": 520,
+      "gained": 2,
+      "kept": 12,
+      "lost": 27,
+      "windows": 80
+    }
+  },
+  "windows": [
+    {
+      "baseline_live": 1,
+      "baseline_signatures": 0,
+      "candidate_live": 1,
+      "candidate_signatures": 0,
+      "different_event_ticks": 8,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "store/writer/segments/000000694961-000000695232.jsonl.gz",
+        "compat",
+        694977
+      ],
+      "label": "default",
+      "lost": []
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 1,
+      "candidate_live": 0,
+      "candidate_signatures": 1,
+      "different_event_ticks": 8,
+      "gained": [],
+      "kept": 1,
+      "key": [
+        "store/writer/segments/000000694961-000000695232.jsonl.gz",
+        "unified",
+        694977
+      ],
+      "label": "default",
+      "lost": []
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 0,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 7,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "store/writer/segments/000000696049-000000696320.jsonl.gz",
+        "compat",
+        696065
+      ],
+      "label": "default",
+      "lost": []
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 0,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 7,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "store/writer/segments/000000696049-000000696320.jsonl.gz",
+        "unified",
+        696065
+      ],
+      "label": "default",
+      "lost": []
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 1,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 8,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "store/writer/segments/000000696321-000000696592.jsonl.gz",
+        "compat",
+        696337
+      ],
+      "label": "default",
+      "lost": [
+        [
+          40967,
+          0,
+          2,
+          29,
+          0
+        ]
+      ]
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 1,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 8,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "store/writer/segments/000000696321-000000696592.jsonl.gz",
+        "unified",
+        696337
+      ],
+      "label": "default",
+      "lost": [
+        [
+          40967,
+          0,
+          2,
+          29,
+          0
+        ]
+      ]
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 0,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 8,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "store/writer/segments/000000696593-000000696864.jsonl.gz",
+        "compat",
+        696609
+      ],
+      "label": "default",
+      "lost": []
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 0,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 8,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "store/writer/segments/000000696593-000000696864.jsonl.gz",
+        "unified",
+        696609
+      ],
+      "label": "default",
+      "lost": []
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 1,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 7,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "store/writer/segments/000000697953-000000698224.jsonl.gz",
+        "compat",
+        697969
+      ],
+      "label": "default",
+      "lost": [
+        [
+          41062,
+          0,
+          2,
+          29,
+          0
+        ]
+      ]
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 2,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 7,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "store/writer/segments/000000697953-000000698224.jsonl.gz",
+        "unified",
+        697969
+      ],
+      "label": "default",
+      "lost": [
+        [
+          41062,
+          0,
+          2,
+          29,
+          0
+        ],
+        [
+          41064,
+          0,
+          2,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 1,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 8,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "store/writer/segments/000000699585-000000699856.jsonl.gz",
+        "compat",
+        699601
+      ],
+      "label": "default",
+      "lost": [
+        [
+          41157,
+          0,
+          2,
+          29,
+          0
+        ]
+      ]
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 1,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 8,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "store/writer/segments/000000699585-000000699856.jsonl.gz",
+        "unified",
+        699601
+      ],
+      "label": "default",
+      "lost": [
+        [
+          41157,
+          0,
+          2,
+          29,
+          0
+        ]
+      ]
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 0,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 8,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "store/writer/segments/000000699857-000000700128.jsonl.gz",
+        "compat",
+        699873
+      ],
+      "label": "default",
+      "lost": []
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 0,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 8,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "store/writer/segments/000000699857-000000700128.jsonl.gz",
+        "unified",
+        699873
+      ],
+      "label": "default",
+      "lost": []
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 1,
+      "candidate_live": 0,
+      "candidate_signatures": 1,
+      "different_event_ticks": 6,
+      "gained": [
+        [
+          41285,
+          0,
+          2,
+          29,
+          0
+        ]
+      ],
+      "kept": 0,
+      "key": [
+        "store/writer/segments/000000701761-000000702032.jsonl.gz",
+        "compat",
+        701777
+      ],
+      "label": "default",
+      "lost": [
+        [
+          41287,
+          0,
+          2,
+          29,
+          0
+        ]
+      ]
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 1,
+      "candidate_live": 0,
+      "candidate_signatures": 1,
+      "different_event_ticks": 6,
+      "gained": [
+        [
+          41285,
+          0,
+          2,
+          29,
+          0
+        ]
+      ],
+      "kept": 0,
+      "key": [
+        "store/writer/segments/000000701761-000000702032.jsonl.gz",
+        "unified",
+        701777
+      ],
+      "label": "default",
+      "lost": [
+        [
+          41287,
+          0,
+          2,
+          29,
+          0
+        ]
+      ]
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 1,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 6,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "store/writer/segments/000000703393-000000703664.jsonl.gz",
+        "compat",
+        703409
+      ],
+      "label": "default",
+      "lost": [
+        [
+          41381,
+          0,
+          2,
+          29,
+          0
+        ]
+      ]
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 1,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 6,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "store/writer/segments/000000703393-000000703664.jsonl.gz",
+        "unified",
+        703409
+      ],
+      "label": "default",
+      "lost": [
+        [
+          41381,
+          0,
+          2,
+          29,
+          0
+        ]
+      ]
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 0,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 7,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "store/writer/segments/000000704481-000000704752.jsonl.gz",
+        "compat",
+        704497
+      ],
+      "label": "default",
+      "lost": []
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 0,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 7,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "store/writer/segments/000000704481-000000704752.jsonl.gz",
+        "unified",
+        704497
+      ],
+      "label": "default",
+      "lost": []
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 1,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 6,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "store/writer/segments/000000704753-000000705024.jsonl.gz",
+        "compat",
+        704769
+      ],
+      "label": "default",
+      "lost": [
+        [
+          41464,
+          0,
+          2,
+          29,
+          0
+        ]
+      ]
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 1,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 6,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "store/writer/segments/000000704753-000000705024.jsonl.gz",
+        "unified",
+        704769
+      ],
+      "label": "default",
+      "lost": [
+        [
+          41464,
+          0,
+          2,
+          29,
+          0
+        ]
+      ]
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 0,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 8,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "store/writer/segments/000000705297-000000705568.jsonl.gz",
+        "compat",
+        705313
+      ],
+      "label": "default",
+      "lost": []
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 0,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 8,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "store/writer/segments/000000705297-000000705568.jsonl.gz",
+        "unified",
+        705313
+      ],
+      "label": "default",
+      "lost": []
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 0,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 6,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "store/writer/segments/000000706929-000000707200.jsonl.gz",
+        "compat",
+        706945
+      ],
+      "label": "default",
+      "lost": []
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 0,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 6,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "store/writer/segments/000000706929-000000707200.jsonl.gz",
+        "unified",
+        706945
+      ],
+      "label": "default",
+      "lost": []
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 1,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 8,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "store/writer/segments/000000709105-000000709376.jsonl.gz",
+        "compat",
+        709121
+      ],
+      "label": "default",
+      "lost": [
+        [
+          41718,
+          0,
+          2,
+          29,
+          0
+        ]
+      ]
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 1,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 8,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "store/writer/segments/000000709105-000000709376.jsonl.gz",
+        "unified",
+        709121
+      ],
+      "label": "default",
+      "lost": [
+        [
+          41718,
+          0,
+          2,
+          29,
+          0
+        ]
+      ]
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 1,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 7,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "store/writer/segments/000000714273-000000714544.jsonl.gz",
+        "compat",
+        714289
+      ],
+      "label": "default",
+      "lost": [
+        [
+          42019,
+          0,
+          2,
+          29,
+          0
+        ]
+      ]
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 1,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 7,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "store/writer/segments/000000714273-000000714544.jsonl.gz",
+        "unified",
+        714289
+      ],
+      "label": "default",
+      "lost": [
+        [
+          42019,
+          0,
+          2,
+          29,
+          0
+        ]
+      ]
+    },
+    {
+      "baseline_live": 1,
+      "baseline_signatures": 1,
+      "candidate_live": 1,
+      "candidate_signatures": 0,
+      "different_event_ticks": 8,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "store/writer/segments/000000005985-000000006256.jsonl.gz",
+        "compat",
+        6001
+      ],
+      "label": "default",
+      "lost": [
+        [
+          355,
+          1,
+          1,
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 0,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 8,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "store/writer/segments/000000005985-000000006256.jsonl.gz",
+        "unified",
+        6001
+      ],
+      "label": "default",
+      "lost": []
+    },
+    {
+      "baseline_live": 2,
+      "baseline_signatures": 0,
+      "candidate_live": 2,
+      "candidate_signatures": 0,
+      "different_event_ticks": 4,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "store/writer/segments/000000038081-000000038352.jsonl.gz",
+        "compat",
+        38097
+      ],
+      "label": "default",
+      "lost": []
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 0,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 6,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "store/writer/segments/000000038081-000000038352.jsonl.gz",
+        "unified",
+        38097
+      ],
+      "label": "default",
+      "lost": []
+    },
+    {
+      "baseline_live": 2,
+      "baseline_signatures": 0,
+      "candidate_live": 2,
+      "candidate_signatures": 0,
+      "different_event_ticks": 6,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "store/writer/segments/000000075073-000000075344.jsonl.gz",
+        "compat",
+        75089
+      ],
+      "label": "default",
+      "lost": []
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 0,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 5,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "store/writer/segments/000000075073-000000075344.jsonl.gz",
+        "unified",
+        75089
+      ],
+      "label": "default",
+      "lost": []
+    },
+    {
+      "baseline_live": 2,
+      "baseline_signatures": 0,
+      "candidate_live": 2,
+      "candidate_signatures": 0,
+      "different_event_ticks": 8,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "store/writer/segments/000000075617-000000075888.jsonl.gz",
+        "compat",
+        75633
+      ],
+      "label": "default",
+      "lost": []
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 0,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 8,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "store/writer/segments/000000075617-000000075888.jsonl.gz",
+        "unified",
+        75633
+      ],
+      "label": "default",
+      "lost": []
+    },
+    {
+      "baseline_live": 2,
+      "baseline_signatures": 0,
+      "candidate_live": 2,
+      "candidate_signatures": 0,
+      "different_event_ticks": 8,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "store/writer/segments/000000076433-000000076704.jsonl.gz",
+        "compat",
+        76449
+      ],
+      "label": "default",
+      "lost": []
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 0,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 8,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "store/writer/segments/000000076433-000000076704.jsonl.gz",
+        "unified",
+        76449
+      ],
+      "label": "default",
+      "lost": []
+    },
+    {
+      "baseline_live": 1,
+      "baseline_signatures": 0,
+      "candidate_live": 1,
+      "candidate_signatures": 0,
+      "different_event_ticks": 8,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "screen",
+        "store/writer/segments/000000694961-000000695232.jsonl.gz",
+        "compat",
+        694977
+      ],
+      "label": "formation",
+      "lost": []
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 1,
+      "candidate_live": 0,
+      "candidate_signatures": 1,
+      "different_event_ticks": 8,
+      "gained": [],
+      "kept": 1,
+      "key": [
+        "screen",
+        "store/writer/segments/000000694961-000000695232.jsonl.gz",
+        "unified",
+        694977
+      ],
+      "label": "formation",
+      "lost": []
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 0,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 7,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "screen",
+        "store/writer/segments/000000696049-000000696320.jsonl.gz",
+        "compat",
+        696065
+      ],
+      "label": "formation",
+      "lost": []
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 0,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 7,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "screen",
+        "store/writer/segments/000000696049-000000696320.jsonl.gz",
+        "unified",
+        696065
+      ],
+      "label": "formation",
+      "lost": []
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 1,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 8,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "screen",
+        "store/writer/segments/000000696321-000000696592.jsonl.gz",
+        "compat",
+        696337
+      ],
+      "label": "formation",
+      "lost": [
+        [
+          40967,
+          0,
+          2,
+          29,
+          0
+        ]
+      ]
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 1,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 8,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "screen",
+        "store/writer/segments/000000696321-000000696592.jsonl.gz",
+        "unified",
+        696337
+      ],
+      "label": "formation",
+      "lost": [
+        [
+          40967,
+          0,
+          2,
+          29,
+          0
+        ]
+      ]
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 0,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 8,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "screen",
+        "store/writer/segments/000000696593-000000696864.jsonl.gz",
+        "compat",
+        696609
+      ],
+      "label": "formation",
+      "lost": []
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 0,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 8,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "screen",
+        "store/writer/segments/000000696593-000000696864.jsonl.gz",
+        "unified",
+        696609
+      ],
+      "label": "formation",
+      "lost": []
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 1,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 7,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "screen",
+        "store/writer/segments/000000697953-000000698224.jsonl.gz",
+        "compat",
+        697969
+      ],
+      "label": "formation",
+      "lost": [
+        [
+          41062,
+          0,
+          2,
+          29,
+          0
+        ]
+      ]
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 2,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 7,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "screen",
+        "store/writer/segments/000000697953-000000698224.jsonl.gz",
+        "unified",
+        697969
+      ],
+      "label": "formation",
+      "lost": [
+        [
+          41062,
+          0,
+          2,
+          29,
+          0
+        ],
+        [
+          41064,
+          0,
+          2,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 1,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 8,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "screen",
+        "store/writer/segments/000000699585-000000699856.jsonl.gz",
+        "compat",
+        699601
+      ],
+      "label": "formation",
+      "lost": [
+        [
+          41157,
+          0,
+          2,
+          29,
+          0
+        ]
+      ]
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 1,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 8,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "screen",
+        "store/writer/segments/000000699585-000000699856.jsonl.gz",
+        "unified",
+        699601
+      ],
+      "label": "formation",
+      "lost": [
+        [
+          41157,
+          0,
+          2,
+          29,
+          0
+        ]
+      ]
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 0,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 8,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "screen",
+        "store/writer/segments/000000699857-000000700128.jsonl.gz",
+        "compat",
+        699873
+      ],
+      "label": "formation",
+      "lost": []
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 0,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 8,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "screen",
+        "store/writer/segments/000000699857-000000700128.jsonl.gz",
+        "unified",
+        699873
+      ],
+      "label": "formation",
+      "lost": []
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 1,
+      "candidate_live": 0,
+      "candidate_signatures": 1,
+      "different_event_ticks": 6,
+      "gained": [
+        [
+          41285,
+          0,
+          2,
+          29,
+          0
+        ]
+      ],
+      "kept": 0,
+      "key": [
+        "screen",
+        "store/writer/segments/000000701761-000000702032.jsonl.gz",
+        "compat",
+        701777
+      ],
+      "label": "formation",
+      "lost": [
+        [
+          41287,
+          0,
+          2,
+          29,
+          0
+        ]
+      ]
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 1,
+      "candidate_live": 0,
+      "candidate_signatures": 1,
+      "different_event_ticks": 6,
+      "gained": [
+        [
+          41285,
+          0,
+          2,
+          29,
+          0
+        ]
+      ],
+      "kept": 0,
+      "key": [
+        "screen",
+        "store/writer/segments/000000701761-000000702032.jsonl.gz",
+        "unified",
+        701777
+      ],
+      "label": "formation",
+      "lost": [
+        [
+          41287,
+          0,
+          2,
+          29,
+          0
+        ]
+      ]
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 1,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 6,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "screen",
+        "store/writer/segments/000000703393-000000703664.jsonl.gz",
+        "compat",
+        703409
+      ],
+      "label": "formation",
+      "lost": [
+        [
+          41381,
+          0,
+          2,
+          29,
+          0
+        ]
+      ]
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 1,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 6,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "screen",
+        "store/writer/segments/000000703393-000000703664.jsonl.gz",
+        "unified",
+        703409
+      ],
+      "label": "formation",
+      "lost": [
+        [
+          41381,
+          0,
+          2,
+          29,
+          0
+        ]
+      ]
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 0,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 7,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "screen",
+        "store/writer/segments/000000704481-000000704752.jsonl.gz",
+        "compat",
+        704497
+      ],
+      "label": "formation",
+      "lost": []
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 0,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 7,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "screen",
+        "store/writer/segments/000000704481-000000704752.jsonl.gz",
+        "unified",
+        704497
+      ],
+      "label": "formation",
+      "lost": []
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 1,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 6,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "screen",
+        "store/writer/segments/000000704753-000000705024.jsonl.gz",
+        "compat",
+        704769
+      ],
+      "label": "formation",
+      "lost": [
+        [
+          41464,
+          0,
+          2,
+          29,
+          0
+        ]
+      ]
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 1,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 6,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "screen",
+        "store/writer/segments/000000704753-000000705024.jsonl.gz",
+        "unified",
+        704769
+      ],
+      "label": "formation",
+      "lost": [
+        [
+          41464,
+          0,
+          2,
+          29,
+          0
+        ]
+      ]
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 0,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 8,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "screen",
+        "store/writer/segments/000000705297-000000705568.jsonl.gz",
+        "compat",
+        705313
+      ],
+      "label": "formation",
+      "lost": []
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 0,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 8,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "screen",
+        "store/writer/segments/000000705297-000000705568.jsonl.gz",
+        "unified",
+        705313
+      ],
+      "label": "formation",
+      "lost": []
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 0,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 6,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "screen",
+        "store/writer/segments/000000706929-000000707200.jsonl.gz",
+        "compat",
+        706945
+      ],
+      "label": "formation",
+      "lost": []
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 0,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 6,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "screen",
+        "store/writer/segments/000000706929-000000707200.jsonl.gz",
+        "unified",
+        706945
+      ],
+      "label": "formation",
+      "lost": []
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 1,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 8,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "screen",
+        "store/writer/segments/000000709105-000000709376.jsonl.gz",
+        "compat",
+        709121
+      ],
+      "label": "formation",
+      "lost": [
+        [
+          41718,
+          0,
+          2,
+          29,
+          0
+        ]
+      ]
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 1,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 8,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "screen",
+        "store/writer/segments/000000709105-000000709376.jsonl.gz",
+        "unified",
+        709121
+      ],
+      "label": "formation",
+      "lost": [
+        [
+          41718,
+          0,
+          2,
+          29,
+          0
+        ]
+      ]
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 1,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 7,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "screen",
+        "store/writer/segments/000000714273-000000714544.jsonl.gz",
+        "compat",
+        714289
+      ],
+      "label": "formation",
+      "lost": [
+        [
+          42019,
+          0,
+          2,
+          29,
+          0
+        ]
+      ]
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 1,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 7,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "screen",
+        "store/writer/segments/000000714273-000000714544.jsonl.gz",
+        "unified",
+        714289
+      ],
+      "label": "formation",
+      "lost": [
+        [
+          42019,
+          0,
+          2,
+          29,
+          0
+        ]
+      ]
+    },
+    {
+      "baseline_live": 1,
+      "baseline_signatures": 1,
+      "candidate_live": 1,
+      "candidate_signatures": 0,
+      "different_event_ticks": 8,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "screen",
+        "store/writer/segments/000000005985-000000006256.jsonl.gz",
+        "compat",
+        6001
+      ],
+      "label": "formation",
+      "lost": [
+        [
+          355,
+          1,
+          1,
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "baseline_live": 1,
+      "baseline_signatures": 1,
+      "candidate_live": 1,
+      "candidate_signatures": 0,
+      "different_event_ticks": 8,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "screen",
+        "store/writer/segments/000000005985-000000006256.jsonl.gz",
+        "unified",
+        6001
+      ],
+      "label": "formation",
+      "lost": [
+        [
+          355,
+          1,
+          1,
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "baseline_live": 2,
+      "baseline_signatures": 0,
+      "candidate_live": 2,
+      "candidate_signatures": 0,
+      "different_event_ticks": 4,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "screen",
+        "store/writer/segments/000000038081-000000038352.jsonl.gz",
+        "compat",
+        38097
+      ],
+      "label": "formation",
+      "lost": []
+    },
+    {
+      "baseline_live": 1,
+      "baseline_signatures": 0,
+      "candidate_live": 1,
+      "candidate_signatures": 0,
+      "different_event_ticks": 6,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "screen",
+        "store/writer/segments/000000038081-000000038352.jsonl.gz",
+        "unified",
+        38097
+      ],
+      "label": "formation",
+      "lost": []
+    },
+    {
+      "baseline_live": 2,
+      "baseline_signatures": 0,
+      "candidate_live": 2,
+      "candidate_signatures": 0,
+      "different_event_ticks": 6,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "screen",
+        "store/writer/segments/000000075073-000000075344.jsonl.gz",
+        "compat",
+        75089
+      ],
+      "label": "formation",
+      "lost": []
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 0,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 6,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "screen",
+        "store/writer/segments/000000075073-000000075344.jsonl.gz",
+        "unified",
+        75089
+      ],
+      "label": "formation",
+      "lost": []
+    },
+    {
+      "baseline_live": 2,
+      "baseline_signatures": 0,
+      "candidate_live": 2,
+      "candidate_signatures": 0,
+      "different_event_ticks": 8,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "screen",
+        "store/writer/segments/000000075617-000000075888.jsonl.gz",
+        "compat",
+        75633
+      ],
+      "label": "formation",
+      "lost": []
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 0,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 8,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "screen",
+        "store/writer/segments/000000075617-000000075888.jsonl.gz",
+        "unified",
+        75633
+      ],
+      "label": "formation",
+      "lost": []
+    },
+    {
+      "baseline_live": 2,
+      "baseline_signatures": 0,
+      "candidate_live": 2,
+      "candidate_signatures": 0,
+      "different_event_ticks": 8,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "screen",
+        "store/writer/segments/000000076433-000000076704.jsonl.gz",
+        "compat",
+        76449
+      ],
+      "label": "formation",
+      "lost": []
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 0,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 8,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "screen",
+        "store/writer/segments/000000076433-000000076704.jsonl.gz",
+        "unified",
+        76449
+      ],
+      "label": "formation",
+      "lost": []
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 0,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 4,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "holdout",
+        "store/writer/segments/000000694961-000000695232.jsonl.gz",
+        "compat",
+        695113
+      ],
+      "label": "formation",
+      "lost": []
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 0,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 4,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "holdout",
+        "store/writer/segments/000000694961-000000695232.jsonl.gz",
+        "unified",
+        695113
+      ],
+      "label": "formation",
+      "lost": []
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 1,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 7,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "holdout",
+        "store/writer/segments/000000696049-000000696320.jsonl.gz",
+        "compat",
+        696201
+      ],
+      "label": "formation",
+      "lost": [
+        [
+          40953,
+          0,
+          2,
+          29,
+          0
+        ]
+      ]
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 1,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 7,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "holdout",
+        "store/writer/segments/000000696049-000000696320.jsonl.gz",
+        "unified",
+        696201
+      ],
+      "label": "formation",
+      "lost": [
+        [
+          40953,
+          0,
+          2,
+          29,
+          0
+        ]
+      ]
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 0,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 6,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "holdout",
+        "store/writer/segments/000000696321-000000696592.jsonl.gz",
+        "compat",
+        696473
+      ],
+      "label": "formation",
+      "lost": []
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 0,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 6,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "holdout",
+        "store/writer/segments/000000696321-000000696592.jsonl.gz",
+        "unified",
+        696473
+      ],
+      "label": "formation",
+      "lost": []
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 1,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 7,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "holdout",
+        "store/writer/segments/000000696593-000000696864.jsonl.gz",
+        "compat",
+        696745
+      ],
+      "label": "formation",
+      "lost": [
+        [
+          40986,
+          0,
+          2,
+          29,
+          0
+        ]
+      ]
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 1,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 7,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "holdout",
+        "store/writer/segments/000000696593-000000696864.jsonl.gz",
+        "unified",
+        696745
+      ],
+      "label": "formation",
+      "lost": [
+        [
+          40986,
+          0,
+          2,
+          29,
+          0
+        ]
+      ]
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 0,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 6,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "holdout",
+        "store/writer/segments/000000697953-000000698224.jsonl.gz",
+        "compat",
+        698105
+      ],
+      "label": "formation",
+      "lost": []
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 0,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 6,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "holdout",
+        "store/writer/segments/000000697953-000000698224.jsonl.gz",
+        "unified",
+        698105
+      ],
+      "label": "formation",
+      "lost": []
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 0,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 7,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "holdout",
+        "store/writer/segments/000000699585-000000699856.jsonl.gz",
+        "compat",
+        699737
+      ],
+      "label": "formation",
+      "lost": []
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 0,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 7,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "holdout",
+        "store/writer/segments/000000699585-000000699856.jsonl.gz",
+        "unified",
+        699737
+      ],
+      "label": "formation",
+      "lost": []
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 1,
+      "candidate_live": 0,
+      "candidate_signatures": 1,
+      "different_event_ticks": 4,
+      "gained": [],
+      "kept": 1,
+      "key": [
+        "holdout",
+        "store/writer/segments/000000699857-000000700128.jsonl.gz",
+        "compat",
+        700009
+      ],
+      "label": "formation",
+      "lost": []
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 1,
+      "candidate_live": 0,
+      "candidate_signatures": 1,
+      "different_event_ticks": 4,
+      "gained": [],
+      "kept": 1,
+      "key": [
+        "holdout",
+        "store/writer/segments/000000699857-000000700128.jsonl.gz",
+        "unified",
+        700009
+      ],
+      "label": "formation",
+      "lost": []
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 0,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 7,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "holdout",
+        "store/writer/segments/000000701761-000000702032.jsonl.gz",
+        "compat",
+        701913
+      ],
+      "label": "formation",
+      "lost": []
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 0,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 7,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "holdout",
+        "store/writer/segments/000000701761-000000702032.jsonl.gz",
+        "unified",
+        701913
+      ],
+      "label": "formation",
+      "lost": []
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 0,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 6,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "holdout",
+        "store/writer/segments/000000703393-000000703664.jsonl.gz",
+        "compat",
+        703545
+      ],
+      "label": "formation",
+      "lost": []
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 0,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 6,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "holdout",
+        "store/writer/segments/000000703393-000000703664.jsonl.gz",
+        "unified",
+        703545
+      ],
+      "label": "formation",
+      "lost": []
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 1,
+      "candidate_live": 0,
+      "candidate_signatures": 1,
+      "different_event_ticks": 5,
+      "gained": [],
+      "kept": 1,
+      "key": [
+        "holdout",
+        "store/writer/segments/000000704481-000000704752.jsonl.gz",
+        "compat",
+        704633
+      ],
+      "label": "formation",
+      "lost": []
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 1,
+      "candidate_live": 0,
+      "candidate_signatures": 1,
+      "different_event_ticks": 5,
+      "gained": [],
+      "kept": 1,
+      "key": [
+        "holdout",
+        "store/writer/segments/000000704481-000000704752.jsonl.gz",
+        "unified",
+        704633
+      ],
+      "label": "formation",
+      "lost": []
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 0,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 7,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "holdout",
+        "store/writer/segments/000000704753-000000705024.jsonl.gz",
+        "compat",
+        704905
+      ],
+      "label": "formation",
+      "lost": []
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 0,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 7,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "holdout",
+        "store/writer/segments/000000704753-000000705024.jsonl.gz",
+        "unified",
+        704905
+      ],
+      "label": "formation",
+      "lost": []
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 1,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 4,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "holdout",
+        "store/writer/segments/000000705297-000000705568.jsonl.gz",
+        "compat",
+        705449
+      ],
+      "label": "formation",
+      "lost": [
+        [
+          41501,
+          0,
+          2,
+          29,
+          0
+        ]
+      ]
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 1,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 4,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "holdout",
+        "store/writer/segments/000000705297-000000705568.jsonl.gz",
+        "unified",
+        705449
+      ],
+      "label": "formation",
+      "lost": [
+        [
+          41501,
+          0,
+          2,
+          29,
+          0
+        ]
+      ]
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 1,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 3,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "holdout",
+        "store/writer/segments/000000706929-000000707200.jsonl.gz",
+        "compat",
+        707081
+      ],
+      "label": "formation",
+      "lost": [
+        [
+          41599,
+          0,
+          2,
+          29,
+          0
+        ]
+      ]
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 1,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 3,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "holdout",
+        "store/writer/segments/000000706929-000000707200.jsonl.gz",
+        "unified",
+        707081
+      ],
+      "label": "formation",
+      "lost": [
+        [
+          41599,
+          0,
+          2,
+          29,
+          0
+        ]
+      ]
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 0,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 7,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "holdout",
+        "store/writer/segments/000000709105-000000709376.jsonl.gz",
+        "compat",
+        709257
+      ],
+      "label": "formation",
+      "lost": []
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 0,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 7,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "holdout",
+        "store/writer/segments/000000709105-000000709376.jsonl.gz",
+        "unified",
+        709257
+      ],
+      "label": "formation",
+      "lost": []
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 0,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 7,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "holdout",
+        "store/writer/segments/000000714273-000000714544.jsonl.gz",
+        "compat",
+        714425
+      ],
+      "label": "formation",
+      "lost": []
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 0,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 7,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "holdout",
+        "store/writer/segments/000000714273-000000714544.jsonl.gz",
+        "unified",
+        714425
+      ],
+      "label": "formation",
+      "lost": []
+    },
+    {
+      "baseline_live": 1,
+      "baseline_signatures": 6,
+      "candidate_live": 1,
+      "candidate_signatures": 6,
+      "different_event_ticks": 5,
+      "gained": [],
+      "kept": 6,
+      "key": [
+        "holdout",
+        "store/writer/segments/000000005985-000000006256.jsonl.gz",
+        "compat",
+        6137
+      ],
+      "label": "formation",
+      "lost": []
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 1,
+      "candidate_live": 0,
+      "candidate_signatures": 1,
+      "different_event_ticks": 5,
+      "gained": [],
+      "kept": 1,
+      "key": [
+        "holdout",
+        "store/writer/segments/000000005985-000000006256.jsonl.gz",
+        "unified",
+        6137
+      ],
+      "label": "formation",
+      "lost": []
+    },
+    {
+      "baseline_live": 2,
+      "baseline_signatures": 0,
+      "candidate_live": 2,
+      "candidate_signatures": 0,
+      "different_event_ticks": 6,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "holdout",
+        "store/writer/segments/000000038081-000000038352.jsonl.gz",
+        "compat",
+        38233
+      ],
+      "label": "formation",
+      "lost": []
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 0,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 6,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "holdout",
+        "store/writer/segments/000000038081-000000038352.jsonl.gz",
+        "unified",
+        38233
+      ],
+      "label": "formation",
+      "lost": []
+    },
+    {
+      "baseline_live": 2,
+      "baseline_signatures": 0,
+      "candidate_live": 2,
+      "candidate_signatures": 0,
+      "different_event_ticks": 6,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "holdout",
+        "store/writer/segments/000000075073-000000075344.jsonl.gz",
+        "compat",
+        75225
+      ],
+      "label": "formation",
+      "lost": []
+    },
+    {
+      "baseline_live": 1,
+      "baseline_signatures": 0,
+      "candidate_live": 1,
+      "candidate_signatures": 0,
+      "different_event_ticks": 6,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "holdout",
+        "store/writer/segments/000000075073-000000075344.jsonl.gz",
+        "unified",
+        75225
+      ],
+      "label": "formation",
+      "lost": []
+    },
+    {
+      "baseline_live": 2,
+      "baseline_signatures": 0,
+      "candidate_live": 2,
+      "candidate_signatures": 0,
+      "different_event_ticks": 6,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "holdout",
+        "store/writer/segments/000000075617-000000075888.jsonl.gz",
+        "compat",
+        75769
+      ],
+      "label": "formation",
+      "lost": []
+    },
+    {
+      "baseline_live": 1,
+      "baseline_signatures": 0,
+      "candidate_live": 1,
+      "candidate_signatures": 0,
+      "different_event_ticks": 6,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "holdout",
+        "store/writer/segments/000000075617-000000075888.jsonl.gz",
+        "unified",
+        75769
+      ],
+      "label": "formation",
+      "lost": []
+    },
+    {
+      "baseline_live": 2,
+      "baseline_signatures": 0,
+      "candidate_live": 2,
+      "candidate_signatures": 0,
+      "different_event_ticks": 7,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "holdout",
+        "store/writer/segments/000000076433-000000076704.jsonl.gz",
+        "compat",
+        76585
+      ],
+      "label": "formation",
+      "lost": []
+    },
+    {
+      "baseline_live": 0,
+      "baseline_signatures": 0,
+      "candidate_live": 0,
+      "candidate_signatures": 0,
+      "different_event_ticks": 7,
+      "gained": [],
+      "kept": 0,
+      "key": [
+        "holdout",
+        "store/writer/segments/000000076433-000000076704.jsonl.gz",
+        "unified",
+        76585
+      ],
+      "label": "formation",
+      "lost": []
+    }
+  ]
+}

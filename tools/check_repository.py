@@ -464,16 +464,7 @@ def check_map_provenance():
                 pins.add(match.group(1))
             else:
                 errors.append(f"MAP unpinned repository link: {value}")
-    errors.extend(f"MAP commit missing/unverified: {sha}" for sha in sorted(pins) if not check_pin(sha, shallow))
-    if not shallow and git("merge-base", "--is-ancestor", snapshots[0], "HEAD").returncode:
-        errors.append("MAP snapshot is not an ancestor of HEAD")
-    # Compare with immutable map baseline AND PR/push predecessor when CI provides it.
-    bases = {snapshots[0]}
-    if not shallow:
-        for ref in ("HEAD", "HEAD^"):
-            probe_ref = git("rev-parse", "--verify", ref)
-            if probe_ref.returncode == 0 and re.fullmatch(r"[0-9a-f]{40}", probe_ref.stdout.strip()):
-                bases.add(probe_ref.stdout.strip())
+    # Collect fixed commit pins from every root object document before verifying existence.
     for doc_name in ROOT_OBJECT_DOCS:
         doc_path = ROOT / doc_name
         if not doc_path.is_file():
@@ -482,6 +473,19 @@ def check_map_provenance():
             match = PIN.fullmatch(link.group(1).strip())
             if match:
                 pins.add(match.group(1))
+    errors.extend(f"MAP commit missing/unverified: {sha}" for sha in sorted(pins) if not check_pin(sha, shallow))
+    if not shallow and git("merge-base", "--is-ancestor", snapshots[0], "HEAD").returncode:
+        errors.append("MAP snapshot is not an ancestor of HEAD")
+    # Compare with immutable map baseline, every local historical map version, and PR/push predecessor.
+    bases = {snapshots[0]}
+    if not shallow:
+        for ref in ("HEAD", "HEAD^"):
+            probe_ref = git("rev-parse", "--verify", ref)
+            if probe_ref.returncode == 0 and re.fullmatch(r"[0-9a-f]{40}", probe_ref.stdout.strip()):
+                bases.add(probe_ref.stdout.strip())
+        history = git("rev-list", "HEAD", "--", "PROJECT_MAP.md")
+        if history.returncode == 0:
+            bases.update(sha for sha in history.stdout.split() if re.fullmatch(r"[0-9a-f]{40}", sha))
     if (base := os.environ.get("ASM_MAP_BASE_SHA")) and base != "0" * 40:
         if re.fullmatch(r"[0-9a-f]{40}", base):
             bases.add(base)

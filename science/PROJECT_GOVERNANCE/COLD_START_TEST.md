@@ -1,8 +1,8 @@
 # D 治理要求 · 无聊天记忆新会话接续与地图维护演练证据
 
-**任务**：PROJECT_GOVERNANCE ｜ **角色**：A 组织独立新会话测试，D 可复核 ｜ **日期**：2026-12-22  
-**受测提交**：`5e45b781dc123a509bf2988595f4885cc7cd21c7`（含 R2/R3/R4 结构修复；随后仅追加本证据文件）  
-**测试环境**：在 `/tmp/cold_start_map_test` 创建 detached Git worktree；启动全新 `claude -p --permission-mode acceptEdits --model claude-sonnet-4-6` 进程。提示词只给出当前工作目录和任务问题，不包含本会话历史、先前答案、预期结论或仓库外上下文；测试进程未联网、未提交、未推送，未运行机器/自然/恢复实验。  
+**任务**：PROJECT_GOVERNANCE ｜ **角色**：A 组织独立新会话测试，D 可复核 ｜ **日期**：2026-12-22
+**受测提交**：`5e45b781dc123a509bf2988595f4885cc7cd21c7`（含 R2/R3/R4 结构修复；随后仅追加本证据文件）
+**测试环境**：在 `/tmp/cold_start_map_test` 创建 detached Git worktree；启动全新 `claude -p --permission-mode acceptEdits --model claude-sonnet-4-6` 进程。提示词只给出当前工作目录和任务问题，不包含本会话历史、先前答案、预期结论或仓库外上下文；测试进程未联网、未提交、未推送，未运行机器/自然/恢复实验。
 **测试范围**：仅依据该 worktree 的仓库文件回答项目初衷、根问题、当前主线/节点、已关闭自然路线、根文件职责与阅读顺序、REPORTED/OPEN/GAP 边界、地图结构/验收规范及重大路线变化维护流程；随后在隔离 worktree 做一次不提交的 `EX01` 节点/边维护演练并运行检查器。主仓库未被该测试修改；临时 worktree 随后销毁。
 
 ## 原始提示词（不含答案）
@@ -97,7 +97,7 @@
   - `N`：仅同一冻结物理、同一根、连续区间内的自然演化，传递物须满足 `physics=…; root=…; interval=…`，不得跨候选/干预臂/切点连接。
 - 图约束：`ROOT` 唯一且无入边；所有节点须从 `ROOT` 可达；禁止循环；反馈只能通过新节点表达；GAP ID 唯一、永久保留，关闭时在原行注明，不删除也不复用。
 - 当前坐标：`CURRENT.md` 中唯一 `CURRENT_STATE_BEGIN` 之后紧跟唯一 `CURRENT_MAP_NODE: <ID>`，且必须对应地图中唯一 `IN_PROGRESS` 节点；主线转移时同一 PR 同时修改两文件。
-- 验收生命周期：建立或实质修订进入 DRAFT；结构检查通过后还需 D 独立复核语义/证据/断点、新会话无记忆接续及地图维护演练，再由 A 明确裁决并链接三个唯一标记 `MAP_ACCEPTANCE_A`（裁决）、`MAP_ACCEPTANCE_D`（审计）、`MAP_ACCEPTANCE_HANDOFF`（接续验收），才可改 ACCEPTED。ACCEPTED 只表示导航维护验收，不是科学阶段或运行授权。证据链接须为存在的仓库路径或完整 40 位 GitHub commit 永久链接；`snapshot` 须为完整本地 Git 历史中的 HEAD 祖先。当前地图为 DRAFT v0.2，snapshot 为 `43ea7d923…`，已确认是当前 HEAD 的祖先。
+- 验收生命周期：建立或实质修订进入 DRAFT；结构检查通过后还需 D 独立复核语义/证据/断点、新会话无记忆接续及地图维护演练，再由 A 明确裁决并链接三个唯一标记 `MAP_ACCEPTANCE_A`（裁决）、`MAP_ACCEPTANCE_D`（审计）、`MAP_ACCEPTANCE_HANDOFF`（接续验收），才可改 ACCEPTED。ACCEPTED 只表示导航维护验收，不是科学阶段或运行授权。证据链接须为存在的仓库路径或完整 40 位 GitHub commit 永久链接；`snapshot` 须为完整本地 Git 历史中的 HEAD 祖先。当前地图为 DRAFT v0.2，snapshot 为 `43ea7d92955b08b186c6642116537ce26c48cb1e`（A 校注：上文原回答误写前缀为 `43ea7d923…`，正文保留原回答并在此更正；原 snapshot 经核对确为 HEAD 祖先）。
 
 ## 8. 出现重大新科研问题或路线分叉时的仓库操作
 
@@ -143,7 +143,7 @@ index 61ced669..1ffea11d 100644
  | U10 | 完整控制与资源精化 | formation限定PASS | 128/offer抽象；完整Q、独立前像OPEN；无新自然授权 | IN_PROGRESS | DOCUMENTED | [CURRENT](CURRENT.md) |
 +| EX01 | [演练] 固定候选的完整控制/资源成本与合法Q能否保持旧生产？ | [演练] 继承U10的D04成本/Q开放项与formation限定PASS | [演练] 仅登记待解问题；无本轮实测、无自然运行或公开法则替换授权；不改变当前坐标 | OPEN | DOCUMENTED | [演练：U1-R形成结果](artifacts/U1_R_UNIFIED/FORMATION_RESULT.md) |
  <!-- MAP_NODES_END -->
- 
+
  <!-- MAP_EDGES_BEGIN -->
 @@ -154,6 +155,7 @@
  | U08 | U09 | I | 丢失三首填真实前像用于形成资格构造 | [形成结果](artifacts/U1_R_UNIFIED/FORMATION_RESULT.md) |
@@ -151,9 +151,18 @@ index 61ced669..1ffea11d 100644
  | U09 | U10 | D | 限定工程PASS后仅允许成本精化 | [独立D](science/U1_R_UNIFIED/FORMATION_AUDIT.md) |
 +| U10 | EX01 | E | [演练] 成本精化问题逻辑展开；非历史裁决或新授权 | [演练：CURRENT](CURRENT.md) |
  <!-- MAP_EDGES_END -->
- 
+
  ## 1. 唯一根：为何要建立这台机器？
 ```
+
+## A 证据边界声明（接受单方过程证据）
+
+A 明确记录并接受以下证据边界：
+
+- 本文件中的原始提示词、新会话回复正文、EX01 diff 摘要和检查器结果由 A 组织并保存；其中“无聊天记忆的新进程”“未联网”“未提交/未推送”“未运行机器/自然/恢复实验”“临时 worktree 随后销毁”及“回复未经事后改写”等**过程声明属于 A 单方提供**，仓库内没有原始会话日志、session ID、环境隔离记录或独立见证，D 未独立核验。
+- 可独立复核的是仓库内留下的结果：提示词约束、回复内容与仓库事实的对应、EX01 diff 的应用结果、检查器 PASS 记录。A 不以这些结果冒充对过程声明的独立证明。
+- A 据此接受本轮 GOV-07 的证据边界：该演练证明“新进程依据仓库规则可恢复任务并完成隔离地图维护演练”的**结果可复算**；过程不可抵赖性留作未来若需要外部日志/独立见证重跑时加强，不阻塞本次导航维护验收。
+- 本轮中发现的 snapshot 前缀笔误已在上文原位校注，不静默改写原回答；行尾空白已清理。受测提交仍为 `5e45b781dc123a509bf2988595f4885cc7cd21c7`，其后仅追加本证据与治理检查器修正。
 
 ## A 核验摘要
 

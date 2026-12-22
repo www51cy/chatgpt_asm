@@ -38,6 +38,10 @@ class ContractTests(unittest.TestCase):
                 self.assertTrue(check.check_map_provenance())
                 path.write_text(body + "[偽](https://github.com/www51cy/chatgpt_asm/blob/" + "0" * 40 + "/CHARTER.md)\n")
                 self.assertTrue(check.check_map_provenance())
+                path.write_text(body)
+                (check.ROOT / "README.md").write_text("[偽](https://github.com/www51cy/chatgpt_asm/blob/" + "0" * 40 + "/CHARTER.md)\n")
+                self.assertTrue(any("MAP commit missing/unverified" in e for e in check.check_map_provenance()))
+                (check.ROOT / "README.md").unlink()
                 path.write_text(body.replace("| GAP-02 | original | remedy |\n", ""))
                 self.assertTrue(check.check_map_provenance())
                 with patch.object(check, "git") as mocked, patch.object(check, "remote_json") as remote:
@@ -48,6 +52,39 @@ class ContractTests(unittest.TestCase):
                 anchor = check.ROOT / "anchors.md"
                 anchor.write_text("# 中文 标题\n## A test!\n## A test!\n<a id=\"explicit\"></a>\n")
                 self.assertTrue({"中文-标题", "a-test", "a-test-1", "explicit"}.issubset(check.markdown_anchors(anchor)))
+            finally:
+                check.ROOT = root
+
+    def test_local_gap_history(self):
+        root = check.ROOT
+        def git(tmp, *args):
+            return subprocess.check_output(["git", "-C", tmp, *args], text=True, stderr=subprocess.DEVNULL).strip()
+        with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, {"ASM_MAP_BASE_SHA": "", "GITHUB_TOKEN": ""}):
+            try:
+                check.ROOT = Path(tmp)
+                git(tmp, "init")
+                git(tmp, "config", "user.email", "fixture@example.invalid")
+                git(tmp, "config", "user.name", "fixture")
+                path = check.ROOT / "PROJECT_MAP.md"
+                path.write_text("| GAP-01 | original | remedy |\n")
+                git(tmp, "add", "PROJECT_MAP.md")
+                git(tmp, "commit", "-m", "origin")
+                base = git(tmp, "rev-parse", "HEAD")
+                meta = f"<!-- MAP_META: version=0.2; status=DRAFT; owner=A; snapshot={base} -->\n"
+                path.write_text(meta + "| GAP-01 | original | remedy |\n| GAP-02 | new | keep |\n")
+                git(tmp, "add", "PROJECT_MAP.md")
+                git(tmp, "commit", "-m", "add gap")
+                self.assertEqual(check.check_map_provenance(), [])
+                path.write_text(meta + "| GAP-01 | original | remedy |\n")
+                git(tmp, "add", "PROJECT_MAP.md")
+                git(tmp, "commit", "-m", "remove gap one step")
+                self.assertTrue(any("GAP-02" in e for e in check.check_map_provenance()))
+                path.write_text(meta + "| GAP-01 | original | remedy |\n| 注 | harmless |\n")
+                git(tmp, "add", "PROJECT_MAP.md")
+                git(tmp, "commit", "-m", "later unrelated map edit")
+                self.assertTrue(any("GAP-02" in e for e in check.check_map_provenance()))
+                with patch.dict(os.environ, {"ASM_MAP_BASE_SHA": "0" * 40}):
+                    self.assertTrue(any("GAP-02" in e for e in check.check_map_provenance()))
             finally:
                 check.ROOT = root
 

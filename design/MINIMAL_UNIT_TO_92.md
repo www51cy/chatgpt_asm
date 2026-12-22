@@ -34,6 +34,14 @@
 - **2026-10-05 BR-W 快照来源**：源仓库首提交 `af66fa90d` 把 BR-W 谓词实现为独立、零依赖、可逐位复现的记忆构件（`urd_lab/brw/SPEC.md` 明确 engineering-only 与 scope 红线；不主张自然选择、OEE 或完整演化）。2026-11-09 ASM 首提交 `2ae6159ee` 才另起独立研究线，明确不导入 BR-W，但共享 `H=Z3`、`X={0,1}`、27 映射、729 规则对的数学起点。两条线是分叉，不是代码继承。
 - **我们继承什么/不继承什么**：本项目继承这项**问题收缩、任务绑定最小性、共同 Z3/729 数学起点、反例边界与可复算参考**，并把快照收入 `bases/MINIMAL_UNIT/`；不把 BR-W 继承为 U1/L567 的冻结物理基座或自然祖先，不声称 U1 92 格是 BR-W 代码结果。未来候选若采用其中结构，必须独立版本化并声明保留/改动/验收边界。
 
+### 0.1 代码与后续实验的边界核验（外部源目录，REPORTED）
+
+不是只读结论：在外部源目录 `urd_lab/brw/` 与 `urd_lab/asm/` 中核对了实际代码和原始结果：
+
+- `bases/MINIMAL_UNIT/brw/runtime.py` 的 `Cell` 只有外部事件 `update(o)`、状态差读出 `delta()` 与无事件参数的重置 `reset()`；`channel.py` 的 `PairChannel` 是两相位初始状态注入与组合验证，不含写回自身、跨单元消费、繁殖或持久规则自修改。`selfcheck.py` 17 项只覆盖 L1—L3 包内能力（含明确非真实 26 类的自反冒烟 ACCEPT）。
+- 原目录后续确实做过 `L5` 再入实验（`urd_lab/brw/tmp/l5_reentry_design/`、`l5_reentry_exec/`，独立三池冻结世界，不是最小单元核心自动能力）；其正式结果 `docs/GEN_STOPPING_L5_REENTRY_RESULT_v0.1.md` 为 `L5RC-FORM-REENTRY-CHAIN-SUPPORTED-LIMITED`（两轮、一次撤词、九单元），并明确“不读作系统自主发明规则、不读作 L4/L5 闭合、不触发 S3、不扩世界”。这恰好验证边界：下游再入研究是另立的限域实验，不是最小单元本身证明。
+- `urd_lab/asm/` 首提交代码 `core/unit.py`、`composition/joint.py`、`evolution/recursion.py` 与 `results/E000/summary.json` 实际只生成 27 映射、729 规则、36 强规则和 3,645 条同步乘积可达记录；没有生产消费、自写回或自然选择。`SPEC.md`/早期 `MEMORY.md` 把信息区分、记忆、传输、恢复、最小代价与自然形成列为后续 OPEN 问题。原目录中未逐件复核的全部 1400+ 文档与后续实验不宣称已审；但上述代码和结果已足以支撑“最小单元证成差异保存/读出，不自动证成下游”的边界。
+
 ## 1. 最小单元：第一层起点
 
 来源：`bases/MINIMAL_UNIT/`（由 `urd_lab/brw` 收入，源提交 `c7dd2af89`，快照身份见 [PROVENANCE](../bases/MINIMAL_UNIT/PROVENANCE.md)）。

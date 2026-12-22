@@ -127,3 +127,5 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 3. 数学命题：同一合法前关系快照 X、t、occupied、active、同一 LIVE actor，所有无 HOLE 的 ALLOC 字（op=0）忽略 arg；其非源字读与写完全一样，源字各自四格不同，目标 FREE 不等于行动体，因此不得合并各关系的历史激活、实际 permit 和事件身份。共享同一不可变写作用，仅合成阶段以相同对象身份复用聚合/冲突/接受标记，所有 read 检查保留，冲突先于 permit；不同作用照常竞争。只在私有归档重演中执行；audit/dependencies 路径回退原函数。
 4. 验收：固定脚本 [verify_shared_alloc.py](../../bases/U1-R/tests/verify_shared_alloc.py) 提交 d297172a798ece2f84f4979ce1bd866be71f67af。920 原事件、正逆 prepare 全等、原/字表/共享合成全等、正逆检查点恢复；4个固定合法夹具（含混合 ALLOC/WRITE）×4 permit（全/无/actor0/隔地址），额外同 actor 不同作用负控，原69拒绝保持。分别计实际 derive 调用、共享写处理及字访问量；保留所有 relation、逻辑写请求/read 检查，计数不等于 D04 全费用。
 5. 失败则拒绝该精化、保留反证；成功也只接受有限工程继承，不能推出92格最优或 OEE、真实全工作区或固定成本闭合。不得删除预留、提升公开入口或启动自然运行；D 独立复核后考虑将多个有效结构综合成候选。当前 U10/9a 有界，9b/10 未证。
+
+**实际裁决**：[SHARED_ALLOC_RESULT.md](SHARED_ALLOC_RESULT.md)。920归档正逆全等，16压力和1异值负控通过；双LIVE字加载10510→852，但归档仅302125→297962。保留全部关系、原信用拒绝、GRANT和128/offer；未闭合全费用、Q、scratch。待D，不自动并main。下一步从真实全局机器增量出发判断是否综合共享作用表示，避免仅局部优化。

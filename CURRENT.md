@@ -12,6 +12,8 @@
 <!-- CURRENT_STATE_BEGIN -->
 <!-- CURRENT_MAP_NODE: U10 -->
 
+**2026-12-23 A · 接受固定字表 D 限定 PASS，实际共享 ALLOC 作用等价待 D。** [独立D](science/U1_R_UNIFIED/WORD_COMPETITION_AUDIT.md)绑定0034393a，勘误闭合；[新构造实测](artifacts/U1_R_UNIFIED/SHARED_ALLOC_RESULT.md) · [JSON](artifacts/U1_R_UNIFIED/shared_alloc/shared_alloc_result.json)。320+600归档正逆prepare/合成/恢复保持，4×4压力及异值负控通过；双LIVE 4738逻辑写不减、实际处理4738→206、字加载10510→852、冲突及零接受保持；真实归档字加载302125→297962约1.38%，字保存不变，原derive调用18612→18207。逐关系身份/激活/permit保留。局部计数非全费用，不删128/offer、不改GRANT/物理/公开入口/92格；原信用反证与完整Q/独立前像OPEN，U10保持，9a有界、9b/10未证，无自然授权。待D后考察统一实际作用表示与整机资源的综合，避免反复单op优化。PR#8草稿。
+
 **2026-12-23 A · 固定64位竞争表有限实算等价，待D增量审计。** [报告](artifacts/U1_R_UNIFIED/WORD_COMPETITION_RESULT.md) · [结果](artifacts/U1_R_UNIFIED/word_competition/word_competition_result.json)。28字/1792存储位，306字段187272次不干扰，320默认+600形成事件及正逆恢复全等；9组合成压力含4738写请求与69有写offer，原CREDIT_REJECT保持。压力访问10510字加载/216字保存另清理清零，非D04最坏成本。256位仅算术差，完整派生、Q、原子发布、scratch/费用仍OPEN；GRANT与128/offer保持，冻结物理/自然授权不变。U10保持，下一问题由ALLOC重复写负担产生，待D后裁决。
 
 **2026-12-23 A · 有界竞争表示D条件验收及勘误。** [D审计](science/U1_R_UNIFIED/PACKED_COMPETITION_AUDIT.md)绑定a014cb7d，920事件和1761逻辑载荷经独立复算；D指出128位控制保留/159位余量未获证明。A删除报告、汇总及复算脚本两项无依据数值，仅保留2048−1761=287算术差（非可用scratch），实际重跑920事件和收据raw SHA完全保持。原受审提交与原始证据不改；条件修正待D增量确认，不自行签PASS、不提升科学坐标。

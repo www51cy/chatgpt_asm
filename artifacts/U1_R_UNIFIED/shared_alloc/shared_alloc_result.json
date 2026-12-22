@@ -1,0 +1,829 @@
+{
+  "archived_forward_totals": {
+    "alloc_reused": 405,
+    "alloc_templates": 347,
+    "derive_calls": 18207,
+    "logical_writes": 10598,
+    "offers": 3544,
+    "shared_accepted_requests": 1335,
+    "shared_aggregate_reused": 16,
+    "shared_conflict_fields": 223,
+    "shared_conflict_reused": 16,
+    "shared_cross_word_field_loads": 46,
+    "shared_cross_word_field_stores": 100,
+    "shared_field_loads": 291677,
+    "shared_field_stores": 6139,
+    "shared_logical_accepted_requests": 1644,
+    "shared_logical_requests": 5742,
+    "shared_mark_reused": 3,
+    "shared_relations": 2072,
+    "shared_request_read_checks": 21395,
+    "shared_requests": 4094,
+    "shared_word_cleanup_stores": 25760,
+    "shared_word_clear_stores": 25760,
+    "shared_word_loads": 297962,
+    "shared_word_stores": 6239,
+    "word_accepted_requests": 1644,
+    "word_conflict_fields": 223,
+    "word_cross_word_field_loads": 142,
+    "word_cross_word_field_stores": 100,
+    "word_field_loads": 295744,
+    "word_field_stores": 6139,
+    "word_relations": 2072,
+    "word_request_read_checks": 21395,
+    "word_requests": 5742,
+    "word_word_cleanup_stores": 25760,
+    "word_word_clear_stores": 25760,
+    "word_word_loads": 302125,
+    "word_word_stores": 6239
+  },
+  "checks": {
+    "default": 320,
+    "formation": 600
+  },
+  "original_credit_reject_preserved": true,
+  "preregistered_commit": "326a884fae4f3b4fa346a467b88f2df1efc2ffcd",
+  "receipts": {
+    "format": "group JSONL; ordered event digest, forward/reverse preparation and composition counters",
+    "gzip_bytes": 55845,
+    "gzip_sha256": "b3a3d0339ff1440e7e3306d89e59a03a48942316611840f33962b1107d3efaac",
+    "raw_bytes": 820358,
+    "raw_sha256": "4f1619ce01f7aa7ff9647b00220ac3dbefd8bcbf46a746fd3bc187a306b0c9b1"
+  },
+  "source": {
+    "G1_gzip": "4b938e583df5334783964badc241ccb0b234dada79842f7012c4936964fab04c",
+    "G1_raw": "519b0ad2ba027f3aaaaa5a7f233427808ce6cf781aeae931a89763293747fa80",
+    "formation_gzip": "8c4f34afa8188087a519b03521f256d0229e9aa2889fbd1e4c39eb4d4656e2db",
+    "formation_raw": "6e9cd98b0cdb761d6b71c3f2de7a488bf2da12944652054351d5c890e99bb0e0"
+  },
+  "status": "SHARED_ALLOC_EQUIVALENCE",
+  "stress": [
+    {
+      "accepted": 23,
+      "case": "one_live_two_free",
+      "compose": {
+        "shared": {
+          "accepted_requests": 103,
+          "aggregate_reused": 22,
+          "conflict_fields": 0,
+          "conflict_reused": 22,
+          "cross_word_field_loads": 2,
+          "cross_word_field_stores": 2,
+          "field_loads": 718,
+          "field_stores": 309,
+          "logical_accepted_requests": 2369,
+          "logical_requests": 2369,
+          "mark_reused": 22,
+          "relations": 23,
+          "request_read_checks": 2507,
+          "requests": 103,
+          "word_cleanup_stores": 28,
+          "word_clear_stores": 28,
+          "word_loads": 1031,
+          "word_stores": 311
+        },
+        "word": {
+          "accepted_requests": 2369,
+          "conflict_fields": 0,
+          "cross_word_field_loads": 46,
+          "cross_word_field_stores": 2,
+          "field_loads": 9782,
+          "field_stores": 309,
+          "relations": 23,
+          "request_read_checks": 2507,
+          "requests": 2369,
+          "word_cleanup_stores": 28,
+          "word_clear_stores": 28,
+          "word_loads": 10139,
+          "word_stores": 311
+        }
+      },
+      "conflict": 0,
+      "permit": "all",
+      "pre_rel_sha256": "4bd76ca1240cfafe0092c3f3c7c5e3d97250f0d3bee6d0966fe4f9e15c836936",
+      "prepare": {
+        "alloc_reused": 22,
+        "alloc_templates": 1,
+        "derive_calls": 1,
+        "logical_writes": 2369,
+        "offers": 23
+      },
+      "status": "COMMIT"
+    },
+    {
+      "accepted": 0,
+      "case": "one_live_two_free",
+      "compose": {
+        "shared": {
+          "aggregate_reused": 22,
+          "conflict_fields": 0,
+          "conflict_reused": 22,
+          "cross_word_field_stores": 2,
+          "field_loads": 512,
+          "field_stores": 206,
+          "logical_requests": 2369,
+          "relations": 23,
+          "request_read_checks": 2507,
+          "requests": 103,
+          "word_cleanup_stores": 28,
+          "word_clear_stores": 28,
+          "word_loads": 720,
+          "word_stores": 208
+        },
+        "word": {
+          "conflict_fields": 0,
+          "cross_word_field_loads": 44,
+          "cross_word_field_stores": 2,
+          "field_loads": 7310,
+          "field_stores": 206,
+          "relations": 23,
+          "request_read_checks": 2507,
+          "requests": 2369,
+          "word_cleanup_stores": 28,
+          "word_clear_stores": 28,
+          "word_loads": 7562,
+          "word_stores": 208
+        }
+      },
+      "conflict": 0,
+      "permit": "none",
+      "pre_rel_sha256": "4bd76ca1240cfafe0092c3f3c7c5e3d97250f0d3bee6d0966fe4f9e15c836936",
+      "prepare": {
+        "alloc_reused": 22,
+        "alloc_templates": 1,
+        "derive_calls": 1,
+        "logical_writes": 2369,
+        "offers": 23
+      },
+      "status": "COMMIT"
+    },
+    {
+      "accepted": 23,
+      "case": "one_live_two_free",
+      "compose": {
+        "shared": {
+          "accepted_requests": 103,
+          "aggregate_reused": 22,
+          "conflict_fields": 0,
+          "conflict_reused": 22,
+          "cross_word_field_loads": 2,
+          "cross_word_field_stores": 2,
+          "field_loads": 718,
+          "field_stores": 309,
+          "logical_accepted_requests": 2369,
+          "logical_requests": 2369,
+          "mark_reused": 22,
+          "relations": 23,
+          "request_read_checks": 2507,
+          "requests": 103,
+          "word_cleanup_stores": 28,
+          "word_clear_stores": 28,
+          "word_loads": 1031,
+          "word_stores": 311
+        },
+        "word": {
+          "accepted_requests": 2369,
+          "conflict_fields": 0,
+          "cross_word_field_loads": 46,
+          "cross_word_field_stores": 2,
+          "field_loads": 9782,
+          "field_stores": 309,
+          "relations": 23,
+          "request_read_checks": 2507,
+          "requests": 2369,
+          "word_cleanup_stores": 28,
+          "word_clear_stores": 28,
+          "word_loads": 10139,
+          "word_stores": 311
+        }
+      },
+      "conflict": 0,
+      "permit": "actor0",
+      "pre_rel_sha256": "4bd76ca1240cfafe0092c3f3c7c5e3d97250f0d3bee6d0966fe4f9e15c836936",
+      "prepare": {
+        "alloc_reused": 22,
+        "alloc_templates": 1,
+        "derive_calls": 1,
+        "logical_writes": 2369,
+        "offers": 23
+      },
+      "status": "COMMIT"
+    },
+    {
+      "accepted": 11,
+      "case": "one_live_two_free",
+      "compose": {
+        "shared": {
+          "accepted_requests": 103,
+          "aggregate_reused": 22,
+          "conflict_fields": 0,
+          "conflict_reused": 22,
+          "cross_word_field_loads": 2,
+          "cross_word_field_stores": 2,
+          "field_loads": 718,
+          "field_stores": 309,
+          "logical_accepted_requests": 1133,
+          "logical_requests": 2369,
+          "mark_reused": 10,
+          "relations": 23,
+          "request_read_checks": 2507,
+          "requests": 103,
+          "word_cleanup_stores": 28,
+          "word_clear_stores": 28,
+          "word_loads": 1031,
+          "word_stores": 311
+        },
+        "word": {
+          "accepted_requests": 1133,
+          "conflict_fields": 0,
+          "cross_word_field_loads": 46,
+          "cross_word_field_stores": 2,
+          "field_loads": 8546,
+          "field_stores": 309,
+          "relations": 23,
+          "request_read_checks": 2507,
+          "requests": 2369,
+          "word_cleanup_stores": 28,
+          "word_clear_stores": 28,
+          "word_loads": 8903,
+          "word_stores": 311
+        }
+      },
+      "conflict": 0,
+      "permit": "alternating",
+      "pre_rel_sha256": "4bd76ca1240cfafe0092c3f3c7c5e3d97250f0d3bee6d0966fe4f9e15c836936",
+      "prepare": {
+        "alloc_reused": 22,
+        "alloc_templates": 1,
+        "derive_calls": 1,
+        "logical_writes": 2369,
+        "offers": 23
+      },
+      "status": "COMMIT"
+    },
+    {
+      "accepted": 0,
+      "case": "two_live_one_free",
+      "compose": {
+        "shared": {
+          "aggregate_reused": 44,
+          "conflict_fields": 1,
+          "conflict_reused": 44,
+          "cross_word_field_loads": 6,
+          "cross_word_field_stores": 6,
+          "field_loads": 630,
+          "field_stores": 210,
+          "logical_requests": 4738,
+          "relations": 46,
+          "request_read_checks": 5014,
+          "requests": 206,
+          "word_cleanup_stores": 28,
+          "word_clear_stores": 28,
+          "word_loads": 852,
+          "word_stores": 216
+        },
+        "word": {
+          "conflict_fields": 1,
+          "cross_word_field_loads": 270,
+          "cross_word_field_stores": 6,
+          "field_loads": 10024,
+          "field_stores": 210,
+          "relations": 46,
+          "request_read_checks": 5014,
+          "requests": 4738,
+          "word_cleanup_stores": 28,
+          "word_clear_stores": 28,
+          "word_loads": 10510,
+          "word_stores": 216
+        }
+      },
+      "conflict": 1,
+      "permit": "all",
+      "pre_rel_sha256": "84cb7b0c967684bbf28ff1c012bcc09b563af7c408933cdd29caefb933a36941",
+      "prepare": {
+        "alloc_reused": 44,
+        "alloc_templates": 2,
+        "derive_calls": 2,
+        "logical_writes": 4738,
+        "offers": 46
+      },
+      "status": "COMMIT"
+    },
+    {
+      "accepted": 0,
+      "case": "two_live_one_free",
+      "compose": {
+        "shared": {
+          "aggregate_reused": 44,
+          "conflict_fields": 1,
+          "conflict_reused": 44,
+          "cross_word_field_loads": 6,
+          "cross_word_field_stores": 6,
+          "field_loads": 630,
+          "field_stores": 210,
+          "logical_requests": 4738,
+          "relations": 46,
+          "request_read_checks": 5014,
+          "requests": 206,
+          "word_cleanup_stores": 28,
+          "word_clear_stores": 28,
+          "word_loads": 852,
+          "word_stores": 216
+        },
+        "word": {
+          "conflict_fields": 1,
+          "cross_word_field_loads": 270,
+          "cross_word_field_stores": 6,
+          "field_loads": 10024,
+          "field_stores": 210,
+          "relations": 46,
+          "request_read_checks": 5014,
+          "requests": 4738,
+          "word_cleanup_stores": 28,
+          "word_clear_stores": 28,
+          "word_loads": 10510,
+          "word_stores": 216
+        }
+      },
+      "conflict": 1,
+      "permit": "none",
+      "pre_rel_sha256": "84cb7b0c967684bbf28ff1c012bcc09b563af7c408933cdd29caefb933a36941",
+      "prepare": {
+        "alloc_reused": 44,
+        "alloc_templates": 2,
+        "derive_calls": 2,
+        "logical_writes": 4738,
+        "offers": 46
+      },
+      "status": "COMMIT"
+    },
+    {
+      "accepted": 0,
+      "case": "two_live_one_free",
+      "compose": {
+        "shared": {
+          "aggregate_reused": 44,
+          "conflict_fields": 1,
+          "conflict_reused": 44,
+          "cross_word_field_loads": 6,
+          "cross_word_field_stores": 6,
+          "field_loads": 630,
+          "field_stores": 210,
+          "logical_requests": 4738,
+          "relations": 46,
+          "request_read_checks": 5014,
+          "requests": 206,
+          "word_cleanup_stores": 28,
+          "word_clear_stores": 28,
+          "word_loads": 852,
+          "word_stores": 216
+        },
+        "word": {
+          "conflict_fields": 1,
+          "cross_word_field_loads": 270,
+          "cross_word_field_stores": 6,
+          "field_loads": 10024,
+          "field_stores": 210,
+          "relations": 46,
+          "request_read_checks": 5014,
+          "requests": 4738,
+          "word_cleanup_stores": 28,
+          "word_clear_stores": 28,
+          "word_loads": 10510,
+          "word_stores": 216
+        }
+      },
+      "conflict": 1,
+      "permit": "actor0",
+      "pre_rel_sha256": "84cb7b0c967684bbf28ff1c012bcc09b563af7c408933cdd29caefb933a36941",
+      "prepare": {
+        "alloc_reused": 44,
+        "alloc_templates": 2,
+        "derive_calls": 2,
+        "logical_writes": 4738,
+        "offers": 46
+      },
+      "status": "COMMIT"
+    },
+    {
+      "accepted": 0,
+      "case": "two_live_one_free",
+      "compose": {
+        "shared": {
+          "aggregate_reused": 44,
+          "conflict_fields": 1,
+          "conflict_reused": 44,
+          "cross_word_field_loads": 6,
+          "cross_word_field_stores": 6,
+          "field_loads": 630,
+          "field_stores": 210,
+          "logical_requests": 4738,
+          "relations": 46,
+          "request_read_checks": 5014,
+          "requests": 206,
+          "word_cleanup_stores": 28,
+          "word_clear_stores": 28,
+          "word_loads": 852,
+          "word_stores": 216
+        },
+        "word": {
+          "conflict_fields": 1,
+          "cross_word_field_loads": 270,
+          "cross_word_field_stores": 6,
+          "field_loads": 10024,
+          "field_stores": 210,
+          "relations": 46,
+          "request_read_checks": 5014,
+          "requests": 4738,
+          "word_cleanup_stores": 28,
+          "word_clear_stores": 28,
+          "word_loads": 10510,
+          "word_stores": 216
+        }
+      },
+      "conflict": 1,
+      "permit": "alternating",
+      "pre_rel_sha256": "84cb7b0c967684bbf28ff1c012bcc09b563af7c408933cdd29caefb933a36941",
+      "prepare": {
+        "alloc_reused": 44,
+        "alloc_templates": 2,
+        "derive_calls": 2,
+        "logical_writes": 4738,
+        "offers": 46
+      },
+      "status": "COMMIT"
+    },
+    {
+      "accepted": 23,
+      "case": "mixed_windows",
+      "compose": {
+        "shared": {
+          "accepted_requests": 104,
+          "aggregate_reused": 21,
+          "conflict_fields": 0,
+          "conflict_reused": 21,
+          "cross_word_field_loads": 2,
+          "cross_word_field_stores": 2,
+          "field_loads": 722,
+          "field_stores": 312,
+          "logical_accepted_requests": 2267,
+          "logical_requests": 2267,
+          "mark_reused": 21,
+          "relations": 23,
+          "request_read_checks": 2406,
+          "requests": 104,
+          "word_cleanup_stores": 28,
+          "word_clear_stores": 28,
+          "word_loads": 1038,
+          "word_stores": 314
+        },
+        "word": {
+          "accepted_requests": 2267,
+          "conflict_fields": 0,
+          "cross_word_field_loads": 44,
+          "cross_word_field_stores": 2,
+          "field_loads": 9374,
+          "field_stores": 312,
+          "relations": 23,
+          "request_read_checks": 2406,
+          "requests": 2267,
+          "word_cleanup_stores": 28,
+          "word_clear_stores": 28,
+          "word_loads": 9732,
+          "word_stores": 314
+        }
+      },
+      "conflict": 0,
+      "permit": "all",
+      "pre_rel_sha256": "3842e99bdf32881d240e42af6c467079940e0e9c2798776d2c6736d55f469b3b",
+      "prepare": {
+        "alloc_reused": 21,
+        "alloc_templates": 1,
+        "derive_calls": 2,
+        "logical_writes": 2267,
+        "offers": 23
+      },
+      "status": "COMMIT"
+    },
+    {
+      "accepted": 0,
+      "case": "mixed_windows",
+      "compose": {
+        "shared": {
+          "aggregate_reused": 21,
+          "conflict_fields": 0,
+          "conflict_reused": 21,
+          "cross_word_field_stores": 2,
+          "field_loads": 514,
+          "field_stores": 208,
+          "logical_requests": 2267,
+          "relations": 23,
+          "request_read_checks": 2406,
+          "requests": 104,
+          "word_cleanup_stores": 28,
+          "word_clear_stores": 28,
+          "word_loads": 724,
+          "word_stores": 210
+        },
+        "word": {
+          "conflict_fields": 0,
+          "cross_word_field_loads": 42,
+          "cross_word_field_stores": 2,
+          "field_loads": 7003,
+          "field_stores": 208,
+          "relations": 23,
+          "request_read_checks": 2406,
+          "requests": 2267,
+          "word_cleanup_stores": 28,
+          "word_clear_stores": 28,
+          "word_loads": 7255,
+          "word_stores": 210
+        }
+      },
+      "conflict": 0,
+      "permit": "none",
+      "pre_rel_sha256": "3842e99bdf32881d240e42af6c467079940e0e9c2798776d2c6736d55f469b3b",
+      "prepare": {
+        "alloc_reused": 21,
+        "alloc_templates": 1,
+        "derive_calls": 2,
+        "logical_writes": 2267,
+        "offers": 23
+      },
+      "status": "COMMIT"
+    },
+    {
+      "accepted": 23,
+      "case": "mixed_windows",
+      "compose": {
+        "shared": {
+          "accepted_requests": 104,
+          "aggregate_reused": 21,
+          "conflict_fields": 0,
+          "conflict_reused": 21,
+          "cross_word_field_loads": 2,
+          "cross_word_field_stores": 2,
+          "field_loads": 722,
+          "field_stores": 312,
+          "logical_accepted_requests": 2267,
+          "logical_requests": 2267,
+          "mark_reused": 21,
+          "relations": 23,
+          "request_read_checks": 2406,
+          "requests": 104,
+          "word_cleanup_stores": 28,
+          "word_clear_stores": 28,
+          "word_loads": 1038,
+          "word_stores": 314
+        },
+        "word": {
+          "accepted_requests": 2267,
+          "conflict_fields": 0,
+          "cross_word_field_loads": 44,
+          "cross_word_field_stores": 2,
+          "field_loads": 9374,
+          "field_stores": 312,
+          "relations": 23,
+          "request_read_checks": 2406,
+          "requests": 2267,
+          "word_cleanup_stores": 28,
+          "word_clear_stores": 28,
+          "word_loads": 9732,
+          "word_stores": 314
+        }
+      },
+      "conflict": 0,
+      "permit": "actor0",
+      "pre_rel_sha256": "3842e99bdf32881d240e42af6c467079940e0e9c2798776d2c6736d55f469b3b",
+      "prepare": {
+        "alloc_reused": 21,
+        "alloc_templates": 1,
+        "derive_calls": 2,
+        "logical_writes": 2267,
+        "offers": 23
+      },
+      "status": "COMMIT"
+    },
+    {
+      "accepted": 11,
+      "case": "mixed_windows",
+      "compose": {
+        "shared": {
+          "accepted_requests": 104,
+          "aggregate_reused": 21,
+          "conflict_fields": 0,
+          "conflict_reused": 21,
+          "cross_word_field_loads": 2,
+          "cross_word_field_stores": 2,
+          "field_loads": 722,
+          "field_stores": 312,
+          "logical_accepted_requests": 1031,
+          "logical_requests": 2267,
+          "mark_reused": 9,
+          "relations": 23,
+          "request_read_checks": 2406,
+          "requests": 104,
+          "word_cleanup_stores": 28,
+          "word_clear_stores": 28,
+          "word_loads": 1038,
+          "word_stores": 314
+        },
+        "word": {
+          "accepted_requests": 1031,
+          "conflict_fields": 0,
+          "cross_word_field_loads": 44,
+          "cross_word_field_stores": 2,
+          "field_loads": 8138,
+          "field_stores": 312,
+          "relations": 23,
+          "request_read_checks": 2406,
+          "requests": 2267,
+          "word_cleanup_stores": 28,
+          "word_clear_stores": 28,
+          "word_loads": 8496,
+          "word_stores": 314
+        }
+      },
+      "conflict": 0,
+      "permit": "alternating",
+      "pre_rel_sha256": "3842e99bdf32881d240e42af6c467079940e0e9c2798776d2c6736d55f469b3b",
+      "prepare": {
+        "alloc_reused": 21,
+        "alloc_templates": 1,
+        "derive_calls": 2,
+        "logical_writes": 2267,
+        "offers": 23
+      },
+      "status": "COMMIT"
+    },
+    {
+      "accepted": 69,
+      "case": "three_live_write",
+      "compose": {
+        "shared": {
+          "accepted_requests": 69,
+          "conflict_fields": 0,
+          "field_loads": 582,
+          "field_stores": 9,
+          "logical_accepted_requests": 69,
+          "logical_requests": 69,
+          "relations": 69,
+          "request_read_checks": 549,
+          "requests": 69,
+          "word_cleanup_stores": 28,
+          "word_clear_stores": 28,
+          "word_loads": 591,
+          "word_stores": 9
+        },
+        "word": {
+          "accepted_requests": 69,
+          "conflict_fields": 0,
+          "field_loads": 582,
+          "field_stores": 9,
+          "relations": 69,
+          "request_read_checks": 549,
+          "requests": 69,
+          "word_cleanup_stores": 28,
+          "word_clear_stores": 28,
+          "word_loads": 591,
+          "word_stores": 9
+        }
+      },
+      "conflict": 0,
+      "permit": "all",
+      "pre_rel_sha256": "e57da1d48a00f2e1ec79bf18d91a9f5272d5b063b126b3b944943d215b76ea48",
+      "prepare": {
+        "derive_calls": 69,
+        "logical_writes": 69,
+        "offers": 69
+      },
+      "status": "COMMIT"
+    },
+    {
+      "accepted": 0,
+      "case": "three_live_write",
+      "compose": {
+        "shared": {
+          "conflict_fields": 0,
+          "field_loads": 510,
+          "field_stores": 6,
+          "logical_requests": 69,
+          "relations": 69,
+          "request_read_checks": 549,
+          "requests": 69,
+          "word_cleanup_stores": 28,
+          "word_clear_stores": 28,
+          "word_loads": 516,
+          "word_stores": 6
+        },
+        "word": {
+          "conflict_fields": 0,
+          "field_loads": 510,
+          "field_stores": 6,
+          "relations": 69,
+          "request_read_checks": 549,
+          "requests": 69,
+          "word_cleanup_stores": 28,
+          "word_clear_stores": 28,
+          "word_loads": 516,
+          "word_stores": 6
+        }
+      },
+      "conflict": 0,
+      "permit": "none",
+      "pre_rel_sha256": "e57da1d48a00f2e1ec79bf18d91a9f5272d5b063b126b3b944943d215b76ea48",
+      "prepare": {
+        "derive_calls": 69,
+        "logical_writes": 69,
+        "offers": 69
+      },
+      "status": "COMMIT"
+    },
+    {
+      "accepted": 23,
+      "case": "three_live_write",
+      "compose": {
+        "shared": {
+          "accepted_requests": 23,
+          "conflict_fields": 0,
+          "field_loads": 534,
+          "field_stores": 7,
+          "logical_accepted_requests": 23,
+          "logical_requests": 69,
+          "relations": 69,
+          "request_read_checks": 549,
+          "requests": 69,
+          "word_cleanup_stores": 28,
+          "word_clear_stores": 28,
+          "word_loads": 541,
+          "word_stores": 7
+        },
+        "word": {
+          "accepted_requests": 23,
+          "conflict_fields": 0,
+          "field_loads": 534,
+          "field_stores": 7,
+          "relations": 69,
+          "request_read_checks": 549,
+          "requests": 69,
+          "word_cleanup_stores": 28,
+          "word_clear_stores": 28,
+          "word_loads": 541,
+          "word_stores": 7
+        }
+      },
+      "conflict": 0,
+      "permit": "actor0",
+      "pre_rel_sha256": "e57da1d48a00f2e1ec79bf18d91a9f5272d5b063b126b3b944943d215b76ea48",
+      "prepare": {
+        "derive_calls": 69,
+        "logical_writes": 69,
+        "offers": 69
+      },
+      "status": "COMMIT"
+    },
+    {
+      "accepted": 33,
+      "case": "three_live_write",
+      "compose": {
+        "shared": {
+          "accepted_requests": 33,
+          "conflict_fields": 0,
+          "field_loads": 546,
+          "field_stores": 9,
+          "logical_accepted_requests": 33,
+          "logical_requests": 69,
+          "relations": 69,
+          "request_read_checks": 549,
+          "requests": 69,
+          "word_cleanup_stores": 28,
+          "word_clear_stores": 28,
+          "word_loads": 555,
+          "word_stores": 9
+        },
+        "word": {
+          "accepted_requests": 33,
+          "conflict_fields": 0,
+          "field_loads": 546,
+          "field_stores": 9,
+          "relations": 69,
+          "request_read_checks": 549,
+          "requests": 69,
+          "word_cleanup_stores": 28,
+          "word_clear_stores": 28,
+          "word_loads": 555,
+          "word_stores": 9
+        }
+      },
+      "conflict": 0,
+      "permit": "alternating",
+      "pre_rel_sha256": "e57da1d48a00f2e1ec79bf18d91a9f5272d5b063b126b3b944943d215b76ea48",
+      "prepare": {
+        "derive_calls": 69,
+        "logical_writes": 69,
+        "offers": 69
+      },
+      "status": "COMMIT"
+    }
+  ]
+}

@@ -136,4 +136,6 @@ jobs:
           python-version: "3.13.5"
 
       - name: Check entry links, design inventory, manifests and tracked caches
-        run: python -B tools/check_repository.py
+        run: |
+          python -B tools/test_root_contracts.py
+          python -B tools/check_repository.py

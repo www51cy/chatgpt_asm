@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-ENTRY = ["README.md", "CHARTER.md", "AGENTS.md", "CURRENT.md", "GOVERNANCE.md", "LICENSE", "NOTICE"]
+ENTRY = ["README.md", "CHARTER.md", "AGENTS.md", "CURRENT.md", "PROJECT_MAP.md", "GOVERNANCE.md", "LICENSE", "NOTICE"]
 ACTIVE_DOCS = [
     "README.md", "AGENTS.md", "CHARTER.md", "CURRENT.md", "GOVERNANCE.md",
     "engineering/README.md", "science/README.md", "bases/README.md",
@@ -40,13 +40,20 @@ def check_links(rel_paths):
             continue
         text = p.read_text(errors="ignore")
         for m in LINK_RE.finditer(text):
-            target = m.group(1).strip().split()[0].strip("<>")
+            parts = m.group(1).strip().split()
+            if not parts:
+                errors.append(f"empty link: {rel}")
+                continue
+            target = parts[0].strip("<>")
             if target.startswith(("http://", "https://", "mailto:", "#", "data:")):
                 continue
             target = target.split("#", 1)[0]
             if not target:
                 continue
-            if not (p.parent / target).resolve().exists():
+            resolved = (p.parent / target).resolve()
+            if not resolved.is_relative_to(ROOT.resolve()):
+                errors.append(f"link escapes repository: {rel} -> {target}")
+            elif not resolved.exists():
                 errors.append(f"broken link: {rel} -> {target}")
     return errors
 
@@ -55,8 +62,8 @@ def check_entry_and_links():
     errors = [f"missing entry: {p}" for p in ENTRY if not (ROOT / p).exists()]
     docs = ACTIVE_DOCS + [str(p.relative_to(ROOT)) for p in sorted((ROOT / "design").rglob("*.md"))]
     errors += check_links(docs)
-    readme = (ROOT / "README.md").read_text()
-    agents = (ROOT / "AGENTS.md").read_text()
+    readme = (ROOT / "README.md").read_text() if (ROOT / "README.md").exists() else ""
+    agents = (ROOT / "AGENTS.md").read_text() if (ROOT / "AGENTS.md").exists() else ""
     if "GOVERNANCE.md" not in readme:
         errors.append("README.md does not link GOVERNANCE.md")
     if "GOVERNANCE.md" not in agents:
@@ -156,29 +163,176 @@ def check_root_hygiene():
 
 
 ROOT_OBJECT_DOCS = ["README.md", "CHARTER.md", "AGENTS.md", "GOVERNANCE.md", "CURRENT.md", "PROJECT_MAP.md"]
+ORDER = ["README.md", "CHARTER.md", "AGENTS.md", "GOVERNANCE.md", "PROJECT_MAP.md", "CURRENT.md"]
+ORDER_MARKER = "<!-- ROOT_READ_ORDER: " + " > ".join(ORDER) + " -->"
+ORDER_TEXT = " → ".join(p.removesuffix(".md") for p in ORDER)
+CONTRACT = re.compile(
+    r"^> \*\*对象契约\*\*：类型=([^；\n]+)；初衷=([^；\n]+)；职责=([^；\n]+)；边界=([^；\n]+)；"
+    r"维护/验收见 \[GOVERNANCE\.md\]\(GOVERNANCE\.md#root-object-contract\)。$"
+)
+STATES = {"OPEN", "IN_PROGRESS", "BLOCKED", "ACCEPTED_LIMITED", "ACCEPTED", "REJECTED", "NOT_REACHED"}
+ID = re.compile(r"[A-Z][A-Za-z0-9-]*")
+PIN = re.compile(r"https://github\.com/www51cy/chatgpt_asm/(?:blob|tree)/([0-9a-f]{40})(?:/[^#\s]+)?(?:#[^\s]+)?$")
+NODE_COLUMNS = ["ID", "初衷", "输入/继承", "结果与边界/退出原因", "状态", "证据等级", "证据"]
+EDGE_COLUMNS = ["父", "子", "类型", "触发/传递物", "证据"]
+
+
+def nonempty(value):
+    return bool(value.strip()) and value.strip() not in {"…", "...", "-", "?", "TODO", "TBD"}
+
+
+def table_rows(lines, columns, label, errors):
+    rows = []
+    for line in lines:
+        if not line.strip():
+            continue
+        if not line.startswith("|") or not line.endswith("|"):
+            errors.append(f"{label}: non-table line")
+            continue
+        row = [v.strip() for v in line[1:-1].split("|")]
+        if len(row) != len(columns) or not all(nonempty(v) for v in row):
+            errors.append(f"{label}: invalid fields: {line[:100]}")
+            continue
+        rows.append(row)
+    if len(rows) < 2 or rows[0] != columns or rows[1] != ["---"] * len(columns):
+        errors.append(f"{label}: missing/conflicting table header")
+        return []
+    return rows[2:]
+
+
+def marked_table(doc, name, columns, errors):
+    begin, end = f"<!-- MAP_{name}_BEGIN -->", f"<!-- MAP_{name}_END -->"
+    if doc.count(begin) != 1 or doc.count(end) != 1 or doc.index(begin) >= doc.index(end):
+        errors.append(f"MAP_{name}: marker count/order")
+        return []
+    return table_rows(doc.split(begin, 1)[1].split(end, 1)[0].splitlines(), columns, name, errors)
+
+
+def evidence(value, label, errors):
+    matches = list(LINK_RE.finditer(value))
+    if not matches:
+        errors.append(f"{label}: missing evidence link")
+    for m in matches:
+        url = m.group(1).strip()
+        if url.startswith("https://github.com/www51cy/chatgpt_asm/"):
+            if not PIN.fullmatch(url):
+                errors.append(f"{label}: evidence link requires full commit pin: {url}")
+        elif not url or url.startswith(("#", "/", "\\", "http:", "https:", "data:", "mailto:")):
+            errors.append(f"{label}: evidence must be repository path or pinned GitHub object")
+        elif not (ROOT / url.split("#", 1)[0]).resolve().is_relative_to(ROOT.resolve()):
+            errors.append(f"{label}: evidence path escapes repository")
+        elif not (ROOT / url.split("#", 1)[0]).is_file():
+            errors.append(f"{label}: evidence target missing: {url}")
+
+
+def check_map(doc, cur, errors):
+    metas = re.findall(r"^<!-- MAP_META: (.*?) -->$", doc, re.M)
+    if len(metas) != 1 or doc.count("<!-- MAP_META:") != 1 or not re.fullmatch(
+        r"version=[0-9]+\.[0-9]+; status=(?:DRAFT|ACCEPTED); owner=A; snapshot=[0-9a-f]{40}", metas[0] if metas else ""
+    ):
+        errors.append("MAP_META: invalid or duplicate metadata")
+    nodes = {}
+    for row in marked_table(doc, "NODES", NODE_COLUMNS, errors):
+        key, purpose, source, outcome, status, grade, link = row
+        if not ID.fullmatch(key) or key in nodes:
+            errors.append(f"MAP node invalid/duplicate ID: {key}")
+        nodes[key] = status
+        if status not in STATES or grade not in {"DOCUMENTED", "REPORTED"}:
+            errors.append(f"MAP node status/grade invalid: {key}")
+        evidence(link, f"MAP node {key}", errors)
+    gaps = set()
+    for key, missing, remedy in marked_table(doc, "GAPS", ["ID", "哪条边未完全确认", "缺什么 / 如何消除不确定性"], errors):
+        if not re.fullmatch(r"GAP-[0-9]+", key) or key in gaps:
+            errors.append(f"MAP invalid/duplicate GAP: {key}")
+        gaps.add(key)
+    if "ROOT" not in nodes:
+        errors.append("MAP ROOT missing")
+    graph = {n: set() for n in nodes}
+    seen = set()
+    for a, b, kind, transfer, link in marked_table(doc, "EDGES", EDGE_COLUMNS, errors):
+        label = f"MAP edge {a}->{b}"
+        if (a, b, kind) in seen:
+            errors.append(f"{label}: duplicate")
+        seen.add((a, b, kind))
+        if kind not in {"E", "D", "I", "N"}:
+            errors.append(f"{label}: illegal edge type")
+        if a not in nodes or b not in nodes or a == b or b == "ROOT":
+            errors.append(f"{label}: invalid parent/child")
+        else:
+            graph[a].add(b)
+        if kind == "N" and not re.fullmatch(r"physics=[^;]+; root=[^;]+; interval=[^;]+", transfer):
+            errors.append(f"{label}: N requires physics, root and interval identity")
+        evidence(link, label, errors)
+    # Check acyclicity and ROOT reachability independently.
+    indegree = dict.fromkeys(graph, 0)
+    for children in graph.values():
+        for child in children:
+            indegree[child] += 1
+    queue = [n for n, degree in indegree.items() if not degree]
+    processed = []
+    while queue:
+        node = queue.pop()
+        processed.append(node)
+        for child in graph[node]:
+            indegree[child] -= 1
+            if not indegree[child]:
+                queue.append(child)
+    if len(processed) != len(graph):
+        errors.append("MAP graph contains cycle")
+    reachable, pending = set(), ["ROOT"] if "ROOT" in graph else []
+    while pending:
+        node = pending.pop()
+        if node not in reachable:
+            reachable.add(node)
+            pending.extend(graph[node])
+    if reachable != set(nodes):
+        errors.append("MAP unreachable nodes: " + ", ".join(sorted(set(nodes) - reachable)))
+    marker = "<!-- CURRENT_STATE_BEGIN -->"
+    frontier = re.findall(r"^<!-- CURRENT_MAP_NODE: ([A-Z][A-Za-z0-9-]*) -->$", cur, re.M)
+    if (cur.count(marker) != 1 or cur.count("<!-- CURRENT_MAP_NODE:") != 1
+            or len(frontier) != 1 or marker + "\n<!-- CURRENT_MAP_NODE: " + (frontier[0] if frontier else "") + " -->" not in cur
+            or "> **写入规则**" not in cur.split(marker)[0]):
+        errors.append("CURRENT marker count/order invalid")
+    active = [n for n, status in nodes.items() if status == "IN_PROGRESS"]
+    if len(active) != 1 or frontier != active:
+        errors.append("CURRENT and MAP frontier mismatch")
 
 
 def check_root_object_contracts():
     errors = []
-    gov = (ROOT / "GOVERNANCE.md").read_text(errors="ignore")
-    if "## 0. 根对象契约" not in gov:
-        errors.append("GOVERNANCE.md missing root object contract section")
-    for term in ("初衷", "职责", "边界", "维护", "验收"):
-        if term not in gov:
-            errors.append(f"GOVERNANCE.md root object contract missing term: {term}")
+    docs = {}
     for name in ROOT_OBJECT_DOCS:
-        p = ROOT / name
-        if not p.exists():
+        path = ROOT / name
+        if not path.is_file():
             errors.append(f"missing root object document: {name}")
             continue
-        head = p.read_text(errors="ignore")[:4000]
-        if "> **对象契约**：类型=" not in head:
-            errors.append(f"missing object contract header: {name}")
-        if "GOVERNANCE.md" not in head:
-            errors.append(f"object contract does not link GOVERNANCE.md: {name}")
-    cur = (ROOT / "CURRENT.md").read_text(errors="ignore")
-    if "<!-- CURRENT_STATE_BEGIN -->" not in cur:
-        errors.append("CURRENT.md missing CURRENT_STATE_BEGIN marker")
+        doc = docs[name] = path.read_text()
+        first = [line for line in doc.splitlines() if line.strip()][:2]
+        match = CONTRACT.fullmatch(first[1]) if len(first) == 2 and first[0].startswith("# ") else None
+        # GOVERNANCE includes one literal example in a fenced block.
+        actual = [line for line in doc.splitlines() if line.startswith("> **对象契约**：") and "类型=…" not in line]
+        if not match or not all(nonempty(v) for v in match.groups()) or len(actual) != 1:
+            errors.append(f"invalid root object contract: {name}")
+    if len(docs) != len(ROOT_OBJECT_DOCS):
+        return errors
+    gov = docs["GOVERNANCE.md"]
+    if gov.count('<a id="root-object-contract"></a>') != 1 or '## 0. 根对象契约' not in gov or '## 0.1 阅读顺序' not in gov:
+        errors.append("GOVERNANCE missing contract section/anchor")
+    section = gov.split("## 0. 根对象契约", 1)[-1].split("## 0.1 阅读顺序", 1)[0]
+    rows = [line for line in section.splitlines() if line.startswith("|")]
+    parsed = table_rows(rows, ["对象", "初衷", "主责", "边界（不负责）", "维护条件", "验收"], "GOVERNANCE", errors)
+    for name in ROOT_OBJECT_DOCS + ["decisions/"]:
+        if sum(row[0] == f"\x60{name}\x60" for row in parsed) != 1:
+            errors.append(f"GOVERNANCE missing/duplicate root contract row: {name}")
+    if sum(row[0].startswith("任务 ") for row in parsed) != 1:
+        errors.append("GOVERNANCE missing/duplicate HANDOFF contract")
+    for name in ("README.md", "AGENTS.md", "GOVERNANCE.md"):
+        doc = docs[name]
+        # Normalize Markdown links to readable filename, then compare prose as well as marker.
+        plain = LINK_RE.sub(lambda m: m.group(1).split("#")[0], doc).replace(".md", "")
+        if doc.count("<!-- ROOT_READ_ORDER:") != 1 or ORDER_MARKER not in doc or ORDER_TEXT not in plain:
+            errors.append(f"root reading order mismatch: {name}")
+    check_map(docs["PROJECT_MAP.md"], docs["CURRENT.md"], errors)
     return errors
 
 

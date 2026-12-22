@@ -1,6 +1,6 @@
 # ASM 科研总路线与累积知识（CURRENT）
 
-> **对象契约**：类型=当前状态视图；初衷=保证科研连续接续；职责=当前坐标、活跃任务、阻塞与下一步；边界=不复制完整历史、原始证据或长报告；维护/验收见 [GOVERNANCE.md](GOVERNANCE.md)。
+> **对象契约**：类型=当前状态视图；初衷=保证科研连续接续；职责=当前坐标、活跃任务、阻塞与下一步；边界=不复制完整历史、原始证据或长报告；维护/验收见 [GOVERNANCE.md](GOVERNANCE.md#root-object-contract)。
 
 
 > **写入规则**
@@ -10,6 +10,7 @@
 > - 查看所有任务：当前活跃任务看本页顶部；按 [PROJECT_MAP.md](PROJECT_MAP.md) → [artifacts/README.md](artifacts/README.md) → [science/README.md](science/README.md) → `decisions/` → `git log -- CURRENT.md` 的入口查找任务记录；具体任务目录查看 `HANDOFF.md` / `RESULT.md` / `AUDIT.md`。
 
 <!-- CURRENT_STATE_BEGIN -->
+<!-- CURRENT_MAP_NODE: U10 -->
 
 **2026-12-22 A · U1-R 形成候选独立 D 审计 PASS（仅工程与证据；D04 完整成本/Q/谱系前像仍 OPEN）。** D 报告 [science/U1_R_UNIFIED/FORMATION_AUDIT.md](science/U1_R_UNIFIED/FORMATION_AUDIT.md) 绑定候选形成提交 `6aba104a`（审计 HEAD `d33c8bf2`）：`FORMATION_SHA256SUMS` 17 文件 + 6 raw 解压核对 23/23 OK；默认 `u1r.step` 未被私有 `formation_trial` 替换且 `verify_unified` 输出与 `result.json` 逐字节一致；40×8 七负臂、3 reserve 臂、revival 19/19、留出 18/19、600 拍集成与 2 例新增首填因果、46 回置及旧回归本地复算吻合；无指定操作/UID/地址保护，无自然运行。**D 结论：PASS（限定 U1-R 形成候选工程与证据复审）**，允许进入 A 侧 D04 完整控制/资源成本精化；D 不签自然运行、公开默认法则替换、9b/10、冻结基座修改或 D04 完整成本/资源/完整 Q 已验收。保留的开放项：128/offer 仅为抽象工程预留，需按固定控制算法逐项计量关系推导/解码/GATE形成/提交资格/冲突排序/Q 合成与 scratch 的最坏上界并对齐固定 `GRANT=53248`（含拒绝/冲突计费与独立 128 边界负控）；完整 Q/消费闭合、独立谱系前像、筛选 JSON 的 component_id 旧输入绑定注记及 HANDOFF 时序预注册事后记录边界保持。A 接受限定 PASS：候选固定不再逐窗手调，下一工作在唯一 `bases/U1-R/src/u1r` 私有路径推进成本精化与独立 D，不提升公开物理、不启动自然运行；9a 有界、9b/10 未过。
 

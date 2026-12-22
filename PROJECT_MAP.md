@@ -1,6 +1,6 @@
-# ASM 项目科研推演网络（PROJECT_MAP · 审阅草稿 v0.1）
+# ASM 项目科研推演网络（PROJECT_MAP · 审阅草稿 v0.2）
 
-> **对象契约**：类型=科研推演导航（审阅草稿）；初衷=保持从初衷到当前的发展逻辑；职责=根问题、重大节点、E/D/I/N 关系与逻辑断点；边界=不记录日常流水、不替代 CURRENT 裁决或原始证据；维护/验收见 [GOVERNANCE.md](GOVERNANCE.md)。
+> **对象契约**：类型=科研推演导航（审阅草稿）；初衷=保持从初衷到当前的发展逻辑；职责=根问题、重大节点、E/D/I/N 关系与逻辑断点；边界=不记录日常流水、不替代 CURRENT 裁决或原始证据；维护/验收见 [GOVERNANCE.md](GOVERNANCE.md#root-object-contract)。
 
 > 科学初衷 → 问题展开 → 证据/反证 → 构造约束 → 实际继承 → 后继问题。
 >
@@ -16,6 +16,143 @@
 - **N（自然历程）**：仅在同一冻结法则、同一完整起点及连续真实演化内成立；不同候选/干预臂/切点不连 N 边。
 
 节点是科学问题而非人员、文件或任务编号。结果状态沿用仓库原裁决；REPORTED 表示历史线索，OPEN 表示不能确认。以下标示的「实测」「独立审计」均指**所链接原件的记录**，不是本轮重新运行机器。阅读文本规格、源代码、结果 JSON、矩阵 CSV、清单和既有审计不等价于逐原始压缩段重算；本轮零新增机器拍。
+
+
+## 0.1 可机器检查的节点和边登记
+
+<!-- MAP_META: version=0.2; status=DRAFT; owner=A; snapshot=43ea7d92955b08b186c6642116537ce26c48cb1e -->
+
+登记是节点身份、问题、边及状态的唯一结构化索引；下文保留原件对应的细节与历史断点。OPEN 表示该问题尚未整体接受，不等于授权执行；DOCUMENTED 表示有文献/原件链接而非本轮独立复算。去向由出边计算，叶节点的停止/未决原因见边界；仅 U10 是当前任务（由 CURRENT 标记确认）。E 边仅表示整理者的问题展开；不能据此声称历史裁决/实际能力继承。N01 与 H08b 内部自然链保留在正文，不将不同候选连为 N 边。原 v0.1 完整快照：[原地图](https://github.com/www51cy/chatgpt_asm/blob/43ea7d92955b08b186c6642116537ce26c48cb1e/PROJECT_MAP.md)。
+
+<!-- MAP_NODES_BEGIN -->
+| ID | 初衷 | 输入/继承 | 结果与边界/退出原因 | 状态 | 证据等级 | 证据 |
+| --- | --- | --- | --- | --- | --- | --- |
+| ROOT | 固定元法则下开放进化 | 根本科学初衷 | 目标未验收 | OPEN | DOCUMENTED | [章程](CHARTER.md) |
+| Q1 | 历史怎样成为可加工的物质？ | 若没有可保存、可变及可读的状态，过去无法影响未来加工。 | 科学阶梯 1–2 | OPEN | DOCUMENTED | [章程](CHARTER.md) |
+| Q2 | 内容怎样成为实际加工机制？ | 值或程序字存在，不代表真实执行；须识别消费者、真实控制与生成条件。 | 科学阶梯 2–3 | OPEN | DOCUMENTED | [章程](CHARTER.md) |
+| Q3 | 机制怎样参与后继形成并跨代保持？ | 遗传材料不等于遗传功能；需要实际继承、再表达、生产贡献。 | 科学阶梯 4–5 | OPEN | DOCUMENTED | [章程](CHARTER.md) |
+| Q4 | 多机制怎样形成同一生产组织？ | 局部阳性相加不保证共同可达；需控制、供值、目标、资源时序共同成立。 | 科学阶梯 6–8 | OPEN | DOCUMENTED | [章程](CHARTER.md) |
+| Q5 | 旧机制与新机制怎样持续递归积累？ | 仅一次联合生产或同类接力可能是替换，不是积累；需要同一自然历史内旧功能保留、新功能形成与再下一周期实际消费。 | 科学阶梯 9（9a有界；9b未过） | OPEN | DOCUMENTED | [章程](CHARTER.md) |
+| Q6 | 新组织能否持续改变后续可能性空间？ | 有限递归发展是开放进化的必要研究前提，但不能据此直接认定开放进化。 | 科学阶梯 10 | NOT_REACHED | DOCUMENTED | [章程](CHARTER.md) |
+| H01 | 恢复早期缘起 | 历史线索 | 原件不齐；GAP-01/02 | OPEN | REPORTED | [CURRENT §3](CURRENT.md) |
+| H02 | 确定实际基座与语义 | 历史机器版本与主动基座选择 | U1冻结/L567独立；非自然后代 | OPEN | DOCUMENTED | [旧CURRENT 顶部明确裁决](https://github.com/www51cy/chatgpt_asm/blob/e9c01e569ca978ab448579cbac22a5015d9c500c/CURRENT.md) |
+| H03 | 真实观察与恢复 | E1–E5S观察链 | 矩阵及检查点；非自然证据 | OPEN | DOCUMENTED | [E1–E5S](engineering/README.md) |
+| H04 | 继承是否保持实际功能 | 历史读写及匹配干预 | 材料与功能有别 | OPEN | DOCUMENTED | [NL54-R](artifacts/NL54R/REPORT.md) |
+| H05 | 历史如何进入未来状态 | 真实状态及父代生后写 | 条件闭包，非全域 | OPEN | DOCUMENTED | [R5B数学](mathematics/NL54_R5B_HISTORICAL_CONTRIBUTION.md) |
+| H06 | 真实关系能否形成生产组织 | 材料激活及真实消费 | 局部关系并非持续递归 | OPEN | DOCUMENTED | [E5-S9](artifacts/E5S9/REPORT.md) |
+| H07 | 联合端口保持旧生产 | §60–132 | 人工组合不等于自然继承 | OPEN | DOCUMENTED | [§94裁决](decisions/U1_BIRTH_COMPATIBILITY_GATE_SCREEN.md) |
+| H08 | 原始开局的共同生产 | §133–176 | 资源/消费循环反证 | OPEN | DOCUMENTED | [§153](CURRENT.md) |
+| H08b | 同候选后续实际消费 | §171固定候选 | 最后一步31未消费；有限自然链 | ACCEPTED_LIMITED | DOCUMENTED | [§171原始开局](artifacts/U1_FUTURE_STATE_CLOSURE/witnessed_production_roles/RESULT171.md) |
+| H09 | 旧新功能因果并存 | §177–216 | §195旧功能丢失；候选拒绝 | OPEN | DOCUMENTED | [§195](artifacts/U1_FUTURE_STATE_CLOSURE/descendant_material_comparison/RESULT195.md) |
+| H10 | 局部有效为何不能整体继承 | §217–230 | §230保持反证；转综合设计 | OPEN | DOCUMENTED | [前期固定CURRENT](https://github.com/www51cy/chatgpt_asm/blob/f4b511f7e3dd1eaa820c8d292637683b47c02d24/CURRENT.md) |
+| D01 | 根本需求与验收 | 前期证据与章程 | 基线接受；增补待复审 | ACCEPTED_LIMITED | DOCUMENTED | [需求](design/D01_REQUIREMENTS.md) |
+| D02 | 统一基础物理 | 实际机器及开放条件 | 基线接受；非全域自然证明 | ACCEPTED_LIMITED | DOCUMENTED | [物理](design/D02_PHYSICS.md) |
+| D03 | 数学合同 | 后验数学及反证 | 完整复审仍待 | OPEN | DOCUMENTED | [数学合同](design/D03_MATHEMATICS.md) |
+| D04 | 整体机器构造 | 宽字符、GATE、AGE、执行 | 完整成本与Q未关闭 | OPEN | DOCUMENTED | [整机规范](design/D04_CURRENT_SPEC.md) |
+| D05 | 统一计算接口 | 真实历史、权威观察与恢复 | 完整独立部署未验收 | OPEN | DOCUMENTED | [统一接口](design/D05_INTERFACE.md) |
+| D06 | 自然组织与谱系验收 | 生产链角色及消费 | 设计非科学验收 | OPEN | DOCUMENTED | [科学验收](design/D06_D07_ACCEPTANCE_DESIGN.md) |
+| D07 | 递归积累与开放进化验收 | 旧新联合贡献及递归扩张 | 科学门未过 | NOT_REACHED | DOCUMENTED | [D06/D07](design/D06_D07_ACCEPTANCE_DESIGN.md) |
+| D08 | 资产追溯 | 230节索引及设计关系 | 仅索引，非完整审计 | OPEN | DOCUMENTED | [追溯索引](design/D08_EVIDENCE_INDEX.md) |
+| D09 | 整机集成 | D01–D08设计 | 有限实施，整体门未过 | OPEN | DOCUMENTED | [集成设计](design/D09_INTEGRATION_DESIGN.md) |
+| L01 | 多槽及权威计算 | M1/M2比较 | 局部工程接受 | ACCEPTED_LIMITED | DOCUMENTED | [M2](artifacts/D09_M2/RESULT.md) |
+| L02 | 较长真实计算与集约历史 | M5终点、16拍密封 | 动态身份仍需处理 | ACCEPTED_LIMITED | DOCUMENTED | [M5交接](artifacts/D09_M5_ORIGIN128/HANDOFF.md) |
+| L03 | 活动尾与可信接续 | M7与I08预注册 | 需固定自然开局授权 | ACCEPTED_LIMITED | DOCUMENTED | [M7动态发布交接](artifacts/D09_M7_DYNAMIC_PUBLICATION/HANDOFF.md) |
+| N01 | 固定自然开局能否持续生产 | I08 W01–W17/EOF | 自然消亡；限定结项，不重跑；GAP-07 | ACCEPTED_LIMITED | DOCUMENTED | [独立D](science/D09_I08_ORIGIN144_EOF/AUDIT.md) |
+| U01 | 关系驱动继承研究 | W11真实停产前像 | 独立候选，非自然后代 | OPEN | DOCUMENTED | [来源锁](artifacts/U1_R_R0/source_pins.json) |
+| U02 | 实际关系原语 | R0守卫及读写 | 保留原语，拒绝保守策略 | OPEN | DOCUMENTED | [R0交接](artifacts/U1_R_R0/HANDOFF.md) |
+| U03 | 关系组合 | R1同快照竞争 | 保留组合数学，拒绝完整控制替换 | OPEN | DOCUMENTED | [R1实算](artifacts/U1_R_R1/RESULT.md) |
+| U04 | 关系进入整机 | G0统一相位 | unified LIVE为0 | OPEN | DOCUMENTED | [G0协议](artifacts/U1_R_G0/HANDOFF.md) |
+| U05 | 整机构造分解 | G0A状态与观察 | 结构不等于科学增量 | OPEN | DOCUMENTED | [ARCH0交接](artifacts/U1_R_ARCH0/HANDOFF.md) |
+| U06 | 历史差分进入激活 | G1实际材料差分 | 仍无LIVE且丢旧首填 | OPEN | DOCUMENTED | [G1实算](artifacts/U1_R_G1/RESULT.md) |
+| U07 | 统一单一内核 | R0/R1/G0/G0A/G1 | 实际回归保留，旧journal不自动迁移 | OPEN | DOCUMENTED | [唯一交接](artifacts/U1_R_UNIFIED/HANDOFF.md) |
+| U08 | 保旧功能并公平竞争 | 真实首填丢失反证 | 三类替换拒绝；工程回归保留 | OPEN | DOCUMENTED | [closure](artifacts/U1_R_UNIFIED/CLOSURE_RESULT.md) |
+| U09 | 形成资格与竞争先行 | 真实丢失前像 | D限定工程PASS，非自然谱系 | ACCEPTED_LIMITED | DOCUMENTED | [D独立审计](science/U1_R_UNIFIED/FORMATION_AUDIT.md) |
+| U10 | 完整控制与资源精化 | formation限定PASS | 128/offer抽象；完整Q、独立前像OPEN；无新自然授权 | IN_PROGRESS | DOCUMENTED | [CURRENT](CURRENT.md) |
+<!-- MAP_NODES_END -->
+
+<!-- MAP_EDGES_BEGIN -->
+| 父 | 子 | 类型 | 触发/传递物 | 证据 |
+| --- | --- | --- | --- | --- |
+| ROOT | Q1 | E | 科学问题展开 | [章程](CHARTER.md) |
+| Q1 | Q2 | E | 科学问题展开 | [章程](CHARTER.md) |
+| Q2 | Q3 | E | 科学问题展开 | [章程](CHARTER.md) |
+| Q3 | Q4 | E | 科学问题展开 | [章程](CHARTER.md) |
+| Q4 | Q5 | E | 科学问题展开 | [章程](CHARTER.md) |
+| Q5 | Q6 | E | 科学问题展开 | [章程](CHARTER.md) |
+| ROOT | H01 | E | 历史缘起未确认，GAP-01；仅按目标分类 | [CURRENT §3](CURRENT.md) |
+| H01 | H02 | E | 恢复基座身份，GAP-03 | [旧CURRENT 顶部明确裁决](https://github.com/www51cy/chatgpt_asm/blob/e9c01e569ca978ab448579cbac22a5015d9c500c/CURRENT.md) |
+| H02 | H03 | E | 实际语义需要观察恢复 | [E1–E5S](engineering/README.md) |
+| H02 | H04 | E | 实际读写需要功能判别 | [NL54-R](artifacts/NL54R/REPORT.md) |
+| H03 | H05 | E | 完整状态与观察区别 | [R5B数学](mathematics/NL54_R5B_HISTORICAL_CONTRIBUTION.md) |
+| H04 | H05 | E | 材料与功能区别 | [R5B数学](mathematics/NL54_R5B_HISTORICAL_CONTRIBUTION.md) |
+| H04 | H06 | E | 关系与功能 | [E5-S9](artifacts/E5S9/REPORT.md) |
+| H05 | H06 | E | 未来有效状态与共同可达 | [E5-S9](artifacts/E5S9/REPORT.md) |
+| H06 | H07 | E | 按问题归组；具体历史归因见GAP-04 | [§94裁决](decisions/U1_BIRTH_COMPATIBILITY_GATE_SCREEN.md) |
+| H07 | H08 | E | 按问题归组；具体历史归因见GAP-04 | [§153](CURRENT.md) |
+| H08 | H08b | E | 按问题归组；具体历史归因见GAP-04 | [§171原始开局](artifacts/U1_FUTURE_STATE_CLOSURE/witnessed_production_roles/RESULT171.md) |
+| H08 | H09 | E | 按问题归组；具体历史归因见GAP-04 | [§195](artifacts/U1_FUTURE_STATE_CLOSURE/descendant_material_comparison/RESULT195.md) |
+| H09 | H10 | E | 按问题归组；具体历史归因见GAP-04 | [前期固定CURRENT](https://github.com/www51cy/chatgpt_asm/blob/f4b511f7e3dd1eaa820c8d292637683b47c02d24/CURRENT.md) |
+| ROOT | D01 | E | 需求起源 | [需求](design/D01_REQUIREMENTS.md) |
+| H10 | D01 | E | §1–230转为需求探索和科研资产 | [前期裁决](https://github.com/www51cy/chatgpt_asm/blob/f4b511f7e3dd1eaa820c8d292637683b47c02d24/CURRENT.md) |
+| D01 | D02 | E | 设计问题/资产依赖；逐项传递需原件核对 | [物理](design/D02_PHYSICS.md) |
+| H02 | D02 | E | 设计问题/资产依赖；逐项传递需原件核对 | [物理](design/D02_PHYSICS.md) |
+| H10 | D02 | E | 设计问题/资产依赖；逐项传递需原件核对 | [物理](design/D02_PHYSICS.md) |
+| D02 | D03 | E | 设计问题/资产依赖；逐项传递需原件核对 | [数学合同](design/D03_MATHEMATICS.md) |
+| H05 | D03 | E | 设计问题/资产依赖；逐项传递需原件核对 | [数学合同](design/D03_MATHEMATICS.md) |
+| H06 | D03 | E | 设计问题/资产依赖；逐项传递需原件核对 | [数学合同](design/D03_MATHEMATICS.md) |
+| H10 | D03 | E | 设计问题/资产依赖；逐项传递需原件核对 | [数学合同](design/D03_MATHEMATICS.md) |
+| D02 | D04 | E | 设计问题/资产依赖；逐项传递需原件核对 | [整机规范](design/D04_CURRENT_SPEC.md) |
+| D03 | D04 | E | 设计问题/资产依赖；逐项传递需原件核对 | [整机规范](design/D04_CURRENT_SPEC.md) |
+| H03 | D04 | E | 设计问题/资产依赖；逐项传递需原件核对 | [整机规范](design/D04_CURRENT_SPEC.md) |
+| H10 | D04 | E | 设计问题/资产依赖；逐项传递需原件核对 | [整机规范](design/D04_CURRENT_SPEC.md) |
+| D04 | D05 | E | 设计问题/资产依赖；逐项传递需原件核对 | [统一接口](design/D05_INTERFACE.md) |
+| H03 | D05 | E | 设计问题/资产依赖；逐项传递需原件核对 | [统一接口](design/D05_INTERFACE.md) |
+| H05 | D05 | E | 设计问题/资产依赖；逐项传递需原件核对 | [统一接口](design/D05_INTERFACE.md) |
+| D03 | D06 | E | 设计问题/资产依赖；逐项传递需原件核对 | [科学验收](design/D06_D07_ACCEPTANCE_DESIGN.md) |
+| D04 | D06 | E | 设计问题/资产依赖；逐项传递需原件核对 | [科学验收](design/D06_D07_ACCEPTANCE_DESIGN.md) |
+| D05 | D06 | E | 设计问题/资产依赖；逐项传递需原件核对 | [科学验收](design/D06_D07_ACCEPTANCE_DESIGN.md) |
+| Q3 | D06 | E | 设计问题/资产依赖；逐项传递需原件核对 | [科学验收](design/D06_D07_ACCEPTANCE_DESIGN.md) |
+| Q4 | D06 | E | 设计问题/资产依赖；逐项传递需原件核对 | [科学验收](design/D06_D07_ACCEPTANCE_DESIGN.md) |
+| D06 | D07 | E | 设计问题/资产依赖；逐项传递需原件核对 | [D06/D07](design/D06_D07_ACCEPTANCE_DESIGN.md) |
+| Q5 | D07 | E | 设计问题/资产依赖；逐项传递需原件核对 | [D06/D07](design/D06_D07_ACCEPTANCE_DESIGN.md) |
+| Q6 | D07 | E | 设计问题/资产依赖；逐项传递需原件核对 | [D06/D07](design/D06_D07_ACCEPTANCE_DESIGN.md) |
+| H10 | D08 | E | 设计问题/资产依赖；逐项传递需原件核对 | [追溯索引](design/D08_EVIDENCE_INDEX.md) |
+| D01 | D08 | E | 设计问题/资产依赖；逐项传递需原件核对 | [追溯索引](design/D08_EVIDENCE_INDEX.md) |
+| D01 | D09 | E | 集成设计依赖 | [集成设计](design/D09_INTEGRATION_DESIGN.md) |
+| D02 | D09 | E | 集成设计依赖 | [集成设计](design/D09_INTEGRATION_DESIGN.md) |
+| D03 | D09 | E | 集成设计依赖 | [集成设计](design/D09_INTEGRATION_DESIGN.md) |
+| D04 | D09 | E | 集成设计依赖 | [集成设计](design/D09_INTEGRATION_DESIGN.md) |
+| D05 | D09 | E | 集成设计依赖 | [集成设计](design/D09_INTEGRATION_DESIGN.md) |
+| D06 | D09 | E | 集成设计依赖 | [集成设计](design/D09_INTEGRATION_DESIGN.md) |
+| D07 | D09 | E | 集成设计依赖 | [集成设计](design/D09_INTEGRATION_DESIGN.md) |
+| D08 | D09 | E | 集成设计依赖 | [集成设计](design/D09_INTEGRATION_DESIGN.md) |
+| D09 | L01 | E | 长程计算需求 | [M2](artifacts/D09_M2/RESULT.md) |
+| L01 | L02 | E | M2后续里程碑至M5固定128拍；完整传递链见GAP-06 | [M5交接](artifacts/D09_M5_ORIGIN128/HANDOFF.md) |
+| L02 | L03 | E | 密封身份与活动尾需求 | [M7动态发布交接](artifacts/D09_M7_DYNAMIC_PUBLICATION/HANDOFF.md) |
+| D04 | N01 | E | 固定物理设计 | [独立D](science/D09_I08_ORIGIN144_EOF/AUDIT.md) |
+| D06 | N01 | E | 自然验收问题 | [独立D](science/D09_I08_ORIGIN144_EOF/AUDIT.md) |
+| L03 | N01 | E | I08原始开局准入 | [独立D](science/D09_I08_ORIGIN144_EOF/AUDIT.md) |
+| N01 | U01 | I | W11提交493d6e8015536c65fffbd2505391e71cd0be3d91，20段5440记录 | [R0来源锁](artifacts/U1_R_R0/source_pins.json) |
+| D02 | U01 | E | 既有设计约束 | [来源锁](artifacts/U1_R_R0/source_pins.json) |
+| D03 | U01 | E | 既有设计约束 | [来源锁](artifacts/U1_R_R0/source_pins.json) |
+| D04 | U01 | E | 既有设计约束 | [来源锁](artifacts/U1_R_R0/source_pins.json) |
+| U01 | U02 | E | 问题展开；继承具体范围见正文与证据 | [R0交接](artifacts/U1_R_R0/HANDOFF.md) |
+| U02 | U03 | E | 问题展开；继承具体范围见正文与证据 | [R1实算](artifacts/U1_R_R1/RESULT.md) |
+| U03 | U04 | E | 问题展开；继承具体范围见正文与证据 | [G0协议](artifacts/U1_R_G0/HANDOFF.md) |
+| D04 | U04 | E | 问题展开；继承具体范围见正文与证据 | [G0协议](artifacts/U1_R_G0/HANDOFF.md) |
+| U04 | U05 | E | 问题展开；继承具体范围见正文与证据 | [ARCH0交接](artifacts/U1_R_ARCH0/HANDOFF.md) |
+| U05 | U06 | E | 问题展开；继承具体范围见正文与证据 | [G1实算](artifacts/U1_R_G1/RESULT.md) |
+| U02 | U07 | I | R0 decoder与实际读写足迹 | [单一整机验收](artifacts/U1_R_UNIFIED/SINGLE_ENGINE_RESULT.md) |
+| U03 | U07 | I | R1同快照并集 | [单一整机验收](artifacts/U1_R_UNIFIED/SINGLE_ENGINE_RESULT.md) |
+| U04 | U07 | I | G0统一物理相位 | [单一整机验收](artifacts/U1_R_UNIFIED/SINGLE_ENGINE_RESULT.md) |
+| U05 | U07 | I | G0A共享核心与非干扰观察 | [单一整机验收](artifacts/U1_R_UNIFIED/SINGLE_ENGINE_RESULT.md) |
+| U06 | U07 | I | G1 H激活、World及旧检查点格式 | [单一整机验收](artifacts/U1_R_UNIFIED/SINGLE_ENGINE_RESULT.md) |
+| D09 | U07 | E | 既有长程计算与权威接口约束 | [唯一交接](artifacts/U1_R_UNIFIED/HANDOFF.md) |
+| U07 | U08 | E | 保持旧能力并推进公平竞争 | [closure](artifacts/U1_R_UNIFIED/CLOSURE_RESULT.md) |
+| U08 | U09 | I | 丢失三首填真实前像用于形成资格构造 | [形成结果](artifacts/U1_R_UNIFIED/FORMATION_RESULT.md) |
+| D04 | U09 | E | 完整物理约束 | [D独立审计](science/U1_R_UNIFIED/FORMATION_AUDIT.md) |
+| U09 | U10 | D | 限定工程PASS后仅允许成本精化 | [独立D](science/U1_R_UNIFIED/FORMATION_AUDIT.md) |
+<!-- MAP_EDGES_END -->
 
 ## 1. 唯一根：为何要建立这台机器？
 
@@ -182,6 +319,7 @@ D 于2026-12-22给出[EOF独立审计](science/D09_I08_ORIGIN144_EOF/AUDIT.md)�
 
 ## 6. 逻辑断点（请审查，不用虚构历史填满图）
 
+<!-- MAP_GAPS_BEGIN -->
 | ID | 哪条边未完全确认 | 缺什么 / 如何消除不确定性 |
 |---|---|---|
 | GAP-01 | ROOT → H01 最早研究缘起 | v0.1已处于阶段9；仓库章程不能证明项目最早初衷的演变。需更早项目原始立项/研究记录、历史源码和经理裁决；现只将可读v0.1视为仓库根。 |
@@ -195,12 +333,11 @@ D 于2026-12-22给出[EOF独立审计](science/D09_I08_ORIGIN144_EOF/AUDIT.md)�
 | GAP-09 | formation_trial → 普遍机制积累及新自然准入 | 600拍两个新增首填同原生段不同切点；缺独立谱系前像、自然起点、真实旧新功能共同生产和第二次递归的验收。筛选JSON component_id旧输入绑定注记及HANDOFF时序为审计保留边界。固定候选不得重新挑点追指标。 |
 | GAP-10 | 9b → 10 终点 | 无证明；即使未来得到有限9b阳性，持续发展、可能性空间与开放环境条件仍需单独验收。 |
 
-## 7. 地图后续维护约定（草案，非新增流程）
+<!-- MAP_GAPS_END -->
 
-1. ROOT、Q1–Q6 和 CHARTER相连；问题命名允许按科学事实修订，历史原因保留Git。
-2. 每个重大新节点从既有HANDOFF或裁决写明：父问题、触发证据/反证、继承物、结果边界、停止/返回或下一问题；只在路线变化时更新本图，不把每次修补列成新主线。
-3. 每条D/I边有可打开的原件证据；缺失写GAP而非以时间相邻代替。机器N边必须单独核对冻结物理、完整根与连续历史。保留否决和阻塞的退出原因。
-4. CURRENT继续独占最新裁决；本图仅回答为何走到当前、哪些支线回流、哪里失去联系。不得修改原报告、审计、源代码、冻结基座或授权；不新增科研结论。
+## 7. 地图维护
+
+统一规范、维护触发及验收见 [GOVERNANCE 根对象契约](GOVERNANCE.md#root-object-contract)。不在此重复规范。
 
 ## 8. 本稿证据覆盖说明
 

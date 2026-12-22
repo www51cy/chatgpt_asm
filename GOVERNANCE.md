@@ -1,15 +1,16 @@
 # 项目治理与对象生命周期（GOVERNANCE）
 
-> **对象契约**：类型=项目治理规范；初衷=保持对象、版本和证据一致；职责=对象生命周期、版本/哈希、分支/发布、预注册与全局检查；边界=不记录当前科学结论或任务流水；维护/验收见 [GOVERNANCE.md](GOVERNANCE.md) §0 与检查器。
+> **对象契约**：类型=项目治理规范；初衷=保持对象、版本和证据一致；职责=对象生命周期、版本/哈希、分支/发布、预注册与全局检查；边界=不记录当前科学结论或任务流水；维护/验收见 [GOVERNANCE.md](GOVERNANCE.md#root-object-contract)。
 
 本页定义整个仓库的对象类型、版本与完整性规则、分支与发布边界、预注册与证据要求，以及必须自动检查的全局不变量。它不记录当前科研状态；当前认识、任务、阻塞和下一步以 [CURRENT.md](CURRENT.md) 为准。目标、原则与角色边界分别以 [CHARTER.md](CHARTER.md) 和 [AGENTS.md](AGENTS.md) 为准。
 
+<a id="root-object-contract"></a>
 ## 0. 根对象契约
 
 长期对象必须在自身顶部用一行声明契约，并链接到本节；完整规则只在本页维护，不在各文件重复复制：
 
 ```markdown
-> **对象契约**：类型=…；初衷=…；职责=…；边界=…；维护/验收见 [GOVERNANCE.md](GOVERNANCE.md)。
+> **对象契约**：类型=…；初衷=…；职责=…；边界=…；维护/验收见 [GOVERNANCE.md](GOVERNANCE.md#root-object-contract)。
 ```
 
 | 对象 | 初衷 | 主责 | 边界（不负责） | 维护条件 | 验收 |
@@ -27,7 +28,20 @@
 
 ## 0.1 阅读顺序
 
-新执行者先读 [README.md](README.md) → [CHARTER.md](CHARTER.md) → [PROJECT_MAP.md](PROJECT_MAP.md) → [AGENTS.md](AGENTS.md) → [CURRENT.md](CURRENT.md) → 本页 → 当前任务相关源码、HANDOFF、证据与审计。
+新执行者先读 [README.md](README.md) → [CHARTER.md](CHARTER.md) → [AGENTS.md](AGENTS.md) → [GOVERNANCE.md](GOVERNANCE.md) → [PROJECT_MAP.md](PROJECT_MAP.md) → [CURRENT.md](CURRENT.md) → 当前任务相关源码、HANDOFF、证据与审计。
+
+<!-- ROOT_READ_ORDER: README.md > CHARTER.md > AGENTS.md > GOVERNANCE.md > PROJECT_MAP.md > CURRENT.md -->
+
+## 0.2 PROJECT_MAP 维护协议（A 负责，D 独立复核）
+
+初衷：每一步研究由前面尚未解决的问题或证据/反证产生；保留已停止支线及成果回流，不把时间序列、外部工程积累当作自然谱系。该图只派生导航，不授予运行权或提升科学结论。
+
+- **触发条件**：重大问题、分叉、否决、能力继承、综合、冻结、结项或当前主线变化才更新。普通修复、重复试验及回归只登记任务原件/CURRENT。新重大 HANDOFF/decision 必须标明父节点、为何展开、实际继承物与证据；找不到历史依据则记 GAP。
+- **结构**：唯一 MAP_META 元信息（version=主.次；status=DRAFT/ACCEPTED；owner=A；snapshot=完整证据 commit）；唯一节点表、边表、GAP 表，按现有列名和标记；GAP ID 唯一，原断点有解决证据前不得删除。ID 稳定、不复用；ROOT 唯一无入边，所有节点可由 ROOT 到达，禁止循环；反馈通过新节点表达。每节点分别写初衷、输入、结果与边界（叶节点含停止/未决原因）、受控状态（§4）、证据等级 DOCUMENTED/REPORTED、原件链接。出边是结构化去向；历史未证不得升级。
+- **边**：E 是整理者的逻辑展开；D 必须有决定原件明确说明选择原因；I 必须列实际传递物及原件；N 必须记录同一冻结物理、根、连续区间及身份原件（不得跨候选）。E 不冒充 D/I/N。N 边的触发/传递物字段写 `physics=…; root=…; interval=…`，D 必须核对实际连续性，不能由 CI 代证。
+- **当前唯一坐标**：CURRENT 在唯一 CURRENT_STATE_BEGIN 后紧跟唯一 CURRENT_MAP_NODE 标记，对应地图唯一 IN_PROGRESS 节点。普通裁决不变更标记；主线转移时同一 PR 修改两文件。如无活跃节点，须先修订契约，不得伪造活动。当前科学状态及授权仍以 CURRENT 正文为准。
+- **验收**：先阅读固定 HEAD 及原件→分类是否重大→写节点与边/断点→同步当前坐标→运行 `python -B tools/test_root_contracts.py`、`python -B tools/check_repository.py`→A 审查→D 对证据语义、科学边界、主线一致性及历史 GAP 复核→PR 及回读。结构通过不等于历史事实、实际继承或动力学通过；新会话仅从仓库恢复任务的验收另行执行。固定快照链接必须使用完整 commit，检查器核验格式、本地目标和契约锚；历史远端对象及证据内容由审查回查。未知边写 GAP，不以虚构节点填满。
+- **根文件分工**：根契约必须为标题后唯一一行，完整填写类型/初衷/职责/边界并链接本节；README 只导航，无时变设计裁决；三份入口顺序唯一一致。CURRENT 仅 A 更新，规则下方写当前内容；CHARTER 不存当前任务；AGENTS 制定执行角色；GOVERNANCE 制定维护/验收；PROJECT_MAP 不替代它们。任何维护者都不得重写不可变原件或冻结物理。
 
 ## 1. 五类对象与唯一权威来源
 
@@ -71,7 +85,7 @@
 
 ## 5. 全局不变量与强制检查
 
-以下第 1—8 项由 `tools/check_repository.py` 执行并接入 CI；第 9 项为人工/审查补充：
+以下第 1—8、10 项由 `tools/check_repository.py` 执行并接入 CI；第 9 项为人工/审查补充：
 
 1. 根入口与 `GOVERNANCE.md` 存在并互相可达；
 2. 活跃入口、治理文档和设计文档（含子目录）的本地 Markdown 链接必须存在；
@@ -82,6 +96,7 @@
 7. 根目录不得重新出现发布包载荷（如 `run/`、`shards/`、`slice-*.json`、`operations.jsonl`、`PACKAGE_SHA256SUMS` 等），活跃载荷清单必须是载荷内部相对路径；
 8. 设计 schema 文件存在且可解析；`.github/workflows` 不得引用已知已归档分支/死分支；
 9. 更广泛的 workflow 语义审查，以及活跃文档进入不可变证据清单情形，由代码审查负责；PR/发布前须人工确认。
+10. 根对象契约、地图有向关系、当前标记及入口顺序由检查器强制检查；负控测试随 CI 运行。
 
 历史快照清单按其绑定的 commit/tag 校验，不约束当前 HEAD 活文档；需要作为当前文件清单维护的对象必须明确命名/版本并同步更新（当前仅 `artifacts/D09_M5_ORIGIN128/root_payload/SHA256SUMS` 此类活跃载荷清单）。原跨目录 M5 混合清单已拆分，旧清单不再保留于当前树，可由 Git 历史回查；D08_SYSTEM_REVISION 等历史绑定由对应 commit/tag 校验。
 

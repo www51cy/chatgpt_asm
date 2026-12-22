@@ -119,7 +119,7 @@ def main(out):
         s=[];b=packed_compose(X,rels,w.base.tick,permit=permit,stats=s)
         assert a==b==packed_compose(X,tuple(reversed(rels)),w.base.tick,permit=permit)
         stress.append({'permit':'all' if permit is None else 'none','status':a[3],'accepted':len(a[1]),'conflict':a[2],'stats':s})
-    result={'status':'EXACT_PACKED_COMPOSITION_BOUNDED_ENGINEERING','input_commit':'53f8302ac356f64e4cd6d45abd4c3308285b9789','source':{'G1_gzip':z,'G1_raw':r,'formation_gzip':fz,'formation_raw':fr},'payload':{'fields':st.C*len(WIDTH),'value_bits':st.C*sum(WIDTH),'tag_bits':st.C*2*len(WIDTH),'total_bits':BITS,'D04_scratch_bits':2048,'remaining_payload_bits':2048-BITS,'control_reserved_bits':128,'remaining_after_control_reserve':2048-128-BITS},'checks':dict(checks),'maxima':dict(maxima),'stress':stress,'credit_reject_preserved':True,'receipts':receipts}
+    result={'status':'EXACT_PACKED_COMPOSITION_BOUNDED_ENGINEERING','input_commit':'53f8302ac356f64e4cd6d45abd4c3308285b9789','source':{'G1_gzip':z,'G1_raw':r,'formation_gzip':fz,'formation_raw':fr},'payload':{'fields':st.C*len(WIDTH),'value_bits':st.C*sum(WIDTH),'tag_bits':st.C*2*len(WIDTH),'total_bits':BITS,'D04_scratch_bits':2048,'remaining_payload_bits':2048-BITS},'checks':dict(checks),'maxima':dict(maxima),'stress':stress,'credit_reject_preserved':True,'receipts':receipts}
     out.write_text(json.dumps(result,sort_keys=True,indent=2)+'\n')
     print(json.dumps({k:v for k,v in result.items() if k!='receipts'},indent=2))
 if __name__=='__main__':

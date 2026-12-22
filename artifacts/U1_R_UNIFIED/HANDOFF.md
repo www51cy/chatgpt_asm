@@ -105,3 +105,5 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 5. 任何旧事件/形成/逆序/恢复/压力比较失败即拒绝，不修改原物理或预算、不得按地址调参。成功也不自动消除128/offer，下一步才检验派生/存储/遍历与发布真实微动作；不发自然授权。脚本 [verify_packed_competition.py](../../bases/U1-R/tests/verify_packed_competition.py)。
 
 **实际裁决**： [PACKED_COMPETITION_RESULT.md](PACKED_COMPETITION_RESULT.md)。920原事件等同及逆序恢复通过；1761位为逻辑payload，不是全scratch/成本闭合。保留现行公开物理、GRANT、128/offer及原69边界拒绝；候选与原始收据待D独立审查。U10保持，后继需从实际派生/组合存取及Q微动作精化，不直接调整格数或发自然额度。
+
+**2026-12-23 A · D条件验收勘误**：[D审计](../../science/U1_R_UNIFIED/PACKED_COMPETITION_AUDIT.md)确认920事件和域内等价；删除128位控制保留及159位未证数字，实际重跑后收据raw SHA、其他汇总字段相同。当前只报告287位纯算术差。待D确认差异，无自然授权/费用闭合。

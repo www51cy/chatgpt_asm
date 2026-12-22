@@ -89,6 +89,7 @@ class ContractTests(unittest.TestCase):
         cases.extend([
             ("PROJECT_MAP.md", "status=DRAFT;", "status=ACCEPTED;"),
             ("PROJECT_MAP.md", "审阅草稿 v0.2", "审阅草稿 v0.3"),
+            ("PROJECT_MAP.md", "审阅草稿 v0.2", "审阅草稿 v0.20"),
             ("PROJECT_MAP.md", "断点 GAP-01。", "断点 GAP-99。"),
             ("PROJECT_MAP.md", "| GAP-01 | missing input | recover source |\n", ""),
             ("GOVERNANCE.md", "## 0.1 阅读顺序", "| extra | reason | duty | boundary | maintain | check |\n## 0.1 阅读顺序"),
@@ -111,7 +112,7 @@ class ContractTests(unittest.TestCase):
                     docs["GOVERNANCE.md"] += f"| \x60{name}\x60 | reason | duty | boundary | A 在重大节点/路线变化时更新 | check |\n"
                 docs["GOVERNANCE.md"] += "| 任务 HANDOFF | reason | duty | boundary | maintain | check |\n## 0.1 阅读顺序\n"
                 docs["CURRENT.md"] += "> **写入规则**\n\n<!-- CURRENT_STATE_BEGIN -->\n<!-- CURRENT_MAP_NODE: U10 -->\n"
-                docs["PROJECT_MAP.md"] = docs["PROJECT_MAP.md"].replace("# fixture", "# fixture 审阅草稿 v0.2", 1)
+                docs["PROJECT_MAP.md"] = docs["PROJECT_MAP.md"].replace("# fixture", "# ASM 项目科研推演网络（PROJECT_MAP · 审阅草稿 v0.2）", 1)
                 docs["PROJECT_MAP.md"] += "断点 GAP-01。\n"
                 docs["PROJECT_MAP.md"] += "<!-- MAP_META: version=0.2; status=DRAFT; owner=A; snapshot=" + "a" * 40 + " -->\n"
                 docs["PROJECT_MAP.md"] += "<!-- MAP_NODES_BEGIN -->\n| " + " | ".join(check.NODE_COLUMNS) + " |\n|---|---|---|---|---|---|---|\n"

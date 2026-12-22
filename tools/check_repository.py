@@ -93,7 +93,7 @@ def check_links(rel_paths):
                 errors.append(f"link escapes repository: {rel} -> {target}")
             elif not resolved.exists():
                 errors.append(f"broken link: {rel} -> {target}")
-            elif rel in ROOT_OBJECT_DOCS:
+            else:
                 check_anchor(resolved, anchor, rel, errors)
     return errors
 
@@ -278,7 +278,7 @@ def check_map(doc, cur, errors):
         version, status = re.match(r"version=([0-9]+\.[0-9]+); status=(DRAFT|ACCEPTED);", metas[0]).groups()
         title = doc.splitlines()[0]
         expected = ("审阅草稿" if status == "DRAFT" else "已审阅") + " v" + version
-        if expected not in title or (status == "ACCEPTED" and "审阅草稿" in title):
+        if not re.fullmatch(r"# ASM 项目科研推演网络（PROJECT_MAP · " + re.escape(expected) + r"）", title):
             errors.append("MAP_META title/version/status mismatch")
         if status == "ACCEPTED":
             for name in ("MAP_ACCEPTANCE_A", "MAP_ACCEPTANCE_D", "MAP_ACCEPTANCE_HANDOFF"):
@@ -469,6 +469,19 @@ def check_map_provenance():
         errors.append("MAP snapshot is not an ancestor of HEAD")
     # Compare with immutable map baseline AND PR/push predecessor when CI provides it.
     bases = {snapshots[0]}
+    if not shallow:
+        for ref in ("HEAD", "HEAD^"):
+            probe_ref = git("rev-parse", "--verify", ref)
+            if probe_ref.returncode == 0 and re.fullmatch(r"[0-9a-f]{40}", probe_ref.stdout.strip()):
+                bases.add(probe_ref.stdout.strip())
+    for doc_name in ROOT_OBJECT_DOCS:
+        doc_path = ROOT / doc_name
+        if not doc_path.is_file():
+            continue
+        for link in LINK_RE.finditer(doc_path.read_text(errors="ignore")):
+            match = PIN.fullmatch(link.group(1).strip())
+            if match:
+                pins.add(match.group(1))
     if (base := os.environ.get("ASM_MAP_BASE_SHA")) and base != "0" * 40:
         if re.fullmatch(r"[0-9a-f]{40}", base):
             bases.add(base)

@@ -103,3 +103,5 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 3. 新构造：每字段两个标签位 EMPTY/SINGLE/CONFLICT/ACCEPTED 与一个按真实字段宽度的单值。第一遍全请求聚合，异值饱和冲突，第二遍在全部冲突已知后才按关系整体/formation permit提交标记，第三遍按已接受标签发布一次；无set值集合及第二写并集表。实际U1-R每槽383值位+204标签位，C=3总1761位；不将host排序、offer存储、控制、Q、访问微动作或原子发布算作已闭合scratch/费用。仅证明逻辑payload界。
 4. 固定试验：公开默认320及既有formation screen+holdout 600，全部原事件逐字段等同、逆序与完整恢复共920；不再搜新前像。原合法69-offer CREDIT_REJECT必须保持；仅额外在其固定前关系快照上做纯组合all/none permit压力测试，非机器提交，逐项与原compose等同。通过仅接受可计算竞争表示待D，并保留37旧+2新增工程签名，不声称新自然机制/费用闭合。
 5. 任何旧事件/形成/逆序/恢复/压力比较失败即拒绝，不修改原物理或预算、不得按地址调参。成功也不自动消除128/offer，下一步才检验派生/存储/遍历与发布真实微动作；不发自然授权。脚本 [verify_packed_competition.py](../../bases/U1-R/tests/verify_packed_competition.py)。
+
+**实际裁决**： [PACKED_COMPETITION_RESULT.md](PACKED_COMPETITION_RESULT.md)。920原事件等同及逆序恢复通过；1761位为逻辑payload，不是全scratch/成本闭合。保留现行公开物理、GRANT、128/offer及原69边界拒绝；候选与原始收据待D独立审查。U10保持，后继需从实际派生/组合存取及Q微动作精化，不直接调整格数或发自然额度。

@@ -12,6 +12,8 @@
 <!-- CURRENT_STATE_BEGIN -->
 <!-- CURRENT_MAP_NODE: U10 -->
 
+**2026-12-22 A · 接受第一项D限定审计并完成竞争表示构造。** PR#7合并53f8302a，D限定PASS绑定9a1828e3，过滤全拒绝。继承40881→40882未提交竞争因果，固定字段单值+四标签竞争表逻辑载荷1761位（U1-R三槽1149值位+612标签位），私有组合实际320默认+600形成事件逐字段精确复现、920逆序/恢复，69 offer原信用拒绝保持；69纯组合压力例无写，非全域成本验证。保37增2既有工程事实，不新增自然能力；完整关系派生、排序、Q、发布及微动作/工作区未闭合，128/offer不删除，U10及独立前像OPEN，D待审，零自然拍。 [裁决与数学](artifacts/U1_R_UNIFIED/PACKED_COMPETITION_RESULT.md) · [实测结果](artifacts/U1_R_UNIFIED/packed_competition/packed_competition_result.json)。
+
 **2026-12-22 A · 92格结构反演第一项限定反证：跨角色四格窗口不是无代价可去除的结构。** [结果与裁决](artifacts/U1_R_UNIFIED/LAYOUT_SEAMS_RESULT.md) · [实算JSON](artifacts/U1_R_UNIFIED/layout_seams/layout_seams_result.json)。预注册f08c5c8f，固定G1 40×8五臂1600轨迹拍、1280匹配反事实，320原事件精确重现、1600逆序/检查点恢复，匹配前关系/offer/激活/信用相同。排除40保19/19、排除44或两窗保18/19且各增1，普通0/4对照保19/19；统一末LIVE均0，拒绝所有过滤候选。40881拍44窗SET0与16窗ZERO0竞争使p0=29保持，排除后p0=0，40882旧首填addr29变addr0；未提交请求也能经竞争承担生产因果。不得将跨角色或未提交表达直接视为冗余；下一构造须继承材料表达—控制绑定—竞争—后继写入关系，不以调格数或指定地址保护代替实证。U10与成本/Q/独立前像OPEN不变，零自然拍，D待审，9a有界、9b/10未过。
 
 **2026-12-22 A · U1-R T选择位/rule位冻结反事实：动态位承重，不能直接删/固定，也不证明开放进化可达。** [报告](artifacts/U1_R_UNIFIED/T_RULE_ABLATION_RESULT.md) · [JSON](artifacts/U1_R_UNIFIED/t_rule_ablation_result.json) · [脚本](bases/U1-R/tests/verify_t_rule_ablation.py)。固定 G1 40×8 工程窗口（零自然运行）：基线首填签名19、LIVE合计10；377活跃槽拍中T变化360、rule变化368。测试专用冻结输入律42..47位为常数0/1/2：保留旧签名0/2/0，丢失19/17/19，新增3/4/4，LIVE仍10。故T/rule动态位是既有首填生产承重结构，不能以OEE未成功为由直接删/固定；也不能反称现有6位最优或OEE可达；若调整须另立版本化候选并保留旧能力/因果/D审计。未改源码/物理/GRANT/自然授权；作为诊断反证记录，不冒充map新节点或科学阶段。

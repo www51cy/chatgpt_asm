@@ -6,7 +6,9 @@
 - [系统详细设计入口](design/README.md)（前期§1—230归为需求探索与科研资产，D01/D02设计基线已接受，D03 v1.1待复审，D04 v0.4有限独立复审完成，GATE控制参考证书及因果见证获D有限复审，AGE/边界及锁存候选获有限复审，零拍开局及历史版本获D有限复审，逐格版本边、固定GATE/AGE夹具及完整既有账本流式分段验证已形成，整体设计验收矩阵及D06/D07验收候选形成，最终架构未接受，D05双确认与接续详细设计已形成、独立复审待）
 - **[ASM科研总路线与实验追踪（唯一当前主页面）](CURRENT.md)**
 - [执行约束](AGENTS.md)
+- [项目治理与对象生命周期](GOVERNANCE.md)
 - [工程主线](engineering/README.md)
+- [成果与证据目录索引](artifacts/README.md)
 - [U1计算结构审计](engineering/audits/U1_E1_SOURCE_AUDIT.md)
 - [CSV与状态矩阵接口](engineering/interfaces/README.md)
 - [冻结基座与权威源码位置](bases/README.md)（U1已镜像；L567目标路径及状态明确登记）
@@ -16,7 +18,7 @@
 
 仓库架构持续迭代；工程验证、数学结论和自然演化证据分别记账。
 
-当前开发证据在 [Draft PR #1](https://github.com/www51cy/chatgpt_asm/pull/1) 的 engineering/e1-e2-u1-matrix-contract 分支，main尚未合并。新执行者先确认实际分支，再读章程、CURRENT与执行约束。
+当前工作分支为 `main`。历史 `engineering/e1-e2-u1-matrix-contract` 分支内容已合并到 `main`，原分支已归档为同名的 `archive/` 标签。新执行者先确认实际分支与 HEAD，再按 README → CHARTER → AGENTS → CURRENT → GOVERNANCE 的顺序读取入口与治理规则。
 
 ## 许可
 

@@ -1,4 +1,6 @@
 # D04 v0.4 后继：历史资源约束、AGE与整机边界参考设计（A）
+
+> **历史状态注记（2026-12-22）** 本页保留其形成时的设计/审查记录；文中出现的 `Draft PR #1`、`CI暂停`、`未冻结`、`待D`、`未授权自然运行` 等均为当时状态。当前状态与任务以 [CURRENT](../CURRENT.md) 和 [design/README](README.md) 为准。
 2026-12-15；输入HEAD 529aed291be70f15ef782a1af1a6541c24b2dce8；Draft PR#1一致。接受[D增量独立复审](../science/D04_ARCHITECTURE/REVIEW_GATE_REFINEMENT.md)（Blob 12a485194c91a28051e2dc0e92c8534050c18037）的有限GATE参考成本及门兼容条件READ因果见证；不接受最终架构，不将两格材料交付视为完整生产。原D04及冻结U1/L567/§200不改。
 
 ## 前期§1—230如何成为实际设计输入

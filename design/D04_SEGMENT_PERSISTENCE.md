@@ -1,4 +1,6 @@
 # D04/D05 分段持久化接口详细设计（A）
+
+> **历史状态注记（2026-12-22）** 本页保留其形成时的设计/审查记录；文中出现的 `Draft PR #1`、`CI暂停`、`未冻结`、`待D`、`未授权自然运行` 等均为当时状态。当前状态与任务以 [CURRENT](../CURRENT.md) 和 [design/README](README.md) 为准。
 2026-12-15；输入 43784605dcf1cda054e903a6914ab2380ed051ed；预注册 0b29d811ecbdc6d8eff6ccdbfd228a2649b37ac3 [协议](D04_SEGMENT_PERSISTENCE_PROTOCOL.md)。继承 D04_VERSION_ARCHIVE.md、D04_WORD_JOURNAL.md、原始五臂及D原始开局复审。固定字控制268a4482、原日志身份和全部原件。系统详细设计阶段，未启动新机器。
 ## 本轮真实验证
 容器Linux/Python3.13.5，文件系统overlay约30GB可用，约209.7万可用inode；直接api.github.com DNS失败，未运行Actions或新Bridge工作流。连接器取得原d04_word_arms.jsonl.gz Blob 672fa4a5c4b6219925948194b186461ee4952bac，解压1551343 bytes CRC ae961c9a；前轮已核原始SHA。本轮直接提取第一臂delivery-211的根及前4单元，后继第5条prev作为固定末端锚。通过前缀/共同后缀重建精确规范字节，根、四个状态及四条单元摘要全部吻合，不将转录当无校验原件。fixture.py及verify_d04_segment_persistence.py为容器实际执行的原字节入库。源Git Blob分别2eae95fc766e416d7814dc836674b9118d1ed4f7、9ee0100fc9455022da7a0e28f7ca848623857037；原输出 result.txt Blob 3494aede2620cffe04dacf7bb68b8d625d7565fa。SHA256依次0b22f5f80116d0548fa4c37493573637563f48d9fb08187268c4f8003f87f2f4、e95030d7cde184e6d58ec1d119c3a2f587c4a0578708f8b1e1e0ae92ad02cd27、2c16d134d56d809254152fc863428f259b49c83a62869bbc5f34b2f55b6d61f3。

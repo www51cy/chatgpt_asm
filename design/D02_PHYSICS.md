@@ -1,5 +1,7 @@
 # D02｜基础物理与元法则详细设计 v1.1
 
+> **历史状态注记（2026-12-22）** 本页保留其形成时的设计/审查记录；文中出现的 `Draft PR #1`、`CI暂停`、`未冻结`、`待D`、`未授权自然运行` 等均为当时状态。当前状态与任务以 [CURRENT](../CURRENT.md) 和 [design/README](README.md) 为准。
+
 角色A；原v1.0实际输入HEAD 2e587c51bfd414086002107dd3a1a3f88c957523；本v1.1修订输入 d6b7a7bafe67a0ac429d0ad95562e536f2cccc52，继承D01 v1.2、宽字符硬约束与[D独立审计](../science/D01_D02_DESIGN/AUDIT.md)；审计原裁决CONDITIONAL / REVISIONS_REQUIRED，A落实修订后仍待D复审。前期§1—230保留，不改变冻结U1/L567/§200或旧科学结论。状态：物理契约基线已形成，独立D审查待办；不是D04具体整机实现，不授予动力学预算。配套[机器可读契约](D02_PHYSICS_CONTRACT.json)、[零拍核验](verify_d02.py)、[结果](verified_d02.json)、[D08设计追溯](D08_D02_DECISIONS.csv)。
 
 ## 1. 设计依据：从真实机器而不是假设起步

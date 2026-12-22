@@ -1,4 +1,6 @@
 "use strict";
+// HISTORICAL v0.1/v0.2 static checker (pre-v0.4 323-bit contract); fails on the current v0.4 contract by design.
+// Current v0.4 checks: design/verify_d04_v04.js, verify_d04_microprogram.js, verify_d04_system_acceptance.py.
 // D04 static design checks; no machine dynamics or new candidate implementation.
 function verifyD04(c,trace){
  const assert=(x,m)=>{if(!x)throw Error(m)},eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b),tests={};const test=(n,f)=>{assert(f(),n);tests[n]="PASS"};
@@ -34,4 +36,4 @@ function verifyD04(c,trace){
  return{scope:"static structural/encoding/guard arithmetic only; no candidate machine, no transition execution, no historical raw audit",input_commit:c.input_commit,tests,tests_passed:Object.keys(tests).length,source_count:Object.keys(c.sources).length,trace_rows:lines.length,decode_cases:codes.length,illegal_encodings:codes.filter(x=>x[2]==="ILLEGAL").length,selector_cases:selectorCases,capacities_checked:caps.length,comparison_capacity:caps[2],max_capacity:caps.at(-1),slot_bits:slot,global_bits:global,comparison_reserved_bits:3*slot+global,static_fiber:{old_direct_rows:98,old_rank:1,joint_rank:2,old_kernel_dimension:1,values:fiber,scope:"declared abstract same-guard port values, not reachable or production proof"},allocation_guard_cases:allocationCases,machine_steps:0,restore:0,fetch_instruction:0};
 }
 module.exports={verifyD04};
-if(require.main===module){const fs=require("node:fs"),path=require("node:path"),root=process.argv[2]||path.resolve(__dirname,".."),read=p=>fs.readFileSync(path.join(root,"design",p),"utf8");console.log(JSON.stringify(verifyD04(JSON.parse(read("D04_ARCHITECTURE_CONTRACT.json")),read("D08_D04_DECISIONS.csv")),null,2));}
+if(require.main===module){const fs=require("node:fs"),path=require("node:path"),root=process.argv[2]||path.resolve(__dirname,".."),read=p=>fs.readFileSync(path.join(root,"design",p),"utf8"),c=JSON.parse(read("D04_ARCHITECTURE_CONTRACT.json"));if(c.fields.reduce((s,f)=>s+f.bits,0)===387){console.error("verify_d04.js is a historical v0.1/v0.2 checker for the 323-bit contract; current v0.4 contract is 387-bit. Use verify_d04_v04.js, verify_d04_microprogram.js and verify_d04_system_acceptance.py.");process.exit(2);}console.log(JSON.stringify(verifyD04(c,read("D08_D04_DECISIONS.csv")),null,2));}

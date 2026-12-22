@@ -1,19 +1,19 @@
 # D08｜design 文件用途清单
 
-固定盘点提交：2bed889449e03cf1b8b5e0ce0e91312947de9ac3；Git tree 4ff9bd37b9dfaca3a0c491a09ebf120255eab48e；198 个文件，2780876 bytes。以下为实际远端完整树的文件用途分类，每个原路径恰好列一次；不表示每个文件已逐内容审计。版本归属以各规格及固定身份为准；参考实现组包含前代、现行及派生工具，不能整组直接装入运行时。原文件不迁移、不删除、不改名。新设计入口及整合规格见 [README](README.md)。
+原固定盘点提交：2bed889449e03cf1b8b5e0ce0e91312947de9ac3；Git tree 4ff9bd37b9dfaca3a0c491a09ebf120255eab48e；198 个文件，2780876 bytes。2026-12-22 A 导航维护补齐后续文件：当前 design 目录共 218 个文件，下表每个原路径恰好列一次；增补仅登记新增文件，不改变原设计内容、固定身份或验收状态，也不表示每个文件已逐内容审计。版本归属以各规格及固定身份为准；参考实现组包含前代、现行及派生工具，不能整组直接装入运行时。原文件不迁移、不删除、不改名。新设计入口及整合规格见 [README](README.md)。
 
 |用途|文件数|
 |---|---:|
 |设计导航|1|
-|主体规格与合同|13|
+|主体规格与合同|15|
 |现行增补与接口细化|7|
-|D08追溯|6|
+|D08追溯|10|
 |综合验收|2|
-|参考实现与派生工具（版本见规格）|25|
-|过程设计、审查响应与验证记录|19|
+|参考实现与派生工具（版本见规格）|26|
+|过程设计、审查响应与验证记录|21|
 |验证协议|19|
-|验证/复算程序|44|
-|证据与试具|62|
+|验证/复算程序|49|
+|证据与试具|68|
 
 ## 设计导航
 
@@ -34,6 +34,8 @@
 - [D04_SHA48_MICROPROGRAM.json](D04_SHA48_MICROPROGRAM.json)
 - [D05_INTERFACE.md](D05_INTERFACE.md)
 - [D06_D07_ACCEPTANCE_DESIGN.md](D06_D07_ACCEPTANCE_DESIGN.md)
+- [D04_CURRENT_SPEC.md](D04_CURRENT_SPEC.md)
+- [D09_INTEGRATION_DESIGN.md](D09_INTEGRATION_DESIGN.md)
 
 ## 现行增补与接口细化
 
@@ -53,6 +55,10 @@
 - [D08_EVIDENCE_INDEX.csv](D08_EVIDENCE_INDEX.csv)
 - [D08_EVIDENCE_INDEX.md](D08_EVIDENCE_INDEX.md)
 - [D08_TRACEABILITY.csv](D08_TRACEABILITY.csv)
+- [D08_D05_D09_DECISIONS.csv](D08_D05_D09_DECISIONS.csv)
+- [D08_SYSTEM_ALLOCATION.csv](D08_SYSTEM_ALLOCATION.csv)
+- [D08_SYSTEM_REVISION.json](D08_SYSTEM_REVISION.json)
+- [D08_DESIGN_INVENTORY.md](D08_DESIGN_INVENTORY.md)
 
 ## 综合验收
 
@@ -86,6 +92,7 @@
 - [d04_word_rom.js](d04_word_rom.js)
 - [d04_word_static.js](d04_word_static.js)
 - [segment_persistence/fixture.py](segment_persistence/fixture.py)
+- [d04_strict_domain.js](d04_strict_domain.js)
 
 ## 过程设计、审查响应与验证记录
 
@@ -108,6 +115,8 @@
 - [D04_SCRATCH_FLOW.md](D04_SCRATCH_FLOW.md)
 - [D04_SEGMENT_PERSISTENCE.md](D04_SEGMENT_PERSISTENCE.md)
 - [D04_TRANSACTION.md](D04_TRANSACTION.md)
+- [D04_REFINEMENT_PROOF.md](D04_REFINEMENT_PROOF.md)
+- [SYSTEM_REVISION_RECHECK.md](SYSTEM_REVISION_RECHECK.md)
 
 ## 验证协议
 
@@ -177,6 +186,11 @@
 - [verify_d04_word_capacity.js](verify_d04_word_capacity.js)
 - [verify_d04_word_journal.js](verify_d04_word_journal.js)
 - [verify_d05_interface.py](verify_d05_interface.py)
+- [recheck_observation.py](recheck_observation.py)
+- [recheck_system_revision.js](recheck_system_revision.js)
+- [verify_d04_refinement.js](verify_d04_refinement.js)
+- [verify_d04_symbolic_sha.py](verify_d04_symbolic_sha.py)
+- [verify_d05_observation.py](verify_d05_observation.py)
 
 ## 证据与试具
 
@@ -237,10 +251,16 @@
 - [verified_d04_word_capacity.json](verified_d04_word_capacity.json)
 - [verified_d04_word_journal.json](verified_d04_word_journal.json)
 - [verified_d05_interface.json](verified_d05_interface.json)
+- [version_edges/README.md](version_edges/README.md)
 - [version_edges/SHA256SUMS](version_edges/SHA256SUMS)
 - [version_edges/d04_version_probes.jsonl.gz](version_edges/d04_version_probes.jsonl.gz)
 - [version_edges/edges.json](version_edges/edges.json)
 - [version_edges/probes.json](version_edges/probes.json)
 - [version_edges/version_samples.jsonl](version_edges/version_samples.jsonl)
 
-本表为盘点时点快照，新增 D04_CURRENT_SPEC.md、D09_INTEGRATION_DESIGN.md 和本表不计入上述原件数。后续新增设计必须归入对应主体规格或证据类别，不增加平行任务体系。
+本表已补齐当前 design 目录文件；后续新增设计仍须归入对应主体规格或证据类别，不增加平行任务体系。
+- [rechecked_observation.json](rechecked_observation.json)
+- [rechecked_system_revision.json](rechecked_system_revision.json)
+- [verified_d04_refinement.json](verified_d04_refinement.json)
+- [verified_d04_symbolic_sha.json](verified_d04_symbolic_sha.json)
+- [verified_d05_observation.json](verified_d05_observation.json)

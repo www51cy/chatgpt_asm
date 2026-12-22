@@ -1,5 +1,7 @@
-# D04｜现行整机详细规格（整合稿，待设计审查）
+# D04｜现行整机详细规格（整合稿）
 
+
+> **2026-12-22 A 状态说明** 本文为现行整机详细设计规格；D 增量复审限定 PASS 及后续验收状态见 [REVIEW_SYSTEM_INCREMENT](../science/D04_ARCHITECTURE/REVIEW_SYSTEM_INCREMENT.md) 和 [CURRENT](../CURRENT.md)。历史段落中的 `CI暂停`、`待D` 等为形成时状态。
 A，2026-12-15，固定输入 2bed889449e03cf1b8b5e0ce0e91312947de9ac3。此稿从已形成的规范和实现细化提取同一候选的装配规格，不改变元法则、成本、状态表示、运行授权或旧科学结论。机器可读字段、操作和守卫仍以 [D04_ARCHITECTURE_CONTRACT.json](D04_ARCHITECTURE_CONTRACT.json)、[生命周期合同](D04_GENERATION_LIFECYCLE_CONTRACT.json)、[环境控制合同](D04_ENVIRONMENT_CONTROL_CONTRACT.json)及明确的后继细化为准。若有未被版本修订明确解决的冲突，A应作显式设计决定并同步合同，而非按报告日期猜测。
 
 ## 1. 整机选择与组成

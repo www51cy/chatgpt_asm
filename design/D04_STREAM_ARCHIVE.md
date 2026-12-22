@@ -1,4 +1,6 @@
 # D04/D05 既有单元流式分段持久化详细设计（A）
+
+> **历史状态注记（2026-12-22）** 本页保留其形成时的设计/审查记录；文中出现的 `Draft PR #1`、`CI暂停`、`未冻结`、`待D`、`未授权自然运行` 等均为当时状态。当前状态与任务以 [CURRENT](../CURRENT.md) 和 [design/README](README.md) 为准。
 2026-12-15，输入 f62ee4bb698e51177af943b6ddbf11b273d8d708，预注册 87b937538538639dca7ad7cafe5ff2d1bf5e34ea [协议](D04_STREAM_ARCHIVE_PROTOCOL.md)。继承 D04_VERSION_ARCHIVE.md、D04_SEGMENT_PERSISTENCE.md、D04_WORD_JOURNAL.md；字控制268a4482、原单元身份、冻结U1/L567及历史原件均不变。前期§1—230为需求及科研资产，不重复动力学。
 
 ## Bridge真实恢复（RM1）

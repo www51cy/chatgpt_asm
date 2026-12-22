@@ -6,7 +6,6 @@ on:
   push:
     branches:
       - main
-      - "engineering/**"
   workflow_dispatch:
 
 permissions:
@@ -120,3 +119,21 @@ jobs:
           tar -xzf uid41_evidence.tar.gz -C "$RUNNER_TEMP/uid41-archived"
           cmp uid41_verification.json "$RUNNER_TEMP/uid41-replay/verification.json"
           diff -qr "$RUNNER_TEMP/uid41-archived" "$RUNNER_TEMP/uid41-replay"
+
+  repository-governance:
+    name: Repository governance invariants
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout exact commit
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set exact Python runtime
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13.5"
+
+      - name: Check entry links, design inventory, manifests and tracked caches
+        run: python -B tools/check_repository.py

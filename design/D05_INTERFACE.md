@@ -1,4 +1,6 @@
 # D05 统一计算接口详细设计：双确认水位与合法接续（A）
+
+> **历史状态注记（2026-12-22）** 本页保留其形成时的设计/审查记录；文中出现的 `Draft PR #1`、`CI暂停`、`未冻结`、`待D`、`未授权自然运行` 等均为当时状态。当前状态与任务以 [CURRENT](../CURRENT.md) 和 [design/README](README.md) 为准。
 2026-12-15；输入 76387552f28ae892402c723b3fa356585d745ce3；预注册 9030bc059742b082294c0ca9704a6912e73cb7c8 [协议](D05_INTERFACE_PROTOCOL.md)。继承 [整体矩阵](D04_SYSTEM_ACCEPTANCE_MATRIX.json)、D04_WORD_JOURNAL、D04_STREAM_ARCHIVE、D04_VERSION_EDGES、D06_D07_ACCEPTANCE_DESIGN。固定引擎268a448263b85f8d73541653824f50b371a14f4360fbbb8992aa24319a408cc0及原日志6afba19e4a508d450eeea187ca006f517c39ee4e5dc753170b48d1a05bccdb00；不改物理、旧源、开局、自然实验或CI。G4为本轮A设计交付，D独立审查尚OPEN；G1/G2/G3/G5/G6仍OPEN，I1/I2及S1—S3不因此验收。
 
 ## 1. 实际继承与反证

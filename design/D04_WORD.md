@@ -1,5 +1,7 @@
 # D04 整机字控制候选与局部合法性归纳
 
+> **历史状态注记（2026-12-22）** 本页保留其形成时的设计/审查记录；文中出现的 `Draft PR #1`、`CI暂停`、`未冻结`、`待D`、`未授权自然运行` 等均为当时状态。当前状态与任务以 [CURRENT](../CURRENT.md) 和 [design/README](README.md) 为准。
+
 A，输入 b8932e6cdd11a2413eda4d7325f247b7df2c8455。[预注册](D04_WORD_PROTOCOL.md) 2dd7db9c4f20a4f8b8f99f1e18b8d66642dd3485。沿用 [D复审 COST-01](../science/D04_ARCHITECTURE/REVIEW_LATCH_INTEGRATED.md)、[锁存候选](D04_LATCH.md) 与 [五臂原件](D04_JOURNAL.md)。本次以源摘要 268a448263b85f8d73541653824f50b371a14f4360fbbb8992aa24319a408cc0 固定送审版本。前代引擎、检查点身份、冻结U1和历史原件均不改。合成验证，CI暂停。
 
 ## 裁决

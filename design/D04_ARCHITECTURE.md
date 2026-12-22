@@ -2,6 +2,8 @@
 
 A，2026-12-14，输入HEAD 251dfd17441805a9e39f40a81d09a4718e771fc9，Draft PR #1。D01 v1.2/D02 v1.1设计基线D通过/A接受；D03 v1.1六项修订及34项A有限检查已形成，独立复审仍待。冻结U1、L567和§200不变。**第1—9节为v0.1—v0.3历史设计；当前以第10节及结构、生成生命周期、环境控制合同为准。** 具体候选尚未实现；D03/D04独立复审/审查及实际实现验收仍待。 0 Pool拍、0恢复、0额外取指、CI暂停。[机器可读结构合同](D04_ARCHITECTURE_CONTRACT.json) · [逐项追溯](D08_D04_DECISIONS.csv) · [验证程序](verify_d04.js) · [实际结果](verified_d04.json)。
 
+**2026-12-22 A 入口注记** 本文件保留 v0.1—v0.3 历史设计及 v0.4 第10节；现行整机规格以 [D04_CURRENT_SPEC.md](D04_CURRENT_SPEC.md) 为准，最新状态以 [CURRENT.md](../CURRENT.md) 为准。文中“具体候选尚未实现 / CI暂停 / 未授权”及旧验证命令描述对应各自历史阶段；旧 `verify_d04.js` 的 323 位检查用于旧合同，现行 v0.4 检查见 `verify_d04_v04.js`、`verify_d04_microprogram.js`、`verify_d04_system_acceptance.py`。
+
 ## 1. 实际继承与构造选择
 
 读冻结U1 widened law/state/input_domain、历史bootstrap ISA/Node/Pool、L567对应Pool、§200/227/228/230原报告及§200、230和等待写者的相关候选覆盖。S01—S22固定来源见合同。U1历史bootstrap与L567冻结Pool源码Blob相同(3977419428dd35781f2e7ff950044406332961ae)，说明基本指令/生产结构可共同分析，不说明完整profile同一。widened为独立物理入口，不能混用historical。§200候选源码含反向扫描delivery_events及trace的实际守卫，§200全程旧轨迹保持而新增替代分支消费0；§230响应与控制真实差异，但旧精确保持失败。§227的1377笔跨资源路径程序交付及最小切710排除无接口固定资源分区（限定精确历史）。§228的98次共同直接供值约束排除在固定单标量路径上改值却声称保持原签名。不是所有共享组织不可能，更不是要切断跨资源联系。

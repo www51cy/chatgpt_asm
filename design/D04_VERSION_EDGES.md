@@ -1,4 +1,6 @@
 # D04/D05 逐格版本与消费边详细设计（A）
+
+> **历史状态注记（2026-12-22）** 本页保留其形成时的设计/审查记录；文中出现的 `Draft PR #1`、`CI暂停`、`未冻结`、`待D`、`未授权自然运行` 等均为当时状态。当前状态与任务以 [CURRENT](../CURRENT.md) 和 [design/README](README.md) 为准。
 2026-12-15；输入 ddebda27030afa1d1b74082df30269fc31ec3bc7；预注册 544cb31eaa8ea36c0a2f6b20548dc047f0ff99c2 [协议](D04_VERSION_EDGES_PROTOCOL.md)。继承[D03 M03/M07/M09](D03_MATHEMATICS.md)、[D历史版本复审](../science/D04_ARCHITECTURE/REVIEW_ORIGIN_INHERITANCE.md)、[既有版本](D04_VERSION_ARCHIVE.md)、[流式分段](D04_STREAM_ARCHIVE.md)与原字控制引擎268a4482、日志6afba19e。前期§1—230需求资产保持，不重复小段归档、不改变物理、冻结U1/L567、§200原件或自然开局。
 
 ## 真实恢复与计算范围

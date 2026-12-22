@@ -1,0 +1,18 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/www51cy/chatgpt_asm/tools/schemas/status.schema.json",
+  "title": "Minimal structured status item",
+  "type": "object",
+  "required": ["schema", "task_id", "status", "baseline_commit", "evidence", "boundary", "next"],
+  "properties": {
+    "schema": {"const": "asm.status.v1"},
+    "task_id": {"type": "string", "minLength": 1},
+    "status": {"enum": ["OPEN", "IN_PROGRESS", "BLOCKED", "ACCEPTED_LIMITED", "ACCEPTED", "REJECTED", "NOT_REACHED"]},
+    "baseline_commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "evidence": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "boundary": {"type": "string", "minLength": 1},
+    "next": {"type": "string"},
+    "updated_at": {"type": "string"}
+  },
+  "additionalProperties": true
+}

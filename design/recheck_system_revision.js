@@ -1,7 +1,10 @@
 'use strict'
 // A increment. Keep D's prior reproducer immutable and reuse its exact inputs.
-const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),assert=require('node:assert/strict')
-const d=__dirname,read=f=>fs.readFileSync(path.join(d,f))
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),assert=require('node:assert/strict'),{execFileSync}=require('node:child_process')
+const d=__dirname
+// Historical snapshot verification: manifest hashes bind commit a5f23f3d, not later HEAD edits.
+const SNAPSHOT='a5f23f3dd01f05009022ed5cdaafa5a9fd8309e3'
+const read=f=>execFileSync('git',['show',SNAPSHOT+':'+(f.startsWith('../')?f.slice(3):'design/'+f)],{cwd:path.resolve(d,'..')})
 const manifest=require('./D08_SYSTEM_REVISION.json')
 for(const [file,h] of Object.entries(manifest.sha256))assert.equal(crypto.createHash('sha256').update(read(file)).digest('hex'),h)
 const old=read('../science/D04_ARCHITECTURE/review_system_design.js').toString()

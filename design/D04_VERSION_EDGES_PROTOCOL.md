@@ -1,4 +1,6 @@
 # D04/D05 材料版本边详细设计验证
+
+> **历史状态注记（2026-12-22）** 本页保留其形成时的设计/审查记录；文中出现的 `Draft PR #1`、`CI暂停`、`未冻结`、`待D`、`未授权自然运行` 等均为当时状态。当前状态与任务以 [CURRENT](../CURRENT.md) 和 [design/README](README.md) 为准。
 A 2026-12-15，输入 ddebda27030afa1d1b74082df30269fc31ec3bc7。Bridge39 doctor及旧532项缓存核验，固定树差异核对实际依赖未变，不重复下载原件。继承D03 M03/M07/M09、D原始版本复审、D04_VERSION_ARCHIVE、D04_STREAM_ARCHIVE、d04_word_journal.js。
 1. 固定既有五臂935单元和dense1217单元，校验原raw SHA、根、逐单元摘要与外部末端。逐格版本边输出：根/分配/释放、实际写尝试、实际提交、最后改值、槽前FETCH/READ/LOAD/GATE消费、SEAL全部92格，身份含run、slot、epoch及unit/ordinal/subindex。材料值、事件身份与因果功能分离；不宣称寄存器/控制/资源依赖图完备。核对全部材料后像与驻留身份，导出可复算JSONL与摘要。
 2. 原verify_d04_word_journal.js三固定探针 changed/same/age：只复算原根改写的相同夹具、原词带、原17单元/臂，禁止搜索前像、改物理或开展自然运行。预算51带观察单元+51无观察配对单元；原输出probe事件逐字节对照。保存完整根/单元/末端原件；GATE同值不记物理store，AGE双清除分开身份。明确原试具非自然可达证据。

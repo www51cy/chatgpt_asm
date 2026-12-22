@@ -1,5 +1,7 @@
 # D03｜基础数学详细设计 v1.1
 
+> **历史状态注记（2026-12-22）** 本页保留其形成时的设计/审查记录；文中出现的 `Draft PR #1`、`CI暂停`、`未冻结`、`待D`、`未授权自然运行` 等均为当时状态。当前状态与任务以 [CURRENT](../CURRENT.md) 和 [design/README](README.md) 为准。
+
 角色A；初始分析 d7a425694f10a8d97f33602b95f8ba1f3d7efdb7；正式输入 c5958440717fcd152ae66545f27400b09c8c8eb8，Draft PR #1；继承D01 v1.2、D02 v1.1，冻结U1/L567/§200，前期§1—230归为科研资产。状态：统一数学合同基线已形成；v1.1修订输入 075aa7431c18086a929e1dc53f9cf1ed98fb1538，接受[独立D03审计](../science/D03_MATHEMATICS/AUDIT.md)六项定向修订，D复审待办；不宣称新整机或完整候选闭包已证明。0机器拍、0恢复、0额外取指、CI暂停。[数学合同与源身份](D03_MATHEMATICS_CONTRACT.json) · [验证](verify_d03.js) · [结果](verified_d03.json) · [追溯](D08_D03_DECISIONS.csv) · [A审计响应](D03_AUDIT_RESPONSE.md) · [反例回归](verified_d03_revision.json)。
 
 ## 1. 完整状态、差分与宽字符（M01—M03）

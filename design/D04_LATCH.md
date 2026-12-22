@@ -1,5 +1,7 @@
 # D04 · 驻留写锁存与可信恢复统一候选
 
+> **历史状态注记（2026-12-22）** 本页保留其形成时的设计/审查记录；文中出现的 `Draft PR #1`、`CI暂停`、`未冻结`、`待D`、`未授权自然运行` 等均为当时状态。当前状态与任务以 [CURRENT](../CURRENT.md) 和 [design/README](README.md) 为准。
+
 A，2026-12-15。输入 d0e5428467b0132ccaa546f46dcf83612aabced8，[预注册](D04_LATCH_PROTOCOL.md) 2c03612559aa126e068e25bfd8779a6e2d7b5dc3。Bridge 3.9 通过专用传输校验442文件。首次试运行显示默认范围缺少§227两个直接依赖，已从工作副本按固定树Blob核对补入，未修改已验收缓存。复算时在初次start附加以下参数。
 
     --prefix design --path artifacts/U1_FUTURE_STATE_CLOSURE/resource_dependency_closure/interfaces227.csv --path artifacts/U1_FUTURE_STATE_CLOSURE/resource_dependency_closure/handoffs227.csv

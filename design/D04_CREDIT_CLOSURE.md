@@ -1,5 +1,7 @@
 # A｜G3 信用后缀归纳与真实归档阶段净写约束
 
+> **历史状态注记（2026-12-22）** 本页保留其形成时的设计/审查记录；文中出现的 `Draft PR #1`、`CI暂停`、`未冻结`、`待D`、`未授权自然运行` 等均为当时状态。当前状态与任务以 [CURRENT](../CURRENT.md) 和 [design/README](README.md) 为准。
+
 2026-12-15，A，固定输入 59030b0679179a6dd4bee8347e3fbdcc70d83670，Draft PR #1。非独立D审计；零新机器单元/restore/fetch，科研CI暂停。Bridge39 doctor PASS，旧535清单重验534一致，唯一已变的verify_d03_revision.js与现远端一致；旧树到本HEAD 16变更0删除，均G1/G2/G5成果/入口，未变现行计算依赖。未重传全部树。现行字引擎268a448263b85f8d73541653824f50b371a14f4360fbbb8992aa24319a408cc0、日志6afba19e4a508d450eeea187ca006f517c39ee4e5dc753170b48d1a05bccdb00保持。
 
 ## 新数学结果（条件证明）

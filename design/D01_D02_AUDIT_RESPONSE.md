@@ -1,5 +1,7 @@
 # A响应 D01/D02 独立设计审计（不代替D复审）
 
+> **历史状态注记（2026-12-22）** 本页保留其形成时的设计/审查记录；文中出现的 `Draft PR #1`、`CI暂停`、`未冻结`、`待D`、`未授权自然运行` 等均为当时状态。当前状态与任务以 [CURRENT](../CURRENT.md) 和 [design/README](README.md) 为准。
+
 审计提交 d6b7a7bafe67a0ac429d0ad95562e536f2cccc52，Blob 3f0ecf5f21c0480ee651581a0c140bfd747df29e；受审旧版 d7a425694f10a8d97f33602b95f8ba1f3d7efdb7。A接受AUD-01—07修订义务；D01 v1.2、D02 v1.1正式替代其设计文档旧基线，冻结基座/候选、旧证据及原v1.0 verified_d02.json保持不变。D结论CONDITIONAL / REVISIONS_REQUIRED未被A改成独立PASS。
 
 |发现|本次A具体修订|剩余证据义务|

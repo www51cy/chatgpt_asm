@@ -52,4 +52,4 @@ D01—D09 为现有设计约束，遵从仓库[CURRENT](../../CURRENT.md)与[AGE
 
 [最新源码复审与保留问题](../../artifacts/U1_R_UNIFIED/JOURNAL_REVIEW.md)：仅外部工程纠偏，不替换现行物理。
 
-[材料表达/竞争/真实GATE形成候选](../../artifacts/U1_R_UNIFIED/FORMATION_RESULT.md)：私有 `transition.evolve_history(..., formation_trial=True)` 在同一共享内核实际工程验收600拍，保37旧首填、增2、两组统一LIVE 0→2并有匹配因果证据；新增抽象信用预留仍需D04物理精化/独立D。公开step默认律未替换，无自然授权。核心源身份变化，旧v2收据按旧源复算。
+[材料表达/竞争/真实GATE形成候选](../../artifacts/U1_R_UNIFIED/FORMATION_RESULT.md)：私有 `transition.evolve_history(..., formation_trial=True)` 在同一共享内核实际工程验收600拍，保37旧首填、增2、两组统一LIVE 0→2并有匹配因果证据；独立 D 已对该形成候选工程与证据给出限定 PASS（[FORMATION_AUDIT](../../science/U1_R_UNIFIED/FORMATION_AUDIT.md)，受审提交 `6aba104a`），D04 完整物理成本/Q/独立谱系前像仍 OPEN。公开step默认律未替换，无自然授权。核心源身份变化，旧v2收据按旧源复算。

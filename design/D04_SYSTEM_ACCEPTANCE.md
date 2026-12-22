@@ -1,4 +1,6 @@
 # D01—D05 整体详细设计验收与生产必要时序（A）
+
+> **2026-12-22 A 状态说明** 本文及 `D04_SYSTEM_ACCEPTANCE_MATRIX.json` 是 2026-12-15 整体送审基线快照（`DESIGN_INTEGRATED_NOT_ACCEPTED`，G1—G6 为 OPEN）。后续 D 对 D-SYS-01—03 的限定详细设计 PASS 与 A 接受记录在 [REVIEW_SYSTEM_INCREMENT](../science/D04_ARCHITECTURE/REVIEW_SYSTEM_INCREMENT.md) 及 `CURRENT.md` 2026-12-15 条目；矩阵是 `D08_SYSTEM_REVISION.json` 38 件历史绑定文件之一，保持原样不追溯改写。实现/科学门 I1/I2/S1—S3、D09 正式实施与自然运行授权仍以 CURRENT 为准。`D04_CURRENT_SPEC.md` 标题中的“整合稿，待设计审查”同为该送审时点措辞，故不改绑定文件原文。
 2026-12-15，输入 fb479fff4b86d39126bc278fe2c0c4c6109bb46d；[预注册](D04_SYSTEM_ACCEPTANCE_PROTOCOL.md) 104ae5418bb795ef7cef9dd65223a5c70b2ea765。继承现行D01—D04合同、原始开局、字控制268a4482、原日志6afba19e、版本和流式接口。冻结U1/L567及§200不变。当前为详细设计，不重新实验、零机器单元/restore/fetch/科研CI。
 
 ## 实际整合

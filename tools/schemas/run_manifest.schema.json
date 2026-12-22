@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/www51cy/chatgpt_asm/tools/schemas/run_manifest.schema.json",
+  "title": "Minimal run manifest",
+  "type": "object",
+  "required": ["schema", "run_id", "prereg_commit", "code_commit", "input_manifest", "environment", "budget", "outputs", "status", "evidence"],
+  "properties": {
+    "schema": {"const": "asm.run-manifest.v1"},
+    "run_id": {"type": "string", "minLength": 1},
+    "prereg_commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "code_commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "input_manifest": {"type": "object"},
+    "environment": {"type": "object"},
+    "budget": {"type": "object"},
+    "outputs": {"type": "array", "items": {"type": "object"}},
+    "status": {"enum": ["OPEN", "IN_PROGRESS", "BLOCKED", "ACCEPTED_LIMITED", "ACCEPTED", "REJECTED", "NOT_REACHED"]},
+    "evidence": {"type": "array", "items": {"type": "string"}},
+    "notes": {"type": "string"}
+  },
+  "additionalProperties": true
+}

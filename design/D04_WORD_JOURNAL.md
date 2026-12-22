@@ -1,5 +1,7 @@
 # D04 字控制候选 · 日志、检查点与整拍恢复
 
+> **历史状态注记（2026-12-22）** 本页保留其形成时的设计/审查记录；文中出现的 `Draft PR #1`、`CI暂停`、`未冻结`、`待D`、`未授权自然运行` 等均为当时状态。当前状态与任务以 [CURRENT](../CURRENT.md) 和 [design/README](README.md) 为准。
+
 A，输入 f0b871d5229b8a59be13b0db526c29cd2c152e8b，[预注册](D04_WORD_JOURNAL_PROTOCOL.md) 17afee5f1e23566f98dcf257377de80c271dc068。Bridge校验469文件，旧CSV独立恢复69包、68边、终止码2。沿用[字控制候选](D04_WORD.md)、[D复审 LOG-01](../science/D04_ARCHITECTURE/REVIEW_LATCH_INTEGRATED.md) 和[原五臂](D04_JOURNAL.md)。本轮所有机器计算均为合成设计验证，未改程序、词带、物理、旧原件或冻结U1。
 
 ## 裁决

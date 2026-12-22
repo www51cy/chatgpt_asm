@@ -12,6 +12,8 @@
 <!-- CURRENT_STATE_BEGIN -->
 <!-- CURRENT_MAP_NODE: U10 -->
 
+**2026-12-23 A · 固定64位竞争表有限实算等价，待D增量审计。** [报告](artifacts/U1_R_UNIFIED/WORD_COMPETITION_RESULT.md) · [结果](artifacts/U1_R_UNIFIED/word_competition/word_competition_result.json)。28字/1792存储位，306字段187272次不干扰，320默认+600形成事件及正逆恢复全等；9组合成压力含4738写请求与69有写offer，原CREDIT_REJECT保持。压力访问10510字加载/216字保存另清理清零，非D04最坏成本。256位仅算术差，完整派生、Q、原子发布、scratch/费用仍OPEN；GRANT与128/offer保持，冻结物理/自然授权不变。U10保持，下一问题由ALLOC重复写负担产生，待D后裁决。
+
 **2026-12-23 A · 有界竞争表示D条件验收及勘误。** [D审计](science/U1_R_UNIFIED/PACKED_COMPETITION_AUDIT.md)绑定a014cb7d，920事件和1761逻辑载荷经独立复算；D指出128位控制保留/159位余量未获证明。A删除报告、汇总及复算脚本两项无依据数值，仅保留2048−1761=287算术差（非可用scratch），实际重跑920事件和收据raw SHA完全保持。原受审提交与原始证据不改；条件修正待D增量确认，不自行签PASS、不提升科学坐标。
 
 **2026-12-22 A · 接受第一项D限定审计并完成竞争表示构造。** PR#7合并53f8302a，D限定PASS绑定9a1828e3，过滤全拒绝。继承40881→40882未提交竞争因果，固定字段单值+四标签竞争表逻辑载荷1761位（U1-R三槽1149值位+612标签位），私有组合实际320默认+600形成事件逐字段精确复现、920逆序/恢复，69 offer原信用拒绝保持；69纯组合压力例无写，非全域成本验证。保37增2既有工程事实，不新增自然能力；完整关系派生、排序、Q、发布及微动作/工作区未闭合，128/offer不删除，U10及独立前像OPEN，D待审，零自然拍。 [裁决与数学](artifacts/U1_R_UNIFIED/PACKED_COMPETITION_RESULT.md) · [实测结果](artifacts/U1_R_UNIFIED/packed_competition/packed_competition_result.json)。

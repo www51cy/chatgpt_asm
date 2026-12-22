@@ -76,3 +76,7 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 - 计量范围：逐项固定并计量关系推导/`_decoded_expression`/`_formation_permit`/提交资格/冲突集合/排序/原子合成/`legal` Q 守卫及 scratch 界；明确拒绝、冲突、未提交关系统一如何计费；给出所有合法输入与关系数的最坏上界，并证明与固定 GRANT 相容或如实拒绝。
 - 负控与证据：补独立 128 费用边界负控（不再只测 base+fixed 以下拒绝）、旧 600/280 拍与默认 320 拍回归、检查点/恢复/观察非干扰与哈希读回；若上界超出固定信用，停止并保留反证，不静默增额或扩大预算。
 - 后继：成本/Q 与不同谱系前像验证后另送独立 D；在此之前仅私有工程候选，不提升公开法则、不作自然准入，9b/10 未过。
+
+## 2026-12-22 A · D04 成本精化实际反证：固定 GRANT 下合法最坏例被拒（停止）
+
+实际运行 `python3 -I bases/U1-R/tests/verify_formation_cost.py artifacts/U1_R_UNIFIED/formation_cost_result.json`，见 [成本反证](FORMATION_COST_RESULT.md)。合法 3-LIVE、全零 92 格、unified、token U+0000 边界产生 69 offered（结构上界 C×23），base=45920、fixed=612、compare=9315（读项483+128×69=8832），需求55847 > 固定GRANT 53248，实际 CREDIT_REJECT（cost46532，行=X，无accepted）。去掉128预留需47015<53248；测试内阈值55846/55847分别拒绝/提交，精确隔离128边界。未改GRANT、源码、物理或公开入口。结论：当前成本核算与固定GRANT在全合法域不相容，停止并保留反证；不声称D04完整控制/资源/Q已闭合，不启动自然运行。600/280/默认320旧回归重跑保持。

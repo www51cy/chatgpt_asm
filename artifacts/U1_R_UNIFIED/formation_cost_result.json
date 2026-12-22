@@ -1,0 +1,1574 @@
+{
+  "boundary": "Zero-natural synthetic legal boundary and archived-engine cost accounting only. Shows current 128/offer reservation cannot fit fixed GRANT at legal 69-offer unified boundary; full D04 microprogram/scratch/control cost remains unproved and this result blocks claiming D04 cost closure. No physics/source/GRANT changed.",
+  "boundary_comparison": {
+    "base_plus_fixed": 46532,
+    "exact_threshold": "COMMIT",
+    "exact_threshold_minus_1": "CREDIT_REJECT",
+    "headroom_after_base_and_fixed": 6716,
+    "old_below_base_fixed_control_not_sufficient": true,
+    "required_with_128_reserve": 55847,
+    "required_without_128_reserve": 47015
+  },
+  "checks": {
+    "fixed_grant_rejected": 1,
+    "legal_3_live_rows": 1,
+    "observation_noninvasive_asserted": 4,
+    "scenarios_run": 4,
+    "threshold_boundary_exact": 1,
+    "worst_69_offered_observed": 1
+  },
+  "decision": "STOP_AT_COUNTEREXAMPLE",
+  "fixed": {
+    "C": 3,
+    "FIXED_HISTORY_COST": 612,
+    "FORMATION_PER_OFFER": 128,
+    "GRANT": 53248,
+    "windows_compat": 12,
+    "windows_unified": 23
+  },
+  "scenarios": {
+    "compat_absent": {
+      "active": 3,
+      "base_cost": 30560,
+      "compare_cost": 4455,
+      "compare_without_128_reserve": 231,
+      "credit_after": 17621,
+      "fixed_history_cost": 612,
+      "formation_reserve_128_per_offer": 4224,
+      "grant": 53248,
+      "headroom_after_base_and_fixed": 22076,
+      "legal": true,
+      "occupied": 3,
+      "offered": 33,
+      "offered_relations": [
+        {
+          "actor": 0,
+          "address": 48,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 0,
+          "address": 52,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 0,
+          "address": 56,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 0,
+          "address": 60,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 0,
+          "address": 64,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 0,
+          "address": 68,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 0,
+          "address": 72,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 0,
+          "address": 76,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 0,
+          "address": 80,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 0,
+          "address": 84,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 0,
+          "address": 88,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 1,
+          "address": 48,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 1,
+          "address": 52,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 1,
+          "address": 56,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 1,
+          "address": 60,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 1,
+          "address": 64,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 1,
+          "address": 68,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 1,
+          "address": 72,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 1,
+          "address": 76,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 1,
+          "address": 80,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 1,
+          "address": 84,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 1,
+          "address": 88,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 2,
+          "address": 48,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 2,
+          "address": 52,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 2,
+          "address": 56,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 2,
+          "address": 60,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 2,
+          "address": 64,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 2,
+          "address": 68,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 2,
+          "address": 72,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 2,
+          "address": 76,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 2,
+          "address": 80,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 2,
+          "address": 84,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 2,
+          "address": 88,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        }
+      ],
+      "over_grant": 0,
+      "profile": "compat",
+      "reads_sum": 198,
+      "recorded_cost": 35627,
+      "required_total": 35627,
+      "status": "COMMIT",
+      "token": 1114112,
+      "windows": 11,
+      "writes_sum": 0
+    },
+    "compat_nul": {
+      "active": 3,
+      "base_cost": 36704,
+      "compare_cost": 4455,
+      "compare_without_128_reserve": 231,
+      "credit_after": 11477,
+      "fixed_history_cost": 612,
+      "formation_reserve_128_per_offer": 4224,
+      "grant": 53248,
+      "headroom_after_base_and_fixed": 15932,
+      "legal": true,
+      "occupied": 3,
+      "offered": 33,
+      "offered_relations": [
+        {
+          "actor": 0,
+          "address": 48,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 0,
+          "address": 52,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 0,
+          "address": 56,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 0,
+          "address": 60,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 0,
+          "address": 64,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 0,
+          "address": 68,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 0,
+          "address": 72,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 0,
+          "address": 76,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 0,
+          "address": 80,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 0,
+          "address": 84,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 0,
+          "address": 88,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 1,
+          "address": 48,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 1,
+          "address": 52,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 1,
+          "address": 56,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 1,
+          "address": 60,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 1,
+          "address": 64,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 1,
+          "address": 68,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 1,
+          "address": 72,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 1,
+          "address": 76,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 1,
+          "address": 80,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 1,
+          "address": 84,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 1,
+          "address": 88,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 2,
+          "address": 48,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 2,
+          "address": 52,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 2,
+          "address": 56,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 2,
+          "address": 60,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 2,
+          "address": 64,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 2,
+          "address": 68,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 2,
+          "address": 72,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 2,
+          "address": 76,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 2,
+          "address": 80,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 2,
+          "address": 84,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 2,
+          "address": 88,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        }
+      ],
+      "over_grant": 0,
+      "profile": "compat",
+      "reads_sum": 198,
+      "recorded_cost": 41771,
+      "required_total": 41771,
+      "status": "COMMIT",
+      "token": 0,
+      "windows": 11,
+      "writes_sum": 0
+    },
+    "unified_absent": {
+      "active": 3,
+      "base_cost": 39776,
+      "compare_cost": 9315,
+      "compare_without_128_reserve": 483,
+      "credit_after": 3545,
+      "fixed_history_cost": 612,
+      "formation_reserve_128_per_offer": 8832,
+      "grant": 53248,
+      "headroom_after_base_and_fixed": 12860,
+      "legal": true,
+      "occupied": 3,
+      "offered": 69,
+      "offered_relations": [
+        {
+          "actor": 0,
+          "address": 0,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 0,
+          "address": 4,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 0,
+          "address": 8,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 0,
+          "address": 12,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 0,
+          "address": 16,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 0,
+          "address": 20,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 0,
+          "address": 24,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 0,
+          "address": 28,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 0,
+          "address": 32,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 0,
+          "address": 36,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 0,
+          "address": 40,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 0,
+          "address": 44,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 0,
+          "address": 48,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 0,
+          "address": 52,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 0,
+          "address": 56,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 0,
+          "address": 60,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 0,
+          "address": 64,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 0,
+          "address": 68,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 0,
+          "address": 72,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 0,
+          "address": 76,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 0,
+          "address": 80,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 0,
+          "address": 84,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 0,
+          "address": 88,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 1,
+          "address": 0,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 1,
+          "address": 4,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 1,
+          "address": 8,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 1,
+          "address": 12,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 1,
+          "address": 16,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 1,
+          "address": 20,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 1,
+          "address": 24,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 1,
+          "address": 28,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 1,
+          "address": 32,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 1,
+          "address": 36,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 1,
+          "address": 40,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 1,
+          "address": 44,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 1,
+          "address": 48,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 1,
+          "address": 52,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 1,
+          "address": 56,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 1,
+          "address": 60,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 1,
+          "address": 64,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 1,
+          "address": 68,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 1,
+          "address": 72,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 1,
+          "address": 76,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 1,
+          "address": 80,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 1,
+          "address": 84,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 1,
+          "address": 88,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 2,
+          "address": 0,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 2,
+          "address": 4,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 2,
+          "address": 8,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 2,
+          "address": 12,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 2,
+          "address": 16,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 2,
+          "address": 20,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 2,
+          "address": 24,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 2,
+          "address": 28,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 2,
+          "address": 32,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 2,
+          "address": 36,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 2,
+          "address": 40,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 2,
+          "address": 44,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 2,
+          "address": 48,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 2,
+          "address": 52,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 2,
+          "address": 56,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 2,
+          "address": 60,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 2,
+          "address": 64,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 2,
+          "address": 68,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 2,
+          "address": 72,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 2,
+          "address": 76,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 2,
+          "address": 80,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 2,
+          "address": 84,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 2,
+          "address": 88,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        }
+      ],
+      "over_grant": 0,
+      "profile": "unified",
+      "reads_sum": 414,
+      "recorded_cost": 49703,
+      "required_total": 49703,
+      "status": "COMMIT",
+      "token": 1114112,
+      "windows": 23,
+      "writes_sum": 0
+    },
+    "unified_nul": {
+      "active": 3,
+      "base_cost": 45920,
+      "compare_cost": 9315,
+      "compare_without_128_reserve": 483,
+      "credit_after": 6716,
+      "fixed_history_cost": 612,
+      "formation_reserve_128_per_offer": 8832,
+      "grant": 53248,
+      "headroom_after_base_and_fixed": 6716,
+      "legal": true,
+      "occupied": 3,
+      "offered": 69,
+      "offered_relations": [
+        {
+          "actor": 0,
+          "address": 0,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 0,
+          "address": 4,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 0,
+          "address": 8,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 0,
+          "address": 12,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 0,
+          "address": 16,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 0,
+          "address": 20,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 0,
+          "address": 24,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 0,
+          "address": 28,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 0,
+          "address": 32,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 0,
+          "address": 36,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 0,
+          "address": 40,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 0,
+          "address": 44,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 0,
+          "address": 48,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 0,
+          "address": 52,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 0,
+          "address": 56,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 0,
+          "address": 60,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 0,
+          "address": 64,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 0,
+          "address": 68,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 0,
+          "address": 72,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 0,
+          "address": 76,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 0,
+          "address": 80,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 0,
+          "address": 84,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 0,
+          "address": 88,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 1,
+          "address": 0,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 1,
+          "address": 4,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 1,
+          "address": 8,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 1,
+          "address": 12,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 1,
+          "address": 16,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 1,
+          "address": 20,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 1,
+          "address": 24,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 1,
+          "address": 28,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 1,
+          "address": 32,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 1,
+          "address": 36,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 1,
+          "address": 40,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 1,
+          "address": 44,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 1,
+          "address": 48,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 1,
+          "address": 52,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 1,
+          "address": 56,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 1,
+          "address": 60,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 1,
+          "address": 64,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 1,
+          "address": 68,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 1,
+          "address": 72,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 1,
+          "address": 76,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 1,
+          "address": 80,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 1,
+          "address": 84,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 1,
+          "address": 88,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 2,
+          "address": 0,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 2,
+          "address": 4,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 2,
+          "address": 8,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 2,
+          "address": 12,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 2,
+          "address": 16,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 2,
+          "address": 20,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 2,
+          "address": 24,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 2,
+          "address": 28,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 2,
+          "address": 32,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 2,
+          "address": 36,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 2,
+          "address": 40,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 2,
+          "address": 44,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 2,
+          "address": 48,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 2,
+          "address": 52,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 2,
+          "address": 56,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 2,
+          "address": 60,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 2,
+          "address": 64,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 2,
+          "address": 68,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 2,
+          "address": 72,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 2,
+          "address": 76,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 2,
+          "address": 80,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 2,
+          "address": 84,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        },
+        {
+          "actor": 2,
+          "address": 88,
+          "kind": "ALLOC",
+          "reads": 6,
+          "writes": 0
+        }
+      ],
+      "over_grant": 2599,
+      "profile": "unified",
+      "reads_sum": 414,
+      "recorded_cost": 46532,
+      "required_total": 55847,
+      "status": "CREDIT_REJECT",
+      "token": 0,
+      "windows": 23,
+      "writes_sum": 0
+    }
+  },
+  "source_identity": {
+    "relations_sha256": "431f3f6e51f93496fbaab65633b286a5345ba695ee580feb408c70097df24eeb",
+    "resources_sha256": "64ea91b41d8c6b044f673a1301c47c1e373817f52363d9bd6e211f550929ce59",
+    "transition_sha256": "fde052e5802c4b6ae91d1b385fe8557b4ab693182412fafac5348d9cd0f28a05"
+  },
+  "status": "NEGATIVE_WORST_CASE_GRANT_EXCEEDED",
+  "structural_bounds": {
+    "lower_bound_required_all_offered": 55433,
+    "max_active": 3,
+    "max_base_cost_input_present_unified": 45920,
+    "max_offered_compat": 36,
+    "max_offered_unified": 69,
+    "max_reads_each_none_negative_report": "reads are counted, not bounded here; lower bound uses at least 1 compare lookup per offered relation"
+  },
+  "task": "U1_R_UNIFIED/D04_FORMATION_COST"
+}

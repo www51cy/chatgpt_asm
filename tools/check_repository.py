@@ -483,7 +483,7 @@ def check_map_provenance():
             probe_ref = git("rev-parse", "--verify", ref)
             if probe_ref.returncode == 0 and re.fullmatch(r"[0-9a-f]{40}", probe_ref.stdout.strip()):
                 bases.add(probe_ref.stdout.strip())
-        history = git("rev-list", "HEAD", "--", "PROJECT_MAP.md")
+        history = git("rev-list", "--full-history", "HEAD", "--", "PROJECT_MAP.md")
         if history.returncode == 0:
             bases.update(sha for sha in history.stdout.split() if re.fullmatch(r"[0-9a-f]{40}", sha))
     if (base := os.environ.get("ASM_MAP_BASE_SHA")) and base != "0" * 40:

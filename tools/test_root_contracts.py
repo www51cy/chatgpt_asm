@@ -88,6 +88,35 @@ class ContractTests(unittest.TestCase):
             finally:
                 check.ROOT = root
 
+    def test_merge_side_branch_gap(self):
+        root = check.ROOT
+        def git(tmp, *args):
+            return subprocess.check_output(["git", "-C", tmp, *args], text=True, stderr=subprocess.DEVNULL).strip()
+        with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, {"ASM_MAP_BASE_SHA": "", "GITHUB_TOKEN": ""}):
+            try:
+                check.ROOT = Path(tmp)
+                git(tmp, "init", "-b", "main")
+                git(tmp, "config", "user.email", "fixture@example.invalid")
+                git(tmp, "config", "user.name", "fixture")
+                path = check.ROOT / "PROJECT_MAP.md"
+                path.write_text("| GAP-01 | original | remedy |\n")
+                git(tmp, "add", "PROJECT_MAP.md")
+                git(tmp, "commit", "-m", "origin")
+                base = git(tmp, "rev-parse", "HEAD")
+                meta = f"<!-- MAP_META: version=0.2; status=DRAFT; owner=A; snapshot={base} -->\n"
+                git(tmp, "checkout", "-b", "side")
+                path.write_text(meta + "| GAP-01 | original | remedy |\n| GAP-03 | side | keep |\n")
+                git(tmp, "add", "PROJECT_MAP.md")
+                git(tmp, "commit", "-m", "side adds gap")
+                git(tmp, "checkout", "main")
+                path.write_text(meta + "| GAP-01 | main edit | remedy |\n")
+                git(tmp, "add", "PROJECT_MAP.md")
+                git(tmp, "commit", "-m", "main edit")
+                git(tmp, "merge", "-s", "ours", "--no-edit", "side")
+                self.assertTrue(any("GAP-03" in e for e in check.check_map_provenance()))
+            finally:
+                check.ROOT = root
+
     def test_negative_controls(self):
         cases = [
             ("README.md", "初衷=让执行者认识并进入项目", "初衷="),

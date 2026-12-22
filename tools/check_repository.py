@@ -8,6 +8,11 @@ legacy package manifest, required entry files, and tracked cache files.
 import gzip
 import hashlib
 import json
+import base64
+import os
+import unicodedata
+from urllib.parse import unquote
+from urllib.request import Request, urlopen
 import re
 import subprocess
 import sys
@@ -31,6 +36,41 @@ def sha256_file(path):
     return h.hexdigest()
 
 
+def markdown_anchors(path):
+    """GitHub-style ATX headings and explicit HTML anchors outside fenced code."""
+    ids, counts = set(), {}
+    fence = None
+    for line in path.read_text(errors="ignore").splitlines():
+        mark = re.match(r"^\s*([~\x60]{3,})", line)
+        if mark:
+            char = mark.group(1)[0]
+            if fence is None:
+                fence = char
+            elif fence == char:
+                fence = None
+            continue
+        if fence is not None:
+            continue
+        ids.update(re.findall(r'<(?:a|span)\b[^>]*(?:id|name)=["\x27]([^"\x27]+)["\x27]', line))
+        heading = re.match(r"^\s{0,3}#{1,6}\s+(.+?)\s*#*\s*$", line)
+        if heading:
+            value = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", heading.group(1)).lower()
+            slug = "".join(ch for ch in value if ch in "-_ " or unicodedata.category(ch)[0] in "LMN").replace(" ", "-")
+            index = counts.get(slug, 0)
+            candidate = slug if not index else f"{slug}-{index}"
+            while candidate in ids:
+                index += 1
+                candidate = f"{slug}-{index}"
+            counts[slug] = index + 1
+            ids.add(candidate)
+    return ids
+
+
+def check_anchor(path, anchor, label, errors):
+    if anchor and path.suffix.lower() == ".md" and unquote(anchor) not in markdown_anchors(path):
+        errors.append(f"{label}: missing Markdown anchor: {anchor}")
+
+
 def check_links(rel_paths):
     errors = []
     for rel in rel_paths:
@@ -45,16 +85,16 @@ def check_links(rel_paths):
                 errors.append(f"empty link: {rel}")
                 continue
             target = parts[0].strip("<>")
-            if target.startswith(("http://", "https://", "mailto:", "#", "data:")):
+            if target.startswith(("http://", "https://", "mailto:", "data:")):
                 continue
-            target = target.split("#", 1)[0]
-            if not target:
-                continue
-            resolved = (p.parent / target).resolve()
+            target, _, anchor = target.partition("#")
+            resolved = (p.parent / target).resolve() if target else p.resolve()
             if not resolved.is_relative_to(ROOT.resolve()):
                 errors.append(f"link escapes repository: {rel} -> {target}")
             elif not resolved.exists():
                 errors.append(f"broken link: {rel} -> {target}")
+            elif rel in ROOT_OBJECT_DOCS:
+                check_anchor(resolved, anchor, rel, errors)
     return errors
 
 
@@ -223,6 +263,9 @@ def evidence(value, label, errors):
             errors.append(f"{label}: evidence path escapes repository")
         elif not (ROOT / url.split("#", 1)[0]).is_file():
             errors.append(f"{label}: evidence target missing: {url}")
+        else:
+            target, _, anchor = url.partition("#")
+            check_anchor(ROOT / target, anchor, label, errors)
 
 
 def check_map(doc, cur, errors):
@@ -231,6 +274,19 @@ def check_map(doc, cur, errors):
         r"version=[0-9]+\.[0-9]+; status=(?:DRAFT|ACCEPTED); owner=A; snapshot=[0-9a-f]{40}", metas[0] if metas else ""
     ):
         errors.append("MAP_META: invalid or duplicate metadata")
+    else:
+        version, status = re.match(r"version=([0-9]+\.[0-9]+); status=(DRAFT|ACCEPTED);", metas[0]).groups()
+        title = doc.splitlines()[0]
+        expected = ("审阅草稿" if status == "DRAFT" else "已审阅") + " v" + version
+        if expected not in title or (status == "ACCEPTED" and "审阅草稿" in title):
+            errors.append("MAP_META title/version/status mismatch")
+        if status == "ACCEPTED":
+            for name in ("MAP_ACCEPTANCE_A", "MAP_ACCEPTANCE_D", "MAP_ACCEPTANCE_HANDOFF"):
+                links = re.findall(rf"^<!-- {name}: (.+) -->$", doc, re.M)
+                if len(links) != 1:
+                    errors.append(f"MAP ACCEPTED missing/duplicate {name}")
+                else:
+                    evidence(links[0], name, errors)
     nodes = {}
     for row in marked_table(doc, "NODES", NODE_COLUMNS, errors):
         key, purpose, source, outcome, status, grade, link = row
@@ -245,6 +301,9 @@ def check_map(doc, cur, errors):
         if not re.fullmatch(r"GAP-[0-9]+", key) or key in gaps:
             errors.append(f"MAP invalid/duplicate GAP: {key}")
         gaps.add(key)
+    references = set(re.findall(r"GAP-[0-9]+", doc))
+    if not references.issubset(gaps):
+        errors.append("MAP unknown GAP references: " + ", ".join(sorted(references - gaps)))
     if "ROOT" not in nodes:
         errors.append("MAP ROOT missing")
     graph = {n: set() for n in nodes}
@@ -324,6 +383,8 @@ def check_root_object_contracts():
     for name in ROOT_OBJECT_DOCS + ["decisions/"]:
         if sum(row[0] == f"\x60{name}\x60" for row in parsed) != 1:
             errors.append(f"GOVERNANCE missing/duplicate root contract row: {name}")
+    if len(parsed) != len(ROOT_OBJECT_DOCS) + 2:
+        errors.append("GOVERNANCE unexpected contract rows")
     if sum(row[0].startswith("任务 ") for row in parsed) != 1:
         errors.append("GOVERNANCE missing/duplicate HANDOFF contract")
     for name in ("README.md", "AGENTS.md", "GOVERNANCE.md"):
@@ -333,6 +394,104 @@ def check_root_object_contracts():
         if doc.count("<!-- ROOT_READ_ORDER:") != 1 or ORDER_MARKER not in doc or ORDER_TEXT not in plain:
             errors.append(f"root reading order mismatch: {name}")
     check_map(docs["PROJECT_MAP.md"], docs["CURRENT.md"], errors)
+    for name, doc in docs.items():
+        for match in LINK_RE.finditer(doc):
+            target = match.group(1).strip()
+            if "#" in target and not target.startswith(("http:", "https:", "mailto:", "data:")):
+                path, _, anchor = target.partition("#")
+                resolved = ((ROOT / name).parent / path).resolve() if path else ROOT / name
+                if resolved.is_file() and resolved.is_relative_to(ROOT.resolve()):
+                    check_anchor(resolved, anchor, name, errors)
+    return errors
+
+
+
+def git(*args):
+    return subprocess.run(["git", "-C", str(ROOT), *args], text=True, capture_output=True)
+
+
+def remote_json(path):
+    token = os.environ.get("GITHUB_TOKEN")
+    if not token:
+        raise ValueError("local Git object missing; provide read-only GITHUB_TOKEN or fetch history")
+    request = Request("https://api.github.com/repos/www51cy/chatgpt_asm/" + path,
+                      headers={"Authorization": "Bearer " + token, "Accept": "application/vnd.github+json",
+                               "User-Agent": "asm-governance-check"})
+    with urlopen(request, timeout=15) as response:
+        return json.load(response)
+
+
+def check_pin(sha, shallow):
+    if git("cat-file", "-e", sha + "^{commit}").returncode == 0:
+        return True
+    if not shallow:
+        return False
+    try:
+        return remote_json("git/commits/" + sha).get("sha") == sha
+    except (OSError, ValueError):
+        return False
+
+
+def gap_ids(doc):
+    return set(re.findall(r"^\|\s*(GAP-[0-9]+)\s*\|", doc, re.M))
+
+
+def gap_continuity(old, new):
+    missing = gap_ids(old) - gap_ids(new)
+    return ["MAP previous GAP removed: " + ", ".join(sorted(missing))] if missing else []
+
+
+def check_map_provenance():
+    """Check immutable commit pins and historical GAP identity, independently of syntax."""
+    path = ROOT / "PROJECT_MAP.md"
+    if not path.is_file():
+        return ["missing PROJECT_MAP.md"]
+    doc = path.read_text()
+    snapshots = re.findall(r"^<!-- MAP_META: .*snapshot=([0-9a-f]{40}) -->$", doc, re.M)
+    if len(snapshots) != 1:
+        return ["MAP snapshot missing/invalid"]
+    probe = git("rev-parse", "--is-shallow-repository")
+    if probe.returncode:
+        return ["MAP provenance requires a Git checkout"]
+    shallow = probe.stdout.strip() == "true"
+    pins = {snapshots[0]}
+    errors = []
+    for link in LINK_RE.finditer(doc):
+        value = link.group(1).strip()
+        if value.startswith("https://github.com/www51cy/chatgpt_asm/"):
+            match = PIN.fullmatch(value)
+            if match:
+                pins.add(match.group(1))
+            else:
+                errors.append(f"MAP unpinned repository link: {value}")
+    errors.extend(f"MAP commit missing/unverified: {sha}" for sha in sorted(pins) if not check_pin(sha, shallow))
+    if not shallow and git("merge-base", "--is-ancestor", snapshots[0], "HEAD").returncode:
+        errors.append("MAP snapshot is not an ancestor of HEAD")
+    # Compare with immutable map baseline AND PR/push predecessor when CI provides it.
+    bases = {snapshots[0]}
+    if (base := os.environ.get("ASM_MAP_BASE_SHA")) and base != "0" * 40:
+        if re.fullmatch(r"[0-9a-f]{40}", base):
+            bases.add(base)
+        else:
+            errors.append("invalid ASM_MAP_BASE_SHA")
+    for base in sorted(bases):
+        obj = git("show", base + ":PROJECT_MAP.md")
+        if obj.returncode == 0:
+            prior = obj.stdout
+        elif shallow:
+            try:
+                data = remote_json("contents/PROJECT_MAP.md?ref=" + base)
+                prior = base64.b64decode(data["content"]).decode("utf-8")
+            except (OSError, ValueError, KeyError):
+                errors.append(f"MAP prior GAP baseline unavailable: {base}")
+                continue
+        else:
+            # A baseline predating this file legitimately contains no GAP IDs.
+            if check_pin(base, False):
+                continue
+            errors.append(f"MAP previous commit missing: {base}")
+            continue
+        errors.extend(gap_continuity(prior, doc))
     return errors
 
 
@@ -399,6 +558,7 @@ def main():
         "dead_workflow_references": check_dead_workflow_references(),
         "schemas": check_schemas(),
         "root_object_contracts": check_root_object_contracts(),
+        "map_provenance": check_map_provenance(),
     }
     errors = [e for errs in checks.values() for e in errs]
     print("repository governance checks:")

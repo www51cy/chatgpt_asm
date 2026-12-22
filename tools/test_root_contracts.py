@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Positive baseline and fail-closed governance mutations; no machine runs."""
 import tempfile
+import os
+import subprocess
+from unittest.mock import patch
 import unittest
 from pathlib import Path
 import check_repository as check
@@ -9,6 +12,44 @@ import check_repository as check
 class ContractTests(unittest.TestCase):
     def test_positive(self):
         self.assertEqual(check.check_root_object_contracts(), [])
+
+    def test_provenance_and_gap_continuity(self):
+        root = check.ROOT
+        with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, {"ASM_MAP_BASE_SHA": "", "GITHUB_TOKEN": ""}):
+            try:
+                check.ROOT = Path(tmp)
+                def git(*args):
+                    return subprocess.check_output(["git", "-C", tmp, *args], text=True, stderr=subprocess.DEVNULL).strip()
+                git("init")
+                git("config", "user.email", "fixture@example.invalid")
+                git("config", "user.name", "fixture")
+                path = check.ROOT / "PROJECT_MAP.md"
+                path.write_text("| GAP-01 | original | remedy |\n| GAP-02 | original | remedy |\n")
+                git("add", "PROJECT_MAP.md")
+                git("commit", "-m", "baseline")
+                sha = git("rev-parse", "HEAD")
+                body = f"<!-- MAP_META: version=0.2; status=DRAFT; owner=A; snapshot={sha} -->\n"
+                body += "| GAP-01 | original | remedy |\n| GAP-02 | original | remedy |\n"
+                path.write_text(body)
+                self.assertEqual(check.check_map_provenance(), [])
+                self.assertTrue(check.check_pin(sha, False))
+                self.assertFalse(check.check_pin("0" * 40, False))
+                path.write_text(body.replace(sha, "0" * 40))
+                self.assertTrue(check.check_map_provenance())
+                path.write_text(body + "[偽](https://github.com/www51cy/chatgpt_asm/blob/" + "0" * 40 + "/CHARTER.md)\n")
+                self.assertTrue(check.check_map_provenance())
+                path.write_text(body.replace("| GAP-02 | original | remedy |\n", ""))
+                self.assertTrue(check.check_map_provenance())
+                with patch.object(check, "git") as mocked, patch.object(check, "remote_json") as remote:
+                    mocked.return_value.returncode = 1
+                    remote.return_value = {"sha": sha}
+                    self.assertTrue(check.check_pin(sha, True))
+                    self.assertFalse(check.check_pin("0" * 40, True))
+                anchor = check.ROOT / "anchors.md"
+                anchor.write_text("# 中文 标题\n## A test!\n## A test!\n<a id=\"explicit\"></a>\n")
+                self.assertTrue({"中文-标题", "a-test", "a-test-1", "explicit"}.issubset(check.markdown_anchors(anchor)))
+            finally:
+                check.ROOT = root
 
     def test_negative_controls(self):
         cases = [
@@ -45,6 +86,15 @@ class ContractTests(unittest.TestCase):
             ("PROJECT_MAP.md", "| ROOT | Q1 | E | 科学问题展开 | [章程](CHARTER.md) |\n", ""),
             ("PROJECT_MAP.md", "| ROOT | Q1 | E | 科学问题展开 | [章程](CHARTER.md) |", "| ROOT | Q1 | E | research | [old](https://github.com/www51cy/chatgpt_asm/blob/main/CHARTER.md) |"),
         ]
+        cases.extend([
+            ("PROJECT_MAP.md", "status=DRAFT;", "status=ACCEPTED;"),
+            ("PROJECT_MAP.md", "审阅草稿 v0.2", "审阅草稿 v0.3"),
+            ("PROJECT_MAP.md", "断点 GAP-01。", "断点 GAP-99。"),
+            ("PROJECT_MAP.md", "| GAP-01 | missing input | recover source |\n", ""),
+            ("GOVERNANCE.md", "## 0.1 阅读顺序", "| extra | reason | duty | boundary | maintain | check |\n## 0.1 阅读顺序"),
+            ("PROJECT_MAP.md", "[章程](CHARTER.md)", "[章程](CHARTER.md#no-such-anchor)"),
+            ("PROJECT_MAP.md", "断点 GAP-01。", "[无效](#no-such-anchor) 断点 GAP-01。"),
+        ])
         cases[22] = ("PROJECT_MAP.md", "<!-- MAP_EDGES_END -->", "| Q6 | Q1 | E | cycle | [章程](CHARTER.md) |\n<!-- MAP_EDGES_END -->")
         root = check.ROOT
         # Isolated fixed contract fixture: ordinary map evolution does not break tests.
@@ -61,6 +111,8 @@ class ContractTests(unittest.TestCase):
                     docs["GOVERNANCE.md"] += f"| \x60{name}\x60 | reason | duty | boundary | A 在重大节点/路线变化时更新 | check |\n"
                 docs["GOVERNANCE.md"] += "| 任务 HANDOFF | reason | duty | boundary | maintain | check |\n## 0.1 阅读顺序\n"
                 docs["CURRENT.md"] += "> **写入规则**\n\n<!-- CURRENT_STATE_BEGIN -->\n<!-- CURRENT_MAP_NODE: U10 -->\n"
+                docs["PROJECT_MAP.md"] = docs["PROJECT_MAP.md"].replace("# fixture", "# fixture 审阅草稿 v0.2", 1)
+                docs["PROJECT_MAP.md"] += "断点 GAP-01。\n"
                 docs["PROJECT_MAP.md"] += "<!-- MAP_META: version=0.2; status=DRAFT; owner=A; snapshot=" + "a" * 40 + " -->\n"
                 docs["PROJECT_MAP.md"] += "<!-- MAP_NODES_BEGIN -->\n| " + " | ".join(check.NODE_COLUMNS) + " |\n|---|---|---|---|---|---|---|\n"
                 for key, purpose, state in [("ROOT", "固定", "OPEN"), ("Q1", "历史", "OPEN"), ("Q6", "研究", "OPEN"), ("U09", "候选", "OPEN"), ("U10", "前沿", "IN_PROGRESS")]:

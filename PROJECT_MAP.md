@@ -4,7 +4,7 @@
 
 > 科学初衷 → 问题展开 → 证据/反证 → 构造约束 → 实际继承 → 后继问题。
 >
-> 整理日期：2026-12-22。证据快照：[main@84c5542960dedba9e1a873968984fcb8bd06f2a0](https://github.com/www51cy/chatgpt_asm/tree/84c5542960dedba9e1a873968984fcb8bd06f2a0)。这是派生导航，不是新的章程、科研裁决、运行协议或机器科学验收。唯一当前裁决仍为 [CURRENT](CURRENT.md)，遵循 [CHARTER](CHARTER.md)、[AGENTS](AGENTS.md)、[GOVERNANCE](GOVERNANCE.md)；旧文件的历史状态不得覆盖最新裁决。
+> 整理日期：2026-12-22。原 v0.1 的证据来源快照（历史出处，非本地图版本基线）：[main@84c5542960dedba9e1a873968984fcb8bd06f2a0](https://github.com/www51cy/chatgpt_asm/tree/84c5542960dedba9e1a873968984fcb8bd06f2a0)。这是派生导航，不是新的章程、科研裁决、运行协议或机器科学验收。唯一当前裁决仍为 [CURRENT](CURRENT.md)，遵循 [CHARTER](CHARTER.md)、[AGENTS](AGENTS.md)、[GOVERNANCE](GOVERNANCE.md)；旧文件的历史状态不得覆盖最新裁决。
 
 ## 0. 如何读这张地图
 
@@ -22,6 +22,8 @@
 
 <!-- MAP_META: version=0.2; status=DRAFT; owner=A; snapshot=43ea7d92955b08b186c6642116537ce26c48cb1e -->
 
+本地图唯一版本基线为 MAP_META 中的 snapshot（编制时的完整仓库 commit）；上文历史出处仅说明原稿来源，不参与版本判定。
+
 登记是节点身份、问题、边及状态的唯一结构化索引；下文保留原件对应的细节与历史断点。OPEN 表示该问题尚未整体接受，不等于授权执行；DOCUMENTED 表示有文献/原件链接而非本轮独立复算。去向由出边计算，叶节点的停止/未决原因见边界；仅 U10 是当前任务（由 CURRENT 标记确认）。E 边仅表示整理者的问题展开；不能据此声称历史裁决/实际能力继承。N01 与 H08b 内部自然链保留在正文，不将不同候选连为 N 边。原 v0.1 完整快照：[原地图](https://github.com/www51cy/chatgpt_asm/blob/43ea7d92955b08b186c6642116537ce26c48cb1e/PROJECT_MAP.md)。
 
 <!-- MAP_NODES_BEGIN -->
@@ -34,7 +36,7 @@
 | Q4 | 多机制怎样形成同一生产组织？ | 局部阳性相加不保证共同可达；需控制、供值、目标、资源时序共同成立。 | 科学阶梯 6–8 | OPEN | DOCUMENTED | [章程](CHARTER.md) |
 | Q5 | 旧机制与新机制怎样持续递归积累？ | 仅一次联合生产或同类接力可能是替换，不是积累；需要同一自然历史内旧功能保留、新功能形成与再下一周期实际消费。 | 科学阶梯 9（9a有界；9b未过） | OPEN | DOCUMENTED | [章程](CHARTER.md) |
 | Q6 | 新组织能否持续改变后续可能性空间？ | 有限递归发展是开放进化的必要研究前提，但不能据此直接认定开放进化。 | 科学阶梯 10 | NOT_REACHED | DOCUMENTED | [章程](CHARTER.md) |
-| H01 | 恢复早期缘起 | 历史线索 | 原件不齐；GAP-01/02 | OPEN | REPORTED | [CURRENT §3](CURRENT.md) |
+| H01 | 恢复早期缘起 | 历史线索 | 原件不齐；GAP-01/GAP-02 | OPEN | REPORTED | [CURRENT §3](CURRENT.md) |
 | H02 | 确定实际基座与语义 | 历史机器版本与主动基座选择 | U1冻结/L567独立；非自然后代 | OPEN | DOCUMENTED | [旧CURRENT 顶部明确裁决](https://github.com/www51cy/chatgpt_asm/blob/e9c01e569ca978ab448579cbac22a5015d9c500c/CURRENT.md) |
 | H03 | 真实观察与恢复 | E1–E5S观察链 | 矩阵及检查点；非自然证据 | OPEN | DOCUMENTED | [E1–E5S](engineering/README.md) |
 | H04 | 继承是否保持实际功能 | 历史读写及匹配干预 | 材料与功能有别 | OPEN | DOCUMENTED | [NL54-R](artifacts/NL54R/REPORT.md) |

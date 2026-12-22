@@ -57,6 +57,10 @@ L567 镜像文件已入库；历史本地复算、8项测试及 Actions 记录�
 
 - [U1-R](U1-R/README.md)：唯一共享内核 `src/u1r` 的独立工程候选（含 G1 动态历史与私有 `formation_trial` 验证路径）；形成候选获 D 限定 PASS，D04 完整成本精化仍在进行，未冻结、未授权新自然运行。U1/L567原目录不变。全局状态见 [CURRENT](../CURRENT.md)。
 
+## 最小单元参考快照（非整机基座）
+
+- [MINIMAL_UNIT](MINIMAL_UNIT/PROVENANCE.md)：从 `urd_lab/brw`（源提交 `c7dd2af89`）收入的 BR-W 最小单元代码、核心规格、测试与脚本快照；快照内自检 17/17、脚本及五组测试通过（2026-12-21 记录，2026-12-22 恢复至 main；逐文件 SHA 见 [SHA256SUMS](MINIMAL_UNIT/SHA256SUMS)）。它只作 U1 下一代迭代的数学/结构参照，**不是** U1/L567 那样的整机基座，不参与任何自然运行，不改变冻结 U1/L567/I08；声明与边界见 [PROVENANCE](MINIMAL_UNIT/PROVENANCE.md)，谱系见 [MINIMAL_UNIT_TO_92](../design/MINIMAL_UNIT_TO_92.md)，迭代原则见 [U1_NEXT_ITERATION_PRINCIPLES](../design/U1_NEXT_ITERATION_PRINCIPLES.md)。
+
 ## 规则
 
 1. 一台机器一个权威基座目录；精确profile/版本作为子目录。

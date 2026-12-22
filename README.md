@@ -14,7 +14,7 @@
 - [成果与证据目录索引](artifacts/README.md)
 - [U1计算结构审计](engineering/audits/U1_E1_SOURCE_AUDIT.md)
 - [CSV与状态矩阵接口](engineering/interfaces/README.md)
-- [冻结基座与权威源码位置](bases/README.md)
+- [冻结基座与权威源码位置](bases/README.md)（含 [最小单元 BR-W 参考快照](bases/MINIMAL_UNIT/PROVENANCE.md)）
 - [科研主线](science/README.md)
 - [演进裁决](decisions/README.md)
 - [执行工具](tools/README.md)

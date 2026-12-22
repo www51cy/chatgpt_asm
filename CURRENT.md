@@ -12,6 +12,8 @@
 <!-- CURRENT_STATE_BEGIN -->
 <!-- CURRENT_MAP_NODE: U10 -->
 
+**2026-12-22 A · 恢复 BR-W 最小单元到 main 的 `bases/MINIMAL_UNIT/`（零机器拍/零自然运行）。** 发现原 2026-12-21 快照提交 `79a91a7e` 只存在于本地归档分支 `archive/local-rel0-zero-natural-26f17224`，未进入当前 main，导致另一台机器找不到最小单元。本轮按原快照从该提交原样恢复 `bases/MINIMAL_UNIT/`（36 文件，含 PROVENANCE、SHA256SUMS、brw 包、SPEC/MANIFEST、核心 docs、测试、脚本、audit_evidence）及 `design/MINIMAL_UNIT_TO_92.md`、`design/U1_NEXT_ITERATION_PRINCIPLES.md`；同步 bases/README、README、design/README 与 D08 清单（220 文件）。来源仍为 `urd_lab/brw` 源提交 `c7dd2af89`；它是最小单元参考快照，不是 U1/L567 整机基座，不替代冻结物理、不改变任何自然授权或科学阶段；未带入归档分支的 REL-0 等其它候选。
+
 **2026-12-22 A · U1-R 形成候选独立 D 审计 PASS（仅工程与证据；D04 完整成本/Q/谱系前像仍 OPEN）。** D 报告 [science/U1_R_UNIFIED/FORMATION_AUDIT.md](science/U1_R_UNIFIED/FORMATION_AUDIT.md) 绑定候选形成提交 `6aba104a`（审计 HEAD `d33c8bf2`）：`FORMATION_SHA256SUMS` 17 文件 + 6 raw 解压核对 23/23 OK；默认 `u1r.step` 未被私有 `formation_trial` 替换且 `verify_unified` 输出与 `result.json` 逐字节一致；40×8 七负臂、3 reserve 臂、revival 19/19、留出 18/19、600 拍集成与 2 例新增首填因果、46 回置及旧回归本地复算吻合；无指定操作/UID/地址保护，无自然运行。**D 结论：PASS（限定 U1-R 形成候选工程与证据复审）**，允许进入 A 侧 D04 完整控制/资源成本精化；D 不签自然运行、公开默认法则替换、9b/10、冻结基座修改或 D04 完整成本/资源/完整 Q 已验收。保留的开放项：128/offer 仅为抽象工程预留，需按固定控制算法逐项计量关系推导/解码/GATE形成/提交资格/冲突排序/Q 合成与 scratch 的最坏上界并对齐固定 `GRANT=53248`（含拒绝/冲突计费与独立 128 边界负控）；完整 Q/消费闭合、独立谱系前像、筛选 JSON 的 component_id 旧输入绑定注记及 HANDOFF 时序预注册事后记录边界保持。A 接受限定 PASS：候选固定不再逐窗手调，下一工作在唯一 `bases/U1-R/src/u1r` 私有路径推进成本精化与独立 D，不提升公开物理、不启动自然运行；9a 有界、9b/10 未过。
 
 

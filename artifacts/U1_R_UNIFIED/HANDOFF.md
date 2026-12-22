@@ -80,3 +80,7 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-22 A · D04 成本精化实际反证：固定 GRANT 下合法最坏例被拒（停止）
 
 实际运行 `python3 -I bases/U1-R/tests/verify_formation_cost.py artifacts/U1_R_UNIFIED/formation_cost_result.json`，见 [成本反证](FORMATION_COST_RESULT.md)。合法 3-LIVE、全零 92 格、unified、token U+0000 边界产生 69 offered（结构上界 C×23），base=45920、fixed=612、compare=9315（读项483+128×69=8832），需求55847 > 固定GRANT 53248，实际 CREDIT_REJECT（cost46532，行=X，无accepted）。去掉128预留需47015<53248；测试内阈值55846/55847分别拒绝/提交，精确隔离128边界。未改GRANT、源码、物理或公开入口。结论：当前成本核算与固定GRANT在全合法域不相容，停止并保留反证；不声称D04完整控制/资源/Q已闭合，不启动自然运行。600/280/默认320旧回归重跑保持。
+
+## 2026-12-22 A · T/rule 位冻结反事实诊断（零自然运行）
+
+实际运行 `verify_t_rule_ablation.py`，见 [诊断报告](T_RULE_ABLATION_RESULT.md) · [JSON](t_rule_ablation_result.json)。在固定 G1 40×8 归档窗口：基线首填签名合计19、LIVE合计10；活跃槽拍377中T变化360、rule变化368。测试专用把输入律输出42..47（T3+rule3）冻结为常数0/1/2后：签名保留0/2/0，丢失19/17/19，新增3/4/4，终态LIVE仍10。结论：动态T/rule位是当前旧首填生产承重结构；不能以“开放进化未成功”直接删/固定它们；也不证明现有6位最优或OEE可达。五问、边界与反证见报告；未改源码/物理/GRANT/自然授权，不构成map新节点/候选验收。

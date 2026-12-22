@@ -1,0 +1,1568 @@
+{
+  "archive_sha256": {
+    "gzip": "4b938e583df5334783964badc241ccb0b234dada79842f7012c4936964fab04c",
+    "raw": "519b0ad2ba027f3aaaaa5a7f233427808ce6cf781aeae931a89763293747fa80"
+  },
+  "baseline": {
+    "active_slot_ticks": 377,
+    "live_sum": 10,
+    "ticks_with_T_change": 360,
+    "ticks_with_rule_change": 368,
+    "window_signature_sum": 19
+  },
+  "boundary": "Fixed archived 40x8 G1 windows; test-only freezing of T/rule bits in memory. Shows current production depends on dynamic T/rule bits; does not prove optimality of the current 6 bits or close open-ended evolution. No candidate/source/physics/GRANT/natural change.",
+  "checks": {
+    "T_and_rule_change_observed": 1,
+    "baseline_live_sum_10": 1,
+    "baseline_repeat_exact": 1,
+    "baseline_signature_sum_19": 1,
+    "freeze0_lost_all_19": true
+  },
+  "decision": "DO_NOT_ADJUST_T_RULE_WITHOUT_TARGETED_COUNTEREXAMPLE",
+  "fixed_inputs": {
+    "fixed_response_to_T_rule_freezing": "input-law output positions 42..47 overwritten with constant v",
+    "note": "Test-only wrapper around frozen physics.widened; no source/GRANT/checkpoint/natural authorization.",
+    "ticks_per_window": 8,
+    "windows": 40
+  },
+  "input_commit": "38577b24f293277aa5e8b9b217251dde58411b5c",
+  "source_identity": {
+    "physics_sha256": "2814b5ae1523ec64feb053beef6c67d6b6bf9040f8ecdeda04dab9e5d999c1ca",
+    "state_sha256": "aa20dec2b941997ad3fd67b4aa14b88fe9a32c3e08f2a459c3900dd8a221e1c9",
+    "transition_sha256": "fde052e5802c4b6ae91d1b385fe8557b4ab693182412fafac5348d9cd0f28a05"
+  },
+  "status": "COUNTERFACTUAL_DIAGNOSTIC_ONLY",
+  "task": "U1_R_UNIFIED/T_RULE_LOAD_BEARING_ABLATION",
+  "variants": {
+    "freeze_T0_R0": {
+      "changed_windows": 20,
+      "freeze_value": 0,
+      "totals": {
+        "base_live_sum": 10,
+        "base_signature_sum": 19,
+        "gained": 3,
+        "kept": 0,
+        "lost": 19,
+        "variant_live_sum": 10,
+        "variant_signature_sum": 3
+      },
+      "windows": [
+        {
+          "base_live": 0,
+          "base_signatures": 1,
+          "gained": 1,
+          "gained_signatures": [
+            [
+              40882,
+              0,
+              2,
+              0,
+              0
+            ]
+          ],
+          "kept": 0,
+          "key": [
+            "store/writer/segments/000000694961-000000695232.jsonl.gz",
+            "unified",
+            694977
+          ],
+          "lost": 1,
+          "lost_signatures": [
+            [
+              40882,
+              0,
+              2,
+              29,
+              0
+            ]
+          ],
+          "variant_live": 0,
+          "variant_signatures": 1
+        },
+        {
+          "base_live": 0,
+          "base_signatures": 1,
+          "gained": 0,
+          "gained_signatures": [],
+          "kept": 0,
+          "key": [
+            "store/writer/segments/000000696321-000000696592.jsonl.gz",
+            "compat",
+            696337
+          ],
+          "lost": 1,
+          "lost_signatures": [
+            [
+              40967,
+              0,
+              2,
+              29,
+              0
+            ]
+          ],
+          "variant_live": 0,
+          "variant_signatures": 0
+        },
+        {
+          "base_live": 0,
+          "base_signatures": 1,
+          "gained": 0,
+          "gained_signatures": [],
+          "kept": 0,
+          "key": [
+            "store/writer/segments/000000696321-000000696592.jsonl.gz",
+            "unified",
+            696337
+          ],
+          "lost": 1,
+          "lost_signatures": [
+            [
+              40967,
+              0,
+              2,
+              29,
+              0
+            ]
+          ],
+          "variant_live": 0,
+          "variant_signatures": 0
+        },
+        {
+          "base_live": 0,
+          "base_signatures": 1,
+          "gained": 0,
+          "gained_signatures": [],
+          "kept": 0,
+          "key": [
+            "store/writer/segments/000000697953-000000698224.jsonl.gz",
+            "compat",
+            697969
+          ],
+          "lost": 1,
+          "lost_signatures": [
+            [
+              41062,
+              0,
+              2,
+              29,
+              0
+            ]
+          ],
+          "variant_live": 0,
+          "variant_signatures": 0
+        },
+        {
+          "base_live": 0,
+          "base_signatures": 2,
+          "gained": 0,
+          "gained_signatures": [],
+          "kept": 0,
+          "key": [
+            "store/writer/segments/000000697953-000000698224.jsonl.gz",
+            "unified",
+            697969
+          ],
+          "lost": 2,
+          "lost_signatures": [
+            [
+              41062,
+              0,
+              2,
+              29,
+              0
+            ],
+            [
+              41064,
+              0,
+              2,
+              0,
+              0
+            ]
+          ],
+          "variant_live": 0,
+          "variant_signatures": 0
+        },
+        {
+          "base_live": 0,
+          "base_signatures": 1,
+          "gained": 0,
+          "gained_signatures": [],
+          "kept": 0,
+          "key": [
+            "store/writer/segments/000000699585-000000699856.jsonl.gz",
+            "compat",
+            699601
+          ],
+          "lost": 1,
+          "lost_signatures": [
+            [
+              41157,
+              0,
+              2,
+              29,
+              0
+            ]
+          ],
+          "variant_live": 0,
+          "variant_signatures": 0
+        },
+        {
+          "base_live": 0,
+          "base_signatures": 1,
+          "gained": 0,
+          "gained_signatures": [],
+          "kept": 0,
+          "key": [
+            "store/writer/segments/000000699585-000000699856.jsonl.gz",
+            "unified",
+            699601
+          ],
+          "lost": 1,
+          "lost_signatures": [
+            [
+              41157,
+              0,
+              2,
+              29,
+              0
+            ]
+          ],
+          "variant_live": 0,
+          "variant_signatures": 0
+        },
+        {
+          "base_live": 0,
+          "base_signatures": 0,
+          "gained": 1,
+          "gained_signatures": [
+            [
+              41172,
+              0,
+              2,
+              29,
+              0
+            ]
+          ],
+          "kept": 0,
+          "key": [
+            "store/writer/segments/000000699857-000000700128.jsonl.gz",
+            "compat",
+            699873
+          ],
+          "lost": 0,
+          "lost_signatures": [],
+          "variant_live": 0,
+          "variant_signatures": 1
+        },
+        {
+          "base_live": 0,
+          "base_signatures": 0,
+          "gained": 1,
+          "gained_signatures": [
+            [
+              41172,
+              0,
+              2,
+              29,
+              0
+            ]
+          ],
+          "kept": 0,
+          "key": [
+            "store/writer/segments/000000699857-000000700128.jsonl.gz",
+            "unified",
+            699873
+          ],
+          "lost": 0,
+          "lost_signatures": [],
+          "variant_live": 0,
+          "variant_signatures": 1
+        },
+        {
+          "base_live": 0,
+          "base_signatures": 1,
+          "gained": 0,
+          "gained_signatures": [],
+          "kept": 0,
+          "key": [
+            "store/writer/segments/000000701761-000000702032.jsonl.gz",
+            "compat",
+            701777
+          ],
+          "lost": 1,
+          "lost_signatures": [
+            [
+              41287,
+              0,
+              2,
+              29,
+              0
+            ]
+          ],
+          "variant_live": 0,
+          "variant_signatures": 0
+        },
+        {
+          "base_live": 0,
+          "base_signatures": 1,
+          "gained": 0,
+          "gained_signatures": [],
+          "kept": 0,
+          "key": [
+            "store/writer/segments/000000701761-000000702032.jsonl.gz",
+            "unified",
+            701777
+          ],
+          "lost": 1,
+          "lost_signatures": [
+            [
+              41287,
+              0,
+              2,
+              29,
+              0
+            ]
+          ],
+          "variant_live": 0,
+          "variant_signatures": 0
+        },
+        {
+          "base_live": 0,
+          "base_signatures": 1,
+          "gained": 0,
+          "gained_signatures": [],
+          "kept": 0,
+          "key": [
+            "store/writer/segments/000000703393-000000703664.jsonl.gz",
+            "compat",
+            703409
+          ],
+          "lost": 1,
+          "lost_signatures": [
+            [
+              41381,
+              0,
+              2,
+              29,
+              0
+            ]
+          ],
+          "variant_live": 0,
+          "variant_signatures": 0
+        },
+        {
+          "base_live": 0,
+          "base_signatures": 1,
+          "gained": 0,
+          "gained_signatures": [],
+          "kept": 0,
+          "key": [
+            "store/writer/segments/000000703393-000000703664.jsonl.gz",
+            "unified",
+            703409
+          ],
+          "lost": 1,
+          "lost_signatures": [
+            [
+              41381,
+              0,
+              2,
+              29,
+              0
+            ]
+          ],
+          "variant_live": 0,
+          "variant_signatures": 0
+        },
+        {
+          "base_live": 0,
+          "base_signatures": 1,
+          "gained": 0,
+          "gained_signatures": [],
+          "kept": 0,
+          "key": [
+            "store/writer/segments/000000704753-000000705024.jsonl.gz",
+            "compat",
+            704769
+          ],
+          "lost": 1,
+          "lost_signatures": [
+            [
+              41464,
+              0,
+              2,
+              29,
+              0
+            ]
+          ],
+          "variant_live": 0,
+          "variant_signatures": 0
+        },
+        {
+          "base_live": 0,
+          "base_signatures": 1,
+          "gained": 0,
+          "gained_signatures": [],
+          "kept": 0,
+          "key": [
+            "store/writer/segments/000000704753-000000705024.jsonl.gz",
+            "unified",
+            704769
+          ],
+          "lost": 1,
+          "lost_signatures": [
+            [
+              41464,
+              0,
+              2,
+              29,
+              0
+            ]
+          ],
+          "variant_live": 0,
+          "variant_signatures": 0
+        },
+        {
+          "base_live": 0,
+          "base_signatures": 1,
+          "gained": 0,
+          "gained_signatures": [],
+          "kept": 0,
+          "key": [
+            "store/writer/segments/000000709105-000000709376.jsonl.gz",
+            "compat",
+            709121
+          ],
+          "lost": 1,
+          "lost_signatures": [
+            [
+              41718,
+              0,
+              2,
+              29,
+              0
+            ]
+          ],
+          "variant_live": 0,
+          "variant_signatures": 0
+        },
+        {
+          "base_live": 0,
+          "base_signatures": 1,
+          "gained": 0,
+          "gained_signatures": [],
+          "kept": 0,
+          "key": [
+            "store/writer/segments/000000709105-000000709376.jsonl.gz",
+            "unified",
+            709121
+          ],
+          "lost": 1,
+          "lost_signatures": [
+            [
+              41718,
+              0,
+              2,
+              29,
+              0
+            ]
+          ],
+          "variant_live": 0,
+          "variant_signatures": 0
+        },
+        {
+          "base_live": 0,
+          "base_signatures": 1,
+          "gained": 0,
+          "gained_signatures": [],
+          "kept": 0,
+          "key": [
+            "store/writer/segments/000000714273-000000714544.jsonl.gz",
+            "compat",
+            714289
+          ],
+          "lost": 1,
+          "lost_signatures": [
+            [
+              42019,
+              0,
+              2,
+              29,
+              0
+            ]
+          ],
+          "variant_live": 0,
+          "variant_signatures": 0
+        },
+        {
+          "base_live": 0,
+          "base_signatures": 1,
+          "gained": 0,
+          "gained_signatures": [],
+          "kept": 0,
+          "key": [
+            "store/writer/segments/000000714273-000000714544.jsonl.gz",
+            "unified",
+            714289
+          ],
+          "lost": 1,
+          "lost_signatures": [
+            [
+              42019,
+              0,
+              2,
+              29,
+              0
+            ]
+          ],
+          "variant_live": 0,
+          "variant_signatures": 0
+        },
+        {
+          "base_live": 1,
+          "base_signatures": 1,
+          "gained": 0,
+          "gained_signatures": [],
+          "kept": 0,
+          "key": [
+            "store/writer/segments/000000005985-000000006256.jsonl.gz",
+            "compat",
+            6001
+          ],
+          "lost": 1,
+          "lost_signatures": [
+            [
+              355,
+              1,
+              1,
+              0,
+              2
+            ]
+          ],
+          "variant_live": 1,
+          "variant_signatures": 0
+        }
+      ]
+    },
+    "freeze_T1_R1": {
+      "changed_windows": 19,
+      "freeze_value": 1,
+      "totals": {
+        "base_live_sum": 10,
+        "base_signature_sum": 19,
+        "gained": 4,
+        "kept": 2,
+        "lost": 17,
+        "variant_live_sum": 10,
+        "variant_signature_sum": 6
+      },
+      "windows": [
+        {
+          "base_live": 0,
+          "base_signatures": 1,
+          "gained": 1,
+          "gained_signatures": [
+            [
+              40882,
+              0,
+              2,
+              0,
+              0
+            ]
+          ],
+          "kept": 0,
+          "key": [
+            "store/writer/segments/000000694961-000000695232.jsonl.gz",
+            "unified",
+            694977
+          ],
+          "lost": 1,
+          "lost_signatures": [
+            [
+              40882,
+              0,
+              2,
+              29,
+              0
+            ]
+          ],
+          "variant_live": 0,
+          "variant_signatures": 1
+        },
+        {
+          "base_live": 0,
+          "base_signatures": 0,
+          "gained": 1,
+          "gained_signatures": [
+            [
+              40946,
+              0,
+              2,
+              29,
+              0
+            ]
+          ],
+          "kept": 0,
+          "key": [
+            "store/writer/segments/000000696049-000000696320.jsonl.gz",
+            "compat",
+            696065
+          ],
+          "lost": 0,
+          "lost_signatures": [],
+          "variant_live": 0,
+          "variant_signatures": 1
+        },
+        {
+          "base_live": 0,
+          "base_signatures": 0,
+          "gained": 1,
+          "gained_signatures": [
+            [
+              40946,
+              0,
+              2,
+              29,
+              0
+            ]
+          ],
+          "kept": 0,
+          "key": [
+            "store/writer/segments/000000696049-000000696320.jsonl.gz",
+            "unified",
+            696065
+          ],
+          "lost": 0,
+          "lost_signatures": [],
+          "variant_live": 0,
+          "variant_signatures": 1
+        },
+        {
+          "base_live": 0,
+          "base_signatures": 1,
+          "gained": 0,
+          "gained_signatures": [],
+          "kept": 0,
+          "key": [
+            "store/writer/segments/000000696321-000000696592.jsonl.gz",
+            "compat",
+            696337
+          ],
+          "lost": 1,
+          "lost_signatures": [
+            [
+              40967,
+              0,
+              2,
+              29,
+              0
+            ]
+          ],
+          "variant_live": 0,
+          "variant_signatures": 0
+        },
+        {
+          "base_live": 0,
+          "base_signatures": 1,
+          "gained": 0,
+          "gained_signatures": [],
+          "kept": 0,
+          "key": [
+            "store/writer/segments/000000696321-000000696592.jsonl.gz",
+            "unified",
+            696337
+          ],
+          "lost": 1,
+          "lost_signatures": [
+            [
+              40967,
+              0,
+              2,
+              29,
+              0
+            ]
+          ],
+          "variant_live": 0,
+          "variant_signatures": 0
+        },
+        {
+          "base_live": 0,
+          "base_signatures": 1,
+          "gained": 0,
+          "gained_signatures": [],
+          "kept": 0,
+          "key": [
+            "store/writer/segments/000000697953-000000698224.jsonl.gz",
+            "compat",
+            697969
+          ],
+          "lost": 1,
+          "lost_signatures": [
+            [
+              41062,
+              0,
+              2,
+              29,
+              0
+            ]
+          ],
+          "variant_live": 0,
+          "variant_signatures": 0
+        },
+        {
+          "base_live": 0,
+          "base_signatures": 2,
+          "gained": 0,
+          "gained_signatures": [],
+          "kept": 0,
+          "key": [
+            "store/writer/segments/000000697953-000000698224.jsonl.gz",
+            "unified",
+            697969
+          ],
+          "lost": 2,
+          "lost_signatures": [
+            [
+              41062,
+              0,
+              2,
+              29,
+              0
+            ],
+            [
+              41064,
+              0,
+              2,
+              0,
+              0
+            ]
+          ],
+          "variant_live": 0,
+          "variant_signatures": 0
+        },
+        {
+          "base_live": 0,
+          "base_signatures": 1,
+          "gained": 0,
+          "gained_signatures": [],
+          "kept": 0,
+          "key": [
+            "store/writer/segments/000000699585-000000699856.jsonl.gz",
+            "compat",
+            699601
+          ],
+          "lost": 1,
+          "lost_signatures": [
+            [
+              41157,
+              0,
+              2,
+              29,
+              0
+            ]
+          ],
+          "variant_live": 0,
+          "variant_signatures": 0
+        },
+        {
+          "base_live": 0,
+          "base_signatures": 1,
+          "gained": 0,
+          "gained_signatures": [],
+          "kept": 0,
+          "key": [
+            "store/writer/segments/000000699585-000000699856.jsonl.gz",
+            "unified",
+            699601
+          ],
+          "lost": 1,
+          "lost_signatures": [
+            [
+              41157,
+              0,
+              2,
+              29,
+              0
+            ]
+          ],
+          "variant_live": 0,
+          "variant_signatures": 0
+        },
+        {
+          "base_live": 0,
+          "base_signatures": 1,
+          "gained": 0,
+          "gained_signatures": [],
+          "kept": 0,
+          "key": [
+            "store/writer/segments/000000703393-000000703664.jsonl.gz",
+            "compat",
+            703409
+          ],
+          "lost": 1,
+          "lost_signatures": [
+            [
+              41381,
+              0,
+              2,
+              29,
+              0
+            ]
+          ],
+          "variant_live": 0,
+          "variant_signatures": 0
+        },
+        {
+          "base_live": 0,
+          "base_signatures": 1,
+          "gained": 0,
+          "gained_signatures": [],
+          "kept": 0,
+          "key": [
+            "store/writer/segments/000000703393-000000703664.jsonl.gz",
+            "unified",
+            703409
+          ],
+          "lost": 1,
+          "lost_signatures": [
+            [
+              41381,
+              0,
+              2,
+              29,
+              0
+            ]
+          ],
+          "variant_live": 0,
+          "variant_signatures": 0
+        },
+        {
+          "base_live": 0,
+          "base_signatures": 1,
+          "gained": 0,
+          "gained_signatures": [],
+          "kept": 0,
+          "key": [
+            "store/writer/segments/000000704753-000000705024.jsonl.gz",
+            "compat",
+            704769
+          ],
+          "lost": 1,
+          "lost_signatures": [
+            [
+              41464,
+              0,
+              2,
+              29,
+              0
+            ]
+          ],
+          "variant_live": 0,
+          "variant_signatures": 0
+        },
+        {
+          "base_live": 0,
+          "base_signatures": 1,
+          "gained": 0,
+          "gained_signatures": [],
+          "kept": 0,
+          "key": [
+            "store/writer/segments/000000704753-000000705024.jsonl.gz",
+            "unified",
+            704769
+          ],
+          "lost": 1,
+          "lost_signatures": [
+            [
+              41464,
+              0,
+              2,
+              29,
+              0
+            ]
+          ],
+          "variant_live": 0,
+          "variant_signatures": 0
+        },
+        {
+          "base_live": 0,
+          "base_signatures": 1,
+          "gained": 0,
+          "gained_signatures": [],
+          "kept": 0,
+          "key": [
+            "store/writer/segments/000000709105-000000709376.jsonl.gz",
+            "compat",
+            709121
+          ],
+          "lost": 1,
+          "lost_signatures": [
+            [
+              41718,
+              0,
+              2,
+              29,
+              0
+            ]
+          ],
+          "variant_live": 0,
+          "variant_signatures": 0
+        },
+        {
+          "base_live": 0,
+          "base_signatures": 1,
+          "gained": 0,
+          "gained_signatures": [],
+          "kept": 0,
+          "key": [
+            "store/writer/segments/000000709105-000000709376.jsonl.gz",
+            "unified",
+            709121
+          ],
+          "lost": 1,
+          "lost_signatures": [
+            [
+              41718,
+              0,
+              2,
+              29,
+              0
+            ]
+          ],
+          "variant_live": 0,
+          "variant_signatures": 0
+        },
+        {
+          "base_live": 0,
+          "base_signatures": 1,
+          "gained": 0,
+          "gained_signatures": [],
+          "kept": 0,
+          "key": [
+            "store/writer/segments/000000714273-000000714544.jsonl.gz",
+            "compat",
+            714289
+          ],
+          "lost": 1,
+          "lost_signatures": [
+            [
+              42019,
+              0,
+              2,
+              29,
+              0
+            ]
+          ],
+          "variant_live": 0,
+          "variant_signatures": 0
+        },
+        {
+          "base_live": 0,
+          "base_signatures": 1,
+          "gained": 0,
+          "gained_signatures": [],
+          "kept": 0,
+          "key": [
+            "store/writer/segments/000000714273-000000714544.jsonl.gz",
+            "unified",
+            714289
+          ],
+          "lost": 1,
+          "lost_signatures": [
+            [
+              42019,
+              0,
+              2,
+              29,
+              0
+            ]
+          ],
+          "variant_live": 0,
+          "variant_signatures": 0
+        },
+        {
+          "base_live": 1,
+          "base_signatures": 1,
+          "gained": 0,
+          "gained_signatures": [],
+          "kept": 0,
+          "key": [
+            "store/writer/segments/000000005985-000000006256.jsonl.gz",
+            "compat",
+            6001
+          ],
+          "lost": 1,
+          "lost_signatures": [
+            [
+              355,
+              1,
+              1,
+              0,
+              2
+            ]
+          ],
+          "variant_live": 1,
+          "variant_signatures": 0
+        },
+        {
+          "base_live": 0,
+          "base_signatures": 0,
+          "gained": 1,
+          "gained_signatures": [
+            [
+              356,
+              1,
+              1,
+              1,
+              2
+            ]
+          ],
+          "kept": 0,
+          "key": [
+            "store/writer/segments/000000005985-000000006256.jsonl.gz",
+            "unified",
+            6001
+          ],
+          "lost": 0,
+          "lost_signatures": [],
+          "variant_live": 0,
+          "variant_signatures": 1
+        }
+      ]
+    },
+    "freeze_T2_R2": {
+      "changed_windows": 21,
+      "freeze_value": 2,
+      "totals": {
+        "base_live_sum": 10,
+        "base_signature_sum": 19,
+        "gained": 4,
+        "kept": 0,
+        "lost": 19,
+        "variant_live_sum": 10,
+        "variant_signature_sum": 4
+      },
+      "windows": [
+        {
+          "base_live": 0,
+          "base_signatures": 1,
+          "gained": 1,
+          "gained_signatures": [
+            [
+              40882,
+              0,
+              2,
+              0,
+              0
+            ]
+          ],
+          "kept": 0,
+          "key": [
+            "store/writer/segments/000000694961-000000695232.jsonl.gz",
+            "unified",
+            694977
+          ],
+          "lost": 1,
+          "lost_signatures": [
+            [
+              40882,
+              0,
+              2,
+              29,
+              0
+            ]
+          ],
+          "variant_live": 0,
+          "variant_signatures": 1
+        },
+        {
+          "base_live": 0,
+          "base_signatures": 1,
+          "gained": 0,
+          "gained_signatures": [],
+          "kept": 0,
+          "key": [
+            "store/writer/segments/000000696321-000000696592.jsonl.gz",
+            "compat",
+            696337
+          ],
+          "lost": 1,
+          "lost_signatures": [
+            [
+              40967,
+              0,
+              2,
+              29,
+              0
+            ]
+          ],
+          "variant_live": 0,
+          "variant_signatures": 0
+        },
+        {
+          "base_live": 0,
+          "base_signatures": 1,
+          "gained": 0,
+          "gained_signatures": [],
+          "kept": 0,
+          "key": [
+            "store/writer/segments/000000696321-000000696592.jsonl.gz",
+            "unified",
+            696337
+          ],
+          "lost": 1,
+          "lost_signatures": [
+            [
+              40967,
+              0,
+              2,
+              29,
+              0
+            ]
+          ],
+          "variant_live": 0,
+          "variant_signatures": 0
+        },
+        {
+          "base_live": 0,
+          "base_signatures": 1,
+          "gained": 0,
+          "gained_signatures": [],
+          "kept": 0,
+          "key": [
+            "store/writer/segments/000000697953-000000698224.jsonl.gz",
+            "compat",
+            697969
+          ],
+          "lost": 1,
+          "lost_signatures": [
+            [
+              41062,
+              0,
+              2,
+              29,
+              0
+            ]
+          ],
+          "variant_live": 0,
+          "variant_signatures": 0
+        },
+        {
+          "base_live": 0,
+          "base_signatures": 2,
+          "gained": 0,
+          "gained_signatures": [],
+          "kept": 0,
+          "key": [
+            "store/writer/segments/000000697953-000000698224.jsonl.gz",
+            "unified",
+            697969
+          ],
+          "lost": 2,
+          "lost_signatures": [
+            [
+              41062,
+              0,
+              2,
+              29,
+              0
+            ],
+            [
+              41064,
+              0,
+              2,
+              0,
+              0
+            ]
+          ],
+          "variant_live": 0,
+          "variant_signatures": 0
+        },
+        {
+          "base_live": 0,
+          "base_signatures": 1,
+          "gained": 0,
+          "gained_signatures": [],
+          "kept": 0,
+          "key": [
+            "store/writer/segments/000000699585-000000699856.jsonl.gz",
+            "compat",
+            699601
+          ],
+          "lost": 1,
+          "lost_signatures": [
+            [
+              41157,
+              0,
+              2,
+              29,
+              0
+            ]
+          ],
+          "variant_live": 0,
+          "variant_signatures": 0
+        },
+        {
+          "base_live": 0,
+          "base_signatures": 1,
+          "gained": 0,
+          "gained_signatures": [],
+          "kept": 0,
+          "key": [
+            "store/writer/segments/000000699585-000000699856.jsonl.gz",
+            "unified",
+            699601
+          ],
+          "lost": 1,
+          "lost_signatures": [
+            [
+              41157,
+              0,
+              2,
+              29,
+              0
+            ]
+          ],
+          "variant_live": 0,
+          "variant_signatures": 0
+        },
+        {
+          "base_live": 0,
+          "base_signatures": 1,
+          "gained": 0,
+          "gained_signatures": [],
+          "kept": 0,
+          "key": [
+            "store/writer/segments/000000701761-000000702032.jsonl.gz",
+            "compat",
+            701777
+          ],
+          "lost": 1,
+          "lost_signatures": [
+            [
+              41287,
+              0,
+              2,
+              29,
+              0
+            ]
+          ],
+          "variant_live": 0,
+          "variant_signatures": 0
+        },
+        {
+          "base_live": 0,
+          "base_signatures": 1,
+          "gained": 0,
+          "gained_signatures": [],
+          "kept": 0,
+          "key": [
+            "store/writer/segments/000000701761-000000702032.jsonl.gz",
+            "unified",
+            701777
+          ],
+          "lost": 1,
+          "lost_signatures": [
+            [
+              41287,
+              0,
+              2,
+              29,
+              0
+            ]
+          ],
+          "variant_live": 0,
+          "variant_signatures": 0
+        },
+        {
+          "base_live": 0,
+          "base_signatures": 1,
+          "gained": 0,
+          "gained_signatures": [],
+          "kept": 0,
+          "key": [
+            "store/writer/segments/000000703393-000000703664.jsonl.gz",
+            "compat",
+            703409
+          ],
+          "lost": 1,
+          "lost_signatures": [
+            [
+              41381,
+              0,
+              2,
+              29,
+              0
+            ]
+          ],
+          "variant_live": 0,
+          "variant_signatures": 0
+        },
+        {
+          "base_live": 0,
+          "base_signatures": 1,
+          "gained": 0,
+          "gained_signatures": [],
+          "kept": 0,
+          "key": [
+            "store/writer/segments/000000703393-000000703664.jsonl.gz",
+            "unified",
+            703409
+          ],
+          "lost": 1,
+          "lost_signatures": [
+            [
+              41381,
+              0,
+              2,
+              29,
+              0
+            ]
+          ],
+          "variant_live": 0,
+          "variant_signatures": 0
+        },
+        {
+          "base_live": 0,
+          "base_signatures": 1,
+          "gained": 0,
+          "gained_signatures": [],
+          "kept": 0,
+          "key": [
+            "store/writer/segments/000000704753-000000705024.jsonl.gz",
+            "compat",
+            704769
+          ],
+          "lost": 1,
+          "lost_signatures": [
+            [
+              41464,
+              0,
+              2,
+              29,
+              0
+            ]
+          ],
+          "variant_live": 0,
+          "variant_signatures": 0
+        },
+        {
+          "base_live": 0,
+          "base_signatures": 1,
+          "gained": 0,
+          "gained_signatures": [],
+          "kept": 0,
+          "key": [
+            "store/writer/segments/000000704753-000000705024.jsonl.gz",
+            "unified",
+            704769
+          ],
+          "lost": 1,
+          "lost_signatures": [
+            [
+              41464,
+              0,
+              2,
+              29,
+              0
+            ]
+          ],
+          "variant_live": 0,
+          "variant_signatures": 0
+        },
+        {
+          "base_live": 0,
+          "base_signatures": 0,
+          "gained": 1,
+          "gained_signatures": [
+            [
+              41586,
+              0,
+              2,
+              29,
+              0
+            ]
+          ],
+          "kept": 0,
+          "key": [
+            "store/writer/segments/000000706929-000000707200.jsonl.gz",
+            "compat",
+            706945
+          ],
+          "lost": 0,
+          "lost_signatures": [],
+          "variant_live": 0,
+          "variant_signatures": 1
+        },
+        {
+          "base_live": 0,
+          "base_signatures": 0,
+          "gained": 1,
+          "gained_signatures": [
+            [
+              41586,
+              0,
+              2,
+              29,
+              0
+            ]
+          ],
+          "kept": 0,
+          "key": [
+            "store/writer/segments/000000706929-000000707200.jsonl.gz",
+            "unified",
+            706945
+          ],
+          "lost": 0,
+          "lost_signatures": [],
+          "variant_live": 0,
+          "variant_signatures": 1
+        },
+        {
+          "base_live": 0,
+          "base_signatures": 1,
+          "gained": 0,
+          "gained_signatures": [],
+          "kept": 0,
+          "key": [
+            "store/writer/segments/000000709105-000000709376.jsonl.gz",
+            "compat",
+            709121
+          ],
+          "lost": 1,
+          "lost_signatures": [
+            [
+              41718,
+              0,
+              2,
+              29,
+              0
+            ]
+          ],
+          "variant_live": 0,
+          "variant_signatures": 0
+        },
+        {
+          "base_live": 0,
+          "base_signatures": 1,
+          "gained": 0,
+          "gained_signatures": [],
+          "kept": 0,
+          "key": [
+            "store/writer/segments/000000709105-000000709376.jsonl.gz",
+            "unified",
+            709121
+          ],
+          "lost": 1,
+          "lost_signatures": [
+            [
+              41718,
+              0,
+              2,
+              29,
+              0
+            ]
+          ],
+          "variant_live": 0,
+          "variant_signatures": 0
+        },
+        {
+          "base_live": 0,
+          "base_signatures": 1,
+          "gained": 0,
+          "gained_signatures": [],
+          "kept": 0,
+          "key": [
+            "store/writer/segments/000000714273-000000714544.jsonl.gz",
+            "compat",
+            714289
+          ],
+          "lost": 1,
+          "lost_signatures": [
+            [
+              42019,
+              0,
+              2,
+              29,
+              0
+            ]
+          ],
+          "variant_live": 0,
+          "variant_signatures": 0
+        },
+        {
+          "base_live": 0,
+          "base_signatures": 1,
+          "gained": 0,
+          "gained_signatures": [],
+          "kept": 0,
+          "key": [
+            "store/writer/segments/000000714273-000000714544.jsonl.gz",
+            "unified",
+            714289
+          ],
+          "lost": 1,
+          "lost_signatures": [
+            [
+              42019,
+              0,
+              2,
+              29,
+              0
+            ]
+          ],
+          "variant_live": 0,
+          "variant_signatures": 0
+        },
+        {
+          "base_live": 1,
+          "base_signatures": 1,
+          "gained": 0,
+          "gained_signatures": [],
+          "kept": 0,
+          "key": [
+            "store/writer/segments/000000005985-000000006256.jsonl.gz",
+            "compat",
+            6001
+          ],
+          "lost": 1,
+          "lost_signatures": [
+            [
+              355,
+              1,
+              1,
+              0,
+              2
+            ]
+          ],
+          "variant_live": 1,
+          "variant_signatures": 0
+        },
+        {
+          "base_live": 0,
+          "base_signatures": 0,
+          "gained": 1,
+          "gained_signatures": [
+            [
+              2248,
+              2,
+              1,
+              1,
+              0
+            ]
+          ],
+          "kept": 0,
+          "key": [
+            "store/writer/segments/000000038081-000000038352.jsonl.gz",
+            "unified",
+            38097
+          ],
+          "lost": 0,
+          "lost_signatures": [],
+          "variant_live": 0,
+          "variant_signatures": 1
+        }
+      ]
+    }
+  }
+}

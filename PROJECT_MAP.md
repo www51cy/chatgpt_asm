@@ -1,6 +1,6 @@
-# ASM 项目科研推演网络（PROJECT_MAP · 审阅草稿 v0.2）
+# ASM 项目科研推演网络（PROJECT_MAP · 已审阅 v0.2）
 
-> **对象契约**：类型=科研推演导航（审阅草稿）；初衷=保持从初衷到当前的发展逻辑；职责=根问题、重大节点、E/D/I/N 关系与逻辑断点；边界=不记录日常流水、不替代 CURRENT 裁决或原始证据；维护/验收见 [GOVERNANCE.md](GOVERNANCE.md#root-object-contract)。
+> **对象契约**：类型=科研推演导航（已审阅）；初衷=保持从初衷到当前的发展逻辑；职责=根问题、重大节点、E/D/I/N 关系与逻辑断点；边界=不记录日常流水、不替代 CURRENT 裁决或原始证据；维护/验收见 [GOVERNANCE.md](GOVERNANCE.md#root-object-contract)。
 
 > 科学初衷 → 问题展开 → 证据/反证 → 构造约束 → 实际继承 → 后继问题。
 >
@@ -20,7 +20,10 @@
 
 ## 0.1 可机器检查的节点和边登记
 
-<!-- MAP_META: version=0.2; status=DRAFT; owner=A; snapshot=43ea7d92955b08b186c6642116537ce26c48cb1e -->
+<!-- MAP_META: version=0.2; status=ACCEPTED; owner=A; snapshot=43ea7d92955b08b186c6642116537ce26c48cb1e -->
+<!-- MAP_ACCEPTANCE_A: [A 验收裁决](decisions/GOV_PROJECT_MAP_ACCEPTANCE.md) -->
+<!-- MAP_ACCEPTANCE_D: [D 最终验收复审](science/PROJECT_GOVERNANCE/FINAL_ACCEPTANCE_REAUDIT_2.md) -->
+<!-- MAP_ACCEPTANCE_HANDOFF: [冷启动接续与地图维护演练](science/PROJECT_GOVERNANCE/COLD_START_TEST.md) -->
 
 本地图唯一版本基线为 MAP_META 中的 snapshot（编制时的完整仓库 commit）；上文历史出处仅说明原稿来源，不参与版本判定。
 

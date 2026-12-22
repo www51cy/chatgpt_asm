@@ -2,6 +2,8 @@
 
 **2026-12-22 A 入口状态** 本页是系统详细设计目录导航；最新实际状态、开放项与任务以 [CURRENT](../CURRENT.md) 为准。下面保留 2026-12-15 起的目录与历史裁决记录，其中“最新裁决/CI暂停”等为当时状态，不再作为当前状态；当前自动验证见 `.github/workflows/engineering-verify.yml`。
 
+**U1 下次迭代约束与最小单元谱系（2026-12-21 形成，2026-12-22 恢复至 main）**：[U1 下次迭代原则](U1_NEXT_ITERATION_PRINCIPLES.md) · [最小单元到 92 格谱系](MINIMAL_UNIT_TO_92.md) · [最小单元参考快照](../bases/MINIMAL_UNIT/PROVENANCE.md)。92 格/48+44/PC/三槽/TTL/243 容量为版本化工程结构；下次迭代保留原则，不修改冻结 U1，不启动新运行。
+
 **2026-12-15 A 历史裁决** [D独立增量审查](../science/D04_ARCHITECTURE/REVIEW_SYSTEM_INCREMENT.md)三项设计阻断解除，接受be71a85f及38件绑定的限定设计。[D09交付1](../artifacts/D09_DELIVERY1/README.md)已实施合成工程回归，243槽1217单元字节一致，原始根零推进。下一交付I-04/05独立权威及恢复，I1/I2未整体通过。CI暂停，未授权自然实验，9a有界，9b/10未通过。以下旧状态以本条为准。
 
 **2026-12-15 A 前轮历史裁决** [整体设计三项修订及增量复审](SYSTEM_REVISION_RECHECK.md) · [生效文件](D08_SYSTEM_REVISION.json)。a5f23f3d经理复算通过已知反例，来源缺证OPEN且0轮，Q+排除预置待封存控制，观察确认与恢复共用守卫。268a4482及6afba19e不变。D独立增量签批待，整体暂不冻结，D09正式实施和自然运行未授权，CI暂停，9a有界。以下旧状态说明以本次修订为准。

@@ -1,5 +1,7 @@
 # ASM 项目科研推演网络（PROJECT_MAP · 审阅草稿 v0.1）
 
+> **对象契约**：类型=科研推演导航（审阅草稿）；初衷=保持从初衷到当前的发展逻辑；职责=根问题、重大节点、E/D/I/N 关系与逻辑断点；边界=不记录日常流水、不替代 CURRENT 裁决或原始证据；维护/验收见 [GOVERNANCE.md](GOVERNANCE.md)。
+
 > 科学初衷 → 问题展开 → 证据/反证 → 构造约束 → 实际继承 → 后继问题。
 >
 > 整理日期：2026-12-22。证据快照：[main@84c5542960dedba9e1a873968984fcb8bd06f2a0](https://github.com/www51cy/chatgpt_asm/tree/84c5542960dedba9e1a873968984fcb8bd06f2a0)。这是派生导航，不是新的章程、科研裁决、运行协议或机器科学验收。唯一当前裁决仍为 [CURRENT](CURRENT.md)，遵循 [CHARTER](CHARTER.md)、[AGENTS](AGENTS.md)、[GOVERNANCE](GOVERNANCE.md)；旧文件的历史状态不得覆盖最新裁决。

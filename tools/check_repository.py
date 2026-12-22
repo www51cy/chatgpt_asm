@@ -18,7 +18,7 @@ ENTRY = ["README.md", "CHARTER.md", "AGENTS.md", "CURRENT.md", "GOVERNANCE.md", 
 ACTIVE_DOCS = [
     "README.md", "AGENTS.md", "CHARTER.md", "CURRENT.md", "GOVERNANCE.md",
     "engineering/README.md", "science/README.md", "bases/README.md",
-    "decisions/README.md", "tools/README.md", "artifacts/README.md", "tools/schemas/README.md",
+    "decisions/README.md", "tools/README.md", "artifacts/README.md", "tools/schemas/README.md", "PROJECT_MAP.md",
 ]
 LINK_RE = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
 
@@ -155,6 +155,33 @@ def check_root_hygiene():
     return errors
 
 
+ROOT_OBJECT_DOCS = ["README.md", "CHARTER.md", "AGENTS.md", "GOVERNANCE.md", "CURRENT.md", "PROJECT_MAP.md"]
+
+
+def check_root_object_contracts():
+    errors = []
+    gov = (ROOT / "GOVERNANCE.md").read_text(errors="ignore")
+    if "## 0. 根对象契约" not in gov:
+        errors.append("GOVERNANCE.md missing root object contract section")
+    for term in ("初衷", "职责", "边界", "维护", "验收"):
+        if term not in gov:
+            errors.append(f"GOVERNANCE.md root object contract missing term: {term}")
+    for name in ROOT_OBJECT_DOCS:
+        p = ROOT / name
+        if not p.exists():
+            errors.append(f"missing root object document: {name}")
+            continue
+        head = p.read_text(errors="ignore")[:4000]
+        if "> **对象契约**：类型=" not in head:
+            errors.append(f"missing object contract header: {name}")
+        if "GOVERNANCE.md" not in head:
+            errors.append(f"object contract does not link GOVERNANCE.md: {name}")
+    cur = (ROOT / "CURRENT.md").read_text(errors="ignore")
+    if "<!-- CURRENT_STATE_BEGIN -->" not in cur:
+        errors.append("CURRENT.md missing CURRENT_STATE_BEGIN marker")
+    return errors
+
+
 def check_payload_manifest_scope():
     base = ROOT / "artifacts/D09_M5_ORIGIN128/root_payload"
     manifest = base / "SHA256SUMS"
@@ -217,6 +244,7 @@ def main():
         "payload_manifest_scope": check_payload_manifest_scope(),
         "dead_workflow_references": check_dead_workflow_references(),
         "schemas": check_schemas(),
+        "root_object_contracts": check_root_object_contracts(),
     }
     errors = [e for errs in checks.values() for e in errs]
     print("repository governance checks:")

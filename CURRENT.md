@@ -1,11 +1,13 @@
 # ASM 科研总路线与累积知识（CURRENT）
 
+> **对象契约**：类型=当前状态视图；初衷=保证科研连续接续；职责=当前坐标、活跃任务、阻塞与下一步；边界=不复制完整历史、原始证据或长报告；维护/验收见 [GOVERNANCE.md](GOVERNANCE.md)。
+
 
 > **写入规则**
 > - 新记录写在规则下方最顶部，最新在上；规则区上方不得写入任务内容。
 > - 每条只写当前有效状态、关键裁决、证据链接与下一步；详细报告放对应任务目录。
 > - 旧版本由 Git 提交保存，不在此维护历史卷；规则区修改单独提交。
-> - 查看所有任务：当前活跃任务看本页顶部；按 [artifacts/README.md](artifacts/README.md) → [science/README.md](science/README.md) → `decisions/` → `git log -- CURRENT.md` 的入口查找任务记录；具体任务目录查看 `HANDOFF.md` / `RESULT.md` / `AUDIT.md`。
+> - 查看所有任务：当前活跃任务看本页顶部；按 [PROJECT_MAP.md](PROJECT_MAP.md) → [artifacts/README.md](artifacts/README.md) → [science/README.md](science/README.md) → `decisions/` → `git log -- CURRENT.md` 的入口查找任务记录；具体任务目录查看 `HANDOFF.md` / `RESULT.md` / `AUDIT.md`。
 
 <!-- CURRENT_STATE_BEGIN -->
 

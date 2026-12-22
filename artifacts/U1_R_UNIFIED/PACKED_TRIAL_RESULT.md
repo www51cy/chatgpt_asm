@@ -2,8 +2,8 @@
 
 - **状态**：`EQUIVALENCE_ONLY_NO_NEW_CAPABILITY / OPTIMIZATION_ROUTE_STOPPED`
 - **日期**：2026-12-22
-- **实现**：[packed_trial.py](../../bases/U1-R/src/u1r/packed_trial.py)（SHA256 `0118c133…a9551`）；[验证脚本](../../bases/U1-R/tests/verify_packed_trial.py)（`e1822c96…40cdd`）
-- **实际结果**：`artifacts/U1_R_UNIFIED/packed_trial_result.json`（SHA256 `67760e26…df3e`）
+- **实现**：[packed_trial.py](../../bases/U1-R/src/u1r/packed_trial.py)（SHA256 `0118c133…a9551`）；[验证脚本](../../bases/U1-R/tests/verify_packed_trial.py)（`dee44f12…75127`）
+- **实际结果**：`artifacts/U1_R_UNIFIED/packed_trial_result.json`（SHA256 `5a8bb258…eca2`）
 - **边界**：仅在唯一 `u1r` 私有模块中运行；未改公开 `u1r.step`、冻结基座、旧证据、GRANT=53248 或自然授权；零自然运行。
 
 ## 五问（§58）
@@ -18,7 +18,7 @@
 
 - 运行 `python3 -B -I bases/U1-R/tests/verify_packed_trial.py artifacts/U1_R_UNIFIED/packed_trial_result.json`：exit 0。
 - `checks`：`default_exact=320`、`formation_exact=600`、`reverse_restore=920`、`fixed_grant_69_credit_reject=1`、`default_public_unchanged=1`。
-- 单步最大值（私有前向统计）：`prepare_offers=70`、`prepare_derive_calls=92`、`prepare_alloc_reused=18`、`prepare_logical_writes=1084`；`compose_relations=62`、`compose_logical_requests=1082`、`compose_requests=636`、`compose_request_read_checks=1506`、`compose_accepted_requests=230`、`compose_conflict_fields=8`、`compose_word_loads=2356`、`compose_word_stores=858`、`compose_cross_word_field_loads=12`、`compose_cross_word_field_stores=24`、`compose_word_clear_stores=56`、`compose_word_cleanup_stores=56`。这些是私有访问计数，不是 D04 完整费用/scratch 上界。
+- 单步最大值（私有前向统计，正逆两向逐项相同）：`prepare_offers=35`、`prepare_derive_calls=46`、`prepare_alloc_reused=9`、`prepare_logical_writes=542`；`compose_relations=31`、`compose_logical_requests=541`、`compose_requests=318`、`compose_request_read_checks=753`、`compose_accepted_requests=115`、`compose_conflict_fields=4`、`compose_word_loads=1178`、`compose_word_stores=429`、`compose_cross_word_field_loads=6`、`compose_cross_word_field_stores=12`、`compose_word_clear_stores=28`、`compose_word_cleanup_stores=28`。这些是私有访问计数，不是 D04 完整费用/scratch 上界。
 - 固定 GRANT 69-offer 边界：`offered=69`、`status=CREDIT_REJECT`、`cost=46532`、剩余信用 6716；128/offer 预留和 GRANT 均未改变。
 - 旧回归：`verify_formation_integration.py` → `LIMITED_HOLDOUT_PASS`（screen/holdout 与 600 拍 checks 保持）；`verify_expression_holdout.py` → `LIMITED_HOLDOUT_PASS`（旧 18 首填、live 增量保持）；`verify_single_engine.py` → `BOUNDED_SINGLE_ENGINE_PASS`（默认 320 拍）。
 

@@ -39,19 +39,20 @@ def main(out):
             w = root(rs)
             items = []
             for ref in rs:
-                stats = {}
+                fstats, rstats = {}, {}
                 base, event = replay_ref(w, trial)
                 assert st.enc(event) == st.enc({k: ref[k] for k in event})
-                n, e = replay_cand(w, trial, stats=stats)
-                rn, re = replay_cand(w, trial, True, stats=stats)
+                n, e = replay_cand(w, trial, stats=fstats)
+                rn, re = replay_cand(w, trial, True, stats=rstats)
                 assert (n, e) == (base, event) == (rn, re)
+                assert fstats == rstats
                 assert u1r.World.restore(n.checkpoint()) == n
                 checks[label + '_exact'] += 1
                 checks['reverse_restore'] += 1
-                for k, v in stats.items():
+                for k, v in fstats.items():
                     maxima[k] = max(maxima[k], v)
                 items.append({'tick': e['tick'], 'event_sha256': hashlib.sha256(st.enc(e)).hexdigest(),
-                              'stats': stats})
+                              'stats_forward': fstats, 'stats_reverse': rstats})
                 w = n
             records.append({'label': label, 'key': key, 'records': items})
     # Worst-case legal boundary with fixed GRANT remains credit-reject.

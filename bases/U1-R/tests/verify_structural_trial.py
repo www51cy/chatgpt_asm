@@ -56,25 +56,36 @@ def main(out):
     import random
     rng = random.Random(20261223)
     law_checks = 0
+    law_candidate_differences = 0
     for _ in range(256):
         cells = tuple(rng.randrange(3) for _ in range(48))
         tok = rng.randrange(0x110000)
         if 0xd800 <= tok <= 0xdfff:
             tok = 0x41
-        assert stc.baseline_widened(cells, tok) == __import__('u1r.physics', fromlist=['widened']).widened(cells, tok)
+        base = stc.baseline_widened(cells, tok)
+        assert base == __import__('u1r.physics', fromlist=['widened']).widened(cells, tok)
+        if base != stc.candidate_widened(cells, tok):
+            law_candidate_differences += 1
         law_checks += 1
     g, gz, gr = archive('G1')
     f, fz, fr = formation_groups()
     checks = collections.Counter()
     totals = collections.defaultdict(collections.Counter)
+    dedup = collections.defaultdict(lambda: {'baseline': set(), 'candidate': set()})
+    ordinary_formation = collections.Counter()
+    ordinary_formation_windows = []
     divergence = []
     windows = []
     for label, groups, trial in [('default', g, False), ('formation', f, True)]:
         for key, rs in groups.items():
             bw = cw = root(rs)
-            bs = set(); cs = set(); neq = 0; rfail = 0
+            ow = root(rs) if label == 'formation' else None
+            bs = set(); cs = set(); osig = set(); neq = 0; rfail = 0
             first = None
             for ref in rs:
+                if ow is not None:
+                    ow, o_event = u1r.step(ow)
+                    osig |= sig(o_event)
                 b_after, b_event = ref_step(bw, trial)
                 c_after, c_event = cand_step(cw, trial)
                 cr_after, cr_event = cand_step(cw, trial, True)
@@ -100,6 +111,24 @@ def main(out):
             t['different_event_ticks'] += neq
             t['baseline_live'] += sum(r[st.S] == 2 for r in bw.base.rows)
             t['candidate_live'] += sum(r[st.S] == 2 for r in cw.base.rows)
+            dedup[label]['baseline'] |= bs
+            dedup[label]['candidate'] |= cs
+            ordinary_kept = ordinary_lost = ordinary_gained = None
+            if ow is not None:
+                ordinary_formation['windows'] += 1
+                ordinary_formation['baseline_signatures'] += len(osig)
+                ordinary_formation['candidate_signatures'] += len(cs)
+                ordinary_kept = len(osig & cs)
+                ordinary_lost = len(osig - cs)
+                ordinary_gained = len(cs - osig)
+                ordinary_formation['kept'] += ordinary_kept
+                ordinary_formation['lost'] += ordinary_lost
+                ordinary_formation['gained'] += ordinary_gained
+                ordinary_formation['baseline_live'] += sum(r[st.S] == 2 for r in ow.base.rows)
+                ordinary_formation_windows.append({'label': label, 'key': list(key),
+                    'ordinary_baseline_signatures': len(osig),
+                    'candidate_signatures': len(cs), 'kept': ordinary_kept,
+                    'lost': ordinary_lost, 'gained': ordinary_gained})
             if neq:
                 divergence.append(first)
             windows.append({'label': label, 'key': list(key), 'baseline_signatures': len(bs),
@@ -108,23 +137,51 @@ def main(out):
                             'gained': sorted(list(x) for x in cs - bs),
                             'different_event_ticks': neq,
                             'baseline_live': sum(r[st.S] == 2 for r in bw.base.rows),
-                            'candidate_live': sum(r[st.S] == 2 for r in cw.base.rows)})
-    # aggregate old capabilities
+                            'candidate_live': sum(r[st.S] == 2 for r in cw.base.rows),
+                            **({} if ow is None else {
+                                'ordinary_baseline_signatures': len(osig),
+                                'vs_ordinary_kept': ordinary_kept,
+                                'vs_ordinary_lost': ordinary_lost,
+                                'vs_ordinary_gained': ordinary_gained})})
+    # aggregate old capabilities: per-window summed unique signatures, plus 920-tick dedup
     base_lost = sum(v['lost'] for v in totals.values())
     base_kept = sum(v['kept'] for v in totals.values())
     base_sig = sum(v['baseline_signatures'] for v in totals.values())
+    dedup_summary = {}
+    all_base = set(); all_cand = set()
+    for label in ('default', 'formation'):
+        b = dedup[label]['baseline']; c = dedup[label]['candidate']
+        all_base |= b; all_cand |= c
+        dedup_summary[label] = {
+            'baseline': len(b), 'candidate': len(c),
+            'kept': len(b & c), 'lost': len(b - c), 'gained': len(c - b)}
+    dedup_summary['all_920'] = {
+        'baseline': len(all_base), 'candidate': len(all_cand),
+        'kept': len(all_base & all_cand), 'lost': len(all_base - all_cand),
+        'gained': len(all_cand - all_base)}
     status = 'REJECTED_OLD_CAPABILITY_LOSS' if base_lost else (
         'EQUIVALENCE_ONLY' if not any(v['different_event_ticks'] for v in totals.values()) else 'STRUCTURAL_DIFF')
     result = {
-        'schema': 'u1r-structural-trial-v1',
+        'schema': 'u1r-structural-trial-v2',
         'candidate': stc.VERSION,
         'status': status,
         'checks': dict(checks),
         'law_baseline_checks': law_checks,
+        'law_candidate_differences': law_candidate_differences,
+        'signature_counting': ('summary and old_signature_total/kept/lost are per-window '
+                               'sums of window-unique signatures; profiles/windows may repeat '
+                               'the same physical signature. deduplicated is the 920-tick union.'),
         'summary': {k: dict(v) for k, v in totals.items()},
         'old_signature_total': base_sig,
         'kept': base_kept,
         'lost': base_lost,
+        'deduplicated': dedup_summary,
+        'formation_protocol': {
+            'archived_reference_stream': 'formation_trial=True (formation reference stream)',
+            'archived_reference_baseline_signatures': totals['formation']['baseline_signatures'],
+            'ordinary_baseline': dict(ordinary_formation),
+            'ordinary_windows': ordinary_formation_windows,
+        },
         'divergence_samples': divergence[:20],
         'windows': windows,
         'source_sha256': {

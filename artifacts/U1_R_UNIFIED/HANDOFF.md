@@ -136,4 +136,9 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 
 ## 2026-12-22 A · 结构反演候选 SR-01：直接规则继承被旧能力反证拒绝
 
-[D 审计复算](PACKED_TRIAL_REAUDIT.md)已闭合统一候选统计条件。依目标进入有界结构候选：私有 [structural_trial.py](../../bases/U1-R/src/u1r/structural_trial.py) 仅改变 48-law 的 rule donor 复制条件（原 `snap[i][0]==0` 条件改为 donor 存在即复制；保持 92 格/公开入口/GRANT/冻结原件不变），见 [STRUCTURAL_TRIAL_RESULT.md](STRUCTURAL_TRIAL_RESULT.md)、JSON。实际固定 G1 320 + formation 600：baseline law 与 physics.widened 256 例一致；候选旧首填签名58→保留13/丢失45（default 18/19、formation27/39丢失），事件差 285/320+520/600，LIVE 无改善（10→10，23→23）；候选自身逆序/恢复 920/920。结论：拒绝 SR-01，不进入下一构造，不改公开/冻结物理；后继结构反演须保留旧能力或明确代价，不得以改变 law 复制度冒充阳性。
+[D 审计复算](../../science/U1_R_UNIFIED/PACKED_TRIAL_REAUDIT.md)已闭合统一候选统计条件。依目标进入有界结构候选：私有 [structural_trial.py](../../bases/U1-R/src/u1r/structural_trial.py) 仅改变 48-law 的 rule donor 复制条件（原 `snap[i][0]==0` 条件改为 donor 存在即复制；保持 92 格/公开入口/GRANT/冻结原件不变），见 [STRUCTURAL_TRIAL_RESULT.md](STRUCTURAL_TRIAL_RESULT.md)、JSON。实际固定 G1 320 + formation 600：baseline law 与 physics.widened 256 例一致；候选旧首填签名58→保留13/丢失45（default 18/19、formation27/39丢失），事件差 285/320+520/600，LIVE 无改善（10→10，23→23）；候选自身逆序/恢复 920/920。结论：拒绝 SR-01，不进入下一构造，不改公开/冻结物理；后继结构反演须保留旧能力或明确代价，不得以改变 law 复制度冒充阳性。
+
+
+## 2026-12-23 A · SR-01 D 条件审计及统计口径修正（零重跑新物理）
+
+[D 独立审计](../../science/U1_R_UNIFIED/STRUCTURAL_TRIAL_AUDIT.md)绑定 `3c9d5873`：核心复算与拒绝成立，CONDITIONAL PASS（限定），要求三项报告/JSON 口径修正——formation 39 是 `formation_trial=True` 参考流（公开普通基线 37）；58/13/45 为按窗口累计实例（920 拍去重 24→11，kept10/lost14/gained1）；候选 law 差异实为 113/256（原 138 无保存来源）。本次已更新验证器在相同固定种子与归档根上记录 law 差异、去重统计、formation 普通/参考双口径，结果 JSON 升为 `u1r-structural-trial-v2`，报告按窗口累计与去重分开表述；不改私法 law、候选行为、公开入口、GRANT/冻结物理或自然授权，零新自然运行。待新的 D 增量复核闭合条件。

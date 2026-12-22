@@ -12,7 +12,7 @@
 <!-- CURRENT_STATE_BEGIN -->
 <!-- CURRENT_MAP_NODE: U10 -->
 
-**2026-12-22 A · 结构反演 SR-01 直接规则继承：旧能力丢失反证拒绝（零自然运行）。** [实现](bases/U1-R/src/u1r/structural_trial.py) · [验证](bases/U1-R/tests/verify_structural_trial.py) · [结果](artifacts/U1_R_UNIFIED/STRUCTURAL_TRIAL_RESULT.md)。在唯一 u1r 私有模块把 rule 复制条件改为 donor 存在即复制；baseline law 256例与 physics.widened 一致；固定 G1+formation 920拍：旧首填签名58保留13/丢失45（default丢18、formation丢27），事件差异285/320、520/600，LIVE无改善；候选自身正逆/恢复920/920。拒绝 SR-01 作为下一候选，未改公开入口/GRANT/冻结物理/自然授权；后继结构反演须保留旧能力或明示代价。
+**2026-12-22 A · 结构反演 SR-01 直接规则继承：旧能力丢失反证拒绝（零自然运行）。** [实现](bases/U1-R/src/u1r/structural_trial.py) · [验证](bases/U1-R/tests/verify_structural_trial.py) · [结果](artifacts/U1_R_UNIFIED/STRUCTURAL_TRIAL_RESULT.md) · [D初次审计](science/U1_R_UNIFIED/STRUCTURAL_TRIAL_AUDIT.md)。在唯一 u1r 私有模块把 rule 复制条件改为 donor 存在即复制；baseline law 256例与 physics.widened 一致，候选law差异113/256；固定 G1+formation 920拍：按窗口累计旧首填签名实例58保留13/丢失45（default丢18/19、formation参考流39丢27），920拍去重并集24→11、kept10/lost14/gained1；事件差异285/320、520/600，各窗口终态LIVE合计无改善（10→10、23→23）；formation参考流39与公布普通基线37分别标明（对普通基线kept11/lost26/gained3）；候选自身正逆/恢复920/920。D绑定3c9d5873给限定CONDITIONAL PASS并要求修正统计口径，本修订保存正确JSON v2待D增量复核。拒绝 SR-01 作为下一候选，未改公开入口/GRANT/冻结物理/自然授权；后继结构反演须保留旧能力或明示代价。
 
 **2026-12-23 A · 接受 PR #8 D 限定审计：packed/word/shared-ALLOC 并入 U10 限定工程证据。** [packed D](science/U1_R_UNIFIED/PACKED_COMPETITION_AUDIT.md) [word D](science/U1_R_UNIFIED/WORD_COMPETITION_AUDIT.md) [shared D](science/U1_R_UNIFIED/SHARED_ALLOC_AUDIT.md)：packed 条件已由 b66d5125 删除无依据的 128/159 两数值并复核；word 28×64 有限表、920 事件、69 CREDIT_REJECT；shared ALLOC 920 事件/4×4压力/域内等价经D独立复核。A按 U10 限定工程证据接收并合入 main（6b134e22），不签自然运行、不签92格/D04完整成本/Q/独立前像闭合，不改公开入口/GRANT/冻结物理。
 

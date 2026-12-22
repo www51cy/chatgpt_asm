@@ -94,3 +94,12 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 5. 失败：跨窗移除失去旧能力即拒绝相应过滤；未改善统一LIVE也拒绝作为能力发展候选。若反例/无差异，仅保留结构事实及下一问题，不按结果重新挑窗，不调格数/GRANT/TTL、不改冻结物理或授权。执行脚本 [verify_layout_seams.py](../../bases/U1-R/tests/verify_layout_seams.py)，输出固定原始逐拍gzip、结果及哈希。D 独立待审。
 
 **实际裁决**：[LAYOUT_SEAMS_RESULT.md](LAYOUT_SEAMS_RESULT.md)。五臂均未改善统一LIVE，44窗排除丢失旧首填，经40881竞争→40882供址链追溯。停止过滤候选。保留当前U10、冻结物理及原有授权；进一步结构反演必须能够保持动态绑定和实际竞争贡献，不能从格数出发直接改物理。D独立待审。
+
+## 2026-12-22 A · D限定验收与结构反演第二项：有界竞争表示
+
+接受[独立D](../../science/U1_R_UNIFIED/LAYOUT_SEAMS_AUDIT.md)绑定9a1828e3的限定PASS。PR#7合并53f8302ac356f64e4cd6d45abd4c3308285b9789，不接受过滤候选；compat半数窗口本来不扫描40/44；gzip跨版本容器头不同但解压哈希一致。五问预注册：
+1. 40881→40882证明未提交异值请求也承担跨拍生产因果。因此不能只保存提交的写，必须表示全部激活请求的同字段竞争。U10合法69-offer费用反证仍在，不尝试删除材料或请求以省资源。
+2. 继承U1-R真实字段布局、合法Q、G1 320拍归档、formation 600拍归档及原SHA、固定GRANT/ROM与既有形成资格；D04 2048位工作区为目标约束，不改变公开物理。
+3. 新构造：每字段两个标签位 EMPTY/SINGLE/CONFLICT/ACCEPTED 与一个按真实字段宽度的单值。第一遍全请求聚合，异值饱和冲突，第二遍在全部冲突已知后才按关系整体/formation permit提交标记，第三遍按已接受标签发布一次；无set值集合及第二写并集表。实际U1-R每槽383值位+204标签位，C=3总1761位；不将host排序、offer存储、控制、Q、访问微动作或原子发布算作已闭合scratch/费用。仅证明逻辑payload界。
+4. 固定试验：公开默认320及既有formation screen+holdout 600，全部原事件逐字段等同、逆序与完整恢复共920；不再搜新前像。原合法69-offer CREDIT_REJECT必须保持；仅额外在其固定前关系快照上做纯组合all/none permit压力测试，非机器提交，逐项与原compose等同。通过仅接受可计算竞争表示待D，并保留37旧+2新增工程签名，不声称新自然机制/费用闭合。
+5. 任何旧事件/形成/逆序/恢复/压力比较失败即拒绝，不修改原物理或预算、不得按地址调参。成功也不自动消除128/offer，下一步才检验派生/存储/遍历与发布真实微动作；不发自然授权。脚本 [verify_packed_competition.py](../../bases/U1-R/tests/verify_packed_competition.py)。

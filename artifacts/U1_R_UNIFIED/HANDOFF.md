@@ -129,3 +129,7 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 5. 失败则拒绝该精化、保留反证；成功也只接受有限工程继承，不能推出92格最优或 OEE、真实全工作区或固定成本闭合。不得删除预留、提升公开入口或启动自然运行；D 独立复核后考虑将多个有效结构综合成候选。当前 U10/9a 有界，9b/10 未证。
 
 **实际裁决**：[SHARED_ALLOC_RESULT.md](SHARED_ALLOC_RESULT.md)。920归档正逆全等，16压力和1异值负控通过；双LIVE字加载10510→852，但归档仅302125→297962。保留全部关系、原信用拒绝、GRANT和128/offer；未闭合全费用、Q、scratch。待D，不自动并main。下一步从真实全局机器增量出发判断是否综合共享作用表示，避免仅局部优化。
+
+## 2026-12-22 A · 统一私有候选实算：等价但无新能力，优化路线停止
+
+在“接受固定字表 D 限定验收；共享 ALLOC 作用预注册”与 D [共享ALLOC审计](../../science/U1_R_UNIFIED/SHARED_ALLOC_AUDIT.md) 后实际运行 `python3 -B -I bases/U1-R/tests/verify_packed_trial.py artifacts/U1_R_UNIFIED/packed_trial_result.json`，见 [PACKED_TRIAL_RESULT.md](PACKED_TRIAL_RESULT.md) 与 JSON。私有模块 `u1r/packed_trial.py` 组合 shared ALLOC、28×64 位字表、逐关系派生/激活/permit/冲突排序/原子合成/legal Q/检查点恢复：320 默认 +600 formation 事件逐字段精确，920 逆序/恢复，69 offer 固定 GRANT 仍 CREDIT_REJECT（46532，余6716）。旧600/280/320回归保持。结论：只等价、无真实整机能力增量；成本反例未解除；停止单点优化路线并保留反证，不改变公开入口、GRANT、冻结物理或自然授权；后继只能另行版本化结构反演候选。

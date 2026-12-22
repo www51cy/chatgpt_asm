@@ -1,0 +1,3130 @@
+{
+  "arms": {
+    "baseline": [],
+    "both_seams": [
+      40,
+      44
+    ],
+    "ordinary_control": [
+      0,
+      4
+    ],
+    "seam40": [
+      40
+    ],
+    "seam44": [
+      44
+    ]
+  },
+  "baseline_seams": {
+    "accepted_40_HALT": 4,
+    "accepted_40_READ": 1,
+    "accepted_40_WRITE": 1,
+    "accepted_44_HALT": 3,
+    "accepted_44_SET0": 1,
+    "accepted_44_WRITE": 3,
+    "activated_40_HALT": 4,
+    "activated_40_LOAD": 3,
+    "activated_40_NEXT0": 1,
+    "activated_40_READ": 1,
+    "activated_40_WRITE": 1,
+    "activated_44_HALT": 3,
+    "activated_44_LOAD": 1,
+    "activated_44_READ": 2,
+    "activated_44_SET0": 2,
+    "activated_44_WRITE": 3,
+    "firstfill_producer_44": 1,
+    "offered_40_ALLOC": 6,
+    "offered_40_HALT": 4,
+    "offered_40_LOAD": 3,
+    "offered_40_NEXT0": 1,
+    "offered_40_READ": 1,
+    "offered_40_WRITE": 1,
+    "offered_44_ALLOC": 1,
+    "offered_44_HALT": 3,
+    "offered_44_LOAD": 1,
+    "offered_44_READ": 2,
+    "offered_44_SET0": 2,
+    "offered_44_WRITE": 3
+  },
+  "checks": {
+    "baseline_event_exact": 320,
+    "matched_same_input_offer_cost": 1280,
+    "trajectory_reverse_restore": 1600
+  },
+  "direct": {
+    "both_seams": {
+      "conflict_changed": 4,
+      "gained_firstfill": 0,
+      "live_delta": 0,
+      "lost_firstfill": 0,
+      "state_changed": 4,
+      "ticks": 320
+    },
+    "ordinary_control": {
+      "conflict_changed": 2,
+      "gained_firstfill": 0,
+      "live_delta": 0,
+      "lost_firstfill": 0,
+      "state_changed": 5,
+      "ticks": 320
+    },
+    "seam40": {
+      "conflict_changed": 2,
+      "gained_firstfill": 0,
+      "live_delta": 0,
+      "lost_firstfill": 0,
+      "state_changed": 2,
+      "ticks": 320
+    },
+    "seam44": {
+      "conflict_changed": 2,
+      "gained_firstfill": 0,
+      "live_delta": 0,
+      "lost_firstfill": 0,
+      "state_changed": 1,
+      "ticks": 320
+    }
+  },
+  "input_commit": "9025b4f90772007716a74ec19e2545eff14414da",
+  "raw_sha256": {
+    "baseline": {
+      "gzip": "eb33d8a31ffff9d0b6ace42eab0cae4f9f5db678b50908f60a5ea49f5a84034e",
+      "plain": "53bd590df1f1ee9af0f2d18ca61ee45f752d90a7a1b339da7f362a2b1430a7e5"
+    },
+    "both_seams": {
+      "gzip": "ea93413230533d277bc3d01e8615050afd66b4b3ec319d8347f12704b052078a",
+      "plain": "47a7dba979fc74e8b084369f6e00af98260a4635295fbde21cbd9d2122c70b75"
+    },
+    "ordinary_control": {
+      "gzip": "b759d764ff6acbf82cee3a91695804efb95365e3dc16b6135a2c63aa0fb25cb1",
+      "plain": "9381d884fddafd87ca8e7c63b8388d80f66308558d526bc6a1d296c1ab45635f"
+    },
+    "seam40": {
+      "gzip": "6a875463ea66c1410e9eaf1db8238171b1ccd6aa95b9a076244a453815597756",
+      "plain": "993bcb3c2bb04fe95c1c78229fcae5af62b061d411d09378f656936a987d8418"
+    },
+    "seam44": {
+      "gzip": "e01bc964758b070ecebb08fb6e07bc2e52762b6873739573874abd246e382951",
+      "plain": "03030c64091205223cd390d67ffdaa0d3dd1988d64f4014521d1ae52d15ae7a9"
+    }
+  },
+  "schema": "layout-seams-v1",
+  "source_gzip_sha256": "4b938e583df5334783964badc241ccb0b234dada79842f7012c4936964fab04c",
+  "source_raw_sha256": "519b0ad2ba027f3aaaaa5a7f233427808ce6cf781aeae931a89763293747fa80",
+  "summary": {
+    "baseline": {
+      "base_signatures": 19,
+      "end_live": 10,
+      "gained": 0,
+      "kept": 19,
+      "lost": 0,
+      "unified_live": 0
+    },
+    "both_seams": {
+      "base_signatures": 19,
+      "end_live": 10,
+      "gained": 1,
+      "kept": 18,
+      "lost": 1,
+      "unified_live": 0
+    },
+    "ordinary_control": {
+      "base_signatures": 19,
+      "end_live": 10,
+      "gained": 0,
+      "kept": 19,
+      "lost": 0,
+      "unified_live": 0
+    },
+    "seam40": {
+      "base_signatures": 19,
+      "end_live": 10,
+      "gained": 0,
+      "kept": 19,
+      "lost": 0,
+      "unified_live": 0
+    },
+    "seam44": {
+      "base_signatures": 19,
+      "end_live": 10,
+      "gained": 1,
+      "kept": 18,
+      "lost": 1,
+      "unified_live": 0
+    }
+  },
+  "windows": {
+    "store/writer/segments/000000005985-000000006256.jsonl.gz|compat|6001": {
+      "baseline": {
+        "end_live": 1,
+        "gained": [],
+        "kept": [
+          [
+            355,
+            1,
+            1,
+            0,
+            2
+          ]
+        ],
+        "lost": [],
+        "matched": {},
+        "old_live": 1,
+        "terminal": "4796ab0089691cfdfd2f0e644fe0d3b4278ab278b3d3c943050139026f782863"
+      },
+      "both_seams": {
+        "end_live": 1,
+        "gained": [],
+        "kept": [
+          [
+            355,
+            1,
+            1,
+            0,
+            2
+          ]
+        ],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 1,
+        "terminal": "4796ab0089691cfdfd2f0e644fe0d3b4278ab278b3d3c943050139026f782863"
+      },
+      "ordinary_control": {
+        "end_live": 1,
+        "gained": [],
+        "kept": [
+          [
+            355,
+            1,
+            1,
+            0,
+            2
+          ]
+        ],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 1,
+        "terminal": "4796ab0089691cfdfd2f0e644fe0d3b4278ab278b3d3c943050139026f782863"
+      },
+      "seam40": {
+        "end_live": 1,
+        "gained": [],
+        "kept": [
+          [
+            355,
+            1,
+            1,
+            0,
+            2
+          ]
+        ],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 1,
+        "terminal": "4796ab0089691cfdfd2f0e644fe0d3b4278ab278b3d3c943050139026f782863"
+      },
+      "seam44": {
+        "end_live": 1,
+        "gained": [],
+        "kept": [
+          [
+            355,
+            1,
+            1,
+            0,
+            2
+          ]
+        ],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 1,
+        "terminal": "4796ab0089691cfdfd2f0e644fe0d3b4278ab278b3d3c943050139026f782863"
+      }
+    },
+    "store/writer/segments/000000005985-000000006256.jsonl.gz|unified|6001": {
+      "baseline": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {},
+        "old_live": 0,
+        "terminal": "69f5ac89dc43da49f576054b5594d865e767186b1de4381696ca4b4c8877aeb7"
+      },
+      "both_seams": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "69f5ac89dc43da49f576054b5594d865e767186b1de4381696ca4b4c8877aeb7"
+      },
+      "ordinary_control": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "69f5ac89dc43da49f576054b5594d865e767186b1de4381696ca4b4c8877aeb7"
+      },
+      "seam40": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "69f5ac89dc43da49f576054b5594d865e767186b1de4381696ca4b4c8877aeb7"
+      },
+      "seam44": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "69f5ac89dc43da49f576054b5594d865e767186b1de4381696ca4b4c8877aeb7"
+      }
+    },
+    "store/writer/segments/000000038081-000000038352.jsonl.gz|compat|38097": {
+      "baseline": {
+        "end_live": 2,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {},
+        "old_live": 2,
+        "terminal": "899fec0681e0a95f05856b83cd548e62575df6ac486e720a1aa61494ba6732bf"
+      },
+      "both_seams": {
+        "end_live": 2,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 2,
+        "terminal": "899fec0681e0a95f05856b83cd548e62575df6ac486e720a1aa61494ba6732bf"
+      },
+      "ordinary_control": {
+        "end_live": 2,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 2,
+        "terminal": "899fec0681e0a95f05856b83cd548e62575df6ac486e720a1aa61494ba6732bf"
+      },
+      "seam40": {
+        "end_live": 2,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 2,
+        "terminal": "899fec0681e0a95f05856b83cd548e62575df6ac486e720a1aa61494ba6732bf"
+      },
+      "seam44": {
+        "end_live": 2,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 2,
+        "terminal": "899fec0681e0a95f05856b83cd548e62575df6ac486e720a1aa61494ba6732bf"
+      }
+    },
+    "store/writer/segments/000000038081-000000038352.jsonl.gz|unified|38097": {
+      "baseline": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {},
+        "old_live": 0,
+        "terminal": "40360ee17f1654448ae9b32de8cc817f56e8171953add0ba75eef2c46ee707e1"
+      },
+      "both_seams": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 1
+        },
+        "old_live": 0,
+        "terminal": "d942bc78d064aa92e3827ce651cd95b1b4bb6cc32210fa7df2804422094c4558"
+      },
+      "ordinary_control": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 1
+        },
+        "old_live": 0,
+        "terminal": "8f2324f78e29d709d5bc096ef672939c914c4cfc6e48c2ff449b149012f499c9"
+      },
+      "seam40": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 1
+        },
+        "old_live": 0,
+        "terminal": "d942bc78d064aa92e3827ce651cd95b1b4bb6cc32210fa7df2804422094c4558"
+      },
+      "seam44": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "40360ee17f1654448ae9b32de8cc817f56e8171953add0ba75eef2c46ee707e1"
+      }
+    },
+    "store/writer/segments/000000075073-000000075344.jsonl.gz|compat|75089": {
+      "baseline": {
+        "end_live": 2,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {},
+        "old_live": 2,
+        "terminal": "dbdb0f38ecf8e0e0b6505ddf0db3aba57a439c8d8abc76f1d8dc04a902cc46da"
+      },
+      "both_seams": {
+        "end_live": 2,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 2,
+        "terminal": "dbdb0f38ecf8e0e0b6505ddf0db3aba57a439c8d8abc76f1d8dc04a902cc46da"
+      },
+      "ordinary_control": {
+        "end_live": 2,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 2,
+        "terminal": "dbdb0f38ecf8e0e0b6505ddf0db3aba57a439c8d8abc76f1d8dc04a902cc46da"
+      },
+      "seam40": {
+        "end_live": 2,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 2,
+        "terminal": "dbdb0f38ecf8e0e0b6505ddf0db3aba57a439c8d8abc76f1d8dc04a902cc46da"
+      },
+      "seam44": {
+        "end_live": 2,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 2,
+        "terminal": "dbdb0f38ecf8e0e0b6505ddf0db3aba57a439c8d8abc76f1d8dc04a902cc46da"
+      }
+    },
+    "store/writer/segments/000000075073-000000075344.jsonl.gz|unified|75089": {
+      "baseline": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {},
+        "old_live": 0,
+        "terminal": "50b33a11b0073e424060a692ddb30d646dfa9b24bf5eb010848370b7a5fa8687"
+      },
+      "both_seams": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "50b33a11b0073e424060a692ddb30d646dfa9b24bf5eb010848370b7a5fa8687"
+      },
+      "ordinary_control": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 1
+        },
+        "old_live": 0,
+        "terminal": "f13f80271eb4448217c0d59c58866a87f2c9f5b4308c044a1fc0c212a258dcdf"
+      },
+      "seam40": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "50b33a11b0073e424060a692ddb30d646dfa9b24bf5eb010848370b7a5fa8687"
+      },
+      "seam44": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "50b33a11b0073e424060a692ddb30d646dfa9b24bf5eb010848370b7a5fa8687"
+      }
+    },
+    "store/writer/segments/000000075617-000000075888.jsonl.gz|compat|75633": {
+      "baseline": {
+        "end_live": 2,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {},
+        "old_live": 2,
+        "terminal": "6f44ad1e5e528e6e21871ad8a960695fae12e3deb3321f56725c2a28e2fae969"
+      },
+      "both_seams": {
+        "end_live": 2,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 2,
+        "terminal": "6f44ad1e5e528e6e21871ad8a960695fae12e3deb3321f56725c2a28e2fae969"
+      },
+      "ordinary_control": {
+        "end_live": 2,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 2,
+        "terminal": "6f44ad1e5e528e6e21871ad8a960695fae12e3deb3321f56725c2a28e2fae969"
+      },
+      "seam40": {
+        "end_live": 2,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 2,
+        "terminal": "6f44ad1e5e528e6e21871ad8a960695fae12e3deb3321f56725c2a28e2fae969"
+      },
+      "seam44": {
+        "end_live": 2,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 2,
+        "terminal": "6f44ad1e5e528e6e21871ad8a960695fae12e3deb3321f56725c2a28e2fae969"
+      }
+    },
+    "store/writer/segments/000000075617-000000075888.jsonl.gz|unified|75633": {
+      "baseline": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {},
+        "old_live": 0,
+        "terminal": "e39696482d412e40e03da480385bd29df6b236e2730b9ea53dda4bd44a36b68b"
+      },
+      "both_seams": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "e39696482d412e40e03da480385bd29df6b236e2730b9ea53dda4bd44a36b68b"
+      },
+      "ordinary_control": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "e39696482d412e40e03da480385bd29df6b236e2730b9ea53dda4bd44a36b68b"
+      },
+      "seam40": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "e39696482d412e40e03da480385bd29df6b236e2730b9ea53dda4bd44a36b68b"
+      },
+      "seam44": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "e39696482d412e40e03da480385bd29df6b236e2730b9ea53dda4bd44a36b68b"
+      }
+    },
+    "store/writer/segments/000000076433-000000076704.jsonl.gz|compat|76449": {
+      "baseline": {
+        "end_live": 2,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {},
+        "old_live": 2,
+        "terminal": "7822ff5dea1de0c072bbaac3edbd24ba530992311f809ecc860d5a26504ff0ab"
+      },
+      "both_seams": {
+        "end_live": 2,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 2,
+        "terminal": "7822ff5dea1de0c072bbaac3edbd24ba530992311f809ecc860d5a26504ff0ab"
+      },
+      "ordinary_control": {
+        "end_live": 2,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 2,
+        "terminal": "7822ff5dea1de0c072bbaac3edbd24ba530992311f809ecc860d5a26504ff0ab"
+      },
+      "seam40": {
+        "end_live": 2,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 2,
+        "terminal": "7822ff5dea1de0c072bbaac3edbd24ba530992311f809ecc860d5a26504ff0ab"
+      },
+      "seam44": {
+        "end_live": 2,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 2,
+        "terminal": "7822ff5dea1de0c072bbaac3edbd24ba530992311f809ecc860d5a26504ff0ab"
+      }
+    },
+    "store/writer/segments/000000076433-000000076704.jsonl.gz|unified|76449": {
+      "baseline": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {},
+        "old_live": 0,
+        "terminal": "48e4738eee3b16051089547dea3248b93e5894ed00076a73927ee3a12c815d49"
+      },
+      "both_seams": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "48e4738eee3b16051089547dea3248b93e5894ed00076a73927ee3a12c815d49"
+      },
+      "ordinary_control": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 1
+        },
+        "old_live": 0,
+        "terminal": "970bc417eccbb37a8ff226c7370da92e0ea1f42f1f875d91c1fabb40357be453"
+      },
+      "seam40": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "48e4738eee3b16051089547dea3248b93e5894ed00076a73927ee3a12c815d49"
+      },
+      "seam44": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "48e4738eee3b16051089547dea3248b93e5894ed00076a73927ee3a12c815d49"
+      }
+    },
+    "store/writer/segments/000000694961-000000695232.jsonl.gz|compat|694977": {
+      "baseline": {
+        "end_live": 1,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {},
+        "old_live": 1,
+        "terminal": "2f8ed6effbbc314ec88b4d8174e71d70a271b5a13efe67d7ca74f6b7062e8bb2"
+      },
+      "both_seams": {
+        "end_live": 1,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 1,
+        "terminal": "2f8ed6effbbc314ec88b4d8174e71d70a271b5a13efe67d7ca74f6b7062e8bb2"
+      },
+      "ordinary_control": {
+        "end_live": 1,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 1,
+        "terminal": "2f8ed6effbbc314ec88b4d8174e71d70a271b5a13efe67d7ca74f6b7062e8bb2"
+      },
+      "seam40": {
+        "end_live": 1,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 1,
+        "terminal": "2f8ed6effbbc314ec88b4d8174e71d70a271b5a13efe67d7ca74f6b7062e8bb2"
+      },
+      "seam44": {
+        "end_live": 1,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 1,
+        "terminal": "2f8ed6effbbc314ec88b4d8174e71d70a271b5a13efe67d7ca74f6b7062e8bb2"
+      }
+    },
+    "store/writer/segments/000000694961-000000695232.jsonl.gz|unified|694977": {
+      "baseline": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            40882,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {},
+        "old_live": 0,
+        "terminal": "899a1767a9d1cd2168b5b72ac3acd0e0775594572cd730cc7bbc30b4d21f1278"
+      },
+      "both_seams": {
+        "end_live": 0,
+        "gained": [
+          [
+            40882,
+            0,
+            2,
+            0,
+            0
+          ]
+        ],
+        "kept": [],
+        "lost": [
+          [
+            40882,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "matched": {
+          "matched_state_changed": 1
+        },
+        "old_live": 0,
+        "terminal": "edab428c8193113b2e008ea641aba1d1a066508ee706b3988bb4a293322ea293"
+      },
+      "ordinary_control": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            40882,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "899a1767a9d1cd2168b5b72ac3acd0e0775594572cd730cc7bbc30b4d21f1278"
+      },
+      "seam40": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            40882,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "899a1767a9d1cd2168b5b72ac3acd0e0775594572cd730cc7bbc30b4d21f1278"
+      },
+      "seam44": {
+        "end_live": 0,
+        "gained": [
+          [
+            40882,
+            0,
+            2,
+            0,
+            0
+          ]
+        ],
+        "kept": [],
+        "lost": [
+          [
+            40882,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "matched": {
+          "matched_state_changed": 1
+        },
+        "old_live": 0,
+        "terminal": "edab428c8193113b2e008ea641aba1d1a066508ee706b3988bb4a293322ea293"
+      }
+    },
+    "store/writer/segments/000000696049-000000696320.jsonl.gz|compat|696065": {
+      "baseline": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {},
+        "old_live": 0,
+        "terminal": "4ac0ede3e5bbfdd8dbb53c4b9b3deee1927d071aa15a3c767888ce8c688a31dd"
+      },
+      "both_seams": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "4ac0ede3e5bbfdd8dbb53c4b9b3deee1927d071aa15a3c767888ce8c688a31dd"
+      },
+      "ordinary_control": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "4ac0ede3e5bbfdd8dbb53c4b9b3deee1927d071aa15a3c767888ce8c688a31dd"
+      },
+      "seam40": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "4ac0ede3e5bbfdd8dbb53c4b9b3deee1927d071aa15a3c767888ce8c688a31dd"
+      },
+      "seam44": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "4ac0ede3e5bbfdd8dbb53c4b9b3deee1927d071aa15a3c767888ce8c688a31dd"
+      }
+    },
+    "store/writer/segments/000000696049-000000696320.jsonl.gz|unified|696065": {
+      "baseline": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {},
+        "old_live": 0,
+        "terminal": "fee27dae398c21e467a320c1e34dc3ec3930c66c65f682a1c4f16ad7b44ff1ed"
+      },
+      "both_seams": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "fee27dae398c21e467a320c1e34dc3ec3930c66c65f682a1c4f16ad7b44ff1ed"
+      },
+      "ordinary_control": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "fee27dae398c21e467a320c1e34dc3ec3930c66c65f682a1c4f16ad7b44ff1ed"
+      },
+      "seam40": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "fee27dae398c21e467a320c1e34dc3ec3930c66c65f682a1c4f16ad7b44ff1ed"
+      },
+      "seam44": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "fee27dae398c21e467a320c1e34dc3ec3930c66c65f682a1c4f16ad7b44ff1ed"
+      }
+    },
+    "store/writer/segments/000000696321-000000696592.jsonl.gz|compat|696337": {
+      "baseline": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            40967,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {},
+        "old_live": 0,
+        "terminal": "3983ab56ba308efea3584045003a385c06134520772e0e33a917258e1694c139"
+      },
+      "both_seams": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            40967,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "3983ab56ba308efea3584045003a385c06134520772e0e33a917258e1694c139"
+      },
+      "ordinary_control": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            40967,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "3983ab56ba308efea3584045003a385c06134520772e0e33a917258e1694c139"
+      },
+      "seam40": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            40967,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "3983ab56ba308efea3584045003a385c06134520772e0e33a917258e1694c139"
+      },
+      "seam44": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            40967,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "3983ab56ba308efea3584045003a385c06134520772e0e33a917258e1694c139"
+      }
+    },
+    "store/writer/segments/000000696321-000000696592.jsonl.gz|unified|696337": {
+      "baseline": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            40967,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {},
+        "old_live": 0,
+        "terminal": "e2ecfb9445c99b4a63be28b362e7cfe9179a0c15d5e86942fbc9db4faa99cb09"
+      },
+      "both_seams": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            40967,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "e2ecfb9445c99b4a63be28b362e7cfe9179a0c15d5e86942fbc9db4faa99cb09"
+      },
+      "ordinary_control": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            40967,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 1
+        },
+        "old_live": 0,
+        "terminal": "6240cd287ca574bca314b1448e56d858a07df81d95ec301011757f76c5d36b7d"
+      },
+      "seam40": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            40967,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "e2ecfb9445c99b4a63be28b362e7cfe9179a0c15d5e86942fbc9db4faa99cb09"
+      },
+      "seam44": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            40967,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "e2ecfb9445c99b4a63be28b362e7cfe9179a0c15d5e86942fbc9db4faa99cb09"
+      }
+    },
+    "store/writer/segments/000000696593-000000696864.jsonl.gz|compat|696609": {
+      "baseline": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {},
+        "old_live": 0,
+        "terminal": "6e173acbf16b5126b1ce779bacfddb1f05e41439cbb87bbbd821d06dd803cc77"
+      },
+      "both_seams": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "6e173acbf16b5126b1ce779bacfddb1f05e41439cbb87bbbd821d06dd803cc77"
+      },
+      "ordinary_control": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "6e173acbf16b5126b1ce779bacfddb1f05e41439cbb87bbbd821d06dd803cc77"
+      },
+      "seam40": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "6e173acbf16b5126b1ce779bacfddb1f05e41439cbb87bbbd821d06dd803cc77"
+      },
+      "seam44": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "6e173acbf16b5126b1ce779bacfddb1f05e41439cbb87bbbd821d06dd803cc77"
+      }
+    },
+    "store/writer/segments/000000696593-000000696864.jsonl.gz|unified|696609": {
+      "baseline": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {},
+        "old_live": 0,
+        "terminal": "3f6d1fd6cab96c05b85602cca0e360f7fb2d8a35e04aeecbbaa27acdd6d21487"
+      },
+      "both_seams": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "3f6d1fd6cab96c05b85602cca0e360f7fb2d8a35e04aeecbbaa27acdd6d21487"
+      },
+      "ordinary_control": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "3f6d1fd6cab96c05b85602cca0e360f7fb2d8a35e04aeecbbaa27acdd6d21487"
+      },
+      "seam40": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "3f6d1fd6cab96c05b85602cca0e360f7fb2d8a35e04aeecbbaa27acdd6d21487"
+      },
+      "seam44": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "3f6d1fd6cab96c05b85602cca0e360f7fb2d8a35e04aeecbbaa27acdd6d21487"
+      }
+    },
+    "store/writer/segments/000000697953-000000698224.jsonl.gz|compat|697969": {
+      "baseline": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            41062,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {},
+        "old_live": 0,
+        "terminal": "b7771364b2e128b0e0e0df15b465f68a4af48a660ea7197f1c862a9b2ff65d78"
+      },
+      "both_seams": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            41062,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "b7771364b2e128b0e0e0df15b465f68a4af48a660ea7197f1c862a9b2ff65d78"
+      },
+      "ordinary_control": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            41062,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "b7771364b2e128b0e0e0df15b465f68a4af48a660ea7197f1c862a9b2ff65d78"
+      },
+      "seam40": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            41062,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "b7771364b2e128b0e0e0df15b465f68a4af48a660ea7197f1c862a9b2ff65d78"
+      },
+      "seam44": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            41062,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "b7771364b2e128b0e0e0df15b465f68a4af48a660ea7197f1c862a9b2ff65d78"
+      }
+    },
+    "store/writer/segments/000000697953-000000698224.jsonl.gz|unified|697969": {
+      "baseline": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            41062,
+            0,
+            2,
+            29,
+            0
+          ],
+          [
+            41064,
+            0,
+            2,
+            0,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {},
+        "old_live": 0,
+        "terminal": "e48493e41876b3b69008e57873515a56bf1a5c085dffcf4d2aa256bad8789509"
+      },
+      "both_seams": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            41062,
+            0,
+            2,
+            29,
+            0
+          ],
+          [
+            41064,
+            0,
+            2,
+            0,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "e48493e41876b3b69008e57873515a56bf1a5c085dffcf4d2aa256bad8789509"
+      },
+      "ordinary_control": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            41062,
+            0,
+            2,
+            29,
+            0
+          ],
+          [
+            41064,
+            0,
+            2,
+            0,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "e48493e41876b3b69008e57873515a56bf1a5c085dffcf4d2aa256bad8789509"
+      },
+      "seam40": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            41062,
+            0,
+            2,
+            29,
+            0
+          ],
+          [
+            41064,
+            0,
+            2,
+            0,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "e48493e41876b3b69008e57873515a56bf1a5c085dffcf4d2aa256bad8789509"
+      },
+      "seam44": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            41062,
+            0,
+            2,
+            29,
+            0
+          ],
+          [
+            41064,
+            0,
+            2,
+            0,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "e48493e41876b3b69008e57873515a56bf1a5c085dffcf4d2aa256bad8789509"
+      }
+    },
+    "store/writer/segments/000000699585-000000699856.jsonl.gz|compat|699601": {
+      "baseline": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            41157,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {},
+        "old_live": 0,
+        "terminal": "3b885f47c93238ba6fbf5f327986a65601f261e5f6e695b9b0ad9b5cf33ecf75"
+      },
+      "both_seams": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            41157,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "3b885f47c93238ba6fbf5f327986a65601f261e5f6e695b9b0ad9b5cf33ecf75"
+      },
+      "ordinary_control": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            41157,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "3b885f47c93238ba6fbf5f327986a65601f261e5f6e695b9b0ad9b5cf33ecf75"
+      },
+      "seam40": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            41157,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "3b885f47c93238ba6fbf5f327986a65601f261e5f6e695b9b0ad9b5cf33ecf75"
+      },
+      "seam44": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            41157,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "3b885f47c93238ba6fbf5f327986a65601f261e5f6e695b9b0ad9b5cf33ecf75"
+      }
+    },
+    "store/writer/segments/000000699585-000000699856.jsonl.gz|unified|699601": {
+      "baseline": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            41157,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {},
+        "old_live": 0,
+        "terminal": "f48809deb0f35f7b17b7e0844c291a4a6207447094dd2faf68fbb24bd2751c6e"
+      },
+      "both_seams": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            41157,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "f48809deb0f35f7b17b7e0844c291a4a6207447094dd2faf68fbb24bd2751c6e"
+      },
+      "ordinary_control": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            41157,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "f48809deb0f35f7b17b7e0844c291a4a6207447094dd2faf68fbb24bd2751c6e"
+      },
+      "seam40": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            41157,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "f48809deb0f35f7b17b7e0844c291a4a6207447094dd2faf68fbb24bd2751c6e"
+      },
+      "seam44": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            41157,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "f48809deb0f35f7b17b7e0844c291a4a6207447094dd2faf68fbb24bd2751c6e"
+      }
+    },
+    "store/writer/segments/000000699857-000000700128.jsonl.gz|compat|699873": {
+      "baseline": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {},
+        "old_live": 0,
+        "terminal": "ca0684a7a93615a6aa23a5786c838b8bf9f1c3c3b4c3df08e11b2cb12b0fabb5"
+      },
+      "both_seams": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "ca0684a7a93615a6aa23a5786c838b8bf9f1c3c3b4c3df08e11b2cb12b0fabb5"
+      },
+      "ordinary_control": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "ca0684a7a93615a6aa23a5786c838b8bf9f1c3c3b4c3df08e11b2cb12b0fabb5"
+      },
+      "seam40": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "ca0684a7a93615a6aa23a5786c838b8bf9f1c3c3b4c3df08e11b2cb12b0fabb5"
+      },
+      "seam44": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "ca0684a7a93615a6aa23a5786c838b8bf9f1c3c3b4c3df08e11b2cb12b0fabb5"
+      }
+    },
+    "store/writer/segments/000000699857-000000700128.jsonl.gz|unified|699873": {
+      "baseline": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {},
+        "old_live": 0,
+        "terminal": "7fc5a01c1bf49f330f71dbc524ed04bade85fd1f17258f263ac032a401dee860"
+      },
+      "both_seams": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "7fc5a01c1bf49f330f71dbc524ed04bade85fd1f17258f263ac032a401dee860"
+      },
+      "ordinary_control": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "7fc5a01c1bf49f330f71dbc524ed04bade85fd1f17258f263ac032a401dee860"
+      },
+      "seam40": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "7fc5a01c1bf49f330f71dbc524ed04bade85fd1f17258f263ac032a401dee860"
+      },
+      "seam44": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "7fc5a01c1bf49f330f71dbc524ed04bade85fd1f17258f263ac032a401dee860"
+      }
+    },
+    "store/writer/segments/000000701761-000000702032.jsonl.gz|compat|701777": {
+      "baseline": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            41287,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {},
+        "old_live": 0,
+        "terminal": "93c2e3181c94b064779fc29b332726d71a61e20cbb90fe298ca62bdbf91f8474"
+      },
+      "both_seams": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            41287,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "93c2e3181c94b064779fc29b332726d71a61e20cbb90fe298ca62bdbf91f8474"
+      },
+      "ordinary_control": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            41287,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "93c2e3181c94b064779fc29b332726d71a61e20cbb90fe298ca62bdbf91f8474"
+      },
+      "seam40": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            41287,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "93c2e3181c94b064779fc29b332726d71a61e20cbb90fe298ca62bdbf91f8474"
+      },
+      "seam44": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            41287,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "93c2e3181c94b064779fc29b332726d71a61e20cbb90fe298ca62bdbf91f8474"
+      }
+    },
+    "store/writer/segments/000000701761-000000702032.jsonl.gz|unified|701777": {
+      "baseline": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            41287,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {},
+        "old_live": 0,
+        "terminal": "098e0e8a7856ec73e1f56241e51d0ab487ee4224ef1936d4fb111e8a6c15c9e8"
+      },
+      "both_seams": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            41287,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 1
+        },
+        "old_live": 0,
+        "terminal": "c6ce79c79a9a879897354d44a47040226b08a74c64cc52e34299b732fdcecf0f"
+      },
+      "ordinary_control": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            41287,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 1
+        },
+        "old_live": 0,
+        "terminal": "e815cf993ce5d46a93e43f1026c80f76079a7c76a12865e5abe44518d457701a"
+      },
+      "seam40": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            41287,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 1
+        },
+        "old_live": 0,
+        "terminal": "c6ce79c79a9a879897354d44a47040226b08a74c64cc52e34299b732fdcecf0f"
+      },
+      "seam44": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            41287,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "098e0e8a7856ec73e1f56241e51d0ab487ee4224ef1936d4fb111e8a6c15c9e8"
+      }
+    },
+    "store/writer/segments/000000703393-000000703664.jsonl.gz|compat|703409": {
+      "baseline": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            41381,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {},
+        "old_live": 0,
+        "terminal": "0c9f0d9107df692a670d08e3a67686717de6e4256a6c54fd700a19a4810a2c1e"
+      },
+      "both_seams": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            41381,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "0c9f0d9107df692a670d08e3a67686717de6e4256a6c54fd700a19a4810a2c1e"
+      },
+      "ordinary_control": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            41381,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "0c9f0d9107df692a670d08e3a67686717de6e4256a6c54fd700a19a4810a2c1e"
+      },
+      "seam40": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            41381,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "0c9f0d9107df692a670d08e3a67686717de6e4256a6c54fd700a19a4810a2c1e"
+      },
+      "seam44": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            41381,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "0c9f0d9107df692a670d08e3a67686717de6e4256a6c54fd700a19a4810a2c1e"
+      }
+    },
+    "store/writer/segments/000000703393-000000703664.jsonl.gz|unified|703409": {
+      "baseline": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            41381,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {},
+        "old_live": 0,
+        "terminal": "bb103b9c493e53555ae326dd75b24129cebbff62a58dbdceff21b0e61ebf4194"
+      },
+      "both_seams": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            41381,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "bb103b9c493e53555ae326dd75b24129cebbff62a58dbdceff21b0e61ebf4194"
+      },
+      "ordinary_control": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            41381,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "bb103b9c493e53555ae326dd75b24129cebbff62a58dbdceff21b0e61ebf4194"
+      },
+      "seam40": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            41381,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "bb103b9c493e53555ae326dd75b24129cebbff62a58dbdceff21b0e61ebf4194"
+      },
+      "seam44": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            41381,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "bb103b9c493e53555ae326dd75b24129cebbff62a58dbdceff21b0e61ebf4194"
+      }
+    },
+    "store/writer/segments/000000704481-000000704752.jsonl.gz|compat|704497": {
+      "baseline": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {},
+        "old_live": 0,
+        "terminal": "addf0217d18d74e924d63e877c5e6594229c4f745298449de285d2cc94b863a4"
+      },
+      "both_seams": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "addf0217d18d74e924d63e877c5e6594229c4f745298449de285d2cc94b863a4"
+      },
+      "ordinary_control": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "addf0217d18d74e924d63e877c5e6594229c4f745298449de285d2cc94b863a4"
+      },
+      "seam40": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "addf0217d18d74e924d63e877c5e6594229c4f745298449de285d2cc94b863a4"
+      },
+      "seam44": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "addf0217d18d74e924d63e877c5e6594229c4f745298449de285d2cc94b863a4"
+      }
+    },
+    "store/writer/segments/000000704481-000000704752.jsonl.gz|unified|704497": {
+      "baseline": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {},
+        "old_live": 0,
+        "terminal": "a699c47abece908b02e5ede23ab7f2908cdcad3f6eb9206dfd5da3043b92cfd5"
+      },
+      "both_seams": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "a699c47abece908b02e5ede23ab7f2908cdcad3f6eb9206dfd5da3043b92cfd5"
+      },
+      "ordinary_control": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "a699c47abece908b02e5ede23ab7f2908cdcad3f6eb9206dfd5da3043b92cfd5"
+      },
+      "seam40": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "a699c47abece908b02e5ede23ab7f2908cdcad3f6eb9206dfd5da3043b92cfd5"
+      },
+      "seam44": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "a699c47abece908b02e5ede23ab7f2908cdcad3f6eb9206dfd5da3043b92cfd5"
+      }
+    },
+    "store/writer/segments/000000704753-000000705024.jsonl.gz|compat|704769": {
+      "baseline": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            41464,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {},
+        "old_live": 0,
+        "terminal": "56addfe93d7534a63f5e525861cf506e949b88bbc965f913558941494a61d3c4"
+      },
+      "both_seams": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            41464,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "56addfe93d7534a63f5e525861cf506e949b88bbc965f913558941494a61d3c4"
+      },
+      "ordinary_control": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            41464,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "56addfe93d7534a63f5e525861cf506e949b88bbc965f913558941494a61d3c4"
+      },
+      "seam40": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            41464,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "56addfe93d7534a63f5e525861cf506e949b88bbc965f913558941494a61d3c4"
+      },
+      "seam44": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            41464,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "56addfe93d7534a63f5e525861cf506e949b88bbc965f913558941494a61d3c4"
+      }
+    },
+    "store/writer/segments/000000704753-000000705024.jsonl.gz|unified|704769": {
+      "baseline": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            41464,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {},
+        "old_live": 0,
+        "terminal": "60ce72d3f6263ebba0fb5da9af9e80e85635a8d95a8537d7c955364dedde5292"
+      },
+      "both_seams": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            41464,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "60ce72d3f6263ebba0fb5da9af9e80e85635a8d95a8537d7c955364dedde5292"
+      },
+      "ordinary_control": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            41464,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "60ce72d3f6263ebba0fb5da9af9e80e85635a8d95a8537d7c955364dedde5292"
+      },
+      "seam40": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            41464,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "60ce72d3f6263ebba0fb5da9af9e80e85635a8d95a8537d7c955364dedde5292"
+      },
+      "seam44": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            41464,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "60ce72d3f6263ebba0fb5da9af9e80e85635a8d95a8537d7c955364dedde5292"
+      }
+    },
+    "store/writer/segments/000000705297-000000705568.jsonl.gz|compat|705313": {
+      "baseline": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {},
+        "old_live": 0,
+        "terminal": "c92e1537cb5c0cb433b08d1547056fe006c3f617139c130d06824f94b761db40"
+      },
+      "both_seams": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "c92e1537cb5c0cb433b08d1547056fe006c3f617139c130d06824f94b761db40"
+      },
+      "ordinary_control": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "c92e1537cb5c0cb433b08d1547056fe006c3f617139c130d06824f94b761db40"
+      },
+      "seam40": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "c92e1537cb5c0cb433b08d1547056fe006c3f617139c130d06824f94b761db40"
+      },
+      "seam44": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "c92e1537cb5c0cb433b08d1547056fe006c3f617139c130d06824f94b761db40"
+      }
+    },
+    "store/writer/segments/000000705297-000000705568.jsonl.gz|unified|705313": {
+      "baseline": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {},
+        "old_live": 0,
+        "terminal": "90075ff3a3f4f1bd86f5315f8cbe89b0c2bbf8bea849a006f24724afc6d0601f"
+      },
+      "both_seams": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "90075ff3a3f4f1bd86f5315f8cbe89b0c2bbf8bea849a006f24724afc6d0601f"
+      },
+      "ordinary_control": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "90075ff3a3f4f1bd86f5315f8cbe89b0c2bbf8bea849a006f24724afc6d0601f"
+      },
+      "seam40": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "90075ff3a3f4f1bd86f5315f8cbe89b0c2bbf8bea849a006f24724afc6d0601f"
+      },
+      "seam44": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "90075ff3a3f4f1bd86f5315f8cbe89b0c2bbf8bea849a006f24724afc6d0601f"
+      }
+    },
+    "store/writer/segments/000000706929-000000707200.jsonl.gz|compat|706945": {
+      "baseline": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {},
+        "old_live": 0,
+        "terminal": "5808912b9158548060ef49ebdbc062e217cb1ea5ad5a78f8eb3ea8d81b7834e1"
+      },
+      "both_seams": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "5808912b9158548060ef49ebdbc062e217cb1ea5ad5a78f8eb3ea8d81b7834e1"
+      },
+      "ordinary_control": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "5808912b9158548060ef49ebdbc062e217cb1ea5ad5a78f8eb3ea8d81b7834e1"
+      },
+      "seam40": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "5808912b9158548060ef49ebdbc062e217cb1ea5ad5a78f8eb3ea8d81b7834e1"
+      },
+      "seam44": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "5808912b9158548060ef49ebdbc062e217cb1ea5ad5a78f8eb3ea8d81b7834e1"
+      }
+    },
+    "store/writer/segments/000000706929-000000707200.jsonl.gz|unified|706945": {
+      "baseline": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {},
+        "old_live": 0,
+        "terminal": "1e1a0e75720380e6eb21005a6dd6a85978de012cd1160a7a71179411b7bfed6a"
+      },
+      "both_seams": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "1e1a0e75720380e6eb21005a6dd6a85978de012cd1160a7a71179411b7bfed6a"
+      },
+      "ordinary_control": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "1e1a0e75720380e6eb21005a6dd6a85978de012cd1160a7a71179411b7bfed6a"
+      },
+      "seam40": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "1e1a0e75720380e6eb21005a6dd6a85978de012cd1160a7a71179411b7bfed6a"
+      },
+      "seam44": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "1e1a0e75720380e6eb21005a6dd6a85978de012cd1160a7a71179411b7bfed6a"
+      }
+    },
+    "store/writer/segments/000000709105-000000709376.jsonl.gz|compat|709121": {
+      "baseline": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            41718,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {},
+        "old_live": 0,
+        "terminal": "2ae35070b5c0e881551fe4edc85392dc83c23ed4db5f8327d84a9c605424f339"
+      },
+      "both_seams": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            41718,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "2ae35070b5c0e881551fe4edc85392dc83c23ed4db5f8327d84a9c605424f339"
+      },
+      "ordinary_control": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            41718,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "2ae35070b5c0e881551fe4edc85392dc83c23ed4db5f8327d84a9c605424f339"
+      },
+      "seam40": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            41718,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "2ae35070b5c0e881551fe4edc85392dc83c23ed4db5f8327d84a9c605424f339"
+      },
+      "seam44": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            41718,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "2ae35070b5c0e881551fe4edc85392dc83c23ed4db5f8327d84a9c605424f339"
+      }
+    },
+    "store/writer/segments/000000709105-000000709376.jsonl.gz|unified|709121": {
+      "baseline": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            41718,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {},
+        "old_live": 0,
+        "terminal": "bad03549e785c67bd4d2b53cc32e963fd3a3c17eba7f27d433c1bab3cb319e60"
+      },
+      "both_seams": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            41718,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "bad03549e785c67bd4d2b53cc32e963fd3a3c17eba7f27d433c1bab3cb319e60"
+      },
+      "ordinary_control": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            41718,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "bad03549e785c67bd4d2b53cc32e963fd3a3c17eba7f27d433c1bab3cb319e60"
+      },
+      "seam40": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            41718,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "bad03549e785c67bd4d2b53cc32e963fd3a3c17eba7f27d433c1bab3cb319e60"
+      },
+      "seam44": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            41718,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "bad03549e785c67bd4d2b53cc32e963fd3a3c17eba7f27d433c1bab3cb319e60"
+      }
+    },
+    "store/writer/segments/000000714273-000000714544.jsonl.gz|compat|714289": {
+      "baseline": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            42019,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {},
+        "old_live": 0,
+        "terminal": "5f8244536e1a13be442c4786ab32ac87acad1e8044f76c1e95d561cf7fda6d3d"
+      },
+      "both_seams": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            42019,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "5f8244536e1a13be442c4786ab32ac87acad1e8044f76c1e95d561cf7fda6d3d"
+      },
+      "ordinary_control": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            42019,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "5f8244536e1a13be442c4786ab32ac87acad1e8044f76c1e95d561cf7fda6d3d"
+      },
+      "seam40": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            42019,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "5f8244536e1a13be442c4786ab32ac87acad1e8044f76c1e95d561cf7fda6d3d"
+      },
+      "seam44": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            42019,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "5f8244536e1a13be442c4786ab32ac87acad1e8044f76c1e95d561cf7fda6d3d"
+      }
+    },
+    "store/writer/segments/000000714273-000000714544.jsonl.gz|unified|714289": {
+      "baseline": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            42019,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {},
+        "old_live": 0,
+        "terminal": "bd69f9e56d63924d2cea8f88a3344e02c8884442ca78da8c50e659c865c65c91"
+      },
+      "both_seams": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            42019,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 1
+        },
+        "old_live": 0,
+        "terminal": "9a3a9c3a6f9630daeead83b897bcc95c72909562dd0cac5dd968bb918bd6b1a1"
+      },
+      "ordinary_control": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            42019,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "bd69f9e56d63924d2cea8f88a3344e02c8884442ca78da8c50e659c865c65c91"
+      },
+      "seam40": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            42019,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "bd69f9e56d63924d2cea8f88a3344e02c8884442ca78da8c50e659c865c65c91"
+      },
+      "seam44": {
+        "end_live": 0,
+        "gained": [],
+        "kept": [
+          [
+            42019,
+            0,
+            2,
+            29,
+            0
+          ]
+        ],
+        "lost": [],
+        "matched": {
+          "matched_state_changed": 0
+        },
+        "old_live": 0,
+        "terminal": "bd69f9e56d63924d2cea8f88a3344e02c8884442ca78da8c50e659c865c65c91"
+      }
+    }
+  }
+}

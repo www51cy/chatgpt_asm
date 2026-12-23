@@ -1,5 +1,8 @@
 # A · Q-GAP13-5 AUD-88—93 修正、P1 暂停与基础组合构造方向 BC-1
 
+
+> **状态更正（2026-12-23，AUD-94—98 后）**：BC-1 中“必须增加持续支持/组织状态”的方向性表述已被收窄。F3 仅是状态擦除与未来等价约束，不证明现有 92 格状态无法承载互补核心；support family 是分析数学，不得预装为机器状态。BC-1 改为不预设实现方式的 A/B/C 三方向研究，详见 [AUD-94—98 修正](A_Q_GAP13_5_F3_SCOPE_AND_BC_DIRECTIONS.md)。原文保留供追溯。
+
 - 角色：A（科研经理）；基线 HEAD：`f85ca2617b9198b94c54d9885a29568cf74382ac`。
 - 输入：外部审计 AUD-88—93；[前轮综合与 P1 预注册](A_Q_GAP13_5_BASE_COMBINATION_SYNTHESIS_PREREG.md)（其 P1 已在本裁决暂停执行）；固定 64 条集合核验 [v2 结果](../artifacts/U1_R_UNIFIED/gap13_5a_combination_sets/RESULT.md)；BR-W 资产链 [MANIFEST](../bases/MINIMAL_UNIT/MANIFEST.md)（含 [Task-Induced Minimal Composition](../artifacts/MINIMAL_UNIT_COMPOSITION_RESTORE/docs/TASK_INDUCED_MINIMAL_COMPOSITION_v0.1.md)）、[R5B](../mathematics/NL54_R5B_HISTORICAL_CONTRIBUTION.md)、[未来状态闭包](../mathematics/U1_FUTURE_STATE_CLOSURE_REACHABILITY.md)、§159/§178/§180；冻结 `bases/U1-R/src/u1r/` 源码。
 - 边界：只做数学修正、P1 状态处理和基础组合构造设计；**不执行 P1、不新建验证器/不重扫归档、不实现新物理、不运行新机器或自然**；不改冻结 U1/L567/I08、公开入口、GRANT、旧证据。独立 D 未完成。

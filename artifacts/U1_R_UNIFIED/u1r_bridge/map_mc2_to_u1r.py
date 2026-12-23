@@ -24,6 +24,11 @@ ARCHIVES = {
     "G1": ROOT / "artifacts/U1_R_G1/world.jsonl.gz",
     "formation": ROOT / "artifacts/U1_R_UNIFIED/formation_integration_world.jsonl.gz",
 }
+EXPECTED_ARCHIVE_SHA = {
+    "G1": "4b938e583df5334783964badc241ccb0b234dada79842f7012c4936964fab04c",
+    "formation": "8c4f34afa8188087a519b03521f256d0229e9aa2889fbd1e4c39eb4d4656e2db",
+}
+EXPECTED_MC2_SHA = "7fac302323450332f909070bff6976eeee248124c4c3a6c3c1d545df62d50862"
 
 
 def sha(path):
@@ -77,6 +82,9 @@ def main(outdir):
         lines[f"{fname}:{needle}"] = source_line(source[fname]["text"], needle)
     archive_evidence = {}
     for label, path in ARCHIVES.items():
+        prior = sha(path)
+        if prior != EXPECTED_ARCHIVE_SHA[label]:
+            raise SystemExit(("archive SHA mismatch before read", label))
         events = load_events(path)
         gate_entries = []
         for ev in events:
@@ -97,6 +105,8 @@ def main(outdir):
         }
     # MC-2 transition table independent check loaded from its result.
     mc2_path = ROOT / "artifacts/U1_R_UNIFIED/native_feedback_mc2/native_feedback_result.json"
+    if sha(mc2_path) != EXPECTED_MC2_SHA:
+        raise SystemExit("MC-2 SHA mismatch before read")
     mc2 = json.loads(mc2_path.read_text())
     c1 = tuple(tuple(x) for x in mc2["inputs"]["canonical_c1"])
     c2 = tuple(tuple(x) for x in mc2["inputs"]["canonical_c2"])

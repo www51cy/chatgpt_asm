@@ -1,0 +1,1826 @@
+{
+  "boundary": "Finite 3-state strong-cell/MC-2 mathematical model with Carry operator, two nested instances verified on length-4 words and full reachable graphs. This is not a U1-R candidate/implementation; no resource/Q/checkpoint/cost model, no claim of general recursive accumulation, open evolution, or new machine capability.",
+  "checks": {
+    "carry1_h3_depends_on_internal_D": true,
+    "carry2_h4_depends_on_carry1_result": true,
+    "new_state_is_component_of_next_transition": true,
+    "no_extra_external_decoder": true,
+    "no_tap_controls_remove_new_state_effects": true,
+    "old_T1_T8_preserved_16_of_16": true
+  },
+  "inputs": {
+    "D_state": [
+      2,
+      1
+    ],
+    "K_map": {
+      "0,0": "0,2",
+      "0,2": "0,0"
+    },
+    "mc2_result_sha256_verified_before_read": "7fac302323450332f909070bff6976eeee248124c4c3a6c3c1d545df62d50862",
+    "new_units": {
+      "c3": [
+        [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ]
+        ]
+      ],
+      "c4": [
+        [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            1,
+            0,
+            2
+          ]
+        ]
+      ]
+    },
+    "pair_rules": [
+      [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          2,
+          0
+        ],
+        [
+          0,
+          2,
+          1
+        ]
+      ]
+    ]
+  },
+  "length4_validation": {
+    "h3_ones_words": [
+      "0110",
+      "0111",
+      "1001",
+      "1100",
+      "1101"
+    ],
+    "h4_ones_words": [
+      "1001"
+    ],
+    "no_tap1_h3_all_zero": true,
+    "no_tap1_h4_all_zero": true,
+    "no_tap2_h4_all_zero": true,
+    "old_T1_from_h1_ok": 16,
+    "old_T8_decoder_ok": 16,
+    "rows": [
+      {
+        "carry1_no_tap_h3": 0,
+        "carry2_no_tap1_h4": 0,
+        "carry2_no_tap2_h4": 0,
+        "carry2_trace_events": [
+          {
+            "from": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "u": 0
+          },
+          {
+            "from": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              2,
+              0,
+              0
+            ],
+            "u": 0
+          },
+          {
+            "from": [
+              0,
+              2,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "u": 0
+          },
+          {
+            "from": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "u": 0
+          }
+        ],
+        "h3": 0,
+        "h4": 0,
+        "old_T1": 0,
+        "old_T1_from_h1": 0,
+        "old_T8": 0,
+        "old_T8_decoder": 0,
+        "pair_final": "0,1",
+        "word": "0000"
+      },
+      {
+        "carry1_no_tap_h3": 0,
+        "carry2_no_tap1_h4": 0,
+        "carry2_no_tap2_h4": 0,
+        "carry2_trace_events": [
+          {
+            "from": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "u": 0
+          },
+          {
+            "from": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              2,
+              0,
+              0
+            ],
+            "u": 0
+          },
+          {
+            "from": [
+              0,
+              2,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "u": 0
+          },
+          {
+            "from": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "to": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "u": 1
+          }
+        ],
+        "h3": 0,
+        "h4": 0,
+        "old_T1": 1,
+        "old_T1_from_h1": 1,
+        "old_T8": 0,
+        "old_T8_decoder": 0,
+        "pair_final": "1,0",
+        "word": "0001"
+      },
+      {
+        "carry1_no_tap_h3": 0,
+        "carry2_no_tap1_h4": 0,
+        "carry2_no_tap2_h4": 0,
+        "carry2_trace_events": [
+          {
+            "from": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "u": 0
+          },
+          {
+            "from": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              2,
+              0,
+              0
+            ],
+            "u": 0
+          },
+          {
+            "from": [
+              0,
+              2,
+              0,
+              0
+            ],
+            "to": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "u": 1
+          },
+          {
+            "from": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "to": [
+              1,
+              2,
+              0,
+              0
+            ],
+            "u": 0
+          }
+        ],
+        "h3": 0,
+        "h4": 0,
+        "old_T1": 1,
+        "old_T1_from_h1": 1,
+        "old_T8": 0,
+        "old_T8_decoder": 0,
+        "pair_final": "1,2",
+        "word": "0010"
+      },
+      {
+        "carry1_no_tap_h3": 0,
+        "carry2_no_tap1_h4": 0,
+        "carry2_no_tap2_h4": 0,
+        "carry2_trace_events": [
+          {
+            "from": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "u": 0
+          },
+          {
+            "from": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              2,
+              0,
+              0
+            ],
+            "u": 0
+          },
+          {
+            "from": [
+              0,
+              2,
+              0,
+              0
+            ],
+            "to": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "u": 1
+          },
+          {
+            "from": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "to": [
+              2,
+              2,
+              0,
+              0
+            ],
+            "u": 1
+          }
+        ],
+        "h3": 0,
+        "h4": 0,
+        "old_T1": 2,
+        "old_T1_from_h1": 2,
+        "old_T8": 0,
+        "old_T8_decoder": 0,
+        "pair_final": "2,2",
+        "word": "0011"
+      },
+      {
+        "carry1_no_tap_h3": 0,
+        "carry2_no_tap1_h4": 0,
+        "carry2_no_tap2_h4": 0,
+        "carry2_trace_events": [
+          {
+            "from": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "u": 0
+          },
+          {
+            "from": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "to": [
+              1,
+              2,
+              0,
+              0
+            ],
+            "u": 1
+          },
+          {
+            "from": [
+              1,
+              2,
+              0,
+              0
+            ],
+            "to": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "u": 0
+          },
+          {
+            "from": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "to": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "u": 0
+          }
+        ],
+        "h3": 0,
+        "h4": 0,
+        "old_T1": 1,
+        "old_T1_from_h1": 1,
+        "old_T8": 0,
+        "old_T8_decoder": 0,
+        "pair_final": "1,1",
+        "word": "0100"
+      },
+      {
+        "carry1_no_tap_h3": 0,
+        "carry2_no_tap1_h4": 0,
+        "carry2_no_tap2_h4": 0,
+        "carry2_trace_events": [
+          {
+            "from": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "u": 0
+          },
+          {
+            "from": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "to": [
+              1,
+              2,
+              0,
+              0
+            ],
+            "u": 1
+          },
+          {
+            "from": [
+              1,
+              2,
+              0,
+              0
+            ],
+            "to": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "u": 0
+          },
+          {
+            "from": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "to": [
+              2,
+              0,
+              0,
+              0
+            ],
+            "u": 1
+          }
+        ],
+        "h3": 0,
+        "h4": 0,
+        "old_T1": 2,
+        "old_T1_from_h1": 2,
+        "old_T8": 0,
+        "old_T8_decoder": 0,
+        "pair_final": "2,0",
+        "word": "0101"
+      },
+      {
+        "carry1_no_tap_h3": 0,
+        "carry2_no_tap1_h4": 0,
+        "carry2_no_tap2_h4": 0,
+        "carry2_trace_events": [
+          {
+            "from": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "u": 0
+          },
+          {
+            "from": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "to": [
+              1,
+              2,
+              0,
+              0
+            ],
+            "u": 1
+          },
+          {
+            "from": [
+              1,
+              2,
+              0,
+              0
+            ],
+            "to": [
+              2,
+              1,
+              1,
+              1
+            ],
+            "u": 1
+          },
+          {
+            "from": [
+              2,
+              1,
+              1,
+              1
+            ],
+            "to": [
+              2,
+              2,
+              1,
+              0
+            ],
+            "u": 0
+          }
+        ],
+        "h3": 1,
+        "h4": 0,
+        "old_T1": 2,
+        "old_T1_from_h1": 2,
+        "old_T8": 0,
+        "old_T8_decoder": 0,
+        "pair_final": "2,2",
+        "word": "0110"
+      },
+      {
+        "carry1_no_tap_h3": 0,
+        "carry2_no_tap1_h4": 0,
+        "carry2_no_tap2_h4": 0,
+        "carry2_trace_events": [
+          {
+            "from": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "u": 0
+          },
+          {
+            "from": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "to": [
+              1,
+              2,
+              0,
+              0
+            ],
+            "u": 1
+          },
+          {
+            "from": [
+              1,
+              2,
+              0,
+              0
+            ],
+            "to": [
+              2,
+              1,
+              1,
+              1
+            ],
+            "u": 1
+          },
+          {
+            "from": [
+              2,
+              1,
+              1,
+              1
+            ],
+            "to": [
+              0,
+              0,
+              1,
+              0
+            ],
+            "u": 1
+          }
+        ],
+        "h3": 1,
+        "h4": 0,
+        "old_T1": 0,
+        "old_T1_from_h1": 0,
+        "old_T8": 0,
+        "old_T8_decoder": 0,
+        "pair_final": "0,0",
+        "word": "0111"
+      },
+      {
+        "carry1_no_tap_h3": 0,
+        "carry2_no_tap1_h4": 0,
+        "carry2_no_tap2_h4": 0,
+        "carry2_trace_events": [
+          {
+            "from": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "to": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "u": 1
+          },
+          {
+            "from": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "to": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "u": 0
+          },
+          {
+            "from": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "to": [
+              1,
+              2,
+              0,
+              0
+            ],
+            "u": 0
+          },
+          {
+            "from": [
+              1,
+              2,
+              0,
+              0
+            ],
+            "to": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "u": 0
+          }
+        ],
+        "h3": 0,
+        "h4": 0,
+        "old_T1": 1,
+        "old_T1_from_h1": 1,
+        "old_T8": 0,
+        "old_T8_decoder": 0,
+        "pair_final": "1,0",
+        "word": "1000"
+      },
+      {
+        "carry1_no_tap_h3": 0,
+        "carry2_no_tap1_h4": 0,
+        "carry2_no_tap2_h4": 0,
+        "carry2_trace_events": [
+          {
+            "from": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "to": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "u": 1
+          },
+          {
+            "from": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "to": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "u": 0
+          },
+          {
+            "from": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "to": [
+              1,
+              2,
+              0,
+              0
+            ],
+            "u": 0
+          },
+          {
+            "from": [
+              1,
+              2,
+              0,
+              0
+            ],
+            "to": [
+              2,
+              1,
+              1,
+              1
+            ],
+            "u": 1
+          }
+        ],
+        "h3": 1,
+        "h4": 1,
+        "old_T1": 2,
+        "old_T1_from_h1": 2,
+        "old_T8": 1,
+        "old_T8_decoder": 1,
+        "pair_final": "2,1",
+        "word": "1001"
+      },
+      {
+        "carry1_no_tap_h3": 0,
+        "carry2_no_tap1_h4": 0,
+        "carry2_no_tap2_h4": 0,
+        "carry2_trace_events": [
+          {
+            "from": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "to": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "u": 1
+          },
+          {
+            "from": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "to": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "u": 0
+          },
+          {
+            "from": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "to": [
+              2,
+              2,
+              0,
+              0
+            ],
+            "u": 1
+          },
+          {
+            "from": [
+              2,
+              2,
+              0,
+              0
+            ],
+            "to": [
+              2,
+              0,
+              0,
+              0
+            ],
+            "u": 0
+          }
+        ],
+        "h3": 0,
+        "h4": 0,
+        "old_T1": 2,
+        "old_T1_from_h1": 2,
+        "old_T8": 0,
+        "old_T8_decoder": 0,
+        "pair_final": "2,0",
+        "word": "1010"
+      },
+      {
+        "carry1_no_tap_h3": 0,
+        "carry2_no_tap1_h4": 0,
+        "carry2_no_tap2_h4": 0,
+        "carry2_trace_events": [
+          {
+            "from": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "to": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "u": 1
+          },
+          {
+            "from": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "to": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "u": 0
+          },
+          {
+            "from": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "to": [
+              2,
+              2,
+              0,
+              0
+            ],
+            "u": 1
+          },
+          {
+            "from": [
+              2,
+              2,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "u": 1
+          }
+        ],
+        "h3": 0,
+        "h4": 0,
+        "old_T1": 0,
+        "old_T1_from_h1": 0,
+        "old_T8": 0,
+        "old_T8_decoder": 0,
+        "pair_final": "0,1",
+        "word": "1011"
+      },
+      {
+        "carry1_no_tap_h3": 0,
+        "carry2_no_tap1_h4": 0,
+        "carry2_no_tap2_h4": 0,
+        "carry2_trace_events": [
+          {
+            "from": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "to": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "u": 1
+          },
+          {
+            "from": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "to": [
+              2,
+              0,
+              0,
+              0
+            ],
+            "u": 1
+          },
+          {
+            "from": [
+              2,
+              0,
+              0,
+              0
+            ],
+            "to": [
+              2,
+              1,
+              1,
+              1
+            ],
+            "u": 0
+          },
+          {
+            "from": [
+              2,
+              1,
+              1,
+              1
+            ],
+            "to": [
+              2,
+              2,
+              1,
+              0
+            ],
+            "u": 0
+          }
+        ],
+        "h3": 1,
+        "h4": 0,
+        "old_T1": 2,
+        "old_T1_from_h1": 2,
+        "old_T8": 0,
+        "old_T8_decoder": 0,
+        "pair_final": "2,2",
+        "word": "1100"
+      },
+      {
+        "carry1_no_tap_h3": 0,
+        "carry2_no_tap1_h4": 0,
+        "carry2_no_tap2_h4": 0,
+        "carry2_trace_events": [
+          {
+            "from": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "to": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "u": 1
+          },
+          {
+            "from": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "to": [
+              2,
+              0,
+              0,
+              0
+            ],
+            "u": 1
+          },
+          {
+            "from": [
+              2,
+              0,
+              0,
+              0
+            ],
+            "to": [
+              2,
+              1,
+              1,
+              1
+            ],
+            "u": 0
+          },
+          {
+            "from": [
+              2,
+              1,
+              1,
+              1
+            ],
+            "to": [
+              0,
+              0,
+              1,
+              0
+            ],
+            "u": 1
+          }
+        ],
+        "h3": 1,
+        "h4": 0,
+        "old_T1": 0,
+        "old_T1_from_h1": 0,
+        "old_T8": 0,
+        "old_T8_decoder": 0,
+        "pair_final": "0,0",
+        "word": "1101"
+      },
+      {
+        "carry1_no_tap_h3": 0,
+        "carry2_no_tap1_h4": 0,
+        "carry2_no_tap2_h4": 0,
+        "carry2_trace_events": [
+          {
+            "from": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "to": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "u": 1
+          },
+          {
+            "from": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "to": [
+              2,
+              0,
+              0,
+              0
+            ],
+            "u": 1
+          },
+          {
+            "from": [
+              2,
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "u": 1
+          },
+          {
+            "from": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "u": 0
+          }
+        ],
+        "h3": 0,
+        "h4": 0,
+        "old_T1": 0,
+        "old_T1_from_h1": 0,
+        "old_T8": 0,
+        "old_T8_decoder": 0,
+        "pair_final": "0,1",
+        "word": "1110"
+      },
+      {
+        "carry1_no_tap_h3": 0,
+        "carry2_no_tap1_h4": 0,
+        "carry2_no_tap2_h4": 0,
+        "carry2_trace_events": [
+          {
+            "from": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "to": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "u": 1
+          },
+          {
+            "from": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "to": [
+              2,
+              0,
+              0,
+              0
+            ],
+            "u": 1
+          },
+          {
+            "from": [
+              2,
+              0,
+              0,
+              0
+            ],
+            "to": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "u": 1
+          },
+          {
+            "from": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "to": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "u": 1
+          }
+        ],
+        "h3": 0,
+        "h4": 0,
+        "old_T1": 1,
+        "old_T1_from_h1": 1,
+        "old_T8": 0,
+        "old_T8_decoder": 0,
+        "pair_final": "1,0",
+        "word": "1111"
+      }
+    ],
+    "t8_decoder": {
+      "0,0": 0,
+      "0,1": 0,
+      "1,0": 0,
+      "1,1": 0,
+      "1,2": 0,
+      "2,0": 0,
+      "2,1": 1,
+      "2,2": 0
+    },
+    "trace_1001": [
+      {
+        "from": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "to": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "u": 1
+      },
+      {
+        "from": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "to": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "u": 0
+      },
+      {
+        "from": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "to": [
+          1,
+          2,
+          0,
+          0
+        ],
+        "u": 0
+      },
+      {
+        "from": [
+          1,
+          2,
+          0,
+          0
+        ],
+        "to": [
+          2,
+          1,
+          1,
+          1
+        ],
+        "u": 1
+      }
+    ],
+    "trace_1001_no_tap1": [
+      {
+        "from": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "to": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "u": 1
+      },
+      {
+        "from": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "to": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "u": 0
+      },
+      {
+        "from": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "to": [
+          1,
+          2,
+          0,
+          0
+        ],
+        "u": 0
+      },
+      {
+        "from": [
+          1,
+          2,
+          0,
+          0
+        ],
+        "to": [
+          2,
+          1,
+          0,
+          0
+        ],
+        "u": 1
+      }
+    ],
+    "trace_1001_no_tap2": [
+      {
+        "from": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "to": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "u": 1
+      },
+      {
+        "from": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "to": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "u": 0
+      },
+      {
+        "from": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "to": [
+          1,
+          2,
+          0,
+          0
+        ],
+        "u": 0
+      },
+      {
+        "from": [
+          1,
+          2,
+          0,
+          0
+        ],
+        "to": [
+          2,
+          1,
+          1,
+          0
+        ],
+        "u": 1
+      }
+    ]
+  },
+  "operator": {
+    "external_decoder_drives_transition": false,
+    "law": "q'=F_C(q,u); e=tap(q'); r'=Phi_U[e](r); composite state (q',r')",
+    "name": "Carry(C, U, tap)",
+    "old_component_projection_unchanged": true
+  },
+  "projection_preservation": {
+    "carry1_checked_transitions": 36,
+    "carry2_checked_transitions": 72,
+    "pair_paths_identical_under_carries": true
+  },
+  "schema": "sequential-carry-composition-sc1-v1",
+  "scope": "finite mathematical composition construction; no U1-R change, no machine/natural run",
+  "state_capacity": {
+    "base_pair_product": 9,
+    "base_pair_reachable": 9,
+    "carry1_product": 27,
+    "carry1_reachable": 18,
+    "carry2_product": 81,
+    "carry2_reachable": 36,
+    "reachable_state_lists": {
+      "carry1": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          2,
+          0
+        ],
+        [
+          1,
+          2,
+          1
+        ],
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          1
+        ],
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          2,
+          1,
+          1
+        ],
+        [
+          2,
+          2,
+          0
+        ],
+        [
+          2,
+          2,
+          1
+        ]
+      ],
+      "carry2": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          1
+        ],
+        [
+          0,
+          2,
+          1,
+          0
+        ],
+        [
+          0,
+          2,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          2,
+          0,
+          0
+        ],
+        [
+          1,
+          2,
+          0,
+          1
+        ],
+        [
+          1,
+          2,
+          1,
+          0
+        ],
+        [
+          1,
+          2,
+          1,
+          1
+        ],
+        [
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          1
+        ],
+        [
+          2,
+          0,
+          1,
+          0
+        ],
+        [
+          2,
+          0,
+          1,
+          1
+        ],
+        [
+          2,
+          1,
+          0,
+          0
+        ],
+        [
+          2,
+          1,
+          0,
+          1
+        ],
+        [
+          2,
+          1,
+          1,
+          0
+        ],
+        [
+          2,
+          1,
+          1,
+          1
+        ],
+        [
+          2,
+          2,
+          0,
+          0
+        ],
+        [
+          2,
+          2,
+          0,
+          1
+        ],
+        [
+          2,
+          2,
+          1,
+          0
+        ],
+        [
+          2,
+          2,
+          1,
+          1
+        ]
+      ]
+    }
+  }
+}

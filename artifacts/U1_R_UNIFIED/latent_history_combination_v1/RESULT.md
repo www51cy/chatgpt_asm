@@ -75,3 +75,19 @@
 - 接受 AUD-154—160 的全部静态边界，不再以旧 v1 的“未消费一直保留/P3 无条件成立/读=功能消费”表述授予正面解释。
 - 停止 RM 系列局部修补与外围数学模型/桥接主线；CLR-1 保持零转移冻结待审。
 - 下一步仅由独立 D 审查 v2 源码/边界/cost/身份隔离与有限验收协议，决定是否准入精确有限种子预注册；未获 D 准入与用户明确授权前不得调用任何候选转移或自然运行。若未来执行出现任一反证/旧 F 损失/观察或恢复不等价，停用保留证据，不调参/不重跑/不改冻结核心。
+
+## 6. 实际执行结果（2026-12-23，21 次固定转移，PASS_SMALL_VALIDATION_21）
+
+按独立审计对 `small_validation_21` 的 PASS 结论归档正式准入/用户授权后，执行固定 runner：
+`run_small_validation_21_after_admission.py`，**实际 21 次候选/legacy转移**，结果见 [small_validation_21_result.json](small_validation_21_result.json)（SHA256 `ebbf98581bab8aa1d4a98aafb6f2a4a6eb67a2311705e44cfa406af3c50bbc1f`），状态 `PASS_SMALL_VALIDATION_21`。全部静态预测字段、种子/源码/ROM SHA、候选 checkpoint restore、观察配对与恢复后事件等价断言通过。未运行 T8 25,880 旧域对照、未运行自然。
+
+实际结果摘要（均迹于 result JSON）：
+- **T1**：S_latent_filler 候选 H cell0 保留1、legacy 清为0；base无变化、accepted空；候选cost 18136/credit35112，legacy 17860/35388；仅保留边界。
+- **T2**：S_cancel_probe 第1拍 WRITE 写cell1=2；第2拍 gate 实测写cell0=1（`[[1,0,0,1]]`）；候选第2拍 history_before cell0=1、delta不含cell0、history_after=1；legacy before0、delta含cell0、after=1；两者base changes=[]，accepted WRITE；证明候选差异因X回到H而消失且非read-clear。
+- **T3**：S_same_value_read accepted READ 同值写 R0=0（`accepted_noop_write_keys`记录），候选 latent_cleared cell0；base changes=[]；H cell0=0；记录读清与功能消费分账。
+- **T4**：S_write_regen step1 accepted WRITE 写内容 cell0 0→2；step2 delta记录见JSON（候选/legacy均含[1,9]）；验证物理再生成条件，不作无条件承诺。
+- **T5（隔离因果）**：S_isolated_latent_write step1 双WRITE冲突 `[[0,9]]`、accepted空；候选 history A cell0=1，legacy=0。step2 B释放（age_releases [1]）；候选 delta含[0,9]→accepted WRITE，base changes `[[[0,9],0,2]]`，cost24801/credit28447；legacy delta不含[0,9]→accepted空、base changes=[]，cost24525/credit28723。实际机器确认 CLR-1 潜伏保留是唯一必要激活差异；科学范围仅限有限延迟写入，不证明后继复用/机制重组/递归。
+- **T6**：S_u10_69offer 实测 offered69、base45920、compare483、候选charged47291/credit5957、legacy47015/credit6233，双方COMMIT；未触发CREDIT_REJECT，不宣称拒绝路径。
+- **T7**：S_isolated_latent_write `advance_latent` 两拍完整状态/credit与observed reference逐拍相等；T5第1拍后候选 latent H 检查点恢复后续算第2拍事件与状态（digest c2705c…）和不中断路径完全相等；观察非干扰与动态恢复通过。
+
+边界：T8旧域25,880对照尚未运行，旧能力保持仍待独立验收；本轮不称新机器整体能力/自然/阶段9b/10。

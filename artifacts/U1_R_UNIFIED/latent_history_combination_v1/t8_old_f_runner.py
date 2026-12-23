@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
-"""T8 fixed old-F executor for CLR-1 exact validation prereg v2.
+"""T8 fixed old-F executor for CLR-1 exact validation prereg v3.
 
 Execution is gated by independent D admission and explicit user authorization.
 No transition is executed on import or without those artifacts.
 Fixed budget: 920 archive-state replay + 1040*12*2 probe calls = 25880.
+Any exception stops immediately and writes partial failure evidence (AUD-176).
+G1 and formation comparisons are reported separately (AUD-174); formation_trial
+contains its own permit/128-reserve law, so it is not sole CLR-1 attribution.
 """
 if not __debug__:
     raise RuntimeError("acceptance requires enabled assertions; do not use -O")
@@ -17,13 +20,19 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 SRC = ROOT / "bases/U1-R/src/u1r"
-EXPECTED_PREREG_SHA256 = "00a52bee78e1d40b66fcdfcae85d8f26838297218cac9034a6e2085ede0940f4"
+EXPECTED_PREREG_SHA256 = "6e1d08504ad8d375604e8fcbf706bb197b028a99fe48712eec38de204994cb73"
 CANDIDATE_SHA = "6b4306a8b3297bad335e204a4c8f136bee9ee592dd06345f3fd7b542bfcfec18"
 G1_PATH = ROOT / "artifacts/U1_R_G1/world.jsonl.gz"
 FORMATION_PATH = ROOT / "artifacts/U1_R_UNIFIED/formation_integration_world.jsonl.gz"
 ARCHIVE_SHA = {
     "G1": "4b938e583df5334783964badc241ccb0b234dada79842f7012c4936964fab04c",
     "formation": "8c4f34afa8188087a519b03521f256d0229e9aa2889fbd1e4c39eb4d4656e2db",
+}
+FIXED_ROM = {
+    "artifacts/D09_I08_ORIGIN144/unified/candidate/D04_MICROPROGRAM_CONTRACT.json":
+        "10c07c4bf98bc32165f97db5b9d0e94d84ef0ee5fcda4a402f4812da34a12d4d",
+    "design/D04_SHA48_MICROPROGRAM.json":
+        "bb536f149291990824f22defcac6333af5b151636073141d8ef1e3155037b27f",
 }
 PROBES = (65, 66, 67, 19990, 19993, 20320, 22909, 30028, 65281, 65292, 1114112, 128512)
 FROZEN = {
@@ -50,6 +59,9 @@ def verify_identity():
         raise SystemExit("REFUSED: G1 archive hash mismatch")
     if hashlib.sha256(FORMATION_PATH.read_bytes()).hexdigest() != ARCHIVE_SHA["formation"]:
         raise SystemExit("REFUSED: formation archive hash mismatch")
+    for rel, expected in FIXED_ROM.items():
+        if hashlib.sha256((ROOT / rel).read_bytes()).hexdigest() != expected:
+            raise SystemExit(("REFUSED: fixed ROM mismatch", rel))
 
 
 def load_groups():
@@ -85,6 +97,22 @@ def y_old(e):
             "material_relation_changes": mat}
 
 
+def production_present(e, before_rows, after_rows):
+    return bool(e["accepted"] or e["firstfill"] or e["allocation"] or
+                e["seal"] or e["released"] or before_rows != after_rows)
+
+
+def fresh_counters():
+    return {
+        "pairs": 0, "functional_diff_total": 0,
+        "old_functional_loss_total": 0, "new_candidate_difference_total": 0,
+        "alternate_path_only_total": 0, "history_only_diff_count": 0,
+        "rows_different_count": 0, "accepted_different_count": 0,
+        "legacy_production_present": 0, "candidate_production_present": 0,
+        "legacy_credit_reject": 0, "candidate_credit_reject": 0,
+    }
+
+
 def main():
     if len(sys.argv) != 7:
         raise SystemExit("REFUSED: usage OUT --execute-after-d-admission --d-admission-file D --user-authorization-file U")
@@ -102,9 +130,9 @@ def main():
     prereg_sha = hashlib.sha256(
         (pathlib.Path(__file__).parent / "exact_validation_prereg.json").read_bytes()
     ).hexdigest()
-    if (d.get("schema") != "u1r-clr1-exact-d-admission-v1" or
+    if (d.get("schema") != "u1r-clr1-exact-d-admission-v3" or
             d.get("candidate_id") != "U1-R-CLR-1" or
-            d.get("decision") != "ADMIT_EXACT_VALIDATION" or
+            d.get("decision") != "ADMIT_T8_OLD_F_EXECUTION" or
             d.get("prereg_sha256") != prereg_sha or
             not re.fullmatch(r"[0-9a-f]{40}", str(d.get("d_audit_commit", ""))) or
             "T8" not in str(d.get("scope", ""))):
@@ -120,105 +148,161 @@ def main():
     from u1r.observe import observe_history
     from u1r import combination_v1 as clr
 
-    g1, formation = load_groups()
-    states = {}
-    replay_calls = 0
+    progress = {
+        "replay_calls": 0, "candidate_calls": 0, "legacy_calls": 0,
+        "states": 0, "probe_pairs_completed": 0,
+        "functional_loss_examples_saved": 0,
+        "functional_loss_examples": [],
+        "law_summaries": {"G1": fresh_counters(), "formation": fresh_counters()},
+        "cost_delta_histogram": collections.Counter(),
+    }
+    out_doc = {
+        "schema": "u1r-clr1-t8-old-f-result-v2",
+        "state": "FAILED",
+        "executed": False,
+        "candidate_source_sha256": CANDIDATE_SHA,
+        "prereg_sha256": prereg_sha,
+        "boundary": ("Fixed old-domain probe comparison only; not natural/future "
+                     "equivalence; formation_trial includes permit/128-reserve, so "
+                     "formation vs CLR-1 differences are reported separately and "
+                     "not attributed solely to CLR-1."),
+    }
 
-    def add_state(law, w):
-        key = (law, w.base.profile, w.base.rows, w.history,
-               w.base.tick, w.base.credit)
-        states.setdefault(key, (law, w))
+    try:
+        g1, formation = load_groups()
+        states = {}
+        replay_calls = 0
 
-    for law, groups, trial in (("G1", g1, False), ("formation", formation, True)):
-        for key, rs in groups.items():
-            a = rs[0]
-            base = st.World(a["profile"], tuple(map(tuple, a["history"])),
-                            a["tick"], tuple(r["token"] for r in rs), 0, 0)
-            w = st.HistoryWorld.from_base(base)
-            add_state(law, w)
-            for ref in rs:
-                after, *_ = tr.evolve_history(w, formation_trial=trial)
-                if after.digest() != ref["after"]:
-                    raise AssertionError(("archive replay mismatch", law, key))
-                replay_calls += 1
-                w = after
+        def add_state(law, w):
+            key = (law, w.base.profile, w.base.rows, w.history,
+                   w.base.tick, w.base.credit)
+            states.setdefault(key, (law, w))
+
+        for law, groups, trial in (("G1", g1, False), ("formation", formation, True)):
+            for key, rs in groups.items():
+                a = rs[0]
+                base = st.World(a["profile"], tuple(map(tuple, a["history"])),
+                                a["tick"], tuple(r["token"] for r in rs), 0, 0)
+                w = st.HistoryWorld.from_base(base)
                 add_state(law, w)
-    if len(states) != 1040 or replay_calls != 920:
-        raise AssertionError(("fixed state/budget mismatch", len(states), replay_calls))
+                for ref in rs:
+                    after, *_ = tr.evolve_history(w, formation_trial=trial)
+                    if after.digest() != ref["after"]:
+                        raise AssertionError(("archive replay mismatch", law, key))
+                    replay_calls += 1
+                    progress["replay_calls"] = replay_calls
+                    w = after
+                    add_state(law, w)
+        progress["states"] = len(states)
+        if len(states) != 1040 or replay_calls != 920:
+            raise AssertionError(("fixed state/budget mismatch", len(states), replay_calls))
 
-    candidate_calls = legacy_calls = 0
-    functional_loss_examples = []
-    history_only = 0
-    cost_delta_values = collections.Counter()
-    exceptions = 0
-    for key, (law, hw) in sorted(states.items(), key=lambda kv: repr(kv[0])):
-        for tok in PROBES:
-            probe_base = st.World(hw.base.profile, hw.base.rows, hw.base.tick,
-                                  (tok,), 0, hw.base.credit)
-            legacy_hw = st.HistoryWorld(probe_base, hw.history)
-            cand_hw = clr.CLR1World(st.HistoryWorld(probe_base, hw.history))
-            try:
+        candidate_calls = legacy_calls = 0
+        for key, (law, hw) in sorted(states.items(), key=lambda kv: repr(kv[0])):
+            counters = progress["law_summaries"][law]
+            for tok in PROBES:
+                counters["pairs"] += 1
+                probe_base = st.World(hw.base.profile, hw.base.rows, hw.base.tick,
+                                      (tok,), 0, hw.base.credit)
+                legacy_hw = st.HistoryWorld(probe_base, hw.history)
+                cand_hw = clr.CLR1World(st.HistoryWorld(probe_base, hw.history))
                 if law == "formation":
                     la, *lt = tr.evolve_history(legacy_hw, formation_trial=True)
                     le = observe_history(legacy_hw, la, lt)
                 else:
                     la, le = u1r.step(legacy_hw)
                 legacy_calls += 1
+                progress["legacy_calls"] = legacy_calls
                 ca, ce = clr.step_latent(cand_hw)
                 candidate_calls += 1
-            except Exception as exc:
-                exceptions += 1
-                if len(functional_loss_examples) < 20:
-                    functional_loss_examples.append(
-                        {"state": repr(key[:2]), "token": tok,
-                         "error": repr(exc)})
-                continue
-            k_eq = k_old(le) == k_old(ce)
-            y_eq = y_old(le) == y_old(ce)
-            status_eq = le["status"] == ce["status"]
-            rows_eq = la.base.rows == ca.base.rows
-            hist_eq = la.history == ca.history
-            cost_delta = int(ce["charged_cost"]) - int(le["cost"])
-            cost_delta_values[cost_delta] += 1
-            if not (k_eq and y_eq and status_eq and rows_eq):
-                if len(functional_loss_examples) < 20:
-                    functional_loss_examples.append({
-                        "state": repr(key[:2]), "token": tok,
-                        "K_equal": k_eq, "Y_equal": y_eq,
-                        "status_equal": status_eq, "rows_equal": rows_eq,
-                        "history_equal": hist_eq,
-                        "legacy_status": le["status"],
-                        "candidate_status": ce["status"],
-                        "cost_delta": cost_delta,
-                    })
-            elif not hist_eq:
-                history_only += 1
+                progress["candidate_calls"] = candidate_calls
+                progress["probe_pairs_completed"] += 1
+                k_eq = k_old(le) == k_old(ce)
+                y_eq = y_old(le) == y_old(ce)
+                status_eq = le["status"] == ce["status"]
+                rows_eq = la.base.rows == ca.base.rows
+                hist_eq = la.history == ca.history
+                cost_delta = int(ce["charged_cost"]) - int(le["cost"])
+                progress["cost_delta_histogram"][cost_delta] += 1
+                lp = production_present(le, probe_base.rows, la.base.rows)
+                cp = production_present(ce, probe_base.rows, ca.base.rows)
+                if lp:
+                    counters["legacy_production_present"] += 1
+                if cp:
+                    counters["candidate_production_present"] += 1
+                if le["status"] == "CREDIT_REJECT":
+                    counters["legacy_credit_reject"] += 1
+                if ce["status"] == "CREDIT_REJECT":
+                    counters["candidate_credit_reject"] += 1
+                if not rows_eq:
+                    counters["rows_different_count"] += 1
+                if k_old(le)["accepted"] != k_old(ce)["accepted"]:
+                    counters["accepted_different_count"] += 1
+                if not (k_eq and y_eq and status_eq and rows_eq):
+                    counters["functional_diff_total"] += 1
+                    if lp and not cp:
+                        counters["old_functional_loss_total"] += 1
+                    elif cp and not lp:
+                        counters["new_candidate_difference_total"] += 1
+                    else:
+                        counters["alternate_path_only_total"] += 1
+                    if progress["functional_loss_examples_saved"] < 20:
+                        progress["functional_loss_examples_saved"] += 1
+                        progress["functional_loss_examples"].append({
+                            "law": law, "token": tok,
+                            "K_equal": k_eq, "Y_equal": y_eq,
+                            "status_equal": status_eq, "rows_equal": rows_eq,
+                            "history_equal": hist_eq,
+                            "legacy_status": le["status"],
+                            "candidate_status": ce["status"],
+                            "cost_delta": cost_delta,
+                        })
+                elif not hist_eq:
+                    counters["history_only_diff_count"] += 1
+        total_calls = replay_calls + candidate_calls + legacy_calls
+        if total_calls != 25880:
+            raise AssertionError(("budget mismatch", total_calls, 25880))
+        combined = fresh_counters()
+        for c in progress["law_summaries"].values():
+            for kk in combined:
+                combined[kk] += c[kk]
+        out_doc.update({
+            "state": "OLD_F_FUNCTIONAL_DIFFS_FOUND" if combined["functional_diff_total"] else "OLD_F_PORT_PRESERVED",
+            "executed": True,
+            "states": progress["states"],
+            "probes": len(PROBES),
+            "replay_calls": replay_calls,
+            "candidate_calls": candidate_calls,
+            "legacy_calls": legacy_calls,
+            "total_calls": total_calls,
+            "combined_counts": combined,
+            "law_summaries": progress["law_summaries"],
+            "functional_loss_examples_saved": progress["functional_loss_examples_saved"],
+            "functional_loss_examples": progress["functional_loss_examples"],
+            "cost_delta_histogram": {str(k): v for k, v in progress["cost_delta_histogram"].items()},
+        })
+    except Exception as exc:
+        out_doc.update({
+            "state": "FAILED",
+            "executed": False,
+            "error": str(exc),
+            "error_type": type(exc).__name__,
+            "replay_calls": progress["replay_calls"],
+            "candidate_calls": progress["candidate_calls"],
+            "legacy_calls": progress["legacy_calls"],
+            "probe_pairs_completed": progress["probe_pairs_completed"],
+            "states_collected": progress["states"],
+            "law_summaries": progress["law_summaries"],
+            "functional_loss_examples_saved": progress["functional_loss_examples_saved"],
+            "functional_loss_examples": progress["functional_loss_examples"],
+        })
+        out_path.write_text(json.dumps(out_doc, sort_keys=True, indent=2) + "\n")
+        raise SystemExit(2)
 
-    total_calls = replay_calls + candidate_calls + legacy_calls
-    expected_total = 920 + 1040 * 12 * 2
-    if total_calls != expected_total:
-        raise AssertionError(("budget mismatch", total_calls, expected_total))
-    result = {
-        "schema": "u1r-clr1-t8-old-f-result-v1",
-        "candidate_source_sha256": CANDIDATE_SHA,
-        "prereg_sha256": prereg_sha,
-        "states": len(states),
-        "probes": len(PROBES),
-        "replay_calls": replay_calls,
-        "candidate_calls": candidate_calls,
-        "legacy_calls": legacy_calls,
-        "total_calls": total_calls,
-        "exceptions": exceptions,
-        "old_functional_loss_examples_count": len(functional_loss_examples),
-        "old_functional_loss_examples": functional_loss_examples,
-        "history_only_diff_count": history_only,
-        "cost_delta_histogram": dict(cost_delta_values),
-        "state": ("OLD_F_FUNCTIONAL_LOSS" if functional_loss_examples or exceptions
-                  else "OLD_F_PORT_PRESERVED"),
-        "boundary": "Fixed old-domain probe comparison only; not natural/future equivalence; declared +276 cost reported separately.",
-    }
-    out_path.write_text(json.dumps(result, sort_keys=True, indent=2) + "\n")
-    print(json.dumps(result, sort_keys=True, indent=2))
+    out_path.write_text(json.dumps(out_doc, sort_keys=True, indent=2) + "\n")
+    print(json.dumps({k: out_doc[k] for k in (
+        "state", "executed", "total_calls", "combined_counts",
+        "law_summaries")}, sort_keys=True, indent=2))
 
 
 if __name__ == "__main__":

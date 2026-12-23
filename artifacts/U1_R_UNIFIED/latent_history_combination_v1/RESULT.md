@@ -49,7 +49,7 @@
 
 执行前必须冻结精确合法种子 JSON、固定拍数、legacy/candidate 匹配臂、预期事件/摘要/成本、总转移预算与停止条件；禁止事后挑种子、调阈值、重跑或把离线搜索结果算作机器能力。
 
-已据此生成精确预注册 [exact_validation_prereg.json](exact_validation_prereg.json)（v2 SHA `00a52bee78e1d40b66fcdfcae85d8f26838297218cac9034a6e2085ede0940f4`）与种子构造脚本 [build_exact_validation_prereg.py](build_exact_validation_prereg.py)，直接纳入 AUD-161—171：固定合法种子（含 AUD-166 的 `S_isolated_latent_write`、AUD-168 的 `S_cancel_probe`）、21 次新候选/legacy 转移预算、T1—T8 对照与 stop conditions；T8 另绑定 25,880 次固定旧域调用执行器 [t8_old_f_runner.py](t8_old_f_runner.py)；精确预注册直接绑定两固定 ROM SHA，零转移构造校验通过。
+已据此生成精确预注册 [exact_validation_prereg.json](exact_validation_prereg.json)（v3 SHA `6e1d08504ad8d375604e8fcbf706bb197b028a99fe48712eec38de204994cb73`）与种子构造脚本 [build_exact_validation_prereg.py](build_exact_validation_prereg.py)，直接纳入 AUD-161—171：固定合法种子（含 AUD-166 的 `S_isolated_latent_write`、AUD-168 的 `S_cancel_probe`）、21 次新候选/legacy 转移预算、T1—T8 对照与 stop conditions；T8 另绑定 25,880 次固定旧域调用执行器 [t8_old_f_runner.py](t8_old_f_runner.py)；精确预注册直接绑定两固定 ROM SHA，零转移构造校验通过。
 
 **AUD-166/168/169 关键修正（尚未执行）**：
 - T5 改为 `S_isolated_latent_write`：第1拍两个 WRITE 对 A cell0 冲突全部被拒，accepted=[]，只有 CLR-1 保留 A cell0=1；第2拍 B 的 TTL 释放只改变 A 关系不读取的 B 字段并移除冲突，A 的窗口词/P0/R0/控制均不变；静态预测候选以保留的 A cell0 delta 接受 WRITE 并写 cell0=2，legacy 无 accepted/无 base 变化；这是隔离 CLR-1 保留律的必要性，而非原机器下一拍词差激活。
@@ -57,6 +57,16 @@
 - T7 改为从 T5 第1拍后真实潜伏状态保存/恢复 CLR1World 检查点，再续算第2拍并与不中断 observed 路径逐事件/状态比较；无观察路径只比较完整状态/credit。
 - T8 旧能力执行器固定 Q-GAP13-2a 1040×12 配对及 920 状态重放总 25,880 次调用；按 K/Y/D 功能与 +276 声明成本分账；仍为待 D 准入脚本，未运行。
 - T6 U10 69-offer 种子在 CLR-1 下静态请求/实扣 47,291≤53,248，预期 COMMIT（credit 5,957；legacy 47,015/6,233）；不降低初始信用、不改 GRANT、不宣称拒绝路径。
+
+**v3 / AUD-172—178 修正**：
+- AUD-172：T2 时刻字段显式化：legacy step2 `history_before_cell0=0`、delta 含 cell0、`history_after_cell0=1`；candidate `history_before=after=1` 且 delta 不含 cell0；不再用含糊 `legacy_history_cell0`。
+- AUD-173：T5 阳性仅能解释有限“潜伏保留→延迟激活→实际写入”，不证明产物后继复用、机制保持/重组/递归积累。
+- AUD-174：T8 输出将 G1 与 formation 分开统计；formation 对比包含 `formation_trial` 额外许可/128 预留，明确不能单独归因于 CLR-1。
+- AUD-175：T8 结果同时保存完整 `combined_counts` 与每 law 计数（functional_diff_total/old_functional_loss_total/new_candidate_difference_total/alternate_path_only_total/rows/accepted/reject），样例上限20与完整计数分离。
+- AUD-176：T8 任何异常立即停止并写出含已执行调用/阶段性计数的 FAILED 证据、非零退出；不再 continue。
+- AUD-177：T8 运行前直接核验两 ROM SHA。
+- AUD-178：一次性执行与授权真实性仍属外部提交/信任边界，不开特殊物理分支。
+- **分开准入**：v3 明确 `small_validation_21`（T1—T7，21次）与 `T8_old_f_25880`（25,880次）为独立准入单元；T8 缺陷不阻断小规模21次独立 D 审查。
 
 精确预注册仍未执行；所有静态预测均待独立 D 准入及用户授权后以固定预算核验。
 

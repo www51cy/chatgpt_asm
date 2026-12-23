@@ -10,7 +10,14 @@
     "AUD-168": "T2 uses fixed S_cancel_probe static SHA48 pattern: tick1 gate no-write + WRITE cell1=2; tick2 gate writes cell0=1 matching retained H in candidate -> cell0 delta disappears without read-clear; legacy delta cell0 persists.",
     "AUD-169": "T7 restores candidate checkpoint at post-T5-step1 where latent A cell0 is actually retained, continues one step, compares event/state to uninterrupted T5 step2.",
     "AUD-170": "T8 fixed executor and budget: 920 archive-state replay + 1040x12x2=24960 probe transitions = 25880; separate cost/functional reporting.",
-    "AUD-171": "Fixed ROM SHA256 values directly included and verified in prereg."
+    "AUD-171": "Fixed ROM SHA256 values directly included and verified in prereg.",
+    "AUD-172": "T2 time fields explicit: legacy history_before=0, delta contains cell0, history_after=1; candidate before=after=1 and delta lacks cell0.",
+    "AUD-173": "T5 confirms limited delayed latent retention causing a new accepted write; it does not prove downstream reuse, mechanism retention, recombination or recursive accumulation.",
+    "AUD-174": "T8 reports G1-public and formation-asset comparisons separately; formation_trial includes permit/128 reserve, so differences there are not attributed solely to CLR-1.",
+    "AUD-175": "T8 reports complete difference counters separately from saved examples.",
+    "AUD-176": "T8 stops on any exception and writes partial failure evidence; no continue-on-error.",
+    "AUD-177": "T8 runner directly verifies both fixed ROM SHA256 before transitions.",
+    "AUD-178": "One-shot execution and authorization authenticity remain external trust/commit boundaries; not cryptographically proven by CLI files."
   },
   "boundary": "Exact v2 seeds/controls/budget and cancellation/isolated contribution fixtures fixed; zero transitions executed. Execution requires independent D admission binding this prereg SHA and explicit user authorization.",
   "candidate_id": "U1-R-CLR-1",
@@ -37,7 +44,31 @@
     "Any claim from latent count, accepted-only diff, or unexecuted static reasoning",
     "Any unapproved transition, budget increase, rerun, or GRANT override"
   ],
-  "schema": "u1r-clr1-exact-validation-prereg-v2",
+  "independent_admission_units": {
+    "T8_old_f_25880": {
+      "bytes_executor": "artifacts/U1_R_UNIFIED/latent_history_combination_v1/t8_old_f_runner.py",
+      "calls": 25880,
+      "formation_comparison_boundary": "formation states compare against formation_trial law (includes permit/128 reserve), must be reported separately from G1-public comparison and not used alone for CLR-1 causality",
+      "requires_separate_independent_D": true,
+      "test": "T8"
+    },
+    "small_validation_21": {
+      "T8_does_not_block": true,
+      "eligible_for_independent_D_admission": true,
+      "new_candidate_legacy_calls": 21,
+      "tests": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7"
+      ]
+    }
+  },
+  "schema": "u1r-clr1-exact-validation-prereg-v3",
+  "scientific_scope": "T5 positive only establishes finite delayed latent retention activates an otherwise ineligible WRITE and changes base material; no mechanism reuse/recombination/recursive accumulation claim (AUD-173).",
   "seeds": {
     "S_cancel_probe": {
       "candidate_checkpoint_roundtrip": true,
@@ -4539,7 +4570,7 @@
       "tick": 0
     }
   },
-  "status": "EXACT_SEEDS_V2_FIXED_NO_TRANSITION_EXECUTED_PENDING_D_AND_USER_AUTH",
+  "status": "EXACT_SEEDS_V3_FIXED_NO_TRANSITION_EXECUTED_PENDING_SEPARATE_D_AND_USER_AUTH",
   "tests": [
     {
       "arms": [
@@ -4592,7 +4623,7 @@
       "id": "T2_difference_cancellation",
       "seed": "S_cancel_probe",
       "static_prediction": {
-        "note": "Gate writes cell0=1; candidate retained H cell0 already 1 => delta disappears without accepted clear; legacy still has delta cell0 after step2 (retained H=0, not read-cleared).",
+        "note": "AUD-172 time fields explicit: legacy history_before.cell0=0, delta includes cell0, history_after.cell0=1 (history becomes current physical snapshot X even though delta was not read-cleared). Candidate history_before=after=1 and delta cell0 absent. Base relation_changes=[] for both; gate wrote cell0=1.",
         "step1": {
           "accepted_kinds": [
             "WRITE"
@@ -4609,10 +4640,10 @@
           ],
           "candidate_charged_cost": 18145,
           "candidate_credit_after": 35103,
-          "candidate_history_cell0": 1,
+          "candidate_history_after_cell0": 1,
           "legacy_charged_cost": 17869,
           "legacy_credit_after": 35379,
-          "legacy_history_cell0": 0,
+          "legacy_history_after_cell0": 0,
           "offered_count": 1,
           "status": "COMMIT"
         },
@@ -4624,7 +4655,8 @@
           "candidate_charged_cost": 18145,
           "candidate_credit_after": 35103,
           "candidate_delta_contains_cell0": false,
-          "candidate_history_cell0": 1,
+          "candidate_history_after_cell0": 1,
+          "candidate_history_before_cell0": 1,
           "gate": [
             [
               1,
@@ -4636,7 +4668,8 @@
           "legacy_charged_cost": 17869,
           "legacy_credit_after": 35379,
           "legacy_delta_contains_cell0": true,
-          "legacy_history_cell0": 0,
+          "legacy_history_after_cell0": 1,
+          "legacy_history_before_cell0": 0,
           "status": "COMMIT"
         }
       }
@@ -4675,7 +4708,7 @@
         "base_relation_changes": [],
         "candidate_charged_cost": 18145,
         "candidate_credit_after": 35103,
-        "candidate_history_cell0": 0,
+        "candidate_history_after_cell0": 0,
         "candidate_latent_cleared": [
           [
             1,
@@ -4684,7 +4717,7 @@
         ],
         "legacy_charged_cost": 17869,
         "legacy_credit_after": 35379,
-        "legacy_history_cell0": 0,
+        "legacy_history_after_cell0": 0,
         "offered_pairs": [
           [
             48,

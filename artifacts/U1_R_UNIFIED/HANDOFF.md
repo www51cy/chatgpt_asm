@@ -255,3 +255,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-23 A · S01 综合证据索引补全与反重复
 
 按 [A 修正裁决](../../decisions/A_MAP_S01_EVIDENCE_CORRECTION.md)：S01节点/§4.2补 R5B/未来闭包/§159/§178/§180/Q-GAP13-4a 证据链接并压缩重复叙述；不新增节点/边/规则；S01 OPEN、坐标 U10、Q-GAP13-5 候选保持；综合不证明 MAP 推理有效或新机制；零新自然运行，冻结基座/入口/GRANT/旧证据不变。
+
+
+## 2026-12-23 A · Q-GAP13-4b 关系变化层次
+
+[A 裁决](../../decisions/A_Q_GAP13_4B_RELATION_LAYERS.md) 与 [结果](../../artifacts/U1_R_UNIFIED/gap13_relation_layers/RESULT.md)：固定G1/formation 800相邻对，在撤销t关系写入的同一固定归档对照下，下一拍offered完整改变176/结构113/仅值63；activated161/146/15；accepted149/134/15；示例与定义见JSON/脚本。仅是局部反事实层次计数，非新机制/C1/旧功能/递归/自然证据；A待独立D，GAP-13 OPEN，冻结基座/入口/GRANT/旧证据不变，零新自然运行。

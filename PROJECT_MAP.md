@@ -109,11 +109,11 @@ flowchart TD
 | BRW1 最小单元代数与历史差异 | Z3/729 规则对、36 条强规则、差异见证；参考 Cell 的有限历史保持/读出 | `SPEC.md`、`CELL_SPEC_v1.0.md`、代码与测试在快照；限参考 Formation/数学能力，不主张自然记忆或载体 |
 | BRW2 组合代数与网络 Formation | ⊕/⊗ 基础组合、网络聚合/anchor/seed 动态赋值 | `SUBSTRATE_COMPOSITION_SPEC_v1.1.md`、`NETWORK_FORMATION_v0.1/0.2/0.3.md` 在快照；Formation-only，未物化整机 |
 | BRW3 行为分型与时序刻画 | 36 强规则形成行为分型、单器件时序行为资料 | 时序规格在快照可读；完整行为分型探针/审计原件未入快照，相关计数按 MANIFEST REPORTED |
-| BRW4 任务诱导组合 | 任务判据、分区互补性、任务特异配对，不是单纯容量增加 | MANIFEST 记录 Task Capability Formation / Task-Induced Minimal Composition；原文档、程序、独立审计未入快照，REPORTED |
-| BRW5 计算单元闭包与 2-node 能力边界 | 联合能力 672 对；L=4 全部二元函数 65,536、2-node 可解 5,390、不可解 60,146 | MANIFEST 记录 Computational Unit Closure Probe；原探针/脚本未入快照，REPORTED；仅为结构必要性材料，不是科研目标 |
-| BRW6 子令集与程序组合 | 26 类子令；程序组合终态 26/26、严格贯穿 20/26 | MANIFEST 记录 Program Composition Formation / PairChannel 子令；完整程序组合原件与审计未入快照，REPORTED |
+| BRW4 任务诱导组合 | 任务判据、分区互补性、任务特异配对，不是单纯容量增加 | 原件已恢复至 `artifacts/MINIMAL_UNIT_COMPOSITION_RESTORE/docs/TASK_INDUCED_MINIMAL_COMPOSITION_v0.1.md`；任务数值未本轮独立重算 |
+| BRW5 计算单元闭包与 2-node 能力边界 | 联合能力 672 对；L=4 全部二元函数 65,536、2-node 可解 5,390、不可解 60,146 | 原件已恢复至 `artifacts/MINIMAL_UNIT_COMPOSITION_RESTORE/docs/COMPUTATIONAL_UNIT_CLOSURE_PROBE_v0.1.md`；独立重算确认 L3 50/256/0、L4 52/5390/60146、B1 配对 672（见恢复包结果 JSON）；仅为结构必要性材料 |
+| BRW6 子令集与程序组合 | 26 类子令；程序组合终态 26/26、严格贯穿 20/26 | 原件与审计已恢复至 `artifacts/MINIMAL_UNIT_COMPOSITION_RESTORE/docs/PROGRAM_COMPOSITION_FORMATION_v0.1.md`；多跳程序组合数值未本轮独立重放 |
 
-**边界与断点**：以上为有限域 Formation/任务证据，未证明自写回、生产、递归积累、自然选择或开放进化；BR-W 与 U1/L567 仅为共同数学起点或工程参考，不是已证谱系。历史 STOP-G 与范围限制继续有效，不因补图而自动解除。缺失原件与“组合能力到机器内生形成/消费/重组”的桥接分别登记为 GAP-12、GAP-13；在恢复原件和精确预注册前不执行新机器/Formation/数学计算。
+**边界与断点**：以上为有限域 Formation/任务证据，未证明自写回、生产、递归积累、自然选择或开放进化；BR-W 与 U1/L567 仅为共同数学起点或工程参考，不是已证谱系。历史 STOP-G 与范围限制继续有效，不因补图或恢复文档而自动解除。核心原件已恢复到 `artifacts/MINIMAL_UNIT_COMPOSITION_RESTORE/` 并做有限计数复核；仍缺历史探针脚本、未全量独立重放，且“组合能力到机器内生形成/消费/重组”的桥接仍登记为 GAP-12/GAP-13；在具体命题预注册前不执行新机器/Formation/自然计算。
 
 ### 2.2 四个相互反馈的研究问题
 
@@ -252,7 +252,7 @@ U10 已实际触及该问题的反证：合法三 LIVE、全零92格、unified�
 
 | GAP-11 | 共同数学起点、ASM独立线及92格布局的真实发生关系 | BR-W构件及U1布局可核验；45→48→60→84→92构造理由见§2.1.1及[谱系核查](design/MINIMAL_UNIT_TO_92.md)，仅REPORTED。需补最早立项、D282 §145–149、B71–B73原始包与独立审计、B72/B74规则带及源历史提交，验证三节/七位/十一字/四位的实际选择与传递。保留不连续、非最小唯一解及非自然祖先边界；不阻断独立已证的冻结U1/D04基线。 |
 
-| GAP-12 | BR-W 最小单元内部组合/行为/程序链原件的仓库完整性 | MANIFEST 记录多项 Formation 探针、审计与脚本（包括 Task Capability Formation、Task-Induced Minimal Composition、Computational Unit Closure Probe、Program Composition Formation 等），当前快照只收入部分规格/代码；缺失原件须按准确文件名、源提交、SHA256 与必需/可选清单恢复核对，不能凭摘要升级为独立复算事实或重做已封账研究。 |
+| GAP-12 | BR-W 最小单元内部组合/行为/程序链原件的仓库完整性 | 核心六份文档及四个源中仍存在的 regen/审计脚本已从源提交逐字节恢复到 `artifacts/MINIMAL_UNIT_COMPOSITION_RESTORE/`（SHA256/SOURCE_PINS/RESTORE 记录）；仍缺历史 `/tmp` 探针脚本（列名保留，不伪造），其余历史计数未全部独立重放。GAP-12 收窄但未完全闭合；不得把恢复文本当全部独立审计通过。 |
 | GAP-13 | BR-W 外部定义/Formation 组合能力 → U1-R 机器内生形成、消费与重组 | BR-W 的组合、子令与程序组合只显示有限 Formation 能力；其与 U1-R 实际历史、关系生产、递归积累之间没有已证自然谱系或内生机制桥接；需具体数学/工程命题与反证，不能把外部组合能力直接当当前机器能力。 |
 <!-- MAP_GAPS_END -->
 
@@ -266,9 +266,11 @@ v0.2 的原始读取、20段/5440行来源核验、EOF矩阵及审查范围保�
 
 2026-12-23 本次派生修订以 `bb737a36` 为快照：补入 H01→BRW1–BRW6 的历史科研链、GAP-12/13 和 U10 非唯一主线的说明；未恢复缺失原件、未独立复算历史计数、零新增机器/自然拍，所有既有 GAP 保留，BR-W 与 U1 的未证关系保持 OPEN/REPORTED。
 
+2026-12-23 GAP-12 恢复修订以 `36146ebc` 为快照：将必要 BR-W 文档和四个源存脚本恢复到 `artifacts/MINIMAL_UNIT_COMPOSITION_RESTORE/`，以独立脚本复核闭包计数（L3/L4 及 B1 配对），GAP-12 收窄未闭合；零新增机器/自然拍，既有证据边界与 STOP-G 保留。
+
 ## 9. 附录：可机器检查的节点和边登记
 
-<!-- MAP_META: version=0.3; status=DRAFT; owner=A; snapshot=bb737a36f2358e44461a0bf54064da70a0494302 -->
+<!-- MAP_META: version=0.3; status=DRAFT; owner=A; snapshot=36146ebcf75fc7104b2f7519b9849fd72832ecba -->
 
 本地图唯一版本基线为 MAP_META 中的 snapshot（编制时的完整仓库 commit）；上文历史出处仅说明原稿来源，不参与版本判定。
 
@@ -290,9 +292,9 @@ v0.2 的原始读取、20段/5440行来源核验、EOF矩阵及审查范围保�
 | BRW1 | 最小单元怎样保存并读出历史差异？ | BR-W 参考快照的 Z3/729 规则与强规则代数 | 有限参考工程/数学能力；非 U1 祖先或自然记忆证明；原件/测试在快照 | OPEN | DOCUMENTED | [SPEC](bases/MINIMAL_UNIT/SPEC.md)、[CELL](bases/MINIMAL_UNIT/docs/CELL_SPEC_v1.0.md) |
 | BRW2 | 最小单元怎样组合出基础关系与网络条件？ | BRW1 的 Cell/规则代数；⊕、⊗、aggregation、anchor、seed | Formation-only 规格已在快照；未物化整机，边界为设计/受限组合 | OPEN | DOCUMENTED | [组合规格](bases/MINIMAL_UNIT/docs/SUBSTRATE_COMPOSITION_SPEC_v1.1.md)、[网络v0.3](bases/MINIMAL_UNIT/docs/NETWORK_FORMATION_v0.3.md) |
 | BRW3 | 强 Cell 的行为/时序身份如何区分？ | BRW1 的强规则及当前时序规格 | 时序资料在快照；完整行为分型原件仅 MANIFEST 记录，待恢复 | OPEN | REPORTED | [时序](bases/MINIMAL_UNIT/docs/TEMPORAL_BEHAVIOR_v0.1.md)、[MANIFEST](bases/MINIMAL_UNIT/MANIFEST.md) |
-| BRW4 | 组合能否按任务产生单构件不具备的能力？ | BRW2 组合条件；任务判据与分区互补性 | 任务诱导组合结论按 MANIFEST 记录；原探针/审计未入快照，REPORTED | OPEN | REPORTED | [MANIFEST](bases/MINIMAL_UNIT/MANIFEST.md) |
-| BRW5 | 组合能力的边界在哪里，哪些函数不可由2-node实现？ | BRW4 任务诱导组合；2-node ⊕ 共享词能力边界 | MANIFEST 记 672 联合能力配对、L4 5390/65536 可解、60146 不可解；未本轮复算，非科研目标 | OPEN | REPORTED | [MANIFEST](bases/MINIMAL_UNIT/MANIFEST.md) |
-| BRW6 | 子令与程序组合能形成何种多跳能力？ | BRW2 的 PairChannel/组合结构；26类子令、程序组合 | 26成员、终态26/26、严格20/26 按 MANIFEST；原程序组合审计未入快照，REPORTED | OPEN | REPORTED | [PairChannel](bases/MINIMAL_UNIT/docs/PAIR_CHANNEL_FORMATION_v0.1.md)、[MANIFEST](bases/MINIMAL_UNIT/MANIFEST.md) |
+| BRW4 | 组合能否按任务产生单构件不具备的能力？ | BRW2 组合条件；任务判据与分区互补性 | 原件已恢复；任务数值未本轮独立重算 | OPEN | DOCUMENTED | [原件](artifacts/MINIMAL_UNIT_COMPOSITION_RESTORE/docs/TASK_INDUCED_MINIMAL_COMPOSITION_v0.1.md) |
+| BRW5 | 组合能力的边界在哪里，哪些函数不可由2-node实现？ | BRW4 任务诱导组合；2-node ⊕ 共享词能力边界 | 原件已恢复；独立复算确认 L3 50/256/0、L4 52/5390/60146、B1 配对672；其余未复核 | OPEN | DOCUMENTED | [原件](artifacts/MINIMAL_UNIT_COMPOSITION_RESTORE/docs/COMPUTATIONAL_UNIT_CLOSURE_PROBE_v0.1.md)、[复算](artifacts/MINIMAL_UNIT_COMPOSITION_RESTORE/closure_verification_result.json) |
+| BRW6 | 子令与程序组合能形成何种多跳能力？ | BRW2 的 PairChannel/组合结构；26类子令、程序组合 | 原件与审计已恢复；多跳程序组合数值未本轮独立重放 | OPEN | DOCUMENTED | [原件](artifacts/MINIMAL_UNIT_COMPOSITION_RESTORE/docs/PROGRAM_COMPOSITION_FORMATION_v0.1.md)、[审计](artifacts/MINIMAL_UNIT_COMPOSITION_RESTORE/docs/PROGRAM_COMPOSITION_AUDIT_v0.1.md) |
 | H02 | 确定实际基座与语义 | 历史机器版本与主动基座选择 | U1冻结/L567独立；非自然后代 | OPEN | DOCUMENTED | [旧CURRENT 顶部明确裁决](https://github.com/www51cy/chatgpt_asm/blob/e9c01e569ca978ab448579cbac22a5015d9c500c/CURRENT.md) |
 | H03 | 真实观察与恢复 | E1–E5S观察链 | 矩阵及检查点；非自然证据 | OPEN | DOCUMENTED | [E1–E5S](engineering/README.md) |
 | H04 | 继承是否保持实际功能 | 历史读写及匹配干预 | 材料与功能有别 | OPEN | DOCUMENTED | [NL54-R](artifacts/NL54R/REPORT.md) |

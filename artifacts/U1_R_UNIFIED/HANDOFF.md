@@ -270,3 +270,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-23 A · Q-GAP13-6 收口与 Q-GAP13-5 准入闸
 
 按 [A 裁决](../../decisions/A_Q_GAP13_5_INTAKE_AND_STOP_ARCHIVE_LOCAL.md)：Q-GAP13-4b/6作为固定归档描述性基线保留，不再默认扩充CSV/统计/局部拆解；其接受率、结构键与read-key重叠仅为假设。下一工作须提交满足Q-GAP13-5的版本化候选/具体命题（旧F保持、历史→后继关系/消费条件、无预装目标、固定b/W/KYD/对照/负控/资源Q/观察边界）并经独立D准入；在此之前GAP-13为NO_NEW_INCREMENT。冻结U1/L567/I08、公开入口、GRANT、旧证据不变，零新自然运行。
+
+
+## 2026-12-23 A · Q-GAP13-5a 三拍链见证
+
+[A 裁决](../../decisions/A_Q_GAP13_5A_CHAIN_WITNESSES.md)与[结果](../../artifacts/U1_R_UNIFIED/gap13_5a_chain_witnesses/RESULT.md)：固定G1/formation 680三拍组，actual完整event重放校验；control仅去t accepted写入同history/资源/tape等，续同token t+1,t+2。accepted结构差异115；offered-only链64（G1 17/formation47），activated-only 52，accepted-only 47；64条CSV/JSON witnesses。为Q-GAP13-5预备线索，非单关系因果/功能消费/旧F保持/新机制/递归/自然；A待独立D；下一只用64条定集做具体命题/版本化候选并预注册+D，不扩大扫描；GAP-13 OPEN，冻结基座/入口/GRANT/旧证据不变，零新自然运行。

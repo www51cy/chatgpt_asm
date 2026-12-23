@@ -94,12 +94,8 @@ def run_arm(root, rs, arm):
         if arm == "actual":
             if after.digest() != ref["after"] or ev["before"] != ref["before"] or ev["after"] != ref["after"]:
                 raise AssertionError(("actual state digest mismatch", ref["tick"]))
-            for field in ("status", "firstfill", "relation_changes", "allocation", "seal", "released"):
-                if st.enc(ev[field]) != st.enc(ref[field]):
-                    raise AssertionError(("actual event mismatch", ref["tick"], field))
-            for field in ("offered", "activated", "accepted"):
-                if relation_set(ev[field]) != relation_set(ref[field]):
-                    raise AssertionError(("actual relation mismatch", ref["tick"], field))
+            if st.enc(ev) != st.enc({k: ref[k] for k in ev}):
+                raise AssertionError(("actual full event field mismatch", ref["tick"]))
         rows.append({
             "tick": ev["tick"],
             "before": ev["before"],
@@ -115,12 +111,12 @@ def run_arm(root, rs, arm):
 
 
 def main(out, profile="compat"):
-    key, rs = load_window(profile)
-    root = vst.root(rs)
     input_path = ROOT / "artifacts/U1_R_UNIFIED/formation_integration_world.jsonl.gz"
     input_sha = hashlib.sha256(input_path.read_bytes()).hexdigest()
     if input_sha != EXPECTED_FORMATION_SHA256:
         raise SystemExit("formation archive SHA256 mismatch")
+    key, rs = load_window(profile)
+    root = vst.root(rs)
     arms = ("actual", "strip_pointer", "strip_supply", "strip_material", "strip_combo", "strip_all")
     data = {arm: run_arm(root, rs, arm) for arm in arms}
     # Verify actual replay matches archived fields and record differences.
@@ -133,7 +129,7 @@ def main(out, profile="compat"):
         for row in data[arm]:
             row["firstfill_diff_from_actual"] = row["firstfill"] != actual_ff[row["tick"]]
     result = {
-        "schema": "gap13-361-367-controls-v1",
+        "schema": "gap13-361-367-controls-v2",
         "input_gzip_sha256": input_sha,
         "window_root_digest": root.digest(),
         "window_key": list(key),

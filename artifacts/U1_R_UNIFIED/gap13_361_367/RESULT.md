@@ -1,9 +1,9 @@
 # Q-GAP13-4a · Formation 361—367 连续加工候选窗口的固定归档分层对照（A 实算）
 
 - 角色：A；基线 HEAD：`006b9140dd56fd76f5181dd5f9e9d803448df1a8`。
-- 脚本：[verify_361_367_controls.py](verify_361_367_controls.py)；结果：[controls_361_367_compat.json](controls_361_367_compat.json)；校验：[SHA256SUMS](SHA256SUMS)。
+- 脚本：[verify_361_367_controls.py](verify_361_367_controls.py)；结果：[controls_361_367_compat.json](controls_361_367_compat.json)（schema `gap13-361-367-controls-v2`）；校验：[SHA256SUMS](SHA256SUMS)。
 - 输入：[formation_integration_world.jsonl.gz](../../artifacts/U1_R_UNIFIED/formation_integration_world.jsonl.gz)，gzip SHA256 `8c4f34afa8188087a519b03521f256d0229e9aa2889fbd1e4c39eb4d4656e2db`；窗口 `holdout / store/writer/segments/000000005985-000000006256.jsonl.gz / compat / 6137`；窗口根摘要 `7aae160706c2e0ea612054bd78f4b0828cb5faae1bc2f7b6230b813708361c71`；ticks 361—367。
-- 操作：用冻结 formation 加工律与固定归档 token 逐拍推进；每个非 actual 臂在某拍原生转移后，仅从该拍状态中剥离指定字段类的关系写入，再继续下一个固定 token。不是新机器/自然运行，不改公开入口或冻结基座。脚本现强制匹配输入 SHA256、精确窗口 key，并对 actual 臂逐拍校验 before/after 摘要及完整原生事件字段。
+- 操作：用冻结 formation 加工律与固定归档 token 逐拍推进；每个非 actual 臂在某拍原生转移后，仅从该拍状态中剥离指定字段类的关系写入，再继续下一个固定 token。不是新机器/自然运行，不改公开入口或冻结基座。脚本现于读取归档前强制匹配输入 SHA256、精确窗口 key，并对 actual 臂逐拍校验 before/after 摘要及完整原生 event 字段（canonical JSON，保留关系顺序/重复）。
 
 ## 实际各臂
 
@@ -32,3 +32,8 @@
 - 这支持该窗口的连续首填序列可由已归档原生指令的地址推进、供值、材料写入分工解释；`P0/R0/WRITE` 本身是预设指令语义，不证明新机制形成、组合新增性、旧功能保持、递归积累或自然演化。
 - 该对照是在固定归档输入上对已接受写入做事后剥离的局部混合反事实，不是合法的新机器候选物理，也不是完整资源/Q/后继可达证书；结果待独立 D 复核。局部拆解路线至此收口。
 - 下一阶段若研究“有效组织由历史形成并再入”，必须在此类局部因果证据基础上进一步提出版本化候选/具体匹配对照，并重新预注册、经独立 D 准入；不扩大同类归档搜索，不改冻结基座。
+
+
+## 2026-12-23 AUD-46—AUD-50 收口修正
+
+脚本已按 AUD-46—49 收紧：调用前输入SHA校验、actual完整原生event canonical比对（保留关系顺序/重复）、schema升为v2；结果统计不变。`combo_equals_all_observed_summary`仅七拍摘要/摘要记录相等，既非完整状态字节相等也非功能等价；材料剥离为观察定义负控。独立D准入缺口保留（AUD-50）。局部拆解路线正式收口，下一步须以能指导构造的数学/版本化候选为目标，先预注册和独立D准入；GAP-13 OPEN。

@@ -60,7 +60,10 @@ CSV_COLS = [
     "actual_pair_reader_count", "actual_pair_reader_same_word_offered",
     "actual_pair_reader_same_struct_offered",
     "actual_relation_changes", "group_remove_relation_changes",
-    "group_remove_firstfill", "combination_class",
+    "group_remove_firstfill", "group_remove_state_output_diff",
+    "group_remove_firstfill_diff", "group_remove_accepted_count_diff",
+    "strict_collective_group_dependency", "all_arms_admissible_status_commit",
+    "combination_class",
 ]
 
 
@@ -148,6 +151,19 @@ def output_summary(ev, after):
         "firstfill": ev["firstfill"], "allocation": ev["allocation"],
         "seal": ev["seal"], "released": ev["released"],
         "after_digest": after.digest(),
+    }
+
+
+def output_diff(actual_out, other_out):
+    state_fields = ("status", "relation_changes", "firstfill",
+                    "allocation", "seal", "released")
+    fields = [f for f in state_fields if actual_out[f] != other_out[f]]
+    return {
+        "state_output_fields_diff": fields,
+        "state_output_diff": bool(fields),
+        "firstfill_diff": actual_out["firstfill"] != other_out["firstfill"],
+        "accepted_count_diff": (
+            actual_out["accepted_count"] != other_out["accepted_count"]),
     }
 
 
@@ -364,18 +380,39 @@ def main(outdir):
         same_word_d_offered = any(
             ident_dict(x) == ident_dict(a1["accepted"][didx]) for x in ev_s["offered"])
 
+        # AUD-80/81: legality/status and the complete strict conjunction.
+        arms_admissible_status_commit = (a1["status"] == "COMMIT")
+        if not arms_admissible_status_commit:
+            raise AssertionError(("non-COMMIT actual status", rec, a1["status"]))
+        actual_out = output_summary(a2, states[idx + 2])
+        group_out = output_summary(ev_g, after_g)
+        group_diff = output_diff(actual_out, group_out)
+        strict_collective = (
+            len(G) > 1 and value_changed and
+            not any(member_rows_changed) and not any(member_p_changed) and
+            group_rows_changed and group_p_changed and not group_roles and
+            keep_one_all_rows and keep_one_all_roles and keep_one_all_events and
+            bool(actual_roles) and arms_admissible_status_commit)
+
         # Classification of fixed-set combination behavior.
         if not value_changed:
             combo_class = "field_value_noop"
         elif len(G) == 1 and member_rows_changed[0] and not single_roles:
             combo_class = "singleton_writer_state_read_dependency"
+        elif strict_collective:
+            combo_class = "collective_writer_group_dependency"
         elif (len(G) > 1 and not any(member_rows_changed) and
               group_rows_changed and group_p_changed and not group_roles):
-            combo_class = "collective_writer_group_dependency"
+            combo_class = "collective_group_not_strict"
         else:
             combo_class = "other"
         stats["combination_class:" + combo_class] += 1
         stats["group_size:" + str(len(G))] += 1
+        stats["strict_collective_records"] += strict_collective
+        stats["strict_collective_vs_minimal_mismatch"] += (
+            strict_collective != (
+                len(G) > 1 and not any(member_rows_changed) and
+                group_rows_changed and group_p_changed and not group_roles))
         if len(G) > 1:
             stats["multi_writer_group_records"] += 1
             stats["multi_writer_keep_one_all_rows_equal"] += keep_one_all_rows
@@ -387,6 +424,10 @@ def main(outdir):
             stats["multi_writer_group_removal_rows_changed"] += group_rows_changed
             stats["multi_writer_group_removal_p_changed"] += group_p_changed
             stats["multi_writer_group_removal_kills_pair"] += (not group_roles)
+        if strict_collective:
+            stats["strict_collective_state_output_diff_records"] += group_diff["state_output_diff"]
+            stats["strict_collective_firstfill_diff_records"] += group_diff["firstfill_diff"]
+            stats["strict_collective_accepted_count_diff_records"] += group_diff["accepted_count_diff"]
         stats["value_changed_records"] += value_changed
         stats["group_removal_rows_changed"] += group_rows_changed
         stats["group_removal_p_changed"] += group_p_changed
@@ -449,17 +490,20 @@ def main(outdir):
                 "pair_roles": group_roles,
                 "pair_role_counts": role_counts(ev_g, pair),
                 "event_equals_actual": enc(ev_g) == enc(a2),
+                "output_diff_from_actual": group_diff,
                 "output": output_summary(ev_g, after_g),
             },
             "keep_one_writer": keep_one,
             "keep_one_all_rows_equal_actual": keep_one_all_rows,
             "keep_one_all_pair_roles_equal_actual": keep_one_all_roles,
             "keep_one_all_events_equal_actual": keep_one_all_events,
+            "arms_admissible_status_commit": arms_admissible_status_commit,
             "actual": {
                 "pair_roles": actual_roles,
                 "pair_role_counts": role_counts(a2, pair),
-                "output": output_summary(a2, states[idx + 2]),
+                "output": actual_out,
             },
+            "strict_collective_group_dependency": strict_collective,
             "combination_class": combo_class,
         }
         records.append(record)
@@ -483,12 +527,40 @@ def main(outdir):
         stats["collective_field_class:" + r["field_class"]] += 1
         stats["collective_kind:" + r["witness"]["kind"]] += 1
         stats["collective_label:" + r["witness"]["label"]] += 1
+        stats["strict_collective_arms_admissible"] += r["arms_admissible_status_commit"]
+        stats["strict_collective_actual_pair_roles_accepted"] += (
+            "accepted" in r["actual"]["pair_roles"])
+        stats["strict_collective_only_target_field_changed"] += (
+            len(r["group_remove"]["changed_fields"]) == 1 and
+            r["group_remove"]["changed_fields"][0].startswith(
+                r["witness"]["write_field"] + ":"))
     for r in records:
         stats["keep_one_all_rows_equal:" + str(r["keep_one_all_rows_equal_actual"])] += 1
         stats["keep_one_all_roles_equal:" + str(r["keep_one_all_pair_roles_equal_actual"])] += 1
+        stats["keep_one_all_events_equal:" + str(r["keep_one_all_events_equal_actual"])] += 1
+
+    state_output_diff_records = []
+    for r in collective:
+        od = r["group_remove"]["output_diff_from_actual"]
+        if od["state_output_diff"]:
+            state_output_diff_records.append({
+                "label": r["witness"]["label"],
+                "window": r["witness"]["window"],
+                "t": r["witness"]["t"],
+                "next_tick": r["witness"]["next_tick"],
+                "later_tick": r["witness"]["later_tick"],
+                "write_field": r["witness"]["write_field"],
+                "write_value": r["witness"]["write_value"],
+                "writer_group_size": r["writer_group_size"],
+                "state_output_fields_diff": od["state_output_fields_diff"],
+                "actual_relation_changes": r["actual"]["output"]["relation_changes"],
+                "group_remove_relation_changes": r["group_remove"]["output"]["relation_changes"],
+                "actual_firstfill": r["actual"]["output"]["firstfill"],
+                "group_remove_firstfill": r["group_remove"]["output"]["firstfill"],
+            })
 
     result = {
-        "schema": "gap13-5a-combination-sets-v1",
+        "schema": "gap13-5a-combination-sets-v2",
         "inputs": EXPECTED,
         "fixed_witness_set": {
             "raw_records": len(records),
@@ -501,19 +573,28 @@ def main(outdir):
             "single_member_removal": "for each r in G_p remove only r from t+1 accepted composition",
             "group_removal": "remove all G_p from t+1 accepted composition; keep same X1/tick/tape/cursor/credit",
             "keep_one_writer": "for each r in G_p remove G_p\\{r}; keep all other accepted relations",
+            "admissibility": "every constructed intervention state passes World legality and all arms "
+                             "retain COMMIT status; general mathematics keeps legal-domain membership "
+                             "separate from state/field contribution",
             "successor_reader_identity": "actual t+2 offered pair-reader (actor,address,kind,word) presence "
                                          "in single-d-removal t+2 offered set (AUD-77)",
         },
+        "collective_state_output_diff_records": state_output_diff_records,
         "summary": dict(sorted(stats.items())),
         "records": records,
         "boundary": (
             "Fixed 64 Q-GAP13-5a witness records only; no archive rescan, no new machine or "
             "natural run. Group removal is a set-level fixed-archive composition intervention; "
-            "field-p change is recorded separately from whole-row change. Individual non-necessity "
-            "does not imply group non-necessity. Group member identity persistence is distinct "
-            "from successor reader identity persistence. Local t+2 read/output dependence is "
-            "not functional consumption, old-F preservation, new K/Y/D capability, organization "
-            "formation, recursion, or natural evidence; independent D remains pending."
+            "field-p change is recorded separately from whole-row change. Legality/COMMIT is "
+            "checked for every arm and remains a separate precondition in the general math "
+            "(AUD-80). Individual non-necessity does not imply group non-necessity. The 18 "
+            "keep-one arms show local replacement/alternative supply, not complementarity "
+            "for new capability (AUD-78). Resource/credit/offered cost are held fixed, so no "
+            "resource-efficiency or robustness claim (AUD-82). Group member identity persistence "
+            "is distinct from successor reader identity persistence. Local t+2 read/output "
+            "changes (including firstfill value differences) are not functional consumption, "
+            "old-F preservation, new K/Y/D capability, organization formation, recursion, or "
+            "natural evidence; independent D remains pending."
         ),
     }
     (out / "combination_check_result.json").write_text(
@@ -561,6 +642,16 @@ def main(outdir):
                     r["group_remove"]["output"]["relation_changes"]),
                 "group_remove_firstfill": len(
                     r["group_remove"]["output"]["firstfill"]),
+                "group_remove_state_output_diff": y(
+                    r["group_remove"]["output_diff_from_actual"]["state_output_diff"]),
+                "group_remove_firstfill_diff": y(
+                    r["group_remove"]["output_diff_from_actual"]["firstfill_diff"]),
+                "group_remove_accepted_count_diff": y(
+                    r["group_remove"]["output_diff_from_actual"]["accepted_count_diff"]),
+                "strict_collective_group_dependency": y(
+                    r["strict_collective_group_dependency"]),
+                "all_arms_admissible_status_commit": y(
+                    r["arms_admissible_status_commit"]),
                 "combination_class": r["combination_class"],
             })
     print(json.dumps(result["summary"], sort_keys=True, indent=2))

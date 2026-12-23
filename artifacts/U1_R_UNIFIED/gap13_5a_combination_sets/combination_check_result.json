@@ -1,7 +1,144 @@
 {
-  "boundary": "Fixed 64 Q-GAP13-5a witness records only; no archive rescan, no new machine or natural run. Group removal is a set-level fixed-archive composition intervention; field-p change is recorded separately from whole-row change. Individual non-necessity does not imply group non-necessity. Group member identity persistence is distinct from successor reader identity persistence. Local t+2 read/output dependence is not functional consumption, old-F preservation, new K/Y/D capability, organization formation, recursion, or natural evidence; independent D remains pending.",
+  "boundary": "Fixed 64 Q-GAP13-5a witness records only; no archive rescan, no new machine or natural run. Group removal is a set-level fixed-archive composition intervention; field-p change is recorded separately from whole-row change. Legality/COMMIT is checked for every arm and remains a separate precondition in the general math (AUD-80). Individual non-necessity does not imply group non-necessity. The 18 keep-one arms show local replacement/alternative supply, not complementarity for new capability (AUD-78). Resource/credit/offered cost are held fixed, so no resource-efficiency or robustness claim (AUD-82). Group member identity persistence is distinct from successor reader identity persistence. Local t+2 read/output changes (including firstfill value differences) are not functional consumption, old-F preservation, new K/Y/D capability, organization formation, recursion, or natural evidence; independent D remains pending.",
+  "collective_state_output_diff_records": [
+    {
+      "actual_firstfill": [
+        [
+          1,
+          4,
+          1
+        ]
+      ],
+      "actual_relation_changes": [
+        [
+          [
+            0,
+            2
+          ],
+          4,
+          5
+        ],
+        [
+          [
+            1,
+            13
+          ],
+          3,
+          1
+        ]
+      ],
+      "group_remove_firstfill": [
+        [
+          1,
+          4,
+          0
+        ]
+      ],
+      "group_remove_relation_changes": [
+        [
+          [
+            0,
+            2
+          ],
+          4,
+          5
+        ],
+        [
+          [
+            1,
+            13
+          ],
+          3,
+          0
+        ]
+      ],
+      "label": "formation",
+      "later_tick": 365,
+      "next_tick": 364,
+      "state_output_fields_diff": [
+        "relation_changes",
+        "firstfill"
+      ],
+      "t": 363,
+      "window": "holdout|store/writer/segments/000000005985-000000006256.jsonl.gz|compat|6137",
+      "write_field": "0:4",
+      "write_value": 1,
+      "writer_group_size": 3
+    },
+    {
+      "actual_firstfill": [],
+      "actual_relation_changes": [
+        [
+          [
+            2,
+            9
+          ],
+          2,
+          1
+        ]
+      ],
+      "group_remove_firstfill": [],
+      "group_remove_relation_changes": [
+        [
+          [
+            2,
+            9
+          ],
+          0,
+          1
+        ]
+      ],
+      "label": "formation",
+      "later_tick": 2251,
+      "next_tick": 2250,
+      "state_output_fields_diff": [
+        "relation_changes"
+      ],
+      "t": 2249,
+      "window": "holdout|store/writer/segments/000000038081-000000038352.jsonl.gz|compat|38233",
+      "write_field": "2:9",
+      "write_value": 2,
+      "writer_group_size": 2
+    },
+    {
+      "actual_firstfill": [],
+      "actual_relation_changes": [
+        [
+          [
+            2,
+            9
+          ],
+          2,
+          1
+        ]
+      ],
+      "group_remove_firstfill": [],
+      "group_remove_relation_changes": [
+        [
+          [
+            2,
+            9
+          ],
+          0,
+          1
+        ]
+      ],
+      "label": "formation",
+      "later_tick": 2251,
+      "next_tick": 2250,
+      "state_output_fields_diff": [
+        "relation_changes"
+      ],
+      "t": 2249,
+      "window": "holdout|store/writer/segments/000000038081-000000038352.jsonl.gz|unified|38233",
+      "write_field": "2:9",
+      "write_value": 2,
+      "writer_group_size": 2
+    }
+  ],
   "definitions": {
     "G_p": "all accepted relations at t+1 writing witness field p=(j,k); all write the same v",
+    "admissibility": "every constructed intervention state passes World legality and all arms retain COMMIT status; general mathematics keeps legal-domain membership separate from state/field contribution",
     "group_removal": "remove all G_p from t+1 accepted composition; keep same X1/tick/tape/cursor/credit",
     "keep_one_writer": "for each r in G_p remove G_p\\{r}; keep all other accepted relations",
     "single_member_removal": "for each r in G_p remove only r from t+1 accepted composition",
@@ -54,6 +191,7 @@
       },
       "all_group_members_write_only_p": true,
       "any_member_single_removal_rows_changed": false,
+      "arms_admissible_status_commit": true,
       "combination_class": "field_value_noop",
       "field_class": "control:R0",
       "group_remove": {
@@ -80,6 +218,12 @@
           "seal": [],
           "status": "COMMIT",
           "tick": 40886
+        },
+        "output_diff_from_actual": {
+          "accepted_count_diff": false,
+          "firstfill_diff": false,
+          "state_output_diff": false,
+          "state_output_fields_diff": []
         },
         "p_changed": false,
         "pair_role_counts": {
@@ -218,6 +362,7 @@
           }
         ]
       },
+      "strict_collective_group_dependency": false,
       "value_changed": false,
       "witness": {
         "actor": 1,
@@ -290,6 +435,7 @@
       },
       "all_group_members_write_only_p": true,
       "any_member_single_removal_rows_changed": false,
+      "arms_admissible_status_commit": true,
       "combination_class": "field_value_noop",
       "field_class": "control:R0",
       "group_remove": {
@@ -316,6 +462,12 @@
           "seal": [],
           "status": "COMMIT",
           "tick": 357
+        },
+        "output_diff_from_actual": {
+          "accepted_count_diff": false,
+          "firstfill_diff": false,
+          "state_output_diff": false,
+          "state_output_fields_diff": []
         },
         "p_changed": false,
         "pair_role_counts": {
@@ -495,6 +647,7 @@
           }
         ]
       },
+      "strict_collective_group_dependency": false,
       "value_changed": false,
       "witness": {
         "actor": 0,
@@ -584,6 +737,7 @@
       },
       "all_group_members_write_only_p": true,
       "any_member_single_removal_rows_changed": false,
+      "arms_admissible_status_commit": true,
       "combination_class": "field_value_noop",
       "field_class": "content",
       "group_remove": {
@@ -618,6 +772,12 @@
           "seal": [],
           "status": "COMMIT",
           "tick": 358
+        },
+        "output_diff_from_actual": {
+          "accepted_count_diff": false,
+          "firstfill_diff": false,
+          "state_output_diff": false,
+          "state_output_fields_diff": []
         },
         "p_changed": false,
         "pair_role_counts": {
@@ -733,6 +893,7 @@
           }
         ]
       },
+      "strict_collective_group_dependency": false,
       "value_changed": false,
       "witness": {
         "actor": 0,
@@ -796,6 +957,7 @@
       },
       "all_group_members_write_only_p": true,
       "any_member_single_removal_rows_changed": true,
+      "arms_admissible_status_commit": true,
       "combination_class": "singleton_writer_state_read_dependency",
       "field_class": "content",
       "group_remove": {
@@ -815,6 +977,14 @@
           "seal": [],
           "status": "COMMIT",
           "tick": 359
+        },
+        "output_diff_from_actual": {
+          "accepted_count_diff": false,
+          "firstfill_diff": false,
+          "state_output_diff": true,
+          "state_output_fields_diff": [
+            "relation_changes"
+          ]
         },
         "p_changed": true,
         "pair_role_counts": {
@@ -901,6 +1071,7 @@
           }
         ]
       },
+      "strict_collective_group_dependency": false,
       "value_changed": true,
       "witness": {
         "actor": 0,
@@ -955,6 +1126,7 @@
       },
       "all_group_members_write_only_p": true,
       "any_member_single_removal_rows_changed": false,
+      "arms_admissible_status_commit": true,
       "combination_class": "field_value_noop",
       "field_class": "control:R0",
       "group_remove": {
@@ -972,6 +1144,12 @@
           "seal": [],
           "status": "COMMIT",
           "tick": 360
+        },
+        "output_diff_from_actual": {
+          "accepted_count_diff": false,
+          "firstfill_diff": false,
+          "state_output_diff": false,
+          "state_output_fields_diff": []
         },
         "p_changed": false,
         "pair_role_counts": {
@@ -1142,6 +1320,7 @@
           }
         ]
       },
+      "strict_collective_group_dependency": false,
       "value_changed": false,
       "witness": {
         "actor": 0,
@@ -1241,6 +1420,7 @@
       },
       "all_group_members_write_only_p": true,
       "any_member_single_removal_rows_changed": false,
+      "arms_admissible_status_commit": true,
       "combination_class": "field_value_noop",
       "field_class": "control:R0",
       "group_remove": {
@@ -1285,6 +1465,12 @@
           ],
           "status": "COMMIT",
           "tick": 2245
+        },
+        "output_diff_from_actual": {
+          "accepted_count_diff": false,
+          "firstfill_diff": false,
+          "state_output_diff": false,
+          "state_output_fields_diff": []
         },
         "p_changed": false,
         "pair_role_counts": {
@@ -1554,6 +1740,7 @@
           }
         ]
       },
+      "strict_collective_group_dependency": false,
       "value_changed": false,
       "witness": {
         "actor": 0,
@@ -1669,6 +1856,7 @@
       },
       "all_group_members_write_only_p": false,
       "any_member_single_removal_rows_changed": true,
+      "arms_admissible_status_commit": true,
       "combination_class": "singleton_writer_state_read_dependency",
       "field_class": "control:S",
       "group_remove": {
@@ -1706,6 +1894,14 @@
           "seal": [],
           "status": "COMMIT",
           "tick": 2246
+        },
+        "output_diff_from_actual": {
+          "accepted_count_diff": true,
+          "firstfill_diff": false,
+          "state_output_diff": true,
+          "state_output_fields_diff": [
+            "relation_changes"
+          ]
         },
         "p_changed": true,
         "pair_role_counts": {
@@ -1930,6 +2126,7 @@
           }
         ]
       },
+      "strict_collective_group_dependency": false,
       "value_changed": true,
       "witness": {
         "actor": 0,
@@ -2002,6 +2199,7 @@
       },
       "all_group_members_write_only_p": true,
       "any_member_single_removal_rows_changed": false,
+      "arms_admissible_status_commit": true,
       "combination_class": "field_value_noop",
       "field_class": "content",
       "group_remove": {
@@ -2036,6 +2234,12 @@
           "seal": [],
           "status": "COMMIT",
           "tick": 2247
+        },
+        "output_diff_from_actual": {
+          "accepted_count_diff": false,
+          "firstfill_diff": false,
+          "state_output_diff": false,
+          "state_output_fields_diff": []
         },
         "p_changed": false,
         "pair_role_counts": {
@@ -2192,6 +2396,7 @@
           }
         ]
       },
+      "strict_collective_group_dependency": false,
       "value_changed": false,
       "witness": {
         "actor": 0,
@@ -2270,6 +2475,7 @@
       },
       "all_group_members_write_only_p": true,
       "any_member_single_removal_rows_changed": false,
+      "arms_admissible_status_commit": true,
       "combination_class": "field_value_noop",
       "field_class": "control:R0",
       "group_remove": {
@@ -2304,6 +2510,12 @@
           "seal": [],
           "status": "COMMIT",
           "tick": 2248
+        },
+        "output_diff_from_actual": {
+          "accepted_count_diff": false,
+          "firstfill_diff": false,
+          "state_output_diff": false,
+          "state_output_fields_diff": []
         },
         "p_changed": false,
         "pair_role_counts": {
@@ -2549,6 +2761,7 @@
           }
         ]
       },
+      "strict_collective_group_dependency": false,
       "value_changed": false,
       "witness": {
         "actor": 0,
@@ -2656,6 +2869,7 @@
       },
       "all_group_members_write_only_p": true,
       "any_member_single_removal_rows_changed": false,
+      "arms_admissible_status_commit": true,
       "combination_class": "collective_writer_group_dependency",
       "field_class": "content",
       "group_remove": {
@@ -2692,6 +2906,12 @@
           "seal": [],
           "status": "COMMIT",
           "tick": 4451
+        },
+        "output_diff_from_actual": {
+          "accepted_count_diff": true,
+          "firstfill_diff": false,
+          "state_output_diff": false,
+          "state_output_fields_diff": []
         },
         "p_changed": true,
         "pair_role_counts": {
@@ -2834,6 +3054,7 @@
           }
         ]
       },
+      "strict_collective_group_dependency": true,
       "value_changed": true,
       "witness": {
         "actor": 0,
@@ -2920,6 +3141,7 @@
       },
       "all_group_members_write_only_p": true,
       "any_member_single_removal_rows_changed": false,
+      "arms_admissible_status_commit": true,
       "combination_class": "field_value_noop",
       "field_class": "content",
       "group_remove": {
@@ -2962,6 +3184,12 @@
           "seal": [],
           "status": "COMMIT",
           "tick": 4452
+        },
+        "output_diff_from_actual": {
+          "accepted_count_diff": false,
+          "firstfill_diff": false,
+          "state_output_diff": false,
+          "state_output_fields_diff": []
         },
         "p_changed": false,
         "pair_role_counts": {
@@ -3108,6 +3336,7 @@
           }
         ]
       },
+      "strict_collective_group_dependency": false,
       "value_changed": false,
       "witness": {
         "actor": 0,
@@ -3196,6 +3425,7 @@
       },
       "all_group_members_write_only_p": true,
       "any_member_single_removal_rows_changed": true,
+      "arms_admissible_status_commit": true,
       "combination_class": "singleton_writer_state_read_dependency",
       "field_class": "content",
       "group_remove": {
@@ -3232,6 +3462,14 @@
           "seal": [],
           "status": "COMMIT",
           "tick": 4453
+        },
+        "output_diff_from_actual": {
+          "accepted_count_diff": true,
+          "firstfill_diff": false,
+          "state_output_diff": true,
+          "state_output_fields_diff": [
+            "relation_changes"
+          ]
         },
         "p_changed": true,
         "pair_role_counts": {
@@ -3365,6 +3603,7 @@
           }
         ]
       },
+      "strict_collective_group_dependency": false,
       "value_changed": true,
       "witness": {
         "actor": 1,
@@ -3428,6 +3667,7 @@
       },
       "all_group_members_write_only_p": true,
       "any_member_single_removal_rows_changed": false,
+      "arms_admissible_status_commit": true,
       "combination_class": "collective_writer_group_dependency",
       "field_class": "content",
       "group_remove": {
@@ -3456,6 +3696,12 @@
           "seal": [],
           "status": "COMMIT",
           "tick": 4454
+        },
+        "output_diff_from_actual": {
+          "accepted_count_diff": true,
+          "firstfill_diff": false,
+          "state_output_diff": false,
+          "state_output_fields_diff": []
         },
         "p_changed": true,
         "pair_role_counts": {
@@ -3590,6 +3836,7 @@
           }
         ]
       },
+      "strict_collective_group_dependency": true,
       "value_changed": true,
       "witness": {
         "actor": 0,
@@ -3668,6 +3915,7 @@
       },
       "all_group_members_write_only_p": true,
       "any_member_single_removal_rows_changed": false,
+      "arms_admissible_status_commit": true,
       "combination_class": "field_value_noop",
       "field_class": "content",
       "group_remove": {
@@ -3702,6 +3950,12 @@
           "seal": [],
           "status": "COMMIT",
           "tick": 4455
+        },
+        "output_diff_from_actual": {
+          "accepted_count_diff": false,
+          "firstfill_diff": false,
+          "state_output_diff": false,
+          "state_output_fields_diff": []
         },
         "p_changed": false,
         "pair_role_counts": {
@@ -3840,6 +4094,7 @@
           }
         ]
       },
+      "strict_collective_group_dependency": false,
       "value_changed": false,
       "witness": {
         "actor": 0,
@@ -3912,6 +4167,7 @@
       },
       "all_group_members_write_only_p": true,
       "any_member_single_removal_rows_changed": false,
+      "arms_admissible_status_commit": true,
       "combination_class": "collective_writer_group_dependency",
       "field_class": "content",
       "group_remove": {
@@ -3940,6 +4196,12 @@
           "seal": [],
           "status": "COMMIT",
           "tick": 4501
+        },
+        "output_diff_from_actual": {
+          "accepted_count_diff": true,
+          "firstfill_diff": false,
+          "state_output_diff": false,
+          "state_output_fields_diff": []
         },
         "p_changed": true,
         "pair_role_counts": {
@@ -4074,6 +4336,7 @@
           }
         ]
       },
+      "strict_collective_group_dependency": true,
       "value_changed": true,
       "witness": {
         "actor": 0,
@@ -4144,6 +4407,7 @@
       },
       "all_group_members_write_only_p": true,
       "any_member_single_removal_rows_changed": false,
+      "arms_admissible_status_commit": true,
       "combination_class": "field_value_noop",
       "field_class": "content",
       "group_remove": {
@@ -4170,6 +4434,12 @@
           "seal": [],
           "status": "COMMIT",
           "tick": 4502
+        },
+        "output_diff_from_actual": {
+          "accepted_count_diff": false,
+          "firstfill_diff": false,
+          "state_output_diff": false,
+          "state_output_fields_diff": []
         },
         "p_changed": false,
         "pair_role_counts": {
@@ -4300,6 +4570,7 @@
           }
         ]
       },
+      "strict_collective_group_dependency": false,
       "value_changed": false,
       "witness": {
         "actor": 0,
@@ -4363,6 +4634,7 @@
       },
       "all_group_members_write_only_p": true,
       "any_member_single_removal_rows_changed": false,
+      "arms_admissible_status_commit": true,
       "combination_class": "collective_writer_group_dependency",
       "field_class": "content",
       "group_remove": {
@@ -4382,6 +4654,12 @@
           "seal": [],
           "status": "COMMIT",
           "tick": 4504
+        },
+        "output_diff_from_actual": {
+          "accepted_count_diff": true,
+          "firstfill_diff": false,
+          "state_output_diff": false,
+          "state_output_fields_diff": []
         },
         "p_changed": true,
         "pair_role_counts": {
@@ -4507,6 +4785,7 @@
           }
         ]
       },
+      "strict_collective_group_dependency": true,
       "value_changed": true,
       "witness": {
         "actor": 0,
@@ -4579,6 +4858,7 @@
       },
       "all_group_members_write_only_p": true,
       "any_member_single_removal_rows_changed": false,
+      "arms_admissible_status_commit": true,
       "combination_class": "field_value_noop",
       "field_class": "control:R0",
       "group_remove": {
@@ -4605,6 +4885,12 @@
           "seal": [],
           "status": "COMMIT",
           "tick": 40886
+        },
+        "output_diff_from_actual": {
+          "accepted_count_diff": false,
+          "firstfill_diff": false,
+          "state_output_diff": false,
+          "state_output_fields_diff": []
         },
         "p_changed": false,
         "pair_role_counts": {
@@ -4743,6 +5029,7 @@
           }
         ]
       },
+      "strict_collective_group_dependency": false,
       "value_changed": false,
       "witness": {
         "actor": 1,
@@ -4815,6 +5102,7 @@
       },
       "all_group_members_write_only_p": true,
       "any_member_single_removal_rows_changed": false,
+      "arms_admissible_status_commit": true,
       "combination_class": "field_value_noop",
       "field_class": "control:R0",
       "group_remove": {
@@ -4841,6 +5129,12 @@
           "seal": [],
           "status": "COMMIT",
           "tick": 357
+        },
+        "output_diff_from_actual": {
+          "accepted_count_diff": false,
+          "firstfill_diff": false,
+          "state_output_diff": false,
+          "state_output_fields_diff": []
         },
         "p_changed": false,
         "pair_role_counts": {
@@ -5020,6 +5314,7 @@
           }
         ]
       },
+      "strict_collective_group_dependency": false,
       "value_changed": false,
       "witness": {
         "actor": 0,
@@ -5109,6 +5404,7 @@
       },
       "all_group_members_write_only_p": true,
       "any_member_single_removal_rows_changed": false,
+      "arms_admissible_status_commit": true,
       "combination_class": "field_value_noop",
       "field_class": "content",
       "group_remove": {
@@ -5143,6 +5439,12 @@
           "seal": [],
           "status": "COMMIT",
           "tick": 358
+        },
+        "output_diff_from_actual": {
+          "accepted_count_diff": false,
+          "firstfill_diff": false,
+          "state_output_diff": false,
+          "state_output_fields_diff": []
         },
         "p_changed": false,
         "pair_role_counts": {
@@ -5258,6 +5560,7 @@
           }
         ]
       },
+      "strict_collective_group_dependency": false,
       "value_changed": false,
       "witness": {
         "actor": 0,
@@ -5321,6 +5624,7 @@
       },
       "all_group_members_write_only_p": true,
       "any_member_single_removal_rows_changed": true,
+      "arms_admissible_status_commit": true,
       "combination_class": "singleton_writer_state_read_dependency",
       "field_class": "content",
       "group_remove": {
@@ -5340,6 +5644,14 @@
           "seal": [],
           "status": "COMMIT",
           "tick": 359
+        },
+        "output_diff_from_actual": {
+          "accepted_count_diff": false,
+          "firstfill_diff": false,
+          "state_output_diff": true,
+          "state_output_fields_diff": [
+            "relation_changes"
+          ]
         },
         "p_changed": true,
         "pair_role_counts": {
@@ -5426,6 +5738,7 @@
           }
         ]
       },
+      "strict_collective_group_dependency": false,
       "value_changed": true,
       "witness": {
         "actor": 0,
@@ -5480,6 +5793,7 @@
       },
       "all_group_members_write_only_p": true,
       "any_member_single_removal_rows_changed": false,
+      "arms_admissible_status_commit": true,
       "combination_class": "field_value_noop",
       "field_class": "control:R0",
       "group_remove": {
@@ -5497,6 +5811,12 @@
           "seal": [],
           "status": "COMMIT",
           "tick": 360
+        },
+        "output_diff_from_actual": {
+          "accepted_count_diff": false,
+          "firstfill_diff": false,
+          "state_output_diff": false,
+          "state_output_fields_diff": []
         },
         "p_changed": false,
         "pair_role_counts": {
@@ -5667,6 +5987,7 @@
           }
         ]
       },
+      "strict_collective_group_dependency": false,
       "value_changed": false,
       "witness": {
         "actor": 0,
@@ -5739,6 +6060,7 @@
       },
       "all_group_members_write_only_p": true,
       "any_member_single_removal_rows_changed": false,
+      "arms_admissible_status_commit": true,
       "combination_class": "field_value_noop",
       "field_class": "control:R0",
       "group_remove": {
@@ -5756,6 +6078,12 @@
           "seal": [],
           "status": "COMMIT",
           "tick": 357
+        },
+        "output_diff_from_actual": {
+          "accepted_count_diff": false,
+          "firstfill_diff": false,
+          "state_output_diff": false,
+          "state_output_fields_diff": []
         },
         "p_changed": false,
         "pair_role_counts": {
@@ -5976,6 +6304,7 @@
           }
         ]
       },
+      "strict_collective_group_dependency": false,
       "value_changed": false,
       "witness": {
         "actor": 0,
@@ -6047,6 +6376,7 @@
       },
       "all_group_members_write_only_p": true,
       "any_member_single_removal_rows_changed": false,
+      "arms_admissible_status_commit": true,
       "combination_class": "field_value_noop",
       "field_class": "content",
       "group_remove": {
@@ -6064,6 +6394,12 @@
           "seal": [],
           "status": "COMMIT",
           "tick": 358
+        },
+        "output_diff_from_actual": {
+          "accepted_count_diff": false,
+          "firstfill_diff": false,
+          "state_output_diff": false,
+          "state_output_fields_diff": []
         },
         "p_changed": false,
         "pair_role_counts": {
@@ -6169,6 +6505,7 @@
           }
         ]
       },
+      "strict_collective_group_dependency": false,
       "value_changed": false,
       "witness": {
         "actor": 0,
@@ -6250,6 +6587,7 @@
       },
       "all_group_members_write_only_p": true,
       "any_member_single_removal_rows_changed": false,
+      "arms_admissible_status_commit": true,
       "combination_class": "field_value_noop",
       "field_class": "control:R0",
       "group_remove": {
@@ -6294,6 +6632,12 @@
           ],
           "status": "COMMIT",
           "tick": 2245
+        },
+        "output_diff_from_actual": {
+          "accepted_count_diff": false,
+          "firstfill_diff": false,
+          "state_output_diff": false,
+          "state_output_fields_diff": []
         },
         "p_changed": false,
         "pair_role_counts": {
@@ -6563,6 +6907,7 @@
           }
         ]
       },
+      "strict_collective_group_dependency": false,
       "value_changed": false,
       "witness": {
         "actor": 0,
@@ -6678,6 +7023,7 @@
       },
       "all_group_members_write_only_p": false,
       "any_member_single_removal_rows_changed": true,
+      "arms_admissible_status_commit": true,
       "combination_class": "singleton_writer_state_read_dependency",
       "field_class": "control:S",
       "group_remove": {
@@ -6715,6 +7061,14 @@
           "seal": [],
           "status": "COMMIT",
           "tick": 2246
+        },
+        "output_diff_from_actual": {
+          "accepted_count_diff": true,
+          "firstfill_diff": false,
+          "state_output_diff": true,
+          "state_output_fields_diff": [
+            "relation_changes"
+          ]
         },
         "p_changed": true,
         "pair_role_counts": {
@@ -6939,6 +7293,7 @@
           }
         ]
       },
+      "strict_collective_group_dependency": false,
       "value_changed": true,
       "witness": {
         "actor": 0,
@@ -7011,6 +7366,7 @@
       },
       "all_group_members_write_only_p": true,
       "any_member_single_removal_rows_changed": false,
+      "arms_admissible_status_commit": true,
       "combination_class": "field_value_noop",
       "field_class": "content",
       "group_remove": {
@@ -7045,6 +7401,12 @@
           "seal": [],
           "status": "COMMIT",
           "tick": 2247
+        },
+        "output_diff_from_actual": {
+          "accepted_count_diff": false,
+          "firstfill_diff": false,
+          "state_output_diff": false,
+          "state_output_fields_diff": []
         },
         "p_changed": false,
         "pair_role_counts": {
@@ -7201,6 +7563,7 @@
           }
         ]
       },
+      "strict_collective_group_dependency": false,
       "value_changed": false,
       "witness": {
         "actor": 0,
@@ -7279,6 +7642,7 @@
       },
       "all_group_members_write_only_p": true,
       "any_member_single_removal_rows_changed": false,
+      "arms_admissible_status_commit": true,
       "combination_class": "field_value_noop",
       "field_class": "control:R0",
       "group_remove": {
@@ -7313,6 +7677,12 @@
           "seal": [],
           "status": "COMMIT",
           "tick": 2248
+        },
+        "output_diff_from_actual": {
+          "accepted_count_diff": false,
+          "firstfill_diff": false,
+          "state_output_diff": false,
+          "state_output_fields_diff": []
         },
         "p_changed": false,
         "pair_role_counts": {
@@ -7558,6 +7928,7 @@
           }
         ]
       },
+      "strict_collective_group_dependency": false,
       "value_changed": false,
       "witness": {
         "actor": 0,
@@ -7648,6 +8019,7 @@
       },
       "all_group_members_write_only_p": true,
       "any_member_single_removal_rows_changed": true,
+      "arms_admissible_status_commit": true,
       "combination_class": "singleton_writer_state_read_dependency",
       "field_class": "control:S",
       "group_remove": {
@@ -7676,6 +8048,14 @@
           "seal": [],
           "status": "COMMIT",
           "tick": 2243
+        },
+        "output_diff_from_actual": {
+          "accepted_count_diff": true,
+          "firstfill_diff": false,
+          "state_output_diff": true,
+          "state_output_fields_diff": [
+            "relation_changes"
+          ]
         },
         "p_changed": true,
         "pair_role_counts": {
@@ -7871,6 +8251,7 @@
           }
         ]
       },
+      "strict_collective_group_dependency": false,
       "value_changed": true,
       "witness": {
         "actor": 1,
@@ -7942,6 +8323,7 @@
       },
       "all_group_members_write_only_p": true,
       "any_member_single_removal_rows_changed": false,
+      "arms_admissible_status_commit": true,
       "combination_class": "collective_writer_group_dependency",
       "field_class": "content",
       "group_remove": {
@@ -7978,6 +8360,12 @@
           "seal": [],
           "status": "COMMIT",
           "tick": 4451
+        },
+        "output_diff_from_actual": {
+          "accepted_count_diff": true,
+          "firstfill_diff": false,
+          "state_output_diff": false,
+          "state_output_fields_diff": []
         },
         "p_changed": true,
         "pair_role_counts": {
@@ -8120,6 +8508,7 @@
           }
         ]
       },
+      "strict_collective_group_dependency": true,
       "value_changed": true,
       "witness": {
         "actor": 0,
@@ -8206,6 +8595,7 @@
       },
       "all_group_members_write_only_p": true,
       "any_member_single_removal_rows_changed": false,
+      "arms_admissible_status_commit": true,
       "combination_class": "field_value_noop",
       "field_class": "content",
       "group_remove": {
@@ -8248,6 +8638,12 @@
           "seal": [],
           "status": "COMMIT",
           "tick": 4452
+        },
+        "output_diff_from_actual": {
+          "accepted_count_diff": false,
+          "firstfill_diff": false,
+          "state_output_diff": false,
+          "state_output_fields_diff": []
         },
         "p_changed": false,
         "pair_role_counts": {
@@ -8394,6 +8790,7 @@
           }
         ]
       },
+      "strict_collective_group_dependency": false,
       "value_changed": false,
       "witness": {
         "actor": 0,
@@ -8482,6 +8879,7 @@
       },
       "all_group_members_write_only_p": true,
       "any_member_single_removal_rows_changed": true,
+      "arms_admissible_status_commit": true,
       "combination_class": "singleton_writer_state_read_dependency",
       "field_class": "content",
       "group_remove": {
@@ -8518,6 +8916,14 @@
           "seal": [],
           "status": "COMMIT",
           "tick": 4453
+        },
+        "output_diff_from_actual": {
+          "accepted_count_diff": true,
+          "firstfill_diff": false,
+          "state_output_diff": true,
+          "state_output_fields_diff": [
+            "relation_changes"
+          ]
         },
         "p_changed": true,
         "pair_role_counts": {
@@ -8651,6 +9057,7 @@
           }
         ]
       },
+      "strict_collective_group_dependency": false,
       "value_changed": true,
       "witness": {
         "actor": 1,
@@ -8714,6 +9121,7 @@
       },
       "all_group_members_write_only_p": true,
       "any_member_single_removal_rows_changed": false,
+      "arms_admissible_status_commit": true,
       "combination_class": "collective_writer_group_dependency",
       "field_class": "content",
       "group_remove": {
@@ -8742,6 +9150,12 @@
           "seal": [],
           "status": "COMMIT",
           "tick": 4454
+        },
+        "output_diff_from_actual": {
+          "accepted_count_diff": true,
+          "firstfill_diff": false,
+          "state_output_diff": false,
+          "state_output_fields_diff": []
         },
         "p_changed": true,
         "pair_role_counts": {
@@ -8876,6 +9290,7 @@
           }
         ]
       },
+      "strict_collective_group_dependency": true,
       "value_changed": true,
       "witness": {
         "actor": 0,
@@ -8954,6 +9369,7 @@
       },
       "all_group_members_write_only_p": true,
       "any_member_single_removal_rows_changed": false,
+      "arms_admissible_status_commit": true,
       "combination_class": "field_value_noop",
       "field_class": "content",
       "group_remove": {
@@ -8988,6 +9404,12 @@
           "seal": [],
           "status": "COMMIT",
           "tick": 4455
+        },
+        "output_diff_from_actual": {
+          "accepted_count_diff": false,
+          "firstfill_diff": false,
+          "state_output_diff": false,
+          "state_output_fields_diff": []
         },
         "p_changed": false,
         "pair_role_counts": {
@@ -9126,6 +9548,7 @@
           }
         ]
       },
+      "strict_collective_group_dependency": false,
       "value_changed": false,
       "witness": {
         "actor": 0,
@@ -9198,6 +9621,7 @@
       },
       "all_group_members_write_only_p": true,
       "any_member_single_removal_rows_changed": false,
+      "arms_admissible_status_commit": true,
       "combination_class": "collective_writer_group_dependency",
       "field_class": "content",
       "group_remove": {
@@ -9226,6 +9650,12 @@
           "seal": [],
           "status": "COMMIT",
           "tick": 4451
+        },
+        "output_diff_from_actual": {
+          "accepted_count_diff": true,
+          "firstfill_diff": false,
+          "state_output_diff": false,
+          "state_output_fields_diff": []
         },
         "p_changed": true,
         "pair_role_counts": {
@@ -9380,6 +9810,7 @@
           }
         ]
       },
+      "strict_collective_group_dependency": true,
       "value_changed": true,
       "witness": {
         "actor": 0,
@@ -9450,6 +9881,7 @@
       },
       "all_group_members_write_only_p": true,
       "any_member_single_removal_rows_changed": false,
+      "arms_admissible_status_commit": true,
       "combination_class": "field_value_noop",
       "field_class": "content",
       "group_remove": {
@@ -9476,6 +9908,12 @@
           "seal": [],
           "status": "COMMIT",
           "tick": 4452
+        },
+        "output_diff_from_actual": {
+          "accepted_count_diff": false,
+          "firstfill_diff": false,
+          "state_output_diff": false,
+          "state_output_fields_diff": []
         },
         "p_changed": false,
         "pair_role_counts": {
@@ -9606,6 +10044,7 @@
           }
         ]
       },
+      "strict_collective_group_dependency": false,
       "value_changed": false,
       "witness": {
         "actor": 0,
@@ -9693,6 +10132,7 @@
       },
       "all_group_members_write_only_p": true,
       "any_member_single_removal_rows_changed": false,
+      "arms_admissible_status_commit": true,
       "combination_class": "field_value_noop",
       "field_class": "program",
       "group_remove": {
@@ -9735,6 +10175,12 @@
           "seal": [],
           "status": "COMMIT",
           "tick": 4453
+        },
+        "output_diff_from_actual": {
+          "accepted_count_diff": false,
+          "firstfill_diff": false,
+          "state_output_diff": false,
+          "state_output_fields_diff": []
         },
         "p_changed": false,
         "pair_role_counts": {
@@ -9925,6 +10371,7 @@
           }
         ]
       },
+      "strict_collective_group_dependency": false,
       "value_changed": false,
       "witness": {
         "actor": 1,
@@ -9988,6 +10435,7 @@
       },
       "all_group_members_write_only_p": true,
       "any_member_single_removal_rows_changed": false,
+      "arms_admissible_status_commit": true,
       "combination_class": "collective_writer_group_dependency",
       "field_class": "content",
       "group_remove": {
@@ -10016,6 +10464,12 @@
           "seal": [],
           "status": "COMMIT",
           "tick": 4501
+        },
+        "output_diff_from_actual": {
+          "accepted_count_diff": true,
+          "firstfill_diff": false,
+          "state_output_diff": false,
+          "state_output_fields_diff": []
         },
         "p_changed": true,
         "pair_role_counts": {
@@ -10150,6 +10604,7 @@
           }
         ]
       },
+      "strict_collective_group_dependency": true,
       "value_changed": true,
       "witness": {
         "actor": 0,
@@ -10220,6 +10675,7 @@
       },
       "all_group_members_write_only_p": true,
       "any_member_single_removal_rows_changed": false,
+      "arms_admissible_status_commit": true,
       "combination_class": "field_value_noop",
       "field_class": "content",
       "group_remove": {
@@ -10246,6 +10702,12 @@
           "seal": [],
           "status": "COMMIT",
           "tick": 4502
+        },
+        "output_diff_from_actual": {
+          "accepted_count_diff": false,
+          "firstfill_diff": false,
+          "state_output_diff": false,
+          "state_output_fields_diff": []
         },
         "p_changed": false,
         "pair_role_counts": {
@@ -10376,6 +10838,7 @@
           }
         ]
       },
+      "strict_collective_group_dependency": false,
       "value_changed": false,
       "witness": {
         "actor": 0,
@@ -10439,6 +10902,7 @@
       },
       "all_group_members_write_only_p": true,
       "any_member_single_removal_rows_changed": false,
+      "arms_admissible_status_commit": true,
       "combination_class": "collective_writer_group_dependency",
       "field_class": "content",
       "group_remove": {
@@ -10458,6 +10922,12 @@
           "seal": [],
           "status": "COMMIT",
           "tick": 4504
+        },
+        "output_diff_from_actual": {
+          "accepted_count_diff": true,
+          "firstfill_diff": false,
+          "state_output_diff": false,
+          "state_output_fields_diff": []
         },
         "p_changed": true,
         "pair_role_counts": {
@@ -10583,6 +11053,7 @@
           }
         ]
       },
+      "strict_collective_group_dependency": true,
       "value_changed": true,
       "witness": {
         "actor": 0,
@@ -10669,6 +11140,7 @@
       },
       "all_group_members_write_only_p": true,
       "any_member_single_removal_rows_changed": true,
+      "arms_admissible_status_commit": true,
       "combination_class": "singleton_writer_state_read_dependency",
       "field_class": "control:P0",
       "group_remove": {
@@ -10697,6 +11169,15 @@
           "seal": [],
           "status": "COMMIT",
           "tick": 363
+        },
+        "output_diff_from_actual": {
+          "accepted_count_diff": true,
+          "firstfill_diff": true,
+          "state_output_diff": true,
+          "state_output_fields_diff": [
+            "relation_changes",
+            "firstfill"
+          ]
         },
         "p_changed": true,
         "pair_role_counts": {
@@ -10822,6 +11303,7 @@
           }
         ]
       },
+      "strict_collective_group_dependency": false,
       "value_changed": true,
       "witness": {
         "actor": 0,
@@ -10907,6 +11389,7 @@
       },
       "all_group_members_write_only_p": true,
       "any_member_single_removal_rows_changed": true,
+      "arms_admissible_status_commit": true,
       "combination_class": "singleton_writer_state_read_dependency",
       "field_class": "control:P0",
       "group_remove": {
@@ -10926,6 +11409,15 @@
           "seal": [],
           "status": "COMMIT",
           "tick": 364
+        },
+        "output_diff_from_actual": {
+          "accepted_count_diff": true,
+          "firstfill_diff": true,
+          "state_output_diff": true,
+          "state_output_fields_diff": [
+            "relation_changes",
+            "firstfill"
+          ]
         },
         "p_changed": true,
         "pair_role_counts": {
@@ -11042,6 +11534,7 @@
           }
         ]
       },
+      "strict_collective_group_dependency": false,
       "value_changed": true,
       "witness": {
         "actor": 0,
@@ -11119,6 +11612,7 @@
       },
       "all_group_members_write_only_p": true,
       "any_member_single_removal_rows_changed": false,
+      "arms_admissible_status_commit": true,
       "combination_class": "collective_writer_group_dependency",
       "field_class": "control:R0",
       "group_remove": {
@@ -11161,6 +11655,15 @@
           "seal": [],
           "status": "COMMIT",
           "tick": 365
+        },
+        "output_diff_from_actual": {
+          "accepted_count_diff": true,
+          "firstfill_diff": true,
+          "state_output_diff": true,
+          "state_output_fields_diff": [
+            "relation_changes",
+            "firstfill"
+          ]
         },
         "p_changed": true,
         "pair_role_counts": {
@@ -11350,6 +11853,7 @@
           }
         ]
       },
+      "strict_collective_group_dependency": true,
       "value_changed": true,
       "witness": {
         "actor": 0,
@@ -11445,6 +11949,7 @@
       },
       "all_group_members_write_only_p": true,
       "any_member_single_removal_rows_changed": true,
+      "arms_admissible_status_commit": true,
       "combination_class": "singleton_writer_state_read_dependency",
       "field_class": "control:P0",
       "group_remove": {
@@ -11473,6 +11978,15 @@
           "seal": [],
           "status": "COMMIT",
           "tick": 366
+        },
+        "output_diff_from_actual": {
+          "accepted_count_diff": true,
+          "firstfill_diff": true,
+          "state_output_diff": true,
+          "state_output_fields_diff": [
+            "relation_changes",
+            "firstfill"
+          ]
         },
         "p_changed": true,
         "pair_role_counts": {
@@ -11598,6 +12112,7 @@
           }
         ]
       },
+      "strict_collective_group_dependency": false,
       "value_changed": true,
       "witness": {
         "actor": 0,
@@ -11675,6 +12190,7 @@
       },
       "all_group_members_write_only_p": true,
       "any_member_single_removal_rows_changed": true,
+      "arms_admissible_status_commit": true,
       "combination_class": "singleton_writer_state_read_dependency",
       "field_class": "control:P0",
       "group_remove": {
@@ -11694,6 +12210,15 @@
           "seal": [],
           "status": "COMMIT",
           "tick": 367
+        },
+        "output_diff_from_actual": {
+          "accepted_count_diff": false,
+          "firstfill_diff": true,
+          "state_output_diff": true,
+          "state_output_fields_diff": [
+            "relation_changes",
+            "firstfill"
+          ]
         },
         "p_changed": true,
         "pair_role_counts": {
@@ -11810,6 +12335,7 @@
           }
         ]
       },
+      "strict_collective_group_dependency": false,
       "value_changed": true,
       "witness": {
         "actor": 0,
@@ -11873,6 +12399,7 @@
       },
       "all_group_members_write_only_p": true,
       "any_member_single_removal_rows_changed": false,
+      "arms_admissible_status_commit": true,
       "combination_class": "collective_writer_group_dependency",
       "field_class": "content",
       "group_remove": {
@@ -11901,6 +12428,14 @@
           "seal": [],
           "status": "COMMIT",
           "tick": 2251
+        },
+        "output_diff_from_actual": {
+          "accepted_count_diff": false,
+          "firstfill_diff": false,
+          "state_output_diff": true,
+          "state_output_fields_diff": [
+            "relation_changes"
+          ]
         },
         "p_changed": true,
         "pair_role_counts": {
@@ -12035,6 +12570,7 @@
           }
         ]
       },
+      "strict_collective_group_dependency": true,
       "value_changed": true,
       "witness": {
         "actor": 0,
@@ -12107,6 +12643,7 @@
       },
       "all_group_members_write_only_p": true,
       "any_member_single_removal_rows_changed": false,
+      "arms_admissible_status_commit": true,
       "combination_class": "field_value_noop",
       "field_class": "control:R0",
       "group_remove": {
@@ -12133,6 +12670,12 @@
           "seal": [],
           "status": "COMMIT",
           "tick": 2252
+        },
+        "output_diff_from_actual": {
+          "accepted_count_diff": false,
+          "firstfill_diff": false,
+          "state_output_diff": false,
+          "state_output_fields_diff": []
         },
         "p_changed": false,
         "pair_role_counts": {
@@ -12384,6 +12927,7 @@
           }
         ]
       },
+      "strict_collective_group_dependency": false,
       "value_changed": false,
       "witness": {
         "actor": 0,
@@ -12483,6 +13027,7 @@
       },
       "all_group_members_write_only_p": true,
       "any_member_single_removal_rows_changed": false,
+      "arms_admissible_status_commit": true,
       "combination_class": "field_value_noop",
       "field_class": "content",
       "group_remove": {
@@ -12509,6 +13054,12 @@
           "seal": [],
           "status": "COMMIT",
           "tick": 2253
+        },
+        "output_diff_from_actual": {
+          "accepted_count_diff": false,
+          "firstfill_diff": false,
+          "state_output_diff": false,
+          "state_output_fields_diff": []
         },
         "p_changed": false,
         "pair_role_counts": {
@@ -12647,6 +13198,7 @@
           }
         ]
       },
+      "strict_collective_group_dependency": false,
       "value_changed": false,
       "witness": {
         "actor": 0,
@@ -12719,6 +13271,7 @@
       },
       "all_group_members_write_only_p": true,
       "any_member_single_removal_rows_changed": false,
+      "arms_admissible_status_commit": true,
       "combination_class": "field_value_noop",
       "field_class": "control:R0",
       "group_remove": {
@@ -12745,6 +13298,12 @@
           "seal": [],
           "status": "COMMIT",
           "tick": 2254
+        },
+        "output_diff_from_actual": {
+          "accepted_count_diff": false,
+          "firstfill_diff": false,
+          "state_output_diff": false,
+          "state_output_fields_diff": []
         },
         "p_changed": false,
         "pair_role_counts": {
@@ -12996,6 +13555,7 @@
           }
         ]
       },
+      "strict_collective_group_dependency": false,
       "value_changed": false,
       "witness": {
         "actor": 0,
@@ -13093,6 +13653,7 @@
       },
       "all_group_members_write_only_p": true,
       "any_member_single_removal_rows_changed": false,
+      "arms_admissible_status_commit": true,
       "combination_class": "field_value_noop",
       "field_class": "content",
       "group_remove": {
@@ -13119,6 +13680,12 @@
           "seal": [],
           "status": "COMMIT",
           "tick": 2255
+        },
+        "output_diff_from_actual": {
+          "accepted_count_diff": false,
+          "firstfill_diff": false,
+          "state_output_diff": false,
+          "state_output_fields_diff": []
         },
         "p_changed": false,
         "pair_role_counts": {
@@ -13249,6 +13816,7 @@
           }
         ]
       },
+      "strict_collective_group_dependency": false,
       "value_changed": false,
       "witness": {
         "actor": 0,
@@ -13321,6 +13889,7 @@
       },
       "all_group_members_write_only_p": true,
       "any_member_single_removal_rows_changed": false,
+      "arms_admissible_status_commit": true,
       "combination_class": "collective_writer_group_dependency",
       "field_class": "content",
       "group_remove": {
@@ -13349,6 +13918,14 @@
           "seal": [],
           "status": "COMMIT",
           "tick": 2251
+        },
+        "output_diff_from_actual": {
+          "accepted_count_diff": false,
+          "firstfill_diff": false,
+          "state_output_diff": true,
+          "state_output_fields_diff": [
+            "relation_changes"
+          ]
         },
         "p_changed": true,
         "pair_role_counts": {
@@ -13483,6 +14060,7 @@
           }
         ]
       },
+      "strict_collective_group_dependency": true,
       "value_changed": true,
       "witness": {
         "actor": 0,
@@ -13555,6 +14133,7 @@
       },
       "all_group_members_write_only_p": true,
       "any_member_single_removal_rows_changed": false,
+      "arms_admissible_status_commit": true,
       "combination_class": "field_value_noop",
       "field_class": "control:R0",
       "group_remove": {
@@ -13581,6 +14160,12 @@
           "seal": [],
           "status": "COMMIT",
           "tick": 2252
+        },
+        "output_diff_from_actual": {
+          "accepted_count_diff": false,
+          "firstfill_diff": false,
+          "state_output_diff": false,
+          "state_output_fields_diff": []
         },
         "p_changed": false,
         "pair_role_counts": {
@@ -13852,6 +14437,7 @@
           }
         ]
       },
+      "strict_collective_group_dependency": false,
       "value_changed": false,
       "witness": {
         "actor": 0,
@@ -13951,6 +14537,7 @@
       },
       "all_group_members_write_only_p": true,
       "any_member_single_removal_rows_changed": false,
+      "arms_admissible_status_commit": true,
       "combination_class": "collective_writer_group_dependency",
       "field_class": "content",
       "group_remove": {
@@ -13979,6 +14566,12 @@
           "seal": [],
           "status": "COMMIT",
           "tick": 4428
+        },
+        "output_diff_from_actual": {
+          "accepted_count_diff": true,
+          "firstfill_diff": false,
+          "state_output_diff": false,
+          "state_output_fields_diff": []
         },
         "p_changed": true,
         "pair_role_counts": {
@@ -14113,6 +14706,7 @@
           }
         ]
       },
+      "strict_collective_group_dependency": true,
       "value_changed": true,
       "witness": {
         "actor": 0,
@@ -14201,6 +14795,7 @@
       },
       "all_group_members_write_only_p": true,
       "any_member_single_removal_rows_changed": false,
+      "arms_admissible_status_commit": true,
       "combination_class": "field_value_noop",
       "field_class": "content",
       "group_remove": {
@@ -14243,6 +14838,12 @@
           "seal": [],
           "status": "COMMIT",
           "tick": 4429
+        },
+        "output_diff_from_actual": {
+          "accepted_count_diff": false,
+          "firstfill_diff": false,
+          "state_output_diff": false,
+          "state_output_fields_diff": []
         },
         "p_changed": false,
         "pair_role_counts": {
@@ -14397,6 +14998,7 @@
           }
         ]
       },
+      "strict_collective_group_dependency": false,
       "value_changed": false,
       "witness": {
         "actor": 0,
@@ -14460,6 +15062,7 @@
       },
       "all_group_members_write_only_p": true,
       "any_member_single_removal_rows_changed": false,
+      "arms_admissible_status_commit": true,
       "combination_class": "collective_writer_group_dependency",
       "field_class": "content",
       "group_remove": {
@@ -14479,6 +15082,12 @@
           "seal": [],
           "status": "COMMIT",
           "tick": 4430
+        },
+        "output_diff_from_actual": {
+          "accepted_count_diff": true,
+          "firstfill_diff": false,
+          "state_output_diff": false,
+          "state_output_fields_diff": []
         },
         "p_changed": true,
         "pair_role_counts": {
@@ -14604,6 +15213,7 @@
           }
         ]
       },
+      "strict_collective_group_dependency": true,
       "value_changed": true,
       "witness": {
         "actor": 0,
@@ -14674,6 +15284,7 @@
       },
       "all_group_members_write_only_p": true,
       "any_member_single_removal_rows_changed": false,
+      "arms_admissible_status_commit": true,
       "combination_class": "field_value_noop",
       "field_class": "content",
       "group_remove": {
@@ -14700,6 +15311,12 @@
           "seal": [],
           "status": "COMMIT",
           "tick": 4431
+        },
+        "output_diff_from_actual": {
+          "accepted_count_diff": false,
+          "firstfill_diff": false,
+          "state_output_diff": false,
+          "state_output_fields_diff": []
         },
         "p_changed": false,
         "pair_role_counts": {
@@ -14830,6 +15447,7 @@
           }
         ]
       },
+      "strict_collective_group_dependency": false,
       "value_changed": false,
       "witness": {
         "actor": 0,
@@ -14917,6 +15535,7 @@
       },
       "all_group_members_write_only_p": true,
       "any_member_single_removal_rows_changed": false,
+      "arms_admissible_status_commit": true,
       "combination_class": "field_value_noop",
       "field_class": "program",
       "group_remove": {
@@ -14959,6 +15578,12 @@
           "seal": [],
           "status": "COMMIT",
           "tick": 4427
+        },
+        "output_diff_from_actual": {
+          "accepted_count_diff": false,
+          "firstfill_diff": false,
+          "state_output_diff": false,
+          "state_output_fields_diff": []
         },
         "p_changed": false,
         "pair_role_counts": {
@@ -15119,6 +15744,7 @@
           }
         ]
       },
+      "strict_collective_group_dependency": false,
       "value_changed": false,
       "witness": {
         "actor": 1,
@@ -15190,6 +15816,7 @@
       },
       "all_group_members_write_only_p": true,
       "any_member_single_removal_rows_changed": false,
+      "arms_admissible_status_commit": true,
       "combination_class": "collective_writer_group_dependency",
       "field_class": "content",
       "group_remove": {
@@ -15226,6 +15853,12 @@
           "seal": [],
           "status": "COMMIT",
           "tick": 4429
+        },
+        "output_diff_from_actual": {
+          "accepted_count_diff": true,
+          "firstfill_diff": false,
+          "state_output_diff": false,
+          "state_output_fields_diff": []
         },
         "p_changed": true,
         "pair_role_counts": {
@@ -15368,6 +16001,7 @@
           }
         ]
       },
+      "strict_collective_group_dependency": true,
       "value_changed": true,
       "witness": {
         "actor": 0,
@@ -15430,6 +16064,7 @@
       },
       "all_group_members_write_only_p": true,
       "any_member_single_removal_rows_changed": false,
+      "arms_admissible_status_commit": true,
       "combination_class": "field_value_noop",
       "field_class": "content",
       "group_remove": {
@@ -15447,6 +16082,12 @@
           "seal": [],
           "status": "COMMIT",
           "tick": 4430
+        },
+        "output_diff_from_actual": {
+          "accepted_count_diff": false,
+          "firstfill_diff": false,
+          "state_output_diff": false,
+          "state_output_fields_diff": []
         },
         "p_changed": false,
         "pair_role_counts": {
@@ -15552,6 +16193,7 @@
           }
         ]
       },
+      "strict_collective_group_dependency": false,
       "value_changed": false,
       "witness": {
         "actor": 0,
@@ -15606,6 +16248,7 @@
       },
       "all_group_members_write_only_p": true,
       "any_member_single_removal_rows_changed": false,
+      "arms_admissible_status_commit": true,
       "combination_class": "collective_writer_group_dependency",
       "field_class": "content",
       "group_remove": {
@@ -15625,6 +16268,12 @@
           "seal": [],
           "status": "COMMIT",
           "tick": 4460
+        },
+        "output_diff_from_actual": {
+          "accepted_count_diff": true,
+          "firstfill_diff": false,
+          "state_output_diff": false,
+          "state_output_fields_diff": []
         },
         "p_changed": true,
         "pair_role_counts": {
@@ -15750,6 +16399,7 @@
           }
         ]
       },
+      "strict_collective_group_dependency": true,
       "value_changed": true,
       "witness": {
         "actor": 0,
@@ -15836,6 +16486,7 @@
       },
       "all_group_members_write_only_p": true,
       "any_member_single_removal_rows_changed": false,
+      "arms_admissible_status_commit": true,
       "combination_class": "field_value_noop",
       "field_class": "content",
       "group_remove": {
@@ -15878,6 +16529,12 @@
           "seal": [],
           "status": "COMMIT",
           "tick": 4461
+        },
+        "output_diff_from_actual": {
+          "accepted_count_diff": false,
+          "firstfill_diff": false,
+          "state_output_diff": false,
+          "state_output_fields_diff": []
         },
         "p_changed": false,
         "pair_role_counts": {
@@ -16024,6 +16681,7 @@
           }
         ]
       },
+      "strict_collective_group_dependency": false,
       "value_changed": false,
       "witness": {
         "actor": 0,
@@ -16112,6 +16770,7 @@
       },
       "all_group_members_write_only_p": true,
       "any_member_single_removal_rows_changed": false,
+      "arms_admissible_status_commit": true,
       "combination_class": "collective_writer_group_dependency",
       "field_class": "content",
       "group_remove": {
@@ -16156,6 +16815,12 @@
           "seal": [],
           "status": "COMMIT",
           "tick": 4463
+        },
+        "output_diff_from_actual": {
+          "accepted_count_diff": true,
+          "firstfill_diff": false,
+          "state_output_diff": false,
+          "state_output_fields_diff": []
         },
         "p_changed": true,
         "pair_role_counts": {
@@ -16306,6 +16971,7 @@
           }
         ]
       },
+      "strict_collective_group_dependency": true,
       "value_changed": true,
       "witness": {
         "actor": 0,
@@ -16369,6 +17035,7 @@
       },
       "all_group_members_write_only_p": true,
       "any_member_single_removal_rows_changed": false,
+      "arms_admissible_status_commit": true,
       "combination_class": "collective_writer_group_dependency",
       "field_class": "content",
       "group_remove": {
@@ -16388,6 +17055,12 @@
           "seal": [],
           "status": "COMMIT",
           "tick": 4460
+        },
+        "output_diff_from_actual": {
+          "accepted_count_diff": true,
+          "firstfill_diff": false,
+          "state_output_diff": false,
+          "state_output_fields_diff": []
         },
         "p_changed": true,
         "pair_role_counts": {
@@ -16554,6 +17227,7 @@
           }
         ]
       },
+      "strict_collective_group_dependency": true,
       "value_changed": true,
       "witness": {
         "actor": 0,
@@ -16634,6 +17308,7 @@
       },
       "all_group_members_write_only_p": true,
       "any_member_single_removal_rows_changed": false,
+      "arms_admissible_status_commit": true,
       "combination_class": "field_value_noop",
       "field_class": "content",
       "group_remove": {
@@ -16660,6 +17335,12 @@
           "seal": [],
           "status": "COMMIT",
           "tick": 4461
+        },
+        "output_diff_from_actual": {
+          "accepted_count_diff": false,
+          "firstfill_diff": false,
+          "state_output_diff": false,
+          "state_output_fields_diff": []
         },
         "p_changed": false,
         "pair_role_counts": {
@@ -16834,6 +17515,7 @@
           }
         ]
       },
+      "strict_collective_group_dependency": false,
       "value_changed": false,
       "witness": {
         "actor": 0,
@@ -16881,7 +17563,7 @@
       "writer_group_size": 3
     }
   ],
-  "schema": "gap13-5a-combination-sets-v1",
+  "schema": "gap13-5a-combination-sets-v2",
   "summary": {
     "actual_pair_reader_instances": 238,
     "actual_pair_reader_same_struct_offered": 200,
@@ -16910,6 +17592,7 @@
     "group_size:2": 32,
     "group_size:3": 8,
     "group_size:5": 7,
+    "keep_one_all_events_equal:True": 64,
     "keep_one_all_roles_equal:True": 64,
     "keep_one_all_rows_equal:True": 64,
     "multi_writer_all_members_write_only_p": 47,
@@ -16931,6 +17614,14 @@
     "singleton_pair_reader_same_word_offered": 45,
     "singleton_same_word_d_offered": 10,
     "singleton_unique_normalized_signatures": 8,
+    "strict_collective_accepted_count_diff_records": 16,
+    "strict_collective_actual_pair_roles_accepted": 18,
+    "strict_collective_arms_admissible": 18,
+    "strict_collective_firstfill_diff_records": 1,
+    "strict_collective_only_target_field_changed": 18,
+    "strict_collective_records": 18,
+    "strict_collective_state_output_diff_records": 3,
+    "strict_collective_vs_minimal_mismatch": 0,
     "value_changed_records": 29
   }
 }

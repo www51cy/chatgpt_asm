@@ -12,6 +12,7 @@
 <!-- CURRENT_STATE_BEGIN -->
 <!-- CURRENT_MAP_NODE: U10 -->
 
+**2026-12-23 A · PROJECT_MAP v0.3 派生修订：补齐 BR-W 内部组合科研链与证据边界。** [MAP](PROJECT_MAP.md) · [裁决](decisions/A_MAP_BRW_COMPOSITION_REVISION.md)。采纳历史组合资产继承、60146仅作结构必要性材料、U10必要约束而非唯一前沿：H01 下新增 BRW1–BRW6 `OPEN` 节点并标明 `DOCUMENTED`（快照有规格/代码/测试）与 `REPORTED`（仅 MANIFEST 摘要），新增 GAP-12 原件完整性与 GAP-13 BR-W组合能力→U1-R内生形成/消费/重组桥接；未修改 MINIMAL_UNIT 快照、未恢复缺失原件、未独立复算历史计数、未新增机器/自然拍。当前唯一 IN_PROGRESS/CURRENT_MAP_NODE 仍为 U10；组合方向仍待原件核对与精确预注册，不授权新计算/机器构造/自然运行。
 **2026-12-23 A · 方向澄清：U10 为必要工程/Q 约束而非唯一主线；最小单元组合仅开放精确预注册。** [裁决](decisions/A_DIRECTION_CLARIFICATION_AFTER_SR01.md)。保留 SR-01 拒绝、验证器 v3/D 限定 PASS、packed 停止与冻结基座；确认 92 格是当前工程选择而非不可动公理。U10 仍是当前必要成本/Q 约束但撤回唯一长期主线含义；依据 BR-W MANIFEST 已有组合探针与 STOP-G 边界，最小单元组合研究只开放证据继承和 §58 精确预注册（候选起点如 L=4/2-node 60,146 不可解函数结构边界，须先恢复原档），预注册前不执行计算或机器构造；不改公开入口/GRANT/冻结物理，不建并行当前机器，零自然运行。
 
 **2026-12-23 A · SR-01 外部复核采纳边界、验证器补强与下一 U10 问题。** [裁决](decisions/A_SR01_REVIEW_AND_NEXT_QUESTION.md) · [SR-01 结果](artifacts/U1_R_UNIFIED/STRUCTURAL_TRIAL_RESULT.md)。核实远端 `5ee85233`、PR #8 合并、6 提交/16 文件与归档数值；纠正“SR-01 是第一项结构反演”（此前已有 PR #7/#8）及“805/920拍”（实为 920 个窗口步中 805 步，去重 405 个 `(label,tick)`/261 个 tick）。`verify_structural_trial.py` 增补逐步归档事件断言 320+600、候选正逆完整状态 920/920、正逆恢复 920/920，JSON 升 v3；不改候选 law/公开入口/GRANT/冻结物理。裁定：采纳外部意见中已核实限定结论，拒绝越界推断；不立即启动最小单元组合新机器或 SR-02 逐条件扫描；下一有界问题是 U10 的抽象 128/offer 能否由可执行逐项有界真实成本核算替代（或给出不可行反例），保留旧能力/Q/GRANT，任何实现另行版本化和 D 审计；零自然运行。D 增量复核绑定 `0fd71195` 为 PASS（限定），核实断言与未改物理，见[验证器审计](science/U1_R_UNIFIED/STRUCTURAL_TRIAL_VERIFIER_AUDIT.md)。

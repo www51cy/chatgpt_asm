@@ -10,7 +10,10 @@
 > - 查看所有任务：当前活跃任务看本页顶部；按 [PROJECT_MAP.md](PROJECT_MAP.md) → [artifacts/README.md](artifacts/README.md) → [science/README.md](science/README.md) → `decisions/` → `git log -- CURRENT.md` 的入口查找任务记录；具体任务目录查看 `HANDOFF.md` / `RESULT.md` / `AUDIT.md`。
 
 <!-- CURRENT_STATE_BEGIN -->
-<!-- CURRENT_MAP_NODE: U10 -->
+<!-- CURRENT_MAP_NODE: S01 -->
+
+
+**2026-12-23 A · PROJECT_MAP v0.4 有限采纳与当前坐标转 S01。** [独立审查](decisions/A_MAP_REFOCUS_V04_AND_FRONTIER_S01.md) · [MAP](PROJECT_MAP.md)。独立核验 PR #9（d2f60c4，未合并，Draft标志未独立确认）：字符60,598→44,786（-26.1%），48节点/89边ID与边集合保持，仅S01节点行改写，47其他节点不变；GAP ID 13个保留但文本压缩非逐字。裁定有限采纳导航语义/冗余修订并修正：Mermaid移除未登记 `W→S`、改用登记表内 `C(U09)→S01` 与 `K(U10)→S01`；同提交按GOVERNANCE将唯一坐标与唯一IN_PROGRESS节点由U10转S01，U10转OPEN保留为必要资源/Q约束与成本反证；GAP全保留、不自动重分E边、不拆D节点、不宣称新会话验收。根检查通过；独立D语义复核/新会话验收未完成；无新机器/自然运行，阶段9b/10未通过。
 
 
 **2026-12-23 A · Q-GAP13-5 CLR-1 执行证据补档与 AUD-182—186 处置（零新转移）。** [裁决](decisions/A_Q_GAP13_5_CLR1_EVIDENCE_ARCHIVE_AUDIT182_186.md) · [验证JSON](artifacts/U1_R_UNIFIED/latent_history_combination_v1/small_validation_21_evidence_verification.json) · [T5最终检查点](artifacts/U1_R_UNIFIED/latent_history_combination_v1/small_validation_21_t5_final_checkpoint.json) · [元数据更正](artifacts/U1_R_UNIFIED/latent_history_combination_v1/small_validation_21_metadata_correction.json) · [MAP S01](PROJECT_MAP.md)。接受审计 PASS 限定接受并处理证据归档：AUD-182 原结果boundary误继承旧v2/zero文字，保持原文件SHA不变并加metadata correction；AUD-183 经查原事件`image`已含完整CLR1World，read-only恢复出T5 step1 latent检查点(SHA f82255ad…)与final检查点(SHA c4c73fa9…，digest c2705c…，A cell0=2)，restore/digest与T7恢复一致，无需复跑；AUD-184 T4 legacy成本/credit=35379/status COMMIT后补读取一致；AUD-185 无观察2状态未独立落盘，只记 derived-equality边界；AUD-186 授权文件转录属外部信任边界。独立读T5第2拍候选reads∩delta={[0,9]}、legacy={}，候选accepted WRITE/changes `[[[0,9],0,2]]`、legacy空。零新机器转移；科学结论仍限有限延迟保留→写入，不证旧F保持/后继复用/机制重组/递归/自然。下一步按审计两线：T8旧域独立准入、基于归档T5后继状态设计产物值2后继参与有限命题（均须另预注册+D+用户授权）；冻结基座/入口/GRANT/旧证据不变，阶段9b/10未通过。MAP S01 snapshot=7df1627c，无新节点/边，GAP-13 OPEN。

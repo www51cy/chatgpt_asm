@@ -1,10 +1,10 @@
-# ASM 项目科研推演网络（PROJECT_MAP · 审阅草稿 v0.3）
+# ASM 项目科研推演网络（PROJECT_MAP · 审阅草稿 v0.4）
 
 > **对象契约**：类型=科研推演导航（审阅草稿）；初衷=保持从唯一初始初衷到当前的真实科研生长逻辑；职责=根问题、重大节点、E/D/I/N 关系与逻辑断点；边界=不记录日常流水、不替代 CURRENT 裁决或原始证据；维护/验收见 [GOVERNANCE.md](GOVERNANCE.md#root-object-contract)。
 
 > 科学初衷 → 问题展开 → 证据/反证 → 构造约束 → 实际继承 → 后继问题。
 >
-> 整理日期：2026-12-22；2026-12-23 派生修订（BR-W 内部组合链与证据边界）。这是派生导航，不是新的章程、科研裁决、运行协议或机器科学验收。唯一当前裁决仍为 [CURRENT](CURRENT.md)，遵循 [CHARTER](CHARTER.md)、[AGENTS](AGENTS.md)、[GOVERNANCE](GOVERNANCE.md)；旧文件的历史状态不得覆盖最新裁决。
+> 整理日期：2026-12-22；2026-12-23 派生修订（科研推演与证据边界）。这是派生导航，不是新的章程、科研裁决、运行协议或机器科学验收。唯一当前裁决仍为 [CURRENT](CURRENT.md)，遵循 [CHARTER](CHARTER.md)、[AGENTS](AGENTS.md)、[GOVERNANCE](GOVERNANCE.md)；旧文件的历史状态不得覆盖最新裁决。
 
 ## 0. 如何读这张地图
 
@@ -15,7 +15,7 @@
 - **I（继承）**：同一原件、源码、数学或真实前像实际成为下一构造/验收输入；须指出传递物，不能只引用报告。
 - **N（自然历程）**：仅在同一冻结法则、同一完整起点及连续真实演化内成立；不同候选/干预臂/切点不连 N 边。
 
-先读下文科研发生史，再查附录登记；维护时以 [GOVERNANCE 的地图初衷](GOVERNANCE.md#root-object-contract) 为准。每条新研究的初衷应由可辨认的前期事实、反证或未解问题产生；无法确认发生关系就保留断点。节点是科学问题而非人员、文件或任务编号。结果状态沿用仓库原裁决；REPORTED 表示历史线索，OPEN 表示不能确认。以下标示的「实测」「独立审计」均指**所链接原件的记录**，不是本轮重新运行机器。阅读文本规格、源代码、结果 JSON、矩阵 CSV、清单和既有审计不等价于逐原始压缩段重算；本轮零新增机器拍。
+先读下文科研发生史，再查附录登记；维护时以 [GOVERNANCE 的地图初衷](GOVERNANCE.md#root-object-contract) 为准。每条新研究的初衷应由可辨认的前期事实、反证或未解问题产生；无法确认发生关系就保留断点。节点是科学问题而非人员、文件或任务编号。结果状态沿用仓库原裁决；REPORTED 表示历史线索，OPEN 表示问题尚未整体接受。以下标示的「实测」「独立审计」均指**所链接原件的记录**，不是本轮重新运行机器。阅读文本规格、源代码、结果 JSON、矩阵 CSV、清单和既有审计不等价于逐原始压缩段重算；本轮零新增机器拍。
 
 
 ## 1. 唯一根：为何要建立这台机器？
@@ -53,6 +53,8 @@ flowchart TD
  D --> U
  U --> C["U09：保37增2，限定工程PASS"]
  C --> K["U10：69 offer 超固定信用，反证后停止"]
+ C --> S
+ K --> S["S01：基础组合综合；CLR-1有限实测"]
 ```
 
 这是研究发生过程的概览；实线为正文所述研究问题展开或实际证据反馈，**不是**一条机器N自然历史。虚线表示尚未确认的历史发生关系或仅供未来验证的参考；详细分支、回流、反证、边型和原件见下文及附录。
@@ -199,7 +201,7 @@ D 于2026-12-22给出[EOF独立审计](science/D09_I08_ORIGIN144_EOF/AUDIT.md)�
 | U07 UNIFIED / U02–U06,D09 | 委方要求统一一台整机，在同一核直接继承原语、组合、相位、H与权威连续性，而不是并行造R2/G2。 | [唯一交接](artifacts/U1_R_UNIFIED/HANDOFF.md)、[当前单一源码](bases/U1-R/README.md)：唯一 `u1r.step`/`World`，原G0/G1各320拍、366因果、548宽字符、独立根320回归保持。旧目录已删除、[固定删除前提交](https://github.com/www51cy/chatgpt_asm/tree/38577b24f293277aa5e8b9b217251dde58411b5c/bases/U1-R)可恢复。物理和观察/收据/存储身份分列。归档能力实际继承，不自动确认旧journal。 |
 | U08 现行内核纠偏 / U07 | 既保留原数据路径及运行身份，又让真实新形成的关系得到公平竞争、消费和实际生产。 | [closure](artifacts/U1_R_UNIFIED/CLOSURE_RESULT.md)：双端口直接替换旧首填19→13，丢7签名，拒绝；[remaining](artifacts/U1_R_UNIFIED/REMAINING_RESULT.md)接入既有SHA48算术ROM并验证，单独读端激活19/19旧首填保持但统一LIVE仍0，仅实际改值竞争丢旧签名；[anchor](artifacts/U1_R_UNIFIED/ANCHOR_RESULT.md)原字保持LIVE0→10但丢3旧签名，拒绝。工程侧可信动态锚、真实事件流、独立本地权威重演/归档恢复等实际回归保留；完整D05外部部署未验收。 |
 | U09 formation_trial / U08,D04 | 从真实丢失的三首填前像，而非目标地址，提取解码保持、真实GATE来源形成、完整请求先竞争及STOPPED→LIVE资格。 | [形成结果](artifacts/U1_R_UNIFIED/FORMATION_RESULT.md)、[实际集成JSON](artifacts/U1_R_UNIFIED/formation_integration_result.json)、[因果原件](artifacts/U1_R_UNIFIED/formation_causality_result.json)：七负臂拒绝，固定候选40×8旧保19增1；留出20段的后切点保18增1。共享内核私有试验共600拍保37增2、两组统一LIVE0→2；两新增首填真实来源撤除/供值修改/恢复。来自同一原生段不同切点，不是独立自然谱系。 [独立D审计](science/U1_R_UNIFIED/FORMATION_AUDIT.md)绑定6aba104a，23/23清单项吻合、默认step语义保持，限定PASS。 |
-| U10 / U09（当前坐标，成本尝试停止） | 验证候选是否能在固定合法物理、控制及资源内保持旧功能与新形成资格。 | [成本反证](artifacts/U1_R_UNIFIED/FORMATION_COST_RESULT.md)：69 offer 需求55847 > GRANT53248，实际拒绝；600/280/320旧回归保持。不声称成本/Q闭合；完整微动作与scratch精化、独立谱系前像仍待证。停止并交A裁决，不替换公开法则、不启动自然运行。 |
+| U10 / U09（历史资源/Q反证；当前坐标已转 S01） | 验证候选是否能在固定合法物理、控制及资源内保持旧功能与新形成资格。 | [成本反证](artifacts/U1_R_UNIFIED/FORMATION_COST_RESULT.md)：69 offer 需求55847 > GRANT53248，实际拒绝；600/280/320旧回归保持。不声称成本/Q闭合；完整微动作与scratch精化、独立谱系前像仍待证。停止并交A裁决，不替换公开法则、不启动自然运行。 |
 
 ### 4.1 统一候选的实际继承落点（跨层核查；并非每行都是登记 I 边）
 
@@ -219,9 +221,18 @@ U08 已出现反证：简单替换读写路径和仅保持原字活性可能丢�
 
 U10 已实际触及该问题的反证：合法三 LIVE、全零92格、unified、U+0000 输入产生69 offer；base45920、fixed612、compare9315，所需55847 > 固定53248，实际 CREDIT_REJECT，超过2599。去掉128/offer预留只需47015，测试阈值55846/55847分别拒绝/提交，明确隔离抽象预留边界；旧600/280/320回归保持。这否定当前费用核算的全合法域相容性，不证明固定信用下任何实际精化都不可能。A 裁决 STOP_AT_COUNTEREXAMPLE，保留完整Q、消费及独立谱系前像 OPEN，不提高GRANT、不修改公开法则、不启动自然运行。[成本结果](artifacts/U1_R_UNIFIED/FORMATION_COST_RESULT.md)、[实际JSON](artifacts/U1_R_UNIFIED/formation_cost_result.json)、[最新交接](artifacts/U1_R_UNIFIED/HANDOFF.md)。
 
-### 4.2 基础组合综合节点 S01（2026-12-23）
+### 4.2 基础组合综合节点 S01
 
-S01 为 OPEN 综合节点：其综合对象、约束与待预注册的 Q-GAP13-5 详见 [A 综合裁决](decisions/A_BASIS_COMPOSITION_SYNTHESIS.md)；其直接证据索引为 [BRW1–BRW6 资产链](bases/MINIMAL_UNIT/MANIFEST.md)、[R5B](mathematics/NL54_R5B_HISTORICAL_CONTRIBUTION.md)、[未来闭包](mathematics/U1_FUTURE_STATE_CLOSURE_REACHABILITY.md)、[§159](artifacts/U1_FUTURE_STATE_CLOSURE/witnessed_writer_handoff/RESULT159.md)、[§178](artifacts/U1_FUTURE_STATE_CLOSURE/productive_contribution_carry/RESULT178.md)、[§180](artifacts/U1_FUTURE_STATE_CLOSURE/product_feedback_consumer/RESULT180.md)、[Q-GAP13-4a](artifacts/U1_R_UNIFIED/gap13_361_367/RESULT.md)、[Q-GAP13-5a 单关系核验](artifacts/U1_R_UNIFIED/gap13_5a_chain_causal_check/RESULT.md)、[Q-GAP13-5a 集合级组合 v2](artifacts/U1_R_UNIFIED/gap13_5a_combination_sets/RESULT.md)、[四层组合综合](decisions/A_Q_GAP13_5A_AUDIT_AND_LAYERED_SYNTHESIS.md)、[AUD-73—77 审查及集合综合](decisions/A_Q_GAP13_5A_AUDIT73_77_AND_SET_COMBINATION.md)、[AUD-78—82 输出/替代/合法域综合](decisions/A_Q_GAP13_5A_AUDIT78_82_AND_COMBINATION_OUTPUT.md)、[基础组合综合及 P1 预注册](decisions/A_Q_GAP13_5_BASE_COMBINATION_SYNTHESIS_PREREG.md) 与 [AUD-88—93 与 BC-1 构造约束](decisions/A_Q_GAP13_5_BASE_COMBINATION_CONSTRUCTION.md)。新增综合约束：贡献层用 **C0—C3**（接受；独立状态贡献（关系整行与字段 p 分列，且以合法 \(A_Q(S)\) 为前提）；后继加工条件贡献；功能/组织贡献），与组合来源 L0—L3 分开；F1 仅逐字段值域并集不产新值（不排除多字段整体组合创新），F2 后继条件经合法状态/history delta 等路径，F3 同 union writes 下 accepted 关系身份/多重性被后继完整状态擦除（18 keep-one 同状态见证）。support family 修正为子集成员 \(K\in\mathcal S_f(R)\)，非法子集单列不作阴性；互补核心最小区分替代供值/冗余。固定 64 条中单关系严格 C1=11、集合级替代供值=18（140 keep-one臂一致）、no-op=35；3 条局部状态输出差、1 条首填终值差（6137，R0/首填 `[1,4,1]` vs `[1,4,0]`），无功能互补核心/旧F保持/C3。P1 已因 AUD-91/92/93 暂停撤回首填因果/功能/构造主张（不申请执行）；AUD-94—98 修正：F3 仅同完整状态未来等价/信息擦除，不推出必须新增状态或现有 92 格无法内隐组合；support family/最小支持核心属分析层，不预装为机器状态；非空互补要求存在合法可比较臂，非法子集单列；旧 F 具体化为工程回归 + Q-GAP13-2a 1040 状态×12 探针旧 K/Y/D 域（定义见 [AUD-94—98 修正](decisions/A_Q_GAP13_5_F3_SCOPE_AND_BC_DIRECTIONS.md) 与 [MC-1 最小单元构造](decisions/A_Q_GAP13_5_MINIMAL_UNIT_CONSTRUCTION_MC1.md)、[MC-1 结果](artifacts/U1_R_UNIFIED/base_combination_construction/RESULT.md)、[MC-2 原生反馈](decisions/A_Q_GAP13_5_MC2_NATIVE_FEEDBACK.md)、[MC-2 结果](artifacts/U1_R_UNIFIED/native_feedback_mc2/RESULT.md)、[MC-2→U1-R桥接](decisions/A_Q_GAP13_5_MC2_U1R_PHYSICAL_BRIDGE.md)、[桥接结果](artifacts/U1_R_UNIFIED/u1r_bridge/RESULT.md)、[SC-1构造](decisions/A_Q_GAP13_5_SEQUENTIAL_CARRY_SC1.md)、[SC-1结果](artifacts/U1_R_UNIFIED/sequential_carry_sc1/RESULT.md)、[CF-1构造](decisions/A_Q_GAP13_5_COMPOSITION_FORMING_CF1.md)、[CF-1结果](artifacts/U1_R_UNIFIED/composition_forming_cf1/RESULT.md)、[UC-1构造](decisions/A_Q_GAP13_5_UNIFIED_MATERIAL_UC1.md)、[UC-1结果](artifacts/U1_R_UNIFIED/unified_material_uc1/RESULT.md)、[UC-1无损修正/U1R-UNIFY-1](decisions/A_Q_GAP13_5_UC1_LOSSLESS_AND_U1R_TRANSFER.md)、[RM-1 U1-R候选](decisions/A_Q_GAP13_5_RM1_U1R_RELATION_MATERIAL_CANDIDATE.md)、[RM-1预注册](artifacts/U1_R_UNIFIED/u1r_relation_material_candidate/RESULT.md)）。基础研究按 A 状态内隐组合/B 组合规律调整/C 仅经必要性证明的状态承载扩展三方向并列审查，不预设实现或增加状态；均未实现/运行。MC-1 有限数学构造已实际生成：从 T8@L4 穷举 C_min=4 推导至少 2 个 3 态最小单元（单强单元 0/36，两单元联合容量 9），36² 规则对中 96 可行（72 保留旧 T1 端口），显式规则对/解码/16词见证实现，可达8联合状态且不存关系/支持身份；仅有限数学构造，非 U1-R 候选/自然证据。 MC-2 已构造联合状态原生反馈：同一9状态两单元，转移内计算 D=[(h1,h2)=(2,1)] 并据此对后继状态施加耦合 K（交换(0,0)/(0,2)），无新增状态、无外部解码器驱动；9/9可达，L4 16词 T1/T8 保持16/16，轨迹在0111/1101分歧，1011 形成 D→D 再入循环并可重复消费；MC-1 JSON补齐96/72规则对清单。仍仅有限数学构造，AUD-107 U1-R 物理映射未建；未改U1-R/未运行。 已将 MC-2 要求与 U1-R 实际物理做只读映射：`gate_one` SHA48条件写/归档active gate（G1 22/form46 old≠new）、`derive`多字段守卫与条件写、`_compose_derived`冲突/no-op合并、`evolve_history` history=X/delta/reads∩delta 反馈、`input_one`固定1283-op微程序；确认原生条件写/合并/历史反馈原语类存在，但无任意S3置换映射、无K同构/无MC-2嵌入；形成 U1R-BRIDGE-1 版本化候选/有限命题入口，不硬编码D/K、不先增状态。 SC-1 已实际构造 Carry(C,U,tap)：像素级内部 tap 进入新单元而不改旧投影；MC-2 pair→c3(D)→c4(h3)两级：容量27/81、可达18/36，旧T1/T8 L4 16/16保持，关tap对照归零，1001轨迹D→h3→h4；作为下一步 U1R-BRIDGE-1 的数学组合算子，未映射U1-R/未运行。 CF-1 进一步把组合关系本身状态化：r由pair加工结果D写入并跨拍保留，route=r_old∧D使形成与消费分拍；状态54/自然可达26/no-form9/preformed18，旧T1/T8 16/16、pair投影52/52，L4五词形成r而h3仍0，011只形成r不路由、预置r同词得h3=1、011000再次D经r使h3=1/no-form为0；仅加r状态位、不增第五单元。 UC-1 v2 取消独立关系位并修正饱和丢失：h3同一三元材料0/1/2，d=1时无损映射 D1={0:1,1:2,2:1}（E=h3+r 对CF1 26可达状态双射，52/52共轭），011000→2、011000000→1恢复翻转；状态27/自然26/禁更新9/预置h3=1与2各18，旧T1/T8 16/16、pair投影52/52，长度1-8形成/消费计数保持；明确27与54编码同需5位、非资源减半，无独立功能/自然。停止独立模型，转 U1R-UNIFY-1：同U1-R谱系版本化候选映射原生4-trit/derive/gate/history、固定W/K/Y/D、旧F/资源Q/检查点/D准入。SC-1 AUD-121非零初态对照修复。仍为有限数学构造，未映射U1-R/未运行。 RM-1 已交付**实际 U1-R 种子/程序预注册**（零U1-R转移/零自然运行）：冻结内核 unchanged，compat/三槽/slot1 active E1,S2,P0=63,R0=2，程序 window48 WRITE op2/arg1、window60 NEXT0，cell63(field72) 0→2 后 window60 字 [1,0,0,0]→[1,0,0,2] 即 NEXT0→ZERO0；同一格兼作材料与关系规则，无新字段/位/单元/指令。base/history legal、HistoryWorld构造/checkpoint restore/digest 零步校验；三拍预期 WRITE/NEXT0→WRITE/ZERO0→WRITE 写内容，放入D-gated runner待独立D准入+用户授权执行；旧F/kernel回归保持；该seed有公开预置程序字，属工程种子而非自然空白开局，未证新功能/92格/递归/自然。节点只登记关系，不复制 CURRENT/HANDOFF/裁决全文；不证明新机制、自然谱系或运行授权。
+**为何展开**：BRW4/BRW5 的有限任务互补性不能推出机器内生组合；U09 的形成资格阳性与 U10 的资源反证表明局部成功不足以保证整机继承。R5B、未来闭包及 §159/178/180 要求区分材料、真实消费者、功能贡献与再生产。[综合裁决](decisions/A_BASIS_COMPOSITION_SYNTHESIS.md)
+
+**认识如何改变构造**：
+
+- 归档因果核验区分单关系、替代供值与同值写入：64条中11单关系、18集合替代供值、35 no-op；未证功能互补核心。F3只证明相同完整状态的未来等价，不推出必须增加组织字段。P1撤回，支持集合留在分析层；旧功能须按真实加工与生产验收。[集合综合](decisions/A_Q_GAP13_5A_AUDIT73_77_AND_SET_COMBINATION.md) · [F3边界](decisions/A_Q_GAP13_5_F3_SCOPE_AND_BC_DIRECTIONS.md)
+- MC-1/MC-2 表明有限任务互补及内部反馈可构造；SC-1/CF-1 区分跨拍形成与消费；UC-1 饱和律丢失翻转，v2恢复26可达态的共轭，但不证明物理成本下降或自然机制形成。由此要求把关系作用落实为普通材料、实际读写与固定物理，不预装任务专用D/K/tap。[MC-1](artifacts/U1_R_UNIFIED/base_combination_construction/RESULT.md) · [MC-2](artifacts/U1_R_UNIFIED/native_feedback_mc2/RESULT.md) · [SC-1](artifacts/U1_R_UNIFIED/sequential_carry_sc1/RESULT.md) · [CF-1](artifacts/U1_R_UNIFIED/composition_forming_cf1/RESULT.md) · [UC-1修正](decisions/A_Q_GAP13_5_UC1_LOSSLESS_AND_U1R_TRANSFER.md)
+- RM-1仅为冻结物理的预置工程夹具，不能回答新组合规律问题，停止修补且未执行。CLR-1据此转向实际历史更新律：稳定槽未被接受读取的材料差异可跨拍保留，回到基线或生命周期重置可消失；读清不等于功能消费。保持92格、固定GRANT与旧入口，独立候选身份；+276为抽象成本而非完整精化。[RM-1纠偏](decisions/A_Q_GAP13_5_RM1_PRINCIPLES_AND_EXECUTION_REVISION.md) · [CLR-1构造](decisions/A_Q_GAP13_5_CLR1_BASE_COMBINATION_CANDIDATE.md)
+- **实际能力增量**：固定21次转移中，T5双WRITE冲突后，仅CLR-1保留A.cell0差异；B到期释放后双方offered相同，候选读取交集为[0,9]、旧机为空，候选真实写0→2而旧机无写入。证明有限延迟加工贡献，而非新WRITE机制自然形成。完整T5后继检查点已从原事件image恢复，可作为后续构造输入；无观察状态仅有派生等价记录。[实算裁决](decisions/A_Q_GAP13_5_CLR1_SMALL21_EXECUTION.md) · [证据补档](decisions/A_Q_GAP13_5_CLR1_EVIDENCE_ARCHIVE_AUDIT182_186.md) · [后继检查点](artifacts/U1_R_UNIFIED/latent_history_combination_v1/small_validation_21_t5_final_checkpoint.json)
+
+**后继问题**：新写入能否继续参与加工并形成新的有效条件？旧F是否保持？两者决定是能力发展还是替换。T8尚未执行，产物复用、机制重组、递归及自然均未证；GAP-13保持OPEN。此处不授予运行权。详细试验、审计编号和历次预注册见原裁决、任务原件及[修订前完整地图](https://github.com/www51cy/chatgpt_asm/blob/20834adc770d090def3aa100525619b7708a6c4d/PROJECT_MAP.md)。
 
 ## 5. 当前科学位置与为何是这一步
 
@@ -230,7 +241,7 @@ S01 为 OPEN 综合节点：其综合对象、约束与待预注册的 Q-GAP13-5
 - 9b：**未通过**。尚无同一固定自然历史中可辨别的旧A保持且参与新B形成、A/B共同真实生产、后继再保留和形成不同贡献的持续证书。
 - 10：**未通过**；开放进化及内生世界是研究目标。不得用出生量、活跃数、同值保持、缓存/工程扩展、更多人工组织替代。
 
-当前唯一地图坐标仍为 U10（CURRENT_MAP_NODE 保持，且是唯一 IN_PROGRESS 节点），但 2026-12-23 A 方向澄清明确：U10 的成本/Q 问题是当前必要工程约束，不是唯一长期科研前沿；本次成本尝试已停止在合法反例，不表示继续执行已获授权。H01 下新登记的 BRW1–BRW6 是 OPEN/REPORTED 的历史组合资产链，最小单元组合方向在完成必要原件核对和精确预注册前不构成新任务或机器/自然授权。GAP-12/13 保存原件缺口与组合能力到内生加工的断点；独立谱系前像仍待证，新自然运行未授权。
+当前唯一地图坐标为 S01（CURRENT_MAP_NODE 与 MAP_META 同步，且为唯一 IN_PROGRESS 节点）；按 A 裁决，U10 由 IN_PROGRESS 转 OPEN，保留为必要资源/Q约束与成本反证，不删除、不关闭。H01 下登记的 BRW1–BRW6 仍是 OPEN/REPORTED 的历史组合资产链，最小单元组合方向在完成必要原件核对和精确预注册前不构成新任务或机器/自然授权。GAP-12/13 保存原件缺口与组合能力到内生加工的断点。S01 已取得 CLR-1 有限延迟写入实证（§4.2）；旧 F、产物复用、机制重组、递归及自然未证；独立谱系前像仍待证，新自然运行未授权。
 
 ## 5.1 后形成的全局问题坐标（回顾性整理）
 
@@ -257,7 +268,7 @@ S01 为 OPEN 综合节点：其综合对象、约束与待预注册的 Q-GAP13-5
 | GAP-11 | 共同数学起点、ASM独立线及92格布局的真实发生关系 | BR-W构件及U1布局可核验；45→48→60→84→92构造理由见§2.1.1及[谱系核查](design/MINIMAL_UNIT_TO_92.md)，仅REPORTED。需补最早立项、D282 §145–149、B71–B73原始包与独立审计、B72/B74规则带及源历史提交，验证三节/七位/十一字/四位的实际选择与传递。保留不连续、非最小唯一解及非自然祖先边界；不阻断独立已证的冻结U1/D04基线。 |
 
 | GAP-12 | BR-W 最小单元内部组合/行为/程序链原件的仓库完整性 | 核心六份文档及四个源中仍存在的 regen/审计脚本已从源提交逐字节恢复到 `artifacts/MINIMAL_UNIT_COMPOSITION_RESTORE/`（SHA256/SOURCE_PINS/RESTORE 记录）；仍缺历史 `/tmp` 探针脚本（列名保留，不伪造），其余历史计数未全部独立重放。GAP-12 收窄但未完全闭合；不得把恢复文本当全部独立审计通过。 |
-| GAP-13 | BR-W 外部定义/Formation 组合能力 → U1-R 机器内生形成、消费与重组 | BR-W组合仅有限Formation证据；Q-GAP13-1固定归档0见证；Q-GAP13-2a完整状态观察仅作基线；Q-GAP13-3a元素级K/Y差集0（89包含/3损失，2246所有权竞争非基础律错误）；Q-GAP13-4上一拍加工结果改变下一拍关系集合（176/800 offered、161/800 activated），14首填见证归档；Q-GAP13-4a在361—367窗口分层剥离P0影响地址推进(6→1)、R0影响值序列(000111→111111)，材料剥离为定义负控，combo==all仅摘要相等；混合反事实观察，不证明新机制/组合新增/旧功能/持久组织/递归/自然。局部拆解路线收口；GAP-13 OPEN，须回R5B/F/S/未来闭包/BR-W提出具体组织命题，预注册+D准入前不计算。 |
+| GAP-13 | BR-W 外部定义/Formation 组合能力 → U1-R 机器内生形成、消费与重组 | 归档局部因果与有限数学不证明内生组织；CLR-1已实测有限延迟WRITE并恢复完整后继检查点（§4.2），但预置关系非自然形成，旧F、后继复用、重组及递归未证。OPEN；保留既有阴性与边界，后续计算须另行准入。 |
 <!-- MAP_GAPS_END -->
 
 ## 7. 地图维护
@@ -266,87 +277,17 @@ S01 为 OPEN 综合节点：其综合对象、约束与待预注册的 Q-GAP13-5
 
 ## 8. 地图版本与证据边界
 
-v0.2 的原始读取、20段/5440行来源核验、EOF矩阵及审查范围保留在[上一版地图及维护记录](https://github.com/www51cy/chatgpt_asm/blob/548a649b21b193d598204484faf772ab8c64599f/PROJECT_MAP.md)；v0.3 的历史追溯、最小单元实测、路径与冻结源码身份核验见[前次独立审计](science/PROJECT_GOVERNANCE/GROWTH_V03_AUDIT.md)和[本次调整前快照](https://github.com/www51cy/chatgpt_asm/blob/06079e132ffa9f492b8632bd9ee92e8958a0a351/PROJECT_MAP.md)。本次仅核对文档、关键证据与最新成本反证，零新增目标机器拍；没有重复旧复算、恢复未知外部源或完成独立冷启动验收。历史验收状态不自动继承。
-
-2026-12-23 本次派生修订以 `bb737a36` 为快照：补入 H01→BRW1–BRW6 的历史科研链、GAP-12/13 和 U10 非唯一主线的说明；未恢复缺失原件、未独立复算历史计数、零新增机器/自然拍，所有既有 GAP 保留，BR-W 与 U1 的未证关系保持 OPEN/REPORTED。
-
-2026-12-23 GAP-12 恢复修订以 `36146ebc` 为快照：将必要 BR-W 文档和四个源存脚本恢复到 `artifacts/MINIMAL_UNIT_COMPOSITION_RESTORE/`，以独立脚本复核闭包计数（L3/L4 及 B1 配对），GAP-12 收窄未闭合；零新增机器/自然拍，既有证据边界与 STOP-G 保留。
-
-2026-12-23 Q-GAP13-1 固定归档扫描以 `6307f1b3` 为快照：在 G1/formation 固定归档共239个有 activated 事件、11257 关系对中按 AUD-01/02/03/04 扫描，pair-only单格效果见证0（阴性）；仅更新GAP-13证据与当前说明，零新机器/自然拍，其他组合定义/合成律/自然桥接仍 OPEN。
-
-2026-12-23 Q-GAP13-2a 修订以 `f2496af8` 为快照：按 AUD-01—05 分开G1/formation原生律、完整一步观测及活动/生产分类，固定归档1040状态×12探针计算，得到1028个类；完整观察含状态身份，不能作为有效功能等价或功能反证；12个size2对经v2验证仅credit不同且原始字节相等；GAP-13 OPEN，零新机器/自然拍。
-
-2026-12-23 功能身份综合裁决以 `ce3ea6f5` 为快照：结束完整状态观察分区路线，记录旧 credit 不参与下一步成本的条件推论（保留身份/GRANT/Q），转入既有 R5B/未来闭包/BR-W分区/§159/§178/§180 证据综合；新命题预注册与独立 D 准入前不执行计算，零新机器/自然拍。
-
-2026-12-23 形式综合框架以 `aca340f3` 为快照：定义能力签名F（固定b/W/Y的新生产输出）与历史贡献S（自然/对照有序对照+内生因果归因），列出U1→U1-R端口映射义务与AUD-14—17；Q-GAP13-3待具体预注册/D准入，零新机器/自然拍。
-
-2026-12-23 Q-GAP13-3 组合规范以 `93910f87` 为快照：修订 Cap 为(K,Y)、加入执行结果域D、S与因果证书Cert_h分离，定义组合关系来源L0—L3与条件C1—C5；尚无有限实例/预注册/D准入，零新机器/自然拍。
-
-2026-12-23 Q-GAP13-3a 归档搜索以 `660c2bd6` 为快照：两actor组件92对，联合独有K/Y=0、保留两单89/丢失3；无持久relation/组织ID，L2/L3再入无对象可核；GAP-13 OPEN，不扩大同搜索，零新机器/自然拍。
-
-2026-12-23 Q-GAP13-3a 修正以 `1b8903ed` 为快照：元素级K/Y差集非C1功能判据；3损失事件完整见证与`-O` guard归档；暂停同类搜索、不先建显式组织ID；GAP-13 OPEN，零新机器/自然拍。
-
-2026-12-23 Q-GAP13-4 以 `ff6819c7` 为快照：固定归档800相邻事件对中撤销上一拍关系写入使下一拍offered/activated关系集合分别改变176/161；仅单步局部条件证据，非C1/旧功能/持久组织；GAP-13 OPEN，零新机器/自然拍。
-
-2026-12-23 Q-GAP13-4a 以 `006b9140` 为快照：361—367固定窗口分层剥离P0/R0/材料显示局部指针/供值/材料分工，combo==all；非新机制/递归/自然，GAP-13 OPEN，零新机器/自然拍。
-
-2026-12-23 Q-GAP13-4a 边界修正以 `4bd1899d` 为快照：脚本强制输入SHA/精确窗口/完整actual校验；材料负控、混合观察与摘要相等边界记录；局部拆解路线收口，GAP-13 OPEN，零新机器/自然拍。
-
-2026-12-23 S01 综合节点以 `b26226b1` 为快照：按 MAP 三核心回溯—综合—推演形成基础组合约束及Q-GAP13-5预注册目标，新增BRW4/BRW5/U09/U10→S01逻辑E边；未执行新计算，GAP-13 OPEN。
-
-2026-12-23 S01 四层综合更新以 `5e51ad11` 为快照：Q-GAP13-5a 固定64见证经单关系/字段与 R4 重算核验，11条单关系链、53条排除；在 S01 维护 L0—L3 接受/合成状态/后继加工/功能组织区分及证据边界，不新增节点/边，GAP-13 OPEN。
-
-2026-12-23 S01 集合组合更新以 `d3a1c264` 为快照：贡献层改名 C0—C3 以避开组合来源 L0—L3；固定64条中18条多writer组为集合级共同供值（单成员移除0状态差异、整组移除改变p/rows并杀t+2读取、keep-one成员全部恢复实际事件），11条单关系、35条no-op；不新增节点/边，GAP-13 OPEN。
-
-2026-12-23 S01 替代/输出/合法域更新以 `d2b4570f` 为快照：集合 v2 严格门仍18/18（mismatch0），全部140 keep-one 臂与实际完整事件一致；18中3条局部状态输出差、1条局部首填材料值差（formation holdout 6137 363→365）；明确替代供值≠互补能力、固定资源边界及合法域 A_Q(S) 前置；无新节点/边，GAP-13 OPEN。
-
-2026-12-23 S01 基础组合综合与 P1 预注册以 `5118874c` 为快照：停止归档审计修订循环；形式化 F1/F2、C0—C3、support family/互补最小核心与资源固定边界；提出首填差未来 K/Y/D 具体命题 P1（固定种子、12-token长度2输入、2拍、显式端口、负控与停止条件），待独立 D 准入、未执行；无新节点/边，GAP-13 OPEN。
-
-2026-12-23 S01 math/BC-1 修正以 `b9dbdc52` 为快照：按 AUD-88—93 修正 support family/非法子集、F1作用域与 F2边界，新增 F3 同 union writes 下 accepted 关系身份/多重性擦除；暂停/撤回 P1 的首填因果/功能/构造申请；提出 BC-1 基础组合构造约束（同 U1-R谱系、旧F、持久支持/组织状态、任务特异核心大小≥2、资源/Q/检查点/观察/停止），未实现未运行；无新节点/边，GAP-13 OPEN。
-
-2026-12-23 S01 F3作用域与A/B/C方向修正以 `83990e34` 为快照：接受 AUD-94—98，F3 仅状态擦除/同态未来等价，不推出必须新增组织状态；support family 属分析层不预装；非空互补最小合法判据与旧 F 保持域具体化；BC 研究改状态内隐/组合律调整/必要状态承载三方向并列，未实现未运行；无新节点/边，GAP-13 OPEN。
-
-2026-12-23 S01 MC-1 有限构造以 `02fa167c` 为快照：实际穷举 T8@L4 C_min=4，推导两最小单元/联合容量9；96/1296可行对，显式规则对/解码/16词见证、旧端口保持、8可达状态、无身份/支持字段；仅数学构造，未映射U1-R/未运行；无新节点/边，GAP-13 OPEN。
-
-2026-12-23 S01 MC-2 原生反馈构造以 `90a0439b` 为快照：同9态联合状态，转移内消费 D=(2,1) 并耦合 K 交换(0,0)/(0,2)，无新增状态/外部解码器；16词 T1/T8保持，0111/1101轨迹差，1011 D→D循环；MC-1 JSON补96/72规则对清单；无U1-R映射/运行，无新节点/边，GAP-13 OPEN。
-
-2026-12-23 S01 MC-2→U1-R桥接以 `fdbf2d8f` 为快照：只读源码/归档映射确认原生gate/derive条件写、冲突/no-op合并、history=X/delta反馈、固定1283-op输入；无任意S3/K同构/嵌入；形成U1R-BRIDGE-1（不硬编码D/K，固定W/K/Y/D、旧F、资源/Q/观察、独立D准入）；无新节点/边，GAP-13 OPEN。
-
-2026-12-23 S01 SC-1 Carry构造以 `72fa2793` 为快照：构造Carry(C,U,tap)并两级实例化（MC-2 pair→c3 tap D→c4 tap h3），容量27/81、可达18/36，旧T1/T8 L4 16/16、投影36/72保持、关tap归零、1001嵌套携带D→h3→h4；MC2/bridge输入读前SHA预校验；有限数学，无U1-R映射/运行，无新节点/边，GAP-13 OPEN。
-
-2026-12-23 S01 CF-1 组合关系形成以 `0140347f` 为快照：state bit r由pair结果D写入并跨拍保留，route=r_old∧D；54状态/自然26可达/no-form9/preformed18，旧T1/T8 16/16、pair投影52/52，L4形成r五词h3仍0、011形成不路由 vs 预置r得h3=1、011000第二D路由h3=1/no-form0；SC-1非零初态control修正；有限数学无U1-R映射/运行，无新节点/边，GAP-13 OPEN。
-
-2026-12-23 S01 UC-1统一材料/关系以 `48b60e55` 为快照：取消独立r位，h3三元材料值0/1/2统一无关系/形成/消费，单律h3=min(2,h3+d)；27状态/自然26/禁更新9/预置1为17，旧T1/T8 16/16、pair投影52/52；011→h3=1、011000→2、禁更新0；长度1-8形成/消费计数全列，最短消费长6两词；CF1 AUD126/127修正；有限数学无U1-R映射/运行，无新节点/边，GAP-13 OPEN。
-
-2026-12-23 S01 UC-1无损修正与U1R-UNIFY-1以 `d76c93cb` 为快照：饱和律反证撤回，改D1={0:1,1:2,2:1}，E=h3+r在CF1 26态52/52共轭，011000000翻回1；27/26可达/禁9/预置1与2各18，旧端口16/16、投影52/52；27≠资源节省；停止外围模型，转U1-R原生4-trit/derive/gate/history版本化候选与D准入；无新节点/边，GAP-13 OPEN。
-
-2026-12-23 S01 RM-1实际U1-R关系-材料程序候选预注册以 `eb3520dd` 为快照：UC1 AUD136/137域拒绝/翻转事件修复；RM-1冻结内核compat种子零转移校验，window48 WRITE写程序cell63(field72)使window60 NEXT0→ZERO0，无新字段/指令；三拍预期与D-gated runner归档，待D准入+授权后执行；公开预置程序非自然空白，无新节点/边，GAP-13 OPEN。
-
-2026-12-23 S01 RM-1准入纠偏与完整原则恢复以 `53ca0db8` 为快照：按 AUD-140—146 恢复原则完整反向约束/关系注意力/版本门禁；明确 RM-1 为冻结 U1-R 工程夹具非新基础机器；prereg v2 固定七源码/两 ROM/种子/预注册 SHA、14 次上限、三工程对照臂与观察配对，runner 断言+失败即停+双准入制品绑定；修正 step3 ZERO0 写目标旧值入 delta 故接受 WRITE+ZERO0、仅 field9 0→2 变化；旧 verify_single_engine 未跑标 PENDING；零转移/零自然运行，无新节点/边，GAP-13 OPEN。[纠偏裁决](decisions/A_Q_GAP13_5_RM1_PRINCIPLES_AND_EXECUTION_REVISION.md)、[完整原则](design/U1_NEXT_ITERATION_PRINCIPLES.md)
-
-2026-12-23 S01 停止 RM-1 修补与 U1R-CLR-1 基础组合候选以 `ebd560c4` 为快照：接受 AUD-147—153，补齐原则遗漏，AUD-148—152 为 RM-1 边界不启 v3，RM-1 冻结不执行；实际新增同谱系候选 `bases/U1-R/src/u1r/combination_v1.py`（U1R-CLR-1，非当前 step 替换，冻结核心 7 文件/2 ROM 不改）：保留 3槽×102/92格/物理/derive/并集/Q/GRANT，历史改为可消费潜伏材料基线（未消费稳定槽材料 delta 跨拍保留，accepted 读取消费清除，控制/状态变化重置，组合写经 H'=X 再生下拍 delta），固定抽象成本 276，独立 `U1-R-G1-CLR1/v1` 检查点；零转移构造两合法种子+checkpoint roundtrip，旧F/动态恢复/能力未验，D准入+用户授权前禁止执行；无新节点/边，GAP-13 OPEN。[裁决](decisions/A_Q_GAP13_5_CLR1_BASE_COMBINATION_CANDIDATE.md)、[构造结果](artifacts/U1_R_UNIFIED/latent_history_combination_v1/RESULT.md)、[候选源码](bases/U1-R/src/u1r/combination_v1.py)
-
-2026-12-23 S01 CLR-1 审计 AUD-154—160 修订以 `d98403eb` 为快照：接受静态边界并限定候选（未消费仅在槽稳定且 X≠H 时保留，X 回 H 可消失；只保基线不保中间序列；accepted read-clear≠功能消费，记录 accepted_noop_write_keys；新写下拍 delta 取决于物理/生命周期；历史保持≠机制/递归积累）；源码新增 CLR1World/入口与 `U1-R-G1-CLR1/v1` 检查点隔离、成本账本分栏 requested/charged/uncharged，CREDIT_REJECT 不扣 compare、276 抽象；固定有限验收协议 T1—T7 要求固定种子/预算/任务结果、拒绝仅差异计数增加；零转移/零自然，旧F/观察/恢复后继未验，D 待审；无新节点/边，GAP-13 OPEN。[修订裁决](decisions/A_Q_GAP13_5_CLR1_AUDIT154_160_REVISION.md)、[有限协议](artifacts/U1_R_UNIFIED/latent_history_combination_v1/finite_validation_prereg.json)
-
-2026-12-23 S01 CLR-1 精确有限验证预注册以 `0fe66a4d` 为快照：AUD-161—165 直接纳入精确种子/预算/对照，停止无阻断静态修订；固定六枚合法 CLR1World 种子与 T1—T8、22 次新转移预算，候选/核心 SHA 不变。AUD-161 不改低信用/GRANT，U10 69-offer 合法种子在 CLR1 静态请求/实扣47291≤53248预期COMMIT而非拒绝；AUD-162旧F与+276成本分账；AUD-163同值写清H记录；AUD-164状态/credit配对与恢复后事件分开；AUD-165仅差异/accepted不算能力、须后继生产结果。精确预注册 SHA083583ce…；零转移构造通过，旧F/动态执行/恢复/能力未验，D+用户授权前禁执行；无新节点/边，GAP-13 OPEN。[精确预注册裁决](decisions/A_Q_GAP13_5_CLR1_EXACT_VALIDATION_PREREG.md)、[精确预注册](artifacts/U1_R_UNIFIED/latent_history_combination_v1/exact_validation_prereg.json)
-
-2026-12-23 S01 CLR-1 精确验证预注册 v2 以 `331966c0` 为快照：AUD-166—171修订实验辨识力，不改候选物理。T5换隔离种子 `S_isolated_latent_write`（冲突拒→仅CLR1留A cell0→TTL释放B消冲突且A词/控制不变→候选专属WRITE）；T2换 `S_cancel_probe` 固定gate写cell0=1使候选delta消失而legacy留delta；T1/T2去重；T7从T5第1拍后潜伏H保存恢复续拍；T8固定执行器/920+1040×12×2=25,880预算与K/Y/D/成本分账；ROM SHA直接绑定，新预算21+T8另25880，exact SHA `00a52bee…`。零转移构造/编译通过，动态/旧F/观察恢复/能力未验，D待审+用户授权前禁执行；无新节点/边，GAP-13 OPEN。[v2裁决](decisions/A_Q_GAP13_5_CLR1_EXACT_PREREG_V2.md)、[exact v2](artifacts/U1_R_UNIFIED/latent_history_combination_v1/exact_validation_prereg.json)、[T8执行器](artifacts/U1_R_UNIFIED/latent_history_combination_v1/t8_old_f_runner.py)
-
-2026-12-23 S01 CLR-1 精确验证 v3 与分开准入以 `d828f36d` 为快照：AUD-172—178修正 T2 时刻字段、T5有限范围、T8分G1/formation、全量计数、异常即停与ROM核验；exact v3 SHA `6e1d0850…` 拆分 `small_validation_21`（T1—T7/21次，T8不阻塞，可独立D审查）与 `T8_old_f_25880`（独立执行器/准入）；候选/核心不变，零转移/零自然，旧F/观察/恢复/能力未验，待D+用户授权；无新节点/边，GAP-13 OPEN。[v3裁决](decisions/A_Q_GAP13_5_CLR1_EXACT_PREREG_V3.md)、[exact v3](artifacts/U1_R_UNIFIED/latent_history_combination_v1/exact_validation_prereg.json)
-
-2026-12-23 S01 CLR-1 small_validation_21 实际执行以 `54039095` 为快照：归档D准入/用户授权后按固定exact v3执行21次候选/legacy转移，`PASS_SMALL_VALIDATION_21`；T5隔离实测候选仅凭保留A cell0 delta接受WRITE写0→2，legacy无accepted/base变化；T2抵消/T3读清/T4再生成/T6 U10成本/T7动态恢复均按静态预测。结果JSON SHA `ebbf9858…`；仅有限固定夹具实测延迟写入，不证后继续消费/机制保持/重组/递归/自然，不替换U1-R；T8 25,880旧域对照未执行；无新节点/边，GAP-13 OPEN。[结果裁决](decisions/A_Q_GAP13_5_CLR1_SMALL21_EXECUTION.md)、[结果](artifacts/U1_R_UNIFIED/latent_history_combination_v1/small_validation_21_result.json)
-
-2026-12-23 S01 CLR-1 证据补档以 `7df1627c` 为快照：AUD-182—186只读处置，零新转移；从原事件image恢复T5完整step1/final CLR1World checkpoints（final digest c2705c…，A cell0=2）并验证T5读交与T7恢复一致；原结果boundary旧文案加metadata correction（原SHA不变）；T4后补字段一致；无观察状态标注derived-equality边界；独立确认T5候选reads∩delta={[0,9]} vs legacy空。结论仍限有限延迟写入，T8旧域/后继复用/机制重组/递归自然未验；下一步T8独立准入与产物后继有限命题均待预注册+D+用户授权；无新节点/边，GAP-13 OPEN。[补档裁决](decisions/A_Q_GAP13_5_CLR1_EVIDENCE_ARCHIVE_AUDIT182_186.md)、[验证](artifacts/U1_R_UNIFIED/latent_history_combination_v1/small_validation_21_evidence_verification.json)
+历史维护流水及每次证据修订保留在[修订前完整地图](https://github.com/www51cy/chatgpt_asm/blob/20834adc770d090def3aa100525619b7708a6c4d/PROJECT_MAP.md)及 Git 历史，不在活地图重复追加。早期独立核验见[历史审计](science/PROJECT_GOVERNANCE/GROWTH_V03_AUDIT.md)。经 A 独立审查后有限采纳导航语义/冗余修订并修正图边与当前坐标：同提交同步 CURRENT_MAP_NODE=S01、MAP S01=IN_PROGRESS、U10=OPEN（保留资源/Q约束）；未新增机器转移、未关闭GAP、未改变科学裁决。仓库根检查通过；独立 D 语义复核及无聊天记忆新会话验收仍未完成。
 
 ## 9. 附录：可机器检查的节点和边登记
 
-<!-- MAP_META: version=0.3; status=DRAFT; owner=A; snapshot=7df1627c37ff195a423613b122c62640596d50bc -->
+<!-- MAP_META: version=0.4; status=DRAFT; owner=A; snapshot=20834adc770d090def3aa100525619b7708a6c4d -->
 
 本地图唯一版本基线为 MAP_META 中的 snapshot（编制时的完整仓库 commit）；上文历史出处仅说明原稿来源，不参与版本判定。
 
 前一版本[已审阅 v0.2 地图](https://github.com/www51cy/chatgpt_asm/blob/548a649b21b193d598204484faf772ab8c64599f/PROJECT_MAP.md)保留原验收标记；本次为实质修订草稿，不继承其验收状态。
 
-登记是节点身份、问题、边及状态的唯一结构化索引；上文保留原件对应的细节与历史断点。OPEN 表示该问题尚未整体接受，不等于授权执行；DOCUMENTED 表示有文献/原件链接而非本轮独立复算。去向由出边计算，叶节点的停止/未决原因见边界；仅 U10 是当前坐标（由 CURRENT 标记确认），其本次费用精化已停止在反证。E 边仅表示整理者的问题展开；不能据此声称历史裁决/实际能力继承。N01 与 H08b 内部自然链保留在正文，不将不同候选连为 N 边。原 v0.1 完整快照：[原地图](https://github.com/www51cy/chatgpt_asm/blob/43ea7d92955b08b186c6642116537ce26c48cb1e/PROJECT_MAP.md)。
+登记是节点身份、问题、边及状态的唯一结构化索引；上文保留原件对应的细节与历史断点。OPEN 表示该问题尚未整体接受，不等于授权执行；DOCUMENTED 表示有文献/原件链接而非本轮独立复算。去向由出边计算，叶节点的停止/未决原因见边界；仅 S01 是当前坐标（由 CURRENT 标记确认）；U10 为 OPEN 资源/Q约束与成本反证保留。E 边仅表示整理者的问题展开；不能据此声称历史裁决/实际能力继承。N01 与 H08b 内部自然链保留在正文，不将不同候选连为 N 边。原 v0.1 完整快照：[原地图](https://github.com/www51cy/chatgpt_asm/blob/43ea7d92955b08b186c6642116537ce26c48cb1e/PROJECT_MAP.md)。
 
 <!-- MAP_NODES_BEGIN -->
 | ID | 初衷 | 输入/继承 | 结果与边界/退出原因 | 状态 | 证据等级 | 证据 |
@@ -397,8 +338,8 @@ v0.2 的原始读取、20段/5440行来源核验、EOF矩阵及审查范围保�
 | U07 | 统一单一内核 | R0/R1/G0/G0A/G1 | 实际回归保留，旧journal不自动迁移 | OPEN | DOCUMENTED | [唯一交接](artifacts/U1_R_UNIFIED/HANDOFF.md) |
 | U08 | 保旧功能并公平竞争 | 真实首填丢失反证 | 三类替换拒绝；工程回归保留 | OPEN | DOCUMENTED | [closure](artifacts/U1_R_UNIFIED/CLOSURE_RESULT.md) |
 | U09 | 形成资格与竞争先行 | 真实丢失前像 | D限定工程PASS，非自然谱系 | ACCEPTED_LIMITED | DOCUMENTED | [D独立审计](science/U1_R_UNIFIED/FORMATION_AUDIT.md) |
-| U10 | 真实形成资格能否在固定合法控制与资源下成立？ | U09保37增2限定工程PASS，费用抽象且非独立谱系 | 69 offer需求55847>53248，CREDIT_REJECT；本次尝试停止；完整微动作/Q、独立前像OPEN；保留当前坐标，不授权执行 | IN_PROGRESS | DOCUMENTED | [成本反证](artifacts/U1_R_UNIFIED/FORMATION_COST_RESULT.md)、[CURRENT](CURRENT.md) |
-| S01 | 如何把既有最小单元组合能力、功能身份、历史消费证据与 U1-R 物理统一为可实现的基础组合约束？ | H01/BRW1–BRW6、U09/U10、SR-01、Q-GAP13-1—4b/5a/6、NL54-R5B、未来闭包、§159/§178/§180 | 已综合能力K/Y/D、历史贡献S+Cert_h；来源 L0—L3 与贡献层 C0—C3 分开（合法 A_Q 前置）：固定64条中单关系严格 C1=11、集合级替代供值=18（140 keep-one 臂一致）、no-op=35；3条局部输出差、1条首填终值差（6137 R0/首填 1 vs 0），无功能互补核心/旧F保持/C3；F1单字段值域约束、F2条件性历史路径、F3仅同完整状态未来等价/union writes擦除accepted身份（非能力不可能）；support family修正 K∈S_f、非法子集单列；非空互补需合法可比较臂；P1暂停撤回；BC研究改 A状态内隐/B组合律调整/C经证明必要的状态承载扩展，不预设支持状态；旧F含工程回归+Q-GAP13-2a 1040×12 K/Y/D域；MC-1 已由 T8@L4 C_min=4 推导两单元×3态=9联合态，96/1296可行对、72保留旧T1端口、显式16词见证、8可达状态、不存支持身份；MC-2 同9态转移内 D=(2,1) 耦合K交换(0,0)/(0,2)，无新增态/外部解码器，16词T1/T8保持、0111/1101轨迹差、1011 D再入循环；MC-1 JSON补齐96/72清单；MC-2→U1-R只读映射确认原生gate/derive条件写、冲突/no-op合并、history=X/delta反馈与固定1283-op输入，但无任意S3/K同构/嵌入证明；形成U1R-BRIDGE-1闸（候选/有限命题+D准入，不硬编码D/K）；SC-1 Carry两级pair→c3(D)→c4(h3)：27/81容量、18/36可达，旧T1/T8 16/16保持、关tap归零、1001 D→h3→h4（AUD-121非零初态control已修）；CF-1关系状态r由加工D写入保留、route=r_old∧D跨拍消费：54/26可达/no-form9/preformed18，旧端口16/16、pair投影52/52、L4形成r五词h3仍0、011只形成r、预置r同词h3=1、011000再D得h3=1/no-form0（AUD-126/127修正）；UC-1 v2取消r位，h3三元值0/1/2统一材料/关系，用无损D1={0:1,1:2,2:1}（E=h3+r，CF1 52/52共轭）：27/26可达/禁9/预置1与2各18，旧端口16/16、pair投影52/52、011000→2、011000000→1恢复翻转；同一编码26态仍需5位，非资源节省/功能；RM-1已交付实际U1-R种子/程序预注册（零转移）：冻结内核、compat slot1 active、window48 WRITE写cell63(field72)0→2使window60 NEXT0→ZERO0，无新字段/位/指令；AUD-140—146纠偏后prereg v2固定七源码/两ROM/种子/预注册SHA、14次转移上限、三工程对照臂与step/advance_state观察配对，runner严格PASS/FAIL断言+失败即停+D/用户授权制品绑定；自然step3纠正为接受WRITE+ZERO0（写目标旧P0入delta）仅内容field9 0→2实际变化；公开预置程序属工程seed非自然空白，旧verify_single_engine未跑标PENDING，执行仍待独立D准入+授权；AUD-147—153后停止RM1 v3修补，实际新增同谱系U1R-CLR-1候选源码（combination_v1.py，潜伏可消费历史组合律，固定成本276，独立U1-R-G1-CLR1/v1检查点），零转移两合法种子roundtrip，旧F/能力未验待D；AUD-154—160修订后CLR1World/入口/检查点隔离、成本分栏、有限协议T1—T7固定；AUD-161—165纳入精确验证预注册；AUD-166—171修订v2后；AUD-172—178修订v3后；small_validation_21 21次实测PASS有限延迟写入证据；AUD-182—186证据补档（T5完整checkpoint恢复/元数据更正/覆盖边界，零新转移，独立确认候选{ [0,9] } vs legacy空），不证旧F/后继复用/机制重组/递归/自然；T8 25880未执行；GAP-13 OPEN | OPEN | DOCUMENTED | [综合裁决](decisions/A_BASIS_COMPOSITION_SYNTHESIS.md)、[R5B](mathematics/NL54_R5B_HISTORICAL_CONTRIBUTION.md)、[未来闭包](mathematics/U1_FUTURE_STATE_CLOSURE_REACHABILITY.md)、[§159](artifacts/U1_FUTURE_STATE_CLOSURE/witnessed_writer_handoff/RESULT159.md)、[§178](artifacts/U1_FUTURE_STATE_CLOSURE/productive_contribution_carry/RESULT178.md)、[§180](artifacts/U1_FUTURE_STATE_CLOSURE/product_feedback_consumer/RESULT180.md)、[Q-GAP13-4a](artifacts/U1_R_UNIFIED/gap13_361_367/RESULT.md)、[Q-GAP13-5a 单关系](artifacts/U1_R_UNIFIED/gap13_5a_chain_causal_check/RESULT.md)、[Q-GAP13-5a 集合组合](artifacts/U1_R_UNIFIED/gap13_5a_combination_sets/RESULT.md)、[四层综合](decisions/A_Q_GAP13_5A_AUDIT_AND_LAYERED_SYNTHESIS.md)、[AUD-73—77 集合综合](decisions/A_Q_GAP13_5A_AUDIT73_77_AND_SET_COMBINATION.md)、[AUD-78—82 输出综合](decisions/A_Q_GAP13_5A_AUDIT78_82_AND_COMBINATION_OUTPUT.md)、[基础组合综合/P1预注册](decisions/A_Q_GAP13_5_BASE_COMBINATION_SYNTHESIS_PREREG.md)、[AUD-88—93/BC-1](decisions/A_Q_GAP13_5_BASE_COMBINATION_CONSTRUCTION.md)、[AUD-94—98/F3与A-B-C方向](decisions/A_Q_GAP13_5_F3_SCOPE_AND_BC_DIRECTIONS.md)、[MC-1构造](decisions/A_Q_GAP13_5_MINIMAL_UNIT_CONSTRUCTION_MC1.md)、[MC-1结果](artifacts/U1_R_UNIFIED/base_combination_construction/RESULT.md)、[MC-2构造](decisions/A_Q_GAP13_5_MC2_NATIVE_FEEDBACK.md)、[MC-2结果](artifacts/U1_R_UNIFIED/native_feedback_mc2/RESULT.md)、[MC-2→U1-R桥接](decisions/A_Q_GAP13_5_MC2_U1R_PHYSICAL_BRIDGE.md)、[桥接结果](artifacts/U1_R_UNIFIED/u1r_bridge/RESULT.md)、[SC-1构造](decisions/A_Q_GAP13_5_SEQUENTIAL_CARRY_SC1.md)、[SC-1结果](artifacts/U1_R_UNIFIED/sequential_carry_sc1/RESULT.md)、[CF-1构造](decisions/A_Q_GAP13_5_COMPOSITION_FORMING_CF1.md)、[CF-1结果](artifacts/U1_R_UNIFIED/composition_forming_cf1/RESULT.md)、[UC-1构造](decisions/A_Q_GAP13_5_UNIFIED_MATERIAL_UC1.md)、[UC-1结果](artifacts/U1_R_UNIFIED/unified_material_uc1/RESULT.md)、[UC-1无损修正/U1R-UNIFY-1](decisions/A_Q_GAP13_5_UC1_LOSSLESS_AND_U1R_TRANSFER.md)、[RM-1 U1-R候选](decisions/A_Q_GAP13_5_RM1_U1R_RELATION_MATERIAL_CANDIDATE.md)、[RM-1预注册](artifacts/U1_R_UNIFIED/u1r_relation_material_candidate/RESULT.md) |
+| U10 | 真实形成资格能否在固定合法控制与资源下成立？ | U09保37增2限定工程PASS，费用抽象且非独立谱系 | 69 offer需求55847>53248，CREDIT_REJECT；本次尝试停止；完整微动作/Q、独立前像OPEN；保留为资源/Q约束与成本反证，不授权执行 | OPEN | DOCUMENTED | [成本反证](artifacts/U1_R_UNIFIED/FORMATION_COST_RESULT.md)、[CURRENT](CURRENT.md) |
+| S01 | 如何把最小单元组合、功能身份与历史消费落实为真实基础组合规律？ | BRW4/BRW5、U09/U10；R5B、未来闭包、§159/178/180 | 归档替代供值不等于互补；F3不要求新增状态；MC—UC为有限数学，RM-1冻结未执行；CLR-1固定21次实算确认延迟历史激活产生独立WRITE，完整后继检查点已恢复。旧F、产物复用、机制重组、递归及自然未证，GAP-13 OPEN；详见§4.2；当前坐标但问题仍OPEN | IN_PROGRESS | DOCUMENTED | [综合裁决](decisions/A_BASIS_COMPOSITION_SYNTHESIS.md)、[实算](decisions/A_Q_GAP13_5_CLR1_SMALL21_EXECUTION.md)、[补档](decisions/A_Q_GAP13_5_CLR1_EVIDENCE_ARCHIVE_AUDIT182_186.md) |
 <!-- MAP_NODES_END -->
 
 <!-- MAP_EDGES_BEGIN -->

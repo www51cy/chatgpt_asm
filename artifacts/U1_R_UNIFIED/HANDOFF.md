@@ -275,3 +275,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-23 A · Q-GAP13-5a 三拍链见证
 
 [A 裁决](../../decisions/A_Q_GAP13_5A_CHAIN_WITNESSES.md)与[结果](../../artifacts/U1_R_UNIFIED/gap13_5a_chain_witnesses/RESULT.md)：固定G1/formation 680三拍组，actual完整event重放校验；control仅去t accepted写入同history/资源/tape等，续同token t+1,t+2。accepted结构差异115；offered-only链64（G1 17/formation47），activated-only 52，accepted-only 47；64条CSV/JSON witnesses。为Q-GAP13-5预备线索，非单关系因果/功能消费/旧F保持/新机制/递归/自然；A待独立D；下一只用64条定集做具体命题/版本化候选并预注册+D，不扩大扫描；GAP-13 OPEN，冻结基座/入口/GRANT/旧证据不变，零新自然运行。
+
+
+## 2026-12-23 A · Q-GAP13-5a 单关系/单字段因果核验
+
+[A 裁决](../../decisions/A_Q_GAP13_5A_SINGLE_RELATION_CHECK.md)与[结果](../../artifacts/U1_R_UNIFIED/gap13_5a_chain_causal_check/RESULT.md)：只重放固定64见证窗口并强制JSON/CSV/归档SHA；64/64实际事件与full restore精确、旧全写入对照复现。t+1移除单个accepted关系d：仅11/64（G1 3/formation8；8归一化签名/5窗口）改变rows并使t+2配对读取消失；其余53/64移除后rows不变、读取保持（35写入前同值no-op：29另有同字段accepted写入者+6唯一writer；18同字段多accepted写入者同值冗余）。字段回置杀29/64配对读取，其中18为多writer共同供值、非d单独归因；移除d后仅恢复p在64/64恢复角色。11条字段类别content 4（2签名）、control P0 4（同窗口holdout）、control S 3（2签名）；操作WRITE4/NEXT0 4/SEAL2/HALT1；10/11有accepted配对读者写出实际变化。仅为固定归档值→history delta→后继关系读取/接受的局部证据，非功能消费/旧F保持/新机制/递归/自然；A实算待独立D；下一步只用11条（优先2 content签名，S/P0为控制边界）提出预注册功能/组合命题或版本化候选，不扩四/五拍、不重扫归档；GAP-13 OPEN，冻结基座/入口/GRANT/旧证据不变，零新自然运行。

@@ -51,8 +51,12 @@ def state_key(law, w):
     return (law, b.profile, b.rows, w.history, b.tick, b.credit)
 
 
-def material_key(law, w):
+def rows_key(law, w):
     return (law, w.base.profile, w.base.rows)
+
+
+def material_cells_key(law, w):
+    return (law, w.base.profile, tuple(tuple(r[st.M:st.BORN]) for r in w.base.rows))
 
 
 def state_id(law, w):
@@ -70,6 +74,14 @@ def run_step(w, trial):
     after, *trace = tr.evolve_history(w, formation_trial=trial)
     event = observe_history(w, after, trace)
     return after, event
+
+
+def observation_bytes(w, law, token):
+    b = w.base
+    probe = World(st.World(b.profile, b.rows, b.tick, (token,), 0, b.credit), w.history)
+    after, event = run_step(probe, law != "G1")
+    obs = {k: v for k, v in event.items() if k != "before"}
+    return st.enc(obs)
 
 
 def step_native(w, law, token):
@@ -146,22 +158,50 @@ def main(out_path):
                 production = True
         category = "INACTIVE" if not active else ("ACTIVE_PRODUCTION" if production else "ACTIVE_NO_PRODUCTION")
         sig = (law, tuple(digests))
-        sig_to_states[sig].append((key, category, material_key(law, w), state_id(law, w)))
+        sig_to_states[sig].append((key, category, rows_key(law, w), material_cells_key(law, w), state_id(law, w)))
         state_info[key] = {"law": law, "category": category, "active": active, "production": production}
     classes = []
     for sig, members in sig_to_states.items():
-        cat_counts = collections.Counter(c for _, c, _, _ in members)
-        mats = {m for _, _, m, _ in members}
+        cat_counts = collections.Counter(c for _, c, _, _, _ in members)
+        row_sigs = {m for _, _, m, _, _ in members}
+        mat_sigs = {m for _, _, _, m, _ in members}
         item = {
             "law": sig[0],
             "size": len(members),
-            "distinct_material": len(mats),
+            "distinct_rows_signatures": len(row_sigs),
+            "distinct_material_cells_signatures": len(mat_sigs),
             "categories": dict(sorted(cat_counts.items())),
             "non_singleton": len(members) > 1,
-            "material_different": len(mats) > 1,
+            "rows_signature_different": len(row_sigs) > 1,
+            "material_cells_different": len(mat_sigs) > 1,
         }
         if len(members) > 1:
-            item["members"] = [{"state_id": sid, "category": c} for _, c, _, sid in members]
+            member_records = []
+            raw_ok = True
+            first_key = members[0][0]
+            _, first_w = states[first_key]
+            for k, c, _, _, sid in members:
+                _, w = states[k]
+                member_records.append({
+                    "state_id": sid,
+                    "category": c,
+                    "credit": w.base.credit,
+                    "tick": w.base.tick,
+                })
+                for tok in PROBES:
+                    raw_ok = raw_ok and (observation_bytes(w, sig[0], tok) == observation_bytes(first_w, sig[0], tok))
+            # compare state fields across members
+            keys = [k for k, *_ in members]
+            fields = {
+                "profile": len({states[k][1].base.profile for k in keys}) > 1,
+                "rows": len({states[k][1].base.rows for k in keys}) > 1,
+                "history": len({states[k][1].history for k in keys}) > 1,
+                "tick": len({states[k][1].base.tick for k in keys}) > 1,
+                "credit": len({states[k][1].base.credit for k in keys}) > 1,
+            }
+            item["members"] = member_records
+            item["differing_state_key_fields"] = sorted(k for k, v in fields.items() if v)
+            item["observation_raw_bytes_equal"] = raw_ok
         classes.append(item)
     summary_by_law = {}
     for law in ("G1", "formation"):
@@ -172,7 +212,8 @@ def main(out_path):
             "state_categories": dict(sorted(state_cats.items())),
             "classes": len(law_classes),
             "non_singleton_classes": sum(c["non_singleton"] for c in law_classes),
-            "material_different_classes": sum(c["material_different"] for c in law_classes),
+            "rows_signature_different_classes": sum(c["rows_signature_different"] for c in law_classes),
+            "material_cells_different_classes": sum(c["material_cells_different"] for c in law_classes),
             "classes_with_active_production": sum(1 for c in law_classes if c["categories"].get("ACTIVE_PRODUCTION", 0) > 0),
             "class_size_histogram": dict(sorted(collections.Counter(c["size"] for c in law_classes).items())),
         }
@@ -185,7 +226,7 @@ def main(out_path):
                 break
     neg = {law: negative_controls(reps[law]) for law in reps}
     result = {
-        "schema": "gap13-partition-q2a-v1",
+        "schema": "gap13-partition-q2a-v2",
         "inputs": EXPECTED,
         "probes": list(PROBES),
         "state_occurrences": occurrences,
@@ -197,7 +238,7 @@ def main(out_path):
         "summary_by_law": summary_by_law,
         "class_details": classes,
         "negative_controls": neg,
-        "boundary": "Fixed 12-probe one-step complete native observation on fixed archive endpoints, separate G1/formation laws; not a future closure, recursive, natural or new machine result."
+        "boundary": "Fixed 12-probe one-step COMPLETE-STATE observation partition on fixed archive endpoints, separate G1/formation laws; this includes state identity and is NOT a functional-equivalence or future-closure result."
     }
     pathlib.Path(out_path).write_text(json.dumps(result, sort_keys=True, indent=2) + "\n")
     print(json.dumps({k: v for k, v in result.items() if k != "class_details"}, sort_keys=True, indent=2))

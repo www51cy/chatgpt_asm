@@ -190,3 +190,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-23 A · Q-GAP13-2a 执行结果
 
 按 AUD-01—05 修订已实际执行 [verify_partition.py](../../artifacts/U1_R_UNIFIED/gap13_partition/verify_partition.py)，结果见 [partition_result.json](../../artifacts/U1_R_UNIFIED/gap13_partition/partition_result.json) 与 [RESULT.md](../../artifacts/U1_R_UNIFIED/gap13_partition/RESULT.md)。G1/formation 分别原生律、状态键含 law 与 (profile,rows,history,tick,credit)，12 固定探针一步完整 event 去除 before 后 SHA256 观测；920 事件重放精确、1040 状态×12=12480 探针步、负控通过。结果 G1 360 单点类、formation 668 类（656 单点+12 同材料异非材料状态 size2 对）；总1,028类中 material_different_classes=0。为有限阴性边界，非未来闭包/自然证据；无新机器/自然运行，冻结基座/入口/GRANT/旧证据不变，待独立 D 复核。
+
+
+## 2026-12-23 A · Q-GAP13-2a 解释纠正与功能身份方向
+
+按 [解释纠正裁决](../../decisions/A_Q_GAP13_2A_INTERPRETATION_CORRECTION.md)：完整状态一步观察含 history/tick/pre_rel/offered/after/image 身份字段，不能作为有效功能等价或基础组合反证；v2 结果验证 12 个非单点对全部仅 credit 不同，原始观测字节相等，count 12480、state 1040、classes 1028 维持；记录独立 D 准入流程缺口，状态 A_EXECUTED_PENDING_INDEPENDENT_D。不扩大探针/步数；下一方向为从真实生产/消费与因果证据提取功能身份 F 数学，区分 X/E/F 三层并与 BR-W 分区数学统一；新阶段须另预注册和独立 D 准入。GAP-13 OPEN，U10/Q、GAP-12 残余及冻结 U1/L567/I08 保持，零新自然/机器运行。

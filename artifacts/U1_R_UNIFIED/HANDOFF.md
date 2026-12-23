@@ -305,3 +305,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-23 A · Q-GAP13-5 AUD-88—93 与 BC-1 构造约束
 
 [AUD-88—93 裁决](../../decisions/A_Q_GAP13_5_BASE_COMBINATION_CONSTRUCTION.md)、[P1状态更正](../../decisions/A_Q_GAP13_5_BASE_COMBINATION_SYNTHESIS_PREREG.md)、[MAP S01](../../PROJECT_MAP.md)。修正：support family 成员为 K∈S_f(R)，非法子集单列不作阴性；F1仅逐字段值域不排除整体组合创新；F2条件性历史路径；P1因种子多字段差异不能隔离首填因果，暂停撤回其首填因果/功能增量/基础构造申请（不申请D执行，仅档案级有限行为可区分构想）。新增F3源码级：同 offered/activated/context 下accepted集合若union writes、合法状态、status/credit相同，则后继完整HistoryWorld状态相同；cost仅依赖offered/compare、accepted列表仅进观察不反馈，故当前U1-R擦除accepted身份/多重性（18 keep-one同状态见证）。提出BC-1基础组合构造设计约束（未实现未运行）：同一U1-R谱系版本化、旧F/K/Y/D保持、持久支持/组织状态可恢复且计成本、固定任务特异最小支持核心|K|≥2、资源/Q/检查点/观察/停止及禁止预装目标。AUD-93：P1不再主线；后续在独立D/工程审查下把BC-1具体化为版本化候选设计与有限W/K/Y互补核心测试，不沿首填局部链后追。MAP S01更新且snapshot=b9dbdc52，无新节点/边；坐标U10，GAP-13 OPEN，冻结基座/入口/GRANT/旧证据不变，零新机器/自然运行，独立D待审。
+
+
+## 2026-12-23 A · Q-GAP13-5 AUD-94—98 与 A/B/C 方向修正
+
+[AUD-94—98 裁决](../../decisions/A_Q_GAP13_5_F3_SCOPE_AND_BC_DIRECTIONS.md)、[MAP S01](../../PROJECT_MAP.md)。接受并修正：F3 只给出同完整状态/同输入未来等价及U1-R同union writes擦除accepted身份的源码约束，不是“现有92格不能内隐形成互补核心”的不可能定理；撤回BC-1必须持久支持/组织状态的预设立场。support family/最小核心/功能签名/因果证书属观察分析层，不预装为机器字段。非空互补定义：合法域A_Q与支持族S_f^Q；合法最小核心与LEGALITY_ONLY分开；需合法可比较单臂/子集存在，非法子集单列不作阴性；允许冗余与互补核心共存。旧F具体化：工程连续/verify_single_engine/检查点观察非干扰 + Q-GAP13-2a固定1040状态×12探针（按law/profile去重）旧K/Y/D端口的保持/损失/新增分账；本轮未执行候选回归。基础组合按同U1-R谱系三方向并列研究：A状态内隐组合（不改状态/法则，现有字段模式是否足够）、B组合规律调整（关系选择/许可/激活/顺序等版本化法则变化，不预设增格）、C状态承载扩展（只有A/B证明必要时，且不得把support family字段直接装机器）；三方向均需固定b/W/Y/K/Y/D、旧F、匹配对照、资源/Q/检查点/观察与独立D准入，不建并行机器、不预装目标。MAP S01更新且snapshot=83990e34，无新节点/边；坐标U10，GAP-13 OPEN，冻结基座/入口/GRANT/旧证据不变，零新机器/自然/归档验证器，独立D待审；下一步三方向下形成具体有限命题/版本化设计预注册，不沿P1或归档审计循环。

@@ -27,18 +27,30 @@ from u1r.observe import observe_history  # noqa: E402
 import verify_structural_trial as vst  # noqa: E402
 
 TARGET_TICKS = (361, 362, 363, 364, 365, 366, 367)
+EXPECTED_FORMATION_SHA256 = "8c4f34afa8188087a519b03521f256d0229e9aa2889fbd1e4c39eb4d4656e2db"
+WINDOWS = {
+    "compat": ("holdout", "store/writer/segments/000000005985-000000006256.jsonl.gz", "compat", 6137),
+    "unified": ("holdout", "store/writer/segments/000000005985-000000006256.jsonl.gz", "unified", 6137),
+}
 # Field classes for this fixed window: P0=2 pointer; R0=4 supply register;
 # M..M+91=9..100 material cells. Exclude only declared class writes.
 MAT_FIELDS = frozenset(range(st.M, st.M + 92))
 
 
+def relation_set(items):
+    return frozenset(json.dumps({k: x[k] for k in ("actor", "address", "kind", "reads", "word", "writes")},
+                                sort_keys=True, separators=(",", ":")) for x in items)
+
+
 def load_window(profile):
     groups, _, _ = vst.formation_groups()
-    for key, rs in groups.items():
-        if (key[0] == "holdout" and key[2] == profile and
-                tuple(r["tick"] for r in rs) == TARGET_TICKS):
-            return key, rs
-    raise KeyError(profile)
+    key = WINDOWS[profile]
+    if key not in groups:
+        raise KeyError(key)
+    rs = groups[key]
+    if tuple(r["tick"] for r in rs) != TARGET_TICKS:
+        raise AssertionError(("tick sequence", profile))
+    return key, rs
 
 
 def strip_after(w, arm):
@@ -79,8 +91,19 @@ def run_arm(root, rs, arm):
     rows = []
     for ref in rs:
         after, ev = strip_after(w, arm)
+        if arm == "actual":
+            if after.digest() != ref["after"] or ev["before"] != ref["before"] or ev["after"] != ref["after"]:
+                raise AssertionError(("actual state digest mismatch", ref["tick"]))
+            for field in ("status", "firstfill", "relation_changes", "allocation", "seal", "released"):
+                if st.enc(ev[field]) != st.enc(ref[field]):
+                    raise AssertionError(("actual event mismatch", ref["tick"], field))
+            for field in ("offered", "activated", "accepted"):
+                if relation_set(ev[field]) != relation_set(ref[field]):
+                    raise AssertionError(("actual relation mismatch", ref["tick"], field))
         rows.append({
             "tick": ev["tick"],
+            "before": ev["before"],
+            "after": ev["after"],
             "firstfill": ev["firstfill"],
             "accepted": len(ev["accepted"]),
             "status": ev["status"],
@@ -96,6 +119,8 @@ def main(out, profile="compat"):
     root = vst.root(rs)
     input_path = ROOT / "artifacts/U1_R_UNIFIED/formation_integration_world.jsonl.gz"
     input_sha = hashlib.sha256(input_path.read_bytes()).hexdigest()
+    if input_sha != EXPECTED_FORMATION_SHA256:
+        raise SystemExit("formation archive SHA256 mismatch")
     arms = ("actual", "strip_pointer", "strip_supply", "strip_material", "strip_combo", "strip_all")
     data = {arm: run_arm(root, rs, arm) for arm in arms}
     # Verify actual replay matches archived fields and record differences.
@@ -122,9 +147,12 @@ def main(out, profile="compat"):
                 arm: sum(bool(x["firstfill"]) for x in data[arm]) == sum(bool(x["firstfill"]) for x in data["actual"])
                 for arm in arms
             },
-            "combo_equals_all": data["strip_combo"] == data["strip_all"],
+            "combo_equals_all_observed_summary": data["strip_combo"] == data["strip_all"],
+            "combo_equals_all_scope": "observed 7-tick summary rows only; not full state or function equivalence",
         },
+        "record_scope": "mixed_counterfactual_observation: accepted/status from native pre-strip transition; firstfill/relation_changes from custom stripped rows; no full Q/status re-evaluation",
         "boundary": ("Fixed formation holdout window only; archived token sequence and frozen formation law; interventions strip declared state-effect writes after each native transition. "
+                     "Material-strip no-firstfill is definitional negative control; combo/all equality is observed-summary equality only. "
                      "Shows local component effects in this window, not new mechanism/combination novelty, old capability preservation, recursion or natural evidence."),
     }
     pathlib.Path(out).write_text(json.dumps(result, sort_keys=True, indent=2) + "\n")

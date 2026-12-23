@@ -235,3 +235,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-23 A · Q-GAP13-4a Formation 361—367 分层对照
 
 按 [A 裁决](../../decisions/A_Q_GAP13_4A_361_367_CONTROLS.md) 与 [结果](../../artifacts/U1_R_UNIFIED/gap13_361_367/RESULT.md)：在固定 holdout compat 361—367 窗口执行 actual/strip_pointer(P0)/strip_supply(R0)/strip_material(92格)/strip_combo/strip_all 逐拍连续对照，actual 对齐归档首填地址1—6值0,0,0,1,1,1；剥离P0仅362得(1,0,0)后无首填；剥离R0地址1—6但值全1；剥离材料/联合/全部均无首填且 combo==all；各臂COMMIT。仅固定归档局部反事实、非新机制/组合新增/旧功能/持久组织/递归/自然；A结果待独立D，下一步不扩同类搜索，新版本化候选/预注册+D前置，冻结U1/L567/I08/入口/GRANT/旧证据不变，零新自然运行。
+
+
+## 2026-12-23 A · Q-GAP13-4a 修正与局部拆解路线收口
+
+[A 修正裁决](../../decisions/A_Q_GAP13_4A_CORRECTION_AND_ROUTE_CLOSURE.md)：修正 361—367 脚本（强制输入SHA/精确窗口key/actual完整事件与after摘要校验）与文档边界（材料剥离为负控；混合反事实观察; `combo_equals_all`仅摘要观察相等）。局部结论仅P0影响地址推进、R0影响值序列；不证明新机制/旧功能/持久组织/递归/自然。收口同类局部拆解路线，不扩大搜索；下一阶段回R5B/F/S/未来闭包/BR-W综合具体组织命题，预注册+D准入前不执行新计算；GAP-13 OPEN，冻结基座、旧证据、零新自然运行保持。

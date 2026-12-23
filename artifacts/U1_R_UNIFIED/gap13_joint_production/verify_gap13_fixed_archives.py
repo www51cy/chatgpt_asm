@@ -21,6 +21,14 @@ from u1r.relations import Rel, _compose_derived  # noqa: E402
 G1 = ROOT / "artifacts/U1_R_G1/world.jsonl.gz"
 FORMATION = ROOT / "artifacts/U1_R_UNIFIED/formation_integration_world.jsonl.gz"
 
+EXPECTED_G1_GZIP_SHA256 = "4b938e583df5334783964badc241ccb0b234dada79842f7012c4936964fab04c"
+EXPECTED_FORMATION_GZIP_SHA256 = "8c4f34afa8188087a519b03521f256d0229e9aa2889fbd1e4c39eb4d4656e2db"
+EXPECTED_TOTAL = {"windows": 120, "events": 920, "events_with_activated": 239,
+                  "events_without_activated": 681, "empty_baseline_nonempty_events": 0,
+                  "pair_checks": 11257, "pair_only_events": 0, "pair_only_effects": 0,
+                  "pair_only_actual_effects": 0, "full_removal_necessary_effects": 0,
+                  "verified_witnesses": 0}
+
 
 def load_g1():
     rows = [json.loads(x) for x in gzip.decompress(G1.read_bytes()).splitlines()]
@@ -63,10 +71,11 @@ def effects(delta):
 
 def scan(label, groups, trial, stats):
     for k in ("windows", "events", "events_with_activated", "events_without_activated",
-              "empty_baseline_nonempty_events", "pair_checks", "pair_only_events",
+              "empty_baseline_nonempty_events", "pair_checks",
               "pair_only_effects", "pair_only_actual_effects",
-              "full_removal_necessary_effects", "witnesses"):
+              "full_removal_necessary_effects", "verified_witnesses"):
         stats.setdefault(k, 0)
+    pair_only_event_ids = set()
     for key, rs in groups.items():
         stats["windows"] += 1
         w = root(rs)
@@ -107,7 +116,7 @@ def scan(label, groups, trial, stats):
                         dp, _, _, _ = comp((O[i], O[j]))
                         pair_only = effects(dp) - singles[i] - singles[j] - empty_eff
                         if pair_only:
-                            stats["pair_only_events"] += 1
+                            pair_only_event_ids.add((key, ref["tick"]))
                             stats["pair_only_effects"] += len(pair_only)
                         for e in pair_only:
                             if e not in actual:
@@ -115,13 +124,19 @@ def scan(label, groups, trial, stats):
                             stats["pair_only_actual_effects"] += 1
                             if e not in removals[i] and e not in removals[j]:
                                 stats["full_removal_necessary_effects"] += 1
-                                stats["witnesses"] += 1
+                                # AUD-03: no verified witness until later functional consumption
+                                # is simulated under a separately preregistered check.
             after, *_ = tr.evolve_history(w, formation_trial=trial)
             assert after.digest() == ref["after"], (label, key, ref["tick"], "replay mismatch")
             w = after
+    stats["pair_only_events"] = len(pair_only_event_ids)
 
 
 def main(out_path):
+    g1_sha = hashlib.sha256(G1.read_bytes()).hexdigest()
+    formation_sha = hashlib.sha256(FORMATION.read_bytes()).hexdigest()
+    if g1_sha != EXPECTED_G1_GZIP_SHA256 or formation_sha != EXPECTED_FORMATION_GZIP_SHA256:
+        raise SystemExit("frozen archive SHA256 pin mismatch")
     stats = {}
     for label, groups, trial in [("G1", load_g1(), False), ("formation", load_formation(), True)]:
         s = collections.Counter()
@@ -130,12 +145,23 @@ def main(out_path):
     total = collections.Counter()
     for s in stats.values():
         total.update(s)
+    if dict(total) != EXPECTED_TOTAL:
+        raise SystemExit(f"unexpected fixed-archive totals: {dict(total)} != {EXPECTED_TOTAL}")
+    pair_only = total["pair_only_effects"]
+    necessary = total["full_removal_necessary_effects"]
+    if pair_only == 0:
+        outcome = "NO_PAIR_ONLY_CELL_EFFECT"
+    elif necessary == 0:
+        outcome = "PAIR_ONLY_EFFECTS_WITHOUT_FULL_REMOVAL_NECESSITY"
+    else:
+        outcome = "CANDIDATES_REQUIRE_LATER_CONSUMPTION_CHECK"
     result = {
         "schema": "gap13-fixed-archive-q1-v1",
         "preregistration": "artifacts/U1_R_UNIFIED/HANDOFF.md#q-gap13-1",
         "inputs": {
-            "G1_gzip_sha256": hashlib.sha256(G1.read_bytes()).hexdigest(),
-            "formation_gzip_sha256": hashlib.sha256(FORMATION.read_bytes()).hexdigest(),
+            "G1_gzip_sha256": g1_sha,
+            "formation_gzip_sha256": formation_sha,
+            "expected_pins_matched": True,
         },
         "conditions": [
             "AUD-01 empty relation baseline: e not in Delta(empty)",
@@ -145,7 +171,7 @@ def main(out_path):
         ],
         "stats": stats,
         "total": dict(total),
-        "outcome": "NO_PAIR_ONLY_CELL_EFFECT" if total["witnesses"] == 0 else "CANDIDATES_FOUND",
+        "outcome": outcome,
         "boundary": ("Fixed G1 and formation archives only; activated relation subsets, existing frozen compose semantics, "
                      "cell-level changed-field effects. No new machine/natural run, no proof about other effect definitions "
                      "or changed composition laws, and no 9b/10 claim."),

@@ -175,3 +175,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-23 A · Q-GAP13-1 路线关闭与下一准入
 
 固定归档四条件扫描已在 `20d9b345` 完成并给出 `NO_PAIR_ONLY_CELL_EFFECT` 阴性边界。A 裁定关闭该固定归档扫描路线（不重复、不事后改定义追阳性），GAP-13 保持 OPEN；下一问题若要继续，必须针对合成律/关系生成、许可、保留或消费/多格复合效果与后继功能依赖提出新的具体预注册，并在独立 D 准入前不启动新计算。U10 必要约束、GAP-12 残余及冻结机器/旧证据保持，零自然运行。裁决见 [A_CLOSE_Q_GAP13_1_AND_NEXT_GATE.md](../../decisions/A_CLOSE_Q_GAP13_1_AND_NEXT_GATE.md)。
+
+
+## 2026-12-23 A · GAP-13 验证器缺陷修正与下一数学方向
+
+依据 [裁决](../../decisions/A_GAP13_VERIFIER_FIXES_AND_PARTITION_DIRECTION.md)：已修 `verify_gap13_fixed_archives.py` 的 AUD-05（`verified_witnesses` 与完整移除必要候选分离，不越过 AUD-03）、AUD-06（G1/formation gzip 预定 SHA256 强制断言）、AUD-07（pair_only_events 按事件去重）及 outcome 标签；重跑固定归档计数仍全零（120窗口/920事件/239 activated/11257关系对，`NO_PAIR_ONLY_CELL_EFFECT`）。确认 `_compose_derived` 不在合成阶段生成新写入值但有 legal/Q 边界，不能据归档零见证宣称普遍不可能。关闭单格联合独占扫描；下一方向为“整体状态分区—加工关系—后继可达性”的可反驳数学/工程命题，须先精确预注册并经独立 D 准入，未授权新机器/自然运行；冻结物理、公开入口、GRANT/旧证据不变。

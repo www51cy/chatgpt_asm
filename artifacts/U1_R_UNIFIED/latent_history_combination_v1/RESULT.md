@@ -49,6 +49,8 @@
 
 执行前必须冻结精确合法种子 JSON、固定拍数、legacy/candidate 匹配臂、预期事件/摘要/成本、总转移预算与停止条件；禁止事后挑种子、调阈值、重跑或把离线搜索结果算作机器能力。
 
+已据此生成精确预注册 [exact_validation_prereg.json](exact_validation_prereg.json)（SHA `083583ce19fb5283bbe1f62191077a747cd0160c30280b082335be19b18d14c1`）与种子构造脚本 [build_exact_validation_prereg.py](build_exact_validation_prereg.py)，直接纳入 AUD-161—165：固定六枚合法 `CLR1World` 种子、22 次新转移预算、T1—T8 对照与 stop conditions；零转移构造校验通过。关键修正：U10 合法 69-offer 种子在 CLR-1 下静态请求成本 47,291≤53,248，预期 COMMIT 而非拒绝（legacy 47,015），故不降初始信用、不改 GRANT；拒绝路径本种子不宣称。T3 记录同值读清导致的完整 H 变化；T7 分列无观察状态等价与恢复后有观察事件等价；T1/T5 以 legacy 不可产生的后继生产结果而非差异数为成功判据。精确预注册仍未执行。
+
 ## 5. 停止与下一步
 
 - 接受 AUD-154—160 的全部静态边界，不再以旧 v1 的“未消费一直保留/P3 无条件成立/读=功能消费”表述授予正面解释。

@@ -24,3 +24,10 @@
 - **GAP-12 收窄但未完全闭合**：核心文档与原存脚本已入恢复包并校验 SHA；剩余缺失探针脚本与未复核历史数值保持报告边界。
 - **GAP-13 仍 OPEN**：本轮只取得 BR-W Formation/组合边界的独立计数证据，未建立其与 U1-R 内生形成、消费、重组之间的机器桥梁。
 - 下一实际科研动作是把 GAP-13 写成具体、可反驳的问题并按 §58 登记；在此之前不启动新机器/自然计算，不改冻结基座、公开入口、GRANT/128 或旧证据。
+
+
+## 追加执行（同一轮后续，2026-12-23）
+
+1. 已将 B1 配对身份稳定性（L3/L4 同一 672 配对集合，配对列表 SHA `73461942…cfb`）和 B3 双向见证（两层各 672/672）写入 `verify_closure_counts.py` 并生成 v2 结果。
+2. 已实际执行恢复的 `brw_transition_structure_audit.py`（临时目录，冻结输入 `bases/MINIMAL_UNIT/tmp/brw_behavior_merge_results.json`）：退出 0、`ALL CHECKS PASS`，验证 538/676 边、20 core/6 restricted、3339 staged signatures、268596 witness pairs、26/26 per-target counts 等；终态 26/26 与严格贯穿 20/26 不在该脚本覆盖范围内，仍保留未重放。归档结果与输出哈希；这只是 A 复算记录，不是独立 D。
+3. 下一命题已在 [U1_R_UNIFIED/HANDOFF](../../artifacts/U1_R_UNIFIED/HANDOFF.md) 中预注册为 GAP-13 固定归档联合生产问题；预注册本身不授权执行新自然/机器运行。

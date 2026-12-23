@@ -47,3 +47,26 @@
 - 这关闭了 GAP-12 的核心文档缺口，但 GAP-12 仍须保留为“历史探针脚本部分缺失、其他历史数值未全部独立重放”的残余断点；不能把恢复文本当作全部历史审计已通过。
 - 本轮未修改 `bases/MINIMAL_UNIT` 快照，也未改变 `u1r.step`、GRANT=53248、128/offer、冻结 U1/L567/I08 或旧归档。
 
+
+
+## 扩展复核（2026-12-23 执行）
+
+### 1. B1 配对身份稳定性与 B3 双向见证
+
+`verify_closure_counts.py` 已扩展并重跑，结果升为 `brw-closure-recompute-v2`：
+
+- L=3、L=4 的 672 个 B1 有序配对身份集合完全相同（`b1_pair_sets_equal_L3_L4=true`；配对列表 SHA256 均为 `73461942f9cf6b780ceea2b3c8b5c913866ee98d090adccf1457fe88e4c58cfb`）；
+- 两层 B3 双向见证（同一词对上至少两个 pair-only 任务答案不同，且 A 混淆/B 分辨与 B 混淆/A 分辨两个方向均存在）均为 672/672。
+
+结果见 [closure_verification_result.json](closure_verification_result.json)。该检查仍是有限 BR-W Formation 参考复算，不是机器内生机制或自然演化证明。
+
+### 2. 程序转换结构审计脚本实际运行
+
+新增包装运行器 [run_transition_structure_audit.py](run_transition_structure_audit.py)，把恢复的原脚本与冻结输入 `bases/MINIMAL_UNIT/tmp/brw_behavior_merge_results.json` 复制到临时目录运行并归档输出：
+
+- 返回码 0，`all_checks_pass=true`；
+- 输出末行 `TRANSITION STRUCTURE AUDIT: ALL CHECKS PASS`；
+- 记录脚本/输入/输出 SHA256 于 [transition_structure_audit_result.json](transition_structure_audit_result.json)，完整输出见 [transition_structure_audit_output.txt](transition_structure_audit_output.txt)；
+- 复现断言包括 26 类中的 20 核心/6 受限、总边数 538/676、核心出度 26、受限出度 3（目标 {1,3,4}）、3339 个 staged signatures、268596 witness pairs、26/26 per-target counts 及对抗注射通过；终态 26/26 与严格贯穿 20/26 不在这份过渡结构脚本的覆盖内，未据此宣称已独立重放。
+
+此运行是 A 的复算存档记录，不是独立 D 审计；不构成新机器能力或 GAP-13 桥接完成。原恢复文件/源提交身份未改。

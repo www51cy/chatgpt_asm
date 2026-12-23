@@ -152,3 +152,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-23 A · 外部复核采纳边界、验证器补强与下一 U10 问题
 
 按 [A 裁决](../../decisions/A_SR01_REVIEW_AND_NEXT_QUESTION.md)：核验远端、PR #8、历史提交与归档数值；纠正外部意见“第一项结构反演”“805/920拍”等表述。执行验证器补强（`verify_structural_trial.py`，仅验证代码，不改物理）：逐拍基线归档事件 320+600、候选正逆完整 `World` 状态 920/920、正向及逆向恢复 920/920；结果 JSON 升 `u1r-structural-trial-v3`。采纳外部意见中已核实限定结论，不启动最小单元组合并行机器或 SR-02 扫描；下一有界科研问题为 U10：固定 GRANT/旧能力/合法 Q 下抽象 128/offer 能否由可执行逐项有界真实成本核算替代，或记录不可行反例。零自然运行，公开入口/GRANT/冻结原件未改；D 增量复核绑定 `0fd71195` 为 PASS（限定），见 [验证器审计](../../science/U1_R_UNIFIED/STRUCTURAL_TRIAL_VERIFIER_AUDIT.md)。
+
+
+## 2026-12-23 A · 方向澄清：U10 非唯一主线；最小单元组合待精确预注册
+
+按 [A 方向澄清裁决](../../decisions/A_DIRECTION_CLARIFICATION_AFTER_SR01.md)：SR-01 拒绝与验证器 v3/D PASS 保持；U10 128/offer 成本/Q 问题保留为当前必要工程约束，不再是唯一长期科研主线。92 格是当前冻结工程选择而非不可动公理；BR-W MANIFEST 已有 Formation/组合探针与 STOP-G 限制，不作为空白重做。仅开放最小单元组合研究的前置证据核对与 §58 精确预注册（候选起点可为 MANIFEST 登记的 L=4/2-node 60,146 不可解函数边界，原件未入快照须先恢复）；预注册前不执行新计算/机器构造/自然运行，不改公开入口/GRANT/冻结基座，不建并行当前机器。

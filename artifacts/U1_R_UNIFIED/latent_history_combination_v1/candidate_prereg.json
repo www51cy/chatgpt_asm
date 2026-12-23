@@ -1,10 +1,19 @@
 {
+  "audit_boundaries_v2": {
+    "AUD-154": "Latent H is retained only while H != X, stable slot, and not cleared; if later physical X equals H the difference disappears without consumption. Not strict forever-retention.",
+    "AUD-155": "Only one retained baseline per material cell is stored, not intermediate processing sequence; history loss is allowed only if D/causal tests show it lacks future functional significance.",
+    "AUD-156": "read, relation acceptance, latent clearing, and effective functional consumption are distinct; source and events only implement physical accepted-read clearing.",
+    "AUD-157": "New material write enters next delta only if next physical INPUT/AGE/GATE and lifecycle/epoch rules preserve it against H'; not unconditional.",
+    "AUD-158": "Cost events now separate requested_cost, charged_cost, cost components and compare_cost_charged; CREDIT_REJECT actual charge excludes compare; 276 abstract, rejection/full cost refinement OPEN.",
+    "AUD-159": "CLR1World type and candidate entry/checkpoint identity isolate candidate execution from plain HistoryWorld/legacy u1r.step.",
+    "AUD-160": "Retention is not yet mechanism retention/reuse/recombination/recursive accumulation; requires finite machine tests and old-F validation."
+  },
   "boundary": "U1R-CLR-1 is a versioned candidate base-combination law implemented in the existing U1-R package; frozen core source and current u1r.step are unchanged. This artifact executes zero transitions. It is not D-admitted, not a natural run, not old-F validation, and not a claim of new capability; execution and old-domain regression remain gated by independent D admission and explicit user authorization.",
   "candidate_checkpoint_schema": "U1-R-G1-CLR1/v1",
   "candidate_id": "U1-R-CLR-1",
   "candidate_source": {
     "path": "bases/U1-R/src/u1r/combination_v1.py",
-    "sha256": "043e0abb9f9f36b621c34c6e03a7f31761f3201293f02dc3f80eea3e4ddac71e"
+    "sha256": "6b4306a8b3297bad335e204a4c8f136bee9ee592dd06345f3fd7b542bfcfec18"
   },
   "candidate_transition_calls_executed": 0,
   "current_u1r_step_unchanged": true,
@@ -23,15 +32,20 @@
   },
   "law_spec": {
     "activation": "r.writes nonempty and (dom(reads(r)) union {actor:E}) intersects delta",
+    "candidate_execution_type": "u1r.combination_v1.CLR1World",
     "candidate_id": "U1-R-CLR-1",
     "checkpoint_envelope_changed": true,
     "checkpoint_schema": "U1-R-G1-CLR1/v1",
     "checkpoint_state_rows_unchanged": true,
     "composition": "frozen derive/_compose_derived conflict/union/Q",
     "control_fields": "always copied from current pre-composition X; only 92 material cells retain",
-    "cost_identity": "base_cost + FIXED_HISTORY_COST + compare_cost + LATENT_RETENTION_COST",
+    "cost_boundary": "276 is an abstract scan/retention charge, not D04 full cost refinement; rejection handling cost refinement remains OPEN",
+    "cost_identity_credit_reject": "requested_cost = base + FIXED + compare + latent > GRANT; charged_cost = base + FIXED + latent (compare_cost_charged=False)",
+    "cost_identity_normal": "charged_cost == requested_cost == base_cost + FIXED_HISTORY_COST + compare_cost + LATENT_RETENTION_COST",
     "current_u1r_step_changed": false,
     "entry": "u1r.combination_v1.step_latent",
+    "execution_world_type_isolated": true,
+    "history_scope": "retains one baseline value per material cell, not the complete intermediate processing sequence",
     "inherits": [
       "u1r.state",
       "u1r.physics",
@@ -40,19 +54,23 @@
       "u1r.observe",
       "u1r.transition.prepare"
     ],
-    "latent_consumption": "accepted relations consume delta keys in their read sets",
-    "latent_retention": "unconsumed material-cell delta keys in stable same-epoch/status slots retain prior H value",
+    "latent_clearing": "a delta key is cleared from H' when any accepted relation's reads include it, including write-target old-value reads; this is physical read-clear, not a proof of effective functional consumption",
+    "latent_retention": "a material-cell delta key in a stable same-epoch/status slot is retained only while H[k] differs from current X[k], is not cleared, and no lifecycle/epoch reset applies; if current X later equals H[k], the latent difference disappears without being consumed",
     "latent_retention_cost": 276,
     "law_name": "consumable-latent-relation-history-v1",
+    "legacy_entry": "u1r.step",
+    "legacy_execution_type": "u1r.state.HistoryWorld",
     "natural_run_authorized": false,
     "new_fields": [],
     "new_opcodes": [],
+    "new_write_delta": "a changed material write enters the next delta only if next-tick physical preparation and lifecycle rules preserve it against H'; not an unconditional theorem",
     "reset_rule": "free/status-changed/epoch-changed slots reset whole row to current pre-composition X",
-    "state_type": "u1r.state.HistoryWorld with CLR-1 semantics"
+    "state_type": "u1r.combination_v1.CLR1World wrapping u1r.state.HistoryWorld"
   },
   "legacy_checkpoint_schema": "U1-R-G1/v1",
   "modified_structures": [
-    "HistoryWorld.history is interpreted as a latent material baseline: unconsumed material-cell delta keys retain prior value across ticks; accepted relations consume delta keys in their read sets; controls/free/epoch-or-status-changed slots reset to current pre-composition X; fixed LATENT_RETENTION_COST=276 per transition"
+    "HistoryWorld.history is interpreted as a finite latent material baseline: unconsumed material-cell delta keys retain prior value across ticks only while slots remain stable and current X still differs from retained H; an accepted relation's read clears delta keys (physical read-clear, including write-target old values, not proof of effective functional consumption); controls/free/epoch-or-status-changed slots reset to current pre-composition X; fixed LATENT_RETENTION_COST=276 per transition",
+    "Candidate state/entry identity is isolated by CLR1World and U1-R-G1-CLR1/v1 checkpoint; cost event separates requested_cost, charged_cost, components, and compare_cost_charged for the CREDIT_REJECT path"
   ],
   "natural_run_authorized": false,
   "new_structures": [],
@@ -73,13 +91,14 @@
     "frozen activation condition reads intersect history delta",
     "frozen conflict rejection, union writes and Q legality",
     "frozen GRANT/finite resource envelope and abstract cost components",
-    "full HistoryWorld state rows and observer projection; candidate checkpoint has distinct U1-R-G1-CLR1/v1 envelope and refuses legacy/unversioned checkpoints"
+    "full HistoryWorld state rows and observer projection; candidate checkpoint U1-R-G1-CLR1/v1 restores to CLR1World and refuses legacy/unversioned checkpoints; candidate entry requires CLR1World while legacy u1r.step requires plain HistoryWorld"
   ],
-  "schema": "u1r-clr1-candidate-prereg-v1",
+  "schema": "u1r-clr1-candidate-prereg-v2",
   "state_schema_unchanged": true,
   "status": "CONSTRUCTED_NO_TRANSITION_EXECUTED_PENDING_INDEPENDENT_D_AND_USER_AUTH",
   "zero_transition_seeds": {
     "active_latent_seed": {
+      "candidate_world_digest": "255e5a1b11606a7f1caa0b253b0405bfe6deee745d2f49a32965af5693558bf8",
       "checkpoint_restore_exact": true,
       "history_rows": [
         [
@@ -395,8 +414,9 @@
           0
         ]
       ],
-      "historyworld_digest": "f8909e181e9baf86e413a08632046a38c7c5e2eafe195810753516b3301d2815",
+      "inner_historyworld_digest": "f8909e181e9baf86e413a08632046a38c7c5e2eafe195810753516b3301d2815",
       "profile": "compat",
+      "restored_type": "u1r.combination_v1.CLR1World",
       "rows": [
         [
           0,
@@ -715,6 +735,7 @@
       "world_digest": "15b7e019f354dd43b5c171c6c137a734e5044c85e74bf2796aafe0b2ce4b318b"
     },
     "free_seed": {
+      "candidate_world_digest": "5f6ba952f07e87786fb8907a2d9161f76d3b78b2027ca5aafe43059883fe5042",
       "checkpoint_restore_exact": true,
       "history_rows": [
         [
@@ -1030,8 +1051,9 @@
           0
         ]
       ],
-      "historyworld_digest": "1818f49fbdbe317188a13a81420ae158af2204549a95bbab21214d7d30857436",
+      "inner_historyworld_digest": "1818f49fbdbe317188a13a81420ae158af2204549a95bbab21214d7d30857436",
       "profile": "compat",
+      "restored_type": "u1r.combination_v1.CLR1World",
       "rows": [
         [
           0,

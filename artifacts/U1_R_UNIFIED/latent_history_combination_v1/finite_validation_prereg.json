@@ -1,0 +1,85 @@
+{
+  "boundary": "No transition has been executed by this protocol or candidate construction. D admission and user authorization remain required.",
+  "candidate_id": "U1-R-CLR-1",
+  "candidate_source_sha256": "6b4306a8b3297bad335e204a4c8f136bee9ee592dd06345f3fd7b542bfcfec18",
+  "core_acceptance_rule": [
+    "Do not count retained latent differences as capability success.",
+    "For each positive claim fix identical legal seed rows/history/tape/budget for legacy u1r.step and candidate step_latent, then compare full events, states, checkpoints and credit.",
+    "A capability delta requires a fixed task-relevant processing result (accepted relation/write or required observed/state output) attained by candidate but not legacy from the same seed and input; if only latent-state count differs, record NEGATIVE/boundary.",
+    "Report all losses and gains separately; no old-F preservation claim before legacy regression and fixed Q-GAP13-2a 1040x12 old K/Y/D domain pass."
+  ],
+  "execution_authorized": false,
+  "frozen_source_sha256": {
+    "__init__.py": "c359377aab7371acfc99ce37dd5cdca28d90ddfbf7d38600a543c7679633b686",
+    "artifacts/D09_I08_ORIGIN144/unified/candidate/D04_MICROPROGRAM_CONTRACT.json": "10c07c4bf98bc32165f97db5b9d0e94d84ef0ee5fcda4a402f4812da34a12d4d",
+    "design/D04_SHA48_MICROPROGRAM.json": "bb536f149291990824f22defcac6333af5b151636073141d8ef1e3155037b27f",
+    "observe.py": "ff3adbdb87454ca6c39cc388e3f7b37060b46d4fd0b736d73531a17118d377f4",
+    "physics.py": "2814b5ae1523ec64feb053beef6c67d6b6bf9040f8ecdeda04dab9e5d999c1ca",
+    "relations.py": "431f3f6e51f93496fbaab65633b286a5345ba695ee580feb408c70097df24eeb",
+    "resources.py": "64ea91b41d8c6b044f673a1301c47c1e373817f52363d9bd6e211f550929ce59",
+    "state.py": "aa20dec2b941997ad3fd67b4aa14b88fe9a32c3e08f2a459c3900dd8a221e1c9",
+    "transition.py": "fde052e5802c4b6ae91d1b385fe8557b4ab693182412fafac5348d9cd0f28a05"
+  },
+  "mandatory_tests": [
+    {
+      "id": "T1_delayed_activation",
+      "negative": "Only latent diff count differs, or candidate adds no task-relevant accepted/write effect; record NEGATIVE.",
+      "pass": "Full event/state difference at a specifically intended later activation or write, with matched budget and no hidden seed/phase change.",
+      "question": "Can an unconsumed material delta retained by CLR-1 enable a later offered relation or accepted write that legacy cannot produce from the identical seed?",
+      "required_fixture": "Fixed legal seed(s) frozen before execution; same rows/history/tick/tape/cursor/credit for legacy and candidate."
+    },
+    {
+      "id": "T2_difference_cancellation",
+      "negative": "If source contradicts this, stop and revise law; do not add fields silently.",
+      "pass": "Candidate reports no delta/retained key for that cell once X==H; no claim of strict forever retention.",
+      "question": "Does a retained H difference disappear when later physical X equals H without consumption?",
+      "required_fixture": "Fixed seed or short fixed steps reaching X==H for a material cell while no accepted read cleared it."
+    },
+    {
+      "id": "T3_same_value_read_clear",
+      "negative": "If event conflates read-clear with functional consumption or suppresses no-op evidence, fix event before capability claim.",
+      "pass": "Event shows latent_cleared plus accepted_noop_write_keys and no effective state change; report read-clear vs functional-consumption separation.",
+      "question": "Does an accepted relation reading a delta key but making a same-value/no-op write clear the latent key, and what functional effect does this have?",
+      "required_fixture": "Fixed seed with accepted relation whose reads include delta key and accepted write equals prestate value."
+    },
+    {
+      "id": "T4_material_regeneration",
+      "negative": "If candidate claims regeneration despite physical overwrite/lifecycle reset, stop and record counterexample.",
+      "pass": "Next delta/retention matches exact physical outcome; P3 reported conditionally, never unconditional.",
+      "question": "Does a new material write enter the next delta only when next physical INPUT/AGE/GATE and lifecycle rules preserve it against H'?",
+      "required_fixture": "Fixed seed for normal preservation and a matched physical-override/lifecycle case."
+    },
+    {
+      "id": "T5_old_F_retention",
+      "negative": "Old loss or unrun regression marked BLOCKED/NOT_VERIFIED.",
+      "pass": "Separate old K/Y/D pass/loss/new report; no overall digest equality claim; any loss blocks acceptance.",
+      "question": "Does candidate preserve old U1-R capabilities and what losses/additions exist?",
+      "required_fixture": "Frozen verify_single_engine regression plus fixed Q-GAP13-2a 1040 states x 12 probes, identical seed/input/credit for legacy and candidate."
+    },
+    {
+      "id": "T6_observer_recovery",
+      "negative": "Any mismatch/legacy-type acceptance stops candidate execution.",
+      "pass": "Full future-relevant states/events/credit equal at every step; restored CLR1World type accepted only by candidate entry.",
+      "question": "Is observation noninterference and checkpoint recovery continuation verified, not just equality before/after?",
+      "required_fixture": "Paired step_latent/advance_latent full steps; candidate checkpoint save, restore, then fixed subsequent steps compared with uninterrupted run."
+    },
+    {
+      "id": "T7_resource_cost",
+      "negative": "Any uncharged component/identity ambiguity blocks.",
+      "pass": "Identity and tree ledger exact; 276 labeled abstract; no D04 full cost or rejection-cost refinement claim.",
+      "question": "Are requested/charged costs and credit accounting exact on COMMIT, Q_REJECT and CREDIT_REJECT paths?",
+      "required_fixture": "Fixed normal and forced low-credit boundary seeds (test-only grant override must not alter production GRANT); record requested_cost, charged_cost, components, compare_cost_charged, after.credit."
+    }
+  ],
+  "schema": "u1r-clr1-finite-validation-prereg-v1",
+  "scope": "Finite actual-machine validation conditions for CLR-1 after independent D admission and explicit user authorization; this file is a protocol, not an execution seed prereg.",
+  "seed_and_budget_policy": "Exact legal seed JSON (rows, history, tick, tape/cursor, credit), fixed test horizon, matched legacy/candidate arms, expected events/digests/cost and total transition budget must be frozen in a separate D-reviewed execution prereg before any transition. No post-hoc seed selection, threshold adjustment, rerun, or offline-search result may be presented as machine capability.",
+  "status": "PROTOCOL_FIXED_NO_TRANSITION_EXECUTED_PENDING_D_AND_USER_AUTH",
+  "stop_conditions": [
+    "Any legacy/candidate mismatch outside the preregistered intended predicate",
+    "Any illegal successor, HistoryWorld/CLR1World validation failure, or cross-entry acceptance",
+    "Any old-F loss, observation-paired mismatch, restore-continuation mismatch, or cost identity failure",
+    "Any claim based only on latent count increase or unexecuted static suggestion"
+  ],
+  "transition_calls_executed": 0
+}

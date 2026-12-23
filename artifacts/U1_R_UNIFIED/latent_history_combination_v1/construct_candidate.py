@@ -86,8 +86,16 @@ def main(outdir):
         raise AssertionError("free seed illegal")
     free_base = st.World("compat", free_rows, 0, tape, 0, 0)
     free_hw = st.HistoryWorld(free_base, free_rows)
-    assert clr.restore_clr1(clr.checkpoint_clr1(free_hw)) == free_hw
-    assert clr.checkpoint_clr1(free_hw) != free_hw.checkpoint()
+    free_cw = clr.CLR1World(free_hw)
+    restored_free = clr.restore_clr1(clr.checkpoint_clr1(free_cw))
+    assert type(restored_free) is clr.CLR1World and restored_free == free_cw
+    assert clr.checkpoint_clr1(free_cw) != free_hw.checkpoint()
+    try:
+        clr.checkpoint_clr1(free_hw)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("raw HistoryWorld accepted as candidate checkpoint")
 
     # Seed B: one legal active slot (E=1,S=2), all 92 cells zero, with one
     # latent material difference in history (cell0: base0 vs history1).
@@ -114,11 +122,13 @@ def main(outdir):
         raise AssertionError("latent history seed illegal")
     active_base = st.World("compat", active_rows, 0, tape, 0, 0)
     active_hw = st.HistoryWorld(active_base, latent_history)
-    assert clr.restore_clr1(clr.checkpoint_clr1(active_hw)) == active_hw
-    assert clr.checkpoint_clr1(active_hw) != active_hw.checkpoint()
+    active_cw = clr.CLR1World(active_hw)
+    restored_active = clr.restore_clr1(clr.checkpoint_clr1(active_cw))
+    assert type(restored_active) is clr.CLR1World and restored_active == active_cw
+    assert clr.checkpoint_clr1(active_cw) != active_hw.checkpoint()
 
     prereg = {
-        "schema": "u1r-clr1-candidate-prereg-v1",
+        "schema": "u1r-clr1-candidate-prereg-v2",
         "candidate_id": clr.CANDIDATE_ID,
         "status": "CONSTRUCTED_NO_TRANSITION_EXECUTED_PENDING_INDEPENDENT_D_AND_USER_AUTH",
         "frozen_source_sha256": frozen_hashes,
@@ -139,8 +149,10 @@ def main(outdir):
                 "rows": [list(r) for r in free_rows],
                 "history_rows": [list(r) for r in free_rows],
                 "world_digest": free_base.digest(),
-                "historyworld_digest": free_hw.digest(),
+                "inner_historyworld_digest": free_hw.digest(),
+                "candidate_world_digest": free_cw.digest(),
                 "checkpoint_restore_exact": True,
+                "restored_type": "u1r.combination_v1.CLR1World",
             },
             "active_latent_seed": {
                 "profile": "compat",
@@ -148,8 +160,10 @@ def main(outdir):
                 "rows": [list(r) for r in active_rows],
                 "history_rows": [list(r) for r in latent_history],
                 "world_digest": active_base.digest(),
-                "historyworld_digest": active_hw.digest(),
+                "inner_historyworld_digest": active_hw.digest(),
+                "candidate_world_digest": active_cw.digest(),
                 "checkpoint_restore_exact": True,
+                "restored_type": "u1r.combination_v1.CLR1World",
             },
         },
         "retained_structures": [
@@ -159,10 +173,11 @@ def main(outdir):
             "frozen activation condition reads intersect history delta",
             "frozen conflict rejection, union writes and Q legality",
             "frozen GRANT/finite resource envelope and abstract cost components",
-            "full HistoryWorld state rows and observer projection; candidate checkpoint has distinct U1-R-G1-CLR1/v1 envelope and refuses legacy/unversioned checkpoints",
+            "full HistoryWorld state rows and observer projection; candidate checkpoint U1-R-G1-CLR1/v1 restores to CLR1World and refuses legacy/unversioned checkpoints; candidate entry requires CLR1World while legacy u1r.step requires plain HistoryWorld",
         ],
         "modified_structures": [
-            "HistoryWorld.history is interpreted as a latent material baseline: unconsumed material-cell delta keys retain prior value across ticks; accepted relations consume delta keys in their read sets; controls/free/epoch-or-status-changed slots reset to current pre-composition X; fixed LATENT_RETENTION_COST=276 per transition"
+            "HistoryWorld.history is interpreted as a finite latent material baseline: unconsumed material-cell delta keys retain prior value across ticks only while slots remain stable and current X still differs from retained H; an accepted relation's read clears delta keys (physical read-clear, including write-target old values, not proof of effective functional consumption); controls/free/epoch-or-status-changed slots reset to current pre-composition X; fixed LATENT_RETENTION_COST=276 per transition",
+            "Candidate state/entry identity is isolated by CLR1World and U1-R-G1-CLR1/v1 checkpoint; cost event separates requested_cost, charged_cost, components, and compare_cost_charged for the CREDIT_REJECT path",
         ],
         "dropped_structures": [],
         "new_structures": [],
@@ -176,6 +191,15 @@ def main(outdir):
                 "full transition budget/cost/credit ledger and stop conditions frozen before execution",
             ],
         },
+        "audit_boundaries_v2": {
+            "AUD-154": "Latent H is retained only while H != X, stable slot, and not cleared; if later physical X equals H the difference disappears without consumption. Not strict forever-retention.",
+            "AUD-155": "Only one retained baseline per material cell is stored, not intermediate processing sequence; history loss is allowed only if D/causal tests show it lacks future functional significance.",
+            "AUD-156": "read, relation acceptance, latent clearing, and effective functional consumption are distinct; source and events only implement physical accepted-read clearing.",
+            "AUD-157": "New material write enters next delta only if next physical INPUT/AGE/GATE and lifecycle/epoch rules preserve it against H'; not unconditional.",
+            "AUD-158": "Cost events now separate requested_cost, charged_cost, cost components and compare_cost_charged; CREDIT_REJECT actual charge excludes compare; 276 abstract, rejection/full cost refinement OPEN.",
+            "AUD-159": "CLR1World type and candidate entry/checkpoint identity isolate candidate execution from plain HistoryWorld/legacy u1r.step.",
+            "AUD-160": "Retention is not yet mechanism retention/reuse/recombination/recursive accumulation; requires finite machine tests and old-F validation.",
+        },
         "candidate_transition_calls_executed": 0,
         "natural_run_authorized": False,
         "boundary": (
@@ -187,6 +211,96 @@ def main(outdir):
             "by independent D admission and explicit user authorization."
         ),
     }
+    validation = {
+        "schema": "u1r-clr1-finite-validation-prereg-v1",
+        "candidate_id": clr.CANDIDATE_ID,
+        "candidate_source_sha256": candidate_sha,
+        "frozen_source_sha256": frozen_hashes,
+        "status": "PROTOCOL_FIXED_NO_TRANSITION_EXECUTED_PENDING_D_AND_USER_AUTH",
+        "execution_authorized": False,
+        "transition_calls_executed": 0,
+        "scope": (
+            "Finite actual-machine validation conditions for CLR-1 after "
+            "independent D admission and explicit user authorization; this "
+            "file is a protocol, not an execution seed prereg."
+        ),
+        "core_acceptance_rule": [
+            "Do not count retained latent differences as capability success.",
+            "For each positive claim fix identical legal seed rows/history/tape/budget for legacy u1r.step and candidate step_latent, then compare full events, states, checkpoints and credit.",
+            "A capability delta requires a fixed task-relevant processing result (accepted relation/write or required observed/state output) attained by candidate but not legacy from the same seed and input; if only latent-state count differs, record NEGATIVE/boundary.",
+            "Report all losses and gains separately; no old-F preservation claim before legacy regression and fixed Q-GAP13-2a 1040x12 old K/Y/D domain pass.",
+        ],
+        "mandatory_tests": [
+            {
+                "id": "T1_delayed_activation",
+                "question": "Can an unconsumed material delta retained by CLR-1 enable a later offered relation or accepted write that legacy cannot produce from the identical seed?",
+                "required_fixture": "Fixed legal seed(s) frozen before execution; same rows/history/tick/tape/cursor/credit for legacy and candidate.",
+                "pass": "Full event/state difference at a specifically intended later activation or write, with matched budget and no hidden seed/phase change.",
+                "negative": "Only latent diff count differs, or candidate adds no task-relevant accepted/write effect; record NEGATIVE.",
+            },
+            {
+                "id": "T2_difference_cancellation",
+                "question": "Does a retained H difference disappear when later physical X equals H without consumption?",
+                "required_fixture": "Fixed seed or short fixed steps reaching X==H for a material cell while no accepted read cleared it.",
+                "pass": "Candidate reports no delta/retained key for that cell once X==H; no claim of strict forever retention.",
+                "negative": "If source contradicts this, stop and revise law; do not add fields silently.",
+            },
+            {
+                "id": "T3_same_value_read_clear",
+                "question": "Does an accepted relation reading a delta key but making a same-value/no-op write clear the latent key, and what functional effect does this have?",
+                "required_fixture": "Fixed seed with accepted relation whose reads include delta key and accepted write equals prestate value.",
+                "pass": "Event shows latent_cleared plus accepted_noop_write_keys and no effective state change; report read-clear vs functional-consumption separation.",
+                "negative": "If event conflates read-clear with functional consumption or suppresses no-op evidence, fix event before capability claim.",
+            },
+            {
+                "id": "T4_material_regeneration",
+                "question": "Does a new material write enter the next delta only when next physical INPUT/AGE/GATE and lifecycle rules preserve it against H'?",
+                "required_fixture": "Fixed seed for normal preservation and a matched physical-override/lifecycle case.",
+                "pass": "Next delta/retention matches exact physical outcome; P3 reported conditionally, never unconditional.",
+                "negative": "If candidate claims regeneration despite physical overwrite/lifecycle reset, stop and record counterexample.",
+            },
+            {
+                "id": "T5_old_F_retention",
+                "question": "Does candidate preserve old U1-R capabilities and what losses/additions exist?",
+                "required_fixture": "Frozen verify_single_engine regression plus fixed Q-GAP13-2a 1040 states x 12 probes, identical seed/input/credit for legacy and candidate.",
+                "pass": "Separate old K/Y/D pass/loss/new report; no overall digest equality claim; any loss blocks acceptance.",
+                "negative": "Old loss or unrun regression marked BLOCKED/NOT_VERIFIED.",
+            },
+            {
+                "id": "T6_observer_recovery",
+                "question": "Is observation noninterference and checkpoint recovery continuation verified, not just equality before/after?",
+                "required_fixture": "Paired step_latent/advance_latent full steps; candidate checkpoint save, restore, then fixed subsequent steps compared with uninterrupted run.",
+                "pass": "Full future-relevant states/events/credit equal at every step; restored CLR1World type accepted only by candidate entry.",
+                "negative": "Any mismatch/legacy-type acceptance stops candidate execution.",
+            },
+            {
+                "id": "T7_resource_cost",
+                "question": "Are requested/charged costs and credit accounting exact on COMMIT, Q_REJECT and CREDIT_REJECT paths?",
+                "required_fixture": "Fixed normal and forced low-credit boundary seeds (test-only grant override must not alter production GRANT); record requested_cost, charged_cost, components, compare_cost_charged, after.credit.",
+                "pass": "Identity and tree ledger exact; 276 labeled abstract; no D04 full cost or rejection-cost refinement claim.",
+                "negative": "Any uncharged component/identity ambiguity blocks.",
+            },
+        ],
+        "seed_and_budget_policy": (
+            "Exact legal seed JSON (rows, history, tick, tape/cursor, credit), fixed test horizon, "
+            "matched legacy/candidate arms, expected events/digests/cost and total transition "
+            "budget must be frozen in a separate D-reviewed execution prereg before any transition. "
+            "No post-hoc seed selection, threshold adjustment, rerun, or offline-search result "
+            "may be presented as machine capability."
+        ),
+        "stop_conditions": [
+            "Any legacy/candidate mismatch outside the preregistered intended predicate",
+            "Any illegal successor, HistoryWorld/CLR1World validation failure, or cross-entry acceptance",
+            "Any old-F loss, observation-paired mismatch, restore-continuation mismatch, or cost identity failure",
+            "Any claim based only on latent count increase or unexecuted static suggestion",
+        ],
+        "boundary": (
+            "No transition has been executed by this protocol or candidate construction. "
+            "D admission and user authorization remain required."
+        ),
+    }
+    (out / "finite_validation_prereg.json").write_text(
+        json.dumps(validation, sort_keys=True, indent=2) + "\n")
     (out / "candidate_prereg.json").write_text(
         json.dumps(prereg, sort_keys=True, indent=2) + "\n")
     print(json.dumps({
@@ -194,11 +308,15 @@ def main(outdir):
         "status": prereg["status"],
         "candidate_sha256": candidate_sha,
         "seeds": {
-            k: v["historyworld_digest"]
+            k: v["candidate_world_digest"]
             for k, v in prereg["zero_transition_seeds"].items()
         },
         "candidate_transition_calls_executed":
             prereg["candidate_transition_calls_executed"],
+        "candidate_world_digests": {
+            k: v["candidate_world_digest"]
+            for k, v in prereg["zero_transition_seeds"].items()
+        },
     }, sort_keys=True, indent=2))
 
 

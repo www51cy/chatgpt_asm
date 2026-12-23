@@ -1,0 +1,225 @@
+#!/usr/bin/env python3
+"""T8 fixed old-F executor for CLR-1 exact validation prereg v2.
+
+Execution is gated by independent D admission and explicit user authorization.
+No transition is executed on import or without those artifacts.
+Fixed budget: 920 archive-state replay + 1040*12*2 probe calls = 25880.
+"""
+if not __debug__:
+    raise RuntimeError("acceptance requires enabled assertions; do not use -O")
+import collections
+import gzip
+import hashlib
+import json
+import pathlib
+import re
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parents[3]
+SRC = ROOT / "bases/U1-R/src/u1r"
+EXPECTED_PREREG_SHA256 = "00a52bee78e1d40b66fcdfcae85d8f26838297218cac9034a6e2085ede0940f4"
+CANDIDATE_SHA = "6b4306a8b3297bad335e204a4c8f136bee9ee592dd06345f3fd7b542bfcfec18"
+G1_PATH = ROOT / "artifacts/U1_R_G1/world.jsonl.gz"
+FORMATION_PATH = ROOT / "artifacts/U1_R_UNIFIED/formation_integration_world.jsonl.gz"
+ARCHIVE_SHA = {
+    "G1": "4b938e583df5334783964badc241ccb0b234dada79842f7012c4936964fab04c",
+    "formation": "8c4f34afa8188087a519b03521f256d0229e9aa2889fbd1e4c39eb4d4656e2db",
+}
+PROBES = (65, 66, 67, 19990, 19993, 20320, 22909, 30028, 65281, 65292, 1114112, 128512)
+FROZEN = {
+    "__init__.py": "c359377aab7371acfc99ce37dd5cdca28d90ddfbf7d38600a543c7679633b686",
+    "state.py": "aa20dec2b941997ad3fd67b4aa14b88fe9a32c3e08f2a459c3900dd8a221e1c9",
+    "physics.py": "2814b5ae1523ec64feb053beef6c67d6b6bf9040f8ecdeda04dab9e5d999c1ca",
+    "relations.py": "431f3f6e51f93496fbaab65633b286a5345ba695ee580feb408c70097df24eeb",
+    "resources.py": "64ea91b41d8c6b044f673a1301c47c1e373817f52363d9bd6e211f550929ce59",
+    "transition.py": "fde052e5802c4b6ae91d1b385fe8557b4ab693182412fafac5348d9cd0f28a05",
+    "observe.py": "ff3adbdb87454ca6c39cc388e3f7b37060b46d4fd0b736d73531a17118d377f4",
+}
+
+
+def verify_identity():
+    prereg_path = pathlib.Path(__file__).parent / "exact_validation_prereg.json"
+    if hashlib.sha256(prereg_path.read_bytes()).hexdigest() != EXPECTED_PREREG_SHA256:
+        raise SystemExit("REFUSED: exact validation prereg SHA mismatch")
+    for name, expected in FROZEN.items():
+        if hashlib.sha256((SRC / name).read_bytes()).hexdigest() != expected:
+            raise SystemExit(("REFUSED: frozen source mismatch", name))
+    if hashlib.sha256((SRC / "combination_v1.py").read_bytes()).hexdigest() != CANDIDATE_SHA:
+        raise SystemExit("REFUSED: candidate source SHA mismatch")
+    if hashlib.sha256(G1_PATH.read_bytes()).hexdigest() != ARCHIVE_SHA["G1"]:
+        raise SystemExit("REFUSED: G1 archive hash mismatch")
+    if hashlib.sha256(FORMATION_PATH.read_bytes()).hexdigest() != ARCHIVE_SHA["formation"]:
+        raise SystemExit("REFUSED: formation archive hash mismatch")
+
+
+def load_groups():
+    g1_rows = [json.loads(x) for x in gzip.decompress(G1_PATH.read_bytes()).splitlines()]
+    g1 = collections.defaultdict(list)
+    for r in g1_rows:
+        g1[(r["segment"], r["profile"], r["source_boundary"])].append(r)
+    f_rows = [json.loads(x) for x in gzip.decompress(FORMATION_PATH.read_bytes()).splitlines()]
+    formation = collections.defaultdict(list)
+    for r in f_rows:
+        formation[(r["label"], *r["key"])].append(r["event"])
+    return g1, formation
+
+
+def rel_tuple(r):
+    return (r["actor"], r["address"], tuple(r["word"]), r["kind"],
+            tuple(tuple(x) for x in r["reads"]),
+            tuple(tuple(x) for x in r["writes"]))
+
+
+def k_old(e):
+    ctrl = [[list(k), x, y] for k, x, y in e["relation_changes"]
+            if k[1] <= 8 or k[1] == 101]
+    return {"accepted": [rel_tuple(r) for r in e["accepted"]],
+            "control_relation_changes": ctrl}
+
+
+def y_old(e):
+    mat = [[list(k), x, y] for k, x, y in e["relation_changes"]
+           if 9 <= k[1] <= 100]
+    return {"firstfill": e["firstfill"], "allocation": e["allocation"],
+            "seal": e["seal"], "released": e["released"],
+            "material_relation_changes": mat}
+
+
+def main():
+    if len(sys.argv) != 7:
+        raise SystemExit("REFUSED: usage OUT --execute-after-d-admission --d-admission-file D --user-authorization-file U")
+    out_path = pathlib.Path(sys.argv[1])
+    if (sys.argv[2] != "--execute-after-d-admission" or
+            sys.argv[3] != "--d-admission-file" or
+            sys.argv[5] != "--user-authorization-file"):
+        raise SystemExit("REFUSED: exact gated CLI required")
+    d_path, u_path = pathlib.Path(sys.argv[4]), pathlib.Path(sys.argv[6])
+    verify_identity()
+    if not d_path.is_file() or not u_path.is_file():
+        raise SystemExit("REFUSED: D admission and user authorization files required")
+    d = json.loads(d_path.read_text())
+    u = json.loads(u_path.read_text())
+    prereg_sha = hashlib.sha256(
+        (pathlib.Path(__file__).parent / "exact_validation_prereg.json").read_bytes()
+    ).hexdigest()
+    if (d.get("schema") != "u1r-clr1-exact-d-admission-v1" or
+            d.get("candidate_id") != "U1-R-CLR-1" or
+            d.get("decision") != "ADMIT_EXACT_VALIDATION" or
+            d.get("prereg_sha256") != prereg_sha or
+            not re.fullmatch(r"[0-9a-f]{40}", str(d.get("d_audit_commit", ""))) or
+            "T8" not in str(d.get("scope", ""))):
+        raise SystemExit("REFUSED: D admission does not bind this T8 prereg")
+    if (u.get("schema") != "u1r-clr1-user-authorization-v1" or
+            u.get("authorized") is not True or
+            "CLR-1" not in str(u.get("scope", ""))):
+        raise SystemExit("REFUSED: explicit user authorization missing")
+
+    sys.path.insert(0, str(ROOT / "bases/U1-R/src"))
+    import u1r
+    from u1r import state as st, transition as tr
+    from u1r.observe import observe_history
+    from u1r import combination_v1 as clr
+
+    g1, formation = load_groups()
+    states = {}
+    replay_calls = 0
+
+    def add_state(law, w):
+        key = (law, w.base.profile, w.base.rows, w.history,
+               w.base.tick, w.base.credit)
+        states.setdefault(key, (law, w))
+
+    for law, groups, trial in (("G1", g1, False), ("formation", formation, True)):
+        for key, rs in groups.items():
+            a = rs[0]
+            base = st.World(a["profile"], tuple(map(tuple, a["history"])),
+                            a["tick"], tuple(r["token"] for r in rs), 0, 0)
+            w = st.HistoryWorld.from_base(base)
+            add_state(law, w)
+            for ref in rs:
+                after, *_ = tr.evolve_history(w, formation_trial=trial)
+                if after.digest() != ref["after"]:
+                    raise AssertionError(("archive replay mismatch", law, key))
+                replay_calls += 1
+                w = after
+                add_state(law, w)
+    if len(states) != 1040 or replay_calls != 920:
+        raise AssertionError(("fixed state/budget mismatch", len(states), replay_calls))
+
+    candidate_calls = legacy_calls = 0
+    functional_loss_examples = []
+    history_only = 0
+    cost_delta_values = collections.Counter()
+    exceptions = 0
+    for key, (law, hw) in sorted(states.items(), key=lambda kv: repr(kv[0])):
+        for tok in PROBES:
+            probe_base = st.World(hw.base.profile, hw.base.rows, hw.base.tick,
+                                  (tok,), 0, hw.base.credit)
+            legacy_hw = st.HistoryWorld(probe_base, hw.history)
+            cand_hw = clr.CLR1World(st.HistoryWorld(probe_base, hw.history))
+            try:
+                if law == "formation":
+                    la, *lt = tr.evolve_history(legacy_hw, formation_trial=True)
+                    le = observe_history(legacy_hw, la, lt)
+                else:
+                    la, le = u1r.step(legacy_hw)
+                legacy_calls += 1
+                ca, ce = clr.step_latent(cand_hw)
+                candidate_calls += 1
+            except Exception as exc:
+                exceptions += 1
+                if len(functional_loss_examples) < 20:
+                    functional_loss_examples.append(
+                        {"state": repr(key[:2]), "token": tok,
+                         "error": repr(exc)})
+                continue
+            k_eq = k_old(le) == k_old(ce)
+            y_eq = y_old(le) == y_old(ce)
+            status_eq = le["status"] == ce["status"]
+            rows_eq = la.base.rows == ca.base.rows
+            hist_eq = la.history == ca.history
+            cost_delta = int(ce["charged_cost"]) - int(le["cost"])
+            cost_delta_values[cost_delta] += 1
+            if not (k_eq and y_eq and status_eq and rows_eq):
+                if len(functional_loss_examples) < 20:
+                    functional_loss_examples.append({
+                        "state": repr(key[:2]), "token": tok,
+                        "K_equal": k_eq, "Y_equal": y_eq,
+                        "status_equal": status_eq, "rows_equal": rows_eq,
+                        "history_equal": hist_eq,
+                        "legacy_status": le["status"],
+                        "candidate_status": ce["status"],
+                        "cost_delta": cost_delta,
+                    })
+            elif not hist_eq:
+                history_only += 1
+
+    total_calls = replay_calls + candidate_calls + legacy_calls
+    expected_total = 920 + 1040 * 12 * 2
+    if total_calls != expected_total:
+        raise AssertionError(("budget mismatch", total_calls, expected_total))
+    result = {
+        "schema": "u1r-clr1-t8-old-f-result-v1",
+        "candidate_source_sha256": CANDIDATE_SHA,
+        "prereg_sha256": prereg_sha,
+        "states": len(states),
+        "probes": len(PROBES),
+        "replay_calls": replay_calls,
+        "candidate_calls": candidate_calls,
+        "legacy_calls": legacy_calls,
+        "total_calls": total_calls,
+        "exceptions": exceptions,
+        "old_functional_loss_examples_count": len(functional_loss_examples),
+        "old_functional_loss_examples": functional_loss_examples,
+        "history_only_diff_count": history_only,
+        "cost_delta_histogram": dict(cost_delta_values),
+        "state": ("OLD_F_FUNCTIONAL_LOSS" if functional_loss_examples or exceptions
+                  else "OLD_F_PORT_PRESERVED"),
+        "boundary": "Fixed old-domain probe comparison only; not natural/future equivalence; declared +276 cost reported separately.",
+    }
+    out_path.write_text(json.dumps(result, sort_keys=True, indent=2) + "\n")
+    print(json.dumps(result, sort_keys=True, indent=2))
+
+
+if __name__ == "__main__":
+    main()

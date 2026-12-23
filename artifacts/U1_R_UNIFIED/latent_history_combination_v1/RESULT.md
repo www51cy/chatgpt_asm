@@ -49,7 +49,16 @@
 
 执行前必须冻结精确合法种子 JSON、固定拍数、legacy/candidate 匹配臂、预期事件/摘要/成本、总转移预算与停止条件；禁止事后挑种子、调阈值、重跑或把离线搜索结果算作机器能力。
 
-已据此生成精确预注册 [exact_validation_prereg.json](exact_validation_prereg.json)（SHA `083583ce19fb5283bbe1f62191077a747cd0160c30280b082335be19b18d14c1`）与种子构造脚本 [build_exact_validation_prereg.py](build_exact_validation_prereg.py)，直接纳入 AUD-161—165：固定六枚合法 `CLR1World` 种子、22 次新转移预算、T1—T8 对照与 stop conditions；零转移构造校验通过。关键修正：U10 合法 69-offer 种子在 CLR-1 下静态请求成本 47,291≤53,248，预期 COMMIT 而非拒绝（legacy 47,015），故不降初始信用、不改 GRANT；拒绝路径本种子不宣称。T3 记录同值读清导致的完整 H 变化；T7 分列无观察状态等价与恢复后有观察事件等价；T1/T5 以 legacy 不可产生的后继生产结果而非差异数为成功判据。精确预注册仍未执行。
+已据此生成精确预注册 [exact_validation_prereg.json](exact_validation_prereg.json)（v2 SHA `00a52bee78e1d40b66fcdfcae85d8f26838297218cac9034a6e2085ede0940f4`）与种子构造脚本 [build_exact_validation_prereg.py](build_exact_validation_prereg.py)，直接纳入 AUD-161—171：固定合法种子（含 AUD-166 的 `S_isolated_latent_write`、AUD-168 的 `S_cancel_probe`）、21 次新候选/legacy 转移预算、T1—T8 对照与 stop conditions；T8 另绑定 25,880 次固定旧域调用执行器 [t8_old_f_runner.py](t8_old_f_runner.py)；精确预注册直接绑定两固定 ROM SHA，零转移构造校验通过。
+
+**AUD-166/168/169 关键修正（尚未执行）**：
+- T5 改为 `S_isolated_latent_write`：第1拍两个 WRITE 对 A cell0 冲突全部被拒，accepted=[]，只有 CLR-1 保留 A cell0=1；第2拍 B 的 TTL 释放只改变 A 关系不读取的 B 字段并移除冲突，A 的窗口词/P0/R0/控制均不变；静态预测候选以保留的 A cell0 delta 接受 WRITE 并写 cell0=2，legacy 无 accepted/无 base 变化；这是隔离 CLR-1 保留律的必要性，而非原机器下一拍词差激活。
+- T2 改为 `S_cancel_probe`：固定 SHA48 内容模式使第2拍 gate 写 cell0=1，与候选保留 H=1 相等，cell0 从候选 delta 消失且无 accepted clear；legacy H 保持0且仍有 cell0 delta。
+- T7 改为从 T5 第1拍后真实潜伏状态保存/恢复 CLR1World 检查点，再续算第2拍并与不中断 observed 路径逐事件/状态比较；无观察路径只比较完整状态/credit。
+- T8 旧能力执行器固定 Q-GAP13-2a 1040×12 配对及 920 状态重放总 25,880 次调用；按 K/Y/D 功能与 +276 声明成本分账；仍为待 D 准入脚本，未运行。
+- T6 U10 69-offer 种子在 CLR-1 下静态请求/实扣 47,291≤53,248，预期 COMMIT（credit 5,957；legacy 47,015/6,233）；不降低初始信用、不改 GRANT、不宣称拒绝路径。
+
+精确预注册仍未执行；所有静态预测均待独立 D 准入及用户授权后以固定预算核验。
 
 ## 5. 停止与下一步
 

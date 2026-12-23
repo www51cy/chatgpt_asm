@@ -83,9 +83,11 @@ def carry2_no_tap2(state, u):
 
 
 def carry2_no_tap1(state, u):
+    # AUD-121: disable only tap1 feed into h3; keep tap2 active on existing h3.
     h1, h2, h3, h4 = state
     np = pair_step((h1, h2), u)
-    return (np[0], np[1], C3[0][h3], C4[0][h4])
+    e2 = int(h3 == 1)
+    return (np[0], np[1], h3, C4[e2][h4])
 
 
 def reachable(start, step):
@@ -199,6 +201,11 @@ def main(outdir):
     trace_1001, _ = run_sequence((0, 0, 0, 0), "1001", carry2_step)
     _, tr_no2 = run_sequence((0, 0, 0, 0), "1001", lambda s, u: (carry2_no_tap2(s, u),))
     _, tr_no1 = run_sequence((0, 0, 0, 0), "1001", lambda s, u: (carry2_no_tap1(s, u),))
+    # AUD-121 nonzero initial-state control: only tap1 disabled, tap2 remains live.
+    nonzero_no_tap1, _ = run_sequence((0, 0, 1, 0), "0",
+                                      lambda s, u: (carry2_no_tap1(s, u),))
+    if nonzero_no_tap1 != (0, 1, 1, 1):
+        raise AssertionError(("nonzero no_tap1 control", nonzero_no_tap1))
 
     result = {
         "schema": "sequential-carry-composition-sc1-v1",
@@ -232,6 +239,10 @@ def main(outdir):
             "no_tap1_h3_all_zero": all(r["carry1_no_tap_h3"] == 0 for r in rows),
             "no_tap2_h4_all_zero": all(r["carry2_no_tap2_h4"] == 0 for r in rows),
             "no_tap1_h4_all_zero": all(r["carry2_no_tap1_h4"] == 0 for r in rows),
+            "nonzero_initial_no_tap1_control": {
+                "initial": [0, 0, 1, 0], "input": "0",
+                "result": list(nonzero_no_tap1), "tap2_active": True,
+            },
             "trace_1001": rows[WORDS.index("1001")]["carry2_trace_events"],
             "trace_1001_no_tap2": tr_no2,
             "trace_1001_no_tap1": tr_no1,

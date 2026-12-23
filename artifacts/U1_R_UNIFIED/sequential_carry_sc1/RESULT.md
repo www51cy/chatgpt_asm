@@ -39,6 +39,7 @@ q'=F_C(q,u),\quad e'=e(q'),\quad r'=\Phi_U^{e'}(r),\quad (q,r)\mapsto(q',r').
 | Carry-2 对 Carry-1 投影保持（可达态×输入） | 72/72 |
 | 关闭 tap1：h3/h4 全0，pair路径不变 | 是 |
 | 关闭 tap2：h4 全0，h3/pair路径不变 | 是 |
+| 非零初态 (0,0,1,0), 输入0，仅关 tap1 保留 tap2 | 得 (0,1,1,1)，tap2独立有效（AUD-121 修正） |
 | 新状态由内部结果（非外部解码）产生 | 是 |
 | MC-2 输入 JSON SHA 在读取前校验 | 是（AUD-116 补强；旧 bridge 脚本也已加预校验） |
 

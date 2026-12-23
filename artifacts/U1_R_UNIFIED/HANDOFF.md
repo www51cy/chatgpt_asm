@@ -265,3 +265,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-23 A · Q-GAP13-6 CSV 统计发现
 
 [结果](../../artifacts/U1_R_UNIFIED/statistical_discovery/RESULT.md)与[裁决](../../decisions/A_Q_GAP13_6_CSV_STATS.md)：从固定G1/formation JSONL归档派生event_features.csv（920行）、relation_features.csv（3544行）及summary.json；accepted>0 219/920、firstfill events 58、ALLOC offered752→activated30→accepted6、SEAL38→4→4、READ1022→746→345、WRITE517→344→280、HALT314→277→190；profile差异与同窗口read-key overlap（141事件/497链接，非值血缘/因果）。仅描述性统计，CSV为派生统计视图；不替代JSONL/检查点、不外推机制/自然；GAP-13 OPEN，冻结基座/入口/GRANT/旧证据不变，零新自然运行。
+
+
+## 2026-12-23 A · Q-GAP13-6 收口与 Q-GAP13-5 准入闸
+
+按 [A 裁决](../../decisions/A_Q_GAP13_5_INTAKE_AND_STOP_ARCHIVE_LOCAL.md)：Q-GAP13-4b/6作为固定归档描述性基线保留，不再默认扩充CSV/统计/局部拆解；其接受率、结构键与read-key重叠仅为假设。下一工作须提交满足Q-GAP13-5的版本化候选/具体命题（旧F保持、历史→后继关系/消费条件、无预装目标、固定b/W/KYD/对照/负控/资源Q/观察边界）并经独立D准入；在此之前GAP-13为NO_NEW_INCREMENT。冻结U1/L567/I08、公开入口、GRANT、旧证据不变，零新自然运行。

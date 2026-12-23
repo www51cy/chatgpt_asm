@@ -170,3 +170,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ### 2026-12-23 同上预注册修订与固定归档实际执行
 
 修订后的 Q-GAP13-1 已执行：脚本 [verify_gap13_fixed_archives.py](../../artifacts/U1_R_UNIFIED/gap13_joint_production/verify_gap13_fixed_archives.py)，结果 [gap13_result.json](../../artifacts/U1_R_UNIFIED/gap13_joint_production/gap13_result.json)。扫描固定 G1 320 + formation 600 事件、120 窗口：239 条事件有 activated 关系，11,257 个无序关系对；空集基线无效果，pair-only 单格效果 0，完整集合移除必要效果 0，后续消费候选 0，见证 0。裁决为固定归档下 `NO_PAIR_ONLY_CELL_EFFECT`：当前 `_compose_derived` 的并集/冲突语义下该 Q-GAP13-1（单格效果对两单臂独占）在现有归档中无反例性阳性；不推出其他效果定义、改变合成律或 3-node/自然桥接不可能，GAP-13 保持 OPEN，零新自然/机器运行。
+
+
+## 2026-12-23 A · Q-GAP13-1 路线关闭与下一准入
+
+固定归档四条件扫描已在 `20d9b345` 完成并给出 `NO_PAIR_ONLY_CELL_EFFECT` 阴性边界。A 裁定关闭该固定归档扫描路线（不重复、不事后改定义追阳性），GAP-13 保持 OPEN；下一问题若要继续，必须针对合成律/关系生成、许可、保留或消费/多格复合效果与后继功能依赖提出新的具体预注册，并在独立 D 准入前不启动新计算。U10 必要约束、GAP-12 残余及冻结机器/旧证据保持，零自然运行。裁决见 [A_CLOSE_Q_GAP13_1_AND_NEXT_GATE.md](../../decisions/A_CLOSE_Q_GAP13_1_AND_NEXT_GATE.md)。

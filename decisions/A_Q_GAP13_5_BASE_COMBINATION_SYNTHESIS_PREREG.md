@@ -1,5 +1,8 @@
 # A · Q-GAP13-5 基础组合综合、停止审计循环与 6137 首填功能后果预注册
 
+
+> **状态更正（2026-12-23，后续审计 AUD-88—93）**：本文件中的 P1 不再作为“首填材料独立因果贡献”实验申请执行，已暂停/撤回执行准入；F1 的作用域、support family 记号及 P1 的有限行为差异与功能区分按 [后续裁决](A_Q_GAP13_5_BASE_COMBINATION_CONSTRUCTION.md) 修正。原文保留供追溯，不单独构成 D 准入。
+
 - 角色：A（科研经理）；基线 HEAD：`15560c8f07ffd8fa6902513b38c718efec287894`。
 - 输入：AUD-83—87；固定 64 条 Q-GAP13-5a 见证及 v2 集合结果 [RESULT.md](../artifacts/U1_R_UNIFIED/gap13_5a_combination_sets/RESULT.md)（输入 G1/formation gzip SHA 不变）；[R5B](../mathematics/NL54_R5B_HISTORICAL_CONTRIBUTION.md)、[未来有效状态闭包](../mathematics/U1_FUTURE_STATE_CLOSURE_REACHABILITY.md)、[BR-W 资产链](../bases/MINIMAL_UNIT/MANIFEST.md)、[§159](../artifacts/U1_FUTURE_STATE_CLOSURE/witnessed_writer_handoff/RESULT159.md)、[§178](../artifacts/U1_FUTURE_STATE_CLOSURE/productive_contribution_carry/RESULT178.md)、[§180](../artifacts/U1_FUTURE_STATE_CLOSURE/product_feedback_consumer/RESULT180.md) 与冻结 `bases/U1-R/src/u1r/` 实际语义。
 - 边界：本轮**不再修补归档验证器、不再重跑固定归档计算、不新增机器/自然运行**；本文件是 A 的基础组合综合与一个具体预注册命题（待独立 D 准入），不是构造完成、D 验收或运行授权。冻结 U1/L567/I08、公开入口、GRANT、旧证据不变。

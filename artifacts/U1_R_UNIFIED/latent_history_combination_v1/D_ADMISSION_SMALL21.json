@@ -1,0 +1,15 @@
+{
+  "schema": "u1r-clr1-exact-d-admission-v3",
+  "candidate_id": "U1-R-CLR-1",
+  "decision": "ADMIT_SMALL_VALIDATION_21",
+  "prereg_sha256": "6e1d08504ad8d375604e8fcbf706bb197b028a99fe48712eec38de204994cb73",
+  "d_audit_commit": "e53bd29081780c16f5af2f9ace3bee84ac554533",
+  "scope": "CLR-1 small_validation_21: fixed T1-T7, 21 candidate/legacy transitions once; T8 not included",
+  "provenance": "Independent external audit supplied by the user; verdict PASS for small_validation_21 at audited HEAD e53bd290. Transcribed by A as the repository execution credential required by that audit. This JSON is not a cryptographic signature; authorization authenticity remains an external commit/user trust boundary.",
+  "conditions": [
+    "Bind exact prereg SHA 6e1d0850...",
+    "Fixed 21 transition calls; no rerun/threshold adjustment/GRANT change",
+    "T8 25,880-call old-F executor is separate admission and not required for this run"
+  ],
+  "execution_authorized": true
+}

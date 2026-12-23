@@ -69,9 +69,9 @@ def cf1_step(state, u):
 
 def encode_cf1(state):
     h1, h2, h3, r = state
-    code = h3 + r
-    if h3 not in (0, 1) or r not in (0, 1) or code not in (0, 1, 2):
+    if type(h3) is not int or type(r) is not int or (h3, r) not in ((0, 0), (0, 1), (1, 1)):
         raise AssertionError(("not CF1 reachable-domain encoding", state))
+    code = h3 + r
     return (h1, h2, code)
 
 
@@ -104,9 +104,11 @@ def run(state, word, step):
         d = res[1] if len(res) > 1 else 0
         formed = res[2] if len(res) > 2 else False
         consumed = res[3] if len(res) > 3 else False
+        flipped_back = res[4] if len(res) > 4 else False
         trace.append({"u": int(ch), "from": list(old), "to": list(state),
                       "D": d, "formed_0_to_1": formed,
-                      "consumed_1_to_2": consumed})
+                      "consumed_1_to_2": consumed,
+                      "flip_back_2_to_1": flipped_back})
     return state, trace
 
 
@@ -149,6 +151,12 @@ def main(outdir):
             conjugacy_checked += 1
     if encoded_cf1_states != set(reach_nat):
         raise AssertionError("encoding reachable set bijection mismatch")
+    try:
+        encode_cf1((0, 0, 1, 0))
+        raise AssertionError("nonreachable (h3=1,r=0) was accepted")
+    except AssertionError as exc:
+        if str(exc) == "nonreachable (h3=1,r=0) was accepted":
+            raise
 
     # 16-word L4 validation and old ports.
     rows = []
@@ -285,6 +293,7 @@ def main(outdir):
             "third_D_flips_back_like_CF1": (nat_011000000[2] == 1),
             "lossless_CF1_conjugacy": (conjugacy_checked == len(cf1_states) * 2),
             "no_external_decoder": True,
+            "encoding_rejects_nonreachable_h3_r": True,
         },
         "boundary": (
             "Finite 27-state (26 reachable) unified material/relation model with the "

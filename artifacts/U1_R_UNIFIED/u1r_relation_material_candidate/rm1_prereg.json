@@ -1,4 +1,27 @@
 {
+  "actual_entry": "u1r.step",
+  "admission_requirements": {
+    "cli_flag_alone_insufficient": true,
+    "d_admission_required_fields": {
+      "candidate": "RM-1",
+      "d_audit_commit": "<40-hex git commit>",
+      "decision": "ADMIT_EXECUTION",
+      "prereg_sha256": "<must equal actual prereg file SHA256>",
+      "scope": "natural 3 steps + paired observer check + registered control arms, once"
+    },
+    "d_admission_schema": "u1r-rm1-d-admission-v1",
+    "exact_flag_required": "--execute-after-d-admission",
+    "no_execution_without_both_artifacts": true,
+    "require_d_admission_file": true,
+    "require_user_authorization_file": true,
+    "runner_checks_prereg_file_sha256": true,
+    "user_authorization_required_fields": {
+      "authorized": true,
+      "reference": "<explicit user authorization reference>",
+      "scope": "RM-1 admitted execution once"
+    },
+    "user_authorization_schema": "u1r-rm1-user-authorization-v1"
+  },
   "base_rows": [
     [
       0,
@@ -313,8 +336,426 @@
       0
     ]
   ],
-  "boundary": "RM-1 is an engineering seed/program construction with public preloaded program words; it is not a natural blank-start origin, not a claimed new mechanism, not proof of functional evolution. This script performs zero U1-R transitions; execution is forbidden until independent D admission and explicit authorization.",
+  "boundary": "RM-1 is a versioned engineering seed/program construction with public preloaded program words. It is not a natural blank-start origin, not a new mechanism, not proof of functional evolution, and not a new base machine. This construction performs zero U1-R transitions. Execution, including observation-paired runs and registered engineering controls, is forbidden until independent D admission, exact prereg hash binding, and explicit user authorization are recorded.",
+  "candidate_id": "RM-1",
   "checkpoint_roundtrip_exact": true,
+  "control_arms": [
+    {
+      "arm": "control_initial_history_no_delta",
+      "expected": [
+        {
+          "accepted_kinds": [],
+          "accepted_writes": [],
+          "activation": [
+            [
+              1,
+              48,
+              [],
+              false
+            ],
+            [
+              1,
+              60,
+              [],
+              false
+            ]
+          ],
+          "base_cost": 17248,
+          "compare_cost": 16,
+          "cost": 17876,
+          "credit_after": 35372,
+          "cursor_after": 1,
+          "delta": [],
+          "history_fixed_cost": 612,
+          "offered": [
+            [
+              48,
+              "WRITE"
+            ],
+            [
+              60,
+              "NEXT0"
+            ]
+          ],
+          "relation_changes": [],
+          "status": "COMMIT",
+          "tick": 0
+        },
+        {
+          "accepted_kinds": [],
+          "accepted_writes": [],
+          "activation": [
+            [
+              1,
+              48,
+              [],
+              false
+            ],
+            [
+              1,
+              60,
+              [],
+              false
+            ]
+          ],
+          "base_cost": 17248,
+          "compare_cost": 16,
+          "cost": 17876,
+          "credit_after": 35372,
+          "cursor_after": 2,
+          "delta": [],
+          "history_fixed_cost": 612,
+          "offered": [
+            [
+              48,
+              "WRITE"
+            ],
+            [
+              60,
+              "NEXT0"
+            ]
+          ],
+          "relation_changes": [],
+          "status": "COMMIT",
+          "tick": 1
+        },
+        {
+          "accepted_kinds": [],
+          "accepted_writes": [],
+          "activation": [
+            [
+              1,
+              48,
+              [],
+              false
+            ],
+            [
+              1,
+              60,
+              [],
+              false
+            ]
+          ],
+          "base_cost": 17248,
+          "compare_cost": 16,
+          "cost": 17876,
+          "credit_after": 35372,
+          "cursor_after": 3,
+          "delta": [],
+          "history_fixed_cost": 612,
+          "offered": [
+            [
+              48,
+              "WRITE"
+            ],
+            [
+              60,
+              "NEXT0"
+            ]
+          ],
+          "relation_changes": [],
+          "status": "COMMIT",
+          "tick": 2
+        }
+      ],
+      "kind": "engineering_initial_history_intervention",
+      "modification": "history_rows := base_rows (removes seed field72=1 delta)",
+      "natural": false,
+      "steps": 3,
+      "transition_calls": 3
+    },
+    {
+      "arm": "control_no_first_program_write",
+      "expected": [
+        {
+          "accepted_kinds": [
+            "NEXT0"
+          ],
+          "accepted_writes": [
+            [
+              [
+                1,
+                2
+              ],
+              64
+            ]
+          ],
+          "activation": [
+            [
+              1,
+              60,
+              [
+                [
+                  [
+                    1,
+                    72
+                  ],
+                  1,
+                  0
+                ]
+              ],
+              true
+            ]
+          ],
+          "base_cost": 17248,
+          "compare_cost": 7,
+          "cost": 17867,
+          "credit_after": 35381,
+          "cursor_after": 1,
+          "delta": [
+            [
+              [
+                1,
+                72
+              ],
+              1,
+              0
+            ]
+          ],
+          "history_fixed_cost": 612,
+          "offered": [
+            [
+              60,
+              "NEXT0"
+            ]
+          ],
+          "relation_changes": [
+            [
+              [
+                1,
+                2
+              ],
+              63,
+              64
+            ]
+          ],
+          "status": "COMMIT",
+          "tick": 0
+        },
+        {
+          "accepted_kinds": [
+            "NEXT0"
+          ],
+          "accepted_writes": [
+            [
+              [
+                1,
+                2
+              ],
+              65
+            ]
+          ],
+          "activation": [
+            [
+              1,
+              60,
+              [
+                [
+                  [
+                    1,
+                    2
+                  ],
+                  63,
+                  64
+                ]
+              ],
+              true
+            ]
+          ],
+          "base_cost": 17248,
+          "compare_cost": 7,
+          "cost": 17867,
+          "credit_after": 35381,
+          "cursor_after": 2,
+          "delta": [
+            [
+              [
+                1,
+                2
+              ],
+              63,
+              64
+            ]
+          ],
+          "history_fixed_cost": 612,
+          "offered": [
+            [
+              60,
+              "NEXT0"
+            ]
+          ],
+          "relation_changes": [
+            [
+              [
+                1,
+                2
+              ],
+              64,
+              65
+            ]
+          ],
+          "status": "COMMIT",
+          "tick": 1
+        },
+        {
+          "accepted_kinds": [
+            "NEXT0"
+          ],
+          "accepted_writes": [
+            [
+              [
+                1,
+                2
+              ],
+              66
+            ]
+          ],
+          "activation": [
+            [
+              1,
+              60,
+              [
+                [
+                  [
+                    1,
+                    2
+                  ],
+                  64,
+                  65
+                ]
+              ],
+              true
+            ]
+          ],
+          "base_cost": 17248,
+          "compare_cost": 7,
+          "cost": 17867,
+          "credit_after": 35381,
+          "cursor_after": 3,
+          "delta": [
+            [
+              [
+                1,
+                2
+              ],
+              64,
+              65
+            ]
+          ],
+          "history_fixed_cost": 612,
+          "offered": [
+            [
+              60,
+              "NEXT0"
+            ]
+          ],
+          "relation_changes": [
+            [
+              [
+                1,
+                2
+              ],
+              65,
+              66
+            ]
+          ],
+          "status": "COMMIT",
+          "tick": 2
+        }
+      ],
+      "kind": "engineering_initial_program_intervention",
+      "modification": "initial base and seed-history program cells 48..51 := FILLER [2,1,0,0] (window48 WRITE removed); seed history field72=1 retained",
+      "natural": false,
+      "steps": 3,
+      "transition_calls": 3
+    },
+    {
+      "arm": "control_step2_no_new_relation_consumption",
+      "expected": [
+        {
+          "accepted_kinds": [],
+          "accepted_writes": [],
+          "activation": [
+            [
+              1,
+              48,
+              [],
+              false
+            ],
+            [
+              1,
+              60,
+              [],
+              false
+            ]
+          ],
+          "base_cost": 17248,
+          "compare_cost": 16,
+          "cost": 17876,
+          "credit_after": 35372,
+          "cursor_after": 2,
+          "delta": [],
+          "history_fixed_cost": 612,
+          "offered": [
+            [
+              48,
+              "WRITE"
+            ],
+            [
+              60,
+              "ZERO0"
+            ]
+          ],
+          "relation_changes": [],
+          "status": "COMMIT",
+          "tick": 1
+        },
+        {
+          "accepted_kinds": [],
+          "accepted_writes": [],
+          "activation": [
+            [
+              1,
+              48,
+              [],
+              false
+            ],
+            [
+              1,
+              60,
+              [],
+              false
+            ]
+          ],
+          "base_cost": 17248,
+          "compare_cost": 16,
+          "cost": 17876,
+          "credit_after": 35372,
+          "cursor_after": 3,
+          "delta": [],
+          "history_fixed_cost": 612,
+          "offered": [
+            [
+              48,
+              "WRITE"
+            ],
+            [
+              60,
+              "ZERO0"
+            ]
+          ],
+          "relation_changes": [],
+          "status": "COMMIT",
+          "tick": 2
+        }
+      ],
+      "kind": "engineering_post_step1_history_reset_intervention",
+      "modification": "after natural step1, set HistoryWorld(base=natural1.base, history=natural1.base.rows); removes step2 delta while retaining post-step1 base rows/tick/cursor/tape/credit",
+      "natural": false,
+      "steps_after_natural_step1": 2,
+      "transition_calls": 2
+    }
+  ],
   "credit": 0,
   "cursor": 0,
   "expected_unexecuted_trace": [
@@ -323,69 +764,312 @@
         "WRITE",
         "NEXT0"
       ],
-      "expected_state_changes": {
-        "1:2": [
+      "accepted_writes": [
+        [
+          [
+            1,
+            72
+          ],
+          2
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          64
+        ]
+      ],
+      "activation": [
+        [
+          1,
+          48,
+          [
+            [
+              [
+                1,
+                72
+              ],
+              1,
+              0
+            ]
+          ],
+          true
+        ],
+        [
+          1,
+          60,
+          [
+            [
+              [
+                1,
+                72
+              ],
+              1,
+              0
+            ]
+          ],
+          true
+        ]
+      ],
+      "base_cost": 17248,
+      "compare_cost": 16,
+      "cost": 17876,
+      "credit_after": 35372,
+      "cursor_after": 1,
+      "delta": [
+        [
+          [
+            1,
+            72
+          ],
+          1,
+          0
+        ]
+      ],
+      "history_fixed_cost": 612,
+      "note": "WRITE window48 sets program cell63 (field72) 0->2; NEXT0 window60 sets P0 63->64; history delta field72 activates both",
+      "offered": [
+        [
+          48,
+          "WRITE"
+        ],
+        [
+          60,
+          "NEXT0"
+        ]
+      ],
+      "relation_changes": [
+        [
+          [
+            1,
+            2
+          ],
           63,
           64
         ],
-        "1:72": [
+        [
+          [
+            1,
+            72
+          ],
           0,
           2
         ]
-      },
-      "note": "WRITE window48 sets program cell63 (field72) 0->2; NEXT0 window60 sets P0 63->64; history delta field72 from seed history activates both",
-      "offered_nonempty_windows": [
-        48,
-        60
       ],
-      "step": 1
+      "status": "COMMIT",
+      "step": 1,
+      "tick": 0
     },
     {
       "accepted_kinds": [
         "WRITE",
         "ZERO0"
       ],
-      "accepted_noop_writes": [
-        "1:73=2"
-      ],
-      "expected_state_changes": {
-        "1:2": [
-          64,
+      "accepted_writes": [
+        [
+          [
+            1,
+            73
+          ],
+          2
+        ],
+        [
+          [
+            1,
+            2
+          ],
           0
         ]
-      },
-      "note": "program cell63=2 changes window60 word; ZERO0 sets P0 64->0; window48 writes cell64 field73 same value2 no-op (not in relation_changes)",
-      "offered_nonempty_windows": [
-        48,
-        60
       ],
-      "step": 2,
-      "window60_kind": "ZERO0",
-      "window60_word": [
-        1,
-        0,
-        0,
-        2
-      ]
-    },
-    {
-      "accepted_kinds": [
-        "WRITE"
+      "activation": [
+        [
+          1,
+          48,
+          [
+            [
+              [
+                1,
+                2
+              ],
+              63,
+              64
+            ]
+          ],
+          true
+        ],
+        [
+          1,
+          60,
+          [
+            [
+              [
+                1,
+                2
+              ],
+              63,
+              64
+            ],
+            [
+              [
+                1,
+                72
+              ],
+              0,
+              2
+            ]
+          ],
+          true
+        ]
       ],
-      "expected_state_changes": {
-        "1:9": [
+      "base_cost": 17248,
+      "compare_cost": 16,
+      "cost": 17876,
+      "credit_after": 35372,
+      "cursor_after": 2,
+      "delta": [
+        [
+          [
+            1,
+            2
+          ],
+          63,
+          64
+        ],
+        [
+          [
+            1,
+            72
+          ],
           0,
           2
         ]
-      },
-      "note": "P0=0: window48 WRITE writes content cell0 (field9)=2; window60 ZERO0 lacks delta read key so is ineligible",
-      "offered_nonempty_windows": [
-        48,
-        60
       ],
-      "step": 3
+      "history_fixed_cost": 612,
+      "note": "cell63=2 changes window60 word to [1,0,0,2] ZERO0; ZERO0 sets P0 64->0; window48 writes cell64 field73=2 same-value no-op",
+      "offered": [
+        [
+          48,
+          "WRITE"
+        ],
+        [
+          60,
+          "ZERO0"
+        ]
+      ],
+      "relation_changes": [
+        [
+          [
+            1,
+            2
+          ],
+          64,
+          0
+        ]
+      ],
+      "status": "COMMIT",
+      "step": 2,
+      "tick": 1
+    },
+    {
+      "accepted_kinds": [
+        "WRITE",
+        "ZERO0"
+      ],
+      "accepted_writes": [
+        [
+          [
+            1,
+            9
+          ],
+          2
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          0
+        ]
+      ],
+      "activation": [
+        [
+          1,
+          48,
+          [
+            [
+              [
+                1,
+                2
+              ],
+              64,
+              0
+            ]
+          ],
+          true
+        ],
+        [
+          1,
+          60,
+          [
+            [
+              [
+                1,
+                2
+              ],
+              64,
+              0
+            ]
+          ],
+          true
+        ]
+      ],
+      "base_cost": 17248,
+      "compare_cost": 16,
+      "cost": 17876,
+      "credit_after": 35372,
+      "cursor_after": 3,
+      "delta": [
+        [
+          [
+            1,
+            2
+          ],
+          64,
+          0
+        ]
+      ],
+      "history_fixed_cost": 612,
+      "note": "P0=0: window48 WRITE writes content cell0 (field9)=2; window60 ZERO0 is also eligible because its write-target old P0=0 is in delta (field2), but writes P0=0 as a no-op; actual relation_changes only field9",
+      "offered": [
+        [
+          48,
+          "WRITE"
+        ],
+        [
+          60,
+          "ZERO0"
+        ]
+      ],
+      "relation_changes": [
+        [
+          [
+            1,
+            9
+          ],
+          0,
+          2
+        ]
+      ],
+      "status": "COMMIT",
+      "step": 3,
+      "tick": 2
     }
   ],
+  "fixed_rom_sha256": {
+    "artifacts/D09_I08_ORIGIN144/unified/candidate/D04_MICROPROGRAM_CONTRACT.json": "10c07c4bf98bc32165f97db5b9d0e94d84ef0ee5fcda4a402f4812da34a12d4d",
+    "design/D04_SHA48_MICROPROGRAM.json": "bb536f149291990824f22defcac6333af5b151636073141d8ef1e3155037b27f"
+  },
   "history_rows": [
     [
       0,
@@ -703,14 +1387,24 @@
   "initial_historyworld_digest": "90ad894e91a0ef1e62846f0f0965277bd69cf05fce766fdcb15f5ea954305996",
   "initial_world_digest": "c90d8dbe5c093a624ffc2c5f414484a7b542b6927c3002123556851f4f19c29f",
   "kernel_unchanged": true,
-  "old_f_preservation": {
-    "existing_verify_single_engine_suite_not_rerun_here": true,
-    "kernel_unchanged": true,
-    "no_new_fields_or_opcodes": true,
-    "note": "candidate is a legal U1-R seed/program configuration using frozen kernel; all existing machine laws/ports unchanged"
+  "observer": "u1r.observe.observe_history",
+  "observer_noninterference": {
+    "expected_after_each_step_equal": true,
+    "expected_final_equal": true,
+    "method": "paired u1r.step vs u1r.advance_state from same initial seed for 3 steps",
+    "no_extra_state_mutation": true,
+    "required": true,
+    "transition_calls": 3
   },
+  "old_regression": {
+    "kernel_unchanged": true,
+    "status": "PENDING_ACTUAL_RERUN_AFTER_D_AND_USER_AUTHORIZATION; no pass claim here",
+    "verify_single_engine_suite_rerun_by_this_artifact": false
+  },
+  "paired_unobserved_entry": "u1r.advance_state",
   "profile": "compat",
-  "schema": "u1r-rm1-relation-material-program-prereg-v1",
+  "resources": "u1r.resources.work_cost",
+  "schema": "u1r-rm1-relation-material-program-prereg-v2",
   "seed_program": {
     "E": 1,
     "P0": 63,
@@ -771,16 +1465,39 @@
     }
   },
   "source_sha256": {
+    "__init__.py": "c359377aab7371acfc99ce37dd5cdca28d90ddfbf7d38600a543c7679633b686",
+    "observe.py": "ff3adbdb87454ca6c39cc388e3f7b37060b46d4fd0b736d73531a17118d377f4",
     "physics.py": "2814b5ae1523ec64feb053beef6c67d6b6bf9040f8ecdeda04dab9e5d999c1ca",
     "relations.py": "431f3f6e51f93496fbaab65633b286a5345ba695ee580feb408c70097df24eeb",
+    "resources.py": "64ea91b41d8c6b044f673a1301c47c1e373817f52363d9bd6e211f550929ce59",
     "state.py": "aa20dec2b941997ad3fd67b4aa14b88fe9a32c3e08f2a459c3900dd8a221e1c9",
     "transition.py": "fde052e5802c4b6ae91d1b385fe8557b4ab693182412fafac5348d9cd0f28a05"
   },
-  "status": "PREREGISTERED_NO_TRANSITION_EXECUTED_PENDING_INDEPENDENT_D",
+  "status": "PREREGISTERED_NO_TRANSITION_EXECUTED_PENDING_INDEPENDENT_D_AND_USER_AUTH",
+  "stop_conditions": [
+    "any source/ROM/prereg hash mismatch -> refuse before transition",
+    "missing/mismatched D admission or user authorization -> refuse before transition",
+    "any step status != COMMIT",
+    "any accepted_kinds/delta/offered/activation/relation_changes/accepted_writes/cost/credit mismatch with this prereg",
+    "checkpoint restore not byte-identical to in-memory HistoryWorld",
+    "u1r.step vs u1r.advance_state paired state mismatch",
+    "any control arm outcome mismatch",
+    "on failure: write FAILED result with executed=false, stop without retry/retuning"
+  ],
   "tape": [
     1114112,
     1114112,
     1114112
   ],
-  "tick": 0
+  "tick": 0,
+  "transition_call_budget": {
+    "control_initial_history_no_delta": 3,
+    "control_no_first_program_write": 3,
+    "control_step2_no_new_relation_consumption": 2,
+    "natural_step": 3,
+    "note": "Exact upper bound fixed before D admission; controls are engineering interventions, not natural lineage.",
+    "observer_paired_shadow": 3,
+    "once_only": true,
+    "total": 14
+  }
 }

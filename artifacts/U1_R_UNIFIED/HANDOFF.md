@@ -195,3 +195,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-23 A · Q-GAP13-2a 解释纠正与功能身份方向
 
 按 [解释纠正裁决](../../decisions/A_Q_GAP13_2A_INTERPRETATION_CORRECTION.md)：完整状态一步观察含 history/tick/pre_rel/offered/after/image 身份字段，不能作为有效功能等价或基础组合反证；v2 结果验证 12 个非单点对全部仅 credit 不同，原始观测字节相等，count 12480、state 1040、classes 1028 维持；记录独立 D 准入流程缺口，状态 A_EXECUTED_PENDING_INDEPENDENT_D。不扩大探针/步数；下一方向为从真实生产/消费与因果证据提取功能身份 F 数学，区分 X/E/F 三层并与 BR-W 分区数学统一；新阶段须另预注册和独立 D 准入。GAP-13 OPEN，U10/Q、GAP-12 残余及冻结 U1/L567/I08 保持，零新自然/机器运行。
+
+
+## 2026-12-23 A · 功能身份数学综合方向
+
+按 [A 综合裁决](../../decisions/A_FUNCTIONAL_IDENTITY_SYNTHESIS_DIRECTION.md)：结束完整状态一步观察分区路线（Q-GAP13-2a 仅作完整状态基线，12对仅credit差异，AUD-12限制不修补，AUD-13独立D准入缺口保持）。记录源码条件推论：旧 credit 不作为下一步预算输入，后继 credit=GRANT-cost；保留 credit 身份/审计/GRANT/Q。下一阶段以 NL54-R5B 功能签名、未来闭包定义、BR-W 组合分区、§159/§178/§180 消费证据、SR-01 旧能力反证和 U10 约束综合功能身份数学；具体命题须预注册并经独立 D 准入前，不执行新计算/机器/自然运行。GAP-13 OPEN，冻结基座与旧证据不变。

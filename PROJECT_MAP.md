@@ -253,7 +253,7 @@ U10 已实际触及该问题的反证：合法三 LIVE、全零92格、unified�
 | GAP-11 | 共同数学起点、ASM独立线及92格布局的真实发生关系 | BR-W构件及U1布局可核验；45→48→60→84→92构造理由见§2.1.1及[谱系核查](design/MINIMAL_UNIT_TO_92.md)，仅REPORTED。需补最早立项、D282 §145–149、B71–B73原始包与独立审计、B72/B74规则带及源历史提交，验证三节/七位/十一字/四位的实际选择与传递。保留不连续、非最小唯一解及非自然祖先边界；不阻断独立已证的冻结U1/D04基线。 |
 
 | GAP-12 | BR-W 最小单元内部组合/行为/程序链原件的仓库完整性 | 核心六份文档及四个源中仍存在的 regen/审计脚本已从源提交逐字节恢复到 `artifacts/MINIMAL_UNIT_COMPOSITION_RESTORE/`（SHA256/SOURCE_PINS/RESTORE 记录）；仍缺历史 `/tmp` 探针脚本（列名保留，不伪造），其余历史计数未全部独立重放。GAP-12 收窄但未完全闭合；不得把恢复文本当全部独立审计通过。 |
-| GAP-13 | BR-W 外部定义/Formation 组合能力 → U1-R 机器内生形成、消费与重组 | BR-W 组合/子令/程序组合只显示有限 Formation 能力；Q-GAP13-1（单格联合独占）固定归档0见证；Q-GAP13-2a 完整12探针一步观察覆盖1040状态得1028类（12个size2对仅credit不同；rows/material-cell不同类均0），但观察含完整状态身份，不能当有效功能等价或功能反证（[纠正](decisions/A_Q_GAP13_2A_INTERPRETATION_CORRECTION.md)）。关键缺口仍是功能身份F/实际消费数学与BR-W分区统一；GAP-13 OPEN，需新预注册及独立D准入。 |
+| GAP-13 | BR-W 外部定义/Formation 组合能力 → U1-R 机器内生形成、消费与重组 | BR-W 组合/子令/程序组合只显示有限 Formation 能力；Q-GAP13-1 固定归档0见证；Q-GAP13-2a 完整12探针一步观察覆盖1040状态得1028类，12个size2对仅credit不同，但完整状态观察含身份字段，不能当有效功能等价/功能反证（[纠正](decisions/A_Q_GAP13_2A_INTERPRETATION_CORRECTION.md)）。完整观察分区路线已结束；下一阶段以 R5B 功能签名、未来闭包、BR-W分区及§159/§178/§180消费证据综合功能身份数学，须重新预注册与独立D准入；GAP-13 OPEN。 |
 <!-- MAP_GAPS_END -->
 
 ## 7. 地图维护
@@ -272,9 +272,11 @@ v0.2 的原始读取、20段/5440行来源核验、EOF矩阵及审查范围保�
 
 2026-12-23 Q-GAP13-2a 修订以 `f2496af8` 为快照：按 AUD-01—05 分开G1/formation原生律、完整一步观测及活动/生产分类，固定归档1040状态×12探针计算，得到1028个类；完整观察含状态身份，不能作为有效功能等价或功能反证；12个size2对经v2验证仅credit不同且原始字节相等；GAP-13 OPEN，零新机器/自然拍。
 
+2026-12-23 功能身份综合裁决以 `ce3ea6f5` 为快照：结束完整状态观察分区路线，记录旧 credit 不参与下一步成本的条件推论（保留身份/GRANT/Q），转入既有 R5B/未来闭包/BR-W分区/§159/§178/§180 证据综合；新命题预注册与独立 D 准入前不执行计算，零新机器/自然拍。
+
 ## 9. 附录：可机器检查的节点和边登记
 
-<!-- MAP_META: version=0.3; status=DRAFT; owner=A; snapshot=9166f91284461f79fdd361bdf0ade9b26be0cd5e -->
+<!-- MAP_META: version=0.3; status=DRAFT; owner=A; snapshot=ce3ea6f5d25fe2cb95893f5566c5831ec711dc61 -->
 
 本地图唯一版本基线为 MAP_META 中的 snapshot（编制时的完整仓库 commit）；上文历史出处仅说明原稿来源，不参与版本判定。
 

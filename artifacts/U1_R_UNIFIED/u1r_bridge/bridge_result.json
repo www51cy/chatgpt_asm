@@ -1,0 +1,148 @@
+{
+  "archive_native_coupling_evidence": {
+    "G1": {
+      "active_gate_entries_old_ne_new": 22,
+      "active_gate_examples": [
+        {
+          "column": 82,
+          "new": 0,
+          "old": 1,
+          "slot": 1,
+          "status": "COMMIT",
+          "tick": 40967
+        },
+        {
+          "column": 82,
+          "new": 0,
+          "old": 1,
+          "slot": 1,
+          "status": "COMMIT",
+          "tick": 40967
+        },
+        {
+          "column": 66,
+          "new": 2,
+          "old": 1,
+          "slot": 1,
+          "status": "COMMIT",
+          "tick": 41062
+        }
+      ],
+      "archive_sha256": "4b938e583df5334783964badc241ccb0b234dada79842f7012c4936964fab04c",
+      "conflict_events": 33,
+      "delta_nonempty_events": 320,
+      "events": 320
+    },
+    "formation": {
+      "active_gate_entries_old_ne_new": 46,
+      "active_gate_examples": [
+        {
+          "column": 82,
+          "new": 0,
+          "old": 1,
+          "slot": 1,
+          "status": "COMMIT",
+          "tick": 40967
+        },
+        {
+          "column": 82,
+          "new": 0,
+          "old": 1,
+          "slot": 1,
+          "status": "COMMIT",
+          "tick": 40967
+        },
+        {
+          "column": 66,
+          "new": 2,
+          "old": 1,
+          "slot": 1,
+          "status": "COMMIT",
+          "tick": 41062
+        }
+      ],
+      "archive_sha256": "8c4f34afa8188087a519b03521f256d0229e9aa2889fbd1e4c39eb4d4656e2db",
+      "conflict_events": 98,
+      "delta_nonempty_events": 600,
+      "events": 600
+    }
+  },
+  "boundary": "Read-only source/archive synthesis. It identifies native U1-R primitive classes with structural analogies to MC-2, but does not prove an embedding, does not execute U1-R transitions, and does not license modifying U1-R or hardcoding MC-2 D/K. No new machine or natural run.",
+  "inputs": {
+    "archives": {
+      "G1": "4b938e583df5334783964badc241ccb0b234dada79842f7012c4936964fab04c",
+      "formation": "8c4f34afa8188087a519b03521f256d0229e9aa2889fbd1e4c39eb4d4656e2db"
+    },
+    "mc2_result_sha256": "7fac302323450332f909070bff6976eeee248124c4c3a6c3c1d545df62d50862",
+    "source_sha256": {
+      "physics.py": "2814b5ae1523ec64feb053beef6c67d6b6bf9040f8ecdeda04dab9e5d999c1ca",
+      "relations.py": "431f3f6e51f93496fbaab65633b286a5345ba695ee580feb408c70097df24eeb",
+      "state.py": "aa20dec2b941997ad3fd67b4aa14b88fe9a32c3e08f2a459c3900dd8a221e1c9",
+      "transition.py": "fde052e5802c4b6ae91d1b385fe8557b4ab693182412fafac5348d9cd0f28a05"
+    }
+  },
+  "mapping_status": [
+    {
+      "mc2": "two ternary units",
+      "status": "DOMAIN_COORDINATE_CANDIDATES_EXIST_NO_EMBEDDING_PROOF",
+      "u1r_native": "ternary content cells / control fields in slots; World/HistoryWorld"
+    },
+    {
+      "mc2": "binary input permutation rule",
+      "status": "NO_ARBITRARY_MAPPING_ESTABLISHED",
+      "u1r_native": "input_one -> fixed 1283-op widened microprogram; no arbitrary S3 primitive"
+    },
+    {
+      "mc2": "internal D joint predicate",
+      "status": "NATIVE_CONDITION_CLASS_EXISTS",
+      "u1r_native": "gate_one SHA48 trigger/condition; derive guards (active/S/child/old/p); _formation_permit; delta"
+    },
+    {
+      "mc2": "K conditional coupling",
+      "status": "NATIVE_CONDITIONAL_WRITE_CLASS_EXISTS_NO_ISOMORPHISM",
+      "u1r_native": "gate writes; derive conditional writes; _compose_derived conflict/rejection; patch no-op"
+    },
+    {
+      "mc2": "re-entry feedback",
+      "status": "NATIVE_CROSS_TICK_PRIMITIVE_EXISTS_NO_INSTANCE",
+      "u1r_native": "evolve_history rows/history=X; next delta; reads\u2229delta eligibility; accepted writes"
+    },
+    {
+      "mc2": "non-injective merge",
+      "status": "PRESENT_AS_LAW_BEHAVIOR_NOT_OPTIMIZED",
+      "u1r_native": "conflict/no-op/conditional guard writes can merge states"
+    },
+    {
+      "mc2": "old/new functional ports",
+      "status": "TEST_DOMAIN_DEFINED_CANDIDATE_NOT_IMPLEMENTED",
+      "u1r_native": "verify_single_engine + Q-GAP13-2a 1040x12 K/Y/D domain"
+    }
+  ],
+  "mc2_transition_image_check": {
+    "0": {
+      "base_image_size": 9,
+      "feedback_image_size": 9
+    },
+    "1": {
+      "base_image_size": 9,
+      "feedback_image_size": 8
+    }
+  },
+  "schema": "mc2-to-u1r-physical-bridge-v1",
+  "source_fact_lines": {
+    "physics.py:_digest,(trigger,k,v)=sha48(rows[j][M:M+48])": 99,
+    "physics.py:def gate_one": 97,
+    "physics.py:def input_one": 83,
+    "physics.py:if r[S]==3 and k>=48 and r[M+k]!=v": 102,
+    "physics.py:n=widened(r[M:M+48],token)": 85,
+    "physics.py:w={(j,M+k):v}": 101,
+    "relations.py:conflict={k for k,v in values.items() if len(v)>1}": 121,
+    "relations.py:def _compose_derived": 112,
+    "relations.py:if status==3 and p>=48 and old!=v": 57,
+    "relations.py:put(i,M+p,v)": 56,
+    "relations.py:result=patch(rows,union)": 128,
+    "transition.py:after=type(w)(b._successor(rows,GRANT-cost),X)": 128,
+    "transition.py:decision=bool(r.writes and keys)": 120,
+    "transition.py:keys=reads.intersection(delta)": 119
+  }
+}

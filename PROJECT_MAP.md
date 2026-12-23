@@ -219,6 +219,10 @@ U08 已出现反证：简单替换读写路径和仅保持原字活性可能丢�
 
 U10 已实际触及该问题的反证：合法三 LIVE、全零92格、unified、U+0000 输入产生69 offer；base45920、fixed612、compare9315，所需55847 > 固定53248，实际 CREDIT_REJECT，超过2599。去掉128/offer预留只需47015，测试阈值55846/55847分别拒绝/提交，明确隔离抽象预留边界；旧600/280/320回归保持。这否定当前费用核算的全合法域相容性，不证明固定信用下任何实际精化都不可能。A 裁决 STOP_AT_COUNTEREXAMPLE，保留完整Q、消费及独立谱系前像 OPEN，不提高GRANT、不修改公开法则、不启动自然运行。[成本结果](artifacts/U1_R_UNIFIED/FORMATION_COST_RESULT.md)、[实际JSON](artifacts/U1_R_UNIFIED/formation_cost_result.json)、[最新交接](artifacts/U1_R_UNIFIED/HANDOFF.md)。
 
+### 4.2 基础组合综合节点 S01（2026-12-23）
+
+S01 是 A 实际使用 MAP 进行回溯—综合—推演形成的 OPEN 综合节点：它把 BRW1–BRW6 的有限组合证据、NL54-R5B 的 F/S 与因果证书、未来状态闭包、§159/§178/§180 的有限生产消费证据、SR-01 旧能力损失反证和 U1-R Q-GAP13 系列局部稳定边界汇总为下一基础组合命题的约束。它不是新自然谱系，也不把 U1 历史证据直接移植为 U1-R 能力；下一命题 Q-GAP13-5 须另预注册与独立 D 准入。详见 [A 综合裁决](decisions/A_BASIS_COMPOSITION_SYNTHESIS.md)。
+
 ## 5. 当前科学位置与为何是这一步
 
 - 1–6：历史局部形成/加工/遗传/联合证据；7–8：有界因果作用及生产性复用，不能升为同一自然历史的全局因果闭合。
@@ -288,9 +292,11 @@ v0.2 的原始读取、20段/5440行来源核验、EOF矩阵及审查范围保�
 
 2026-12-23 Q-GAP13-4a 边界修正以 `4bd1899d` 为快照：脚本强制输入SHA/精确窗口/完整actual校验；材料负控、混合观察与摘要相等边界记录；局部拆解路线收口，GAP-13 OPEN，零新机器/自然拍。
 
+2026-12-23 S01 综合节点以 `b26226b1` 为快照：按 MAP 三核心回溯—综合—推演形成基础组合约束及Q-GAP13-5预注册目标，新增BRW4/BRW5/U09/U10→S01逻辑E边；未执行新计算，GAP-13 OPEN。
+
 ## 9. 附录：可机器检查的节点和边登记
 
-<!-- MAP_META: version=0.3; status=DRAFT; owner=A; snapshot=4bd1899d7522d03cbb879010cd2f0874bc64ef10 -->
+<!-- MAP_META: version=0.3; status=DRAFT; owner=A; snapshot=b26226b108e6f98325a0998ef2872047f1d938d1 -->
 
 本地图唯一版本基线为 MAP_META 中的 snapshot（编制时的完整仓库 commit）；上文历史出处仅说明原稿来源，不参与版本判定。
 
@@ -348,6 +354,7 @@ v0.2 的原始读取、20段/5440行来源核验、EOF矩阵及审查范围保�
 | U08 | 保旧功能并公平竞争 | 真实首填丢失反证 | 三类替换拒绝；工程回归保留 | OPEN | DOCUMENTED | [closure](artifacts/U1_R_UNIFIED/CLOSURE_RESULT.md) |
 | U09 | 形成资格与竞争先行 | 真实丢失前像 | D限定工程PASS，非自然谱系 | ACCEPTED_LIMITED | DOCUMENTED | [D独立审计](science/U1_R_UNIFIED/FORMATION_AUDIT.md) |
 | U10 | 真实形成资格能否在固定合法控制与资源下成立？ | U09保37增2限定工程PASS，费用抽象且非独立谱系 | 69 offer需求55847>53248，CREDIT_REJECT；本次尝试停止；完整微动作/Q、独立前像OPEN；保留当前坐标，不授权执行 | IN_PROGRESS | DOCUMENTED | [成本反证](artifacts/U1_R_UNIFIED/FORMATION_COST_RESULT.md)、[CURRENT](CURRENT.md) |
+| S01 | 如何把既有最小单元组合能力、功能身份、历史消费证据与 U1-R 物理统一为可实现的基础组合约束？ | H01/BRW1–BRW6、U09/U10、SR-01、Q-GAP13-1—4a、NL54-R5B、未来闭包、§159/§178/§180 | 已综合能力K/Y/D、历史贡献S+Cert_h、L0—L3与当前U1-R合成边界；需新版本化候选与Q-GAP13-5预注册，尚未证明新机制形成或递归；GAP-13 OPEN | OPEN | DOCUMENTED | [综合裁决](decisions/A_BASIS_COMPOSITION_SYNTHESIS.md) |
 <!-- MAP_NODES_END -->
 
 <!-- MAP_EDGES_BEGIN -->
@@ -438,4 +445,8 @@ v0.2 的原始读取、20段/5440行来源核验、EOF矩阵及审查范围保�
 | U08 | U09 | I | 丢失三首填真实前像用于形成资格构造 | [形成结果](artifacts/U1_R_UNIFIED/FORMATION_RESULT.md) |
 | D04 | U09 | E | 完整物理约束 | [D独立审计](science/U1_R_UNIFIED/FORMATION_AUDIT.md) |
 | U09 | U10 | D | 保37增2但128/offer为抽象费用、完整Q和独立前像未闭合；D限工程PASS，仅允许精化 | [独立D](science/U1_R_UNIFIED/FORMATION_AUDIT.md) |
+| BRW4 | S01 | E | 任务诱导组合的有限能力约束进入基础组合综合问题 | [综合裁决](decisions/A_BASIS_COMPOSITION_SYNTHESIS.md) |
+| BRW5 | S01 | E | 2-node任务能力边界与不可解结构约束进入基础组合综合问题 | [综合裁决](decisions/A_BASIS_COMPOSITION_SYNTHESIS.md) |
+| U09 | S01 | E | 形成资格、真实前像与D限定工程证据需要统一功能身份与构造约束 | [综合裁决](decisions/A_BASIS_COMPOSITION_SYNTHESIS.md) |
+| U10 | S01 | E | 固定资源/Q反证与已有局部机制证据要求新候选具体预注册 | [综合裁决](decisions/A_BASIS_COMPOSITION_SYNTHESIS.md) |
 <!-- MAP_EDGES_END -->

@@ -245,3 +245,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-23 A · Q-GAP13-4a AUD-46—50 最终收口
 
 按 [A 裁决](../../decisions/A_Q_GAP13_4A_AUD46_50_CLOSURE.md)：脚本输入SHA改为读取前校验、actual臂完整原生event canonical比对（含顺序/重复）与after摘要校验、schema升v2；统计结果不变，旧42条首填/指针/供值结论保持有限局部意义；combo/all仅摘要/状态摘要相等非完整字节/功能等价，材料剥离为负控；AUD-50独立D缺口保留。正式收口Q-GAP13-4a及同类局部拆解路线，不再扩搜或修已关闭验证器；下一阶段须提出能指导基础机器构造的数学/版本化候选（综合R5B/F/S、未来闭包、BR-W、§159/178/180与U10），预注册+D准入前不执行新计算。GAP-13 OPEN，冻结U1/L567/I08/入口/GRANT/旧证据不变，零新自然运行。
+
+
+## 2026-12-23 A · MAP 三核心基础组合综合与 S01
+
+按 [综合裁决](../../decisions/A_BASIS_COMPOSITION_SYNTHESIS.md)：实际使用 MAP 回溯BRW1–6/R5B/F/S/未来闭包/§159/178/180/SR-01/Q-GAP13系列，综合为K/Y/D能力签名、S+Cert_h历史贡献、L0—L3组合来源和U1-R合成边界约束；提出Q-GAP13-5下一版本化命题但未预注册具体实例/未授权执行。MAP 新增 S01 OPEN 节点及 BRW4/BRW5/U09/U10→S01 E 边，当前坐标保持U10，GAP-13 OPEN，零新机器/自然运行，冻结基座/入口/GRANT/旧证据不变。

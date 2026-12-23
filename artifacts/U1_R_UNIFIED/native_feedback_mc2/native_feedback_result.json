@@ -1,0 +1,1205 @@
+{
+  "boundary": "Finite 9-state mathematical model with fixed MC-1 canonical strong cells; only length-4 port preservation checked, no U1-R implementation, no resource/cost model, no claim of general native composition, recursive accumulation, natural selection, or open evolution. D feedback is a specific constructed law, not a universal mechanism imposed on U1-R.",
+  "checks": {
+    "D_feedback_affects_future_state": true,
+    "D_reentry_loop": true,
+    "external_decoder_drives_transition": false,
+    "joint_state_consumed_by_transition": true,
+    "new_port_T8_preserved_joint_decoder": true,
+    "no_extra_state_added": true,
+    "old_port_T1_preserved_h1_exact": true
+  },
+  "feedback_actions_from_D": [
+    {
+      "base_next": [
+        2,
+        2
+      ],
+      "coupling_changed_next": false,
+      "feedback_next": [
+        2,
+        2
+      ],
+      "input": 0
+    },
+    {
+      "base_next": [
+        0,
+        2
+      ],
+      "coupling_changed_next": true,
+      "feedback_next": [
+        0,
+        0
+      ],
+      "input": 1
+    }
+  ],
+  "inputs": {
+    "canonical_c1": [
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        1,
+        2,
+        0
+      ]
+    ],
+    "canonical_c2": [
+      [
+        1,
+        2,
+        0
+      ],
+      [
+        0,
+        2,
+        1
+      ]
+    ],
+    "coupling_K": {
+      "0,0": "0,2",
+      "0,2": "0,0"
+    },
+    "joint_condition_D": [
+      2,
+      1
+    ]
+  },
+  "law": "for input u: t=(C1_u(h1),C2_u(h2)); if (h1,h2)==(2,1) then t=K(t) where K swaps (0,0)<->(0,2); next_state=t. D is evaluated inside transition; no external decoder feeds state.",
+  "length4_validation": {
+    "new_T8_decoder_consistent": true,
+    "old_T1_satisfied": 16,
+    "rows": [
+      {
+        "base_state": "0,1",
+        "feedback_state": "0,1",
+        "feedback_trace": [
+          {
+            "D_consumed": false,
+            "from": [
+              0,
+              0
+            ],
+            "to": [
+              0,
+              1
+            ],
+            "u": 0
+          },
+          {
+            "D_consumed": false,
+            "from": [
+              0,
+              1
+            ],
+            "to": [
+              0,
+              2
+            ],
+            "u": 0
+          },
+          {
+            "D_consumed": false,
+            "from": [
+              0,
+              2
+            ],
+            "to": [
+              0,
+              0
+            ],
+            "u": 0
+          },
+          {
+            "D_consumed": false,
+            "from": [
+              0,
+              0
+            ],
+            "to": [
+              0,
+              1
+            ],
+            "u": 0
+          }
+        ],
+        "new_T8_answer": 0,
+        "new_port_decoded": 0,
+        "old_T1_answer": 0,
+        "old_port_h1": 0,
+        "state_changed": false,
+        "word": "0000"
+      },
+      {
+        "base_state": "1,0",
+        "feedback_state": "1,0",
+        "feedback_trace": [
+          {
+            "D_consumed": false,
+            "from": [
+              0,
+              0
+            ],
+            "to": [
+              0,
+              1
+            ],
+            "u": 0
+          },
+          {
+            "D_consumed": false,
+            "from": [
+              0,
+              1
+            ],
+            "to": [
+              0,
+              2
+            ],
+            "u": 0
+          },
+          {
+            "D_consumed": false,
+            "from": [
+              0,
+              2
+            ],
+            "to": [
+              0,
+              0
+            ],
+            "u": 0
+          },
+          {
+            "D_consumed": false,
+            "from": [
+              0,
+              0
+            ],
+            "to": [
+              1,
+              0
+            ],
+            "u": 1
+          }
+        ],
+        "new_T8_answer": 0,
+        "new_port_decoded": 0,
+        "old_T1_answer": 1,
+        "old_port_h1": 1,
+        "state_changed": false,
+        "word": "0001"
+      },
+      {
+        "base_state": "1,2",
+        "feedback_state": "1,2",
+        "feedback_trace": [
+          {
+            "D_consumed": false,
+            "from": [
+              0,
+              0
+            ],
+            "to": [
+              0,
+              1
+            ],
+            "u": 0
+          },
+          {
+            "D_consumed": false,
+            "from": [
+              0,
+              1
+            ],
+            "to": [
+              0,
+              2
+            ],
+            "u": 0
+          },
+          {
+            "D_consumed": false,
+            "from": [
+              0,
+              2
+            ],
+            "to": [
+              1,
+              1
+            ],
+            "u": 1
+          },
+          {
+            "D_consumed": false,
+            "from": [
+              1,
+              1
+            ],
+            "to": [
+              1,
+              2
+            ],
+            "u": 0
+          }
+        ],
+        "new_T8_answer": 0,
+        "new_port_decoded": 0,
+        "old_T1_answer": 1,
+        "old_port_h1": 1,
+        "state_changed": false,
+        "word": "0010"
+      },
+      {
+        "base_state": "2,2",
+        "feedback_state": "2,2",
+        "feedback_trace": [
+          {
+            "D_consumed": false,
+            "from": [
+              0,
+              0
+            ],
+            "to": [
+              0,
+              1
+            ],
+            "u": 0
+          },
+          {
+            "D_consumed": false,
+            "from": [
+              0,
+              1
+            ],
+            "to": [
+              0,
+              2
+            ],
+            "u": 0
+          },
+          {
+            "D_consumed": false,
+            "from": [
+              0,
+              2
+            ],
+            "to": [
+              1,
+              1
+            ],
+            "u": 1
+          },
+          {
+            "D_consumed": false,
+            "from": [
+              1,
+              1
+            ],
+            "to": [
+              2,
+              2
+            ],
+            "u": 1
+          }
+        ],
+        "new_T8_answer": 0,
+        "new_port_decoded": 0,
+        "old_T1_answer": 2,
+        "old_port_h1": 2,
+        "state_changed": false,
+        "word": "0011"
+      },
+      {
+        "base_state": "1,1",
+        "feedback_state": "1,1",
+        "feedback_trace": [
+          {
+            "D_consumed": false,
+            "from": [
+              0,
+              0
+            ],
+            "to": [
+              0,
+              1
+            ],
+            "u": 0
+          },
+          {
+            "D_consumed": false,
+            "from": [
+              0,
+              1
+            ],
+            "to": [
+              1,
+              2
+            ],
+            "u": 1
+          },
+          {
+            "D_consumed": false,
+            "from": [
+              1,
+              2
+            ],
+            "to": [
+              1,
+              0
+            ],
+            "u": 0
+          },
+          {
+            "D_consumed": false,
+            "from": [
+              1,
+              0
+            ],
+            "to": [
+              1,
+              1
+            ],
+            "u": 0
+          }
+        ],
+        "new_T8_answer": 0,
+        "new_port_decoded": 0,
+        "old_T1_answer": 1,
+        "old_port_h1": 1,
+        "state_changed": false,
+        "word": "0100"
+      },
+      {
+        "base_state": "2,0",
+        "feedback_state": "2,0",
+        "feedback_trace": [
+          {
+            "D_consumed": false,
+            "from": [
+              0,
+              0
+            ],
+            "to": [
+              0,
+              1
+            ],
+            "u": 0
+          },
+          {
+            "D_consumed": false,
+            "from": [
+              0,
+              1
+            ],
+            "to": [
+              1,
+              2
+            ],
+            "u": 1
+          },
+          {
+            "D_consumed": false,
+            "from": [
+              1,
+              2
+            ],
+            "to": [
+              1,
+              0
+            ],
+            "u": 0
+          },
+          {
+            "D_consumed": false,
+            "from": [
+              1,
+              0
+            ],
+            "to": [
+              2,
+              0
+            ],
+            "u": 1
+          }
+        ],
+        "new_T8_answer": 0,
+        "new_port_decoded": 0,
+        "old_T1_answer": 2,
+        "old_port_h1": 2,
+        "state_changed": false,
+        "word": "0101"
+      },
+      {
+        "base_state": "2,2",
+        "feedback_state": "2,2",
+        "feedback_trace": [
+          {
+            "D_consumed": false,
+            "from": [
+              0,
+              0
+            ],
+            "to": [
+              0,
+              1
+            ],
+            "u": 0
+          },
+          {
+            "D_consumed": false,
+            "from": [
+              0,
+              1
+            ],
+            "to": [
+              1,
+              2
+            ],
+            "u": 1
+          },
+          {
+            "D_consumed": false,
+            "from": [
+              1,
+              2
+            ],
+            "to": [
+              2,
+              1
+            ],
+            "u": 1
+          },
+          {
+            "D_consumed": true,
+            "from": [
+              2,
+              1
+            ],
+            "to": [
+              2,
+              2
+            ],
+            "u": 0
+          }
+        ],
+        "new_T8_answer": 0,
+        "new_port_decoded": 0,
+        "old_T1_answer": 2,
+        "old_port_h1": 2,
+        "state_changed": false,
+        "word": "0110"
+      },
+      {
+        "base_state": "0,2",
+        "feedback_state": "0,0",
+        "feedback_trace": [
+          {
+            "D_consumed": false,
+            "from": [
+              0,
+              0
+            ],
+            "to": [
+              0,
+              1
+            ],
+            "u": 0
+          },
+          {
+            "D_consumed": false,
+            "from": [
+              0,
+              1
+            ],
+            "to": [
+              1,
+              2
+            ],
+            "u": 1
+          },
+          {
+            "D_consumed": false,
+            "from": [
+              1,
+              2
+            ],
+            "to": [
+              2,
+              1
+            ],
+            "u": 1
+          },
+          {
+            "D_consumed": true,
+            "from": [
+              2,
+              1
+            ],
+            "to": [
+              0,
+              0
+            ],
+            "u": 1
+          }
+        ],
+        "new_T8_answer": 0,
+        "new_port_decoded": 0,
+        "old_T1_answer": 0,
+        "old_port_h1": 0,
+        "state_changed": true,
+        "word": "0111"
+      },
+      {
+        "base_state": "1,0",
+        "feedback_state": "1,0",
+        "feedback_trace": [
+          {
+            "D_consumed": false,
+            "from": [
+              0,
+              0
+            ],
+            "to": [
+              1,
+              0
+            ],
+            "u": 1
+          },
+          {
+            "D_consumed": false,
+            "from": [
+              1,
+              0
+            ],
+            "to": [
+              1,
+              1
+            ],
+            "u": 0
+          },
+          {
+            "D_consumed": false,
+            "from": [
+              1,
+              1
+            ],
+            "to": [
+              1,
+              2
+            ],
+            "u": 0
+          },
+          {
+            "D_consumed": false,
+            "from": [
+              1,
+              2
+            ],
+            "to": [
+              1,
+              0
+            ],
+            "u": 0
+          }
+        ],
+        "new_T8_answer": 0,
+        "new_port_decoded": 0,
+        "old_T1_answer": 1,
+        "old_port_h1": 1,
+        "state_changed": false,
+        "word": "1000"
+      },
+      {
+        "base_state": "2,1",
+        "feedback_state": "2,1",
+        "feedback_trace": [
+          {
+            "D_consumed": false,
+            "from": [
+              0,
+              0
+            ],
+            "to": [
+              1,
+              0
+            ],
+            "u": 1
+          },
+          {
+            "D_consumed": false,
+            "from": [
+              1,
+              0
+            ],
+            "to": [
+              1,
+              1
+            ],
+            "u": 0
+          },
+          {
+            "D_consumed": false,
+            "from": [
+              1,
+              1
+            ],
+            "to": [
+              1,
+              2
+            ],
+            "u": 0
+          },
+          {
+            "D_consumed": false,
+            "from": [
+              1,
+              2
+            ],
+            "to": [
+              2,
+              1
+            ],
+            "u": 1
+          }
+        ],
+        "new_T8_answer": 1,
+        "new_port_decoded": 1,
+        "old_T1_answer": 2,
+        "old_port_h1": 2,
+        "state_changed": false,
+        "word": "1001"
+      },
+      {
+        "base_state": "2,0",
+        "feedback_state": "2,0",
+        "feedback_trace": [
+          {
+            "D_consumed": false,
+            "from": [
+              0,
+              0
+            ],
+            "to": [
+              1,
+              0
+            ],
+            "u": 1
+          },
+          {
+            "D_consumed": false,
+            "from": [
+              1,
+              0
+            ],
+            "to": [
+              1,
+              1
+            ],
+            "u": 0
+          },
+          {
+            "D_consumed": false,
+            "from": [
+              1,
+              1
+            ],
+            "to": [
+              2,
+              2
+            ],
+            "u": 1
+          },
+          {
+            "D_consumed": false,
+            "from": [
+              2,
+              2
+            ],
+            "to": [
+              2,
+              0
+            ],
+            "u": 0
+          }
+        ],
+        "new_T8_answer": 0,
+        "new_port_decoded": 0,
+        "old_T1_answer": 2,
+        "old_port_h1": 2,
+        "state_changed": false,
+        "word": "1010"
+      },
+      {
+        "base_state": "0,1",
+        "feedback_state": "0,1",
+        "feedback_trace": [
+          {
+            "D_consumed": false,
+            "from": [
+              0,
+              0
+            ],
+            "to": [
+              1,
+              0
+            ],
+            "u": 1
+          },
+          {
+            "D_consumed": false,
+            "from": [
+              1,
+              0
+            ],
+            "to": [
+              1,
+              1
+            ],
+            "u": 0
+          },
+          {
+            "D_consumed": false,
+            "from": [
+              1,
+              1
+            ],
+            "to": [
+              2,
+              2
+            ],
+            "u": 1
+          },
+          {
+            "D_consumed": false,
+            "from": [
+              2,
+              2
+            ],
+            "to": [
+              0,
+              1
+            ],
+            "u": 1
+          }
+        ],
+        "new_T8_answer": 0,
+        "new_port_decoded": 0,
+        "old_T1_answer": 0,
+        "old_port_h1": 0,
+        "state_changed": false,
+        "word": "1011"
+      },
+      {
+        "base_state": "2,2",
+        "feedback_state": "2,2",
+        "feedback_trace": [
+          {
+            "D_consumed": false,
+            "from": [
+              0,
+              0
+            ],
+            "to": [
+              1,
+              0
+            ],
+            "u": 1
+          },
+          {
+            "D_consumed": false,
+            "from": [
+              1,
+              0
+            ],
+            "to": [
+              2,
+              0
+            ],
+            "u": 1
+          },
+          {
+            "D_consumed": false,
+            "from": [
+              2,
+              0
+            ],
+            "to": [
+              2,
+              1
+            ],
+            "u": 0
+          },
+          {
+            "D_consumed": true,
+            "from": [
+              2,
+              1
+            ],
+            "to": [
+              2,
+              2
+            ],
+            "u": 0
+          }
+        ],
+        "new_T8_answer": 0,
+        "new_port_decoded": 0,
+        "old_T1_answer": 2,
+        "old_port_h1": 2,
+        "state_changed": false,
+        "word": "1100"
+      },
+      {
+        "base_state": "0,2",
+        "feedback_state": "0,0",
+        "feedback_trace": [
+          {
+            "D_consumed": false,
+            "from": [
+              0,
+              0
+            ],
+            "to": [
+              1,
+              0
+            ],
+            "u": 1
+          },
+          {
+            "D_consumed": false,
+            "from": [
+              1,
+              0
+            ],
+            "to": [
+              2,
+              0
+            ],
+            "u": 1
+          },
+          {
+            "D_consumed": false,
+            "from": [
+              2,
+              0
+            ],
+            "to": [
+              2,
+              1
+            ],
+            "u": 0
+          },
+          {
+            "D_consumed": true,
+            "from": [
+              2,
+              1
+            ],
+            "to": [
+              0,
+              0
+            ],
+            "u": 1
+          }
+        ],
+        "new_T8_answer": 0,
+        "new_port_decoded": 0,
+        "old_T1_answer": 0,
+        "old_port_h1": 0,
+        "state_changed": true,
+        "word": "1101"
+      },
+      {
+        "base_state": "0,1",
+        "feedback_state": "0,1",
+        "feedback_trace": [
+          {
+            "D_consumed": false,
+            "from": [
+              0,
+              0
+            ],
+            "to": [
+              1,
+              0
+            ],
+            "u": 1
+          },
+          {
+            "D_consumed": false,
+            "from": [
+              1,
+              0
+            ],
+            "to": [
+              2,
+              0
+            ],
+            "u": 1
+          },
+          {
+            "D_consumed": false,
+            "from": [
+              2,
+              0
+            ],
+            "to": [
+              0,
+              0
+            ],
+            "u": 1
+          },
+          {
+            "D_consumed": false,
+            "from": [
+              0,
+              0
+            ],
+            "to": [
+              0,
+              1
+            ],
+            "u": 0
+          }
+        ],
+        "new_T8_answer": 0,
+        "new_port_decoded": 0,
+        "old_T1_answer": 0,
+        "old_port_h1": 0,
+        "state_changed": false,
+        "word": "1110"
+      },
+      {
+        "base_state": "1,0",
+        "feedback_state": "1,0",
+        "feedback_trace": [
+          {
+            "D_consumed": false,
+            "from": [
+              0,
+              0
+            ],
+            "to": [
+              1,
+              0
+            ],
+            "u": 1
+          },
+          {
+            "D_consumed": false,
+            "from": [
+              1,
+              0
+            ],
+            "to": [
+              2,
+              0
+            ],
+            "u": 1
+          },
+          {
+            "D_consumed": false,
+            "from": [
+              2,
+              0
+            ],
+            "to": [
+              0,
+              0
+            ],
+            "u": 1
+          },
+          {
+            "D_consumed": false,
+            "from": [
+              0,
+              0
+            ],
+            "to": [
+              1,
+              0
+            ],
+            "u": 1
+          }
+        ],
+        "new_T8_answer": 0,
+        "new_port_decoded": 0,
+        "old_T1_answer": 1,
+        "old_port_h1": 1,
+        "state_changed": false,
+        "word": "1111"
+      }
+    ],
+    "state_changed_count": 2,
+    "state_changed_words": [
+      "0111",
+      "1101"
+    ],
+    "words": 16
+  },
+  "reentry": {
+    "D_count_one_loop": 1,
+    "D_count_two_loops": 2,
+    "D_to_D_loop_word": "1011",
+    "loop_returns_to_D": true,
+    "loop_trace": [
+      {
+        "D_before": true,
+        "from": [
+          2,
+          1
+        ],
+        "to": [
+          0,
+          0
+        ],
+        "u": 1
+      },
+      {
+        "D_before": false,
+        "from": [
+          0,
+          0
+        ],
+        "to": [
+          0,
+          1
+        ],
+        "u": 0
+      },
+      {
+        "D_before": false,
+        "from": [
+          0,
+          1
+        ],
+        "to": [
+          1,
+          2
+        ],
+        "u": 1
+      },
+      {
+        "D_before": false,
+        "from": [
+          1,
+          2
+        ],
+        "to": [
+          2,
+          1
+        ],
+        "u": 1
+      }
+    ],
+    "start_0111_base_state": [
+      0,
+      2
+    ],
+    "start_0111_feedback_state": [
+      0,
+      0
+    ],
+    "start_0111_trace": [
+      {
+        "D_consumed": false,
+        "from": [
+          0,
+          0
+        ],
+        "to": [
+          0,
+          1
+        ],
+        "u": 0
+      },
+      {
+        "D_consumed": false,
+        "from": [
+          0,
+          1
+        ],
+        "to": [
+          1,
+          2
+        ],
+        "u": 1
+      },
+      {
+        "D_consumed": false,
+        "from": [
+          1,
+          2
+        ],
+        "to": [
+          2,
+          1
+        ],
+        "u": 1
+      },
+      {
+        "D_consumed": true,
+        "from": [
+          2,
+          1
+        ],
+        "to": [
+          0,
+          0
+        ],
+        "u": 1
+      }
+    ]
+  },
+  "schema": "mc2-native-feedback-construction-v1",
+  "scope": "finite mathematical construction; no U1-R source change, no machine/natural run",
+  "state_space": {
+    "base_reachable": 9,
+    "extra_state_added": 0,
+    "feedback_reachable": 9,
+    "states": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "total_product_states": 9
+  }
+}

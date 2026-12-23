@@ -186,6 +186,10 @@ def main(outdir):
             "total_pairs": len(CELLS) ** 2,
             "feasible_for_new_task": len(new_pairs),
             "pairs_with_old_capable_component": len(old_capable_pairs),
+            "feasible_rule_pairs": [[list(map(list, c1)), list(map(list, c2))]
+                                     for c1, c2 in new_pairs],
+            "old_capable_rule_pairs": [[list(map(list, c1)), list(map(list, c2))]
+                                        for c1, c2 in old_capable_pairs],
             "canonical_pair": {
                 "c1": list(map(list, c1)),
                 "c2": list(map(list, c2)),

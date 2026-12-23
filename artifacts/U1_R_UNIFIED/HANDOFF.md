@@ -250,3 +250,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-23 A · MAP 三核心基础组合综合与 S01
 
 按 [综合裁决](../../decisions/A_BASIS_COMPOSITION_SYNTHESIS.md)：实际使用 MAP 回溯BRW1–6/R5B/F/S/未来闭包/§159/178/180/SR-01/Q-GAP13系列，综合为K/Y/D能力签名、S+Cert_h历史贡献、L0—L3组合来源和U1-R合成边界约束；提出Q-GAP13-5下一版本化命题但未预注册具体实例/未授权执行。MAP 新增 S01 OPEN 节点及 BRW4/BRW5/U09/U10→S01 E 边，当前坐标保持U10，GAP-13 OPEN，零新机器/自然运行，冻结基座/入口/GRANT/旧证据不变。
+
+
+## 2026-12-23 A · S01 综合证据索引补全与反重复
+
+按 [A 修正裁决](../../decisions/A_MAP_S01_EVIDENCE_CORRECTION.md)：S01节点/§4.2补 R5B/未来闭包/§159/§178/§180/Q-GAP13-4a 证据链接并压缩重复叙述；不新增节点/边/规则；S01 OPEN、坐标 U10、Q-GAP13-5 候选保持；综合不证明 MAP 推理有效或新机制；零新自然运行，冻结基座/入口/GRANT/旧证据不变。

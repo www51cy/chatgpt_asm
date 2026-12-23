@@ -300,3 +300,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-23 A · Q-GAP13-5 基础组合综合与 P1 预注册
 
 [综合与预注册](../../decisions/A_Q_GAP13_5_BASE_COMBINATION_SYNTHESIS_PREREG.md)、[MAP S01](../../PROJECT_MAP.md)。接受 AUD-83—87 边界并停止归档审计/验证器循环（不改验证器、不重跑；已有 actual/单/整组后继均 COMMIT 64/64；3输出差中仅1首填终值差，另2为38233路径差收敛同值1；18/18完整后继摘要差≠局部事件差/终值差/功能差；互补性采用support family/最小支持核心，允许互补核心+冗余成员）。综合F1（`_compose_derived`单步并集不产新值）、F2（后继条件须经合法态/history delta/实际输出）、C0—C3/A_Q、替代供值/互补核心/资源固定边界、未来闭包/历史路径/终值/功能分离；仍无功能互补核心/旧F保持/C3证明。提出具体P1命题（待独立D准入、未执行）：固定背景/formation种子`s1=721a...`/`s0=1350...`（6137，G_p三关系写0:4=1；首填[1,4,1] vs [1,4,0]），W=固定12-token长度2域144词，保留profile/rows/history/tick/credit，重设tape/cursor，H=2拍，显式K/Y/D端口，逐臂合法/观察非干扰/摘要/负控/停止。P1只是具体命题，不是版本化候选或构造完成；不授权新计算/机器/自然运行。MAP S01加入F1/F2/support family/P1且snapshot=5118874c，无新节点/边；坐标U10，GAP-13 OPEN，冻结基座/入口/GRANT/旧证据不变，独立D待审。
+
+
+## 2026-12-23 A · Q-GAP13-5 AUD-88—93 与 BC-1 构造约束
+
+[AUD-88—93 裁决](../../decisions/A_Q_GAP13_5_BASE_COMBINATION_CONSTRUCTION.md)、[P1状态更正](../../decisions/A_Q_GAP13_5_BASE_COMBINATION_SYNTHESIS_PREREG.md)、[MAP S01](../../PROJECT_MAP.md)。修正：support family 成员为 K∈S_f(R)，非法子集单列不作阴性；F1仅逐字段值域不排除整体组合创新；F2条件性历史路径；P1因种子多字段差异不能隔离首填因果，暂停撤回其首填因果/功能增量/基础构造申请（不申请D执行，仅档案级有限行为可区分构想）。新增F3源码级：同 offered/activated/context 下accepted集合若union writes、合法状态、status/credit相同，则后继完整HistoryWorld状态相同；cost仅依赖offered/compare、accepted列表仅进观察不反馈，故当前U1-R擦除accepted身份/多重性（18 keep-one同状态见证）。提出BC-1基础组合构造设计约束（未实现未运行）：同一U1-R谱系版本化、旧F/K/Y/D保持、持久支持/组织状态可恢复且计成本、固定任务特异最小支持核心|K|≥2、资源/Q/检查点/观察/停止及禁止预装目标。AUD-93：P1不再主线；后续在独立D/工程审查下把BC-1具体化为版本化候选设计与有限W/K/Y互补核心测试，不沿首填局部链后追。MAP S01更新且snapshot=b9dbdc52，无新节点/边；坐标U10，GAP-13 OPEN，冻结基座/入口/GRANT/旧证据不变，零新机器/自然运行，独立D待审。

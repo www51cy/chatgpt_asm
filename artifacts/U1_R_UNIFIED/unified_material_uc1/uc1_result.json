@@ -1,6 +1,7 @@
 {
-  "boundary": "Finite 27-state (26 reachable) unified material/relation model; no extra relation bit, no new unit layers, fixed pair/c3 rules. Relation source/target/formation condition remain designer-specified; this is not autonomous structure formation, U1-R mapping, resource/Q/checkpoint implementation, natural mechanism, or recursive accumulation.",
+  "boundary": "Finite 27-state (26 reachable) unified material/relation model with the lossless CF-1 encoding D1={0:1,1:2,2:1}, exact on the 26-state reachable domain; no extra relation bit, no new unit layers, fixed pair/c3 rules. Relation source/target/condition remain designer-specified; this is not autonomous structure formation, U1-R mapping, resource/Q/checkpoint implementation, natural mechanism, or recursive accumulation.",
   "checks": {
+    "lossless_CF1_conjugacy": true,
     "material_consumed_on_second_D": true,
     "no_external_decoder": true,
     "no_separate_relation_bit": true,
@@ -9,7 +10,8 @@
     "pair_projection_independent_of_h3": true,
     "pair_projection_transitions_checked": 52,
     "prearmed_vs_natural_order_difference": true,
-    "unified_saturating_law": true
+    "third_D_flips_back_like_CF1": true,
+    "unified_lossless_law": true
   },
   "inputs": {
     "D_state": [
@@ -45,11 +47,12 @@
     }
   },
   "law": {
+    "equivalence_to_CF1": "E(h3,r)=h3+r on CF1 reachable domain; E(F_CF1(s,u)) = F_UC(E(s),u) verified for all CF1 reachable states x inputs",
     "external_decoder_writes_state": false,
     "extra_relation_state_bit": false,
-    "material_relation_unification": "0=no relation material; 1=formed/ready; 2=consumed/advanced; same h3 cell and same saturating law for both material and relation status",
+    "material_relation_unification": "0=no relation material; 1=formed/ready; 2=consumed/advanced; same h3 cell and same lossless map for both material and relation status",
     "state": "(h1,h2,h3), h3 in {0,1,2} is a material trit",
-    "transition": "pair'=MC2(pair,u); d=[pair'==(2,1)]; h3'=min(2,h3+d)"
+    "transition": "pair'=MC2(pair,u); d=[pair'==(2,1)]; h3'=h3 if d=0 else D1[h3] with D1={0:1,1:2,2:1}"
   },
   "length4_validation": {
     "h3_1_words": [
@@ -231,9 +234,12 @@
       "110000"
     ]
   },
-  "schema": "unified-material-uc1-v1",
+  "schema": "unified-material-uc1-v2-lossless",
   "scope": "finite mathematical construction; no U1-R source change, no machine/natural run",
   "states": {
+    "cf1_conjugacy_checks": 52,
+    "cf1_natural_reachable": 26,
+    "encoded_cf1_state_set_equals_uc_reach": true,
     "natural_reachable": 26,
     "natural_state_list": [
       [
@@ -368,8 +374,8 @@
       ]
     ],
     "no_update_reachable": 9,
-    "prearmed_h3_1_reachable": 17,
-    "preconsumed_h3_2_reachable": 9,
+    "prearmed_h3_1_reachable": 18,
+    "preconsumed_h3_2_reachable": 18,
     "product_states": 27
   },
   "witnesses": {
@@ -530,6 +536,159 @@
             2,
             1,
             2
+          ],
+          "u": 0
+        }
+      ]
+    },
+    "natural_011000000": {
+      "state": [
+        2,
+        1,
+        1
+      ],
+      "trace": [
+        {
+          "D": 0,
+          "consumed_1_to_2": false,
+          "formed_0_to_1": false,
+          "from": [
+            0,
+            0,
+            0
+          ],
+          "to": [
+            0,
+            1,
+            0
+          ],
+          "u": 0
+        },
+        {
+          "D": 0,
+          "consumed_1_to_2": false,
+          "formed_0_to_1": false,
+          "from": [
+            0,
+            1,
+            0
+          ],
+          "to": [
+            1,
+            2,
+            0
+          ],
+          "u": 1
+        },
+        {
+          "D": 1,
+          "consumed_1_to_2": false,
+          "formed_0_to_1": true,
+          "from": [
+            1,
+            2,
+            0
+          ],
+          "to": [
+            2,
+            1,
+            1
+          ],
+          "u": 1
+        },
+        {
+          "D": 0,
+          "consumed_1_to_2": false,
+          "formed_0_to_1": false,
+          "from": [
+            2,
+            1,
+            1
+          ],
+          "to": [
+            2,
+            2,
+            1
+          ],
+          "u": 0
+        },
+        {
+          "D": 0,
+          "consumed_1_to_2": false,
+          "formed_0_to_1": false,
+          "from": [
+            2,
+            2,
+            1
+          ],
+          "to": [
+            2,
+            0,
+            1
+          ],
+          "u": 0
+        },
+        {
+          "D": 1,
+          "consumed_1_to_2": true,
+          "formed_0_to_1": false,
+          "from": [
+            2,
+            0,
+            1
+          ],
+          "to": [
+            2,
+            1,
+            2
+          ],
+          "u": 0
+        },
+        {
+          "D": 0,
+          "consumed_1_to_2": false,
+          "formed_0_to_1": false,
+          "from": [
+            2,
+            1,
+            2
+          ],
+          "to": [
+            2,
+            2,
+            2
+          ],
+          "u": 0
+        },
+        {
+          "D": 0,
+          "consumed_1_to_2": false,
+          "formed_0_to_1": false,
+          "from": [
+            2,
+            2,
+            2
+          ],
+          "to": [
+            2,
+            0,
+            2
+          ],
+          "u": 0
+        },
+        {
+          "D": 1,
+          "consumed_1_to_2": false,
+          "formed_0_to_1": false,
+          "from": [
+            2,
+            0,
+            2
+          ],
+          "to": [
+            2,
+            1,
+            1
           ],
           "u": 0
         }
@@ -700,7 +859,7 @@
     "preconsumed_h3_2_011": [
       2,
       1,
-      2
+      1
     ]
   }
 }

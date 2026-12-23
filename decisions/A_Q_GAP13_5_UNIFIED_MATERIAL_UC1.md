@@ -1,5 +1,8 @@
 # A · Q-GAP13-5 UC-1：关系与材料共用同一三元状态的统一构造
 
+
+> **更正（2026-12-23，AUD-130—134 后）**：原 UC-1 的饱和更新 `min(2,h3+d)` 被独立复算反证为丢失 CF-1 重复翻转能力；已改为损失编码 \(D_1=\{0	o1,1	o2,2	o1\}\)（\(E(h_3,r)=h_3+r\)），新结果与等价证明见 [无损编码修正](A_Q_GAP13_5_UC1_LOSSLESS_AND_U1R_TRANSFER.md)。原文保留供追溯。
+
 - 角色：A（科研经理）；基线 HEAD：`37262af021a3c4c7d270e5376b5dff65c921db9c`。
 - 输入：AUD-124—129；[UC-1 结果](../artifacts/U1_R_UNIFIED/unified_material_uc1/RESULT.md)、[JSON](../artifacts/U1_R_UNIFIED/unified_material_uc1/uc1_result.json)、[脚本](../artifacts/U1_R_UNIFIED/unified_material_uc1/construct_unified_material.py)；CF-1 对照/计数修正。
 - 边界：有限数学构造与穷举验证；不改 U1-R 源码、不建并行当前机器、不运行新机器/自然；不是 U1-R 候选或 D 验收。P1 保持撤回。

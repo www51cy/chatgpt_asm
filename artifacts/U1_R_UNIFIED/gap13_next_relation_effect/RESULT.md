@@ -36,3 +36,10 @@
 - 对照同时撤除了所有上一拍关系写入并保持 history=pre_rel，没有分离单一关系或资源/Q 各臂的完整贡献；不是完整整机因果证书。
 - 不将 176/800 数量解释为独立机制数或比例效应；存在窗口重叠/统一状态复用，只按归档事件对计。
 - 不继续扩大同类窗口搜索；不改变冲突规则/显式组织 ID/冻结物理。GAP-13 OPEN，结果待独立 D 复核；下一方向须预先定义可行为核验的“关系形成条件/后继消费”命题并预注册。
+
+
+## 2026-12-23 v2 修订：生产差异与首填见证
+
+- 结果 JSON schema 升为 `gap13-next-relation-effect-v2`；`diffs` 现在保存 `firstfill/relation_changes/allocation/seal/released/status` 的实际与对照完整值，`control_error=0`、`control_errors=[]` 显式记录并在非零时失败。
+- `firstfill_witnesses` 保存全部 14 条首填改变事件完整局部见证（G1 5、formation 9；actual-only 9、control-only 3、值不同 2），细节见 [FIRSTFILL_WITNESSES.md](FIRSTFILL_WITNESSES.md)。
+- 原有 800 对、176 offered/161 activated/149 accepted/14 firstfill 等统计不变；仍为固定归档单步局部证据，非机制形成/旧功能保持/持久组织/自然证据。结果待独立 D 复核；冻结基座与公开入口不变。

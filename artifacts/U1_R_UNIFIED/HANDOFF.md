@@ -225,3 +225,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-23 A · Q-GAP13-4 固定归档下一关系效应与上一轮勘误
 
 [Q-GAP13-4 裁决](../../decisions/A_Q_GAP13_4_NEXT_RELATION_EFFECT.md)：固定 G1/formation 120窗口、800相邻事件对；以保留 t 后 history/profile/tick/tape/cursor/credit 仅回置 base rows=pre_rel 的对照执行同下一 token：下一拍 offered 关系集合改变 176/800（G1 58、formation 118），activated 161/800、accepted149/800、relation_changes126/800、firstfill14/800；说明上一拍加工结果改变下一拍关系形成/激活集合。同步修正 AUD-29/30/32/33：2246 G1/formation两见证局部效果/冲突/accepted一致，是同一模式（两模式三次记录），PARENT所有权冲突非基础组合律直接错误；修正RESULT“没有重做”为修正后重跑统计不变及残缺路径。仅为固定归档单步局部条件证据，不升C1/旧功能保持/持久组织/递归/自然；GAP-13 OPEN，待独立D，零新机器/自然运行，冻结基座不变。
+
+
+## 2026-12-23 A · Q-GAP13-4 v2 与 14 首填见证
+
+按 [A 裁决](../../decisions/A_Q_GAP13_4_WITNESS_COLLECTION.md)：脚本补生产字段实际/对照差异、显式 `control_error=0`（非零即失败）和14条首填完整见证；800对/176 offered/161 activated/149 accepted/14 firstfill统计保持；14条分布G1 5/formation9，actual-only9、control-only3、值不同2；见 [FIRSTFILL_WITNESSES.md](../../artifacts/U1_R_UNIFIED/gap13_next_relation_effect/FIRSTFILL_WITNESSES.md)。仍为固定归档单步局部证据，A探索性实算待独立D；下一步只用这14条定集做预注册因果链，不扩大搜索，不改物理/入口/GRANT/冻结基座，零新自然运行。

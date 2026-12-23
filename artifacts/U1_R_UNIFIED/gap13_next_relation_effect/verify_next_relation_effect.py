@@ -55,7 +55,10 @@ def check_replay_event(ev, ref):
 
 def scan(label, groups, trial):
     stats = collections.Counter()
+    stats["control_error"] = 0
     changed = []
+    firstfill_witnesses = []
+    control_errors = []
     for window_key, rs in groups.items():
         stats["windows"] += 1
         w = vst.root(rs)
@@ -83,6 +86,8 @@ def scan(label, groups, trial):
                 cf = observe_history(cfw, after_cf, tail_cf)
             except Exception as exc:  # record control failure explicitly
                 stats["control_error"] += 1
+                control_errors.append({"window_key": list(window_key), "tick": events[idx + 1]["tick"],
+                                       "error": type(exc).__name__ + ": " + str(exc)})
                 continue
             diffs = {}
             for field in ("offered", "activated", "accepted"):
@@ -94,13 +99,29 @@ def scan(label, groups, trial):
             for field in ("status", "firstfill", "relation_changes", "allocation", "seal", "released"):
                 if st.enc(actual[field]) != st.enc(cf[field]):
                     stats[field + "_changed"] += 1
-                    if field == "status":
-                        diffs[field] = [actual[field], cf[field]]
+                    diffs[field] = {"actual": actual[field], "control": cf[field]}
             if diffs:
-                changed.append({"window_key": list(window_key), "tick": actual["tick"],
-                                "actual_before": actual["before"], "control_fields": sorted(diffs),
-                                "diffs": diffs})
-    return dict(stats), changed
+                record = {"window_key": list(window_key), "tick": actual["tick"],
+                          "actual_before": actual["before"], "control_before": cfw.digest(),
+                          "control_fields": sorted(diffs), "diffs": diffs}
+                changed.append(record)
+                if "firstfill" in diffs:
+                    prev = events[idx]
+                    firstfill_witnesses.append({
+                        "label": label,
+                        "window_key": list(window_key),
+                        "previous_tick": prev["tick"],
+                        "next_tick": actual["tick"],
+                        "actual_before": actual["before"],
+                        "control_before": cfw.digest(),
+                        "previous_accepted": prev["accepted"],
+                        "previous_relation_changes": prev["relation_changes"],
+                        "next_actual_firstfill": actual["firstfill"],
+                        "next_control_firstfill": cf["firstfill"],
+                        "control_fields": sorted(diffs),
+                        "diffs": diffs,
+                    })
+    return dict(stats), changed, firstfill_witnesses, control_errors
 
 
 def main(out):
@@ -110,18 +131,23 @@ def main(out):
         raise SystemExit("input SHA mismatch")
     g1, _, _ = vst.archive("G1")
     formation, _, _ = vst.formation_groups()
-    g_stats, g_changed = scan("G1", g1, False)
-    f_stats, f_changed = scan("formation", formation, True)
+    g_stats, g_changed, g_ff, g_err = scan("G1", g1, False)
+    f_stats, f_changed, f_ff, f_err = scan("formation", formation, True)
     total = collections.Counter()
     total.update(g_stats); total.update(f_stats)
+    if total.get("control_error", 0) != 0:
+        raise SystemExit(f"control_error nonzero: {g_err + f_err}")
     result = {
-        "schema": "gap13-next-relation-effect-v1",
+        "schema": "gap13-next-relation-effect-v2",
         "inputs": {"G1_gzip_sha256": g1_sha, "formation_gzip_sha256": f_sha},
         "G1": g_stats,
         "formation": f_stats,
         "total": dict(total),
         "outcome": "PRIOR_COMPOSITION_RESULT_CHANGES_NEXT_RELATION_SETS" if total.get("offered_changed", 0) or total.get("activated_changed", 0) else "NO_NEXT_RELATION_SET_CHANGE",
         "changed_events": g_changed + f_changed,
+        "firstfill_witnesses": g_ff + f_ff,
+        "control_errors": g_err + f_err,
+        "control_error": total.get("control_error", 0),
         "boundary": ("Fixed G1/formation archives only; same archived token and native law; counterfactual strips accepted relation writes at t while preserving history=X and other post-t fields. "
                      "Shows prior result is a condition for next relation derivation/activation; not persistent organization, not C1, not natural/new-machine evidence."),
     }

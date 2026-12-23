@@ -9,6 +9,9 @@ allocation, seal, released); D is composition status. No new machine/natural
 run. This is a bounded search, not a proof of non-existence of all possible
 organization definitions.
 """
+if not __debug__:
+    raise RuntimeError("acceptance requires enabled assertions; do not use -O")
+
 import collections
 import gzip
 import hashlib
@@ -58,7 +61,7 @@ def outcome(X, rows, status):
     return K, Y, status
 
 
-def scan(label, groups, trial, stats):
+def scan(label, groups, trial, stats, loss_witnesses):
     for _k in ("windows", "events", "multi_actor_events", "pair_checked",
                "pair_status_differs_both", "pair_joint_only_k", "pair_joint_only_y",
                "pair_joint_only_any", "pair_preserves_both_singles", "pair_loses_some_single",
@@ -93,9 +96,9 @@ def scan(label, groups, trial, stats):
                 a, b = actors
                 OA = tuple(r for r in O if r.actor == a)
                 OB = tuple(r for r in O if r.actor == b)
-                outA, _, _, _ = comp(OA)
-                outB, _, _, _ = comp(OB)
-                outAB, rowsAB, _, _ = comp(O)
+                outA, rowsA, accA, confA = comp(OA)
+                outB, rowsB, accB, confB = comp(OB)
+                outAB, rowsAB, accAB, confAB = comp(O)
                 # Full archived event must match the native two-actor composition.
                 actual_changes = {(item[0][0], item[0][1], item[2])
                                   for item in ref.get("relation_changes", [])}
@@ -127,6 +130,21 @@ def scan(label, groups, trial, stats):
                     stats["pair_preserves_both_singles"] += 1
                 else:
                     stats["pair_loses_some_single"] += 1
+                    missing = (effectsA | effectsB) - effectsAB
+                    loss_witnesses.append({
+                        "label": label,
+                        "window_key": list(key),
+                        "tick": ref["tick"],
+                        "actors": [a, b],
+                        "status_single": [outA[2], outB[2]],
+                        "status_pair": outAB[2],
+                        "missing_effects": sorted([list(x) for x in missing], key=lambda x: json.dumps(x, sort_keys=True)),
+                        "single_A_effects": sorted([list(x) for x in effectsA], key=lambda x: json.dumps(x, sort_keys=True)),
+                        "single_B_effects": sorted([list(x) for x in effectsB], key=lambda x: json.dumps(x, sort_keys=True)),
+                        "pair_effects": sorted([list(x) for x in effectsAB], key=lambda x: json.dumps(x, sort_keys=True)),
+                        "conflict_pair": [list(x) for x in confAB],
+                        "accepted_pair": [[r.actor, r.address, r.kind] for r in accAB],
+                    })
             if trial:
                 after, *trace = tr.evolve_history(w, formation_trial=True)
             else:
@@ -143,8 +161,9 @@ def main(out):
     f, _, _ = vst.formation_groups()
     s_g = collections.Counter()
     s_f = collections.Counter()
-    scan("G1", g, False, s_g)
-    scan("formation", f, True, s_f)
+    loss_witnesses = []
+    scan("G1", g, False, s_g, loss_witnesses)
+    scan("formation", f, True, s_f, loss_witnesses)
     s_g = dict(s_g); s_f = dict(s_f)
     total = collections.Counter()
     total.update(s_g); total.update(s_f)
@@ -154,11 +173,13 @@ def main(out):
         "G1": s_g,
         "formation": s_f,
         "total": dict(total),
-        "outcome": "NO_JOINT_ONLY_K_Y_IN_ARCHIVED_TWO_ACTOR_EVENTS" if total["pair_joint_only_any"] == 0 else "CANDIDATES_FOUND",
+        "outcome": "NO_JOINT_ONLY_K_Y_ELEMENT_ELEMENTWISE_ONLY" if total["pair_joint_only_any"] == 0 else "ELEMENTWISE_CANDIDATES_FOUND",
+        "functional_c1_tested": False,
+        "loss_witnesses": loss_witnesses,
         "boundary": ("Fixed G1/formation archives only; per-actor activated relation sets as components; "
                      "native _compose_derived as r; K=changed fields, Y=firstfill/allocation/seal/released, D=status. "
                      "No persistent component identity exists in archive schema; no new machine/natural run; "
-                     "negative does not rule out other definitions or future versioned candidates."),
+                     "elementwise K/Y absence does not test C1 overall functional novelty; negative does not rule out other definitions or future versioned candidates."),
     }
     pathlib.Path(out).write_text(json.dumps(result, sort_keys=True, indent=2) + "\n")
     print(json.dumps(result, sort_keys=True, indent=2))

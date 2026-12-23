@@ -215,3 +215,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-23 A · Q-GAP13-3a 固定归档组件组合搜索
 
 按 [Q-GAP13-3a 裁决](../../decisions/A_Q_GAP13_3A_ARCHIVE_COMPONENT_SEARCH.md) 与 [结果](../../artifacts/U1_R_UNIFIED/gap13_composition_l3/RESULT.md)：固定 G1/formation 归档 920 事件重放精确，92 个两 actor 事件/组件对、联合独有 K/Y 均为0，保留两单效果89、丢失一侧3、status同时异于两单0；现有归档无持久 relation/组织身份，L2/L3 组织再入无对象可核。GAP-13 OPEN，不重复同一搜索/改定义追阳性；下一版本化组织表示与预注册待独立D准入。零新机器/自然运行，冻结基座/公开入口/GRANT/旧证据不变。
+
+
+## 2026-12-23 A · Q-GAP13-3a 范围修正与 3 损失事件见证
+
+按 [AUD-22—28 修正裁决](../../decisions/A_Q_GAP13_3A_CORRECTION_AND_NEXT_GATE.md)：元素级 K/Y 并集检验不是 C1 整体功能新增性测试（`functional_c1_tested=false`）；无持久组织 ID 不等于无隐含组织；89 保持仅为当拍合成元素包含，非旧功能/整机因果；脚本加 `__debug__` guard；3 个损失事件完整见证（G1 tick2246 conflict [2,6]；formation tick2246 [2,6]；formation tick2242 [0,4],[1,9],[2,6]，均丢 allocation slot2 等）归档于 component_search_result.json `loss_witnesses`；预注册与独立 D 流程缺口记录。暂停同类元素搜索、暂不建显式组织 ID；下一方向围绕加工结果到后继加工关系形成条件，须可行为核验表示/预注册+D 准入。GAP-13 OPEN，零新机器/自然运行，冻结 U1/L567/I08/入口/GRANT/旧证据不变。

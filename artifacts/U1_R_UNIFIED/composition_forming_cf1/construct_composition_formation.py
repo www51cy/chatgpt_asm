@@ -56,10 +56,12 @@ def cf1_step(state, u):
 
 
 def no_form_step(state, u):
-    """Control: relation is never written; pair and h3 unchanged (r=0)."""
+    """Control (AUD-126): keep original route law; only disable r formation."""
     h1, h2, h3, r = state
     np = pair_step((h1, h2), u)
-    return (np[0], np[1], h3, 0), int(np == D_STATE), 0
+    d = int(np == D_STATE)
+    route = int(bool(r) and d)
+    return (np[0], np[1], C3[route][h3], r), d, route
 
 
 def run(state, word, step):
@@ -151,7 +153,8 @@ def main(outdir):
     assert nf_011000 == (2, 1, 0, 0)
     assert nat_011 == (2, 1, 0, 1)       # edge formed at final tick, no same-tick route
     assert pre_011 == (2, 1, 1, 1)       # pre-existing edge routes on first D
-    # first route occurrences over all words length<=8
+    # route counts over all words length<=8 (AUD-127: report all, not stop at first length)
+    route_counts = {}
     first_route = []
     for L in range(1, 9):
         hits = []
@@ -163,9 +166,9 @@ def main(outdir):
                 routed += route
             if routed:
                 hits.append(w)
-        if hits:
+        route_counts[str(L)] = len(hits)
+        if first_route == [] and hits:
             first_route = hits
-            break
     assert set(first_route) == {"011000", "110000"}
 
     result = {
@@ -183,6 +186,7 @@ def main(outdir):
             "product_states": 54,
             "natural_reachable": len(reach_nat),
             "no_form_reachable": len(reach_noform),
+            "control_is_no_write_keep_route_law": True,
             "preformed_edge_reachable": len(reach_preformed),
             "natural_state_list": [list(x) for x in reach_nat],
         },
@@ -200,7 +204,9 @@ def main(outdir):
             "natural_011000": {"state": list(nat_011000), "trace": nat_trace},
             "no_form_011000": {"state": list(nf_011000), "trace": nf_trace},
             "preformed_edge_011": {"state": list(pre_011), "trace": pre_trace},
-            "first_route_words_length_le_8": first_route,
+            "first_route_length": 6,
+            "shortest_route_words": first_route,
+            "route_word_counts_by_length_1_to_8": route_counts,
         },
         "checks": {
             "old_T1_T8_preserved_16_of_16": True,

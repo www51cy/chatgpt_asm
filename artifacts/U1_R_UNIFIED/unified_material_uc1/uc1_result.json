@@ -1,0 +1,706 @@
+{
+  "boundary": "Finite 27-state (26 reachable) unified material/relation model; no extra relation bit, no new unit layers, fixed pair/c3 rules. Relation source/target/formation condition remain designer-specified; this is not autonomous structure formation, U1-R mapping, resource/Q/checkpoint implementation, natural mechanism, or recursive accumulation.",
+  "checks": {
+    "material_consumed_on_second_D": true,
+    "no_external_decoder": true,
+    "no_separate_relation_bit": true,
+    "no_update_control_zero_effect": true,
+    "old_T1_T8_preserved_16_of_16": true,
+    "pair_projection_independent_of_h3": true,
+    "pair_projection_transitions_checked": 52,
+    "prearmed_vs_natural_order_difference": true,
+    "unified_saturating_law": true
+  },
+  "inputs": {
+    "D_state": [
+      2,
+      1
+    ],
+    "mc2_json_sha256_verified_before_read": "7fac302323450332f909070bff6976eeee248124c4c3a6c3c1d545df62d50862",
+    "units": {
+      "c1": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          0
+        ]
+      ],
+      "c2": [
+        [
+          1,
+          2,
+          0
+        ],
+        [
+          0,
+          2,
+          1
+        ]
+      ]
+    }
+  },
+  "law": {
+    "external_decoder_writes_state": false,
+    "extra_relation_state_bit": false,
+    "material_relation_unification": "0=no relation material; 1=formed/ready; 2=consumed/advanced; same h3 cell and same saturating law for both material and relation status",
+    "state": "(h1,h2,h3), h3 in {0,1,2} is a material trit",
+    "transition": "pair'=MC2(pair,u); d=[pair'==(2,1)]; h3'=min(2,h3+d)"
+  },
+  "length4_validation": {
+    "h3_1_words": [
+      "0110",
+      "0111",
+      "1001",
+      "1100",
+      "1101"
+    ],
+    "h3_2_words": [],
+    "no_update_h3_nonzero": [],
+    "old_T1_ok": 16,
+    "old_T8_decoder_ok": 16,
+    "rows": [
+      {
+        "h3": 0,
+        "no_update_h3": 0,
+        "old_T1": 0,
+        "old_T8": 0,
+        "pair": "0,1",
+        "word": "0000"
+      },
+      {
+        "h3": 0,
+        "no_update_h3": 0,
+        "old_T1": 1,
+        "old_T8": 0,
+        "pair": "1,0",
+        "word": "0001"
+      },
+      {
+        "h3": 0,
+        "no_update_h3": 0,
+        "old_T1": 1,
+        "old_T8": 0,
+        "pair": "1,2",
+        "word": "0010"
+      },
+      {
+        "h3": 0,
+        "no_update_h3": 0,
+        "old_T1": 2,
+        "old_T8": 0,
+        "pair": "2,2",
+        "word": "0011"
+      },
+      {
+        "h3": 0,
+        "no_update_h3": 0,
+        "old_T1": 1,
+        "old_T8": 0,
+        "pair": "1,1",
+        "word": "0100"
+      },
+      {
+        "h3": 0,
+        "no_update_h3": 0,
+        "old_T1": 2,
+        "old_T8": 0,
+        "pair": "2,0",
+        "word": "0101"
+      },
+      {
+        "h3": 1,
+        "no_update_h3": 0,
+        "old_T1": 2,
+        "old_T8": 0,
+        "pair": "2,2",
+        "word": "0110"
+      },
+      {
+        "h3": 1,
+        "no_update_h3": 0,
+        "old_T1": 0,
+        "old_T8": 0,
+        "pair": "0,0",
+        "word": "0111"
+      },
+      {
+        "h3": 0,
+        "no_update_h3": 0,
+        "old_T1": 1,
+        "old_T8": 0,
+        "pair": "1,0",
+        "word": "1000"
+      },
+      {
+        "h3": 1,
+        "no_update_h3": 0,
+        "old_T1": 2,
+        "old_T8": 1,
+        "pair": "2,1",
+        "word": "1001"
+      },
+      {
+        "h3": 0,
+        "no_update_h3": 0,
+        "old_T1": 2,
+        "old_T8": 0,
+        "pair": "2,0",
+        "word": "1010"
+      },
+      {
+        "h3": 0,
+        "no_update_h3": 0,
+        "old_T1": 0,
+        "old_T8": 0,
+        "pair": "0,1",
+        "word": "1011"
+      },
+      {
+        "h3": 1,
+        "no_update_h3": 0,
+        "old_T1": 2,
+        "old_T8": 0,
+        "pair": "2,2",
+        "word": "1100"
+      },
+      {
+        "h3": 1,
+        "no_update_h3": 0,
+        "old_T1": 0,
+        "old_T8": 0,
+        "pair": "0,0",
+        "word": "1101"
+      },
+      {
+        "h3": 0,
+        "no_update_h3": 0,
+        "old_T1": 0,
+        "old_T8": 0,
+        "pair": "0,1",
+        "word": "1110"
+      },
+      {
+        "h3": 0,
+        "no_update_h3": 0,
+        "old_T1": 1,
+        "old_T8": 0,
+        "pair": "1,0",
+        "word": "1111"
+      }
+    ],
+    "t8_decoder": {
+      "0,0": 0,
+      "0,1": 0,
+      "1,0": 0,
+      "1,1": 0,
+      "1,2": 0,
+      "2,0": 0,
+      "2,1": 1,
+      "2,2": 0
+    }
+  },
+  "length_formation_consumption_counts_1_to_8": {
+    "consumed_words": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 2,
+      "7": 11,
+      "8": 30
+    },
+    "formed_words": {
+      "1": 0,
+      "2": 0,
+      "3": 2,
+      "4": 5,
+      "5": 13,
+      "6": 34,
+      "7": 74,
+      "8": 164
+    },
+    "shortest_consumption_length": 6,
+    "shortest_consumption_words": [
+      "011000",
+      "110000"
+    ]
+  },
+  "schema": "unified-material-uc1-v1",
+  "scope": "finite mathematical construction; no U1-R source change, no machine/natural run",
+  "states": {
+    "natural_reachable": 26,
+    "natural_state_list": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        2,
+        0
+      ],
+      [
+        0,
+        2,
+        1
+      ],
+      [
+        0,
+        2,
+        2
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        2
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        2
+      ],
+      [
+        1,
+        2,
+        0
+      ],
+      [
+        1,
+        2,
+        1
+      ],
+      [
+        1,
+        2,
+        2
+      ],
+      [
+        2,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        2
+      ],
+      [
+        2,
+        1,
+        1
+      ],
+      [
+        2,
+        1,
+        2
+      ],
+      [
+        2,
+        2,
+        0
+      ],
+      [
+        2,
+        2,
+        1
+      ],
+      [
+        2,
+        2,
+        2
+      ]
+    ],
+    "no_update_reachable": 9,
+    "prearmed_h3_1_reachable": 17,
+    "preconsumed_h3_2_reachable": 9,
+    "product_states": 27
+  },
+  "witnesses": {
+    "natural_011": {
+      "state": [
+        2,
+        1,
+        1
+      ],
+      "trace": [
+        {
+          "D": 0,
+          "consumed_1_to_2": false,
+          "formed_0_to_1": false,
+          "from": [
+            0,
+            0,
+            0
+          ],
+          "to": [
+            0,
+            1,
+            0
+          ],
+          "u": 0
+        },
+        {
+          "D": 0,
+          "consumed_1_to_2": false,
+          "formed_0_to_1": false,
+          "from": [
+            0,
+            1,
+            0
+          ],
+          "to": [
+            1,
+            2,
+            0
+          ],
+          "u": 1
+        },
+        {
+          "D": 1,
+          "consumed_1_to_2": false,
+          "formed_0_to_1": true,
+          "from": [
+            1,
+            2,
+            0
+          ],
+          "to": [
+            2,
+            1,
+            1
+          ],
+          "u": 1
+        }
+      ]
+    },
+    "natural_011000": {
+      "state": [
+        2,
+        1,
+        2
+      ],
+      "trace": [
+        {
+          "D": 0,
+          "consumed_1_to_2": false,
+          "formed_0_to_1": false,
+          "from": [
+            0,
+            0,
+            0
+          ],
+          "to": [
+            0,
+            1,
+            0
+          ],
+          "u": 0
+        },
+        {
+          "D": 0,
+          "consumed_1_to_2": false,
+          "formed_0_to_1": false,
+          "from": [
+            0,
+            1,
+            0
+          ],
+          "to": [
+            1,
+            2,
+            0
+          ],
+          "u": 1
+        },
+        {
+          "D": 1,
+          "consumed_1_to_2": false,
+          "formed_0_to_1": true,
+          "from": [
+            1,
+            2,
+            0
+          ],
+          "to": [
+            2,
+            1,
+            1
+          ],
+          "u": 1
+        },
+        {
+          "D": 0,
+          "consumed_1_to_2": false,
+          "formed_0_to_1": false,
+          "from": [
+            2,
+            1,
+            1
+          ],
+          "to": [
+            2,
+            2,
+            1
+          ],
+          "u": 0
+        },
+        {
+          "D": 0,
+          "consumed_1_to_2": false,
+          "formed_0_to_1": false,
+          "from": [
+            2,
+            2,
+            1
+          ],
+          "to": [
+            2,
+            0,
+            1
+          ],
+          "u": 0
+        },
+        {
+          "D": 1,
+          "consumed_1_to_2": true,
+          "formed_0_to_1": false,
+          "from": [
+            2,
+            0,
+            1
+          ],
+          "to": [
+            2,
+            1,
+            2
+          ],
+          "u": 0
+        }
+      ]
+    },
+    "no_update_011000": {
+      "state": [
+        2,
+        1,
+        0
+      ],
+      "trace": [
+        {
+          "D": 0,
+          "consumed_1_to_2": false,
+          "formed_0_to_1": false,
+          "from": [
+            0,
+            0,
+            0
+          ],
+          "to": [
+            0,
+            1,
+            0
+          ],
+          "u": 0
+        },
+        {
+          "D": 0,
+          "consumed_1_to_2": false,
+          "formed_0_to_1": false,
+          "from": [
+            0,
+            1,
+            0
+          ],
+          "to": [
+            1,
+            2,
+            0
+          ],
+          "u": 1
+        },
+        {
+          "D": 1,
+          "consumed_1_to_2": false,
+          "formed_0_to_1": false,
+          "from": [
+            1,
+            2,
+            0
+          ],
+          "to": [
+            2,
+            1,
+            0
+          ],
+          "u": 1
+        },
+        {
+          "D": 0,
+          "consumed_1_to_2": false,
+          "formed_0_to_1": false,
+          "from": [
+            2,
+            1,
+            0
+          ],
+          "to": [
+            2,
+            2,
+            0
+          ],
+          "u": 0
+        },
+        {
+          "D": 0,
+          "consumed_1_to_2": false,
+          "formed_0_to_1": false,
+          "from": [
+            2,
+            2,
+            0
+          ],
+          "to": [
+            2,
+            0,
+            0
+          ],
+          "u": 0
+        },
+        {
+          "D": 1,
+          "consumed_1_to_2": false,
+          "formed_0_to_1": false,
+          "from": [
+            2,
+            0,
+            0
+          ],
+          "to": [
+            2,
+            1,
+            0
+          ],
+          "u": 0
+        }
+      ]
+    },
+    "prearmed_h3_1_011": {
+      "state": [
+        2,
+        1,
+        2
+      ],
+      "trace": [
+        {
+          "D": 0,
+          "consumed_1_to_2": false,
+          "formed_0_to_1": false,
+          "from": [
+            0,
+            0,
+            1
+          ],
+          "to": [
+            0,
+            1,
+            1
+          ],
+          "u": 0
+        },
+        {
+          "D": 0,
+          "consumed_1_to_2": false,
+          "formed_0_to_1": false,
+          "from": [
+            0,
+            1,
+            1
+          ],
+          "to": [
+            1,
+            2,
+            1
+          ],
+          "u": 1
+        },
+        {
+          "D": 1,
+          "consumed_1_to_2": true,
+          "formed_0_to_1": false,
+          "from": [
+            1,
+            2,
+            1
+          ],
+          "to": [
+            2,
+            1,
+            2
+          ],
+          "u": 1
+        }
+      ]
+    },
+    "preconsumed_h3_2_011": [
+      2,
+      1,
+      2
+    ]
+  }
+}

@@ -244,6 +244,7 @@
   "schema": "composition-forming-cf1-v1",
   "scope": "finite mathematical construction; no U1-R source change, no machine/natural run",
   "states": {
+    "control_is_no_write_keep_route_law": true,
     "natural_reachable": 26,
     "natural_state_list": [
       [
@@ -409,10 +410,7 @@
   },
   "transition_law": "pair'=MC2(pair,u); d=[pair'==D]; route=r_old & d; h3'=C3[route](h3); r'=r_old | d",
   "witnesses": {
-    "first_route_words_length_le_8": [
-      "011000",
-      "110000"
-    ],
+    "first_route_length": 6,
     "natural_011": {
       "state": [
         2,
@@ -758,6 +756,20 @@
           "u": 1
         }
       ]
-    }
+    },
+    "route_word_counts_by_length_1_to_8": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 2,
+      "7": 11,
+      "8": 30
+    },
+    "shortest_route_words": [
+      "011000",
+      "110000"
+    ]
   }
 }

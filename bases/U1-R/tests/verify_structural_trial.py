@@ -89,12 +89,19 @@ def main(out):
                 b_after, b_event = ref_step(bw, trial)
                 c_after, c_event = cand_step(cw, trial)
                 cr_after, cr_event = cand_step(cw, trial, True)
+                assert set(b_event) <= set(ref)
+                assert st.enc(b_event) == st.enc({k: ref[k] for k in b_event})
+                assert c_after == cr_after
                 assert st.enc(c_event) == st.enc(cr_event)
                 assert u1r.World.restore(c_after.checkpoint()) == c_after
+                assert u1r.World.restore(cr_after.checkpoint()) == cr_after
                 bs |= sig(b_event); cs |= sig(c_event)
+                checks['baseline_archive_exact'] += 1
                 checks['candidate_ticks'] += 1
+                checks['candidate_reverse_state_equal'] += 1
                 checks['candidate_reverse_equal'] += 1
                 checks['candidate_restore'] += 1
+                checks['candidate_reverse_restore'] += 1
                 if st.enc(c_event) != st.enc(b_event):
                     neq += 1
                     if first is None:
@@ -162,7 +169,7 @@ def main(out):
     status = 'REJECTED_OLD_CAPABILITY_LOSS' if base_lost else (
         'EQUIVALENCE_ONLY' if not any(v['different_event_ticks'] for v in totals.values()) else 'STRUCTURAL_DIFF')
     result = {
-        'schema': 'u1r-structural-trial-v2',
+        'schema': 'u1r-structural-trial-v3',
         'candidate': stc.VERSION,
         'status': status,
         'checks': dict(checks),

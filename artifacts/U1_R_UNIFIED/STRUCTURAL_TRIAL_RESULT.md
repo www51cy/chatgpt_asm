@@ -17,14 +17,15 @@
 
 ## 实际计算
 
-- `python3 -B -I bases/U1-R/tests/verify_structural_trial.py artifacts/U1_R_UNIFIED/structural_trial_result.json`：exit 0；结果 JSON schema `u1r-structural-trial-v2`。
+- `python3 -B -I bases/U1-R/tests/verify_structural_trial.py artifacts/U1_R_UNIFIED/structural_trial_result.json`：exit 0；结果 JSON schema `u1r-structural-trial-v3`。
 - 基线 law 与公开 `physics.widened` 随机 256 例逐值一致；候选 law 在同一批样本中有 113/256 例与基线不同（显示 law 变体确实生效）。
-- 固定 G1 40×8 默认窗口：baseline 首填签名 19、candidate 3、kept 1、lost 18、gained 2；不同事件拍 285/320；各窗口终态 LIVE 合计 10→10。
-- 固定 formation 窗口（screen+holdout，600 事件）：归档事件为 `formation_trial=True` 参考流（含 128/offer 信用预留与 formation permit），该参考 baseline 首填签名 39、candidate 14、kept 12、lost 27、gained 2；不同事件拍 520/600；各窗口终态 LIVE 合计 23→23。同一批根另以公开普通 `u1r.step` 计算公布口径基线为 37，对应 candidate 14 的 kept 11/lost 26/gained 3；两种口径不能混称同一个基线。
+- 固定 G1 40×8 默认窗口：baseline 首填签名 19、candidate 3、kept 1、lost 18、gained 2；不同事件窗口步 285/320；各窗口终态 LIVE 合计 10→10。
+- 固定 formation 窗口（screen+holdout，600 事件）：归档事件为 `formation_trial=True` 参考流（含 128/offer 信用预留与 formation permit），该参考 baseline 首填签名 39、candidate 14、kept 12、lost 27、gained 2；不同事件窗口步 520/600；各窗口终态 LIVE 合计 23→23。同一批根另以公开普通 `u1r.step` 计算公布口径基线为 37，对应 candidate 14 的 kept 11/lost 26/gained 3；两种口径不能混称同一个基线。
 - 总（按窗口累计的窗口内唯一签名实例）：旧首填签名实例 58，kept 13，lost 45，gained 4；920 拍去重并集为 baseline 24、candidate 11、kept 10、lost 14、gained 1（default 去重 11→2，kept1/lost10/gained1；formation 去重 24→11，kept10/lost14/gained1）。窗口累计数含 compat/unified 等共享的同一物理签名，不表示 58 个不同物理签名。
-- 候选事件正逆一致与完整 checkpoint restore 920/920 通过（候选自身确定性与可恢复性成立，不是旧能力保持）。
+- 事件差异合计 805/920 个**窗口步**（default 285 + formation 520），不是单条连续 920 拍轨迹；按 `(label,tick)` 去重为 405 个，仅按 tick 编号去重为 261 个。
+- 主验证器逐窗口步断言：基线事件字段与归档记录一致 320/320 + 600/600；候选正逆完整 `World` 状态相等 920/920；候选正向及逆向 checkpoint restore 各 920/920（候选自身确定性与可恢复性成立，不是旧能力保持）。JSON `checks` 记录 `baseline_archive_exact=920`、`candidate_reverse_state_equal=920`、`candidate_restore=920`、`candidate_reverse_restore=920`。
 - 公开内核源码未改：`physics.py=2814b5ae…`、`transition.py=fde052e5…`、`relations.py=431f3f6e…`；冻结原件未改。
-- 独立 D 审计绑定 `3c9d5873` 给出 CONDITIONAL PASS（限定），确认复算与拒绝核心成立，并要求修正三项统计口径；本修订在复算器/结果 JSON 中保存正确统计并明确参考流，待 D 增量复核（见 [初次审计](../../science/U1_R_UNIFIED/STRUCTURAL_TRIAL_AUDIT.md)）。
+- 独立 D 审计绑定 `3c9d5873` 给出 CONDITIONAL PASS（限定）；[增量复核](../../science/U1_R_UNIFIED/STRUCTURAL_TRIAL_REAUDIT.md)绑定 `807bfa4c` 为 PASS（限定），确认三项统计口径闭合。本次 v3 仅补强验证器断言与报告口径，不改候选 law、物理或归档；A 裁决见 [下一步裁决](../../decisions/A_SR01_REVIEW_AND_NEXT_QUESTION.md)。
 
 ## 裁决
 

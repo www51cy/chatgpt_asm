@@ -8,9 +8,12 @@
   "boundary": "SR-01 only changes rule donor inheritance in private input law; frozen U1/main/public step unchanged. Fixed sealed windows only, no natural run.",
   "candidate": "SR-01-direct-rule-inheritance",
   "checks": {
+    "baseline_archive_exact": 920,
     "baseline_ticks": 920,
     "candidate_restore": 920,
     "candidate_reverse_equal": 920,
+    "candidate_reverse_restore": 920,
+    "candidate_reverse_state_equal": 920,
     "candidate_ticks": 920
   },
   "deduplicated": {
@@ -1358,7 +1361,7 @@
   "law_candidate_differences": 113,
   "lost": 45,
   "old_signature_total": 58,
-  "schema": "u1r-structural-trial-v2",
+  "schema": "u1r-structural-trial-v3",
   "signature_counting": "summary and old_signature_total/kept/lost are per-window sums of window-unique signatures; profiles/windows may repeat the same physical signature. deduplicated is the 920-tick union.",
   "source_sha256": {
     "physics.py": "2814b5ae1523ec64feb053beef6c67d6b6bf9040f8ecdeda04dab9e5d999c1ca",

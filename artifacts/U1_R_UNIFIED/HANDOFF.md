@@ -260,3 +260,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-23 A · Q-GAP13-4b 关系变化层次
 
 [A 裁决](../../decisions/A_Q_GAP13_4B_RELATION_LAYERS.md) 与 [结果](../../artifacts/U1_R_UNIFIED/gap13_relation_layers/RESULT.md)：固定G1/formation 800相邻对，在撤销t关系写入的同一固定归档对照下，下一拍offered完整改变176/结构113/仅值63；activated161/146/15；accepted149/134/15；示例与定义见JSON/脚本。仅是局部反事实层次计数，非新机制/C1/旧功能/递归/自然证据；A待独立D，GAP-13 OPEN，冻结基座/入口/GRANT/旧证据不变，零新自然运行。
+
+
+## 2026-12-23 A · Q-GAP13-6 CSV 统计发现
+
+[结果](../../artifacts/U1_R_UNIFIED/statistical_discovery/RESULT.md)与[裁决](../../decisions/A_Q_GAP13_6_CSV_STATS.md)：从固定G1/formation JSONL归档派生event_features.csv（920行）、relation_features.csv（3544行）及summary.json；accepted>0 219/920、firstfill events 58、ALLOC offered752→activated30→accepted6、SEAL38→4→4、READ1022→746→345、WRITE517→344→280、HALT314→277→190；profile差异与同窗口read-key overlap（141事件/497链接，非值血缘/因果）。仅描述性统计，CSV为派生统计视图；不替代JSONL/检查点、不外推机制/自然；GAP-13 OPEN，冻结基座/入口/GRANT/旧证据不变，零新自然运行。

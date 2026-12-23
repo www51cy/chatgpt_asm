@@ -1,0 +1,221 @@
+{
+  "boundary": "Derived CSV analysis views from fixed archives only; no runtime physics, no causal attribution, no new machine/natural run. relation rows are per event/role union; revisit links are read-key overlap with later offered relations in same window, not value lineage or functional consumption.",
+  "event_summary": {
+    "accepted_count_histogram": {
+      "0": 701,
+      "1": 21,
+      "2": 42,
+      "3": 25,
+      "4": 36,
+      "5": 33,
+      "6": 10,
+      "7": 13,
+      "8": 12,
+      "9": 4,
+      "10": 10,
+      "11": 6,
+      "12": 3,
+      "13": 3,
+      "15": 1
+    },
+    "accepted_gt0": 219,
+    "accepted_gt0_by_law": {
+      "G1": 71,
+      "formation": 148
+    },
+    "firstfill_gt0": 58,
+    "firstfill_gt0_by_law": {
+      "G1": 19,
+      "formation": 39
+    },
+    "later_offered_read_revisit_links_gt0": 141,
+    "relation_changes_gt0": 202,
+    "revisit_gt0_by_law": {
+      "G1": 43,
+      "formation": 98
+    },
+    "revisit_links_by_law": {
+      "G1": 154,
+      "formation": 343
+    },
+    "total_later_offered_read_revisit_links": 497
+  },
+  "events": 920,
+  "events_by_law": {
+    "G1": 320,
+    "formation": 600
+  },
+  "events_by_law_profile": {
+    "G1:compat": 160,
+    "G1:unified": 160,
+    "formation:compat": 300,
+    "formation:unified": 300
+  },
+  "inputs": {
+    "G1": "4b938e583df5334783964badc241ccb0b234dada79842f7012c4936964fab04c",
+    "formation": "8c4f34afa8188087a519b03521f256d0229e9aa2889fbd1e4c39eb4d4656e2db"
+  },
+  "profiles": {
+    "compat": 1860,
+    "unified": 1684
+  },
+  "relation_kinds": {
+    "accepted_membership": {
+      "ALLOC": 6,
+      "HALT": 190,
+      "LOAD": 121,
+      "NEXT0": 25,
+      "READ": 345,
+      "SEAL": 4,
+      "SET0": 46,
+      "WRITE": 280,
+      "ZERO0": 11
+    },
+    "activated_membership": {
+      "ALLOC": 30,
+      "HALT": 277,
+      "LOAD": 392,
+      "NEXT0": 103,
+      "READ": 746,
+      "SEAL": 4,
+      "SET0": 123,
+      "WRITE": 344,
+      "ZERO0": 53
+    },
+    "by_law": {
+      "G1:ALLOC": {
+        "accepted": 5,
+        "activated": 9,
+        "offered": 207,
+        "rows": 207
+      },
+      "G1:HALT": {
+        "accepted": 76,
+        "activated": 76,
+        "offered": 94,
+        "rows": 94
+      },
+      "G1:LOAD": {
+        "accepted": 38,
+        "activated": 98,
+        "offered": 134,
+        "rows": 134
+      },
+      "G1:NEXT0": {
+        "accepted": 8,
+        "activated": 25,
+        "offered": 42,
+        "rows": 42
+      },
+      "G1:READ": {
+        "accepted": 113,
+        "activated": 207,
+        "offered": 283,
+        "rows": 283
+      },
+      "G1:SEAL": {
+        "accepted": 2,
+        "activated": 2,
+        "offered": 10,
+        "rows": 10
+      },
+      "G1:SET0": {
+        "accepted": 15,
+        "activated": 33,
+        "offered": 33,
+        "rows": 33
+      },
+      "G1:WRITE": {
+        "accepted": 93,
+        "activated": 93,
+        "offered": 139,
+        "rows": 139
+      },
+      "G1:ZERO0": {
+        "accepted": 5,
+        "activated": 13,
+        "offered": 22,
+        "rows": 22
+      },
+      "formation:ALLOC": {
+        "accepted": 1,
+        "activated": 21,
+        "offered": 545,
+        "rows": 545
+      },
+      "formation:HALT": {
+        "accepted": 114,
+        "activated": 201,
+        "offered": 220,
+        "rows": 220
+      },
+      "formation:LOAD": {
+        "accepted": 83,
+        "activated": 294,
+        "offered": 379,
+        "rows": 379
+      },
+      "formation:NEXT0": {
+        "accepted": 17,
+        "activated": 78,
+        "offered": 130,
+        "rows": 130
+      },
+      "formation:READ": {
+        "accepted": 232,
+        "activated": 539,
+        "offered": 739,
+        "rows": 739
+      },
+      "formation:SEAL": {
+        "accepted": 2,
+        "activated": 2,
+        "offered": 28,
+        "rows": 28
+      },
+      "formation:SET0": {
+        "accepted": 31,
+        "activated": 90,
+        "offered": 90,
+        "rows": 90
+      },
+      "formation:WRITE": {
+        "accepted": 187,
+        "activated": 251,
+        "offered": 378,
+        "rows": 378
+      },
+      "formation:ZERO0": {
+        "accepted": 6,
+        "activated": 40,
+        "offered": 71,
+        "rows": 71
+      }
+    },
+    "offered_membership": {
+      "ALLOC": 752,
+      "HALT": 314,
+      "LOAD": 513,
+      "NEXT0": 172,
+      "READ": 1022,
+      "SEAL": 38,
+      "SET0": 123,
+      "WRITE": 517,
+      "ZERO0": 93
+    },
+    "rows": {
+      "ALLOC": 752,
+      "HALT": 314,
+      "LOAD": 513,
+      "NEXT0": 172,
+      "READ": 1022,
+      "SEAL": 38,
+      "SET0": 123,
+      "WRITE": 517,
+      "ZERO0": 93
+    }
+  },
+  "relation_rows": 3544,
+  "schema": "gap13-statistical-discovery-v1",
+  "windows": 120
+}

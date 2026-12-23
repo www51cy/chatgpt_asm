@@ -180,3 +180,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-23 A · GAP-13 验证器缺陷修正与下一数学方向
 
 依据 [裁决](../../decisions/A_GAP13_VERIFIER_FIXES_AND_PARTITION_DIRECTION.md)：已修 `verify_gap13_fixed_archives.py` 的 AUD-05（`verified_witnesses` 与完整移除必要候选分离，不越过 AUD-03）、AUD-06（G1/formation gzip 预定 SHA256 强制断言）、AUD-07（pair_only_events 按事件去重）及 outcome 标签；重跑固定归档计数仍全零（120窗口/920事件/239 activated/11257关系对，`NO_PAIR_ONLY_CELL_EFFECT`）。确认 `_compose_derived` 不在合成阶段生成新写入值但有 legal/Q 边界，不能据归档零见证宣称普遍不可能。关闭单格联合独占扫描；下一方向为“整体状态分区—加工关系—后继可达性”的可反驳数学/工程命题，须先精确预注册并经独立 D 准入，未授权新机器/自然运行；冻结物理、公开入口、GRANT/旧证据不变。
+
+
+## 2026-12-23 A · Q-GAP13-2a 预注册（待独立 D 准入，不授权执行）
+
+按 [Q-GAP13-2 预注册](../../decisions/A_Q_GAP13_2_PARTITION_PREREG.md)：记录已关闭的 Q-GAP13-1 固定阴性验证器使用边界（`EXPECTED_TOTAL` 固定全零，不可作开放阳性工具），不再修补该路线。新预注册在冻结 G1/formation 920 事件端点状态集 H 上，以归档出现的 11 个 token 加 ABSENT 的固定 12 探针 A0 定义一步原生加工观测 Φ1 与功能等价 ~1；目标是分区类数及是否存在材料/历史不同但一步功能完全等价的见证。输入 gzip SHA256、状态定义、观测字段、边界和负控均固定；预注册本身不执行计算、不授权新机器/自然运行，待独立 D 准入后再执行。GAP-13 OPEN，U10/Q、GAP-12 残余及冻结 U1/L567/I08 保持。

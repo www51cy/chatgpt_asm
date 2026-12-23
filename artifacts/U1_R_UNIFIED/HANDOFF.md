@@ -200,3 +200,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-23 A · 功能身份数学综合方向
 
 按 [A 综合裁决](../../decisions/A_FUNCTIONAL_IDENTITY_SYNTHESIS_DIRECTION.md)：结束完整状态一步观察分区路线（Q-GAP13-2a 仅作完整状态基线，12对仅credit差异，AUD-12限制不修补，AUD-13独立D准入缺口保持）。记录源码条件推论：旧 credit 不作为下一步预算输入，后继 credit=GRANT-cost；保留 credit 身份/审计/GRANT/Q。下一阶段以 NL54-R5B 功能签名、未来闭包定义、BR-W 组合分区、§159/§178/§180 消费证据、SR-01 旧能力反证和 U10 约束综合功能身份数学；具体命题须预注册并经独立 D 准入前，不执行新计算/机器/自然运行。GAP-13 OPEN，冻结基座与旧证据不变。
+
+
+## 2026-12-23 A · 功能身份形式综合与 Q-GAP13-3 规范
+
+[形式综合裁决](../../decisions/A_FUNCTIONAL_IDENTITY_FORMAL_SYNTHESIS.md)：区分能力签名 F（固定背景/输入域/输出契约的新生产输出）与历史贡献签名 S（自然/对照臂有序对照+内生因果归因）；采纳 AUD-14—17，U1→U1-R 端口映射未建立、§159/§178/§180 为不同候选有限证据、不跨候选拼谱系；credit仅条件性单步可消去，保留字段/GRANT/Q；BR-W分区仅继承操作形式。Q-GAP13-3 已形成准入规范但无具体有限实例/计算，须预注册与独立D准入；GAP-13 OPEN，零新机器/自然运行，冻结U1/L567/I08与旧证据不变。

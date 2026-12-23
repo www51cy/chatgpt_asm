@@ -253,7 +253,7 @@ U10 已实际触及该问题的反证：合法三 LIVE、全零92格、unified�
 | GAP-11 | 共同数学起点、ASM独立线及92格布局的真实发生关系 | BR-W构件及U1布局可核验；45→48→60→84→92构造理由见§2.1.1及[谱系核查](design/MINIMAL_UNIT_TO_92.md)，仅REPORTED。需补最早立项、D282 §145–149、B71–B73原始包与独立审计、B72/B74规则带及源历史提交，验证三节/七位/十一字/四位的实际选择与传递。保留不连续、非最小唯一解及非自然祖先边界；不阻断独立已证的冻结U1/D04基线。 |
 
 | GAP-12 | BR-W 最小单元内部组合/行为/程序链原件的仓库完整性 | 核心六份文档及四个源中仍存在的 regen/审计脚本已从源提交逐字节恢复到 `artifacts/MINIMAL_UNIT_COMPOSITION_RESTORE/`（SHA256/SOURCE_PINS/RESTORE 记录）；仍缺历史 `/tmp` 探针脚本（列名保留，不伪造），其余历史计数未全部独立重放。GAP-12 收窄但未完全闭合；不得把恢复文本当全部独立审计通过。 |
-| GAP-13 | BR-W 外部定义/Formation 组合能力 → U1-R 机器内生形成、消费与重组 | BR-W 的组合、子令与程序组合只显示有限 Formation 能力；其与 U1-R 实际历史、关系生产、递归积累之间没有已证自然谱系或内生机制桥接；需具体数学/工程命题与反证，不能把外部组合能力直接当当前机器能力。 |
+| GAP-13 | BR-W 外部定义/Formation 组合能力 → U1-R 机器内生形成、消费与重组 | BR-W 的组合/子令/程序组合只显示有限 Formation 能力；固定 G1/formation 归档的 Q-GAP13-1（单格联合独占效果、空基线与完整移除必要、后续消费）扫描 239 有 activated 事件/11257 关系对，见证 0，见 `artifacts/U1_R_UNIFIED/gap13_joint_production/gap13_result.json`；该阴性仅限当前并集/冲突合成语义和该效果定义，不等同其他组合机制不可能。内生形成/消费/重组桥接仍无已证自然谱系，需新预注册。 |
 <!-- MAP_GAPS_END -->
 
 ## 7. 地图维护
@@ -268,9 +268,11 @@ v0.2 的原始读取、20段/5440行来源核验、EOF矩阵及审查范围保�
 
 2026-12-23 GAP-12 恢复修订以 `36146ebc` 为快照：将必要 BR-W 文档和四个源存脚本恢复到 `artifacts/MINIMAL_UNIT_COMPOSITION_RESTORE/`，以独立脚本复核闭包计数（L3/L4 及 B1 配对），GAP-12 收窄未闭合；零新增机器/自然拍，既有证据边界与 STOP-G 保留。
 
+2026-12-23 Q-GAP13-1 固定归档扫描以 `6307f1b3` 为快照：在 G1/formation 固定归档共239个有 activated 事件、11257 关系对中按 AUD-01/02/03/04 扫描，pair-only单格效果见证0（阴性）；仅更新GAP-13证据与当前说明，零新机器/自然拍，其他组合定义/合成律/自然桥接仍 OPEN。
+
 ## 9. 附录：可机器检查的节点和边登记
 
-<!-- MAP_META: version=0.3; status=DRAFT; owner=A; snapshot=36146ebcf75fc7104b2f7519b9849fd72832ecba -->
+<!-- MAP_META: version=0.3; status=DRAFT; owner=A; snapshot=6307f1b343687434d2c3e5a1f7b316705ff30fac -->
 
 本地图唯一版本基线为 MAP_META 中的 snapshot（编制时的完整仓库 commit）；上文历史出处仅说明原稿来源，不参与版本判定。
 

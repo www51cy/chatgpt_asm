@@ -1,0 +1,57 @@
+{
+  "boundary": "Fixed G1 and formation archives only; activated relation subsets, existing frozen compose semantics, cell-level changed-field effects. No new machine/natural run, no proof about other effect definitions or changed composition laws, and no 9b/10 claim.",
+  "conditions": [
+    "AUD-01 empty relation baseline: e not in Delta(empty)",
+    "AUD-02 full-event necessity: e absent after removing r1 and after removing r2 from full activated set",
+    "AUD-03 later functional consumption: evaluated only for qualifying pair-only candidates; none reached",
+    "AUD-04 scope: single-event joint effects only; no inheritance or recursion claim"
+  ],
+  "inputs": {
+    "G1_gzip_sha256": "4b938e583df5334783964badc241ccb0b234dada79842f7012c4936964fab04c",
+    "formation_gzip_sha256": "8c4f34afa8188087a519b03521f256d0229e9aa2889fbd1e4c39eb4d4656e2db"
+  },
+  "outcome": "NO_PAIR_ONLY_CELL_EFFECT",
+  "preregistration": "artifacts/U1_R_UNIFIED/HANDOFF.md#q-gap13-1",
+  "schema": "gap13-fixed-archive-q1-v1",
+  "stats": {
+    "G1": {
+      "empty_baseline_nonempty_events": 0,
+      "events": 320,
+      "events_with_activated": 74,
+      "events_without_activated": 246,
+      "full_removal_necessary_effects": 0,
+      "pair_checks": 2557,
+      "pair_only_actual_effects": 0,
+      "pair_only_effects": 0,
+      "pair_only_events": 0,
+      "windows": 40,
+      "witnesses": 0
+    },
+    "formation": {
+      "empty_baseline_nonempty_events": 0,
+      "events": 600,
+      "events_with_activated": 165,
+      "events_without_activated": 435,
+      "full_removal_necessary_effects": 0,
+      "pair_checks": 8700,
+      "pair_only_actual_effects": 0,
+      "pair_only_effects": 0,
+      "pair_only_events": 0,
+      "windows": 80,
+      "witnesses": 0
+    }
+  },
+  "total": {
+    "empty_baseline_nonempty_events": 0,
+    "events": 920,
+    "events_with_activated": 239,
+    "events_without_activated": 681,
+    "full_removal_necessary_effects": 0,
+    "pair_checks": 11257,
+    "pair_only_actual_effects": 0,
+    "pair_only_effects": 0,
+    "pair_only_events": 0,
+    "windows": 120,
+    "witnesses": 0
+  }
+}

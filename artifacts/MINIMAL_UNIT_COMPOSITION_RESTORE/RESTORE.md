@@ -53,10 +53,10 @@
 
 ### 1. B1 配对身份稳定性与 B3 双向见证
 
-`verify_closure_counts.py` 已扩展并重跑，结果升为 `brw-closure-recompute-v2`：
+`verify_closure_counts.py` 已扩展并重跑，结果升为 `brw-closure-recompute-v3`：
 
 - L=3、L=4 的 672 个 B1 有序配对身份集合完全相同（`b1_pair_sets_equal_L3_L4=true`；配对列表 SHA256 均为 `73461942f9cf6b780ceea2b3c8b5c913866ee98d090adccf1457fe88e4c58cfb`）；
-- 两层 B3 双向见证（同一词对上至少两个 pair-only 任务答案不同，且 A 混淆/B 分辨与 B 混淆/A 分辨两个方向均存在）均为 672/672。
+- 两层 B3 双向见证（同一词对上至少两个 pair-only 任务答案不同，且 A 混淆/B 分辨与 B 混淆/A 分辨两个方向均存在）均为 672/672；进一步要求两个方向使用同一对 pair-only 任务的严格 B3 验证也为 672/672。
 
 结果见 [closure_verification_result.json](closure_verification_result.json)。该检查仍是有限 BR-W Formation 参考复算，不是机器内生机制或自然演化证明。
 

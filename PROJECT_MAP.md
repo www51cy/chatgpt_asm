@@ -253,7 +253,7 @@ U10 已实际触及该问题的反证：合法三 LIVE、全零92格、unified�
 | GAP-11 | 共同数学起点、ASM独立线及92格布局的真实发生关系 | BR-W构件及U1布局可核验；45→48→60→84→92构造理由见§2.1.1及[谱系核查](design/MINIMAL_UNIT_TO_92.md)，仅REPORTED。需补最早立项、D282 §145–149、B71–B73原始包与独立审计、B72/B74规则带及源历史提交，验证三节/七位/十一字/四位的实际选择与传递。保留不连续、非最小唯一解及非自然祖先边界；不阻断独立已证的冻结U1/D04基线。 |
 
 | GAP-12 | BR-W 最小单元内部组合/行为/程序链原件的仓库完整性 | 核心六份文档及四个源中仍存在的 regen/审计脚本已从源提交逐字节恢复到 `artifacts/MINIMAL_UNIT_COMPOSITION_RESTORE/`（SHA256/SOURCE_PINS/RESTORE 记录）；仍缺历史 `/tmp` 探针脚本（列名保留，不伪造），其余历史计数未全部独立重放。GAP-12 收窄但未完全闭合；不得把恢复文本当全部独立审计通过。 |
-| GAP-13 | BR-W 外部定义/Formation 组合能力 → U1-R 机器内生形成、消费与重组 | BR-W组合仅有限Formation证据；Q-GAP13-1固定归档0见证；Q-GAP13-2a完整状态观察仅作基线；F/S(K,Y,D, Cert_h)与L0—L3规范；Q-GAP13-3a两actor组件92对元素级K/Y差集=0，89元素包含/3损失（G1/formation tick2246、formation 2242，冲突[2,6]/[0,4],[1,9],[2,6]已归档见证），但元素级检验不是C1整体功能新增性（[修正](decisions/A_Q_GAP13_3A_CORRECTION_AND_NEXT_GATE.md)），无持久组织ID不等于无隐含组织。GAP-13 OPEN，暂停同类搜索、不先建显式组织ID；下一为加工结果到后继关系形成条件的可行为核验命题及预注册/D准入。 |
+| GAP-13 | BR-W 外部定义/Formation 组合能力 → U1-R 机器内生形成、消费与重组 | BR-W组合仅有限Formation证据；Q-GAP13-1固定归档0见证；Q-GAP13-2a完整状态观察仅作基线；Q-GAP13-3a两actor组件元素级K/Y差集=0、89包含/3损失（两模式三次记录，2246冲突为slot2 PARENT所有权竞争，非基础律错误）；Q-GAP13-4以撤销上一拍关系写入为对照，下一拍offered关系集合改变176/800、activated161/800，确认上一拍结果是下一拍关系形成/激活的局部条件。仅固定归档单步局部证据，非C1/旧功能/持久组织/递归/自然；GAP-13 OPEN，待独立D，暂停同类搜索，不改冻结物理。 |
 <!-- MAP_GAPS_END -->
 
 ## 7. 地图维护
@@ -282,9 +282,11 @@ v0.2 的原始读取、20段/5440行来源核验、EOF矩阵及审查范围保�
 
 2026-12-23 Q-GAP13-3a 修正以 `1b8903ed` 为快照：元素级K/Y差集非C1功能判据；3损失事件完整见证与`-O` guard归档；暂停同类搜索、不先建显式组织ID；GAP-13 OPEN，零新机器/自然拍。
 
+2026-12-23 Q-GAP13-4 以 `ff6819c7` 为快照：固定归档800相邻事件对中撤销上一拍关系写入使下一拍offered/activated关系集合分别改变176/161；仅单步局部条件证据，非C1/旧功能/持久组织；GAP-13 OPEN，零新机器/自然拍。
+
 ## 9. 附录：可机器检查的节点和边登记
 
-<!-- MAP_META: version=0.3; status=DRAFT; owner=A; snapshot=1b8903ed484bc9324ecbdcafacb3935e109d0d05 -->
+<!-- MAP_META: version=0.3; status=DRAFT; owner=A; snapshot=ff6819c7e34a3ad367595d2c229163a78df6e4c1 -->
 
 本地图唯一版本基线为 MAP_META 中的 snapshot（编制时的完整仓库 commit）；上文历史出处仅说明原稿来源，不参与版本判定。
 

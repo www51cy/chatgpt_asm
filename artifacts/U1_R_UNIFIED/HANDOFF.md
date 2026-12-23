@@ -220,3 +220,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-23 A · Q-GAP13-3a 范围修正与 3 损失事件见证
 
 按 [AUD-22—28 修正裁决](../../decisions/A_Q_GAP13_3A_CORRECTION_AND_NEXT_GATE.md)：元素级 K/Y 并集检验不是 C1 整体功能新增性测试（`functional_c1_tested=false`）；无持久组织 ID 不等于无隐含组织；89 保持仅为当拍合成元素包含，非旧功能/整机因果；脚本加 `__debug__` guard；3 个损失事件完整见证（G1 tick2246 conflict [2,6]；formation tick2246 [2,6]；formation tick2242 [0,4],[1,9],[2,6]，均丢 allocation slot2 等）归档于 component_search_result.json `loss_witnesses`；预注册与独立 D 流程缺口记录。暂停同类元素搜索、暂不建显式组织 ID；下一方向围绕加工结果到后继加工关系形成条件，须可行为核验表示/预注册+D 准入。GAP-13 OPEN，零新机器/自然运行，冻结 U1/L567/I08/入口/GRANT/旧证据不变。
+
+
+## 2026-12-23 A · Q-GAP13-4 固定归档下一关系效应与上一轮勘误
+
+[Q-GAP13-4 裁决](../../decisions/A_Q_GAP13_4_NEXT_RELATION_EFFECT.md)：固定 G1/formation 120窗口、800相邻事件对；以保留 t 后 history/profile/tick/tape/cursor/credit 仅回置 base rows=pre_rel 的对照执行同下一 token：下一拍 offered 关系集合改变 176/800（G1 58、formation 118），activated 161/800、accepted149/800、relation_changes126/800、firstfill14/800；说明上一拍加工结果改变下一拍关系形成/激活集合。同步修正 AUD-29/30/32/33：2246 G1/formation两见证局部效果/冲突/accepted一致，是同一模式（两模式三次记录），PARENT所有权冲突非基础组合律直接错误；修正RESULT“没有重做”为修正后重跑统计不变及残缺路径。仅为固定归档单步局部条件证据，不升C1/旧功能保持/持久组织/递归/自然；GAP-13 OPEN，待独立D，零新机器/自然运行，冻结基座不变。

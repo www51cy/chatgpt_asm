@@ -1,0 +1,69 @@
+{
+  "T4_not_pre_asserted_legacy_fields": {
+    "credit_after": 35379,
+    "matches_expected_symmetric_legacy": true,
+    "status": "COMMIT"
+  },
+  "T5_causal_isolation": {
+    "candidate_accepted_kinds": [
+      "WRITE"
+    ],
+    "candidate_reads_delta_intersection": [
+      [
+        0,
+        9
+      ]
+    ],
+    "candidate_relation_changes": [
+      [
+        [
+          0,
+          9
+        ],
+        0,
+        2
+      ]
+    ],
+    "legacy_accepted_kinds": [],
+    "legacy_reads_delta_intersection": [],
+    "legacy_relation_changes": []
+  },
+  "checkpoint_extraction": {
+    "T7_restored_event_image_equal": true,
+    "restore_exact": true,
+    "step1_checkpoint_sha256": "f82255ad91874a84e8a0ca0d471ea852269184738008c6eb9e0d1ce0fab46475",
+    "step1_digest": "d3440ceaedf118b05bf64a3227c740a719e4d9c509e464c6d539c1e4fda8f994",
+    "step2_A_cell0": 2,
+    "step2_checkpoint_sha256": "c4c73fa97b85792c9beee561d5390190f94eeab25d57e8eff6e325f1f1a741b7",
+    "step2_digest": "c2705c20aedf76bfe22559d76f28bf687adbb63fc81d1eaa54a55d95a0f29340"
+  },
+  "metadata_correction": {
+    "corrected_boundary": "Actual fixed 21-transition candidate/legacy run completed on 2026-12-23 with PASS_SMALL_VALIDATION_21; no natural run; T8 25,880 old-domain run not executed. Original result boundary sentence was copied from exact v3 stale v2/zero-transition text and is superseded by this correction without altering the signed result file.",
+    "note": "Original result JSON SHA remains immutable; this addendum corrects metadata wording only. The exact v3 prereg remained the execution-binding prereg SHA 6e1d0850...",
+    "original_boundary_stale": "Exact v2 seeds/controls/budget and cancellation/isolated contribution fixtures fixed; zero transitions executed. Execution requires independent D admission binding this prereg SHA and explicit user authorization.",
+    "original_prereg_sha256": "6e1d08504ad8d375604e8fcbf706bb197b028a99fe48712eec38de204994cb73",
+    "original_result": "small_validation_21_result.json",
+    "original_result_sha256": "ebbf98581bab8aa1d4a98aafb6f2a4a6eb67a2311705e44cfa406af3c50bbc1f",
+    "schema": "u1r-clr1-result-metadata-correction-v1"
+  },
+  "result_sha256": "ebbf98581bab8aa1d4a98aafb6f2a4a6eb67a2311705e44cfa406af3c50bbc1f",
+  "schema": "u1r-clr1-small21-evidence-verification-v1",
+  "unobserved_states": {
+    "checkpoint_files": [
+      "small_validation_21_t5_after_step1_checkpoint.json",
+      "small_validation_21_t5_final_checkpoint.json"
+    ],
+    "provenance": "Not raw-captured as separate files by the frozen 21-step runner; runner asserted step1/step2 complete CLR1World digest and credit equality to T5 candidate observed reference. Because equality held in the run, the archived T5 checkpoints are the identical complete states.",
+    "provenance_boundary": "Derived equality, not independent second capture; future runs should save unobserved states directly.",
+    "schema": "u1r-clr1-unobserved-derived-evidence-v1",
+    "step1": {
+      "checkpoint_sha256": "f82255ad91874a84e8a0ca0d471ea852269184738008c6eb9e0d1ce0fab46475",
+      "digest": "d3440ceaedf118b05bf64a3227c740a719e4d9c509e464c6d539c1e4fda8f994"
+    },
+    "step2": {
+      "checkpoint_sha256": "c4c73fa97b85792c9beee561d5390190f94eeab25d57e8eff6e325f1f1a741b7",
+      "digest": "c2705c20aedf76bfe22559d76f28bf687adbb63fc81d1eaa54a55d95a0f29340"
+    }
+  },
+  "verified_without_transition": true
+}

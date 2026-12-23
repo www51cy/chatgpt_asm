@@ -1,0 +1,17 @@
+{
+  "checkpoint_files": [
+    "small_validation_21_t5_after_step1_checkpoint.json",
+    "small_validation_21_t5_final_checkpoint.json"
+  ],
+  "provenance": "Not raw-captured as separate files by the frozen 21-step runner; runner asserted step1/step2 complete CLR1World digest and credit equality to T5 candidate observed reference. Because equality held in the run, the archived T5 checkpoints are the identical complete states.",
+  "provenance_boundary": "Derived equality, not independent second capture; future runs should save unobserved states directly.",
+  "schema": "u1r-clr1-unobserved-derived-evidence-v1",
+  "step1": {
+    "checkpoint_sha256": "f82255ad91874a84e8a0ca0d471ea852269184738008c6eb9e0d1ce0fab46475",
+    "digest": "d3440ceaedf118b05bf64a3227c740a719e4d9c509e464c6d539c1e4fda8f994"
+  },
+  "step2": {
+    "checkpoint_sha256": "c4c73fa97b85792c9beee561d5390190f94eeab25d57e8eff6e325f1f1a741b7",
+    "digest": "c2705c20aedf76bfe22559d76f28bf687adbb63fc81d1eaa54a55d95a0f29340"
+  }
+}

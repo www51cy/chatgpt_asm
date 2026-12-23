@@ -91,3 +91,16 @@
 - **T7**：S_isolated_latent_write `advance_latent` 两拍完整状态/credit与observed reference逐拍相等；T5第1拍后候选 latent H 检查点恢复后续算第2拍事件与状态（digest c2705c…）和不中断路径完全相等；观察非干扰与动态恢复通过。
 
 边界：T8旧域25,880对照尚未运行，旧能力保持仍待独立验收；本轮不称新机器整体能力/自然/阶段9b/10。
+
+## 7. AUD-182—186 证据补档与独立复核（零新转移）
+
+- 补档脚本 [verify_small21_evidence.py](verify_small21_evidence.py) 仅读取已冻结结果JSON并调用无转移的 checkpoint restore，不重新执行任何机器转移；输出 [small_validation_21_evidence_verification.json](small_validation_21_evidence_verification.json)。
+- **AUD-183 完整后继状态并非丢失**：原事件JSON的 `image` 字段含完整 `CLR1World` image；已从中无损提取并验证完整候选检查点：
+  - [T5 step1 latent checkpoint](small_validation_21_t5_after_step1_checkpoint.json)（SHA `f82255ad91874a84e8a0ca0d471ea852269184738008c6eb9e0d1ce0fab46475`，digest d3440ce…）；
+  - [T5 final checkpoint](small_validation_21_t5_final_checkpoint.json)（SHA `c4c73fa97b85792c9beee561d5390190f94eeab25d57e8eff6e325f1f1a741b7`，digest c2705c20…，A cell0=2）。
+  - `restore_clr1` 恢复后 digest 与存档一致；T7恢复事件 image与T5最终image完全一致；无需重复实验。
+- **AUD-184 覆盖范围**：runner未逐项断言的 T4 legacy 成本/状态后补从JSON直接核验为 COMMIT/credit35379，与对称预期一致；结论表述限定为“执行器断言+后补静态核验”。
+- **AUD-185 无观察状态**：runner执行时仅保存 equality 断言，未单独落盘原始无观察对象；已生成 [unobserved derived evidence](small_validation_21_unobserved_derived_checkpoints.json)，明确标注“derived equality, not independent second capture”，其完整相等状态由已存档 T5 checkpoints 给出；后续执行若需独立无观察checkpoint须直接落盘。
+- **AUD-182 元数据更正**：原结果JSON SHA `ebbf9858…` 保持不变；其 `boundary` 为从 exact v3 继承的旧 v2/zero-transition 文案；新增 [metadata correction](small_validation_21_metadata_correction.json) 说明实际已完成21次、T8未执行，并保留 exact v3 SHA 绑定。
+- **AUD-186 授权真实性**：由A转录的D准入/用户授权文件仍属外部提交/信任边界，不作密码学或自动认证声称；原始用户指令与独立审计来源保留。
+- **独立读取核验**：T5 第2拍候选 reads∩delta=`{ [0,9] }`、legacy=`{}`；候选accepted=`[WRITE]`、relation_changes `[[[0,9],0,2]]`；legacy均空；仅从已归档事件重建，零新机器拍。

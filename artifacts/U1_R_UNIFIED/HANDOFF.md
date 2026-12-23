@@ -210,3 +210,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-23 A · Q-GAP13-3 组合形成数学规范
 
 按 [A 规范裁决](../../decisions/A_GAP13_3_COMPOSITION_SPEC.md)：采纳 AUD-18—21，能力签名 Cap_b=(K,Y)，观察结果 Res_b=(K,Y,D) 涵盖合法/拒绝/停止/死亡/期限；S_h 是自然/对照签名对，因果证明另需 Cert_h（h→m→K→Y）；定义组合 m_A⊗_r m_B→m_C 的 L0—L3 来源层次及 C1组合新增、C2旧能力保持、C3组合再入、C4历史形成、C5资源/Q/观察边界。Q-GAP13-3 尚无具体有限 W_b/端口/候选/对照，不具备执行准入；下一步须选定实例并预注册，独立 D 准入前不执行新计算/机器/自然运行。GAP-13 OPEN，冻结 U1/L567/I08/旧证据不变。
+
+
+## 2026-12-23 A · Q-GAP13-3a 固定归档组件组合搜索
+
+按 [Q-GAP13-3a 裁决](../../decisions/A_Q_GAP13_3A_ARCHIVE_COMPONENT_SEARCH.md) 与 [结果](../../artifacts/U1_R_UNIFIED/gap13_composition_l3/RESULT.md)：固定 G1/formation 归档 920 事件重放精确，92 个两 actor 事件/组件对、联合独有 K/Y 均为0，保留两单效果89、丢失一侧3、status同时异于两单0；现有归档无持久 relation/组织身份，L2/L3 组织再入无对象可核。GAP-13 OPEN，不重复同一搜索/改定义追阳性；下一版本化组织表示与预注册待独立D准入。零新机器/自然运行，冻结基座/公开入口/GRANT/旧证据不变。

@@ -253,7 +253,7 @@ U10 已实际触及该问题的反证：合法三 LIVE、全零92格、unified�
 | GAP-11 | 共同数学起点、ASM独立线及92格布局的真实发生关系 | BR-W构件及U1布局可核验；45→48→60→84→92构造理由见§2.1.1及[谱系核查](design/MINIMAL_UNIT_TO_92.md)，仅REPORTED。需补最早立项、D282 §145–149、B71–B73原始包与独立审计、B72/B74规则带及源历史提交，验证三节/七位/十一字/四位的实际选择与传递。保留不连续、非最小唯一解及非自然祖先边界；不阻断独立已证的冻结U1/D04基线。 |
 
 | GAP-12 | BR-W 最小单元内部组合/行为/程序链原件的仓库完整性 | 核心六份文档及四个源中仍存在的 regen/审计脚本已从源提交逐字节恢复到 `artifacts/MINIMAL_UNIT_COMPOSITION_RESTORE/`（SHA256/SOURCE_PINS/RESTORE 记录）；仍缺历史 `/tmp` 探针脚本（列名保留，不伪造），其余历史计数未全部独立重放。GAP-12 收窄但未完全闭合；不得把恢复文本当全部独立审计通过。 |
-| GAP-13 | BR-W 外部定义/Formation 组合能力 → U1-R 机器内生形成、消费与重组 | BR-W组合仅有限Formation证据；Q-GAP13-1固定归档0见证；Q-GAP13-2a完整状态观察仅作状态基线；F/S形式综合及AUD-18—21修订区分能力(K,Y)、历史签名S与因果证书Cert_h，并定义组合m_A⊗_r m_B→m_C的L0—L3层次与C1—C5条件（[组合规范](decisions/A_GAP13_3_COMPOSITION_SPEC.md)）。Q-GAP13-3尚无具体有限实例/端口/对照，未获执行准入；GAP-13 OPEN。 |
+| GAP-13 | BR-W 外部定义/Formation 组合能力 → U1-R 机器内生形成、消费与重组 | BR-W组合仅有限Formation证据；Q-GAP13-1固定归档0见证；Q-GAP13-2a完整状态观察仅作基线；F/S(K,Y,D, Cert_h)与L0—L3规范；Q-GAP13-3a在固定归档92个two-actor组件对中联合独有K/Y=0，89保持两单效果/3丢失，归档无持久relation/组织ID，L2/L3形成再入无对象可核（[结果](artifacts/U1_R_UNIFIED/gap13_composition_l3/RESULT.md)）。GAP-13 OPEN，不重复同搜索；下一版本化组织表示/预注册与D准入前置。 |
 <!-- MAP_GAPS_END -->
 
 ## 7. 地图维护
@@ -278,9 +278,11 @@ v0.2 的原始读取、20段/5440行来源核验、EOF矩阵及审查范围保�
 
 2026-12-23 Q-GAP13-3 组合规范以 `93910f87` 为快照：修订 Cap 为(K,Y)、加入执行结果域D、S与因果证书Cert_h分离，定义组合关系来源L0—L3与条件C1—C5；尚无有限实例/预注册/D准入，零新机器/自然拍。
 
+2026-12-23 Q-GAP13-3a 归档搜索以 `660c2bd6` 为快照：两actor组件92对，联合独有K/Y=0、保留两单89/丢失3；无持久relation/组织ID，L2/L3再入无对象可核；GAP-13 OPEN，不扩大同搜索，零新机器/自然拍。
+
 ## 9. 附录：可机器检查的节点和边登记
 
-<!-- MAP_META: version=0.3; status=DRAFT; owner=A; snapshot=93910f8721182d7aab204eac3458ff0ddbd74008 -->
+<!-- MAP_META: version=0.3; status=DRAFT; owner=A; snapshot=660c2bd64ec45540a96485637ade24101a93720f -->
 
 本地图唯一版本基线为 MAP_META 中的 snapshot（编制时的完整仓库 commit）；上文历史出处仅说明原稿来源，不参与版本判定。
 

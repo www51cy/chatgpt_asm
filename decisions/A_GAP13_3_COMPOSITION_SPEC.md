@@ -48,3 +48,8 @@ m_C=m_A\otimes_r m_B
 - Q-GAP13-3 目前只有命题规范；尚未选定具体有限 \(W_b\)、端口 K/Y、U1-R 候选/历史对象、匹配对照和负控，故**不具备执行准入**。
 - 下一实际工作是把上述五项逐一钉死并形成具体预注册；在独立 D 准入前，不执行该命题计算，不建立新机器，不修改公开入口/GRANT/冻结 U1/L567/I08 或旧证据。
 - 这要求从“继续完善定义”转为“选择具体实例并产出可复算命题”；本规范本身不算机器能力、定理证明或科学阶段升级。
+
+
+## 2026-12-23 具体固定归档搜索 Q-GAP13-3a
+
+已按本规范在现有 G1/formation 固定归档做两 actor-slot 组件搜索，见 [A_Q_GAP13_3A_ARCHIVE_COMPONENT_SEARCH.md](A_Q_GAP13_3A_ARCHIVE_COMPONENT_SEARCH.md) 与 [RESULT.md](../artifacts/U1_R_UNIFIED/gap13_composition_l3/RESULT.md)：92 个两 actor 事件中联合独有 K/Y 均为 0，89 保留两单效果、3 丢失一侧效果；现有归档无持久 relation/组织身份，故 L2/L3 组织再入无对象可核。GAP-13 OPEN，不重复同一搜索，下一版本化表示/预注册待独立 D 准入。

@@ -221,7 +221,7 @@ U10 已实际触及该问题的反证：合法三 LIVE、全零92格、unified�
 
 ### 4.2 基础组合综合节点 S01（2026-12-23）
 
-S01 为 OPEN 综合节点：其综合对象、约束与待预注册的 Q-GAP13-5 详见 [A 综合裁决](decisions/A_BASIS_COMPOSITION_SYNTHESIS.md)；其直接证据索引为 [BRW1–BRW6 资产链](bases/MINIMAL_UNIT/MANIFEST.md)、[R5B](mathematics/NL54_R5B_HISTORICAL_CONTRIBUTION.md)、[未来闭包](mathematics/U1_FUTURE_STATE_CLOSURE_REACHABILITY.md)、[§159](artifacts/U1_FUTURE_STATE_CLOSURE/witnessed_writer_handoff/RESULT159.md)、[§178](artifacts/U1_FUTURE_STATE_CLOSURE/productive_contribution_carry/RESULT178.md)、[§180](artifacts/U1_FUTURE_STATE_CLOSURE/product_feedback_consumer/RESULT180.md) 与 [Q-GAP13-4a](artifacts/U1_R_UNIFIED/gap13_361_367/RESULT.md)。节点只登记关系，不复制 CURRENT/HANDOFF/裁决全文；不证明新机制、自然谱系或运行授权。
+S01 为 OPEN 综合节点：其综合对象、约束与待预注册的 Q-GAP13-5 详见 [A 综合裁决](decisions/A_BASIS_COMPOSITION_SYNTHESIS.md)；其直接证据索引为 [BRW1–BRW6 资产链](bases/MINIMAL_UNIT/MANIFEST.md)、[R5B](mathematics/NL54_R5B_HISTORICAL_CONTRIBUTION.md)、[未来闭包](mathematics/U1_FUTURE_STATE_CLOSURE_REACHABILITY.md)、[§159](artifacts/U1_FUTURE_STATE_CLOSURE/witnessed_writer_handoff/RESULT159.md)、[§178](artifacts/U1_FUTURE_STATE_CLOSURE/productive_contribution_carry/RESULT178.md)、[§180](artifacts/U1_FUTURE_STATE_CLOSURE/product_feedback_consumer/RESULT180.md)、[Q-GAP13-4a](artifacts/U1_R_UNIFIED/gap13_361_367/RESULT.md)、[Q-GAP13-5a 单关系核验](artifacts/U1_R_UNIFIED/gap13_5a_chain_causal_check/RESULT.md) 与 [四层组合综合](decisions/A_Q_GAP13_5A_AUDIT_AND_LAYERED_SYNTHESIS.md)。新增综合约束：区分 accepted 成员 \(L_0\)、独立合成状态贡献 \(L_1\)、后继关系加工条件贡献 \(L_2\) 与功能/组织贡献 \(L_3\)；固定 64 条见证中仅 11 条通过严格 \(L_1\)/局部 \(L_2\)，53 条为 no-op 或同值冗余，尚未证明 \(L_3\)。节点只登记关系，不复制 CURRENT/HANDOFF/裁决全文；不证明新机制、自然谱系或运行授权。
 
 ## 5. 当前科学位置与为何是这一步
 
@@ -294,9 +294,11 @@ v0.2 的原始读取、20段/5440行来源核验、EOF矩阵及审查范围保�
 
 2026-12-23 S01 综合节点以 `b26226b1` 为快照：按 MAP 三核心回溯—综合—推演形成基础组合约束及Q-GAP13-5预注册目标，新增BRW4/BRW5/U09/U10→S01逻辑E边；未执行新计算，GAP-13 OPEN。
 
+2026-12-23 S01 四层综合更新以 `5e51ad11` 为快照：Q-GAP13-5a 固定64见证经单关系/字段与 R4 重算核验，11条单关系链、53条排除；在 S01 维护 L0—L3 接受/合成状态/后继加工/功能组织区分及证据边界，不新增节点/边，GAP-13 OPEN。
+
 ## 9. 附录：可机器检查的节点和边登记
 
-<!-- MAP_META: version=0.3; status=DRAFT; owner=A; snapshot=f93581cccc394a7dca2418eb24dcd7d2c35974e7 -->
+<!-- MAP_META: version=0.3; status=DRAFT; owner=A; snapshot=5e51ad11395298d6ec7eaf6bc531bdb1d82d4566 -->
 
 本地图唯一版本基线为 MAP_META 中的 snapshot（编制时的完整仓库 commit）；上文历史出处仅说明原稿来源，不参与版本判定。
 
@@ -354,7 +356,7 @@ v0.2 的原始读取、20段/5440行来源核验、EOF矩阵及审查范围保�
 | U08 | 保旧功能并公平竞争 | 真实首填丢失反证 | 三类替换拒绝；工程回归保留 | OPEN | DOCUMENTED | [closure](artifacts/U1_R_UNIFIED/CLOSURE_RESULT.md) |
 | U09 | 形成资格与竞争先行 | 真实丢失前像 | D限定工程PASS，非自然谱系 | ACCEPTED_LIMITED | DOCUMENTED | [D独立审计](science/U1_R_UNIFIED/FORMATION_AUDIT.md) |
 | U10 | 真实形成资格能否在固定合法控制与资源下成立？ | U09保37增2限定工程PASS，费用抽象且非独立谱系 | 69 offer需求55847>53248，CREDIT_REJECT；本次尝试停止；完整微动作/Q、独立前像OPEN；保留当前坐标，不授权执行 | IN_PROGRESS | DOCUMENTED | [成本反证](artifacts/U1_R_UNIFIED/FORMATION_COST_RESULT.md)、[CURRENT](CURRENT.md) |
-| S01 | 如何把既有最小单元组合能力、功能身份、历史消费证据与 U1-R 物理统一为可实现的基础组合约束？ | H01/BRW1–BRW6、U09/U10、SR-01、Q-GAP13-1—4a、NL54-R5B、未来闭包、§159/§178/§180 | 已综合能力K/Y/D、历史贡献S+Cert_h、L0—L3与当前U1-R合成边界；需新版本化候选与Q-GAP13-5预注册，尚未证明新机制形成或递归；GAP-13 OPEN | OPEN | DOCUMENTED | [综合裁决](decisions/A_BASIS_COMPOSITION_SYNTHESIS.md)、[R5B](mathematics/NL54_R5B_HISTORICAL_CONTRIBUTION.md)、[未来闭包](mathematics/U1_FUTURE_STATE_CLOSURE_REACHABILITY.md)、[§159](artifacts/U1_FUTURE_STATE_CLOSURE/witnessed_writer_handoff/RESULT159.md)、[§178](artifacts/U1_FUTURE_STATE_CLOSURE/productive_contribution_carry/RESULT178.md)、[§180](artifacts/U1_FUTURE_STATE_CLOSURE/product_feedback_consumer/RESULT180.md)、[Q-GAP13-4a](artifacts/U1_R_UNIFIED/gap13_361_367/RESULT.md) |
+| S01 | 如何把既有最小单元组合能力、功能身份、历史消费证据与 U1-R 物理统一为可实现的基础组合约束？ | H01/BRW1–BRW6、U09/U10、SR-01、Q-GAP13-1—4b/5a/6、NL54-R5B、未来闭包、§159/§178/§180 | 已综合能力K/Y/D、历史贡献S+Cert_h、L0—L3与当前U1-R合成边界；Q-GAP13-5a固定64→11单关系链/53排除，新增接受/独立状态/后继加工/功能组织四层区分；需新版本化候选与Q-GAP13-5预注册，尚未证明功能组织或递归；GAP-13 OPEN | OPEN | DOCUMENTED | [综合裁决](decisions/A_BASIS_COMPOSITION_SYNTHESIS.md)、[R5B](mathematics/NL54_R5B_HISTORICAL_CONTRIBUTION.md)、[未来闭包](mathematics/U1_FUTURE_STATE_CLOSURE_REACHABILITY.md)、[§159](artifacts/U1_FUTURE_STATE_CLOSURE/witnessed_writer_handoff/RESULT159.md)、[§178](artifacts/U1_FUTURE_STATE_CLOSURE/productive_contribution_carry/RESULT178.md)、[§180](artifacts/U1_FUTURE_STATE_CLOSURE/product_feedback_consumer/RESULT180.md)、[Q-GAP13-4a](artifacts/U1_R_UNIFIED/gap13_361_367/RESULT.md)、[Q-GAP13-5a 核验](artifacts/U1_R_UNIFIED/gap13_5a_chain_causal_check/RESULT.md)、[四层综合](decisions/A_Q_GAP13_5A_AUDIT_AND_LAYERED_SYNTHESIS.md) |
 <!-- MAP_NODES_END -->
 
 <!-- MAP_EDGES_BEGIN -->

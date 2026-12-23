@@ -58,6 +58,9 @@ CSV_COLS = [
     "t2_physics_overwrote_p", "t2_delta_contains_p",
     "remove_d_rows_changed", "actual_pair_roles", "remove_d_pair_roles",
     "revert_p_pair_roles", "restore_p_pair_roles",
+    "strict_positive_chain", "r4_full_recompose_event_equal",
+    "remove_d_same_word_relation_offered", "restore_p_event_equals_actual",
+    "revert_p_event_equals_actual",
     "accepted_pair_readers", "accepted_reader_write_changes",
     "actual_relation_changes", "actual_firstfill",
     "remove_d_relation_changes", "remove_d_firstfill",
@@ -353,19 +356,54 @@ def main(outdir):
         rs[j][k] = v
         after_restore_p, ev_restore_p = step(tuple(tuple(row) for row in rs))
 
-        # R4: full restore must reproduce actual event and post-state.
-        after_full, ev_full = step(tuple(post_rows))
-        if enc(ev_full) != enc(a2) or after_full.digest() != states[idx + 2].digest():
-            raise AssertionError(("full restore did not match actual", rec))
-        stats["full_restore_exact"] += 1
+        # R4: recompute ALL actual accepted relations from X1 through native
+        # composition, verify the t+1 post-state, then step t+2 from that
+        # recomposed state. This is the corrected full-restore arm (AUD-69).
+        rows_recomposed, accepted_recomposed, conflict_recomp, status_recomp = (
+            _compose_derived(X1, tuple(accepted), a1["tick"]))
+        recompose_rows_equal = (
+            rows_recomposed == post_rows and
+            status_recomp == a1["status"] and
+            sorted(sk_rel(x) for x in accepted_recomposed) ==
+            sorted(sk_rel(x) for x in accepted))
+        if not recompose_rows_equal:
+            raise AssertionError(("R4 full recomposition did not match t+1 state", rec))
+        after_full, ev_full = step(rows_recomposed)
+        full_recompose_event_equal = (
+            enc(ev_full) == enc(a2) and
+            after_full.digest() == states[idx + 2].digest())
+        if not full_recompose_event_equal:
+            raise AssertionError(("R4 recomposed event did not match actual", rec))
+        stats["full_recompose_rows_equal"] += recompose_rows_equal
+        stats["full_recompose_event_equal"] += full_recompose_event_equal
 
         rows_changed = rows_rm != post_rows
         rm_roles = role_presence(ev_rm, pair)
         revert_roles = role_presence(ev_revert, pair)
         restore_roles = role_presence(ev_restore_p, pair)
         actual_roles = role_presence(a2, pair)
-        if rows_changed and not rm_roles:
+        restore_roles_equal = (
+            role_counts(ev_restore_p, pair) == role_counts(a2, pair))
+        # AUD-70: pair disappearance is not relation-identity disappearance.
+        same_word = lambda x: (
+            x["actor"] == d["actor"] and x["address"] == d["address"] and
+            x["kind"] == d["kind"] and x["word"] == d["word"])
+        same_word_offered = any(same_word(x) for x in ev_rm["offered"])
+        same_struct_offered = any(sk_dict(x) == sd for x in ev_rm["offered"])
+        same_struct_activated = any(sk_dict(x) == sd for x in ev_rm["activated"])
+        same_struct_accepted = any(sk_dict(x) == sd for x in ev_rm["accepted"])
+        # AUD-71: explicit strict conjunction gate, not merely rows/read loss.
+        strict_positive = (
+            actual_roles and value_changed and unique_writer and
+            not physics_overwrote and bool(delta_entries) and
+            rows_changed and not rm_roles and not revert_roles and
+            bool(restore_roles) and restore_roles_equal and
+            recompose_rows_equal and full_recompose_event_equal)
+        minimal_positive = rows_changed and not rm_roles
+        if strict_positive:
             classification = "relation_specific_offer_read_loss"
+        elif minimal_positive:
+            classification = "relation_changed_but_not_strict"
         elif not rows_changed and rm_roles:
             if not value_changed and unique_writer:
                 classification = "write_noop_unique_writer"
@@ -378,6 +416,9 @@ def main(outdir):
         else:
             classification = "other"
         stats["classification:" + classification] += 1
+        stats["strict_positive_records"] += strict_positive
+        stats["minimal_positive_records"] += minimal_positive
+        stats["strict_vs_minimal_mismatch"] += (strict_positive != minimal_positive)
         if classification == "relation_specific_offer_read_loss":
             stats["relation_specific_chain_records"] += 1
 
@@ -385,6 +426,16 @@ def main(outdir):
             a2, pair, a2["pre_rel"], states[idx + 2].base.rows)
         accepted_readers = [r for r in actual_readers if "accepted" in r["roles"]]
         accepted_changes = sum(len(r["write_changes_to_post"]) for r in accepted_readers)
+        # AUD-72 diagnostics: changed target fields among accepted pair-readers
+        # may be shared by multiple relations (joint output, not unique attribution).
+        accepted_change_targets = []
+        for reader in accepted_readers:
+            for change in reader["write_changes_to_post"]:
+                parts = change.split(":")
+                accepted_change_targets.append(parts[0] + ":" + parts[1])
+        target_counts = collections.Counter(accepted_change_targets)
+        shared_change_targets = sorted(
+            key for key, count in target_counts.items() if count > 1)
         actual_out = output_summary(a2, states[idx + 2])
         rm_out = output_summary(ev_rm, after_rm)
         rev_out = output_summary(ev_revert, after_revert)
@@ -393,7 +444,7 @@ def main(outdir):
         # Conservative per-record flags.
         field_value_necessary = bool(actual_roles) and not revert_roles
         p_restored_pair_present = bool(restore_roles)
-        if classification == "relation_specific_offer_read_loss":
+        if strict_positive:
             if not (value_changed and not physics_overwrote):
                 raise AssertionError(("sensitive record lacks value lineage", rec))
         norm_window = normalize_window(window)
@@ -422,6 +473,10 @@ def main(outdir):
                 "pair_roles": rm_roles,
                 "pair_role_counts": role_counts(ev_rm, pair),
                 "event_equals_actual": enc(ev_rm) == enc(a2),
+                "same_word_relation_offered": same_word_offered,
+                "same_struct_relation_offered": same_struct_offered,
+                "same_struct_relation_activated": same_struct_activated,
+                "same_struct_relation_accepted": same_struct_accepted,
                 "readers": reader_summary(ev_rm, pair, ev_rm["pre_rel"],
                                           after_rm.base.rows),
                 "output": rm_out,
@@ -438,11 +493,19 @@ def main(outdir):
             "restore_p_on_remove_d": {
                 "pair_roles": restore_roles,
                 "pair_role_counts": role_counts(ev_restore_p, pair),
+                "role_counts_equal_actual": restore_roles_equal,
                 "event_equals_actual": enc(ev_restore_p) == enc(a2),
                 "readers": reader_summary(ev_restore_p, pair,
                                           ev_restore_p["pre_rel"],
                                           after_restore_p.base.rows),
                 "output": rest_out,
+            },
+            "full_recompose": {
+                "rows_equal_actual_t1": recompose_rows_equal,
+                "event_equals_actual_t2": full_recompose_event_equal,
+                "recomposed_accepted_count": len(accepted_recomposed),
+                "recomposed_status": status_recomp,
+                "recomposed_conflict": conflict_recomp,
             },
             "actual": {
                 "pair_roles": actual_roles,
@@ -450,6 +513,8 @@ def main(outdir):
                 "readers": actual_readers,
                 "accepted_pair_reader_count": len(accepted_readers),
                 "accepted_pair_reader_write_changes": accepted_changes,
+                "accepted_pair_reader_change_targets": sorted(target_counts),
+                "accepted_pair_reader_shared_change_targets": shared_change_targets,
                 "output": actual_out,
             },
             "flags": {
@@ -457,8 +522,12 @@ def main(outdir):
                 "single_relation_kills_pair_read": not rm_roles,
                 "field_revert_kills_pair_read": not revert_roles,
                 "restore_p_preserves_pair_read": bool(restore_roles),
+                "restore_p_role_counts_equal_actual": restore_roles_equal,
                 "value_lineage_no_physics_overwrite": value_changed and not physics_overwrote,
-                "relation_specific_chain": classification == "relation_specific_offer_read_loss",
+                "minimal_relation_condition": minimal_positive,
+                "strict_positive_chain": strict_positive,
+                "full_recompose_event_equal": full_recompose_event_equal,
+                "relation_specific_chain": strict_positive,
             },
             "classification": classification,
         }
@@ -491,10 +560,34 @@ def main(outdir):
         not r["revert_p"]["pair_roles"] for r in records)
     stats["restore_p_preserves_pair_read"] = sum(
         bool(r["restore_p_on_remove_d"]["pair_roles"]) for r in records)
+    stats["revert_p_event_equals_actual"] = sum(
+        r["revert_p"]["event_equals_actual"] for r in records)
+    stats["restore_p_event_equals_actual"] = sum(
+        r["restore_p_on_remove_d"]["event_equals_actual"] for r in records)
+    stats["restore_p_role_counts_equal_actual"] = sum(
+        r["restore_p_on_remove_d"]["role_counts_equal_actual"] for r in records)
+    stats["remove_d_same_word_relation_offered"] = sum(
+        r["remove_d"]["same_word_relation_offered"] for r in records)
+    stats["remove_d_same_struct_relation_offered"] = sum(
+        r["remove_d"]["same_struct_relation_offered"] for r in records)
+    stats["remove_d_same_struct_relation_accepted"] = sum(
+        r["remove_d"]["same_struct_relation_accepted"] for r in records)
     stats["accepted_pair_reader_records"] = sum(
         bool(r["actual"]["accepted_pair_reader_count"]) for r in records)
     stats["accepted_reader_write_change_records"] = sum(
         bool(r["actual"]["accepted_pair_reader_write_changes"]) for r in records)
+    stats["accepted_reader_shared_change_target_records"] = sum(
+        bool(r["actual"]["accepted_pair_reader_shared_change_targets"])
+        for r in records)
+    stats["relation_specific_remove_d_same_word_relation_offered"] = sum(
+        r["remove_d"]["same_word_relation_offered"] for r in sens)
+    stats["relation_specific_remove_d_same_struct_relation_offered"] = sum(
+        r["remove_d"]["same_struct_relation_offered"] for r in sens)
+    stats["relation_specific_remove_d_same_struct_relation_accepted"] = sum(
+        r["remove_d"]["same_struct_relation_accepted"] for r in sens)
+    stats["relation_specific_accepted_reader_shared_change_records"] = sum(
+        bool(r["actual"]["accepted_pair_reader_shared_change_targets"])
+        for r in sens)
     stats["relation_specific_accepted_pair_reader_records"] = sum(
         bool(r["actual"]["accepted_pair_reader_count"]) for r in sens)
     stats["relation_specific_accepted_reader_write_change_records"] = sum(
@@ -510,7 +603,7 @@ def main(outdir):
         stats["non_sensitive_class:" + r["classification"]] += 1
 
     result = {
-        "schema": "gap13-5a-single-relation-causal-check-v1",
+        "schema": "gap13-5a-single-relation-causal-check-v2",
         "inputs": EXPECTED,
         "fixed_witness_set": {
             "raw_records": len(records),
@@ -525,7 +618,8 @@ def main(outdir):
                            "keep offered/activated/cost/credit/history/tick/tape fixed; same t+2 token",
             "R2_revert_p": "set only witness field p back to t+1 pre-composition value on actual t+1 post rows",
             "R3_restore_p": "R1 rows plus restore only p to actual post value",
-            "R4_full_restore": "all actual accepted relations; must reproduce actual event/state",
+            "R4_full_recompose": "recompute all actual accepted relations from X1 with _compose_derived; "
+                                 "must equal actual t+1 rows/status, then step t+2 and compare actual event/state",
         },
         "summary": dict(sorted(stats.items())),
         "records": records,
@@ -534,9 +628,14 @@ def main(outdir):
             "no new machine or natural run. Single-relation removal is a fixed-archive "
             "composition intervention with cost/credit/offered set held fixed, not a claim "
             "that d would have zero cost if it were never offered. Field revert is a state "
-            "diagnostic, not a native relation deletion. Successful t+2 read/delta dependence "
-            "is not value lineage to a consumer, old-F preservation, new combination, "
-            "functional identity, recursion, or natural evidence; independent D remains pending."
+            "diagnostic, not a native relation deletion. Pair (p,v) read disappearance does "
+            "not mean the relation identity disappears; the same relation may still be offered "
+            "with another read value. Restoring p can restore pair read roles without restoring "
+            "the full event/state (e.g. SEAL also changes BORN). Accepted-reader write changes "
+            "are joint composition/state effects, not unique attribution. Successful t+2 "
+            "read/delta dependence is not value lineage to a consumer, old-F preservation, "
+            "new combination, functional identity, recursion, or natural evidence; "
+            "independent D remains pending."
         ),
     }
     (out / "causal_check_result.json").write_text(
@@ -569,6 +668,15 @@ def main(outdir):
                 "remove_d_pair_roles": ",".join(r["remove_d"]["pair_roles"]),
                 "revert_p_pair_roles": ",".join(r["revert_p"]["pair_roles"]),
                 "restore_p_pair_roles": ",".join(r["restore_p_on_remove_d"]["pair_roles"]),
+                "strict_positive_chain": y(r["flags"]["strict_positive_chain"]),
+                "r4_full_recompose_event_equal": y(
+                    r["full_recompose"]["event_equals_actual_t2"]),
+                "remove_d_same_word_relation_offered": y(
+                    r["remove_d"]["same_word_relation_offered"]),
+                "restore_p_event_equals_actual": y(
+                    r["restore_p_on_remove_d"]["event_equals_actual"]),
+                "revert_p_event_equals_actual": y(
+                    r["revert_p"]["event_equals_actual"]),
                 "accepted_pair_readers": r["actual"]["accepted_pair_reader_count"],
                 "accepted_reader_write_changes": r["actual"]["accepted_pair_reader_write_changes"],
                 "actual_relation_changes": len(r["actual"]["output"]["relation_changes"]),

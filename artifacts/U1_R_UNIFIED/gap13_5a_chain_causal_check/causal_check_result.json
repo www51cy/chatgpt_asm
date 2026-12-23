@@ -1,5 +1,5 @@
 {
-  "boundary": "Only the fixed 64 Q-GAP13-5a witnesses are examined; no archive-wide rescan, no new machine or natural run. Single-relation removal is a fixed-archive composition intervention with cost/credit/offered set held fixed, not a claim that d would have zero cost if it were never offered. Field revert is a state diagnostic, not a native relation deletion. Successful t+2 read/delta dependence is not value lineage to a consumer, old-F preservation, new combination, functional identity, recursion, or natural evidence; independent D remains pending.",
+  "boundary": "Only the fixed 64 Q-GAP13-5a witnesses are examined; no archive-wide rescan, no new machine or natural run. Single-relation removal is a fixed-archive composition intervention with cost/credit/offered set held fixed, not a claim that d would have zero cost if it were never offered. Field revert is a state diagnostic, not a native relation deletion. Pair (p,v) read disappearance does not mean the relation identity disappears; the same relation may still be offered with another read value. Restoring p can restore pair read roles without restoring the full event/state (e.g. SEAL also changes BORN). Accepted-reader write changes are joint composition/state effects, not unique attribution. Successful t+2 read/delta dependence is not value lineage to a consumer, old-F preservation, new combination, functional identity, recursion, or natural evidence; independent D remains pending.",
   "fixed_witness_set": {
     "normalization": "strip leading formation stratum screen|/holdout| from window; signature includes window,t,actor,address,kind,word,write_field,write_value",
     "raw_records": 64,
@@ -16,7 +16,7 @@
     "R1_remove_d": "remove only witness accepted relation d from t+1 composition; keep offered/activated/cost/credit/history/tick/tape fixed; same t+2 token",
     "R2_revert_p": "set only witness field p back to t+1 pre-composition value on actual t+1 post rows",
     "R3_restore_p": "R1 rows plus restore only p to actual post value",
-    "R4_full_restore": "all actual accepted relations; must reproduce actual event/state"
+    "R4_full_recompose": "recompute all actual accepted relations from X1 with _compose_derived; must equal actual t+1 rows/status, then step t+2 and compare actual event/state"
   },
   "records": [
     {
@@ -37,7 +37,13 @@
         ]
       ],
       "actual": {
+        "accepted_pair_reader_change_targets": [
+          "1:4"
+        ],
         "accepted_pair_reader_count": 2,
+        "accepted_pair_reader_shared_change_targets": [
+          "1:4"
+        ],
         "accepted_pair_reader_write_changes": 2,
         "output": {
           "accepted_count": 2,
@@ -130,11 +136,22 @@
       "field_class": "control:R0",
       "flags": {
         "field_revert_kills_pair_read": false,
+        "full_recompose_event_equal": true,
+        "minimal_relation_condition": false,
         "relation_specific_chain": false,
         "restore_p_preserves_pair_read": true,
+        "restore_p_role_counts_equal_actual": true,
         "single_relation_kills_pair_read": false,
         "single_relation_rows_changed": false,
+        "strict_positive_chain": false,
         "value_lineage_no_physics_overwrite": false
+      },
+      "full_recompose": {
+        "event_equals_actual_t2": true,
+        "recomposed_accepted_count": 2,
+        "recomposed_conflict": [],
+        "recomposed_status": "COMMIT",
+        "rows_equal_actual_t1": true
       },
       "normalized_signature": [
         "store/writer/segments/000000694961-000000695232.jsonl.gz|compat|694977",
@@ -241,6 +258,10 @@
           }
         ],
         "rows_changed": false,
+        "same_struct_relation_accepted": true,
+        "same_struct_relation_activated": true,
+        "same_struct_relation_offered": true,
+        "same_word_relation_offered": true,
         "status": "COMMIT"
       },
       "restore_p_on_remove_d": {
@@ -330,7 +351,8 @@
               "1:4=2"
             ]
           }
-        ]
+        ],
+        "role_counts_equal_actual": true
       },
       "revert_p": {
         "event_equals_actual": true,
@@ -467,7 +489,13 @@
         ]
       ],
       "actual": {
+        "accepted_pair_reader_change_targets": [
+          "0:4"
+        ],
         "accepted_pair_reader_count": 4,
+        "accepted_pair_reader_shared_change_targets": [
+          "0:4"
+        ],
         "accepted_pair_reader_write_changes": 3,
         "output": {
           "accepted_count": 4,
@@ -616,11 +644,22 @@
       "field_class": "control:R0",
       "flags": {
         "field_revert_kills_pair_read": false,
+        "full_recompose_event_equal": true,
+        "minimal_relation_condition": false,
         "relation_specific_chain": false,
         "restore_p_preserves_pair_read": true,
+        "restore_p_role_counts_equal_actual": true,
         "single_relation_kills_pair_read": false,
         "single_relation_rows_changed": false,
+        "strict_positive_chain": false,
         "value_lineage_no_physics_overwrite": false
+      },
+      "full_recompose": {
+        "event_equals_actual_t2": true,
+        "recomposed_accepted_count": 4,
+        "recomposed_conflict": [],
+        "recomposed_status": "COMMIT",
+        "rows_equal_actual_t1": true
       },
       "normalized_signature": [
         "store/writer/segments/000000005985-000000006256.jsonl.gz|compat|6001",
@@ -783,6 +822,10 @@
           }
         ],
         "rows_changed": false,
+        "same_struct_relation_accepted": true,
+        "same_struct_relation_activated": true,
+        "same_struct_relation_offered": true,
+        "same_word_relation_offered": true,
         "status": "COMMIT"
       },
       "restore_p_on_remove_d": {
@@ -928,7 +971,8 @@
               "0:4=2"
             ]
           }
-        ]
+        ],
+        "role_counts_equal_actual": true
       },
       "revert_p": {
         "event_equals_actual": true,
@@ -1114,7 +1158,11 @@
         ]
       ],
       "actual": {
+        "accepted_pair_reader_change_targets": [
+          "1:9"
+        ],
         "accepted_pair_reader_count": 1,
+        "accepted_pair_reader_shared_change_targets": [],
         "accepted_pair_reader_write_changes": 1,
         "output": {
           "accepted_count": 4,
@@ -1193,11 +1241,22 @@
       "field_class": "content",
       "flags": {
         "field_revert_kills_pair_read": false,
+        "full_recompose_event_equal": true,
+        "minimal_relation_condition": false,
         "relation_specific_chain": false,
         "restore_p_preserves_pair_read": true,
+        "restore_p_role_counts_equal_actual": true,
         "single_relation_kills_pair_read": false,
         "single_relation_rows_changed": false,
+        "strict_positive_chain": false,
         "value_lineage_no_physics_overwrite": false
+      },
+      "full_recompose": {
+        "event_equals_actual_t2": true,
+        "recomposed_accepted_count": 4,
+        "recomposed_conflict": [],
+        "recomposed_status": "COMMIT",
+        "rows_equal_actual_t1": true
       },
       "normalized_signature": [
         "store/writer/segments/000000005985-000000006256.jsonl.gz|compat|6001",
@@ -1290,6 +1349,10 @@
           }
         ],
         "rows_changed": false,
+        "same_struct_relation_accepted": true,
+        "same_struct_relation_activated": true,
+        "same_struct_relation_offered": true,
+        "same_word_relation_offered": true,
         "status": "COMMIT"
       },
       "restore_p_on_remove_d": {
@@ -1365,7 +1428,8 @@
               "1:9=2"
             ]
           }
-        ]
+        ],
+        "role_counts_equal_actual": true
       },
       "revert_p": {
         "event_equals_actual": true,
@@ -1474,7 +1538,11 @@
         ]
       ],
       "actual": {
+        "accepted_pair_reader_change_targets": [
+          "1:9"
+        ],
         "accepted_pair_reader_count": 1,
+        "accepted_pair_reader_shared_change_targets": [],
         "accepted_pair_reader_write_changes": 1,
         "output": {
           "accepted_count": 4,
@@ -1545,11 +1613,22 @@
       "field_class": "content",
       "flags": {
         "field_revert_kills_pair_read": true,
+        "full_recompose_event_equal": true,
+        "minimal_relation_condition": true,
         "relation_specific_chain": true,
         "restore_p_preserves_pair_read": true,
+        "restore_p_role_counts_equal_actual": true,
         "single_relation_kills_pair_read": true,
         "single_relation_rows_changed": true,
+        "strict_positive_chain": true,
         "value_lineage_no_physics_overwrite": true
+      },
+      "full_recompose": {
+        "event_equals_actual_t2": true,
+        "recomposed_accepted_count": 4,
+        "recomposed_conflict": [],
+        "recomposed_status": "COMMIT",
+        "rows_equal_actual_t1": true
       },
       "normalized_signature": [
         "store/writer/segments/000000005985-000000006256.jsonl.gz|compat|6001",
@@ -1590,6 +1669,10 @@
         "pair_roles": [],
         "readers": [],
         "rows_changed": true,
+        "same_struct_relation_accepted": true,
+        "same_struct_relation_activated": true,
+        "same_struct_relation_offered": true,
+        "same_word_relation_offered": true,
         "status": "COMMIT"
       },
       "restore_p_on_remove_d": {
@@ -1657,7 +1740,8 @@
               "1:9=1"
             ]
           }
-        ]
+        ],
+        "role_counts_equal_actual": true
       },
       "revert_p": {
         "event_equals_actual": false,
@@ -1726,7 +1810,9 @@
         ]
       ],
       "actual": {
+        "accepted_pair_reader_change_targets": [],
         "accepted_pair_reader_count": 1,
+        "accepted_pair_reader_shared_change_targets": [],
         "accepted_pair_reader_write_changes": 0,
         "output": {
           "accepted_count": 1,
@@ -1854,11 +1940,22 @@
       "field_class": "control:R0",
       "flags": {
         "field_revert_kills_pair_read": false,
+        "full_recompose_event_equal": true,
+        "minimal_relation_condition": false,
         "relation_specific_chain": false,
         "restore_p_preserves_pair_read": true,
+        "restore_p_role_counts_equal_actual": true,
         "single_relation_kills_pair_read": false,
         "single_relation_rows_changed": false,
+        "strict_positive_chain": false,
         "value_lineage_no_physics_overwrite": false
+      },
+      "full_recompose": {
+        "event_equals_actual_t2": true,
+        "recomposed_accepted_count": 4,
+        "recomposed_conflict": [],
+        "recomposed_status": "COMMIT",
+        "rows_equal_actual_t1": true
       },
       "normalized_signature": [
         "store/writer/segments/000000005985-000000006256.jsonl.gz|compat|6001",
@@ -2000,6 +2097,10 @@
           }
         ],
         "rows_changed": false,
+        "same_struct_relation_accepted": false,
+        "same_struct_relation_activated": false,
+        "same_struct_relation_offered": true,
+        "same_word_relation_offered": true,
         "status": "COMMIT"
       },
       "restore_p_on_remove_d": {
@@ -2124,7 +2225,8 @@
               "0:4=1"
             ]
           }
-        ]
+        ],
+        "role_counts_equal_actual": true
       },
       "revert_p": {
         "event_equals_actual": true,
@@ -2317,7 +2419,13 @@
         ]
       ],
       "actual": {
+        "accepted_pair_reader_change_targets": [
+          "0:4"
+        ],
         "accepted_pair_reader_count": 7,
+        "accepted_pair_reader_shared_change_targets": [
+          "0:4"
+        ],
         "accepted_pair_reader_write_changes": 5,
         "output": {
           "accepted_count": 8,
@@ -2568,11 +2676,22 @@
       "field_class": "control:R0",
       "flags": {
         "field_revert_kills_pair_read": false,
+        "full_recompose_event_equal": true,
+        "minimal_relation_condition": false,
         "relation_specific_chain": false,
         "restore_p_preserves_pair_read": true,
+        "restore_p_role_counts_equal_actual": true,
         "single_relation_kills_pair_read": false,
         "single_relation_rows_changed": false,
+        "strict_positive_chain": false,
         "value_lineage_no_physics_overwrite": false
+      },
+      "full_recompose": {
+        "event_equals_actual_t2": true,
+        "recomposed_accepted_count": 7,
+        "recomposed_conflict": [],
+        "recomposed_status": "COMMIT",
+        "rows_equal_actual_t1": true
       },
       "normalized_signature": [
         "store/writer/segments/000000038081-000000038352.jsonl.gz|compat|38097",
@@ -2837,6 +2956,10 @@
           }
         ],
         "rows_changed": false,
+        "same_struct_relation_accepted": true,
+        "same_struct_relation_activated": true,
+        "same_struct_relation_offered": true,
+        "same_word_relation_offered": true,
         "status": "COMMIT"
       },
       "restore_p_on_remove_d": {
@@ -3084,7 +3207,8 @@
               "0:4=2"
             ]
           }
-        ]
+        ],
+        "role_counts_equal_actual": true
       },
       "revert_p": {
         "event_equals_actual": true,
@@ -3365,7 +3489,14 @@
         ]
       ],
       "actual": {
+        "accepted_pair_reader_change_targets": [
+          "1:2",
+          "1:4"
+        ],
         "accepted_pair_reader_count": 8,
+        "accepted_pair_reader_shared_change_targets": [
+          "1:4"
+        ],
         "accepted_pair_reader_write_changes": 6,
         "output": {
           "accepted_count": 13,
@@ -4566,11 +4697,22 @@
       "field_class": "control:S",
       "flags": {
         "field_revert_kills_pair_read": true,
+        "full_recompose_event_equal": true,
+        "minimal_relation_condition": true,
         "relation_specific_chain": true,
         "restore_p_preserves_pair_read": true,
+        "restore_p_role_counts_equal_actual": true,
         "single_relation_kills_pair_read": true,
         "single_relation_rows_changed": true,
+        "strict_positive_chain": true,
         "value_lineage_no_physics_overwrite": true
+      },
+      "full_recompose": {
+        "event_equals_actual_t2": true,
+        "recomposed_accepted_count": 8,
+        "recomposed_conflict": [],
+        "recomposed_status": "COMMIT",
+        "rows_equal_actual_t1": true
       },
       "normalized_signature": [
         "store/writer/segments/000000038081-000000038352.jsonl.gz|compat|38097",
@@ -4629,6 +4771,10 @@
         "pair_roles": [],
         "readers": [],
         "rows_changed": true,
+        "same_struct_relation_accepted": false,
+        "same_struct_relation_activated": false,
+        "same_struct_relation_offered": true,
+        "same_word_relation_offered": true,
         "status": "COMMIT"
       },
       "restore_p_on_remove_d": {
@@ -5826,7 +5972,8 @@
               "1:2=1"
             ]
           }
-        ]
+        ],
+        "role_counts_equal_actual": true
       },
       "revert_p": {
         "event_equals_actual": false,
@@ -5930,7 +6077,13 @@
         ]
       ],
       "actual": {
+        "accepted_pair_reader_change_targets": [
+          "1:9"
+        ],
         "accepted_pair_reader_count": 2,
+        "accepted_pair_reader_shared_change_targets": [
+          "1:9"
+        ],
         "accepted_pair_reader_write_changes": 2,
         "output": {
           "accepted_count": 8,
@@ -6060,11 +6213,22 @@
       "field_class": "content",
       "flags": {
         "field_revert_kills_pair_read": false,
+        "full_recompose_event_equal": true,
+        "minimal_relation_condition": false,
         "relation_specific_chain": false,
         "restore_p_preserves_pair_read": true,
+        "restore_p_role_counts_equal_actual": true,
         "single_relation_kills_pair_read": false,
         "single_relation_rows_changed": false,
+        "strict_positive_chain": false,
         "value_lineage_no_physics_overwrite": false
+      },
+      "full_recompose": {
+        "event_equals_actual_t2": true,
+        "recomposed_accepted_count": 13,
+        "recomposed_conflict": [],
+        "recomposed_status": "COMMIT",
+        "rows_equal_actual_t1": true
       },
       "normalized_signature": [
         "store/writer/segments/000000038081-000000038352.jsonl.gz|compat|38097",
@@ -6208,6 +6372,10 @@
           }
         ],
         "rows_changed": false,
+        "same_struct_relation_accepted": true,
+        "same_struct_relation_activated": true,
+        "same_struct_relation_offered": true,
+        "same_word_relation_offered": true,
         "status": "COMMIT"
       },
       "restore_p_on_remove_d": {
@@ -6334,7 +6502,8 @@
               "1:4=2"
             ]
           }
-        ]
+        ],
+        "role_counts_equal_actual": true
       },
       "revert_p": {
         "event_equals_actual": true,
@@ -6529,7 +6698,9 @@
         ]
       ],
       "actual": {
+        "accepted_pair_reader_change_targets": [],
         "accepted_pair_reader_count": 0,
+        "accepted_pair_reader_shared_change_targets": [],
         "accepted_pair_reader_write_changes": 0,
         "output": {
           "accepted_count": 5,
@@ -6740,11 +6911,22 @@
       "field_class": "control:R0",
       "flags": {
         "field_revert_kills_pair_read": false,
+        "full_recompose_event_equal": true,
+        "minimal_relation_condition": false,
         "relation_specific_chain": false,
         "restore_p_preserves_pair_read": true,
+        "restore_p_role_counts_equal_actual": true,
         "single_relation_kills_pair_read": false,
         "single_relation_rows_changed": false,
+        "strict_positive_chain": false,
         "value_lineage_no_physics_overwrite": false
+      },
+      "full_recompose": {
+        "event_equals_actual_t2": true,
+        "recomposed_accepted_count": 8,
+        "recomposed_conflict": [],
+        "recomposed_status": "COMMIT",
+        "rows_equal_actual_t1": true
       },
       "normalized_signature": [
         "store/writer/segments/000000038081-000000038352.jsonl.gz|compat|38097",
@@ -6969,6 +7151,10 @@
           }
         ],
         "rows_changed": false,
+        "same_struct_relation_accepted": false,
+        "same_struct_relation_activated": false,
+        "same_struct_relation_offered": true,
+        "same_word_relation_offered": true,
         "status": "COMMIT"
       },
       "restore_p_on_remove_d": {
@@ -7176,7 +7362,8 @@
               "0:4=1"
             ]
           }
-        ]
+        ],
+        "role_counts_equal_actual": true
       },
       "revert_p": {
         "event_equals_actual": true,
@@ -7431,7 +7618,9 @@
         ]
       ],
       "actual": {
+        "accepted_pair_reader_change_targets": [],
         "accepted_pair_reader_count": 2,
+        "accepted_pair_reader_shared_change_targets": [],
         "accepted_pair_reader_write_changes": 0,
         "output": {
           "accepted_count": 4,
@@ -7538,11 +7727,22 @@
       "field_class": "content",
       "flags": {
         "field_revert_kills_pair_read": true,
+        "full_recompose_event_equal": true,
+        "minimal_relation_condition": false,
         "relation_specific_chain": false,
         "restore_p_preserves_pair_read": true,
+        "restore_p_role_counts_equal_actual": true,
         "single_relation_kills_pair_read": false,
         "single_relation_rows_changed": false,
+        "strict_positive_chain": false,
         "value_lineage_no_physics_overwrite": true
+      },
+      "full_recompose": {
+        "event_equals_actual_t2": true,
+        "recomposed_accepted_count": 3,
+        "recomposed_conflict": [],
+        "recomposed_status": "COMMIT",
+        "rows_equal_actual_t1": true
       },
       "normalized_signature": [
         "store/writer/segments/000000075617-000000075888.jsonl.gz|compat|75633",
@@ -7663,6 +7863,10 @@
           }
         ],
         "rows_changed": false,
+        "same_struct_relation_accepted": true,
+        "same_struct_relation_activated": true,
+        "same_struct_relation_offered": true,
+        "same_word_relation_offered": true,
         "status": "COMMIT"
       },
       "restore_p_on_remove_d": {
@@ -7766,7 +7970,8 @@
               "2:9=0"
             ]
           }
-        ]
+        ],
+        "role_counts_equal_actual": true
       },
       "revert_p": {
         "event_equals_actual": false,
@@ -7845,7 +8050,9 @@
         ]
       ],
       "actual": {
+        "accepted_pair_reader_change_targets": [],
         "accepted_pair_reader_count": 0,
+        "accepted_pair_reader_shared_change_targets": [],
         "accepted_pair_reader_write_changes": 0,
         "output": {
           "accepted_count": 8,
@@ -7954,11 +8161,22 @@
       "field_class": "content",
       "flags": {
         "field_revert_kills_pair_read": false,
+        "full_recompose_event_equal": true,
+        "minimal_relation_condition": false,
         "relation_specific_chain": false,
         "restore_p_preserves_pair_read": true,
+        "restore_p_role_counts_equal_actual": true,
         "single_relation_kills_pair_read": false,
         "single_relation_rows_changed": false,
+        "strict_positive_chain": false,
         "value_lineage_no_physics_overwrite": false
+      },
+      "full_recompose": {
+        "event_equals_actual_t2": true,
+        "recomposed_accepted_count": 4,
+        "recomposed_conflict": [],
+        "recomposed_status": "COMMIT",
+        "rows_equal_actual_t1": true
       },
       "normalized_signature": [
         "store/writer/segments/000000075617-000000075888.jsonl.gz|compat|75633",
@@ -8081,6 +8299,10 @@
           }
         ],
         "rows_changed": false,
+        "same_struct_relation_accepted": false,
+        "same_struct_relation_activated": false,
+        "same_struct_relation_offered": true,
+        "same_word_relation_offered": true,
         "status": "COMMIT"
       },
       "restore_p_on_remove_d": {
@@ -8186,7 +8408,8 @@
               "2:9=0"
             ]
           }
-        ]
+        ],
+        "role_counts_equal_actual": true
       },
       "revert_p": {
         "event_equals_actual": true,
@@ -8325,7 +8548,11 @@
         ]
       ],
       "actual": {
+        "accepted_pair_reader_change_targets": [
+          "1:56"
+        ],
         "accepted_pair_reader_count": 1,
+        "accepted_pair_reader_shared_change_targets": [],
         "accepted_pair_reader_write_changes": 1,
         "output": {
           "accepted_count": 4,
@@ -8479,11 +8706,22 @@
       "field_class": "content",
       "flags": {
         "field_revert_kills_pair_read": true,
+        "full_recompose_event_equal": true,
+        "minimal_relation_condition": true,
         "relation_specific_chain": true,
         "restore_p_preserves_pair_read": true,
+        "restore_p_role_counts_equal_actual": true,
         "single_relation_kills_pair_read": true,
         "single_relation_rows_changed": true,
+        "strict_positive_chain": true,
         "value_lineage_no_physics_overwrite": true
+      },
+      "full_recompose": {
+        "event_equals_actual_t2": true,
+        "recomposed_accepted_count": 8,
+        "recomposed_conflict": [],
+        "recomposed_status": "COMMIT",
+        "rows_equal_actual_t1": true
       },
       "normalized_signature": [
         "store/writer/segments/000000075617-000000075888.jsonl.gz|compat|75633",
@@ -8541,6 +8779,10 @@
         "pair_roles": [],
         "readers": [],
         "rows_changed": true,
+        "same_struct_relation_accepted": true,
+        "same_struct_relation_activated": true,
+        "same_struct_relation_offered": true,
+        "same_word_relation_offered": true,
         "status": "COMMIT"
       },
       "restore_p_on_remove_d": {
@@ -8691,7 +8933,8 @@
               "1:4=1"
             ]
           }
-        ]
+        ],
+        "role_counts_equal_actual": true
       },
       "revert_p": {
         "event_equals_actual": false,
@@ -8770,7 +9013,9 @@
         ]
       ],
       "actual": {
+        "accepted_pair_reader_change_targets": [],
         "accepted_pair_reader_count": 2,
+        "accepted_pair_reader_shared_change_targets": [],
         "accepted_pair_reader_write_changes": 0,
         "output": {
           "accepted_count": 4,
@@ -8869,11 +9114,22 @@
       "field_class": "content",
       "flags": {
         "field_revert_kills_pair_read": true,
+        "full_recompose_event_equal": true,
+        "minimal_relation_condition": false,
         "relation_specific_chain": false,
         "restore_p_preserves_pair_read": true,
+        "restore_p_role_counts_equal_actual": true,
         "single_relation_kills_pair_read": false,
         "single_relation_rows_changed": false,
+        "strict_positive_chain": false,
         "value_lineage_no_physics_overwrite": true
+      },
+      "full_recompose": {
+        "event_equals_actual_t2": true,
+        "recomposed_accepted_count": 4,
+        "recomposed_conflict": [],
+        "recomposed_status": "COMMIT",
+        "rows_equal_actual_t1": true
       },
       "normalized_signature": [
         "store/writer/segments/000000075617-000000075888.jsonl.gz|compat|75633",
@@ -8986,6 +9242,10 @@
           }
         ],
         "rows_changed": false,
+        "same_struct_relation_accepted": true,
+        "same_struct_relation_activated": true,
+        "same_struct_relation_offered": true,
+        "same_word_relation_offered": true,
         "status": "COMMIT"
       },
       "restore_p_on_remove_d": {
@@ -9081,7 +9341,8 @@
               "2:9=2"
             ]
           }
-        ]
+        ],
+        "role_counts_equal_actual": true
       },
       "revert_p": {
         "event_equals_actual": false,
@@ -9152,7 +9413,9 @@
         ]
       ],
       "actual": {
+        "accepted_pair_reader_change_targets": [],
         "accepted_pair_reader_count": 0,
+        "accepted_pair_reader_shared_change_targets": [],
         "accepted_pair_reader_write_changes": 0,
         "output": {
           "accepted_count": 3,
@@ -9253,11 +9516,22 @@
       "field_class": "content",
       "flags": {
         "field_revert_kills_pair_read": false,
+        "full_recompose_event_equal": true,
+        "minimal_relation_condition": false,
         "relation_specific_chain": false,
         "restore_p_preserves_pair_read": true,
+        "restore_p_role_counts_equal_actual": true,
         "single_relation_kills_pair_read": false,
         "single_relation_rows_changed": false,
+        "strict_positive_chain": false,
         "value_lineage_no_physics_overwrite": false
+      },
+      "full_recompose": {
+        "event_equals_actual_t2": true,
+        "recomposed_accepted_count": 4,
+        "recomposed_conflict": [],
+        "recomposed_status": "COMMIT",
+        "rows_equal_actual_t1": true
       },
       "normalized_signature": [
         "store/writer/segments/000000075617-000000075888.jsonl.gz|compat|75633",
@@ -9372,6 +9646,10 @@
           }
         ],
         "rows_changed": false,
+        "same_struct_relation_accepted": false,
+        "same_struct_relation_activated": false,
+        "same_struct_relation_offered": true,
+        "same_word_relation_offered": true,
         "status": "COMMIT"
       },
       "restore_p_on_remove_d": {
@@ -9469,7 +9747,8 @@
               "2:9=2"
             ]
           }
-        ]
+        ],
+        "role_counts_equal_actual": true
       },
       "revert_p": {
         "event_equals_actual": true,
@@ -9607,7 +9886,9 @@
         ]
       ],
       "actual": {
+        "accepted_pair_reader_change_targets": [],
         "accepted_pair_reader_count": 2,
+        "accepted_pair_reader_shared_change_targets": [],
         "accepted_pair_reader_write_changes": 0,
         "output": {
           "accepted_count": 10,
@@ -9706,11 +9987,22 @@
       "field_class": "content",
       "flags": {
         "field_revert_kills_pair_read": true,
+        "full_recompose_event_equal": true,
+        "minimal_relation_condition": false,
         "relation_specific_chain": false,
         "restore_p_preserves_pair_read": true,
+        "restore_p_role_counts_equal_actual": true,
         "single_relation_kills_pair_read": false,
         "single_relation_rows_changed": false,
+        "strict_positive_chain": false,
         "value_lineage_no_physics_overwrite": true
+      },
+      "full_recompose": {
+        "event_equals_actual_t2": true,
+        "recomposed_accepted_count": 11,
+        "recomposed_conflict": [],
+        "recomposed_status": "COMMIT",
+        "rows_equal_actual_t1": true
       },
       "normalized_signature": [
         "store/writer/segments/000000076433-000000076704.jsonl.gz|compat|76449",
@@ -9823,6 +10115,10 @@
           }
         ],
         "rows_changed": false,
+        "same_struct_relation_accepted": true,
+        "same_struct_relation_activated": true,
+        "same_struct_relation_offered": true,
+        "same_word_relation_offered": true,
         "status": "COMMIT"
       },
       "restore_p_on_remove_d": {
@@ -9918,7 +10214,8 @@
               "2:9=1"
             ]
           }
-        ]
+        ],
+        "role_counts_equal_actual": true
       },
       "revert_p": {
         "event_equals_actual": false,
@@ -9989,7 +10286,9 @@
         ]
       ],
       "actual": {
+        "accepted_pair_reader_change_targets": [],
         "accepted_pair_reader_count": 0,
+        "accepted_pair_reader_shared_change_targets": [],
         "accepted_pair_reader_write_changes": 0,
         "output": {
           "accepted_count": 3,
@@ -10082,11 +10381,22 @@
       "field_class": "content",
       "flags": {
         "field_revert_kills_pair_read": false,
+        "full_recompose_event_equal": true,
+        "minimal_relation_condition": false,
         "relation_specific_chain": false,
         "restore_p_preserves_pair_read": true,
+        "restore_p_role_counts_equal_actual": true,
         "single_relation_kills_pair_read": false,
         "single_relation_rows_changed": false,
+        "strict_positive_chain": false,
         "value_lineage_no_physics_overwrite": false
+      },
+      "full_recompose": {
+        "event_equals_actual_t2": true,
+        "recomposed_accepted_count": 10,
+        "recomposed_conflict": [],
+        "recomposed_status": "COMMIT",
+        "rows_equal_actual_t1": true
       },
       "normalized_signature": [
         "store/writer/segments/000000076433-000000076704.jsonl.gz|compat|76449",
@@ -10193,6 +10503,10 @@
           }
         ],
         "rows_changed": false,
+        "same_struct_relation_accepted": false,
+        "same_struct_relation_activated": false,
+        "same_struct_relation_offered": true,
+        "same_word_relation_offered": true,
         "status": "COMMIT"
       },
       "restore_p_on_remove_d": {
@@ -10282,7 +10596,8 @@
               "2:9=1"
             ]
           }
-        ]
+        ],
+        "role_counts_equal_actual": true
       },
       "revert_p": {
         "event_equals_actual": true,
@@ -10412,7 +10727,9 @@
         ]
       ],
       "actual": {
+        "accepted_pair_reader_change_targets": [],
         "accepted_pair_reader_count": 2,
+        "accepted_pair_reader_shared_change_targets": [],
         "accepted_pair_reader_write_changes": 0,
         "output": {
           "accepted_count": 2,
@@ -10502,11 +10819,22 @@
       "field_class": "content",
       "flags": {
         "field_revert_kills_pair_read": true,
+        "full_recompose_event_equal": true,
+        "minimal_relation_condition": false,
         "relation_specific_chain": false,
         "restore_p_preserves_pair_read": true,
+        "restore_p_role_counts_equal_actual": true,
         "single_relation_kills_pair_read": false,
         "single_relation_rows_changed": false,
+        "strict_positive_chain": false,
         "value_lineage_no_physics_overwrite": true
+      },
+      "full_recompose": {
+        "event_equals_actual_t2": true,
+        "recomposed_accepted_count": 3,
+        "recomposed_conflict": [],
+        "recomposed_status": "COMMIT",
+        "rows_equal_actual_t1": true
       },
       "normalized_signature": [
         "store/writer/segments/000000076433-000000076704.jsonl.gz|compat|76449",
@@ -10610,6 +10938,10 @@
           }
         ],
         "rows_changed": false,
+        "same_struct_relation_accepted": true,
+        "same_struct_relation_activated": true,
+        "same_struct_relation_offered": true,
+        "same_word_relation_offered": true,
         "status": "COMMIT"
       },
       "restore_p_on_remove_d": {
@@ -10696,7 +11028,8 @@
               "2:9=2"
             ]
           }
-        ]
+        ],
+        "role_counts_equal_actual": true
       },
       "revert_p": {
         "event_equals_actual": false,
@@ -10758,7 +11091,13 @@
         ]
       ],
       "actual": {
+        "accepted_pair_reader_change_targets": [
+          "1:4"
+        ],
         "accepted_pair_reader_count": 2,
+        "accepted_pair_reader_shared_change_targets": [
+          "1:4"
+        ],
         "accepted_pair_reader_write_changes": 2,
         "output": {
           "accepted_count": 2,
@@ -10851,11 +11190,22 @@
       "field_class": "control:R0",
       "flags": {
         "field_revert_kills_pair_read": false,
+        "full_recompose_event_equal": true,
+        "minimal_relation_condition": false,
         "relation_specific_chain": false,
         "restore_p_preserves_pair_read": true,
+        "restore_p_role_counts_equal_actual": true,
         "single_relation_kills_pair_read": false,
         "single_relation_rows_changed": false,
+        "strict_positive_chain": false,
         "value_lineage_no_physics_overwrite": false
+      },
+      "full_recompose": {
+        "event_equals_actual_t2": true,
+        "recomposed_accepted_count": 2,
+        "recomposed_conflict": [],
+        "recomposed_status": "COMMIT",
+        "rows_equal_actual_t1": true
       },
       "normalized_signature": [
         "store/writer/segments/000000694961-000000695232.jsonl.gz|compat|694977",
@@ -10962,6 +11312,10 @@
           }
         ],
         "rows_changed": false,
+        "same_struct_relation_accepted": true,
+        "same_struct_relation_activated": true,
+        "same_struct_relation_offered": true,
+        "same_word_relation_offered": true,
         "status": "COMMIT"
       },
       "restore_p_on_remove_d": {
@@ -11051,7 +11405,8 @@
               "1:4=2"
             ]
           }
-        ]
+        ],
+        "role_counts_equal_actual": true
       },
       "revert_p": {
         "event_equals_actual": true,
@@ -11188,7 +11543,13 @@
         ]
       ],
       "actual": {
+        "accepted_pair_reader_change_targets": [
+          "0:4"
+        ],
         "accepted_pair_reader_count": 4,
+        "accepted_pair_reader_shared_change_targets": [
+          "0:4"
+        ],
         "accepted_pair_reader_write_changes": 3,
         "output": {
           "accepted_count": 4,
@@ -11337,11 +11698,22 @@
       "field_class": "control:R0",
       "flags": {
         "field_revert_kills_pair_read": false,
+        "full_recompose_event_equal": true,
+        "minimal_relation_condition": false,
         "relation_specific_chain": false,
         "restore_p_preserves_pair_read": true,
+        "restore_p_role_counts_equal_actual": true,
         "single_relation_kills_pair_read": false,
         "single_relation_rows_changed": false,
+        "strict_positive_chain": false,
         "value_lineage_no_physics_overwrite": false
+      },
+      "full_recompose": {
+        "event_equals_actual_t2": true,
+        "recomposed_accepted_count": 4,
+        "recomposed_conflict": [],
+        "recomposed_status": "COMMIT",
+        "rows_equal_actual_t1": true
       },
       "normalized_signature": [
         "store/writer/segments/000000005985-000000006256.jsonl.gz|compat|6001",
@@ -11504,6 +11876,10 @@
           }
         ],
         "rows_changed": false,
+        "same_struct_relation_accepted": true,
+        "same_struct_relation_activated": true,
+        "same_struct_relation_offered": true,
+        "same_word_relation_offered": true,
         "status": "COMMIT"
       },
       "restore_p_on_remove_d": {
@@ -11649,7 +12025,8 @@
               "0:4=2"
             ]
           }
-        ]
+        ],
+        "role_counts_equal_actual": true
       },
       "revert_p": {
         "event_equals_actual": true,
@@ -11835,7 +12212,11 @@
         ]
       ],
       "actual": {
+        "accepted_pair_reader_change_targets": [
+          "1:9"
+        ],
         "accepted_pair_reader_count": 1,
+        "accepted_pair_reader_shared_change_targets": [],
         "accepted_pair_reader_write_changes": 1,
         "output": {
           "accepted_count": 4,
@@ -11914,11 +12295,22 @@
       "field_class": "content",
       "flags": {
         "field_revert_kills_pair_read": false,
+        "full_recompose_event_equal": true,
+        "minimal_relation_condition": false,
         "relation_specific_chain": false,
         "restore_p_preserves_pair_read": true,
+        "restore_p_role_counts_equal_actual": true,
         "single_relation_kills_pair_read": false,
         "single_relation_rows_changed": false,
+        "strict_positive_chain": false,
         "value_lineage_no_physics_overwrite": false
+      },
+      "full_recompose": {
+        "event_equals_actual_t2": true,
+        "recomposed_accepted_count": 4,
+        "recomposed_conflict": [],
+        "recomposed_status": "COMMIT",
+        "rows_equal_actual_t1": true
       },
       "normalized_signature": [
         "store/writer/segments/000000005985-000000006256.jsonl.gz|compat|6001",
@@ -12011,6 +12403,10 @@
           }
         ],
         "rows_changed": false,
+        "same_struct_relation_accepted": true,
+        "same_struct_relation_activated": true,
+        "same_struct_relation_offered": true,
+        "same_word_relation_offered": true,
         "status": "COMMIT"
       },
       "restore_p_on_remove_d": {
@@ -12086,7 +12482,8 @@
               "1:9=2"
             ]
           }
-        ]
+        ],
+        "role_counts_equal_actual": true
       },
       "revert_p": {
         "event_equals_actual": true,
@@ -12195,7 +12592,11 @@
         ]
       ],
       "actual": {
+        "accepted_pair_reader_change_targets": [
+          "1:9"
+        ],
         "accepted_pair_reader_count": 1,
+        "accepted_pair_reader_shared_change_targets": [],
         "accepted_pair_reader_write_changes": 1,
         "output": {
           "accepted_count": 4,
@@ -12266,11 +12667,22 @@
       "field_class": "content",
       "flags": {
         "field_revert_kills_pair_read": true,
+        "full_recompose_event_equal": true,
+        "minimal_relation_condition": true,
         "relation_specific_chain": true,
         "restore_p_preserves_pair_read": true,
+        "restore_p_role_counts_equal_actual": true,
         "single_relation_kills_pair_read": true,
         "single_relation_rows_changed": true,
+        "strict_positive_chain": true,
         "value_lineage_no_physics_overwrite": true
+      },
+      "full_recompose": {
+        "event_equals_actual_t2": true,
+        "recomposed_accepted_count": 4,
+        "recomposed_conflict": [],
+        "recomposed_status": "COMMIT",
+        "rows_equal_actual_t1": true
       },
       "normalized_signature": [
         "store/writer/segments/000000005985-000000006256.jsonl.gz|compat|6001",
@@ -12311,6 +12723,10 @@
         "pair_roles": [],
         "readers": [],
         "rows_changed": true,
+        "same_struct_relation_accepted": true,
+        "same_struct_relation_activated": true,
+        "same_struct_relation_offered": true,
+        "same_word_relation_offered": true,
         "status": "COMMIT"
       },
       "restore_p_on_remove_d": {
@@ -12378,7 +12794,8 @@
               "1:9=1"
             ]
           }
-        ]
+        ],
+        "role_counts_equal_actual": true
       },
       "revert_p": {
         "event_equals_actual": false,
@@ -12447,7 +12864,9 @@
         ]
       ],
       "actual": {
+        "accepted_pair_reader_change_targets": [],
         "accepted_pair_reader_count": 1,
+        "accepted_pair_reader_shared_change_targets": [],
         "accepted_pair_reader_write_changes": 0,
         "output": {
           "accepted_count": 1,
@@ -12575,11 +12994,22 @@
       "field_class": "control:R0",
       "flags": {
         "field_revert_kills_pair_read": false,
+        "full_recompose_event_equal": true,
+        "minimal_relation_condition": false,
         "relation_specific_chain": false,
         "restore_p_preserves_pair_read": true,
+        "restore_p_role_counts_equal_actual": true,
         "single_relation_kills_pair_read": false,
         "single_relation_rows_changed": false,
+        "strict_positive_chain": false,
         "value_lineage_no_physics_overwrite": false
+      },
+      "full_recompose": {
+        "event_equals_actual_t2": true,
+        "recomposed_accepted_count": 4,
+        "recomposed_conflict": [],
+        "recomposed_status": "COMMIT",
+        "rows_equal_actual_t1": true
       },
       "normalized_signature": [
         "store/writer/segments/000000005985-000000006256.jsonl.gz|compat|6001",
@@ -12721,6 +13151,10 @@
           }
         ],
         "rows_changed": false,
+        "same_struct_relation_accepted": false,
+        "same_struct_relation_activated": false,
+        "same_struct_relation_offered": true,
+        "same_word_relation_offered": true,
         "status": "COMMIT"
       },
       "restore_p_on_remove_d": {
@@ -12845,7 +13279,8 @@
               "0:4=1"
             ]
           }
-        ]
+        ],
+        "role_counts_equal_actual": true
       },
       "revert_p": {
         "event_equals_actual": true,
@@ -13024,7 +13459,9 @@
         ]
       ],
       "actual": {
+        "accepted_pair_reader_change_targets": [],
         "accepted_pair_reader_count": 1,
+        "accepted_pair_reader_shared_change_targets": [],
         "accepted_pair_reader_write_changes": 0,
         "output": {
           "accepted_count": 1,
@@ -13276,11 +13713,22 @@
       "field_class": "control:R0",
       "flags": {
         "field_revert_kills_pair_read": false,
+        "full_recompose_event_equal": true,
+        "minimal_relation_condition": false,
         "relation_specific_chain": false,
         "restore_p_preserves_pair_read": true,
+        "restore_p_role_counts_equal_actual": true,
         "single_relation_kills_pair_read": false,
         "single_relation_rows_changed": false,
+        "strict_positive_chain": false,
         "value_lineage_no_physics_overwrite": false
+      },
+      "full_recompose": {
+        "event_equals_actual_t2": true,
+        "recomposed_accepted_count": 4,
+        "recomposed_conflict": [],
+        "recomposed_status": "COMMIT",
+        "rows_equal_actual_t1": true
       },
       "normalized_signature": [
         "store/writer/segments/000000005985-000000006256.jsonl.gz|unified|6001",
@@ -13546,6 +13994,10 @@
           }
         ],
         "rows_changed": false,
+        "same_struct_relation_accepted": false,
+        "same_struct_relation_activated": true,
+        "same_struct_relation_offered": true,
+        "same_word_relation_offered": true,
         "status": "COMMIT"
       },
       "restore_p_on_remove_d": {
@@ -13794,7 +14246,8 @@
               "0:4=2"
             ]
           }
-        ]
+        ],
+        "role_counts_equal_actual": true
       },
       "revert_p": {
         "event_equals_actual": true,
@@ -14083,7 +14536,9 @@
         ]
       ],
       "actual": {
+        "accepted_pair_reader_change_targets": [],
         "accepted_pair_reader_count": 0,
+        "accepted_pair_reader_shared_change_targets": [],
         "accepted_pair_reader_write_changes": 0,
         "output": {
           "accepted_count": 3,
@@ -14169,11 +14624,22 @@
       "field_class": "content",
       "flags": {
         "field_revert_kills_pair_read": false,
+        "full_recompose_event_equal": true,
+        "minimal_relation_condition": false,
         "relation_specific_chain": false,
         "restore_p_preserves_pair_read": true,
+        "restore_p_role_counts_equal_actual": true,
         "single_relation_kills_pair_read": false,
         "single_relation_rows_changed": false,
+        "strict_positive_chain": false,
         "value_lineage_no_physics_overwrite": false
+      },
+      "full_recompose": {
+        "event_equals_actual_t2": true,
+        "recomposed_accepted_count": 1,
+        "recomposed_conflict": [],
+        "recomposed_status": "COMMIT",
+        "rows_equal_actual_t1": true
       },
       "normalized_signature": [
         "store/writer/segments/000000005985-000000006256.jsonl.gz|unified|6001",
@@ -14273,6 +14739,10 @@
           }
         ],
         "rows_changed": false,
+        "same_struct_relation_accepted": false,
+        "same_struct_relation_activated": false,
+        "same_struct_relation_offered": true,
+        "same_word_relation_offered": true,
         "status": "COMMIT"
       },
       "restore_p_on_remove_d": {
@@ -14355,7 +14825,8 @@
               "1:9=1"
             ]
           }
-        ]
+        ],
+        "role_counts_equal_actual": true
       },
       "revert_p": {
         "event_equals_actual": true,
@@ -14499,7 +14970,13 @@
         ]
       ],
       "actual": {
+        "accepted_pair_reader_change_targets": [
+          "0:4"
+        ],
         "accepted_pair_reader_count": 7,
+        "accepted_pair_reader_shared_change_targets": [
+          "0:4"
+        ],
         "accepted_pair_reader_write_changes": 5,
         "output": {
           "accepted_count": 8,
@@ -14750,11 +15227,22 @@
       "field_class": "control:R0",
       "flags": {
         "field_revert_kills_pair_read": false,
+        "full_recompose_event_equal": true,
+        "minimal_relation_condition": false,
         "relation_specific_chain": false,
         "restore_p_preserves_pair_read": true,
+        "restore_p_role_counts_equal_actual": true,
         "single_relation_kills_pair_read": false,
         "single_relation_rows_changed": false,
+        "strict_positive_chain": false,
         "value_lineage_no_physics_overwrite": false
+      },
+      "full_recompose": {
+        "event_equals_actual_t2": true,
+        "recomposed_accepted_count": 7,
+        "recomposed_conflict": [],
+        "recomposed_status": "COMMIT",
+        "rows_equal_actual_t1": true
       },
       "normalized_signature": [
         "store/writer/segments/000000038081-000000038352.jsonl.gz|compat|38097",
@@ -15019,6 +15507,10 @@
           }
         ],
         "rows_changed": false,
+        "same_struct_relation_accepted": true,
+        "same_struct_relation_activated": true,
+        "same_struct_relation_offered": true,
+        "same_word_relation_offered": true,
         "status": "COMMIT"
       },
       "restore_p_on_remove_d": {
@@ -15266,7 +15758,8 @@
               "0:4=2"
             ]
           }
-        ]
+        ],
+        "role_counts_equal_actual": true
       },
       "revert_p": {
         "event_equals_actual": true,
@@ -15547,7 +16040,14 @@
         ]
       ],
       "actual": {
+        "accepted_pair_reader_change_targets": [
+          "1:2",
+          "1:4"
+        ],
         "accepted_pair_reader_count": 8,
+        "accepted_pair_reader_shared_change_targets": [
+          "1:4"
+        ],
         "accepted_pair_reader_write_changes": 6,
         "output": {
           "accepted_count": 13,
@@ -16748,11 +17248,22 @@
       "field_class": "control:S",
       "flags": {
         "field_revert_kills_pair_read": true,
+        "full_recompose_event_equal": true,
+        "minimal_relation_condition": true,
         "relation_specific_chain": true,
         "restore_p_preserves_pair_read": true,
+        "restore_p_role_counts_equal_actual": true,
         "single_relation_kills_pair_read": true,
         "single_relation_rows_changed": true,
+        "strict_positive_chain": true,
         "value_lineage_no_physics_overwrite": true
+      },
+      "full_recompose": {
+        "event_equals_actual_t2": true,
+        "recomposed_accepted_count": 8,
+        "recomposed_conflict": [],
+        "recomposed_status": "COMMIT",
+        "rows_equal_actual_t1": true
       },
       "normalized_signature": [
         "store/writer/segments/000000038081-000000038352.jsonl.gz|compat|38097",
@@ -16811,6 +17322,10 @@
         "pair_roles": [],
         "readers": [],
         "rows_changed": true,
+        "same_struct_relation_accepted": false,
+        "same_struct_relation_activated": false,
+        "same_struct_relation_offered": true,
+        "same_word_relation_offered": true,
         "status": "COMMIT"
       },
       "restore_p_on_remove_d": {
@@ -18008,7 +18523,8 @@
               "1:2=1"
             ]
           }
-        ]
+        ],
+        "role_counts_equal_actual": true
       },
       "revert_p": {
         "event_equals_actual": false,
@@ -18112,7 +18628,13 @@
         ]
       ],
       "actual": {
+        "accepted_pair_reader_change_targets": [
+          "1:9"
+        ],
         "accepted_pair_reader_count": 2,
+        "accepted_pair_reader_shared_change_targets": [
+          "1:9"
+        ],
         "accepted_pair_reader_write_changes": 2,
         "output": {
           "accepted_count": 8,
@@ -18242,11 +18764,22 @@
       "field_class": "content",
       "flags": {
         "field_revert_kills_pair_read": false,
+        "full_recompose_event_equal": true,
+        "minimal_relation_condition": false,
         "relation_specific_chain": false,
         "restore_p_preserves_pair_read": true,
+        "restore_p_role_counts_equal_actual": true,
         "single_relation_kills_pair_read": false,
         "single_relation_rows_changed": false,
+        "strict_positive_chain": false,
         "value_lineage_no_physics_overwrite": false
+      },
+      "full_recompose": {
+        "event_equals_actual_t2": true,
+        "recomposed_accepted_count": 13,
+        "recomposed_conflict": [],
+        "recomposed_status": "COMMIT",
+        "rows_equal_actual_t1": true
       },
       "normalized_signature": [
         "store/writer/segments/000000038081-000000038352.jsonl.gz|compat|38097",
@@ -18390,6 +18923,10 @@
           }
         ],
         "rows_changed": false,
+        "same_struct_relation_accepted": true,
+        "same_struct_relation_activated": true,
+        "same_struct_relation_offered": true,
+        "same_word_relation_offered": true,
         "status": "COMMIT"
       },
       "restore_p_on_remove_d": {
@@ -18516,7 +19053,8 @@
               "1:4=2"
             ]
           }
-        ]
+        ],
+        "role_counts_equal_actual": true
       },
       "revert_p": {
         "event_equals_actual": true,
@@ -18711,7 +19249,9 @@
         ]
       ],
       "actual": {
+        "accepted_pair_reader_change_targets": [],
         "accepted_pair_reader_count": 0,
+        "accepted_pair_reader_shared_change_targets": [],
         "accepted_pair_reader_write_changes": 0,
         "output": {
           "accepted_count": 5,
@@ -18922,11 +19462,22 @@
       "field_class": "control:R0",
       "flags": {
         "field_revert_kills_pair_read": false,
+        "full_recompose_event_equal": true,
+        "minimal_relation_condition": false,
         "relation_specific_chain": false,
         "restore_p_preserves_pair_read": true,
+        "restore_p_role_counts_equal_actual": true,
         "single_relation_kills_pair_read": false,
         "single_relation_rows_changed": false,
+        "strict_positive_chain": false,
         "value_lineage_no_physics_overwrite": false
+      },
+      "full_recompose": {
+        "event_equals_actual_t2": true,
+        "recomposed_accepted_count": 8,
+        "recomposed_conflict": [],
+        "recomposed_status": "COMMIT",
+        "rows_equal_actual_t1": true
       },
       "normalized_signature": [
         "store/writer/segments/000000038081-000000038352.jsonl.gz|compat|38097",
@@ -19151,6 +19702,10 @@
           }
         ],
         "rows_changed": false,
+        "same_struct_relation_accepted": false,
+        "same_struct_relation_activated": false,
+        "same_struct_relation_offered": true,
+        "same_word_relation_offered": true,
         "status": "COMMIT"
       },
       "restore_p_on_remove_d": {
@@ -19358,7 +19913,8 @@
               "0:4=1"
             ]
           }
-        ]
+        ],
+        "role_counts_equal_actual": true
       },
       "revert_p": {
         "event_equals_actual": true,
@@ -19606,7 +20162,9 @@
         ]
       ],
       "actual": {
+        "accepted_pair_reader_change_targets": [],
         "accepted_pair_reader_count": 2,
+        "accepted_pair_reader_shared_change_targets": [],
         "accepted_pair_reader_write_changes": 0,
         "output": {
           "accepted_count": 2,
@@ -20919,11 +21477,22 @@
       "field_class": "control:S",
       "flags": {
         "field_revert_kills_pair_read": true,
+        "full_recompose_event_equal": true,
+        "minimal_relation_condition": true,
         "relation_specific_chain": true,
         "restore_p_preserves_pair_read": true,
+        "restore_p_role_counts_equal_actual": true,
         "single_relation_kills_pair_read": true,
         "single_relation_rows_changed": true,
+        "strict_positive_chain": true,
         "value_lineage_no_physics_overwrite": true
+      },
+      "full_recompose": {
+        "event_equals_actual_t2": true,
+        "recomposed_accepted_count": 7,
+        "recomposed_conflict": [],
+        "recomposed_status": "COMMIT",
+        "rows_equal_actual_t1": true
       },
       "normalized_signature": [
         "store/writer/segments/000000038081-000000038352.jsonl.gz|unified|38097",
@@ -20973,6 +21542,10 @@
         "pair_roles": [],
         "readers": [],
         "rows_changed": true,
+        "same_struct_relation_accepted": false,
+        "same_struct_relation_activated": false,
+        "same_struct_relation_offered": false,
+        "same_word_relation_offered": false,
         "status": "COMMIT"
       },
       "restore_p_on_remove_d": {
@@ -22282,7 +22855,8 @@
             "write_changes_to_post": [],
             "writes": []
           }
-        ]
+        ],
+        "role_counts_equal_actual": true
       },
       "revert_p": {
         "event_equals_actual": false,
@@ -22353,7 +22927,9 @@
         ]
       ],
       "actual": {
+        "accepted_pair_reader_change_targets": [],
         "accepted_pair_reader_count": 2,
+        "accepted_pair_reader_shared_change_targets": [],
         "accepted_pair_reader_write_changes": 0,
         "output": {
           "accepted_count": 4,
@@ -22460,11 +23036,22 @@
       "field_class": "content",
       "flags": {
         "field_revert_kills_pair_read": true,
+        "full_recompose_event_equal": true,
+        "minimal_relation_condition": false,
         "relation_specific_chain": false,
         "restore_p_preserves_pair_read": true,
+        "restore_p_role_counts_equal_actual": true,
         "single_relation_kills_pair_read": false,
         "single_relation_rows_changed": false,
+        "strict_positive_chain": false,
         "value_lineage_no_physics_overwrite": true
+      },
+      "full_recompose": {
+        "event_equals_actual_t2": true,
+        "recomposed_accepted_count": 3,
+        "recomposed_conflict": [],
+        "recomposed_status": "COMMIT",
+        "rows_equal_actual_t1": true
       },
       "normalized_signature": [
         "store/writer/segments/000000075617-000000075888.jsonl.gz|compat|75633",
@@ -22585,6 +23172,10 @@
           }
         ],
         "rows_changed": false,
+        "same_struct_relation_accepted": true,
+        "same_struct_relation_activated": true,
+        "same_struct_relation_offered": true,
+        "same_word_relation_offered": true,
         "status": "COMMIT"
       },
       "restore_p_on_remove_d": {
@@ -22688,7 +23279,8 @@
               "2:9=0"
             ]
           }
-        ]
+        ],
+        "role_counts_equal_actual": true
       },
       "revert_p": {
         "event_equals_actual": false,
@@ -22767,7 +23359,9 @@
         ]
       ],
       "actual": {
+        "accepted_pair_reader_change_targets": [],
         "accepted_pair_reader_count": 0,
+        "accepted_pair_reader_shared_change_targets": [],
         "accepted_pair_reader_write_changes": 0,
         "output": {
           "accepted_count": 8,
@@ -22876,11 +23470,22 @@
       "field_class": "content",
       "flags": {
         "field_revert_kills_pair_read": false,
+        "full_recompose_event_equal": true,
+        "minimal_relation_condition": false,
         "relation_specific_chain": false,
         "restore_p_preserves_pair_read": true,
+        "restore_p_role_counts_equal_actual": true,
         "single_relation_kills_pair_read": false,
         "single_relation_rows_changed": false,
+        "strict_positive_chain": false,
         "value_lineage_no_physics_overwrite": false
+      },
+      "full_recompose": {
+        "event_equals_actual_t2": true,
+        "recomposed_accepted_count": 4,
+        "recomposed_conflict": [],
+        "recomposed_status": "COMMIT",
+        "rows_equal_actual_t1": true
       },
       "normalized_signature": [
         "store/writer/segments/000000075617-000000075888.jsonl.gz|compat|75633",
@@ -23003,6 +23608,10 @@
           }
         ],
         "rows_changed": false,
+        "same_struct_relation_accepted": false,
+        "same_struct_relation_activated": false,
+        "same_struct_relation_offered": true,
+        "same_word_relation_offered": true,
         "status": "COMMIT"
       },
       "restore_p_on_remove_d": {
@@ -23108,7 +23717,8 @@
               "2:9=0"
             ]
           }
-        ]
+        ],
+        "role_counts_equal_actual": true
       },
       "revert_p": {
         "event_equals_actual": true,
@@ -23247,7 +23857,11 @@
         ]
       ],
       "actual": {
+        "accepted_pair_reader_change_targets": [
+          "1:56"
+        ],
         "accepted_pair_reader_count": 1,
+        "accepted_pair_reader_shared_change_targets": [],
         "accepted_pair_reader_write_changes": 1,
         "output": {
           "accepted_count": 4,
@@ -23401,11 +24015,22 @@
       "field_class": "content",
       "flags": {
         "field_revert_kills_pair_read": true,
+        "full_recompose_event_equal": true,
+        "minimal_relation_condition": true,
         "relation_specific_chain": true,
         "restore_p_preserves_pair_read": true,
+        "restore_p_role_counts_equal_actual": true,
         "single_relation_kills_pair_read": true,
         "single_relation_rows_changed": true,
+        "strict_positive_chain": true,
         "value_lineage_no_physics_overwrite": true
+      },
+      "full_recompose": {
+        "event_equals_actual_t2": true,
+        "recomposed_accepted_count": 8,
+        "recomposed_conflict": [],
+        "recomposed_status": "COMMIT",
+        "rows_equal_actual_t1": true
       },
       "normalized_signature": [
         "store/writer/segments/000000075617-000000075888.jsonl.gz|compat|75633",
@@ -23463,6 +24088,10 @@
         "pair_roles": [],
         "readers": [],
         "rows_changed": true,
+        "same_struct_relation_accepted": true,
+        "same_struct_relation_activated": true,
+        "same_struct_relation_offered": true,
+        "same_word_relation_offered": true,
         "status": "COMMIT"
       },
       "restore_p_on_remove_d": {
@@ -23613,7 +24242,8 @@
               "1:4=1"
             ]
           }
-        ]
+        ],
+        "role_counts_equal_actual": true
       },
       "revert_p": {
         "event_equals_actual": false,
@@ -23692,7 +24322,9 @@
         ]
       ],
       "actual": {
+        "accepted_pair_reader_change_targets": [],
         "accepted_pair_reader_count": 2,
+        "accepted_pair_reader_shared_change_targets": [],
         "accepted_pair_reader_write_changes": 0,
         "output": {
           "accepted_count": 4,
@@ -23791,11 +24423,22 @@
       "field_class": "content",
       "flags": {
         "field_revert_kills_pair_read": true,
+        "full_recompose_event_equal": true,
+        "minimal_relation_condition": false,
         "relation_specific_chain": false,
         "restore_p_preserves_pair_read": true,
+        "restore_p_role_counts_equal_actual": true,
         "single_relation_kills_pair_read": false,
         "single_relation_rows_changed": false,
+        "strict_positive_chain": false,
         "value_lineage_no_physics_overwrite": true
+      },
+      "full_recompose": {
+        "event_equals_actual_t2": true,
+        "recomposed_accepted_count": 4,
+        "recomposed_conflict": [],
+        "recomposed_status": "COMMIT",
+        "rows_equal_actual_t1": true
       },
       "normalized_signature": [
         "store/writer/segments/000000075617-000000075888.jsonl.gz|compat|75633",
@@ -23908,6 +24551,10 @@
           }
         ],
         "rows_changed": false,
+        "same_struct_relation_accepted": true,
+        "same_struct_relation_activated": true,
+        "same_struct_relation_offered": true,
+        "same_word_relation_offered": true,
         "status": "COMMIT"
       },
       "restore_p_on_remove_d": {
@@ -24003,7 +24650,8 @@
               "2:9=2"
             ]
           }
-        ]
+        ],
+        "role_counts_equal_actual": true
       },
       "revert_p": {
         "event_equals_actual": false,
@@ -24074,7 +24722,9 @@
         ]
       ],
       "actual": {
+        "accepted_pair_reader_change_targets": [],
         "accepted_pair_reader_count": 0,
+        "accepted_pair_reader_shared_change_targets": [],
         "accepted_pair_reader_write_changes": 0,
         "output": {
           "accepted_count": 3,
@@ -24175,11 +24825,22 @@
       "field_class": "content",
       "flags": {
         "field_revert_kills_pair_read": false,
+        "full_recompose_event_equal": true,
+        "minimal_relation_condition": false,
         "relation_specific_chain": false,
         "restore_p_preserves_pair_read": true,
+        "restore_p_role_counts_equal_actual": true,
         "single_relation_kills_pair_read": false,
         "single_relation_rows_changed": false,
+        "strict_positive_chain": false,
         "value_lineage_no_physics_overwrite": false
+      },
+      "full_recompose": {
+        "event_equals_actual_t2": true,
+        "recomposed_accepted_count": 4,
+        "recomposed_conflict": [],
+        "recomposed_status": "COMMIT",
+        "rows_equal_actual_t1": true
       },
       "normalized_signature": [
         "store/writer/segments/000000075617-000000075888.jsonl.gz|compat|75633",
@@ -24294,6 +24955,10 @@
           }
         ],
         "rows_changed": false,
+        "same_struct_relation_accepted": false,
+        "same_struct_relation_activated": false,
+        "same_struct_relation_offered": true,
+        "same_word_relation_offered": true,
         "status": "COMMIT"
       },
       "restore_p_on_remove_d": {
@@ -24391,7 +25056,8 @@
               "2:9=2"
             ]
           }
-        ]
+        ],
+        "role_counts_equal_actual": true
       },
       "revert_p": {
         "event_equals_actual": true,
@@ -24529,7 +25195,9 @@
         ]
       ],
       "actual": {
+        "accepted_pair_reader_change_targets": [],
         "accepted_pair_reader_count": 2,
+        "accepted_pair_reader_shared_change_targets": [],
         "accepted_pair_reader_write_changes": 0,
         "output": {
           "accepted_count": 3,
@@ -24686,11 +25354,22 @@
       "field_class": "content",
       "flags": {
         "field_revert_kills_pair_read": true,
+        "full_recompose_event_equal": true,
+        "minimal_relation_condition": false,
         "relation_specific_chain": false,
         "restore_p_preserves_pair_read": true,
+        "restore_p_role_counts_equal_actual": true,
         "single_relation_kills_pair_read": false,
         "single_relation_rows_changed": false,
+        "strict_positive_chain": false,
         "value_lineage_no_physics_overwrite": true
+      },
+      "full_recompose": {
+        "event_equals_actual_t2": true,
+        "recomposed_accepted_count": 5,
+        "recomposed_conflict": [],
+        "recomposed_status": "COMMIT",
+        "rows_equal_actual_t1": true
       },
       "normalized_signature": [
         "store/writer/segments/000000075617-000000075888.jsonl.gz|unified|75633",
@@ -24861,6 +25540,10 @@
           }
         ],
         "rows_changed": false,
+        "same_struct_relation_accepted": true,
+        "same_struct_relation_activated": true,
+        "same_struct_relation_offered": true,
+        "same_word_relation_offered": true,
         "status": "COMMIT"
       },
       "restore_p_on_remove_d": {
@@ -25014,7 +25697,8 @@
               "2:9=0"
             ]
           }
-        ]
+        ],
+        "role_counts_equal_actual": true
       },
       "revert_p": {
         "event_equals_actual": false,
@@ -25085,7 +25769,9 @@
         ]
       ],
       "actual": {
+        "accepted_pair_reader_change_targets": [],
         "accepted_pair_reader_count": 0,
+        "accepted_pair_reader_shared_change_targets": [],
         "accepted_pair_reader_write_changes": 0,
         "output": {
           "accepted_count": 3,
@@ -25178,11 +25864,22 @@
       "field_class": "content",
       "flags": {
         "field_revert_kills_pair_read": false,
+        "full_recompose_event_equal": true,
+        "minimal_relation_condition": false,
         "relation_specific_chain": false,
         "restore_p_preserves_pair_read": true,
+        "restore_p_role_counts_equal_actual": true,
         "single_relation_kills_pair_read": false,
         "single_relation_rows_changed": false,
+        "strict_positive_chain": false,
         "value_lineage_no_physics_overwrite": false
+      },
+      "full_recompose": {
+        "event_equals_actual_t2": true,
+        "recomposed_accepted_count": 3,
+        "recomposed_conflict": [],
+        "recomposed_status": "COMMIT",
+        "rows_equal_actual_t1": true
       },
       "normalized_signature": [
         "store/writer/segments/000000075617-000000075888.jsonl.gz|unified|75633",
@@ -25289,6 +25986,10 @@
           }
         ],
         "rows_changed": false,
+        "same_struct_relation_accepted": false,
+        "same_struct_relation_activated": false,
+        "same_struct_relation_offered": true,
+        "same_word_relation_offered": true,
         "status": "COMMIT"
       },
       "restore_p_on_remove_d": {
@@ -25378,7 +26079,8 @@
               "2:9=0"
             ]
           }
-        ]
+        ],
+        "role_counts_equal_actual": true
       },
       "revert_p": {
         "event_equals_actual": true,
@@ -25501,7 +26203,9 @@
         ]
       ],
       "actual": {
+        "accepted_pair_reader_change_targets": [],
         "accepted_pair_reader_count": 0,
+        "accepted_pair_reader_shared_change_targets": [],
         "accepted_pair_reader_write_changes": 0,
         "output": {
           "accepted_count": 4,
@@ -25740,11 +26444,22 @@
       "field_class": "program",
       "flags": {
         "field_revert_kills_pair_read": false,
+        "full_recompose_event_equal": true,
+        "minimal_relation_condition": false,
         "relation_specific_chain": false,
         "restore_p_preserves_pair_read": true,
+        "restore_p_role_counts_equal_actual": true,
         "single_relation_kills_pair_read": false,
         "single_relation_rows_changed": false,
+        "strict_positive_chain": false,
         "value_lineage_no_physics_overwrite": false
+      },
+      "full_recompose": {
+        "event_equals_actual_t2": true,
+        "recomposed_accepted_count": 3,
+        "recomposed_conflict": [],
+        "recomposed_status": "COMMIT",
+        "rows_equal_actual_t1": true
       },
       "normalized_signature": [
         "store/writer/segments/000000075617-000000075888.jsonl.gz|unified|75633",
@@ -25997,6 +26712,10 @@
           }
         ],
         "rows_changed": false,
+        "same_struct_relation_accepted": false,
+        "same_struct_relation_activated": false,
+        "same_struct_relation_offered": true,
+        "same_word_relation_offered": true,
         "status": "COMMIT"
       },
       "restore_p_on_remove_d": {
@@ -26232,7 +26951,8 @@
               "1:4=2"
             ]
           }
-        ]
+        ],
+        "role_counts_equal_actual": true
       },
       "revert_p": {
         "event_equals_actual": true,
@@ -26508,7 +27228,9 @@
         ]
       ],
       "actual": {
+        "accepted_pair_reader_change_targets": [],
         "accepted_pair_reader_count": 2,
+        "accepted_pair_reader_shared_change_targets": [],
         "accepted_pair_reader_write_changes": 0,
         "output": {
           "accepted_count": 10,
@@ -26607,11 +27329,22 @@
       "field_class": "content",
       "flags": {
         "field_revert_kills_pair_read": true,
+        "full_recompose_event_equal": true,
+        "minimal_relation_condition": false,
         "relation_specific_chain": false,
         "restore_p_preserves_pair_read": true,
+        "restore_p_role_counts_equal_actual": true,
         "single_relation_kills_pair_read": false,
         "single_relation_rows_changed": false,
+        "strict_positive_chain": false,
         "value_lineage_no_physics_overwrite": true
+      },
+      "full_recompose": {
+        "event_equals_actual_t2": true,
+        "recomposed_accepted_count": 11,
+        "recomposed_conflict": [],
+        "recomposed_status": "COMMIT",
+        "rows_equal_actual_t1": true
       },
       "normalized_signature": [
         "store/writer/segments/000000076433-000000076704.jsonl.gz|compat|76449",
@@ -26724,6 +27457,10 @@
           }
         ],
         "rows_changed": false,
+        "same_struct_relation_accepted": true,
+        "same_struct_relation_activated": true,
+        "same_struct_relation_offered": true,
+        "same_word_relation_offered": true,
         "status": "COMMIT"
       },
       "restore_p_on_remove_d": {
@@ -26819,7 +27556,8 @@
               "2:9=1"
             ]
           }
-        ]
+        ],
+        "role_counts_equal_actual": true
       },
       "revert_p": {
         "event_equals_actual": false,
@@ -26890,7 +27628,9 @@
         ]
       ],
       "actual": {
+        "accepted_pair_reader_change_targets": [],
         "accepted_pair_reader_count": 0,
+        "accepted_pair_reader_shared_change_targets": [],
         "accepted_pair_reader_write_changes": 0,
         "output": {
           "accepted_count": 3,
@@ -26983,11 +27723,22 @@
       "field_class": "content",
       "flags": {
         "field_revert_kills_pair_read": false,
+        "full_recompose_event_equal": true,
+        "minimal_relation_condition": false,
         "relation_specific_chain": false,
         "restore_p_preserves_pair_read": true,
+        "restore_p_role_counts_equal_actual": true,
         "single_relation_kills_pair_read": false,
         "single_relation_rows_changed": false,
+        "strict_positive_chain": false,
         "value_lineage_no_physics_overwrite": false
+      },
+      "full_recompose": {
+        "event_equals_actual_t2": true,
+        "recomposed_accepted_count": 10,
+        "recomposed_conflict": [],
+        "recomposed_status": "COMMIT",
+        "rows_equal_actual_t1": true
       },
       "normalized_signature": [
         "store/writer/segments/000000076433-000000076704.jsonl.gz|compat|76449",
@@ -27094,6 +27845,10 @@
           }
         ],
         "rows_changed": false,
+        "same_struct_relation_accepted": false,
+        "same_struct_relation_activated": false,
+        "same_struct_relation_offered": true,
+        "same_word_relation_offered": true,
         "status": "COMMIT"
       },
       "restore_p_on_remove_d": {
@@ -27183,7 +27938,8 @@
               "2:9=1"
             ]
           }
-        ]
+        ],
+        "role_counts_equal_actual": true
       },
       "revert_p": {
         "event_equals_actual": true,
@@ -27313,7 +28069,9 @@
         ]
       ],
       "actual": {
+        "accepted_pair_reader_change_targets": [],
         "accepted_pair_reader_count": 2,
+        "accepted_pair_reader_shared_change_targets": [],
         "accepted_pair_reader_write_changes": 0,
         "output": {
           "accepted_count": 2,
@@ -27403,11 +28161,22 @@
       "field_class": "content",
       "flags": {
         "field_revert_kills_pair_read": true,
+        "full_recompose_event_equal": true,
+        "minimal_relation_condition": false,
         "relation_specific_chain": false,
         "restore_p_preserves_pair_read": true,
+        "restore_p_role_counts_equal_actual": true,
         "single_relation_kills_pair_read": false,
         "single_relation_rows_changed": false,
+        "strict_positive_chain": false,
         "value_lineage_no_physics_overwrite": true
+      },
+      "full_recompose": {
+        "event_equals_actual_t2": true,
+        "recomposed_accepted_count": 3,
+        "recomposed_conflict": [],
+        "recomposed_status": "COMMIT",
+        "rows_equal_actual_t1": true
       },
       "normalized_signature": [
         "store/writer/segments/000000076433-000000076704.jsonl.gz|compat|76449",
@@ -27511,6 +28280,10 @@
           }
         ],
         "rows_changed": false,
+        "same_struct_relation_accepted": true,
+        "same_struct_relation_activated": true,
+        "same_struct_relation_offered": true,
+        "same_word_relation_offered": true,
         "status": "COMMIT"
       },
       "restore_p_on_remove_d": {
@@ -27597,7 +28370,8 @@
               "2:9=2"
             ]
           }
-        ]
+        ],
+        "role_counts_equal_actual": true
       },
       "revert_p": {
         "event_equals_actual": false,
@@ -27652,7 +28426,12 @@
         ]
       ],
       "actual": {
+        "accepted_pair_reader_change_targets": [
+          "0:2",
+          "1:11"
+        ],
         "accepted_pair_reader_count": 2,
+        "accepted_pair_reader_shared_change_targets": [],
         "accepted_pair_reader_write_changes": 2,
         "output": {
           "accepted_count": 2,
@@ -27810,11 +28589,22 @@
       "field_class": "control:P0",
       "flags": {
         "field_revert_kills_pair_read": true,
+        "full_recompose_event_equal": true,
+        "minimal_relation_condition": true,
         "relation_specific_chain": true,
         "restore_p_preserves_pair_read": true,
+        "restore_p_role_counts_equal_actual": true,
         "single_relation_kills_pair_read": true,
         "single_relation_rows_changed": true,
+        "strict_positive_chain": true,
         "value_lineage_no_physics_overwrite": true
+      },
+      "full_recompose": {
+        "event_equals_actual_t2": true,
+        "recomposed_accepted_count": 2,
+        "recomposed_conflict": [],
+        "recomposed_status": "COMMIT",
+        "rows_equal_actual_t1": true
       },
       "normalized_signature": [
         "store/writer/segments/000000005985-000000006256.jsonl.gz|compat|6137",
@@ -27864,6 +28654,10 @@
         "pair_roles": [],
         "readers": [],
         "rows_changed": true,
+        "same_struct_relation_accepted": false,
+        "same_struct_relation_activated": false,
+        "same_struct_relation_offered": true,
+        "same_word_relation_offered": true,
         "status": "COMMIT"
       },
       "restore_p_on_remove_d": {
@@ -28018,7 +28812,8 @@
               "0:4=0"
             ]
           }
-        ]
+        ],
+        "role_counts_equal_actual": true
       },
       "revert_p": {
         "event_equals_actual": false,
@@ -28082,7 +28877,15 @@
         ]
       ],
       "actual": {
+        "accepted_pair_reader_change_targets": [
+          "0:2",
+          "0:4",
+          "1:12"
+        ],
         "accepted_pair_reader_count": 4,
+        "accepted_pair_reader_shared_change_targets": [
+          "0:4"
+        ],
         "accepted_pair_reader_write_changes": 4,
         "output": {
           "accepted_count": 5,
@@ -28254,11 +29057,22 @@
       "field_class": "control:P0",
       "flags": {
         "field_revert_kills_pair_read": true,
+        "full_recompose_event_equal": true,
+        "minimal_relation_condition": true,
         "relation_specific_chain": true,
         "restore_p_preserves_pair_read": true,
+        "restore_p_role_counts_equal_actual": true,
         "single_relation_kills_pair_read": true,
         "single_relation_rows_changed": true,
+        "strict_positive_chain": true,
         "value_lineage_no_physics_overwrite": true
+      },
+      "full_recompose": {
+        "event_equals_actual_t2": true,
+        "recomposed_accepted_count": 2,
+        "recomposed_conflict": [],
+        "recomposed_status": "COMMIT",
+        "rows_equal_actual_t1": true
       },
       "normalized_signature": [
         "store/writer/segments/000000005985-000000006256.jsonl.gz|compat|6137",
@@ -28299,6 +29113,10 @@
         "pair_roles": [],
         "readers": [],
         "rows_changed": true,
+        "same_struct_relation_accepted": false,
+        "same_struct_relation_activated": false,
+        "same_struct_relation_offered": true,
+        "same_word_relation_offered": true,
         "status": "COMMIT"
       },
       "restore_p_on_remove_d": {
@@ -28467,7 +29285,8 @@
               "0:4=1"
             ]
           }
-        ]
+        ],
+        "role_counts_equal_actual": true
       },
       "revert_p": {
         "event_equals_actual": false,
@@ -28543,7 +29362,11 @@
         ]
       ],
       "actual": {
+        "accepted_pair_reader_change_targets": [
+          "1:13"
+        ],
         "accepted_pair_reader_count": 1,
+        "accepted_pair_reader_shared_change_targets": [],
         "accepted_pair_reader_write_changes": 1,
         "output": {
           "accepted_count": 2,
@@ -28699,11 +29522,22 @@
       "field_class": "control:R0",
       "flags": {
         "field_revert_kills_pair_read": true,
+        "full_recompose_event_equal": true,
+        "minimal_relation_condition": false,
         "relation_specific_chain": false,
         "restore_p_preserves_pair_read": true,
+        "restore_p_role_counts_equal_actual": true,
         "single_relation_kills_pair_read": false,
         "single_relation_rows_changed": false,
+        "strict_positive_chain": false,
         "value_lineage_no_physics_overwrite": true
+      },
+      "full_recompose": {
+        "event_equals_actual_t2": true,
+        "recomposed_accepted_count": 5,
+        "recomposed_conflict": [],
+        "recomposed_status": "COMMIT",
+        "rows_equal_actual_t1": true
       },
       "normalized_signature": [
         "store/writer/segments/000000005985-000000006256.jsonl.gz|compat|6137",
@@ -28873,6 +29707,10 @@
           }
         ],
         "rows_changed": false,
+        "same_struct_relation_accepted": false,
+        "same_struct_relation_activated": false,
+        "same_struct_relation_offered": false,
+        "same_word_relation_offered": true,
         "status": "COMMIT"
       },
       "restore_p_on_remove_d": {
@@ -29025,7 +29863,8 @@
               "0:4=1"
             ]
           }
-        ]
+        ],
+        "role_counts_equal_actual": true
       },
       "revert_p": {
         "event_equals_actual": false,
@@ -29110,7 +29949,12 @@
         ]
       ],
       "actual": {
+        "accepted_pair_reader_change_targets": [
+          "0:2",
+          "1:14"
+        ],
         "accepted_pair_reader_count": 2,
+        "accepted_pair_reader_shared_change_targets": [],
         "accepted_pair_reader_write_changes": 2,
         "output": {
           "accepted_count": 2,
@@ -29268,11 +30112,22 @@
       "field_class": "control:P0",
       "flags": {
         "field_revert_kills_pair_read": true,
+        "full_recompose_event_equal": true,
+        "minimal_relation_condition": true,
         "relation_specific_chain": true,
         "restore_p_preserves_pair_read": true,
+        "restore_p_role_counts_equal_actual": true,
         "single_relation_kills_pair_read": true,
         "single_relation_rows_changed": true,
+        "strict_positive_chain": true,
         "value_lineage_no_physics_overwrite": true
+      },
+      "full_recompose": {
+        "event_equals_actual_t2": true,
+        "recomposed_accepted_count": 2,
+        "recomposed_conflict": [],
+        "recomposed_status": "COMMIT",
+        "rows_equal_actual_t1": true
       },
       "normalized_signature": [
         "store/writer/segments/000000005985-000000006256.jsonl.gz|compat|6137",
@@ -29322,6 +30177,10 @@
         "pair_roles": [],
         "readers": [],
         "rows_changed": true,
+        "same_struct_relation_accepted": false,
+        "same_struct_relation_activated": false,
+        "same_struct_relation_offered": true,
+        "same_word_relation_offered": true,
         "status": "COMMIT"
       },
       "restore_p_on_remove_d": {
@@ -29476,7 +30335,8 @@
               "0:4=0"
             ]
           }
-        ]
+        ],
+        "role_counts_equal_actual": true
       },
       "revert_p": {
         "event_equals_actual": false,
@@ -29547,7 +30407,12 @@
         ]
       ],
       "actual": {
+        "accepted_pair_reader_change_targets": [
+          "0:2",
+          "1:15"
+        ],
         "accepted_pair_reader_count": 2,
+        "accepted_pair_reader_shared_change_targets": [],
         "accepted_pair_reader_write_changes": 2,
         "output": {
           "accepted_count": 2,
@@ -29705,11 +30570,22 @@
       "field_class": "control:P0",
       "flags": {
         "field_revert_kills_pair_read": true,
+        "full_recompose_event_equal": true,
+        "minimal_relation_condition": true,
         "relation_specific_chain": true,
         "restore_p_preserves_pair_read": true,
+        "restore_p_role_counts_equal_actual": true,
         "single_relation_kills_pair_read": true,
         "single_relation_rows_changed": true,
+        "strict_positive_chain": true,
         "value_lineage_no_physics_overwrite": true
+      },
+      "full_recompose": {
+        "event_equals_actual_t2": true,
+        "recomposed_accepted_count": 2,
+        "recomposed_conflict": [],
+        "recomposed_status": "COMMIT",
+        "rows_equal_actual_t1": true
       },
       "normalized_signature": [
         "store/writer/segments/000000005985-000000006256.jsonl.gz|compat|6137",
@@ -29750,6 +30626,10 @@
         "pair_roles": [],
         "readers": [],
         "rows_changed": true,
+        "same_struct_relation_accepted": false,
+        "same_struct_relation_activated": false,
+        "same_struct_relation_offered": true,
+        "same_word_relation_offered": true,
         "status": "COMMIT"
       },
       "restore_p_on_remove_d": {
@@ -29904,7 +30784,8 @@
               "0:4=2"
             ]
           }
-        ]
+        ],
+        "role_counts_equal_actual": true
       },
       "revert_p": {
         "event_equals_actual": false,
@@ -29973,7 +30854,13 @@
         ]
       ],
       "actual": {
+        "accepted_pair_reader_change_targets": [
+          "2:9"
+        ],
         "accepted_pair_reader_count": 2,
+        "accepted_pair_reader_shared_change_targets": [
+          "2:9"
+        ],
         "accepted_pair_reader_write_changes": 2,
         "output": {
           "accepted_count": 12,
@@ -30076,11 +30963,22 @@
       "field_class": "content",
       "flags": {
         "field_revert_kills_pair_read": true,
+        "full_recompose_event_equal": true,
+        "minimal_relation_condition": false,
         "relation_specific_chain": false,
         "restore_p_preserves_pair_read": true,
+        "restore_p_role_counts_equal_actual": true,
         "single_relation_kills_pair_read": false,
         "single_relation_rows_changed": false,
+        "strict_positive_chain": false,
         "value_lineage_no_physics_overwrite": true
+      },
+      "full_recompose": {
+        "event_equals_actual_t2": true,
+        "recomposed_accepted_count": 12,
+        "recomposed_conflict": [],
+        "recomposed_status": "COMMIT",
+        "rows_equal_actual_t1": true
       },
       "normalized_signature": [
         "store/writer/segments/000000038081-000000038352.jsonl.gz|compat|38233",
@@ -30197,6 +31095,10 @@
           }
         ],
         "rows_changed": false,
+        "same_struct_relation_accepted": true,
+        "same_struct_relation_activated": true,
+        "same_struct_relation_offered": true,
+        "same_word_relation_offered": true,
         "status": "COMMIT"
       },
       "restore_p_on_remove_d": {
@@ -30296,7 +31198,8 @@
               "2:9=1"
             ]
           }
-        ]
+        ],
+        "role_counts_equal_actual": true
       },
       "revert_p": {
         "event_equals_actual": false,
@@ -30388,7 +31291,13 @@
         ]
       ],
       "actual": {
+        "accepted_pair_reader_change_targets": [
+          "0:4"
+        ],
         "accepted_pair_reader_count": 7,
+        "accepted_pair_reader_shared_change_targets": [
+          "0:4"
+        ],
         "accepted_pair_reader_write_changes": 5,
         "output": {
           "accepted_count": 7,
@@ -30621,11 +31530,22 @@
       "field_class": "control:R0",
       "flags": {
         "field_revert_kills_pair_read": false,
+        "full_recompose_event_equal": true,
+        "minimal_relation_condition": false,
         "relation_specific_chain": false,
         "restore_p_preserves_pair_read": true,
+        "restore_p_role_counts_equal_actual": true,
         "single_relation_kills_pair_read": false,
         "single_relation_rows_changed": false,
+        "strict_positive_chain": false,
         "value_lineage_no_physics_overwrite": false
+      },
+      "full_recompose": {
+        "event_equals_actual_t2": true,
+        "recomposed_accepted_count": 12,
+        "recomposed_conflict": [],
+        "recomposed_status": "COMMIT",
+        "rows_equal_actual_t1": true
       },
       "normalized_signature": [
         "store/writer/segments/000000038081-000000038352.jsonl.gz|compat|38233",
@@ -30872,6 +31792,10 @@
           }
         ],
         "rows_changed": false,
+        "same_struct_relation_accepted": true,
+        "same_struct_relation_activated": true,
+        "same_struct_relation_offered": true,
+        "same_word_relation_offered": true,
         "status": "COMMIT"
       },
       "restore_p_on_remove_d": {
@@ -31101,7 +32025,8 @@
               "0:4=2"
             ]
           }
-        ]
+        ],
+        "role_counts_equal_actual": true
       },
       "revert_p": {
         "event_equals_actual": true,
@@ -31378,7 +32303,13 @@
         ]
       ],
       "actual": {
+        "accepted_pair_reader_change_targets": [
+          "2:9"
+        ],
         "accepted_pair_reader_count": 2,
+        "accepted_pair_reader_shared_change_targets": [
+          "2:9"
+        ],
         "accepted_pair_reader_write_changes": 2,
         "output": {
           "accepted_count": 7,
@@ -31481,11 +32412,22 @@
       "field_class": "content",
       "flags": {
         "field_revert_kills_pair_read": false,
+        "full_recompose_event_equal": true,
+        "minimal_relation_condition": false,
         "relation_specific_chain": false,
         "restore_p_preserves_pair_read": true,
+        "restore_p_role_counts_equal_actual": true,
         "single_relation_kills_pair_read": false,
         "single_relation_rows_changed": false,
+        "strict_positive_chain": false,
         "value_lineage_no_physics_overwrite": false
+      },
+      "full_recompose": {
+        "event_equals_actual_t2": true,
+        "recomposed_accepted_count": 7,
+        "recomposed_conflict": [],
+        "recomposed_status": "COMMIT",
+        "rows_equal_actual_t1": true
       },
       "normalized_signature": [
         "store/writer/segments/000000038081-000000038352.jsonl.gz|compat|38233",
@@ -31602,6 +32544,10 @@
           }
         ],
         "rows_changed": false,
+        "same_struct_relation_accepted": true,
+        "same_struct_relation_activated": true,
+        "same_struct_relation_offered": true,
+        "same_word_relation_offered": true,
         "status": "COMMIT"
       },
       "restore_p_on_remove_d": {
@@ -31701,7 +32647,8 @@
               "2:9=2"
             ]
           }
-        ]
+        ],
+        "role_counts_equal_actual": true
       },
       "revert_p": {
         "event_equals_actual": true,
@@ -31862,7 +32809,9 @@
         ]
       ],
       "actual": {
+        "accepted_pair_reader_change_targets": [],
         "accepted_pair_reader_count": 2,
+        "accepted_pair_reader_shared_change_targets": [],
         "accepted_pair_reader_write_changes": 0,
         "output": {
           "accepted_count": 7,
@@ -32075,11 +33024,22 @@
       "field_class": "control:R0",
       "flags": {
         "field_revert_kills_pair_read": false,
+        "full_recompose_event_equal": true,
+        "minimal_relation_condition": false,
         "relation_specific_chain": false,
         "restore_p_preserves_pair_read": true,
+        "restore_p_role_counts_equal_actual": true,
         "single_relation_kills_pair_read": false,
         "single_relation_rows_changed": false,
+        "strict_positive_chain": false,
         "value_lineage_no_physics_overwrite": false
+      },
+      "full_recompose": {
+        "event_equals_actual_t2": true,
+        "recomposed_accepted_count": 7,
+        "recomposed_conflict": [],
+        "recomposed_status": "COMMIT",
+        "rows_equal_actual_t1": true
       },
       "normalized_signature": [
         "store/writer/segments/000000038081-000000038352.jsonl.gz|compat|38233",
@@ -32306,6 +33266,10 @@
           }
         ],
         "rows_changed": false,
+        "same_struct_relation_accepted": false,
+        "same_struct_relation_activated": false,
+        "same_struct_relation_offered": true,
+        "same_word_relation_offered": true,
         "status": "COMMIT"
       },
       "restore_p_on_remove_d": {
@@ -32515,7 +33479,8 @@
               "0:4=2"
             ]
           }
-        ]
+        ],
+        "role_counts_equal_actual": true
       },
       "revert_p": {
         "event_equals_actual": true,
@@ -32772,7 +33737,9 @@
         ]
       ],
       "actual": {
+        "accepted_pair_reader_change_targets": [],
         "accepted_pair_reader_count": 0,
+        "accepted_pair_reader_shared_change_targets": [],
         "accepted_pair_reader_write_changes": 0,
         "output": {
           "accepted_count": 5,
@@ -32865,11 +33832,22 @@
       "field_class": "content",
       "flags": {
         "field_revert_kills_pair_read": false,
+        "full_recompose_event_equal": true,
+        "minimal_relation_condition": false,
         "relation_specific_chain": false,
         "restore_p_preserves_pair_read": true,
+        "restore_p_role_counts_equal_actual": true,
         "single_relation_kills_pair_read": false,
         "single_relation_rows_changed": false,
+        "strict_positive_chain": false,
         "value_lineage_no_physics_overwrite": false
+      },
+      "full_recompose": {
+        "event_equals_actual_t2": true,
+        "recomposed_accepted_count": 7,
+        "recomposed_conflict": [],
+        "recomposed_status": "COMMIT",
+        "rows_equal_actual_t1": true
       },
       "normalized_signature": [
         "store/writer/segments/000000038081-000000038352.jsonl.gz|compat|38233",
@@ -32976,6 +33954,10 @@
           }
         ],
         "rows_changed": false,
+        "same_struct_relation_accepted": false,
+        "same_struct_relation_activated": false,
+        "same_struct_relation_offered": true,
+        "same_word_relation_offered": true,
         "status": "COMMIT"
       },
       "restore_p_on_remove_d": {
@@ -33065,7 +34047,8 @@
               "2:9=2"
             ]
           }
-        ]
+        ],
+        "role_counts_equal_actual": true
       },
       "revert_p": {
         "event_equals_actual": true,
@@ -33195,7 +34178,13 @@
         ]
       ],
       "actual": {
+        "accepted_pair_reader_change_targets": [
+          "2:9"
+        ],
         "accepted_pair_reader_count": 2,
+        "accepted_pair_reader_shared_change_targets": [
+          "2:9"
+        ],
         "accepted_pair_reader_write_changes": 2,
         "output": {
           "accepted_count": 12,
@@ -33298,11 +34287,22 @@
       "field_class": "content",
       "flags": {
         "field_revert_kills_pair_read": true,
+        "full_recompose_event_equal": true,
+        "minimal_relation_condition": false,
         "relation_specific_chain": false,
         "restore_p_preserves_pair_read": true,
+        "restore_p_role_counts_equal_actual": true,
         "single_relation_kills_pair_read": false,
         "single_relation_rows_changed": false,
+        "strict_positive_chain": false,
         "value_lineage_no_physics_overwrite": true
+      },
+      "full_recompose": {
+        "event_equals_actual_t2": true,
+        "recomposed_accepted_count": 13,
+        "recomposed_conflict": [],
+        "recomposed_status": "COMMIT",
+        "rows_equal_actual_t1": true
       },
       "normalized_signature": [
         "store/writer/segments/000000038081-000000038352.jsonl.gz|unified|38233",
@@ -33419,6 +34419,10 @@
           }
         ],
         "rows_changed": false,
+        "same_struct_relation_accepted": true,
+        "same_struct_relation_activated": true,
+        "same_struct_relation_offered": true,
+        "same_word_relation_offered": true,
         "status": "COMMIT"
       },
       "restore_p_on_remove_d": {
@@ -33518,7 +34522,8 @@
               "2:9=1"
             ]
           }
-        ]
+        ],
+        "role_counts_equal_actual": true
       },
       "revert_p": {
         "event_equals_actual": false,
@@ -33610,7 +34615,9 @@
         ]
       ],
       "actual": {
+        "accepted_pair_reader_change_targets": [],
         "accepted_pair_reader_count": 2,
+        "accepted_pair_reader_shared_change_targets": [],
         "accepted_pair_reader_write_changes": 0,
         "output": {
           "accepted_count": 3,
@@ -33880,11 +34887,22 @@
       "field_class": "control:R0",
       "flags": {
         "field_revert_kills_pair_read": false,
+        "full_recompose_event_equal": true,
+        "minimal_relation_condition": false,
         "relation_specific_chain": false,
         "restore_p_preserves_pair_read": true,
+        "restore_p_role_counts_equal_actual": true,
         "single_relation_kills_pair_read": false,
         "single_relation_rows_changed": false,
+        "strict_positive_chain": false,
         "value_lineage_no_physics_overwrite": false
+      },
+      "full_recompose": {
+        "event_equals_actual_t2": true,
+        "recomposed_accepted_count": 12,
+        "recomposed_conflict": [],
+        "recomposed_status": "COMMIT",
+        "rows_equal_actual_t1": true
       },
       "normalized_signature": [
         "store/writer/segments/000000038081-000000038352.jsonl.gz|unified|38233",
@@ -34168,6 +35186,10 @@
           }
         ],
         "rows_changed": false,
+        "same_struct_relation_accepted": false,
+        "same_struct_relation_activated": true,
+        "same_struct_relation_offered": true,
+        "same_word_relation_offered": true,
         "status": "COMMIT"
       },
       "restore_p_on_remove_d": {
@@ -34434,7 +35456,8 @@
               "0:4=2"
             ]
           }
-        ]
+        ],
+        "role_counts_equal_actual": true
       },
       "revert_p": {
         "event_equals_actual": true,
@@ -34748,7 +35771,9 @@
         ]
       ],
       "actual": {
+        "accepted_pair_reader_change_targets": [],
         "accepted_pair_reader_count": 2,
+        "accepted_pair_reader_shared_change_targets": [],
         "accepted_pair_reader_write_changes": 0,
         "output": {
           "accepted_count": 3,
@@ -34847,11 +35872,22 @@
       "field_class": "content",
       "flags": {
         "field_revert_kills_pair_read": true,
+        "full_recompose_event_equal": true,
+        "minimal_relation_condition": false,
         "relation_specific_chain": false,
         "restore_p_preserves_pair_read": true,
+        "restore_p_role_counts_equal_actual": true,
         "single_relation_kills_pair_read": false,
         "single_relation_rows_changed": false,
+        "strict_positive_chain": false,
         "value_lineage_no_physics_overwrite": true
+      },
+      "full_recompose": {
+        "event_equals_actual_t2": true,
+        "recomposed_accepted_count": 4,
+        "recomposed_conflict": [],
+        "recomposed_status": "COMMIT",
+        "rows_equal_actual_t1": true
       },
       "normalized_signature": [
         "store/writer/segments/000000075073-000000075344.jsonl.gz|compat|75225",
@@ -34964,6 +36000,10 @@
           }
         ],
         "rows_changed": false,
+        "same_struct_relation_accepted": true,
+        "same_struct_relation_activated": true,
+        "same_struct_relation_offered": true,
+        "same_word_relation_offered": true,
         "status": "COMMIT"
       },
       "restore_p_on_remove_d": {
@@ -35059,7 +36099,8 @@
               "2:9=1"
             ]
           }
-        ]
+        ],
+        "role_counts_equal_actual": true
       },
       "revert_p": {
         "event_equals_actual": false,
@@ -35130,7 +36171,13 @@
         ]
       ],
       "actual": {
+        "accepted_pair_reader_change_targets": [
+          "2:9"
+        ],
         "accepted_pair_reader_count": 2,
+        "accepted_pair_reader_shared_change_targets": [
+          "2:9"
+        ],
         "accepted_pair_reader_write_changes": 2,
         "output": {
           "accepted_count": 4,
@@ -35249,11 +36296,22 @@
       "field_class": "content",
       "flags": {
         "field_revert_kills_pair_read": false,
+        "full_recompose_event_equal": true,
+        "minimal_relation_condition": false,
         "relation_specific_chain": false,
         "restore_p_preserves_pair_read": true,
+        "restore_p_role_counts_equal_actual": true,
         "single_relation_kills_pair_read": false,
         "single_relation_rows_changed": false,
+        "strict_positive_chain": false,
         "value_lineage_no_physics_overwrite": false
+      },
+      "full_recompose": {
+        "event_equals_actual_t2": true,
+        "recomposed_accepted_count": 3,
+        "recomposed_conflict": [],
+        "recomposed_status": "COMMIT",
+        "rows_equal_actual_t1": true
       },
       "normalized_signature": [
         "store/writer/segments/000000075073-000000075344.jsonl.gz|compat|75225",
@@ -35386,6 +36444,10 @@
           }
         ],
         "rows_changed": false,
+        "same_struct_relation_accepted": true,
+        "same_struct_relation_activated": true,
+        "same_struct_relation_offered": true,
+        "same_word_relation_offered": true,
         "status": "COMMIT"
       },
       "restore_p_on_remove_d": {
@@ -35501,7 +36563,8 @@
               "2:9=2"
             ]
           }
-        ]
+        ],
+        "role_counts_equal_actual": true
       },
       "revert_p": {
         "event_equals_actual": true,
@@ -35657,7 +36720,9 @@
         ]
       ],
       "actual": {
+        "accepted_pair_reader_change_targets": [],
         "accepted_pair_reader_count": 2,
+        "accepted_pair_reader_shared_change_targets": [],
         "accepted_pair_reader_write_changes": 0,
         "output": {
           "accepted_count": 6,
@@ -35747,11 +36812,22 @@
       "field_class": "content",
       "flags": {
         "field_revert_kills_pair_read": true,
+        "full_recompose_event_equal": true,
+        "minimal_relation_condition": false,
         "relation_specific_chain": false,
         "restore_p_preserves_pair_read": true,
+        "restore_p_role_counts_equal_actual": true,
         "single_relation_kills_pair_read": false,
         "single_relation_rows_changed": false,
+        "strict_positive_chain": false,
         "value_lineage_no_physics_overwrite": true
+      },
+      "full_recompose": {
+        "event_equals_actual_t2": true,
+        "recomposed_accepted_count": 4,
+        "recomposed_conflict": [],
+        "recomposed_status": "COMMIT",
+        "rows_equal_actual_t1": true
       },
       "normalized_signature": [
         "store/writer/segments/000000075073-000000075344.jsonl.gz|compat|75225",
@@ -35855,6 +36931,10 @@
           }
         ],
         "rows_changed": false,
+        "same_struct_relation_accepted": true,
+        "same_struct_relation_activated": true,
+        "same_struct_relation_offered": true,
+        "same_word_relation_offered": true,
         "status": "COMMIT"
       },
       "restore_p_on_remove_d": {
@@ -35941,7 +37021,8 @@
               "2:9=2"
             ]
           }
-        ]
+        ],
+        "role_counts_equal_actual": true
       },
       "revert_p": {
         "event_equals_actual": false,
@@ -36003,7 +37084,9 @@
         ]
       ],
       "actual": {
+        "accepted_pair_reader_change_targets": [],
         "accepted_pair_reader_count": 0,
+        "accepted_pair_reader_shared_change_targets": [],
         "accepted_pair_reader_write_changes": 0,
         "output": {
           "accepted_count": 1,
@@ -36096,11 +37179,22 @@
       "field_class": "content",
       "flags": {
         "field_revert_kills_pair_read": false,
+        "full_recompose_event_equal": true,
+        "minimal_relation_condition": false,
         "relation_specific_chain": false,
         "restore_p_preserves_pair_read": true,
+        "restore_p_role_counts_equal_actual": true,
         "single_relation_kills_pair_read": false,
         "single_relation_rows_changed": false,
+        "strict_positive_chain": false,
         "value_lineage_no_physics_overwrite": false
+      },
+      "full_recompose": {
+        "event_equals_actual_t2": true,
+        "recomposed_accepted_count": 6,
+        "recomposed_conflict": [],
+        "recomposed_status": "COMMIT",
+        "rows_equal_actual_t1": true
       },
       "normalized_signature": [
         "store/writer/segments/000000075073-000000075344.jsonl.gz|compat|75225",
@@ -36207,6 +37301,10 @@
           }
         ],
         "rows_changed": false,
+        "same_struct_relation_accepted": false,
+        "same_struct_relation_activated": false,
+        "same_struct_relation_offered": true,
+        "same_word_relation_offered": true,
         "status": "COMMIT"
       },
       "restore_p_on_remove_d": {
@@ -36296,7 +37394,8 @@
               "2:9=2"
             ]
           }
-        ]
+        ],
+        "role_counts_equal_actual": true
       },
       "revert_p": {
         "event_equals_actual": true,
@@ -36419,7 +37518,9 @@
         ]
       ],
       "actual": {
+        "accepted_pair_reader_change_targets": [],
         "accepted_pair_reader_count": 0,
+        "accepted_pair_reader_shared_change_targets": [],
         "accepted_pair_reader_write_changes": 0,
         "output": {
           "accepted_count": 4,
@@ -36590,11 +37691,22 @@
       "field_class": "program",
       "flags": {
         "field_revert_kills_pair_read": false,
+        "full_recompose_event_equal": true,
+        "minimal_relation_condition": false,
         "relation_specific_chain": false,
         "restore_p_preserves_pair_read": true,
+        "restore_p_role_counts_equal_actual": true,
         "single_relation_kills_pair_read": false,
         "single_relation_rows_changed": false,
+        "strict_positive_chain": false,
         "value_lineage_no_physics_overwrite": false
+      },
+      "full_recompose": {
+        "event_equals_actual_t2": true,
+        "recomposed_accepted_count": 1,
+        "recomposed_conflict": [],
+        "recomposed_status": "COMMIT",
+        "rows_equal_actual_t1": true
       },
       "normalized_signature": [
         "store/writer/segments/000000075073-000000075344.jsonl.gz|unified|75225",
@@ -36779,6 +37891,10 @@
           }
         ],
         "rows_changed": false,
+        "same_struct_relation_accepted": false,
+        "same_struct_relation_activated": false,
+        "same_struct_relation_offered": false,
+        "same_word_relation_offered": false,
         "status": "COMMIT"
       },
       "restore_p_on_remove_d": {
@@ -36946,7 +38062,8 @@
               "1:4=2"
             ]
           }
-        ]
+        ],
+        "role_counts_equal_actual": true
       },
       "revert_p": {
         "event_equals_actual": true,
@@ -37154,7 +38271,9 @@
         ]
       ],
       "actual": {
+        "accepted_pair_reader_change_targets": [],
         "accepted_pair_reader_count": 1,
+        "accepted_pair_reader_shared_change_targets": [],
         "accepted_pair_reader_write_changes": 0,
         "output": {
           "accepted_count": 5,
@@ -37260,11 +38379,22 @@
       "field_class": "content",
       "flags": {
         "field_revert_kills_pair_read": true,
+        "full_recompose_event_equal": true,
+        "minimal_relation_condition": false,
         "relation_specific_chain": false,
         "restore_p_preserves_pair_read": true,
+        "restore_p_role_counts_equal_actual": true,
         "single_relation_kills_pair_read": false,
         "single_relation_rows_changed": false,
+        "strict_positive_chain": false,
         "value_lineage_no_physics_overwrite": true
+      },
+      "full_recompose": {
+        "event_equals_actual_t2": true,
+        "recomposed_accepted_count": 2,
+        "recomposed_conflict": [],
+        "recomposed_status": "COMMIT",
+        "rows_equal_actual_t1": true
       },
       "normalized_signature": [
         "store/writer/segments/000000075073-000000075344.jsonl.gz|unified|75225",
@@ -37384,6 +38514,10 @@
           }
         ],
         "rows_changed": false,
+        "same_struct_relation_accepted": false,
+        "same_struct_relation_activated": false,
+        "same_struct_relation_offered": false,
+        "same_word_relation_offered": false,
         "status": "COMMIT"
       },
       "restore_p_on_remove_d": {
@@ -37486,7 +38620,8 @@
               "2:9=0"
             ]
           }
-        ]
+        ],
+        "role_counts_equal_actual": true
       },
       "revert_p": {
         "event_equals_actual": false,
@@ -37558,7 +38693,9 @@
         ]
       ],
       "actual": {
+        "accepted_pair_reader_change_targets": [],
         "accepted_pair_reader_count": 0,
+        "accepted_pair_reader_shared_change_targets": [],
         "accepted_pair_reader_write_changes": 0,
         "output": {
           "accepted_count": 0,
@@ -37644,11 +38781,22 @@
       "field_class": "content",
       "flags": {
         "field_revert_kills_pair_read": false,
+        "full_recompose_event_equal": true,
+        "minimal_relation_condition": false,
         "relation_specific_chain": false,
         "restore_p_preserves_pair_read": true,
+        "restore_p_role_counts_equal_actual": true,
         "single_relation_kills_pair_read": false,
         "single_relation_rows_changed": false,
+        "strict_positive_chain": false,
         "value_lineage_no_physics_overwrite": false
+      },
+      "full_recompose": {
+        "event_equals_actual_t2": true,
+        "recomposed_accepted_count": 5,
+        "recomposed_conflict": [],
+        "recomposed_status": "COMMIT",
+        "rows_equal_actual_t1": true
       },
       "normalized_signature": [
         "store/writer/segments/000000075073-000000075344.jsonl.gz|unified|75225",
@@ -37748,6 +38896,10 @@
           }
         ],
         "rows_changed": false,
+        "same_struct_relation_accepted": false,
+        "same_struct_relation_activated": false,
+        "same_struct_relation_offered": true,
+        "same_word_relation_offered": true,
         "status": "COMMIT"
       },
       "restore_p_on_remove_d": {
@@ -37830,7 +38982,8 @@
               "2:9=0"
             ]
           }
-        ]
+        ],
+        "role_counts_equal_actual": true
       },
       "revert_p": {
         "event_equals_actual": true,
@@ -37953,7 +39106,9 @@
         ]
       ],
       "actual": {
+        "accepted_pair_reader_change_targets": [],
         "accepted_pair_reader_count": 2,
+        "accepted_pair_reader_shared_change_targets": [],
         "accepted_pair_reader_write_changes": 0,
         "output": {
           "accepted_count": 7,
@@ -38043,11 +39198,22 @@
       "field_class": "content",
       "flags": {
         "field_revert_kills_pair_read": true,
+        "full_recompose_event_equal": true,
+        "minimal_relation_condition": false,
         "relation_specific_chain": false,
         "restore_p_preserves_pair_read": true,
+        "restore_p_role_counts_equal_actual": true,
         "single_relation_kills_pair_read": false,
         "single_relation_rows_changed": false,
+        "strict_positive_chain": false,
         "value_lineage_no_physics_overwrite": true
+      },
+      "full_recompose": {
+        "event_equals_actual_t2": true,
+        "recomposed_accepted_count": 4,
+        "recomposed_conflict": [],
+        "recomposed_status": "COMMIT",
+        "rows_equal_actual_t1": true
       },
       "normalized_signature": [
         "store/writer/segments/000000075617-000000075888.jsonl.gz|compat|75769",
@@ -38151,6 +39317,10 @@
           }
         ],
         "rows_changed": false,
+        "same_struct_relation_accepted": true,
+        "same_struct_relation_activated": true,
+        "same_struct_relation_offered": true,
+        "same_word_relation_offered": true,
         "status": "COMMIT"
       },
       "restore_p_on_remove_d": {
@@ -38237,7 +39407,8 @@
               "2:9=1"
             ]
           }
-        ]
+        ],
+        "role_counts_equal_actual": true
       },
       "revert_p": {
         "event_equals_actual": false,
@@ -38299,7 +39470,9 @@
         ]
       ],
       "actual": {
+        "accepted_pair_reader_change_targets": [],
         "accepted_pair_reader_count": 0,
+        "accepted_pair_reader_shared_change_targets": [],
         "accepted_pair_reader_write_changes": 0,
         "output": {
           "accepted_count": 5,
@@ -38408,11 +39581,22 @@
       "field_class": "content",
       "flags": {
         "field_revert_kills_pair_read": false,
+        "full_recompose_event_equal": true,
+        "minimal_relation_condition": false,
         "relation_specific_chain": false,
         "restore_p_preserves_pair_read": true,
+        "restore_p_role_counts_equal_actual": true,
         "single_relation_kills_pair_read": false,
         "single_relation_rows_changed": false,
+        "strict_positive_chain": false,
         "value_lineage_no_physics_overwrite": false
+      },
+      "full_recompose": {
+        "event_equals_actual_t2": true,
+        "recomposed_accepted_count": 7,
+        "recomposed_conflict": [],
+        "recomposed_status": "COMMIT",
+        "rows_equal_actual_t1": true
       },
       "normalized_signature": [
         "store/writer/segments/000000075617-000000075888.jsonl.gz|compat|75769",
@@ -38535,6 +39719,10 @@
           }
         ],
         "rows_changed": false,
+        "same_struct_relation_accepted": false,
+        "same_struct_relation_activated": false,
+        "same_struct_relation_offered": true,
+        "same_word_relation_offered": true,
         "status": "COMMIT"
       },
       "restore_p_on_remove_d": {
@@ -38640,7 +39828,8 @@
               "2:9=1"
             ]
           }
-        ]
+        ],
+        "role_counts_equal_actual": true
       },
       "revert_p": {
         "event_equals_actual": true,
@@ -38786,7 +39975,9 @@
         ]
       ],
       "actual": {
+        "accepted_pair_reader_change_targets": [],
         "accepted_pair_reader_count": 2,
+        "accepted_pair_reader_shared_change_targets": [],
         "accepted_pair_reader_write_changes": 0,
         "output": {
           "accepted_count": 9,
@@ -38901,11 +40092,22 @@
       "field_class": "content",
       "flags": {
         "field_revert_kills_pair_read": true,
+        "full_recompose_event_equal": true,
+        "minimal_relation_condition": false,
         "relation_specific_chain": false,
         "restore_p_preserves_pair_read": true,
+        "restore_p_role_counts_equal_actual": true,
         "single_relation_kills_pair_read": false,
         "single_relation_rows_changed": false,
+        "strict_positive_chain": false,
         "value_lineage_no_physics_overwrite": true
+      },
+      "full_recompose": {
+        "event_equals_actual_t2": true,
+        "recomposed_accepted_count": 3,
+        "recomposed_conflict": [],
+        "recomposed_status": "COMMIT",
+        "rows_equal_actual_t1": true
       },
       "normalized_signature": [
         "store/writer/segments/000000075617-000000075888.jsonl.gz|compat|75769",
@@ -39034,6 +40236,10 @@
           }
         ],
         "rows_changed": false,
+        "same_struct_relation_accepted": true,
+        "same_struct_relation_activated": true,
+        "same_struct_relation_offered": true,
+        "same_word_relation_offered": true,
         "status": "COMMIT"
       },
       "restore_p_on_remove_d": {
@@ -39145,7 +40351,8 @@
               "2:9=2"
             ]
           }
-        ]
+        ],
+        "role_counts_equal_actual": true
       },
       "revert_p": {
         "event_equals_actual": false,
@@ -39239,7 +40446,9 @@
         ]
       ],
       "actual": {
+        "accepted_pair_reader_change_targets": [],
         "accepted_pair_reader_count": 3,
+        "accepted_pair_reader_shared_change_targets": [],
         "accepted_pair_reader_write_changes": 0,
         "output": {
           "accepted_count": 4,
@@ -39388,11 +40597,22 @@
       "field_class": "content",
       "flags": {
         "field_revert_kills_pair_read": true,
+        "full_recompose_event_equal": true,
+        "minimal_relation_condition": false,
         "relation_specific_chain": false,
         "restore_p_preserves_pair_read": true,
+        "restore_p_role_counts_equal_actual": true,
         "single_relation_kills_pair_read": false,
         "single_relation_rows_changed": false,
+        "strict_positive_chain": false,
         "value_lineage_no_physics_overwrite": true
+      },
+      "full_recompose": {
+        "event_equals_actual_t2": true,
+        "recomposed_accepted_count": 3,
+        "recomposed_conflict": [],
+        "recomposed_status": "COMMIT",
+        "rows_equal_actual_t1": true
       },
       "normalized_signature": [
         "store/writer/segments/000000075617-000000075888.jsonl.gz|unified|75769",
@@ -39555,6 +40775,10 @@
           }
         ],
         "rows_changed": false,
+        "same_struct_relation_accepted": true,
+        "same_struct_relation_activated": true,
+        "same_struct_relation_offered": true,
+        "same_word_relation_offered": true,
         "status": "COMMIT"
       },
       "restore_p_on_remove_d": {
@@ -39700,7 +40924,8 @@
               "2:9=1"
             ]
           }
-        ]
+        ],
+        "role_counts_equal_actual": true
       },
       "revert_p": {
         "event_equals_actual": false,
@@ -39769,7 +40994,9 @@
         ]
       ],
       "actual": {
+        "accepted_pair_reader_change_targets": [],
         "accepted_pair_reader_count": 0,
+        "accepted_pair_reader_shared_change_targets": [],
         "accepted_pair_reader_write_changes": 0,
         "output": {
           "accepted_count": 1,
@@ -39921,11 +41148,22 @@
       "field_class": "content",
       "flags": {
         "field_revert_kills_pair_read": false,
+        "full_recompose_event_equal": true,
+        "minimal_relation_condition": false,
         "relation_specific_chain": false,
         "restore_p_preserves_pair_read": true,
+        "restore_p_role_counts_equal_actual": true,
         "single_relation_kills_pair_read": false,
         "single_relation_rows_changed": false,
+        "strict_positive_chain": false,
         "value_lineage_no_physics_overwrite": false
+      },
+      "full_recompose": {
+        "event_equals_actual_t2": true,
+        "recomposed_accepted_count": 4,
+        "recomposed_conflict": [],
+        "recomposed_status": "COMMIT",
+        "rows_equal_actual_t1": true
       },
       "normalized_signature": [
         "store/writer/segments/000000075617-000000075888.jsonl.gz|unified|75769",
@@ -40091,6 +41329,10 @@
           }
         ],
         "rows_changed": false,
+        "same_struct_relation_accepted": false,
+        "same_struct_relation_activated": false,
+        "same_struct_relation_offered": false,
+        "same_word_relation_offered": false,
         "status": "COMMIT"
       },
       "restore_p_on_remove_d": {
@@ -40239,7 +41481,8 @@
               "2:9=1"
             ]
           }
-        ]
+        ],
+        "role_counts_equal_actual": true
       },
       "revert_p": {
         "event_equals_actual": true,
@@ -40411,15 +41654,18 @@
       }
     }
   ],
-  "schema": "gap13-5a-single-relation-causal-check-v1",
+  "schema": "gap13-5a-single-relation-causal-check-v2",
   "summary": {
     "accepted_pair_reader_records": 47,
+    "accepted_reader_shared_change_target_records": 16,
     "accepted_reader_write_change_records": 26,
     "classification:relation_specific_offer_read_loss": 11,
     "classification:value_supplied_by_other_accepted_writer": 18,
     "classification:write_noop_unique_writer": 6,
     "classification:write_noop_with_other_same_key_writer": 29,
-    "full_restore_exact": 64,
+    "full_recompose_event_equal": 64,
+    "full_recompose_rows_equal": 64,
+    "minimal_positive_records": 11,
     "multiple_accepted_writers_same_field": 47,
     "non_sensitive_class:value_supplied_by_other_accepted_writer": 18,
     "non_sensitive_class:write_noop_unique_writer": 6,
@@ -40427,16 +41673,26 @@
     "old_control_reproduced": 64,
     "raw_witness_records": 64,
     "relation_specific_accepted_pair_reader_records": 11,
+    "relation_specific_accepted_reader_shared_change_records": 3,
     "relation_specific_accepted_reader_write_change_records": 10,
     "relation_specific_chain_records": 11,
     "relation_specific_distinct_normalized_windows": 5,
+    "relation_specific_remove_d_same_struct_relation_accepted": 4,
+    "relation_specific_remove_d_same_struct_relation_offered": 10,
+    "relation_specific_remove_d_same_word_relation_offered": 10,
     "relation_specific_start_label_G1": 3,
     "relation_specific_start_label_formation": 8,
     "relation_specific_unique_normalized_signatures": 8,
     "remove_d_kills_pair_read": 11,
     "remove_d_rows_changed": 11,
+    "remove_d_same_struct_relation_accepted": 33,
+    "remove_d_same_struct_relation_offered": 59,
+    "remove_d_same_word_relation_offered": 60,
     "remove_d_status_commit": 64,
+    "restore_p_event_equals_actual": 62,
     "restore_p_preserves_pair_read": 64,
+    "restore_p_role_counts_equal_actual": 64,
+    "revert_p_event_equals_actual": 35,
     "revert_p_kills_pair_read": 29,
     "sensitive_field_class:content": 4,
     "sensitive_field_class:control:P0": 4,
@@ -40445,6 +41701,8 @@
     "sensitive_kind:NEXT0": 4,
     "sensitive_kind:SEAL": 2,
     "sensitive_kind:WRITE": 4,
+    "strict_positive_records": 11,
+    "strict_vs_minimal_mismatch": 0,
     "t2_delta_contains_field": 29,
     "t2_physics_overwrote_field": 0,
     "unique_accepted_writer_for_field": 17,

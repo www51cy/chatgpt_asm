@@ -340,3 +340,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-23 A · Q-GAP13-5 UC-1 统一材料/关系与 CF-1 修正
 
 [UC-1 裁决](../../decisions/A_Q_GAP13_5_UNIFIED_MATERIAL_UC1.md)、[结果](../../artifacts/U1_R_UNIFIED/unified_material_uc1/RESULT.md)、[JSON](../../artifacts/U1_R_UNIFIED/unified_material_uc1/uc1_result.json)、[词表](../../artifacts/U1_R_UNIFIED/unified_material_uc1/uc1_l4.csv)、[MAP S01](../../PROJECT_MAP.md)。AUD-124—129：CF1 r为单调饱和锁存/关系源目标条件预置；修正CF1 no_form只禁形成保路由律及长度1-8路由计数0,0,0,0,0,2,11,30，最短长6词011000/110000（撤回≤8仅2误述）。UC-1取消独立r位：状态(h1,h2,h3)，同一三元材料h3值0/1/2兼表无关系/形成/消费，统一律pair'=MC2(pair,u),d=[pair'=(2,1)],h3'=min(2,h3+d)；27状态，自然26可达/禁更新9/预置1为17/预置2为9；旧T1/T8 16/16、pair投影52/52；L4自然h3=1五词、h3=2为0；长度1-8形成词0,0,2,5,13,34,74,164，消费0,0,0,0,0,2,11,30；011自然1、011000自然2/禁更新0同pair；预置1经011得2、预置2饱和。仅固定27态有限数学，关系源/目标/条件仍预置，无独立后继生产/资源Q/检查点/U1-R映射/自然；h3=2非功能或92格结论。停止增加专用关系位/模型；MAP S01更新且snapshot=48b60e55，无新节点/边；坐标U10，GAP-13 OPEN，冻结基座/入口/GRANT/旧证据不变，零新机器/自然运行，独立D待审；下一步按U1R-BRIDGE-1映射U1-R真实4-trit/derive/gate/history并版本化预注册。
+
+
+## 2026-12-23 A · Q-GAP13-5 UC-1 无损编码修正与 U1R-UNIFY-1
+
+[UC-1 v2 裁决](../../decisions/A_Q_GAP13_5_UC1_LOSSLESS_AND_U1R_TRANSFER.md)、[结果](../../artifacts/U1_R_UNIFIED/unified_material_uc1/RESULT.md)、[JSON](../../artifacts/U1_R_UNIFIED/unified_material_uc1/uc1_result.json)、[MAP S01](../../PROJECT_MAP.md)。AUD-130—134：撤回饱和v1完整继承；改D1={0→1,1→2,2→1}（d=1，否则保持），E(h3,r)=h3+r在CF1 26态双射，52/52共轭验证，011000000回h3=1恢复翻转；27状态/自然26/禁更新9/预置1与2各18；旧T1/T8 16/16、pair投影52/52；长度1-8形成/消费计数保持；无资源减半（26态仍需5位）、无功能/生产/自然/递归/92格结论。停止外围模型/UC-2/UC-3/专用状态位；U1R-UNIFY-1闸：同U1-R谱系版本化候选/有限W/K/Y/D预注册，映射原生4-trit/derive/gate/history，旧F回归+Q-GAP13-2a 1040×12域、资源/Q/检查点/观察、独立D准入；不改U1-R/零运行。MAP S01更新且snapshot=d76c93cb，无新节点/边；坐标U10，GAP-13 OPEN，冻结基座/入口/GRANT/旧证据不变，零新机器/自然运行，独立D待审。

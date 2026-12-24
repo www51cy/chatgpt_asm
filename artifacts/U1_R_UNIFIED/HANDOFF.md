@@ -518,3 +518,7 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-24 A · Q-GAP13-5 AUD-348—353构造契约
 
 [契约](../../decisions/A_INHERITED_CONSTRUCTION_NEXT_AUD348_353.md)、[状态](../../artifacts/U1_R_UNIFIED/common_basis_algebra/ALGEBRA_STATUS.json)、[MAP](../../PROJECT_MAP.md)。接受348-353，原数学资产保持；不预设历史ID字段/历史保护功能，读取消费同一对象、容量显式、rule=content无宿主F；停止局部解释器扩展/接受报告，下一交付须为同U1-R版本化可执行源码+实际计算或具体反例，满足有限材料度量、消费身份、容量边界、完整依赖资源、旧证据编码、D+用户授权；零转移，不改冻结/旧入口/GRANT/旧证据，MAP无节点边变化，阶段9b/10未通过。
+
+## 2026-12-24 A · Q-GAP13-5 UH-2固定Unified有效条件读取构造（零转移）
+
+[裁决](../../decisions/A_UH2_FIXED_UNIFIED_EFFECTIVE_READS.md)、[源码](../../bases/U1-R/src/u1r/unified_history_v2.py)、[预注册](../../artifacts/U1_R_UNIFIED/unified_history_v2/candidate_prereg.json)、[结果](../../artifacts/U1_R_UNIFIED/unified_history_v2/RESULT.md)、[MAP](../../PROJECT_MAP.md)。实际构造UH-2源码SHA1802885a/prereg627e1945预算8：强制unified，有效读取加写入目标表窗口，表历史差触发冲突并清除；单步history无栈截断；3种子预检表触发/潜史保留/规则链通过（零转移），未建runner/D/用户、未执行；边界抽象成本/四格/92/control非公理；下一步D审查，不改冻结/旧入口/GRANT/旧证据，MAP无节点边变化，9b/10未通过。

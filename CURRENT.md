@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-24 A · Q-GAP13-5 U1-R-UH-2固定Unified有效条件读取候选构造（零转移待D）。** [裁决](decisions/A_UH2_FIXED_UNIFIED_EFFECTIVE_READS.md) · [源码](bases/U1-R/src/u1r/unified_history_v2.py) · [预注册](artifacts/U1_R_UNIFIED/unified_history_v2/candidate_prereg.json) · [结果](artifacts/U1_R_UNIFIED/unified_history_v2/RESULT.md) · [MAP](PROJECT_MAP.md)。不交接受报告，实际构造UH-2：强制profile=unified单固定配置；有效读取=r.reads∪actor E∪每材料写入目标对齐四格窗口，激活/compare成本/潜伏清除均用有效读取，表条件历史差异可触发冲突并消费历史；保持冻结单步历史基线（无栈/截断）、无宿主F。3种子静态预检（零转移）：表历史差(0,9)1→2触发B/C冲突表字[2,1,0,0]→2写cell1 1→2(cand40704/12544 vs legacy无变化40412/12836)；潜史保留[[0,9]](27352/25896 vs清空27076/26172)；规则链两臂成规则写cell6 0→2(cand40696/12552→40709/12539)。源码SHA1802885a/prereg627e1945/预算8；未建runner/D准入/用户授权、零执行；边界四格/92/control/抽象成本非公理、有效读取仅目标窗非一般理论；下一步D审查，不改冻结/旧入口/GRANT/旧证据；MAP无节点边变化，9b/10未通过。
+
+
 **2026-12-24 A · Q-GAP13-5 AUD-348—353：继承性机器构造契约与状态保留。** [契约](decisions/A_INHERITED_CONSTRUCTION_NEXT_AUD348_353.md) · [代数状态](artifacts/U1_R_UNIFIED/common_basis_algebra/ALGEBRA_STATUS.json) · [MAP](PROJECT_MAP.md)。接受AUD348-353：原数学资产保持；AUD350不预设对象ID字段，仅要求读取/消费对象一致；AUD351容量有界但不预装历史保护功能，由固定物理决定保持/竞争/释放/覆盖，观察者只外部记录；AUD349/352接受缺陷≠修复机器。停止扩展局部代数解释器/接受报告；下一交付须为同U1-R工程版本化可执行源码+实际计算或具体数学反例，满足有限全量材料度量、rule=content无宿主F、历史消费同一前像对象、容量超限显式、完整依赖/资源闭合、旧F/历史证据编码边界、同配置预注册+独立D+用户授权。当前零机器转移，不建US2/US3/UB2/CB2、不补UR1/UH1、不改冻结/旧入口/GRANT/旧证据；MAP v0.5 DRAFT无节点边变化，阶段9b/10未通过。
 
 

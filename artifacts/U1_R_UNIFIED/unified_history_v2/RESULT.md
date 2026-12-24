@@ -1,0 +1,10 @@
+# U1-R-UH-2 · 固定unified有效条件读取与潜伏历史候选（零转移）
+
+- 源码：`bases/U1-R/src/u1r/unified_history_v2.py` SHA256 `1802885ae7852492173330d3d039b6ac8072274417b3a0c2356510bd50d5f9e3`；checkpoint `U1-R-G1-UH2/v1`，入口 `step_uh2`；要求固定 `profile='unified'`；旧 `u1r.step`/冻结核心未改。
+- 与UH1关键差别：固定所有实验为unified；关系**有效读取**=`r.reads ∪ {actor E} ∪ 每个材料写入目标的对齐四格窗口单元`；激活/compare成本/潜伏历史清除均使用有效读取，故表条件材料的历史变化可原生触发相关关系并消费该历史差异；无历史栈/四项截断，保持冻结单步历史基线；无宿主F；rule=content沿用冻结derive/unified材料窗。
+- 预注册：`candidate_prereg.json` SHA256 `627e1945f7d5de29b082bab41321c261ee56055621f51a7c419ada015266608e`；固定8次=3种子（table_history_trigger1+rule_chain2+latent_retain1）×候选/冻结unified对照2臂。
+- 零转移纯预检（未调用step_uh2）：
+  - `S_uh2_table_history_trigger`：仅表窗口A.cell0历史差(0,9):1→2；候选有效读取触发B/C冲突，表字`[2,1,0,0]`解`{0,1}→2`，A.cell1 `1→2`，cleared`[[0,9]]`，cost40704/credit12544；冻结unified legacy不触发（committed0无变化，cost40412/12836）。
+  - `S_uh2_latent_retain`：无关系提交，历史差保留`latent_retained=[[0,9]]`，候选cost27352/credit25896；legacy H'=X清空history差异，cost27076/26172。
+  - `S_uh2_rule_chain`：候选/legacy均step1两写造新window0规则，step2三关系写cell6 `0→2`；候选因有效读取成本40696/12552→40709/12539，legacy40412/12836→40421/12827。
+- 边界：固定四格/92格/control/抽象成本仍候选实现；unified表条件读取依赖仅针对当前材料写入目标窗口，不声称所有条件依赖通用；未建门控执行器、未生成D/user凭证、零执行；下一步须独立D审查并决定补执行器/准入；不建US2/US3/UB2/CB2、不改冻结/旧入口/GRANT/旧证据。

@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-24 A · PROJECT_MAP v0.4 限定接受与 MAP-AUD-01—07 处置。** [裁决](decisions/A_MAP_V04_LIMITED_ACCEPTANCE_AUDIT_MAP_AUD01_07.md) · [MAP](PROJECT_MAP.md)。接受独立审计 LIMITED ACCEPTANCE：当前坐标 S01 转移有效，地图保持 DRAFT，不升 ACCEPTED。修正文档口径：§5 的 CURRENT_MAP_NODE 与 PROJECT_MAP 唯一 IN_PROGRESS 节点同步（MAP_META 仅版本/snapshot）；S01 为当前 IN_PROGRESS 而整体问题/GAP-13 仍 OPEN（节点状态≠问题关闭）。记录边界：MAP-AUD-01 上一轮同提交直落 main 未走 PR，后续主线转移按 PR；MAP-AUD-04/05 S01 结构化入边与数学→机器转化表达未闭合，不无证增边；MAP-AUD-06 原 PR #9 应关闭不合并（远端 gh 未认证，无法直接关闭）；MAP-AUD-07 无聊天记忆新会话验收未完成。下一科研义务不再大规模修补地图：T8 旧 F 25,880 独立准入待审；基于归档 T5 后继检查点(A cell0=2)提出有限后继参与命题，综合全部历史资产，须精确预注册+D准入+用户授权；未执行转移/自然运行，冻结基座与旧证据不变，阶段9b/10未通过。
+
+
 **2026-12-23 A · PROJECT_MAP v0.4 有限采纳与当前坐标转 S01。** [独立审查](decisions/A_MAP_REFOCUS_V04_AND_FRONTIER_S01.md) · [MAP](PROJECT_MAP.md)。独立核验 PR #9（d2f60c4，未合并，Draft标志未独立确认）：字符60,598→44,786（-26.1%），48节点/89边ID与边集合保持，仅S01节点行改写，47其他节点不变；GAP ID 13个保留但文本压缩非逐字。裁定有限采纳导航语义/冗余修订并修正：Mermaid移除未登记 `W→S`、改用登记表内 `C(U09)→S01` 与 `K(U10)→S01`；同提交按GOVERNANCE将唯一坐标与唯一IN_PROGRESS节点由U10转S01，U10转OPEN保留为必要资源/Q约束与成本反证；GAP全保留、不自动重分E边、不拆D节点、不宣称新会话验收。根检查通过；独立D语义复核/新会话验收未完成；无新机器/自然运行，阶段9b/10未通过。
 
 

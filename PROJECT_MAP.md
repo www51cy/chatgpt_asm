@@ -241,7 +241,7 @@ U10 已实际触及该问题的反证：合法三 LIVE、全零92格、unified�
 - 9b：**未通过**。尚无同一固定自然历史中可辨别的旧A保持且参与新B形成、A/B共同真实生产、后继再保留和形成不同贡献的持续证书。
 - 10：**未通过**；开放进化及内生世界是研究目标。不得用出生量、活跃数、同值保持、缓存/工程扩展、更多人工组织替代。
 
-当前唯一地图坐标为 S01（CURRENT_MAP_NODE 与 MAP_META 同步，且为唯一 IN_PROGRESS 节点）；按 A 裁决，U10 由 IN_PROGRESS 转 OPEN，保留为必要资源/Q约束与成本反证，不删除、不关闭。H01 下登记的 BRW1–BRW6 仍是 OPEN/REPORTED 的历史组合资产链，最小单元组合方向在完成必要原件核对和精确预注册前不构成新任务或机器/自然授权。GAP-12/13 保存原件缺口与组合能力到内生加工的断点。S01 已取得 CLR-1 有限延迟写入实证（§4.2）；旧 F、产物复用、机制重组、递归及自然未证；独立谱系前像仍待证，新自然运行未授权。
+当前唯一地图坐标为 S01（CURRENT_MAP_NODE 与 PROJECT_MAP 唯一 IN_PROGRESS 节点同步；MAP_META 仅绑定版本/snapshot，不承载坐标）；按 A 裁决，U10 由 IN_PROGRESS 转 OPEN，保留为必要资源/Q约束与成本反证，不删除、不关闭。H01 下登记的 BRW1–BRW6 仍是 OPEN/REPORTED 的历史组合资产链，最小单元组合方向在完成必要原件核对和精确预注册前不构成新任务或机器/自然授权。GAP-12/13 保存原件缺口与组合能力到内生加工的断点。S01 已取得 CLR-1 有限延迟写入实证（§4.2）；旧 F、产物复用、机制重组、递归及自然未证；独立谱系前像仍待证，新自然运行未授权。
 
 ## 5.1 后形成的全局问题坐标（回顾性整理）
 
@@ -339,7 +339,7 @@ U10 已实际触及该问题的反证：合法三 LIVE、全零92格、unified�
 | U08 | 保旧功能并公平竞争 | 真实首填丢失反证 | 三类替换拒绝；工程回归保留 | OPEN | DOCUMENTED | [closure](artifacts/U1_R_UNIFIED/CLOSURE_RESULT.md) |
 | U09 | 形成资格与竞争先行 | 真实丢失前像 | D限定工程PASS，非自然谱系 | ACCEPTED_LIMITED | DOCUMENTED | [D独立审计](science/U1_R_UNIFIED/FORMATION_AUDIT.md) |
 | U10 | 真实形成资格能否在固定合法控制与资源下成立？ | U09保37增2限定工程PASS，费用抽象且非独立谱系 | 69 offer需求55847>53248，CREDIT_REJECT；本次尝试停止；完整微动作/Q、独立前像OPEN；保留为资源/Q约束与成本反证，不授权执行 | OPEN | DOCUMENTED | [成本反证](artifacts/U1_R_UNIFIED/FORMATION_COST_RESULT.md)、[CURRENT](CURRENT.md) |
-| S01 | 如何把最小单元组合、功能身份与历史消费落实为真实基础组合规律？ | BRW4/BRW5、U09/U10；R5B、未来闭包、§159/178/180 | 归档替代供值不等于互补；F3不要求新增状态；MC—UC为有限数学，RM-1冻结未执行；CLR-1固定21次实算确认延迟历史激活产生独立WRITE，完整后继检查点已恢复。旧F、产物复用、机制重组、递归及自然未证，GAP-13 OPEN；详见§4.2；当前坐标但问题仍OPEN | IN_PROGRESS | DOCUMENTED | [综合裁决](decisions/A_BASIS_COMPOSITION_SYNTHESIS.md)、[实算](decisions/A_Q_GAP13_5_CLR1_SMALL21_EXECUTION.md)、[补档](decisions/A_Q_GAP13_5_CLR1_EVIDENCE_ARCHIVE_AUDIT182_186.md) |
+| S01 | 如何把最小单元组合、功能身份与历史消费落实为真实基础组合规律？ | BRW4/BRW5、U09/U10；R5B、未来闭包、§159/178/180 | 归档替代供值不等于互补；F3不要求新增状态；MC—UC为有限数学，RM-1冻结未执行；CLR-1固定21次实算确认延迟历史激活产生独立WRITE，完整后继检查点已恢复。旧F、产物复用、机制重组、递归及自然未证，GAP-13 OPEN；详见§4.2；当前 IN_PROGRESS 坐标，整体问题/GAP-13 仍 OPEN（节点状态≠问题关闭） | IN_PROGRESS | DOCUMENTED | [综合裁决](decisions/A_BASIS_COMPOSITION_SYNTHESIS.md)、[实算](decisions/A_Q_GAP13_5_CLR1_SMALL21_EXECUTION.md)、[补档](decisions/A_Q_GAP13_5_CLR1_EVIDENCE_ARCHIVE_AUDIT182_186.md) |
 <!-- MAP_NODES_END -->
 
 <!-- MAP_EDGES_BEGIN -->

@@ -142,3 +142,8 @@
 - 接受T8结果限定：G1无严格差异仅固定域有限筛查；formation严格差异593与formation_trial额外许可/128费用混淆；仅20严格差异样例逐项保存，余573只存汇总（AUD-204更正，禁止补跑）。
 - 状态优先级（AUD-205）：`T8_EXECUTION_STATUS.json`为历史BLOCKED轨迹；`T8_EXECUTION_FINAL_STATUS.json`与`t8_old_f_result.json`为权威最终状态，见 [T8_STATUS_SUPERSESSION.json](T8_STATUS_SUPERSESSION.json) 与 [T8_EVIDENCE_BOUNDARY_CORRECTION.json](T8_EVIDENCE_BOUNDARY_CORRECTION.json)。
 - PROJECT_MAP更新v0.5 DRAFT（snapshot 3f8bfd85）：§4.2/S01/GAP-13纳入T5生命周期阴性、T8实际筛查与综合后基础问题；48节点/89边不变，GAP-13 OPEN，坐标S01。下一主线不是CLR-2/3局部修补，而是综合§159/178/180/R5B等资产反推最小单元在有限生命周期内的基础组合结构；未预注册/D/用户授权前不执行。
+
+## 14. AUD-208 摘要修复与 AUD-209 CB-1 实际基础组合构造（零转移）
+
+- AUD-208：更新 [T8_STATUS_SUPERSESSION.json](T8_STATUS_SUPERSESSION.json) 的最终状态哈希为当前 `a6c4c6fb…`，并同步历史/结果引用；T8结果与最终状态字节不改、不重跑。
+- AUD-209：在同一 U1-R 包新增源码 `bases/U1-R/src/u1r/base_composition_v1.py`（`U1-R-CB-1`，冻结7核心/2ROM/旧入口不改），仅改变同目标字段 distinct 写值的组合律：单值幂等、异值集合写 `sum(V) mod 3`，每冲突字段抽象成本+4，独立CB1World检查点；不新增字段/指令/目标D与K，也不纳入CLR-1潜伏历史律。零转移构造两合法种子并验证checkpoint；静态预注册 `S_conflict_compose`（候选合成写2 0→2/accepted2/cost24541 vs legacy冲突全拒/保持0/cost24537）与 `S_no_conflict_control`（双方写2/cost17869）。未执行任何转移，待D与用户授权；结果见 [base_composition_v1/RESULT.md](../base_composition_v1/RESULT.md)。

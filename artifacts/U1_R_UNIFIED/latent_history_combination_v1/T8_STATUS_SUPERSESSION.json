@@ -2,8 +2,9 @@
   "final_authoritative_status": {
     "meaning": "final one-shot execution status; supersedes blocked status for the run",
     "path": "artifacts/U1_R_UNIFIED/latent_history_combination_v1/T8_EXECUTION_FINAL_STATUS.json",
-    "sha256": "a09f278080cef334668a546112b8d02c2255edefc11f86cfd56457de9501432f",
-    "state": "EXECUTED_ONCE_COMPLETED_SCREENING"
+    "sha256": "a6c4c6fb4cb1f52fcbcc967e3a5ea23b1dd8c7ca2529fbf40067298312aa4fb4",
+    "state": "EXECUTED_ONCE_COMPLETED_SCREENING",
+    "supersedes_note": "Current final status includes supersedes_historical_status_file marker; this hash is authoritative."
   },
   "precedence": "final_authoritative_status and result supersede T8_EXECUTION_STATUS.json; historical blocked file remains immutable audit trail, not current execution state",
   "result": {

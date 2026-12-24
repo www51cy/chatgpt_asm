@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-24 A · Q-GAP13-5 UH-2固定8次实际计算PASS_UH2_VALIDATION_8（有限实测）。** [裁决](decisions/A_UH2_8_ACTUAL_RESULT.md) · [实际结果](artifacts/U1_R_UNIFIED/unified_history_v2/validation_8_result.json) · [UH-2结果](artifacts/U1_R_UNIFIED/unified_history_v2/RESULT.md) · [最终状态](artifacts/U1_R_UNIFIED/unified_history_v2/UH2_EXECUTION_FINAL_STATUS.json) · [一次性声明](artifacts/U1_R_UNIFIED/unified_history_v2/UH2_ONE_SHOT_CLAIM.json) · [MAP](PROJECT_MAP.md)。独立D审计7392796/准入955f7cc/用户授权b06d14b已入库；首次调用前写入并fsync一次性消耗声明UH2_ONE_SHOT_CLAIM.json（SHA bfa35a81…，no-retry），核对源码1802885a/预注册627e1945/runner5d1ffe4d一致后执行器恰调用一次：结果SHA837a4ef7… state PASS_UH2_VALIDATION_8、executed=true、total8/attempted8、6checks真、8事件全COMMIT/8 distinct after，与预注册逐字段一致。实测表窗口历史差(0,9):1→2可原生触发B/C冲突、表字[2,1,0,0]解{0,1}→2写cell1 1→2并cleared[[0,9]]（40704/12544）；冻结unified对照不激活无变化（40412/12836）。潜史保留候选[[0,9]]（27352/25896）legacy清空（27076/26172）；规则链两臂均成规则写cell6 0→2（候选40696/12552→40709/12539；legacy40412/12836→40421/12827）。实际总费用149,461/148,321（+1,140）同预测。边界：仅固定构造种子下表条件历史差可触发组合并清除，不证所有清除历史均产生严格功能性贡献（AUD360/361），历史差为种子预置非内生；规则链为保持对照，非共同基础Φ、旧F/自然/递归/D04未证。one-shot已耗不重跑，独立事后D审计待；不改冻结/旧入口/GRANT/旧证据；MAP v0.5 DRAFT无节点边变化，S01 IN_PROGRESS、GAP13/U10 OPEN，阶段9b/10未通过。
+
+
 **2026-12-24 A · Q-GAP13-5 UH-2固定8次门控执行器与范围限定（AUD-357—364）。** [裁决](decisions/A_UH2_RUNNER_READY_AUD357_364.md) · [执行器](artifacts/U1_R_UNIFIED/unified_history_v2/run_uh2_validation_after_admission.py) · [结果](artifacts/U1_R_UNIFIED/unified_history_v2/RESULT.md) · [MAP](PROJECT_MAP.md)。接受AUD357-364，不撤回UH-2，补交固定8次门控runner SHA5d1ffe4d…（源码1802885a/prereg627e1945、依赖/冻结/ROM/自身绑定，D schema u1r-uh2-d-admission-v1/ADMIT_UH2_VALIDATION_8，用户schema u1r-uh2-user-authorization-v1/8次；usage refusal exit1，8预测一致性校验通过，零执行无凭证）。实验解释严格限定为“扩大有效激活读取（含表窗口）的候选物理+潜伏历史”，不证明严格功能性历史消费（AUD360/361）；规则链为保持对照，表保持只测保留；费用149,461 vs148,321仅静态一致非D04；UH-2为继承性工程整合非共同基础Φ。须独立D绑定新runner准入+用户授权后固定8次一次；A不自转D凭证；不改冻结/旧入口/GRANT/旧证据；MAP无节点边变化，阶段9b/10未通过。
 
 

@@ -14,3 +14,9 @@
 - 已交付 `run_uh2_validation_after_admission.py`，SHA256 `5d1ffe4dd76c40730e11492d767f3524697fb34425b44e6a0294cec76a53e84a`；绑定源码`1802885a…`、预注册`627e1945…`与自身SHA；固定8次、D schema `u1r-uh2-d-admission-v1`/decision `ADMIT_UH2_VALIDATION_8`、用户 schema `u1r-uh2-user-authorization-v1`/budget8；usage refusal exit1已测，未生成凭证、未执行。
 - 解释限定：这组实验检验“扩大有效激活读取范围（含材料表窗口）的候选物理 + 潜伏历史”在固定unified下的行为；AUD360/361说明有效读取不等于所有被读取/激活历史都产生功能性贡献，故不将其表述为已证严格功能性历史消费。规则链是保持US-1能力的对照，潜伏保持只验证保留；总费用静态149,461 vs148,321（+1,140）一致但非D04。
 - 须独立D绑定新runner `5d1ffe4d…` 后准入及用户授权，才执行固定8次一次；A不自转D凭证。
+
+## 6. 固定8次实际计算结果（PASS_UH2_VALIDATION_8）
+
+- 首次调用前写入并fsync一次性消耗声明 [UH2_ONE_SHOT_CLAIM.json](UH2_ONE_SHOT_CLAIM.json)（SHA `bfa35a81…`），独立D准入（`955f7cc`）与用户授权（`b06d14b`）绑定源码`1802885a`/预注册`627e1945`/runner`5d1ffe4d`一致后，执行器**恰运行一次**：结果 [validation_8_result.json](validation_8_result.json) SHA256 `837a4ef760865cd6a9385e01a1e8b3efc3dbbf5cfd6e586fa0457758e0e58381`，`PASS_UH2_VALIDATION_8`、8/8 COMMIT、8 distinct after、6 checks全true。最终状态 [UH2_EXECUTION_FINAL_STATUS.json](UH2_EXECUTION_FINAL_STATUS.json)，历史0/8阻塞文件保留。
+- 实测：`table_history_trigger`仅表窗口(0,9):1→2触发B/C两WRITE，表字[2,1,0,0]解{0,1}→2写A.cell1 1→2并cleared[[0,9]]（cost40704/12544）；冻结unified legacy不激活无变化（40412/12836）。`latent_retain`候选保留[[0,9]]（27352/25896）、legacy无保留（27076/26172）。`rule_chain`两臂均形成新规则并写cell6 0→2，候选40696/12552→40709/12539、legacy40412/12836→40421/12827。实际总成本候选149,461/对照148,321（+1,140）与预测一致。
+- 边界：证明固定构造种子下表条件历史差可触发组合并清除，不证明所有清除历史均产生严格功能性贡献（AUD360/361），历史差仍为种子预置非内生；非共同基础Φ、旧F/递归/自然/D04未证。one-shot已消耗、不重跑，详见[A裁决](../../../decisions/A_UH2_8_ACTUAL_RESULT.md)。

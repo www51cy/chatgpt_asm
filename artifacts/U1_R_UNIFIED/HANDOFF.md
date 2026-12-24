@@ -558,3 +558,7 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-24 A · Q-GAP13-5 AUD-403—406功能贡献更正与观察层次
 
 [裁决](../../decisions/A_UH2_FUNCTIONAL_AUDIT_403_406_CORRECTION.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/FUNCTIONAL_ANALYSIS_AUDIT.md)、[功能分析v2](../../science/Q-GAP13-5_UH2_CONTINUOUS/post_run_functional_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受403 facts/404-406纠正：撤回A非必要/B必要/C无功能/下游无功能等过强派生；A/B/C功能与下游复用OPEN；raw值比较非机器反事实。五层观察（数值实现/状态贡献/功能贡献/组织贡献/递归积累）非机器目标。新值非充分非必要，OR/XOR例；必要性非普遍定义。继续固定元规则+最小单元格+宽字符统一、允许非紧邻复用、组织内生/资源闭合；不建UH3/不强制新值/不延长链；零转移，旧预算禁重跑，不改冻结/旧入口/GRANT/旧证据，MAP无节点边变化，9b/10未通过。
+
+## 2026-12-24 A · Q-GAP13-5 宽字符与最小单元格统一内容载体综合（零转移）
+
+[裁决](../../decisions/A_CELL_WIDECHAR_UNIFIED_CONTENT_SYNTHESIS.md)、[脚本](../../science/Q-GAP13-5_UH2_CONTINUOUS/widechar_content_synthesis.py)、[结果](../../science/Q-GAP13-5_UH2_CONTINUOUS/widechar_content_synthesis.json)、[MAP](../../PROJECT_MAP.md)。仅冻结physics.widened纯输入律计算：A/0/中/B对实际48trit基态改变24/27/26/28格且全三元；A→B vs B→A、0→中 vs 中→0顺序不同。外部宽字符与内部最小单元格共享同一content carrier/固定变换；下一在既有UH2源码设计非ABSENT tape+ABSENT对照预注册，不建UH3/不强制新值/不延长链；新运行须D+用户授权；零转移，旧预算禁重跑，不改冻结/旧入口/GRANT/旧证据，MAP无节点边变化，9b/10未通过。

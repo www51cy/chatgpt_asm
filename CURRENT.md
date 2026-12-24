@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-24 A · Q-GAP13-5 最小单元格与宽字符统一内容载体零转移综合。** [裁决](decisions/A_CELL_WIDECHAR_UNIFIED_CONTENT_SYNTHESIS.md) · [计算脚本](science/Q-GAP13-5_UH2_CONTINUOUS/widechar_content_synthesis.py) · [结果](science/Q-GAP13-5_UH2_CONTINUOUS/widechar_content_synthesis.json) · [MAP](PROJECT_MAP.md)。实际仅调用冻结physics.widened纯输入律：以UH2主种子A行48trit为基态，token A/0/中/B分别改变24/27/26/28格且输出全三元；A→B与B→A、0→中与中→0输出不同（非交换）。结论：外部宽字符token与内部最小单元格内容共享同一固定内容载体与变换律，unified组合无需新解释器；后续实验应在既有UH2源码用非ABSENT宽字符tape+匹配ABSENT对照，静态搜索/预注册外部内容改变关系组织与后继复用，不建UH3/不强制新值/不延长人工链；新运行须D+用户授权。零机器转移；已耗UH2前8/连续8禁重跑；不改冻结/旧入口/GRANT/旧证据；MAP无节点边变化，9b/10未通过。
+
+
 **2026-12-24 A · Q-GAP13-5 AUD-403—406功能贡献判据更正与统一观察层次。** [裁决](decisions/A_UH2_FUNCTIONAL_AUDIT_403_406_CORRECTION.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/FUNCTIONAL_ANALYSIS_AUDIT.md) · [功能分析v2](science/Q-GAP13-5_UH2_CONTINUOUS/post_run_functional_analysis.json) · [MAP](PROJECT_MAP.md)。接受AUD403 facts（A raw1 unrealized、B raw2 realized、合成2=B raw2、C同值写）及AUD404-406判据纠正：撤回A非必要/B必要/C无功能/下游永不再用等派生过强结论；A/B/C功能贡献与下游复用均OPEN，raw单值比较非机器反事实。明确五层观察/验证：数值实现→状态贡献→功能贡献→组织贡献→递归积累，用作外部科学工具而非机器目标/字段。AUD405：新数值既非功能充分也非必要（OR/XOR例），严格必要性仅特定干预下充分因果检验之一；贡献可为使能/保持/冗余/上下文依赖。AUD406继续统一固定元规则+内容（最小单元格+宽字符）、允许非紧邻下游复用、组织内生与资源闭合研究；不建UH3/不强制新值/不延长链；零机器转移、已耗预算禁重跑，不改冻结/旧入口/GRANT/旧证据；MAP无节点边变化，9b/10未通过。
 
 

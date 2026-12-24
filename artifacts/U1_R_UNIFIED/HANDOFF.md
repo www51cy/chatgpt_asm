@@ -490,3 +490,7 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-24 A · Q-GAP13-5 UR-1 AUD-295—303撤回与最小材料装配约束
 
 [裁决](../../decisions/A_UR1_AUD295_303_WITHDRAWAL_AND_MINIMAL_ASSEMBLY.md)、[UR-1结果](../../artifacts/U1_R_UNIFIED/unified_rewrite_v1/RESULT.md)、[状态](../../artifacts/U1_R_UNIFIED/unified_rewrite_v1/UR1_RESEARCH_STATUS.json)、[MAP](../../PROJECT_MAP.md)。接受AUD295-303，撤回8次执行请求（无D准入/无用户授权/0执行），不修补强推；UR1源码8fb138dc/预注册27a0967b/runner40dbd1fc保持为负资产。AUD296/297：目标规则完整嵌套在初始r_boot rhs，仅预装释放；固定R导致可达Token属于初始递归闭包A0，无法内生产生新规则结构。AUD298任意长/嵌套Token绕过64容量；AUD299合法{"a"},credit0拒绝负信用异常；AUD300重复lhs项单token满足并静默丢负计数；AUD301真实结构操作/分配成本未计先展开后拒绝；AUD302只验解释器；AUD303无旧能力/最小单元映射。下一构造须有限最小材料全量度量、规则结构由同一组合律装配而非预装、显式旧证据映射、资源闭合含失败/结构/分配、多重集一致；不建US2/US3/UB2/CB2、不改冻结/旧入口/GRANT/旧证据；MAP无节点边变化，阶段9b/10未通过。
+
+## 2026-12-24 A · Q-GAP13-5 UH-1统一历史/条件/材料律候选（零转移）
+
+[裁决](../../decisions/A_UH1_UNIFIED_LINEAGE_CONSTRUCTION.md)、[源码](../../bases/U1-R/src/u1r/unified_history_v1.py)、[预注册](../../artifacts/U1_R_UNIFIED/unified_history_v1/candidate_prereg.json)、[结果](../../artifacts/U1_R_UNIFIED/unified_history_v1/RESULT.md)、[MAP](../../PROJECT_MAP.md)。从U1-Rlineage不建新解释器：新候选UH-1在同一状态转移组合unified材料规则窗+潜伏历史保留/读清除+材料表条件组合；源码SHA18453890/prereg471dd943/预算5，3种子5步静态预检（latent保留[[1,9]]；table链1→2及普通写表变下拍；rule链两写成新规则并写cell6 0→2）；未调用step_uh1、零执行、无D/user凭证。修正UR1表述：零执行，仅源码/静态分析；UR1 RESULT顶部WITHDRAWN。边界：整合原型非统一基础物理完成，旧F/自然/递归未证；下一步独立D审查并决定补5次门控执行器/准入；不补UR1、不建US2/US3/UB2/CB2、不重跑旧实验/T8、不改冻结/旧入口/GRANT/旧证据；MAP无节点边变化，阶段9b/10未通过。

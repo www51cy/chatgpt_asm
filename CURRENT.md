@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-24 A · Q-GAP13-5 依赖-历史组合代数实际计算（AUD-332—339）。** [裁决](decisions/A_DEPENDENCY_HISTORY_ALGEBRA.md) · [依赖历史结果](artifacts/U1_R_UNIFIED/common_basis_algebra/dependency_history_algebra_result.json) · [部分赋值结果](artifacts/U1_R_UNIFIED/common_basis_algebra/partial_assignment_algebra_result.json) · [MAP](PROJECT_MAP.md)。实际零转移计算：抽象r=(D,H,W,F)；顺序反例U写p0=2、V读p0解p1冲突：U后V[2,2,0,0] vs V后U[2,1,0,0]；满足W互斥及W∩D空条件的81状态代表性掩码15552例顺序一致；历史反例当前同[0,0,0,0]无pending规则disabled、有旧值1写p1=1并消费后不同，证明历史非当前材料函数；接受AUD332/333/339、334/335读写依赖与充分条件、336表索引候选、337历史未闭合、338结合律≠历史保持。下一须将依赖-历史-部分赋值合成有限候选源码+同配置预注册再D/用户授权；零执行，不建US2/US3/UB2/CB2、不补UR1/UH1、不改冻结/旧入口/GRANT/旧证据；MAP无节点边变化，阶段9b/10未通过。
+
+
 **2026-12-24 A · Q-GAP13-5 基础组合代数实际计算：部分赋值修订代数与Φ修正（AUD-325—331）。** [裁决](decisions/A_PARTIAL_ASSIGNMENT_COMBINATION_ALGEBRA.md) · [计算脚本](artifacts/U1_R_UNIFIED/common_basis_algebra/derive_partial_assignment_algebra.py) · [结果](artifacts/U1_R_UNIFIED/common_basis_algebra/partial_assignment_algebra_result.json) · [MAP](PROJECT_MAP.md)。不写接受报告，实际枚举：27种三元保持单值交换幂等标量律中9结合、3结合且可生新值、18非结合、19可生新值；不能单独涵盖上下文/历史/规则。提出并核验部分赋值修订代数：有限位置P/字母Σ上状态全映射、贡献部分映射；异位贡献独立联合/覆盖（US1旧[2,2,0,0]+两贡献→[0,2,0,1]，与重叠解无关）；同位冲突由状态中普通材料上下文表决定（同{0,1}在[1,0,0,0]→1、[2,1,0,0]→2）；历史=未消费有效映射差异，规则/条件/贡献/产物/历史同一赋值空间的不同模式。修正AUD327：总行为映射等价X≡Y iff ∀w∈I* BΦ(X,w)=BΦ(Y,w)（含FAIL/EOF/资源）；AUD328区分材料/关系/功能身份和生产性贡献，K增长不等于积累；AUD329匹配重写仅候选。下一须将该代数实现为有限容量版本化候选源码+同固定配置预注册，经D+用户授权实算；零机器转移，不改冻结/旧入口/GRANT/旧证据；不建US2/US3/UB2/CB2、不补UR1/UH1；MAP v0.5 DRAFT snapshot=f232d1f0无节点边变化，S01 IN_PROGRESS、GAP13/U10 OPEN，阶段9b/10未通过。
 
 

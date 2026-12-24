@@ -1,0 +1,53 @@
+{
+  "boundaries": [
+    "Zero-transition math enumeration only.",
+    "Dependency masks and history are analytic objects; not required as physical fields.",
+    "Unified Phi still requires finite material construction and old-U1-R mapping."
+  ],
+  "candidate_relation_shape": {
+    "D": "read/dependency positions",
+    "F": "deterministic partial revision on D,H->W",
+    "H": "required effective-history entries",
+    "W": "write positions"
+  },
+  "commutation_condition": [
+    "W_a\u2229W_b=\u2205",
+    "W_a\u2229D_b=\u2205",
+    "W_b\u2229D_a=\u2205"
+  ],
+  "commutation_dependency_checked_cases": 15552,
+  "history_effectiveness_example": {
+    "note": "same current material, different effective history -> different successor",
+    "same_current": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "with_pending_pos0_old1": "writes pos1=1 then consumes pending",
+    "without_pending": "disabled"
+  },
+  "order_dependence_example": {
+    "U_then_V": [
+      2,
+      2,
+      0,
+      0
+    ],
+    "V_then_U": [
+      2,
+      1,
+      0,
+      0
+    ],
+    "initial": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "note": "U writes pos0; V reads pos0 to resolve conflict writing pos1; W disjoint op commutes"
+  },
+  "schema": "u1r-common-basis-dependency-history-algebra-v1",
+  "zero_machine_transitions": true
+}

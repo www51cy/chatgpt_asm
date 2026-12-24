@@ -506,3 +506,7 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-24 A · Q-GAP13-5 部分赋值修订代数实际计算（AUD-325—331）
 
 [裁决](../../decisions/A_PARTIAL_ASSIGNMENT_COMBINATION_ALGEBRA.md)、[脚本](../../artifacts/U1_R_UNIFIED/common_basis_algebra/derive_partial_assignment_algebra.py)、[结果](../../artifacts/U1_R_UNIFIED/common_basis_algebra/partial_assignment_algebra_result.json)、[MAP](../../PROJECT_MAP.md)。实际零转移数学枚举：27种三元保持单值交换幂等律中9结合/3结合新生/18非结合/19新生；提出部分赋值修订代数（有限P,Σ；状态全映射/贡献部分映射；异位独立修订，同位冲突由普通材料上下文表解决；US1旧[2,2,0,0]+两贡献→[0,2,0,1]；UB1同{0,1}上下文[1,0,0,0]→1 vs[2,1,0,0]→2；历史=未消费有效映射差异；规则=完整/部分赋值模式）。修正总行为等价与K≠积累；下一须实现有限容量版本化候选+同配置预注册再D+用户授权。零执行、不改冻结/旧入口/GRANT/旧证据；MAP无节点边变化，阶段9b/10未通过。
+
+## 2026-12-24 A · Q-GAP13-5 依赖-历史代数计算（AUD-332—339）
+
+[裁决](../../decisions/A_DEPENDENCY_HISTORY_ALGEBRA.md)、[脚本](../../artifacts/U1_R_UNIFIED/common_basis_algebra/derive_dependency_history_algebra.py)、[结果](../../artifacts/U1_R_UNIFIED/common_basis_algebra/dependency_history_algebra_result.json)、[MAP](../../PROJECT_MAP.md)。接受332/333/339复算与异位组合；接受334/335顺序反例与W/D互斥充分条件；336表索引候选、337历史未闭合、338结合律不等历史。实际计算r=(D,H,W,F)：U后V[2,2,0,0] vs V后U[2,1,0,0]；W/D互斥81状态15552代表性掩码顺序一致；同当前[0,0,0,0]有pending旧值→写p1=1并消费 vs 无pending disabled。下一须合成为有限候选源码+预注册再D/用户授权；零执行，不改冻结/旧入口/GRANT/旧证据；MAP无节点边变化，阶段9b/10未通过。

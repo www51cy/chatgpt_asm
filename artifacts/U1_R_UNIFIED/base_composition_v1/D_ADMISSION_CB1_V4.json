@@ -1,0 +1,19 @@
+{
+  "schema": "u1r-cb1-d-admission-v4",
+  "candidate_id": "U1-R-CB-1",
+  "decision": "ADMIT_CB1_VALIDATION_16",
+  "prereg_sha256": "a9e9449db336f1b207a1039ea92f514b9bac8fa322864e10274def77a7a4941f",
+  "source_sha256": "6b261bfd4cc1da9262358616925409f864569f9991493649f7c9312c755bf7fa",
+  "executor_sha256": "39975c94adb10e2ef5a971d391d6129e95e406f1fa044d1d7969b1f3b3558e18",
+  "d_audit_commit": "6861f7764a9e83576dfa91a1a3d46c2e02100912",
+  "fixed_runner_commit": "5f2062c72ce72512589385d0454dcee06fa944fa",
+  "scope": "CB1 CB-1 v4 fixed 16-call validation once: six single-step seeds x candidate/legacy (12) plus successor-chain two steps x candidate/legacy (4)",
+  "provenance": "Independent external audit supplied by user (AUD-225..231, LIMITED ACCEPTANCE) accepted CB-1 v4 source, prereg/seeds and fixed 16-call budget, and blocked execution only on deterministic runner/evidence-layer defects AUD-227..231. A applied only the required runner-only fixes, re-registered executor SHA 39975c94..., and transcribed this D execution credential binding the corrected executor. This JSON is not a cryptographic signature by D; authenticity remains at the external user/commit trust boundary.",
+  "conditions": [
+    "Candidate source SHA 6b261bfd..., prereg SHA a9e9449d..., seven seeds and 16-call budget unchanged",
+    "Executor only fixes AUD-227..231: exact onlyA/onlyB conflict/composed expectations, structural-vs-full offered comparison, immediate event persistence, direct successor delta/activation/read/commit assertions",
+    "Execute exactly 16 calls once; preserve partial failed events; no rerun, budget extension, T8 rerun or natural run",
+    "Explicit matching user authorization required"
+  ],
+  "execution_authorized": true
+}

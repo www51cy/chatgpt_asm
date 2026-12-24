@@ -37,3 +37,11 @@
   - step2历史delta含A.cell0(2→0)，候选A READ与B/C均激活：A READ写A.R0 2→0，B/C再次组合0（无材料变化）；legacy无delta停滞。形成“组合→历史条件→后继READ/寄存器WRITE”连续两拍链；完全下游材料功能/旧F仍未证。
   - 预计cost候选31213/credit22035，legacy31205/22043；仅静态预测未执行。
 - 固定runner与预算：`run_cb1_validation_after_admission.py` 需D schema `u1r-cb1-d-admission-v4`/decision `ADMIT_CB1_VALIDATION_16`/prereg+executor SHA及用户授权`budget_calls=16`绑定7种子（6单拍×候选/legacy=12 +链2拍×二者=4=16），逐项断言offered parity/before身份/互补结果/非材料拒绝/后继READ-WRITE；无授权拒绝exit1；本轮未执行，旧F/下游完整消费/完整成本仍未验收。
+
+## 5. AUD-227—231 执行器修复与固定16次实际结果（PASS）
+
+- 2026-12-24依据用户指令与AUD-225—231 LIMITED ACCEPTANCE，仅修复执行器/证据层，候选源码 SHA `6b261bfd4cc1da9262358616925409f864569f9991493649f7c9312c755bf7fa`、预注册 SHA `a9e9449db336f1b207a1039ea92f514b9bac8fa322864e10274def77a7a4941f`、7种子与16预算未改。执行器修正提交 `5f2062c72ce72512589385d0454dcee06fa944fa`，新 executor SHA `39975c94adb10e2ef5a971d391d6129e95e406f1fa044d1d7969b1f3b3558e18`。
+- Runner修复：AUD-227/228纠正 onlyA/onlyB 为 conflict=[] 且 composed=[]，both/conflict_02 的冲突与合成期望精确区分；AUD-229分开 offered 结构身份与完整 word/reads/writes（单种子及链s1全等，链s2结构同而内容因前态不同而不同）；AUD-230每步转移后立即保存事件再断言；AUD-231链s2显式断言 s1.after=s2.before、delta cell0 2→0、A READ激活cause、读cell0=0、写R0 2→0 realized及最终状态。
+- 一次性实际执行：[D准入](D_ADMISSION_CB1_V4.json)、[用户授权](USER_AUTHORIZATION_CB1_V4.json)绑定正确executor后调用16次，得到 [validation_16_result.json](validation_16_result.json)（SHA256 `3428ff7f94f1b082fb3622969bb426164762d5bb62e706071dba5c7098517e1b`），`state=PASS_CB1_VALIDATION_16`、`executed=true`、`total_calls=16`、`calls_attempted=16`，11项checks全部true；无第二次执行。
+- 实测复核静态预测：`S_conflict_compose_02` 候选{0,2}→2 (0→2,cost24545/credit28703) vs legacy冲突全拒(24537/28711)；`S_comp_12_both` 候选{1,2}→0 (2→0,24545/28703) vs legacy全拒；onlyA均→1(cost24525/28723)，onlyB均保持2(cost24528/28720)；无冲突双方0→2(17869/35379)；非材料冲突[[0,4]]整组拒绝(17877/35371)。链step1候选B/C合成0写A.cell0 2→0(cost31213/22035)、legacy拒(cost31205/22043)；step2候选delta(0,9):2→0使A READ与B/C均激活(3参与)，A READ读cell0=0写R0 2→0，B/C再合成0，legacy无delta停滞保持cel0=2/R0=2。
+- 证据边界：仅固定16次有限工程实测，非自然谱系/原始开局验收/一般定理；不证旧F保持、完整下游材料生产、完整微动作成本或新自然能力。候选仍独立 `CB1World`/`U1-R-G1-CB1/v4`，不改变冻结基座与`u1r.step`；后审独立D审计与裁决待办，不重跑、不扩预算、不启动T8重跑或CB-2。

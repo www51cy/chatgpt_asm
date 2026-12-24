@@ -59,7 +59,9 @@ def offered_full(ev):
 
 
 def accepted_count(ev, arm):
-    return len(ev["accepted"] if arm == "legacy" else ev["committed_participating"])
+    # US-1 preserves the frozen observe_history event schema: accepted relations
+    # are in ev["accepted"] for both candidate and legacy arms.
+    return len(ev["accepted"])
 
 
 def deps(ev):
@@ -154,6 +156,8 @@ def main():
         a, e = u1r.step(w)
         progress["completed"] += 1
         save(e)
+        eq(e["before"], w.digest(), label + ".legacy_before_identity")
+        eq(e["after"], a.digest(), label + ".legacy_after_identity")
         return a, e
 
     try:
@@ -205,7 +209,7 @@ def main():
                     eq(accepted_count(e, arm), count,
                        f"{sid}.{arm}.s{step}.accepted_count")
                     eq(changes(e), chg, f"{sid}.{arm}.s{step}.changes")
-                    got_cost = e["charged_cost"] if arm == "candidate" else e["cost"]
+                    got_cost = e["cost"]
                     eq(got_cost, cost, f"{sid}.{arm}.s{step}.cost")
                     eq(w.base.credit, credit, f"{sid}.{arm}.s{step}.credit")
                 if step == 2:
@@ -228,7 +232,7 @@ def main():
                 eq(d["kind"], "WRITE", "recombine.dep.kind")
                 eq(d["decision"], True, "recombine.dep.decision")
                 eq(d["read_keys"],
-                   [[0, 0], [0, 1], [0, 2], [0, 4], [0, 9], [0, 10],
+                   [[0, 1], [0, 2], [0, 4], [0, 9], [0, 10],
                     [0, 11], [0, 12], [0, 15]],
                    "recombine.dep.reads")
                 eq(d["output_writes"], [[[0, 15], 2]], "recombine.dep.writes")
@@ -256,7 +260,7 @@ def main():
             eq(len(e["offered"]), 1, f"{sid}.{arm}.offers")
             eq(accepted_count(e, arm), 1, f"{sid}.{arm}.accepted")
             eq(changes(e), [[[0, 11], 0, 2]], f"{sid}.{arm}.changes")
-            got_cost = e["charged_cost"] if arm == "candidate" else e["cost"]
+            got_cost = e["cost"]
             eq(got_cost, exp_cost, f"{sid}.{arm}.cost")
             eq(w.base.credit, exp_credit, f"{sid}.{arm}.credit")
         eq(offered_full(rec["candidate"][0]), offered_full(rec["legacy"][0]),

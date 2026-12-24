@@ -232,7 +232,7 @@ U10 已实际触及该问题的反证：合法三 LIVE、全零92格、unified�
 - RM-1仅为冻结物理的预置工程夹具，不能回答新组合规律问题，停止修补且未执行。CLR-1据此转向实际历史更新律：稳定槽未被接受读取的材料差异可跨拍保留，回到基线或生命周期重置可消失；读清不等于功能消费。保持92格、固定GRANT与旧入口，独立候选身份；+276为抽象成本而非完整精化。[RM-1纠偏](decisions/A_Q_GAP13_5_RM1_PRINCIPLES_AND_EXECUTION_REVISION.md) · [CLR-1构造](decisions/A_Q_GAP13_5_CLR1_BASE_COMBINATION_CANDIDATE.md)
 - **实际能力增量**：固定21次转移中，T5双WRITE冲突后，仅CLR-1保留A.cell0差异；B到期释放后双方offered相同，候选读取交集为[0,9]、旧机为空，候选真实写0→2而旧机无写入。证明有限延迟加工贡献，而非新WRITE机制自然形成。完整T5后继检查点已从原事件image恢复，可作为后续构造输入；无观察状态仅有派生等价记录。[实算裁决](decisions/A_Q_GAP13_5_CLR1_SMALL21_EXECUTION.md) · [证据补档](decisions/A_Q_GAP13_5_CLR1_EVIDENCE_ARCHIVE_AUDIT182_186.md) · [后继检查点](artifacts/U1_R_UNIFIED/latent_history_combination_v1/small_validation_21_t5_final_checkpoint.json)
 
-**实际检验与后继问题**：T5直接续算2次实际执行（`PASS_LIFECYCLE_BOUNDARY_2`）显示AGE先释放A、offered/accepted空、A.cell0=3(HOLE)、终态H=X且cursor=3=|tape|（下一正常拍EOF）；该夹具负向结项，不外推所有CLR-1产物或开放进化。T8固定25,880次旧域筛查一次执行（结果SHA `4dbc3693…`）：G1 4,320对严格K/Y/行/status差异0（history-only3,905）；formation 8,160对严格差异593、行差469、accepted差593（history-only6,835），但formation对照含formation_trial额外许可/128费用，不能单独归因CLR-1；仅20个严格样例逐项保留，余573只存汇总，一次性授权已消耗不可重跑。由此下一主问题不是CLR-2/3局部修补或延长历史保持，而是综合§159/178/180、R5B与上述正反证据：在固定物理和有限生命周期内，有效加工结果如何趁驻留存续进入后继组织并被真实消费，形成可继续发展且保持旧有效性的基础组合规律。产物复用、完整旧F保持、机制重组、递归及自然均未证；GAP-13保持OPEN，此处不授予运行权。[T8实算裁决](decisions/A_T8_ACTUAL_RESULT_AND_NEXT.md) · [T8结果](artifacts/U1_R_UNIFIED/latent_history_combination_v1/t8_old_f_result.json) · [生命周期实测裁决](decisions/A_CLR1_AUD194_196_FIX_AND_LIFECYCLE_RESULT.md) · [修订前地图](https://github.com/www51cy/chatgpt_asm/blob/20834adc770d090def3aa100525619b7708a6c4d/PROJECT_MAP.md)。
+**实际检验与后继问题**：T5直接续算2次实际执行（`PASS_LIFECYCLE_BOUNDARY_2`）显示AGE先释放A、offered/accepted空、A.cell0=3(HOLE)、终态H=X且cursor=3=|tape|（下一正常拍EOF）；该夹具负向结项，不外推所有CLR-1产物或开放进化。T8固定25,880次旧域筛查一次执行（结果SHA `4dbc3693…`）：G1 4,320对严格K/Y/行/status差异0（history-only3,905）；formation 8,160对严格差异593、行差469、accepted差593（history-only6,835），但formation对照含formation_trial额外许可/128费用，不能单独归因CLR-1；仅20个严格样例逐项保留，余573只存汇总，一次性授权已消耗不可重跑。由此下一主问题不是CLR-2/3局部修补或延长历史保持，而是综合§159/178/180、R5B与上述正反证据：在固定物理和有限生命周期内，有效加工结果如何趁驻留存续进入后继组织并被真实消费，形成可继续发展且保持旧有效性的基础组合规律。同轮已按AUD-209在同一U1-R包新增源码级基础组合候选U1-R-CB-1（仅将同目标distinct写值冲突改为Z3 sum(V) mod3并计固定组合成本；不增字段/指令，独立CB1World检查点；两合法种子零转移构造，未执行，待D审查），把综合转化为可审查的真实构造增量，而非仅方向描述。产物复用、完整旧F保持、机制重组、递归及自然均未证；GAP-13保持OPEN，此处不授予运行权。[T8实算裁决](decisions/A_T8_ACTUAL_RESULT_AND_NEXT.md) · [T8结果](artifacts/U1_R_UNIFIED/latent_history_combination_v1/t8_old_f_result.json) · [生命周期实测裁决](decisions/A_CLR1_AUD194_196_FIX_AND_LIFECYCLE_RESULT.md) · [修订前地图](https://github.com/www51cy/chatgpt_asm/blob/20834adc770d090def3aa100525619b7708a6c4d/PROJECT_MAP.md)。
 
 ## 5. 当前科学位置与为何是这一步
 
@@ -281,7 +281,7 @@ U10 已实际触及该问题的反证：合法三 LIVE、全零92格、unified�
 
 ## 9. 附录：可机器检查的节点和边登记
 
-<!-- MAP_META: version=0.5; status=DRAFT; owner=A; snapshot=3f8bfd859d55bac461110677ed3fbd201cf4032a -->
+<!-- MAP_META: version=0.5; status=DRAFT; owner=A; snapshot=84f6c803bd20c64bb448651dff61a6d43e4599d9 -->
 
 本地图唯一版本基线为 MAP_META 中的 snapshot（编制时的完整仓库 commit）；上文历史出处仅说明原稿来源，不参与版本判定。
 
@@ -339,7 +339,7 @@ U10 已实际触及该问题的反证：合法三 LIVE、全零92格、unified�
 | U08 | 保旧功能并公平竞争 | 真实首填丢失反证 | 三类替换拒绝；工程回归保留 | OPEN | DOCUMENTED | [closure](artifacts/U1_R_UNIFIED/CLOSURE_RESULT.md) |
 | U09 | 形成资格与竞争先行 | 真实丢失前像 | D限定工程PASS，非自然谱系 | ACCEPTED_LIMITED | DOCUMENTED | [D独立审计](science/U1_R_UNIFIED/FORMATION_AUDIT.md) |
 | U10 | 真实形成资格能否在固定合法控制与资源下成立？ | U09保37增2限定工程PASS，费用抽象且非独立谱系 | 69 offer需求55847>53248，CREDIT_REJECT；本次尝试停止；完整微动作/Q、独立前像OPEN；保留为资源/Q约束与成本反证，不授权执行 | OPEN | DOCUMENTED | [成本反证](artifacts/U1_R_UNIFIED/FORMATION_COST_RESULT.md)、[CURRENT](CURRENT.md) |
-| S01 | 如何把最小单元组合、功能身份与历史消费落实为真实基础组合规律？ | BRW4/BRW5、U09/U10；R5B、未来闭包、§159/178/180 | 归档替代供值不等于互补；F3不要求新增状态；MC—UC为有限数学，RM-1冻结未执行；CLR-1固定21次实算确认延迟历史激活产生独立WRITE；T5直接续算2次实测阴性并至EOF；T8一次性25,880次旧域筛查显示G1严格差异0/formation严格差异593且与formation_trial费用许可混淆，仅20样例留存。完整旧F、跨生命周期继承、产物复用、重组、递归及自然未证，GAP-13 OPEN；详见§4.2；当前 IN_PROGRESS 坐标，整体问题仍OPEN（节点状态≠问题关闭） | IN_PROGRESS | DOCUMENTED | [综合裁决](decisions/A_BASIS_COMPOSITION_SYNTHESIS.md)、[CLR1实算](decisions/A_Q_GAP13_5_CLR1_SMALL21_EXECUTION.md)、[T8实算](decisions/A_T8_ACTUAL_RESULT_AND_NEXT.md)、[生命周期实测](decisions/A_CLR1_AUD194_196_FIX_AND_LIFECYCLE_RESULT.md) |
+| S01 | 如何把最小单元组合、功能身份与历史消费落实为真实基础组合规律？ | BRW4/BRW5、U09/U10；R5B、未来闭包、§159/178/180 | 归档替代供值不等于互补；F3不要求新增状态；MC—UC为有限数学，RM-1冻结未执行；CLR-1固定21次实算确认延迟历史激活产生独立WRITE；T5直接续算2次实测阴性并至EOF；T8一次性25,880次旧域筛查显示G1严格差异0/formation严格差异593且与formation_trial费用许可混淆，仅20样例留存。同轮源码级候选CB-1已构造（Z3异值冲突组合律，未执行待D）；完整旧F、跨生命周期继承、产物复用、重组、递归及自然未证，GAP-13 OPEN；详见§4.2；当前 IN_PROGRESS 坐标，整体问题仍OPEN（节点状态≠问题关闭） | IN_PROGRESS | DOCUMENTED | [综合裁决](decisions/A_BASIS_COMPOSITION_SYNTHESIS.md)、[CLR1实算](decisions/A_Q_GAP13_5_CLR1_SMALL21_EXECUTION.md)、[T8实算](decisions/A_T8_ACTUAL_RESULT_AND_NEXT.md)、[生命周期实测](decisions/A_CLR1_AUD194_196_FIX_AND_LIFECYCLE_RESULT.md)、[CB-1构造](decisions/A_AUD208_FIX_AND_CB1_CONSTRUCTION.md) |
 <!-- MAP_NODES_END -->
 
 <!-- MAP_EDGES_BEGIN -->

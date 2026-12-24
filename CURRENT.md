@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-24 A · Q-GAP13-5 AUD-208 修复与 AUD-209 实际基础组合构造 U1-R-CB-1（零执行）。** [裁决](decisions/A_AUD208_FIX_AND_CB1_CONSTRUCTION.md) · [CB-1结果](artifacts/U1_R_UNIFIED/base_composition_v1/RESULT.md) · [候选源码](bases/U1-R/src/u1r/base_composition_v1.py) · [CB-1预注册](artifacts/U1_R_UNIFIED/base_composition_v1/candidate_prereg.json) · [MAP](PROJECT_MAP.md)。修复AUD208：T8_STATUS_SUPERSESSION引用当前最终状态SHA a6c4c6fb…及历史/结果哈希，T8原文件不改、禁重跑。AUD209实际构造增量：同U1-R包新增版本化模块CB-1（冻结7核心/2ROM/旧入口不改），保留3槽×102/92格/物理/derive/reads∩delta/H'=X/GRANT/观察，仅改同目标distinct写值冲突：单值幂等、多值写sum(V) mod3(Z3)，每合成字段抽象成本+4，独立CB1World/检查点U1-R-G1-CB1/v1；无新字段/指令/目标D-K/模板，不纳入CLR1潜伏历史，隔离单一基础组合律。零转移构造两合法种子S_conflict_compose与S_no_conflict_control并checkpoint roundtrip；静态预测冲突种子候选合成写2(0→2/accepted2/cost24541/credit28707) vs legacy冲突全拒(保持0/24537/28711)，无冲突对照双方17869/35379；候选/legacy/自然转移0，待独立D审查与用户授权后固定有限命题执行。MAP v0.5 DRAFT/snapshot84f6c803记录构造但无新节点/边，GAP-13 OPEN/S01 IN_PROGRESS；冻结基座/入口/GRANT/旧证据不变，阶段9b/10未通过。
+
+
 **2026-12-24 A · Q-GAP13-5 T8实际结果综合、AUD-201—207与PROJECT_MAP S01/v0.5。** [裁决](decisions/A_T8_RESULT_SYNTHESIS_AUD201_207.md) · [T8结果](artifacts/U1_R_UNIFIED/latent_history_combination_v1/t8_old_f_result.json) · [最终状态](artifacts/U1_R_UNIFIED/latent_history_combination_v1/T8_EXECUTION_FINAL_STATUS.json) · [状态优先](artifacts/U1_R_UNIFIED/latent_history_combination_v1/T8_STATUS_SUPERSESSION.json) · [证据更正](artifacts/U1_R_UNIFIED/latent_history_combination_v1/T8_EVIDENCE_BOUNDARY_CORRECTION.json) · [MAP](PROJECT_MAP.md)。接受T8限定结论并结项一次性执行（禁止重跑）：G1固定4320对严格差异0/history-only3905；formation8160对严格差异593但formation_trial额外许可/128费用混淆，不能单独归因CLR1；仅20严格样例逐项保存、余573汇总（AUD204更正先前表述）；最终状态优先于历史阻塞状态（AUD205）；活动代理非功能身份、不批准完整旧F（AUD206）。已把T5生命周期阴性/T8实算与下一问题纳入PROJECT_MAP v0.5 DRAFT（snapshot 3f8bfd85，48节点/89边不变，GAP-13 OPEN，S01 IN_PROGRESS），下一主线综合§159/178/180/R5B与CLR1正反结果反推有限生命周期下基础组合结构，停止CLR2/3局部修补；零新转移/自然，冻结基座/入口/GRANT/旧证据不变，阶段9b/10未通过。
 
 

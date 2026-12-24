@@ -1,0 +1,26 @@
+{
+  "schema": "u1r-ur1-research-status-v1",
+  "state": "WITHDRAWN_BEFORE_ADMISSION_PRESERVED_AS_NEGATIVE_ASSET",
+  "candidate_id": "U1-R-UR-1",
+  "candidate_source_sha256": "8fb138dcdc9efa3e8998c8c135ccab7ebfef2fa90352e7bce62aad9ae00dcf7c",
+  "prereg_sha256": "27a0967bd84c7d6ccfcc3998997d89f484985cee89b3c6b1f3190f86b3205fd8",
+  "fixed_budget_calls": 8,
+  "calls_attempted": 0,
+  "calls_completed": 0,
+  "admission_requested_this_round": false,
+  "one_shot_consumed": false,
+  "audit_numbers": ["AUD-295", "AUD-296", "AUD-297", "AUD-298", "AUD-299", "AUD-300", "AUD-301", "AUD-302", "AUD-303"],
+  "blocking_findings": [
+    "AUD-296: rule structure was nested/preloaded in initial r_boot rhs (release, not rule-structure formation)",
+    "AUD-297: support closure M_t subset of initial recursive rhs token set A0",
+    "AUD-298: 64 top-level tokens do not bound string length/nesting depth/rule material size",
+    "AUD-299: CREDIT_REJECT recomputation can still exceed remaining credit for legal state (e.g. tokens={'a'}, credit=0)",
+    "AUD-300: duplicate lhs entries not normalized/validated; one token can satisfy repeated checks and negative counts can be dropped",
+    "AUD-301: resource accounting omits recursive serialization/sorting/large-int/expansion allocation costs",
+    "AUD-302: fixed 8-step predictions test only current interpreter behavior",
+    "AUD-303: no inheritance mapping from minimal units, wide-char input, old U1-R capabilities, R5B/future closure"
+  ],
+  "decision": "Do not patch and execute UR-1 8-step budget. Preserve exact audited source/prereg/runner unchanged as a limited negative research asset. Next construction must derive rule-structure formation from bounded finite minimal material units and real combination laws, not from arbitrary-size/nested symbol tokens or preloaded rule release.",
+  "zero_machine_transitions": true,
+  "natural_run": false
+}

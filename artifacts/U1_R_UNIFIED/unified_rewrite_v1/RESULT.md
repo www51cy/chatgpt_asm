@@ -31,3 +31,10 @@
 - `run_ur1_validation_after_admission.py` 绑定 prereg/源码/冻结7源码2ROM/executor SHA；D schema `u1r-ur1-d-admission-v1`/decision `ADMIT_UR1_VALIDATION_8`/40hex audit commit；用户 schema `u1r-ur1-user-authorization-v1`/budget_calls=8/authorized=true；无凭证usage refusal exit1（已测），未生成D/user凭证、未执行。
 - 静态预注册校验已通过（5种子/8总步/成本分量与累计credit链一致）。所有运行资源计费包含失败匹配与扫描，未以改变计费口径隐藏发现成本。
 - 下一步：独立D审查此初始H-U原型与固定8次执行器；若准入且用户授权，实算后才可评价联合规则形成/延迟/条件改写；若失败或旧F/历史资产映射无法建立，按具体反例/有界排除记录，不将原型冒充统一完成。不改冻结基座/旧入口/GRANT/旧证据，不重跑已结项实验，不建US-2/US-3/UB-2/CB-2。
+
+## 4. AUD-295—303 审计处置：撤回8次请求、保留闭包反证
+
+- 接受审计LIMITED ACCEPTANCE，撤回固定8次执行请求：不申请D准入、不生成用户授权、不执行（0/8）。不修补后强推该实验。
+- 核心反证AUD-297：UR-1固定rhs导致所有可达Token都属于初始递归产物闭包A0，无法内生新规则Token结构；AUD-296确认所谓新规则是初始r_boot rhs完整嵌套预装后释放，不是贡献构造。
+- 其他已确认缺陷：AUD-298任意长度/嵌套Token绕过64容量；AUD-299信用不足拒绝分支可导致负信用异常；AUD-300重复lhs项可一Token满足两次检查并静默丢负计数；AUD-301真实结构操作/分配资源未计费；AUD-302 8预测仅解释器行为；AUD-303未继承旧能力/最小单元映射。
+- 源码/预注册/执行器保持不变，新增 [UR1_RESEARCH_STATUS.json](UR1_RESEARCH_STATUS.json) 状态WITHDRAWN_BEFORE_ADMISSION_PRESERVED_AS_NEGATIVE_ASSET。后续须按 [A裁决](../../../decisions/A_UR1_AUD295_303_WITHDRAWAL_AND_MINIMAL_ASSEMBLY.md) 的有限最小材料度量、规则结构由同一组合律装配、真实闭合资源与多重集一致性约束构造，不再使用预装嵌套规则/任意大小符号Token作为统一路径。

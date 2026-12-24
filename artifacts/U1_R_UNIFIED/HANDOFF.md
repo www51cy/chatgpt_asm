@@ -426,3 +426,7 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-24 A · Q-GAP13-5 CB-1 v3 AUD-216—224修订
 
 [裁决](../../decisions/A_CB1_V3_AUD216_224_REVISION.md)、[CB-1结果](../../artifacts/U1_R_UNIFIED/base_composition_v1/RESULT.md)、[源码](../../bases/U1-R/src/u1r/base_composition_v1.py)、[预注册](../../artifacts/U1_R_UNIFIED/base_composition_v1/candidate_prereg.json)、[MAP](../../PROJECT_MAP.md)。接受81律数学与计数（27二元律/9完整律）；CB-1维持HOLD，同候选源码v3 SHAe037987a…/checkpoint U1-R-G1-CB1/v3/prereg v3：AUD216 HOLE3非Z3，仅0/1/2材料冲突可组合，含非三元/材料冲突整条拒绝写者并分列事件；AUD217局部必要≠全局功能；AUD218 onlyA/B经脚本断言仅单actor窗口48的3非等格差异，工程反事实；AUD219 attempted/committed参与与合成分账，Q_REJECT保留attempted/committed空，CREDIT_REJECT只扣base+fixed；AUD222结合性非必要不选V半格/CB2；AUD223历史压缩不可恢复重复/顺序；6合法种子零转移checkpoint roundtrip，未执行旧/新/自然。MAP v0.5 snapshot=70714ba9无节点边改动，GAP13 OPEN，冻结基座/入口/GRANT/旧证据不变，阶段9b/10未通过。
+
+## 2026-12-24 A · Q-GAP13-5 CB-1 v4 AUD-225/226修复与后继消费链/16次runner
+
+[裁决](../../decisions/A_CB1_V4_AUD225_226_AND_SUCCESSOR_CHAIN.md)、[CB-1结果](../../artifacts/U1_R_UNIFIED/base_composition_v1/RESULT.md)、[源码](../../bases/U1-R/src/u1r/base_composition_v1.py)、[执行器](../../artifacts/U1_R_UNIFIED/base_composition_v1/run_cb1_validation_after_admission.py)、[MAP](../../PROJECT_MAP.md)。CB-1维持HOLD零执行；v4源码SHA6b261bfd…/checkpoint v4修AUD225 offered_all保留、AUD226 before用CB1World身份且before_inner单列；新增S_successor_chain（step1冲突{1,2}→0、step2 delta触发A READ写R0 2→0，legacy停滞）与固定16次runner（D/user/prereg/executor/16预算绑定，拒无授权exit1）；7合法种子零转移构造，旧F/完整下游/完整成本/D准入未验；MAP v0.5 snapshot=f232d1f0无节点边变化，GAP13 OPEN，冻结基座/入口/GRANT/旧证据不变，阶段9b/10未通过。

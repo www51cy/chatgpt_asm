@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-24 A · Q-GAP13-5 CB-1 v4：AUD-225/226修复、后继消费链与固定16次执行预注册（零执行）。** [裁决](decisions/A_CB1_V4_AUD225_226_AND_SUCCESSOR_CHAIN.md) · [CB-1结果](artifacts/U1_R_UNIFIED/base_composition_v1/RESULT.md) · [源码](bases/U1-R/src/u1r/base_composition_v1.py) · [执行器](artifacts/U1_R_UNIFIED/base_composition_v1/run_cb1_validation_after_admission.py) · [MAP](PROJECT_MAP.md)。AUD225修复：保存offered_all，事件/轨迹offered使用完整原始offered并断言与legacy一致；AUD226：事件before=CB1World身份、after同层，before_inner另列。新增S_successor_chain三槽两拍链：step1 B/C冲突{1,2}→0写A.cell0 2→0、A READ无delta不激活、legacy全拒；step2历史delta(2→0)使A READ+B/C激活，A READ写A.R0 2→0、B/C组合0无变化，legacy停滞；静态预测候选cost31213/credit22035，legacy31205/22043。固定16次runner（6单种子×2臂+链2拍×2臂）绑D/user schema、prereg SHA a9e9449d…、源码SHA6b261bfd…、executor SHA与budget16；无授权拒绝exit1，未执行；旧F/完整下游材料生产/完整成本待D。MAP v0.5 snapshot=f232d1f0无节点边变化，GAP13 OPEN/S01 IN_PROGRESS；冻结基座/入口/GRANT/旧证据不变，阶段9b/10未通过。
+
+
 **2026-12-24 A · Q-GAP13-5 CB-1 v3 补处理 AUD-216—219 与 AUD-220—224 裁定（零执行）。** [裁决](decisions/A_CB1_V3_AUD216_224_REVISION.md) · [CB-1结果](artifacts/U1_R_UNIFIED/base_composition_v1/RESULT.md) · [源码](bases/U1-R/src/u1r/base_composition_v1.py) · [预注册v3](artifacts/U1_R_UNIFIED/base_composition_v1/candidate_prereg.json) · [MAP](PROJECT_MAP.md)。接受81律数学与计数口径（27二元/9完整）；CB-1 v2仍HOLD，本轮同候选源码升级v3（SHA e037987a…，checkpoint U1-R-G1-CB1/v3，prereg schema v3）处理AUD216—219：HOLE=3非Z3，含非0/1/2的材料冲突不可组合并整条拒绝写者，事件分列nonmaterial/nonternary；attempted vs committed参与/合成分账，Q_REJECT保留attempted、COMMIT才有committed；onlyA/B单窗口负控脚本断言仅3程序格差异且标工程反事实；CREDIT_REJECT只扣base+fixed；历史压缩/非结合/局部必要不推出全局必要/结合性非必要/不选V半格均写入。6合法种子零转移构造/checkpoint通过；候选/旧/自然转移0，旧F/下游消费/完整成本/D准入未验；MAP v0.5 snapshot=70714ba9无节点边改动，GAP13 OPEN/S01 IN_PROGRESS；冻结基座/入口/GRANT/旧证据不变，阶段9b/10未通过。
 
 

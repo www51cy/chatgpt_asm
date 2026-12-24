@@ -1,0 +1,13 @@
+{
+  "audit_id": "AUD-204",
+  "boundary": "Preserve evidence limitation; do not claim all 593 strict differences are individually inspectable; no rerun to backfill.",
+  "correction": "Only the 20 strict_diff_examples saved in t8_old_f_result.json carry full state digest, old ports and events. The other 573 strict differences are represented only in aggregate counters and cost histogram. No rerun or reconstruction from result can itemize them; one-shot authorization is consumed and rerunning T8 is forbidden.",
+  "evidence": {
+    "examples_saved": 20,
+    "result_sha256": "4dbc369390ccf721aba20bbdb53d8d8c44d1ec563b5198603d9ac272d0424f65",
+    "total_strict_diffs": 593,
+    "unitemized_strict_diffs": 573
+  },
+  "prior_claim": "T8 result JSON allows locating every strict difference by state/token",
+  "schema": "u1r-clr1-t8-evidence-boundary-correction-v1"
+}

@@ -1,4 +1,4 @@
-# ASM 项目科研推演网络（PROJECT_MAP · 审阅草稿 v0.4）
+# ASM 项目科研推演网络（PROJECT_MAP · 审阅草稿 v0.5）
 
 > **对象契约**：类型=科研推演导航（审阅草稿）；初衷=保持从唯一初始初衷到当前的真实科研生长逻辑；职责=根问题、重大节点、E/D/I/N 关系与逻辑断点；边界=不记录日常流水、不替代 CURRENT 裁决或原始证据；维护/验收见 [GOVERNANCE.md](GOVERNANCE.md#root-object-contract)。
 
@@ -232,7 +232,7 @@ U10 已实际触及该问题的反证：合法三 LIVE、全零92格、unified�
 - RM-1仅为冻结物理的预置工程夹具，不能回答新组合规律问题，停止修补且未执行。CLR-1据此转向实际历史更新律：稳定槽未被接受读取的材料差异可跨拍保留，回到基线或生命周期重置可消失；读清不等于功能消费。保持92格、固定GRANT与旧入口，独立候选身份；+276为抽象成本而非完整精化。[RM-1纠偏](decisions/A_Q_GAP13_5_RM1_PRINCIPLES_AND_EXECUTION_REVISION.md) · [CLR-1构造](decisions/A_Q_GAP13_5_CLR1_BASE_COMBINATION_CANDIDATE.md)
 - **实际能力增量**：固定21次转移中，T5双WRITE冲突后，仅CLR-1保留A.cell0差异；B到期释放后双方offered相同，候选读取交集为[0,9]、旧机为空，候选真实写0→2而旧机无写入。证明有限延迟加工贡献，而非新WRITE机制自然形成。完整T5后继检查点已从原事件image恢复，可作为后续构造输入；无观察状态仅有派生等价记录。[实算裁决](decisions/A_Q_GAP13_5_CLR1_SMALL21_EXECUTION.md) · [证据补档](decisions/A_Q_GAP13_5_CLR1_EVIDENCE_ARCHIVE_AUDIT182_186.md) · [后继检查点](artifacts/U1_R_UNIFIED/latent_history_combination_v1/small_validation_21_t5_final_checkpoint.json)
 
-**后继问题**：新写入能否继续参与加工并形成新的有效条件？旧F是否保持？两者决定是能力发展还是替换。T8尚未执行，产物复用、机制重组、递归及自然均未证；GAP-13保持OPEN。此处不授予运行权。详细试验、审计编号和历次预注册见原裁决、任务原件及[修订前完整地图](https://github.com/www51cy/chatgpt_asm/blob/20834adc770d090def3aa100525619b7708a6c4d/PROJECT_MAP.md)。
+**实际检验与后继问题**：T5直接续算2次实际执行（`PASS_LIFECYCLE_BOUNDARY_2`）显示AGE先释放A、offered/accepted空、A.cell0=3(HOLE)、终态H=X且cursor=3=|tape|（下一正常拍EOF）；该夹具负向结项，不外推所有CLR-1产物或开放进化。T8固定25,880次旧域筛查一次执行（结果SHA `4dbc3693…`）：G1 4,320对严格K/Y/行/status差异0（history-only3,905）；formation 8,160对严格差异593、行差469、accepted差593（history-only6,835），但formation对照含formation_trial额外许可/128费用，不能单独归因CLR-1；仅20个严格样例逐项保留，余573只存汇总，一次性授权已消耗不可重跑。由此下一主问题不是CLR-2/3局部修补或延长历史保持，而是综合§159/178/180、R5B与上述正反证据：在固定物理和有限生命周期内，有效加工结果如何趁驻留存续进入后继组织并被真实消费，形成可继续发展且保持旧有效性的基础组合规律。产物复用、完整旧F保持、机制重组、递归及自然均未证；GAP-13保持OPEN，此处不授予运行权。[T8实算裁决](decisions/A_T8_ACTUAL_RESULT_AND_NEXT.md) · [T8结果](artifacts/U1_R_UNIFIED/latent_history_combination_v1/t8_old_f_result.json) · [生命周期实测裁决](decisions/A_CLR1_AUD194_196_FIX_AND_LIFECYCLE_RESULT.md) · [修订前地图](https://github.com/www51cy/chatgpt_asm/blob/20834adc770d090def3aa100525619b7708a6c4d/PROJECT_MAP.md)。
 
 ## 5. 当前科学位置与为何是这一步
 
@@ -268,7 +268,7 @@ U10 已实际触及该问题的反证：合法三 LIVE、全零92格、unified�
 | GAP-11 | 共同数学起点、ASM独立线及92格布局的真实发生关系 | BR-W构件及U1布局可核验；45→48→60→84→92构造理由见§2.1.1及[谱系核查](design/MINIMAL_UNIT_TO_92.md)，仅REPORTED。需补最早立项、D282 §145–149、B71–B73原始包与独立审计、B72/B74规则带及源历史提交，验证三节/七位/十一字/四位的实际选择与传递。保留不连续、非最小唯一解及非自然祖先边界；不阻断独立已证的冻结U1/D04基线。 |
 
 | GAP-12 | BR-W 最小单元内部组合/行为/程序链原件的仓库完整性 | 核心六份文档及四个源中仍存在的 regen/审计脚本已从源提交逐字节恢复到 `artifacts/MINIMAL_UNIT_COMPOSITION_RESTORE/`（SHA256/SOURCE_PINS/RESTORE 记录）；仍缺历史 `/tmp` 探针脚本（列名保留，不伪造），其余历史计数未全部独立重放。GAP-12 收窄但未完全闭合；不得把恢复文本当全部独立审计通过。 |
-| GAP-13 | BR-W 外部定义/Formation 组合能力 → U1-R 机器内生形成、消费与重组 | 归档局部因果与有限数学不证明内生组织；CLR-1已实测有限延迟WRITE并恢复完整后继检查点（§4.2），但预置关系非自然形成，旧F、后继复用、重组及递归未证。OPEN；保留既有阴性与边界，后续计算须另行准入。 |
+| GAP-13 | BR-W 外部定义/Formation 组合能力 → U1-R 机器内生形成、消费与重组 | 归档局部因果与有限数学不证明内生组织；CLR-1已实测21次有限延迟WRITE与完整后继检查点；生命周期2次实测确认该夹具直接续算阴性（AGE释放、终态EOF）；T8 25,880次固定旧域筛查已一次性执行：G1 4320对严格差异0、formation 8160对严格差异593（formation_trial许可/128费用混淆），仅20严格样例逐项留存，余573为汇总不可补跑。旧F完整保持、跨生命周期继承、产物复用、重组及递归未证；OPEN，下一综合不得靠CLR-2/3局部修补或人工延寿，须另行预注册+D准入+用户授权。 |
 <!-- MAP_GAPS_END -->
 
 ## 7. 地图维护
@@ -277,11 +277,11 @@ U10 已实际触及该问题的反证：合法三 LIVE、全零92格、unified�
 
 ## 8. 地图版本与证据边界
 
-历史维护流水及每次证据修订保留在[修订前完整地图](https://github.com/www51cy/chatgpt_asm/blob/20834adc770d090def3aa100525619b7708a6c4d/PROJECT_MAP.md)及 Git 历史，不在活地图重复追加。早期独立核验见[历史审计](science/PROJECT_GOVERNANCE/GROWTH_V03_AUDIT.md)。经 A 独立审查后有限采纳导航语义/冗余修订并修正图边与当前坐标：同提交同步 CURRENT_MAP_NODE=S01、MAP S01=IN_PROGRESS、U10=OPEN（保留资源/Q约束）；未新增机器转移、未关闭GAP、未改变科学裁决。仓库根检查通过；独立 D 语义复核及无聊天记忆新会话验收仍未完成。
+历史维护流水及每次证据修订保留在[修订前完整地图](https://github.com/www51cy/chatgpt_asm/blob/20834adc770d090def3aa100525619b7708a6c4d/PROJECT_MAP.md)及 Git 历史，不在活地图重复追加。早期独立核验见[历史审计](science/PROJECT_GOVERNANCE/GROWTH_V03_AUDIT.md)。经 A 独立审查后有限采纳导航语义/冗余修订并修正图边与当前坐标：同提交同步 CURRENT_MAP_NODE=S01、MAP S01=IN_PROGRESS、U10=OPEN（保留资源/Q约束）；未新增机器转移、未关闭GAP、未改变科学裁决。仓库根检查通过；独立 D 语义复核及无聊天记忆新会话验收仍未完成。v0.5 纳入T8一次性25,880次与T5生命周期2次实测综合（AUD-201—207），保持48节点/89边/GAP-13 OPEN，不新增未证关系边；最终状态以T8_EXECUTION_FINAL_STATUS.json/结果为准，历史阻塞状态保留。
 
 ## 9. 附录：可机器检查的节点和边登记
 
-<!-- MAP_META: version=0.4; status=DRAFT; owner=A; snapshot=20834adc770d090def3aa100525619b7708a6c4d -->
+<!-- MAP_META: version=0.5; status=DRAFT; owner=A; snapshot=3f8bfd859d55bac461110677ed3fbd201cf4032a -->
 
 本地图唯一版本基线为 MAP_META 中的 snapshot（编制时的完整仓库 commit）；上文历史出处仅说明原稿来源，不参与版本判定。
 
@@ -339,7 +339,7 @@ U10 已实际触及该问题的反证：合法三 LIVE、全零92格、unified�
 | U08 | 保旧功能并公平竞争 | 真实首填丢失反证 | 三类替换拒绝；工程回归保留 | OPEN | DOCUMENTED | [closure](artifacts/U1_R_UNIFIED/CLOSURE_RESULT.md) |
 | U09 | 形成资格与竞争先行 | 真实丢失前像 | D限定工程PASS，非自然谱系 | ACCEPTED_LIMITED | DOCUMENTED | [D独立审计](science/U1_R_UNIFIED/FORMATION_AUDIT.md) |
 | U10 | 真实形成资格能否在固定合法控制与资源下成立？ | U09保37增2限定工程PASS，费用抽象且非独立谱系 | 69 offer需求55847>53248，CREDIT_REJECT；本次尝试停止；完整微动作/Q、独立前像OPEN；保留为资源/Q约束与成本反证，不授权执行 | OPEN | DOCUMENTED | [成本反证](artifacts/U1_R_UNIFIED/FORMATION_COST_RESULT.md)、[CURRENT](CURRENT.md) |
-| S01 | 如何把最小单元组合、功能身份与历史消费落实为真实基础组合规律？ | BRW4/BRW5、U09/U10；R5B、未来闭包、§159/178/180 | 归档替代供值不等于互补；F3不要求新增状态；MC—UC为有限数学，RM-1冻结未执行；CLR-1固定21次实算确认延迟历史激活产生独立WRITE，完整后继检查点已恢复。旧F、产物复用、机制重组、递归及自然未证，GAP-13 OPEN；详见§4.2；当前 IN_PROGRESS 坐标，整体问题/GAP-13 仍 OPEN（节点状态≠问题关闭） | IN_PROGRESS | DOCUMENTED | [综合裁决](decisions/A_BASIS_COMPOSITION_SYNTHESIS.md)、[实算](decisions/A_Q_GAP13_5_CLR1_SMALL21_EXECUTION.md)、[补档](decisions/A_Q_GAP13_5_CLR1_EVIDENCE_ARCHIVE_AUDIT182_186.md) |
+| S01 | 如何把最小单元组合、功能身份与历史消费落实为真实基础组合规律？ | BRW4/BRW5、U09/U10；R5B、未来闭包、§159/178/180 | 归档替代供值不等于互补；F3不要求新增状态；MC—UC为有限数学，RM-1冻结未执行；CLR-1固定21次实算确认延迟历史激活产生独立WRITE；T5直接续算2次实测阴性并至EOF；T8一次性25,880次旧域筛查显示G1严格差异0/formation严格差异593且与formation_trial费用许可混淆，仅20样例留存。完整旧F、跨生命周期继承、产物复用、重组、递归及自然未证，GAP-13 OPEN；详见§4.2；当前 IN_PROGRESS 坐标，整体问题仍OPEN（节点状态≠问题关闭） | IN_PROGRESS | DOCUMENTED | [综合裁决](decisions/A_BASIS_COMPOSITION_SYNTHESIS.md)、[CLR1实算](decisions/A_Q_GAP13_5_CLR1_SMALL21_EXECUTION.md)、[T8实算](decisions/A_T8_ACTUAL_RESULT_AND_NEXT.md)、[生命周期实测](decisions/A_CLR1_AUD194_196_FIX_AND_LIFECYCLE_RESULT.md) |
 <!-- MAP_NODES_END -->
 
 <!-- MAP_EDGES_BEGIN -->

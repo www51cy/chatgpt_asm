@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-24 A · Q-GAP13-5 T8实际结果综合、AUD-201—207与PROJECT_MAP S01/v0.5。** [裁决](decisions/A_T8_RESULT_SYNTHESIS_AUD201_207.md) · [T8结果](artifacts/U1_R_UNIFIED/latent_history_combination_v1/t8_old_f_result.json) · [最终状态](artifacts/U1_R_UNIFIED/latent_history_combination_v1/T8_EXECUTION_FINAL_STATUS.json) · [状态优先](artifacts/U1_R_UNIFIED/latent_history_combination_v1/T8_STATUS_SUPERSESSION.json) · [证据更正](artifacts/U1_R_UNIFIED/latent_history_combination_v1/T8_EVIDENCE_BOUNDARY_CORRECTION.json) · [MAP](PROJECT_MAP.md)。接受T8限定结论并结项一次性执行（禁止重跑）：G1固定4320对严格差异0/history-only3905；formation8160对严格差异593但formation_trial额外许可/128费用混淆，不能单独归因CLR1；仅20严格样例逐项保存、余573汇总（AUD204更正先前表述）；最终状态优先于历史阻塞状态（AUD205）；活动代理非功能身份、不批准完整旧F（AUD206）。已把T5生命周期阴性/T8实算与下一问题纳入PROJECT_MAP v0.5 DRAFT（snapshot 3f8bfd85，48节点/89边不变，GAP-13 OPEN，S01 IN_PROGRESS），下一主线综合§159/178/180/R5B与CLR1正反结果反推有限生命周期下基础组合结构，停止CLR2/3局部修补；零新转移/自然，冻结基座/入口/GRANT/旧证据不变，阶段9b/10未通过。
+
+
 **2026-12-24 A · Q-GAP13-5 T8 固定25,880次旧域筛查实际执行完成（一次性，STRICT_DIFFERENCES_FOUND）。** [裁决](decisions/A_T8_ACTUAL_RESULT_AND_NEXT.md) · [T8结果](artifacts/U1_R_UNIFIED/latent_history_combination_v1/t8_old_f_result.json) · [最终状态](artifacts/U1_R_UNIFIED/latent_history_combination_v1/T8_EXECUTION_FINAL_STATUS.json) · [T8 runner](artifacts/U1_R_UNIFIED/latent_history_combination_v1/t8_old_f_runner.py)。继承远端归档D/用户凭证及阻塞状态后，本地固定G1/formation归档存在并身份核验通过；按授权唯一一次执行25,880次（重放920+candidate12480+legacy12480，attempted=completed），无异常/CREDIT_REJECT。结果SHA `4dbc3693…`：G1 4,320对严格差异0/history-only3905；formation 8,160对严格差异593/行差469/accepted差593/history-only6835；合计strict593、history-only10740；成本+276共10573对、formation侧负差1907对；`old_f_functional_preservation_verdict=NOT_DETERMINED_BY_THIS_FIXED_SCREENING`。仅固定旧域筛查：G1有限无严格差异、formation差异与formation_trial许可/128费用混淆，不证明完整旧F保持/损失/递归/自然；一次性额度已消费禁止重跑。下一步综合§159/178/180/R5B+CLR1正反结果提新基础组合命题；冻结基座/MAP DRAFT/S01/旧证据不变，无自然运行，阶段9b/10未通过。
 
 

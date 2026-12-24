@@ -136,3 +136,9 @@
 - 固定1040×12=12,480对：G1 4,320对严格K/Y/行/status差异0、history-only3,905；formation 8,160对严格差异593、行差469、accepted差593、history-only6,835；合计严格593、history-only10,740，strict diff均属双方activity proxy存在，候选/legacy/credit reject均0。
 - 成本差：10,573对为+276；1,907对在formation侧负差（formation_trial额外许可/128预留在CLR1费用口径中的差异），不可单独归因CLR1。
 - 科学边界：G1固定域内无严格旧端口差异的有限筛查；formation差异与formation_trial规律混淆，不能判完整旧F保持/损失或递归/自然；`old_f_functional_preservation_verdict=NOT_DETERMINED_BY_THIS_FIXED_SCREENING`；一次性额度已消费，禁止重跑。
+
+## 13. T8 结果综合与 AUD-201—207（零新转移）
+
+- 接受T8结果限定：G1无严格差异仅固定域有限筛查；formation严格差异593与formation_trial额外许可/128费用混淆；仅20严格差异样例逐项保存，余573只存汇总（AUD-204更正，禁止补跑）。
+- 状态优先级（AUD-205）：`T8_EXECUTION_STATUS.json`为历史BLOCKED轨迹；`T8_EXECUTION_FINAL_STATUS.json`与`t8_old_f_result.json`为权威最终状态，见 [T8_STATUS_SUPERSESSION.json](T8_STATUS_SUPERSESSION.json) 与 [T8_EVIDENCE_BOUNDARY_CORRECTION.json](T8_EVIDENCE_BOUNDARY_CORRECTION.json)。
+- PROJECT_MAP更新v0.5 DRAFT（snapshot 3f8bfd85）：§4.2/S01/GAP-13纳入T5生命周期阴性、T8实际筛查与综合后基础问题；48节点/89边不变，GAP-13 OPEN，坐标S01。下一主线不是CLR-2/3局部修补，而是综合§159/178/180/R5B等资产反推最小单元在有限生命周期内的基础组合结构；未预注册/D/用户授权前不执行。

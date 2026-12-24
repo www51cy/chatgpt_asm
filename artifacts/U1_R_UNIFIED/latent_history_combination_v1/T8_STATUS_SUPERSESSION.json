@@ -1,0 +1,21 @@
+{
+  "final_authoritative_status": {
+    "meaning": "final one-shot execution status; supersedes blocked status for the run",
+    "path": "artifacts/U1_R_UNIFIED/latent_history_combination_v1/T8_EXECUTION_FINAL_STATUS.json",
+    "sha256": "a09f278080cef334668a546112b8d02c2255edefc11f86cfd56457de9501432f",
+    "state": "EXECUTED_ONCE_COMPLETED_SCREENING"
+  },
+  "precedence": "final_authoritative_status and result supersede T8_EXECUTION_STATUS.json; historical blocked file remains immutable audit trail, not current execution state",
+  "result": {
+    "path": "artifacts/U1_R_UNIFIED/latent_history_combination_v1/t8_old_f_result.json",
+    "sha256": "4dbc369390ccf721aba20bbdb53d8d8c44d1ec563b5198603d9ac272d0424f65",
+    "state": "STRICT_DIFFERENCES_FOUND_IN_FIXED_DOMAIN"
+  },
+  "schema": "u1r-clr1-t8-status-supersession-v1",
+  "superseded_historical_status": {
+    "meaning": "historical pre-recovery blocker only",
+    "path": "artifacts/U1_R_UNIFIED/latent_history_combination_v1/T8_EXECUTION_STATUS.json",
+    "sha256": "1bf80d2cef6e6bd2072688a8de823ead95276d75c88aad5fb1a3ea95ea84185a",
+    "state": "BLOCKED_BEFORE_EXECUTION"
+  }
+}

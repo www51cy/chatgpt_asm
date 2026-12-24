@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-24 A · Q-GAP13-5 AUD-435—440库存schema修复与最小单元组合备选数学比较（零转移）。** [裁决](decisions/A_UH2_AUD435_440_INVENTORY_FIX_AND_MINIMAL_CELL_ALTERNATIVES.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/UNIFIED_COMBINATION_SYNTHESIS_AUDIT.md) · [备选比较结果](science/Q-GAP13-5_UH2_CONTINUOUS/minimal_cell_combination_alternatives.json) · [综合v2](science/Q-GAP13-5_UH2_CONTINUOUS/unified_combination_synthesis.json) · [MAP](PROJECT_MAP.md)。接受AUD435-440 LIMITED ACCEPTANCE；修复CLR1异质schema误计（权威total_calls21/2，不派生candidate专属成本/状态；区分restore/observation/advance；严格checks/cost/status）；材料域更正为9..100共92格/槽（BORN101非材料，delta材料格仍30）；C1同载体≠统一律、C3窗口扩展仅已测enabling非普遍必要、C6记账仅UH2核实。零转移数学比较：27交换幂等二元律（9结合/3结合新值/18非结合/19新值）、81四格表；归档7组合表/6不同pair op全部非结合且含新值，同冲突{0,1}在UB1得1另处得2→固定标量律反例；比较1/2/3/4格、逐格、全局、部分赋值备选（1-2格不足；3格缺三写者项且92不整除3；4格对齐窗81律平铺但宿主索引映射+邻格耦合；宽输入静态改slot0 10-12/23窗，实际宽字符组合提交0仅数学耦合）；历史状态与功能身份区分（即时投影同而完整摘要异，功能身份需总行为等价，不支持无证压缩）。不建UH3/新候选/不耗预算/不重跑；新构造仍须预注册+D+用户授权；MAP无节点边变化，9b/10未通过。
+
+
 **2026-12-24 A · Q-GAP13-5 保留历史归一化AUD-430—434更正与统一基础组合综合（零转移）。** [裁决](decisions/A_UH2_AUD430_434_CORRECTION_AND_UNIFIED_SYNTHESIS.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/WIDECHAR_HISTORY_NORMALIZATION_AUDIT.md) · [统一综合结果](science/Q-GAP13-5_UH2_CONTINUOUS/unified_combination_synthesis.json) · [MAP](PROJECT_MAP.md)。接受AUD430-434 LIMITED ACCEPTANCE；更正AUD432：历史归一化后即时处理投影（offered/committed_count/relation_changes/composed/charged_cost/credit/status）相同，但完整归档静态预测摘要不相同（A retained16→0；明 retained11→0、cleared7→5），不声称全状态或未来有效等价。零转移只读综合UH2三运行22调用（候选11/legacy11全COMMIT，总费398709/395575；组合提交2；distinct材料delta格30）、CB1/UB1/US1/CLR1原归档及11次组合提交：证据分级为内容载体/表组合/窗口激活/有限记账FACT，历史使用BOUNDED NEGATIVE，A/B/C功能贡献与下游复用/共同Φ/自然形成OPEN。下一步：不建UH3/新候选/不耗预算/不强制新值/不重跑旧节；若需新实验须新预注册+D准入+用户授权；不改冻结/旧入口/GRANT/旧证据；MAP无节点边变化，9b/10未通过。
 
 

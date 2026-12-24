@@ -1,0 +1,1040 @@
+{
+ "alternatives": [
+  {
+   "cells_per_conflict_context": 0,
+   "counterexample": "UB1 S_table_control_slot1 {0,1}->1 vs S_table_new_value/S_table_update_chain step2/UH2 fixed S_uh2_table_history_trigger {0,1}->2.",
+   "description": "One host-fixed commutative idempotent binary operation; no material table cell.",
+   "id": "ALT-0-fixed-scalar-host-law",
+   "legality_resource": "no table read, host formula carries law; conflicts with ordinary-material/no-host-selector condition and is refuted by actual archives (same conflict {0,1} gives different results in different states).",
+   "representable_pair_ops": 1,
+   "represents_all_27_pair_ops": false,
+   "represents_triple_writer_case": "only if host defines it; fixed op value"
+  },
+  {
+   "cells_per_conflict_context": 1,
+   "counterexample": "Cannot realize all 27 pair laws with 3 values; actual observed archives alone require at least 6 distinct pair ops, so 1 cell (3 choices) is insufficient.",
+   "description": "One material cell selects one of three host-known operations.",
+   "id": "ALT-1-single-cell-selector",
+   "legality_resource": "1 cell read; requires host catalog of operations (host formula selection) and can address only 3 of 27 ops per selector value.",
+   "representable_pair_ops": 3,
+   "represents_all_27_pair_ops": false,
+   "represents_triple_writer_case": "host-defined only"
+  },
+  {
+   "cells_per_conflict_context": 2,
+   "counterexample": "Pigeonhole: 3 pair cases into 2 cells forces two cases to share a result, so 18 of 27 pair laws are unreachable; misses observed distinct pair ops already 6.",
+   "description": "Two material trits as table entries with fixed host mapping from conflict case to cell.",
+   "id": "ALT-2-two-cell-table",
+   "legality_resource": "3^2=9 fillings; three unordered pair cases cannot be assigned injectively to two cells; at most 9 laws under fixed case->cell map, fewer than 27.",
+   "representable_pair_ops": 9,
+   "represents_all_27_pair_ops": false,
+   "represents_triple_writer_case": "no entry"
+  },
+  {
+   "cells_per_conflict_context": 3,
+   "counterexample": "Three distinct writers can propose {0,1,2}; without a fourth entry the law must reject or consult host, so this alternative is not closed over all legal conflict value sets unless an additional rule is declared.",
+   "description": "Three material trits indexed bijectively by the three unordered binary conflict cases.",
+   "id": "ALT-3-three-cell-pair-table",
+   "legality_resource": "3^3=27 fillings exactly cover 27 pair laws; table cost/read 3 cells plus 2*|V|; 92 material fields per slot are not divisible by 3 (remainder 2), so aligned tiling is incomplete; 48 wide-content cells divide by 3 but align differently from 4-window rule/content layout.",
+   "representable_pair_ops": 27,
+   "represents_all_27_pair_ops": true,
+   "represents_triple_writer_case": "no fourth entry; requires host fallback, fixed result, or rejection for {0,1,2}"
+  },
+  {
+   "cells_per_conflict_context": 4,
+   "counterexample_or_limit": "Host holds fixed index map; aligned grouping couples four adjacent material fields, so ordinary writes and wide-character input to any cell in a window change that window's table. Actual widechar runs had zero composition commits, so coupling is a mathematical consequence, not an observed composition outcome change.",
+   "description": "Current UB1/UH2 law: aligned four-cell material window per field; index map {0,1}->0,{0,2}->1,{1,2}->2,{0,1,2}->3; ordinary material table.",
+   "id": "ALT-4-four-cell-aligned-window-table-current-UB1-UH2",
+   "legality_resource": "3^4=81 legal ternary table fillings; composition cost 4 + 2*|V| (8 for pair, 10 for triple); 92=23*4 per slot exactly, 276 material cells total on ordinary state carrier; HOLE result rejects whole writer.",
+   "pair_plus_triple_tables": 81,
+   "representable_pair_ops": 27,
+   "represents_all_27_pair_ops": true,
+   "represents_triple_writer_case": true
+  },
+  {
+   "cells_per_conflict_context": "3 or 4 per field",
+   "counterexample_or_limit": "Removes neighbor coupling but enlarges material state and resource; cannot silently reuse existing 92 cells as both content and independent per-field tables.",
+   "description": "Independent table per material field rather than one table shared by four aligned fields.",
+   "id": "ALT-5-per-field-independent-table",
+   "legality_resource": "Requires 3*92=276 to 4*92=368 dedicated table cells per slot (up to 1104 across 3 slots), increasing capacity/read cost; no predetermined cell count is assumed, but cost and legality must include every dedicated cell.",
+   "representable_pair_ops": 27,
+   "represents_all_27_pair_ops": true,
+   "represents_triple_writer_case": true
+  },
+  {
+   "cells_per_conflict_context": 3,
+   "counterexample_or_limit": "Two conflicts in the same snapshot cannot use different field-local tables; actual archive does not record simultaneous conflicting fields requiring different tables, so not refuted by events, but loses context locality and triple coverage at 3 cells.",
+   "description": "One shared 3-cell table for all conflicts in all fields/slots.",
+   "id": "ALT-6-single-global-table",
+   "legality_resource": "Smallest field-independent table state; every conflict reads same table; wide input to slot0 may corrupt shared table if placed in content region.",
+   "representable_pair_ops": 27,
+   "represents_all_27_pair_ops": true,
+   "represents_triple_writer_case": "no entry unless 4 cells"
+  },
+  {
+   "cells_per_conflict_context": "unbounded finite positions; ≥3 or 4 for arbitrary ternary pair/triple tables",
+   "counterexample_or_limit": "Too unconstrained unless finite capacity/resource and functional-identity rules are fixed; cannot claim common Phi or history compression without total-behavior proof.",
+   "description": "Finite partial-assignment revision algebra: positions store rules/conditions/contributions/history in one carrier; same-position conflicts resolved by ordinary material context.",
+   "id": "ALT-7-general-partial-assignment-context-revision",
+   "legality_resource": "Must declare finite position bound, alphabet, context read set and charge all reads/writes/conflict resolution; no arbitrary nested or host solver; current 4-window table is one finite encoding, not a privileged axiom.",
+   "representable_pair_ops": 27,
+   "represents_all_27_pair_ops": true,
+   "represents_triple_writer_case": "context-dependent, requires enough finite positions to encode cases"
+  }
+ ],
+ "boundaries": [
+  "Zero machine transitions; read-only mathematical and archived-evidence comparison.",
+  "Does not prove common Phi, natural formation, recursive accumulation, stages 9b/10, or a privileged minimal cell count.",
+  "No new candidate, no new budget, no old replay, no frozen changes."
+ ],
+ "construction_implications_if_later_authorized": [
+  "Preserve single U1-R package versioning and frozen bases; do not preinstall separate host mechanisms or formula selectors.",
+  "Declare finite cell/position counts, alphabet/HOLE legality, aligned or per-field addressing, and charge all reads/writes/conflict costs; do not leave dedicated table cells uncounted.",
+  "If wide-character input is in scope, state explicitly whether input may modify table cells and measure actual consequences; same content carrier is not proof of one unified law.",
+  "Keep rules, conditions, contributions, products and historical residuals in one declared carrier where possible; distinguish historical state from functional identity and require a total-behavior argument before compression.",
+  "Any new candidate/experiment requires new preregistration, independent D admission and explicit user authorization; no new budget is authorized by this zero-transition analysis."
+ ],
+ "counterexamples_and_boundaries": [
+  "No fixed state-independent scalar ternary law fits all observed archive tables: same conflict {0,1} yields result 1 and result 2 in different archived states.",
+  "Associativity cannot be imposed as a universal constraint on the observed combination tables: 0/7 observed archived table ops are associative, although 9/27 commutative idempotent pair ops are.",
+  "1-cell and 2-cell tables cannot represent all 27 pair laws under fixed per-case cell addressing; 3-cell tables cover the 27 pair laws but not a triple-writer conflict without an added rule/fallback, and 92 is not divisible by 3.",
+  "The current 4-cell aligned window is sufficient and combinatorially closed (81 pair+triple ternary tables) with exact 92-cell tiling, but its fixed host index map and neighbor coupling are engineering choices, not proved necessities; wide input and ordinary writes can modify table cells.",
+  "Alternative per-field or global tables trade resource/context locality differently; none is selected as necessary without a new preregistered experiment and independent admission.",
+  "Historical state differences after normalization are real in archived bookkeeping but functional identity is not disproved or proven by a single prepared preview; no history compression is justified without total-behavior equivalence."
+ ],
+ "historical_state_vs_functional_identity": {
+  "S_wide_ascii_A": {
+   "full_archived_prediction_summary_diff_fields": [
+    "latent_retained"
+   ],
+   "full_archived_prediction_summary_equal": false,
+   "functional_identity_boundary": "full-state/future-behavior equivalence is not established by one prepared preview; retained material coordinates can lie in aligned windows of future material targets, so no set compression/erasure is justified without a total-behavior argument",
+   "functional_identity_proven": false,
+   "historical_state_differs": true,
+   "normalized_entries_count": 16,
+   "processing_projection_diff_fields": [],
+   "processing_projection_equal": true,
+   "retained_coordinate_count": 16,
+   "retained_coords_aligned_windows": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     0,
+     8
+    ],
+    [
+     0,
+     10
+    ],
+    [
+     0,
+     11
+    ]
+   ],
+   "retained_coords_in_material_domain_9_to_100": true
+  },
+  "S_wide_unicode_ming": {
+   "full_archived_prediction_summary_diff_fields": [
+    "latent_cleared",
+    "latent_retained"
+   ],
+   "full_archived_prediction_summary_equal": false,
+   "functional_identity_boundary": "full-state/future-behavior equivalence is not established by one prepared preview; retained material coordinates can lie in aligned windows of future material targets, so no set compression/erasure is justified without a total-behavior argument",
+   "functional_identity_proven": false,
+   "historical_state_differs": true,
+   "normalized_entries_count": 13,
+   "processing_projection_diff_fields": [],
+   "processing_projection_equal": true,
+   "retained_coordinate_count": 13,
+   "retained_coords_aligned_windows": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     0,
+     7
+    ],
+    [
+     0,
+     8
+    ],
+    [
+     0,
+     10
+    ],
+    [
+     0,
+     11
+    ]
+   ],
+   "retained_coords_in_material_domain_9_to_100": true
+  }
+ },
+ "observed_archived_tables": {
+  "associative_observed_count": 0,
+  "count": 7,
+  "distinct_pair_op_count": 6,
+  "distinct_pair_ops": [
+   [
+    0,
+    1,
+    0
+   ],
+   [
+    1,
+    0,
+    0
+   ],
+   [
+    1,
+    2,
+    0
+   ],
+   [
+    2,
+    0,
+    0
+   ],
+   [
+    2,
+    1,
+    0
+   ],
+   [
+    2,
+    1,
+    2
+   ]
+  ],
+  "entries": [
+   {
+    "archive": "ub1_16",
+    "associative": false,
+    "event": "S_table_control_slot1",
+    "field": [
+     0,
+     10
+    ],
+    "novel": true,
+    "pair_op_tuple": [
+     1,
+     2,
+     0
+    ],
+    "result": 1,
+    "table_index_used": 0,
+    "table_word": [
+     1,
+     2,
+     0,
+     0
+    ],
+    "values": [
+     0,
+     1
+    ]
+   },
+   {
+    "archive": "ub1_16",
+    "associative": false,
+    "event": "S_table_new_value",
+    "field": [
+     0,
+     10
+    ],
+    "novel": true,
+    "pair_op_tuple": [
+     2,
+     0,
+     0
+    ],
+    "result": 2,
+    "table_index_used": 0,
+    "table_word": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "values": [
+     0,
+     1
+    ]
+   },
+   {
+    "archive": "ub1_16",
+    "associative": false,
+    "event": "S_table_set02_index1",
+    "field": [
+     0,
+     13
+    ],
+    "novel": true,
+    "pair_op_tuple": [
+     0,
+     1,
+     0
+    ],
+    "result": 1,
+    "table_index_used": 1,
+    "table_word": [
+     0,
+     1,
+     0,
+     0
+    ],
+    "values": [
+     0,
+     2
+    ]
+   },
+   {
+    "archive": "ub1_16",
+    "associative": false,
+    "event": "S_table_update_chain",
+    "field": [
+     0,
+     10
+    ],
+    "novel": true,
+    "pair_op_tuple": [
+     1,
+     0,
+     0
+    ],
+    "result": 1,
+    "table_index_used": 0,
+    "table_word": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "values": [
+     0,
+     1
+    ]
+   },
+   {
+    "archive": "ub1_16",
+    "associative": false,
+    "event": "S_table_update_chain",
+    "field": [
+     0,
+     10
+    ],
+    "novel": true,
+    "pair_op_tuple": [
+     2,
+     1,
+     0
+    ],
+    "result": 2,
+    "table_index_used": 0,
+    "table_word": [
+     2,
+     1,
+     0,
+     0
+    ],
+    "values": [
+     0,
+     1
+    ]
+   },
+   {
+    "archive": "uh2_fixed8",
+    "associative": false,
+    "event": "S_uh2_table_history_trigger",
+    "field": [
+     0,
+     10
+    ],
+    "novel": true,
+    "pair_op_tuple": [
+     2,
+     1,
+     0
+    ],
+    "result": 2,
+    "table_index_used": 0,
+    "table_word": [
+     2,
+     1,
+     0,
+     0
+    ],
+    "values": [
+     0,
+     1
+    ]
+   },
+   {
+    "archive": "uh2_continuous8",
+    "associative": false,
+    "event": "S_endogenous_cond_chain",
+    "field": [
+     0,
+     12
+    ],
+    "novel": true,
+    "pair_op_tuple": [
+     2,
+     1,
+     2
+    ],
+    "result": 2,
+    "table_index_used": 2,
+    "table_word": [
+     2,
+     1,
+     2,
+     0
+    ],
+    "values": [
+     1,
+     2
+    ]
+   }
+  ],
+  "fixed_scalar_law_witness": {
+   "conflict_values": [
+    0,
+    1
+   ],
+   "distinct_results": [
+    1,
+    2
+   ],
+   "fixed_state_independent_scalar_law_possible": false,
+   "outcomes": [
+    {
+     "archive": "ub1_16",
+     "event": "S_table_control_slot1",
+     "result": 1,
+     "table_word": [
+      1,
+      2,
+      0,
+      0
+     ]
+    },
+    {
+     "archive": "ub1_16",
+     "event": "S_table_new_value",
+     "result": 2,
+     "table_word": [
+      2,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "archive": "ub1_16",
+     "event": "S_table_update_chain",
+     "result": 1,
+     "table_word": [
+      1,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "archive": "ub1_16",
+     "event": "S_table_update_chain",
+     "result": 2,
+     "table_word": [
+      2,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "archive": "uh2_fixed8",
+     "event": "S_uh2_table_history_trigger",
+     "result": 2,
+     "table_word": [
+      2,
+      1,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "nonassociative_observed_count": 7,
+  "novel_observed_count": 7
+ },
+ "schema": "u1r-uh2-minimal-cell-combination-alternatives-v1",
+ "sources": {
+  "normalization_counterfactual": {
+   "path": "science/Q-GAP13-5_UH2_CONTINUOUS/widechar_history_normalization_counterfactual.json",
+   "sha256": "da2e051ea2104a2d8f3f84014a4e1f51e02c7a40d762efd5a0f6133f7a473bc2"
+  },
+  "ub1_16": {
+   "path": "artifacts/U1_R_UNIFIED/unified_basis_v1/validation_16_result.json",
+   "sha256": "c1ddb0a4e77f6b2051efbbb5745e46f6e1866759280ed35042416923a30359bf"
+  },
+  "uh2_continuous8": {
+   "path": "artifacts/U1_R_UNIFIED/unified_history_v2/continuous_validation_8_result.json",
+   "sha256": "a77fab973f0756eb2f4dac41fb09b7d18a5e9d69260bf55f11c7f939148ac4e9"
+  },
+  "uh2_fixed8": {
+   "path": "artifacts/U1_R_UNIFIED/unified_history_v2/validation_8_result.json",
+   "sha256": "837a4ef760865cd6a9385e01a1e8b3efc3dbbf5cfd6e586fa0457758e0e58381"
+  },
+  "uh2_widechar6": {
+   "path": "artifacts/U1_R_UNIFIED/unified_history_v2/widechar_validation_6_result.json",
+   "sha256": "c60295eb9dca0259b551db91afb7aca5d3cd33e71159835cd3f0f0092956c831"
+  },
+  "widechar_synthesis": {
+   "path": "science/Q-GAP13-5_UH2_CONTINUOUS/widechar_content_synthesis.json",
+   "sha256": "f50f30c4fcfc4ae4ce0ff74ad6eab5648e5f07d8970a08108806c960c4517f9e"
+  }
+ },
+ "state_constants": {
+  "BORN": 101,
+  "C": 3,
+  "GRANT": 53248,
+  "M": 9,
+  "aligned_4cell_windows_per_slot": 23,
+  "birth_field_101_is_material": false,
+  "material_fields": "9..100 inclusive (92 per slot; 276 across 3 slots)",
+  "material_fields_divisible_by_3": false,
+  "material_fields_divisible_by_4": true,
+  "total_material_cells_3_slots": 276
+ },
+ "ternary_operation_enumeration": {
+  "associative": 9,
+  "associative_and_novel": 3,
+  "nonassociative": 18,
+  "novel": 19,
+  "total_pair_ops": 27
+ },
+ "widechar_table_coupling": {
+  "actual_widechar_material_deltas": {
+   "S_wide_absent_control": {
+    "aligned_4cell_windows_touched": [],
+    "aligned_window_count": 0,
+    "composed_conflicts_committed_count": 0,
+    "material_delta_field_count": 0,
+    "material_delta_fields": []
+   },
+   "S_wide_ascii_A": {
+    "aligned_4cell_windows_touched": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      0,
+      5
+     ],
+     [
+      0,
+      6
+     ],
+     [
+      0,
+      8
+     ],
+     [
+      0,
+      9
+     ],
+     [
+      0,
+      10
+     ],
+     [
+      0,
+      11
+     ]
+    ],
+    "aligned_window_count": 10,
+    "composed_conflicts_committed_count": 0,
+    "material_delta_field_count": 24,
+    "material_delta_fields": [
+     [
+      0,
+      9
+     ],
+     [
+      0,
+      11
+     ],
+     [
+      0,
+      15
+     ],
+     [
+      0,
+      16
+     ],
+     [
+      0,
+      21
+     ],
+     [
+      0,
+      22
+     ],
+     [
+      0,
+      27
+     ],
+     [
+      0,
+      28
+     ],
+     [
+      0,
+      29
+     ],
+     [
+      0,
+      31
+     ],
+     [
+      0,
+      32
+     ],
+     [
+      0,
+      34
+     ],
+     [
+      0,
+      35
+     ],
+     [
+      0,
+      36
+     ],
+     [
+      0,
+      41
+     ],
+     [
+      0,
+      43
+     ],
+     [
+      0,
+      46
+     ],
+     [
+      0,
+      47
+     ],
+     [
+      0,
+      48
+     ],
+     [
+      0,
+      50
+     ],
+     [
+      0,
+      51
+     ],
+     [
+      0,
+      52
+     ],
+     [
+      0,
+      55
+     ],
+     [
+      0,
+      56
+     ]
+    ]
+   },
+   "S_wide_unicode_ming": {
+    "aligned_4cell_windows_touched": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      0,
+      5
+     ],
+     [
+      0,
+      6
+     ],
+     [
+      0,
+      7
+     ],
+     [
+      0,
+      8
+     ],
+     [
+      0,
+      9
+     ],
+     [
+      0,
+      10
+     ],
+     [
+      0,
+      11
+     ]
+    ],
+    "aligned_window_count": 12,
+    "composed_conflicts_committed_count": 0,
+    "material_delta_field_count": 22,
+    "material_delta_fields": [
+     [
+      0,
+      9
+     ],
+     [
+      0,
+      11
+     ],
+     [
+      0,
+      16
+     ],
+     [
+      0,
+      19
+     ],
+     [
+      0,
+      21
+     ],
+     [
+      0,
+      22
+     ],
+     [
+      0,
+      27
+     ],
+     [
+      0,
+      28
+     ],
+     [
+      0,
+      30
+     ],
+     [
+      0,
+      31
+     ],
+     [
+      0,
+      33
+     ],
+     [
+      0,
+      34
+     ],
+     [
+      0,
+      35
+     ],
+     [
+      0,
+      39
+     ],
+     [
+      0,
+      43
+     ],
+     [
+      0,
+      45
+     ],
+     [
+      0,
+      46
+     ],
+     [
+      0,
+      47
+     ],
+     [
+      0,
+      48
+     ],
+     [
+      0,
+      52
+     ],
+     [
+      0,
+      55
+     ],
+     [
+      0,
+      56
+     ]
+    ]
+   }
+  },
+  "note": "Wide-character input changes slot0 ordinary material cells that are also aligned table cells; actual widechar runs had zero composition commits, so no composition outcome change was observed.",
+  "static_single_token_content_law": {
+   "A": {
+    "aligned_4cell_windows_touched_relative": [
+     0,
+     1,
+     3,
+     4,
+     5,
+     6,
+     8,
+     9,
+     10,
+     11
+    ],
+    "aligned_window_count": 10,
+    "changed_content_positions": [
+     0,
+     2,
+     6,
+     7,
+     12,
+     13,
+     18,
+     19,
+     20,
+     22,
+     23,
+     25,
+     26,
+     27,
+     32,
+     34,
+     37,
+     38,
+     39,
+     41,
+     42,
+     43,
+     46,
+     47
+    ],
+    "changed_field_count": 24,
+    "total_4cell_windows_in_slot": 23
+   },
+   "B": {
+    "aligned_4cell_windows_touched_relative": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "aligned_window_count": 12,
+    "changed_content_positions": [
+     2,
+     6,
+     8,
+     9,
+     12,
+     13,
+     16,
+     18,
+     19,
+     20,
+     22,
+     23,
+     25,
+     26,
+     27,
+     30,
+     32,
+     34,
+     37,
+     38,
+     39,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47
+    ],
+    "changed_field_count": 28,
+    "total_4cell_windows_in_slot": 23
+   },
+   "zero": {
+    "aligned_4cell_windows_touched_relative": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "aligned_window_count": 12,
+    "changed_content_positions": [
+     2,
+     6,
+     8,
+     9,
+     12,
+     13,
+     16,
+     18,
+     19,
+     20,
+     22,
+     23,
+     25,
+     26,
+     27,
+     30,
+     32,
+     34,
+     37,
+     38,
+     39,
+     41,
+     42,
+     43,
+     45,
+     46,
+     47
+    ],
+    "changed_field_count": 27,
+    "total_4cell_windows_in_slot": 23
+   },
+   "zhong": {
+    "aligned_4cell_windows_touched_relative": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "aligned_window_count": 12,
+    "changed_content_positions": [
+     2,
+     4,
+     5,
+     8,
+     9,
+     11,
+     12,
+     16,
+     17,
+     19,
+     21,
+     22,
+     24,
+     25,
+     30,
+     34,
+     36,
+     37,
+     38,
+     39,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47
+    ],
+    "changed_field_count": 26,
+    "total_4cell_windows_in_slot": 23
+   }
+  }
+ },
+ "zero_machine_transitions": true
+}

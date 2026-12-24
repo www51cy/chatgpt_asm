@@ -586,3 +586,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-24 A · Q-GAP13-5 AUD-430—434更正与统一基础组合综合（零转移）
 
 [裁决](../../decisions/A_UH2_AUD430_434_CORRECTION_AND_UNIFIED_SYNTHESIS.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/WIDECHAR_HISTORY_NORMALIZATION_AUDIT.md)、[统一综合结果](../../science/Q-GAP13-5_UH2_CONTINUOUS/unified_combination_synthesis.json)、[脚本](../../science/Q-GAP13-5_UH2_CONTINUOUS/unified_combination_synthesis.py)、[MAP](../../PROJECT_MAP.md)。接受430-434；更正432：归一化后即时处理投影相同但完整归档预测摘要不同（A retained16→0；明retained11→0/cleared7→5），不声称全状态/未来有效等价；零转移重读UH2三运行22调用/组合提交2/候选与legacy成本398709:395575及CB1/UB1/US1/CLR1归档，证据分级约束仅内容载体/表组合/窗口激活/有限记账FACT，历史使用有界阴性，功能贡献/下游/共同Φ/自然OPEN；不建UH3/新候选/不耗预算/不强制新值/不重跑旧节；不改冻结/旧入口/GRANT/旧证据；MAP无节点边变化，9b/10未通过。
+
+
+## 2026-12-24 A · Q-GAP13-5 AUD-435—440库存修复与最小单元组合备选比较（零转移）
+
+[裁决](../../decisions/A_UH2_AUD435_440_INVENTORY_FIX_AND_MINIMAL_CELL_ALTERNATIVES.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/UNIFIED_COMBINATION_SYNTHESIS_AUDIT.md)、[备选比较结果](../../science/Q-GAP13-5_UH2_CONTINUOUS/minimal_cell_combination_alternatives.json)、[综合v2](../../science/Q-GAP13-5_UH2_CONTINUOUS/unified_combination_synthesis.json)、[MAP](../../PROJECT_MAP.md)。接受435-440；修复CLR1异质schema误计/严格校验；材料域9..100（BORN101非材料）；零转移数学比较27二元律/81四格表、归档7表6不同pair op全非结合、固定标量律反例、1-4格/逐格/全局/部分赋值备选、宽字符与表耦合、历史状态与功能身份区分；不建UH3/新候选/不耗预算/不重跑；不改冻结/旧入口/GRANT/旧证据；MAP无节点边变化，9b/10未通过。

@@ -59,3 +59,8 @@
 
 - 保持S01 IN_PROGRESS、GAP-13/U10 OPEN、共同Φ OPEN、9b/10未通过；不改冻结U1-R、旧入口、GRANT、旧证据；MAP无节点边变化。
 - 下一步A工作：以本综合的证据分级和约束为输入，评估是否需要新的、可反驳且独立预注册的最小实验；在此之前不新建候选/UH-3，不占用机器预算。若未来获得独立D准入+用户授权，才可执行；否则维持零转移综合分析。
+
+
+## 更正（AUD-437/438，2026-12-24）
+
+本文所述库存脚本初版存在D审计AUD437/438指出的缺陷，已在 [AUD-435—440处置与最小单元备选](A_UH2_AUD435_440_INVENTORY_FIX_AND_MINIMAL_CELL_ALTERNATIVES.md) 及 `unified_combination_synthesis.json` v2中修复：CLR-1异质schema不得派生candidate专属计数/成本/状态；严格checks/cost/status；材料域为9..100（92格/槽，BORN101非材料）；C1同载体不证统一律，C3窗口扩展仅已测enabling非普遍必要，C6记账仅对UH-2三运行核实。原综合v1被v2取代。

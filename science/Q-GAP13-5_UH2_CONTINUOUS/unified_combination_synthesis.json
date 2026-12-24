@@ -8,17 +8,8 @@
    "calls_attempted": 16,
    "calls_attempted_field": 16,
    "calls_with_material_table_lookups": 0,
-   "candidate_statuses": [
-    "COMMIT",
-    "COMMIT",
-    "COMMIT",
-    "COMMIT",
-    "COMMIT",
-    "COMMIT",
-    "COMMIT",
-    "COMMIT"
-   ],
-   "candidate_total_charged_cost": 196315,
+   "candidate_arm_cost_not_derived_for_unpaired_schema": false,
+   "candidate_arm_total_charged_cost": 196315,
    "checks": {
     "before_identity_all": true,
     "composition_complementarity": true,
@@ -32,7 +23,7 @@
     "successor_step2_delta_activation": true,
     "successor_step2_read_cell0_zero": true
    },
-   "checks_all_true_if_present": true,
+   "checks_all_true_if_present_strict": true,
    "checks_present": true,
    "composition_commit_count": 4,
    "composition_commits": [
@@ -89,6 +80,7 @@
      ]
     }
    ],
+   "derived_transition_record_count_not_authoritative": 16,
    "distinct_delta_field_count": 5,
    "distinct_delta_fields": [
     [
@@ -112,8 +104,8 @@
      2
     ]
    ],
-   "distinct_material_delta_field_count_9_to_101": 2,
-   "distinct_material_delta_fields_9_to_101": [
+   "distinct_material_delta_field_count_9_to_100": 2,
+   "distinct_material_delta_fields_9_to_100": [
     [
      0,
      9
@@ -124,47 +116,46 @@
     ]
    ],
    "event_count": 7,
+   "event_names": [
+    "S_comp_12_both",
+    "S_comp_12_onlyA",
+    "S_comp_12_onlyB",
+    "S_conflict_compose_02",
+    "S_no_conflict_control",
+    "S_nonmaterial_conflict_control",
+    "S_successor_chain"
+   ],
+   "event_roles": {
+    "S_comp_12_both": "other_unpaired_record",
+    "S_comp_12_onlyA": "other_unpaired_record",
+    "S_comp_12_onlyB": "other_unpaired_record",
+    "S_conflict_compose_02": "other_unpaired_record",
+    "S_no_conflict_control": "other_unpaired_record",
+    "S_nonmaterial_conflict_control": "other_unpaired_record",
+    "S_successor_chain": "other_unpaired_record"
+   },
    "executed": true,
    "latent_cleared_entries_total": 0,
    "latent_retained_entries_total": 0,
-   "legacy_total_cost": 196283,
+   "legacy_arm_total_cost": 196283,
+   "paired_candidate_legacy_event_schema": true,
    "paired_event_candidate_calls": 8,
    "paired_event_legacy_calls": 8,
    "recorded_source_sha256": "6b261bfd4cc1da9262358616925409f864569f9991493649f7c9312c755bf7fa",
+   "schema_note": "paired candidate/legacy event schema; candidate/legacy totals are derived per arm",
    "source_result_sha256": "3428ff7f94f1b082fb3622969bb426164762d5bb62e706071dba5c7098517e1b",
    "total_calls_field": 16
   },
   "clr1_21": {
-   "accounting_note": "unpaired candidate/legacy event schema; total_calls_field is authoritative, paired_event counts are raw candidate event records only",
-   "activation_true_entries": 17,
-   "activation_true_entries_with_delta_key": 17,
-   "all_candidate_commit": true,
+   "accounting_note": "heterogeneous unpaired schema; total_calls_field is authoritative; event records mix transition/observation/restore and are not used as candidate-only cost/status oracle",
+   "activation_true_entries": 0,
+   "activation_true_entries_with_delta_key": 0,
+   "all_candidate_commit": null,
    "calls_attempted": null,
    "calls_attempted_field": null,
    "calls_with_material_table_lookups": 0,
-   "candidate_statuses": [
-    "COMMIT",
-    "COMMIT",
-    "COMMIT",
-    "COMMIT",
-    "COMMIT",
-    "COMMIT",
-    "COMMIT",
-    "COMMIT",
-    "COMMIT",
-    "COMMIT",
-    "COMMIT",
-    "COMMIT",
-    "COMMIT",
-    "COMMIT",
-    "COMMIT",
-    "COMMIT",
-    "COMMIT",
-    "COMMIT",
-    "COMMIT",
-    "COMMIT"
-   ],
-   "candidate_total_charged_cost": 458650,
+   "candidate_arm_cost_not_derived_for_unpaired_schema": true,
+   "candidate_arm_total_charged_cost": null,
    "checks": {
     "all_seeds_identity_verified": true,
     "all_static_predictions_verified": true,
@@ -172,1575 +163,102 @@
     "observation_state_credit_paired_equal": true,
     "restored_after_latent_formed_event_state_equal": true
    },
-   "checks_all_true_if_present": true,
+   "checks_all_true_if_present_strict": true,
    "checks_present": true,
    "composition_commit_count": 0,
    "composition_commits": [],
-   "distinct_delta_field_count": 97,
-   "distinct_delta_fields": [
-    [
-     0,
-     9
-    ],
-    [
-     1,
-     1
-    ],
-    [
-     1,
-     2
-    ],
-    [
-     1,
-     4
-    ],
-    [
-     1,
-     7
-    ],
-    [
-     1,
-     9
-    ],
-    [
-     1,
-     10
-    ],
-    [
-     1,
-     11
-    ],
-    [
-     1,
-     12
-    ],
-    [
-     1,
-     13
-    ],
-    [
-     1,
-     14
-    ],
-    [
-     1,
-     15
-    ],
-    [
-     1,
-     16
-    ],
-    [
-     1,
-     17
-    ],
-    [
-     1,
-     18
-    ],
-    [
-     1,
-     19
-    ],
-    [
-     1,
-     20
-    ],
-    [
-     1,
-     21
-    ],
-    [
-     1,
-     22
-    ],
-    [
-     1,
-     23
-    ],
-    [
-     1,
-     24
-    ],
-    [
-     1,
-     25
-    ],
-    [
-     1,
-     26
-    ],
-    [
-     1,
-     27
-    ],
-    [
-     1,
-     28
-    ],
-    [
-     1,
-     29
-    ],
-    [
-     1,
-     30
-    ],
-    [
-     1,
-     31
-    ],
-    [
-     1,
-     32
-    ],
-    [
-     1,
-     33
-    ],
-    [
-     1,
-     34
-    ],
-    [
-     1,
-     35
-    ],
-    [
-     1,
-     36
-    ],
-    [
-     1,
-     37
-    ],
-    [
-     1,
-     38
-    ],
-    [
-     1,
-     39
-    ],
-    [
-     1,
-     40
-    ],
-    [
-     1,
-     41
-    ],
-    [
-     1,
-     42
-    ],
-    [
-     1,
-     43
-    ],
-    [
-     1,
-     44
-    ],
-    [
-     1,
-     45
-    ],
-    [
-     1,
-     46
-    ],
-    [
-     1,
-     47
-    ],
-    [
-     1,
-     48
-    ],
-    [
-     1,
-     49
-    ],
-    [
-     1,
-     50
-    ],
-    [
-     1,
-     51
-    ],
-    [
-     1,
-     52
-    ],
-    [
-     1,
-     53
-    ],
-    [
-     1,
-     54
-    ],
-    [
-     1,
-     55
-    ],
-    [
-     1,
-     56
-    ],
-    [
-     1,
-     57
-    ],
-    [
-     1,
-     58
-    ],
-    [
-     1,
-     59
-    ],
-    [
-     1,
-     60
-    ],
-    [
-     1,
-     61
-    ],
-    [
-     1,
-     62
-    ],
-    [
-     1,
-     63
-    ],
-    [
-     1,
-     64
-    ],
-    [
-     1,
-     65
-    ],
-    [
-     1,
-     66
-    ],
-    [
-     1,
-     67
-    ],
-    [
-     1,
-     68
-    ],
-    [
-     1,
-     69
-    ],
-    [
-     1,
-     70
-    ],
-    [
-     1,
-     71
-    ],
-    [
-     1,
-     72
-    ],
-    [
-     1,
-     73
-    ],
-    [
-     1,
-     74
-    ],
-    [
-     1,
-     75
-    ],
-    [
-     1,
-     76
-    ],
-    [
-     1,
-     77
-    ],
-    [
-     1,
-     78
-    ],
-    [
-     1,
-     79
-    ],
-    [
-     1,
-     80
-    ],
-    [
-     1,
-     81
-    ],
-    [
-     1,
-     82
-    ],
-    [
-     1,
-     83
-    ],
-    [
-     1,
-     84
-    ],
-    [
-     1,
-     85
-    ],
-    [
-     1,
-     86
-    ],
-    [
-     1,
-     87
-    ],
-    [
-     1,
-     88
-    ],
-    [
-     1,
-     89
-    ],
-    [
-     1,
-     90
-    ],
-    [
-     1,
-     91
-    ],
-    [
-     1,
-     92
-    ],
-    [
-     1,
-     93
-    ],
-    [
-     1,
-     94
-    ],
-    [
-     1,
-     95
-    ],
-    [
-     1,
-     96
-    ],
-    [
-     1,
-     97
-    ],
-    [
-     1,
-     98
-    ],
-    [
-     1,
-     99
-    ],
-    [
-     1,
-     100
-    ]
-   ],
-   "distinct_material_delta_field_count_9_to_101": 93,
-   "distinct_material_delta_fields_9_to_101": [
-    [
-     0,
-     9
-    ],
-    [
-     1,
-     9
-    ],
-    [
-     1,
-     10
-    ],
-    [
-     1,
-     11
-    ],
-    [
-     1,
-     12
-    ],
-    [
-     1,
-     13
-    ],
-    [
-     1,
-     14
-    ],
-    [
-     1,
-     15
-    ],
-    [
-     1,
-     16
-    ],
-    [
-     1,
-     17
-    ],
-    [
-     1,
-     18
-    ],
-    [
-     1,
-     19
-    ],
-    [
-     1,
-     20
-    ],
-    [
-     1,
-     21
-    ],
-    [
-     1,
-     22
-    ],
-    [
-     1,
-     23
-    ],
-    [
-     1,
-     24
-    ],
-    [
-     1,
-     25
-    ],
-    [
-     1,
-     26
-    ],
-    [
-     1,
-     27
-    ],
-    [
-     1,
-     28
-    ],
-    [
-     1,
-     29
-    ],
-    [
-     1,
-     30
-    ],
-    [
-     1,
-     31
-    ],
-    [
-     1,
-     32
-    ],
-    [
-     1,
-     33
-    ],
-    [
-     1,
-     34
-    ],
-    [
-     1,
-     35
-    ],
-    [
-     1,
-     36
-    ],
-    [
-     1,
-     37
-    ],
-    [
-     1,
-     38
-    ],
-    [
-     1,
-     39
-    ],
-    [
-     1,
-     40
-    ],
-    [
-     1,
-     41
-    ],
-    [
-     1,
-     42
-    ],
-    [
-     1,
-     43
-    ],
-    [
-     1,
-     44
-    ],
-    [
-     1,
-     45
-    ],
-    [
-     1,
-     46
-    ],
-    [
-     1,
-     47
-    ],
-    [
-     1,
-     48
-    ],
-    [
-     1,
-     49
-    ],
-    [
-     1,
-     50
-    ],
-    [
-     1,
-     51
-    ],
-    [
-     1,
-     52
-    ],
-    [
-     1,
-     53
-    ],
-    [
-     1,
-     54
-    ],
-    [
-     1,
-     55
-    ],
-    [
-     1,
-     56
-    ],
-    [
-     1,
-     57
-    ],
-    [
-     1,
-     58
-    ],
-    [
-     1,
-     59
-    ],
-    [
-     1,
-     60
-    ],
-    [
-     1,
-     61
-    ],
-    [
-     1,
-     62
-    ],
-    [
-     1,
-     63
-    ],
-    [
-     1,
-     64
-    ],
-    [
-     1,
-     65
-    ],
-    [
-     1,
-     66
-    ],
-    [
-     1,
-     67
-    ],
-    [
-     1,
-     68
-    ],
-    [
-     1,
-     69
-    ],
-    [
-     1,
-     70
-    ],
-    [
-     1,
-     71
-    ],
-    [
-     1,
-     72
-    ],
-    [
-     1,
-     73
-    ],
-    [
-     1,
-     74
-    ],
-    [
-     1,
-     75
-    ],
-    [
-     1,
-     76
-    ],
-    [
-     1,
-     77
-    ],
-    [
-     1,
-     78
-    ],
-    [
-     1,
-     79
-    ],
-    [
-     1,
-     80
-    ],
-    [
-     1,
-     81
-    ],
-    [
-     1,
-     82
-    ],
-    [
-     1,
-     83
-    ],
-    [
-     1,
-     84
-    ],
-    [
-     1,
-     85
-    ],
-    [
-     1,
-     86
-    ],
-    [
-     1,
-     87
-    ],
-    [
-     1,
-     88
-    ],
-    [
-     1,
-     89
-    ],
-    [
-     1,
-     90
-    ],
-    [
-     1,
-     91
-    ],
-    [
-     1,
-     92
-    ],
-    [
-     1,
-     93
-    ],
-    [
-     1,
-     94
-    ],
-    [
-     1,
-     95
-    ],
-    [
-     1,
-     96
-    ],
-    [
-     1,
-     97
-    ],
-    [
-     1,
-     98
-    ],
-    [
-     1,
-     99
-    ],
-    [
-     1,
-     100
-    ]
-   ],
+   "derived_transition_record_count_not_authoritative": 20,
+   "distinct_delta_field_count": 0,
+   "distinct_delta_fields": [],
+   "distinct_material_delta_field_count_9_to_100": 0,
+   "distinct_material_delta_fields_9_to_100": [],
    "event_count": 14,
+   "event_names": [
+    "T1_candidate",
+    "T1_legacy",
+    "T2_candidate",
+    "T2_legacy",
+    "T3_candidate",
+    "T3_legacy",
+    "T4_candidate",
+    "T4_legacy",
+    "T5_candidate",
+    "T5_candidate_event2",
+    "T5_legacy",
+    "T6_candidate",
+    "T6_legacy",
+    "T7_restored_event"
+   ],
+   "event_roles": {
+    "T1_candidate": "arm_named_container_may_mix_observation_and_advance_records",
+    "T1_legacy": "arm_named_container_may_mix_observation_and_advance_records",
+    "T2_candidate": "arm_named_container_may_mix_observation_and_advance_records",
+    "T2_legacy": "arm_named_container_may_mix_observation_and_advance_records",
+    "T3_candidate": "arm_named_container_may_mix_observation_and_advance_records",
+    "T3_legacy": "arm_named_container_may_mix_observation_and_advance_records",
+    "T4_candidate": "arm_named_container_may_mix_observation_and_advance_records",
+    "T4_legacy": "arm_named_container_may_mix_observation_and_advance_records",
+    "T5_candidate": "arm_named_container_may_mix_observation_and_advance_records",
+    "T5_candidate_event2": "second_transition_record_in_sequence",
+    "T5_legacy": "arm_named_container_may_mix_observation_and_advance_records",
+    "T6_candidate": "arm_named_container_may_mix_observation_and_advance_records",
+    "T6_legacy": "arm_named_container_may_mix_observation_and_advance_records",
+    "T7_restored_event": "restore_verification_or_post_restore_event_distinguished_by_name"
+   },
    "executed": true,
-   "latent_cleared_entries_total": 8,
-   "latent_retained_entries_total": 3,
-   "legacy_total_cost": 0,
-   "paired_event_candidate_calls": 20,
-   "paired_event_legacy_calls": 0,
+   "latent_cleared_entries_total": 0,
+   "latent_retained_entries_total": 0,
+   "legacy_arm_total_cost": null,
+   "paired_candidate_legacy_event_schema": false,
+   "paired_event_candidate_calls": null,
+   "paired_event_legacy_calls": null,
    "recorded_source_sha256": "6b4306a8b3297bad335e204a4c8f136bee9ee592dd06345f3fd7b542bfcfec18",
+   "schema_note": "heterogeneous unpaired schema; event records mix advance/observation/restore; total_calls/executed fields are authoritative; candidate-only cost/status totals are intentionally not derived",
    "source_result_sha256": "ebbf98581bab8aa1d4a98aafb6f2a4a6eb67a2311705e44cfa406af3c50bbc1f",
    "total_calls_field": 21
   },
   "clr1_lifecycle2": {
-   "accounting_note": "unpaired candidate/legacy event schema; total_calls_field is authoritative, paired_event counts are raw candidate event records only",
+   "accounting_note": "heterogeneous unpaired schema; total_calls_field is authoritative; event records mix transition/observation/restore and are not used as candidate-only cost/status oracle",
    "activation_true_entries": 0,
    "activation_true_entries_with_delta_key": 0,
-   "all_candidate_commit": true,
+   "all_candidate_commit": null,
    "calls_attempted": 2,
    "calls_attempted_field": 2,
    "calls_with_material_table_lookups": 0,
-   "candidate_statuses": [
-    "COMMIT",
-    "COMMIT"
-   ],
-   "candidate_total_charged_cost": 35996,
+   "candidate_arm_cost_not_derived_for_unpaired_schema": true,
+   "candidate_arm_total_charged_cost": null,
    "checks": {
     "age_before_derive_confirmed": true,
     "all_static_predictions_verified": true,
     "material2_erased_as_HOLE": true
    },
-   "checks_all_true_if_present": true,
+   "checks_all_true_if_present_strict": true,
    "checks_present": true,
    "composition_commit_count": 0,
    "composition_commits": [],
-   "distinct_delta_field_count": 95,
-   "distinct_delta_fields": [
-    [
-     0,
-     1
-    ],
-    [
-     0,
-     4
-    ],
-    [
-     0,
-     9
-    ],
-    [
-     0,
-     10
-    ],
-    [
-     0,
-     11
-    ],
-    [
-     0,
-     12
-    ],
-    [
-     0,
-     13
-    ],
-    [
-     0,
-     14
-    ],
-    [
-     0,
-     15
-    ],
-    [
-     0,
-     16
-    ],
-    [
-     0,
-     17
-    ],
-    [
-     0,
-     18
-    ],
-    [
-     0,
-     19
-    ],
-    [
-     0,
-     20
-    ],
-    [
-     0,
-     21
-    ],
-    [
-     0,
-     22
-    ],
-    [
-     0,
-     23
-    ],
-    [
-     0,
-     24
-    ],
-    [
-     0,
-     25
-    ],
-    [
-     0,
-     26
-    ],
-    [
-     0,
-     27
-    ],
-    [
-     0,
-     28
-    ],
-    [
-     0,
-     29
-    ],
-    [
-     0,
-     30
-    ],
-    [
-     0,
-     31
-    ],
-    [
-     0,
-     32
-    ],
-    [
-     0,
-     33
-    ],
-    [
-     0,
-     34
-    ],
-    [
-     0,
-     35
-    ],
-    [
-     0,
-     36
-    ],
-    [
-     0,
-     37
-    ],
-    [
-     0,
-     38
-    ],
-    [
-     0,
-     39
-    ],
-    [
-     0,
-     40
-    ],
-    [
-     0,
-     41
-    ],
-    [
-     0,
-     42
-    ],
-    [
-     0,
-     43
-    ],
-    [
-     0,
-     44
-    ],
-    [
-     0,
-     45
-    ],
-    [
-     0,
-     46
-    ],
-    [
-     0,
-     47
-    ],
-    [
-     0,
-     48
-    ],
-    [
-     0,
-     49
-    ],
-    [
-     0,
-     50
-    ],
-    [
-     0,
-     51
-    ],
-    [
-     0,
-     52
-    ],
-    [
-     0,
-     53
-    ],
-    [
-     0,
-     54
-    ],
-    [
-     0,
-     55
-    ],
-    [
-     0,
-     56
-    ],
-    [
-     0,
-     57
-    ],
-    [
-     0,
-     58
-    ],
-    [
-     0,
-     59
-    ],
-    [
-     0,
-     60
-    ],
-    [
-     0,
-     61
-    ],
-    [
-     0,
-     62
-    ],
-    [
-     0,
-     63
-    ],
-    [
-     0,
-     64
-    ],
-    [
-     0,
-     65
-    ],
-    [
-     0,
-     66
-    ],
-    [
-     0,
-     67
-    ],
-    [
-     0,
-     68
-    ],
-    [
-     0,
-     69
-    ],
-    [
-     0,
-     70
-    ],
-    [
-     0,
-     71
-    ],
-    [
-     0,
-     72
-    ],
-    [
-     0,
-     73
-    ],
-    [
-     0,
-     74
-    ],
-    [
-     0,
-     75
-    ],
-    [
-     0,
-     76
-    ],
-    [
-     0,
-     77
-    ],
-    [
-     0,
-     78
-    ],
-    [
-     0,
-     79
-    ],
-    [
-     0,
-     80
-    ],
-    [
-     0,
-     81
-    ],
-    [
-     0,
-     82
-    ],
-    [
-     0,
-     83
-    ],
-    [
-     0,
-     84
-    ],
-    [
-     0,
-     85
-    ],
-    [
-     0,
-     86
-    ],
-    [
-     0,
-     87
-    ],
-    [
-     0,
-     88
-    ],
-    [
-     0,
-     89
-    ],
-    [
-     0,
-     90
-    ],
-    [
-     0,
-     91
-    ],
-    [
-     0,
-     92
-    ],
-    [
-     0,
-     93
-    ],
-    [
-     0,
-     94
-    ],
-    [
-     0,
-     95
-    ],
-    [
-     0,
-     96
-    ],
-    [
-     0,
-     97
-    ],
-    [
-     0,
-     98
-    ],
-    [
-     0,
-     99
-    ],
-    [
-     0,
-     100
-    ],
-    [
-     0,
-     101
-    ]
-   ],
-   "distinct_material_delta_field_count_9_to_101": 93,
-   "distinct_material_delta_fields_9_to_101": [
-    [
-     0,
-     9
-    ],
-    [
-     0,
-     10
-    ],
-    [
-     0,
-     11
-    ],
-    [
-     0,
-     12
-    ],
-    [
-     0,
-     13
-    ],
-    [
-     0,
-     14
-    ],
-    [
-     0,
-     15
-    ],
-    [
-     0,
-     16
-    ],
-    [
-     0,
-     17
-    ],
-    [
-     0,
-     18
-    ],
-    [
-     0,
-     19
-    ],
-    [
-     0,
-     20
-    ],
-    [
-     0,
-     21
-    ],
-    [
-     0,
-     22
-    ],
-    [
-     0,
-     23
-    ],
-    [
-     0,
-     24
-    ],
-    [
-     0,
-     25
-    ],
-    [
-     0,
-     26
-    ],
-    [
-     0,
-     27
-    ],
-    [
-     0,
-     28
-    ],
-    [
-     0,
-     29
-    ],
-    [
-     0,
-     30
-    ],
-    [
-     0,
-     31
-    ],
-    [
-     0,
-     32
-    ],
-    [
-     0,
-     33
-    ],
-    [
-     0,
-     34
-    ],
-    [
-     0,
-     35
-    ],
-    [
-     0,
-     36
-    ],
-    [
-     0,
-     37
-    ],
-    [
-     0,
-     38
-    ],
-    [
-     0,
-     39
-    ],
-    [
-     0,
-     40
-    ],
-    [
-     0,
-     41
-    ],
-    [
-     0,
-     42
-    ],
-    [
-     0,
-     43
-    ],
-    [
-     0,
-     44
-    ],
-    [
-     0,
-     45
-    ],
-    [
-     0,
-     46
-    ],
-    [
-     0,
-     47
-    ],
-    [
-     0,
-     48
-    ],
-    [
-     0,
-     49
-    ],
-    [
-     0,
-     50
-    ],
-    [
-     0,
-     51
-    ],
-    [
-     0,
-     52
-    ],
-    [
-     0,
-     53
-    ],
-    [
-     0,
-     54
-    ],
-    [
-     0,
-     55
-    ],
-    [
-     0,
-     56
-    ],
-    [
-     0,
-     57
-    ],
-    [
-     0,
-     58
-    ],
-    [
-     0,
-     59
-    ],
-    [
-     0,
-     60
-    ],
-    [
-     0,
-     61
-    ],
-    [
-     0,
-     62
-    ],
-    [
-     0,
-     63
-    ],
-    [
-     0,
-     64
-    ],
-    [
-     0,
-     65
-    ],
-    [
-     0,
-     66
-    ],
-    [
-     0,
-     67
-    ],
-    [
-     0,
-     68
-    ],
-    [
-     0,
-     69
-    ],
-    [
-     0,
-     70
-    ],
-    [
-     0,
-     71
-    ],
-    [
-     0,
-     72
-    ],
-    [
-     0,
-     73
-    ],
-    [
-     0,
-     74
-    ],
-    [
-     0,
-     75
-    ],
-    [
-     0,
-     76
-    ],
-    [
-     0,
-     77
-    ],
-    [
-     0,
-     78
-    ],
-    [
-     0,
-     79
-    ],
-    [
-     0,
-     80
-    ],
-    [
-     0,
-     81
-    ],
-    [
-     0,
-     82
-    ],
-    [
-     0,
-     83
-    ],
-    [
-     0,
-     84
-    ],
-    [
-     0,
-     85
-    ],
-    [
-     0,
-     86
-    ],
-    [
-     0,
-     87
-    ],
-    [
-     0,
-     88
-    ],
-    [
-     0,
-     89
-    ],
-    [
-     0,
-     90
-    ],
-    [
-     0,
-     91
-    ],
-    [
-     0,
-     92
-    ],
-    [
-     0,
-     93
-    ],
-    [
-     0,
-     94
-    ],
-    [
-     0,
-     95
-    ],
-    [
-     0,
-     96
-    ],
-    [
-     0,
-     97
-    ],
-    [
-     0,
-     98
-    ],
-    [
-     0,
-     99
-    ],
-    [
-     0,
-     100
-    ],
-    [
-     0,
-     101
-    ]
-   ],
+   "derived_transition_record_count_not_authoritative": 2,
+   "distinct_delta_field_count": 0,
+   "distinct_delta_fields": [],
+   "distinct_material_delta_field_count_9_to_100": 0,
+   "distinct_material_delta_fields_9_to_100": [],
    "event_count": 2,
+   "event_names": [
+    "candidate",
+    "legacy"
+   ],
+   "event_roles": {
+    "candidate": "other_unpaired_record",
+    "legacy": "other_unpaired_record"
+   },
    "executed": true,
    "latent_cleared_entries_total": 0,
    "latent_retained_entries_total": 0,
-   "legacy_total_cost": 0,
-   "paired_event_candidate_calls": 2,
-   "paired_event_legacy_calls": 0,
+   "legacy_arm_total_cost": null,
+   "paired_candidate_legacy_event_schema": false,
+   "paired_event_candidate_calls": null,
+   "paired_event_legacy_calls": null,
    "recorded_source_sha256": "6b4306a8b3297bad335e204a4c8f136bee9ee592dd06345f3fd7b542bfcfec18",
+   "schema_note": "heterogeneous unpaired schema; event records mix advance/observation/restore; total_calls/executed fields are authoritative; candidate-only cost/status totals are intentionally not derived",
    "source_result_sha256": "79509a7333221ce6d9e9376adfefb5902a54654eee55367ad3c37da00bf3f54b",
    "total_calls_field": 2
   },
@@ -1752,17 +270,8 @@
    "calls_attempted": 16,
    "calls_attempted_field": 16,
    "calls_with_material_table_lookups": 5,
-   "candidate_statuses": [
-    "COMMIT",
-    "COMMIT",
-    "COMMIT",
-    "COMMIT",
-    "COMMIT",
-    "COMMIT",
-    "COMMIT",
-    "COMMIT"
-   ],
-   "candidate_total_charged_cost": 198892,
+   "candidate_arm_cost_not_derived_for_unpaired_schema": false,
+   "candidate_arm_total_charged_cost": 198892,
    "checks": {
     "before_identity_all": true,
     "material_table_composition_new_value": true,
@@ -1776,7 +285,7 @@
     "table_write_changes_next_composition": true,
     "unified_content_window_rule": true
    },
-   "checks_all_true_if_present": true,
+   "checks_all_true_if_present_strict": true,
    "checks_present": true,
    "composition_commit_count": 5,
    "composition_commits": [
@@ -1846,6 +355,7 @@
      ]
     }
    ],
+   "derived_transition_record_count_not_authoritative": 16,
    "distinct_delta_field_count": 5,
    "distinct_delta_fields": [
     [
@@ -1869,8 +379,8 @@
      2
     ]
    ],
-   "distinct_material_delta_field_count_9_to_101": 2,
-   "distinct_material_delta_fields_9_to_101": [
+   "distinct_material_delta_field_count_9_to_100": 2,
+   "distinct_material_delta_fields_9_to_100": [
     [
      0,
      9
@@ -1881,13 +391,33 @@
     ]
    ],
    "event_count": 7,
+   "event_names": [
+    "S_no_conflict_control",
+    "S_nonmaterial_conflict_control",
+    "S_table_control_slot1",
+    "S_table_new_value",
+    "S_table_set02_index1",
+    "S_table_update_chain",
+    "S_unified_content_rule"
+   ],
+   "event_roles": {
+    "S_no_conflict_control": "other_unpaired_record",
+    "S_nonmaterial_conflict_control": "other_unpaired_record",
+    "S_table_control_slot1": "other_unpaired_record",
+    "S_table_new_value": "other_unpaired_record",
+    "S_table_set02_index1": "other_unpaired_record",
+    "S_table_update_chain": "other_unpaired_record",
+    "S_unified_content_rule": "other_unpaired_record"
+   },
    "executed": true,
    "latent_cleared_entries_total": 0,
    "latent_retained_entries_total": 0,
-   "legacy_total_cost": 198852,
+   "legacy_arm_total_cost": 198852,
+   "paired_candidate_legacy_event_schema": true,
    "paired_event_candidate_calls": 8,
    "paired_event_legacy_calls": 8,
    "recorded_source_sha256": "6d29d53d905734f4f379a0689808b459194c6fc67f24e670eddce5088fb8d63c",
+   "schema_note": "paired candidate/legacy event schema; candidate/legacy totals are derived per arm",
    "source_result_sha256": "c1ddb0a4e77f6b2051efbbb5745e46f6e1866759280ed35042416923a30359bf",
    "total_calls_field": 16
   },
@@ -1899,15 +429,10 @@
    "calls_attempted": 8,
    "calls_attempted_field": 8,
    "calls_with_material_table_lookups": 1,
-   "candidate_statuses": [
-    "COMMIT",
-    "COMMIT",
-    "COMMIT",
-    "COMMIT"
-   ],
-   "candidate_total_charged_cost": 162844,
+   "candidate_arm_cost_not_derived_for_unpaired_schema": false,
+   "candidate_arm_total_charged_cost": 162844,
    "checks": null,
-   "checks_all_true_if_present": null,
+   "checks_all_true_if_present_strict": null,
    "checks_present": false,
    "composition_commit_count": 1,
    "composition_commits": [
@@ -1925,6 +450,7 @@
      ]
     }
    ],
+   "derived_transition_record_count_not_authoritative": 8,
    "distinct_delta_field_count": 2,
    "distinct_delta_fields": [
     [
@@ -1936,21 +462,31 @@
      2
     ]
    ],
-   "distinct_material_delta_field_count_9_to_101": 1,
-   "distinct_material_delta_fields_9_to_101": [
+   "distinct_material_delta_field_count_9_to_100": 1,
+   "distinct_material_delta_fields_9_to_100": [
     [
      0,
      11
     ]
    ],
    "event_count": 2,
+   "event_names": [
+    "S_endogenous_cond_chain",
+    "S_endogenous_no_table_write"
+   ],
+   "event_roles": {
+    "S_endogenous_cond_chain": "other_unpaired_record",
+    "S_endogenous_no_table_write": "other_unpaired_record"
+   },
    "executed": true,
    "latent_cleared_entries_total": 3,
    "latent_retained_entries_total": 0,
-   "legacy_total_cost": 161684,
+   "legacy_arm_total_cost": 161684,
+   "paired_candidate_legacy_event_schema": true,
    "paired_event_candidate_calls": 4,
    "paired_event_legacy_calls": 4,
    "recorded_source_sha256": "1802885ae7852492173330d3d039b6ac8072274417b3a0c2356510bd50d5f9e3",
+   "schema_note": "paired candidate/legacy event schema; candidate/legacy totals are derived per arm",
    "source_result_sha256": "a77fab973f0756eb2f4dac41fb09b7d18a5e9d69260bf55f11c7f939148ac4e9",
    "total_calls_field": 8
   },
@@ -1962,13 +498,8 @@
    "calls_attempted": 8,
    "calls_attempted_field": 8,
    "calls_with_material_table_lookups": 1,
-   "candidate_statuses": [
-    "COMMIT",
-    "COMMIT",
-    "COMMIT",
-    "COMMIT"
-   ],
-   "candidate_total_charged_cost": 149461,
+   "candidate_arm_cost_not_derived_for_unpaired_schema": false,
+   "candidate_arm_total_charged_cost": 149461,
    "checks": {
     "all_events_match_prereg": true,
     "all_status_commit": true,
@@ -1977,7 +508,7 @@
     "latent_retention_path": true,
     "no_host_F": true
    },
-   "checks_all_true_if_present": true,
+   "checks_all_true_if_present_strict": true,
    "checks_present": true,
    "composition_commit_count": 1,
    "composition_commits": [
@@ -1995,6 +526,7 @@
      ]
     }
    ],
+   "derived_transition_record_count_not_authoritative": 8,
    "distinct_delta_field_count": 4,
    "distinct_delta_fields": [
     [
@@ -2014,8 +546,8 @@
      2
     ]
    ],
-   "distinct_material_delta_field_count_9_to_101": 2,
-   "distinct_material_delta_fields_9_to_101": [
+   "distinct_material_delta_field_count_9_to_100": 2,
+   "distinct_material_delta_fields_9_to_100": [
     [
      0,
      9
@@ -2026,13 +558,25 @@
     ]
    ],
    "event_count": 3,
+   "event_names": [
+    "S_uh2_latent_retain",
+    "S_uh2_rule_chain",
+    "S_uh2_table_history_trigger"
+   ],
+   "event_roles": {
+    "S_uh2_latent_retain": "other_unpaired_record",
+    "S_uh2_rule_chain": "other_unpaired_record",
+    "S_uh2_table_history_trigger": "other_unpaired_record"
+   },
    "executed": true,
    "latent_cleared_entries_total": 5,
    "latent_retained_entries_total": 1,
-   "legacy_total_cost": 148321,
+   "legacy_arm_total_cost": 148321,
+   "paired_candidate_legacy_event_schema": true,
    "paired_event_candidate_calls": 4,
    "paired_event_legacy_calls": 4,
    "recorded_source_sha256": "1802885ae7852492173330d3d039b6ac8072274417b3a0c2356510bd50d5f9e3",
+   "schema_note": "paired candidate/legacy event schema; candidate/legacy totals are derived per arm",
    "source_result_sha256": "837a4ef760865cd6a9385e01a1e8b3efc3dbbf5cfd6e586fa0457758e0e58381",
    "total_calls_field": 8
   },
@@ -2044,17 +588,14 @@
    "calls_attempted": 6,
    "calls_attempted_field": 6,
    "calls_with_material_table_lookups": 0,
-   "candidate_statuses": [
-    "COMMIT",
-    "COMMIT",
-    "COMMIT"
-   ],
-   "candidate_total_charged_cost": 86404,
+   "candidate_arm_cost_not_derived_for_unpaired_schema": false,
+   "candidate_arm_total_charged_cost": 86404,
    "checks": null,
-   "checks_all_true_if_present": null,
+   "checks_all_true_if_present_strict": null,
    "checks_present": false,
    "composition_commit_count": 0,
    "composition_commits": [],
+   "derived_transition_record_count_not_authoritative": 6,
    "distinct_delta_field_count": 29,
    "distinct_delta_fields": [
     [
@@ -2174,8 +715,8 @@
      56
     ]
    ],
-   "distinct_material_delta_field_count_9_to_101": 29,
-   "distinct_material_delta_fields_9_to_101": [
+   "distinct_material_delta_field_count_9_to_100": 29,
+   "distinct_material_delta_fields_9_to_100": [
     [
      0,
      9
@@ -2294,13 +835,25 @@
     ]
    ],
    "event_count": 3,
+   "event_names": [
+    "S_wide_absent_control",
+    "S_wide_ascii_A",
+    "S_wide_unicode_ming"
+   ],
+   "event_roles": {
+    "S_wide_absent_control": "other_unpaired_record",
+    "S_wide_ascii_A": "other_unpaired_record",
+    "S_wide_unicode_ming": "other_unpaired_record"
+   },
    "executed": true,
    "latent_cleared_entries_total": 17,
    "latent_retained_entries_total": 29,
-   "legacy_total_cost": 85570,
+   "legacy_arm_total_cost": 85570,
+   "paired_candidate_legacy_event_schema": true,
    "paired_event_candidate_calls": 3,
    "paired_event_legacy_calls": 3,
    "recorded_source_sha256": "1802885ae7852492173330d3d039b6ac8072274417b3a0c2356510bd50d5f9e3",
+   "schema_note": "paired candidate/legacy event schema; candidate/legacy totals are derived per arm",
    "source_result_sha256": "c60295eb9dca0259b551db91afb7aca5d3cd33e71159835cd3f0f0092956c831",
    "total_calls_field": 6
   },
@@ -2312,16 +865,8 @@
    "calls_attempted": 14,
    "calls_attempted_field": 14,
    "calls_with_material_table_lookups": 0,
-   "candidate_statuses": [
-    "COMMIT",
-    "COMMIT",
-    "COMMIT",
-    "COMMIT",
-    "COMMIT",
-    "COMMIT",
-    "COMMIT"
-   ],
-   "candidate_total_charged_cost": 269518,
+   "candidate_arm_cost_not_derived_for_unpaired_schema": false,
+   "candidate_arm_total_charged_cost": 269518,
    "checks": {
     "before_identity_all": true,
     "dependency_partition_matches_prereg": true,
@@ -2334,10 +879,11 @@
     "recombination_joint_new_rule": true,
     "unified_resource_accounting": true
    },
-   "checks_all_true_if_present": true,
+   "checks_all_true_if_present_strict": true,
    "checks_present": true,
    "composition_commit_count": 0,
    "composition_commits": [],
+   "derived_transition_record_count_not_authoritative": 14,
    "distinct_delta_field_count": 5,
    "distinct_delta_fields": [
     [
@@ -2361,8 +907,8 @@
      2
     ]
    ],
-   "distinct_material_delta_field_count_9_to_101": 2,
-   "distinct_material_delta_fields_9_to_101": [
+   "distinct_material_delta_field_count_9_to_100": 2,
+   "distinct_material_delta_fields_9_to_100": [
     [
      0,
      9
@@ -2373,13 +919,27 @@
     ]
    ],
    "event_count": 4,
+   "event_names": [
+    "S_no_conflict_control",
+    "S_recombine_both",
+    "S_recombine_onlyB",
+    "S_recombine_onlyC"
+   ],
+   "event_roles": {
+    "S_no_conflict_control": "other_unpaired_record",
+    "S_recombine_both": "other_unpaired_record",
+    "S_recombine_onlyB": "other_unpaired_record",
+    "S_recombine_onlyC": "other_unpaired_record"
+   },
    "executed": true,
    "latent_cleared_entries_total": 0,
    "latent_retained_entries_total": 0,
-   "legacy_total_cost": 204997,
+   "legacy_arm_total_cost": 204997,
+   "paired_candidate_legacy_event_schema": true,
    "paired_event_candidate_calls": 7,
    "paired_event_legacy_calls": 7,
    "recorded_source_sha256": "01d88beb59a78fd12dd93ffbad0b45acbd4b62c84df9861de0c49e2e40f19a97",
+   "schema_note": "paired candidate/legacy event schema; candidate/legacy totals are derived per arm",
    "source_result_sha256": "cec11080eb1fb34018c5c7f411a934ccafefe26e0e7927e4c80e51ab15775d94",
    "total_calls_field": 14
   }
@@ -2552,7 +1112,7 @@
    "grade": "FACT_FINITE_PLUS_STATIC_LAW",
    "id": "C1_content_carrier_and_widechar_input",
    "statement": "Frozen widened input law maps external tokens into the same 48-trit material content carrier; actual widechar6 shows 3 candidate / 3 legacy calls, all COMMIT, absent no delta, A and Ming delta lists occur with distinct relation changes.",
-   "supports": "wide-character content and minimal-cell content share one content carrier; input choice changes material state before relation processing."
+   "supports": "wide-character input and minimal-cell content share one content carrier; input choice changes material state before relation processing."
   },
   {
    "boundary": "Finite prepared seeds; 27-op algebra is prior/finite mathematical analysis; no general all-state theorem.",
@@ -2565,8 +1125,8 @@
    "boundary": "Does not show activation is sufficient for productive organization or that earlier negative UH1 causes are exhaustive.",
    "grade": "FACT_FINITE",
    "id": "C3_native_delta_activation_requires_window_expansion",
-   "statement": "UH-2 effective reads add the aligned 4-cell window of each material write target; actual UH2 runs show activation entries whose trigger keys occur in that call's delta list, including the continuous chain step2 [0,11] 0->2.",
-   "supports": "material target window expansion is an enabling engineering condition for native delta-triggered activation in the actual fixtures."
+   "statement": "UH-2 effective reads add the aligned 4-cell window of each material write target; actual UH2 runs show activation entries whose trigger keys occur in that call's delta list, including the continuous chain step2 [0,11] 0->2. This is enabling in the tested witnesses, not shown as a universal necessity.",
+   "supports": "material target window expansion is an enabling engineering condition for native delta-triggered activation in the actual tested fixtures."
   },
   {
    "boundary": "No general uselessness, no future unreachability claim, no full-state equivalence, no new run authorized.",
@@ -2586,8 +1146,8 @@
    "boundary": "Only these fixed calls/seeds; no claim of general resource closure or of fitness advantage.",
    "grade": "FACT_FINITE",
    "id": "C6_resource_closure_in_tested_runs",
-   "statement": "Every candidate call in the referenced finite runs is COMMIT with charged_cost recorded; widechar candidate total 86404 vs legacy 85570; continuous candidate total 162844 vs legacy 161684; fixed8 candidate total computed from archive.",
-   "supports": "tested finite calls stay within resource accounting; history/compare/composition costs are explicitly charged."
+   "statement": "Every candidate call in the three UH-2 runs is COMMIT with charged_cost recorded; widechar candidate total 86404 vs legacy 85570; continuous candidate total 162844 vs legacy 161684; fixed8 candidate total 149461 vs legacy 148321. This scope is verified for UH-2 calls, not asserted as uniform across all upstream experiment schemas.",
+   "supports": "tested finite UH-2 calls stay within resource accounting; history/compare/composition costs are explicitly charged."
   },
   {
    "boundary": "Synthesis cannot substitute for original-blank natural-generation validation.",
@@ -2597,6 +1157,7 @@
    "supports": "GAP-13/U10 remains OPEN; 9b/10 not passed."
   }
  ],
+ "material_domain_note": "state.py M=9, BORN=101; material fields are 9..100 inclusive (92 per slot), birth-time field 101 is non-material.",
  "normalization_correction": {
   "audit": "AUD-430-434",
   "finding_correction": "The prior finding text said 'full static next prediction are unchanged', which is contradicted by static_next_prediction_equal=false for both seeds. Correct statement: immediate processing projection is equal under normalization; full archived prediction summary is not equal because history bookkeeping fields latent_retained (both seeds) and latent_cleared (Ming) differ. No future-effective equivalence is claimed.",
@@ -2679,7 +1240,7 @@
    }
   }
  },
- "schema": "u1r-uh2-unified-combination-synthesis-v1",
+ "schema": "u1r-uh2-unified-combination-synthesis-v2-aud437-438",
  "source_files": {
   "cb1_16": {
    "path": "artifacts/U1_R_UNIFIED/base_composition_v1/validation_16_result.json",
@@ -2863,8 +1424,8 @@
     2
    ]
   ],
-  "distinct_material_delta_field_count_9_to_101": 30,
-  "distinct_material_delta_fields_9_to_101_across_uh2": [
+  "distinct_material_delta_field_count_9_to_100": 30,
+  "distinct_material_delta_fields_9_to_100_across_uh2": [
    [
     0,
     9

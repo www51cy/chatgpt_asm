@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-24 A · Q-GAP13-5 CB-1 v3 补处理 AUD-216—219 与 AUD-220—224 裁定（零执行）。** [裁决](decisions/A_CB1_V3_AUD216_224_REVISION.md) · [CB-1结果](artifacts/U1_R_UNIFIED/base_composition_v1/RESULT.md) · [源码](bases/U1-R/src/u1r/base_composition_v1.py) · [预注册v3](artifacts/U1_R_UNIFIED/base_composition_v1/candidate_prereg.json) · [MAP](PROJECT_MAP.md)。接受81律数学与计数口径（27二元/9完整）；CB-1 v2仍HOLD，本轮同候选源码升级v3（SHA e037987a…，checkpoint U1-R-G1-CB1/v3，prereg schema v3）处理AUD216—219：HOLE=3非Z3，含非0/1/2的材料冲突不可组合并整条拒绝写者，事件分列nonmaterial/nonternary；attempted vs committed参与/合成分账，Q_REJECT保留attempted、COMMIT才有committed；onlyA/B单窗口负控脚本断言仅3程序格差异且标工程反事实；CREDIT_REJECT只扣base+fixed；历史压缩/非结合/局部必要不推出全局必要/结合性非必要/不选V半格均写入。6合法种子零转移构造/checkpoint通过；候选/旧/自然转移0，旧F/下游消费/完整成本/D准入未验；MAP v0.5 snapshot=70714ba9无节点边改动，GAP13 OPEN/S01 IN_PROGRESS；冻结基座/入口/GRANT/旧证据不变，阶段9b/10未通过。
+
+
 **2026-12-24 A · Q-GAP13-5 CB-1 三元组合有限代数审计与 HOLD 维持（零转移）。** [裁决](decisions/A_CB1_ALGEBRA_AUDIT_AND_HOLD.md) · [代数结果](artifacts/U1_R_UNIFIED/base_composition_v1/composition_algebra_result.json) · [CB-1结果](artifacts/U1_R_UNIFIED/base_composition_v1/RESULT.md) · [MAP](PROJECT_MAP.md)。独立逐条裁定AUD209—215：AUD208保持修复；AUD210非结合、AUD211互补需onlyA/B及下游、AUD212材料域、AUD213语义分账、AUD214成本口径、AUD215预注册仍缺旧F/下游/执行器；CB-1 v2维持HOLD，不批准执行、不增CB-2。有限枚举81个三态集合律：Z3 sum非结合((1⋆1)⋆2=0≠1⋆(1⋆2)=1)；二元交换幂等结合27个，n元一致后9个=6全序半格(无novel)+3 V半格(选bottom才有novel pair)；Z3非唯一/结合，不得作递归或机器内生规律声张。候选/legacy/自然转移0；旧F/下游消费/完整成本/D准入未验。MAP v0.5 snapshot=4548107c无节点边变动，GAP13 OPEN/S01 IN_PROGRESS；冻结基座/入口/GRANT/旧证据不变，阶段9b/10未通过。
 
 

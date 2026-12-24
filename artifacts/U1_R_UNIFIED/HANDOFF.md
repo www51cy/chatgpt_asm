@@ -422,3 +422,7 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-24 A · Q-GAP13-5 CB-1 有限代数审计与 HOLD 维持
 
 [裁决](../../decisions/A_CB1_ALGEBRA_AUDIT_AND_HOLD.md)、[代数结果](../../artifacts/U1_R_UNIFIED/base_composition_v1/composition_algebra_result.json)、[CSV](../../artifacts/U1_R_UNIFIED/base_composition_v1/composition_laws.csv)、[CB-1结果](../../artifacts/U1_R_UNIFIED/base_composition_v1/RESULT.md)、[MAP](../../PROJECT_MAP.md)。逐条复核AUD209—215，CB-1 v2维持HOLD不执行不增CB-2：AUD208通过；AUD210非结合；AUD211 onlyA=1/onlyB=2负控仍静态无下游；AUD212材料域限制仅必要边界；AUD213语义分账statis；AUD214抽象成本未D04；AUD215预注册仍缺旧F/下游/执行器。实际有限枚举81三态集合律：Z3非结合；二元结合27个，n元一致9个=6全序半格(no novel)+3 V半格(bottom选择，1 novel pair)，故Z3非由3值唯一推导，不得作递归/任意分组/机器内生规律。零转移，代数审计仅有限数学；MAP v0.5 snapshot=4548107c无节点边变化，GAP13 OPEN，冻结基座/入口/GRANT/旧证据不变，阶段9b/10未通过。
+
+## 2026-12-24 A · Q-GAP13-5 CB-1 v3 AUD-216—224修订
+
+[裁决](../../decisions/A_CB1_V3_AUD216_224_REVISION.md)、[CB-1结果](../../artifacts/U1_R_UNIFIED/base_composition_v1/RESULT.md)、[源码](../../bases/U1-R/src/u1r/base_composition_v1.py)、[预注册](../../artifacts/U1_R_UNIFIED/base_composition_v1/candidate_prereg.json)、[MAP](../../PROJECT_MAP.md)。接受81律数学与计数（27二元律/9完整律）；CB-1维持HOLD，同候选源码v3 SHAe037987a…/checkpoint U1-R-G1-CB1/v3/prereg v3：AUD216 HOLE3非Z3，仅0/1/2材料冲突可组合，含非三元/材料冲突整条拒绝写者并分列事件；AUD217局部必要≠全局功能；AUD218 onlyA/B经脚本断言仅单actor窗口48的3非等格差异，工程反事实；AUD219 attempted/committed参与与合成分账，Q_REJECT保留attempted/committed空，CREDIT_REJECT只扣base+fixed；AUD222结合性非必要不选V半格/CB2；AUD223历史压缩不可恢复重复/顺序；6合法种子零转移checkpoint roundtrip，未执行旧/新/自然。MAP v0.5 snapshot=70714ba9无节点边改动，GAP13 OPEN，冻结基座/入口/GRANT/旧证据不变，阶段9b/10未通过。

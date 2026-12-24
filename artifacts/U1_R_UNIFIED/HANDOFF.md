@@ -502,3 +502,7 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-24 A · Q-GAP13-5 Φ数学推导与AUD-318—324处置
 
 [裁决](../../decisions/A_PHI_MATHEMATICAL_DERIVATION.md)、[UH-1结果](../../artifacts/U1_R_UNIFIED/unified_history_v1/RESULT.md)、[状态](../../artifacts/U1_R_UNIFIED/unified_history_v1/UH1_RESEARCH_STATUS.json)、[MAP](../../PROJECT_MAP.md)。接受AUD318-324；纠正UT-1为UH-1，UH1 RESULT顶部HELD横幅。AUD320撤回同一P三角色必要条件（仅充分见证）；AUD321单物理可多合法路径、禁宿主预装目标模块；停局部审计循环。数学推导定义有效历史商与K_Φ(X)，共同约束统一材料来源/历史有效/组合新产物/规则可加工Q\R0/依赖闭合/容量资源闭合；提出有限基底Σ+有界模式项+统一组合算子∘候选模式，下一需具体Φ源码/预注册与D+用户授权实算；零新机器转移，不改冻结/旧入口/GRANT/旧证据；MAP无节点边变化，阶段9b/10未通过。
+
+## 2026-12-24 A · Q-GAP13-5 部分赋值修订代数实际计算（AUD-325—331）
+
+[裁决](../../decisions/A_PARTIAL_ASSIGNMENT_COMBINATION_ALGEBRA.md)、[脚本](../../artifacts/U1_R_UNIFIED/common_basis_algebra/derive_partial_assignment_algebra.py)、[结果](../../artifacts/U1_R_UNIFIED/common_basis_algebra/partial_assignment_algebra_result.json)、[MAP](../../PROJECT_MAP.md)。实际零转移数学枚举：27种三元保持单值交换幂等律中9结合/3结合新生/18非结合/19新生；提出部分赋值修订代数（有限P,Σ；状态全映射/贡献部分映射；异位独立修订，同位冲突由普通材料上下文表解决；US1旧[2,2,0,0]+两贡献→[0,2,0,1]；UB1同{0,1}上下文[1,0,0,0]→1 vs[2,1,0,0]→2；历史=未消费有效映射差异；规则=完整/部分赋值模式）。修正总行为等价与K≠积累；下一须实现有限容量版本化候选+同配置预注册再D+用户授权。零执行、不改冻结/旧入口/GRANT/旧证据；MAP无节点边变化，阶段9b/10未通过。

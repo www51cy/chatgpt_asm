@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-24 A · Q-GAP13-5 基础组合代数实际计算：部分赋值修订代数与Φ修正（AUD-325—331）。** [裁决](decisions/A_PARTIAL_ASSIGNMENT_COMBINATION_ALGEBRA.md) · [计算脚本](artifacts/U1_R_UNIFIED/common_basis_algebra/derive_partial_assignment_algebra.py) · [结果](artifacts/U1_R_UNIFIED/common_basis_algebra/partial_assignment_algebra_result.json) · [MAP](PROJECT_MAP.md)。不写接受报告，实际枚举：27种三元保持单值交换幂等标量律中9结合、3结合且可生新值、18非结合、19可生新值；不能单独涵盖上下文/历史/规则。提出并核验部分赋值修订代数：有限位置P/字母Σ上状态全映射、贡献部分映射；异位贡献独立联合/覆盖（US1旧[2,2,0,0]+两贡献→[0,2,0,1]，与重叠解无关）；同位冲突由状态中普通材料上下文表决定（同{0,1}在[1,0,0,0]→1、[2,1,0,0]→2）；历史=未消费有效映射差异，规则/条件/贡献/产物/历史同一赋值空间的不同模式。修正AUD327：总行为映射等价X≡Y iff ∀w∈I* BΦ(X,w)=BΦ(Y,w)（含FAIL/EOF/资源）；AUD328区分材料/关系/功能身份和生产性贡献，K增长不等于积累；AUD329匹配重写仅候选。下一须将该代数实现为有限容量版本化候选源码+同固定配置预注册，经D+用户授权实算；零机器转移，不改冻结/旧入口/GRANT/旧证据；不建US2/US3/UB2/CB2、不补UR1/UH1；MAP v0.5 DRAFT snapshot=f232d1f0无节点边变化，S01 IN_PROGRESS、GAP13/U10 OPEN，阶段9b/10未通过。
+
+
 **2026-12-24 A · Q-GAP13-5 Φ共同基础规律数学推导（AUD-318—324）与UH-1状态纠正。** [裁决](decisions/A_PHI_MATHEMATICAL_DERIVATION.md) · [UH-1结果](artifacts/U1_R_UNIFIED/unified_history_v1/RESULT.md) · [状态](artifacts/U1_R_UNIFIED/unified_history_v1/UH1_RESEARCH_STATUS.json) · [MAP](PROJECT_MAP.md)。接受AUD318-324：UH1资产保持/暂停PASS，纠正UT-1笔误为UH-1并给UH1 RESULT顶部HELD状态；AUD320撤回同一P三角色为必要条件，仅保留充分见证；AUD321允许单物理下合法路径分化，禁止的是宿主预装目标模块；停止局部缺陷驱动循环。数学推导：有效历史商~与有效关系集合K_Φ(X)；共同约束为统一材料来源/历史有效/组合新产物/规则结构可加工(Q\R0)/依赖闭包/容量资源闭合；候选数学模式=有限基底Σ+有界模式项+统一组合算子∘（输出由输入绑定材料构造，突破R0但不越Q）+Φ匹配消费生产；下一可反驳命题是同固定配置/资源下上述五类能力在Q中共同成立；需具体Φ源码/预注册后经独立D+用户授权实算，若失败记具体反例/有界否定。零新机器源码/转移，不改冻结/旧入口/GRANT/旧证据；不建US2/US3/UB2/CB2、不补UR1/UH1；MAP v0.5 DRAFT snapshot=f232d1f0无节点边变化，S01 IN_PROGRESS、GAP13/U10 OPEN，阶段9b/10未通过。
 
 

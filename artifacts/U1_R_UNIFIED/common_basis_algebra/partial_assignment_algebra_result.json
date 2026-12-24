@@ -1,0 +1,109 @@
+{
+  "all_associative_ops_with_novel": [
+    {
+      "associative": true,
+      "idempotent_commutative_singleton_preserving": true,
+      "novel_pairs": 1,
+      "off_diag": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "associative": true,
+      "idempotent_commutative_singleton_preserving": true,
+      "novel_pairs": 1,
+      "off_diag": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "associative": true,
+      "idempotent_commutative_singleton_preserving": true,
+      "novel_pairs": 1,
+      "off_diag": [
+        2,
+        2,
+        2
+      ]
+    }
+  ],
+  "associative_count": 9,
+  "associative_with_novel_pair_count": 3,
+  "boundaries": [
+    "Finite math enumeration only; no machine transition executed.",
+    "Partial-assignment algebra is a candidate derived structure, not proven unique; pattern matching/rewrite still a candidate hypothesis.",
+    "Fixed 27-table scalar enumeration covers only singleton-preserving commutative idempotent fixed operations; context-dependent mutable tables are outside a fixed scalar op.",
+    "Old U1-R/oldF encoding and natural formation/recursion remain unproven."
+  ],
+  "context-dependent_resolution_example": {
+    "note": "same pair changes result when ordinary context table cell changes",
+    "pair": [
+      0,
+      1
+    ],
+    "results": [
+      1,
+      2
+    ],
+    "states": [
+      [
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        1,
+        0,
+        0
+      ]
+    ]
+  },
+  "derived_model": {
+    "combination": "coordinate-wise revision: disjoint contributions union/override; single contribution preserved; overlapping distinct contributions resolved by a context material table/relation, not a fixed host formula",
+    "history": "effective state is behavior quotient under total future mapping including illegal/EOF/resource; unconsumed differences persist as material candidates",
+    "objects": "finite partial or total maps P->Sigma over bounded P,Sigma plus bounded material context",
+    "resource": "cost includes total material measure (positions+context+counts) and match/override/context lookup/construction, closure required",
+    "rule_formation": "a rule word is a partial->total assembled material map; US-1 disjoint writes assemble [0,2,0,1] without preloaded complete rule"
+  },
+  "disjoint_assembly_example": {
+    "c1": [
+      0,
+      null,
+      null,
+      null
+    ],
+    "c2": [
+      null,
+      null,
+      null,
+      1
+    ],
+    "independent_of_overlap_resolver": true,
+    "old": [
+      2,
+      2,
+      0,
+      0
+    ],
+    "result": [
+      0,
+      2,
+      0,
+      1
+    ]
+  },
+  "existing_laws_csv_rows": 81,
+  "fixed_scalar_commutative_idempotent_singleton_preserving_ops": 27,
+  "nonassociative_count": 18,
+  "novel_pair_ops_count": 19,
+  "partial_contribution_space_4_positions": 256,
+  "partial_state_space_4_positions": 81,
+  "schema": "u1r-common-basis-partial-assignment-algebra-v1",
+  "zero_machine_transitions": true
+}

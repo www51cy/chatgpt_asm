@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-24 A · Q-GAP13-5 UH-2宽字符实验固定6次实际计算PASS_UH2_WIDECHAR_6（有限实测）。** [裁决](decisions/A_UH2_WIDECHAR_6_ACTUAL_RESULT.md) · [实际结果](artifacts/U1_R_UNIFIED/unified_history_v2/widechar_validation_6_result.json) · [最终状态](artifacts/U1_R_UNIFIED/unified_history_v2/UH2_WIDECHAR_EXECUTION_FINAL_STATUS.json) · [D准入](artifacts/U1_R_UNIFIED/unified_history_v2/UH2_WIDECHAR_D_ADMISSION.json) · [用户授权](artifacts/U1_R_UNIFIED/unified_history_v2/USER_AUTHORIZATION_UH2_WIDECHAR_V1.json) · [MAP](PROJECT_MAP.md)。D审计bb7fdb1b/准入ed9aaaed/用户授权8d9946da入库；runner首调前O_EXCL+fsync claim SHA1497873d…后恰一次运行6次：结果SHAc60295eb… PASS_UH2_WIDECHAR_6，6事件全COMMIT/6 distinct、逐字段合预注册；实际费用候选86404/legacy85570(+834)。实际：ABSENT两臂offered0无变化(27352/25896 vs27076/26172)；'A'两臂三关系ALLOC/LOAD/LOAD accepted3改A.R0 2→1、A.CHILD 0→515、slot1 E/S/PARENT(29529/23719 vs29251/23997)；'明'两臂两关系ALLOC/WRITE accepted2改A.CHILD 0→515、A.cell1 1→2、slot1 E/S/PARENT(29523/23725 vs29243/24005)。边界：固定内部最小单元格配置下宽字符内容改变关系组织/加工的实际有限实测；ABSENT vs非ABSENT同时改输入工作和活跃行非单变量，不证下游功能消费/新关系处理能力/共同Φ/自然/9b10；新6与前8/连续8预算均已耗禁重跑；不建UH3/US2/UB2/CB2、不改冻结/旧入口/GRANT/旧证据；独立事后D审计待；MAP无节点边变化，9b/10未通过。
+
+
 **2026-12-24 A · Q-GAP13-5 宽字符预注册AUD-411—415：调查口径更正与独立零转移复算归档。** [裁决](decisions/A_UH2_WIDECHAR_SURVEY_CORRECTION_AND_RECOMPUTE.md) · [复算目录](science/Q-GAP13-5_UH2_CONTINUOUS/widechar_independent_recompute/SUMMARY.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/WIDECHAR_PREREG_AUDIT.md) · [MAP](PROJECT_MAP.md)。接受AUD411-415；AUD413更正实际survey为20 Unicode标量+ABSENT=21且constructor仅预览选定三seed（非全survey）；保持绑定prereg8887fc4b/runner04378f85字节不变。完成D-UH2-WIDECHAR-ZERO-VERIFY-01独立隔离复算PASS_INDEPENDENT_ZERO_TRANSITION_WIDECHAR_RECOMPUTE：17/17身份、prereg重生成逐字节同、6预测COMMIT/信用53248、候选vs legacy输出行同、历史差0/16/13、成本差276/278/280、无claim/result/宽字符D或用户凭证、零转移（patch禁止step_uh2/step/evolve调用）。边界：宽字符继承输入律非新关系能力；ABSENT vs非ABSENT非单变量；未证下游/共同Φ/自然/9b10；下一步独立D正式6次宽字符准入+用户授权后运行；旧预算禁重跑、不建UH3、不改冻结/旧入口/GRANT/旧证据；MAP无节点边变化。
 
 

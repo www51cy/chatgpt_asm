@@ -27,3 +27,10 @@
 - 结果 [continuous_validation_8_result.json](continuous_validation_8_result.json) SHA256 `a77fab973f0756eb2f4dac41fb09b7d18a5e9d69260bf55f11c7f939148ac4e9`：PASS_UH2_CONTINUOUS_8，8/8事件COMMIT、8 distinct after、全部与预注册一致；最终状态 [UH2_CONTINUOUS_EXECUTION_FINAL_STATUS.json](UH2_CONTINUOUS_EXECUTION_FINAL_STATUS.json)。实际总费用候选162,844/对照161,684（+1,160）。
 - 实际主链：step1 C由C.P0历史差(2,2):1→2激活，普通WRITE写表窗A.cell2 0→2（cost40709/12539,cleared[[2,2]]）；step2机器产生的cell2历史差(0,11):0→2激活A/B冲突{1,2}，表字[2,1,2,0]索引2→2写A.cell3 0→2（committed3,cost40717/12531,cleared[[0,11]]）。legacy step2无A/B激活、cell3不变。单逻辑变量C.R0=0对照两拍无变化。
 - 边界：固定内部最小单元格局部内生因果实测；无宽字符参与，不证共同Φ/自然/递归/全旧F/D04；新8次已消耗禁重跑。详见[A裁决](../../../decisions/A_UH2_CONTINUOUS_8_ACTUAL_RESULT.md)。
+
+## 8. 宽字符新6次实际计算结果（PASS_UH2_WIDECHAR_6）
+
+- 独立D准入 `UH2_WIDECHAR_D_ADMISSION.json`（audit bb7fdb1b, admission ed9aaaed）与用户授权 `USER_AUTHORIZATION_UH2_WIDECHAR_V1.json`（8d9946da）；runner首调前自建fsync claim SHA1497873d…后恰运行一次。
+- 结果 [widechar_validation_6_result.json](widechar_validation_6_result.json) SHA c60295eb9dca0259b551db91afb7aca5d3cd33e71159835cd3f0f0092956c831：PASS_UH2_WIDECHAR_6，6/6事件COMMIT、6 distinct、逐字段匹配预注册；最终状态 [UH2_WIDECHAR_EXECUTION_FINAL_STATUS.json](UH2_WIDECHAR_EXECUTION_FINAL_STATUS.json)。
+- 实际：ABSENT两臂offered0无变化（cand27352/credit25896, leg27076/26172）；'A'两臂三关系ALLOC/LOAD/LOAD、accepted3并改R0/CHILD/slot字段（cand29529/23719, leg29251/23997）；'明'两臂两关系ALLOC/WRITE、accepted2并改CHILD/cell1 1→2/slot字段（cand29523/23725, leg29243/24005）。总费用86404/85570(+834)。
+- 边界：固定内部配置宽字符内容改变关系组织与加工的实际实测；ABSENT vs非ABSENT非单变量；不证新关系处理能力/下游消费/共同Φ/自然/9b10；新6次与旧预算均禁重跑。详见[A裁决](../../../decisions/A_UH2_WIDECHAR_6_ACTUAL_RESULT.md)。

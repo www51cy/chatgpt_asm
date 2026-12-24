@@ -570,3 +570,7 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-24 A · Q-GAP13-5 宽字符AUD-411—415更正与独立复算归档
 
 [裁决](../../decisions/A_UH2_WIDECHAR_SURVEY_CORRECTION_AND_RECOMPUTE.md)、[复算摘要](../../science/Q-GAP13-5_UH2_CONTINUOUS/widechar_independent_recompute/SUMMARY.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/WIDECHAR_PREREG_AUDIT.md)、[MAP](../../PROJECT_MAP.md)。接受411-415；更正survey 20 Unicode scalars+ABSENT=21、仅预览选定三seed、不改绑定prereg/runner；完成D-UH2-WIDECHAR-ZERO-VERIFY-01独立隔离复算PASS：17身份/预注册字节一致/6预测COMMIT/历史差0,16,13/成本差276,278,280/无claim-result-凭证/零转移；下一步独立D正式6次准入+用户授权；不改冻结/旧入口/GRANT/旧证据；MAP无节点边变化，9b/10未通过。
+
+## 2026-12-24 A · Q-GAP13-5 UH-2宽字符固定6次实际PASS
+
+[裁决](../../decisions/A_UH2_WIDECHAR_6_ACTUAL_RESULT.md)、[实际结果](../../artifacts/U1_R_UNIFIED/unified_history_v2/widechar_validation_6_result.json)、[最终状态](../../artifacts/U1_R_UNIFIED/unified_history_v2/UH2_WIDECHAR_EXECUTION_FINAL_STATUS.json)、[claim](../../artifacts/U1_R_UNIFIED/unified_history_v2/UH2_WIDECHAR_ONE_SHOT_CLAIM.json)、[D准入](../../artifacts/U1_R_UNIFIED/unified_history_v2/UH2_WIDECHAR_D_ADMISSION.json)、[用户授权](../../artifacts/U1_R_UNIFIED/unified_history_v2/USER_AUTHORIZATION_UH2_WIDECHAR_V1.json)、[MAP](../../PROJECT_MAP.md)。D准入ed9aaaed/用户授权8d9946da；runner自建fsync claim1497873d后一次运行6次PASS_UH2_WIDECHAR_6，结果c60295eb：6事件全COMMIT/6 distinct/合预注册；ABSENT无关系无变化；'A'三关系ALLOC/LOAD/LOAD改R0/CHILD/slot；'明'两关系ALLOC/WRITE改CHILD/cell1/slot；总成本86404/85570(+834)。边界宽字符继承输入律非单变量、非新关系/下游/共同Φ/自然；新6已耗禁重跑；事后D待；MAP无节点边变化，9b/10未通过。

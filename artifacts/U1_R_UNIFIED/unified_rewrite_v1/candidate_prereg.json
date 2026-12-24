@@ -1,0 +1,1300 @@
+{
+  "audit_boundaries": {
+    "AUD-288": "US-1 assets unchanged; this is a new separate versioned candidate protocol.",
+    "AUD-290": "Single token datatype and one fixed rewrite law; no host branching by material/rule/condition/history role; rule tokens are ordinary state tokens.",
+    "AUD-291": "Matching law fixes only discovery/priority/submultiset match/consume/produce; no built-in delay/combination/condition/rule-formation module; those arise from rule tokens and token context.",
+    "AUD-292": "Charges discovery scan, failed and successful match checks, deterministic resolution, rewrite and maintenance; NO_MATCH also charged.",
+    "AUD-293": "This is an initial executable H-U prototype, not yet derived from full history or old-F embedding; old U1-R/compat not replaced or claimed preserved.",
+    "AUD-294": "MAP not expanded with status logs; only S01 evidence summary updated minimally."
+  },
+  "budget_breakdown": "S_joint_rule_delay 3 + S_only_s1 1 + S_only_s2 1 + S_cond_change 2 + S_cond_no_change 1 = 8",
+  "candidate_checkpoint_schema": "U1-R-G1-UR1/v1",
+  "candidate_id": "U1-R-UR-1",
+  "candidate_source": {
+    "path": "bases/U1-R/src/u1r/unified_rewrite_v1.py",
+    "sha256": "8fb138dcdc9efa3e8998c8c135ccab7ebfef2fa90352e7bce62aad9ae00dcf7c"
+  },
+  "candidate_transition_calls_executed": 0,
+  "current_u1r_step_unchanged": true,
+  "fixed_budget_calls": 8,
+  "fixed_rom_sha256": {
+    "artifacts/D09_I08_ORIGIN144/unified/candidate/D04_MICROPROGRAM_CONTRACT.json": "10c07c4bf98bc32165f97db5b9d0e94d84ef0ee5fcda4a402f4812da34a12d4d",
+    "design/D04_SHA48_MICROPROGRAM.json": "bb536f149291990824f22defcac6333af5b151636073141d8ef1e3155037b27f"
+  },
+  "frozen_source_sha256": {
+    "__init__.py": "c359377aab7371acfc99ce37dd5cdca28d90ddfbf7d38600a543c7679633b686",
+    "observe.py": "ff3adbdb87454ca6c39cc388e3f7b37060b46d4fd0b736d73531a17118d377f4",
+    "physics.py": "2814b5ae1523ec64feb053beef6c67d6b6bf9040f8ecdeda04dab9e5d999c1ca",
+    "relations.py": "431f3f6e51f93496fbaab65633b286a5345ba695ee580feb408c70097df24eeb",
+    "resources.py": "64ea91b41d8c6b044f673a1301c47c1e373817f52363d9bd6e211f550929ce59",
+    "state.py": "aa20dec2b941997ad3fd67b4aa14b88fe9a32c3e08f2a459c3900dd8a221e1c9",
+    "transition.py": "fde052e5802c4b6ae91d1b385fe8557b4ab693182412fafac5348d9cd0f28a05"
+  },
+  "law_name": "unified-multiset-rewrite-v1",
+  "law_spec": {
+    "bounds": {
+      "grant_per_world_cumulative": 4096,
+      "max_tokens": 64
+    },
+    "candidate_id": "U1-R-UR-1",
+    "checkpoint_schema": "U1-R-G1-UR1/v1",
+    "entry": "u1r.unified_rewrite_v1.step_ur1",
+    "fixed_law": "scan all state tokens for rule tokens; test distinct rules in (priority, canonical-encoding) order; first rule whose lhs multiset is contained in state fires; consume lhs and add rhs; one rewrite/step",
+    "history": "no separate history field; unconsumed tokens persist, consumed tokens removed",
+    "law_name": "unified-multiset-rewrite-v1",
+    "natural_run_authorized": false,
+    "old_u1r_changed": false,
+    "resource": "full charged split: discovery=len(tokens_before), match=lhs entry checks including failed rules, resolve=tested rule count, rewrite=consumed+produced counts if fired, maintain=len(tokens_after); NO_MATCH is charged",
+    "role_unification": "material/condition/contribution/product/history are not separate host stores; all are tokens/patterns in the same multiset",
+    "token_space": "one token value space: string atoms + (rule, priority, lhs_multiset, rhs_multiset) rule tokens"
+  },
+  "natural_transition_calls_executed": 0,
+  "pending": [
+    "independent D pre-admission (independent identity required)",
+    "explicit user execution authorization",
+    "actual fixed 8-call execution and post-run audit"
+  ],
+  "schema": "u1r-ur1-unified-multiset-rewrite-prereg-v1",
+  "seeds": {
+    "S_cond_change": {
+      "checkpoint_roundtrip": true,
+      "credit": 4096,
+      "planned_steps": 2,
+      "seed_id": "S_cond_change",
+      "tick": 0,
+      "tokens": [
+        "c1",
+        "target",
+        [
+          "rule",
+          0,
+          [
+            [
+              "c1",
+              1
+            ]
+          ],
+          [
+            [
+              "c2",
+              1
+            ]
+          ]
+        ],
+        [
+          "rule",
+          1,
+          [
+            [
+              "c1",
+              1
+            ],
+            [
+              "target",
+              1
+            ]
+          ],
+          [
+            [
+              "out1",
+              1
+            ]
+          ]
+        ],
+        [
+          "rule",
+          2,
+          [
+            [
+              "c2",
+              1
+            ],
+            [
+              "target",
+              1
+            ]
+          ],
+          [
+            [
+              "out2",
+              1
+            ]
+          ]
+        ]
+      ],
+      "world_digest": "90f30256a56032549d278d2b345d82acceaf0a8d256a55da0c51a11d452b4cf1"
+    },
+    "S_cond_no_change": {
+      "checkpoint_roundtrip": true,
+      "credit": 4096,
+      "planned_steps": 1,
+      "seed_id": "S_cond_no_change",
+      "tick": 0,
+      "tokens": [
+        "c1",
+        "target",
+        [
+          "rule",
+          1,
+          [
+            [
+              "c1",
+              1
+            ],
+            [
+              "target",
+              1
+            ]
+          ],
+          [
+            [
+              "out1",
+              1
+            ]
+          ]
+        ],
+        [
+          "rule",
+          2,
+          [
+            [
+              "c2",
+              1
+            ],
+            [
+              "target",
+              1
+            ]
+          ],
+          [
+            [
+              "out2",
+              1
+            ]
+          ]
+        ]
+      ],
+      "world_digest": "a2f5387bae5c72531c3fb6be9729c8c24af6b0cb254e14f8f731239351c74a50"
+    },
+    "S_joint_rule_delay": {
+      "checkpoint_roundtrip": true,
+      "credit": 4096,
+      "planned_steps": 3,
+      "seed_id": "S_joint_rule_delay",
+      "tick": 0,
+      "tokens": [
+        "s1",
+        "s2",
+        "sub",
+        [
+          "rule",
+          0,
+          [
+            [
+              "s1",
+              1
+            ],
+            [
+              "s2",
+              1
+            ]
+          ],
+          [
+            [
+              "seedcond",
+              1
+            ],
+            [
+              [
+                "rule",
+                0,
+                [
+                  [
+                    "delay",
+                    1
+                  ],
+                  [
+                    "sub",
+                    1
+                  ]
+                ],
+                [
+                  [
+                    "out",
+                    1
+                  ]
+                ]
+              ],
+              1
+            ]
+          ]
+        ],
+        [
+          "rule",
+          1,
+          [
+            [
+              "seedcond",
+              1
+            ]
+          ],
+          [
+            [
+              "delay",
+              1
+            ]
+          ]
+        ]
+      ],
+      "world_digest": "e685f788228b7a4ddcaabc754c7878ae1c462f40d36d359216f448ebcbbe0123"
+    },
+    "S_only_s1": {
+      "checkpoint_roundtrip": true,
+      "credit": 4096,
+      "planned_steps": 1,
+      "seed_id": "S_only_s1",
+      "tick": 0,
+      "tokens": [
+        "s1",
+        "sub",
+        [
+          "rule",
+          0,
+          [
+            [
+              "s1",
+              1
+            ],
+            [
+              "s2",
+              1
+            ]
+          ],
+          [
+            [
+              "seedcond",
+              1
+            ],
+            [
+              [
+                "rule",
+                0,
+                [
+                  [
+                    "delay",
+                    1
+                  ],
+                  [
+                    "sub",
+                    1
+                  ]
+                ],
+                [
+                  [
+                    "out",
+                    1
+                  ]
+                ]
+              ],
+              1
+            ]
+          ]
+        ],
+        [
+          "rule",
+          1,
+          [
+            [
+              "seedcond",
+              1
+            ]
+          ],
+          [
+            [
+              "delay",
+              1
+            ]
+          ]
+        ]
+      ],
+      "world_digest": "de06740a0cc2b93fc075a6105d16d1444800f33f4433af28d4d731f883f157be"
+    },
+    "S_only_s2": {
+      "checkpoint_roundtrip": true,
+      "credit": 4096,
+      "planned_steps": 1,
+      "seed_id": "S_only_s2",
+      "tick": 0,
+      "tokens": [
+        "s2",
+        "sub",
+        [
+          "rule",
+          0,
+          [
+            [
+              "s1",
+              1
+            ],
+            [
+              "s2",
+              1
+            ]
+          ],
+          [
+            [
+              "seedcond",
+              1
+            ],
+            [
+              [
+                "rule",
+                0,
+                [
+                  [
+                    "delay",
+                    1
+                  ],
+                  [
+                    "sub",
+                    1
+                  ]
+                ],
+                [
+                  [
+                    "out",
+                    1
+                  ]
+                ]
+              ],
+              1
+            ]
+          ]
+        ],
+        [
+          "rule",
+          1,
+          [
+            [
+              "seedcond",
+              1
+            ]
+          ],
+          [
+            [
+              "delay",
+              1
+            ]
+          ]
+        ]
+      ],
+      "world_digest": "73c1757018ad7dcac2b3e48b8bc5fad518eb273cdafad5f544610a2c028be57e"
+    }
+  },
+  "static_predictions": {
+    "S_cond_change": [
+      {
+        "consumed": [
+          [
+            "c1",
+            1
+          ]
+        ],
+        "cost_discovery": 5,
+        "cost_maintain": 5,
+        "cost_match": 1,
+        "cost_resolve": 1,
+        "cost_rewrite": 2,
+        "cost_total": 14,
+        "credit_after": 4082,
+        "match_checks": 1,
+        "produced": [
+          [
+            "c2",
+            1
+          ]
+        ],
+        "rule_candidates": 3,
+        "selected_rule": [
+          "rule",
+          0,
+          [
+            [
+              "c1",
+              1
+            ]
+          ],
+          [
+            [
+              "c2",
+              1
+            ]
+          ]
+        ],
+        "status": "REWRITE",
+        "tested_rules": 1,
+        "tokens_out": [
+          "c2",
+          "target",
+          [
+            "rule",
+            0,
+            [
+              [
+                "c1",
+                1
+              ]
+            ],
+            [
+              [
+                "c2",
+                1
+              ]
+            ]
+          ],
+          [
+            "rule",
+            1,
+            [
+              [
+                "c1",
+                1
+              ],
+              [
+                "target",
+                1
+              ]
+            ],
+            [
+              [
+                "out1",
+                1
+              ]
+            ]
+          ],
+          [
+            "rule",
+            2,
+            [
+              [
+                "c2",
+                1
+              ],
+              [
+                "target",
+                1
+              ]
+            ],
+            [
+              [
+                "out2",
+                1
+              ]
+            ]
+          ]
+        ]
+      },
+      {
+        "consumed": [
+          [
+            "c2",
+            1
+          ],
+          [
+            "target",
+            1
+          ]
+        ],
+        "cost_discovery": 5,
+        "cost_maintain": 4,
+        "cost_match": 4,
+        "cost_resolve": 3,
+        "cost_rewrite": 3,
+        "cost_total": 19,
+        "credit_after": 4063,
+        "match_checks": 4,
+        "produced": [
+          [
+            "out2",
+            1
+          ]
+        ],
+        "rule_candidates": 3,
+        "selected_rule": [
+          "rule",
+          2,
+          [
+            [
+              "c2",
+              1
+            ],
+            [
+              "target",
+              1
+            ]
+          ],
+          [
+            [
+              "out2",
+              1
+            ]
+          ]
+        ],
+        "status": "REWRITE",
+        "tested_rules": 3,
+        "tokens_out": [
+          "out2",
+          [
+            "rule",
+            0,
+            [
+              [
+                "c1",
+                1
+              ]
+            ],
+            [
+              [
+                "c2",
+                1
+              ]
+            ]
+          ],
+          [
+            "rule",
+            1,
+            [
+              [
+                "c1",
+                1
+              ],
+              [
+                "target",
+                1
+              ]
+            ],
+            [
+              [
+                "out1",
+                1
+              ]
+            ]
+          ],
+          [
+            "rule",
+            2,
+            [
+              [
+                "c2",
+                1
+              ],
+              [
+                "target",
+                1
+              ]
+            ],
+            [
+              [
+                "out2",
+                1
+              ]
+            ]
+          ]
+        ]
+      }
+    ],
+    "S_cond_no_change": [
+      {
+        "consumed": [
+          [
+            "c1",
+            1
+          ],
+          [
+            "target",
+            1
+          ]
+        ],
+        "cost_discovery": 4,
+        "cost_maintain": 3,
+        "cost_match": 2,
+        "cost_resolve": 1,
+        "cost_rewrite": 3,
+        "cost_total": 13,
+        "credit_after": 4083,
+        "match_checks": 2,
+        "produced": [
+          [
+            "out1",
+            1
+          ]
+        ],
+        "rule_candidates": 2,
+        "selected_rule": [
+          "rule",
+          1,
+          [
+            [
+              "c1",
+              1
+            ],
+            [
+              "target",
+              1
+            ]
+          ],
+          [
+            [
+              "out1",
+              1
+            ]
+          ]
+        ],
+        "status": "REWRITE",
+        "tested_rules": 1,
+        "tokens_out": [
+          "out1",
+          [
+            "rule",
+            1,
+            [
+              [
+                "c1",
+                1
+              ],
+              [
+                "target",
+                1
+              ]
+            ],
+            [
+              [
+                "out1",
+                1
+              ]
+            ]
+          ],
+          [
+            "rule",
+            2,
+            [
+              [
+                "c2",
+                1
+              ],
+              [
+                "target",
+                1
+              ]
+            ],
+            [
+              [
+                "out2",
+                1
+              ]
+            ]
+          ]
+        ]
+      }
+    ],
+    "S_joint_rule_delay": [
+      {
+        "consumed": [
+          [
+            "s1",
+            1
+          ],
+          [
+            "s2",
+            1
+          ]
+        ],
+        "cost_discovery": 5,
+        "cost_maintain": 5,
+        "cost_match": 2,
+        "cost_resolve": 1,
+        "cost_rewrite": 4,
+        "cost_total": 17,
+        "credit_after": 4079,
+        "match_checks": 2,
+        "produced": [
+          [
+            "seedcond",
+            1
+          ],
+          [
+            [
+              "rule",
+              0,
+              [
+                [
+                  "delay",
+                  1
+                ],
+                [
+                  "sub",
+                  1
+                ]
+              ],
+              [
+                [
+                  "out",
+                  1
+                ]
+              ]
+            ],
+            1
+          ]
+        ],
+        "rule_candidates": 2,
+        "selected_rule": [
+          "rule",
+          0,
+          [
+            [
+              "s1",
+              1
+            ],
+            [
+              "s2",
+              1
+            ]
+          ],
+          [
+            [
+              "seedcond",
+              1
+            ],
+            [
+              [
+                "rule",
+                0,
+                [
+                  [
+                    "delay",
+                    1
+                  ],
+                  [
+                    "sub",
+                    1
+                  ]
+                ],
+                [
+                  [
+                    "out",
+                    1
+                  ]
+                ]
+              ],
+              1
+            ]
+          ]
+        ],
+        "status": "REWRITE",
+        "tested_rules": 1,
+        "tokens_out": [
+          "seedcond",
+          "sub",
+          [
+            "rule",
+            0,
+            [
+              [
+                "delay",
+                1
+              ],
+              [
+                "sub",
+                1
+              ]
+            ],
+            [
+              [
+                "out",
+                1
+              ]
+            ]
+          ],
+          [
+            "rule",
+            0,
+            [
+              [
+                "s1",
+                1
+              ],
+              [
+                "s2",
+                1
+              ]
+            ],
+            [
+              [
+                "seedcond",
+                1
+              ],
+              [
+                [
+                  "rule",
+                  0,
+                  [
+                    [
+                      "delay",
+                      1
+                    ],
+                    [
+                      "sub",
+                      1
+                    ]
+                  ],
+                  [
+                    [
+                      "out",
+                      1
+                    ]
+                  ]
+                ],
+                1
+              ]
+            ]
+          ],
+          [
+            "rule",
+            1,
+            [
+              [
+                "seedcond",
+                1
+              ]
+            ],
+            [
+              [
+                "delay",
+                1
+              ]
+            ]
+          ]
+        ]
+      },
+      {
+        "consumed": [
+          [
+            "seedcond",
+            1
+          ]
+        ],
+        "cost_discovery": 5,
+        "cost_maintain": 5,
+        "cost_match": 3,
+        "cost_resolve": 3,
+        "cost_rewrite": 2,
+        "cost_total": 18,
+        "credit_after": 4061,
+        "match_checks": 3,
+        "produced": [
+          [
+            "delay",
+            1
+          ]
+        ],
+        "rule_candidates": 3,
+        "selected_rule": [
+          "rule",
+          1,
+          [
+            [
+              "seedcond",
+              1
+            ]
+          ],
+          [
+            [
+              "delay",
+              1
+            ]
+          ]
+        ],
+        "status": "REWRITE",
+        "tested_rules": 3,
+        "tokens_out": [
+          "delay",
+          "sub",
+          [
+            "rule",
+            0,
+            [
+              [
+                "delay",
+                1
+              ],
+              [
+                "sub",
+                1
+              ]
+            ],
+            [
+              [
+                "out",
+                1
+              ]
+            ]
+          ],
+          [
+            "rule",
+            0,
+            [
+              [
+                "s1",
+                1
+              ],
+              [
+                "s2",
+                1
+              ]
+            ],
+            [
+              [
+                "seedcond",
+                1
+              ],
+              [
+                [
+                  "rule",
+                  0,
+                  [
+                    [
+                      "delay",
+                      1
+                    ],
+                    [
+                      "sub",
+                      1
+                    ]
+                  ],
+                  [
+                    [
+                      "out",
+                      1
+                    ]
+                  ]
+                ],
+                1
+              ]
+            ]
+          ],
+          [
+            "rule",
+            1,
+            [
+              [
+                "seedcond",
+                1
+              ]
+            ],
+            [
+              [
+                "delay",
+                1
+              ]
+            ]
+          ]
+        ]
+      },
+      {
+        "consumed": [
+          [
+            "delay",
+            1
+          ],
+          [
+            "sub",
+            1
+          ]
+        ],
+        "cost_discovery": 5,
+        "cost_maintain": 4,
+        "cost_match": 2,
+        "cost_resolve": 1,
+        "cost_rewrite": 3,
+        "cost_total": 15,
+        "credit_after": 4046,
+        "match_checks": 2,
+        "produced": [
+          [
+            "out",
+            1
+          ]
+        ],
+        "rule_candidates": 3,
+        "selected_rule": [
+          "rule",
+          0,
+          [
+            [
+              "delay",
+              1
+            ],
+            [
+              "sub",
+              1
+            ]
+          ],
+          [
+            [
+              "out",
+              1
+            ]
+          ]
+        ],
+        "status": "REWRITE",
+        "tested_rules": 1,
+        "tokens_out": [
+          "out",
+          [
+            "rule",
+            0,
+            [
+              [
+                "delay",
+                1
+              ],
+              [
+                "sub",
+                1
+              ]
+            ],
+            [
+              [
+                "out",
+                1
+              ]
+            ]
+          ],
+          [
+            "rule",
+            0,
+            [
+              [
+                "s1",
+                1
+              ],
+              [
+                "s2",
+                1
+              ]
+            ],
+            [
+              [
+                "seedcond",
+                1
+              ],
+              [
+                [
+                  "rule",
+                  0,
+                  [
+                    [
+                      "delay",
+                      1
+                    ],
+                    [
+                      "sub",
+                      1
+                    ]
+                  ],
+                  [
+                    [
+                      "out",
+                      1
+                    ]
+                  ]
+                ],
+                1
+              ]
+            ]
+          ],
+          [
+            "rule",
+            1,
+            [
+              [
+                "seedcond",
+                1
+              ]
+            ],
+            [
+              [
+                "delay",
+                1
+              ]
+            ]
+          ]
+        ]
+      }
+    ],
+    "S_only_s1": [
+      {
+        "consumed": [],
+        "cost_discovery": 4,
+        "cost_maintain": 4,
+        "cost_match": 3,
+        "cost_resolve": 2,
+        "cost_rewrite": 0,
+        "cost_total": 13,
+        "credit_after": 4083,
+        "match_checks": 3,
+        "produced": [],
+        "rule_candidates": 2,
+        "selected_rule": null,
+        "status": "NO_MATCH",
+        "tested_rules": 2,
+        "tokens_out": [
+          "s1",
+          "sub",
+          [
+            "rule",
+            0,
+            [
+              [
+                "s1",
+                1
+              ],
+              [
+                "s2",
+                1
+              ]
+            ],
+            [
+              [
+                "seedcond",
+                1
+              ],
+              [
+                [
+                  "rule",
+                  0,
+                  [
+                    [
+                      "delay",
+                      1
+                    ],
+                    [
+                      "sub",
+                      1
+                    ]
+                  ],
+                  [
+                    [
+                      "out",
+                      1
+                    ]
+                  ]
+                ],
+                1
+              ]
+            ]
+          ],
+          [
+            "rule",
+            1,
+            [
+              [
+                "seedcond",
+                1
+              ]
+            ],
+            [
+              [
+                "delay",
+                1
+              ]
+            ]
+          ]
+        ]
+      }
+    ],
+    "S_only_s2": [
+      {
+        "consumed": [],
+        "cost_discovery": 4,
+        "cost_maintain": 4,
+        "cost_match": 2,
+        "cost_resolve": 2,
+        "cost_rewrite": 0,
+        "cost_total": 12,
+        "credit_after": 4084,
+        "match_checks": 2,
+        "produced": [],
+        "rule_candidates": 2,
+        "selected_rule": null,
+        "status": "NO_MATCH",
+        "tested_rules": 2,
+        "tokens_out": [
+          "s2",
+          "sub",
+          [
+            "rule",
+            0,
+            [
+              [
+                "s1",
+                1
+              ],
+              [
+                "s2",
+                1
+              ]
+            ],
+            [
+              [
+                "seedcond",
+                1
+              ],
+              [
+                [
+                  "rule",
+                  0,
+                  [
+                    [
+                      "delay",
+                      1
+                    ],
+                    [
+                      "sub",
+                      1
+                    ]
+                  ],
+                  [
+                    [
+                      "out",
+                      1
+                    ]
+                  ]
+                ],
+                1
+              ]
+            ]
+          ],
+          [
+            "rule",
+            1,
+            [
+              [
+                "seedcond",
+                1
+              ]
+            ],
+            [
+              [
+                "delay",
+                1
+              ]
+            ]
+          ]
+        ]
+      }
+    ]
+  },
+  "status": "CONSTRUCTED_NO_TRANSITION_EXECUTED_PENDING_INDEPENDENT_D_AND_USER",
+  "zero_transition_method": "Seeds constructed/checkpoint-roundtripped only; static predictions use pure read-only token/rule matching helpers; no step_ur1 or advance_ur1 was called during construction."
+}

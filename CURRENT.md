@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-24 A · Q-GAP13-5 保留历史读取者AUD-425—429接受与同快照归一化反事实（零转移）。** [裁决](decisions/A_UH2_RETAINED_READER_AUD425_429_COUNTERFACTUAL.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/WIDECHAR_RETAINED_READERS_AUDIT.md) · [反事实结果](science/Q-GAP13-5_UH2_CONTINUOUS/widechar_history_normalization_counterfactual.json) · [MAP](PROJECT_MAP.md)。接受AUD425-429：原读取者重叠不等于必要性；固定prepared快照中明保留[0,21],[0,22]被WRITE actor0 addr12读取但归一化后仍由其他4delta键触发；实际零位移同快照历史归一化：A eligible2→2、明eligible3→3，全部decision相同；静态下一预测仅latent_retained/cleared书签差异，无关系变化/成本/组合/输出差异→本局部无判别未来有效见证，保留有界阴性，不花新调用/不建UH3/不重跑；返回统一基础组合综合（宽字符输入兼容+有界历史保持/清除+连续内生条件+最小单元内容）；新实验须D+用户授权；零转移，旧预算禁重跑，不改冻结/旧入口/GRANT/旧证据；MAP无节点边变化，9b/10未通过。
+
+
 **2026-12-24 A · Q-GAP13-5 宽字符事后审计AUD-420—424接受与保留坐标后继读取者静态分析。** [裁决](decisions/A_UH2_WIDECHAR_POST_AUDIT_420_424_AND_READER_ANALYSIS.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/WIDECHAR_POST_RUN_AUDIT.md) · [读取者分析](science/Q-GAP13-5_UH2_CONTINUOUS/widechar_retained_readers_analysis.json) · [MAP](PROJECT_MAP.md)。接受AUD420-424 LIMITED ACCEPTANCE：6次实测/30字段/矩阵/信用一致，cost候选86404/legacy85570(+834)，历史差0/16/13；6次结项不重跑，不将分配当出生、保持当机制、独立单拍拼谱系。零转移静态读取者分析：ABSENT无delta/offer；A保留16坐标下一offered3但无有效读取者读保留坐标；明保留13坐标下一offered4，其中actor0 addr12 WRITE有效读取含[0,21],[0,22]且decision来自delta、静态写[1,10]=2——存在条件性原生未来reader但未实算/未证功能贡献/必要性。下一步不建UH3/新候选，若测该reader须新预注册+D+用户授权；不改冻结/旧入口/GRANT/旧证据；MAP无节点边变化，9b/10未通过。
 
 

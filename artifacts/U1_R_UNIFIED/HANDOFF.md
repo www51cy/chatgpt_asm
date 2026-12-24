@@ -578,3 +578,7 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-24 A · Q-GAP13-5 宽字符AUD-420—424接受与保留reader静态分析
 
 [裁决](../../decisions/A_UH2_WIDECHAR_POST_AUDIT_420_424_AND_READER_ANALYSIS.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/WIDECHAR_POST_RUN_AUDIT.md)、[读取分析](../../science/Q-GAP13-5_UH2_CONTINUOUS/widechar_retained_readers_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受420-424；宽字符6次结项不重跑；零转移静态snapshot：ABSENT无；A保留16坐标无reader；明保留13坐标，actor0 addr12 WRITE有效读含[0,21],[0,22]并写[1,10]=2，但未执行未证功能必要/下游；不建UH3/新候选、不拼单拍；若测reader须新D+用户授权；不改冻结/旧入口/GRANT/旧证据；MAP无节点边变化，9b/10未通过。
+
+## 2026-12-24 A · Q-GAP13-5 保留历史读取者AUD-425—429与归一化反事实
+
+[裁决](../../decisions/A_UH2_RETAINED_READER_AUD425_429_COUNTERFACTUAL.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/WIDECHAR_RETAINED_READERS_AUDIT.md)、[反事实结果](../../science/Q-GAP13-5_UH2_CONTINUOUS/widechar_history_normalization_counterfactual.json)、[MAP](../../PROJECT_MAP.md)。接受425-429；归一化A eligible2→2/明3→3全decision同，仅latent书签差异，无材料/组合/成本/输出差异→局部无判别未来reader，保留有界阴性；不花新调用/不建UH3/不重跑；返统一综合；零转移，不改冻结/旧入口/GRANT/旧证据，MAP无节点边变化，9b/10未通过。

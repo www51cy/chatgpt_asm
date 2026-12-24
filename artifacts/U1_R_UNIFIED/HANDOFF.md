@@ -546,3 +546,7 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-24 A · Q-GAP13-5 连续实验零转移全量复核（AUD-388—391）
 
 [裁决](../../decisions/A_UH2_CONTINUOUS_PRE_EXECUTION_VERIFIED.md)、[复核JSON](../../artifacts/U1_R_UNIFIED/unified_history_v2/continuous_pre_execution_verification.json)、[执行器](../../artifacts/U1_R_UNIFIED/unified_history_v2/run_uh2_continuous_after_admission.py)、[MAP](../../PROJECT_MAP.md)。构造重生成prereg字节同SHA8af5928e；全部哈希/清单/seed单逻辑变量双位置差异/8预测静态/无claim-result-连续凭证验证通过；零转移。待独立D绑定prereg+runner f8b9e648准入+用户新8次授权；无宽字符局部因果边界；不重跑前8、不建UH3/US2、不改冻结/旧入口/GRANT/旧证据；MAP无节点边变化，9b/10未通过。
+
+## 2026-12-24 A · Q-GAP13-5 UH-2连续内生实验新8次实际PASS
+
+[裁决](../../decisions/A_UH2_CONTINUOUS_8_ACTUAL_RESULT.md)、[实际结果](../../artifacts/U1_R_UNIFIED/unified_history_v2/continuous_validation_8_result.json)、[最终状态](../../artifacts/U1_R_UNIFIED/unified_history_v2/UH2_CONTINUOUS_EXECUTION_FINAL_STATUS.json)、[claim](../../artifacts/U1_R_UNIFIED/unified_history_v2/UH2_CONTINUOUS_ONE_SHOT_CLAIM.json)、[D准入](../../artifacts/U1_R_UNIFIED/unified_history_v2/UH2_CONTINUOUS_D_ADMISSION.json)、[用户授权](../../artifacts/U1_R_UNIFIED/unified_history_v2/USER_AUTHORIZATION_UH2_CONTINUOUS_V1.json)、[MAP](../../PROJECT_MAP.md)。D准入c7806c92/用户授权3b2a12cd；runner自建fsync claim516f399f后一次运行8次PASS_UH2_CONTINUOUS_8，结果a77fab97：8事件全COMMIT/8 distinct/逐字段合预注册，总成本候选162844对照161684(+1160)。主链step1 C历史P0差写表cell2 0→2，step2机器历史差cell2 0→2触发A/B冲突表字[2,1,2,0]→2写cell3 0→2；C.R0单逻辑变量对照无变化；legacy step2无A/B激活。边界固定内部单元2拍局部因果无宽字符、非共同Φ/自然/递归/旧F/D04；新8已耗禁重跑；事后D待；MAP无节点边变化，9b/10未通过。

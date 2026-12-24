@@ -123,3 +123,9 @@
 - 修复生命周期runner绑定executor SHA与用户prereg/budget2；预注册v2新SHA `1fceb025…`，runner SHA `8f53b7e4…`；错误executor拒绝exit1。
 - 归档D/用户凭证后实际执行2次转移：`PASS_LIFECYCLE_BOUNDARY_2`，结果JSON SHA `79509a7333221ce6d9e9376adfefb5902a54654eee55367ad3c37da00bf3f54b`。实测tick40001 token ABSENT、cursor→3、age_releases[0]、offered/accepted空、status COMMIT、三槽free E[1,1,0]、A.cell0=3、候选cost18136/credit35112、legacy17860/35388、history_after=X free rows。
 - 候选完整终态digest `52b11ec88c5398610f0db1dbcd0c4bfa00b3e06335467b7b3b6983903f31de8b`；完整检查点 `successor_lifecycle_final_checkpoint.json` SHA `5823145b…`。仅确认该夹具直接续算寿命边界阴性，不外推所有产物或开放进化。
+
+## 11. 生命周期实测收口与 AUD-197—200（零新转移）
+
+- 独立复审接受2次实际生命周期结果为有限实证：T5直接续算为阴性并结项，不重复该实验；结果不证明所有CLR-1产物无法发展。
+- AUD197：D/用户凭证由A转录，保留外部信任边界；AUD198：one_shot无持久化防重复，由外部治理/禁止重跑约束；AUD199：按审计暂不改地图，阴性结果入CURRENT/HANDOFF/本记录，后续综合入S01；AUD200：终态只读证据见 [successor_lifecycle_postconditions_evidence.json](successor_lifecycle_postconditions_evidence.json)：tick40002、cursor=3=|tape|、H=X、S=[0,0,0]、E=[1,1,0]、A.cell0=3、credit35112；下一正常拍EOF，不能重复续算或人工延寿/加驻留体冒充连续演化。
+- T8 限固定旧域严格差异筛查科学准入通过（执行器 `f167d51b…`，prereg `6e1d0850…`，预算25,880不变）；本轮**未执行**，缺正式D执行准入文件与用户对T8/25,880明确授权。下一步仅在授权后执行一次；随后综合§159/178/180/R5B与CLR-1正反结果形成下一基础组合构造命题，不再延续CLR-1历史保持时间或局部夹具。

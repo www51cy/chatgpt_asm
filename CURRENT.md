@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-24 A · Q-GAP13-5 生命周期实测收口、AUD-197—200 与 T8 限定科学准入。** [裁决](decisions/A_CLR1_LIFECYCLE_RESULT_ACCEPTED_T8_ADMISSION.md) · [生命周期结果](artifacts/U1_R_UNIFIED/latent_history_combination_v1/successor_lifecycle_result.json) · [终态后条件证据](artifacts/U1_R_UNIFIED/latent_history_combination_v1/successor_lifecycle_postconditions_evidence.json) · [T8 runner](artifacts/U1_R_UNIFIED/latent_history_combination_v1/t8_old_f_runner.py)。接受独立审计LIMITED ACCEPTANCE：2次生命周期实测有限实证，T5直接后继复用阴性结项、不重复；AUD197凭证A转录边界、198 one_shot外部治理、199地图保持、200终态tick40002/cursor3=|tape|/H=X/S全0/E[1,1,0]/A.cell0=3/credit35112且下一正常拍EOF（不可重复续算或人工延寿冒充）。T8固定旧域严格差异筛查科学准入PASS（runner f167d51b…/prereg6e1d0850…/25880不变），但尚无正式D执行凭证与用户T8/25880明确授权，**本轮未执行**；仅在授权后执行一次，不据无严格差异直接判完整旧F保持。下一步综合§159/178/180/R5B与CLR-1正反结果形成新基础组合构造命题，不再修补CLR-1历史保持/局部夹具；冻结基座/MAP v0.4 DRAFT/S01/旧证据不变，阶段9b/10未通过。
+
+
 **2026-12-24 A · Q-GAP13-5 AUD-194—196 修复与生命周期2次实际边界实测 PASS。** [裁决](decisions/A_CLR1_AUD194_196_FIX_AND_LIFECYCLE_RESULT.md) · [结果JSON](artifacts/U1_R_UNIFIED/latent_history_combination_v1/successor_lifecycle_result.json) · [最终检查点](artifacts/U1_R_UNIFIED/latent_history_combination_v1/successor_lifecycle_final_checkpoint.json) · [T8 runner](artifacts/U1_R_UNIFIED/latent_history_combination_v1/t8_old_f_runner.py)。修复审计确认的未定义executor_sha/旧准入未落地：T8 runner现绑D/USER新schema、executor SHA f167d51b…、T8/25880预算，旧/错误凭证入口拒绝exit1（T8未执行）。生命周期prereg v2 SHA1fceb025…补D executor/用户prereg+budget2要求，runner SHA8f53b7e4…；错误executor拒绝exit1。归档D/用户凭证后实际执行2次(candidate+legacy inner projection)：PASS_LIFECYCLE_BOUNDARY_2，result SHA79509a73…；实测tick40001、token ABSENT、cursor3、age_releases[0]、offered/accepted空、COMMIT、三槽free E[1,1,0]、A.cell0=3、候选cost18136/credit35112、legacy17860/35388；完整终态digest52b11ec8…/checkpoint SHA5823145b…。仅确认该夹具直接续算阴性，非所有产物/开放进化结论；T8待重新准入，未改冻结基座/MAP v0.4 DRAFT/S01/旧证据，阶段9b/10未通过。
 
 

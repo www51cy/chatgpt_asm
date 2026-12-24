@@ -596,3 +596,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-24 A · Q-GAP13-5 最小单元备选补全与历史读取覆盖（零转移）
 
 [裁决](../../decisions/A_UH2_MINIMAL_CELL_COMPLETION_AND_HISTORY_COVERAGE.md)、[备选结果](../../science/Q-GAP13-5_UH2_CONTINUOUS/minimal_cell_combination_alternatives.json)、[MAP](../../PROJECT_MAP.md)。7次组合全二元费用8总56仅索引0-2，三写者未实测；观测表(1,2,0)至少3格/三写者需4格；历史保留坐标A 7窗28字段、明9窗36字段潜在未来读取但可达性OPEN；不建新候选/不耗预算/不重跑；不改冻结/旧入口/GRANT/旧证据；MAP无节点边变化，9b/10未通过。
+
+
+## 2026-12-24 A · Q-GAP13-5 AUD-441—446更正与行为等价模型（零转移）
+
+[裁决](../../decisions/A_UH2_AUD441_446_CORRECTIONS_AND_BEHAVIORAL_EQUIVALENCE.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/MINIMAL_CELL_ALTERNATIVES_AUDIT.md)、[行为等价模型](../../science/Q-GAP13-5_UH2_CONTINUOUS/behavioral_equivalence_history_model.json)、[备选v2](../../science/Q-GAP13-5_UH2_CONTINUOUS/minimal_cell_combination_alternatives.json)、[MAP](../../PROJECT_MAP.md)。接受441-446并更正受限律类/值集与写者/4格条件/92整除表述；有限729状态行为模型定义观察相对等价与同余并给4类见证（局部投影非同余、历史可见性依词表、同delta历史值可等价、死状态）；按因果表达力/普通改写/资源合法性比较；不建新候选/预算/不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。

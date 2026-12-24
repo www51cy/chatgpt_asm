@@ -1,0 +1,224 @@
+{
+ "boundaries": [
+  "Finite abstract local model for mathematical clarification; not UH2 runtime execution and not evidence for the real 3x102 machine step.",
+  "Does not prove common Phi, natural formation, recursive accumulation, stages 9b/10, or a privileged cell count.",
+  "Zero machine transitions; no candidate, budget, replay, or frozen change."
+ ],
+ "causal_expressivity": {
+  "associative_novel_pair_laws": 3,
+  "associative_pair_laws": 9,
+  "fixed_scalar_law_observed_archive_compatible": false,
+  "independent_pair_plus_triple_tables": 81,
+  "note": "If pair conflict actions observe b[p] for p=0,1,2 after activation, all 27 pair tables give distinguishable pair-response functions; associativity restricts to 9 behaviors; fixed scalar to 1. Triple action adds independent fourth entry making 81.",
+  "restricted_pair_laws": 27
+ },
+ "construction_implications": [
+  "Define observation-relative future behavioral equivalence relative to declared admissible inputs and observation function; do not infer total-state equivalence from one local projection.",
+  "Require congruence under every admissible input: if two states are claimed equivalent, each next state pair under every admissible action must remain equivalent.",
+  "History compression/erasure is allowed only in the computed behavioral quotient for declared A and obs; raw history coordinate differences can be unobservable under one vocabulary and observable under another.",
+  "Compare combination alternatives by causal expressivity (27 restricted pair laws vs 9 associative vs 1 fixed; 81 with independent triple entry), ordinary content modification (can ordinary writes change table behavior), and history/resource legality, not table cell count alone."
+ ],
+ "model": {
+  "admissible_full_action_count": 63,
+  "admissible_restricted_action_count": 27,
+  "equivalence_definition": "s ~_{o,A} s' iff for every finite word w in A*, the o-observed response trace from s equals that from s' (largest right-congruence refining action-output function; computed by finite partition refinement)",
+  "input_alphabet": "actions (p,t,R): p in {0,1,2} conflict table index, t in {0,1,2} target, R nonempty subset read mask",
+  "state": "(b,h) in {0,1,2}^3 x {0,1,2}^3; 729 states abstractly derived from UH2 local rules, not machine runtime",
+  "transition": "delta={i:h[i]!=b[i]}; if R cap delta nonempty: COMMIT value b[p] write b[t], clear read keys from delta, retain other delta keys; else INACTIVE with latent delta retained"
+ },
+ "partitions": {
+  "A_full": {
+   "status_only": {
+    "class_count": 100,
+    "congruence_under_admissible_actions": true,
+    "refinement_rounds": 2,
+    "state_count": 729
+   },
+   "status_value": {
+    "class_count": 574,
+    "congruence_under_admissible_actions": true,
+    "refinement_rounds": 2,
+    "state_count": 729
+   },
+   "status_value_change": {
+    "class_count": 574,
+    "congruence_under_admissible_actions": true,
+    "refinement_rounds": 2,
+    "state_count": 729
+   }
+  },
+  "A_restricted_no_coord2_read": {
+   "status_only": {
+    "class_count": 28,
+    "congruence_under_admissible_actions": true,
+    "refinement_rounds": 2,
+    "state_count": 729
+   },
+   "status_value": {
+    "class_count": 154,
+    "congruence_under_admissible_actions": true,
+    "refinement_rounds": 2,
+    "state_count": 729
+   },
+   "status_value_change": {
+    "class_count": 154,
+    "congruence_under_admissible_actions": true,
+    "refinement_rounds": 2,
+    "state_count": 729
+   }
+  }
+ },
+ "schema": "u1r-uh2-behavioral-equivalence-history-model-v1",
+ "witnesses": {
+  "dead_no_delta_states": {
+   "immediate_outputs_equal_for_all_full_actions": true,
+   "lesson": "Under output-only observation, distinct base contents with h=b are behaviorally indistinguishable because no admissible action can trigger; an observer that reads current base would distinguish them. Observation-relative equivalence must specify what is observed, not just internal state.",
+   "same_behavioral_class_under_full_A": true,
+   "states": [
+    {
+     "base": [
+      0,
+      0,
+      0
+     ],
+     "history": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "base": [
+      1,
+      2,
+      0
+     ],
+     "history": [
+      1,
+      2,
+      0
+     ]
+    }
+   ]
+  },
+  "history_value_collapse_same_delta": {
+   "immediate_outputs_equal_for_all_full_actions": true,
+   "lesson": "Distinct raw history values can be behaviorally equivalent when every action either ignores their coord or read-clears it before any dependence; raw historical state equality is stronger than observation-relative future equivalence.",
+   "same_behavioral_class_under_full_A": true,
+   "same_delta_coord_set": [
+    0
+   ],
+   "states": [
+    {
+     "base": [
+      1,
+      2,
+      0
+     ],
+     "history": [
+      0,
+      2,
+      0
+     ]
+    },
+    {
+     "base": [
+      1,
+      2,
+      0
+     ],
+     "history": [
+      2,
+      2,
+      0
+     ]
+    }
+   ]
+  },
+  "local_projection_not_congruence": {
+   "immediate_projection_equal_on_restricted_actions": true,
+   "lesson": "Equality of local base/immediate processing projection is not preserved by all admissible actions: a future action with a new read mask changes one state to a different base and not the other.",
+   "next_bases_after_witness_action": [
+    [
+     1,
+     2,
+     0
+    ],
+    [
+     2,
+     2,
+     0
+    ]
+   ],
+   "next_bases_equal": false,
+   "projection_equivalence_is_congruence": false,
+   "states": [
+    {
+     "base": [
+      1,
+      2,
+      0
+     ],
+     "history": [
+      1,
+      2,
+      0
+     ]
+    },
+    {
+     "base": [
+      1,
+      2,
+      0
+     ],
+     "history": [
+      1,
+      2,
+      1
+     ]
+    }
+   ]
+  },
+  "restricted_vs_full_history_equivalence": {
+   "base": [
+    1,
+    2,
+    0
+   ],
+   "difference_coord": 2,
+   "distinguishing_full_action_p_t_Rmask": [
+    1,
+    0,
+    "0b100"
+   ],
+   "distinguishing_outputs": [
+    [
+     "INACTIVE",
+     -1,
+     false
+    ],
+    [
+     "COMMIT",
+     2,
+     true
+    ]
+   ],
+   "histories": [
+    [
+     1,
+     2,
+     0
+    ],
+    [
+     1,
+     2,
+     1
+    ]
+   ],
+   "lesson": "Whether a historical state difference is behaviorally observable depends on the admissible observation/input vocabulary (read masks), not merely on state difference.",
+   "same_class_under_full_A": false,
+   "same_class_under_restricted_A": true
+  }
+ },
+ "zero_machine_transitions": true
+}

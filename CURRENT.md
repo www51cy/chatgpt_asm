@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-24 A · Q-GAP13-5 AUD-441—446更正与观察相对行为等价/同余模型（零转移）。** [裁决](decisions/A_UH2_AUD441_446_CORRECTIONS_AND_BEHAVIORAL_EQUIVALENCE.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/MINIMAL_CELL_ALTERNATIVES_AUDIT.md) · [备选v2](science/Q-GAP13-5_UH2_CONTINUOUS/minimal_cell_combination_alternatives.json) · [行为等价模型](science/Q-GAP13-5_UH2_CONTINUOUS/behavioral_equivalence_history_model.json) · [MAP](PROJECT_MAP.md)。接受441-446；更正27种是交换幂等受限类（全体二元函数19683/交换729）；值集大小≠写者数（三写者可提两值，未见三异值≠无三写者）；CB1 4次无table_word不计入表专用7次；3格下界条件于普通直接表，4格条件于独立任意三异值输出(81)非仅闭包，92整除4为实现便利。移除潜在覆盖冗余分支，A7窗28字段/明9窗36字段不变。零转移有限模型(729状态/63完整动作/27受限动作)：定义观察相对~_{o,A}与同余，全部细化稳定性同余真；完整A status_only100类/status_value574类，受限A 28/154类；4见证：受限vs完整历史可见性不同、局部投影相等非同余（下一基态(1,2,0)vs(2,2,0)）、同delta不同历史值可行为等价、死状态输出观察不可区分而基态不同。按因果表达力27/9/1及独立三异值81比较备选，不以格数论；不建UH3/新候选/不耗预算/不重跑；新构造仍须预注册+D+用户授权；MAP无节点边变化，9b/10未通过。
+
+
 **2026-12-24 A · Q-GAP13-5 最小单元备选补全：费用/三写者与历史读取覆盖（零转移）。** [裁决](decisions/A_UH2_MINIMAL_CELL_COMPLETION_AND_HISTORY_COVERAGE.md) · [备选结果](science/Q-GAP13-5_UH2_CONTINUOUS/minimal_cell_combination_alternatives.json) · [MAP](PROJECT_MAP.md)。只读归档补全：7次组合提交全为二元冲突、费用8合计56、仅索引0..2，三写者{0,1,2}与索引3未实测；观测表(1,2,0)三对结果互异→无宿主回退普通表至少3格，三写者闭合需4格；92=23×4对齐窗平铺为工程选择非必然。历史潜在读取覆盖：A保留16坐标跨7窗/28潜在材料目标字段，明13坐标跨9窗/36字段；未来同窗写入按现行规则会读保留坐标但可达性/实际处理变化OPEN；归一化阴性仍仅固定快照局部，不证功能同一/历史可删。不建UH3/新候选/不耗预算/不重跑；下一步零转移行为等价商与资源费用下界；新实验仍须预注册+D+用户授权；MAP无节点边变化，9b/10未通过。
 
 

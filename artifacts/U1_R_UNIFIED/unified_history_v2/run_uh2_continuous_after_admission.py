@@ -54,7 +54,7 @@ def main():
     if CLAIM.exists() or out_path.exists(): raise SystemExit('REFUSED: claim or result exists (no retry)')
     claim={'schema':'u1r-uh2-continuous-one-shot-claim-v1','state':'DURABLY_CLAIMED_BEFORE_FIRST_CALL','timestamp_unix':time.time(),
            'prereg_sha256':prereg_sha,'executor_sha256':executor_sha,'candidate_source_sha256':EXPECTED_SOURCE_SHA,
-           'budget_calls':8,'one_shot_consumed':True,'no_retry_after_interruption':True,'result_file':out_path.name}
+           'base_runner_sha256':BASE_RUNNER_SHA256,'budget_calls':8,'one_shot_consumed':True,'no_retry_after_interruption':True,'result_file':out_path.name}
     payload=(json.dumps(claim,sort_keys=True,indent=2)+'\n').encode()
     fd=os.open(str(CLAIM),os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o644)
     try: os.write(fd,payload); os.fsync(fd)

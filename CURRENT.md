@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-24 A · Q-GAP13-5 连续实验AUD-384—387收口：claim补字段/注释修正/宽字符边界（零执行待新D）。** [裁决](decisions/A_UH2_CONTINUOUS_AUD384_387_FIXES.md) · [连续执行器](artifacts/U1_R_UNIFIED/unified_history_v2/run_uh2_continuous_after_admission.py) · [预注册](artifacts/U1_R_UNIFIED/unified_history_v2/continuous_prereg.json) · [MAP](PROJECT_MAP.md)。补AUD385：一次性claim实际dict增加base_runner_sha256；AUD386残留C.R0=2注释改为C.R0=0逻辑变量同步口径；AUD384 helperSHA校验保留；AUD387接受无宽字符输入/仅内部最小单元局部因果边界，非统一基础物理Φ。预注册SHA仍8af5928e（字节未变）；新runner SHA f8b9e648…；py_compile/静态8预测一致性/claim字段/注释断言通过，usage refusal exit1无claim文件，零执行。下一步独立D绑定新runner+prereg准入+用户新8次授权一次；不重跑前8、不建UH3/US2等、不改冻结/旧入口/GRANT/旧证据；MAP无节点边变化，9b/10未通过。
+
+
 **2026-12-24 A · Q-GAP13-5 连续实验AUD-379—383绑定修复与单逻辑对照口径（零执行待新D/用户）。** [裁决](decisions/A_UH2_CONTINUOUS_AUD379_383_BINDINGS.md) · [连续预注册](artifacts/U1_R_UNIFIED/unified_history_v2/continuous_prereg.json) · [连续执行器](artifacts/U1_R_UNIFIED/unified_history_v2/run_uh2_continuous_after_admission.py) · [MAP](PROJECT_MAP.md)。补齐AUD381动态helper依赖绑定：runner硬编码并预检旧`run_uh2_validation_after_admission.py` SHA `5d1ffe4d…`，claim/结果同时记录base_runner_sha256；AUD383文字统一为cell2(slot2 for{1,2})→cell3链，数组断言本就一致；AUD380明确主/对照唯一逻辑供值变量C.R0(2 vs0)，rows与history_rows中C.R0同步变化（两个存储位置同步，非单个完整状态槽）。新continuous_prereg SHA8af5928e…（源码1802885a与预算8不变），新runner SHA d7f4b569…；py_compile、helper哈希和8预测一致性通过，usage refusal exit1且不产生claim文件，零执行、无D/user凭证。AUD382本地O_EXCL/fsync防重限制保留，未声称跨宿主/强中断事务恢复。下一步独立D绑定新prereg/runner准入+用户新8次授权后一次执行；不改冻结/旧入口/GRANT/旧证据；MAP无节点边变化，9b/10未通过。
 
 

@@ -40,7 +40,7 @@ def main():
     assert c[1]['composed_committed'] and c[1]['composed_committed'][0]['result']==2
     # Legacy cannot use table window history delta to activate A/B: target A.cell3 unchanged at step2.
     assert l[1]['relation_changes']==[], l[1]['relation_changes']
-    # Single-field matched control C.R0=2: step1 no material change -> no step2 delta -> no conflict output.
+    # Single logical variable control C.R0=0 (rows/history_rows synchronized): step1 no material change -> no step2 delta -> no conflict output.
     assert cn[0]['relation_changes']==[] and cn[1]['relation_changes']==[] and ln[1]['relation_changes']==[]
     prereg={'schema':'u1r-uh2-continuous-endogenous-prereg-v1','candidate_id':uh.CANDIDATE_ID,
       'candidate_source':basep['candidate_source'],'prereg_parent':{'file':'candidate_prereg.json','sha256':hashlib.sha256((HERE/'candidate_prereg.json').read_bytes()).hexdigest()},

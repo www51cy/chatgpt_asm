@@ -538,3 +538,7 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-24 A · Q-GAP13-5 连续实验依赖绑定与文字口径修复（零执行）
 
 [裁决](../../decisions/A_UH2_CONTINUOUS_AUD379_383_BINDINGS.md)、[连续预注册](../../artifacts/U1_R_UNIFIED/unified_history_v2/continuous_prereg.json)、[连续执行器](../../artifacts/U1_R_UNIFIED/unified_history_v2/run_uh2_continuous_after_admission.py)、[MAP](../../PROJECT_MAP.md)。补AUD381 helper runner绑定（预检SHA5d1ffe4d、claim/结果记录base_runner_sha256）；AUD383文字统一cell2(slot2)→cell3；AUD380明确C.R0逻辑变量在rows/history_rows同步变（2个存储位置）。新continuous_prereg SHA8af5928e、新runner SHA d7f4b569（源码1802885a/预算8未变），一致性/usage refusal通过且无claim创建；零执行、无D/user凭证。下一步独立D绑定新prereg/runner+用户新8次授权一次；不改冻结/旧入口/GRANT/旧证据，MAP无节点边变化，9b/10未通过。
+
+## 2026-12-24 A · Q-GAP13-5 连续实验AUD-384—387收口（零执行）
+
+[裁决](../../decisions/A_UH2_CONTINUOUS_AUD384_387_FIXES.md)、[执行器](../../artifacts/U1_R_UNIFIED/unified_history_v2/run_uh2_continuous_after_admission.py)、[预注册](../../artifacts/U1_R_UNIFIED/unified_history_v2/continuous_prereg.json)、[MAP](../../PROJECT_MAP.md)。claim dict补base_runner_sha256；注释C.R0=0同步修正；helperSHA绑定保留；无宽字符仅局部内部因果边界。prereg SHA8af5928e未变，新runner f8b9e648；静态一致/refusal通过零claim；待新D绑定runner+prereg与用户新8次授权；不重跑前8、不改冻结/旧入口/GRANT/旧证据；MAP无节点边变化，9b/10未通过。

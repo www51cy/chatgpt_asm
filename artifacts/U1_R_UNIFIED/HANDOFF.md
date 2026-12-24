@@ -550,3 +550,7 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-24 A · Q-GAP13-5 UH-2连续内生实验新8次实际PASS
 
 [裁决](../../decisions/A_UH2_CONTINUOUS_8_ACTUAL_RESULT.md)、[实际结果](../../artifacts/U1_R_UNIFIED/unified_history_v2/continuous_validation_8_result.json)、[最终状态](../../artifacts/U1_R_UNIFIED/unified_history_v2/UH2_CONTINUOUS_EXECUTION_FINAL_STATUS.json)、[claim](../../artifacts/U1_R_UNIFIED/unified_history_v2/UH2_CONTINUOUS_ONE_SHOT_CLAIM.json)、[D准入](../../artifacts/U1_R_UNIFIED/unified_history_v2/UH2_CONTINUOUS_D_ADMISSION.json)、[用户授权](../../artifacts/U1_R_UNIFIED/unified_history_v2/USER_AUTHORIZATION_UH2_CONTINUOUS_V1.json)、[MAP](../../PROJECT_MAP.md)。D准入c7806c92/用户授权3b2a12cd；runner自建fsync claim516f399f后一次运行8次PASS_UH2_CONTINUOUS_8，结果a77fab97：8事件全COMMIT/8 distinct/逐字段合预注册，总成本候选162844对照161684(+1160)。主链step1 C历史P0差写表cell2 0→2，step2机器历史差cell2 0→2触发A/B冲突表字[2,1,2,0]→2写cell3 0→2；C.R0单逻辑变量对照无变化；legacy step2无A/B激活。边界固定内部单元2拍局部因果无宽字符、非共同Φ/自然/递归/旧F/D04；新8已耗禁重跑；事后D待；MAP无节点边变化，9b/10未通过。
+
+## 2026-12-24 A · Q-GAP13-5 UH-2事后AUD-398—402接受与功能分析
+
+[裁决](../../decisions/A_UH2_CONTINUOUS_POST_AUDIT_398_402_AND_NEXT.md)、[D事后审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/POST_RUN_AUDIT.md)、[功能分析](../../science/Q-GAP13-5_UH2_CONTINUOUS/post_run_functional_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受398-402有限实测；新能力为机器产表条件差异激活后继冲突，非联合新值/机制形成。功能分析：A raw1 unrealized、B raw2 realized、结果2=B原始值，A非必要；C同值写；cell3下游未消费；3 accepted≠3生产贡献。下一步不建UH3/延长链，要求贡献反事实必要性、下游消费、组织内生/宽字符统一、固定物理资源闭包；新8与前8已耗禁重跑，不改冻结/旧入口/GRANT/旧证据，MAP无节点边变化，9b/10未通过。

@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-24 A · Q-GAP13-5 UH-2连续实验事后审计AUD-398—402接受与功能贡献分析。** [裁决](decisions/A_UH2_CONTINUOUS_POST_AUDIT_398_402_AND_NEXT.md) · [审计原件](science/Q-GAP13-5_UH2_CONTINUOUS/POST_RUN_AUDIT.md) · [功能分析结果](science/Q-GAP13-5_UH2_CONTINUOUS/post_run_functional_analysis.json) · [MAP](PROJECT_MAP.md)。接受AUD398-402 LIMITED ACCEPTANCE：8事件/40字段/矩阵摘要/信用独立核验通过，cost候选162844/对照161684(+1160)抽象；实际新能力限定为机器step1写的表窗口材料差(0,11):0→2在step2通过有效读取激活A/B冲突并写cell3 0→2，非共同Φ/自然/递归/宽字符。补零转移功能分析（结果SHA9402e2d7）：step2 A raw1 unrealized、B raw2 realized、合成结果2等于B原始值；A对值2无必要性，表合成本事件未产生超出B的新值；C写cell2=2同值；3 accepted≠3生产贡献，cell3后继消费未证。下一步不建UH3/延长链，按生产性贡献反事实必要性、下游真实消费、组织内生形成、统一固定物理/宽字符与资源闭合要求，先统一结构推导/构造设计，新运行须D+用户授权。新8与前8已耗禁重跑；不改冻结/旧入口/GRANT/旧证据；MAP无节点边变化，9b/10未通过。
+
+
 **2026-12-24 A · Q-GAP13-5 UH-2连续内生实验新8次实际计算PASS_UH2_CONTINUOUS_8（有限实测）。** [裁决](decisions/A_UH2_CONTINUOUS_8_ACTUAL_RESULT.md) · [实际结果](artifacts/U1_R_UNIFIED/unified_history_v2/continuous_validation_8_result.json) · [最终状态](artifacts/U1_R_UNIFIED/unified_history_v2/UH2_CONTINUOUS_EXECUTION_FINAL_STATUS.json) · [D准入](artifacts/U1_R_UNIFIED/unified_history_v2/UH2_CONTINUOUS_D_ADMISSION.json) · [用户授权](artifacts/U1_R_UNIFIED/unified_history_v2/USER_AUTHORIZATION_UH2_CONTINUOUS_V1.json) · [MAP](PROJECT_MAP.md)。独立D准入commit c7806c92（文件1bb644f6）与用户明确授权commit3b2a12cd入库；执行器Pre-call O_EXCL+fsync claim SHA516f399f…（one-shot已耗/no retry）后恰运行一次：结果SHAa77fab97… PASS_UH2_CONTINUOUS_8，8事件全COMMIT/8 distinct after、逐字段合预注册，实际总费用候选162844/对照161684(+1160)。实际主链：step1 C由C.P0历史差(2,2):1→2激活普通WRITE将表窗cell2 0→2(40709/12539,cleared[[2,2]])；step2机器产生的cell2历史差(0,11):0→2原生触发A/B冲突{1,2}，表字[2,1,2,0]索引2→2写A.cell3 0→2(committed3,40717/12531,cleared[[0,11]]);legacy step2无A/B激活cell3不变；C.R0=0单逻辑变量同步对照两拍无变化。边界：固定内部最小单元格2拍局部内生因果实测，无宽字符参与，非共同Φ/自然/递归/旧F/D04；新8次一次性已消耗禁止重跑、前8不重跑；不建UH3/US2/UB2/CB2、不改冻结/旧入口/GRANT/旧证据；独立事后D审计待；MAP无节点边变化，阶段9b/10未通过。
 
 

@@ -1,0 +1,153 @@
+{
+  "all_commit": true,
+  "boundaries": [
+    "Post-run read-only event analysis; no machine transition executed or authorized.",
+    "Counterfactual writer values are algebraic from raw proposals and event outcome, not executed machine counterfactuals.",
+    "No wide-character input; preconstructed organization; not common Phi, natural mechanism formation, recursive accumulation, 9b or 10."
+  ],
+  "distinct_after": 8,
+  "events_checked": 8,
+  "main_candidate_step2": {
+    "accepted_rel_count": 3,
+    "composed_conflict": [
+      {
+        "field": [
+          0,
+          12
+        ],
+        "result": 2,
+        "table_index": 2,
+        "table_window": [
+          0,
+          0
+        ],
+        "table_word": [
+          2,
+          1,
+          2,
+          0
+        ],
+        "values": [
+          1,
+          2
+        ]
+      }
+    ],
+    "composition_table_lookup": [
+      {
+        "field": [
+          0,
+          12
+        ],
+        "result": 2,
+        "table_index": 2,
+        "table_window": [
+          0,
+          0
+        ],
+        "table_word": [
+          2,
+          1,
+          2,
+          0
+        ],
+        "values": [
+          1,
+          2
+        ]
+      }
+    ],
+    "counterfactual_writer_values_implied": {
+      "A_only": 1,
+      "B_only": 2,
+      "observed_composite": 2
+    },
+    "findings": [
+      "A raw write 1 to target field [0,12] is not realized (committed 2); A does not contribute the final value.",
+      "B raw write 2 equals the observed composite committed value 2; removing A would leave B-only result 2, so A is not shown functionally necessary for target value in this transition.",
+      "The table conflict composition did not produce a value absent from every single contributor: 2 is B raw value; the observed new causal role is table-window history delta activating the conflict relations.",
+      "C writes value 2 to field [0,11] equal to its pre-transition value 2 (same-value write); participation is not new material production.",
+      "Three accepted relations are not three productive contributions; raw realization and functional necessity must be separated (AUD-401).",
+      "Target field [0,12] new value 2 is not consumed by any later executed transition in this 2-step experiment; downstream productive reuse remains unverified."
+    ],
+    "raw_proposals_to_target": [
+      {
+        "actor": 0,
+        "address": 48,
+        "committed": 2,
+        "field": [
+          0,
+          12
+        ],
+        "raw": 1,
+        "realized": false
+      },
+      {
+        "actor": 1,
+        "address": 48,
+        "committed": 2,
+        "field": [
+          0,
+          12
+        ],
+        "raw": 2,
+        "realized": true
+      }
+    ],
+    "raw_write_realization": [
+      {
+        "actor": 0,
+        "address": 48,
+        "committed": 2,
+        "field": [
+          0,
+          12
+        ],
+        "raw": 1,
+        "realized": false
+      },
+      {
+        "actor": 1,
+        "address": 48,
+        "committed": 2,
+        "field": [
+          0,
+          12
+        ],
+        "raw": 2,
+        "realized": true
+      },
+      {
+        "actor": 2,
+        "address": 48,
+        "committed": 2,
+        "field": [
+          0,
+          11
+        ],
+        "raw": 2,
+        "realized": true
+      }
+    ],
+    "same_value_write_C": {
+      "committed": 2,
+      "field": [
+        0,
+        11
+      ],
+      "pre_value": 2,
+      "raw": 2,
+      "realized": true
+    },
+    "target_after": 2,
+    "target_before": 0,
+    "target_committed": 2,
+    "target_field": [
+      0,
+      12
+    ]
+  },
+  "schema": "u1r-uh2-continuous-post-run-functional-analysis-v1",
+  "source_result_sha256": "a77fab973f0756eb2f4dac41fb09b7d18a5e9d69260bf55f11c7f939148ac4e9",
+  "zero_machine_transitions": true
+}

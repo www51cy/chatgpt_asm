@@ -1,0 +1,17 @@
+{
+  "schema": "u1r-clr1-t8-execution-status-v1",
+  "state": "BLOCKED_BEFORE_EXECUTION",
+  "authorized": true,
+  "one_shot_consumed": false,
+  "calls_attempted": 0,
+  "calls_completed": 0,
+  "budget_calls": 25880,
+  "audited_head": "e366ea3ae2b18b0b9899fe87a12e50f3e2060dd5",
+  "credential_head": "4ba87600a3fe39281bf7b080ce67c3b3d2e0a34f",
+  "blocker": "Local git ls-remote and HTTPS API fail DNS resolution; connector can read archives as base64 but no available verified transfer into local runtime. No runner invocation.",
+  "required_archives": [
+    "artifacts/U1_R_G1/world.jsonl.gz",
+    "artifacts/U1_R_UNIFIED/formation_integration_world.jsonl.gz"
+  ],
+  "next": "Recover exact pinned dependencies into runtime, verify runner identity, execute once with existing credentials; no repeat authorization needed."
+}

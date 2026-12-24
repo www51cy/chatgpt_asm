@@ -153,3 +153,7 @@
 - 接受HOLD，不申请CB-1执行；在同候选源码修复材料域限制：仅 `M..BORN-1` 92材料格做 Z3 异值组合，非材料冲突保持冻结拒绝并整条拒绝；事件分 `participating/composed_attempted/committed/committed_writes/raw_write_realization/necessary_contributors`，不再用含混accepted；成本分requested/charged/compare_charged/composition_requested/charged。
 - 预注册v2扩6种子：{0,2}冲突、无冲突、{1,2}互补both/onlyA/onlyB、非材料冲突负控；`C({1,2})=0`为互补判据，onlyA=1/onlyB=2；非结合性(1⋆1)⋆2=0≠1⋆(1⋆2)=1保留边界。
 - 源码SHA `50322004…`，checkpoint `U1-R-G1-CB1/v2`；零转移构造通过，未执行机器/自然；旧F/下游消费/完整成本待D与执行。详见 [CB-1结果](../base_composition_v1/RESULT.md)。
+
+## 16. CB-1 v2 有限代数审计与 HOLD 维持（零转移）
+
+- 独立逐条复核AUD-209—215后维持CB-1 v2 HOLD、不增CB-2。有限枚举81个三态集合组合律：Z3 sum非结合（(1⋆1)⋆2=0≠1⋆(1⋆2)=1）；二元交换幂等结合律27个，n元一致后9个（6全序半格无novel pair +3 V半格需选bottom/novel pair）。见 [CB-1代数结果](../base_composition_v1/composition_algebra_result.json)。该边界不否认一步集合假设，但禁止递归/任意分组及“Z3由历史唯一导出的”声称；旧F/后继消费/成本/D准入仍未验，候选执行0。

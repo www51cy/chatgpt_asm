@@ -20,3 +20,10 @@
 - 保留冻结 U1-R 3槽×102/92格、物理/ROM、derive、reads∩delta激活、H'=X历史、GRANT、观察/检查点行；无新字段/格/opcode/目标D/K/模板。
 - 仅材料字段异值集合 sum(V) mod 3；单值幂等；非材料冲突依冻结拒绝；独立CB1World/checkpoint；候选/旧/自然转移0。
 - 仍未证明：向量/指针组合语义、递归重组或任意分组、旧F保持、完整成本精化、实际机器ONP能力、自然；需独立D审查和用户授权后再固定有限执行器/预算。
+
+## 3. 有限三元组合代数审计（零机器转移）
+
+[analyze_composition_algebra.py](analyze_composition_algebra.py)穷举81个三态集合组合律，输出 [composition_algebra_result.json](composition_algebra_result.json) 与 [composition_laws.csv](composition_laws.csv)：
+- Z3 sum 律非结合（见证 `(1⋆1)⋆2=0 ≠ 1⋆(1⋆2)=1`）；
+- 二元交换/幂等/结合律27个；完整n元集合一致后仅9个：6个全序半格（无novel pair）与3个V半格（选定一个bottom，top pair合成bottom，存在novel pair）；
+- 因此结合性与二元novel互补要求选定bottom而破坏值对称；Z3求和并非由3值域唯一推导，只作为待检验一步集合假设。CB-1 v2维持HOLD，不增CB-2、不执行转移。

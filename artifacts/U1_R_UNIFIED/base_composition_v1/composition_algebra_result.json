@@ -1,0 +1,152 @@
+{
+  "boundary": "Pure finite algebra audit only; no machine transition or physical capability claim.",
+  "conclusions": [
+    "Z3 sum(V) mod 3 is one of 81 set laws; it is not associative when a*a=a and a*b=C({a,b}) is extended to self pairs.",
+    "Among 81 laws, 9 are associative and fully n-ary consistent: 6 total-order semilattices (no novel pair) and 3 V-semilattices (top pair composes to a chosen bottom; one novel pair).",
+    "Therefore non-associativity does not make CB-1 invalid as a one-step snapshot hypothesis, but forbids arbitrary regrouping/recursive algebra claims.",
+    "Associativity plus novel binary complementarity requires selecting one of {0,1,2} as bottom/triple result, breaking value symmetry; Z3 sum is a distinct non-associative choice, not derived uniquely from the 3-value domain."
+  ],
+  "counts": {
+    "binary_associative_commutative_idempotent_laws": 27,
+    "fully_nary_consistent_associative_laws": 9,
+    "laws_with_at_least_one_novel_pair": 57,
+    "nary_consistent_with_novel_pair": 3,
+    "nary_consistent_without_novel_pair": 6
+  },
+  "domain": {
+    "multi_value_subsets": 4,
+    "nonempty_subsets": 7,
+    "possible_set_laws": 81,
+    "values": [
+      0,
+      1,
+      2
+    ]
+  },
+  "nary_consistent_laws": [
+    {
+      "law": {
+        "01": 0,
+        "012": 0,
+        "02": 0,
+        "12": 0
+      },
+      "novel_pairs": [
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "law": {
+        "01": 0,
+        "012": 0,
+        "02": 0,
+        "12": 1
+      },
+      "novel_pairs": []
+    },
+    {
+      "law": {
+        "01": 0,
+        "012": 0,
+        "02": 0,
+        "12": 2
+      },
+      "novel_pairs": []
+    },
+    {
+      "law": {
+        "01": 0,
+        "012": 2,
+        "02": 2,
+        "12": 2
+      },
+      "novel_pairs": []
+    },
+    {
+      "law": {
+        "01": 1,
+        "012": 1,
+        "02": 0,
+        "12": 1
+      },
+      "novel_pairs": []
+    },
+    {
+      "law": {
+        "01": 1,
+        "012": 1,
+        "02": 1,
+        "12": 1
+      },
+      "novel_pairs": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "law": {
+        "01": 1,
+        "012": 1,
+        "02": 2,
+        "12": 1
+      },
+      "novel_pairs": []
+    },
+    {
+      "law": {
+        "01": 1,
+        "012": 2,
+        "02": 2,
+        "12": 2
+      },
+      "novel_pairs": []
+    },
+    {
+      "law": {
+        "01": 2,
+        "012": 2,
+        "02": 2,
+        "12": 2
+      },
+      "novel_pairs": [
+        [
+          0,
+          1
+        ]
+      ]
+    }
+  ],
+  "schema": "u1r-cb1-ternary-composition-algebra-v1",
+  "z3_sum_law": {
+    "associative": false,
+    "associativity_witness": {
+      "equal": false,
+      "left": {
+        "expression": "(1*1)*2",
+        "value": 0
+      },
+      "right": {
+        "expression": "1*(1*2)",
+        "value": 1
+      }
+    },
+    "law": {
+      "01": 1,
+      "012": 0,
+      "02": 2,
+      "12": 0
+    },
+    "nary_consistent": false,
+    "novel_pairs": [
+      [
+        1,
+        2
+      ]
+    ]
+  }
+}

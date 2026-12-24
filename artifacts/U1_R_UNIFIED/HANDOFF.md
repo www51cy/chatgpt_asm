@@ -498,3 +498,7 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-24 A · Q-GAP13-5 UH-1 AUD-309—317暂停与共同基础因果Φ
 
 [裁决](../../decisions/A_UH1_AUD309_317_COMMON_BASE_REQUIREMENT.md)、[UH-1结果](../../artifacts/U1_R_UNIFIED/unified_history_v1/RESULT.md)、[状态](../../artifacts/U1_R_UNIFIED/unified_history_v1/UH1_RESEARCH_STATUS.json)、[MAP](../../PROJECT_MAP.md)。接受LIMITED ACCEPTANCE，撤回5次（0/5无D/用户授权/执行），不靠改Unified+补runner结项；源码/预注册保留为整合原型负资产。AUD310混用profile阻断；311历史无后继消费；312表/规则分开验；313表条件不入原生触发/清除；314set压缩无等价；315三机制整合非共同Φ；316拒绝成本未闭合；317 source_seed误写无runner。下一构造须同固定Φ、一次加工结果同时作后继条件/有效历史(反事实)/新规则r_new∈Q\R0且后继实际用，资源闭合；零执行，不建US2/US3/UB2/CB2、不补UR1、不改冻结/旧入口/GRANT/旧证据；MAP无节点边变化，阶段9b/10未通过。
+
+## 2026-12-24 A · Q-GAP13-5 Φ数学推导与AUD-318—324处置
+
+[裁决](../../decisions/A_PHI_MATHEMATICAL_DERIVATION.md)、[UH-1结果](../../artifacts/U1_R_UNIFIED/unified_history_v1/RESULT.md)、[状态](../../artifacts/U1_R_UNIFIED/unified_history_v1/UH1_RESEARCH_STATUS.json)、[MAP](../../PROJECT_MAP.md)。接受AUD318-324；纠正UT-1为UH-1，UH1 RESULT顶部HELD横幅。AUD320撤回同一P三角色必要条件（仅充分见证）；AUD321单物理可多合法路径、禁宿主预装目标模块；停局部审计循环。数学推导定义有效历史商与K_Φ(X)，共同约束统一材料来源/历史有效/组合新产物/规则可加工Q\R0/依赖闭合/容量资源闭合；提出有限基底Σ+有界模式项+统一组合算子∘候选模式，下一需具体Φ源码/预注册与D+用户授权实算；零新机器转移，不改冻结/旧入口/GRANT/旧证据；MAP无节点边变化，阶段9b/10未通过。

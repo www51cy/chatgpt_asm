@@ -44,3 +44,10 @@
 - 本轮实际交付：同U1-R包内版本化候选源码+零转移预注册+门控执行器；**不**自行生成D准入或用户授权，不执行任何转移，不替换冻结基座/旧入口，不修改CB-1/T8/CB-2。
 - 下一步必须由独立D在运行前审查并提交准入身份，再由用户明确授权，才可执行固定16次；不得重跑/扩预算/擅自进入自然运行。
 - 若UB-1被D否定或实际失败，须保留事件与原因，按AUD-242区分具体反例与OPEN；不把本候选视为最终统一基础组合律。
+
+## 5. AUD-249—253 审计处置与AUD-252零转移可达性核验
+
+- 裁决见 [A_UB1_AUD249_253_SCOPE_AND_REACHABILITY.md](../../../decisions/A_UB1_AUD249_253_SCOPE_AND_REACHABILITY.md)。UB-1源码（`6d29d53d…`）、预注册（`4842dbab…`）与执行器（`9de7d4a1…`）保持精确版本不变；未执行机器转移。
+- **实验声明范围**：固定16次只验证材料定义窗口组合、单写/非材料边界、unified内容规则及“已激活冲突关系的后续组合结果可受普通表写入影响”。**不**验证组合表变化独立激活后继关系（AUD-249），**不**验证严格单变量表因果隔离（AUD-250：两表对照种子同时改变cell0与目标cell1），**不**解决顺序/重复/来源被集合压缩的问题（AUD-251），不证旧F/下游/自然。
+- **AUD-252零转移核验**：脚本 [audit_aud252_reachability.py](audit_aud252_reachability.py)，结果 [aud252_reachability_result.json](aud252_reachability_result.json)，状态 `AUD252_NATIVE_LEGAL_PATH_UNREACHABLE`。256个4-trit字分类中81个三元操作字；合法live行92格置HOLE全部非法；7种子纯 `prepare` 输出均legal且live行无HOLE；三元材料写者仅WRITE_SELF（live self）与WRITE_CHILD（live或唯一PARENT归属pending，同actor同R0不能形成异值），ALLOC/HALT材料值均为HOLE=3；任何非三元材料冲突在表组合前整条拒绝；81个live三元表字×4索引均三元。故拒绝后重查表在本域恒三元，`_compose_ub1`非三元异常分支在冻结原生合法derive下不可达。边界：非原生人工状态/未来接口变更不在证明内；核验本身零机器转移，不是执行。
+- **AUD-253**：执行器仅校验准入文件字段与40hex commit，不验证独立D来源；本轮审计未签发执行准入凭证，故保持待独立D精确版本准入+用户明确授权后再执行固定16次。

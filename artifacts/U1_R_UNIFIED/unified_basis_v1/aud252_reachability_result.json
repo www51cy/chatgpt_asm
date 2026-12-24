@@ -1,0 +1,58 @@
+{
+  "boundaries": [
+    "This is a zero-transition reachability analysis over frozen legal states/derive and domain invariants, not a machine execution.",
+    "It does not prove safety for manually mutated non-native states/relations or future candidate interface changes.",
+    "UB-1 source/prereg were not changed; exact-version independent D admission remains required before any execution."
+  ],
+  "candidate_source_sha256": "6d29d53d905734f4f379a0689808b459194c6fc67f24e670eddce5088fb8d63c",
+  "live_material_hole_legal_cases": 0,
+  "live_ternary_table_words": 81,
+  "post_rejection_nonternary_result_native_reachable": false,
+  "prepare_legal_seed_count": 7,
+  "prereg_sha256": "4842dbab02a4c911b57972fd34cb324fbbd2a3a02ca3b64a5c01fb26a3c18f7e",
+  "schema": "u1r-ub1-aud252-reachability-v1",
+  "status": "AUD252_NATIVE_LEGAL_PATH_UNREACHABLE",
+  "word_classes": {
+    "ALLOC:free-target material=3(HOLE)": 9,
+    "HALT:self-live material=3(HOLE) or S write only": 9,
+    "LOAD:nonmaterial R0 write only": 9,
+    "NEXT/SET/ZERO:nonmaterial P0 write only": 9,
+    "READ:nonmaterial R0 write only": 9,
+    "SEAL:nonmaterial S/BORN write only": 9,
+    "WRITE_CHILD:live-or-pending-owned ternary R0": 5,
+    "WRITE_SELF:live-self ternary R0": 4,
+    "hole-word/no-relation": 175,
+    "unsupported/no-relation": 18
+  },
+  "word_enumeration_total": 256,
+  "writer_origins": {
+    "ALLOC": {
+      "material_value": "3 (HOLE) for all 92 material cells of free(e)",
+      "note": "Multi-actor ALLOC controls conflict nonmaterial (e.g. PARENT); material values are all HOLE=3 not distinct ternary.",
+      "produced_by": "op=0; targets an unoccupied free slot S=0",
+      "target_status": "free S=0 only",
+      "ternary_conflict_possible": false
+    },
+    "HALT": {
+      "material_value": "3 (HOLE) for all material cells",
+      "note": "Any coexistence with a ternary WRITE on a key yields nonternary conflict {3,v}, whole-writer rejected before table composition.",
+      "produced_by": "op=5 when child exists live; writes free(self epoch) into self live row",
+      "target_status": "self live S=2",
+      "ternary_conflict_possible": false
+    },
+    "WRITE_CHILD": {
+      "material_value": "R0 in {0,1,2}",
+      "pending_distinct_writer_impossible": "For pending target, target-guard requires PARENT == handle(actor, E). Only that parent actor can match; all relations from one actor share the same snapshot R0, so all material writes have one value, not distinct.",
+      "produced_by": "op=2 arg even; active live actor with resolved child",
+      "table_row_has_hole": "only live S=2/3; legal forbids HOLE",
+      "target_status": "child S=2/3 live OR pending S=1 owned by exact PARENT handle"
+    },
+    "WRITE_SELF": {
+      "material_value": "R0 in {0,1,2} (R0=3 rejected before write)",
+      "produced_by": "op=2 arg odd; active live actor",
+      "table_row_has_hole": false,
+      "target_status": "self, active live S=2"
+    }
+  },
+  "zero_machine_transitions": true
+}

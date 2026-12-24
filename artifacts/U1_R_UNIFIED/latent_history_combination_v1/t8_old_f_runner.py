@@ -103,7 +103,7 @@ def activity_proxy_present(e, before_rows, after_rows):
                 e["seal"] or e["released"] or before_rows != after_rows)
 
 
-def state_digest(law, hw):
+def old_domain_state_digest(law, hw):
     payload = {"law": law, "profile": hw.base.profile, "rows": hw.base.rows,
                "history": hw.history, "tick": hw.base.tick,
                "credit": hw.base.credit}
@@ -172,11 +172,12 @@ def main():
         "cost_delta_histogram": collections.Counter(),
     }
     out_doc = {
-        "schema": "u1r-clr1-t8-old-f-result-v3",
+        "schema": "u1r-clr1-t8-old-f-result-v4",
         "state": "FAILED",
         "executed": False,
         "candidate_source_sha256": CANDIDATE_SHA,
         "prereg_sha256": prereg_sha,
+        "executor_sha256": executor_sha,
         "boundary": ("Fixed old-domain probe comparison only; not natural/future "
                      "equivalence; formation_trial includes permit/128-reserve, so "
                      "formation vs CLR-1 differences are reported separately and "
@@ -203,10 +204,10 @@ def main():
                 for ref in rs:
                     progress["replay_calls_attempted"] += 1
                     after, *_ = tr.evolve_history(w, formation_trial=trial)
-                    if after.digest() != ref["after"]:
-                        raise AssertionError(("archive replay mismatch", law, key))
                     replay_calls += 1
                     progress["replay_calls"] = replay_calls
+                    if after.digest() != ref["after"]:
+                        raise AssertionError(("archive replay mismatch", law, key))
                     w = after
                     add_state(law, w)
         progress["states"] = len(states)
@@ -270,7 +271,7 @@ def main():
                         progress["strict_diff_examples_saved"] += 1
                         progress["strict_diff_examples"].append({
                             "law": law, "token": tok,
-                            "state_digest": state_digest(law, hw),
+                            "old_domain_state_digest": old_domain_state_digest(law, hw),
                             "K_equal": k_eq, "Y_equal": y_eq,
                             "status_equal": status_eq, "rows_equal": rows_eq,
                             "history_equal": hist_eq,
@@ -297,6 +298,8 @@ def main():
                       if combined["strict_event_or_row_diff_total"]
                       else "NO_STRICT_DIFF_IN_FIXED_DOMAIN"),
             "activity_proxy_boundary": ("activity_proxy is coarse activity presence, not functional identity/preservation; formation comparator includes permit/128 reserve; no old-F functional preservation verdict follows solely from this status"),
+            "old_domain_state_digest_boundary": ("old_domain_state_digest is canonical projection of law/profile/rows/history/tick/credit, not a full machine checkpoint digest"),
+            "old_f_functional_preservation_verdict": "NOT_DETERMINED_BY_THIS_FIXED_SCREENING",
             "executed": True,
             "states": progress["states"],
             "probes": len(PROBES),

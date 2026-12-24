@@ -68,16 +68,28 @@ def main():
         json.dumps(evidence, sort_keys=True, indent=2) + "\n")
 
     prereg = {
-        "schema": "u1r-clr1-successor-lifecycle-prereg-v1",
+        "schema": "u1r-clr1-successor-lifecycle-prereg-v2",
         "status": "PREREGISTERED_NO_TRANSITION_EXECUTED_PENDING_INDEPENDENT_D_AND_USER_AUTH",
         "checkpoint_source": {
             "path": "artifacts/U1_R_UNIFIED/latent_history_combination_v1/small_validation_21_t5_final_checkpoint.json",
             "sha256": ck_sha, "digest": w.digest(),
         },
         "fixed_arms": [
-            {"arm": "candidate", "entry": "u1r.combination_v1.step_latent", "transition_calls": 1},
-            {"arm": "legacy", "entry": "u1r.step", "transition_calls": 1},
+            {"arm": "candidate", "entry": "u1r.combination_v1.step_latent", "input_type": "CLR1World (restored exact checkpoint)", "transition_calls": 1},
+            {"arm": "legacy", "entry": "u1r.step",
+             "input_type": "HistoryWorld obtained by exact type projection: candidate_checkpoint.inner",
+             "state_preservation": "all base rows, history rows, profile, tick, tape, cursor and credit preserved unchanged",
+             "control_boundary": "same complete state under a different physical law; NOT a continuous history of legacy U1-R itself",
+             "transition_calls": 1},
         ],
+        "executor": {
+            "path": "artifacts/U1_R_UNIFIED/latent_history_combination_v1/run_successor_lifecycle_after_admission.py",
+            "admission_schema": "u1r-clr1-lifecycle-d-admission-v1",
+            "admission_decision": "ADMIT_LIFECYCLE_BOUNDARY_2",
+            "user_authorization_schema": "u1r-clr1-lifecycle-user-authorization-v1",
+            "required_user_scope": "T5 successor lifecycle boundary 2 transitions",
+            "budget": 2,
+        },
         "transition_budget": 2,
         "expected_static": {
             "tick": 40001,

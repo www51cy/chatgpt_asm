@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-24 A · Q-GAP13-5 CLR-1 生命周期精确执行器与T8准入收口（AUD-188—193，零执行）。** [裁决](decisions/A_CLR1_LIFECYCLE_RUNNER_AND_T8_ADMISSION_AUD188_193.md) · [生命周期预注册v2](artifacts/U1_R_UNIFIED/latent_history_combination_v1/successor_lifecycle_prereg.json) · [生命周期runner](artifacts/U1_R_UNIFIED/latent_history_combination_v1/run_successor_lifecycle_after_admission.py) · [T8 runner](artifacts/U1_R_UNIFIED/latent_history_combination_v1/t8_old_f_runner.py)。接受AUD-188—193并最小准入收口：生命周期prereg v2定义legacy对照为T5检查点`inner`完整HistoryWorld类型投影（全字段保持、相同状态不同物理、非legacy连续历史），交付绑定prereg SHA c6f72530…/checkpoint a07d456a…/源与ROM/双准入JSON、2次调用、逐项断言的runner（编译+无授权拒绝，未执行）。T8 runner绑D执行器SHA aa1d3138…与ADMIT_T8_OLD_F_25880、用户授权budget_calls=25880/T8范围，重放completed先于摘要校验，投影摘要改名old_domain_state_digest，明确仅严格差异筛查不判旧F保持（verdict NOT_DETERMINED_BY_THIS_FIXED_SCREENING）；T8 25,880未执行。无机器/自然转移，地图v0.4 DRAFT/S01/旧证据不变，阶段9b/10未通过。
+
+
 **2026-12-24 A · Q-GAP13-5 SCI-AUD-187：T5后继寿命边界、待D一步预注册与T8执行器修正（零转移）。** [裁决](decisions/A_CLR1_SUCCESSOR_LIFECYCLE_BOUNDARY_T8_FIX.md) · [CLR-1结果](artifacts/U1_R_UNIFIED/latent_history_combination_v1/RESULT.md) · [生命周期证据](artifacts/U1_R_UNIFIED/latent_history_combination_v1/small_validation_21_successor_lifecycle_evidence.json) · [待D预注册](artifacts/U1_R_UNIFIED/latent_history_combination_v1/successor_lifecycle_prereg.json) · [T8执行器](artifacts/U1_R_UNIFIED/latent_history_combination_v1/t8_old_f_runner.py)。只读恢复T5最终检查点确认：tick40001,cursor2,credit28447,下一token ABSENT；A LIVE BORN1 cell0=2，age40000=TTL40000；按INPUT→AGE→GATE，下一拍AGE先释放A，值2被free HOLE消除，offered/accepted0，直接续算只能是寿命边界阴性，不能称后继复用。固定2次调用待D+用户授权的一步边界预注册（预测age_releases[0]/三槽S0/A.cell0→3；候选cost18136 credit35112，legacy17860/35388），本轮执行0，禁止改归档BORN/TTL/tape/程序冒充连续演化。T8 runner按AUD179—181修正：activity_proxy≠功能身份、严格差异分栏、差异样例state_digest+旧端口+原事件、attempted/completed计数与失败证据；T8 25,880未执行待独立D。地图保持v0.4 DRAFT/坐标S01/U10 OPEN，无节点边GAP变化；无机器/自然转移，冻结基座/入口/GRANT/旧证据不变，阶段9b/10未通过。
 
 

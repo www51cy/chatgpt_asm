@@ -111,3 +111,8 @@
 - 固定物理 INPUT→AGE→GATE 顺序下，下一正常拍 AGE 先释放 A，offered/accepted=0，材料值2被 free 行 HOLE=3 取代，不能直接称后继复用阳性；详见 [生命周期证据](small_validation_21_successor_lifecycle_evidence.json)。
 - 已固定待独立D+用户授权的2次调用边界测试 [successor_lifecycle_prereg.json](successor_lifecycle_prereg.json)：预期 `age_releases=[0]`、三槽S=0、A.cell0→3、status COMMIT；候选 cost/credit=18136/35112，legacy=17860/35388。本轮执行0次；不得修改归档BORN/TTL/tape/程序材料冒充原检查点连续演化。
 - T8执行器按AUD-179—181修正：粗活动代理≠功能身份、严格差异与activity proxy分栏、样例带state_digest+完整旧端口/事件、attempted/completed调用计数与失败证据；未执行25,880对照，待独立D准入。
+
+## 9. AUD-188—193 最小准入收口（零执行）
+
+- 生命周期预注册 v2（SHA `c6f72530…`）明确 legacy 对照为 `candidate_checkpoint.inner` 完整 `HistoryWorld` 投影（全 base/history/profile/tick/tape/cursor/credit 保持；相同状态不同物理规律对照，非legacy自然连续历史）；精确执行器 `run_successor_lifecycle_after_admission.py` 已交付/编译，硬绑定 prereg/checkpoint/源/ROM 与 D/用户准入字段，固定2次调用断言，未执行。
+- T8 runner（SHA `aa1d3138…`）按 AUD-189—193 修正：D准入绑定执行器SHA与`ADMIT_T8_OLD_F_25880`、用户授权绑定T8及`budget_calls=25880`、重放completed先于摘要比对、投影摘要改名`old_domain_state_digest`、结果显式`old_f_functional_preservation_verdict=NOT_DETERMINED_BY_THIS_FIXED_SCREENING`；25,880预算不变，未执行。

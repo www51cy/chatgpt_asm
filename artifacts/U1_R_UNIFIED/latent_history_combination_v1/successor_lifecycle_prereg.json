@@ -5,6 +5,14 @@
     "sha256": "a07d456afd481ca8e4d64e427a7baf6df43a204595565573c2589bcd4b519e11"
   },
   "execution_authorized": false,
+  "executor": {
+    "admission_decision": "ADMIT_LIFECYCLE_BOUNDARY_2",
+    "admission_schema": "u1r-clr1-lifecycle-d-admission-v1",
+    "budget": 2,
+    "path": "artifacts/U1_R_UNIFIED/latent_history_combination_v1/run_successor_lifecycle_after_admission.py",
+    "required_user_scope": "T5 successor lifecycle boundary 2 transitions",
+    "user_authorization_schema": "u1r-clr1-lifecycle-user-authorization-v1"
+  },
   "expected_static": {
     "A_cell0_after": 3,
     "A_material2_erased_by_AGE": true,
@@ -42,15 +50,19 @@
     {
       "arm": "candidate",
       "entry": "u1r.combination_v1.step_latent",
+      "input_type": "CLR1World (restored exact checkpoint)",
       "transition_calls": 1
     },
     {
       "arm": "legacy",
+      "control_boundary": "same complete state under a different physical law; NOT a continuous history of legacy U1-R itself",
       "entry": "u1r.step",
+      "input_type": "HistoryWorld obtained by exact type projection: candidate_checkpoint.inner",
+      "state_preservation": "all base rows, history rows, profile, tick, tape, cursor and credit preserved unchanged",
       "transition_calls": 1
     }
   ],
-  "schema": "u1r-clr1-successor-lifecycle-prereg-v1",
+  "schema": "u1r-clr1-successor-lifecycle-prereg-v2",
   "scientific_boundary": "Direct continuation from the archived T5 final checkpoint cannot be claimed as positive successor reuse: fixed INPUT->AGE->GATE-LIFECYCLE order predicts A release at the next transition and loss of value2 before composition. This test can only confirm that boundary/NEGATIVE. Do not modify archived BORN/TTL/tape/program material to obtain a positive while claiming continuity from the original checkpoint; any new versioned candidate or engineering counterfactual must be labeled, re-pre-registered, old-F/TTL-regressed, and independently admitted.",
   "status": "PREREGISTERED_NO_TRANSITION_EXECUTED_PENDING_INDEPENDENT_D_AND_USER_AUTH",
   "transition_budget": 2,

@@ -1,0 +1,269 @@
+{
+  "audited_commit": "d986bb4f5b49f23fd67fc2936dd91746f7e742a1",
+  "authorization_id": "D-UH2-CONTINUOUS-ZERO-VERIFY-01",
+  "bound_identities": {
+    "executor_sha256": "f8b9e6483babec64f5c4760fef9f137abf5eabf30cdbf998b577595d360e4bc1",
+    "helper_runner_sha256": "5d1ffe4dd76c40730e11492d767f3524697fb34425b44e6a0294cec76a53e84a",
+    "prereg_sha256": "8af5928e0224cc18b5f35378a014dba5b4d5b02dea0acf7366a1e8cb313cdfef",
+    "source_sha256": "1802885ae7852492173330d3d039b6ac8072274417b3a0c2356510bd50d5f9e3"
+  },
+  "boundaries": [
+    "Zero-transition verification only; no step_uh2/advance_uh2/u1r.step or machine budget consumed.",
+    "No ADMIT_UH2_CONTINUOUS_8 credential issued; final running admission remains independent D work + explicit user authorization.",
+    "No wide-character input in this experiment; local internal-cell causal test only, not common Phi/natural formation/9b/10."
+  ],
+  "checks": {
+    "any_claim_in_isolated": [],
+    "any_result_in_isolated": [],
+    "budget_matches": true,
+    "claim_file_absent_after_recompute": true,
+    "constructor_ast_banned_calls": [],
+    "constructor_no_banned_call": true,
+    "constructor_returncode": 0,
+    "credit_balances": [
+      {
+        "arm": "candidate",
+        "balance_ok": true,
+        "charged_cost": 40709,
+        "credit_after": 12539,
+        "seed": "S_endogenous_cond_chain",
+        "step": 1
+      },
+      {
+        "arm": "candidate",
+        "balance_ok": true,
+        "charged_cost": 40717,
+        "credit_after": 12531,
+        "seed": "S_endogenous_cond_chain",
+        "step": 2
+      },
+      {
+        "arm": "legacy",
+        "balance_ok": true,
+        "charged_cost": 40421,
+        "credit_after": 12827,
+        "seed": "S_endogenous_cond_chain",
+        "step": 1
+      },
+      {
+        "arm": "legacy",
+        "balance_ok": true,
+        "charged_cost": 40421,
+        "credit_after": 12827,
+        "seed": "S_endogenous_cond_chain",
+        "step": 2
+      },
+      {
+        "arm": "candidate",
+        "balance_ok": true,
+        "charged_cost": 40709,
+        "credit_after": 12539,
+        "seed": "S_endogenous_no_table_write",
+        "step": 1
+      },
+      {
+        "arm": "candidate",
+        "balance_ok": true,
+        "charged_cost": 40709,
+        "credit_after": 12539,
+        "seed": "S_endogenous_no_table_write",
+        "step": 2
+      },
+      {
+        "arm": "legacy",
+        "balance_ok": true,
+        "charged_cost": 40421,
+        "credit_after": 12827,
+        "seed": "S_endogenous_no_table_write",
+        "step": 1
+      },
+      {
+        "arm": "legacy",
+        "balance_ok": true,
+        "charged_cost": 40421,
+        "credit_after": 12827,
+        "seed": "S_endogenous_no_table_write",
+        "step": 2
+      }
+    ],
+    "credit_balances_all_ok": true,
+    "expected_prereg_sha256": "8af5928e0224cc18b5f35378a014dba5b4d5b02dea0acf7366a1e8cb313cdfef",
+    "fixed_budget_calls": 8,
+    "hashlib_abc_vector": true,
+    "identities_all_match": true,
+    "identities_count": 17,
+    "no_continuous_admission_or_user_files": true,
+    "prediction_count": 8,
+    "prediction_records": {
+      "S_endogenous_cond_chain": {
+        "candidate": [
+          {
+            "charged_cost": 40709,
+            "committed_count": 1,
+            "credit_after": 12539,
+            "relation_changes": [
+              [
+                [
+                  0,
+                  11
+                ],
+                0,
+                2
+              ]
+            ],
+            "status": "COMMIT",
+            "step": 1
+          },
+          {
+            "charged_cost": 40717,
+            "committed_count": 3,
+            "credit_after": 12531,
+            "relation_changes": [
+              [
+                [
+                  0,
+                  12
+                ],
+                0,
+                2
+              ]
+            ],
+            "status": "COMMIT",
+            "step": 2
+          }
+        ],
+        "legacy": [
+          {
+            "charged_cost": 40421,
+            "committed_count": 1,
+            "credit_after": 12827,
+            "relation_changes": [
+              [
+                [
+                  0,
+                  11
+                ],
+                0,
+                2
+              ]
+            ],
+            "status": "COMMIT",
+            "step": 1
+          },
+          {
+            "charged_cost": 40421,
+            "committed_count": 1,
+            "credit_after": 12827,
+            "relation_changes": [],
+            "status": "COMMIT",
+            "step": 2
+          }
+        ]
+      },
+      "S_endogenous_no_table_write": {
+        "candidate": [
+          {
+            "charged_cost": 40709,
+            "committed_count": 1,
+            "credit_after": 12539,
+            "relation_changes": [],
+            "status": "COMMIT",
+            "step": 1
+          },
+          {
+            "charged_cost": 40709,
+            "committed_count": 0,
+            "credit_after": 12539,
+            "relation_changes": [],
+            "status": "COMMIT",
+            "step": 2
+          }
+        ],
+        "legacy": [
+          {
+            "charged_cost": 40421,
+            "committed_count": 1,
+            "credit_after": 12827,
+            "relation_changes": [],
+            "status": "COMMIT",
+            "step": 1
+          },
+          {
+            "charged_cost": 40421,
+            "committed_count": 0,
+            "credit_after": 12827,
+            "relation_changes": [],
+            "status": "COMMIT",
+            "step": 2
+          }
+        ]
+      }
+    },
+    "predictions_all_commit": true,
+    "prereg_regenerated_byte_identical": true,
+    "regenerated_hash_matches": true,
+    "regenerated_prereg_sha256": "8af5928e0224cc18b5f35378a014dba5b4d5b02dea0acf7366a1e8cb313cdfef",
+    "required_docs_present": true,
+    "result_file_absent_after_recompute": true,
+    "runner_binds_helper": true,
+    "runner_binds_prereg": true,
+    "runner_binds_source": true,
+    "seed_diff_history": [
+      [
+        2,
+        4,
+        2,
+        0
+      ]
+    ],
+    "seed_diff_rows": [
+      [
+        2,
+        4,
+        2,
+        0
+      ]
+    ],
+    "single_logical_variable_control": true
+  },
+  "constructor_stderr": "",
+  "constructor_stdout": "{\"budget\": 8, \"prereg_sha256\": \"8af5928e0224cc18b5f35378a014dba5b4d5b02dea0acf7366a1e8cb313cdfef\", \"seeds\": [\"S_endogenous_cond_chain\", \"S_endogenous_no_table_write\"]}\n",
+  "d_audit_commit": "283bbff638c66054fb5462a9bf4d7c6c338fa37a",
+  "documents_read": {
+    "AGENTS.md": {
+      "exists": true,
+      "sha256": "6c0ea4e2fd66cf4fb9e22b74c7e586cb5b68340c3069bd60129277259c93f46b"
+    },
+    "CHARTER.md": {
+      "exists": true,
+      "sha256": "84c87250bced405042de9ebf1a060ea5c9e124c7ed36bab2cd829ada4779bd6a"
+    },
+    "CURRENT.md": {
+      "exists": true,
+      "sha256": "21b0397801952f83df4f4c612e4e2886c21ff1a899e4aec1b34277e00da61950"
+    },
+    "GOVERNANCE.md": {
+      "exists": true,
+      "sha256": "8302c9e1b1bac79409f490a73409913e5f110469726e7c187f18424f9bdaa1a7"
+    },
+    "PROJECT_MAP.md": {
+      "exists": true,
+      "sha256": "100b2ec3fe0f17c48dc6caf8e3b1b1891b26820f0a7f882e92e15345be103811"
+    },
+    "README.md": {
+      "exists": true,
+      "sha256": "dfa40a4c0fec1fcaafc84bc6d51a03bb285139404d08ca468847d9277aee6552"
+    },
+    "artifacts/U1_R_UNIFIED/HANDOFF.md": {
+      "exists": true,
+      "sha256": "d0ec06dfeff361fd53e980decb06c3c908ee5122fd90861a552543aec0e4b76b"
+    }
+  },
+  "evidence_commit_main_at_run": "current repository HEAD when archived",
+  "no_final_admission_issued": true,
+  "no_user_authorization_inferred": true,
+  "role": "D independent scientific auditor (per user authorization)",
+  "schema": "u1r-uh2-continuous-independent-recompute-v1",
+  "status": "PASS_INDEPENDENT_ZERO_TRANSITION_RECOMPUTE",
+  "zero_machine_transitions": true
+}

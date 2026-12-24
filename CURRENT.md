@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-24 A · Q-GAP13-5 最小单元备选补全：费用/三写者与历史读取覆盖（零转移）。** [裁决](decisions/A_UH2_MINIMAL_CELL_COMPLETION_AND_HISTORY_COVERAGE.md) · [备选结果](science/Q-GAP13-5_UH2_CONTINUOUS/minimal_cell_combination_alternatives.json) · [MAP](PROJECT_MAP.md)。只读归档补全：7次组合提交全为二元冲突、费用8合计56、仅索引0..2，三写者{0,1,2}与索引3未实测；观测表(1,2,0)三对结果互异→无宿主回退普通表至少3格，三写者闭合需4格；92=23×4对齐窗平铺为工程选择非必然。历史潜在读取覆盖：A保留16坐标跨7窗/28潜在材料目标字段，明13坐标跨9窗/36字段；未来同窗写入按现行规则会读保留坐标但可达性/实际处理变化OPEN；归一化阴性仍仅固定快照局部，不证功能同一/历史可删。不建UH3/新候选/不耗预算/不重跑；下一步零转移行为等价商与资源费用下界；新实验仍须预注册+D+用户授权；MAP无节点边变化，9b/10未通过。
+
+
 **2026-12-24 A · Q-GAP13-5 AUD-435—440库存schema修复与最小单元组合备选数学比较（零转移）。** [裁决](decisions/A_UH2_AUD435_440_INVENTORY_FIX_AND_MINIMAL_CELL_ALTERNATIVES.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/UNIFIED_COMBINATION_SYNTHESIS_AUDIT.md) · [备选比较结果](science/Q-GAP13-5_UH2_CONTINUOUS/minimal_cell_combination_alternatives.json) · [综合v2](science/Q-GAP13-5_UH2_CONTINUOUS/unified_combination_synthesis.json) · [MAP](PROJECT_MAP.md)。接受AUD435-440 LIMITED ACCEPTANCE；修复CLR1异质schema误计（权威total_calls21/2，不派生candidate专属成本/状态；区分restore/observation/advance；严格checks/cost/status）；材料域更正为9..100共92格/槽（BORN101非材料，delta材料格仍30）；C1同载体≠统一律、C3窗口扩展仅已测enabling非普遍必要、C6记账仅UH2核实。零转移数学比较：27交换幂等二元律（9结合/3结合新值/18非结合/19新值）、81四格表；归档7组合表/6不同pair op全部非结合且含新值，同冲突{0,1}在UB1得1另处得2→固定标量律反例；比较1/2/3/4格、逐格、全局、部分赋值备选（1-2格不足；3格缺三写者项且92不整除3；4格对齐窗81律平铺但宿主索引映射+邻格耦合；宽输入静态改slot0 10-12/23窗，实际宽字符组合提交0仅数学耦合）；历史状态与功能身份区分（即时投影同而完整摘要异，功能身份需总行为等价，不支持无证压缩）。不建UH3/新候选/不耗预算/不重跑；新构造仍须预注册+D+用户授权；MAP无节点边变化，9b/10未通过。
 
 

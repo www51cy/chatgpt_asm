@@ -591,3 +591,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-24 A · Q-GAP13-5 AUD-435—440库存修复与最小单元组合备选比较（零转移）
 
 [裁决](../../decisions/A_UH2_AUD435_440_INVENTORY_FIX_AND_MINIMAL_CELL_ALTERNATIVES.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/UNIFIED_COMBINATION_SYNTHESIS_AUDIT.md)、[备选比较结果](../../science/Q-GAP13-5_UH2_CONTINUOUS/minimal_cell_combination_alternatives.json)、[综合v2](../../science/Q-GAP13-5_UH2_CONTINUOUS/unified_combination_synthesis.json)、[MAP](../../PROJECT_MAP.md)。接受435-440；修复CLR1异质schema误计/严格校验；材料域9..100（BORN101非材料）；零转移数学比较27二元律/81四格表、归档7表6不同pair op全非结合、固定标量律反例、1-4格/逐格/全局/部分赋值备选、宽字符与表耦合、历史状态与功能身份区分；不建UH3/新候选/不耗预算/不重跑；不改冻结/旧入口/GRANT/旧证据；MAP无节点边变化，9b/10未通过。
+
+
+## 2026-12-24 A · Q-GAP13-5 最小单元备选补全与历史读取覆盖（零转移）
+
+[裁决](../../decisions/A_UH2_MINIMAL_CELL_COMPLETION_AND_HISTORY_COVERAGE.md)、[备选结果](../../science/Q-GAP13-5_UH2_CONTINUOUS/minimal_cell_combination_alternatives.json)、[MAP](../../PROJECT_MAP.md)。7次组合全二元费用8总56仅索引0-2，三写者未实测；观测表(1,2,0)至少3格/三写者需4格；历史保留坐标A 7窗28字段、明9窗36字段潜在未来读取但可达性OPEN；不建新候选/不耗预算/不重跑；不改冻结/旧入口/GRANT/旧证据；MAP无节点边变化，9b/10未通过。

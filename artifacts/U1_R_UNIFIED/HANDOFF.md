@@ -554,3 +554,7 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-24 A · Q-GAP13-5 UH-2事后AUD-398—402接受与功能分析
 
 [裁决](../../decisions/A_UH2_CONTINUOUS_POST_AUDIT_398_402_AND_NEXT.md)、[D事后审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/POST_RUN_AUDIT.md)、[功能分析](../../science/Q-GAP13-5_UH2_CONTINUOUS/post_run_functional_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受398-402有限实测；新能力为机器产表条件差异激活后继冲突，非联合新值/机制形成。功能分析：A raw1 unrealized、B raw2 realized、结果2=B原始值，A非必要；C同值写；cell3下游未消费；3 accepted≠3生产贡献。下一步不建UH3/延长链，要求贡献反事实必要性、下游消费、组织内生/宽字符统一、固定物理资源闭包；新8与前8已耗禁重跑，不改冻结/旧入口/GRANT/旧证据，MAP无节点边变化，9b/10未通过。
+
+## 2026-12-24 A · Q-GAP13-5 AUD-403—406功能贡献更正与观察层次
+
+[裁决](../../decisions/A_UH2_FUNCTIONAL_AUDIT_403_406_CORRECTION.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/FUNCTIONAL_ANALYSIS_AUDIT.md)、[功能分析v2](../../science/Q-GAP13-5_UH2_CONTINUOUS/post_run_functional_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受403 facts/404-406纠正：撤回A非必要/B必要/C无功能/下游无功能等过强派生；A/B/C功能与下游复用OPEN；raw值比较非机器反事实。五层观察（数值实现/状态贡献/功能贡献/组织贡献/递归积累）非机器目标。新值非充分非必要，OR/XOR例；必要性非普遍定义。继续固定元规则+最小单元格+宽字符统一、允许非紧邻复用、组织内生/资源闭合；不建UH3/不强制新值/不延长链；零转移，旧预算禁重跑，不改冻结/旧入口/GRANT/旧证据，MAP无节点边变化，9b/10未通过。

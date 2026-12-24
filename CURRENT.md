@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-24 A · Q-GAP13-5 AUD-403—406功能贡献判据更正与统一观察层次。** [裁决](decisions/A_UH2_FUNCTIONAL_AUDIT_403_406_CORRECTION.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/FUNCTIONAL_ANALYSIS_AUDIT.md) · [功能分析v2](science/Q-GAP13-5_UH2_CONTINUOUS/post_run_functional_analysis.json) · [MAP](PROJECT_MAP.md)。接受AUD403 facts（A raw1 unrealized、B raw2 realized、合成2=B raw2、C同值写）及AUD404-406判据纠正：撤回A非必要/B必要/C无功能/下游永不再用等派生过强结论；A/B/C功能贡献与下游复用均OPEN，raw单值比较非机器反事实。明确五层观察/验证：数值实现→状态贡献→功能贡献→组织贡献→递归积累，用作外部科学工具而非机器目标/字段。AUD405：新数值既非功能充分也非必要（OR/XOR例），严格必要性仅特定干预下充分因果检验之一；贡献可为使能/保持/冗余/上下文依赖。AUD406继续统一固定元规则+内容（最小单元格+宽字符）、允许非紧邻下游复用、组织内生与资源闭合研究；不建UH3/不强制新值/不延长链；零机器转移、已耗预算禁重跑，不改冻结/旧入口/GRANT/旧证据；MAP无节点边变化，9b/10未通过。
+
+
 **2026-12-24 A · Q-GAP13-5 UH-2连续实验事后审计AUD-398—402接受与功能贡献分析。** [裁决](decisions/A_UH2_CONTINUOUS_POST_AUDIT_398_402_AND_NEXT.md) · [审计原件](science/Q-GAP13-5_UH2_CONTINUOUS/POST_RUN_AUDIT.md) · [功能分析结果](science/Q-GAP13-5_UH2_CONTINUOUS/post_run_functional_analysis.json) · [MAP](PROJECT_MAP.md)。接受AUD398-402 LIMITED ACCEPTANCE：8事件/40字段/矩阵摘要/信用独立核验通过，cost候选162844/对照161684(+1160)抽象；实际新能力限定为机器step1写的表窗口材料差(0,11):0→2在step2通过有效读取激活A/B冲突并写cell3 0→2，非共同Φ/自然/递归/宽字符。补零转移功能分析（结果SHA9402e2d7）：step2 A raw1 unrealized、B raw2 realized、合成结果2等于B原始值；A对值2无必要性，表合成本事件未产生超出B的新值；C写cell2=2同值；3 accepted≠3生产贡献，cell3后继消费未证。下一步不建UH3/延长链，按生产性贡献反事实必要性、下游真实消费、组织内生形成、统一固定物理/宽字符与资源闭合要求，先统一结构推导/构造设计，新运行须D+用户授权。新8与前8已耗禁重跑；不改冻结/旧入口/GRANT/旧证据；MAP无节点边变化，9b/10未通过。
 
 

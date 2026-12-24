@@ -31,14 +31,16 @@ pre=e['pre_rel']; c_cell2_before=int(pre[0][9+2]) if False else int(pre[0][11]) 
 assert c_cell2_before==2
 field11=[x for x in raw if x['field']==[0,11]]
 assert len(field11)==1 and field11[0]['raw']==2 and field11[0]['realized'] is True and c_cell2_before==2
-# Deterministic single-writer counterfactuals on target field12 implied by raw proposals and committed result
-# (analysis only; does not execute the machine or assert activation independence)
+# Raw proposal values on target field are read directly from the event.  This is
+# NOT a machine intervention/counterfactual: removing a writer can change
+# activation, conflict structure, resources, history and future processing.
 field12_values={x['raw'] for x in field12}
 single_a=1; single_b=2; composite=e['committed_writes']
 target_commit=[x for x in composite if x['field']==[0,12]][0]['value']
 assert target_commit==2
 out={
- 'schema':'u1r-uh2-continuous-post-run-functional-analysis-v1',
+ 'schema':'u1r-uh2-continuous-post-run-functional-analysis-v2',
+ 'correction_basis':'AUD-403–406; corrected derived claims while preserving raw event facts',
  'zero_machine_transitions':True,
  'source_result_sha256':hashlib.sha256(RES.read_bytes()).hexdigest(),
  'events_checked':8,
@@ -54,18 +56,35 @@ out={
    'composed_conflict':e['composed_conflicts_committed'],
    'composition_table_lookup':e['material_table_lookups'],
    'raw_proposals_to_target':field12,
-   'counterfactual_writer_values_implied':{'A_only':single_a,'B_only':single_b,'observed_composite':target_commit},
+   'conditional_single_proposal_values_not_executed':{'A_proposal':single_a,'B_proposal':single_b,'observed_composite':target_commit},
    'same_value_write_C':{'field':[0,11],'pre_value':c_cell2_before,'raw':field11[0]['raw'],'committed':field11[0]['committed'],'realized':field11[0]['realized']},
-   'findings':[
-     'A raw write 1 to target field [0,12] is not realized (committed 2); A does not contribute the final value.',
-     'B raw write 2 equals the observed composite committed value 2; removing A would leave B-only result 2, so A is not shown functionally necessary for target value in this transition.',
-     'The table conflict composition did not produce a value absent from every single contributor: 2 is B raw value; the observed new causal role is table-window history delta activating the conflict relations.',
-     'C writes value 2 to field [0,11] equal to its pre-transition value 2 (same-value write); participation is not new material production.',
-     'Three accepted relations are not three productive contributions; raw realization and functional necessity must be separated (AUD-401).',
-     'Target field [0,12] new value 2 is not consumed by any later executed transition in this 2-step experiment; downstream productive reuse remains unverified.'
-   ]},
- 'boundaries':['Post-run read-only event analysis; no machine transition executed or authorized.',
-   'Counterfactual writer values are algebraic from raw proposals and event outcome, not executed machine counterfactuals.',
+   'observed_facts':[
+     'A raw write 1 to target field [0,12] is not realized (committed 2).',
+     'B raw write 2 to target field [0,12] is realized; observed composite committed value is 2, equal to B raw 2.',
+     'Observed composite value 2 is not a scalar value absent from all single raw contributors.',
+     'C raw write 2 to field [0,11] equals its pre-transition value 2 (same-value write).',
+     'Three accepted relations are not three productive contributions; raw realization and functional contribution are distinct evaluation layers.',
+     'Target field [0,12] new value 2 has no subsequent executed transition/consumption in this 2-step experiment.'
+   ],
+   'functional_status_OPEN':{
+     'A_functional_contribution':'OPEN/未证；raw1未实现不等于整机功能无贡献，移除A未实际执行',
+     'B_functional_necessity':'OPEN/未证；固定proposal值比较不等于移除B的整机反事实',
+     'C_functional_effect':'OPEN/未证；同值写不证明对激活/资源/历史无影响',
+     'downstream_reuse_of_target_value':'本两拍轨迹未见后续消费记录；更大加工范围未测'
+   }},
+ 'evaluation_layers':[
+   '1 raw realization (数值实现)',
+   '2 state contribution (状态贡献/未来有效状态差异)',
+   '3 functional contribution (后继真实加工变化)',
+   '4 organizational contribution (有效加工能力形成/保持/复用/重组)',
+   '5 recursive accumulation (既有有效组织继续参与新组织形成)'
+ ],
+ 'criteria_corrections':[
+   'Novel scalar value is neither necessary nor sufficient for productive organization.',
+   'Strict necessity is one sufficient causal test under a specified intervention, not universal definition; enabling, preserving, redundant/context-dependent contributions may matter.',
+   'Do not install these evaluation criteria as machine objectives/primitives.'
+ ],
+ 'boundaries':['Post-run read-only event analysis; no machine transition or writer-removal intervention executed.',
    'No wide-character input; preconstructed organization; not common Phi, natural mechanism formation, recursive accumulation, 9b or 10.']}
 OUT.write_text(json.dumps(out,sort_keys=True,indent=2,ensure_ascii=False)+'\n')
-print(json.dumps({'status':'ANALYZED','result_sha256':out['source_result_sha256'],'target_committed':target_commit,'A_realized':False,'B_needed_for_value2':True,'C_same_value':True},sort_keys=True))
+print(json.dumps({'status':'ANALYZED_FACTS_ONLY_FUNCTIONAL_NECESSITY_OPEN','result_sha256':out['source_result_sha256'],'target_committed':target_commit,'A_raw_realized':False,'functional_status':'OPEN'},sort_keys=True))

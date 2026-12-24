@@ -104,3 +104,10 @@
 - **AUD-182 元数据更正**：原结果JSON SHA `ebbf9858…` 保持不变；其 `boundary` 为从 exact v3 继承的旧 v2/zero-transition 文案；新增 [metadata correction](small_validation_21_metadata_correction.json) 说明实际已完成21次、T8未执行，并保留 exact v3 SHA 绑定。
 - **AUD-186 授权真实性**：由A转录的D准入/用户授权文件仍属外部提交/信任边界，不作密码学或自动认证声称；原始用户指令与独立审计来源保留。
 - **独立读取核验**：T5 第2拍候选 reads∩delta=`{ [0,9] }`、legacy=`{}`；候选accepted=`[WRITE]`、relation_changes `[[[0,9],0,2]]`；legacy均空；仅从已归档事件重建，零新机器拍。
+
+## 8. SCI-AUD-187 后继寿命边界与待D一步预注册（零转移）
+
+- 只读恢复 T5 最终检查点（SHA `a07d456a…`，digest `c2705c20…`）核验：`tick=40001,cursor=2,credit=28447,tape=(ABSENT×3)`；A `E=1,S=2,BORN=1,cell0=2`，history cell0=0，年龄 `tick-BORN=40000=TTL`；下一 token=ABSENT。
+- 固定物理 INPUT→AGE→GATE 顺序下，下一正常拍 AGE 先释放 A，offered/accepted=0，材料值2被 free 行 HOLE=3 取代，不能直接称后继复用阳性；详见 [生命周期证据](small_validation_21_successor_lifecycle_evidence.json)。
+- 已固定待独立D+用户授权的2次调用边界测试 [successor_lifecycle_prereg.json](successor_lifecycle_prereg.json)：预期 `age_releases=[0]`、三槽S=0、A.cell0→3、status COMMIT；候选 cost/credit=18136/35112，legacy=17860/35388。本轮执行0次；不得修改归档BORN/TTL/tape/程序材料冒充原检查点连续演化。
+- T8执行器按AUD-179—181修正：粗活动代理≠功能身份、严格差异与activity proxy分栏、样例带state_digest+完整旧端口/事件、attempted/completed调用计数与失败证据；未执行25,880对照，待独立D准入。

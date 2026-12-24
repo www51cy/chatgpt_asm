@@ -1,0 +1,58 @@
+{
+  "checkpoint_source": {
+    "digest": "c2705c20aedf76bfe22559d76f28bf687adbb63fc81d1eaa54a55d95a0f29340",
+    "path": "artifacts/U1_R_UNIFIED/latent_history_combination_v1/small_validation_21_t5_final_checkpoint.json",
+    "sha256": "a07d456afd481ca8e4d64e427a7baf6df43a204595565573c2589bcd4b519e11"
+  },
+  "execution_authorized": false,
+  "expected_static": {
+    "A_cell0_after": 3,
+    "A_material2_erased_by_AGE": true,
+    "accepted_kinds": [],
+    "age_releases": [
+      0
+    ],
+    "base_relation_changes": [],
+    "base_rows_after_E": [
+      1,
+      1,
+      0
+    ],
+    "base_rows_after_slot_status": [
+      0,
+      0,
+      0
+    ],
+    "candidate_charged_cost": 18136,
+    "candidate_credit_after": 35112,
+    "candidate_requested_cost": 18136,
+    "cursor_after": 3,
+    "firstfill": [],
+    "gate": [],
+    "history_after_equals_X_free_rows": true,
+    "input_changes": [],
+    "legacy_charged_cost": 17860,
+    "legacy_credit_after": 35388,
+    "offered_count": 0,
+    "status": "COMMIT",
+    "tick": 40001,
+    "token": "ABSENT"
+  },
+  "fixed_arms": [
+    {
+      "arm": "candidate",
+      "entry": "u1r.combination_v1.step_latent",
+      "transition_calls": 1
+    },
+    {
+      "arm": "legacy",
+      "entry": "u1r.step",
+      "transition_calls": 1
+    }
+  ],
+  "schema": "u1r-clr1-successor-lifecycle-prereg-v1",
+  "scientific_boundary": "Direct continuation from the archived T5 final checkpoint cannot be claimed as positive successor reuse: fixed INPUT->AGE->GATE-LIFECYCLE order predicts A release at the next transition and loss of value2 before composition. This test can only confirm that boundary/NEGATIVE. Do not modify archived BORN/TTL/tape/program material to obtain a positive while claiming continuity from the original checkpoint; any new versioned candidate or engineering counterfactual must be labeled, re-pre-registered, old-F/TTL-regressed, and independently admitted.",
+  "status": "PREREGISTERED_NO_TRANSITION_EXECUTED_PENDING_INDEPENDENT_D_AND_USER_AUTH",
+  "transition_budget": 2,
+  "transition_calls_executed": 0
+}

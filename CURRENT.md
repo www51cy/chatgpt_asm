@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-24 A · Q-GAP13-5 SCI-AUD-187：T5后继寿命边界、待D一步预注册与T8执行器修正（零转移）。** [裁决](decisions/A_CLR1_SUCCESSOR_LIFECYCLE_BOUNDARY_T8_FIX.md) · [CLR-1结果](artifacts/U1_R_UNIFIED/latent_history_combination_v1/RESULT.md) · [生命周期证据](artifacts/U1_R_UNIFIED/latent_history_combination_v1/small_validation_21_successor_lifecycle_evidence.json) · [待D预注册](artifacts/U1_R_UNIFIED/latent_history_combination_v1/successor_lifecycle_prereg.json) · [T8执行器](artifacts/U1_R_UNIFIED/latent_history_combination_v1/t8_old_f_runner.py)。只读恢复T5最终检查点确认：tick40001,cursor2,credit28447,下一token ABSENT；A LIVE BORN1 cell0=2，age40000=TTL40000；按INPUT→AGE→GATE，下一拍AGE先释放A，值2被free HOLE消除，offered/accepted0，直接续算只能是寿命边界阴性，不能称后继复用。固定2次调用待D+用户授权的一步边界预注册（预测age_releases[0]/三槽S0/A.cell0→3；候选cost18136 credit35112，legacy17860/35388），本轮执行0，禁止改归档BORN/TTL/tape/程序冒充连续演化。T8 runner按AUD179—181修正：activity_proxy≠功能身份、严格差异分栏、差异样例state_digest+旧端口+原事件、attempted/completed计数与失败证据；T8 25,880未执行待独立D。地图保持v0.4 DRAFT/坐标S01/U10 OPEN，无节点边GAP变化；无机器/自然转移，冻结基座/入口/GRANT/旧证据不变，阶段9b/10未通过。
+
+
 **2026-12-24 A · PROJECT_MAP v0.4 限定接受与 MAP-AUD-01—07 处置。** [裁决](decisions/A_MAP_V04_LIMITED_ACCEPTANCE_AUDIT_MAP_AUD01_07.md) · [MAP](PROJECT_MAP.md)。接受独立审计 LIMITED ACCEPTANCE：当前坐标 S01 转移有效，地图保持 DRAFT，不升 ACCEPTED。修正文档口径：§5 的 CURRENT_MAP_NODE 与 PROJECT_MAP 唯一 IN_PROGRESS 节点同步（MAP_META 仅版本/snapshot）；S01 为当前 IN_PROGRESS 而整体问题/GAP-13 仍 OPEN（节点状态≠问题关闭）。记录边界：MAP-AUD-01 上一轮同提交直落 main 未走 PR，后续主线转移按 PR；MAP-AUD-04/05 S01 结构化入边与数学→机器转化表达未闭合，不无证增边；MAP-AUD-06 原 PR #9 应关闭不合并（远端 gh 未认证，无法直接关闭）；MAP-AUD-07 无聊天记忆新会话验收未完成。下一科研义务不再大规模修补地图：T8 旧 F 25,880 独立准入待审；基于归档 T5 后继检查点(A cell0=2)提出有限后继参与命题，综合全部历史资产，须精确预注册+D准入+用户授权；未执行转移/自然运行，冻结基座与旧证据不变，阶段9b/10未通过。
 
 

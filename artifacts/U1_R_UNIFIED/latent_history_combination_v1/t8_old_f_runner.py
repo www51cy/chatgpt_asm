@@ -97,18 +97,31 @@ def y_old(e):
             "material_relation_changes": mat}
 
 
-def production_present(e, before_rows, after_rows):
+def activity_proxy_present(e, before_rows, after_rows):
+    """Coarse activity indicator only; NOT functional identity or preservation."""
     return bool(e["accepted"] or e["firstfill"] or e["allocation"] or
                 e["seal"] or e["released"] or before_rows != after_rows)
 
 
+def state_digest(law, hw):
+    payload = {"law": law, "profile": hw.base.profile, "rows": hw.base.rows,
+               "history": hw.history, "tick": hw.base.tick,
+               "credit": hw.base.credit}
+    return hashlib.sha256(json.dumps(
+        payload, separators=(",", ":"), sort_keys=True).encode()).hexdigest()
+
+
 def fresh_counters():
     return {
-        "pairs": 0, "functional_diff_total": 0,
-        "old_functional_loss_total": 0, "new_candidate_difference_total": 0,
-        "alternate_path_only_total": 0, "history_only_diff_count": 0,
+        "pairs": 0, "strict_event_or_row_diff_total": 0,
+        "strict_diff_legacy_activity_present": 0,
+        "strict_diff_candidate_activity_present": 0,
+        "strict_diff_both_activity_present": 0,
+        "strict_diff_neither_activity_present": 0,
+        "history_only_diff_count": 0,
         "rows_different_count": 0, "accepted_different_count": 0,
-        "legacy_production_present": 0, "candidate_production_present": 0,
+        "legacy_activity_proxy_present": 0,
+        "candidate_activity_proxy_present": 0,
         "legacy_credit_reject": 0, "candidate_credit_reject": 0,
     }
 
@@ -150,14 +163,16 @@ def main():
 
     progress = {
         "replay_calls": 0, "candidate_calls": 0, "legacy_calls": 0,
+        "replay_calls_attempted": 0, "candidate_calls_attempted": 0,
+        "legacy_calls_attempted": 0,
         "states": 0, "probe_pairs_completed": 0,
-        "functional_loss_examples_saved": 0,
-        "functional_loss_examples": [],
+        "strict_diff_examples_saved": 0,
+        "strict_diff_examples": [],
         "law_summaries": {"G1": fresh_counters(), "formation": fresh_counters()},
         "cost_delta_histogram": collections.Counter(),
     }
     out_doc = {
-        "schema": "u1r-clr1-t8-old-f-result-v2",
+        "schema": "u1r-clr1-t8-old-f-result-v3",
         "state": "FAILED",
         "executed": False,
         "candidate_source_sha256": CANDIDATE_SHA,
@@ -186,6 +201,7 @@ def main():
                 w = st.HistoryWorld.from_base(base)
                 add_state(law, w)
                 for ref in rs:
+                    progress["replay_calls_attempted"] += 1
                     after, *_ = tr.evolve_history(w, formation_trial=trial)
                     if after.digest() != ref["after"]:
                         raise AssertionError(("archive replay mismatch", law, key))
@@ -206,6 +222,7 @@ def main():
                                       (tok,), 0, hw.base.credit)
                 legacy_hw = st.HistoryWorld(probe_base, hw.history)
                 cand_hw = clr.CLR1World(st.HistoryWorld(probe_base, hw.history))
+                progress["legacy_calls_attempted"] += 1
                 if law == "formation":
                     la, *lt = tr.evolve_history(legacy_hw, formation_trial=True)
                     le = observe_history(legacy_hw, la, lt)
@@ -213,6 +230,7 @@ def main():
                     la, le = u1r.step(legacy_hw)
                 legacy_calls += 1
                 progress["legacy_calls"] = legacy_calls
+                progress["candidate_calls_attempted"] += 1
                 ca, ce = clr.step_latent(cand_hw)
                 candidate_calls += 1
                 progress["candidate_calls"] = candidate_calls
@@ -224,12 +242,12 @@ def main():
                 hist_eq = la.history == ca.history
                 cost_delta = int(ce["charged_cost"]) - int(le["cost"])
                 progress["cost_delta_histogram"][cost_delta] += 1
-                lp = production_present(le, probe_base.rows, la.base.rows)
-                cp = production_present(ce, probe_base.rows, ca.base.rows)
+                lp = activity_proxy_present(le, probe_base.rows, la.base.rows)
+                cp = activity_proxy_present(ce, probe_base.rows, ca.base.rows)
                 if lp:
-                    counters["legacy_production_present"] += 1
+                    counters["legacy_activity_proxy_present"] += 1
                 if cp:
-                    counters["candidate_production_present"] += 1
+                    counters["candidate_activity_proxy_present"] += 1
                 if le["status"] == "CREDIT_REJECT":
                     counters["legacy_credit_reject"] += 1
                 if ce["status"] == "CREDIT_REJECT":
@@ -239,23 +257,31 @@ def main():
                 if k_old(le)["accepted"] != k_old(ce)["accepted"]:
                     counters["accepted_different_count"] += 1
                 if not (k_eq and y_eq and status_eq and rows_eq):
-                    counters["functional_diff_total"] += 1
-                    if lp and not cp:
-                        counters["old_functional_loss_total"] += 1
-                    elif cp and not lp:
-                        counters["new_candidate_difference_total"] += 1
+                    counters["strict_event_or_row_diff_total"] += 1
+                    if lp and cp:
+                        counters["strict_diff_both_activity_present"] += 1
+                    elif lp:
+                        counters["strict_diff_legacy_activity_present"] += 1
+                    elif cp:
+                        counters["strict_diff_candidate_activity_present"] += 1
                     else:
-                        counters["alternate_path_only_total"] += 1
-                    if progress["functional_loss_examples_saved"] < 20:
-                        progress["functional_loss_examples_saved"] += 1
-                        progress["functional_loss_examples"].append({
+                        counters["strict_diff_neither_activity_present"] += 1
+                    if progress["strict_diff_examples_saved"] < 20:
+                        progress["strict_diff_examples_saved"] += 1
+                        progress["strict_diff_examples"].append({
                             "law": law, "token": tok,
+                            "state_digest": state_digest(law, hw),
                             "K_equal": k_eq, "Y_equal": y_eq,
                             "status_equal": status_eq, "rows_equal": rows_eq,
                             "history_equal": hist_eq,
+                            "legacy_activity_proxy": lp,
+                            "candidate_activity_proxy": cp,
                             "legacy_status": le["status"],
                             "candidate_status": ce["status"],
                             "cost_delta": cost_delta,
+                            "legacy_old_ports": {"K": k_old(le), "Y": y_old(le)},
+                            "candidate_old_ports": {"K": k_old(ce), "Y": y_old(ce)},
+                            "legacy_event": le, "candidate_event": ce,
                         })
                 elif not hist_eq:
                     counters["history_only_diff_count"] += 1
@@ -267,7 +293,10 @@ def main():
             for kk in combined:
                 combined[kk] += c[kk]
         out_doc.update({
-            "state": "OLD_F_FUNCTIONAL_DIFFS_FOUND" if combined["functional_diff_total"] else "OLD_F_PORT_PRESERVED",
+            "state": ("STRICT_DIFFERENCES_FOUND_IN_FIXED_DOMAIN"
+                      if combined["strict_event_or_row_diff_total"]
+                      else "NO_STRICT_DIFF_IN_FIXED_DOMAIN"),
+            "activity_proxy_boundary": ("activity_proxy is coarse activity presence, not functional identity/preservation; formation comparator includes permit/128 reserve; no old-F functional preservation verdict follows solely from this status"),
             "executed": True,
             "states": progress["states"],
             "probes": len(PROBES),
@@ -277,9 +306,12 @@ def main():
             "total_calls": total_calls,
             "combined_counts": combined,
             "law_summaries": progress["law_summaries"],
-            "functional_loss_examples_saved": progress["functional_loss_examples_saved"],
-            "functional_loss_examples": progress["functional_loss_examples"],
+            "strict_diff_examples_saved": progress["strict_diff_examples_saved"],
+            "strict_diff_examples": progress["strict_diff_examples"],
             "cost_delta_histogram": {str(k): v for k, v in progress["cost_delta_histogram"].items()},
+            "replay_calls_attempted": progress["replay_calls_attempted"],
+            "candidate_calls_attempted": progress["candidate_calls_attempted"],
+            "legacy_calls_attempted": progress["legacy_calls_attempted"],
         })
     except Exception as exc:
         out_doc.update({
@@ -290,11 +322,14 @@ def main():
             "replay_calls": progress["replay_calls"],
             "candidate_calls": progress["candidate_calls"],
             "legacy_calls": progress["legacy_calls"],
+            "replay_calls_attempted": progress["replay_calls_attempted"],
+            "candidate_calls_attempted": progress["candidate_calls_attempted"],
+            "legacy_calls_attempted": progress["legacy_calls_attempted"],
             "probe_pairs_completed": progress["probe_pairs_completed"],
             "states_collected": progress["states"],
             "law_summaries": progress["law_summaries"],
-            "functional_loss_examples_saved": progress["functional_loss_examples_saved"],
-            "functional_loss_examples": progress["functional_loss_examples"],
+            "strict_diff_examples_saved": progress["strict_diff_examples_saved"],
+            "strict_diff_examples": progress["strict_diff_examples"],
         })
         out_path.write_text(json.dumps(out_doc, sort_keys=True, indent=2) + "\n")
         raise SystemExit(2)

@@ -129,3 +129,10 @@
 - 独立复审接受2次实际生命周期结果为有限实证：T5直接续算为阴性并结项，不重复该实验；结果不证明所有CLR-1产物无法发展。
 - AUD197：D/用户凭证由A转录，保留外部信任边界；AUD198：one_shot无持久化防重复，由外部治理/禁止重跑约束；AUD199：按审计暂不改地图，阴性结果入CURRENT/HANDOFF/本记录，后续综合入S01；AUD200：终态只读证据见 [successor_lifecycle_postconditions_evidence.json](successor_lifecycle_postconditions_evidence.json)：tick40002、cursor=3=|tape|、H=X、S=[0,0,0]、E=[1,1,0]、A.cell0=3、credit35112；下一正常拍EOF，不能重复续算或人工延寿/加驻留体冒充连续演化。
 - T8 限固定旧域严格差异筛查科学准入通过（执行器 `f167d51b…`，prereg `6e1d0850…`，预算25,880不变）；本轮**未执行**，缺正式D执行准入文件与用户对T8/25,880明确授权。下一步仅在授权后执行一次；随后综合§159/178/180/R5B与CLR-1正反结果形成下一基础组合构造命题，不再延续CLR-1历史保持时间或局部夹具。
+
+## 12. T8 固定25,880次实际执行结果（一次性完成，STRICT_DIFFERENCES_FOUND）
+
+- 继承远端归档D准入/用户授权后，本地固定归档存在并核验通过；实际执行25,880次（重放920+candidate12480+legacy12480，attempted=completed），无异常/CREDIT_REJECT。结果JSON `t8_old_f_result.json` SHA `4dbc369390ccf721aba20bbdb53d8d8c44d1ec563b5198603d9ac272d0424f65`，最终状态 `T8_EXECUTION_FINAL_STATUS.json`。
+- 固定1040×12=12,480对：G1 4,320对严格K/Y/行/status差异0、history-only3,905；formation 8,160对严格差异593、行差469、accepted差593、history-only6,835；合计严格593、history-only10,740，strict diff均属双方activity proxy存在，候选/legacy/credit reject均0。
+- 成本差：10,573对为+276；1,907对在formation侧负差（formation_trial额外许可/128预留在CLR1费用口径中的差异），不可单独归因CLR1。
+- 科学边界：G1固定域内无严格旧端口差异的有限筛查；formation差异与formation_trial规律混淆，不能判完整旧F保持/损失或递归/自然；`old_f_functional_preservation_verdict=NOT_DETERMINED_BY_THIS_FIXED_SCREENING`；一次性额度已消费，禁止重跑。

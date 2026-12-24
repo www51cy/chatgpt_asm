@@ -1,0 +1,30 @@
+{
+  "schema": "u1r-ub1-execution-final-status-v1",
+  "state": "PASS_UB1_VALIDATION_16",
+  "calls_attempted": 16,
+  "calls_completed": 16,
+  "one_shot_consumed": true,
+  "executed": true,
+  "result": "artifacts/U1_R_UNIFIED/unified_basis_v1/validation_16_result.json",
+  "result_sha256": "c1ddb0a4e77f6b2051efbbb5745e46f6e1866759280ed35042416923a30359bf",
+  "candidate_source_sha256": "6d29d53d905734f4f379a0689808b459194c6fc67f24e670eddce5088fb8d63c",
+  "prereg_sha256": "4842dbab02a4c911b57972fd34cb324fbbd2a3a02ca3b64a5c01fb26a3c18f7e",
+  "executor_sha256": "9de7d4a1a49094334d6393e64f0fd4e53fe8c552a6cecf9cc054eceea6078a98",
+  "d_audit_commit": "c619d669c5799d3544a49a2588c23bc788919b09",
+  "admission_commit": "0040db9106e3b43bcad8c6bd17fc7c673264785b",
+  "authorization_commit": "b6c140b31148c755b4615cd3d27827758e878328",
+  "supersedes": {
+    "path": "artifacts/U1_R_UNIFIED/unified_basis_v1/UB1_EXECUTION_STATUS.json",
+    "sha256": "8547f8467578e07db8b337221234c5d5cde2dd80492a514d30edfc9b2d5c6e6c",
+    "state": "BLOCKED_BEFORE_EXECUTION",
+    "calls_attempted": 0,
+    "calls_completed": 0,
+    "commit": "a98c2372dcdd166d60c5229edab22bde4982c62d",
+    "note": "Historical environment blocker preserved unchanged; complete local source/ROM dependencies became available and the authorized fixed 16-call run executed exactly once."
+  },
+  "checks_all_true": true,
+  "checks_count": 11,
+  "events_total": 16,
+  "events_commit": 16,
+  "boundaries": "Finite fixed-seed engineering validation only; AUD-249 table-independent activation, AUD-250 strict single-variable isolation, AUD-251 provenance/order retention, full old-F, complete downstream production, D04 cost and natural formation remain unverified. No rerun permitted."
+}

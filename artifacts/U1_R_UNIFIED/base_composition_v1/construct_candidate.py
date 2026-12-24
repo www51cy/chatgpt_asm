@@ -1,9 +1,5 @@
 #!/usr/bin/env python3
-"""Zero-transition construction/preregistration for U1-R-CB-1 base composition.
-
-Builds two legal CB1World seeds, verifies checkpoint identity/roundtrip, and
-writes candidate_prereg.json. Never calls step_cb1/advance_cb1/u1r.step/prepare/derive.
-"""
+"""Zero-transition preregistration for U1-R-CB-1 v2 (material-only Z3 composition)."""
 if not __debug__:
     raise RuntimeError("assertions required")
 import hashlib, json, pathlib, sys
@@ -28,15 +24,20 @@ ROM = {
 FILTER = [2, 1, 0, 0]
 WRITE = [0, 2, 0, 1]
 WRITE_CHILD = [0, 2, 0, 2]
+READ = [0, 1, 0, 0]
+LOAD1 = [2, 0, 0, 1]
 
 
-def row(p0=0, r0=0, window48=WRITE, born=0, child=0, window60=None):
+def row(p0=0, r0=0, window48=WRITE, born=0, child=0, content=None,
+        window52=None, window60=None):
     r = [0] * 102
     r[0] = 1; r[1] = 2; r[2] = p0; r[4] = r0; r[7] = child; r[101] = born
-    cells = [0] * 48
+    cells = list(content) if content is not None else [0] * 48
     for base in range(48, 92, 4):
         cells.extend(FILTER)
     cells[48:52] = window48
+    if window52 is not None:
+        cells[52:56] = window52
     if window60 is not None:
         cells[60:64] = window60
     for i, v in enumerate(cells):
@@ -44,9 +45,9 @@ def row(p0=0, r0=0, window48=WRITE, born=0, child=0, window60=None):
     return tuple(r)
 
 
-def make_seed(st, clr, sid, rows, hist):
+def make_seed(st, clr, sid, rows, hist_rows):
     rows = tuple(tuple(r) for r in rows)
-    hist = tuple(tuple(r) for r in hist)
+    hist = tuple(tuple(r) for r in hist_rows)
     if not st.legal(rows, 0) or not st.legal(hist, 0):
         raise AssertionError((sid, "illegal seed"))
     base = st.World("compat", rows, 0, (st.ABSENT,) * 3, 0, 0)
@@ -75,21 +76,133 @@ def main(outdir):
     sys.path.insert(0, str(ROOT / "bases/U1-R/src"))
     from u1r import state as st
     from u1r import base_composition_v1 as clr
+    seeds = {}
 
-    # S_conflict_compose: A writes 0 and B(child=A) writes 2 to A.cell0.
+    # 1. {0,2} -> 2 material conflict composition (not complementarity proof).
     rows = (row(p0=0, r0=0, window48=WRITE, born=0),
-            row(p0=0, r0=2, window48=WRITE_CHILD, born=0,
-                child=st.handle(0, 1)), st.free(0))
+            row(p0=0, r0=2, window48=WRITE_CHILD, born=0, child=st.handle(0, 1)),
+            st.free(0))
     hist = [list(r) for r in rows]; hist[0][st.M] = 1
-    conflict_seed = make_seed(st, clr, "S_conflict_compose", rows, hist)
+    seeds["S_conflict_compose_02"] = make_seed(st, clr, "S_conflict_compose_02", rows, hist)
 
-    # S_no_conflict_control: only A WRITE 2 to A.cell0; same output as legacy.
-    rows2 = (row(p0=0, r0=2, window48=WRITE, born=0), st.free(0), st.free(0))
-    hist2 = [list(r) for r in rows2]; hist2[0][st.M] = 1
-    control_seed = make_seed(st, clr, "S_no_conflict_control", rows2, hist2)
+    # 2. No-conflict control.
+    rows = (row(p0=0, r0=2, window48=WRITE, born=0), st.free(0), st.free(0))
+    hist = [list(r) for r in rows]; hist[0][st.M] = 1
+    seeds["S_no_conflict_control"] = make_seed(st, clr, "S_no_conflict_control", rows, hist)
+
+    # 3-5. Complementarity C({1,2})=0 with base cell0=2; controls only A/B.
+    content = [2] + [0] * 47
+    base_a = row(p0=0, r0=1, window48=WRITE, born=0, content=content)
+    base_b = row(p0=0, r0=2, window48=WRITE_CHILD, born=0,
+                 child=st.handle(0, 1))
+    for name, wa, wb in (("S_comp_12_both", WRITE, WRITE_CHILD),
+                         ("S_comp_12_onlyA", WRITE, FILTER),
+                         ("S_comp_12_onlyB", FILTER, WRITE_CHILD)):
+        ra = row(p0=0, r0=1, window48=wa, born=0, content=content)
+        rb = row(p0=0, r0=2, window48=wb, born=0, child=st.handle(0, 1))
+        rows = (ra, rb, st.free(0))
+        hist = [list(r) for r in rows]
+        hist[0][st.P0] = 1; hist[1][st.P0] = 1
+        seeds[name] = make_seed(st, clr, name, rows, hist)
+
+    # 6. Non-material conflict on R0: READ writes R0=2, LOAD writes R0=0.
+    ra = row(p0=0, r0=0, window48=READ, born=0, content=[2, 0] + [0] * 46,
+             window52=LOAD1)
+    from_state = (ra, st.free(0), st.free(0))
+    hist = [list(r) for r in from_state]
+    hist[0][st.M + 0] = 1; hist[0][st.M + 1] = 1
+    seeds["S_nonmaterial_conflict_control"] = make_seed(
+        st, clr, "S_nonmaterial_conflict_control", from_state, hist)
+
+    preds = {
+        "S_conflict_compose_02": {
+            "candidate_participating_count": 2,
+            "candidate_composed_conflicts_attempted": [
+                {"field": [0, 9], "values": [0, 2], "result": 2}],
+            "candidate_composed_conflicts_committed": [
+                {"field": [0, 9], "values": [0, 2], "result": 2}],
+            "candidate_conflict": [],
+            "candidate_relation_changes": [[[0, 9], 0, 2]],
+            "candidate_A_cell0_after": 2,
+            "candidate_requested_cost": 24545,
+            "candidate_charged_cost": 24545,
+            "candidate_credit_after": 28703,
+            "necessary_contributors": [
+                {"field": [0, 9], "actor": 0, "address": 48, "raw_value": 0, "necessary": False},
+                {"field": [0, 9], "actor": 1, "address": 48, "raw_value": 2, "necessary": True}],
+            "legacy_participating_kinds": [],
+            "legacy_conflict": [[0, 9]],
+            "legacy_relation_changes": [],
+            "legacy_A_cell0_after": 0,
+            "legacy_charged_cost": 24537,
+            "legacy_credit_after": 28711,
+            "status": "COMMIT",
+        },
+        "S_no_conflict_control": {
+            "candidate_participating_count": 1,
+            "candidate_composed_conflicts_committed": [],
+            "candidate_relation_changes": [[[0, 9], 0, 2]],
+            "candidate_requested_cost": 17869,
+            "candidate_charged_cost": 17869,
+            "candidate_credit_after": 35379,
+            "legacy_charged_cost": 17869,
+            "legacy_credit_after": 35379,
+            "status": "COMMIT",
+        },
+        "S_comp_12_both": {
+            "candidate_participating_count": 2,
+            "candidate_composed_conflicts_committed": [
+                {"field": [0, 9], "values": [1, 2], "result": 0}],
+            "candidate_relation_changes": [[[0, 9], 2, 0]],
+            "candidate_A_cell0_after": 0,
+            "necessary_both_true": [
+                {"field": [0, 9], "actor": 0, "address": 48, "raw_value": 1, "necessary": True},
+                {"field": [0, 9], "actor": 1, "address": 48, "raw_value": 2, "necessary": True}],
+            "candidate_requested_cost": 24545,
+            "candidate_credit_after": 28703,
+            "legacy_conflict": [[0, 9]],
+            "legacy_relation_changes": [],
+            "legacy_A_cell0_after": 2,
+            "legacy_charged_cost": 24537,
+            "legacy_credit_after": 28711,
+            "status": "COMMIT",
+        },
+        "S_comp_12_onlyA": {
+            "candidate_participating_count": 1,
+            "composed_committed": [],
+            "relation_changes": [[[0, 9], 2, 1]],
+            "A_cell0_after": 1,
+            "charged_cost": 24525,
+            "credit_after": 28723,
+            "status": "COMMIT",
+        },
+        "S_comp_12_onlyB": {
+            "candidate_participating_count": 1,
+            "composed_committed": [],
+            "relation_changes": [],
+            "A_cell0_after": 2,
+            "charged_cost": 24528,
+            "credit_after": 28720,
+            "status": "COMMIT",
+        },
+        "S_nonmaterial_conflict_control": {
+            "candidate_conflict": [[0, 4]],
+            "candidate_rejected_nonmaterial_conflict_count": 2,
+            "candidate_participating_count": 0,
+            "candidate_relation_changes": [],
+            "candidate_composed_conflicts_attempted": [],
+            "charged_cost": 17877,
+            "credit_after": 35371,
+            "legacy_conflict": [[0, 4]],
+            "legacy_participating_count": 0,
+            "legacy_charged_cost": 17877,
+            "legacy_credit_after": 35371,
+            "status": "COMMIT",
+        },
+    }
 
     prereg = {
-        "schema": "u1r-cb1-base-composition-prereg-v1",
+        "schema": "u1r-cb1-base-composition-prereg-v2",
         "candidate_id": clr.CANDIDATE_ID,
         "status": "CONSTRUCTED_NO_TRANSITION_EXECUTED_PENDING_D_AND_USER_AUTH",
         "candidate_source": {"path": "bases/U1-R/src/u1r/base_composition_v1.py",
@@ -98,50 +211,32 @@ def main(outdir):
         "fixed_rom_sha256": ROM,
         "law_spec": clr.law_spec(),
         "state_schema_rows_unchanged": True,
-        "candidate_checkpoint_schema": "U1-R-G1-CB1/v1",
+        "candidate_checkpoint_schema": "U1-R-G1-CB1/v2",
         "current_u1r_step_unchanged": True,
-        "seeds": {"S_conflict_compose": conflict_seed,
-                  "S_no_conflict_control": control_seed},
-        "static_predictions": {
-            "S_conflict_compose": {
-                "candidate_accepted_kinds": ["WRITE", "WRITE"],
-                "candidate_composed_conflicts": [
-                    {"field": [0, 9], "values": [0, 2], "result": 2}],
-                "candidate_conflict": [],
-                "candidate_relation_changes": [[[0, 9], 0, 2]],
-                "candidate_A_cell0_after": 2,
-                "candidate_cost": 24541,
-                "candidate_credit_after": 28707,
-                "legacy_accepted_kinds": [],
-                "legacy_conflict": [[0, 9]],
-                "legacy_relation_changes": [],
-                "legacy_A_cell0_after": 0,
-                "legacy_cost": 24537,
-                "legacy_credit_after": 28711,
-                "status": "COMMIT",
-            },
-            "S_no_conflict_control": {
-                "candidate_and_legacy_accepted_kinds": ["WRITE"],
-                "candidate_composed_conflicts": [],
-                "candidate_and_legacy_relation_changes": [[[0, 9], 0, 2]],
-                "candidate_and_legacy_cost": 17869,
-                "candidate_and_legacy_credit_after": 35379,
-                "status": "COMMIT",
-            },
+        "seeds": seeds,
+        "static_predictions": preds,
+        "audit_boundaries": {
+            "AUD-210": "C is commutative/idempotent on distinct values but NOT associative ((1*1)*2=0 != 1*(1*2)=1); no regrouping/recursive claim.",
+            "AUD-211": "C({0,2})=2 is conflict-change test; complementarity uses C({1,2})=0 with only-A=1 and only-B=2 controls; still must prove downstream processing effect.",
+            "AUD-212": "Composition strictly limited to material fields M..BORN-1; nonmaterial conflict keeps frozen rejection and rejects whole conflicting relations.",
+            "AUD-213": "Event separates participating relations, raw writes, composed attempts/committed, committed writes, raw realization and necessary contributors; no accepted=realized conflation.",
+            "AUD-214": "Requested/charged/compare/composition and attempted vs committed are explicit; cost 4+2|V| per composed material field is abstract envelope, not D04 proof; reject charges base+fixed only.",
+            "AUD-215": "Prereg adds complementarity/necessity, nonmaterial, no-conflict and cost controls; old-F preservation remains unverified and requires separate admission.",
         },
         "candidate_transition_calls_executed": 0,
         "natural_run_authorized": False,
         "boundary": (
-            "CB-1 is a versioned source-level base-composition construction in "
-            "the existing U1-R package: unchanged state/physics/derive/activation/"
-            "history/resources; only same-target distinct-value conflict becomes "
-            "Z3 sum(V) mod 3 with fixed abstract +4 per composed field. Not executed, "
-            "not D-admitted, not proof of capability/old-F preservation/natural."
+            "CB-1 v2 is a versioned source-level base-composition hypothesis in "
+            "the existing U1-R package. Only same-snapshot material-cell distinct "
+            "values compose via Z3 sum; nonmaterial fields retain frozen conflict "
+            "rejection; no field/opcode/new machine is added. Zero transitions "
+            "executed; no D admission, old-F preservation, capability or natural run."
         ),
     }
     (out / "candidate_prereg.json").write_text(json.dumps(prereg, sort_keys=True, indent=2) + "\n")
     print(json.dumps({"candidate_id": clr.CANDIDATE_ID, "candidate_sha256": csha,
-                      "seeds": {k: v["candidate_world_digest"] for k, v in prereg["seeds"].items()},
+                      "seed_ids": sorted(seeds),
+                      "seed_digests": {k: v["candidate_world_digest"] for k, v in seeds.items()},
                       "candidate_transition_calls_executed": 0}, sort_keys=True, indent=2))
 
 

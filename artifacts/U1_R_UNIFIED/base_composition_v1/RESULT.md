@@ -1,36 +1,22 @@
-# U1-R-CB-1 · 同目标异值关系的 Z3 组合律候选（实际源码构造，零转移）
+# U1-R-CB-1 v2 · 材料格限定 Z3 异值组合候选（源码构造，零转移）
 
-- 角色：A；缘起：T8 结项后的 AUD-209 要求从全部历史科研资产转化为真实基础组合结构，不继续 CLR-2/3 局部历史保持修补。
-- 源码：`bases/U1-R/src/u1r/base_composition_v1.py`（新增同包版本化模块；冻结 7 核心源码/2 ROM/当前 `u1r.step` 不改）。
+- 角色：A；输入 AUD-210—215 HOLD；性质：在现有 U1-R 包内修订版本化候选源码与预注册，**不新增CB-2、不改冻结核心/旧入口、未执行任何转移**。
+- 源码：`bases/U1-R/src/u1r/base_composition_v1.py`（SHA256 `503220041493ab00390e8d87dbc369cb51f3b17a4d0874bcc5106d978d1253ba`）；检查点 `U1-R-G1-CB1/v2`。
 - 文件：[construct_candidate.py](construct_candidate.py)、[candidate_prereg.json](candidate_prereg.json)、[SHA256SUMS](SHA256SUMS)。
 
-## 1. 构造规律
+## 1. v2 修正（针对 AUD-210—215）
 
-冻结 U1-R 的 3槽×102字段/92格、INPUT/AGE/GATE、derive、reads∩delta激活、H'=X历史更新、GRANT与观察均保持；唯一改变的是**同快照同目标字段的异值冲突组合规则**：
+1. **AUD-212 物理域阻断修复**：Z3 组合只作用于 `M..BORN-1` 的92个三态材料字段。控制/指针/寄存器/状态/所有权/时间字段保持冻结冲突拒绝；任何写入冲突非材料字段的关系整条被拒，避免指针等字段被模3合成。文档不再声称所有字段可组合。
+2. **AUD-213 语义分账**：事件不再用旧 `accepted` 含混表示，显式区分 `participating`（参与关系）、原始 writes、`composed_conflicts_attempted/committed`、`committed_writes`、`raw_write_realization`（每条关系原值是否实现）、`necessary_contributors`（每个冲突字段中移除后改变结果的唯一非0值贡献者）；Q_REJECT时attempted保留而committed清空。
+3. **AUD-214 成本/账本**：组合成本公式 `composition_cost = sum(4 + 2*|V|)`/材料冲突字段；event显式分 `requested_cost`、`charged_cost`、`compare_cost_charged`、`composition_cost_requested/charged`、`uncharged_requested_cost`；CREDIT_REJECT只扣base+fixed、compare/composition不扣；仍标抽象包络非D04证明。合成尝试与提交分列。
+4. **AUD-210 代数边界**：documented `C` 在distinct集合上交换/幂等但**不结合**；`(1⋆1)⋆2=0 ≠ 1⋆(1⋆2)=1`；仅做同快照一步集合函数，不宣称可随意分组/递归重组。
+5. **AUD-211 互补判据**：保留 {0,2}→2 作为冲突处理改变测试但不作互补证明；新增 `C({1,2})=0` 种子及 onlyA/onlyB 负控：
+   - both：A写1/B写2→组合0，base A.cell0 2→0；necessary两值均True；cost24545/credit28703；legacy冲突拒绝保持2/24537/28711。
+   - onlyA：结果1（2→1），cost24525/credit28723；onlyB：结果2无变化，cost24528/credit28720。任一单臂都得不到0。
+6. **AUD-215 预注册扩展**：6个CB1World合法种子+静态预期（冲突{0,2}、无冲突、互补both/onlyA/onlyB、非材料冲突负控）；非材料冲突种子READ写R0=2与LOAD写R0=0应被CB1整组拒绝（conflict[[0,4]]/participating0/无组合/cost17877/credit35371），与legacy一致。旧F保持和下游消费仍需独立测试/准入，不宣称通过。
 
-- 单一 distinct 写值：幂等保留该值（与旧律相同的无冲突行为）；
-- 目标字段收到 distinct 值集合 \(V\)、\(|V|>1\)：写入 \(\sum(V)\bmod 3\in Z_3\)，并由 `composed_conflicts` 逐项记录字段、值集和结果；
-- 所有 eligible 关系被接受（除非合成后Q非法），不再因冲突整体丢弃其全部写；
-- 每合成一个冲突字段固定抽象成本 `CONFLICT_COMPOSE_COST=4`，计入总成本/信用；记为抽象包络，不是D04完整成本证明；
-- 候选入口 `step_cb1/advance_cb1` 要求独立 `CB1World`/检查点 `U1-R-G1-CB1/v1`；旧 `u1r.step` 仍要求普通 `HistoryWorld`。
+## 2. 保留 / 修改 / 边界
 
-该规则无目标/D/K/关系模板/新字段/新opcode，使用既有材料格承载组合结果；其数学来源仅为共享 Z3 三态加法与 BR-W/MC–UC/SC–CF–UC 的“结果写入材料并被后继读取”约束，不声称自然谱系继承。
-
-## 2. 保留 / 修改 / 放弃 / 新增
-
-- **保留**：3槽×102、48+44材料格、原物理/固定ROM、原derive与激活、原H'=X历史更新、原GRANT/抽象成本组件、完整HistoryWorld行与观察投影；CLR-1潜伏历史律不包含在本候选（隔离基础组合律单一变量）。
-- **修改**：仅同目标异值冲突由“拒绝所有冲突写入者”改为 \(Z_3\) distinct-sum 合成，并计固定冲突成本。
-- **放弃**：无（旧入口保持原行为；候选独立模块）。
-- **新增**：无物理字段/格/指令；仅候选模块、CB1World检查点封装、组合事件记录。
-
-## 3. 零步构造与静态预注册
-
-- `construct_candidate.py` 在零转移下核验冻结源码/ROM/候选SHA，构造两枚合法CB1World种子并验证checkpoint roundtrip：
-  - `S_conflict_compose`：A/B两活跃槽对A.cell0分别写0和2；history A.cell0=1提供delta；静态预期候选合成值2（`sum({0,2})%3=2`）、双方WRITE accepted、A.cell0 0→2、成本24541/credit28707；legacy冲突`[[0,9]]`、accepted空、A.cell0保持0、成本24537/credit28711。
-  - `S_no_conflict_control`：单写2；静态预期候选/legacy均accepted WRITE、写0→2、成本17869/credit35379、composed_conflicts空，验证无冲突行为保持设计。
-- 本轮实际候选/legacy转移均 **0**；未执行机器/自然测试，未宣称能力/旧F保持/D验收。
-
-## 4. 边界与下一步
-
-- 本候选是基于T8/CLR-1/生命周期及全部历史资产约束的下一实际构造增量，但只是源码与预注册；其是否保持旧域、是否产生有限组合贡献、是否跨后继加工，须另行固定种子/预算/对照预注册，经独立D准入与用户明确授权后实际机器计算。
-- 不修改冻结U1/L567/I08、旧证据与当前主入口；不继续CLR-2/3局部历史保持修补；不声称92格局合理/需扩展，布局变化须由后续综合与实际证据决定。
+- 保留冻结 U1-R 3槽×102/92格、物理/ROM、derive、reads∩delta激活、H'=X历史、GRANT、观察/检查点行；无新字段/格/opcode/目标D/K/模板。
+- 仅材料字段异值集合 sum(V) mod 3；单值幂等；非材料冲突依冻结拒绝；独立CB1World/checkpoint；候选/旧/自然转移0。
+- 仍未证明：向量/指针组合语义、递归重组或任意分组、旧F保持、完整成本精化、实际机器ONP能力、自然；需独立D审查和用户授权后再固定有限执行器/预算。

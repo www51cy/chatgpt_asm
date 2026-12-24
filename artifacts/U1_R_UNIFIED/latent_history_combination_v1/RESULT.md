@@ -147,3 +147,9 @@
 
 - AUD-208：更新 [T8_STATUS_SUPERSESSION.json](T8_STATUS_SUPERSESSION.json) 的最终状态哈希为当前 `a6c4c6fb…`，并同步历史/结果引用；T8结果与最终状态字节不改、不重跑。
 - AUD-209：在同一 U1-R 包新增源码 `bases/U1-R/src/u1r/base_composition_v1.py`（`U1-R-CB-1`，冻结7核心/2ROM/旧入口不改），仅改变同目标字段 distinct 写值的组合律：单值幂等、异值集合写 `sum(V) mod 3`，每冲突字段抽象成本+4，独立CB1World检查点；不新增字段/指令/目标D与K，也不纳入CLR-1潜伏历史律。零转移构造两合法种子并验证checkpoint；静态预注册 `S_conflict_compose`（候选合成写2 0→2/accepted2/cost24541 vs legacy冲突全拒/保持0/cost24537）与 `S_no_conflict_control`（双方写2/cost17869）。未执行任何转移，待D与用户授权；结果见 [base_composition_v1/RESULT.md](../base_composition_v1/RESULT.md)。
+
+## 15. CB-1 v2 按 AUD-210—215 修订（零转移）
+
+- 接受HOLD，不申请CB-1执行；在同候选源码修复材料域限制：仅 `M..BORN-1` 92材料格做 Z3 异值组合，非材料冲突保持冻结拒绝并整条拒绝；事件分 `participating/composed_attempted/committed/committed_writes/raw_write_realization/necessary_contributors`，不再用含混accepted；成本分requested/charged/compare_charged/composition_requested/charged。
+- 预注册v2扩6种子：{0,2}冲突、无冲突、{1,2}互补both/onlyA/onlyB、非材料冲突负控；`C({1,2})=0`为互补判据，onlyA=1/onlyB=2；非结合性(1⋆1)⋆2=0≠1⋆(1⋆2)=1保留边界。
+- 源码SHA `50322004…`，checkpoint `U1-R-G1-CB1/v2`；零转移构造通过，未执行机器/自然；旧F/下游消费/完整成本待D与执行。详见 [CB-1结果](../base_composition_v1/RESULT.md)。

@@ -1,38 +1,40 @@
-"""Versioned U1-R base-combination candidate U1-R-CB-1 (not current u1r.step).
+"""Versioned U1-R base-combination candidate U1-R-CB-1 v2 (not current step).
 
-This candidate isolates one base-composition law question: what happens when
-several eligible offered relations write different trit values to the same
-material/field key in one transition?  Frozen U1-R rejects all conflicting
-writes.  CB-1 retains the frozen state rows, physics, derive, activation,
-resources, history update H'=X and observer projection, and changes only the
-field-wise target composition:
+Only finite ternary material cells (fields M..BORN-1, 92 cells) can undergo
+same-target distinct-value composition; non-material fields (controls, registers,
+epoch/status/ownership/time) preserve the frozen conflict-rejection law and any
+relation touching a conflicting non-material key is rejected entirely.
 
-  * one distinct write value stays that value (idempotent, same as frozen);
-  * distinct values V on one target field compose as sum(V) mod 3 in Z3.
+For a material target field with distinct proposed values V:
+  |V|==1 -> that value (idempotent, unchanged);
+  |V|>1  -> sum(V) mod 3 in Z3.
+The operation is commutative/idempotent on distinct values but NOT associative;
+no arbitrary regrouping/recursion is claimed.  Composition is a one-step set
+function over same-snapshot proposals.  Raw relation proposals, participating
+relations, attempted composed values, committed composed values, committed
+writes and per-relation raw-write realization are reported separately.
 
-The composition is task-agnostic (no target, D, K, relation template, new
-field or opcode is preloaded); it is grounded in the shared Z3/BR-W algebra
-and uses existing material cells, so a composed value can be read by a later
-material/program rule.  CB-1 is a candidate version, not a claim of natural
-formation, old-F preservation, capability, or a replacement for U1-R.
-Execution is forbidden before independent D admission and explicit user
-authorization.  The frozen seven core files and current u1r.step are untouched.
+Frozen state rows, physics, derive, reads∩delta activation, H'=X history,
+GRANT abstraction and observer projection remain unchanged.  No new state fields,
+opcodes, target-specific D/K or templates are introduced.  Execution requires
+independent D admission and explicit user authorization.
 """
 from dataclasses import dataclass
-from collections import defaultdict
+from collections import defaultdict, Counter
 import hashlib
 import json
 
 from .state import (C, E, S, M, BORN, GRANT, HistoryWorld, World,
-                    _unique_object, field_key, patch)
+                    _unique_object, field_key, patch, legal)
 from .transition import prepare, FIXED_HISTORY_COST
 from .relations import _exact_relation
 from .observe import _relation_image
 
 CANDIDATE_ID = "U1-R-CB-1"
-LAW_NAME = "conflict-composition-z3-v1"
-CANDIDATE_CHECKPOINT_SCHEMA = "U1-R-G1-CB1/v1"
-CONFLICT_COMPOSE_COST = 4  # abstract per composed conflict field
+LAW_NAME = "conflict-composition-z3-material-only-v2"
+CANDIDATE_CHECKPOINT_SCHEMA = "U1-R-G1-CB1/v2"
+COMPOSE_FIELD_COST = 4
+COMPOSE_VALUE_COST = 2
 
 
 @dataclass(frozen=True)
@@ -73,15 +75,23 @@ class CB1Trace:
     gates: tuple
     pre_rel: tuple
     offered: tuple
-    accepted: tuple
+    participating: tuple
+    committed_participating: tuple
     conflict: tuple
-    claimed_conflicts: tuple
-    composed: tuple
+    rejected_nonmaterial_conflict: tuple
+    composed_attempted: tuple
+    composed_committed: tuple
+    committed_writes: tuple
+    raw_write_realization: tuple
+    necessary_contributors: tuple
     status: str
-    cost: int
+    requested_cost: int
+    charged_cost: int
     base_cost: int
     compare_cost: int
-    compose_cost: int
+    composition_cost_requested: int
+    composition_cost_charged: int
+    compare_cost_charged: bool
     delta: tuple
     support: tuple
     eligible: tuple
@@ -97,14 +107,24 @@ def law_spec():
         "checkpoint_schema": CANDIDATE_CHECKPOINT_SCHEMA,
         "inherits": ["state", "physics", "relations.derive", "resources",
                      "transition.prepare", "observe projection"],
-        "history_update": "H'=X (frozen U1-R; CLR-1 latent history not included)",
-        "activation": "frozen reads intersect delta; writes nonempty",
-        "unchanged_union": "single distinct value per target remains idempotent",
-        "conflict_rule": "distinct target values V compose to sum(V) mod 3 in Z3; all eligible relations accepted unless Q illegal",
+        "history_update": "H'=X (frozen U1-R; CLR-1 latent history excluded)",
+        "material_domain": {"fields": [M, BORN - 1], "count": BORN - M,
+                            "meaning": "92 ternary material cells only"},
+        "nonmaterial_domain": ("fields 0..8,101 preserve frozen conflict rejection; "
+                               "a relation writing a conflicting non-material key is rejected entirely"),
+        "composition": ("distinct material-value set V: |V|=1 idempotent value; "
+                        "|V|>1 sum(V) mod 3 in Z3"),
+        "algebra_boundary": ("commutative/idempotent on distinct values, NOT associative; "
+                             "no regrouping/recursive accumulation claim"),
+        "semantics_split": ["participating relations", "raw proposed writes",
+                            "composed attempts", "committed composed values",
+                            "committed writes", "per-relation raw realization",
+                            "necessary contributors per conflict field"],
         "new_fields": [],
         "new_opcodes": [],
-        "conflict_compose_cost": CONFLICT_COMPOSE_COST,
-        "cost_identity": "base_cost + FIXED_HISTORY_COST + compare_cost + compose_cost",
+        "cost_rule": "composition_cost = sum(4 + 2*len(V) for each composed material conflict field)",
+        "cost_boundary": ("abstract work envelope; requested/charged/compare/composition and "
+                          "attempted vs committed are reported separately; not D04 proof"),
         "checkpoint_state_rows_unchanged": True,
         "checkpoint_envelope_changed": True,
         "current_u1r_step_changed": False,
@@ -151,7 +171,11 @@ def restore_cb1(data):
         return CB1World(HistoryWorld(base, tuple(tuple(r) for r in hist)))
     except (TypeError, KeyError, ValueError, UnicodeError,
             RecursionError, json.JSONDecodeError) as exc:
-        raise ValueError("invalid CB-1 checkpoint") from exc
+        raise ValueError("invalid CB1 checkpoint") from exc
+
+
+def _is_material(k):
+    return field_key(k) and k[1] >= M and k[1] < BORN
 
 
 def _delta_dict(h_rows, x_rows):
@@ -161,7 +185,6 @@ def _delta_dict(h_rows, x_rows):
 
 
 def _collect_values(rows, rels):
-    """Validate relation reads/writes and collect distinct proposed values."""
     rels = tuple(sorted(rels, key=lambda r: (r.actor, r.address)))
     values = defaultdict(set)
     for r in rels:
@@ -177,11 +200,31 @@ def _collect_values(rows, rels):
     return rels, values
 
 
-def _compose_cb1(rows, rels, t):
+def _prepare_composition(rows, rels):
+    """Separate non-material conflicts from material conflict composition."""
     rels, values = _collect_values(rows, rels)
+    nonmat_conflict = tuple(sorted(
+        k for k, vs in values.items()
+        if len(vs) > 1 and not _is_material(k)))
+    rejected = tuple(r for r in rels
+                     if any(k in nonmat_conflict for k, _ in r.writes))
+    rejected_ids = {(r.actor, r.address) for r in rejected}
+    participating = tuple(r for r in rels
+                           if (r.actor, r.address) not in rejected_ids)
+    _, pvalues = _collect_values(rows, participating)
+    material_conflicts = sorted(
+        k for k, vs in pvalues.items()
+        if len(vs) > 1 and _is_material(k))
+    composition_cost = sum(COMPOSE_FIELD_COST + COMPOSE_VALUE_COST * len(pvalues[k])
+                           for k in material_conflicts)
+    return (rels, nonmat_conflict, rejected, participating,
+            pvalues, material_conflicts, composition_cost)
+
+
+def _compose_cb1(rows, participating, pvalues, material_conflicts, t):
     union = {}
     composed = []
-    for k, vs in values.items():
+    for k, vs in pvalues.items():
         if len(vs) == 1:
             val = next(iter(vs))
         else:
@@ -189,15 +232,38 @@ def _compose_cb1(rows, rels, t):
             composed.append({"field": [k[0], k[1]],
                              "values": sorted(vs), "result": val})
         union[k] = val
-    result = patch(rows, union)
-    if not _legal(result, t):
-        return rows, (), (), (), tuple(composed), "Q_REJECT"
-    return result, rels, (), (), tuple(composed), "COMMIT"
-
-
-def _legal(rows, t):
-    from .state import legal
-    return legal(rows, t)
+    resulting = patch(rows, union)
+    if not legal(resulting, t):
+        return rows, (), tuple(composed), (), (), (), (), "Q_REJECT"
+    # Raw-write realization and necessary contributors for material conflicts.
+    value_counts = {k: Counter()
+                    for k in material_conflicts}
+    for r in participating:
+        for k, v in r.writes:
+            if k in value_counts:
+                value_counts[k][v] += 1
+    necessary = []
+    for r in participating:
+        for k, v in r.writes:
+            if k in value_counts:
+                necessary.append({
+                    "field": [k[0], k[1]],
+                    "actor": r.actor, "address": r.address,
+                    "raw_value": v,
+                    "necessary": bool(value_counts[k][v] == 1 and v != 0),
+                })
+    realization = []
+    for r in participating:
+        fields = []
+        for k, v in r.writes:
+            committed = union[k]
+            fields.append({"field": [k[0], k[1]], "raw": v,
+                           "committed": committed, "realized": v == committed})
+        realization.append({"actor": r.actor, "address": r.address,
+                            "writes": fields})
+    committed_writes = tuple((k, union[k]) for k in sorted(union))
+    return (resulting, participating, tuple(composed), tuple(composed),
+            committed_writes, tuple(realization), tuple(necessary), "COMMIT")
 
 
 def _evolve_cb1(w, reverse=False, record=True):
@@ -213,17 +279,25 @@ def _evolve_cb1(w, reverse=False, record=True):
     support = []
     eligible = []
     raw_total = base_cost + FIXED_HISTORY_COST + compare_cost
-    composed = ()
-    claimed = ()
+    composed_attempted = ()
+    composed_committed = ()
+    committed_writes = ()
+    realization = ()
+    necessary = ()
+    nonmat_conflict = ()
+    rejected = ()
+    participating = ()
+    composition_cost = 0
     if raw_total > GRANT:
-        cost = base_cost + FIXED_HISTORY_COST
-        if cost > GRANT:
+        requested_cost = raw_total
+        charged_cost = base_cost + FIXED_HISTORY_COST
+        if charged_cost > GRANT:
             raise ValueError("CB-1 envelope")
         rows = X
-        accepted = ()
         conflict = ()
         status = "CREDIT_REJECT"
-        compose_cost = 0
+        compare_cost_charged = False
+        composition_cost_charged = 0
     else:
         for r in rels:
             reads = {k for k, _ in r.reads} | {(r.actor, E)}
@@ -234,23 +308,32 @@ def _evolve_cb1(w, reverse=False, record=True):
                 support.append((r.actor, r.address, causes, decision))
             if decision:
                 eligible.append(r)
-        _, values = _collect_values(X, eligible)
-        nconf = sum(1 for vs in values.values() if len(vs) > 1)
-        compose_cost = CONFLICT_COMPOSE_COST * nconf
-        total = raw_total + compose_cost
-        if total > GRANT:
-            cost = base_cost + FIXED_HISTORY_COST
+        (rels, nonmat_conflict, rejected, participating,
+         pvalues, material_conflicts, composition_cost) = _prepare_composition(
+            X, eligible)
+        requested_cost = raw_total + composition_cost
+        if requested_cost > GRANT:
+            charged_cost = base_cost + FIXED_HISTORY_COST
             rows = X
-            accepted = ()
-            conflict = ()
+            conflict = nonmat_conflict
             status = "CREDIT_REJECT"
-            composed = ()
-            compose_cost = 0
+            compare_cost_charged = False
+            composition_cost_charged = 0
         else:
-            cost = total
-            rows, accepted, conflict, claimed, composed, status = _compose_cb1(
-                X, eligible, t)
-    after_inner = HistoryWorld(b._successor(rows, GRANT - cost), X)
+            charged_cost = requested_cost
+            compare_cost_charged = True
+            composition_cost_charged = composition_cost
+            (rows, participating, composed_attempted, composed_committed,
+             committed_writes, realization, necessary, status) = _compose_cb1(
+                X, participating, pvalues, material_conflicts, t)
+            conflict = nonmat_conflict
+            if status != "COMMIT":
+                participating = ()
+                composed_committed = ()
+                committed_writes = ()
+                realization = ()
+                necessary = ()
+    after_inner = HistoryWorld(b._successor(rows, GRANT - charged_cost), X)
     after = CB1World(after_inner)
     if not record:
         return after
@@ -264,18 +347,35 @@ def _evolve_cb1(w, reverse=False, record=True):
              if X[j][M + k] == 3 and rows[j][M + k] != 3]
     trace = CB1Trace(
         token, active, occ, after_input, releases, gates, X, tuple(rels),
-        tuple(accepted), tuple(conflict), tuple(claimed), tuple(composed),
-        status, cost, base_cost, compare_cost, compose_cost,
+        tuple(participating),
+        tuple(participating) if status == "COMMIT" else (),
+        tuple(nonmat_conflict), tuple(rejected),
+        tuple(composed_attempted), tuple(composed_committed),
+        tuple(committed_writes), tuple(realization), tuple(necessary),
+        status, requested_cost, charged_cost, base_cost, compare_cost,
+        composition_cost, composition_cost_charged, compare_cost_charged,
         tuple((k, *v) for k, v in sorted(delta.items())),
         tuple(sorted(support)), tuple(eligible))
     event = {
         "candidate_id": CANDIDATE_ID, "law": LAW_NAME,
         "profile": b.profile, "tick": t, "token": token,
         "before": hw.digest(), "after": after.digest(),
-        "cost": cost, "base_cost": base_cost,
+        "requested_cost": requested_cost, "charged_cost": charged_cost,
+        "cost": charged_cost, "base_cost": base_cost,
         "history_fixed_cost": FIXED_HISTORY_COST,
         "compare_cost": compare_cost,
-        "conflict_compose_cost": compose_cost,
+        "compare_cost_charged": compare_cost_charged,
+        "composition_cost_requested": composition_cost,
+        "composition_cost_charged": composition_cost_charged,
+        "uncharged_requested_cost": requested_cost - charged_cost,
+        "cost_components_requested": {
+            "base_cost": base_cost, "history_fixed_cost": FIXED_HISTORY_COST,
+            "compare_cost": compare_cost,
+            "composition_cost": composition_cost},
+        "cost_components_charged": {
+            "base_cost": base_cost, "history_fixed_cost": FIXED_HISTORY_COST,
+            "compare_cost": compare_cost if compare_cost_charged else 0,
+            "composition_cost": composition_cost_charged},
         "active": active, "occupied": occ,
         "history": hw.history, "pre_rel": X, "delta": trace.delta,
         "input_changes": [
@@ -289,11 +389,21 @@ def _evolve_cb1(w, reverse=False, record=True):
         "activation": list(trace.support),
         "activated": [_relation_image(r) for r in sorted(
             eligible, key=lambda r: (r.actor, r.address))],
-        "accepted": [_relation_image(r) for r in sorted(
-            accepted, key=lambda r: (r.actor, r.address))],
-        "conflict": list(conflict),
-        "claimed_conflicts": [list(c) for c in claimed],
-        "composed_conflicts": [dict(c) for c in composed],
+        "participating": [_relation_image(r) for r in sorted(
+            participating, key=lambda r: (r.actor, r.address))],
+        "committed_participating": [
+            _relation_image(r) for r in sorted(
+                trace.committed_participating,
+                key=lambda r: (r.actor, r.address))],
+        "rejected_nonmaterial_conflict": [
+            {"actor": r.actor, "address": r.address} for r in rejected],
+        "conflict": list(nonmat_conflict),
+        "composed_conflicts_attempted": [dict(x) for x in composed_attempted],
+        "composed_conflicts_committed": [dict(x) for x in composed_committed],
+        "committed_writes": [
+            {"field": [k[0], k[1]], "value": v} for k, v in committed_writes],
+        "raw_write_realization": [dict(x) for x in realization],
+        "necessary_contributors": [dict(x) for x in necessary],
         "status": status,
         "firstfill": fills, "relation_changes": changed,
         "allocation": [j for j in range(C)

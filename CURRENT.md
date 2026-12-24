@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-24 A · Q-GAP13-5 宽字符内容参与关系组织的UH-2新实验预注册（零转移待新D/用户）。** [裁决](decisions/A_UH2_WIDECHAR_EXPERIMENT_PREREG.md) · [预注册](artifacts/U1_R_UNIFIED/unified_history_v2/widechar_prereg.json) · [执行器](artifacts/U1_R_UNIFIED/unified_history_v2/run_uh2_widechar_after_admission.py) · [MAP](PROJECT_MAP.md)。沿用UH-2源码SHA1802885a，新增widechar_prereg SHA8887fc4b与runner SHA04378f85（固定6=3token×1步×2臂，新预算）。三seed固定unified同A起始：ABSENT对照offered0无变化；'A'产生ALLOC/LOAD/LOAD三关系提交并改R0/CHILD/分配slot；'明'产生ALLOC/WRITE两关系提交并改CHILD/cell1/分配slot；两token关系组织与材料结果不同。构造仅零转移纯preview；runner绑定helper5d1ffe4d及全部hash，D schema u1r-uh2-widechar-d-admission-v1/ADMIT_UH2_WIDECHAR_6、用户schema u1r-uh2-widechar-user-authorization-v1/6，内建O_EXCL+fsync claim；usage refusal exit1/静态一致通过，零执行无claim。边界：仅测试宽字符内容改变关系组织，不强制新值/紧邻消费、不证共同Φ/自然/功能必要性；待新D+用户授权一次；旧预算禁重跑；不改冻结/旧入口/GRANT/旧证据；MAP无节点边变化，9b/10未通过。
+
+
 **2026-12-24 A · Q-GAP13-5 最小单元格与宽字符统一内容载体零转移综合。** [裁决](decisions/A_CELL_WIDECHAR_UNIFIED_CONTENT_SYNTHESIS.md) · [计算脚本](science/Q-GAP13-5_UH2_CONTINUOUS/widechar_content_synthesis.py) · [结果](science/Q-GAP13-5_UH2_CONTINUOUS/widechar_content_synthesis.json) · [MAP](PROJECT_MAP.md)。实际仅调用冻结physics.widened纯输入律：以UH2主种子A行48trit为基态，token A/0/中/B分别改变24/27/26/28格且输出全三元；A→B与B→A、0→中与中→0输出不同（非交换）。结论：外部宽字符token与内部最小单元格内容共享同一固定内容载体与变换律，unified组合无需新解释器；后续实验应在既有UH2源码用非ABSENT宽字符tape+匹配ABSENT对照，静态搜索/预注册外部内容改变关系组织与后继复用，不建UH3/不强制新值/不延长人工链；新运行须D+用户授权。零机器转移；已耗UH2前8/连续8禁重跑；不改冻结/旧入口/GRANT/旧证据；MAP无节点边变化，9b/10未通过。
 
 

@@ -562,3 +562,7 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-24 A · Q-GAP13-5 宽字符与最小单元格统一内容载体综合（零转移）
 
 [裁决](../../decisions/A_CELL_WIDECHAR_UNIFIED_CONTENT_SYNTHESIS.md)、[脚本](../../science/Q-GAP13-5_UH2_CONTINUOUS/widechar_content_synthesis.py)、[结果](../../science/Q-GAP13-5_UH2_CONTINUOUS/widechar_content_synthesis.json)、[MAP](../../PROJECT_MAP.md)。仅冻结physics.widened纯输入律计算：A/0/中/B对实际48trit基态改变24/27/26/28格且全三元；A→B vs B→A、0→中 vs 中→0顺序不同。外部宽字符与内部最小单元格共享同一content carrier/固定变换；下一在既有UH2源码设计非ABSENT tape+ABSENT对照预注册，不建UH3/不强制新值/不延长链；新运行须D+用户授权；零转移，旧预算禁重跑，不改冻结/旧入口/GRANT/旧证据，MAP无节点边变化，9b/10未通过。
+
+## 2026-12-24 A · Q-GAP13-5 宽字符UH-2新实验预注册（零转移）
+
+[裁决](../../decisions/A_UH2_WIDECHAR_EXPERIMENT_PREREG.md)、[预注册](../../artifacts/U1_R_UNIFIED/unified_history_v2/widechar_prereg.json)、[执行器](../../artifacts/U1_R_UNIFIED/unified_history_v2/run_uh2_widechar_after_admission.py)、[MAP](../../PROJECT_MAP.md)。沿用UH2源码，3 token ABSENT/A/明 固定unified；静态preview ABSENT无关系，A→ALLOC/LOAD/LOAD三提交改R0/CHILD/slot分配，明→ALLOC/WRITE两提交改CHILD/cell1/slot分配；预算6新额度；新D schema u1r-uh2-widechar-d-admission-v1/ADMIT_UH2_WIDECHAR_6、用户schema u1r-uh2-widechar-user-authorization-v1/6，runner绑定helper5d1ffe4d+O_EXCL/fsync claim；refusal/静态一致通过，零执行无claim；待新D/用户授权；不建UH3、旧预算禁重跑、不改冻结/旧入口/GRANT/旧证据；MAP无节点边变化，9b/10未通过。

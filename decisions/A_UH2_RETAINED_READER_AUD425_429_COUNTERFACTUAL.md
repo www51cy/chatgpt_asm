@@ -14,8 +14,8 @@
 ## 二、实际零转移历史归一化反事实结果
 
 脚本读取实际结果中候选最终base/history/prepare快照，仅对`latent_retained`坐标把history条目归一化为当前base精确值，比较：
-- `S_wide_ascii_A`：16保留坐标归一化；eligible数2→2，全部offered activation decision相同；静态下一预测仅在`latent_retained`书签字段不同（无关系变化/成本/组合/输出差异）；本快照仍无可判别未来有效见证。
-- `S_wide_unicode_ming`：13保留坐标归一化；eligible数3→3，全部offer decision相同（actor0 addr12 WRITE仍激活，因其他delta保留；其余HALT/ALLOC/WRITE决策同）；静态下一预测仅`latent_cleared/latent_retained`书签不同，无关系变化/成本/组合/输出差异。
+- `S_wide_ascii_A`：16保留坐标归一化；eligible数2→2，全部offered activation decision相同；即时处理投影（offered/committed_count/relation_changes/composed/charged_cost/credit/status）相同；完整归档静态预测摘要不同（`latent_retained` 16→0；其余历史书签`latent_cleared` 1→1）；归档无完整输出矩阵，不声称全状态/未来有效等价（AUD-432更正）。
+- `S_wide_unicode_ming`：13保留坐标归一化；eligible数3→3，全部offer decision相同（actor0 addr12 WRITE仍激活，因其他delta保留；其余HALT/ALLOC/WRITE决策同）；即时处理投影相同；完整归档静态预测摘要不同（`latent_retained` 11→0、`latent_cleared` 7→5）；不声称全状态/未来有效等价（AUD-432更正）。
 - 结论：在本实际单步端点和固定tape下，保留历史差异不是该激活/资格/材料预览结果的可判别必要条件；该分析为同快照解析反事实，不是完整机器干预，也不外推其他输入/状态/未来序列；不强迫阳性、不再花调用追冗余激活。
 
 ## 三、下一步
@@ -23,3 +23,7 @@
 - 保留有界阴性（此局部snapshot无判别性未来有效reader）；不建UH3/不延长链/不重跑宽字符6次或任何旧预算。
 - 返回统一基础组合规律综合：将实际宽字符输入兼容、有界历史保持/清除、连续内生条件激活（UH2先前有限实测）与最小单元格内容数学综合；若需新实验必须另行预注册、独立D准入+用户授权，不将独立单拍拼成自然谱系。
 - 不改冻结U1-R/旧入口/GRANT/旧证据；MAP保持v0.5 DRAFT无节点/边变化，S01 IN_PROGRESS、GAP-13/U10 OPEN，9b/10未通过。
+
+## 更正（AUD-432，2026-12-24）
+
+先前表述"静态下一预测仅 latent_retained/latent_cleared 书签不同，无关系变化/成本/组合/输出差异"须精确化：即时处理投影（`offered, committed_count, relation_changes, composed_committed, charged_cost, credit_after, status`）相同，但归档 `static_next_prediction_equal=false`——完整归档静态预测摘要不相同（A：`latent_retained` 16→0；明：`latent_retained` 11→0、`latent_cleared` 7→5）。归档无完整输出矩阵，故不得声称完整状态或未来有效等价。详见 [AUD-430—434处置与统一综合](A_UH2_AUD430_434_CORRECTION_AND_UNIFIED_SYNTHESIS.md)。原JSON保持为受审归档不改字节。

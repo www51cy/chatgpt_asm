@@ -582,3 +582,7 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-24 A · Q-GAP13-5 保留历史读取者AUD-425—429与归一化反事实
 
 [裁决](../../decisions/A_UH2_RETAINED_READER_AUD425_429_COUNTERFACTUAL.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/WIDECHAR_RETAINED_READERS_AUDIT.md)、[反事实结果](../../science/Q-GAP13-5_UH2_CONTINUOUS/widechar_history_normalization_counterfactual.json)、[MAP](../../PROJECT_MAP.md)。接受425-429；归一化A eligible2→2/明3→3全decision同，仅latent书签差异，无材料/组合/成本/输出差异→局部无判别未来reader，保留有界阴性；不花新调用/不建UH3/不重跑；返统一综合；零转移，不改冻结/旧入口/GRANT/旧证据，MAP无节点边变化，9b/10未通过。
+
+## 2026-12-24 A · Q-GAP13-5 AUD-430—434更正与统一基础组合综合（零转移）
+
+[裁决](../../decisions/A_UH2_AUD430_434_CORRECTION_AND_UNIFIED_SYNTHESIS.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/WIDECHAR_HISTORY_NORMALIZATION_AUDIT.md)、[统一综合结果](../../science/Q-GAP13-5_UH2_CONTINUOUS/unified_combination_synthesis.json)、[脚本](../../science/Q-GAP13-5_UH2_CONTINUOUS/unified_combination_synthesis.py)、[MAP](../../PROJECT_MAP.md)。接受430-434；更正432：归一化后即时处理投影相同但完整归档预测摘要不同（A retained16→0；明retained11→0/cleared7→5），不声称全状态/未来有效等价；零转移重读UH2三运行22调用/组合提交2/候选与legacy成本398709:395575及CB1/UB1/US1/CLR1归档，证据分级约束仅内容载体/表组合/窗口激活/有限记账FACT，历史使用有界阴性，功能贡献/下游/共同Φ/自然OPEN；不建UH3/新候选/不耗预算/不强制新值/不重跑旧节；不改冻结/旧入口/GRANT/旧证据；MAP无节点边变化，9b/10未通过。

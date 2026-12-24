@@ -1,0 +1,2993 @@
+{
+ "actual_finite_runs": {
+  "cb1_16": {
+   "accounting_note": "paired candidate/legacy schema; call counts are candidate and legacy call counts",
+   "activation_true_entries": 14,
+   "activation_true_entries_with_delta_key": 14,
+   "all_candidate_commit": true,
+   "calls_attempted": 16,
+   "calls_attempted_field": 16,
+   "calls_with_material_table_lookups": 0,
+   "candidate_statuses": [
+    "COMMIT",
+    "COMMIT",
+    "COMMIT",
+    "COMMIT",
+    "COMMIT",
+    "COMMIT",
+    "COMMIT",
+    "COMMIT"
+   ],
+   "candidate_total_charged_cost": 196315,
+   "checks": {
+    "before_identity_all": true,
+    "composition_complementarity": true,
+    "nonmaterial_rejection": true,
+    "offered_full_parity_single_and_s1": true,
+    "offered_full_step2_state_difference": true,
+    "offered_structure_parity_all": true,
+    "successor_chain_read_write": true,
+    "successor_step1_material0_commit": true,
+    "successor_step2_R0_commit_identity": true,
+    "successor_step2_delta_activation": true,
+    "successor_step2_read_cell0_zero": true
+   },
+   "checks_all_true_if_present": true,
+   "checks_present": true,
+   "composition_commit_count": 4,
+   "composition_commits": [
+    {
+     "event": "S_comp_12_both",
+     "field": [
+      0,
+      9
+     ],
+     "result": 0,
+     "table_index": null,
+     "values": [
+      1,
+      2
+     ]
+    },
+    {
+     "event": "S_conflict_compose_02",
+     "field": [
+      0,
+      9
+     ],
+     "result": 2,
+     "table_index": null,
+     "values": [
+      0,
+      2
+     ]
+    },
+    {
+     "event": "S_successor_chain",
+     "field": [
+      0,
+      9
+     ],
+     "result": 0,
+     "table_index": null,
+     "values": [
+      1,
+      2
+     ]
+    },
+    {
+     "event": "S_successor_chain",
+     "field": [
+      0,
+      9
+     ],
+     "result": 0,
+     "table_index": null,
+     "values": [
+      1,
+      2
+     ]
+    }
+   ],
+   "distinct_delta_field_count": 5,
+   "distinct_delta_fields": [
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     9
+    ],
+    [
+     0,
+     10
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "distinct_material_delta_field_count_9_to_101": 2,
+   "distinct_material_delta_fields_9_to_101": [
+    [
+     0,
+     9
+    ],
+    [
+     0,
+     10
+    ]
+   ],
+   "event_count": 7,
+   "executed": true,
+   "latent_cleared_entries_total": 0,
+   "latent_retained_entries_total": 0,
+   "legacy_total_cost": 196283,
+   "paired_event_candidate_calls": 8,
+   "paired_event_legacy_calls": 8,
+   "recorded_source_sha256": "6b261bfd4cc1da9262358616925409f864569f9991493649f7c9312c755bf7fa",
+   "source_result_sha256": "3428ff7f94f1b082fb3622969bb426164762d5bb62e706071dba5c7098517e1b",
+   "total_calls_field": 16
+  },
+  "clr1_21": {
+   "accounting_note": "unpaired candidate/legacy event schema; total_calls_field is authoritative, paired_event counts are raw candidate event records only",
+   "activation_true_entries": 17,
+   "activation_true_entries_with_delta_key": 17,
+   "all_candidate_commit": true,
+   "calls_attempted": null,
+   "calls_attempted_field": null,
+   "calls_with_material_table_lookups": 0,
+   "candidate_statuses": [
+    "COMMIT",
+    "COMMIT",
+    "COMMIT",
+    "COMMIT",
+    "COMMIT",
+    "COMMIT",
+    "COMMIT",
+    "COMMIT",
+    "COMMIT",
+    "COMMIT",
+    "COMMIT",
+    "COMMIT",
+    "COMMIT",
+    "COMMIT",
+    "COMMIT",
+    "COMMIT",
+    "COMMIT",
+    "COMMIT",
+    "COMMIT",
+    "COMMIT"
+   ],
+   "candidate_total_charged_cost": 458650,
+   "checks": {
+    "all_seeds_identity_verified": true,
+    "all_static_predictions_verified": true,
+    "candidate_checkpoint_restore_exact": true,
+    "observation_state_credit_paired_equal": true,
+    "restored_after_latent_formed_event_state_equal": true
+   },
+   "checks_all_true_if_present": true,
+   "checks_present": true,
+   "composition_commit_count": 0,
+   "composition_commits": [],
+   "distinct_delta_field_count": 97,
+   "distinct_delta_fields": [
+    [
+     0,
+     9
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     7
+    ],
+    [
+     1,
+     9
+    ],
+    [
+     1,
+     10
+    ],
+    [
+     1,
+     11
+    ],
+    [
+     1,
+     12
+    ],
+    [
+     1,
+     13
+    ],
+    [
+     1,
+     14
+    ],
+    [
+     1,
+     15
+    ],
+    [
+     1,
+     16
+    ],
+    [
+     1,
+     17
+    ],
+    [
+     1,
+     18
+    ],
+    [
+     1,
+     19
+    ],
+    [
+     1,
+     20
+    ],
+    [
+     1,
+     21
+    ],
+    [
+     1,
+     22
+    ],
+    [
+     1,
+     23
+    ],
+    [
+     1,
+     24
+    ],
+    [
+     1,
+     25
+    ],
+    [
+     1,
+     26
+    ],
+    [
+     1,
+     27
+    ],
+    [
+     1,
+     28
+    ],
+    [
+     1,
+     29
+    ],
+    [
+     1,
+     30
+    ],
+    [
+     1,
+     31
+    ],
+    [
+     1,
+     32
+    ],
+    [
+     1,
+     33
+    ],
+    [
+     1,
+     34
+    ],
+    [
+     1,
+     35
+    ],
+    [
+     1,
+     36
+    ],
+    [
+     1,
+     37
+    ],
+    [
+     1,
+     38
+    ],
+    [
+     1,
+     39
+    ],
+    [
+     1,
+     40
+    ],
+    [
+     1,
+     41
+    ],
+    [
+     1,
+     42
+    ],
+    [
+     1,
+     43
+    ],
+    [
+     1,
+     44
+    ],
+    [
+     1,
+     45
+    ],
+    [
+     1,
+     46
+    ],
+    [
+     1,
+     47
+    ],
+    [
+     1,
+     48
+    ],
+    [
+     1,
+     49
+    ],
+    [
+     1,
+     50
+    ],
+    [
+     1,
+     51
+    ],
+    [
+     1,
+     52
+    ],
+    [
+     1,
+     53
+    ],
+    [
+     1,
+     54
+    ],
+    [
+     1,
+     55
+    ],
+    [
+     1,
+     56
+    ],
+    [
+     1,
+     57
+    ],
+    [
+     1,
+     58
+    ],
+    [
+     1,
+     59
+    ],
+    [
+     1,
+     60
+    ],
+    [
+     1,
+     61
+    ],
+    [
+     1,
+     62
+    ],
+    [
+     1,
+     63
+    ],
+    [
+     1,
+     64
+    ],
+    [
+     1,
+     65
+    ],
+    [
+     1,
+     66
+    ],
+    [
+     1,
+     67
+    ],
+    [
+     1,
+     68
+    ],
+    [
+     1,
+     69
+    ],
+    [
+     1,
+     70
+    ],
+    [
+     1,
+     71
+    ],
+    [
+     1,
+     72
+    ],
+    [
+     1,
+     73
+    ],
+    [
+     1,
+     74
+    ],
+    [
+     1,
+     75
+    ],
+    [
+     1,
+     76
+    ],
+    [
+     1,
+     77
+    ],
+    [
+     1,
+     78
+    ],
+    [
+     1,
+     79
+    ],
+    [
+     1,
+     80
+    ],
+    [
+     1,
+     81
+    ],
+    [
+     1,
+     82
+    ],
+    [
+     1,
+     83
+    ],
+    [
+     1,
+     84
+    ],
+    [
+     1,
+     85
+    ],
+    [
+     1,
+     86
+    ],
+    [
+     1,
+     87
+    ],
+    [
+     1,
+     88
+    ],
+    [
+     1,
+     89
+    ],
+    [
+     1,
+     90
+    ],
+    [
+     1,
+     91
+    ],
+    [
+     1,
+     92
+    ],
+    [
+     1,
+     93
+    ],
+    [
+     1,
+     94
+    ],
+    [
+     1,
+     95
+    ],
+    [
+     1,
+     96
+    ],
+    [
+     1,
+     97
+    ],
+    [
+     1,
+     98
+    ],
+    [
+     1,
+     99
+    ],
+    [
+     1,
+     100
+    ]
+   ],
+   "distinct_material_delta_field_count_9_to_101": 93,
+   "distinct_material_delta_fields_9_to_101": [
+    [
+     0,
+     9
+    ],
+    [
+     1,
+     9
+    ],
+    [
+     1,
+     10
+    ],
+    [
+     1,
+     11
+    ],
+    [
+     1,
+     12
+    ],
+    [
+     1,
+     13
+    ],
+    [
+     1,
+     14
+    ],
+    [
+     1,
+     15
+    ],
+    [
+     1,
+     16
+    ],
+    [
+     1,
+     17
+    ],
+    [
+     1,
+     18
+    ],
+    [
+     1,
+     19
+    ],
+    [
+     1,
+     20
+    ],
+    [
+     1,
+     21
+    ],
+    [
+     1,
+     22
+    ],
+    [
+     1,
+     23
+    ],
+    [
+     1,
+     24
+    ],
+    [
+     1,
+     25
+    ],
+    [
+     1,
+     26
+    ],
+    [
+     1,
+     27
+    ],
+    [
+     1,
+     28
+    ],
+    [
+     1,
+     29
+    ],
+    [
+     1,
+     30
+    ],
+    [
+     1,
+     31
+    ],
+    [
+     1,
+     32
+    ],
+    [
+     1,
+     33
+    ],
+    [
+     1,
+     34
+    ],
+    [
+     1,
+     35
+    ],
+    [
+     1,
+     36
+    ],
+    [
+     1,
+     37
+    ],
+    [
+     1,
+     38
+    ],
+    [
+     1,
+     39
+    ],
+    [
+     1,
+     40
+    ],
+    [
+     1,
+     41
+    ],
+    [
+     1,
+     42
+    ],
+    [
+     1,
+     43
+    ],
+    [
+     1,
+     44
+    ],
+    [
+     1,
+     45
+    ],
+    [
+     1,
+     46
+    ],
+    [
+     1,
+     47
+    ],
+    [
+     1,
+     48
+    ],
+    [
+     1,
+     49
+    ],
+    [
+     1,
+     50
+    ],
+    [
+     1,
+     51
+    ],
+    [
+     1,
+     52
+    ],
+    [
+     1,
+     53
+    ],
+    [
+     1,
+     54
+    ],
+    [
+     1,
+     55
+    ],
+    [
+     1,
+     56
+    ],
+    [
+     1,
+     57
+    ],
+    [
+     1,
+     58
+    ],
+    [
+     1,
+     59
+    ],
+    [
+     1,
+     60
+    ],
+    [
+     1,
+     61
+    ],
+    [
+     1,
+     62
+    ],
+    [
+     1,
+     63
+    ],
+    [
+     1,
+     64
+    ],
+    [
+     1,
+     65
+    ],
+    [
+     1,
+     66
+    ],
+    [
+     1,
+     67
+    ],
+    [
+     1,
+     68
+    ],
+    [
+     1,
+     69
+    ],
+    [
+     1,
+     70
+    ],
+    [
+     1,
+     71
+    ],
+    [
+     1,
+     72
+    ],
+    [
+     1,
+     73
+    ],
+    [
+     1,
+     74
+    ],
+    [
+     1,
+     75
+    ],
+    [
+     1,
+     76
+    ],
+    [
+     1,
+     77
+    ],
+    [
+     1,
+     78
+    ],
+    [
+     1,
+     79
+    ],
+    [
+     1,
+     80
+    ],
+    [
+     1,
+     81
+    ],
+    [
+     1,
+     82
+    ],
+    [
+     1,
+     83
+    ],
+    [
+     1,
+     84
+    ],
+    [
+     1,
+     85
+    ],
+    [
+     1,
+     86
+    ],
+    [
+     1,
+     87
+    ],
+    [
+     1,
+     88
+    ],
+    [
+     1,
+     89
+    ],
+    [
+     1,
+     90
+    ],
+    [
+     1,
+     91
+    ],
+    [
+     1,
+     92
+    ],
+    [
+     1,
+     93
+    ],
+    [
+     1,
+     94
+    ],
+    [
+     1,
+     95
+    ],
+    [
+     1,
+     96
+    ],
+    [
+     1,
+     97
+    ],
+    [
+     1,
+     98
+    ],
+    [
+     1,
+     99
+    ],
+    [
+     1,
+     100
+    ]
+   ],
+   "event_count": 14,
+   "executed": true,
+   "latent_cleared_entries_total": 8,
+   "latent_retained_entries_total": 3,
+   "legacy_total_cost": 0,
+   "paired_event_candidate_calls": 20,
+   "paired_event_legacy_calls": 0,
+   "recorded_source_sha256": "6b4306a8b3297bad335e204a4c8f136bee9ee592dd06345f3fd7b542bfcfec18",
+   "source_result_sha256": "ebbf98581bab8aa1d4a98aafb6f2a4a6eb67a2311705e44cfa406af3c50bbc1f",
+   "total_calls_field": 21
+  },
+  "clr1_lifecycle2": {
+   "accounting_note": "unpaired candidate/legacy event schema; total_calls_field is authoritative, paired_event counts are raw candidate event records only",
+   "activation_true_entries": 0,
+   "activation_true_entries_with_delta_key": 0,
+   "all_candidate_commit": true,
+   "calls_attempted": 2,
+   "calls_attempted_field": 2,
+   "calls_with_material_table_lookups": 0,
+   "candidate_statuses": [
+    "COMMIT",
+    "COMMIT"
+   ],
+   "candidate_total_charged_cost": 35996,
+   "checks": {
+    "age_before_derive_confirmed": true,
+    "all_static_predictions_verified": true,
+    "material2_erased_as_HOLE": true
+   },
+   "checks_all_true_if_present": true,
+   "checks_present": true,
+   "composition_commit_count": 0,
+   "composition_commits": [],
+   "distinct_delta_field_count": 95,
+   "distinct_delta_fields": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     9
+    ],
+    [
+     0,
+     10
+    ],
+    [
+     0,
+     11
+    ],
+    [
+     0,
+     12
+    ],
+    [
+     0,
+     13
+    ],
+    [
+     0,
+     14
+    ],
+    [
+     0,
+     15
+    ],
+    [
+     0,
+     16
+    ],
+    [
+     0,
+     17
+    ],
+    [
+     0,
+     18
+    ],
+    [
+     0,
+     19
+    ],
+    [
+     0,
+     20
+    ],
+    [
+     0,
+     21
+    ],
+    [
+     0,
+     22
+    ],
+    [
+     0,
+     23
+    ],
+    [
+     0,
+     24
+    ],
+    [
+     0,
+     25
+    ],
+    [
+     0,
+     26
+    ],
+    [
+     0,
+     27
+    ],
+    [
+     0,
+     28
+    ],
+    [
+     0,
+     29
+    ],
+    [
+     0,
+     30
+    ],
+    [
+     0,
+     31
+    ],
+    [
+     0,
+     32
+    ],
+    [
+     0,
+     33
+    ],
+    [
+     0,
+     34
+    ],
+    [
+     0,
+     35
+    ],
+    [
+     0,
+     36
+    ],
+    [
+     0,
+     37
+    ],
+    [
+     0,
+     38
+    ],
+    [
+     0,
+     39
+    ],
+    [
+     0,
+     40
+    ],
+    [
+     0,
+     41
+    ],
+    [
+     0,
+     42
+    ],
+    [
+     0,
+     43
+    ],
+    [
+     0,
+     44
+    ],
+    [
+     0,
+     45
+    ],
+    [
+     0,
+     46
+    ],
+    [
+     0,
+     47
+    ],
+    [
+     0,
+     48
+    ],
+    [
+     0,
+     49
+    ],
+    [
+     0,
+     50
+    ],
+    [
+     0,
+     51
+    ],
+    [
+     0,
+     52
+    ],
+    [
+     0,
+     53
+    ],
+    [
+     0,
+     54
+    ],
+    [
+     0,
+     55
+    ],
+    [
+     0,
+     56
+    ],
+    [
+     0,
+     57
+    ],
+    [
+     0,
+     58
+    ],
+    [
+     0,
+     59
+    ],
+    [
+     0,
+     60
+    ],
+    [
+     0,
+     61
+    ],
+    [
+     0,
+     62
+    ],
+    [
+     0,
+     63
+    ],
+    [
+     0,
+     64
+    ],
+    [
+     0,
+     65
+    ],
+    [
+     0,
+     66
+    ],
+    [
+     0,
+     67
+    ],
+    [
+     0,
+     68
+    ],
+    [
+     0,
+     69
+    ],
+    [
+     0,
+     70
+    ],
+    [
+     0,
+     71
+    ],
+    [
+     0,
+     72
+    ],
+    [
+     0,
+     73
+    ],
+    [
+     0,
+     74
+    ],
+    [
+     0,
+     75
+    ],
+    [
+     0,
+     76
+    ],
+    [
+     0,
+     77
+    ],
+    [
+     0,
+     78
+    ],
+    [
+     0,
+     79
+    ],
+    [
+     0,
+     80
+    ],
+    [
+     0,
+     81
+    ],
+    [
+     0,
+     82
+    ],
+    [
+     0,
+     83
+    ],
+    [
+     0,
+     84
+    ],
+    [
+     0,
+     85
+    ],
+    [
+     0,
+     86
+    ],
+    [
+     0,
+     87
+    ],
+    [
+     0,
+     88
+    ],
+    [
+     0,
+     89
+    ],
+    [
+     0,
+     90
+    ],
+    [
+     0,
+     91
+    ],
+    [
+     0,
+     92
+    ],
+    [
+     0,
+     93
+    ],
+    [
+     0,
+     94
+    ],
+    [
+     0,
+     95
+    ],
+    [
+     0,
+     96
+    ],
+    [
+     0,
+     97
+    ],
+    [
+     0,
+     98
+    ],
+    [
+     0,
+     99
+    ],
+    [
+     0,
+     100
+    ],
+    [
+     0,
+     101
+    ]
+   ],
+   "distinct_material_delta_field_count_9_to_101": 93,
+   "distinct_material_delta_fields_9_to_101": [
+    [
+     0,
+     9
+    ],
+    [
+     0,
+     10
+    ],
+    [
+     0,
+     11
+    ],
+    [
+     0,
+     12
+    ],
+    [
+     0,
+     13
+    ],
+    [
+     0,
+     14
+    ],
+    [
+     0,
+     15
+    ],
+    [
+     0,
+     16
+    ],
+    [
+     0,
+     17
+    ],
+    [
+     0,
+     18
+    ],
+    [
+     0,
+     19
+    ],
+    [
+     0,
+     20
+    ],
+    [
+     0,
+     21
+    ],
+    [
+     0,
+     22
+    ],
+    [
+     0,
+     23
+    ],
+    [
+     0,
+     24
+    ],
+    [
+     0,
+     25
+    ],
+    [
+     0,
+     26
+    ],
+    [
+     0,
+     27
+    ],
+    [
+     0,
+     28
+    ],
+    [
+     0,
+     29
+    ],
+    [
+     0,
+     30
+    ],
+    [
+     0,
+     31
+    ],
+    [
+     0,
+     32
+    ],
+    [
+     0,
+     33
+    ],
+    [
+     0,
+     34
+    ],
+    [
+     0,
+     35
+    ],
+    [
+     0,
+     36
+    ],
+    [
+     0,
+     37
+    ],
+    [
+     0,
+     38
+    ],
+    [
+     0,
+     39
+    ],
+    [
+     0,
+     40
+    ],
+    [
+     0,
+     41
+    ],
+    [
+     0,
+     42
+    ],
+    [
+     0,
+     43
+    ],
+    [
+     0,
+     44
+    ],
+    [
+     0,
+     45
+    ],
+    [
+     0,
+     46
+    ],
+    [
+     0,
+     47
+    ],
+    [
+     0,
+     48
+    ],
+    [
+     0,
+     49
+    ],
+    [
+     0,
+     50
+    ],
+    [
+     0,
+     51
+    ],
+    [
+     0,
+     52
+    ],
+    [
+     0,
+     53
+    ],
+    [
+     0,
+     54
+    ],
+    [
+     0,
+     55
+    ],
+    [
+     0,
+     56
+    ],
+    [
+     0,
+     57
+    ],
+    [
+     0,
+     58
+    ],
+    [
+     0,
+     59
+    ],
+    [
+     0,
+     60
+    ],
+    [
+     0,
+     61
+    ],
+    [
+     0,
+     62
+    ],
+    [
+     0,
+     63
+    ],
+    [
+     0,
+     64
+    ],
+    [
+     0,
+     65
+    ],
+    [
+     0,
+     66
+    ],
+    [
+     0,
+     67
+    ],
+    [
+     0,
+     68
+    ],
+    [
+     0,
+     69
+    ],
+    [
+     0,
+     70
+    ],
+    [
+     0,
+     71
+    ],
+    [
+     0,
+     72
+    ],
+    [
+     0,
+     73
+    ],
+    [
+     0,
+     74
+    ],
+    [
+     0,
+     75
+    ],
+    [
+     0,
+     76
+    ],
+    [
+     0,
+     77
+    ],
+    [
+     0,
+     78
+    ],
+    [
+     0,
+     79
+    ],
+    [
+     0,
+     80
+    ],
+    [
+     0,
+     81
+    ],
+    [
+     0,
+     82
+    ],
+    [
+     0,
+     83
+    ],
+    [
+     0,
+     84
+    ],
+    [
+     0,
+     85
+    ],
+    [
+     0,
+     86
+    ],
+    [
+     0,
+     87
+    ],
+    [
+     0,
+     88
+    ],
+    [
+     0,
+     89
+    ],
+    [
+     0,
+     90
+    ],
+    [
+     0,
+     91
+    ],
+    [
+     0,
+     92
+    ],
+    [
+     0,
+     93
+    ],
+    [
+     0,
+     94
+    ],
+    [
+     0,
+     95
+    ],
+    [
+     0,
+     96
+    ],
+    [
+     0,
+     97
+    ],
+    [
+     0,
+     98
+    ],
+    [
+     0,
+     99
+    ],
+    [
+     0,
+     100
+    ],
+    [
+     0,
+     101
+    ]
+   ],
+   "event_count": 2,
+   "executed": true,
+   "latent_cleared_entries_total": 0,
+   "latent_retained_entries_total": 0,
+   "legacy_total_cost": 0,
+   "paired_event_candidate_calls": 2,
+   "paired_event_legacy_calls": 0,
+   "recorded_source_sha256": "6b4306a8b3297bad335e204a4c8f136bee9ee592dd06345f3fd7b542bfcfec18",
+   "source_result_sha256": "79509a7333221ce6d9e9376adfefb5902a54654eee55367ad3c37da00bf3f54b",
+   "total_calls_field": 2
+  },
+  "ub1_16": {
+   "accounting_note": "paired candidate/legacy schema; call counts are candidate and legacy call counts",
+   "activation_true_entries": 16,
+   "activation_true_entries_with_delta_key": 16,
+   "all_candidate_commit": true,
+   "calls_attempted": 16,
+   "calls_attempted_field": 16,
+   "calls_with_material_table_lookups": 5,
+   "candidate_statuses": [
+    "COMMIT",
+    "COMMIT",
+    "COMMIT",
+    "COMMIT",
+    "COMMIT",
+    "COMMIT",
+    "COMMIT",
+    "COMMIT"
+   ],
+   "candidate_total_charged_cost": 198892,
+   "checks": {
+    "before_identity_all": true,
+    "material_table_composition_new_value": true,
+    "nonmaterial_rejection": true,
+    "offered_full_parity_single_and_s1": true,
+    "offered_full_step2_state_difference": true,
+    "offered_structure_parity_all": true,
+    "successor_chain_consumption": true,
+    "table_content_control": true,
+    "table_index_set02": true,
+    "table_write_changes_next_composition": true,
+    "unified_content_window_rule": true
+   },
+   "checks_all_true_if_present": true,
+   "checks_present": true,
+   "composition_commit_count": 5,
+   "composition_commits": [
+    {
+     "event": "S_table_control_slot1",
+     "field": [
+      0,
+      10
+     ],
+     "result": 1,
+     "table_index": 0,
+     "values": [
+      0,
+      1
+     ]
+    },
+    {
+     "event": "S_table_new_value",
+     "field": [
+      0,
+      10
+     ],
+     "result": 2,
+     "table_index": 0,
+     "values": [
+      0,
+      1
+     ]
+    },
+    {
+     "event": "S_table_set02_index1",
+     "field": [
+      0,
+      13
+     ],
+     "result": 1,
+     "table_index": 1,
+     "values": [
+      0,
+      2
+     ]
+    },
+    {
+     "event": "S_table_update_chain",
+     "field": [
+      0,
+      10
+     ],
+     "result": 1,
+     "table_index": 0,
+     "values": [
+      0,
+      1
+     ]
+    },
+    {
+     "event": "S_table_update_chain",
+     "field": [
+      0,
+      10
+     ],
+     "result": 2,
+     "table_index": 0,
+     "values": [
+      0,
+      1
+     ]
+    }
+   ],
+   "distinct_delta_field_count": 5,
+   "distinct_delta_fields": [
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     9
+    ],
+    [
+     0,
+     10
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "distinct_material_delta_field_count_9_to_101": 2,
+   "distinct_material_delta_fields_9_to_101": [
+    [
+     0,
+     9
+    ],
+    [
+     0,
+     10
+    ]
+   ],
+   "event_count": 7,
+   "executed": true,
+   "latent_cleared_entries_total": 0,
+   "latent_retained_entries_total": 0,
+   "legacy_total_cost": 198852,
+   "paired_event_candidate_calls": 8,
+   "paired_event_legacy_calls": 8,
+   "recorded_source_sha256": "6d29d53d905734f4f379a0689808b459194c6fc67f24e670eddce5088fb8d63c",
+   "source_result_sha256": "c1ddb0a4e77f6b2051efbbb5745e46f6e1866759280ed35042416923a30359bf",
+   "total_calls_field": 16
+  },
+  "uh2_continuous8": {
+   "accounting_note": "paired candidate/legacy schema; call counts are candidate and legacy call counts",
+   "activation_true_entries": 5,
+   "activation_true_entries_with_delta_key": 5,
+   "all_candidate_commit": true,
+   "calls_attempted": 8,
+   "calls_attempted_field": 8,
+   "calls_with_material_table_lookups": 1,
+   "candidate_statuses": [
+    "COMMIT",
+    "COMMIT",
+    "COMMIT",
+    "COMMIT"
+   ],
+   "candidate_total_charged_cost": 162844,
+   "checks": null,
+   "checks_all_true_if_present": null,
+   "checks_present": false,
+   "composition_commit_count": 1,
+   "composition_commits": [
+    {
+     "event": "S_endogenous_cond_chain",
+     "field": [
+      0,
+      12
+     ],
+     "result": 2,
+     "table_index": 2,
+     "values": [
+      1,
+      2
+     ]
+    }
+   ],
+   "distinct_delta_field_count": 2,
+   "distinct_delta_fields": [
+    [
+     0,
+     11
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "distinct_material_delta_field_count_9_to_101": 1,
+   "distinct_material_delta_fields_9_to_101": [
+    [
+     0,
+     11
+    ]
+   ],
+   "event_count": 2,
+   "executed": true,
+   "latent_cleared_entries_total": 3,
+   "latent_retained_entries_total": 0,
+   "legacy_total_cost": 161684,
+   "paired_event_candidate_calls": 4,
+   "paired_event_legacy_calls": 4,
+   "recorded_source_sha256": "1802885ae7852492173330d3d039b6ac8072274417b3a0c2356510bd50d5f9e3",
+   "source_result_sha256": "a77fab973f0756eb2f4dac41fb09b7d18a5e9d69260bf55f11c7f939148ac4e9",
+   "total_calls_field": 8
+  },
+  "uh2_fixed8": {
+   "accounting_note": "paired candidate/legacy schema; call counts are candidate and legacy call counts",
+   "activation_true_entries": 7,
+   "activation_true_entries_with_delta_key": 7,
+   "all_candidate_commit": true,
+   "calls_attempted": 8,
+   "calls_attempted_field": 8,
+   "calls_with_material_table_lookups": 1,
+   "candidate_statuses": [
+    "COMMIT",
+    "COMMIT",
+    "COMMIT",
+    "COMMIT"
+   ],
+   "candidate_total_charged_cost": 149461,
+   "checks": {
+    "all_events_match_prereg": true,
+    "all_status_commit": true,
+    "expanded_effective_reads_path": true,
+    "fixed_unified_profile": true,
+    "latent_retention_path": true,
+    "no_host_F": true
+   },
+   "checks_all_true_if_present": true,
+   "checks_present": true,
+   "composition_commit_count": 1,
+   "composition_commits": [
+    {
+     "event": "S_uh2_table_history_trigger",
+     "field": [
+      0,
+      10
+     ],
+     "result": 2,
+     "table_index": 0,
+     "values": [
+      0,
+      1
+     ]
+    }
+   ],
+   "distinct_delta_field_count": 4,
+   "distinct_delta_fields": [
+    [
+     0,
+     9
+    ],
+    [
+     0,
+     12
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "distinct_material_delta_field_count_9_to_101": 2,
+   "distinct_material_delta_fields_9_to_101": [
+    [
+     0,
+     9
+    ],
+    [
+     0,
+     12
+    ]
+   ],
+   "event_count": 3,
+   "executed": true,
+   "latent_cleared_entries_total": 5,
+   "latent_retained_entries_total": 1,
+   "legacy_total_cost": 148321,
+   "paired_event_candidate_calls": 4,
+   "paired_event_legacy_calls": 4,
+   "recorded_source_sha256": "1802885ae7852492173330d3d039b6ac8072274417b3a0c2356510bd50d5f9e3",
+   "source_result_sha256": "837a4ef760865cd6a9385e01a1e8b3efc3dbbf5cfd6e586fa0457758e0e58381",
+   "total_calls_field": 8
+  },
+  "uh2_widechar6": {
+   "accounting_note": "paired candidate/legacy schema; call counts are candidate and legacy call counts",
+   "activation_true_entries": 5,
+   "activation_true_entries_with_delta_key": 5,
+   "all_candidate_commit": true,
+   "calls_attempted": 6,
+   "calls_attempted_field": 6,
+   "calls_with_material_table_lookups": 0,
+   "candidate_statuses": [
+    "COMMIT",
+    "COMMIT",
+    "COMMIT"
+   ],
+   "candidate_total_charged_cost": 86404,
+   "checks": null,
+   "checks_all_true_if_present": null,
+   "checks_present": false,
+   "composition_commit_count": 0,
+   "composition_commits": [],
+   "distinct_delta_field_count": 29,
+   "distinct_delta_fields": [
+    [
+     0,
+     9
+    ],
+    [
+     0,
+     11
+    ],
+    [
+     0,
+     15
+    ],
+    [
+     0,
+     16
+    ],
+    [
+     0,
+     19
+    ],
+    [
+     0,
+     21
+    ],
+    [
+     0,
+     22
+    ],
+    [
+     0,
+     27
+    ],
+    [
+     0,
+     28
+    ],
+    [
+     0,
+     29
+    ],
+    [
+     0,
+     30
+    ],
+    [
+     0,
+     31
+    ],
+    [
+     0,
+     32
+    ],
+    [
+     0,
+     33
+    ],
+    [
+     0,
+     34
+    ],
+    [
+     0,
+     35
+    ],
+    [
+     0,
+     36
+    ],
+    [
+     0,
+     39
+    ],
+    [
+     0,
+     41
+    ],
+    [
+     0,
+     43
+    ],
+    [
+     0,
+     45
+    ],
+    [
+     0,
+     46
+    ],
+    [
+     0,
+     47
+    ],
+    [
+     0,
+     48
+    ],
+    [
+     0,
+     50
+    ],
+    [
+     0,
+     51
+    ],
+    [
+     0,
+     52
+    ],
+    [
+     0,
+     55
+    ],
+    [
+     0,
+     56
+    ]
+   ],
+   "distinct_material_delta_field_count_9_to_101": 29,
+   "distinct_material_delta_fields_9_to_101": [
+    [
+     0,
+     9
+    ],
+    [
+     0,
+     11
+    ],
+    [
+     0,
+     15
+    ],
+    [
+     0,
+     16
+    ],
+    [
+     0,
+     19
+    ],
+    [
+     0,
+     21
+    ],
+    [
+     0,
+     22
+    ],
+    [
+     0,
+     27
+    ],
+    [
+     0,
+     28
+    ],
+    [
+     0,
+     29
+    ],
+    [
+     0,
+     30
+    ],
+    [
+     0,
+     31
+    ],
+    [
+     0,
+     32
+    ],
+    [
+     0,
+     33
+    ],
+    [
+     0,
+     34
+    ],
+    [
+     0,
+     35
+    ],
+    [
+     0,
+     36
+    ],
+    [
+     0,
+     39
+    ],
+    [
+     0,
+     41
+    ],
+    [
+     0,
+     43
+    ],
+    [
+     0,
+     45
+    ],
+    [
+     0,
+     46
+    ],
+    [
+     0,
+     47
+    ],
+    [
+     0,
+     48
+    ],
+    [
+     0,
+     50
+    ],
+    [
+     0,
+     51
+    ],
+    [
+     0,
+     52
+    ],
+    [
+     0,
+     55
+    ],
+    [
+     0,
+     56
+    ]
+   ],
+   "event_count": 3,
+   "executed": true,
+   "latent_cleared_entries_total": 17,
+   "latent_retained_entries_total": 29,
+   "legacy_total_cost": 85570,
+   "paired_event_candidate_calls": 3,
+   "paired_event_legacy_calls": 3,
+   "recorded_source_sha256": "1802885ae7852492173330d3d039b6ac8072274417b3a0c2356510bd50d5f9e3",
+   "source_result_sha256": "c60295eb9dca0259b551db91afb7aca5d3cd33e71159835cd3f0f0092956c831",
+   "total_calls_field": 6
+  },
+  "us1_14": {
+   "accounting_note": "paired candidate/legacy schema; call counts are candidate and legacy call counts",
+   "activation_true_entries": 10,
+   "activation_true_entries_with_delta_key": 10,
+   "all_candidate_commit": true,
+   "calls_attempted": 14,
+   "calls_attempted_field": 14,
+   "calls_with_material_table_lookups": 0,
+   "candidate_statuses": [
+    "COMMIT",
+    "COMMIT",
+    "COMMIT",
+    "COMMIT",
+    "COMMIT",
+    "COMMIT",
+    "COMMIT"
+   ],
+   "candidate_total_charged_cost": 269518,
+   "checks": {
+    "before_identity_all": true,
+    "dependency_partition_matches_prereg": true,
+    "event_matches_prereg_all": true,
+    "final_window0_write_condition": true,
+    "no_conflict_compat_semantics": true,
+    "offered_relation_kinds_WRITE": true,
+    "onlyB_no_new_rule": true,
+    "onlyC_no_new_rule": true,
+    "recombination_joint_new_rule": true,
+    "unified_resource_accounting": true
+   },
+   "checks_all_true_if_present": true,
+   "checks_present": true,
+   "composition_commit_count": 0,
+   "composition_commits": [],
+   "distinct_delta_field_count": 5,
+   "distinct_delta_fields": [
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     9
+    ],
+    [
+     0,
+     12
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "distinct_material_delta_field_count_9_to_101": 2,
+   "distinct_material_delta_fields_9_to_101": [
+    [
+     0,
+     9
+    ],
+    [
+     0,
+     12
+    ]
+   ],
+   "event_count": 4,
+   "executed": true,
+   "latent_cleared_entries_total": 0,
+   "latent_retained_entries_total": 0,
+   "legacy_total_cost": 204997,
+   "paired_event_candidate_calls": 7,
+   "paired_event_legacy_calls": 7,
+   "recorded_source_sha256": "01d88beb59a78fd12dd93ffbad0b45acbd4b62c84df9861de0c49e2e40f19a97",
+   "source_result_sha256": "cec11080eb1fb34018c5c7f411a934ccafefe26e0e7927e4c80e51ab15775d94",
+   "total_calls_field": 14
+  }
+ },
+ "all_composition_commits": [
+  {
+   "event": "S_uh2_table_history_trigger",
+   "field": [
+    0,
+    10
+   ],
+   "result": 2,
+   "run": "uh2_fixed8",
+   "table_index": 0,
+   "values": [
+    0,
+    1
+   ]
+  },
+  {
+   "event": "S_endogenous_cond_chain",
+   "field": [
+    0,
+    12
+   ],
+   "result": 2,
+   "run": "uh2_continuous8",
+   "table_index": 2,
+   "values": [
+    1,
+    2
+   ]
+  },
+  {
+   "event": "S_comp_12_both",
+   "field": [
+    0,
+    9
+   ],
+   "result": 0,
+   "run": "cb1_16",
+   "table_index": null,
+   "values": [
+    1,
+    2
+   ]
+  },
+  {
+   "event": "S_conflict_compose_02",
+   "field": [
+    0,
+    9
+   ],
+   "result": 2,
+   "run": "cb1_16",
+   "table_index": null,
+   "values": [
+    0,
+    2
+   ]
+  },
+  {
+   "event": "S_successor_chain",
+   "field": [
+    0,
+    9
+   ],
+   "result": 0,
+   "run": "cb1_16",
+   "table_index": null,
+   "values": [
+    1,
+    2
+   ]
+  },
+  {
+   "event": "S_successor_chain",
+   "field": [
+    0,
+    9
+   ],
+   "result": 0,
+   "run": "cb1_16",
+   "table_index": null,
+   "values": [
+    1,
+    2
+   ]
+  },
+  {
+   "event": "S_table_control_slot1",
+   "field": [
+    0,
+    10
+   ],
+   "result": 1,
+   "run": "ub1_16",
+   "table_index": 0,
+   "values": [
+    0,
+    1
+   ]
+  },
+  {
+   "event": "S_table_new_value",
+   "field": [
+    0,
+    10
+   ],
+   "result": 2,
+   "run": "ub1_16",
+   "table_index": 0,
+   "values": [
+    0,
+    1
+   ]
+  },
+  {
+   "event": "S_table_set02_index1",
+   "field": [
+    0,
+    13
+   ],
+   "result": 1,
+   "run": "ub1_16",
+   "table_index": 1,
+   "values": [
+    0,
+    2
+   ]
+  },
+  {
+   "event": "S_table_update_chain",
+   "field": [
+    0,
+    10
+   ],
+   "result": 1,
+   "run": "ub1_16",
+   "table_index": 0,
+   "values": [
+    0,
+    1
+   ]
+  },
+  {
+   "event": "S_table_update_chain",
+   "field": [
+    0,
+    10
+   ],
+   "result": 2,
+   "run": "ub1_16",
+   "table_index": 0,
+   "values": [
+    0,
+    1
+   ]
+  }
+ ],
+ "boundaries": [
+  "Zero-transition synthesis over committed archives only; no new machine call, candidate, budget, replay, or frozen-base modification.",
+  "Finite actual results do not prove common Phi, natural formation, recursive accumulation, 9b or 10.",
+  "History normalization is a same-snapshot analytical counterfactual; no full-state or future-effective equivalence claim.",
+  "No arbitrary new scalar novelty or forced positive."
+ ],
+ "constraints": [
+  {
+   "boundary": "Does not prove relation formation, functional contribution, common Phi or natural origin of the input law.",
+   "grade": "FACT_FINITE_PLUS_STATIC_LAW",
+   "id": "C1_content_carrier_and_widechar_input",
+   "statement": "Frozen widened input law maps external tokens into the same 48-trit material content carrier; actual widechar6 shows 3 candidate / 3 legacy calls, all COMMIT, absent no delta, A and Ming delta lists occur with distinct relation changes.",
+   "supports": "wide-character content and minimal-cell content share one content carrier; input choice changes material state before relation processing."
+  },
+  {
+   "boundary": "Finite prepared seeds; 27-op algebra is prior/finite mathematical analysis; no general all-state theorem.",
+   "grade": "FACT_FINITE",
+   "id": "C2_material_table_composition",
+   "statement": "Actual finite runs commit non-conflicting material-table composition results; CB1/UB1/UH2 archives record composed_conflicts_committed with explicit table_index/table_word/result on committed calls.",
+   "supports": "Z3 material conflict composition is operational on committed conflicts in finite fixtures."
+  },
+  {
+   "boundary": "Does not show activation is sufficient for productive organization or that earlier negative UH1 causes are exhaustive.",
+   "grade": "FACT_FINITE",
+   "id": "C3_native_delta_activation_requires_window_expansion",
+   "statement": "UH-2 effective reads add the aligned 4-cell window of each material write target; actual UH2 runs show activation entries whose trigger keys occur in that call's delta list, including the continuous chain step2 [0,11] 0->2.",
+   "supports": "material target window expansion is an enabling engineering condition for native delta-triggered activation in the actual fixtures."
+  },
+  {
+   "boundary": "No general uselessness, no future unreachability claim, no full-state equivalence, no new run authorized.",
+   "grade": "BOUNDED_NEGATIVE",
+   "id": "C4_history_retention_not_proven_needed_in_tested_endpoint",
+   "statement": "At the actual widechar endpoint under the same frozen prepare preview, history normalization leaves eligible decisions and the archived processing projection unchanged; only history bookkeeping (latent_retained/latent_cleared) differs. The full archived prediction summary is NOT equal, and no full-state or future-effective equivalence is shown.",
+   "supports": "retained history coordinate overlap is redundant for immediate activation in this snapshot; retention is not proof of productive use."
+  },
+  {
+   "boundary": "Scalar novelty is neither necessary nor sufficient; A/B/C functional contribution and downstream reuse OPEN.",
+   "grade": "OPEN",
+   "id": "C5_causal_contribution_not_established_by_raw_realization",
+   "statement": "Continuous step2 has three accepted relations and one composed commit; raw proposals A=1, B=2, C=2; committed composite=2 equals B raw value. Removing A/B/C was not executed; downstream reuse was not observed in the 2-step trajectory.",
+   "supports": "raw realization, state contribution, functional contribution, organizational contribution and recursive accumulation remain distinct layers."
+  },
+  {
+   "boundary": "Only these fixed calls/seeds; no claim of general resource closure or of fitness advantage.",
+   "grade": "FACT_FINITE",
+   "id": "C6_resource_closure_in_tested_runs",
+   "statement": "Every candidate call in the referenced finite runs is COMMIT with charged_cost recorded; widechar candidate total 86404 vs legacy 85570; continuous candidate total 162844 vs legacy 161684; fixed8 candidate total computed from archive.",
+   "supports": "tested finite calls stay within resource accounting; history/compare/composition costs are explicitly charged."
+  },
+  {
+   "boundary": "Synthesis cannot substitute for original-blank natural-generation validation.",
+   "grade": "OPEN",
+   "id": "C7_common_Phi_and_natural_formation",
+   "statement": "No actual run starts from the original finite blank machinery for a shared foundation Phi; candidates inherit preconstructed organization and finite fixtures.",
+   "supports": "GAP-13/U10 remains OPEN; 9b/10 not passed."
+  }
+ ],
+ "normalization_correction": {
+  "audit": "AUD-430-434",
+  "finding_correction": "The prior finding text said 'full static next prediction are unchanged', which is contradicted by static_next_prediction_equal=false for both seeds. Correct statement: immediate processing projection is equal under normalization; full archived prediction summary is not equal because history bookkeeping fields latent_retained (both seeds) and latent_cleared (Ming) differ. No future-effective equivalence is claimed.",
+  "seeds": {
+   "S_wide_ascii_A": {
+    "activation_decisions_identical": true,
+    "eligible_count_norm": 2,
+    "eligible_count_orig": 2,
+    "full_archived_prediction_summary_equal": false,
+    "history_bookkeeping_counts_norm": {
+     "latent_cleared": 1,
+     "latent_retained": 0
+    },
+    "history_bookkeeping_counts_orig": {
+     "latent_cleared": 1,
+     "latent_retained": 16
+    },
+    "history_bookkeeping_diff_fields": [
+     "latent_retained"
+    ],
+    "history_bookkeeping_fields_compared": [
+     "latent_cleared",
+     "latent_retained"
+    ],
+    "normalized_entries_count": 16,
+    "observed_differences_original": [
+     "latent_retained"
+    ],
+    "processing_projection_diff_fields": [],
+    "processing_projection_equal": true,
+    "processing_projection_fields_compared": [
+     "offered",
+     "committed_count",
+     "relation_changes",
+     "composed_committed",
+     "charged_cost",
+     "credit_after",
+     "status"
+    ],
+    "unclassified_diff_fields": []
+   },
+   "S_wide_unicode_ming": {
+    "activation_decisions_identical": true,
+    "eligible_count_norm": 3,
+    "eligible_count_orig": 3,
+    "full_archived_prediction_summary_equal": false,
+    "history_bookkeeping_counts_norm": {
+     "latent_cleared": 5,
+     "latent_retained": 0
+    },
+    "history_bookkeeping_counts_orig": {
+     "latent_cleared": 7,
+     "latent_retained": 11
+    },
+    "history_bookkeeping_diff_fields": [
+     "latent_cleared",
+     "latent_retained"
+    ],
+    "history_bookkeeping_fields_compared": [
+     "latent_cleared",
+     "latent_retained"
+    ],
+    "normalized_entries_count": 13,
+    "observed_differences_original": [
+     "latent_cleared",
+     "latent_retained"
+    ],
+    "processing_projection_diff_fields": [],
+    "processing_projection_equal": true,
+    "processing_projection_fields_compared": [
+     "offered",
+     "committed_count",
+     "relation_changes",
+     "composed_committed",
+     "charged_cost",
+     "credit_after",
+     "status"
+    ],
+    "unclassified_diff_fields": []
+   }
+  }
+ },
+ "schema": "u1r-uh2-unified-combination-synthesis-v1",
+ "source_files": {
+  "cb1_16": {
+   "path": "artifacts/U1_R_UNIFIED/base_composition_v1/validation_16_result.json",
+   "sha256": "3428ff7f94f1b082fb3622969bb426164762d5bb62e706071dba5c7098517e1b"
+  },
+  "clr1_21": {
+   "path": "artifacts/U1_R_UNIFIED/latent_history_combination_v1/small_validation_21_result.json",
+   "sha256": "ebbf98581bab8aa1d4a98aafb6f2a4a6eb67a2311705e44cfa406af3c50bbc1f"
+  },
+  "clr1_lifecycle2": {
+   "path": "artifacts/U1_R_UNIFIED/latent_history_combination_v1/successor_lifecycle_result.json",
+   "sha256": "79509a7333221ce6d9e9376adfefb5902a54654eee55367ad3c37da00bf3f54b"
+  },
+  "functional_analysis": {
+   "path": "science/Q-GAP13-5_UH2_CONTINUOUS/post_run_functional_analysis.json",
+   "sha256": "9705088147189c064fbb17a7002044e1548e8d8f6acc74bd5d934458cf35163d"
+  },
+  "normalization_counterfactual": {
+   "path": "science/Q-GAP13-5_UH2_CONTINUOUS/widechar_history_normalization_counterfactual.json",
+   "sha256": "da2e051ea2104a2d8f3f84014a4e1f51e02c7a40d762efd5a0f6133f7a473bc2"
+  },
+  "ub1_16": {
+   "path": "artifacts/U1_R_UNIFIED/unified_basis_v1/validation_16_result.json",
+   "sha256": "c1ddb0a4e77f6b2051efbbb5745e46f6e1866759280ed35042416923a30359bf"
+  },
+  "uh2_continuous8": {
+   "path": "artifacts/U1_R_UNIFIED/unified_history_v2/continuous_validation_8_result.json",
+   "sha256": "a77fab973f0756eb2f4dac41fb09b7d18a5e9d69260bf55f11c7f939148ac4e9"
+  },
+  "uh2_fixed8": {
+   "path": "artifacts/U1_R_UNIFIED/unified_history_v2/validation_8_result.json",
+   "sha256": "837a4ef760865cd6a9385e01a1e8b3efc3dbbf5cfd6e586fa0457758e0e58381"
+  },
+  "uh2_widechar6": {
+   "path": "artifacts/U1_R_UNIFIED/unified_history_v2/widechar_validation_6_result.json",
+   "sha256": "c60295eb9dca0259b551db91afb7aca5d3cd33e71159835cd3f0f0092956c831"
+  },
+  "us1_14": {
+   "path": "artifacts/U1_R_UNIFIED/unified_substrate_v1/validation_14_result.json",
+   "sha256": "cec11080eb1fb34018c5c7f411a934ccafefe26e0e7927e4c80e51ab15775d94"
+  },
+  "widechar_content_synthesis": {
+   "path": "science/Q-GAP13-5_UH2_CONTINUOUS/widechar_content_synthesis.json",
+   "sha256": "f50f30c4fcfc4ae4ce0ff74ad6eab5648e5f07d8970a08108806c960c4517f9e"
+  }
+ },
+ "uh2_totals": {
+  "all_candidate_commit": true,
+  "candidate_calls": 11,
+  "candidate_plus_legacy_calls": 22,
+  "candidate_total_charged_cost": 398709,
+  "composition_commit_count": 2,
+  "distinct_delta_field_count": 32,
+  "distinct_delta_fields_across_uh2": [
+   [
+    0,
+    9
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    12
+   ],
+   [
+    0,
+    15
+   ],
+   [
+    0,
+    16
+   ],
+   [
+    0,
+    19
+   ],
+   [
+    0,
+    21
+   ],
+   [
+    0,
+    22
+   ],
+   [
+    0,
+    27
+   ],
+   [
+    0,
+    28
+   ],
+   [
+    0,
+    29
+   ],
+   [
+    0,
+    30
+   ],
+   [
+    0,
+    31
+   ],
+   [
+    0,
+    32
+   ],
+   [
+    0,
+    33
+   ],
+   [
+    0,
+    34
+   ],
+   [
+    0,
+    35
+   ],
+   [
+    0,
+    36
+   ],
+   [
+    0,
+    39
+   ],
+   [
+    0,
+    41
+   ],
+   [
+    0,
+    43
+   ],
+   [
+    0,
+    45
+   ],
+   [
+    0,
+    46
+   ],
+   [
+    0,
+    47
+   ],
+   [
+    0,
+    48
+   ],
+   [
+    0,
+    50
+   ],
+   [
+    0,
+    51
+   ],
+   [
+    0,
+    52
+   ],
+   [
+    0,
+    55
+   ],
+   [
+    0,
+    56
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    2
+   ]
+  ],
+  "distinct_material_delta_field_count_9_to_101": 30,
+  "distinct_material_delta_fields_9_to_101_across_uh2": [
+   [
+    0,
+    9
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    12
+   ],
+   [
+    0,
+    15
+   ],
+   [
+    0,
+    16
+   ],
+   [
+    0,
+    19
+   ],
+   [
+    0,
+    21
+   ],
+   [
+    0,
+    22
+   ],
+   [
+    0,
+    27
+   ],
+   [
+    0,
+    28
+   ],
+   [
+    0,
+    29
+   ],
+   [
+    0,
+    30
+   ],
+   [
+    0,
+    31
+   ],
+   [
+    0,
+    32
+   ],
+   [
+    0,
+    33
+   ],
+   [
+    0,
+    34
+   ],
+   [
+    0,
+    35
+   ],
+   [
+    0,
+    36
+   ],
+   [
+    0,
+    39
+   ],
+   [
+    0,
+    41
+   ],
+   [
+    0,
+    43
+   ],
+   [
+    0,
+    45
+   ],
+   [
+    0,
+    46
+   ],
+   [
+    0,
+    47
+   ],
+   [
+    0,
+    48
+   ],
+   [
+    0,
+    50
+   ],
+   [
+    0,
+    51
+   ],
+   [
+    0,
+    52
+   ],
+   [
+    0,
+    55
+   ],
+   [
+    0,
+    56
+   ]
+  ],
+  "legacy_calls": 11,
+  "legacy_total_cost": 395575
+ },
+ "zero_machine_transitions": true
+}

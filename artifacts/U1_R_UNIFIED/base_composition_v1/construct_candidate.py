@@ -114,6 +114,21 @@ def main(outdir):
     seeds["S_nonmaterial_conflict_control"] = make_seed(
         st, clr, "S_nonmaterial_conflict_control", from_state, hist)
 
+    # 7. Continuous successor-consumption chain:
+    # tick1 B/C compose A.cell0 {1,2}->0 while A READ is ineligible;
+    # tick2 history delta A.cell0(2->0) makes A READ eligible, writing A.R0=0.
+    ra = row(p0=0, r0=2, window48=FILTER, born=0,
+             content=[2] + [0] * 47, window52=READ)
+    rb = row(p0=0, r0=1, window48=WRITE_CHILD, born=0,
+             child=st.handle(0, 1))
+    rc = row(p0=0, r0=2, window48=WRITE_CHILD, born=0,
+             child=st.handle(0, 1))
+    rows_chain = (ra, rb, rc)
+    hist_chain = [list(r) for r in rows_chain]
+    hist_chain[1][st.P0] = 1; hist_chain[2][st.P0] = 1
+    seeds["S_successor_chain"] = make_seed(
+        st, clr, "S_successor_chain", rows_chain, hist_chain)
+
     # Strict single-window intervention metadata for complementarity controls.
     base_both = seeds["S_comp_12_both"]
     for ctrl, label, row_idx in (("S_comp_12_onlyA", "disable B window48", 1),
@@ -237,10 +252,46 @@ def main(outdir):
             "legacy_credit_after": 35371,
             "status": "COMMIT",
         },
+        "S_successor_chain": {
+            "step1": {
+                "candidate_attempted_participating_count": 2,
+                "candidate_committed_participating_count": 2,
+                "candidate_composed_conflicts_committed": [
+                    {"field": [0, 9], "values": [1, 2], "result": 0}],
+                "candidate_relation_changes": [[[0, 9], 2, 0]],
+                "candidate_A_cell0_after": 0,
+                "candidate_A_R0_after": 2,
+                "candidate_charged_cost": 31213,
+                "candidate_credit_after": 22035,
+                "legacy_conflict": [[0, 9]],
+                "legacy_relation_changes": [],
+                "legacy_A_cell0_after": 2,
+                "legacy_charged_cost": 31205,
+                "legacy_credit_after": 22043,
+                "status": "COMMIT",
+            },
+            "step2": {
+                "candidate_attempted_participating_count": 3,
+                "candidate_committed_participating_count": 3,
+                "candidate_composed_conflicts_committed": [
+                    {"field": [0, 9], "values": [1, 2], "result": 0}],
+                "candidate_relation_changes": [[[0, 4], 2, 0]],
+                "candidate_A_R0_after": 0,
+                "candidate_A_cell0_after": 0,
+                "candidate_charged_cost": 31213,
+                "candidate_credit_after": 22035,
+                "legacy_relation_changes": [],
+                "legacy_A_R0_after": 2,
+                "legacy_A_cell0_after": 2,
+                "legacy_charged_cost": 31205,
+                "legacy_credit_after": 22043,
+                "status": "COMMIT",
+            },
+        },
     }
 
     prereg = {
-        "schema": "u1r-cb1-base-composition-prereg-v3",
+        "schema": "u1r-cb1-base-composition-prereg-v4",
         "candidate_id": clr.CANDIDATE_ID,
         "status": "CONSTRUCTED_NO_TRANSITION_EXECUTED_PENDING_D_AND_USER_AUTH",
         "candidate_source": {"path": "bases/U1-R/src/u1r/base_composition_v1.py",
@@ -249,7 +300,7 @@ def main(outdir):
         "fixed_rom_sha256": ROM,
         "law_spec": clr.law_spec(),
         "state_schema_rows_unchanged": True,
-        "candidate_checkpoint_schema": "U1-R-G1-CB1/v3",
+        "candidate_checkpoint_schema": "U1-R-G1-CB1/v4",
         "current_u1r_step_unchanged": True,
         "seeds": seeds,
         "static_predictions": preds,

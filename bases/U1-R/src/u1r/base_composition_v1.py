@@ -31,8 +31,8 @@ from .relations import _exact_relation
 from .observe import _relation_image
 
 CANDIDATE_ID = "U1-R-CB-1"
-LAW_NAME = "conflict-composition-z3-material-only-v3"
-CANDIDATE_CHECKPOINT_SCHEMA = "U1-R-G1-CB1/v3"
+LAW_NAME = "conflict-composition-z3-material-only-v4"
+CANDIDATE_CHECKPOINT_SCHEMA = "U1-R-G1-CB1/v4"
 COMPOSE_FIELD_COST = 4
 COMPOSE_VALUE_COST = 2
 
@@ -289,6 +289,7 @@ def _evolve_cb1(w, reverse=False, record=True):
     t = b.tick
     X, token, active, occ, after_input, releases, gates, rels, base_cost = prepare(
         b, reverse)
+    offered_all = tuple(rels)
     compare_cost = sum(1 + len(r.reads) for r in rels)
     delta = _delta_dict(hw.history, X)
     support = []
@@ -361,7 +362,7 @@ def _evolve_cb1(w, reverse=False, record=True):
              for k in range(92)
              if X[j][M + k] == 3 and rows[j][M + k] != 3]
     trace = CB1Trace(
-        token, active, occ, after_input, releases, gates, X, tuple(rels),
+        token, active, occ, after_input, releases, gates, X, offered_all,
         tuple(attempted_participating), tuple(committed_participating),
         tuple(conflict), tuple(nonmat_conflict), tuple(nonternary_conflict),
         tuple(rejected), tuple(composed_attempted), tuple(composed_committed),
@@ -373,7 +374,8 @@ def _evolve_cb1(w, reverse=False, record=True):
     event = {
         "candidate_id": CANDIDATE_ID, "law": LAW_NAME,
         "profile": b.profile, "tick": t, "token": token,
-        "before": hw.digest(), "after": after.digest(),
+        "before": w.digest(), "after": after.digest(),
+        "before_inner": hw.digest(),
         "requested_cost": requested_cost, "charged_cost": charged_cost,
         "cost": charged_cost, "base_cost": base_cost,
         "history_fixed_cost": FIXED_HISTORY_COST,
@@ -399,7 +401,7 @@ def _evolve_cb1(w, reverse=False, record=True):
         "age_releases": list(releases),
         "gate": [list(e) for e in gates],
         "offered": [_relation_image(r) for r in sorted(
-            rels, key=lambda r: (r.actor, r.address))],
+            offered_all, key=lambda r: (r.actor, r.address))],
         "activation": list(trace.support),
         "activated": [_relation_image(r) for r in sorted(
             eligible, key=lambda r: (r.actor, r.address))],

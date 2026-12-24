@@ -161,3 +161,7 @@
 ## 17. CB-1 v3 补处理 AUD-216—219/222—223（零转移）
 
 - v3源码SHA e037987a…/checkpoint U1-R-G1-CB1/v3：材料冲突只对0/1/2 Z3组合；含HOLE/非三元值的冲突不可组合并整条拒绝写者，事件分列nonmaterial/nonternary冲突；attempted vs committed参与与合成结果分账；onlyA/B单窗口工程负控记录准确3格差异；历史压缩/非结合性/局部必要非全局必要边界写入；不选择V半格/CB-2，不执行。详见 [CB-1结果](../base_composition_v1/RESULT.md)。
+
+## 18. CB-1 v4 AUD-225/226修复、后继消费链与固定16次预注册（零转移）
+
+- 源码SHA6b261bfd…/checkpoint U1-R-G1-CB1/v4：保留raw offered（AUD225）；事件before用CB1World身份、before_inner另列（AUD226）；新增S_successor_chain两拍链（{1,2}→0后代READ写R0 2→0，legacy停滞）；固定16次预算runner与D/user绑定已写，未执行；7合法种子零转移构造，CB-1仍HOLD，旧F/下游材料生产/完整成本待验收。详见 [CB-1结果](../base_composition_v1/RESULT.md)。

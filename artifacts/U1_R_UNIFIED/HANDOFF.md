@@ -574,3 +574,7 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-24 A · Q-GAP13-5 UH-2宽字符固定6次实际PASS
 
 [裁决](../../decisions/A_UH2_WIDECHAR_6_ACTUAL_RESULT.md)、[实际结果](../../artifacts/U1_R_UNIFIED/unified_history_v2/widechar_validation_6_result.json)、[最终状态](../../artifacts/U1_R_UNIFIED/unified_history_v2/UH2_WIDECHAR_EXECUTION_FINAL_STATUS.json)、[claim](../../artifacts/U1_R_UNIFIED/unified_history_v2/UH2_WIDECHAR_ONE_SHOT_CLAIM.json)、[D准入](../../artifacts/U1_R_UNIFIED/unified_history_v2/UH2_WIDECHAR_D_ADMISSION.json)、[用户授权](../../artifacts/U1_R_UNIFIED/unified_history_v2/USER_AUTHORIZATION_UH2_WIDECHAR_V1.json)、[MAP](../../PROJECT_MAP.md)。D准入ed9aaaed/用户授权8d9946da；runner自建fsync claim1497873d后一次运行6次PASS_UH2_WIDECHAR_6，结果c60295eb：6事件全COMMIT/6 distinct/合预注册；ABSENT无关系无变化；'A'三关系ALLOC/LOAD/LOAD改R0/CHILD/slot；'明'两关系ALLOC/WRITE改CHILD/cell1/slot；总成本86404/85570(+834)。边界宽字符继承输入律非单变量、非新关系/下游/共同Φ/自然；新6已耗禁重跑；事后D待；MAP无节点边变化，9b/10未通过。
+
+## 2026-12-24 A · Q-GAP13-5 宽字符AUD-420—424接受与保留reader静态分析
+
+[裁决](../../decisions/A_UH2_WIDECHAR_POST_AUDIT_420_424_AND_READER_ANALYSIS.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/WIDECHAR_POST_RUN_AUDIT.md)、[读取分析](../../science/Q-GAP13-5_UH2_CONTINUOUS/widechar_retained_readers_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受420-424；宽字符6次结项不重跑；零转移静态snapshot：ABSENT无；A保留16坐标无reader；明保留13坐标，actor0 addr12 WRITE有效读含[0,21],[0,22]并写[1,10]=2，但未执行未证功能必要/下游；不建UH3/新候选、不拼单拍；若测reader须新D+用户授权；不改冻结/旧入口/GRANT/旧证据；MAP无节点边变化，9b/10未通过。

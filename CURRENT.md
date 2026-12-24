@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-24 A · Q-GAP13-5 宽字符事后审计AUD-420—424接受与保留坐标后继读取者静态分析。** [裁决](decisions/A_UH2_WIDECHAR_POST_AUDIT_420_424_AND_READER_ANALYSIS.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/WIDECHAR_POST_RUN_AUDIT.md) · [读取者分析](science/Q-GAP13-5_UH2_CONTINUOUS/widechar_retained_readers_analysis.json) · [MAP](PROJECT_MAP.md)。接受AUD420-424 LIMITED ACCEPTANCE：6次实测/30字段/矩阵/信用一致，cost候选86404/legacy85570(+834)，历史差0/16/13；6次结项不重跑，不将分配当出生、保持当机制、独立单拍拼谱系。零转移静态读取者分析：ABSENT无delta/offer；A保留16坐标下一offered3但无有效读取者读保留坐标；明保留13坐标下一offered4，其中actor0 addr12 WRITE有效读取含[0,21],[0,22]且decision来自delta、静态写[1,10]=2——存在条件性原生未来reader但未实算/未证功能贡献/必要性。下一步不建UH3/新候选，若测该reader须新预注册+D+用户授权；不改冻结/旧入口/GRANT/旧证据；MAP无节点边变化，9b/10未通过。
+
+
 **2026-12-24 A · Q-GAP13-5 UH-2宽字符实验固定6次实际计算PASS_UH2_WIDECHAR_6（有限实测）。** [裁决](decisions/A_UH2_WIDECHAR_6_ACTUAL_RESULT.md) · [实际结果](artifacts/U1_R_UNIFIED/unified_history_v2/widechar_validation_6_result.json) · [最终状态](artifacts/U1_R_UNIFIED/unified_history_v2/UH2_WIDECHAR_EXECUTION_FINAL_STATUS.json) · [D准入](artifacts/U1_R_UNIFIED/unified_history_v2/UH2_WIDECHAR_D_ADMISSION.json) · [用户授权](artifacts/U1_R_UNIFIED/unified_history_v2/USER_AUTHORIZATION_UH2_WIDECHAR_V1.json) · [MAP](PROJECT_MAP.md)。D审计bb7fdb1b/准入ed9aaaed/用户授权8d9946da入库；runner首调前O_EXCL+fsync claim SHA1497873d…后恰一次运行6次：结果SHAc60295eb… PASS_UH2_WIDECHAR_6，6事件全COMMIT/6 distinct、逐字段合预注册；实际费用候选86404/legacy85570(+834)。实际：ABSENT两臂offered0无变化(27352/25896 vs27076/26172)；'A'两臂三关系ALLOC/LOAD/LOAD accepted3改A.R0 2→1、A.CHILD 0→515、slot1 E/S/PARENT(29529/23719 vs29251/23997)；'明'两臂两关系ALLOC/WRITE accepted2改A.CHILD 0→515、A.cell1 1→2、slot1 E/S/PARENT(29523/23725 vs29243/24005)。边界：固定内部最小单元格配置下宽字符内容改变关系组织/加工的实际有限实测；ABSENT vs非ABSENT同时改输入工作和活跃行非单变量，不证下游功能消费/新关系处理能力/共同Φ/自然/9b10；新6与前8/连续8预算均已耗禁重跑；不建UH3/US2/UB2/CB2、不改冻结/旧入口/GRANT/旧证据；独立事后D审计待；MAP无节点边变化，9b/10未通过。
 
 

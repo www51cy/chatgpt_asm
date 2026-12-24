@@ -601,3 +601,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-24 A · Q-GAP13-5 AUD-441—446更正与行为等价模型（零转移）
 
 [裁决](../../decisions/A_UH2_AUD441_446_CORRECTIONS_AND_BEHAVIORAL_EQUIVALENCE.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/MINIMAL_CELL_ALTERNATIVES_AUDIT.md)、[行为等价模型](../../science/Q-GAP13-5_UH2_CONTINUOUS/behavioral_equivalence_history_model.json)、[备选v2](../../science/Q-GAP13-5_UH2_CONTINUOUS/minimal_cell_combination_alternatives.json)、[MAP](../../PROJECT_MAP.md)。接受441-446并更正受限律类/值集与写者/4格条件/92整除表述；有限729状态行为模型定义观察相对等价与同余并给4类见证（局部投影非同余、历史可见性依词表、同delta历史值可等价、死状态）；按因果表达力/普通改写/资源合法性比较；不建新候选/预算/不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。
+
+
+## 2026-12-24 A · Q-GAP13-5 AUD-447—452更正与原生组合结构比较（零转移）
+
+[裁决](../../decisions/A_UH2_AUD447_452_NATIVE_COMBINATION_BOUNDED_IMPOSSIBILITY.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/BEHAVIORAL_EQUIVALENCE_AUDIT.md)、[原生比较结果](../../science/Q-GAP13-5_UH2_CONTINUOUS/native_combination_structure_comparison.json)、[行为模型v2](../../science/Q-GAP13-5_UH2_CONTINUOUS/behavioral_equivalence_history_model.json)、[MAP](../../PROJECT_MAP.md)。接受447-452；归档AUD450 delta-only压缩反例；原生pre_rel重算7/7表提交一致(费8总56)；有界不可能：冻结276材料格内独立逐格3/4表需828/1104不可能，3格不对齐原生4格窗且缺三异值，当前4格窗共享载体复现7/7，全局共享容量可行但多冲突OPEN；历史压缩原生未证；不建新候选/预算/不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。

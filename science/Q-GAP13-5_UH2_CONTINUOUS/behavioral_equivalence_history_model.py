@@ -114,8 +114,10 @@ def main():
         partitions[aname] = {}
         for sch in schemes:
             cls, rounds = refine(st_all, acts, sch)
+            init_cls = initial_output_partition(st_all, acts, sch)
             partitions[aname][sch] = {
                 "state_count": len(st_all),
+                "initial_output_class_count": len(set(init_cls.values())),
                 "class_count": len(set(cls.values())),
                 "refinement_rounds": rounds,
                 "congruence_under_admissible_actions": is_congruence(st_all, acts, cls, sch),
@@ -162,6 +164,36 @@ def main():
     dead_outputs_equal = all(output(dead_a, a, "status_value_change") ==
                              output(dead_b, a, "status_value_change") for a in A_full)
 
+    # AUD-450 delta-only compression counterexample: same delta set {0,1},
+    # different exact retained history values; after one action history values
+    # differ and a next read of coord0 distinguishes.
+    bd = (1, 2, 0)
+    hd0 = (0, 0, 0)
+    hd1 = (2, 0, 0)
+    sd0 = (bd, hd0)
+    sd1 = (bd, hd1)
+    ad = (2, 0, 0b010)  # p=2, t=0, R={1}
+    (sd0_1, out_d0) = step(sd0, ad)
+    (sd1_1, out_d1) = step(sd1, ad)
+    dist_act = (0, 0, 0b001)  # reads coord0
+    dist_out0 = output(sd0_1, dist_act, "status_value_change")
+    dist_out1 = output(sd1_1, dist_act, "status_value_change")
+    delta_only = {
+        "states": [{"base": [1, 2, 0], "history": [0, 0, 0]},
+                   {"base": [1, 2, 0], "history": [2, 0, 0]}],
+        "same_delta_coord_set": sorted(delta(sd0)),
+        "after_action_p2_t0_Rmask": {"action": [2, 0, "0b010"],
+                                     "both_commit_output": [list(out_d0), list(out_d1)],
+                                     "next_states": [{"base": list(sd0_1[0]), "history": list(sd0_1[1])},
+                                                     {"base": list(sd1_1[0]), "history": list(sd1_1[1])}],
+                                     "next_bases_equal": sd0_1[0] == sd1_1[0],
+                                     "next_histories_equal": sd0_1[1] == sd1_1[1]},
+        "distinguishing_next_action": {"p_t_Rmask": [dist_act[0], dist_act[1], "0b001"],
+                                       "outputs": [list(dist_out0), list(dist_out1)]},
+        "distinguished": dist_out0 != dist_out1,
+        "lesson": "Delta-coordinate-set-only compression fails even in this finite abstract model: equal delta set does not determine future behavior. This is a bounded abstract counterexample, not a native UH2 erasure authorization; read-clear rationale is not general.",
+    }
+
     # Causal expressivity: restricted 27 commutative idempotent pair laws and
     # 81 independent pair+triple tables; distinct observed behavior on pair actions.
     causal = {
@@ -174,7 +206,7 @@ def main():
     }
 
     result = {
-        "schema": "u1r-uh2-behavioral-equivalence-history-model-v1",
+        "schema": "u1r-uh2-behavioral-equivalence-history-model-v2-aud447-451",
         "zero_machine_transitions": True,
         "model": {
             "state": "(b,h) in {0,1,2}^3 x {0,1,2}^3; 729 states abstractly derived from UH2 local rules, not machine runtime",
@@ -194,7 +226,7 @@ def main():
                 "distinguishing_full_action_p_t_Rmask": [witness_a[0], witness_a[1], bin(witness_a[2])],
                 "distinguishing_outputs": [list(output(s0, witness_a, "status_value_change")),
                                            list(output(s2, witness_a, "status_value_change"))],
-                "lesson": "Whether a historical state difference is behaviorally observable depends on the admissible observation/input vocabulary (read masks), not merely on state difference.",
+                "lesson": "This is alphabet extension (restricted reads vs full reads), not a failure of congruence under the restricted alphabet; both refined partitions are congruences on their declared alphabets. Whether a historical state difference is observable depends on the declared input/read vocabulary.",
             },
             "local_projection_not_congruence": {
                 "states": [{"base": list(b), "history": list(h_lo)},
@@ -213,6 +245,7 @@ def main():
                 "same_behavioral_class_under_full_A": same_full_class,
                 "lesson": "Distinct raw history values can be behaviorally equivalent when every action either ignores their coord or read-clears it before any dependence; raw historical state equality is stronger than observation-relative future equivalence.",
             },
+            "delta_only_compression_counterexample_AUD450": delta_only,
             "dead_no_delta_states": {
                 "states": [{"base": [0, 0, 0], "history": [0, 0, 0]},
                            {"base": [1, 2, 0], "history": [1, 2, 0]}],
@@ -229,7 +262,7 @@ def main():
             "Compare combination alternatives by causal expressivity (27 restricted pair laws vs 9 associative vs 1 fixed; 81 with independent triple entry), ordinary content modification (can ordinary writes change table behavior), and history/resource legality, not table cell count alone.",
         ],
         "boundaries": [
-            "Finite abstract local model for mathematical clarification; not UH2 runtime execution and not evidence for the real 3x102 machine step.",
+            "Finite abstract local model for mathematical clarification; it is NOT a refinement of UH2: actions p,t,R are analyst-supplied, no actual derive/input/AGE/GATE, resource/budget/rejection/lifecycle, competition or endogenous formation; transfer to native UH2 requires native admissible inputs/observations and simulation proof, not provided here.",
             "Does not prove common Phi, natural formation, recursive accumulation, stages 9b/10, or a privileged cell count.",
             "Zero machine transitions; no candidate, budget, replay, or frozen change.",
         ],

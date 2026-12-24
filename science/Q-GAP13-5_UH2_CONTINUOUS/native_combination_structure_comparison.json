@@ -1,0 +1,425 @@
+{
+ "boundaries": [
+  "Zero machine transitions; reads frozen source text/constants and committed archives only.",
+  "Does not import/execute u1r step; no new candidate, budget, natural run, or replay.",
+  "Bounded impossibility is relative to frozen 3x102 state capacity, native four-cell alignment and cited fixed archives; future versioned changes require preregistration and independent D admission/user authorization.",
+  "No common Phi, natural formation, recursive accumulation, stages 9b/10 proof."
+ ],
+ "bounded_impossibility_and_constraints": [
+  {
+   "boundary": "Does not forbid adding fields/capacity in a future versioned candidate, or sharing tables; those would be different legal/design changes requiring separate prereg/admission.",
+   "grade": "BOUNDED_IMPOSSIBILITY_WITHIN_FROZEN_STATE",
+   "id": "BI-1-independent-per-field-tables-exceed-native-capacity",
+   "statement": "Within unchanged canonical 3x102 state (276 material cells total), independent per-field tables need 828 cells (3 entries/field) or 1104 cells (4 entries/field), exceeding capacity by 552 or 828 cells. Preserving all existing content/rule cells and adding no fields makes independent per-field tables impossible."
+  },
+  {
+   "boundary": "Alignment is native to current frozen derive/law; a future candidate could define different windows, but then it changes native rule-window structure and must be preregistered.",
+   "grade": "NATIVE_STRUCTURAL_CONSTRAINT",
+   "id": "BI-2-three-cell-alignment-not-native",
+   "statement": "Native derive scans aligned four-cell windows range(0,92,4) (23 per slot). A 3-cell table partition does not align (92 mod3=2); reusing the first three cells of each native four-cell window preserves pair matching but leaves no independent fourth triple entry."
+  },
+  {
+   "boundary": "Only 7 fixed archived commits; all have distinct-value set size2; no three-distinct-value entry exercised; does not prove universal sufficiency or natural formation.",
+   "grade": "FACT_FINITE_NATIVE_ARCHIVE",
+   "id": "BI-3-current-four-cell-table-reproduces-all-archived-table-commits",
+   "statement": "All 7 archived UB1/UH2 table composition commits are reproduced exactly from their archived native pre_rel snapshots by aligned four-cell lookup: table_word equals pre_rel window, index from sorted values, result equals archived result; all charged composition cost 8 (total 56)."
+  },
+  {
+   "boundary": "Restricted to observed conflict scenes; state-dependent ordinary-material context is indicated.",
+   "grade": "FACT_FINITE_NATIVE_ARCHIVE",
+   "id": "BI-4-fixed-scalar-law-excluded",
+   "statement": "Same conflict {0,1} yields archived result 1 and 2 in different states, so no state-independent fixed scalar binary law fits these native table commits."
+  },
+  {
+   "boundary": "No native history erasure/compression authorized; remaining history coordinates stay explicit.",
+   "grade": "OPEN_NATIVE",
+   "id": "BI-5-delta-only-compression-not-proven-native",
+   "statement": "Abstract finite counterexample (AUD-450) shows delta-set-only compression can fail when exact retained values later interact with base writes. It is not a refinement of native UH2; native transfer requires native admissible-input simulation proof including resource/rejection/lifecycle, not yet provided."
+  }
+ ],
+ "capacity_comparison": {
+  "current_4cell_window_table": {
+   "capacity_within_frozen_3x102": true,
+   "extra_cells_required": 0,
+   "table_cells_coincide_with_native_windows_and_material_content": true
+  },
+  "four_cell_independent_per_field_table": {
+   "cells_required_total": 1104,
+   "deficit_vs_total_material": 828,
+   "possible_without_adding_fields_or_repurposing_content": false
+  },
+  "global_shared_table": {
+   "cells_required_3_or_4": [
+    3,
+    4
+   ],
+   "fits_capacity": true,
+   "limitation": "all slots/fields share one table; simultaneous different-field conflicts not exercised in archives; if placed in slot0 content region wide input can modify it"
+  },
+  "material_cells_per_slot": 92,
+  "native_aligned_4cell_windows_per_slot": 23,
+  "native_aligned_4cell_windows_total": 69,
+  "native_derive_window_range_literal": "range(0,92,4) in relations.derive (23 aligned four-cell windows per slot)",
+  "slots": 3,
+  "three_cell_table": {
+   "aligned_3_partition_remainder": 2,
+   "aligns_with_native_4cell_windows": false,
+   "independent_per_field_3cell_cells_required_total": 828,
+   "independent_per_field_3cell_deficit_vs_total_material": 552,
+   "independent_per_field_with_all_content_preserved_possible_in_frozen_capacity": false,
+   "reuse_first3_of_native4_window": "capacity fits and pairs match, but fourth triple entry unavailable; needs triple fallback/derived rule; native window coincidence partial"
+  },
+  "total_material_cells": 276
+ },
+ "frozen_source_sha256": {
+  "relations.py": "431f3f6e51f93496fbaab65633b286a5345ba695ee580feb408c70097df24eeb",
+  "state.py": "aa20dec2b941997ad3fd67b4aa14b88fe9a32c3e08f2a459c3900dd8a221e1c9",
+  "unified_basis_v1.py": "6d29d53d905734f4f379a0689808b459194c6fc67f24e670eddce5088fb8d63c"
+ },
+ "native_window_alignment": {
+  "derive_range_literal": "range(0,92,4)",
+  "literal_present_in_relations_py": true,
+  "note": "UB1 table window base=4*((f-M)//4) coincides with native material relation words and native four-cell alignment."
+ },
+ "schema": "u1r-uh2-native-combination-structure-comparison-v1",
+ "sources": {
+  "ub1_16": {
+   "path": "artifacts/U1_R_UNIFIED/unified_basis_v1/validation_16_result.json",
+   "sha256": "c1ddb0a4e77f6b2051efbbb5745e46f6e1866759280ed35042416923a30359bf"
+  },
+  "uh2_continuous8": {
+   "path": "artifacts/U1_R_UNIFIED/unified_history_v2/continuous_validation_8_result.json",
+   "sha256": "a77fab973f0756eb2f4dac41fb09b7d18a5e9d69260bf55f11c7f939148ac4e9"
+  },
+  "uh2_fixed8": {
+   "path": "artifacts/U1_R_UNIFIED/unified_history_v2/validation_8_result.json",
+   "sha256": "837a4ef760865cd6a9385e01a1e8b3efc3dbbf5cfd6e586fa0457758e0e58381"
+  },
+  "uh2_widechar6": {
+   "path": "artifacts/U1_R_UNIFIED/unified_history_v2/widechar_validation_6_result.json",
+   "sha256": "c60295eb9dca0259b551db91afb7aca5d3cd33e71159835cd3f0f0092956c831"
+  },
+  "widechar_synthesis": {
+   "path": "science/Q-GAP13-5_UH2_CONTINUOUS/widechar_content_synthesis.json",
+   "sha256": "f50f30c4fcfc4ae4ce0ff74ad6eab5648e5f07d8970a08108806c960c4517f9e"
+  }
+ },
+ "state_constants": {
+  "BORN": 101,
+  "C": 3,
+  "GRANT": 53248,
+  "M": 9
+ },
+ "verified_native_table_commits": {
+  "all_results_match": true,
+  "all_table_words_match_pre_rel_windows": true,
+  "composition_call_count": 7,
+  "composition_cost_records": [
+   {
+    "archive": "ub1_16",
+    "charged": 8,
+    "event": "S_table_control_slot1",
+    "requested": 8
+   },
+   {
+    "archive": "ub1_16",
+    "charged": 8,
+    "event": "S_table_new_value",
+    "requested": 8
+   },
+   {
+    "archive": "ub1_16",
+    "charged": 8,
+    "event": "S_table_set02_index1",
+    "requested": 8
+   },
+   {
+    "archive": "ub1_16",
+    "charged": 8,
+    "event": "S_table_update_chain",
+    "requested": 8
+   },
+   {
+    "archive": "ub1_16",
+    "charged": 8,
+    "event": "S_table_update_chain",
+    "requested": 8
+   },
+   {
+    "archive": "uh2_fixed8",
+    "charged": 8,
+    "event": "S_uh2_table_history_trigger",
+    "requested": 8
+   },
+   {
+    "archive": "uh2_continuous8",
+    "charged": 8,
+    "event": "S_endogenous_cond_chain",
+    "requested": 8
+   }
+  ],
+  "count": 7,
+  "entries": [
+   {
+    "archive": "ub1_16",
+    "archived_result": 1,
+    "archived_table_word": [
+     1,
+     2,
+     0,
+     0
+    ],
+    "computed_result_from_pre_rel": 1,
+    "event": "S_table_control_slot1",
+    "field": [
+     0,
+     10
+    ],
+    "index": 0,
+    "result_matches": true,
+    "table_word_matches_pre_rel_window": true,
+    "values": [
+     0,
+     1
+    ],
+    "window": [
+     1,
+     2,
+     0,
+     0
+    ],
+    "window_relative_base": 0
+   },
+   {
+    "archive": "ub1_16",
+    "archived_result": 2,
+    "archived_table_word": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "computed_result_from_pre_rel": 2,
+    "event": "S_table_new_value",
+    "field": [
+     0,
+     10
+    ],
+    "index": 0,
+    "result_matches": true,
+    "table_word_matches_pre_rel_window": true,
+    "values": [
+     0,
+     1
+    ],
+    "window": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "window_relative_base": 0
+   },
+   {
+    "archive": "ub1_16",
+    "archived_result": 1,
+    "archived_table_word": [
+     0,
+     1,
+     0,
+     0
+    ],
+    "computed_result_from_pre_rel": 1,
+    "event": "S_table_set02_index1",
+    "field": [
+     0,
+     13
+    ],
+    "index": 1,
+    "result_matches": true,
+    "table_word_matches_pre_rel_window": true,
+    "values": [
+     0,
+     2
+    ],
+    "window": [
+     0,
+     1,
+     0,
+     0
+    ],
+    "window_relative_base": 4
+   },
+   {
+    "archive": "ub1_16",
+    "archived_result": 1,
+    "archived_table_word": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "computed_result_from_pre_rel": 1,
+    "event": "S_table_update_chain",
+    "field": [
+     0,
+     10
+    ],
+    "index": 0,
+    "result_matches": true,
+    "table_word_matches_pre_rel_window": true,
+    "values": [
+     0,
+     1
+    ],
+    "window": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "window_relative_base": 0
+   },
+   {
+    "archive": "ub1_16",
+    "archived_result": 2,
+    "archived_table_word": [
+     2,
+     1,
+     0,
+     0
+    ],
+    "computed_result_from_pre_rel": 2,
+    "event": "S_table_update_chain",
+    "field": [
+     0,
+     10
+    ],
+    "index": 0,
+    "result_matches": true,
+    "table_word_matches_pre_rel_window": true,
+    "values": [
+     0,
+     1
+    ],
+    "window": [
+     2,
+     1,
+     0,
+     0
+    ],
+    "window_relative_base": 0
+   },
+   {
+    "archive": "uh2_fixed8",
+    "archived_result": 2,
+    "archived_table_word": [
+     2,
+     1,
+     0,
+     0
+    ],
+    "computed_result_from_pre_rel": 2,
+    "event": "S_uh2_table_history_trigger",
+    "field": [
+     0,
+     10
+    ],
+    "index": 0,
+    "result_matches": true,
+    "table_word_matches_pre_rel_window": true,
+    "values": [
+     0,
+     1
+    ],
+    "window": [
+     2,
+     1,
+     0,
+     0
+    ],
+    "window_relative_base": 0
+   },
+   {
+    "archive": "uh2_continuous8",
+    "archived_result": 2,
+    "archived_table_word": [
+     2,
+     1,
+     2,
+     0
+    ],
+    "computed_result_from_pre_rel": 2,
+    "event": "S_endogenous_cond_chain",
+    "field": [
+     0,
+     12
+    ],
+    "index": 2,
+    "result_matches": true,
+    "table_word_matches_pre_rel_window": true,
+    "values": [
+     1,
+     2
+    ],
+    "window": [
+     2,
+     1,
+     2,
+     0
+    ],
+    "window_relative_base": 0
+   }
+  ],
+  "rejection_scan": {
+   "CREDIT_REJECT": 0,
+   "invalid_table_conflict_events": 0,
+   "nonmaterial_conflict_events": 1,
+   "nonternary_material_conflict_events": 0,
+   "other_status": []
+  },
+  "total_composition_cost_charged": 56
+ },
+ "widechar_native_coupling": {
+  "actual_widechar_runs": {
+   "S_wide_absent_control": {
+    "aligned_4cell_windows_touched": 0,
+    "composition_commit_count": 0,
+    "material_delta_cell_count": 0
+   },
+   "S_wide_ascii_A": {
+    "aligned_4cell_windows_touched": 10,
+    "composition_commit_count": 0,
+    "material_delta_cell_count": 24
+   },
+   "S_wide_unicode_ming": {
+    "aligned_4cell_windows_touched": 12,
+    "composition_commit_count": 0,
+    "material_delta_cell_count": 22
+   }
+  },
+  "static_tokens": {
+   "A": {
+    "aligned_4cell_windows_touched": 10,
+    "changed_slot0_material_cells": 24,
+    "windows_total_slot0": 23
+   },
+   "B": {
+    "aligned_4cell_windows_touched": 12,
+    "changed_slot0_material_cells": 28,
+    "windows_total_slot0": 23
+   },
+   "zero": {
+    "aligned_4cell_windows_touched": 12,
+    "changed_slot0_material_cells": 27,
+    "windows_total_slot0": 23
+   },
+   "zhong": {
+    "aligned_4cell_windows_touched": 12,
+    "changed_slot0_material_cells": 26,
+    "windows_total_slot0": 23
+   }
+  }
+ },
+ "zero_machine_transitions": true
+}

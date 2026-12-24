@@ -1,6 +1,6 @@
 {
  "boundaries": [
-  "Finite abstract local model for mathematical clarification; not UH2 runtime execution and not evidence for the real 3x102 machine step.",
+  "Finite abstract local model for mathematical clarification; it is NOT a refinement of UH2: actions p,t,R are analyst-supplied, no actual derive/input/AGE/GATE, resource/budget/rejection/lifecycle, competition or endogenous formation; transfer to native UH2 requires native admissible inputs/observations and simulation proof, not provided here.",
   "Does not prove common Phi, natural formation, recursive accumulation, stages 9b/10, or a privileged cell count.",
   "Zero machine transitions; no candidate, budget, replay, or frozen change."
  ],
@@ -31,18 +31,21 @@
    "status_only": {
     "class_count": 100,
     "congruence_under_admissible_actions": true,
+    "initial_output_class_count": 8,
     "refinement_rounds": 2,
     "state_count": 729
    },
    "status_value": {
     "class_count": 574,
     "congruence_under_admissible_actions": true,
+    "initial_output_class_count": 190,
     "refinement_rounds": 2,
     "state_count": 729
    },
    "status_value_change": {
     "class_count": 574,
     "congruence_under_admissible_actions": true,
+    "initial_output_class_count": 190,
     "refinement_rounds": 2,
     "state_count": 729
    }
@@ -51,24 +54,27 @@
    "status_only": {
     "class_count": 28,
     "congruence_under_admissible_actions": true,
+    "initial_output_class_count": 4,
     "refinement_rounds": 2,
     "state_count": 729
    },
    "status_value": {
     "class_count": 154,
     "congruence_under_admissible_actions": true,
+    "initial_output_class_count": 82,
     "refinement_rounds": 2,
     "state_count": 729
    },
    "status_value_change": {
     "class_count": 154,
     "congruence_under_admissible_actions": true,
+    "initial_output_class_count": 82,
     "refinement_rounds": 2,
     "state_count": 729
    }
   }
  },
- "schema": "u1r-uh2-behavioral-equivalence-history-model-v1",
+ "schema": "u1r-uh2-behavioral-equivalence-history-model-v2-aud447-451",
  "witnesses": {
   "dead_no_delta_states": {
    "immediate_outputs_equal_for_all_full_actions": true,
@@ -96,6 +102,106 @@
      "history": [
       1,
       2,
+      0
+     ]
+    }
+   ]
+  },
+  "delta_only_compression_counterexample_AUD450": {
+   "after_action_p2_t0_Rmask": {
+    "action": [
+     2,
+     0,
+     "0b010"
+    ],
+    "both_commit_output": [
+     [
+      "COMMIT",
+      0,
+      true
+     ],
+     [
+      "COMMIT",
+      0,
+      true
+     ]
+    ],
+    "next_bases_equal": true,
+    "next_histories_equal": false,
+    "next_states": [
+     {
+      "base": [
+       0,
+       2,
+       0
+      ],
+      "history": [
+       0,
+       2,
+       0
+      ]
+     },
+     {
+      "base": [
+       0,
+       2,
+       0
+      ],
+      "history": [
+       2,
+       2,
+       0
+      ]
+     }
+    ]
+   },
+   "distinguished": true,
+   "distinguishing_next_action": {
+    "outputs": [
+     [
+      "INACTIVE",
+      -1,
+      false
+     ],
+     [
+      "COMMIT",
+      0,
+      false
+     ]
+    ],
+    "p_t_Rmask": [
+     0,
+     0,
+     "0b001"
+    ]
+   },
+   "lesson": "Delta-coordinate-set-only compression fails even in this finite abstract model: equal delta set does not determine future behavior. This is a bounded abstract counterexample, not a native UH2 erasure authorization; read-clear rationale is not general.",
+   "same_delta_coord_set": [
+    0,
+    1
+   ],
+   "states": [
+    {
+     "base": [
+      1,
+      2,
+      0
+     ],
+     "history": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "base": [
+      1,
+      2,
+      0
+     ],
+     "history": [
+      2,
+      0,
       0
      ]
     }
@@ -215,7 +321,7 @@
      1
     ]
    ],
-   "lesson": "Whether a historical state difference is behaviorally observable depends on the admissible observation/input vocabulary (read masks), not merely on state difference.",
+   "lesson": "This is alphabet extension (restricted reads vs full reads), not a failure of congruence under the restricted alphabet; both refined partitions are congruences on their declared alphabets. Whether a historical state difference is observable depends on the declared input/read vocabulary.",
    "same_class_under_full_A": false,
    "same_class_under_restricted_A": true
   }

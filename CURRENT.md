@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-24 A · Q-GAP13-5 UH-2固定8次门控执行器与范围限定（AUD-357—364）。** [裁决](decisions/A_UH2_RUNNER_READY_AUD357_364.md) · [执行器](artifacts/U1_R_UNIFIED/unified_history_v2/run_uh2_validation_after_admission.py) · [结果](artifacts/U1_R_UNIFIED/unified_history_v2/RESULT.md) · [MAP](PROJECT_MAP.md)。接受AUD357-364，不撤回UH-2，补交固定8次门控runner SHA5d1ffe4d…（源码1802885a/prereg627e1945、依赖/冻结/ROM/自身绑定，D schema u1r-uh2-d-admission-v1/ADMIT_UH2_VALIDATION_8，用户schema u1r-uh2-user-authorization-v1/8次；usage refusal exit1，8预测一致性校验通过，零执行无凭证）。实验解释严格限定为“扩大有效激活读取（含表窗口）的候选物理+潜伏历史”，不证明严格功能性历史消费（AUD360/361）；规则链为保持对照，表保持只测保留；费用149,461 vs148,321仅静态一致非D04；UH-2为继承性工程整合非共同基础Φ。须独立D绑定新runner准入+用户授权后固定8次一次；A不自转D凭证；不改冻结/旧入口/GRANT/旧证据；MAP无节点边变化，阶段9b/10未通过。
+
+
 **2026-12-24 A · Q-GAP13-5 U1-R-UH-2固定Unified有效条件读取候选构造（零转移待D）。** [裁决](decisions/A_UH2_FIXED_UNIFIED_EFFECTIVE_READS.md) · [源码](bases/U1-R/src/u1r/unified_history_v2.py) · [预注册](artifacts/U1_R_UNIFIED/unified_history_v2/candidate_prereg.json) · [结果](artifacts/U1_R_UNIFIED/unified_history_v2/RESULT.md) · [MAP](PROJECT_MAP.md)。不交接受报告，实际构造UH-2：强制profile=unified单固定配置；有效读取=r.reads∪actor E∪每材料写入目标对齐四格窗口，激活/compare成本/潜伏清除均用有效读取，表条件历史差异可触发冲突并消费历史；保持冻结单步历史基线（无栈/截断）、无宿主F。3种子静态预检（零转移）：表历史差(0,9)1→2触发B/C冲突表字[2,1,0,0]→2写cell1 1→2(cand40704/12544 vs legacy无变化40412/12836)；潜史保留[[0,9]](27352/25896 vs清空27076/26172)；规则链两臂成规则写cell6 0→2(cand40696/12552→40709/12539)。源码SHA1802885a/prereg627e1945/预算8；未建runner/D准入/用户授权、零执行；边界四格/92/control/抽象成本非公理、有效读取仅目标窗非一般理论；下一步D审查，不改冻结/旧入口/GRANT/旧证据；MAP无节点边变化，9b/10未通过。
 
 

@@ -522,3 +522,7 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-24 A · Q-GAP13-5 UH-2固定Unified有效条件读取构造（零转移）
 
 [裁决](../../decisions/A_UH2_FIXED_UNIFIED_EFFECTIVE_READS.md)、[源码](../../bases/U1-R/src/u1r/unified_history_v2.py)、[预注册](../../artifacts/U1_R_UNIFIED/unified_history_v2/candidate_prereg.json)、[结果](../../artifacts/U1_R_UNIFIED/unified_history_v2/RESULT.md)、[MAP](../../PROJECT_MAP.md)。实际构造UH-2源码SHA1802885a/prereg627e1945预算8：强制unified，有效读取加写入目标表窗口，表历史差触发冲突并清除；单步history无栈截断；3种子预检表触发/潜史保留/规则链通过（零转移），未建runner/D/用户、未执行；边界抽象成本/四格/92/control非公理；下一步D审查，不改冻结/旧入口/GRANT/旧证据，MAP无节点边变化，9b/10未通过。
+
+## 2026-12-24 A · Q-GAP13-5 UH-2固定8次门控runner交付（零执行）
+
+[裁决](../../decisions/A_UH2_RUNNER_READY_AUD357_364.md)、[执行器](../../artifacts/U1_R_UNIFIED/unified_history_v2/run_uh2_validation_after_admission.py)、[结果](../../artifacts/U1_R_UNIFIED/unified_history_v2/RESULT.md)、[MAP](../../PROJECT_MAP.md)。runner SHA5d1ffe4d绑定source1802885a/prereg627e1945/自身及依赖，D schema u1r-uh2-d-admission-v1/ADMIT_UH2_VALIDATION_8、用户schema u1r-uh2-user-authorization-v1/8；usage refusal exit1、预注册8预测一致、未生成凭证/未执行。范围只检验扩大有效读取候选物理+潜伏历史，不证严格功能消费；须独立D绑定新runner+用户授权后8次一次；不改冻结/旧入口/GRANT/旧证据；MAP无节点边变化，9b/10未通过。

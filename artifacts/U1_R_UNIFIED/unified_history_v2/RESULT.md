@@ -8,3 +8,9 @@
   - `S_uh2_latent_retain`：无关系提交，历史差保留`latent_retained=[[0,9]]`，候选cost27352/credit25896；legacy H'=X清空history差异，cost27076/26172。
   - `S_uh2_rule_chain`：候选/legacy均step1两写造新window0规则，step2三关系写cell6 `0→2`；候选因有效读取成本40696/12552→40709/12539，legacy40412/12836→40421/12827。
 - 边界：固定四格/92格/control/抽象成本仍候选实现；unified表条件读取依赖仅针对当前材料写入目标窗口，不声称所有条件依赖通用；未建门控执行器、未生成D/user凭证、零执行；下一步须独立D审查并决定补执行器/准入；不建US2/US3/UB2/CB2、不改冻结/旧入口/GRANT/旧证据。
+
+## 5. 门控执行器与实验解释限定（AUD-357—364）
+
+- 已交付 `run_uh2_validation_after_admission.py`，SHA256 `5d1ffe4dd76c40730e11492d767f3524697fb34425b44e6a0294cec76a53e84a`；绑定源码`1802885a…`、预注册`627e1945…`与自身SHA；固定8次、D schema `u1r-uh2-d-admission-v1`/decision `ADMIT_UH2_VALIDATION_8`、用户 schema `u1r-uh2-user-authorization-v1`/budget8；usage refusal exit1已测，未生成凭证、未执行。
+- 解释限定：这组实验检验“扩大有效激活读取范围（含材料表窗口）的候选物理 + 潜伏历史”在固定unified下的行为；AUD360/361说明有效读取不等于所有被读取/激活历史都产生功能性贡献，故不将其表述为已证严格功能性历史消费。规则链是保持US-1能力的对照，潜伏保持只验证保留；总费用静态149,461 vs148,321（+1,140）一致但非D04。
+- 须独立D绑定新runner `5d1ffe4d…` 后准入及用户授权，才执行固定8次一次；A不自转D凭证。

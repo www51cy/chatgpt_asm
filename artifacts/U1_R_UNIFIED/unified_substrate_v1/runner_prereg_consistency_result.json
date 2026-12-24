@@ -1,0 +1,86 @@
+{
+  "checks": [
+    "prereg schema/seeds/budget/zero-calls/relation-kind sanity",
+    "runner uses prereg expected values, no duplicated WRITE_CHILD/charged_cost/committed_participating literals",
+    "compare_step accepts all prereg-shaped synthetic events for both arms and chain steps"
+  ],
+  "prediction_steps_checked": 14,
+  "prereg_sha256": "050314e4daa37179d4978d1056d49ce602b236a02c20349a8e8da4f365e920b9",
+  "runner_sha256": "f517abab2f65cd70e5be05a51d43eee224fe8c7f4988a050c1b5950cf551f4a3",
+  "schema": "u1r-us1-runner-prereg-consistency-v1",
+  "source_sha256": "01d88beb59a78fd12dd93ffbad0b45acbd4b62c84df9861de0c49e2e40f19a97",
+  "status": "PASS_RUNNER_PREREG_CONSISTENT",
+  "steps": [
+    {
+      "arm": "candidate",
+      "seed": "S_no_conflict_control",
+      "step": 1
+    },
+    {
+      "arm": "legacy",
+      "seed": "S_no_conflict_control",
+      "step": 1
+    },
+    {
+      "arm": "candidate",
+      "seed": "S_recombine_both",
+      "step": 1
+    },
+    {
+      "arm": "candidate",
+      "seed": "S_recombine_both",
+      "step": 2
+    },
+    {
+      "arm": "legacy",
+      "seed": "S_recombine_both",
+      "step": 1
+    },
+    {
+      "arm": "legacy",
+      "seed": "S_recombine_both",
+      "step": 2
+    },
+    {
+      "arm": "candidate",
+      "seed": "S_recombine_onlyB",
+      "step": 1
+    },
+    {
+      "arm": "candidate",
+      "seed": "S_recombine_onlyB",
+      "step": 2
+    },
+    {
+      "arm": "legacy",
+      "seed": "S_recombine_onlyB",
+      "step": 1
+    },
+    {
+      "arm": "legacy",
+      "seed": "S_recombine_onlyB",
+      "step": 2
+    },
+    {
+      "arm": "candidate",
+      "seed": "S_recombine_onlyC",
+      "step": 1
+    },
+    {
+      "arm": "candidate",
+      "seed": "S_recombine_onlyC",
+      "step": 2
+    },
+    {
+      "arm": "legacy",
+      "seed": "S_recombine_onlyC",
+      "step": 1
+    },
+    {
+      "arm": "legacy",
+      "seed": "S_recombine_onlyC",
+      "step": 2
+    }
+  ],
+  "zero_machine_transitions": true
+}

@@ -47,3 +47,10 @@
 - AUD-269：负控种子同时改变程序窗口/P0/R0/历史，仅支持固定工程前像行为比较，非严格单变量隔离；不追加预算种子。
 - AUD-270：unified扫描成本每拍比compat多`3*(23-11)*256=9216`；加工范围仍由固定全窗扫描而非材料组织决定，基础问题OPEN。
 - AUD-271：US-1未继承CLR-1/CB-1/UB-1已证能力，统一综合未完成；不建US-2/US-3。若获独立D准入+用户授权，14次仅验证原有unified物理的联合规则形成/重组能力，不是新机器能力验收。当前无D准入/用户授权，零执行、预算未消耗。
+
+## 6. AUD-272—276：关系类型修复与执行器-预注册一致性预检
+
+- 修复AUD-273：冻结derive WRITE_SELF/WRITE_CHILD均返回`kind='WRITE'`；执行器不再硬编码`WRITE_CHILD`，改为全部期望值直接读取绑定SHA的预注册静态预测（单一来源），并显式断言联合链step2 candidate offered为3个WRITE、legacy为2个WRITE。
+- 新runner SHA256 `f517abab2f65cd70e5be05a51d43eee224fe8c7f4988a050c1b5950cf551f4a3`；源码`01d88beb…`/预注册`050314e4…`/冻结核心未改；usage refusal exit1，未执行。
+- AUD-276零转移预检：[verify_runner_prereg_consistency.py](verify_runner_prereg_consistency.py)（SHA `65fa6301…`）生成 [runner_prereg_consistency_result.json](runner_prereg_consistency_result.json)（SHA `1e245ed8…`），`status=PASS_RUNNER_PREREG_CONSISTENT`，检查14个预注册静态预测步（3条2拍链×2臂×2步+单拍×2臂=14），确认预注册kind全部WRITE、runner无陈旧硬编码字段，且compare_step对全部预注册形状合成事件逐字段一致。
+- 详见[A裁决](../../../decisions/A_US1_AUD272_276_RUNNER_PREREG_CONSISTENCY.md)。当前审计暂不签发准入；A不自转D凭证、零执行、14次预算未消耗。若后续独立D绑定source/prereg/new runner并授权，14次仅验证原有unified物理联合规则形成能力。

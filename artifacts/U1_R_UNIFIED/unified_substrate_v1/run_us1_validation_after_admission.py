@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """D/user-gated fixed 14-call validation runner for U1-R-US-1.
 
-Budget: S_recombine_both 2 steps x2 arms (4) + onlyB 2x2 (4) +
-onlyC 2x2 (4) + no_conflict 1x2 (2) = 14 calls.  No transition executes on
-import or without exact admission/authorization binding.
+Expected event values are read from the hash-bound prereg static predictions
+rather than duplicated in the runner.  Budget: S_recombine_both 2 steps x2
+arms (4) + onlyB 2x2 (4) + onlyC 2x2 (4) + no_conflict 1x2 (2) = 14 calls.
+No transition executes on import or without exact admission/authorization.
 """
 if not __debug__:
     raise RuntimeError("assertions required")
@@ -41,34 +42,139 @@ def eq(a, b, label):
         raise AssertionError(f"{label}: actual={a!r} expected={b!r}")
 
 
-def changes(ev):
-    return [[[int(k[0]), int(k[1])], int(x), int(y)]
-            for k, x, y in ev["relation_changes"]]
+def norm_pairs(items):
+    return [[[int(k[0]), int(k[1])], int(v)] for k, v in items]
 
 
-def offered_structure(ev):
-    return [[int(r["actor"]), int(r["address"]), r["kind"]] for r in ev["offered"]]
+def norm_rel(r):
+    return {"actor": int(r["actor"]), "address": int(r["address"]),
+            "kind": r["kind"], "reads": norm_pairs(r["reads"]),
+            "writes": norm_pairs(r["writes"])}
 
 
-def offered_full(ev):
-    return [{"actor": int(r["actor"]), "address": int(r["address"]), "kind": r["kind"],
-             "word": [int(x) for x in r["word"]],
-             "reads": [[[int(k[0]), int(k[1])], int(v)] for k, v in r["reads"]],
-             "writes": [[[int(k[0]), int(k[1])], int(v)] for k, v in r["writes"]]}
-            for r in ev["offered"]]
+def norm_offered_pred(items):
+    return [norm_rel(r) for r in items]
 
 
-def accepted_count(ev, arm):
-    # US-1 preserves the frozen observe_history event schema: accepted relations
-    # are in ev["accepted"] for both candidate and legacy arms.
-    return len(ev["accepted"])
+def norm_accepted_pred(items):
+    return [norm_rel(r) for r in items]
 
 
-def deps(ev):
-    out = {}
-    for d in ev.get("dependencies", []):
-        out[(int(d["actor"]), int(d["address"]))] = d
+def norm_conflict(items):
+    return [[int(k[0]), int(k[1])] for k in items]
+
+
+def norm_changes(items):
+    return [[[int(k[0]), int(k[1])], int(x), int(y)] for k, x, y in items]
+
+
+def norm_activation(items):
+    out = []
+    for actor, address, causes, decision in items:
+        out.append([int(actor), int(address),
+                    [[[int(k[0]), int(k[1])], int(h), int(x)]
+                     for k, h, x in causes], bool(decision)])
     return out
+
+
+def norm_rows(rows):
+    return [[int(x) for x in r] for r in rows]
+
+
+def expected_dependencies(pred):
+    support = {(int(a), int(b)): (causes, bool(dec))
+               for a, b, causes, dec in pred["activation"]}
+    out = []
+    for rel in pred["offered"]:
+        actor = int(rel["actor"])
+        address = int(rel["address"])
+        causes, decision = support.get((actor, address), ([], False))
+        out.append({
+            "actor": actor,
+            "address": address,
+            "kind": rel["kind"],
+            "read_keys": [[int(k[0]), int(k[1])] for k, _ in rel["reads"]],
+            "read_values": norm_pairs(rel["reads"]),
+            "trigger_causes": causes,
+            "decision": decision,
+            "output_writes": norm_pairs(rel["writes"]),
+        })
+    return out
+
+
+def norm_dependencies(items):
+    return [{
+        "actor": int(d["actor"]),
+        "address": int(d["address"]),
+        "kind": d["kind"],
+        "read_keys": [[int(k[0]), int(k[1])] for k in d["read_keys"]],
+        "read_values": norm_pairs(d["read_values"]),
+        "trigger_causes": norm_activation([[0, 0, d["trigger_causes"],
+                                            d["decision"]]])[0][2],
+        "decision": bool(d["decision"]),
+        "output_writes": norm_pairs(d["output_writes"]),
+    } for d in items]
+
+
+def validate_prereg_sanity(data, prereg_sha):
+    eq(data["schema"], "u1r-us1-unified-material-rule-substrate-prereg-v1", "prereg.schema")
+    eq(data["candidate_source"]["sha256"], EXPECTED_SOURCE_SHA, "prereg.source_sha")
+    eq(data["fixed_budget_calls"], 14, "prereg.budget")
+    eq(data["candidate_transition_calls_executed"], 0, "prereg.zero_calls")
+    expected_seeds = {"S_recombine_both", "S_recombine_onlyB",
+                      "S_recombine_onlyC", "S_no_conflict_control"}
+    eq(set(data["seeds"]), expected_seeds, "prereg.seeds")
+    for sid in sorted(expected_seeds):
+        if sid in data["static_chain_predictions"]:
+            preds = data["static_chain_predictions"][sid]
+            eq(len(preds["candidate"]), 2, sid + ".candidate_steps")
+            eq(len(preds["legacy"]), 2, sid + ".legacy_steps")
+        else:
+            preds = {"candidate": [data["static_predictions"][sid]["candidate"]],
+                     "legacy": [data["static_predictions"][sid]["legacy"]]}
+        for arm in ("candidate", "legacy"):
+            for step, p in enumerate(preds[arm], 1):
+                eq(p["status"], "COMMIT", f"{sid}.{arm}.s{step}.status")
+                for rel in p["offered"] + p["accepted"]:
+                    eq(rel["kind"], "WRITE", f"{sid}.{arm}.s{step}.relation_kind")
+    c1, c2 = data["static_chain_predictions"]["S_recombine_both"]["candidate"]
+    l1, l2 = data["static_chain_predictions"]["S_recombine_both"]["legacy"]
+    eq([(r["actor"], r["address"], r["kind"]) for r in c2["offered"]],
+       [(0, 0, "WRITE"), (1, 48, "WRITE"), (2, 48, "WRITE")],
+       "prereg.recombine_both.candidate.s2.offered")
+    eq([(r["actor"], r["address"], r["kind"]) for r in l2["offered"]],
+       [(1, 48, "WRITE"), (2, 48, "WRITE")],
+       "prereg.recombine_both.legacy.s2.offered")
+    eq(c2["relation_changes"], [[[0, 15], 0, 2]], "prereg.recombine_both.c2.changes")
+    eq(l2["relation_changes"], [], "prereg.recombine_both.l2.changes")
+    eq([(r["actor"], r["address"], r["kind"]) for r in c1["offered"]],
+       [(1, 48, "WRITE"), (2, 48, "WRITE")], "prereg.recombine_both.c1.offered")
+    eq(c1["relation_changes"], l1["relation_changes"], "prereg.recombine_both.s1.parity")
+
+
+def compare_step(label, ev, after, pred, arm):
+    eq(ev["status"], pred["status"], label + ".status")
+    eq(norm_offered_pred(ev["offered"]), norm_offered_pred(pred["offered"]),
+       label + ".offered")
+    eq(norm_accepted_pred(ev["accepted"]), norm_accepted_pred(pred["accepted"]),
+       label + ".accepted")
+    eq(norm_conflict(ev["conflict"]), pred["conflict"], label + ".conflict")
+    eq(norm_changes(ev["relation_changes"]), pred["relation_changes"], label + ".changes")
+    eq(norm_activation(ev["activation"]), pred["activation"], label + ".activation")
+    eq(ev["cost"], pred["charged_cost"], label + ".cost")
+    eq(ev["base_cost"], pred["cost_components"]["base_cost"], label + ".base_cost")
+    eq(ev["history_fixed_cost"], pred["cost_components"]["history_fixed_cost"],
+       label + ".history_fixed_cost")
+    eq(ev["compare_cost"], pred["cost_components"]["compare_cost"], label + ".compare_cost")
+    eq(after.base.credit, pred["credit_after"], label + ".credit_after")
+    eq(norm_rows(after.base.rows), pred["rows_out"], label + ".rows_out")
+    eq(norm_rows(after.history), pred["history_next"], label + ".history_next")
+    if arm == "candidate":
+        eq(norm_dependencies(ev["dependencies"]), expected_dependencies(pred),
+           label + ".dependencies")
+    else:
+        if "dependencies" in ev:
+            raise AssertionError(label + ".legacy_unexpected_dependencies")
 
 
 def main():
@@ -83,8 +189,8 @@ def main():
     prereg_sha = hashlib.sha256(raw).hexdigest()
     if prereg_sha != EXPECTED_PREREG_SHA256:
         raise SystemExit("REFUSED: US1 prereg SHA mismatch")
-    if json.loads(raw).get("schema") != "u1r-us1-unified-material-rule-substrate-prereg-v1":
-        raise SystemExit("REFUSED: unexpected US1 prereg schema")
+    data = json.loads(raw)
+    validate_prereg_sanity(data, prereg_sha)
     for name, expected in FROZEN.items():
         if hashlib.sha256((SRC / name).read_bytes()).hexdigest() != expected:
             raise SystemExit(("REFUSED: frozen mismatch", name))
@@ -118,7 +224,6 @@ def main():
     from u1r import state as st
     from u1r import unified_substrate_v1 as us
 
-    data = json.loads(raw)
     progress = {"attempted": 0, "completed": 0}
     out = {"schema": "u1r-us1-validation-result-v1",
            "candidate_source_sha256": EXPECTED_SOURCE_SHA,
@@ -151,7 +256,6 @@ def main():
             eq(e["before"], w.digest(), label + ".candidate_before_identity")
             eq(e["before_inner"], w.inner.digest(), label + ".candidate_before_inner")
             eq(e["after"], a.digest(), label + ".candidate_after_identity")
-            eq(len(e["dependencies"]), len(e["offered"]), label + ".dependencies_len")
             return a, e
         a, e = u1r.step(w)
         progress["completed"] += 1
@@ -161,41 +265,10 @@ def main():
         return a, e
 
     try:
-        summary = {
-            "S_recombine_both": {
-                "candidate": [
-                    (2, [[[0, 9], 2, 0], [[0, 12], 0, 1]], 40412, 12836),
-                    (3, [[[0, 15], 0, 2]], 40421, 12827),
-                ],
-                "legacy": [
-                    (2, [[[0, 9], 2, 0], [[0, 12], 0, 1]], 31196, 22052),
-                    (2, [], 31196, 22052),
-                ],
-            },
-            "S_recombine_onlyB": {
-                "candidate": [
-                    (1, [[[0, 9], 2, 0]], 40400, 12848),
-                    (1, [], 40400, 12848),
-                ],
-                "legacy": [
-                    (1, [[[0, 9], 2, 0]], 31184, 22064),
-                    (1, [], 31184, 22064),
-                ],
-            },
-            "S_recombine_onlyC": {
-                "candidate": [
-                    (1, [[[0, 12], 0, 1]], 40400, 12848),
-                    (1, [], 40400, 12848),
-                ],
-                "legacy": [
-                    (1, [[[0, 12], 0, 1]], 31184, 22064),
-                    (1, [], 31184, 22064),
-                ],
-            },
-        }
         for sid in ("S_recombine_both", "S_recombine_onlyB", "S_recombine_onlyC"):
             rec = {"candidate": [], "legacy": []}
             out["events"][sid] = rec
+            preds = data["static_chain_predictions"][sid]
             worlds = {arm: build_seed(sid, arm) for arm in ("candidate", "legacy")}
             for step in (1, 2):
                 before_digests = {arm: worlds[arm].digest() for arm in ("candidate", "legacy")}
@@ -203,68 +276,46 @@ def main():
                     w, e = step_arm(worlds[arm], arm, f"{sid}.{arm}.s{step}",
                                     rec[arm].append)
                     worlds[arm] = w
-                    count, chg, cost, credit = summary[sid][arm][step - 1]
-                    eq(len(e["offered"]), count if arm == "candidate" else count,
-                       f"{sid}.{arm}.s{step}.offered_count")
-                    eq(accepted_count(e, arm), count,
-                       f"{sid}.{arm}.s{step}.accepted_count")
-                    eq(changes(e), chg, f"{sid}.{arm}.s{step}.changes")
-                    got_cost = e["cost"]
-                    eq(got_cost, cost, f"{sid}.{arm}.s{step}.cost")
-                    eq(w.base.credit, credit, f"{sid}.{arm}.s{step}.credit")
-                if step == 2:
-                    for arm in ("candidate", "legacy"):
+                    compare_step(f"{sid}.{arm}.s{step}", e, w, preds[arm][step - 1], arm)
+                for arm in ("candidate", "legacy"):
+                    if step == 2:
                         eq(before_digests[arm], rec[arm][0]["after"],
                            f"{sid}.{arm}.s2_before_equals_s1_after")
                         eq(rec[arm][1]["before"], rec[arm][0]["after"],
                            f"{sid}.{arm}.s2_event_before")
             if sid == "S_recombine_both":
-                c1, c2 = rec["candidate"]
-                l1, l2 = rec["legacy"]
-                eq(offered_full(c1), offered_full(l1), "recombine_both.s1.offered_parity")
-                eq(len(c2["offered"]), 3, "recombine_both.s2.candidate_offers3")
-                eq(offered_structure(c2), [[0, 0, "WRITE"], [1, 48, "WRITE_CHILD"],
-                                           [2, 48, "WRITE_CHILD"]], "recombine_both.s2.structure")
-                eq(offered_structure(l2), [[1, 48, "WRITE_CHILD"], [2, 48, "WRITE_CHILD"]],
-                   "recombine_both.s2.legacy_structure")
-                dmap = deps(c2)
-                d = dmap[(0, 0)]
-                eq(d["kind"], "WRITE", "recombine.dep.kind")
-                eq(d["decision"], True, "recombine.dep.decision")
-                eq(d["read_keys"],
-                   [[0, 1], [0, 2], [0, 4], [0, 9], [0, 10],
-                    [0, 11], [0, 12], [0, 15]],
-                   "recombine.dep.reads")
-                eq(d["output_writes"], [[[0, 15], 2]], "recombine.dep.writes")
+                c2 = rec["candidate"][1]
+                l2 = rec["legacy"][1]
+                eq([(int(r["actor"]), int(r["address"]), r["kind"]) for r in c2["offered"]],
+                   [(0, 0, "WRITE"), (1, 48, "WRITE"), (2, 48, "WRITE")],
+                   "recombine_both.c2.offered_writes")
+                eq([(int(r["actor"]), int(r["address"]), r["kind"]) for r in l2["offered"]],
+                   [(1, 48, "WRITE"), (2, 48, "WRITE")],
+                   "recombine_both.l2.offered_writes")
+                eq(int(worlds["candidate"].base.rows[0][st.M + 6]), 2,
+                   "recombine_both.candidate_cell6")
+                eq(int(worlds["legacy"].base.rows[0][st.M + 6]), 0,
+                   "recombine_both.legacy_cell6")
+                dm = { (int(d["actor"]), int(d["address"])): d
+                       for d in c2["dependencies"] }
+                d = dm[(0, 0)]
+                eq(d["decision"], True, "recombine_both.dep.decision")
                 eq(d["trigger_causes"], [[[0, 9], 2, 0], [[0, 12], 0, 1]],
-                   "recombine.dep.triggers")
-                eq(worlds["candidate"].base.rows[0][st.M:st.M + 4], (0, 2, 0, 1),
-                   "recombine.final_window0")
-                eq(int(worlds["candidate"].base.rows[0][st.M + 6]), 2, "recombine.cand_cell6")
-                eq(int(worlds["legacy"].base.rows[0][st.M + 6]), 0, "recombine.leg_cell6")
-                eq(int(worlds["legacy"].base.rows[0][st.M]), 0, "recombine.leg_cell0")
-                eq(int(worlds["legacy"].base.rows[0][st.M + 3]), 1, "recombine.leg_cell3")
+                   "recombine_both.dep.triggers")
+                eq(d["output_writes"], [[[0, 15], 2]], "recombine_both.dep.writes")
             else:
                 for arm in ("candidate", "legacy"):
                     eq(int(worlds[arm].base.rows[0][st.M + 6]), 0,
                        f"{sid}.{arm}.final_cell6_zero")
-                    eq(len(rec[arm][1]["offered"]), 1, f"{sid}.{arm}.s2_offers1")
 
         sid = "S_no_conflict_control"
         rec = {"candidate": [], "legacy": []}
         out["events"][sid] = rec
+        preds = data["static_predictions"][sid]
         for arm in ("candidate", "legacy"):
             w = build_seed(sid, arm)
             w, e = step_arm(w, arm, f"{sid}.{arm}", rec[arm].append)
-            exp_cost, exp_credit = (27085, 26163) if arm == "candidate" else (17869, 35379)
-            eq(len(e["offered"]), 1, f"{sid}.{arm}.offers")
-            eq(accepted_count(e, arm), 1, f"{sid}.{arm}.accepted")
-            eq(changes(e), [[[0, 11], 0, 2]], f"{sid}.{arm}.changes")
-            got_cost = e["cost"]
-            eq(got_cost, exp_cost, f"{sid}.{arm}.cost")
-            eq(w.base.credit, exp_credit, f"{sid}.{arm}.credit")
-        eq(offered_full(rec["candidate"][0]), offered_full(rec["legacy"][0]),
-           "no_conflict.offered_parity")
+            compare_step(f"{sid}.{arm}", e, w, preds[arm], arm)
         eq(progress["completed"], 14, "total_calls")
         out.update({
             "state": "PASS_US1_VALIDATION_14",
@@ -273,12 +324,13 @@ def main():
             "calls_attempted": progress["attempted"],
             "checks": {
                 "before_identity_all": True,
-                "offered_structures_expected": True,
+                "event_matches_prereg_all": True,
+                "offered_relation_kinds_WRITE": True,
                 "recombination_joint_new_rule": True,
                 "onlyB_no_new_rule": True,
                 "onlyC_no_new_rule": True,
                 "final_window0_write_condition": True,
-                "dependency_partition_recorded": True,
+                "dependency_partition_matches_prereg": True,
                 "no_conflict_compat_semantics": True,
                 "unified_resource_accounting": True,
             },

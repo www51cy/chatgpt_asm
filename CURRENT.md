@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-24 A · Q-GAP13-5 宽字符预注册AUD-411—415：调查口径更正与独立零转移复算归档。** [裁决](decisions/A_UH2_WIDECHAR_SURVEY_CORRECTION_AND_RECOMPUTE.md) · [复算目录](science/Q-GAP13-5_UH2_CONTINUOUS/widechar_independent_recompute/SUMMARY.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/WIDECHAR_PREREG_AUDIT.md) · [MAP](PROJECT_MAP.md)。接受AUD411-415；AUD413更正实际survey为20 Unicode标量+ABSENT=21且constructor仅预览选定三seed（非全survey）；保持绑定prereg8887fc4b/runner04378f85字节不变。完成D-UH2-WIDECHAR-ZERO-VERIFY-01独立隔离复算PASS_INDEPENDENT_ZERO_TRANSITION_WIDECHAR_RECOMPUTE：17/17身份、prereg重生成逐字节同、6预测COMMIT/信用53248、候选vs legacy输出行同、历史差0/16/13、成本差276/278/280、无claim/result/宽字符D或用户凭证、零转移（patch禁止step_uh2/step/evolve调用）。边界：宽字符继承输入律非新关系能力；ABSENT vs非ABSENT非单变量；未证下游/共同Φ/自然/9b10；下一步独立D正式6次宽字符准入+用户授权后运行；旧预算禁重跑、不建UH3、不改冻结/旧入口/GRANT/旧证据；MAP无节点边变化。
+
+
 **2026-12-24 A · Q-GAP13-5 宽字符内容参与关系组织的UH-2新实验预注册（零转移待新D/用户）。** [裁决](decisions/A_UH2_WIDECHAR_EXPERIMENT_PREREG.md) · [预注册](artifacts/U1_R_UNIFIED/unified_history_v2/widechar_prereg.json) · [执行器](artifacts/U1_R_UNIFIED/unified_history_v2/run_uh2_widechar_after_admission.py) · [MAP](PROJECT_MAP.md)。沿用UH-2源码SHA1802885a，新增widechar_prereg SHA8887fc4b与runner SHA04378f85（固定6=3token×1步×2臂，新预算）。三seed固定unified同A起始：ABSENT对照offered0无变化；'A'产生ALLOC/LOAD/LOAD三关系提交并改R0/CHILD/分配slot；'明'产生ALLOC/WRITE两关系提交并改CHILD/cell1/分配slot；两token关系组织与材料结果不同。构造仅零转移纯preview；runner绑定helper5d1ffe4d及全部hash，D schema u1r-uh2-widechar-d-admission-v1/ADMIT_UH2_WIDECHAR_6、用户schema u1r-uh2-widechar-user-authorization-v1/6，内建O_EXCL+fsync claim；usage refusal exit1/静态一致通过，零执行无claim。边界：仅测试宽字符内容改变关系组织，不强制新值/紧邻消费、不证共同Φ/自然/功能必要性；待新D+用户授权一次；旧预算禁重跑；不改冻结/旧入口/GRANT/旧证据；MAP无节点边变化，9b/10未通过。
 
 

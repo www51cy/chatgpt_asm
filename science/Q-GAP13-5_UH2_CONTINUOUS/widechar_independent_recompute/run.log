@@ -1,0 +1,5 @@
+isolated checkout: /root/.claude/jobs/fd4bd25e/tmp/uh2_widechar_independent_iso
+constructor run: python in-process runpy.run_path(construct_widechar.py)
+stdout/stderr:
+{"budget": 6, "prereg_sha256": "8887fc4b9b095d9078340ce065587959acbdc4fdaedb03e2a1f8fcf3d3fb61ad", "seeds": ["S_wide_absent_control", "S_wide_ascii_A", "S_wide_unicode_ming"]}
+

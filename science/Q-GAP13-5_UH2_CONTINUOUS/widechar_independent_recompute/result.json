@@ -1,0 +1,504 @@
+{
+  "audited_commit": "ccb99053d920b09e82506a2ff0d497b6947f90d6",
+  "authorization_id": "D-UH2-WIDECHAR-ZERO-VERIFY-01",
+  "boundaries": [
+    "No step_uh2/advance_uh2/u1r.step/evolve_history called; prepare-only preview is zero-transition static law evaluation.",
+    "No final D widechar admission or user authorization issued; budgets unchanged.",
+    "Widechar input changes input work and all active rows; ABSENT vs non-ABSENT not single-variable physical intervention.",
+    "Inherited input-law compatibility; no claim of new relation processing capability, downstream consumption, common Phi, natural formation, 9b or 10."
+  ],
+  "checks": {
+    "ast_banned_calls": {
+      "construct_candidate.py": [],
+      "construct_widechar.py": []
+    },
+    "banned_transition_calls_executed": [],
+    "claim_absent_iso": true,
+    "claim_absent_main": true,
+    "constructor_prereg_byte_identical": true,
+    "cost_diffs": {
+      "S_wide_absent_control": {
+        "candidate_minus_legacy_cost": 276
+      },
+      "S_wide_ascii_A": {
+        "candidate_minus_legacy_cost": 278
+      },
+      "S_wide_unicode_ming": {
+        "candidate_minus_legacy_cost": 280
+      }
+    },
+    "credit_balances_all_ok": true,
+    "expected_prereg_sha256": "8887fc4b9b095d9078340ce065587959acbdc4fdaedb03e2a1f8fcf3d3fb61ad",
+    "hashlib_abc_vector": true,
+    "hist_diffs": {
+      "S_wide_absent_control": {
+        "history_diff_count": 0
+      },
+      "S_wide_ascii_A": {
+        "history_diff_count": 16
+      },
+      "S_wide_unicode_ming": {
+        "history_diff_count": 13
+      }
+    },
+    "identities_all_match": true,
+    "identity_count": 17,
+    "initial_rows_history_equal_across_seeds": true,
+    "prediction_count": 6,
+    "predictions": {
+      "S_wide_absent_control": {
+        "candidate": [
+          {
+            "charged_cost": 27352,
+            "committed_count": 0,
+            "credit_after": 25896,
+            "offered": [],
+            "relation_changes": [],
+            "status": "COMMIT"
+          }
+        ],
+        "changes_equal_between_arms": true,
+        "latent_retained_len": {
+          "candidate": 0,
+          "legacy": 0
+        },
+        "legacy": [
+          {
+            "charged_cost": 27076,
+            "committed_count": 0,
+            "credit_after": 26172,
+            "offered": [],
+            "relation_changes": [],
+            "status": "COMMIT"
+          }
+        ],
+        "offered_equal_between_arms": true,
+        "output_rows_identical_between_arms": true
+      },
+      "S_wide_ascii_A": {
+        "candidate": [
+          {
+            "charged_cost": 29529,
+            "committed_count": 3,
+            "credit_after": 23719,
+            "offered": [
+              [
+                0,
+                12,
+                "ALLOC"
+              ],
+              [
+                0,
+                24,
+                "LOAD"
+              ],
+              [
+                0,
+                36,
+                "LOAD"
+              ]
+            ],
+            "relation_changes": [
+              [
+                [
+                  0,
+                  4
+                ],
+                2,
+                1
+              ],
+              [
+                [
+                  0,
+                  7
+                ],
+                0,
+                515
+              ],
+              [
+                [
+                  1,
+                  0
+                ],
+                0,
+                1
+              ],
+              [
+                [
+                  1,
+                  1
+                ],
+                0,
+                1
+              ],
+              [
+                [
+                  1,
+                  6
+                ],
+                0,
+                513
+              ]
+            ],
+            "status": "COMMIT"
+          }
+        ],
+        "changes_equal_between_arms": true,
+        "latent_retained_len": {
+          "candidate": 16,
+          "legacy": 0
+        },
+        "legacy": [
+          {
+            "charged_cost": 29251,
+            "committed_count": 3,
+            "credit_after": 23997,
+            "offered": [
+              [
+                0,
+                12,
+                "ALLOC"
+              ],
+              [
+                0,
+                24,
+                "LOAD"
+              ],
+              [
+                0,
+                36,
+                "LOAD"
+              ]
+            ],
+            "relation_changes": [
+              [
+                [
+                  0,
+                  4
+                ],
+                2,
+                1
+              ],
+              [
+                [
+                  0,
+                  7
+                ],
+                0,
+                515
+              ],
+              [
+                [
+                  1,
+                  0
+                ],
+                0,
+                1
+              ],
+              [
+                [
+                  1,
+                  1
+                ],
+                0,
+                1
+              ],
+              [
+                [
+                  1,
+                  6
+                ],
+                0,
+                513
+              ]
+            ],
+            "status": "COMMIT"
+          }
+        ],
+        "offered_equal_between_arms": true,
+        "output_rows_identical_between_arms": true
+      },
+      "S_wide_unicode_ming": {
+        "candidate": [
+          {
+            "charged_cost": 29523,
+            "committed_count": 2,
+            "credit_after": 23725,
+            "offered": [
+              [
+                0,
+                24,
+                "ALLOC"
+              ],
+              [
+                0,
+                36,
+                "WRITE"
+              ]
+            ],
+            "relation_changes": [
+              [
+                [
+                  0,
+                  7
+                ],
+                0,
+                515
+              ],
+              [
+                [
+                  0,
+                  10
+                ],
+                1,
+                2
+              ],
+              [
+                [
+                  1,
+                  0
+                ],
+                0,
+                1
+              ],
+              [
+                [
+                  1,
+                  1
+                ],
+                0,
+                1
+              ],
+              [
+                [
+                  1,
+                  6
+                ],
+                0,
+                513
+              ]
+            ],
+            "status": "COMMIT"
+          }
+        ],
+        "changes_equal_between_arms": true,
+        "latent_retained_len": {
+          "candidate": 13,
+          "legacy": 0
+        },
+        "legacy": [
+          {
+            "charged_cost": 29243,
+            "committed_count": 2,
+            "credit_after": 24005,
+            "offered": [
+              [
+                0,
+                24,
+                "ALLOC"
+              ],
+              [
+                0,
+                36,
+                "WRITE"
+              ]
+            ],
+            "relation_changes": [
+              [
+                [
+                  0,
+                  7
+                ],
+                0,
+                515
+              ],
+              [
+                [
+                  0,
+                  10
+                ],
+                1,
+                2
+              ],
+              [
+                [
+                  1,
+                  0
+                ],
+                0,
+                1
+              ],
+              [
+                [
+                  1,
+                  1
+                ],
+                0,
+                1
+              ],
+              [
+                [
+                  1,
+                  6
+                ],
+                0,
+                513
+              ]
+            ],
+            "status": "COMMIT"
+          }
+        ],
+        "offered_equal_between_arms": true,
+        "output_rows_identical_between_arms": true
+      }
+    },
+    "predictions_all_commit": true,
+    "prereg_sha256": "8887fc4b9b095d9078340ce065587959acbdc4fdaedb03e2a1f8fcf3d3fb61ad",
+    "required_docs_present": true,
+    "result_absent_iso": true,
+    "result_absent_main": true,
+    "tapes": {
+      "S_wide_absent_control": [
+        1114112,
+        1114112,
+        1114112
+      ],
+      "S_wide_ascii_A": [
+        65,
+        1114112,
+        1114112
+      ],
+      "S_wide_unicode_ming": [
+        26126,
+        1114112,
+        1114112
+      ]
+    },
+    "widechar_admission_or_user_files_in_iso": []
+  },
+  "constructor_log": "{\"budget\": 6, \"prereg_sha256\": \"8887fc4b9b095d9078340ce065587959acbdc4fdaedb03e2a1f8fcf3d3fb61ad\", \"seeds\": [\"S_wide_absent_control\", \"S_wide_ascii_A\", \"S_wide_unicode_ming\"]}\n",
+  "d_audit_commit": "fa0fea34",
+  "documents_read": {
+    "AGENTS.md": {
+      "exists": true,
+      "sha256": "6c0ea4e2fd66cf4fb9e22b74c7e586cb5b68340c3069bd60129277259c93f46b"
+    },
+    "CHARTER.md": {
+      "exists": true,
+      "sha256": "84c87250bced405042de9ebf1a060ea5c9e124c7ed36bab2cd829ada4779bd6a"
+    },
+    "CURRENT.md": {
+      "exists": true,
+      "sha256": "a699b32bede9e59bc9459daba600d473f85b5f82bfe137775d6aaffca91f0827"
+    },
+    "GOVERNANCE.md": {
+      "exists": true,
+      "sha256": "8302c9e1b1bac79409f490a73409913e5f110469726e7c187f18424f9bdaa1a7"
+    },
+    "PROJECT_MAP.md": {
+      "exists": true,
+      "sha256": "2ab5ae29a0e17dad297ea46ce2a8b6493c2a8faf7f07cdccfc2d22fb1da9ba41"
+    },
+    "README.md": {
+      "exists": true,
+      "sha256": "dfa40a4c0fec1fcaafc84bc6d51a03bb285139404d08ca468847d9277aee6552"
+    },
+    "artifacts/U1_R_UNIFIED/HANDOFF.md": {
+      "exists": true,
+      "sha256": "1f4fb87c288a45c1ab8a642ce70d6c10b077e31a96e00ea14bbccd9900c95c00"
+    }
+  },
+  "identities": {
+    "artifacts/D09_I08_ORIGIN144/unified/candidate/D04_MICROPROGRAM_CONTRACT.json": {
+      "actual": "10c07c4bf98bc32165f97db5b9d0e94d84ef0ee5fcda4a402f4812da34a12d4d",
+      "expected": "10c07c4bf98bc32165f97db5b9d0e94d84ef0ee5fcda4a402f4812da34a12d4d",
+      "match": true
+    },
+    "artifacts/U1_R_UNIFIED/unified_history_v2/construct_candidate.py": {
+      "actual": "efb026b1243a4d1f7cce26f98175497fb0cb1219b005b8800df16e97979c0a4d",
+      "expected": "efb026b1243a4d1f7cce26f98175497fb0cb1219b005b8800df16e97979c0a4d",
+      "match": true
+    },
+    "artifacts/U1_R_UNIFIED/unified_history_v2/construct_widechar.py": {
+      "actual": "0d28a8153a610fa95ce7e73d5228b6723f2ac86dfbc81d756076b2f0f942c0a5",
+      "expected": "0d28a8153a610fa95ce7e73d5228b6723f2ac86dfbc81d756076b2f0f942c0a5",
+      "match": true
+    },
+    "artifacts/U1_R_UNIFIED/unified_history_v2/run_uh2_validation_after_admission.py": {
+      "actual": "5d1ffe4dd76c40730e11492d767f3524697fb34425b44e6a0294cec76a53e84a",
+      "expected": "5d1ffe4dd76c40730e11492d767f3524697fb34425b44e6a0294cec76a53e84a",
+      "match": true
+    },
+    "artifacts/U1_R_UNIFIED/unified_history_v2/run_uh2_widechar_after_admission.py": {
+      "actual": "04378f85f1fe8c6b9f6df6a5adecc3fb2336e4b947fea83d338d2a0c32911070",
+      "expected": "04378f85f1fe8c6b9f6df6a5adecc3fb2336e4b947fea83d338d2a0c32911070",
+      "match": true
+    },
+    "artifacts/U1_R_UNIFIED/unified_history_v2/widechar_prereg.json": {
+      "actual": "8887fc4b9b095d9078340ce065587959acbdc4fdaedb03e2a1f8fcf3d3fb61ad",
+      "expected": "8887fc4b9b095d9078340ce065587959acbdc4fdaedb03e2a1f8fcf3d3fb61ad",
+      "match": true
+    },
+    "bases/U1-R/src/u1r/__init__.py": {
+      "actual": "c359377aab7371acfc99ce37dd5cdca28d90ddfbf7d38600a543c7679633b686",
+      "expected": "c359377aab7371acfc99ce37dd5cdca28d90ddfbf7d38600a543c7679633b686",
+      "match": true
+    },
+    "bases/U1-R/src/u1r/combination_v1.py": {
+      "actual": "6b4306a8b3297bad335e204a4c8f136bee9ee592dd06345f3fd7b542bfcfec18",
+      "expected": "6b4306a8b3297bad335e204a4c8f136bee9ee592dd06345f3fd7b542bfcfec18",
+      "match": true
+    },
+    "bases/U1-R/src/u1r/observe.py": {
+      "actual": "ff3adbdb87454ca6c39cc388e3f7b37060b46d4fd0b736d73531a17118d377f4",
+      "expected": "ff3adbdb87454ca6c39cc388e3f7b37060b46d4fd0b736d73531a17118d377f4",
+      "match": true
+    },
+    "bases/U1-R/src/u1r/physics.py": {
+      "actual": "2814b5ae1523ec64feb053beef6c67d6b6bf9040f8ecdeda04dab9e5d999c1ca",
+      "expected": "2814b5ae1523ec64feb053beef6c67d6b6bf9040f8ecdeda04dab9e5d999c1ca",
+      "match": true
+    },
+    "bases/U1-R/src/u1r/relations.py": {
+      "actual": "431f3f6e51f93496fbaab65633b286a5345ba695ee580feb408c70097df24eeb",
+      "expected": "431f3f6e51f93496fbaab65633b286a5345ba695ee580feb408c70097df24eeb",
+      "match": true
+    },
+    "bases/U1-R/src/u1r/resources.py": {
+      "actual": "64ea91b41d8c6b044f673a1301c47c1e373817f52363d9bd6e211f550929ce59",
+      "expected": "64ea91b41d8c6b044f673a1301c47c1e373817f52363d9bd6e211f550929ce59",
+      "match": true
+    },
+    "bases/U1-R/src/u1r/state.py": {
+      "actual": "aa20dec2b941997ad3fd67b4aa14b88fe9a32c3e08f2a459c3900dd8a221e1c9",
+      "expected": "aa20dec2b941997ad3fd67b4aa14b88fe9a32c3e08f2a459c3900dd8a221e1c9",
+      "match": true
+    },
+    "bases/U1-R/src/u1r/transition.py": {
+      "actual": "fde052e5802c4b6ae91d1b385fe8557b4ab693182412fafac5348d9cd0f28a05",
+      "expected": "fde052e5802c4b6ae91d1b385fe8557b4ab693182412fafac5348d9cd0f28a05",
+      "match": true
+    },
+    "bases/U1-R/src/u1r/unified_basis_v1.py": {
+      "actual": "6d29d53d905734f4f379a0689808b459194c6fc67f24e670eddce5088fb8d63c",
+      "expected": "6d29d53d905734f4f379a0689808b459194c6fc67f24e670eddce5088fb8d63c",
+      "match": true
+    },
+    "bases/U1-R/src/u1r/unified_history_v2.py": {
+      "actual": "1802885ae7852492173330d3d039b6ac8072274417b3a0c2356510bd50d5f9e3",
+      "expected": "1802885ae7852492173330d3d039b6ac8072274417b3a0c2356510bd50d5f9e3",
+      "match": true
+    },
+    "design/D04_SHA48_MICROPROGRAM.json": {
+      "actual": "bb536f149291990824f22defcac6333af5b151636073141d8ef1e3155037b27f",
+      "expected": "bb536f149291990824f22defcac6333af5b151636073141d8ef1e3155037b27f",
+      "match": true
+    }
+  },
+  "no_final_admission_issued": true,
+  "no_user_authorization_inferred": true,
+  "role": "D-authorized independent zero-transition verification",
+  "schema": "u1r-uh2-widechar-independent-recompute-v1",
+  "status": "PASS_INDEPENDENT_ZERO_TRANSITION_WIDECHAR_RECOMPUTE",
+  "zero_machine_transitions": true
+}

@@ -566,3 +566,7 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-24 A · Q-GAP13-5 宽字符UH-2新实验预注册（零转移）
 
 [裁决](../../decisions/A_UH2_WIDECHAR_EXPERIMENT_PREREG.md)、[预注册](../../artifacts/U1_R_UNIFIED/unified_history_v2/widechar_prereg.json)、[执行器](../../artifacts/U1_R_UNIFIED/unified_history_v2/run_uh2_widechar_after_admission.py)、[MAP](../../PROJECT_MAP.md)。沿用UH2源码，3 token ABSENT/A/明 固定unified；静态preview ABSENT无关系，A→ALLOC/LOAD/LOAD三提交改R0/CHILD/slot分配，明→ALLOC/WRITE两提交改CHILD/cell1/slot分配；预算6新额度；新D schema u1r-uh2-widechar-d-admission-v1/ADMIT_UH2_WIDECHAR_6、用户schema u1r-uh2-widechar-user-authorization-v1/6，runner绑定helper5d1ffe4d+O_EXCL/fsync claim；refusal/静态一致通过，零执行无claim；待新D/用户授权；不建UH3、旧预算禁重跑、不改冻结/旧入口/GRANT/旧证据；MAP无节点边变化，9b/10未通过。
+
+## 2026-12-24 A · Q-GAP13-5 宽字符AUD-411—415更正与独立复算归档
+
+[裁决](../../decisions/A_UH2_WIDECHAR_SURVEY_CORRECTION_AND_RECOMPUTE.md)、[复算摘要](../../science/Q-GAP13-5_UH2_CONTINUOUS/widechar_independent_recompute/SUMMARY.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/WIDECHAR_PREREG_AUDIT.md)、[MAP](../../PROJECT_MAP.md)。接受411-415；更正survey 20 Unicode scalars+ABSENT=21、仅预览选定三seed、不改绑定prereg/runner；完成D-UH2-WIDECHAR-ZERO-VERIFY-01独立隔离复算PASS：17身份/预注册字节一致/6预测COMMIT/历史差0,16,13/成本差276,278,280/无claim-result-凭证/零转移；下一步独立D正式6次准入+用户授权；不改冻结/旧入口/GRANT/旧证据；MAP无节点边变化，9b/10未通过。

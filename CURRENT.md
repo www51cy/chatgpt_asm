@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-24 A · Q-GAP13-5 AUD-348—353：继承性机器构造契约与状态保留。** [契约](decisions/A_INHERITED_CONSTRUCTION_NEXT_AUD348_353.md) · [代数状态](artifacts/U1_R_UNIFIED/common_basis_algebra/ALGEBRA_STATUS.json) · [MAP](PROJECT_MAP.md)。接受AUD348-353：原数学资产保持；AUD350不预设对象ID字段，仅要求读取/消费对象一致；AUD351容量有界但不预装历史保护功能，由固定物理决定保持/竞争/释放/覆盖，观察者只外部记录；AUD349/352接受缺陷≠修复机器。停止扩展局部代数解释器/接受报告；下一交付须为同U1-R工程版本化可执行源码+实际计算或具体数学反例，满足有限全量材料度量、rule=content无宿主F、历史消费同一前像对象、容量超限显式、完整依赖/资源闭合、旧F/历史证据编码边界、同配置预注册+独立D+用户授权。当前零机器转移，不建US2/US3/UB2/CB2、不补UR1/UH1、不改冻结/旧入口/GRANT/旧证据；MAP v0.5 DRAFT无节点边变化，阶段9b/10未通过。
+
+
 **2026-12-24 A · Q-GAP13-5 依赖—历史代数 Errata（AUD-340—347）与继承性构造要求。** [裁决](decisions/A_DEPENDENCY_HISTORY_AUD339_347_ERRATA_AND_NEXT.md) · [状态](artifacts/U1_R_UNIFIED/common_basis_algebra/ALGEBRA_STATUS.json) · [MAP](PROJECT_MAP.md)。接受AUD340/341有限数学结果，但新增errata AUD342历史消费/顺序反例（A后B[2,0,0,0] vs B后A[2,1,0,0]）、AUD343读取与删除历史对象身份不一致、AUD344固定4项截断无功能等价依据、AUD345历史为预置非内生、AUD346 F为宿主Python函数未材料化。停止扩展局部代数解释器；保留原计算/结果不改写，新增ALGEBRA_STATUS记录有限数学资产+缺陷。下一构造须从最小材料与U1-R真实资产生长：规则/输出由普通材料组合形成、历史对象身份精确消费、容量超限显式拒绝/可追踪、依赖覆盖历史读写消费、全量资源计费、旧证据明确映射；候选源码+同配置预注册后再D+用户授权。零机器转移，不改冻结/旧入口/GRANT/旧证据；MAP v0.5 DRAFT无节点边变化，阶段9b/10未通过。
 
 

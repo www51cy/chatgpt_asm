@@ -514,3 +514,7 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-24 A · Q-GAP13-5 依赖—历史代数Errata与继承性构造要求
 
 [裁决](../../decisions/A_DEPENDENCY_HISTORY_AUD339_347_ERRATA_AND_NEXT.md)、[状态](../../artifacts/U1_R_UNIFIED/common_basis_algebra/ALGEBRA_STATUS.json)、[MAP](../../PROJECT_MAP.md)。接受AUD340/341有限数学结果；记录AUD342历史条件/顺序反例、343消费对象身份错配、344四截断无依据、345历史预置非内生、346 F宿主函数未材料化；停止扩展局部抽象代数，原脚本/结果保留不改，新增状态记录。下一构造须从最小材料+U1-R资产生长并满足材料化规则/对象身份历史消费/显式容量超限/完整依赖与资源/旧证据映射；零机器转移，不改冻结/旧入口/GRANT/旧证据，阶段9b/10未通过。
+
+## 2026-12-24 A · Q-GAP13-5 AUD-348—353构造契约
+
+[契约](../../decisions/A_INHERITED_CONSTRUCTION_NEXT_AUD348_353.md)、[状态](../../artifacts/U1_R_UNIFIED/common_basis_algebra/ALGEBRA_STATUS.json)、[MAP](../../PROJECT_MAP.md)。接受348-353，原数学资产保持；不预设历史ID字段/历史保护功能，读取消费同一对象、容量显式、rule=content无宿主F；停止局部解释器扩展/接受报告，下一交付须为同U1-R版本化可执行源码+实际计算或具体反例，满足有限材料度量、消费身份、容量边界、完整依赖资源、旧证据编码、D+用户授权；零转移，不改冻结/旧入口/GRANT/旧证据，MAP无节点边变化，阶段9b/10未通过。

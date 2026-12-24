@@ -17,7 +17,7 @@ ROOT = HERE.parents[2]
 SRC = ROOT / "bases/U1-R/src/u1r"
 PREREG = HERE / "successor_lifecycle_prereg.json"
 CHECKPOINT = HERE / "small_validation_21_t5_final_checkpoint.json"
-EXPECTED_PREREG_SHA256 = "c6f725303cd8c275373a07fed74252806ce0fb06ba68f6a7107a86114af6669b"
+EXPECTED_PREREG_SHA256 = "1fceb025dc8deb18e378443ff4a769a96732297994e1668ae34f8c7f11c0ffe9"
 EXPECTED_CHECKPOINT_SHA256 = "a07d456afd481ca8e4d64e427a7baf6df43a204595565573c2589bcd4b519e11"
 EXPECTED_DIGEST = "c2705c20aedf76bfe22559d76f28bf687adbb63fc81d1eaa54a55d95a0f29340"
 CANDIDATE_SHA = "6b4306a8b3297bad335e204a4c8f136bee9ee592dd06345f3fd7b542bfcfec18"
@@ -73,19 +73,25 @@ def main():
         raise SystemExit("REFUSED: D admission and user authorization files required")
     d = json.loads(d_path.read_text())
     u = json.loads(u_path.read_text())
+    executor_sha = hashlib.sha256(pathlib.Path(__file__).read_bytes()).hexdigest()
     if (d.get("schema") != "u1r-clr1-lifecycle-d-admission-v1" or
             d.get("candidate_id") != "U1-R-CLR-1" or
             d.get("decision") != "ADMIT_LIFECYCLE_BOUNDARY_2" or
             d.get("prereg_sha256") != prereg_sha or
+            d.get("executor_sha256") != executor_sha or
             not re.fullmatch(r"[0-9a-f]{40}", str(d.get("d_audit_commit", ""))) or
-            "lifecycle" not in str(d.get("scope", "")).lower() or
-            "2" not in str(d.get("scope", ""))):
-        raise SystemExit("REFUSED: D admission does not bind lifecycle 2-call prereg")
+            not isinstance(d.get("scope"), str) or
+            "lifecycle" not in d["scope"].lower() or
+            "2" not in d["scope"]):
+        raise SystemExit("REFUSED: D admission does not bind lifecycle prereg/executor/budget")
     if (u.get("schema") != "u1r-clr1-lifecycle-user-authorization-v1" or
             u.get("authorized") is not True or
-            "lifecycle" not in str(u.get("scope", "")).lower() or
-            "2" not in str(u.get("scope", ""))):
-        raise SystemExit("REFUSED: explicit lifecycle user authorization missing")
+            u.get("prereg_sha256") != prereg_sha or
+            u.get("budget_calls") != 2 or
+            not isinstance(u.get("scope"), str) or
+            "lifecycle" not in u["scope"].lower() or
+            "2" not in u["scope"]):
+        raise SystemExit("REFUSED: explicit lifecycle prereg/2-call user authorization missing")
 
     sys.path.insert(0, str(ROOT / "bases/U1-R/src"))
     import u1r
@@ -98,6 +104,7 @@ def main():
         "candidate_source_sha256": CANDIDATE_SHA,
         "prereg_sha256": prereg_sha,
         "checkpoint_sha256": EXPECTED_CHECKPOINT_SHA256,
+        "executor_sha256": executor_sha,
         "state": "FAILED",
         "executed": False,
         "boundary": prereg["scientific_boundary"],

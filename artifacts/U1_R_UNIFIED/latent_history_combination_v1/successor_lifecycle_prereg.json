@@ -10,7 +10,22 @@
     "admission_schema": "u1r-clr1-lifecycle-d-admission-v1",
     "budget": 2,
     "path": "artifacts/U1_R_UNIFIED/latent_history_combination_v1/run_successor_lifecycle_after_admission.py",
-    "required_user_scope": "T5 successor lifecycle boundary 2 transitions",
+    "required_d_admission_fields": [
+      "schema",
+      "candidate_id",
+      "decision",
+      "prereg_sha256",
+      "executor_sha256",
+      "d_audit_commit",
+      "scope"
+    ],
+    "required_user_fields": [
+      "schema",
+      "authorized",
+      "scope",
+      "prereg_sha256",
+      "budget_calls"
+    ],
     "user_authorization_schema": "u1r-clr1-lifecycle-user-authorization-v1"
   },
   "expected_static": {

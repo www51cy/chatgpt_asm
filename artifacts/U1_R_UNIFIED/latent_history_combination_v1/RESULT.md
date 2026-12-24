@@ -116,3 +116,10 @@
 
 - 生命周期预注册 v2（SHA `c6f72530…`）明确 legacy 对照为 `candidate_checkpoint.inner` 完整 `HistoryWorld` 投影（全 base/history/profile/tick/tape/cursor/credit 保持；相同状态不同物理规律对照，非legacy自然连续历史）；精确执行器 `run_successor_lifecycle_after_admission.py` 已交付/编译，硬绑定 prereg/checkpoint/源/ROM 与 D/用户准入字段，固定2次调用断言，未执行。
 - T8 runner（SHA `aa1d3138…`）按 AUD-189—193 修正：D准入绑定执行器SHA与`ADMIT_T8_OLD_F_25880`、用户授权绑定T8及`budget_calls=25880`、重放completed先于摘要比对、投影摘要改名`old_domain_state_digest`、结果显式`old_f_functional_preservation_verdict=NOT_DETERMINED_BY_THIS_FIXED_SCREENING`；25,880预算不变，未执行。
+
+## 10. AUD-194—196 修复与生命周期2次实际结果（52b11ec…）
+
+- 修复T8 runner未定义`executor_sha`/旧准入未落地：当前执行器SHA `f167d51b…`；D/user新schema+executor/prereg/budget绑定；旧schema/错误executor入口拒绝exit1；T8 25,880未执行。
+- 修复生命周期runner绑定executor SHA与用户prereg/budget2；预注册v2新SHA `1fceb025…`，runner SHA `8f53b7e4…`；错误executor拒绝exit1。
+- 归档D/用户凭证后实际执行2次转移：`PASS_LIFECYCLE_BOUNDARY_2`，结果JSON SHA `79509a7333221ce6d9e9376adfefb5902a54654eee55367ad3c37da00bf3f54b`。实测tick40001 token ABSENT、cursor→3、age_releases[0]、offered/accepted空、status COMMIT、三槽free E[1,1,0]、A.cell0=3、候选cost18136/credit35112、legacy17860/35388、history_after=X free rows。
+- 候选完整终态digest `52b11ec88c5398610f0db1dbcd0c4bfa00b3e06335467b7b3b6983903f31de8b`；完整检查点 `successor_lifecycle_final_checkpoint.json` SHA `5823145b…`。仅确认该夹具直接续算寿命边界阴性，不外推所有产物或开放进化。

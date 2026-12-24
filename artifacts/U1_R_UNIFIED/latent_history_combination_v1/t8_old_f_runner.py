@@ -143,17 +143,23 @@ def main():
     prereg_sha = hashlib.sha256(
         (pathlib.Path(__file__).parent / "exact_validation_prereg.json").read_bytes()
     ).hexdigest()
-    if (d.get("schema") != "u1r-clr1-exact-d-admission-v3" or
+    executor_sha = hashlib.sha256(pathlib.Path(__file__).read_bytes()).hexdigest()
+    if (d.get("schema") != "u1r-clr1-t8-d-admission-v1" or
             d.get("candidate_id") != "U1-R-CLR-1" or
-            d.get("decision") != "ADMIT_T8_OLD_F_EXECUTION" or
+            d.get("decision") != "ADMIT_T8_OLD_F_25880" or
             d.get("prereg_sha256") != prereg_sha or
+            d.get("executor_sha256") != executor_sha or
             not re.fullmatch(r"[0-9a-f]{40}", str(d.get("d_audit_commit", ""))) or
-            "T8" not in str(d.get("scope", ""))):
-        raise SystemExit("REFUSED: D admission does not bind this T8 prereg")
-    if (u.get("schema") != "u1r-clr1-user-authorization-v1" or
+            "T8" not in str(d.get("scope", "")) or
+            "25880" not in str(d.get("scope", ""))):
+        raise SystemExit("REFUSED: D admission does not bind T8 prereg/executor/budget")
+    if (u.get("schema") != "u1r-clr1-t8-user-authorization-v1" or
             u.get("authorized") is not True or
-            "CLR-1" not in str(u.get("scope", ""))):
-        raise SystemExit("REFUSED: explicit user authorization missing")
+            u.get("budget_calls") != 25880 or
+            u.get("prereg_sha256") != prereg_sha or
+            "T8" not in str(u.get("scope", "")) or
+            "25880" not in str(u.get("scope", ""))):
+        raise SystemExit("REFUSED: explicit T8/25880 user authorization missing")
 
     sys.path.insert(0, str(ROOT / "bases/U1-R/src"))
     import u1r

@@ -1,0 +1,17 @@
+{
+  "schema": "u1r-clr1-lifecycle-d-admission-v1",
+  "candidate_id": "U1-R-CLR-1",
+  "decision": "ADMIT_LIFECYCLE_BOUNDARY_2",
+  "prereg_sha256": "1fceb025dc8deb18e378443ff4a769a96732297994e1668ae34f8c7f11c0ffe9",
+  "executor_sha256": "8f53b7e4bf016697344be88ed5e25b89cf419ee9a7f9d704ddbd28bc2d58060d",
+  "d_audit_commit": "5dd9e534965444973b2049e9b30a333382fd6007",
+  "scope": "CLR-1 T5 successor lifecycle boundary 2 transitions (limited acceptance after AUD-196 binding fix)",
+  "provenance": "Independent external audit supplied by the user: lifecycle science admission PASS, execution admission LIMITED ACCEPTANCE pending formal executor/prereg/budget credential binding (AUD-196). Transcribed by A after binding fixes as repository execution credential; not a cryptographic signature.",
+  "conditions": [
+    "Bind exact lifecycle prereg SHA and fixed executor SHA",
+    "Exact budget 2 calls: one candidate step_latent and one legacy u1r.step on the inner complete HistoryWorld projection",
+    "No modification of archived T5 checkpoint BORN/TTL/tape/program material",
+    "Keep FAILED partial evidence on mismatch"
+  ],
+  "execution_authorized": true
+}

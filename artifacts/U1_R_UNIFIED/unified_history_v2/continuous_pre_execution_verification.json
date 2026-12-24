@@ -1,0 +1,165 @@
+{
+  "boundaries": [
+    "Zero machine transitions; no independent D admission or user authorization for continuous experiment yet.",
+    "Static predictions and seed diff verified by A, not independent runtime results.",
+    "No wide-character input; local internal-cell causal experiment only; not common base Phi or natural formation proof."
+  ],
+  "budget_calls": 8,
+  "claim_file_present": false,
+  "construct_regeneration_byte_identical": true,
+  "continuous_d_admission_files_present": [],
+  "continuous_user_authorization_files_present": [],
+  "identities": {
+    "base_runner_sha256": "5d1ffe4dd76c40730e11492d767f3524697fb34425b44e6a0294cec76a53e84a",
+    "candidate_source_sha256": "1802885ae7852492173330d3d039b6ac8072274417b3a0c2356510bd50d5f9e3",
+    "construct_continuous_sha256": "e40f0f53b99ea1111320aa48378ca8ba54b18335449478c3a96f77caaee2a46e",
+    "continuous_prereg_sha256": "8af5928e0224cc18b5f35378a014dba5b4d5b02dea0acf7366a1e8cb313cdfef",
+    "continuous_runner_sha256": "f8b9e6483babec64f5c4760fef9f137abf5eabf30cdbf998b577595d360e4bc1",
+    "dependency_source_sha256": {
+      "combination_v1.py": "6b4306a8b3297bad335e204a4c8f136bee9ee592dd06345f3fd7b542bfcfec18",
+      "unified_basis_v1.py": "6d29d53d905734f4f379a0689808b459194c6fc67f24e670eddce5088fb8d63c"
+    },
+    "fixed_rom_sha256": {
+      "artifacts/D09_I08_ORIGIN144/unified/candidate/D04_MICROPROGRAM_CONTRACT.json": "10c07c4bf98bc32165f97db5b9d0e94d84ef0ee5fcda4a402f4812da34a12d4d",
+      "design/D04_SHA48_MICROPROGRAM.json": "bb536f149291990824f22defcac6333af5b151636073141d8ef1e3155037b27f"
+    },
+    "frozen_source_sha256": {
+      "__init__.py": "c359377aab7371acfc99ce37dd5cdca28d90ddfbf7d38600a543c7679633b686",
+      "observe.py": "ff3adbdb87454ca6c39cc388e3f7b37060b46d4fd0b736d73531a17118d377f4",
+      "physics.py": "2814b5ae1523ec64feb053beef6c67d6b6bf9040f8ecdeda04dab9e5d999c1ca",
+      "relations.py": "431f3f6e51f93496fbaab65633b286a5345ba695ee580feb408c70097df24eeb",
+      "resources.py": "64ea91b41d8c6b044f673a1301c47c1e373817f52363d9bd6e211f550929ce59",
+      "state.py": "aa20dec2b941997ad3fd67b4aa14b88fe9a32c3e08f2a459c3900dd8a221e1c9",
+      "transition.py": "fde052e5802c4b6ae91d1b385fe8557b4ab693182412fafac5348d9cd0f28a05"
+    }
+  },
+  "manifest_ok": true,
+  "predictions": {
+    "S_endogenous_cond_chain": {
+      "candidate": [
+        {
+          "charged_cost": 40709,
+          "committed_count": 1,
+          "credit_after": 12539,
+          "relation_changes": [
+            [
+              [
+                0,
+                11
+              ],
+              0,
+              2
+            ]
+          ],
+          "status": "COMMIT",
+          "step": 1
+        },
+        {
+          "charged_cost": 40717,
+          "committed_count": 3,
+          "credit_after": 12531,
+          "relation_changes": [
+            [
+              [
+                0,
+                12
+              ],
+              0,
+              2
+            ]
+          ],
+          "status": "COMMIT",
+          "step": 2
+        }
+      ],
+      "legacy": [
+        {
+          "charged_cost": 40421,
+          "committed_count": 1,
+          "credit_after": 12827,
+          "relation_changes": [
+            [
+              [
+                0,
+                11
+              ],
+              0,
+              2
+            ]
+          ],
+          "status": "COMMIT",
+          "step": 1
+        },
+        {
+          "charged_cost": 40421,
+          "committed_count": 1,
+          "credit_after": 12827,
+          "relation_changes": [],
+          "status": "COMMIT",
+          "step": 2
+        }
+      ]
+    },
+    "S_endogenous_no_table_write": {
+      "candidate": [
+        {
+          "charged_cost": 40709,
+          "committed_count": 1,
+          "credit_after": 12539,
+          "relation_changes": [],
+          "status": "COMMIT",
+          "step": 1
+        },
+        {
+          "charged_cost": 40709,
+          "committed_count": 0,
+          "credit_after": 12539,
+          "relation_changes": [],
+          "status": "COMMIT",
+          "step": 2
+        }
+      ],
+      "legacy": [
+        {
+          "charged_cost": 40421,
+          "committed_count": 1,
+          "credit_after": 12827,
+          "relation_changes": [],
+          "status": "COMMIT",
+          "step": 1
+        },
+        {
+          "charged_cost": 40421,
+          "committed_count": 0,
+          "credit_after": 12827,
+          "relation_changes": [],
+          "status": "COMMIT",
+          "step": 2
+        }
+      ]
+    }
+  },
+  "result_file_present": false,
+  "schema": "u1r-uh2-continuous-pre-execution-verification-v1",
+  "seed_diffs": {
+    "history_rows": [
+      [
+        2,
+        4,
+        2,
+        0
+      ]
+    ],
+    "logical_note": "single logical variable C.R0; two synchronized storage positions rows[2][4] and history_rows[2][4]",
+    "rows": [
+      [
+        2,
+        4,
+        2,
+        0
+      ]
+    ]
+  },
+  "status": "PRE_EXECUTION_VERIFIED_ZERO_TRANSITION_AWAITING_INDEPENDENT_D_AND_USER",
+  "zero_machine_transitions": true
+}

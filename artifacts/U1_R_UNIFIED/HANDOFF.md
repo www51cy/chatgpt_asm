@@ -542,3 +542,7 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-24 A · Q-GAP13-5 连续实验AUD-384—387收口（零执行）
 
 [裁决](../../decisions/A_UH2_CONTINUOUS_AUD384_387_FIXES.md)、[执行器](../../artifacts/U1_R_UNIFIED/unified_history_v2/run_uh2_continuous_after_admission.py)、[预注册](../../artifacts/U1_R_UNIFIED/unified_history_v2/continuous_prereg.json)、[MAP](../../PROJECT_MAP.md)。claim dict补base_runner_sha256；注释C.R0=0同步修正；helperSHA绑定保留；无宽字符仅局部内部因果边界。prereg SHA8af5928e未变，新runner f8b9e648；静态一致/refusal通过零claim；待新D绑定runner+prereg与用户新8次授权；不重跑前8、不改冻结/旧入口/GRANT/旧证据；MAP无节点边变化，9b/10未通过。
+
+## 2026-12-24 A · Q-GAP13-5 连续实验零转移全量复核（AUD-388—391）
+
+[裁决](../../decisions/A_UH2_CONTINUOUS_PRE_EXECUTION_VERIFIED.md)、[复核JSON](../../artifacts/U1_R_UNIFIED/unified_history_v2/continuous_pre_execution_verification.json)、[执行器](../../artifacts/U1_R_UNIFIED/unified_history_v2/run_uh2_continuous_after_admission.py)、[MAP](../../PROJECT_MAP.md)。构造重生成prereg字节同SHA8af5928e；全部哈希/清单/seed单逻辑变量双位置差异/8预测静态/无claim-result-连续凭证验证通过；零转移。待独立D绑定prereg+runner f8b9e648准入+用户新8次授权；无宽字符局部因果边界；不重跑前8、不建UH3/US2、不改冻结/旧入口/GRANT/旧证据；MAP无节点边变化，9b/10未通过。

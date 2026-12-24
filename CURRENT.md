@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-24 A · Q-GAP13-5 连续实验AUD-379—383绑定修复与单逻辑对照口径（零执行待新D/用户）。** [裁决](decisions/A_UH2_CONTINUOUS_AUD379_383_BINDINGS.md) · [连续预注册](artifacts/U1_R_UNIFIED/unified_history_v2/continuous_prereg.json) · [连续执行器](artifacts/U1_R_UNIFIED/unified_history_v2/run_uh2_continuous_after_admission.py) · [MAP](PROJECT_MAP.md)。补齐AUD381动态helper依赖绑定：runner硬编码并预检旧`run_uh2_validation_after_admission.py` SHA `5d1ffe4d…`，claim/结果同时记录base_runner_sha256；AUD383文字统一为cell2(slot2 for{1,2})→cell3链，数组断言本就一致；AUD380明确主/对照唯一逻辑供值变量C.R0(2 vs0)，rows与history_rows中C.R0同步变化（两个存储位置同步，非单个完整状态槽）。新continuous_prereg SHA8af5928e…（源码1802885a与预算8不变），新runner SHA d7f4b569…；py_compile、helper哈希和8预测一致性通过，usage refusal exit1且不产生claim文件，零执行、无D/user凭证。AUD382本地O_EXCL/fsync防重限制保留，未声称跨宿主/强中断事务恢复。下一步独立D绑定新prereg/runner准入+用户新8次授权后一次执行；不改冻结/旧入口/GRANT/旧证据；MAP无节点边变化，9b/10未通过。
+
+
 **2026-12-24 A · Q-GAP13-5 连续内生因果实验：UH-2原源码+单字段对照预注册（零转移待新D/用户）。** [裁决](decisions/A_UH2_CONTINUOUS_ENDOGENOUS_EXPERIMENT.md) · [连续预注册](artifacts/U1_R_UNIFIED/unified_history_v2/continuous_prereg.json) · [连续执行器](artifacts/U1_R_UNIFIED/unified_history_v2/run_uh2_continuous_after_admission.py) · [MAP](PROJECT_MAP.md)。UH-2前8次实验LIMITED ACCEPTANCE结项不重跑、不建UH3；直接交付连续实验源码而非契约：不改UH-2源码(SHA1802885a)，新增continuous_prereg.json(SHA af747095…)和run_uh2_continuous_after_admission.py(SHA30ed6537…)。主种子机器第1拍普通写C把表窗A.cell2从0→2（window0仍op7非规则），第2拍由机器产生历史delta(0,11):0→2激活A/B冲突{1,2}经slot2=cell2解为2写A.cell3 0→2（候选committed3）；冻结对照不激活A/B cell3不变。严格单字段对照仅改C.R0(2→0)：第1拍仍激活但写同值无变化，第2拍无历史delta不激活、cell3保持0；全部固定unified。预算8（2种子×2步×2臂）区别于已耗前8；runner内建O_EXCL+fsync持久一次性claim防重跑，D schema u1r-uh2-continuous-d-admission-v1/ADMIT_UH2_CONTINUOUS_8、用户schema u1r-uh2-continuous-user-authorization-v1；usage refusal/静态一致性通过，未执行无凭证。下一步独立D新准入+用户授权后8次一次；不改冻结/旧入口/GRANT/旧证据；MAP无节点边变化，9b/10未通过。
 
 

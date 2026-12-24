@@ -4,7 +4,9 @@ if not __debug__: raise RuntimeError('assertions required')
 import hashlib,importlib.util,json,os,pathlib,re,sys,time
 HERE=pathlib.Path(__file__).resolve().parent; ROOT=HERE.parents[2]; SRC=ROOT/'bases/U1-R/src/u1r'
 PREREG=HERE/'continuous_prereg.json'
-EXPECTED_PREREG_SHA256='af747095c5259412d98792e9da3a0f416ad5196dbcc3de5e3a79ad2fa744a2e0'
+EXPECTED_PREREG_SHA256='8af5928e0224cc18b5f35378a014dba5b4d5b02dea0acf7366a1e8cb313cdfef'
+BASE_RUNNER_PATH='run_uh2_validation_after_admission.py'
+BASE_RUNNER_SHA256='5d1ffe4dd76c40730e11492d767f3524697fb34425b44e6a0294cec76a53e84a'
 EXPECTED_SOURCE_SHA='1802885ae7852492173330d3d039b6ac8072274417b3a0c2356510bd50d5f9e3'
 CLAIM=HERE/'UH2_CONTINUOUS_ONE_SHOT_CLAIM.json'
 FROZEN={'__init__.py':'c359377aab7371acfc99ce37dd5cdca28d90ddfbf7d38600a543c7679633b686','state.py':'aa20dec2b941997ad3fd67b4aa14b88fe9a32c3e08f2a459c3900dd8a221e1c9','physics.py':'2814b5ae1523ec64feb053beef6c67d6b6bf9040f8ecdeda04dab9e5d999c1ca','relations.py':'431f3f6e51f93496fbaab65633b286a5345ba695ee580feb408c70097df24eeb','resources.py':'64ea91b41d8c6b044f673a1301c47c1e373817f52363d9bd6e211f550929ce59','transition.py':'fde052e5802c4b6ae91d1b385fe8557b4ab693182412fafac5348d9cd0f28a05','observe.py':'ff3adbdb87454ca6c39cc388e3f7b37060b46d4fd0b736d73531a17118d377f4'}
@@ -20,7 +22,11 @@ def main():
     out_path=pathlib.Path(sys.argv[1]); d_path=pathlib.Path(sys.argv[4]); u_path=pathlib.Path(sys.argv[6])
     raw=PREREG.read_bytes(); prereg_sha=hashlib.sha256(raw).hexdigest()
     if prereg_sha!=EXPECTED_PREREG_SHA256: raise SystemExit('REFUSED: continuous prereg SHA mismatch')
-    d=json.loads(raw); rbase=loadmod('uh2r_base',HERE/'run_uh2_validation_after_admission.py')
+    d=json.loads(raw)
+    base_runner=HERE/BASE_RUNNER_PATH
+    if not base_runner.is_file() or hashlib.sha256(base_runner.read_bytes()).hexdigest()!=BASE_RUNNER_SHA256:
+        raise SystemExit('REFUSED: bound base summary runner SHA mismatch')
+    rbase=loadmod('uh2r_base',base_runner)
     eq(d['schema'],'u1r-uh2-continuous-endogenous-prereg-v1','schema')
     eq(d['candidate_source']['sha256'],EXPECTED_SOURCE_SHA,'source')
     eq(d['fixed_budget_calls'],8,'budget'); eq(d['candidate_transition_calls_executed'],0,'zero_calls')
@@ -60,7 +66,7 @@ def main():
     import u1r
     from u1r import state as st, unified_history_v2 as uh
     progress={'attempted':0,'completed':0}
-    out={'schema':'u1r-uh2-continuous-validation-result-v1','candidate_source_sha256':EXPECTED_SOURCE_SHA,'prereg_sha256':prereg_sha,'executor_sha256':executor_sha,'one_shot_claim_sha256':hashlib.sha256(CLAIM.read_bytes()).hexdigest(),'state':'FAILED','executed':False,'events':{}}
+    out={'schema':'u1r-uh2-continuous-validation-result-v1','candidate_source_sha256':EXPECTED_SOURCE_SHA,'prereg_sha256':prereg_sha,'executor_sha256':executor_sha,'base_runner_sha256':BASE_RUNNER_SHA256,'one_shot_claim_sha256':hashlib.sha256(CLAIM.read_bytes()).hexdigest(),'state':'FAILED','executed':False,'events':{}}
     def build(sid,arm):
         s=d['seeds'][sid]; rows=tuple(tuple(r) for r in s['rows']); hist=tuple(tuple(r) for r in s['history_rows'])
         b=st.World('unified',rows,0,tuple(s['tape']),0,0); hw=st.HistoryWorld(b,hist)

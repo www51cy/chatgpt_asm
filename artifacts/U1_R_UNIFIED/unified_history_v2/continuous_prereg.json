@@ -11,7 +11,7 @@
     "sha256": "1802885ae7852492173330d3d039b6ac8072274417b3a0c2356510bd50d5f9e3"
   },
   "candidate_transition_calls_executed": 0,
-  "claim": "Tests whether an ordinary step-1 machine write to a table window produces an endogenous history delta that activates the step-2 material conflict and changes A.cell1, versus a single-field C.R0 control. Not strict universal functional-consumption or common-base Phi proof.",
+  "claim": "Tests whether an ordinary step-1 machine write to a table window produces an endogenous history delta that activates the step-2 material conflict and changes A.cell3, versus a single logical variable C.R0 control (current and history_rows C.R0 synchronized). Not strict universal functional-consumption or common-base Phi proof.",
   "dependency_source_sha256": {
     "combination_v1.py": "6b4306a8b3297bad335e204a4c8f136bee9ee592dd06345f3fd7b542bfcfec18",
     "unified_basis_v1.py": "6d29d53d905734f4f379a0689808b459194c6fc67f24e670eddce5088fb8d63c"
@@ -703,7 +703,7 @@
     },
     "S_endogenous_no_table_write": {
       "candidate_world_digest": "6558518ad2fa0a0e86ee545b555b3281d96c55cf7fc832dd299ed45199647671",
-      "control_note": "matched single-field control C.R0=0: writes same value 0, no table history delta",
+      "control_note": "matched single logical variable control C.R0=0 (both current and history_rows C.R0 synchronized from same base+intervention): writes same value 0, no table history delta",
       "credit": 0,
       "cursor": 0,
       "history_rows": [

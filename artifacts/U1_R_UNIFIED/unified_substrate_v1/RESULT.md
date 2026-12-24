@@ -61,3 +61,9 @@
 - 历史环境阻塞状态 [US1_EXECUTION_STATUS.json](US1_EXECUTION_STATUS.json)（SHA `27a7282b…`，0/14，提交`f22140b9`）保持不可改；本地完整依赖恢复后按one-shot授权调用执行器**恰一次**，结果 [validation_14_result.json](validation_14_result.json) SHA256 `cec11080eb1fb34018c5c7f411a934ccafefe26e0e7927e4c80e51ab15775d94`，`state=PASS_US1_VALIDATION_14`、`executed=true`、`total_calls=14`、`calls_attempted=14`，10项checks全true；实际事件14/14 COMMIT、14不同after身份。最终状态 [US1_EXECUTION_FINAL_STATUS.json](US1_EXECUTION_FINAL_STATUS.json) 记录one-shot已消耗、无重跑。
 - 实际结果：`S_recombine_both`候选 step1 B/C均`kind=WRITE`两关系写A.cell0 `2→0`、A.cell3 `0→1`（cost40412/credit12836）；step2 A内容窗口0新WRITE规则与B/C共3个`WRITE`关系，A规则新依赖`read_keys=[(0,1),(0,2),(0,4),(0,9..12),(0,15)]`、trigger_causes `(0,9):2→0`与`(0,12):0→1`，写A.cell6 `0→2`（cost40421/credit12827）。legacy compat step1同两变化(cost31196)，step2不扫描内容规则，仅2个WRITE关系且无材料变化，A.cell6保持0。`onlyB`/`onlyC`两臂均无新规则、cell6=0；`no_conflict`候选与legacy均写A.cell2 `0→2`，成本27085 vs 17869。
 - 定位边界：本轮实际验证的是**既有冻结unified物理的联合规则形成/重组能力**与compat对照；US-1与冻结unified投影等价，非新基础物理；不继承/证明CLR-1/CB-1/UB-1能力，不证旧F完整域、D04完整成本、长期保持/重组/递归或自然形成；固定14次协议支线任务结项，不重跑/不扩预算/不建US-2/US-3/UB-2/CB-2、不重跑UB-1/T8、不改冻结基座/旧入口/GRANT/旧证据。后续独立事后D审计待；之后结束US-1验证支线，将联合规则形成证据用于真正的基础组合结构综合。
+
+## 8. 事后独立审计（AUD-281—287）接受与综合III
+
+- 接受事后独立审计LIMITED ACCEPTANCE：AUD-281事件/身份/版本保持PASS；AUD-282固定工程前像内联合规则形成及后继真实加工有限PASS；AUD-283有限功能互补接受（保留非严格单变量隔离）；AUD-284 unified与compat能力差异有限PASS（支持规则不必固定在隔离区域，但不证四格/opcode/全窗扫描最优）；AUD-285有界资源PASS；AUD-286治理PASS；AUD-287同一物理共同成立/自然/递归仍OPEN。
+- 独立成本复核：14事件候选总成本269,518、legacy总成本204,997、差额64,521；审计文字legacy 205,097为算术笔误，不改变差额和结论。
+- US-1验证支线LIMITED ACCEPTANCE结项，不重跑/不扩预算/不建US-2/US-3。综合III工作假设H-U与构造约束见[A裁决](../../../decisions/A_US1_POST_AUDIT_281_287_AND_SYNTHESIS_III.md)：以单一有限材料—规则改写结构统一承载材料/规则/条件/贡献/历史，条件/触发/输出依赖可分离不必相同，有效历史按未来行为等价，组合/条件/规则再入同一匹配改写，资源按实际匹配改写计费，旧能力须显式编码映射；下一实质成果须为统一候选可执行构造或具体数学反证。

@@ -494,3 +494,7 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-24 A · Q-GAP13-5 UH-1统一历史/条件/材料律候选（零转移）
 
 [裁决](../../decisions/A_UH1_UNIFIED_LINEAGE_CONSTRUCTION.md)、[源码](../../bases/U1-R/src/u1r/unified_history_v1.py)、[预注册](../../artifacts/U1_R_UNIFIED/unified_history_v1/candidate_prereg.json)、[结果](../../artifacts/U1_R_UNIFIED/unified_history_v1/RESULT.md)、[MAP](../../PROJECT_MAP.md)。从U1-Rlineage不建新解释器：新候选UH-1在同一状态转移组合unified材料规则窗+潜伏历史保留/读清除+材料表条件组合；源码SHA18453890/prereg471dd943/预算5，3种子5步静态预检（latent保留[[1,9]]；table链1→2及普通写表变下拍；rule链两写成新规则并写cell6 0→2）；未调用step_uh1、零执行、无D/user凭证。修正UR1表述：零执行，仅源码/静态分析；UR1 RESULT顶部WITHDRAWN。边界：整合原型非统一基础物理完成，旧F/自然/递归未证；下一步独立D审查并决定补5次门控执行器/准入；不补UR1、不建US2/US3/UB2/CB2、不重跑旧实验/T8、不改冻结/旧入口/GRANT/旧证据；MAP无节点边变化，阶段9b/10未通过。
+
+## 2026-12-24 A · Q-GAP13-5 UH-1 AUD-309—317暂停与共同基础因果Φ
+
+[裁决](../../decisions/A_UH1_AUD309_317_COMMON_BASE_REQUIREMENT.md)、[UH-1结果](../../artifacts/U1_R_UNIFIED/unified_history_v1/RESULT.md)、[状态](../../artifacts/U1_R_UNIFIED/unified_history_v1/UH1_RESEARCH_STATUS.json)、[MAP](../../PROJECT_MAP.md)。接受LIMITED ACCEPTANCE，撤回5次（0/5无D/用户授权/执行），不靠改Unified+补runner结项；源码/预注册保留为整合原型负资产。AUD310混用profile阻断；311历史无后继消费；312表/规则分开验；313表条件不入原生触发/清除；314set压缩无等价；315三机制整合非共同Φ；316拒绝成本未闭合；317 source_seed误写无runner。下一构造须同固定Φ、一次加工结果同时作后继条件/有效历史(反事实)/新规则r_new∈Q\R0且后继实际用，资源闭合；零执行，不建US2/US3/UB2/CB2、不补UR1、不改冻结/旧入口/GRANT/旧证据；MAP无节点边变化，阶段9b/10未通过。

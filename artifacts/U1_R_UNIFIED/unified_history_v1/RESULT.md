@@ -24,3 +24,9 @@
 
 - UH-1是统一lineage整合原型，不是统一基础物理完成；它组合既有已验证历史/表/材料规则律，未证明所有现象可由单一更基础律推导；固定四格/92格/control scaffold与成本抽象仍是接口边界；不继承旧F完整域、不证自然/递归。
 - 本轮无独立D准入/用户授权；不得执行。下一步应独立D审查源码/预注册并决定是否补充固定5次门控执行器及准入；不修补UR1、不建US-2/US-3/UB-2/CB-2、不重跑已结项实验/T8、不改冻结基座/旧入口/GRANT/旧证据。
+
+## 4. AUD-309—317 处置：暂停5次执行与共同基础因果要求
+
+- 接受审计LIMITED ACCEPTANCE，撤回固定5次请求（0/5，无D准入/用户授权/执行），不通过“改全部种子为Unified+补runner”结项；源码/预注册保持为整合原型负资产，新增 [UH1_RESEARCH_STATUS.json](UH1_RESEARCH_STATUS.json) HELD_PENDING_COMMON_BASE_CAUSALITY。
+- 已确认阻断/边界：AUD310种子混用compat/unified；AUD311历史仅保留无后继功能消费；AUD312材料表/规则形成分别验证无交互；AUD313表条件在eligible后读取不在原生触发/历史清除依赖；AUD314集合压缩来源/顺序/重数无等价证明；AUD315三机制整合非共同基础Φ；AUD316拒绝路径成本口径未闭合；AUD317 source_seed追溯误写且runner未建。
+- 下一实质目标：同一固定物理Φ下，一次普通加工结果同时成为后继组合条件、有效历史（反事实删除改变后继）与新有效规则r_new∈Q\R0并实际参与后继加工；详见[A裁决](../../../decisions/A_UH1_AUD309_317_COMMON_BASE_REQUIREMENT.md)。不建US2/US3/UB2/CB2、不补UR1、不改冻结/旧入口/GRANT/旧证据。

@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-24 A · Q-GAP13-5 UH-1审计AUD-309—317：暂停5次执行、共同基础因果Φ约束。** [裁决](decisions/A_UH1_AUD309_317_COMMON_BASE_REQUIREMENT.md) · [UH-1结果](artifacts/U1_R_UNIFIED/unified_history_v1/RESULT.md) · [状态](artifacts/U1_R_UNIFIED/unified_history_v1/UH1_RESEARCH_STATUS.json) · [MAP](PROJECT_MAP.md)。接受AUD309-317 LIMITED ACCEPTANCE，撤回5次请求（0/5未执行），不靠全改Unified+补runner结项；源码18453890/prereg471dd943保留为整合原型负资产。确认AUD310种子混用compat/unified阻断统一验收；AUD311历史保持无后继功能消费；AUD312表组合/规则形成分别验证；AUD313表条件在eligible后读取不入原生触发/历史清除；AUD314集合压缩无等价证明；AUD315三机制整合≠共同基础Φ；AUD316拒绝成本未闭合；AUD317 source_seed误写/无runner。下一实质目标：同一固定物理Φ下，一次普通加工结果同时成为后继组合条件、有效历史（反事实影响后继）与新规则r_new∈Q\R0并后继实际使用；§58五问见裁决。零执行，不建US2/US3/UB2/CB2、不补UR1、不重跑已结项/T8、不改冻结/旧入口/GRANT/旧证据；MAP v0.5 DRAFT snapshot=f232d1f0无节点边变化，S01 IN_PROGRESS、GAP13/U10 OPEN，阶段9b/10未通过。
+
+
 **2026-12-24 A · Q-GAP13-5 UH-1统一历史/条件/材料律候选构造（零转移待独立D）。** [裁决](decisions/A_UH1_UNIFIED_LINEAGE_CONSTRUCTION.md) · [源码](bases/U1-R/src/u1r/unified_history_v1.py) · [预注册](artifacts/U1_R_UNIFIED/unified_history_v1/candidate_prereg.json) · [结果](artifacts/U1_R_UNIFIED/unified_history_v1/RESULT.md) · [MAP](PROJECT_MAP.md)。按AUD304-308从U1-Rlineage生长：新版本化候选UH-1（源码SHA18453890…/checkpoint U1-R-G1-UH1/v1/step_uh1）在同一3×102行状态转移组合unified全材料规则窗、潜伏历史差异保留/读清除、材料表条件组合；不新建Token解释器，旧冻结/旧入口未改。依赖UB1(basis SHA6d29d53d)与CLR1(combination SHA6b4306a8)纯函数并绑定哈希。零转移静态预检3种子5步：S_uh_latent保留[[1,9]]无变化cost18136/35112；S_uh_table_chain两拍表字1→2使{0,1}结果1→2且普通写表改变下拍组合，cost31489/21759；S_uh_rule_chain step1两普通写形成新WRITE规则，step2三关系写cell6 0→2，cost40688/12560→40697/12551。预注册SHA471dd943…，固定5次预算，未生成执行器/凭证、未执行。修正AUD305：UR1零执行，预装释放仅为源码/静态分析；UR1 RESULT顶部标WITHDRAWN。边界：UH-1为整合原型非统一基础物理完成，四格/92格/control/抽象成本仍接口，旧F/自然/递归未证；下一步独立D审查并决定补5次门控执行器/准入，再用户授权；不补UR1、不建US2/US3/UB2/CB2、不重跑已结项实验/T8、不改冻结/旧入口/GRANT/旧证据；MAP v0.5 DRAFT snapshot=f232d1f0无节点边变化，S01 IN_PROGRESS、GAP13/U10 OPEN，阶段9b/10未通过。
 
 

@@ -1,0 +1,16 @@
+{
+  "schema": "u1r-common-basis-algebra-status-v1",
+  "state": "LIMITED_MATH_ASSET_WITH_ERRATA_NO_MACHINE_SOURCE",
+  "audit_numbers": ["AUD-340", "AUD-341", "AUD-342", "AUD-343", "AUD-344", "AUD-345", "AUD-346", "AUD-347"],
+  "valid_results": ["27 scalar laws counts", "194481 disjoint revision checks", "15552 no-history current-material commutation checks"],
+  "errata": [
+    "AUD-342: order-independence condition omits history reads/consumption; history-aware counterexample gives different final material/history",
+    "AUD-343: read history object and consumed object can differ when same position is written before pop; identity mismatch",
+    "AUD-344: fixed 4-item history truncation lacks functional-equivalence proof",
+    "AUD-345: history was externally seeded; endogenous formation from CLR-1 not established",
+    "AUD-346: F is a host-supplied Python function, not materialized rule=content"
+  ],
+  "machine_source_created": false,
+  "machine_transitions": 0,
+  "decision": "Do not extend local abstract interpreter. Preserve audited math asset with errata; next substantive construction must materialize rules/conditions/history from minimal material in the U1-R lineage, without preset D/H/W/F fields or silent history truncation."
+}

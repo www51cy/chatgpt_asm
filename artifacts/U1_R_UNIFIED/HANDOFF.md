@@ -510,3 +510,7 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-24 A · Q-GAP13-5 依赖-历史代数计算（AUD-332—339）
 
 [裁决](../../decisions/A_DEPENDENCY_HISTORY_ALGEBRA.md)、[脚本](../../artifacts/U1_R_UNIFIED/common_basis_algebra/derive_dependency_history_algebra.py)、[结果](../../artifacts/U1_R_UNIFIED/common_basis_algebra/dependency_history_algebra_result.json)、[MAP](../../PROJECT_MAP.md)。接受332/333/339复算与异位组合；接受334/335顺序反例与W/D互斥充分条件；336表索引候选、337历史未闭合、338结合律不等历史。实际计算r=(D,H,W,F)：U后V[2,2,0,0] vs V后U[2,1,0,0]；W/D互斥81状态15552代表性掩码顺序一致；同当前[0,0,0,0]有pending旧值→写p1=1并消费 vs 无pending disabled。下一须合成为有限候选源码+预注册再D/用户授权；零执行，不改冻结/旧入口/GRANT/旧证据；MAP无节点边变化，阶段9b/10未通过。
+
+## 2026-12-24 A · Q-GAP13-5 依赖—历史代数Errata与继承性构造要求
+
+[裁决](../../decisions/A_DEPENDENCY_HISTORY_AUD339_347_ERRATA_AND_NEXT.md)、[状态](../../artifacts/U1_R_UNIFIED/common_basis_algebra/ALGEBRA_STATUS.json)、[MAP](../../PROJECT_MAP.md)。接受AUD340/341有限数学结果；记录AUD342历史条件/顺序反例、343消费对象身份错配、344四截断无依据、345历史预置非内生、346 F宿主函数未材料化；停止扩展局部抽象代数，原脚本/结果保留不改，新增状态记录。下一构造须从最小材料+U1-R资产生长并满足材料化规则/对象身份历史消费/显式容量超限/完整依赖与资源/旧证据映射；零机器转移，不改冻结/旧入口/GRANT/旧证据，阶段9b/10未通过。

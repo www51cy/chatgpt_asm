@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-24 A · Q-GAP13-5 依赖—历史代数 Errata（AUD-340—347）与继承性构造要求。** [裁决](decisions/A_DEPENDENCY_HISTORY_AUD339_347_ERRATA_AND_NEXT.md) · [状态](artifacts/U1_R_UNIFIED/common_basis_algebra/ALGEBRA_STATUS.json) · [MAP](PROJECT_MAP.md)。接受AUD340/341有限数学结果，但新增errata AUD342历史消费/顺序反例（A后B[2,0,0,0] vs B后A[2,1,0,0]）、AUD343读取与删除历史对象身份不一致、AUD344固定4项截断无功能等价依据、AUD345历史为预置非内生、AUD346 F为宿主Python函数未材料化。停止扩展局部代数解释器；保留原计算/结果不改写，新增ALGEBRA_STATUS记录有限数学资产+缺陷。下一构造须从最小材料与U1-R真实资产生长：规则/输出由普通材料组合形成、历史对象身份精确消费、容量超限显式拒绝/可追踪、依赖覆盖历史读写消费、全量资源计费、旧证据明确映射；候选源码+同配置预注册后再D+用户授权。零机器转移，不改冻结/旧入口/GRANT/旧证据；MAP v0.5 DRAFT无节点边变化，阶段9b/10未通过。
+
+
 **2026-12-24 A · Q-GAP13-5 依赖-历史组合代数实际计算（AUD-332—339）。** [裁决](decisions/A_DEPENDENCY_HISTORY_ALGEBRA.md) · [依赖历史结果](artifacts/U1_R_UNIFIED/common_basis_algebra/dependency_history_algebra_result.json) · [部分赋值结果](artifacts/U1_R_UNIFIED/common_basis_algebra/partial_assignment_algebra_result.json) · [MAP](PROJECT_MAP.md)。实际零转移计算：抽象r=(D,H,W,F)；顺序反例U写p0=2、V读p0解p1冲突：U后V[2,2,0,0] vs V后U[2,1,0,0]；满足W互斥及W∩D空条件的81状态代表性掩码15552例顺序一致；历史反例当前同[0,0,0,0]无pending规则disabled、有旧值1写p1=1并消费后不同，证明历史非当前材料函数；接受AUD332/333/339、334/335读写依赖与充分条件、336表索引候选、337历史未闭合、338结合律≠历史保持。下一须将依赖-历史-部分赋值合成有限候选源码+同配置预注册再D/用户授权；零执行，不建US2/US3/UB2/CB2、不补UR1/UH1、不改冻结/旧入口/GRANT/旧证据；MAP无节点边变化，阶段9b/10未通过。
 
 

@@ -51,3 +51,9 @@
 - **实验声明范围**：固定16次只验证材料定义窗口组合、单写/非材料边界、unified内容规则及“已激活冲突关系的后续组合结果可受普通表写入影响”。**不**验证组合表变化独立激活后继关系（AUD-249），**不**验证严格单变量表因果隔离（AUD-250：两表对照种子同时改变cell0与目标cell1），**不**解决顺序/重复/来源被集合压缩的问题（AUD-251），不证旧F/下游/自然。
 - **AUD-252零转移核验**：脚本 [audit_aud252_reachability.py](audit_aud252_reachability.py)，结果 [aud252_reachability_result.json](aud252_reachability_result.json)，状态 `AUD252_NATIVE_LEGAL_PATH_UNREACHABLE`。256个4-trit字分类中81个三元操作字；合法live行92格置HOLE全部非法；7种子纯 `prepare` 输出均legal且live行无HOLE；三元材料写者仅WRITE_SELF（live self）与WRITE_CHILD（live或唯一PARENT归属pending，同actor同R0不能形成异值），ALLOC/HALT材料值均为HOLE=3；任何非三元材料冲突在表组合前整条拒绝；81个live三元表字×4索引均三元。故拒绝后重查表在本域恒三元，`_compose_ub1`非三元异常分支在冻结原生合法derive下不可达。边界：非原生人工状态/未来接口变更不在证明内；核验本身零机器转移，不是执行。
 - **AUD-253**：执行器仅校验准入文件字段与40hex commit，不验证独立D来源；本轮审计未签发执行准入凭证，故保持待独立D精确版本准入+用户明确授权后再执行固定16次。
+
+## 6. AUD-252独立复核、AUD-254边界与当前执行阻塞
+
+- 独立审计复核AUD-252限定PASS：接受256字分类/state-legality/native-writer限定排除，不扩大为全状态空间或整机安全证明（AUD-254）；UB-1精确源码`6d29d53d…`、预注册`4842dbab…`、执行器`9de7d4a1…`未改。
+- 独立审计记录固定16次（8候选+8legacy）科学准入意见LIMITED ACCEPTANCE；但明确“尚未向远端写入正式D准入凭证”“实际执行待远端独立D凭证及用户授权”。按AUD-235治理纠正，A不得自行转录D凭证；审计中的“用户执行授权可使用”只是建议模板，非用户本人明确授权。因此本轮BLOCKED：未生成D/user凭证、未运行执行器、零机器转移。
+- 解除阻塞见裁决 [A_UB1_AUD254_ACCEPTANCE_AND_EXECUTION_BLOCKED.md](../../../decisions/A_UB1_AUD254_ACCEPTANCE_AND_EXECUTION_BLOCKED.md)；须独立D提交精确版本准入凭证+用户本人明确授权后，才执行固定16次一次。

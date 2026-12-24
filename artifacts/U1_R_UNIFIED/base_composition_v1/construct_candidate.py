@@ -114,14 +114,44 @@ def main(outdir):
     seeds["S_nonmaterial_conflict_control"] = make_seed(
         st, clr, "S_nonmaterial_conflict_control", from_state, hist)
 
+    # Strict single-window intervention metadata for complementarity controls.
+    base_both = seeds["S_comp_12_both"]
+    for ctrl, label, row_idx in (("S_comp_12_onlyA", "disable B window48", 1),
+                                 ("S_comp_12_onlyB", "disable A window48", 0)):
+        d = seeds[ctrl]
+        def diffs(a, b):
+            out = []
+            for j in range(len(a)):
+                for k in range(102):
+                    if a[j][k] != b[j][k]:
+                        out.append([j, k])
+            return sorted(out)
+        base_diff = diffs(base_both["rows"], d["rows"])
+        hist_diff = diffs(base_both["history_rows"], d["history_rows"])
+        exp = [[row_idx, 9 + 48 + i] for i in (0, 1, 3)]
+        if base_diff != exp or hist_diff != exp:
+            raise AssertionError((ctrl, "intervention diff mismatch", base_diff, hist_diff, exp))
+        d["control_intervention"] = {
+            "parent_seed": "S_comp_12_both",
+            "engineering_counterfactual": True,
+            "label": label,
+            "changed_fields": base_diff,
+            "changed_history_fields": hist_diff,
+            "isolation": "only three non-equal program-trit cells in one actor row differ in base and history; all other fields identical",
+        }
+
     preds = {
         "S_conflict_compose_02": {
-            "candidate_participating_count": 2,
+            "attempted_participating_count": 2,
+            "committed_participating_count": 2,
             "candidate_composed_conflicts_attempted": [
                 {"field": [0, 9], "values": [0, 2], "result": 2}],
             "candidate_composed_conflicts_committed": [
                 {"field": [0, 9], "values": [0, 2], "result": 2}],
             "candidate_conflict": [],
+            "nonmaterial_conflict": [],
+            "nonternary_material_conflict": [],
+            "rejected_noncomposable_conflict_count": 0,
             "candidate_relation_changes": [[[0, 9], 0, 2]],
             "candidate_A_cell0_after": 2,
             "candidate_requested_cost": 24545,
@@ -139,7 +169,8 @@ def main(outdir):
             "status": "COMMIT",
         },
         "S_no_conflict_control": {
-            "candidate_participating_count": 1,
+            "attempted_participating_count": 1,
+            "committed_participating_count": 1,
             "candidate_composed_conflicts_committed": [],
             "candidate_relation_changes": [[[0, 9], 0, 2]],
             "candidate_requested_cost": 17869,
@@ -150,7 +181,8 @@ def main(outdir):
             "status": "COMMIT",
         },
         "S_comp_12_both": {
-            "candidate_participating_count": 2,
+            "attempted_participating_count": 2,
+            "committed_participating_count": 2,
             "candidate_composed_conflicts_committed": [
                 {"field": [0, 9], "values": [1, 2], "result": 0}],
             "candidate_relation_changes": [[[0, 9], 2, 0]],
@@ -168,7 +200,8 @@ def main(outdir):
             "status": "COMMIT",
         },
         "S_comp_12_onlyA": {
-            "candidate_participating_count": 1,
+            "attempted_participating_count": 1,
+            "committed_participating_count": 1,
             "composed_committed": [],
             "relation_changes": [[[0, 9], 2, 1]],
             "A_cell0_after": 1,
@@ -177,7 +210,8 @@ def main(outdir):
             "status": "COMMIT",
         },
         "S_comp_12_onlyB": {
-            "candidate_participating_count": 1,
+            "attempted_participating_count": 1,
+            "committed_participating_count": 1,
             "composed_committed": [],
             "relation_changes": [],
             "A_cell0_after": 2,
@@ -187,8 +221,12 @@ def main(outdir):
         },
         "S_nonmaterial_conflict_control": {
             "candidate_conflict": [[0, 4]],
-            "candidate_rejected_nonmaterial_conflict_count": 2,
-            "candidate_participating_count": 0,
+            "candidate_rejected_noncomposable_conflict_count": 2,
+            "rejected_noncomposable_conflict_count": 2,
+            "nonmaterial_conflict": [[0, 4]],
+            "nonternary_material_conflict": [],
+            "attempted_participating_count": 0,
+            "committed_participating_count": 0,
             "candidate_relation_changes": [],
             "candidate_composed_conflicts_attempted": [],
             "charged_cost": 17877,
@@ -202,7 +240,7 @@ def main(outdir):
     }
 
     prereg = {
-        "schema": "u1r-cb1-base-composition-prereg-v2",
+        "schema": "u1r-cb1-base-composition-prereg-v3",
         "candidate_id": clr.CANDIDATE_ID,
         "status": "CONSTRUCTED_NO_TRANSITION_EXECUTED_PENDING_D_AND_USER_AUTH",
         "candidate_source": {"path": "bases/U1-R/src/u1r/base_composition_v1.py",
@@ -211,17 +249,23 @@ def main(outdir):
         "fixed_rom_sha256": ROM,
         "law_spec": clr.law_spec(),
         "state_schema_rows_unchanged": True,
-        "candidate_checkpoint_schema": "U1-R-G1-CB1/v2",
+        "candidate_checkpoint_schema": "U1-R-G1-CB1/v3",
         "current_u1r_step_unchanged": True,
         "seeds": seeds,
         "static_predictions": preds,
         "audit_boundaries": {
             "AUD-210": "C is commutative/idempotent on distinct values but NOT associative ((1*1)*2=0 != 1*(1*2)=1); no regrouping/recursive claim.",
+            "AUD-216": "HOLE=3 is absence, not Z3; any material conflict containing non-{0,1,2} is non-composable and rejects all writers of the key. Under frozen legal derive, singleton ALLOC HOLE writes are possible but distinct HOLE material conflicts are not constructed by current derive; defensive rule remains.",
+            "AUD-217": "local novelty/necessary contributor is not global functional necessity; downstream READ/WRITE and old-F tests remain unverified.",
+            "AUD-218": "onlyA/onlyB controls are matched from same base/history with a single four-trit window intervention; they are labeled engineering counterfactuals, not natural branches.",
+            "AUD-219": "CREDIT_REJECT/Q_REJECT distinguish attempted_participating vs committed_participating and composed attempted vs committed; Q_REJECT retains attempts but commits nothing; CREDIT_REJECT charges base+fixed only.",
             "AUD-211": "C({0,2})=2 is conflict-change test; complementarity uses C({1,2})=0 with only-A=1 and only-B=2 controls; still must prove downstream processing effect.",
             "AUD-212": "Composition strictly limited to material fields M..BORN-1; nonmaterial conflict keeps frozen rejection and rejects whole conflicting relations.",
             "AUD-213": "Event separates participating relations, raw writes, composed attempts/committed, committed writes, raw realization and necessary contributors; no accepted=realized conflation.",
             "AUD-214": "Requested/charged/compare/composition and attempted vs committed are explicit; cost 4+2|V| per composed material field is abstract envelope, not D04 proof; reject charges base+fixed only.",
             "AUD-215": "Prereg adds complementarity/necessity, nonmaterial, no-conflict and cost controls; old-F preservation remains unverified and requires separate admission.",
+            "AUD-222": "Associativity is not assumed necessary for history-rich machine accumulation; CB-1 remains a one-step hypothesis, no V-semilattice substitution or CB-2.",
+            "AUD-223": "Idempotent set composition loses multiplicity/order/partial history from one committed value; no history accumulation claim; multi-cell/history evidence still required.",
         },
         "candidate_transition_calls_executed": 0,
         "natural_run_authorized": False,

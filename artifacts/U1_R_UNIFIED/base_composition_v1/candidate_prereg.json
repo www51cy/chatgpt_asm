@@ -5,14 +5,20 @@
     "AUD-212": "Composition strictly limited to material fields M..BORN-1; nonmaterial conflict keeps frozen rejection and rejects whole conflicting relations.",
     "AUD-213": "Event separates participating relations, raw writes, composed attempts/committed, committed writes, raw realization and necessary contributors; no accepted=realized conflation.",
     "AUD-214": "Requested/charged/compare/composition and attempted vs committed are explicit; cost 4+2|V| per composed material field is abstract envelope, not D04 proof; reject charges base+fixed only.",
-    "AUD-215": "Prereg adds complementarity/necessity, nonmaterial, no-conflict and cost controls; old-F preservation remains unverified and requires separate admission."
+    "AUD-215": "Prereg adds complementarity/necessity, nonmaterial, no-conflict and cost controls; old-F preservation remains unverified and requires separate admission.",
+    "AUD-216": "HOLE=3 is absence, not Z3; any material conflict containing non-{0,1,2} is non-composable and rejects all writers of the key. Under frozen legal derive, singleton ALLOC HOLE writes are possible but distinct HOLE material conflicts are not constructed by current derive; defensive rule remains.",
+    "AUD-217": "local novelty/necessary contributor is not global functional necessity; downstream READ/WRITE and old-F tests remain unverified.",
+    "AUD-218": "onlyA/onlyB controls are matched from same base/history with a single four-trit window intervention; they are labeled engineering counterfactuals, not natural branches.",
+    "AUD-219": "CREDIT_REJECT/Q_REJECT distinguish attempted_participating vs committed_participating and composed attempted vs committed; Q_REJECT retains attempts but commits nothing; CREDIT_REJECT charges base+fixed only.",
+    "AUD-222": "Associativity is not assumed necessary for history-rich machine accumulation; CB-1 remains a one-step hypothesis, no V-semilattice substitution or CB-2.",
+    "AUD-223": "Idempotent set composition loses multiplicity/order/partial history from one committed value; no history accumulation claim; multi-cell/history evidence still required."
   },
   "boundary": "CB-1 v2 is a versioned source-level base-composition hypothesis in the existing U1-R package. Only same-snapshot material-cell distinct values compose via Z3 sum; nonmaterial fields retain frozen conflict rejection; no field/opcode/new machine is added. Zero transitions executed; no D admission, old-F preservation, capability or natural run.",
-  "candidate_checkpoint_schema": "U1-R-G1-CB1/v2",
+  "candidate_checkpoint_schema": "U1-R-G1-CB1/v3",
   "candidate_id": "U1-R-CB-1",
   "candidate_source": {
     "path": "bases/U1-R/src/u1r/base_composition_v1.py",
-    "sha256": "503220041493ab00390e8d87dbc369cb51f3b17a4d0874bcc5106d978d1253ba"
+    "sha256": "e037987adb9f2aa15ec4d4272972d0c9c1ec18b724355b0aba1a4bf50f70c459"
   },
   "candidate_transition_calls_executed": 0,
   "current_u1r_step_unchanged": true,
@@ -33,14 +39,16 @@
     "algebra_boundary": "commutative/idempotent on distinct values, NOT associative; no regrouping/recursive accumulation claim",
     "candidate_id": "U1-R-CB-1",
     "checkpoint_envelope_changed": true,
-    "checkpoint_schema": "U1-R-G1-CB1/v2",
+    "checkpoint_schema": "U1-R-G1-CB1/v3",
     "checkpoint_state_rows_unchanged": true,
     "composition": "distinct material-value set V: |V|=1 idempotent value; |V|>1 sum(V) mod 3 in Z3",
     "cost_boundary": "abstract work envelope; requested/charged/compare/composition and attempted vs committed are reported separately; not D04 proof",
     "cost_rule": "composition_cost = sum(4 + 2*len(V) for each composed material conflict field)",
     "current_u1r_step_changed": false,
     "entry": "u1r.base_composition_v1.step_cb1",
+    "history_information_boundary": "set-based/idempotent composition loses raw multiplicity and order; single committed value cannot recover repeated composition history; no accumulation claim",
     "history_update": "H'=X (frozen U1-R; CLR-1 latent history excluded)",
+    "hole_domain": "HOLE=3 is absence, not a Z3 value; any material conflict set containing a value outside {0,1,2} is non-composable and all relations writing that key are rejected entirely; singleton HOLE writes keep frozen behavior",
     "inherits": [
       "state",
       "physics",
@@ -49,7 +57,7 @@
       "transition.prepare",
       "observe projection"
     ],
-    "law_name": "conflict-composition-z3-material-only-v2",
+    "law_name": "conflict-composition-z3-material-only-v3",
     "legacy_entry": "u1r.step",
     "material_domain": {
       "count": 92,
@@ -64,7 +72,9 @@
     "new_opcodes": [],
     "nonmaterial_domain": "fields 0..8,101 preserve frozen conflict rejection; a relation writing a conflicting non-material key is rejected entirely",
     "semantics_split": [
-      "participating relations",
+      "eligible relations",
+      "attempted participating relations",
+      "committed participating relations",
       "raw proposed writes",
       "composed attempts",
       "committed composed values",
@@ -75,11 +85,11 @@
     "state_type": "u1r.base_composition_v1.CB1World wrapping u1r.state.HistoryWorld"
   },
   "natural_run_authorized": false,
-  "schema": "u1r-cb1-base-composition-prereg-v2",
+  "schema": "u1r-cb1-base-composition-prereg-v3",
   "seeds": {
     "S_comp_12_both": {
       "candidate_checkpoint_roundtrip": true,
-      "candidate_world_digest": "e5e6e13016c3766ad09914d973d8f361a7c5081eb98cccbf4dfedfd207047bc3",
+      "candidate_world_digest": "e4276fff91e4624d7aebd78ab334ece249416dbd4543aecef26d5833a7bfa8ad",
       "credit": 0,
       "cursor": 0,
       "history_rows": [
@@ -722,7 +732,41 @@
     },
     "S_comp_12_onlyA": {
       "candidate_checkpoint_roundtrip": true,
-      "candidate_world_digest": "b5c39ad072698a6a6832bbb57abcf0bcaa83e55ae7617ae3894f2d00bf1ebb48",
+      "candidate_world_digest": "fe15d38bf379703aabeabd9aa83920cfd51ea5ad72d421229dda8356927319f4",
+      "control_intervention": {
+        "changed_fields": [
+          [
+            1,
+            57
+          ],
+          [
+            1,
+            58
+          ],
+          [
+            1,
+            60
+          ]
+        ],
+        "changed_history_fields": [
+          [
+            1,
+            57
+          ],
+          [
+            1,
+            58
+          ],
+          [
+            1,
+            60
+          ]
+        ],
+        "engineering_counterfactual": true,
+        "isolation": "only three non-equal program-trit cells in one actor row differ in base and history; all other fields identical",
+        "label": "disable B window48",
+        "parent_seed": "S_comp_12_both"
+      },
       "credit": 0,
       "cursor": 0,
       "history_rows": [
@@ -1365,7 +1409,41 @@
     },
     "S_comp_12_onlyB": {
       "candidate_checkpoint_roundtrip": true,
-      "candidate_world_digest": "d54b6e686c1f3585f61d7a8fe6331b5e55578edb3da0d1f3c66da77cf18a7ce5",
+      "candidate_world_digest": "9271237200ef20cb289df5c8d214935c9ac7e1dae77c7ee0fb30b064b477dcbf",
+      "control_intervention": {
+        "changed_fields": [
+          [
+            0,
+            57
+          ],
+          [
+            0,
+            58
+          ],
+          [
+            0,
+            60
+          ]
+        ],
+        "changed_history_fields": [
+          [
+            0,
+            57
+          ],
+          [
+            0,
+            58
+          ],
+          [
+            0,
+            60
+          ]
+        ],
+        "engineering_counterfactual": true,
+        "isolation": "only three non-equal program-trit cells in one actor row differ in base and history; all other fields identical",
+        "label": "disable A window48",
+        "parent_seed": "S_comp_12_both"
+      },
       "credit": 0,
       "cursor": 0,
       "history_rows": [
@@ -2008,7 +2086,7 @@
     },
     "S_conflict_compose_02": {
       "candidate_checkpoint_roundtrip": true,
-      "candidate_world_digest": "537faf4e4ccba0fe8eb573d86dbb9a57d29e7ab5ebc67df570188bc43ab1d57e",
+      "candidate_world_digest": "c1abe600030ba7b0b99618112d7489a8e87145e7b2aa65dc131b645d33484e5f",
       "credit": 0,
       "cursor": 0,
       "history_rows": [
@@ -2651,7 +2729,7 @@
     },
     "S_no_conflict_control": {
       "candidate_checkpoint_roundtrip": true,
-      "candidate_world_digest": "72cb0e1668426685e0b09c1401948287ab7bbcaa3d90b3a6e72adad6ce975951",
+      "candidate_world_digest": "790c968335e81a96f4437578c44e2a46703825dd181478bcbbc2b386e5b9b01b",
       "credit": 0,
       "cursor": 0,
       "history_rows": [
@@ -3294,7 +3372,7 @@
     },
     "S_nonmaterial_conflict_control": {
       "candidate_checkpoint_roundtrip": true,
-      "candidate_world_digest": "395b049cd50f03e08e32375aa8e2cb45f97251c59c0269f669a0d5b9919f5b74",
+      "candidate_world_digest": "e9454c2a84603b99b74e5f06ebed6c9ab67a861b9b427f0034c64803fb6738bf",
       "credit": 0,
       "cursor": 0,
       "history_rows": [
@@ -3939,6 +4017,7 @@
   "state_schema_rows_unchanged": true,
   "static_predictions": {
     "S_comp_12_both": {
+      "attempted_participating_count": 2,
       "candidate_A_cell0_after": 0,
       "candidate_composed_conflicts_committed": [
         {
@@ -3954,7 +4033,6 @@
         }
       ],
       "candidate_credit_after": 28703,
-      "candidate_participating_count": 2,
       "candidate_relation_changes": [
         [
           [
@@ -3966,6 +4044,7 @@
         ]
       ],
       "candidate_requested_cost": 24545,
+      "committed_participating_count": 2,
       "legacy_A_cell0_after": 2,
       "legacy_charged_cost": 24537,
       "legacy_conflict": [
@@ -4002,8 +4081,9 @@
     },
     "S_comp_12_onlyA": {
       "A_cell0_after": 1,
-      "candidate_participating_count": 1,
+      "attempted_participating_count": 1,
       "charged_cost": 24525,
+      "committed_participating_count": 1,
       "composed_committed": [],
       "credit_after": 28723,
       "relation_changes": [
@@ -4020,14 +4100,16 @@
     },
     "S_comp_12_onlyB": {
       "A_cell0_after": 2,
-      "candidate_participating_count": 1,
+      "attempted_participating_count": 1,
       "charged_cost": 24528,
+      "committed_participating_count": 1,
       "composed_committed": [],
       "credit_after": 28720,
       "relation_changes": [],
       "status": "COMMIT"
     },
     "S_conflict_compose_02": {
+      "attempted_participating_count": 2,
       "candidate_A_cell0_after": 2,
       "candidate_charged_cost": 24545,
       "candidate_composed_conflicts_attempted": [
@@ -4058,7 +4140,6 @@
       ],
       "candidate_conflict": [],
       "candidate_credit_after": 28703,
-      "candidate_participating_count": 2,
       "candidate_relation_changes": [
         [
           [
@@ -4070,6 +4151,7 @@
         ]
       ],
       "candidate_requested_cost": 24545,
+      "committed_participating_count": 2,
       "legacy_A_cell0_after": 0,
       "legacy_charged_cost": 24537,
       "legacy_conflict": [
@@ -4103,13 +4185,16 @@
           "raw_value": 2
         }
       ],
+      "nonmaterial_conflict": [],
+      "nonternary_material_conflict": [],
+      "rejected_noncomposable_conflict_count": 0,
       "status": "COMMIT"
     },
     "S_no_conflict_control": {
+      "attempted_participating_count": 1,
       "candidate_charged_cost": 17869,
       "candidate_composed_conflicts_committed": [],
       "candidate_credit_after": 35379,
-      "candidate_participating_count": 1,
       "candidate_relation_changes": [
         [
           [
@@ -4121,11 +4206,13 @@
         ]
       ],
       "candidate_requested_cost": 17869,
+      "committed_participating_count": 1,
       "legacy_charged_cost": 17869,
       "legacy_credit_after": 35379,
       "status": "COMMIT"
     },
     "S_nonmaterial_conflict_control": {
+      "attempted_participating_count": 0,
       "candidate_composed_conflicts_attempted": [],
       "candidate_conflict": [
         [
@@ -4133,10 +4220,10 @@
           4
         ]
       ],
-      "candidate_participating_count": 0,
-      "candidate_rejected_nonmaterial_conflict_count": 2,
+      "candidate_rejected_noncomposable_conflict_count": 2,
       "candidate_relation_changes": [],
       "charged_cost": 17877,
+      "committed_participating_count": 0,
       "credit_after": 35371,
       "legacy_charged_cost": 17877,
       "legacy_conflict": [
@@ -4147,6 +4234,14 @@
       ],
       "legacy_credit_after": 35371,
       "legacy_participating_count": 0,
+      "nonmaterial_conflict": [
+        [
+          0,
+          4
+        ]
+      ],
+      "nonternary_material_conflict": [],
+      "rejected_noncomposable_conflict_count": 2,
       "status": "COMMIT"
     }
   },

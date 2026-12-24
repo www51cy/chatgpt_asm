@@ -157,3 +157,7 @@
 ## 16. CB-1 v2 有限代数审计与 HOLD 维持（零转移）
 
 - 独立逐条复核AUD-209—215后维持CB-1 v2 HOLD、不增CB-2。有限枚举81个三态集合组合律：Z3 sum非结合（(1⋆1)⋆2=0≠1⋆(1⋆2)=1）；二元交换幂等结合律27个，n元一致后9个（6全序半格无novel pair +3 V半格需选bottom/novel pair）。见 [CB-1代数结果](../base_composition_v1/composition_algebra_result.json)。该边界不否认一步集合假设，但禁止递归/任意分组及“Z3由历史唯一导出的”声称；旧F/后继消费/成本/D准入仍未验，候选执行0。
+
+## 17. CB-1 v3 补处理 AUD-216—219/222—223（零转移）
+
+- v3源码SHA e037987a…/checkpoint U1-R-G1-CB1/v3：材料冲突只对0/1/2 Z3组合；含HOLE/非三元值的冲突不可组合并整条拒绝写者，事件分列nonmaterial/nonternary冲突；attempted vs committed参与与合成结果分账；onlyA/B单窗口工程负控记录准确3格差异；历史压缩/非结合性/局部必要非全局必要边界写入；不选择V半格/CB-2，不执行。详见 [CB-1结果](../base_composition_v1/RESULT.md)。

@@ -28,3 +28,8 @@
 
 - 接受AUD-687—692；全部零机器转移/只读归档/纯输入ROM与继承闭包；未新建候选或UH-3、未改冻结/旧入口/GRANT/旧证据、未申请或消耗预算、未运行原生调用/自动网格；MAP无节点或边变化；GAP-13/U10/共同Φ OPEN；9b/10未通过。
 - 下一步（零转移）：可在token49见证上继续区分prefix破坏与productive贡献、检验其他前缀破坏tokens（0/66/20013）及配对history/冲突路径，或构造候选普通内容组合律约束；保持显式provenance与固定条件，不重复端点/词普查、不预装递推、不拼接外部历史；任何新候选/实验须新预注册+独立D准入+用户明确授权。
+
+
+## 后续更正（AUD-693—698，2026-12-25）
+
+- token49三组关系子集干预匹配D（移除(0,0)同union；移除(0,36)得R0=2两提供者；移除(0,0),(0,24)得R0=1）；accepted协议13 vs participants4/blocked9/union值提供者分离；历史delta12非必要（pre-input support{10}仍eligible13）；当前value12供给与历史delta分离；同值提供者addr24读product12，拒绝新LOAD生产性继承；P0 3→4条件下一LOAD新增field13读（条件移位非观测执行）；EOF未来读者标UNAVAILABLE/UNOBSERVED非否定功能证明。详见 [AUD-693—698](A_UH2_AUD693_698_TOKEN49_SUBSETS_ATTRIBUTION_AND_CONTROL_SHIFT.md)。

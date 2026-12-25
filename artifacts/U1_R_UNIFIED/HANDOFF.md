@@ -806,3 +806,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-25 A · Q-GAP13-5 AUD-687—692八token ROM/token49见证（零转移）
 
 [裁决](../../decisions/A_UH2_AUD687_692_WIDECHAR_ROM_AND_TOKEN49_WITNESS.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/WIDECHAR_PREFIX_BREAK_AUDIT.md)、[产品使能v11](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受687-692；8token×3输入ROM匹配D四前缀破坏[0,49,66,20013]；token49 SHA48匹配、LOAD eligible但R0冲突blocked不贡献、union写P0=4与11/12=2、paired history actual/pre-input13 vs zero0、无未来步；材料/控制与accepted/selected/causal归因分离；subset异常0。零转移，不新运行预算网格候选不改冻结旧入口；MAP无节点边变化；GAP13/U10/Φ OPEN，9b/10未通过。
+
+
+## 2026-12-25 A · Q-GAP13-5 AUD-693—698 token49子集/归因/控制移位（零转移）
+
+[裁决](../../decisions/A_UH2_AUD693_698_TOKEN49_SUBSETS_ATTRIBUTION_AND_CONTROL_SHIFT.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/TOKEN49_COMPETITION_AUDIT.md)、[产品使能v12](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受693-698；子集干预匹配D；accepted协议/participants/union提供者分离；历史delta12非必要/当前值12供给区分；拒绝新LOAD生产性继承；P0 3→4条件新增field13读（非观测执行/不扩tape）；EOF未来读者UNAVAILABLE/UNOBSERVED。零转移，不新运行预算网格候选不改冻结旧入口；MAP无节点边变化；GAP13/U10/Φ OPEN，9b/10未通过。

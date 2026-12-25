@@ -2992,7 +2992,9 @@ def main():
             w for w in ev49["committed_writes"]
             if int(rows49_pre[int(w["field"][0])][int(w["field"][1])]) != int(w["value"])
             and 0 <= int(w["field"][1]) < 9],
-        "future_reader_within_archived_tape": False if cursor49_out >= len(state49["tape"]) else None,
+        "future_reader_status": "UNAVAILABLE/UNOBSERVED (cursor_out==tape_length; no further step within archived tape; not negative functional proof)",
+        "future_reader_observed": False if cursor49_out >= len(state49["tape"]) else None,
+        "future_reader_false_is_not_negative_functional_proof": True,
         "next_organization_word_changed_by_commit": bool(next49_word != rows49_pre[0][9:13]),
         "next_organization_material_word_changed_by_commit": bool(next49_word != rows49_pre[0][9:13]),
         "next_organization_control_P0_changed": bool(next49_rows[0][2] != rows49_pre[0][2]),
@@ -3015,6 +3017,94 @@ def main():
     for pname, pval in paired49.items():
         ent = next((s for s in pval["support"] if s["actor"] == 0 and s["address"] == 0), None)
         paired_load_keys49[pname] = ent["keys"] if ent else None
+    def token49_subset_remove(remove_pairs):
+        subset = [r for r in eligible49
+                  if (r["actor"], r["address"]) not in set(remove_pairs)]
+        prep = prepare_native(X49, subset)
+        exc = False
+        try:
+            union = commit_native(prep)
+        except ValueError:
+            exc = True
+            union = {}
+        return {
+            "removed": [list(p) for p in sorted(remove_pairs)],
+            "eligible_remaining_count": len(subset),
+            "blocked_keys": [[int(k[0]), int(k[1])] for k in prep["blocked_keys"]],
+            "participating": [[int(r_attr(r, "actor")), int(r_attr(r, "address"))]
+                              for r in prep["participating"]],
+            "lookups": prep["lookups"],
+            "union_committed_writes": [{"field": [int(k[0]), int(k[1])], "value": int(v)}
+                                       for k, v in sorted(union.items())],
+            "commit_exception": bool(exc),
+            "conditional_relation_stage_not_native_state_or_cost_replay": True,
+        }
+    subset_interventions = {
+        "baseline": token49_subset_remove([]),
+        "remove_new_LOAD_0_0_alone": token49_subset_remove([(0, 0)]),
+        "remove_opposing_LOAD_0_36": token49_subset_remove([(0, 36)]),
+        "remove_both_value2_providers_0_0_0_24": token49_subset_remove([(0, 0), (0, 24)]),
+    }
+    # union value providers (matching union pair is not causal contribution in general)
+    union_map = {(tuple(map(int, w["field"])), int(w["value"])) for w in ev49["committed_writes"]}
+    union_value_providers = []
+    for r in prep49["participating"]:
+        rw = writes_of(r)
+        if any((k, int(v)) in union_map for k, v in rw):
+            union_value_providers.append([int(r_attr(r, "actor")), int(r_attr(r, "address")),
+                                          r_attr(r, "kind"), list(r_attr(r, "word")), rw])
+    participating_set = {(int(r_attr(r, "actor")), int(r_attr(r, "address")))
+                         for r in prep49["participating"]}
+    eligible_set = {(r["actor"], r["address"]) for r in eligible49}
+    blocked_eligible = sorted([list(x) for x in (eligible_set - participating_set)])
+    # historical delta12 vs current value12 supply
+    pre_hist_keys = paired_load_keys49.get("history_equal_pre_input_endpoint_rows") or []
+    actual_hist_keys = paired_load_keys49.get("actual_endpoint_history") or []
+    pre_hist_has12 = any(list(map(int, k[0])) == [0, 12] for k in pre_hist_keys)
+    pre_hist_has10 = any(list(map(int, k[0])) == [0, 10] for k in pre_hist_keys)
+    actual_hist_has12 = any(list(map(int, k[0])) == [0, 12] for k in actual_hist_keys)
+    pre_hist_eligible = paired49["history_equal_pre_input_endpoint_rows"]["eligible_count"]
+    input_leaves12 = bool(int(rows49_pre[0][12]) == int(endpoint_rows_cont[0][12]) == 2)
+    # same-value provider addr24 reads product12
+    provider24 = [r for r in rels49 if r["actor"] == 0 and r["address"] == 24]
+    provider24_reads12 = bool(provider24 and any(
+        list(map(int, k[0])) == [0, 12] and int(k[1]) == 2 for k in provider24[0]["reads"]))
+    provider24_writes_r0_2 = bool(provider24 and any(
+        list(map(int, w[0])) == [0, 4] and int(w[1]) == 2 for w in provider24[0]["writes"]))
+    # control-mediated reader shift on next state rows (no tape extension, conditional derive)
+    next_active = tuple(j for j in range(C) if next49_rows[j][1] in (2, 3))
+    next_occ = tuple(j for j in range(C) if next49_rows[j][1])
+    next_tick = int(ev49["tick_out"])
+    next_X = tuple(tuple(int(x) for x in r) for r in next49_rows)
+    next_load_rel = relmod.derive(next_X, 0, 0, next_tick, next_occ, next_active)
+    next_load_dict = rel_dict(next_load_rel) if next_load_rel is not None else None
+    before_load_reads12 = bool(load49_rel and any(
+        list(map(int, k[0])) == [0, 12] and int(k[1]) == 2 for k in load49_rel["reads"]))
+    before_load_reads13 = bool(load49_rel and any(
+        list(map(int, k[0])) == [0, 13] for k in load49_rel["reads"]))
+    after_load_reads13 = bool(next_load_dict and any(
+        list(map(int, k[0])) == [0, 13] for k in next_load_dict["reads"]))
+    after_load_reads12 = bool(next_load_dict and any(
+        list(map(int, k[0])) == [0, 12] for k in next_load_dict["reads"]))
+    control_reader_shift = {
+        "control_field_P0": [0, 2],
+        "P0_before": int(rows49_pre[0][2]), "P0_after": int(next49_rows[0][2]),
+        "LOAD_word_before": [2, 0, 2, 2], "LOAD_word_after": next49_rows[0][9:13],
+        "reader_source_field_before": [0, 12] if before_load_reads12 else None,
+        "reader_source_field_after_conditional": [0, 13] if after_load_reads13 else None,
+        "before_LOAD_reads_field12": before_load_reads12,
+        "before_LOAD_reads_field13": before_load_reads13,
+        "after_conditional_LOAD_reads_field13": after_load_reads13,
+        "after_conditional_LOAD_reads_field12": after_load_reads12,
+        "field13_newly_added_to_conditional_LOAD_reads": bool(not before_load_reads13 and after_load_reads13),
+        "next_conditional_LOAD_relation": next_load_dict,
+        "control_mediated_reader_shift_derived": bool(
+            before_load_reads12 and not before_load_reads13 and after_load_reads13),
+        "interpretation": "P0 3->4 adds field13 to conditional next LOAD read list (source shift field12->13 per P0 addressing); field12 remains in derived read list; conditional not observed execution",
+        "observed_future_execution": False,
+        "tape_extended_as_actual_history": False,
+        "note": "conditional relation derivation on next-state rows after P0 3->4; not observed execution; frozen competition/tape not altered/extended",
+    }
     token49_analysis = {
         "token": 49,
         "supported_instruction_windows_per_actor": supported_windows49,
@@ -3041,8 +3131,38 @@ def main():
             and any(list(map(int, k[0])) == [0, 12] for k in load49_support["keys"])),
         "offered_relations": rels49,
         "support": support49,
-        "eligible_identities": [[r["actor"], r["address"], r["kind"], r["word"], r["writes"]] for r in eligible49],
-        "accepted_identities": [[r["actor"], r["address"], r["kind"], r["word"], r["writes"]] for r in eligible49],
+        "eligible_protocol_identities": [[r["actor"], r["address"], r["kind"], r["word"], r["writes"]] for r in eligible49],
+        "accepted_protocol_note": "eligible relations before composition; protocol accepted list is distinct from actual participating identities",
+        "actual_participating_identities": participating49,
+        "blocked_eligible_identities": blocked_eligible,
+        "union_value_providers": union_value_providers,
+        "union_pair_not_causal_contribution_note": "matching union pair is not causal contribution in general",
+        "subset_interventions": subset_interventions,
+        "historical_delta12_not_necessary_for_LOAD_activation": bool(
+            actual_hist_has12 and pre_hist_has10 and not pre_hist_has12 and pre_hist_eligible > 0),
+        "current_value12_supply_distinct_from_history_delta": bool(
+            input_leaves12 and not pre_hist_has12 and pre_hist_has10 and load49_rel is not None),
+        "same_value_provider_addr24_reads_product12": bool(provider24_reads12 and provider24_writes_r0_2),
+        "productive_inheritance_from_new_LOAD_claim_rejected": bool(
+            not load49_in_participating and not (load49_rel and any(
+                (int(w[0][0]), int(w[0][1]), int(w[1])) in union_map for w in load49_rel["writes"]))
+            and provider24_reads12),
+        "control_mediated_reader_shift": control_reader_shift,
+        "paired_material_history_effects": {
+            "input_material_word_before": [2, 1, 2, 2],
+            "input_material_word_after": [2, 0, 2, 2],
+            "input_leaves_value12_2": input_leaves12,
+            "history_effect": {
+                "actual_endpoint_history": {"delta_has12": actual_hist_has12, "eligible": paired49["actual_endpoint_history"]["eligible_count"],
+                                            "union": paired49["actual_endpoint_history"]["committed_writes"]},
+                "pre_input_history": {"delta_has12": pre_hist_has12, "delta_has10": pre_hist_has10,
+                                      "eligible": pre_hist_eligible, "union": paired49["history_equal_pre_input_endpoint_rows"]["committed_writes"]},
+                "zero_delta_history": {"eligible": paired49["history_equal_post_phase_rows_zero_delta"]["eligible_count"],
+                                       "union": paired49["history_equal_post_phase_rows_zero_delta"]["committed_writes"]},
+            },
+            "material_effect": {"committed_changed_material_writes": token49_future["resulting_changed_material_writes"],
+                                "committed_changed_control_writes": token49_future["resulting_changed_control_writes"]},
+        },
         "credit": {
             "requested_cost": ev49["requested_cost"], "charged_cost": ev49["charged_cost"],
             "credit_out": ev49["credit_out"], "status": ev49["status"],
@@ -3126,6 +3246,27 @@ def main():
             "token49_supported_windows_10_9_9": bool(token49_analysis["supported_windows_10_9_9_not_all_enabled"]),
             "token49_new_LOAD_conflicts_blocked_not_contributing": bool(token49_analysis["new_LOAD_accepted_but_conflicts_blocked_not_contributing"]),
             "token49_sha48_matches_D": bool(token49_analysis["sha48_matches_D_9_9_2_22_62_0_22_62_0"]),
+            "token49_subset_interventions_match_D": bool(
+                token49_analysis["subset_interventions"]["remove_new_LOAD_0_0_alone"]["blocked_keys"]
+                == token49_analysis["subset_interventions"]["baseline"]["blocked_keys"]
+                and token49_analysis["subset_interventions"]["remove_new_LOAD_0_0_alone"]["participating"]
+                == token49_analysis["subset_interventions"]["baseline"]["participating"]
+                and token49_analysis["subset_interventions"]["remove_new_LOAD_0_0_alone"]["union_committed_writes"]
+                == token49_analysis["subset_interventions"]["baseline"]["union_committed_writes"]
+                and any(w["field"] == [0, 4] and int(w["value"]) == 2
+                        for w in token49_analysis["subset_interventions"]["remove_opposing_LOAD_0_36"]["union_committed_writes"])
+                and any(w["field"] == [0, 4] and int(w["value"]) == 1
+                        for w in token49_analysis["subset_interventions"]["remove_both_value2_providers_0_0_0_24"]["union_committed_writes"])),
+            "token49_historical_delta12_not_necessary": bool(token49_analysis["historical_delta12_not_necessary_for_LOAD_activation"]),
+            "token49_current_value12_supply_distinct_from_history_delta": bool(token49_analysis["current_value12_supply_distinct_from_history_delta"]),
+            "token49_same_value_provider_addr24_reads_product12": bool(token49_analysis["same_value_provider_addr24_reads_product12"]),
+            "token49_productive_inheritance_claim_rejected": bool(token49_analysis["productive_inheritance_from_new_LOAD_claim_rejected"]),
+            "token49_control_mediated_reader_shift_derived": bool(token49_analysis["control_mediated_reader_shift"]["control_mediated_reader_shift_derived"]),
+            "token49_accepted_protocol_distinct_from_participants": bool(
+                len(token49_analysis["eligible_protocol_identities"]) > len(token49_analysis["actual_participating_identities"])
+                and len(token49_analysis["blocked_eligible_identities"]) > 0),
+            "token49_future_reader_unavailable_not_negative_functional_proof": bool(
+                token49_analysis["resulting_future_organization"]["future_reader_status"].startswith("UNAVAILABLE/UNOBSERVED")),
             "no_history_stitching_with_widechar": True,
             "no_native_call": True,
         },
@@ -3143,11 +3284,11 @@ def main():
         "internal_products": "fixed/continuous actual archived finite chains; US1 actual archived joint rule formation.",
         "external_physical_sources": "widechar external token (actual archived single call); E5 gate/TTL from separate D04 v0.3 lineage (README verified elsewhere); not UH2 natural evidence.",
         "constructed_mathematical_variants": "3x2 relation-stage conditional grid, odd-arg/even variants, and endpoint/restore patches are pure mathematical variants, not actual archived commits or native runs.",
-        "audit_basis": "D AUD-687-692 8-token x3-actor input ROM evaluation, token49 full counterfactual witness with SHA48, paired history normalization, conflict/union/credit attribution and future organization check derived here with SHA256 bindings; no native transition, new budget, or frozen change.",
+        "audit_basis": "D AUD-693-698 token49 relation-subset interventions, accepted-vs-participant attribution, historical delta vs current supply separation, control-mediated conditional reader shift and paired material/history effects derived here with SHA256 bindings; no native transition, new budget, or frozen change.",
     }
 
     result = {
-        "schema": "u1r-uh2-existing-product-enabling-analysis-v11-aud687-692",
+        "schema": "u1r-uh2-existing-product-enabling-analysis-v12-aud693-698",
         "zero_machine_transitions": True,
         "sources": {k: {"path": v, "sha256": sha(ROOT / v)} for k, v in FILES.items()},
         "implementation_module_sources": implementation_module_sources,
@@ -3197,6 +3338,7 @@ def main():
             "Endpoint 69-word scan: 66 unsupported op7 + 3 WRITE at addr48 (306 fields). Nine suffix variants (x,y at fields11/12) all derive same three WRITE loci and write maps (12=1,12=2,11=2) regardless old target read values; all9x8=72 eligibility subsets compose only targets11/12, zero prefix/family violations; credit rejection writes none. SHA48 gate ROM 11 evaluations x3889 ops=42779: actor0 trigger/k/v sequence matches expected, actors1/2 [8,77,1]; only suffix02 fires writing material index78 old0 new0 (no material change). Strengthened closure under ABSENT, before TTL release, fixed other fields preserves family through INPUT/AGE/GATE/relation projection; tick/cursor/history/credit not claimed invariant; actual tape one remaining token, extended ABSENT hypothetical not authorized; no proof non-ABSENT/post-TTL.",
             "Widechar prefix-breaking reachability via actual frozen input ROM on actual continuous endpoint state with actual endpoint history (no widechar history stitching): 8 tokens x3 actors=24 input ROM evaluations match D words/changed trits; four prefix-breaking tokens [0,49,66,20013]; token65/26126 do not break prefix but change suffix/other content, form new offered relations and activated/committed new material output paths (token65 material2+control1, token26126 material4); new offered loci include empty-write ALLOC/SEAL; commit does not prove newly formed relation committed; baseline ABSENT forms no new relation and clears product with no changed writes. New offered relation distinguished from activated/committed productive path; archived tokens do not prove other tokens cannot break prefix; no native call.",
             "Token49 full counterfactual witness: input word [2,0,2,2] LOAD arg8; SHA48 all3 [9,9,2],[22,62,0],[22,62,0] no gate; supported windows per actor 10/9/9, derived relations 7/9/9; LOAD reads P0=3 field12=2, R0 old1 offers R0=2; actual history word [2,1,2,0] delta10 and12 activate LOAD (paired zero-delta history no eligible; pre-input history delta10 only still 13 eligible); full credit status COMMIT requested/charged47071<=GRANT credit_out6177; LOAD eligible but conflicts on R0 field4 with other writers, blocked keys [0,4],[1,4],[2,4], not participating/contributing; union committed [0,2]=4 control P0, [0,11]=2,[0,12]=2 same-value material; conflict target12 table word [2,0,2,2] index2 result2; resulting word stays [2,0,2,2] LOAD, control P0 3->4, no further step cursor3=tape length; future reader unobserved; no native call/Unicode exhaustion/history stitching.",
+            "Token49 subset interventions: remove new LOAD(0,0) alone leaves blocked keys/participants/union same; remove opposing LOAD(0,36) yields R0=2 with two providers (0,0),(0,24); remove both value2 providers yields R0=1; conditional relation-stage interventions not native state/cost replay. Accepted protocol identities differ from actual participants (eligible13, participating4, blocked9); matching union pair not causal contribution in general; union value providers recorded separately. Historical delta12 not necessary for LOAD activation (pre-input history support {10} still eligible13; actual {10,12}); current value12=2 supply distinct from history delta; input leaves value12=2; same-value provider addr24 also reads product12; productive inheritance from new LOAD rejected. Control-mediated conditional reader shift: P0 3->4 adds field13 to conditional next LOAD reads (field12 remains; before reads12 not13), not observed execution and tape not extended. Future reader at EOF marked UNAVAILABLE/UNOBSERVED, not negative functional proof.",
             "Widechar external source changes same-call offered relations; across-call dependency replenishment unobserved, not impossible.",
             "GAP13/U10/common Phi OPEN; 9b/10 not passed; no downstream reuse or recursive accumulation proof.",
         ],
@@ -3208,7 +3350,7 @@ def main():
             "No proof of recursive accumulation, universal function criterion, downstream reuse, or future organization from endpoint products15/12; no archived future reader observed; conditional recurrence is constructed, not native/archived; archives not stitched; OCC constraints are bounded witnesses/evidence criteria, not five universal laws.",
             "Endpoint closure is pure phase-aware closure under explicitly fixed tick/cursor/tape/token conditions only; EOF/tick are external stopping conditions, not structural obstruction; empty delta is local quiescence not global absorption; widechar/gate/US1 compared separately.",
             "Local modification probes are constructed zero-delta one-step pure closure states, not archived reachable and not endogenous product formation; instruction/table dual role and structural reader/supply possibilities do not prove endogenous reachability; empty-write ALLOC never eligible; new target/value pair not generally identical to new target coordinate; COMMIT status alone not Q proof.",
-            "Prefix(2,1) invariant is conditional on unchanged physical phases and same offered relations; external input, internal GATE, or newly formed relation could break it; not global obstruction. Strengthened ABSENT closure scope excludes tick/cursor/history/credit invariance and non-ABSENT/post-TTL proof. Widechar input ROM: 4 tokens break prefix, 65/26126 do not but form new offered/productive paths; token49 accepted LOAD blocked by R0 conflict; not proof for other tokens/Unicode exhaustion; histories not stitched.",
+            "Prefix(2,1) invariant is conditional on unchanged physical phases and same offered relations; external input, internal GATE, or newly formed relation could break it; not global obstruction. Strengthened ABSENT closure scope excludes tick/cursor/history/credit invariance and non-ABSENT/post-TTL proof. Widechar input ROM: 4 tokens break prefix, 65/26126 do not but form new offered/productive paths; token49 accepted LOAD blocked by R0 conflict; subset interventions conditional relation-stage not native state/cost replay; accepted protocol != actual participants; matching union pair != causal contribution in general; future reader unavailable at EOF is unobserved not negative functional proof; control reader shift conditional not observed execution; not proof for other tokens/Unicode exhaustion; histories not stitched.",
         ],
     }
     with open(OUT, "w", encoding="utf-8") as f:

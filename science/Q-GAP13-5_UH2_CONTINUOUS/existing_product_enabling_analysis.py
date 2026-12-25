@@ -5295,6 +5295,54 @@ def main():
         "history_clearing_independently_observed": "NOT_RECORDED",
         "consumption_boundary": "US1 schema lacks latent_cleared/history fields; absence is schema limitation not evidence of no actual consumption; structural corroboration only",
     }
+    seven_by_label = {r["label"]: r for r in seven_AB}
+    fixed_trig_row = seven_by_label.get("fixed8_S_uh2_table_history_trigger_call0")
+    ming_row = seven_by_label.get("widechar6_S_wide_unicode_ming_call0")
+    def status(cond):
+        return "TRUE_OBSERVED" if cond else "FALSE_OBSERVED"
+    _requirement_matrix = {
+        "A_current_law": {
+            "fixed8_positive": status(fixed_positive_witness["all_clauses_satisfied"]),
+            "continuous_target12": status(bool(c1_stage["lookups"] and c1_stage["lookups"][0]["result"] == 2)),
+            "fixed_trigger_conflict2": status(fixed_trig_lookup["result"] == 2),
+            "alloc_atomic": status(atomic_allocation_counterexample["findings"]["native_whole_writer_blocks_both_union_empty_legal"]),
+            "ming_history": status(bool(ming_row and ming_row["A"]["history_after_matches_archive"])),
+            "bounded": "TRUE_OBSERVED_FOR_ARCHIVED_CASES_NOT_GENERAL",
+        },
+        "B_declared_only": {
+            "fixed8_positive": "NOT_TESTED",
+            "continuous_target12": "NOT_TESTED",
+            "fixed_trigger_conflict2": status(bool(fixed_trig_row and fixed_trig_row["B"]["committed_writes_match_archive"])),
+            "alloc_atomic": "NOT_TESTED",
+            "ming_history": status(bool(ming_row and ming_row["B"]["history_after_matches_archive"])),
+            "bounded": "PARTIAL_SEVEN_SNAPSHOTS_NOT_GENERAL",
+        },
+        "C_min_value": {
+            "fixed8_positive": "NOT_TESTED",
+            "continuous_target12": status(bool(continuous_conflict and min(continuous_conflict["values"]) == continuous_conflict["result"])),
+            "fixed_trigger_conflict2": status(bool(min(fixed_trig_lookup["values"]) == fixed_trig_lookup["result"])),
+            "alloc_atomic": "NOT_TESTED",
+            "ming_history": "NOT_TESTED",
+            "bounded": "NOT_TESTED",
+        },
+        "D_relation_word_table": {
+            "fixed8_positive": "NOT_TESTED",
+            "continuous_target12": status(bool(candidate_D["findings"]["D_matches_archived_continuous_conflict"])),
+            "fixed_trigger_conflict2": status(bool(candidate_D["findings"]["D_matches_archived_fixed_conflict"])),
+            "alloc_atomic": "NOT_TESTED",
+            "ming_history": "NOT_TESTED",
+            "bounded": "UNKNOWN_PROPOSED_COST_UNPROVED" if candidate_D.get("cost_claim_unproved") else "NOT_TESTED",
+        },
+        "per_key_candidate": {
+            "fixed8_positive": "NOT_TESTED",
+            "continuous_target12": "NOT_TESTED",
+            "fixed_trigger_conflict2": "NOT_TESTED",
+            "alloc_atomic": status(bool(atomic_allocation_counterexample["findings"]["native_whole_writer_blocks_both_union_empty_legal"]
+                                          and not atomic_allocation_counterexample["findings"]["candidate_per_key_union_103_illegal_unfinished_owner"])),
+            "ming_history": "NOT_TESTED",
+            "bounded": "ONLY_SPECIFIC_SNAPSHOT_NOT_GENERAL",
+        },
+    }
     requirement_witness = {
         "requirement": "Existing productive organization remains available and actually contributes to formation of another effective organization under bounded resources; distinguish preservation vs replacement, actual consumption, provenance.",
         "positive_witness_fixed8": fixed_positive_witness,
@@ -5317,26 +5365,9 @@ def main():
             "meets_requirement": False,
             "scope": "specific per-key counterexample only; not general per-key boundedness",
         },
-        "law_requirement_matrix": {
-            "A_current_law": {"fixed8_positive": "TRUE_OBSERVED", "continuous_target12": "TRUE_OBSERVED",
-                              "fixed_trigger_conflict2": "TRUE_OBSERVED", "alloc_atomic": "TRUE_OBSERVED",
-                              "ming_history": "TRUE_OBSERVED",
-                              "bounded": "TRUE_OBSERVED_FOR_ARCHIVED_CASES_NOT_GENERAL"},
-            "B_declared_only": {"fixed8_positive": "NOT_TESTED", "continuous_target12": "NOT_TESTED",
-                                "fixed_trigger_conflict2": "FALSE_OBSERVED", "alloc_atomic": "NOT_TESTED",
-                                "ming_history": "FALSE_OBSERVED", "bounded": "PARTIAL_SEVEN_SNAPSHOTS_NOT_GENERAL"},
-            "C_min_value": {"fixed8_positive": "NOT_TESTED", "continuous_target12": "FALSE_OBSERVED",
-                            "fixed_trigger_conflict2": "FALSE_OBSERVED", "alloc_atomic": "NOT_TESTED",
-                            "ming_history": "NOT_TESTED", "bounded": "NOT_TESTED"},
-            "D_relation_word_table": {"fixed8_positive": "NOT_TESTED", "continuous_target12": "FALSE_OBSERVED",
-                                      "fixed_trigger_conflict2": "FALSE_OBSERVED", "alloc_atomic": "NOT_TESTED",
-                                      "ming_history": "NOT_TESTED", "bounded": "UNKNOWN_PROPOSED_COST_UNPROVED"},
-            "per_key_candidate": {"fixed8_positive": "NOT_TESTED", "continuous_target12": "NOT_TESTED",
-                                  "fixed_trigger_conflict2": "NOT_TESTED",
-                                  "alloc_atomic": "FALSE_OBSERVED_SPECIFIC_COUNTEREXAMPLE",
-                                  "ming_history": "NOT_TESTED",
-                                  "bounded": "ONLY_SPECIFIC_SNAPSHOT_NOT_GENERAL"},
-        },
+        "law_requirement_matrix": _requirement_matrix,
+        "matrix_status_source": "derived from existing bounded observations/records; statuses are evidence labels not independent full-law executions; untested cells explicitly NOT_TESTED",
+        "matrix_is_evidence_status_not_law_execution": True,
         "bounded_obstruction_constraints": [
             "Context-dependent material conflict resolution must reproduce fixed trigger field10={0,1}->2 and continuous target12={1,2}->2; fixed value-only and relation-word-only laws fail these archived witnesses (conditional on choosing exact projection).",
             "Effective support must preserve aligned target-window behavior (B loses fixed trigger union/Ming history).",
@@ -5349,11 +5380,42 @@ def main():
         "exact_inheritance_constraints_conditional_on_exact_projection_not_universal_necessity": True,
         "scope": "bounded archived witness/obstruction over existing seeded chains and tested laws; not natural 9b/10 proof, not universal impossibility, no native run",
     }
-    # AUD-773 productive retention and downstream consumption of product15 from actual fixed endpoint
+    # AUD-775-779 revised productive retention/demand causality and whole-network construction/impossibility
     fixed_ep_call = as_list(fixed["events"]["S_uh2_rule_chain"]["candidate"])[-1]
     fixed_ep_state = endpoint_state_from_archive(fixed_ep_call)
     fixed_ep_delta = delta_keys_from_rows(fixed_ep_state["history"], fixed_ep_state["rows"])
+    fixed_ep_view = closure_phase_view(fixed_ep_state)
+    fixed_ep_supported = []
+    fixed_ep_unsupported_nondefault = []
+    for j in range(C):
+        for k in range(0, 92, 4):
+            word = [int(fixed_ep_state["rows"][j][M + k + i]) for i in range(4)]
+            dec = decode_word(word)
+            if dec["kind"] == "UNSUPPORTED":
+                if word != [2, 1, 0, 0]:
+                    fixed_ep_unsupported_nondefault.append({"actor": j, "address": k, "word": word,
+                                                           "decode": dec})
+            else:
+                fixed_ep_supported.append({"actor": j, "address": k, "word": word, "decode": dec})
+    endpoint_reconstruction = {
+        "field_count": sum(len(r) for r in fixed_ep_state["rows"]),
+        "delta_keys": fixed_ep_delta,
+        "sole_delta_0_15_0_to_2": bool(fixed_ep_delta == [[0, 15]]),
+        "supported_words": fixed_ep_supported,
+        "actor0_addr0_word_0201_and_actors1_2_addr48_0202": bool(
+            any(x["actor"] == 0 and x["address"] == 0 and x["word"] == [0, 2, 0, 1]
+                for x in fixed_ep_supported)
+            and any(x["actor"] == 1 and x["address"] == 48 and x["word"] == [0, 2, 0, 2]
+                    for x in fixed_ep_supported)
+            and any(x["actor"] == 2 and x["address"] == 48 and x["word"] == [0, 2, 0, 2]
+                    for x in fixed_ep_supported)),
+        "actor0_other_nondefault_word_2120_unsupported": bool(
+            any(x["actor"] == 0 and x["word"] == [2, 1, 2, 0] for x in fixed_ep_unsupported_nondefault)),
+        "actual_tape_token_at_cursor": int(fixed_ep_state["tape"][fixed_ep_state["cursor"]]),
+        "simulated_step_is_conditional_not_archived_third_transition": True,
+    }
     demand_tokens = [1114112, 65, 26126, 49]
+    original_producer_loci = {(1, 48), (2, 48)}
     demand_cases = []
     for token in demand_tokens:
         cf_state = {
@@ -5371,57 +5433,94 @@ def main():
         ns_d, ev_d = closure_step(cf_state)
         rows_pre_d = [[int(x) for x in r] for r in view_d["pre_rel_rows"]]
         rels_d = [normalize_archive_rel(r) for r in as_list(view_d["relations"])]
-        old_locus_rels = [r for r in rels_d if r["actor"] == 0 and r["address"] == 0]
-        old_locus = old_locus_rels[0] if old_locus_rels else None
-        old_locus_persists = bool(
-            old_locus and new_rel_actor0
-            and old_locus["kind"] == new_rel_actor0["kind"]
-            and old_locus["word"] == new_rel_actor0["word"]
-            and old_locus["writes"] == new_rel_actor0["writes"])
+        tracked_locus_rels = [r for r in rels_d if r["actor"] == 0 and r["address"] == 0]
+        tracked_locus = tracked_locus_rels[0] if tracked_locus_rels else None
+        tracked_locus_persists = bool(
+            tracked_locus and new_rel_actor0
+            and tracked_locus["kind"] == new_rel_actor0["kind"]
+            and tracked_locus["word"] == new_rel_actor0["word"]
+            and tracked_locus["writes"] == new_rel_actor0["writes"])
         support_d = [{"actor": int(e[0]), "address": int(e[1]), "keys": e[2], "decision": bool(e[3])}
                      for e in ev_d["support"]]
         readers15 = [e for e in support_d
                      if any(list(map(int, k[0])) == [0, 15] and bool(e["decision"]) for k in as_list(e["keys"]))]
+        reader_other_keys = {}
+        for e in readers15:
+            other = [list(map(int, k[0])) for k in as_list(e["keys"])
+                     if list(map(int, k[0])) != [0, 15]]
+            reader_other_keys[f"{e['actor']}:{e['address']}"] = other
+        external_readers = [e for e in readers15 if not (e["actor"] == 0 and e["address"] == 0)]
         committed_d = ev_d["committed_writes"]
         changed_d = [w for w in committed_d
                      if int(rows_pre_d[int(w["field"][0])][int(w["field"][1])]) != int(w["value"])]
         changed_mat = [w for w in changed_d if 9 <= int(w["field"][1]) < 101]
         changed_ctl = [w for w in changed_d if 0 <= int(w["field"][1]) < 9]
-        reader15_outputs_changed = []
+        changed_set = {(tuple(map(int, cw["field"])), int(cw["value"])) for cw in changed_d}
+        reader15_matching_outputs = []
         for e in readers15:
             rels_match = [r for r in rels_d if r["actor"] == e["actor"] and r["address"] == e["address"]]
             if rels_match:
-                writes = rels_match[0]["writes"]
-                if any((tuple(map(int, w[0])), int(w[1])) in
-                       {(tuple(map(int, cw["field"])), int(cw["value"])) for cw in changed_d}
-                       for w in writes):
-                    reader15_outputs_changed.append([e["actor"], e["address"], writes])
+                matched = [w for w in rels_match[0]["writes"]
+                           if (tuple(map(int, w[0])), int(w[1])) in changed_set]
+                if matched:
+                    reader15_matching_outputs.append({"actor": e["actor"], "address": e["address"],
+                                                      "matching_changed_writes": matched})
         product15_cleared = any(tuple(map(int, k)) == (0, 15) for k in as_list(ev_d["cleared"]))
-        output15_changed = any(w["field"] == [0, 15] and int(w["value"]) != 2 for w in changed_d)
-        downstream_distinct = [e for e in readers15 if not (e["actor"] == 0 and e["address"] == 0)]
+        # history-only normalization of field15 to current value: remove delta15, keep all other fields/phases
+        disabled_by_removing_delta15 = []
+        for e in support_d:
+            fields = {tuple(map(int, k[0])) for k in as_list(e["keys"])}
+            if e["decision"] and (0, 15) in fields and fields == {(0, 15)}:
+                disabled_by_removing_delta15.append([e["actor"], e["address"]])
+        # original producers actors1/2 addr48 evaluation under demand
+        orig_producer_results = []
+        for (j, a) in sorted(original_producer_loci):
+            sup = next((e for e in support_d if e["actor"] == j and e["address"] == a), None)
+            rels_m = [r for r in rels_d if r["actor"] == j and r["address"] == a]
+            relw = rels_m[0]["writes"] if rels_m else []
+            matched = [w for w in relw if (tuple(map(int, w[0])), int(w[1])) in changed_set]
+            orig_producer_results.append({
+                "actor": j, "address": a, "present": bool(rels_m),
+                "support_keys": sup["keys"] if sup else [], "eligible": bool(sup and sup["decision"]),
+                "writes": relw, "matching_changed_outputs": matched,
+            })
+        current15 = int(rows_pre_d[0][15])
+        history15 = int(fixed_ep_state["history"][0][15])
         demand_cases.append({
             "token": int(token),
             "demand_type": "actual_archived_ABSENT" if int(token) == 1114112 else "conditional_external_input",
+            "simulated_step_token": int(token),
             "phase_gates": view_d["gates"], "phase_releases": view_d["releases"],
-            "old_locus_actor0_addr0_after": None if old_locus is None else {
-                "kind": old_locus["kind"], "word": old_locus["word"], "writes": old_locus["writes"]},
-            "old_locus_actor0_addr0_persists": bool(old_locus_persists),
+            "tracked_new_locus_actor0_addr0_after": None if tracked_locus is None else {
+                "kind": tracked_locus["kind"], "word": tracked_locus["word"], "writes": tracked_locus["writes"]},
+            "tracked_new_locus_persists": bool(tracked_locus_persists),
+            "tracked_new_locus_is_newly_formed_not_original_producer": True,
+            "original_producers_evaluated": orig_producer_results,
             "product15_effective_readers": readers15,
+            "product15_reader_count_total": len(readers15),
+            "external_product15_reader_count": len(external_readers),
+            "reader_other_delta_support_keys": reader_other_keys,
             "product15_cleared": bool(product15_cleared),
-            "downstream_distinct_product15_readers": [[e["actor"], e["address"], e["keys"]]
-                                                      for e in downstream_distinct],
-            "downstream_distinct_count": len(downstream_distinct),
-            "readers15_with_changed_output": reader15_outputs_changed,
+            "downstream_distinct_count": len(external_readers),
+            "reader15_matching_changed_outputs": reader15_matching_outputs,
+            "history_only_remove_delta15_disables_eligible_relations": disabled_by_removing_delta15,
+            "history_only_remove_delta15_changes_any_eligibility": bool(disabled_by_removing_delta15),
+            "current_field15_after_phase": current15,
+            "history_field15": history15,
+            "original_product_value_2_preserved": bool(current15 == 2),
+            "delta_coordinate_not_preserved_original_product": True,
+            "current_material_value_intervention_performed": False,
             "committed_writes": committed_d,
             "changed_writes": changed_d,
             "changed_material_writes": changed_mat,
             "changed_control_writes": changed_ctl,
-            "output15_changed_from_2": bool(output15_changed),
-            "productive_retention_beyond_same_value_replay": bool(
-                changed_d and (product15_cleared and (downstream_distinct or reader15_outputs_changed))),
+            "matching_pair_coincidence_only_not_causal": True,
+            "productive_retention_causal_proof": False,
             "status": ev_d["status"],
             "requested_cost": ev_d["requested_cost"], "charged_cost": ev_d["charged_cost"],
-            "credit_out": ev_d["credit_out"], "within_credit": bool(ev_d["charged_cost"] <= GRANT),
+            "credit_out": ev_d["credit_out"],
+            "charged_plus_credit_out_equals_53248": bool(int(ev_d["charged_cost"]) + int(ev_d["credit_out"]) == GRANT),
+            "within_credit": bool(int(ev_d["charged_cost"]) <= GRANT),
             "cursor_out": ev_d["cursor_out"], "tick_out": ev_d["tick_out"],
             "external_stop_conditions": (
                 (["EOF cursor==tape_length"] if int(ev_d["cursor_out"]) >= len(cf_state["tape"]) else [])
@@ -5432,8 +5531,7 @@ def main():
     conditional_changed = [c for c in demand_cases if c["token"] != 1114112]
     retention_analysis = {
         "endpoint": "fixed8 S_uh2_rule_chain call1 actual endpoint",
-        "endpoint_delta_keys": fixed_ep_delta,
-        "product15_in_endpoint_delta": bool([0, 15] in fixed_ep_delta),
+        "endpoint_reconstruction": endpoint_reconstruction,
         "actual_archived_demand_ABSENT": actual_demand,
         "conditional_demand_cases": conditional_changed,
         "findings": {
@@ -5443,30 +5541,109 @@ def main():
                 and actual_demand["product15_effective_readers"][0]["actor"] == 0
                 and actual_demand["product15_effective_readers"][0]["address"] == 0
                 and not actual_demand["changed_writes"]
-                and not actual_demand["productive_retention_beyond_same_value_replay"]),
-            "actual_absent_no_downstream_distinct_consumption": bool(
-                actual_demand["downstream_distinct_count"] == 0),
+                and not actual_demand["productive_retention_causal_proof"]),
+            "actual_absent_no_downstream_distinct_consumption": bool(actual_demand["downstream_distinct_count"] == 0),
             "actual_absent_eof_tick_bound_no_further_step": bool(
                 actual_demand["cursor_out"] >= 3 and actual_demand["tick_out"] >= closure_tick_bound),
-            "old_locus_persists_under_actual_absent": bool(actual_demand["old_locus_actor0_addr0_persists"]),
-            "old_locus_does_not_persist_under_changed_external_demand": bool(
-                all(not c["old_locus_actor0_addr0_persists"] for c in conditional_changed)),
-            "locus_persistence_is_not_functional_preservation": True,
-            "conditional_external_tokens_show_product15_cleared_with_changed_outputs": bool(
-                all(c["product15_cleared"] and c["changed_writes"] for c in conditional_changed)),
-            "conditional_external_tokens_show_distinct_downstream_readers_or_changed_outputs": bool(
-                all((c["downstream_distinct_count"] > 0 or c["readers15_with_changed_output"]) for c in conditional_changed)),
-            "conditional_downstream_consumption_requires_external_input_and_not_native": True,
-            "existing_law_obstruction_at_actual_endpoint": "actual inherited endpoint leaves one ABSENT token; product15 delta has only same-value self-reader actor0 addr0; commit clears delta15 with no changed material output; cursor reaches tape length and tick bound; no downstream distinct consumer reachable within archived boundaries",
-            "specific_construction_constraint": "to obtain productive retention beyond same-value replay/downstream consumption under actual demand, a candidate must supply an effective reader of product15 (or equivalent retained delta) that produces a changed output while preserving legal atomic lifecycle/history and resources, or preserve the delta across a step without clearing; existing endpoint has neither and external-input conditional cases alter the old locus and are not native retention; no forced new locus/native run",
-            "evidence_boundary": "actual ABSENT case is archived endpoint pure closure; external token cases are constructed demand counterfactuals using actual endpoint history; no native run/exhaustive token claim",
+            "tracked_new_locus_persists_under_actual_absent": bool(actual_demand["tracked_new_locus_persists"]),
+            "tracked_new_locus_not_original_producer": True,
+            "original_producers_evaluated_under_actual_and_conditional_demand": True,
+            "word_change_alone_not_functional_loss": True,
+            "token49_word_0221_same_write_map_as_0201": bool(
+                (lambda x: bool(x and x["word"] == [0, 2, 2, 1]
+                                and x["writes"] == new_rel_actor0["writes"]))(
+                    next(c for c in conditional_changed if c["token"] == 49)["tracked_new_locus_actor0_addr0_after"])),
+            "external_cases_total_product15_readers_2": bool(
+                all(c["product15_reader_count_total"] == 2 for c in conditional_changed)),
+            "current_material_product_preserved_only_for_absent_and_ming": bool(
+                actual_demand["original_product_value_2_preserved"]
+                and next(c for c in conditional_changed if c["token"] == 26126)["original_product_value_2_preserved"]
+                and not next(c for c in conditional_changed if c["token"] == 65)["original_product_value_2_preserved"]
+                and not next(c for c in conditional_changed if c["token"] == 49)["original_product_value_2_preserved"]),
+            "delta_coordinate_cannot_be_equated_with_preserved_product": True,
+            "external_cases_history_only_delta15_removal_changes_no_eligibility": bool(
+                all(not c["history_only_remove_delta15_changes_any_eligibility"] for c in conditional_changed)),
+            "actual_absent_history_only_delta15_removal_disables_self_reader": bool(
+                actual_demand["history_only_remove_delta15_changes_any_eligibility"]),
+            "no_external_output_attributable_to_activation_by_delta15": bool(
+                all(not c["history_only_remove_delta15_changes_any_eligibility"] for c in conditional_changed)),
+            "ming_zero_matching_changed_outputs_from_product15_readers": bool(
+                len(next(c for c in conditional_changed if c["token"] == 26126)["reader15_matching_changed_outputs"]) == 0),
+            "matching_reader_output_pair_not_causal_attribution": True,
+            "productive_retention_predicate_not_valid_as_proof": True,
+            "external_readers_all_have_other_delta_support": bool(
+                all(all(len(v) > 0 for v in c["reader_other_delta_support_keys"].values())
+                    for c in conditional_changed)),
+            "current_value_intervention_distinct_and_not_performed": True,
+            "all_demand_charged_plus_credit_out_53248": bool(all(c["charged_plus_credit_out_equals_53248"] for c in demand_cases)),
+            "local_endpoint_closed_as_conditional_boundary_not_universal_obstruction": True,
+            "EOF_tick_bound_external_not_structural": True,
+            "no_mandatory_delta_preservation_or_new_reader_law_derived": True,
+            "evidence_boundary": "actual ABSENT case is archived endpoint pure closure; external token cases are constructed conditional demand counterfactuals; no native run/exhaustive grid; current value intervention not performed",
         },
     }
+    # whole-network construction/impossibility for preservation and further productive contribution
+    whole_network = {
+        "scope": "whole research network synthesis over existing cases and tested laws; no token-grid extension, no P0 expansion, no fixed8 repeat analysis, no native run",
+        "observables": {
+            "actual_material_value": "current material cell values before/after phases and commit (e.g., product15 2 vs changed1)",
+            "history_support": "delta keys intersect effective reads; history-only normalization removes a delta without changing current value",
+            "functional_behavior": "changed output with paired value/history causal attribution, not matching write pairs or same-value replay",
+            "provenance": "actual archived chain vs constructed conditional counterfactual vs external input vs internal gate",
+            "resource": "base+fixed+compare+latent+composition vs GRANT per tick; capacity envelope 6440/69 etc",
+        },
+        "paired_value_history_evidence_existing": {
+            "continuous_3x2_grid": {
+                "v_values": [0, 1, 2], "d_values": [0, 1],
+                "eligibility": "all three relations eligible iff d=1",
+                "output": "target12 output=v iff d=1 else0; exact2 only v=2,d=1",
+                "meaning": "current material/context value controls output; history difference controls activation; value and history are distinguishable",
+            },
+            "us1_recombine_controls": {
+                "joint_both_forms_new_actor0_addr0_target15": us_enabling["both_call1_target_change_0_15_0_to_2"],
+                "onlyB_onlyC_no_target": us_enabling["single_contribution_enough"] is False,
+            },
+            "atomic_ALLOC": {
+                "per_key_partial_union_illegal": atomic_allocation_counterexample["findings"]["candidate_per_key_union_103_illegal_unfinished_owner"],
+                "native_whole_writer_empty_union_legal": atomic_allocation_counterexample["findings"]["native_whole_writer_blocks_both_union_empty_legal"],
+            },
+            "alternatives": {
+                "B_fails": ["fixed_trigger_conflict2", "ming_history"],
+                "C_fails": ["continuous_target12", "fixed_trigger_conflict2"],
+                "D_fails": ["continuous_target12", "fixed_trigger_conflict2"],
+                "per_key_fails": ["atomic_ALLOC_counterexample"],
+            },
+        },
+        "bounded_impossibility_over_existing_evidence": {
+            "no_existing_archive_case_meets_all_preservation_plus_new_productive_contribution": True,
+            "why": {
+                "fixed8": "narrow formation/co-participation; old producers same-value replay; product15 next ABSENT step only same-value self-reader/clear and no downstream changed output",
+                "continuous": "context/output change without new distinct organization; old persists context",
+                "US1": "structural joint formation but history clearing not recorded in schema; no future-demand evidence",
+                "external_conditional": "external input alters current product value/locus (65/49) or retains value but changes supported context; not native retention of old function",
+                "ALLOC": "per-key atomic union invalid lifecycle",
+            },
+            "not_universal_impossibility": True,
+        },
+        "construction_constraint_set": [
+            "Specify which observable changes under intervention (actual material value, history support, functional output, provenance, resource) and which is held fixed.",
+            "Preserve old and form new organization only with changed functional output and paired value/history causal attribution; same-value replay or matching write-pair coincidence is insufficient.",
+            "Maintain atomic whole-writer/lifecycle bundles, legal Q/credit admission, full history semantics, and per-tick resource bounds; external input/GATE provenance must remain explicit.",
+            "Do not mandate delta preservation or a new reader locus; same-locus/context change or external demand may be allowed if its observable and provenance are explicit.",
+        ],
+        "paired_intervention_requirement": "next candidate/construction must include paired current-value and history-support interventions on existing cases and report actual/conditional provenance; descriptive accounting alone is insufficient",
+        "no_native_run": True,
+        "no_token_grid_extension": True,
+        "no_P0_expansion": True,
+        "no_fixed8_repeat_analysis": True,
+    }
     requirement_witness["productive_retention_and_downstream_consumption"] = retention_analysis
+    requirement_witness["whole_network_preservation_construction_or_impossibility"] = whole_network
     unified_org_model["requirement_discriminating_witness_and_obstruction"] = requirement_witness
     unified_org_model["boundaries"]["requirement_research_direction_accepted_not_proof"] = True
     unified_org_model["boundaries"]["requirement_loop_closed_no_routine_map_revision"] = True
     unified_org_model["boundaries"]["legacy_A_not_unique_viable_law"] = True
+    unified_org_model["boundaries"]["local_endpoint_closed_conditional_boundary"] = True
 
     local_exhaustion = {
         "endpoint_evidence": "prior endpoint previews: sole delta cleared, same-value self-writes, no new material change; conditional local exhaustion if pre_rel unchanged and no physical changes",
@@ -5480,11 +5657,11 @@ def main():
         "internal_products": "fixed/continuous actual archived finite chains; US1 actual archived joint rule formation.",
         "external_physical_sources": "widechar external token (actual archived single call); E5 gate/TTL from separate D04 v0.3 lineage (README verified elsewhere); not UH2 natural evidence.",
         "constructed_mathematical_variants": "3x2 relation-stage conditional grid, odd-arg/even variants, and endpoint/restore patches are pure mathematical variants, not actual archived commits or native runs.",
-        "audit_basis": "D AUD-769-774 witness clause/negative/matrix corrections plus actual-endpoint productive retention and conditional demand consumption analysis derived here with SHA256 bindings; no native transition, new budget, or frozen change.",
+        "audit_basis": "D AUD-775-780 endpoint reconstruction, history-only delta15 normalization, current-value vs product preservation, original-producer evaluation, causal attribution correction and whole-network construction/impossibility derived here with SHA256 bindings; no native transition, new budget, or frozen change.",
     }
 
     result = {
-        "schema": "u1r-uh2-existing-product-enabling-analysis-v25-aud769-774",
+        "schema": "u1r-uh2-existing-product-enabling-analysis-v26-aud775-780",
         "zero_machine_transitions": True,
         "sources": {k: {"path": v, "sha256": sha(ROOT / v)} for k, v in FILES.items()},
         "implementation_module_sources": implementation_module_sources,
@@ -5551,6 +5728,7 @@ def main():
             "AUD-759—764: W1 scope clarified to seven snapshots single participating writer same-index only, not changed participant sets/joint contexts; candidate D contract reconciled as proposed assumptions not established (effective reads/history/cost uncosted), retrospective participant filter is negative control not executable candidate law. MAP v0.6 corrections: BR-W reference not proven ASM ancestor; B loses exact projection/history not necessarily functionality; effective read/clear statements scoped to UH2 not all US1/legacy; decision input link fixed to ../PROJECT_MAP.md; MAP node/edge/gap blocks unchanged (48/89, sole S01 active). Next requirement derived from ROOT/Q3-Q5: existing productive organization remains available and actually contributes to formation of another effective organization under bounded resources, distinguishing preservation from replacement; evaluate against archived positive/negative evidence before construction; no forced novelty; no more routine MAP prose revisions; memory-free continuation/maintenance remains separate and not certified this session.",
             "AUD-765—768: documentation loop closed; no routine MAP revision; candidate D explicit_difference labels same-constraint claim as proposed assumption. Archived discriminating witness constructed: fixed8 S_uh2_rule_chain call0->call1 satisfies all requirement clauses—old producers actors1/2 addr48 remain offered/accepted, products fields9,12 form new distinct actor0 addr0 word [0,2,0,1] with eligible support {9,12}, observed output field15 0->2, actual consumption cleared {9,12}, requested40709<=GRANT; negative cases continuous cond (old persists/context output but no new distinct organization), no_table_write, US1 onlyB/C, widechar external single-call, token49 conditional, atomic ALLOC per-key invalid all fail requirement; US1 both structural corroboration but consumption not recorded in schema. Bounded obstruction matrix: A satisfies all clauses; B fails fixed trigger/Ming; C fails continuous target12/fixed trigger; D relation-word fails both conflicts; per-key fails ALLOC atomicity. Scope bounded archived witness/obstruction over tested laws, not natural 9b/10 proof or universal impossibility; no native run.",
             "AUD-769—774 corrections: fixed8 witness all_clauses_satisfied now conjuncts explicit clause_checks; old_same_word_write_maps and old_writers_same_value_replay recorded (old actors1/2 same word/write maps, same-value replay no new material contribution); new word2200->0201, output15 supply R0 field4=2 not product values, raw cleared call0(1,2),(2,2)/call1(0,9),(0,12) union across participants not exclusive attribution, old writers also read target window, no subsequent consumption of15 established; formation AND/activation OR already known. Negative cases corrected: continuous no new locus is narrow-witness only not general absence of new functional organization; no_table call0 same value not productive change; US1 both absent latent schema not evidence of no actual consumption (structural reads/commit distinct from history clearing); widechar single-call controls insufficient observation and ABSENT token is absent supply not external character; token49 negative inheritance claim not proof of conditional contribution. Law matrix no longer hardcoded booleans: statuses TRUE/FALSE observed/NOT_TESTED/UNKNOWN; A not inferred unique viable law; exact-inheritance constraints conditional on exact projection not universal necessity. Actual endpoint productive retention: actual ABSENT next step product15 only self-reader actor0 addr0 same-value write15=2, cleared15, no changed output, no downstream distinct consumer, EOF/tick boundary; conditional external tokens65/26126/49 clear product15 with changed outputs and distinct downstream readers (65/26126) but old actor0 addr0 locus does not persist (word/kind changes), external constructed not native; locus persistence != functional preservation. Specific construction constraint: candidate must provide effective reader of product15/retained delta producing changed output while legal atomic/resource boundaries or preserve delta across step without clearing; no forced new locus/native run.",
+            "AUD-775—780 corrections: matrix statuses now evidence-derived from existing observations (not independent full-law execution) with FALSE_OBSERVED for B/C/D failures and NOT_TESTED elsewhere; A not unique viable law. Endpoint reconstructed 306 fields, sole delta (0,15), supported words actor0 addr0 0201/actors1,2 addr48 0202, actor0 other nondefault 2120 unsupported; simulated ABSENT step is conditional not archived third transition. Demand credit sums ABSENT40709+12539,65 47003+6245,26126 46977+6271,49 47054+6194 all53248; total product15 readers2/2/2 external, readers have other support (3/3,5/3,2/3); history-only field15 normalization changes no external eligibility; no external output attributable to delta15 activation; current-value intervention distinct not performed. 65/49 change current product15 2->1 while Ming retains2; delta coordinate not preserved original product. Tracked actor0 addr0 is newly formed C not original producers actors1/2 addr48; original producers evaluated under demand (ABSENT ineligible; external eligible with respective changed outputs); word change alone not functional loss (49 word0221 same write map0201). Ming zero matching reader changed outputs; 65/49 matching write pairs not causal attribution; productive retention predicate invalid as proof. Local endpoint closed as conditional boundary not universal obstruction (EOF/tick external; no mandatory delta preservation/new reader law). Whole-network construction/impossibility over observables value/history/function/provenance/resource: paired continuous3x2 value-vs-history evidence; bounded impossibility no existing case meets all preservation+new productive contribution; construction constraint set and paired intervention requirement recorded; no token grid/P0/fixed8 repeat/native.",
             "Widechar external source changes same-call offered relations; across-call dependency replenishment unobserved, not impossible.",
             "GAP13/U10/common Phi OPEN; 9b/10 not passed; no downstream reuse or recursive accumulation proof.",
         ],
@@ -5562,7 +5740,7 @@ def main():
             "No proof of recursive accumulation, universal function criterion, downstream reuse, or future organization from endpoint products15/12; no archived future reader observed; conditional recurrence is constructed, not native/archived; archives not stitched; OCC constraints are bounded witnesses/evidence criteria, not five universal laws.",
             "Endpoint closure is pure phase-aware closure under explicitly fixed tick/cursor/tape/token conditions only; EOF/tick are external stopping conditions, not structural obstruction; empty delta is local quiescence not global absorption; widechar/gate/US1 compared separately.",
             "Local modification probes are constructed zero-delta one-step pure closure states, not archived reachable and not endogenous product formation; instruction/table dual role and structural reader/supply possibilities do not prove endogenous reachability; empty-write ALLOC never eligible; new target/value pair not generally identical to new target coordinate; COMMIT status alone not Q proof.",
-            "Prefix(2,1) invariant is conditional on unchanged physical phases and same offered relations; external input, internal GATE, or newly formed relation could break it; not global obstruction. Strengthened ABSENT closure scope excludes tick/cursor/history/credit invariance and non-ABSENT/post-TTL proof. Widechar input ROM: 4 tokens break prefix, 65/26126 do not but form new offered/productive paths; token49 accepted LOAD blocked by R0 conflict; subset interventions conditional relation-stage not native state/cost replay; accepted protocol != actual participants; matching union pair != causal contribution in general; future reader unavailable at EOF is unobserved not negative functional proof; control reader shift conditional not observed execution; not proof for other tokens/Unicode exhaustion; histories not stitched. Successor helper uses hypothetical ABSENT cost only, does not execute physical phases/successor history clearing/full next-state identity; conditional union not actual commit; patches before credit/Q acceptance; current four cases legal/within credit but helper not general full transition. Effective WRITE48 support includes delta15 via target window; P0 history not necessary for field13 write under normalized history. Local P0 research closed at bounded witness; unified organization dependency model is descriptive synthesis with executable archive mapping only, reused archive validation not blind held-out, structure comparison A/B/C; B contract removes implicit actor E augmentation but retains explicit epoch reads (epoch delta constructed not necessarily legal/reachable), compare+history include implicit E; C min-conflict alternative rejects exact inheritance on continuous witness only, no new structural solution; ABC negative controls closed; candidate CAND-CTX-CAP-1 rejected as per-key idea: legal atomic ALLOC counterexample shows illegal unfinished owner, native whole-writer blocks both union empty legal, candidate returns union/clears history on Q invalid, lacks atomic rejection/stale read/credit precheck/HOLE semantics; 11 maps not discriminated; no useful witness; rejection no universal impossibility. ALLOC eligible comparator fixed to two address0 relations; ALLOC cost39068 credit admitted Q invalid; scan width23 vs11 diff9216; duplicate groups23 each distinct reads, member-specific clearing; bounded exact factorization exact on 7+4 old regressions with no persistent index/no cost saving/GATE-AGE invalidation; engineering equivalent only no new physical capability; factorization closed as conditional lemma with credit/Q/COMMIT clearing semantics, aggregate47/36/11/66, group read197 potential support not actual clear, overclear claim rejected, no resource gain, no further engineering rounds, remaining limitations prepare-before-credit/no all-member stale/no charged successor not full transition; content context candidate CAND-CTX-FORM-1 classified baseline consolidation not distinct candidate, no new capability beyond A; capacity envelope conditional bound absent/present residual and avg93.333 at 3 active present not physical refinement/overload proof; genuinely different CAND-CTX-ADDR-1 relation-word table law rejected by both archived conflicts (fixed table trigger and continuous target12 D result0 vs A2), bounded calculation not impossibility; no relabel A/P0/native run. Requirement witness: fixed8 call0->call1 explicit clause_checks all true (old producer same word/write maps and same-value replay, new distinct actor0 addr0 word2200->0201 formed by products9/12, output15 0->2 supplied by R0 field4=2 not product values, raw cleared call0(1,2),(2,2)/call1(0,9),(0,12) union not exclusive attribution, cost40709<=GRANT); negative cases corrected and matrix statuses non-hardcoded (A not unique viable law; exact-inheritance constraints conditional); no mapped universal obstruction. Actual endpoint retention: ABSENT next step only self-reader same-value15 clear no downstream/changed output EOF; conditional external tokens65/26126/49 clear15 with changed outputs/distinct readers but old locus not persist and external/non-native; locus persistence != functional preservation; specific construction constraint derived; no forced new locus/native run.",
+            "Prefix(2,1) invariant is conditional on unchanged physical phases and same offered relations; external input, internal GATE, or newly formed relation could break it; not global obstruction. Strengthened ABSENT closure scope excludes tick/cursor/history/credit invariance and non-ABSENT/post-TTL proof. Widechar input ROM: 4 tokens break prefix, 65/26126 do not but form new offered/productive paths; token49 accepted LOAD blocked by R0 conflict; subset interventions conditional relation-stage not native state/cost replay; accepted protocol != actual participants; matching union pair != causal contribution in general; future reader unavailable at EOF is unobserved not negative functional proof; control reader shift conditional not observed execution; not proof for other tokens/Unicode exhaustion; histories not stitched. Successor helper uses hypothetical ABSENT cost only, does not execute physical phases/successor history clearing/full next-state identity; conditional union not actual commit; patches before credit/Q acceptance; current four cases legal/within credit but helper not general full transition. Effective WRITE48 support includes delta15 via target window; P0 history not necessary for field13 write under normalized history. Local P0 research closed at bounded witness; unified organization dependency model is descriptive synthesis with executable archive mapping only, reused archive validation not blind held-out, structure comparison A/B/C; B contract removes implicit actor E augmentation but retains explicit epoch reads (epoch delta constructed not necessarily legal/reachable), compare+history include implicit E; C min-conflict alternative rejects exact inheritance on continuous witness only, no new structural solution; ABC negative controls closed; candidate CAND-CTX-CAP-1 rejected as per-key idea: legal atomic ALLOC counterexample shows illegal unfinished owner, native whole-writer blocks both union empty legal, candidate returns union/clears history on Q invalid, lacks atomic rejection/stale read/credit precheck/HOLE semantics; 11 maps not discriminated; no useful witness; rejection no universal impossibility. ALLOC eligible comparator fixed to two address0 relations; ALLOC cost39068 credit admitted Q invalid; scan width23 vs11 diff9216; duplicate groups23 each distinct reads, member-specific clearing; bounded exact factorization exact on 7+4 old regressions with no persistent index/no cost saving/GATE-AGE invalidation; engineering equivalent only no new physical capability; factorization closed as conditional lemma with credit/Q/COMMIT clearing semantics, aggregate47/36/11/66, group read197 potential support not actual clear, overclear claim rejected, no resource gain, no further engineering rounds, remaining limitations prepare-before-credit/no all-member stale/no charged successor not full transition; content context candidate CAND-CTX-FORM-1 classified baseline consolidation not distinct candidate, no new capability beyond A; capacity envelope conditional bound absent/present residual and avg93.333 at 3 active present not physical refinement/overload proof; genuinely different CAND-CTX-ADDR-1 relation-word table law rejected by both archived conflicts (fixed table trigger and continuous target12 D result0 vs A2), bounded calculation not impossibility; no relabel A/P0/native run. Requirement witness: fixed8 call0->call1 explicit clause_checks all true (old producer same word/write maps and same-value replay, new distinct actor0 addr0 word2200->0201 formed by products9/12, output15 0->2 supplied by R0 field4=2 not product values, raw cleared call0(1,2),(2,2)/call1(0,9),(0,12) union not exclusive attribution, cost40709<=GRANT); negative cases corrected and matrix statuses evidence-derived; A not unique viable law; exact-inheritance constraints conditional; no mapped universal obstruction. Actual endpoint reconstructed306/sole delta0,15/supported0201/0202/2120 unsupported; ABSENT conditional step only self-reader same-value clear no downstream/changed output EOF; external tokens65/26126/49 credit sums53248, product15 cleared with changed outputs but history-only delta15 normalization leaves external eligibility unchanged, no new output attributable to delta15 activation; current product15 2->1 for65/49, preserved2 forMing; delta coord != preserved product; tracked actor0addr0 is new C not original producers; original producers evaluated; Ming zero matching reader outputs,65/49 matching pairs not causal; retention predicate not proof; local endpoint closed conditional boundary not universal; whole-network paired value/history evidence and bounded impossibility no existing case meets all preservation+productive contribution; construction constraint set/paired interventions required; no token grid/P0/fixed8 repeat/native.",
         ],
     }
     with open(OUT, "w", encoding="utf-8") as f:
@@ -5626,6 +5804,7 @@ def main():
         "requirement_positive_fixed8": fixed_positive_witness["all_clauses_satisfied"],
         "requirement_write_boundary": "bounded archived witness/obstruction only, not natural proof",
         "retention_findings": retention_analysis["findings"],
+        "whole_network_impossibility_bounded": whole_network["bounded_impossibility_over_existing_evidence"]["no_existing_archive_case_meets_all_preservation_plus_new_productive_contribution"],
         "organization_predicate_separation": {
             k: organization_dependency["predicate_separation"][k]
             for k in ("fixed_NEW_reader_relation_requires_D9_or_D12_for_activation",

@@ -876,3 +876,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-25 A · Q-GAP13-5 AUD-769—774见证修正/留存（零转移）
 
 [裁决](../../decisions/A_UH2_AUD769_774_WITNESS_CORRECTIONS_AND_PRODUCTIVE_RETENTION.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/ORGANIZATION_REQUIREMENT_WITNESS_AUDIT.md)、[产品使能v25](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受769-774；fixed8 clause checks/负案例/矩阵修正；实际endpoint ABSENT仅同值clear无downstream，条件external tokens清15伴changed outputs但old locus不persist；locus≠functional preservation；具体构造约束；不例行MAP/无P0/原生。零转移，不新运行预算网格候选不改冻结旧入口；GAP13/U10/Φ OPEN，9b/10未通过。
+
+
+## 2026-12-25 A · Q-GAP13-5 AUD-775—780需求支持/整网不可能性（零转移）
+
+[裁决](../../decisions/A_UH2_AUD775_780_DEMAND_SUPPORT_AND_WHOLE_NETWORK_IMPOSSIBILITY.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/PRODUCTIVE_RETENTION_DEMAND_AUDIT.md)、[产品使能v26](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受775-780；矩阵证据化；endpoint/credit/history-only/current value/producers/causal修正；局部endpoint关闭条件边界；整网构造约束与有界不可能性；不token-grid/P0/fixed8/原生。零转移，不新运行预算网格候选不改冻结旧入口；GAP13/U10/Φ OPEN，9b/10未通过。

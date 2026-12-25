@@ -32,3 +32,8 @@
 ## 三、边界
 
 - 接受AUD-769—774；全部零机器转移/只读归档/纯函数/构造条件反事实；未新建候选或UH-3、未改冻结/旧入口/GRANT/旧证据、未申请或消耗预算、未运行原生调用/自动网格；不做例行MAP修订，MAP保持v0.6 DRAFT；GAP-13/U10/共同Φ OPEN；9b/10未通过。
+
+
+## 后续更正（AUD-775—780，2026-12-25）
+
+- 矩阵改证据条件生成非手写；endpoint306/sole delta0,15/supported0201/0202/2120 unsupported；demand信用和53248；history-only delta15归一external无eligibility变化/无delta15激活归因；current product15 65/49 2→1、Ming2，delta坐标≠保存产品；tracked actor0addr0为新C非原producers，原producers已评估；Ming matching reader outputs0，65/49 matching pair非因果，retention谓词非证明；局部endpoint关闭条件边界；整网五observable/配对证据/有界不可能性与构造约束集；不token-grid/P0/fixed8重复/原生。详见 [AUD-775—780](A_UH2_AUD775_780_DEMAND_SUPPORT_AND_WHOLE_NETWORK_IMPOSSIBILITY.md)。

@@ -22,6 +22,7 @@
    "committed_writes": []
   },
   "rejection_status_note": "Blocked writers are returned in rejected_relations/blocked_keys; status COMMIT means surviving writes commit, not all writers commit. Q_REJECT/legality/epoch/EOF/derive/AGE/GATE/widechar are outside this restricted primitive.",
+  "selector_work_actual_scan": "C0 selector work 0; P counts offered write entries scanned per material key; recorded uncharged; finite bound from offered<=69 and writes<=306",
   "selector_work_units_uncharged": true,
   "stale_lookup_after_rejection_fixed": {
    "blocked_keys": [
@@ -187,6 +188,33 @@
   },
   "status": "Pure primitive prediction on synthetic restricted input; not executed on native machine, no reachability/legality claim; requires prereg+D+user authorization to test natively."
  },
+ "exhaustive_bounded_tests": {
+  "P_selector_value_sets": {
+   "no_keyerror": 10,
+   "nonternary_fallback_target": 6,
+   "sets_tested": 10,
+   "ternary_parity_selected": 4
+  },
+  "four_writer_256_table_words": {
+   "hole_committed": 0,
+   "initial_index3_valid": 192,
+   "initial_valid_but_surviving_index0_invalid": 48,
+   "max_rejection_rounds": 2,
+   "words_tested": 256
+  },
+  "history_update_invariants": {
+   "cases": 512,
+   "invariants_ok": 512
+  },
+  "validator_rejections": {
+   "duplicate_read_key_rejected": true,
+   "duplicate_relation_id_rejected": true,
+   "material_write_value4_rejected": true,
+   "nonmaterial_write_out_of_range_rejected": true,
+   "offered_over_69_rejected": true,
+   "stale_read_value_rejected": true
+  }
+ },
  "inherited_witness_verification": {
   "archived_table_conflicts": {
    "C0": 7,
@@ -225,12 +253,13 @@
   "history": "cleared=Eff committed cap delta; material retained keys kept; simplified slot legality check",
   "resource": "raw=base+612+compare+276; if raw>budget CREDIT_REJECT charged=base+612+276; else composition=sum(4+2|V|); if raw+comp>budget CREDIT_REJECT charged=base+612+276; else COMMIT charged=raw+comp"
  },
- "schema": "u1r-uh2-executable-common-primitive-v2-aud507-511",
+ "rejection_closure_semantics": "Declared deterministic maximal-removal closure: repeatedly remove all writers of any blocked key (nonmaterial conflict, nonternary material conflict, or invalid table result) until stable; rounds bounded by number of eligible relations (<=69). This is the primitive's explicit semantics, not an assumption of native reachability or native one-pass behavior.",
+ "schema": "u1r-uh2-executable-common-primitive-v3-aud513-517",
  "scope_and_boundaries": [
   "ECP-1 is an executable mathematical primitive on a restricted step-package domain, not a u1r candidate source or machine run; no new budget/replay/frozen change.",
   "P is a distinct executable policy reproducing inherited archived witnesses and making a discriminating prediction; it is not claimed superior, native-reachable, legal on full World, endogenous context selection, or common Phi. P uses a fixed parity selector.",
   "C0 remains existing tested law; P's context selection from pre-eligibility offered values is an explicit design choice, not derived necessity.",
-  "Selector work is recorded uncharged; cost formula matches archived calls because selected windows coincide there. Full history/rollback/legality/epoch/widechar closure is not proven.",
+  "Selector work is recorded uncharged (C0=0; P actual offered-write scan count); cost formula matches archived calls because selected windows coincide there. History update matches _latent_history formula on bounded invariants but is not compared to all native history matrices; full rollback/legality/epoch/widechar closure is not proven.",
   "Synthetic discriminating rows have S=0 and externally supplied offered relations; they are not native reachable states."
  ],
  "sources": {

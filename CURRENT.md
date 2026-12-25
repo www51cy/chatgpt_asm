@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-25 A · Q-GAP13-5 AUD-513—518 ECP-1闭合/域修复与原生合法预览判别见证（零转移）。** [裁决](decisions/A_UH2_AUD513_518_ECP1_CLOSURE_AND_NATIVE_PREVIEW_WITNESS.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/ECP1_V2_AUDIT.md) · [ECP-1 v3](science/Q-GAP13-5_UH2_CONTINUOUS/executable_common_primitive.json) · [原生合法预览见证](science/Q-GAP13-5_UH2_CONTINUOUS/native_legal_preview_witness.json) · [MAP](PROJECT_MAP.md)。接受513-518；ECP-1 v3迭代最大移除拒绝闭包(256表字穷举192初有效/48存活无效/0 HOLE/最多2轮)；字段范围/材料写0..3/非材料范围/重复ID/重复读写/陈旧读/offered≤69/读写≤306/budget校验；C0=0/P实际扫描selector计数；早期envelope；512历史不变量；CREDIT_REJECT rows/history保留；P值集10穷举无KeyError。构造合法World/HistoryWorld仅prepare零转移：active(0,1)44 offered含两关系写[1,18]值0/1，delta[1,9]；C0读窗2无delta→0合格无提交；P选窗0两合格冲突表[2,2,0,0]项0=2写[1,18]=2清[1,9]。构造状态非归档可达/未step；P固定奇偶非内生；归档7/7表与11/11调用仍吻合；不建候选预算不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。
+
+
 **2026-12-25 A · Q-GAP13-5 AUD-507—512 ECP-1反例修复与边界校验（零转移）。** [裁决](decisions/A_UH2_AUD507_512_ECP1_COUNTEREXAMPLE_FIXES.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/ECP1_AUDIT.md) · [ECP-1 v2](science/Q-GAP13-5_UH2_CONTINUOUS/executable_common_primitive.json) · [MAP](PROJECT_MAP.md)。接受507-512；修ECP-1：拒绝后陈旧查表改为存活参与值重算(反例K表[1,0,0,2]三写者0/1/2+非材料J冲突→存活{0,1}索引0结果1提交[0,10]=1非陈旧2)；P非三元offered值3回退目标窗不KeyError并拒绝；base+612+276>budget抛envelope；CREDIT_REJECT rows不变且保留历史delta；返回rows_out/history_out/rejected_relations/blocked_keys；status COMMIT仅存活写提交；selector_work未计费/legality未检查/无Q_REJECT/epoch/EOF/derive/AGE/GATE/widechar；严格唯一ID/类型/基数≤256/budget校验。归档表7/7、11/11调用激活/清除/写/费用仍吻合；合成判别预测保持；P固定奇偶非内生律、合成非原生可达、继承匹配非优越。不建候选预算不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。
 
 

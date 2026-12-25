@@ -36,6 +36,11 @@ def sha(p):
 def as_list(x):
     return [] if x is None else (x if isinstance(x, list) else [x])
 
+FIELD_RANGES = {
+    E: (0, 2**32 - 1), S: (0, 3), 2: (0, 91), 3: (0, 91), 4: (0, 3), 5: (0, 3),
+    6: (0, 2**41 - 1), 7: (0, 2**41 - 1), 8: (0, 1), BORN: (0, 2**64 - 1),
+}
+
 def validate_input(rows, history, offered, policy, base_cost, budget):
     if policy not in ("C0_field_window", "P_pre_eligibility_parity"):
         raise ValueError("unknown policy")
@@ -44,14 +49,20 @@ def validate_input(rows, history, offered, policy, base_cost, budget):
             raise ValueError(f"bad {name} shape")
         if any(type(v) is not int for r in mat for v in r):
             raise ValueError(f"non-int {name}")
-        if any(not (0 <= r[k] <= 3) for r in mat for k in range(M, BORN)):
-            raise ValueError(f"bad material value in {name}")
+        for r in mat:
+            for k in range(BORN + 1):
+                if M <= k < BORN:
+                    lo, hi = 0, 3
+                else:
+                    lo, hi = FIELD_RANGES[k]
+                if not (lo <= r[k] <= hi):
+                    raise ValueError(f"field {k} out of restricted range in {name}")
     if type(base_cost) is not int or base_cost < 0:
         raise ValueError("bad base_cost")
     if type(budget) is not int or not (0 <= budget <= GRANT):
         raise ValueError("bad budget")
-    if not isinstance(offered, list) or len(offered) > 256:
-        raise ValueError("offered cardinality bound")
+    if not isinstance(offered, list) or len(offered) > 69:
+        raise ValueError("offered cardinality bound 69")
     ids = set()
     for r in offered:
         if not isinstance(r, dict):
@@ -65,8 +76,9 @@ def validate_input(rows, history, offered, policy, base_cost, budget):
             raise ValueError("duplicate relation id")
         ids.add(rid)
         for field in ("reads", "writes"):
-            if not isinstance(r.get(field), list):
-                raise ValueError(f"bad {field} container")
+            if not isinstance(r.get(field), list) or len(r[field]) > 306:
+                raise ValueError(f"bad {field} container/length")
+            seen_keys = set()
             for item in r[field]:
                 if not (isinstance(item, list) and len(item) == 2):
                     raise ValueError(f"bad {field} item")
@@ -76,6 +88,21 @@ def validate_input(rows, history, offered, policy, base_cost, budget):
                     raise ValueError(f"bad {field} key")
                 if type(v) is not int:
                     raise ValueError(f"bad {field} value type")
+                kk = (k[0], k[1])
+                if kk in seen_keys:
+                    raise ValueError(f"duplicate {field} key")
+                seen_keys.add(kk)
+                if field == "reads":
+                    if v != rows[k[0]][k[1]]:
+                        raise ValueError("stale read value")
+                else:
+                    if M <= k[1] < BORN:
+                        if not (0 <= v <= 3):
+                            raise ValueError("material write value outside 0..3")
+                    else:
+                        lo, hi = FIELD_RANGES[k[1]]
+                        if not (lo <= v <= hi):
+                            raise ValueError("nonmaterial write value outside field range")
 
 def context_window_for_key(rows, offered, key, policy):
     a, f = key
@@ -130,18 +157,35 @@ def primitive_step(rows, history, offered, policy, base_cost, budget=GRANT):
             hv, xv = int(history[j][k]), int(rows[j][k])
             if hv != xv:
                 delta[(j, k)] = (hv, xv)
+    # Early envelope guard before selector/compare work.
+    if base_cost + FIXED + LATENT > budget:
+        raise ValueError("envelope")
     context_selection = {}
     ctx_map = {}
     selector_work_units = 0
+    material_write_keys = []
     for r in offered:
-        for k, _ in as_list(r.get("writes")):
+        for k, _ in r["writes"]:
             key = (int(k[0]), int(k[1]))
-            if M <= key[1] < BORN and key not in context_selection:
-                base = context_window_for_key(rows, offered, key, policy)
-                ctx_map[key] = base
-                context_selection[key] = {"relative_base": base,
-                                          "fields": [[key[0], M + base + i] for i in range(4)]}
-                selector_work_units += len(offered)  # offered scan per key, recorded uncharged
+            if M <= key[1] < BORN and key not in material_write_keys:
+                material_write_keys.append(key)
+    for key in material_write_keys:
+        if policy == "C0_field_window":
+            base = context_window_for_key(rows, offered, key, policy)
+        else:
+            # actual scan of offered write entries for this key
+            scanned = 0
+            vals = set()
+            for r in offered:
+                for k, v in r["writes"]:
+                    if (int(k[0]), int(k[1])) == key:
+                        scanned += 1
+                        vals.add(int(v))
+            selector_work_units += scanned
+            base = context_window_for_key(rows, offered, key, policy)
+        ctx_map[key] = base
+        context_selection[key] = {"relative_base": base,
+                                  "fields": [[key[0], M + base + i] for i in range(4)]}
     eff_by_rel = []
     support = []
     eligible = []
@@ -156,8 +200,6 @@ def primitive_step(rows, history, offered, policy, base_cost, budget=GRANT):
             eligible.append(r)
     compare_cost = sum(1 + len(e) for e in eff_by_rel)
     raw_total = base_cost + FIXED + compare_cost + LATENT
-    if base_cost + FIXED + LATENT > budget:
-        raise ValueError("envelope")
     if raw_total > budget:
         h_new, retained = history_update(rows, history, delta, set())
         return {"status": "CREDIT_REJECT", "requested_cost": raw_total,
@@ -165,47 +207,68 @@ def primitive_step(rows, history, offered, policy, base_cost, budget=GRANT):
                 "composition_cost": 0, "support": support, "eligible_count": len(eligible),
                 "committed_writes": [], "cleared": [], "retained": [list(k) for k in sorted(retained)],
                 "rows_out": [list(r) for r in rows], "history_out": h_new,
-                "rejected_relations": [], "blocked_keys": [],
+                "rejected_relations": [], "blocked_keys": [], "rejection_rounds": 0,
                 "context_selection": {f"{k[0]},{k[1]}": v for k, v in context_selection.items()},
                 "selector_work_units_uncharged": selector_work_units,
                 "delta_keys": [list(k) for k in sorted(delta)]}
-    # collect eligible values
-    values = {}
-    for r in eligible:
-        for k, v in as_list(r.get("writes")):
-            key = (int(k[0]), int(k[1]))
-            values.setdefault(key, set()).add(int(v))
-    nonmat = sorted(k for k, vs in values.items() if len(vs) > 1 and not (M <= k[1] < BORN))
-    nontern = sorted(k for k, vs in values.items() if len(vs) > 1 and M <= k[1] < BORN
-                     and any(v not in (0, 1, 2) for v in vs))
-    invalid = []
-    # First pass: detect invalid table results among all eligible material conflicts.
-    for k, vs in sorted(values.items()):
-        if len(vs) <= 1 or not (M <= k[1] < BORN) or any(v not in (0, 1, 2) for v in vs):
-            continue
-        base = ctx_map[k]
-        word = [int(rows[k[0]][M + base + i]) for i in range(4)]
-        idx = TABLE_INDEX[tuple(sorted(vs))]
-        if word[idx] not in (0, 1, 2):
-            invalid.append(k)
-    blocked = set(nonmat) | set(nontern) | set(invalid)
-    rejected_ids = {(int(r["actor"]), int(r["address"])) for r in eligible
-                    if any(tuple(int(x) for x in k) in blocked for k, _ in as_list(r.get("writes")))}
-    participating = [r for r in eligible if (int(r["actor"]), int(r["address"])) not in rejected_ids]
+    # Iterative deterministic rejection closure: remove writers of any blocked
+    # key (nonmaterial conflict, nonternary material conflict, or invalid table
+    # result) until stable. This is the declared maximal-removal closure of the
+    # restricted primitive, not an assumption about native reachability.
+    participating = list(eligible)
+    rejection_rounds = 0
+    blocked = set()
+    rejected_ids = set()
+    while True:
+        values = {}
+        for r in participating:
+            for k, v in r["writes"]:
+                key = (int(k[0]), int(k[1]))
+                values.setdefault(key, set()).add(int(v))
+        round_blocked = set()
+        for k, vs in values.items():
+            if len(vs) <= 1:
+                continue
+            if not (M <= k[1] < BORN):
+                round_blocked.add(k)
+            elif any(v not in (0, 1, 2) for v in vs):
+                round_blocked.add(k)
+            else:
+                base = ctx_map[k]
+                word = [int(rows[k[0]][M + base + i]) for i in range(4)]
+                idx = TABLE_INDEX[tuple(sorted(vs))]
+                if word[idx] not in (0, 1, 2):
+                    round_blocked.add(k)
+        if not round_blocked:
+            break
+        blocked |= round_blocked
+        new_participating = []
+        for r in participating:
+            if any((int(k[0]), int(k[1])) in round_blocked for k, _ in r["writes"]):
+                rejected_ids.add((int(r["actor"]), int(r["address"])))
+            else:
+                new_participating.append(r)
+        if len(new_participating) == len(participating):
+            raise AssertionError("rejection closure did not shrink")
+        participating = new_participating
+        rejection_rounds += 1
+        if rejection_rounds > len(eligible):
+            raise AssertionError("rejection closure exceeded bound")
     pvalues = {}
     for r in participating:
-        for k, v in as_list(r.get("writes")):
+        for k, v in r["writes"]:
             key = (int(k[0]), int(k[1]))
             pvalues.setdefault(key, set()).add(int(v))
     material_conflicts = sorted(k for k, vs in pvalues.items() if len(vs) > 1 and M <= k[1] < BORN
                                 and all(v in (0, 1, 2) for v in vs))
-    # Recompute lookups on surviving participating values (no stale pre-rejection lookup).
     lookups = {}
     for k in material_conflicts:
         vs = pvalues[k]
         base = ctx_map[k]
         word = [int(rows[k[0]][M + base + i]) for i in range(4)]
         idx = TABLE_INDEX[tuple(sorted(vs))]
+        if word[idx] not in (0, 1, 2):
+            raise AssertionError("invalid table result survived closure")
         lookups[k] = {"field": list(k), "values": sorted(vs), "table_window": [k[0], base],
                       "table_word": word, "table_index": idx, "result": word[idx]}
     composition_cost = sum(4 + 2 * len(pvalues[k]) for k in material_conflicts)
@@ -219,6 +282,7 @@ def primitive_step(rows, history, offered, policy, base_cost, budget=GRANT):
                 "rows_out": [list(r) for r in rows], "history_out": h_new,
                 "rejected_relations": [list(x) for x in sorted(rejected_ids)],
                 "blocked_keys": [list(k) for k in sorted(blocked)],
+                "rejection_rounds": rejection_rounds,
                 "context_selection": {f"{k[0]},{k[1]}": v for k, v in context_selection.items()},
                 "selector_work_units_uncharged": selector_work_units,
                 "delta_keys": [list(k) for k in sorted(delta)]}
@@ -251,6 +315,7 @@ def primitive_step(rows, history, offered, policy, base_cost, budget=GRANT):
         "delta_keys": [list(k) for k in sorted(delta)],
         "composed_conflicts": [lookups[k] for k in material_conflicts],
         "blocked_keys": [list(k) for k in sorted(blocked)],
+        "rejection_rounds": rejection_rounds,
         "legality_checked": False,
     }
 
@@ -395,8 +460,143 @@ def main():
     assert out_reject["history_out"][0][M + 0] == 0  # retained latent difference
     assert out_reject["retained"] == [[0, 9]]
 
+    # AUD-514 exhaustive 256 four-valued table words on four-writer fixture.
+    import itertools
+    closure_word_stats = {"words_tested": 0, "initial_index3_valid": 0,
+                          "initial_valid_but_surviving_index0_invalid": 0,
+                          "hole_committed": 0, "max_rejection_rounds": 0}
+    for w in itertools.product(range(4), repeat=4):
+        closure_word_stats["words_tested"] += 1
+        rw = [[0] * (BORN + 1) for _ in range(C)]
+        for i, v in enumerate(w):
+            rw[0][M + i] = v
+        hw = [list(r) for r in rw]
+        hw[0][M + 0] = (w[0] + 1) % 4
+        offw = [
+            {"actor": 0, "address": 48, "reads": [[[0, 0], 0]], "writes": [[[0, 10], 0]]},
+            {"actor": 1, "address": 48, "reads": [[[1, 0], 0]], "writes": [[[0, 10], 1]]},
+            {"actor": 2, "address": 48, "reads": [[[2, 0], 0]], "writes": [[[0, 10], 2], [[0, 4], 0]]},
+            {"actor": 0, "address": 52, "reads": [[[0, 9], rw[0][M + 0]]], "writes": [[[0, 4], 1]]},
+        ]
+        outw = primitive_step(rw, hw, offw, "C0_field_window", 1000)
+        if w[3] in (0, 1, 2):
+            closure_word_stats["initial_index3_valid"] += 1
+            if w[0] == 3:
+                closure_word_stats["initial_valid_but_surviving_index0_invalid"] += 1
+        closure_word_stats["max_rejection_rounds"] = max(closure_word_stats["max_rejection_rounds"],
+                                                         outw.get("rejection_rounds", 0))
+        for cw in outw["committed_writes"]:
+            if M <= cw["field"][1] < BORN and cw["value"] not in (0, 1, 2):
+                closure_word_stats["hole_committed"] += 1
+    assert closure_word_stats["words_tested"] == 256
+    assert closure_word_stats["initial_index3_valid"] == 192
+    assert closure_word_stats["initial_valid_but_surviving_index0_invalid"] == 48
+    assert closure_word_stats["hole_committed"] == 0
+
+    # AUD-515 exhaustive P selector value sets over {0,1,2,3}
+    selector_stats = {"sets_tested": 0, "no_keyerror": 0, "ternary_parity_selected": 0,
+                      "nonternary_fallback_target": 0}
+    for size in (2, 3):
+        for vals in itertools.combinations(range(4), size):
+            selector_stats["sets_tested"] += 1
+            rowsv = [[0] * (BORN + 1) for _ in range(C)]
+            offv = [{"actor": i, "address": 48, "reads": [], "writes": [[[0, 10], v]]}
+                    for i, v in enumerate(vals)]
+            try:
+                base = context_window_for_key(rowsv, offv, (0, 10), "P_pre_eligibility_parity")
+                selector_stats["no_keyerror"] += 1
+                if all(v in (0, 1, 2) for v in vals):
+                    exp = 4 * (TABLE_INDEX[tuple(vals)] % 2)
+                    assert base == exp
+                    selector_stats["ternary_parity_selected"] += 1
+                else:
+                    assert base == ((10 - M) // 4) * 4
+                    selector_stats["nonternary_fallback_target"] += 1
+            except Exception:
+                pass
+    assert selector_stats["sets_tested"] == 10 and selector_stats["no_keyerror"] == 10
+
+    # AUD-515 validator rejection tests
+    def expect_value_error(fn):
+        try:
+            fn()
+            return False
+        except ValueError:
+            return True
+    base_rows = [[0] * (BORN + 1) for _ in range(C)]
+    base_hist = [list(r) for r in base_rows]
+    validator_tests = {
+        "material_write_value4_rejected": expect_value_error(lambda: primitive_step(
+            base_rows, base_hist,
+            [{"actor": 0, "address": 48, "reads": [], "writes": [[[0, 10], 4]]}],
+            "C0_field_window", 1000)),
+        "duplicate_relation_id_rejected": expect_value_error(lambda: primitive_step(
+            base_rows, base_hist,
+            [{"actor": 0, "address": 48, "reads": [], "writes": [[[0, 10], 0]]},
+             {"actor": 0, "address": 48, "reads": [], "writes": [[[0, 10], 1]]}],
+            "C0_field_window", 1000)),
+        "duplicate_read_key_rejected": expect_value_error(lambda: primitive_step(
+            base_rows, base_hist,
+            [{"actor": 0, "address": 48, "reads": [[[0, 0], 0], [[0, 0], 0]], "writes": [[[0, 10], 0]]}],
+            "C0_field_window", 1000)),
+        "stale_read_value_rejected": expect_value_error(lambda: primitive_step(
+            base_rows, base_hist,
+            [{"actor": 0, "address": 48, "reads": [[[0, 0], 1]], "writes": [[[0, 10], 0]]}],
+            "C0_field_window", 1000)),
+        "offered_over_69_rejected": expect_value_error(lambda: primitive_step(
+            base_rows, base_hist,
+            [{"actor": 0, "address": 48, "reads": [], "writes": []} for _ in range(70)],
+            "C0_field_window", 1000)),
+        "nonmaterial_write_out_of_range_rejected": expect_value_error(lambda: primitive_step(
+            base_rows, base_hist,
+            [{"actor": 0, "address": 48, "reads": [], "writes": [[[0, 1], 4]]}],
+            "C0_field_window", 1000)),
+    }
+    assert all(validator_tests.values()), validator_tests
+
+    # History update bounded invariant tests
+    hist_stats = {"cases": 0, "invariants_ok": 0}
+    for s_base in range(4):
+        for s_hist in range(4):
+            for e_diff in (0, 1):
+                for delta_mask in range(4):
+                    for clear_mask in range(4):
+                        hist_stats["cases"] += 1
+                        rr = [[0] * (BORN + 1) for _ in range(C)]
+                        hh = [[0] * (BORN + 1) for _ in range(C)]
+                        rr[0][S] = s_base
+                        hh[0][S] = s_hist
+                        rr[0][E] = 1
+                        hh[0][E] = 1 - e_diff
+                        rr[0][M] = 2
+                        hh[0][M] = 0 if (delta_mask & 1) else 2
+                        rr[0][M + 1] = 2
+                        hh[0][M + 1] = 0 if (delta_mask & 2) else 2
+                        delta = {}
+                        for i in range(2):
+                            if hh[0][M + i] != rr[0][M + i]:
+                                delta[(0, M + i)] = (hh[0][M + i], rr[0][M + i])
+                        cleared = set()
+                        if clear_mask & 1:
+                            cleared.add((0, M))
+                        if clear_mask & 2:
+                            cleared.add((0, M + 1))
+                        hn, ret = history_update(rr, hh, delta, cleared)
+                        ret_pos = {k for j, k in ret}
+                        ok = (all(0 <= v <= 3 for v in hn[0][M:BORN])
+                              and set(ret) <= set(delta)
+                              and not (set(ret) & cleared)
+                              and all(hn[j][k] == hh[j][k] for j, k in ret)
+                              and all(hn[0][k] == rr[0][k] for k in range(BORN + 1)
+                                      if k not in ret_pos))
+                        if s_base == 0 or s_hist == 0 or e_diff == 1 or s_base != s_hist:
+                            ok = ok and hn[0] == rr[0]
+                        if ok:
+                            hist_stats["invariants_ok"] += 1
+    assert hist_stats["cases"] == hist_stats["invariants_ok"]
+
     result = {
-        "schema": "u1r-uh2-executable-common-primitive-v2-aud507-511",
+        "schema": "u1r-uh2-executable-common-primitive-v3-aud513-517",
         "zero_machine_transitions": True,
         "sources": {k: {"path": v, "sha256": sha(ROOT / v)} for k, v in ARCHIVES.items()},
         "input_domain": {
@@ -438,6 +638,13 @@ def main():
             "discrimination": "C0 reads target window2 (no delta) -> no eligible/commit; P selects window0 from pre-eligibility offered values{0,1} index0 parity0, includes field9 delta in effective reads -> both eligible, conflict lookup window0 entry0=2 -> commits [0,18]=2 and clears [0,9].",
             "status": "Pure primitive prediction on synthetic restricted input; not executed on native machine, no reachability/legality claim; requires prereg+D+user authorization to test natively.",
         },
+        "exhaustive_bounded_tests": {
+            "four_writer_256_table_words": closure_word_stats,
+            "P_selector_value_sets": selector_stats,
+            "validator_rejections": validator_tests,
+            "history_update_invariants": hist_stats,
+        },
+        "rejection_closure_semantics": "Declared deterministic maximal-removal closure: repeatedly remove all writers of any blocked key (nonmaterial conflict, nonternary material conflict, or invalid table result) until stable; rounds bounded by number of eligible relations (<=69). This is the primitive's explicit semantics, not an assumption of native reachability or native one-pass behavior.",
         "counterexample_and_boundary_checks": {
             "stale_lookup_after_rejection_fixed": {"blocked_keys": out_stale["blocked_keys"],
                                                    "surviving_values": out_stale["composed_conflicts"][0]["values"],
@@ -451,6 +658,7 @@ def main():
                                                                "rows_unchanged": out_reject["rows_out"] == rows4,
                                                                "retained": out_reject["retained"]},
             "selector_work_units_uncharged": True,
+            "selector_work_actual_scan": "C0 selector work 0; P counts offered write entries scanned per material key; recorded uncharged; finite bound from offered<=69 and writes<=306",
             "legality_checked": False,
             "rejection_status_note": "Blocked writers are returned in rejected_relations/blocked_keys; status COMMIT means surviving writes commit, not all writers commit. Q_REJECT/legality/epoch/EOF/derive/AGE/GATE/widechar are outside this restricted primitive.",
         },
@@ -458,7 +666,7 @@ def main():
             "ECP-1 is an executable mathematical primitive on a restricted step-package domain, not a u1r candidate source or machine run; no new budget/replay/frozen change.",
             "P is a distinct executable policy reproducing inherited archived witnesses and making a discriminating prediction; it is not claimed superior, native-reachable, legal on full World, endogenous context selection, or common Phi. P uses a fixed parity selector.",
             "C0 remains existing tested law; P's context selection from pre-eligibility offered values is an explicit design choice, not derived necessity.",
-            "Selector work is recorded uncharged; cost formula matches archived calls because selected windows coincide there. Full history/rollback/legality/epoch/widechar closure is not proven.",
+            "Selector work is recorded uncharged (C0=0; P actual offered-write scan count); cost formula matches archived calls because selected windows coincide there. History update matches _latent_history formula on bounded invariants but is not compared to all native history matrices; full rollback/legality/epoch/widechar closure is not proven.",
             "Synthetic discriminating rows have S=0 and externally supplied offered relations; they are not native reachable states.",
         ],
     }

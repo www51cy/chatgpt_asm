@@ -46,3 +46,8 @@
 
 - 接受AUD-663—668；全部工作零机器转移/只读归档/纯函数与冻结相位闭包；未新建候选或UH-3、未改冻结/旧入口/GRANT/旧证据、未申请或消耗预算、未运行原生调用/自动网格；MAP无节点或边变化；GAP-13/U10/共同Φ OPEN；9b/10未通过。
 - 下一步（零转移）：可在端点一步路径与有界阻塞约束上，对固定输入/物理条件之外的变化保持未探索边界；优复用已绑定纯闭包/归档与既有widechar/gate独立证据，不重复普查、不建重复通用转移平台、不预装递推；任何新候选/实验须新预注册+独立D准入+用户明确授权。
+
+
+## 后续更正（AUD-669—674，2026-12-25）
+
+- 端点step区分effective support与direct supply：fixed15为旧目标读+R0 field4值2，continuous12为目标窗口支持而选中值field11；均非直接供给/不证明新供给路径。完整reader loci/target-value映射与端点相等；changed writes改对pre_rel；EOF/tick为外部停止条件非结构阻塞；剩余1 token至多一步；空delta为不变物理阶段局部静止非全局吸收。新增81三元指令/冲突表角色与局部修改结构约束：op7 [2,1,2,2]指令不支持但表index2=2；81局部内容中36结构distinct reader+新target、13 reader既有target、14支持无distinct、18仅表；op7单cell 8个中2个形成distinct reader+新target。探针构造非内源可达。详见 [AUD-669—674](A_UH2_AUD669_674_SUPPORT_SUPPLY_AND_ORDINARY_CONTENT_ROLE.md)。

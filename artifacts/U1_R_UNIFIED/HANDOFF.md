@@ -786,3 +786,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-25 A · Q-GAP13-5 AUD-663—668激活OR/有界约束/端点相位闭包（零转移）
 
 [裁决](../../decisions/A_UH2_AUD663_668_ACTIVATION_OR_AND_ENDPOINT_CLOSURE.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/ORDINARY_CONTENT_CONSTRAINTS_AUDIT.md)、[产品使能v7](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受663-668；修US1/UH2激活子集及D9 OR D12（形成仍P9 AND P12）；OCC改有界见证/证据准则非普遍律；C4材料改变非普遍必需；冻结相位纯closure端点15/12一步读取清除同值写路径后EOF/tick有界阻塞；US1不同律/widechar/gate独立不拼接。零转移，不新运行预算网格候选不改冻结旧入口；MAP无节点边变化；GAP13/U10/Φ OPEN，9b/10未通过。
+
+
+## 2026-12-25 A · Q-GAP13-5 AUD-669—674支持供给/普通内容角色（零转移）
+
+[裁决](../../decisions/A_UH2_AUD669_674_SUPPORT_SUPPLY_AND_ORDINARY_CONTENT_ROLE.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/ENDPOINT_PHASE_CLOSURE_AUDIT.md)、[产品使能v8](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受669-674；修支持/供给（fixed旧目标读+R0值2，continuous目标窗口支持/选中field11）、完整reader/target-value映射、pre_rel比较、外部停止条件/局部静止；普通内容81词指令/表角色与op7[2,1,2,2]；81局部探针36新reader+target/13 reader既有/14支持无distinct/18仅表，op7单cell8中2形成distinct reader+target；构造非内源可达。零转移，不新运行预算网格候选不改冻结旧入口；MAP无节点边变化；GAP13/U10/Φ OPEN，9b/10未通过。

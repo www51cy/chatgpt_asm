@@ -370,8 +370,51 @@ def main(hook=None):
         }
         return next_state, event
 
+    def phase_relation_view(state):
+        """Read-only phase-applied view (rows/relations) using the same pure
+        physics/derive helpers as closure_step; does not change closure output."""
+        base, hw = validate_state(state)
+        rows = [list(r) for r in base.rows]
+        tick, tape, cursor = base.tick, list(base.tape), base.cursor
+        profile = base.profile
+        if cursor == len(tape):
+            raise EOFError("EOForc")
+        token = tape[cursor]
+        active = tuple(j for j in range(C) if rows[j][S] in (2, 3))
+        occ = tuple(j for j in range(C) if rows[j][S])
+        for j in active:
+            rows = physics.input_one(rows, j, token, active)
+        releases = []
+        for j in occ:
+            rows, kill = physics.age_one(rows, j, tick, occ)
+            releases.extend(kill)
+        gates = []
+        for j in active:
+            rows, e = physics.gate_one(rows, j, active)
+            if e is not None:
+                gates.append(tuple(e))
+        X = tuple(tuple(r) for r in rows)
+        windows = range(48 if profile == "compat" else 0, 92, 4)
+        rels = []
+        for j in active:
+            for k in windows:
+                r = relmod.derive(X, j, k, tick, occ, active)
+                if r is not None:
+                    rels.append(r)
+        return {
+            "pre_rel_rows": [list(r) for r in X],
+            "active": list(active), "occupied": list(occ),
+            "token": int(token), "gates": gates, "releases": releases,
+            "relations": [{"actor": int(r.actor), "address": int(r.address),
+                           "word": [int(x) for x in r.word], "kind": r.kind,
+                           "reads": [[list(k), int(v)] for k, v in r.reads],
+                           "writes": [[list(k), int(v)] for k, v in r.writes]}
+                          for r in rels],
+        }
+
     if hook is not None:
         return hook({"closure_step": closure_step, "validate_state": validate_state,
+                     "phase_relation_view": phase_relation_view,
                      "TICK_BOUND": TICK_BOUND, "TAPE_LENGTH": TAPE_LENGTH})
 
     # Test closure model against existing native archived results for fixed/continuous/widechar seeds.

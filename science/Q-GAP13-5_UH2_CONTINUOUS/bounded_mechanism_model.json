@@ -42,14 +42,20 @@
    "lesson": "New edge and newly activated existing edge are distinct predicates; actor/address alone is not full relation identity."
   },
   "value_change_vs_productive_contribution": {
-   "lesson": "Value change alone is not productive contribution; requires next relation read/activation dependence.",
+   "lesson": "Value change alone is not productive contribution; activation true via effective-read context does not prove change_key contribution; paired intervention must change specified observable. Same-value maintenance may be productive; no-next OPEN is only for the specified downstream question.",
    "no_next_relation": {
-    "reason": "no next relation/step archived",
+    "reason": "no next relation/step archived for specified downstream question",
     "status": "OPEN"
    },
-   "with_next_relation_reading_changed": {
-    "reason": "next relation reads changed key and is activated",
-    "status": "YES"
+   "previous_false_yes_fixture_rejected": {
+    "change_key": [
+     0,
+     12
+    ],
+    "change_value": 2,
+    "not_proof": "This is not proof of no possible supply contribution; same-value maintenance and joint/redundant contributions require separate specified interventions.",
+    "reason": "rel_fixed activation is true via effective-read context (0,15) regardless of change_key (0,12); change_value unused and no commit/outcome comparison. The previous YES is rejected.",
+    "status": "OPEN/NOT_ESTABLISHED"
    }
   }
  },
@@ -152,9 +158,10 @@
   "maintained_active_existing": "existing relation active before and after",
   "material_preserved": "base value retained",
   "newly_activated_existing": "existing relation inactive before, active after",
-  "productive_contribution": "changed value read by next relation and activation/commit depends on it; OPEN if no next relation"
+  "productive_contribution": "paired intervention with specified observable difference; activation true via context does not prove change_key contribution; OPEN if no next relation or no observable difference"
  },
- "schema": "u1r-uh2-bounded-mechanism-model-v1",
+ "rejected_previous_false_yes": "The earlier productive_contribution returned YES for change_key (0,12) because rel_fixed was activated via context (0,15) even without (0,12) in delta; change_value unused and no commit/outcome comparison. Now classified via paired intervention observable; rejection is not proof of no possible supply contribution.",
+ "schema": "u1r-uh2-bounded-mechanism-model-v2-aud573-576",
  "shared_state": {
   "dependency_relation": "effective reads = native reads union context window for material writes; activation iff writes nonempty and effective reads intersect delta",
   "positions": "finite material/control positions; word window 4 trits",

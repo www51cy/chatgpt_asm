@@ -34,3 +34,10 @@
 
 - 接受AUD-567—572；完成来源/E5/谓词更正与有界可执行机制模型；不建UH-3/新候选源码、不申请或消耗预算、不重跑、不改冻结/旧入口/GRANT/旧证据；MAP无节点边变化。
 - 下一步（零转移）：可基于该模型给出formation/activation/preservation/resource-history条件的精确判别命题或有界障碍，不重复档案摘要；任何实际候选/实验须新预注册+独立D准入+用户明确授权。
+
+
+## 更正（AUD-573—578，2026-12-25）
+
+- 拒绝对旧productive_contribution假YES（change_key(0,12)不在delta，激活经ctx(0,15)）；改OPEN/NOT_ESTABLISHED，不证无供值贡献；新谓词需指定配对干预与观测差异。
+- provenance需完整phase ledger/身份连续；signature非完整功能身份；旧模型仅谓词骨架。
+- 实现有界有限状态闭包：delta由base/history、关系由内容derive、纯physics INPUT/AGE/GATE、resources费用、迭代拒绝闭包、合法commit/history后继；归档fixed/continuous/widechar11候选调用测试全一致；fixed端点配对干预去除delta(0,15)使合格1→0/提交清除消失而词可用性保持。详见 [AUD-573—578](A_UH2_AUD573_578_BOUNDED_FINITE_CLOSURE.md)。

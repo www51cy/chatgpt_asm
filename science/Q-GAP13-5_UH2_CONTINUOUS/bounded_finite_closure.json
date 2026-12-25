@@ -1,0 +1,336 @@
+{
+ "all_archived_tests_match": true,
+ "archived_evidence_tests": [
+  {
+   "group": "fixed",
+   "seed": "S_uh2_latent_retain",
+   "steps": [
+    {
+     "checks": {
+      "activation": true,
+      "charged_cost": true,
+      "cleared": true,
+      "committed_writes": true,
+      "history_out": true,
+      "retained": true,
+      "rows_out": true,
+      "status": true
+     },
+     "ok": true,
+     "step": 0
+    }
+   ]
+  },
+  {
+   "group": "fixed",
+   "seed": "S_uh2_rule_chain",
+   "steps": [
+    {
+     "checks": {
+      "activation": true,
+      "charged_cost": true,
+      "cleared": true,
+      "committed_writes": true,
+      "history_out": true,
+      "retained": true,
+      "rows_out": true,
+      "status": true
+     },
+     "ok": true,
+     "step": 0
+    },
+    {
+     "checks": {
+      "activation": true,
+      "charged_cost": true,
+      "cleared": true,
+      "committed_writes": true,
+      "history_out": true,
+      "retained": true,
+      "rows_out": true,
+      "status": true
+     },
+     "ok": true,
+     "step": 1
+    }
+   ]
+  },
+  {
+   "group": "fixed",
+   "seed": "S_uh2_table_history_trigger",
+   "steps": [
+    {
+     "checks": {
+      "activation": true,
+      "charged_cost": true,
+      "cleared": true,
+      "committed_writes": true,
+      "history_out": true,
+      "retained": true,
+      "rows_out": true,
+      "status": true
+     },
+     "ok": true,
+     "step": 0
+    }
+   ]
+  },
+  {
+   "group": "continuous",
+   "seed": "S_endogenous_cond_chain",
+   "steps": [
+    {
+     "checks": {
+      "activation": true,
+      "charged_cost": true,
+      "cleared": true,
+      "committed_writes": true,
+      "history_out": true,
+      "retained": true,
+      "rows_out": true,
+      "status": true
+     },
+     "ok": true,
+     "step": 0
+    },
+    {
+     "checks": {
+      "activation": true,
+      "charged_cost": true,
+      "cleared": true,
+      "committed_writes": true,
+      "history_out": true,
+      "retained": true,
+      "rows_out": true,
+      "status": true
+     },
+     "ok": true,
+     "step": 1
+    }
+   ]
+  },
+  {
+   "group": "continuous",
+   "seed": "S_endogenous_no_table_write",
+   "steps": [
+    {
+     "checks": {
+      "activation": true,
+      "charged_cost": true,
+      "cleared": true,
+      "committed_writes": true,
+      "history_out": true,
+      "retained": true,
+      "rows_out": true,
+      "status": true
+     },
+     "ok": true,
+     "step": 0
+    },
+    {
+     "checks": {
+      "activation": true,
+      "charged_cost": true,
+      "cleared": true,
+      "committed_writes": true,
+      "history_out": true,
+      "retained": true,
+      "rows_out": true,
+      "status": true
+     },
+     "ok": true,
+     "step": 1
+    }
+   ]
+  },
+  {
+   "group": "widechar",
+   "seed": "S_wide_absent_control",
+   "steps": [
+    {
+     "checks": {
+      "activation": true,
+      "charged_cost": true,
+      "cleared": true,
+      "committed_writes": true,
+      "history_out": true,
+      "retained": true,
+      "rows_out": true,
+      "status": true
+     },
+     "ok": true,
+     "step": 0
+    }
+   ]
+  },
+  {
+   "group": "widechar",
+   "seed": "S_wide_ascii_A",
+   "steps": [
+    {
+     "checks": {
+      "activation": true,
+      "charged_cost": true,
+      "cleared": true,
+      "committed_writes": true,
+      "history_out": true,
+      "retained": true,
+      "rows_out": true,
+      "status": true
+     },
+     "ok": true,
+     "step": 0
+    }
+   ]
+  },
+  {
+   "group": "widechar",
+   "seed": "S_wide_unicode_ming",
+   "steps": [
+    {
+     "checks": {
+      "activation": true,
+      "charged_cost": true,
+      "cleared": true,
+      "committed_writes": true,
+      "history_out": true,
+      "retained": true,
+      "rows_out": true,
+      "status": true
+     },
+     "ok": true,
+     "step": 0
+    }
+   ]
+  }
+ ],
+ "boundaries": [
+  "Mathematical zero-transition closure model; no u1r step_uh2/advance/evolve called; tests use existing archived seeds/events as inputs and comparison.",
+  "Bounded tape/tick/state subset; not full World closure, not new candidate source or natural run.",
+  "GAP13/U10/common Phi OPEN; 9b/10 not passed."
+ ],
+ "bounded_domain": {
+  "closure": "delta derived from base/history; relations derived from content via frozen relations.derive; input/AGE/GATE pure physics phases; cost via resources; iterative rejection closure; commit/legal check; history via _latent_history; successor tick/cursor/credit.",
+  "field_ranges": "state.legal validated rows/history; finite fixed tape/tick bound",
+  "max_tick_tested": 2,
+  "not_full_world": "No unbounded tape/length claim; tick bound tested; no new admission.",
+  "profile": "unified",
+  "tape_length": 3
+ },
+ "conclusions": [
+  "Bounded finite closure reproduces all archived UH2 candidate calls for fixed/continuous/widechar seeds (status, activation support keys/decisions, committed writes, cleared/retained, costs, successor rows/history).",
+  "Delta derived from base/history and relations derived from content; resource/input phases included; no hardcoded witness outputs.",
+  "Paired intervention with specified observable shows delta (0,15) is necessary for fixed endpoint activation/commit/clear in this bounded state while rule availability remains; distinguishes conditional availability from reachable activation.",
+  "Same-call contribution and later reuse remain distinct; productive contribution/necessity not inferred from value change or single intervention alone; no new machine admission or grid change."
+ ],
+ "paired_intervention": {
+  "baseline_with_delta_0_15": {
+   "charged_cost": 40709,
+   "cleared": [
+    [
+     0,
+     15
+    ]
+   ],
+   "committed_writes": [
+    {
+     "field": [
+      0,
+      15
+     ],
+     "value": 2
+    }
+   ],
+   "compare_cost": 45,
+   "composition_cost": 0,
+   "eligible_count": 1,
+   "support": [
+    [
+     0,
+     0,
+     [
+      [
+       [
+        0,
+        15
+       ],
+       0,
+       2
+      ]
+     ],
+     true
+    ],
+    [
+     1,
+     48,
+     [],
+     false
+    ],
+    [
+     2,
+     48,
+     [],
+     false
+    ]
+   ]
+  },
+  "difference": "Baseline delta (0,15) activates actor0 addr0 and clears (0,15); intervention history=base removes delta and yields no activation/commit/clear while word availability remains.",
+  "intervention_history_equals_base": {
+   "charged_cost": 40709,
+   "cleared": [],
+   "committed_writes": [],
+   "compare_cost": 45,
+   "composition_cost": 0,
+   "eligible_count": 0,
+   "support": [
+    [
+     0,
+     0,
+     [],
+     false
+    ],
+    [
+     1,
+     48,
+     [],
+     false
+    ],
+    [
+     2,
+     48,
+     [],
+     false
+    ]
+   ]
+  },
+  "specified_observable": "eligible_count, activation decisions/keys, committed_writes, cleared, compare_cost, composition_cost, charged_cost"
+ },
+ "schema": "u1r-uh2-bounded-finite-closure-v1",
+ "sources": {
+  "continuous": {
+   "path": "artifacts/U1_R_UNIFIED/unified_history_v2/continuous_validation_8_result.json",
+   "sha256": "a77fab973f0756eb2f4dac41fb09b7d18a5e9d69260bf55f11c7f939148ac4e9"
+  },
+  "continuous_prereg": {
+   "path": "artifacts/U1_R_UNIFIED/unified_history_v2/continuous_prereg.json",
+   "sha256": "8af5928e0224cc18b5f35378a014dba5b4d5b02dea0acf7366a1e8cb313cdfef"
+  },
+  "fixed": {
+   "path": "artifacts/U1_R_UNIFIED/unified_history_v2/validation_8_result.json",
+   "sha256": "837a4ef760865cd6a9385e01a1e8b3efc3dbbf5cfd6e586fa0457758e0e58381"
+  },
+  "fixed_prereg": {
+   "path": "artifacts/U1_R_UNIFIED/unified_history_v2/candidate_prereg.json",
+   "sha256": "627e1945f7d5de29b082bab41321c261ee56055621f51a7c419ada015266608e"
+  },
+  "widechar": {
+   "path": "artifacts/U1_R_UNIFIED/unified_history_v2/widechar_validation_6_result.json",
+   "sha256": "c60295eb9dca0259b551db91afb7aca5d3cd33e71159835cd3f0f0092956c831"
+  },
+  "widechar_prereg": {
+   "path": "artifacts/U1_R_UNIFIED/unified_history_v2/widechar_prereg.json",
+   "sha256": "8887fc4b9b095d9078340ce065587959acbdc4fdaedb03e2a1f8fcf3d3fb61ad"
+  }
+ },
+ "zero_machine_transitions": true
+}

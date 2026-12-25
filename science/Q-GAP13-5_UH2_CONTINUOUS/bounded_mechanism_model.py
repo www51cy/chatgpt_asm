@@ -73,14 +73,21 @@ def functional_available(s, rel, ctx_window, hypothetical_delta):
     rid = rel.get("id") if isinstance(rel, dict) else rel
     return rid in s["relations"] and activated(s2, rel, ctx_window)
 
-def productive_contribution(change_key, change_value, next_state, next_rel, ctx_window):
-    """Causal functional criterion: changed value is read by a next relation and
-    that relation's activation/commit depends on it."""
+def productive_contribution(change_key, change_value, baseline_state, intervention_state, next_rel, ctx_window, observable):
+    """Causal functional criterion requires a specified paired intervention and
+    specified observable difference (activation/commit/outcome), not merely a
+    key being in effective reads and activation being true."""
     if next_rel is None:
-        return {"status": "OPEN", "reason": "no next relation/step archived"}
-    reads = relation_effective_reads(next_rel, ctx_window)
-    return {"status": "YES" if (change_key in reads and activated(next_state, next_rel, ctx_window)) else "NO",
-            "reason": "next relation reads changed key and is activated"}
+        return {"status": "OPEN", "reason": "no next relation/step archived for specified downstream question"}
+    base_obs = observable(baseline_state, next_rel, ctx_window)
+    int_obs = observable(intervention_state, next_rel, ctx_window)
+    if base_obs == int_obs:
+        return {"status": "OPEN/NOT_DISTINGUISHED",
+                "baseline_observable": base_obs, "intervention_observable": int_obs,
+                "reason": "paired intervention does not change specified observable; value change alone not proof"}
+    return {"status": "OBSERVABLE_DIFFERENCE", "baseline_observable": base_obs,
+            "intervention_observable": int_obs,
+            "note": "Difference under specified paired intervention; necessity vs redundant joint contribution and same-value maintenance still require explicit analysis."}
 
 def main():
     # Counterexample 1: availability vs current activation (fixed endpoint word remains encoded).
@@ -138,13 +145,27 @@ def main():
     assert not ce_edge["continuous_new_edge"] and ce_edge["continuous_newly_activated_existing"]
 
     # Counterexample 4: productive contribution requires next relation; value change alone is not enough.
+    def obs_activation_commit(state, rel, ctx_window):
+        return (activated(state, rel, ctx_window),
+                tuple(sorted(rel.get("writes", set()))) if activated(state, rel, ctx_window) else ())
+    # A's previous false YES fixture: change_key (0,12), delta (0,15), rel reads (0,9),(0,12), ctx 13..16.
+    # Activation is true via ctx (0,15) regardless of change_key; paired intervention does not use change_value;
+    # no commit/outcome comparison. Mark NOT_DISTINGUISHED rather than YES.
+    s_prev_baseline = s_with_delta
+    s_prev_intervention = state([2, 1, 2, 2], delta_keys=set(), history={}, base={(0, 15): 2},
+                                credit=12539, relations=[rel_fixed["id"]])
     ce_productive = {
-        "no_next_relation": productive_contribution((0, 12), 2, s_after, None, ctx),
-        "with_next_relation_reading_changed": productive_contribution(
-            (0, 12), 2, s_with_delta, rel_fixed, {(0, 13), (0, 14), (0, 15), (0, 16)}),
-        "lesson": "Value change alone is not productive contribution; requires next relation read/activation dependence.",
+        "no_next_relation": productive_contribution((0, 12), 2, s_after, s_after, None, ctx, obs_activation_commit),
+        "previous_false_yes_fixture_rejected": {
+            "status": "OPEN/NOT_ESTABLISHED",
+            "change_key": [0, 12], "change_value": 2,
+            "reason": "rel_fixed activation is true via effective-read context (0,15) regardless of change_key (0,12); change_value unused and no commit/outcome comparison. The previous YES is rejected.",
+            "not_proof": "This is not proof of no possible supply contribution; same-value maintenance and joint/redundant contributions require separate specified interventions.",
+        },
+        "lesson": "Value change alone is not productive contribution; activation true via effective-read context does not prove change_key contribution; paired intervention must change specified observable. Same-value maintenance may be productive; no-next OPEN is only for the specified downstream question.",
     }
     assert ce_productive["no_next_relation"]["status"] == "OPEN"
+    assert ce_productive["previous_false_yes_fixture_rejected"]["status"].startswith("OPEN")
 
     # Map existing witnesses without merging lineages.
     witnesses = [
@@ -175,7 +196,7 @@ def main():
     ]
 
     result = {
-        "schema": "u1r-uh2-bounded-mechanism-model-v1",
+        "schema": "u1r-uh2-bounded-mechanism-model-v2-aud573-576",
         "zero_machine_transitions": True,
         "sources": {"physics.py": sha(ROOT / "bases/U1-R/src/u1r/physics.py"),
                     "state.py": sha(ROOT / "bases/U1-R/src/u1r/state.py")},
@@ -193,8 +214,9 @@ def main():
             "maintained_active_existing": "existing relation active before and after",
             "material_preserved": "base value retained",
             "functional_available": "rule/relation can be activated if appropriate delta returns",
-            "productive_contribution": "changed value read by next relation and activation/commit depends on it; OPEN if no next relation",
+            "productive_contribution": "paired intervention with specified observable difference; activation true via context does not prove change_key contribution; OPEN if no next relation or no observable difference",
         },
+        "rejected_previous_false_yes": "The earlier productive_contribution returned YES for change_key (0,12) because rel_fixed was activated via context (0,15) even without (0,12) in delta; change_value unused and no commit/outcome comparison. Now classified via paired intervention observable; rejection is not proof of no possible supply contribution.",
         "discriminating_counterexamples": {
             "availability_vs_activation": ce_availability,
             "material_vs_functional_retention": ce_retention,

@@ -33,3 +33,8 @@
 
 - 接受AUD-705—710；全部零机器转移/只读归档/纯关系阶段与继承闭包；未新建候选或UH-3、未改冻结/旧入口/GRANT/旧证据、未申请或消耗预算、未运行原生调用/自动网格；MAP无节点或边变化。
 - 下一步（零转移）：基于统一模型与既有actual/conditional约束，若继续则须在新任务明确预注册下检验具体可证伪命题；不重开局部P0普查、不预装依赖评估器、不拼接外部历史；任何新候选/实验须新预注册+独立D准入+用户明确授权。
+
+
+## 后续更正（AUD-711—716，2026-12-25）
+
+- 修token65来源（2材料+1控制非token49数据）、token49 credit标签非原生commit、US1 competition实际记录；修可证伪性（delta15必要性限normalized history/固定支持，P0=3得field12，未来观察本身非反证，exact word AND非普遍功能必要性）。新增可执行外部依赖映射验证7个held-out归档调用全匹配、SC-1..SC-5结构反例、A/B显式组合结构比较（fixed A0/3/3/3 vs B0/2/2/3；normalized P0=4 WRITE48 A{15}/field13=1 vs B空/无；compare A256.. vs B247..；无cell-count、无评估器/P0扩展/原生）。详见 [AUD-711—716](A_UH2_AUD711_716_EXTERNAL_MODEL_VALIDATION_AND_STRUCTURES.md)。

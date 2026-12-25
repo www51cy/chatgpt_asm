@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-25 A · Q-GAP13-5 AUD-597—602表字pre_rel/单例定理与替代供值路径（零转移）。** [裁决](decisions/A_UH2_AUD597_602_ALTERNATIVE_SUPPLY_AND_FUNCTIONAL_EQUIVALENCE.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/TABLE_FUNCTIONAL_PRESERVATION_AUDIT.md) · [表保持v2](science/Q-GAP13-5_UH2_CONTINUOUS/table_functional_preservation_analysis.json) · [替代供值分析](science/Q-GAP13-5_UH2_CONTINUOUS/alternative_supply_and_functional_equivalence.json) · [MAP](PROJECT_MAP.md)。接受597-602；表字从pre_rel导出7/7匹配，归档输出1/2/1/1/2/2/2，4不在原值集/3恰一保持singleton/14限制3保持11改变(非实际写者移除)；条件定理pair外0/pair内1/无表双保持/triple恰1；功能身份可条件未来可用非仅立即激活，WIDE_SYNTH哈希补入。替代供值：同调用结果提供者唯一/无替代raw；fixed仅actor0写15=2，continuous输出2仅actor1；UB1 update链同{0,1}输出1→2通过表字[1,0,0,0]→[2,1,0,0]上下文组织替代路径；US1 recombine需两贡献无单贡献替代；功能等价跨输出变化OPEN。不预装常量表/不新运行网格；不建候选预算不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。
+
+
 **2026-12-25 A · Q-GAP13-5 AUD-591—596原生表域定理/iterative清除修复与表输出保持分析（零转移）。** [裁决](decisions/A_UH2_AUD591_596_NATIVE_TABLE_DOMAIN_AND_FUNCTIONAL_PRESERVATION.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/FINITE_CLOSURE_V3_AUDIT.md) · [有限闭包v4](science/Q-GAP13-5_UH2_CONTINUOUS/bounded_finite_closure.json) · [表保持分析](science/Q-GAP13-5_UH2_CONTINUOUS/table_functional_preservation_analysis.json) · [MAP](PROJECT_MAP.md)。接受591-596；接受条件原生证明(合法pre_rel+derive)：S2/3材料三元、S1仅唯一owner WRITE同P0/R0无不同值、S0只ALLOC同free HOLE、HALT仅S2，故不同值材料冲突只在S2/3三元表、任意eligible子集保持；次级HOLE原生不可能非仅未观测；one-pass/iterative阻塞集条件重合非完整等价；81/192非原生频次。修iterative COMMIT未清ledger_cleared，fixed端点两变体均清(0,15)历史相同。表分析：81合法三元表仅3常量多值不变/含singleton0；[0,1,2,2] triple2 pair01=0；[2,2,2,2]多值2但singleton原值；归档7表全三元多值不变0；宽输入静态改表窗但实际组合0；区分合法性/输出不变/功能身份OPEN/可达性。停HOLE补丁循环；下一步内容形成/保持与宽输入；不建候选预算不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。
 
 

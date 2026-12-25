@@ -621,3 +621,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-25 A · Q-GAP13-5 AUD-465—470无不动点与普通内容关系结构（零转移）
 
 [裁决](../../decisions/A_UH2_AUD465_470_NO_FIXED_POINT_AND_RELATION_STRUCTURE.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/CONTENT_CONTEXT_DEPENDENCY_AUDIT.md)、[依赖闭合v2](../../science/Q-GAP13-5_UH2_CONTINUOUS/content_context_dependency_closure.json)、[关系结构普查](../../science/Q-GAP13-5_UH2_CONTINUOUS/ordinary_content_relation_structure.json)、[MAP](../../PROJECT_MAP.md)。接受465-470；C2三写者抽象无不动点3↔7；预览网格ledger/依赖SHA/边界；返回普通内容关系组合结构（81词目录、40 offered/9词kind零失配、204材料写98字段、2写窗重叠）；不晋升C2/不建候选预算/不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。
+
+
+## 2026-12-25 A · Q-GAP13-5 AUD-471—476计数更正与两拍因果链（零转移）
+
+[裁决](../../decisions/A_UH2_AUD471_476_CAUSAL_CHAIN_TRACE.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/ORDINARY_CONTENT_RELATION_STRUCTURE_AUDIT.md)、[关系结构v2](../../science/Q-GAP13-5_UH2_CONTINUOUS/ordinary_content_relation_structure.json)、[因果链结果](../../science/Q-GAP13-5_UH2_CONTINUOUS/actual_causal_chain_trace.json)、[MAP](../../PROJECT_MAP.md)。接受471-476；204材料记录15变189同值；2窗重叠均同值；4条两拍链(fixed规则词→新offered→写15；continuous delta+表窗→写12；UB1独立；no_table即时负控)；仅两拍无第三拍下游，不证共同Φ/递归自然；不建候选预算/不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。

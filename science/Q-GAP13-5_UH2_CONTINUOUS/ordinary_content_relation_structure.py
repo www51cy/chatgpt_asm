@@ -97,6 +97,7 @@ def main():
     material_writes = []
     overlap_examples = []
     overlap_count = 0
+    overlap_changed_total = 0
     comp_commits = 0
     comp_cost = 0
     per_archive = {}
@@ -104,7 +105,9 @@ def main():
         p = ROOT / rel
         d = json.loads(p.read_text(encoding="utf-8"))
         arch = {"offered": 0, "distinct_words": set(), "material_writes": 0,
-                "overlap_writes_in_offered_windows": 0, "composition_commits": 0}
+                "material_value_changes": 0, "material_same_value": 0,
+                "overlap_writes_in_offered_windows": 0,
+                "overlap_changed_writes": 0, "composition_commits": 0}
         for ev_name, ev in d.get("events", {}).items():
             if not (isinstance(ev, dict) and "candidate" in ev and "legacy" in ev):
                 raise AssertionError(f"missing paired arms {name}/{ev_name}")
@@ -136,20 +139,32 @@ def main():
                 for cw in writes:
                     actor, field = [int(x) for x in cw["field"]]
                     if M <= field < BORN:
+                        old_value = int(X[actor][field])
+                        new_value = int(cw["value"])
+                        changed_flag = (old_value != new_value)
                         material_writes.append({"archive": name, "event": ev_name,
                                                 "slot": actor, "field": field,
-                                                "relative": field - M, "value": int(cw["value"])})
+                                                "relative": field - M,
+                                                "old_value": old_value,
+                                                "value": new_value,
+                                                "changed": changed_flag})
                         arch["material_writes"] += 1
+                        arch["material_value_changes" if changed_flag else "material_same_value"] += 1
                         relpos = field - M
                         hits = [list(k) for k in offered_keys
                                 if k[0] == actor and k[1] <= relpos < k[1] + 4]
                         if hits:
                             overlap_count += 1
                             arch["overlap_writes_in_offered_windows"] += 1
+                            if changed_flag:
+                                arch["overlap_changed_writes"] += 1
+                                overlap_changed_total += 1
                             if len(overlap_examples) < 10:
                                 overlap_examples.append({"archive": name, "event": ev_name,
                                                          "write_slot": actor, "write_field": field,
-                                                         "value": int(cw["value"]),
+                                                         "old_value": old_value,
+                                                         "value": new_value,
+                                                         "changed": changed_flag,
                                                          "offered_window_starts": hits})
                 ccs = as_list(call.get("composed_conflicts_committed"))
                 if ccs:
@@ -161,7 +176,7 @@ def main():
     assert not kind_mismatches, kind_mismatches
 
     result = {
-        "schema": "u1r-uh2-ordinary-content-relation-structure-v1",
+        "schema": "u1r-uh2-ordinary-content-relation-structure-v2-aud471-474",
         "zero_machine_transitions": True,
         "sources": {k: {"path": v, "sha256": sha(ROOT / v)} for k, v in ARCHIVES.items()},
         "frozen_source_sha256": {"state.py": sha(STATE_SRC), "relations.py": sha(REL_SRC)},
@@ -185,23 +200,27 @@ def main():
         },
         "ordinary_material_writes_and_rule_carrier": {
             "material_committed_writes": len(material_writes),
+            "material_value_changes_relative_to_pre_rel": sum(1 for w in material_writes if w["changed"]),
+            "material_same_value_records": sum(1 for w in material_writes if not w["changed"]),
             "distinct_material_fields_written": len({(w["slot"], w["field"]) for w in material_writes}),
             "distinct_relative_positions": len({w["relative"] for w in material_writes}),
             "writes_inside_currently_offered_relation_windows": overlap_count,
+            "overlap_changed_count": overlap_changed_total,
             "overlap_examples": overlap_examples,
-            "note": "Material writes and rule words share the same 92-cell material carrier; a committed material write can land inside a window currently used as a relation word in the same snapshot. This is a carrier coupling, not proof of future functional use.",
+            "per_archive_changed_of_total": {k: f"{v['material_value_changes']}/{v['material_writes']}" for k, v in per_archive.items()},
+            "note": "Only value changes relative to pre_rel alter current content; same-value records are not content rewrites, though no general future-effect absence is inferred from a same-value write. Both archived offered-window overlaps are same-value records.",
         },
         "composition_commits": {"count": comp_commits, "cost_total": comp_cost,
                                 "note": "These 7 table-word commits are the native material conflict composition subset; not part of offered-relation count."},
         "findings": [
             "In all archived offered relations, the 4-trit material word at the relation address decodes to the observed relation kind with zero mismatches; ordinary content word directly determines relation kind class.",
             "The 81-word catalog partitions into fixed op/arg semantics; 63 words map to ops0..6 and 18 words to unsupported ops7/8, with control/material classes distinct.",
-            "Committed material writes (204 events, 98 distinct material fields across archives) rewrite the same carrier hosting rule words; 2 archived writes lie inside an offered relation's current 4-cell word window.",
+            "Committed material write records (204) include only 15 value changes relative to pre_rel and 189 same-value records; they touch 98 distinct slot/field keys and 92 relative positions. Two archived records lie inside an offered relation's current 4-cell word window, and both are same-value writes (field9 0->0 and field12 1->1). Do not describe all records as content rewrites or infer general no future effect from same-value writes.",
             "This returns the analysis to ordinary-content relation combination structure (content words -> relations -> writes/conflicts) rather than parity table-context tuning; it does not establish common Phi, natural formation, recursive accumulation or new candidate capability.",
         ],
         "boundaries": [
             "Zero machine transitions; read-only archive/constant census; no step/prepare/derive/advance executed and no candidate/budget/replay/frozen change.",
-            "Actual archived offered set is limited (40 relations, 9 distinct words); catalog counts are static semantics, not reachability or expressive completeness evidence.",
+            "Actual archived offered set is limited (40 relations, 9 distinct words); catalog counts are static opcode-class counts (63 op0-6,18 op7-8), not legal-relation, reachability or expressive completeness evidence; actor state/guards matter.",
             "Carrier overlap is factual snapshot overlap, not proof that a specific write changes later relation formation or functional contribution.",
             "GAP-13/U10/common Phi OPEN, 9b/10 not passed; new experiment requires prereg + independent D admission + user authorization.",
         ],

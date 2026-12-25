@@ -68,29 +68,41 @@
    "ub1_16": {
     "composition_commits": 5,
     "distinct_words": 4,
+    "material_same_value": 1,
+    "material_value_changes": 8,
     "material_writes": 9,
     "offered": 16,
+    "overlap_changed_writes": 0,
     "overlap_writes_in_offered_windows": 0
    },
    "uh2_continuous8": {
     "composition_commits": 1,
     "distinct_words": 2,
+    "material_same_value": 2,
+    "material_value_changes": 2,
     "material_writes": 4,
     "offered": 12,
+    "overlap_changed_writes": 0,
     "overlap_writes_in_offered_windows": 0
    },
    "uh2_fixed8": {
     "composition_commits": 1,
     "distinct_words": 2,
+    "material_same_value": 2,
+    "material_value_changes": 4,
     "material_writes": 6,
     "offered": 7,
+    "overlap_changed_writes": 0,
     "overlap_writes_in_offered_windows": 2
    },
    "uh2_widechar6": {
     "composition_commits": 0,
     "distinct_words": 5,
+    "material_same_value": 184,
+    "material_value_changes": 1,
     "material_writes": 185,
     "offered": 5,
+    "overlap_changed_writes": 0,
     "overlap_writes_in_offered_windows": 0
    }
   },
@@ -108,7 +120,7 @@
  },
  "boundaries": [
   "Zero machine transitions; read-only archive/constant census; no step/prepare/derive/advance executed and no candidate/budget/replay/frozen change.",
-  "Actual archived offered set is limited (40 relations, 9 distinct words); catalog counts are static semantics, not reachability or expressive completeness evidence.",
+  "Actual archived offered set is limited (40 relations, 9 distinct words); catalog counts are static opcode-class counts (63 op0-6,18 op7-8), not legal-relation, reachability or expressive completeness evidence; actor state/guards matter.",
   "Carrier overlap is factual snapshot overlap, not proof that a specific write changes later relation formation or functional contribution.",
   "GAP-13/U10/common Phi OPEN, 9b/10 not passed; new experiment requires prereg + independent D admission + user authorization."
  ],
@@ -120,7 +132,7 @@
  "findings": [
   "In all archived offered relations, the 4-trit material word at the relation address decodes to the observed relation kind with zero mismatches; ordinary content word directly determines relation kind class.",
   "The 81-word catalog partitions into fixed op/arg semantics; 63 words map to ops0..6 and 18 words to unsupported ops7/8, with control/material classes distinct.",
-  "Committed material writes (204 events, 98 distinct material fields across archives) rewrite the same carrier hosting rule words; 2 archived writes lie inside an offered relation's current 4-cell word window.",
+  "Committed material write records (204) include only 15 value changes relative to pre_rel and 189 same-value records; they touch 98 distinct slot/field keys and 92 relative positions. Two archived records lie inside an offered relation's current 4-cell word window, and both are same-value writes (field9 0->0 and field12 1->1). Do not describe all records as content rewrites or infer general no future effect from same-value writes.",
   "This returns the analysis to ordinary-content relation combination structure (content words -> relations -> writes/conflicts) rather than parity table-context tuning; it does not establish common Phi, natural formation, recursive accumulation or new candidate capability."
  ],
  "frozen_source_sha256": {
@@ -132,10 +144,14 @@
   "distinct_material_fields_written": 98,
   "distinct_relative_positions": 92,
   "material_committed_writes": 204,
-  "note": "Material writes and rule words share the same 92-cell material carrier; a committed material write can land inside a window currently used as a relation word in the same snapshot. This is a carrier coupling, not proof of future functional use.",
+  "material_same_value_records": 189,
+  "material_value_changes_relative_to_pre_rel": 15,
+  "note": "Only value changes relative to pre_rel alter current content; same-value records are not content rewrites, though no general future-effect absence is inferred from a same-value write. Both archived offered-window overlaps are same-value records.",
+  "overlap_changed_count": 0,
   "overlap_examples": [
    {
     "archive": "uh2_fixed8",
+    "changed": false,
     "event": "S_uh2_rule_chain",
     "offered_window_starts": [
      [
@@ -143,12 +159,14 @@
       0
      ]
     ],
+    "old_value": 0,
     "value": 0,
     "write_field": 9,
     "write_slot": 0
    },
    {
     "archive": "uh2_fixed8",
+    "changed": false,
     "event": "S_uh2_rule_chain",
     "offered_window_starts": [
      [
@@ -156,14 +174,21 @@
       0
      ]
     ],
+    "old_value": 1,
     "value": 1,
     "write_field": 12,
     "write_slot": 0
    }
   ],
+  "per_archive_changed_of_total": {
+   "ub1_16": "8/9",
+   "uh2_continuous8": "2/4",
+   "uh2_fixed8": "4/6",
+   "uh2_widechar6": "1/185"
+  },
   "writes_inside_currently_offered_relation_windows": 2
  },
- "schema": "u1r-uh2-ordinary-content-relation-structure-v1",
+ "schema": "u1r-uh2-ordinary-content-relation-structure-v2-aud471-474",
  "sources": {
   "ub1_16": {
    "path": "artifacts/U1_R_UNIFIED/unified_basis_v1/validation_16_result.json",

@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-25 A · Q-GAP13-5 AUD-465—470无不动点反例与普通内容关系组合结构普查（零转移）。** [裁决](decisions/A_UH2_AUD465_470_NO_FIXED_POINT_AND_RELATION_STRUCTURE.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/CONTENT_CONTEXT_DEPENDENCY_AUDIT.md) · [依赖闭合v2](science/Q-GAP13-5_UH2_CONTINUOUS/content_context_dependency_closure.json) · [关系结构普查](science/Q-GAP13-5_UH2_CONTINUOUS/ordinary_content_relation_structure.json) · [MAP](PROJECT_MAP.md)。接受465-470；C1更正0全匹配/最佳6；C2成分为原生读可能覆盖部分、至多4格缺失非全缺；C0非完整Q资源闭合；归档三写者抽象无不动点反例（映射{0:3,1:3,2:3,3:7,4:3,5:3,6:7,7:3}，3↔7循环，无不动点；非原生可达），最小/最大不动点不足需全确定规则；预览网格补110 ledger/12依赖SHA/UH2预览用于UB1种子非C2执行/无table0/envelope errors0。按AUD470返回普通内容关系组合：81词目录(op0-6有效63，控制3+3+3，不支持18)；归档40 offered/9词kind 0失配(WRITE34/LOAD3/ALLOC2/READ1)；204材料提交写98字段，2次落在offered词窗内；内容词/规则/写/冲突同载体。不晋升C2/不调奇偶/不建候选预算/不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。
+
+
 **2026-12-25 A · Q-GAP13-5 AUD-459—464更正、C2依赖闭合障碍与判别见证有界搜索（零转移）。** [裁决](decisions/A_UH2_AUD459_464_CONTEXT_DEPENDENCY_CLOSURE.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/ORDINARY_CONTENT_CONTEXT_AUDIT.md) · [上下文备选v2](science/Q-GAP13-5_UH2_CONTINUOUS/ordinary_content_context_alternatives.json) · [依赖闭合结果](science/Q-GAP13-5_UH2_CONTINUOUS/content_context_dependency_closure.json) · [MAP](PROJECT_MAP.md)。接受459-464；C0/C1/C2仅查表备选非整机；C2固定宿主奇偶选择器非内生寻址、4有效格vs8读窗无存储节省、7/7回溯拟合非验证。C1修正extra_state_cells=0/额外读3总7，perfect 0/0 vs max6/7。依赖闭合：C0目标窗已在有效读取/激活/清除/计费闭合；C1可资格前加选择器/窗但归档0/7且费用变化未测；C2 lookup-only在字段窗≠奇偶窗隐藏4格未清除/未计费；并入奇偶读则选窗依赖合格值集而资格依赖含窗读产生循环/非唯一，或改资格前V_offer新语义。110归档种子×token preview网格（54组合提交）判别冲突0，有界缺席非可达证明。不晋升C2/不建候选预算/不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。
 
 

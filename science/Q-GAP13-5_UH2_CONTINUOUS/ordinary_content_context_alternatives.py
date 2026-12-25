@@ -189,7 +189,7 @@ def main():
             "extra_read_cells_per_conflict": 3,
             "read_cells_per_conflict": 7,
             "host_selector": "fixed base-3 address formula; no host per-case formula needed",
-            "boundary": "No ordered triple in same slot reproduces the 7 archived results/table words; fails this family on inherited archive witnesses. Other slots/formulas not exhaustively searched.",
+            "boundary": "Zero ordered triples in the same-slot base3-mod23 family match all 7 archived results or table words; best result match is 6/7 (not a claim every triple fails every event). Other slots/formulas not exhaustively searched.",
         },
         "C2_conflict_value_parity_window": {
             "status_on_archive": c2_summary,

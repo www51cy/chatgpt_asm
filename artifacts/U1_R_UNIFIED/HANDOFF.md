@@ -616,3 +616,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-25 A · Q-GAP13-5 AUD-459—464依赖闭合与判别见证搜索（零转移）
 
 [裁决](../../decisions/A_UH2_AUD459_464_CONTEXT_DEPENDENCY_CLOSURE.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/ORDINARY_CONTENT_CONTEXT_AUDIT.md)、[依赖闭合结果](../../science/Q-GAP13-5_UH2_CONTINUOUS/content_context_dependency_closure.json)、[上下文备选v2](../../science/Q-GAP13-5_UH2_CONTINUOUS/ordinary_content_context_alternatives.json)、[MAP](../../PROJECT_MAP.md)。接受459-464；C2非整机/固定宿主选择器/7/7回溯拟合；lookup-only隐藏4格破坏依赖闭合，加入读取产资格-选窗循环或需新V_offer律；C1归档0/7；110 preview网格判别冲突0有界缺席；不晋升候选/不耗预算/不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。
+
+
+## 2026-12-25 A · Q-GAP13-5 AUD-465—470无不动点与普通内容关系结构（零转移）
+
+[裁决](../../decisions/A_UH2_AUD465_470_NO_FIXED_POINT_AND_RELATION_STRUCTURE.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/CONTENT_CONTEXT_DEPENDENCY_AUDIT.md)、[依赖闭合v2](../../science/Q-GAP13-5_UH2_CONTINUOUS/content_context_dependency_closure.json)、[关系结构普查](../../science/Q-GAP13-5_UH2_CONTINUOUS/ordinary_content_relation_structure.json)、[MAP](../../PROJECT_MAP.md)。接受465-470；C2三写者抽象无不动点3↔7；预览网格ledger/依赖SHA/边界；返回普通内容关系组合结构（81词目录、40 offered/9词kind零失配、204材料写98字段、2写窗重叠）；不晋升C2/不建候选预算/不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。

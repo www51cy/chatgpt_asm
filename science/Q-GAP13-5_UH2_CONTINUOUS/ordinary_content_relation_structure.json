@@ -1,0 +1,220 @@
+{
+ "archived_offered_relation_census": {
+  "distinct_material_words": 9,
+  "distinct_words": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    1,
+    0
+   ],
+   [
+    0,
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    2,
+    0,
+    1
+   ],
+   [
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    0,
+    2,
+    2,
+    1
+   ],
+   [
+    2,
+    0,
+    0,
+    1
+   ],
+   [
+    2,
+    0,
+    1,
+    2
+   ],
+   [
+    2,
+    0,
+    2,
+    2
+   ]
+  ],
+  "kind_mismatches": [],
+  "observed_kind_vs_decoded_kind": {
+   "ALLOC->ALLOC": 2,
+   "LOAD->LOAD": 3,
+   "READ->READ": 1,
+   "WRITE->WRITE": 34
+  },
+  "per_archive": {
+   "ub1_16": {
+    "composition_commits": 5,
+    "distinct_words": 4,
+    "material_writes": 9,
+    "offered": 16,
+    "overlap_writes_in_offered_windows": 0
+   },
+   "uh2_continuous8": {
+    "composition_commits": 1,
+    "distinct_words": 2,
+    "material_writes": 4,
+    "offered": 12,
+    "overlap_writes_in_offered_windows": 0
+   },
+   "uh2_fixed8": {
+    "composition_commits": 1,
+    "distinct_words": 2,
+    "material_writes": 6,
+    "offered": 7,
+    "overlap_writes_in_offered_windows": 2
+   },
+   "uh2_widechar6": {
+    "composition_commits": 0,
+    "distinct_words": 5,
+    "material_writes": 185,
+    "offered": 5,
+    "overlap_writes_in_offered_windows": 0
+   }
+  },
+  "total_offered": 40,
+  "window_addresses_used": {
+   "0,0": 2,
+   "0,12": 1,
+   "0,24": 2,
+   "0,36": 2,
+   "0,48": 11,
+   "0,52": 1,
+   "1,48": 12,
+   "2,48": 9
+  }
+ },
+ "boundaries": [
+  "Zero machine transitions; read-only archive/constant census; no step/prepare/derive/advance executed and no candidate/budget/replay/frozen change.",
+  "Actual archived offered set is limited (40 relations, 9 distinct words); catalog counts are static semantics, not reachability or expressive completeness evidence.",
+  "Carrier overlap is factual snapshot overlap, not proof that a specific write changes later relation formation or functional contribution.",
+  "GAP-13/U10/common Phi OPEN, 9b/10 not passed; new experiment requires prereg + independent D admission + user authorization."
+ ],
+ "composition_commits": {
+  "cost_total": 56,
+  "count": 7,
+  "note": "These 7 table-word commits are the native material conflict composition subset; not part of offered-relation count."
+ },
+ "findings": [
+  "In all archived offered relations, the 4-trit material word at the relation address decodes to the observed relation kind with zero mismatches; ordinary content word directly determines relation kind class.",
+  "The 81-word catalog partitions into fixed op/arg semantics; 63 words map to ops0..6 and 18 words to unsupported ops7/8, with control/material classes distinct.",
+  "Committed material writes (204 events, 98 distinct material fields across archives) rewrite the same carrier hosting rule words; 2 archived writes lie inside an offered relation's current 4-cell word window.",
+  "This returns the analysis to ordinary-content relation combination structure (content words -> relations -> writes/conflicts) rather than parity table-context tuning; it does not establish common Phi, natural formation, recursive accumulation or new candidate capability."
+ ],
+ "frozen_source_sha256": {
+  "relations.py": "431f3f6e51f93496fbaab65633b286a5345ba695ee580feb408c70097df24eeb",
+  "state.py": "aa20dec2b941997ad3fd67b4aa14b88fe9a32c3e08f2a459c3900dd8a221e1c9"
+ },
+ "native_decode_rule": "op=3*word[0]+word[1]; arg=3*word[2]+word[3]; derive maps op 0 ALLOC,1 READ,2 WRITE,3 control NEXT0/SET0/ZERO0 by arg%3,4 SEAL,5 HALT,6 LOAD; 7/8 unsupported.",
+ "ordinary_material_writes_and_rule_carrier": {
+  "distinct_material_fields_written": 98,
+  "distinct_relative_positions": 92,
+  "material_committed_writes": 204,
+  "note": "Material writes and rule words share the same 92-cell material carrier; a committed material write can land inside a window currently used as a relation word in the same snapshot. This is a carrier coupling, not proof of future functional use.",
+  "overlap_examples": [
+   {
+    "archive": "uh2_fixed8",
+    "event": "S_uh2_rule_chain",
+    "offered_window_starts": [
+     [
+      0,
+      0
+     ]
+    ],
+    "value": 0,
+    "write_field": 9,
+    "write_slot": 0
+   },
+   {
+    "archive": "uh2_fixed8",
+    "event": "S_uh2_rule_chain",
+    "offered_window_starts": [
+     [
+      0,
+      0
+     ]
+    ],
+    "value": 1,
+    "write_field": 12,
+    "write_slot": 0
+   }
+  ],
+  "writes_inside_currently_offered_relation_windows": 2
+ },
+ "schema": "u1r-uh2-ordinary-content-relation-structure-v1",
+ "sources": {
+  "ub1_16": {
+   "path": "artifacts/U1_R_UNIFIED/unified_basis_v1/validation_16_result.json",
+   "sha256": "c1ddb0a4e77f6b2051efbbb5745e46f6e1866759280ed35042416923a30359bf"
+  },
+  "uh2_continuous8": {
+   "path": "artifacts/U1_R_UNIFIED/unified_history_v2/continuous_validation_8_result.json",
+   "sha256": "a77fab973f0756eb2f4dac41fb09b7d18a5e9d69260bf55f11c7f939148ac4e9"
+  },
+  "uh2_fixed8": {
+   "path": "artifacts/U1_R_UNIFIED/unified_history_v2/validation_8_result.json",
+   "sha256": "837a4ef760865cd6a9385e01a1e8b3efc3dbbf5cfd6e586fa0457758e0e58381"
+  },
+  "uh2_widechar6": {
+   "path": "artifacts/U1_R_UNIFIED/unified_history_v2/widechar_validation_6_result.json",
+   "sha256": "c60295eb9dca0259b551db91afb7aca5d3cd33e71159835cd3f0f0092956c831"
+  }
+ },
+ "state_constants": {
+  "BORN": 101,
+  "C": 3,
+  "GRANT": 53248,
+  "M": 9
+ },
+ "word_catalog_81": {
+  "kind_class_counts": {
+   "ALLOC": 9,
+   "HALT": 9,
+   "LOAD": 9,
+   "NEXT0": 3,
+   "READ": 9,
+   "SEAL": 9,
+   "SET0": 3,
+   "UNSUPPORTED": 18,
+   "WRITE": 9,
+   "ZERO0": 3
+  },
+  "op_word_counts": {
+   "0": 9,
+   "1": 9,
+   "2": 9,
+   "3": 9,
+   "4": 9,
+   "5": 9,
+   "6": 9,
+   "7": 9,
+   "8": 9
+  },
+  "total_4trit_words": 81,
+  "unsupported_words": 18,
+  "valid_op0_6_words": 63
+ },
+ "zero_machine_transitions": true
+}

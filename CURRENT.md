@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-25 A · Q-GAP13-5 AUD-591—596原生表域定理/iterative清除修复与表输出保持分析（零转移）。** [裁决](decisions/A_UH2_AUD591_596_NATIVE_TABLE_DOMAIN_AND_FUNCTIONAL_PRESERVATION.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/FINITE_CLOSURE_V3_AUDIT.md) · [有限闭包v4](science/Q-GAP13-5_UH2_CONTINUOUS/bounded_finite_closure.json) · [表保持分析](science/Q-GAP13-5_UH2_CONTINUOUS/table_functional_preservation_analysis.json) · [MAP](PROJECT_MAP.md)。接受591-596；接受条件原生证明(合法pre_rel+derive)：S2/3材料三元、S1仅唯一owner WRITE同P0/R0无不同值、S0只ALLOC同free HOLE、HALT仅S2，故不同值材料冲突只在S2/3三元表、任意eligible子集保持；次级HOLE原生不可能非仅未观测；one-pass/iterative阻塞集条件重合非完整等价；81/192非原生频次。修iterative COMMIT未清ledger_cleared，fixed端点两变体均清(0,15)历史相同。表分析：81合法三元表仅3常量多值不变/含singleton0；[0,1,2,2] triple2 pair01=0；[2,2,2,2]多值2但singleton原值；归档7表全三元多值不变0；宽输入静态改表窗但实际组合0；区分合法性/输出不变/功能身份OPEN/可达性。停HOLE补丁循环；下一步内容形成/保持与宽输入；不建候选预算不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。
+
+
 **2026-12-25 A · Q-GAP13-5 AUD-585—590信用顺序/归属状态差异与表域条件定理（零转移）。** [裁决](decisions/A_UH2_AUD585_590_CREDIT_ORDERING_AND_TABLE_DOMAIN_THEOREM.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/FINITE_CLOSURE_V2_AUDIT.md) · [有界机制模型v4](science/Q-GAP13-5_UH2_CONTINUOUS/bounded_mechanism_model.json) · [有限闭包v3](science/Q-GAP13-5_UH2_CONTINUOUS/bounded_finite_closure.json) · [MAP](PROJECT_MAP.md)。接受585-590；闭包用World/HistoryWorld规范化对象；split prepare/commit复现信用顺序（raw>budget先拒；53244+8=53252>53248先CREDIT_REJECT不抛；预算内commit才次级抛错），测试raw/comp拒绝/次级无效/Q_REJECT分支；归属检查声称键实际状态差异，标签匹配但状态未变OPEN/UNATTRIBUTED_STATE_DIFF_MISMATCH，旧假fixture改函数回归。条件定理枚举256表字：192三有效、81全三元子集闭域保证任意移除后二次有效、111有无效pair(48 pair0)；充分非原生必要，既有7表字全三元。停止模型修补，转内容组织/可达性判别；不建候选预算不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。
 
 

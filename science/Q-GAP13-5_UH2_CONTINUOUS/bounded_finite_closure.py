@@ -334,6 +334,9 @@ def main():
                     comp_charged = composition_cost
                     union = comp["union"]
                     status, rows_out, union = finalize_commit(X, union, tick)
+                    if status == "COMMIT":
+                        for r in participating:
+                            ledger_cleared |= eff(r) & set(delta)
         h_new, retained = clr._latent_history(
             tuple(tuple(r) for r in history), X, delta, frozenset(ledger_cleared))
         next_state = {
@@ -530,8 +533,18 @@ def main():
         "conditional_not_native_necessity": "This is a conditional sufficient condition on table content, not native reachability/necessity; 111 triple-valid words have some invalid pair entry; actual archived table words are all ternary.",
     }
 
+    # AUD-594 regression: iterative variant must clear sole delta on COMMIT like native.
+    _, ev_iter_endpoint = closure_step(base_state, rejection_semantics="iterative_closure")
+    assert ev_iter_endpoint["cleared"] == ev_base["cleared"] == [[0, 15]]
+    assert ev_iter_endpoint["history_out"] == ev_base["history_out"]
+    iterative_clear_regression = {
+        "native_cleared": ev_base["cleared"], "iterative_cleared": ev_iter_endpoint["cleared"],
+        "native_history_equals_iterative_history": ev_iter_endpoint["history_out"] == ev_base["history_out"],
+        "note": "Iterative branch now updates ledger_cleared after COMMIT like native branch; fixed endpoint sole delta (0,15) cleared in both.",
+    }
+
     result = {
-        "schema": "u1r-uh2-bounded-finite-closure-v3-aud585-589",
+        "schema": "u1r-uh2-bounded-finite-closure-v4-aud591-596",
         "zero_machine_transitions": True,
         "sources": {k: {"path": v, "sha256": sha(ROOT / v)} for k, v in {
             "fixed_prereg": FIXED_PREREG, "continuous_prereg": CONT_PREREG,
@@ -552,13 +565,20 @@ def main():
         "rejection_semantic_divergence_fixture": divergence_fixture,
         "credit_ordering_and_branch_tests": branch_tests,
         "table_domain_conditional_theorem": table_domain_theorem,
+        "iterative_clear_regression": iterative_clear_regression,
         "paired_intervention": observable,
+        "native_table_domain_obstruction": {
+            "conditional_on": "legal pre_rel snapshot and native derive",
+            "proof_summary": "S2/3 material is entirely ternary by state.legal; S1 material can only be targeted by a unique owner WRITE with same-snapshot P0/R0 (no distinct material values); S0 material only all-allocated free material HOLE (no distinct values); HALT material writes are actor S2. Other opcodes do not write material. Therefore every native distinct-value material conflict is on S2/3 whose table is ternary; arbitrary eligible subsets preserve this property.",
+            "consequence": "Secondary HOLE table exception cannot occur in native legal snapshots; one-pass and iterative blocked-writer sets coincide for this reason (nonmaterial/nonternary contribution conflicts cannot be newly created by removal; table valid). This does not establish full variant equivalence; prior HOLE fixture is impossible in native domain, not just unobserved; abstract 81/192 count is not native frequency/design requirement.",
+            "caveat": "Full pre_rel legal preservation under physical INPUT/GATE/AGE is not claimed as a global theorem here; theorem is conditional on legal pre_rel; prior fixture reachability not asserted.",
+        },
         "conclusions": [
             "Bounded finite closure reproduces all archived UH2 candidate calls for fixed/continuous/widechar seeds (status, activation support keys/decisions, committed writes, cleared/retained, costs, successor rows/history).",
             "Delta derived from base/history and relations derived from content; resource/input phases included; no hardcoded witness outputs.",
             "Paired intervention with specified observable shows delta (0,15) is necessary for fixed endpoint activation/commit/clear in this bounded state while rule availability remains; both sides same material output; effect is on activation/commit/clear, not new productive material or reachable activation. History intervention is not proof of naturally reachable history.",
             "Credit ordering branches tested: raw reject, composition/requested reject (53244+8=53252>53248 returns CREDIT_REJECT without raising), secondary invalid under budget raises; Q_REJECT branch unit-tested. Conditional theorem: subset-closed all-ternary table domain (81/192 triple-valid words) guarantees one-pass secondary validity; not native reachability/necessity.",
-            "Semantic divergence fixture: native_one_pass raises ValueError on secondary non-ternary table result while iterative_closure returns empty union COMMIT; default model uses native_one_pass; fixture not claimed native reachable. Same-call contribution and later reuse remain distinct; productive contribution/necessity not inferred from value change or single intervention alone; no new machine admission or grid change.",
+            "Semantic divergence fixture: native_one_pass raises ValueError on secondary non-ternary table result while iterative_closure returns empty union COMMIT; default model uses native_one_pass; fixture not claimed native reachable. Native legal theorem shows such secondary HOLE cannot occur in native legal pre_rel: all native distinct-value material conflicts are on S2/3 ternary material; one-pass/iterative blocked sets coincide conditionally for this reason, not full variant equivalence. Iterative clear regression fixed (both clear sole delta (0,15)). Same-call contribution and later reuse remain distinct; no new machine admission or grid change.",
         ],
         "boundaries": [
             "Mathematical zero-transition closure model; no u1r step_uh2/advance/evolve called; tests use existing archived seeds/events as inputs and comparison.",

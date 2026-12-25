@@ -721,3 +721,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-25 A · Q-GAP13-5 AUD-585—590表域定理与信用顺序（零转移）
 
 [裁决](../../decisions/A_UH2_AUD585_590_CREDIT_ORDERING_AND_TABLE_DOMAIN_THEOREM.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/FINITE_CLOSURE_V2_AUDIT.md)、[有界机制模型v4](../../science/Q-GAP13-5_UH2_CONTINUOUS/bounded_mechanism_model.json)、[有限闭包v3](../../science/Q-GAP13-5_UH2_CONTINUOUS/bounded_finite_closure.json)、[MAP](../../PROJECT_MAP.md)。接受585-590；信用顺序/分支/归属修正；条件定理81/192；停止模型修补转内容组织/可达性；不建候选预算/不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。
+
+
+## 2026-12-25 A · Q-GAP13-5 AUD-591—596原生表域与表保持分析（零转移）
+
+[裁决](../../decisions/A_UH2_AUD591_596_NATIVE_TABLE_DOMAIN_AND_FUNCTIONAL_PRESERVATION.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/FINITE_CLOSURE_V3_AUDIT.md)、[有限闭包v4](../../science/Q-GAP13-5_UH2_CONTINUOUS/bounded_finite_closure.json)、[表保持分析](../../science/Q-GAP13-5_UH2_CONTINUOUS/table_functional_preservation_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受591-596；原生表域定理/iterative清除修复/表输出保持分析；停HOLE补丁循环；不建候选预算/不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。

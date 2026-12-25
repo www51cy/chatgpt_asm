@@ -1,0 +1,343 @@
+{
+ "abstract_81_legal_ternary_tables": {
+  "all_outcomes_invariant_count": 0,
+  "count": 81,
+  "multi_value_invariant_count": 3,
+  "multi_value_subset_invariant_tables": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    1,
+    1,
+    1,
+    1
+   ],
+   [
+    2,
+    2,
+    2,
+    2
+   ]
+  ],
+  "note": "Multi-value invariant tables are exactly the 3 constant tables (all0/all1/all2); singleton writes bypass table and can differ. No table is invariant when singletons are included."
+ },
+ "archived_table_words": {
+  "counts": {
+   "all_invariant": 0,
+   "all_ternary": 7,
+   "count": 7,
+   "multi_invariant": 0
+  },
+  "entries": [
+   {
+    "all_invariant": false,
+    "all_ternary": true,
+    "archive": "ub1_16",
+    "event": "S_table_control_slot1",
+    "field": [
+     0,
+     10
+    ],
+    "multi_invariant": false,
+    "outcomes": {
+     "set_01": 1,
+     "set_012": 0,
+     "set_02": 2,
+     "set_12": 0,
+     "singleton_0": 0,
+     "singleton_1": 1,
+     "singleton_2": 2
+    },
+    "table_word": [
+     1,
+     2,
+     0,
+     0
+    ],
+    "values": [
+     0,
+     1
+    ]
+   },
+   {
+    "all_invariant": false,
+    "all_ternary": true,
+    "archive": "ub1_16",
+    "event": "S_table_new_value",
+    "field": [
+     0,
+     10
+    ],
+    "multi_invariant": false,
+    "outcomes": {
+     "set_01": 2,
+     "set_012": 0,
+     "set_02": 0,
+     "set_12": 0,
+     "singleton_0": 0,
+     "singleton_1": 1,
+     "singleton_2": 2
+    },
+    "table_word": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "values": [
+     0,
+     1
+    ]
+   },
+   {
+    "all_invariant": false,
+    "all_ternary": true,
+    "archive": "ub1_16",
+    "event": "S_table_set02_index1",
+    "field": [
+     0,
+     13
+    ],
+    "multi_invariant": false,
+    "outcomes": {
+     "set_01": 0,
+     "set_012": 0,
+     "set_02": 1,
+     "set_12": 0,
+     "singleton_0": 0,
+     "singleton_1": 1,
+     "singleton_2": 2
+    },
+    "table_word": [
+     0,
+     1,
+     0,
+     0
+    ],
+    "values": [
+     0,
+     2
+    ]
+   },
+   {
+    "all_invariant": false,
+    "all_ternary": true,
+    "archive": "ub1_16",
+    "event": "S_table_update_chain",
+    "field": [
+     0,
+     10
+    ],
+    "multi_invariant": false,
+    "outcomes": {
+     "set_01": 1,
+     "set_012": 0,
+     "set_02": 0,
+     "set_12": 0,
+     "singleton_0": 0,
+     "singleton_1": 1,
+     "singleton_2": 2
+    },
+    "table_word": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "values": [
+     0,
+     1
+    ]
+   },
+   {
+    "all_invariant": false,
+    "all_ternary": true,
+    "archive": "ub1_16",
+    "event": "S_table_update_chain",
+    "field": [
+     0,
+     10
+    ],
+    "multi_invariant": false,
+    "outcomes": {
+     "set_01": 2,
+     "set_012": 0,
+     "set_02": 1,
+     "set_12": 0,
+     "singleton_0": 0,
+     "singleton_1": 1,
+     "singleton_2": 2
+    },
+    "table_word": [
+     2,
+     1,
+     0,
+     0
+    ],
+    "values": [
+     0,
+     1
+    ]
+   },
+   {
+    "all_invariant": false,
+    "all_ternary": true,
+    "archive": "uh2_fixed8",
+    "event": "S_uh2_table_history_trigger",
+    "field": [
+     0,
+     10
+    ],
+    "multi_invariant": false,
+    "outcomes": {
+     "set_01": 2,
+     "set_012": 0,
+     "set_02": 1,
+     "set_12": 0,
+     "singleton_0": 0,
+     "singleton_1": 1,
+     "singleton_2": 2
+    },
+    "table_word": [
+     2,
+     1,
+     0,
+     0
+    ],
+    "values": [
+     0,
+     1
+    ]
+   },
+   {
+    "all_invariant": false,
+    "all_ternary": true,
+    "archive": "uh2_continuous8",
+    "event": "S_endogenous_cond_chain",
+    "field": [
+     0,
+     12
+    ],
+    "multi_invariant": false,
+    "outcomes": {
+     "set_01": 2,
+     "set_012": 0,
+     "set_02": 1,
+     "set_12": 2,
+     "singleton_0": 0,
+     "singleton_1": 1,
+     "singleton_2": 2
+    },
+    "table_word": [
+     2,
+     1,
+     2,
+     0
+    ],
+    "values": [
+     1,
+     2
+    ]
+   }
+  ]
+ },
+ "boundaries": [
+  "Zero machine transitions; read-only archive/table enumeration.",
+  "Native legality proof conditional on legal pre_rel and derive; not full pre_rel preservation theorem.",
+  "Output invariance is not functional identity; reachability not asserted for all abstract tables."
+ ],
+ "conclusions": [
+  "Legal ternary table validity does not imply functional preservation: writer removal can change output, and singletons bypass the table even for constant tables.",
+  "Actual archived tables are all ternary and none is multi-value subset invariant; content formation can change table entries.",
+  "Study content formation/retention and wide input rather than preinstalling stable tables; no new run/grid/target mechanism.",
+  "GAP13/U10/common Phi OPEN; 9b/10 not passed."
+ ],
+ "distinctions": {
+  "functional_identity": "Output equality/invariance alone is not functional identity; requires read/activation/consumption in next processing and remains OPEN.",
+  "legality": "Native legal pre_rel theorem restricts distinct-value material conflict tables to S2/3 ternary material; all 81 legal ternary tables satisfy legality, abstract HOLE words excluded.",
+  "output_invariance": "Multi-value subsets invariant only 3/81 constant tables; including singleton bypass 0/81; archived 7 tables multi-invariant count 0.",
+  "reachability": "Abstract 81/192 enumeration is not native reachability/frequency; actual archived 7 tables all ternary; table content can be modified by ordinary content writes and wide input; no claim all tables reachable or stable."
+ },
+ "examples": {
+  "constant_table_singleton_bypass": {
+   "all_invariant": false,
+   "multi_invariant": true,
+   "note": "all multi-value subsets give2, but singleton bypass writes raw 0/1/2; multi-value invariance is not all-outcome invariance",
+   "outcomes": {
+    "set_01": 2,
+    "set_012": 2,
+    "set_02": 2,
+    "set_12": 2,
+    "singleton_0": 0,
+    "singleton_1": 1,
+    "singleton_2": 2
+   },
+   "word": [
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  "history_change_table": {
+   "multi_invariant": false,
+   "note": "triple subset result2; pair {0,1} result0; removing a writer changes output",
+   "outcomes": {
+    "set_01": 0,
+    "set_012": 2,
+    "set_02": 1,
+    "set_12": 2,
+    "singleton_0": 0,
+    "singleton_1": 1,
+    "singleton_2": 2
+   },
+   "word": [
+    0,
+    1,
+    2,
+    2
+   ]
+  }
+ },
+ "schema": "u1r-uh2-table-functional-preservation-analysis-v1",
+ "sources": {
+  "ub1_16": {
+   "path": "artifacts/U1_R_UNIFIED/unified_basis_v1/validation_16_result.json",
+   "sha256": "c1ddb0a4e77f6b2051efbbb5745e46f6e1866759280ed35042416923a30359bf"
+  },
+  "uh2_continuous8": {
+   "path": "artifacts/U1_R_UNIFIED/unified_history_v2/continuous_validation_8_result.json",
+   "sha256": "a77fab973f0756eb2f4dac41fb09b7d18a5e9d69260bf55f11c7f939148ac4e9"
+  },
+  "uh2_fixed8": {
+   "path": "artifacts/U1_R_UNIFIED/unified_history_v2/validation_8_result.json",
+   "sha256": "837a4ef760865cd6a9385e01a1e8b3efc3dbbf5cfd6e586fa0457758e0e58381"
+  }
+ },
+ "wider_input_coupling": {
+  "note": "Wide-character input changes slot0 material cells including possible table windows; actual widechar composition commits were 0, so table modification by input is static coupling not observed conflict outcome.",
+  "static_token_maps": {
+   "A": {
+    "changed_cells": 24,
+    "is_identity": false
+   },
+   "B": {
+    "changed_cells": 28,
+    "is_identity": false
+   },
+   "zero": {
+    "changed_cells": 27,
+    "is_identity": false
+   },
+   "zhong": {
+    "changed_cells": 26,
+    "is_identity": false
+   }
+  }
+ },
+ "zero_machine_transitions": true
+}

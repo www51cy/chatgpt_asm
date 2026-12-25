@@ -816,3 +816,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-25 A · Q-GAP13-5 AUD-699—704后继union/P0干预（零转移）
 
 [裁决](../../decisions/A_UH2_AUD699_704_CONDITIONAL_SUCCESSOR_UNION_AND_P0_INTERVENTIONS.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/CONTROL_MEDIATED_ORGANIZATION_AUDIT.md)、[产品使能v13](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受699-704；declared support匹配D但native effective给addr48额外delta15；全条件union [P0=5,field13=1] credit40920；history-only native移除0,8保留48 via15；P0值恢复改变targeting；假设ABSENT仅费用不扩tape/原生。零转移，不新运行预算网格候选不改冻结旧入口；MAP无节点边变化；GAP13/U10/Φ OPEN，9b/10未通过。
+
+
+## 2026-12-25 A · Q-GAP13-5 AUD-705—710有效支持边界/统一模型（零转移）
+
+[裁决](../../decisions/A_UH2_AUD705_710_EFFECTIVE_SUPPORT_BOUNDARY_AND_UNIFIED_MODEL.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/CONTROL_SUCCESSOR_CLOSURE_AUDIT.md)、[产品使能v14](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受705-710；100/100支持列表/四例费用/union匹配；WRITE48有效支持边界{2,15}/{15}/空/{2}；delta15单独足够；helper范围限定；统一组织依赖模型六层综合，不按cell count、不预装评估器；局部P0研究关闭有界见证。零转移，不新运行预算网格候选不改冻结旧入口；MAP无节点边变化；GAP13/U10/Φ OPEN，9b/10未通过。

@@ -29,3 +29,8 @@
 
 - 接受AUD-699—704；全部零机器转移/只读归档/纯derive与继承闭包；未新建候选或UH-3、未改冻结/旧入口/GRANT/旧证据、未申请或消耗预算、未运行原生调用/自动网格；MAP无节点或边变化；GAP-13/U10/共同Φ OPEN；9b/10未通过。
 - 下一步（零转移）：可继续以条件后继union与P0值/历史配对干预约束普通内容组合律，或对其他前缀破坏tokens做同等全union归因；保持假设边界与provenance分离、不扩展tape为实际历史、不重复单读者普查；任何新候选/实验须新预注册+独立D准入+用户明确授权。
+
+
+## 后续更正（AUD-705—710，2026-12-25）
+
+- D705撤回AUD702 addr48声明；100/100支持列表、四例费用/eligible/participants/union匹配；WRITE48有效支持P0=4 {2,15}/norm {15}/restored3 hist3空/hist4 {2}；delta15单独足够；两P0=4例value13 2→1；后继helper ABSENT仅费用/无物理阶段/history clearing/full state/conditional union非actual commit/credit-Q前patch，四例legal/within credit但非通用完整转移；统一组织依赖模型六层综合、不按cell count、不预装评估器；局部P0研究关闭于有界见证。详见 [AUD-705—710](A_UH2_AUD705_710_EFFECTIVE_SUPPORT_BOUNDARY_AND_UNIFIED_MODEL.md)。

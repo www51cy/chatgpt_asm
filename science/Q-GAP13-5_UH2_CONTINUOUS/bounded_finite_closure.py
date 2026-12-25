@@ -34,7 +34,7 @@ def sha(p):
 def as_list(x):
     return [] if x is None else (x if isinstance(x, list) else [x])
 
-def main():
+def main(hook=None):
     sys.path.insert(0, str(ROOT / "bases/U1-R/src"))
     from u1r import state as st, relations as relmod, physics, resources, combination_v1 as clr
 
@@ -369,6 +369,10 @@ def main():
             "credit_out": GRANT - charged,
         }
         return next_state, event
+
+    if hook is not None:
+        return hook({"closure_step": closure_step, "validate_state": validate_state,
+                     "TICK_BOUND": TICK_BOUND, "TAPE_LENGTH": TAPE_LENGTH})
 
     # Test closure model against existing native archived results for fixed/continuous/widechar seeds.
     test_sets = [

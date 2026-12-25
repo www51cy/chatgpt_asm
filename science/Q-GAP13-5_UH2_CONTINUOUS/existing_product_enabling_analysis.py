@@ -56,7 +56,9 @@ def decode_word(w):
 
 def main():
     sys.path.insert(0, str(ROOT / "bases/U1-R/src"))
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
     from u1r import state as st, relations as relmod, resources, combination_v1 as clr
+    import bounded_finite_closure as bfc
     implementation_module_sources = {}
     for modname, mod in sorted(sys.modules.items()):
         if modname == "u1r" or modname.startswith("u1r."):
@@ -626,6 +628,7 @@ def main():
                     "delta_subset": [list(k) for k in subset],
                     "variant_delta_keys": variant_model["delta_keys"],
                     "activated_count": variant_model["eligible_count"],
+                    "eligible_actor_address": variant_model["eligible_actor_address"],
                     "committed_writes": variant_model["committed_writes"],
                     "changed_writes": variant_model["changed_writes"],
                     "status": variant_model["status"], "q_legal": bool(variant_model["q_legal"]),
@@ -1511,6 +1514,91 @@ def main():
     us1_call0_target15 = [ch for ch in us1_org["observed_call0_changes"] if ch["field"] == [0, 15]]
 
     organization_dependency["us1_formation_controls"] = us1_controls
+
+    # US1 reads-intersection-delta activation subsets (native US1 documented rule;
+    # distinct from UH2 effective target-window support counts).
+    us1_c1 = as_list(us1["events"]["S_recombine_both"]["candidate"])[1]
+    us1_act_entries = activation_support_entries(us1_c1)
+    us1_offer_by_actor_address = {(r["actor"], r["address"]): r
+                                  for r in [normalize_archive_rel(x) for x in as_list(us1_c1.get("offered"))]}
+    us1_subsets = []
+    us1_all_keys = sorted({k for e in us1_act_entries for k in e["keys"]})
+    for rlen in range(len(us1_all_keys) + 1):
+        for subset in itertools.combinations(us1_all_keys, rlen):
+            sset = set(subset)
+            active_entries = [e for e in us1_act_entries
+                              if e["decision"] and (set(e["keys"]) & sset)]
+            active_relations = [us1_offer_by_actor_address[(e["actor"], e["address"])]
+                                for e in active_entries
+                                if (e["actor"], e["address"]) in us1_offer_by_actor_address]
+            all_targets = [(int(w[0][0]), int(w[0][1])) for r in active_relations for w in r["writes"]]
+            writes_disjoint = len(all_targets) == len(set(all_targets))
+            new_reader = [r for r in active_relations if r["actor"] == 0 and r["address"] == 0]
+            us1_subsets.append({
+                "delta_subset": [list(k) for k in subset],
+                "activated_count": len(active_entries),
+                "eligible_actor_address": [[e["actor"], e["address"]] for e in active_entries],
+                "new_reader_actor0_addr0_active": bool(new_reader),
+                "new_reader_writes_target15_2": bool(
+                    any(list(map(int, w[0])) == [0, 15] and int(w[1]) == 2
+                        for r in new_reader for w in r["writes"])),
+                "disjoint_writes_among_active": bool(writes_disjoint),
+                "conditional_union_writes": sorted(
+                    [{"field": [int(w[0][0]), int(w[0][1])], "value": int(w[1])}
+                     for r in active_relations for w in r["writes"]],
+                    key=lambda x: (x["field"], x["value"])),
+                "conditional_relation_stage_result_not_native_replay": True,
+            })
+    us1_counts = {tuple((k[0], k[1]) for k in t["delta_subset"]): t["activated_count"]
+                  for t in us1_subsets}
+
+    def new_reader_active_subsets(subsets):
+        return [t["delta_subset"] for t in subsets
+                if [0, 0] in t["eligible_actor_address"]]
+    fixed_new_reader_active = new_reader_active_subsets(fixed_support["subset_tests"])
+    us1_new_reader_active = new_reader_active_subsets(us1_subsets)
+    def new_reader_requires_both(active_subsets):
+        active_sets = {tuple(tuple(k) for k in s) for s in active_subsets}
+        only9 = ((0, 9),)
+        only12 = ((0, 12),)
+        both = ((0, 9), (0, 12))
+        return bool(both in active_sets and only9 not in active_sets and only12 not in active_sets)
+    fixed_new_reader_req_both = new_reader_requires_both(fixed_new_reader_active)
+    us1_new_reader_req_both = new_reader_requires_both(us1_new_reader_active)
+    fixed_new_reader_or_keys = bool(
+        ((0, 9),) in {tuple(tuple(k) for k in s) for s in fixed_new_reader_active}
+        and ((0, 12),) in {tuple(tuple(k) for k in s) for s in fixed_new_reader_active})
+    us1_new_reader_or_keys = bool(
+        ((0, 9),) in {tuple(tuple(k) for k in s) for s in us1_new_reader_active}
+        and ((0, 12),) in {tuple(tuple(k) for k in s) for s in us1_new_reader_active})
+
+    organization_dependency["us1_activation_subsets"] = {
+        "law": "native US1 activation uses declared reads intersection delta; no UH2 effective target window",
+        "all_keys": [list(k) for k in us1_all_keys],
+        "subset_tests": us1_subsets,
+        "counts": {str(k): v for k, v in us1_counts.items()},
+        "new_reader_active_subsets": us1_new_reader_active,
+        "new_reader_requires_both_keys": us1_new_reader_req_both,
+        "new_reader_requires_D9_or_D12": us1_new_reader_or_keys,
+        "new_reader_target15_supply_survives_each_nonempty_subset": bool(
+            all(t["new_reader_writes_target15_2"] for t in us1_subsets if t["delta_subset"])),
+        "conditioned_on": "formed material fixed; history subset via reads∩delta; sufficient credit; conditional relation-stage result, not native replay",
+    }
+    organization_dependency["fixed_activation_subsets_summary"] = {
+        "counts": {str(k): v for k, v in fixed_counts.items()},
+        "new_reader_active_subsets": fixed_new_reader_active,
+        "new_reader_requires_both_keys": fixed_new_reader_req_both,
+        "new_reader_requires_D9_or_D12": fixed_new_reader_or_keys,
+        "new_reader_target15_supply_survives_each_nonempty_subset": bool(
+            all(any(w["field"] == [0, 15] and int(w["value"]) == 2 for w in t["committed_writes"])
+                for t in fixed_support["subset_tests"] if t["delta_subset"])),
+    }
+    organization_dependency["us1_vs_uh2_activation_law"] = {
+        "uh2_counts": {str(k): v for k, v in fixed_counts.items()},
+        "us1_counts": {str(k): v for k, v in us1_counts.items()},
+        "identical_transition_law": bool(fixed_counts == us1_counts),
+        "difference": "UH2 effective target-window support gives {9} or {12} 3 active; US1 reads∩delta gives 2 active (new reader + one other); empty0 both, both3 both",
+    }
     organization_dependency["predicate_separation"] = {
         "fixed_formation": fixed_single,
         "us1_both_formation": us1_single,
@@ -1522,10 +1610,18 @@ def main():
             and fixed_counts.get(((0, 9),)) == 3
             and fixed_counts.get(((0, 12),)) == 3
             and fixed_counts.get(((0, 9), (0, 12))) == 3),
-        "fixed_NEW_reader_relation_requires_both_keys_for_activation": bool(
-            any({(0, 9), (0, 12)} <= set(e["keys"]) and e["decision"] for e in fixed_reader_support)),
-        "us1_NEW_reader_relation_requires_both_keys_for_activation": bool(
-            any({(0, 9), (0, 12)} <= set(e["keys"]) and e["decision"] for e in us1_reader_support)),
+        "fixed_NEW_reader_relation_requires_both_keys_for_activation": bool(fixed_new_reader_req_both),
+        "us1_NEW_reader_relation_requires_both_keys_for_activation": bool(us1_new_reader_req_both),
+        "fixed_NEW_reader_relation_requires_D9_or_D12_for_activation": bool(fixed_new_reader_or_keys),
+        "us1_NEW_reader_relation_requires_D9_or_D12_for_activation": bool(us1_new_reader_or_keys),
+        "fixed_new_reader_activation_subsets": fixed_new_reader_active,
+        "us1_new_reader_activation_subsets": us1_new_reader_active,
+        "fixed_target15_supply_survives_each_nonempty_subset": bool(
+            all(any(w["field"] == [0, 15] and int(w["value"]) == 2 for w in t["committed_writes"])
+                for t in fixed_support["subset_tests"] if t["delta_subset"])),
+        "us1_target15_supply_survives_each_nonempty_subset": bool(
+            organization_dependency["us1_activation_subsets"]["new_reader_target15_supply_survives_each_nonempty_subset"]),
+        "us1_vs_uh2_identical_transition_law": organization_dependency["us1_vs_uh2_activation_law"]["identical_transition_law"],
         "continuous_delta11_required_for_positive_output": bool(
             positive_outputs_d1 and any(c["target12_output"] > 0 for c in conditional_cases)),
         "continuous_selected_value2_required_for_exact2": bool(
@@ -1591,6 +1687,9 @@ def main():
                          "linked_states": fixed_org["linked_states_after_equals_before"],
                          "no_intervening_physical": fixed_org["no_intervening_input_gate_age"]},
             "activation": {"new_reader_support": fixed_reader_support,
+                           "new_reader_activation_subsets": fixed_new_reader_active,
+                           "new_reader_requires_D9_or_D12_not_both": fixed_new_reader_or_keys,
+                           "target15_supply_survives_each_nonempty_subset": organization_dependency["predicate_separation"]["fixed_target15_supply_survives_each_nonempty_subset"],
                            "subset_support_counts": organization_dependency["predicate_separation"]["fixed_activation_subset_counts"]},
             "supply": {"new_reader_loci": fixed_org["new_reader_loci"],
                        "new_offered_supply_targets": fixed_org["new_offered_supply_targets"]},
@@ -1605,6 +1704,9 @@ def main():
                          "linked_states": us1_org["linked_states_after_equals_before"],
                          "no_intervening_physical": us1_org["no_intervening_input_gate_age"]},
             "activation": {"new_reader_support": us1_reader_support,
+                           "new_reader_activation_subsets": us1_new_reader_active,
+                           "new_reader_requires_D9_or_D12_not_both": us1_new_reader_or_keys,
+                           "us1_activation_subset_summary": organization_dependency["us1_activation_subsets"],
                            "controls": us1_controls},
             "supply": {"new_reader_loci": us1_org["new_reader_loci"],
                        "new_offered_supply_targets": us1_org["new_offered_supply_targets"]},
@@ -1639,40 +1741,58 @@ def main():
             "future_reader_of_product12": cont_future,
         },
     }
-    ordinary_content_constraints = [
+    # Bounded witnesses / evidence criteria, not claimed as universal laws.
+    v2_d1_case = [c for c in recurrence_cases if c.get("v") == 2 and c.get("d") == 1][0]
+    v2_stage2 = v2_d1_case["stages"][1]
+    same_value_history_clear_example = bool(
+        not v2_stage2["changed_writes"] and bool(v2_stage2["history_changed_fields"])
+        and v2_stage2["post_stage_delta_keys"] == [])
+    bounded_content_constraints = [
         {"id": "OCC-C1",
-         "constraint": "Material content can encode a relation word and serve simultaneously as effective read/window content; roles are not fixed.",
-         "holds": bool(fixed_org["word_changed_by_products"] and us1_org["word_changed_by_products"]
-                       and cont_org["word_changed_by_products"]),
+         "scope": "bounded_witness (not universal law; fixed/US1/continuous archives only)",
+         "constraint": "Bounded witnesses: material content encoded a relation word and served as read/window content; roles were not fixed in these chains.",
+         "witness_check": bool(fixed_org["word_changed_by_products"] and us1_org["word_changed_by_products"]
+                              and cont_org["word_changed_by_products"]),
          "witnesses": ["fixed8/P9,P12->new reader word+read coords", "us1_both/P9,P12->new reader word+read coords", "continuous/P11->context word+table selection"]},
         {"id": "OCC-C2",
-         "constraint": "Formation predicate and activation support separate: exact new reader word requires both P9 and P12, while fixed activation accepts either key and US1 new-reader activation supports both keys.",
-         "holds": bool(fixed_single["both_P9_P12_required_for_exact_call1_word"]
-                       and us1_single["both_P9_P12_required_for_exact_call1_word"]
-                       and organization_dependency["predicate_separation"]["fixed_activation_support_redundancy_under_either_key"]
-                       and organization_dependency["predicate_separation"]["us1_NEW_reader_relation_requires_both_keys_for_activation"]),
-         "witnesses": ["fixed8/restore9,restore12 fail exact self WRITE arg1", "fixed8/subsets empty0/single3/both3", "us1_both/activation keys"]},
+         "scope": "bounded_witness_corrected (formation AND vs activation OR; not universal law)",
+         "constraint": "Formation exact word requires P9 AND P12 in specified material intervention; activation of formed reader D9 OR D12 in both US1 and UH2. Separate support sets of other relations; US1 and UH2 are not identical transition laws.",
+         "witness_check": bool(
+             fixed_single["both_P9_P12_required_for_exact_call1_word"]
+             and us1_single["both_P9_P12_required_for_exact_call1_word"]
+             and fixed_new_reader_or_keys and us1_new_reader_or_keys
+             and not fixed_new_reader_req_both and not us1_new_reader_req_both
+             and not organization_dependency["us1_vs_uh2_activation_law"]["identical_transition_law"]),
+         "witnesses": ["fixed8/restore9,restore12 fail exact self WRITE arg1",
+                       "fixed8/new-reader active under {9} and {12}; counts 0,3,3,3",
+                       "us1_both/new-reader active under {9} and {12}; counts 0,2,2,3",
+                       "support sets of other relations differ; US1 and UH2 not identical law"]},
         {"id": "OCC-C3",
-         "constraint": "Productive context change does not require a new reader locus or new offered supply target.",
-         "holds": bool(cont_observed_context_output and cont_no_new_locus_target),
+         "scope": "bounded_witness (not universal law; continuous archive only)",
+         "constraint": "Bounded witness: productive context change did not require a new reader locus or new offered supply target.",
+         "witness_check": bool(cont_observed_context_output and cont_no_new_locus_target),
          "witnesses": ["continuous/target12 observed 0->2 with same loci/targets; delta11+selected value2"]},
         {"id": "OCC-C4",
-         "constraint": "Productive claim requires observed commit effect and provenance; new locus/target structure alone is not sufficient evidence.",
-         "holds": bool(all(org["productive_evidence_and_provenance_present"]
-                           for org in (fixed_org, us1_org, cont_org))
-                       and organization_dependency["predicate_separation"]["structural_new_reader_or_target_observed_with_actual_commit"]),
-         "witnesses": ["fixed8/U1S observed target15 0->2", "continuous/observed target12 0->2", "archive/source provenance bound"]},
+         "scope": "evidence_criterion (not universal law; material change not universally necessary)",
+         "constraint": "Observed causal effect and provenance are required; actual material change is not universally necessary (history clearing/preservation/redundant contribution possible); commit or new structure alone is not sufficient evidence.",
+         "evidence_criterion_applied": bool(all(org["productive_evidence_and_provenance_present"]
+                                               for org in (fixed_org, us1_org, cont_org))),
+         "material_change_not_universally_necessary_bounded_example": same_value_history_clear_example,
+         "witnesses": ["fixed8/US1 observed target15 0->2", "continuous/observed target12 0->2",
+                       "conditional v2,d1 stage2 changed_writes=[] yet clears history delta12 (pure, not native)",
+                       "archive/source provenance bound"]},
         {"id": "OCC-C5",
-         "constraint": "Endpoint products15/12 have no observed future reader in the same archived event; conditional recurrence adds no new reader for12; absence is not impossibility and archives are not stitched.",
-         "holds": bool(not fixed_future["future_reader_observed_in_archive"]
-                       and not us1_future["future_reader_observed_in_archive"]
-                       and not cont_future["future_reader_observed_in_archive"]
-                       and cont_future["conditional_recurrence_no_new_reader"]),
+         "scope": "evidence_boundary (not physical law)",
+         "constraint": "No later archived call exists in the same event, so endpoint product15/12 future reader is unobserved; cannot infer impossibility. Conditional recurrence is not native/archived; archives are not stitched.",
+         "evidence_boundary_check": bool(not fixed_future["future_reader_observed_in_archive"]
+                                         and not us1_future["future_reader_observed_in_archive"]
+                                         and not cont_future["future_reader_observed_in_archive"]
+                                         and cont_future["conditional_recurrence_no_new_reader"]),
          "witnesses": ["fixed8/US1/continuous calls=2 no next call", "conditional recurrence no new locus/target"]},
     ]
 
     organization_dependency["explicit_organization_to_organization_dependencies"] = explicit_org_dependencies
-    organization_dependency["ordinary_content_law_constraints"] = ordinary_content_constraints
+    organization_dependency["bounded_ordinary_content_constraints"] = bounded_content_constraints
 
     recurrence_result = {
         "schema": "u1r-uh2-conditional-recurrence-and-existing-chain-comparison-v1",
@@ -1791,6 +1911,186 @@ def main():
         },
     }
 
+    # --- AUD-667: actual endpoint15/12 through frozen phase-aware pure closure ---
+    closure_helpers = {}
+    bfc.main(hook=lambda h: closure_helpers.update(h))
+    closure_step = closure_helpers["closure_step"]
+    closure_tick_bound = int(closure_helpers["TICK_BOUND"])
+    closure_tape_length = int(closure_helpers["TAPE_LENGTH"])
+
+    def endpoint_state_from_archive(call):
+        im = call.get("image", {})
+        w = im.get("world", im)
+        base = w["base"]; hist = w["history"]
+        return {
+            "profile": str(base["profile"]),
+            "rows": [[int(x) for x in r] for r in base["rows"]],
+            "history": [[int(x) for x in r] for r in hist],
+            "tick": int(base["tick"]),
+            "tape": tuple(int(x) for x in base["tape"]),
+            "cursor": int(base["cursor"]),
+            "credit": int(base["credit"]),
+        }
+
+    def endpoint_closure_case(label, archive, event, product_field):
+        calls = as_list(archive["events"][event]["candidate"])
+        endpoint_call = calls[-1]
+        state = endpoint_state_from_archive(endpoint_call)
+        endpoint_delta_keys = [[j, k] for j in range(C) for k in range(BORN + 1)
+                               if state["history"][j][k] != state["rows"][j][k]]
+        next_state, ev = closure_step(state)
+        support_norm = [{"actor": int(e[0]), "address": int(e[1]), "keys": e[2], "decision": bool(e[3])}
+                        for e in ev["support"]]
+        product_readers = [e for e in support_norm
+                           if any(tuple(k[0]) == tuple(product_field) for k in as_list(e["keys"]))]
+        product_cleared = any(tuple(k) == tuple(product_field) for k in as_list(ev["cleared"]))
+        committed_writes = ev["committed_writes"]
+        changed_writes = [w for w in committed_writes
+                          if int(state["rows"][int(w["field"][0])][int(w["field"][1])]) != int(w["value"])]
+        committed_targets = sorted({(int(w["field"][0]), int(w["field"][1])) for w in committed_writes})
+        endpoint_offered = [normalize_archive_rel(r) for r in as_list(endpoint_call.get("offered"))]
+        endpoint_offered_targets = sorted(supply_targets_of(endpoint_offered))
+        endpoint_reader_addresses = sorted({(r["actor"], r["address"]) for r in endpoint_offered})
+        next_reader_addresses = sorted({(e["actor"], e["address"]) for e in support_norm})
+        next_delta_keys = [[j, k] for j in range(C) for k in range(BORN + 1)
+                           if next_state["history"][j][k] != next_state["rows"][j][k]]
+        cursor_out = int(ev["cursor_out"]); tick_out = int(ev["tick_out"])
+        obstruction = ("none" if cursor_out < len(state["tape"]) and tick_out < closure_tick_bound
+                       else ("EOF cursor_out==tape_length" if cursor_out >= len(state["tape"])
+                             else "tick bound reach") )
+        no_new_supply_target = all(t in set(endpoint_offered_targets) for t in committed_targets)
+        same_reader_addresses = next_reader_addresses == endpoint_reader_addresses
+        return {
+            "label": label,
+            "archive": FILES[label],
+            "event": event,
+            "product_field": list(product_field),
+            "input_conditions": {
+                "explicitly_fixed": "archived endpoint rows/history; unified profile; tick=2; cursor=2; tape length=3 all tokens ABSENT=1114112; frozen pure closure input/age/gate phases; no alternative input tokens; no native transition",
+                "profile": state["profile"], "tick": state["tick"], "cursor": state["cursor"],
+                "tape": list(state["tape"]), "token_at_cursor": state["tape"][state["cursor"]],
+                "credit_endpoint": state["credit"],
+                "phase_gates": ev["gates"], "phase_releases": ev["releases"],
+                "per_tick_credit_admission": {
+                    "raw_or_requested": ev["requested_cost"], "charged": ev["charged_cost"],
+                    "GRANT": GRANT, "credit_out": ev["credit_out"],
+                    "prior_credit_not_admission_bound": True,
+                },
+            },
+            "endpoint_delta_keys": endpoint_delta_keys,
+            "product_in_endpoint_delta": bool(list(product_field) in endpoint_delta_keys),
+            "closure_next_step": {
+                "status": ev["status"],
+                "offered_support": support_norm,
+                "product_effective_readers": product_readers,
+                "product_cleared": bool(product_cleared),
+                "committed_writes": committed_writes,
+                "changed_material_writes": changed_writes,
+                "cleared": ev["cleared"], "retained": ev["retained"],
+                "post_step_delta_keys": next_delta_keys,
+                "next_rows_fields_11_12": [int(next_state["rows"][0][11]), int(next_state["rows"][0][12])],
+                "next_rows_field_product": int(next_state["rows"][product_field[0]][product_field[1]]),
+                "next_history_field_product": int(next_state["history"][product_field[0]][product_field[1]]),
+                "next_reader_addresses": next_reader_addresses,
+                "reader_addresses_same_as_endpoint": bool(same_reader_addresses),
+                "committed_targets": [list(t) for t in committed_targets],
+                "endpoint_offered_targets": [list(t) for t in endpoint_offered_targets],
+                "committed_targets_subset_of_endpoint_offered_targets": bool(no_new_supply_target),
+                "cursor_out": cursor_out, "tick_out": tick_out,
+                "obstruction_reasons": (
+                    (["EOF cursor==tape_length"] if cursor_out >= len(state["tape"]) else [])
+                    + (["tick bound reached"] if tick_out >= closure_tick_bound else [])),
+                "bounded_next_step_obstruction": obstruction,
+                "no_further_step_within_fixed_model_bound": bool(obstruction != "none"),
+            },
+            "reachable_path_classification": (
+                "reachable_existing_reader_consumes_and_clears_product_same_value_writes_no_new_reader_address_or_supply_target"
+                if product_readers and product_cleared and not changed_writes and same_reader_addresses and no_new_supply_target
+                else "requires_manual_review"
+            ),
+        }
+
+    endpoint_closure = {
+        "model": {
+            "implementation": "bounded_finite_closure.py frozen phase-aware pure closure_step via optional hook",
+            "source": "science/Q-GAP13-5_UH2_CONTINUOUS/bounded_finite_closure.py",
+            "source_sha256": sha(Path(__file__).resolve().parent / "bounded_finite_closure.py"),
+            "hook_note": "optional hook returns existing closure_step; normal model semantics/output unchanged",
+            "tick_bound": closure_tick_bound, "tape_length": closure_tape_length,
+            "no_machine_transition": True,
+        },
+        "fixed_endpoint_product15": endpoint_closure_case("fixed8", fixed, "S_uh2_rule_chain", (0, 15)),
+        "continuous_endpoint_product12": endpoint_closure_case("continuous8", cont, "S_endogenous_cond_chain", (0, 12)),
+        "us1_endpoint_note": {
+            "product_field": [0, 15],
+            "archive": FILES["us1_14"],
+            "event": "S_recombine_both",
+            "reason_separate": "US1 uses reads∩delta activation, not UH2 effective target-window law; not run through UH2 frozen closure; no stitching",
+            "archived_joint_control_only": True,
+        },
+        "widechar_comparison_separate": {
+            "source": FILES["widechar6"],
+            "events": wide_events,
+            "interpretation": "external token changes same-call offered relations/content; not internal endpoint product15/12 closure; across-call replenishment unobserved; not stitched",
+        },
+        "gate_ttl_comparison_separate": {
+            "source": FILES["e5_readme"],
+            "source_sha256": sha(ROOT / FILES["e5_readme"]),
+            "interpretation": "E5 gate/TTL physical source from separate D04 v0.3 lineage; not UH2 endpoint pure closure; not stitched",
+        },
+        "findings": {},
+        "bounded_constraints": [],
+    }
+    fixed_ec = endpoint_closure["fixed_endpoint_product15"]
+    cont_ec = endpoint_closure["continuous_endpoint_product12"]
+    def ec_reader_exists(case):
+        return bool(case["closure_next_step"]["product_effective_readers"])
+    endpoint_closure["findings"] = {
+        "fixed_product15_in_endpoint_delta_and_read_by_actor0_addr0": bool(
+            fixed_ec["product_in_endpoint_delta"] and ec_reader_exists(fixed_ec)
+            and any(e["actor"] == 0 and e["address"] == 0 and e["decision"]
+                    for e in fixed_ec["closure_next_step"]["product_effective_readers"])),
+        "continuous_product12_in_endpoint_delta_and_read_by_all_three": bool(
+            cont_ec["product_in_endpoint_delta"] and len(cont_ec["closure_next_step"]["product_effective_readers"]) == 3
+            and all(e["decision"] for e in cont_ec["closure_next_step"]["product_effective_readers"])),
+        "both_products_cleared_with_same_value_writes_no_changed_material": bool(
+            fixed_ec["closure_next_step"]["product_cleared"] and cont_ec["closure_next_step"]["product_cleared"]
+            and not fixed_ec["closure_next_step"]["changed_material_writes"]
+            and not cont_ec["closure_next_step"]["changed_material_writes"]),
+        "both_next_states_have_empty_delta": bool(
+            fixed_ec["closure_next_step"]["post_step_delta_keys"] == []
+            and cont_ec["closure_next_step"]["post_step_delta_keys"] == []),
+        "both_reader_address_sets_unchanged_and_committed_targets_subset_of_offered": bool(
+            fixed_ec["closure_next_step"]["reader_addresses_same_as_endpoint"]
+            and cont_ec["closure_next_step"]["reader_addresses_same_as_endpoint"]
+            and fixed_ec["closure_next_step"]["committed_targets_subset_of_endpoint_offered_targets"]
+            and cont_ec["closure_next_step"]["committed_targets_subset_of_endpoint_offered_targets"]),
+        "both_have_bounded_obstruction_after_one_step": bool(
+            fixed_ec["closure_next_step"]["no_further_step_within_fixed_model_bound"]
+            and cont_ec["closure_next_step"]["no_further_step_within_fixed_model_bound"]),
+        "reachable_or_obstruction_classification": "both UH2 endpoints have exactly one reachable pure phase-aware closure step consuming/clearing product delta with same-value writes and no new reader address/supply target; cursor reaches tape length and tick bound -> bounded model obstruction, not physical impossibility",
+    }
+    endpoint_closure["bounded_constraints"] = [
+        {"id": "EC-1",
+         "scope": "explicitly fixed input/physical conditions only",
+         "statement": "At archived fixed/continuous endpoints (tick2,cursor2,tape length3 token ABSENT), frozen phase-aware pure closure has one reachable next step.",
+         "check": bool(fixed_ec["closure_next_step"]["no_further_step_within_fixed_model_bound"]
+                       and cont_ec["closure_next_step"]["no_further_step_within_fixed_model_bound"])},
+        {"id": "EC-2",
+         "scope": "bounded pure closure path, not new native call",
+         "statement": "That step reads the endpoint product delta (15 fixed actor0 addr0; 12 all three continuous), clears it, writes same values, and leaves empty post-step delta.",
+         "check": bool(endpoint_closure["findings"]["both_products_cleared_with_same_value_writes_no_changed_material"]
+                       and endpoint_closure["findings"]["both_next_states_have_empty_delta"])},
+        {"id": "EC-3",
+         "scope": "bounded obstruction, not global/physical impossibility",
+         "statement": "After one step cursor=tape length and tick bound reached; no further step inside fixed model bound; does not prove no other input/physical conditions yield paths.",
+         "check": bool(endpoint_closure["findings"]["both_have_bounded_obstruction_after_one_step"])},
+        {"id": "EC-4",
+         "scope": "evidence separation",
+         "statement": "Widechar external token and E5 gate/TTL separate sources are not stitched into UH2 endpoint closure.",
+         "check": True},
+    ]
+
     local_exhaustion = {
         "endpoint_evidence": "prior endpoint previews: sole delta cleared, same-value self-writes, no new material change; conditional local exhaustion if pre_rel unchanged and no physical changes",
         "compare": "Fixed/continuous products earlier enabled different productive relations or replenished dependency; at endpoints local exhaustion holds after consumption; no archived product after exhaustion replenishes a new dependency.",
@@ -1803,11 +2103,11 @@ def main():
         "internal_products": "fixed/continuous actual archived finite chains; US1 actual archived joint rule formation.",
         "external_physical_sources": "widechar external token (actual archived single call); E5 gate/TTL from separate D04 v0.3 lineage (README verified elsewhere); not UH2 natural evidence.",
         "constructed_mathematical_variants": "3x2 relation-stage conditional grid, odd-arg/even variants, and endpoint/restore patches are pure mathematical variants, not actual archived commits or native runs.",
-        "audit_basis": "D AUD-657-662 raw chain links, US1 controls word checks, continuity-enforced organization dependency, counterfactual-vs-observed output split, predicate separation and candidate ordinary-content constraints derived here with SHA256 archive/implementation-module/native-source bindings; no native transition, new budget, or frozen change.",
+        "audit_basis": "D AUD-663-668 US1 reads-intersection-delta subset counts, corrected new-reader activation necessity, bounded witness/evidence-criterion status, and endpoint15/12 phase-aware pure closure via frozen bounded_finite_closure hook derived here with SHA256 bindings; no native transition, new budget, or frozen change.",
     }
 
     result = {
-        "schema": "u1r-uh2-existing-product-enabling-analysis-v6-aud657-662",
+        "schema": "u1r-uh2-existing-product-enabling-analysis-v7-aud663-668",
         "zero_machine_transitions": True,
         "sources": {k: {"path": v, "sha256": sha(ROOT / v)} for k, v in FILES.items()},
         "implementation_module_sources": implementation_module_sources,
@@ -1829,6 +2129,7 @@ def main():
         "conditional_3x2_relation_stage": conditional_result,
         "conditional_recurrence_and_existing_chains": recurrence_result,
         "organization_to_organization_causal_dependency": organization_dependency,
+        "endpoint_phase_aware_closure": endpoint_closure,
         "causal_dependency_model_synthesis": causal_dependency_model,
         "local_exhaustion_comparison": local_exhaustion,
         "evidence_separation": sources_note,
@@ -1844,7 +2145,8 @@ def main():
             "Actual archived continuous endpoint matches v2,d1 stage1 and has post-step delta12; planned_steps=2 exhausted, cursor2<tape3 (not physical EOF), authorization exhausted and no third call authorized; physical phases may differ and recurrence beyond stage1 is conditional only.",
             "Separated chain classification: fixed8 S_uh2_rule_chain and US1 recombine_both add new offered reader locus actor0 addr0 WRITE [0,15]=2 plus new offered target15; continuous cond chain activation/context change no new reader locus/target/value; no_table_write and onlyB/C no new target; recurrence derived no new reader/target/value.",
             "Organization-to-organization dependency: fixed/US1 call0 products fields9,12 change addr0 window word [2,2,0,0] op8 unsupported -> [0,2,0,1] op2 WRITE arg1 parity1, with link/phase/value continuity expected word matching actual; continuous call0 product field11 changes existing window word [2,1,0,0] -> [2,1,2,0] (both op7 unsupported), observed call1 target12 commit 0->2 (counterfactual prior word lookup 0 is not observed output), activation changed, no new locus/target/value.",
-            "Predicate separation and law constraints: fixed/US1 exact call1 word requires both P9 and P12; fixed activation supports either key while US1 new-reader activation supports both; continuous exact output2 requires delta11 and selected value2; new reader/target structure not required for context output and not productive evidence without observed commit/provenance. US1 controls: both word [0,2,0,1] new actor0 addr0 and target15; onlyB word [0,2,0,0]; onlyC [2,2,0,1]; new reader/actual change only both. No archived future reader of product15/12 in same event; conditional recurrence adds no new reader; absence not impossibility and archives not stitched.",
+            "Predicate separation corrected: fixed/US1 exact call1 word requires both P9 and P12; formed-reader activation is D9 OR D12 in both US1 and UH2; support sets of other relations differ and US1/UH2 are not identical transition law (UH2 counts empty0/{9}3/{12}3/both3; US1 reads∩delta empty0/{9}2/{12}2/both3); new reader active and target15 supplied under each nonempty subset. Continuous exact output2 requires delta11 and selected value2; context output observed without new reader/target; no universal laws claimed (OCC-C1/C3 bounded witnesses, C4 evidence criterion with same-value history-clear example, C5 evidence boundary). US1 controls: both word [0,2,0,1] new actor0 addr0 and target15; onlyB [0,2,0,0]; onlyC [2,2,0,1]; new reader/actual change only both. No archived future reader in same event; conditional recurrence adds no new reader; absence not impossibility and archives not stitched.",
+            "Endpoint phase-aware frozen pure closure under explicitly fixed input/physical conditions (tick2,cursor2,tape length3 all ABSENT): fixed product15 delta read by actor0 addr0; continuous product12 delta read by all three; both next steps COMMIT same-value writes (no changed material), clear product delta, post-step delta empty; reader address sets unchanged and committed targets subset of endpoint offered targets; after one step cursor==tape_length and tick bound => bounded obstruction, not physical impossibility; widechar and E5 gate/TTL remain separate sources, not stitched.",
             "Widechar external source changes same-call offered relations; across-call dependency replenishment unobserved, not impossible.",
             "GAP13/U10/common Phi OPEN; 9b/10 not passed; no downstream reuse or recursive accumulation proof.",
         ],
@@ -1853,7 +2155,8 @@ def main():
             "Constructed variants (3x2 grid, restore patches, odd/even variants, endpoint patches) separated from actual archived evidence.",
             "Conditional on legal relation stage and per-tick credit admission; not full native replay; general closure not accepted beyond verified fixtures.",
             "Conditional recurrence beyond archived stage1 requires new authorized physical/native calls (not extra credit under native per-tick rule); it is not archived or authorized and is not preinstalled recurrence; physical phases may differ.",
-            "No proof of recursive accumulation, universal function criterion, downstream reuse, or future organization from endpoint products15/12; no archived future reader observed; conditional recurrence is constructed, not native/archived; archives not stitched.",
+            "No proof of recursive accumulation, universal function criterion, downstream reuse, or future organization from endpoint products15/12; no archived future reader observed; conditional recurrence is constructed, not native/archived; archives not stitched; OCC constraints are bounded witnesses/evidence criteria, not five universal laws.",
+            "Endpoint closure is pure phase-aware closure under explicitly fixed tick/cursor/tape/token conditions only; bounded obstruction is model-bound, not physical impossibility; widechar/gate compared separately.",
         ],
     }
     with open(OUT, "w", encoding="utf-8") as f:
@@ -1877,14 +2180,22 @@ def main():
         "existing_chain_classifications": {k: v.get("classification") for k, v in existing_chains.items()},
         "organization_dependency_types": {k: v.get("organization_causal_dependency_type") for k, v in organization_dependency.items() if isinstance(v, dict) and "organization_causal_dependency_type" in v},
         "organization_comparison_findings": organization_dependency["comparison_findings"],
-        "ordinary_content_law_constraints_hold": {c["id"]: c["holds"] for c in ordinary_content_constraints},
+        "bounded_ordinary_content_constraints": {
+            c["id"]: {"scope": c["scope"],
+                      "check": c.get("witness_check", c.get("evidence_criterion_applied",
+                                                              c.get("evidence_boundary_check")))}
+            for c in bounded_content_constraints},
+        "endpoint_closure_findings": endpoint_closure["findings"],
         "organization_predicate_separation": {
             k: organization_dependency["predicate_separation"][k]
-            for k in ("fixed_activation_support_redundancy_under_either_key",
+            for k in ("fixed_NEW_reader_relation_requires_D9_or_D12_for_activation",
+                      "us1_NEW_reader_relation_requires_D9_or_D12_for_activation",
+                      "fixed_NEW_reader_relation_requires_both_keys_for_activation",
                       "us1_NEW_reader_relation_requires_both_keys_for_activation",
                       "continuous_delta11_required_for_positive_output",
                       "continuous_selected_value2_required_for_exact2",
-                      "continuous_context_output_observed_without_new_locus_or_target")
+                      "continuous_context_output_observed_without_new_locus_or_target",
+                      "us1_vs_uh2_identical_transition_law")
         },
     }
     print(json.dumps(summary, ensure_ascii=False, indent=1))

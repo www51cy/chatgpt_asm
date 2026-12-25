@@ -781,3 +781,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-25 A · Q-GAP13-5 AUD-657—662连续性/观测效应/组织约束整合（零转移）
 
 [裁决](../../decisions/A_UH2_AUD657_662_CONTINUITY_OBSERVED_EFFECT_AND_ORGANIZATION_CONSTRAINTS.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/ORGANIZATION_DEPENDENCY_AUDIT.md)、[产品使能v6](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受657-662；修word连续性/反事实与观测分离/自写parity/激活identity/派生区分；谓词分离P9&P12形成、连续delta11+v2 exact2、结构非充分需观测commit+provenance；US1 controls确认；整合OCC-C1..C5与material/activation/supply/commit/future reader显式依赖；端点产物15/12无归档未来读者UNOBSERVED非不可能。零转移，不新运行预算网格候选不改冻结旧入口；MAP无节点边变化；GAP13/U10/Φ OPEN，9b/10未通过。
+
+
+## 2026-12-25 A · Q-GAP13-5 AUD-663—668激活OR/有界约束/端点相位闭包（零转移）
+
+[裁决](../../decisions/A_UH2_AUD663_668_ACTIVATION_OR_AND_ENDPOINT_CLOSURE.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/ORDINARY_CONTENT_CONSTRAINTS_AUDIT.md)、[产品使能v7](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受663-668；修US1/UH2激活子集及D9 OR D12（形成仍P9 AND P12）；OCC改有界见证/证据准则非普遍律；C4材料改变非普遍必需；冻结相位纯closure端点15/12一步读取清除同值写路径后EOF/tick有界阻塞；US1不同律/widechar/gate独立不拼接。零转移，不新运行预算网格候选不改冻结旧入口；MAP无节点边变化；GAP13/U10/Φ OPEN，9b/10未通过。

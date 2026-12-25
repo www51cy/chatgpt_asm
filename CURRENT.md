@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-25 A · Q-GAP13-5 AUD-663—668激活OR、有界约束与端点相位闭包（零转移）。** [裁决](decisions/A_UH2_AUD663_668_ACTIVATION_OR_AND_ENDPOINT_CLOSURE.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/ORDINARY_CONTENT_CONSTRAINTS_AUDIT.md) · [产品使能v7](science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json) · [MAP](PROJECT_MAP.md)。接受663-668；纠正新读者激活：US1 reads∩delta子集empty0/{9}2/{12}2/both3（actor0 addr0+actor1/2），UH2有效窗口0/3/3/3；旧both-keys必要性false，D9 OR D12=true，US1/UH2非同一定律；formed reader激活OR、形成P9 AND P12；target15供给在每非空子集存活。OCC改有界见证/证据准则：C1/C3 bounded witnesses；C2修正AND/OR；C4材料改变非普遍必需（历史清除/冗余），需观测因果效应/provenance，纯阶段v2d1 stage2同值清delta12例子；C5证据边界非物理律；不称五普遍律。端点15/12经冻结相位纯closure（bounded_finite_closure仅加可选hook，JSON哈希不变）：fixed产品15由actor0 addr0读，continuous产品12由三关系读，均同值COMMIT清除delta、step后delta空、reader地址不变、committed targets⊆端点offered；一步后cursor=tape3/tick3模型边界阻塞（非物理不可能）；US1不同律未送入；widechar/gate独立不拼接。零转移；不新运行预算网格候选不改冻结旧入口；MAP无节点边变化；GAP13/U10/Φ OPEN，9b/10未通过。
+
+
 **2026-12-25 A · Q-GAP13-5 AUD-657—662连续性与观测效应、组织约束整合（零转移）。** [裁决](decisions/A_UH2_AUD657_662_CONTINUITY_OBSERVED_EFFECT_AND_ORGANIZATION_CONSTRAINTS.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/ORGANIZATION_DEPENDENCY_AUDIT.md) · [产品使能v6](science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json) · [MAP](PROJECT_MAP.md)。接受657-662；D三链链接/US1控制确认；word_changed_by_products强制链接/无中间物理/word值连续（三链true）；区分反事实prior word查找0与观测call1 target12 0→2提交（call0无target12提交）；自写检查arg1+parity1；激活fallback改identity非计数；最终区分非字面。谓词分离：fixed/US1 P9&P12精确word形成（仅P9/仅P12不匹配）；fixed整体激活任一键足够、新读者关系双键；连续正输出需delta11、exact2仅d1v2、上下文输出无新locus/target；结构非充分需观测commit+provenance。US1 controls word both[0,2,0,1]/onlyB[0,2,0,0]/onlyC[2,2,0,1]，仅both新actor0 addr0+target15。整合OCC-C1..C5约束（全holds），显式组织依赖含material/activation/supply/commit/future reader；端点产物15/12同事件无归档未来读者（UNOBSERVED非不可能，不拼接归档，不预装递推）。零转移；不新运行预算网格候选不改冻结旧入口；MAP无节点边变化；GAP13/U10/Φ OPEN，9b/10未通过。
 
 

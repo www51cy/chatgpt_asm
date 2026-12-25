@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-25 A · Q-GAP13-5 AUD-585—590信用顺序/归属状态差异与表域条件定理（零转移）。** [裁决](decisions/A_UH2_AUD585_590_CREDIT_ORDERING_AND_TABLE_DOMAIN_THEOREM.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/FINITE_CLOSURE_V2_AUDIT.md) · [有界机制模型v4](science/Q-GAP13-5_UH2_CONTINUOUS/bounded_mechanism_model.json) · [有限闭包v3](science/Q-GAP13-5_UH2_CONTINUOUS/bounded_finite_closure.json) · [MAP](PROJECT_MAP.md)。接受585-590；闭包用World/HistoryWorld规范化对象；split prepare/commit复现信用顺序（raw>budget先拒；53244+8=53252>53248先CREDIT_REJECT不抛；预算内commit才次级抛错），测试raw/comp拒绝/次级无效/Q_REJECT分支；归属检查声称键实际状态差异，标签匹配但状态未变OPEN/UNATTRIBUTED_STATE_DIFF_MISMATCH，旧假fixture改函数回归。条件定理枚举256表字：192三有效、81全三元子集闭域保证任意移除后二次有效、111有无效pair(48 pair0)；充分非原生必要，既有7表字全三元。停止模型修补，转内容组织/可达性判别；不建候选预算不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。
+
+
 **2026-12-25 A · Q-GAP13-5 AUD-579—584谓词归属更正与有限闭包语义分歧/域边界（零转移）。** [裁决](decisions/A_UH2_AUD579_584_FINITE_CLOSURE_DIVERGENCE_AND_ATTRIBUTION.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/FINITE_CLOSURE_AUDIT.md) · [有界机制模型v3](science/Q-GAP13-5_UH2_CONTINUOUS/bounded_mechanism_model.json) · [有界有限闭包v2](science/Q-GAP13-5_UH2_CONTINUOUS/bounded_finite_closure.json) · [MAP](PROJECT_MAP.md)。接受579-584；productive需显式改变声称key/value，任意干预OPEN/UNATTRIBUTED，旧扰YES拒绝，旧负fixture人工OPEN；闭包World/HistoryWorld/profile/tape3/tick≤3/epoch校验，11归档调用含tick/cursor/credit共11项全一致；默认native_one_pass复现冻结单遍拒绝+次级非三元抛ValueError，iterative_closure独立变体；四写者表[3,0,0,2]fixture native抛错vs iterative空union COMMIT rounds2(阻塞J/K)，不称原生可达/不修冻结律；配对干预同material输出仅激活/提交/清除差异非可达历史；13次模型后继评估非新自然运行；共享native纯函数非独立物理；GAP13/共同Φ OPEN；不建候选预算不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。
 
 

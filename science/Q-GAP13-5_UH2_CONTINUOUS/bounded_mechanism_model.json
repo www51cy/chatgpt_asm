@@ -43,7 +43,7 @@
   },
   "value_change_vs_productive_contribution": {
    "arbitrary_intervention_regression": {
-    "reason": "intervention does not explicitly alter the claimed change_key/change_value; observable difference cannot be attributed to it",
+    "reason": "intervention metadata does not explicitly alter the claimed change_key/change_value; observable difference cannot be attributed to it",
     "status": "OPEN/UNATTRIBUTED"
    },
    "lesson": "Value change alone is not productive contribution; activation true via effective-read context does not prove change_key contribution; paired intervention must change specified observable. Same-value maintenance may be productive; no-next OPEN is only for the specified downstream question.",
@@ -52,14 +52,8 @@
     "status": "OPEN"
    },
    "previous_false_yes_fixture_rejected": {
-    "change_key": [
-     0,
-     12
-    ],
-    "change_value": 2,
-    "not_proof": "This is not proof of no possible supply contribution; same-value maintenance and joint/redundant contributions require separate specified interventions.",
-    "reason": "rel_fixed activation is true via effective-read context (0,15) regardless of change_key (0,12); change_value unused and no commit/outcome comparison. The previous YES is rejected.",
-    "status": "OPEN/NOT_ESTABLISHED"
+    "reason": "matching metadata labels but actual state at claimed change_key is unchanged between baseline/intervention; no attribution",
+    "status": "OPEN/UNATTRIBUTED_STATE_DIFF_MISMATCH"
    }
   }
  },
@@ -165,7 +159,7 @@
   "productive_contribution": "paired intervention with specified observable difference; activation true via context does not prove change_key contribution; OPEN if no next relation or no observable difference"
  },
  "rejected_previous_false_yes": "The earlier productive_contribution returned YES for change_key (0,12) because rel_fixed was activated via context (0,15) even without (0,12) in delta; change_value unused and no commit/outcome comparison. Now classified via paired intervention observable; rejection is not proof of no possible supply contribution.",
- "schema": "u1r-uh2-bounded-mechanism-model-v3-aud579-581",
+ "schema": "u1r-uh2-bounded-mechanism-model-v4-aud585-589",
  "shared_state": {
   "dependency_relation": "effective reads = native reads union context window for material writes; activation iff writes nonempty and effective reads intersect delta",
   "positions": "finite material/control positions; word window 4 trits",

@@ -47,11 +47,85 @@ def main():
     def writes_of(r):
         return [(tuple(k), int(v)) for k, v in r_attr(r, "writes")]
 
+    def prepare_native(X, eligible):
+        """Native _prepare_composition semantics: one-pass initial rejection,
+        returns lookups/composition cost without raising on secondary HOLE."""
+        def values_of(rels):
+            vals = {}
+            for r in rels:
+                for k, v in writes_of(r):
+                    vals.setdefault(k, set()).add(v)
+            return vals
+        values = values_of(eligible)
+        blocked = set()
+        for k, vs in values.items():
+            if len(vs) <= 1:
+                continue
+            if not (M <= k[1] < BORN):
+                blocked.add(k)
+            elif any(v not in (0, 1, 2) for v in vs):
+                blocked.add(k)
+            else:
+                bo = ((k[1] - M) // 4) * 4
+                word = [int(X[k[0]][M + bo + i]) for i in range(4)]
+                idx = TABLE_INDEX[tuple(sorted(vs))]
+                if word[idx] not in (0, 1, 2):
+                    blocked.add(k)
+        participating = [r for r in eligible if not any(k in blocked for k, _ in writes_of(r))]
+        pvalues = values_of(participating)
+        material_conflicts = sorted(k for k, vs in pvalues.items()
+                                    if len(vs) > 1 and M <= k[1] < BORN
+                                    and all(v in (0, 1, 2) for v in vs))
+        lookups = []
+        for k in material_conflicts:
+            vs = pvalues[k]
+            bo = ((k[1] - M) // 4) * 4
+            word = [int(X[k[0]][M + bo + i]) for i in range(4)]
+            idx = TABLE_INDEX[tuple(sorted(vs))]
+            lookups.append({"field": list(k), "values": sorted(vs),
+                            "table_window": [k[0], bo], "table_word": word,
+                            "table_index": idx, "result": word[idx]})
+        comp_cost = sum(4 + 2 * len(pvalues[k]) for k in material_conflicts)
+        return {"participating": participating, "pvalues": pvalues, "lookups": lookups,
+                "composition_cost": comp_cost, "blocked_keys": sorted(blocked),
+                "rounds": 0}
+
+    def commit_native(prepared):
+        """Native _compose_ub1 semantics: raises ValueError on secondary
+        non-ternary material table result; returns union."""
+        pvalues = prepared["pvalues"]
+        lookups = prepared["lookups"]
+        for entry in lookups:
+            if entry["result"] not in (0, 1, 2):
+                raise ValueError("non-ternary material table result")
+        union = {}
+        for k, vs in pvalues.items():
+            union[k] = next(iter(vs)) if len(vs) == 1 else next(
+                x["result"] for x in lookups if tuple(x["field"]) == k)
+        return union
+
+    def native_budget_outcome(X, eligible, raw, budget):
+        if raw > budget:
+            return {"status": "CREDIT_REJECT", "branch": "raw_reject",
+                    "requested": raw, "charged": None}
+        prepared = prepare_native(X, eligible)
+        requested = raw + prepared["composition_cost"]
+        if requested > budget:
+            return {"status": "CREDIT_REJECT", "branch": "composition_reject",
+                    "requested": requested, "charged": None}
+        union = commit_native(prepared)
+        return {"status": "COMMIT", "requested": requested, "union": union}
+
+    def finalize_commit(X, union, tick):
+        rows_out = st.patch(X, union)
+        if not st.legal(rows_out, tick):
+            return "Q_REJECT", X, {}
+        return "COMMIT", rows_out, union
+
     def compose_model(X, eligible, rejection_semantics):
-        """Compose eligible relations. native_one_pass matches frozen
-        _prepare_composition/_compose_ub1 semantics (initial blocked keys once;
-        secondary non-ternary result raises ValueError). iterative_closure is a
-        separate declared variant."""
+        """Compose eligible relations. native_one_pass calls prepare_native then
+        commit_native (may raise ValueError on secondary non-ternary result);
+        iterative_closure is a separate declared variant."""
         if rejection_semantics not in ("native_one_pass", "iterative_closure"):
             raise ValueError("unknown rejection semantics")
         def values_of(rels):
@@ -61,47 +135,13 @@ def main():
                     vals.setdefault(k, set()).add(v)
             return vals
         if rejection_semantics == "native_one_pass":
-            values = values_of(eligible)
-            blocked = set()
-            for k, vs in values.items():
-                if len(vs) <= 1:
-                    continue
-                if not (M <= k[1] < BORN):
-                    blocked.add(k)
-                elif any(v not in (0, 1, 2) for v in vs):
-                    blocked.add(k)
-                else:
-                    bo = ((k[1] - M) // 4) * 4
-                    word = [int(X[k[0]][M + bo + i]) for i in range(4)]
-                    idx = TABLE_INDEX[tuple(sorted(vs))]
-                    if word[idx] not in (0, 1, 2):
-                        blocked.add(k)
-            participating = [r for r in eligible if not any(k in blocked for k, _ in writes_of(r))]
-            pvalues = values_of(participating)
-            material_conflicts = sorted(k for k, vs in pvalues.items()
-                                        if len(vs) > 1 and M <= k[1] < BORN
-                                        and all(v in (0, 1, 2) for v in vs))
-            lookups = []
-            for k in material_conflicts:
-                vs = pvalues[k]
-                bo = ((k[1] - M) // 4) * 4
-                word = [int(X[k[0]][M + bo + i]) for i in range(4)]
-                idx = TABLE_INDEX[tuple(sorted(vs))]
-                lookups.append({"field": list(k), "values": sorted(vs),
-                                "table_window": [k[0], bo], "table_word": word,
-                                "table_index": idx, "result": word[idx]})
-            # _compose_ub1 raises ValueError if any surviving material result is non-ternary.
-            for entry in lookups:
-                if entry["result"] not in (0, 1, 2):
-                    raise ValueError("non-ternary material table result")
-            union = {}
-            for k, vs in pvalues.items():
-                union[k] = next(iter(vs)) if len(vs) == 1 else next(
-                    x["result"] for x in lookups if tuple(x["field"]) == k)
-            comp_cost = sum(4 + 2 * len(pvalues[k]) for k in material_conflicts)
-            return {"union": union, "lookups": lookups, "composition_cost": comp_cost,
-                    "participating": participating, "blocked_keys": sorted(blocked),
-                    "rounds": 0, "pvalues": pvalues}
+            prepared = prepare_native(X, eligible)
+            union = commit_native(prepared)
+            return {"union": union, "lookups": prepared["lookups"],
+                    "composition_cost": prepared["composition_cost"],
+                    "participating": prepared["participating"],
+                    "blocked_keys": prepared["blocked_keys"], "rounds": 0,
+                    "pvalues": prepared["pvalues"]}
         # iterative_closure variant
         part = list(eligible)
         blocked = set()
@@ -169,10 +209,11 @@ def main():
 
     def closure_step(state, rejection_semantics="native_one_pass"):
         base, hw = validate_state(state)
-        rows = [list(r) for r in state["rows"]]
-        history = [list(r) for r in state["history"]]
-        tick, tape, cursor, credit = state["tick"], list(state["tape"]), state["cursor"], state["credit"]
-        profile = state["profile"]
+        # Use canonical validated objects, not original coerced inputs.
+        rows = [list(r) for r in base.rows]
+        history = [list(r) for r in hw.history]
+        tick, tape, cursor, credit = base.tick, list(base.tape), base.cursor, base.credit
+        profile = base.profile
         if cursor == len(tape):
             raise EOFError("EOForc")
         token = tape[cursor]
@@ -244,36 +285,55 @@ def main():
                                 tuple((key, *delta[key]) for key in sorted(keys)), dec))
                 if dec:
                     eligible.append(r)
-            comp = compose_model(X, eligible, rejection_semantics)
-            participating = comp["participating"]
-            lookups = comp["lookups"]
-            material_conflicts = [tuple(x["field"]) for x in lookups]
-            blocked = set(comp["blocked_keys"])
-            rounds = comp["rounds"]
-            composition_cost = comp["composition_cost"]
-            requested = raw + composition_cost
-            if requested > GRANT:
-                status = "CREDIT_REJECT"
-                charged = base_cost + FIXED_HISTORY_COST + LATENT_COST
-                compare_charged = False
-                comp_charged = 0
-                rows_out = X
-            else:
-                charged = requested
-                compare_charged = True
-                comp_charged = composition_cost
-                union = comp["union"]
-                rows_out = st.patch(X, union)
-                if not st.legal(rows_out, tick):
-                    status = "Q_REJECT"
+            if rejection_semantics == "native_one_pass":
+                prepared = prepare_native(X, eligible)
+                participating = prepared["participating"]
+                lookups = prepared["lookups"]
+                material_conflicts = [tuple(x["field"]) for x in lookups]
+                blocked = set(prepared["blocked_keys"])
+                rounds = 0
+                composition_cost = prepared["composition_cost"]
+                requested = raw + composition_cost
+                if requested > GRANT:
+                    status = "CREDIT_REJECT"
+                    charged = base_cost + FIXED_HISTORY_COST + LATENT_COST
+                    compare_charged = False
+                    comp_charged = 0
                     rows_out = X
-                    union = {}
-                    participating = comp["participating"]
                 else:
-                    status = "COMMIT"
-                    participating = comp["participating"]
-                    for r in participating:
-                        ledger_cleared |= eff(r) & set(delta)
+                    # Native _evolve_uh2 calls _compose_ub1 only after credit check.
+                    union = commit_native(prepared)
+                    charged = requested
+                    compare_charged = True
+                    comp_charged = composition_cost
+                    status, rows_out, union = finalize_commit(X, union, tick)
+                    if status == "Q_REJECT":
+                        participating = prepared["participating"]
+                    else:
+                        participating = prepared["participating"]
+                        for r in participating:
+                            ledger_cleared |= eff(r) & set(delta)
+            else:
+                comp = compose_model(X, eligible, rejection_semantics)
+                participating = comp["participating"]
+                lookups = comp["lookups"]
+                material_conflicts = [tuple(x["field"]) for x in lookups]
+                blocked = set(comp["blocked_keys"])
+                rounds = comp["rounds"]
+                composition_cost = comp["composition_cost"]
+                requested = raw + composition_cost
+                if requested > GRANT:
+                    status = "CREDIT_REJECT"
+                    charged = base_cost + FIXED_HISTORY_COST + LATENT_COST
+                    compare_charged = False
+                    comp_charged = 0
+                    rows_out = X
+                else:
+                    charged = requested
+                    compare_charged = True
+                    comp_charged = composition_cost
+                    union = comp["union"]
+                    status, rows_out, union = finalize_commit(X, union, tick)
         h_new, retained = clr._latent_history(
             tuple(tuple(r) for r in history), X, delta, frozenset(ledger_cleared))
         next_state = {
@@ -424,8 +484,54 @@ def main():
         "interpretation": "Native _prepare_composition rejects blocked writers once then _compose_ub1 raises on secondary non-ternary result; iterative closure rejects A/B in second round and returns empty union COMMIT. Model default is native_one_pass; iterative_closure is a separate declared variant, not silent repair of frozen law. Fixture reachability in native domain not asserted.",
     }
 
+    # AUD-588 credit ordering branches and Q_REJECT branch tests.
+    branch_tests = {
+        "raw_reject_before_prepare": native_budget_outcome(Xfix, fixture_rels, 54000, 53248),
+        "composition_reject_before_commit_secondary_hoLE": native_budget_outcome(Xfix, fixture_rels, 53244, 53248),
+        "secondary_invalid_under_budget_raises": None,
+    }
+    try:
+        native_budget_outcome(Xfix, fixture_rels, 53236, 53248)
+        branch_tests["secondary_invalid_under_budget_raises"] = False
+    except ValueError as exc:
+        branch_tests["secondary_invalid_under_budget_raises"] = (str(exc) == "non-ternary material table result")
+    assert branch_tests["raw_reject_before_prepare"]["branch"] == "raw_reject"
+    assert branch_tests["composition_reject_before_commit_secondary_hoLE"]["branch"] == "composition_reject"
+    assert branch_tests["composition_reject_before_commit_secondary_hoLE"]["requested"] == 53252
+    assert branch_tests["secondary_invalid_under_budget_raises"] is True
+    # Q_REJECT branch unit test on a legal archived X with an illegal control patch.
+    fixed_pre = json.loads((ROOT / FIXED_PREREG).read_text(encoding="utf-8"))
+    legal_X = tuple(tuple(int(x) for x in r) for r in fixed_pre["seeds"]["S_uh2_rule_chain"]["rows"])
+    q_status, q_rows, q_union = finalize_commit(legal_X, {(0, 1): 0}, 0)
+    assert q_status == "Q_REJECT" and q_rows == legal_X and q_union == {}
+    branch_tests["q_reject_branch"] = {"status": q_status, "rows_unchanged": q_rows == legal_X}
+
+    # AUD-589 conditional theorem enumeration over 256 four-valued table words.
+    import itertools
+    word_counts = {"total": 0, "triple_valid": 0, "subset_closed_valid": 0,
+                   "triple_valid_some_pair_invalid": 0, "triple_valid_pair0_invalid": 0}
+    for w in itertools.product(range(4), repeat=4):
+        word_counts["total"] += 1
+        triple_valid = w[3] in (0, 1, 2)
+        pairs_valid = all(x in (0, 1, 2) for x in w[:3])
+        if triple_valid:
+            word_counts["triple_valid"] += 1
+            if pairs_valid:
+                word_counts["subset_closed_valid"] += 1
+            else:
+                word_counts["triple_valid_some_pair_invalid"] += 1
+            if w[0] not in (0, 1, 2):
+                word_counts["triple_valid_pair0_invalid"] += 1
+    assert word_counts == {"total": 256, "triple_valid": 192, "subset_closed_valid": 81,
+                           "triple_valid_some_pair_invalid": 111, "triple_valid_pair0_invalid": 48}
+    table_domain_theorem = {
+        "counts": word_counts,
+        "statement": "Under fixed context, a subset-closed valid table domain (all four entries ternary) guarantees one-pass secondary validity for arbitrary writer removal. For an initial triple-valid table, all three pair entries must be valid to guarantee arbitrary removal: 81 of 192 triple-valid words satisfy this sufficient condition.",
+        "conditional_not_native_necessity": "This is a conditional sufficient condition on table content, not native reachability/necessity; 111 triple-valid words have some invalid pair entry; actual archived table words are all ternary.",
+    }
+
     result = {
-        "schema": "u1r-uh2-bounded-finite-closure-v2-aud579-584",
+        "schema": "u1r-uh2-bounded-finite-closure-v3-aud585-589",
         "zero_machine_transitions": True,
         "sources": {k: {"path": v, "sha256": sha(ROOT / v)} for k, v in {
             "fixed_prereg": FIXED_PREREG, "continuous_prereg": CONT_PREREG,
@@ -434,7 +540,8 @@ def main():
             "profile": "unified", "fixed_tape_length": 3, "tick_bound_checked": 3,
             "field_ranges": "Initial state validated by state.legal via World/HistoryWorld; history epoch checked; tape tokens valid.",
             "closure": "delta derived from base/history; relations derived from content via frozen relations.derive; input/AGE/GATE pure physics phases; cost via resources; default native_one_pass composition semantics; commit/legal check; history via _latent_history; successor tick/cursor/credit.",
-            "native_rejection_semantics": "native_one_pass replicates _prepare_composition one-pass blocked-writer rejection and _compose_ub1 ValueError on secondary non-ternary result; iterative_closure is a separate variant.",
+            "native_rejection_semantics": "native_one_pass splits prepare/commit: _prepare_composition one-pass blocked rejection and cost; credit requested check precedes _compose_ub1; _compose_ub1 raises ValueError only on secondary non-ternary result under budget. iterative_closure separate variant.",
+            "credit_ordering": "raw>budget raises CREDIT_REJECT before prepare; raw<=budget computes prepare cost; raw+comp>budget raises CREDIT_REJECT before commit; only then commit_native may raise secondary invalid.",
             "domain_closure_note": "Finite tested subset (fixed tape length3, tick<=3) is not invariant under successor at the tick bound or EOF; intervention at tick2 returns tick3 within bound; no general closed-domain claim.",
             "not_full_world": "No unbounded tape/length claim; no new admission.",
         },
@@ -443,11 +550,14 @@ def main():
         "successor_evaluation_count": sum(len(t["steps"]) for t in test_results) + 2,
         "archive_replay_distinction": "13 mathematical model successor evaluations (11 archived regression +2 paired intervention) use existing archives as tests; no u1r entry/step call or new natural run.",
         "rejection_semantic_divergence_fixture": divergence_fixture,
+        "credit_ordering_and_branch_tests": branch_tests,
+        "table_domain_conditional_theorem": table_domain_theorem,
         "paired_intervention": observable,
         "conclusions": [
             "Bounded finite closure reproduces all archived UH2 candidate calls for fixed/continuous/widechar seeds (status, activation support keys/decisions, committed writes, cleared/retained, costs, successor rows/history).",
             "Delta derived from base/history and relations derived from content; resource/input phases included; no hardcoded witness outputs.",
             "Paired intervention with specified observable shows delta (0,15) is necessary for fixed endpoint activation/commit/clear in this bounded state while rule availability remains; both sides same material output; effect is on activation/commit/clear, not new productive material or reachable activation. History intervention is not proof of naturally reachable history.",
+            "Credit ordering branches tested: raw reject, composition/requested reject (53244+8=53252>53248 returns CREDIT_REJECT without raising), secondary invalid under budget raises; Q_REJECT branch unit-tested. Conditional theorem: subset-closed all-ternary table domain (81/192 triple-valid words) guarantees one-pass secondary validity; not native reachability/necessity.",
             "Semantic divergence fixture: native_one_pass raises ValueError on secondary non-ternary table result while iterative_closure returns empty union COMMIT; default model uses native_one_pass; fixture not claimed native reachable. Same-call contribution and later reuse remain distinct; productive contribution/necessity not inferred from value change or single intervention alone; no new machine admission or grid change.",
         ],
         "boundaries": [

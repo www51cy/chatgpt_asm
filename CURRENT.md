@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-25 A · Q-GAP13-5 AUD-561—566来源/输入因果更正与有界机制比较/E5继承（零转移）。** [裁决](decisions/A_UH2_AUD561_566_BOUNDED_MECHANISM_COMPARISON_AND_E5_INHERITANCE.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/NATIVE_DEPENDENCY_MECHANISMS_AUDIT.md) · [下游审计v5](science/Q-GAP13-5_UH2_CONTINUOUS/downstream_product_consumption_audit.json) · [机制比较v2](science/Q-GAP13-5_UH2_CONTINUOUS/native_dependency_path_mechanisms.json) · [MAP](PROJECT_MAP.md)。接受561-566；provenance需无中间改变写/无物理变化，ABA原生式分离恢复读；每归档19/40/0/0，post-GATE扫描非pre-GATE census；宽输入accepted0/3/2、104写非104变化、外部token规定≠结果函数规定、同调用accepted存在；继承验证E5原始资产18文件manifest通过(tick106 gate写0→1/恢复、TTL64270)，独立D04谱系不假定等同UH2；AGE可改槽/ALLOC依赖缺席非不可能；M1动态非硬编码，谓词分离new edge/activation/selected value/productive。有界可执行比较M1-M4含资源/清除/charged；不新运行/不扩大网格/不强制持续变化；不建候选预算不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。
+
+
 **2026-12-25 A · Q-GAP13-5 AUD-555—560局部耗尽/身份边界更正与原生依赖路径机制比较（零转移）。** [裁决](decisions/A_UH2_AUD555_560_DEPENDENCY_PATH_MECHANISMS.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/LOCAL_EXHAUSTION_AUDIT.md) · [下游审计v4](science/Q-GAP13-5_UH2_CONTINUOUS/downstream_product_consumption_audit.json) · [机制比较](science/Q-GAP13-5_UH2_CONTINUOUS/native_dependency_path_mechanisms.json) · [MAP](PROJECT_MAP.md)。接受555-560；native纯组合等价扩展写/组合费/status/rows/history/total cost(仍非step后继/完整合法)；条件耗尽仅无新外部输入不足(AGE/GATE/内部控制可改变)，规则可用性≠当前资格，空资格非功能身份丢失；ABA反例值/epoch/status相等但非连续来源，需不间断来源/功能等价。机制比较：M1普通关系写内部实际新路径(fixed/continuous)；M2宽输入外部资源/外部规定函数(ABSENT/A/明 offered0/3/2，input0/24/22，writes0/104/104，relation_changes0/5/5，无同事件后续消费)；M3内部GATE归档0事件/40活跃槽trigger_false0/端点trigger非零无新路径；M4 AGE归档0释放非路径生产者。不自动扩大网格/持续激活/更多拍；两端点不足否定92格；不建候选预算不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。
 
 

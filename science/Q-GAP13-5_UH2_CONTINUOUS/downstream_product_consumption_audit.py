@@ -141,7 +141,20 @@ def main():
                             "creation_epoch_status": [creation["epoch"], creation["status"]],
                             "later_epoch_status": [later_epoch, later_status],
                             "epoch_status_continuity": (creation["epoch"] == later_epoch and creation["status"] == later_status),
-                            "uninterrupted_provenance": (ci == created_call + 1),
+                            "intervening_calls": ci - created_call - 1,
+                            "intervening_physical_changes_empty": all(
+                                not as_list(calls[k].get("input_changes"))
+                                and not as_list(calls[k].get("age_releases"))
+                                and not as_list(calls[k].get("gate"))
+                                for k in range(created_call + 1, ci)),
+                            "uninterrupted_provenance": (
+                                ci == created_call + 1
+                                and all(not as_list(calls[k].get("input_changes"))
+                                        and not as_list(calls[k].get("age_releases"))
+                                        and not as_list(calls[k].get("gate"))
+                                        for k in range(created_call + 1, ci))
+                            ),
+                            "provenance_note": "Adjacency alone is not proof of provenance across INPUT/AGE/GATE or longer preservation; requires no intervening changed write and no physical changes.",
                         })
         per_archive[name] = arch
 
@@ -316,18 +329,19 @@ def main():
     # AUD-558 ABA counterexample: same epoch/status/value match can falsely match old creation.
     aba_creation = {"key": (0, 12), "call": 0, "value": 1, "epoch": 1, "status": 2}
     aba_intermediate = {"call": 1, "key": (0, 12), "old": 1, "new": 2}
-    aba_later = {"call": 2, "key": (0, 12), "old": 2, "new": 1, "accepted_read": 1,
-                 "epoch": 1, "status": 2}
-    aba_naive_match = (aba_creation["value"] == aba_later["accepted_read"]
-                       and aba_creation["epoch"] == aba_later["epoch"]
-                       and aba_creation["status"] == aba_later["status"])
-    aba_provenance_match = (aba_later["call"] == aba_creation["call"] + 1)
+    aba_restore = {"call": 2, "key": (0, 12), "old": 2, "new": 1}
+    aba_later_read = {"call": 3, "key": (0, 12), "accepted_read": 1, "epoch": 1, "status": 2}
+    aba_naive_match = (aba_creation["value"] == aba_later_read["accepted_read"]
+                       and aba_creation["epoch"] == aba_later_read["epoch"]
+                       and aba_creation["status"] == aba_later_read["status"])
+    aba_provenance_match = (aba_later_read["call"] == aba_creation["call"] + 1)
     assert aba_naive_match and not aba_provenance_match
     aba_counterexample = {
         "creation": aba_creation, "intermediate_overwrite": aba_intermediate,
-        "later": aba_later, "naive_value_epoch_status_match": aba_naive_match,
+        "restore_write": aba_restore, "later_read": aba_later_read,
+        "naive_value_epoch_status_match": aba_naive_match,
         "uninterrupted_provenance_match": aba_provenance_match,
-        "conclusion": "Equality of value/epoch/status alone fails ABA; uninterrupted provenance or explicit functional equivalence is required. Status change can also preserve identity; no claim ABA native reachable.",
+        "conclusion": "Native-style abstract ABA: creation value1, intermediate overwrite2, separate restore write1, later accepted read1; equality of value/epoch/status alone falsely matches old creation. Uninterrupted provenance or explicit functional equivalence is required; status change can also preserve identity; no claim ABA native reachable.",
     }
 
     result = {

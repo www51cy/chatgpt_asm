@@ -1,6 +1,6 @@
 {
  "aba_identity_counterexample": {
-  "conclusion": "Equality of value/epoch/status alone fails ABA; uninterrupted provenance or explicit functional equivalence is required. Status change can also preserve identity; no claim ABA native reachable.",
+  "conclusion": "Native-style abstract ABA: creation value1, intermediate overwrite2, separate restore write1, later accepted read1; equality of value/epoch/status alone falsely matches old creation. Uninterrupted provenance or explicit functional equivalence is required; status change can also preserve identity; no claim ABA native reachable.",
   "creation": {
    "call": 0,
    "epoch": 1,
@@ -20,19 +20,26 @@
    "new": 2,
    "old": 1
   },
-  "later": {
+  "later_read": {
    "accepted_read": 1,
-   "call": 2,
+   "call": 3,
    "epoch": 1,
    "key": [
     0,
     12
    ],
-   "new": 1,
-   "old": 2,
    "status": 2
   },
   "naive_value_epoch_status_match": true,
+  "restore_write": {
+   "call": 2,
+   "key": [
+    0,
+    12
+   ],
+   "new": 1,
+   "old": 2
+  },
   "uninterrupted_provenance_match": false
  },
  "actual_downstream_consumption": {
@@ -4073,6 +4080,8 @@
    ],
    "epoch_status_continuity": true,
    "event": "S_uh2_rule_chain",
+   "intervening_calls": 0,
+   "intervening_physical_changes_empty": true,
    "later_accepted_read_values": [
     1,
     1
@@ -4086,6 +4095,7 @@
     0,
     12
    ],
+   "provenance_note": "Adjacency alone is not proof of provenance across INPUT/AGE/GATE or longer preservation; requires no intervening changed write and no physical changes.",
    "uninterrupted_provenance": true,
    "value_identity_match": true
   }

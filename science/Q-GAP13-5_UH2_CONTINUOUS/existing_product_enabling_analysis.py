@@ -57,7 +57,7 @@ def decode_word(w):
 def main():
     sys.path.insert(0, str(ROOT / "bases/U1-R/src"))
     sys.path.insert(0, str(Path(__file__).resolve().parent))
-    from u1r import state as st, relations as relmod, resources, combination_v1 as clr
+    from u1r import state as st, relations as relmod, resources, physics, combination_v1 as clr
     import bounded_finite_closure as bfc
     implementation_module_sources = {}
     for modname, mod in sorted(sys.modules.items()):
@@ -2450,7 +2450,7 @@ def main():
         "separation_internal_gate_external_input_and_endogenous_content": {
             "external_input_source": "widechar archived external tokens change same-call content/offered relations (3/2 vs 0); separate external input evidence, not in zero-delta probe",
             "internal_gate_source": "GATE is internal fixed content-driven physics (same ordinary content as gate input); recorded gate events including [0,78,0,0] on [2,1,0,2] with no material change; distinguish from endogenous relation-produced content, not from machine history generally",
-            "external_gate_source_E5": "E5 gate/TTL separate D04 v0.3 lineage README; not stitched",
+            "separate_E5_gate_ttl_source": "E5 gate/TTL separate D04 v0.3 lineage README; not stitched",
             "endogenous_product_formation": "actual fixed/US1 P9&P12 reader-word formation and continuous P11 context change have archived call0 product provenance; local zero-delta probes do not establish endogenous reachability",
             "explicit_reachability_boundary": "all local probes are constructed structural modifications with zero initial delta under fixed tick/cursor/tape; only one pure closure step; no claim of reachable endogenous state or native run",
         },
@@ -2535,7 +2535,7 @@ def main():
                     if p["classification"] == "supported_instruction_no_relation_offered") == 1
             and sum(1 for p in op7_single_cell_probes
                     if p["classification"] == "unsupported_instruction_table_content_only") == 5),
-        "op7_READ_1_1_2_2_and_LOAD_2_0_2_2_same_read_coordinates_and_R0_write_but_different_op": bool(read_load_same_coords_writes),
+        "op7_READ_0_1_2_2_and_LOAD_2_0_2_2_same_read_coordinates_and_R0_write_but_different_op": bool(read_load_same_coords_writes),
         "op7_READ_LOAD_read_value_differences": read_load_read_value_diffs,
         "op7_SEAL_1_1_2_2_guard_fails_no_relation": bool(
             seal_probe["decode_before_phase"]["kind"] == "SEAL"
@@ -2628,6 +2628,251 @@ def main():
         "no_global_obstruction": True,
     }
 
+    # --- AUD-681..685: endpoint word scan, nine-suffix family, SHA48 gate ROM, strengthened closure, widechar reachability ---
+    endpoint_rows_cont = [list(map(int, r)) for r in base_ep_state["rows"]]
+    # 69 aligned words across 3 slots x 23 windows on actual continuous endpoint
+    scanned_words = []
+    for j in range(C):
+        for k in range(0, 92, 4):
+            w = [int(endpoint_rows_cont[j][M + k + i]) for i in range(4)]
+            scanned_words.append({"actor": j, "address": k, "word": w, "decode": decode_word(w)})
+    scanned_op7 = [x for x in scanned_words if x["decode"]["op"] == 7]
+    scanned_write48 = [x for x in scanned_words if x["decode"]["kind"] == "WRITE" and x["address"] == 48]
+    endpoint_word_scan = {
+        "state": "actual continuous endpoint rows (306 fields)",
+        "field_count": sum(len(r) for r in endpoint_rows_cont),
+        "aligned_word_count": len(scanned_words),
+        "unsupported_op7_count": len(scanned_op7),
+        "write_addr48_count": len(scanned_write48),
+        "write_addr48_relations": scanned_write48,
+        "other_words_count": len(scanned_words) - len(scanned_op7) - len(scanned_write48),
+        "finding_66_op7_3_write48": bool(len(scanned_words) == 69 and len(scanned_op7) == 66
+                                         and len(scanned_write48) == 3),
+    }
+
+    # Nine suffix pairs (x,y) at fields11/12, other fields fixed.
+    nine_suffix_rows = []
+    nine_suffix_gate = []
+    subset_prefix_violations = 0
+    subset_family_violations = 0
+    subset_checked = 0
+    subset_writes_only_11_12 = True
+    expected_write_maps = None
+    for x in range(3):
+        for y in range(3):
+            rows_xy = [list(r) for r in endpoint_rows_cont]
+            rows_xy[0][11] = x; rows_xy[0][12] = y
+            state_xy = {
+                "profile": base_ep_state["profile"],
+                "rows": [list(r) for r in rows_xy],
+                "history": [list(r) for r in rows_xy],
+                "tick": base_ep_state["tick"],
+                "tape": tuple(base_ep_state["tape"]),
+                "cursor": base_ep_state["cursor"],
+                "credit": base_ep_state["credit"],
+            }
+            view_xy = closure_phase_view(state_xy)
+            rels48 = [normalize_archive_rel(r) for r in as_list(view_xy["relations"])
+                      if int(r["address"]) == 48]
+            rels48_sorted = sorted(rels48, key=lambda r: (r["actor"], r["address"]))
+            maps = [[r["actor"], r["address"], r["kind"], r["word"], r["writes"]] for r in rels48_sorted]
+            if expected_write_maps is None:
+                expected_write_maps = maps
+            same_three = bool(len(rels48_sorted) == 3
+                              and [r["actor"] for r in rels48_sorted] == [0, 1, 2]
+                              and maps == expected_write_maps)
+            write_fields = sorted({tuple((int(w[0][0]), int(w[0][1]))) for r in rels48_sorted for w in r["writes"]})
+            # SHA48 ROM gate evaluation for actor0 content and unchanged actors1/2
+            _digest0, (trig0, k0, v0) = physics.sha48(rows_xy[0][M:M + 48])
+            gate_old = int(rows_xy[0][M + k0]) if trig0 == 0 and 0 <= k0 < (BORN - M) else None
+            gate_fires = bool(trig0 == 0)
+            gate_material_change = bool(gate_fires and gate_old != int(v0))
+            nine_suffix_gate.append({
+                "suffix_xy": [x, y], "actor": 0, "trigger": int(trig0), "k": int(k0), "v": int(v0),
+                "gate_fires": gate_fires, "material_index": int(k0) if gate_fires else None,
+                "old_material_value": gate_old, "material_change": gate_material_change,
+            })
+            # subsets of three offered relations: composition/table cannot write prefix
+            for mask in range(8):
+                subset = [r for i, r in enumerate(rels48_sorted) if mask & (1 << i)]
+                X = tuple(tuple(int(v) for v in r) for r in view_xy["pre_rel_rows"])
+                prepared = prepare_native(X, subset)
+                try:
+                    union = commit_native(prepared)
+                except ValueError:
+                    union = {}
+                rows_out = st.patch(X, union)
+                legal_out = bool(st.legal(rows_out, int(state_xy["tick"])))
+                subset_checked += 1
+                target_fields = {tuple((int(w[0][0]), int(w[0][1]))) for r in subset for w in r["writes"]}
+                if not target_fields <= {(0, 11), (0, 12)}:
+                    subset_writes_only_11_12 = False
+                if [int(rows_out[0][9]), int(rows_out[0][10])] != [2, 1]:
+                    subset_prefix_violations += 1
+                if not (legal_out and all(0 <= int(rows_out[0][11 + i]) <= 2 for i in range(2))):
+                    subset_family_violations += 1
+            nine_suffix_rows.append({
+                "suffix_xy": [x, y],
+                "prefix_before": [int(rows_xy[0][9]), int(rows_xy[0][10])],
+                "prefix_after_phase": [int(view_xy["pre_rel_rows"][0][9]), int(view_xy["pre_rel_rows"][0][10])],
+                "suffix_after_phase": [int(view_xy["pre_rel_rows"][0][11]), int(view_xy["pre_rel_rows"][0][12])],
+                "same_three_write_loci_and_maps": same_three,
+                "offered_write_fields": [list(t) for t in write_fields],
+                "offered_write_maps": maps,
+                "gates": view_xy["gates"], "releases": view_xy["releases"],
+            })
+    # unchanged actors 1 and 2 SHA48 evaluation (rows endpoint unchanged for them)
+    other_actor_gate = []
+    for j in (1, 2):
+        _d, (trig, k, v) = physics.sha48(endpoint_rows_cont[j][M:M + 48])
+        other_actor_gate.append({"actor": j, "trigger": int(trig), "k": int(k), "v": int(v)})
+    gate_rom = {
+        "actor0_nine_variants": nine_suffix_gate,
+        "unchanged_actors_1_2": other_actor_gate,
+        "gate_fires_suffixes": [g["suffix_xy"] for g in nine_suffix_gate if g["gate_fires"]],
+        "gate_material_changes_any": any(g["material_change"] for g in nine_suffix_gate),
+        "only_02_fires_same_value_no_material_change": bool(
+            [g["suffix_xy"] for g in nine_suffix_gate if g["gate_fires"]] == [[0, 2]]
+            and all(not g["material_change"] for g in nine_suffix_gate)
+            and [g["suffix_xy"] for g in nine_suffix_gate if g["gate_fires"]][0] == [0, 2]
+            and any(g["suffix_xy"] == [0, 2] and g["k"] == 78 and g["v"] == 0
+                    and g["old_material_value"] == 0 for g in nine_suffix_gate)),
+        "actor0_trigger_k_v_expected_sequence": [[8, 77, 1], [7, 90, 1], [0, 78, 0],
+                                                 [24, 33, 2], [8, 34, 2], [6, 12, 0],
+                                                 [4, 47, 0], [24, 21, 2], [10, 38, 1]],
+        "actor0_trigger_k_v_matches_expected": bool(
+            [[g["trigger"], g["k"], g["v"]] for g in nine_suffix_gate]
+            == [[8, 77, 1], [7, 90, 1], [0, 78, 0], [24, 33, 2], [8, 34, 2],
+                [6, 12, 0], [4, 47, 0], [24, 21, 2], [10, 38, 1]]),
+        "other_actors_trigger_k_v": [[g["trigger"], g["k"], g["v"]] for g in other_actor_gate],
+        "other_actors_match_8_77_1": bool([[g["trigger"], g["k"], g["v"]] for g in other_actor_gate]
+                                           == [[8, 77, 1], [8, 77, 1]]),
+        "rom_evaluations_count": 11,
+        "sha_ops_per_evaluation": int(physics.SHA_OPS),
+        "total_arithmetic_operations": int(11 * physics.SHA_OPS),
+        "no_native_calls": True,
+    }
+    nine_suffix_family = {
+        "scope": "all 9 suffix pairs (x,y) at fields11/12, other fields fixed; offered structure derived by pure closure/derive under fixed physical phases",
+        "variant_results": nine_suffix_rows,
+        "all_nine_same_three_write_loci_and_maps": all(v["same_three_write_loci_and_maps"] for v in nine_suffix_rows),
+        "all_nine_phase_preserve_prefix_2_1": all(v["prefix_after_phase"] == [2, 1] for v in nine_suffix_rows),
+        "all_nine_offered_write_fields_only_11_12": all(
+            set(map(tuple, v["offered_write_fields"])) <= {(0, 11), (0, 12)} for v in nine_suffix_rows),
+        "subset_composition_checked": subset_checked,
+        "subset_composition_prefix_violations": subset_prefix_violations,
+        "subset_composition_family_violations": subset_family_violations,
+        "subset_composition_writes_only_11_12": bool(subset_writes_only_11_12),
+        "arbitrary_eligibility_and_credit_rejection_cannot_change_prefix": bool(
+            subset_prefix_violations == 0 and subset_writes_only_11_12
+            and subset_family_violations == 0),
+        "strengthened_closure_preserves_family_all_nine": bool(
+            all(v["same_three_write_loci_and_maps"] and v["prefix_after_phase"] == [2, 1]
+                for v in nine_suffix_rows)
+            and subset_prefix_violations == 0 and subset_family_violations == 0
+            and subset_writes_only_11_12),
+        "credit_rejection_note": "credit rejection performs no writes; prefix cannot change",
+        "gate_rom": gate_rom,
+        "strengthened_closure_scope": {
+            "absents_supply": True,
+            "before_ttl_release": bool(int(base_ep_state["tick"]) - int(endpoint_rows_cont[0][st.BORN]) < st.TTL),
+            "fixed_other_fields": True,
+            "actual_tape_one_remaining_token": bool(len(base_ep_state["tape"]) - base_ep_state["cursor"] == 1),
+            "extended_absent_is_hypothetical_boundary_not_authorized_run": True,
+            "tick_cursor_history_credit_not_claimed_invariant": True,
+            "no_proof_non_absent_or_post_ttl": True,
+        },
+    }
+
+    # Widechar prefix-breaking reachability with actual frozen input ROM on actual continuous endpoint state.
+    wide_tokens = sorted({int(c.get("token")) for ev in wide["events"].values()
+                          for c in as_list(ev.get("candidate"))})
+    wide_archived_events = {}
+    for evn, ev in wide["events"].items():
+        c0 = as_list(ev.get("candidate"))[0]
+        wide_archived_events[evn] = {
+            "token": int(c0.get("token")), "offered_count": len(as_list(c0.get("offered"))),
+            "accepted_count": len(as_list(c0.get("accepted"))),
+        }
+    widechar_prefix_cases = []
+    for token in wide_tokens:
+        cf_state = {
+            "profile": base_ep_state["profile"],
+            "rows": [list(r) for r in endpoint_rows_cont],
+            "history": [list(r) for r in base_ep_state["history"]],
+            "tick": base_ep_state["tick"],
+            "tape": tuple(list(base_ep_state["tape"])[:base_ep_state["cursor"]]
+                          + [int(token)]
+                          + list(base_ep_state["tape"])[base_ep_state["cursor"] + 1:]),
+            "cursor": base_ep_state["cursor"],
+            "credit": base_ep_state["credit"],
+        }
+        view_cf = closure_phase_view(cf_state)
+        ns_cf, ev_cf = closure_step(cf_state)
+        rows_after = [[int(x) for x in r] for r in view_cf["pre_rel_rows"]]
+        prefix_after = [rows_after[0][9], rows_after[0][10]]
+        word_after = rows_after[0][9:13]
+        rels_cf = [normalize_archive_rel(r) for r in as_list(view_cf["relations"])]
+        loci_cf = {reader_locus_of(r) for r in rels_cf}
+        tv_cf = offered_target_value_set(rels_cf)
+        new_loci = loci_cf - base_ep_loci
+        new_tv = tv_cf - base_ep_tv
+        changed_writes = [w for w in ev_cf["committed_writes"]
+                          if int(rows_after[int(w["field"][0])][int(w["field"][1])]) != int(w["value"])]
+        widechar_prefix_cases.append({
+            "token": int(token),
+            "token_name": {1114112: "ABSENT", 65: "ASCII_A", 26126: "UNICODE_MING"}.get(int(token), "other"),
+            "prefix_before": [2, 1], "prefix_after_input_phase": prefix_after,
+            "prefix_broken": bool(prefix_after != [2, 1]),
+            "word_after_phase": word_after,
+            "decode_after_phase": decode_word(word_after),
+            "gates": view_cf["gates"], "releases": view_cf["releases"],
+            "new_reader_loci_vs_endpoint": [locus_json(l) for l in sorted(new_loci)],
+            "new_target_value_pairs_vs_endpoint": sorted([[list(t), v] for t, v in new_tv]),
+            "new_offered_relation_formed": bool(new_loci or new_tv),
+            "closure_status": ev_cf["status"],
+            "closure_delta_keys": ev_cf["delta_keys"],
+            "closure_committed_writes": ev_cf["committed_writes"],
+            "closure_changed_writes_vs_pre_rel": changed_writes,
+            "activated_committed_path": bool(ev_cf["status"] == "COMMIT" and ev_cf["committed_writes"]),
+            "new_material_output_path": bool(changed_writes),
+            "counterfactual_note": "token replaced on actual continuous endpoint tape/cursor; history kept actual continuous endpoint history; widechar histories not stitched; constructed counterfactual not archived/native",
+        })
+    widechar_prefix_reachability = {
+        "tokens_from_widechar_archive": wide_tokens,
+        "widechar_archived_events_separate": wide_archived_events,
+        "actual_continuous_endpoint_baseline_token_absent": {
+            "prefix": [2, 1], "word": [2, 1, 2, 2],
+            "new_offered_relation_formed": False,
+            "closure_status": cont_ec["closure_next_step"]["status"],
+            "closure_changed_writes_vs_pre_rel": cont_ec["closure_next_step"]["changed_material_writes_vs_pre_rel"],
+            "counterfactual_note": "archived endpoint under fixed ABSENT next token (one remaining token)",
+        },
+        "history_source": "actual continuous endpoint history kept unchanged across token variants; widechar archived histories not stitched",
+        "counterfactual_token_cases": widechar_prefix_cases,
+        "findings": {
+            "widechar_tokens_can_break_prefix_under_input_rom": bool(
+                any(c["prefix_broken"] for c in widechar_prefix_cases if c["token"] != 1114112)),
+            "archived_widechar_tokens_do_not_break_prefix_in_this_endpoint_context": bool(
+                all(not c["prefix_broken"] for c in widechar_prefix_cases if c["token"] != 1114112)),
+            "widechar_prefix_break_not_proven_impossible_for_other_tokens": True,
+            "prefix_breaking_token_cases": [c["token"] for c in widechar_prefix_cases if c["prefix_broken"]],
+            "new_offered_relation_formed_cases": [c["token"] for c in widechar_prefix_cases
+                                                  if c["new_offered_relation_formed"]],
+            "non_absent_new_offered_relation_cases": [c["token"] for c in widechar_prefix_cases
+                                                      if c["token"] != 1114112 and c["new_offered_relation_formed"]],
+            "non_absent_new_material_output_cases": [c["token"] for c in widechar_prefix_cases
+                                                     if c["token"] != 1114112 and c["new_material_output_path"]],
+            "activated_committed_path_cases": [c["token"] for c in widechar_prefix_cases
+                                               if c["activated_committed_path"]],
+            "new_material_output_path_cases": [c["token"] for c in widechar_prefix_cases
+                                               if c["new_material_output_path"]],
+            "new_offered_relation_distinguished_from_activated_committed_path": True,
+            "no_history_stitching_with_widechar": True,
+            "no_native_call": True,
+        },
+    }
+
     local_exhaustion = {
         "endpoint_evidence": "prior endpoint previews: sole delta cleared, same-value self-writes, no new material change; conditional local exhaustion if pre_rel unchanged and no physical changes",
         "compare": "Fixed/continuous products earlier enabled different productive relations or replenished dependency; at endpoints local exhaustion holds after consumption; no archived product after exhaustion replenishes a new dependency.",
@@ -2640,11 +2885,11 @@ def main():
         "internal_products": "fixed/continuous actual archived finite chains; US1 actual archived joint rule formation.",
         "external_physical_sources": "widechar external token (actual archived single call); E5 gate/TTL from separate D04 v0.3 lineage (README verified elsewhere); not UH2 natural evidence.",
         "constructed_mathematical_variants": "3x2 relation-stage conditional grid, odd-arg/even variants, and endpoint/restore patches are pure mathematical variants, not actual archived commits or native runs.",
-        "audit_basis": "D AUD-675-680 addr0 relation local enumeration counts, empty-write ALLOC/no-relation separation, same-value gate event and READ/LOAD comparison, prefix(2,1) reachability invariant with provenance breakers derived here with SHA256 bindings; no native transition, new budget, or frozen change.",
+        "audit_basis": "D AUD-681-686 endpoint 69-word scan, nine-suffix family invariance, SHA48 gate ROM evaluation (11x3889 ops), strengthened ABSENT closure scope, and widechar input-ROM prefix counterfactual derived here with SHA256 bindings; no native transition, new budget, or frozen change.",
     }
 
     result = {
-        "schema": "u1r-uh2-existing-product-enabling-analysis-v9-aud675-680",
+        "schema": "u1r-uh2-existing-product-enabling-analysis-v10-aud681-686",
         "zero_machine_transitions": True,
         "sources": {k: {"path": v, "sha256": sha(ROOT / v)} for k, v in FILES.items()},
         "implementation_module_sources": implementation_module_sources,
@@ -2669,6 +2914,9 @@ def main():
         "endpoint_phase_aware_closure": endpoint_closure,
         "ordinary_content_role_and_local_modification": ordinary_content_role_and_local_modification,
         "prefix_reachability_invariant": prefix_reachability_invariant,
+        "endpoint_word_scan": endpoint_word_scan,
+        "nine_suffix_family_and_gate_rom": nine_suffix_family,
+        "widechar_prefix_reachability_counterfactual": widechar_prefix_reachability,
         "causal_dependency_model_synthesis": causal_dependency_model,
         "local_exhaustion_comparison": local_exhaustion,
         "evidence_separation": sources_note,
@@ -2688,6 +2936,8 @@ def main():
             "Endpoint phase-aware frozen pure closure under explicitly fixed input/physical conditions (tick2,cursor2,tape length3 all ABSENT): fixed product15 is old-target effective support (R0 field4 supplies value2), not direct supply; continuous product12 is target-window support while selected table value is field11, not product12; both next steps COMMIT same-value writes vs pre_rel, clear product delta, post-step delta empty; full reader locus and offered target/value maps equal endpoint, no new supply path proven; one remaining token implies at most one step regardless organization, then EOF/tick bound external stopping conditions (not structural obstruction); empty delta is local quiescence under unchanged physical phases, not global absorption; widechar/E5/US1 separate.",
             "Same ordinary content roles: all 81 ternary 4-cell words supply ternary conflict-table entries; 63 supported instruction words not necessarily enabled; 18 unsupported instruction words (op7/op8 9 each) still have table entries; op7 window [2,1,2,2] is UNSUPPORTED instruction but table index2=2. Constructed zero-delta one-step pure closure probe over actor0 addr0 relation for all 81 local contents in continuous endpoint context: 36 nonempty new target/value pair (targets 4/2/1 outside baseline11/12), 4 nonempty existing target/value pair, 9 empty-write ALLOC offered never eligible, 14 supported no relation (9 SEAL,5 even WRITE), 18 unsupported table-only; 6 of 40 nonempty offers same-value; one gate event [0,78,0,0] on [2,1,0,2] same-value no material change (internal fixed physics, not external token, not endogenous relation content). op7 single-cell 8: 2 form nonempty new reader+pair ([0,9]2→0 READ [0,1,2,2], [0,10]1→0 LOAD [2,0,2,2], same read coordinates/R0 field4 1→2/write map, read values differ at fields9/10), 1 SEAL [1,1,2,2] guard fails no relation, 5 unsupported table-only. Local probes constructed structural possibilities, not archived reachable/endogenous formation; Q checked directly with st.legal, COMMIT status alone not used.",
             "Prefix reachability invariant: continuous endpoint offered relations write only fields11/12; addr0 window prefix (2,1) decodes op7 UNSUPPORTED and supported instruction requires changing field9 or10; under unchanged physical phases and same offered relations, relation-only steps preserve prefix(2,1), so addr0 instruction cannot form via relation-only steps in this invariant domain (one fixed pure step preserves prefix). External input (widechar), internal fixed GATE (same-value event observed no prefix change), or newly formed relation could break invariant; not a global obstruction; provenance separated; no native run.",
+            "Endpoint 69-word scan: 66 unsupported op7 + 3 WRITE at addr48 (306 fields). Nine suffix variants (x,y at fields11/12) all derive same three WRITE loci and write maps (12=1,12=2,11=2) regardless old target read values; all9x8=72 eligibility subsets compose only targets11/12, zero prefix/family violations; credit rejection writes none. SHA48 gate ROM 11 evaluations x3889 ops=42779: actor0 trigger/k/v sequence matches expected, actors1/2 [8,77,1]; only suffix02 fires writing material index78 old0 new0 (no material change). Strengthened closure under ABSENT, before TTL release, fixed other fields preserves family through INPUT/AGE/GATE/relation projection; tick/cursor/history/credit not claimed invariant; actual tape one remaining token, extended ABSENT hypothetical not authorized; no proof non-ABSENT/post-TTL.",
+            "Widechar prefix-breaking reachability via actual frozen input ROM on actual continuous endpoint state with actual endpoint history (no widechar history stitching): archived tokens65(ASCII A)/26126(unicode ming) do NOT break prefix(2,1) in this endpoint context; they change suffix/other content, form new offered relations and activated/committed new material output paths; baseline ABSENT forms no new relation and clears product with no changed writes. New offered relation distinguished from activated/committed productive path; archived tokens do not prove other tokens cannot break prefix; no native call.",
             "Widechar external source changes same-call offered relations; across-call dependency replenishment unobserved, not impossible.",
             "GAP13/U10/common Phi OPEN; 9b/10 not passed; no downstream reuse or recursive accumulation proof.",
         ],
@@ -2699,7 +2949,7 @@ def main():
             "No proof of recursive accumulation, universal function criterion, downstream reuse, or future organization from endpoint products15/12; no archived future reader observed; conditional recurrence is constructed, not native/archived; archives not stitched; OCC constraints are bounded witnesses/evidence criteria, not five universal laws.",
             "Endpoint closure is pure phase-aware closure under explicitly fixed tick/cursor/tape/token conditions only; EOF/tick are external stopping conditions, not structural obstruction; empty delta is local quiescence not global absorption; widechar/gate/US1 compared separately.",
             "Local modification probes are constructed zero-delta one-step pure closure states, not archived reachable and not endogenous product formation; instruction/table dual role and structural reader/supply possibilities do not prove endogenous reachability; empty-write ALLOC never eligible; new target/value pair not generally identical to new target coordinate; COMMIT status alone not Q proof.",
-            "Prefix(2,1) invariant is conditional on unchanged physical phases and same offered relations; external input, internal GATE, or newly formed relation could break it; not global obstruction.",
+            "Prefix(2,1) invariant is conditional on unchanged physical phases and same offered relations; external input, internal GATE, or newly formed relation could break it; not global obstruction. Strengthened ABSENT closure scope excludes tick/cursor/history/credit invariance and non-ABSENT/post-TTL proof. Widechar archived tokens tested do not break prefix here but do form new offered/productive paths; not proof for other tokens; histories not stitched.",
         ],
     }
     with open(OUT, "w", encoding="utf-8") as f:
@@ -2733,6 +2983,14 @@ def main():
         "local_modification_findings": local_modification_characterization["findings"],
         "prefix_reachability_findings": prefix_reachability_invariant["findings"],
         "prefix_write_fields": prefix_reachability_invariant["endpoint_offered_relation_write_fields"],
+        "endpoint_word_scan_finding": endpoint_word_scan["finding_66_op7_3_write48"],
+        "nine_suffix_findings": {
+            "same_three_write_maps_all_nine": nine_suffix_family["all_nine_same_three_write_loci_and_maps"],
+            "subset_prefix_violations": nine_suffix_family["subset_composition_prefix_violations"],
+            "gate_only_02_same_value_no_change": gate_rom["only_02_fires_same_value_no_material_change"],
+            "gate_trigger_matches": gate_rom["actor0_trigger_k_v_matches_expected"],
+        },
+        "widechar_prefix_findings": widechar_prefix_reachability["findings"],
         "organization_predicate_separation": {
             k: organization_dependency["predicate_separation"][k]
             for k in ("fixed_NEW_reader_relation_requires_D9_or_D12_for_activation",

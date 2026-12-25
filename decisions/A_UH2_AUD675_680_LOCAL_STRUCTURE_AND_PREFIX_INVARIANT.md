@@ -38,3 +38,8 @@
 
 - 接受AUD-675—680；完成局部枚举纠正、READ/LOAD/SEAL与门事件记录、Q直接检查、prefix不变量及来源分离；全部零机器转移/只读归档/纯函数与继承相位闭包；未新建候选或UH-3、未改冻结/旧入口/GRANT/旧证据、未申请或消耗预算、未运行原生调用/自动网格；MAP无节点或边变化；GAP-13/U10/共同Φ OPEN；9b/10未通过。
 - 下一步（零转移）：可基于prefix不变量与可能破坏来源（外部输入/内部GATE/新关系）构造更精确的可达性边界或候选普通内容组合律约束，保持显式provenance与固定条件，不重复局部词枚举、不预装递推、不拼接外部证据；任何新候选/实验须新预注册+独立D准入+用户明确授权。
+
+
+## 后续更正（AUD-681—686，2026-12-25）
+
+- 修READ键名（READ_0_1_2_2）与E5标签；69词扫描66 op7+3 WRITE addr48；九后缀同三写映射、72子集无prefix/family违规；SHA48 ROM 11×3889=42779操作，trigger序列匹配，仅02 gate fires同值无材料改变；加强ABSENT/TTL前闭包范围（tick/cursor/history/credit不称不变量，扩展ABSENT假设非授权）；widechar实际输入ROM反事实：token65/26126在端点上下文不破坏prefix但形成新offered关系与激活/提交生产路径，ABSENT基线无新关系；归档tokens不证其他token不可能；不拼接历史。详见 [AUD-681—686](A_UH2_AUD681_686_GATE_ROM_NINE_SUFFIX_AND_WIDECHAR_PREFIX.md)。

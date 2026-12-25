@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-25 A · Q-GAP13-5 AUD-681—686九后缀族、门ROM与widechar前缀反事实（零转移）。** [裁决](decisions/A_UH2_AUD681_686_GATE_ROM_NINE_SUFFIX_AND_WIDECHAR_PREFIX.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/PREFIX_GATE_CLOSURE_AUDIT.md) · [产品使能v10](science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json) · [MAP](PROJECT_MAP.md)。接受681-686；修READ_0_1_2_2键名/E5标签。端点69词扫描66 op7+3 WRITE addr48；九后缀fields11/12九例同三WRITE loci/写映射(12=1/2,11=2)，72子集组合只写11/12、prefix/family违规0；信用拒绝无写。SHA48 ROM 11评估×3889=42779操作，actor0 trigger序列匹配、actor1/2[8,77,1]，仅02 gate fires写index78 old0 new0无材料改变。加强ABSENT/TTL前闭包保族；tick/cursor/history/credit不称不变量；实际tape剩1 token，扩展ABSENT假设非授权；无non-ABSENT/post-TTL证明。widechar实际输入ROM反事实（实际端点history不拼接widechar历史）：token65/26126不破坏prefix[2,1]但改suffix/其他内容、形成新offered loci/pairs与激活/提交新材料路径；ABSENT基线无新关系同值清除；新offered关系与生产路径区分；归档tokens不证其他token不可能。零转移；不新运行预算网格候选不改冻结旧入口；MAP无节点边变化；GAP13/U10/Φ OPEN，9b/10未通过。
+
+
 **2026-12-25 A · Q-GAP13-5 AUD-675—680局部结构纠正与prefix不变量（零转移）。** [裁决](decisions/A_UH2_AUD675_680_LOCAL_STRUCTURE_AND_PREFIX_INVARIANT.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/LOCAL_CONTENT_STRUCTURE_AUDIT.md) · [产品使能v9](science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json) · [MAP](PROJECT_MAP.md)。接受675-680；按actor0 addr0新关系重算81词：36非空新pair（targets4/2/1外于baseline11/12）、4既有pair、9空写ALLOC offered不eligible、14无关系(9 SEAL guard失败/5 even WRITE child不可用)、18不支持仅表；6/40非空offer同值；63支持指令不必然enabled；new pair≠一般新target coordinate（本上下文分别记录）；reader locus含word/kind非功能身份；Q改直接st.legal非COMMIT。op7单cell8：READ[0,1,2,2]/LOAD[2,0,2,2]同读坐标+R0 field4 1→2但fields9/10读值异；SEAL[1,1,2,2]guard失败；其余5不支持；gate事件[0,78,0,0]在[2,1,0,2]同值无材料改变（内部固定物理非外部源，非内源关系内容）。prefix(2,1)不变量：端点关系写域仅11/12与prefix9/10不交；prefix(2,1)op7不支持、支持需改9/10；不变阶段/same offered下relation-only步保持prefix(2,1)（固定纯一步亦保持）；外部输入/内部GATE/新关系为可能破坏来源并分provenance；非全局阻塞。零转移；不新运行预算网格候选不改冻结旧入口；MAP无节点边变化；GAP13/U10/Φ OPEN，9b/10未通过。
 
 

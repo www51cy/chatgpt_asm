@@ -796,3 +796,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-25 A · Q-GAP13-5 AUD-675—680局部结构/prefix不变量（零转移）
 
 [裁决](../../decisions/A_UH2_AUD675_680_LOCAL_STRUCTURE_AND_PREFIX_INVARIANT.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/LOCAL_CONTENT_STRUCTURE_AUDIT.md)、[产品使能v9](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受675-680；81词分类36新pair/4既有pair/9空写ALLOC/14无关系(9 SEAL/5 even WRITE)/18不支持仅表，6/40同值；READ/LOAD同读坐标/R0写但fields9/10读值异；gate事件[0,78,0,0]同值无材料改变（内部固定物理）；Q直接st.legal；prefix(2,1)关系步不变量写域11/12不交9/10，外部输入/GATE/新关系为可能破坏来源，非全局阻塞。零转移，不新运行预算网格候选不改冻结旧入口；MAP无节点边变化；GAP13/U10/Φ OPEN，9b/10未通过。
+
+
+## 2026-12-25 A · Q-GAP13-5 AUD-681—686九后缀/门ROM/widechar前缀（零转移）
+
+[裁决](../../decisions/A_UH2_AUD681_686_GATE_ROM_NINE_SUFFIX_AND_WIDECHAR_PREFIX.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/PREFIX_GATE_CLOSURE_AUDIT.md)、[产品使能v10](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受681-686；69词66 op7+3 WRITE addr48；九后缀同三写映射72子集无违规；SHA48 ROM 11×3889=42779，trigger匹配仅02 gate fires同值无材料改变；加强ABSENT/TTL前闭包范围；widechar token65/26126输入ROM不破坏prefix但新offered+生产路径，ABSENT基线无新关系；不拼接历史。零转移，不新运行预算网格候选不改冻结旧入口；MAP无节点边变化；GAP13/U10/Φ OPEN，9b/10未通过。

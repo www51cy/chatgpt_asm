@@ -22,3 +22,8 @@
 ## 三、边界
 
 - 接受AUD-735—740；全部零机器转移/只读归档/纯函数/构造快照；未新建候选或UH-3、未改冻结/旧入口/GRANT/旧证据、未申请或消耗预算、未运行原生调用/自动网格；MAP无节点或边变化；GAP-13/U10/共同Φ OPEN；9b/10未通过。
+
+
+## 后续更正（AUD-741—746，2026-12-25）
+
+- 聚合47/36/11、66/66；条件代数引理记录；factorized_stage修正credit/Q/COMMIT清理（异常/拒绝清空）；ALLOC全46扫描eligible2 bundles2无减少；group reads197、potential support非actual clear、native清none、撤回过清声明；因子化关闭无资源收益/无新物理能力；容量上下文候选CAND-CTX-FORM-1 consolidates既有fixed/US1/continuous/widechar/token49，无超越A新见证；B/C/per-key/factorization阻碍记录。详见 [AUD-741—746](A_UH2_AUD741_746_FACTORIZATION_LEMMA_AND_CONTEXT_CANDIDATE.md)。

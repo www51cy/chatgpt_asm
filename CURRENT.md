@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-25 A · Q-GAP13-5 AUD-741—746因子化引理与上下文候选（零转移）。** [裁决](decisions/A_UH2_AUD741_746_FACTORIZATION_LEMMA_AND_CONTEXT_CANDIDATE.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/FACTORIZATION_AUDIT.md) · [产品使能v20](science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json) · [MAP](PROJECT_MAP.md)。接受741-746；聚合eligible47/bundles36/fewer11/checks66/field maps11；条件代数引理；factorized_stage修正credit/Q/status仅COMMIT清history，异常/拒绝清空；ALLOC全46扫描eligible2 bundles2无减少，group reads197=92+3+102，member0 delta key potential support非actual clear，native清none，撤回过清声明；因子化关闭CLOSED_AS_CONDITIONAL_LEMMA_NO_OPTIMIZATION_CLAIM（39068无资源收益、overhead未计费、GATE/AGE未独立测试、停止工程轮次）；候选CAND-CTX-FORM-1显式law consolidates fixed/US1/continuous/widechar/token49上下文形成，无超越A新判别见证，B/C/per-key/factorization阻碍；不扩P0/原生。零转移；不新运行预算网格候选不改冻结旧入口；MAP无节点边变化；GAP13/U10/Φ OPEN，9b/10未通过。
+
+
 **2026-12-25 A · Q-GAP13-5 AUD-735—740 ALLOC会计与有界精确因子化（零转移）。** [裁决](decisions/A_UH2_AUD735_740_ALLOC_ACCOUNTING_AND_BOUNDED_FACTORIZATION.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/CTX_CAP_REJECTION_AUDIT.md) · [产品使能v19](science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json) · [MAP](PROJECT_MAP.md)。接受735-740；候选拒绝确认（无普适不可能性）；ALLOC原生比较器修至仅2 eligible address0；native history保留两delta、候选清两delta；ALLOC effective reads109/compare5060/base33120/requested39068≤GRANT但Q非法；unified23 vs compat11窗 reservation17664 vs8448差9216；46 offers两组各23成员distinct read windows，dedup失activation provenance、需成员特异clearing；有界精确因子化（按write bundle分组+成员read保留，无持久索引）7 reused+4 successors union/cleared/retained/history/cost全等A，ALLOC费用39068无节省，GATE/AGE需重算；仅工程等价优化无新物理能力/无原生准入；容量下内容上下文形成总结；不扩P0。零转移；不新运行预算网格候选不改冻结旧入口；MAP无节点边变化；GAP13/U10/Φ OPEN，9b/10未通过。
 
 

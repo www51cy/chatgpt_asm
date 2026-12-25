@@ -846,3 +846,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-25 A · Q-GAP13-5 AUD-735—740 ALLOC会计/因子化（零转移）
 
 [裁决](../../decisions/A_UH2_AUD735_740_ALLOC_ACCOUNTING_AND_BOUNDED_FACTORIZATION.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/CTX_CAP_REJECTION_AUDIT.md)、[产品使能v19](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受735-740；ALLOC比较器2 eligible；费用39068 credit内Q非法；宽度差9216；重复组23 distinct reads；有界因子化7+4全等A、无索引/无节省/工程等价；上下文形成总结。零转移，不新运行预算网格候选不改冻结旧入口；MAP无节点边变化；GAP13/U10/Φ OPEN，9b/10未通过。
+
+
+## 2026-12-25 A · Q-GAP13-5 AUD-741—746因子化/上下文候选（零转移）
+
+[裁决](../../decisions/A_UH2_AUD741_746_FACTORIZATION_LEMMA_AND_CONTEXT_CANDIDATE.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/FACTORIZATION_AUDIT.md)、[产品使能v20](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受741-746；47/36/11/66聚合；条件引理；修正credit/Q/COMMIT清理；ALLOC全46扫描eligible2；group197 potential非actual；因子化关闭无收益无新能力；CAND-CTX-FORM-1 consolidates上下文形成无新见证；无P0/原生。零转移，不新运行预算网格候选不改冻结旧入口；MAP无节点边变化；GAP13/U10/Φ OPEN，9b/10未通过。

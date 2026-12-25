@@ -1,21 +1,30 @@
 {
  "archived_conflict_providers": [
   {
-   "alternative_provider_exists": false,
+   "alternative_offered_provider_exists": false,
+   "alternative_participating_provider_exists": false,
    "archive": "ub1_16",
    "event": "S_table_control_slot1",
-   "preserving_singleton_values": [
-    1
-   ],
-   "provider_count": 1,
-   "providers_of_result_value_in_same_call": [
+   "offered_provider_count": 1,
+   "offered_providers_of_result_value": [
     {
      "actor": 1,
      "address": 48,
      "kind": "WRITE",
-     "participating": true,
      "value": 1
     }
+   ],
+   "participating_provider_count": 1,
+   "participating_providers_of_result_value": [
+    {
+     "actor": 1,
+     "address": 48,
+     "kind": "WRITE",
+     "value": 1
+    }
+   ],
+   "preserving_singleton_values": [
+    1
    ],
    "result": 1,
    "result_in_values": true,
@@ -29,12 +38,15 @@
    ]
   },
   {
-   "alternative_provider_exists": false,
+   "alternative_offered_provider_exists": false,
+   "alternative_participating_provider_exists": false,
    "archive": "ub1_16",
    "event": "S_table_new_value",
+   "offered_provider_count": 0,
+   "offered_providers_of_result_value": [],
+   "participating_provider_count": 0,
+   "participating_providers_of_result_value": [],
    "preserving_singleton_values": [],
-   "provider_count": 0,
-   "providers_of_result_value_in_same_call": [],
    "result": 2,
    "result_in_values": false,
    "target": [
@@ -47,12 +59,15 @@
    ]
   },
   {
-   "alternative_provider_exists": false,
+   "alternative_offered_provider_exists": false,
+   "alternative_participating_provider_exists": false,
    "archive": "ub1_16",
    "event": "S_table_set02_index1",
+   "offered_provider_count": 0,
+   "offered_providers_of_result_value": [],
+   "participating_provider_count": 0,
+   "participating_providers_of_result_value": [],
    "preserving_singleton_values": [],
-   "provider_count": 0,
-   "providers_of_result_value_in_same_call": [],
    "result": 1,
    "result_in_values": false,
    "target": [
@@ -65,21 +80,30 @@
    ]
   },
   {
-   "alternative_provider_exists": false,
+   "alternative_offered_provider_exists": false,
+   "alternative_participating_provider_exists": false,
    "archive": "ub1_16",
    "event": "S_table_update_chain",
-   "preserving_singleton_values": [
-    1
-   ],
-   "provider_count": 1,
-   "providers_of_result_value_in_same_call": [
+   "offered_provider_count": 1,
+   "offered_providers_of_result_value": [
     {
      "actor": 1,
      "address": 48,
      "kind": "WRITE",
-     "participating": true,
      "value": 1
     }
+   ],
+   "participating_provider_count": 1,
+   "participating_providers_of_result_value": [
+    {
+     "actor": 1,
+     "address": 48,
+     "kind": "WRITE",
+     "value": 1
+    }
+   ],
+   "preserving_singleton_values": [
+    1
    ],
    "result": 1,
    "result_in_values": true,
@@ -93,12 +117,15 @@
    ]
   },
   {
-   "alternative_provider_exists": false,
+   "alternative_offered_provider_exists": false,
+   "alternative_participating_provider_exists": false,
    "archive": "ub1_16",
    "event": "S_table_update_chain",
+   "offered_provider_count": 0,
+   "offered_providers_of_result_value": [],
+   "participating_provider_count": 0,
+   "participating_providers_of_result_value": [],
    "preserving_singleton_values": [],
-   "provider_count": 0,
-   "providers_of_result_value_in_same_call": [],
    "result": 2,
    "result_in_values": false,
    "target": [
@@ -111,12 +138,15 @@
    ]
   },
   {
-   "alternative_provider_exists": false,
+   "alternative_offered_provider_exists": false,
+   "alternative_participating_provider_exists": false,
    "archive": "uh2_fixed8",
    "event": "S_uh2_table_history_trigger",
+   "offered_provider_count": 0,
+   "offered_providers_of_result_value": [],
+   "participating_provider_count": 0,
+   "participating_providers_of_result_value": [],
    "preserving_singleton_values": [],
-   "provider_count": 0,
-   "providers_of_result_value_in_same_call": [],
    "result": 2,
    "result_in_values": false,
    "target": [
@@ -129,21 +159,30 @@
    ]
   },
   {
-   "alternative_provider_exists": false,
+   "alternative_offered_provider_exists": false,
+   "alternative_participating_provider_exists": false,
    "archive": "uh2_continuous8",
    "event": "S_endogenous_cond_chain",
-   "preserving_singleton_values": [
-    2
-   ],
-   "provider_count": 1,
-   "providers_of_result_value_in_same_call": [
+   "offered_provider_count": 1,
+   "offered_providers_of_result_value": [
     {
      "actor": 1,
      "address": 48,
      "kind": "WRITE",
-     "participating": true,
      "value": 2
     }
+   ],
+   "participating_provider_count": 1,
+   "participating_providers_of_result_value": [
+    {
+     "actor": 1,
+     "address": 48,
+     "kind": "WRITE",
+     "value": 2
+    }
+   ],
+   "preserving_singleton_values": [
+    2
    ],
    "result": 2,
    "result_in_values": true,
@@ -164,8 +203,8 @@
  ],
  "conclusions": [
   "Archived conflicts have 7 events, 14 singleton restrictions: 3 preserve output, 11 change; singleton restriction is not writer-removal intervention.",
-  "Within same archived calls, result values present in contribution sets have one provider; no alternative raw provider found except context changes across UB1 update chain (table word change supplies output2 without raw value2).",
-  "US1 joint recombination requires both contributions; no single-contribution alternative supply path archived.",
+  "Within same archived calls, result values present have one offered/participating provider; absent have zero; none multiple; no actual replacement intervention performed. UB1 context change is same lookup path changed content, not demonstrated alternative path/preserved function.",
+  "US1 onlyB forms supported WRITE opcode but no legal offered relation (child-unavailable); onlyC unsupported opcode8; both forms offered relation; controls not strict single-variable interventions; no single-contribution alternative supply path archived.",
   "Functional equivalence across changed outputs remains OPEN; conditional future availability under defined behavior equivalence may matter, not only immediate next activation.",
   "No preset constant table, no automatic new run/grid/target mechanism; GAP13/U10/common Phi OPEN; 9b/10 not passed."
  ],
@@ -315,7 +354,7 @@
   ],
   "note": "Only actor0 addr0 writes [0,15]=2 in fixed call1; no alternative provider in same archived call."
  },
- "schema": "u1r-uh2-alternative-supply-functional-equivalence-v1",
+ "schema": "u1r-uh2-alternative-supply-functional-equivalence-v2-aud603-605",
  "sources": {
   "ub1_16": {
    "path": "artifacts/U1_R_UNIFIED/unified_basis_v1/validation_16_result.json",
@@ -373,7 +412,7 @@
     ]
    }
   ],
-  "finding": "Same conflict values {0,1} produce result1 then result2 across calls without any raw contributor value2: the table context word changed from [1,0,0,0] to [2,1,0,0]. This is an actual context/organization alternative supply path across calls, not an alternative raw scalar provider and not necessarily functional preservation."
+  "finding": "Same conflict values {0,1} produce result1 then result2 across calls without any raw contributor value2: table context word changed from [1,0,0,0] to [2,1,0,0]. This is the same lookup path with changed content; it does not demonstrate an alternative path or preserved function."
  },
  "us1_joint_supply": {
   "events": {
@@ -408,6 +447,30 @@
         ]
        ]
       ]
+     ],
+     "actor0_addr0_decode": {
+      "arg": 0,
+      "arg_parity": null,
+      "kind": "UNSUPPORTED",
+      "op": 8
+     },
+     "actor0_addr0_offered": false,
+     "actor0_addr0_word": [
+      2,
+      2,
+      0,
+      0
+     ],
+     "actor0_controls": [
+      1,
+      2,
+      6,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0
      ],
      "delta": [
       [
@@ -491,6 +554,30 @@
        ]
       ]
      ],
+     "actor0_addr0_decode": {
+      "arg": 1,
+      "arg_parity": 1,
+      "kind": "WRITE",
+      "op": 2
+     },
+     "actor0_addr0_offered": true,
+     "actor0_addr0_word": [
+      0,
+      2,
+      0,
+      1
+     ],
+     "actor0_controls": [
+      1,
+      2,
+      6,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0
+     ],
      "delta": [
       [
        [
@@ -539,6 +626,30 @@
        ]
       ]
      ],
+     "actor0_addr0_decode": {
+      "arg": 0,
+      "arg_parity": null,
+      "kind": "UNSUPPORTED",
+      "op": 8
+     },
+     "actor0_addr0_offered": false,
+     "actor0_addr0_word": [
+      2,
+      2,
+      0,
+      0
+     ],
+     "actor0_controls": [
+      1,
+      2,
+      6,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0
+     ],
      "delta": [
       [
        [
@@ -577,6 +688,30 @@
        ]
       ]
      ],
+     "actor0_addr0_decode": {
+      "arg": 0,
+      "arg_parity": 0,
+      "kind": "WRITE",
+      "op": 2
+     },
+     "actor0_addr0_offered": false,
+     "actor0_addr0_word": [
+      0,
+      2,
+      0,
+      0
+     ],
+     "actor0_controls": [
+      1,
+      2,
+      6,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0
+     ],
      "delta": [
       [
        [
@@ -607,6 +742,30 @@
         ]
        ]
       ]
+     ],
+     "actor0_addr0_decode": {
+      "arg": 0,
+      "arg_parity": null,
+      "kind": "UNSUPPORTED",
+      "op": 8
+     },
+     "actor0_addr0_offered": false,
+     "actor0_addr0_word": [
+      2,
+      2,
+      0,
+      0
+     ],
+     "actor0_controls": [
+      1,
+      2,
+      6,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0
      ],
      "delta": [
       [
@@ -646,6 +805,30 @@
        ]
       ]
      ],
+     "actor0_addr0_decode": {
+      "arg": 1,
+      "arg_parity": null,
+      "kind": "UNSUPPORTED",
+      "op": 8
+     },
+     "actor0_addr0_offered": false,
+     "actor0_addr0_word": [
+      2,
+      2,
+      0,
+      1
+     ],
+     "actor0_controls": [
+      1,
+      2,
+      6,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0
+     ],
      "delta": [
       [
        [
@@ -660,7 +843,7 @@
     }
    ]
   },
-  "finding": "US1 recombine_both requires both contributions (write9=0 by actor1 and write12=1 by actor2) to form the new WRITE relation and write15=2; onlyB/onlyC form no new rule; no single-contribution alternative supply path in archive."
+  "finding": "US1 recombine_both second word [0,2,0,1] actor0 addr0 WRITE target(0,15)=2; onlyB [0,2,0,0] op2 arg0 even selects child but CHILD=0 means child-unavailable -> no offered relation; onlyC [2,2,0,1] op8 unsupported -> no offered relation. Correct statement: onlyB/onlyC form no new offered relation, not 'no new rule' (onlyB already forms supported WRITE opcode). All three actor0 controls identical; controls are not strict single-variable interventions. No single-contribution alternative supply path in archive."
  },
  "zero_machine_transitions": true
 }

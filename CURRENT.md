@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-25 A · Q-GAP13-5 AUD-603—608替代供值更正与WRITE词局部/行为等价分析（零转移）。** [裁决](decisions/A_UH2_AUD603_608_WRITE_WORD_BEHAVIOR_EQUIVALENCE.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/ALTERNATIVE_SUPPLY_AUDIT.md) · [替代供值v2](science/Q-GAP13-5_UH2_CONTINUOUS/alternative_supply_and_functional_equivalence.json) · [WRITE词等价](science/Q-GAP13-5_UH2_CONTINUOUS/write_word_behavior_equivalence.json) · [MAP](PROJECT_MAP.md)。接受603-608；供值offered/participating分离(3单/4零/无多，无实际替换，UB1同查表路径内容变非替代路径/功能保持)；US1 both[0,2,0,1]offered WRITE(0,15)=2、onlyB[0,2,0,0]支持WRITE但child-unavailable无offered、onlyC[2,2,0,1]op8不支持、三控相同非单变量，改称无新offered关系。WRITE词合法快照derive：奇4自写[0,2,0,1/[1,0]/[1,2]/[2,1]]、偶5子写；同类读坐标键/写映射/有效读计数/compare宽度同，但读值/图像/后继词单元57..60不同；判别上下文同delta激活同、后继行异、observer异、跨奇偶写映射异。局部等价≠完整后继/观测/行为等价；无新运行预算网格/预装函数；不建候选不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。
+
+
 **2026-12-25 A · Q-GAP13-5 AUD-597—602表字pre_rel/单例定理与替代供值路径（零转移）。** [裁决](decisions/A_UH2_AUD597_602_ALTERNATIVE_SUPPLY_AND_FUNCTIONAL_EQUIVALENCE.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/TABLE_FUNCTIONAL_PRESERVATION_AUDIT.md) · [表保持v2](science/Q-GAP13-5_UH2_CONTINUOUS/table_functional_preservation_analysis.json) · [替代供值分析](science/Q-GAP13-5_UH2_CONTINUOUS/alternative_supply_and_functional_equivalence.json) · [MAP](PROJECT_MAP.md)。接受597-602；表字从pre_rel导出7/7匹配，归档输出1/2/1/1/2/2/2，4不在原值集/3恰一保持singleton/14限制3保持11改变(非实际写者移除)；条件定理pair外0/pair内1/无表双保持/triple恰1；功能身份可条件未来可用非仅立即激活，WIDE_SYNTH哈希补入。替代供值：同调用结果提供者唯一/无替代raw；fixed仅actor0写15=2，continuous输出2仅actor1；UB1 update链同{0,1}输出1→2通过表字[1,0,0,0]→[2,1,0,0]上下文组织替代路径；US1 recombine需两贡献无单贡献替代；功能等价跨输出变化OPEN。不预装常量表/不新运行网格；不建候选预算不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。
 
 

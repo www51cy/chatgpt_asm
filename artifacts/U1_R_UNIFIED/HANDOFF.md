@@ -686,3 +686,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-25 A · Q-GAP13-5 AUD-543—548端点依赖预览（零转移）
 
 [裁决](../../decisions/A_UH2_AUD543_548_ENDPOINT_DEPENDENCY_PREVIEW.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/DOWNSTREAM_PRODUCT_AUDIT.md)、[下游审计v2](../../science/Q-GAP13-5_UH2_CONTINUOUS/downstream_product_consumption_audit.json)、[MAP](../../PROJECT_MAP.md)。接受543-548；身份/接受消费/端点历史/端点词更正；精确端点prepare-only预览产品有delta依赖但仅同值写changed=[]；不自动延长链/不建候选预算/不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。
+
+
+## 2026-12-25 A · Q-GAP13-5 AUD-549—554条件局部耗尽与依赖路径（零转移）
+
+[裁决](../../decisions/A_UH2_AUD549_554_LOCAL_EXHAUSTION_AND_DEPENDENCY_PATH.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/ENDPOINT_DEPENDENCY_AUDIT.md)、[下游审计v3](../../science/Q-GAP13-5_UH2_CONTINUOUS/downstream_product_consumption_audit.json)、[MAP](../../PROJECT_MAP.md)。接受549-554；身份/账本/native纯组合等价/条件局部耗尽；材料保持≠功能保持≠递归积累；固定律无外部内容变化端点无新依赖路径；不建候选预算/不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。

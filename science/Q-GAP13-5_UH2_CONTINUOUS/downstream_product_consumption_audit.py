@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Zero-transition audit: downstream consumption/preservation of products
-[0,12] and [0,15] in existing committed archives. Read-only; no step/prepare."""
+[0,12] and [0,15] in existing committed archives, plus prepare-only exact
+endpoint dependency previews. No step/advance/evolve is executed."""
 import hashlib
 import importlib.util
 import json
@@ -17,6 +18,7 @@ ARCHIVES = {
 }
 PRODUCTS = {(0, 12), (0, 15)}
 M = 9
+BORN = 101
 ECP_PATH = Path(__file__).resolve().parent / "executable_common_primitive.py"
 
 def sha(p):
@@ -81,7 +83,9 @@ def main():
                         occurrences.append(dict(rec, kind="committed_write"))
                         if old != new:
                             creators.append(rec)
-                            creations.append({"key": key, "call": ci, "value": new})
+                            creations.append({"key": key, "call": ci, "value": new,
+                                              "epoch": int(X[key[0]][0]),
+                                              "status": int(X[key[0]][1])})
                 # delta/activation
                 for dkey in as_list(c.get("delta")):
                     key = (int(dkey[0][0]), int(dkey[0][1]))
@@ -120,11 +124,24 @@ def main():
                         for a in as_list(c.get("activation")):
                             if any((int(k[0][0]), int(k[0][1])) == key for k in as_list(a[2])):
                                 consumed.append("activation_key")
-                        subsequent_consumption.append({"archive": name, "event": ev_name,
-                                                       "product": list(key), "created_value": creation["value"],
-                                                       "created_call": created_call,
-                                                       "later_call": ci,
-                                                       "consumed": sorted(set(consumed))})
+                        later_read_values = []
+                        for r in as_list(c.get("accepted")):
+                            for k, v in as_list(r.get("reads")):
+                                if (int(k[0]), int(k[1])) == key:
+                                    later_read_values.append(int(v))
+                        later_epoch = int(X[key[0]][0])
+                        later_status = int(X[key[0]][1])
+                        subsequent_consumption.append({
+                            "archive": name, "event": ev_name,
+                            "product": list(key), "created_value": creation["value"],
+                            "created_call": created_call, "later_call": ci,
+                            "consumed": sorted(set(consumed)),
+                            "later_accepted_read_values": later_read_values,
+                            "value_identity_match": (creation["value"] in later_read_values) if later_read_values else None,
+                            "creation_epoch_status": [creation["epoch"], creation["status"]],
+                            "later_epoch_status": [later_epoch, later_status],
+                            "epoch_status_continuity": (creation["epoch"] == later_epoch and creation["status"] == later_status),
+                        })
         per_archive[name] = arch
 
     # Product after-state/history delta potential for the two creation events
@@ -182,6 +199,26 @@ def main():
                     "writes": [[list(map(int, k[0])), int(k[1])] for k in r.writes]} for r in rels]
         out = ecp.primitive_step([list(r) for r in X], c["history_after"], offered,
                                  "C0_field_window", int(base_cost))
+        # Native pure composition equivalence (no step): use frozen UB1 composition helpers.
+        from u1r import unified_basis_v1 as ub
+        def eff_native(r):
+            reads = {(int(k[0]), int(k[1])) for k, _ in r.reads}
+            for k, _ in r.writes:
+                if M <= k[1] < BORN:
+                    bo = ((k[1] - M) // 4) * 4
+                    reads |= {(k[0], M + bo + i) for i in range(4)}
+            reads.add((r.actor, 0))
+            return reads
+        eligible_native = [r for r in rels if r.writes and (eff_native(r) & set(delta))]
+        (_, nonmat, nontern, invalid, rejected, participating, pvalues, mconf,
+         lookups, compcost) = ub._prepare_composition(X, eligible_native)
+        (rows_native, attempted, committed, composed_a, composed_c, lookups2,
+         cwrites_native, realization, status_native) = ub._compose_ub1(
+            X, participating, pvalues, mconf, tuple(lookups), base.tick)
+        native_writes = [{"field": [int(k[0]), int(k[1])], "value": int(v)} for k, v in cwrites_native]
+        native_matches = (native_writes == out["committed_writes"]
+                          and compcost == out.get("composition_cost", 0)
+                          and status_native == "COMMIT")
         # endpoint material words
         rows_after = c["image"]["world"]["base"]["rows"]
         words = []
@@ -201,6 +238,21 @@ def main():
             "delta_keys": [list(k) for k in sorted(delta)],
             "product_in_delta": product in delta,
             "offered_relations": offered,
+            "phase_ledger": {
+                "profile": base.profile, "tick": int(base.tick), "cursor": int(base.cursor),
+                "tape": [int(x) for x in base.tape], "credit": int(base.credit),
+                "token": int(token), "active": list(active), "occupied": list(occ),
+                "releases": [list(x) for x in releases], "gates": [list(x) for x in gates],
+                "base_cost": int(base_cost),
+                "pre_rel_rows": [list(r) for r in X],
+                "history_rows": c["history_after"],
+                "after_input_rows": [list(r) for r in after_input],
+                "offered_full": offered,
+                "pre_rel_sha256": hashlib.sha256(json.dumps([list(r) for r in X], separators=(",", ":")).encode()).hexdigest(),
+                "history_sha256": hashlib.sha256(json.dumps(c["history_after"], separators=(",", ":")).encode()).hexdigest(),
+                "offered_sha256": hashlib.sha256(json.dumps(offered, separators=(",", ":"), sort_keys=True).encode()).hexdigest(),
+                "pre_rel_equals_endpoint_rows": ([list(r) for r in X] == [list(r) for r in rows_after]),
+            },
             "primitive_C0_preview": {
                 "eligible_count": out["eligible_count"],
                 "committed_writes": out["committed_writes"],
@@ -213,6 +265,31 @@ def main():
                     w for w in out["committed_writes"]
                     if int(rows_after[w["field"][0]][w["field"][1]]) != int(w["value"])
                 ],
+                "changed_writes_relative_to_pre_rel": [
+                    w for w in out["committed_writes"]
+                    if int(X[w["field"][0]][w["field"][1]]) != int(w["value"])
+                ],
+                "rows_out_equals_pre_rel": ([list(r) for r in out["rows_out"]] == [list(r) for r in X]),
+                "history_out_equals_pre_rel": (out["history_out"] == [list(r) for r in X]),
+                "conditional_local_exhaustion": {
+                    "condition": "pre_rel equals endpoint rows and no further physical INPUT/AGE/GATE changes",
+                    "rows_out_equals_pre_rel": ([list(r) for r in out["rows_out"]] == [list(r) for r in X]),
+                    "history_out_equals_pre_rel": (out["history_out"] == [list(r) for r in X]),
+                    "next_delta_empty": (out["history_out"] == [list(r) for r in out["rows_out"]]),
+                    "next_eligibility_empty_conditional": (out["history_out"] == [list(r) for r in out["rows_out"]]),
+                    "scope": "Conditional local exhaustion only; not native fourth-call prediction or global absorbing state; input/age/gate, tick, resource and native successor may differ.",
+                },
+                "native_pure_composition_matches_ECP_C0": native_matches,
+                "native_pure_composition_writes": native_writes,
+                "native_pure_composition_cost": compcost,
+                "native_pure_composition_status": status_native,
+                "trigger_supply_selector_roles": {
+                    "product_key": list(product),
+                    "product_in_delta": product in delta,
+                    "product_read_by_offered": any(product == (int(k[0]), int(k[1]))
+                                                   for r in rels for k, _ in r.reads),
+                    "note": "Continuous product field12 triggers activation via effective window; conflict selector index2 reads field11=2, not product; fixed actor0 reads product field15 as target old value and supply R0=2, rewrites same value. Distinguish trigger contribution from supply/selector contribution; same-value writes do not prove absence of useful function.",
+                },
             },
             "endpoint_words_first16": words,
             "note": "Zero-transition prepare-only preview of exact archived endpoint; not an executed third call. Product appears in delta and offered dependencies, but preview commits only same-value writes/no new value change; target bookkeeping/self-rewrite is distinguished from productive new content.",
@@ -235,6 +312,13 @@ def main():
             "cleared": f1["latent_cleared"],
         },
         "endpoint_native_dependency_previews": endpoint_previews,
+        "bounded_dependency_path_analysis": {
+            "existing_evidence": "Fixed call0 ordinary-content rule-word change created a new offered relation path in call1; continuous call0 content controlled conflict context. At exact endpoints, prepare-only previews show product dependency but only same-value writes and clearing sole delta; conditional local exhaustion if pre_rel equals endpoint and no further physical changes.",
+            "material_retention": "Products [0,12]=2 and [0,15]=2 remain in base after preview same-value writes.",
+            "functional_retention": "After clearing sole delta, conditional next eligibility is empty; material retention does not equal functional retention.",
+            "recursive_accumulation": "No new material value change or new relation formation is predicted in endpoint preview; recursive accumulation not demonstrated.",
+            "bounded_obstruction": "Under fixed law and no external content change, exact endpoint previews do not create a new dependency path; ordinary content can create new paths when changed (existing fixed call0->call1), but no archived evidence shows self-sustaining new path from these endpoints. No preinstalled target mechanism or forced perpetual changes.",
+        },
         "findings": [
             "Actual downstream consumption exists for the fixed-chain call0-created [0,12]=1: in uh2_fixed8 S_uh2_rule_chain call1 it is read by offered relations, written same-value, and appears as a delta key; call1 also creates [0,15]=2. This is actual consumption/preservation of [0,12]=1 within the fixed trajectory, not consumption of the continuous-chain [0,12]=2.",
             "Final products [0,12]=2 (uh2_continuous8 S_endogenous_cond_chain call1) and [0,15]=2 (uh2_fixed8 S_uh2_rule_chain call1) have no subsequent call in their trajectories; no downstream consumption of these final values is archived.",
@@ -254,7 +338,7 @@ def main():
             "scope": "Four archives candidate arms only, not all project evidence; census tracks coordinates and accepted/activation/delta participation, not general identity/reuse detector.",
         },
         "boundaries": [
-            "Zero machine transitions; read-only committed archive audit; no step/prepare/derive.",
+            "Zero machine transitions; read-only committed archive audit plus prepare-only exact-endpoint previews; no step/advance/evolve executed.",
             "Cross-event/cross-run/cross-candidate occurrences are not concatenated into one natural trajectory.",
             "No new budget/replay/frozen change; GAP13/U10/common Phi OPEN; 9b/10 not passed.",
         ],

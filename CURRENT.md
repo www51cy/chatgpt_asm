@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-25 A · Q-GAP13-5 AUD-549—554端点身份/账本更正与条件局部耗尽/依赖路径（零转移）。** [裁决](decisions/A_UH2_AUD549_554_LOCAL_EXHAUSTION_AND_DEPENDENCY_PATH.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/ENDPOINT_DEPENDENCY_AUDIT.md) · [下游审计v3](science/Q-GAP13-5_UH2_CONTINUOUS/downstream_product_consumption_audit.json) · [MAP](PROJECT_MAP.md)。接受549-554；边界改prepare-only；身份含value/epoch/status(fixed消费值匹配true/epoch-status[1,2]连续true)；端点预览归档完整phase ledger/pre_rel==endpoint true/native纯组合等价true/changed相对pre_rel与endpoint均空；触发/供值/选择器角色区分(连续产品12触发但选择器读11；fixed读15目标旧值供R0重写2)；条件局部耗尽成立(rows/history=pre_rel→下一delta空/资格空)但非第四拍/全局吸收；材料保持≠功能保持≠递归积累；固定律无外部内容变化端点不产生新依赖路径，不预装目标/不强制持续变化；不建候选预算不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。
+
+
 **2026-12-25 A · Q-GAP13-5 AUD-543—548下游身份/端点历史更正与精确端点依赖预览（零转移）。** [裁决](decisions/A_UH2_AUD543_548_ENDPOINT_DEPENDENCY_PREVIEW.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/DOWNSTREAM_PRODUCT_AUDIT.md) · [下游审计v2](science/Q-GAP13-5_UH2_CONTINUOUS/downstream_product_consumption_audit.json) · [MAP](PROJECT_MAP.md)。接受543-548；计数24/24一致19调用分离；fixed accepted actor0 addr0读(0,12)=1指令arg写15=2、actor2 addr48读目标重写1、三accepted、清9/12、端点字段12 base/history均1；字段改endpoint_base_history_difference(INPUT/AGE/GATE可改变差异)；端点词连续[2,1,2,2]/fixed窗4[2,1,2,0] op7不支持；普查按创建记录跟踪含accepted/activation/delta/offered，范围四归档候选。精确端点prepare-only预览：连续端点delta[0,12]三offered依赖C0三合格冲突表[2,1,2,2]结果2提交[0,12]=2/[0,11]=2均同值changed=[]清[0,12]compare45/comp8/40717；fixed端点delta[0,15]仅actor0合格写[0,15]=2同值changed=[]清[0,15]compare45/comp0/40709。产品有依赖但仅同值/自记账无生产性新内容/关系；不自动延长链/不建候选预算/不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。
 
 

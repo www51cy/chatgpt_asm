@@ -10,7 +10,7 @@
    "boundary": "Does not forbid adding fields/capacity in a future versioned candidate, or sharing tables; those would be different legal/design changes requiring separate prereg/admission.",
    "grade": "BOUNDED_IMPOSSIBILITY_WITHIN_FROZEN_STATE",
    "id": "BI-1-independent-per-field-tables-exceed-native-capacity",
-   "statement": "Within unchanged canonical 3x102 state (276 material cells total), independent per-field tables need 828 cells (3 entries/field) or 1104 cells (4 entries/field), exceeding capacity by 552 or 828 cells. Preserving all existing content/rule cells and adding no fields makes independent per-field tables impossible."
+   "statement": "Within unchanged canonical 3x102 state (276 material trits total), independent per-field tables alone need 828 table entries (3/field) or 1104 (4/field), exceeding existing material capacity by 552 or 828. If all 276 original content trits are preserved in addition, additive total is 1104 or 1380. This is a table-only deficit distinction; shared/constrained/generated/extra-capacity structures are not generally impossible."
   },
   {
    "boundary": "Alignment is native to current frozen derive/law; a future candidate could define different windows, but then it changes native rule-window structure and must be preregistered.",
@@ -31,6 +31,12 @@
    "statement": "Same conflict {0,1} yields archived result 1 and 2 in different states, so no state-independent fixed scalar binary law fits these native table commits."
   },
   {
+   "boundary": "Requires explicit native law/prereg/simulation before any acceptance.",
+   "grade": "OPEN_NATIVE_BEHAVIOR",
+   "id": "BI-6-global-shared-table-capacity-only",
+   "statement": "A global shared 3- or 4-cell table fits raw material capacity, but capacity alone does not prove legality, multi-field conflict behavior, history interaction or resource accounting; archives do not exercise simultaneous different-field conflicts, and if located in slot0 content region wide input can modify it."
+  },
+  {
    "boundary": "No native history erasure/compression authorized; remaining history coordinates stay explicit.",
    "grade": "OPEN_NATIVE",
    "id": "BI-5-delta-only-compression-not-proven-native",
@@ -44,9 +50,10 @@
    "table_cells_coincide_with_native_windows_and_material_content": true
   },
   "four_cell_independent_per_field_table": {
+   "additive_total_if_276_original_content_tr_s_preserved_in_addition": 1380,
    "cells_required_total": 1104,
-   "deficit_vs_total_material": 828,
-   "possible_without_adding_fields_or_repurposing_content": false
+   "possible_without_adding_fields_or_repurposing_content": false,
+   "table_only_deficit_vs_existing_276_material_cells": 828
   },
   "global_shared_table": {
    "cells_required_3_or_4": [
@@ -62,26 +69,30 @@
   "native_derive_window_range_literal": "range(0,92,4) in relations.derive (23 aligned four-cell windows per slot)",
   "slots": 3,
   "three_cell_table": {
+   "additive_total_if_276_original_content_tr_s_preserved_in_addition": 1104,
    "aligned_3_partition_remainder": 2,
    "aligns_with_native_4cell_windows": false,
-   "independent_per_field_3cell_cells_required_total": 828,
-   "independent_per_field_3cell_deficit_vs_total_material": 552,
+   "independent_per_field_3cell_table_cells_required_total": 828,
    "independent_per_field_with_all_content_preserved_possible_in_frozen_capacity": false,
-   "reuse_first3_of_native4_window": "capacity fits and pairs match, but fourth triple entry unavailable; needs triple fallback/derived rule; native window coincidence partial"
+   "reuse_first3_of_native4_window": "capacity fits and pairs match, but fourth triple entry unavailable; needs triple fallback/derived rule; native window coincidence partial",
+   "table_only_deficit_vs_existing_276_material_cells": 552
   },
   "total_material_cells": 276
  },
  "frozen_source_sha256": {
   "relations.py": "431f3f6e51f93496fbaab65633b286a5345ba695ee580feb408c70097df24eeb",
   "state.py": "aa20dec2b941997ad3fd67b4aa14b88fe9a32c3e08f2a459c3900dd8a221e1c9",
+  "transition.py": "fde052e5802c4b6ae91d1b385fe8557b4ab693182412fafac5348d9cd0f28a05",
   "unified_basis_v1.py": "6d29d53d905734f4f379a0689808b459194c6fc67f24e670eddce5088fb8d63c"
  },
  "native_window_alignment": {
-  "derive_range_literal": "range(0,92,4)",
-  "literal_present_in_relations_py": true,
-  "note": "UB1 table window base=4*((f-M)//4) coincides with native material relation words and native four-cell alignment."
+  "derive_semantics_note": "relations.derive validates k in range(0,92,4); it does not itself scan all windows.",
+  "derive_validation_literal_present": true,
+  "prepare_scan_expression_present": true,
+  "prepare_scan_semantics": "transition.prepare selects windows=range(48 if profile=='compat' else 0,92,4): 11 compat or 23 unified windows per active slot; 69 is unified maximum across 3 active slots, not always actual scan.",
+  "ub1_lookup_note": "UB1 table base=4*((f-M)//4) aligns with this four-cell window grid."
  },
- "schema": "u1r-uh2-native-combination-structure-comparison-v1",
+ "schema": "u1r-uh2-native-combination-structure-comparison-v2-aud453-457",
  "sources": {
   "ub1_16": {
    "path": "artifacts/U1_R_UNIFIED/unified_basis_v1/validation_16_result.json",
@@ -109,6 +120,54 @@
   "C": 3,
   "GRANT": 53248,
   "M": 9
+ },
+ "strict_archive_accounting": {
+  "all_expected_match": true,
+  "expected_counts": {
+   "ub1_16": {
+    "candidate_calls": 8,
+    "composition_commits": 5
+   },
+   "uh2_continuous8": {
+    "candidate_calls": 4,
+    "composition_commits": 1
+   },
+   "uh2_fixed8": {
+    "candidate_calls": 4,
+    "composition_commits": 1
+   },
+   "uh2_widechar6": {
+    "candidate_calls": 3,
+    "composition_commits": 0
+   }
+  },
+  "missing_arms_silently_skipped": false,
+  "missing_cost_defaulted_to_zero": false,
+  "observed_counts": {
+   "ub1_16": {
+    "candidate_calls": 8,
+    "composition_commits": 5
+   },
+   "uh2_continuous8": {
+    "candidate_calls": 4,
+    "composition_commits": 1
+   },
+   "uh2_fixed8": {
+    "candidate_calls": 4,
+    "composition_commits": 1
+   },
+   "uh2_widechar6": {
+    "candidate_calls": 3,
+    "composition_commits": 0
+   }
+  },
+  "strict_fields_required": [
+   "status",
+   "charged_cost",
+   "composition_cost_requested",
+   "composition_cost_charged",
+   "pre_rel"
+  ]
  },
  "verified_native_table_commits": {
   "all_results_match": true,
@@ -398,6 +457,7 @@
     "material_delta_cell_count": 22
    }
   },
+  "delta_semantics_note": "Actual candidate delta is history-relative pre-relation difference, not isolated INPUT effect; static pure input maps, actual delta and retained history are distinct. Zero composition commits in these widechar runs does not establish functional table use.",
   "static_tokens": {
    "A": {
     "aligned_4cell_windows_touched": 10,

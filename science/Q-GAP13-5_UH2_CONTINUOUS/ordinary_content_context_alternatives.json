@@ -1,0 +1,409 @@
+{
+ "alternatives": {
+  "C0_fixed_field_aligned_window": {
+   "boundary": "Current UB1/UH2 law; reproduces all 7 archived table commits; wide input/ordinary writes to any window change its content.",
+   "context_rule": "window base=4*((f-M)//4) for target material field f; per-field fixed.",
+   "extra_state_cells": 0,
+   "host_selector": "field-derived base and fixed TABLE_INDEX",
+   "read_cells_per_conflict": 4,
+   "status_on_archive": {
+    "entries": [
+     {
+      "event": "S_table_control_slot1",
+      "result": 1,
+      "result_match": true,
+      "table_match": true,
+      "window": [
+       1,
+       2,
+       0,
+       0
+      ],
+      "window_base": 0
+     },
+     {
+      "event": "S_table_new_value",
+      "result": 2,
+      "result_match": true,
+      "table_match": true,
+      "window": [
+       2,
+       0,
+       0,
+       0
+      ],
+      "window_base": 0
+     },
+     {
+      "event": "S_table_set02_index1",
+      "result": 1,
+      "result_match": true,
+      "table_match": true,
+      "window": [
+       0,
+       1,
+       0,
+       0
+      ],
+      "window_base": 4
+     },
+     {
+      "event": "S_table_update_chain",
+      "result": 1,
+      "result_match": true,
+      "table_match": true,
+      "window": [
+       1,
+       0,
+       0,
+       0
+      ],
+      "window_base": 0
+     },
+     {
+      "event": "S_table_update_chain",
+      "result": 2,
+      "result_match": true,
+      "table_match": true,
+      "window": [
+       2,
+       1,
+       0,
+       0
+      ],
+      "window_base": 0
+     },
+     {
+      "event": "S_uh2_table_history_trigger",
+      "result": 2,
+      "result_match": true,
+      "table_match": true,
+      "window": [
+       2,
+       1,
+       0,
+       0
+      ],
+      "window_base": 0
+     },
+     {
+      "event": "S_endogenous_cond_chain",
+      "result": 2,
+      "result_match": true,
+      "table_match": true,
+      "window": [
+       2,
+       1,
+       2,
+       0
+      ],
+      "window_base": 0
+     }
+    ],
+    "result_matches": 7,
+    "table_word_matches": 7
+   },
+   "table_cells_possible_per_slot": 92
+  },
+  "C1_three_cell_content_address": {
+   "boundary": "No ordered triple in same slot reproduces the 7 archived results/table words; fails this family on inherited archive witnesses. Other slots/formulas not exhaustively searched.",
+   "context_rule": "read three ordinary material cells, base-3 code mod 23 selects aligned four-cell window independent of target field.",
+   "extra_state_cells": "3 selector reads (+4 table reads) per conflict if charged; uses existing cells",
+   "host_selector": "fixed base-3 address formula; no host per-case formula needed",
+   "read_cells_per_conflict": 7,
+   "status_on_archive": {
+    "max_result_matches_any_triple": 6,
+    "named_schemes": {
+     "first3_cells": {
+      "result_matches": 4,
+      "table_word_matches": 3
+     },
+     "last3_cells": {
+      "result_matches": 1,
+      "table_word_matches": 1
+     },
+     "mid3_cells": {
+      "result_matches": 5,
+      "table_word_matches": 5
+     },
+     "native_addr5_material_first5": {
+      "result_matches": 1,
+      "table_word_matches": 1
+     }
+    },
+    "ordered_triples_searched": 778688,
+    "scope": "same slot material cells 0..91 (fields9..100), base-3 code mod23 selecting aligned four-cell window; exhaustive on these constraints only.",
+    "triples_matching_all_7_results": 0,
+    "triples_matching_all_7_table_words": 0
+   }
+  },
+  "C2_conflict_value_parity_window": {
+   "boundary": "Matches all 7 archived table words/results because archived conflict fields fall in windows0/1 consistent with parity; archives cannot distinguish C0/C2. Same conflict at a field whose fixed window differs, triple-value entry behavior, legality/HOLE, multi-conflict same snapshot and cost must be preregistered/tested before acceptance.",
+   "context_rule": "window index = TABLE_INDEX[V] % 2; target field no longer selects table window; conflict distinct-value index selects window0/1, entry index unchanged.",
+   "effective_fields_per_slot": [
+    9,
+    11,
+    14,
+    16
+   ],
+   "effective_relative_positions": [
+    0,
+    2,
+    5,
+    7
+   ],
+   "effective_selected_cells_per_slot": 4,
+   "extra_state_cells": 0,
+   "host_selector": "fixed host parity mapping TABLE_INDEX[V]%2; explicitly a fixed host selector, not free ordinary-cell addressing",
+   "read_cells_per_conflict": 4,
+   "status_on_archive": {
+    "entries": [
+     {
+      "event": "S_table_control_slot1",
+      "index": 0,
+      "result": 1,
+      "result_match": true,
+      "same_as_fixed_field_window": true,
+      "selected_window_index": 0,
+      "table_match": true,
+      "window": [
+       1,
+       2,
+       0,
+       0
+      ]
+     },
+     {
+      "event": "S_table_new_value",
+      "index": 0,
+      "result": 2,
+      "result_match": true,
+      "same_as_fixed_field_window": true,
+      "selected_window_index": 0,
+      "table_match": true,
+      "window": [
+       2,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "event": "S_table_set02_index1",
+      "index": 1,
+      "result": 1,
+      "result_match": true,
+      "same_as_fixed_field_window": true,
+      "selected_window_index": 1,
+      "table_match": true,
+      "window": [
+       0,
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "event": "S_table_update_chain",
+      "index": 0,
+      "result": 1,
+      "result_match": true,
+      "same_as_fixed_field_window": true,
+      "selected_window_index": 0,
+      "table_match": true,
+      "window": [
+       1,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "event": "S_table_update_chain",
+      "index": 0,
+      "result": 2,
+      "result_match": true,
+      "same_as_fixed_field_window": true,
+      "selected_window_index": 0,
+      "table_match": true,
+      "window": [
+       2,
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "event": "S_uh2_table_history_trigger",
+      "index": 0,
+      "result": 2,
+      "result_match": true,
+      "same_as_fixed_field_window": true,
+      "selected_window_index": 0,
+      "table_match": true,
+      "window": [
+       2,
+       1,
+       0,
+       0
+      ]
+     },
+     {
+      "event": "S_endogenous_cond_chain",
+      "index": 2,
+      "result": 2,
+      "result_match": true,
+      "same_as_fixed_field_window": true,
+      "selected_window_index": 0,
+      "table_match": true,
+      "window": [
+       2,
+       1,
+       2,
+       0
+      ]
+     }
+    ],
+    "result_matches": 7,
+    "same_as_C0_window_count": 7,
+    "table_word_matches": 7
+   },
+   "table_cells_possible_per_slot": 8,
+   "widechar_static_effective_cell_overlap": {
+    "A": {
+     "changed_slot0_material_fields": 24,
+     "changes_effective_C2_table_cells": [
+      9,
+      11,
+      16
+     ],
+     "effective_C2_table_cells_changed": 3
+    },
+    "B": {
+     "changed_slot0_material_fields": 28,
+     "changes_effective_C2_table_cells": [
+      11
+     ],
+     "effective_C2_table_cells_changed": 1
+    },
+    "zero": {
+     "changed_slot0_material_fields": 27,
+     "changes_effective_C2_table_cells": [
+      11
+     ],
+     "effective_C2_table_cells_changed": 1
+    },
+    "zhong": {
+     "changed_slot0_material_fields": 26,
+     "changes_effective_C2_table_cells": [
+      11,
+      14
+     ],
+     "effective_C2_table_cells_changed": 2
+    }
+   }
+  }
+ },
+ "archive_commits": {
+  "count": 7,
+  "fields": [
+   10,
+   10,
+   13,
+   10,
+   10,
+   10,
+   12
+  ],
+  "per_archive": {
+   "ub1_16": 5,
+   "uh2_continuous8": 1,
+   "uh2_fixed8": 1
+  },
+  "value_sets": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ]
+  ]
+ },
+ "boundaries": [
+  "Zero machine transitions; reads committed archives and static frozen input law only.",
+  "C2 is a concrete mathematical alternative respecting archive witnesses and reduced table footprint, but has a fixed host parity selector and is untested beyond 7 pair-conflict commits.",
+  "No common Phi, natural formation, recursive accumulation, candidate source/build, budget, replay or frozen change; new experiment requires prereg + independent D admission + user authorization."
+ ],
+ "inherited_witnesses": {
+  "discriminating_native_scene_not_in_archive": "A pair {0,1} (index0 -> C2 window0) conflict at a material field whose fixed aligned window is not 0; C0 and C2 would read different tables. Archived fields are only 10(win0), 12(win0), 13(win1), all consistent with parity.",
+  "negative_history_and_widechar": "C2 alters only the post-eligibility composition table lookup; history/activation rules unchanged. Actual widechar composition commits=0, so static overlap of 4 effective cells with input changes is a mathematical coupling, not observed functional use.",
+  "positive_7_table_commits": {
+   "C0_table_result": [
+    7,
+    7
+   ],
+   "C1_best_triple_result_exhaustive": [
+    0,
+    0
+   ],
+   "C2_table_result": [
+    7,
+    7
+   ]
+  }
+ },
+ "resource_legality": {
+  "C0_reads": 4,
+  "C1_reads_if_charged": 7,
+  "C2_effective_cells_per_slot": 4,
+  "C2_reads": 4,
+  "C2_table_footprint_cells_total": 24,
+  "C2_table_windows_used": 2,
+  "M": 9,
+  "material_fields": "9..100",
+  "note": "No new cost law is claimed; composition cost 8 recorded for archived pair conflicts is C0 native charge. Any C1/C2 implementation must preregister explicit reads/cost/rejection/legality; HOLE/nonternary table entries invalid.",
+  "per_slot_windows": 23
+ },
+ "schema": "u1r-uh2-ordinary-content-context-alternatives-v1",
+ "sources": {
+  "ub1_16": {
+   "path": "artifacts/U1_R_UNIFIED/unified_basis_v1/validation_16_result.json",
+   "sha256": "c1ddb0a4e77f6b2051efbbb5745e46f6e1866759280ed35042416923a30359bf"
+  },
+  "uh2_continuous8": {
+   "path": "artifacts/U1_R_UNIFIED/unified_history_v2/continuous_validation_8_result.json",
+   "sha256": "a77fab973f0756eb2f4dac41fb09b7d18a5e9d69260bf55f11c7f939148ac4e9"
+  },
+  "uh2_fixed8": {
+   "path": "artifacts/U1_R_UNIFIED/unified_history_v2/validation_8_result.json",
+   "sha256": "837a4ef760865cd6a9385e01a1e8b3efc3dbbf5cfd6e586fa0457758e0e58381"
+  },
+  "widechar_synthesis": {
+   "path": "science/Q-GAP13-5_UH2_CONTINUOUS/widechar_content_synthesis.json",
+   "sha256": "f50f30c4fcfc4ae4ce0ff74ad6eab5648e5f07d8970a08108806c960c4517f9e"
+  }
+ },
+ "zero_machine_transitions": true
+}

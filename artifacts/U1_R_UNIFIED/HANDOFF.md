@@ -606,3 +606,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-24 A · Q-GAP13-5 AUD-447—452更正与原生组合结构比较（零转移）
 
 [裁决](../../decisions/A_UH2_AUD447_452_NATIVE_COMBINATION_BOUNDED_IMPOSSIBILITY.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/BEHAVIORAL_EQUIVALENCE_AUDIT.md)、[原生比较结果](../../science/Q-GAP13-5_UH2_CONTINUOUS/native_combination_structure_comparison.json)、[行为模型v2](../../science/Q-GAP13-5_UH2_CONTINUOUS/behavioral_equivalence_history_model.json)、[MAP](../../PROJECT_MAP.md)。接受447-452；归档AUD450 delta-only压缩反例；原生pre_rel重算7/7表提交一致(费8总56)；有界不可能：冻结276材料格内独立逐格3/4表需828/1104不可能，3格不对齐原生4格窗且缺三异值，当前4格窗共享载体复现7/7，全局共享容量可行但多冲突OPEN；历史压缩原生未证；不建新候选/预算/不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。
+
+
+## 2026-12-25 A · Q-GAP13-5 AUD-453—458更正与普通内容定组合上下文比较（零转移）
+
+[裁决](../../decisions/A_UH2_AUD453_458_NATIVE_SEMANTICS_AND_CONTENT_CONTEXT_ALTERNATIVES.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/NATIVE_COMBINATION_STRUCTURE_AUDIT.md)、[原生比较v2](../../science/Q-GAP13-5_UH2_CONTINUOUS/native_combination_structure_comparison.json)、[内容上下文备选](../../science/Q-GAP13-5_UH2_CONTINUOUS/ordinary_content_context_alternatives.json)、[MAP](../../PROJECT_MAP.md)。接受453-458；更正derive验证/transition.prepare扫描语义、表专用vs叠加容量、宽字符delta语义、BI编号与严格记账；C0固定窗7/7；C1三格内容地址穷举92^3全0(最高6/7)；C2冲突值索引奇偶窗7/7表字结果、归档与C0不可区分、有效表4格/槽但含固定宿主选择器且未测场景OPEN；不建候选/预算/不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。

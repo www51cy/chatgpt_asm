@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-25 A · Q-GAP13-5 AUD-483—488更正与有限内容组合律FCCL-1推导验证（零转移）。** [裁决](decisions/A_UH2_AUD483_488_COMMON_CONTENT_COMBINATION_LAW.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/ENDPOINT_COMBINATION_ALTERNATIVES_AUDIT.md) · [端点备选v2](science/Q-GAP13-5_UH2_CONTINUOUS/endpoint_combination_alternatives.json) · [FCCL-1结果](science/Q-GAP13-5_UH2_CONTINUOUS/common_content_combination_law.json) · [MAP](PROJECT_MAP.md)。接受483-488；W1加强：7/7场景参与写者同索引项互等且≠结果，单写者同索引全失败(不排联合上下文/资格变化)；min/max为(actor,address)非词序；回溯集合不等替代律；空age_releases不证无AGE变化/局部非全局Q闭合/UB1独立schema；静态解码非干预证据。按AUD488停止任意选择器排除，推导FCCL-1：显式3x102域/材料9-100/276格/对齐4窗/字母+HOLE，Eff=原生读∪actorE∪材料写目标对齐4窗，坐标补丁+同键同值幂等/材料冲突读预表词+非材料非三元整写者拒绝，历史清除/保留，有限费用base+612+Σ(1+|Eff|)+276+Σ(4+2|V|)<=GRANT。验证C0 7/7；W1 0/7且7/7项互等异结果；11/11 UH2调用费用逐项吻合(27352..40717)；坐标装配旧[2,2,0,0]→[0,2,0,1]WRITE arg1；负见证；BI-a..d显式域障碍。FCCL-1为机制形式化非新源码/执行/共同Φ/自然；不建候选预算不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。
+
+
 **2026-12-25 A · Q-GAP13-5 AUD-477—482链索引更正与端点组合备选/有界障碍（零转移）。** [裁决](decisions/A_UH2_AUD477_482_ENDPOINT_COMBINATION_ALTERNATIVES.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/ACTUAL_CAUSAL_CHAIN_AUDIT.md) · [因果链v2](science/Q-GAP13-5_UH2_CONTINUOUS/actual_causal_chain_trace.json) · [端点组合备选](science/Q-GAP13-5_UH2_CONTINUOUS/endpoint_combination_alternatives.json) · [MAP](PROJECT_MAP.md)。接受477-482；修tw[1]索引/槽校验、完整关系签名同址变化、选中表项字段(UB1场9/continuous场11)、严格schema/阶段断言(after==next before、ABSENT token、空age/gate/input)；单格非必要静态解码field9-only WRITE arg0/field12-only UNSUPPORTED/both WRITE arg1非干预。W1写者规则词上下文min/max对7归档结果与表字均0/7(C0 7/7)构成有界障碍；坐标装配实际fixed链旧[2,2,0,0] UNSUPPORTED→两格改[0,2,0,1] WRITE arg1→新offered(0,0)写[0,15]（不同坐标贡献非冲突表）；UH2正链改变字段均在激活真键/reads/cleared且选中表项对应，compare45/comp0或8；UB1独立schema。仅有限两拍/7表提交，不证共同Φ/递归/自然/单格必要；不建候选预算不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。
 
 

@@ -1,0 +1,399 @@
+{
+ "bounded_impossibility_statements": [
+  {
+   "domain": "canonical 3x102 material 276 cells",
+   "id": "BI-a",
+   "statement": "Independent per-field arbitrary table entries need 828/1104 cells vs 276; impossible without extra/repurposed capacity. Shared/constrained/generated structures not excluded."
+  },
+  {
+   "domain": "same-key material conflict resolution on archived 7 scenes",
+   "id": "BI-b",
+   "statement": "No state-independent fixed scalar law and no single participating writer's same-index word entry can match all archived results."
+  },
+  {
+   "domain": "pre-eligibility dependency closure for parity/post-eligibility context",
+   "id": "BI-c",
+   "statement": "Three-writer parity schema has no fixed point (cycle 3<->7); any law whose selected context changes eligibility without pre-eligibility resolution is not a total deterministic transition."
+  },
+  {
+   "domain": "abstract delta-only history compression",
+   "id": "BI-d",
+   "statement": "Equal delta coordinate sets can yield different future behavior under later reads; raw delta-set compression is invalid absent congruence proof."
+  }
+ ],
+ "derivation_from_constraints": [
+  "Disjoint-coordinate contributions are forced to be coordinate patch for commutative idempotent revision (no context needed); realized by rule-word assembly.",
+  "Same-key distinct-value resolution cannot be state-independent fixed scalar: archived same conflict {0,1} yields result 1 and 2 in different pre_rel states (7 snapshots).",
+  "Same-key single-writer context is excluded on archived snapshots: in all 7 scenes all participating writer entries are equal and differ from archived result; any single-writer same-index selection fails.",
+  "Any context selection depending on post-eligibility value sets with cells affecting eligibility induces nonmonotone circularity (abstract three-writer cycle 3<->7; no fixed point); context must be pre-eligibility ordinary content (aligned target window in FCCL-1).",
+  "Dependency closure forces all context cells into effective reads, activation, committed clear and compare cost; verified on all 11 UH2 candidate calls and actual positive chains.",
+  "History compression requires observation/input-relative behavioral congruence; delta-only compression has abstract counterexample; FCCL-1 keeps explicit retained history.",
+  "Within frozen 276 material cells, independent per-field tables are capacity-impossible (828/1104 table entries); shared aligned context tiles 92=23*4 without extra cells."
+ ],
+ "explicit_domain": {
+  "absence_symbol": 3,
+  "alphabet": [
+   0,
+   1,
+   2
+  ],
+  "cost": {
+   "base_cost": "native finite base work",
+   "budget": 53248,
+   "compare_cost": "sum over offered relations of 1+|effective_reads(r)|",
+   "composition_cost": "sum over committed material conflicts of 4+2*|distinct_values|",
+   "condition": "charged cost <= GRANT; otherwise CREDIT_REJECT envelope",
+   "history_fixed_cost": 612,
+   "latent_retention_cost": 276
+  },
+  "finite_state_upper_bound": "at most 4^(2*C*(BORN+1)) pairs (before legality filtering); relation words 3^4*C*23 finite",
+  "positions": {
+   "aligned_windows_per_slot": 23,
+   "fields_per_slot": 102,
+   "material_count_per_slot": 92,
+   "material_fields": [
+    9,
+    100
+   ],
+   "slots": 3,
+   "total_material": 276
+  },
+  "relations": "derived offered relations have finite actor,address,word,reads,writes; eligibility uses effective reads and history delta",
+  "state": "(base rows, history rows) finite; base/history each 2*C*(BORN+1) finite-symbol entries; legal subset further restricted by state.legal"
+ },
+ "inherited_witness_verification": {
+  "C0_archived_table_commits": {
+   "count": 7,
+   "rows": [
+    {
+     "archive": "ub1_16",
+     "event": "S_table_control_slot1",
+     "field": [
+      0,
+      10
+     ],
+     "result_matches": true,
+     "word_matches": true
+    },
+    {
+     "archive": "ub1_16",
+     "event": "S_table_new_value",
+     "field": [
+      0,
+      10
+     ],
+     "result_matches": true,
+     "word_matches": true
+    },
+    {
+     "archive": "ub1_16",
+     "event": "S_table_set02_index1",
+     "field": [
+      0,
+      13
+     ],
+     "result_matches": true,
+     "word_matches": true
+    },
+    {
+     "archive": "ub1_16",
+     "event": "S_table_update_chain",
+     "field": [
+      0,
+      10
+     ],
+     "result_matches": true,
+     "word_matches": true
+    },
+    {
+     "archive": "ub1_16",
+     "event": "S_table_update_chain",
+     "field": [
+      0,
+      10
+     ],
+     "result_matches": true,
+     "word_matches": true
+    },
+    {
+     "archive": "uh2_fixed8",
+     "event": "S_uh2_table_history_trigger",
+     "field": [
+      0,
+      10
+     ],
+     "result_matches": true,
+     "word_matches": true
+    },
+    {
+     "archive": "uh2_continuous8",
+     "event": "S_endogenous_cond_chain",
+     "field": [
+      0,
+      12
+     ],
+     "result_matches": true,
+     "word_matches": true
+    }
+   ],
+   "word_and_result_matches": 7
+  },
+  "W1_stronger_single_writer_obstruction": {
+   "all_writer_entries_equal_and_differ_result": 7,
+   "rows": [
+    {
+     "all_differ_from_result": true,
+     "all_entries_equal": true,
+     "entry_count": 2,
+     "event": "S_table_control_slot1"
+    },
+    {
+     "all_differ_from_result": true,
+     "all_entries_equal": true,
+     "entry_count": 2,
+     "event": "S_table_new_value"
+    },
+    {
+     "all_differ_from_result": true,
+     "all_entries_equal": true,
+     "entry_count": 2,
+     "event": "S_table_set02_index1"
+    },
+    {
+     "all_differ_from_result": true,
+     "all_entries_equal": true,
+     "entry_count": 2,
+     "event": "S_table_update_chain"
+    },
+    {
+     "all_differ_from_result": true,
+     "all_entries_equal": true,
+     "entry_count": 2,
+     "event": "S_table_update_chain"
+    },
+    {
+     "all_differ_from_result": true,
+     "all_entries_equal": true,
+     "entry_count": 2,
+     "event": "S_uh2_table_history_trigger"
+    },
+    {
+     "all_differ_from_result": true,
+     "all_entries_equal": true,
+     "entry_count": 2,
+     "event": "S_endogenous_cond_chain"
+    }
+   ],
+   "scenes": 7
+  },
+  "coordinate_word_assembly_actual": {
+   "actual_archived_both_changes": true,
+   "new_decode": {
+    "arg": 1,
+    "kind": "WRITE",
+    "op": 2,
+    "word": [
+     0,
+     2,
+     0,
+     1
+    ]
+   },
+   "old_decode": {
+    "arg": 0,
+    "kind": "UNSUPPORTED",
+    "op": 8,
+    "word": [
+     2,
+     2,
+     0,
+     0
+    ]
+   }
+  },
+  "finite_cost_formula_on_uh2_calls": {
+   "all_match": true,
+   "calls": 11,
+   "rows": [
+    {
+     "archive": "uh2_fixed8",
+     "charged": 27352,
+     "compare_formula": 0,
+     "compare_recorded": 0,
+     "composition_formula": 0,
+     "composition_recorded": 0,
+     "event": "S_uh2_latent_retain",
+     "ok": true,
+     "total_formula": 27352
+    },
+    {
+     "archive": "uh2_fixed8",
+     "charged": 40696,
+     "compare_formula": 32,
+     "compare_recorded": 32,
+     "composition_formula": 0,
+     "composition_recorded": 0,
+     "event": "S_uh2_rule_chain",
+     "ok": true,
+     "total_formula": 40696
+    },
+    {
+     "archive": "uh2_fixed8",
+     "charged": 40709,
+     "compare_formula": 45,
+     "compare_recorded": 45,
+     "composition_formula": 0,
+     "composition_recorded": 0,
+     "event": "S_uh2_rule_chain",
+     "ok": true,
+     "total_formula": 40709
+    },
+    {
+     "archive": "uh2_fixed8",
+     "charged": 40704,
+     "compare_formula": 32,
+     "compare_recorded": 32,
+     "composition_formula": 8,
+     "composition_recorded": 8,
+     "event": "S_uh2_table_history_trigger",
+     "ok": true,
+     "total_formula": 40704
+    },
+    {
+     "archive": "uh2_continuous8",
+     "charged": 40709,
+     "compare_formula": 45,
+     "compare_recorded": 45,
+     "composition_formula": 0,
+     "composition_recorded": 0,
+     "event": "S_endogenous_cond_chain",
+     "ok": true,
+     "total_formula": 40709
+    },
+    {
+     "archive": "uh2_continuous8",
+     "charged": 40717,
+     "compare_formula": 45,
+     "compare_recorded": 45,
+     "composition_formula": 8,
+     "composition_recorded": 8,
+     "event": "S_endogenous_cond_chain",
+     "ok": true,
+     "total_formula": 40717
+    },
+    {
+     "archive": "uh2_continuous8",
+     "charged": 40709,
+     "compare_formula": 45,
+     "compare_recorded": 45,
+     "composition_formula": 0,
+     "composition_recorded": 0,
+     "event": "S_endogenous_no_table_write",
+     "ok": true,
+     "total_formula": 40709
+    },
+    {
+     "archive": "uh2_continuous8",
+     "charged": 40709,
+     "compare_formula": 45,
+     "compare_recorded": 45,
+     "composition_formula": 0,
+     "composition_recorded": 0,
+     "event": "S_endogenous_no_table_write",
+     "ok": true,
+     "total_formula": 40709
+    },
+    {
+     "archive": "uh2_widechar6",
+     "charged": 27352,
+     "compare_formula": 0,
+     "compare_recorded": 0,
+     "composition_formula": 0,
+     "composition_recorded": 0,
+     "event": "S_wide_absent_control",
+     "ok": true,
+     "total_formula": 27352
+    },
+    {
+     "archive": "uh2_widechar6",
+     "charged": 29529,
+     "compare_formula": 129,
+     "compare_recorded": 129,
+     "composition_formula": 0,
+     "composition_recorded": 0,
+     "event": "S_wide_ascii_A",
+     "ok": true,
+     "total_formula": 29529
+    },
+    {
+     "archive": "uh2_widechar6",
+     "charged": 29523,
+     "compare_formula": 123,
+     "compare_recorded": 123,
+     "composition_formula": 0,
+     "composition_recorded": 0,
+     "event": "S_wide_unicode_ming",
+     "ok": true,
+     "total_formula": 29523
+    }
+   ]
+  },
+  "negative_witnesses": [
+   "same-value write [0,11]0->0 next delta empty/no activation (immediate two-call only)",
+   "nonmaterial conflict rejection controls",
+   "no three-distinct-value table entry exercised"
+  ]
+ },
+ "law_definition": {
+  "combination_operator": {
+   "distinct_keys": "coordinate-wise partial-map patch union (commutative idempotent on disjoint positions); this is rule-word coordinate assembly too.",
+   "same_key_distinct_values_material": "pre-relation aligned 4-cell context word C(k); idx=TABLE_INDEX[sorted(V)] for |V|=2 or3; result=C(k)[idx] if ternary, else invalid-table rejection of conflicting writers.",
+   "same_key_nonmaterial_or_nonternary": "reject all writers of that key (native conflict rule).",
+   "same_key_same_value": "idempotent single value."
+  },
+  "effective_reads": "Eff(r) = native_reads(r) union {(actor,E)} union aligned4(target) for every material write target (a,f), f in 9..100.",
+  "eligibility": "relation r eligible iff writes(r) nonempty and Eff(r) intersects Delta.",
+  "history_delta": "Delta = {(j,k): history[j][k] != pre_relation_base[j][k]}.",
+  "history_update": "cleared = union Eff(r) cap Delta over committed relations; retained Material delta keys not cleared; new history keeps X with cleared applied and retained old differences; no set compression without congruence proof.",
+  "resource_legality": "all costs finite integer; charged<=GRANT; state.legal rows; invalid table/nonmaterial rejection; no host scalar arithmetic over conflict values.",
+  "rule_word_assembly": "writing distinct coordinates of a 4-cell material word patches the word; next tick native derive decodes assembled word to offered relation (actual fixed S_uh2_rule_chain witness).",
+  "rule_word_decode": "4 trits w at aligned window -> op=3*w0+w1, arg=3*w2+w3; native kind map op0 ALLOC,1 READ,2 WRITE,3 control by arg%3 (NEXT0/SET0/ZERO0),4 SEAL,5 HALT,6 LOAD; 7/8 unsupported."
+ },
+ "law_name": "FCCL-1 finite content-combination law (derived formalization on canonical domain)",
+ "schema": "u1r-uh2-common-content-combination-law-v1",
+ "scope_and_boundaries": [
+  "FCCL-1 is a formal mathematical derivation/formalization on the frozen canonical domain, equivalent to native coordinate patch + UB1/UH2 aligned table composition; it is not new machine source, candidate execution or new empirical capability.",
+  "Derivation conditions and bounded impossibilities are explicit-domain statements, not universal theorems outside the declared finite domain.",
+  "No proof of common Phi, natural formation, recursive accumulation or stage 9b/10; no new budget/replay/frozen change."
+ ],
+ "sources": {
+  "archives": {
+   "ub1_16": {
+    "path": "artifacts/U1_R_UNIFIED/unified_basis_v1/validation_16_result.json",
+    "sha256": "c1ddb0a4e77f6b2051efbbb5745e46f6e1866759280ed35042416923a30359bf"
+   },
+   "uh2_continuous8": {
+    "path": "artifacts/U1_R_UNIFIED/unified_history_v2/continuous_validation_8_result.json",
+    "sha256": "a77fab973f0756eb2f4dac41fb09b7d18a5e9d69260bf55f11c7f939148ac4e9"
+   },
+   "uh2_fixed8": {
+    "path": "artifacts/U1_R_UNIFIED/unified_history_v2/validation_8_result.json",
+    "sha256": "837a4ef760865cd6a9385e01a1e8b3efc3dbbf5cfd6e586fa0457758e0e58381"
+   },
+   "uh2_widechar6": {
+    "path": "artifacts/U1_R_UNIFIED/unified_history_v2/widechar_validation_6_result.json",
+    "sha256": "c60295eb9dca0259b551db91afb7aca5d3cd33e71159835cd3f0f0092956c831"
+   }
+  },
+  "endpoint_json": {
+   "path": "science/Q-GAP13-5_UH2_CONTINUOUS/endpoint_combination_alternatives.json",
+   "sha256": "4e7896aeec8ccf5c0df9561fc6c1d218a257aa357d9deb4a9d5f4d8634333bb2"
+  },
+  "frozen_source": {
+   "combination_v1.py": "6b4306a8b3297bad335e204a4c8f136bee9ee592dd06345f3fd7b542bfcfec18",
+   "state.py": "aa20dec2b941997ad3fd67b4aa14b88fe9a32c3e08f2a459c3900dd8a221e1c9",
+   "transition.py": "fde052e5802c4b6ae91d1b385fe8557b4ab693182412fafac5348d9cd0f28a05"
+  }
+ },
+ "zero_machine_transitions": true
+}

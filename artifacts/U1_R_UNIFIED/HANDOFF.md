@@ -631,3 +631,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-25 A · Q-GAP13-5 AUD-477—482链索引更正与端点组合备选（零转移）
 
 [裁决](../../decisions/A_UH2_AUD477_482_ENDPOINT_COMBINATION_ALTERNATIVES.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/ACTUAL_CAUSAL_CHAIN_AUDIT.md)、[因果链v2](../../science/Q-GAP13-5_UH2_CONTINUOUS/actual_causal_chain_trace.json)、[端点组合备选](../../science/Q-GAP13-5_UH2_CONTINUOUS/endpoint_combination_alternatives.json)、[MAP](../../PROJECT_MAP.md)。接受477-482；修tw[1]/签名/选中表项/严格断言；W1写者规则词0/7 vs C0 7/7有界障碍；坐标装配实际fixed链；依赖/清除/费用闭合；不建候选预算/不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。
+
+
+## 2026-12-25 A · Q-GAP13-5 AUD-483—488更正与FCCL-1共同组合律（零转移）
+
+[裁决](../../decisions/A_UH2_AUD483_488_COMMON_CONTENT_COMBINATION_LAW.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/ENDPOINT_COMBINATION_ALTERNATIVES_AUDIT.md)、[端点备选v2](../../science/Q-GAP13-5_UH2_CONTINUOUS/endpoint_combination_alternatives.json)、[FCCL-1结果](../../science/Q-GAP13-5_UH2_CONTINUOUS/common_content_combination_law.json)、[MAP](../../PROJECT_MAP.md)。接受483-488；W1 7/7写者项互等≠结果加强；推导显式有限定义域FCCL-1并验证C0 7/7、W1 0/7、11/11费用公式、坐标装配、负见证BI-a..d；形式化非新源码/执行/共同Φ/自然；不建候选预算/不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。

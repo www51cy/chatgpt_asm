@@ -112,6 +112,9 @@ def main():
                         "W1_max_word": wmax["word"], "W1_max_result": wmax["entry"],
                         "W1_max_result_match": wmax["entry"] == cc["result"],
                     }
+                    entries = [w["entry"] for w in writers]
+                    row["all_participating_writer_entries_equal"] = (len(set(entries)) == 1)
+                    row["all_participating_writer_entries_differ_from_archived_result"] = all(e != cc["result"] for e in entries)
                     counts["C0"] += int(row["C0_result_match"])
                     counts["W1_min"] += int(row["W1_min_result_match"])
                     counts["W1_max"] += int(row["W1_max_result_match"])
@@ -166,7 +169,7 @@ def main():
                                        "reads": [[list(map(int, k[0])), int(k[1])] for k in rel0["reads"]],
                                        "writes": [[list(map(int, k[0])), int(k[1])] for k in rel0["writes"]]},
         "both_single_change_decodes_match_archived_new_relation": False,
-        "note": "Static decode math only; single-change variants were not machine interventions. Actual archived call0 committed both changes; call1 offered the WRITE arg1 relation at (0,0) writing [0,15]=2.",
+        "note": "Static decode math only, not executed intervention, counterfactual machine evidence or functional necessity. Actual archived call0 committed both changes; call1 offered the WRITE arg1 relation at (0,0) writing [0,15]=2. Coordinate assembly and same-key table composition are distinct existing operations, not one unified law.",
     }
 
     # Dependency/clear/cost closure of actual positive chains.
@@ -228,24 +231,28 @@ def main():
         "alternative_table_word_matches": tableword_counts,
         "conflict_rows": conflict_rows,
         "writer_rule_word_context_obstruction": {
-            "alternative": "W1 uses the lexicographically min or max committed writer's own 4-trit rule word, indexed by conflict value-set index, instead of the target field aligned window.",
+            "alternative": "W1 uses the lexicographic (actor,address) min or max committed writer's own 4-trit rule word, indexed by conflict value-set index, instead of the target field aligned window. Ordering is actor/address, not word order.",
             "archived_result_matches_W1_min": counts["W1_min"],
             "archived_result_matches_W1_max": counts["W1_max"],
             "archived_result_matches_C0": counts["C0"],
-            "bounded_obstruction": "Both fixed writer-rule-word variants match 0/7 archived conflict results; C0 matches 7/7. Writer rule words are program/control words, not the target material context table in these archived scenes; W1 is excluded on inherited actual witnesses.",
-            "scope": "Seven archived material-table commits only; does not exclude other content-selected rules without preregistration.",
+            "scenes_all_participating_writer_entries_equal": sum(1 for r in conflict_rows if r["all_participating_writer_entries_equal"]),
+            "scenes_all_part_writer_entries_differ_from_result": sum(1 for r in conflict_rows if r["all_participating_writer_entries_differ_from_archived_result"]),
+            "stronger_bounded_result": "In all 7 scenes every participating writer's entry equals every other participating writer's entry and differs from the archived result, so any single-writer selection using that same index fails all seven fixed snapshots.",
+            "not_excluded": "Does not exclude joint multi-writer context rules or rules whose eligibility/participant set differs under an alternative law; retrospective committed_participating is post-selection and cannot be assumed identical under a changed law.",
+            "closure_open": "Dependency/activation/clear/resource closure for any joint context alternative remains open.",
+            "scope": "Seven archived pre_rel snapshots and fixed-eligibility table commits only; no future endpoint transition or full candidate constructed.",
         },
         "coordinate_word_assembly_alternative": assembly,
         "dependency_clear_cost_closure_of_positive_chains": dep_chains,
         "conclusions": [
             "Actual archived endpoints support two distinct ordinary-content combination modes: coordinate-wise word assembly (two different material cells in the rule-word window combine to change decoded relation) and same-key material table composition (target-aligned window table).",
             "Concrete writer-rule-word context W1 is bounded-obstructed on inherited actual witnesses (0/7 results for min and max; C0 7/7).",
-            "The actual positive UH2 chains show changed fields in next activation true keys, next latent_cleared (UH2 schema; UB1 uses separate history schema), offered reads, and selected composition entry where applicable; UB1 chain similarly shows activation/offered reads/selected entry but separate schema. Phase checks confirm after==next before, ABSENT tokens, empty age/gate and input_changes.",
+            "The actual positive UH2 chains show changed fields in next activation true keys, next latent_cleared (UH2 schema; UB1 uses separate history schema), offered reads, and selected composition entry where applicable; UB1 chain similarly shows activation/offered reads/selected entry but separate schema. Phase checks confirm after==next before, ABSENT tokens, empty age/gate and input_changes. Empty age_releases is not proof of no AGE state change, and local chain accounting is not global Q/resource closure.",
             "No necessity of each single word cell is proven by machine intervention: field9-only decodes WRITE arg0, field12-only unsupported, both give archived WRITE arg1; static decode only.",
             "No new candidate/budget/run/replay; not common Phi, recursion or natural formation; GAP13 OPEN, 9b/10 not passed.",
         ],
         "boundaries": [
-            "Zero machine transitions; read-only committed archive analysis.",
+            "Zero machine transitions; read-only committed archive analysis using pre_rel snapshots, not future endpoint transitions.",
             "Coordinate single-change decodes are mathematical, not executed interventions.",
             "Seven conflict commits and four two-call chains are finite archived evidence; other states/laws/reachability untested.",
         ],

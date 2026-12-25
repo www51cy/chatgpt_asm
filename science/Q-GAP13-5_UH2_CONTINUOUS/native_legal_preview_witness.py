@@ -76,11 +76,18 @@ def main():
     direct_match = (tuple(direct_rels) == tuple(rels))
     assert direct_match
     offered_native = []
+    offered_with_word_kind = []
     for r in rels:
-        offered_native.append({
+        rec = {
             "actor": int(r.actor), "address": int(r.address),
             "reads": [[list(map(int, k[0])), int(k[1])] for k in r.reads],
             "writes": [[list(map(int, k[0])), int(k[1])] for k in r.writes],
+        }
+        offered_native.append(rec)
+        offered_with_word_kind.append({
+            "actor": int(r.actor), "address": int(r.address), "kind": r.kind,
+            "word": [int(v) for v in r.word],
+            "reads": rec["reads"], "writes": rec["writes"],
         })
     target_rels = [r for r in offered_native if any(w[0] == [1, 18] for w in r["writes"])]
     assert len(target_rels) == 2
@@ -102,6 +109,8 @@ def main():
                 material_write_keys.add((k[0], k[1]))
     assert out_c0["selector_work_units_uncharged"] == 0
     assert out_p["selector_work_units_uncharged"] == total_write_entries
+    assert out_c0["total_offered_write_inspections_uncharged"] == total_write_entries
+    assert out_p["total_offered_write_inspections_uncharged"] == total_write_entries
     assert out_p["rejection_rounds"] == 0 and out_c0["rejection_rounds"] == 0
     result = {
         "schema": "u1r-uh2-native-legal-preview-witness-v1",
@@ -127,10 +136,16 @@ def main():
                 "releases": [list(x) for x in releases],
                 "gates": [list(x) for x in gates],
                 "base_cost": int(base_cost),
+                "initial_rows": [list(r) for r in rows],
+                "initial_rows_sha256": hashlib.sha256(json.dumps([list(r) for r in rows], separators=(",", ":")).encode()).hexdigest(),
                 "pre_rel_rows": [list(r) for r in X],
                 "history_rows": history,
                 "after_input_rows": [list(r) for r in after_input],
                 "offered_full": offered_native,
+                "offered_with_word_kind": offered_with_word_kind,
+                "primitive_successor_C0": {"rows_out": out_c0.get("rows_out"), "history_out": out_c0.get("history_out")},
+                "primitive_successor_P": {"rows_out": out_p.get("rows_out"), "history_out": out_p.get("history_out")},
+                "native_step_successor": None,
                 "pre_rel_sha256": hashlib.sha256(json.dumps([list(r) for r in X], separators=(",", ":")).encode()).hexdigest(),
                 "history_sha256": hashlib.sha256(json.dumps(history, separators=(",", ":")).encode()).hexdigest(),
                 "offered_sha256": hashlib.sha256(json.dumps(offered_native, separators=(",", ":"), sort_keys=True).encode()).hexdigest(),
@@ -141,8 +156,11 @@ def main():
                 "distinct_material_write_keys": len(material_write_keys),
                 "selector_work_units_C0": out_c0["selector_work_units_uncharged"],
                 "selector_work_units_P_one_pass": out_p["selector_work_units_uncharged"],
+                "total_offered_write_inspections_C0": out_c0["total_offered_write_inspections_uncharged"],
+                "total_offered_write_inspections_P": out_p["total_offered_write_inspections_uncharged"],
                 "naive_per_key_scan_inspections_one_pass": total_write_entries * len(material_write_keys),
                 "naive_per_key_scan_inspections_two_passes": 2 * total_write_entries * len(material_write_keys),
+                "aggregation_inspection_reduction_factor_vs_naive_two_pass": (2 * total_write_entries * len(material_write_keys)) / total_write_entries,
                 "selector_work_charged": False,
                 "rejection_rounds_C0": out_c0["rejection_rounds"],
                 "rejection_rounds_P": out_p["rejection_rounds"],
@@ -150,7 +168,7 @@ def main():
                 "compare_cost_P": out_p.get("compare_cost"),
                 "composition_cost_C0": out_c0.get("composition_cost"),
                 "composition_cost_P": out_p.get("composition_cost"),
-                "note": "Selector work is one-pass count of all offered write entries inspected (4328), uncharged; not converted to credit units; full resource closure not shown.",
+                "note": "C0 selector0 plus common traversal4328; P one-pass aggregation4328 including material-key collection; total inspections both4328; uncharged; 805008/4328=186 reduction applies only to counted aggregation inspections vs naive two-pass per-key scans, not total runtime; not converted to credit units; full resource closure not shown.",
             },
             "note": "Legal frozen World/HistoryWorld constructed for preview; state.legal and HistoryWorld validated; transition.prepare called once; direct relations.derive recomputation matches; no step/advance/evolve.",
         },
@@ -163,7 +181,7 @@ def main():
         },
         "discrimination": "Native legal derive preview offers two relations writing [1,18] values0/1; C0 reads target window2 (no delta) -> no eligible/commit; P selects window0 from pre-eligibility offered values{0,1} index0 parity0, includes delta [1,9] -> both eligible, conflict lookup window0 entry0=2 -> commits [1,18]=2 and clears [1,9].",
         "boundaries": [
-            "Zero machine transitions; prepare-only preview on a constructed legal state, not an actual step or natural history; full prepare ledger archived; direct derive recomputation matches prepare.",
+            "Zero machine transitions; prepare-only preview on a constructed legal state, not an actual step or natural history; full prepare ledger archived including initial rows, offered word/kind, primitive successors; direct derive recomputation uses same implementation, not independent native refinement; no native step successor.",
             "Constructed state is legal under state.legal/HistoryWorld but not shown reachable from archived seeds; P is fixed parity selector, not endogenous content formation.",
             "No new budget/replay/frozen change; native execution of P would require new prereg + independent D admission + user authorization.",
         ],

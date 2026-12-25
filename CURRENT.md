@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-25 A · Q-GAP13-5 AUD-525—530 ECP-1工作量/因果负控与原生账本补全（零转移）。** [裁决](decisions/A_UH2_AUD525_530_ECP1_WORK_ACCOUNTING_AND_CAUSAL_CONTROL.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/ECP1_V4_NATIVE_LEDGER_AUDIT.md) · [ECP-1 v5](science/Q-GAP13-5_UH2_CONTINUOUS/executable_common_primitive.json) · [原生预览账本v2](science/Q-GAP13-5_UH2_CONTINUOUS/native_legal_preview_witness.json) · [MAP](PROJECT_MAP.md)。接受525-530；selector helper与原语路径10/10等价；工作量C0 selector0+公共遍历4328总4328，P一次聚合4328含材料键收集总4328，naive两遍805008/4328=186仅聚合检查减少非总运行时间，未计费未换算credit；新增ineligible offered写者因果负控(无C值{0,1}窗0结果1 vs 含不合格C值2→{0,1,2}窗1结果2，C仍不合格，属P声明语义非缺陷/内生)；原生账本补initial_rows/offered word-kind/原语后继/native_step_successor=null，直接derive同实现非独立native精化。裁决P仅保留判别工程控制不晋升共同律；下一步推导内容控制上下文及完整read/formation/consumption闭合或有界障碍；不建候选预算不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。
+
+
 **2026-12-25 A · Q-GAP13-5 AUD-519—524 ECP-1选择器计数/闭包口径与原生预览完整账本（零转移）。** [裁决](decisions/A_UH2_AUD519_524_ECP1_SELECTOR_ACCOUNTING_AND_FULL_PREVIEW_LEDGER.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/ECP1_V3_NATIVE_PREVIEW_AUDIT.md) · [ECP-1 v4](science/Q-GAP13-5_UH2_CONTINUOUS/executable_common_primitive.json) · [原生预览账本](science/Q-GAP13-5_UH2_CONTINUOUS/native_legal_preview_witness.json) · [MAP](PROJECT_MAP.md)。接受519-524；闭包穷举补144提交/112无提交/208一轮/48两轮/0非法，明确同时最大移除非最大可行子集(两互斥单写者均移除)；selector测试改目标窗2字段18精确4/6；selector工作改一次遍历全部offered写条目计数(P=4328/C0=0，材料3866/93键，naive一遍402504两遍805008)，未计费未换算credit；原生预览补完整prepare账本(pre_rel/history/after_input/44 offered/各SHA)、直接relations.derive重算一致、slot0_child_handle标签、实际selector/rejection/compare4691/4693/comp0/8；仍prepare零转移非step/可达。P固定奇偶非内生；坐标范围闭合非完整Q/epoch/rollback；历史512不变量非全矩阵；不建候选预算不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。
 
 

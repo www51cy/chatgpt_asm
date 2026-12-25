@@ -29,3 +29,10 @@
 
 - 接受AUD-519—524；ECP-1 v4与原生预览账本为受限可执行数学原语/零转移预览证据，不是原生候选/执行/共同Φ/native精化；不建UH-3/新候选源码、不申请或消耗预算、不重跑、不改冻结/旧入口/GRANT/旧证据；GAP-13/U10/共同Φ OPEN；MAP无节点边变化，9b/10未通过。
 - 下一步（零转移）：若继续，需明确P作为判别工程控制或弃用的裁决依据，并补完整Q后继/C0精化或给出具体有界障碍；任何实际候选/实验须新预注册+独立D准入+用户明确授权。
+
+
+## 更正（AUD-525—530，2026-12-25）
+
+- 补selector helper与原语路径10/10等价；工作量C0 selector0+公共遍历4328总4328，P一次聚合4328总4328；naive两遍805008/4328=186仅聚合检查减少非总运行时间；未计费。
+- 新增ineligible offered写者因果负控（无C结果1 vs 含不合格C结果2）；原生账本补initial_rows/offered word-kind/原语后继/native_step_successor=null；直接derive同实现非独立native精化。
+- P仅保留判别工程控制，不晋升共同律；详见 [AUD-525—530](A_UH2_AUD525_530_ECP1_WORK_ACCOUNTING_AND_CAUSAL_CONTROL.md)。

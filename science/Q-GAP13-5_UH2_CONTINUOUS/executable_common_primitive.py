@@ -163,22 +163,31 @@ def primitive_step(rows, history, offered, policy, base_cost, budget=GRANT):
     context_selection = {}
     ctx_map = {}
     selector_work_units = 0
+    common_traversal_units = 0
     material_write_keys = []
     offered_values_by_key = {}
     if policy == "P_pre_eligibility_parity":
         # One bounded aggregation pass over all offered write entries; every
-        # inspected entry is counted as selector work (material or not).
+        # inspected entry is counted as selector work and material keys are
+        # collected in the same pass (no second traversal).
         for r in offered:
             for k, v in r["writes"]:
                 selector_work_units += 1
                 key = (int(k[0]), int(k[1]))
                 if M <= key[1] < BORN:
                     offered_values_by_key.setdefault(key, set()).add(int(v))
-    for r in offered:
-        for k, _ in r["writes"]:
-            key = (int(k[0]), int(k[1]))
-            if M <= key[1] < BORN and key not in material_write_keys:
-                material_write_keys.append(key)
+                    if key not in material_write_keys:
+                        material_write_keys.append(key)
+    else:
+        # C0 does not scan offered values for selection, but still needs the
+        # material write-key traversal; count it explicitly.
+        for r in offered:
+            for k, _ in r["writes"]:
+                common_traversal_units += 1
+                key = (int(k[0]), int(k[1]))
+                if M <= key[1] < BORN and key not in material_write_keys:
+                    material_write_keys.append(key)
+    total_offered_write_inspections = selector_work_units + common_traversal_units
     for key in material_write_keys:
         if policy == "C0_field_window":
             base = ((key[1] - M) // 4) * 4
@@ -215,6 +224,7 @@ def primitive_step(rows, history, offered, policy, base_cost, budget=GRANT):
                 "rejected_relations": [], "blocked_keys": [], "rejection_rounds": 0,
                 "context_selection": {f"{k[0]},{k[1]}": v for k, v in context_selection.items()},
                 "selector_work_units_uncharged": selector_work_units,
+                "total_offered_write_inspections_uncharged": total_offered_write_inspections,
                 "delta_keys": [list(k) for k in sorted(delta)]}
     # Iterative deterministic rejection closure: remove writers of any blocked
     # key (nonmaterial conflict, nonternary material conflict, or invalid table
@@ -290,6 +300,7 @@ def primitive_step(rows, history, offered, policy, base_cost, budget=GRANT):
                 "rejection_rounds": rejection_rounds,
                 "context_selection": {f"{k[0]},{k[1]}": v for k, v in context_selection.items()},
                 "selector_work_units_uncharged": selector_work_units,
+                "total_offered_write_inspections_uncharged": total_offered_write_inspections,
                 "delta_keys": [list(k) for k in sorted(delta)]}
     union = {}
     for k, vs in pvalues.items():
@@ -317,6 +328,7 @@ def primitive_step(rows, history, offered, policy, base_cost, budget=GRANT):
         "rejected_relations": [list(x) for x in sorted(rejected_ids)],
         "context_selection": {f"{k[0]},{k[1]}": v for k, v in context_selection.items()},
         "selector_work_units_uncharged": selector_work_units,
+        "total_offered_write_inspections_uncharged": total_offered_write_inspections,
         "delta_keys": [list(k) for k in sorted(delta)],
         "composed_conflicts": [lookups[k] for k in material_conflicts],
         "blocked_keys": [list(k) for k in sorted(blocked)],
@@ -631,8 +643,53 @@ def main():
                        "blocked_keys": out_two["blocked_keys"],
                        "note": "Deterministic simultaneous maximal-removal closure is not a maximum-cardinality feasible surviving subset."}
 
+    # AUD-525 selector helper vs optimized primitive path equivalence.
+    equiv = {"sets_tested": 0, "equivalent": 0}
+    for size in (2, 3):
+        for vals in itertools.combinations(range(4), size):
+            equiv["sets_tested"] += 1
+            rv = [[0] * (BORN + 1) for _ in range(C)]
+            hv = [list(r) for r in rv]
+            offv = [{"actor": i, "address": 48, "reads": [], "writes": [[[0, 18], v]]}
+                    for i, v in enumerate(vals)]
+            helper_base = context_window_for_key(rv, offv, (0, 18), "P_pre_eligibility_parity")
+            outv = primitive_step(rv, hv, offv, "P_pre_eligibility_parity", 1000)
+            prim_base = outv["context_selection"]["0,18"]["relative_base"]
+            if helper_base == prim_base:
+                equiv["equivalent"] += 1
+    assert equiv["sets_tested"] == 10 and equiv["equivalent"] == 10
+
+    # AUD-528 causal negative control: ineligible offered writer changes context/result.
+    rows_c = [[0] * (BORN + 1) for _ in range(C)]
+    # window0 entry0=1, window1 entry0=2
+    rows_c[0][M + 0] = 1
+    rows_c[0][M + 4] = 2
+    hist_c = [list(r) for r in rows_c]
+    hist_c[0][0] = 1  # sole delta at slot0 field0 (E), not in material windows
+    rows_c[0][0] = 0
+    off_ab = [
+        {"actor": 0, "address": 48, "reads": [[[0, 0], 0]], "writes": [[[0, 18], 0]]},
+        {"actor": 1, "address": 48, "reads": [[[0, 0], 0]], "writes": [[[0, 18], 1]]},
+    ]
+    off_abc = off_ab + [
+        {"actor": 2, "address": 48, "reads": [], "writes": [[[0, 18], 2]]},
+    ]
+    out_ab = primitive_step(rows_c, hist_c, off_ab, "P_pre_eligibility_parity", 1000)
+    out_abc = primitive_step(rows_c, hist_c, off_abc, "P_pre_eligibility_parity", 1000)
+    assert out_ab["committed_writes"] == [{"field": [0, 18], "value": 1}]
+    assert out_abc["committed_writes"] == [{"field": [0, 18], "value": 2}]
+    assert out_abc["eligible_count"] == 2  # writer2 ineligible, writers0/1 eligible
+    causal_control = {
+        "without_ineligible_writer": {"offered_values": [0, 1], "context_window": 0,
+                                      "committed_writes": out_ab["committed_writes"]},
+        "with_ineligible_writer_value2": {"offered_values": [0, 1, 2], "context_window": 1,
+                                          "eligible_count": out_abc["eligible_count"],
+                                          "committed_writes": out_abc["committed_writes"]},
+        "conclusion": "An ineligible offered writer's value changes the pre-eligibility context window and therefore changes the committed result (1->2). This is declared P policy semantics, not a defect or endogenous content formation; requires explicit causal negative control in any future evaluation.",
+    }
+
     result = {
-        "schema": "u1r-uh2-executable-common-primitive-v4-aud519-523",
+        "schema": "u1r-uh2-executable-common-primitive-v5-aud525-528",
         "zero_machine_transitions": True,
         "sources": {k: {"path": v, "sha256": sha(ROOT / v)} for k, v in ARCHIVES.items()},
         "input_domain": {
@@ -674,6 +731,8 @@ def main():
             "discrimination": "C0 reads target window2 (no delta) -> no eligible/commit; P selects window0 from pre-eligibility offered values{0,1} index0 parity0, includes field9 delta in effective reads -> both eligible, conflict lookup window0 entry0=2 -> commits [0,18]=2 and clears [0,9].",
             "status": "Pure primitive prediction on synthetic restricted input; not executed on native machine, no reachability/legality claim; requires prereg+D+user authorization to test natively.",
         },
+        "selector_helper_primitive_equivalence": equiv,
+        "ineligible_offered_writer_causal_control": causal_control,
         "exhaustive_bounded_tests": {
             "four_writer_256_table_words": closure_word_stats,
             "P_selector_value_sets": selector_stats,
@@ -695,7 +754,7 @@ def main():
                                                                "rows_unchanged": out_reject["rows_out"] == rows4,
                                                                "retained": out_reject["retained"]},
             "selector_work_units_uncharged": True,
-            "selector_work_actual_scan": "C0 selector work 0; P performs one bounded aggregation pass over all offered write entries and counts every inspected entry once; recorded uncharged; finite bound from offered<=69 and writes<=306",
+            "selector_work_actual_scan": "C0 selector work 0 plus common material-key traversal 4328 inspections; P one bounded aggregation pass over all offered write entries counts every inspected entry once (4328) and collects material keys in the same pass; total inspections C0=4328, P=4328; recorded uncharged; finite bound offered<=69, writes<=306",
             "legality_checked": False,
             "rejection_status_note": "Blocked writers are returned in rejected_relations/blocked_keys; status COMMIT means surviving writes commit, not all writers commit. Q_REJECT/legality/epoch/EOF/derive/AGE/GATE/widechar are outside this restricted primitive.",
         },
@@ -703,7 +762,7 @@ def main():
             "ECP-1 is an executable mathematical primitive on a restricted step-package domain, not a u1r candidate source or machine run; no new budget/replay/frozen change.",
             "P is a distinct executable policy reproducing inherited archived witnesses and making a discriminating prediction; it is not claimed superior, native-reachable, legal on full World, endogenous context selection, or common Phi. P uses a fixed parity selector.",
             "C0 remains existing tested law; P's context selection from pre-eligibility offered values is an explicit design choice, not derived necessity.",
-            "Selector work is recorded uncharged (C0=0; P one-pass offered material write entry count); cost formula matches archived calls because selected windows coincide there. History update matches _latent_history formula on bounded invariants but is not compared to all native history matrices; full rollback/legality/epoch/widechar closure is not proven.",
+            "Selector/traversal work is recorded uncharged (C0 selector0 + common traversal4328; P one-pass aggregation4328); 805008/4328=186 reduction applies only to counted aggregation inspections vs naive two-pass per-key scans, not total runtime. Cost formula matches archived calls because selected windows coincide there. History update matches _latent_history formula on bounded invariants but is not compared to all native history matrices; full rollback/legality/epoch/widechar closure is not proven.",
             "Synthetic discriminating rows have S=0 and externally supplied offered relations; they are not native reachable states.",
         ],
     }

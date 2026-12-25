@@ -666,3 +666,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-25 A · Q-GAP13-5 AUD-519—524 ECP-1计数与原生预览账本（零转移）
 
 [裁决](../../decisions/A_UH2_AUD519_524_ECP1_SELECTOR_ACCOUNTING_AND_FULL_PREVIEW_LEDGER.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/ECP1_V3_NATIVE_PREVIEW_AUDIT.md)、[ECP-1 v4](../../science/Q-GAP13-5_UH2_CONTINUOUS/executable_common_primitive.json)、[原生预览账本](../../science/Q-GAP13-5_UH2_CONTINUOUS/native_legal_preview_witness.json)、[MAP](../../PROJECT_MAP.md)。接受519-524；闭包144/112/208/48/0；selector一次遍历4328/C0=0；原生预览完整账本/直接derive一致/标签修正；P固定奇偶非内生；不建候选预算/不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。
+
+
+## 2026-12-25 A · Q-GAP13-5 AUD-525—530 ECP-1工作量与因果负控（零转移）
+
+[裁决](../../decisions/A_UH2_AUD525_530_ECP1_WORK_ACCOUNTING_AND_CAUSAL_CONTROL.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/ECP1_V4_NATIVE_LEDGER_AUDIT.md)、[ECP-1 v5](../../science/Q-GAP13-5_UH2_CONTINUOUS/executable_common_primitive.json)、[原生预览账本v2](../../science/Q-GAP13-5_UH2_CONTINUOUS/native_legal_preview_witness.json)、[MAP](../../PROJECT_MAP.md)。接受525-530；等价10/10、工作量4328/4328、ineligible写者因果负控、账本补全；P仅判别工程控制不晋升共同律；不建候选预算/不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。

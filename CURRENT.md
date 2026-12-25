@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-25 A · Q-GAP13-5 AUD-555—560局部耗尽/身份边界更正与原生依赖路径机制比较（零转移）。** [裁决](decisions/A_UH2_AUD555_560_DEPENDENCY_PATH_MECHANISMS.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/LOCAL_EXHAUSTION_AUDIT.md) · [下游审计v4](science/Q-GAP13-5_UH2_CONTINUOUS/downstream_product_consumption_audit.json) · [机制比较](science/Q-GAP13-5_UH2_CONTINUOUS/native_dependency_path_mechanisms.json) · [MAP](PROJECT_MAP.md)。接受555-560；native纯组合等价扩展写/组合费/status/rows/history/total cost(仍非step后继/完整合法)；条件耗尽仅无新外部输入不足(AGE/GATE/内部控制可改变)，规则可用性≠当前资格，空资格非功能身份丢失；ABA反例值/epoch/status相等但非连续来源，需不间断来源/功能等价。机制比较：M1普通关系写内部实际新路径(fixed/continuous)；M2宽输入外部资源/外部规定函数(ABSENT/A/明 offered0/3/2，input0/24/22，writes0/104/104，relation_changes0/5/5，无同事件后续消费)；M3内部GATE归档0事件/40活跃槽trigger_false0/端点trigger非零无新路径；M4 AGE归档0释放非路径生产者。不自动扩大网格/持续激活/更多拍；两端点不足否定92格；不建候选预算不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。
+
+
 **2026-12-25 A · Q-GAP13-5 AUD-549—554端点身份/账本更正与条件局部耗尽/依赖路径（零转移）。** [裁决](decisions/A_UH2_AUD549_554_LOCAL_EXHAUSTION_AND_DEPENDENCY_PATH.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/ENDPOINT_DEPENDENCY_AUDIT.md) · [下游审计v3](science/Q-GAP13-5_UH2_CONTINUOUS/downstream_product_consumption_audit.json) · [MAP](PROJECT_MAP.md)。接受549-554；边界改prepare-only；身份含value/epoch/status(fixed消费值匹配true/epoch-status[1,2]连续true)；端点预览归档完整phase ledger/pre_rel==endpoint true/native纯组合等价true/changed相对pre_rel与endpoint均空；触发/供值/选择器角色区分(连续产品12触发但选择器读11；fixed读15目标旧值供R0重写2)；条件局部耗尽成立(rows/history=pre_rel→下一delta空/资格空)但非第四拍/全局吸收；材料保持≠功能保持≠递归积累；固定律无外部内容变化端点不产生新依赖路径，不预装目标/不强制持续变化；不建候选预算不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。
 
 

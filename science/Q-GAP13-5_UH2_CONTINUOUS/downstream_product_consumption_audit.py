@@ -141,6 +141,7 @@ def main():
                             "creation_epoch_status": [creation["epoch"], creation["status"]],
                             "later_epoch_status": [later_epoch, later_status],
                             "epoch_status_continuity": (creation["epoch"] == later_epoch and creation["status"] == later_status),
+                            "uninterrupted_provenance": (ci == created_call + 1),
                         })
         per_archive[name] = arch
 
@@ -200,7 +201,7 @@ def main():
         out = ecp.primitive_step([list(r) for r in X], c["history_after"], offered,
                                  "C0_field_window", int(base_cost))
         # Native pure composition equivalence (no step): use frozen UB1 composition helpers.
-        from u1r import unified_basis_v1 as ub
+        from u1r import unified_basis_v1 as ub, combination_v1 as clr
         def eff_native(r):
             reads = {(int(k[0]), int(k[1])) for k, _ in r.reads}
             for k, _ in r.writes:
@@ -216,9 +217,19 @@ def main():
          cwrites_native, realization, status_native) = ub._compose_ub1(
             X, participating, pvalues, mconf, tuple(lookups), base.tick)
         native_writes = [{"field": [int(k[0]), int(k[1])], "value": int(v)} for k, v in cwrites_native]
+        cleared_native = set()
+        if status_native == "COMMIT":
+            for r in participating:
+                cleared_native |= eff_native(r) & set(delta)
+        h_native, retained_native = clr._latent_history(
+            tuple(tuple(r) for r in c["history_after"]), X, delta, frozenset(cleared_native))
+        native_total = int(base_cost) + 612 + sum(1 + len(eff_native(r)) for r in rels) + 276 + compcost
         native_matches = (native_writes == out["committed_writes"]
                           and compcost == out.get("composition_cost", 0)
-                          and status_native == "COMMIT")
+                          and status_native == "COMMIT"
+                          and [list(r) for r in rows_native] == [list(r) for r in out["rows_out"]]
+                          and [list(r) for r in h_native] == out["history_out"]
+                          and native_total == out.get("charged_cost"))
         # endpoint material words
         rows_after = c["image"]["world"]["base"]["rows"]
         words = []
@@ -278,11 +289,18 @@ def main():
                     "next_delta_empty": (out["history_out"] == [list(r) for r in out["rows_out"]]),
                     "next_eligibility_empty_conditional": (out["history_out"] == [list(r) for r in out["rows_out"]]),
                     "scope": "Conditional local exhaustion only; not native fourth-call prediction or global absorbing state; input/age/gate, tick, resource and native successor may differ.",
+                    "no_new_external_input_alone_insufficient": "Even with same external input, AGE/GATE and internal control may change state; condition requires next physical pre_rel unchanged.",
+                    "rule_availability_vs_eligibility": "Fixed WRITE rule remains encoded in material; empty current eligibility is not functional identity loss and can be reactivated if appropriate delta returns.",
                 },
                 "native_pure_composition_matches_ECP_C0": native_matches,
                 "native_pure_composition_writes": native_writes,
                 "native_pure_composition_cost": compcost,
                 "native_pure_composition_status": status_native,
+                "native_pure_composition_equivalence_scope": {
+                    "compared": ["committed_writes", "composition_cost", "status_COMMIT", "rows_out", "history_out_via_latent_history", "total_cost_formula"],
+                    "not_compared": ["native step successor", "full World legality/epoch", "native prepare physical changes beyond archived ledger"],
+                    "note": "Native pure composition helper + latent history formula compared to ECP C0 on exact endpoint preview; not full native transition equivalence.",
+                },
                 "trigger_supply_selector_roles": {
                     "product_key": list(product),
                     "product_in_delta": product in delta,
@@ -295,8 +313,25 @@ def main():
             "note": "Zero-transition prepare-only preview of exact archived endpoint; not an executed third call. Product appears in delta and offered dependencies, but preview commits only same-value writes/no new value change; target bookkeeping/self-rewrite is distinguished from productive new content.",
         })
 
+    # AUD-558 ABA counterexample: same epoch/status/value match can falsely match old creation.
+    aba_creation = {"key": (0, 12), "call": 0, "value": 1, "epoch": 1, "status": 2}
+    aba_intermediate = {"call": 1, "key": (0, 12), "old": 1, "new": 2}
+    aba_later = {"call": 2, "key": (0, 12), "old": 2, "new": 1, "accepted_read": 1,
+                 "epoch": 1, "status": 2}
+    aba_naive_match = (aba_creation["value"] == aba_later["accepted_read"]
+                       and aba_creation["epoch"] == aba_later["epoch"]
+                       and aba_creation["status"] == aba_later["status"])
+    aba_provenance_match = (aba_later["call"] == aba_creation["call"] + 1)
+    assert aba_naive_match and not aba_provenance_match
+    aba_counterexample = {
+        "creation": aba_creation, "intermediate_overwrite": aba_intermediate,
+        "later": aba_later, "naive_value_epoch_status_match": aba_naive_match,
+        "uninterrupted_provenance_match": aba_provenance_match,
+        "conclusion": "Equality of value/epoch/status alone fails ABA; uninterrupted provenance or explicit functional equivalence is required. Status change can also preserve identity; no claim ABA native reachable.",
+    }
+
     result = {
-        "schema": "u1r-uh2-downstream-product-consumption-audit-v2-aud543-547",
+        "schema": "u1r-uh2-downstream-product-consumption-audit-v3-aud555-558",
         "zero_machine_transitions": True,
         "sources": {k: {"path": v, "sha256": sha(ROOT / v)} for k, v in ARCHIVES.items()},
         "products": [list(x) for x in sorted(PRODUCTS)],
@@ -312,6 +347,7 @@ def main():
             "cleared": f1["latent_cleared"],
         },
         "endpoint_native_dependency_previews": endpoint_previews,
+        "aba_identity_counterexample": aba_counterexample,
         "bounded_dependency_path_analysis": {
             "existing_evidence": "Fixed call0 ordinary-content rule-word change created a new offered relation path in call1; continuous call0 content controlled conflict context. At exact endpoints, prepare-only previews show product dependency but only same-value writes and clearing sole delta; conditional local exhaustion if pre_rel equals endpoint and no further physical changes.",
             "material_retention": "Products [0,12]=2 and [0,15]=2 remain in base after preview same-value writes.",

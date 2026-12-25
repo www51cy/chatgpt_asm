@@ -1,4 +1,40 @@
 {
+ "aba_identity_counterexample": {
+  "conclusion": "Equality of value/epoch/status alone fails ABA; uninterrupted provenance or explicit functional equivalence is required. Status change can also preserve identity; no claim ABA native reachable.",
+  "creation": {
+   "call": 0,
+   "epoch": 1,
+   "key": [
+    0,
+    12
+   ],
+   "status": 2,
+   "value": 1
+  },
+  "intermediate_overwrite": {
+   "call": 1,
+   "key": [
+    0,
+    12
+   ],
+   "new": 2,
+   "old": 1
+  },
+  "later": {
+   "accepted_read": 1,
+   "call": 2,
+   "epoch": 1,
+   "key": [
+    0,
+    12
+   ],
+   "new": 1,
+   "old": 2,
+   "status": 2
+  },
+  "naive_value_epoch_status_match": true,
+  "uninterrupted_provenance_match": false
+ },
  "actual_downstream_consumption": {
   "continuous_final_[0,12]=2": "no subsequent call archived",
   "fixed_call0_product_[0,12]=1": "consumed in fixed call1 by offered reads/writes and delta; preserved same value1",
@@ -1630,12 +1666,30 @@
      "history_out_equals_pre_rel": true,
      "next_delta_empty": true,
      "next_eligibility_empty_conditional": true,
+     "no_new_external_input_alone_insufficient": "Even with same external input, AGE/GATE and internal control may change state; condition requires next physical pre_rel unchanged.",
      "rows_out_equals_pre_rel": true,
+     "rule_availability_vs_eligibility": "Fixed WRITE rule remains encoded in material; empty current eligibility is not functional identity loss and can be reactivated if appropriate delta returns.",
      "scope": "Conditional local exhaustion only; not native fourth-call prediction or global absorbing state; input/age/gate, tick, resource and native successor may differ."
     },
     "eligible_count": 3,
     "history_out_equals_pre_rel": true,
     "native_pure_composition_cost": 8,
+    "native_pure_composition_equivalence_scope": {
+     "compared": [
+      "committed_writes",
+      "composition_cost",
+      "status_COMMIT",
+      "rows_out",
+      "history_out_via_latent_history",
+      "total_cost_formula"
+     ],
+     "not_compared": [
+      "native step successor",
+      "full World legality/epoch",
+      "native prepare physical changes beyond archived ledger"
+     ],
+     "note": "Native pure composition helper + latent history formula compared to ECP C0 on exact endpoint preview; not full native transition equivalence."
+    },
     "native_pure_composition_matches_ECP_C0": true,
     "native_pure_composition_status": "COMMIT",
     "native_pure_composition_writes": [
@@ -3253,12 +3307,30 @@
      "history_out_equals_pre_rel": true,
      "next_delta_empty": true,
      "next_eligibility_empty_conditional": true,
+     "no_new_external_input_alone_insufficient": "Even with same external input, AGE/GATE and internal control may change state; condition requires next physical pre_rel unchanged.",
      "rows_out_equals_pre_rel": true,
+     "rule_availability_vs_eligibility": "Fixed WRITE rule remains encoded in material; empty current eligibility is not functional identity loss and can be reactivated if appropriate delta returns.",
      "scope": "Conditional local exhaustion only; not native fourth-call prediction or global absorbing state; input/age/gate, tick, resource and native successor may differ."
     },
     "eligible_count": 1,
     "history_out_equals_pre_rel": true,
     "native_pure_composition_cost": 0,
+    "native_pure_composition_equivalence_scope": {
+     "compared": [
+      "committed_writes",
+      "composition_cost",
+      "status_COMMIT",
+      "rows_out",
+      "history_out_via_latent_history",
+      "total_cost_formula"
+     ],
+     "not_compared": [
+      "native step successor",
+      "full World legality/epoch",
+      "native prepare physical changes beyond archived ledger"
+     ],
+     "note": "Native pure composition helper + latent history formula compared to ECP C0 on exact endpoint preview; not full native transition equivalence."
+    },
     "native_pure_composition_matches_ECP_C0": true,
     "native_pure_composition_status": "COMMIT",
     "native_pure_composition_writes": [
@@ -3963,7 +4035,7 @@
    15
   ]
  ],
- "schema": "u1r-uh2-downstream-product-consumption-audit-v2-aud543-547",
+ "schema": "u1r-uh2-downstream-product-consumption-audit-v3-aud555-558",
  "sources": {
   "ub1_16": {
    "path": "artifacts/U1_R_UNIFIED/unified_basis_v1/validation_16_result.json",
@@ -4014,6 +4086,7 @@
     0,
     12
    ],
+   "uninterrupted_provenance": true,
    "value_identity_match": true
   }
  ],

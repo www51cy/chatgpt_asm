@@ -691,3 +691,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-25 A · Q-GAP13-5 AUD-549—554条件局部耗尽与依赖路径（零转移）
 
 [裁决](../../decisions/A_UH2_AUD549_554_LOCAL_EXHAUSTION_AND_DEPENDENCY_PATH.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/ENDPOINT_DEPENDENCY_AUDIT.md)、[下游审计v3](../../science/Q-GAP13-5_UH2_CONTINUOUS/downstream_product_consumption_audit.json)、[MAP](../../PROJECT_MAP.md)。接受549-554；身份/账本/native纯组合等价/条件局部耗尽；材料保持≠功能保持≠递归积累；固定律无外部内容变化端点无新依赖路径；不建候选预算/不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。
+
+
+## 2026-12-25 A · Q-GAP13-5 AUD-555—560依赖路径机制比较（零转移）
+
+[裁决](../../decisions/A_UH2_AUD555_560_DEPENDENCY_PATH_MECHANISMS.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/LOCAL_EXHAUSTION_AUDIT.md)、[下游审计v4](../../science/Q-GAP13-5_UH2_CONTINUOUS/downstream_product_consumption_audit.json)、[机制比较](../../science/Q-GAP13-5_UH2_CONTINUOUS/native_dependency_path_mechanisms.json)、[MAP](../../PROJECT_MAP.md)。接受555-560；ABA/条件耗尽/等价范围更正；M1内部写实际新路径，M2宽输入外部资源，M3 GATE0事件/0 trigger_false，M4 AGE0；不建候选预算/不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。

@@ -1,0 +1,220 @@
+{
+ "boundaries": [
+  "Zero machine transitions; read-only archives/source; no step/prepare/derive.",
+  "GATE trigger scan covers four archives candidate pre_rel active slots only; other states/inputs not exhaustively searched.",
+  "No new budget/replay/frozen change."
+ ],
+ "bounded_conclusions": [
+  "Existing archived evidence supports ordinary relation content writes as the demonstrated internal producer of new effective dependency paths; width input is external resource; internal GATE/AGE are not demonstrated producers in these archives.",
+  "No automatic larger grid, perpetual activation or more ticks; existing two endpoints insufficient to reject 92-cell structure; no new machine admission.",
+  "No common Phi, natural formation, recursive accumulation or new machine capability proved; GAP13/U10/common Phi OPEN; 9b/10 not passed."
+ ],
+ "comparison": [
+  "M1 ordinary relation writes are internal and actually produced new dependency paths in archived fixed and continuous chains.",
+  "M2 width input is external resource; it changes content/offered relations in actual widechar events, but is externally prescribed and has no subsequent same-event consumption.",
+  "M3 internal GATE has source potential to write/revive on trigger false, but zero archived gate events and zero trigger-false among 40 active-slot checks; no observed new dependency path.",
+  "M4 AGE/TTL releases remove state; zero archived UH2/UB1 age-release events; not a new path producer here."
+ ],
+ "extra_sources": {
+  "physics.py": {
+   "path": "bases/U1-R/src/u1r/physics.py",
+   "sha256": "2814b5ae1523ec64feb053beef6c67d6b6bf9040f8ecdeda04dab9e5d999c1ca"
+  },
+  "widechar_synthesis": {
+   "path": "science/Q-GAP13-5_UH2_CONTINUOUS/widechar_content_synthesis.json",
+   "sha256": "f50f30c4fcfc4ae4ce0ff74ad6eab5648e5f07d8970a08108806c960c4517f9e"
+  }
+ },
+ "functional_criterion": {
+  "definition": "A mechanism produces a new effective dependency path if a changed coordinate appears in a next offered relation's reads/effective reads or activation/delta and is consumed (activation/commit) in the same or subsequent call.",
+  "distinction": "Material change alone is not functional dependency; external input can change content/offered relations but is an external resource, not internally produced function."
+ },
+ "mechanisms": {
+  "M1_ordinary_relation_writes": {
+   "continuous_chain": {
+    "call0_changed_field": [
+     0,
+     11
+    ],
+    "call1_activation_true_count": 3,
+    "call1_commits_new_write": [
+     0,
+     12,
+     2
+    ],
+    "call1_conflict_selected_entry_field": [
+     0,
+     11
+    ],
+    "call1_delta_key": [
+     0,
+     11
+    ],
+    "new_dependency_path_observed": true
+   },
+   "evidence_status": "actual archived two-call chains",
+   "fixed_chain": {
+    "call0_changed_fields": [
+     [
+      0,
+      9
+     ],
+     [
+      0,
+      12
+     ]
+    ],
+    "call1_commits_new_write": [
+     0,
+     15,
+     2
+    ],
+    "call1_new_offered_relation": [
+     0,
+     0
+    ],
+    "call1_reads_changed_fields": true,
+    "new_dependency_path_observed": true
+   },
+   "functional_criterion": "Changed material coordinate appears in next offered relation reads/effective reads or activation/delta and is consumed in next call.",
+   "mechanism": "ordinary relation content writes (internal)"
+  },
+  "M2_width_input": {
+   "actual_widechar_events": {
+    "S_wide_absent_control": {
+     "committed_writes_count": 0,
+     "input_changes_count": 0,
+     "offered_count": 0,
+     "relation_changes_count": 0,
+     "status": "COMMIT"
+    },
+    "S_wide_ascii_A": {
+     "committed_writes_count": 104,
+     "input_changes_count": 24,
+     "offered_count": 3,
+     "relation_changes_count": 5,
+     "status": "COMMIT"
+    },
+    "S_wide_unicode_ming": {
+     "committed_writes_count": 104,
+     "input_changes_count": 22,
+     "offered_count": 2,
+     "relation_changes_count": 5,
+     "status": "COMMIT"
+    }
+   },
+   "evidence_status": "actual archived single-call widechar events + static widened maps",
+   "external_resource_vs_function": "Input token is external resource; it changes pre_rel content and offered relation organization in the same call, but the token/function is externally prescribed, not internally produced. No subsequent call in same widechar event consumes the change.",
+   "mechanism": "width input (external tape token processed by fixed physics.widened)",
+   "new_dependency_path_observed": true,
+   "offered_sets_differ_absent_vs_nonabsent": true,
+   "static_token_maps": {
+    "A": {
+     "changed_cells": 24,
+     "is_identity": false
+    },
+    "B": {
+     "changed_cells": 28,
+     "is_identity": false
+    },
+    "zero": {
+     "changed_cells": 27,
+     "is_identity": false
+    },
+    "zhong": {
+     "changed_cells": 26,
+     "is_identity": false
+    }
+   }
+  },
+  "M3_internal_GATE": {
+   "archived_active_slot_pre_rel_checks": 40,
+   "archived_gate_events_nonempty": 0,
+   "archived_trigger_false_count": 0,
+   "bounded_obstruction": "No archived nonempty gate event and all 40 archived active-slot pre_rel sha48 triggers are nonzero; exact endpoint triggers also nonzero. Internal GATE could write/revive if trigger false, but no archived evidence of producing a new dependency path; source potential only.",
+   "endpoint_gate_triggers": [
+    {
+     "archive": "uh2_continuous8",
+     "event": "S_endogenous_cond_chain",
+     "k": 38,
+     "slot": 0,
+     "trigger": 10,
+     "v": 1
+    },
+    {
+     "archive": "uh2_continuous8",
+     "event": "S_endogenous_cond_chain",
+     "k": 77,
+     "slot": 1,
+     "trigger": 8,
+     "v": 1
+    },
+    {
+     "archive": "uh2_continuous8",
+     "event": "S_endogenous_cond_chain",
+     "k": 77,
+     "slot": 2,
+     "trigger": 8,
+     "v": 1
+    },
+    {
+     "archive": "uh2_fixed8",
+     "event": "S_uh2_rule_chain",
+     "k": 47,
+     "slot": 0,
+     "trigger": 6,
+     "v": 0
+    },
+    {
+     "archive": "uh2_fixed8",
+     "event": "S_uh2_rule_chain",
+     "k": 77,
+     "slot": 1,
+     "trigger": 8,
+     "v": 1
+    },
+    {
+     "archive": "uh2_fixed8",
+     "event": "S_uh2_rule_chain",
+     "k": 77,
+     "slot": 2,
+     "trigger": 8,
+     "v": 1
+    }
+   ],
+   "evidence_status": "source inspection + archived trigger scan; no step",
+   "mechanism": "internal GATE (physics.gate_one via sha48 trigger)",
+   "new_dependency_path_observed": false,
+   "source_semantics": "If active slot S in {2,3} and sha48 trigger is false, writes material cell k=v; if S=3 and k>=48 and value differs, sets S=2, FAULT=0.",
+   "trigger_false_examples": []
+  },
+  "M4_AGE_TTL": {
+   "archived_age_release_count": 0,
+   "archived_age_release_events": 0,
+   "evidence_status": "archived scan + source inspection",
+   "mechanism": "AGE/TTL release (physics.age_one)",
+   "new_dependency_path_observed": false,
+   "note": "AGE releases remove occupied slots to free state; no archived UH2/UB1 age-release event; not a new dependency path producer in these archives."
+  }
+ },
+ "schema": "u1r-uh2-native-dependency-path-mechanisms-v1",
+ "sources": {
+  "ub1_16": {
+   "path": "artifacts/U1_R_UNIFIED/unified_basis_v1/validation_16_result.json",
+   "sha256": "c1ddb0a4e77f6b2051efbbb5745e46f6e1866759280ed35042416923a30359bf"
+  },
+  "uh2_continuous8": {
+   "path": "artifacts/U1_R_UNIFIED/unified_history_v2/continuous_validation_8_result.json",
+   "sha256": "a77fab973f0756eb2f4dac41fb09b7d18a5e9d69260bf55f11c7f939148ac4e9"
+  },
+  "uh2_fixed8": {
+   "path": "artifacts/U1_R_UNIFIED/unified_history_v2/validation_8_result.json",
+   "sha256": "837a4ef760865cd6a9385e01a1e8b3efc3dbbf5cfd6e586fa0457758e0e58381"
+  },
+  "uh2_widechar6": {
+   "path": "artifacts/U1_R_UNIFIED/unified_history_v2/widechar_validation_6_result.json",
+   "sha256": "c60295eb9dca0259b551db91afb7aca5d3cd33e71159835cd3f0f0092956c831"
+  }
+ },
+ "zero_machine_transitions": true
+}

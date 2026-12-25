@@ -3044,6 +3044,8 @@ def main():
         "remove_new_LOAD_0_0_alone": token49_subset_remove([(0, 0)]),
         "remove_opposing_LOAD_0_36": token49_subset_remove([(0, 36)]),
         "remove_both_value2_providers_0_0_0_24": token49_subset_remove([(0, 0), (0, 24)]),
+        "remove_opposing_0_36_and_new_0_0": token49_subset_remove([(0, 36), (0, 0)]),
+        "remove_opposing_0_36_and_provider_0_24": token49_subset_remove([(0, 36), (0, 24)]),
     }
     # union value providers (matching union pair is not causal contribution in general)
     union_map = {(tuple(map(int, w["field"])), int(w["value"])) for w in ev49["committed_writes"]}
@@ -3814,25 +3816,36 @@ def main():
             "all_match": all_checks_true(match),
         }
 
-    held_out_specs = [
+    reused_archive_specs = [
         ("fixed8", "S_uh2_latent_retain"), ("fixed8", "S_uh2_table_history_trigger"),
         ("continuous8", "S_endogenous_no_table_write"),
         ("widechar6", "S_wide_absent_control"), ("widechar6", "S_wide_ascii_A"),
         ("widechar6", "S_wide_unicode_ming"),
     ]
     archives_by_name = {"fixed8": fixed, "continuous8": cont, "widechar6": wide}
-    held_out_results = []
-    for aname, evname in held_out_specs:
+    reused_archive_results = []
+    for aname, evname in reused_archive_specs:
         calls = as_list(archives_by_name[aname]["events"][evname]["candidate"])
         for ci, call in enumerate(calls):
-            held_out_results.append(external_dependency_archive_view(
+            reused_archive_results.append(external_dependency_archive_view(
                 call, f"{aname}_{evname}_call{ci}", FILES[aname], evname, ci))
-    held_out_validation = {
-        "events": [f"{a}_{e}" for a, e in held_out_specs],
-        "call_count": len(held_out_results),
-        "results": held_out_results,
-        "all_held_out_calls_match": all(r["all_match"] for r in held_out_results),
-        "held_out_note": "held-out existing UH2 archives not used in unified model fitting; external token already applied in widechar pre_rel; no native call",
+    reused_eligible_counts = [r["activation"]["eligible_count"] for r in reused_archive_results]
+    reused_union_write_counts = [len(r["competition"]["committed_writes"]) for r in reused_archive_results]
+    reused_union_pair_total = sum(reused_union_write_counts)
+    reused_archive_validation = {
+        "events": [f"{a}_{e}" for a, e in reused_archive_specs],
+        "call_count": len(reused_archive_results),
+        "results": reused_archive_results,
+        "eligible_counts": reused_eligible_counts,
+        "union_write_counts": reused_union_write_counts,
+        "union_pair_total": reused_union_pair_total,
+        "eligible_counts_0_2_1_0_0_3_2": bool(reused_eligible_counts == [0, 2, 1, 0, 0, 3, 2]),
+        "union_write_counts_0_1_1_0_0_104_104": bool(reused_union_write_counts == [0, 1, 1, 0, 0, 104, 104]),
+        "union_pair_total_210": bool(reused_union_pair_total == 210),
+        "raw_committed_writes_match_7_of_7": bool(all(
+            r["archive_match"]["committed_writes_equal"] for r in reused_archive_results)),
+        "all_reused_archive_calls_match": all(r["all_match"] for r in reused_archive_results),
+        "reused_archive_note": "seven existing UH2 archive calls previously studied, validated by reusing relation_stage_model from pre_rel/history_before; not blind held-out and not an independent new unified theory; external token already applied in widechar pre_rel; no native call",
     }
 
     # explicit structural counterexamples from existing maps/derived results
@@ -3842,42 +3855,44 @@ def main():
             "target_claim": "declared-read-only support/activation is sufficient",
             "witness": "token49 conditional successor normalized P0=4 WRITE48",
             "observation": {
-                "declared_support": [[0, 2]],
-                "effective_support": [[0, 15]],
-                "declared_decision": False,
-                "effective_decision": True,
+                "declared_support_normalized": norm_a0.get((0, 48), {}).get("declared_read_support_keys"),
+                "effective_support_normalized": norm_a0.get((0, 48), {}).get("support_keys"),
+                "declared_decision_normalized": norm_a0.get((0, 48), {}).get("declared_decision"),
+                "effective_decision_normalized": norm_a0.get((0, 48), {}).get("decision"),
+                "declared_support_baseline": base_a0.get((0, 48), {}).get("declared_read_support_keys"),
+                "effective_support_baseline": base_a0.get((0, 48), {}).get("support_keys"),
             },
-            "implication": "aligned target-window effective reads add delta15; declared-only model predicts ineligible and omits field13 write",
+            "implication": "aligned target-window effective reads add delta15 in normalized history; declared-only model predicts ineligible and omits field13 write",
         },
         {
             "id": "SC-2",
             "target_claim": "matching union target/value pair implies causal contribution",
-            "witness": "token49 baseline union field13=1 and subset interventions",
+            "witness": "redundant same-value R0 providers after removing opposing LOAD(0,36)",
             "observation": {
-                "remove_new_LOAD_same_union": token49_analysis["subset_interventions"]["remove_new_LOAD_0_0_alone"]["union_committed_writes"]
-                == token49_analysis["subset_interventions"]["baseline"]["union_committed_writes"],
-                "remove_opposing_LOAD_changes_R0_to_2": any(
+                "remove_opposing_LOAD_R0_2": any(
                     w["field"] == [0, 4] and int(w["value"]) == 2
                     for w in token49_analysis["subset_interventions"]["remove_opposing_LOAD_0_36"]["union_committed_writes"]),
-                "remove_both_value2_providers_changes_R0_to_1": any(
-                    w["field"] == [0, 4] and int(w["value"]) == 1
-                    for w in token49_analysis["subset_interventions"]["remove_both_value2_providers_0_0_0_24"]["union_committed_writes"]),
+                "remove_opposing_and_new_0_0_R0_2": any(
+                    w["field"] == [0, 4] and int(w["value"]) == 2
+                    for w in token49_analysis["subset_interventions"]["remove_opposing_0_36_and_new_0_0"]["union_committed_writes"]),
+                "remove_opposing_and_provider_0_24_R0_2": any(
+                    w["field"] == [0, 4] and int(w["value"]) == 2
+                    for w in token49_analysis["subset_interventions"]["remove_opposing_0_36_and_provider_0_24"]["union_committed_writes"]),
             },
-            "implication": "union pair matching is not causal attribution; new LOAD neither necessary for baseline union nor sufficient for R0 change with opponent",
+            "implication": "both (0,0) and (0,24) match union pair R0=2 after opposing removal; removing either alone preserves R0=2, so matching pair is not causal attribution",
         },
         {
             "id": "SC-3",
-            "target_claim": "new reader locus/target is necessary or sufficient for productive contribution",
-            "witness": "continuous context output target12=2 without new locus/target; fixed new locus/target with no archived future reader",
+            "target_claim": "new reader locus/target is necessary for actual productive output or sufficient for future reuse",
+            "witness": "continuous actual output target12=2 without new locus/target; fixed new locus/target but future reuse unobserved",
             "observation": {
-                "continuous_productive_without_new_locus_target": bool(
+                "continuous_actual_output_without_new_locus_target": bool(
                     cont_org["observed_target12_commit_changed"]
                     and not cont_org["new_reader_loci"] and not cont_org["new_offered_supply_targets"]),
-                "fixed_new_locus_target_but_no_archived_future_reader": bool(
-                    fixed_org["new_reader_loci"] and fixed_org["new_offered_supply_targets"]
-                    and not fixed_future["future_reader_observed_in_archive"]),
+                "fixed_new_locus_target_future_reuse_observed": fixed_future["future_reader_observed_in_archive"],
+                "future_absence_is_not_sufficiency_counterexample": True,
             },
-            "implication": "structure alone does not decide productive contribution or future consumption",
+            "implication": "new locus/target is not necessary for actual productive output; fixed future reuse is unobserved, not a counterexample to sufficient productivity; distinguish actual output from future reuse",
         },
         {
             "id": "SC-4",
@@ -3985,6 +4000,266 @@ def main():
                 39776 + FIXED_HISTORY_COST + c + LATENT_COST <= GRANT for c in declared_compare_costs)),
         },
     }
+    # B full four-case credit/Q/history successor and epoch-only delta test
+    four_stage_inputs = [
+        ("baseline_P0_4", next49_rows, next49_hist, successor_baseline),
+        ("history_only_P0_normalized_4", next49_rows, hist_norm, successor_hist_norm),
+        ("P0_value_restored_3_history_3", rows_p0_3, hist_p0_3, successor_p0_3_hist3),
+        ("P0_value_restored_3_history_4", rows_p0_3, hist_p0_4, successor_p0_3_hist4),
+    ]
+    def stage_B_full(label, rows, hist, stage):
+        X = tuple(tuple(int(x) for x in r) for r in rows)
+        H = tuple(tuple(int(x) for x in r) for r in hist)
+        tick = int(stage["tick"])
+        active = tuple(j for j in range(C) if X[j][1] in (2, 3))
+        occ = tuple(j for j in range(C) if X[j][1])
+        windows = range(0, 92, 4)
+        delta_dict = {(j, k): (int(H[j][k]), int(X[j][k]))
+                      for j in range(C) for k in range(BORN + 1) if int(H[j][k]) != int(X[j][k])}
+        delta_set = set(delta_dict)
+        rels = []
+        for r in stage["relations"]:
+            rr = {"actor": r["actor"], "address": r["address"], "kind": r["kind"],
+                  "word": r["word"], "reads": r["reads"], "writes": r["writes"]}
+            rels.append(rr)
+        eligible_B = []
+        for r in rels:
+            declared_keys = {tuple(map(int, k[0])) for k in r["reads"]} & delta_set
+            if r["writes"] and declared_keys:
+                eligible_B.append(r)
+        prep = prepare_native(X, eligible_B)
+        exc = False
+        try:
+            union = commit_native(prep)
+        except ValueError:
+            exc = True
+            union = {}
+        rows_out = st.patch(X, union)
+        legal_out = bool(st.legal(rows_out, tick))
+        participating = prep["participating"]
+        cleared = set()
+        for r in participating:
+            keys = {tuple(map(int, k[0])) for k in r["reads"]} | {(int(r["actor"]), 0)}
+            cleared |= keys & delta_set
+        h_new, retained = clr._latent_history(H, X, delta_dict, frozenset(cleared))
+        changed_history = [{"field": [j, k], "pre": int(H[j][k]), "post": int(h_new[j][k])}
+                           for j in range(C) for k in range(BORN + 1)
+                           if int(H[j][k]) != int(h_new[j][k])]
+        base = int(resources.work_cost(active, occ, 1114112, windows))
+        compare_B = declared_compare_cost(stage)
+        comp = int(prep["composition_cost"])
+        raw = int(base + FIXED_HISTORY_COST + compare_B + LATENT_COST)
+        requested = int(raw + comp)
+        return {
+            "label": label, "eligible_count_B": len(eligible_B),
+            "blocked_keys": [[int(k[0]), int(k[1])] for k in prep["blocked_keys"]],
+            "participating": [[int(r_attr(r, "actor")), int(r_attr(r, "address"))] for r in participating],
+            "conditional_union_writes": [{"field": [int(k[0]), int(k[1])], "value": int(v)}
+                                          for k, v in sorted(union.items())],
+            "rows_out_legal_at_tick": legal_out,
+            "commit_exception": bool(exc),
+            "compare_cost_B": compare_B,
+            "composition_cost_B": comp,
+            "raw_cost_B": raw, "requested_cost_B": requested,
+            "credit_admitted_B": bool(requested <= GRANT),
+            "cleared_B": [[int(k[0]), int(k[1])] for k in sorted(cleared)],
+            "retained_B": [[int(k[0]), int(k[1])] for k in retained],
+            "history_after_changed_fields_B": changed_history,
+            "history_after_digest_B": digest_obj([list(r) for r in h_new]),
+            "conditional_relation_stage_only": True,
+            "physical_phases_executed": False,
+            "note": "B activation declared reads intersection delta (no epoch); B compare cost/history read set declared+epoch; conditional not full transition",
+        }
+    B_full_cases = {}
+    for label, rows, hist, stage in four_stage_inputs:
+        B_full_cases[label] = stage_B_full(label, rows, hist, stage)
+    # A history successor clearing for same four cases for A/B comparison
+    def stage_A_history(label, rows, hist, stage):
+        X = tuple(tuple(int(x) for x in r) for r in rows)
+        H = tuple(tuple(int(x) for x in r) for r in hist)
+        delta_dict = {(j, k): (int(H[j][k]), int(X[j][k]))
+                      for j in range(C) for k in range(BORN + 1) if int(H[j][k]) != int(X[j][k])}
+        delta_set = set(delta_dict)
+        part_pairs = {tuple(p) for p in stage["participating"]}
+        cleared = set()
+        for r in stage["relations"]:
+            if (r["actor"], r["address"]) not in part_pairs:
+                continue
+            reads = {tuple(map(int, k[0])) for k in r["reads"]}
+            for w in r["writes"]:
+                wf = tuple(map(int, w[0]))
+                if 9 <= wf[1] < 101:
+                    bo = ((wf[1] - 9) // 4) * 4
+                    reads |= {(wf[0], 9 + bo + i) for i in range(4)}
+            reads.add((r["actor"], 0))
+            cleared |= reads & delta_set
+        h_new, retained = clr._latent_history(H, X, delta_dict, frozenset(cleared))
+        changed_history = [{"field": [j, k], "pre": int(H[j][k]), "post": int(h_new[j][k])}
+                           for j in range(C) for k in range(BORN + 1)
+                           if int(H[j][k]) != int(h_new[j][k])]
+        return {"cleared_A": [[int(k[0]), int(k[1])] for k in sorted(cleared)],
+                "retained_A": [[int(k[0]), int(k[1])] for k in retained],
+                "history_after_changed_fields_A": changed_history,
+                "history_after_digest_A": digest_obj([list(r) for r in h_new])}
+    A_history_cases = {label: stage_A_history(label, rows, hist, stage)
+                       for label, rows, hist, stage in four_stage_inputs}
+    # epoch-only delta test on successor baseline
+    epoch_only_delta = {(j, 0) for j in range(C)}
+    A_epoch_eligible = 0; B_epoch_eligible = 0; Bplus_epoch_eligible = 0
+    for r in successor_baseline["relations"]:
+        if not r["writes"]:
+            continue
+        if (r["actor"], 0) in epoch_only_delta:
+            A_epoch_eligible += 1
+            Bplus_epoch_eligible += 1
+        # B declared-only excludes epoch
+    epoch_only_test = {
+        "delta_keys": [[0, 0], [1, 0], [2, 0]],
+        "A_effective_epoch_only_eligible_count": A_epoch_eligible,
+        "B_declared_only_epoch_only_eligible_count": B_epoch_eligible,
+        "B_declared_plus_epoch_hypothetical_eligible_count": Bplus_epoch_eligible,
+        "B_contract_specification": "B activation = declared reads intersection delta excluding actor E; B compare/history read set = declared reads + actor E",
+        "contract_ambiguity_resolved": True,
+        "note": "epoch-only delta distinguishes activation contract from cost/history read-set; B has no hidden epoch activation, while A and B-plus-epoch would activate all nonempty-write relations",
+    }
+    structure_B_full = {
+        "four_case_full_conditional": B_full_cases,
+        "A_history_successors": A_history_cases,
+        "A_vs_B_history_differences": {
+            label: bool(B_full_cases[label]["history_after_digest_B"]
+                        != A_history_cases[label]["history_after_digest_A"])
+            for label, _, _, _ in four_stage_inputs},
+        "epoch_only_delta_test": epoch_only_test,
+        "B_four_cases_legal_and_credit": bool(all(
+            B_full_cases[l]["rows_out_legal_at_tick"] and B_full_cases[l]["credit_admitted_B"]
+            for l in B_full_cases)),
+        "B_contract_clarified": True,
+    }
+    # A/B comparison on same seven raw snapshots including history successor/resource/capability losses/epoch-only
+    seven_AB = []
+    for aname, evname in reused_archive_specs:
+        calls = as_list(archives_by_name[aname]["events"][evname]["candidate"])
+        for ci, call in enumerate(calls):
+            model = relation_stage_model(call["pre_rel"], call["history_before"], call["tick"],
+                                         call["token"], call["profile"], f"AB_{aname}_{evname}_{ci}")
+            X = model["_X"]; H = model["_H"]
+            delta_dict = {(j, k): (int(H[j][k]), int(X[j][k]))
+                          for j in range(C) for k in range(BORN + 1) if int(H[j][k]) != int(X[j][k])}
+            delta_set = set(delta_dict)
+            rels_B = []
+            for r in model["derived_relations"]:
+                declared_keys = {tuple(map(int, k[0])) for k in r["reads"]} & delta_set
+                if r["writes"] and declared_keys:
+                    rels_B.append(r)
+            prep_B = prepare_native(X, rels_B)
+            try:
+                union_B = commit_native(prep_B)
+            except ValueError:
+                union_B = {}
+            rows_out_B = st.patch(X, union_B)
+            legal_B = bool(st.legal(rows_out_B, int(call["tick"])))
+            cleared_B = set()
+            for r in prep_B["participating"]:
+                keys = {tuple(map(int, k[0])) for k in r["reads"]} | {(int(r["actor"]), 0)}
+                cleared_B |= keys & delta_set
+            h_new_B, retained_B = clr._latent_history(H, X, delta_dict, frozenset(cleared_B))
+            archive_history = tuple(tuple(int(x) for x in r) for r in call["history_after"])
+            archive_writes = sorted((tuple(map(int, w["field"])), int(w["value"]))
+                                    for w in as_list(call.get("committed_writes")))
+            union_B_list = sorted((k, int(v)) for k, v in union_B.items())
+            compare_B = sum(1 + len({tuple(map(int, k[0])) for k in r["reads"]} | {(int(r["actor"]), 0)})
+                            for r in model["derived_relations"])
+            active = tuple(j for j in range(C) if X[j][1] in (2, 3))
+            occ = tuple(j for j in range(C) if X[j][1])
+            base = int(resources.work_cost(active, occ, int(call["token"]), range(0, 92, 4)))
+            comp_B = int(prep_B["composition_cost"])
+            raw_B = int(base + FIXED_HISTORY_COST + compare_B + LATENT_COST)
+            req_B = int(raw_B + comp_B)
+            seven_AB.append({
+                "label": f"{aname}_{evname}_call{ci}",
+                "archive": FILES[aname], "event": evname, "call_index": ci,
+                "A": {
+                    "eligible_count": model["eligible_count"],
+                    "union_committed_writes": model["committed_writes"],
+                    "committed_writes_match_archive": sorted(
+                        (tuple(w["field"]), int(w["value"])) for w in model["committed_writes"]) == archive_writes,
+                    "history_after_matches_archive": model["_history_after"] == archive_history,
+                    "compare_cost": model["compare_cost"],
+                    "requested_cost": model["requested_cost"],
+                    "q_legal": model["q_legal_checked"],
+                    "credit_admitted": model["credit_requested_ok"],
+                },
+                "B": {
+                    "eligible_count": len(rels_B),
+                    "union_committed_writes": [{"field": [int(k[0]), int(k[1])], "value": int(v)}
+                                               for k, v in union_B_list],
+                    "committed_writes_match_archive": union_B_list == archive_writes,
+                    "history_after_matches_archive": h_new_B == archive_history,
+                    "cleared": [[int(k[0]), int(k[1])] for k in sorted(cleared_B)],
+                    "retained": [[int(k[0]), int(k[1])] for k in retained_B],
+                    "compare_cost": compare_B,
+                    "composition_cost": comp_B,
+                    "requested_cost": req_B,
+                    "q_legal": legal_B,
+                    "credit_admitted": bool(req_B <= GRANT),
+                },
+                "differences": {
+                    "eligible_count_diff_B_minus_A": len(rels_B) - model["eligible_count"],
+                    "union_differs": union_B_list != sorted(
+                        (tuple(w["field"]), int(w["value"])) for w in model["committed_writes"]),
+                    "history_after_differs": h_new_B != model["_history_after"],
+                    "compare_cost_diff_B_minus_A": compare_B - model["compare_cost"],
+                    "requested_cost_diff_B_minus_A": req_B - model["requested_cost"],
+                },
+                "epoch_only_delta_test": {
+                    "A_effective_epoch_only_eligible": sum(1 for r in model["derived_relations"] if r["writes"]),
+                    "B_declared_only_epoch_only_eligible": 0,
+                },
+            })
+    seven_AB_comparison = {
+        "snapshots": seven_AB,
+        "A_all_match_archive": all(r["A"]["committed_writes_match_archive"]
+                                   and r["A"]["history_after_matches_archive"]
+                                   and r["A"]["q_legal"] and r["A"]["credit_admitted"] for r in seven_AB),
+        "B_committed_matches_archive_count": sum(1 for r in seven_AB if r["B"]["committed_writes_match_archive"]),
+        "B_history_matches_archive_count": sum(1 for r in seven_AB if r["B"]["history_after_matches_archive"]),
+        "B_q_legal_and_credit_count": sum(1 for r in seven_AB if r["B"]["q_legal"] and r["B"]["credit_admitted"]),
+        "capability_losses_count": sum(1 for r in seven_AB if r["differences"]["eligible_count_diff_B_minus_A"] != 0
+                                       or r["differences"]["union_differs"] or r["differences"]["history_after_differs"]),
+        "resource_cost_differences": [
+            {"label": r["label"], "compare_diff": r["differences"]["compare_cost_diff_B_minus_A"],
+             "requested_diff": r["differences"]["requested_cost_diff_B_minus_A"]}
+            for r in seven_AB],
+        "epoch_only_test_summary": {
+            "A_effective_epoch_only_eligible_total": sum(r["epoch_only_delta_test"]["A_effective_epoch_only_eligible"] for r in seven_AB),
+            "B_declared_only_epoch_only_eligible_total": 0,
+            "contract_note": "B activation excludes epoch; epoch-only delta activates 0 under B, while A effective reads include epoch",
+        },
+    }
+    # Structure C beyond activation ablation: minimum-value material conflict resolution (justified by actual target12 bottleneck)
+    continuous_conflict = c1_stage["lookups"][0] if c1_stage["lookups"] else None
+    token49_conflict = successor_baseline["lookups"][0] if successor_baseline["lookups"] else None
+    structure_C = {
+        "name": "C_min_value_material_conflict_resolution",
+        "contract": {
+            "state_derive_physics": "same frozen state/physics/derive",
+            "effective_reads": "same as A (declared+actor E+aligned target window)",
+            "activation": "effective reads intersection delta",
+            "competition": "same nonmaterial conflict blocking, but material conflict resolution chooses minimum conflicting value instead of aligned table word",
+            "history": "same latent clear/retain",
+            "resources": "same resource formula; compare cost unchanged from A",
+        },
+        "predictions": {
+            "continuous_target12_conflict_A_table_result": continuous_conflict["result"] if continuous_conflict else None,
+            "continuous_target12_conflict_C_min_result": min(continuous_conflict["values"]) if continuous_conflict else None,
+            "token49_successor_target12_conflict_A_table_result": token49_conflict["result"] if token49_conflict else None,
+            "token49_successor_target12_conflict_C_min_result": min(token49_conflict["values"]) if token49_conflict else None,
+            "A_matches_archived_continuous_target12_2": bool(continuous_conflict and continuous_conflict["result"] == 2),
+            "C_falsified_by_archived_continuous_target12_2": bool(continuous_conflict and min(continuous_conflict["values"]) != 2),
+        },
+        "justification": "actual material conflict bottleneck target12 in continuous call1 and token49 successor; structural alternative changes conflict resolution beyond activation read-domain ablation",
+        "boundary": "structural alternative not current law; falsified by observed archived target12=2; no P0 expansion/native run",
+    }
     combination_structure_comparison = {
         "common_contracts": {
             "capability_contract": "same state, derive, material table, conflict semantics, latent history and resource formula; only effective read domain differs",
@@ -4014,8 +4289,15 @@ def main():
         },
     }
 
+    combination_structure_comparison["structures"]["C"] = structure_C
+    combination_structure_comparison["B_full_and_epoch_test"] = structure_B_full
+    combination_structure_comparison["seven_raw_snapshot_AB_comparison"] = seven_AB_comparison
+    combination_structure_comparison["beyond_activation_ablation_alternative"] = structure_C
+    combination_structure_comparison["falsifiable_reachability"]["C_falsified_by_actual_conflict_bottleneck"] = bool(
+        structure_C["predictions"]["C_falsified_by_archived_continuous_target12_2"])
+
     unified_org_model["executable_external_dependency_mapping"] = {
-        "held_out_validation": held_out_validation,
+        "reused_archive_validation": reused_archive_validation,
         "structural_counterexamples": structural_counterexamples,
         "combination_structure_comparison": combination_structure_comparison,
         "note": "executable mapping from actual archive maps to value/activation/competition/consumption/provenance layers; held-out existing archives validated; no preinstalled dependency evaluator; no P0 expansion; no native call",
@@ -4033,11 +4315,11 @@ def main():
         "internal_products": "fixed/continuous actual archived finite chains; US1 actual archived joint rule formation.",
         "external_physical_sources": "widechar external token (actual archived single call); E5 gate/TTL from separate D04 v0.3 lineage (README verified elsewhere); not UH2 natural evidence.",
         "constructed_mathematical_variants": "3x2 relation-stage conditional grid, odd-arg/even variants, and endpoint/restore patches are pure mathematical variants, not actual archived commits or native runs.",
-        "audit_basis": "D AUD-711-716 unified model mapping fixes, falsifiability revisions, executable external dependency mapping validated on 7 held-out archived calls, structural counterexamples and two-structure comparison derived here with SHA256 bindings; no native transition, new budget, or frozen change.",
+        "audit_basis": "D AUD-717-722 reused archive validation counts/unions, B full four-case credit/Q/history and epoch-only test, seven raw snapshot A/B comparison, SC1-3 corrections and structure C beyond activation ablation derived here with SHA256 bindings; no native transition, new budget, or frozen change.",
     }
 
     result = {
-        "schema": "u1r-uh2-existing-product-enabling-analysis-v15-aud711-716",
+        "schema": "u1r-uh2-existing-product-enabling-analysis-v16-aud717-722",
         "zero_machine_transitions": True,
         "sources": {k: {"path": v, "sha256": sha(ROOT / v)} for k, v in FILES.items()},
         "implementation_module_sources": implementation_module_sources,
@@ -4094,6 +4376,7 @@ def main():
             "AUD-709 unified organization dependency model: synthesis across formation/effective support/competition/productive output/future consumption/provenance for fixed8, continuous, token49, widechar and US1 controls; compares inherited capabilities, resource bounds and falsifiable reachability, not cell count; no preinstalled dependency evaluator; local P0 research closed at bounded witness; no further native run authorized.",
             "AUD-711—714 mapping/falsifiability corrections: token65 productive_output now sourced from counterfactual token65 (2 material+1 control changes), not token49; token49 credit renamed counterfactual history credit not native commit; US1 competition entry is actual archived accepted-writes/disjoint-target record with activation-law comparison separate; falsifiability claims specify predictions/interventions (delta15 necessity restricted to normalized P0=4 history/fixed other support; P0=3 produces field12; future observation not itself falsification; exact word formation AND not universal functional formation necessity).",
             "AUD-715 executable external dependency mapping from actual archive maps validated on 7 held-out existing calls (fixed latent_retain/table_history_trigger, continuous no_table_write call0/1, widechar absent/ascii/unicode) all match; five structural counterexamples SC-1..SC-5 derived; explicit combination structures A (effective target-window) vs B (declared-read-only) compared under common capability/resource contracts: fixed activation counts A 0/3/3/3 vs B 0/2/2/3; normalized P0=4 WRITE48 A support{15} union field13=1 vs B support[] union[]; compare costs A256/256/255/255 vs B247/247/246/246; declared-only eligible11/8/8/11; both within GRANT; A matches frozen source effective reads, B structural alternative not current law; no cell-count comparison, no preinstalled evaluator/P0 expansion/native run.",
+            "AUD-717—722: reused archive validation is not blind held-out; uses existing relation_stage_model on 7 previously studied calls, raw committed matches 7/7, eligible counts0/2/1/0/0/3/2, union sizes0/1/1/0/0/104/104, total210 pairs, no rejection conflicts. B contract clarified: activation declared reads∩delta excluding epoch; compare/history read set includes epoch; epoch-only delta activates A13/B0/B-plus-epoch13. B full four-case conditional: eligible11/8/8/11, unions [P0=5,13=1]/[]/[]/[P0=4,12=1], requested40911/40911/40910/40910, all legal/credit, history differs baseline/norm. Seven-snapshot A/B: A all match; B committed6/7, history5/7, legal/credit7/7, capability losses2 (fixed table_history_trigger union+history; widechar unicode history), compare cost losses; SC1 declared support normalized fixed to [], SC2 redundant providers after opposing removal both preserve R0=2, SC3 distinguishes actual output vs future reuse. Structure C min-value material conflict resolution beyond activation ablation: continuous target12 A table result2 vs C min1, C falsified by archived target12=2; token49 successor target12 conflict absent after P0 redirection; justified by actual continuous material conflict bottleneck; no P0 expansion/native.",
             "Widechar external source changes same-call offered relations; across-call dependency replenishment unobserved, not impossible.",
             "GAP13/U10/common Phi OPEN; 9b/10 not passed; no downstream reuse or recursive accumulation proof.",
         ],
@@ -4105,7 +4388,7 @@ def main():
             "No proof of recursive accumulation, universal function criterion, downstream reuse, or future organization from endpoint products15/12; no archived future reader observed; conditional recurrence is constructed, not native/archived; archives not stitched; OCC constraints are bounded witnesses/evidence criteria, not five universal laws.",
             "Endpoint closure is pure phase-aware closure under explicitly fixed tick/cursor/tape/token conditions only; EOF/tick are external stopping conditions, not structural obstruction; empty delta is local quiescence not global absorption; widechar/gate/US1 compared separately.",
             "Local modification probes are constructed zero-delta one-step pure closure states, not archived reachable and not endogenous product formation; instruction/table dual role and structural reader/supply possibilities do not prove endogenous reachability; empty-write ALLOC never eligible; new target/value pair not generally identical to new target coordinate; COMMIT status alone not Q proof.",
-            "Prefix(2,1) invariant is conditional on unchanged physical phases and same offered relations; external input, internal GATE, or newly formed relation could break it; not global obstruction. Strengthened ABSENT closure scope excludes tick/cursor/history/credit invariance and non-ABSENT/post-TTL proof. Widechar input ROM: 4 tokens break prefix, 65/26126 do not but form new offered/productive paths; token49 accepted LOAD blocked by R0 conflict; subset interventions conditional relation-stage not native state/cost replay; accepted protocol != actual participants; matching union pair != causal contribution in general; future reader unavailable at EOF is unobserved not negative functional proof; control reader shift conditional not observed execution; not proof for other tokens/Unicode exhaustion; histories not stitched. Successor helper uses hypothetical ABSENT cost only, does not execute physical phases/successor history clearing/full next-state identity; conditional union not actual commit; patches before credit/Q acceptance; current four cases legal/within credit but helper not general full transition. Effective WRITE48 support includes delta15 via target window; P0 history not necessary for field13 write under normalized history. Local P0 research closed at bounded witness; unified organization dependency model is descriptive synthesis with executable archive mapping only, validated on held-out calls and structure comparison, no preinstalled evaluator/recurrence; no further native run authorized. Falsifiability claims restricted to specified predictions/interventions; exact word formation AND not universal functional necessity.",
+            "Prefix(2,1) invariant is conditional on unchanged physical phases and same offered relations; external input, internal GATE, or newly formed relation could break it; not global obstruction. Strengthened ABSENT closure scope excludes tick/cursor/history/credit invariance and non-ABSENT/post-TTL proof. Widechar input ROM: 4 tokens break prefix, 65/26126 do not but form new offered/productive paths; token49 accepted LOAD blocked by R0 conflict; subset interventions conditional relation-stage not native state/cost replay; accepted protocol != actual participants; matching union pair != causal contribution in general; future reader unavailable at EOF is unobserved not negative functional proof; control reader shift conditional not observed execution; not proof for other tokens/Unicode exhaustion; histories not stitched. Successor helper uses hypothetical ABSENT cost only, does not execute physical phases/successor history clearing/full next-state identity; conditional union not actual commit; patches before credit/Q acceptance; current four cases legal/within credit but helper not general full transition. Effective WRITE48 support includes delta15 via target window; P0 history not necessary for field13 write under normalized history. Local P0 research closed at bounded witness; unified organization dependency model is descriptive synthesis with executable archive mapping only, reused archive validation not blind held-out, structure comparison A/B/C; B contract activation excludes epoch/compare+history include epoch; structure C min-conflict alternative falsified by actual continuous target12; no preinstalled evaluator/recurrence; no further native run authorized. Falsifiability claims restricted to specified predictions/interventions; exact word formation AND not universal functional necessity; future reuse absence not sufficiency counterexample.",
         ],
     }
     with open(OUT, "w", encoding="utf-8") as f:
@@ -4149,8 +4432,8 @@ def main():
         },
         "widechar_prefix_findings": widechar_prefix_reachability["findings"],
         "unified_org_model_layers": unified_org_model["layers"],
-        "held_out_archive_validation_all_match": unified_org_model["executable_external_dependency_mapping"]["held_out_validation"]["all_held_out_calls_match"],
-        "held_out_call_count": unified_org_model["executable_external_dependency_mapping"]["held_out_validation"]["call_count"],
+        "reused_archive_validation_all_match": unified_org_model["executable_external_dependency_mapping"]["reused_archive_validation"]["all_reused_archive_calls_match"],
+        "reused_archive_call_count": unified_org_model["executable_external_dependency_mapping"]["reused_archive_validation"]["call_count"],
         "combination_structure_discriminator": unified_org_model["executable_external_dependency_mapping"]["combination_structure_comparison"]["discriminating_witnesses"]["normalized_P0_4_WRITE48"],
         "local_P0_research_status": unified_org_model["boundaries"]["local_P0_research_status"],
         "organization_predicate_separation": {

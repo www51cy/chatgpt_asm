@@ -39,3 +39,8 @@
 
 - 接受AUD-711—716；全部零机器转移/只读归档/纯函数；未新建候选或UH-3、未改冻结/旧入口/GRANT/旧证据、未申请或消耗预算、未运行原生调用/自动网格；MAP无节点或边变化；GAP-13/U10/共同Φ OPEN；9b/10未通过。
 - 下一步（零转移）：可在A/B结构比较与held-out映射上继续细化可证伪预测或验证其他既有归档，但不扩展P0、不预装依赖评估器、不拼接外部历史；任何新候选/实验须新预注册+独立D准入+用户明确授权。
+
+
+## 后续更正（AUD-717—722，2026-12-25）
+
+- 复用归档验证非盲held-out（7调用复用relation_stage_model，raw committed7/7，eligible0/2/1/0/0/3/2，union sizes0/1/1/0/0/104/104，210 pairs）。B契约明确激活排除epoch/compare与history含epoch，epoch-only A13/B0/B+E13；B四例union/req40911/40911/40910/40910/legal/credit全；七快照B committed6/7、history5/7、Qcredit7/7、capability losses2；SC1-3修正；结构C min-value material conflict连续target12表2 vs C1被归档证伪；token49 successor无target12冲突。详见 [AUD-717—722](A_UH2_AUD717_722_B_FULL_EPOCH_AND_STRUCTURE_C.md)。

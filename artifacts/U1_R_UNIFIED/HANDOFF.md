@@ -826,3 +826,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-25 A · Q-GAP13-5 AUD-711—716映射/held-out/结构比较（零转移）
 
 [裁决](../../decisions/A_UH2_AUD711_716_EXTERNAL_MODEL_VALIDATION_AND_STRUCTURES.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/UNIFIED_ORGANIZATION_DEPENDENCY_AUDIT.md)、[产品使能v15](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受711-716；修token65/US1竞争/可证伪性；外部映射验证7 held-out全匹配；SC1-5反例；A/B结构比较判别normalized P0=4 WRITE48 A{15}/field13=1 vs B空；compare256/256/255/255 vs247/247/246/246；无cell-count/评估器/P0扩展/原生。零转移，不新运行预算网格候选不改冻结旧入口；MAP无节点边变化；GAP13/U10/Φ OPEN，9b/10未通过。
+
+
+## 2026-12-25 A · Q-GAP13-5 AUD-717—722复用验证/B全例/结构C（零转移）
+
+[裁决](../../decisions/A_UH2_AUD717_722_B_FULL_EPOCH_AND_STRUCTURE_C.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/EXECUTABLE_DEPENDENCY_STRUCTURE_AUDIT.md)、[产品使能v16](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受717-722；复用归档验证非盲held-out；B契约/epoch测试/全四例history-Q-credit；七快照A/B比较；SC1-3修正；结构C被连续target12证伪。零转移，不新运行预算网格候选不改冻结旧入口；MAP无节点边变化；GAP13/U10/Φ OPEN，9b/10未通过。

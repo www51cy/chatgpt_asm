@@ -10,6 +10,9 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = Path(__file__).resolve().parent / "write_word_behavior_equivalence.json"
 M, BORN, C = 9, 101, 3
 
+def as_list(x):
+    return [] if x is None else (x if isinstance(x, list) else [x])
+
 def sha(p):
     h = hashlib.sha256()
     with open(p, "rb") as f:
@@ -211,7 +214,7 @@ def main():
         "write_activation_variant": activation(write_v, delta_v),
         "write_map_same_within_class": sorted(write_b.writes) == sorted(write_v.writes),
         "native_reader_discriminates": (not activation(read_b, delta_b)) and activation(read_v, delta_v),
-        "note": "With common history equal baseline rows, ordinary machine READ at another aligned window reads field59 and activates only the variant word; not merely external observer. Conditional relation witness, not full commit/transition; same local WRITE map holds.",
+        "note": "With common history equal baseline rows, ordinary machine READ at another aligned window reads field59 and activates only the variant word; not merely external observer. Variant initial R0=1 so its READ would be same-value (R0 1->1); activation/offer distinction is not proof of productive change; no full competition/credit calculation here. Conditional relation witness, not full commit/transition; same local WRITE map holds.",
     }
     assert reader_witness["read_supplies_R0_field59_baseline"] == 0
     assert reader_witness["read_supplies_R0_field59_variant"] == 1
@@ -239,18 +242,93 @@ def main():
     tick_arch = int(arch_c1["tick"])
     rels_base = offered_of(Xarch_base, tick_arch)
     rels_var = offered_of(Xarch_var, tick_arch)
-    delta_arch = {(j, k): (int(hist_arch[j][k]), int(Xarch_base[j][k]))
-                  for j in range(C) for k in range(BORN + 1) if hist_arch[j][k] != Xarch_base[j][k]}
-    def rel_summary(rels):
+    # AUD-616: derive delta independently for baseline and variant.
+    delta_base_arch = {(j, k): (int(hist_arch[j][k]), int(Xarch_base[j][k]))
+                       for j in range(C) for k in range(BORN + 1) if hist_arch[j][k] != Xarch_base[j][k]}
+    delta_var_arch = {(j, k): (int(hist_arch[j][k]), int(Xarch_var[j][k]))
+                      for j in range(C) for k in range(BORN + 1) if hist_arch[j][k] != Xarch_var[j][k]}
+    def rel_summary(rels, delta):
         return [{"actor": r.actor, "address": r.address, "kind": r.kind, "word": list(r.word),
                  "writes": [[list(k), int(v)] for k, v in r.writes],
-                 "activation": activation(r, delta_arch)} for r in rels]
-    sum_base = rel_summary(rels_base)
-    sum_var = rel_summary(rels_var)
+                 "activation": activation(r, delta)} for r in rels]
+    sum_base = rel_summary(rels_base, delta_base_arch)
+    sum_var = rel_summary(rels_var, delta_var_arch)
+    # AUD-619 full bounded relation-stage commit/history/cost comparison with independent deltas.
+    sys.path.insert(0, str(ROOT / "bases/U1-R/src"))
+    from u1r import unified_basis_v1 as ub, combination_v1 as clr, resources
+    tick_arch = int(arch_c1["tick"])
+    profile_arch = arch_c1["image"]["world"]["base"]["profile"]
+    active_arch = tuple(j for j in range(C) if Xarch_base[j][st.S] in (2, 3))
+    occ_arch = tuple(j for j in range(C) if Xarch_base[j][st.S])
+    token_arch = int(arch_c1["image"]["world"]["base"]["tape"][arch_c1["image"]["world"]["base"]["cursor"]]) if arch_c1["image"]["world"]["base"]["cursor"] < len(arch_c1["image"]["world"]["base"]["tape"]) else st.ABSENT
+    windows_arch = range(48 if profile_arch == "compat" else 0, 92, 4)
+    def full_relation_stage(X, rels, delta):
+        support = []
+        eligible = []
+        for r in rels:
+            keys = eff_rel(r) & set(delta)
+            dec = bool(r.writes and keys)
+            support.append((r.actor, r.address, tuple((k, *delta[k]) for k in sorted(keys)), dec))
+            if dec:
+                eligible.append(r)
+        compare = sum(1 + len(eff_rel(r)) for r in rels)
+        base_cost = resources.work_cost(active_arch, occ_arch, token_arch, windows_arch)
+        (_, nonmat, nontern, invalid, rejected, participating, pvalues, mconf,
+         lookups, compcost) = ub._prepare_composition(X, eligible)
+        requested = base_cost + 612 + compare + 276 + compcost
+        charged = requested
+        (rows_out, attempted, committed, composed_a, composed_c, lookups2,
+         cwrites, realization, status) = ub._compose_ub1(
+            X, participating, pvalues, mconf, tuple(lookups), tick_arch)
+        cleared = set()
+        if status == "COMMIT":
+            for r in committed:
+                cleared |= eff_rel(r) & set(delta)
+        h_new, retained = clr._latent_history(
+            tuple(tuple(r) for r in hist_arch), X, delta, frozenset(cleared))
+        return {
+            "status": status, "support": [[int(a), int(b), [[list(k), int(h), int(x)] for k, h, x in keys], bool(d)] for a, b, keys, d in support],
+            "eligible_count": len(eligible), "compare_cost": int(compare), "composition_cost": int(compcost),
+            "base_cost": int(base_cost), "charged_cost": int(charged), "cleared": [list(k) for k in sorted(cleared)],
+            "retained": [list(k) for k in sorted(retained)], "rows_out": [list(r) for r in rows_out],
+            "history_out": [list(r) for r in h_new],
+            "committed_writes": [{"field": list(k), "value": int(v)} for k, v in cwrites],
+            "composed_conflicts": list(composed_c), "blocked_keys": [list(k) for k in sorted(set(nonmat) | set(nontern) | set(invalid))],
+        }
+    full_base = full_relation_stage(Xarch_base, rels_base, delta_base_arch)
+    full_var = full_relation_stage(Xarch_var, rels_var, delta_var_arch)
+    # Baseline must match archived call1 actual result.
+    assert full_base["status"] == arch_c1["status"]
+    assert full_base["rows_out"] == [list(r) for r in arch_c1["image"]["world"]["base"]["rows"]]
+    assert full_base["history_out"] == [list(r) for r in arch_c1["history_after"]]
+    assert full_base["charged_cost"] == int(arch_c1["charged_cost"])
+    assert full_base["cleared"] == [[int(k[0]), int(k[1])] for k in as_list(arch_c1["latent_cleared"])]
+    # Next-context class test: apply same current writes (disjoint targets) to both patched rows.
+    next_words = {}
+    for name, X, full in (("baseline", Xarch_base, full_base), ("variant", Xarch_var, full_var)):
+        union = {tuple(w["field"]): int(w["value"]) for w in full["committed_writes"]}
+        rows_after_patch = st.patch(X, union)
+        word0 = [int(v) for v in rows_after_patch[0][M:M + 4]]
+        active_n = tuple(j for j in range(C) if rows_after_patch[j][st.S] in (2, 3))
+        occ_n = tuple(j for j in range(C) if rows_after_patch[j][st.S])
+        next_rel = relmod.derive(rows_after_patch, 0, 0, tick_arch + 1, occ_n, active_n)
+        next_words[name] = {
+            "committed_union": {str(list(k)): v for k, v in sorted(union.items())},
+            "word0_after_patch": word0,
+            "next_derive_offered": next_rel is not None,
+            "next_derive_kind": None if next_rel is None else next_rel.kind,
+            "next_derive_arg": (3 * word0[2] + word0[3]) if len(word0) == 4 else None,
+            "note": "Mathematical patch based on current offered/eligible writes; baseline actual archived commit; variant patch conditional mathematical only.",
+        }
+    assert next_words["baseline"]["next_derive_offered"] is True
+    assert next_words["variant"]["word0_after_patch"] == [0, 2, 1, 1]
+    assert next_words["variant"]["next_derive_offered"] is False
     archived_variant = {
         "archived_snapshot": "uh2_fixed8 S_uh2_rule_chain call1 pre_rel/history_before",
         "baseline_word0": [0, 2, 0, 1], "variant_word0": [0, 2, 1, 0],
-        "delta_keys": [list(k) for k in sorted(delta_arch)],
+        "delta_base_independent": {str(list(k)): list(v) for k, v in sorted(delta_base_arch.items())},
+        "delta_variant_independent": {str(list(k)): list(v) for k, v in sorted(delta_var_arch.items())},
+        "same_delta_count_not_keys": len(delta_base_arch) == len(delta_var_arch) == 2,
         "offered_count_base": len(rels_base), "offered_count_var": len(rels_var),
         "activation_decisions_equal": [x["activation"] for x in sum_base] == [x["activation"] for x in sum_var],
         "write_maps_equal": [x["writes"] for x in sum_base if x["actor"] == 0 and x["address"] == 0]
@@ -263,7 +341,19 @@ def main():
         "functional_projection_differences": [
             {"base": a, "variant": b} for a, b in zip(sum_base, sum_var) if a != b
         ][:4],
-        "note": "Archived snapshot variant context: exact state differs at word cells; offered/activation/writes compared under actual derived relations/effective reads; not new natural run.",
+        "full_relation_stage_comparison": {
+            "baseline": {k: full_base[k] for k in ["status", "eligible_count", "compare_cost", "composition_cost", "charged_cost", "cleared", "retained", "committed_writes", "composed_conflicts", "blocked_keys"]},
+            "variant": {k: full_var[k] for k in ["status", "eligible_count", "compare_cost", "composition_cost", "charged_cost", "cleared", "retained", "committed_writes", "composed_conflicts", "blocked_keys"]},
+            "rows_out_equal": full_base["rows_out"] == full_var["rows_out"],
+            "history_out_equal": full_base["history_out"] == full_var["history_out"],
+            "same_cost_status": (full_base["status"] == full_var["status"] == "COMMIT"
+                                 and full_base["compare_cost"] == full_var["compare_cost"]
+                                 and full_base["composition_cost"] == full_var["composition_cost"]
+                                 and full_base["charged_cost"] == full_var["charged_cost"]),
+            "next_context_class": next_words,
+            "note": "Baseline matches actual archive commit; variant is mathematical patch only; projected equality now does not imply forward congruence: variant next word [0,2,1,1] even arg4 selects child and with no valid child no offered WRITE, conditional on other fields/no physical change.",
+        },
+        "note": "Archived snapshot variant context: independent deltas (two keys each, different keys); current offered/activation/write projection equal; exact state differs; next-context class differs. Not new natural run.",
     }
 
     result = {
@@ -272,7 +362,8 @@ def main():
         "sources": {"physics.py": sha(ROOT / "bases/U1-R/src/u1r/physics.py"),
                     "relations.py": sha(ROOT / "bases/U1-R/src/u1r/relations.py"),
                     "state.py": sha(ROOT / "bases/U1-R/src/u1r/state.py"),
-                    "observe.py": sha(ROOT / "bases/U1-R/src/u1r/observe.py")},
+                    "observe.py": sha(ROOT / "bases/U1-R/src/u1r/observe.py"),
+                    "fixed8_result": sha(ROOT / "artifacts/U1_R_UNIFIED/unified_history_v2/validation_8_result.json")},
         "conditional_local_theorem": {
             "scope": "Fixed actor/address and other snapshot fields; same legal state; native derive op2 WRITE.",
             "partition": "All odd args {1,3,5,7} select self; all even args {0,2,4,6,8} select child. 9 WRITE words partition 4/5.",
@@ -325,6 +416,7 @@ def main():
             "same_successor_rows": False,
             "same_relation_observation": False,
             "same_full_behavior_under_defined_observation": False,
+            "projected_equality_now_vs_forward_congruence": "Projected equality at current offered/activation/write stage does not imply forward congruence: variant next word class changes and next offered WRITE disappears (conditional patch); exact material equality is not required as functional identity.",
             "note": "Local function equivalence is not full successor/behavior equivalence; exact-state observation distinguishes immediately while projected functional observation may not; parity theorem requires fixed external fields/target guards; self WRITE can overlap its own word so old target value may differ; rows_out is a patch not full successor; compare width is not total cost; observation-relative equivalence must declare observer and admissible inputs.",
         },
         "boundaries": [

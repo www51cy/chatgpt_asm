@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-25 A · Q-GAP13-5 AUD-615—620独立delta/完整关系阶段比较与下一上下文类判别（零转移）。** [裁决](decisions/A_UH2_AUD615_620_INDEPENDENT_DELTA_AND_NEXT_CONTEXT_CLASS.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/NATIVE_READER_PROJECTION_AUDIT.md) · [WRITE等价v3](science/Q-GAP13-5_UH2_CONTINUOUS/write_word_behavior_equivalence.json) · [MAP](PROJECT_MAP.md)。接受615-620；归档context独立delta(base键9,12/variant键9,11同数量不同键)，分别有效交集激活6/6；reader variant R0=1同值激活非生产证明/来源补SHA。full relation-stage：baseline匹配归档，variant同eligible3/status/compare45/comp0/charged40709/写，但cleared base{9,12}/var{9,11}、rows/history不同；patch后baseline word[0,2,0,1] arg1仍offer WRITE，variant word[0,2,1,1] arg4 child CHILD=0无offer；投影现值相等不保前向同余，不要求精确材料相等作为功能身份。无新运行预算网格；不建候选不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。
+
+
 **2026-12-25 A · Q-GAP13-5 AUD-609—614有效读取激活更正与原生竞争读取者/投影分析（零转移）。** [裁决](decisions/A_UH2_AUD609_614_NATIVE_READER_DISCRIMINATION_AND_PROJECTION.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/WRITE_BEHAVIOR_EQUIVALENCE_AUDIT.md) · [WRITE等价v2](science/Q-GAP13-5_UH2_CONTINUOUS/write_word_behavior_equivalence.json) · [MAP](PROJECT_MAP.md)。接受609-614；D 27/27读/有效读/写吻合(奇4 raw8/eff12/compare13/write(0,18)=1；偶5 raw11/eff15/compare16/write(1,18)=1)；激活改effective reads；delta(0,17)raw false/eff true；共同历史baseline空/variant delta59,60激活false/true。原生竞争READ[0,1,0,0] P0=50读字段59供R0=0/1，共同历史仅variant READ激活，WRITE局部写映射同非仅external observer。归档fixed call1 variant：offered3同/激活同/写同/去word-read投影同/exact state异；补scope固定外部域/target guards/self重叠/child distinct/patch非全后继/compare宽度非总cost/观测相对非布尔普遍。不新运行预算网格；不建候选不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。
 
 

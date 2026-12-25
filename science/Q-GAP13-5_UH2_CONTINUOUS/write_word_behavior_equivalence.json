@@ -8,17 +8,155 @@
    0,
    1
   ],
-  "delta_keys": [
-   [
+  "delta_base_independent": {
+   "[0, 12]": [
     0,
-    9
+    1
    ],
-   [
-    0,
-    12
+   "[0, 9]": [
+    2,
+    0
    ]
-  ],
+  },
+  "delta_variant_independent": {
+   "[0, 11]": [
+    0,
+    1
+   ],
+   "[0, 9]": [
+    2,
+    0
+   ]
+  },
   "exact_state_equal": false,
+  "full_relation_stage_comparison": {
+   "baseline": {
+    "blocked_keys": [],
+    "charged_cost": 40709,
+    "cleared": [
+     [
+      0,
+      9
+     ],
+     [
+      0,
+      12
+     ]
+    ],
+    "committed_writes": [
+     {
+      "field": [
+       0,
+       9
+      ],
+      "value": 0
+     },
+     {
+      "field": [
+       0,
+       12
+      ],
+      "value": 1
+     },
+     {
+      "field": [
+       0,
+       15
+      ],
+      "value": 2
+     }
+    ],
+    "compare_cost": 45,
+    "composed_conflicts": [],
+    "composition_cost": 0,
+    "eligible_count": 3,
+    "retained": [],
+    "status": "COMMIT"
+   },
+   "history_out_equal": false,
+   "next_context_class": {
+    "baseline": {
+     "committed_union": {
+      "[0, 12]": 1,
+      "[0, 15]": 2,
+      "[0, 9]": 0
+     },
+     "next_derive_arg": 1,
+     "next_derive_kind": "WRITE",
+     "next_derive_offered": true,
+     "note": "Mathematical patch based on current offered/eligible writes; baseline actual archived commit; variant patch conditional mathematical only.",
+     "word0_after_patch": [
+      0,
+      2,
+      0,
+      1
+     ]
+    },
+    "variant": {
+     "committed_union": {
+      "[0, 12]": 1,
+      "[0, 15]": 2,
+      "[0, 9]": 0
+     },
+     "next_derive_arg": 4,
+     "next_derive_kind": null,
+     "next_derive_offered": false,
+     "note": "Mathematical patch based on current offered/eligible writes; baseline actual archived commit; variant patch conditional mathematical only.",
+     "word0_after_patch": [
+      0,
+      2,
+      1,
+      1
+     ]
+    }
+   },
+   "note": "Baseline matches actual archive commit; variant is mathematical patch only; projected equality now does not imply forward congruence: variant next word [0,2,1,1] even arg4 selects child and with no valid child no offered WRITE, conditional on other fields/no physical change.",
+   "rows_out_equal": false,
+   "same_cost_status": true,
+   "variant": {
+    "blocked_keys": [],
+    "charged_cost": 40709,
+    "cleared": [
+     [
+      0,
+      9
+     ],
+     [
+      0,
+      11
+     ]
+    ],
+    "committed_writes": [
+     {
+      "field": [
+       0,
+       9
+      ],
+      "value": 0
+     },
+     {
+      "field": [
+       0,
+       12
+      ],
+      "value": 1
+     },
+     {
+      "field": [
+       0,
+       15
+      ],
+      "value": 2
+     }
+    ],
+    "compare_cost": 45,
+    "composed_conflicts": [],
+    "composition_cost": 0,
+    "eligible_count": 3,
+    "retained": [],
+    "status": "COMMIT"
+   }
+  },
   "functional_projection_differences": [
    {
     "base": {
@@ -65,10 +203,11 @@
     }
    }
   ],
-  "note": "Archived snapshot variant context: exact state differs at word cells; offered/activation/writes compared under actual derived relations/effective reads; not new natural run.",
+  "note": "Archived snapshot variant context: independent deltas (two keys each, different keys); current offered/activation/write projection equal; exact state differs; next-context class differs. Not new natural run.",
   "offered_count_base": 3,
   "offered_count_var": 3,
   "projection_excluding_word_read_values_equal": true,
+  "same_delta_count_not_keys": true,
   "variant_word0": [
    0,
    2,
@@ -322,6 +461,7 @@
  },
  "predicate_separation": {
   "note": "Local function equivalence is not full successor/behavior equivalence; exact-state observation distinguishes immediately while projected functional observation may not; parity theorem requires fixed external fields/target guards; self WRITE can overlap its own word so old target value may differ; rows_out is a patch not full successor; compare width is not total cost; observation-relative equivalence must declare observer and admissible inputs.",
+  "projected_equality_now_vs_forward_congruence": "Projected equality at current offered/activation/write stage does not imply forward congruence: variant next word class changes and next offered WRITE disappears (conditional patch); exact material equality is not required as functional identity.",
   "same_activation_for_same_delta_keys": true,
   "same_compare_cost_width": true,
   "same_full_behavior_under_defined_observation": false,
@@ -349,7 +489,7 @@
    ]
   ],
   "native_reader_discriminates": true,
-  "note": "With common history equal baseline rows, ordinary machine READ at another aligned window reads field59 and activates only the variant word; not merely external observer. Conditional relation witness, not full commit/transition; same local WRITE map holds.",
+  "note": "With common history equal baseline rows, ordinary machine READ at another aligned window reads field59 and activates only the variant word; not merely external observer. Variant initial R0=1 so its READ would be same-value (R0 1->1); activation/offer distinction is not proof of productive change; no full competition/credit calculation here. Conditional relation witness, not full commit/transition; same local WRITE map holds.",
   "read_activation_baseline": false,
   "read_activation_variant": true,
   "read_relation_actor0_addr0": {
@@ -384,6 +524,7 @@
  },
  "schema": "u1r-uh2-write-word-behavior-equivalence-v2-aud609-613",
  "sources": {
+  "fixed8_result": "837a4ef760865cd6a9385e01a1e8b3efc3dbbf5cfd6e586fa0457758e0e58381",
   "observe.py": "ff3adbdb87454ca6c39cc388e3f7b37060b46d4fd0b736d73531a17118d377f4",
   "physics.py": "2814b5ae1523ec64feb053beef6c67d6b6bf9040f8ecdeda04dab9e5d999c1ca",
   "relations.py": "431f3f6e51f93496fbaab65633b286a5345ba695ee580feb408c70097df24eeb",

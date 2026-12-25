@@ -741,3 +741,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-25 A · Q-GAP13-5 AUD-609—614原生读取者判别（零转移）
 
 [裁决](../../decisions/A_UH2_AUD609_614_NATIVE_READER_DISCRIMINATION_AND_PROJECTION.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/WRITE_BEHAVIOR_EQUIVALENCE_AUDIT.md)、[WRITE等价v2](../../science/Q-GAP13-5_UH2_CONTINUOUS/write_word_behavior_equivalence.json)、[MAP](../../PROJECT_MAP.md)。接受609-614；有效读取激活/原生READ判别/归档variant投影/scope边界；不建候选预算/不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。
+
+
+## 2026-12-25 A · Q-GAP13-5 AUD-615—620独立delta与下一上下文类（零转移）
+
+[裁决](../../decisions/A_UH2_AUD615_620_INDEPENDENT_DELTA_AND_NEXT_CONTEXT_CLASS.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/NATIVE_READER_PROJECTION_AUDIT.md)、[WRITE等价v3](../../science/Q-GAP13-5_UH2_CONTINUOUS/write_word_behavior_equivalence.json)、[MAP](../../PROJECT_MAP.md)。接受615-620；独立delta/full stage/next class判别；不建候选预算/不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。

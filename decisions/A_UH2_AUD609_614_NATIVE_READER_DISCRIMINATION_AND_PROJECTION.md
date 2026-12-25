@@ -26,3 +26,10 @@
 
 - 接受AUD-609—614；完成有效读取/原生竞争READ判别/归档快照投影分析；不建UH-3/新候选源码、不申请或消耗预算、不重跑、不改冻结/旧入口/GRANT/旧证据；GAP-13/U10/共同Φ OPEN；MAP无节点边变化，9b/10未通过。
 - 下一步（零转移）：可在归档快照/合法构造状态上用数学模型比较原生上下文（派生历史、有效读、竞争关系、投影、费用/commit）的等价类或辨别条件；不新运行/网格/目标；任何实际候选/实验须新预注册+独立D准入+用户明确授权。
+
+
+## 更正（AUD-615—620，2026-12-25）
+
+- 归档context独立delta(base键9,12 vs variant键9,11)；分别有效交集激活6/6。
+- full relation-stage：baseline匹配归档，variant同费用/写但cleared/rows/history不同；patch后baseline下一offer WRITE arg1，variant[0,2,1,1] arg4 child不可用无offer。
+- reader variant R0=1同值；投影现值相等不保前向同余。详见 [AUD-615—620](A_UH2_AUD615_620_INDEPENDENT_DELTA_AND_NEXT_CONTEXT_CLASS.md)。

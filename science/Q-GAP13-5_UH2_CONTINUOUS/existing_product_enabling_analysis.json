@@ -347,7 +347,7 @@
   "Constructed variants (3x2 grid, restore patches, odd/even variants, endpoint patches) separated from actual archived evidence.",
   "Conditional on legal relation stage and per-tick credit admission; not full native replay; general closure not accepted beyond verified fixtures.",
   "Conditional recurrence beyond archived stage1 requires new authorized physical/native calls (not extra credit under native per-tick rule); it is not archived or authorized and is not preinstalled recurrence; physical phases may differ.",
-  "No proof of recursive accumulation, universal function criterion, or downstream reuse."
+  "No proof of recursive accumulation, universal function criterion, downstream reuse, or future organization from endpoint products15/12; no archived future reader observed; conditional recurrence is constructed, not native/archived; archives not stitched."
  ],
  "causal_dependency_model_synthesis": {
   "executable_layers": {
@@ -1022,7 +1022,8 @@
   "Native source check and archive costs (call0 charged40709/remaining12539; call1 charged40717/remaining12531, committed) prove per-tick raw/requested-vs-GRANT admission and successor GRANT-charged; prior remaining credit is not an admission bound; stage2 requested40717<=GRANT passes per-tick admission; prior cumulative-sum interpretation corrected.",
   "Actual archived continuous endpoint matches v2,d1 stage1 and has post-step delta12; planned_steps=2 exhausted, cursor2<tape3 (not physical EOF), authorization exhausted and no third call authorized; physical phases may differ and recurrence beyond stage1 is conditional only.",
   "Separated chain classification: fixed8 S_uh2_rule_chain and US1 recombine_both add new offered reader locus actor0 addr0 WRITE [0,15]=2 plus new offered target15; continuous cond chain activation/context change no new reader locus/target/value; no_table_write and onlyB/C no new target; recurrence derived no new reader/target/value.",
-  "Organization-to-organization dependency: fixed/US1 call0 products fields9,12 change addr0 window word [2,2,0,0] op8 unsupported -> [0,2,0,1] op2 self WRITE, overlapping new reader word/read coordinates and forming new target15; continuous call0 product field11 changes existing window word [2,1,0,0] -> [2,1,2,0] (both op7 unsupported), selected table entry 0->2, activation changed, no new locus/target/value.",
+  "Organization-to-organization dependency: fixed/US1 call0 products fields9,12 change addr0 window word [2,2,0,0] op8 unsupported -> [0,2,0,1] op2 WRITE arg1 parity1, with link/phase/value continuity expected word matching actual; continuous call0 product field11 changes existing window word [2,1,0,0] -> [2,1,2,0] (both op7 unsupported), observed call1 target12 commit 0->2 (counterfactual prior word lookup 0 is not observed output), activation changed, no new locus/target/value.",
+  "Predicate separation and law constraints: fixed/US1 exact call1 word requires both P9 and P12; fixed activation supports either key while US1 new-reader activation supports both; continuous exact output2 requires delta11 and selected value2; new reader/target structure not required for context output and not productive evidence without observed commit/provenance. US1 controls: both word [0,2,0,1] new actor0 addr0 and target15; onlyB word [0,2,0,0]; onlyC [2,2,0,1]; new reader/actual change only both. No archived future reader of product15/12 in same event; conditional recurrence adds no new reader; absence not impossibility and archives not stitched.",
   "Widechar external source changes same-call offered relations; across-call dependency replenishment unobserved, not impossible.",
   "GAP13/U10/common Phi OPEN; 9b/10 not passed; no downstream reuse or recursive accumulation proof."
  ],
@@ -6964,7 +6965,7 @@
   }
  },
  "evidence_separation": {
-  "audit_basis": "D AUD-651-656 independent projection check, credit-rule source correction, separated reader/supply/activation classification and conditional recurrence re-derived here with SHA256 archive/implementation-module bindings; no native transition, new budget, or frozen change.",
+  "audit_basis": "D AUD-657-662 raw chain links, US1 controls word checks, continuity-enforced organization dependency, counterfactual-vs-observed output split, predicate separation and candidate ordinary-content constraints derived here with SHA256 archive/implementation-module/native-source bindings; no native transition, new budget, or frozen change.",
   "constructed_mathematical_variants": "3x2 relation-stage conditional grid, odd-arg/even variants, and endpoint/restore patches are pure mathematical variants, not actual archived commits or native runs.",
   "external_physical_sources": "widechar external token (actual archived single call); E5 gate/TTL from separate D04 v0.3 lineage (README verified elsewhere); not UH2 natural evidence.",
   "internal_products": "fixed/continuous actual archived finite chains; US1 actual archived joint rule formation.",
@@ -7527,11 +7528,12 @@
  },
  "organization_to_organization_causal_dependency": {
   "comparison_findings": {
-   "continuous_context_word_changed_by_product_field11_and_table_selection_changed_0_to_2": true,
+   "continuous_context_word_changed_by_product_field11_and_observed_target12_commit_change": true,
    "continuous_no_new_reader_locus_or_offered_target": true,
-   "fixed_and_us1_decode_changes_from_unsupported_to_self_WRITE": true,
+   "fixed_and_us1_decode_changes_from_unsupported_to_self_WRITE_arg1_parity1": true,
    "fixed_and_us1_share_new_reader_locus_actor0_addr0": true,
    "fixed_and_us1_word_formed_by_call0_products_fields9_12": true,
+   "new_reader_locus_details_decode_write_arg1_self": true,
    "organization_to_organization_dependency_distinguishes_locus_formation_from_context_change": true
   },
   "continuous8_S_endogenous_cond_chain": {
@@ -7559,11 +7561,15 @@
      "old": 0
     }
    ],
+   "call1_actual_conflict_lookup_result": 2,
+   "call1_word_selected_entry": 2,
    "causal_provenance": {
     "calls": 2,
     "evidence_class": "actual_archived_constructed_seed_chain"
    },
    "changed_offered_supply_values": [],
+   "counterfactual_lookup_note": "prior word at call1 table index is a counterfactual lookup; not an observed prior output",
+   "counterfactual_prior_word_value_at_call1_table_index": 0,
    "decode_call0": {
     "arg": 0,
     "kind": "UNSUPPORTED",
@@ -7576,12 +7582,53 @@
    },
    "event": "continuous8_S_endogenous_cond_chain",
    "existing_target_conflict_table_index": 2,
-   "existing_target_output_changed": true,
+   "expected_call1_word_from_call0_word_and_products": [
+    2,
+    1,
+    2,
+    0
+   ],
    "label": "continuous8_S_endogenous_cond_chain",
+   "linked_states_after_equals_before": true,
    "new_offered_supply_targets": [],
    "new_reader_loci": [],
    "new_reader_locus_details": [],
+   "no_intervening_input_gate_age": true,
+   "observed_call0_changes": [
+    {
+     "field": [
+      0,
+      11
+     ],
+     "new": 2,
+     "old": 0
+    }
+   ],
+   "observed_call0_target12_commits": [],
+   "observed_call1_changes": [
+    {
+     "field": [
+      0,
+      12
+     ],
+     "new": 2,
+     "old": 0
+    }
+   ],
+   "observed_call1_target12_commits": [
+    {
+     "field": [
+      0,
+      12
+     ],
+     "new": 2,
+     "old": 0
+    }
+   ],
+   "observed_productive_effect": true,
+   "observed_target12_commit_changed": true,
    "organization_causal_dependency_type": "organization_changes_existing_reader_context_or_activation_no_new_locus_or_target",
+   "productive_evidence_and_provenance_present": true,
    "word_cells_overlap_call0_products": [
     [
      0,
@@ -7589,8 +7636,563 @@
     ]
    ],
    "word_changed_by_products": true,
-   "word_selected_entry_call0": 0,
-   "word_selected_entry_call1": 2
+   "word_continuity_holds": true
+  },
+  "explicit_organization_to_organization_dependencies": {
+   "continuous8_S_endogenous_cond_chain": {
+    "activation": {
+     "delta11_required_for_positive_output": true,
+     "delta11_support_keys": "{(0,11)} on all three relations (independent model)",
+     "exact2_cases": [
+      [
+       2,
+       1
+      ]
+     ],
+     "selected_value2_required_for_exact2": true
+    },
+    "commit": {
+     "call0_target12_changes": [],
+     "call1_actual_conflict_lookup_result": 2,
+     "call1_target12_changes": [
+      {
+       "field": [
+        0,
+        12
+       ],
+       "new": 2,
+       "old": 0
+      }
+     ],
+     "counterfactual_is_not_observed_output": true,
+     "counterfactual_prior_word_at_current_index": 0,
+     "observed_productive_effect": true
+    },
+    "future_reader_of_product12": {
+     "archived_calls_in_same_event": 2,
+     "conditional_recurrence_no_new_reader": true,
+     "evidence_status": "UNOBSERVED/NOT_ARCHIVED (no next call in same event; conditional recurrence not native/archived; other archives not stitched; absence not impossibility)",
+     "future_reader_observed_in_archive": false,
+     "next_archived_call_in_same_event": false,
+     "product_field": [
+      0,
+      12
+     ]
+    },
+    "material": {
+     "call0_products": [
+      {
+       "field": [
+        0,
+        11
+       ],
+       "new": 2,
+       "old": 0
+      }
+     ],
+     "linked_states": true,
+     "no_intervening_physical": true,
+     "word0": [
+      2,
+      1,
+      0,
+      0
+     ],
+     "word1": [
+      2,
+      1,
+      2,
+      0
+     ],
+     "word_continuity_holds": true
+    },
+    "supply": {
+     "new_accepted_supply_targets": [
+      [
+       0,
+       12
+      ]
+     ],
+     "new_offered_supply_targets": [],
+     "new_reader_loci": []
+    }
+   },
+   "fixed8_S_uh2_rule_chain": {
+    "activation": {
+     "new_reader_support": [
+      {
+       "actor": 0,
+       "address": 0,
+       "decision": true,
+       "keys": [
+        [
+         0,
+         9
+        ],
+        [
+         0,
+         12
+        ]
+       ]
+      }
+     ],
+     "subset_support_counts": {
+      "((0, 12),)": 3,
+      "((0, 9), (0, 12))": 3,
+      "((0, 9),)": 3,
+      "()": 0
+     }
+    },
+    "commit": {
+     "call0_target15_changes": [],
+     "call1_target15_changes": [
+      {
+       "field": [
+        0,
+        15
+       ],
+       "new": 2,
+       "old": 0
+      }
+     ],
+     "observed_productive_effect": true
+    },
+    "future_reader_of_product15": {
+     "archived_calls_in_same_event": 2,
+     "evidence_status": "UNOBSERVED/NOT_ARCHIVED (no next call in same event; other archives not stitched; absence not impossibility)",
+     "future_reader_observed_in_archive": false,
+     "next_archived_call_in_same_event": false,
+     "product_field": [
+      0,
+      15
+     ]
+    },
+    "material": {
+     "call0_products": [
+      {
+       "field": [
+        0,
+        9
+       ],
+       "new": 0,
+       "old": 2
+      },
+      {
+       "field": [
+        0,
+        12
+       ],
+       "new": 1,
+       "old": 0
+      }
+     ],
+     "formation": {
+      "P12_new": 1,
+      "P9_new": 0,
+      "both_P9_P12_matches_call1": true,
+      "both_P9_P12_required_for_exact_call1_word": true,
+      "only_P12_matches_call1": false,
+      "only_P9_matches_call1": false,
+      "word_actual_call1": [
+       0,
+       2,
+       0,
+       1
+      ],
+      "word_both": [
+       0,
+       2,
+       0,
+       1
+      ],
+      "word_only_P12": [
+       2,
+       2,
+       0,
+       1
+      ],
+      "word_only_P9": [
+       0,
+       2,
+       0,
+       0
+      ]
+     },
+     "linked_states": true,
+     "no_intervening_physical": true,
+     "word_continuity_holds": true
+    },
+    "supply": {
+     "new_offered_supply_targets": [
+      [
+       0,
+       15
+      ]
+     ],
+     "new_reader_loci": [
+      {
+       "actor": 0,
+       "address": 0,
+       "kind": "WRITE",
+       "read_coordinates": [
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         0,
+         4
+        ],
+        [
+         0,
+         9
+        ],
+        [
+         0,
+         10
+        ],
+        [
+         0,
+         11
+        ],
+        [
+         0,
+         12
+        ],
+        [
+         0,
+         15
+        ]
+       ],
+       "word": [
+        0,
+        2,
+        0,
+        1
+       ]
+      }
+     ]
+    }
+   },
+   "us1_14_S_recombine_both": {
+    "activation": {
+     "controls": {
+      "S_recombine_both": {
+       "actual_target15_change": true,
+       "addr0_window_word_call0": [
+        2,
+        2,
+        0,
+        0
+       ],
+       "addr0_window_word_call1": [
+        0,
+        2,
+        0,
+        1
+       ],
+       "call1_target15_changes": [
+        {
+         "field": [
+          0,
+          15
+         ],
+         "new": 2,
+         "old": 0
+        }
+       ],
+       "causal_provenance": {
+        "archive": "artifacts/U1_R_UNIFIED/unified_substrate_v1/validation_14_result.json",
+        "calls": 2,
+        "event": "S_recombine_both"
+       },
+       "new_actor0_addr0_reader": {
+        "actor": 0,
+        "address": 0,
+        "kind": "WRITE",
+        "reads": [
+         [
+          [
+           0,
+           1
+          ],
+          2
+         ],
+         [
+          [
+           0,
+           2
+          ],
+          6
+         ],
+         [
+          [
+           0,
+           4
+          ],
+          2
+         ],
+         [
+          [
+           0,
+           9
+          ],
+          0
+         ],
+         [
+          [
+           0,
+           10
+          ],
+          2
+         ],
+         [
+          [
+           0,
+           11
+          ],
+          0
+         ],
+         [
+          [
+           0,
+           12
+          ],
+          1
+         ],
+         [
+          [
+           0,
+           15
+          ],
+          0
+         ]
+        ],
+        "word": [
+         0,
+         2,
+         0,
+         1
+        ],
+        "writes": [
+         [
+          [
+           0,
+           15
+          ],
+          2
+         ]
+        ]
+       },
+       "new_actor0_addr0_reader_present": true,
+       "offered_count_call1": 3
+      },
+      "S_recombine_onlyB": {
+       "actual_target15_change": false,
+       "addr0_window_word_call0": [
+        2,
+        2,
+        0,
+        0
+       ],
+       "addr0_window_word_call1": [
+        0,
+        2,
+        0,
+        0
+       ],
+       "call1_target15_changes": [],
+       "causal_provenance": {
+        "archive": "artifacts/U1_R_UNIFIED/unified_substrate_v1/validation_14_result.json",
+        "calls": 2,
+        "event": "S_recombine_onlyB"
+       },
+       "new_actor0_addr0_reader": null,
+       "new_actor0_addr0_reader_present": false,
+       "offered_count_call1": 1
+      },
+      "S_recombine_onlyC": {
+       "actual_target15_change": false,
+       "addr0_window_word_call0": [
+        2,
+        2,
+        0,
+        0
+       ],
+       "addr0_window_word_call1": [
+        2,
+        2,
+        0,
+        1
+       ],
+       "call1_target15_changes": [],
+       "causal_provenance": {
+        "archive": "artifacts/U1_R_UNIFIED/unified_substrate_v1/validation_14_result.json",
+        "calls": 2,
+        "event": "S_recombine_onlyC"
+       },
+       "new_actor0_addr0_reader": null,
+       "new_actor0_addr0_reader_present": false,
+       "offered_count_call1": 1
+      }
+     },
+     "new_reader_support": [
+      {
+       "actor": 0,
+       "address": 0,
+       "decision": true,
+       "keys": [
+        [
+         0,
+         9
+        ],
+        [
+         0,
+         12
+        ]
+       ]
+      }
+     ]
+    },
+    "commit": {
+     "call0_target15_changes": [],
+     "call1_target15_changes": [
+      {
+       "field": [
+        0,
+        15
+       ],
+       "new": 2,
+       "old": 0
+      }
+     ],
+     "observed_productive_effect": true
+    },
+    "future_reader_of_product15": {
+     "archived_calls_in_same_event": 2,
+     "evidence_status": "UNOBSERVED/NOT_ARCHIVED (no next call in same event; other archives not stitched; absence not impossibility)",
+     "future_reader_observed_in_archive": false,
+     "next_archived_call_in_same_event": false,
+     "product_field": [
+      0,
+      15
+     ]
+    },
+    "material": {
+     "call0_products": [
+      {
+       "field": [
+        0,
+        9
+       ],
+       "new": 0,
+       "old": 2
+      },
+      {
+       "field": [
+        0,
+        12
+       ],
+       "new": 1,
+       "old": 0
+      }
+     ],
+     "formation": {
+      "P12_new": 1,
+      "P9_new": 0,
+      "both_P9_P12_matches_call1": true,
+      "both_P9_P12_required_for_exact_call1_word": true,
+      "only_P12_matches_call1": false,
+      "only_P9_matches_call1": false,
+      "word_actual_call1": [
+       0,
+       2,
+       0,
+       1
+      ],
+      "word_both": [
+       0,
+       2,
+       0,
+       1
+      ],
+      "word_only_P12": [
+       2,
+       2,
+       0,
+       1
+      ],
+      "word_only_P9": [
+       0,
+       2,
+       0,
+       0
+      ]
+     },
+     "linked_states": true,
+     "no_intervening_physical": true,
+     "word_continuity_holds": true
+    },
+    "supply": {
+     "new_offered_supply_targets": [
+      [
+       0,
+       15
+      ]
+     ],
+     "new_reader_loci": [
+      {
+       "actor": 0,
+       "address": 0,
+       "kind": "WRITE",
+       "read_coordinates": [
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         0,
+         4
+        ],
+        [
+         0,
+         9
+        ],
+        [
+         0,
+         10
+        ],
+        [
+         0,
+         11
+        ],
+        [
+         0,
+         12
+        ],
+        [
+         0,
+         15
+        ]
+       ],
+       "word": [
+        0,
+        2,
+        0,
+        1
+       ]
+      }
+     ]
+    }
+   }
   },
   "fixed8_S_uh2_rule_chain": {
    "activation_changed": true,
@@ -7625,11 +8227,15 @@
      "old": 0
     }
    ],
+   "call1_actual_conflict_lookup_result": null,
+   "call1_word_selected_entry": null,
    "causal_provenance": {
     "calls": 2,
     "evidence_class": "actual_archived_constructed_seed_chain"
    },
    "changed_offered_supply_values": [],
+   "counterfactual_lookup_note": "prior word at call1 table index is a counterfactual lookup; not an observed prior output",
+   "counterfactual_prior_word_value_at_call1_table_index": null,
    "decode_call0": {
     "arg": 0,
     "kind": "UNSUPPORTED",
@@ -7644,8 +8250,14 @@
    },
    "event": "fixed8_S_uh2_rule_chain",
    "existing_target_conflict_table_index": null,
-   "existing_target_output_changed": false,
+   "expected_call1_word_from_call0_word_and_products": [
+    0,
+    2,
+    0,
+    1
+   ],
    "label": "fixed8_S_uh2_rule_chain",
+   "linked_states_after_equals_before": true,
    "new_offered_supply_targets": [
     [
      0,
@@ -7701,6 +8313,18 @@
    ],
    "new_reader_locus_details": [
     {
+     "decoded_as_WRITE_arg1_self": [
+      true
+     ],
+     "decoded_relation_words": [
+      {
+       "arg": 1,
+       "arg_parity": 1,
+       "child_required": false,
+       "kind": "WRITE",
+       "op": 2
+      }
+     ],
      "read_coordinates_overlap_products": [
       [
        0,
@@ -7772,7 +8396,50 @@
      ]
     }
    ],
+   "no_intervening_input_gate_age": true,
+   "observed_call0_changes": [
+    {
+     "field": [
+      0,
+      9
+     ],
+     "new": 0,
+     "old": 2
+    },
+    {
+     "field": [
+      0,
+      12
+     ],
+     "new": 1,
+     "old": 0
+    }
+   ],
+   "observed_call0_target12_commits": [
+    {
+     "field": [
+      0,
+      12
+     ],
+     "new": 1,
+     "old": 0
+    }
+   ],
+   "observed_call1_changes": [
+    {
+     "field": [
+      0,
+      15
+     ],
+     "new": 2,
+     "old": 0
+    }
+   ],
+   "observed_call1_target12_commits": [],
+   "observed_productive_effect": true,
+   "observed_target12_commit_changed": false,
    "organization_causal_dependency_type": "organization_forms_new_reader_locus_and_new_offered_supply_target",
+   "productive_evidence_and_provenance_present": true,
    "word_cells_overlap_call0_products": [
     [
      0,
@@ -7784,8 +8451,177 @@
     ]
    ],
    "word_changed_by_products": true,
-   "word_selected_entry_call0": null,
-   "word_selected_entry_call1": null
+   "word_continuity_holds": true
+  },
+  "ordinary_content_law_constraints": [
+   {
+    "constraint": "Material content can encode a relation word and serve simultaneously as effective read/window content; roles are not fixed.",
+    "holds": true,
+    "id": "OCC-C1",
+    "witnesses": [
+     "fixed8/P9,P12->new reader word+read coords",
+     "us1_both/P9,P12->new reader word+read coords",
+     "continuous/P11->context word+table selection"
+    ]
+   },
+   {
+    "constraint": "Formation predicate and activation support separate: exact new reader word requires both P9 and P12, while fixed activation accepts either key and US1 new-reader activation supports both keys.",
+    "holds": true,
+    "id": "OCC-C2",
+    "witnesses": [
+     "fixed8/restore9,restore12 fail exact self WRITE arg1",
+     "fixed8/subsets empty0/single3/both3",
+     "us1_both/activation keys"
+    ]
+   },
+   {
+    "constraint": "Productive context change does not require a new reader locus or new offered supply target.",
+    "holds": true,
+    "id": "OCC-C3",
+    "witnesses": [
+     "continuous/target12 observed 0->2 with same loci/targets; delta11+selected value2"
+    ]
+   },
+   {
+    "constraint": "Productive claim requires observed commit effect and provenance; new locus/target structure alone is not sufficient evidence.",
+    "holds": true,
+    "id": "OCC-C4",
+    "witnesses": [
+     "fixed8/U1S observed target15 0->2",
+     "continuous/observed target12 0->2",
+     "archive/source provenance bound"
+    ]
+   },
+   {
+    "constraint": "Endpoint products15/12 have no observed future reader in the same archived event; conditional recurrence adds no new reader for12; absence is not impossibility and archives are not stitched.",
+    "holds": true,
+    "id": "OCC-C5",
+    "witnesses": [
+     "fixed8/US1/continuous calls=2 no next call",
+     "conditional recurrence no new locus/target"
+    ]
+   }
+  ],
+  "predicate_separation": {
+   "continuous_context_output_observed_without_new_locus_or_target": true,
+   "continuous_delta11_required_for_positive_output": true,
+   "continuous_exact2_cases": [
+    [
+     2,
+     1
+    ]
+   ],
+   "continuous_new_reader_or_target_required_for_context_output": false,
+   "continuous_selected_value2_required_for_exact2": true,
+   "fixed_NEW_reader_relation_requires_both_keys_for_activation": true,
+   "fixed_activation_subset_counts": {
+    "((0, 12),)": 3,
+    "((0, 9), (0, 12))": 3,
+    "((0, 9),)": 3,
+    "()": 0
+   },
+   "fixed_activation_support_redundancy_under_either_key": true,
+   "fixed_formation": {
+    "P12_new": 1,
+    "P9_new": 0,
+    "both_P9_P12_matches_call1": true,
+    "both_P9_P12_required_for_exact_call1_word": true,
+    "only_P12_matches_call1": false,
+    "only_P9_matches_call1": false,
+    "word_actual_call1": [
+     0,
+     2,
+     0,
+     1
+    ],
+    "word_both": [
+     0,
+     2,
+     0,
+     1
+    ],
+    "word_only_P12": [
+     2,
+     2,
+     0,
+     1
+    ],
+    "word_only_P9": [
+     0,
+     2,
+     0,
+     0
+    ]
+   },
+   "fixed_new_reader_relation_activation_support": [
+    {
+     "actor": 0,
+     "address": 0,
+     "decision": true,
+     "keys": [
+      [
+       0,
+       9
+      ],
+      [
+       0,
+       12
+      ]
+     ]
+    }
+   ],
+   "productive_claim_requires_observed_commit_and_provenance_rule": "new reader locus/target structure alone is structural evidence; productive contribution claim requires observed commit change and provenance",
+   "structural_new_reader_or_target_observed_with_actual_commit": true,
+   "us1_NEW_reader_relation_requires_both_keys_for_activation": true,
+   "us1_both_formation": {
+    "P12_new": 1,
+    "P9_new": 0,
+    "both_P9_P12_matches_call1": true,
+    "both_P9_P12_required_for_exact_call1_word": true,
+    "only_P12_matches_call1": false,
+    "only_P9_matches_call1": false,
+    "word_actual_call1": [
+     0,
+     2,
+     0,
+     1
+    ],
+    "word_both": [
+     0,
+     2,
+     0,
+     1
+    ],
+    "word_only_P12": [
+     2,
+     2,
+     0,
+     1
+    ],
+    "word_only_P9": [
+     0,
+     2,
+     0,
+     0
+    ]
+   },
+   "us1_both_new_reader_relation_activation_support": [
+    {
+     "actor": 0,
+     "address": 0,
+     "decision": true,
+     "keys": [
+      [
+       0,
+       9
+      ],
+      [
+       0,
+       12
+      ]
+     ]
+    }
+   ]
   },
   "us1_14_S_recombine_both": {
    "activation_changed": true,
@@ -7820,11 +8656,15 @@
      "old": 0
     }
    ],
+   "call1_actual_conflict_lookup_result": null,
+   "call1_word_selected_entry": null,
    "causal_provenance": {
     "calls": 2,
     "evidence_class": "actual_archived_constructed_seed_chain"
    },
    "changed_offered_supply_values": [],
+   "counterfactual_lookup_note": "prior word at call1 table index is a counterfactual lookup; not an observed prior output",
+   "counterfactual_prior_word_value_at_call1_table_index": null,
    "decode_call0": {
     "arg": 0,
     "kind": "UNSUPPORTED",
@@ -7839,8 +8679,14 @@
    },
    "event": "us1_14_S_recombine_both",
    "existing_target_conflict_table_index": null,
-   "existing_target_output_changed": false,
+   "expected_call1_word_from_call0_word_and_products": [
+    0,
+    2,
+    0,
+    1
+   ],
    "label": "us1_14_S_recombine_both",
+   "linked_states_after_equals_before": true,
    "new_offered_supply_targets": [
     [
      0,
@@ -7896,6 +8742,18 @@
    ],
    "new_reader_locus_details": [
     {
+     "decoded_as_WRITE_arg1_self": [
+      true
+     ],
+     "decoded_relation_words": [
+      {
+       "arg": 1,
+       "arg_parity": 1,
+       "child_required": false,
+       "kind": "WRITE",
+       "op": 2
+      }
+     ],
      "read_coordinates_overlap_products": [
       [
        0,
@@ -7967,7 +8825,50 @@
      ]
     }
    ],
+   "no_intervening_input_gate_age": true,
+   "observed_call0_changes": [
+    {
+     "field": [
+      0,
+      9
+     ],
+     "new": 0,
+     "old": 2
+    },
+    {
+     "field": [
+      0,
+      12
+     ],
+     "new": 1,
+     "old": 0
+    }
+   ],
+   "observed_call0_target12_commits": [
+    {
+     "field": [
+      0,
+      12
+     ],
+     "new": 1,
+     "old": 0
+    }
+   ],
+   "observed_call1_changes": [
+    {
+     "field": [
+      0,
+      15
+     ],
+     "new": 2,
+     "old": 0
+    }
+   ],
+   "observed_call1_target12_commits": [],
+   "observed_productive_effect": true,
+   "observed_target12_commit_changed": false,
    "organization_causal_dependency_type": "organization_forms_new_reader_locus_and_new_offered_supply_target",
+   "productive_evidence_and_provenance_present": true,
    "word_cells_overlap_call0_products": [
     [
      0,
@@ -7979,11 +8880,170 @@
     ]
    ],
    "word_changed_by_products": true,
-   "word_selected_entry_call0": null,
-   "word_selected_entry_call1": null
+   "word_continuity_holds": true
+  },
+  "us1_formation_controls": {
+   "S_recombine_both": {
+    "actual_target15_change": true,
+    "addr0_window_word_call0": [
+     2,
+     2,
+     0,
+     0
+    ],
+    "addr0_window_word_call1": [
+     0,
+     2,
+     0,
+     1
+    ],
+    "call1_target15_changes": [
+     {
+      "field": [
+       0,
+       15
+      ],
+      "new": 2,
+      "old": 0
+     }
+    ],
+    "causal_provenance": {
+     "archive": "artifacts/U1_R_UNIFIED/unified_substrate_v1/validation_14_result.json",
+     "calls": 2,
+     "event": "S_recombine_both"
+    },
+    "new_actor0_addr0_reader": {
+     "actor": 0,
+     "address": 0,
+     "kind": "WRITE",
+     "reads": [
+      [
+       [
+        0,
+        1
+       ],
+       2
+      ],
+      [
+       [
+        0,
+        2
+       ],
+       6
+      ],
+      [
+       [
+        0,
+        4
+       ],
+       2
+      ],
+      [
+       [
+        0,
+        9
+       ],
+       0
+      ],
+      [
+       [
+        0,
+        10
+       ],
+       2
+      ],
+      [
+       [
+        0,
+        11
+       ],
+       0
+      ],
+      [
+       [
+        0,
+        12
+       ],
+       1
+      ],
+      [
+       [
+        0,
+        15
+       ],
+       0
+      ]
+     ],
+     "word": [
+      0,
+      2,
+      0,
+      1
+     ],
+     "writes": [
+      [
+       [
+        0,
+        15
+       ],
+       2
+      ]
+     ]
+    },
+    "new_actor0_addr0_reader_present": true,
+    "offered_count_call1": 3
+   },
+   "S_recombine_onlyB": {
+    "actual_target15_change": false,
+    "addr0_window_word_call0": [
+     2,
+     2,
+     0,
+     0
+    ],
+    "addr0_window_word_call1": [
+     0,
+     2,
+     0,
+     0
+    ],
+    "call1_target15_changes": [],
+    "causal_provenance": {
+     "archive": "artifacts/U1_R_UNIFIED/unified_substrate_v1/validation_14_result.json",
+     "calls": 2,
+     "event": "S_recombine_onlyB"
+    },
+    "new_actor0_addr0_reader": null,
+    "new_actor0_addr0_reader_present": false,
+    "offered_count_call1": 1
+   },
+   "S_recombine_onlyC": {
+    "actual_target15_change": false,
+    "addr0_window_word_call0": [
+     2,
+     2,
+     0,
+     0
+    ],
+    "addr0_window_word_call1": [
+     2,
+     2,
+     0,
+     1
+    ],
+    "call1_target15_changes": [],
+    "causal_provenance": {
+     "archive": "artifacts/U1_R_UNIFIED/unified_substrate_v1/validation_14_result.json",
+     "calls": 2,
+     "event": "S_recombine_onlyC"
+    },
+    "new_actor0_addr0_reader": null,
+    "new_actor0_addr0_reader_present": false,
+    "offered_count_call1": 1
+   }
   }
  },
- "schema": "u1r-uh2-existing-product-enabling-analysis-v5-aud651-656",
+ "schema": "u1r-uh2-existing-product-enabling-analysis-v6-aud657-662",
  "sources": {
   "continuous8": {
    "path": "artifacts/U1_R_UNIFIED/unified_history_v2/continuous_validation_8_result.json",

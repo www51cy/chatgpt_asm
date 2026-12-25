@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-25 A · Q-GAP13-5 AUD-657—662连续性与观测效应、组织约束整合（零转移）。** [裁决](decisions/A_UH2_AUD657_662_CONTINUITY_OBSERVED_EFFECT_AND_ORGANIZATION_CONSTRAINTS.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/ORGANIZATION_DEPENDENCY_AUDIT.md) · [产品使能v6](science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json) · [MAP](PROJECT_MAP.md)。接受657-662；D三链链接/US1控制确认；word_changed_by_products强制链接/无中间物理/word值连续（三链true）；区分反事实prior word查找0与观测call1 target12 0→2提交（call0无target12提交）；自写检查arg1+parity1；激活fallback改identity非计数；最终区分非字面。谓词分离：fixed/US1 P9&P12精确word形成（仅P9/仅P12不匹配）；fixed整体激活任一键足够、新读者关系双键；连续正输出需delta11、exact2仅d1v2、上下文输出无新locus/target；结构非充分需观测commit+provenance。US1 controls word both[0,2,0,1]/onlyB[0,2,0,0]/onlyC[2,2,0,1]，仅both新actor0 addr0+target15。整合OCC-C1..C5约束（全holds），显式组织依赖含material/activation/supply/commit/future reader；端点产物15/12同事件无归档未来读者（UNOBSERVED非不可能，不拼接归档，不预装递推）。零转移；不新运行预算网格候选不改冻结旧入口；MAP无节点边变化；GAP13/U10/Φ OPEN，9b/10未通过。
+
+
 **2026-12-25 A · Q-GAP13-5 AUD-651—656信用纠正、读者供给分离与组织依赖（零转移）。** [裁决](decisions/A_UH2_AUD651_656_CREDIT_RULE_READER_SUPPLY_SEPARATION_AND_ORGANIZATION.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/RECURRENCE_ORGANIZATION_AUDIT.md) · [产品使能v5](science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json) · [MAP](PROJECT_MAP.md)。接受651-656；**纠正A先前信用错误**：原生每拍raw/requested vs GRANT、后继存GRANT-charged，call0/1剩12539/12531且call1 charged40717>12539仍COMMIT；stage2 req40717≤GRANT准入通过，无额外信用要求；归档planned2耗尽/cursor2<tape3非EOF/授权耗尽/信用非耗尽/物理阶段可异。分离读者位点坐标/供给目标/供给值/激活/来源：fixed与US1 both新actor0 addr0读者位点+新目标15；连续cond仅激活上下文无新位点/目标/值；no_table_write/onlyB/C无新target；递推new reader/target由阶段派生非字面。组织到组织依赖：fixed/US1产物9,12改word[2,2,0,0]op8→[0,2,0,1]op2 self WRITE，重叠新读者word/读坐标并形成目标15；连续产物11改word[2,1,0,0]→[2,1,2,0]均op7不支持，表项0→2激活既有目标12无新位点/目标。零机器转移；不新运行预算网格候选不改冻结旧入口证据；MAP无节点边变化；GAP13/U10/Φ OPEN，9b/10未通过。
 
 

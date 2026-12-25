@@ -776,3 +776,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-25 A · Q-GAP13-5 AUD-651—656信用纠正/读者供给分离/组织依赖（零转移）
 
 [裁决](../../decisions/A_UH2_AUD651_656_CREDIT_RULE_READER_SUPPLY_SEPARATION_AND_ORGANIZATION.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/RECURRENCE_ORGANIZATION_AUDIT.md)、[产品使能v5](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受651-656；信用规则按原生源码与归档纠正（每拍raw/req vs GRANT，后继GRANT-charged；stage2 req40717≤GRANT通过；非信用/EOF阻塞而是授权耗尽）；读者位点/目标/值/激活/来源分离；fixed/US1 both新读者位点+目标15，连续cond上下文无新位点/目标/值；递推reader/target派生；组织依赖fixed/US1产物9,12改word op8→op2 self WRITE形成新读者+目标15，连续产物11改word表项0→2激活既有目标12。零转移，不新运行预算网格候选不改冻结旧入口；MAP无节点边变化；GAP13/U10/Φ OPEN，9b/10未通过。
+
+
+## 2026-12-25 A · Q-GAP13-5 AUD-657—662连续性/观测效应/组织约束整合（零转移）
+
+[裁决](../../decisions/A_UH2_AUD657_662_CONTINUITY_OBSERVED_EFFECT_AND_ORGANIZATION_CONSTRAINTS.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/ORGANIZATION_DEPENDENCY_AUDIT.md)、[产品使能v6](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受657-662；修word连续性/反事实与观测分离/自写parity/激活identity/派生区分；谓词分离P9&P12形成、连续delta11+v2 exact2、结构非充分需观测commit+provenance；US1 controls确认；整合OCC-C1..C5与material/activation/supply/commit/future reader显式依赖；端点产物15/12无归档未来读者UNOBSERVED非不可能。零转移，不新运行预算网格候选不改冻结旧入口；MAP无节点边变化；GAP13/U10/Φ OPEN，9b/10未通过。

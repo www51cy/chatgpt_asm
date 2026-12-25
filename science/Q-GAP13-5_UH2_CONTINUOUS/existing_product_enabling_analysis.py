@@ -1178,7 +1178,11 @@ def main():
                     "call0_values": sorted(value_map0[key]), "call1_values": sorted(value_map1[key]),
                 })
         act0 = activation_state(c0c); act1 = activation_state(c1c)
-        activation_changed = (act0 != act1) if (act0 is not None and act1 is not None) else (len(acc0) != len(acc1))
+        def accepted_identity_set(rels):
+            return {(reader_locus_of(r), tuple((tuple(w[0]), int(w[1])) for w in r["writes"]))
+                    for r in rels}
+        activation_changed = ((act0 != act1) if (act0 is not None and act1 is not None)
+                              else (accepted_identity_set(acc0) != accepted_identity_set(acc1)))
         rel_changes = as_list(c1c.get("relation_changes"))
         if new_loci and new_off_t:
             classification = "new_reader_locus_and_new_offered_supply_target"
@@ -1266,27 +1270,65 @@ def main():
         dec1 = decode_word(word1) if word1 else None
         word_window_fields = {(0, 9), (0, 10), (0, 11), (0, 12)}
         word_product_overlap = sorted(product_fields & word_window_fields)
+        # Link/phase/value continuity: derive expected call1 word by applying call0 products to call0 word.
+        expected_word = list(word0) if word0 else None
+        if expected_word is not None:
+            for p in products:
+                fld = tuple(p["field"])
+                if fld in word_window_fields:
+                    idx = fld[1] - 9
+                    if 0 <= idx < 4:
+                        expected_word[idx] = int(p["new"])
+        linked_states = bool(c0c.get("after") is not None and c0c.get("after") == c1c.get("before"))
+        no_intervening = bool(
+            not as_list(c0c.get("input_changes")) and not as_list(c1c.get("input_changes"))
+            and not as_list(c0c.get("gate")) and not as_list(c1c.get("gate"))
+            and not as_list(c0c.get("age_releases")) and not as_list(c1c.get("age_releases")))
+        word_continuity_holds = bool(expected_word is not None and expected_word == word1)
+        word_changed_by_products = bool(
+            word0 != word1 and word_product_overlap and word_continuity_holds
+            and linked_states and no_intervening)
         new_locus_details = []
         for loc in sorted(new_loci):
             rels = [r for r in offer1 if reader_locus_of(r) == loc]
             read_coords = []
             for r in rels:
                 read_coords.extend(tuple(map(int, k[0])) for k in r["reads"])
+            words_decoded = [decode_word(r["word"]) for r in rels]
             new_locus_details.append({
                 "reader_locus": locus_json(loc),
                 "rel_words": [r["word"] for r in rels],
+                "decoded_relation_words": words_decoded,
+                "decoded_as_WRITE_arg1_self": [bool(d.get("kind") == "WRITE" and d.get("arg") == 1
+                                                    and d.get("arg_parity") == 1) for d in words_decoded],
                 "read_coordinates_overlap_products": sorted(
                     product_fields & {tuple(k) for k in read_coords}),
                 "write_targets": sorted({(w[0][0], w[0][1]) for r in rels for w in r["writes"]}),
             })
         act0 = activation_state(c0c); act1 = activation_state(c1c)
-        activation_changed = (act0 != act1) if (act0 is not None and act1 is not None) else (
-            len(as_list(c0c.get("accepted"))) != len(as_list(c1c.get("accepted"))))
+        def accepted_identity_set_archive(rels):
+            return {(reader_locus_of(r), tuple((tuple(w[0]), int(w[1])) for w in r["writes"]))
+                    for r in rels}
+        acc0 = [normalize_archive_rel(r) for r in as_list(c0c.get("accepted"))]
+        acc1 = [normalize_archive_rel(r) for r in as_list(c1c.get("accepted"))]
+        activation_changed = ((act0 != act1) if (act0 is not None and act1 is not None)
+                              else (accepted_identity_set_archive(acc0) != accepted_identity_set_archive(acc1)))
         lookup = (as_list(c1c.get("composed_conflicts_committed"))[0]
                   if as_list(c1c.get("composed_conflicts_committed")) else None)
         table_index = int(lookup["table_index"]) if lookup else None
-        word0_selected = (int(word0[table_index]) if (table_index is not None and word0) else None)
+        lookup_result = int(lookup["result"]) if lookup else None
+        counterfactual_prior_word_value = (int(word0[table_index])
+                                           if (table_index is not None and word0) else None)
         word1_selected = (int(word1[table_index]) if (table_index is not None and word1) else None)
+        call0_changes = [{"field": list(map(int, ch[0])), "old": int(ch[1]), "new": int(ch[2])}
+                         for ch in as_list(c0c.get("relation_changes"))]
+        call1_changes = [{"field": list(map(int, ch[0])), "old": int(ch[1]), "new": int(ch[2])}
+                         for ch in as_list(c1c.get("relation_changes"))]
+        call0_target12_changes = [ch for ch in call0_changes if ch["field"] == [0, 12]]
+        call1_target12_changes = [ch for ch in call1_changes if ch["field"] == [0, 12]]
+        observed_target12_commit_changed = bool(
+            not call0_target12_changes and bool(call1_target12_changes)
+            and any(ch["old"] == 0 and ch["new"] == 2 for ch in call1_target12_changes))
         if new_loci and new_targets:
             org_type = "organization_forms_new_reader_locus_and_new_offered_supply_target"
         elif new_loci:
@@ -1295,7 +1337,7 @@ def main():
             org_type = "organization_forms_existing_reader_new_offered_supply_target"
         elif changed_vals:
             org_type = "organization_changes_existing_reader_supply_value"
-        elif activation_changed or (word0 != word1) or (table_index is not None and word0_selected != word1_selected):
+        elif activation_changed or (word0 != word1) or (table_index is not None and counterfactual_prior_word_value != word1_selected):
             org_type = "organization_changes_existing_reader_context_or_activation_no_new_locus_or_target"
         else:
             org_type = "no_new_reader_locus_or_target_or_context_change"
@@ -1306,20 +1348,32 @@ def main():
             "causal_provenance": {"evidence_class": "actual_archived_constructed_seed_chain",
                                   "calls": len(calls)},
             "call0_changed_products": products,
+            "linked_states_after_equals_before": linked_states,
+            "no_intervening_input_gate_age": no_intervening,
             "addr0_window_word_call0": word0, "decode_call0": dec0,
             "addr0_window_word_call1": word1, "decode_call1": dec1,
             "word_cells_overlap_call0_products": [list(k) for k in word_product_overlap],
-            "word_changed_by_products": bool(word0 != word1 and word_product_overlap),
+            "expected_call1_word_from_call0_word_and_products": expected_word,
+            "word_continuity_holds": word_continuity_holds,
+            "word_changed_by_products": word_changed_by_products,
             "new_reader_loci": [locus_json(l) for l in sorted(new_loci)],
             "new_reader_locus_details": new_locus_details,
             "new_offered_supply_targets": [list(t) for t in new_targets],
             "changed_offered_supply_values": changed_vals,
             "activation_changed": bool(activation_changed),
+            "observed_call0_changes": call0_changes,
+            "observed_call1_changes": call1_changes,
+            "observed_productive_effect": bool(call1_changes),
+            "productive_evidence_and_provenance_present": bool(
+                call1_changes and source_path),
             "existing_target_conflict_table_index": table_index,
-            "word_selected_entry_call0": word0_selected,
-            "word_selected_entry_call1": word1_selected,
-            "existing_target_output_changed": bool(
-                table_index is not None and word0_selected != word1_selected and word1_selected == 2),
+            "call1_actual_conflict_lookup_result": lookup_result,
+            "counterfactual_prior_word_value_at_call1_table_index": counterfactual_prior_word_value,
+            "call1_word_selected_entry": word1_selected,
+            "counterfactual_lookup_note": "prior word at call1 table index is a counterfactual lookup; not an observed prior output",
+            "observed_call0_target12_commits": call0_target12_changes,
+            "observed_call1_target12_commits": call1_target12_changes,
+            "observed_target12_commit_changed": observed_target12_commit_changed,
             "organization_causal_dependency_type": org_type,
         }
 
@@ -1331,30 +1385,294 @@ def main():
         "continuous8_S_endogenous_cond_chain": org_dependency_summary(
             "continuous8_S_endogenous_cond_chain", cont["events"]["S_endogenous_cond_chain"]["candidate"], FILES["continuous8"]),
     }
+    fixed_org = organization_dependency["fixed8_S_uh2_rule_chain"]
+    us1_org = organization_dependency["us1_14_S_recombine_both"]
+    cont_org = organization_dependency["continuous8_S_endogenous_cond_chain"]
+    def decode_unsupported_to_self_write(org):
+        return bool(org["decode_call0"]["kind"] == "UNSUPPORTED"
+                    and org["decode_call1"]["kind"] == "WRITE"
+                    and org["decode_call1"].get("arg") == 1
+                    and org["decode_call1"].get("arg_parity") == 1)
     organization_dependency["comparison_findings"] = {
         "fixed_and_us1_share_new_reader_locus_actor0_addr0": bool(
-            organization_dependency["fixed8_S_uh2_rule_chain"]["new_reader_loci"]
-            and organization_dependency["us1_14_S_recombine_both"]["new_reader_loci"]
-            and organization_dependency["fixed8_S_uh2_rule_chain"]["new_reader_loci"]
-            == organization_dependency["us1_14_S_recombine_both"]["new_reader_loci"]),
+            fixed_org["new_reader_loci"] and us1_org["new_reader_loci"]
+            and fixed_org["new_reader_loci"] == us1_org["new_reader_loci"]),
         "fixed_and_us1_word_formed_by_call0_products_fields9_12": bool(
-            organization_dependency["fixed8_S_uh2_rule_chain"]["word_changed_by_products"]
-            and organization_dependency["us1_14_S_recombine_both"]["word_changed_by_products"]
-            and organization_dependency["fixed8_S_uh2_rule_chain"]["word_cells_overlap_call0_products"] == [[0, 9], [0, 12]]
-            and organization_dependency["us1_14_S_recombine_both"]["word_cells_overlap_call0_products"] == [[0, 9], [0, 12]]),
-        "fixed_and_us1_decode_changes_from_unsupported_to_self_WRITE": bool(
-            organization_dependency["fixed8_S_uh2_rule_chain"]["decode_call0"]["kind"] == "UNSUPPORTED"
-            and organization_dependency["fixed8_S_uh2_rule_chain"]["decode_call1"]["kind"] == "WRITE"
-            and organization_dependency["us1_14_S_recombine_both"]["decode_call0"]["kind"] == "UNSUPPORTED"
-            and organization_dependency["us1_14_S_recombine_both"]["decode_call1"]["kind"] == "WRITE"),
+            fixed_org["word_changed_by_products"] and us1_org["word_changed_by_products"]
+            and fixed_org["word_cells_overlap_call0_products"] == [[0, 9], [0, 12]]
+            and us1_org["word_cells_overlap_call0_products"] == [[0, 9], [0, 12]]
+            and fixed_org["word_continuity_holds"] and us1_org["word_continuity_holds"]
+            and fixed_org["linked_states_after_equals_before"] and us1_org["linked_states_after_equals_before"]
+            and fixed_org["no_intervening_input_gate_age"] and us1_org["no_intervening_input_gate_age"]),
+        "fixed_and_us1_decode_changes_from_unsupported_to_self_WRITE_arg1_parity1": bool(
+            decode_unsupported_to_self_write(fixed_org) and decode_unsupported_to_self_write(us1_org)),
+        "new_reader_locus_details_decode_write_arg1_self": bool(
+            fixed_org["new_reader_locus_details"][0]["decoded_as_WRITE_arg1_self"] == [True]
+            and us1_org["new_reader_locus_details"][0]["decoded_as_WRITE_arg1_self"] == [True]),
         "continuous_no_new_reader_locus_or_offered_target": bool(
-            not organization_dependency["continuous8_S_endogenous_cond_chain"]["new_reader_loci"]
-            and not organization_dependency["continuous8_S_endogenous_cond_chain"]["new_offered_supply_targets"]),
-        "continuous_context_word_changed_by_product_field11_and_table_selection_changed_0_to_2": bool(
-            organization_dependency["continuous8_S_endogenous_cond_chain"]["word_cells_overlap_call0_products"] == [[0, 11]]
-            and organization_dependency["continuous8_S_endogenous_cond_chain"]["existing_target_output_changed"]),
-        "organization_to_organization_dependency_distinguishes_locus_formation_from_context_change": True,
+            not cont_org["new_reader_loci"] and not cont_org["new_offered_supply_targets"]),
+        "continuous_context_word_changed_by_product_field11_and_observed_target12_commit_change": bool(
+            cont_org["word_cells_overlap_call0_products"] == [[0, 11]]
+            and cont_org["word_changed_by_products"]
+            and cont_org["observed_target12_commit_changed"]
+            and cont_org["observed_call0_target12_commits"] == []
+            and cont_org["call1_actual_conflict_lookup_result"] == 2
+            and cont_org["counterfactual_prior_word_value_at_call1_table_index"] == 0),
+        "organization_to_organization_dependency_distinguishes_locus_formation_from_context_change": bool(
+            fixed_org["organization_causal_dependency_type"]
+            == "organization_forms_new_reader_locus_and_new_offered_supply_target"
+            and us1_org["organization_causal_dependency_type"]
+            == "organization_forms_new_reader_locus_and_new_offered_supply_target"
+            and cont_org["organization_causal_dependency_type"]
+            == "organization_changes_existing_reader_context_or_activation_no_new_locus_or_target"
+            and fixed_org["observed_productive_effect"] and us1_org["observed_productive_effect"]
+            and cont_org["observed_productive_effect"]),
     }
+
+    # --- AUD-657..662: US1 controls, predicate separation, and candidate-law constraints ---
+    def activation_support_entries(call):
+        entries = []
+        for a in as_list(call.get("activation")):
+            keys = []
+            for item in as_list(a[2]):
+                if isinstance(item, list) and len(item) == 3 and isinstance(item[0], list):
+                    keys.append((int(item[0][0]), int(item[0][1])))
+            entries.append({
+                "actor": int(a[0]), "address": int(a[1]),
+                "keys": sorted({tuple(k) for k in keys}), "decision": bool(a[3]),
+            })
+        return entries
+
+    us1_controls = {}
+    for ev in ("S_recombine_both", "S_recombine_onlyB", "S_recombine_onlyC"):
+        calls = as_list(us1["events"][ev]["candidate"])
+        c0c, c1c = calls[0], calls[1]
+        off1 = [normalize_archive_rel(r) for r in as_list(c1c.get("offered"))]
+        new_reader = [r for r in off1 if r["actor"] == 0 and r["address"] == 0]
+        target15_changes = [ch for ch in as_list(c1c.get("relation_changes"))
+                            if list(map(int, ch[0])) == [0, 15]]
+        us1_controls[ev] = {
+            "addr0_window_word_call0": [int(x) for x in c0c["pre_rel"][0][9:13]],
+            "addr0_window_word_call1": [int(x) for x in c1c["pre_rel"][0][9:13]],
+            "offered_count_call1": len(off1),
+            "new_actor0_addr0_reader_present": bool(new_reader),
+            "new_actor0_addr0_reader": new_reader[0] if new_reader else None,
+            "call1_target15_changes": [{"field": list(map(int, ch[0])), "old": int(ch[1]), "new": int(ch[2])}
+                                       for ch in as_list(c1c.get("relation_changes"))
+                                       if list(map(int, ch[0])) == [0, 15]],
+            "actual_target15_change": bool(target15_changes),
+            "causal_provenance": {"archive": FILES["us1_14"], "event": ev, "calls": len(calls)},
+        }
+
+    def single_product_word_results(org):
+        w0 = org["addr0_window_word_call0"] or []
+        w1 = org["addr0_window_word_call1"] or []
+        prods = {tuple(p["field"]): int(p["new"]) for p in org["call0_changed_products"]}
+        only9 = list(w0)
+        if (0, 9) in prods:
+            only9[0] = prods[(0, 9)]
+        only12 = list(w0)
+        if (0, 12) in prods:
+            only12[3] = prods[(0, 12)]
+        both_expected = org["expected_call1_word_from_call0_word_and_products"]
+        return {
+            "P9_new": prods.get((0, 9)), "P12_new": prods.get((0, 12)),
+            "word_only_P9": only9, "word_only_P12": only12,
+            "word_both": both_expected, "word_actual_call1": w1,
+            "only_P9_matches_call1": bool(only9 == w1),
+            "only_P12_matches_call1": bool(only12 == w1),
+            "both_P9_P12_matches_call1": bool(both_expected == w1),
+            "both_P9_P12_required_for_exact_call1_word": bool(
+                only9 != w1 and only12 != w1 and both_expected == w1),
+        }
+
+    fixed_org = organization_dependency["fixed8_S_uh2_rule_chain"]
+    us1_org = organization_dependency["us1_14_S_recombine_both"]
+    cont_org = organization_dependency["continuous8_S_endogenous_cond_chain"]
+    fixed_single = single_product_word_results(fixed_org)
+    us1_single = single_product_word_results(us1_org)
+    fixed_act_support = activation_support_entries(fixed["events"]["S_uh2_rule_chain"]["candidate"][1])
+    us1_act_support = activation_support_entries(us1["events"]["S_recombine_both"]["candidate"][1])
+    def new_reader_support(entries):
+        return [e for e in entries if e["actor"] == 0 and e["address"] == 0]
+    fixed_reader_support = new_reader_support(fixed_act_support)
+    us1_reader_support = new_reader_support(us1_act_support)
+    exact2_cases = [(c["v"], c["d"]) for c in conditional_cases if c["exact_target2"]]
+    d0_outputs_zero = all(c["target12_output"] == 0 for c in conditional_cases if c["d"] == 0)
+    exact2_condition = all(c["exact_target2"] == (c["d"] == 1 and c["v"] == 2)
+                           for c in conditional_cases)
+    positive_outputs_d1 = all(c["target12_output"] == 0 for c in conditional_cases if c["d"] == 0)
+    cont_observed_context_output = bool(
+        cont_org["observed_target12_commit_changed"] and cont_org["call1_actual_conflict_lookup_result"] == 2)
+    cont_no_new_locus_target = bool(not cont_org["new_reader_loci"] and not cont_org["new_offered_supply_targets"])
+    fixed_target15_changes = [ch for ch in fixed_org["observed_call1_changes"] if ch["field"] == [0, 15]]
+    us1_target15_changes = [ch for ch in us1_org["observed_call1_changes"] if ch["field"] == [0, 15]]
+    fixed_call0_target15 = [ch for ch in fixed_org["observed_call0_changes"] if ch["field"] == [0, 15]]
+    us1_call0_target15 = [ch for ch in us1_org["observed_call0_changes"] if ch["field"] == [0, 15]]
+
+    organization_dependency["us1_formation_controls"] = us1_controls
+    organization_dependency["predicate_separation"] = {
+        "fixed_formation": fixed_single,
+        "us1_both_formation": us1_single,
+        "fixed_new_reader_relation_activation_support": fixed_reader_support,
+        "us1_both_new_reader_relation_activation_support": us1_reader_support,
+        "fixed_activation_subset_counts": {str(k): v for k, v in fixed_counts.items()},
+        "fixed_activation_support_redundancy_under_either_key": bool(
+            fixed_counts.get(()) == 0
+            and fixed_counts.get(((0, 9),)) == 3
+            and fixed_counts.get(((0, 12),)) == 3
+            and fixed_counts.get(((0, 9), (0, 12))) == 3),
+        "fixed_NEW_reader_relation_requires_both_keys_for_activation": bool(
+            any({(0, 9), (0, 12)} <= set(e["keys"]) and e["decision"] for e in fixed_reader_support)),
+        "us1_NEW_reader_relation_requires_both_keys_for_activation": bool(
+            any({(0, 9), (0, 12)} <= set(e["keys"]) and e["decision"] for e in us1_reader_support)),
+        "continuous_delta11_required_for_positive_output": bool(
+            positive_outputs_d1 and any(c["target12_output"] > 0 for c in conditional_cases)),
+        "continuous_selected_value2_required_for_exact2": bool(
+            exact2_condition and exact2_cases == [(2, 1)]),
+        "continuous_exact2_cases": [list(x) for x in exact2_cases],
+        "continuous_new_reader_or_target_required_for_context_output": bool(
+            not (cont_observed_context_output and cont_no_new_locus_target)),
+        "continuous_context_output_observed_without_new_locus_or_target": bool(
+            cont_observed_context_output and cont_no_new_locus_target),
+        "structural_new_reader_or_target_observed_with_actual_commit": bool(
+            all(org["observed_productive_effect"] and org["productive_evidence_and_provenance_present"]
+                for org in (fixed_org, us1_org))),
+        "productive_claim_requires_observed_commit_and_provenance_rule": "new reader locus/target structure alone is structural evidence; productive contribution claim requires observed commit change and provenance",
+    }
+
+    def future_reader_in_later_offered_calls(calls, product_field):
+        later = as_list(calls)[2:]
+        target = tuple(product_field)
+        for c in later:
+            for r in as_list(c.get("offered")):
+                keys = {tuple(map(int, k[0])) for k in as_list(r.get("reads"))}
+                for w in as_list(r.get("writes")):
+                    wf = tuple(map(int, w[0]))
+                    if 9 <= wf[1] < 101:
+                        bo = ((wf[1] - 9) // 4) * 4
+                        keys |= {(wf[0], 9 + bo + i) for i in range(4)}
+                if target in keys:
+                    return True
+        return False
+
+    fixed_calls_org = as_list(fixed["events"]["S_uh2_rule_chain"]["candidate"])
+    us1_calls_org = as_list(us1["events"]["S_recombine_both"]["candidate"])
+    cont_calls_org = as_list(cont["events"]["S_endogenous_cond_chain"]["candidate"])
+    fixed_future = {
+        "product_field": [0, 15],
+        "archived_calls_in_same_event": len(fixed_calls_org),
+        "next_archived_call_in_same_event": bool(len(fixed_calls_org) > 2),
+        "future_reader_observed_in_archive": bool(future_reader_in_later_offered_calls(fixed_calls_org, (0, 15))),
+        "evidence_status": "UNOBSERVED/NOT_ARCHIVED (no next call in same event; other archives not stitched; absence not impossibility)" if not future_reader_in_later_offered_calls(fixed_calls_org, (0, 15)) else "OBSERVED",
+    }
+    us1_future = {
+        "product_field": [0, 15],
+        "archived_calls_in_same_event": len(us1_calls_org),
+        "next_archived_call_in_same_event": bool(len(us1_calls_org) > 2),
+        "future_reader_observed_in_archive": bool(future_reader_in_later_offered_calls(us1_calls_org, (0, 15))),
+        "evidence_status": "UNOBSERVED/NOT_ARCHIVED (no next call in same event; other archives not stitched; absence not impossibility)" if not future_reader_in_later_offered_calls(us1_calls_org, (0, 15)) else "OBSERVED",
+    }
+    cont_future = {
+        "product_field": [0, 12],
+        "archived_calls_in_same_event": len(cont_calls_org),
+        "next_archived_call_in_same_event": bool(len(cont_calls_org) > 2),
+        "future_reader_observed_in_archive": bool(future_reader_in_later_offered_calls(cont_calls_org, (0, 12))),
+        "conditional_recurrence_no_new_reader": bool(
+            all(not c.get("new_reader_loci_formed", False)
+                for c in recurrence_cases if c.get("d") == 1)),
+        "evidence_status": "UNOBSERVED/NOT_ARCHIVED (no next call in same event; conditional recurrence not native/archived; other archives not stitched; absence not impossibility)" if not future_reader_in_later_offered_calls(cont_calls_org, (0, 12)) else "OBSERVED",
+    }
+
+    explicit_org_dependencies = {
+        "fixed8_S_uh2_rule_chain": {
+            "material": {"call0_products": fixed_org["call0_changed_products"],
+                         "formation": fixed_single, "word_continuity_holds": fixed_org["word_continuity_holds"],
+                         "linked_states": fixed_org["linked_states_after_equals_before"],
+                         "no_intervening_physical": fixed_org["no_intervening_input_gate_age"]},
+            "activation": {"new_reader_support": fixed_reader_support,
+                           "subset_support_counts": organization_dependency["predicate_separation"]["fixed_activation_subset_counts"]},
+            "supply": {"new_reader_loci": fixed_org["new_reader_loci"],
+                       "new_offered_supply_targets": fixed_org["new_offered_supply_targets"]},
+            "commit": {"call0_target15_changes": fixed_call0_target15,
+                       "call1_target15_changes": fixed_target15_changes,
+                       "observed_productive_effect": fixed_org["observed_productive_effect"]},
+            "future_reader_of_product15": fixed_future,
+        },
+        "us1_14_S_recombine_both": {
+            "material": {"call0_products": us1_org["call0_changed_products"],
+                         "formation": us1_single, "word_continuity_holds": us1_org["word_continuity_holds"],
+                         "linked_states": us1_org["linked_states_after_equals_before"],
+                         "no_intervening_physical": us1_org["no_intervening_input_gate_age"]},
+            "activation": {"new_reader_support": us1_reader_support,
+                           "controls": us1_controls},
+            "supply": {"new_reader_loci": us1_org["new_reader_loci"],
+                       "new_offered_supply_targets": us1_org["new_offered_supply_targets"]},
+            "commit": {"call0_target15_changes": us1_call0_target15,
+                       "call1_target15_changes": us1_target15_changes,
+                       "observed_productive_effect": us1_org["observed_productive_effect"]},
+            "future_reader_of_product15": us1_future,
+        },
+        "continuous8_S_endogenous_cond_chain": {
+            "material": {"call0_products": cont_org["call0_changed_products"],
+                         "word0": cont_org["addr0_window_word_call0"], "word1": cont_org["addr0_window_word_call1"],
+                         "word_continuity_holds": cont_org["word_continuity_holds"],
+                         "linked_states": cont_org["linked_states_after_equals_before"],
+                         "no_intervening_physical": cont_org["no_intervening_input_gate_age"]},
+            "activation": {"delta11_support_keys": "{(0,11)} on all three relations (independent model)",
+                           "delta11_required_for_positive_output": organization_dependency["predicate_separation"]["continuous_delta11_required_for_positive_output"],
+                           "selected_value2_required_for_exact2": organization_dependency["predicate_separation"]["continuous_selected_value2_required_for_exact2"],
+                           "exact2_cases": organization_dependency["predicate_separation"]["continuous_exact2_cases"]},
+            "supply": {"new_reader_loci": cont_org["new_reader_loci"],
+                       "new_offered_supply_targets": cont_org["new_offered_supply_targets"],
+                       "new_accepted_supply_targets": existing_chains["continuous8_S_endogenous_cond_chain"]["new_accepted_supply_targets"]},
+            "commit": {"call0_target12_changes": cont_org["observed_call0_target12_commits"],
+                       "call1_target12_changes": cont_org["observed_call1_target12_commits"],
+                       "call1_actual_conflict_lookup_result": cont_org["call1_actual_conflict_lookup_result"],
+                       "counterfactual_prior_word_at_current_index": cont_org["counterfactual_prior_word_value_at_call1_table_index"],
+                       "counterfactual_is_not_observed_output": bool(
+                           not cont_org["observed_call0_target12_commits"]
+                           and bool(cont_org["observed_call1_target12_commits"])
+                           and cont_org["counterfactual_prior_word_value_at_call1_table_index"]
+                           != cont_org["call1_actual_conflict_lookup_result"]),
+                       "observed_productive_effect": cont_org["observed_productive_effect"]},
+            "future_reader_of_product12": cont_future,
+        },
+    }
+    ordinary_content_constraints = [
+        {"id": "OCC-C1",
+         "constraint": "Material content can encode a relation word and serve simultaneously as effective read/window content; roles are not fixed.",
+         "holds": bool(fixed_org["word_changed_by_products"] and us1_org["word_changed_by_products"]
+                       and cont_org["word_changed_by_products"]),
+         "witnesses": ["fixed8/P9,P12->new reader word+read coords", "us1_both/P9,P12->new reader word+read coords", "continuous/P11->context word+table selection"]},
+        {"id": "OCC-C2",
+         "constraint": "Formation predicate and activation support separate: exact new reader word requires both P9 and P12, while fixed activation accepts either key and US1 new-reader activation supports both keys.",
+         "holds": bool(fixed_single["both_P9_P12_required_for_exact_call1_word"]
+                       and us1_single["both_P9_P12_required_for_exact_call1_word"]
+                       and organization_dependency["predicate_separation"]["fixed_activation_support_redundancy_under_either_key"]
+                       and organization_dependency["predicate_separation"]["us1_NEW_reader_relation_requires_both_keys_for_activation"]),
+         "witnesses": ["fixed8/restore9,restore12 fail exact self WRITE arg1", "fixed8/subsets empty0/single3/both3", "us1_both/activation keys"]},
+        {"id": "OCC-C3",
+         "constraint": "Productive context change does not require a new reader locus or new offered supply target.",
+         "holds": bool(cont_observed_context_output and cont_no_new_locus_target),
+         "witnesses": ["continuous/target12 observed 0->2 with same loci/targets; delta11+selected value2"]},
+        {"id": "OCC-C4",
+         "constraint": "Productive claim requires observed commit effect and provenance; new locus/target structure alone is not sufficient evidence.",
+         "holds": bool(all(org["productive_evidence_and_provenance_present"]
+                           for org in (fixed_org, us1_org, cont_org))
+                       and organization_dependency["predicate_separation"]["structural_new_reader_or_target_observed_with_actual_commit"]),
+         "witnesses": ["fixed8/U1S observed target15 0->2", "continuous/observed target12 0->2", "archive/source provenance bound"]},
+        {"id": "OCC-C5",
+         "constraint": "Endpoint products15/12 have no observed future reader in the same archived event; conditional recurrence adds no new reader for12; absence is not impossibility and archives are not stitched.",
+         "holds": bool(not fixed_future["future_reader_observed_in_archive"]
+                       and not us1_future["future_reader_observed_in_archive"]
+                       and not cont_future["future_reader_observed_in_archive"]
+                       and cont_future["conditional_recurrence_no_new_reader"]),
+         "witnesses": ["fixed8/US1/continuous calls=2 no next call", "conditional recurrence no new locus/target"]},
+    ]
+
+    organization_dependency["explicit_organization_to_organization_dependencies"] = explicit_org_dependencies
+    organization_dependency["ordinary_content_law_constraints"] = ordinary_content_constraints
 
     recurrence_result = {
         "schema": "u1r-uh2-conditional-recurrence-and-existing-chain-comparison-v1",
@@ -1485,11 +1803,11 @@ def main():
         "internal_products": "fixed/continuous actual archived finite chains; US1 actual archived joint rule formation.",
         "external_physical_sources": "widechar external token (actual archived single call); E5 gate/TTL from separate D04 v0.3 lineage (README verified elsewhere); not UH2 natural evidence.",
         "constructed_mathematical_variants": "3x2 relation-stage conditional grid, odd-arg/even variants, and endpoint/restore patches are pure mathematical variants, not actual archived commits or native runs.",
-        "audit_basis": "D AUD-651-656 independent projection check, credit-rule source correction, separated reader/supply/activation classification and conditional recurrence re-derived here with SHA256 archive/implementation-module bindings; no native transition, new budget, or frozen change.",
+        "audit_basis": "D AUD-657-662 raw chain links, US1 controls word checks, continuity-enforced organization dependency, counterfactual-vs-observed output split, predicate separation and candidate ordinary-content constraints derived here with SHA256 archive/implementation-module/native-source bindings; no native transition, new budget, or frozen change.",
     }
 
     result = {
-        "schema": "u1r-uh2-existing-product-enabling-analysis-v5-aud651-656",
+        "schema": "u1r-uh2-existing-product-enabling-analysis-v6-aud657-662",
         "zero_machine_transitions": True,
         "sources": {k: {"path": v, "sha256": sha(ROOT / v)} for k, v in FILES.items()},
         "implementation_module_sources": implementation_module_sources,
@@ -1525,7 +1843,8 @@ def main():
             "Native source check and archive costs (call0 charged40709/remaining12539; call1 charged40717/remaining12531, committed) prove per-tick raw/requested-vs-GRANT admission and successor GRANT-charged; prior remaining credit is not an admission bound; stage2 requested40717<=GRANT passes per-tick admission; prior cumulative-sum interpretation corrected.",
             "Actual archived continuous endpoint matches v2,d1 stage1 and has post-step delta12; planned_steps=2 exhausted, cursor2<tape3 (not physical EOF), authorization exhausted and no third call authorized; physical phases may differ and recurrence beyond stage1 is conditional only.",
             "Separated chain classification: fixed8 S_uh2_rule_chain and US1 recombine_both add new offered reader locus actor0 addr0 WRITE [0,15]=2 plus new offered target15; continuous cond chain activation/context change no new reader locus/target/value; no_table_write and onlyB/C no new target; recurrence derived no new reader/target/value.",
-            "Organization-to-organization dependency: fixed/US1 call0 products fields9,12 change addr0 window word [2,2,0,0] op8 unsupported -> [0,2,0,1] op2 self WRITE, overlapping new reader word/read coordinates and forming new target15; continuous call0 product field11 changes existing window word [2,1,0,0] -> [2,1,2,0] (both op7 unsupported), selected table entry 0->2, activation changed, no new locus/target/value.",
+            "Organization-to-organization dependency: fixed/US1 call0 products fields9,12 change addr0 window word [2,2,0,0] op8 unsupported -> [0,2,0,1] op2 WRITE arg1 parity1, with link/phase/value continuity expected word matching actual; continuous call0 product field11 changes existing window word [2,1,0,0] -> [2,1,2,0] (both op7 unsupported), observed call1 target12 commit 0->2 (counterfactual prior word lookup 0 is not observed output), activation changed, no new locus/target/value.",
+            "Predicate separation and law constraints: fixed/US1 exact call1 word requires both P9 and P12; fixed activation supports either key while US1 new-reader activation supports both; continuous exact output2 requires delta11 and selected value2; new reader/target structure not required for context output and not productive evidence without observed commit/provenance. US1 controls: both word [0,2,0,1] new actor0 addr0 and target15; onlyB word [0,2,0,0]; onlyC [2,2,0,1]; new reader/actual change only both. No archived future reader of product15/12 in same event; conditional recurrence adds no new reader; absence not impossibility and archives not stitched.",
             "Widechar external source changes same-call offered relations; across-call dependency replenishment unobserved, not impossible.",
             "GAP13/U10/common Phi OPEN; 9b/10 not passed; no downstream reuse or recursive accumulation proof.",
         ],
@@ -1534,7 +1853,7 @@ def main():
             "Constructed variants (3x2 grid, restore patches, odd/even variants, endpoint patches) separated from actual archived evidence.",
             "Conditional on legal relation stage and per-tick credit admission; not full native replay; general closure not accepted beyond verified fixtures.",
             "Conditional recurrence beyond archived stage1 requires new authorized physical/native calls (not extra credit under native per-tick rule); it is not archived or authorized and is not preinstalled recurrence; physical phases may differ.",
-            "No proof of recursive accumulation, universal function criterion, or downstream reuse.",
+            "No proof of recursive accumulation, universal function criterion, downstream reuse, or future organization from endpoint products15/12; no archived future reader observed; conditional recurrence is constructed, not native/archived; archives not stitched.",
         ],
     }
     with open(OUT, "w", encoding="utf-8") as f:
@@ -1558,6 +1877,15 @@ def main():
         "existing_chain_classifications": {k: v.get("classification") for k, v in existing_chains.items()},
         "organization_dependency_types": {k: v.get("organization_causal_dependency_type") for k, v in organization_dependency.items() if isinstance(v, dict) and "organization_causal_dependency_type" in v},
         "organization_comparison_findings": organization_dependency["comparison_findings"],
+        "ordinary_content_law_constraints_hold": {c["id"]: c["holds"] for c in ordinary_content_constraints},
+        "organization_predicate_separation": {
+            k: organization_dependency["predicate_separation"][k]
+            for k in ("fixed_activation_support_redundancy_under_either_key",
+                      "us1_NEW_reader_relation_requires_both_keys_for_activation",
+                      "continuous_delta11_required_for_positive_output",
+                      "continuous_selected_value2_required_for_exact2",
+                      "continuous_context_output_observed_without_new_locus_or_target")
+        },
     }
     print(json.dumps(summary, ensure_ascii=False, indent=1))
 

@@ -185,7 +185,8 @@ def main():
         "C1_three_cell_content_address": {
             "status_on_archive": c1_summary,
             "context_rule": "read three ordinary material cells, base-3 code mod 23 selects aligned four-cell window independent of target field.",
-            "extra_state_cells": "3 selector reads (+4 table reads) per conflict if charged; uses existing cells",
+            "extra_state_cells": 0,
+            "extra_read_cells_per_conflict": 3,
             "read_cells_per_conflict": 7,
             "host_selector": "fixed base-3 address formula; no host per-case formula needed",
             "boundary": "No ordered triple in same slot reproduces the 7 archived results/table words; fails this family on inherited archive witnesses. Other slots/formulas not exhaustively searched.",
@@ -201,12 +202,15 @@ def main():
             "read_cells_per_conflict": 4,
             "host_selector": "fixed host parity mapping TABLE_INDEX[V]%2; explicitly a fixed host selector, not free ordinary-cell addressing",
             "widechar_static_effective_cell_overlap": static_tokens,
-            "boundary": "Matches all 7 archived table words/results because archived conflict fields fall in windows0/1 consistent with parity; archives cannot distinguish C0/C2. Same conflict at a field whose fixed window differs, triple-value entry behavior, legality/HOLE, multi-conflict same snapshot and cost must be preregistered/tested before acceptance.",
+            "lookup_alternative_not_whole_machine": True,
+            "four_effective_cells_vs_eight_window_read_cells": "effective selected entries 4/slot vs full two-window read cells 8/slot; original 92 material cells remain, so no storage saving",
+            "no_cost_or_whole_state_equivalence_proof": True,
+            "boundary": "Matches all 7 archived table words/results because archived conflict fields fall in windows0/1 consistent with parity; archives cannot distinguish C0/C2. Same conflict at a field whose fixed window differs, triple-value entry behavior, legality/HOLE, multi-conflict same snapshot, full read/activation/clear/cost closure and discriminating values must be preregistered/tested before acceptance.",
         },
     }
 
     result = {
-        "schema": "u1r-uh2-ordinary-content-context-alternatives-v1",
+        "schema": "u1r-uh2-ordinary-content-context-alternatives-v2-aud459-463",
         "zero_machine_transitions": True,
         "sources": sources,
         "archive_commits": {"count": len(events), "per_archive": seen,
@@ -214,8 +218,13 @@ def main():
                             "value_sets": [e["values"] for e in events]},
         "alternatives": alternatives,
         "inherited_witnesses": {
-            "positive_7_table_commits": {"C0_table_result": [7, 7], "C1_best_triple_result_exhaustive": [0, 0],
-                                         "C2_table_result": [7, 7]},
+            "positive_7_table_commits": {
+                "C0_table_result_matches": [7, 7],
+                "C1_perfect_triple_match_counts": {"results": 0, "table_words": 0},
+                "C1_max_result_matches_any_triple": 6,
+                "C2_table_result_matches": [7, 7],
+                "note": "C0/C2 7/7 are retrospective fits to seven archived commits, not validation of a new native law.",
+            },
             "discriminating_native_scene_not_in_archive": "A pair {0,1} (index0 -> C2 window0) conflict at a material field whose fixed aligned window is not 0; C0 and C2 would read different tables. Archived fields are only 10(win0), 12(win0), 13(win1), all consistent with parity.",
             "negative_history_and_widechar": "C2 alters only the post-eligibility composition table lookup; history/activation rules unchanged. Actual widechar composition commits=0, so static overlap of 4 effective cells with input changes is a mathematical coupling, not observed functional use.",
         },
@@ -228,7 +237,7 @@ def main():
         },
         "boundaries": [
             "Zero machine transitions; reads committed archives and static frozen input law only.",
-            "C2 is a concrete mathematical alternative respecting archive witnesses and reduced table footprint, but has a fixed host parity selector and is untested beyond 7 pair-conflict commits.",
+            "C0/C1/C2 are lookup alternatives, not whole-machine implementations; C2 is a retrospective seven-sample fit with fixed host selector, not endogenous addressing or a validated candidate.",
             "No common Phi, natural formation, recursive accumulation, candidate source/build, budget, replay or frozen change; new experiment requires prereg + independent D admission + user authorization.",
         ],
     }

@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-25 A · Q-GAP13-5 AUD-459—464更正、C2依赖闭合障碍与判别见证有界搜索（零转移）。** [裁决](decisions/A_UH2_AUD459_464_CONTEXT_DEPENDENCY_CLOSURE.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/ORDINARY_CONTENT_CONTEXT_AUDIT.md) · [上下文备选v2](science/Q-GAP13-5_UH2_CONTINUOUS/ordinary_content_context_alternatives.json) · [依赖闭合结果](science/Q-GAP13-5_UH2_CONTINUOUS/content_context_dependency_closure.json) · [MAP](PROJECT_MAP.md)。接受459-464；C0/C1/C2仅查表备选非整机；C2固定宿主奇偶选择器非内生寻址、4有效格vs8读窗无存储节省、7/7回溯拟合非验证。C1修正extra_state_cells=0/额外读3总7，perfect 0/0 vs max6/7。依赖闭合：C0目标窗已在有效读取/激活/清除/计费闭合；C1可资格前加选择器/窗但归档0/7且费用变化未测；C2 lookup-only在字段窗≠奇偶窗隐藏4格未清除/未计费；并入奇偶读则选窗依赖合格值集而资格依赖含窗读产生循环/非唯一，或改资格前V_offer新语义。110归档种子×token preview网格（54组合提交）判别冲突0，有界缺席非可达证明。不晋升C2/不建候选预算/不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。
+
+
 **2026-12-25 A · Q-GAP13-5 AUD-453—458更正与普通内容定组合上下文备选比较（零转移）。** [裁决](decisions/A_UH2_AUD453_458_NATIVE_SEMANTICS_AND_CONTENT_CONTEXT_ALTERNATIVES.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/NATIVE_COMBINATION_STRUCTURE_AUDIT.md) · [原生比较v2](science/Q-GAP13-5_UH2_CONTINUOUS/native_combination_structure_comparison.json) · [普通内容上下文备选](science/Q-GAP13-5_UH2_CONTINUOUS/ordinary_content_context_alternatives.json) · [MAP](PROJECT_MAP.md)。接受453-458；更正扫描语义（derive仅验证range(0,92,4)，transition.prepare扫描每活跃槽11 compat/23 unified窗，最多69非总是）、容量（表专用828/1104缺口552/828；叠加原276内容总1104/1380）、宽字符delta为历史相对pre-relation非孤立INPUT、BI-5历史压缩OPEN/BI-6全局共享行为OPEN；原生v2严格计数断言（候选8/4/4/3，组合5/1/1/0，秒8总56，缺字段不静默/default0）。普通内容定上下文：C0固定字段窗复现7/7；C1三格内容地址穷举同槽92^3三元组0个复现7/7(最高6/7结果)，命名方案1-5/7；C2冲突值索引奇偶窗(window=TABLE_INDEX[V]%2)复现7/7表字与结果、与C0在归档不可区分，有效表格仅字段9/11/14/16每槽4格、窗足印2窗/槽，但含固定宿主奇偶选择器且字段窗未测场景/三异值/多冲突/合法性/费用须预注册；宽字符静态改C2有效格A3/B1/0 1/中2但实际组合0仅数学耦合。不建UH3/新候选/不耗预算/不重跑/不改冻结旧入口GRANT证据；MAP无节点边变化，9b/10未通过。
 
 

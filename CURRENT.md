@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-25 A · Q-GAP13-5 AUD-489—494 FCCL-1域/费用更正与有界归档精化核对（零转移）。** [裁决](decisions/A_UH2_AUD489_494_FCCL1_DOMAIN_CORRECTION_AND_BOUNDED_REFINEMENT.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/FCCL1_AUDIT.md) · [FCCL-1 v2](science/Q-GAP13-5_UH2_CONTINUOUS/common_content_combination_law.json) · [MAP](PROJECT_MAP.md)。接受489-494；FCCL-1降格受限有限投影描述性规范非共同本原/推导/native精化；删除错误4^(2*C*102)总界，改字段专属范围+固定tape长度L/固定tick上界T受限有限域；完整World任意tape非一致有限；HOLE=3≠ABSENT=0x110000；state.legal/history epoch；COMMIT费用条件式(base取归档)，CREDIT_REJECT排除compare/composition且非COMMIT requested可能异committed；patch需保持贡献假设(空映射反例)；奇偶循环仅特定反例非普遍，上下文读为UH2实现语义；未形式化physics.widened/历史合法性；补齐4源SHA。有界归档精化核对：24 offered激活决策0失配、11调用清除集合0失配、40解码kind0失配、11/11费用、7/7表提交、7/7 W1加强；仍有限COMMIT归档非一般精化定理。不建候选预算不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。
+
+
 **2026-12-25 A · Q-GAP13-5 AUD-483—488更正与有限内容组合律FCCL-1推导验证（零转移）。** [裁决](decisions/A_UH2_AUD483_488_COMMON_CONTENT_COMBINATION_LAW.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/ENDPOINT_COMBINATION_ALTERNATIVES_AUDIT.md) · [端点备选v2](science/Q-GAP13-5_UH2_CONTINUOUS/endpoint_combination_alternatives.json) · [FCCL-1结果](science/Q-GAP13-5_UH2_CONTINUOUS/common_content_combination_law.json) · [MAP](PROJECT_MAP.md)。接受483-488；W1加强：7/7场景参与写者同索引项互等且≠结果，单写者同索引全失败(不排联合上下文/资格变化)；min/max为(actor,address)非词序；回溯集合不等替代律；空age_releases不证无AGE变化/局部非全局Q闭合/UB1独立schema；静态解码非干预证据。按AUD488停止任意选择器排除，推导FCCL-1：显式3x102域/材料9-100/276格/对齐4窗/字母+HOLE，Eff=原生读∪actorE∪材料写目标对齐4窗，坐标补丁+同键同值幂等/材料冲突读预表词+非材料非三元整写者拒绝，历史清除/保留，有限费用base+612+Σ(1+|Eff|)+276+Σ(4+2|V|)<=GRANT。验证C0 7/7；W1 0/7且7/7项互等异结果；11/11 UH2调用费用逐项吻合(27352..40717)；坐标装配旧[2,2,0,0]→[0,2,0,1]WRITE arg1；负见证；BI-a..d显式域障碍。FCCL-1为机制形式化非新源码/执行/共同Φ/自然；不建候选预算不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。
 
 

@@ -1,4 +1,13 @@
 {
+ "bounded_archive_refinement_checks": {
+  "activation_mismatches": 0,
+  "activation_rows_recomputed": 24,
+  "clear_calls_recomputed": 11,
+  "clear_mismatches": 0,
+  "offered_decode_kind_mismatches": 0,
+  "offered_decode_total": 40,
+  "scope": "Finite archived UH2 COMMIT calls only; bounded empirical/descriptive correspondence, not general native refinement proof. UB1 has separate schema/cost/history; widechar physics.widened law not formalized; legality/epoch/EOF/rejection paths not proven."
+ },
  "bounded_impossibility_statements": [
   {
    "domain": "canonical 3x102 material 276 cells",
@@ -22,31 +31,51 @@
   }
  ],
  "derivation_from_constraints": [
-  "Disjoint-coordinate contributions are forced to be coordinate patch for commutative idempotent revision (no context needed); realized by rule-word assembly.",
+  "Assuming preservation of each distinct-coordinate contribution, disjoint-coordinate contributions combine by coordinate patch; commutativity/idempotence alone does not force this (constant empty-map counterexample). Actual rule-word assembly realizes the patch-preserving mode.",
   "Same-key distinct-value resolution cannot be state-independent fixed scalar: archived same conflict {0,1} yields result 1 and 2 in different pre_rel states (7 snapshots).",
   "Same-key single-writer context is excluded on archived snapshots: in all 7 scenes all participating writer entries are equal and differ from archived result; any single-writer same-index selection fails.",
-  "Any context selection depending on post-eligibility value sets with cells affecting eligibility induces nonmonotone circularity (abstract three-writer cycle 3<->7; no fixed point); context must be pre-eligibility ordinary content (aligned target window in FCCL-1).",
-  "Dependency closure forces all context cells into effective reads, activation, committed clear and compare cost; verified on all 11 UH2 candidate calls and actual positive chains.",
+  "Post-eligibility context selection does not universally force cycles: monotone/stratified rules can be total. The parity-specific abstract three-writer schema has no fixed point (cycle 3<->7); FCCL-1 chooses pre-eligibility context for this descriptive slice only.",
+  "For the current UH2 implementation, dependency closure uses actual read semantics: context cells of material write targets enter effective reads, activation, committed clear and compare cost; verified on all 11 archived UH2 COMMIT calls but not a universal necessity for all possible laws.",
   "History compression requires observation/input-relative behavioral congruence; delta-only compression has abstract counterexample; FCCL-1 keeps explicit retained history.",
   "Within frozen 276 material cells, independent per-field tables are capacity-impossible (828/1104 table entries); shared aligned context tiles 92=23*4 without extra cells."
  ],
  "explicit_domain": {
-  "absence_symbol": 3,
-  "alphabet": [
-   0,
-   1,
-   2
-  ],
+  "absent_token": "0x110000",
   "cost": {
-   "base_cost": "native finite base work",
+   "base_cost": "native base work taken as recorded for archived checks, NOT derived by FCCL-1",
    "budget": 53248,
+   "commit_condition": "On COMMIT calls: requested=base_cost+612+compare+composition<=GRANT, charged=requested; verified on 11 archived COMMIT calls with archived base_cost.",
    "compare_cost": "sum over offered relations of 1+|effective_reads(r)|",
    "composition_cost": "sum over committed material conflicts of 4+2*|distinct_values|",
-   "condition": "charged cost <= GRANT; otherwise CREDIT_REJECT envelope",
+   "credit_reject_branches": "Source _evolve_uh2: raw_total=base+612+compare+276. If raw_total>GRANT: status CREDIT_REJECT, requested=raw_total, charged=base+612+276 (compare and composition excluded, compare_charged false). Else preparation composition_cost computed from eligible; if raw_total+composition_cost>GRANT: status CREDIT_REJECT, requested=raw_total+composition_cost, charged=base+612+276, composition charged 0. If <=GRANT then composed; requested composition cost can differ from committed conflict cost on non-COMMIT/rejected conflicts. Not generally proved by 11 COMMIT calls.",
    "history_fixed_cost": 612,
-   "latent_retention_cost": 276
+   "latent_retention_cost": 276,
+   "other_boundaries": "EOF (cursor==len(tape) physical raises EOFError), CREDIT_REJECT, invalid/nonmaterial/nonternary conflict rejection and legality failures require separate handling; FCCL-1 does not prove totality or general cost law."
   },
-  "finite_state_upper_bound": "at most 4^(2*C*(BORN+1)) pairs (before legality filtering); relation words 3^4*C*23 finite",
+  "declared_restricted_finite_domain": "Fix profile=unified, one fixed finite tape of length L, fixed tick bound T<2^64, cursor 0..L, credit 0..GRANT, legal rows and legal history with epoch difference base.E-history.E in {0,1}. On this restricted domain the field-specific product is finite; full worlds over arbitrary tapes/lengths are NOT uniformly finite.",
+  "field_ranges_from_state_legal": {
+   "BORN": "0..tick",
+   "E": "0..2^32-1 (MAX_EPOCH=2^32-1)",
+   "FAULT": "0 or 1",
+   "P0,P1": "0..91 each",
+   "PARENT,CHILD": "0 or handle <2^41 with slot/epoch constraints",
+   "R0,R1": "0..3 each",
+   "S": "0..3 (4 states)",
+   "material fields 9..100": "0..3 each (92 fields)",
+   "profile": "{compat, unified}; cursor 0..len(tape); credit 0..GRANT",
+   "tape": "tuple of valid tokens: ABSENT or Unicode scalar; length unbounded across worlds",
+   "tick": "0..2^64-1"
+  },
+  "hole_symbol": 3,
+  "hole_vs_absent_note": "HOLE=3 is state absence/non-value; ABSENT=0x110000 is a tape token. They are distinct and cannot be conflated.",
+  "legality_epoch": "state.legal(rows,tick) enforces full shapes/ranges/HOLE/status/reference constraints; HistoryWorld requires legal(history,tick) and 0<=base.E-history.E<=1 per slot. FCCL-1 below is a descriptive slice and does not prove legality/epoch closure for all states.",
+  "material_alphabet": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "material_projection_bound_note": "4^(2*C*102)=4^552 would bound only a naive material-cell projection and is not the state-domain cardinality; control/meta fields have larger finite ranges and full world includes unbounded tape lengths.",
   "positions": {
    "aligned_windows_per_slot": 23,
    "fields_per_slot": 102,
@@ -59,7 +88,7 @@
    "total_material": 276
   },
   "relations": "derived offered relations have finite actor,address,word,reads,writes; eligibility uses effective reads and history delta",
-  "state": "(base rows, history rows) finite; base/history each 2*C*(BORN+1) finite-symbol entries; legal subset further restricted by state.legal"
+  "status": "restricted finite projection, not full World domain"
  },
  "inherited_witness_verification": {
   "C0_archived_table_commits": {
@@ -359,11 +388,12 @@
   "rule_word_assembly": "writing distinct coordinates of a 4-cell material word patches the word; next tick native derive decodes assembled word to offered relation (actual fixed S_uh2_rule_chain witness).",
   "rule_word_decode": "4 trits w at aligned window -> op=3*w0+w1, arg=3*w2+w3; native kind map op0 ALLOC,1 READ,2 WRITE,3 control by arg%3 (NEXT0/SET0/ZERO0),4 SEAL,5 HALT,6 LOAD; 7/8 unsupported."
  },
- "law_name": "FCCL-1 finite content-combination law (derived formalization on canonical domain)",
- "schema": "u1r-uh2-common-content-combination-law-v1",
+ "law_name": "FCCL-1 descriptive finite content-combination specification (not proven genuine common primitive or native refinement)",
+ "schema": "u1r-uh2-common-content-combination-law-v2-aud489-494",
  "scope_and_boundaries": [
-  "FCCL-1 is a formal mathematical derivation/formalization on the frozen canonical domain, equivalent to native coordinate patch + UB1/UH2 aligned table composition; it is not new machine source, candidate execution or new empirical capability.",
-  "Derivation conditions and bounded impossibilities are explicit-domain statements, not universal theorems outside the declared finite domain.",
+  "FCCL-1 is a descriptive specification packaging patch, aligned table, decoder, activation/clear and conditional cost on a restricted finite projection; it is not proof of a genuine common primitive, general native refinement, new machine source, candidate execution or new empirical capability.",
+  "Wide-character physics.widened input law is not formalized here; history update legality/epoch handling is stated only partially; source legality/EOF/rejection paths and base_cost derivation remain outside the verified slice.",
+  "Derivation conditions and bounded impossibilities are explicit-domain statements, not universal theorems outside the declared restricted domain.",
   "No proof of common Phi, natural formation, recursive accumulation or stage 9b/10; no new budget/replay/frozen change."
  ],
  "sources": {
@@ -391,8 +421,12 @@
   },
   "frozen_source": {
    "combination_v1.py": "6b4306a8b3297bad335e204a4c8f136bee9ee592dd06345f3fd7b542bfcfec18",
+   "physics.py": "2814b5ae1523ec64feb053beef6c67d6b6bf9040f8ecdeda04dab9e5d999c1ca",
+   "relations.py": "431f3f6e51f93496fbaab65633b286a5345ba695ee580feb408c70097df24eeb",
    "state.py": "aa20dec2b941997ad3fd67b4aa14b88fe9a32c3e08f2a459c3900dd8a221e1c9",
-   "transition.py": "fde052e5802c4b6ae91d1b385fe8557b4ab693182412fafac5348d9cd0f28a05"
+   "transition.py": "fde052e5802c4b6ae91d1b385fe8557b4ab693182412fafac5348d9cd0f28a05",
+   "unified_basis_v1.py": "6d29d53d905734f4f379a0689808b459194c6fc67f24e670eddce5088fb8d63c",
+   "unified_history_v2.py": "1802885ae7852492173330d3d039b6ac8072274417b3a0c2356510bd50d5f9e3"
   }
  },
  "zero_machine_transitions": true

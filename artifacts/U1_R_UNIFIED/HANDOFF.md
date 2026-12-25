@@ -636,3 +636,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-25 A · Q-GAP13-5 AUD-483—488更正与FCCL-1共同组合律（零转移）
 
 [裁决](../../decisions/A_UH2_AUD483_488_COMMON_CONTENT_COMBINATION_LAW.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/ENDPOINT_COMBINATION_ALTERNATIVES_AUDIT.md)、[端点备选v2](../../science/Q-GAP13-5_UH2_CONTINUOUS/endpoint_combination_alternatives.json)、[FCCL-1结果](../../science/Q-GAP13-5_UH2_CONTINUOUS/common_content_combination_law.json)、[MAP](../../PROJECT_MAP.md)。接受483-488；W1 7/7写者项互等≠结果加强；推导显式有限定义域FCCL-1并验证C0 7/7、W1 0/7、11/11费用公式、坐标装配、负见证BI-a..d；形式化非新源码/执行/共同Φ/自然；不建候选预算/不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。
+
+
+## 2026-12-25 A · Q-GAP13-5 AUD-489—494 FCCL-1更正与有界归档精化（零转移）
+
+[裁决](../../decisions/A_UH2_AUD489_494_FCCL1_DOMAIN_CORRECTION_AND_BOUNDED_REFINEMENT.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/FCCL1_AUDIT.md)、[FCCL-1 v2](../../science/Q-GAP13-5_UH2_CONTINUOUS/common_content_combination_law.json)、[MAP](../../PROJECT_MAP.md)。接受489-494；域/条件费用/推导口径更正，FCCL-1降为描述性受限投影规范；有界归档精化24激活0失配/11清除0失配/40解码0失配/11费用/7表/7W1；未形式化widechar/合法性/拒绝路径，非一般精化定理；不建候选预算/不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。

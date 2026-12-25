@@ -19,6 +19,10 @@ OUT = Path(__file__).resolve().parent / "common_content_combination_law.json"
 STATE_SRC = ROOT / "bases/U1-R/src/u1r/state.py"
 COMB_SRC = ROOT / "bases/U1-R/src/u1r/combination_v1.py"
 TRANS_SRC = ROOT / "bases/U1-R/src/u1r/transition.py"
+REL_SRC = ROOT / "bases/U1-R/src/u1r/relations.py"
+PHYS_SRC = ROOT / "bases/U1-R/src/u1r/physics.py"
+UH2_SRC = ROOT / "bases/U1-R/src/u1r/unified_history_v2.py"
+UB1_SRC = ROOT / "bases/U1-R/src/u1r/unified_basis_v1.py"
 ENDPOINT_JSON = Path(__file__).resolve().parent / "endpoint_combination_alternatives.json"
 ARCHIVES = {
     "ub1_16": "artifacts/U1_R_UNIFIED/unified_basis_v1/validation_16_result.json",
@@ -75,6 +79,9 @@ def main():
     ucur_cost_rows = []
     table_conflicts = []
     pair_ops_witness = []
+    refinement = {"uh2_activation_rows": 0, "uh2_activation_mismatches": 0,
+                  "uh2_clear_calls": 0, "uh2_clear_mismatches": 0,
+                  "offered_decode_total": 0, "offered_decode_kind_mismatches": 0}
     for name, rel in ARCHIVES.items():
         d = json.loads((ROOT / rel).read_text(encoding="utf-8"))
         for ev_name, ev in d["events"].items():
@@ -82,6 +89,41 @@ def main():
                 raise AssertionError(f"missing paired arms {name}/{ev_name}")
             for c in as_list(ev.get("candidate")):
                 X = c["pre_rel"]
+                # decode all offered relation words from pre_rel
+                for r in as_list(c.get("offered")):
+                    ra, raddr = int(r["actor"]), int(r["address"])
+                    word = [int(v) for v in X[ra][M + raddr:M + raddr + 4]]
+                    refinement["offered_decode_total"] += 1
+                    if decode_word(word)["kind"] != r["kind"]:
+                        refinement["offered_decode_kind_mismatches"] += 1
+                def eff_impl(r):
+                    reads = {(int(k[0][0]), int(k[0][1])) for k in r["reads"]}
+                    for w in r["writes"]:
+                        a, f = int(w[0][0]), int(w[0][1])
+                        if M <= f < BORN:
+                            base = ((f - M) // 4) * 4
+                            reads |= {(a, M + base + i) for i in range(4)}
+                    reads.add((int(r["actor"]), E))
+                    return reads
+                # UH2 activation/clear refinement recomputation
+                if name.startswith("uh2_"):
+                    delta_keys = {(int(d[0][0]), int(d[0][1])) for d in as_list(c.get("delta"))}
+                    act_arch = {(int(a[0]), int(a[1])): bool(a[3]) for a in as_list(c.get("activation"))}
+                    for r in as_list(c.get("offered")):
+                        key = (int(r["actor"]), int(r["address"]))
+                        keys = eff_impl(r) & delta_keys
+                        dec = bool(as_list(r.get("writes")) and keys)
+                        refinement["uh2_activation_rows"] += 1
+                        if dec != act_arch.get(key):
+                            refinement["uh2_activation_mismatches"] += 1
+                    cleared = set()
+                    if c.get("status") == "COMMIT":
+                        for r in as_list(c.get("committed_participating")):
+                            cleared |= eff_impl(r) & delta_keys
+                    arch_clear = {(int(k[0]), int(k[1])) for k in as_list(c.get("latent_cleared"))}
+                    refinement["uh2_clear_calls"] += 1
+                    if cleared != arch_clear:
+                        refinement["uh2_clear_mismatches"] += 1
                 # cost formula check on all UH2 candidate calls
                 if name.startswith("uh2_"):
                     ucur_calls += 1
@@ -140,6 +182,9 @@ def main():
                         "entry_count": len(entries),
                     })
     assert ucur_calls == 11 and ucur_cost_ok == 11, (ucur_calls, ucur_cost_ok)
+    assert refinement["uh2_activation_mismatches"] == 0
+    assert refinement["uh2_clear_mismatches"] == 0 and refinement["uh2_clear_calls"] == 11
+    assert refinement["offered_decode_kind_mismatches"] == 0 and refinement["offered_decode_total"] == 40
     assert len(table_conflicts) == 7 and all(r["word_matches"] and r["result_matches"] for r in table_conflicts)
     assert len(pair_ops_witness) == 7 and all(r["all_entries_equal"] and r["all_differ_from_result"] for r in pair_ops_witness)
 
@@ -150,25 +195,43 @@ def main():
     assert decode_word(asm["call1_word_fields9_12"]) == {"word": [0, 2, 0, 1], "op": 2, "arg": 1, "kind": "WRITE"}
 
     result = {
-        "schema": "u1r-uh2-common-content-combination-law-v1",
+        "schema": "u1r-uh2-common-content-combination-law-v2-aud489-494",
         "zero_machine_transitions": True,
         "sources": {"archives": {k: {"path": v, "sha256": sha(ROOT / v)} for k, v in ARCHIVES.items()},
                     "endpoint_json": {"path": str(ENDPOINT_JSON.relative_to(ROOT)), "sha256": sha(ENDPOINT_JSON)},
-                    "frozen_source": {"state.py": sha(STATE_SRC), "combination_v1.py": sha(COMB_SRC), "transition.py": sha(TRANS_SRC)}},
-        "law_name": "FCCL-1 finite content-combination law (derived formalization on canonical domain)",
+                    "frozen_source": {"state.py": sha(STATE_SRC), "combination_v1.py": sha(COMB_SRC),
+                                      "transition.py": sha(TRANS_SRC), "relations.py": sha(REL_SRC),
+                                      "physics.py": sha(PHYS_SRC), "unified_history_v2.py": sha(UH2_SRC),
+                                      "unified_basis_v1.py": sha(UB1_SRC)}},
+        "law_name": "FCCL-1 descriptive finite content-combination specification (not proven genuine common primitive or native refinement)",
         "explicit_domain": {
+            "status": "restricted finite projection, not full World domain",
             "positions": {"slots": C, "fields_per_slot": BORN + 1, "material_fields": [M, BORN - 1],
                           "material_count_per_slot": BORN - M, "total_material": C * (BORN - M),
                           "aligned_windows_per_slot": (BORN - M) // 4},
-            "alphabet": [0, 1, 2], "absence_symbol": 3,
-            "state": "(base rows, history rows) finite; base/history each 2*C*(BORN+1) finite-symbol entries; legal subset further restricted by state.legal",
-            "finite_state_upper_bound": "at most 4^(2*C*(BORN+1)) pairs (before legality filtering); relation words 3^4*C*23 finite",
+            "material_alphabet": [0, 1, 2, 3], "hole_symbol": 3, "absent_token": "0x110000",
+            "hole_vs_absent_note": "HOLE=3 is state absence/non-value; ABSENT=0x110000 is a tape token. They are distinct and cannot be conflated.",
+            "field_ranges_from_state_legal": {
+                "E": "0..2^32-1 (MAX_EPOCH=2^32-1)", "S": "0..3 (4 states)",
+                "P0,P1": "0..91 each", "R0,R1": "0..3 each",
+                "PARENT,CHILD": "0 or handle <2^41 with slot/epoch constraints",
+                "FAULT": "0 or 1", "material fields 9..100": "0..3 each (92 fields)",
+                "BORN": "0..tick", "tick": "0..2^64-1",
+                "tape": "tuple of valid tokens: ABSENT or Unicode scalar; length unbounded across worlds",
+                "profile": "{compat, unified}; cursor 0..len(tape); credit 0..GRANT",
+            },
+            "declared_restricted_finite_domain": "Fix profile=unified, one fixed finite tape of length L, fixed tick bound T<2^64, cursor 0..L, credit 0..GRANT, legal rows and legal history with epoch difference base.E-history.E in {0,1}. On this restricted domain the field-specific product is finite; full worlds over arbitrary tapes/lengths are NOT uniformly finite.",
+            "material_projection_bound_note": "4^(2*C*102)=4^552 would bound only a naive material-cell projection and is not the state-domain cardinality; control/meta fields have larger finite ranges and full world includes unbounded tape lengths.",
+            "legality_epoch": "state.legal(rows,tick) enforces full shapes/ranges/HOLE/status/reference constraints; HistoryWorld requires legal(history,tick) and 0<=base.E-history.E<=1 per slot. FCCL-1 below is a descriptive slice and does not prove legality/epoch closure for all states.",
             "relations": "derived offered relations have finite actor,address,word,reads,writes; eligibility uses effective reads and history delta",
-            "cost": {"base_cost": "native finite base work", "history_fixed_cost": FIXED,
-                     "latent_retention_cost": LATENT,
+            "cost": {"base_cost": "native base work taken as recorded for archived checks, NOT derived by FCCL-1",
+                     "history_fixed_cost": FIXED, "latent_retention_cost": LATENT,
                      "compare_cost": "sum over offered relations of 1+|effective_reads(r)|",
                      "composition_cost": "sum over committed material conflicts of 4+2*|distinct_values|",
-                     "budget": GRANT, "condition": "charged cost <= GRANT; otherwise CREDIT_REJECT envelope"},
+                     "budget": GRANT,
+                     "commit_condition": "On COMMIT calls: requested=base_cost+612+compare+composition<=GRANT, charged=requested; verified on 11 archived COMMIT calls with archived base_cost.",
+                     "credit_reject_branches": "Source _evolve_uh2: raw_total=base+612+compare+276. If raw_total>GRANT: status CREDIT_REJECT, requested=raw_total, charged=base+612+276 (compare and composition excluded, compare_charged false). Else preparation composition_cost computed from eligible; if raw_total+composition_cost>GRANT: status CREDIT_REJECT, requested=raw_total+composition_cost, charged=base+612+276, composition charged 0. If <=GRANT then composed; requested composition cost can differ from committed conflict cost on non-COMMIT/rejected conflicts. Not generally proved by 11 COMMIT calls.",
+                     "other_boundaries": "EOF (cursor==len(tape) physical raises EOFError), CREDIT_REJECT, invalid/nonmaterial/nonternary conflict rejection and legality failures require separate handling; FCCL-1 does not prove totality or general cost law."},
         },
         "law_definition": {
             "effective_reads": "Eff(r) = native_reads(r) union {(actor,E)} union aligned4(target) for every material write target (a,f), f in 9..100.",
@@ -186,14 +249,23 @@ def main():
             "resource_legality": "all costs finite integer; charged<=GRANT; state.legal rows; invalid table/nonmaterial rejection; no host scalar arithmetic over conflict values.",
         },
         "derivation_from_constraints": [
-            "Disjoint-coordinate contributions are forced to be coordinate patch for commutative idempotent revision (no context needed); realized by rule-word assembly.",
+            "Assuming preservation of each distinct-coordinate contribution, disjoint-coordinate contributions combine by coordinate patch; commutativity/idempotence alone does not force this (constant empty-map counterexample). Actual rule-word assembly realizes the patch-preserving mode.",
             "Same-key distinct-value resolution cannot be state-independent fixed scalar: archived same conflict {0,1} yields result 1 and 2 in different pre_rel states (7 snapshots).",
             "Same-key single-writer context is excluded on archived snapshots: in all 7 scenes all participating writer entries are equal and differ from archived result; any single-writer same-index selection fails.",
-            "Any context selection depending on post-eligibility value sets with cells affecting eligibility induces nonmonotone circularity (abstract three-writer cycle 3<->7; no fixed point); context must be pre-eligibility ordinary content (aligned target window in FCCL-1).",
-            "Dependency closure forces all context cells into effective reads, activation, committed clear and compare cost; verified on all 11 UH2 candidate calls and actual positive chains.",
+            "Post-eligibility context selection does not universally force cycles: monotone/stratified rules can be total. The parity-specific abstract three-writer schema has no fixed point (cycle 3<->7); FCCL-1 chooses pre-eligibility context for this descriptive slice only.",
+            "For the current UH2 implementation, dependency closure uses actual read semantics: context cells of material write targets enter effective reads, activation, committed clear and compare cost; verified on all 11 archived UH2 COMMIT calls but not a universal necessity for all possible laws.",
             "History compression requires observation/input-relative behavioral congruence; delta-only compression has abstract counterexample; FCCL-1 keeps explicit retained history.",
             "Within frozen 276 material cells, independent per-field tables are capacity-impossible (828/1104 table entries); shared aligned context tiles 92=23*4 without extra cells.",
         ],
+        "bounded_archive_refinement_checks": {
+            "activation_rows_recomputed": refinement["uh2_activation_rows"],
+            "activation_mismatches": refinement["uh2_activation_mismatches"],
+            "clear_calls_recomputed": refinement["uh2_clear_calls"],
+            "clear_mismatches": refinement["uh2_clear_mismatches"],
+            "offered_decode_total": refinement["offered_decode_total"],
+            "offered_decode_kind_mismatches": refinement["offered_decode_kind_mismatches"],
+            "scope": "Finite archived UH2 COMMIT calls only; bounded empirical/descriptive correspondence, not general native refinement proof. UB1 has separate schema/cost/history; widechar physics.widened law not formalized; legality/epoch/EOF/rejection paths not proven.",
+        },
         "inherited_witness_verification": {
             "C0_archived_table_commits": {"count": len(table_conflicts), "word_and_result_matches": sum(1 for r in table_conflicts if r["word_matches"] and r["result_matches"]), "rows": table_conflicts},
             "W1_stronger_single_writer_obstruction": {"scenes": len(pair_ops_witness), "all_writer_entries_equal_and_differ_result": sum(1 for r in pair_ops_witness if r["all_entries_equal"] and r["all_differ_from_result"]), "rows": pair_ops_witness},
@@ -213,8 +285,9 @@ def main():
              "statement": "Equal delta coordinate sets can yield different future behavior under later reads; raw delta-set compression is invalid absent congruence proof."},
         ],
         "scope_and_boundaries": [
-            "FCCL-1 is a formal mathematical derivation/formalization on the frozen canonical domain, equivalent to native coordinate patch + UB1/UH2 aligned table composition; it is not new machine source, candidate execution or new empirical capability.",
-            "Derivation conditions and bounded impossibilities are explicit-domain statements, not universal theorems outside the declared finite domain.",
+            "FCCL-1 is a descriptive specification packaging patch, aligned table, decoder, activation/clear and conditional cost on a restricted finite projection; it is not proof of a genuine common primitive, general native refinement, new machine source, candidate execution or new empirical capability.",
+            "Wide-character physics.widened input law is not formalized here; history update legality/epoch handling is stated only partially; source legality/EOF/rejection paths and base_cost derivation remain outside the verified slice.",
+            "Derivation conditions and bounded impossibilities are explicit-domain statements, not universal theorems outside the declared restricted domain.",
             "No proof of common Phi, natural formation, recursive accumulation or stage 9b/10; no new budget/replay/frozen change.",
         ],
     }

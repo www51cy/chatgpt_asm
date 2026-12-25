@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-25 A · Q-GAP13-5 AUD-579—584谓词归属更正与有限闭包语义分歧/域边界（零转移）。** [裁决](decisions/A_UH2_AUD579_584_FINITE_CLOSURE_DIVERGENCE_AND_ATTRIBUTION.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/FINITE_CLOSURE_AUDIT.md) · [有界机制模型v3](science/Q-GAP13-5_UH2_CONTINUOUS/bounded_mechanism_model.json) · [有界有限闭包v2](science/Q-GAP13-5_UH2_CONTINUOUS/bounded_finite_closure.json) · [MAP](PROJECT_MAP.md)。接受579-584；productive需显式改变声称key/value，任意干预OPEN/UNATTRIBUTED，旧扰YES拒绝，旧负fixture人工OPEN；闭包World/HistoryWorld/profile/tape3/tick≤3/epoch校验，11归档调用含tick/cursor/credit共11项全一致；默认native_one_pass复现冻结单遍拒绝+次级非三元抛ValueError，iterative_closure独立变体；四写者表[3,0,0,2]fixture native抛错vs iterative空union COMMIT rounds2(阻塞J/K)，不称原生可达/不修冻结律；配对干预同material输出仅激活/提交/清除差异非可达历史；13次模型后继评估非新自然运行；共享native纯函数非独立物理；GAP13/共同Φ OPEN；不建候选预算不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。
+
+
 **2026-12-25 A · Q-GAP13-5 AUD-573—578假因果谓词拒绝与有界有限状态闭包模型（零转移）。** [裁决](decisions/A_UH2_AUD573_578_BOUNDED_FINITE_CLOSURE.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/BOUNDED_MECHANISM_MODEL_AUDIT.md) · [有界机制模型v2](science/Q-GAP13-5_UH2_CONTINUOUS/bounded_mechanism_model.json) · [有界有限闭包](science/Q-GAP13-5_UH2_CONTINUOUS/bounded_finite_closure.json) · [MAP](PROJECT_MAP.md)。接受573-578；拒绝旧productive_contribution假YES(change_key(0,12)不在delta，激活经ctx(0,15)，change_value未用/无commit比较)，改OPEN/NOT_ESTABLISHED不证无供值贡献；provenance需完整phase ledger/身份连续，signature非完整功能身份；旧模型仅谓词骨架。实现有界有限状态闭包(不step_uh2/advance/evolve)：纯physics INPUT/AGE/GATE、内容derive关系、delta由base/history、Eff/激活、迭代拒绝闭包、C0表组合、resources费用/CREDIT/Q_REJECT、合法commit/清除/_latent_history/tick-cursor-credit。归档fixed4+continuous4+widechar3=11候选调用逐项全一致(status/activation support键值决策/writes/cleared/retained/charged/rows/history)。指定观测配对干预fixed端点：基线delta(0,15)合格1提交[0,15]=2清15 charged40709 vs history=base去除delta合格0无提交无清除同费用、词仍可用→区分条件可用性vs可达激活；仅此有限状态delta必要，不证供值贡献/一般必要/冗余联合/同调用vs后续复用。不安装评测为机器目标；不建候选预算不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。
 
 

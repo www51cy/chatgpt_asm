@@ -711,3 +711,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-25 A · Q-GAP13-5 AUD-573—578有界有限闭包模型（零转移）
 
 [裁决](../../decisions/A_UH2_AUD573_578_BOUNDED_FINITE_CLOSURE.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/BOUNDED_MECHANISM_MODEL_AUDIT.md)、[有界机制模型v2](../../science/Q-GAP13-5_UH2_CONTINUOUS/bounded_mechanism_model.json)、[有界有限闭包](../../science/Q-GAP13-5_UH2_CONTINUOUS/bounded_finite_closure.json)、[MAP](../../PROJECT_MAP.md)。接受573-578；拒假因果谓词OPEN；有界有限闭包11归档调用全一致/配对干预delta必要；不建候选预算/不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。
+
+
+## 2026-12-25 A · Q-GAP13-5 AUD-579—584有限闭包分歧与归属（零转移）
+
+[裁决](../../decisions/A_UH2_AUD579_584_FINITE_CLOSURE_DIVERGENCE_AND_ATTRIBUTION.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/FINITE_CLOSURE_AUDIT.md)、[有界机制模型v3](../../science/Q-GAP13-5_UH2_CONTINUOUS/bounded_mechanism_model.json)、[有界有限闭包v2](../../science/Q-GAP13-5_UH2_CONTINUOUS/bounded_finite_closure.json)、[MAP](../../PROJECT_MAP.md)。接受579-584；归属/域/native拒绝语义/显式分歧修复；不建候选预算/不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。

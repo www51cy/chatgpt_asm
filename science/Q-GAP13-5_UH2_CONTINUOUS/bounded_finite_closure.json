@@ -1,5 +1,6 @@
 {
  "all_archived_tests_match": true,
+ "archive_replay_distinction": "13 mathematical model successor evaluations (11 archived regression +2 paired intervention) use existing archives as tests; no u1r entry/step call or new natural run.",
  "archived_evidence_tests": [
   {
    "group": "fixed",
@@ -11,10 +12,13 @@
       "charged_cost": true,
       "cleared": true,
       "committed_writes": true,
+      "credit_out": true,
+      "cursor_out": true,
       "history_out": true,
       "retained": true,
       "rows_out": true,
-      "status": true
+      "status": true,
+      "tick_out": true
      },
      "ok": true,
      "step": 0
@@ -31,10 +35,13 @@
       "charged_cost": true,
       "cleared": true,
       "committed_writes": true,
+      "credit_out": true,
+      "cursor_out": true,
       "history_out": true,
       "retained": true,
       "rows_out": true,
-      "status": true
+      "status": true,
+      "tick_out": true
      },
      "ok": true,
      "step": 0
@@ -45,10 +52,13 @@
       "charged_cost": true,
       "cleared": true,
       "committed_writes": true,
+      "credit_out": true,
+      "cursor_out": true,
       "history_out": true,
       "retained": true,
       "rows_out": true,
-      "status": true
+      "status": true,
+      "tick_out": true
      },
      "ok": true,
      "step": 1
@@ -65,10 +75,13 @@
       "charged_cost": true,
       "cleared": true,
       "committed_writes": true,
+      "credit_out": true,
+      "cursor_out": true,
       "history_out": true,
       "retained": true,
       "rows_out": true,
-      "status": true
+      "status": true,
+      "tick_out": true
      },
      "ok": true,
      "step": 0
@@ -85,10 +98,13 @@
       "charged_cost": true,
       "cleared": true,
       "committed_writes": true,
+      "credit_out": true,
+      "cursor_out": true,
       "history_out": true,
       "retained": true,
       "rows_out": true,
-      "status": true
+      "status": true,
+      "tick_out": true
      },
      "ok": true,
      "step": 0
@@ -99,10 +115,13 @@
       "charged_cost": true,
       "cleared": true,
       "committed_writes": true,
+      "credit_out": true,
+      "cursor_out": true,
       "history_out": true,
       "retained": true,
       "rows_out": true,
-      "status": true
+      "status": true,
+      "tick_out": true
      },
      "ok": true,
      "step": 1
@@ -119,10 +138,13 @@
       "charged_cost": true,
       "cleared": true,
       "committed_writes": true,
+      "credit_out": true,
+      "cursor_out": true,
       "history_out": true,
       "retained": true,
       "rows_out": true,
-      "status": true
+      "status": true,
+      "tick_out": true
      },
      "ok": true,
      "step": 0
@@ -133,10 +155,13 @@
       "charged_cost": true,
       "cleared": true,
       "committed_writes": true,
+      "credit_out": true,
+      "cursor_out": true,
       "history_out": true,
       "retained": true,
       "rows_out": true,
-      "status": true
+      "status": true,
+      "tick_out": true
      },
      "ok": true,
      "step": 1
@@ -153,10 +178,13 @@
       "charged_cost": true,
       "cleared": true,
       "committed_writes": true,
+      "credit_out": true,
+      "cursor_out": true,
       "history_out": true,
       "retained": true,
       "rows_out": true,
-      "status": true
+      "status": true,
+      "tick_out": true
      },
      "ok": true,
      "step": 0
@@ -173,10 +201,13 @@
       "charged_cost": true,
       "cleared": true,
       "committed_writes": true,
+      "credit_out": true,
+      "cursor_out": true,
       "history_out": true,
       "retained": true,
       "rows_out": true,
-      "status": true
+      "status": true,
+      "tick_out": true
      },
      "ok": true,
      "step": 0
@@ -193,10 +224,13 @@
       "charged_cost": true,
       "cleared": true,
       "committed_writes": true,
+      "credit_out": true,
+      "cursor_out": true,
       "history_out": true,
       "retained": true,
       "rows_out": true,
-      "status": true
+      "status": true,
+      "tick_out": true
      },
      "ok": true,
      "step": 0
@@ -207,21 +241,23 @@
  "boundaries": [
   "Mathematical zero-transition closure model; no u1r step_uh2/advance/evolve called; tests use existing archived seeds/events as inputs and comparison.",
   "Bounded tape/tick/state subset; not full World closure, not new candidate source or natural run.",
-  "GAP13/U10/common Phi OPEN; 9b/10 not passed."
+  "Uses shared native pure functions (physics/relations/resources/state/combination_v1), not independent physics derivation; GAP13/U10/common Phi OPEN; 9b/10 not passed."
  ],
  "bounded_domain": {
-  "closure": "delta derived from base/history; relations derived from content via frozen relations.derive; input/AGE/GATE pure physics phases; cost via resources; iterative rejection closure; commit/legal check; history via _latent_history; successor tick/cursor/credit.",
-  "field_ranges": "state.legal validated rows/history; finite fixed tape/tick bound",
-  "max_tick_tested": 2,
-  "not_full_world": "No unbounded tape/length claim; tick bound tested; no new admission.",
+  "closure": "delta derived from base/history; relations derived from content via frozen relations.derive; input/AGE/GATE pure physics phases; cost via resources; default native_one_pass composition semantics; commit/legal check; history via _latent_history; successor tick/cursor/credit.",
+  "domain_closure_note": "Finite tested subset (fixed tape length3, tick<=3) is not invariant under successor at the tick bound or EOF; intervention at tick2 returns tick3 within bound; no general closed-domain claim.",
+  "field_ranges": "Initial state validated by state.legal via World/HistoryWorld; history epoch checked; tape tokens valid.",
+  "fixed_tape_length": 3,
+  "native_rejection_semantics": "native_one_pass replicates _prepare_composition one-pass blocked-writer rejection and _compose_ub1 ValueError on secondary non-ternary result; iterative_closure is a separate variant.",
+  "not_full_world": "No unbounded tape/length claim; no new admission.",
   "profile": "unified",
-  "tape_length": 3
+  "tick_bound_checked": 3
  },
  "conclusions": [
   "Bounded finite closure reproduces all archived UH2 candidate calls for fixed/continuous/widechar seeds (status, activation support keys/decisions, committed writes, cleared/retained, costs, successor rows/history).",
   "Delta derived from base/history and relations derived from content; resource/input phases included; no hardcoded witness outputs.",
-  "Paired intervention with specified observable shows delta (0,15) is necessary for fixed endpoint activation/commit/clear in this bounded state while rule availability remains; distinguishes conditional availability from reachable activation.",
-  "Same-call contribution and later reuse remain distinct; productive contribution/necessity not inferred from value change or single intervention alone; no new machine admission or grid change."
+  "Paired intervention with specified observable shows delta (0,15) is necessary for fixed endpoint activation/commit/clear in this bounded state while rule availability remains; both sides same material output; effect is on activation/commit/clear, not new productive material or reachable activation. History intervention is not proof of naturally reachable history.",
+  "Semantic divergence fixture: native_one_pass raises ValueError on secondary non-ternary table result while iterative_closure returns empty union COMMIT; default model uses native_one_pass; fixture not claimed native reachable. Same-call contribution and later reuse remain distinct; productive contribution/necessity not inferred from value change or single intervention alone; no new machine admission or grid change."
  ],
  "paired_intervention": {
   "baseline_with_delta_0_15": {
@@ -305,7 +341,25 @@
   },
   "specified_observable": "eligible_count, activation decisions/keys, committed_writes, cleared, compare_cost, composition_cost, charged_cost"
  },
- "schema": "u1r-uh2-bounded-finite-closure-v1",
+ "rejection_semantic_divergence_fixture": {
+  "description": "Four-writer abstract package (not native reachability claim): target material table [3,0,0,2]; A/B/C write target values0/1/2; C and D conflict on nonmaterial key [0,4].",
+  "interpretation": "Native _prepare_composition rejects blocked writers once then _compose_ub1 raises on secondary non-ternary result; iterative closure rejects A/B in second round and returns empty union COMMIT. Model default is native_one_pass; iterative_closure is a separate declared variant, not silent repair of frozen law. Fixture reachability in native domain not asserted.",
+  "iterative_closure_blocked_keys": [
+   [
+    0,
+    4
+   ],
+   [
+    0,
+    10
+   ]
+  ],
+  "iterative_closure_rounds": 2,
+  "iterative_closure_union": {},
+  "native_one_pass_message": "non-ternary material table result",
+  "native_one_pass_raises": true
+ },
+ "schema": "u1r-uh2-bounded-finite-closure-v2-aud579-584",
  "sources": {
   "continuous": {
    "path": "artifacts/U1_R_UNIFIED/unified_history_v2/continuous_validation_8_result.json",
@@ -332,5 +386,6 @@
    "sha256": "8887fc4b9b095d9078340ce065587959acbdc4fdaedb03e2a1f8fcf3d3fb61ad"
   }
  },
+ "successor_evaluation_count": 13,
  "zero_machine_transitions": true
 }

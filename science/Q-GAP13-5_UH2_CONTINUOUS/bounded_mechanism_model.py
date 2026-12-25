@@ -73,21 +73,26 @@ def functional_available(s, rel, ctx_window, hypothetical_delta):
     rid = rel.get("id") if isinstance(rel, dict) else rel
     return rid in s["relations"] and activated(s2, rel, ctx_window)
 
-def productive_contribution(change_key, change_value, baseline_state, intervention_state, next_rel, ctx_window, observable):
-    """Causal functional criterion requires a specified paired intervention and
-    specified observable difference (activation/commit/outcome), not merely a
-    key being in effective reads and activation being true."""
+def productive_contribution(change_key, change_value, baseline_state, intervention_state,
+                            next_rel, ctx_window, observable, intervention_changed_key=None,
+                            intervention_changed_value=None):
+    """Descriptive paired-intervention observable difference only; attribution to
+    change_key requires the intervention to explicitly alter that key/value.
+    Arbitrary interventions are not attributed to change_key."""
     if next_rel is None:
         return {"status": "OPEN", "reason": "no next relation/step archived for specified downstream question"}
+    if intervention_changed_key != change_key or intervention_changed_value != change_value:
+        return {"status": "OPEN/UNATTRIBUTED",
+                "reason": "intervention does not explicitly alter the claimed change_key/change_value; observable difference cannot be attributed to it"}
     base_obs = observable(baseline_state, next_rel, ctx_window)
     int_obs = observable(intervention_state, next_rel, ctx_window)
     if base_obs == int_obs:
         return {"status": "OPEN/NOT_DISTINGUISHED",
                 "baseline_observable": base_obs, "intervention_observable": int_obs,
                 "reason": "paired intervention does not change specified observable; value change alone not proof"}
-    return {"status": "OBSERVABLE_DIFFERENCE", "baseline_observable": base_obs,
+    return {"status": "DESCRIPTIVE_OBSERVABLE_DIFFERENCE_ONLY", "baseline_observable": base_obs,
             "intervention_observable": int_obs,
-            "note": "Difference under specified paired intervention; necessity vs redundant joint contribution and same-value maintenance still require explicit analysis."}
+            "note": "Difference only under specified paired intervention altering claimed key/value; not full functional attribution; necessity vs redundant joint contribution/same-value maintenance require analysis."}
 
 def main():
     # Counterexample 1: availability vs current activation (fixed endpoint word remains encoded).
@@ -155,7 +160,8 @@ def main():
     s_prev_intervention = state([2, 1, 2, 2], delta_keys=set(), history={}, base={(0, 15): 2},
                                 credit=12539, relations=[rel_fixed["id"]])
     ce_productive = {
-        "no_next_relation": productive_contribution((0, 12), 2, s_after, s_after, None, ctx, obs_activation_commit),
+        "no_next_relation": productive_contribution((0, 12), 2, s_after, s_after, None, ctx,
+                                                     obs_activation_commit, (0, 12), 2),
         "previous_false_yes_fixture_rejected": {
             "status": "OPEN/NOT_ESTABLISHED",
             "change_key": [0, 12], "change_value": 2,
@@ -164,7 +170,11 @@ def main():
         },
         "lesson": "Value change alone is not productive contribution; activation true via effective-read context does not prove change_key contribution; paired intervention must change specified observable. Same-value maintenance may be productive; no-next OPEN is only for the specified downstream question.",
     }
+    ce_productive["arbitrary_intervention_regression"] = productive_contribution(
+        (0, 12), 2, s_with_delta, s_prev_intervention, rel_fixed,
+        {(0, 13), (0, 14), (0, 15), (0, 16)}, obs_activation_commit, (0, 15), 0)
     assert ce_productive["no_next_relation"]["status"] == "OPEN"
+    assert ce_productive["arbitrary_intervention_regression"]["status"] == "OPEN/UNATTRIBUTED"
     assert ce_productive["previous_false_yes_fixture_rejected"]["status"].startswith("OPEN")
 
     # Map existing witnesses without merging lineages.
@@ -196,7 +206,7 @@ def main():
     ]
 
     result = {
-        "schema": "u1r-uh2-bounded-mechanism-model-v2-aud573-576",
+        "schema": "u1r-uh2-bounded-mechanism-model-v3-aud579-581",
         "zero_machine_transitions": True,
         "sources": {"physics.py": sha(ROOT / "bases/U1-R/src/u1r/physics.py"),
                     "state.py": sha(ROOT / "bases/U1-R/src/u1r/state.py")},

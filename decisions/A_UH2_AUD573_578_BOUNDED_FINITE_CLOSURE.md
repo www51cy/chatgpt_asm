@@ -44,3 +44,10 @@
 
 - 接受AUD-573—578；修复假因果谓词，完成有界有限状态闭包与归档证据测试/配对干预；不将评测谓词安装为机器目标；不建UH-3/新候选源码、不申请或消耗预算、不重跑、不改冻结/旧入口/GRANT/旧证据；GAP-13/U10/共同Φ OPEN；MAP无节点边变化，9b/10未通过。
 - 下一步（零转移）：可在该闭包模型上做有限有界判别命题（如必要/冗余联合贡献、same-call vs later reuse、reachable availability 条件）或有界障碍；不自动扩大网格/延长机器拍；任何实际候选/实验须新预注册+独立D准入+用户明确授权。
+
+
+## 更正（AUD-579—584，2026-12-25）
+
+- productive谓词需显式改变声称key/value；任意干预OPEN/UNATTRIBUTED；旧负fixture人工OPEN非函数回归。
+- 闭包补World/HistoryWorld/域校验、tick/cursor/credit检查、native_one_pass默认精确语义与iterative变体；四写者fixture native抛ValueError vs iterative空union COMMIT。
+- 配对干预同material输出，仅激活/提交/清除差异；13次模型后继评估非新自然运行。详见 [AUD-579—584](A_UH2_AUD579_584_FINITE_CLOSURE_DIVERGENCE_AND_ATTRIBUTION.md)。

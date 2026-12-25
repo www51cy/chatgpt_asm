@@ -38,7 +38,137 @@ def main():
     sys.path.insert(0, str(ROOT / "bases/U1-R/src"))
     from u1r import state as st, relations as relmod, physics, resources, combination_v1 as clr
 
-    def closure_step(state):
+    TICK_BOUND = 3
+    TAPE_LENGTH = 3
+
+    def r_attr(r, name):
+        return getattr(r, name) if hasattr(r, name) else r[name]
+
+    def writes_of(r):
+        return [(tuple(k), int(v)) for k, v in r_attr(r, "writes")]
+
+    def compose_model(X, eligible, rejection_semantics):
+        """Compose eligible relations. native_one_pass matches frozen
+        _prepare_composition/_compose_ub1 semantics (initial blocked keys once;
+        secondary non-ternary result raises ValueError). iterative_closure is a
+        separate declared variant."""
+        if rejection_semantics not in ("native_one_pass", "iterative_closure"):
+            raise ValueError("unknown rejection semantics")
+        def values_of(rels):
+            vals = {}
+            for r in rels:
+                for k, v in writes_of(r):
+                    vals.setdefault(k, set()).add(v)
+            return vals
+        if rejection_semantics == "native_one_pass":
+            values = values_of(eligible)
+            blocked = set()
+            for k, vs in values.items():
+                if len(vs) <= 1:
+                    continue
+                if not (M <= k[1] < BORN):
+                    blocked.add(k)
+                elif any(v not in (0, 1, 2) for v in vs):
+                    blocked.add(k)
+                else:
+                    bo = ((k[1] - M) // 4) * 4
+                    word = [int(X[k[0]][M + bo + i]) for i in range(4)]
+                    idx = TABLE_INDEX[tuple(sorted(vs))]
+                    if word[idx] not in (0, 1, 2):
+                        blocked.add(k)
+            participating = [r for r in eligible if not any(k in blocked for k, _ in writes_of(r))]
+            pvalues = values_of(participating)
+            material_conflicts = sorted(k for k, vs in pvalues.items()
+                                        if len(vs) > 1 and M <= k[1] < BORN
+                                        and all(v in (0, 1, 2) for v in vs))
+            lookups = []
+            for k in material_conflicts:
+                vs = pvalues[k]
+                bo = ((k[1] - M) // 4) * 4
+                word = [int(X[k[0]][M + bo + i]) for i in range(4)]
+                idx = TABLE_INDEX[tuple(sorted(vs))]
+                lookups.append({"field": list(k), "values": sorted(vs),
+                                "table_window": [k[0], bo], "table_word": word,
+                                "table_index": idx, "result": word[idx]})
+            # _compose_ub1 raises ValueError if any surviving material result is non-ternary.
+            for entry in lookups:
+                if entry["result"] not in (0, 1, 2):
+                    raise ValueError("non-ternary material table result")
+            union = {}
+            for k, vs in pvalues.items():
+                union[k] = next(iter(vs)) if len(vs) == 1 else next(
+                    x["result"] for x in lookups if tuple(x["field"]) == k)
+            comp_cost = sum(4 + 2 * len(pvalues[k]) for k in material_conflicts)
+            return {"union": union, "lookups": lookups, "composition_cost": comp_cost,
+                    "participating": participating, "blocked_keys": sorted(blocked),
+                    "rounds": 0, "pvalues": pvalues}
+        # iterative_closure variant
+        part = list(eligible)
+        blocked = set()
+        rounds = 0
+        while True:
+            vals = values_of(part)
+            rblocked = set()
+            for k, vs in vals.items():
+                if len(vs) <= 1:
+                    continue
+                if not (M <= k[1] < BORN):
+                    rblocked.add(k)
+                elif any(v not in (0, 1, 2) for v in vs):
+                    rblocked.add(k)
+                else:
+                    bo = ((k[1] - M) // 4) * 4
+                    word = [int(X[k[0]][M + bo + i]) for i in range(4)]
+                    idx = TABLE_INDEX[tuple(sorted(vs))]
+                    if word[idx] not in (0, 1, 2):
+                        rblocked.add(k)
+            if not rblocked:
+                break
+            blocked |= rblocked
+            nxt = [r for r in part if not any(k in rblocked for k, _ in writes_of(r))]
+            if len(nxt) == len(part):
+                raise AssertionError("closure no shrink")
+            part = nxt
+            rounds += 1
+            if rounds > len(eligible):
+                raise AssertionError("closure rounds bound")
+        pvalues = values_of(part)
+        material_conflicts = sorted(k for k, vs in pvalues.items()
+                                    if len(vs) > 1 and M <= k[1] < BORN
+                                    and all(v in (0, 1, 2) for v in vs))
+        lookups = []
+        for k in material_conflicts:
+            vs = pvalues[k]
+            bo = ((k[1] - M) // 4) * 4
+            word = [int(X[k[0]][M + bo + i]) for i in range(4)]
+            idx = TABLE_INDEX[tuple(sorted(vs))]
+            lookups.append({"field": list(k), "values": sorted(vs),
+                            "table_window": [k[0], bo], "table_word": word,
+                            "table_index": idx, "result": word[idx]})
+        union = {}
+        for k, vs in pvalues.items():
+            union[k] = next(iter(vs)) if len(vs) == 1 else next(
+                x["result"] for x in lookups if tuple(x["field"]) == k)
+        comp_cost = sum(4 + 2 * len(pvalues[k]) for k in material_conflicts)
+        return {"union": union, "lookups": lookups, "composition_cost": comp_cost,
+                "participating": part, "blocked_keys": sorted(blocked),
+                "rounds": rounds, "pvalues": pvalues}
+
+    def validate_state(state):
+        if state["profile"] != "unified":
+            raise ValueError("profile must be unified")
+        if len(state["tape"]) != TAPE_LENGTH:
+            raise ValueError("fixed tape length")
+        if not (0 <= state["tick"] <= TICK_BOUND):
+            raise ValueError("tick domain bound")
+        base = st.World(state["profile"], tuple(tuple(int(x) for x in r) for r in state["rows"]),
+                        int(state["tick"]), tuple(int(x) for x in state["tape"]),
+                        int(state["cursor"]), int(state["credit"]))
+        hw = st.HistoryWorld(base, tuple(tuple(int(x) for x in r) for r in state["history"]))
+        return base, hw
+
+    def closure_step(state, rejection_semantics="native_one_pass"):
+        base, hw = validate_state(state)
         rows = [list(r) for r in state["rows"]]
         history = [list(r) for r in state["history"]]
         tick, tape, cursor, credit = state["tick"], list(state["tape"]), state["cursor"], state["credit"]
@@ -61,7 +191,6 @@ def main():
             if e is not None:
                 gates.append(tuple(e))
         X = tuple(tuple(r) for r in rows)
-        # relations derived from content via frozen derive (pure)
         windows = range(48 if profile == "compat" else 0, 92, 4)
         rels = []
         for j in active:
@@ -103,6 +232,8 @@ def main():
         material_conflicts = []
         lookups = []
         union = {}
+        blocked = set()
+        rounds = 0
         if raw > GRANT:
             status = "CREDIT_REJECT"
         else:
@@ -113,55 +244,13 @@ def main():
                                 tuple((key, *delta[key]) for key in sorted(keys)), dec))
                 if dec:
                     eligible.append(r)
-            # iterative deterministic rejection closure over eligible relations
-            part = list(eligible)
-            blocked = set()
-            rounds = 0
-            while True:
-                vals = {}
-                for r in part:
-                    for k, v in r.writes:
-                        vals.setdefault(k, set()).add(int(v))
-                rblocked = set()
-                for k, vs in vals.items():
-                    if len(vs) <= 1:
-                        continue
-                    if not (M <= k[1] < BORN):
-                        rblocked.add(k)
-                    elif any(v not in (0, 1, 2) for v in vs):
-                        rblocked.add(k)
-                    else:
-                        bo = ((k[1] - M) // 4) * 4
-                        word = [int(X[k[0]][M + bo + i]) for i in range(4)]
-                        idx = TABLE_INDEX[tuple(sorted(vs))]
-                        if word[idx] not in (0, 1, 2):
-                            rblocked.add(k)
-                if not rblocked:
-                    break
-                blocked |= rblocked
-                nxt = [r for r in part if not any(k in rblocked for k, _ in r.writes)]
-                if len(nxt) == len(part):
-                    raise AssertionError("closure no shrink")
-                part = nxt
-                rounds += 1
-                if rounds > len(eligible):
-                    raise AssertionError("closure rounds bound")
-            pvalues = {}
-            for r in part:
-                for k, v in r.writes:
-                    pvalues.setdefault(k, set()).add(int(v))
-            material_conflicts = sorted(k for k, vs in pvalues.items()
-                                        if len(vs) > 1 and M <= k[1] < BORN
-                                        and all(v in (0, 1, 2) for v in vs))
-            for k in material_conflicts:
-                vs = pvalues[k]
-                bo = ((k[1] - M) // 4) * 4
-                word = [int(X[k[0]][M + bo + i]) for i in range(4)]
-                idx = TABLE_INDEX[tuple(sorted(vs))]
-                lookups.append({"field": list(k), "values": sorted(vs),
-                                "table_window": [k[0], bo], "table_word": word,
-                                "table_index": idx, "result": word[idx]})
-            composition_cost = sum(4 + 2 * len(pvalues[k]) for k in material_conflicts)
+            comp = compose_model(X, eligible, rejection_semantics)
+            participating = comp["participating"]
+            lookups = comp["lookups"]
+            material_conflicts = [tuple(x["field"]) for x in lookups]
+            blocked = set(comp["blocked_keys"])
+            rounds = comp["rounds"]
+            composition_cost = comp["composition_cost"]
             requested = raw + composition_cost
             if requested > GRANT:
                 status = "CREDIT_REJECT"
@@ -169,23 +258,20 @@ def main():
                 compare_charged = False
                 comp_charged = 0
                 rows_out = X
-                participating = part
             else:
                 charged = requested
                 compare_charged = True
                 comp_charged = composition_cost
-                for k, vs in pvalues.items():
-                    union[k] = next(iter(vs)) if len(vs) == 1 else next(
-                        x["result"] for x in lookups if tuple(x["field"]) == k)
+                union = comp["union"]
                 rows_out = st.patch(X, union)
                 if not st.legal(rows_out, tick):
                     status = "Q_REJECT"
                     rows_out = X
                     union = {}
-                    participating = part
+                    participating = comp["participating"]
                 else:
                     status = "COMMIT"
-                    participating = part
+                    participating = comp["participating"]
                     for r in participating:
                         ledger_cleared |= eff(r) & set(delta)
         h_new, retained = clr._latent_history(
@@ -213,8 +299,11 @@ def main():
             "rows_out": [list(r) for r in rows_out],
             "history_out": [list(r) for r in h_new],
             "delta_keys": [list(k) for k in sorted(delta)],
-            "rejection_rounds": rounds if raw <= GRANT else 0,
-            "blocked_keys": [list(k) for k in sorted(blocked)] if raw <= GRANT else [],
+            "rejection_rounds": rounds,
+            "blocked_keys": [list(k) for k in sorted(blocked)],
+            "rejection_semantics": rejection_semantics,
+            "tick_out": tick + 1, "cursor_out": cursor + 1,
+            "credit_out": GRANT - charged,
         }
         return next_state, event
 
@@ -255,6 +344,9 @@ def main():
                         [int(a[0]), int(a[1]),
                          [[list(k[0]), int(k[1]), int(k[2])] for k in as_list(a[2])], bool(a[3])]
                         for a in as_list(arch.get("activation"))],
+                    "tick_out": ev["tick_out"] == int(arch["image"]["world"]["base"]["tick"]),
+                    "cursor_out": ev["cursor_out"] == int(arch["image"]["world"]["base"]["cursor"]),
+                    "credit_out": ev["credit_out"] == int(arch["image"]["world"]["base"]["credit"]),
                 }
                 ok = all(checks.values())
                 all_match = all_match and ok
@@ -301,31 +393,67 @@ def main():
     assert observable["intervention_history_equals_base"]["eligible_count"] == 0
     assert observable["intervention_history_equals_base"]["committed_writes"] == []
 
+    # AUD-582 semantic divergence fixture: target material table [3,0,0,2], A/B/C write0/1/2,
+    # C and D conflict on nonmaterial key. Native one-pass raises; iterative closure commits empty.
+    Xfix = [[0] * (BORN + 1) for _ in range(C)]
+    for i, v in enumerate([3, 0, 0, 2]):
+        Xfix[0][M + i] = v
+    Xfix = tuple(tuple(r) for r in Xfix)
+    fixture_rels = [
+        {"actor": 0, "address": 48, "kind": "WRITE", "writes": [((0, 10), 0)]},
+        {"actor": 1, "address": 48, "kind": "WRITE", "writes": [((0, 10), 1)]},
+        {"actor": 2, "address": 48, "kind": "WRITE", "writes": [((0, 10), 2), ((0, 4), 0)]},
+        {"actor": 0, "address": 52, "kind": "WRITE", "writes": [((0, 4), 1)]},
+    ]
+    native_raised = False
+    native_message = None
+    try:
+        compose_model(Xfix, fixture_rels, "native_one_pass")
+    except ValueError as exc:
+        native_raised = True
+        native_message = str(exc)
+    iterative_result = compose_model(Xfix, fixture_rels, "iterative_closure")
+    assert native_raised and native_message == "non-ternary material table result"
+    assert iterative_result["union"] == {} and iterative_result["rounds"] >= 1
+    divergence_fixture = {
+        "description": "Four-writer abstract package (not native reachability claim): target material table [3,0,0,2]; A/B/C write target values0/1/2; C and D conflict on nonmaterial key [0,4].",
+        "native_one_pass_raises": native_raised, "native_one_pass_message": native_message,
+        "iterative_closure_union": {str(list(k)): v for k, v in iterative_result["union"].items()},
+        "iterative_closure_rounds": iterative_result["rounds"],
+        "iterative_closure_blocked_keys": [list(k) for k in iterative_result["blocked_keys"]],
+        "interpretation": "Native _prepare_composition rejects blocked writers once then _compose_ub1 raises on secondary non-ternary result; iterative closure rejects A/B in second round and returns empty union COMMIT. Model default is native_one_pass; iterative_closure is a separate declared variant, not silent repair of frozen law. Fixture reachability in native domain not asserted.",
+    }
+
     result = {
-        "schema": "u1r-uh2-bounded-finite-closure-v1",
+        "schema": "u1r-uh2-bounded-finite-closure-v2-aud579-584",
         "zero_machine_transitions": True,
         "sources": {k: {"path": v, "sha256": sha(ROOT / v)} for k, v in {
             "fixed_prereg": FIXED_PREREG, "continuous_prereg": CONT_PREREG,
             "widechar_prereg": WIDE_PREREG, **RESULTS}.items()},
         "bounded_domain": {
-            "profile": "unified", "tape_length": 3, "max_tick_tested": 2,
-            "field_ranges": "state.legal validated rows/history; finite fixed tape/tick bound",
-            "closure": "delta derived from base/history; relations derived from content via frozen relations.derive; input/AGE/GATE pure physics phases; cost via resources; iterative rejection closure; commit/legal check; history via _latent_history; successor tick/cursor/credit.",
-            "not_full_world": "No unbounded tape/length claim; tick bound tested; no new admission.",
+            "profile": "unified", "fixed_tape_length": 3, "tick_bound_checked": 3,
+            "field_ranges": "Initial state validated by state.legal via World/HistoryWorld; history epoch checked; tape tokens valid.",
+            "closure": "delta derived from base/history; relations derived from content via frozen relations.derive; input/AGE/GATE pure physics phases; cost via resources; default native_one_pass composition semantics; commit/legal check; history via _latent_history; successor tick/cursor/credit.",
+            "native_rejection_semantics": "native_one_pass replicates _prepare_composition one-pass blocked-writer rejection and _compose_ub1 ValueError on secondary non-ternary result; iterative_closure is a separate variant.",
+            "domain_closure_note": "Finite tested subset (fixed tape length3, tick<=3) is not invariant under successor at the tick bound or EOF; intervention at tick2 returns tick3 within bound; no general closed-domain claim.",
+            "not_full_world": "No unbounded tape/length claim; no new admission.",
         },
         "archived_evidence_tests": test_results,
         "all_archived_tests_match": all_match,
+        "successor_evaluation_count": sum(len(t["steps"]) for t in test_results) + 2,
+        "archive_replay_distinction": "13 mathematical model successor evaluations (11 archived regression +2 paired intervention) use existing archives as tests; no u1r entry/step call or new natural run.",
+        "rejection_semantic_divergence_fixture": divergence_fixture,
         "paired_intervention": observable,
         "conclusions": [
             "Bounded finite closure reproduces all archived UH2 candidate calls for fixed/continuous/widechar seeds (status, activation support keys/decisions, committed writes, cleared/retained, costs, successor rows/history).",
             "Delta derived from base/history and relations derived from content; resource/input phases included; no hardcoded witness outputs.",
-            "Paired intervention with specified observable shows delta (0,15) is necessary for fixed endpoint activation/commit/clear in this bounded state while rule availability remains; distinguishes conditional availability from reachable activation.",
-            "Same-call contribution and later reuse remain distinct; productive contribution/necessity not inferred from value change or single intervention alone; no new machine admission or grid change.",
+            "Paired intervention with specified observable shows delta (0,15) is necessary for fixed endpoint activation/commit/clear in this bounded state while rule availability remains; both sides same material output; effect is on activation/commit/clear, not new productive material or reachable activation. History intervention is not proof of naturally reachable history.",
+            "Semantic divergence fixture: native_one_pass raises ValueError on secondary non-ternary table result while iterative_closure returns empty union COMMIT; default model uses native_one_pass; fixture not claimed native reachable. Same-call contribution and later reuse remain distinct; productive contribution/necessity not inferred from value change or single intervention alone; no new machine admission or grid change.",
         ],
         "boundaries": [
             "Mathematical zero-transition closure model; no u1r step_uh2/advance/evolve called; tests use existing archived seeds/events as inputs and comparison.",
             "Bounded tape/tick/state subset; not full World closure, not new candidate source or natural run.",
-            "GAP13/U10/common Phi OPEN; 9b/10 not passed.",
+            "Uses shared native pure functions (physics/relations/resources/state/combination_v1), not independent physics derivation; GAP13/U10/common Phi OPEN; 9b/10 not passed.",
         ],
     }
     with open(OUT, "w", encoding="utf-8") as f:

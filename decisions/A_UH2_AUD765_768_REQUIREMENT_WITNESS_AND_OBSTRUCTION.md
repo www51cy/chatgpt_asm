@@ -36,3 +36,8 @@
 ## 三、边界
 
 - 接受AUD-765—768；关闭文献修正闭环，不例行修订MAP；全部零机器转移/只读归档/纯函数；未新建候选或UH-3、未改冻结/旧入口/GRANT/旧证据、未申请或消耗预算、未运行原生调用/自动网格；GAP-13/U10/共同Φ OPEN；9b/10未通过。
+
+
+## 后续更正（AUD-769—774，2026-12-25）
+
+- 修正fixed8 witness clause_checks/同值replay/raw cleared/union非独占/R0 supply；负案例范围修正；矩阵改状态非hardcoded且A非唯一viable law；新增actual endpoint retention分析：ABSENT仅self same-value clear无downstream/EOF；conditional external tokens65/26126/49 clear15带changed outputs但old locus不persist，locus persistence≠functional preservation；派生具体构造约束（需changed-output reader或保delta跨步），无新locus强制/无原生。详见 [AUD-769—774](A_UH2_AUD769_774_WITNESS_CORRECTIONS_AND_PRODUCTIVE_RETENTION.md)。

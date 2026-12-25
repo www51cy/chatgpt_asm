@@ -1,4 +1,82 @@
 {
+ "archived_snapshot_variant_context": {
+  "activation_decisions_equal": true,
+  "archived_snapshot": "uh2_fixed8 S_uh2_rule_chain call1 pre_rel/history_before",
+  "baseline_word0": [
+   0,
+   2,
+   0,
+   1
+  ],
+  "delta_keys": [
+   [
+    0,
+    9
+   ],
+   [
+    0,
+    12
+   ]
+  ],
+  "exact_state_equal": false,
+  "functional_projection_differences": [
+   {
+    "base": {
+     "activation": true,
+     "actor": 0,
+     "address": 0,
+     "kind": "WRITE",
+     "word": [
+      0,
+      2,
+      0,
+      1
+     ],
+     "writes": [
+      [
+       [
+        0,
+        15
+       ],
+       2
+      ]
+     ]
+    },
+    "variant": {
+     "activation": true,
+     "actor": 0,
+     "address": 0,
+     "kind": "WRITE",
+     "word": [
+      0,
+      2,
+      1,
+      0
+     ],
+     "writes": [
+      [
+       [
+        0,
+        15
+       ],
+       2
+      ]
+     ]
+    }
+   }
+  ],
+  "note": "Archived snapshot variant context: exact state differs at word cells; offered/activation/writes compared under actual derived relations/effective reads; not new natural run.",
+  "offered_count_base": 3,
+  "offered_count_var": 3,
+  "projection_excluding_word_read_values_equal": true,
+  "variant_word0": [
+   0,
+   2,
+   1,
+   0
+  ],
+  "write_maps_equal": true
+ },
  "boundaries": [
   "Zero machine transitions; pure derive/state/observe calls on constructed legal snapshot.",
   "Constructed state not claimed reachable from archived seeds; no new machine run/budget/grid/target function.",
@@ -97,6 +175,35 @@
   "scope": "Fixed actor/address and other snapshot fields; same legal state; native derive op2 WRITE."
  },
  "discriminating_contexts": {
+  "common_history_delta_difference": {
+   "activation_baseline": false,
+   "activation_variant": true,
+   "baseline_delta": [],
+   "baseline_word": [
+    0,
+    2,
+    0,
+    1
+   ],
+   "common_history_equal_baseline": true,
+   "note": "Conditional pre_rel witness: same read keys/write map but common baseline history gives different local delta/activation; no reachability claimed.",
+   "variant_delta": [
+    [
+     0,
+     59
+    ],
+    [
+     0,
+     60
+    ]
+   ],
+   "variant_word": [
+    0,
+    2,
+    1,
+    0
+   ]
+  },
   "cross_parity_different_local_function": {
    "child_word": [
     0,
@@ -176,6 +283,17 @@
     ]
    ]
   },
+  "effective_vs_raw_read_counterexample": {
+   "delta": [
+    [
+     0,
+     17
+    ]
+   ],
+   "effective_intersection": true,
+   "note": "Delta solely in self target window activates via effective reads although raw read keys do not intersect.",
+   "raw_intersection": false
+  },
   "same_activation_same_delta_keys_within_self_class": {
    "activation_a": true,
    "activation_b": true,
@@ -185,7 +303,7 @@
      57
     ]
    ],
-   "note": "Activation depends on read coordinate keys, which are same within parity class for same delta keys.",
+   "note": "Activation uses effective reads; same delta key set gives same decision within class, not same history.",
    "words": [
     [
      0,
@@ -203,7 +321,7 @@
   }
  },
  "predicate_separation": {
-  "note": "Local function equivalence is not full successor/behavior equivalence; observation-relative equivalence must declare observer and admissible inputs.",
+  "note": "Local function equivalence is not full successor/behavior equivalence; exact-state observation distinguishes immediately while projected functional observation may not; parity theorem requires fixed external fields/target guards; self WRITE can overlap its own word so old target value may differ; rows_out is a patch not full successor; compare width is not total cost; observation-relative equivalence must declare observer and admissible inputs.",
   "same_activation_for_same_delta_keys": true,
   "same_compare_cost_width": true,
   "same_full_behavior_under_defined_observation": false,
@@ -212,7 +330,59 @@
   "same_relation_observation": false,
   "same_successor_rows": false
  },
- "schema": "u1r-uh2-write-word-behavior-equivalence-v1",
+ "reader_competitor_witness": {
+  "baseline_word_at_48": [
+   0,
+   2,
+   0,
+   1
+  ],
+  "common_history_delta_baseline": [],
+  "common_history_delta_variant": [
+   [
+    0,
+    59
+   ],
+   [
+    0,
+    60
+   ]
+  ],
+  "native_reader_discriminates": true,
+  "note": "With common history equal baseline rows, ordinary machine READ at another aligned window reads field59 and activates only the variant word; not merely external observer. Conditional relation witness, not full commit/transition; same local WRITE map holds.",
+  "read_activation_baseline": false,
+  "read_activation_variant": true,
+  "read_relation_actor0_addr0": {
+   "kind": "READ",
+   "word": [
+    0,
+    1,
+    0,
+    0
+   ],
+   "writes": [
+    [
+     [
+      0,
+      4
+     ],
+     0
+    ]
+   ]
+  },
+  "read_supplies_R0_field59_baseline": 0,
+  "read_supplies_R0_field59_variant": 1,
+  "variant_word_at_48": [
+   0,
+   2,
+   1,
+   0
+  ],
+  "write_activation_baseline": false,
+  "write_activation_variant": true,
+  "write_map_same_within_class": true
+ },
+ "schema": "u1r-uh2-write-word-behavior-equivalence-v2-aud609-613",
  "sources": {
   "observe.py": "ff3adbdb87454ca6c39cc388e3f7b37060b46d4fd0b736d73531a17118d377f4",
   "physics.py": "2814b5ae1523ec64feb053beef6c67d6b6bf9040f8ecdeda04dab9e5d999c1ca",
@@ -224,6 +394,68 @@
    "arg": 0,
    "compare_width_1_plus_eff": 16,
    "effective_read_count": 15,
+   "effective_read_keys": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     7
+    ],
+    [
+     0,
+     57
+    ],
+    [
+     0,
+     58
+    ],
+    [
+     0,
+     59
+    ],
+    [
+     0,
+     60
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     17
+    ],
+    [
+     1,
+     18
+    ],
+    [
+     1,
+     19
+    ],
+    [
+     1,
+     20
+    ]
+   ],
    "op": 2,
    "parity_class": "child",
    "read_keys": [
@@ -763,6 +995,56 @@
    "arg": 1,
    "compare_width_1_plus_eff": 13,
    "effective_read_count": 12,
+   "effective_read_keys": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     17
+    ],
+    [
+     0,
+     18
+    ],
+    [
+     0,
+     19
+    ],
+    [
+     0,
+     20
+    ],
+    [
+     0,
+     57
+    ],
+    [
+     0,
+     58
+    ],
+    [
+     0,
+     59
+    ],
+    [
+     0,
+     60
+    ]
+   ],
    "op": 2,
    "parity_class": "self",
    "read_keys": [
@@ -1254,6 +1536,68 @@
    "arg": 2,
    "compare_width_1_plus_eff": 16,
    "effective_read_count": 15,
+   "effective_read_keys": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     7
+    ],
+    [
+     0,
+     57
+    ],
+    [
+     0,
+     58
+    ],
+    [
+     0,
+     59
+    ],
+    [
+     0,
+     60
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     17
+    ],
+    [
+     1,
+     18
+    ],
+    [
+     1,
+     19
+    ],
+    [
+     1,
+     20
+    ]
+   ],
    "op": 2,
    "parity_class": "child",
    "read_keys": [
@@ -1793,6 +2137,56 @@
    "arg": 3,
    "compare_width_1_plus_eff": 13,
    "effective_read_count": 12,
+   "effective_read_keys": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     17
+    ],
+    [
+     0,
+     18
+    ],
+    [
+     0,
+     19
+    ],
+    [
+     0,
+     20
+    ],
+    [
+     0,
+     57
+    ],
+    [
+     0,
+     58
+    ],
+    [
+     0,
+     59
+    ],
+    [
+     0,
+     60
+    ]
+   ],
    "op": 2,
    "parity_class": "self",
    "read_keys": [
@@ -2284,6 +2678,68 @@
    "arg": 4,
    "compare_width_1_plus_eff": 16,
    "effective_read_count": 15,
+   "effective_read_keys": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     7
+    ],
+    [
+     0,
+     57
+    ],
+    [
+     0,
+     58
+    ],
+    [
+     0,
+     59
+    ],
+    [
+     0,
+     60
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     17
+    ],
+    [
+     1,
+     18
+    ],
+    [
+     1,
+     19
+    ],
+    [
+     1,
+     20
+    ]
+   ],
    "op": 2,
    "parity_class": "child",
    "read_keys": [
@@ -2823,6 +3279,56 @@
    "arg": 5,
    "compare_width_1_plus_eff": 13,
    "effective_read_count": 12,
+   "effective_read_keys": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     17
+    ],
+    [
+     0,
+     18
+    ],
+    [
+     0,
+     19
+    ],
+    [
+     0,
+     20
+    ],
+    [
+     0,
+     57
+    ],
+    [
+     0,
+     58
+    ],
+    [
+     0,
+     59
+    ],
+    [
+     0,
+     60
+    ]
+   ],
    "op": 2,
    "parity_class": "self",
    "read_keys": [
@@ -3314,6 +3820,68 @@
    "arg": 6,
    "compare_width_1_plus_eff": 16,
    "effective_read_count": 15,
+   "effective_read_keys": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     7
+    ],
+    [
+     0,
+     57
+    ],
+    [
+     0,
+     58
+    ],
+    [
+     0,
+     59
+    ],
+    [
+     0,
+     60
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     17
+    ],
+    [
+     1,
+     18
+    ],
+    [
+     1,
+     19
+    ],
+    [
+     1,
+     20
+    ]
+   ],
    "op": 2,
    "parity_class": "child",
    "read_keys": [
@@ -3853,6 +4421,56 @@
    "arg": 7,
    "compare_width_1_plus_eff": 13,
    "effective_read_count": 12,
+   "effective_read_keys": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     17
+    ],
+    [
+     0,
+     18
+    ],
+    [
+     0,
+     19
+    ],
+    [
+     0,
+     20
+    ],
+    [
+     0,
+     57
+    ],
+    [
+     0,
+     58
+    ],
+    [
+     0,
+     59
+    ],
+    [
+     0,
+     60
+    ]
+   ],
    "op": 2,
    "parity_class": "self",
    "read_keys": [
@@ -4344,6 +4962,68 @@
    "arg": 8,
    "compare_width_1_plus_eff": 16,
    "effective_read_count": 15,
+   "effective_read_keys": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     7
+    ],
+    [
+     0,
+     57
+    ],
+    [
+     0,
+     58
+    ],
+    [
+     0,
+     59
+    ],
+    [
+     0,
+     60
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     17
+    ],
+    [
+     1,
+     18
+    ],
+    [
+     1,
+     19
+    ],
+    [
+     1,
+     20
+    ]
+   ],
    "op": 2,
    "parity_class": "child",
    "read_keys": [

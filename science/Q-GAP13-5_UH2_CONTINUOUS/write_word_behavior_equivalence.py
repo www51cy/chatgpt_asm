@@ -66,6 +66,7 @@ def main():
                 "read_keys": [list(k) for k in read_keys],
                 "read_values": [list(k) for k in read_values],
                 "writes": [{"field": list(k), "value": v} for k, v in writes],
+                "effective_read_keys": [list(k) for k in sorted(eff)],
                 "effective_read_count": len(eff),
                 "compare_width_1_plus_eff": 1 + len(eff),
                 "rows_out": [list(r) for r in rows_out],
@@ -115,11 +116,41 @@ def main():
     self_a = next(v for v in self_variants if v["word"] == [0, 2, 0, 1])
     self_b = next(v for v in self_variants if v["word"] == [0, 2, 1, 0])
     child_a = child_variants[0]
-    # Activation uses read coordinate keys; same delta key set gives same decision within class.
+    # Activation uses effective reads (not raw read keys).
+    eff_a = {tuple(k) for k in self_a["effective_read_keys"]}
+    eff_b = {tuple(k) for k in self_b["effective_read_keys"]}
     delta_keys = {(0, 57)}
-    act_self_a = bool(self_a["writes"] and (set(tuple(k) for k in self_a["read_keys"]) & delta_keys))
-    act_self_b = bool(self_b["writes"] and (set(tuple(k) for k in self_b["read_keys"]) & delta_keys))
+    act_self_a = bool(self_a["writes"] and (eff_a & delta_keys))
+    act_self_b = bool(self_b["writes"] and (eff_b & delta_keys))
     assert act_self_a == act_self_b
+    # AUD-611 counterexample: delta solely (0,17) in self target window; effective true, raw false.
+    delta_17 = {(0, 17)}
+    raw_a = {tuple(k) for k in self_a["read_keys"]}
+    act_eff_17 = bool(self_a["writes"] and (eff_a & delta_17))
+    act_raw_17 = bool(self_a["writes"] and (raw_a & delta_17))
+    assert act_eff_17 and not act_raw_17
+    # Common-history delta example: baseline word [0,2,0,1], variant [0,2,1,0] differ at 59,60.
+    diff_cells_common = []
+    ra = self_a["rows_out"]; rb = self_b["rows_out"]
+    # compare original X via building states? rows_out already includes writes same; find word differences via read values
+    base_rows = build_state(self_a["word"]) if False else None
+    # use read_values differences on word cells 57..60
+    def word_field_values(v):
+        return {tuple(item[:2]): item[2] for item in v["read_values"]}
+    common_history_delta = {"baseline": [], "variant": []}
+    va = {tuple(x[:2]): x[2] for x in self_a["read_values"]}
+    vb = {tuple(x[:2]): x[2] for x in self_b["read_values"]}
+    common_history_delta["baseline"] = [list(k) for k, v in sorted(va.items()) if v != vb.get(k)]
+    common_history_delta["variant"] = [list(k) for k, v in sorted(vb.items()) if v != va.get(k)]
+    # With common history equal baseline rows, baseline delta empty; variant delta fields where variant differs (59,60).
+    # Derive relation reads include 57..60; variant activates, baseline does not.
+    assert {tuple(k) for k in common_history_delta["baseline"]} == {(0, 59), (0, 60)}
+    assert {tuple(k) for k in common_history_delta["variant"]} == {(0, 59), (0, 60)}
+    base_delta_vs_common = set()
+    variant_delta_vs_common = {(0, 59), (0, 60)}
+    act_common_baseline = bool(self_a["writes"] and (eff_a & base_delta_vs_common))
+    act_common_variant = bool(self_b["writes"] and (eff_b & variant_delta_vs_common))
+    assert not act_common_baseline and act_common_variant
     # Observation reading word/read values distinguishes; successor rows differ at word cells.
     diff_cells = []
     for j in range(C):
@@ -130,8 +161,113 @@ def main():
     cross_writes = self_a["writes"] != child_a["writes"]
     assert cross_writes
 
+    # AUD-612 native reader discrimination at another aligned window (READ supplies R0).
+    def build_state_with_reader(word_at_48):
+        X = [list(r) for r in build_state(word_at_48)]
+        r0 = X[0]
+        r0[st.P0] = 50
+        r0[st.R0] = 1
+        for i, v in enumerate([0, 1, 0, 0]):
+            r0[M + i] = v  # READ word at address0
+        for i, v in enumerate(word_at_48):
+            r0[M + 48 + i] = v
+        return tuple(tuple(r) for r in X)
+    Xb = build_state_with_reader([0, 2, 0, 1])
+    Xv = build_state_with_reader([0, 2, 1, 0])
+    assert st.legal(Xb, 0) and st.legal(Xv, 0)
+    active = (0, 1); occ = (0, 1)
+    read_b = relmod.derive(Xb, 0, 0, 0, occ, active)
+    read_v = relmod.derive(Xv, 0, 0, 0, occ, active)
+    write_b = relmod.derive(Xb, 0, 48, 0, occ, active)
+    write_v = relmod.derive(Xv, 0, 48, 0, occ, active)
+    # common history equal baseline Xb
+    delta_b = {}
+    delta_v = {(j, k): (int(Xb[j][k]), int(Xv[j][k]))
+               for j in range(C) for k in range(BORN + 1) if Xb[j][k] != Xv[j][k]}
+    assert set(delta_v) == {(0, 59), (0, 60)}
+    def eff_rel(r):
+        reads = {k for k, _ in r.reads}
+        for k, _ in r.writes:
+            if M <= k[1] < BORN:
+                bo = ((k[1] - M) // 4) * 4
+                reads |= {(k[0], M + bo + i) for i in range(4)}
+        reads.add((r.actor, 0))
+        return reads
+    def activation(r, delta):
+        return bool(r.writes and (eff_rel(r) & set(delta)))
+    read_reads_b = {k: v for k, v in read_b.reads}
+    read_reads_v = {k: v for k, v in read_v.reads}
+    reader_witness = {
+        "baseline_word_at_48": [0, 2, 0, 1], "variant_word_at_48": [0, 2, 1, 0],
+        "read_relation_actor0_addr0": {"word": list(read_b.word), "kind": read_b.kind,
+                                       "writes": [[list(k), int(v)] for k, v in read_b.writes]},
+        "read_supplies_R0_field59_baseline": int(read_reads_b.get((0, 59), -1)),
+        "read_supplies_R0_field59_variant": int(read_reads_v.get((0, 59), -1)),
+        "common_history_delta_baseline": [],
+        "common_history_delta_variant": [list(k) for k in sorted(delta_v)],
+        "read_activation_baseline": activation(read_b, delta_b),
+        "read_activation_variant": activation(read_v, delta_v),
+        "write_activation_baseline": activation(write_b, delta_b),
+        "write_activation_variant": activation(write_v, delta_v),
+        "write_map_same_within_class": sorted(write_b.writes) == sorted(write_v.writes),
+        "native_reader_discriminates": (not activation(read_b, delta_b)) and activation(read_v, delta_v),
+        "note": "With common history equal baseline rows, ordinary machine READ at another aligned window reads field59 and activates only the variant word; not merely external observer. Conditional relation witness, not full commit/transition; same local WRITE map holds.",
+    }
+    assert reader_witness["read_supplies_R0_field59_baseline"] == 0
+    assert reader_witness["read_supplies_R0_field59_variant"] == 1
+    assert reader_witness["native_reader_discriminates"]
+
+    # AUD-613 archived starting snapshot variant context (fixed call1 pre_rel).
+    fixed_res = json.loads((ROOT / "artifacts/U1_R_UNIFIED/unified_history_v2/validation_8_result.json").read_text(encoding="utf-8"))
+    arch_c1 = fixed_res["events"]["S_uh2_rule_chain"]["candidate"][1]
+    Xarch_base = tuple(tuple(int(x) for x in r) for r in arch_c1["pre_rel"])
+    hist_arch = tuple(tuple(int(x) for x in r) for r in arch_c1["history_before"])
+    Xarch_var = [list(r) for r in Xarch_base]
+    Xarch_var[0][M + 0:M + 4] = [0, 2, 1, 0]
+    Xarch_var = tuple(tuple(r) for r in Xarch_var)
+    assert st.legal(Xarch_base, int(arch_c1["tick"])) and st.legal(Xarch_var, int(arch_c1["tick"]))
+    def offered_of(X, tick):
+        active_arch = tuple(j for j in range(C) if X[j][st.S] in (2, 3))
+        occ_arch = tuple(j for j in range(C) if X[j][st.S])
+        out = []
+        for j in active_arch:
+            for k in range(48 if arch_c1["image"]["world"]["base"]["profile"] == "compat" else 0, 92, 4):
+                r = relmod.derive(X, j, k, tick, occ_arch, active_arch)
+                if r is not None:
+                    out.append(r)
+        return tuple(out)
+    tick_arch = int(arch_c1["tick"])
+    rels_base = offered_of(Xarch_base, tick_arch)
+    rels_var = offered_of(Xarch_var, tick_arch)
+    delta_arch = {(j, k): (int(hist_arch[j][k]), int(Xarch_base[j][k]))
+                  for j in range(C) for k in range(BORN + 1) if hist_arch[j][k] != Xarch_base[j][k]}
+    def rel_summary(rels):
+        return [{"actor": r.actor, "address": r.address, "kind": r.kind, "word": list(r.word),
+                 "writes": [[list(k), int(v)] for k, v in r.writes],
+                 "activation": activation(r, delta_arch)} for r in rels]
+    sum_base = rel_summary(rels_base)
+    sum_var = rel_summary(rels_var)
+    archived_variant = {
+        "archived_snapshot": "uh2_fixed8 S_uh2_rule_chain call1 pre_rel/history_before",
+        "baseline_word0": [0, 2, 0, 1], "variant_word0": [0, 2, 1, 0],
+        "delta_keys": [list(k) for k in sorted(delta_arch)],
+        "offered_count_base": len(rels_base), "offered_count_var": len(rels_var),
+        "activation_decisions_equal": [x["activation"] for x in sum_base] == [x["activation"] for x in sum_var],
+        "write_maps_equal": [x["writes"] for x in sum_base if x["actor"] == 0 and x["address"] == 0]
+                            == [x["writes"] for x in sum_var if x["actor"] == 0 and x["address"] == 0],
+        "projection_excluding_word_read_values_equal": (
+            [(x["actor"], x["address"], x["kind"], x["writes"], x["activation"]) for x in sum_base]
+            == [(x["actor"], x["address"], x["kind"], x["writes"], x["activation"]) for x in sum_var]
+        ),
+        "exact_state_equal": Xarch_base == Xarch_var,
+        "functional_projection_differences": [
+            {"base": a, "variant": b} for a, b in zip(sum_base, sum_var) if a != b
+        ][:4],
+        "note": "Archived snapshot variant context: exact state differs at word cells; offered/activation/writes compared under actual derived relations/effective reads; not new natural run.",
+    }
+
     result = {
-        "schema": "u1r-uh2-write-word-behavior-equivalence-v1",
+        "schema": "u1r-uh2-write-word-behavior-equivalence-v2-aud609-613",
         "zero_machine_transitions": True,
         "sources": {"physics.py": sha(ROOT / "bases/U1-R/src/u1r/physics.py"),
                     "relations.py": sha(ROOT / "bases/U1-R/src/u1r/relations.py"),
@@ -145,11 +281,25 @@ def main():
         },
         "variants": variants,
         "classes": classes,
+        "reader_competitor_witness": reader_witness,
+        "archived_snapshot_variant_context": archived_variant,
         "discriminating_contexts": {
             "same_activation_same_delta_keys_within_self_class": {
                 "words": [[0, 2, 0, 1], [0, 2, 1, 0]], "delta_keys": [list(k) for k in delta_keys],
                 "activation_a": act_self_a, "activation_b": act_self_b,
-                "note": "Activation depends on read coordinate keys, which are same within parity class for same delta keys.",
+                "note": "Activation uses effective reads; same delta key set gives same decision within class, not same history.",
+            },
+            "effective_vs_raw_read_counterexample": {
+                "delta": [[0, 17]], "raw_intersection": act_raw_17,
+                "effective_intersection": act_eff_17,
+                "note": "Delta solely in self target window activates via effective reads although raw read keys do not intersect.",
+            },
+            "common_history_delta_difference": {
+                "baseline_word": [0, 2, 0, 1], "variant_word": [0, 2, 1, 0],
+                "common_history_equal_baseline": True,
+                "baseline_delta": [], "variant_delta": [list(k) for k in sorted(variant_delta_vs_common)],
+                "activation_baseline": act_common_baseline, "activation_variant": act_common_variant,
+                "note": "Conditional pre_rel witness: same read keys/write map but common baseline history gives different local delta/activation; no reachability claimed.",
             },
             "different_successor_rows_within_self_class": {
                 "words": [[0, 2, 0, 1], [0, 2, 1, 0]], "differing_cells": diff_cells,
@@ -175,7 +325,7 @@ def main():
             "same_successor_rows": False,
             "same_relation_observation": False,
             "same_full_behavior_under_defined_observation": False,
-            "note": "Local function equivalence is not full successor/behavior equivalence; observation-relative equivalence must declare observer and admissible inputs.",
+            "note": "Local function equivalence is not full successor/behavior equivalence; exact-state observation distinguishes immediately while projected functional observation may not; parity theorem requires fixed external fields/target guards; self WRITE can overlap its own word so old target value may differ; rows_out is a patch not full successor; compare width is not total cost; observation-relative equivalence must declare observer and admissible inputs.",
         },
         "boundaries": [
             "Zero machine transitions; pure derive/state/observe calls on constructed legal snapshot.",

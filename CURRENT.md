@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-25 A · Q-GAP13-5 AUD-609—614有效读取激活更正与原生竞争读取者/投影分析（零转移）。** [裁决](decisions/A_UH2_AUD609_614_NATIVE_READER_DISCRIMINATION_AND_PROJECTION.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/WRITE_BEHAVIOR_EQUIVALENCE_AUDIT.md) · [WRITE等价v2](science/Q-GAP13-5_UH2_CONTINUOUS/write_word_behavior_equivalence.json) · [MAP](PROJECT_MAP.md)。接受609-614；D 27/27读/有效读/写吻合(奇4 raw8/eff12/compare13/write(0,18)=1；偶5 raw11/eff15/compare16/write(1,18)=1)；激活改effective reads；delta(0,17)raw false/eff true；共同历史baseline空/variant delta59,60激活false/true。原生竞争READ[0,1,0,0] P0=50读字段59供R0=0/1，共同历史仅variant READ激活，WRITE局部写映射同非仅external observer。归档fixed call1 variant：offered3同/激活同/写同/去word-read投影同/exact state异；补scope固定外部域/target guards/self重叠/child distinct/patch非全后继/compare宽度非总cost/观测相对非布尔普遍。不新运行预算网格；不建候选不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。
+
+
 **2026-12-25 A · Q-GAP13-5 AUD-603—608替代供值更正与WRITE词局部/行为等价分析（零转移）。** [裁决](decisions/A_UH2_AUD603_608_WRITE_WORD_BEHAVIOR_EQUIVALENCE.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/ALTERNATIVE_SUPPLY_AUDIT.md) · [替代供值v2](science/Q-GAP13-5_UH2_CONTINUOUS/alternative_supply_and_functional_equivalence.json) · [WRITE词等价](science/Q-GAP13-5_UH2_CONTINUOUS/write_word_behavior_equivalence.json) · [MAP](PROJECT_MAP.md)。接受603-608；供值offered/participating分离(3单/4零/无多，无实际替换，UB1同查表路径内容变非替代路径/功能保持)；US1 both[0,2,0,1]offered WRITE(0,15)=2、onlyB[0,2,0,0]支持WRITE但child-unavailable无offered、onlyC[2,2,0,1]op8不支持、三控相同非单变量，改称无新offered关系。WRITE词合法快照derive：奇4自写[0,2,0,1/[1,0]/[1,2]/[2,1]]、偶5子写；同类读坐标键/写映射/有效读计数/compare宽度同，但读值/图像/后继词单元57..60不同；判别上下文同delta激活同、后继行异、observer异、跨奇偶写映射异。局部等价≠完整后继/观测/行为等价；无新运行预算网格/预装函数；不建候选不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。
 
 

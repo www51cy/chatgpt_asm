@@ -37,3 +37,10 @@
 
 - 接受AUD-603—608；完成替代供值来源分离/US1词控制更正/WRITE词局部与观测/后继判别分析；不建UH-3/新候选源码、不申请或消耗预算、不重跑、不改冻结/旧入口/GRANT/旧证据；GAP-13/U10/共同Φ OPEN；MAP无节点边变化，9b/10未通过。
 - 下一步（零转移）：可基于WRITE奇偶类构造更完整观测相对行为等价/同余、寻找结合原生上下文/输入/下游观察的判别见证或有界障碍；不重复证据普查、不自动运行；任何实际候选/实验须新预注册+独立D准入+用户明确授权。
+
+
+## 更正（AUD-609—614，2026-12-25）
+
+- D 27/27读/有效读/写吻合；激活改用effective reads；delta17 raw false/effective true；共同历史delta59/60激活false/true。
+- 新增原生竞争READ[0,1,0,0] P0=50读字段59供R0=0/1，仅variant激活；WRITE局部映射同。
+- 归档fixed call1 variant：offered3同/激活同/写同/去word-read投影同/exact state异；观测相对非布尔普遍。详见 [AUD-609—614](A_UH2_AUD609_614_NATIVE_READER_DISCRIMINATION_AND_PROJECTION.md)。

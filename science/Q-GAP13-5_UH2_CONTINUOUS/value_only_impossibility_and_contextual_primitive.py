@@ -39,25 +39,33 @@ def main():
                     if "table_word" not in cc:
                         continue
                     a, f = [int(v) for v in cc["field"]]
+                    for req in ("pre_rel", "committed_participating", "composed_conflicts_committed"):
+                        if req not in c:
+                            raise AssertionError(f"missing {req} in {name}/{ev_name}")
                     writers = []
                     for r in as_list(c.get("committed_participating")):
                         for w in as_list(r.get("writes")):
                             if (int(w[0][0]), int(w[0][1])) == (a, f):
-                                writers.append((int(r["actor"]), int(w[1])))
-                    writers.sort()
-                    vals = tuple(v for _, v in writers)
+                                writers.append((int(r["actor"]), int(r["address"]), int(w[1])))
+                    if len({w[0] for w in writers}) != len(writers):
+                        raise AssertionError("duplicate writer actors in archived conflict")
+                    writers.sort(key=lambda x: (x[0], x[1]))  # actor/address order; actors distinct here
+                    vals = tuple(v for _, _, v in writers)
                     base = ((f - M) // 4) * 4
                     context_word = [int(v) for v in X[a][M + base:M + base + 4]]
                     idx = TABLE_INDEX[tuple(sorted(set(vals)))]
                     scenes.append({
                         "archive": name, "event": ev_name, "field": [a, f],
-                        "writer_actor_value_pairs": [list(x) for x in writers],
+                        "writer_actor_address_value_triples": [list(x) for x in writers],
+                        "writer_sort_key": "actor,address (actors distinct in all archived scenes; actor/value sort would give same order here)",
                         "ordered_writer_values": list(vals),
                         "unordered_value_set": sorted(set(vals)),
                         "pre_rel_context_word": context_word,
                         "table_index": idx,
                         "archived_result": int(cc["result"]),
                         "C0_context_entry": context_word[idx],
+                        "archived_table_word_matches_context": ([int(v) for v in cc["table_word"]] == context_word),
+                        "C0_context_entry_matches_result": (context_word[idx] == int(cc["result"])),
                         "writers_entries_equal_context_entry": all(
                             int(X[ra][M + raddr:M + raddr + 4][idx]) == int(cc["result"])
                             for ra, raddr in [(int(r["actor"]), int(r["address"]))
@@ -65,6 +73,7 @@ def main():
                                               if any((int(w[0][0]), int(w[0][1])) == (a, f) for w in as_list(r.get("writes")))]),
                     })
     assert len(scenes) == 7
+    assert all(s["archived_table_word_matches_context"] and s["C0_context_entry_matches_result"] for s in scenes)
 
     # Enumerate all arbitrary ordered binary functions f:VAL^2->VAL (3^9).
     pairs_needed = sorted({tuple(s["ordered_writer_values"]) for s in scenes})
@@ -96,6 +105,8 @@ def main():
     w0, w1 = witness_pair[0], witness_pair[1]
     assert w0["pre_rel_context_word"] != w1["pre_rel_context_word"]
     assert w0["archived_result"] != w1["archived_result"]
+    assert w0["field"] == w1["field"]
+    assert w0["writer_actor_address_value_triples"] == w1["writer_actor_address_value_triples"]
 
     # Guarded revision primitive demonstration.
     primitive = {
@@ -109,12 +120,16 @@ def main():
         },
         "instantiation_C0": "Ctx(M,(a,f),V)=aligned four-cell material word at f in M, entry TABLE_INDEX[sorted(V)]",
         "reproduces_archived_conflicts": sum(1 for s in scenes if s["C0_context_entry"] == s["archived_result"]),
-        "reproduces_coordinate_rule_assembly": True,
+        "reproduces_coordinate_rule_assembly": "not executed by GCR-1 schema; actual archived fixed chain coordinate assembly is verified separately in endpoint_combination_alternatives.json",
         "distinguishing_witness": {
             "pair_same_ordered_writer_values": list(conflict_pair),
-            "scene_1": {"event": w0["event"], "context_word": w0["pre_rel_context_word"], "result": w0["archived_result"]},
-            "scene_2": {"event": w1["event"], "context_word": w1["pre_rel_context_word"], "result": w1["archived_result"]},
-            "conclusion": "Any value-only binary primitive fails because identical ordered writer values require two different archived results; the contextual primitive distinguishes them only by reading ordinary state context.",
+            "scene_1": {"event": w0["event"], "target": w0["field"],
+                        "writer_actor_address_value_triples": w0["writer_actor_address_value_triples"],
+                        "context_word": w0["pre_rel_context_word"], "result": w0["archived_result"]},
+            "scene_2": {"event": w1["event"], "target": w1["field"],
+                        "writer_actor_address_value_triples": w1["writer_actor_address_value_triples"],
+                        "context_word": w1["pre_rel_context_word"], "result": w1["archived_result"]},
+            "conclusion": "Target and writer actor/address/value tuples are identical in both scenes but archived results are 1 and 2; any fixed deterministic function of that tuple fails. This does not exclude full writer state, history, time or other context; one bit of distinguishing context suffices for this pair only, not general machine.",
         },
         "lower_class_exclusions": {
             "arbitrary_ordered_binary_functions": 3 ** 9,
@@ -127,7 +142,7 @@ def main():
         },
     }
     result = {
-        "schema": "u1r-uh2-value-only-impossibility-contextual-primitive-v1",
+        "schema": "u1r-uh2-value-only-impossibility-contextual-primitive-v2-aud501-505",
         "zero_machine_transitions": True,
         "sources": {k: {"path": v, "sha256": sha(ROOT / v)} for k, v in ARCHIVES.items()},
         "scenes": scenes,
@@ -143,7 +158,7 @@ def main():
         },
         "contextual_primitive": primitive,
         "scope_and_boundaries": [
-            "Exhaustive impossibility is over value-only binary functions on two ternary writer values for the 7 archived conflict scenes; larger arity, additional writer metadata, or state context are outside this excluded class.",
+            "Exhaustive impossibility is over value-only binary functions on two ternary writer values for the 7 archived conflict scenes; stronger actual witness also excludes fixed functions of target plus writer actor/address/value tuples. Larger arity, full writer state, history, time or other context are outside this excluded class.",
             "GCR-1 is a discriminating schema and actual-witness construction, not proof of a unique primitive, common Phi, natural formation, native refinement or new machine capability.",
             "Zero machine transitions; no budget/replay/candidate/frozen change; GAP13/U10/common Phi OPEN, 9b/10 not passed.",
         ],

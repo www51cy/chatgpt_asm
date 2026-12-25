@@ -2,7 +2,7 @@
  "contextual_primitive": {
   "contribution": "partial map c: subset(P)->A, preserving coordinate contributions",
   "distinguishing_witness": {
-   "conclusion": "Any value-only binary primitive fails because identical ordered writer values require two different archived results; the contextual primitive distinguishes them only by reading ordinary state context.",
+   "conclusion": "Target and writer actor/address/value tuples are identical in both scenes but archived results are 1 and 2; any fixed deterministic function of that tuple fails. This does not exclude full writer state, history, time or other context; one bit of distinguishing context suffices for this pair only, not general machine.",
    "pair_same_ordered_writer_values": [
     0,
     1
@@ -15,7 +15,23 @@
      0
     ],
     "event": "S_table_control_slot1",
-    "result": 1
+    "result": 1,
+    "target": [
+     0,
+     10
+    ],
+    "writer_actor_address_value_triples": [
+     [
+      0,
+      48,
+      0
+     ],
+     [
+      1,
+      48,
+      1
+     ]
+    ]
    },
    "scene_2": {
     "context_word": [
@@ -25,7 +41,23 @@
      0
     ],
     "event": "S_table_new_value",
-    "result": 2
+    "result": 2,
+    "target": [
+     0,
+     10
+    ],
+    "writer_actor_address_value_triples": [
+     [
+      0,
+      48,
+      0
+     ],
+     [
+      1,
+      48,
+      1
+     ]
+    ]
    }
   },
   "instantiation_C0": "Ctx(M,(a,f),V)=aligned four-cell material word at f in M, entry TABLE_INDEX[sorted(V)]",
@@ -54,7 +86,7 @@
    "single_same_position": "idempotent value"
   },
   "reproduces_archived_conflicts": 7,
-  "reproduces_coordinate_rule_assembly": true,
+  "reproduces_coordinate_rule_assembly": "not executed by GCR-1 schema; actual archived fixed chain coordinate assembly is verified separately in endpoint_combination_alternatives.json",
   "state": "finite map M: P->A on ordinary positions"
  },
  "exhaustive_value_only_impossibility": {
@@ -81,8 +113,10 @@
  "scenes": [
   {
    "C0_context_entry": 1,
+   "C0_context_entry_matches_result": true,
    "archive": "ub1_16",
    "archived_result": 1,
+   "archived_table_word_matches_context": true,
    "event": "S_table_control_slot1",
    "field": [
     0,
@@ -103,22 +137,27 @@
     0,
     1
    ],
-   "writer_actor_value_pairs": [
+   "writer_actor_address_value_triples": [
     [
      0,
+     48,
      0
     ],
     [
      1,
+     48,
      1
     ]
    ],
+   "writer_sort_key": "actor,address (actors distinct in all archived scenes; actor/value sort would give same order here)",
    "writers_entries_equal_context_entry": false
   },
   {
    "C0_context_entry": 2,
+   "C0_context_entry_matches_result": true,
    "archive": "ub1_16",
    "archived_result": 2,
+   "archived_table_word_matches_context": true,
    "event": "S_table_new_value",
    "field": [
     0,
@@ -139,22 +178,27 @@
     0,
     1
    ],
-   "writer_actor_value_pairs": [
+   "writer_actor_address_value_triples": [
     [
      0,
+     48,
      0
     ],
     [
      1,
+     48,
      1
     ]
    ],
+   "writer_sort_key": "actor,address (actors distinct in all archived scenes; actor/value sort would give same order here)",
    "writers_entries_equal_context_entry": false
   },
   {
    "C0_context_entry": 1,
+   "C0_context_entry_matches_result": true,
    "archive": "ub1_16",
    "archived_result": 1,
+   "archived_table_word_matches_context": true,
    "event": "S_table_set02_index1",
    "field": [
     0,
@@ -175,22 +219,27 @@
     0,
     2
    ],
-   "writer_actor_value_pairs": [
+   "writer_actor_address_value_triples": [
     [
      0,
+     48,
      0
     ],
     [
      1,
+     48,
      2
     ]
    ],
+   "writer_sort_key": "actor,address (actors distinct in all archived scenes; actor/value sort would give same order here)",
    "writers_entries_equal_context_entry": false
   },
   {
    "C0_context_entry": 1,
+   "C0_context_entry_matches_result": true,
    "archive": "ub1_16",
    "archived_result": 1,
+   "archived_table_word_matches_context": true,
    "event": "S_table_update_chain",
    "field": [
     0,
@@ -211,22 +260,27 @@
     0,
     1
    ],
-   "writer_actor_value_pairs": [
+   "writer_actor_address_value_triples": [
     [
      0,
+     48,
      0
     ],
     [
      1,
+     48,
      1
     ]
    ],
+   "writer_sort_key": "actor,address (actors distinct in all archived scenes; actor/value sort would give same order here)",
    "writers_entries_equal_context_entry": false
   },
   {
    "C0_context_entry": 2,
+   "C0_context_entry_matches_result": true,
    "archive": "ub1_16",
    "archived_result": 2,
+   "archived_table_word_matches_context": true,
    "event": "S_table_update_chain",
    "field": [
     0,
@@ -247,22 +301,27 @@
     0,
     1
    ],
-   "writer_actor_value_pairs": [
+   "writer_actor_address_value_triples": [
     [
      0,
+     48,
      0
     ],
     [
      1,
+     48,
      1
     ]
    ],
+   "writer_sort_key": "actor,address (actors distinct in all archived scenes; actor/value sort would give same order here)",
    "writers_entries_equal_context_entry": false
   },
   {
    "C0_context_entry": 2,
+   "C0_context_entry_matches_result": true,
    "archive": "uh2_fixed8",
    "archived_result": 2,
+   "archived_table_word_matches_context": true,
    "event": "S_uh2_table_history_trigger",
    "field": [
     0,
@@ -283,22 +342,27 @@
     0,
     1
    ],
-   "writer_actor_value_pairs": [
+   "writer_actor_address_value_triples": [
     [
      1,
+     48,
      0
     ],
     [
      2,
+     48,
      1
     ]
    ],
+   "writer_sort_key": "actor,address (actors distinct in all archived scenes; actor/value sort would give same order here)",
    "writers_entries_equal_context_entry": false
   },
   {
    "C0_context_entry": 2,
+   "C0_context_entry_matches_result": true,
    "archive": "uh2_continuous8",
    "archived_result": 2,
+   "archived_table_word_matches_context": true,
    "event": "S_endogenous_cond_chain",
    "field": [
     0,
@@ -319,22 +383,25 @@
     1,
     2
    ],
-   "writer_actor_value_pairs": [
+   "writer_actor_address_value_triples": [
     [
      0,
+     48,
      1
     ],
     [
      1,
+     48,
      2
     ]
    ],
+   "writer_sort_key": "actor,address (actors distinct in all archived scenes; actor/value sort would give same order here)",
    "writers_entries_equal_context_entry": false
   }
  ],
- "schema": "u1r-uh2-value-only-impossibility-contextual-primitive-v1",
+ "schema": "u1r-uh2-value-only-impossibility-contextual-primitive-v2-aud501-505",
  "scope_and_boundaries": [
-  "Exhaustive impossibility is over value-only binary functions on two ternary writer values for the 7 archived conflict scenes; larger arity, additional writer metadata, or state context are outside this excluded class.",
+  "Exhaustive impossibility is over value-only binary functions on two ternary writer values for the 7 archived conflict scenes; stronger actual witness also excludes fixed functions of target plus writer actor/address/value tuples. Larger arity, full writer state, history, time or other context are outside this excluded class.",
   "GCR-1 is a discriminating schema and actual-witness construction, not proof of a unique primitive, common Phi, natural formation, native refinement or new machine capability.",
   "Zero machine transitions; no budget/replay/candidate/frozen change; GAP13/U10/common Phi OPEN, 9b/10 not passed."
  ],

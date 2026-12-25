@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-25 A · Q-GAP13-5 AUD-501—506 GCR-1更正与可执行共同原语ECP-1判别预测（零转移）。** [裁决](decisions/A_UH2_AUD501_506_EXECUTABLE_COMMON_PRIMITIVE_ECP1.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/GCR1_AUDIT.md) · [值-only/GCR-1 v2](science/Q-GAP13-5_UH2_CONTINUOUS/value_only_impossibility_and_contextual_primitive.json) · [ECP-1结果](science/Q-GAP13-5_UH2_CONTINUOUS/executable_common_primitive.json) · [MAP](PROJECT_MAP.md)。接受501-506；强见证同目标/同写者actor-address-value三元组结果1/2排除固定函数于该元组(不排完整状态/历史/时间/上下文)；GCR-1去硬编码True仅schema；排序actor/address七场景actor互异；严格schema/表字/索引断言。按AUD506定义并执行受限step-package可执行原语ECP-1(不导入u1r/不step)：显式输入域、上下文形成/消费、Eff依赖/激活/清除/历史/有限资源；策略C0目标窗与P资格前offered值奇偶窗(无资格循环)。两策略均7/7归档表冲突、11/11 UH2调用激活决策+键/清除/提交材料写/费用吻合。合成判别预测：窗0[2,1,0,0]/窗2[1,0,0,0]/delta字段9/两写者向目标18提议0,1→C0读窗2无合格无提交；P选窗0两合格冲突结果2写[0,18]=2清[0,9]。P为纯原语预测非机器运行/可达/完整合法/更优；C0仍已测律；不建候选预算不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。
+
+
 **2026-12-25 A · Q-GAP13-5 AUD-495—500 FCCL-1残留更正与值-only不可能/GCR-1判别构造（零转移）。** [裁决](decisions/A_UH2_AUD495_500_VALUE_ONLY_IMPOSSIBILITY_AND_CONTEXTUAL_PRIMITIVE.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/FCCL1_REVISION_AUDIT.md) · [FCCL-1 v3](science/Q-GAP13-5_UH2_CONTINUOUS/common_content_combination_law.json) · [值-only不可能/GCR-1](science/Q-GAP13-5_UH2_CONTINUOUS/value_only_impossibility_and_contextual_primitive.json) · [MAP](PROJECT_MAP.md)。接受495-500；修材料投影界4^(2*C*92)=4^552(非612)、固定tape/tick有限子集不保证T后继/EOF闭包；FCCL脚本独立从history_before/pre_rel重算delta 11/11旧新值0失配、24激活精确support/唯一键/schema0错、11清除0失配、40解码分归档(UB1 16/fixed7/cont12/wide5)0失配；费用描述性非普遍。新科学增量：7归档冲突有序写值对(0,1)出现结果1与2；穷举全部19683任意二元值函数、729幂等、27交换幂等匹配0；同写值异构上下文`[1,2,0,0]` vs `[2,0,0,0]`实际判别见证；候选守卫上下文坐标修订原语GCR-1(不同坐标patch/同键同值幂等/同键异值读Ctx)以C0复现7/7与规则词装配，值-only被排除，坐标-only拒绝冲突0/7。GCR-1非唯一/共同Φ/native精化/新机能力；不建候选预算不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。
 
 

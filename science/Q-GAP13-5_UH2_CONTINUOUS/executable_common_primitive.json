@@ -1,0 +1,205 @@
+{
+ "discriminating_prediction": {
+  "C0_prediction": {
+   "cleared": [],
+   "committed_writes": [],
+   "context_selection": {
+    "0,18": {
+     "fields": [
+      [
+       0,
+       17
+      ],
+      [
+       0,
+       18
+      ],
+      [
+       0,
+       19
+      ],
+      [
+       0,
+       20
+      ]
+     ],
+     "relative_base": 8
+    }
+   },
+   "eligible_count": 0
+  },
+  "P_prediction": {
+   "cleared": [
+    [
+     0,
+     9
+    ]
+   ],
+   "committed_writes": [
+    {
+     "field": [
+      0,
+      18
+     ],
+     "value": 2
+    }
+   ],
+   "composed_conflicts": [
+    {
+     "field": [
+      0,
+      18
+     ],
+     "result": 2,
+     "table_index": 0,
+     "table_window": [
+      0,
+      0
+     ],
+     "table_word": [
+      2,
+      1,
+      0,
+      0
+     ],
+     "values": [
+      0,
+      1
+     ]
+    }
+   ],
+   "context_selection": {
+    "0,18": {
+     "fields": [
+      [
+       0,
+       9
+      ],
+      [
+       0,
+       10
+      ],
+      [
+       0,
+       11
+      ],
+      [
+       0,
+       12
+      ]
+     ],
+     "relative_base": 0
+    }
+   },
+   "eligible_count": 2
+  },
+  "discrimination": "C0 reads target window2 (no delta) -> no eligible/commit; P selects window0 from pre-eligibility offered values{0,1} index0 parity0, includes field9 delta in effective reads -> both eligible, conflict lookup window0 entry0=2 -> commits [0,18]=2 and clears [0,9].",
+  "input": {
+   "history_delta": [
+    [
+     0,
+     9
+    ]
+   ],
+   "offered_writes": [
+    {
+     "actor": 0,
+     "field": [
+      0,
+      18
+     ],
+     "value": 0
+    },
+    {
+     "actor": 1,
+     "field": [
+      0,
+      18
+     ],
+     "value": 1
+    }
+   ],
+   "rows_window0_fields9_12": [
+    2,
+    1,
+    0,
+    0
+   ],
+   "rows_window2_fields17_20": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "target_field": [
+    0,
+    18
+   ],
+   "target_window_index": 2
+  },
+  "status": "Pure primitive prediction on synthetic restricted input; not executed on native machine, no reachability/legality claim; requires prereg+D+user authorization to test natively."
+ },
+ "inherited_witness_verification": {
+  "archived_table_conflicts": {
+   "C0": 7,
+   "P": 7
+  },
+  "archived_uh2_calls": {
+   "C0": {
+    "activation_match": 11,
+    "calls": 11,
+    "clear_match": 11,
+    "committed_writes_match": 11,
+    "cost_match": 11
+   },
+   "P": {
+    "activation_match": 11,
+    "calls": 11,
+    "clear_match": 11,
+    "committed_writes_match": 11,
+    "cost_match": 11
+   }
+  },
+  "note": "Both C0 and P reproduce all 7 archived table results and all 11 archived UH2 calls (activation decisions+keys, cleared sets, committed material writes, compare/composition/charged costs). P is distinct from C0 in general."
+ },
+ "input_domain": {
+  "not_full_world": "No tape/input/AGE/GATE/derive/legal cross-slot handle validation; not a u1r runtime candidate; full state.legal/epoch/EOF/rejection paths outside this restricted primitive domain.",
+  "restricted_step_package": "rows/history 3x102 integer maps with material values 0..3; offered relations actor0..2, address in range(0,92,4), reads/writes valid field keys; policy; base_cost; budget"
+ },
+ "policies": {
+  "C0_field_window": "context window = target aligned four-cell window (existing law)",
+  "P_pre_eligibility_parity": "for each material write key, if distinct offered values >=2 select aligned window index TABLE_INDEX[V_offered]%2; else target aligned window. Selection depends only on pre-eligibility offered contributions, so no eligibility circularity; lookup entry index uses eligible distinct value set."
+ },
+ "primitive_semantics": {
+  "composition": "distinct keys patch; same key single value; material conflict lookup selected context word at eligible value-set index; nonmaterial/nonternary/invalid result rejects writers of blocked key",
+  "context_formation": "per material write key from offered contributions and policy",
+  "dependency": "Eff(r)=native reads union actor E union selected context windows of its material write targets; same Eff feeds activation, compare cost and committed clear",
+  "history": "cleared=Eff committed cap delta; material retained keys kept; simplified slot legality check",
+  "resource": "raw=base+612+compare+276; if raw>budget CREDIT_REJECT charged=base+612+276; else composition=sum(4+2|V|); if raw+comp>budget CREDIT_REJECT charged=base+612+276; else COMMIT charged=raw+comp"
+ },
+ "schema": "u1r-uh2-executable-common-primitive-v1",
+ "scope_and_boundaries": [
+  "ECP-1 is an executable mathematical primitive on a restricted step-package domain, not a u1r candidate source or machine run; no new budget/replay/frozen change.",
+  "P is a distinct executable policy reproducing inherited archived witnesses and making a discriminating prediction; it is not claimed superior, native-reachable, legal on full World, or common Phi.",
+  "C0 remains existing tested law; P's context selection from pre-eligibility offered values is an explicit design choice, not derived necessity."
+ ],
+ "sources": {
+  "ub1_16": {
+   "path": "artifacts/U1_R_UNIFIED/unified_basis_v1/validation_16_result.json",
+   "sha256": "c1ddb0a4e77f6b2051efbbb5745e46f6e1866759280ed35042416923a30359bf"
+  },
+  "uh2_continuous8": {
+   "path": "artifacts/U1_R_UNIFIED/unified_history_v2/continuous_validation_8_result.json",
+   "sha256": "a77fab973f0756eb2f4dac41fb09b7d18a5e9d69260bf55f11c7f939148ac4e9"
+  },
+  "uh2_fixed8": {
+   "path": "artifacts/U1_R_UNIFIED/unified_history_v2/validation_8_result.json",
+   "sha256": "837a4ef760865cd6a9385e01a1e8b3efc3dbbf5cfd6e586fa0457758e0e58381"
+  },
+  "uh2_widechar6": {
+   "path": "artifacts/U1_R_UNIFIED/unified_history_v2/widechar_validation_6_result.json",
+   "sha256": "c60295eb9dca0259b551db91afb7aca5d3cd33e71159835cd3f0f0092956c831"
+  }
+ },
+ "zero_machine_transitions": true
+}

@@ -801,3 +801,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-25 A · Q-GAP13-5 AUD-681—686九后缀/门ROM/widechar前缀（零转移）
 
 [裁决](../../decisions/A_UH2_AUD681_686_GATE_ROM_NINE_SUFFIX_AND_WIDECHAR_PREFIX.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/PREFIX_GATE_CLOSURE_AUDIT.md)、[产品使能v10](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受681-686；69词66 op7+3 WRITE addr48；九后缀同三写映射72子集无违规；SHA48 ROM 11×3889=42779，trigger匹配仅02 gate fires同值无材料改变；加强ABSENT/TTL前闭包范围；widechar token65/26126输入ROM不破坏prefix但新offered+生产路径，ABSENT基线无新关系；不拼接历史。零转移，不新运行预算网格候选不改冻结旧入口；MAP无节点边变化；GAP13/U10/Φ OPEN，9b/10未通过。
+
+
+## 2026-12-25 A · Q-GAP13-5 AUD-687—692八token ROM/token49见证（零转移）
+
+[裁决](../../decisions/A_UH2_AUD687_692_WIDECHAR_ROM_AND_TOKEN49_WITNESS.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/WIDECHAR_PREFIX_BREAK_AUDIT.md)、[产品使能v11](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受687-692；8token×3输入ROM匹配D四前缀破坏[0,49,66,20013]；token49 SHA48匹配、LOAD eligible但R0冲突blocked不贡献、union写P0=4与11/12=2、paired history actual/pre-input13 vs zero0、无未来步；材料/控制与accepted/selected/causal归因分离；subset异常0。零转移，不新运行预算网格候选不改冻结旧入口；MAP无节点边变化；GAP13/U10/Φ OPEN，9b/10未通过。

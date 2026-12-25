@@ -30,3 +30,8 @@
 
 - 接受AUD-681—686；全部零机器转移/只读归档/纯derive/SHA48 ROM/继承闭包；未新建候选或UH-3、未改冻结/旧入口/GRANT/旧证据、未申请或消耗预算、未运行原生调用/自动网格；MAP无节点或边变化；GAP-13/U10/共同Φ OPEN；9b/10未通过。
 - 下一步（零转移）：可继续在显式固定条件与provenance分离下，检验其他外部输入/内部GATE/新关系路径对prefix/reader/supply不变量的破坏，或构造候选普通内容组合律约束；不重复端点/词普查、不预装递推、不拼接外部历史；任何新候选/实验须新预注册+独立D准入+用户明确授权。
+
+
+## 后续更正（AUD-687—692，2026-12-25）
+
+- subset异常单独计数0；8 token×3 actor输入ROM匹配D，四前缀破坏tokens [0,49,66,20013]；token65/26126不破坏prefix但新材料路径；token49 SHA48匹配、无gate、supported windows10/9/9、LOAD accepted但R0冲突blocked不参与/不贡献、union写P0=4与11/12=2、paired history actual/pre-input eligible13 vs zero-delta0、结果word仍[2,0,2,2]且cursor3=tape长度无未来步；材料/控制写分离与accepted identity/selected supply/causal output归因分离；prefix_after字段注明pre_rel after input/age/gate。详见 [AUD-687—692](A_UH2_AUD687_692_WIDECHAR_ROM_AND_TOKEN49_WITNESS.md)。

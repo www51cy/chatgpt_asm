@@ -2656,6 +2656,7 @@ def main():
     subset_prefix_violations = 0
     subset_family_violations = 0
     subset_checked = 0
+    subset_exceptions = 0
     subset_writes_only_11_12 = True
     expected_write_maps = None
     for x in range(3):
@@ -2700,6 +2701,7 @@ def main():
                 try:
                     union = commit_native(prepared)
                 except ValueError:
+                    subset_exceptions += 1
                     union = {}
                 rows_out = st.patch(X, union)
                 legal_out = bool(st.legal(rows_out, int(state_xy["tick"])))
@@ -2760,17 +2762,18 @@ def main():
         "all_nine_offered_write_fields_only_11_12": all(
             set(map(tuple, v["offered_write_fields"])) <= {(0, 11), (0, 12)} for v in nine_suffix_rows),
         "subset_composition_checked": subset_checked,
+        "subset_composition_exceptions": subset_exceptions,
         "subset_composition_prefix_violations": subset_prefix_violations,
         "subset_composition_family_violations": subset_family_violations,
         "subset_composition_writes_only_11_12": bool(subset_writes_only_11_12),
         "arbitrary_eligibility_and_credit_rejection_cannot_change_prefix": bool(
             subset_prefix_violations == 0 and subset_writes_only_11_12
-            and subset_family_violations == 0),
+            and subset_family_violations == 0 and subset_exceptions == 0),
         "strengthened_closure_preserves_family_all_nine": bool(
             all(v["same_three_write_loci_and_maps"] and v["prefix_after_phase"] == [2, 1]
                 for v in nine_suffix_rows)
             and subset_prefix_violations == 0 and subset_family_violations == 0
-            and subset_writes_only_11_12),
+            and subset_writes_only_11_12 and subset_exceptions == 0),
         "credit_rejection_note": "credit rejection performs no writes; prefix cannot change",
         "gate_rom": gate_rom,
         "strengthened_closure_scope": {
@@ -2784,9 +2787,10 @@ def main():
         },
     }
 
-    # Widechar prefix-breaking reachability with actual frozen input ROM on actual continuous endpoint state.
-    wide_tokens = sorted({int(c.get("token")) for ev in wide["events"].values()
-                          for c in as_list(ev.get("candidate"))})
+    # Widechar prefix-breaking reachability with actual frozen input ROM (AUD-687..691)
+    wide_tokens_archive = sorted({int(c.get("token")) for ev in wide["events"].values()
+                                  for c in as_list(ev.get("candidate"))})
+    wide_token_set = [0, 49, 65, 66, 97, 20013, 26126, 128512]
     wide_archived_events = {}
     for evn, ev in wide["events"].items():
         c0 = as_list(ev.get("candidate"))[0]
@@ -2794,8 +2798,51 @@ def main():
             "token": int(c0.get("token")), "offered_count": len(as_list(c0.get("offered"))),
             "accepted_count": len(as_list(c0.get("accepted"))),
         }
+    # 8 tokens x 3 actors input ROM evaluation using physics.widened
+    expected_input_rom = {
+        65: ([2, 1, 0, 2], [26, 24, 24]),
+        26126: ([2, 1, 0, 1], [25, 22, 22]),
+        0: ([1, 1, 2, 2], [26, 27, 27]),
+        66: ([1, 1, 0, 2], [29, 28, 28]),
+        20013: ([1, 1, 0, 2], [25, 26, 26]),
+        49: ([2, 0, 2, 2], [28, 28, 28]),
+        97: ([2, 1, 0, 2], [27, 28, 28]),
+        128512: ([2, 1, 2, 2], [25, 25, 25]),
+    }
+    input_rom_evals = []
+    input_rom_matches = True
+    for token in wide_token_set:
+        per_actor = []
+        for j in range(C):
+            orig = [int(x) for x in endpoint_rows_cont[j][M:M + 48]]
+            new = [int(x) for x in physics.widened(orig, int(token))]
+            changed = sum(1 for a, b in zip(orig, new) if a != b)
+            word = new[0:4]
+            per_actor.append({"actor": j, "word": word, "changed_trits": changed})
+        exp_word, exp_changed = expected_input_rom[token]
+        match = bool(per_actor[0]["word"] == exp_word
+                     and [x["changed_trits"] for x in per_actor] == exp_changed)
+        input_rom_matches = input_rom_matches and match
+        input_rom_evals.append({
+            "token": int(token), "actor0_word": per_actor[0]["word"],
+            "per_actor_changed_trits": [x["changed_trits"] for x in per_actor],
+            "per_actor": per_actor, "matches_D": match,
+            "prefix_broken": bool(per_actor[0]["word"][0:2] != [2, 1]),
+        })
+    input_rom_summary = {
+        "tokens": wide_token_set,
+        "evaluations_8_tokens_x_3_actors": 24,
+        "input_rom_length": len(physics.PROGRAM),
+        "input_rom_operations_24": int(24 * len(physics.PROGRAM)),
+        "evaluations": input_rom_evals,
+        "all_match_D_actor0_words_and_changed_trits": bool(input_rom_matches),
+        "prefix_breaking_tokens": [e["token"] for e in input_rom_evals if e["prefix_broken"]],
+        "prefix_breaking_count": sum(1 for e in input_rom_evals if e["prefix_broken"]),
+        "four_prefix_breaks": bool(sum(1 for e in input_rom_evals if e["prefix_broken"]) == 4),
+    }
     widechar_prefix_cases = []
-    for token in wide_tokens:
+    case_state_by_token = {}
+    for token in wide_token_set:
         cf_state = {
             "profile": base_ep_state["profile"],
             "rows": [list(r) for r in endpoint_rows_cont],
@@ -2807,6 +2854,7 @@ def main():
             "cursor": base_ep_state["cursor"],
             "credit": base_ep_state["credit"],
         }
+        case_state_by_token[token] = cf_state
         view_cf = closure_phase_view(cf_state)
         ns_cf, ev_cf = closure_step(cf_state)
         rows_after = [[int(x) for x in r] for r in view_cf["pre_rel_rows"]]
@@ -2817,30 +2865,232 @@ def main():
         tv_cf = offered_target_value_set(rels_cf)
         new_loci = loci_cf - base_ep_loci
         new_tv = tv_cf - base_ep_tv
+        new_rels = [r for r in rels_cf if reader_locus_of(r) not in base_ep_loci]
+        support_map = {(int(e[0]), int(e[1])): {"keys": e[2], "decision": bool(e[3])}
+                       for e in ev_cf["support"]}
+        new_rel_details = []
+        for r in new_rels:
+            sup = support_map.get((r["actor"], r["address"]), {"keys": [], "decision": False})
+            new_rel_details.append({
+                "actor": r["actor"], "address": r["address"], "kind": r["kind"],
+                "word": r["word"], "reads": r["reads"], "writes": r["writes"],
+                "empty_write": bool(not as_list(r.get("writes"))),
+                "support_keys": sup["keys"], "accepted": bool(sup["decision"]),
+            })
+        new_rel_empty = [r for r in new_rel_details if r["empty_write"]]
+        new_rel_nonempty = [r for r in new_rel_details if not r["empty_write"]]
         changed_writes = [w for w in ev_cf["committed_writes"]
                           if int(rows_after[int(w["field"][0])][int(w["field"][1])]) != int(w["value"])]
+        changed_material = [w for w in changed_writes if 9 <= int(w["field"][1]) < 101]
+        changed_control = [w for w in changed_writes if 0 <= int(w["field"][1]) < 9]
+        new_relation_accepted_any = any(r["accepted"] for r in new_rel_details)
+        new_relation_nonempty_accepted_any = any(r["accepted"] and not r["empty_write"]
+                                                 for r in new_rel_details)
         widechar_prefix_cases.append({
             "token": int(token),
-            "token_name": {1114112: "ABSENT", 65: "ASCII_A", 26126: "UNICODE_MING"}.get(int(token), "other"),
-            "prefix_before": [2, 1], "prefix_after_input_phase": prefix_after,
+            "token_name": {1114112: "ABSENT", 65: "ASCII_A", 26126: "UNICODE_MING",
+                           0: "NUL", 49: "DIGIT_1", 66: "ASCII_B", 97: "ASCII_a",
+                           20013: "CJK_ZHONG", 128512: "EMOJI_GRIN"}.get(int(token), "other"),
+            "prefix_before": [2, 1],
+            "prefix_after_input_age_gate_pre_rel": prefix_after,
+            "prefix_after_phase_note": "pre_rel after input/age/gate phases, not input-only phase",
             "prefix_broken": bool(prefix_after != [2, 1]),
             "word_after_phase": word_after,
             "decode_after_phase": decode_word(word_after),
             "gates": view_cf["gates"], "releases": view_cf["releases"],
             "new_reader_loci_vs_endpoint": [locus_json(l) for l in sorted(new_loci)],
             "new_target_value_pairs_vs_endpoint": sorted([[list(t), v] for t, v in new_tv]),
+            "new_relation_details": new_rel_details,
+            "new_relation_empty_write_count": len(new_rel_empty),
+            "new_relation_nonempty_write_count": len(new_rel_nonempty),
             "new_offered_relation_formed": bool(new_loci or new_tv),
+            "new_relation_accepted_any": bool(new_relation_accepted_any),
+            "new_relation_nonempty_accepted_any": bool(new_relation_nonempty_accepted_any),
+            "new_relation_commit_attribution_note": "commit existence does not prove newly formed relation committed; accepted identity, selected supply and causal output attributed separately",
             "closure_status": ev_cf["status"],
             "closure_delta_keys": ev_cf["delta_keys"],
             "closure_committed_writes": ev_cf["committed_writes"],
             "closure_changed_writes_vs_pre_rel": changed_writes,
+            "closure_changed_material_writes_vs_pre_rel": changed_material,
+            "closure_changed_control_writes_vs_pre_rel": changed_control,
             "activated_committed_path": bool(ev_cf["status"] == "COMMIT" and ev_cf["committed_writes"]),
-            "new_material_output_path": bool(changed_writes),
+            "new_material_output_path": bool(changed_material),
             "counterfactual_note": "token replaced on actual continuous endpoint tape/cursor; history kept actual continuous endpoint history; widechar histories not stitched; constructed counterfactual not archived/native",
         })
+    # Detailed token49 counterfactual witness: full eligible/accepted/credit/union, conflicts and paired history normalizations
+    state49 = case_state_by_token[49]
+    view49 = closure_phase_view(state49)
+    rows49_pre = [[int(x) for x in r] for r in view49["pre_rel_rows"]]
+    ns49, ev49 = closure_step(state49)
+    rels49 = [normalize_archive_rel(r) for r in as_list(view49["relations"])]
+    support49 = [{"actor": int(e[0]), "address": int(e[1]), "keys": e[2], "decision": bool(e[3])}
+                 for e in ev49["support"]]
+    eligible49 = [r for r in rels49
+                  if any(s["actor"] == r["actor"] and s["address"] == r["address"] and s["decision"]
+                         for s in support49)]
+    X49 = tuple(tuple(int(x) for x in r) for r in rows49_pre)
+    prep49 = prepare_native(X49, eligible49)
+    subset_exc49 = False
+    try:
+        union49 = commit_native(prep49)
+    except ValueError:
+        subset_exc49 = True
+        union49 = {}
+    participating49 = [[int(r_attr(r, "actor")), int(r_attr(r, "address"))] for r in prep49["participating"]]
+    lookups49 = prep49["lookups"]
+    load49 = [r for r in rels49 if r["actor"] == 0 and r["address"] == 0 and r["word"] == [2, 0, 2, 2]]
+    load49_rel = load49[0] if load49 else None
+    load49_support = next((s for s in support49 if s["actor"] == 0 and s["address"] == 0), None)
+    load49_in_eligible = bool(load49_support and load49_support["decision"])
+    load49_in_participating = bool([0, 0] in participating49)
+    other_writers_r0 = [{"actor": r["actor"], "address": r["address"], "writes": r["writes"]}
+                        for r in rels49 if not (r["actor"] == 0 and r["address"] == 0)
+                        and any(tuple(map(int, w[0])) == (0, 4) for w in r["writes"])]
+    # paired history normalizations for token49
+    def token49_with_history(hist_rows, label):
+        stv = {
+            "profile": state49["profile"], "rows": [list(r) for r in endpoint_rows_cont],
+            "history": [list(r) for r in hist_rows], "tick": state49["tick"],
+            "tape": tuple(state49["tape"]), "cursor": state49["cursor"], "credit": state49["credit"],
+        }
+        ns, ev = closure_step(stv)
+        return {
+            "label": label, "history_word_fields9_12": [int(x) for x in hist_rows[0][9:13]],
+            "delta_keys": ev["delta_keys"], "eligible_count": sum(1 for e in ev["support"] if bool(e[3])),
+            "support": [{"actor": int(e[0]), "address": int(e[1]), "keys": e[2], "decision": bool(e[3])}
+                        for e in ev["support"]],
+            "status": ev["status"], "requested_cost": ev["requested_cost"], "charged_cost": ev["charged_cost"],
+            "credit_out": ev["credit_out"], "committed_writes": ev["committed_writes"],
+            "cleared": ev["cleared"], "post_step_rows_fields9_12": [int(x) for x in ns["rows"][0][9:13]],
+            "post_step_history_fields9_12": [int(x) for x in ns["history"][0][9:13]],
+        }
+    paired49 = {
+        "actual_endpoint_history": token49_with_history(base_ep_state["history"], "actual_endpoint_history"),
+        "history_equal_post_phase_rows_zero_delta": token49_with_history(rows49_pre, "history_equal_post_phase_rows"),
+        "history_equal_pre_input_endpoint_rows": token49_with_history(endpoint_rows_cont, "history_equal_pre_input_endpoint_rows"),
+    }
+    # resulting organization after token49 actual-history step
+    next49_rows = [[int(x) for x in r] for r in ns49["rows"]]
+    next49_hist = [[int(x) for x in r] for r in ns49["history"]]
+    next49_word = next49_rows[0][9:13]
+    next49_prefix = next49_word[0:2]
+    cursor49_out = int(ev49["cursor_out"])
+    token49_future = {
+        "cursor_out": cursor49_out, "tape_length": len(state49["tape"]),
+        "future_step_available_within_archived_tape": bool(cursor49_out < len(state49["tape"])),
+        "next_rows_word": next49_word,
+        "next_rows_prefix": next49_prefix,
+        "next_rows_fields11_12": [next49_rows[0][11], next49_rows[0][12]],
+        "next_history_word": [int(x) for x in next49_hist[0][9:13]],
+        "post_step_delta_keys": delta_keys_from_rows(next49_hist, next49_rows),
+        "resulting_committed_writes": ev49["committed_writes"],
+        "resulting_changed_material_writes": [
+            w for w in ev49["committed_writes"]
+            if int(rows49_pre[int(w["field"][0])][int(w["field"][1])]) != int(w["value"])
+            and 9 <= int(w["field"][1]) < 101],
+        "resulting_changed_control_writes": [
+            w for w in ev49["committed_writes"]
+            if int(rows49_pre[int(w["field"][0])][int(w["field"][1])]) != int(w["value"])
+            and 0 <= int(w["field"][1]) < 9],
+        "future_reader_within_archived_tape": False if cursor49_out >= len(state49["tape"]) else None,
+        "next_organization_word_changed_by_commit": bool(next49_word != rows49_pre[0][9:13]),
+        "next_organization_material_word_changed_by_commit": bool(next49_word != rows49_pre[0][9:13]),
+        "next_organization_control_P0_changed": bool(next49_rows[0][2] != rows49_pre[0][2]),
+        "next_organization_control_R0_changed": bool(next49_rows[0][4] != rows49_pre[0][4]),
+        "organization_effect_note": "token49 input breaks prefix before relation; new LOAD conflicts on R0 and is blocked; committed union changes control P0 (3->4) and same-value material writes, material word remains [2,0,2,2]; no further step exists within archived tape under fixed conditions, future reader unobserved",
+    }
+    def supported_window_counts_per_actor(rows_view):
+        counts = []
+        for j in range(C):
+            c = 0
+            for k in range(0, 92, 4):
+                w = [int(rows_view[j][M + k + i]) for i in range(4)]
+                if decode_word(w)["kind"] != "UNSUPPORTED":
+                    c += 1
+            counts.append(c)
+        return counts
+    supported_windows49 = supported_window_counts_per_actor(rows49_pre)
+    derived_counts49 = [sum(1 for r in rels49 if r["actor"] == j) for j in range(C)]
+    paired_load_keys49 = {}
+    for pname, pval in paired49.items():
+        ent = next((s for s in pval["support"] if s["actor"] == 0 and s["address"] == 0), None)
+        paired_load_keys49[pname] = ent["keys"] if ent else None
+    token49_analysis = {
+        "token": 49,
+        "supported_instruction_windows_per_actor": supported_windows49,
+        "derived_relation_counts_per_actor": derived_counts49,
+        "supported_windows_10_9_9_not_all_enabled": bool(
+            supported_windows49 == [10, 9, 9] and derived_counts49 == [7, 9, 9]),
+        "paired_LOAD_support_keys": paired_load_keys49,
+        "input_word_actor0": [2, 0, 2, 2], "input_decode_actor0": decode_word([2, 0, 2, 2]),
+        "gates_after_input": view49["gates"], "releases_after_input": view49["releases"],
+        "sha48_all3_trigger_k_v": [[int(v) for v in physics.sha48(tuple(rows49_pre[j][M:M + 48]))[1]]
+                                    for j in range(3)],
+        "sha48_matches_D_9_9_2_22_62_0_22_62_0": bool(
+            [[int(v) for v in physics.sha48(tuple(rows49_pre[j][M:M + 48]))[1]] for j in range(3)]
+            == [[9, 9, 2], [22, 62, 0], [22, 62, 0]]),
+        "no_gate_after_token49_input": bool(not as_list(view49["gates"])),
+        "token49_LOAD_reads_P0_3_field12_2_R0_old1_offers2": bool(
+            load49_rel
+            and any(list(map(int, k[0])) == [0, 2] and int(k[1]) == 3 for k in load49_rel["reads"])
+            and any(list(map(int, k[0])) == [0, 12] and int(k[1]) == 2 for k in load49_rel["reads"])
+            and any(list(map(int, k[0])) == [0, 4] and int(k[1]) == 1 for k in load49_rel["reads"])
+            and load49_rel["writes"] == [[[0, 4], 2]]),
+        "token49_history_delta10_12_activate_LOAD": bool(
+            load49_support and any(list(map(int, k[0])) == [0, 10] for k in load49_support["keys"])
+            and any(list(map(int, k[0])) == [0, 12] for k in load49_support["keys"])),
+        "offered_relations": rels49,
+        "support": support49,
+        "eligible_identities": [[r["actor"], r["address"], r["kind"], r["word"], r["writes"]] for r in eligible49],
+        "accepted_identities": [[r["actor"], r["address"], r["kind"], r["word"], r["writes"]] for r in eligible49],
+        "credit": {
+            "requested_cost": ev49["requested_cost"], "charged_cost": ev49["charged_cost"],
+            "credit_out": ev49["credit_out"], "status": ev49["status"],
+            "within_GRANT": bool(ev49["requested_cost"] <= GRANT),
+        },
+        "union_committed_writes": ev49["committed_writes"],
+        "union_prepared": {"participating": participating49, "lookups": lookups49,
+                           "blocked_keys": prep49["blocked_keys"], "composition_cost": prep49["composition_cost"],
+                           "commit_exception": bool(subset_exc49)},
+        "new_LOAD_relation": load49_rel,
+        "new_LOAD_support": load49_support,
+        "new_LOAD_in_eligible": load49_in_eligible,
+        "new_LOAD_in_participating": load49_in_participating,
+        "new_LOAD_contributes_to_union": bool(load49_rel and any(
+            (int(w[0][0]), int(w[0][1]), int(w[1])) in
+            {(int(w2["field"][0]), int(w2["field"][1]), int(w2["value"])) for w2 in ev49["committed_writes"]}
+            for w in load49_rel["writes"])),
+        "new_LOAD_accepted_but_conflicts_blocked_not_contributing": bool(
+            load49_in_eligible and not load49_in_participating
+            and not (load49_rel and any(
+                (int(w[0][0]), int(w[0][1]), int(w[1])) in
+                {(int(w2["field"][0]), int(w2["field"][1]), int(w2["value"])) for w2 in ev49["committed_writes"]}
+                for w in load49_rel["writes"]))
+            and any(tuple(k) == (0, 4) for k in prep49["blocked_keys"])),
+        "causal_attribution": {
+            "accepted_identity": [[r["actor"], r["address"], r["kind"], r["word"], r["writes"]] for r in eligible49],
+            "new_LOAD_selected_supply": load49_rel,
+            "R0_conflict_blocked": any(tuple(k) == (0, 4) for k in prep49["blocked_keys"]),
+            "committed_union": ev49["committed_writes"],
+            "committed_changed_material_writes": [
+                w for w in ev49["committed_writes"]
+                if int(rows49_pre[int(w["field"][0])][int(w["field"][1])]) != int(w["value"])
+                and 9 <= int(w["field"][1]) < 101],
+            "committed_changed_control_writes": [
+                w for w in ev49["committed_writes"]
+                if int(rows49_pre[int(w["field"][0])][int(w["field"][1])]) != int(w["value"])
+                and 0 <= int(w["field"][1]) < 9],
+        },
+        "other_writers_on_R0_field4": other_writers_r0,
+        "conflicts": lookups49,
+        "paired_history_normalization": paired49,
+        "resulting_future_organization": token49_future,
+        "counterfactual_note": "token49 witness applied to actual continuous endpoint state with actual endpoint history and paired normalized histories; constructed mathematical counterfactual, not native call, no Unicode exhaustion, no history stitching",
+    }
     widechar_prefix_reachability = {
-        "tokens_from_widechar_archive": wide_tokens,
+        "tokens_from_widechar_archive": wide_tokens_archive,
         "widechar_archived_events_separate": wide_archived_events,
+        "input_rom_8tokens_x3actors": input_rom_summary,
         "actual_continuous_endpoint_baseline_token_absent": {
             "prefix": [2, 1], "word": [2, 1, 2, 2],
             "new_offered_relation_formed": False,
@@ -2850,24 +3100,32 @@ def main():
         },
         "history_source": "actual continuous endpoint history kept unchanged across token variants; widechar archived histories not stitched",
         "counterfactual_token_cases": widechar_prefix_cases,
+        "token49_full_counterfactual_witness": token49_analysis,
         "findings": {
-            "widechar_tokens_can_break_prefix_under_input_rom": bool(
-                any(c["prefix_broken"] for c in widechar_prefix_cases if c["token"] != 1114112)),
-            "archived_widechar_tokens_do_not_break_prefix_in_this_endpoint_context": bool(
-                all(not c["prefix_broken"] for c in widechar_prefix_cases if c["token"] != 1114112)),
+            "input_rom_8tokens_x3actors_matches_D": bool(input_rom_summary["all_match_D_actor0_words_and_changed_trits"]),
+            "four_prefix_breaking_tokens_under_input_rom": bool(input_rom_summary["four_prefix_breaks"]),
+            "prefix_breaking_token_cases": input_rom_summary["prefix_breaking_tokens"],
+            "widechar_tokens_can_break_prefix_under_input_rom": bool(input_rom_summary["prefix_breaking_count"] > 0),
             "widechar_prefix_break_not_proven_impossible_for_other_tokens": True,
-            "prefix_breaking_token_cases": [c["token"] for c in widechar_prefix_cases if c["prefix_broken"]],
             "new_offered_relation_formed_cases": [c["token"] for c in widechar_prefix_cases
                                                   if c["new_offered_relation_formed"]],
             "non_absent_new_offered_relation_cases": [c["token"] for c in widechar_prefix_cases
-                                                      if c["token"] != 1114112 and c["new_offered_relation_formed"]],
+                                                      if c["new_offered_relation_formed"]],
             "non_absent_new_material_output_cases": [c["token"] for c in widechar_prefix_cases
-                                                     if c["token"] != 1114112 and c["new_material_output_path"]],
-            "activated_committed_path_cases": [c["token"] for c in widechar_prefix_cases
-                                               if c["activated_committed_path"]],
-            "new_material_output_path_cases": [c["token"] for c in widechar_prefix_cases
-                                               if c["new_material_output_path"]],
-            "new_offered_relation_distinguished_from_activated_committed_path": True,
+                                                     if c["new_material_output_path"]],
+            "token65_material2_control1": bool(
+                next(c for c in widechar_prefix_cases if c["token"] == 65)["closure_changed_material_writes_vs_pre_rel"]
+                and len(next(c for c in widechar_prefix_cases if c["token"] == 65)["closure_changed_material_writes_vs_pre_rel"]) == 2
+                and len(next(c for c in widechar_prefix_cases if c["token"] == 65)["closure_changed_control_writes_vs_pre_rel"]) == 1),
+            "token26126_material4": bool(
+                len(next(c for c in widechar_prefix_cases if c["token"] == 26126)["closure_changed_material_writes_vs_pre_rel"]) == 4),
+            "new_offered_loci_include_empty_write_relations": bool(
+                any(c["new_relation_empty_write_count"] > 0 for c in widechar_prefix_cases)),
+            "commit_does_not_prove_new_relation_committed": True,
+            "token49_full_witness_computed": True,
+            "token49_supported_windows_10_9_9": bool(token49_analysis["supported_windows_10_9_9_not_all_enabled"]),
+            "token49_new_LOAD_conflicts_blocked_not_contributing": bool(token49_analysis["new_LOAD_accepted_but_conflicts_blocked_not_contributing"]),
+            "token49_sha48_matches_D": bool(token49_analysis["sha48_matches_D_9_9_2_22_62_0_22_62_0"]),
             "no_history_stitching_with_widechar": True,
             "no_native_call": True,
         },
@@ -2885,11 +3143,11 @@ def main():
         "internal_products": "fixed/continuous actual archived finite chains; US1 actual archived joint rule formation.",
         "external_physical_sources": "widechar external token (actual archived single call); E5 gate/TTL from separate D04 v0.3 lineage (README verified elsewhere); not UH2 natural evidence.",
         "constructed_mathematical_variants": "3x2 relation-stage conditional grid, odd-arg/even variants, and endpoint/restore patches are pure mathematical variants, not actual archived commits or native runs.",
-        "audit_basis": "D AUD-681-686 endpoint 69-word scan, nine-suffix family invariance, SHA48 gate ROM evaluation (11x3889 ops), strengthened ABSENT closure scope, and widechar input-ROM prefix counterfactual derived here with SHA256 bindings; no native transition, new budget, or frozen change.",
+        "audit_basis": "D AUD-687-692 8-token x3-actor input ROM evaluation, token49 full counterfactual witness with SHA48, paired history normalization, conflict/union/credit attribution and future organization check derived here with SHA256 bindings; no native transition, new budget, or frozen change.",
     }
 
     result = {
-        "schema": "u1r-uh2-existing-product-enabling-analysis-v10-aud681-686",
+        "schema": "u1r-uh2-existing-product-enabling-analysis-v11-aud687-692",
         "zero_machine_transitions": True,
         "sources": {k: {"path": v, "sha256": sha(ROOT / v)} for k, v in FILES.items()},
         "implementation_module_sources": implementation_module_sources,
@@ -2937,7 +3195,8 @@ def main():
             "Same ordinary content roles: all 81 ternary 4-cell words supply ternary conflict-table entries; 63 supported instruction words not necessarily enabled; 18 unsupported instruction words (op7/op8 9 each) still have table entries; op7 window [2,1,2,2] is UNSUPPORTED instruction but table index2=2. Constructed zero-delta one-step pure closure probe over actor0 addr0 relation for all 81 local contents in continuous endpoint context: 36 nonempty new target/value pair (targets 4/2/1 outside baseline11/12), 4 nonempty existing target/value pair, 9 empty-write ALLOC offered never eligible, 14 supported no relation (9 SEAL,5 even WRITE), 18 unsupported table-only; 6 of 40 nonempty offers same-value; one gate event [0,78,0,0] on [2,1,0,2] same-value no material change (internal fixed physics, not external token, not endogenous relation content). op7 single-cell 8: 2 form nonempty new reader+pair ([0,9]2→0 READ [0,1,2,2], [0,10]1→0 LOAD [2,0,2,2], same read coordinates/R0 field4 1→2/write map, read values differ at fields9/10), 1 SEAL [1,1,2,2] guard fails no relation, 5 unsupported table-only. Local probes constructed structural possibilities, not archived reachable/endogenous formation; Q checked directly with st.legal, COMMIT status alone not used.",
             "Prefix reachability invariant: continuous endpoint offered relations write only fields11/12; addr0 window prefix (2,1) decodes op7 UNSUPPORTED and supported instruction requires changing field9 or10; under unchanged physical phases and same offered relations, relation-only steps preserve prefix(2,1), so addr0 instruction cannot form via relation-only steps in this invariant domain (one fixed pure step preserves prefix). External input (widechar), internal fixed GATE (same-value event observed no prefix change), or newly formed relation could break invariant; not a global obstruction; provenance separated; no native run.",
             "Endpoint 69-word scan: 66 unsupported op7 + 3 WRITE at addr48 (306 fields). Nine suffix variants (x,y at fields11/12) all derive same three WRITE loci and write maps (12=1,12=2,11=2) regardless old target read values; all9x8=72 eligibility subsets compose only targets11/12, zero prefix/family violations; credit rejection writes none. SHA48 gate ROM 11 evaluations x3889 ops=42779: actor0 trigger/k/v sequence matches expected, actors1/2 [8,77,1]; only suffix02 fires writing material index78 old0 new0 (no material change). Strengthened closure under ABSENT, before TTL release, fixed other fields preserves family through INPUT/AGE/GATE/relation projection; tick/cursor/history/credit not claimed invariant; actual tape one remaining token, extended ABSENT hypothetical not authorized; no proof non-ABSENT/post-TTL.",
-            "Widechar prefix-breaking reachability via actual frozen input ROM on actual continuous endpoint state with actual endpoint history (no widechar history stitching): archived tokens65(ASCII A)/26126(unicode ming) do NOT break prefix(2,1) in this endpoint context; they change suffix/other content, form new offered relations and activated/committed new material output paths; baseline ABSENT forms no new relation and clears product with no changed writes. New offered relation distinguished from activated/committed productive path; archived tokens do not prove other tokens cannot break prefix; no native call.",
+            "Widechar prefix-breaking reachability via actual frozen input ROM on actual continuous endpoint state with actual endpoint history (no widechar history stitching): 8 tokens x3 actors=24 input ROM evaluations match D words/changed trits; four prefix-breaking tokens [0,49,66,20013]; token65/26126 do not break prefix but change suffix/other content, form new offered relations and activated/committed new material output paths (token65 material2+control1, token26126 material4); new offered loci include empty-write ALLOC/SEAL; commit does not prove newly formed relation committed; baseline ABSENT forms no new relation and clears product with no changed writes. New offered relation distinguished from activated/committed productive path; archived tokens do not prove other tokens cannot break prefix; no native call.",
+            "Token49 full counterfactual witness: input word [2,0,2,2] LOAD arg8; SHA48 all3 [9,9,2],[22,62,0],[22,62,0] no gate; supported windows per actor 10/9/9, derived relations 7/9/9; LOAD reads P0=3 field12=2, R0 old1 offers R0=2; actual history word [2,1,2,0] delta10 and12 activate LOAD (paired zero-delta history no eligible; pre-input history delta10 only still 13 eligible); full credit status COMMIT requested/charged47071<=GRANT credit_out6177; LOAD eligible but conflicts on R0 field4 with other writers, blocked keys [0,4],[1,4],[2,4], not participating/contributing; union committed [0,2]=4 control P0, [0,11]=2,[0,12]=2 same-value material; conflict target12 table word [2,0,2,2] index2 result2; resulting word stays [2,0,2,2] LOAD, control P0 3->4, no further step cursor3=tape length; future reader unobserved; no native call/Unicode exhaustion/history stitching.",
             "Widechar external source changes same-call offered relations; across-call dependency replenishment unobserved, not impossible.",
             "GAP13/U10/common Phi OPEN; 9b/10 not passed; no downstream reuse or recursive accumulation proof.",
         ],
@@ -2949,7 +3208,7 @@ def main():
             "No proof of recursive accumulation, universal function criterion, downstream reuse, or future organization from endpoint products15/12; no archived future reader observed; conditional recurrence is constructed, not native/archived; archives not stitched; OCC constraints are bounded witnesses/evidence criteria, not five universal laws.",
             "Endpoint closure is pure phase-aware closure under explicitly fixed tick/cursor/tape/token conditions only; EOF/tick are external stopping conditions, not structural obstruction; empty delta is local quiescence not global absorption; widechar/gate/US1 compared separately.",
             "Local modification probes are constructed zero-delta one-step pure closure states, not archived reachable and not endogenous product formation; instruction/table dual role and structural reader/supply possibilities do not prove endogenous reachability; empty-write ALLOC never eligible; new target/value pair not generally identical to new target coordinate; COMMIT status alone not Q proof.",
-            "Prefix(2,1) invariant is conditional on unchanged physical phases and same offered relations; external input, internal GATE, or newly formed relation could break it; not global obstruction. Strengthened ABSENT closure scope excludes tick/cursor/history/credit invariance and non-ABSENT/post-TTL proof. Widechar archived tokens tested do not break prefix here but do form new offered/productive paths; not proof for other tokens; histories not stitched.",
+            "Prefix(2,1) invariant is conditional on unchanged physical phases and same offered relations; external input, internal GATE, or newly formed relation could break it; not global obstruction. Strengthened ABSENT closure scope excludes tick/cursor/history/credit invariance and non-ABSENT/post-TTL proof. Widechar input ROM: 4 tokens break prefix, 65/26126 do not but form new offered/productive paths; token49 accepted LOAD blocked by R0 conflict; not proof for other tokens/Unicode exhaustion; histories not stitched.",
         ],
     }
     with open(OUT, "w", encoding="utf-8") as f:
@@ -2987,6 +3246,7 @@ def main():
         "nine_suffix_findings": {
             "same_three_write_maps_all_nine": nine_suffix_family["all_nine_same_three_write_loci_and_maps"],
             "subset_prefix_violations": nine_suffix_family["subset_composition_prefix_violations"],
+            "subset_exceptions": nine_suffix_family["subset_composition_exceptions"],
             "gate_only_02_same_value_no_change": gate_rom["only_02_fires_same_value_no_material_change"],
             "gate_trigger_matches": gate_rom["actor0_trigger_k_v_matches_expected"],
         },

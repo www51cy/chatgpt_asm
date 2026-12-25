@@ -2305,30 +2305,60 @@ def main():
         pre_legal = bool(st.legal(tuple(tuple(r) for r in st_probe["rows"]), st_probe["tick"]))
         view = closure_phase_view(st_probe)
         ns, ev = closure_step(st_probe)
-        rels = [normalize_archive_rel(r) for r in as_list(view["relations"])]
+        rels_all = [normalize_archive_rel(r) for r in as_list(view["relations"])]
+        # D AUD-676 counts refer to the actor0 addr0 (window0) relation derived from
+        # the varied 4-cell word under actor0 controls, not the persistent baseline
+        # actor0/1/2 addr48 relations.
+        rels = [r for r in rels_all if r["actor"] == 0 and r["address"] == 0]
         loci = {reader_locus_of(r) for r in rels}
+        nonempty_rels = [r for r in rels if as_list(r.get("writes"))]
+        empty_write_rels = [r for r in rels if not as_list(r.get("writes"))]
+        nonempty_loci = {reader_locus_of(r) for r in nonempty_rels}
+        empty_loci = {reader_locus_of(r) for r in empty_write_rels}
         tv = offered_target_value_set(rels)
-        new_loci = loci - base_ep_loci
+        new_loci_all = loci - base_ep_loci
+        new_loci_nonempty = nonempty_loci - base_ep_loci
+        new_loci_empty = empty_loci - base_ep_loci
         new_tv = tv - base_ep_tv
-        gates = as_list(view["gates"])
-        releases = as_list(view["releases"])
+        base_target_coords = {t for t, _ in base_ep_tv}
+        new_target_coords = {t for t, _ in new_tv if t not in base_target_coords}
+        existing_pair_nonempty = [r for r in nonempty_rels
+                                  if offered_target_value_set([r]) <= base_ep_tv]
+        same_value_offers = []
         phase_rows_after = [[int(x) for x in r] for r in view["pre_rel_rows"]]
+        for r in nonempty_rels:
+            for w in as_list(r.get("writes")):
+                fld = (int(w[0][0]), int(w[0][1])); val = int(w[1])
+                if int(phase_rows_after[fld[0]][fld[1]]) == val:
+                    same_value_offers.append({"actor": r["actor"], "address": r["address"],
+                                              "field": list(fld), "value": val})
+        gates = [list(map(int, e)) for e in as_list(view["gates"])]
+        releases = [list(map(int, e)) for e in as_list(view["releases"])]
         word_after = phase_rows_after[0][9:13]
         phase_gate_changed_content = bool(gates and phase_rows_after != st_probe["rows"])
-        distinct_reader = bool(new_loci)
-        distinct_supply = bool(new_loci and new_tv)
+        decode_after = decode_word(word_after)
+        q_legal_checked = bool(st.legal(tuple(tuple(int(x) for x in r) for r in ev["rows_out"]),
+                                        int(st_probe["tick"])))
+        distinct_reader_nonempty = bool(new_loci_nonempty)
+        distinct_supply_pair = bool(new_loci_nonempty and new_tv)
+        distinct_supply_coord = bool(new_loci_nonempty and new_target_coords)
         if phase_gate_changed_content:
-            cls = "external_gate_phase_changes_content_before_relation"
-        elif distinct_supply:
-            cls = "local_material_content_forms_distinct_reader_and_new_supply_target_structurally"
-        elif distinct_reader:
-            cls = "local_material_content_forms_distinct_reader_existing_targets_structurally"
+            cls = "internal_gate_phase_changes_content_before_relation"
+        elif not rels:
+            if decode_after["kind"] == "UNSUPPORTED":
+                cls = "unsupported_instruction_table_content_only"
+            else:
+                cls = "supported_instruction_no_relation_offered"
+        elif empty_write_rels and not nonempty_rels:
+            cls = "empty_write_ALLOC_or_relation_offered_never_eligible"
+        elif distinct_supply_pair:
+            cls = "nonempty_relation_new_reader_locus_and_new_target_value_pair_structurally"
+        elif distinct_reader_nonempty:
+            cls = "nonempty_relation_new_reader_locus_existing_target_value_pair_structurally"
         elif new_tv:
-            cls = "local_material_content_changes_supply_target_without_new_reader"
-        elif not decode_word(word_after)["kind"] == "UNSUPPORTED":
-            cls = "supported_instruction_no_distinct_new_reader_or_supply"
+            cls = "nonempty_relation_existing_reader_new_target_value_pair_structurally"
         else:
-            cls = "unsupported_instruction_table_content_only"
+            cls = "nonempty_relation_no_distinct_new_reader_or_pair"
         return {
             "word": [int(x) for x in word],
             "decode_before_phase": decode_word([int(x) for x in word]),
@@ -2336,17 +2366,28 @@ def main():
             "phase_gates": gates, "phase_releases": releases,
             "phase_gate_changed_content": phase_gate_changed_content,
             "word_after_phase": word_after,
-            "decode_after_phase": decode_word(word_after),
+            "decode_after_phase": decode_after,
             "phase_relations_count": len(rels),
-            "new_reader_loci_vs_endpoint_offered": [locus_json(l) for l in sorted(new_loci)],
-            "new_offered_target_value_vs_endpoint": sorted([[list(t), v] for t, v in new_tv]),
-            "distinct_reader_formed_structurally": distinct_reader,
-            "distinct_supply_path_formed_structurally": distinct_supply,
+            "addr0_relations": rels,
+            "all_phase_relations_count": len(rels_all),
+            "nonempty_relation_count": len(nonempty_rels),
+            "empty_write_relation_count": len(empty_write_rels),
+            "new_reader_loci_all_relations": [locus_json(l) for l in sorted(new_loci_all)],
+            "new_reader_loci_nonempty_writes": [locus_json(l) for l in sorted(new_loci_nonempty)],
+            "new_reader_loci_empty_write_relations": [locus_json(l) for l in sorted(new_loci_empty)],
+            "new_target_value_pair_vs_endpoint": sorted([[list(t), v] for t, v in new_tv]),
+            "new_target_coordinates_vs_endpoint": [list(t) for t in sorted(new_target_coords)],
+            "existing_target_value_pair_nonempty_count": len(existing_pair_nonempty),
+            "same_value_offers": same_value_offers,
+            "distinct_nonempty_reader_formed_structurally": distinct_reader_nonempty,
+            "distinct_supply_path_target_value_pair_structurally": distinct_supply_pair,
+            "distinct_supply_path_new_target_coordinate_structurally": distinct_supply_coord,
             "closure_probe_status": ev["status"],
             "closure_probe_delta_keys": ev["delta_keys"],
             "closure_probe_committed_writes": ev["committed_writes"],
             "closure_probe_credit_requested": ev["requested_cost"],
-            "closure_probe_q_legal": bool(ev["status"] == "COMMIT"),
+            "closure_probe_q_legal_checked": q_legal_checked,
+            "closure_probe_q_legal_note": "Q checked directly with st.legal on rows_out; COMMIT status alone not used as Q proof",
             "table_index2_result_after_phase": int(word_after[2]),
             "classification": cls,
         }
@@ -2380,9 +2421,24 @@ def main():
         "all_81_words_in_context": {
             "counts_by_classification": probe_counts(all_local_probes),
             "pre_probe_state_legal_count": sum(1 for p in all_local_probes if p["pre_probe_state_legal"]),
+            "phase_gate_event_words": [{"word": p["word"], "phase_gates": p["phase_gates"],
+                                        "phase_gate_changed_content": p["phase_gate_changed_content"]}
+                                       for p in all_local_probes if p["phase_gates"]],
             "phase_gate_changed_content_words": [p["word"] for p in all_local_probes if p["phase_gate_changed_content"]],
-            "distinct_reader_formed_words": [p["word"] for p in all_local_probes if p["distinct_reader_formed_structurally"]],
-            "distinct_supply_path_formed_words": [p["word"] for p in all_local_probes if p["distinct_supply_path_formed_structurally"]],
+            "distinct_nonempty_reader_formed_words": [p["word"] for p in all_local_probes
+                                                      if p["distinct_nonempty_reader_formed_structurally"]],
+            "distinct_supply_pair_formed_words": [p["word"] for p in all_local_probes
+                                                  if p["distinct_supply_path_target_value_pair_structurally"]],
+            "distinct_supply_new_coordinate_formed_words": [p["word"] for p in all_local_probes
+                                                            if p["distinct_supply_path_new_target_coordinate_structurally"]],
+            "all_new_target_coordinates": sorted({tuple(t) for p in all_local_probes
+                                                   for t in p["new_target_coordinates_vs_endpoint"]}),
+            "empty_write_ALLOC_words": [p["word"] for p in all_local_probes
+                                         if p["empty_write_relation_count"] > 0],
+            "supported_no_relation_words": [p["word"] for p in all_local_probes
+                                            if p["phase_relations_count"] == 0
+                                            and p["decode_after_phase"]["kind"] != "UNSUPPORTED"],
+            "same_value_offer_words": [p["word"] for p in all_local_probes if p["same_value_offers"]],
             "unsupported_instruction_words": [p["word"] for p in all_local_probes
                                                if p["decode_after_phase"]["kind"] == "UNSUPPORTED"],
         },
@@ -2391,9 +2447,9 @@ def main():
             "counts_by_classification": probe_counts(op7_single_cell_probes),
             "probes": op7_single_cell_probes,
         },
-        "separation_external_vs_endogenous": {
-            "external_input_source": "widechar archived external tokens change same-call content/offered relations (3/2 vs 0); separate evidence, not in zero-delta probe",
-            "external_gate_source": "phase_gate_changed_content words above are pure closure gate-phase changes; separate external gate formation, not endogenous product formation",
+        "separation_internal_gate_external_input_and_endogenous_content": {
+            "external_input_source": "widechar archived external tokens change same-call content/offered relations (3/2 vs 0); separate external input evidence, not in zero-delta probe",
+            "internal_gate_source": "GATE is internal fixed content-driven physics (same ordinary content as gate input); recorded gate events including [0,78,0,0] on [2,1,0,2] with no material change; distinguish from endogenous relation-produced content, not from machine history generally",
             "external_gate_source_E5": "E5 gate/TTL separate D04 v0.3 lineage README; not stitched",
             "endogenous_product_formation": "actual fixed/US1 P9&P12 reader-word formation and continuous P11 context change have archived call0 product provenance; local zero-delta probes do not establish endogenous reachability",
             "explicit_reachability_boundary": "all local probes are constructed structural modifications with zero initial delta under fixed tick/cursor/tape; only one pure closure step; no claim of reachable endogenous state or native run",
@@ -2401,21 +2457,91 @@ def main():
         "findings": {},
     }
     lmc = local_modification_characterization
+    all81c = lmc["all_81_words_in_context"]
+    no_rel_words = all81c["supported_no_relation_words"]
+    no_rel_kinds = {}
+    for w in no_rel_words:
+        pr = [p for p in all_local_probes if p["word"] == w][0]
+        k = pr["decode_after_phase"]["kind"]
+        no_rel_kinds[k] = no_rel_kinds.get(k, 0) + 1
+    nonempty_count = sum(1 for p in all_local_probes if p["nonempty_relation_count"] > 0)
+    new_pair_count = sum(1 for p in all_local_probes
+                         if p["distinct_supply_path_target_value_pair_structurally"])
+    existing_pair_count = sum(1 for p in all_local_probes
+                              if p["nonempty_relation_count"] > 0
+                              and not p["distinct_supply_path_target_value_pair_structurally"])
+    same_value_words = all81c["same_value_offer_words"]
+    gate_words = all81c["phase_gate_event_words"]
+    gate_same_value_words = [g["word"] for g in gate_words if not g["phase_gate_changed_content"]]
+    read_probe = [p for p in op7_single_cell_probes if p["word"] == [0, 1, 2, 2]][0]
+    load_probe = [p for p in op7_single_cell_probes if p["word"] == [2, 0, 2, 2]][0]
+    def rel_read_dict(rel):
+        return {tuple(map(int, k[0])): int(k[1]) for k in as_list(rel["reads"])}
+    read_rel = read_probe["addr0_relations"][0] if read_probe["addr0_relations"] else None
+    load_rel = load_probe["addr0_relations"][0] if load_probe["addr0_relations"] else None
+    read_rd = rel_read_dict(read_rel) if read_rel else {}
+    load_rd = rel_read_dict(load_rel) if load_rel else {}
+    read_load_same_coords_writes = bool(
+        read_rel and load_rel
+        and read_probe["decode_before_phase"]["op"] == 1
+        and load_probe["decode_before_phase"]["op"] == 6
+        and sorted(read_rd) == sorted(load_rd)
+        and read_rel["writes"] == load_rel["writes"] == [[[0, 4], 2]]
+        and read_rd.get((0, 2)) == 3 and load_rd.get((0, 2)) == 3
+        and read_rd.get((0, 12)) == 2 and load_rd.get((0, 12)) == 2
+        and read_rd.get((0, 4)) == 1 and load_rd.get((0, 4)) == 1)
+    read_load_read_value_diffs = [
+        {"field": list(k), "READ_value": read_rd.get(k), "LOAD_value": load_rd.get(k)}
+        for k in sorted(set(read_rd) | set(load_rd)) if read_rd.get(k) != load_rd.get(k)]
+    seal_probe = [p for p in op7_single_cell_probes if p["word"] == [1, 1, 2, 2]][0]
     lmc["findings"] = {
         "all_81_table_entries_ternary_and_unsupported_instruction_still_table_productive": bool(
             instruction_table_role["all_table_entries_ternary"]
             and instruction_table_role["unsupported_instruction_words_still_have_ternary_table_entries"]),
+        "unsupported_table_entries_valid_not_necessarily_productive": True,
         "op7_window_2_1_2_2_unsupported_instruction_but_table_index2_2": bool(
             op7_example["decode"]["op"] == 7 and not op7_example["instruction_supported"]
             and op7_example["table_entries"][2]["result"] == 2),
         "all_81_local_probe_states_legal": bool(
-            lmc["all_81_words_in_context"]["pre_probe_state_legal_count"] == 81),
+            all81c["pre_probe_state_legal_count"] == 81),
+        "supported_instruction_words_63_not_necessarily_enabled": bool(
+            instruction_table_role["instruction_supported_count"] == 63),
+        "no_relation_words_14": bool(len(no_rel_words) == 14),
+        "no_relation_breakdown_9_SEAL_5_even_WRITE": bool(
+            no_rel_kinds.get("SEAL") == 9 and no_rel_kinds.get("WRITE") == 5 and sum(no_rel_kinds.values()) == 14),
+        "empty_write_ALLOC_words_9_offered_never_eligible": bool(
+            len(all81c["empty_write_ALLOC_words"]) == 9),
+        "nonempty_relation_words_40": bool(nonempty_count == 40),
+        "new_target_value_pair_words_36": bool(new_pair_count == 36),
+        "existing_target_value_pair_words_4": bool(existing_pair_count == 4),
+        "same_value_offer_words_6_of_40": bool(len(same_value_words) == 6),
+        "new_pair_target_coordinate_distinct_verified_here": bool(
+            len(all81c["distinct_supply_new_coordinate_formed_words"]) == 36
+            and all81c["distinct_supply_new_coordinate_formed_words"]
+            == all81c["distinct_supply_pair_formed_words"]),
+        "new_target_value_pair_not_generally_same_as_new_target_coordinate": "recorded separately; equal for this 81-word context only",
+        "new_reader_locus_includes_word_kind_not_functional_identity": True,
+        "gate_event_words_recorded": gate_words,
+        "same_value_gate_event_word_2_1_0_2_no_material_change": bool(
+            any(g["word"] == [2, 1, 0, 2] and g["phase_gates"] == [[0, 78, 0, 0]]
+                and not g["phase_gate_changed_content"] for g in gate_words)),
+        "internal_gate_fixed_physics_separated_from_endogenous_relation_content": bool(
+            len(gate_same_value_words) >= 1 and len(all81c["phase_gate_changed_content_words"]) == 0),
         "local_single_cell_op7_modifications_count_8": bool(len(op7_single_cell_probes) == 8),
-        "some_local_modifications_form_distinct_reader_structurally": bool(
-            len(lmc["all_81_words_in_context"]["distinct_reader_formed_words"]) > 0),
-        "some_local_modifications_form_distinct_supply_path_structurally": bool(
-            len(lmc["all_81_words_in_context"]["distinct_supply_path_formed_words"]) > 0),
-        "external_gate_phase_changes_are_separated_from_endogenous_product_formation": True,
+        "op7_single_cell_breakdown_2_new_pair_1_no_relation_5_unsupported": bool(
+            sum(1 for p in op7_single_cell_probes
+                if p["classification"] == "nonempty_relation_new_reader_locus_and_new_target_value_pair_structurally") == 2
+            and sum(1 for p in op7_single_cell_probes
+                    if p["classification"] == "supported_instruction_no_relation_offered") == 1
+            and sum(1 for p in op7_single_cell_probes
+                    if p["classification"] == "unsupported_instruction_table_content_only") == 5),
+        "op7_READ_1_1_2_2_and_LOAD_2_0_2_2_same_read_coordinates_and_R0_write_but_different_op": bool(read_load_same_coords_writes),
+        "op7_READ_LOAD_read_value_differences": read_load_read_value_diffs,
+        "op7_SEAL_1_1_2_2_guard_fails_no_relation": bool(
+            seal_probe["decode_before_phase"]["kind"] == "SEAL"
+            and seal_probe["phase_relations_count"] == 0),
+        "all_81_probe_q_legal_directly_checked": bool(
+            all(p["closure_probe_q_legal_checked"] for p in all_local_probes)),
         "no_endogenous_reachability_claimed_from_local_probe": True,
     }
     ordinary_content_role_and_local_modification = {
@@ -2423,6 +2549,83 @@ def main():
         "instruction_table_role": instruction_table_role,
         "local_modification_characterization": local_modification_characterization,
         "boundary": "discriminating structural constraint from all81 ternary window contents and one-cell op7 modifications under inherited pure closure; no new native call; local probes constructed, not archived reachable; external input/gate and endogenous product evidence kept separate",
+    }
+
+    # --- AUD-679: prefix reachability invariant under unchanged phases/same offered relations ---
+    cont_endpoint_call1 = as_list(cont["events"]["S_endogenous_cond_chain"]["candidate"])[-1]
+    cont_endpoint_offered = [normalize_archive_rel(r) for r in as_list(cont_endpoint_call1.get("offered"))]
+    cont_write_fields = sorted({tuple(map(int, w[0])) for r in cont_endpoint_offered for w in r["writes"]})
+    prefix_fields = [(0, 9), (0, 10)]
+    current_prefix = [int(base_ep_state["rows"][0][9]), int(base_ep_state["rows"][0][10])]
+    current_prefix_decode = decode_word([int(base_ep_state["rows"][0][9]),
+                                         int(base_ep_state["rows"][0][10]),
+                                         int(base_ep_state["rows"][0][11]),
+                                         int(base_ep_state["rows"][0][12])])
+    prefix_words = [x for x in all_words_info if x["word"][0:2] == current_prefix]
+    supported_requires_prefix_change = bool(
+        all(not x["instruction_supported"] for x in prefix_words)
+        and any(x["instruction_supported"] for x in all_words_info if x["word"][0:2] != current_prefix))
+    disjoint_prefix = bool(not (set(cont_write_fields) & set(prefix_fields)))
+    next_ep_state, next_ep_ev = closure_step(base_ep_state)
+    next_prefix = [int(next_ep_state["rows"][0][9]), int(next_ep_state["rows"][0][10])]
+    next_committed_fields = sorted({tuple(map(int, w["field"])) for w in next_ep_ev["committed_writes"]})
+    same_offered_after_one_step = bool(
+        cont_ec["closure_next_step"]["full_reader_loci_sets_equal"]
+        and cont_ec["closure_next_step"]["offered_target_value_maps_equal"])
+    relation_only_prefix_invariant = bool(
+        disjoint_prefix and same_offered_after_one_step
+        and next_prefix == current_prefix
+        and set(next_committed_fields) <= set(cont_write_fields))
+    gate_words_prefix = [g for g in local_modification_characterization["all_81_words_in_context"]["phase_gate_event_words"]]
+    gate_same_value_prefix = [g for g in gate_words_prefix if not g["phase_gate_changed_content"]]
+    prefix_reachability_invariant = {
+        "source": FILES["continuous8"] + "#S_endogenous_cond_chain.call1 endpoint",
+        "prefix_fields": [list(k) for k in prefix_fields],
+        "current_prefix": current_prefix,
+        "current_window_word": [int(x) for x in base_ep_state["rows"][0][9:13]],
+        "current_prefix_decode": current_prefix_decode,
+        "prefix_2_1_is_op7_unsupported": bool(current_prefix_decode["kind"] == "UNSUPPORTED"
+                                               and current_prefix_decode["op"] == 7),
+        "supported_instruction_requires_prefix_change_from_2_1": supported_requires_prefix_change,
+        "endpoint_offered_relation_write_fields": [list(k) for k in cont_write_fields],
+        "relation_union_writes_only_fields_11_12": bool(cont_write_fields == [(0, 11), (0, 12)]),
+        "write_fields_disjoint_from_prefix_fields": disjoint_prefix,
+        "fixed_step_prefix": next_prefix,
+        "fixed_step_prefix_preserved": bool(next_prefix == current_prefix),
+        "fixed_step_committed_fields": [list(k) for k in next_committed_fields],
+        "same_offered_relations_after_one_step": same_offered_after_one_step,
+        "relation_only_prefix_invariant_holds": relation_only_prefix_invariant,
+        "invariant_statement": "Under unchanged physical phases and same offered relations, any number of relation-only steps writes only fields11/12 and preserves prefix(2,1); op7 requires changing field9 or10 to become supported, so addr0 instruction cannot form by relation-only steps in this invariant domain.",
+        "possible_invariant_breakers": {
+            "external_input": {
+                "evidence": "widechar archived external tokens change same-call content/offered relations (3/2 vs0)",
+                "provenance": "external physical token source; not stitched to continuous endpoint",
+                "could_break_prefix_invariant": True,
+            },
+            "internal_gate_fixed_physics": {
+                "evidence": "same ordinary content is fixed content-driven GATE input; one gate event [0,78,0,0] on [2,1,0,2] was same-value with no material change; actual endpoint gates/releases empty",
+                "provenance": "internal fixed physics, distinct from endogenous relation-produced content and from external token input",
+                "observed_prefix_change_in_current_evidence": False,
+                "could_break_prefix_invariant_if_material_changed": True,
+            },
+            "newly_formed_relation": {
+                "evidence": "current offered relations write only fields11/12; no offered relation writes fields9/10; same offered relations preserved after one pure step",
+                "provenance": "relation-derived endogenous content",
+                "relation_only_path_within_current_offered_set": False,
+                "could_break_if_prefix_already_changed_or_other_relation_formed": True,
+            },
+        },
+        "no_global_obstruction_claimed": True,
+        "scope_note": "Invariant is conditional on unchanged physical phases and same offered relations; external input, internal GATE, or newly formed relation could break it; not a global obstruction and no native run authorized.",
+    }
+    prefix_reachability_invariant["findings"] = {
+        "relation_only_prefix_invariant_holds": relation_only_prefix_invariant,
+        "fixed_step_prefix_preserved": bool(next_prefix == current_prefix),
+        "external_input_gate_new_relation_separated_as_possible_breakers": bool(
+            prefix_reachability_invariant["possible_invariant_breakers"]["external_input"]["could_break_prefix_invariant"]
+            and prefix_reachability_invariant["possible_invariant_breakers"]["internal_gate_fixed_physics"]["could_break_prefix_invariant_if_material_changed"]
+            and prefix_reachability_invariant["possible_invariant_breakers"]["newly_formed_relation"]["could_break_if_prefix_already_changed_or_other_relation_formed"]),
+        "no_global_obstruction": True,
     }
 
     local_exhaustion = {
@@ -2437,11 +2640,11 @@ def main():
         "internal_products": "fixed/continuous actual archived finite chains; US1 actual archived joint rule formation.",
         "external_physical_sources": "widechar external token (actual archived single call); E5 gate/TTL from separate D04 v0.3 lineage (README verified elsewhere); not UH2 natural evidence.",
         "constructed_mathematical_variants": "3x2 relation-stage conditional grid, odd-arg/even variants, and endpoint/restore patches are pure mathematical variants, not actual archived commits or native runs.",
-        "audit_basis": "D AUD-669-674 endpoint effective-support vs direct-supply distinction, full reader/target/value maps, pre_rel write comparison, external stopping conditions, and instruction/table plus local-modification structural constraints derived here with SHA256 bindings; no native transition, new budget, or frozen change.",
+        "audit_basis": "D AUD-675-680 addr0 relation local enumeration counts, empty-write ALLOC/no-relation separation, same-value gate event and READ/LOAD comparison, prefix(2,1) reachability invariant with provenance breakers derived here with SHA256 bindings; no native transition, new budget, or frozen change.",
     }
 
     result = {
-        "schema": "u1r-uh2-existing-product-enabling-analysis-v8-aud669-674",
+        "schema": "u1r-uh2-existing-product-enabling-analysis-v9-aud675-680",
         "zero_machine_transitions": True,
         "sources": {k: {"path": v, "sha256": sha(ROOT / v)} for k, v in FILES.items()},
         "implementation_module_sources": implementation_module_sources,
@@ -2465,6 +2668,7 @@ def main():
         "organization_to_organization_causal_dependency": organization_dependency,
         "endpoint_phase_aware_closure": endpoint_closure,
         "ordinary_content_role_and_local_modification": ordinary_content_role_and_local_modification,
+        "prefix_reachability_invariant": prefix_reachability_invariant,
         "causal_dependency_model_synthesis": causal_dependency_model,
         "local_exhaustion_comparison": local_exhaustion,
         "evidence_separation": sources_note,
@@ -2482,7 +2686,8 @@ def main():
             "Organization-to-organization dependency: fixed/US1 call0 products fields9,12 change addr0 window word [2,2,0,0] op8 unsupported -> [0,2,0,1] op2 WRITE arg1 parity1, with link/phase/value continuity expected word matching actual; continuous call0 product field11 changes existing window word [2,1,0,0] -> [2,1,2,0] (both op7 unsupported), observed call1 target12 commit 0->2 (counterfactual prior word lookup 0 is not observed output), activation changed, no new locus/target/value.",
             "Predicate separation corrected: fixed/US1 exact call1 word requires both P9 and P12; formed-reader activation is D9 OR D12 in both US1 and UH2; support sets of other relations differ and US1/UH2 are not identical transition law (UH2 counts empty0/{9}3/{12}3/both3; US1 reads∩delta empty0/{9}2/{12}2/both3); new reader active and target15 supplied under each nonempty subset. Continuous exact output2 requires delta11 and selected value2; context output observed without new reader/target; no universal laws claimed (OCC-C1/C3 bounded witnesses, C4 evidence criterion with same-value history-clear example, C5 evidence boundary). US1 controls: both word [0,2,0,1] new actor0 addr0 and target15; onlyB [0,2,0,0]; onlyC [2,2,0,1]; new reader/actual change only both. No archived future reader in same event; conditional recurrence adds no new reader; absence not impossibility and archives not stitched.",
             "Endpoint phase-aware frozen pure closure under explicitly fixed input/physical conditions (tick2,cursor2,tape length3 all ABSENT): fixed product15 is old-target effective support (R0 field4 supplies value2), not direct supply; continuous product12 is target-window support while selected table value is field11, not product12; both next steps COMMIT same-value writes vs pre_rel, clear product delta, post-step delta empty; full reader locus and offered target/value maps equal endpoint, no new supply path proven; one remaining token implies at most one step regardless organization, then EOF/tick bound external stopping conditions (not structural obstruction); empty delta is local quiescence under unchanged physical phases, not global absorption; widechar/E5/US1 separate.",
-            "Same ordinary content roles: all 81 ternary 4-cell words supply ternary conflict-table entries; 18 unsupported instruction words (op7/op8 9 each) still have table entries; op7 window [2,1,2,2] is UNSUPPORTED instruction but table index2=2. Constructed zero-delta one-step pure closure probe over 81 local contents in continuous endpoint context: 36 form distinct reader+new supply target structurally, 13 distinct reader existing targets, 14 supported instruction no distinct new reader/supply, 18 unsupported table-only; no gate-phase content changes in this context; op7 single-cell 8 modifications: 2 form distinct reader+new supply target structurally ([0,9]2→0 READ, [0,10]1→0 LOAD), 1 supported no distinct, 5 unsupported table-only. Local probes are constructed structural possibilities, not archived reachable/endogenous formation; external input/gate and endogenous product evidence separated.",
+            "Same ordinary content roles: all 81 ternary 4-cell words supply ternary conflict-table entries; 63 supported instruction words not necessarily enabled; 18 unsupported instruction words (op7/op8 9 each) still have table entries; op7 window [2,1,2,2] is UNSUPPORTED instruction but table index2=2. Constructed zero-delta one-step pure closure probe over actor0 addr0 relation for all 81 local contents in continuous endpoint context: 36 nonempty new target/value pair (targets 4/2/1 outside baseline11/12), 4 nonempty existing target/value pair, 9 empty-write ALLOC offered never eligible, 14 supported no relation (9 SEAL,5 even WRITE), 18 unsupported table-only; 6 of 40 nonempty offers same-value; one gate event [0,78,0,0] on [2,1,0,2] same-value no material change (internal fixed physics, not external token, not endogenous relation content). op7 single-cell 8: 2 form nonempty new reader+pair ([0,9]2→0 READ [0,1,2,2], [0,10]1→0 LOAD [2,0,2,2], same read coordinates/R0 field4 1→2/write map, read values differ at fields9/10), 1 SEAL [1,1,2,2] guard fails no relation, 5 unsupported table-only. Local probes constructed structural possibilities, not archived reachable/endogenous formation; Q checked directly with st.legal, COMMIT status alone not used.",
+            "Prefix reachability invariant: continuous endpoint offered relations write only fields11/12; addr0 window prefix (2,1) decodes op7 UNSUPPORTED and supported instruction requires changing field9 or10; under unchanged physical phases and same offered relations, relation-only steps preserve prefix(2,1), so addr0 instruction cannot form via relation-only steps in this invariant domain (one fixed pure step preserves prefix). External input (widechar), internal fixed GATE (same-value event observed no prefix change), or newly formed relation could break invariant; not a global obstruction; provenance separated; no native run.",
             "Widechar external source changes same-call offered relations; across-call dependency replenishment unobserved, not impossible.",
             "GAP13/U10/common Phi OPEN; 9b/10 not passed; no downstream reuse or recursive accumulation proof.",
         ],
@@ -2493,7 +2698,8 @@ def main():
             "Conditional recurrence beyond archived stage1 requires new authorized physical/native calls (not extra credit under native per-tick rule); it is not archived or authorized and is not preinstalled recurrence; physical phases may differ.",
             "No proof of recursive accumulation, universal function criterion, downstream reuse, or future organization from endpoint products15/12; no archived future reader observed; conditional recurrence is constructed, not native/archived; archives not stitched; OCC constraints are bounded witnesses/evidence criteria, not five universal laws.",
             "Endpoint closure is pure phase-aware closure under explicitly fixed tick/cursor/tape/token conditions only; EOF/tick are external stopping conditions, not structural obstruction; empty delta is local quiescence not global absorption; widechar/gate/US1 compared separately.",
-            "Local modification probes are constructed zero-delta one-step pure closure states, not archived reachable and not endogenous product formation; instruction/table dual role and structural reader/supply possibilities do not prove endogenous reachability.",
+            "Local modification probes are constructed zero-delta one-step pure closure states, not archived reachable and not endogenous product formation; instruction/table dual role and structural reader/supply possibilities do not prove endogenous reachability; empty-write ALLOC never eligible; new target/value pair not generally identical to new target coordinate; COMMIT status alone not Q proof.",
+            "Prefix(2,1) invariant is conditional on unchanged physical phases and same offered relations; external input, internal GATE, or newly formed relation could break it; not global obstruction.",
         ],
     }
     with open(OUT, "w", encoding="utf-8") as f:
@@ -2525,6 +2731,8 @@ def main():
         "endpoint_closure_findings": endpoint_closure["findings"],
         "local_modification_counts": local_modification_characterization["all_81_words_in_context"]["counts_by_classification"],
         "local_modification_findings": local_modification_characterization["findings"],
+        "prefix_reachability_findings": prefix_reachability_invariant["findings"],
+        "prefix_write_fields": prefix_reachability_invariant["endpoint_offered_relation_write_fields"],
         "organization_predicate_separation": {
             k: organization_dependency["predicate_separation"][k]
             for k in ("fixed_NEW_reader_relation_requires_D9_or_D12_for_activation",

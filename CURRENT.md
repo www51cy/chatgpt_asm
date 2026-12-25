@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-25 A · Q-GAP13-5 AUD-621—626 odd-arg保持类定理与阶段/费用修正（零转移）。** [裁决](decisions/A_UH2_AUD621_626_ODD_ARG_PRESERVATION_AND_STAGE_FIXES.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/RELATION_STAGE_CONGRUENCE_AUDIT.md) · [WRITE等价v4](science/Q-GAP13-5_UH2_CONTINUOUS/write_word_behavior_equivalence.json) · [有限闭包v6](science/Q-GAP13-5_UH2_CONTINUOUS/bounded_finite_closure.json) · [MAP](PROJECT_MAP.md)。接受621-626；修full_relation_stage信用顺序(raw/comp reject先于commit)、pre-step token、补unified_basis_v1/combination_v1/resources哈希、schema v3。既有闭包四odd args(1,3,5,7)variant：delta键{9,12}/{9,11}/{9,11,12}/{9,11,12}，next args1,4,4,7，changes committed writes1,2,2,1；arg1/arg7 next offered true，arg3/arg5 next arg4 child CHILD=0 offered false，next-stage actor0 offered/history/cleared记录；条件定理最后trit覆写1保持self iff中trit偶，任意覆写parity不可能不变，组织依赖非新guard/target，availability≠activation。无新运行预算网格；不建候选不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。
+
+
 **2026-12-25 A · Q-GAP13-5 AUD-615—620独立delta/完整关系阶段比较与下一上下文类判别（零转移）。** [裁决](decisions/A_UH2_AUD615_620_INDEPENDENT_DELTA_AND_NEXT_CONTEXT_CLASS.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/NATIVE_READER_PROJECTION_AUDIT.md) · [WRITE等价v3](science/Q-GAP13-5_UH2_CONTINUOUS/write_word_behavior_equivalence.json) · [MAP](PROJECT_MAP.md)。接受615-620；归档context独立delta(base键9,12/variant键9,11同数量不同键)，分别有效交集激活6/6；reader variant R0=1同值激活非生产证明/来源补SHA。full relation-stage：baseline匹配归档，variant同eligible3/status/compare45/comp0/charged40709/写，但cleared base{9,12}/var{9,11}、rows/history不同；patch后baseline word[0,2,0,1] arg1仍offer WRITE，variant word[0,2,1,1] arg4 child CHILD=0无offer；投影现值相等不保前向同余，不要求精确材料相等作为功能身份。无新运行预算网格；不建候选不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。
 
 

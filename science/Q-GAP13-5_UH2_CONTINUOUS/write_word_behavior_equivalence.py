@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = Path(__file__).resolve().parent / "write_word_behavior_equivalence.json"
-M, BORN, C = 9, 101, 3
+M, BORN, C, GRANT = 9, 101, 3, 53248
 
 def as_list(x):
     return [] if x is None else (x if isinstance(x, list) else [x])
@@ -260,7 +260,8 @@ def main():
     profile_arch = arch_c1["image"]["world"]["base"]["profile"]
     active_arch = tuple(j for j in range(C) if Xarch_base[j][st.S] in (2, 3))
     occ_arch = tuple(j for j in range(C) if Xarch_base[j][st.S])
-    token_arch = int(arch_c1["image"]["world"]["base"]["tape"][arch_c1["image"]["world"]["base"]["cursor"]]) if arch_c1["image"]["world"]["base"]["cursor"] < len(arch_c1["image"]["world"]["base"]["tape"]) else st.ABSENT
+    # Pre-step token from archived call event (not successor cursor).
+    token_arch = int(arch_c1["token"])
     windows_arch = range(48 if profile_arch == "compat" else 0, 92, 4)
     def full_relation_stage(X, rels, delta):
         support = []
@@ -273,17 +274,39 @@ def main():
                 eligible.append(r)
         compare = sum(1 + len(eff_rel(r)) for r in rels)
         base_cost = resources.work_cost(active_arch, occ_arch, token_arch, windows_arch)
-        (_, nonmat, nontern, invalid, rejected, participating, pvalues, mconf,
-         lookups, compcost) = ub._prepare_composition(X, eligible)
-        requested = base_cost + 612 + compare + 276 + compcost
-        charged = requested
-        (rows_out, attempted, committed, composed_a, composed_c, lookups2,
-         cwrites, realization, status) = ub._compose_ub1(
-            X, participating, pvalues, mconf, tuple(lookups), tick_arch)
-        cleared = set()
-        if status == "COMMIT":
-            for r in committed:
-                cleared |= eff_rel(r) & set(delta)
+        raw = base_cost + 612 + compare + 276
+        if base_cost + 612 + 276 > GRANT:
+            raise ValueError("envelope")
+        committed = []
+        composed_c = []
+        cwrites = []
+        nonmat, nontern, invalid = (), (), ()
+        if raw > GRANT:
+            status = "CREDIT_REJECT"
+            requested = raw
+            charged = base_cost + 612 + 276
+            rows_out = X
+            compcost = 0
+            cleared = set()
+        else:
+            (_, nonmat, nontern, invalid, rejected, participating, pvalues, mconf,
+             lookups, compcost) = ub._prepare_composition(X, eligible)
+            requested = raw + compcost
+            if requested > GRANT:
+                status = "CREDIT_REJECT"
+                charged = base_cost + 612 + 276
+                rows_out = X
+                cleared = set()
+                compcost = 0
+            else:
+                charged = requested
+                (rows_out, attempted, committed, composed_a, composed_c, lookups2,
+                 cwrites, realization, status) = ub._compose_ub1(
+                    X, participating, pvalues, mconf, tuple(lookups), tick_arch)
+                cleared = set()
+                if status == "COMMIT":
+                    for r in committed:
+                        cleared |= eff_rel(r) & set(delta)
         h_new, retained = clr._latent_history(
             tuple(tuple(r) for r in hist_arch), X, delta, frozenset(cleared))
         return {
@@ -294,6 +317,9 @@ def main():
             "history_out": [list(r) for r in h_new],
             "committed_writes": [{"field": list(k), "value": int(v)} for k, v in cwrites],
             "composed_conflicts": list(composed_c), "blocked_keys": [list(k) for k in sorted(set(nonmat) | set(nontern) | set(invalid))],
+            "requested_cost": int(requested), "raw_cost": int(raw),
+            "compare_charged": raw <= GRANT and requested <= GRANT if raw > GRANT else True,
+            "credit_reject_branch": ("raw_reject" if raw > GRANT else ("composition_reject" if requested > GRANT else None)),
         }
     full_base = full_relation_stage(Xarch_base, rels_base, delta_base_arch)
     full_var = full_relation_stage(Xarch_var, rels_var, delta_var_arch)
@@ -342,8 +368,8 @@ def main():
             {"base": a, "variant": b} for a, b in zip(sum_base, sum_var) if a != b
         ][:4],
         "full_relation_stage_comparison": {
-            "baseline": {k: full_base[k] for k in ["status", "eligible_count", "compare_cost", "composition_cost", "charged_cost", "cleared", "retained", "committed_writes", "composed_conflicts", "blocked_keys"]},
-            "variant": {k: full_var[k] for k in ["status", "eligible_count", "compare_cost", "composition_cost", "charged_cost", "cleared", "retained", "committed_writes", "composed_conflicts", "blocked_keys"]},
+            "baseline": {k: full_base[k] for k in ["status", "eligible_count", "compare_cost", "composition_cost", "charged_cost", "requested_cost", "raw_cost", "credit_reject_branch", "cleared", "retained", "committed_writes", "composed_conflicts", "blocked_keys"]},
+            "variant": {k: full_var[k] for k in ["status", "eligible_count", "compare_cost", "composition_cost", "charged_cost", "requested_cost", "raw_cost", "credit_reject_branch", "cleared", "retained", "committed_writes", "composed_conflicts", "blocked_keys"]},
             "rows_out_equal": full_base["rows_out"] == full_var["rows_out"],
             "history_out_equal": full_base["history_out"] == full_var["history_out"],
             "same_cost_status": (full_base["status"] == full_var["status"] == "COMMIT"
@@ -357,12 +383,15 @@ def main():
     }
 
     result = {
-        "schema": "u1r-uh2-write-word-behavior-equivalence-v2-aud609-613",
+        "schema": "u1r-uh2-write-word-behavior-equivalence-v3-aud621-625",
         "zero_machine_transitions": True,
         "sources": {"physics.py": sha(ROOT / "bases/U1-R/src/u1r/physics.py"),
                     "relations.py": sha(ROOT / "bases/U1-R/src/u1r/relations.py"),
                     "state.py": sha(ROOT / "bases/U1-R/src/u1r/state.py"),
                     "observe.py": sha(ROOT / "bases/U1-R/src/u1r/observe.py"),
+                    "unified_basis_v1.py": sha(ROOT / "bases/U1-R/src/u1r/unified_basis_v1.py"),
+                    "combination_v1.py": sha(ROOT / "bases/U1-R/src/u1r/combination_v1.py"),
+                    "resources.py": sha(ROOT / "bases/U1-R/src/u1r/resources.py"),
                     "fixed8_result": sha(ROOT / "artifacts/U1_R_UNIFIED/unified_history_v2/validation_8_result.json")},
         "conditional_local_theorem": {
             "scope": "Fixed actor/address and other snapshot fields; same legal state; native derive op2 WRITE.",

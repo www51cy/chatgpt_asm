@@ -543,8 +543,96 @@ def main():
         "note": "Iterative branch now updates ledger_cleared after COMMIT like native branch; fixed endpoint sole delta (0,15) cleared in both.",
     }
 
+    # AUD-623/624/625: four odd-arg archived snapshot variants, full bounded closure and next-stage.
+    fixed_res = json.loads((ROOT / RESULTS["fixed"]).read_text(encoding="utf-8"))
+    arch_c1 = as_list(fixed_res["events"]["S_uh2_rule_chain"]["candidate"])[1]
+    X_arch = tuple(tuple(int(x) for x in r) for r in arch_c1["pre_rel"])
+    hist_arch = arch_c1["history_before"]
+    pre_state = {
+        "rows": X_arch,
+        "history": tuple(tuple(int(x) for x in r) for r in hist_arch),
+        "tick": int(arch_c1["image"]["world"]["base"]["tick"]) - 1,
+        "tape": tuple(int(x) for x in arch_c1["image"]["world"]["base"]["tape"]),
+        "cursor": int(arch_c1["image"]["world"]["base"]["cursor"]) - 1,
+        "credit": GRANT,
+        "profile": arch_c1["image"]["world"]["base"]["profile"],
+    }
+    ns_base, ev_base_arch = closure_step(pre_state)
+    assert ev_base_arch["status"] == "COMMIT" and ev_base_arch["charged_cost"] == int(arch_c1["charged_cost"])
+    assert ev_base_arch["rows_out"] == [list(r) for r in arch_c1["image"]["world"]["base"]["rows"]]
+    assert ev_base_arch["history_out"] == [list(r) for r in arch_c1["history_after"]]
+    odd_variants = []
+    for w2, w3 in [(0, 1), (1, 0), (1, 2), (2, 1)]:
+        word = [0, 2, w2, w3]
+        rows_var = [list(r) for r in X_arch]
+        rows_var[0][M:M + 4] = word
+        st_var = {
+            "rows": tuple(tuple(r) for r in rows_var),
+            "history": pre_state["history"],
+            "tick": pre_state["tick"], "tape": pre_state["tape"],
+            "cursor": pre_state["cursor"], "credit": pre_state["credit"],
+            "profile": pre_state["profile"],
+        }
+        ns_var, ev_var = closure_step(st_var, rejection_semantics="native_one_pass")
+        next_word = [int(v) for v in ns_var["rows"][0][M:M + 4]]
+        next_arg = 3 * next_word[2] + next_word[3]
+        next_active = tuple(j for j in range(C) if ns_var["rows"][j][S] in (2, 3))
+        next_occ = tuple(j for j in range(C) if ns_var["rows"][j][S])
+        next_rel0 = relmod.derive(ns_var["rows"], 0, 0, ns_var["tick"], next_occ, next_active)
+        # Full next-stage model step via existing bounded closure (zero native transitions).
+        ns2_var, ev2_var = closure_step(ns_var, rejection_semantics="native_one_pass")
+        next_stage_actor0_offered = any(int(r[0]) == 0 and int(r[1]) == 0
+                                        for r in ev2_var["support"])
+        odd_variants.append({
+            "initial_odd_arg": 3 * w2 + w3,
+            "initial_word": word,
+            "delta_keys": ev_var["delta_keys"],
+            "status": ev_var["status"],
+            "eligible_count": sum(1 for x in ev_var["support"] if x[3]),
+            "compare_cost": ev_var["compare_cost"],
+            "composition_cost": ev_var["composition_cost"],
+            "charged_cost": ev_var["charged_cost"],
+            "cleared": ev_var["cleared"],
+            "history_out_field9_12": [int(v) for v in ns_var["history"][0][M:M + 4]],
+            "committed_writes": ev_var["committed_writes"],
+            "next_word": next_word,
+            "next_arg": next_arg,
+            "next_parity_class": "self" if next_arg % 2 == 1 else "child",
+            "next_derive_offered": next_rel0 is not None,
+            "next_stage_actor0_addr0_offered": next_stage_actor0_offered,
+            "next_stage_event": {"status": ev2_var["status"],
+                                 "eligible_count": sum(1 for x in ev2_var["support"] if x[3]),
+                                 "committed_writes": ev2_var["committed_writes"],
+                                 "cleared": ev2_var["cleared"]},
+            "word_changes_after_patch": sum(1 for a, b in zip(X_arch[0][M:M + 4], next_word) if a != b),
+            "changed_committed_writes_count": sum(
+                1 for w in ev_var["committed_writes"]
+                if int(rows_var[w["field"][0]][w["field"][1]]) != int(w["value"])),
+        })
+    assert [x["initial_odd_arg"] for x in odd_variants] == [1, 3, 5, 7]
+    assert [x["next_arg"] for x in odd_variants] == [1, 4, 4, 7]
+    assert [x["next_derive_offered"] for x in odd_variants] == [True, False, False, True]
+    assert [x["delta_keys"] for x in odd_variants] == [
+        [[0, 9], [0, 12]], [[0, 9], [0, 11]],
+        [[0, 9], [0, 11], [0, 12]], [[0, 9], [0, 11], [0, 12]]]
+    assert [x["changed_committed_writes_count"] for x in odd_variants] == [1, 2, 2, 1]
+    # Conditional preservation theorem: overwrite last trit with 1 preserves self iff middle trit even.
+    preservation_theorem = []
+    for w2, w3 in [(0, 1), (1, 0), (1, 2), (2, 1)]:
+        arg0 = 3 * w2 + w3
+        arg1 = 3 * w2 + 1
+        preservation_theorem.append({
+            "initial_odd_arg": arg0, "middle_trit": w2, "last_trit_initial": w3,
+            "overwrite_last_to_1_arg": arg1,
+            "preserves_self_class": (arg1 % 2 == 1),
+            "formula_middle_even": (w2 % 2 == 0),
+            "matches": (arg1 % 2 == 1) == (w2 % 2 == 0),
+        })
+    assert all(x["matches"] for x in preservation_theorem)
+    assert sum(1 for x in preservation_theorem if x["preserves_self_class"]) == 2
+
     result = {
-        "schema": "u1r-uh2-bounded-finite-closure-v4-aud591-596",
+        "schema": "u1r-uh2-bounded-finite-closure-v5-aud621-625",
         "zero_machine_transitions": True,
         "sources": {k: {"path": v, "sha256": sha(ROOT / v)} for k, v in {
             "fixed_prereg": FIXED_PREREG, "continuous_prereg": CONT_PREREG,
@@ -567,6 +655,16 @@ def main():
         "table_domain_conditional_theorem": table_domain_theorem,
         "iterative_clear_regression": iterative_clear_regression,
         "paired_intervention": observable,
+        "odd_arg_archived_variant_full_closure": {
+            "archived_snapshot": "uh2_fixed8 S_uh2_rule_chain call1 pre_rel/history_before",
+            "baseline_matches_archive": True,
+            "variants": odd_variants,
+            "conditional_preservation_theorem": preservation_theorem,
+            "statement": "Overwriting last trit with 1 preserves self WRITE class iff middle parameter trit is even (0 or2). For arbitrary overwrites parity cannot remain invariant; fixed overwrite preservation depends on surviving trit. This is organization-dependent preservation, not a new physical guard/target.",
+            "changes_counts_changed_committed_writes": [x["changed_committed_writes_count"] for x in odd_variants],
+            "word_changes_after_patch_counts": [x["word_changes_after_patch"] for x in odd_variants],
+            "positive_arg7_vs_negative_arg3": "Arg7 preserves self class and next actor0 addr0 offered; arg3 loses self class (next arg4 child unavailable, no actor0 addr0 offer) under conditional patch; arg1 also preserves, arg5 loses. No probability/reachability claim; availability not activation; cleared history and physical phases matter.",
+        },
         "native_table_domain_obstruction": {
             "conditional_on": "legal pre_rel snapshot and native derive",
             "proof_summary": "S2/3 material is entirely ternary by state.legal; S1 material can only be targeted by a unique owner WRITE with same-snapshot P0/R0 (no distinct material values); S0 material only all-allocated free material HOLE (no distinct values); HALT material writes are actor S2. Other opcodes do not write material. Therefore every native distinct-value material conflict is on S2/3 whose table is ternary; arbitrary eligible subsets preserve this property.",

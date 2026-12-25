@@ -26,3 +26,9 @@
 
 - 接受AUD-615—620；完成独立delta、full relation-stage commit/history/cost比较与下一上下文类判别；不建UH-3/新候选源码、不申请或消耗预算、不重跑、不改冻结/旧入口/GRANT/旧证据；GAP-13/U10/共同Φ OPEN；MAP无节点边变化，9b/10未通过。
 - 下一步（零转移）：可在归档快照/合法构造上下文上用完整闭包比较更多word/reader/投影等价类，明确forward congruence条件或有界障碍；不重复孤立词普查、不自动运行；任何实际候选/实验须新预注册+独立D准入+用户明确授权。
+
+
+## 更正（AUD-621—626，2026-12-25）
+
+- full_relation_stage修信用顺序/pre-step token/源哈希/schema；base39776推得非独立。
+- 四odd args delta/next args/changes1,2,2,1；arg7正例next offer vs arg3负例无offer；条件定理最后trit覆写1保持self iff中trit偶。详见 [AUD-621—626](A_UH2_AUD621_626_ODD_ARG_PRESERVATION_AND_STAGE_FIXES.md)。

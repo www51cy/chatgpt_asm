@@ -302,6 +302,470 @@
   "consequence": "Secondary HOLE table exception cannot occur in native legal snapshots; one-pass and iterative blocked-writer sets coincide for this reason (nonmaterial/nonternary contribution conflicts cannot be newly created by removal; table valid). This does not establish full variant equivalence; prior HOLE fixture is impossible in native domain, not just unobserved; abstract 81/192 count is not native frequency/design requirement.",
   "proof_summary": "S2/3 material is entirely ternary by state.legal; S1 material can only be targeted by a unique owner WRITE with same-snapshot P0/R0 (no distinct material values); S0 material only all-allocated free material HOLE (no distinct values); HALT material writes are actor S2. Other opcodes do not write material. Therefore every native distinct-value material conflict is on S2/3 whose table is ternary; arbitrary eligible subsets preserve this property."
  },
+ "odd_arg_archived_variant_full_closure": {
+  "archived_snapshot": "uh2_fixed8 S_uh2_rule_chain call1 pre_rel/history_before",
+  "baseline_matches_archive": true,
+  "changes_counts_changed_committed_writes": [
+   1,
+   2,
+   2,
+   1
+  ],
+  "conditional_preservation_theorem": [
+   {
+    "formula_middle_even": true,
+    "initial_odd_arg": 1,
+    "last_trit_initial": 1,
+    "matches": true,
+    "middle_trit": 0,
+    "overwrite_last_to_1_arg": 1,
+    "preserves_self_class": true
+   },
+   {
+    "formula_middle_even": false,
+    "initial_odd_arg": 3,
+    "last_trit_initial": 0,
+    "matches": true,
+    "middle_trit": 1,
+    "overwrite_last_to_1_arg": 4,
+    "preserves_self_class": false
+   },
+   {
+    "formula_middle_even": false,
+    "initial_odd_arg": 5,
+    "last_trit_initial": 2,
+    "matches": true,
+    "middle_trit": 1,
+    "overwrite_last_to_1_arg": 4,
+    "preserves_self_class": false
+   },
+   {
+    "formula_middle_even": true,
+    "initial_odd_arg": 7,
+    "last_trit_initial": 1,
+    "matches": true,
+    "middle_trit": 2,
+    "overwrite_last_to_1_arg": 7,
+    "preserves_self_class": true
+   }
+  ],
+  "positive_arg7_vs_negative_arg3": "Arg7 preserves self class and next actor0 addr0 offered; arg3 loses self class (next arg4 child unavailable, no actor0 addr0 offer) under conditional patch; arg1 also preserves, arg5 loses. No probability/reachability claim; availability not activation; cleared history and physical phases matter.",
+  "statement": "Overwriting last trit with 1 preserves self WRITE class iff middle parameter trit is even (0 or2). For arbitrary overwrites parity cannot remain invariant; fixed overwrite preservation depends on surviving trit. This is organization-dependent preservation, not a new physical guard/target.",
+  "variants": [
+   {
+    "changed_committed_writes_count": 1,
+    "charged_cost": 40709,
+    "cleared": [
+     [
+      0,
+      9
+     ],
+     [
+      0,
+      12
+     ]
+    ],
+    "committed_writes": [
+     {
+      "field": [
+       0,
+       9
+      ],
+      "value": 0
+     },
+     {
+      "field": [
+       0,
+       12
+      ],
+      "value": 1
+     },
+     {
+      "field": [
+       0,
+       15
+      ],
+      "value": 2
+     }
+    ],
+    "compare_cost": 45,
+    "composition_cost": 0,
+    "delta_keys": [
+     [
+      0,
+      9
+     ],
+     [
+      0,
+      12
+     ]
+    ],
+    "eligible_count": 3,
+    "history_out_field9_12": [
+     0,
+     2,
+     0,
+     1
+    ],
+    "initial_odd_arg": 1,
+    "initial_word": [
+     0,
+     2,
+     0,
+     1
+    ],
+    "next_arg": 1,
+    "next_derive_offered": true,
+    "next_parity_class": "self",
+    "next_stage_actor0_addr0_offered": true,
+    "next_stage_event": {
+     "cleared": [
+      [
+       0,
+       15
+      ]
+     ],
+     "committed_writes": [
+      {
+       "field": [
+        0,
+        15
+       ],
+       "value": 2
+      }
+     ],
+     "eligible_count": 1,
+     "status": "COMMIT"
+    },
+    "next_word": [
+     0,
+     2,
+     0,
+     1
+    ],
+    "status": "COMMIT",
+    "word_changes_after_patch": 0
+   },
+   {
+    "changed_committed_writes_count": 2,
+    "charged_cost": 40709,
+    "cleared": [
+     [
+      0,
+      9
+     ],
+     [
+      0,
+      11
+     ]
+    ],
+    "committed_writes": [
+     {
+      "field": [
+       0,
+       9
+      ],
+      "value": 0
+     },
+     {
+      "field": [
+       0,
+       12
+      ],
+      "value": 1
+     },
+     {
+      "field": [
+       0,
+       15
+      ],
+      "value": 2
+     }
+    ],
+    "compare_cost": 45,
+    "composition_cost": 0,
+    "delta_keys": [
+     [
+      0,
+      9
+     ],
+     [
+      0,
+      11
+     ]
+    ],
+    "eligible_count": 3,
+    "history_out_field9_12": [
+     0,
+     2,
+     1,
+     0
+    ],
+    "initial_odd_arg": 3,
+    "initial_word": [
+     0,
+     2,
+     1,
+     0
+    ],
+    "next_arg": 4,
+    "next_derive_offered": false,
+    "next_parity_class": "child",
+    "next_stage_actor0_addr0_offered": false,
+    "next_stage_event": {
+     "cleared": [
+      [
+       0,
+       12
+      ]
+     ],
+     "committed_writes": [
+      {
+       "field": [
+        0,
+        9
+       ],
+       "value": 0
+      },
+      {
+       "field": [
+        0,
+        12
+       ],
+       "value": 1
+      }
+     ],
+     "eligible_count": 2,
+     "status": "COMMIT"
+    },
+    "next_word": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "status": "COMMIT",
+    "word_changes_after_patch": 1
+   },
+   {
+    "changed_committed_writes_count": 2,
+    "charged_cost": 40709,
+    "cleared": [
+     [
+      0,
+      9
+     ],
+     [
+      0,
+      11
+     ],
+     [
+      0,
+      12
+     ]
+    ],
+    "committed_writes": [
+     {
+      "field": [
+       0,
+       9
+      ],
+      "value": 0
+     },
+     {
+      "field": [
+       0,
+       12
+      ],
+      "value": 1
+     },
+     {
+      "field": [
+       0,
+       15
+      ],
+      "value": 2
+     }
+    ],
+    "compare_cost": 45,
+    "composition_cost": 0,
+    "delta_keys": [
+     [
+      0,
+      9
+     ],
+     [
+      0,
+      11
+     ],
+     [
+      0,
+      12
+     ]
+    ],
+    "eligible_count": 3,
+    "history_out_field9_12": [
+     0,
+     2,
+     1,
+     2
+    ],
+    "initial_odd_arg": 5,
+    "initial_word": [
+     0,
+     2,
+     1,
+     2
+    ],
+    "next_arg": 4,
+    "next_derive_offered": false,
+    "next_parity_class": "child",
+    "next_stage_actor0_addr0_offered": false,
+    "next_stage_event": {
+     "cleared": [
+      [
+       0,
+       12
+      ]
+     ],
+     "committed_writes": [
+      {
+       "field": [
+        0,
+        9
+       ],
+       "value": 0
+      },
+      {
+       "field": [
+        0,
+        12
+       ],
+       "value": 1
+      }
+     ],
+     "eligible_count": 2,
+     "status": "COMMIT"
+    },
+    "next_word": [
+     0,
+     2,
+     1,
+     1
+    ],
+    "status": "COMMIT",
+    "word_changes_after_patch": 1
+   },
+   {
+    "changed_committed_writes_count": 1,
+    "charged_cost": 40709,
+    "cleared": [
+     [
+      0,
+      9
+     ],
+     [
+      0,
+      11
+     ],
+     [
+      0,
+      12
+     ]
+    ],
+    "committed_writes": [
+     {
+      "field": [
+       0,
+       9
+      ],
+      "value": 0
+     },
+     {
+      "field": [
+       0,
+       12
+      ],
+      "value": 1
+     },
+     {
+      "field": [
+       0,
+       15
+      ],
+      "value": 2
+     }
+    ],
+    "compare_cost": 45,
+    "composition_cost": 0,
+    "delta_keys": [
+     [
+      0,
+      9
+     ],
+     [
+      0,
+      11
+     ],
+     [
+      0,
+      12
+     ]
+    ],
+    "eligible_count": 3,
+    "history_out_field9_12": [
+     0,
+     2,
+     2,
+     1
+    ],
+    "initial_odd_arg": 7,
+    "initial_word": [
+     0,
+     2,
+     2,
+     1
+    ],
+    "next_arg": 7,
+    "next_derive_offered": true,
+    "next_parity_class": "self",
+    "next_stage_actor0_addr0_offered": true,
+    "next_stage_event": {
+     "cleared": [
+      [
+       0,
+       15
+      ]
+     ],
+     "committed_writes": [
+      {
+       "field": [
+        0,
+        15
+       ],
+       "value": 2
+      }
+     ],
+     "eligible_count": 1,
+     "status": "COMMIT"
+    },
+    "next_word": [
+     0,
+     2,
+     2,
+     1
+    ],
+    "status": "COMMIT",
+    "word_changes_after_patch": 1
+   }
+  ],
+  "word_changes_after_patch_counts": [
+   0,
+   1,
+   1,
+   1
+  ]
+ },
  "paired_intervention": {
   "baseline_with_delta_0_15": {
    "charged_cost": 40709,
@@ -402,7 +866,7 @@
   "native_one_pass_message": "non-ternary material table result",
   "native_one_pass_raises": true
  },
- "schema": "u1r-uh2-bounded-finite-closure-v4-aud591-596",
+ "schema": "u1r-uh2-bounded-finite-closure-v5-aud621-625",
  "sources": {
   "continuous": {
    "path": "artifacts/U1_R_UNIFIED/unified_history_v2/continuous_validation_8_result.json",

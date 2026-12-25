@@ -746,3 +746,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-25 A · Q-GAP13-5 AUD-615—620独立delta与下一上下文类（零转移）
 
 [裁决](../../decisions/A_UH2_AUD615_620_INDEPENDENT_DELTA_AND_NEXT_CONTEXT_CLASS.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/NATIVE_READER_PROJECTION_AUDIT.md)、[WRITE等价v3](../../science/Q-GAP13-5_UH2_CONTINUOUS/write_word_behavior_equivalence.json)、[MAP](../../PROJECT_MAP.md)。接受615-620；独立delta/full stage/next class判别；不建候选预算/不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。
+
+
+## 2026-12-25 A · Q-GAP13-5 AUD-621—626 odd-arg保持与阶段修正（零转移）
+
+[裁决](../../decisions/A_UH2_AUD621_626_ODD_ARG_PRESERVATION_AND_STAGE_FIXES.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/RELATION_STAGE_CONGRUENCE_AUDIT.md)、[WRITE等价v4](../../science/Q-GAP13-5_UH2_CONTINUOUS/write_word_behavior_equivalence.json)、[有限闭包v6](../../science/Q-GAP13-5_UH2_CONTINUOUS/bounded_finite_closure.json)、[MAP](../../PROJECT_MAP.md)。接受621-626；费用/源/四odd args保持类/下一阶段；不建候选预算/不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。

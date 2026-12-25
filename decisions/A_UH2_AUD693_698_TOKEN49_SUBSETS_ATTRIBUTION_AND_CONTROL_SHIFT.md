@@ -27,3 +27,8 @@
 
 - 接受AUD-693—698；全部零机器转移/只读归档/纯关系阶段与继承闭包；未新建候选或UH-3、未改冻结/旧入口/GRANT/旧证据、未申请或消耗预算、未运行原生调用/自动网格；MAP无节点或边变化；GAP-13/U10/共同Φ OPEN；9b/10未通过。
 - 下一步（零转移）：可继续以控制介导reader shift与配对材料/历史效应约束普通内容组合律，或对其他前缀破坏tokens做同等归因分离；保持条件/观测区分、不扩展tape为实际历史、不重复词普查；任何新候选/实验须新预注册+独立D准入+用户明确授权。
+
+
+## 后续更正（AUD-699—704，2026-12-25）
+
+- union_value_pair_matches非因果归因；历史delta12谓词改精确LOAD decision；read-set flag标注非一般源语义。条件后继union含redirected WRITE field13=1与P0=5；declared-read支持匹配D701但native effective target-window给addr48额外delta15；故D702 history-only归一化在native law下移除0,8但保留48（仍participating union13=1），D702 addr48移除仅declared-read视图；P0值恢复改变targeting，history=4仅改变激活；假设ABSENT边界仅费用、不扩tape/原生授权。详见 [AUD-699—704](A_UH2_AUD699_704_CONDITIONAL_SUCCESSOR_UNION_AND_P0_INTERVENTIONS.md)。

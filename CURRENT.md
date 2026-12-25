@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-25 A · Q-GAP13-5 AUD-699—704条件后继union与P0干预（零转移）。** [裁决](decisions/A_UH2_AUD699_704_CONDITIONAL_SUCCESSOR_UNION_AND_P0_INTERVENTIONS.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/CONTROL_MEDIATED_ORGANIZATION_AUDIT.md) · [产品使能v13](science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json) · [MAP](PROJECT_MAP.md)。接受699-704；union_value_pair_matches非因果；精确LOAD decision历史delta12非必要；read-set flag限读集合新增非一般源语义。条件后继（tick3/cursor3/82delta/假设ABSENT仅费用，不扩tape/无原生）：declared support匹配D（addr0{2}/addr8{2}/addr24{2,34,35,36}/addr36{46,47,48}/addr48{2}），但native effective target-window给addr48额外delta15→{2,15}；全union [P0=5,field13=1]，participants(0,8),(0,48)，R0 blocked，credit req40920≤GRANT。P0 history-only归一化declared移除0,8,48；native effective移除0,8但保留48 via delta15仍participating union13=1（D702 addr48移除仅declared视图）；P0值恢复3/hist3 targeting回12且union空；P0=3/hist4 union[P0=4,field12=1]；控制值targeting与历史激活区分；P0非材料trit；无内生递归累积证明。零转移；不新运行预算网格候选不改冻结旧入口；MAP无节点边变化；GAP13/U10/Φ OPEN，9b/10未通过。
+
+
 **2026-12-25 A · Q-GAP13-5 AUD-693—698 token49子集干预、归因与控制移位（零转移）。** [裁决](decisions/A_UH2_AUD693_698_TOKEN49_SUBSETS_ATTRIBUTION_AND_CONTROL_SHIFT.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/TOKEN49_COMPETITION_AUDIT.md) · [产品使能v12](science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json) · [MAP](PROJECT_MAP.md)。接受693-698；条件子集干预：移除新LOAD(0,0)同blocked/participants/union；移除(0,36)得R0=2两提供者(0,0),(0,24)；移除(0,0),(0,24)得R0=1；非原生状态/费用复放。分离eligible协议13/actual participants4/blocked9/union值提供者；匹配union pair非一般因果贡献。历史delta12非LOAD激活必要（pre-input history support{10}仍eligible13同union；zero-delta0成本47063）；当前value12=2供给与历史delta分离；同值提供者addr24读product12，拒绝新LOAD生产性继承。配对效应：输入word[2,1,2,2]→[2,0,2,2]，commit仅control P0 3→4材料同值。控制介导条件读者移位：P0=4同word下条件derive LOAD读列表新增field13（field12仍在；非观测执行，不扩展tape）。EOF未来读者标UNAVAILABLE/UNOBSERVED非否定功能证明。零转移；不新运行预算网格候选不改冻结旧入口；MAP无节点边变化；GAP13/U10/Φ OPEN，9b/10未通过。
 
 

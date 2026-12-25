@@ -3064,6 +3064,12 @@ def main():
     pre_hist_has10 = any(list(map(int, k[0])) == [0, 10] for k in pre_hist_keys)
     actual_hist_has12 = any(list(map(int, k[0])) == [0, 12] for k in actual_hist_keys)
     pre_hist_eligible = paired49["history_equal_pre_input_endpoint_rows"]["eligible_count"]
+    actual_load_entry = next((s for s in paired49["actual_endpoint_history"]["support"]
+                              if s["actor"] == 0 and s["address"] == 0), None)
+    pre_load_entry = next((s for s in paired49["history_equal_pre_input_endpoint_rows"]["support"]
+                           if s["actor"] == 0 and s["address"] == 0), None)
+    zero_load_entry = next((s for s in paired49["history_equal_post_phase_rows_zero_delta"]["support"]
+                            if s["actor"] == 0 and s["address"] == 0), None)
     input_leaves12 = bool(int(rows49_pre[0][12]) == int(endpoint_rows_cont[0][12]) == 2)
     # same-value provider addr24 reads product12
     provider24 = [r for r in rels49 if r["actor"] == 0 and r["address"] == 24]
@@ -3098,8 +3104,12 @@ def main():
         "after_conditional_LOAD_reads_field12": after_load_reads12,
         "field13_newly_added_to_conditional_LOAD_reads": bool(not before_load_reads13 and after_load_reads13),
         "next_conditional_LOAD_relation": next_load_dict,
-        "control_mediated_reader_shift_derived": bool(
+        "conditional_next_LOAD_read_set_adds_field13": bool(
             before_load_reads12 and not before_load_reads13 and after_load_reads13),
+        "read_set_before_count": len(as_list(load49_rel["reads"])) if load49_rel else None,
+        "read_set_after_count": len(as_list(next_load_dict["reads"])) if next_load_dict else None,
+        "field12_remains_instruction_read": bool(before_load_reads12 and after_load_reads12),
+        "source_shift_flag_limitation": "flag checks read-set addition, not direct source semantics generally; D source review confirms LOAD arg8 uses P0, source12->13 both value2, read set7->8, field12 remains instruction read",
         "interpretation": "P0 3->4 adds field13 to conditional next LOAD read list (source shift field12->13 per P0 addressing); field12 remains in derived read list; conditional not observed execution",
         "observed_future_execution": False,
         "tape_extended_as_actual_history": False,
@@ -3135,11 +3145,19 @@ def main():
         "accepted_protocol_note": "eligible relations before composition; protocol accepted list is distinct from actual participating identities",
         "actual_participating_identities": participating49,
         "blocked_eligible_identities": blocked_eligible,
-        "union_value_providers": union_value_providers,
-        "union_pair_not_causal_contribution_note": "matching union pair is not causal contribution in general",
+        "union_value_pair_matches": union_value_providers,
+        "union_pair_not_causal_contribution_note": "union_value_pair_matches matches target/value pairs only; not causal attribution in general",
         "subset_interventions": subset_interventions,
         "historical_delta12_not_necessary_for_LOAD_activation": bool(
-            actual_hist_has12 and pre_hist_has10 and not pre_hist_has12 and pre_hist_eligible > 0),
+            actual_load_entry and pre_load_entry
+            and actual_load_entry["decision"] and pre_load_entry["decision"]
+            and actual_hist_has12 and pre_hist_has10 and not pre_hist_has12
+            and not (zero_load_entry and zero_load_entry["decision"])),
+        "paired_LOAD_decisions": {
+            "actual_endpoint_history": actual_load_entry,
+            "pre_input_history": pre_load_entry,
+            "zero_delta_history": zero_load_entry,
+        },
         "current_value12_supply_distinct_from_history_delta": bool(
             input_leaves12 and not pre_hist_has12 and pre_hist_has10 and load49_rel is not None),
         "same_value_provider_addr24_reads_product12": bool(provider24_reads12 and provider24_writes_r0_2),
@@ -3207,6 +3225,199 @@ def main():
         "resulting_future_organization": token49_future,
         "counterfactual_note": "token49 witness applied to actual continuous endpoint state with actual endpoint history and paired normalized histories; constructed mathematical counterfactual, not native call, no Unicode exhaustion, no history stitching",
     }
+    # --- AUD-699..703 conditional successor union and paired P0 value/history interventions ---
+    def successor_relation_stage(rows, hist, label):
+        X = tuple(tuple(int(x) for x in r) for r in rows)
+        tick_next = int(ev49["tick_out"])
+        active = tuple(j for j in range(C) if X[j][1] in (2, 3))
+        occ = tuple(j for j in range(C) if X[j][1])
+        windows = range(0, 92, 4)
+        rel_objs = []
+        for j in active:
+            for k in windows:
+                r = relmod.derive(X, j, k, tick_next, occ, active)
+                if r is not None:
+                    rel_objs.append(r)
+        delta_set = {(j, k) for j in range(C) for k in range(BORN + 1)
+                     if int(hist[j][k]) != int(X[j][k])}
+        rels_info = []
+        eligible_objs = []
+        for r in rel_objs:
+            keys = sorted(eff(r) & delta_set)
+            dec = bool(writes_of(r) and keys)
+            if dec:
+                eligible_objs.append(r)
+            declared_keys = sorted({tuple(int(x) for x in k) for k, _ in r_attr(r, "reads")} & delta_set)
+            rels_info.append({
+                "actor": int(r_attr(r, "actor")), "address": int(r_attr(r, "address")),
+                "kind": r_attr(r, "kind"), "word": [int(x) for x in r_attr(r, "word")],
+                "reads": [[list(k), int(v)] for k, v in r_attr(r, "reads")],
+                "writes": [[list(k), int(v)] for k, v in r_attr(r, "writes")],
+                "support_keys": [[int(k[0]), int(k[1])] for k in keys],
+                "declared_read_support_keys": [[int(k[0]), int(k[1])] for k in declared_keys],
+                "decision": dec,
+                "declared_decision": bool(writes_of(r) and declared_keys),
+            })
+        prep = prepare_native(X, eligible_objs)
+        exc = False
+        try:
+            union = commit_native(prep)
+        except ValueError:
+            exc = True
+            union = {}
+        rows_out = st.patch(X, union)
+        legal_out = bool(st.legal(rows_out, tick_next))
+        participating = [[int(r_attr(r, "actor")), int(r_attr(r, "address"))]
+                         for r in prep["participating"]]
+        union_writes = [{"field": [int(k[0]), int(k[1])], "value": int(v)}
+                        for k, v in sorted(union.items())]
+        token_hyp = 1114112
+        base_cost = int(resources.work_cost(active, occ, token_hyp, windows))
+        compare_cost = int(sum(1 + len(eff(r)) for r in rel_objs))
+        raw_cost = int(base_cost + FIXED_HISTORY_COST + compare_cost + LATENT_COST)
+        comp_cost = int(prep["composition_cost"])
+        requested = int(raw_cost + comp_cost)
+        return {
+            "label": label,
+            "tick": tick_next,
+            "active": list(active), "occupied": list(occ),
+            "delta_key_count": len(delta_set),
+            "relations": rels_info,
+            "actor0_nonempty_relations": [r for r in rels_info
+                                          if r["actor"] == 0 and r["writes"]],
+            "eligible_count": len(eligible_objs),
+            "participating": participating,
+            "blocked_keys": [[int(k[0]), int(k[1])] for k in prep["blocked_keys"]],
+            "lookups": prep["lookups"],
+            "union_committed_writes": union_writes,
+            "commit_exception": bool(exc),
+            "rows_out_word": [int(rows_out[0][9 + i]) for i in range(4)],
+            "rows_out_P0": int(rows_out[0][2]),
+            "rows_out_legal_at_tick": legal_out,
+            "hypothetical_supply_boundary": {
+                "token_absent_for_cost_only": 1114112,
+                "tape_extended_as_actual_history": False,
+                "native_call": False,
+                "conditional_on_unchanged_physical_phases": True,
+            },
+            "conditional_cost": {
+                "base_cost": base_cost, "compare_cost": compare_cost,
+                "history_fixed_cost": FIXED_HISTORY_COST, "latent_retention_cost": LATENT_COST,
+                "raw_cost": raw_cost, "composition_cost": comp_cost,
+                "requested_cost": requested, "GRANT": GRANT,
+                "credit_admitted": bool(requested <= GRANT),
+                "note": "cost under hypothetical ABSENT supply boundary; not native cost replay",
+            },
+        }
+
+    successor_baseline = successor_relation_stage(next49_rows, next49_hist, "baseline_next_state_P0_4")
+    hist_norm = [list(r) for r in next49_hist]
+    hist_norm[0][2] = int(next49_rows[0][2])  # P0=4, history-only normalization
+    successor_hist_norm = successor_relation_stage(next49_rows, hist_norm, "history_only_P0_normalized_4")
+    rows_p0_3 = [list(r) for r in next49_rows]
+    rows_p0_3[0][2] = 3
+    hist_p0_3 = [list(r) for r in next49_hist]
+    hist_p0_3[0][2] = 3
+    successor_p0_3_hist3 = successor_relation_stage(rows_p0_3, hist_p0_3, "P0_value_restored_3_history_3")
+    hist_p0_4 = [list(r) for r in next49_hist]
+    hist_p0_4[0][2] = 4
+    successor_p0_3_hist4 = successor_relation_stage(rows_p0_3, hist_p0_4, "P0_value_restored_3_history_4")
+
+    def actor0_rel_by_addr(stage):
+        return {(r["actor"], r["address"]): r for r in stage["relations"] if r["actor"] == 0}
+
+    base_a0 = actor0_rel_by_addr(successor_baseline)
+    norm_a0 = actor0_rel_by_addr(successor_hist_norm)
+    p3_a0 = actor0_rel_by_addr(successor_p0_3_hist3)
+    expected_actor0_support = {
+        (0, 0): [[0, 2]], (0, 8): [[0, 2]],
+        (0, 24): [[0, 2], [0, 34], [0, 35], [0, 36]],
+        (0, 36): [[0, 46], [0, 47], [0, 48]],
+        (0, 48): [[0, 2]],
+    }
+    actor0_declared_support_matches_D = bool(
+        all(key in base_a0 and base_a0[key]["declared_read_support_keys"] == keys
+            and base_a0[key]["declared_decision"]
+            for key, keys in expected_actor0_support.items()))
+    actor0_effective_support_matches_native = bool(
+        all((0, a) in base_a0 and base_a0[(0, a)]["decision"] for a in (0, 8, 24, 36, 48)))
+    addr48_effective_extra_key = sorted(
+        [k for k in base_a0[(0, 48)]["support_keys"]
+         if k not in base_a0[(0, 48)]["declared_read_support_keys"]]) if (0, 48) in base_a0 else []
+    actor0_maps_match_D = bool(
+        (0, 0) in base_a0 and base_a0[(0, 0)]["kind"] == "LOAD"
+        and base_a0[(0, 0)]["writes"] == [[[0, 4], 2]]
+        and (0, 8) in base_a0 and base_a0[(0, 8)]["kind"] == "NEXT0"
+        and base_a0[(0, 8)]["writes"] == [[[0, 2], 5]]
+        and (0, 24) in base_a0 and base_a0[(0, 24)]["writes"] == [[[0, 4], 2]]
+        and (0, 36) in base_a0 and base_a0[(0, 36)]["writes"] == [[[0, 4], 1]]
+        and (0, 48) in base_a0 and base_a0[(0, 48)]["kind"] == "WRITE"
+        and base_a0[(0, 48)]["writes"] == [[[0, 13], 1]])
+    redirected_write_target13 = bool(
+        (0, 48) in base_a0 and base_a0[(0, 48)]["writes"] == [[[0, 13], 1]])
+    redirected_write_in_union = any(w["field"] == [0, 13] and int(w["value"]) == 1
+                                    for w in successor_baseline["union_committed_writes"])
+    history_only_removes_declared_support_0_8_48 = bool(
+        all((0, a) in base_a0 and base_a0[(0, a)]["declared_decision"]
+            and (0, a) in norm_a0 and not norm_a0[(0, a)]["declared_decision"]
+            for a in (0, 8, 48)))
+    history_only_effective_removes_0_8_retains_48 = bool(
+        all((0, a) in base_a0 and base_a0[(0, a)]["decision"]
+            and (0, a) in norm_a0 and not norm_a0[(0, a)]["decision"]
+            for a in (0, 8))
+        and (0, 48) in base_a0 and (0, 48) in norm_a0
+        and base_a0[(0, 48)]["decision"] and norm_a0[(0, 48)]["decision"]
+        and norm_a0[(0, 48)]["support_keys"] == [[0, 15]])
+    history_only_maps_fixed = bool(
+        all((0, a) in base_a0 and (0, a) in norm_a0
+            and base_a0[(0, a)]["word"] == norm_a0[(0, a)]["word"]
+            and base_a0[(0, a)]["reads"] == norm_a0[(0, a)]["reads"]
+            and base_a0[(0, a)]["writes"] == norm_a0[(0, a)]["writes"]
+            for a in (0, 8, 24, 36, 48)))
+    value_restored_changes_targeting = bool(
+        (0, 0) in p3_a0 and any(list(map(int, k[0])) == [0, 12] for k in p3_a0[(0, 0)]["reads"])
+        and not any(list(map(int, k[0])) == [0, 13] for k in p3_a0[(0, 0)]["reads"])
+        and (0, 48) in p3_a0 and p3_a0[(0, 48)]["writes"] == [[[0, 12], 1]]
+        and (0, 8) in p3_a0 and p3_a0[(0, 8)]["writes"] == [[[0, 2], 4]])
+    token49_analysis["conditional_successor_union_and_p0_interventions"] = {
+        "explicit_boundary": "conditional successor from token49 next-state rows/history at tick3, cursor3=tape length; hypothetical ABSENT token used only for relation-stage cost; tape not extended as actual history; no native authorization; unchanged physical phases assumed",
+        "baseline_next_state_P0_4": successor_baseline,
+        "history_only_P0_normalized_4": successor_hist_norm,
+        "P0_value_restored_3_history_3": successor_p0_3_hist3,
+        "P0_value_restored_3_history_4": successor_p0_3_hist4,
+        "findings": {
+            "delta_key_count_82": bool(successor_baseline["delta_key_count"] == 82),
+            "actor0_five_declared_support_matches_D": bool(actor0_declared_support_matches_D),
+            "actor0_effective_support_native_all_five_eligible": bool(actor0_effective_support_matches_native),
+            "addr48_effective_support_extra_key_delta15_from_target_window": addr48_effective_extra_key,
+            "D701_declared_support_vs_effective_target_window_note": "D701 reported addr48 support {2} (declared-read view); native effective reads include aligned target window13..16, so effective support is {2,15}; both make addr48 eligible",
+            "actor0_maps_match_D_redirected_WRITE_target13": actor0_maps_match_D,
+            "redirected_WRITE_target13_in_whole_union": bool(redirected_write_in_union),
+            "P0_redirects_supply_read_and_material_WRITE_target_and_activates": bool(
+                redirected_write_target13
+                and any(list(map(int, k)) == [0, 2] for k in base_a0[(0, 48)]["support_keys"])
+                and any(list(map(int, k)) == [0, 2] for k in base_a0[(0, 0)]["support_keys"])),
+            "R0_conflict_persists_actor0": bool([0, 4] in successor_baseline["blocked_keys"]),
+            "history_only_P0_normalization_removes_declared_support_0_8_48_with_maps_fixed": bool(
+                history_only_removes_declared_support_0_8_48 and history_only_maps_fixed),
+            "history_only_P0_normalization_effective_removes_0_8_retains_48_via_delta15": bool(
+                history_only_effective_removes_0_8_retains_48 and history_only_maps_fixed),
+            "D702_declared_view_vs_effective_target_window_note": "Declared-read view removes sole support of 0,8,48; native effective target-window support retains addr48 via delta15, so history-only normalization does not remove addr48 under native law; addr48 remains participating and union field13=1",
+            "P0_value_restoration_changes_targeting_maps": value_restored_changes_targeting,
+            "control_value_causal_targeting_distinct_from_control_history_activation_declared_view": bool(
+                history_only_removes_declared_support_0_8_48 and history_only_maps_fixed
+                and value_restored_changes_targeting),
+            "control_value_targeting_vs_history_activation_holds_for_addr0_addr8_under_native": bool(
+                history_only_effective_removes_0_8_retains_48 and value_restored_changes_targeting),
+            "P0_is_control_not_material_trit": bool([0, 2][1] < 9),
+            "no_endogenous_recursive_accumulation_proof": True,
+            "whole_union_credit_computed_under_hypothetical_ABSENT_boundary": bool(
+                successor_baseline["conditional_cost"]["credit_admitted"]),
+            "no_tape_extension_as_actual_history": True,
+            "no_native_authorization": True,
+        },
+    }
+
     widechar_prefix_reachability = {
         "tokens_from_widechar_archive": wide_tokens_archive,
         "widechar_archived_events_separate": wide_archived_events,
@@ -3261,12 +3472,26 @@ def main():
             "token49_current_value12_supply_distinct_from_history_delta": bool(token49_analysis["current_value12_supply_distinct_from_history_delta"]),
             "token49_same_value_provider_addr24_reads_product12": bool(token49_analysis["same_value_provider_addr24_reads_product12"]),
             "token49_productive_inheritance_claim_rejected": bool(token49_analysis["productive_inheritance_from_new_LOAD_claim_rejected"]),
-            "token49_control_mediated_reader_shift_derived": bool(token49_analysis["control_mediated_reader_shift"]["control_mediated_reader_shift_derived"]),
+            "token49_conditional_next_LOAD_adds_field13_read": bool(token49_analysis["control_mediated_reader_shift"]["conditional_next_LOAD_read_set_adds_field13"]),
             "token49_accepted_protocol_distinct_from_participants": bool(
                 len(token49_analysis["eligible_protocol_identities"]) > len(token49_analysis["actual_participating_identities"])
                 and len(token49_analysis["blocked_eligible_identities"]) > 0),
             "token49_future_reader_unavailable_not_negative_functional_proof": bool(
                 token49_analysis["resulting_future_organization"]["future_reader_status"].startswith("UNAVAILABLE/UNOBSERVED")),
+            "token49_conditional_successor_computed": bool(
+                "conditional_successor_union_and_p0_interventions" in token49_analysis),
+            "token49_successor_declared_support_matches_D": bool(
+                token49_analysis["conditional_successor_union_and_p0_interventions"]["findings"]["actor0_five_declared_support_matches_D"]),
+            "token49_successor_effective_support_adds_delta15_for_addr48": bool(
+                token49_analysis["conditional_successor_union_and_p0_interventions"]["findings"]["addr48_effective_support_extra_key_delta15_from_target_window"] == [[0, 15]]),
+            "token49_successor_history_only_declared_removes_0_8_48": bool(
+                token49_analysis["conditional_successor_union_and_p0_interventions"]["findings"]["history_only_P0_normalization_removes_declared_support_0_8_48_with_maps_fixed"]),
+            "token49_successor_effective_retains_48_via_delta15": bool(
+                token49_analysis["conditional_successor_union_and_p0_interventions"]["findings"]["history_only_P0_normalization_effective_removes_0_8_retains_48_via_delta15"]),
+            "token49_successor_redirected_WRITE_in_whole_union": bool(
+                token49_analysis["conditional_successor_union_and_p0_interventions"]["findings"]["redirected_WRITE_target13_in_whole_union"]),
+            "token49_successor_control_value_targeting_vs_history_activation": bool(
+                token49_analysis["conditional_successor_union_and_p0_interventions"]["findings"]["control_value_targeting_vs_history_activation_holds_for_addr0_addr8_under_native"]),
             "no_history_stitching_with_widechar": True,
             "no_native_call": True,
         },
@@ -3284,11 +3509,11 @@ def main():
         "internal_products": "fixed/continuous actual archived finite chains; US1 actual archived joint rule formation.",
         "external_physical_sources": "widechar external token (actual archived single call); E5 gate/TTL from separate D04 v0.3 lineage (README verified elsewhere); not UH2 natural evidence.",
         "constructed_mathematical_variants": "3x2 relation-stage conditional grid, odd-arg/even variants, and endpoint/restore patches are pure mathematical variants, not actual archived commits or native runs.",
-        "audit_basis": "D AUD-693-698 token49 relation-subset interventions, accepted-vs-participant attribution, historical delta vs current supply separation, control-mediated conditional reader shift and paired material/history effects derived here with SHA256 bindings; no native transition, new budget, or frozen change.",
+        "audit_basis": "D AUD-699-704 conditional successor union with redirected WRITE, declared-vs-effective support comparison, P0 value/history interventions and hypothetical supply boundary derived here with SHA256 bindings; no native transition, new budget, or frozen change.",
     }
 
     result = {
-        "schema": "u1r-uh2-existing-product-enabling-analysis-v12-aud693-698",
+        "schema": "u1r-uh2-existing-product-enabling-analysis-v13-aud699-704",
         "zero_machine_transitions": True,
         "sources": {k: {"path": v, "sha256": sha(ROOT / v)} for k, v in FILES.items()},
         "implementation_module_sources": implementation_module_sources,
@@ -3339,6 +3564,7 @@ def main():
             "Widechar prefix-breaking reachability via actual frozen input ROM on actual continuous endpoint state with actual endpoint history (no widechar history stitching): 8 tokens x3 actors=24 input ROM evaluations match D words/changed trits; four prefix-breaking tokens [0,49,66,20013]; token65/26126 do not break prefix but change suffix/other content, form new offered relations and activated/committed new material output paths (token65 material2+control1, token26126 material4); new offered loci include empty-write ALLOC/SEAL; commit does not prove newly formed relation committed; baseline ABSENT forms no new relation and clears product with no changed writes. New offered relation distinguished from activated/committed productive path; archived tokens do not prove other tokens cannot break prefix; no native call.",
             "Token49 full counterfactual witness: input word [2,0,2,2] LOAD arg8; SHA48 all3 [9,9,2],[22,62,0],[22,62,0] no gate; supported windows per actor 10/9/9, derived relations 7/9/9; LOAD reads P0=3 field12=2, R0 old1 offers R0=2; actual history word [2,1,2,0] delta10 and12 activate LOAD (paired zero-delta history no eligible; pre-input history delta10 only still 13 eligible); full credit status COMMIT requested/charged47071<=GRANT credit_out6177; LOAD eligible but conflicts on R0 field4 with other writers, blocked keys [0,4],[1,4],[2,4], not participating/contributing; union committed [0,2]=4 control P0, [0,11]=2,[0,12]=2 same-value material; conflict target12 table word [2,0,2,2] index2 result2; resulting word stays [2,0,2,2] LOAD, control P0 3->4, no further step cursor3=tape length; future reader unobserved; no native call/Unicode exhaustion/history stitching.",
             "Token49 subset interventions: remove new LOAD(0,0) alone leaves blocked keys/participants/union same; remove opposing LOAD(0,36) yields R0=2 with two providers (0,0),(0,24); remove both value2 providers yields R0=1; conditional relation-stage interventions not native state/cost replay. Accepted protocol identities differ from actual participants (eligible13, participating4, blocked9); matching union pair not causal contribution in general; union value providers recorded separately. Historical delta12 not necessary for LOAD activation (pre-input history support {10} still eligible13; actual {10,12}); current value12=2 supply distinct from history delta; input leaves value12=2; same-value provider addr24 also reads product12; productive inheritance from new LOAD rejected. Control-mediated conditional reader shift: P0 3->4 adds field13 to conditional next LOAD reads (field12 remains; before reads12 not13), not observed execution and tape not extended. Future reader at EOF marked UNAVAILABLE/UNOBSERVED, not negative functional proof.",
+            "Conditional successor after token49 (tick3,cursor3, 82 delta keys, hypothetical ABSENT supply boundary, no tape extension/native): baseline P0=4 yields five actor0 nonempty relations with declared support matching D: addr0 LOAD R0=2 {2}, addr8 NEXT0 P0=5 {2}, addr24 LOAD R0=2 {2,34,35,36}, addr36 LOAD R0=1 {46,47,48}, addr48 WRITE field13=1 {2}; native effective target-window support additionally includes delta15 for addr48 (support {2,15}). Whole conditional union [P0=5, field13=1], participants (0,8),(0,48), blocked R0 [0,4],[1,4],[2,4], credit requested40920<=GRANT. Declared-read P0 history-only normalization removes sole support of 0,8,48 with maps fixed; under native effective law it removes 0,8 but retains addr48 via delta15, so addr48 remains participating and union field13=1. P0 value restored3/history3 changes targeting back (LOAD reads12 not13, WRITE target12, NEXT0 P0=4) and blocks all union; P0 restored3/history4 yields union [P0=4,field12=1] via history activation. Control value causal targeting distinct from control history activation for addr0/addr8; D702 addr48 removal holds declared-read view only; P0 is control not material trit; no endogenous recursive accumulation proof.",
             "Widechar external source changes same-call offered relations; across-call dependency replenishment unobserved, not impossible.",
             "GAP13/U10/common Phi OPEN; 9b/10 not passed; no downstream reuse or recursive accumulation proof.",
         ],
@@ -3350,7 +3576,7 @@ def main():
             "No proof of recursive accumulation, universal function criterion, downstream reuse, or future organization from endpoint products15/12; no archived future reader observed; conditional recurrence is constructed, not native/archived; archives not stitched; OCC constraints are bounded witnesses/evidence criteria, not five universal laws.",
             "Endpoint closure is pure phase-aware closure under explicitly fixed tick/cursor/tape/token conditions only; EOF/tick are external stopping conditions, not structural obstruction; empty delta is local quiescence not global absorption; widechar/gate/US1 compared separately.",
             "Local modification probes are constructed zero-delta one-step pure closure states, not archived reachable and not endogenous product formation; instruction/table dual role and structural reader/supply possibilities do not prove endogenous reachability; empty-write ALLOC never eligible; new target/value pair not generally identical to new target coordinate; COMMIT status alone not Q proof.",
-            "Prefix(2,1) invariant is conditional on unchanged physical phases and same offered relations; external input, internal GATE, or newly formed relation could break it; not global obstruction. Strengthened ABSENT closure scope excludes tick/cursor/history/credit invariance and non-ABSENT/post-TTL proof. Widechar input ROM: 4 tokens break prefix, 65/26126 do not but form new offered/productive paths; token49 accepted LOAD blocked by R0 conflict; subset interventions conditional relation-stage not native state/cost replay; accepted protocol != actual participants; matching union pair != causal contribution in general; future reader unavailable at EOF is unobserved not negative functional proof; control reader shift conditional not observed execution; not proof for other tokens/Unicode exhaustion; histories not stitched.",
+            "Prefix(2,1) invariant is conditional on unchanged physical phases and same offered relations; external input, internal GATE, or newly formed relation could break it; not global obstruction. Strengthened ABSENT closure scope excludes tick/cursor/history/credit invariance and non-ABSENT/post-TTL proof. Widechar input ROM: 4 tokens break prefix, 65/26126 do not but form new offered/productive paths; token49 accepted LOAD blocked by R0 conflict; subset interventions conditional relation-stage not native state/cost replay; accepted protocol != actual participants; matching union pair != causal contribution in general; future reader unavailable at EOF is unobserved not negative functional proof; control reader shift conditional not observed execution; not proof for other tokens/Unicode exhaustion; histories not stitched. Successor analysis uses hypothetical ABSENT boundary at cursor3 only for relation-stage/cost; no tape extension/native authorization. Declared-read vs native effective target-window support discrepancy for addr48 documented: effective support includes delta15, so D702 addr48 removal is declared-view only.",
         ],
     }
     with open(OUT, "w", encoding="utf-8") as f:

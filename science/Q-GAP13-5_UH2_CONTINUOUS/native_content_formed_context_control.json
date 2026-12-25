@@ -114,6 +114,19 @@
    "input_changes_empty": true
   }
  },
+ "continuous_negative_control": {
+  "call0_write": [
+   0,
+   11,
+   0
+  ],
+  "call1_activation_true_count": 0,
+  "call1_committed_writes": [],
+  "call1_delta": [],
+  "event": "S_endogenous_no_table_write",
+  "note": "Control changes C.R0 relative to positive seed; not isolated table-value intervention.",
+  "separate_seed": true
+ },
  "dependency_and_resource_closure": {
   "pre_eligibility_dependencies": "call1 offered material writes target [0,12] and [0,11]; UH2 effective reads include aligned target window0 fields9..12; delta [0,11] is in effective reads; activation true keys [0,11] for all three; cleared [0,11].",
   "resource": "compare45 + composition8 + base39776 + fixed612 + latent276 = 40717 charged <= GRANT53248; no CREDIT_REJECT in this archived call.",
@@ -132,6 +145,17 @@
    0,
    1
   ],
+  "checks": {
+   "after_equals_before": true,
+   "call0_writes_fields9_0_12_1": true,
+   "call1_commits_field15_2": true,
+   "call1_delta_fields9_12": true,
+   "charged_cost": 40709,
+   "distinct_trajectory_not_concatenated_with_continuous": true,
+   "field9_alone_note": "Field9 alone enables opcode WRITE arg0; both changed cells are not individually necessary for formation generally.",
+   "no_conflict": true,
+   "three_active": true
+  },
   "finding": "Existing native call0 writes fields9/12 changing rule word [2,2,0,0]->[0,2,0,1] (WRITE arg1); call1 newly offers relation (0,0) reading changed fields and writing [0,15]=2. Existing native relations control both relation formation and context table entry.",
   "new_offered_relation": {
    "actor": 0,
@@ -149,8 +173,8 @@
   }
  },
  "mathematical_table_intervention": {
-  "activation_note": "If call0 had written same value0 instead of2, call1 delta key [0,11] would be absent (call1 sole delta), so activation would also be lost; this is a mathematical contrast, not an executed intervention.",
-  "description": "Hold call1 pre_rel other fields fixed and vary field11 value; selected entry index2 is field11, so conflict result equals field11 value.",
+  "activation_note": "At value0 the sole delta [0,11] disappears; the actual separate negative-control event S_endogenous_no_table_write (first writes field11=0 same value, second delta empty/all inactive/no commits) confirms no activation, but that control changes C.R0 and is not an isolated table-value intervention. At value1 a different history remains but no actual execution exists; do not equate conditional table output with native result.",
+  "description": "Hold call1 pre_rel other fields fixed and vary field11 value; selected entry index2 is field11, so conditional table result equals field11 value. This is conditional on fixed offered/eligible set, not a whole-transition intervention.",
   "rows": [
    {
     "conflict_result": 0,
@@ -185,7 +209,8 @@
      0
     ]
    }
-  ]
+  ],
+  "scope_note": "Context content value is formed by call0; context addressing/index law is fixed. No evidence machine forms selector or relation type system."
  },
  "schema": "u1r-uh2-native-content-formed-context-control-v1",
  "sources": {

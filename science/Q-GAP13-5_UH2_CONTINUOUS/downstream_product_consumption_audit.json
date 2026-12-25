@@ -1,0 +1,658 @@
+{
+ "actual_downstream_consumption": {
+  "continuous_final_[0,12]=2": "no subsequent call archived",
+  "fixed_call0_product_[0,12]=1": "consumed in fixed call1 by offered reads/writes and delta; preserved same value1",
+  "fixed_final_[0,15]=2": "no subsequent call archived",
+  "functional_identity_note": "Consumption/preservation of [0,12]=1 is observed; functional necessity/contribution and recursive accumulation remain OPEN."
+ },
+ "boundaries": [
+  "Zero machine transitions; read-only committed archive audit; no step/prepare/derive.",
+  "Cross-event/cross-run/cross-candidate occurrences are not concatenated into one natural trajectory.",
+  "No new budget/replay/frozen change; GAP13/U10/common Phi OPEN; 9b/10 not passed."
+ ],
+ "findings": [
+  "Actual downstream consumption exists for the fixed-chain call0-created [0,12]=1: in uh2_fixed8 S_uh2_rule_chain call1 it is read by offered relations, written same-value, and appears as a delta key; call1 also creates [0,15]=2. This is actual consumption/preservation of [0,12]=1 within the fixed trajectory, not consumption of the continuous-chain [0,12]=2.",
+  "Final products [0,12]=2 (uh2_continuous8 S_endogenous_cond_chain call1) and [0,15]=2 (uh2_fixed8 S_uh2_rule_chain call1) have no subsequent call in their trajectories; no downstream consumption of these final values is archived.",
+  "Other occurrences of [0,12]/[0,15] across archives belong to separate events/seeds or candidate laws (e.g., UB1 S_unified_content_rule writes [0,15]=2) and are not concatenated into one natural trajectory.",
+  "For both final creation calls, base_after product value differs from history_after value, so a hypothetical next call would see the product as a history delta key; however no next call is archived and no native prepare/derive for it exists.",
+  "Fixed-chain [0,12]=1 consumption is actual read/write/delta participation; single-cell functional necessity is not proved (field9 alone enables WRITE arg0, both changed cells give arg1). Value change alone is not functional contribution; no recursive accumulation, common Phi or natural formation is proved."
+ ],
+ "missing_dependency": {
+  "discriminating_construction_if_later_authorized": "Preregister a third-call extension in the same seed with native prepare/derive, explicit product-key dependency and negative control; not authorized here and not automatically executed.",
+  "statement": "A third call in the same seed/trajectory whose native offered relations have effective reads including the product key/window and whose activation/commit depends on the new product value is absent from existing archives."
+ },
+ "occurrences": [
+  {
+   "actor": 0,
+   "address": 0,
+   "archive": "ub1_16",
+   "call": 0,
+   "event": "S_unified_content_rule",
+   "key": [
+    0,
+    12
+   ],
+   "kind": "offered_read",
+   "value": 1
+  },
+  {
+   "actor": 0,
+   "address": 0,
+   "archive": "ub1_16",
+   "call": 0,
+   "event": "S_unified_content_rule",
+   "key": [
+    0,
+    15
+   ],
+   "kind": "offered_read",
+   "value": 0
+  },
+  {
+   "actor": 0,
+   "address": 0,
+   "archive": "ub1_16",
+   "call": 0,
+   "event": "S_unified_content_rule",
+   "key": [
+    0,
+    15
+   ],
+   "kind": "offered_write",
+   "value": 2
+  },
+  {
+   "archive": "ub1_16",
+   "call": 0,
+   "changed": true,
+   "event": "S_unified_content_rule",
+   "key": [
+    0,
+    15
+   ],
+   "kind": "committed_write",
+   "new": 2,
+   "old": 0
+  },
+  {
+   "actor": 2,
+   "address": 48,
+   "archive": "uh2_fixed8",
+   "call": 0,
+   "event": "S_uh2_rule_chain",
+   "key": [
+    0,
+    12
+   ],
+   "kind": "offered_read",
+   "value": 0
+  },
+  {
+   "actor": 2,
+   "address": 48,
+   "archive": "uh2_fixed8",
+   "call": 0,
+   "event": "S_uh2_rule_chain",
+   "key": [
+    0,
+    12
+   ],
+   "kind": "offered_write",
+   "value": 1
+  },
+  {
+   "archive": "uh2_fixed8",
+   "call": 0,
+   "changed": true,
+   "event": "S_uh2_rule_chain",
+   "key": [
+    0,
+    12
+   ],
+   "kind": "committed_write",
+   "new": 1,
+   "old": 0
+  },
+  {
+   "actor": 0,
+   "address": 0,
+   "archive": "uh2_fixed8",
+   "call": 1,
+   "event": "S_uh2_rule_chain",
+   "key": [
+    0,
+    12
+   ],
+   "kind": "offered_read",
+   "value": 1
+  },
+  {
+   "actor": 0,
+   "address": 0,
+   "archive": "uh2_fixed8",
+   "call": 1,
+   "event": "S_uh2_rule_chain",
+   "key": [
+    0,
+    15
+   ],
+   "kind": "offered_read",
+   "value": 0
+  },
+  {
+   "actor": 0,
+   "address": 0,
+   "archive": "uh2_fixed8",
+   "call": 1,
+   "event": "S_uh2_rule_chain",
+   "key": [
+    0,
+    15
+   ],
+   "kind": "offered_write",
+   "value": 2
+  },
+  {
+   "actor": 2,
+   "address": 48,
+   "archive": "uh2_fixed8",
+   "call": 1,
+   "event": "S_uh2_rule_chain",
+   "key": [
+    0,
+    12
+   ],
+   "kind": "offered_read",
+   "value": 1
+  },
+  {
+   "actor": 2,
+   "address": 48,
+   "archive": "uh2_fixed8",
+   "call": 1,
+   "event": "S_uh2_rule_chain",
+   "key": [
+    0,
+    12
+   ],
+   "kind": "offered_write",
+   "value": 1
+  },
+  {
+   "archive": "uh2_fixed8",
+   "call": 1,
+   "changed": false,
+   "event": "S_uh2_rule_chain",
+   "key": [
+    0,
+    12
+   ],
+   "kind": "committed_write",
+   "new": 1,
+   "old": 1
+  },
+  {
+   "archive": "uh2_fixed8",
+   "call": 1,
+   "changed": true,
+   "event": "S_uh2_rule_chain",
+   "key": [
+    0,
+    15
+   ],
+   "kind": "committed_write",
+   "new": 2,
+   "old": 0
+  },
+  {
+   "archive": "uh2_fixed8",
+   "call": 1,
+   "event": "S_uh2_rule_chain",
+   "key": [
+    0,
+    12
+   ],
+   "kind": "delta",
+   "new": 1,
+   "old": 0
+  },
+  {
+   "actor": 0,
+   "address": 0,
+   "archive": "uh2_fixed8",
+   "call": 1,
+   "decision": true,
+   "event": "S_uh2_rule_chain",
+   "key": [
+    0,
+    12
+   ],
+   "kind": "activation_key"
+  },
+  {
+   "actor": 1,
+   "address": 48,
+   "archive": "uh2_fixed8",
+   "call": 1,
+   "decision": true,
+   "event": "S_uh2_rule_chain",
+   "key": [
+    0,
+    12
+   ],
+   "kind": "activation_key"
+  },
+  {
+   "actor": 2,
+   "address": 48,
+   "archive": "uh2_fixed8",
+   "call": 1,
+   "decision": true,
+   "event": "S_uh2_rule_chain",
+   "key": [
+    0,
+    12
+   ],
+   "kind": "activation_key"
+  },
+  {
+   "actor": 0,
+   "address": 48,
+   "archive": "uh2_continuous8",
+   "call": 0,
+   "event": "S_endogenous_cond_chain",
+   "key": [
+    0,
+    12
+   ],
+   "kind": "offered_read",
+   "value": 0
+  },
+  {
+   "actor": 0,
+   "address": 48,
+   "archive": "uh2_continuous8",
+   "call": 0,
+   "event": "S_endogenous_cond_chain",
+   "key": [
+    0,
+    12
+   ],
+   "kind": "offered_write",
+   "value": 1
+  },
+  {
+   "actor": 1,
+   "address": 48,
+   "archive": "uh2_continuous8",
+   "call": 0,
+   "event": "S_endogenous_cond_chain",
+   "key": [
+    0,
+    12
+   ],
+   "kind": "offered_read",
+   "value": 0
+  },
+  {
+   "actor": 1,
+   "address": 48,
+   "archive": "uh2_continuous8",
+   "call": 0,
+   "event": "S_endogenous_cond_chain",
+   "key": [
+    0,
+    12
+   ],
+   "kind": "offered_write",
+   "value": 2
+  },
+  {
+   "actor": 0,
+   "address": 48,
+   "archive": "uh2_continuous8",
+   "call": 1,
+   "event": "S_endogenous_cond_chain",
+   "key": [
+    0,
+    12
+   ],
+   "kind": "offered_read",
+   "value": 0
+  },
+  {
+   "actor": 0,
+   "address": 48,
+   "archive": "uh2_continuous8",
+   "call": 1,
+   "event": "S_endogenous_cond_chain",
+   "key": [
+    0,
+    12
+   ],
+   "kind": "offered_write",
+   "value": 1
+  },
+  {
+   "actor": 1,
+   "address": 48,
+   "archive": "uh2_continuous8",
+   "call": 1,
+   "event": "S_endogenous_cond_chain",
+   "key": [
+    0,
+    12
+   ],
+   "kind": "offered_read",
+   "value": 0
+  },
+  {
+   "actor": 1,
+   "address": 48,
+   "archive": "uh2_continuous8",
+   "call": 1,
+   "event": "S_endogenous_cond_chain",
+   "key": [
+    0,
+    12
+   ],
+   "kind": "offered_write",
+   "value": 2
+  },
+  {
+   "archive": "uh2_continuous8",
+   "call": 1,
+   "changed": true,
+   "event": "S_endogenous_cond_chain",
+   "key": [
+    0,
+    12
+   ],
+   "kind": "committed_write",
+   "new": 2,
+   "old": 0
+  },
+  {
+   "actor": 0,
+   "address": 48,
+   "archive": "uh2_continuous8",
+   "call": 0,
+   "event": "S_endogenous_no_table_write",
+   "key": [
+    0,
+    12
+   ],
+   "kind": "offered_read",
+   "value": 0
+  },
+  {
+   "actor": 0,
+   "address": 48,
+   "archive": "uh2_continuous8",
+   "call": 0,
+   "event": "S_endogenous_no_table_write",
+   "key": [
+    0,
+    12
+   ],
+   "kind": "offered_write",
+   "value": 1
+  },
+  {
+   "actor": 1,
+   "address": 48,
+   "archive": "uh2_continuous8",
+   "call": 0,
+   "event": "S_endogenous_no_table_write",
+   "key": [
+    0,
+    12
+   ],
+   "kind": "offered_read",
+   "value": 0
+  },
+  {
+   "actor": 1,
+   "address": 48,
+   "archive": "uh2_continuous8",
+   "call": 0,
+   "event": "S_endogenous_no_table_write",
+   "key": [
+    0,
+    12
+   ],
+   "kind": "offered_write",
+   "value": 2
+  },
+  {
+   "actor": 0,
+   "address": 48,
+   "archive": "uh2_continuous8",
+   "call": 1,
+   "event": "S_endogenous_no_table_write",
+   "key": [
+    0,
+    12
+   ],
+   "kind": "offered_read",
+   "value": 0
+  },
+  {
+   "actor": 0,
+   "address": 48,
+   "archive": "uh2_continuous8",
+   "call": 1,
+   "event": "S_endogenous_no_table_write",
+   "key": [
+    0,
+    12
+   ],
+   "kind": "offered_write",
+   "value": 1
+  },
+  {
+   "actor": 1,
+   "address": 48,
+   "archive": "uh2_continuous8",
+   "call": 1,
+   "event": "S_endogenous_no_table_write",
+   "key": [
+    0,
+    12
+   ],
+   "kind": "offered_read",
+   "value": 0
+  },
+  {
+   "actor": 1,
+   "address": 48,
+   "archive": "uh2_continuous8",
+   "call": 1,
+   "event": "S_endogenous_no_table_write",
+   "key": [
+    0,
+    12
+   ],
+   "kind": "offered_write",
+   "value": 2
+  },
+  {
+   "archive": "uh2_widechar6",
+   "call": 0,
+   "event": "S_wide_ascii_A",
+   "key": [
+    0,
+    15
+   ],
+   "kind": "delta",
+   "new": 2,
+   "old": 0
+  }
+ ],
+ "per_archive": {
+  "ub1_16": {
+   "candidate_calls": 8,
+   "events": 7,
+   "multi_call_events": 1,
+   "product_activation_occurrences": 0,
+   "product_committed_writes": 1,
+   "product_delta_occurrences": 0,
+   "product_read_occurrences": 2,
+   "product_write_occurrences": 1
+  },
+  "uh2_continuous8": {
+   "candidate_calls": 4,
+   "events": 2,
+   "multi_call_events": 2,
+   "product_activation_occurrences": 0,
+   "product_committed_writes": 1,
+   "product_delta_occurrences": 0,
+   "product_read_occurrences": 8,
+   "product_write_occurrences": 8
+  },
+  "uh2_fixed8": {
+   "candidate_calls": 4,
+   "events": 3,
+   "multi_call_events": 1,
+   "product_activation_occurrences": 3,
+   "product_committed_writes": 3,
+   "product_delta_occurrences": 1,
+   "product_read_occurrences": 4,
+   "product_write_occurrences": 3
+  },
+  "uh2_widechar6": {
+   "candidate_calls": 3,
+   "events": 3,
+   "multi_call_events": 0,
+   "product_activation_occurrences": 0,
+   "product_committed_writes": 0,
+   "product_delta_occurrences": 1,
+   "product_read_occurrences": 0,
+   "product_write_occurrences": 0
+  }
+ },
+ "product_creators": [
+  {
+   "archive": "ub1_16",
+   "call": 0,
+   "changed": true,
+   "event": "S_unified_content_rule",
+   "key": [
+    0,
+    15
+   ],
+   "new": 2,
+   "old": 0
+  },
+  {
+   "archive": "uh2_fixed8",
+   "call": 0,
+   "changed": true,
+   "event": "S_uh2_rule_chain",
+   "key": [
+    0,
+    12
+   ],
+   "new": 1,
+   "old": 0
+  },
+  {
+   "archive": "uh2_fixed8",
+   "call": 1,
+   "changed": true,
+   "event": "S_uh2_rule_chain",
+   "key": [
+    0,
+    15
+   ],
+   "new": 2,
+   "old": 0
+  },
+  {
+   "archive": "uh2_continuous8",
+   "call": 1,
+   "changed": true,
+   "event": "S_endogenous_cond_chain",
+   "key": [
+    0,
+    12
+   ],
+   "new": 2,
+   "old": 0
+  }
+ ],
+ "product_delta_potential": [
+  {
+   "archive": "uh2_continuous8",
+   "base_after_value": 2,
+   "event": "S_endogenous_cond_chain",
+   "history_after_value": 0,
+   "product": [
+    0,
+    12
+   ],
+   "subsequent_call_archived": false,
+   "would_be_next_delta_if_next_call": true
+  },
+  {
+   "archive": "uh2_fixed8",
+   "base_after_value": 2,
+   "event": "S_uh2_rule_chain",
+   "history_after_value": 0,
+   "product": [
+    0,
+    15
+   ],
+   "subsequent_call_archived": false,
+   "would_be_next_delta_if_next_call": true
+  }
+ ],
+ "products": [
+  [
+   0,
+   12
+  ],
+  [
+   0,
+   15
+  ]
+ ],
+ "schema": "u1r-uh2-downstream-product-consumption-audit-v1",
+ "sources": {
+  "ub1_16": {
+   "path": "artifacts/U1_R_UNIFIED/unified_basis_v1/validation_16_result.json",
+   "sha256": "c1ddb0a4e77f6b2051efbbb5745e46f6e1866759280ed35042416923a30359bf"
+  },
+  "uh2_continuous8": {
+   "path": "artifacts/U1_R_UNIFIED/unified_history_v2/continuous_validation_8_result.json",
+   "sha256": "a77fab973f0756eb2f4dac41fb09b7d18a5e9d69260bf55f11c7f939148ac4e9"
+  },
+  "uh2_fixed8": {
+   "path": "artifacts/U1_R_UNIFIED/unified_history_v2/validation_8_result.json",
+   "sha256": "837a4ef760865cd6a9385e01a1e8b3efc3dbbf5cfd6e586fa0457758e0e58381"
+  },
+  "uh2_widechar6": {
+   "path": "artifacts/U1_R_UNIFIED/unified_history_v2/widechar_validation_6_result.json",
+   "sha256": "c60295eb9dca0259b551db91afb7aca5d3cd33e71159835cd3f0f0092956c831"
+  }
+ },
+ "subsequent_same_event_consumption": [
+  {
+   "archive": "uh2_fixed8",
+   "consumed": [
+    "offered_read",
+    "offered_read",
+    "offered_write",
+    "delta"
+   ],
+   "created_call": 0,
+   "event": "S_uh2_rule_chain",
+   "later_call": 1,
+   "product": [
+    0,
+    12
+   ]
+  }
+ ],
+ "zero_machine_transitions": true
+}

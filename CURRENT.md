@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-25 A · Q-GAP13-5 AUD-537—542内容控制口径更正与下游产品消费审计（零转移）。** [裁决](decisions/A_UH2_AUD537_542_DOWNSTREAM_PRODUCT_CONSUMPTION.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/NATIVE_CONTENT_CONTEXT_AUDIT.md) · [内容控制v2](science/Q-GAP13-5_UH2_CONTINUOUS/native_content_formed_context_control.json) · [下游消费审计](science/Q-GAP13-5_UH2_CONTINUOUS/downstream_product_consumption_audit.json) · [MAP](PROJECT_MAP.md)。接受537-542；补fixed链断言(after==before/写9=0,12=1/词变/三激活/无冲突/写15=2/charged40709)、连续负控(改变C.R0非孤立表值干预)、条件查表边界(非整转移干预，值0负控确认无激活，值1无执行)。下游审计：fixed call0创建[0,12]=1在call1被offered读/同值写/delta消费并保持值1，同时创建[0,15]=2；连续最终[0,12]=2与fixed最终[0,15]=2无后续调用无消费；其他出现属独立种子/候选不拼接；两最终base_after2≠history_after0若下一拍会成为delta但无归档下一拍/native prepare；缺失同种子第三拍对产品键有效读取且激活/提交依赖新值。值变化≠功能贡献/递归/共同Φ/自然；不建候选预算不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。
+
+
 **2026-12-25 A · Q-GAP13-5 AUD-531—536因果控制补全与既有原生关系内容控制上下文（零转移）。** [裁决](decisions/A_UH2_AUD531_536_CONTENT_FORMED_CONTEXT_CONTROL.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/ECP1_V5_CAUSAL_CONTROL_AUDIT.md) · [ECP-1 v6](science/Q-GAP13-5_UH2_CONTINUOUS/executable_common_primitive.json) · [原生内容控制上下文](science/Q-GAP13-5_UH2_CONTINUOUS/native_content_formed_context_control.json) · [MAP](PROJECT_MAP.md)。接受531-536；补同值第三提议(结果1/compare13→19)与等表项控制(结果1)分离多重性/窗选择/表值；因果对比为正干预非无效应阴性、合成非原生见证。结束常规ECP补丁，P仅判别工程控制。按AUD535检查既有原生关系：连续链call0原生写[0,11]0→2→call1 delta[0,11]激活三关系、清除[0,11]、冲突[0,12]{1,2}索引2表字[2,1,2,0]选中字段11=2结果2写[0,12]0→2；compare45/comp8/总40717≤GRANT；数学表项干预v→v；fixed链原生写改规则词[2,2,0,0]→[0,2,0,1]形成新关系写[0,15]=2。既有原生关系已控制形成与上下文，无需新原语/候选；仅两拍局部闭合无第三拍下游，不证共同Φ/递归/自然；不建候选预算不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。
 
 

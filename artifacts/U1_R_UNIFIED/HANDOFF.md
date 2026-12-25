@@ -676,3 +676,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-25 A · Q-GAP13-5 AUD-531—536内容控制上下文（零转移）
 
 [裁决](../../decisions/A_UH2_AUD531_536_CONTENT_FORMED_CONTEXT_CONTROL.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/ECP1_V5_CAUSAL_CONTROL_AUDIT.md)、[ECP-1 v6](../../science/Q-GAP13-5_UH2_CONTINUOUS/executable_common_primitive.json)、[原生内容控制上下文](../../science/Q-GAP13-5_UH2_CONTINUOUS/native_content_formed_context_control.json)、[MAP](../../PROJECT_MAP.md)。接受531-536；补同值/等表项控制；结束常规ECP补丁；既有原生关系连续链写[0,11]控制冲突表项写[0,12]，fixed链改规则词形成新关系；依赖/清除/本地费用闭合；不建候选预算/不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。
+
+
+## 2026-12-25 A · Q-GAP13-5 AUD-537—542下游产品消费审计（零转移）
+
+[裁决](../../decisions/A_UH2_AUD537_542_DOWNSTREAM_PRODUCT_CONSUMPTION.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/NATIVE_CONTENT_CONTEXT_AUDIT.md)、[内容控制v2](../../science/Q-GAP13-5_UH2_CONTINUOUS/native_content_formed_context_control.json)、[下游消费审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/downstream_product_consumption_audit.json)、[MAP](../../PROJECT_MAP.md)。接受537-542；fixed[0,12]=1被call1消费保持；最终[0,12]=2/[0,15]=2无后续；缺失同种子第三拍依赖；不建候选预算/不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。

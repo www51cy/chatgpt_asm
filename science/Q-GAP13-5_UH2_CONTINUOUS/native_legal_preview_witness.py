@@ -31,7 +31,7 @@ def loadmod(name, path):
 
 def main():
     sys.path.insert(0, str(ROOT / "bases/U1-R/src"))
-    from u1r import state as st, transition as tr
+    from u1r import state as st, transition as tr, relations as relmod
     ecp = loadmod("ecp_mod", ECP)
     M, BORN, C = st.M, st.BORN, st.C
     rows = [list(st.free(0)) for _ in range(C)]
@@ -66,6 +66,15 @@ def main():
     hw = st.HistoryWorld(base, hist_t)
     X, token, active, occ, after_input, releases, gates, rels, base_cost = tr.prepare(base, False)
     assert active == (0, 1)
+    # Direct derive recomputation over the same prepared snapshot (zero transition).
+    direct_rels = []
+    for j in active:
+        for k in range(0, 92, 4):
+            rr = relmod.derive(X, j, k, 0, occ, active)
+            if rr is not None:
+                direct_rels.append(rr)
+    direct_match = (tuple(direct_rels) == tuple(rels))
+    assert direct_match
     offered_native = []
     for r in rels:
         offered_native.append({
@@ -82,6 +91,18 @@ def main():
     assert out_p["eligible_count"] == 2
     assert out_p["committed_writes"] == [{"field": [1, 18], "value": 2}]
     assert out_p["cleared"] == [[1, 9]]
+    total_write_entries = 0
+    material_write_entries = 0
+    material_write_keys = set()
+    for r in offered_native:
+        for k, v in r["writes"]:
+            total_write_entries += 1
+            if M <= k[1] < BORN:
+                material_write_entries += 1
+                material_write_keys.add((k[0], k[1]))
+    assert out_c0["selector_work_units_uncharged"] == 0
+    assert out_p["selector_work_units_uncharged"] == total_write_entries
+    assert out_p["rejection_rounds"] == 0 and out_c0["rejection_rounds"] == 0
     result = {
         "schema": "u1r-uh2-native-legal-preview-witness-v1",
         "zero_machine_transitions": True,
@@ -92,12 +113,46 @@ def main():
         "constructed_legal_state": {
             "rows_legal": True, "history_legal": True,
             "active_slots": list(active), "base_cost": int(base_cost),
-            "slot0_parent_handle": int(st.handle(1, 1)), "slot1_parent_handle": int(st.handle(0, 1)),
+            "slot0_child_handle": int(st.handle(1, 1)), "slot1_parent_handle": int(st.handle(0, 1)),
             "target_field": [1, 18], "target_window_index": 2,
             "delta_field": [1, 9], "delta_window_index": 0,
             "native_offered_count": len(offered_native),
             "native_target_relations": target_rels,
-            "note": "Legal frozen World/HistoryWorld constructed for preview; state.legal and HistoryWorld validated; transition.prepare called once; no step/advance/evolve.",
+            "direct_derive_matches_prepare": direct_match,
+            "direct_derive_relation_count": len(direct_rels),
+            "phase_ledger": {
+                "profile": "unified", "tick": 0, "token": int(token),
+                "tape": [int(st.ABSENT)], "cursor": 0, "credit": 0,
+                "active": list(active), "occupied": list(occ),
+                "releases": [list(x) for x in releases],
+                "gates": [list(x) for x in gates],
+                "base_cost": int(base_cost),
+                "pre_rel_rows": [list(r) for r in X],
+                "history_rows": history,
+                "after_input_rows": [list(r) for r in after_input],
+                "offered_full": offered_native,
+                "pre_rel_sha256": hashlib.sha256(json.dumps([list(r) for r in X], separators=(",", ":")).encode()).hexdigest(),
+                "history_sha256": hashlib.sha256(json.dumps(history, separators=(",", ":")).encode()).hexdigest(),
+                "offered_sha256": hashlib.sha256(json.dumps(offered_native, separators=(",", ":"), sort_keys=True).encode()).hexdigest(),
+            },
+            "selector_and_rejection_accounting": {
+                "total_offered_write_entries": total_write_entries,
+                "material_write_entries_total": material_write_entries,
+                "distinct_material_write_keys": len(material_write_keys),
+                "selector_work_units_C0": out_c0["selector_work_units_uncharged"],
+                "selector_work_units_P_one_pass": out_p["selector_work_units_uncharged"],
+                "naive_per_key_scan_inspections_one_pass": total_write_entries * len(material_write_keys),
+                "naive_per_key_scan_inspections_two_passes": 2 * total_write_entries * len(material_write_keys),
+                "selector_work_charged": False,
+                "rejection_rounds_C0": out_c0["rejection_rounds"],
+                "rejection_rounds_P": out_p["rejection_rounds"],
+                "compare_cost_C0": out_c0.get("compare_cost"),
+                "compare_cost_P": out_p.get("compare_cost"),
+                "composition_cost_C0": out_c0.get("composition_cost"),
+                "composition_cost_P": out_p.get("composition_cost"),
+                "note": "Selector work is one-pass count of all offered write entries inspected (4328), uncharged; not converted to credit units; full resource closure not shown.",
+            },
+            "note": "Legal frozen World/HistoryWorld constructed for preview; state.legal and HistoryWorld validated; transition.prepare called once; direct relations.derive recomputation matches; no step/advance/evolve.",
         },
         "predictions": {
             "C0": {"eligible_count": out_c0["eligible_count"], "committed_writes": out_c0["committed_writes"],
@@ -108,7 +163,7 @@ def main():
         },
         "discrimination": "Native legal derive preview offers two relations writing [1,18] values0/1; C0 reads target window2 (no delta) -> no eligible/commit; P selects window0 from pre-eligibility offered values{0,1} index0 parity0, includes delta [1,9] -> both eligible, conflict lookup window0 entry0=2 -> commits [1,18]=2 and clears [1,9].",
         "boundaries": [
-            "Zero machine transitions; prepare-only preview on a constructed legal state, not an actual step or natural history.",
+            "Zero machine transitions; prepare-only preview on a constructed legal state, not an actual step or natural history; full prepare ledger archived; direct derive recomputation matches prepare.",
             "Constructed state is legal under state.legal/HistoryWorld but not shown reachable from archived seeds; P is fixed parity selector, not endogenous content formation.",
             "No new budget/replay/frozen change; native execution of P would require new prereg + independent D admission + user authorization.",
         ],

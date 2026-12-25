@@ -164,6 +164,16 @@ def primitive_step(rows, history, offered, policy, base_cost, budget=GRANT):
     ctx_map = {}
     selector_work_units = 0
     material_write_keys = []
+    offered_values_by_key = {}
+    if policy == "P_pre_eligibility_parity":
+        # One bounded aggregation pass over all offered write entries; every
+        # inspected entry is counted as selector work (material or not).
+        for r in offered:
+            for k, v in r["writes"]:
+                selector_work_units += 1
+                key = (int(k[0]), int(k[1]))
+                if M <= key[1] < BORN:
+                    offered_values_by_key.setdefault(key, set()).add(int(v))
     for r in offered:
         for k, _ in r["writes"]:
             key = (int(k[0]), int(k[1]))
@@ -171,18 +181,13 @@ def primitive_step(rows, history, offered, policy, base_cost, budget=GRANT):
                 material_write_keys.append(key)
     for key in material_write_keys:
         if policy == "C0_field_window":
-            base = context_window_for_key(rows, offered, key, policy)
+            base = ((key[1] - M) // 4) * 4
         else:
-            # actual scan of offered write entries for this key
-            scanned = 0
-            vals = set()
-            for r in offered:
-                for k, v in r["writes"]:
-                    if (int(k[0]), int(k[1])) == key:
-                        scanned += 1
-                        vals.add(int(v))
-            selector_work_units += scanned
-            base = context_window_for_key(rows, offered, key, policy)
+            vals = sorted(offered_values_by_key.get(key, set()))
+            if len(vals) >= 2 and all(v in (0, 1, 2) for v in vals) and tuple(vals) in TABLE_INDEX:
+                base = 4 * (TABLE_INDEX[tuple(vals)] % 2)
+            else:
+                base = ((key[1] - M) // 4) * 4
         ctx_map[key] = base
         context_selection[key] = {"relative_base": base,
                                   "fields": [[key[0], M + base + i] for i in range(4)]}
@@ -464,7 +469,9 @@ def main():
     import itertools
     closure_word_stats = {"words_tested": 0, "initial_index3_valid": 0,
                           "initial_valid_but_surviving_index0_invalid": 0,
-                          "hole_committed": 0, "max_rejection_rounds": 0}
+                          "hole_committed": 0, "max_rejection_rounds": 0,
+                          "valid_commit_cases": 0, "no_commit_cases": 0,
+                          "one_removal_round_cases": 0, "two_removal_round_cases": 0}
     for w in itertools.product(range(4), repeat=4):
         closure_word_stats["words_tested"] += 1
         rw = [[0] * (BORN + 1) for _ in range(C)]
@@ -485,6 +492,14 @@ def main():
                 closure_word_stats["initial_valid_but_surviving_index0_invalid"] += 1
         closure_word_stats["max_rejection_rounds"] = max(closure_word_stats["max_rejection_rounds"],
                                                          outw.get("rejection_rounds", 0))
+        if outw["committed_writes"]:
+            closure_word_stats["valid_commit_cases"] += 1
+        else:
+            closure_word_stats["no_commit_cases"] += 1
+        if outw.get("rejection_rounds", 0) == 1:
+            closure_word_stats["one_removal_round_cases"] += 1
+        elif outw.get("rejection_rounds", 0) == 2:
+            closure_word_stats["two_removal_round_cases"] += 1
         for cw in outw["committed_writes"]:
             if M <= cw["field"][1] < BORN and cw["value"] not in (0, 1, 2):
                 closure_word_stats["hole_committed"] += 1
@@ -492,29 +507,33 @@ def main():
     assert closure_word_stats["initial_index3_valid"] == 192
     assert closure_word_stats["initial_valid_but_surviving_index0_invalid"] == 48
     assert closure_word_stats["hole_committed"] == 0
+    assert closure_word_stats["valid_commit_cases"] == 144
+    assert closure_word_stats["no_commit_cases"] == 112
+    assert closure_word_stats["one_removal_round_cases"] == 208
+    assert closure_word_stats["two_removal_round_cases"] == 48
 
     # AUD-515 exhaustive P selector value sets over {0,1,2,3}
     selector_stats = {"sets_tested": 0, "no_keyerror": 0, "ternary_parity_selected": 0,
-                      "nonternary_fallback_target": 0}
+                      "nonternary_fallback_target": 0, "target_field": [0, 18],
+                      "target_window_base": 8}
     for size in (2, 3):
         for vals in itertools.combinations(range(4), size):
             selector_stats["sets_tested"] += 1
             rowsv = [[0] * (BORN + 1) for _ in range(C)]
-            offv = [{"actor": i, "address": 48, "reads": [], "writes": [[[0, 10], v]]}
+            offv = [{"actor": i, "address": 48, "reads": [], "writes": [[[0, 18], v]]}
                     for i, v in enumerate(vals)]
-            try:
-                base = context_window_for_key(rowsv, offv, (0, 10), "P_pre_eligibility_parity")
-                selector_stats["no_keyerror"] += 1
-                if all(v in (0, 1, 2) for v in vals):
-                    exp = 4 * (TABLE_INDEX[tuple(vals)] % 2)
-                    assert base == exp
-                    selector_stats["ternary_parity_selected"] += 1
-                else:
-                    assert base == ((10 - M) // 4) * 4
-                    selector_stats["nonternary_fallback_target"] += 1
-            except Exception:
-                pass
+            base = context_window_for_key(rowsv, offv, (0, 18), "P_pre_eligibility_parity")
+            selector_stats["no_keyerror"] += 1
+            if all(v in (0, 1, 2) for v in vals):
+                exp = 4 * (TABLE_INDEX[tuple(vals)] % 2)
+                assert base == exp, (vals, base, exp)
+                selector_stats["ternary_parity_selected"] += 1
+            else:
+                assert base == 8, (vals, base)
+                selector_stats["nonternary_fallback_target"] += 1
     assert selector_stats["sets_tested"] == 10 and selector_stats["no_keyerror"] == 10
+    assert selector_stats["ternary_parity_selected"] == 4
+    assert selector_stats["nonternary_fallback_target"] == 6
 
     # AUD-515 validator rejection tests
     def expect_value_error(fn):
@@ -595,8 +614,25 @@ def main():
                             hist_stats["invariants_ok"] += 1
     assert hist_stats["cases"] == hist_stats["invariants_ok"]
 
+    # Two incompatible single writers: each individually feasible, simultaneous closure removes both.
+    rows_two = [[0] * (BORN + 1) for _ in range(C)]
+    hist_two = [list(r) for r in rows_two]
+    hist_two[0][0] = 1  # delta at slot0 field0 (E)
+    rows_two[0][0] = 0
+    offered_two = [
+        {"actor": 0, "address": 48, "reads": [[[0, 0], 0]], "writes": [[[0, 4], 0]]},
+        {"actor": 1, "address": 48, "reads": [[[0, 0], 0]], "writes": [[[0, 4], 1]]},
+    ]
+    out_two = primitive_step(rows_two, hist_two, offered_two, "C0_field_window", 1000)
+    assert out_two["blocked_keys"] == [[0, 4]] and out_two["committed_writes"] == []
+    closure_not_max = {"two_incompatible_single_writers_each_individually_feasible": True,
+                       "simultaneous_closure_removes_both": True,
+                       "committed_writes": out_two["committed_writes"],
+                       "blocked_keys": out_two["blocked_keys"],
+                       "note": "Deterministic simultaneous maximal-removal closure is not a maximum-cardinality feasible surviving subset."}
+
     result = {
-        "schema": "u1r-uh2-executable-common-primitive-v3-aud513-517",
+        "schema": "u1r-uh2-executable-common-primitive-v4-aud519-523",
         "zero_machine_transitions": True,
         "sources": {k: {"path": v, "sha256": sha(ROOT / v)} for k, v in ARCHIVES.items()},
         "input_domain": {
@@ -644,7 +680,8 @@ def main():
             "validator_rejections": validator_tests,
             "history_update_invariants": hist_stats,
         },
-        "rejection_closure_semantics": "Declared deterministic maximal-removal closure: repeatedly remove all writers of any blocked key (nonmaterial conflict, nonternary material conflict, or invalid table result) until stable; rounds bounded by number of eligible relations (<=69). This is the primitive's explicit semantics, not an assumption of native reachability or native one-pass behavior.",
+        "rejection_closure_semantics": "Declared deterministic simultaneous maximal-removal closure: repeatedly remove all writers of any blocked key (nonmaterial conflict, nonternary material conflict, or invalid table result) until stable; rounds bounded by number of eligible relations (<=69). It is not a maximum-cardinality feasible surviving subset (two incompatible single writers each individually feasible are both removed). This is the primitive's explicit semantics, not an assumption of native reachability or native one-pass behavior.",
+        "rejection_closure_not_maximum_feasible_subset": closure_not_max,
         "counterexample_and_boundary_checks": {
             "stale_lookup_after_rejection_fixed": {"blocked_keys": out_stale["blocked_keys"],
                                                    "surviving_values": out_stale["composed_conflicts"][0]["values"],
@@ -658,7 +695,7 @@ def main():
                                                                "rows_unchanged": out_reject["rows_out"] == rows4,
                                                                "retained": out_reject["retained"]},
             "selector_work_units_uncharged": True,
-            "selector_work_actual_scan": "C0 selector work 0; P counts offered write entries scanned per material key; recorded uncharged; finite bound from offered<=69 and writes<=306",
+            "selector_work_actual_scan": "C0 selector work 0; P performs one bounded aggregation pass over all offered write entries and counts every inspected entry once; recorded uncharged; finite bound from offered<=69 and writes<=306",
             "legality_checked": False,
             "rejection_status_note": "Blocked writers are returned in rejected_relations/blocked_keys; status COMMIT means surviving writes commit, not all writers commit. Q_REJECT/legality/epoch/EOF/derive/AGE/GATE/widechar are outside this restricted primitive.",
         },
@@ -666,7 +703,7 @@ def main():
             "ECP-1 is an executable mathematical primitive on a restricted step-package domain, not a u1r candidate source or machine run; no new budget/replay/frozen change.",
             "P is a distinct executable policy reproducing inherited archived witnesses and making a discriminating prediction; it is not claimed superior, native-reachable, legal on full World, endogenous context selection, or common Phi. P uses a fixed parity selector.",
             "C0 remains existing tested law; P's context selection from pre-eligibility offered values is an explicit design choice, not derived necessity.",
-            "Selector work is recorded uncharged (C0=0; P actual offered-write scan count); cost formula matches archived calls because selected windows coincide there. History update matches _latent_history formula on bounded invariants but is not compared to all native history matrices; full rollback/legality/epoch/widechar closure is not proven.",
+            "Selector work is recorded uncharged (C0=0; P one-pass offered material write entry count); cost formula matches archived calls because selected windows coincide there. History update matches _latent_history formula on bounded invariants but is not compared to all native history matrices; full rollback/legality/epoch/widechar closure is not proven.",
             "Synthetic discriminating rows have S=0 and externally supplied offered relations; they are not native reachable states.",
         ],
     }

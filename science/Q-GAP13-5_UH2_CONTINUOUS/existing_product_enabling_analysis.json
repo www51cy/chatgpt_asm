@@ -1162,6 +1162,7 @@
   "AUD-741—746: factorization aggregate eligible47 (8+39), distinct bundles36 (7+29), fewer representatives11, checks66/66, field value-set maps equal11/11; D did not independently replay all checks. Conditional algebra lemma: identical write bundles same blocked-key intersection, dedup preserves per-key value sets/table/cost, cleared keys preserved only if committed; stale read validation before grouping; no full transition equivalence proof. Defect corrected: factorized_stage now checks credit and Q legality/status, clears only on COMMIT, exceptions/reject clear nothing; ALLOC still scans46 offers, eligible2 distinct bundles2 no reduction; group union reads197=92+3+102; member0 delta key is potential support not actual clear; actual native clears none; group union intersection equals union member intersections for eligible, inactive members cannot add delta keys, preserve member provenance, overclear claim rejected. Factorization closed as conditional lemma: no resource improvement (same39068, grouping overhead not costed), GATE/AGE invalidation not independently tested, no further engineering equivalence rounds. Content-driven context candidate CAND-CTX-FORM-1 consolidates existing context formation under capacity (fixed/US1 P9&P12 new reader, continuous P11 context, widechar external, token49 control redirect) with explicit state/formation/consumption/history/cost; no discriminating new capability beyond A; B/C/per-key/factorization obstructions recorded; no P0 expansion/native.",
   "AUD-747—752: factorization remaining limitations recorded (prepare before raw credit precheck, no all-member stale validation, no charged-cost successor, not full transition); D748 independently summed 47/36/66/11 flags but did not rerun checks. CAND-CTX-FORM-1 classified BASELINE_CONSOLIDATION_NOT_DISTINCT_CANDIDATE (changed_transition_law=false, discriminating_witness=false, existing evidence boundaries retained). Capacity envelope from resources.py: absent bases26464/33120/39776 residual25896/19240/12584; present bases28512/37216/45920 residual23848/15144/6440; max scanned windows23/46/69; three active present average compare allowance <=6440/69=93.333 before composition; conditional budget bound only, not physical refinement/reachable overload proof. Genuinely different candidate CAND-CTX-ADDR-1 uses lexicographically smallest conflicting relation instruction word as conflict table word instead of target aligned window, same other constraints; bounded discriminating calculation on two archived conflicts: fixed table_history_trigger A table [2,1,0,0] result2 vs D selected [0,2,0,2] index0=0; continuous target12 A table [2,1,2,0] result2 vs D selected [0,2,0,1] index2=0; D rejected by both archived conflicts, A matches both; bounded calculation not impossibility proof; no relabel A/P0/native.",
   "AUD-753—758: candidate D helper corrected to use raw committed_participating conflict maps (fixed actors1/2 word0202, continuous actors0/1 words0201/0202); prior AUD483-488 W1 already rejected every individual participating writer word at same index on seven conflicts, lexicographic selection is subset, two checks are inherited corroboration not new structural obstruction; cost of selecting relation words/effective context reads/history unproved; reject exact inheritance only not universal viability. PROJECT_MAP synthesis updated: major UH2/alternative/atomicity/factorization/context-address findings integrated into S01 with explicit inference/feedback chain, inherited W1 vs novel work distinguished, BR-W/H04/H05/H10/U10/D01-07 constraints linked to next construction rationale, contemporaneous rationale/actual inherited objects recorded; no daily audit nodes; no ex ante map-guidance claim; D review/memory-free continuation/maintenance still required before MAP acceptance.",
+  "AUD-759—764: W1 scope clarified to seven snapshots single participating writer same-index only, not changed participant sets/joint contexts; candidate D contract reconciled as proposed assumptions not established (effective reads/history/cost uncosted), retrospective participant filter is negative control not executable candidate law. MAP v0.6 corrections: BR-W reference not proven ASM ancestor; B loses exact projection/history not necessarily functionality; effective read/clear statements scoped to UH2 not all US1/legacy; decision input link fixed to ../PROJECT_MAP.md; MAP node/edge/gap blocks unchanged (48/89, sole S01 active). Next requirement derived from ROOT/Q3-Q5: existing productive organization remains available and actually contributes to formation of another effective organization under bounded resources, distinguishing preservation from replacement; evaluate against archived positive/negative evidence before construction; no forced novelty; no more routine MAP prose revisions; memory-free continuation/maintenance remains separate and not certified this session.",
   "Widechar external source changes same-call offered relations; across-call dependency replenishment unobserved, not impossible.",
   "GAP13/U10/common Phi OPEN; 9b/10 not passed; no downstream reuse or recursive accumulation proof."
  ],
@@ -8322,7 +8323,7 @@
   ]
  },
  "evidence_separation": {
-  "audit_basis": "D AUD-753-758 participating conflict participant filter, inherited W1 obstruction distinction, unproved cost/context specification, exact-inheritance rejection scope, and PROJECT_MAP synthesis derived here with SHA256 bindings; no native transition, new budget, or frozen change.",
+  "audit_basis": "D AUD-759-764 W1 scope reconciliation, candidate D contract proposed-assumption flags, MAP BR-W/B/UH2 scope corrections and specific ROOT/Q3-Q5 testable requirement derived here with SHA256 bindings; no native transition, new budget, or frozen change.",
   "constructed_mathematical_variants": "3x2 relation-stage conditional grid, odd-arg/even variants, and endpoint/restore patches are pure mathematical variants, not actual archived commits or native runs.",
   "external_physical_sources": "widechar external token (actual archived single call); E5 gate/TTL from separate D04 v0.3 lineage (README verified elsewhere); not UH2 natural evidence.",
   "internal_products": "fixed/continuous actual archived finite chains; US1 actual archived joint rule formation.",
@@ -14093,7 +14094,7 @@
   "supported_instruction_requires_prefix_change_from_2_1": true,
   "write_fields_disjoint_from_prefix_fields": true
  },
- "schema": "u1r-uh2-existing-product-enabling-analysis-v22-aud753-758",
+ "schema": "u1r-uh2-existing-product-enabling-analysis-v23-aud759-764",
  "sources": {
   "continuous8": {
    "path": "artifacts/U1_R_UNIFIED/unified_history_v2/continuous_validation_8_result.json",
@@ -14158,6 +14159,7 @@
     "no_preinstalled_index": true
    },
    "candidate_D_context_address_law": {
+    "W1_scope": "AUD483-488 W1 excludes every single participating writer same-index entry on seven snapshots; does not exclude changed participant sets or joint contexts",
     "bounded_discriminating_calculation": {
      "continuous_cond_chain_call1": {
       "A_result": 2,
@@ -14266,10 +14268,11 @@
     },
     "contract": {
      "competition": "atomic whole-writer blocking preserved; material conflict table word from min conflicting relation word; nonmaterial whole-writer block preserved",
-     "effective_reads_activation": "same as A",
-     "history": "same latent clear/retain on COMMIT",
+     "contract_reconciled_with_unproved_flags": true,
+     "effective_reads_activation": "PROPOSED_ASSUMPTION_NOT_ESTABLISHED: assumes same as A; selecting relation words requires reading their words/effective context/history unspecified",
+     "history": "PROPOSED_ASSUMPTION_NOT_ESTABLISHED: assumes same latent clear/retain on COMMIT; effective context/history reads not specified",
      "no_persistent_index": true,
-     "resources": "same base/compare/history/latent/composition formula; no new cost",
+     "resources": "PROPOSED_ASSUMPTION_NOT_ESTABLISHED: same base/compare/history/latent/composition formula claimed but word selection has uncosted reads; no same-cost proof",
      "state_derive_physics": "same frozen state/physics/derive"
     },
     "cost_claim_unproved": {
@@ -14300,6 +14303,7 @@
      "reference": "decisions/A_UH2_AUD483_488_COMMON_CONTENT_COMBINATION_LAW.md"
     },
     "rejects_exact_inheritance_not_universal_viability": true,
+    "retrospective_participant_filter_is_negative_control_not_executable_candidate_law": true,
     "status": "REJECTED_EXACT_INHERITANCE_ON_ARCHIVED_CONFLICTS_NOT_UNIVERSAL_VIABILITY"
    },
    "capacity_envelope_from_resources": {

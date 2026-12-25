@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-25 A · Q-GAP13-5 AUD-759—764 W1范围与具体可检验要求（零转移）。** [裁决](decisions/A_UH2_AUD759_764_W1_SCOPE_AND_TESTABLE_REQUIREMENT.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/W1_MAP_V06_AUDIT.md) · [产品使能v23](science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json) · [MAP v0.6草稿](PROJECT_MAP.md)。接受759-764；候选D契约调和为未证假设（选词读/history/cost未证）；W1仅排除七快照单参与写者同索引非改变参与集合/联合上下文；回顾性participant filter负控非可执行候选律；MAP修正BR-W参考非已证祖先、B损失exact projection/history非必然功能、effective/clear限UH2、decision相对链接；MAP 48节点/89边/gaps不变；从ROOT/Q3-Q5派生可检验要求：既有有效生产组织固定资源内保持可用并实际参与形成另一有效组织，区分保持/替换，先评估归档正反证据，不强制新颖；停止例行MAP文字修订，待独立无记忆接续/维护演练，MAP仍v0.6 DRAFT未ACCEPTED。零转移；不新运行预算网格候选不改冻结旧入口；GAP13/U10/Φ OPEN，9b/10未通过。
+
+
 **2026-12-25 A · Q-GAP13-5 AUD-753—758 W1继承、候选D修正与MAP综合（零转移）。** [裁决](decisions/A_UH2_AUD753_758_W1_INHERITED_CONTEXT_ADDRESS_AND_MAP_SYNTHESIS.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/CTX_ADDR_MAP_AUDIT.md) · [产品使能v22](science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json) · [MAP v0.6草稿](PROJECT_MAP.md)。接受753-758（有界负控；MAP指导未建立）；候选D helper改raw committed_participating（fixed actors1/2 word0202，continuous actors0/1 words0201/0202）两归档冲突均D0 vs A2；W1障碍继承自AUD483-488七冲突（lexicographic为子集），两检查为继承佐证非新障碍；选词成本/有效上下文读与history未证，仅拒绝exact inheritance非普遍viability。PROJECT_MAP升v0.6 DRAFT snapshot e83584d8：S01新增§4.2.1综合推理/反馈链（effective target-window/atomic ALLOC反例/factorization条件引理无收益/capacity envelope6440/69/candidate D exact-inheritance负控）、链接BR-W/H04/H05/H10/U10/D01-07约束、记录实际继承对象与下一构造事前理由；无新节点/边、无逐日审计节点；不声称地图曾事前指导旧候选；待D语义复核/无记忆接续/维护演练后才可ACCEPTED。零转移；不新运行预算网格候选不改冻结旧入口；GAP13/U10/Φ OPEN，9b/10未通过。
 
 

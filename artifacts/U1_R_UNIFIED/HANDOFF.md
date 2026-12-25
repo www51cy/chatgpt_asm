@@ -861,3 +861,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-25 A · Q-GAP13-5 AUD-753—758 W1/候选D/MAP综合（零转移）
 
 [裁决](../../decisions/A_UH2_AUD753_758_W1_INHERITED_CONTEXT_ADDRESS_AND_MAP_SYNTHESIS.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/CTX_ADDR_MAP_AUDIT.md)、[产品使能v22](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受753-758；候选D raw participants修正；W1继承非新障碍；成本未证/exact-inheritance范围；MAP v0.6 DRAFT S01综合与约束链接，待D复核。零转移，不新运行预算网格候选不改冻结旧入口；GAP13/U10/Φ OPEN，9b/10未通过。
+
+
+## 2026-12-25 A · Q-GAP13-5 AUD-759—764 W1范围/要求（零转移）
+
+[裁决](../../decisions/A_UH2_AUD759_764_W1_SCOPE_AND_TESTABLE_REQUIREMENT.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/W1_MAP_V06_AUDIT.md)、[产品使能v23](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受759-764；候选D契约未证调和；W1范围/回顾性负控；MAP BR-W/B/UH2/链接修正；ROOT/Q3-Q5具体可检验要求；停止例行MAP文字修订，待无记忆接续。零转移，不新运行预算网格候选不改冻结旧入口；GAP13/U10/Φ OPEN，9b/10未通过。

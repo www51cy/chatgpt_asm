@@ -34,3 +34,8 @@
 
 - 接受AUD-723—728；全部零机器转移/只读归档/纯函数；未新建候选或UH-3、未改冻结/旧入口/GRANT/旧证据、未申请或消耗预算、未运行原生调用/自动网格；MAP无节点或边变化；GAP-13/U10/共同Φ OPEN；9b/10未通过。
 - 下一步（零转移）：可在CAND-CTX-CAP-1显式law上寻找当前maps无法区分但可数学推导的判别见证，或进一步限定capability regression/credit/Q条件；不扩展P0、不预装评估器、不申请原生运行；任何新候选/实验须新预注册+独立D准入+用户明确授权。
+
+
+## 后续更正（AUD-729—734，2026-12-25）
+
+- D729确认A epoch总13/B总8，D AUD725 A total10算术错误撤回；C scope/cost/ABC closed确认。CAND-CTX-CAP-1在11 maps无判别（七无冲突；四后继各3 R0冲突、零mixed blocked/unblocked关系；token49单写LOAD不可救）。合法原子ALLOC反例：两live epoch1 parents+free slot2 epoch0，各103写，冲突(2,6)PARENT513/515；per-key union103 keys非法unfinished owner且Q invalid仍返回union/清history；native whole-writer blocked both union empty legal；候选缺nonternary/HOLE拒绝/stale read/credit precheck/原子history等语义；per-key候选拒绝准入，返回context formation/bounded scanning结构瓶颈；无P0/原生。详见 [AUD-729—734](A_UH2_AUD729_734_ATOMIC_ALLOC_COUNTEREXAMPLE_AND_CANDIDATE_REJECTION.md)。

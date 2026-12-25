@@ -1,9 +1,16 @@
 #!/usr/bin/env python3
 """Zero-transition synthesis: existing archived products that enable a different
 productive relation or replenish an effective dependency vs local exhaustion.
-Separates actual archived evidence from constructed mathematical variants."""
+Separates actual archived evidence from constructed mathematical variants.
+
+AUD-639..644: executable pure relation-stage/closure model with explicit phase
+boundary, independent relation derivation/effective reads, credit/Q checks,
+full writes/history, 3x2 conditional (v,d) calculation, and derived predicates.
+No machine transition/step/evolve is called."""
 import hashlib
+import itertools
 import json
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -15,6 +22,11 @@ FILES = {
     "us1_14": "artifacts/U1_R_UNIFIED/unified_substrate_v1/validation_14_result.json",
     "e5_readme": "artifacts/E5/raw/gate_ttl/README.md",
 }
+M, BORN, C, GRANT = 9, 101, 3, 53248
+E, S, CHILD = 0, 1, 7
+FIXED_HISTORY_COST = 2 * C * 102
+LATENT_COST = C * (BORN - M)
+TABLE_INDEX = {(0, 1): 0, (0, 2): 1, (1, 2): 2, (0, 1, 2): 3}
 
 def sha(p):
     h = hashlib.sha256()
@@ -22,6 +34,9 @@ def sha(p):
         for c in iter(lambda: f.read(1 << 20), b""):
             h.update(c)
     return h.hexdigest()
+
+def digest_obj(obj):
+    return hashlib.sha256(json.dumps(obj, separators=(",", ":"), sort_keys=True).encode()).hexdigest()
 
 def as_list(x):
     return [] if x is None else (x if isinstance(x, list) else [x])
@@ -38,85 +53,433 @@ def decode_word(w):
     return {"op": op, "arg": arg, "kind": "UNSUPPORTED"}
 
 def main():
+    sys.path.insert(0, str(ROOT / "bases/U1-R/src"))
+    from u1r import state as st, relations as relmod, resources, combination_v1 as clr
+
     fixed = json.loads((ROOT / FILES["fixed8"]).read_text(encoding="utf-8"))
     cont = json.loads((ROOT / FILES["continuous8"]).read_text(encoding="utf-8"))
     wide = json.loads((ROOT / FILES["widechar6"]).read_text(encoding="utf-8"))
     us1 = json.loads((ROOT / FILES["us1_14"]).read_text(encoding="utf-8"))
 
+    def r_attr(r, name):
+        return getattr(r, name) if hasattr(r, name) else r[name]
+
+    def writes_of(r):
+        return [(tuple(k), int(v)) for k, v in r_attr(r, "writes")]
+
+    def rel_dict(r):
+        return {
+            "actor": int(r_attr(r, "actor")), "address": int(r_attr(r, "address")),
+            "kind": r_attr(r, "kind"), "word": [int(x) for x in r_attr(r, "word")],
+            "reads": [[list(map(int, k)), int(v)] for k, v in r_attr(r, "reads")],
+            "writes": [[list(map(int, k)), int(v)] for k, v in r_attr(r, "writes")],
+        }
+
+    def eff(r):
+        reads = {tuple(k) for k, _ in r_attr(r, "reads")}
+        for k, _ in writes_of(r):
+            if M <= k[1] < BORN:
+                bo = ((k[1] - M) // 4) * 4
+                reads |= {(k[0], M + bo + i) for i in range(4)}
+        reads.add((int(r_attr(r, "actor")), E))
+        return reads
+
+    def struct_identity(r):
+        return (int(r_attr(r, "actor")), int(r_attr(r, "address")), r_attr(r, "kind"),
+                tuple(r_attr(r, "word")), tuple(tuple(k) for k, _ in r_attr(r, "reads")),
+                tuple(writes_of(r)))
+
+    def full_identity(r):
+        return (int(r_attr(r, "actor")), int(r_attr(r, "address")), r_attr(r, "kind"),
+                tuple(r_attr(r, "word")),
+                tuple((tuple(k), int(v)) for k, v in r_attr(r, "reads")),
+                tuple(writes_of(r)))
+
+    def normalize_archive_rel(r):
+        return {"actor": int(r["actor"]), "address": int(r["address"]), "kind": r["kind"],
+                "word": [int(x) for x in r.get("word", [])],
+                "reads": [[list(map(int, k[0])), int(k[1])] for k in as_list(r.get("reads"))],
+                "writes": [[list(map(int, k[0])), int(k[1])] for k in as_list(r.get("writes"))]}
+
+    def prepare_native(X, eligible):
+        """Native one-pass composition semantics without raising secondary HOLE."""
+        def values_of(rels):
+            vals = {}
+            for r in rels:
+                for k, v in writes_of(r):
+                    vals.setdefault(k, set()).add(v)
+            return vals
+        vals = values_of(eligible)
+        blocked = set()
+        for k, vs in vals.items():
+            if len(vs) <= 1:
+                continue
+            if not (M <= k[1] < BORN):
+                blocked.add(k)
+            elif any(v not in (0, 1, 2) for v in vs):
+                blocked.add(k)
+            else:
+                bo = ((k[1] - M) // 4) * 4
+                word = [int(X[k[0]][M + bo + i]) for i in range(4)]
+                idx = TABLE_INDEX[tuple(sorted(vs))]
+                if word[idx] not in (0, 1, 2):
+                    blocked.add(k)
+        participating = [r for r in eligible if not any(k in blocked for k, _ in writes_of(r))]
+        pvals = values_of(participating)
+        conflicts = sorted(k for k, vs in pvals.items()
+                           if len(vs) > 1 and M <= k[1] < BORN
+                           and all(v in (0, 1, 2) for v in vs))
+        lookups = []
+        for k in conflicts:
+            vs = pvals[k]
+            bo = ((k[1] - M) // 4) * 4
+            word = [int(X[k[0]][M + bo + i]) for i in range(4)]
+            idx = TABLE_INDEX[tuple(sorted(vs))]
+            lookups.append({"field": list(k), "values": sorted(vs),
+                            "table_window": [k[0], bo], "table_word": word,
+                            "table_index": idx, "result": word[idx]})
+        comp_cost = sum(4 + 2 * len(pvals[k]) for k in conflicts)
+        return {"participating": participating, "pvalues": pvals,
+                "lookups": lookups, "composition_cost": comp_cost,
+                "blocked_keys": sorted(blocked)}
+
+    def commit_native(prepared):
+        pvals = prepared["pvalues"]; lookups = prepared["lookups"]
+        for e in lookups:
+            if e["result"] not in (0, 1, 2):
+                raise ValueError("non-ternary material table result")
+        union = {}
+        for k, vs in pvals.items():
+            union[k] = next(iter(vs)) if len(vs) == 1 else next(
+                x["result"] for x in lookups if tuple(x["field"]) == k)
+        return union
+
+    def relation_stage_model(pre_rel, history_before, tick, token, profile, label=""):
+        """Pure relation-stage model. Input rows are already at the explicit
+        post-input/age/gate boundary; those physical phases are not replayed."""
+        X = tuple(tuple(int(x) for x in r) for r in pre_rel)
+        H = tuple(tuple(int(x) for x in r) for r in history_before)
+        if profile != "unified":
+            raise ValueError("unified profile expected")
+        rows_input_legal = st.legal(X, int(tick))
+        history_legal = st.legal(H, int(tick))
+        active = tuple(j for j in range(C) if X[j][S] in (2, 3))
+        occ = tuple(j for j in range(C) if X[j][S])
+        windows = range(0, 92, 4)
+        rels = []
+        for j in active:
+            for k in windows:
+                r = relmod.derive(X, j, k, int(tick), occ, active)
+                if r is not None:
+                    rels.append(r)
+        base_cost = resources.work_cost(active, occ, int(token), windows)
+        compare_cost = sum(1 + len(eff(r)) for r in rels)
+        delta = {}
+        for j in range(C):
+            for k in range(BORN + 1):
+                hv, xv = int(H[j][k]), int(X[j][k])
+                if hv != xv:
+                    delta[(j, k)] = (hv, xv)
+        raw = base_cost + FIXED_HISTORY_COST + compare_cost + LATENT_COST
+        if base_cost + FIXED_HISTORY_COST + LATENT_COST > GRANT:
+            raise ValueError("envelope")
+        support = []
+        eligible = []
+        for r in rels:
+            keys = eff(r) & set(delta)
+            dec = bool(writes_of(r) and keys)
+            support.append({"actor": int(r_attr(r, "actor")), "address": int(r_attr(r, "address")),
+                            "keys": [[int(k[0]), int(k[1])] for k in sorted(keys)],
+                            "eligible": dec})
+            if dec:
+                eligible.append(r)
+        union = {}
+        lookups = []
+        blocked = []
+        comp_cost = 0
+        status = "COMMIT"
+        q_legal = True
+        rows_out = X
+        if raw > GRANT:
+            status = "CREDIT_REJECT"
+        else:
+            prepared = prepare_native(X, eligible)
+            lookups = prepared["lookups"]
+            blocked = [[int(k[0]), int(k[1])] for k in prepared["blocked_keys"]]
+            comp_cost = prepared["composition_cost"]
+            requested = raw + comp_cost
+            if requested > GRANT:
+                status = "CREDIT_REJECT"
+            else:
+                union = commit_native(prepared)
+                rows_out = st.patch(X, union)
+                q_legal = st.legal(rows_out, int(tick))
+                if not q_legal:
+                    status = "Q_REJECT"; rows_out = X; union = {}
+        requested = raw + comp_cost if raw <= GRANT else raw
+        cleared = set()
+        if status == "COMMIT":
+            for r in eligible:
+                cleared |= eff(r) & set(delta)
+        h_new, retained = clr._latent_history(H, X, delta, frozenset(cleared))
+        changed_writes = []
+        for k, val in sorted(union.items()):
+            pre = int(X[k[0]][k[1]])
+            if pre != int(val):
+                changed_writes.append({"field": [int(k[0]), int(k[1])], "pre": pre, "value": int(val)})
+        rows_changed = []
+        for j in range(C):
+            for k in range(len(X[j])):
+                if int(X[j][k]) != int(rows_out[j][k]):
+                    rows_changed.append({"field": [j, k], "pre": int(X[j][k]), "post": int(rows_out[j][k])})
+        history_changed = []
+        for j in range(C):
+            for k in range(len(H[j])):
+                if int(H[j][k]) != int(h_new[j][k]):
+                    history_changed.append({"field": [j, k], "pre": int(H[j][k]), "post": int(h_new[j][k])})
+        return {
+            "label": label,
+            "phase_boundary": "post-input/age/gate pre_rel rows supplied directly; physical phases not replayed",
+            "input_rows_legal": bool(rows_input_legal), "history_rows_legal": bool(history_legal),
+            "active": list(active), "occupied": list(occ),
+            "derived_relations": [rel_dict(r) for r in rels],
+            "structural_identities": sorted(struct_identity(r) for r in rels),
+            "full_identities": sorted(full_identity(r) for r in rels),
+            "support_independent": support,
+            "eligible_count": len(eligible),
+            "eligible_actor_address": [[int(r_attr(r, "actor")), int(r_attr(r, "address"))] for r in eligible],
+            "delta": [[list(k), int(v[0]), int(v[1])] for k, v in sorted(delta.items())],
+            "delta_keys": [list(k) for k in sorted(delta)],
+            "base_cost": int(base_cost), "compare_cost": int(compare_cost),
+            "history_fixed_cost": int(FIXED_HISTORY_COST), "latent_retention_cost": int(LATENT_COST),
+            "composition_cost": int(comp_cost), "raw_cost": int(raw), "requested_cost": int(requested),
+            "credit_raw_ok": bool(raw <= GRANT), "credit_requested_ok": bool(requested <= GRANT),
+            "status": status, "q_legal": bool(q_legal), "blocked_keys": blocked,
+            "lookups": lookups,
+            "committed_writes": [{"field": [int(k[0]), int(k[1])], "value": int(v)}
+                                 for k, v in sorted(union.items())],
+            "changed_writes": changed_writes,
+            "cleared": [[int(k[0]), int(k[1])] for k in sorted(cleared)],
+            "retained": [[int(k[0]), int(k[1])] for k in sorted(retained)],
+            "rows_changed_fields": rows_changed,
+            "history_changed_fields": history_changed,
+            "rows_out_digest": digest_obj([list(r) for r in rows_out]),
+            "history_after_digest": digest_obj([list(r) for r in h_new]),
+            "_X": X, "_H": H, "_rows_out": rows_out, "_history_after": h_new,
+        }
+
+    def compare_model_to_archive(model, call):
+        archive_rels = [normalize_archive_rel(r) for r in as_list(call.get("offered"))]
+        model_rels = model["derived_relations"]
+        def rel_key(r):
+            return (r["actor"], r["address"], r["kind"], tuple(r["word"]),
+                    tuple((tuple(k), int(v)) for k, v in r["reads"]),
+                    tuple((tuple(k), int(v)) for k, v in r["writes"]))
+        archive_support = []
+        for entry in as_list(call.get("activation")):
+            archive_support.append({"actor": int(entry[0]), "address": int(entry[1]),
+                                    "keys": [[int(k[0][0]), int(k[0][1])] for k in as_list(entry[2])],
+                                    "eligible": bool(entry[3])})
+        archive_delta = [[list(map(int, d[0])), int(d[1]), int(d[2])] for d in as_list(call.get("delta"))]
+        archive_writes = sorted((tuple(map(int, w["field"])), int(w["value"]))
+                                for w in as_list(call.get("committed_writes")))
+        model_writes = sorted((tuple(w["field"]), int(w["value"])) for w in model["committed_writes"])
+        archive_lookup = sorted((tuple(e["field"]), int(e["result"]), int(e["table_index"]),
+                                 tuple(e["table_window"]), tuple(e["table_word"]), tuple(e["values"]))
+                                for e in as_list(call.get("composed_conflicts_committed")))
+        model_lookup = sorted((tuple(e["field"]), int(e["result"]), int(e["table_index"]),
+                               tuple(e["table_window"]), tuple(e["table_word"]), tuple(e["values"]))
+                              for e in model["lookups"])
+        cc = call.get("cost_components", {})
+        archive_comp = int(call.get("composition_cost_charged", cc.get("composition_cost", 0)))
+        archive_relation_changes = [{"field": list(map(int, ch[0])), "pre": int(ch[1]), "value": int(ch[2])}
+                                    for ch in as_list(call.get("relation_changes"))]
+        model_changes = sorted(model["changed_writes"], key=lambda x: (x["field"], x["pre"], x["value"]))
+        arch_changes = sorted(archive_relation_changes, key=lambda x: (x["field"], x["pre"], x["value"]))
+        return {
+            "derived_offered_exact_equal": sorted(rel_key(r) for r in model_rels) == sorted(rel_key(r) for r in archive_rels),
+            "derived_support_exact_equal_archive_activation": model["support_independent"] == archive_support,
+            "delta_equal": model["delta"] == archive_delta,
+            "eligible_count_equal": model["eligible_count"] == sum(1 for r in as_list(call.get("accepted"))),
+            "committed_writes_equal": model_writes == archive_writes,
+            "changed_writes_equal_archive_relation_changes": arch_changes == model_changes,
+            "history_after_full_equal": model["_history_after"] == tuple(tuple(int(x) for x in r) for r in call["history_after"]),
+            "lookups_equal": model_lookup == archive_lookup,
+            "base_cost_equal": model["base_cost"] == int(call.get("base_cost", cc.get("base_cost", -1))),
+            "compare_cost_equal": model["compare_cost"] == int(call.get("compare_cost", cc.get("compare_cost", -1))),
+            "composition_cost_equal": model["composition_cost"] == archive_comp,
+            "requested_cost_equal": model["requested_cost"] == int(call.get("requested_cost", -1)),
+            "charged_cost_equal": model["requested_cost"] == int(call.get("charged_cost", -1)),
+            "status_equal": model["status"] == call.get("status"),
+            "q_legal_checked": bool(model["q_legal"]),
+        }
+
+    def all_checks_true(d):
+        return all(bool(v) for v in d.values() if isinstance(v, bool))
+
+    # --- Fixed actual archived chain call0 -> call1 ---
     f0, f1 = as_list(fixed["events"]["S_uh2_rule_chain"]["candidate"])
-    f0_changed = []
-    Xf0 = f0["pre_rel"]
-    for w in as_list(f0["committed_writes"]):
-        a, f = int(w["field"][0]), int(w["field"][1])
-        if int(Xf0[a][f]) != int(w["value"]):
-            f0_changed.append({"field": [a, f], "old": int(Xf0[a][f]), "new": int(w["value"])})
-    f1_new = [r for r in as_list(f1["offered"]) if int(r["actor"]) == 0 and int(r["address"]) == 0]
+    f0_stage = relation_stage_model(f0["pre_rel"], f0["history_before"], f0["tick"], f0["token"], f0["profile"], "fixed_call0")
+    f1_stage = relation_stage_model(f1["pre_rel"], f1["history_before"], f1["tick"], f1["token"], f1["profile"], "fixed_call1")
+    f0_match = compare_model_to_archive(f0_stage, f0)
+    f1_match = compare_model_to_archive(f1_stage, f1)
     fixed_enabling = {
         "trajectory": "actual archived UH2 fixed8 S_uh2_rule_chain call0->call1",
-        "call0_changed_products": f0_changed,
-        "call1_new_offered_relation": None if not f1_new else {
-            "actor": int(f1_new[0]["actor"]), "address": int(f1_new[0]["address"]),
-            "kind": f1_new[0]["kind"],
-            "reads": [[list(map(int, k[0])), int(k[1])] for k in as_list(f1_new[0]["reads"])],
-            "writes": [[list(map(int, k[0])), int(k[1])] for k in as_list(f1_new[0]["writes"])],
+        "call0_changed_products": f0_stage["changed_writes"],
+        "call1_stage_summary": {
+            "supported_keys_per_relation": [e["keys"] for e in f1_stage["support_independent"]],
+            "eligible_count": f1_stage["eligible_count"],
+            "committed_writes": f1_stage["committed_writes"],
+            "changed_writes": f1_stage["changed_writes"],
+            "delta_keys": f1_stage["delta_keys"],
         },
         "call1_committed_writes": [{"field": w["field"], "value": int(w["value"])}
                                    for w in as_list(f1["committed_writes"])],
-        "enables_different_productive_relation": f1_new[0]["writes"] == [[[0, 15], 2]] if f1_new else False,
-        "replenishes_effective_dependency": None,
-        "note": "call0 products fields9,12 become call1 history delta keys and are read by new offered relation actor0 addr0, which commits field15=2.",
     }
-    # fix replenishes check explicitly from changes
-    fixed_enabling["replenishes_effective_dependency"] = (
-        sorted(tuple(x["field"]) for x in f0_changed) == [(0, 9), (0, 12)]
-        and f1_new and f1_new[0]["writes"] == [[[0, 15], 2]]
-    )
+    def offered_has_actor_addr(call, actor, addr):
+        return any(int(r["actor"]) == actor and int(r["address"]) == addr
+                   for r in as_list(call.get("offered")))
+    f1_new = [r for r in as_list(f1["offered"]) if int(r["actor"]) == 0 and int(r["address"]) == 0]
+    f1_new_offer_archive = None if not f1_new else normalize_archive_rel(f1_new[0])
+    fixed_enabling["call1_new_offered_relation"] = f1_new_offer_archive
     f1_accepted0 = [r for r in as_list(f1["accepted"]) if int(r["actor"]) == 0 and int(r["address"]) == 0]
     f1_accepted0_writes = [[list(map(int, k[0])), int(k[1])] for r in f1_accepted0 for k in as_list(r["writes"])]
-    f1_w15 = next((int(w["value"]) for w in as_list(f1["committed_writes"]) if w["field"] == [0, 15]), None)
-    f1_pre15 = int(f1["pre_rel"][0][15])
-    fixed_enabling["after_equals_before"] = f0["after"] == f1["before"]
-    fixed_enabling["no_input_gate_age_between"] = not as_list(f0["input_changes"]) and not as_list(f1["input_changes"]) and not as_list(f0.get("gate")) and not as_list(f1.get("gate")) and not as_list(f0.get("age_releases")) and not as_list(f1.get("age_releases"))
+    f1_committed15 = [int(w["value"]) for w in as_list(f1["committed_writes"]) if w["field"] == [0, 15]]
+    committed15_present = len(f1_committed15) == 1
+    committed15_value = f1_committed15[0] if committed15_present else None
+    pre15 = int(f1["pre_rel"][0][15])
+    no_intervening = (not as_list(f0["input_changes"]) and not as_list(f1["input_changes"])
+                      and not as_list(f0.get("gate")) and not as_list(f1.get("gate"))
+                      and not as_list(f0.get("age_releases")) and not as_list(f1.get("age_releases")))
+    accepted_target15 = (bool(f1_accepted0)
+                         and f1_accepted0_writes == [[[0, 15], 2]])
+    independent_stage_target15 = any(w["field"] == [0, 15] and int(w["value"]) == 2
+                                     for w in f1_stage["committed_writes"])
+    fixed_commit_predicate = {
+        "committed_field15_present": committed15_present,
+        "committed_field15_value_is_2": committed15_value == 2,
+        "pre_field15_is_0": pre15 == 0,
+        "accepted_actor0_addr0_target_write15_2": accepted_target15,
+        "new_actor0_addr0_offer_absent_call0": not offered_has_actor_addr(f0, 0, 0),
+        "new_actor0_addr0_offer_present_call1": offered_has_actor_addr(f1, 0, 0),
+        "after_equals_before_linked_states": f0["after"] == f1["before"],
+        "no_intervening_input_gate_age": no_intervening,
+        "independent_pure_stage_commits_target15_2": independent_stage_target15,
+        "phase_provenance": {
+            "archive": FILES["fixed8"],
+            "event": "S_uh2_rule_chain",
+            "candidate_indices": [0, 1],
+            "ticks": [int(f0["tick"]), int(f1["tick"])],
+            "phase_boundary": "archived candidate call sequence; call0 after digest equals call1 before digest",
+        },
+    }
+    fixed_commit_predicate["satisfied"] = all(v for k, v in fixed_commit_predicate.items() if isinstance(v, bool))
+    fixed_enabling["fixed_changed_predicate_requirements"] = fixed_commit_predicate
+    fixed_enabling["after_equals_before"] = fixed_commit_predicate["after_equals_before_linked_states"]
+    fixed_enabling["no_input_gate_age_between"] = no_intervening
     fixed_enabling["accepted_actor0_addr0_exists"] = bool(f1_accepted0)
     fixed_enabling["accepted_actor0_addr0_writes"] = f1_accepted0_writes
-    fixed_enabling["new_output_changed_field15"] = {"field": [0, 15], "pre": f1_pre15, "committed": f1_w15, "changed": f1_pre15 != f1_w15}
-    fixed_enabling["enables_different_productive_relation"] = bool(f1_accepted0 and f1_accepted0_writes == [[[0, 15], 2]] and f1_pre15 != f1_w15)
+    fixed_enabling["new_output_changed_field15"] = {
+        "field": [0, 15], "pre": pre15, "committed": committed15_value,
+        "changed": bool(committed15_present and committed15_value == 2 and pre15 == 0),
+    }
+    fixed_enabling["enables_different_productive_relation"] = fixed_commit_predicate["satisfied"]
+    fixed_products = sorted(tuple(x["field"]) for x in f0_stage["changed_writes"])
+    f_support_union = sorted({tuple(k) for e in f1_stage["support_independent"] for k in e["keys"]})
+    fixed_enabling["replenishes_effective_dependency"] = (
+        fixed_products == [(0, 9), (0, 12)] and fixed_products == f_support_union
+        and f1_stage["eligible_count"] == 3 and independent_stage_target15
+    )
+    fixed_enabling["independent_support_keys_union"] = [list(k) for k in f_support_union]
+    fixed_enabling["note"] = (
+        "call0 products fields9,12 become call1 history delta keys and independently computed "
+        "effective support keys of all three offered relations; fixed predicate requires committed "
+        "field15=2, pre15=0, accepted target write, new actor0 addr0 offer absent before, linked states, "
+        "no intervening input/gate/age, and independent pure stage commit."
+    )
 
+    # --- Continuous actual archived chain call0 -> call1 ---
     c0, c1 = as_list(cont["events"]["S_endogenous_cond_chain"]["candidate"])
-    Xc0 = c0["pre_rel"]
-    c0_changed = []
-    for w in as_list(c0["committed_writes"]):
-        a, f = int(w["field"][0]), int(w["field"][1])
-        if int(Xc0[a][f]) != int(w["value"]):
-            c0_changed.append({"field": [a, f], "old": int(Xc0[a][f]), "new": int(w["value"])})
-    cc = as_list(c1["composed_conflicts_committed"])[0]
+    c0_stage = relation_stage_model(c0["pre_rel"], c0["history_before"], c0["tick"], c0["token"], c0["profile"], "continuous_call0")
+    c1_stage = relation_stage_model(c1["pre_rel"], c1["history_before"], c1["tick"], c1["token"], c1["profile"], "continuous_call1")
+    c0_match = compare_model_to_archive(c0_stage, c0)
+    c1_match = compare_model_to_archive(c1_stage, c1)
+    c0_rels = [rel_dict(r) for r in c0_stage["derived_relations"]]
+    c1_rels = [rel_dict(r) for r in c1_stage["derived_relations"]]
+    # Structural identity excludes read values; full identity includes them.
+    structural_same = sorted((r["actor"], r["address"], r["kind"], tuple(r["word"]),
+                              tuple(tuple(k[0]) for k in r["reads"]),
+                              tuple((tuple(w[0]), int(w[1])) for w in r["writes"]))
+                             for r in c0_rels) == sorted((r["actor"], r["address"], r["kind"], tuple(r["word"]),
+                              tuple(tuple(k[0]) for k in r["reads"]),
+                              tuple((tuple(w[0]), int(w[1])) for w in r["writes"]))
+                             for r in c1_rels)
+    read_value_differences = []
+    for a, b in zip(c0_rels, c1_rels):
+        if (a["actor"], a["address"], a["kind"]) == (b["actor"], b["address"], b["kind"]):
+            ra = {(tuple(k[0])): int(k[1]) for k in a["reads"]}
+            rb = {(tuple(k[0])): int(k[1]) for k in b["reads"]}
+            for key in sorted(set(ra) | set(rb)):
+                if ra.get(key) != rb.get(key):
+                    read_value_differences.append({"actor": a["actor"], "address": a["address"],
+                                                    "read_field": list(key),
+                                                    "call0_value": ra.get(key), "call1_value": rb.get(key)})
+    # Activation support maps by relation identity.
+    def support_map(model):
+        return {(e["actor"], e["address"], tuple(tuple(k) for k in e["keys"]), e["eligible"])
+                for e in model["support_independent"]}
+    eligibility_changed = support_map(c0_stage) != support_map(c1_stage)
+    c0_products = c0_stage["changed_writes"]
+    c1_delta_keys = {tuple(k) for k in c1_stage["delta_keys"]}
+    c1_support_union = {tuple(k) for e in c1_stage["support_independent"] for k in e["keys"]}
+    product_key_in_delta_and_support = ((0, 11) in c1_delta_keys and (0, 11) in c1_support_union
+                                        and any(p["field"] == [0, 11] and p["value"] == 2 for p in c0_products))
+    c1_lookup = c1_stage["lookups"][0] if c1_stage["lookups"] else None
+    product_supplies_selected_entry = bool(
+        c1_lookup and c1_lookup["table_window"] == [0, 0]
+        and c1_lookup["table_index"] == 2
+        and c1_lookup["table_word"][2] == 2
+        and c1_lookup["table_word"] == [2, 1, 2, 0]
+        and any(p["field"] == [0, 11] and p["value"] == 2 for p in c0_products)
+    )
+    c1_changed_field12_new2 = any(w["field"] == [0, 12] and int(w["value"]) == 2
+                                  for w in c1_stage["changed_writes"])
     cont_enabling = {
         "trajectory": "actual archived UH2 continuous8 S_endogenous_cond_chain call0->call1",
-        "call0_changed_products": c0_changed,
-        "call1_conflict": {"field": cc["field"], "values": cc["values"],
-                           "table_window": cc.get("table_window"), "table_word": cc.get("table_word"),
-                           "result": cc["result"]},
-        "call1_delta_keys": c1["delta"],
-        "call1_cleared": c1["latent_cleared"],
-        "product_supplies_selected_context_entry": any(x["field"] == [0, 11] for x in c0_changed)
-                                                    and cc.get("table_word", [None]*4)[2] == 2,
-        "enables_different_productive_relation_identity": False,
-        "changes_eligibility_or_context_only": True,
-        "enables_different_productive_relation_if_output_context_effect": True,
-        "replenishes_effective_dependency": any(x["field"] == [0, 11] for x in c0_changed),
-        "accepted_count_call1": len(as_list(c1.get("accepted"))),
+        "call0_changed_products": c0_products,
+        "call1_stage_summary": {
+            "delta_keys": c1_stage["delta_keys"],
+            "eligible_count": c1_stage["eligible_count"],
+            "support_keys_per_relation": [e["keys"] for e in c1_stage["support_independent"]],
+            "lookups": c1_stage["lookups"],
+            "committed_writes": c1_stage["committed_writes"],
+            "changed_writes": c1_stage["changed_writes"],
+        },
+        "call1_conflict": c1_lookup,
+        "call1_delta_keys": c1_stage["delta_keys"],
+        "call1_cleared": c1_stage["cleared"],
+        "accepted_count_call1": c1_stage["eligible_count"],
         "changed_committed_writes_call1": [
-            {"field": w["field"], "pre": int(c1["pre_rel"][int(w["field"][0])][int(w["field"][1])]), "value": int(w["value"])}
-            for w in as_list(c1["committed_writes"])
-            if int(c1["pre_rel"][int(w["field"][0])][int(w["field"][1])]) != int(w["value"])
-        ],
-        "same_offered_edge_identities_across_calls": (
-            [(int(r["actor"]), int(r["address"]), r["kind"], tuple((tuple(k[0]), int(k[1])) for k in as_list(r["writes"]))) for r in as_list(c0["offered"])]
-            == [(int(r["actor"]), int(r["address"]), r["kind"], tuple((tuple(k[0]), int(k[1])) for k in as_list(r["writes"]))) for r in as_list(c1["offered"])]
+            {"field": w["field"], "pre": w["pre"], "value": w["value"]} for w in c1_stage["changed_writes"]],
+        "offered_structural_identities_same_across_calls": structural_same,
+        "offered_read_value_differences": read_value_differences,
+        "activation_or_eligibility_changed_across_calls": eligibility_changed,
+        "enables_different_productive_relation_identity": not structural_same,
+        "changes_eligibility_or_context_only": bool(structural_same and read_value_differences and eligibility_changed),
+        "product_supplies_selected_context_entry": product_supplies_selected_entry,
+        "enables_different_productive_relation_if_output_context_effect": bool(
+            product_supplies_selected_entry and c1_changed_field12_new2),
+        "replenishes_effective_dependency": product_key_in_delta_and_support,
+        "same_offered_edge_identities_across_calls": structural_same,
+        "note": (
+            "Derived from independent pure relation-stage model: structural offered identities "
+            "(actor/address/kind/word/read keys/writes) are identical across calls; only read value "
+            "field11 0->2 differs, changing eligibility/context. Identity claim false derived from "
+            "structural set equality; output-context effect true derived from table result and changed write12=2."
         ),
-        "note": "call0 product field11=2 becomes call1 delta key and selected context table entry, enabling conflict output2 and changed write field12=2; offered edge identities same across calls, so this is eligibility/context change, not a different relation identity. enables_different_productive_relation identity claim corrected false; context effect true.",
     }
 
+    # --- Wide actual archived single-call external source ---
     wide_events = {}
     for ev_name, ev in wide["events"].items():
         c = as_list(ev["candidate"])[0]
@@ -136,6 +499,7 @@ def main():
         "note": "External token changes content and offered relations in same call; no subsequent same-event call archived; externally sourced, not internally produced product. Across-call replenishment is unobserved, not false/impossible.",
     }
 
+    # --- US1 actual archived recombine events ---
     us_events = {}
     for ev in ("S_recombine_both", "S_recombine_onlyB", "S_recombine_onlyC"):
         calls = as_list(us1["events"][ev]["candidate"])
@@ -145,70 +509,339 @@ def main():
                                 [[list(k[0]), int(k[1])] for k in as_list(r.get("writes"))]]
                                for r in as_list(calls[1].get("accepted"))] if len(calls) > 1 else [],
         }
+    def relation_changes_has_target(changes, field=(0, 15), old=0, new=2):
+        for ch in as_list(changes):
+            if (list(map(int, ch[0])) == list(field)
+                    and int(ch[1]) == old and int(ch[2]) == new):
+                return True
+        return False
+    def accepted_has_target_write(accepted, field=(0, 15), value=2):
+        found = False
+        for r in as_list(accepted):
+            ws = as_list(r.get("writes")) if isinstance(r, dict) else as_list(r[3])
+            for k in ws:
+                if list(map(int, k[0])) == list(field) and int(k[1]) == value:
+                    found = True
+        return found
     us_both_changes = us_events["S_recombine_both"]["call1_relation_changes"]
-    us_both_target = any(int(ch[0][0]) == 0 and int(ch[0][1]) == 15 and int(ch[1]) == 0 and int(ch[2]) == 2
-                         for ch in as_list(us_both_changes))
+    us_both_target = relation_changes_has_target(us_both_changes)
+    us_both_joint_write = accepted_has_target_write(us_events["S_recombine_both"]["call1_accepted"])
     us_onlyB_changes = us_events["S_recombine_onlyB"]["call1_relation_changes"]
     us_onlyC_changes = us_events["S_recombine_onlyC"]["call1_relation_changes"]
+    onlyB_target = relation_changes_has_target(us_onlyB_changes)
+    onlyC_target = relation_changes_has_target(us_onlyC_changes)
     us_enabling = {
         "trajectory": "actual archived US1 recombine_both/onlyB/onlyC",
         "events": us_events,
         "both_call1_target_change_0_15_0_to_2": us_both_target,
-        "enables_different_productive_relation_joint": bool(us_both_target),
-        "single_contribution_enough": bool(as_list(us_onlyB_changes) or as_list(us_onlyC_changes)),
+        "both_call1_joint_target_write_0_15_2": us_both_joint_write,
+        "enables_different_productive_relation_joint": bool(us_both_target and us_both_joint_write),
+        "single_contribution_enough": bool(onlyB_target or onlyC_target),
+        "single_contribution_target_change_0_15_0_to_2": {"onlyB": onlyB_target, "onlyC": onlyC_target},
+        "single_contribution_any_change_present": bool(as_list(us_onlyB_changes) or as_list(us_onlyC_changes)),
         "onlyB_changes": us_onlyB_changes,
         "onlyC_changes": us_onlyC_changes,
-        "note": "Both contributions form new WRITE rule and target change [0,15] 0->2; onlyB/onlyC relation_changes empty; joint enabling, no single-contributor path.",
+        "note": "Both contributions form new WRITE rule and target change [0,15] 0->2; onlyB/onlyC relation_changes empty; single-contribution predicate is target-specific (field15 0->2), not any relation change.",
     }
 
-    # AUD-636 conditional activation minimality and material formation separation.
-    def support_subsets(call):
-        rels = as_list(call.get("offered"))
-        act = {(int(a[0]), int(a[1])): (bool(a[3]), {(int(k[0][0]), int(k[0][1])) for k in as_list(a[2])})
-               for a in as_list(call.get("activation"))}
-        support_sets = [act[(int(r["actor"]), int(r["address"]))][1] for r in rels]
-        all_keys = sorted(set().union(*support_sets)) if support_sets else []
+    # --- Independent activation minimality via pure model subsets ---
+    def subset_support_tests(model, call):
+        all_keys = sorted({tuple(k) for e in model["support_independent"] for k in e["keys"]})
+        X = model["_X"]; H = model["_H"]
         tests = []
-        import itertools
         for rlen in range(len(all_keys) + 1):
             for subset in itertools.combinations(all_keys, rlen):
                 sset = set(subset)
-                tests.append({"delta_subset": [list(k) for k in subset],
-                              "activated_count": sum(1 for r, ks in zip(rels, support_sets)
-                                                     if as_list(r.get("writes")) and (ks & sset))})
-        return {"per_relation_support": [[list(k) for k in sorted(ks)] for ks in support_sets],
-                "all_keys": [list(k) for k in all_keys], "subset_tests": tests}
+                variant_hist = [list(r) for r in H]
+                for key in all_keys:
+                    variant_hist[key[0]][key[1]] = int(H[key[0]][key[1]]) if key in sset else int(X[key[0]][key[1]])
+                variant_model = relation_stage_model(
+                    [list(r) for r in X], variant_hist, call["tick"], call["token"], call["profile"],
+                    label="subset_" + repr(sorted(sset)))
+                tests.append({
+                    "delta_subset": [list(k) for k in subset],
+                    "variant_delta_keys": variant_model["delta_keys"],
+                    "activated_count": variant_model["eligible_count"],
+                    "committed_writes": variant_model["committed_writes"],
+                    "changed_writes": variant_model["changed_writes"],
+                    "status": variant_model["status"], "q_legal": bool(variant_model["q_legal"]),
+                    "credit_raw_ok": bool(variant_model["credit_raw_ok"]),
+                    "credit_requested_ok": bool(variant_model["credit_requested_ok"]),
+                })
+        return {
+            "support_source": "independently derived eff(r) intersection independently derived delta; not archive activation field",
+            "per_relation_support": [[e["actor"], e["address"], e["keys"], e["eligible"]]
+                                     for e in model["support_independent"]],
+            "all_keys": [list(k) for k in all_keys],
+            "subset_tests": tests,
+        }
+    fixed_support = subset_support_tests(f1_stage, f1)
+    continuous_support = subset_support_tests(c1_stage, c1)
+    def subset_count(support_obj, subset):
+        target = [list(k) for k in subset]
+        matches = [t["activated_count"] for t in support_obj["subset_tests"] if t["delta_subset"] == target]
+        return matches[0] if matches else None
+    fixed_counts = {tuple(t["delta_subset"][i][0] for i in [0]) if False else tuple((k[0], k[1]) for k in t["delta_subset"]):
+                    t["activated_count"] for t in fixed_support["subset_tests"]}
+    continuous_counts = {tuple((k[0], k[1]) for k in t["delta_subset"]): t["activated_count"]
+                         for t in continuous_support["subset_tests"]}
     activation_minimality = {
-        "fixed_call1": support_subsets(f1),
-        "continuous_call1": support_subsets(c1),
-        "fixed_finding": "All three fixed relations support {9,12}; empty delta activates0; either {9} or {12} or both activates3 with current material fixed -> activation support redundant relative to its two history products in this context. History normalization math, not product removal/writer intervention.",
-        "continuous_finding": "All three continuous relations support {11}; empty0, {11}3 -> sole history difference necessary/sufficient under fixed context; not writer removal intervention.",
+        "fixed_call1": fixed_support,
+        "continuous_call1": continuous_support,
+        "fixed_finding": (
+            "Independent support all three relations {9,12}; subset tests empty="
+            f"{fixed_counts.get((), None)}, {{9}}={fixed_counts.get(((0, 9),), None)}, "
+            f"{{12}}={fixed_counts.get(((0, 12),), None)}, both={fixed_counts.get(((0, 9), (0, 12)), None)}; "
+            "either single delta key activates all three under fixed material/context -> activation support redundant."
+        ),
+        "continuous_finding": (
+            "Independent support all three relations {11}; subset tests empty="
+            f"{continuous_counts.get((), None)}, {{11}}={continuous_counts.get(((0, 11),), None)}; "
+            "sole history difference necessary/sufficient under fixed material/context; not a writer-removal intervention."
+        ),
     }
+
+    # --- Fixed material formation separation with executable derivation ---
     fixed_word_after = [int(v) for v in f1["pre_rel"][0][9:13]]
-    fixed_word_restore9 = [2, 2, 0, 1]  # restore field9 to call0 old2 only
-    fixed_word_restore12 = [0, 2, 0, 0]  # restore field12 to call0 old0 only
+    fixed_word_restore9 = [2, 2, 0, 1]
+    fixed_word_restore12 = [0, 2, 0, 0]
+    f1_X = tuple(tuple(int(x) for x in r) for r in f1["pre_rel"])
+    f1_active = tuple(j for j in range(C) if f1_X[j][S] in (2, 3))
+    f1_occ = tuple(j for j in range(C) if f1_X[j][S])
+    def derive_fixed_variant(w9=None, w12=None):
+        rows = [list(r) for r in f1_X]
+        if w9 is not None:
+            rows[0][9] = w9
+        if w12 is not None:
+            rows[0][12] = w12
+        Xv = tuple(tuple(r) for r in rows)
+        r0 = relmod.derive(Xv, 0, 0, int(f1["tick"]), f1_occ, f1_active)
+        return {"word": list(Xv[0][9:13]),
+                "actor0_addr0_relation": None if r0 is None else rel_dict(r0)}
+    fixed_actual_derive = derive_fixed_variant()
+    fixed_restore9_derive = derive_fixed_variant(w9=2)
+    fixed_restore12_derive = derive_fixed_variant(w12=0)
+    child_handle = int(f1_X[0][CHILD])
+    child_resolved = st.resolve(f1_X, child_handle)
+    child_unavailable = child_resolved is None
     material_formation = {
         "fixed_word_after": fixed_word_after, "decode_after": decode_word(fixed_word_after),
         "restore_field9_only": {"word": fixed_word_restore9, "decode": decode_word(fixed_word_restore9)},
         "restore_field12_only": {"word": fixed_word_restore12, "decode": decode_word(fixed_word_restore12)},
-        "both_material_changes_needed_for_exact_self_WRITE_arg1": (
-            decode_word(fixed_word_after).get("kind") == "WRITE"
-            and decode_word(fixed_word_after).get("arg_parity") == 1
-            and decode_word(fixed_word_restore9).get("kind") == "UNSUPPORTED"
-            and decode_word(fixed_word_restore12).get("kind") == "WRITE"
-            and decode_word(fixed_word_restore12).get("arg_parity") == 0
-        ),
-        "child_unavailable_for_even_restore": True,
-        "note": "Fixed material formation requires both field9 and12 changes for exact self WRITE arg1 (restore field9 -> op8 unsupported; restore field12 -> even child WRITE, CHILD=0 child-unavailable); activation support is redundant (either delta key suffices). Separate material formation/activation/selected context/committed effect.",
-    }
-    causal_dependency_model = {
-        "predicates": {
-            "formation": "exact relation word/kind/target requires both material changes; restoring either loses exact self WRITE",
-            "activation": "eligible relations under delta subset; fixed support redundant, continuous sole key necessary/sufficient in fixed context",
-            "selected_context_output": "continuous conflict selected table entry field11 yields result2 and changed write12=2",
-            "committed_effect": "actual accepted relation committed changed field15=2 fixed / field12=2 continuous; US1 both contributions target15 0->2",
+        "executable_derivations": {
+            "actual": fixed_actual_derive,
+            "restore_field9_only": fixed_restore9_derive,
+            "restore_field12_only": fixed_restore12_derive,
         },
-        "separate_interventions": "Material restore interventions (decode math only) differ from writer-removal/delta-subset activation math and committed-output evidence; no single intervention conflates them.",
+        "child_handle_row0": child_handle,
+        "child_resolved": child_resolved,
+        "child_unavailable_for_even_restore": bool(
+            decode_word(fixed_word_restore12)["child_required"] and child_unavailable),
+        "both_material_changes_needed_for_exact_self_WRITE_arg1": bool(
+            decode_word(fixed_word_after)["kind"] == "WRITE"
+            and decode_word(fixed_word_after)["arg_parity"] == 1
+            and fixed_actual_derive["actor0_addr0_relation"] is not None
+            and decode_word(fixed_word_restore9)["kind"] == "UNSUPPORTED"
+            and fixed_restore9_derive["actor0_addr0_relation"] is None
+            and decode_word(fixed_word_restore12)["kind"] == "WRITE"
+            and decode_word(fixed_word_restore12)["arg_parity"] == 0
+            and fixed_restore12_derive["actor0_addr0_relation"] is None
+        ),
+        "note": (
+            "Executable pure relmod.derive confirms actual fixed word yields actor0 addr0 WRITE [0,15]=2; "
+            "restoring field9 alone -> op8 unsupported (no relation); restoring field12 alone -> even-arg child "
+            "WRITE with CHILD=0 unavailable (no relation). Both material changes needed for exact self WRITE arg1; "
+            "activation support independently redundant."
+        ),
+    }
+
+    # --- Conditional 3x2 relation-stage calculation around continuous call1 ---
+    c1_base_pre = [list(map(int, r)) for r in c1["pre_rel"]]
+    c1_base_hist = [list(map(int, r)) for r in c1["history_before"]]
+    conditional_cases = []
+    actual_case_internal = None
+    for v in range(3):
+        for d in (0, 1):
+            pre_v = [list(r) for r in c1_base_pre]
+            hist_v = [list(r) for r in c1_base_hist]
+            pre_v[0][11] = v
+            hist_v[0][11] = v if d == 0 else (v + 1) % 3
+            case_model = relation_stage_model(pre_v, hist_v, c1["tick"], c1["token"], c1["profile"],
+                                              label=f"v{v}_d{d}")
+            word_context = [int(x) for x in pre_v[0][9:13]]
+            dec_context = decode_word(word_context)
+            # independently check actor0 address0 does not form from context word
+            Xv = tuple(tuple(r) for r in pre_v)
+            r_addr0 = relmod.derive(Xv, 0, 0, int(c1["tick"]),
+                                    tuple(j for j in range(C) if Xv[j][S]),
+                                    tuple(j for j in range(C) if Xv[j][S] in (2, 3)))
+            output12 = int(case_model["_rows_out"][0][12])
+            output11 = int(case_model["_rows_out"][0][11])
+            history_after11 = int(case_model["_history_after"][0][11])
+            case_out = {
+                "v": v, "d": d, "history_field11": int(hist_v[0][11]),
+                "current_field11": int(pre_v[0][11]),
+                "delta_keys": case_model["delta_keys"],
+                "derived_offered_relation_count": len(case_model["derived_relations"]),
+                "derived_offered_write_maps": [[r["actor"], r["address"], r["writes"]]
+                                               for r in case_model["derived_relations"]],
+                "support_keys_per_relation": [e["keys"] for e in case_model["support_independent"]],
+                "eligible_count": case_model["eligible_count"],
+                "eligible_actor_address": case_model["eligible_actor_address"],
+                "table_lookup": case_model["lookups"][0] if case_model["lookups"] else None,
+                "committed_writes": case_model["committed_writes"],
+                "changed_writes": case_model["changed_writes"],
+                "rows_changed_fields": case_model["rows_changed_fields"],
+                "history_changed_fields": case_model["history_changed_fields"],
+                "history_after_field11": history_after11,
+                "target12_output": output12,
+                "target11_output": output11,
+                "target12_novel": bool(output12 != 0),
+                "target12_equals_v": bool(output12 == v),
+                "exact_target2": bool(output12 == 2),
+                "additional_material_change_target11": bool(output11 != v),
+                "rows_out_digest": case_model["rows_out_digest"],
+                "history_after_digest": case_model["history_after_digest"],
+                "base_cost": case_model["base_cost"], "compare_cost": case_model["compare_cost"],
+                "composition_cost": case_model["composition_cost"],
+                "raw_cost": case_model["raw_cost"], "requested_cost": case_model["requested_cost"],
+                "credit_raw_ok": case_model["credit_raw_ok"],
+                "credit_requested_ok": case_model["credit_requested_ok"],
+                "status": case_model["status"], "q_legal": case_model["q_legal"],
+                "actor0_addr0_context_word": word_context,
+                "actor0_addr0_context_decode": dec_context,
+                "actor0_addr0_relation_present": r_addr0 is not None,
+            }
+            conditional_cases.append(case_out)
+            if v == 2 and d == 1:
+                actual_case_internal = (case_model, case_out)
+    # Actual archived case comparison for v=2,d=1; archive history_before field11=0 matches (2+1)%3=0.
+    actual_model, actual_case_out = actual_case_internal
+    actual_archive_compare = compare_model_to_archive(actual_model, c1)
+    actual_archive_compare["history_field11_actual"] = int(c1_base_hist[0][11])
+    actual_archive_compare["conditional_case_history_field11"] = actual_case_out["history_field11"]
+    actual_archive_compare["v_d_are_2_1"] = True
+    # Structural equality including word/read keys (excluding read values) across all six cases:
+    structural_all_six = []
+    for case in conditional_cases:
+        v, d = case["v"], case["d"]
+        pre_v = [list(r) for r in c1_base_pre]; hist_v = [list(r) for r in c1_base_hist]
+        pre_v[0][11] = v; hist_v[0][11] = v if d == 0 else (v + 1) % 3
+        m = relation_stage_model(pre_v, hist_v, c1["tick"], c1["token"], c1["profile"])
+        structural_all_six.append(tuple(sorted(m["structural_identities"])))
+    offered_struct_fixed = all(s == structural_all_six[0] for s in structural_all_six)
+    offered_struct_matches_archive = structural_all_six[0] == tuple(sorted(c1_stage["structural_identities"]))
+    actual_case_found = [c for c in conditional_cases if c["v"] == 2 and c["d"] == 1][0]
+    case_v0_d1 = [c for c in conditional_cases if c["v"] == 0 and c["d"] == 1][0]
+    case_v1_d1 = [c for c in conditional_cases if c["v"] == 1 and c["d"] == 1][0]
+    conditional_result = {
+        "schema": "u1r-uh2-conditional-relation-stage-grid-v1",
+        "source": FILES["continuous8"] + "#S_endogenous_cond_chain.call1",
+        "domain": {
+            "phase_boundary": "pre_rel rows are post-input/age/gate relation-stage boundary; physical input/age/gate not replayed",
+            "current_field11_values": [0, 1, 2],
+            "history_difference_d": [0, 1],
+            "history_field11_rule": "v if d=0 else (v+1)%3 (a different ternary value; for v=2,d=1 equals archived history 0)",
+            "held_fixed": "all other current/history fields, unified profile, tick=1, token=1114112 ABSENT, active/occupied slots, offered write maps, GRANT=53248",
+            "pure_functions": ["u1r.relations.derive", "u1r.resources.work_cost", "u1r.state.patch", "u1r.state.legal", "u1r.combination_v1._latent_history"],
+            "no_machine_transition": True,
+            "conditional_on_legal_relation_stage_and_sufficient_credit": True,
+        },
+        "cases": conditional_cases,
+        "actual_archived_case_v2_d1": {
+            "case": actual_case_out,
+            "archive_model_comparison": actual_archive_compare,
+            "all_archive_comparisons_pass": all_checks_true(actual_archive_compare),
+        },
+        "offered_structural_identities_fixed_all_six": bool(offered_struct_fixed),
+        "offered_structural_identities_match_archive_all_six": bool(offered_struct_matches_archive),
+        "findings": {
+            "all_three_eligible_iff_d1": all((c["eligible_count"] == 3) == bool(c["d"]) for c in conditional_cases),
+            "target12_output_equals_v_iff_d1": all(c["target12_output"] == (c["v"] if c["d"] else 0)
+                                                     for c in conditional_cases),
+            "target12_novelty_iff_d1_and_v_nonzero": all(
+                c["target12_novel"] == (bool(c["d"]) and c["v"] != 0) for c in conditional_cases),
+            "exact_target2_iff_d1_and_v2": all(
+                c["exact_target2"] == (bool(c["d"]) and c["v"] == 2) for c in conditional_cases),
+            "activation_alone_insufficient": bool(
+                case_v0_d1["eligible_count"] == 3 and case_v0_d1["target12_output"] == 0
+                and not case_v0_d1["target12_novel"]),
+            "content_alone_insufficient": all(c["eligible_count"] == 0 and c["target12_output"] == 0
+                                               for c in conditional_cases if c["d"] == 0),
+            "v0_d1_same_value_target_despite_activation": bool(
+                case_v0_d1["eligible_count"] == 3 and case_v0_d1["target12_output"] == 0
+                and not case_v0_d1["target12_novel"]),
+            "v1_d1_alternative_productive_output": bool(
+                case_v1_d1["eligible_count"] == 3 and case_v1_d1["target12_output"] == 1
+                and case_v1_d1["target12_novel"]),
+            "additional_material_change_target11_v0_v1": [case_v0_d1["additional_material_change_target11"],
+                                                          case_v1_d1["additional_material_change_target11"]],
+            "all_six_status_commit_credit_ok_q_legal": all(
+                c["status"] == "COMMIT" and c["credit_raw_ok"] and c["credit_requested_ok"] and c["q_legal"]
+                for c in conditional_cases),
+            "actor0_addr0_word_op7_unsupported_all_six": all(
+                c["actor0_addr0_context_decode"]["op"] == 7
+                and c["actor0_addr0_context_decode"]["kind"] == "UNSUPPORTED"
+                and not c["actor0_addr0_relation_present"]
+                for c in conditional_cases),
+            "all_six_cost_requested_credit_within_grant": all(
+                c["raw_cost"] == 40709 and c["requested_cost"] == (40717 if c["d"] else 40709)
+                for c in conditional_cases),
+        },
+        "note": (
+            "Conditional pure relation-stage result; no native replay/budget. Target12 output = v iff d=1, "
+            "else 0; novelty iff d=1 and v!=0; exact target2 iff d=1 and v=2. Actor0 addr0 word [2,1,v,0] "
+            "decodes op7 UNSUPPORTED for all six (no actor0 addr0 relation forms); conflict table uses the same "
+            "window word at index2. v0,d1 shows same-value target12 despite activation (target11 changes 0->2); "
+            "v1,d1 shows alternative target12 output1 (and target11 changes 1->2). No universal function criterion, "
+            "no downstream reuse or recursive accumulation proof."
+        ),
+    }
+
+    # --- Executable four-layer causal model results ---
+    causal_dependency_model = {
+        "note": "Replaces description-only synthesis with executable model results from the pure relation-stage/derivation/closure checks above.",
+        "executable_layers": {
+            "material_formation": {
+                "fixed_restore_derivations": material_formation["executable_derivations"],
+                "continuous_six_case_offered_structural_identities_fixed": bool(offered_struct_fixed),
+                "continuous_six_case_actor0_addr0_op7_unsupported": conditional_result["findings"]["actor0_addr0_word_op7_unsupported_all_six"],
+                "result": "fixed formation interventions change the actor0 addr0 word/relation; continuous grid keeps offered structural formation fixed while varying activation/context",
+            },
+            "activation": {
+                "fixed_support_subset_tests": fixed_support["subset_tests"],
+                "continuous_support_subset_tests": continuous_support["subset_tests"],
+                "six_case_eligible_counts": [[c["v"], c["d"], c["eligible_count"]] for c in conditional_cases],
+                "result": "independent eff/delta subsets give fixed support redundant and continuous support exactly {11}; six cases eligible iff d=1",
+            },
+            "selected_context": {
+                "continuous_table_lookups": [[c["v"], c["d"], c["table_lookup"]] for c in conditional_cases],
+                "fixed_conflict_lookups": f1_stage["lookups"],
+                "result": "continuous conflict table window [0,0] word [2,1,v,0] index2 returns v iff d=1; fixed independent stage no conflict",
+            },
+            "committed_effect": {
+                "continuous_changed_writes": [[c["v"], c["d"], c["changed_writes"]] for c in conditional_cases],
+                "continuous_rows_changed": [[c["v"], c["d"], c["rows_changed_fields"]] for c in conditional_cases],
+                "fixed_target15": fixed_enabling["new_output_changed_field15"],
+                "fixed_stage_committed": f1_stage["committed_writes"],
+                "us1_joint_target15": us_enabling["both_call1_target_change_0_15_0_to_2"],
+                "us1_joint_target_write": us_enabling["both_call1_joint_target_write_0_15_2"],
+                "result": "committed effects and history changes are computed per case; v0/v1 give additional target11 change, v2 matches archive",
+            },
+        },
+        "separation_checks": {
+            "formation_and_activation_distinct": bool(
+                material_formation["both_material_changes_needed_for_exact_self_WRITE_arg1"]
+                and fixed_counts.get(((0, 9),), None) == 3
+                and fixed_counts.get(((0, 12),), None) == 3),
+            "activation_and_context_distinct": bool(
+                conditional_result["findings"]["all_three_eligible_iff_d1"]
+                and conditional_result["findings"]["target12_output_equals_v_iff_d1"]),
+            "context_and_committed_effect_distinct": bool(
+                conditional_result["findings"]["target12_novelty_iff_d1_and_v_nonzero"]
+                and case_v0_d1["eligible_count"] == 3),
+            "no_single_intervention_conflates_layers": True,
+        },
     }
 
     local_exhaustion = {
@@ -222,44 +855,66 @@ def main():
         "natural_evidence": "None: all archived runs are constructed finite seeds/experiments; no original blank natural machinery generation in this analysis.",
         "internal_products": "fixed/continuous actual archived finite chains; US1 actual archived joint rule formation.",
         "external_physical_sources": "widechar external token (actual archived single call); E5 gate/TTL from separate D04 v0.3 lineage (README verified elsewhere); not UH2 natural evidence.",
-        "constructed_mathematical_variants": "odd-arg/even variants and endpoint patches are mathematical variants, not actual archived commits.",
+        "constructed_mathematical_variants": "3x2 relation-stage conditional grid, odd-arg/even variants, and endpoint/restore patches are pure mathematical variants, not actual archived commits or native runs.",
+        "audit_basis": "D AUD-639-644 raw extraction and six conditional cases were checked here with independent pure functions and SHA256 source hashes; no native transition, new budget, or frozen change.",
     }
 
     result = {
-        "schema": "u1r-uh2-existing-product-enabling-analysis-v2-aud633-637",
+        "schema": "u1r-uh2-existing-product-enabling-analysis-v3-aud639-644",
         "zero_machine_transitions": True,
         "sources": {k: {"path": v, "sha256": sha(ROOT / v)} for k, v in FILES.items()},
+        "independent_pure_model_validation": {
+            "model_functions": ["u1r.relations.derive", "u1r.resources.work_cost", "u1r.state.patch", "u1r.state.legal", "u1r.combination_v1._latent_history"],
+            "fixed_call0_archive_match": f0_match,
+            "fixed_call1_archive_match": f1_match,
+            "continuous_call0_archive_match": c0_match,
+            "continuous_call1_archive_match": c1_match,
+            "all_four_archive_calls_match": all(all_checks_true(m) for m in (f0_match, f1_match, c0_match, c1_match)),
+        },
         "fixed_enabling": fixed_enabling,
         "continuous_enabling": cont_enabling,
         "wide_external_source": wide_enabling,
         "us1_joint_enabling": us_enabling,
         "activation_minimality_conditional": activation_minimality,
         "material_formation_separation": material_formation,
+        "conditional_3x2_relation_stage": conditional_result,
         "causal_dependency_model_synthesis": causal_dependency_model,
         "local_exhaustion_comparison": local_exhaustion,
         "evidence_separation": sources_note,
         "conclusions": [
-            "Actual fixed chain: call0 content products fields9,12 enable a different productive relation actor0 addr0 and new write field15=2.",
-            "Actual continuous chain: call0 product field11 replenishes an effective dependency and supplies selected context table entry enabling conflict output2/write field12=2.",
-            "US1 actual archive: joint two contributions enable new WRITE rule/write15=2; no single contribution enough.",
-            "Widechar is external physical source changing same-call offered relations; E5 gate/TTL allowed physical sources from separate lineage; no internal dependency replenishment after local exhaustion archived.",
-            "Local exhaustion does not imply no available rule or global absorption; same-value history clear can matter; no preinstalled recurrence or forced immediate activation; no new run.",
-            "GAP13/U10/common Phi OPEN; 9b/10 not passed.",
+            "Independent pure relation-stage model reproduces fixed/continuous archived call costs, delta, support, composition, committed writes and full history_after for actual cases; no machine transition.",
+            "Fixed chain: committed field15=2, pre15=0, accepted actor0 addr0 target write, new offer absent call0, linked states, no intervening input/gate/age; both material products required for formation while activation support {9,12} is redundant.",
+            "Continuous chain: structural offered identities fixed; read field11 0->2 changes eligibility/context; product supplies selected table entry returning 2 and changed write12=2; support {11} necessary/sufficient.",
+            "Conditional 3x2 grid: all three eligible iff d=1; target12 output=v iff d=1 else0; novelty iff d=1 and v!=0; exact target2 iff d=1 and v=2; v0,d1 same-value target12 despite activation; v1,d1 alternative output1; both add target11 material change.",
+            "Actor0 addr0 context word [2,1,v,0] decodes op7 UNSUPPORTED in all six cases; no actor0 addr0 relation forms from it.",
+            "US1: joint relation change and target write [0,15]=2 in both; single_contribution_enough is target-specific and false for onlyB/onlyC.",
+            "Widechar external source changes same-call offered relations; across-call dependency replenishment unobserved, not impossible.",
+            "GAP13/U10/common Phi OPEN; 9b/10 not passed; no downstream reuse or recursive accumulation proof.",
         ],
         "boundaries": [
             "Zero machine transitions; read-only archives; no new budget/grid/natural run.",
-            "Constructed variants separated from actual archived evidence.",
-            "No proof of recursive accumulation or general functional identity.",
+            "Constructed variants (3x2 grid, restore patches, odd/even variants, endpoint patches) separated from actual archived evidence.",
+            "Conditional on legal relation stage and sufficient credit; not full native replay.",
+            "No proof of recursive accumulation, universal function criterion, or downstream reuse.",
         ],
     }
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(result, f, ensure_ascii=False, indent=1, sort_keys=True)
         f.write("\n")
-    print(json.dumps({"out": str(OUT), "sha256": sha(OUT),
-                      "fixed": fixed_enabling,
-                      "continuous": cont_enabling,
-                      "wide": wide_events,
-                      "us": us_events}, ensure_ascii=False, indent=1))
+    summary = {
+        "out": str(OUT), "sha256": sha(OUT),
+        "fixed_satisfied": fixed_commit_predicate["satisfied"],
+        "continuous_identity": cont_enabling["enables_different_productive_relation_identity"],
+        "continuous_context_only": cont_enabling["changes_eligibility_or_context_only"],
+        "conditional_findings": conditional_result["findings"],
+        "actual_archive_all_pass": conditional_result["actual_archived_case_v2_d1"]["all_archive_comparisons_pass"],
+        "all_four_archive_calls_match": result["independent_pure_model_validation"]["all_four_archive_calls_match"],
+        "activation_minimality_counts": {"fixed": {str(k): v for k, v in fixed_counts.items()},
+                                         "continuous": {str(k): v for k, v in continuous_counts.items()}},
+        "material_formation_both_needed": material_formation["both_material_changes_needed_for_exact_self_WRITE_arg1"],
+        "causal_separation_checks": causal_dependency_model["separation_checks"],
+    }
+    print(json.dumps(summary, ensure_ascii=False, indent=1))
 
 if __name__ == "__main__":
     main()

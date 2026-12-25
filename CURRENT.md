@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-25 A · Q-GAP13-5 AUD-639—644四层可执行模型与3×2条件关系阶段（零转移）。** [裁决](decisions/A_UH2_AUD639_644_FOUR_LAYER_EXECUTABLE_AND_CONDITIONAL_GRID.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/FOUR_LAYER_CAUSAL_AUDIT.md) · [产品使能v3](science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json) · [MAP](PROJECT_MAP.md)。接受639-644；固定变化谓词显式存在/值/accepted/新offer/链接/phase/独立阶段；连续真值由结构同/读值差field11 0→2/资格变推导identity false/context-only true/输出效应true；child不可用由CHILD=0 resolve None；支持子集独立eff∩delta并运行纯阶段模型；US1单贡献target15特异false/联合target15+写true；四层模型改可执行结果。纯模型四归档调用cost/delta/support/offers/lookups/committed/relation_changes/全history_after/Q全匹配。3×2网格v0/1/2,d0/1：all3 eligible iff d1；out12=v iff d1；novelty iff d1且v≠0；exact2 iff d1且v2；v0,d1同值target+target11 0→2额外材料；v1,d1输出1；六例COMMIT/raw40709/req40709|40717/Q合法；actor0 addr0 word[2,1,v,0]op7不支持六例均无关系；offered结构身份固定；实际v2,d1全匹配归档。条件纯阶段非原生复放；无通用函数/下游复用/递归累积证据；不新运行预算网格候选不改冻结旧入口证据；MAP无节点边变化；GAP13/U10/Φ OPEN，9b/10未通过。
+
+
 **2026-12-25 A · Q-GAP13-5 AUD-633—638产品使能显式检查与形成/激活极小性分离（零转移）。** [裁决](decisions/A_UH2_AUD633_638_PRODUCT_ENABLING_AND_ACTIVATION_MINIMALITY.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/PRODUCT_ENABLING_AUDIT.md) · [产品使能v2](science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json) · [MAP](PROJECT_MAP.md)。接受633-638；第二端点剩余delta空/{15}/{15}/空、cost40709/40696/40696/40709、cursor=tape3；修continuous identity false/context-only true，fixed accepted写15=2(0→2)，US1目标15 only both，wide跨拍UNKNOWN，after/before与无中间物理。激活极小性fixed支持{9,12}:空0/{9}3/{12}3/双3冗余；continuous{11}:空0/{11}3必要充分；材料形成fixed当前[0,2,0,1]self WRITE arg1、恢复field9[2,2,0,1]op8不支持、恢复field12[0,2,0,0]even child CHILD0→两改必要而激活冗余；区分形成/激活/上下文/提交。无耗尽后补依赖证据非不可能；不新运行预算网格目标；不建候选不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。
 
 

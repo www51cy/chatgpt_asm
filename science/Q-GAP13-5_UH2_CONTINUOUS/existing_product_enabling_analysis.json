@@ -9,41 +9,100 @@
    ],
    "per_relation_support": [
     [
+     0,
+     48,
      [
-      0,
-      11
-     ]
+      [
+       0,
+       11
+      ]
+     ],
+     true
     ],
     [
+     1,
+     48,
      [
-      0,
-      11
-     ]
+      [
+       0,
+       11
+      ]
+     ],
+     true
     ],
     [
+     2,
+     48,
      [
-      0,
-      11
-     ]
+      [
+       0,
+       11
+      ]
+     ],
+     true
     ]
    ],
    "subset_tests": [
     {
      "activated_count": 0,
-     "delta_subset": []
+     "changed_writes": [],
+     "committed_writes": [],
+     "credit_raw_ok": true,
+     "credit_requested_ok": true,
+     "delta_subset": [],
+     "q_legal": true,
+     "status": "COMMIT",
+     "variant_delta_keys": []
     },
     {
      "activated_count": 3,
+     "changed_writes": [
+      {
+       "field": [
+        0,
+        12
+       ],
+       "pre": 0,
+       "value": 2
+      }
+     ],
+     "committed_writes": [
+      {
+       "field": [
+        0,
+        11
+       ],
+       "value": 2
+      },
+      {
+       "field": [
+        0,
+        12
+       ],
+       "value": 2
+      }
+     ],
+     "credit_raw_ok": true,
+     "credit_requested_ok": true,
      "delta_subset": [
+      [
+       0,
+       11
+      ]
+     ],
+     "q_legal": true,
+     "status": "COMMIT",
+     "variant_delta_keys": [
       [
        0,
        11
       ]
      ]
     }
-   ]
+   ],
+   "support_source": "independently derived eff(r) intersection independently derived delta; not archive activation field"
   },
-  "continuous_finding": "All three continuous relations support {11}; empty0, {11}3 -> sole history difference necessary/sufficient under fixed context; not writer removal intervention.",
+  "continuous_finding": "Independent support all three relations {11}; subset tests empty=0, {11}=3; sole history difference necessary/sufficient under fixed material/context; not a writer-removal intervention.",
   "fixed_call1": {
    "all_keys": [
     [
@@ -57,44 +116,109 @@
    ],
    "per_relation_support": [
     [
+     0,
+     0,
      [
-      0,
-      9
+      [
+       0,
+       9
+      ],
+      [
+       0,
+       12
+      ]
      ],
-     [
-      0,
-      12
-     ]
+     true
     ],
     [
+     1,
+     48,
      [
-      0,
-      9
+      [
+       0,
+       9
+      ],
+      [
+       0,
+       12
+      ]
      ],
-     [
-      0,
-      12
-     ]
+     true
     ],
     [
+     2,
+     48,
      [
-      0,
-      9
+      [
+       0,
+       9
+      ],
+      [
+       0,
+       12
+      ]
      ],
-     [
-      0,
-      12
-     ]
+     true
     ]
    ],
    "subset_tests": [
     {
      "activated_count": 0,
-     "delta_subset": []
+     "changed_writes": [],
+     "committed_writes": [],
+     "credit_raw_ok": true,
+     "credit_requested_ok": true,
+     "delta_subset": [],
+     "q_legal": true,
+     "status": "COMMIT",
+     "variant_delta_keys": []
     },
     {
      "activated_count": 3,
+     "changed_writes": [
+      {
+       "field": [
+        0,
+        15
+       ],
+       "pre": 0,
+       "value": 2
+      }
+     ],
+     "committed_writes": [
+      {
+       "field": [
+        0,
+        9
+       ],
+       "value": 0
+      },
+      {
+       "field": [
+        0,
+        12
+       ],
+       "value": 1
+      },
+      {
+       "field": [
+        0,
+        15
+       ],
+       "value": 2
+      }
+     ],
+     "credit_raw_ok": true,
+     "credit_requested_ok": true,
      "delta_subset": [
+      [
+       0,
+       9
+      ]
+     ],
+     "q_legal": true,
+     "status": "COMMIT",
+     "variant_delta_keys": [
       [
        0,
        9
@@ -103,7 +227,50 @@
     },
     {
      "activated_count": 3,
+     "changed_writes": [
+      {
+       "field": [
+        0,
+        15
+       ],
+       "pre": 0,
+       "value": 2
+      }
+     ],
+     "committed_writes": [
+      {
+       "field": [
+        0,
+        9
+       ],
+       "value": 0
+      },
+      {
+       "field": [
+        0,
+        12
+       ],
+       "value": 1
+      },
+      {
+       "field": [
+        0,
+        15
+       ],
+       "value": 2
+      }
+     ],
+     "credit_raw_ok": true,
+     "credit_requested_ok": true,
      "delta_subset": [
+      [
+       0,
+       12
+      ]
+     ],
+     "q_legal": true,
+     "status": "COMMIT",
+     "variant_delta_keys": [
       [
        0,
        12
@@ -112,7 +279,54 @@
     },
     {
      "activated_count": 3,
+     "changed_writes": [
+      {
+       "field": [
+        0,
+        15
+       ],
+       "pre": 0,
+       "value": 2
+      }
+     ],
+     "committed_writes": [
+      {
+       "field": [
+        0,
+        9
+       ],
+       "value": 0
+      },
+      {
+       "field": [
+        0,
+        12
+       ],
+       "value": 1
+      },
+      {
+       "field": [
+        0,
+        15
+       ],
+       "value": 2
+      }
+     ],
+     "credit_raw_ok": true,
+     "credit_requested_ok": true,
      "delta_subset": [
+      [
+       0,
+       9
+      ],
+      [
+       0,
+       12
+      ]
+     ],
+     "q_legal": true,
+     "status": "COMMIT",
+     "variant_delta_keys": [
       [
        0,
        9
@@ -123,42 +337,1809 @@
       ]
      ]
     }
-   ]
+   ],
+   "support_source": "independently derived eff(r) intersection independently derived delta; not archive activation field"
   },
-  "fixed_finding": "All three fixed relations support {9,12}; empty delta activates0; either {9} or {12} or both activates3 with current material fixed -> activation support redundant relative to its two history products in this context. History normalization math, not product removal/writer intervention."
+  "fixed_finding": "Independent support all three relations {9,12}; subset tests empty=0, {9}=3, {12}=3, both=3; either single delta key activates all three under fixed material/context -> activation support redundant."
  },
  "boundaries": [
   "Zero machine transitions; read-only archives; no new budget/grid/natural run.",
-  "Constructed variants separated from actual archived evidence.",
-  "No proof of recursive accumulation or general functional identity."
+  "Constructed variants (3x2 grid, restore patches, odd/even variants, endpoint patches) separated from actual archived evidence.",
+  "Conditional on legal relation stage and sufficient credit; not full native replay.",
+  "No proof of recursive accumulation, universal function criterion, or downstream reuse."
  ],
  "causal_dependency_model_synthesis": {
-  "predicates": {
-   "activation": "eligible relations under delta subset; fixed support redundant, continuous sole key necessary/sufficient in fixed context",
-   "committed_effect": "actual accepted relation committed changed field15=2 fixed / field12=2 continuous; US1 both contributions target15 0->2",
-   "formation": "exact relation word/kind/target requires both material changes; restoring either loses exact self WRITE",
-   "selected_context_output": "continuous conflict selected table entry field11 yields result2 and changed write12=2"
+  "executable_layers": {
+   "activation": {
+    "continuous_support_subset_tests": [
+     {
+      "activated_count": 0,
+      "changed_writes": [],
+      "committed_writes": [],
+      "credit_raw_ok": true,
+      "credit_requested_ok": true,
+      "delta_subset": [],
+      "q_legal": true,
+      "status": "COMMIT",
+      "variant_delta_keys": []
+     },
+     {
+      "activated_count": 3,
+      "changed_writes": [
+       {
+        "field": [
+         0,
+         12
+        ],
+        "pre": 0,
+        "value": 2
+       }
+      ],
+      "committed_writes": [
+       {
+        "field": [
+         0,
+         11
+        ],
+        "value": 2
+       },
+       {
+        "field": [
+         0,
+         12
+        ],
+        "value": 2
+       }
+      ],
+      "credit_raw_ok": true,
+      "credit_requested_ok": true,
+      "delta_subset": [
+       [
+        0,
+        11
+       ]
+      ],
+      "q_legal": true,
+      "status": "COMMIT",
+      "variant_delta_keys": [
+       [
+        0,
+        11
+       ]
+      ]
+     }
+    ],
+    "fixed_support_subset_tests": [
+     {
+      "activated_count": 0,
+      "changed_writes": [],
+      "committed_writes": [],
+      "credit_raw_ok": true,
+      "credit_requested_ok": true,
+      "delta_subset": [],
+      "q_legal": true,
+      "status": "COMMIT",
+      "variant_delta_keys": []
+     },
+     {
+      "activated_count": 3,
+      "changed_writes": [
+       {
+        "field": [
+         0,
+         15
+        ],
+        "pre": 0,
+        "value": 2
+       }
+      ],
+      "committed_writes": [
+       {
+        "field": [
+         0,
+         9
+        ],
+        "value": 0
+       },
+       {
+        "field": [
+         0,
+         12
+        ],
+        "value": 1
+       },
+       {
+        "field": [
+         0,
+         15
+        ],
+        "value": 2
+       }
+      ],
+      "credit_raw_ok": true,
+      "credit_requested_ok": true,
+      "delta_subset": [
+       [
+        0,
+        9
+       ]
+      ],
+      "q_legal": true,
+      "status": "COMMIT",
+      "variant_delta_keys": [
+       [
+        0,
+        9
+       ]
+      ]
+     },
+     {
+      "activated_count": 3,
+      "changed_writes": [
+       {
+        "field": [
+         0,
+         15
+        ],
+        "pre": 0,
+        "value": 2
+       }
+      ],
+      "committed_writes": [
+       {
+        "field": [
+         0,
+         9
+        ],
+        "value": 0
+       },
+       {
+        "field": [
+         0,
+         12
+        ],
+        "value": 1
+       },
+       {
+        "field": [
+         0,
+         15
+        ],
+        "value": 2
+       }
+      ],
+      "credit_raw_ok": true,
+      "credit_requested_ok": true,
+      "delta_subset": [
+       [
+        0,
+        12
+       ]
+      ],
+      "q_legal": true,
+      "status": "COMMIT",
+      "variant_delta_keys": [
+       [
+        0,
+        12
+       ]
+      ]
+     },
+     {
+      "activated_count": 3,
+      "changed_writes": [
+       {
+        "field": [
+         0,
+         15
+        ],
+        "pre": 0,
+        "value": 2
+       }
+      ],
+      "committed_writes": [
+       {
+        "field": [
+         0,
+         9
+        ],
+        "value": 0
+       },
+       {
+        "field": [
+         0,
+         12
+        ],
+        "value": 1
+       },
+       {
+        "field": [
+         0,
+         15
+        ],
+        "value": 2
+       }
+      ],
+      "credit_raw_ok": true,
+      "credit_requested_ok": true,
+      "delta_subset": [
+       [
+        0,
+        9
+       ],
+       [
+        0,
+        12
+       ]
+      ],
+      "q_legal": true,
+      "status": "COMMIT",
+      "variant_delta_keys": [
+       [
+        0,
+        9
+       ],
+       [
+        0,
+        12
+       ]
+      ]
+     }
+    ],
+    "result": "independent eff/delta subsets give fixed support redundant and continuous support exactly {11}; six cases eligible iff d=1",
+    "six_case_eligible_counts": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      1,
+      3
+     ],
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      1,
+      1,
+      3
+     ],
+     [
+      2,
+      0,
+      0
+     ],
+     [
+      2,
+      1,
+      3
+     ]
+    ]
+   },
+   "committed_effect": {
+    "continuous_changed_writes": [
+     [
+      0,
+      0,
+      []
+     ],
+     [
+      0,
+      1,
+      [
+       {
+        "field": [
+         0,
+         11
+        ],
+        "pre": 0,
+        "value": 2
+       }
+      ]
+     ],
+     [
+      1,
+      0,
+      []
+     ],
+     [
+      1,
+      1,
+      [
+       {
+        "field": [
+         0,
+         11
+        ],
+        "pre": 1,
+        "value": 2
+       },
+       {
+        "field": [
+         0,
+         12
+        ],
+        "pre": 0,
+        "value": 1
+       }
+      ]
+     ],
+     [
+      2,
+      0,
+      []
+     ],
+     [
+      2,
+      1,
+      [
+       {
+        "field": [
+         0,
+         12
+        ],
+        "pre": 0,
+        "value": 2
+       }
+      ]
+     ]
+    ],
+    "continuous_rows_changed": [
+     [
+      0,
+      0,
+      []
+     ],
+     [
+      0,
+      1,
+      [
+       {
+        "field": [
+         0,
+         11
+        ],
+        "post": 2,
+        "pre": 0
+       }
+      ]
+     ],
+     [
+      1,
+      0,
+      []
+     ],
+     [
+      1,
+      1,
+      [
+       {
+        "field": [
+         0,
+         11
+        ],
+        "post": 2,
+        "pre": 1
+       },
+       {
+        "field": [
+         0,
+         12
+        ],
+        "post": 1,
+        "pre": 0
+       }
+      ]
+     ],
+     [
+      2,
+      0,
+      []
+     ],
+     [
+      2,
+      1,
+      [
+       {
+        "field": [
+         0,
+         12
+        ],
+        "post": 2,
+        "pre": 0
+       }
+      ]
+     ]
+    ],
+    "fixed_stage_committed": [
+     {
+      "field": [
+       0,
+       9
+      ],
+      "value": 0
+     },
+     {
+      "field": [
+       0,
+       12
+      ],
+      "value": 1
+     },
+     {
+      "field": [
+       0,
+       15
+      ],
+      "value": 2
+     }
+    ],
+    "fixed_target15": {
+     "changed": true,
+     "committed": 2,
+     "field": [
+      0,
+      15
+     ],
+     "pre": 0
+    },
+    "result": "committed effects and history changes are computed per case; v0/v1 give additional target11 change, v2 matches archive",
+    "us1_joint_target15": true,
+    "us1_joint_target_write": true
+   },
+   "material_formation": {
+    "continuous_six_case_actor0_addr0_op7_unsupported": true,
+    "continuous_six_case_offered_structural_identities_fixed": true,
+    "fixed_restore_derivations": {
+     "actual": {
+      "actor0_addr0_relation": {
+       "actor": 0,
+       "address": 0,
+       "kind": "WRITE",
+       "reads": [
+        [
+         [
+          0,
+          1
+         ],
+         2
+        ],
+        [
+         [
+          0,
+          2
+         ],
+         6
+        ],
+        [
+         [
+          0,
+          4
+         ],
+         2
+        ],
+        [
+         [
+          0,
+          9
+         ],
+         0
+        ],
+        [
+         [
+          0,
+          10
+         ],
+         2
+        ],
+        [
+         [
+          0,
+          11
+         ],
+         0
+        ],
+        [
+         [
+          0,
+          12
+         ],
+         1
+        ],
+        [
+         [
+          0,
+          15
+         ],
+         0
+        ]
+       ],
+       "word": [
+        0,
+        2,
+        0,
+        1
+       ],
+       "writes": [
+        [
+         [
+          0,
+          15
+         ],
+         2
+        ]
+       ]
+      },
+      "word": [
+       0,
+       2,
+       0,
+       1
+      ]
+     },
+     "restore_field12_only": {
+      "actor0_addr0_relation": null,
+      "word": [
+       0,
+       2,
+       0,
+       0
+      ]
+     },
+     "restore_field9_only": {
+      "actor0_addr0_relation": null,
+      "word": [
+       2,
+       2,
+       0,
+       1
+      ]
+     }
+    },
+    "result": "fixed formation interventions change the actor0 addr0 word/relation; continuous grid keeps offered structural formation fixed while varying activation/context"
+   },
+   "selected_context": {
+    "continuous_table_lookups": [
+     [
+      0,
+      0,
+      null
+     ],
+     [
+      0,
+      1,
+      {
+       "field": [
+        0,
+        12
+       ],
+       "result": 0,
+       "table_index": 2,
+       "table_window": [
+        0,
+        0
+       ],
+       "table_word": [
+        2,
+        1,
+        0,
+        0
+       ],
+       "values": [
+        1,
+        2
+       ]
+      }
+     ],
+     [
+      1,
+      0,
+      null
+     ],
+     [
+      1,
+      1,
+      {
+       "field": [
+        0,
+        12
+       ],
+       "result": 1,
+       "table_index": 2,
+       "table_window": [
+        0,
+        0
+       ],
+       "table_word": [
+        2,
+        1,
+        1,
+        0
+       ],
+       "values": [
+        1,
+        2
+       ]
+      }
+     ],
+     [
+      2,
+      0,
+      null
+     ],
+     [
+      2,
+      1,
+      {
+       "field": [
+        0,
+        12
+       ],
+       "result": 2,
+       "table_index": 2,
+       "table_window": [
+        0,
+        0
+       ],
+       "table_word": [
+        2,
+        1,
+        2,
+        0
+       ],
+       "values": [
+        1,
+        2
+       ]
+      }
+     ]
+    ],
+    "fixed_conflict_lookups": [],
+    "result": "continuous conflict table window [0,0] word [2,1,v,0] index2 returns v iff d=1; fixed independent stage no conflict"
+   }
   },
-  "separate_interventions": "Material restore interventions (decode math only) differ from writer-removal/delta-subset activation math and committed-output evidence; no single intervention conflates them."
+  "note": "Replaces description-only synthesis with executable model results from the pure relation-stage/derivation/closure checks above.",
+  "separation_checks": {
+   "activation_and_context_distinct": true,
+   "context_and_committed_effect_distinct": true,
+   "formation_and_activation_distinct": true,
+   "no_single_intervention_conflates_layers": true
+  }
  },
  "conclusions": [
-  "Actual fixed chain: call0 content products fields9,12 enable a different productive relation actor0 addr0 and new write field15=2.",
-  "Actual continuous chain: call0 product field11 replenishes an effective dependency and supplies selected context table entry enabling conflict output2/write field12=2.",
-  "US1 actual archive: joint two contributions enable new WRITE rule/write15=2; no single contribution enough.",
-  "Widechar is external physical source changing same-call offered relations; E5 gate/TTL allowed physical sources from separate lineage; no internal dependency replenishment after local exhaustion archived.",
-  "Local exhaustion does not imply no available rule or global absorption; same-value history clear can matter; no preinstalled recurrence or forced immediate activation; no new run.",
-  "GAP13/U10/common Phi OPEN; 9b/10 not passed."
+  "Independent pure relation-stage model reproduces fixed/continuous archived call costs, delta, support, composition, committed writes and full history_after for actual cases; no machine transition.",
+  "Fixed chain: committed field15=2, pre15=0, accepted actor0 addr0 target write, new offer absent call0, linked states, no intervening input/gate/age; both material products required for formation while activation support {9,12} is redundant.",
+  "Continuous chain: structural offered identities fixed; read field11 0->2 changes eligibility/context; product supplies selected table entry returning 2 and changed write12=2; support {11} necessary/sufficient.",
+  "Conditional 3x2 grid: all three eligible iff d=1; target12 output=v iff d=1 else0; novelty iff d=1 and v!=0; exact target2 iff d=1 and v=2; v0,d1 same-value target12 despite activation; v1,d1 alternative output1; both add target11 material change.",
+  "Actor0 addr0 context word [2,1,v,0] decodes op7 UNSUPPORTED in all six cases; no actor0 addr0 relation forms from it.",
+  "US1: joint relation change and target write [0,15]=2 in both; single_contribution_enough is target-specific and false for onlyB/onlyC.",
+  "Widechar external source changes same-call offered relations; across-call dependency replenishment unobserved, not impossible.",
+  "GAP13/U10/common Phi OPEN; 9b/10 not passed; no downstream reuse or recursive accumulation proof."
  ],
+ "conditional_3x2_relation_stage": {
+  "actual_archived_case_v2_d1": {
+   "all_archive_comparisons_pass": true,
+   "archive_model_comparison": {
+    "base_cost_equal": true,
+    "changed_writes_equal_archive_relation_changes": true,
+    "charged_cost_equal": true,
+    "committed_writes_equal": true,
+    "compare_cost_equal": true,
+    "composition_cost_equal": true,
+    "conditional_case_history_field11": 0,
+    "delta_equal": true,
+    "derived_offered_exact_equal": true,
+    "derived_support_exact_equal_archive_activation": true,
+    "eligible_count_equal": true,
+    "history_after_full_equal": true,
+    "history_field11_actual": 0,
+    "lookups_equal": true,
+    "q_legal_checked": true,
+    "requested_cost_equal": true,
+    "status_equal": true,
+    "v_d_are_2_1": true
+   },
+   "case": {
+    "actor0_addr0_context_decode": {
+     "arg": 6,
+     "kind": "UNSUPPORTED",
+     "op": 7
+    },
+    "actor0_addr0_context_word": [
+     2,
+     1,
+     2,
+     0
+    ],
+    "actor0_addr0_relation_present": false,
+    "additional_material_change_target11": false,
+    "base_cost": 39776,
+    "changed_writes": [
+     {
+      "field": [
+       0,
+       12
+      ],
+      "pre": 0,
+      "value": 2
+     }
+    ],
+    "committed_writes": [
+     {
+      "field": [
+       0,
+       11
+      ],
+      "value": 2
+     },
+     {
+      "field": [
+       0,
+       12
+      ],
+      "value": 2
+     }
+    ],
+    "compare_cost": 45,
+    "composition_cost": 8,
+    "credit_raw_ok": true,
+    "credit_requested_ok": true,
+    "current_field11": 2,
+    "d": 1,
+    "delta_keys": [
+     [
+      0,
+      11
+     ]
+    ],
+    "derived_offered_relation_count": 3,
+    "derived_offered_write_maps": [
+     [
+      0,
+      48,
+      [
+       [
+        [
+         0,
+         12
+        ],
+        1
+       ]
+      ]
+     ],
+     [
+      1,
+      48,
+      [
+       [
+        [
+         0,
+         12
+        ],
+        2
+       ]
+      ]
+     ],
+     [
+      2,
+      48,
+      [
+       [
+        [
+         0,
+         11
+        ],
+        2
+       ]
+      ]
+     ]
+    ],
+    "eligible_actor_address": [
+     [
+      0,
+      48
+     ],
+     [
+      1,
+      48
+     ],
+     [
+      2,
+      48
+     ]
+    ],
+    "eligible_count": 3,
+    "exact_target2": true,
+    "history_after_digest": "bef7440f8ce540bf2b8af76537b8b8a0a93cf6cc8216912817b2b163eb39f084",
+    "history_after_field11": 2,
+    "history_changed_fields": [
+     {
+      "field": [
+       0,
+       11
+      ],
+      "post": 2,
+      "pre": 0
+     }
+    ],
+    "history_field11": 0,
+    "q_legal": true,
+    "raw_cost": 40709,
+    "requested_cost": 40717,
+    "rows_changed_fields": [
+     {
+      "field": [
+       0,
+       12
+      ],
+      "post": 2,
+      "pre": 0
+     }
+    ],
+    "rows_out_digest": "eb91b6ab27f040f618ed0fcb4d7a4c15f0140cbbc2938cc131ed73c9ee7ebf3c",
+    "status": "COMMIT",
+    "support_keys_per_relation": [
+     [
+      [
+       0,
+       11
+      ]
+     ],
+     [
+      [
+       0,
+       11
+      ]
+     ],
+     [
+      [
+       0,
+       11
+      ]
+     ]
+    ],
+    "table_lookup": {
+     "field": [
+      0,
+      12
+     ],
+     "result": 2,
+     "table_index": 2,
+     "table_window": [
+      0,
+      0
+     ],
+     "table_word": [
+      2,
+      1,
+      2,
+      0
+     ],
+     "values": [
+      1,
+      2
+     ]
+    },
+    "target11_output": 2,
+    "target12_equals_v": true,
+    "target12_novel": true,
+    "target12_output": 2,
+    "v": 2
+   }
+  },
+  "cases": [
+   {
+    "actor0_addr0_context_decode": {
+     "arg": 0,
+     "kind": "UNSUPPORTED",
+     "op": 7
+    },
+    "actor0_addr0_context_word": [
+     2,
+     1,
+     0,
+     0
+    ],
+    "actor0_addr0_relation_present": false,
+    "additional_material_change_target11": false,
+    "base_cost": 39776,
+    "changed_writes": [],
+    "committed_writes": [],
+    "compare_cost": 45,
+    "composition_cost": 0,
+    "credit_raw_ok": true,
+    "credit_requested_ok": true,
+    "current_field11": 0,
+    "d": 0,
+    "delta_keys": [],
+    "derived_offered_relation_count": 3,
+    "derived_offered_write_maps": [
+     [
+      0,
+      48,
+      [
+       [
+        [
+         0,
+         12
+        ],
+        1
+       ]
+      ]
+     ],
+     [
+      1,
+      48,
+      [
+       [
+        [
+         0,
+         12
+        ],
+        2
+       ]
+      ]
+     ],
+     [
+      2,
+      48,
+      [
+       [
+        [
+         0,
+         11
+        ],
+        2
+       ]
+      ]
+     ]
+    ],
+    "eligible_actor_address": [],
+    "eligible_count": 0,
+    "exact_target2": false,
+    "history_after_digest": "6c4596324a5b9f0e07c251b13dcb36d57dec930e90f88d4d97deb144ed8f6f08",
+    "history_after_field11": 0,
+    "history_changed_fields": [],
+    "history_field11": 0,
+    "q_legal": true,
+    "raw_cost": 40709,
+    "requested_cost": 40709,
+    "rows_changed_fields": [],
+    "rows_out_digest": "6c4596324a5b9f0e07c251b13dcb36d57dec930e90f88d4d97deb144ed8f6f08",
+    "status": "COMMIT",
+    "support_keys_per_relation": [
+     [],
+     [],
+     []
+    ],
+    "table_lookup": null,
+    "target11_output": 0,
+    "target12_equals_v": true,
+    "target12_novel": false,
+    "target12_output": 0,
+    "v": 0
+   },
+   {
+    "actor0_addr0_context_decode": {
+     "arg": 0,
+     "kind": "UNSUPPORTED",
+     "op": 7
+    },
+    "actor0_addr0_context_word": [
+     2,
+     1,
+     0,
+     0
+    ],
+    "actor0_addr0_relation_present": false,
+    "additional_material_change_target11": true,
+    "base_cost": 39776,
+    "changed_writes": [
+     {
+      "field": [
+       0,
+       11
+      ],
+      "pre": 0,
+      "value": 2
+     }
+    ],
+    "committed_writes": [
+     {
+      "field": [
+       0,
+       11
+      ],
+      "value": 2
+     },
+     {
+      "field": [
+       0,
+       12
+      ],
+      "value": 0
+     }
+    ],
+    "compare_cost": 45,
+    "composition_cost": 8,
+    "credit_raw_ok": true,
+    "credit_requested_ok": true,
+    "current_field11": 0,
+    "d": 1,
+    "delta_keys": [
+     [
+      0,
+      11
+     ]
+    ],
+    "derived_offered_relation_count": 3,
+    "derived_offered_write_maps": [
+     [
+      0,
+      48,
+      [
+       [
+        [
+         0,
+         12
+        ],
+        1
+       ]
+      ]
+     ],
+     [
+      1,
+      48,
+      [
+       [
+        [
+         0,
+         12
+        ],
+        2
+       ]
+      ]
+     ],
+     [
+      2,
+      48,
+      [
+       [
+        [
+         0,
+         11
+        ],
+        2
+       ]
+      ]
+     ]
+    ],
+    "eligible_actor_address": [
+     [
+      0,
+      48
+     ],
+     [
+      1,
+      48
+     ],
+     [
+      2,
+      48
+     ]
+    ],
+    "eligible_count": 3,
+    "exact_target2": false,
+    "history_after_digest": "6c4596324a5b9f0e07c251b13dcb36d57dec930e90f88d4d97deb144ed8f6f08",
+    "history_after_field11": 0,
+    "history_changed_fields": [
+     {
+      "field": [
+       0,
+       11
+      ],
+      "post": 0,
+      "pre": 1
+     }
+    ],
+    "history_field11": 1,
+    "q_legal": true,
+    "raw_cost": 40709,
+    "requested_cost": 40717,
+    "rows_changed_fields": [
+     {
+      "field": [
+       0,
+       11
+      ],
+      "post": 2,
+      "pre": 0
+     }
+    ],
+    "rows_out_digest": "bef7440f8ce540bf2b8af76537b8b8a0a93cf6cc8216912817b2b163eb39f084",
+    "status": "COMMIT",
+    "support_keys_per_relation": [
+     [
+      [
+       0,
+       11
+      ]
+     ],
+     [
+      [
+       0,
+       11
+      ]
+     ],
+     [
+      [
+       0,
+       11
+      ]
+     ]
+    ],
+    "table_lookup": {
+     "field": [
+      0,
+      12
+     ],
+     "result": 0,
+     "table_index": 2,
+     "table_window": [
+      0,
+      0
+     ],
+     "table_word": [
+      2,
+      1,
+      0,
+      0
+     ],
+     "values": [
+      1,
+      2
+     ]
+    },
+    "target11_output": 2,
+    "target12_equals_v": true,
+    "target12_novel": false,
+    "target12_output": 0,
+    "v": 0
+   },
+   {
+    "actor0_addr0_context_decode": {
+     "arg": 3,
+     "kind": "UNSUPPORTED",
+     "op": 7
+    },
+    "actor0_addr0_context_word": [
+     2,
+     1,
+     1,
+     0
+    ],
+    "actor0_addr0_relation_present": false,
+    "additional_material_change_target11": false,
+    "base_cost": 39776,
+    "changed_writes": [],
+    "committed_writes": [],
+    "compare_cost": 45,
+    "composition_cost": 0,
+    "credit_raw_ok": true,
+    "credit_requested_ok": true,
+    "current_field11": 1,
+    "d": 0,
+    "delta_keys": [],
+    "derived_offered_relation_count": 3,
+    "derived_offered_write_maps": [
+     [
+      0,
+      48,
+      [
+       [
+        [
+         0,
+         12
+        ],
+        1
+       ]
+      ]
+     ],
+     [
+      1,
+      48,
+      [
+       [
+        [
+         0,
+         12
+        ],
+        2
+       ]
+      ]
+     ],
+     [
+      2,
+      48,
+      [
+       [
+        [
+         0,
+         11
+        ],
+        2
+       ]
+      ]
+     ]
+    ],
+    "eligible_actor_address": [],
+    "eligible_count": 0,
+    "exact_target2": false,
+    "history_after_digest": "c0ff322116fe4327ca14b679c395b6b7200ac66f778d41e198dbcc307739dc64",
+    "history_after_field11": 1,
+    "history_changed_fields": [],
+    "history_field11": 1,
+    "q_legal": true,
+    "raw_cost": 40709,
+    "requested_cost": 40709,
+    "rows_changed_fields": [],
+    "rows_out_digest": "c0ff322116fe4327ca14b679c395b6b7200ac66f778d41e198dbcc307739dc64",
+    "status": "COMMIT",
+    "support_keys_per_relation": [
+     [],
+     [],
+     []
+    ],
+    "table_lookup": null,
+    "target11_output": 1,
+    "target12_equals_v": false,
+    "target12_novel": false,
+    "target12_output": 0,
+    "v": 1
+   },
+   {
+    "actor0_addr0_context_decode": {
+     "arg": 3,
+     "kind": "UNSUPPORTED",
+     "op": 7
+    },
+    "actor0_addr0_context_word": [
+     2,
+     1,
+     1,
+     0
+    ],
+    "actor0_addr0_relation_present": false,
+    "additional_material_change_target11": true,
+    "base_cost": 39776,
+    "changed_writes": [
+     {
+      "field": [
+       0,
+       11
+      ],
+      "pre": 1,
+      "value": 2
+     },
+     {
+      "field": [
+       0,
+       12
+      ],
+      "pre": 0,
+      "value": 1
+     }
+    ],
+    "committed_writes": [
+     {
+      "field": [
+       0,
+       11
+      ],
+      "value": 2
+     },
+     {
+      "field": [
+       0,
+       12
+      ],
+      "value": 1
+     }
+    ],
+    "compare_cost": 45,
+    "composition_cost": 8,
+    "credit_raw_ok": true,
+    "credit_requested_ok": true,
+    "current_field11": 1,
+    "d": 1,
+    "delta_keys": [
+     [
+      0,
+      11
+     ]
+    ],
+    "derived_offered_relation_count": 3,
+    "derived_offered_write_maps": [
+     [
+      0,
+      48,
+      [
+       [
+        [
+         0,
+         12
+        ],
+        1
+       ]
+      ]
+     ],
+     [
+      1,
+      48,
+      [
+       [
+        [
+         0,
+         12
+        ],
+        2
+       ]
+      ]
+     ],
+     [
+      2,
+      48,
+      [
+       [
+        [
+         0,
+         11
+        ],
+        2
+       ]
+      ]
+     ]
+    ],
+    "eligible_actor_address": [
+     [
+      0,
+      48
+     ],
+     [
+      1,
+      48
+     ],
+     [
+      2,
+      48
+     ]
+    ],
+    "eligible_count": 3,
+    "exact_target2": false,
+    "history_after_digest": "c0ff322116fe4327ca14b679c395b6b7200ac66f778d41e198dbcc307739dc64",
+    "history_after_field11": 1,
+    "history_changed_fields": [
+     {
+      "field": [
+       0,
+       11
+      ],
+      "post": 1,
+      "pre": 2
+     }
+    ],
+    "history_field11": 2,
+    "q_legal": true,
+    "raw_cost": 40709,
+    "requested_cost": 40717,
+    "rows_changed_fields": [
+     {
+      "field": [
+       0,
+       11
+      ],
+      "post": 2,
+      "pre": 1
+     },
+     {
+      "field": [
+       0,
+       12
+      ],
+      "post": 1,
+      "pre": 0
+     }
+    ],
+    "rows_out_digest": "6ed99199597617006316c480a42a114c766ef8950b27c6b13b1ae9c471a713c0",
+    "status": "COMMIT",
+    "support_keys_per_relation": [
+     [
+      [
+       0,
+       11
+      ]
+     ],
+     [
+      [
+       0,
+       11
+      ]
+     ],
+     [
+      [
+       0,
+       11
+      ]
+     ]
+    ],
+    "table_lookup": {
+     "field": [
+      0,
+      12
+     ],
+     "result": 1,
+     "table_index": 2,
+     "table_window": [
+      0,
+      0
+     ],
+     "table_word": [
+      2,
+      1,
+      1,
+      0
+     ],
+     "values": [
+      1,
+      2
+     ]
+    },
+    "target11_output": 2,
+    "target12_equals_v": true,
+    "target12_novel": true,
+    "target12_output": 1,
+    "v": 1
+   },
+   {
+    "actor0_addr0_context_decode": {
+     "arg": 6,
+     "kind": "UNSUPPORTED",
+     "op": 7
+    },
+    "actor0_addr0_context_word": [
+     2,
+     1,
+     2,
+     0
+    ],
+    "actor0_addr0_relation_present": false,
+    "additional_material_change_target11": false,
+    "base_cost": 39776,
+    "changed_writes": [],
+    "committed_writes": [],
+    "compare_cost": 45,
+    "composition_cost": 0,
+    "credit_raw_ok": true,
+    "credit_requested_ok": true,
+    "current_field11": 2,
+    "d": 0,
+    "delta_keys": [],
+    "derived_offered_relation_count": 3,
+    "derived_offered_write_maps": [
+     [
+      0,
+      48,
+      [
+       [
+        [
+         0,
+         12
+        ],
+        1
+       ]
+      ]
+     ],
+     [
+      1,
+      48,
+      [
+       [
+        [
+         0,
+         12
+        ],
+        2
+       ]
+      ]
+     ],
+     [
+      2,
+      48,
+      [
+       [
+        [
+         0,
+         11
+        ],
+        2
+       ]
+      ]
+     ]
+    ],
+    "eligible_actor_address": [],
+    "eligible_count": 0,
+    "exact_target2": false,
+    "history_after_digest": "bef7440f8ce540bf2b8af76537b8b8a0a93cf6cc8216912817b2b163eb39f084",
+    "history_after_field11": 2,
+    "history_changed_fields": [],
+    "history_field11": 2,
+    "q_legal": true,
+    "raw_cost": 40709,
+    "requested_cost": 40709,
+    "rows_changed_fields": [],
+    "rows_out_digest": "bef7440f8ce540bf2b8af76537b8b8a0a93cf6cc8216912817b2b163eb39f084",
+    "status": "COMMIT",
+    "support_keys_per_relation": [
+     [],
+     [],
+     []
+    ],
+    "table_lookup": null,
+    "target11_output": 2,
+    "target12_equals_v": false,
+    "target12_novel": false,
+    "target12_output": 0,
+    "v": 2
+   },
+   {
+    "actor0_addr0_context_decode": {
+     "arg": 6,
+     "kind": "UNSUPPORTED",
+     "op": 7
+    },
+    "actor0_addr0_context_word": [
+     2,
+     1,
+     2,
+     0
+    ],
+    "actor0_addr0_relation_present": false,
+    "additional_material_change_target11": false,
+    "base_cost": 39776,
+    "changed_writes": [
+     {
+      "field": [
+       0,
+       12
+      ],
+      "pre": 0,
+      "value": 2
+     }
+    ],
+    "committed_writes": [
+     {
+      "field": [
+       0,
+       11
+      ],
+      "value": 2
+     },
+     {
+      "field": [
+       0,
+       12
+      ],
+      "value": 2
+     }
+    ],
+    "compare_cost": 45,
+    "composition_cost": 8,
+    "credit_raw_ok": true,
+    "credit_requested_ok": true,
+    "current_field11": 2,
+    "d": 1,
+    "delta_keys": [
+     [
+      0,
+      11
+     ]
+    ],
+    "derived_offered_relation_count": 3,
+    "derived_offered_write_maps": [
+     [
+      0,
+      48,
+      [
+       [
+        [
+         0,
+         12
+        ],
+        1
+       ]
+      ]
+     ],
+     [
+      1,
+      48,
+      [
+       [
+        [
+         0,
+         12
+        ],
+        2
+       ]
+      ]
+     ],
+     [
+      2,
+      48,
+      [
+       [
+        [
+         0,
+         11
+        ],
+        2
+       ]
+      ]
+     ]
+    ],
+    "eligible_actor_address": [
+     [
+      0,
+      48
+     ],
+     [
+      1,
+      48
+     ],
+     [
+      2,
+      48
+     ]
+    ],
+    "eligible_count": 3,
+    "exact_target2": true,
+    "history_after_digest": "bef7440f8ce540bf2b8af76537b8b8a0a93cf6cc8216912817b2b163eb39f084",
+    "history_after_field11": 2,
+    "history_changed_fields": [
+     {
+      "field": [
+       0,
+       11
+      ],
+      "post": 2,
+      "pre": 0
+     }
+    ],
+    "history_field11": 0,
+    "q_legal": true,
+    "raw_cost": 40709,
+    "requested_cost": 40717,
+    "rows_changed_fields": [
+     {
+      "field": [
+       0,
+       12
+      ],
+      "post": 2,
+      "pre": 0
+     }
+    ],
+    "rows_out_digest": "eb91b6ab27f040f618ed0fcb4d7a4c15f0140cbbc2938cc131ed73c9ee7ebf3c",
+    "status": "COMMIT",
+    "support_keys_per_relation": [
+     [
+      [
+       0,
+       11
+      ]
+     ],
+     [
+      [
+       0,
+       11
+      ]
+     ],
+     [
+      [
+       0,
+       11
+      ]
+     ]
+    ],
+    "table_lookup": {
+     "field": [
+      0,
+      12
+     ],
+     "result": 2,
+     "table_index": 2,
+     "table_window": [
+      0,
+      0
+     ],
+     "table_word": [
+      2,
+      1,
+      2,
+      0
+     ],
+     "values": [
+      1,
+      2
+     ]
+    },
+    "target11_output": 2,
+    "target12_equals_v": true,
+    "target12_novel": true,
+    "target12_output": 2,
+    "v": 2
+   }
+  ],
+  "domain": {
+   "conditional_on_legal_relation_stage_and_sufficient_credit": true,
+   "current_field11_values": [
+    0,
+    1,
+    2
+   ],
+   "held_fixed": "all other current/history fields, unified profile, tick=1, token=1114112 ABSENT, active/occupied slots, offered write maps, GRANT=53248",
+   "history_difference_d": [
+    0,
+    1
+   ],
+   "history_field11_rule": "v if d=0 else (v+1)%3 (a different ternary value; for v=2,d=1 equals archived history 0)",
+   "no_machine_transition": true,
+   "phase_boundary": "pre_rel rows are post-input/age/gate relation-stage boundary; physical input/age/gate not replayed",
+   "pure_functions": [
+    "u1r.relations.derive",
+    "u1r.resources.work_cost",
+    "u1r.state.patch",
+    "u1r.state.legal",
+    "u1r.combination_v1._latent_history"
+   ]
+  },
+  "findings": {
+   "activation_alone_insufficient": true,
+   "actor0_addr0_word_op7_unsupported_all_six": true,
+   "additional_material_change_target11_v0_v1": [
+    true,
+    true
+   ],
+   "all_six_cost_requested_credit_within_grant": true,
+   "all_six_status_commit_credit_ok_q_legal": true,
+   "all_three_eligible_iff_d1": true,
+   "content_alone_insufficient": true,
+   "exact_target2_iff_d1_and_v2": true,
+   "target12_novelty_iff_d1_and_v_nonzero": true,
+   "target12_output_equals_v_iff_d1": true,
+   "v0_d1_same_value_target_despite_activation": true,
+   "v1_d1_alternative_productive_output": true
+  },
+  "note": "Conditional pure relation-stage result; no native replay/budget. Target12 output = v iff d=1, else 0; novelty iff d=1 and v!=0; exact target2 iff d=1 and v=2. Actor0 addr0 word [2,1,v,0] decodes op7 UNSUPPORTED for all six (no actor0 addr0 relation forms); conflict table uses the same window word at index2. v0,d1 shows same-value target12 despite activation (target11 changes 0->2); v1,d1 shows alternative target12 output1 (and target11 changes 1->2). No universal function criterion, no downstream reuse or recursive accumulation proof.",
+  "offered_structural_identities_fixed_all_six": true,
+  "offered_structural_identities_match_archive_all_six": true,
+  "schema": "u1r-uh2-conditional-relation-stage-grid-v1",
+  "source": "artifacts/U1_R_UNIFIED/unified_history_v2/continuous_validation_8_result.json#S_endogenous_cond_chain.call1"
+ },
  "continuous_enabling": {
   "accepted_count_call1": 3,
+  "activation_or_eligibility_changed_across_calls": true,
   "call0_changed_products": [
    {
     "field": [
      0,
      11
     ],
-    "new": 2,
-    "old": 0
+    "pre": 0,
+    "value": 2
    }
   ],
   "call1_cleared": [
@@ -173,6 +2154,7 @@
     12
    ],
    "result": 2,
+   "table_index": 2,
    "table_window": [
     0,
     0
@@ -190,14 +2172,89 @@
   },
   "call1_delta_keys": [
    [
+    0,
+    11
+   ]
+  ],
+  "call1_stage_summary": {
+   "changed_writes": [
+    {
+     "field": [
+      0,
+      12
+     ],
+     "pre": 0,
+     "value": 2
+    }
+   ],
+   "committed_writes": [
+    {
+     "field": [
+      0,
+      11
+     ],
+     "value": 2
+    },
+    {
+     "field": [
+      0,
+      12
+     ],
+     "value": 2
+    }
+   ],
+   "delta_keys": [
     [
      0,
      11
+    ]
+   ],
+   "eligible_count": 3,
+   "lookups": [
+    {
+     "field": [
+      0,
+      12
+     ],
+     "result": 2,
+     "table_index": 2,
+     "table_window": [
+      0,
+      0
+     ],
+     "table_word": [
+      2,
+      1,
+      2,
+      0
+     ],
+     "values": [
+      1,
+      2
+     ]
+    }
+   ],
+   "support_keys_per_relation": [
+    [
+     [
+      0,
+      11
+     ]
     ],
-    0,
-    2
+    [
+     [
+      0,
+      11
+     ]
+    ],
+    [
+     [
+      0,
+      11
+     ]
+    ]
    ]
-  ],
+  },
   "changed_committed_writes_call1": [
    {
     "field": [
@@ -211,14 +2268,28 @@
   "changes_eligibility_or_context_only": true,
   "enables_different_productive_relation_identity": false,
   "enables_different_productive_relation_if_output_context_effect": true,
-  "note": "call0 product field11=2 becomes call1 delta key and selected context table entry, enabling conflict output2 and changed write field12=2; offered edge identities same across calls, so this is eligibility/context change, not a different relation identity. enables_different_productive_relation identity claim corrected false; context effect true.",
+  "note": "Derived from independent pure relation-stage model: structural offered identities (actor/address/kind/word/read keys/writes) are identical across calls; only read value field11 0->2 differs, changing eligibility/context. Identity claim false derived from structural set equality; output-context effect true derived from table result and changed write12=2.",
+  "offered_read_value_differences": [
+   {
+    "actor": 2,
+    "address": 48,
+    "call0_value": 0,
+    "call1_value": 2,
+    "read_field": [
+     0,
+     11
+    ]
+   }
+  ],
+  "offered_structural_identities_same_across_calls": true,
   "product_supplies_selected_context_entry": true,
   "replenishes_effective_dependency": true,
   "same_offered_edge_identities_across_calls": true,
   "trajectory": "actual archived UH2 continuous8 S_endogenous_cond_chain call0->call1"
  },
  "evidence_separation": {
-  "constructed_mathematical_variants": "odd-arg/even variants and endpoint patches are mathematical variants, not actual archived commits.",
+  "audit_basis": "D AUD-639-644 raw extraction and six conditional cases were checked here with independent pure functions and SHA256 source hashes; no native transition, new budget, or frozen change.",
+  "constructed_mathematical_variants": "3x2 relation-stage conditional grid, odd-arg/even variants, and endpoint/restore patches are pure mathematical variants, not actual archived commits or native runs.",
   "external_physical_sources": "widechar external token (actual archived single call); E5 gate/TTL from separate D04 v0.3 lineage (README verified elsewhere); not UH2 natural evidence.",
   "internal_products": "fixed/continuous actual archived finite chains; US1 actual archived joint rule formation.",
   "natural_evidence": "None: all archived runs are constructed finite seeds/experiments; no original blank natural machinery generation in this analysis."
@@ -241,16 +2312,16 @@
      0,
      9
     ],
-    "new": 0,
-    "old": 2
+    "pre": 2,
+    "value": 0
    },
    {
     "field": [
      0,
      12
     ],
-    "new": 1,
-    "old": 0
+    "pre": 0,
+    "value": 1
    }
   ],
   "call1_committed_writes": [
@@ -338,6 +2409,12 @@
      0
     ]
    ],
+   "word": [
+    0,
+    2,
+    0,
+    1
+   ],
    "writes": [
     [
      [
@@ -348,7 +2425,120 @@
     ]
    ]
   },
+  "call1_stage_summary": {
+   "changed_writes": [
+    {
+     "field": [
+      0,
+      15
+     ],
+     "pre": 0,
+     "value": 2
+    }
+   ],
+   "committed_writes": [
+    {
+     "field": [
+      0,
+      9
+     ],
+     "value": 0
+    },
+    {
+     "field": [
+      0,
+      12
+     ],
+     "value": 1
+    },
+    {
+     "field": [
+      0,
+      15
+     ],
+     "value": 2
+    }
+   ],
+   "delta_keys": [
+    [
+     0,
+     9
+    ],
+    [
+     0,
+     12
+    ]
+   ],
+   "eligible_count": 3,
+   "supported_keys_per_relation": [
+    [
+     [
+      0,
+      9
+     ],
+     [
+      0,
+      12
+     ]
+    ],
+    [
+     [
+      0,
+      9
+     ],
+     [
+      0,
+      12
+     ]
+    ],
+    [
+     [
+      0,
+      9
+     ],
+     [
+      0,
+      12
+     ]
+    ]
+   ]
+  },
   "enables_different_productive_relation": true,
+  "fixed_changed_predicate_requirements": {
+   "accepted_actor0_addr0_target_write15_2": true,
+   "after_equals_before_linked_states": true,
+   "committed_field15_present": true,
+   "committed_field15_value_is_2": true,
+   "independent_pure_stage_commits_target15_2": true,
+   "new_actor0_addr0_offer_absent_call0": true,
+   "new_actor0_addr0_offer_present_call1": true,
+   "no_intervening_input_gate_age": true,
+   "phase_provenance": {
+    "archive": "artifacts/U1_R_UNIFIED/unified_history_v2/validation_8_result.json",
+    "candidate_indices": [
+     0,
+     1
+    ],
+    "event": "S_uh2_rule_chain",
+    "phase_boundary": "archived candidate call sequence; call0 after digest equals call1 before digest",
+    "ticks": [
+     0,
+     1
+    ]
+   },
+   "pre_field15_is_0": true,
+   "satisfied": true
+  },
+  "independent_support_keys_union": [
+   [
+    0,
+    9
+   ],
+   [
+    0,
+    12
+   ]
+  ],
   "new_output_changed_field15": {
    "changed": true,
    "committed": 2,
@@ -359,9 +2549,87 @@
    "pre": 0
   },
   "no_input_gate_age_between": true,
-  "note": "call0 products fields9,12 become call1 history delta keys and are read by new offered relation actor0 addr0, which commits field15=2.",
+  "note": "call0 products fields9,12 become call1 history delta keys and independently computed effective support keys of all three offered relations; fixed predicate requires committed field15=2, pre15=0, accepted target write, new actor0 addr0 offer absent before, linked states, no intervening input/gate/age, and independent pure stage commit.",
   "replenishes_effective_dependency": true,
   "trajectory": "actual archived UH2 fixed8 S_uh2_rule_chain call0->call1"
+ },
+ "independent_pure_model_validation": {
+  "all_four_archive_calls_match": true,
+  "continuous_call0_archive_match": {
+   "base_cost_equal": true,
+   "changed_writes_equal_archive_relation_changes": true,
+   "charged_cost_equal": true,
+   "committed_writes_equal": true,
+   "compare_cost_equal": true,
+   "composition_cost_equal": true,
+   "delta_equal": true,
+   "derived_offered_exact_equal": true,
+   "derived_support_exact_equal_archive_activation": true,
+   "eligible_count_equal": true,
+   "history_after_full_equal": true,
+   "lookups_equal": true,
+   "q_legal_checked": true,
+   "requested_cost_equal": true,
+   "status_equal": true
+  },
+  "continuous_call1_archive_match": {
+   "base_cost_equal": true,
+   "changed_writes_equal_archive_relation_changes": true,
+   "charged_cost_equal": true,
+   "committed_writes_equal": true,
+   "compare_cost_equal": true,
+   "composition_cost_equal": true,
+   "delta_equal": true,
+   "derived_offered_exact_equal": true,
+   "derived_support_exact_equal_archive_activation": true,
+   "eligible_count_equal": true,
+   "history_after_full_equal": true,
+   "lookups_equal": true,
+   "q_legal_checked": true,
+   "requested_cost_equal": true,
+   "status_equal": true
+  },
+  "fixed_call0_archive_match": {
+   "base_cost_equal": true,
+   "changed_writes_equal_archive_relation_changes": true,
+   "charged_cost_equal": true,
+   "committed_writes_equal": true,
+   "compare_cost_equal": true,
+   "composition_cost_equal": true,
+   "delta_equal": true,
+   "derived_offered_exact_equal": true,
+   "derived_support_exact_equal_archive_activation": true,
+   "eligible_count_equal": true,
+   "history_after_full_equal": true,
+   "lookups_equal": true,
+   "q_legal_checked": true,
+   "requested_cost_equal": true,
+   "status_equal": true
+  },
+  "fixed_call1_archive_match": {
+   "base_cost_equal": true,
+   "changed_writes_equal_archive_relation_changes": true,
+   "charged_cost_equal": true,
+   "committed_writes_equal": true,
+   "compare_cost_equal": true,
+   "composition_cost_equal": true,
+   "delta_equal": true,
+   "derived_offered_exact_equal": true,
+   "derived_support_exact_equal_archive_activation": true,
+   "eligible_count_equal": true,
+   "history_after_full_equal": true,
+   "lookups_equal": true,
+   "q_legal_checked": true,
+   "requested_cost_equal": true,
+   "status_equal": true
+  },
+  "model_functions": [
+   "u1r.relations.derive",
+   "u1r.resources.work_cost",
+   "u1r.state.patch",
+   "u1r.state.legal",
+   "u1r.combination_v1._latent_history"
+  ]
  },
  "local_exhaustion_comparison": {
   "compare": "Fixed/continuous products earlier enabled different productive relations or replenished dependency; at endpoints local exhaustion holds after consumption; no archived product after exhaustion replenishes a new dependency.",
@@ -371,6 +2639,8 @@
  },
  "material_formation_separation": {
   "both_material_changes_needed_for_exact_self_WRITE_arg1": true,
+  "child_handle_row0": 0,
+  "child_resolved": null,
   "child_unavailable_for_even_restore": true,
   "decode_after": {
    "arg": 1,
@@ -379,13 +2649,119 @@
    "kind": "WRITE",
    "op": 2
   },
+  "executable_derivations": {
+   "actual": {
+    "actor0_addr0_relation": {
+     "actor": 0,
+     "address": 0,
+     "kind": "WRITE",
+     "reads": [
+      [
+       [
+        0,
+        1
+       ],
+       2
+      ],
+      [
+       [
+        0,
+        2
+       ],
+       6
+      ],
+      [
+       [
+        0,
+        4
+       ],
+       2
+      ],
+      [
+       [
+        0,
+        9
+       ],
+       0
+      ],
+      [
+       [
+        0,
+        10
+       ],
+       2
+      ],
+      [
+       [
+        0,
+        11
+       ],
+       0
+      ],
+      [
+       [
+        0,
+        12
+       ],
+       1
+      ],
+      [
+       [
+        0,
+        15
+       ],
+       0
+      ]
+     ],
+     "word": [
+      0,
+      2,
+      0,
+      1
+     ],
+     "writes": [
+      [
+       [
+        0,
+        15
+       ],
+       2
+      ]
+     ]
+    },
+    "word": [
+     0,
+     2,
+     0,
+     1
+    ]
+   },
+   "restore_field12_only": {
+    "actor0_addr0_relation": null,
+    "word": [
+     0,
+     2,
+     0,
+     0
+    ]
+   },
+   "restore_field9_only": {
+    "actor0_addr0_relation": null,
+    "word": [
+     2,
+     2,
+     0,
+     1
+    ]
+   }
+  },
   "fixed_word_after": [
    0,
    2,
    0,
    1
   ],
-  "note": "Fixed material formation requires both field9 and12 changes for exact self WRITE arg1 (restore field9 -> op8 unsupported; restore field12 -> even child WRITE, CHILD=0 child-unavailable); activation support is redundant (either delta key suffices). Separate material formation/activation/selected context/committed effect.",
+  "note": "Executable pure relmod.derive confirms actual fixed word yields actor0 addr0 WRITE [0,15]=2; restoring field9 alone -> op8 unsupported (no relation); restoring field12 alone -> even-arg child WRITE with CHILD=0 unavailable (no relation). Both material changes needed for exact self WRITE arg1; activation support independently redundant.",
   "restore_field12_only": {
    "decode": {
     "arg": 0,
@@ -415,7 +2791,7 @@
    ]
   }
  },
- "schema": "u1r-uh2-existing-product-enabling-analysis-v2-aud633-637",
+ "schema": "u1r-uh2-existing-product-enabling-analysis-v3-aud639-644",
  "sources": {
   "continuous8": {
    "path": "artifacts/U1_R_UNIFIED/unified_history_v2/continuous_validation_8_result.json",
@@ -439,6 +2815,7 @@
   }
  },
  "us1_joint_enabling": {
+  "both_call1_joint_target_write_0_15_2": true,
   "both_call1_target_change_0_15_0_to_2": true,
   "enables_different_productive_relation_joint": true,
   "events": {
@@ -537,10 +2914,15 @@
     "call1_relation_changes": []
    }
   },
-  "note": "Both contributions form new WRITE rule and target change [0,15] 0->2; onlyB/onlyC relation_changes empty; joint enabling, no single-contributor path.",
+  "note": "Both contributions form new WRITE rule and target change [0,15] 0->2; onlyB/onlyC relation_changes empty; single-contribution predicate is target-specific (field15 0->2), not any relation change.",
   "onlyB_changes": [],
   "onlyC_changes": [],
+  "single_contribution_any_change_present": false,
   "single_contribution_enough": false,
+  "single_contribution_target_change_0_15_0_to_2": {
+   "onlyB": false,
+   "onlyC": false
+  },
   "trajectory": "actual archived US1 recombine_both/onlyB/onlyC"
  },
  "wide_external_source": {

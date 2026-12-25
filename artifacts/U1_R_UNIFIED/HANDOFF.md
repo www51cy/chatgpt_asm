@@ -761,3 +761,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-25 A · Q-GAP13-5 AUD-633—638形成/激活极小性分离（零转移）
 
 [裁决](../../decisions/A_UH2_AUD633_638_PRODUCT_ENABLING_AND_ACTIVATION_MINIMALITY.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/PRODUCT_ENABLING_AUDIT.md)、[产品使能v2](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受633-638；显式检查/极小性/材料形成分离/四层因果模型；不建候选预算/不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。
+
+
+## 2026-12-25 A · Q-GAP13-5 AUD-639—644可执行四层模型与3×2条件矩阵（零转移）
+
+[裁决](../../decisions/A_UH2_AUD639_644_FOUR_LAYER_EXECUTABLE_AND_CONDITIONAL_GRID.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/FOUR_LAYER_CAUSAL_AUDIT.md)、[产品使能v3](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受639-644；独立纯阶段模型四归档调用全匹配；固定/连续支持子集独立eff∩delta并跑纯模型；3×2条件矩阵all3 eligible iff d1/out12=v iff d1/novelty d1且v≠0/exact2 d1且v2；v0,d1同值target+target11变化；v1,d1输出1；六例COMMIT/信用/Q合法；actor0 addr0 op7不支持；固定形成derive对比；条件数学非原生复放；不新运行预算网格候选不改冻结旧入口；MAP无节点边变化；GAP13/U10/Φ OPEN，9b/10未通过。

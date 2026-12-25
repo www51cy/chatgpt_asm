@@ -142,19 +142,29 @@ def main():
                             "later_epoch_status": [later_epoch, later_status],
                             "epoch_status_continuity": (creation["epoch"] == later_epoch and creation["status"] == later_status),
                             "intervening_calls": ci - created_call - 1,
-                            "intervening_physical_changes_empty": all(
+                            "intervening_changed_writes_to_key": sum(
+                                1 for k in range(created_call + 1, ci)
+                                for w in as_list(calls[k].get("committed_writes"))
+                                if (int(w["field"][0]), int(w["field"][1])) == key
+                                and int(calls[k]["pre_rel"][key[0]][key[1]]) != int(w["value"])
+                            ),
+                            "physical_changes_empty_through_consuming_call": all(
                                 not as_list(calls[k].get("input_changes"))
                                 and not as_list(calls[k].get("age_releases"))
                                 and not as_list(calls[k].get("gate"))
-                                for k in range(created_call + 1, ci)),
+                                for k in range(created_call + 1, ci + 1)
+                            ),
                             "uninterrupted_provenance": (
-                                ci == created_call + 1
+                                sum(1 for k in range(created_call + 1, ci)
+                                    for w in as_list(calls[k].get("committed_writes"))
+                                    if (int(w["field"][0]), int(w["field"][1])) == key
+                                    and int(calls[k]["pre_rel"][key[0]][key[1]]) != int(w["value"])) == 0
                                 and all(not as_list(calls[k].get("input_changes"))
                                         and not as_list(calls[k].get("age_releases"))
                                         and not as_list(calls[k].get("gate"))
-                                        for k in range(created_call + 1, ci))
+                                        for k in range(created_call + 1, ci + 1))
                             ),
-                            "provenance_note": "Adjacency alone is not proof of provenance across INPUT/AGE/GATE or longer preservation; requires no intervening changed write and no physical changes.",
+                            "provenance_note": "Requires no intervening changed write to key and no physical INPUT/AGE/GATE changes in intermediate calls or consuming call; adjacency alone is insufficient.",
                         })
         per_archive[name] = arch
 

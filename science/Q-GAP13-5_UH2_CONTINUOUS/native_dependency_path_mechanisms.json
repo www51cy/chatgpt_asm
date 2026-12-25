@@ -11,7 +11,6 @@
  ],
  "bounded_executable_comparison": {
   "M1_continuous": {
-   "activation_existing": true,
    "charged_cost": 40717,
    "cleared": [
     [
@@ -21,12 +20,14 @@
    ],
    "compare_cost": 45,
    "composition_cost": 8,
+   "maintained_active_existing": true,
    "new_edge": false,
-   "productive_contribution": true,
-   "selected_value": true
+   "newly_activated_existing": true,
+   "productive_contribution_status": "OPEN/not established by value change alone; requires causal functional criterion and subsequent consumption",
+   "selected_value": true,
+   "value_change": true
   },
   "M1_fixed": {
-   "activation_existing": true,
    "charged_cost": 40709,
    "cleared": [
     [
@@ -40,46 +41,75 @@
    ],
    "compare_cost": 45,
    "composition_cost": 0,
+   "maintained_active_existing": true,
    "new_edge": true,
-   "productive_contribution": true,
-   "selected_value": false
+   "newly_activated_existing": false,
+   "productive_contribution_status": "OPEN/not established by value change alone; requires causal functional criterion and subsequent consumption",
+   "selected_value": false,
+   "value_change": true
   },
   "M2_width": {
    "charged_cost": {
-    "A": 29529,
-    "ABSENT": 27352,
-    "Ming": 29523
+    "S_wide_absent_control": 27352,
+    "S_wide_ascii_A": 29529,
+    "S_wide_unicode_ming": 29523
    },
    "external_resource": true,
    "input_changes": {
-    "A": 24,
-    "ABSENT": 0,
-    "Ming": 22
+    "S_wide_absent_control": 0,
+    "S_wide_ascii_A": 24,
+    "S_wide_unicode_ming": 22
    },
    "new_offered_vs_absent": true,
    "note": "External token prescribed; fixed widened plus internal state forms actual relations; no same-event subsequent consumption.",
    "relation_changes": {
-    "A": 5,
-    "ABSENT": 0,
-    "Ming": 5
+    "S_wide_absent_control": 0,
+    "S_wide_ascii_A": 5,
+    "S_wide_unicode_ming": 5
    },
    "same_call_accepted": {
-    "A": 3,
-    "ABSENT": 0,
-    "Ming": 2
+    "S_wide_absent_control": 0,
+    "S_wide_ascii_A": 3,
+    "S_wide_unicode_ming": 2
    }
   },
   "M3_GATE": {
    "active_pre_rel_checks": 40,
    "earlier_E5_gate_write": {
     "address": 76,
-    "changed": 1,
-    "new": 1,
-    "old": 0,
+    "old_new": [
+     0,
+     1
+    ],
     "tick": 106,
     "uid": 0
    },
-   "earlier_E5_recovery": "post_ttl PC11/FAULT1 -> post_gate PC0/FAULT0 -> post_ISA PC1",
+   "earlier_E5_recovery": {
+    "ttl_post_ttl_memory_uids": [
+     3,
+     4
+    ],
+    "ttl_removed_tick_uid": [
+     64270,
+     1
+    ],
+    "uid0_m76_post_ttl_post_gate": [
+     0,
+     1
+    ],
+    "uid0_post_ISA_pc_fault": [
+     1,
+     0
+    ],
+    "uid0_post_gate_pc_fault": [
+     0,
+     0
+    ],
+    "uid0_post_ttl_pc_fault": [
+     11,
+     1
+    ]
+   },
    "lineage": "D04 v0.3 G14-J T3 separate from UH2; not presumed equivalent",
    "trigger_false": 0,
    "uh2_ub1_archived_events": 0
@@ -117,7 +147,6 @@
  "mechanisms": {
   "M1_ordinary_relation_writes": {
    "continuous_chain": {
-    "activation_of_existing_edge_predicate": true,
     "call0_changed_fields": [
      [
       0,
@@ -147,14 +176,17 @@
       11
      ]
     ],
-    "new_dependency_path_observed": true,
+    "maintained_active_count": 1,
+    "maintained_active_existing_predicate": true,
     "new_edge_predicate": false,
-    "productive_contribution_predicate": true,
-    "selected_value_predicate": true
+    "newly_activated_count": 2,
+    "newly_activated_existing_predicate": true,
+    "productive_contribution_status": "OPEN/not established by value change alone; requires causal functional criterion and subsequent consumption",
+    "selected_value_predicate": true,
+    "value_change_predicate": true
    },
-   "evidence_status": "actual archived two-call chains; fields derived from archives, not hardcoded",
+   "evidence_status": "actual archived two-call chains; fields/signatures derived from archives, not hardcoded",
    "fixed_chain": {
-    "activation_of_existing_edge_predicate": true,
     "call0_changed_fields": [
      [
       0,
@@ -177,19 +209,24 @@
       2
      ]
     ],
-    "call1_new_offered_relation": [
+    "call1_new_offered_relation_signatures": [
      [
       0,
-      0
+      0,
+      "WRITE"
      ]
     ],
     "call1_reads_changed_fields": true,
-    "new_dependency_path_observed": true,
+    "maintained_active_count": 2,
+    "maintained_active_existing_predicate": true,
     "new_edge_predicate": true,
-    "productive_contribution_predicate": true,
-    "selected_value_predicate": false
+    "newly_activated_count": 0,
+    "newly_activated_existing_predicate": false,
+    "productive_contribution_status": "OPEN/not established by value change alone; requires causal functional criterion and subsequent consumption",
+    "selected_value_predicate": false,
+    "value_change_predicate": true
    },
-   "functional_criterion": "Separate predicates: new edge (new offered relation identity), activation of existing edge, selected value in context lookup, productive contribution (new committed value change).",
+   "functional_criterion": "Separate predicates: new edge (full offered relation signature), maintained active existing, newly activated existing, selected value in context lookup, value change, productive contribution (OPEN; not equal to value change).",
    "mechanism": "ordinary relation content writes (internal)"
   },
   "M2_width_input": {
@@ -220,7 +257,7 @@
     }
    },
    "evidence_status": "actual archived single-call widechar events + static widened maps",
-   "external_resource_vs_function": "Input token is external resource; it changes pre_rel content and offered relation organization in the same call, but the token/function is externally prescribed, not internally produced. External token prescribed does not imply resulting function prescribed: fixed widened law plus internal state forms actual relations. Same-call accepted relations exist; no subsequent same-event call consumes the change. Separate input causality, endogenous organization and functional inheritance.",
+   "external_resource_vs_function": "Input token is external resource; it changes pre_rel content and offered relation organization in the same call. External token prescribed does not imply resulting function prescribed: fixed widened law plus internal state forms actual relations. Same-call accepted relations exist; no subsequent same-event call consumes the change. Separate input causality, endogenous organization and functional inheritance; do not call the resulting function externally prescribed.",
    "mechanism": "width input (external tape token processed by fixed physics.widened)",
    "new_dependency_path_observed": true,
    "offered_sets_differ_absent_vs_nonabsent": true,
@@ -268,12 +305,40 @@
     ],
     "first_gate_write_tick": 106,
     "first_gate_write_uid": 0,
-    "first_ttl_removal": "tick 64270 UID 1 per README/ttl_removed.csv",
+    "first_ttl_removal": "tick 64270 UID 1 verified from ttl_removed.csv/ttl_post_ttl_memory.csv",
     "gate_writes_header": "tick,uid,address,old,new,changed,state_sha256,program_before,program_after",
+    "manifest_expected_csv_set_match": true,
     "manifest_file_count": 18,
     "manifest_files_verified": true,
+    "manifest_parser_rejects_malformed_missing_duplicate": true,
     "note": "Earlier D04 v0.3 gate write at tick106 and recovery evidence inherited and verified against original assets; not presumed equivalent to UH2; actual gate ledger separate evidence.",
-    "recovery_evidence": "README: parent faulted at post_ttl (PC11,FAULT1), revived after gate at post_gate (PC0,FAULT0), reaches PC1 after ISA",
+    "phase_checks": {
+     "ttl_post_ttl_memory_uids": [
+      3,
+      4
+     ],
+     "ttl_removed_tick_uid": [
+      64270,
+      1
+     ],
+     "uid0_m76_post_ttl_post_gate": [
+      0,
+      1
+     ],
+     "uid0_post_ISA_pc_fault": [
+      1,
+      0
+     ],
+     "uid0_post_gate_pc_fault": [
+      0,
+      0
+     ],
+     "uid0_post_ttl_pc_fault": [
+      11,
+      1
+     ]
+    },
+    "recovery_evidence": "Verified phase CSVs: post_ttl PC11/FAULT1 -> post_gate PC0/FAULT0 -> post_ISA PC1; memory m76 0->1",
     "source": "artifacts/E5/raw/gate_ttl (D04 v0.3 G14-J T3 160,000-tick run; separate lineage, not UH2)"
    },
    "endpoint_gate_triggers": [

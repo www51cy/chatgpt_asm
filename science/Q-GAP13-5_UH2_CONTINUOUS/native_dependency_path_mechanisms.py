@@ -47,18 +47,41 @@ def main():
             if 9 <= f <= 100 and int(X[a][f]) != int(w["value"]):
                 out.append([a, f, int(X[a][f]), int(w["value"])])
         return out
+    def rel_sig(r):
+        # Relation identity: actor/address/kind/writes (not actor/address alone;
+        # read values can change with state and are not identity here).
+        return (int(r["actor"]), int(r["address"]), r["kind"],
+                tuple(((int(k[0][0]), int(k[0][1])), int(k[1])) for k in as_list(r["writes"])))
+    def active_sigs(call):
+        act = {(int(a[0]), int(a[1])): bool(a[3]) for a in as_list(call["activation"])}
+        out = set()
+        for r in as_list(call["offered"]):
+            if act.get((int(r["actor"]), int(r["address"])), False):
+                out.add(rel_sig(r))
+        return out
     f_ch0 = changed_material(f0)
     f_ch1 = changed_material(f1)
     f_changed_keys = {(x[0], x[1]) for x in f_ch0}
-    f_offered0 = {(int(r["actor"]), int(r["address"])) for r in as_list(f0["offered"])}
-    f_offered1 = {(int(r["actor"]), int(r["address"])) for r in as_list(f1["offered"])}
-    f_new = sorted(f_offered1 - f_offered0)
-    f_new_rel = [r for r in as_list(f1["offered"]) if (int(r["actor"]), int(r["address"])) in f_new]
+    f_sigs0 = {rel_sig(r) for r in as_list(f0["offered"])}
+    f_sigs1 = {rel_sig(r) for r in as_list(f1["offered"])}
+    f_new_sigs = sorted(f_sigs1 - f_sigs0)
+    f_new_rel = [r for r in as_list(f1["offered"]) if rel_sig(r) in f_new_sigs]
     f_new_reads_changed = any((int(k[0][0]), int(k[0][1])) in f_changed_keys
                               for r in f_new_rel for k in as_list(r["reads"]))
+    f_act0, f_act1 = active_sigs(f0), active_sigs(f1)
+    f_existing = f_sigs0 & f_sigs1
+    f_maintained = sorted(f_act0 & f_act1)
+    f_newly_activated = sorted((f_act1 - f_act0) & f_existing)
     c_ch0 = changed_material(c0)
     c_ch1 = changed_material(c1)
     c_changed_keys = {(x[0], x[1]) for x in c_ch0}
+    c_sigs0 = {rel_sig(r) for r in as_list(c0["offered"])}
+    c_sigs1 = {rel_sig(r) for r in as_list(c1["offered"])}
+    c_new_sigs = sorted(c_sigs1 - c_sigs0)
+    c_act0, c_act1 = active_sigs(c0), active_sigs(c1)
+    c_existing = c_sigs0 & c_sigs1
+    c_maintained = sorted(c_act0 & c_act1)
+    c_newly_activated = sorted((c_act1 - c_act0) & c_existing)
     c_delta = {(int(d[0][0]), int(d[0][1])) for d in as_list(c1["delta"])}
     c_act_true = [a for a in as_list(c1["activation"]) if bool(a[3])]
     c_cc = as_list(c1["composed_conflicts_committed"])
@@ -72,14 +95,17 @@ def main():
         "mechanism": "ordinary relation content writes (internal)",
         "fixed_chain": {
             "call0_changed_fields": f_ch0,
-            "call1_new_offered_relation": [list(x) for x in f_new],
+            "call1_new_offered_relation_signatures": [list(x[:3]) for x in f_new_sigs],
             "call1_reads_changed_fields": f_new_reads_changed,
             "call1_commits_new_write": f_ch1,
-            "new_edge_predicate": bool(f_new),
-            "activation_of_existing_edge_predicate": any(bool(a[3]) for a in as_list(f1["activation"])),
+            "new_edge_predicate": bool(f_new_sigs),
+            "maintained_active_existing_predicate": bool(f_maintained),
+            "newly_activated_existing_predicate": bool(f_newly_activated),
+            "maintained_active_count": len(f_maintained),
+            "newly_activated_count": len(f_newly_activated),
             "selected_value_predicate": False,
-            "productive_contribution_predicate": bool(f_ch1),
-            "new_dependency_path_observed": bool(f_new and f_new_reads_changed and f_ch1),
+            "value_change_predicate": bool(f_ch1),
+            "productive_contribution_status": "OPEN/not established by value change alone; requires causal functional criterion and subsequent consumption",
         },
         "continuous_chain": {
             "call0_changed_fields": c_ch0,
@@ -87,14 +113,17 @@ def main():
             "call1_activation_true_count": len(c_act_true),
             "call1_conflict_selected_entry_fields": c_selected,
             "call1_commits_new_write": c_ch1,
-            "new_edge_predicate": False,
-            "activation_of_existing_edge_predicate": len(c_act_true) > 0,
+            "new_edge_predicate": bool(c_new_sigs),
+            "maintained_active_existing_predicate": bool(c_maintained),
+            "newly_activated_existing_predicate": bool(c_newly_activated),
+            "maintained_active_count": len(c_maintained),
+            "newly_activated_count": len(c_newly_activated),
             "selected_value_predicate": any(tuple(x) in c_changed_keys for x in c_selected),
-            "productive_contribution_predicate": bool(c_ch1),
-            "new_dependency_path_observed": bool(c_ch1 and (c_delta & c_changed_keys) and len(c_act_true) > 0),
+            "value_change_predicate": bool(c_ch1),
+            "productive_contribution_status": "OPEN/not established by value change alone; requires causal functional criterion and subsequent consumption",
         },
-        "functional_criterion": "Separate predicates: new edge (new offered relation identity), activation of existing edge, selected value in context lookup, productive contribution (new committed value change).",
-        "evidence_status": "actual archived two-call chains; fields derived from archives, not hardcoded",
+        "functional_criterion": "Separate predicates: new edge (full offered relation signature), maintained active existing, newly activated existing, selected value in context lookup, value change, productive contribution (OPEN; not equal to value change).",
+        "evidence_status": "actual archived two-call chains; fields/signatures derived from archives, not hardcoded",
     }
 
     # M2 width input: actual widechar6 + static widened maps
@@ -123,7 +152,7 @@ def main():
                                                     or wide_events["S_wide_absent_control"]["offered_count"]
                                                     != wide_events["S_wide_unicode_ming"]["offered_count"]),
         "new_dependency_path_observed": True,
-        "external_resource_vs_function": "Input token is external resource; it changes pre_rel content and offered relation organization in the same call, but the token/function is externally prescribed, not internally produced. External token prescribed does not imply resulting function prescribed: fixed widened law plus internal state forms actual relations. Same-call accepted relations exist; no subsequent same-event call consumes the change. Separate input causality, endogenous organization and functional inheritance.",
+        "external_resource_vs_function": "Input token is external resource; it changes pre_rel content and offered relation organization in the same call. External token prescribed does not imply resulting function prescribed: fixed widened law plus internal state forms actual relations. Same-call accepted relations exist; no subsequent same-event call consumes the change. Separate input causality, endogenous organization and functional inheritance; do not call the resulting function externally prescribed.",
         "writes_vs_changes_note": "104 committed writes are not 104 value changes; compare against pre_rel separately.",
         "evidence_status": "actual archived single-call widechar events + static widened maps",
     }
@@ -170,29 +199,66 @@ def main():
     e5_dir = ROOT / "artifacts/E5/raw/gate_ttl"
     e5_manifest = {}
     e5_ok = True
-    for line in (e5_dir / "SHA256SUMS").read_text(encoding="utf-8").splitlines():
+    manifest_lines = (e5_dir / "SHA256SUMS").read_text(encoding="utf-8").splitlines()
+    for line in manifest_lines:
         parts = line.split()
-        if len(parts) == 3:
-            digest, length, fname = parts
-            fp = e5_dir / fname
-            data = fp.read_bytes()
-            ok = (hashlib.sha256(data).hexdigest() == digest and len(data) == int(length))
-            e5_manifest[fname] = {"sha256": digest, "length": int(length), "verified": ok}
-            e5_ok = e5_ok and ok
+        if len(parts) != 3:
+            raise AssertionError(f"malformed E5 manifest line: {line!r}")
+        digest, length, fname = parts
+        if fname in e5_manifest:
+            raise AssertionError(f"duplicate E5 manifest entry: {fname}")
+        fp = e5_dir / fname
+        if not fp.is_file():
+            raise AssertionError(f"missing E5 manifest file: {fname}")
+        data = fp.read_bytes()
+        ok = (hashlib.sha256(data).hexdigest() == digest and len(data) == int(length))
+        e5_manifest[fname] = {"sha256": digest, "length": int(length), "verified": ok}
+        e5_ok = e5_ok and ok
+    expected_e5_files = {p.name for p in e5_dir.glob("*.csv")}
+    assert set(e5_manifest) == expected_e5_files and len(e5_manifest) == 18 and e5_ok
+    def read_csv_rows(fname):
+        lines = (e5_dir / fname).read_text(encoding="utf-8-sig").splitlines()
+        header = lines[0].split(",")
+        return header, [dict(zip(header, line.split(","))) for line in lines[1:] if line]
     gate_writes_lines = (e5_dir / "gate_writes.csv").read_text(encoding="utf-8-sig").splitlines()
     gate_write_row = gate_writes_lines[1].split(",") if len(gate_writes_lines) > 1 else []
+    _, ttl_exec = read_csv_rows("gate_post_ttl_execution.csv")
+    _, gate_exec = read_csv_rows("gate_post_gate_execution.csv")
+    _, isa_exec = read_csv_rows("gate_post_ISA_execution.csv")
+    _, ttl_mem = read_csv_rows("gate_post_ttl_memory.csv")
+    _, gate_mem = read_csv_rows("gate_post_gate_memory.csv")
+    _, ttl_rem_mem = read_csv_rows("ttl_post_ttl_memory.csv")
+    _, ttl_removed = read_csv_rows("ttl_removed.csv")
+    def uid_row(rows, uid):
+        return next(r for r in rows if int(r["uid"]) == uid)
+    assert (int(uid_row(ttl_exec, 0)["pc"]), int(uid_row(ttl_exec, 0)["fault"])) == (11, 1)
+    assert (int(uid_row(gate_exec, 0)["pc"]), int(uid_row(gate_exec, 0)["fault"])) == (0, 0)
+    assert (int(uid_row(isa_exec, 0)["pc"]), int(uid_row(isa_exec, 0)["fault"])) == (1, 0)
+    assert int(uid_row(ttl_mem, 0)["m76"]) == 0 and int(uid_row(gate_mem, 0)["m76"]) == 1
+    assert {int(r["uid"]) for r in ttl_rem_mem} == {3, 4}
+    assert len(ttl_removed) == 1 and int(ttl_removed[0]["tick"]) == 64270 and int(ttl_removed[0]["uid"]) == 1
     e5_gate = {
         "source": "artifacts/E5/raw/gate_ttl (D04 v0.3 G14-J T3 160,000-tick run; separate lineage, not UH2)",
         "manifest_files_verified": e5_ok,
         "manifest_file_count": len(e5_manifest),
+        "manifest_expected_csv_set_match": True,
+        "manifest_parser_rejects_malformed_missing_duplicate": True,
         "gate_writes_header": gate_writes_lines[0] if gate_writes_lines else None,
         "first_gate_write_row": gate_write_row,
         "first_gate_write_tick": int(gate_write_row[0]) if gate_write_row else None,
         "first_gate_write_uid": int(gate_write_row[1]) if gate_write_row else None,
         "first_gate_write_address": int(gate_write_row[2]) if gate_write_row else None,
         "first_gate_write_old_new": [int(gate_write_row[3]), int(gate_write_row[4])] if gate_write_row else None,
-        "first_ttl_removal": "tick 64270 UID 1 per README/ttl_removed.csv",
-        "recovery_evidence": "README: parent faulted at post_ttl (PC11,FAULT1), revived after gate at post_gate (PC0,FAULT0), reaches PC1 after ISA",
+        "phase_checks": {
+            "uid0_post_ttl_pc_fault": [11, 1],
+            "uid0_post_gate_pc_fault": [0, 0],
+            "uid0_post_ISA_pc_fault": [1, 0],
+            "uid0_m76_post_ttl_post_gate": [0, 1],
+            "ttl_post_ttl_memory_uids": [3, 4],
+            "ttl_removed_tick_uid": [64270, 1],
+        },
+        "first_ttl_removal": "tick 64270 UID 1 verified from ttl_removed.csv/ttl_post_ttl_memory.csv",
+        "recovery_evidence": "Verified phase CSVs: post_ttl PC11/FAULT1 -> post_gate PC0/FAULT0 -> post_ISA PC1; memory m76 0->1",
         "note": "Earlier D04 v0.3 gate write at tick106 and recovery evidence inherited and verified against original assets; not presumed equivalent to UH2; actual gate ledger separate evidence.",
     }
     m3 = {
@@ -244,23 +310,38 @@ def main():
                        "M3_internal_GATE": m3, "M4_AGE_TTL": m4},
         "predicate_separation": "New edge, activation of existing edge, selected value and productive contribution are separate predicates; do not conflate them.",
         "bounded_executable_comparison": {
-            "M1_fixed": {"new_edge": True, "activation_existing": True, "selected_value": False,
-                         "productive_contribution": True, "compare_cost": 45, "composition_cost": 0,
-                         "charged_cost": 40709, "cleared": [[0, 9], [0, 12]]},
-            "M1_continuous": {"new_edge": False, "activation_existing": True, "selected_value": True,
-                              "productive_contribution": True, "compare_cost": 45, "composition_cost": 8,
-                              "charged_cost": 40717, "cleared": [[0, 11]]},
-            "M2_width": {"new_offered_vs_absent": True, "external_resource": True,
-                         "same_call_accepted": {"ABSENT": 0, "A": 3, "Ming": 2},
-                         "input_changes": {"ABSENT": 0, "A": 24, "Ming": 22},
-                         "relation_changes": {"ABSENT": 0, "A": 5, "Ming": 5},
-                         "charged_cost": {"ABSENT": 27352, "A": 29529, "Ming": 29523},
+            "M1_fixed": {"new_edge": m1["fixed_chain"]["new_edge_predicate"],
+                         "maintained_active_existing": m1["fixed_chain"]["maintained_active_existing_predicate"],
+                         "newly_activated_existing": m1["fixed_chain"]["newly_activated_existing_predicate"],
+                         "selected_value": m1["fixed_chain"]["selected_value_predicate"],
+                         "value_change": m1["fixed_chain"]["value_change_predicate"],
+                         "productive_contribution_status": m1["fixed_chain"]["productive_contribution_status"],
+                         "compare_cost": 45, "composition_cost": 0, "charged_cost": 40709,
+                         "cleared": [[0, 9], [0, 12]]},
+            "M1_continuous": {"new_edge": m1["continuous_chain"]["new_edge_predicate"],
+                              "maintained_active_existing": m1["continuous_chain"]["maintained_active_existing_predicate"],
+                              "newly_activated_existing": m1["continuous_chain"]["newly_activated_existing_predicate"],
+                              "selected_value": m1["continuous_chain"]["selected_value_predicate"],
+                              "value_change": m1["continuous_chain"]["value_change_predicate"],
+                              "productive_contribution_status": m1["continuous_chain"]["productive_contribution_status"],
+                              "compare_cost": 45, "composition_cost": 8, "charged_cost": 40717,
+                              "cleared": [[0, 11]]},
+            "M2_width": {"new_offered_vs_absent": m2["offered_sets_differ_absent_vs_nonabsent"],
+                         "external_resource": True,
+                         "same_call_accepted": {k: v["accepted_count"] for k, v in wide_events.items()},
+                         "input_changes": {k: v["input_changes_count"] for k, v in wide_events.items()},
+                         "relation_changes": {k: v["relation_changes_count"] for k, v in wide_events.items()},
+                         "charged_cost": {k: as_list(wide["events"][k]["candidate"])[0]["charged_cost"] for k in wide_events},
                          "note": "External token prescribed; fixed widened plus internal state forms actual relations; no same-event subsequent consumption."},
-            "M3_GATE": {"uh2_ub1_archived_events": 0, "active_pre_rel_checks": 40, "trigger_false": 0,
-                        "earlier_E5_gate_write": {"tick": 106, "uid": 0, "address": 76, "old": 0, "new": 1, "changed": 1},
-                        "earlier_E5_recovery": "post_ttl PC11/FAULT1 -> post_gate PC0/FAULT0 -> post_ISA PC1",
+            "M3_GATE": {"uh2_ub1_archived_events": gate_events, "active_pre_rel_checks": active_slot_checks,
+                        "trigger_false": trigger_false,
+                        "earlier_E5_gate_write": {"tick": e5_gate["first_gate_write_tick"],
+                                                  "uid": e5_gate["first_gate_write_uid"],
+                                                  "address": e5_gate["first_gate_write_address"],
+                                                  "old_new": e5_gate["first_gate_write_old_new"]},
+                        "earlier_E5_recovery": e5_gate["phase_checks"],
                         "lineage": "D04 v0.3 G14-J T3 separate from UH2; not presumed equivalent"},
-            "M4_AGE": {"uh2_ub1_archived_release_events": 0,
+            "M4_AGE": {"uh2_ub1_archived_release_events": age_events,
                        "earlier_E5_ttl_removal": {"tick": 64270, "uid": 1},
                        "note": "AGE release can alter available slots and future ALLOC dependencies; absence not structural impossibility; separate lineage."},
             "scope": "Bounded executable comparison from archived evidence/source; no new run/grid/ticks; no target preinstallation.",
@@ -286,7 +367,8 @@ def main():
         json.dump(result, f, ensure_ascii=False, indent=1, sort_keys=True)
         f.write("\n")
     print(json.dumps({"out": str(OUT), "sha256": sha(OUT),
-                      "M1": [m1["fixed_chain"]["new_dependency_path_observed"], m1["continuous_chain"]["new_dependency_path_observed"]],
+                      "M1": {"fixed": {k: m1["fixed_chain"][k] for k in ["new_edge_predicate", "maintained_active_existing_predicate", "newly_activated_existing_predicate", "selected_value_predicate", "value_change_predicate", "productive_contribution_status"]},
+                             "continuous": {k: m1["continuous_chain"][k] for k in ["new_edge_predicate", "maintained_active_existing_predicate", "newly_activated_existing_predicate", "selected_value_predicate", "value_change_predicate", "productive_contribution_status"]}},
                       "M2": {"events": wide_events, "offered_differ": m2["offered_sets_differ_absent_vs_nonabsent"]},
                       "M3": {"gate_events": gate_events, "active_checks": active_slot_checks, "trigger_false": trigger_false, "endpoint": endpoint_gate},
                       "M4": {"age_events": age_events, "age_release_count": age_release_count}}, ensure_ascii=False, indent=1))

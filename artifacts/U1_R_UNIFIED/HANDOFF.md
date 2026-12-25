@@ -701,3 +701,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-25 A · Q-GAP13-5 AUD-561—566有界机制比较与E5继承（零转移）
 
 [裁决](../../decisions/A_UH2_AUD561_566_BOUNDED_MECHANISM_COMPARISON_AND_E5_INHERITANCE.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/NATIVE_DEPENDENCY_MECHANISMS_AUDIT.md)、[下游审计v5](../../science/Q-GAP13-5_UH2_CONTINUOUS/downstream_product_consumption_audit.json)、[机制比较v2](../../science/Q-GAP13-5_UH2_CONTINUOUS/native_dependency_path_mechanisms.json)、[MAP](../../PROJECT_MAP.md)。接受561-566；provenance/ABA/计数/宽输入/E5继承验证/M1动态/谓词分离；有界可执行比较；不建候选预算/不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。
+
+
+## 2026-12-25 A · Q-GAP13-5 AUD-567—572有界机制模型（零转移）
+
+[裁决](../../decisions/A_UH2_AUD567_572_BOUNDED_MECHANISM_MODEL.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/INHERITED_MECHANISM_COMPARISON_AUDIT.md)、[下游审计v6](../../science/Q-GAP13-5_UH2_CONTINUOUS/downstream_product_consumption_audit.json)、[机制比较v3](../../science/Q-GAP13-5_UH2_CONTINUOUS/native_dependency_path_mechanisms.json)、[有界机制模型](../../science/Q-GAP13-5_UH2_CONTINUOUS/bounded_mechanism_model.json)、[MAP](../../PROJECT_MAP.md)。接受567-572；provenance/E5/谓词更正；有界可执行模型4反例/见证不合并谱系；不建候选预算/不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。

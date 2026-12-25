@@ -4081,7 +4081,7 @@
    "epoch_status_continuity": true,
    "event": "S_uh2_rule_chain",
    "intervening_calls": 0,
-   "intervening_physical_changes_empty": true,
+   "intervening_changed_writes_to_key": 0,
    "later_accepted_read_values": [
     1,
     1
@@ -4091,11 +4091,12 @@
     1,
     2
    ],
+   "physical_changes_empty_through_consuming_call": true,
    "product": [
     0,
     12
    ],
-   "provenance_note": "Adjacency alone is not proof of provenance across INPUT/AGE/GATE or longer preservation; requires no intervening changed write and no physical changes.",
+   "provenance_note": "Requires no intervening changed write to key and no physical INPUT/AGE/GATE changes in intermediate calls or consuming call; adjacency alone is insufficient.",
    "uninterrupted_provenance": true,
    "value_identity_match": true
   }

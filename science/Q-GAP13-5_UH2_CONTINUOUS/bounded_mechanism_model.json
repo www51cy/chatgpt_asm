@@ -1,0 +1,176 @@
+{
+ "boundaries": [
+  "Pure mathematical bounded model; not u1r runtime, not native transition, not new machine capability.",
+  "Witness mapping uses archived evidence; productive contribution remains OPEN where no next relation/consumption is archived."
+ ],
+ "conclusions": [
+  "Bounded executable model separates availability, formation, activation, material preservation, functional availability and productive contribution.",
+  "Existing witnesses map to distinct predicate profiles and lineages; no lineage merging or common Phi proof.",
+  "No automatic new run, grid change, perpetual activation or target preinstallation; GAP13/U10/common Phi OPEN; 9b/10 not passed."
+ ],
+ "discriminating_counterexamples": {
+  "availability_vs_activation": {
+   "activated_after_clear": false,
+   "activated_with_delta": true,
+   "available_after_clear": true,
+   "decode": {
+    "arg": 1,
+    "available": true,
+    "kind": "WRITE",
+    "op": 2
+   },
+   "functional_available_if_delta_returns": true,
+   "lesson": "Rule availability is distinct from current activation; empty eligibility is not functional identity loss.",
+   "word": [
+    0,
+    2,
+    0,
+    1
+   ]
+  },
+  "material_vs_functional_retention": {
+   "current_activation_after_clear": false,
+   "functional_available_if_delta_returns": true,
+   "lesson": "Material retention does not equal functional retention; availability can persist while current activation is empty.",
+   "material_preserved": true
+  },
+  "new_edge_vs_newly_activated_existing": {
+   "continuous_new_edge": false,
+   "continuous_newly_activated_existing": true,
+   "fixed_new_edge": true,
+   "fixed_newly_activated_existing": false,
+   "lesson": "New edge and newly activated existing edge are distinct predicates; actor/address alone is not full relation identity."
+  },
+  "value_change_vs_productive_contribution": {
+   "lesson": "Value change alone is not productive contribution; requires next relation read/activation dependence.",
+   "no_next_relation": {
+    "reason": "no next relation/step archived",
+    "status": "OPEN"
+   },
+   "with_next_relation_reading_changed": {
+    "reason": "next relation reads changed key and is activated",
+    "status": "YES"
+   }
+  }
+ },
+ "mapped_witnesses_without_lineage_merge": [
+  {
+   "lineage": "UH2 fixed8 constructed seed",
+   "maintained_active_existing": true,
+   "new_edge": true,
+   "newly_activated_existing": false,
+   "productive_contribution": "OPEN",
+   "resource_history": {
+    "charged_cost": 40709,
+    "cleared": [
+     [
+      0,
+      9
+     ],
+     [
+      0,
+      12
+     ]
+    ],
+    "compare_cost": 45,
+    "composition_cost": 0
+   },
+   "selected_value": false,
+   "value_change": true,
+   "witness": "UH2 fixed S_uh2_rule_chain"
+  },
+  {
+   "lineage": "UH2 continuous8 constructed seed",
+   "maintained_active_existing": true,
+   "new_edge": false,
+   "newly_activated_existing": true,
+   "productive_contribution": "OPEN",
+   "resource_history": {
+    "charged_cost": 40717,
+    "cleared": [
+     [
+      0,
+      11
+     ]
+    ],
+    "compare_cost": 45,
+    "composition_cost": 8
+   },
+   "selected_value": true,
+   "value_change": true,
+   "witness": "UH2 continuous S_endogenous_cond_chain"
+  },
+  {
+   "external_resource": true,
+   "lineage": "UH2 widechar6 constructed seed",
+   "new_offered_vs_absent": true,
+   "productive_contribution": "OPEN/no same-event subsequent consumption",
+   "resource_history": {
+    "charged_cost": {
+     "A": 29529,
+     "ABSENT": 27352,
+     "Ming": 29523
+    }
+   },
+   "same_call_accepted": {
+    "A": 3,
+    "ABSENT": 0,
+    "Ming": 2
+   },
+   "witness": "UH2 widechar A/Ming"
+  },
+  {
+   "gate_write": {
+    "address": 76,
+    "new": 1,
+    "old": 0,
+    "tick": 106,
+    "uid": 0
+   },
+   "lineage": "D04 v0.3 G14-J T3 separate lineage",
+   "productive_contribution": "OPEN/not proven later functional reuse",
+   "recovery": "post_ttl PC11/FAULT1 -> post_gate PC0/FAULT0 -> post_ISA PC1",
+   "resource_history": "not compared to UH2",
+   "witness": "D04 v0.3 E5 gate write/recovery"
+  },
+  {
+   "lineage": "D04 v0.3 G14-J T3 separate lineage",
+   "productive_contribution": "OPEN/not proven new allocation caused by release",
+   "resource_history": "not compared to UH2",
+   "ttl_removal": {
+    "tick": 64270,
+    "uid": 1
+   },
+   "witness": "D04 v0.3 E5 TTL release"
+  }
+ ],
+ "predicates": {
+  "activated": "existing relation eligible via effective reads intersect delta",
+  "available": "rule word decodes to supported op/arg",
+  "formed": "new relation identity appears after content change",
+  "functional_available": "rule/relation can be activated if appropriate delta returns",
+  "maintained_active_existing": "existing relation active before and after",
+  "material_preserved": "base value retained",
+  "newly_activated_existing": "existing relation inactive before, active after",
+  "productive_contribution": "changed value read by next relation and activation/commit depends on it; OPEN if no next relation"
+ },
+ "schema": "u1r-uh2-bounded-mechanism-model-v1",
+ "shared_state": {
+  "dependency_relation": "effective reads = native reads union context window for material writes; activation iff writes nonempty and effective reads intersect delta",
+  "positions": "finite material/control positions; word window 4 trits",
+  "resource_history_transition": "cost and cleared delta keys; history update; finite credit",
+  "state_fields": [
+   "word",
+   "delta_keys",
+   "history",
+   "base",
+   "credit",
+   "relations"
+  ]
+ },
+ "sources": {
+  "physics.py": "2814b5ae1523ec64feb053beef6c67d6b6bf9040f8ecdeda04dab9e5d999c1ca",
+  "state.py": "aa20dec2b941997ad3fd67b4aa14b88fe9a32c3e08f2a459c3900dd8a221e1c9"
+ },
+ "zero_machine_transitions": true
+}

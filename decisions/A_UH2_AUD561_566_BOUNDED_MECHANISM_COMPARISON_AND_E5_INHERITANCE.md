@@ -28,3 +28,9 @@
 
 - 接受AUD-561—566；完成来源/输入因果边界更正、E5证据继承验证与有界机制比较；不建UH-3/新候选源码、不申请或消耗预算、不重跑、不改冻结/旧入口/GRANT/旧证据；GAP-13/U10/共同Φ OPEN；MAP无节点边变化，9b/10未通过。
 - 下一步（零转移）：若继续，可基于该有界比较给出formation/activation/preservation/resource/history条件的精确判别命题或有界障碍；不重复端点报告；任何实际候选/实验须新预注册+独立D准入+用户明确授权。
+
+
+## 更正（AUD-567—572，2026-12-25）
+
+- provenance实际中间改变写+含消费调用物理阶段；E5严格manifest/phase CSV核对；激活分离maintained/newly activated existing（fixed新边true/newly false；continuous新边false/newly true）；关系身份含kind/writes；productive OPEN非值变化；外部token≠结果函数。
+- 有界可执行机制模型（共享状态/谓词/4反例/见证不合并谱系）见 [AUD-567—572](A_UH2_AUD567_572_BOUNDED_MECHANISM_MODEL.md)。

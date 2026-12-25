@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-25 A · Q-GAP13-5 AUD-567—572来源/E5/谓词更正与有界可执行机制模型（零转移）。** [裁决](decisions/A_UH2_AUD567_572_BOUNDED_MECHANISM_MODEL.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/INHERITED_MECHANISM_COMPARISON_AUDIT.md) · [下游审计v6](science/Q-GAP13-5_UH2_CONTINUOUS/downstream_product_consumption_audit.json) · [机制比较v3](science/Q-GAP13-5_UH2_CONTINUOUS/native_dependency_path_mechanisms.json) · [有界机制模型](science/Q-GAP13-5_UH2_CONTINUOUS/bounded_mechanism_model.json) · [MAP](PROJECT_MAP.md)。接受567-572；provenance实际中间改变写+含消费调用物理阶段；E5严格manifest18 CSV集合/phase核对(UID0 PC11/1→0/0→1/0,m76 0→1,TTL uids3/4,tick64270 uid1)；激活分离maintained/newly existing(fixed新边true/maintained true/newly false；continuous新边false/maintained true/newly true)，身份含kind/writes，productive OPEN非值变化；外部token规定≠结果函数规定。有界可执行模型：共享状态/依赖/available/formed/activated/newly/maintained/material_preserved/functional_available/productive谓词，4判别反例(availability≠activation、material≠functional retention、new edge≠newly existing、value change≠productive)，见证映射不合并UH2/E5谱系；不自动新运行/扩大网格/预装目标；不建候选预算不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。
+
+
 **2026-12-25 A · Q-GAP13-5 AUD-561—566来源/输入因果更正与有界机制比较/E5继承（零转移）。** [裁决](decisions/A_UH2_AUD561_566_BOUNDED_MECHANISM_COMPARISON_AND_E5_INHERITANCE.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/NATIVE_DEPENDENCY_MECHANISMS_AUDIT.md) · [下游审计v5](science/Q-GAP13-5_UH2_CONTINUOUS/downstream_product_consumption_audit.json) · [机制比较v2](science/Q-GAP13-5_UH2_CONTINUOUS/native_dependency_path_mechanisms.json) · [MAP](PROJECT_MAP.md)。接受561-566；provenance需无中间改变写/无物理变化，ABA原生式分离恢复读；每归档19/40/0/0，post-GATE扫描非pre-GATE census；宽输入accepted0/3/2、104写非104变化、外部token规定≠结果函数规定、同调用accepted存在；继承验证E5原始资产18文件manifest通过(tick106 gate写0→1/恢复、TTL64270)，独立D04谱系不假定等同UH2；AGE可改槽/ALLOC依赖缺席非不可能；M1动态非硬编码，谓词分离new edge/activation/selected value/productive。有界可执行比较M1-M4含资源/清除/charged；不新运行/不扩大网格/不强制持续变化；不建候选预算不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。
 
 

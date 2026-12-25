@@ -31,3 +31,8 @@
 ## 四、边界
 
 - 接受AUD-747—752；全部零机器转移/只读归档/纯函数/构造计算；未新建候选或UH-3、未改冻结/旧入口/GRANT/旧证据、未申请或消耗预算、未运行原生调用/自动网格；MAP无节点或边变化；GAP-13/U10/共同Φ OPEN；9b/10未通过。
+
+
+## 后续更正（AUD-753—758，2026-12-25）
+
+- 候选D helper改raw committed_participating；fixed actors1/2 word0202、continuous actors0/1 words0201/0202确认；W1单写者词障碍继承自AUD483-488七冲突，lexicographic为子集，两检查为继承佐证非新障碍；选词成本/effective context未证，仅拒绝exact inheritance非普遍viability；PROJECT_MAP升v0.6 DRAFT并在S01整合推理/反馈链/约束链接/事前理由，待D复核与记忆无关接续。详见 [AUD-753—758](A_UH2_AUD753_758_W1_INHERITED_CONTEXT_ADDRESS_AND_MAP_SYNTHESIS.md)。

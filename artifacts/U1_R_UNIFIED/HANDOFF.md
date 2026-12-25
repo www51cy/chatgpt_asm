@@ -856,3 +856,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-25 A · Q-GAP13-5 AUD-747—752容量/寻址候选D（零转移）
 
 [裁决](../../decisions/A_UH2_AUD747_752_CAPACITY_ENVELOPE_AND_CONTEXT_ADDRESS_CANDIDATE.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/CTX_FORM_CONSOLIDATION_AUDIT.md)、[产品使能v21](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受747-752；因子化限制；CAND-CTX-FORM基线整合；容量包络；CAND-CTX-ADDR-1两归档冲突被拒；无P0/原生。零转移，不新运行预算网格候选不改冻结旧入口；MAP无节点边变化；GAP13/U10/Φ OPEN，9b/10未通过。
+
+
+## 2026-12-25 A · Q-GAP13-5 AUD-753—758 W1/候选D/MAP综合（零转移）
+
+[裁决](../../decisions/A_UH2_AUD753_758_W1_INHERITED_CONTEXT_ADDRESS_AND_MAP_SYNTHESIS.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/CTX_ADDR_MAP_AUDIT.md)、[产品使能v22](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受753-758；候选D raw participants修正；W1继承非新障碍；成本未证/exact-inheritance范围；MAP v0.6 DRAFT S01综合与约束链接，待D复核。零转移，不新运行预算网格候选不改冻结旧入口；GAP13/U10/Φ OPEN，9b/10未通过。

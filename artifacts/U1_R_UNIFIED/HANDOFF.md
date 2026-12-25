@@ -831,3 +831,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-25 A · Q-GAP13-5 AUD-717—722复用验证/B全例/结构C（零转移）
 
 [裁决](../../decisions/A_UH2_AUD717_722_B_FULL_EPOCH_AND_STRUCTURE_C.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/EXECUTABLE_DEPENDENCY_STRUCTURE_AUDIT.md)、[产品使能v16](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受717-722；复用归档验证非盲held-out；B契约/epoch测试/全四例history-Q-credit；七快照A/B比较；SC1-3修正；结构C被连续target12证伪。零转移，不新运行预算网格候选不改冻结旧入口；MAP无节点边变化；GAP13/U10/Φ OPEN，9b/10未通过。
+
+
+## 2026-12-25 A · Q-GAP13-5 AUD-723—728 epoch/C/候选（零转移）
+
+[裁决](../../decisions/A_UH2_AUD723_728_EPOCH_FIX_C_SCOPE_AND_CANDIDATE.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/ABC_COMBINATION_STRUCTURE_AUDIT.md)、[产品使能v17](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受723-728；epoch修正显式/隐式区分；C范围/费用；负控关闭；候选CAND-CTX-CAP-1零转移回归一致当前未区分未准入。零转移，不新运行预算网格候选不改冻结旧入口；MAP无节点边变化；GAP13/U10/Φ OPEN，9b/10未通过。

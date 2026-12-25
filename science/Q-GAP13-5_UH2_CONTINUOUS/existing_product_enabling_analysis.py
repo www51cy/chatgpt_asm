@@ -4103,24 +4103,39 @@ def main():
                 "history_after_digest_A": digest_obj([list(r) for r in h_new])}
     A_history_cases = {label: stage_A_history(label, rows, hist, stage)
                        for label, rows, hist, stage in four_stage_inputs}
-    # epoch-only delta test on successor baseline
+    # epoch-only delta test on successor baseline (explicit epoch reads distinguished from implicit actor E)
     epoch_only_delta = {(j, 0) for j in range(C)}
+    def effective_keys_for_relation(r):
+        keys = {tuple(map(int, k[0])) for k in r["reads"]}
+        for w in r["writes"]:
+            wf = tuple(map(int, w[0]))
+            if 9 <= wf[1] < 101:
+                bo = ((wf[1] - 9) // 4) * 4
+                keys |= {(wf[0], 9 + bo + i) for i in range(4)}
+        keys.add((int(r["actor"]), 0))
+        return keys
     A_epoch_eligible = 0; B_epoch_eligible = 0; Bplus_epoch_eligible = 0
     for r in successor_baseline["relations"]:
         if not r["writes"]:
             continue
-        if (r["actor"], 0) in epoch_only_delta:
+        declared_keys = {tuple(map(int, k[0])) for k in r["reads"]}
+        eff_keys = effective_keys_for_relation(r)
+        if eff_keys & epoch_only_delta:
             A_epoch_eligible += 1
+        if declared_keys & epoch_only_delta:
+            B_epoch_eligible += 1
+        if (declared_keys | {(int(r["actor"]), 0)}) & epoch_only_delta:
             Bplus_epoch_eligible += 1
-        # B declared-only excludes epoch
     epoch_only_test = {
         "delta_keys": [[0, 0], [1, 0], [2, 0]],
         "A_effective_epoch_only_eligible_count": A_epoch_eligible,
-        "B_declared_only_epoch_only_eligible_count": B_epoch_eligible,
-        "B_declared_plus_epoch_hypothetical_eligible_count": Bplus_epoch_eligible,
-        "B_contract_specification": "B activation = declared reads intersection delta excluding actor E; B compare/history read set = declared reads + actor E",
+        "B_declared_epoch_only_eligible_count": B_epoch_eligible,
+        "B_declared_plus_implicit_epoch_hypothetical_eligible_count": Bplus_epoch_eligible,
+        "B_contract_specification": "B activation = declared reads intersection delta; B removes implicit actor E augmentation but retains explicit epoch-coordinate reads; B compare/history read set = declared reads + implicit actor E",
+        "B_does_not_exclude_all_epoch_coordinates": True,
+        "epoch_delta_constructed_not_necessarily_legal_reachable": True,
         "contract_ambiguity_resolved": True,
-        "note": "epoch-only delta distinguishes activation contract from cost/history read-set; B has no hidden epoch activation, while A and B-plus-epoch would activate all nonempty-write relations",
+        "note": "epoch-only delta distinguishes removal of implicit actor E augmentation from exclusion of all epoch coordinates; explicit epoch reads still activate under B; constructed delta not necessarily legal/reachable",
     }
     structure_B_full = {
         "four_case_full_conditional": B_full_cases,
@@ -4186,6 +4201,8 @@ def main():
                     "history_after_matches_archive": model["_history_after"] == archive_history,
                     "compare_cost": model["compare_cost"],
                     "requested_cost": model["requested_cost"],
+                    "cleared": model["cleared"],
+                    "retained": model["retained"],
                     "q_legal": model["q_legal_checked"],
                     "credit_admitted": model["credit_requested_ok"],
                 },
@@ -4212,8 +4229,16 @@ def main():
                     "requested_cost_diff_B_minus_A": req_B - model["requested_cost"],
                 },
                 "epoch_only_delta_test": {
-                    "A_effective_epoch_only_eligible": sum(1 for r in model["derived_relations"] if r["writes"]),
-                    "B_declared_only_epoch_only_eligible": 0,
+                    "A_effective_epoch_only_eligible": sum(
+                        1 for r in model["derived_relations"]
+                        if r["writes"] and (effective_keys_for_relation(r) & epoch_only_delta)),
+                    "B_declared_epoch_only_eligible": sum(
+                        1 for r in model["derived_relations"]
+                        if r["writes"] and ({tuple(map(int, k[0])) for k in r["reads"]} & epoch_only_delta)),
+                    "B_declared_plus_implicit_epoch_hypothetical": sum(
+                        1 for r in model["derived_relations"]
+                        if r["writes"] and (({tuple(map(int, k[0])) for k in r["reads"]}
+                                             | {(int(r["actor"]), 0)}) & epoch_only_delta)),
                 },
             })
     seven_AB_comparison = {
@@ -4231,10 +4256,33 @@ def main():
              "requested_diff": r["differences"]["requested_cost_diff_B_minus_A"]}
             for r in seven_AB],
         "epoch_only_test_summary": {
+            "A_effective_epoch_only_eligible_counts": [r["epoch_only_delta_test"]["A_effective_epoch_only_eligible"] for r in seven_AB],
+            "B_declared_epoch_only_eligible_counts": [r["epoch_only_delta_test"]["B_declared_epoch_only_eligible"] for r in seven_AB],
             "A_effective_epoch_only_eligible_total": sum(r["epoch_only_delta_test"]["A_effective_epoch_only_eligible"] for r in seven_AB),
-            "B_declared_only_epoch_only_eligible_total": 0,
-            "contract_note": "B activation excludes epoch; epoch-only delta activates 0 under B, while A effective reads include epoch",
+            "B_declared_epoch_only_eligible_total": sum(r["epoch_only_delta_test"]["B_declared_epoch_only_eligible"] for r in seven_AB),
+            "B_counts_0_2_2_2_0_1_1_total8": bool(
+                [r["epoch_only_delta_test"]["B_declared_epoch_only_eligible"] for r in seven_AB]
+                == [0, 2, 2, 2, 0, 1, 1]),
+            "contract_note": "B removes implicit actor E augmentation but retains explicit epoch-coordinate reads; epoch-only delta constructed not necessarily legal/reachable; D reported B total8; A total direct computed recorded (D reported total10)",
         },
+        "B_compare_costs": [r["B"]["compare_cost"] for r in seven_AB],
+        "B_compare_costs_0_26_36_36_0_129_120": bool(
+            [r["B"]["compare_cost"] for r in seven_AB] == [0, 26, 36, 36, 0, 129, 120]),
+        "B_requested_savings_A_minus_B": [r["A"]["requested_cost"] - r["B"]["requested_cost"] for r in seven_AB],
+        "B_requested_savings_0_14_9_9_0_0_3_total35": bool(
+            [r["A"]["requested_cost"] - r["B"]["requested_cost"] for r in seven_AB]
+            == [0, 14, 9, 9, 0, 0, 3]),
+        "B_requested_savings_total": sum(r["A"]["requested_cost"] - r["B"]["requested_cost"] for r in seven_AB),
+        "fixed_table_trigger_loses_output_field10_2_retains_delta9": bool(
+            any(r["label"] == "fixed8_S_uh2_table_history_trigger_call0"
+                and any(w["field"] == [0, 10] and int(w["value"]) == 2 for w in r["A"]["union_committed_writes"])
+                and not any(w["field"] == [0, 10] for w in r["B"]["union_committed_writes"])
+                and [0, 9] in r["B"]["retained"] for r in seven_AB)),
+        "ming_B_clears7_A9_retains_9_11_additionally": bool(
+            any(r["label"] == "widechar6_S_wide_unicode_ming_call0"
+                and len(r["B"]["cleared"]) == 7 and len(r["A"]["cleared"]) == 9
+                and [0, 9] in r["B"]["retained"] and [0, 11] in r["B"]["retained"]
+                for r in seven_AB)),
     }
     # Structure C beyond activation ablation: minimum-value material conflict resolution (justified by actual target12 bottleneck)
     continuous_conflict = c1_stage["lookups"][0] if c1_stage["lookups"] else None
@@ -4247,23 +4295,39 @@ def main():
             "activation": "effective reads intersection delta",
             "competition": "same nonmaterial conflict blocking, but material conflict resolution chooses minimum conflicting value instead of aligned table word",
             "history": "same latent clear/retain",
-            "resources": "same resource formula; compare cost unchanged from A",
+            "resources": {
+                "formula": "base_cost + history_fixed_cost(612) + compare_cost(same A read sets) + latent_retention_cost(276) + composition_cost(4+2*|V| per material conflict field)",
+                "continuous_call1_C_cost": {
+                    "base_cost": c1_stage["base_cost"], "compare_cost": c1_stage["compare_cost"],
+                    "composition_cost": c1_stage["composition_cost"],
+                    "raw_cost": c1_stage["raw_cost"], "requested_cost": c1_stage["requested_cost"],
+                    "credit_admitted": bool(c1_stage["requested_cost"] <= GRANT),
+                },
+            },
         },
         "predictions": {
             "continuous_target12_conflict_A_table_result": continuous_conflict["result"] if continuous_conflict else None,
             "continuous_target12_conflict_C_min_result": min(continuous_conflict["values"]) if continuous_conflict else None,
             "token49_successor_target12_conflict_A_table_result": token49_conflict["result"] if token49_conflict else None,
             "token49_successor_target12_conflict_C_min_result": min(token49_conflict["values"]) if token49_conflict else None,
+            "token49_successor_target12_conflict_note": "no target12 conflict after P0 redirection to field13",
             "A_matches_archived_continuous_target12_2": bool(continuous_conflict and continuous_conflict["result"] == 2),
             "C_falsified_by_archived_continuous_target12_2": bool(continuous_conflict and min(continuous_conflict["values"]) != 2),
+            "C_scope": "rejects exact inheritance on continuous target12 witness only, not universal viability; prior seven table-conflict witnesses already rule out any fixed value-only law; C adds no new structural solution",
         },
-        "justification": "actual material conflict bottleneck target12 in continuous call1 and token49 successor; structural alternative changes conflict resolution beyond activation read-domain ablation",
-        "boundary": "structural alternative not current law; falsified by observed archived target12=2; no P0 expansion/native run",
+        "justification": "actual continuous material conflict bottleneck target12; structural alternative beyond activation read-domain ablation",
+        "boundary": "structural alternative not current law; falsified on continuous target12=2 witness; exact inheritance rejection only not universal viability; no new structural solution; no P0 expansion/native run",
     }
     combination_structure_comparison = {
         "common_contracts": {
-            "capability_contract": "same state, derive, material table, conflict semantics, latent history and resource formula; only effective read domain differs",
-            "resource_contract": "same GRANT and cost formula; compare_cost depends on read-set size",
+            "A_B_common": {
+                "capability_contract": "A and B share state, derive, material table, conflict semantics, latent history and resource formula; only effective read domain differs",
+                "resource_contract": "same GRANT and cost formula; compare_cost depends on read-set size",
+            },
+            "C_common_with_A": {
+                "capability_contract": "C shares state, derive, physics, effective reads, activation, nonmaterial conflict blocking and latent history with A; C changes material conflict resolution to minimum conflicting value",
+                "resource_contract": "C uses same base/fixed/latent formula, same compare cost as A, and explicit composition_cost 4+2*|V| per material conflict field; continuous call1 C cost base39776 compare45 comp8 raw40709 requested40717 (same cost as A, different conflict result)",
+            },
             "provenance_contract": "actual archive validation separate from constructed counterfactual/alternative structures",
             "no_native_run": True,
             "no_cell_count_comparison": True,
@@ -4296,6 +4360,170 @@ def main():
     combination_structure_comparison["falsifiable_reachability"]["C_falsified_by_actual_conflict_bottleneck"] = bool(
         structure_C["predictions"]["C_falsified_by_archived_continuous_target12_2"])
 
+    # --- AUD-727: candidate addressing demonstrated bottleneck (context-dependent composition + finite read/credit capacity) ---
+    def candidate_ctx_cap_stage(X, relations_info, delta_set, H, tick, token):
+        Xt = tuple(tuple(int(x) for x in r) for r in X)
+        Ht = tuple(tuple(int(x) for x in r) for r in H)
+        active = tuple(j for j in range(C) if Xt[j][1] in (2, 3))
+        occ = tuple(j for j in range(C) if Xt[j][1])
+        windows = range(0, 92, 4)
+        eligible = []
+        for r in relations_info:
+            eff_keys = effective_keys_for_relation(r)
+            if r["writes"] and (eff_keys & delta_set):
+                eligible.append(r)
+        vals = {}
+        for r in eligible:
+            for w in r["writes"]:
+                fld = tuple(map(int, w[0])); val = int(w[1])
+                vals.setdefault(fld, set()).add(val)
+        union = {}
+        material_conflicts = []
+        nonmaterial_dropped = []
+        for fld, vs in vals.items():
+            if len(vs) == 1:
+                union[fld] = next(iter(vs))
+            elif 9 <= fld[1] < 101:
+                bo = ((fld[1] - 9) // 4) * 4
+                word = [int(Xt[fld[0]][9 + bo + i]) for i in range(4)]
+                idx = TABLE_INDEX[tuple(sorted(vs))]
+                result = word[idx]
+                union[fld] = result
+                material_conflicts.append({"field": list(fld), "values": sorted(vs),
+                                           "table_word": word, "table_index": idx, "result": result})
+            else:
+                nonmaterial_dropped.append({"field": list(fld), "values": sorted(vs),
+                                            "rule": "per-key drop of conflicting nonmaterial write"})
+        rows_out = st.patch(Xt, union)
+        legal = bool(st.legal(rows_out, tick))
+        comp_cost = sum(4 + 2 * len(c["values"]) for c in material_conflicts)
+        compare_cost = sum(1 + len(effective_keys_for_relation(r)) for r in relations_info)
+        base = int(resources.work_cost(active, occ, int(token), windows))
+        raw = int(base + FIXED_HISTORY_COST + compare_cost + LATENT_COST)
+        requested = int(raw + comp_cost)
+        dropped_fields = {tuple(c["field"]) for c in nonmaterial_dropped}
+        participating_candidate = [
+            r for r in eligible
+            if any(tuple(map(int, w[0])) not in dropped_fields for w in r["writes"])]
+        cleared = set()
+        for r in participating_candidate:
+            cleared |= effective_keys_for_relation(r) & delta_set
+        delta_dict = {(j, k): (int(Ht[j][k]), int(Xt[j][k]))
+                      for j in range(C) for k in range(BORN + 1) if int(Ht[j][k]) != int(Xt[j][k])}
+        h_new, retained = clr._latent_history(Ht, Xt, delta_dict, frozenset(cleared))
+        return {
+            "eligible_count": len(eligible),
+            "participating_candidate_count": len(participating_candidate),
+            "material_conflicts": material_conflicts,
+            "nonmaterial_conflicts_dropped_per_key": nonmaterial_dropped,
+            "union_writes": [{"field": [int(k[0]), int(k[1])], "value": int(v)}
+                             for k, v in sorted(union.items())],
+            "rows_out_legal": legal,
+            "compare_cost": int(compare_cost), "composition_cost": int(comp_cost),
+            "base_cost": int(base), "raw_cost": int(raw), "requested_cost": int(requested),
+            "credit_admitted": bool(requested <= GRANT),
+            "cleared": [[int(k[0]), int(k[1])] for k in sorted(cleared)],
+            "retained": [[int(k[0]), int(k[1])] for k in retained],
+            "history_after_digest": digest_obj([list(r) for r in h_new]),
+        }
+    # candidate regression on seven raw snapshots
+    cand_seven = []
+    for aname, evname in reused_archive_specs:
+        calls = as_list(archives_by_name[aname]["events"][evname]["candidate"])
+        for ci, call in enumerate(calls):
+            model = relation_stage_model(call["pre_rel"], call["history_before"], call["tick"],
+                                         call["token"], call["profile"], f"CAND_{aname}_{evname}_{ci}")
+            delta_set = {tuple(k) for k in model["delta_keys"]}
+            cand = candidate_ctx_cap_stage(model["_X"], model["derived_relations"], delta_set,
+                                           model["_H"], call["tick"], call["token"])
+            archive_writes = sorted((tuple(map(int, w["field"])), int(w["value"]))
+                                    for w in as_list(call.get("committed_writes")))
+            cand_writes = sorted((tuple(w["field"]), int(w["value"])) for w in cand["union_writes"])
+            archive_history = tuple(tuple(int(x) for x in r) for r in call["history_after"])
+            cand_seven.append({
+                "label": f"{aname}_{evname}_call{ci}",
+                "A_union_matches_archive": sorted((tuple(w["field"]), int(w["value"]))
+                                                  for w in model["committed_writes"]) == archive_writes,
+                "candidate_union_matches_archive": cand_writes == archive_writes,
+                "candidate_history_matches_archive": cand["history_after_digest"] == digest_obj(
+                    [list(r) for r in archive_history]),
+                "candidate_union_equals_A": cand_writes == sorted(
+                    (tuple(w["field"]), int(w["value"])) for w in model["committed_writes"]),
+                "candidate_compare_cost": cand["compare_cost"],
+                "A_compare_cost": model["compare_cost"],
+                "candidate_requested_cost": cand["requested_cost"],
+                "A_requested_cost": model["requested_cost"],
+                "candidate_q_legal": cand["rows_out_legal"],
+                "candidate_credit_admitted": cand["credit_admitted"],
+                "nonmaterial_dropped": cand["nonmaterial_conflicts_dropped_per_key"],
+                "cleared_A": model["cleared"], "cleared_candidate": cand["cleared"],
+                "retained_A": model["retained"], "retained_candidate": cand["retained"],
+            })
+    # candidate regression on four successor cases
+    cand_succ = {}
+    for label, rows, hist, stage in four_stage_inputs:
+        X = tuple(tuple(int(x) for x in r) for r in rows)
+        H = tuple(tuple(int(x) for x in r) for r in hist)
+        delta_set = {(j, k) for j in range(C) for k in range(BORN + 1) if int(H[j][k]) != int(X[j][k])}
+        cand = candidate_ctx_cap_stage(X, stage["relations"], delta_set, H, int(stage["tick"]), 1114112)
+        cand_succ[label] = {
+            "candidate_union_writes": cand["union_writes"],
+            "A_conditional_union_writes": stage["conditional_union_writes"],
+            "union_equals_A": cand["union_writes"] == stage["conditional_union_writes"],
+            "candidate_history_digest": cand["history_after_digest"],
+            "A_history_digest": A_history_cases[label]["history_after_digest_A"],
+            "history_equals_A": cand["history_after_digest"] == A_history_cases[label]["history_after_digest_A"],
+            "compare_cost": cand["compare_cost"], "composition_cost": cand["composition_cost"],
+            "requested_cost": cand["requested_cost"], "credit_admitted": cand["credit_admitted"],
+            "q_legal": cand["rows_out_legal"],
+            "nonmaterial_dropped": cand["nonmaterial_conflicts_dropped_per_key"],
+        }
+    candidate_model = {
+        "name": "CAND-CTX-CAP-1",
+        "status": "MATHEMATICAL_SPEC_AND_ZERO_TRANSITION_REGRESSION_ONLY_NOT_IMPLEMENTED_OR_ADMITTED",
+        "explicit_law": {
+            "state": "unchanged 3x102 slots, no new fields",
+            "formation": "inherited relations.derive; ordinary content material windows encode relation word and context; no host arithmetic",
+            "effective_reads": "declared reads + implicit actor E + aligned material target window (same as A)",
+            "activation": "effective reads intersection delta, relation writes nonempty",
+            "consumption_competition": "material conflicts resolved by aligned table word (context-dependent); nonmaterial conflicts drop only conflicting key, preserving other writes of the same relation (per-key block); Q legality checked on patched rows",
+            "history": "latent clear/retain; cleared = effective reads intersection delta of eligible relations contributing at least one union write",
+            "cost": "base_cost + 612 + compare_cost(sum 1+|effective reads|) + 276 + composition_cost(4+2|V| per material conflict); requested<=GRANT admission",
+        },
+        "addresses_bottleneck": "context-dependent composition preserved (table/effective target window) while explicit finite read/credit accounting; per-key nonmaterial conflict block avoids whole-relation blocking loss observed in token49 R0 conflict",
+        "capability_regression_seven_snapshots": cand_seven,
+        "capability_regression_four_successors": cand_succ,
+        "findings": {
+            "candidate_union_matches_A_all_seven": bool(all(r["candidate_union_equals_A"] for r in cand_seven)),
+            "candidate_history_matches_A_all_seven": bool(all(
+                r["cleared_A"] == r["cleared_candidate"] and r["retained_A"] == r["retained_candidate"]
+                for r in cand_seven)),
+            "candidate_union_matches_A_all_four_successors": bool(all(v["union_equals_A"] for v in cand_succ.values())),
+            "candidate_history_matches_A_all_four_successors": bool(all(v["history_equals_A"] for v in cand_succ.values())),
+            "candidate_legal_and_credit_all": bool(all(r["candidate_q_legal"] and r["candidate_credit_admitted"] for r in cand_seven)
+                                                   and all(v["q_legal"] and v["credit_admitted"] for v in cand_succ.values())),
+            "candidate_not_discriminated_by_current_maps": bool(
+                all(r["candidate_union_equals_A"] for r in cand_seven)
+                and all(v["union_equals_A"] for v in cand_succ.values())),
+            "requires_D_pre_admission_and_user_authorization_before_native": True,
+            "no_native_run_authorized": True,
+        },
+    }
+    ABC_negative_controls = {
+        "status": "A_B_C_NEGATIVE_CONTROLS_CLOSED",
+        "A_current_law": "matches reused archives/seven snapshots; effective target-window activation and context table resolution retained",
+        "B_declared_only": "negative control: loses capability on fixed table trigger union and widechar ming history; epoch test corrected (removes implicit actor E, retains explicit epoch reads)",
+        "C_min_value_conflict": "negative control: rejected on continuous target12 witness (min1 vs archived2); exact inheritance rejection only, no universal viability; prior seven table-conflict witnesses rule out any fixed value-only law; no new structural solution",
+        "no_more_arbitrary_deletions": True,
+        "candidate_CAND_CTX_CAP_1": candidate_model,
+        "no_P0_expansion": True,
+        "no_native_run": True,
+    }
+    unified_org_model["candidate_addressing_bottleneck"] = {
+        "ABC_negative_controls": ABC_negative_controls,
+        "candidate_CAND_CTX_CAP_1": candidate_model,
+    }
+
     unified_org_model["executable_external_dependency_mapping"] = {
         "reused_archive_validation": reused_archive_validation,
         "structural_counterexamples": structural_counterexamples,
@@ -4315,11 +4543,11 @@ def main():
         "internal_products": "fixed/continuous actual archived finite chains; US1 actual archived joint rule formation.",
         "external_physical_sources": "widechar external token (actual archived single call); E5 gate/TTL from separate D04 v0.3 lineage (README verified elsewhere); not UH2 natural evidence.",
         "constructed_mathematical_variants": "3x2 relation-stage conditional grid, odd-arg/even variants, and endpoint/restore patches are pure mathematical variants, not actual archived commits or native runs.",
-        "audit_basis": "D AUD-717-722 reused archive validation counts/unions, B full four-case credit/Q/history and epoch-only test, seven raw snapshot A/B comparison, SC1-3 corrections and structure C beyond activation ablation derived here with SHA256 bindings; no native transition, new budget, or frozen change.",
+        "audit_basis": "D AUD-723-728 B seven-snapshot costs/history, corrected epoch explicit-vs-implicit test, C scope/resource clarification, closed ABC negative controls and CAND-CTX-CAP-1 bottleneck candidate regression derived here with SHA256 bindings; no native transition, new budget, or frozen change.",
     }
 
     result = {
-        "schema": "u1r-uh2-existing-product-enabling-analysis-v16-aud717-722",
+        "schema": "u1r-uh2-existing-product-enabling-analysis-v17-aud723-728",
         "zero_machine_transitions": True,
         "sources": {k: {"path": v, "sha256": sha(ROOT / v)} for k, v in FILES.items()},
         "implementation_module_sources": implementation_module_sources,
@@ -4377,6 +4605,7 @@ def main():
             "AUD-711—714 mapping/falsifiability corrections: token65 productive_output now sourced from counterfactual token65 (2 material+1 control changes), not token49; token49 credit renamed counterfactual history credit not native commit; US1 competition entry is actual archived accepted-writes/disjoint-target record with activation-law comparison separate; falsifiability claims specify predictions/interventions (delta15 necessity restricted to normalized P0=4 history/fixed other support; P0=3 produces field12; future observation not itself falsification; exact word formation AND not universal functional formation necessity).",
             "AUD-715 executable external dependency mapping from actual archive maps validated on 7 held-out existing calls (fixed latent_retain/table_history_trigger, continuous no_table_write call0/1, widechar absent/ascii/unicode) all match; five structural counterexamples SC-1..SC-5 derived; explicit combination structures A (effective target-window) vs B (declared-read-only) compared under common capability/resource contracts: fixed activation counts A 0/3/3/3 vs B 0/2/2/3; normalized P0=4 WRITE48 A support{15} union field13=1 vs B support[] union[]; compare costs A256/256/255/255 vs B247/247/246/246; declared-only eligible11/8/8/11; both within GRANT; A matches frozen source effective reads, B structural alternative not current law; no cell-count comparison, no preinstalled evaluator/P0 expansion/native run.",
             "AUD-717—722: reused archive validation is not blind held-out; uses existing relation_stage_model on 7 previously studied calls, raw committed matches 7/7, eligible counts0/2/1/0/0/3/2, union sizes0/1/1/0/0/104/104, total210 pairs, no rejection conflicts. B contract clarified: activation declared reads∩delta excluding epoch; compare/history read set includes epoch; epoch-only delta activates A13/B0/B-plus-epoch13. B full four-case conditional: eligible11/8/8/11, unions [P0=5,13=1]/[]/[]/[P0=4,12=1], requested40911/40911/40910/40910, all legal/credit, history differs baseline/norm. Seven-snapshot A/B: A all match; B committed6/7, history5/7, legal/credit7/7, capability losses2 (fixed table_history_trigger union+history; widechar unicode history), compare cost losses; SC1 declared support normalized fixed to [], SC2 redundant providers after opposing removal both preserve R0=2, SC3 distinguishes actual output vs future reuse. Structure C min-value material conflict resolution beyond activation ablation: continuous target12 A table result2 vs C min1, C falsified by archived target12=2; token49 successor target12 conflict absent after P0 redirection; justified by actual continuous material conflict bottleneck; no P0 expansion/native.",
+            "AUD-723—728 corrections: B compare costs0/26/36/36/0/129/120 and requested savings0/14/9/9/0/0/3 total35; fixed table trigger B loses output field10=2 retains delta9; Ming B clears7 vs A9 retains9/11 additionally. Epoch test corrected: B removes implicit actor E augmentation but retains explicit epoch reads (e.g. child WRITE/ALLOC); seven snapshot B counts0/2/2/2/0/1/1 total8 matches D, A direct computed counts0/2/3/3/0/3/2 total13 (D audit reported A total10; recorded discrepancy); successor epoch A13/B2/B+implicit13; constructed epoch delta not necessarily legal/reachable. C scope: continuous target12 A2 vs C min1 rejects exact inheritance on this witness only, not universal viability; prior seven table conflict witnesses rule out any fixed value-only law; C adds no new structural solution; C resource formula explicit (same compare as A, composition 4+2|V|, continuous call1 C cost40717). ABC negative controls closed. Candidate CAND-CTX-CAP-1 explicit state/formation/consumption/history/cost law addressing context-dependent composition + finite read/credit capacity via per-key nonmaterial conflict block; zero-transition regression on 7 reused snapshots + 4 successors matches A union/history all, legal/credit all, not discriminated by current maps; requires D pre-admission+user authorization before any native admission; no P0 expansion/native run.",
             "Widechar external source changes same-call offered relations; across-call dependency replenishment unobserved, not impossible.",
             "GAP13/U10/common Phi OPEN; 9b/10 not passed; no downstream reuse or recursive accumulation proof.",
         ],
@@ -4388,7 +4617,7 @@ def main():
             "No proof of recursive accumulation, universal function criterion, downstream reuse, or future organization from endpoint products15/12; no archived future reader observed; conditional recurrence is constructed, not native/archived; archives not stitched; OCC constraints are bounded witnesses/evidence criteria, not five universal laws.",
             "Endpoint closure is pure phase-aware closure under explicitly fixed tick/cursor/tape/token conditions only; EOF/tick are external stopping conditions, not structural obstruction; empty delta is local quiescence not global absorption; widechar/gate/US1 compared separately.",
             "Local modification probes are constructed zero-delta one-step pure closure states, not archived reachable and not endogenous product formation; instruction/table dual role and structural reader/supply possibilities do not prove endogenous reachability; empty-write ALLOC never eligible; new target/value pair not generally identical to new target coordinate; COMMIT status alone not Q proof.",
-            "Prefix(2,1) invariant is conditional on unchanged physical phases and same offered relations; external input, internal GATE, or newly formed relation could break it; not global obstruction. Strengthened ABSENT closure scope excludes tick/cursor/history/credit invariance and non-ABSENT/post-TTL proof. Widechar input ROM: 4 tokens break prefix, 65/26126 do not but form new offered/productive paths; token49 accepted LOAD blocked by R0 conflict; subset interventions conditional relation-stage not native state/cost replay; accepted protocol != actual participants; matching union pair != causal contribution in general; future reader unavailable at EOF is unobserved not negative functional proof; control reader shift conditional not observed execution; not proof for other tokens/Unicode exhaustion; histories not stitched. Successor helper uses hypothetical ABSENT cost only, does not execute physical phases/successor history clearing/full next-state identity; conditional union not actual commit; patches before credit/Q acceptance; current four cases legal/within credit but helper not general full transition. Effective WRITE48 support includes delta15 via target window; P0 history not necessary for field13 write under normalized history. Local P0 research closed at bounded witness; unified organization dependency model is descriptive synthesis with executable archive mapping only, reused archive validation not blind held-out, structure comparison A/B/C; B contract activation excludes epoch/compare+history include epoch; structure C min-conflict alternative falsified by actual continuous target12; no preinstalled evaluator/recurrence; no further native run authorized. Falsifiability claims restricted to specified predictions/interventions; exact word formation AND not universal functional necessity; future reuse absence not sufficiency counterexample.",
+            "Prefix(2,1) invariant is conditional on unchanged physical phases and same offered relations; external input, internal GATE, or newly formed relation could break it; not global obstruction. Strengthened ABSENT closure scope excludes tick/cursor/history/credit invariance and non-ABSENT/post-TTL proof. Widechar input ROM: 4 tokens break prefix, 65/26126 do not but form new offered/productive paths; token49 accepted LOAD blocked by R0 conflict; subset interventions conditional relation-stage not native state/cost replay; accepted protocol != actual participants; matching union pair != causal contribution in general; future reader unavailable at EOF is unobserved not negative functional proof; control reader shift conditional not observed execution; not proof for other tokens/Unicode exhaustion; histories not stitched. Successor helper uses hypothetical ABSENT cost only, does not execute physical phases/successor history clearing/full next-state identity; conditional union not actual commit; patches before credit/Q acceptance; current four cases legal/within credit but helper not general full transition. Effective WRITE48 support includes delta15 via target window; P0 history not necessary for field13 write under normalized history. Local P0 research closed at bounded witness; unified organization dependency model is descriptive synthesis with executable archive mapping only, reused archive validation not blind held-out, structure comparison A/B/C; B contract removes implicit actor E augmentation but retains explicit epoch reads (epoch delta constructed not necessarily legal/reachable), compare+history include implicit E; C min-conflict alternative rejects exact inheritance on continuous witness only, no new structural solution; ABC negative controls closed; candidate CAND-CTX-CAP-1 explicit law and zero-transition regression only, not discriminated by current maps, requires D pre-admission+user authorization before native; no preinstalled evaluator/recurrence; no further native run authorized. Falsifiability claims restricted to specified predictions/interventions; exact word formation AND not universal functional necessity; future reuse absence not sufficiency counterexample.",
         ],
     }
     with open(OUT, "w", encoding="utf-8") as f:
@@ -4436,6 +4665,8 @@ def main():
         "reused_archive_call_count": unified_org_model["executable_external_dependency_mapping"]["reused_archive_validation"]["call_count"],
         "combination_structure_discriminator": unified_org_model["executable_external_dependency_mapping"]["combination_structure_comparison"]["discriminating_witnesses"]["normalized_P0_4_WRITE48"],
         "local_P0_research_status": unified_org_model["boundaries"]["local_P0_research_status"],
+        "candidate_regression_findings": candidate_model["findings"],
+        "ABC_negative_controls_status": ABC_negative_controls["status"],
         "organization_predicate_separation": {
             k: organization_dependency["predicate_separation"][k]
             for k in ("fixed_NEW_reader_relation_requires_D9_or_D12_for_activation",

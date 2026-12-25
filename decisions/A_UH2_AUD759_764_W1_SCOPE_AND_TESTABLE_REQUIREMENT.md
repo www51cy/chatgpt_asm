@@ -26,3 +26,8 @@
 ## 三、边界
 
 - 接受AUD-759—764；全部零机器转移/只读归档/纯函数/文档修正；未新建候选或UH-3、未改冻结/旧入口/GRANT/旧证据、未申请或消耗预算、未运行原生调用/自动网格；GAP-13/U10/共同Φ OPEN；9b/10未通过。
+
+
+## 后续闭环（AUD-765—768，2026-12-25）
+
+- 文献修正闭环；候选D same-constraint句补标proposed assumption；MAP 48/89 blocks unchanged DRAFT。按ROOT/Q3-Q5构造归档判别见证/阻碍：fixed8 call0->call1满足old保持+products9/12型新distinct reader+output15+cleared9/12+cost40709；负案例continuous cond/no_table_write/US1 onlyB/C/widechar/token49/ALLOC均失败相应条款；law矩阵A唯一满足已测试全部bounded条款；范围bounded witness/obstruction非自然证明/普遍不可能。详见 [AUD-765—768](A_UH2_AUD765_768_REQUIREMENT_WITNESS_AND_OBSTRUCTION.md)。

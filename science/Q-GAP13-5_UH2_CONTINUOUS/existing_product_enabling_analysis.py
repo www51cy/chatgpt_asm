@@ -5074,7 +5074,7 @@ def main():
         "rejects_exact_inheritance_not_universal_viability": True,
         "retrospective_participant_filter_is_negative_control_not_executable_candidate_law": True,
         "W1_scope": "AUD483-488 W1 excludes every single participating writer same-index entry on seven snapshots; does not exclude changed participant sets or joint contexts",
-        "explicit_difference_from_A": "A resolves material conflicts with the target-field aligned 4-cell material window; CAND-CTX-ADDR-1 selects the lexicographically smallest relation instruction word among conflicting eligible writers as the conflict table word, then indexes by sorted conflict values. All other state/derive/effective-read/whole-writer/atomic/history/resource constraints same as A; no new fields/host arithmetic/persistent index.",
+        "explicit_difference_from_A": "A resolves material conflicts with the target-field aligned 4-cell material window; CAND-CTX-ADDR-1 selects the lexicographically smallest relation instruction word among conflicting eligible writers as the conflict table word, then indexes by sorted conflict values. Effective-read/history/resource sameness is a PROPOSED ASSUMPTION NOT ESTABLISHED; no new fields/host arithmetic/persistent index.",
         "contract": {
             "state_derive_physics": "same frozen state/physics/derive",
             "effective_reads_activation": "PROPOSED_ASSUMPTION_NOT_ESTABLISHED: assumes same as A; selecting relation words requires reading their words/effective context/history unspecified",
@@ -5120,6 +5120,140 @@ def main():
     bounded_exact_factorization["candidate_D_context_address_law"] = candidate_D
 
 
+    # --- AUD-767: archived discriminating witness/obstruction for ROOT/Q3-Q5 requirement ---
+    def call_rel_structural(rels):
+        return {reader_locus_of(r) for r in rels}
+    f0_offered_rels = [normalize_archive_rel(r) for r in as_list(f0.get("offered"))]
+    f0_accepted_rels = [normalize_archive_rel(r) for r in as_list(f0.get("accepted"))]
+    f1_offered_rels = [normalize_archive_rel(r) for r in as_list(f1.get("offered"))]
+    f1_accepted_rels = [normalize_archive_rel(r) for r in as_list(f1.get("accepted"))]
+    f0_old_producers = [r for r in f0_accepted_rels if r["writes"]]
+    f0_old_loci = {reader_locus_of(r) for r in f0_old_producers}
+    f1_old_loci = {reader_locus_of(r) for r in f1_accepted_rels}
+    f1_new_rels = [r for r in f1_offered_rels if reader_locus_of(r) not in {reader_locus_of(x) for x in f0_offered_rels}]
+    f1_new_relations = [r for r in f1_accepted_rels if reader_locus_of(r) in {reader_locus_of(x) for x in f1_new_rels}]
+    f1_changed15 = any(w["field"] == [0, 15] and int(w["value"]) == 2 for w in f1.get("committed_writes", []))
+    fixed_positive_witness = {
+        "case": "fixed8 S_uh2_rule_chain call0->call1",
+        "old_productive_organizations": [[r["actor"], r["address"], r["kind"], r["word"], r["writes"]]
+                                          for r in f0_old_producers],
+        "old_products_call0": fixed_enabling["call0_changed_products"],
+        "old_remains_offered_and_accepted_call1": bool(
+            f0_old_loci <= ({reader_locus_of(r) for r in f1_offered_rels})
+            and f0_old_loci <= f1_old_loci),
+        "old_not_replaced": bool(f0_old_loci <= f1_old_loci),
+        "new_distinct_effective_relation": [[r["actor"], r["address"], r["kind"], r["word"], r["writes"]]
+                                            for r in f1_new_relations],
+        "new_relation_not_in_call0_offered": bool(f1_new_relations and f1_new_rels),
+        "old_products_contribute_to_new_reader": bool(
+            f0_old_loci and f1_new_relations
+            and f1_new_rels[0]["word"] == [0, 2, 0, 1]
+            and all(any(list(map(int, k[0])) == p["field"] for k in f1_new_rels[0]["reads"])
+                    for p in fixed_enabling["call0_changed_products"])),
+        "new_relation_has_eligible_support_keys9_12": bool(
+            any(e["actor"] == 0 and e["address"] == 0 and sorted(map(tuple, e["keys"])) == [(0, 9), (0, 12)]
+                for e in f1_stage["support_independent"])),
+        "observed_new_output_field15_0_to_2": bool(f1_changed15),
+        "actual_consumption_cleared_9_12": bool(
+            sorted(map(tuple, f1_stage["cleared"])) == [(0, 9), (0, 12)]),
+        "bounded_resources_requested_40709_le_GRANT": bool(int(f1.get("requested_cost", 999999)) <= GRANT),
+        "all_clauses_satisfied": bool(
+            f0_old_loci and f0_old_loci <= f1_old_loci and f1_new_relations
+            and f1_changed15 and sorted(map(tuple, f1_stage["cleared"])) == [(0, 9), (0, 12)]
+            and int(f1.get("requested_cost", 999999)) <= GRANT),
+        "evidence_boundary": "actual archived constructed seed chain positive witness; not natural unseeded lineage/recursive accumulation proof",
+    }
+    # archived negative cases and obstructions
+    def archived_case_requirement_summary(label, calls, source):
+        c0c, c1c = as_list(calls)[0], as_list(calls)[-1]
+        o0 = [normalize_archive_rel(r) for r in as_list(c0c.get("offered"))]
+        a0 = [normalize_archive_rel(r) for r in as_list(c0c.get("accepted"))]
+        o1 = [normalize_archive_rel(r) for r in as_list(c1c.get("offered"))]
+        a1 = [normalize_archive_rel(r) for r in as_list(c1c.get("accepted"))]
+        old_prod = [r for r in a0 if r["writes"]]
+        loci0 = {reader_locus_of(r) for r in old_prod}
+        loci1 = {reader_locus_of(r) for r in a1}
+        new_rels = [r for r in o1 if reader_locus_of(r) not in {reader_locus_of(x) for x in o0}]
+        new_accepted = [r for r in a1 if reader_locus_of(r) in {reader_locus_of(x) for x in new_rels}]
+        return {
+            "label": label, "archive": source,
+            "old_productive_count": len(old_prod),
+            "old_remains_accepted_at_call1": bool(loci0 and loci0 <= loci1),
+            "new_distinct_offered_count": len(new_rels),
+            "new_distinct_accepted_count": len(new_accepted),
+            "call1_relation_changes": c1c.get("relation_changes"),
+            "call1_accepted_count": len(a1),
+            "meets_new_distinct_effective_organization": bool(new_accepted),
+        }
+    neg_cases = [
+        archived_case_requirement_summary("continuous8_S_endogenous_cond_chain", cont["events"]["S_endogenous_cond_chain"]["candidate"], FILES["continuous8"]),
+        archived_case_requirement_summary("continuous8_S_endogenous_no_table_write", cont["events"]["S_endogenous_no_table_write"]["candidate"], FILES["continuous8"]),
+        archived_case_requirement_summary("us1_S_recombine_onlyB", us1["events"]["S_recombine_onlyB"]["candidate"], FILES["us1_14"]),
+        archived_case_requirement_summary("us1_S_recombine_onlyC", us1["events"]["S_recombine_onlyC"]["candidate"], FILES["us1_14"]),
+    ]
+    wide_negative_cases = []
+    for evn, ev in wide["events"].items():
+        calls = as_list(ev.get("candidate"))
+        c0c = calls[0]
+        wide_negative_cases.append({
+            "label": evn, "token": int(c0c.get("token")),
+            "calls": len(calls), "old_productive_organization_from_same_event": False,
+            "external_input_provenance": True,
+            "single_call_or_external_only": True,
+            "meets_requirement": False,
+        })
+    requirement_witness = {
+        "requirement": "Existing productive organization remains available and actually contributes to formation of another effective organization under bounded resources; distinguish preservation vs replacement, actual consumption, provenance.",
+        "positive_witness_fixed8": fixed_positive_witness,
+        "us1_joint_corroboration": {
+            "case": "US1 S_recombine_both call0->call1",
+            "old_products": us1_controls["S_recombine_both"]["addr0_window_word_call0"],
+            "old_persists_and_new_actor0_addr0": bool(
+                us1_controls["S_recombine_both"]["new_actor0_addr0_reader_present"]
+                and us1_controls["S_recombine_both"]["actual_target15_change"]),
+            "actual_consumption_observed": "NOT_RECORDED in US1 archive schema; corroboration only",
+            "consumption_boundary": "US1 joint formation corroborates structural clause; latent_cleared/history fields absent in US1 result; not counted as full positive witness",
+        },
+        "negative_cases": neg_cases,
+        "widechar_external_negative_cases": wide_negative_cases,
+        "token49_conditional_negative": {
+            "case": "token49 conditional successor",
+            "old_products_contribute_conditionally": bool(token49_analysis["productive_inheritance_from_new_LOAD_claim_rejected"]),
+            "actual_new_organization_committed": False,
+            "conditional_only_not_archived_native": True,
+            "meets_requirement": False,
+        },
+        "alloc_atomic_negative": {
+            "case": "atomic ALLOC counterexample",
+            "per_key_new_organization_illegal": bool(atomic_allocation_counterexample["findings"]["candidate_per_key_union_103_illegal_unfinished_owner"]),
+            "native_union_empty": bool(atomic_allocation_counterexample["findings"]["native_whole_writer_blocks_both_union_empty_legal"]),
+            "meets_requirement": False,
+        },
+        "law_requirement_matrix": {
+            "A_current_law": {"fixed8_positive": True, "continuous_target12": True, "fixed_trigger_conflict2": True,
+                              "alloc_atomic": True, "ming_history": True, "bounded": True},
+            "B_declared_only": {"fixed8_positive": True, "continuous_target12": True, "fixed_trigger_conflict2": False,
+                                "alloc_atomic": True, "ming_history": False, "bounded": True},
+            "C_min_value": {"fixed8_positive": True, "continuous_target12": False, "fixed_trigger_conflict2": False,
+                            "alloc_atomic": True, "ming_history": True, "bounded": True},
+            "D_relation_word_table": {"fixed8_positive": True, "continuous_target12": False, "fixed_trigger_conflict2": False,
+                                      "alloc_atomic": True, "ming_history": True, "bounded": None},
+            "per_key_candidate": {"fixed8_positive": None, "continuous_target12": None, "fixed_trigger_conflict2": None,
+                                  "alloc_atomic": False, "ming_history": None, "bounded": True},
+        },
+        "bounded_obstruction_constraints": [
+            "Context-dependent material conflict resolution must reproduce fixed trigger field10={0,1}->2 and continuous target12={1,2}->2; fixed value-only and relation-word-only laws fail archived witnesses.",
+            "Effective support must preserve aligned target-window behavior (B loses fixed trigger union/Ming history).",
+            "Nonmaterial/lifecycle conflicts must preserve atomic whole-writer bundles (per-key ALLOC creates illegal unfinished owner).",
+            "Candidate must preserve old producer availability and form a new distinct effective reader with actual consumption under GRANT (fixed8 witness).",
+            "External input or conditional-only formation is not endogenous old-organization contribution (widechar/token49 boundaries).",
+        ],
+        "scope": "bounded archived witness/obstruction over existing seeded chains and tested laws; not natural 9b/10 proof, not universal impossibility, no native run",
+    }
+    unified_org_model["requirement_discriminating_witness_and_obstruction"] = requirement_witness
+    unified_org_model["boundaries"]["requirement_research_direction_accepted_not_proof"] = True
+    unified_org_model["boundaries"]["requirement_loop_closed_no_routine_map_revision"] = True
+
     local_exhaustion = {
         "endpoint_evidence": "prior endpoint previews: sole delta cleared, same-value self-writes, no new material change; conditional local exhaustion if pre_rel unchanged and no physical changes",
         "compare": "Fixed/continuous products earlier enabled different productive relations or replenished dependency; at endpoints local exhaustion holds after consumption; no archived product after exhaustion replenishes a new dependency.",
@@ -5132,11 +5266,11 @@ def main():
         "internal_products": "fixed/continuous actual archived finite chains; US1 actual archived joint rule formation.",
         "external_physical_sources": "widechar external token (actual archived single call); E5 gate/TTL from separate D04 v0.3 lineage (README verified elsewhere); not UH2 natural evidence.",
         "constructed_mathematical_variants": "3x2 relation-stage conditional grid, odd-arg/even variants, and endpoint/restore patches are pure mathematical variants, not actual archived commits or native runs.",
-        "audit_basis": "D AUD-759-764 W1 scope reconciliation, candidate D contract proposed-assumption flags, MAP BR-W/B/UH2 scope corrections and specific ROOT/Q3-Q5 testable requirement derived here with SHA256 bindings; no native transition, new budget, or frozen change.",
+        "audit_basis": "D AUD-765-768 requirement closure, fixed8 archived discriminating positive witness, negative-case obstruction and tested-law matrix derived here with SHA256 bindings; no native transition, new budget, or frozen change.",
     }
 
     result = {
-        "schema": "u1r-uh2-existing-product-enabling-analysis-v23-aud759-764",
+        "schema": "u1r-uh2-existing-product-enabling-analysis-v24-aud765-768",
         "zero_machine_transitions": True,
         "sources": {k: {"path": v, "sha256": sha(ROOT / v)} for k, v in FILES.items()},
         "implementation_module_sources": implementation_module_sources,
@@ -5201,6 +5335,7 @@ def main():
             "AUD-747—752: factorization remaining limitations recorded (prepare before raw credit precheck, no all-member stale validation, no charged-cost successor, not full transition); D748 independently summed 47/36/66/11 flags but did not rerun checks. CAND-CTX-FORM-1 classified BASELINE_CONSOLIDATION_NOT_DISTINCT_CANDIDATE (changed_transition_law=false, discriminating_witness=false, existing evidence boundaries retained). Capacity envelope from resources.py: absent bases26464/33120/39776 residual25896/19240/12584; present bases28512/37216/45920 residual23848/15144/6440; max scanned windows23/46/69; three active present average compare allowance <=6440/69=93.333 before composition; conditional budget bound only, not physical refinement/reachable overload proof. Genuinely different candidate CAND-CTX-ADDR-1 uses lexicographically smallest conflicting relation instruction word as conflict table word instead of target aligned window, same other constraints; bounded discriminating calculation on two archived conflicts: fixed table_history_trigger A table [2,1,0,0] result2 vs D selected [0,2,0,2] index0=0; continuous target12 A table [2,1,2,0] result2 vs D selected [0,2,0,1] index2=0; D rejected by both archived conflicts, A matches both; bounded calculation not impossibility proof; no relabel A/P0/native.",
             "AUD-753—758: candidate D helper corrected to use raw committed_participating conflict maps (fixed actors1/2 word0202, continuous actors0/1 words0201/0202); prior AUD483-488 W1 already rejected every individual participating writer word at same index on seven conflicts, lexicographic selection is subset, two checks are inherited corroboration not new structural obstruction; cost of selecting relation words/effective context reads/history unproved; reject exact inheritance only not universal viability. PROJECT_MAP synthesis updated: major UH2/alternative/atomicity/factorization/context-address findings integrated into S01 with explicit inference/feedback chain, inherited W1 vs novel work distinguished, BR-W/H04/H05/H10/U10/D01-07 constraints linked to next construction rationale, contemporaneous rationale/actual inherited objects recorded; no daily audit nodes; no ex ante map-guidance claim; D review/memory-free continuation/maintenance still required before MAP acceptance.",
             "AUD-759—764: W1 scope clarified to seven snapshots single participating writer same-index only, not changed participant sets/joint contexts; candidate D contract reconciled as proposed assumptions not established (effective reads/history/cost uncosted), retrospective participant filter is negative control not executable candidate law. MAP v0.6 corrections: BR-W reference not proven ASM ancestor; B loses exact projection/history not necessarily functionality; effective read/clear statements scoped to UH2 not all US1/legacy; decision input link fixed to ../PROJECT_MAP.md; MAP node/edge/gap blocks unchanged (48/89, sole S01 active). Next requirement derived from ROOT/Q3-Q5: existing productive organization remains available and actually contributes to formation of another effective organization under bounded resources, distinguishing preservation from replacement; evaluate against archived positive/negative evidence before construction; no forced novelty; no more routine MAP prose revisions; memory-free continuation/maintenance remains separate and not certified this session.",
+            "AUD-765—768: documentation loop closed; no routine MAP revision; candidate D explicit_difference labels same-constraint claim as proposed assumption. Archived discriminating witness constructed: fixed8 S_uh2_rule_chain call0->call1 satisfies all requirement clauses—old producers actors1/2 addr48 remain offered/accepted, products fields9,12 form new distinct actor0 addr0 word [0,2,0,1] with eligible support {9,12}, observed output field15 0->2, actual consumption cleared {9,12}, requested40709<=GRANT; negative cases continuous cond (old persists/context output but no new distinct organization), no_table_write, US1 onlyB/C, widechar external single-call, token49 conditional, atomic ALLOC per-key invalid all fail requirement; US1 both structural corroboration but consumption not recorded in schema. Bounded obstruction matrix: A satisfies all clauses; B fails fixed trigger/Ming; C fails continuous target12/fixed trigger; D relation-word fails both conflicts; per-key fails ALLOC atomicity. Scope bounded archived witness/obstruction over tested laws, not natural 9b/10 proof or universal impossibility; no native run.",
             "Widechar external source changes same-call offered relations; across-call dependency replenishment unobserved, not impossible.",
             "GAP13/U10/common Phi OPEN; 9b/10 not passed; no downstream reuse or recursive accumulation proof.",
         ],
@@ -5212,7 +5347,7 @@ def main():
             "No proof of recursive accumulation, universal function criterion, downstream reuse, or future organization from endpoint products15/12; no archived future reader observed; conditional recurrence is constructed, not native/archived; archives not stitched; OCC constraints are bounded witnesses/evidence criteria, not five universal laws.",
             "Endpoint closure is pure phase-aware closure under explicitly fixed tick/cursor/tape/token conditions only; EOF/tick are external stopping conditions, not structural obstruction; empty delta is local quiescence not global absorption; widechar/gate/US1 compared separately.",
             "Local modification probes are constructed zero-delta one-step pure closure states, not archived reachable and not endogenous product formation; instruction/table dual role and structural reader/supply possibilities do not prove endogenous reachability; empty-write ALLOC never eligible; new target/value pair not generally identical to new target coordinate; COMMIT status alone not Q proof.",
-            "Prefix(2,1) invariant is conditional on unchanged physical phases and same offered relations; external input, internal GATE, or newly formed relation could break it; not global obstruction. Strengthened ABSENT closure scope excludes tick/cursor/history/credit invariance and non-ABSENT/post-TTL proof. Widechar input ROM: 4 tokens break prefix, 65/26126 do not but form new offered/productive paths; token49 accepted LOAD blocked by R0 conflict; subset interventions conditional relation-stage not native state/cost replay; accepted protocol != actual participants; matching union pair != causal contribution in general; future reader unavailable at EOF is unobserved not negative functional proof; control reader shift conditional not observed execution; not proof for other tokens/Unicode exhaustion; histories not stitched. Successor helper uses hypothetical ABSENT cost only, does not execute physical phases/successor history clearing/full next-state identity; conditional union not actual commit; patches before credit/Q acceptance; current four cases legal/within credit but helper not general full transition. Effective WRITE48 support includes delta15 via target window; P0 history not necessary for field13 write under normalized history. Local P0 research closed at bounded witness; unified organization dependency model is descriptive synthesis with executable archive mapping only, reused archive validation not blind held-out, structure comparison A/B/C; B contract removes implicit actor E augmentation but retains explicit epoch reads (epoch delta constructed not necessarily legal/reachable), compare+history include implicit E; C min-conflict alternative rejects exact inheritance on continuous witness only, no new structural solution; ABC negative controls closed; candidate CAND-CTX-CAP-1 rejected as per-key idea: legal atomic ALLOC counterexample shows illegal unfinished owner, native whole-writer blocks both union empty legal, candidate returns union/clears history on Q invalid, lacks atomic rejection/stale read/credit precheck/HOLE semantics; 11 maps not discriminated; no useful witness; rejection no universal impossibility. ALLOC eligible comparator fixed to two address0 relations; ALLOC cost39068 credit admitted Q invalid; scan width23 vs11 diff9216; duplicate groups23 each distinct reads, member-specific clearing; bounded exact factorization exact on 7+4 old regressions with no persistent index/no cost saving/GATE-AGE invalidation; engineering equivalent only no new physical capability; factorization closed as conditional lemma with credit/Q/COMMIT clearing semantics, aggregate47/36/11/66, group read197 potential support not actual clear, overclear claim rejected, no resource gain, no further engineering rounds, remaining limitations prepare-before-credit/no all-member stale/no charged successor not full transition; content context candidate CAND-CTX-FORM-1 classified baseline consolidation not distinct candidate, no new capability beyond A; capacity envelope conditional bound absent/present residual and avg93.333 at 3 active present not physical refinement/overload proof; genuinely different CAND-CTX-ADDR-1 relation-word table law rejected by both archived conflicts (fixed table trigger and continuous target12 D result0 vs A2), bounded calculation not impossibility; no relabel A/P0/native run.",
+            "Prefix(2,1) invariant is conditional on unchanged physical phases and same offered relations; external input, internal GATE, or newly formed relation could break it; not global obstruction. Strengthened ABSENT closure scope excludes tick/cursor/history/credit invariance and non-ABSENT/post-TTL proof. Widechar input ROM: 4 tokens break prefix, 65/26126 do not but form new offered/productive paths; token49 accepted LOAD blocked by R0 conflict; subset interventions conditional relation-stage not native state/cost replay; accepted protocol != actual participants; matching union pair != causal contribution in general; future reader unavailable at EOF is unobserved not negative functional proof; control reader shift conditional not observed execution; not proof for other tokens/Unicode exhaustion; histories not stitched. Successor helper uses hypothetical ABSENT cost only, does not execute physical phases/successor history clearing/full next-state identity; conditional union not actual commit; patches before credit/Q acceptance; current four cases legal/within credit but helper not general full transition. Effective WRITE48 support includes delta15 via target window; P0 history not necessary for field13 write under normalized history. Local P0 research closed at bounded witness; unified organization dependency model is descriptive synthesis with executable archive mapping only, reused archive validation not blind held-out, structure comparison A/B/C; B contract removes implicit actor E augmentation but retains explicit epoch reads (epoch delta constructed not necessarily legal/reachable), compare+history include implicit E; C min-conflict alternative rejects exact inheritance on continuous witness only, no new structural solution; ABC negative controls closed; candidate CAND-CTX-CAP-1 rejected as per-key idea: legal atomic ALLOC counterexample shows illegal unfinished owner, native whole-writer blocks both union empty legal, candidate returns union/clears history on Q invalid, lacks atomic rejection/stale read/credit precheck/HOLE semantics; 11 maps not discriminated; no useful witness; rejection no universal impossibility. ALLOC eligible comparator fixed to two address0 relations; ALLOC cost39068 credit admitted Q invalid; scan width23 vs11 diff9216; duplicate groups23 each distinct reads, member-specific clearing; bounded exact factorization exact on 7+4 old regressions with no persistent index/no cost saving/GATE-AGE invalidation; engineering equivalent only no new physical capability; factorization closed as conditional lemma with credit/Q/COMMIT clearing semantics, aggregate47/36/11/66, group read197 potential support not actual clear, overclear claim rejected, no resource gain, no further engineering rounds, remaining limitations prepare-before-credit/no all-member stale/no charged successor not full transition; content context candidate CAND-CTX-FORM-1 classified baseline consolidation not distinct candidate, no new capability beyond A; capacity envelope conditional bound absent/present residual and avg93.333 at 3 active present not physical refinement/overload proof; genuinely different CAND-CTX-ADDR-1 relation-word table law rejected by both archived conflicts (fixed table trigger and continuous target12 D result0 vs A2), bounded calculation not impossibility; no relabel A/P0/native run. Requirement witness: fixed8 call0->call1 meets all clauses (old producer loci persist, new distinct actor0 addr0 word formed by products9/12, output15 0->2, actual cleared9/12, cost40709<=GRANT); negative cases and law matrix leave A sole tested law satisfying bounded clauses; scope bounded witness/obstruction not natural proof.",
         ],
     }
     with open(OUT, "w", encoding="utf-8") as f:
@@ -5273,6 +5408,8 @@ def main():
             "three_active_avg93_333": capacity_envelope["three_active_present_residual_6440_69_avg_93_333"],
         },
         "candidate_D_findings": candidate_D["findings"],
+        "requirement_positive_fixed8": fixed_positive_witness["all_clauses_satisfied"],
+        "requirement_write_boundary": "bounded archived witness/obstruction only, not natural proof",
         "organization_predicate_separation": {
             k: organization_dependency["predicate_separation"][k]
             for k in ("fixed_NEW_reader_relation_requires_D9_or_D12_for_activation",

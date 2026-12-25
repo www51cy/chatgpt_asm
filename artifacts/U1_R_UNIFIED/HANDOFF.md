@@ -866,3 +866,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-25 A · Q-GAP13-5 AUD-759—764 W1范围/要求（零转移）
 
 [裁决](../../decisions/A_UH2_AUD759_764_W1_SCOPE_AND_TESTABLE_REQUIREMENT.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/W1_MAP_V06_AUDIT.md)、[产品使能v23](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受759-764；候选D契约未证调和；W1范围/回顾性负控；MAP BR-W/B/UH2/链接修正；ROOT/Q3-Q5具体可检验要求；停止例行MAP文字修订，待无记忆接续。零转移，不新运行预算网格候选不改冻结旧入口；GAP13/U10/Φ OPEN，9b/10未通过。
+
+
+## 2026-12-25 A · Q-GAP13-5 AUD-765—768判别见证/阻碍（零转移）
+
+[裁决](../../decisions/A_UH2_AUD765_768_REQUIREMENT_WITNESS_AND_OBSTRUCTION.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/REQUIREMENT_CLOSURE_AUDIT.md)、[产品使能v24](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受765-768；fixed8正见证全条款/负案例/法律矩阵A唯一满足已测试bounded条款；不例行MAP修订/无P0/原生。零转移，不新运行预算网格候选不改冻结旧入口；GAP13/U10/Φ OPEN，9b/10未通过。

@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-25 A · Q-GAP13-5 AUD-765—768要求判别见证与阻碍（零转移）。** [裁决](decisions/A_UH2_AUD765_768_REQUIREMENT_WITNESS_AND_OBSTRUCTION.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/REQUIREMENT_CLOSURE_AUDIT.md) · [产品使能v24](science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json) · [MAP v0.6草稿](PROJECT_MAP.md)。接受765-768文献修正闭环；候选D same-constraint句标proposed assumption；MAP48/89不变DRAFT。ROOT/Q3-Q5正见证fixed8 call0→call1：old actors1/2 addr48保持offered/accepted，products9 2→0/12 0→1形成新distinct actor0 addr0 word[0,2,0,1] support{9,12}，output15 0→2，cleared{9,12}，requested40709≤GRANT；全条款满足（归档constructed seed正见证非自然/递归证明）。US1 both结构佐证但consumption未记录；负案例continuous cond仅context无new distinct组织、no_table_write、US1 onlyB/C、widechar外部、token49条件、ALLOC per-key非法均失败；law矩阵A唯一满足已测试bounded条款（B失fixed trigger/Ming，C失continuous/fixed trigger，D失两冲突且cost未证，per-key失ALLOC原子性）；要求context-dependent冲突+effective target-window+原子whole-writer+old保持/new distinct/consumption/GRANT+外部条件区分；bounded witness/obstruction非普遍不可能/自然证明。零转移；不新运行预算网格候选不改冻结旧入口；MAP不例行修订；GAP13/U10/Φ OPEN，9b/10未通过。
+
+
 **2026-12-25 A · Q-GAP13-5 AUD-759—764 W1范围与具体可检验要求（零转移）。** [裁决](decisions/A_UH2_AUD759_764_W1_SCOPE_AND_TESTABLE_REQUIREMENT.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/W1_MAP_V06_AUDIT.md) · [产品使能v23](science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json) · [MAP v0.6草稿](PROJECT_MAP.md)。接受759-764；候选D契约调和为未证假设（选词读/history/cost未证）；W1仅排除七快照单参与写者同索引非改变参与集合/联合上下文；回顾性participant filter负控非可执行候选律；MAP修正BR-W参考非已证祖先、B损失exact projection/history非必然功能、effective/clear限UH2、decision相对链接；MAP 48节点/89边/gaps不变；从ROOT/Q3-Q5派生可检验要求：既有有效生产组织固定资源内保持可用并实际参与形成另一有效组织，区分保持/替换，先评估归档正反证据，不强制新颖；停止例行MAP文字修订，待独立无记忆接续/维护演练，MAP仍v0.6 DRAFT未ACCEPTED。零转移；不新运行预算网格候选不改冻结旧入口；GAP13/U10/Φ OPEN，9b/10未通过。
 
 

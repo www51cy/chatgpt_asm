@@ -4881,6 +4881,17 @@ def main():
             "GATE_AGE_invalidation_not_independently_tested": True,
             "no_further_engineering_equivalence_rounds": True,
         },
+        "limitations_not_full_transition": {
+            "prepare_before_raw_credit_precheck": True,
+            "no_all_member_stale_validation": True,
+            "no_charged_cost_successor": True,
+            "not_full_transition": True,
+            "note": "D747 confirms credit/Q/COMMIT clearing present and conditional lemma closed; these remaining gaps mean not full transition",
+        },
+        "D748_confirmation": {
+            "independent_sum_eligible47_bundles36_checks66_flags11": True,
+            "did_not_independently_rerun_66_checks": True,
+        },
         "scope": "per-snapshot exact factorization; no persistent relation index; all windows still derived after physical phases; preserves member read sets and member-specific history clearing",
         "algorithm": {
             "formation": "derive all active-slot aligned windows each snapshot (same as full scan)",
@@ -4956,6 +4967,11 @@ def main():
         "content_driven_context_candidate_under_capacity": {
             "name": "CAND-CTX-FORM-1",
             "status": "CONDITIONAL_CONSOLIDATION_OF_EXISTING_CONTEXT_FORMATION_NO_NEW_NATIVE_ADMISSION",
+            "classification": "BASELINE_CONSOLIDATION_NOT_DISTINCT_CANDIDATE",
+            "changed_transition_law": False,
+            "discriminating_witness": False,
+            "existing_witnesses_evidence_boundaries_retained": True,
+            "not_relabelled_as_new_candidate": True,
             "explicit_law": {
                 "state": "unchanged 3x102 slots, no new fields",
                 "formation": "inherited relations.derive; ordinary content material windows encode relation word and context; atomic whole-writer bundles preserved",
@@ -4981,6 +4997,109 @@ def main():
         },
     }
     unified_org_model["bounded_exact_factorization_and_context_capacity"] = bounded_exact_factorization
+    # AUD-750 capacity envelope from resources.py and AUD-751 genuinely different context-address law
+    capacity_table = []
+    for n in (1, 2, 3):
+        active = tuple(range(n)); occ = tuple(range(n)); windows = range(0, 92, 4)
+        for label, token in (("ABSENT", 1114112), ("present", 65)):
+            base = int(resources.work_cost(active, occ, token, windows))
+            residual = int(GRANT - base - FIXED_HISTORY_COST - LATENT_COST)
+            max_offers = n * 23
+            avg_allow = residual / max_offers
+            capacity_table.append({
+                "active_occupied": n, "token": label,
+                "base_cost": base, "residual_after_888": residual,
+                "max_scanned_windows_23_per_active": max_offers,
+                "average_compare_allowance_before_composition": avg_allow,
+                "average_compare_allowance_exact": f"{residual}/{max_offers}",
+            })
+    cap3_present = next(x for x in capacity_table if x["active_occupied"] == 3 and x["token"] == "present")
+    capacity_envelope = {
+        "source": "resources.work_cost/GRANT with fixed612+latent276=888",
+        "unified_windows_per_active": 23,
+        "table": capacity_table,
+        "expected_absent_bases_26464_33120_39776": [x["base_cost"] for x in capacity_table
+                                                    if x["token"] == "ABSENT"] == [26464, 33120, 39776],
+        "expected_present_bases_28512_37216_45920": [x["base_cost"] for x in capacity_table
+                                                     if x["token"] == "present"] == [28512, 37216, 45920],
+        "expected_absent_residuals_25896_19240_12584": [x["residual_after_888"] for x in capacity_table
+                                                        if x["token"] == "ABSENT"] == [25896, 19240, 12584],
+        "expected_present_residuals_23848_15144_6440": [x["residual_after_888"] for x in capacity_table
+                                                        if x["token"] == "present"] == [23848, 15144, 6440],
+        "max_scanned_windows_23_46_69": [x["max_scanned_windows_23_per_active"] for x in capacity_table
+                                         if x["token"] == "ABSENT"] == [23, 46, 69],
+        "three_active_present_residual_6440_69_avg_93_333": bool(
+            cap3_present["residual_after_888"] == 6440 and cap3_present["max_scanned_windows_23_per_active"] == 69
+            and 69 * 93 <= 6440 < 69 * 94),
+        "scope": "conditional budget bound only; not physical refinement or reachable overload proof",
+    }
+    # Candidate D: context-address table using conflicting relation words instead of target aligned window
+    def candidate_D_conflict_result(rels, lookup):
+        field = tuple(map(int, lookup["field"]))
+        vals = sorted(map(int, lookup["values"]))
+        idx = TABLE_INDEX[tuple(vals)]
+        writers = [r for r in rels
+                   if any(tuple(map(int, w[0])) == field and int(w[1]) in vals for w in r["writes"])]
+        words = sorted(tuple(map(int, r["word"])) for r in writers)
+        if not words:
+            return {"writers": [], "selected_word": None, "index": idx, "result": None}
+        word = list(words[0])
+        return {"writers": [[r["actor"], r["address"], r["kind"], r["word"]] for r in writers],
+                "selected_word": word, "index": idx, "result": int(word[idx])}
+    # archived conflict witnesses from fixed table_history_trigger and continuous cond call1
+    fixed_trig_calls = as_list(fixed["events"]["S_uh2_table_history_trigger"]["candidate"])
+    fixed_trig_call = fixed_trig_calls[0]
+    fixed_trig_rels = [normalize_archive_rel(r) for r in as_list(fixed_trig_call.get("offered"))]
+    fixed_trig_lookup = as_list(fixed_trig_call.get("composed_conflicts_committed"))[0]
+    cont_lookup = c1_stage["lookups"][0]
+    cont_rels = c1_stage["derived_relations"]
+    D_fixed = candidate_D_conflict_result(fixed_trig_rels, fixed_trig_lookup)
+    D_cont = candidate_D_conflict_result(cont_rels, cont_lookup)
+    candidate_D = {
+        "name": "CAND-CTX-ADDR-1",
+        "status": "GENUINELY_DIFFERENT_CONTEXT_ADDRESS_LAW_REJECTED_BY_ARCHIVED_CONFLICTS",
+        "explicit_difference_from_A": "A resolves material conflicts with the target-field aligned 4-cell material window; CAND-CTX-ADDR-1 selects the lexicographically smallest relation instruction word among conflicting eligible writers as the conflict table word, then indexes by sorted conflict values. All other state/derive/effective-read/whole-writer/atomic/history/resource constraints same as A; no new fields/host arithmetic/persistent index.",
+        "contract": {
+            "state_derive_physics": "same frozen state/physics/derive",
+            "effective_reads_activation": "same as A",
+            "competition": "atomic whole-writer blocking preserved; material conflict table word from min conflicting relation word; nonmaterial whole-writer block preserved",
+            "history": "same latent clear/retain on COMMIT",
+            "resources": "same base/compare/history/latent/composition formula; no new cost",
+            "no_persistent_index": True,
+        },
+        "bounded_discriminating_calculation": {
+            "fixed_table_history_trigger": {
+                "conflict_field": fixed_trig_lookup["field"], "values": fixed_trig_lookup["values"],
+                "A_archived_result": fixed_trig_lookup["result"],
+                "A_table_word": fixed_trig_lookup["table_word"],
+                "D_selected": D_fixed,
+                "D_matches_archive": bool(D_fixed["result"] == fixed_trig_lookup["result"]),
+            },
+            "continuous_cond_chain_call1": {
+                "conflict_field": cont_lookup["field"], "values": cont_lookup["values"],
+                "A_result": cont_lookup["result"],
+                "A_table_word": cont_lookup["table_word"],
+                "D_selected": D_cont,
+                "D_matches_archive": bool(D_cont["result"] == cont_lookup["result"]),
+            },
+        },
+        "findings": {
+            "D_matches_archived_fixed_conflict": bool(D_fixed["result"] == fixed_trig_lookup["result"]),
+            "D_matches_archived_continuous_conflict": bool(D_cont["result"] == cont_lookup["result"]),
+            "D_rejected_by_both_archived_conflicts": bool(
+                D_fixed["result"] != fixed_trig_lookup["result"]
+                and D_cont["result"] != cont_lookup["result"]),
+            "A_matches_both_archived_conflicts": bool(
+                fixed_trig_lookup["result"] == 2 and cont_lookup["result"] == 2),
+            "bounded_discriminating_calculation_not_impossibility_proof": True,
+            "no_native_run": True,
+            "no_P0_expansion": True,
+            "not_relabel_A": True,
+        },
+    }
+    bounded_exact_factorization["capacity_envelope_from_resources"] = capacity_envelope
+    bounded_exact_factorization["candidate_D_context_address_law"] = candidate_D
+
 
     local_exhaustion = {
         "endpoint_evidence": "prior endpoint previews: sole delta cleared, same-value self-writes, no new material change; conditional local exhaustion if pre_rel unchanged and no physical changes",
@@ -4994,11 +5113,11 @@ def main():
         "internal_products": "fixed/continuous actual archived finite chains; US1 actual archived joint rule formation.",
         "external_physical_sources": "widechar external token (actual archived single call); E5 gate/TTL from separate D04 v0.3 lineage (README verified elsewhere); not UH2 natural evidence.",
         "constructed_mathematical_variants": "3x2 relation-stage conditional grid, odd-arg/even variants, and endpoint/restore patches are pure mathematical variants, not actual archived commits or native runs.",
-        "audit_basis": "D AUD-741-746 conditional algebra lemma, factorized credit/Q/COMMIT clearing fix, aggregate 47/36/11/66 regression counts, factorization closure and content-context candidate consolidation derived here with SHA256 bindings; no native transition, new budget, or frozen change.",
+        "audit_basis": "D AUD-747-752 factorization limitations, baseline consolidation classification, capacity envelope from resources.py, and genuinely different context-address candidate D bounded discriminating calculation derived here with SHA256 bindings; no native transition, new budget, or frozen change.",
     }
 
     result = {
-        "schema": "u1r-uh2-existing-product-enabling-analysis-v20-aud741-746",
+        "schema": "u1r-uh2-existing-product-enabling-analysis-v21-aud747-752",
         "zero_machine_transitions": True,
         "sources": {k: {"path": v, "sha256": sha(ROOT / v)} for k, v in FILES.items()},
         "implementation_module_sources": implementation_module_sources,
@@ -5060,6 +5179,7 @@ def main():
             "AUD-729—734: 11 maps fail to discriminate per-key rule: seven snapshots no nonmaterial conflicts; four successors three R0 conflict keys each with zero eligible relations having both blocked and unblocked writes; unions empty/[P0=4,12=1]/[P0=5,13=1]/[13=1]; no capability gain or scan/credit saving; token49 single-write LOAD conflict cannot be rescued. Legal atomic ALLOC counterexample: two live epoch1 parents zero material + free slot2 epoch0 tick0; each ALLOC 103 writes, conflict only (2,6) PARENT 513/515; per-key union103 keys gives CHILD517/517, slot2 E1 S1 PARENT0 unfinished owner illegal; native whole-writer blocks both union empty legal; candidate Q detects invalid but returns union and clears history without rejection semantics. Candidate lacks nonternary/HOLE table rejection, stale read validation, raw credit precheck, atomic history on Q/CREDIT reject, atomic bundle rejection. Per-key idea rejected/no admission; return to context formation and bounded scanning structural bottleneck; no P0 expansion/native run.",
             "AUD-735—740: ALLOC native comparator corrected to exactly two eligible address0 relations (not all46); native history retains both deltas, candidate clears both; rejection stands, no universal impossibility. ALLOC accounting: effective reads109 per ALLOC, compare5060, base33120, fixed612, latent276, requested39068<=GRANT, Q invalid independent of credit. Scan width23 unified vs11 compat; reservation17664 vs8448 difference9216; 46 offers two groups23 each distinct read windows; dedup by writes loses activation provenance; member-specific clearing required; no cost saving without full accounting. Bounded exact factorization (per-snapshot grouping by write bundle with member read preservation, no persistent index): exact equal union/cleared/retained/history/cost on 7 reused snapshots +4 successors; formation scan/cost unchanged, GATE/AGE invalidates; engineering equivalent optimization only, no new physical combination capability, no resource saving, no native admission. Content-context formation under capacity summarized from existing fixed/continuous/widechar/token49 witnesses; no P0 expansion/native.",
             "AUD-741—746: factorization aggregate eligible47 (8+39), distinct bundles36 (7+29), fewer representatives11, checks66/66, field value-set maps equal11/11; D did not independently replay all checks. Conditional algebra lemma: identical write bundles same blocked-key intersection, dedup preserves per-key value sets/table/cost, cleared keys preserved only if committed; stale read validation before grouping; no full transition equivalence proof. Defect corrected: factorized_stage now checks credit and Q legality/status, clears only on COMMIT, exceptions/reject clear nothing; ALLOC still scans46 offers, eligible2 distinct bundles2 no reduction; group union reads197=92+3+102; member0 delta key is potential support not actual clear; actual native clears none; group union intersection equals union member intersections for eligible, inactive members cannot add delta keys, preserve member provenance, overclear claim rejected. Factorization closed as conditional lemma: no resource improvement (same39068, grouping overhead not costed), GATE/AGE invalidation not independently tested, no further engineering equivalence rounds. Content-driven context candidate CAND-CTX-FORM-1 consolidates existing context formation under capacity (fixed/US1 P9&P12 new reader, continuous P11 context, widechar external, token49 control redirect) with explicit state/formation/consumption/history/cost; no discriminating new capability beyond A; B/C/per-key/factorization obstructions recorded; no P0 expansion/native.",
+            "AUD-747—752: factorization remaining limitations recorded (prepare before raw credit precheck, no all-member stale validation, no charged-cost successor, not full transition); D748 independently summed 47/36/66/11 flags but did not rerun checks. CAND-CTX-FORM-1 classified BASELINE_CONSOLIDATION_NOT_DISTINCT_CANDIDATE (changed_transition_law=false, discriminating_witness=false, existing evidence boundaries retained). Capacity envelope from resources.py: absent bases26464/33120/39776 residual25896/19240/12584; present bases28512/37216/45920 residual23848/15144/6440; max scanned windows23/46/69; three active present average compare allowance <=6440/69=93.333 before composition; conditional budget bound only, not physical refinement/reachable overload proof. Genuinely different candidate CAND-CTX-ADDR-1 uses lexicographically smallest conflicting relation instruction word as conflict table word instead of target aligned window, same other constraints; bounded discriminating calculation on two archived conflicts: fixed table_history_trigger A table [2,1,0,0] result2 vs D selected [0,2,0,2] index0=0; continuous target12 A table [2,1,2,0] result2 vs D selected [0,2,0,1] index2=0; D rejected by both archived conflicts, A matches both; bounded calculation not impossibility proof; no relabel A/P0/native.",
             "Widechar external source changes same-call offered relations; across-call dependency replenishment unobserved, not impossible.",
             "GAP13/U10/common Phi OPEN; 9b/10 not passed; no downstream reuse or recursive accumulation proof.",
         ],
@@ -5071,7 +5191,7 @@ def main():
             "No proof of recursive accumulation, universal function criterion, downstream reuse, or future organization from endpoint products15/12; no archived future reader observed; conditional recurrence is constructed, not native/archived; archives not stitched; OCC constraints are bounded witnesses/evidence criteria, not five universal laws.",
             "Endpoint closure is pure phase-aware closure under explicitly fixed tick/cursor/tape/token conditions only; EOF/tick are external stopping conditions, not structural obstruction; empty delta is local quiescence not global absorption; widechar/gate/US1 compared separately.",
             "Local modification probes are constructed zero-delta one-step pure closure states, not archived reachable and not endogenous product formation; instruction/table dual role and structural reader/supply possibilities do not prove endogenous reachability; empty-write ALLOC never eligible; new target/value pair not generally identical to new target coordinate; COMMIT status alone not Q proof.",
-            "Prefix(2,1) invariant is conditional on unchanged physical phases and same offered relations; external input, internal GATE, or newly formed relation could break it; not global obstruction. Strengthened ABSENT closure scope excludes tick/cursor/history/credit invariance and non-ABSENT/post-TTL proof. Widechar input ROM: 4 tokens break prefix, 65/26126 do not but form new offered/productive paths; token49 accepted LOAD blocked by R0 conflict; subset interventions conditional relation-stage not native state/cost replay; accepted protocol != actual participants; matching union pair != causal contribution in general; future reader unavailable at EOF is unobserved not negative functional proof; control reader shift conditional not observed execution; not proof for other tokens/Unicode exhaustion; histories not stitched. Successor helper uses hypothetical ABSENT cost only, does not execute physical phases/successor history clearing/full next-state identity; conditional union not actual commit; patches before credit/Q acceptance; current four cases legal/within credit but helper not general full transition. Effective WRITE48 support includes delta15 via target window; P0 history not necessary for field13 write under normalized history. Local P0 research closed at bounded witness; unified organization dependency model is descriptive synthesis with executable archive mapping only, reused archive validation not blind held-out, structure comparison A/B/C; B contract removes implicit actor E augmentation but retains explicit epoch reads (epoch delta constructed not necessarily legal/reachable), compare+history include implicit E; C min-conflict alternative rejects exact inheritance on continuous witness only, no new structural solution; ABC negative controls closed; candidate CAND-CTX-CAP-1 rejected as per-key idea: legal atomic ALLOC counterexample shows illegal unfinished owner, native whole-writer blocks both union empty legal, candidate returns union/clears history on Q invalid, lacks atomic rejection/stale read/credit precheck/HOLE semantics; 11 maps not discriminated; no useful witness; rejection no universal impossibility. ALLOC eligible comparator fixed to two address0 relations; ALLOC cost39068 credit admitted Q invalid; scan width23 vs11 diff9216; duplicate groups23 each distinct reads, member-specific clearing; bounded exact factorization exact on 7+4 old regressions with no persistent index/no cost saving/GATE-AGE invalidation; engineering equivalent only no new physical capability; factorization closed as conditional lemma with credit/Q/COMMIT clearing semantics, aggregate47/36/11/66, group read197 potential support not actual clear, overclear claim rejected, no resource gain, no further engineering rounds; content context candidate CAND-CTX-FORM-1 consolidates existing context formation under capacity, no new capability beyond A; no P0 expansion/native run.",
+            "Prefix(2,1) invariant is conditional on unchanged physical phases and same offered relations; external input, internal GATE, or newly formed relation could break it; not global obstruction. Strengthened ABSENT closure scope excludes tick/cursor/history/credit invariance and non-ABSENT/post-TTL proof. Widechar input ROM: 4 tokens break prefix, 65/26126 do not but form new offered/productive paths; token49 accepted LOAD blocked by R0 conflict; subset interventions conditional relation-stage not native state/cost replay; accepted protocol != actual participants; matching union pair != causal contribution in general; future reader unavailable at EOF is unobserved not negative functional proof; control reader shift conditional not observed execution; not proof for other tokens/Unicode exhaustion; histories not stitched. Successor helper uses hypothetical ABSENT cost only, does not execute physical phases/successor history clearing/full next-state identity; conditional union not actual commit; patches before credit/Q acceptance; current four cases legal/within credit but helper not general full transition. Effective WRITE48 support includes delta15 via target window; P0 history not necessary for field13 write under normalized history. Local P0 research closed at bounded witness; unified organization dependency model is descriptive synthesis with executable archive mapping only, reused archive validation not blind held-out, structure comparison A/B/C; B contract removes implicit actor E augmentation but retains explicit epoch reads (epoch delta constructed not necessarily legal/reachable), compare+history include implicit E; C min-conflict alternative rejects exact inheritance on continuous witness only, no new structural solution; ABC negative controls closed; candidate CAND-CTX-CAP-1 rejected as per-key idea: legal atomic ALLOC counterexample shows illegal unfinished owner, native whole-writer blocks both union empty legal, candidate returns union/clears history on Q invalid, lacks atomic rejection/stale read/credit precheck/HOLE semantics; 11 maps not discriminated; no useful witness; rejection no universal impossibility. ALLOC eligible comparator fixed to two address0 relations; ALLOC cost39068 credit admitted Q invalid; scan width23 vs11 diff9216; duplicate groups23 each distinct reads, member-specific clearing; bounded exact factorization exact on 7+4 old regressions with no persistent index/no cost saving/GATE-AGE invalidation; engineering equivalent only no new physical capability; factorization closed as conditional lemma with credit/Q/COMMIT clearing semantics, aggregate47/36/11/66, group read197 potential support not actual clear, overclear claim rejected, no resource gain, no further engineering rounds, remaining limitations prepare-before-credit/no all-member stale/no charged successor not full transition; content context candidate CAND-CTX-FORM-1 classified baseline consolidation not distinct candidate, no new capability beyond A; capacity envelope conditional bound absent/present residual and avg93.333 at 3 active present not physical refinement/overload proof; genuinely different CAND-CTX-ADDR-1 relation-word table law rejected by both archived conflicts (fixed table trigger and continuous target12 D result0 vs A2), bounded calculation not impossibility; no relabel A/P0/native run.",
         ],
     }
     with open(OUT, "w", encoding="utf-8") as f:
@@ -5126,6 +5246,12 @@ def main():
         "factorization_findings": bounded_exact_factorization["findings"],
         "factorization_aggregate": bounded_exact_factorization["aggregate_regression_counts"],
         "factorization_status": bounded_exact_factorization["status"],
+        "capacity_envelope_findings": {
+            "expected_bases": capacity_envelope["expected_absent_bases_26464_33120_39776"]
+            and capacity_envelope["expected_present_bases_28512_37216_45920"],
+            "three_active_avg93_333": capacity_envelope["three_active_present_residual_6440_69_avg_93_333"],
+        },
+        "candidate_D_findings": candidate_D["findings"],
         "organization_predicate_separation": {
             k: organization_dependency["predicate_separation"][k]
             for k in ("fixed_NEW_reader_relation_requires_D9_or_D12_for_activation",

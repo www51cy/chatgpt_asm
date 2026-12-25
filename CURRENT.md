@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-25 A · Q-GAP13-5 AUD-747—752容量包络与上下文寻址候选D（零转移）。** [裁决](decisions/A_UH2_AUD747_752_CAPACITY_ENVELOPE_AND_CONTEXT_ADDRESS_CANDIDATE.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/CTX_FORM_CONSOLIDATION_AUDIT.md) · [产品使能v21](science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json) · [MAP](PROJECT_MAP.md)。接受747-752；因子化限制prepare-before-credit/no all-member stale/no charged successor/not full transition；D748聚合47/36/66/11确认；CAND-CTX-FORM-1分类baseline consolidation非独立候选；容量包络resources.py：ABSENT bases26464/33120/39776 residual25896/19240/12584，present bases28512/37216/45920 residual23848/15144/6440，max windows23/46/69，3 active present avg6440/69=93.333（条件预算界非物理过载证明）；候选CAND-CTX-ADDR-1用conflicting relation最小word作冲突表（异于A target aligned window），两归档冲突固定field10与连续field12均D结果0 vs A/归档2被拒绝，有界判别非不可能证明；不重标A/不扩P0/无原生。零转移；不新运行预算网格候选不改冻结旧入口；MAP无节点边变化；GAP13/U10/Φ OPEN，9b/10未通过。
+
+
 **2026-12-25 A · Q-GAP13-5 AUD-741—746因子化引理与上下文候选（零转移）。** [裁决](decisions/A_UH2_AUD741_746_FACTORIZATION_LEMMA_AND_CONTEXT_CANDIDATE.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/FACTORIZATION_AUDIT.md) · [产品使能v20](science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json) · [MAP](PROJECT_MAP.md)。接受741-746；聚合eligible47/bundles36/fewer11/checks66/field maps11；条件代数引理；factorized_stage修正credit/Q/status仅COMMIT清history，异常/拒绝清空；ALLOC全46扫描eligible2 bundles2无减少，group reads197=92+3+102，member0 delta key potential support非actual clear，native清none，撤回过清声明；因子化关闭CLOSED_AS_CONDITIONAL_LEMMA_NO_OPTIMIZATION_CLAIM（39068无资源收益、overhead未计费、GATE/AGE未独立测试、停止工程轮次）；候选CAND-CTX-FORM-1显式law consolidates fixed/US1/continuous/widechar/token49上下文形成，无超越A新判别见证，B/C/per-key/factorization阻碍；不扩P0/原生。零转移；不新运行预算网格候选不改冻结旧入口；MAP无节点边变化；GAP13/U10/Φ OPEN，9b/10未通过。
 
 

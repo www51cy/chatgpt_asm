@@ -24,3 +24,8 @@
 ## 三、边界
 
 - 接受AUD-741—746；全部零机器转移/只读归档/纯函数/构造快照；未新建候选或UH-3、未改冻结/旧入口/GRANT/旧证据、未申请或消耗预算、未运行原生调用/自动网格；MAP无节点或边变化；GAP-13/U10/共同Φ OPEN；9b/10未通过。
+
+
+## 后续更正（AUD-747—752，2026-12-25）
+
+- 因子化剩余限制记录（prepare-before-credit/no all-member stale/no charged successor/not full transition）；D748确认聚合47/36/66/11；CAND-CTX-FORM-1分类BASELINE_CONSOLIDATION_NOT_DISTINCT_CANDIDATE；容量包络abs/present bases/residuals与3 active avg6440/69=93.333（条件预算界）；CAND-CTX-ADDR-1 relation-word表候选在两归档冲突（fixed table trigger、continuous target12）均给0 vs A/归档2被拒绝；有界计算非不可能证明。详见 [AUD-747—752](A_UH2_AUD747_752_CAPACITY_ENVELOPE_AND_CONTEXT_ADDRESS_CANDIDATE.md)。

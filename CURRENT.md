@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-25 A · Q-GAP13-5 AUD-633—638产品使能显式检查与形成/激活极小性分离（零转移）。** [裁决](decisions/A_UH2_AUD633_638_PRODUCT_ENABLING_AND_ACTIVATION_MINIMALITY.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/PRODUCT_ENABLING_AUDIT.md) · [产品使能v2](science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json) · [MAP](PROJECT_MAP.md)。接受633-638；第二端点剩余delta空/{15}/{15}/空、cost40709/40696/40696/40709、cursor=tape3；修continuous identity false/context-only true，fixed accepted写15=2(0→2)，US1目标15 only both，wide跨拍UNKNOWN，after/before与无中间物理。激活极小性fixed支持{9,12}:空0/{9}3/{12}3/双3冗余；continuous{11}:空0/{11}3必要充分；材料形成fixed当前[0,2,0,1]self WRITE arg1、恢复field9[2,2,0,1]op8不支持、恢复field12[0,2,0,0]even child CHILD0→两改必要而激活冗余；区分形成/激活/上下文/提交。无耗尽后补依赖证据非不可能；不新运行预算网格目标；不建候选不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。
+
+
 **2026-12-25 A · Q-GAP13-5 AUD-627—632下一阶段闭合/条件耗尽与既有产品使能关系（零转移）。** [裁决](decisions/A_UH2_AUD627_632_NEXT_STAGE_EXHAUSTION_AND_PRODUCT_ENABLING.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/ODD_ARG_NEXT_STAGE_AUDIT.md) · [WRITE等价v5](science/Q-GAP13-5_UH2_CONTINUOUS/write_word_behavior_equivalence.json) · [有限闭包v7](science/Q-GAP13-5_UH2_CONTINUOUS/bounded_finite_closure.json) · [既有产品使能分析](science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json) · [MAP](PROJECT_MAP.md)。接受627-632；修helper compare_charged=raw≤GRANT且requested≤GRANT/support仅raw≤GRANT后算。四odd variants第二/第三：args1/7 delta15仅actor0同值写15=2清15余空；args3/5 delta12,15 actors1/2同值写9=0,12=1清12留15；第二次patch全306字段不变；derive第二次rows(不再closure,EOF cursor3) 剩余delta下eligible0无新material；arg7 gate[0,46,0,0]物理事件记录；word distance original[0,1,1,1]/relative initial[0,1,1,0]。既有产品使能：fixed字段9,12→新关系actor0写15；continuous字段11→delta/选中表项→冲突写12；US1两贡献联合新规则；wide外部token单拍offered0/3/2无后续依赖；E5 gate/TTL独立谱系物理源；局部耗尽后无归档产品补依赖；自然/构造分离；不预装循环/强制激活；不新运行预算网格/候选/不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。
 
 

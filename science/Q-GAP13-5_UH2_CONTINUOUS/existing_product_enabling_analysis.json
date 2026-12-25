@@ -1,9 +1,146 @@
 {
+ "activation_minimality_conditional": {
+  "continuous_call1": {
+   "all_keys": [
+    [
+     0,
+     11
+    ]
+   ],
+   "per_relation_support": [
+    [
+     [
+      0,
+      11
+     ]
+    ],
+    [
+     [
+      0,
+      11
+     ]
+    ],
+    [
+     [
+      0,
+      11
+     ]
+    ]
+   ],
+   "subset_tests": [
+    {
+     "activated_count": 0,
+     "delta_subset": []
+    },
+    {
+     "activated_count": 3,
+     "delta_subset": [
+      [
+       0,
+       11
+      ]
+     ]
+    }
+   ]
+  },
+  "continuous_finding": "All three continuous relations support {11}; empty0, {11}3 -> sole history difference necessary/sufficient under fixed context; not writer removal intervention.",
+  "fixed_call1": {
+   "all_keys": [
+    [
+     0,
+     9
+    ],
+    [
+     0,
+     12
+    ]
+   ],
+   "per_relation_support": [
+    [
+     [
+      0,
+      9
+     ],
+     [
+      0,
+      12
+     ]
+    ],
+    [
+     [
+      0,
+      9
+     ],
+     [
+      0,
+      12
+     ]
+    ],
+    [
+     [
+      0,
+      9
+     ],
+     [
+      0,
+      12
+     ]
+    ]
+   ],
+   "subset_tests": [
+    {
+     "activated_count": 0,
+     "delta_subset": []
+    },
+    {
+     "activated_count": 3,
+     "delta_subset": [
+      [
+       0,
+       9
+      ]
+     ]
+    },
+    {
+     "activated_count": 3,
+     "delta_subset": [
+      [
+       0,
+       12
+      ]
+     ]
+    },
+    {
+     "activated_count": 3,
+     "delta_subset": [
+      [
+       0,
+       9
+      ],
+      [
+       0,
+       12
+      ]
+     ]
+    }
+   ]
+  },
+  "fixed_finding": "All three fixed relations support {9,12}; empty delta activates0; either {9} or {12} or both activates3 with current material fixed -> activation support redundant relative to its two history products in this context. History normalization math, not product removal/writer intervention."
+ },
  "boundaries": [
   "Zero machine transitions; read-only archives; no new budget/grid/natural run.",
   "Constructed variants separated from actual archived evidence.",
   "No proof of recursive accumulation or general functional identity."
  ],
+ "causal_dependency_model_synthesis": {
+  "predicates": {
+   "activation": "eligible relations under delta subset; fixed support redundant, continuous sole key necessary/sufficient in fixed context",
+   "committed_effect": "actual accepted relation committed changed field15=2 fixed / field12=2 continuous; US1 both contributions target15 0->2",
+   "formation": "exact relation word/kind/target requires both material changes; restoring either loses exact self WRITE",
+   "selected_context_output": "continuous conflict selected table entry field11 yields result2 and changed write12=2"
+  },
+  "separate_interventions": "Material restore interventions (decode math only) differ from writer-removal/delta-subset activation math and committed-output evidence; no single intervention conflates them."
+ },
  "conclusions": [
   "Actual fixed chain: call0 content products fields9,12 enable a different productive relation actor0 addr0 and new write field15=2.",
   "Actual continuous chain: call0 product field11 replenishes an effective dependency and supplies selected context table entry enabling conflict output2/write field12=2.",
@@ -13,6 +150,7 @@
   "GAP13/U10/common Phi OPEN; 9b/10 not passed."
  ],
  "continuous_enabling": {
+  "accepted_count_call1": 3,
   "call0_changed_products": [
    {
     "field": [
@@ -60,10 +198,23 @@
     2
    ]
   ],
-  "enables_different_productive_relation": true,
-  "note": "call0 product field11=2 becomes call1 delta key and selected context table entry, enabling conflict output2 and write field12=2; it supplies context rather than a new edge identity.",
+  "changed_committed_writes_call1": [
+   {
+    "field": [
+     0,
+     12
+    ],
+    "pre": 0,
+    "value": 2
+   }
+  ],
+  "changes_eligibility_or_context_only": true,
+  "enables_different_productive_relation_identity": false,
+  "enables_different_productive_relation_if_output_context_effect": true,
+  "note": "call0 product field11=2 becomes call1 delta key and selected context table entry, enabling conflict output2 and changed write field12=2; offered edge identities same across calls, so this is eligibility/context change, not a different relation identity. enables_different_productive_relation identity claim corrected false; context effect true.",
   "product_supplies_selected_context_entry": true,
   "replenishes_effective_dependency": true,
+  "same_offered_edge_identities_across_calls": true,
   "trajectory": "actual archived UH2 continuous8 S_endogenous_cond_chain call0->call1"
  },
  "evidence_separation": {
@@ -73,6 +224,17 @@
   "natural_evidence": "None: all archived runs are constructed finite seeds/experiments; no original blank natural machinery generation in this analysis."
  },
  "fixed_enabling": {
+  "accepted_actor0_addr0_exists": true,
+  "accepted_actor0_addr0_writes": [
+   [
+    [
+     0,
+     15
+    ],
+    2
+   ]
+  ],
+  "after_equals_before": true,
   "call0_changed_products": [
    {
     "field": [
@@ -187,6 +349,16 @@
    ]
   },
   "enables_different_productive_relation": true,
+  "new_output_changed_field15": {
+   "changed": true,
+   "committed": 2,
+   "field": [
+    0,
+    15
+   ],
+   "pre": 0
+  },
+  "no_input_gate_age_between": true,
   "note": "call0 products fields9,12 become call1 history delta keys and are read by new offered relation actor0 addr0, which commits field15=2.",
   "replenishes_effective_dependency": true,
   "trajectory": "actual archived UH2 fixed8 S_uh2_rule_chain call0->call1"
@@ -197,7 +369,53 @@
   "no_global_absorption_or_functional_loss": true,
   "same_value_writes": "Can be functionally relevant via history clear; not proof of productive reuse."
  },
- "schema": "u1r-uh2-existing-product-enabling-analysis-v1",
+ "material_formation_separation": {
+  "both_material_changes_needed_for_exact_self_WRITE_arg1": true,
+  "child_unavailable_for_even_restore": true,
+  "decode_after": {
+   "arg": 1,
+   "arg_parity": 1,
+   "child_required": false,
+   "kind": "WRITE",
+   "op": 2
+  },
+  "fixed_word_after": [
+   0,
+   2,
+   0,
+   1
+  ],
+  "note": "Fixed material formation requires both field9 and12 changes for exact self WRITE arg1 (restore field9 -> op8 unsupported; restore field12 -> even child WRITE, CHILD=0 child-unavailable); activation support is redundant (either delta key suffices). Separate material formation/activation/selected context/committed effect.",
+  "restore_field12_only": {
+   "decode": {
+    "arg": 0,
+    "arg_parity": 0,
+    "child_required": true,
+    "kind": "WRITE",
+    "op": 2
+   },
+   "word": [
+    0,
+    2,
+    0,
+    0
+   ]
+  },
+  "restore_field9_only": {
+   "decode": {
+    "arg": 1,
+    "kind": "UNSUPPORTED",
+    "op": 8
+   },
+   "word": [
+    2,
+    2,
+    0,
+    1
+   ]
+  }
+ },
+ "schema": "u1r-uh2-existing-product-enabling-analysis-v2-aud633-637",
  "sources": {
   "continuous8": {
    "path": "artifacts/U1_R_UNIFIED/unified_history_v2/continuous_validation_8_result.json",
@@ -221,6 +439,7 @@
   }
  },
  "us1_joint_enabling": {
+  "both_call1_target_change_0_15_0_to_2": true,
   "enables_different_productive_relation_joint": true,
   "events": {
    "S_recombine_both": {
@@ -318,7 +537,9 @@
     "call1_relation_changes": []
    }
   },
-  "note": "Both contributions form new WRITE rule and write15=2; onlyB/onlyC form no new offered relation; joint enabling, no single-contributor path.",
+  "note": "Both contributions form new WRITE rule and target change [0,15] 0->2; onlyB/onlyC relation_changes empty; joint enabling, no single-contributor path.",
+  "onlyB_changes": [],
+  "onlyC_changes": [],
   "single_contribution_enough": false,
   "trajectory": "actual archived US1 recombine_both/onlyB/onlyC"
  },
@@ -345,8 +566,8 @@
    }
   },
   "external_physical_source": true,
-  "note": "External token changes content and offered relations in same call; no subsequent same-event call archived; externally sourced, not internally produced product.",
-  "replenishes_dependency_across_calls": false,
+  "note": "External token changes content and offered relations in same call; no subsequent same-event call archived; externally sourced, not internally produced product. Across-call replenishment is unobserved, not false/impossible.",
+  "replenishes_dependency_across_calls": "UNKNOWN/NOT_OBSERVED (no subsequent same-event call archived; absence not impossibility)",
   "trajectory": "actual archived UH2 widechar6 single-call external token events"
  },
  "zero_machine_transitions": true

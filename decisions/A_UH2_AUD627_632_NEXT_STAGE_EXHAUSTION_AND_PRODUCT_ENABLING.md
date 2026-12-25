@@ -31,3 +31,9 @@
 
 - 接受AUD-627—632；完成费用/support修正、第二阶段闭合/条件耗尽/物理事件账本与既有产品使能分析；停止odd/even普查；不建UH-3/新候选源码、不申请或消耗预算、不重跑、不改冻结/旧入口/GRANT/旧证据；GAP-13/U10/共同Φ OPEN；MAP无节点边变化，9b/10未通过。
 - 下一步（零转移）：可围绕既有产品使能（fixed新关系/continuous上下文/US1联合）与局部耗尽差异，构造跨阶段生产性复用条件/有界障碍；宽输入/gate生命周期仅允许物理源、不预装重复；不自动运行/网格/目标；任何实际候选/实验须新预注册+独立D准入+用户明确授权。
+
+
+## 更正（AUD-633—638，2026-12-25）
+
+- continuous身份enables false/context-only true；fixed accepted写15=2变0→2；US1目标15；wide跨拍UNKNOWN。
+- 条件激活极小性：fixed支持{9,12}冗余(空0/单3/双3)；continuous{11}必要充分；材料形成两改必要（恢复9 op8/恢复12 even child CHILD0）；四层分离。详见 [AUD-633—638](A_UH2_AUD633_638_PRODUCT_ENABLING_AND_ACTIVATION_MINIMALITY.md)。

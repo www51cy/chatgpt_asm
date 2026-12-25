@@ -43,3 +43,8 @@
 - 接受AUD-645—650；完成模型语义修正、模块源绑定、完整rows/identities归档比对、条件递推和既有链对比；全部为零转移只读归档/纯函数派生。
 - 未新建候选或UH-3、未改冻结/旧入口/GRANT/旧证据、未申请或消耗预算、未运行原生调用或自动网格；MAP无节点或边变化；GAP-13/U10/共同Φ OPEN；9b/10未通过。
 - 下一步（零转移）：可继续利用既有纯关系阶段与归档链，对比fixed/US1新读者形成条件与连续上下文补依赖条件，区分为何形成新读/供给路径与仅固定点收敛；不机械重复六例、不建重复通用转移模型、不把条件递推变为预装循环；任何新候选/实验须新预注册+独立D准入+用户明确授权。
+
+
+## 重要更正（AUD-651—656，2026-12-25）
+
+- 本裁决中“累积费用超过单一GRANT → stage2需要额外信用/充足信用假设”的解释**错误**。原生`unified_history_v2.py`每拍比较raw_total/requested与GRANT并存`GRANT-charged`，不扣先前剩余信用；归档call0/call1剩余12539/12531且call1 charged40717>12539仍提交。stage2 requested40717<=GRANT，准入会通过；归档stage1之后缺的是新授权调用（planned_steps2耗尽，cursor2/tape3非EOF），不是信用。详见 [AUD-651—656](A_UH2_AUD651_656_CREDIT_RULE_READER_SUPPLY_SEPARATION_AND_ORGANIZATION.md)。

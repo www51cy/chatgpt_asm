@@ -22,6 +22,7 @@ FILES = {
     "us1_14": "artifacts/U1_R_UNIFIED/unified_substrate_v1/validation_14_result.json",
     "e5_readme": "artifacts/E5/raw/gate_ttl/README.md",
     "continuous_prereg": "artifacts/U1_R_UNIFIED/unified_history_v2/continuous_prereg.json",
+    "native_uh2_source": "bases/U1-R/src/u1r/unified_history_v2.py",
 }
 M, BORN, C, GRANT = 9, 101, 3, 53248
 E, S, CHILD = 0, 1, 7
@@ -73,6 +74,10 @@ def main():
     wide = json.loads((ROOT / FILES["widechar6"]).read_text(encoding="utf-8"))
     us1 = json.loads((ROOT / FILES["us1_14"]).read_text(encoding="utf-8"))
     cont_prereg = json.loads((ROOT / FILES["continuous_prereg"]).read_text(encoding="utf-8"))
+    native_credit_source_text = (ROOT / FILES["native_uh2_source"]).read_text(encoding="utf-8")
+    native_credit_source_lines = [ln.strip() for ln in native_credit_source_text.splitlines()
+                                  if ("raw_total > GRANT" in ln or "requested > GRANT" in ln
+                                      or "GRANT - charged" in ln)]
 
     def r_attr(r, name):
         return getattr(r, name) if hasattr(r, name) else r[name]
@@ -290,6 +295,8 @@ def main():
             "composition_cost_requested": int(comp_cost),
             "composition_cost_charged": int(comp_charged),
             "raw_cost": int(raw), "requested_cost": int(requested), "charged_cost": int(charged),
+            "successor_credit": int(GRANT - charged),
+            "credit_admission_rule": "raw/requested compared with GRANT per tick; successor credit = GRANT - charged; prior remaining credit not used",
             "compare_charged": bool(compare_charged),
             "credit_raw_ok": bool(raw <= GRANT), "credit_requested_ok": bool(requested <= GRANT),
             "status": status, "blocked_keys": blocked,
@@ -811,7 +818,7 @@ def main():
             "held_fixed": "all other current/history fields, unified profile, tick=1, token=1114112 ABSENT, active/occupied slots, offered write maps, GRANT=53248",
             "pure_functions": ["u1r.relations.derive", "u1r.resources.work_cost", "u1r.state.patch", "u1r.state.legal", "u1r.combination_v1._latent_history"],
             "no_machine_transition": True,
-            "conditional_on_legal_relation_stage_and_sufficient_credit": True,
+            "conditional_on_legal_relation_stage_and_per_tick_credit_admission": True,
         },
         "cases": conditional_cases,
         "actual_archived_case_v2_d1": {
@@ -872,11 +879,33 @@ def main():
 
     ref_struct = tuple(sorted(c1_stage["structural_identities"]))
 
+    def relation_reader_locus(r):
+        return (int(r["actor"]), int(r["address"]), r["kind"], tuple(int(x) for x in r["word"]),
+                tuple(tuple(int(x) for x in k[0]) for k in r["reads"]))
+
+    def model_reader_loci_set(model):
+        return {relation_reader_locus(r) for r in model["derived_relations"]}
+
+    def model_supply_targets_set(model):
+        return {(int(w[0][0]), int(w[0][1])) for r in model["derived_relations"] for w in r["writes"]}
+
+    def model_supply_values_map(model):
+        out = {}
+        for r in model["derived_relations"]:
+            loc = relation_reader_locus(r)
+            for w in r["writes"]:
+                out.setdefault((loc, int(w[0][0]), int(w[0][1])), set()).add(int(w[1]))
+        return out
+
     def stage_summary(model, stage_no, cum_req_before, cum_chg_before):
         req = int(model["requested_cost"])
         chg = int(model["charged_cost"])
         cum_req = int(cum_req_before + req)
         cum_chg = int(cum_chg_before + chg)
+        loci = sorted(model_reader_loci_set(model))
+        targets = sorted(model_supply_targets_set(model))
+        writes = sorted({(int(r["actor"]), int(r["address"]), int(w[0][0]), int(w[0][1]), int(w[1]))
+                         for r in model["derived_relations"] for w in r["writes"]})
         return {
             "stage": stage_no,
             "delta_keys": model["delta_keys"],
@@ -894,6 +923,10 @@ def main():
             "history_after_fields_11_12": [int(model["_history_after"][0][11]), int(model["_history_after"][0][12])],
             "post_stage_delta_keys": delta_between_rows(model["_history_after"], model["_rows_out"]),
             "offered_structural_identities_same_as_stage1": tuple(sorted(model["structural_identities"])) == ref_struct,
+            "derived_reader_loci": [[a, b, kind, list(word), [list(k) for k in reads]]
+                                    for a, b, kind, word, reads in loci],
+            "derived_supply_targets": [list(t) for t in targets],
+            "derived_supply_writes": [[a, b, j, k, val] for a, b, j, k, val in writes],
             "status": model["status"],
             "credit_raw_ok": bool(model["credit_raw_ok"]),
             "credit_requested_ok": bool(model["credit_requested_ok"]),
@@ -903,9 +936,10 @@ def main():
             "requested_cost": req,
             "charged_cost": chg,
             "compare_charged": bool(model["compare_charged"]),
-            "cumulative_requested_cost": cum_req,
-            "cumulative_charged_cost": cum_chg,
-            "cumulative_within_single_GRANT": bool(cum_req <= GRANT),
+            "successor_credit_after_stage": int(GRANT - chg),
+            "per_tick_requested_within_GRANT": bool(req <= GRANT),
+            "cumulative_requested_arithmetic_sum_not_credit_limit": cum_req,
+            "cumulative_charged_arithmetic_sum_not_credit_limit": cum_chg,
         }
 
     recurrence_cases = []
@@ -929,13 +963,17 @@ def main():
                                   c1["profile"], label=f"recurrence_v{v}_d1_stage2")
         s2 = stage_summary(m2, 2, s1["requested_cost"], s1["charged_cost"])
         stages = [s1, s2]
+        stage_models = [m1, m2]
         final_m = m2
         final_s = s2
         if s2["post_stage_delta_keys"]:
             m3 = relation_stage_model(m2["_rows_out"], m2["_history_after"], c1["tick"], c1["token"],
                                       c1["profile"], label=f"recurrence_v{v}_d1_stage3")
-            s3 = stage_summary(m3, 3, s2["cumulative_requested_cost"], s2["cumulative_charged_cost"])
+            s3 = stage_summary(m3, 3,
+                               s2["cumulative_requested_arithmetic_sum_not_credit_limit"],
+                               s2["cumulative_charged_arithmetic_sum_not_credit_limit"])
             stages.append(s3)
+            stage_models.append(m3)
             final_m = m3
             final_s = s3
         stage2_field12_changes = [w for w in s2["changed_writes"] if w["field"] == [0, 12]]
@@ -944,7 +982,24 @@ def main():
         stage3_same_value = (len(stages) == 3 and not bool(stages[2]["changed_writes"])
                              and stages[2]["post_stage_delta_keys"] == [])
         all_struct_same = all(st["offered_structural_identities_same_as_stage1"] for st in stages)
-        derived_targets_all = sorted({tuple(w[0]) for r in m1["derived_relations"] for w in r["writes"]})
+        loci_sets = [model_reader_loci_set(sm) for sm in stage_models]
+        target_sets = [model_supply_targets_set(sm) for sm in stage_models]
+        value_maps = [model_supply_values_map(sm) for sm in stage_models]
+        new_loci = set().union(*loci_sets) - loci_sets[0]
+        new_targets = set().union(*target_sets) - target_sets[0]
+        changed_supply_values = []
+        for idx, vm in enumerate(value_maps[1:], start=2):
+            for key, vals in vm.items():
+                if key in value_maps[0] and vals != value_maps[0][key]:
+                    changed_supply_values.append({
+                        "stage": idx,
+                        "reader_locus": [key[0][0], key[0][1], key[0][2], list(key[0][3]),
+                                         [list(k) for k in key[0][4]]],
+                        "target": [key[1], key[2]],
+                        "stage_values": sorted(vals),
+                        "stage1_values": sorted(value_maps[0][key]),
+                    })
+        derived_targets_all = sorted({tuple(t) for ss in target_sets for t in ss})
         case_rec = {
             "v": v, "d": 1,
             "stage_count": len(stages),
@@ -963,16 +1018,24 @@ def main():
                 s2["table_lookup"] and s2["table_lookup"]["table_index"] == 2
                 and s2["table_lookup"]["result"] == 2),
             "offered_structural_identities_same_all_stages": bool(all_struct_same),
-            "derived_offered_write_targets_all_stages": derived_targets_all,
-            "new_reader_or_new_supply_target_formed": False,
+            "derived_offered_write_targets_all_stages": [list(t) for t in derived_targets_all],
+            "new_reader_loci_formed": bool(new_loci),
+            "new_supply_targets_formed": bool(new_targets),
+            "supply_values_changed_on_existing_locus_target": bool(changed_supply_values),
+            "changed_supply_values_on_existing_locus_target": changed_supply_values,
+            "new_reader_or_new_supply_target_formed": bool(new_loci or new_targets),
+            "new_reader_loci_count": len(new_loci),
+            "new_supply_targets_count": len(new_targets),
             "note": (
-                "Conditional repeated relation stage under unchanged physical phases, same native offered "
-                "structure and sufficient credit assumption; each stage model is revalidated on post-stage "
-                "rows/history. Not an archived native call or recursive accumulation."
+                "Conditional repeated relation stage under unchanged physical phases and same native offered "
+                "structure; each stage passes per-tick raw/requested GRANT admission (successor credit=GRANT-charged), "
+                "not prior-credit limited; each stage model is revalidated on post-stage rows/history. Continuation "
+                "beyond archived endpoint requires a new authorized physical/native call. Not an archived native "
+                "call or recursive accumulation."
             ),
         }
         recurrence_cases.append(case_rec)
-        recurrence_internal[v] = {"stages": stages, "final_model": final_m}
+        recurrence_internal[v] = {"stages": stages, "stage_models": stage_models, "final_model": final_m}
 
     # Actual archived endpoint and physical-phase boundary comparison for continuous call1 (v=2,d=1 stage1)
     c1_image_base = c1.get("image", {}).get("world", {}).get("base", {})
@@ -987,6 +1050,11 @@ def main():
     actual_credit_after = int(c1_image_base.get("credit", -1))
     v2_stage1 = next(c for c in conditional_cases if c["v"] == 2 and c["d"] == 1)
     stage2_for_v2 = recurrence_internal[2]["stages"][1]
+    cont_calls_archive = as_list(cont["events"]["S_endogenous_cond_chain"]["candidate"])
+    c0_image_base = c0.get("image", {}).get("world", {}).get("base", {})
+    c0_credit_after = int(c0_image_base.get("credit", -1))
+    c0_charged = int(c0.get("charged_cost", -1))
+    c1_charged = int(c1.get("charged_cost", -1))
     actual_boundary = {
         "event": "S_endogenous_cond_chain",
         "archived_candidate_calls": archived_calls,
@@ -996,6 +1064,12 @@ def main():
         "cursor_after_archive": c1_image_base.get("cursor"),
         "tick_after_archive": c1_image_base.get("tick"),
         "credit_after_archive": actual_credit_after,
+        "call0_charged_cost": c0_charged,
+        "call0_remaining_credit": c0_credit_after,
+        "call1_charged_cost": c1_charged,
+        "call1_committed_despite_charged_gt_call0_remaining_credit": bool(
+            c1_charged > c0_credit_after and c1.get("status") == "COMMIT"),
+        "credit_rule": "per-tick raw_total/requested compared with GRANT; successor stores GRANT-charged; prior remaining credit is not an admission bound",
         "archive_after_rows_fields_11_12": arch_rows11_12,
         "archive_history_after_fields_11_12": arch_hist11_12,
         "archive_post_step_delta_keys": arch_post_delta,
@@ -1005,26 +1079,77 @@ def main():
             and c1["history_after"] == [list(r) for r in conditional_models[(2, 1)]["_history_after"]]
             and arch_post_delta == stage2_for_v2["delta_keys"]),
         "conditional_stage2_raw_cost": stage2_for_v2["raw_cost"],
-        "archive_credit_sufficient_for_stage2": bool(actual_credit_after >= stage2_for_v2["raw_cost"]),
+        "conditional_stage2_requested_cost": stage2_for_v2["requested_cost"],
+        "stage2_per_tick_credit_admission_would_pass": bool(stage2_for_v2["requested_cost"] <= GRANT),
+        "authorization_exhausted": True,
+        "physical_eof": bool(int(c1_image_base.get("cursor", 0)) >= len(cont_seed.get("tape", []))),
+        "credit_exhausted": False,
         "conditional_stage2_requires": (
-            "sufficient additional credit beyond archived credit and a new physical/native call past the "
-            "planned_steps boundary; not archived and not authorized"
+            "a new authorized physical/native call past planned_steps=2; per-tick credit admission would pass "
+            "(requested 40717 <= GRANT 53248); authorization exhausted, not physical EOF or credit exhaustion; "
+            "physical phases may differ; no third call authorized"
         ),
         "no_input_gate_age_archived": bool(
             not as_list(c1.get("input_changes")) and not as_list(c1.get("gate"))
             and not as_list(c1.get("age_releases"))),
         "conditional_recurrence_holds_physical_phases_unchanged": True,
     }
+    credit_rule_correction = {
+        "native_source": FILES["native_uh2_source"],
+        "native_source_sha256": sha(ROOT / FILES["native_uh2_source"]),
+        "native_source_matching_lines": native_credit_source_lines,
+        "source_checks": {
+            "raw_total_compared_to_GRANT": any("raw_total > GRANT" in ln for ln in native_credit_source_lines),
+            "requested_compared_to_GRANT": any("requested > GRANT" in ln for ln in native_credit_source_lines),
+            "successor_stores_GRANT_minus_charged": any("GRANT - charged" in ln for ln in native_credit_source_lines),
+        },
+        "rule": "per-tick raw_total/requested compared with GRANT; successor stores GRANT-charged; prior remaining credit is not an admission bound",
+        "archive_evidence": {
+            "call0_charged": c0_charged, "call0_remaining_credit": c0_credit_after,
+            "call1_charged": c1_charged, "call1_remaining_credit": actual_credit_after,
+            "call1_committed_despite_charged_exceeding_call0_remaining": bool(
+                c1_charged > c0_credit_after and c1.get("status") == "COMMIT"),
+        },
+        "stage2_admission": {
+            "raw": stage2_for_v2["raw_cost"], "requested": stage2_for_v2["requested_cost"],
+            "GRANT": GRANT, "requested_le_GRANT": bool(stage2_for_v2["requested_cost"] <= GRANT),
+        },
+        "previous_a_interpretation": "INCORRECT: cumulative requested sum compared to single GRANT was treated as a multi-tick physical credit limit; corrected; no extra credit requirement is established for stage2",
+    }
 
     # Compare with other existing archived productive chains (actual archived data only).
-    def rel_key_dict(r):
-        # Structural reader identity: actor/address/kind/word/read keys/writes;
-        # read values are context and deliberately excluded here.
-        return (r["actor"], r["address"], r["kind"], tuple(r["word"]),
-                tuple(tuple(k) for k, _ in r["reads"]),
-                tuple((tuple(k), int(v)) for k, v in r["writes"]))
+    def reader_locus_of(r):
+        return (int(r["actor"]), int(r["address"]), r["kind"], tuple(int(x) for x in r["word"]),
+                tuple(tuple(int(x) for x in k) for k, _ in r["reads"]))
 
-    def chain_summary(label, calls):
+    def locus_json(loc):
+        return {"actor": loc[0], "address": loc[1], "kind": loc[2],
+                "word": list(loc[3]), "read_coordinates": [list(k) for k in loc[4]]}
+
+    def supply_targets_of(rels):
+        return {(int(w[0][0]), int(w[0][1])) for r in rels for w in r["writes"]}
+
+    def supply_value_map_rels(rels):
+        out = {}
+        for r in rels:
+            loc = reader_locus_of(r)
+            for w in r["writes"]:
+                out.setdefault((loc, int(w[0][0]), int(w[0][1])), set()).add(int(w[1]))
+        return out
+
+    def activation_state(call):
+        if "activation" not in call or call.get("activation") is None:
+            return None
+        out = []
+        for a in as_list(call.get("activation")):
+            keys = []
+            for item in as_list(a[2]):
+                if isinstance(item, list) and len(item) == 3 and isinstance(item[0], list):
+                    keys.append((tuple(int(x) for x in item[0]), int(item[1]), int(item[2])))
+            out.append((int(a[0]), int(a[1]), tuple(keys), bool(a[3])))
+        return sorted(out)
+
+    def chain_summary(label, calls, source_path):
         calls = as_list(calls)
         if len(calls) < 2:
             return {"label": label, "calls": len(calls), "multi_call": False}
@@ -1033,59 +1158,202 @@ def main():
         offer1 = [normalize_archive_rel(r) for r in as_list(c1c.get("offered"))]
         acc0 = [normalize_archive_rel(r) for r in as_list(c0c.get("accepted"))]
         acc1 = [normalize_archive_rel(r) for r in as_list(c1c.get("accepted"))]
-        k_offer0 = {rel_key_dict(r) for r in offer0}
-        k_acc0 = {rel_key_dict(r) for r in acc0}
-        new_offer = [r for r in offer1 if rel_key_dict(r) not in k_offer0]
-        new_acc = [r for r in acc1 if rel_key_dict(r) not in k_acc0]
-        def targets(rels):
-            return sorted({(w[0][0], w[0][1]) for r in rels for w in r["writes"]})
-        off_t0, off_t1 = targets(offer0), targets(offer1)
-        acc_t0, acc_t1 = targets(acc0), targets(acc1)
-        new_off_t = sorted(set(off_t1) - set(off_t0))
-        new_acc_t = sorted(set(acc_t1) - set(acc_t0))
+        loci0 = {reader_locus_of(r) for r in offer0}
+        loci1 = {reader_locus_of(r) for r in offer1}
+        acc_loci0 = {reader_locus_of(r) for r in acc0}
+        acc_loci1 = {reader_locus_of(r) for r in acc1}
+        new_loci = loci1 - loci0
+        new_acc_loci = acc_loci1 - acc_loci0
+        targets0, targets1 = supply_targets_of(offer0), supply_targets_of(offer1)
+        acc_t0, acc_t1 = supply_targets_of(acc0), supply_targets_of(acc1)
+        new_off_t = sorted(targets1 - targets0)
+        new_acc_t = sorted(acc_t1 - acc_t0)
+        value_map0 = supply_value_map_rels(offer0)
+        value_map1 = supply_value_map_rels(offer1)
+        changed_values = []
+        for key in sorted(set(value_map0) & set(value_map1)):
+            if value_map0[key] != value_map1[key]:
+                changed_values.append({
+                    "reader_locus": locus_json(key[0]), "target": [key[1], key[2]],
+                    "call0_values": sorted(value_map0[key]), "call1_values": sorted(value_map1[key]),
+                })
+        act0 = activation_state(c0c); act1 = activation_state(c1c)
+        activation_changed = (act0 != act1) if (act0 is not None and act1 is not None) else (len(acc0) != len(acc1))
         rel_changes = as_list(c1c.get("relation_changes"))
-        has_new_offer = bool(new_offer)
-        has_new_offered_target = bool(new_off_t)
-        if has_new_offer and has_new_offered_target:
-            classification = "new_structural_reader_and_new_offered_supply_target"
-        elif has_new_offer:
-            classification = "new_structural_reader_existing_offered_targets"
-        elif has_new_offered_target:
-            classification = "existing_reader_new_offered_supply_target"
+        if new_loci and new_off_t:
+            classification = "new_reader_locus_and_new_offered_supply_target"
+        elif new_loci:
+            classification = "new_reader_locus_existing_offered_targets"
+        elif new_off_t:
+            classification = "existing_reader_locus_new_offered_supply_target"
+        elif changed_values:
+            classification = "existing_reader_locus_target_changed_supply_value"
+        elif activation_changed:
+            classification = "activation_or_context_change_no_new_reader_target_or_value"
         elif rel_changes:
-            classification = "context_or_eligibility_change_no_new_reader_or_new_offered_target"
+            classification = "existing_output_change_no_new_reader_target_value_or_activation_change"
         else:
-            classification = "no_new_reader_or_new_offered_target_and_no_new_material_change"
+            classification = "no_new_reader_target_value_or_activation_change"
         return {
             "label": label,
             "calls": len(calls),
             "offered_count_call0": len(offer0), "offered_count_call1": len(offer1),
             "accepted_count_call0": len(acc0), "accepted_count_call1": len(acc1),
-            "new_offered_structural_relations": new_offer,
-            "new_accepted_structural_relations": new_acc,
-            "new_offered_write_targets": [list(t) for t in new_off_t],
-            "new_accepted_write_targets": [list(t) for t in new_acc_t],
+            "new_offered_reader_loci": [locus_json(l) for l in sorted(new_loci)],
+            "new_accepted_reader_loci": [locus_json(l) for l in sorted(new_acc_loci)],
+            "new_offered_supply_targets": [list(t) for t in new_off_t],
+            "new_accepted_supply_targets": [list(t) for t in new_acc_t],
+            "changed_offered_supply_values_on_existing_locus_target": changed_values,
+            "activation_changed": bool(activation_changed),
+            "activation_state_call0": act0,
+            "activation_state_call1": act1,
             "call1_relation_changes": rel_changes,
             "has_new_material_change": bool(rel_changes),
-            "product_forms_new_structural_reader": has_new_offer,
-            "product_forms_new_offered_supply_target": has_new_offered_target,
+            "product_forms_new_reader_locus": bool(new_loci),
+            "product_forms_new_offered_supply_target": bool(new_off_t),
+            "product_changes_supply_value_on_existing_locus_target": bool(changed_values),
             "new_accepted_target_was_already_offered": bool(set(new_acc_t) - set(new_off_t)),
+            "causal_provenance": {
+                "evidence_class": "actual_archived_constructed_seed_chain",
+                "archive": source_path, "event": label, "calls": len(calls),
+            },
             "classification": classification,
         }
 
     existing_chains = {
         "fixed8_S_uh2_rule_chain": chain_summary(
-            "fixed8_S_uh2_rule_chain", fixed["events"]["S_uh2_rule_chain"]["candidate"]),
+            "fixed8_S_uh2_rule_chain", fixed["events"]["S_uh2_rule_chain"]["candidate"], FILES["fixed8"]),
         "continuous8_S_endogenous_cond_chain": chain_summary(
-            "continuous8_S_endogenous_cond_chain", cont["events"]["S_endogenous_cond_chain"]["candidate"]),
+            "continuous8_S_endogenous_cond_chain", cont["events"]["S_endogenous_cond_chain"]["candidate"], FILES["continuous8"]),
         "continuous8_S_endogenous_no_table_write": chain_summary(
-            "continuous8_S_endogenous_no_table_write", cont["events"]["S_endogenous_no_table_write"]["candidate"]),
+            "continuous8_S_endogenous_no_table_write", cont["events"]["S_endogenous_no_table_write"]["candidate"], FILES["continuous8"]),
         "us1_14_S_recombine_both": chain_summary(
-            "us1_14_S_recombine_both", us1["events"]["S_recombine_both"]["candidate"]),
+            "us1_14_S_recombine_both", us1["events"]["S_recombine_both"]["candidate"], FILES["us1_14"]),
         "us1_14_S_recombine_onlyB": chain_summary(
-            "us1_14_S_recombine_onlyB", us1["events"]["S_recombine_onlyB"]["candidate"]),
+            "us1_14_S_recombine_onlyB", us1["events"]["S_recombine_onlyB"]["candidate"], FILES["us1_14"]),
         "us1_14_S_recombine_onlyC": chain_summary(
-            "us1_14_S_recombine_onlyC", us1["events"]["S_recombine_onlyC"]["candidate"]),
+            "us1_14_S_recombine_onlyC", us1["events"]["S_recombine_onlyC"]["candidate"], FILES["us1_14"]),
+    }
+
+    # Organization-to-organization causal dependency using actual archived chains (AUD-655).
+    def word_at_addr0_window(call):
+        pre = call.get("pre_rel")
+        if pre is None:
+            return None
+        return [int(x) for x in pre[0][9:13]]
+
+    def org_dependency_summary(label, calls, source_path):
+        calls = as_list(calls)
+        c0c, c1c = calls[0], calls[1]
+        offer0 = [normalize_archive_rel(r) for r in as_list(c0c.get("offered"))]
+        offer1 = [normalize_archive_rel(r) for r in as_list(c1c.get("offered"))]
+        loci0 = {reader_locus_of(r) for r in offer0}
+        loci1 = {reader_locus_of(r) for r in offer1}
+        targets0, targets1 = supply_targets_of(offer0), supply_targets_of(offer1)
+        new_loci = loci1 - loci0
+        new_targets = sorted(targets1 - targets0)
+        vm0, vm1 = supply_value_map_rels(offer0), supply_value_map_rels(offer1)
+        changed_vals = []
+        for key in sorted(set(vm0) & set(vm1)):
+            if vm0[key] != vm1[key]:
+                changed_vals.append({"reader_locus": locus_json(key[0]), "target": [key[1], key[2]],
+                                     "call0_values": sorted(vm0[key]), "call1_values": sorted(vm1[key])})
+        products = [{"field": list(map(int, ch[0])), "old": int(ch[1]), "new": int(ch[2])}
+                    for ch in as_list(c0c.get("relation_changes"))]
+        product_fields = {tuple(p["field"]) for p in products}
+        word0, word1 = word_at_addr0_window(c0c), word_at_addr0_window(c1c)
+        dec0 = decode_word(word0) if word0 else None
+        dec1 = decode_word(word1) if word1 else None
+        word_window_fields = {(0, 9), (0, 10), (0, 11), (0, 12)}
+        word_product_overlap = sorted(product_fields & word_window_fields)
+        new_locus_details = []
+        for loc in sorted(new_loci):
+            rels = [r for r in offer1 if reader_locus_of(r) == loc]
+            read_coords = []
+            for r in rels:
+                read_coords.extend(tuple(map(int, k[0])) for k in r["reads"])
+            new_locus_details.append({
+                "reader_locus": locus_json(loc),
+                "rel_words": [r["word"] for r in rels],
+                "read_coordinates_overlap_products": sorted(
+                    product_fields & {tuple(k) for k in read_coords}),
+                "write_targets": sorted({(w[0][0], w[0][1]) for r in rels for w in r["writes"]}),
+            })
+        act0 = activation_state(c0c); act1 = activation_state(c1c)
+        activation_changed = (act0 != act1) if (act0 is not None and act1 is not None) else (
+            len(as_list(c0c.get("accepted"))) != len(as_list(c1c.get("accepted"))))
+        lookup = (as_list(c1c.get("composed_conflicts_committed"))[0]
+                  if as_list(c1c.get("composed_conflicts_committed")) else None)
+        table_index = int(lookup["table_index"]) if lookup else None
+        word0_selected = (int(word0[table_index]) if (table_index is not None and word0) else None)
+        word1_selected = (int(word1[table_index]) if (table_index is not None and word1) else None)
+        if new_loci and new_targets:
+            org_type = "organization_forms_new_reader_locus_and_new_offered_supply_target"
+        elif new_loci:
+            org_type = "organization_forms_new_reader_locus_existing_targets"
+        elif new_targets:
+            org_type = "organization_forms_existing_reader_new_offered_supply_target"
+        elif changed_vals:
+            org_type = "organization_changes_existing_reader_supply_value"
+        elif activation_changed or (word0 != word1) or (table_index is not None and word0_selected != word1_selected):
+            org_type = "organization_changes_existing_reader_context_or_activation_no_new_locus_or_target"
+        else:
+            org_type = "no_new_reader_locus_or_target_or_context_change"
+        return {
+            "label": label,
+            "archive": source_path,
+            "event": label,
+            "causal_provenance": {"evidence_class": "actual_archived_constructed_seed_chain",
+                                  "calls": len(calls)},
+            "call0_changed_products": products,
+            "addr0_window_word_call0": word0, "decode_call0": dec0,
+            "addr0_window_word_call1": word1, "decode_call1": dec1,
+            "word_cells_overlap_call0_products": [list(k) for k in word_product_overlap],
+            "word_changed_by_products": bool(word0 != word1 and word_product_overlap),
+            "new_reader_loci": [locus_json(l) for l in sorted(new_loci)],
+            "new_reader_locus_details": new_locus_details,
+            "new_offered_supply_targets": [list(t) for t in new_targets],
+            "changed_offered_supply_values": changed_vals,
+            "activation_changed": bool(activation_changed),
+            "existing_target_conflict_table_index": table_index,
+            "word_selected_entry_call0": word0_selected,
+            "word_selected_entry_call1": word1_selected,
+            "existing_target_output_changed": bool(
+                table_index is not None and word0_selected != word1_selected and word1_selected == 2),
+            "organization_causal_dependency_type": org_type,
+        }
+
+    organization_dependency = {
+        "fixed8_S_uh2_rule_chain": org_dependency_summary(
+            "fixed8_S_uh2_rule_chain", fixed["events"]["S_uh2_rule_chain"]["candidate"], FILES["fixed8"]),
+        "us1_14_S_recombine_both": org_dependency_summary(
+            "us1_14_S_recombine_both", us1["events"]["S_recombine_both"]["candidate"], FILES["us1_14"]),
+        "continuous8_S_endogenous_cond_chain": org_dependency_summary(
+            "continuous8_S_endogenous_cond_chain", cont["events"]["S_endogenous_cond_chain"]["candidate"], FILES["continuous8"]),
+    }
+    organization_dependency["comparison_findings"] = {
+        "fixed_and_us1_share_new_reader_locus_actor0_addr0": bool(
+            organization_dependency["fixed8_S_uh2_rule_chain"]["new_reader_loci"]
+            and organization_dependency["us1_14_S_recombine_both"]["new_reader_loci"]
+            and organization_dependency["fixed8_S_uh2_rule_chain"]["new_reader_loci"]
+            == organization_dependency["us1_14_S_recombine_both"]["new_reader_loci"]),
+        "fixed_and_us1_word_formed_by_call0_products_fields9_12": bool(
+            organization_dependency["fixed8_S_uh2_rule_chain"]["word_changed_by_products"]
+            and organization_dependency["us1_14_S_recombine_both"]["word_changed_by_products"]
+            and organization_dependency["fixed8_S_uh2_rule_chain"]["word_cells_overlap_call0_products"] == [[0, 9], [0, 12]]
+            and organization_dependency["us1_14_S_recombine_both"]["word_cells_overlap_call0_products"] == [[0, 9], [0, 12]]),
+        "fixed_and_us1_decode_changes_from_unsupported_to_self_WRITE": bool(
+            organization_dependency["fixed8_S_uh2_rule_chain"]["decode_call0"]["kind"] == "UNSUPPORTED"
+            and organization_dependency["fixed8_S_uh2_rule_chain"]["decode_call1"]["kind"] == "WRITE"
+            and organization_dependency["us1_14_S_recombine_both"]["decode_call0"]["kind"] == "UNSUPPORTED"
+            and organization_dependency["us1_14_S_recombine_both"]["decode_call1"]["kind"] == "WRITE"),
+        "continuous_no_new_reader_locus_or_offered_target": bool(
+            not organization_dependency["continuous8_S_endogenous_cond_chain"]["new_reader_loci"]
+            and not organization_dependency["continuous8_S_endogenous_cond_chain"]["new_offered_supply_targets"]),
+        "continuous_context_word_changed_by_product_field11_and_table_selection_changed_0_to_2": bool(
+            organization_dependency["continuous8_S_endogenous_cond_chain"]["word_cells_overlap_call0_products"] == [[0, 11]]
+            and organization_dependency["continuous8_S_endogenous_cond_chain"]["existing_target_output_changed"]),
+        "organization_to_organization_dependency_distinguishes_locus_formation_from_context_change": True,
     }
 
     recurrence_result = {
@@ -1093,8 +1361,8 @@ def main():
         "domain": {
             "source": FILES["continuous8"] + "#S_endogenous_cond_chain.call1 relation-stage derived variants",
             "phase_boundary": "Each stage starts from post-stage rows/history as the next pure relation-stage pre_rel boundary; physical input/age/gate are not replayed or changed",
-            "held_fixed": "offered structural identities and write maps; unified profile; token ABSENT; tick unchanged; active/occupied slots; sufficient credit assumed per stage",
-            "condition": "Conditional on unchanged other fields/guards/physical phases and sufficient credit; not an archived native call or recursive accumulation",
+            "held_fixed": "offered reader loci/read coordinates/targets/values; unified profile; token ABSENT; tick unchanged; active/occupied slots",
+            "condition": "Conditional on unchanged other fields/guards/physical phases; each stage passes per-tick raw/requested GRANT admission, successor credit=GRANT-charged; continuation beyond archived endpoint requires new authorized physical/native call; not archived or recursive accumulation",
             "no_machine_transition": True,
         },
         "conditional_recurrence_cases": recurrence_cases,
@@ -1133,18 +1401,28 @@ def main():
             "no_new_reader_or_supply_target_in_recurrence": all(
                 not c.get("new_reader_or_new_supply_target_formed", False)
                 for c in recurrence_cases if c["d"] == 1),
-            "cumulative_requested_exceeds_single_GRANT_for_d1": all(
-                not c["stages"][-1]["cumulative_within_single_GRANT"]
+            "no_supply_value_change_in_recurrence": all(
+                not c.get("supply_values_changed_on_existing_locus_target", False)
+                for c in recurrence_cases if c["d"] == 1),
+            "new_reader_or_supply_target_derived_from_stages": all(
+                ("new_reader_loci_formed" in c and "new_supply_targets_formed" in c
+                 and c["new_reader_or_new_supply_target_formed"]
+                 == (c["new_reader_loci_formed"] or c["new_supply_targets_formed"]))
+                for c in recurrence_cases if c["d"] == 1),
+            "all_stages_per_tick_requested_within_GRANT": all(
+                all(st["per_tick_requested_within_GRANT"] for st in c["stages"])
                 for c in recurrence_cases if c["d"] == 1),
         },
         "actual_archive_endpoint_and_phase_boundary": actual_boundary,
+        "credit_rule_correction": credit_rule_correction,
         "existing_productive_chains_comparison": existing_chains,
         "chain_comparison_conclusion": (
-            "Existing archived fixed8 S_uh2_rule_chain and US1 recombine_both form a new structural offered "
-            "relation actor0 addr0 WRITE [0,15]=2 and new supply target field15 (new reader + supply path). "
-            "Continuous cond chain changes read context/table output without new structural offered relation or "
-            "new target; no_table_write and onlyB/C add no new target; conditional recurrence changes no offered "
-            "structure and only converges to rows/history fields11=2,12=2 under sufficient credit. Widechar is an "
+            "Separated reader locus/read coordinates, supply target, supply value, activation and provenance: "
+            "fixed8 S_uh2_rule_chain and US1 recombine_both add a new offered reader locus actor0 addr0 WRITE "
+            "[0,15]=2 and new offered supply target field15; continuous cond chain changes activation/context only "
+            "with no new reader locus/target/value and enables existing offered target12; no_table_write and "
+            "onlyB/C add no new target; conditional recurrence derives no new reader locus/target/value and only "
+            "converges to rows/history fields11=2,12=2 with per-tick credit admission passing. Widechar is an "
             "external single-call source, not an internal product chain."
         ),
     }
@@ -1207,14 +1485,15 @@ def main():
         "internal_products": "fixed/continuous actual archived finite chains; US1 actual archived joint rule formation.",
         "external_physical_sources": "widechar external token (actual archived single call); E5 gate/TTL from separate D04 v0.3 lineage (README verified elsewhere); not UH2 natural evidence.",
         "constructed_mathematical_variants": "3x2 relation-stage conditional grid, odd-arg/even variants, and endpoint/restore patches are pure mathematical variants, not actual archived commits or native runs.",
-        "audit_basis": "D AUD-645-650 raw extraction, six conditional cases and conditional recurrence were checked here with independent pure functions and SHA256 hashes binding archives and imported implementation modules; no native transition, new budget, or frozen change.",
+        "audit_basis": "D AUD-651-656 independent projection check, credit-rule source correction, separated reader/supply/activation classification and conditional recurrence re-derived here with SHA256 archive/implementation-module bindings; no native transition, new budget, or frozen change.",
     }
 
     result = {
-        "schema": "u1r-uh2-existing-product-enabling-analysis-v4-aud645-650",
+        "schema": "u1r-uh2-existing-product-enabling-analysis-v5-aud651-656",
         "zero_machine_transitions": True,
         "sources": {k: {"path": v, "sha256": sha(ROOT / v)} for k, v in FILES.items()},
         "implementation_module_sources": implementation_module_sources,
+        "credit_rule_correction": credit_rule_correction,
         "independent_pure_model_validation": {
             "model_functions": ["u1r.relations.derive", "u1r.resources.work_cost", "u1r.state.patch", "u1r.state.legal", "u1r.combination_v1._latent_history"],
             "fixed_call0_archive_match": f0_match,
@@ -1231,6 +1510,7 @@ def main():
         "material_formation_separation": material_formation,
         "conditional_3x2_relation_stage": conditional_result,
         "conditional_recurrence_and_existing_chains": recurrence_result,
+        "organization_to_organization_causal_dependency": organization_dependency,
         "causal_dependency_model_synthesis": causal_dependency_model,
         "local_exhaustion_comparison": local_exhaustion,
         "evidence_separation": sources_note,
@@ -1241,17 +1521,19 @@ def main():
             "Conditional 3x2 grid: all three eligible iff d=1; target12 output=v iff d=1 else0; novelty iff d=1 and v!=0; exact target2 iff d=1 and v=2; v0,d1 same-value target12 despite activation; v1,d1 alternative output1; both add target11 material change.",
             "Actor0 addr0 context word [2,1,v,0] decodes op7 UNSUPPORTED in all six cases; no actor0 addr0 relation forms from it.",
             "US1: joint relation change and target write [0,15]=2 in both; single_contribution_enough is target-specific and false for onlyB/onlyC.",
-            "Conditional recurrence (constructed variants, unchanged physical phases, same offered structure, sufficient credit): all d1 stage2 eligible3 with table index2 result2; v0/v1 stage2 new target12 change then stage3 same-value clears delta12; v2 stage2 same-value; all converge rows11=2,12=2 and history equal; d0 locally inactive.",
-            "Actual archived continuous endpoint matches v2,d1 stage1 and has post-step delta12; archived planned_steps exhausted and credit12531<stage2 raw40709, so recurrence beyond stage1 is conditional only, not archived/authorized.",
-            "Existing chain comparison: fixed8 S_uh2_rule_chain and US1 recombine_both form new structural offered relation actor0 addr0 WRITE [0,15]=2 and new supply target15; continuous cond chain and conditional recurrence form no new reader/target (context/output or fixed-point convergence only); no_table_write/onlyB/onlyC add no new target.",
+            "Conditional recurrence (constructed variants, unchanged physical phases, same offered structure, per-tick raw/requested GRANT admission; successor credit GRANT-charged): all d1 stage2 eligible3 with table index2 result2; v0/v1 stage2 new target12 change then stage3 same-value clears delta12; v2 stage2 same-value; all converge rows11=2,12=2 and history equal; d0 locally inactive.",
+            "Native source check and archive costs (call0 charged40709/remaining12539; call1 charged40717/remaining12531, committed) prove per-tick raw/requested-vs-GRANT admission and successor GRANT-charged; prior remaining credit is not an admission bound; stage2 requested40717<=GRANT passes per-tick admission; prior cumulative-sum interpretation corrected.",
+            "Actual archived continuous endpoint matches v2,d1 stage1 and has post-step delta12; planned_steps=2 exhausted, cursor2<tape3 (not physical EOF), authorization exhausted and no third call authorized; physical phases may differ and recurrence beyond stage1 is conditional only.",
+            "Separated chain classification: fixed8 S_uh2_rule_chain and US1 recombine_both add new offered reader locus actor0 addr0 WRITE [0,15]=2 plus new offered target15; continuous cond chain activation/context change no new reader locus/target/value; no_table_write and onlyB/C no new target; recurrence derived no new reader/target/value.",
+            "Organization-to-organization dependency: fixed/US1 call0 products fields9,12 change addr0 window word [2,2,0,0] op8 unsupported -> [0,2,0,1] op2 self WRITE, overlapping new reader word/read coordinates and forming new target15; continuous call0 product field11 changes existing window word [2,1,0,0] -> [2,1,2,0] (both op7 unsupported), selected table entry 0->2, activation changed, no new locus/target/value.",
             "Widechar external source changes same-call offered relations; across-call dependency replenishment unobserved, not impossible.",
             "GAP13/U10/common Phi OPEN; 9b/10 not passed; no downstream reuse or recursive accumulation proof.",
         ],
         "boundaries": [
             "Zero machine transitions; read-only archives; no new budget/grid/natural run.",
             "Constructed variants (3x2 grid, restore patches, odd/even variants, endpoint patches) separated from actual archived evidence.",
-            "Conditional on legal relation stage and sufficient credit; not full native replay; general closure not accepted beyond verified fixtures.",
-            "Conditional recurrence beyond archived stage1 requires sufficient additional credit and new physical/native calls; it is not archived or authorized and is not preinstalled recurrence.",
+            "Conditional on legal relation stage and per-tick credit admission; not full native replay; general closure not accepted beyond verified fixtures.",
+            "Conditional recurrence beyond archived stage1 requires new authorized physical/native calls (not extra credit under native per-tick rule); it is not archived or authorized and is not preinstalled recurrence; physical phases may differ.",
             "No proof of recursive accumulation, universal function criterion, or downstream reuse.",
         ],
     }
@@ -1274,6 +1556,8 @@ def main():
         "recurrence_findings": recurrence_result["conditional_recurrence_findings"],
         "actual_boundary_matches": actual_boundary["actual_endpoint_matches_v2_d1_stage1"],
         "existing_chain_classifications": {k: v.get("classification") for k, v in existing_chains.items()},
+        "organization_dependency_types": {k: v.get("organization_causal_dependency_type") for k, v in organization_dependency.items() if isinstance(v, dict) and "organization_causal_dependency_type" in v},
+        "organization_comparison_findings": organization_dependency["comparison_findings"],
     }
     print(json.dumps(summary, ensure_ascii=False, indent=1))
 

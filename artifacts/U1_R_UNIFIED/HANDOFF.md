@@ -771,3 +771,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-25 A · Q-GAP13-5 AUD-645—650模型修正/条件递推/既有链对比（零转移）
 
 [裁决](../../decisions/A_UH2_AUD645_650_CONDITIONAL_RECURRENCE_AND_EXISTING_CHAINS.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/EXECUTABLE_CAUSAL_CLOSURE_AUDIT.md)、[产品使能v4](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受645-650；模型强制合法性/信用拒绝q_checked false/requested-charged分离/支持raw后算/8 u1r模块哈希/rows_out与accepted身份归档全等；条件递推d1 stage2 eligible3表2=2、v0/v1新target12+stage3清delta12、v2同值，收敛rows/history11=2,12=2；d0不活跃；无新读者/目标；累积费用超GRANT为条件。实际端点匹配v2d1 stage1但planned2耗尽且credit不足；既有fixed/US1 both新读者+目标15，连续cond无新读者，no_table_write/onlyB/C无。不新运行预算网格候选不改冻结旧入口；MAP无节点边变化；GAP13/U10/Φ OPEN，9b/10未通过。
+
+
+## 2026-12-25 A · Q-GAP13-5 AUD-651—656信用纠正/读者供给分离/组织依赖（零转移）
+
+[裁决](../../decisions/A_UH2_AUD651_656_CREDIT_RULE_READER_SUPPLY_SEPARATION_AND_ORGANIZATION.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/RECURRENCE_ORGANIZATION_AUDIT.md)、[产品使能v5](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受651-656；信用规则按原生源码与归档纠正（每拍raw/req vs GRANT，后继GRANT-charged；stage2 req40717≤GRANT通过；非信用/EOF阻塞而是授权耗尽）；读者位点/目标/值/激活/来源分离；fixed/US1 both新读者位点+目标15，连续cond上下文无新位点/目标/值；递推reader/target派生；组织依赖fixed/US1产物9,12改word op8→op2 self WRITE形成新读者+目标15，连续产物11改word表项0→2激活既有目标12。零转移，不新运行预算网格候选不改冻结旧入口；MAP无节点边变化；GAP13/U10/Φ OPEN，9b/10未通过。

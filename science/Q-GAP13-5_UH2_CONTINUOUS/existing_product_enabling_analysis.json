@@ -345,8 +345,8 @@
  "boundaries": [
   "Zero machine transitions; read-only archives; no new budget/grid/natural run.",
   "Constructed variants (3x2 grid, restore patches, odd/even variants, endpoint patches) separated from actual archived evidence.",
-  "Conditional on legal relation stage and sufficient credit; not full native replay; general closure not accepted beyond verified fixtures.",
-  "Conditional recurrence beyond archived stage1 requires sufficient additional credit and new physical/native calls; it is not archived or authorized and is not preinstalled recurrence.",
+  "Conditional on legal relation stage and per-tick credit admission; not full native replay; general closure not accepted beyond verified fixtures.",
+  "Conditional recurrence beyond archived stage1 requires new authorized physical/native calls (not extra credit under native per-tick rule); it is not archived or authorized and is not preinstalled recurrence; physical phases may differ.",
   "No proof of recursive accumulation, universal function criterion, or downstream reuse."
  ],
  "causal_dependency_model_synthesis": {
@@ -1018,9 +1018,11 @@
   "Conditional 3x2 grid: all three eligible iff d=1; target12 output=v iff d=1 else0; novelty iff d=1 and v!=0; exact target2 iff d=1 and v=2; v0,d1 same-value target12 despite activation; v1,d1 alternative output1; both add target11 material change.",
   "Actor0 addr0 context word [2,1,v,0] decodes op7 UNSUPPORTED in all six cases; no actor0 addr0 relation forms from it.",
   "US1: joint relation change and target write [0,15]=2 in both; single_contribution_enough is target-specific and false for onlyB/onlyC.",
-  "Conditional recurrence (constructed variants, unchanged physical phases, same offered structure, sufficient credit): all d1 stage2 eligible3 with table index2 result2; v0/v1 stage2 new target12 change then stage3 same-value clears delta12; v2 stage2 same-value; all converge rows11=2,12=2 and history equal; d0 locally inactive.",
-  "Actual archived continuous endpoint matches v2,d1 stage1 and has post-step delta12; archived planned_steps exhausted and credit12531<stage2 raw40709, so recurrence beyond stage1 is conditional only, not archived/authorized.",
-  "Existing chain comparison: fixed8 S_uh2_rule_chain and US1 recombine_both form new structural offered relation actor0 addr0 WRITE [0,15]=2 and new supply target15; continuous cond chain and conditional recurrence form no new reader/target (context/output or fixed-point convergence only); no_table_write/onlyB/onlyC add no new target.",
+  "Conditional recurrence (constructed variants, unchanged physical phases, same offered structure, per-tick raw/requested GRANT admission; successor credit GRANT-charged): all d1 stage2 eligible3 with table index2 result2; v0/v1 stage2 new target12 change then stage3 same-value clears delta12; v2 stage2 same-value; all converge rows11=2,12=2 and history equal; d0 locally inactive.",
+  "Native source check and archive costs (call0 charged40709/remaining12539; call1 charged40717/remaining12531, committed) prove per-tick raw/requested-vs-GRANT admission and successor GRANT-charged; prior remaining credit is not an admission bound; stage2 requested40717<=GRANT passes per-tick admission; prior cumulative-sum interpretation corrected.",
+  "Actual archived continuous endpoint matches v2,d1 stage1 and has post-step delta12; planned_steps=2 exhausted, cursor2<tape3 (not physical EOF), authorization exhausted and no third call authorized; physical phases may differ and recurrence beyond stage1 is conditional only.",
+  "Separated chain classification: fixed8 S_uh2_rule_chain and US1 recombine_both add new offered reader locus actor0 addr0 WRITE [0,15]=2 plus new offered target15; continuous cond chain activation/context change no new reader locus/target/value; no_table_write and onlyB/C no new target; recurrence derived no new reader/target/value.",
+  "Organization-to-organization dependency: fixed/US1 call0 products fields9,12 change addr0 window word [2,2,0,0] op8 unsupported -> [0,2,0,1] op2 self WRITE, overlapping new reader word/read coordinates and forming new target15; continuous call0 product field11 changes existing window word [2,1,0,0] -> [2,1,2,0] (both op7 unsupported), selected table entry 0->2, activation changed, no new locus/target/value.",
   "Widechar external source changes same-call offered relations; across-call dependency replenishment unobserved, not impossible.",
   "GAP13/U10/common Phi OPEN; 9b/10 not passed; no downstream reuse or recursive accumulation proof."
  ],
@@ -2143,7 +2145,7 @@
    }
   ],
   "domain": {
-   "conditional_on_legal_relation_stage_and_sufficient_credit": true,
+   "conditional_on_legal_relation_stage_and_per_tick_credit_admission": true,
    "current_field11_values": [
     0,
     1,
@@ -2195,7 +2197,6 @@
     2,
     2
    ],
-   "archive_credit_sufficient_for_stage2": false,
    "archive_history_after_fields_11_12": [
     2,
     0
@@ -2207,19 +2208,29 @@
     ]
    ],
    "archived_candidate_calls": 2,
+   "authorization_exhausted": true,
+   "call0_charged_cost": 40709,
+   "call0_remaining_credit": 12539,
+   "call1_charged_cost": 40717,
+   "call1_committed_despite_charged_gt_call0_remaining_credit": true,
    "conditional_recurrence_holds_physical_phases_unchanged": true,
    "conditional_stage2_raw_cost": 40709,
-   "conditional_stage2_requires": "sufficient additional credit beyond archived credit and a new physical/native call past the planned_steps boundary; not archived and not authorized",
+   "conditional_stage2_requested_cost": 40717,
+   "conditional_stage2_requires": "a new authorized physical/native call past planned_steps=2; per-tick credit admission would pass (requested 40717 <= GRANT 53248); authorization exhausted, not physical EOF or credit exhaustion; physical phases may differ; no third call authorized",
    "credit_after_archive": 12531,
+   "credit_exhausted": false,
+   "credit_rule": "per-tick raw_total/requested compared with GRANT; successor stores GRANT-charged; prior remaining credit is not an admission bound",
    "cursor_after_archive": 2,
    "event": "S_endogenous_cond_chain",
    "no_input_gate_age_archived": true,
+   "physical_eof": false,
    "planned_steps_exhausted": true,
    "planned_steps_prereg": 2,
+   "stage2_per_tick_credit_admission_would_pass": true,
    "tape_length": 3,
    "tick_after_archive": 2
   },
-  "chain_comparison_conclusion": "Existing archived fixed8 S_uh2_rule_chain and US1 recombine_both form a new structural offered relation actor0 addr0 WRITE [0,15]=2 and new supply target field15 (new reader + supply path). Continuous cond chain changes read context/table output without new structural offered relation or new target; no_table_write and onlyB/C add no new target; conditional recurrence changes no offered structure and only converges to rows/history fields11=2,12=2 under sufficient credit. Widechar is an external single-call source, not an internal product chain.",
+  "chain_comparison_conclusion": "Separated reader locus/read coordinates, supply target, supply value, activation and provenance: fixed8 S_uh2_rule_chain and US1 recombine_both add a new offered reader locus actor0 addr0 WRITE [0,15]=2 and new offered supply target field15; continuous cond chain changes activation/context only with no new reader locus/target/value and enables existing offered target12; no_table_write and onlyB/C add no new target; conditional recurrence derives no new reader locus/target/value and only converges to rows/history fields11=2,12=2 with per-tick credit admission passing. Widechar is an external single-call source, not an internal product chain.",
   "conditional_recurrence_cases": [
    {
     "d": 0,
@@ -2237,10 +2248,203 @@
       "compare_charged": true,
       "credit_raw_ok": true,
       "credit_requested_ok": true,
-      "cumulative_charged_cost": 40709,
-      "cumulative_requested_cost": 40709,
-      "cumulative_within_single_GRANT": true,
+      "cumulative_charged_arithmetic_sum_not_credit_limit": 40709,
+      "cumulative_requested_arithmetic_sum_not_credit_limit": 40709,
       "delta_keys": [],
+      "derived_reader_loci": [
+       [
+        0,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         1
+        ],
+        [
+         [
+          0,
+          1
+         ],
+         [
+          0,
+          2
+         ],
+         [
+          0,
+          4
+         ],
+         [
+          0,
+          12
+         ],
+         [
+          0,
+          57
+         ],
+         [
+          0,
+          58
+         ],
+         [
+          0,
+          59
+         ],
+         [
+          0,
+          60
+         ]
+        ]
+       ],
+       [
+        1,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          0,
+          0
+         ],
+         [
+          0,
+          1
+         ],
+         [
+          0,
+          12
+         ],
+         [
+          1,
+          1
+         ],
+         [
+          1,
+          2
+         ],
+         [
+          1,
+          4
+         ],
+         [
+          1,
+          7
+         ],
+         [
+          1,
+          57
+         ],
+         [
+          1,
+          58
+         ],
+         [
+          1,
+          59
+         ],
+         [
+          1,
+          60
+         ]
+        ]
+       ],
+       [
+        2,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          0,
+          0
+         ],
+         [
+          0,
+          1
+         ],
+         [
+          0,
+          11
+         ],
+         [
+          2,
+          1
+         ],
+         [
+          2,
+          2
+         ],
+         [
+          2,
+          4
+         ],
+         [
+          2,
+          7
+         ],
+         [
+          2,
+          57
+         ],
+         [
+          2,
+          58
+         ],
+         [
+          2,
+          59
+         ],
+         [
+          2,
+          60
+         ]
+        ]
+       ]
+      ],
+      "derived_supply_targets": [
+       [
+        0,
+        11
+       ],
+       [
+        0,
+        12
+       ]
+      ],
+      "derived_supply_writes": [
+       [
+        0,
+        48,
+        0,
+        12,
+        1
+       ],
+       [
+        1,
+        48,
+        0,
+        12,
+        2
+       ],
+       [
+        2,
+        48,
+        0,
+        11,
+        2
+       ]
+      ],
       "eligible_actor_address": [],
       "eligible_count": 0,
       "history_after_fields_11_12": [
@@ -2249,6 +2453,7 @@
       ],
       "history_changed_fields": [],
       "offered_structural_identities_same_as_stage1": true,
+      "per_tick_requested_within_GRANT": true,
       "post_stage_delta_keys": [],
       "q_legal": true,
       "q_legal_checked": true,
@@ -2262,6 +2467,7 @@
       ],
       "stage": 1,
       "status": "COMMIT",
+      "successor_credit_after_stage": 12539,
       "support_keys_per_relation": [
        [],
        [],
@@ -2273,6 +2479,7 @@
     "v": 0
    },
    {
+    "changed_supply_values_on_existing_locus_target": [],
     "converged_fixed_point": true,
     "converged_history_fields_11_12": [
      2,
@@ -2293,8 +2500,12 @@
       12
      ]
     ],
+    "new_reader_loci_count": 0,
+    "new_reader_loci_formed": false,
     "new_reader_or_new_supply_target_formed": false,
-    "note": "Conditional repeated relation stage under unchanged physical phases, same native offered structure and sufficient credit assumption; each stage model is revalidated on post-stage rows/history. Not an archived native call or recursive accumulation.",
+    "new_supply_targets_count": 0,
+    "new_supply_targets_formed": false,
+    "note": "Conditional repeated relation stage under unchanged physical phases and same native offered structure; each stage passes per-tick raw/requested GRANT admission (successor credit=GRANT-charged), not prior-credit limited; each stage model is revalidated on post-stage rows/history. Continuation beyond archived endpoint requires a new authorized physical/native call. Not an archived native call or recursive accumulation.",
     "offered_structural_identities_same_all_stages": true,
     "stage2_eligible_three": true,
     "stage2_new_target12_change": true,
@@ -2340,13 +2551,206 @@
       "compare_charged": true,
       "credit_raw_ok": true,
       "credit_requested_ok": true,
-      "cumulative_charged_cost": 40717,
-      "cumulative_requested_cost": 40717,
-      "cumulative_within_single_GRANT": true,
+      "cumulative_charged_arithmetic_sum_not_credit_limit": 40717,
+      "cumulative_requested_arithmetic_sum_not_credit_limit": 40717,
       "delta_keys": [
        [
         0,
         11
+       ]
+      ],
+      "derived_reader_loci": [
+       [
+        0,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         1
+        ],
+        [
+         [
+          0,
+          1
+         ],
+         [
+          0,
+          2
+         ],
+         [
+          0,
+          4
+         ],
+         [
+          0,
+          12
+         ],
+         [
+          0,
+          57
+         ],
+         [
+          0,
+          58
+         ],
+         [
+          0,
+          59
+         ],
+         [
+          0,
+          60
+         ]
+        ]
+       ],
+       [
+        1,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          0,
+          0
+         ],
+         [
+          0,
+          1
+         ],
+         [
+          0,
+          12
+         ],
+         [
+          1,
+          1
+         ],
+         [
+          1,
+          2
+         ],
+         [
+          1,
+          4
+         ],
+         [
+          1,
+          7
+         ],
+         [
+          1,
+          57
+         ],
+         [
+          1,
+          58
+         ],
+         [
+          1,
+          59
+         ],
+         [
+          1,
+          60
+         ]
+        ]
+       ],
+       [
+        2,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          0,
+          0
+         ],
+         [
+          0,
+          1
+         ],
+         [
+          0,
+          11
+         ],
+         [
+          2,
+          1
+         ],
+         [
+          2,
+          2
+         ],
+         [
+          2,
+          4
+         ],
+         [
+          2,
+          7
+         ],
+         [
+          2,
+          57
+         ],
+         [
+          2,
+          58
+         ],
+         [
+          2,
+          59
+         ],
+         [
+          2,
+          60
+         ]
+        ]
+       ]
+      ],
+      "derived_supply_targets": [
+       [
+        0,
+        11
+       ],
+       [
+        0,
+        12
+       ]
+      ],
+      "derived_supply_writes": [
+       [
+        0,
+        48,
+        0,
+        12,
+        1
+       ],
+       [
+        1,
+        48,
+        0,
+        12,
+        2
+       ],
+       [
+        2,
+        48,
+        0,
+        11,
+        2
        ]
       ],
       "eligible_actor_address": [
@@ -2379,6 +2783,7 @@
        }
       ],
       "offered_structural_identities_same_as_stage1": true,
+      "per_tick_requested_within_GRANT": true,
       "post_stage_delta_keys": [
        [
         0,
@@ -2406,6 +2811,7 @@
       ],
       "stage": 1,
       "status": "COMMIT",
+      "successor_credit_after_stage": 12531,
       "support_keys_per_relation": [
        [
         [
@@ -2486,13 +2892,206 @@
       "compare_charged": true,
       "credit_raw_ok": true,
       "credit_requested_ok": true,
-      "cumulative_charged_cost": 81434,
-      "cumulative_requested_cost": 81434,
-      "cumulative_within_single_GRANT": false,
+      "cumulative_charged_arithmetic_sum_not_credit_limit": 81434,
+      "cumulative_requested_arithmetic_sum_not_credit_limit": 81434,
       "delta_keys": [
        [
         0,
         11
+       ]
+      ],
+      "derived_reader_loci": [
+       [
+        0,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         1
+        ],
+        [
+         [
+          0,
+          1
+         ],
+         [
+          0,
+          2
+         ],
+         [
+          0,
+          4
+         ],
+         [
+          0,
+          12
+         ],
+         [
+          0,
+          57
+         ],
+         [
+          0,
+          58
+         ],
+         [
+          0,
+          59
+         ],
+         [
+          0,
+          60
+         ]
+        ]
+       ],
+       [
+        1,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          0,
+          0
+         ],
+         [
+          0,
+          1
+         ],
+         [
+          0,
+          12
+         ],
+         [
+          1,
+          1
+         ],
+         [
+          1,
+          2
+         ],
+         [
+          1,
+          4
+         ],
+         [
+          1,
+          7
+         ],
+         [
+          1,
+          57
+         ],
+         [
+          1,
+          58
+         ],
+         [
+          1,
+          59
+         ],
+         [
+          1,
+          60
+         ]
+        ]
+       ],
+       [
+        2,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          0,
+          0
+         ],
+         [
+          0,
+          1
+         ],
+         [
+          0,
+          11
+         ],
+         [
+          2,
+          1
+         ],
+         [
+          2,
+          2
+         ],
+         [
+          2,
+          4
+         ],
+         [
+          2,
+          7
+         ],
+         [
+          2,
+          57
+         ],
+         [
+          2,
+          58
+         ],
+         [
+          2,
+          59
+         ],
+         [
+          2,
+          60
+         ]
+        ]
+       ]
+      ],
+      "derived_supply_targets": [
+       [
+        0,
+        11
+       ],
+       [
+        0,
+        12
+       ]
+      ],
+      "derived_supply_writes": [
+       [
+        0,
+        48,
+        0,
+        12,
+        1
+       ],
+       [
+        1,
+        48,
+        0,
+        12,
+        2
+       ],
+       [
+        2,
+        48,
+        0,
+        11,
+        2
        ]
       ],
       "eligible_actor_address": [
@@ -2525,6 +3124,7 @@
        }
       ],
       "offered_structural_identities_same_as_stage1": true,
+      "per_tick_requested_within_GRANT": true,
       "post_stage_delta_keys": [
        [
         0,
@@ -2552,6 +3152,7 @@
       ],
       "stage": 2,
       "status": "COMMIT",
+      "successor_credit_after_stage": 12531,
       "support_keys_per_relation": [
        [
         [
@@ -2623,13 +3224,206 @@
       "compare_charged": true,
       "credit_raw_ok": true,
       "credit_requested_ok": true,
-      "cumulative_charged_cost": 122151,
-      "cumulative_requested_cost": 122151,
-      "cumulative_within_single_GRANT": false,
+      "cumulative_charged_arithmetic_sum_not_credit_limit": 122151,
+      "cumulative_requested_arithmetic_sum_not_credit_limit": 122151,
       "delta_keys": [
        [
         0,
         12
+       ]
+      ],
+      "derived_reader_loci": [
+       [
+        0,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         1
+        ],
+        [
+         [
+          0,
+          1
+         ],
+         [
+          0,
+          2
+         ],
+         [
+          0,
+          4
+         ],
+         [
+          0,
+          12
+         ],
+         [
+          0,
+          57
+         ],
+         [
+          0,
+          58
+         ],
+         [
+          0,
+          59
+         ],
+         [
+          0,
+          60
+         ]
+        ]
+       ],
+       [
+        1,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          0,
+          0
+         ],
+         [
+          0,
+          1
+         ],
+         [
+          0,
+          12
+         ],
+         [
+          1,
+          1
+         ],
+         [
+          1,
+          2
+         ],
+         [
+          1,
+          4
+         ],
+         [
+          1,
+          7
+         ],
+         [
+          1,
+          57
+         ],
+         [
+          1,
+          58
+         ],
+         [
+          1,
+          59
+         ],
+         [
+          1,
+          60
+         ]
+        ]
+       ],
+       [
+        2,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          0,
+          0
+         ],
+         [
+          0,
+          1
+         ],
+         [
+          0,
+          11
+         ],
+         [
+          2,
+          1
+         ],
+         [
+          2,
+          2
+         ],
+         [
+          2,
+          4
+         ],
+         [
+          2,
+          7
+         ],
+         [
+          2,
+          57
+         ],
+         [
+          2,
+          58
+         ],
+         [
+          2,
+          59
+         ],
+         [
+          2,
+          60
+         ]
+        ]
+       ]
+      ],
+      "derived_supply_targets": [
+       [
+        0,
+        11
+       ],
+       [
+        0,
+        12
+       ]
+      ],
+      "derived_supply_writes": [
+       [
+        0,
+        48,
+        0,
+        12,
+        1
+       ],
+       [
+        1,
+        48,
+        0,
+        12,
+        2
+       ],
+       [
+        2,
+        48,
+        0,
+        11,
+        2
        ]
       ],
       "eligible_actor_address": [
@@ -2662,6 +3456,7 @@
        }
       ],
       "offered_structural_identities_same_as_stage1": true,
+      "per_tick_requested_within_GRANT": true,
       "post_stage_delta_keys": [],
       "q_legal": true,
       "q_legal_checked": true,
@@ -2675,6 +3470,7 @@
       ],
       "stage": 3,
       "status": "COMMIT",
+      "successor_credit_after_stage": 12531,
       "support_keys_per_relation": [
        [
         [
@@ -2719,6 +3515,7 @@
       }
      }
     ],
+    "supply_values_changed_on_existing_locus_target": false,
     "v": 0
    },
    {
@@ -2737,10 +3534,203 @@
       "compare_charged": true,
       "credit_raw_ok": true,
       "credit_requested_ok": true,
-      "cumulative_charged_cost": 40709,
-      "cumulative_requested_cost": 40709,
-      "cumulative_within_single_GRANT": true,
+      "cumulative_charged_arithmetic_sum_not_credit_limit": 40709,
+      "cumulative_requested_arithmetic_sum_not_credit_limit": 40709,
       "delta_keys": [],
+      "derived_reader_loci": [
+       [
+        0,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         1
+        ],
+        [
+         [
+          0,
+          1
+         ],
+         [
+          0,
+          2
+         ],
+         [
+          0,
+          4
+         ],
+         [
+          0,
+          12
+         ],
+         [
+          0,
+          57
+         ],
+         [
+          0,
+          58
+         ],
+         [
+          0,
+          59
+         ],
+         [
+          0,
+          60
+         ]
+        ]
+       ],
+       [
+        1,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          0,
+          0
+         ],
+         [
+          0,
+          1
+         ],
+         [
+          0,
+          12
+         ],
+         [
+          1,
+          1
+         ],
+         [
+          1,
+          2
+         ],
+         [
+          1,
+          4
+         ],
+         [
+          1,
+          7
+         ],
+         [
+          1,
+          57
+         ],
+         [
+          1,
+          58
+         ],
+         [
+          1,
+          59
+         ],
+         [
+          1,
+          60
+         ]
+        ]
+       ],
+       [
+        2,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          0,
+          0
+         ],
+         [
+          0,
+          1
+         ],
+         [
+          0,
+          11
+         ],
+         [
+          2,
+          1
+         ],
+         [
+          2,
+          2
+         ],
+         [
+          2,
+          4
+         ],
+         [
+          2,
+          7
+         ],
+         [
+          2,
+          57
+         ],
+         [
+          2,
+          58
+         ],
+         [
+          2,
+          59
+         ],
+         [
+          2,
+          60
+         ]
+        ]
+       ]
+      ],
+      "derived_supply_targets": [
+       [
+        0,
+        11
+       ],
+       [
+        0,
+        12
+       ]
+      ],
+      "derived_supply_writes": [
+       [
+        0,
+        48,
+        0,
+        12,
+        1
+       ],
+       [
+        1,
+        48,
+        0,
+        12,
+        2
+       ],
+       [
+        2,
+        48,
+        0,
+        11,
+        2
+       ]
+      ],
       "eligible_actor_address": [],
       "eligible_count": 0,
       "history_after_fields_11_12": [
@@ -2749,6 +3739,7 @@
       ],
       "history_changed_fields": [],
       "offered_structural_identities_same_as_stage1": true,
+      "per_tick_requested_within_GRANT": true,
       "post_stage_delta_keys": [],
       "q_legal": true,
       "q_legal_checked": true,
@@ -2762,6 +3753,7 @@
       ],
       "stage": 1,
       "status": "COMMIT",
+      "successor_credit_after_stage": 12539,
       "support_keys_per_relation": [
        [],
        [],
@@ -2773,6 +3765,7 @@
     "v": 1
    },
    {
+    "changed_supply_values_on_existing_locus_target": [],
     "converged_fixed_point": true,
     "converged_history_fields_11_12": [
      2,
@@ -2793,8 +3786,12 @@
       12
      ]
     ],
+    "new_reader_loci_count": 0,
+    "new_reader_loci_formed": false,
     "new_reader_or_new_supply_target_formed": false,
-    "note": "Conditional repeated relation stage under unchanged physical phases, same native offered structure and sufficient credit assumption; each stage model is revalidated on post-stage rows/history. Not an archived native call or recursive accumulation.",
+    "new_supply_targets_count": 0,
+    "new_supply_targets_formed": false,
+    "note": "Conditional repeated relation stage under unchanged physical phases and same native offered structure; each stage passes per-tick raw/requested GRANT admission (successor credit=GRANT-charged), not prior-credit limited; each stage model is revalidated on post-stage rows/history. Continuation beyond archived endpoint requires a new authorized physical/native call. Not an archived native call or recursive accumulation.",
     "offered_structural_identities_same_all_stages": true,
     "stage2_eligible_three": true,
     "stage2_new_target12_change": true,
@@ -2848,13 +3845,206 @@
       "compare_charged": true,
       "credit_raw_ok": true,
       "credit_requested_ok": true,
-      "cumulative_charged_cost": 40717,
-      "cumulative_requested_cost": 40717,
-      "cumulative_within_single_GRANT": true,
+      "cumulative_charged_arithmetic_sum_not_credit_limit": 40717,
+      "cumulative_requested_arithmetic_sum_not_credit_limit": 40717,
       "delta_keys": [
        [
         0,
         11
+       ]
+      ],
+      "derived_reader_loci": [
+       [
+        0,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         1
+        ],
+        [
+         [
+          0,
+          1
+         ],
+         [
+          0,
+          2
+         ],
+         [
+          0,
+          4
+         ],
+         [
+          0,
+          12
+         ],
+         [
+          0,
+          57
+         ],
+         [
+          0,
+          58
+         ],
+         [
+          0,
+          59
+         ],
+         [
+          0,
+          60
+         ]
+        ]
+       ],
+       [
+        1,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          0,
+          0
+         ],
+         [
+          0,
+          1
+         ],
+         [
+          0,
+          12
+         ],
+         [
+          1,
+          1
+         ],
+         [
+          1,
+          2
+         ],
+         [
+          1,
+          4
+         ],
+         [
+          1,
+          7
+         ],
+         [
+          1,
+          57
+         ],
+         [
+          1,
+          58
+         ],
+         [
+          1,
+          59
+         ],
+         [
+          1,
+          60
+         ]
+        ]
+       ],
+       [
+        2,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          0,
+          0
+         ],
+         [
+          0,
+          1
+         ],
+         [
+          0,
+          11
+         ],
+         [
+          2,
+          1
+         ],
+         [
+          2,
+          2
+         ],
+         [
+          2,
+          4
+         ],
+         [
+          2,
+          7
+         ],
+         [
+          2,
+          57
+         ],
+         [
+          2,
+          58
+         ],
+         [
+          2,
+          59
+         ],
+         [
+          2,
+          60
+         ]
+        ]
+       ]
+      ],
+      "derived_supply_targets": [
+       [
+        0,
+        11
+       ],
+       [
+        0,
+        12
+       ]
+      ],
+      "derived_supply_writes": [
+       [
+        0,
+        48,
+        0,
+        12,
+        1
+       ],
+       [
+        1,
+        48,
+        0,
+        12,
+        2
+       ],
+       [
+        2,
+        48,
+        0,
+        11,
+        2
        ]
       ],
       "eligible_actor_address": [
@@ -2887,6 +4077,7 @@
        }
       ],
       "offered_structural_identities_same_as_stage1": true,
+      "per_tick_requested_within_GRANT": true,
       "post_stage_delta_keys": [
        [
         0,
@@ -2926,6 +4117,7 @@
       ],
       "stage": 1,
       "status": "COMMIT",
+      "successor_credit_after_stage": 12531,
       "support_keys_per_relation": [
        [
         [
@@ -3010,9 +4202,8 @@
       "compare_charged": true,
       "credit_raw_ok": true,
       "credit_requested_ok": true,
-      "cumulative_charged_cost": 81434,
-      "cumulative_requested_cost": 81434,
-      "cumulative_within_single_GRANT": false,
+      "cumulative_charged_arithmetic_sum_not_credit_limit": 81434,
+      "cumulative_requested_arithmetic_sum_not_credit_limit": 81434,
       "delta_keys": [
        [
         0,
@@ -3021,6 +4212,200 @@
        [
         0,
         12
+       ]
+      ],
+      "derived_reader_loci": [
+       [
+        0,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         1
+        ],
+        [
+         [
+          0,
+          1
+         ],
+         [
+          0,
+          2
+         ],
+         [
+          0,
+          4
+         ],
+         [
+          0,
+          12
+         ],
+         [
+          0,
+          57
+         ],
+         [
+          0,
+          58
+         ],
+         [
+          0,
+          59
+         ],
+         [
+          0,
+          60
+         ]
+        ]
+       ],
+       [
+        1,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          0,
+          0
+         ],
+         [
+          0,
+          1
+         ],
+         [
+          0,
+          12
+         ],
+         [
+          1,
+          1
+         ],
+         [
+          1,
+          2
+         ],
+         [
+          1,
+          4
+         ],
+         [
+          1,
+          7
+         ],
+         [
+          1,
+          57
+         ],
+         [
+          1,
+          58
+         ],
+         [
+          1,
+          59
+         ],
+         [
+          1,
+          60
+         ]
+        ]
+       ],
+       [
+        2,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          0,
+          0
+         ],
+         [
+          0,
+          1
+         ],
+         [
+          0,
+          11
+         ],
+         [
+          2,
+          1
+         ],
+         [
+          2,
+          2
+         ],
+         [
+          2,
+          4
+         ],
+         [
+          2,
+          7
+         ],
+         [
+          2,
+          57
+         ],
+         [
+          2,
+          58
+         ],
+         [
+          2,
+          59
+         ],
+         [
+          2,
+          60
+         ]
+        ]
+       ]
+      ],
+      "derived_supply_targets": [
+       [
+        0,
+        11
+       ],
+       [
+        0,
+        12
+       ]
+      ],
+      "derived_supply_writes": [
+       [
+        0,
+        48,
+        0,
+        12,
+        1
+       ],
+       [
+        1,
+        48,
+        0,
+        12,
+        2
+       ],
+       [
+        2,
+        48,
+        0,
+        11,
+        2
        ]
       ],
       "eligible_actor_address": [
@@ -3061,6 +4446,7 @@
        }
       ],
       "offered_structural_identities_same_as_stage1": true,
+      "per_tick_requested_within_GRANT": true,
       "post_stage_delta_keys": [
        [
         0,
@@ -3088,6 +4474,7 @@
       ],
       "stage": 2,
       "status": "COMMIT",
+      "successor_credit_after_stage": 12531,
       "support_keys_per_relation": [
        [
         [
@@ -3171,13 +4558,206 @@
       "compare_charged": true,
       "credit_raw_ok": true,
       "credit_requested_ok": true,
-      "cumulative_charged_cost": 122151,
-      "cumulative_requested_cost": 122151,
-      "cumulative_within_single_GRANT": false,
+      "cumulative_charged_arithmetic_sum_not_credit_limit": 122151,
+      "cumulative_requested_arithmetic_sum_not_credit_limit": 122151,
       "delta_keys": [
        [
         0,
         12
+       ]
+      ],
+      "derived_reader_loci": [
+       [
+        0,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         1
+        ],
+        [
+         [
+          0,
+          1
+         ],
+         [
+          0,
+          2
+         ],
+         [
+          0,
+          4
+         ],
+         [
+          0,
+          12
+         ],
+         [
+          0,
+          57
+         ],
+         [
+          0,
+          58
+         ],
+         [
+          0,
+          59
+         ],
+         [
+          0,
+          60
+         ]
+        ]
+       ],
+       [
+        1,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          0,
+          0
+         ],
+         [
+          0,
+          1
+         ],
+         [
+          0,
+          12
+         ],
+         [
+          1,
+          1
+         ],
+         [
+          1,
+          2
+         ],
+         [
+          1,
+          4
+         ],
+         [
+          1,
+          7
+         ],
+         [
+          1,
+          57
+         ],
+         [
+          1,
+          58
+         ],
+         [
+          1,
+          59
+         ],
+         [
+          1,
+          60
+         ]
+        ]
+       ],
+       [
+        2,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          0,
+          0
+         ],
+         [
+          0,
+          1
+         ],
+         [
+          0,
+          11
+         ],
+         [
+          2,
+          1
+         ],
+         [
+          2,
+          2
+         ],
+         [
+          2,
+          4
+         ],
+         [
+          2,
+          7
+         ],
+         [
+          2,
+          57
+         ],
+         [
+          2,
+          58
+         ],
+         [
+          2,
+          59
+         ],
+         [
+          2,
+          60
+         ]
+        ]
+       ]
+      ],
+      "derived_supply_targets": [
+       [
+        0,
+        11
+       ],
+       [
+        0,
+        12
+       ]
+      ],
+      "derived_supply_writes": [
+       [
+        0,
+        48,
+        0,
+        12,
+        1
+       ],
+       [
+        1,
+        48,
+        0,
+        12,
+        2
+       ],
+       [
+        2,
+        48,
+        0,
+        11,
+        2
        ]
       ],
       "eligible_actor_address": [
@@ -3210,6 +4790,7 @@
        }
       ],
       "offered_structural_identities_same_as_stage1": true,
+      "per_tick_requested_within_GRANT": true,
       "post_stage_delta_keys": [],
       "q_legal": true,
       "q_legal_checked": true,
@@ -3223,6 +4804,7 @@
       ],
       "stage": 3,
       "status": "COMMIT",
+      "successor_credit_after_stage": 12531,
       "support_keys_per_relation": [
        [
         [
@@ -3267,6 +4849,7 @@
       }
      }
     ],
+    "supply_values_changed_on_existing_locus_target": false,
     "v": 1
    },
    {
@@ -3285,10 +4868,203 @@
       "compare_charged": true,
       "credit_raw_ok": true,
       "credit_requested_ok": true,
-      "cumulative_charged_cost": 40709,
-      "cumulative_requested_cost": 40709,
-      "cumulative_within_single_GRANT": true,
+      "cumulative_charged_arithmetic_sum_not_credit_limit": 40709,
+      "cumulative_requested_arithmetic_sum_not_credit_limit": 40709,
       "delta_keys": [],
+      "derived_reader_loci": [
+       [
+        0,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         1
+        ],
+        [
+         [
+          0,
+          1
+         ],
+         [
+          0,
+          2
+         ],
+         [
+          0,
+          4
+         ],
+         [
+          0,
+          12
+         ],
+         [
+          0,
+          57
+         ],
+         [
+          0,
+          58
+         ],
+         [
+          0,
+          59
+         ],
+         [
+          0,
+          60
+         ]
+        ]
+       ],
+       [
+        1,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          0,
+          0
+         ],
+         [
+          0,
+          1
+         ],
+         [
+          0,
+          12
+         ],
+         [
+          1,
+          1
+         ],
+         [
+          1,
+          2
+         ],
+         [
+          1,
+          4
+         ],
+         [
+          1,
+          7
+         ],
+         [
+          1,
+          57
+         ],
+         [
+          1,
+          58
+         ],
+         [
+          1,
+          59
+         ],
+         [
+          1,
+          60
+         ]
+        ]
+       ],
+       [
+        2,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          0,
+          0
+         ],
+         [
+          0,
+          1
+         ],
+         [
+          0,
+          11
+         ],
+         [
+          2,
+          1
+         ],
+         [
+          2,
+          2
+         ],
+         [
+          2,
+          4
+         ],
+         [
+          2,
+          7
+         ],
+         [
+          2,
+          57
+         ],
+         [
+          2,
+          58
+         ],
+         [
+          2,
+          59
+         ],
+         [
+          2,
+          60
+         ]
+        ]
+       ]
+      ],
+      "derived_supply_targets": [
+       [
+        0,
+        11
+       ],
+       [
+        0,
+        12
+       ]
+      ],
+      "derived_supply_writes": [
+       [
+        0,
+        48,
+        0,
+        12,
+        1
+       ],
+       [
+        1,
+        48,
+        0,
+        12,
+        2
+       ],
+       [
+        2,
+        48,
+        0,
+        11,
+        2
+       ]
+      ],
       "eligible_actor_address": [],
       "eligible_count": 0,
       "history_after_fields_11_12": [
@@ -3297,6 +5073,7 @@
       ],
       "history_changed_fields": [],
       "offered_structural_identities_same_as_stage1": true,
+      "per_tick_requested_within_GRANT": true,
       "post_stage_delta_keys": [],
       "q_legal": true,
       "q_legal_checked": true,
@@ -3310,6 +5087,7 @@
       ],
       "stage": 1,
       "status": "COMMIT",
+      "successor_credit_after_stage": 12539,
       "support_keys_per_relation": [
        [],
        [],
@@ -3321,6 +5099,7 @@
     "v": 2
    },
    {
+    "changed_supply_values_on_existing_locus_target": [],
     "converged_fixed_point": true,
     "converged_history_fields_11_12": [
      2,
@@ -3341,8 +5120,12 @@
       12
      ]
     ],
+    "new_reader_loci_count": 0,
+    "new_reader_loci_formed": false,
     "new_reader_or_new_supply_target_formed": false,
-    "note": "Conditional repeated relation stage under unchanged physical phases, same native offered structure and sufficient credit assumption; each stage model is revalidated on post-stage rows/history. Not an archived native call or recursive accumulation.",
+    "new_supply_targets_count": 0,
+    "new_supply_targets_formed": false,
+    "note": "Conditional repeated relation stage under unchanged physical phases and same native offered structure; each stage passes per-tick raw/requested GRANT admission (successor credit=GRANT-charged), not prior-credit limited; each stage model is revalidated on post-stage rows/history. Continuation beyond archived endpoint requires a new authorized physical/native call. Not an archived native call or recursive accumulation.",
     "offered_structural_identities_same_all_stages": true,
     "stage2_eligible_three": true,
     "stage2_new_target12_change": false,
@@ -3388,13 +5171,206 @@
       "compare_charged": true,
       "credit_raw_ok": true,
       "credit_requested_ok": true,
-      "cumulative_charged_cost": 40717,
-      "cumulative_requested_cost": 40717,
-      "cumulative_within_single_GRANT": true,
+      "cumulative_charged_arithmetic_sum_not_credit_limit": 40717,
+      "cumulative_requested_arithmetic_sum_not_credit_limit": 40717,
       "delta_keys": [
        [
         0,
         11
+       ]
+      ],
+      "derived_reader_loci": [
+       [
+        0,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         1
+        ],
+        [
+         [
+          0,
+          1
+         ],
+         [
+          0,
+          2
+         ],
+         [
+          0,
+          4
+         ],
+         [
+          0,
+          12
+         ],
+         [
+          0,
+          57
+         ],
+         [
+          0,
+          58
+         ],
+         [
+          0,
+          59
+         ],
+         [
+          0,
+          60
+         ]
+        ]
+       ],
+       [
+        1,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          0,
+          0
+         ],
+         [
+          0,
+          1
+         ],
+         [
+          0,
+          12
+         ],
+         [
+          1,
+          1
+         ],
+         [
+          1,
+          2
+         ],
+         [
+          1,
+          4
+         ],
+         [
+          1,
+          7
+         ],
+         [
+          1,
+          57
+         ],
+         [
+          1,
+          58
+         ],
+         [
+          1,
+          59
+         ],
+         [
+          1,
+          60
+         ]
+        ]
+       ],
+       [
+        2,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          0,
+          0
+         ],
+         [
+          0,
+          1
+         ],
+         [
+          0,
+          11
+         ],
+         [
+          2,
+          1
+         ],
+         [
+          2,
+          2
+         ],
+         [
+          2,
+          4
+         ],
+         [
+          2,
+          7
+         ],
+         [
+          2,
+          57
+         ],
+         [
+          2,
+          58
+         ],
+         [
+          2,
+          59
+         ],
+         [
+          2,
+          60
+         ]
+        ]
+       ]
+      ],
+      "derived_supply_targets": [
+       [
+        0,
+        11
+       ],
+       [
+        0,
+        12
+       ]
+      ],
+      "derived_supply_writes": [
+       [
+        0,
+        48,
+        0,
+        12,
+        1
+       ],
+       [
+        1,
+        48,
+        0,
+        12,
+        2
+       ],
+       [
+        2,
+        48,
+        0,
+        11,
+        2
        ]
       ],
       "eligible_actor_address": [
@@ -3427,6 +5403,7 @@
        }
       ],
       "offered_structural_identities_same_as_stage1": true,
+      "per_tick_requested_within_GRANT": true,
       "post_stage_delta_keys": [
        [
         0,
@@ -3454,6 +5431,7 @@
       ],
       "stage": 1,
       "status": "COMMIT",
+      "successor_credit_after_stage": 12531,
       "support_keys_per_relation": [
        [
         [
@@ -3525,13 +5503,206 @@
       "compare_charged": true,
       "credit_raw_ok": true,
       "credit_requested_ok": true,
-      "cumulative_charged_cost": 81434,
-      "cumulative_requested_cost": 81434,
-      "cumulative_within_single_GRANT": false,
+      "cumulative_charged_arithmetic_sum_not_credit_limit": 81434,
+      "cumulative_requested_arithmetic_sum_not_credit_limit": 81434,
       "delta_keys": [
        [
         0,
         12
+       ]
+      ],
+      "derived_reader_loci": [
+       [
+        0,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         1
+        ],
+        [
+         [
+          0,
+          1
+         ],
+         [
+          0,
+          2
+         ],
+         [
+          0,
+          4
+         ],
+         [
+          0,
+          12
+         ],
+         [
+          0,
+          57
+         ],
+         [
+          0,
+          58
+         ],
+         [
+          0,
+          59
+         ],
+         [
+          0,
+          60
+         ]
+        ]
+       ],
+       [
+        1,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          0,
+          0
+         ],
+         [
+          0,
+          1
+         ],
+         [
+          0,
+          12
+         ],
+         [
+          1,
+          1
+         ],
+         [
+          1,
+          2
+         ],
+         [
+          1,
+          4
+         ],
+         [
+          1,
+          7
+         ],
+         [
+          1,
+          57
+         ],
+         [
+          1,
+          58
+         ],
+         [
+          1,
+          59
+         ],
+         [
+          1,
+          60
+         ]
+        ]
+       ],
+       [
+        2,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          0,
+          0
+         ],
+         [
+          0,
+          1
+         ],
+         [
+          0,
+          11
+         ],
+         [
+          2,
+          1
+         ],
+         [
+          2,
+          2
+         ],
+         [
+          2,
+          4
+         ],
+         [
+          2,
+          7
+         ],
+         [
+          2,
+          57
+         ],
+         [
+          2,
+          58
+         ],
+         [
+          2,
+          59
+         ],
+         [
+          2,
+          60
+         ]
+        ]
+       ]
+      ],
+      "derived_supply_targets": [
+       [
+        0,
+        11
+       ],
+       [
+        0,
+        12
+       ]
+      ],
+      "derived_supply_writes": [
+       [
+        0,
+        48,
+        0,
+        12,
+        1
+       ],
+       [
+        1,
+        48,
+        0,
+        12,
+        2
+       ],
+       [
+        2,
+        48,
+        0,
+        11,
+        2
        ]
       ],
       "eligible_actor_address": [
@@ -3564,6 +5735,7 @@
        }
       ],
       "offered_structural_identities_same_as_stage1": true,
+      "per_tick_requested_within_GRANT": true,
       "post_stage_delta_keys": [],
       "q_legal": true,
       "q_legal_checked": true,
@@ -3577,6 +5749,7 @@
       ],
       "stage": 2,
       "status": "COMMIT",
+      "successor_credit_after_stage": 12531,
       "support_keys_per_relation": [
        [
         [
@@ -3621,6 +5794,7 @@
       }
      }
     ],
+    "supply_values_changed_on_existing_locus_target": false,
     "v": 2
    }
   ],
@@ -3631,7 +5805,7 @@
    "all_d1_stage2_eligible_three": true,
    "all_d1_stage2_table_index2_result2": true,
    "all_stages_offered_structure_unchanged": true,
-   "cumulative_requested_exceeds_single_GRANT_for_d1": true,
+   "all_stages_per_tick_requested_within_GRANT": true,
    "d0_locally_inactive": true,
    "d1_stage1_post_delta_keys_by_v": {
     "0": [
@@ -3672,13 +5846,44 @@
     ],
     "2": []
    },
+   "new_reader_or_supply_target_derived_from_stages": true,
    "no_new_reader_or_supply_target_in_recurrence": true,
+   "no_supply_value_change_in_recurrence": true,
    "v0_v1_stage2_new_target12_change_and_stage3_same_value_clear": true,
    "v2_stage2_same_value_no_change": true
   },
+  "credit_rule_correction": {
+   "archive_evidence": {
+    "call0_charged": 40709,
+    "call0_remaining_credit": 12539,
+    "call1_charged": 40717,
+    "call1_committed_despite_charged_exceeding_call0_remaining": true,
+    "call1_remaining_credit": 12531
+   },
+   "native_source": "bases/U1-R/src/u1r/unified_history_v2.py",
+   "native_source_matching_lines": [
+    "if raw_total > GRANT:",
+    "if requested > GRANT:",
+    "after_inner = HistoryWorld(b._successor(rows, GRANT - charged), h_new)"
+   ],
+   "native_source_sha256": "1802885ae7852492173330d3d039b6ac8072274417b3a0c2356510bd50d5f9e3",
+   "previous_a_interpretation": "INCORRECT: cumulative requested sum compared to single GRANT was treated as a multi-tick physical credit limit; corrected; no extra credit requirement is established for stage2",
+   "rule": "per-tick raw_total/requested compared with GRANT; successor stores GRANT-charged; prior remaining credit is not an admission bound",
+   "source_checks": {
+    "raw_total_compared_to_GRANT": true,
+    "requested_compared_to_GRANT": true,
+    "successor_stores_GRANT_minus_charged": true
+   },
+   "stage2_admission": {
+    "GRANT": 53248,
+    "raw": 40709,
+    "requested": 40717,
+    "requested_le_GRANT": true
+   }
+  },
   "domain": {
-   "condition": "Conditional on unchanged other fields/guards/physical phases and sufficient credit; not an archived native call or recursive accumulation",
-   "held_fixed": "offered structural identities and write maps; unified profile; token ABSENT; tick unchanged; active/occupied slots; sufficient credit assumed per stage",
+   "condition": "Conditional on unchanged other fields/guards/physical phases; each stage passes per-tick raw/requested GRANT admission, successor credit=GRANT-charged; continuation beyond archived endpoint requires new authorized physical/native call; not archived or recursive accumulation",
+   "held_fixed": "offered reader loci/read coordinates/targets/values; unified profile; token ABSENT; tick unchanged; active/occupied slots",
    "no_machine_transition": true,
    "phase_boundary": "Each stage starts from post-stage rows/history as the next pure relation-stage pre_rel boundary; physical input/age/gate are not replayed or changed",
    "source": "artifacts/U1_R_UNIFIED/unified_history_v2/continuous_validation_8_result.json#S_endogenous_cond_chain.call1 relation-stage derived variants"
@@ -3687,6 +5892,83 @@
    "continuous8_S_endogenous_cond_chain": {
     "accepted_count_call0": 1,
     "accepted_count_call1": 3,
+    "activation_changed": true,
+    "activation_state_call0": [
+     [
+      0,
+      48,
+      [],
+      false
+     ],
+     [
+      1,
+      48,
+      [],
+      false
+     ],
+     [
+      2,
+      48,
+      [
+       [
+        [
+         2,
+         2
+        ],
+        1,
+        2
+       ]
+      ],
+      true
+     ]
+    ],
+    "activation_state_call1": [
+     [
+      0,
+      48,
+      [
+       [
+        [
+         0,
+         11
+        ],
+        0,
+        2
+       ]
+      ],
+      true
+     ],
+     [
+      1,
+      48,
+      [
+       [
+        [
+         0,
+         11
+        ],
+        0,
+        2
+       ]
+      ],
+      true
+     ],
+     [
+      2,
+      48,
+      [
+       [
+        [
+         0,
+         11
+        ],
+        0,
+        2
+       ]
+      ],
+      true
+     ]
+    ],
     "call1_relation_changes": [
      [
       [
@@ -3698,70 +5980,53 @@
      ]
     ],
     "calls": 2,
-    "classification": "context_or_eligibility_change_no_new_reader_or_new_offered_target",
+    "causal_provenance": {
+     "archive": "artifacts/U1_R_UNIFIED/unified_history_v2/continuous_validation_8_result.json",
+     "calls": 2,
+     "event": "continuous8_S_endogenous_cond_chain",
+     "evidence_class": "actual_archived_constructed_seed_chain"
+    },
+    "changed_offered_supply_values_on_existing_locus_target": [],
+    "classification": "activation_or_context_change_no_new_reader_target_or_value",
     "has_new_material_change": true,
     "label": "continuous8_S_endogenous_cond_chain",
-    "new_accepted_structural_relations": [
+    "new_accepted_reader_loci": [
      {
       "actor": 0,
       "address": 48,
       "kind": "WRITE",
-      "reads": [
+      "read_coordinates": [
        [
-        [
-         0,
-         1
-        ],
-        2
-       ],
-       [
-        [
-         0,
-         2
-        ],
-        3
-       ],
-       [
-        [
-         0,
-         4
-        ],
+        0,
         1
        ],
        [
-        [
-         0,
-         12
-        ],
-        0
-       ],
-       [
-        [
-         0,
-         57
-        ],
-        0
-       ],
-       [
-        [
-         0,
-         58
-        ],
+        0,
         2
        ],
        [
-        [
-         0,
-         59
-        ],
-        0
+        0,
+        4
        ],
        [
-        [
-         0,
-         60
-        ],
-        1
+        0,
+        12
+       ],
+       [
+        0,
+        57
+       ],
+       [
+        0,
+        58
+       ],
+       [
+        0,
+        59
+       ],
+       [
+        0,
+        60
        ]
       ],
       "word": [
@@ -3769,98 +6034,56 @@
        2,
        0,
        1
-      ],
-      "writes": [
-       [
-        [
-         0,
-         12
-        ],
-        1
-       ]
       ]
      },
      {
       "actor": 1,
       "address": 48,
       "kind": "WRITE",
-      "reads": [
+      "read_coordinates": [
        [
-        [
-         0,
-         0
-        ],
+        0,
+        0
+       ],
+       [
+        0,
         1
        ],
        [
-        [
-         0,
-         1
-        ],
+        0,
+        12
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1,
         2
        ],
        [
-        [
-         0,
-         12
-        ],
-        0
+        1,
+        4
        ],
        [
-        [
-         1,
-         1
-        ],
-        2
+        1,
+        7
        ],
        [
-        [
-         1,
-         2
-        ],
-        3
+        1,
+        57
        ],
        [
-        [
-         1,
-         4
-        ],
-        2
+        1,
+        58
        ],
        [
-        [
-         1,
-         7
-        ],
-        513
+        1,
+        59
        ],
        [
-        [
-         1,
-         57
-        ],
-        0
-       ],
-       [
-        [
-         1,
-         58
-        ],
-        2
-       ],
-       [
-        [
-         1,
-         59
-        ],
-        0
-       ],
-       [
-        [
-         1,
-         60
-        ],
-        2
+        1,
+        60
        ]
       ],
       "word": [
@@ -3868,53 +6091,207 @@
        2,
        0,
        2
-      ],
-      "writes": [
-       [
-        [
-         0,
-         12
-        ],
-        2
-       ]
       ]
      }
     ],
-    "new_accepted_target_was_already_offered": true,
-    "new_accepted_write_targets": [
+    "new_accepted_supply_targets": [
      [
       0,
       12
      ]
     ],
-    "new_offered_structural_relations": [],
-    "new_offered_write_targets": [],
+    "new_accepted_target_was_already_offered": true,
+    "new_offered_reader_loci": [],
+    "new_offered_supply_targets": [],
     "offered_count_call0": 3,
     "offered_count_call1": 3,
+    "product_changes_supply_value_on_existing_locus_target": false,
     "product_forms_new_offered_supply_target": false,
-    "product_forms_new_structural_reader": false
+    "product_forms_new_reader_locus": false
    },
    "continuous8_S_endogenous_no_table_write": {
     "accepted_count_call0": 1,
     "accepted_count_call1": 0,
+    "activation_changed": true,
+    "activation_state_call0": [
+     [
+      0,
+      48,
+      [],
+      false
+     ],
+     [
+      1,
+      48,
+      [],
+      false
+     ],
+     [
+      2,
+      48,
+      [
+       [
+        [
+         2,
+         2
+        ],
+        1,
+        2
+       ]
+      ],
+      true
+     ]
+    ],
+    "activation_state_call1": [
+     [
+      0,
+      48,
+      [],
+      false
+     ],
+     [
+      1,
+      48,
+      [],
+      false
+     ],
+     [
+      2,
+      48,
+      [],
+      false
+     ]
+    ],
     "call1_relation_changes": [],
     "calls": 2,
-    "classification": "no_new_reader_or_new_offered_target_and_no_new_material_change",
+    "causal_provenance": {
+     "archive": "artifacts/U1_R_UNIFIED/unified_history_v2/continuous_validation_8_result.json",
+     "calls": 2,
+     "event": "continuous8_S_endogenous_no_table_write",
+     "evidence_class": "actual_archived_constructed_seed_chain"
+    },
+    "changed_offered_supply_values_on_existing_locus_target": [],
+    "classification": "activation_or_context_change_no_new_reader_target_or_value",
     "has_new_material_change": false,
     "label": "continuous8_S_endogenous_no_table_write",
-    "new_accepted_structural_relations": [],
+    "new_accepted_reader_loci": [],
+    "new_accepted_supply_targets": [],
     "new_accepted_target_was_already_offered": false,
-    "new_accepted_write_targets": [],
-    "new_offered_structural_relations": [],
-    "new_offered_write_targets": [],
+    "new_offered_reader_loci": [],
+    "new_offered_supply_targets": [],
     "offered_count_call0": 3,
     "offered_count_call1": 3,
+    "product_changes_supply_value_on_existing_locus_target": false,
     "product_forms_new_offered_supply_target": false,
-    "product_forms_new_structural_reader": false
+    "product_forms_new_reader_locus": false
    },
    "fixed8_S_uh2_rule_chain": {
     "accepted_count_call0": 2,
     "accepted_count_call1": 3,
+    "activation_changed": true,
+    "activation_state_call0": [
+     [
+      1,
+      48,
+      [
+       [
+        [
+         1,
+         2
+        ],
+        1,
+        0
+       ]
+      ],
+      true
+     ],
+     [
+      2,
+      48,
+      [
+       [
+        [
+         2,
+         2
+        ],
+        2,
+        3
+       ]
+      ],
+      true
+     ]
+    ],
+    "activation_state_call1": [
+     [
+      0,
+      0,
+      [
+       [
+        [
+         0,
+         9
+        ],
+        2,
+        0
+       ],
+       [
+        [
+         0,
+         12
+        ],
+        0,
+        1
+       ]
+      ],
+      true
+     ],
+     [
+      1,
+      48,
+      [
+       [
+        [
+         0,
+         9
+        ],
+        2,
+        0
+       ],
+       [
+        [
+         0,
+         12
+        ],
+        0,
+        1
+       ]
+      ],
+      true
+     ],
+     [
+      2,
+      48,
+      [
+       [
+        [
+         0,
+         9
+        ],
+        2,
+        0
+       ],
+       [
+        [
+         0,
+         12
+        ],
+        0,
+        1
+       ]
+      ],
+      true
+     ]
+    ],
     "call1_relation_changes": [
      [
       [
@@ -3926,70 +6303,53 @@
      ]
     ],
     "calls": 2,
-    "classification": "new_structural_reader_and_new_offered_supply_target",
+    "causal_provenance": {
+     "archive": "artifacts/U1_R_UNIFIED/unified_history_v2/validation_8_result.json",
+     "calls": 2,
+     "event": "fixed8_S_uh2_rule_chain",
+     "evidence_class": "actual_archived_constructed_seed_chain"
+    },
+    "changed_offered_supply_values_on_existing_locus_target": [],
+    "classification": "new_reader_locus_and_new_offered_supply_target",
     "has_new_material_change": true,
     "label": "fixed8_S_uh2_rule_chain",
-    "new_accepted_structural_relations": [
+    "new_accepted_reader_loci": [
      {
       "actor": 0,
       "address": 0,
       "kind": "WRITE",
-      "reads": [
+      "read_coordinates": [
        [
-        [
-         0,
-         1
-        ],
-        2
-       ],
-       [
-        [
-         0,
-         2
-        ],
-        6
-       ],
-       [
-        [
-         0,
-         4
-        ],
-        2
-       ],
-       [
-        [
-         0,
-         9
-        ],
-        0
-       ],
-       [
-        [
-         0,
-         10
-        ],
-        2
-       ],
-       [
-        [
-         0,
-         11
-        ],
-        0
-       ],
-       [
-        [
-         0,
-         12
-        ],
+        0,
         1
        ],
        [
-        [
-         0,
-         15
-        ],
-        0
+        0,
+        2
+       ],
+       [
+        0,
+        4
+       ],
+       [
+        0,
+        9
+       ],
+       [
+        0,
+        10
+       ],
+       [
+        0,
+        11
+       ],
+       [
+        0,
+        12
+       ],
+       [
+        0,
+        15
        ]
       ],
       "word": [
@@ -3997,86 +6357,53 @@
        2,
        0,
        1
-      ],
-      "writes": [
-       [
-        [
-         0,
-         15
-        ],
-        2
-       ]
       ]
      }
     ],
-    "new_accepted_target_was_already_offered": false,
-    "new_accepted_write_targets": [
+    "new_accepted_supply_targets": [
      [
       0,
       15
      ]
     ],
-    "new_offered_structural_relations": [
+    "new_accepted_target_was_already_offered": false,
+    "new_offered_reader_loci": [
      {
       "actor": 0,
       "address": 0,
       "kind": "WRITE",
-      "reads": [
+      "read_coordinates": [
        [
-        [
-         0,
-         1
-        ],
-        2
-       ],
-       [
-        [
-         0,
-         2
-        ],
-        6
-       ],
-       [
-        [
-         0,
-         4
-        ],
-        2
-       ],
-       [
-        [
-         0,
-         9
-        ],
-        0
-       ],
-       [
-        [
-         0,
-         10
-        ],
-        2
-       ],
-       [
-        [
-         0,
-         11
-        ],
-        0
-       ],
-       [
-        [
-         0,
-         12
-        ],
+        0,
         1
        ],
        [
-        [
-         0,
-         15
-        ],
-        0
+        0,
+        2
+       ],
+       [
+        0,
+        4
+       ],
+       [
+        0,
+        9
+       ],
+       [
+        0,
+        10
+       ],
+       [
+        0,
+        11
+       ],
+       [
+        0,
+        12
+       ],
+       [
+        0,
+        15
        ]
       ],
       "word": [
@@ -4084,19 +6411,10 @@
        2,
        0,
        1
-      ],
-      "writes": [
-       [
-        [
-         0,
-         15
-        ],
-        2
-       ]
       ]
      }
     ],
-    "new_offered_write_targets": [
+    "new_offered_supply_targets": [
      [
       0,
       15
@@ -4104,12 +6422,101 @@
     ],
     "offered_count_call0": 2,
     "offered_count_call1": 3,
+    "product_changes_supply_value_on_existing_locus_target": false,
     "product_forms_new_offered_supply_target": true,
-    "product_forms_new_structural_reader": true
+    "product_forms_new_reader_locus": true
    },
    "us1_14_S_recombine_both": {
     "accepted_count_call0": 2,
     "accepted_count_call1": 3,
+    "activation_changed": true,
+    "activation_state_call0": [
+     [
+      1,
+      48,
+      [
+       [
+        [
+         1,
+         2
+        ],
+        1,
+        0
+       ]
+      ],
+      true
+     ],
+     [
+      2,
+      48,
+      [
+       [
+        [
+         2,
+         2
+        ],
+        2,
+        3
+       ]
+      ],
+      true
+     ]
+    ],
+    "activation_state_call1": [
+     [
+      0,
+      0,
+      [
+       [
+        [
+         0,
+         9
+        ],
+        2,
+        0
+       ],
+       [
+        [
+         0,
+         12
+        ],
+        0,
+        1
+       ]
+      ],
+      true
+     ],
+     [
+      1,
+      48,
+      [
+       [
+        [
+         0,
+         9
+        ],
+        2,
+        0
+       ]
+      ],
+      true
+     ],
+     [
+      2,
+      48,
+      [
+       [
+        [
+         0,
+         12
+        ],
+        0,
+        1
+       ]
+      ],
+      true
+     ]
+    ],
     "call1_relation_changes": [
      [
       [
@@ -4121,70 +6528,53 @@
      ]
     ],
     "calls": 2,
-    "classification": "new_structural_reader_and_new_offered_supply_target",
+    "causal_provenance": {
+     "archive": "artifacts/U1_R_UNIFIED/unified_substrate_v1/validation_14_result.json",
+     "calls": 2,
+     "event": "us1_14_S_recombine_both",
+     "evidence_class": "actual_archived_constructed_seed_chain"
+    },
+    "changed_offered_supply_values_on_existing_locus_target": [],
+    "classification": "new_reader_locus_and_new_offered_supply_target",
     "has_new_material_change": true,
     "label": "us1_14_S_recombine_both",
-    "new_accepted_structural_relations": [
+    "new_accepted_reader_loci": [
      {
       "actor": 0,
       "address": 0,
       "kind": "WRITE",
-      "reads": [
+      "read_coordinates": [
        [
-        [
-         0,
-         1
-        ],
-        2
-       ],
-       [
-        [
-         0,
-         2
-        ],
-        6
-       ],
-       [
-        [
-         0,
-         4
-        ],
-        2
-       ],
-       [
-        [
-         0,
-         9
-        ],
-        0
-       ],
-       [
-        [
-         0,
-         10
-        ],
-        2
-       ],
-       [
-        [
-         0,
-         11
-        ],
-        0
-       ],
-       [
-        [
-         0,
-         12
-        ],
+        0,
         1
        ],
        [
-        [
-         0,
-         15
-        ],
-        0
+        0,
+        2
+       ],
+       [
+        0,
+        4
+       ],
+       [
+        0,
+        9
+       ],
+       [
+        0,
+        10
+       ],
+       [
+        0,
+        11
+       ],
+       [
+        0,
+        12
+       ],
+       [
+        0,
+        15
        ]
       ],
       "word": [
@@ -4192,86 +6582,53 @@
        2,
        0,
        1
-      ],
-      "writes": [
-       [
-        [
-         0,
-         15
-        ],
-        2
-       ]
       ]
      }
     ],
-    "new_accepted_target_was_already_offered": false,
-    "new_accepted_write_targets": [
+    "new_accepted_supply_targets": [
      [
       0,
       15
      ]
     ],
-    "new_offered_structural_relations": [
+    "new_accepted_target_was_already_offered": false,
+    "new_offered_reader_loci": [
      {
       "actor": 0,
       "address": 0,
       "kind": "WRITE",
-      "reads": [
+      "read_coordinates": [
        [
-        [
-         0,
-         1
-        ],
-        2
-       ],
-       [
-        [
-         0,
-         2
-        ],
-        6
-       ],
-       [
-        [
-         0,
-         4
-        ],
-        2
-       ],
-       [
-        [
-         0,
-         9
-        ],
-        0
-       ],
-       [
-        [
-         0,
-         10
-        ],
-        2
-       ],
-       [
-        [
-         0,
-         11
-        ],
-        0
-       ],
-       [
-        [
-         0,
-         12
-        ],
+        0,
         1
        ],
        [
-        [
-         0,
-         15
-        ],
-        0
+        0,
+        2
+       ],
+       [
+        0,
+        4
+       ],
+       [
+        0,
+        9
+       ],
+       [
+        0,
+        10
+       ],
+       [
+        0,
+        11
+       ],
+       [
+        0,
+        12
+       ],
+       [
+        0,
+        15
        ]
       ],
       "word": [
@@ -4279,19 +6636,10 @@
        2,
        0,
        1
-      ],
-      "writes": [
-       [
-        [
-         0,
-         15
-        ],
-        2
-       ]
       ]
      }
     ],
-    "new_offered_write_targets": [
+    "new_offered_supply_targets": [
      [
       0,
       15
@@ -4299,44 +6647,131 @@
     ],
     "offered_count_call0": 2,
     "offered_count_call1": 3,
+    "product_changes_supply_value_on_existing_locus_target": false,
     "product_forms_new_offered_supply_target": true,
-    "product_forms_new_structural_reader": true
+    "product_forms_new_reader_locus": true
    },
    "us1_14_S_recombine_onlyB": {
     "accepted_count_call0": 1,
     "accepted_count_call1": 1,
+    "activation_changed": true,
+    "activation_state_call0": [
+     [
+      1,
+      48,
+      [
+       [
+        [
+         1,
+         2
+        ],
+        1,
+        0
+       ]
+      ],
+      true
+     ]
+    ],
+    "activation_state_call1": [
+     [
+      1,
+      48,
+      [
+       [
+        [
+         0,
+         9
+        ],
+        2,
+        0
+       ]
+      ],
+      true
+     ]
+    ],
     "call1_relation_changes": [],
     "calls": 2,
-    "classification": "no_new_reader_or_new_offered_target_and_no_new_material_change",
+    "causal_provenance": {
+     "archive": "artifacts/U1_R_UNIFIED/unified_substrate_v1/validation_14_result.json",
+     "calls": 2,
+     "event": "us1_14_S_recombine_onlyB",
+     "evidence_class": "actual_archived_constructed_seed_chain"
+    },
+    "changed_offered_supply_values_on_existing_locus_target": [],
+    "classification": "activation_or_context_change_no_new_reader_target_or_value",
     "has_new_material_change": false,
     "label": "us1_14_S_recombine_onlyB",
-    "new_accepted_structural_relations": [],
+    "new_accepted_reader_loci": [],
+    "new_accepted_supply_targets": [],
     "new_accepted_target_was_already_offered": false,
-    "new_accepted_write_targets": [],
-    "new_offered_structural_relations": [],
-    "new_offered_write_targets": [],
+    "new_offered_reader_loci": [],
+    "new_offered_supply_targets": [],
     "offered_count_call0": 1,
     "offered_count_call1": 1,
+    "product_changes_supply_value_on_existing_locus_target": false,
     "product_forms_new_offered_supply_target": false,
-    "product_forms_new_structural_reader": false
+    "product_forms_new_reader_locus": false
    },
    "us1_14_S_recombine_onlyC": {
     "accepted_count_call0": 1,
     "accepted_count_call1": 1,
+    "activation_changed": true,
+    "activation_state_call0": [
+     [
+      2,
+      48,
+      [
+       [
+        [
+         2,
+         2
+        ],
+        2,
+        3
+       ]
+      ],
+      true
+     ]
+    ],
+    "activation_state_call1": [
+     [
+      2,
+      48,
+      [
+       [
+        [
+         0,
+         12
+        ],
+        0,
+        1
+       ]
+      ],
+      true
+     ]
+    ],
     "call1_relation_changes": [],
     "calls": 2,
-    "classification": "no_new_reader_or_new_offered_target_and_no_new_material_change",
+    "causal_provenance": {
+     "archive": "artifacts/U1_R_UNIFIED/unified_substrate_v1/validation_14_result.json",
+     "calls": 2,
+     "event": "us1_14_S_recombine_onlyC",
+     "evidence_class": "actual_archived_constructed_seed_chain"
+    },
+    "changed_offered_supply_values_on_existing_locus_target": [],
+    "classification": "activation_or_context_change_no_new_reader_target_or_value",
     "has_new_material_change": false,
     "label": "us1_14_S_recombine_onlyC",
-    "new_accepted_structural_relations": [],
+    "new_accepted_reader_loci": [],
+    "new_accepted_supply_targets": [],
     "new_accepted_target_was_already_offered": false,
-    "new_accepted_write_targets": [],
-    "new_offered_structural_relations": [],
-    "new_offered_write_targets": [],
+    "new_offered_reader_loci": [],
+    "new_offered_supply_targets": [],
     "offered_count_call0": 1,
     "offered_count_call1": 1,
+    "product_changes_supply_value_on_existing_locus_target": false,
     "product_forms_new_offered_supply_target": false,
-    "product_forms_new_structural_reader": false
+    "product_forms_new_reader_locus": false
    }
   },
   "schema": "u1r-uh2-conditional-recurrence-and-existing-chain-comparison-v1"
@@ -4499,8 +6934,37 @@
   "same_offered_edge_identities_across_calls": true,
   "trajectory": "actual archived UH2 continuous8 S_endogenous_cond_chain call0->call1"
  },
+ "credit_rule_correction": {
+  "archive_evidence": {
+   "call0_charged": 40709,
+   "call0_remaining_credit": 12539,
+   "call1_charged": 40717,
+   "call1_committed_despite_charged_exceeding_call0_remaining": true,
+   "call1_remaining_credit": 12531
+  },
+  "native_source": "bases/U1-R/src/u1r/unified_history_v2.py",
+  "native_source_matching_lines": [
+   "if raw_total > GRANT:",
+   "if requested > GRANT:",
+   "after_inner = HistoryWorld(b._successor(rows, GRANT - charged), h_new)"
+  ],
+  "native_source_sha256": "1802885ae7852492173330d3d039b6ac8072274417b3a0c2356510bd50d5f9e3",
+  "previous_a_interpretation": "INCORRECT: cumulative requested sum compared to single GRANT was treated as a multi-tick physical credit limit; corrected; no extra credit requirement is established for stage2",
+  "rule": "per-tick raw_total/requested compared with GRANT; successor stores GRANT-charged; prior remaining credit is not an admission bound",
+  "source_checks": {
+   "raw_total_compared_to_GRANT": true,
+   "requested_compared_to_GRANT": true,
+   "successor_stores_GRANT_minus_charged": true
+  },
+  "stage2_admission": {
+   "GRANT": 53248,
+   "raw": 40709,
+   "requested": 40717,
+   "requested_le_GRANT": true
+  }
+ },
  "evidence_separation": {
-  "audit_basis": "D AUD-645-650 raw extraction, six conditional cases and conditional recurrence were checked here with independent pure functions and SHA256 hashes binding archives and imported implementation modules; no native transition, new budget, or frozen change.",
+  "audit_basis": "D AUD-651-656 independent projection check, credit-rule source correction, separated reader/supply/activation classification and conditional recurrence re-derived here with SHA256 archive/implementation-module bindings; no native transition, new budget, or frozen change.",
   "constructed_mathematical_variants": "3x2 relation-stage conditional grid, odd-arg/even variants, and endpoint/restore patches are pure mathematical variants, not actual archived commits or native runs.",
   "external_physical_sources": "widechar external token (actual archived single call); E5 gate/TTL from separate D04 v0.3 lineage (README verified elsewhere); not UH2 natural evidence.",
   "internal_products": "fixed/continuous actual archived finite chains; US1 actual archived joint rule formation.",
@@ -5061,7 +7525,465 @@
    ]
   }
  },
- "schema": "u1r-uh2-existing-product-enabling-analysis-v4-aud645-650",
+ "organization_to_organization_causal_dependency": {
+  "comparison_findings": {
+   "continuous_context_word_changed_by_product_field11_and_table_selection_changed_0_to_2": true,
+   "continuous_no_new_reader_locus_or_offered_target": true,
+   "fixed_and_us1_decode_changes_from_unsupported_to_self_WRITE": true,
+   "fixed_and_us1_share_new_reader_locus_actor0_addr0": true,
+   "fixed_and_us1_word_formed_by_call0_products_fields9_12": true,
+   "organization_to_organization_dependency_distinguishes_locus_formation_from_context_change": true
+  },
+  "continuous8_S_endogenous_cond_chain": {
+   "activation_changed": true,
+   "addr0_window_word_call0": [
+    2,
+    1,
+    0,
+    0
+   ],
+   "addr0_window_word_call1": [
+    2,
+    1,
+    2,
+    0
+   ],
+   "archive": "artifacts/U1_R_UNIFIED/unified_history_v2/continuous_validation_8_result.json",
+   "call0_changed_products": [
+    {
+     "field": [
+      0,
+      11
+     ],
+     "new": 2,
+     "old": 0
+    }
+   ],
+   "causal_provenance": {
+    "calls": 2,
+    "evidence_class": "actual_archived_constructed_seed_chain"
+   },
+   "changed_offered_supply_values": [],
+   "decode_call0": {
+    "arg": 0,
+    "kind": "UNSUPPORTED",
+    "op": 7
+   },
+   "decode_call1": {
+    "arg": 6,
+    "kind": "UNSUPPORTED",
+    "op": 7
+   },
+   "event": "continuous8_S_endogenous_cond_chain",
+   "existing_target_conflict_table_index": 2,
+   "existing_target_output_changed": true,
+   "label": "continuous8_S_endogenous_cond_chain",
+   "new_offered_supply_targets": [],
+   "new_reader_loci": [],
+   "new_reader_locus_details": [],
+   "organization_causal_dependency_type": "organization_changes_existing_reader_context_or_activation_no_new_locus_or_target",
+   "word_cells_overlap_call0_products": [
+    [
+     0,
+     11
+    ]
+   ],
+   "word_changed_by_products": true,
+   "word_selected_entry_call0": 0,
+   "word_selected_entry_call1": 2
+  },
+  "fixed8_S_uh2_rule_chain": {
+   "activation_changed": true,
+   "addr0_window_word_call0": [
+    2,
+    2,
+    0,
+    0
+   ],
+   "addr0_window_word_call1": [
+    0,
+    2,
+    0,
+    1
+   ],
+   "archive": "artifacts/U1_R_UNIFIED/unified_history_v2/validation_8_result.json",
+   "call0_changed_products": [
+    {
+     "field": [
+      0,
+      9
+     ],
+     "new": 0,
+     "old": 2
+    },
+    {
+     "field": [
+      0,
+      12
+     ],
+     "new": 1,
+     "old": 0
+    }
+   ],
+   "causal_provenance": {
+    "calls": 2,
+    "evidence_class": "actual_archived_constructed_seed_chain"
+   },
+   "changed_offered_supply_values": [],
+   "decode_call0": {
+    "arg": 0,
+    "kind": "UNSUPPORTED",
+    "op": 8
+   },
+   "decode_call1": {
+    "arg": 1,
+    "arg_parity": 1,
+    "child_required": false,
+    "kind": "WRITE",
+    "op": 2
+   },
+   "event": "fixed8_S_uh2_rule_chain",
+   "existing_target_conflict_table_index": null,
+   "existing_target_output_changed": false,
+   "label": "fixed8_S_uh2_rule_chain",
+   "new_offered_supply_targets": [
+    [
+     0,
+     15
+    ]
+   ],
+   "new_reader_loci": [
+    {
+     "actor": 0,
+     "address": 0,
+     "kind": "WRITE",
+     "read_coordinates": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       0,
+       9
+      ],
+      [
+       0,
+       10
+      ],
+      [
+       0,
+       11
+      ],
+      [
+       0,
+       12
+      ],
+      [
+       0,
+       15
+      ]
+     ],
+     "word": [
+      0,
+      2,
+      0,
+      1
+     ]
+    }
+   ],
+   "new_reader_locus_details": [
+    {
+     "read_coordinates_overlap_products": [
+      [
+       0,
+       9
+      ],
+      [
+       0,
+       12
+      ]
+     ],
+     "reader_locus": {
+      "actor": 0,
+      "address": 0,
+      "kind": "WRITE",
+      "read_coordinates": [
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        4
+       ],
+       [
+        0,
+        9
+       ],
+       [
+        0,
+        10
+       ],
+       [
+        0,
+        11
+       ],
+       [
+        0,
+        12
+       ],
+       [
+        0,
+        15
+       ]
+      ],
+      "word": [
+       0,
+       2,
+       0,
+       1
+      ]
+     },
+     "rel_words": [
+      [
+       0,
+       2,
+       0,
+       1
+      ]
+     ],
+     "write_targets": [
+      [
+       0,
+       15
+      ]
+     ]
+    }
+   ],
+   "organization_causal_dependency_type": "organization_forms_new_reader_locus_and_new_offered_supply_target",
+   "word_cells_overlap_call0_products": [
+    [
+     0,
+     9
+    ],
+    [
+     0,
+     12
+    ]
+   ],
+   "word_changed_by_products": true,
+   "word_selected_entry_call0": null,
+   "word_selected_entry_call1": null
+  },
+  "us1_14_S_recombine_both": {
+   "activation_changed": true,
+   "addr0_window_word_call0": [
+    2,
+    2,
+    0,
+    0
+   ],
+   "addr0_window_word_call1": [
+    0,
+    2,
+    0,
+    1
+   ],
+   "archive": "artifacts/U1_R_UNIFIED/unified_substrate_v1/validation_14_result.json",
+   "call0_changed_products": [
+    {
+     "field": [
+      0,
+      9
+     ],
+     "new": 0,
+     "old": 2
+    },
+    {
+     "field": [
+      0,
+      12
+     ],
+     "new": 1,
+     "old": 0
+    }
+   ],
+   "causal_provenance": {
+    "calls": 2,
+    "evidence_class": "actual_archived_constructed_seed_chain"
+   },
+   "changed_offered_supply_values": [],
+   "decode_call0": {
+    "arg": 0,
+    "kind": "UNSUPPORTED",
+    "op": 8
+   },
+   "decode_call1": {
+    "arg": 1,
+    "arg_parity": 1,
+    "child_required": false,
+    "kind": "WRITE",
+    "op": 2
+   },
+   "event": "us1_14_S_recombine_both",
+   "existing_target_conflict_table_index": null,
+   "existing_target_output_changed": false,
+   "label": "us1_14_S_recombine_both",
+   "new_offered_supply_targets": [
+    [
+     0,
+     15
+    ]
+   ],
+   "new_reader_loci": [
+    {
+     "actor": 0,
+     "address": 0,
+     "kind": "WRITE",
+     "read_coordinates": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       0,
+       9
+      ],
+      [
+       0,
+       10
+      ],
+      [
+       0,
+       11
+      ],
+      [
+       0,
+       12
+      ],
+      [
+       0,
+       15
+      ]
+     ],
+     "word": [
+      0,
+      2,
+      0,
+      1
+     ]
+    }
+   ],
+   "new_reader_locus_details": [
+    {
+     "read_coordinates_overlap_products": [
+      [
+       0,
+       9
+      ],
+      [
+       0,
+       12
+      ]
+     ],
+     "reader_locus": {
+      "actor": 0,
+      "address": 0,
+      "kind": "WRITE",
+      "read_coordinates": [
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        4
+       ],
+       [
+        0,
+        9
+       ],
+       [
+        0,
+        10
+       ],
+       [
+        0,
+        11
+       ],
+       [
+        0,
+        12
+       ],
+       [
+        0,
+        15
+       ]
+      ],
+      "word": [
+       0,
+       2,
+       0,
+       1
+      ]
+     },
+     "rel_words": [
+      [
+       0,
+       2,
+       0,
+       1
+      ]
+     ],
+     "write_targets": [
+      [
+       0,
+       15
+      ]
+     ]
+    }
+   ],
+   "organization_causal_dependency_type": "organization_forms_new_reader_locus_and_new_offered_supply_target",
+   "word_cells_overlap_call0_products": [
+    [
+     0,
+     9
+    ],
+    [
+     0,
+     12
+    ]
+   ],
+   "word_changed_by_products": true,
+   "word_selected_entry_call0": null,
+   "word_selected_entry_call1": null
+  }
+ },
+ "schema": "u1r-uh2-existing-product-enabling-analysis-v5-aud651-656",
  "sources": {
   "continuous8": {
    "path": "artifacts/U1_R_UNIFIED/unified_history_v2/continuous_validation_8_result.json",
@@ -5078,6 +8000,10 @@
   "fixed8": {
    "path": "artifacts/U1_R_UNIFIED/unified_history_v2/validation_8_result.json",
    "sha256": "837a4ef760865cd6a9385e01a1e8b3efc3dbbf5cfd6e586fa0457758e0e58381"
+  },
+  "native_uh2_source": {
+   "path": "bases/U1-R/src/u1r/unified_history_v2.py",
+   "sha256": "1802885ae7852492173330d3d039b6ac8072274417b3a0c2356510bd50d5f9e3"
   },
   "us1_14": {
    "path": "artifacts/U1_R_UNIFIED/unified_substrate_v1/validation_14_result.json",

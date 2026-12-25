@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-25 A · Q-GAP13-5 AUD-651—656信用纠正、读者供给分离与组织依赖（零转移）。** [裁决](decisions/A_UH2_AUD651_656_CREDIT_RULE_READER_SUPPLY_SEPARATION_AND_ORGANIZATION.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/RECURRENCE_ORGANIZATION_AUDIT.md) · [产品使能v5](science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json) · [MAP](PROJECT_MAP.md)。接受651-656；**纠正A先前信用错误**：原生每拍raw/requested vs GRANT、后继存GRANT-charged，call0/1剩12539/12531且call1 charged40717>12539仍COMMIT；stage2 req40717≤GRANT准入通过，无额外信用要求；归档planned2耗尽/cursor2<tape3非EOF/授权耗尽/信用非耗尽/物理阶段可异。分离读者位点坐标/供给目标/供给值/激活/来源：fixed与US1 both新actor0 addr0读者位点+新目标15；连续cond仅激活上下文无新位点/目标/值；no_table_write/onlyB/C无新target；递推new reader/target由阶段派生非字面。组织到组织依赖：fixed/US1产物9,12改word[2,2,0,0]op8→[0,2,0,1]op2 self WRITE，重叠新读者word/读坐标并形成目标15；连续产物11改word[2,1,0,0]→[2,1,2,0]均op7不支持，表项0→2激活既有目标12无新位点/目标。零机器转移；不新运行预算网格候选不改冻结旧入口证据；MAP无节点边变化；GAP13/U10/Φ OPEN，9b/10未通过。
+
+
 **2026-12-25 A · Q-GAP13-5 AUD-645—650模型修正、条件递推与既有链对比（零转移）。** [裁决](decisions/A_UH2_AUD645_650_CONDITIONAL_RECURRENCE_AND_EXISTING_CHAINS.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/EXECUTABLE_CAUSAL_CLOSURE_AUDIT.md) · [产品使能v4](science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json) · [MAP](PROJECT_MAP.md)。接受645-650；修输入合法性强制、q_legal信用拒绝None/q_checked false、requested/charged/compare_charged/组合请求与扣费分离、support仅raw≤GRANT后算、8个u1r模块源SHA绑定、归档rows_out全等与accepted身份全等（四调用全通过）。条件递推d1：stage1后delta v0{11}/v1{11,12}/v2{12}全在窗口9..12；stage2三例eligible3表index2=2写11=2,12=2；v0/v1新target12改变，v2同值；stage2后v0/v1留{12}由stage3同值清，v2空；全收敛rows/history11=2,12=2；d0不活跃；无新读者/offered目标；累积requested81434/122151>GRANT为充足信用条件。实际端点= v2d1 stage1，但planned2耗尽/credit12531<stage2 raw40709，递推需额外信用+新调用，未归档未授权。既有链：fixed与US1 both新actor0 addr0 WRITE15=2+新目标15（新读者+供给目标）；连续cond上下文激活既有目标12无新读者/新offered目标；no_table_write/onlyB/C无；wide外部单拍。不新运行预算网格候选不改冻结旧入口证据；MAP无节点边变化；GAP13/U10/Φ OPEN，9b/10未通过。
 
 

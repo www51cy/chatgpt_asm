@@ -671,3 +671,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-25 A · Q-GAP13-5 AUD-525—530 ECP-1工作量与因果负控（零转移）
 
 [裁决](../../decisions/A_UH2_AUD525_530_ECP1_WORK_ACCOUNTING_AND_CAUSAL_CONTROL.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/ECP1_V4_NATIVE_LEDGER_AUDIT.md)、[ECP-1 v5](../../science/Q-GAP13-5_UH2_CONTINUOUS/executable_common_primitive.json)、[原生预览账本v2](../../science/Q-GAP13-5_UH2_CONTINUOUS/native_legal_preview_witness.json)、[MAP](../../PROJECT_MAP.md)。接受525-530；等价10/10、工作量4328/4328、ineligible写者因果负控、账本补全；P仅判别工程控制不晋升共同律；不建候选预算/不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。
+
+
+## 2026-12-25 A · Q-GAP13-5 AUD-531—536内容控制上下文（零转移）
+
+[裁决](../../decisions/A_UH2_AUD531_536_CONTENT_FORMED_CONTEXT_CONTROL.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/ECP1_V5_CAUSAL_CONTROL_AUDIT.md)、[ECP-1 v6](../../science/Q-GAP13-5_UH2_CONTINUOUS/executable_common_primitive.json)、[原生内容控制上下文](../../science/Q-GAP13-5_UH2_CONTINUOUS/native_content_formed_context_control.json)、[MAP](../../PROJECT_MAP.md)。接受531-536；补同值/等表项控制；结束常规ECP补丁；既有原生关系连续链写[0,11]控制冲突表项写[0,12]，fixed链改规则词形成新关系；依赖/清除/本地费用闭合；不建候选预算/不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。

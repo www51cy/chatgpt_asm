@@ -225,7 +225,54 @@
   }
  },
  "ineligible_offered_writer_causal_control": {
-  "conclusion": "An ineligible offered writer's value changes the pre-eligibility context window and therefore changes the committed result (1->2). This is declared P policy semantics, not a defect or endogenous content formation; requires explicit causal negative control in any future evaluation.",
+  "conclusion": "An ineligible offered writer's distinct value changes the pre-eligibility context window and committed result (1->2) when table entries differ; same-value third proposal and equal-table-entry controls separate multiplicity/identity from context-value effects. This is a positive intervention contrast for declared P policy semantics, not negative evidence of no effect, not a defect or endogenous content formation; synthetic S=0 supplied relations, not native causal witness.",
+  "equal_table_entry_control": {
+   "note": "With equal table entries, changing selected window 0->1 does not change result; separates window-selection effect from table-value effect.",
+   "window0_entry0": 1,
+   "window1_entry0": 1,
+   "with_third_value2": {
+    "committed_writes": [
+     {
+      "field": [
+       0,
+       18
+      ],
+      "value": 1
+     }
+    ],
+    "compare_cost": 19
+   },
+   "without_third": {
+    "committed_writes": [
+     {
+      "field": [
+       0,
+       18
+      ],
+      "value": 1
+     }
+    ],
+    "compare_cost": 13
+   }
+  },
+  "same_value_third_proposal_control": {
+   "committed_writes": [
+    {
+     "field": [
+      0,
+      18
+     ],
+     "value": 1
+    }
+   ],
+   "compare_cost": 19,
+   "context_window": 0,
+   "note": "Adding an ineligible third writer with value0 keeps distinct offered set {0,1} and result1; multiplicity/identity changes compare work but not selection.",
+   "offered_values": [
+    0,
+    1
+   ]
+  },
   "with_ineligible_writer_value2": {
    "committed_writes": [
     {
@@ -236,6 +283,7 @@
      "value": 2
     }
    ],
+   "compare_cost": 19,
    "context_window": 1,
    "eligible_count": 2,
    "offered_values": [
@@ -254,6 +302,7 @@
      "value": 1
     }
    ],
+   "compare_cost": 13,
    "context_window": 0,
    "offered_values": [
     0,

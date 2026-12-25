@@ -1,0 +1,202 @@
+{
+ "boundaries": [
+  "Zero machine transitions; read-only committed archive analysis; no step/prepare/derive.",
+  "Mathematical table intervention varies archived snapshot field values; not executed machine intervention.",
+  "GAP13/U10/common Phi OPEN; 9b/10 not passed; no budget/replay/frozen change."
+ ],
+ "bounded_conclusions": [
+  "Existing native relations already provide an actual archived content-formed relation controlling another relation's context (continuous chain) and formation (fixed chain), with explicit pre-eligibility dependencies, activation/clear and local resource accounting.",
+  "No third-call downstream consumption of [0,12] or [0,15] is archived; no recursive accumulation, common Phi, natural formation or new machine capability is proved.",
+  "P/ECP-1 is not needed for this witness; no new primitive/candidate/run is authorized."
+ ],
+ "continuous_chain": {
+  "call0_changed_field": [
+   0,
+   11
+  ],
+  "call0_pre_value": 0,
+  "call0_written_value": 2,
+  "call1_activation_true": [
+   {
+    "actor": 0,
+    "address": 48,
+    "keys": [
+     [
+      0,
+      11
+     ]
+    ]
+   },
+   {
+    "actor": 1,
+    "address": 48,
+    "keys": [
+     [
+      0,
+      11
+     ]
+    ]
+   },
+   {
+    "actor": 2,
+    "address": 48,
+    "keys": [
+     [
+      0,
+      11
+     ]
+    ]
+   }
+  ],
+  "call1_charged_cost": 40717,
+  "call1_cleared": [
+   [
+    0,
+    11
+   ]
+  ],
+  "call1_committed_writes": [
+   {
+    "field": [
+     0,
+     11
+    ],
+    "value": 2
+   },
+   {
+    "field": [
+     0,
+     12
+    ],
+    "value": 2
+   }
+  ],
+  "call1_compare_cost": 45,
+  "call1_composition_cost": 8,
+  "call1_conflict": {
+   "field": [
+    0,
+    12
+   ],
+   "result": 2,
+   "selected_entry_field": [
+    0,
+    11
+   ],
+   "selected_entry_value": 2,
+   "table_index": 2,
+   "table_window": [
+    0,
+    0
+   ],
+   "table_word": [
+    2,
+    1,
+    2,
+    0
+   ],
+   "values": [
+    1,
+    2
+   ]
+  },
+  "call1_delta_keys": [
+   [
+    0,
+    11
+   ]
+  ],
+  "finding": "Existing native relation actor2 addr48 writes [0,11] 0->2 in call0; call1 history delta [0,11] activates all three offered relations, and conflict on [0,12] values{1,2} index2 reads context window0 table_word [2,1,2,0] whose selected entry field11 is exactly the call0-written value2, yielding result2 and committing [0,12] 0->2. No new primitive is needed for this archived content-formed context control.",
+  "phase_checks": {
+   "after_equals_before": true,
+   "age_releases_empty": true,
+   "gate_empty": true,
+   "input_changes_empty": true
+  }
+ },
+ "dependency_and_resource_closure": {
+  "pre_eligibility_dependencies": "call1 offered material writes target [0,12] and [0,11]; UH2 effective reads include aligned target window0 fields9..12; delta [0,11] is in effective reads; activation true keys [0,11] for all three; cleared [0,11].",
+  "resource": "compare45 + composition8 + base39776 + fixed612 + latent276 = 40717 charged <= GRANT53248; no CREDIT_REJECT in this archived call.",
+  "scope": "Local archived two-call closure only; not full Q/legality/epoch/global resource closure."
+ },
+ "fixed_formation_control": {
+  "call0_word_fields9_12": [
+   2,
+   2,
+   0,
+   0
+  ],
+  "call1_word_fields9_12": [
+   0,
+   2,
+   0,
+   1
+  ],
+  "finding": "Existing native call0 writes fields9/12 changing rule word [2,2,0,0]->[0,2,0,1] (WRITE arg1); call1 newly offers relation (0,0) reading changed fields and writing [0,15]=2. Existing native relations control both relation formation and context table entry.",
+  "new_offered_relation": {
+   "actor": 0,
+   "address": 0,
+   "kind": "WRITE",
+   "writes": [
+    [
+     [
+      0,
+      15
+     ],
+     2
+    ]
+   ]
+  }
+ },
+ "mathematical_table_intervention": {
+  "activation_note": "If call0 had written same value0 instead of2, call1 delta key [0,11] would be absent (call1 sole delta), so activation would also be lost; this is a mathematical contrast, not an executed intervention.",
+  "description": "Hold call1 pre_rel other fields fixed and vary field11 value; selected entry index2 is field11, so conflict result equals field11 value.",
+  "rows": [
+   {
+    "conflict_result": 0,
+    "field11_value": 0,
+    "selected_entry_value": 0,
+    "table_word": [
+     2,
+     1,
+     0,
+     0
+    ]
+   },
+   {
+    "conflict_result": 1,
+    "field11_value": 1,
+    "selected_entry_value": 1,
+    "table_word": [
+     2,
+     1,
+     1,
+     0
+    ]
+   },
+   {
+    "conflict_result": 2,
+    "field11_value": 2,
+    "selected_entry_value": 2,
+    "table_word": [
+     2,
+     1,
+     2,
+     0
+    ]
+   }
+  ]
+ },
+ "schema": "u1r-uh2-native-content-formed-context-control-v1",
+ "sources": {
+  "continuous": {
+   "path": "artifacts/U1_R_UNIFIED/unified_history_v2/continuous_validation_8_result.json",
+   "sha256": "a77fab973f0756eb2f4dac41fb09b7d18a5e9d69260bf55f11c7f939148ac4e9"
+  },
+  "fixed": {
+   "path": "artifacts/U1_R_UNIFIED/unified_history_v2/validation_8_result.json",
+   "sha256": "837a4ef760865cd6a9385e01a1e8b3efc3dbbf5cfd6e586fa0457758e0e58381"
+  }
+ },
+ "zero_machine_transitions": true
+}

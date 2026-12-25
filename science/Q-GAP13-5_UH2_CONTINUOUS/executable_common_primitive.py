@@ -679,13 +679,44 @@ def main():
     assert out_ab["committed_writes"] == [{"field": [0, 18], "value": 1}]
     assert out_abc["committed_writes"] == [{"field": [0, 18], "value": 2}]
     assert out_abc["eligible_count"] == 2  # writer2 ineligible, writers0/1 eligible
+    # Same-value third proposal control: multiplicity/identity changes, offered distinct set stays {0,1}.
+    off_ab_same = off_ab + [
+        {"actor": 2, "address": 48, "reads": [], "writes": [[[0, 18], 0]]},
+    ]
+    out_ab_same = primitive_step(rows_c, hist_c, off_ab_same, "P_pre_eligibility_parity", 1000)
+    assert out_ab_same["committed_writes"] == [{"field": [0, 18], "value": 1}]
+    # Equal-table-entry control: window0 entry0 == window1 entry0 == 1.
+    rows_eq = [[0] * (BORN + 1) for _ in range(C)]
+    rows_eq[0][M + 0] = 1
+    rows_eq[0][M + 4] = 1
+    hist_eq = [list(r) for r in rows_eq]
+    hist_eq[0][0] = 1
+    rows_eq[0][0] = 0
+    out_ab_eq = primitive_step(rows_eq, hist_eq, off_ab, "P_pre_eligibility_parity", 1000)
+    out_abc_eq = primitive_step(rows_eq, hist_eq, off_abc, "P_pre_eligibility_parity", 1000)
+    assert out_ab_eq["committed_writes"] == [{"field": [0, 18], "value": 1}]
+    assert out_abc_eq["committed_writes"] == [{"field": [0, 18], "value": 1}]
     causal_control = {
         "without_ineligible_writer": {"offered_values": [0, 1], "context_window": 0,
-                                      "committed_writes": out_ab["committed_writes"]},
+                                      "committed_writes": out_ab["committed_writes"],
+                                      "compare_cost": out_ab.get("compare_cost")},
         "with_ineligible_writer_value2": {"offered_values": [0, 1, 2], "context_window": 1,
                                           "eligible_count": out_abc["eligible_count"],
-                                          "committed_writes": out_abc["committed_writes"]},
-        "conclusion": "An ineligible offered writer's value changes the pre-eligibility context window and therefore changes the committed result (1->2). This is declared P policy semantics, not a defect or endogenous content formation; requires explicit causal negative control in any future evaluation.",
+                                          "committed_writes": out_abc["committed_writes"],
+                                          "compare_cost": out_abc.get("compare_cost")},
+        "same_value_third_proposal_control": {
+            "offered_values": [0, 1], "context_window": 0,
+            "committed_writes": out_ab_same["committed_writes"],
+            "compare_cost": out_ab_same.get("compare_cost"),
+            "note": "Adding an ineligible third writer with value0 keeps distinct offered set {0,1} and result1; multiplicity/identity changes compare work but not selection.",
+        },
+        "equal_table_entry_control": {
+            "window0_entry0": 1, "window1_entry0": 1,
+            "without_third": {"committed_writes": out_ab_eq["committed_writes"], "compare_cost": out_ab_eq.get("compare_cost")},
+            "with_third_value2": {"committed_writes": out_abc_eq["committed_writes"], "compare_cost": out_abc_eq.get("compare_cost")},
+            "note": "With equal table entries, changing selected window 0->1 does not change result; separates window-selection effect from table-value effect.",
+        },
+        "conclusion": "An ineligible offered writer's distinct value changes the pre-eligibility context window and committed result (1->2) when table entries differ; same-value third proposal and equal-table-entry controls separate multiplicity/identity from context-value effects. This is a positive intervention contrast for declared P policy semantics, not negative evidence of no effect, not a defect or endogenous content formation; synthetic S=0 supplied relations, not native causal witness.",
     }
 
     result = {

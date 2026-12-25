@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-25 A · Q-GAP13-5 AUD-531—536因果控制补全与既有原生关系内容控制上下文（零转移）。** [裁决](decisions/A_UH2_AUD531_536_CONTENT_FORMED_CONTEXT_CONTROL.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/ECP1_V5_CAUSAL_CONTROL_AUDIT.md) · [ECP-1 v6](science/Q-GAP13-5_UH2_CONTINUOUS/executable_common_primitive.json) · [原生内容控制上下文](science/Q-GAP13-5_UH2_CONTINUOUS/native_content_formed_context_control.json) · [MAP](PROJECT_MAP.md)。接受531-536；补同值第三提议(结果1/compare13→19)与等表项控制(结果1)分离多重性/窗选择/表值；因果对比为正干预非无效应阴性、合成非原生见证。结束常规ECP补丁，P仅判别工程控制。按AUD535检查既有原生关系：连续链call0原生写[0,11]0→2→call1 delta[0,11]激活三关系、清除[0,11]、冲突[0,12]{1,2}索引2表字[2,1,2,0]选中字段11=2结果2写[0,12]0→2；compare45/comp8/总40717≤GRANT；数学表项干预v→v；fixed链原生写改规则词[2,2,0,0]→[0,2,0,1]形成新关系写[0,15]=2。既有原生关系已控制形成与上下文，无需新原语/候选；仅两拍局部闭合无第三拍下游，不证共同Φ/递归/自然；不建候选预算不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。
+
+
 **2026-12-25 A · Q-GAP13-5 AUD-525—530 ECP-1工作量/因果负控与原生账本补全（零转移）。** [裁决](decisions/A_UH2_AUD525_530_ECP1_WORK_ACCOUNTING_AND_CAUSAL_CONTROL.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/ECP1_V4_NATIVE_LEDGER_AUDIT.md) · [ECP-1 v5](science/Q-GAP13-5_UH2_CONTINUOUS/executable_common_primitive.json) · [原生预览账本v2](science/Q-GAP13-5_UH2_CONTINUOUS/native_legal_preview_witness.json) · [MAP](PROJECT_MAP.md)。接受525-530；selector helper与原语路径10/10等价；工作量C0 selector0+公共遍历4328总4328，P一次聚合4328含材料键收集总4328，naive两遍805008/4328=186仅聚合检查减少非总运行时间，未计费未换算credit；新增ineligible offered写者因果负控(无C值{0,1}窗0结果1 vs 含不合格C值2→{0,1,2}窗1结果2，C仍不合格，属P声明语义非缺陷/内生)；原生账本补initial_rows/offered word-kind/原语后继/native_step_successor=null，直接derive同实现非独立native精化。裁决P仅保留判别工程控制不晋升共同律；下一步推导内容控制上下文及完整read/formation/consumption闭合或有界障碍；不建候选预算不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。
 
 

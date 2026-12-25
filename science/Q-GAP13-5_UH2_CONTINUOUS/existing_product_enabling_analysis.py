@@ -23,6 +23,7 @@ FILES = {
     "e5_readme": "artifacts/E5/raw/gate_ttl/README.md",
     "continuous_prereg": "artifacts/U1_R_UNIFIED/unified_history_v2/continuous_prereg.json",
     "native_uh2_source": "bases/U1-R/src/u1r/unified_history_v2.py",
+    "ub1_16": "artifacts/U1_R_UNIFIED/unified_basis_v1/validation_16_result.json",
 }
 M, BORN, C, GRANT = 9, 101, 3, 53248
 E, S, CHILD = 0, 1, 7
@@ -75,6 +76,7 @@ def main():
     cont = json.loads((ROOT / FILES["continuous8"]).read_text(encoding="utf-8"))
     wide = json.loads((ROOT / FILES["widechar6"]).read_text(encoding="utf-8"))
     us1 = json.loads((ROOT / FILES["us1_14"]).read_text(encoding="utf-8"))
+    ub1 = json.loads((ROOT / FILES["ub1_16"]).read_text(encoding="utf-8"))
     cont_prereg = json.loads((ROOT / FILES["continuous_prereg"]).read_text(encoding="utf-8"))
     native_credit_source_text = (ROOT / FILES["native_uh2_source"]).read_text(encoding="utf-8")
     native_credit_source_lines = [ln.strip() for ln in native_credit_source_text.splitlines()
@@ -5481,6 +5483,8 @@ def main():
             matched = [w for w in relw if (tuple(map(int, w[0])), int(w[1])) in changed_set]
             orig_producer_results.append({
                 "actor": j, "address": a, "present": bool(rels_m),
+                "word": rels_m[0]["word"] if rels_m else None,
+                "kind": rels_m[0]["kind"] if rels_m else None,
                 "support_keys": sup["keys"] if sup else [], "eligible": bool(sup and sup["decision"]),
                 "writes": relw, "matching_changed_outputs": matched,
             })
@@ -5529,6 +5533,23 @@ def main():
         })
     actual_demand = next(c for c in demand_cases if c["token"] == 1114112)
     conditional_changed = [c for c in demand_cases if c["token"] != 1114112]
+    producer_instances = [p for c in demand_cases for p in c["original_producers_evaluated"]]
+    producer_expected_map = {
+        1: ([0, 2, 0, 2], [[[0, 9], 0]]),
+        2: ([0, 2, 0, 2], [[[0, 12], 1]]),
+    }
+    producer_map_preserved_instances = sum(
+        1 for p in producer_instances
+        if p["present"] and p["actor"] in producer_expected_map
+        and p["word"] == producer_expected_map[p["actor"]][0]
+        and p["writes"] == producer_expected_map[p["actor"]][1])
+    producer_eligible_instances = sum(1 for p in producer_instances if p["eligible"])
+    producer_matching_changed_instances = sum(
+        1 for p in producer_instances if p["matching_changed_outputs"])
+    def producer_supports_identical(case):
+        vals = [tuple(tuple(k[0]) for k in p["support_keys"]) for p in case["original_producers_evaluated"]]
+        return len(set(vals)) == 1
+    producer_supports_identical_all_cases = all(producer_supports_identical(c) for c in demand_cases)
     retention_analysis = {
         "endpoint": "fixed8 S_uh2_rule_chain call1 actual endpoint",
         "endpoint_reconstruction": endpoint_reconstruction,
@@ -5579,12 +5600,30 @@ def main():
             "local_endpoint_closed_as_conditional_boundary_not_universal_obstruction": True,
             "EOF_tick_bound_external_not_structural": True,
             "no_mandatory_delta_preservation_or_new_reader_law_derived": True,
+            "producer_map_preserved_8_of_8": bool(
+                len(producer_instances) == 8 and producer_map_preserved_instances == 8),
+            "producer_eligibility_6_of_8": bool(
+                len(producer_instances) == 8 and producer_eligible_instances == 6),
+            "producer_matching_changed_pairs_2_of_8": bool(
+                len(producer_instances) == 8 and producer_matching_changed_instances == 2),
+            "producer_supports_identical_per_case": bool(producer_supports_identical_all_cases),
+            "producer_map_persistence_conditional_map_only_not_individual_contribution": True,
+            "changed_output_not_necessary_for_preservation_or_enabling": True,
             "evidence_boundary": "actual ABSENT case is archived endpoint pure closure; external token cases are constructed conditional demand counterfactuals; no native run/exhaustive grid; current value intervention not performed",
+        },
+        "producer_map_persistence_check": {
+            "instances_total": len(producer_instances),
+            "map_preserved": producer_map_preserved_instances,
+            "eligible": producer_eligible_instances,
+            "matching_changed_pairs": producer_matching_changed_instances,
+            "supports_identical_per_case": bool(producer_supports_identical_all_cases),
+            "scope": "conditional map/word/write persistence only; eligibility and matching union/output pairs are not individual contribution attribution",
         },
     }
     # whole-network construction/impossibility for preservation and further productive contribution
     whole_network = {
         "scope": "whole research network synthesis over existing cases and tested laws; no token-grid extension, no P0 expansion, no fixed8 repeat analysis, no native run",
+        "descriptive_synthesis_status": "closed_as_descriptive_constraint_set_not_executable_construction_or_impossibility_proof",
         "observables": {
             "actual_material_value": "current material cell values before/after phases and commit (e.g., product15 2 vs changed1)",
             "history_support": "delta keys intersect effective reads; history-only normalization removes a delta without changing current value",
@@ -5598,6 +5637,7 @@ def main():
                 "eligibility": "all three relations eligible iff d=1",
                 "output": "target12 output=v iff d=1 else0; exact2 only v=2,d=1",
                 "meaning": "current material/context value controls output; history difference controls activation; value and history are distinguishable",
+                "reused_prior_grid_not_new_paired_intervention": True,
             },
             "us1_recombine_controls": {
                 "joint_both_forms_new_actor0_addr0_target15": us_enabling["both_call1_target_change_0_15_0_to_2"],
@@ -5614,21 +5654,29 @@ def main():
                 "per_key_fails": ["atomic_ALLOC_counterexample"],
             },
         },
-        "bounded_impossibility_over_existing_evidence": {
-            "no_existing_archive_case_meets_all_preservation_plus_new_productive_contribution": True,
-            "why": {
+        "observed_no_witness_not_bounded_impossibility": {
+            "no_existing_archive_case_observed_meeting_all": True,
+            "bounded_impossibility_proven": False,
+            "requires_defined_exhaustive_domain_and_proof": True,
+            "why_observed_absence": {
                 "fixed8": "narrow formation/co-participation; old producers same-value replay; product15 next ABSENT step only same-value self-reader/clear and no downstream changed output",
-                "continuous": "context/output change without new distinct organization; old persists context",
+                "continuous": "context/output change without new distinct locus in narrow witness; no_new_locus_is_not_general_absence_of_new_functional_organization",
                 "US1": "structural joint formation but history clearing not recorded in schema; no future-demand evidence",
-                "external_conditional": "external input alters current product value/locus (65/49) or retains value but changes supported context; not native retention of old function",
+                "external_conditional": "external input alters current product value/locus (65/49) or retains value but changes supported context; external input allowed under ROOT with explicit provenance",
                 "ALLOC": "per-key atomic union invalid lifecycle",
             },
             "not_universal_impossibility": True,
         },
+        "domain_warnings": {
+            "continuous_no_new_locus_not_absence_of_functional_organization": True,
+            "external_input_allowed_under_ROOT": True,
+            "continuous_3x2_grid_reused_not_new_paired_intervention": True,
+            "no_exhaustive_domain_defined_for_whole_network_impossibility": True,
+        },
         "construction_constraint_set": [
             "Specify which observable changes under intervention (actual material value, history support, functional output, provenance, resource) and which is held fixed.",
-            "Preserve old and form new organization only with changed functional output and paired value/history causal attribution; same-value replay or matching write-pair coincidence is insufficient.",
-            "Maintain atomic whole-writer/lifecycle bundles, legal Q/credit admission, full history semantics, and per-tick resource bounds; external input/GATE provenance must remain explicit.",
+            "Changed output is not necessary for preservation or enabling contribution; paired value/history interventions are useful but not a universal necessary definition; claims of contribution still need specified observable evidence/provenance.",
+            "Maintain atomic whole-writer/lifecycle bundles, legal Q/credit admission, full history semantics, and per-tick resource bounds; external input/GATE provenance must remain explicit (external input is allowed under ROOT).",
             "Do not mandate delta preservation or a new reader locus; same-locus/context change or external demand may be allowed if its observable and provenance are explicit.",
         ],
         "paired_intervention_requirement": "next candidate/construction must include paired current-value and history-support interventions on existing cases and report actual/conditional provenance; descriptive accounting alone is insufficient",
@@ -5639,6 +5687,154 @@ def main():
     }
     requirement_witness["productive_retention_and_downstream_consumption"] = retention_analysis
     requirement_witness["whole_network_preservation_construction_or_impossibility"] = whole_network
+
+    # Concrete finite-domain combination obstruction over archived same-key material conflicts.
+    # Uses only existing frozen archives/constraints; no new machine transition or law.
+    fd_scenes = []
+    for archive_name, archive_obj in (("fixed8", fixed), ("continuous8", cont), ("widechar6", wide), ("ub1_16", ub1)):
+        for ev_name, ev in archive_obj.get("events", {}).items():
+            if not isinstance(ev, dict):
+                continue
+            for c in as_list(ev.get("candidate")):
+                if not isinstance(c, dict):
+                    continue
+                X = c.get("pre_rel")
+                if not isinstance(X, list):
+                    continue
+                for cc in as_list(c.get("composed_conflicts_committed")):
+                    if not isinstance(cc, dict) or "table_word" not in cc:
+                        continue
+                    a, f = [int(x) for x in cc["field"]]
+                    vals = tuple(sorted(int(v) for v in cc["values"]))
+                    idx = TABLE_INDEX[vals]
+                    base = ((f - M) // 4) * 4
+                    pre_word = [int(v) for v in X[a][M + base:M + base + 4]]
+                    arch_word = [int(v) for v in cc["table_word"]]
+                    entries = []
+                    for r in as_list(c.get("committed_participating")):
+                        if any((int(w[0][0]), int(w[0][1])) == (a, f) for w in as_list(r.get("writes"))):
+                            ra, raddr = int(r["actor"]), int(r["address"])
+                            w = [int(v) for v in X[ra][M + raddr:M + raddr + 4]]
+                            entries.append({"actor": ra, "address": raddr, "word": w, "entry": w[idx]})
+                    fd_scenes.append({
+                        "archive": archive_name, "event": ev_name,
+                        "field": [a, f], "values": list(vals), "index": idx,
+                        "pre_rel_table_word": pre_word, "archive_table_word": arch_word,
+                        "table_word_matches": pre_word == arch_word,
+                        "result": int(cc["result"]),
+                        "participating_entries": entries,
+                        "all_entries_equal": bool(entries) and len({e["entry"] for e in entries}) == 1,
+                        "all_entries_differ_result": bool(entries) and all(e["entry"] != int(cc["result"]) for e in entries),
+                    })
+    assert len(fd_scenes) == 7
+    assert all(s["table_word_matches"] and s["archive_table_word"][s["index"]] == s["result"] for s in fd_scenes)
+    fd_value_sets = sorted({tuple(s["values"]) for s in fd_scenes})
+    fd_value_set_results = {
+        str(v): sorted({s["result"] for s in fd_scenes if tuple(s["values"]) == v})
+        for v in fd_value_sets
+    }
+    f0_total = 3 ** len(fd_value_sets)
+    f0_matches = 0
+    for ass in itertools.product(range(3), repeat=len(fd_value_sets)):
+        mp = {v: ass[i] for i, v in enumerate(fd_value_sets)}
+        if all(mp[tuple(s["values"])] == s["result"] for s in fd_scenes):
+            f0_matches += 1
+    f1_counts = [len(s["participating_entries"]) for s in fd_scenes]
+    f1_total = 1
+    for n in f1_counts:
+        f1_total *= n
+    f1_matches = 0
+    for combo in itertools.product(*[range(n) for n in f1_counts]):
+        if all(s["participating_entries"][combo[i]]["entry"] == s["result"] for i, s in enumerate(fd_scenes)):
+            f1_matches += 1
+    f2_results = {}
+    for fn_name, fn in (("lexicographic_min_word", min), ("lexicographic_max_word", max)):
+        out_vals = [fn([e["word"] for e in s["participating_entries"]], key=lambda w: tuple(w))[s["index"]]
+                    for s in fd_scenes]
+        f2_results[fn_name] = {
+            "matches_of_7": sum(1 for v, s in zip(out_vals, fd_scenes) if v == s["result"]),
+            "outputs": out_vals,
+        }
+    f3_rows = [
+        {"fixed_table_coordinate": i,
+         "matches_of_7": sum(1 for s in fd_scenes if s["archive_table_word"][i] == s["result"]),
+         "outputs": [s["archive_table_word"][i] for s in fd_scenes]}
+        for i in range(4)
+    ]
+    current_law_matches = sum(
+        1 for s in fd_scenes
+        if s["pre_rel_table_word"][TABLE_INDEX[tuple(s["values"])]] == s["result"])
+    finite_domain_obstruction = {
+        "scope": "restricted finite domain of 7 archived same-key material conflict commits in four frozen archives; not exhaustive over all possible World states or all laws",
+        "scenes": fd_scenes,
+        "scene_count": len(fd_scenes),
+        "distinct_conflict_value_sets": [list(v) for v in fd_value_sets],
+        "results_by_conflict_value_set": fd_value_set_results,
+        "same_conflict_value_set_has_distinct_results": any(
+            len(set(v)) > 1 for v in fd_value_set_results.values()),
+        "candidate_law_families_enumerated": {
+            "F0_state_independent_function_of_conflict_value_set": {
+                "description": "all scalar functions from observed sorted conflict value sets to {0,1,2}",
+                "domain_count": len(fd_value_sets), "rules_enumerated": f0_total,
+                "matching_all_7": f0_matches,
+                "obstruction": f0_matches == 0,
+            },
+            "F1_single_participating_writer_same_index_selector": {
+                "description": "all per-scene selections of one participating writer's same-index relation-word entry",
+                "entries_per_scene": f1_counts, "rules_enumerated": f1_total,
+                "matching_all_7": f1_matches,
+                "all_entries_equal_7_of_7": all(s["all_entries_equal"] for s in fd_scenes),
+                "all_entries_differ_result_7_of_7": all(s["all_entries_differ_result"] for s in fd_scenes),
+                "obstruction": f1_matches == 0,
+            },
+            "F2_lexicographic_min_or_max_participating_word": {
+                "description": "select lexicographic min or max participating relation word at same index",
+                "rules_enumerated": 2, "results": f2_results,
+                "matching_all_7": sum(1 for r in f2_results.values() if r["matches_of_7"] == 7),
+                "obstruction": all(r["matches_of_7"] < 7 for r in f2_results.values()),
+            },
+            "F3_fixed_table_word_coordinate": {
+                "description": "fixed table word coordinate i independent of conflict value set",
+                "rules_enumerated": 4, "results": f3_rows,
+                "matching_all_7": sum(1 for r in f3_rows if r["matches_of_7"] == 7),
+                "obstruction": all(r["matches_of_7"] < 7 for r in f3_rows),
+            },
+        },
+        "current_law_match": {
+            "law": "FCCL-1 / current UH2 pre-relation aligned table coordinate TABLE_INDEX[sorted(values)]",
+            "matching_all_7": current_law_matches,
+            "all_table_words_match_pre_rel": all(s["table_word_matches"] for s in fd_scenes),
+            "no_new_law_forced_on_this_domain": current_law_matches == 7,
+        },
+        "finite_obstruction_conclusion": "Within the explicitly enumerated local families on 7 archived conflict scenes, 0/161 rules match all results, while the existing FCCL-1 table-index law matches 7/7; therefore no new combination law is forced by these constraints. This is a concrete finite-domain obstruction, not a universal impossibility theorem.",
+        "family_rules_total": f0_total + f1_total + 2 + 4,
+        "family_matching_total": f0_matches + f1_matches + sum(1 for r in f2_results.values() if r["matches_of_7"] == 7) + sum(1 for r in f3_rows if r["matches_of_7"] == 7),
+    }
+    explicit_combination_law = {
+        "name": "FCCL-1 current-law explicit statement (reused, not new machine law)",
+        "domain": "restricted finite archived conflict/relation projection; no universal World-domain claim",
+        "definition": {
+            "effective_reads": "Eff(r) = declared_reads(r) union {(actor,E)} union aligned 4-cell windows for each material write target",
+            "delta": "Delta = {(j,k): history[j][k] != pre_rel[j][k]}",
+            "eligibility": "r eligible iff writes(r) nonempty and Eff(r) intersects Delta",
+            "distinct_keys": "coordinate-wise partial-map patch union",
+            "same_key_material_conflict": "pre-relation aligned 4-cell table word C(k); idx=TABLE_INDEX[sorted(values)]; result=C(k)[idx] if supported ternary table else reject",
+            "same_key_nonmaterial_or_nontable": "reject conflicting writers of that key",
+            "history_clear": "union Eff(r) intersect Delta over committed participating relations",
+            "resource": "finite costs with charged<=GRANT using fixed+latent+compare+composition; no host scalar arithmetic over conflict values",
+        },
+        "verification": {
+            "archived_conflict_scenes_matched": current_law_matches,
+            "archived_conflict_scenes_total": len(fd_scenes),
+            "finite_domain_candidate_families_matched": 0,
+            "no_forced_new_law": True,
+        },
+        "evidence_boundary": "explicit finite-domain law/obstruction from existing archives and frozen constraints; not new native evidence, not forced novelty, not universal theorem",
+    }
+    requirement_witness["finite_domain_combination_obstruction"] = finite_domain_obstruction
+    requirement_witness["explicit_combination_law_reuse"] = explicit_combination_law
+    unified_org_model["finite_domain_combination_obstruction"] = finite_domain_obstruction
+    unified_org_model["explicit_combination_law_reuse"] = explicit_combination_law
     unified_org_model["requirement_discriminating_witness_and_obstruction"] = requirement_witness
     unified_org_model["boundaries"]["requirement_research_direction_accepted_not_proof"] = True
     unified_org_model["boundaries"]["requirement_loop_closed_no_routine_map_revision"] = True
@@ -5657,11 +5853,11 @@ def main():
         "internal_products": "fixed/continuous actual archived finite chains; US1 actual archived joint rule formation.",
         "external_physical_sources": "widechar external token (actual archived single call); E5 gate/TTL from separate D04 v0.3 lineage (README verified elsewhere); not UH2 natural evidence.",
         "constructed_mathematical_variants": "3x2 relation-stage conditional grid, odd-arg/even variants, and endpoint/restore patches are pure mathematical variants, not actual archived commits or native runs.",
-        "audit_basis": "D AUD-775-780 endpoint reconstruction, history-only delta15 normalization, current-value vs product preservation, original-producer evaluation, causal attribution correction and whole-network construction/impossibility derived here with SHA256 bindings; no native transition, new budget, or frozen change.",
+        "audit_basis": "D AUD-781-786 producer-map persistence checks, observed-no-witness vs bounded-impossibility correction, root external-input/continuous-witness boundaries and concrete finite-domain combination obstruction over 7 archived conflict scenes with enumerated candidate law families and reuse of FCCL-1; derived here with SHA256 bindings; no native transition, new budget, or frozen change.",
     }
 
     result = {
-        "schema": "u1r-uh2-existing-product-enabling-analysis-v26-aud775-780",
+        "schema": "u1r-uh2-existing-product-enabling-analysis-v27-aud781-786",
         "zero_machine_transitions": True,
         "sources": {k: {"path": v, "sha256": sha(ROOT / v)} for k, v in FILES.items()},
         "implementation_module_sources": implementation_module_sources,
@@ -5804,7 +6000,11 @@ def main():
         "requirement_positive_fixed8": fixed_positive_witness["all_clauses_satisfied"],
         "requirement_write_boundary": "bounded archived witness/obstruction only, not natural proof",
         "retention_findings": retention_analysis["findings"],
-        "whole_network_impossibility_bounded": whole_network["bounded_impossibility_over_existing_evidence"]["no_existing_archive_case_meets_all_preservation_plus_new_productive_contribution"],
+        "whole_network_observed_no_witness_not_bounded_impossibility": whole_network["observed_no_witness_not_bounded_impossibility"]["no_existing_archive_case_observed_meeting_all"],
+        "whole_network_bounded_impossibility_proven": False,
+        "finite_domain_obstruction_families_zero_match": finite_domain_obstruction["family_matching_total"] == 0,
+        "finite_domain_obstruction_current_law_7_of_7": finite_domain_obstruction["current_law_match"]["no_new_law_forced_on_this_domain"],
+        "explicit_combination_law_reused": explicit_combination_law["name"],
         "organization_predicate_separation": {
             k: organization_dependency["predicate_separation"][k]
             for k in ("fixed_NEW_reader_relation_requires_D9_or_D12_for_activation",

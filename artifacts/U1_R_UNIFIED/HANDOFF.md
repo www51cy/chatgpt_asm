@@ -881,3 +881,7 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-25 A · Q-GAP13-5 AUD-775—780需求支持/整网不可能性（零转移）
 
 [裁决](../../decisions/A_UH2_AUD775_780_DEMAND_SUPPORT_AND_WHOLE_NETWORK_IMPOSSIBILITY.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/PRODUCTIVE_RETENTION_DEMAND_AUDIT.md)、[产品使能v26](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受775-780；矩阵证据化；endpoint/credit/history-only/current value/producers/causal修正；局部endpoint关闭条件边界；整网构造约束与有界不可能性；不token-grid/P0/fixed8/原生。零转移，不新运行预算网格候选不改冻结旧入口；GAP13/U10/Φ OPEN，9b/10未通过。
+
+## 2026-12-25 A · Q-GAP13-5 AUD-781—786整网约束/有限域阻碍（零转移）
+
+[裁决](../../decisions/A_UH2_AUD781_786_FINITE_DOMAIN_COMBINATION_OBSTRUCTION.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/WHOLE_NETWORK_CONSTRAINT_AUDIT.md)、[产品使能v27](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受781-786；producer map 8/8/elig6/8/matching2/8仅条件persistence；整网撤销有界不可能/无新位点即无功能组织误述，external/ROOT与复用grid边界；实际计算7归档冲突有限域161候选规则0全匹配、FCCL-1现行law 7/7不强制新法；非普遍不可能；不扩展token-grid/P0/不重复fixed8 endpoint、无原生/新预算/冻结改；MAP不例行修订；GAP13/U10/Φ OPEN，9b/10未通过。

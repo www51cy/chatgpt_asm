@@ -28,3 +28,9 @@
 
 - 接受AUD-621—626；完成费用/源/阶段比较修正与odd-arg保持类定理/下一阶段观测；不建UH-3/新候选源码、不申请或消耗预算、不重跑、不改冻结/旧入口/GRANT/旧证据；GAP-13/U10/共同Φ OPEN；MAP无节点边变化，9b/10未通过。
 - 下一步（零转移）：可在既有闭包上比较odd/even参数类的下一阶段观测/history/费用等价或有界障碍；不重复孤立词普查、不自动运行；任何实际候选/实验须新预注册+独立D准入+用户明确授权。
+
+
+## 更正（AUD-627—632，2026-12-25）
+
+- helper compare_charged/support顺序修正；第二/第三阶段条件耗尽四variant delta/actors/同值写/清留/306字段/物理事件/EOF记录；word distance更名。
+- 既有产品使能：fixed/continuous/US1/wide/E5比较；局部耗尽后无产品补依赖；证据分账。详见 [AUD-627—632](A_UH2_AUD627_632_NEXT_STAGE_EXHAUSTION_AND_PRODUCT_ENABLING.md)。

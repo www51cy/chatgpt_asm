@@ -583,6 +583,46 @@ def main():
         ns2_var, ev2_var = closure_step(ns_var, rejection_semantics="native_one_pass")
         next_stage_actor0_offered = any(int(r[0]) == 0 and int(r[1]) == 0
                                         for r in ev2_var["support"])
+        second_active_actors = [int(x[0]) for x in ev2_var["support"] if x[3]]
+        second_same_value = sum(
+            1 for w in ev2_var["committed_writes"]
+            if int(ns_var["rows"][w["field"][0]][w["field"][1]]) == int(w["value"]))
+        second_changed = sum(
+            1 for w in ev2_var["committed_writes"]
+            if int(ns_var["rows"][w["field"][0]][w["field"][1]]) != int(w["value"]))
+        next2_delta = {}
+        for j in range(C):
+            for k in range(BORN + 1):
+                hv, xv = int(ns2_var["history"][j][k]), int(ns2_var["rows"][j][k])
+                if hv != xv:
+                    next2_delta[(j, k)] = (hv, xv)
+        # Conditional next-stage exhaustion: derive on second-stage rows with remaining delta,
+        # without executing another closure step (cursor at tape end -> EOF if physical input attempted).
+        remaining2 = {}
+        for j in range(C):
+            for k in range(BORN + 1):
+                hv, xv = int(ns2_var["history"][j][k]), int(ns2_var["rows"][j][k])
+                if hv != xv:
+                    remaining2[(j, k)] = (hv, xv)
+        next_active2 = tuple(j for j in range(C) if ns2_var["rows"][j][S] in (2, 3))
+        next_occ2 = tuple(j for j in range(C) if ns2_var["rows"][j][S])
+        next_windows2 = range(48 if ns2_var["profile"] == "compat" else 0, 92, 4)
+        next_offered2 = []
+        for j in next_active2:
+            for k in next_windows2:
+                r = relmod.derive(ns2_var["rows"], j, k, ns2_var["tick"], next_occ2, next_active2)
+                if r is not None:
+                    next_offered2.append(r)
+        next_eligible2 = 0
+        for r in next_offered2:
+            effn = {k for k, _ in r.reads}
+            for k, _ in r.writes:
+                if M <= k[1] < BORN:
+                    bo = ((k[1] - M) // 4) * 4
+                    effn |= {(k[0], M + bo + i) for i in range(4)}
+            effn.add((r.actor, E))
+            if r.writes and (effn & set(remaining2)):
+                next_eligible2 += 1
         odd_variants.append({
             "initial_odd_arg": 3 * w2 + w3,
             "initial_word": word,
@@ -600,11 +640,38 @@ def main():
             "next_parity_class": "self" if next_arg % 2 == 1 else "child",
             "next_derive_offered": next_rel0 is not None,
             "next_stage_actor0_addr0_offered": next_stage_actor0_offered,
-            "next_stage_event": {"status": ev2_var["status"],
-                                 "eligible_count": sum(1 for x in ev2_var["support"] if x[3]),
-                                 "committed_writes": ev2_var["committed_writes"],
-                                 "cleared": ev2_var["cleared"]},
-            "word_changes_after_patch": sum(1 for a, b in zip(X_arch[0][M:M + 4], next_word) if a != b),
+            "next_stage_event": {
+                "status": ev2_var["status"], "token": int(ns_var["tape"][ns_var["cursor"]]),
+                "active": list(ev2_var["active"]), "releases": [list(x) for x in ev2_var["releases"]],
+                "gates": [list(x) for x in ev2_var["gates"]],
+                "delta_keys": ev2_var["delta_keys"],
+                "eligible_count": sum(1 for x in ev2_var["support"] if x[3]),
+                "eligible_actors": second_active_actors,
+                "committed_writes": ev2_var["committed_writes"],
+                "same_value_committed_writes": second_same_value,
+                "changed_committed_writes": second_changed,
+                "cleared": ev2_var["cleared"], "retained": ev2_var["retained"],
+                "compare_cost": ev2_var["compare_cost"], "composition_cost": ev2_var["composition_cost"],
+                "charged_cost": ev2_var["charged_cost"],
+                "rows_out_all_306_equal_pre": [list(r) for r in ns2_var["rows"]] == [list(r) for r in ns_var["rows"]],
+                "rows_out": [list(r) for r in ns2_var["rows"]],
+                "history_out": [list(r) for r in ns2_var["history"]],
+                "next_delta_keys_after_second": [list(k) for k in sorted(next2_delta)],
+            },
+            "second_patch_all_306_fields_unchanged": [list(r) for r in ns2_var["rows"]] == [list(r) for r in ns_var["rows"]],
+            "next_delta_after_second": [list(k) for k in sorted(next2_delta)],
+            "third_stage_conditional_exhaustion": {
+                "cursor_after_second": int(ns2_var["cursor"]),
+                "tape_length": len(ns2_var["tape"]),
+                "physical_next_input_boundary": "EOF if a further call consumes tape token (cursor==len(tape)); no third call executed",
+                "remaining_delta_keys_after_second": [list(k) for k in sorted(remaining2)],
+                "derived_offered_count_on_unchanged_rows": len(next_offered2),
+                "eligible_count_under_remaining_delta_and_archive_reads": next_eligible2,
+                "new_material_change_claimed": False,
+                "note": "Conditional on unchanged pre_rel/relations and no physical changes; derives offered relations on second-stage rows without a third machine step; positive availability/re-execution does not establish sustained productive reuse; no global absorption/functional loss theorem.",
+            },
+            "word_distance_from_archived_original": sum(1 for a, b in zip(X_arch[0][M:M + 4], next_word) if a != b),
+            "word_changes_relative_to_variant_initial": sum(1 for a, b in zip(word, next_word) if a != b),
             "changed_committed_writes_count": sum(
                 1 for w in ev_var["committed_writes"]
                 if int(rows_var[w["field"][0]][w["field"][1]]) != int(w["value"])),
@@ -662,7 +729,8 @@ def main():
             "conditional_preservation_theorem": preservation_theorem,
             "statement": "Overwriting last trit with 1 preserves self WRITE class iff middle parameter trit is even (0 or2). For arbitrary overwrites parity cannot remain invariant; fixed overwrite preservation depends on surviving trit. This is organization-dependent preservation, not a new physical guard/target.",
             "changes_counts_changed_committed_writes": [x["changed_committed_writes_count"] for x in odd_variants],
-            "word_changes_after_patch_counts": [x["word_changes_after_patch"] for x in odd_variants],
+            "word_distance_from_original_archived_counts": [x["word_distance_from_archived_original"] for x in odd_variants],
+            "word_changes_relative_to_variant_initial_counts": [x["word_changes_relative_to_variant_initial"] for x in odd_variants],
             "positive_arg7_vs_negative_arg3": "Arg7 preserves self class and next actor0 addr0 offered; arg3 loses self class (next arg4 child unavailable, no actor0 addr0 offer) under conditional patch; arg1 also preserves, arg5 loses. No probability/reachability claim; availability not activation; cleared history and physical phases matter.",
         },
         "native_table_domain_obstruction": {

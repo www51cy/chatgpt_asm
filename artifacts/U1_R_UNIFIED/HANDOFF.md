@@ -751,3 +751,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-25 A · Q-GAP13-5 AUD-621—626 odd-arg保持与阶段修正（零转移）
 
 [裁决](../../decisions/A_UH2_AUD621_626_ODD_ARG_PRESERVATION_AND_STAGE_FIXES.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/RELATION_STAGE_CONGRUENCE_AUDIT.md)、[WRITE等价v4](../../science/Q-GAP13-5_UH2_CONTINUOUS/write_word_behavior_equivalence.json)、[有限闭包v6](../../science/Q-GAP13-5_UH2_CONTINUOUS/bounded_finite_closure.json)、[MAP](../../PROJECT_MAP.md)。接受621-626；费用/源/四odd args保持类/下一阶段；不建候选预算/不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。
+
+
+## 2026-12-25 A · Q-GAP13-5 AUD-627—632条件耗尽与产品使能（零转移）
+
+[裁决](../../decisions/A_UH2_AUD627_632_NEXT_STAGE_EXHAUSTION_AND_PRODUCT_ENABLING.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/ODD_ARG_NEXT_STAGE_AUDIT.md)、[WRITE等价v5](../../science/Q-GAP13-5_UH2_CONTINUOUS/write_word_behavior_equivalence.json)、[有限闭包v7](../../science/Q-GAP13-5_UH2_CONTINUOUS/bounded_finite_closure.json)、[既有产品使能分析](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受627-632；helper修正/第二阶段条件耗尽/物理事件/word distance；既有产品使能vs局部耗尽；停止odd/even普查；不建候选预算/不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。

@@ -266,12 +266,6 @@ def main():
     def full_relation_stage(X, rels, delta):
         support = []
         eligible = []
-        for r in rels:
-            keys = eff_rel(r) & set(delta)
-            dec = bool(r.writes and keys)
-            support.append((r.actor, r.address, tuple((k, *delta[k]) for k in sorted(keys)), dec))
-            if dec:
-                eligible.append(r)
         compare = sum(1 + len(eff_rel(r)) for r in rels)
         base_cost = resources.work_cost(active_arch, occ_arch, token_arch, windows_arch)
         raw = base_cost + 612 + compare + 276
@@ -289,6 +283,12 @@ def main():
             compcost = 0
             cleared = set()
         else:
+            for r in rels:
+                keys = eff_rel(r) & set(delta)
+                dec = bool(r.writes and keys)
+                support.append((r.actor, r.address, tuple((k, *delta[k]) for k in sorted(keys)), dec))
+                if dec:
+                    eligible.append(r)
             (_, nonmat, nontern, invalid, rejected, participating, pvalues, mconf,
              lookups, compcost) = ub._prepare_composition(X, eligible)
             requested = raw + compcost
@@ -318,7 +318,7 @@ def main():
             "committed_writes": [{"field": list(k), "value": int(v)} for k, v in cwrites],
             "composed_conflicts": list(composed_c), "blocked_keys": [list(k) for k in sorted(set(nonmat) | set(nontern) | set(invalid))],
             "requested_cost": int(requested), "raw_cost": int(raw),
-            "compare_charged": raw <= GRANT and requested <= GRANT if raw > GRANT else True,
+            "compare_charged": raw <= GRANT and requested <= GRANT,
             "credit_reject_branch": ("raw_reject" if raw > GRANT else ("composition_reject" if requested > GRANT else None)),
         }
     full_base = full_relation_stage(Xarch_base, rels_base, delta_base_arch)

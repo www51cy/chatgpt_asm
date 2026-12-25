@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-25 A · Q-GAP13-5 AUD-627—632下一阶段闭合/条件耗尽与既有产品使能关系（零转移）。** [裁决](decisions/A_UH2_AUD627_632_NEXT_STAGE_EXHAUSTION_AND_PRODUCT_ENABLING.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/ODD_ARG_NEXT_STAGE_AUDIT.md) · [WRITE等价v5](science/Q-GAP13-5_UH2_CONTINUOUS/write_word_behavior_equivalence.json) · [有限闭包v7](science/Q-GAP13-5_UH2_CONTINUOUS/bounded_finite_closure.json) · [既有产品使能分析](science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json) · [MAP](PROJECT_MAP.md)。接受627-632；修helper compare_charged=raw≤GRANT且requested≤GRANT/support仅raw≤GRANT后算。四odd variants第二/第三：args1/7 delta15仅actor0同值写15=2清15余空；args3/5 delta12,15 actors1/2同值写9=0,12=1清12留15；第二次patch全306字段不变；derive第二次rows(不再closure,EOF cursor3) 剩余delta下eligible0无新material；arg7 gate[0,46,0,0]物理事件记录；word distance original[0,1,1,1]/relative initial[0,1,1,0]。既有产品使能：fixed字段9,12→新关系actor0写15；continuous字段11→delta/选中表项→冲突写12；US1两贡献联合新规则；wide外部token单拍offered0/3/2无后续依赖；E5 gate/TTL独立谱系物理源；局部耗尽后无归档产品补依赖；自然/构造分离；不预装循环/强制激活；不新运行预算网格/候选/不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。
+
+
 **2026-12-25 A · Q-GAP13-5 AUD-621—626 odd-arg保持类定理与阶段/费用修正（零转移）。** [裁决](decisions/A_UH2_AUD621_626_ODD_ARG_PRESERVATION_AND_STAGE_FIXES.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/RELATION_STAGE_CONGRUENCE_AUDIT.md) · [WRITE等价v4](science/Q-GAP13-5_UH2_CONTINUOUS/write_word_behavior_equivalence.json) · [有限闭包v6](science/Q-GAP13-5_UH2_CONTINUOUS/bounded_finite_closure.json) · [MAP](PROJECT_MAP.md)。接受621-626；修full_relation_stage信用顺序(raw/comp reject先于commit)、pre-step token、补unified_basis_v1/combination_v1/resources哈希、schema v3。既有闭包四odd args(1,3,5,7)variant：delta键{9,12}/{9,11}/{9,11,12}/{9,11,12}，next args1,4,4,7，changes committed writes1,2,2,1；arg1/arg7 next offered true，arg3/arg5 next arg4 child CHILD=0 offered false，next-stage actor0 offered/history/cleared记录；条件定理最后trit覆写1保持self iff中trit偶，任意覆写parity不可能不变，组织依赖非新guard/target，availability≠activation。无新运行预算网格；不建候选不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。
 
 

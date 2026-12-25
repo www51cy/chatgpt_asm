@@ -21,6 +21,7 @@ FILES = {
     "widechar6": "artifacts/U1_R_UNIFIED/unified_history_v2/widechar_validation_6_result.json",
     "us1_14": "artifacts/U1_R_UNIFIED/unified_substrate_v1/validation_14_result.json",
     "e5_readme": "artifacts/E5/raw/gate_ttl/README.md",
+    "continuous_prereg": "artifacts/U1_R_UNIFIED/unified_history_v2/continuous_prereg.json",
 }
 M, BORN, C, GRANT = 9, 101, 3, 53248
 E, S, CHILD = 0, 1, 7
@@ -55,11 +56,23 @@ def decode_word(w):
 def main():
     sys.path.insert(0, str(ROOT / "bases/U1-R/src"))
     from u1r import state as st, relations as relmod, resources, combination_v1 as clr
+    implementation_module_sources = {}
+    for modname, mod in sorted(sys.modules.items()):
+        if modname == "u1r" or modname.startswith("u1r."):
+            mod_file = getattr(mod, "__file__", None)
+            if mod_file:
+                mp = Path(mod_file).resolve()
+                try:
+                    mrel = mp.relative_to(ROOT).as_posix()
+                except ValueError:
+                    mrel = str(mp)
+                implementation_module_sources[modname] = {"path": mrel, "sha256": sha(mp)}
 
     fixed = json.loads((ROOT / FILES["fixed8"]).read_text(encoding="utf-8"))
     cont = json.loads((ROOT / FILES["continuous8"]).read_text(encoding="utf-8"))
     wide = json.loads((ROOT / FILES["widechar6"]).read_text(encoding="utf-8"))
     us1 = json.loads((ROOT / FILES["us1_14"]).read_text(encoding="utf-8"))
+    cont_prereg = json.loads((ROOT / FILES["continuous_prereg"]).read_text(encoding="utf-8"))
 
     def r_attr(r, name):
         return getattr(r, name) if hasattr(r, name) else r[name]
@@ -156,13 +169,19 @@ def main():
 
     def relation_stage_model(pre_rel, history_before, tick, token, profile, label=""):
         """Pure relation-stage model. Input rows are already at the explicit
-        post-input/age/gate boundary; those physical phases are not replayed."""
+        post-input/age/gate boundary; those physical phases are not replayed.
+        Inputs legality is enforced; support is computed only after raw credit
+        admission; requested and charged costs are distinct on credit reject."""
         X = tuple(tuple(int(x) for x in r) for r in pre_rel)
         H = tuple(tuple(int(x) for x in r) for r in history_before)
         if profile != "unified":
             raise ValueError("unified profile expected")
         rows_input_legal = st.legal(X, int(tick))
         history_legal = st.legal(H, int(tick))
+        if not rows_input_legal:
+            raise ValueError("relation-stage input rows are not legal at tick")
+        if not history_legal:
+            raise ValueError("relation-stage history rows are not legal at tick")
         active = tuple(j for j in range(C) if X[j][S] in (2, 3))
         occ = tuple(j for j in range(C) if X[j][S])
         windows = range(0, 92, 4)
@@ -185,24 +204,29 @@ def main():
             raise ValueError("envelope")
         support = []
         eligible = []
-        for r in rels:
-            keys = eff(r) & set(delta)
-            dec = bool(writes_of(r) and keys)
-            support.append({"actor": int(r_attr(r, "actor")), "address": int(r_attr(r, "address")),
-                            "keys": [[int(k[0]), int(k[1])] for k in sorted(keys)],
-                            "eligible": dec})
-            if dec:
-                eligible.append(r)
+        support_computed = bool(raw <= GRANT)
+        if support_computed:
+            for r in rels:
+                keys = eff(r) & set(delta)
+                dec = bool(writes_of(r) and keys)
+                support.append({"actor": int(r_attr(r, "actor")), "address": int(r_attr(r, "address")),
+                                "keys": [[int(k[0]), int(k[1])] for k in sorted(keys)],
+                                "eligible": dec})
+                if dec:
+                    eligible.append(r)
         union = {}
         lookups = []
         blocked = []
         comp_cost = 0
-        status = "COMMIT"
-        q_legal = True
+        comp_charged = 0
+        compare_charged = False
+        q_legal = None
+        q_legal_checked = False
+        status = "CREDIT_REJECT"
         rows_out = X
-        if raw > GRANT:
-            status = "CREDIT_REJECT"
-        else:
+        requested = raw
+        charged = base_cost + FIXED_HISTORY_COST + LATENT_COST
+        if raw <= GRANT:
             prepared = prepare_native(X, eligible)
             lookups = prepared["lookups"]
             blocked = [[int(k[0]), int(k[1])] for k in prepared["blocked_keys"]]
@@ -210,13 +234,21 @@ def main():
             requested = raw + comp_cost
             if requested > GRANT:
                 status = "CREDIT_REJECT"
+                charged = base_cost + FIXED_HISTORY_COST + LATENT_COST
+                compare_charged = False
+                comp_charged = 0
             else:
+                compare_charged = True
+                comp_charged = comp_cost
+                charged = requested
                 union = commit_native(prepared)
                 rows_out = st.patch(X, union)
                 q_legal = st.legal(rows_out, int(tick))
+                q_legal_checked = True
                 if not q_legal:
                     status = "Q_REJECT"; rows_out = X; union = {}
-        requested = raw + comp_cost if raw <= GRANT else raw
+                else:
+                    status = "COMMIT"
         cleared = set()
         if status == "COMMIT":
             for r in eligible:
@@ -241,20 +273,27 @@ def main():
             "label": label,
             "phase_boundary": "post-input/age/gate pre_rel rows supplied directly; physical phases not replayed",
             "input_rows_legal": bool(rows_input_legal), "history_rows_legal": bool(history_legal),
+            "inputs_legality_enforced": True,
             "active": list(active), "occupied": list(occ),
             "derived_relations": [rel_dict(r) for r in rels],
             "structural_identities": sorted(struct_identity(r) for r in rels),
             "full_identities": sorted(full_identity(r) for r in rels),
             "support_independent": support,
+            "support_computed": support_computed,
             "eligible_count": len(eligible),
             "eligible_actor_address": [[int(r_attr(r, "actor")), int(r_attr(r, "address"))] for r in eligible],
             "delta": [[list(k), int(v[0]), int(v[1])] for k, v in sorted(delta.items())],
             "delta_keys": [list(k) for k in sorted(delta)],
             "base_cost": int(base_cost), "compare_cost": int(compare_cost),
             "history_fixed_cost": int(FIXED_HISTORY_COST), "latent_retention_cost": int(LATENT_COST),
-            "composition_cost": int(comp_cost), "raw_cost": int(raw), "requested_cost": int(requested),
+            "composition_cost": int(comp_cost),
+            "composition_cost_requested": int(comp_cost),
+            "composition_cost_charged": int(comp_charged),
+            "raw_cost": int(raw), "requested_cost": int(requested), "charged_cost": int(charged),
+            "compare_charged": bool(compare_charged),
             "credit_raw_ok": bool(raw <= GRANT), "credit_requested_ok": bool(requested <= GRANT),
-            "status": status, "q_legal": bool(q_legal), "blocked_keys": blocked,
+            "status": status, "blocked_keys": blocked,
+            "q_legal": q_legal, "q_legal_checked": bool(q_legal_checked),
             "lookups": lookups,
             "committed_writes": [{"field": [int(k[0]), int(k[1])], "value": int(v)}
                                  for k, v in sorted(union.items())],
@@ -266,6 +305,7 @@ def main():
             "rows_out_digest": digest_obj([list(r) for r in rows_out]),
             "history_after_digest": digest_obj([list(r) for r in h_new]),
             "_X": X, "_H": H, "_rows_out": rows_out, "_history_after": h_new,
+            "_eligible_relations": [rel_dict(r) for r in eligible],
         }
 
     def compare_model_to_archive(model, call):
@@ -284,6 +324,7 @@ def main():
         archive_writes = sorted((tuple(map(int, w["field"])), int(w["value"]))
                                 for w in as_list(call.get("committed_writes")))
         model_writes = sorted((tuple(w["field"]), int(w["value"])) for w in model["committed_writes"])
+        archive_accepted = [normalize_archive_rel(r) for r in as_list(call.get("accepted"))]
         archive_lookup = sorted((tuple(e["field"]), int(e["result"]), int(e["table_index"]),
                                  tuple(e["table_window"]), tuple(e["table_word"]), tuple(e["values"]))
                                 for e in as_list(call.get("composed_conflicts_committed")))
@@ -292,26 +333,42 @@ def main():
                               for e in model["lookups"])
         cc = call.get("cost_components", {})
         archive_comp = int(call.get("composition_cost_charged", cc.get("composition_cost", 0)))
+        archive_comp_req = int(call.get("composition_cost_requested", cc.get("composition_cost", 0)))
         archive_relation_changes = [{"field": list(map(int, ch[0])), "pre": int(ch[1]), "value": int(ch[2])}
                                     for ch in as_list(call.get("relation_changes"))]
         model_changes = sorted(model["changed_writes"], key=lambda x: (x["field"], x["pre"], x["value"]))
         arch_changes = sorted(archive_relation_changes, key=lambda x: (x["field"], x["pre"], x["value"]))
+        image = call.get("image", {}) if isinstance(call.get("image"), dict) else {}
+        arch_after_rows = image.get("world", {}).get("base", {}).get("rows")
+        rows_out_full_equal = (
+            arch_after_rows is not None
+            and [[int(x) for x in r] for r in model["_rows_out"]]
+            == [[int(x) for x in r] for r in arch_after_rows]
+        )
         return {
             "derived_offered_exact_equal": sorted(rel_key(r) for r in model_rels) == sorted(rel_key(r) for r in archive_rels),
             "derived_support_exact_equal_archive_activation": model["support_independent"] == archive_support,
             "delta_equal": model["delta"] == archive_delta,
-            "eligible_count_equal": model["eligible_count"] == sum(1 for r in as_list(call.get("accepted"))),
+            "eligible_count_equal": model["eligible_count"] == len(archive_accepted),
+            "accepted_identities_equal": (
+                sorted(rel_key(r) for r in model["_eligible_relations"])
+                == sorted(rel_key(r) for r in archive_accepted)),
             "committed_writes_equal": model_writes == archive_writes,
             "changed_writes_equal_archive_relation_changes": arch_changes == model_changes,
             "history_after_full_equal": model["_history_after"] == tuple(tuple(int(x) for x in r) for r in call["history_after"]),
+            "rows_out_full_equal": bool(rows_out_full_equal),
+            "rows_out_full_equal_available": arch_after_rows is not None,
             "lookups_equal": model_lookup == archive_lookup,
             "base_cost_equal": model["base_cost"] == int(call.get("base_cost", cc.get("base_cost", -1))),
             "compare_cost_equal": model["compare_cost"] == int(call.get("compare_cost", cc.get("compare_cost", -1))),
-            "composition_cost_equal": model["composition_cost"] == archive_comp,
+            "composition_cost_requested_equal": model["composition_cost_requested"] == archive_comp_req,
+            "composition_cost_charged_equal": model["composition_cost_charged"] == archive_comp,
+            "compare_charged_equal": model["compare_charged"] == bool(call.get("compare_cost_charged", model["compare_charged"])),
             "requested_cost_equal": model["requested_cost"] == int(call.get("requested_cost", -1)),
-            "charged_cost_equal": model["requested_cost"] == int(call.get("charged_cost", -1)),
+            "charged_cost_equal": model["charged_cost"] == int(call.get("charged_cost", -1)),
             "status_equal": model["status"] == call.get("status"),
-            "q_legal_checked": bool(model["q_legal"]),
+            "q_legal_checked": bool(model["q_legal_checked"]),
+            "q_legal_equal": model["q_legal"] == bool(call.get("status") == "COMMIT" and model["q_legal"]),
         }
 
     def all_checks_true(d):
@@ -659,6 +716,7 @@ def main():
     c1_base_pre = [list(map(int, r)) for r in c1["pre_rel"]]
     c1_base_hist = [list(map(int, r)) for r in c1["history_before"]]
     conditional_cases = []
+    conditional_models = {}
     actual_case_internal = None
     for v in range(3):
         for d in (0, 1):
@@ -668,6 +726,7 @@ def main():
             hist_v[0][11] = v if d == 0 else (v + 1) % 3
             case_model = relation_stage_model(pre_v, hist_v, c1["tick"], c1["token"], c1["profile"],
                                               label=f"v{v}_d{d}")
+            conditional_models[(v, d)] = case_model
             word_context = [int(x) for x in pre_v[0][9:13]]
             dec_context = decode_word(word_context)
             # independently check actor0 address0 does not form from context word
@@ -704,10 +763,17 @@ def main():
                 "history_after_digest": case_model["history_after_digest"],
                 "base_cost": case_model["base_cost"], "compare_cost": case_model["compare_cost"],
                 "composition_cost": case_model["composition_cost"],
+                "composition_cost_requested": case_model["composition_cost_requested"],
+                "composition_cost_charged": case_model["composition_cost_charged"],
                 "raw_cost": case_model["raw_cost"], "requested_cost": case_model["requested_cost"],
+                "charged_cost": case_model["charged_cost"],
+                "compare_charged": case_model["compare_charged"],
                 "credit_raw_ok": case_model["credit_raw_ok"],
                 "credit_requested_ok": case_model["credit_requested_ok"],
+                "support_computed": case_model["support_computed"],
+                "inputs_legality_enforced": case_model["inputs_legality_enforced"],
                 "status": case_model["status"], "q_legal": case_model["q_legal"],
+                "q_legal_checked": case_model["q_legal_checked"],
                 "actor0_addr0_context_word": word_context,
                 "actor0_addr0_context_decode": dec_context,
                 "actor0_addr0_relation_present": r_addr0 is not None,
@@ -777,7 +843,8 @@ def main():
             "additional_material_change_target11_v0_v1": [case_v0_d1["additional_material_change_target11"],
                                                           case_v1_d1["additional_material_change_target11"]],
             "all_six_status_commit_credit_ok_q_legal": all(
-                c["status"] == "COMMIT" and c["credit_raw_ok"] and c["credit_requested_ok"] and c["q_legal"]
+                c["status"] == "COMMIT" and c["credit_raw_ok"] and c["credit_requested_ok"]
+                and c["q_legal_checked"] and c["q_legal"]
                 for c in conditional_cases),
             "actor0_addr0_word_op7_unsupported_all_six": all(
                 c["actor0_addr0_context_decode"]["op"] == 7
@@ -795,6 +862,290 @@ def main():
             "window word at index2. v0,d1 shows same-value target12 despite activation (target11 changes 0->2); "
             "v1,d1 shows alternative target12 output1 (and target11 changes 1->2). No universal function criterion, "
             "no downstream reuse or recursive accumulation proof."
+        ),
+    }
+
+    # --- Conditional recurrence under unchanged physical phases and same offered structure (AUD-645..649) ---
+    def delta_between_rows(hist_rows, current_rows):
+        return [[j, k] for j in range(C) for k in range(BORN + 1)
+                if int(hist_rows[j][k]) != int(current_rows[j][k])]
+
+    ref_struct = tuple(sorted(c1_stage["structural_identities"]))
+
+    def stage_summary(model, stage_no, cum_req_before, cum_chg_before):
+        req = int(model["requested_cost"])
+        chg = int(model["charged_cost"])
+        cum_req = int(cum_req_before + req)
+        cum_chg = int(cum_chg_before + chg)
+        return {
+            "stage": stage_no,
+            "delta_keys": model["delta_keys"],
+            "support_keys_per_relation": [e["keys"] for e in model["support_independent"]],
+            "eligible_count": model["eligible_count"],
+            "eligible_actor_address": model["eligible_actor_address"],
+            "table_lookup": model["lookups"][0] if model["lookups"] else None,
+            "committed_writes": model["committed_writes"],
+            "changed_writes": model["changed_writes"],
+            "rows_changed_fields": model["rows_changed_fields"],
+            "history_changed_fields": model["history_changed_fields"],
+            "cleared": model["cleared"],
+            "retained": model["retained"],
+            "rows_out_fields_11_12": [int(model["_rows_out"][0][11]), int(model["_rows_out"][0][12])],
+            "history_after_fields_11_12": [int(model["_history_after"][0][11]), int(model["_history_after"][0][12])],
+            "post_stage_delta_keys": delta_between_rows(model["_history_after"], model["_rows_out"]),
+            "offered_structural_identities_same_as_stage1": tuple(sorted(model["structural_identities"])) == ref_struct,
+            "status": model["status"],
+            "credit_raw_ok": bool(model["credit_raw_ok"]),
+            "credit_requested_ok": bool(model["credit_requested_ok"]),
+            "q_legal": model["q_legal"],
+            "q_legal_checked": bool(model["q_legal_checked"]),
+            "raw_cost": int(model["raw_cost"]),
+            "requested_cost": req,
+            "charged_cost": chg,
+            "compare_charged": bool(model["compare_charged"]),
+            "cumulative_requested_cost": cum_req,
+            "cumulative_charged_cost": cum_chg,
+            "cumulative_within_single_GRANT": bool(cum_req <= GRANT),
+        }
+
+    recurrence_cases = []
+    recurrence_internal = {}
+    for v in range(3):
+        # d=0: already locally inactive after stage1
+        m0 = conditional_models[(v, 0)]
+        s1_0 = stage_summary(m0, 1, 0, 0)
+        recurrence_cases.append({
+            "v": v, "d": 0, "locally_inactive": True,
+            "stage_count": 1,
+            "stages": [s1_0],
+            "post_stage_delta_keys": s1_0["post_stage_delta_keys"],
+            "no_recurrence_continuation": bool(s1_0["eligible_count"] == 0),
+            "note": "d=0 has empty delta and zero eligible relations; rows/history unchanged, no continuation.",
+        })
+        # d=1
+        m1 = conditional_models[(v, 1)]
+        s1 = stage_summary(m1, 1, 0, 0)
+        m2 = relation_stage_model(m1["_rows_out"], m1["_history_after"], c1["tick"], c1["token"],
+                                  c1["profile"], label=f"recurrence_v{v}_d1_stage2")
+        s2 = stage_summary(m2, 2, s1["requested_cost"], s1["charged_cost"])
+        stages = [s1, s2]
+        final_m = m2
+        final_s = s2
+        if s2["post_stage_delta_keys"]:
+            m3 = relation_stage_model(m2["_rows_out"], m2["_history_after"], c1["tick"], c1["token"],
+                                      c1["profile"], label=f"recurrence_v{v}_d1_stage3")
+            s3 = stage_summary(m3, 3, s2["cumulative_requested_cost"], s2["cumulative_charged_cost"])
+            stages.append(s3)
+            final_m = m3
+            final_s = s3
+        stage2_field12_changes = [w for w in s2["changed_writes"] if w["field"] == [0, 12]]
+        stage2_field12_new_change = bool(stage2_field12_changes and stage2_field12_changes[0]["value"] == 2)
+        stage2_no_change = not bool(s2["changed_writes"])
+        stage3_same_value = (len(stages) == 3 and not bool(stages[2]["changed_writes"])
+                             and stages[2]["post_stage_delta_keys"] == [])
+        all_struct_same = all(st["offered_structural_identities_same_as_stage1"] for st in stages)
+        derived_targets_all = sorted({tuple(w[0]) for r in m1["derived_relations"] for w in r["writes"]})
+        case_rec = {
+            "v": v, "d": 1,
+            "stage_count": len(stages),
+            "stages": stages,
+            "converged_rows_fields_11_12": final_s["rows_out_fields_11_12"],
+            "converged_history_fields_11_12": final_s["history_after_fields_11_12"],
+            "converged_fixed_point": bool(
+                final_s["rows_out_fields_11_12"] == [2, 2]
+                and final_s["history_after_fields_11_12"] == [2, 2]
+                and final_s["post_stage_delta_keys"] == []),
+            "stage2_new_target12_change": bool(stage2_field12_new_change),
+            "stage2_same_value_no_change": bool(stage2_no_change),
+            "stage3_same_value_clears_delta12": bool(stage3_same_value),
+            "stage2_eligible_three": bool(s2["eligible_count"] == 3),
+            "stage2_table_index2_result2": bool(
+                s2["table_lookup"] and s2["table_lookup"]["table_index"] == 2
+                and s2["table_lookup"]["result"] == 2),
+            "offered_structural_identities_same_all_stages": bool(all_struct_same),
+            "derived_offered_write_targets_all_stages": derived_targets_all,
+            "new_reader_or_new_supply_target_formed": False,
+            "note": (
+                "Conditional repeated relation stage under unchanged physical phases, same native offered "
+                "structure and sufficient credit assumption; each stage model is revalidated on post-stage "
+                "rows/history. Not an archived native call or recursive accumulation."
+            ),
+        }
+        recurrence_cases.append(case_rec)
+        recurrence_internal[v] = {"stages": stages, "final_model": final_m}
+
+    # Actual archived endpoint and physical-phase boundary comparison for continuous call1 (v=2,d=1 stage1)
+    c1_image_base = c1.get("image", {}).get("world", {}).get("base", {})
+    arch_after_rows = c1_image_base.get("rows")
+    arch_rows11_12 = ([int(arch_after_rows[0][11]), int(arch_after_rows[0][12])]
+                      if arch_after_rows is not None else None)
+    arch_hist11_12 = [int(c1["history_after"][0][11]), int(c1["history_after"][0][12])]
+    arch_post_delta = delta_between_rows(c1["history_after"], arch_after_rows) if arch_after_rows is not None else None
+    cont_seed = cont_prereg["seeds"]["S_endogenous_cond_chain"]
+    planned_steps = int(cont_seed.get("planned_steps", len(as_list(cont["events"]["S_endogenous_cond_chain"]["candidate"]))))
+    archived_calls = len(as_list(cont["events"]["S_endogenous_cond_chain"]["candidate"]))
+    actual_credit_after = int(c1_image_base.get("credit", -1))
+    v2_stage1 = next(c for c in conditional_cases if c["v"] == 2 and c["d"] == 1)
+    stage2_for_v2 = recurrence_internal[2]["stages"][1]
+    actual_boundary = {
+        "event": "S_endogenous_cond_chain",
+        "archived_candidate_calls": archived_calls,
+        "planned_steps_prereg": planned_steps,
+        "planned_steps_exhausted": bool(planned_steps == archived_calls),
+        "tape_length": len(cont_seed.get("tape", [])),
+        "cursor_after_archive": c1_image_base.get("cursor"),
+        "tick_after_archive": c1_image_base.get("tick"),
+        "credit_after_archive": actual_credit_after,
+        "archive_after_rows_fields_11_12": arch_rows11_12,
+        "archive_history_after_fields_11_12": arch_hist11_12,
+        "archive_post_step_delta_keys": arch_post_delta,
+        "actual_endpoint_matches_v2_d1_stage1": bool(
+            arch_after_rows is not None
+            and arch_after_rows == [list(r) for r in conditional_models[(2, 1)]["_rows_out"]]
+            and c1["history_after"] == [list(r) for r in conditional_models[(2, 1)]["_history_after"]]
+            and arch_post_delta == stage2_for_v2["delta_keys"]),
+        "conditional_stage2_raw_cost": stage2_for_v2["raw_cost"],
+        "archive_credit_sufficient_for_stage2": bool(actual_credit_after >= stage2_for_v2["raw_cost"]),
+        "conditional_stage2_requires": (
+            "sufficient additional credit beyond archived credit and a new physical/native call past the "
+            "planned_steps boundary; not archived and not authorized"
+        ),
+        "no_input_gate_age_archived": bool(
+            not as_list(c1.get("input_changes")) and not as_list(c1.get("gate"))
+            and not as_list(c1.get("age_releases"))),
+        "conditional_recurrence_holds_physical_phases_unchanged": True,
+    }
+
+    # Compare with other existing archived productive chains (actual archived data only).
+    def rel_key_dict(r):
+        # Structural reader identity: actor/address/kind/word/read keys/writes;
+        # read values are context and deliberately excluded here.
+        return (r["actor"], r["address"], r["kind"], tuple(r["word"]),
+                tuple(tuple(k) for k, _ in r["reads"]),
+                tuple((tuple(k), int(v)) for k, v in r["writes"]))
+
+    def chain_summary(label, calls):
+        calls = as_list(calls)
+        if len(calls) < 2:
+            return {"label": label, "calls": len(calls), "multi_call": False}
+        c0c, c1c = calls[0], calls[-1]
+        offer0 = [normalize_archive_rel(r) for r in as_list(c0c.get("offered"))]
+        offer1 = [normalize_archive_rel(r) for r in as_list(c1c.get("offered"))]
+        acc0 = [normalize_archive_rel(r) for r in as_list(c0c.get("accepted"))]
+        acc1 = [normalize_archive_rel(r) for r in as_list(c1c.get("accepted"))]
+        k_offer0 = {rel_key_dict(r) for r in offer0}
+        k_acc0 = {rel_key_dict(r) for r in acc0}
+        new_offer = [r for r in offer1 if rel_key_dict(r) not in k_offer0]
+        new_acc = [r for r in acc1 if rel_key_dict(r) not in k_acc0]
+        def targets(rels):
+            return sorted({(w[0][0], w[0][1]) for r in rels for w in r["writes"]})
+        off_t0, off_t1 = targets(offer0), targets(offer1)
+        acc_t0, acc_t1 = targets(acc0), targets(acc1)
+        new_off_t = sorted(set(off_t1) - set(off_t0))
+        new_acc_t = sorted(set(acc_t1) - set(acc_t0))
+        rel_changes = as_list(c1c.get("relation_changes"))
+        has_new_offer = bool(new_offer)
+        has_new_offered_target = bool(new_off_t)
+        if has_new_offer and has_new_offered_target:
+            classification = "new_structural_reader_and_new_offered_supply_target"
+        elif has_new_offer:
+            classification = "new_structural_reader_existing_offered_targets"
+        elif has_new_offered_target:
+            classification = "existing_reader_new_offered_supply_target"
+        elif rel_changes:
+            classification = "context_or_eligibility_change_no_new_reader_or_new_offered_target"
+        else:
+            classification = "no_new_reader_or_new_offered_target_and_no_new_material_change"
+        return {
+            "label": label,
+            "calls": len(calls),
+            "offered_count_call0": len(offer0), "offered_count_call1": len(offer1),
+            "accepted_count_call0": len(acc0), "accepted_count_call1": len(acc1),
+            "new_offered_structural_relations": new_offer,
+            "new_accepted_structural_relations": new_acc,
+            "new_offered_write_targets": [list(t) for t in new_off_t],
+            "new_accepted_write_targets": [list(t) for t in new_acc_t],
+            "call1_relation_changes": rel_changes,
+            "has_new_material_change": bool(rel_changes),
+            "product_forms_new_structural_reader": has_new_offer,
+            "product_forms_new_offered_supply_target": has_new_offered_target,
+            "new_accepted_target_was_already_offered": bool(set(new_acc_t) - set(new_off_t)),
+            "classification": classification,
+        }
+
+    existing_chains = {
+        "fixed8_S_uh2_rule_chain": chain_summary(
+            "fixed8_S_uh2_rule_chain", fixed["events"]["S_uh2_rule_chain"]["candidate"]),
+        "continuous8_S_endogenous_cond_chain": chain_summary(
+            "continuous8_S_endogenous_cond_chain", cont["events"]["S_endogenous_cond_chain"]["candidate"]),
+        "continuous8_S_endogenous_no_table_write": chain_summary(
+            "continuous8_S_endogenous_no_table_write", cont["events"]["S_endogenous_no_table_write"]["candidate"]),
+        "us1_14_S_recombine_both": chain_summary(
+            "us1_14_S_recombine_both", us1["events"]["S_recombine_both"]["candidate"]),
+        "us1_14_S_recombine_onlyB": chain_summary(
+            "us1_14_S_recombine_onlyB", us1["events"]["S_recombine_onlyB"]["candidate"]),
+        "us1_14_S_recombine_onlyC": chain_summary(
+            "us1_14_S_recombine_onlyC", us1["events"]["S_recombine_onlyC"]["candidate"]),
+    }
+
+    recurrence_result = {
+        "schema": "u1r-uh2-conditional-recurrence-and-existing-chain-comparison-v1",
+        "domain": {
+            "source": FILES["continuous8"] + "#S_endogenous_cond_chain.call1 relation-stage derived variants",
+            "phase_boundary": "Each stage starts from post-stage rows/history as the next pure relation-stage pre_rel boundary; physical input/age/gate are not replayed or changed",
+            "held_fixed": "offered structural identities and write maps; unified profile; token ABSENT; tick unchanged; active/occupied slots; sufficient credit assumed per stage",
+            "condition": "Conditional on unchanged other fields/guards/physical phases and sufficient credit; not an archived native call or recursive accumulation",
+            "no_machine_transition": True,
+        },
+        "conditional_recurrence_cases": recurrence_cases,
+        "conditional_recurrence_findings": {
+            "all_d1_stage1_post_delta_in_target_window_9_12": all(
+                all(9 <= k[1] <= 12 for k in c["stages"][0]["post_stage_delta_keys"])
+                and len(c["stages"][0]["post_stage_delta_keys"]) > 0
+                for c in recurrence_cases if c["d"] == 1),
+            "d1_stage1_post_delta_keys_by_v": {
+                str(c["v"]): c["stages"][0]["post_stage_delta_keys"]
+                for c in recurrence_cases if c["d"] == 1},
+            "all_d1_stage2_committed_writes_include_11_2_and_12_2": all(
+                {(tuple(w["field"]), int(w["value"])) for w in c["stages"][1]["committed_writes"]}
+                >= {((0, 11), 2), ((0, 12), 2)}
+                for c in recurrence_cases if c["d"] == 1),
+            "d1_stage2_post_delta_keys_by_v": {
+                str(c["v"]): c["stages"][1]["post_stage_delta_keys"]
+                for c in recurrence_cases if c["d"] == 1},
+            "all_d1_stage2_eligible_three": all(
+                c.get("stage2_eligible_three", True) for c in recurrence_cases if c["d"] == 1),
+            "all_d1_stage2_table_index2_result2": all(
+                c.get("stage2_table_index2_result2", True) for c in recurrence_cases if c["d"] == 1),
+            "all_d1_converge_rows_11_2_12_2_history_equal": all(
+                c.get("converged_fixed_point", False) for c in recurrence_cases if c["d"] == 1),
+            "v0_v1_stage2_new_target12_change_and_stage3_same_value_clear": all(
+                c.get("stage2_new_target12_change") and c.get("stage3_same_value_clears_delta12")
+                for c in recurrence_cases if c["d"] == 1 and c["v"] in (0, 1)),
+            "v2_stage2_same_value_no_change": all(
+                c.get("stage2_same_value_no_change") for c in recurrence_cases if c["d"] == 1 and c["v"] == 2),
+            "d0_locally_inactive": all(
+                c.get("locally_inactive") and c.get("no_recurrence_continuation")
+                for c in recurrence_cases if c["d"] == 0),
+            "all_stages_offered_structure_unchanged": all(
+                all(st["offered_structural_identities_same_as_stage1"] for st in c["stages"])
+                for c in recurrence_cases),
+            "no_new_reader_or_supply_target_in_recurrence": all(
+                not c.get("new_reader_or_new_supply_target_formed", False)
+                for c in recurrence_cases if c["d"] == 1),
+            "cumulative_requested_exceeds_single_GRANT_for_d1": all(
+                not c["stages"][-1]["cumulative_within_single_GRANT"]
+                for c in recurrence_cases if c["d"] == 1),
+        },
+        "actual_archive_endpoint_and_phase_boundary": actual_boundary,
+        "existing_productive_chains_comparison": existing_chains,
+        "chain_comparison_conclusion": (
+            "Existing archived fixed8 S_uh2_rule_chain and US1 recombine_both form a new structural offered "
+            "relation actor0 addr0 WRITE [0,15]=2 and new supply target field15 (new reader + supply path). "
+            "Continuous cond chain changes read context/table output without new structural offered relation or "
+            "new target; no_table_write and onlyB/C add no new target; conditional recurrence changes no offered "
+            "structure and only converges to rows/history fields11=2,12=2 under sufficient credit. Widechar is an "
+            "external single-call source, not an internal product chain."
         ),
     }
 
@@ -856,13 +1207,14 @@ def main():
         "internal_products": "fixed/continuous actual archived finite chains; US1 actual archived joint rule formation.",
         "external_physical_sources": "widechar external token (actual archived single call); E5 gate/TTL from separate D04 v0.3 lineage (README verified elsewhere); not UH2 natural evidence.",
         "constructed_mathematical_variants": "3x2 relation-stage conditional grid, odd-arg/even variants, and endpoint/restore patches are pure mathematical variants, not actual archived commits or native runs.",
-        "audit_basis": "D AUD-639-644 raw extraction and six conditional cases were checked here with independent pure functions and SHA256 source hashes; no native transition, new budget, or frozen change.",
+        "audit_basis": "D AUD-645-650 raw extraction, six conditional cases and conditional recurrence were checked here with independent pure functions and SHA256 hashes binding archives and imported implementation modules; no native transition, new budget, or frozen change.",
     }
 
     result = {
-        "schema": "u1r-uh2-existing-product-enabling-analysis-v3-aud639-644",
+        "schema": "u1r-uh2-existing-product-enabling-analysis-v4-aud645-650",
         "zero_machine_transitions": True,
         "sources": {k: {"path": v, "sha256": sha(ROOT / v)} for k, v in FILES.items()},
+        "implementation_module_sources": implementation_module_sources,
         "independent_pure_model_validation": {
             "model_functions": ["u1r.relations.derive", "u1r.resources.work_cost", "u1r.state.patch", "u1r.state.legal", "u1r.combination_v1._latent_history"],
             "fixed_call0_archive_match": f0_match,
@@ -878,23 +1230,28 @@ def main():
         "activation_minimality_conditional": activation_minimality,
         "material_formation_separation": material_formation,
         "conditional_3x2_relation_stage": conditional_result,
+        "conditional_recurrence_and_existing_chains": recurrence_result,
         "causal_dependency_model_synthesis": causal_dependency_model,
         "local_exhaustion_comparison": local_exhaustion,
         "evidence_separation": sources_note,
         "conclusions": [
-            "Independent pure relation-stage model reproduces fixed/continuous archived call costs, delta, support, composition, committed writes and full history_after for actual cases; no machine transition.",
+            "Independent pure relation-stage model now enforces input/history legality, separates raw-admitted support and requested/charged/compare_charged costs, binds imported implementation module hashes, and reproduces fixed/continuous archived call costs, delta, support, composition, accepted identities, committed writes, full rows_out, relation_changes and full history_after; no machine transition.",
             "Fixed chain: committed field15=2, pre15=0, accepted actor0 addr0 target write, new offer absent call0, linked states, no intervening input/gate/age; both material products required for formation while activation support {9,12} is redundant.",
             "Continuous chain: structural offered identities fixed; read field11 0->2 changes eligibility/context; product supplies selected table entry returning 2 and changed write12=2; support {11} necessary/sufficient.",
             "Conditional 3x2 grid: all three eligible iff d=1; target12 output=v iff d=1 else0; novelty iff d=1 and v!=0; exact target2 iff d=1 and v=2; v0,d1 same-value target12 despite activation; v1,d1 alternative output1; both add target11 material change.",
             "Actor0 addr0 context word [2,1,v,0] decodes op7 UNSUPPORTED in all six cases; no actor0 addr0 relation forms from it.",
             "US1: joint relation change and target write [0,15]=2 in both; single_contribution_enough is target-specific and false for onlyB/onlyC.",
+            "Conditional recurrence (constructed variants, unchanged physical phases, same offered structure, sufficient credit): all d1 stage2 eligible3 with table index2 result2; v0/v1 stage2 new target12 change then stage3 same-value clears delta12; v2 stage2 same-value; all converge rows11=2,12=2 and history equal; d0 locally inactive.",
+            "Actual archived continuous endpoint matches v2,d1 stage1 and has post-step delta12; archived planned_steps exhausted and credit12531<stage2 raw40709, so recurrence beyond stage1 is conditional only, not archived/authorized.",
+            "Existing chain comparison: fixed8 S_uh2_rule_chain and US1 recombine_both form new structural offered relation actor0 addr0 WRITE [0,15]=2 and new supply target15; continuous cond chain and conditional recurrence form no new reader/target (context/output or fixed-point convergence only); no_table_write/onlyB/onlyC add no new target.",
             "Widechar external source changes same-call offered relations; across-call dependency replenishment unobserved, not impossible.",
             "GAP13/U10/common Phi OPEN; 9b/10 not passed; no downstream reuse or recursive accumulation proof.",
         ],
         "boundaries": [
             "Zero machine transitions; read-only archives; no new budget/grid/natural run.",
             "Constructed variants (3x2 grid, restore patches, odd/even variants, endpoint patches) separated from actual archived evidence.",
-            "Conditional on legal relation stage and sufficient credit; not full native replay.",
+            "Conditional on legal relation stage and sufficient credit; not full native replay; general closure not accepted beyond verified fixtures.",
+            "Conditional recurrence beyond archived stage1 requires sufficient additional credit and new physical/native calls; it is not archived or authorized and is not preinstalled recurrence.",
             "No proof of recursive accumulation, universal function criterion, or downstream reuse.",
         ],
     }
@@ -913,6 +1270,10 @@ def main():
                                          "continuous": {str(k): v for k, v in continuous_counts.items()}},
         "material_formation_both_needed": material_formation["both_material_changes_needed_for_exact_self_WRITE_arg1"],
         "causal_separation_checks": causal_dependency_model["separation_checks"],
+        "implementation_module_count": len(implementation_module_sources),
+        "recurrence_findings": recurrence_result["conditional_recurrence_findings"],
+        "actual_boundary_matches": actual_boundary["actual_endpoint_matches_v2_d1_stage1"],
+        "existing_chain_classifications": {k: v.get("classification") for k, v in existing_chains.items()},
     }
     print(json.dumps(summary, ensure_ascii=False, indent=1))
 

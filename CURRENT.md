@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-25 A · Q-GAP13-5 AUD-645—650模型修正、条件递推与既有链对比（零转移）。** [裁决](decisions/A_UH2_AUD645_650_CONDITIONAL_RECURRENCE_AND_EXISTING_CHAINS.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/EXECUTABLE_CAUSAL_CLOSURE_AUDIT.md) · [产品使能v4](science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json) · [MAP](PROJECT_MAP.md)。接受645-650；修输入合法性强制、q_legal信用拒绝None/q_checked false、requested/charged/compare_charged/组合请求与扣费分离、support仅raw≤GRANT后算、8个u1r模块源SHA绑定、归档rows_out全等与accepted身份全等（四调用全通过）。条件递推d1：stage1后delta v0{11}/v1{11,12}/v2{12}全在窗口9..12；stage2三例eligible3表index2=2写11=2,12=2；v0/v1新target12改变，v2同值；stage2后v0/v1留{12}由stage3同值清，v2空；全收敛rows/history11=2,12=2；d0不活跃；无新读者/offered目标；累积requested81434/122151>GRANT为充足信用条件。实际端点= v2d1 stage1，但planned2耗尽/credit12531<stage2 raw40709，递推需额外信用+新调用，未归档未授权。既有链：fixed与US1 both新actor0 addr0 WRITE15=2+新目标15（新读者+供给目标）；连续cond上下文激活既有目标12无新读者/新offered目标；no_table_write/onlyB/C无；wide外部单拍。不新运行预算网格候选不改冻结旧入口证据；MAP无节点边变化；GAP13/U10/Φ OPEN，9b/10未通过。
+
+
 **2026-12-25 A · Q-GAP13-5 AUD-639—644四层可执行模型与3×2条件关系阶段（零转移）。** [裁决](decisions/A_UH2_AUD639_644_FOUR_LAYER_EXECUTABLE_AND_CONDITIONAL_GRID.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/FOUR_LAYER_CAUSAL_AUDIT.md) · [产品使能v3](science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json) · [MAP](PROJECT_MAP.md)。接受639-644；固定变化谓词显式存在/值/accepted/新offer/链接/phase/独立阶段；连续真值由结构同/读值差field11 0→2/资格变推导identity false/context-only true/输出效应true；child不可用由CHILD=0 resolve None；支持子集独立eff∩delta并运行纯阶段模型；US1单贡献target15特异false/联合target15+写true；四层模型改可执行结果。纯模型四归档调用cost/delta/support/offers/lookups/committed/relation_changes/全history_after/Q全匹配。3×2网格v0/1/2,d0/1：all3 eligible iff d1；out12=v iff d1；novelty iff d1且v≠0；exact2 iff d1且v2；v0,d1同值target+target11 0→2额外材料；v1,d1输出1；六例COMMIT/raw40709/req40709|40717/Q合法；actor0 addr0 word[2,1,v,0]op7不支持六例均无关系；offered结构身份固定；实际v2,d1全匹配归档。条件纯阶段非原生复放；无通用函数/下游复用/递归累积证据；不新运行预算网格候选不改冻结旧入口证据；MAP无节点边变化；GAP13/U10/Φ OPEN，9b/10未通过。
 
 

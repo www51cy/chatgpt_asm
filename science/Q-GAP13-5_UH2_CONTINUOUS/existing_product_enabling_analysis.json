@@ -345,7 +345,8 @@
  "boundaries": [
   "Zero machine transitions; read-only archives; no new budget/grid/natural run.",
   "Constructed variants (3x2 grid, restore patches, odd/even variants, endpoint patches) separated from actual archived evidence.",
-  "Conditional on legal relation stage and sufficient credit; not full native replay.",
+  "Conditional on legal relation stage and sufficient credit; not full native replay; general closure not accepted beyond verified fixtures.",
+  "Conditional recurrence beyond archived stage1 requires sufficient additional credit and new physical/native calls; it is not archived or authorized and is not preinstalled recurrence.",
   "No proof of recursive accumulation, universal function criterion, or downstream reuse."
  ],
  "causal_dependency_model_synthesis": {
@@ -1011,12 +1012,15 @@
   }
  },
  "conclusions": [
-  "Independent pure relation-stage model reproduces fixed/continuous archived call costs, delta, support, composition, committed writes and full history_after for actual cases; no machine transition.",
+  "Independent pure relation-stage model now enforces input/history legality, separates raw-admitted support and requested/charged/compare_charged costs, binds imported implementation module hashes, and reproduces fixed/continuous archived call costs, delta, support, composition, accepted identities, committed writes, full rows_out, relation_changes and full history_after; no machine transition.",
   "Fixed chain: committed field15=2, pre15=0, accepted actor0 addr0 target write, new offer absent call0, linked states, no intervening input/gate/age; both material products required for formation while activation support {9,12} is redundant.",
   "Continuous chain: structural offered identities fixed; read field11 0->2 changes eligibility/context; product supplies selected table entry returning 2 and changed write12=2; support {11} necessary/sufficient.",
   "Conditional 3x2 grid: all three eligible iff d=1; target12 output=v iff d=1 else0; novelty iff d=1 and v!=0; exact target2 iff d=1 and v=2; v0,d1 same-value target12 despite activation; v1,d1 alternative output1; both add target11 material change.",
   "Actor0 addr0 context word [2,1,v,0] decodes op7 UNSUPPORTED in all six cases; no actor0 addr0 relation forms from it.",
   "US1: joint relation change and target write [0,15]=2 in both; single_contribution_enough is target-specific and false for onlyB/onlyC.",
+  "Conditional recurrence (constructed variants, unchanged physical phases, same offered structure, sufficient credit): all d1 stage2 eligible3 with table index2 result2; v0/v1 stage2 new target12 change then stage3 same-value clears delta12; v2 stage2 same-value; all converge rows11=2,12=2 and history equal; d0 locally inactive.",
+  "Actual archived continuous endpoint matches v2,d1 stage1 and has post-step delta12; archived planned_steps exhausted and credit12531<stage2 raw40709, so recurrence beyond stage1 is conditional only, not archived/authorized.",
+  "Existing chain comparison: fixed8 S_uh2_rule_chain and US1 recombine_both form new structural offered relation actor0 addr0 WRITE [0,15]=2 and new supply target15; continuous cond chain and conditional recurrence form no new reader/target (context/output or fixed-point convergence only); no_table_write/onlyB/onlyC add no new target.",
   "Widechar external source changes same-call offered relations; across-call dependency replenishment unobserved, not impossible.",
   "GAP13/U10/common Phi OPEN; 9b/10 not passed; no downstream reuse or recursive accumulation proof."
  ],
@@ -1024,12 +1028,15 @@
   "actual_archived_case_v2_d1": {
    "all_archive_comparisons_pass": true,
    "archive_model_comparison": {
+    "accepted_identities_equal": true,
     "base_cost_equal": true,
     "changed_writes_equal_archive_relation_changes": true,
     "charged_cost_equal": true,
     "committed_writes_equal": true,
+    "compare_charged_equal": true,
     "compare_cost_equal": true,
-    "composition_cost_equal": true,
+    "composition_cost_charged_equal": true,
+    "composition_cost_requested_equal": true,
     "conditional_case_history_field11": 0,
     "delta_equal": true,
     "derived_offered_exact_equal": true,
@@ -1039,7 +1046,10 @@
     "history_field11_actual": 0,
     "lookups_equal": true,
     "q_legal_checked": true,
+    "q_legal_equal": true,
     "requested_cost_equal": true,
+    "rows_out_full_equal": true,
+    "rows_out_full_equal_available": true,
     "status_equal": true,
     "v_d_are_2_1": true
    },
@@ -1068,6 +1078,7 @@
       "value": 2
      }
     ],
+    "charged_cost": 40717,
     "committed_writes": [
      {
       "field": [
@@ -1084,8 +1095,11 @@
       "value": 2
      }
     ],
+    "compare_charged": true,
     "compare_cost": 45,
     "composition_cost": 8,
+    "composition_cost_charged": 8,
+    "composition_cost_requested": 8,
     "credit_raw_ok": true,
     "credit_requested_ok": true,
     "current_field11": 2,
@@ -1167,7 +1181,9 @@
      }
     ],
     "history_field11": 0,
+    "inputs_legality_enforced": true,
     "q_legal": true,
+    "q_legal_checked": true,
     "raw_cost": 40709,
     "requested_cost": 40717,
     "rows_changed_fields": [
@@ -1182,6 +1198,7 @@
     ],
     "rows_out_digest": "eb91b6ab27f040f618ed0fcb4d7a4c15f0140cbbc2938cc131ed73c9ee7ebf3c",
     "status": "COMMIT",
+    "support_computed": true,
     "support_keys_per_relation": [
      [
       [
@@ -1248,9 +1265,13 @@
     "additional_material_change_target11": false,
     "base_cost": 39776,
     "changed_writes": [],
+    "charged_cost": 40709,
     "committed_writes": [],
+    "compare_charged": true,
     "compare_cost": 45,
     "composition_cost": 0,
+    "composition_cost_charged": 0,
+    "composition_cost_requested": 0,
     "credit_raw_ok": true,
     "credit_requested_ok": true,
     "current_field11": 0,
@@ -1305,12 +1326,15 @@
     "history_after_field11": 0,
     "history_changed_fields": [],
     "history_field11": 0,
+    "inputs_legality_enforced": true,
     "q_legal": true,
+    "q_legal_checked": true,
     "raw_cost": 40709,
     "requested_cost": 40709,
     "rows_changed_fields": [],
     "rows_out_digest": "6c4596324a5b9f0e07c251b13dcb36d57dec930e90f88d4d97deb144ed8f6f08",
     "status": "COMMIT",
+    "support_computed": true,
     "support_keys_per_relation": [
      [],
      [],
@@ -1348,6 +1372,7 @@
       "value": 2
      }
     ],
+    "charged_cost": 40717,
     "committed_writes": [
      {
       "field": [
@@ -1364,8 +1389,11 @@
       "value": 0
      }
     ],
+    "compare_charged": true,
     "compare_cost": 45,
     "composition_cost": 8,
+    "composition_cost_charged": 8,
+    "composition_cost_requested": 8,
     "credit_raw_ok": true,
     "credit_requested_ok": true,
     "current_field11": 0,
@@ -1447,7 +1475,9 @@
      }
     ],
     "history_field11": 1,
+    "inputs_legality_enforced": true,
     "q_legal": true,
+    "q_legal_checked": true,
     "raw_cost": 40709,
     "requested_cost": 40717,
     "rows_changed_fields": [
@@ -1462,6 +1492,7 @@
     ],
     "rows_out_digest": "bef7440f8ce540bf2b8af76537b8b8a0a93cf6cc8216912817b2b163eb39f084",
     "status": "COMMIT",
+    "support_computed": true,
     "support_keys_per_relation": [
      [
       [
@@ -1526,9 +1557,13 @@
     "additional_material_change_target11": false,
     "base_cost": 39776,
     "changed_writes": [],
+    "charged_cost": 40709,
     "committed_writes": [],
+    "compare_charged": true,
     "compare_cost": 45,
     "composition_cost": 0,
+    "composition_cost_charged": 0,
+    "composition_cost_requested": 0,
     "credit_raw_ok": true,
     "credit_requested_ok": true,
     "current_field11": 1,
@@ -1583,12 +1618,15 @@
     "history_after_field11": 1,
     "history_changed_fields": [],
     "history_field11": 1,
+    "inputs_legality_enforced": true,
     "q_legal": true,
+    "q_legal_checked": true,
     "raw_cost": 40709,
     "requested_cost": 40709,
     "rows_changed_fields": [],
     "rows_out_digest": "c0ff322116fe4327ca14b679c395b6b7200ac66f778d41e198dbcc307739dc64",
     "status": "COMMIT",
+    "support_computed": true,
     "support_keys_per_relation": [
      [],
      [],
@@ -1634,6 +1672,7 @@
       "value": 1
      }
     ],
+    "charged_cost": 40717,
     "committed_writes": [
      {
       "field": [
@@ -1650,8 +1689,11 @@
       "value": 1
      }
     ],
+    "compare_charged": true,
     "compare_cost": 45,
     "composition_cost": 8,
+    "composition_cost_charged": 8,
+    "composition_cost_requested": 8,
     "credit_raw_ok": true,
     "credit_requested_ok": true,
     "current_field11": 1,
@@ -1733,7 +1775,9 @@
      }
     ],
     "history_field11": 2,
+    "inputs_legality_enforced": true,
     "q_legal": true,
+    "q_legal_checked": true,
     "raw_cost": 40709,
     "requested_cost": 40717,
     "rows_changed_fields": [
@@ -1756,6 +1800,7 @@
     ],
     "rows_out_digest": "6ed99199597617006316c480a42a114c766ef8950b27c6b13b1ae9c471a713c0",
     "status": "COMMIT",
+    "support_computed": true,
     "support_keys_per_relation": [
      [
       [
@@ -1820,9 +1865,13 @@
     "additional_material_change_target11": false,
     "base_cost": 39776,
     "changed_writes": [],
+    "charged_cost": 40709,
     "committed_writes": [],
+    "compare_charged": true,
     "compare_cost": 45,
     "composition_cost": 0,
+    "composition_cost_charged": 0,
+    "composition_cost_requested": 0,
     "credit_raw_ok": true,
     "credit_requested_ok": true,
     "current_field11": 2,
@@ -1877,12 +1926,15 @@
     "history_after_field11": 2,
     "history_changed_fields": [],
     "history_field11": 2,
+    "inputs_legality_enforced": true,
     "q_legal": true,
+    "q_legal_checked": true,
     "raw_cost": 40709,
     "requested_cost": 40709,
     "rows_changed_fields": [],
     "rows_out_digest": "bef7440f8ce540bf2b8af76537b8b8a0a93cf6cc8216912817b2b163eb39f084",
     "status": "COMMIT",
+    "support_computed": true,
     "support_keys_per_relation": [
      [],
      [],
@@ -1920,6 +1972,7 @@
       "value": 2
      }
     ],
+    "charged_cost": 40717,
     "committed_writes": [
      {
       "field": [
@@ -1936,8 +1989,11 @@
       "value": 2
      }
     ],
+    "compare_charged": true,
     "compare_cost": 45,
     "composition_cost": 8,
+    "composition_cost_charged": 8,
+    "composition_cost_requested": 8,
     "credit_raw_ok": true,
     "credit_requested_ok": true,
     "current_field11": 2,
@@ -2019,7 +2075,9 @@
      }
     ],
     "history_field11": 0,
+    "inputs_legality_enforced": true,
     "q_legal": true,
+    "q_legal_checked": true,
     "raw_cost": 40709,
     "requested_cost": 40717,
     "rows_changed_fields": [
@@ -2034,6 +2092,7 @@
     ],
     "rows_out_digest": "eb91b6ab27f040f618ed0fcb4d7a4c15f0140cbbc2938cc131ed73c9ee7ebf3c",
     "status": "COMMIT",
+    "support_computed": true,
     "support_keys_per_relation": [
      [
       [
@@ -2128,6 +2187,2159 @@
   "offered_structural_identities_match_archive_all_six": true,
   "schema": "u1r-uh2-conditional-relation-stage-grid-v1",
   "source": "artifacts/U1_R_UNIFIED/unified_history_v2/continuous_validation_8_result.json#S_endogenous_cond_chain.call1"
+ },
+ "conditional_recurrence_and_existing_chains": {
+  "actual_archive_endpoint_and_phase_boundary": {
+   "actual_endpoint_matches_v2_d1_stage1": true,
+   "archive_after_rows_fields_11_12": [
+    2,
+    2
+   ],
+   "archive_credit_sufficient_for_stage2": false,
+   "archive_history_after_fields_11_12": [
+    2,
+    0
+   ],
+   "archive_post_step_delta_keys": [
+    [
+     0,
+     12
+    ]
+   ],
+   "archived_candidate_calls": 2,
+   "conditional_recurrence_holds_physical_phases_unchanged": true,
+   "conditional_stage2_raw_cost": 40709,
+   "conditional_stage2_requires": "sufficient additional credit beyond archived credit and a new physical/native call past the planned_steps boundary; not archived and not authorized",
+   "credit_after_archive": 12531,
+   "cursor_after_archive": 2,
+   "event": "S_endogenous_cond_chain",
+   "no_input_gate_age_archived": true,
+   "planned_steps_exhausted": true,
+   "planned_steps_prereg": 2,
+   "tape_length": 3,
+   "tick_after_archive": 2
+  },
+  "chain_comparison_conclusion": "Existing archived fixed8 S_uh2_rule_chain and US1 recombine_both form a new structural offered relation actor0 addr0 WRITE [0,15]=2 and new supply target field15 (new reader + supply path). Continuous cond chain changes read context/table output without new structural offered relation or new target; no_table_write and onlyB/C add no new target; conditional recurrence changes no offered structure and only converges to rows/history fields11=2,12=2 under sufficient credit. Widechar is an external single-call source, not an internal product chain.",
+  "conditional_recurrence_cases": [
+   {
+    "d": 0,
+    "locally_inactive": true,
+    "no_recurrence_continuation": true,
+    "note": "d=0 has empty delta and zero eligible relations; rows/history unchanged, no continuation.",
+    "post_stage_delta_keys": [],
+    "stage_count": 1,
+    "stages": [
+     {
+      "changed_writes": [],
+      "charged_cost": 40709,
+      "cleared": [],
+      "committed_writes": [],
+      "compare_charged": true,
+      "credit_raw_ok": true,
+      "credit_requested_ok": true,
+      "cumulative_charged_cost": 40709,
+      "cumulative_requested_cost": 40709,
+      "cumulative_within_single_GRANT": true,
+      "delta_keys": [],
+      "eligible_actor_address": [],
+      "eligible_count": 0,
+      "history_after_fields_11_12": [
+       0,
+       0
+      ],
+      "history_changed_fields": [],
+      "offered_structural_identities_same_as_stage1": true,
+      "post_stage_delta_keys": [],
+      "q_legal": true,
+      "q_legal_checked": true,
+      "raw_cost": 40709,
+      "requested_cost": 40709,
+      "retained": [],
+      "rows_changed_fields": [],
+      "rows_out_fields_11_12": [
+       0,
+       0
+      ],
+      "stage": 1,
+      "status": "COMMIT",
+      "support_keys_per_relation": [
+       [],
+       [],
+       []
+      ],
+      "table_lookup": null
+     }
+    ],
+    "v": 0
+   },
+   {
+    "converged_fixed_point": true,
+    "converged_history_fields_11_12": [
+     2,
+     2
+    ],
+    "converged_rows_fields_11_12": [
+     2,
+     2
+    ],
+    "d": 1,
+    "derived_offered_write_targets_all_stages": [
+     [
+      0,
+      11
+     ],
+     [
+      0,
+      12
+     ]
+    ],
+    "new_reader_or_new_supply_target_formed": false,
+    "note": "Conditional repeated relation stage under unchanged physical phases, same native offered structure and sufficient credit assumption; each stage model is revalidated on post-stage rows/history. Not an archived native call or recursive accumulation.",
+    "offered_structural_identities_same_all_stages": true,
+    "stage2_eligible_three": true,
+    "stage2_new_target12_change": true,
+    "stage2_same_value_no_change": false,
+    "stage2_table_index2_result2": true,
+    "stage3_same_value_clears_delta12": true,
+    "stage_count": 3,
+    "stages": [
+     {
+      "changed_writes": [
+       {
+        "field": [
+         0,
+         11
+        ],
+        "pre": 0,
+        "value": 2
+       }
+      ],
+      "charged_cost": 40717,
+      "cleared": [
+       [
+        0,
+        11
+       ]
+      ],
+      "committed_writes": [
+       {
+        "field": [
+         0,
+         11
+        ],
+        "value": 2
+       },
+       {
+        "field": [
+         0,
+         12
+        ],
+        "value": 0
+       }
+      ],
+      "compare_charged": true,
+      "credit_raw_ok": true,
+      "credit_requested_ok": true,
+      "cumulative_charged_cost": 40717,
+      "cumulative_requested_cost": 40717,
+      "cumulative_within_single_GRANT": true,
+      "delta_keys": [
+       [
+        0,
+        11
+       ]
+      ],
+      "eligible_actor_address": [
+       [
+        0,
+        48
+       ],
+       [
+        1,
+        48
+       ],
+       [
+        2,
+        48
+       ]
+      ],
+      "eligible_count": 3,
+      "history_after_fields_11_12": [
+       0,
+       0
+      ],
+      "history_changed_fields": [
+       {
+        "field": [
+         0,
+         11
+        ],
+        "post": 0,
+        "pre": 1
+       }
+      ],
+      "offered_structural_identities_same_as_stage1": true,
+      "post_stage_delta_keys": [
+       [
+        0,
+        11
+       ]
+      ],
+      "q_legal": true,
+      "q_legal_checked": true,
+      "raw_cost": 40709,
+      "requested_cost": 40717,
+      "retained": [],
+      "rows_changed_fields": [
+       {
+        "field": [
+         0,
+         11
+        ],
+        "post": 2,
+        "pre": 0
+       }
+      ],
+      "rows_out_fields_11_12": [
+       2,
+       0
+      ],
+      "stage": 1,
+      "status": "COMMIT",
+      "support_keys_per_relation": [
+       [
+        [
+         0,
+         11
+        ]
+       ],
+       [
+        [
+         0,
+         11
+        ]
+       ],
+       [
+        [
+         0,
+         11
+        ]
+       ]
+      ],
+      "table_lookup": {
+       "field": [
+        0,
+        12
+       ],
+       "result": 0,
+       "table_index": 2,
+       "table_window": [
+        0,
+        0
+       ],
+       "table_word": [
+        2,
+        1,
+        0,
+        0
+       ],
+       "values": [
+        1,
+        2
+       ]
+      }
+     },
+     {
+      "changed_writes": [
+       {
+        "field": [
+         0,
+         12
+        ],
+        "pre": 0,
+        "value": 2
+       }
+      ],
+      "charged_cost": 40717,
+      "cleared": [
+       [
+        0,
+        11
+       ]
+      ],
+      "committed_writes": [
+       {
+        "field": [
+         0,
+         11
+        ],
+        "value": 2
+       },
+       {
+        "field": [
+         0,
+         12
+        ],
+        "value": 2
+       }
+      ],
+      "compare_charged": true,
+      "credit_raw_ok": true,
+      "credit_requested_ok": true,
+      "cumulative_charged_cost": 81434,
+      "cumulative_requested_cost": 81434,
+      "cumulative_within_single_GRANT": false,
+      "delta_keys": [
+       [
+        0,
+        11
+       ]
+      ],
+      "eligible_actor_address": [
+       [
+        0,
+        48
+       ],
+       [
+        1,
+        48
+       ],
+       [
+        2,
+        48
+       ]
+      ],
+      "eligible_count": 3,
+      "history_after_fields_11_12": [
+       2,
+       0
+      ],
+      "history_changed_fields": [
+       {
+        "field": [
+         0,
+         11
+        ],
+        "post": 2,
+        "pre": 0
+       }
+      ],
+      "offered_structural_identities_same_as_stage1": true,
+      "post_stage_delta_keys": [
+       [
+        0,
+        12
+       ]
+      ],
+      "q_legal": true,
+      "q_legal_checked": true,
+      "raw_cost": 40709,
+      "requested_cost": 40717,
+      "retained": [],
+      "rows_changed_fields": [
+       {
+        "field": [
+         0,
+         12
+        ],
+        "post": 2,
+        "pre": 0
+       }
+      ],
+      "rows_out_fields_11_12": [
+       2,
+       2
+      ],
+      "stage": 2,
+      "status": "COMMIT",
+      "support_keys_per_relation": [
+       [
+        [
+         0,
+         11
+        ]
+       ],
+       [
+        [
+         0,
+         11
+        ]
+       ],
+       [
+        [
+         0,
+         11
+        ]
+       ]
+      ],
+      "table_lookup": {
+       "field": [
+        0,
+        12
+       ],
+       "result": 2,
+       "table_index": 2,
+       "table_window": [
+        0,
+        0
+       ],
+       "table_word": [
+        2,
+        1,
+        2,
+        0
+       ],
+       "values": [
+        1,
+        2
+       ]
+      }
+     },
+     {
+      "changed_writes": [],
+      "charged_cost": 40717,
+      "cleared": [
+       [
+        0,
+        12
+       ]
+      ],
+      "committed_writes": [
+       {
+        "field": [
+         0,
+         11
+        ],
+        "value": 2
+       },
+       {
+        "field": [
+         0,
+         12
+        ],
+        "value": 2
+       }
+      ],
+      "compare_charged": true,
+      "credit_raw_ok": true,
+      "credit_requested_ok": true,
+      "cumulative_charged_cost": 122151,
+      "cumulative_requested_cost": 122151,
+      "cumulative_within_single_GRANT": false,
+      "delta_keys": [
+       [
+        0,
+        12
+       ]
+      ],
+      "eligible_actor_address": [
+       [
+        0,
+        48
+       ],
+       [
+        1,
+        48
+       ],
+       [
+        2,
+        48
+       ]
+      ],
+      "eligible_count": 3,
+      "history_after_fields_11_12": [
+       2,
+       2
+      ],
+      "history_changed_fields": [
+       {
+        "field": [
+         0,
+         12
+        ],
+        "post": 2,
+        "pre": 0
+       }
+      ],
+      "offered_structural_identities_same_as_stage1": true,
+      "post_stage_delta_keys": [],
+      "q_legal": true,
+      "q_legal_checked": true,
+      "raw_cost": 40709,
+      "requested_cost": 40717,
+      "retained": [],
+      "rows_changed_fields": [],
+      "rows_out_fields_11_12": [
+       2,
+       2
+      ],
+      "stage": 3,
+      "status": "COMMIT",
+      "support_keys_per_relation": [
+       [
+        [
+         0,
+         12
+        ]
+       ],
+       [
+        [
+         0,
+         12
+        ]
+       ],
+       [
+        [
+         0,
+         12
+        ]
+       ]
+      ],
+      "table_lookup": {
+       "field": [
+        0,
+        12
+       ],
+       "result": 2,
+       "table_index": 2,
+       "table_window": [
+        0,
+        0
+       ],
+       "table_word": [
+        2,
+        1,
+        2,
+        2
+       ],
+       "values": [
+        1,
+        2
+       ]
+      }
+     }
+    ],
+    "v": 0
+   },
+   {
+    "d": 0,
+    "locally_inactive": true,
+    "no_recurrence_continuation": true,
+    "note": "d=0 has empty delta and zero eligible relations; rows/history unchanged, no continuation.",
+    "post_stage_delta_keys": [],
+    "stage_count": 1,
+    "stages": [
+     {
+      "changed_writes": [],
+      "charged_cost": 40709,
+      "cleared": [],
+      "committed_writes": [],
+      "compare_charged": true,
+      "credit_raw_ok": true,
+      "credit_requested_ok": true,
+      "cumulative_charged_cost": 40709,
+      "cumulative_requested_cost": 40709,
+      "cumulative_within_single_GRANT": true,
+      "delta_keys": [],
+      "eligible_actor_address": [],
+      "eligible_count": 0,
+      "history_after_fields_11_12": [
+       1,
+       0
+      ],
+      "history_changed_fields": [],
+      "offered_structural_identities_same_as_stage1": true,
+      "post_stage_delta_keys": [],
+      "q_legal": true,
+      "q_legal_checked": true,
+      "raw_cost": 40709,
+      "requested_cost": 40709,
+      "retained": [],
+      "rows_changed_fields": [],
+      "rows_out_fields_11_12": [
+       1,
+       0
+      ],
+      "stage": 1,
+      "status": "COMMIT",
+      "support_keys_per_relation": [
+       [],
+       [],
+       []
+      ],
+      "table_lookup": null
+     }
+    ],
+    "v": 1
+   },
+   {
+    "converged_fixed_point": true,
+    "converged_history_fields_11_12": [
+     2,
+     2
+    ],
+    "converged_rows_fields_11_12": [
+     2,
+     2
+    ],
+    "d": 1,
+    "derived_offered_write_targets_all_stages": [
+     [
+      0,
+      11
+     ],
+     [
+      0,
+      12
+     ]
+    ],
+    "new_reader_or_new_supply_target_formed": false,
+    "note": "Conditional repeated relation stage under unchanged physical phases, same native offered structure and sufficient credit assumption; each stage model is revalidated on post-stage rows/history. Not an archived native call or recursive accumulation.",
+    "offered_structural_identities_same_all_stages": true,
+    "stage2_eligible_three": true,
+    "stage2_new_target12_change": true,
+    "stage2_same_value_no_change": false,
+    "stage2_table_index2_result2": true,
+    "stage3_same_value_clears_delta12": true,
+    "stage_count": 3,
+    "stages": [
+     {
+      "changed_writes": [
+       {
+        "field": [
+         0,
+         11
+        ],
+        "pre": 1,
+        "value": 2
+       },
+       {
+        "field": [
+         0,
+         12
+        ],
+        "pre": 0,
+        "value": 1
+       }
+      ],
+      "charged_cost": 40717,
+      "cleared": [
+       [
+        0,
+        11
+       ]
+      ],
+      "committed_writes": [
+       {
+        "field": [
+         0,
+         11
+        ],
+        "value": 2
+       },
+       {
+        "field": [
+         0,
+         12
+        ],
+        "value": 1
+       }
+      ],
+      "compare_charged": true,
+      "credit_raw_ok": true,
+      "credit_requested_ok": true,
+      "cumulative_charged_cost": 40717,
+      "cumulative_requested_cost": 40717,
+      "cumulative_within_single_GRANT": true,
+      "delta_keys": [
+       [
+        0,
+        11
+       ]
+      ],
+      "eligible_actor_address": [
+       [
+        0,
+        48
+       ],
+       [
+        1,
+        48
+       ],
+       [
+        2,
+        48
+       ]
+      ],
+      "eligible_count": 3,
+      "history_after_fields_11_12": [
+       1,
+       0
+      ],
+      "history_changed_fields": [
+       {
+        "field": [
+         0,
+         11
+        ],
+        "post": 1,
+        "pre": 2
+       }
+      ],
+      "offered_structural_identities_same_as_stage1": true,
+      "post_stage_delta_keys": [
+       [
+        0,
+        11
+       ],
+       [
+        0,
+        12
+       ]
+      ],
+      "q_legal": true,
+      "q_legal_checked": true,
+      "raw_cost": 40709,
+      "requested_cost": 40717,
+      "retained": [],
+      "rows_changed_fields": [
+       {
+        "field": [
+         0,
+         11
+        ],
+        "post": 2,
+        "pre": 1
+       },
+       {
+        "field": [
+         0,
+         12
+        ],
+        "post": 1,
+        "pre": 0
+       }
+      ],
+      "rows_out_fields_11_12": [
+       2,
+       1
+      ],
+      "stage": 1,
+      "status": "COMMIT",
+      "support_keys_per_relation": [
+       [
+        [
+         0,
+         11
+        ]
+       ],
+       [
+        [
+         0,
+         11
+        ]
+       ],
+       [
+        [
+         0,
+         11
+        ]
+       ]
+      ],
+      "table_lookup": {
+       "field": [
+        0,
+        12
+       ],
+       "result": 1,
+       "table_index": 2,
+       "table_window": [
+        0,
+        0
+       ],
+       "table_word": [
+        2,
+        1,
+        1,
+        0
+       ],
+       "values": [
+        1,
+        2
+       ]
+      }
+     },
+     {
+      "changed_writes": [
+       {
+        "field": [
+         0,
+         12
+        ],
+        "pre": 1,
+        "value": 2
+       }
+      ],
+      "charged_cost": 40717,
+      "cleared": [
+       [
+        0,
+        11
+       ],
+       [
+        0,
+        12
+       ]
+      ],
+      "committed_writes": [
+       {
+        "field": [
+         0,
+         11
+        ],
+        "value": 2
+       },
+       {
+        "field": [
+         0,
+         12
+        ],
+        "value": 2
+       }
+      ],
+      "compare_charged": true,
+      "credit_raw_ok": true,
+      "credit_requested_ok": true,
+      "cumulative_charged_cost": 81434,
+      "cumulative_requested_cost": 81434,
+      "cumulative_within_single_GRANT": false,
+      "delta_keys": [
+       [
+        0,
+        11
+       ],
+       [
+        0,
+        12
+       ]
+      ],
+      "eligible_actor_address": [
+       [
+        0,
+        48
+       ],
+       [
+        1,
+        48
+       ],
+       [
+        2,
+        48
+       ]
+      ],
+      "eligible_count": 3,
+      "history_after_fields_11_12": [
+       2,
+       1
+      ],
+      "history_changed_fields": [
+       {
+        "field": [
+         0,
+         11
+        ],
+        "post": 2,
+        "pre": 1
+       },
+       {
+        "field": [
+         0,
+         12
+        ],
+        "post": 1,
+        "pre": 0
+       }
+      ],
+      "offered_structural_identities_same_as_stage1": true,
+      "post_stage_delta_keys": [
+       [
+        0,
+        12
+       ]
+      ],
+      "q_legal": true,
+      "q_legal_checked": true,
+      "raw_cost": 40709,
+      "requested_cost": 40717,
+      "retained": [],
+      "rows_changed_fields": [
+       {
+        "field": [
+         0,
+         12
+        ],
+        "post": 2,
+        "pre": 1
+       }
+      ],
+      "rows_out_fields_11_12": [
+       2,
+       2
+      ],
+      "stage": 2,
+      "status": "COMMIT",
+      "support_keys_per_relation": [
+       [
+        [
+         0,
+         11
+        ],
+        [
+         0,
+         12
+        ]
+       ],
+       [
+        [
+         0,
+         11
+        ],
+        [
+         0,
+         12
+        ]
+       ],
+       [
+        [
+         0,
+         11
+        ],
+        [
+         0,
+         12
+        ]
+       ]
+      ],
+      "table_lookup": {
+       "field": [
+        0,
+        12
+       ],
+       "result": 2,
+       "table_index": 2,
+       "table_window": [
+        0,
+        0
+       ],
+       "table_word": [
+        2,
+        1,
+        2,
+        1
+       ],
+       "values": [
+        1,
+        2
+       ]
+      }
+     },
+     {
+      "changed_writes": [],
+      "charged_cost": 40717,
+      "cleared": [
+       [
+        0,
+        12
+       ]
+      ],
+      "committed_writes": [
+       {
+        "field": [
+         0,
+         11
+        ],
+        "value": 2
+       },
+       {
+        "field": [
+         0,
+         12
+        ],
+        "value": 2
+       }
+      ],
+      "compare_charged": true,
+      "credit_raw_ok": true,
+      "credit_requested_ok": true,
+      "cumulative_charged_cost": 122151,
+      "cumulative_requested_cost": 122151,
+      "cumulative_within_single_GRANT": false,
+      "delta_keys": [
+       [
+        0,
+        12
+       ]
+      ],
+      "eligible_actor_address": [
+       [
+        0,
+        48
+       ],
+       [
+        1,
+        48
+       ],
+       [
+        2,
+        48
+       ]
+      ],
+      "eligible_count": 3,
+      "history_after_fields_11_12": [
+       2,
+       2
+      ],
+      "history_changed_fields": [
+       {
+        "field": [
+         0,
+         12
+        ],
+        "post": 2,
+        "pre": 1
+       }
+      ],
+      "offered_structural_identities_same_as_stage1": true,
+      "post_stage_delta_keys": [],
+      "q_legal": true,
+      "q_legal_checked": true,
+      "raw_cost": 40709,
+      "requested_cost": 40717,
+      "retained": [],
+      "rows_changed_fields": [],
+      "rows_out_fields_11_12": [
+       2,
+       2
+      ],
+      "stage": 3,
+      "status": "COMMIT",
+      "support_keys_per_relation": [
+       [
+        [
+         0,
+         12
+        ]
+       ],
+       [
+        [
+         0,
+         12
+        ]
+       ],
+       [
+        [
+         0,
+         12
+        ]
+       ]
+      ],
+      "table_lookup": {
+       "field": [
+        0,
+        12
+       ],
+       "result": 2,
+       "table_index": 2,
+       "table_window": [
+        0,
+        0
+       ],
+       "table_word": [
+        2,
+        1,
+        2,
+        2
+       ],
+       "values": [
+        1,
+        2
+       ]
+      }
+     }
+    ],
+    "v": 1
+   },
+   {
+    "d": 0,
+    "locally_inactive": true,
+    "no_recurrence_continuation": true,
+    "note": "d=0 has empty delta and zero eligible relations; rows/history unchanged, no continuation.",
+    "post_stage_delta_keys": [],
+    "stage_count": 1,
+    "stages": [
+     {
+      "changed_writes": [],
+      "charged_cost": 40709,
+      "cleared": [],
+      "committed_writes": [],
+      "compare_charged": true,
+      "credit_raw_ok": true,
+      "credit_requested_ok": true,
+      "cumulative_charged_cost": 40709,
+      "cumulative_requested_cost": 40709,
+      "cumulative_within_single_GRANT": true,
+      "delta_keys": [],
+      "eligible_actor_address": [],
+      "eligible_count": 0,
+      "history_after_fields_11_12": [
+       2,
+       0
+      ],
+      "history_changed_fields": [],
+      "offered_structural_identities_same_as_stage1": true,
+      "post_stage_delta_keys": [],
+      "q_legal": true,
+      "q_legal_checked": true,
+      "raw_cost": 40709,
+      "requested_cost": 40709,
+      "retained": [],
+      "rows_changed_fields": [],
+      "rows_out_fields_11_12": [
+       2,
+       0
+      ],
+      "stage": 1,
+      "status": "COMMIT",
+      "support_keys_per_relation": [
+       [],
+       [],
+       []
+      ],
+      "table_lookup": null
+     }
+    ],
+    "v": 2
+   },
+   {
+    "converged_fixed_point": true,
+    "converged_history_fields_11_12": [
+     2,
+     2
+    ],
+    "converged_rows_fields_11_12": [
+     2,
+     2
+    ],
+    "d": 1,
+    "derived_offered_write_targets_all_stages": [
+     [
+      0,
+      11
+     ],
+     [
+      0,
+      12
+     ]
+    ],
+    "new_reader_or_new_supply_target_formed": false,
+    "note": "Conditional repeated relation stage under unchanged physical phases, same native offered structure and sufficient credit assumption; each stage model is revalidated on post-stage rows/history. Not an archived native call or recursive accumulation.",
+    "offered_structural_identities_same_all_stages": true,
+    "stage2_eligible_three": true,
+    "stage2_new_target12_change": false,
+    "stage2_same_value_no_change": true,
+    "stage2_table_index2_result2": true,
+    "stage3_same_value_clears_delta12": false,
+    "stage_count": 2,
+    "stages": [
+     {
+      "changed_writes": [
+       {
+        "field": [
+         0,
+         12
+        ],
+        "pre": 0,
+        "value": 2
+       }
+      ],
+      "charged_cost": 40717,
+      "cleared": [
+       [
+        0,
+        11
+       ]
+      ],
+      "committed_writes": [
+       {
+        "field": [
+         0,
+         11
+        ],
+        "value": 2
+       },
+       {
+        "field": [
+         0,
+         12
+        ],
+        "value": 2
+       }
+      ],
+      "compare_charged": true,
+      "credit_raw_ok": true,
+      "credit_requested_ok": true,
+      "cumulative_charged_cost": 40717,
+      "cumulative_requested_cost": 40717,
+      "cumulative_within_single_GRANT": true,
+      "delta_keys": [
+       [
+        0,
+        11
+       ]
+      ],
+      "eligible_actor_address": [
+       [
+        0,
+        48
+       ],
+       [
+        1,
+        48
+       ],
+       [
+        2,
+        48
+       ]
+      ],
+      "eligible_count": 3,
+      "history_after_fields_11_12": [
+       2,
+       0
+      ],
+      "history_changed_fields": [
+       {
+        "field": [
+         0,
+         11
+        ],
+        "post": 2,
+        "pre": 0
+       }
+      ],
+      "offered_structural_identities_same_as_stage1": true,
+      "post_stage_delta_keys": [
+       [
+        0,
+        12
+       ]
+      ],
+      "q_legal": true,
+      "q_legal_checked": true,
+      "raw_cost": 40709,
+      "requested_cost": 40717,
+      "retained": [],
+      "rows_changed_fields": [
+       {
+        "field": [
+         0,
+         12
+        ],
+        "post": 2,
+        "pre": 0
+       }
+      ],
+      "rows_out_fields_11_12": [
+       2,
+       2
+      ],
+      "stage": 1,
+      "status": "COMMIT",
+      "support_keys_per_relation": [
+       [
+        [
+         0,
+         11
+        ]
+       ],
+       [
+        [
+         0,
+         11
+        ]
+       ],
+       [
+        [
+         0,
+         11
+        ]
+       ]
+      ],
+      "table_lookup": {
+       "field": [
+        0,
+        12
+       ],
+       "result": 2,
+       "table_index": 2,
+       "table_window": [
+        0,
+        0
+       ],
+       "table_word": [
+        2,
+        1,
+        2,
+        0
+       ],
+       "values": [
+        1,
+        2
+       ]
+      }
+     },
+     {
+      "changed_writes": [],
+      "charged_cost": 40717,
+      "cleared": [
+       [
+        0,
+        12
+       ]
+      ],
+      "committed_writes": [
+       {
+        "field": [
+         0,
+         11
+        ],
+        "value": 2
+       },
+       {
+        "field": [
+         0,
+         12
+        ],
+        "value": 2
+       }
+      ],
+      "compare_charged": true,
+      "credit_raw_ok": true,
+      "credit_requested_ok": true,
+      "cumulative_charged_cost": 81434,
+      "cumulative_requested_cost": 81434,
+      "cumulative_within_single_GRANT": false,
+      "delta_keys": [
+       [
+        0,
+        12
+       ]
+      ],
+      "eligible_actor_address": [
+       [
+        0,
+        48
+       ],
+       [
+        1,
+        48
+       ],
+       [
+        2,
+        48
+       ]
+      ],
+      "eligible_count": 3,
+      "history_after_fields_11_12": [
+       2,
+       2
+      ],
+      "history_changed_fields": [
+       {
+        "field": [
+         0,
+         12
+        ],
+        "post": 2,
+        "pre": 0
+       }
+      ],
+      "offered_structural_identities_same_as_stage1": true,
+      "post_stage_delta_keys": [],
+      "q_legal": true,
+      "q_legal_checked": true,
+      "raw_cost": 40709,
+      "requested_cost": 40717,
+      "retained": [],
+      "rows_changed_fields": [],
+      "rows_out_fields_11_12": [
+       2,
+       2
+      ],
+      "stage": 2,
+      "status": "COMMIT",
+      "support_keys_per_relation": [
+       [
+        [
+         0,
+         12
+        ]
+       ],
+       [
+        [
+         0,
+         12
+        ]
+       ],
+       [
+        [
+         0,
+         12
+        ]
+       ]
+      ],
+      "table_lookup": {
+       "field": [
+        0,
+        12
+       ],
+       "result": 2,
+       "table_index": 2,
+       "table_window": [
+        0,
+        0
+       ],
+       "table_word": [
+        2,
+        1,
+        2,
+        2
+       ],
+       "values": [
+        1,
+        2
+       ]
+      }
+     }
+    ],
+    "v": 2
+   }
+  ],
+  "conditional_recurrence_findings": {
+   "all_d1_converge_rows_11_2_12_2_history_equal": true,
+   "all_d1_stage1_post_delta_in_target_window_9_12": true,
+   "all_d1_stage2_committed_writes_include_11_2_and_12_2": true,
+   "all_d1_stage2_eligible_three": true,
+   "all_d1_stage2_table_index2_result2": true,
+   "all_stages_offered_structure_unchanged": true,
+   "cumulative_requested_exceeds_single_GRANT_for_d1": true,
+   "d0_locally_inactive": true,
+   "d1_stage1_post_delta_keys_by_v": {
+    "0": [
+     [
+      0,
+      11
+     ]
+    ],
+    "1": [
+     [
+      0,
+      11
+     ],
+     [
+      0,
+      12
+     ]
+    ],
+    "2": [
+     [
+      0,
+      12
+     ]
+    ]
+   },
+   "d1_stage2_post_delta_keys_by_v": {
+    "0": [
+     [
+      0,
+      12
+     ]
+    ],
+    "1": [
+     [
+      0,
+      12
+     ]
+    ],
+    "2": []
+   },
+   "no_new_reader_or_supply_target_in_recurrence": true,
+   "v0_v1_stage2_new_target12_change_and_stage3_same_value_clear": true,
+   "v2_stage2_same_value_no_change": true
+  },
+  "domain": {
+   "condition": "Conditional on unchanged other fields/guards/physical phases and sufficient credit; not an archived native call or recursive accumulation",
+   "held_fixed": "offered structural identities and write maps; unified profile; token ABSENT; tick unchanged; active/occupied slots; sufficient credit assumed per stage",
+   "no_machine_transition": true,
+   "phase_boundary": "Each stage starts from post-stage rows/history as the next pure relation-stage pre_rel boundary; physical input/age/gate are not replayed or changed",
+   "source": "artifacts/U1_R_UNIFIED/unified_history_v2/continuous_validation_8_result.json#S_endogenous_cond_chain.call1 relation-stage derived variants"
+  },
+  "existing_productive_chains_comparison": {
+   "continuous8_S_endogenous_cond_chain": {
+    "accepted_count_call0": 1,
+    "accepted_count_call1": 3,
+    "call1_relation_changes": [
+     [
+      [
+       0,
+       12
+      ],
+      0,
+      2
+     ]
+    ],
+    "calls": 2,
+    "classification": "context_or_eligibility_change_no_new_reader_or_new_offered_target",
+    "has_new_material_change": true,
+    "label": "continuous8_S_endogenous_cond_chain",
+    "new_accepted_structural_relations": [
+     {
+      "actor": 0,
+      "address": 48,
+      "kind": "WRITE",
+      "reads": [
+       [
+        [
+         0,
+         1
+        ],
+        2
+       ],
+       [
+        [
+         0,
+         2
+        ],
+        3
+       ],
+       [
+        [
+         0,
+         4
+        ],
+        1
+       ],
+       [
+        [
+         0,
+         12
+        ],
+        0
+       ],
+       [
+        [
+         0,
+         57
+        ],
+        0
+       ],
+       [
+        [
+         0,
+         58
+        ],
+        2
+       ],
+       [
+        [
+         0,
+         59
+        ],
+        0
+       ],
+       [
+        [
+         0,
+         60
+        ],
+        1
+       ]
+      ],
+      "word": [
+       0,
+       2,
+       0,
+       1
+      ],
+      "writes": [
+       [
+        [
+         0,
+         12
+        ],
+        1
+       ]
+      ]
+     },
+     {
+      "actor": 1,
+      "address": 48,
+      "kind": "WRITE",
+      "reads": [
+       [
+        [
+         0,
+         0
+        ],
+        1
+       ],
+       [
+        [
+         0,
+         1
+        ],
+        2
+       ],
+       [
+        [
+         0,
+         12
+        ],
+        0
+       ],
+       [
+        [
+         1,
+         1
+        ],
+        2
+       ],
+       [
+        [
+         1,
+         2
+        ],
+        3
+       ],
+       [
+        [
+         1,
+         4
+        ],
+        2
+       ],
+       [
+        [
+         1,
+         7
+        ],
+        513
+       ],
+       [
+        [
+         1,
+         57
+        ],
+        0
+       ],
+       [
+        [
+         1,
+         58
+        ],
+        2
+       ],
+       [
+        [
+         1,
+         59
+        ],
+        0
+       ],
+       [
+        [
+         1,
+         60
+        ],
+        2
+       ]
+      ],
+      "word": [
+       0,
+       2,
+       0,
+       2
+      ],
+      "writes": [
+       [
+        [
+         0,
+         12
+        ],
+        2
+       ]
+      ]
+     }
+    ],
+    "new_accepted_target_was_already_offered": true,
+    "new_accepted_write_targets": [
+     [
+      0,
+      12
+     ]
+    ],
+    "new_offered_structural_relations": [],
+    "new_offered_write_targets": [],
+    "offered_count_call0": 3,
+    "offered_count_call1": 3,
+    "product_forms_new_offered_supply_target": false,
+    "product_forms_new_structural_reader": false
+   },
+   "continuous8_S_endogenous_no_table_write": {
+    "accepted_count_call0": 1,
+    "accepted_count_call1": 0,
+    "call1_relation_changes": [],
+    "calls": 2,
+    "classification": "no_new_reader_or_new_offered_target_and_no_new_material_change",
+    "has_new_material_change": false,
+    "label": "continuous8_S_endogenous_no_table_write",
+    "new_accepted_structural_relations": [],
+    "new_accepted_target_was_already_offered": false,
+    "new_accepted_write_targets": [],
+    "new_offered_structural_relations": [],
+    "new_offered_write_targets": [],
+    "offered_count_call0": 3,
+    "offered_count_call1": 3,
+    "product_forms_new_offered_supply_target": false,
+    "product_forms_new_structural_reader": false
+   },
+   "fixed8_S_uh2_rule_chain": {
+    "accepted_count_call0": 2,
+    "accepted_count_call1": 3,
+    "call1_relation_changes": [
+     [
+      [
+       0,
+       15
+      ],
+      0,
+      2
+     ]
+    ],
+    "calls": 2,
+    "classification": "new_structural_reader_and_new_offered_supply_target",
+    "has_new_material_change": true,
+    "label": "fixed8_S_uh2_rule_chain",
+    "new_accepted_structural_relations": [
+     {
+      "actor": 0,
+      "address": 0,
+      "kind": "WRITE",
+      "reads": [
+       [
+        [
+         0,
+         1
+        ],
+        2
+       ],
+       [
+        [
+         0,
+         2
+        ],
+        6
+       ],
+       [
+        [
+         0,
+         4
+        ],
+        2
+       ],
+       [
+        [
+         0,
+         9
+        ],
+        0
+       ],
+       [
+        [
+         0,
+         10
+        ],
+        2
+       ],
+       [
+        [
+         0,
+         11
+        ],
+        0
+       ],
+       [
+        [
+         0,
+         12
+        ],
+        1
+       ],
+       [
+        [
+         0,
+         15
+        ],
+        0
+       ]
+      ],
+      "word": [
+       0,
+       2,
+       0,
+       1
+      ],
+      "writes": [
+       [
+        [
+         0,
+         15
+        ],
+        2
+       ]
+      ]
+     }
+    ],
+    "new_accepted_target_was_already_offered": false,
+    "new_accepted_write_targets": [
+     [
+      0,
+      15
+     ]
+    ],
+    "new_offered_structural_relations": [
+     {
+      "actor": 0,
+      "address": 0,
+      "kind": "WRITE",
+      "reads": [
+       [
+        [
+         0,
+         1
+        ],
+        2
+       ],
+       [
+        [
+         0,
+         2
+        ],
+        6
+       ],
+       [
+        [
+         0,
+         4
+        ],
+        2
+       ],
+       [
+        [
+         0,
+         9
+        ],
+        0
+       ],
+       [
+        [
+         0,
+         10
+        ],
+        2
+       ],
+       [
+        [
+         0,
+         11
+        ],
+        0
+       ],
+       [
+        [
+         0,
+         12
+        ],
+        1
+       ],
+       [
+        [
+         0,
+         15
+        ],
+        0
+       ]
+      ],
+      "word": [
+       0,
+       2,
+       0,
+       1
+      ],
+      "writes": [
+       [
+        [
+         0,
+         15
+        ],
+        2
+       ]
+      ]
+     }
+    ],
+    "new_offered_write_targets": [
+     [
+      0,
+      15
+     ]
+    ],
+    "offered_count_call0": 2,
+    "offered_count_call1": 3,
+    "product_forms_new_offered_supply_target": true,
+    "product_forms_new_structural_reader": true
+   },
+   "us1_14_S_recombine_both": {
+    "accepted_count_call0": 2,
+    "accepted_count_call1": 3,
+    "call1_relation_changes": [
+     [
+      [
+       0,
+       15
+      ],
+      0,
+      2
+     ]
+    ],
+    "calls": 2,
+    "classification": "new_structural_reader_and_new_offered_supply_target",
+    "has_new_material_change": true,
+    "label": "us1_14_S_recombine_both",
+    "new_accepted_structural_relations": [
+     {
+      "actor": 0,
+      "address": 0,
+      "kind": "WRITE",
+      "reads": [
+       [
+        [
+         0,
+         1
+        ],
+        2
+       ],
+       [
+        [
+         0,
+         2
+        ],
+        6
+       ],
+       [
+        [
+         0,
+         4
+        ],
+        2
+       ],
+       [
+        [
+         0,
+         9
+        ],
+        0
+       ],
+       [
+        [
+         0,
+         10
+        ],
+        2
+       ],
+       [
+        [
+         0,
+         11
+        ],
+        0
+       ],
+       [
+        [
+         0,
+         12
+        ],
+        1
+       ],
+       [
+        [
+         0,
+         15
+        ],
+        0
+       ]
+      ],
+      "word": [
+       0,
+       2,
+       0,
+       1
+      ],
+      "writes": [
+       [
+        [
+         0,
+         15
+        ],
+        2
+       ]
+      ]
+     }
+    ],
+    "new_accepted_target_was_already_offered": false,
+    "new_accepted_write_targets": [
+     [
+      0,
+      15
+     ]
+    ],
+    "new_offered_structural_relations": [
+     {
+      "actor": 0,
+      "address": 0,
+      "kind": "WRITE",
+      "reads": [
+       [
+        [
+         0,
+         1
+        ],
+        2
+       ],
+       [
+        [
+         0,
+         2
+        ],
+        6
+       ],
+       [
+        [
+         0,
+         4
+        ],
+        2
+       ],
+       [
+        [
+         0,
+         9
+        ],
+        0
+       ],
+       [
+        [
+         0,
+         10
+        ],
+        2
+       ],
+       [
+        [
+         0,
+         11
+        ],
+        0
+       ],
+       [
+        [
+         0,
+         12
+        ],
+        1
+       ],
+       [
+        [
+         0,
+         15
+        ],
+        0
+       ]
+      ],
+      "word": [
+       0,
+       2,
+       0,
+       1
+      ],
+      "writes": [
+       [
+        [
+         0,
+         15
+        ],
+        2
+       ]
+      ]
+     }
+    ],
+    "new_offered_write_targets": [
+     [
+      0,
+      15
+     ]
+    ],
+    "offered_count_call0": 2,
+    "offered_count_call1": 3,
+    "product_forms_new_offered_supply_target": true,
+    "product_forms_new_structural_reader": true
+   },
+   "us1_14_S_recombine_onlyB": {
+    "accepted_count_call0": 1,
+    "accepted_count_call1": 1,
+    "call1_relation_changes": [],
+    "calls": 2,
+    "classification": "no_new_reader_or_new_offered_target_and_no_new_material_change",
+    "has_new_material_change": false,
+    "label": "us1_14_S_recombine_onlyB",
+    "new_accepted_structural_relations": [],
+    "new_accepted_target_was_already_offered": false,
+    "new_accepted_write_targets": [],
+    "new_offered_structural_relations": [],
+    "new_offered_write_targets": [],
+    "offered_count_call0": 1,
+    "offered_count_call1": 1,
+    "product_forms_new_offered_supply_target": false,
+    "product_forms_new_structural_reader": false
+   },
+   "us1_14_S_recombine_onlyC": {
+    "accepted_count_call0": 1,
+    "accepted_count_call1": 1,
+    "call1_relation_changes": [],
+    "calls": 2,
+    "classification": "no_new_reader_or_new_offered_target_and_no_new_material_change",
+    "has_new_material_change": false,
+    "label": "us1_14_S_recombine_onlyC",
+    "new_accepted_structural_relations": [],
+    "new_accepted_target_was_already_offered": false,
+    "new_accepted_write_targets": [],
+    "new_offered_structural_relations": [],
+    "new_offered_write_targets": [],
+    "offered_count_call0": 1,
+    "offered_count_call1": 1,
+    "product_forms_new_offered_supply_target": false,
+    "product_forms_new_structural_reader": false
+   }
+  },
+  "schema": "u1r-uh2-conditional-recurrence-and-existing-chain-comparison-v1"
  },
  "continuous_enabling": {
   "accepted_count_call1": 3,
@@ -2288,7 +4500,7 @@
   "trajectory": "actual archived UH2 continuous8 S_endogenous_cond_chain call0->call1"
  },
  "evidence_separation": {
-  "audit_basis": "D AUD-639-644 raw extraction and six conditional cases were checked here with independent pure functions and SHA256 source hashes; no native transition, new budget, or frozen change.",
+  "audit_basis": "D AUD-645-650 raw extraction, six conditional cases and conditional recurrence were checked here with independent pure functions and SHA256 hashes binding archives and imported implementation modules; no native transition, new budget, or frozen change.",
   "constructed_mathematical_variants": "3x2 relation-stage conditional grid, odd-arg/even variants, and endpoint/restore patches are pure mathematical variants, not actual archived commits or native runs.",
   "external_physical_sources": "widechar external token (actual archived single call); E5 gate/TTL from separate D04 v0.3 lineage (README verified elsewhere); not UH2 natural evidence.",
   "internal_products": "fixed/continuous actual archived finite chains; US1 actual archived joint rule formation.",
@@ -2553,15 +4765,52 @@
   "replenishes_effective_dependency": true,
   "trajectory": "actual archived UH2 fixed8 S_uh2_rule_chain call0->call1"
  },
+ "implementation_module_sources": {
+  "u1r": {
+   "path": "bases/U1-R/src/u1r/__init__.py",
+   "sha256": "c359377aab7371acfc99ce37dd5cdca28d90ddfbf7d38600a543c7679633b686"
+  },
+  "u1r.combination_v1": {
+   "path": "bases/U1-R/src/u1r/combination_v1.py",
+   "sha256": "6b4306a8b3297bad335e204a4c8f136bee9ee592dd06345f3fd7b542bfcfec18"
+  },
+  "u1r.observe": {
+   "path": "bases/U1-R/src/u1r/observe.py",
+   "sha256": "ff3adbdb87454ca6c39cc388e3f7b37060b46d4fd0b736d73531a17118d377f4"
+  },
+  "u1r.physics": {
+   "path": "bases/U1-R/src/u1r/physics.py",
+   "sha256": "2814b5ae1523ec64feb053beef6c67d6b6bf9040f8ecdeda04dab9e5d999c1ca"
+  },
+  "u1r.relations": {
+   "path": "bases/U1-R/src/u1r/relations.py",
+   "sha256": "431f3f6e51f93496fbaab65633b286a5345ba695ee580feb408c70097df24eeb"
+  },
+  "u1r.resources": {
+   "path": "bases/U1-R/src/u1r/resources.py",
+   "sha256": "64ea91b41d8c6b044f673a1301c47c1e373817f52363d9bd6e211f550929ce59"
+  },
+  "u1r.state": {
+   "path": "bases/U1-R/src/u1r/state.py",
+   "sha256": "aa20dec2b941997ad3fd67b4aa14b88fe9a32c3e08f2a459c3900dd8a221e1c9"
+  },
+  "u1r.transition": {
+   "path": "bases/U1-R/src/u1r/transition.py",
+   "sha256": "fde052e5802c4b6ae91d1b385fe8557b4ab693182412fafac5348d9cd0f28a05"
+  }
+ },
  "independent_pure_model_validation": {
   "all_four_archive_calls_match": true,
   "continuous_call0_archive_match": {
+   "accepted_identities_equal": true,
    "base_cost_equal": true,
    "changed_writes_equal_archive_relation_changes": true,
    "charged_cost_equal": true,
    "committed_writes_equal": true,
+   "compare_charged_equal": true,
    "compare_cost_equal": true,
-   "composition_cost_equal": true,
+   "composition_cost_charged_equal": true,
+   "composition_cost_requested_equal": true,
    "delta_equal": true,
    "derived_offered_exact_equal": true,
    "derived_support_exact_equal_archive_activation": true,
@@ -2569,16 +4818,22 @@
    "history_after_full_equal": true,
    "lookups_equal": true,
    "q_legal_checked": true,
+   "q_legal_equal": true,
    "requested_cost_equal": true,
+   "rows_out_full_equal": true,
+   "rows_out_full_equal_available": true,
    "status_equal": true
   },
   "continuous_call1_archive_match": {
+   "accepted_identities_equal": true,
    "base_cost_equal": true,
    "changed_writes_equal_archive_relation_changes": true,
    "charged_cost_equal": true,
    "committed_writes_equal": true,
+   "compare_charged_equal": true,
    "compare_cost_equal": true,
-   "composition_cost_equal": true,
+   "composition_cost_charged_equal": true,
+   "composition_cost_requested_equal": true,
    "delta_equal": true,
    "derived_offered_exact_equal": true,
    "derived_support_exact_equal_archive_activation": true,
@@ -2586,16 +4841,22 @@
    "history_after_full_equal": true,
    "lookups_equal": true,
    "q_legal_checked": true,
+   "q_legal_equal": true,
    "requested_cost_equal": true,
+   "rows_out_full_equal": true,
+   "rows_out_full_equal_available": true,
    "status_equal": true
   },
   "fixed_call0_archive_match": {
+   "accepted_identities_equal": true,
    "base_cost_equal": true,
    "changed_writes_equal_archive_relation_changes": true,
    "charged_cost_equal": true,
    "committed_writes_equal": true,
+   "compare_charged_equal": true,
    "compare_cost_equal": true,
-   "composition_cost_equal": true,
+   "composition_cost_charged_equal": true,
+   "composition_cost_requested_equal": true,
    "delta_equal": true,
    "derived_offered_exact_equal": true,
    "derived_support_exact_equal_archive_activation": true,
@@ -2603,16 +4864,22 @@
    "history_after_full_equal": true,
    "lookups_equal": true,
    "q_legal_checked": true,
+   "q_legal_equal": true,
    "requested_cost_equal": true,
+   "rows_out_full_equal": true,
+   "rows_out_full_equal_available": true,
    "status_equal": true
   },
   "fixed_call1_archive_match": {
+   "accepted_identities_equal": true,
    "base_cost_equal": true,
    "changed_writes_equal_archive_relation_changes": true,
    "charged_cost_equal": true,
    "committed_writes_equal": true,
+   "compare_charged_equal": true,
    "compare_cost_equal": true,
-   "composition_cost_equal": true,
+   "composition_cost_charged_equal": true,
+   "composition_cost_requested_equal": true,
    "delta_equal": true,
    "derived_offered_exact_equal": true,
    "derived_support_exact_equal_archive_activation": true,
@@ -2620,7 +4887,10 @@
    "history_after_full_equal": true,
    "lookups_equal": true,
    "q_legal_checked": true,
+   "q_legal_equal": true,
    "requested_cost_equal": true,
+   "rows_out_full_equal": true,
+   "rows_out_full_equal_available": true,
    "status_equal": true
   },
   "model_functions": [
@@ -2791,11 +5061,15 @@
    ]
   }
  },
- "schema": "u1r-uh2-existing-product-enabling-analysis-v3-aud639-644",
+ "schema": "u1r-uh2-existing-product-enabling-analysis-v4-aud645-650",
  "sources": {
   "continuous8": {
    "path": "artifacts/U1_R_UNIFIED/unified_history_v2/continuous_validation_8_result.json",
    "sha256": "a77fab973f0756eb2f4dac41fb09b7d18a5e9d69260bf55f11c7f939148ac4e9"
+  },
+  "continuous_prereg": {
+   "path": "artifacts/U1_R_UNIFIED/unified_history_v2/continuous_prereg.json",
+   "sha256": "8af5928e0224cc18b5f35378a014dba5b4d5b02dea0acf7366a1e8cb313cdfef"
   },
   "e5_readme": {
    "path": "artifacts/E5/raw/gate_ttl/README.md",

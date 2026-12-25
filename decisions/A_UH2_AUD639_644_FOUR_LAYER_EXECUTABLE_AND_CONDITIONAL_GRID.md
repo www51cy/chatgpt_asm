@@ -39,3 +39,8 @@
 - 接受AUD-639—644；所有修正与分析均为零转移只读归档/纯函数派生；未新建候选或UH-3、未改冻结/旧入口/GRANT/旧证据、未申请或消耗新预算、未自动网格或自然运行。
 - 无新机器预算/步进授权；GAP-13/U10/共同Φ OPEN；9b/10未通过；MAP无节点或边变化。
 - 下一步（零转移）：可在此可执行关系阶段模型上继续构造条件性形成/激活/上下文/提交的精确约束或反证，优先复用既有fixed/continuous/US1归档与纯函数；停止描述性综合、机械奇偶/词普查与通用门禁开发；任何新候选/实验须新预注册+独立D准入+用户明确授权。
+
+
+## 后续更正（AUD-645—650，2026-12-25）
+
+- 强制执行输入合法性；q_legal仅在提交检查时记录/信用拒绝为None且q_legal_checked=false；分离requested/charged/compare_charged/composition_cost_requested/charged；support仅在raw<=GRANT后计算；新增加载的8个u1r实现模块源哈希绑定；归档比较新增完整rows_out_equal与accepted_identities_equal（四调用全通过）。完成条件递推与既有生产链对比。详见 [AUD-645—650](A_UH2_AUD645_650_CONDITIONAL_RECURRENCE_AND_EXISTING_CHAINS.md)。

@@ -39,3 +39,10 @@
 - 接受AUD-501—506；完成GCR-1更正与可执行共同原语ECP-1及判别预测；C0仍为既有已测律，P为不同可执行策略，非共同Φ/native精化/新机能力。
 - 不建UH-3/新候选源码、不申请或消耗预算、不重跑、不改冻结/旧入口/GRANT/旧证据；GAP-13/U10/共同Φ OPEN；MAP无节点边变化，9b/10未通过。
 - 下一步（零转移）：可分析P的完整合法/epoch/拒绝/宽字符闭合或给出具体有界障碍/判别命题；任何实际候选/实验须新预注册+独立D准入+用户明确授权。
+
+
+## 更正（AUD-507—512，2026-12-25）
+
+- ECP-1修复拒绝后陈旧查表（存活值重算）、P非三元值3回退不KeyError、envelope抛错、CREDIT_REJECT rows/history保留、返回rows_out/history_out/rejected/blocked、selector未计费/legality未检查边界、严格ID/类型/基数/budget校验。
+- P为固定奇偶选择器非内生律；合成判别输入非原生可达；七次继承匹配非优越性。
+- 详见 [AUD-507—512 ECP-1反例修复](A_UH2_AUD507_512_ECP1_COUNTEREXAMPLE_FIXES.md)。

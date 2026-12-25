@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-25 A · Q-GAP13-5 AUD-507—512 ECP-1反例修复与边界校验（零转移）。** [裁决](decisions/A_UH2_AUD507_512_ECP1_COUNTEREXAMPLE_FIXES.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/ECP1_AUDIT.md) · [ECP-1 v2](science/Q-GAP13-5_UH2_CONTINUOUS/executable_common_primitive.json) · [MAP](PROJECT_MAP.md)。接受507-512；修ECP-1：拒绝后陈旧查表改为存活参与值重算(反例K表[1,0,0,2]三写者0/1/2+非材料J冲突→存活{0,1}索引0结果1提交[0,10]=1非陈旧2)；P非三元offered值3回退目标窗不KeyError并拒绝；base+612+276>budget抛envelope；CREDIT_REJECT rows不变且保留历史delta；返回rows_out/history_out/rejected_relations/blocked_keys；status COMMIT仅存活写提交；selector_work未计费/legality未检查/无Q_REJECT/epoch/EOF/derive/AGE/GATE/widechar；严格唯一ID/类型/基数≤256/budget校验。归档表7/7、11/11调用激活/清除/写/费用仍吻合；合成判别预测保持；P固定奇偶非内生律、合成非原生可达、继承匹配非优越。不建候选预算不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。
+
+
 **2026-12-25 A · Q-GAP13-5 AUD-501—506 GCR-1更正与可执行共同原语ECP-1判别预测（零转移）。** [裁决](decisions/A_UH2_AUD501_506_EXECUTABLE_COMMON_PRIMITIVE_ECP1.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/GCR1_AUDIT.md) · [值-only/GCR-1 v2](science/Q-GAP13-5_UH2_CONTINUOUS/value_only_impossibility_and_contextual_primitive.json) · [ECP-1结果](science/Q-GAP13-5_UH2_CONTINUOUS/executable_common_primitive.json) · [MAP](PROJECT_MAP.md)。接受501-506；强见证同目标/同写者actor-address-value三元组结果1/2排除固定函数于该元组(不排完整状态/历史/时间/上下文)；GCR-1去硬编码True仅schema；排序actor/address七场景actor互异；严格schema/表字/索引断言。按AUD506定义并执行受限step-package可执行原语ECP-1(不导入u1r/不step)：显式输入域、上下文形成/消费、Eff依赖/激活/清除/历史/有限资源；策略C0目标窗与P资格前offered值奇偶窗(无资格循环)。两策略均7/7归档表冲突、11/11 UH2调用激活决策+键/清除/提交材料写/费用吻合。合成判别预测：窗0[2,1,0,0]/窗2[1,0,0,0]/delta字段9/两写者向目标18提议0,1→C0读窗2无合格无提交；P选窗0两合格冲突结果2写[0,18]=2清[0,9]。P为纯原语预测非机器运行/可达/完整合法/更优；C0仍已测律；不建候选预算不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。
 
 

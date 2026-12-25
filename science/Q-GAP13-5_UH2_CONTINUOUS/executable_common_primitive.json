@@ -1,4 +1,52 @@
 {
+ "counterexample_and_boundary_checks": {
+  "credit_reject_returns_rows_and_retains_history": {
+   "retained": [
+    [
+     0,
+     9
+    ]
+   ],
+   "rows_unchanged": true,
+   "status": "CREDIT_REJECT"
+  },
+  "envelope_raises_when_base_fixed_latent_gt_budget": true,
+  "legality_checked": false,
+  "nonternary_offered_value3_P_no_keyerror": {
+   "blocked_keys": [
+    [
+     0,
+     10
+    ]
+   ],
+   "committed_writes": []
+  },
+  "rejection_status_note": "Blocked writers are returned in rejected_relations/blocked_keys; status COMMIT means surviving writes commit, not all writers commit. Q_REJECT/legality/epoch/EOF/derive/AGE/GATE/widechar are outside this restricted primitive.",
+  "selector_work_units_uncharged": true,
+  "stale_lookup_after_rejection_fixed": {
+   "blocked_keys": [
+    [
+     0,
+     4
+    ]
+   ],
+   "committed_writes": [
+    {
+     "field": [
+      0,
+      10
+     ],
+     "value": 1
+    }
+   ],
+   "result": 1,
+   "surviving_values": [
+    0,
+    1
+   ],
+   "table_index": 0
+  }
+ },
  "discriminating_prediction": {
   "C0_prediction": {
    "cleared": [],
@@ -177,11 +225,13 @@
   "history": "cleared=Eff committed cap delta; material retained keys kept; simplified slot legality check",
   "resource": "raw=base+612+compare+276; if raw>budget CREDIT_REJECT charged=base+612+276; else composition=sum(4+2|V|); if raw+comp>budget CREDIT_REJECT charged=base+612+276; else COMMIT charged=raw+comp"
  },
- "schema": "u1r-uh2-executable-common-primitive-v1",
+ "schema": "u1r-uh2-executable-common-primitive-v2-aud507-511",
  "scope_and_boundaries": [
   "ECP-1 is an executable mathematical primitive on a restricted step-package domain, not a u1r candidate source or machine run; no new budget/replay/frozen change.",
-  "P is a distinct executable policy reproducing inherited archived witnesses and making a discriminating prediction; it is not claimed superior, native-reachable, legal on full World, or common Phi.",
-  "C0 remains existing tested law; P's context selection from pre-eligibility offered values is an explicit design choice, not derived necessity."
+  "P is a distinct executable policy reproducing inherited archived witnesses and making a discriminating prediction; it is not claimed superior, native-reachable, legal on full World, endogenous context selection, or common Phi. P uses a fixed parity selector.",
+  "C0 remains existing tested law; P's context selection from pre-eligibility offered values is an explicit design choice, not derived necessity.",
+  "Selector work is recorded uncharged; cost formula matches archived calls because selected windows coincide there. Full history/rollback/legality/epoch/widechar closure is not proven.",
+  "Synthetic discriminating rows have S=0 and externally supplied offered relations; they are not native reachable states."
  ],
  "sources": {
   "ub1_16": {

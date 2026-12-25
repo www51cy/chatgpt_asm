@@ -36,7 +36,7 @@ def sha(p):
 def as_list(x):
     return [] if x is None else (x if isinstance(x, list) else [x])
 
-def validate_input(rows, history, offered, policy, base_cost):
+def validate_input(rows, history, offered, policy, base_cost, budget):
     if policy not in ("C0_field_window", "P_pre_eligibility_parity"):
         raise ValueError("unknown policy")
     for name, mat in (("rows", rows), ("history", history)):
@@ -48,17 +48,34 @@ def validate_input(rows, history, offered, policy, base_cost):
             raise ValueError(f"bad material value in {name}")
     if type(base_cost) is not int or base_cost < 0:
         raise ValueError("bad base_cost")
+    if type(budget) is not int or not (0 <= budget <= GRANT):
+        raise ValueError("bad budget")
+    if not isinstance(offered, list) or len(offered) > 256:
+        raise ValueError("offered cardinality bound")
+    ids = set()
     for r in offered:
+        if not isinstance(r, dict):
+            raise ValueError("relation not dict")
         if not (type(r.get("actor")) is int and 0 <= r["actor"] < C):
             raise ValueError("bad actor")
         if not (type(r.get("address")) is int and r["address"] in range(0, 92, 4)):
             raise ValueError("bad address")
-        for k, v in as_list(r.get("reads")):
-            if not (isinstance(k, list) and len(k) == 2 and 0 <= k[0] < C and 0 <= k[1] <= BORN):
-                raise ValueError("bad read key")
-        for k, v in as_list(r.get("writes")):
-            if not (isinstance(k, list) and len(k) == 2 and 0 <= k[0] < C and 0 <= k[1] <= BORN):
-                raise ValueError("bad write key")
+        rid = (r["actor"], r["address"])
+        if rid in ids:
+            raise ValueError("duplicate relation id")
+        ids.add(rid)
+        for field in ("reads", "writes"):
+            if not isinstance(r.get(field), list):
+                raise ValueError(f"bad {field} container")
+            for item in r[field]:
+                if not (isinstance(item, list) and len(item) == 2):
+                    raise ValueError(f"bad {field} item")
+                k, v = item
+                if not (isinstance(k, list) and len(k) == 2 and type(k[0]) is int and type(k[1]) is int
+                        and 0 <= k[0] < C and 0 <= k[1] <= BORN):
+                    raise ValueError(f"bad {field} key")
+                if type(v) is not int:
+                    raise ValueError(f"bad {field} value type")
 
 def context_window_for_key(rows, offered, key, policy):
     a, f = key
@@ -67,113 +84,27 @@ def context_window_for_key(rows, offered, key, policy):
     target_base = ((f - M) // 4) * 4
     if policy == "C0_field_window":
         return target_base
-    # P: pre-eligibility offered distinct values for this key
+    # P: pre-eligibility offered distinct values for this key.
+    # Only ternary distinct sets of size 2 or 3 have a parity selector;
+    # nonternary/out-of-range offered values fall back to target window so
+    # rejection semantics can handle them without KeyError.
     vals = sorted({int(v) for r in offered for k, v in as_list(r.get("writes")) if tuple(k) == key})
-    if len(vals) >= 2:
+    if len(vals) >= 2 and all(v in (0, 1, 2) for v in vals) and tuple(vals) in TABLE_INDEX:
         idx = TABLE_INDEX[tuple(vals)]
         return 4 * (idx % 2)
     return target_base
 
-def effective_reads(rows, offered, r, policy):
+def effective_reads(rows, offered, r, policy, ctx_map=None):
     reads = {(int(k[0]), int(k[1])) for k, _ in as_list(r.get("reads"))}
     for k, _ in as_list(r.get("writes")):
         key = (int(k[0]), int(k[1]))
         if M <= key[1] < BORN:
-            base = context_window_for_key(rows, offered, key, policy)
+            base = (ctx_map[key] if ctx_map is not None else context_window_for_key(rows, offered, key, policy))
             reads |= {(key[0], M + base + i) for i in range(4)}
     reads.add((int(r["actor"]), E))
     return reads
 
-def primitive_step(rows, history, offered, policy, base_cost, budget=GRANT):
-    validate_input(rows, history, offered, policy, base_cost)
-    delta = {}
-    for j in range(C):
-        for k in range(BORN + 1):
-            hv, xv = int(history[j][k]), int(rows[j][k])
-            if hv != xv:
-                delta[(j, k)] = (hv, xv)
-    context_selection = {}
-    for r in offered:
-        for k, _ in as_list(r.get("writes")):
-            key = (int(k[0]), int(k[1]))
-            if M <= key[1] < BORN and key not in context_selection:
-                base = context_window_for_key(rows, offered, key, policy)
-                context_selection[key] = {"relative_base": base,
-                                          "fields": [[key[0], M + base + i] for i in range(4)]}
-    eff_by_rel = []
-    support = []
-    eligible = []
-    for r in offered:
-        eff = effective_reads(rows, offered, r, policy)
-        eff_by_rel.append(eff)
-        keys = eff & set(delta)
-        dec = bool(as_list(r.get("writes")) and keys)
-        support.append({"actor": int(r["actor"]), "address": int(r["address"]),
-                        "keys": [list(k) for k in sorted(keys)], "decision": dec})
-        if dec:
-            eligible.append(r)
-    compare_cost = sum(1 + len(e) for e in eff_by_rel)
-    raw_total = base_cost + FIXED + compare_cost + LATENT
-    if raw_total > budget:
-        return {"status": "CREDIT_REJECT", "requested_cost": raw_total,
-                "charged_cost": base_cost + FIXED + LATENT, "compare_charged": False,
-                "composition_cost": 0, "support": support, "eligible_count": len(eligible),
-                "committed_writes": [], "cleared": [], "retained": [],
-                "context_selection": {f"{k[0]},{k[1]}": v for k, v in context_selection.items()},
-                "delta_keys": [list(k) for k in sorted(delta)]}
-    # collect eligible values
-    values = {}
-    for r in eligible:
-        for k, v in as_list(r.get("writes")):
-            key = (int(k[0]), int(k[1]))
-            values.setdefault(key, set()).add(int(v))
-    nonmat = sorted(k for k, vs in values.items() if len(vs) > 1 and not (M <= k[1] < BORN))
-    nontern = sorted(k for k, vs in values.items() if len(vs) > 1 and M <= k[1] < BORN
-                     and any(v not in (0, 1, 2) for v in vs))
-    invalid = []
-    lookups = {}
-    for k, vs in sorted(values.items()):
-        if len(vs) <= 1 or not (M <= k[1] < BORN) or any(v not in (0, 1, 2) for v in vs):
-            continue
-        base = context_window_for_key(rows, offered, k, policy)
-        word = [int(rows[k[0]][M + base + i]) for i in range(4)]
-        idx = TABLE_INDEX[tuple(sorted(vs))]
-        result = word[idx]
-        lookups[k] = {"field": list(k), "values": sorted(vs), "table_window": [k[0], base],
-                      "table_word": word, "table_index": idx, "result": result}
-        if result not in (0, 1, 2):
-            invalid.append(k)
-    blocked = set(nonmat) | set(nontern) | set(invalid)
-    rejected_ids = {(int(r["actor"]), int(r["address"])) for r in eligible
-                    if any(tuple(int(x) for x in k) in blocked for k, _ in as_list(r.get("writes")))}
-    participating = [r for r in eligible if (int(r["actor"]), int(r["address"])) not in rejected_ids]
-    pvalues = {}
-    for r in participating:
-        for k, v in as_list(r.get("writes")):
-            key = (int(k[0]), int(k[1]))
-            pvalues.setdefault(key, set()).add(int(v))
-    material_conflicts = sorted(k for k, vs in pvalues.items() if len(vs) > 1 and M <= k[1] < BORN
-                                and all(v in (0, 1, 2) for v in vs))
-    composition_cost = sum(4 + 2 * len(pvalues[k]) for k in material_conflicts)
-    requested = raw_total + composition_cost
-    if requested > budget:
-        return {"status": "CREDIT_REJECT", "requested_cost": requested,
-                "charged_cost": base_cost + FIXED + LATENT, "compare_charged": False,
-                "composition_cost": 0, "support": support, "eligible_count": len(eligible),
-                "committed_writes": [], "cleared": [], "retained": [],
-                "context_selection": {f"{k[0]},{k[1]}": v for k, v in context_selection.items()},
-                "delta_keys": [list(k) for k in sorted(delta)]}
-    union = {}
-    for k, vs in pvalues.items():
-        if len(vs) == 1:
-            union[k] = next(iter(vs))
-        else:
-            union[k] = lookups[k]["result"]
-    cleared = set()
-    for r in participating:
-        eff = effective_reads(rows, offered, r, policy)
-        cleared |= eff & set(delta)
-    # history update (material retention; simplified legal slot check)
+def history_update(rows, history, delta, cleared):
     h_new = []
     retained = []
     for j in range(C):
@@ -189,6 +120,122 @@ def primitive_step(rows, history, offered, policy, base_cost, budget=GRANT):
                 row[k] = h[k]
                 retained.append(key)
         h_new.append(row)
+    return h_new, retained
+
+def primitive_step(rows, history, offered, policy, base_cost, budget=GRANT):
+    validate_input(rows, history, offered, policy, base_cost, budget)
+    delta = {}
+    for j in range(C):
+        for k in range(BORN + 1):
+            hv, xv = int(history[j][k]), int(rows[j][k])
+            if hv != xv:
+                delta[(j, k)] = (hv, xv)
+    context_selection = {}
+    ctx_map = {}
+    selector_work_units = 0
+    for r in offered:
+        for k, _ in as_list(r.get("writes")):
+            key = (int(k[0]), int(k[1]))
+            if M <= key[1] < BORN and key not in context_selection:
+                base = context_window_for_key(rows, offered, key, policy)
+                ctx_map[key] = base
+                context_selection[key] = {"relative_base": base,
+                                          "fields": [[key[0], M + base + i] for i in range(4)]}
+                selector_work_units += len(offered)  # offered scan per key, recorded uncharged
+    eff_by_rel = []
+    support = []
+    eligible = []
+    for r in offered:
+        eff = effective_reads(rows, offered, r, policy, ctx_map)
+        eff_by_rel.append(eff)
+        keys = eff & set(delta)
+        dec = bool(as_list(r.get("writes")) and keys)
+        support.append({"actor": int(r["actor"]), "address": int(r["address"]),
+                        "keys": [list(k) for k in sorted(keys)], "decision": dec})
+        if dec:
+            eligible.append(r)
+    compare_cost = sum(1 + len(e) for e in eff_by_rel)
+    raw_total = base_cost + FIXED + compare_cost + LATENT
+    if base_cost + FIXED + LATENT > budget:
+        raise ValueError("envelope")
+    if raw_total > budget:
+        h_new, retained = history_update(rows, history, delta, set())
+        return {"status": "CREDIT_REJECT", "requested_cost": raw_total,
+                "charged_cost": base_cost + FIXED + LATENT, "compare_charged": False,
+                "composition_cost": 0, "support": support, "eligible_count": len(eligible),
+                "committed_writes": [], "cleared": [], "retained": [list(k) for k in sorted(retained)],
+                "rows_out": [list(r) for r in rows], "history_out": h_new,
+                "rejected_relations": [], "blocked_keys": [],
+                "context_selection": {f"{k[0]},{k[1]}": v for k, v in context_selection.items()},
+                "selector_work_units_uncharged": selector_work_units,
+                "delta_keys": [list(k) for k in sorted(delta)]}
+    # collect eligible values
+    values = {}
+    for r in eligible:
+        for k, v in as_list(r.get("writes")):
+            key = (int(k[0]), int(k[1]))
+            values.setdefault(key, set()).add(int(v))
+    nonmat = sorted(k for k, vs in values.items() if len(vs) > 1 and not (M <= k[1] < BORN))
+    nontern = sorted(k for k, vs in values.items() if len(vs) > 1 and M <= k[1] < BORN
+                     and any(v not in (0, 1, 2) for v in vs))
+    invalid = []
+    # First pass: detect invalid table results among all eligible material conflicts.
+    for k, vs in sorted(values.items()):
+        if len(vs) <= 1 or not (M <= k[1] < BORN) or any(v not in (0, 1, 2) for v in vs):
+            continue
+        base = ctx_map[k]
+        word = [int(rows[k[0]][M + base + i]) for i in range(4)]
+        idx = TABLE_INDEX[tuple(sorted(vs))]
+        if word[idx] not in (0, 1, 2):
+            invalid.append(k)
+    blocked = set(nonmat) | set(nontern) | set(invalid)
+    rejected_ids = {(int(r["actor"]), int(r["address"])) for r in eligible
+                    if any(tuple(int(x) for x in k) in blocked for k, _ in as_list(r.get("writes")))}
+    participating = [r for r in eligible if (int(r["actor"]), int(r["address"])) not in rejected_ids]
+    pvalues = {}
+    for r in participating:
+        for k, v in as_list(r.get("writes")):
+            key = (int(k[0]), int(k[1]))
+            pvalues.setdefault(key, set()).add(int(v))
+    material_conflicts = sorted(k for k, vs in pvalues.items() if len(vs) > 1 and M <= k[1] < BORN
+                                and all(v in (0, 1, 2) for v in vs))
+    # Recompute lookups on surviving participating values (no stale pre-rejection lookup).
+    lookups = {}
+    for k in material_conflicts:
+        vs = pvalues[k]
+        base = ctx_map[k]
+        word = [int(rows[k[0]][M + base + i]) for i in range(4)]
+        idx = TABLE_INDEX[tuple(sorted(vs))]
+        lookups[k] = {"field": list(k), "values": sorted(vs), "table_window": [k[0], base],
+                      "table_word": word, "table_index": idx, "result": word[idx]}
+    composition_cost = sum(4 + 2 * len(pvalues[k]) for k in material_conflicts)
+    requested = raw_total + composition_cost
+    if requested > budget:
+        h_new, retained = history_update(rows, history, delta, set())
+        return {"status": "CREDIT_REJECT", "requested_cost": requested,
+                "charged_cost": base_cost + FIXED + LATENT, "compare_charged": False,
+                "composition_cost": 0, "support": support, "eligible_count": len(eligible),
+                "committed_writes": [], "cleared": [], "retained": [list(k) for k in sorted(retained)],
+                "rows_out": [list(r) for r in rows], "history_out": h_new,
+                "rejected_relations": [list(x) for x in sorted(rejected_ids)],
+                "blocked_keys": [list(k) for k in sorted(blocked)],
+                "context_selection": {f"{k[0]},{k[1]}": v for k, v in context_selection.items()},
+                "selector_work_units_uncharged": selector_work_units,
+                "delta_keys": [list(k) for k in sorted(delta)]}
+    union = {}
+    for k, vs in pvalues.items():
+        if len(vs) == 1:
+            union[k] = next(iter(vs))
+        else:
+            union[k] = lookups[k]["result"]
+    cleared = set()
+    for r in participating:
+        eff = effective_reads(rows, offered, r, policy, ctx_map)
+        cleared |= eff & set(delta)
+    h_new, retained = history_update(rows, history, delta, cleared)
+    rows_out = [list(r) for r in rows]
+    for (a, f), v in union.items():
+        rows_out[a][f] = v
     return {
         "status": "COMMIT", "requested_cost": requested, "charged_cost": requested,
         "compare_charged": True, "compare_cost": compare_cost,
@@ -197,10 +244,14 @@ def primitive_step(rows, history, offered, policy, base_cost, budget=GRANT):
         "committed_writes": [{"field": list(k), "value": v} for k, v in sorted(union.items())],
         "cleared": [list(k) for k in sorted(cleared)],
         "retained": [list(k) for k in sorted(retained)],
+        "rows_out": rows_out, "history_out": h_new,
+        "rejected_relations": [list(x) for x in sorted(rejected_ids)],
         "context_selection": {f"{k[0]},{k[1]}": v for k, v in context_selection.items()},
+        "selector_work_units_uncharged": selector_work_units,
         "delta_keys": [list(k) for k in sorted(delta)],
         "composed_conflicts": [lookups[k] for k in material_conflicts],
         "blocked_keys": [list(k) for k in sorted(blocked)],
+        "legality_checked": False,
     }
 
 def main():
@@ -290,8 +341,62 @@ def main():
     assert pred_p["eligible_count"] == 2 and pred_p["committed_writes"] == [{"field": [0, 18], "value": 2}]
     assert pred_p["cleared"] == [[0, 9]]
 
+    # Counterexample 1 (AUD-510): stale lookup after rejection.
+    rows2 = [[0] * (BORN + 1) for _ in range(C)]
+    for i, v in enumerate([1, 0, 0, 2]):
+        rows2[0][M + i] = v
+    hist2 = [list(r) for r in rows2]
+    hist2[0][M + 0] = 0  # delta at field9 inside window0
+    offered2 = [
+        {"actor": 0, "address": 48, "reads": [[[0, 0], 0]], "writes": [[[0, 10], 0]]},
+        {"actor": 1, "address": 48, "reads": [[[1, 0], 0]], "writes": [[[0, 10], 1]]},
+        {"actor": 2, "address": 48, "reads": [[[2, 0], 0]], "writes": [[[0, 10], 2], [[0, 4], 0]]},
+        {"actor": 0, "address": 52, "reads": [[[0, 9], 1]], "writes": [[[0, 4], 1]]},
+    ]
+    out_stale = primitive_step(rows2, hist2, offered2, "C0_field_window", 1000)
+    assert out_stale["blocked_keys"] == [[0, 4]]
+    assert out_stale["committed_writes"] == [{"field": [0, 10], "value": 1}], out_stale["committed_writes"]
+    assert out_stale["composed_conflicts"][0]["values"] == [0, 1]
+    assert out_stale["composed_conflicts"][0]["table_index"] == 0
+    assert out_stale["composed_conflicts"][0]["result"] == 1
+
+    # Counterexample 2 (AUD-510): nonternary offered value 3 must not KeyError in P.
+    rows3 = [[0] * (BORN + 1) for _ in range(C)]
+    hist3 = [list(r) for r in rows3]
+    hist3[0][M + 0] = 1
+    rows3[0][M + 0] = 0
+    offered3 = [
+        {"actor": 0, "address": 48, "reads": [[[0, 0], 0]], "writes": [[[0, 10], 0]]},
+        {"actor": 1, "address": 48, "reads": [[[1, 0], 0]], "writes": [[[0, 10], 3]]},
+    ]
+    out_nontern = primitive_step(rows3, hist3, offered3, "P_pre_eligibility_parity", 1000)
+    assert out_nontern["blocked_keys"] == [[0, 10]]
+    assert out_nontern["committed_writes"] == []
+
+    # Counterexample 3 (AUD-510): envelope base+fixed+latent > budget raises.
+    envelope_raised = False
+    try:
+        primitive_step(rows3, hist3, [], "C0_field_window", 53000, 53248)
+    except ValueError as exc:
+        envelope_raised = ("envelope" in str(exc))
+    assert envelope_raised
+
+    # Counterexample 4: CREDIT_REJECT returns rows unchanged and history update/retention.
+    rows4 = [[0] * (BORN + 1) for _ in range(C)]
+    rows4[0][S] = 2
+    rows4[0][M + 0] = 1
+    hist4 = [list(r) for r in rows4]
+    hist4[0][M + 0] = 0
+    # base 52000 + fixed612 + latent276 = 52888 <=53248; raw with compare > budget
+    offered4 = [{"actor": 0, "address": 48, "reads": [[[0, 0], 0]], "writes": [[[0, 10], 0]]}]
+    out_reject = primitive_step(rows4, hist4, offered4, "C0_field_window", 52360, 53248)
+    assert out_reject["status"] == "CREDIT_REJECT"
+    assert out_reject["rows_out"] == rows4
+    assert out_reject["history_out"][0][M + 0] == 0  # retained latent difference
+    assert out_reject["retained"] == [[0, 9]]
+
     result = {
-        "schema": "u1r-uh2-executable-common-primitive-v1",
+        "schema": "u1r-uh2-executable-common-primitive-v2-aud507-511",
         "zero_machine_transitions": True,
         "sources": {k: {"path": v, "sha256": sha(ROOT / v)} for k, v in ARCHIVES.items()},
         "input_domain": {
@@ -333,10 +438,28 @@ def main():
             "discrimination": "C0 reads target window2 (no delta) -> no eligible/commit; P selects window0 from pre-eligibility offered values{0,1} index0 parity0, includes field9 delta in effective reads -> both eligible, conflict lookup window0 entry0=2 -> commits [0,18]=2 and clears [0,9].",
             "status": "Pure primitive prediction on synthetic restricted input; not executed on native machine, no reachability/legality claim; requires prereg+D+user authorization to test natively.",
         },
+        "counterexample_and_boundary_checks": {
+            "stale_lookup_after_rejection_fixed": {"blocked_keys": out_stale["blocked_keys"],
+                                                   "surviving_values": out_stale["composed_conflicts"][0]["values"],
+                                                   "table_index": out_stale["composed_conflicts"][0]["table_index"],
+                                                   "result": out_stale["composed_conflicts"][0]["result"],
+                                                   "committed_writes": out_stale["committed_writes"]},
+            "nonternary_offered_value3_P_no_keyerror": {"blocked_keys": out_nontern["blocked_keys"],
+                                                        "committed_writes": out_nontern["committed_writes"]},
+            "envelope_raises_when_base_fixed_latent_gt_budget": envelope_raised,
+            "credit_reject_returns_rows_and_retains_history": {"status": out_reject["status"],
+                                                               "rows_unchanged": out_reject["rows_out"] == rows4,
+                                                               "retained": out_reject["retained"]},
+            "selector_work_units_uncharged": True,
+            "legality_checked": False,
+            "rejection_status_note": "Blocked writers are returned in rejected_relations/blocked_keys; status COMMIT means surviving writes commit, not all writers commit. Q_REJECT/legality/epoch/EOF/derive/AGE/GATE/widechar are outside this restricted primitive.",
+        },
         "scope_and_boundaries": [
             "ECP-1 is an executable mathematical primitive on a restricted step-package domain, not a u1r candidate source or machine run; no new budget/replay/frozen change.",
-            "P is a distinct executable policy reproducing inherited archived witnesses and making a discriminating prediction; it is not claimed superior, native-reachable, legal on full World, or common Phi.",
+            "P is a distinct executable policy reproducing inherited archived witnesses and making a discriminating prediction; it is not claimed superior, native-reachable, legal on full World, endogenous context selection, or common Phi. P uses a fixed parity selector.",
             "C0 remains existing tested law; P's context selection from pre-eligibility offered values is an explicit design choice, not derived necessity.",
+            "Selector work is recorded uncharged; cost formula matches archived calls because selected windows coincide there. Full history/rollback/legality/epoch/widechar closure is not proven.",
+            "Synthetic discriminating rows have S=0 and externally supplied offered relations; they are not native reachable states.",
         ],
     }
     with open(OUT, "w", encoding="utf-8") as f:

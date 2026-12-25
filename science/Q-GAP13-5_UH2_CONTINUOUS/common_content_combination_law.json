@@ -1,12 +1,34 @@
 {
  "bounded_archive_refinement_checks": {
-  "activation_mismatches": 0,
+  "activation_decision_mismatches": 0,
   "activation_rows_recomputed": 24,
+  "activation_schema_errors": 0,
+  "activation_support_key_mismatches": 0,
   "clear_calls_recomputed": 11,
   "clear_mismatches": 0,
+  "delta_calls_recomputed_from_history_before_and_pre_rel": 11,
+  "delta_coordinate_and_old_new_value_mismatches": 0,
+  "offered_decode_by_archive": {
+   "ub1_16": {
+    "mismatches": 0,
+    "total": 16
+   },
+   "uh2_continuous8": {
+    "mismatches": 0,
+    "total": 12
+   },
+   "uh2_fixed8": {
+    "mismatches": 0,
+    "total": 7
+   },
+   "uh2_widechar6": {
+    "mismatches": 0,
+    "total": 5
+   }
+  },
   "offered_decode_kind_mismatches": 0,
-  "offered_decode_total": 40,
-  "scope": "Finite archived UH2 COMMIT calls only; bounded empirical/descriptive correspondence, not general native refinement proof. UB1 has separate schema/cost/history; widechar physics.widened law not formalized; legality/epoch/EOF/rejection paths not proven."
+  "offered_decode_total_all_archives": 40,
+  "scope": "UH2 activation/delta/clear exact support checks on 11 archived COMMIT calls plus decode on all four archives including UB1 (40 offered); bounded empirical/descriptive correspondence, not general native refinement proof. UB1 has separate schema/cost/history; widechar physics.widened law not formalized; legality/epoch/EOF/rejection paths not proven."
  },
  "bounded_impossibility_statements": [
   {
@@ -52,7 +74,7 @@
    "latent_retention_cost": 276,
    "other_boundaries": "EOF (cursor==len(tape) physical raises EOFError), CREDIT_REJECT, invalid/nonmaterial/nonternary conflict rejection and legality failures require separate handling; FCCL-1 does not prove totality or general cost law."
   },
-  "declared_restricted_finite_domain": "Fix profile=unified, one fixed finite tape of length L, fixed tick bound T<2^64, cursor 0..L, credit 0..GRANT, legal rows and legal history with epoch difference base.E-history.E in {0,1}. On this restricted domain the field-specific product is finite; full worlds over arbitrary tapes/lengths are NOT uniformly finite.",
+  "declared_restricted_finite_domain": "Fix profile=unified, one fixed finite tape of length L, fixed tick bound T<2^64, cursor 0..L, credit 0..GRANT, legal rows and legal history with epoch difference base.E-history.E in {0,1}. On this restricted domain the field-specific product is finite; full worlds over arbitrary tapes/lengths are NOT uniformly finite. This finite subset is not necessarily invariant under successor at T or under EOF/physical boundary, and no closure is claimed.",
   "field_ranges_from_state_legal": {
    "BORN": "0..tick",
    "E": "0..2^32-1 (MAX_EPOCH=2^32-1)",
@@ -75,7 +97,7 @@
    2,
    3
   ],
-  "material_projection_bound_note": "4^(2*C*102)=4^552 would bound only a naive material-cell projection and is not the state-domain cardinality; control/meta fields have larger finite ranges and full world includes unbounded tape lengths.",
+  "material_projection_bound_note": "Correct material projection (base+history material cells) is 4^(2*C*92)=4^552 (2*3*92=552 material entries); this bounds only the material projection, not the full state-domain cardinality. Control/meta fields have larger finite ranges and full worlds include unbounded tape lengths.",
   "positions": {
    "aligned_windows_per_slot": 23,
    "fields_per_slot": 102,
@@ -389,7 +411,7 @@
   "rule_word_decode": "4 trits w at aligned window -> op=3*w0+w1, arg=3*w2+w3; native kind map op0 ALLOC,1 READ,2 WRITE,3 control by arg%3 (NEXT0/SET0/ZERO0),4 SEAL,5 HALT,6 LOAD; 7/8 unsupported."
  },
  "law_name": "FCCL-1 descriptive finite content-combination specification (not proven genuine common primitive or native refinement)",
- "schema": "u1r-uh2-common-content-combination-law-v2-aud489-494",
+ "schema": "u1r-uh2-common-content-combination-law-v3-aud495-499",
  "scope_and_boundaries": [
   "FCCL-1 is a descriptive specification packaging patch, aligned table, decoder, activation/clear and conditional cost on a restricted finite projection; it is not proof of a genuine common primitive, general native refinement, new machine source, candidate execution or new empirical capability.",
   "Wide-character physics.widened input law is not formalized here; history update legality/epoch handling is stated only partially; source legality/EOF/rejection paths and base_cost derivation remain outside the verified slice.",

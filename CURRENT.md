@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-25 A · Q-GAP13-5 AUD-495—500 FCCL-1残留更正与值-only不可能/GCR-1判别构造（零转移）。** [裁决](decisions/A_UH2_AUD495_500_VALUE_ONLY_IMPOSSIBILITY_AND_CONTEXTUAL_PRIMITIVE.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/FCCL1_REVISION_AUDIT.md) · [FCCL-1 v3](science/Q-GAP13-5_UH2_CONTINUOUS/common_content_combination_law.json) · [值-only不可能/GCR-1](science/Q-GAP13-5_UH2_CONTINUOUS/value_only_impossibility_and_contextual_primitive.json) · [MAP](PROJECT_MAP.md)。接受495-500；修材料投影界4^(2*C*92)=4^552(非612)、固定tape/tick有限子集不保证T后继/EOF闭包；FCCL脚本独立从history_before/pre_rel重算delta 11/11旧新值0失配、24激活精确support/唯一键/schema0错、11清除0失配、40解码分归档(UB1 16/fixed7/cont12/wide5)0失配；费用描述性非普遍。新科学增量：7归档冲突有序写值对(0,1)出现结果1与2；穷举全部19683任意二元值函数、729幂等、27交换幂等匹配0；同写值异构上下文`[1,2,0,0]` vs `[2,0,0,0]`实际判别见证；候选守卫上下文坐标修订原语GCR-1(不同坐标patch/同键同值幂等/同键异值读Ctx)以C0复现7/7与规则词装配，值-only被排除，坐标-only拒绝冲突0/7。GCR-1非唯一/共同Φ/native精化/新机能力；不建候选预算不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。
+
+
 **2026-12-25 A · Q-GAP13-5 AUD-489—494 FCCL-1域/费用更正与有界归档精化核对（零转移）。** [裁决](decisions/A_UH2_AUD489_494_FCCL1_DOMAIN_CORRECTION_AND_BOUNDED_REFINEMENT.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/FCCL1_AUDIT.md) · [FCCL-1 v2](science/Q-GAP13-5_UH2_CONTINUOUS/common_content_combination_law.json) · [MAP](PROJECT_MAP.md)。接受489-494；FCCL-1降格受限有限投影描述性规范非共同本原/推导/native精化；删除错误4^(2*C*102)总界，改字段专属范围+固定tape长度L/固定tick上界T受限有限域；完整World任意tape非一致有限；HOLE=3≠ABSENT=0x110000；state.legal/history epoch；COMMIT费用条件式(base取归档)，CREDIT_REJECT排除compare/composition且非COMMIT requested可能异committed；patch需保持贡献假设(空映射反例)；奇偶循环仅特定反例非普遍，上下文读为UH2实现语义；未形式化physics.widened/历史合法性；补齐4源SHA。有界归档精化核对：24 offered激活决策0失配、11调用清除集合0失配、40解码kind0失配、11/11费用、7/7表提交、7/7 W1加强；仍有限COMMIT归档非一般精化定理。不建候选预算不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。
 
 

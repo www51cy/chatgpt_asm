@@ -80,8 +80,11 @@ def main():
     table_conflicts = []
     pair_ops_witness = []
     refinement = {"uh2_activation_rows": 0, "uh2_activation_mismatches": 0,
+                  "uh2_activation_key_mismatches": 0, "uh2_activation_schema_errors": 0,
+                  "uh2_delta_calls": 0, "uh2_delta_mismatches": 0,
                   "uh2_clear_calls": 0, "uh2_clear_mismatches": 0,
-                  "offered_decode_total": 0, "offered_decode_kind_mismatches": 0}
+                  "offered_decode_total": 0, "offered_decode_kind_mismatches": 0,
+                  "offered_decode_by_archive": {}}
     for name, rel in ARCHIVES.items():
         d = json.loads((ROOT / rel).read_text(encoding="utf-8"))
         for ev_name, ev in d["events"].items():
@@ -90,12 +93,16 @@ def main():
             for c in as_list(ev.get("candidate")):
                 X = c["pre_rel"]
                 # decode all offered relation words from pre_rel
+                decode_scope = refinement["offered_decode_by_archive"].setdefault(
+                    name, {"total": 0, "mismatches": 0})
                 for r in as_list(c.get("offered")):
                     ra, raddr = int(r["actor"]), int(r["address"])
                     word = [int(v) for v in X[ra][M + raddr:M + raddr + 4]]
                     refinement["offered_decode_total"] += 1
+                    decode_scope["total"] += 1
                     if decode_word(word)["kind"] != r["kind"]:
                         refinement["offered_decode_kind_mismatches"] += 1
+                        decode_scope["mismatches"] += 1
                 def eff_impl(r):
                     reads = {(int(k[0][0]), int(k[0][1])) for k in r["reads"]}
                     for w in r["writes"]:
@@ -105,22 +112,71 @@ def main():
                             reads |= {(a, M + base + i) for i in range(4)}
                     reads.add((int(r["actor"]), E))
                     return reads
-                # UH2 activation/clear refinement recomputation
+                # UH2 strict schema, independently recomputed delta, full activation support and clear
                 if name.startswith("uh2_"):
-                    delta_keys = {(int(d[0][0]), int(d[0][1])) for d in as_list(c.get("delta"))}
-                    act_arch = {(int(a[0]), int(a[1])): bool(a[3]) for a in as_list(c.get("activation"))}
-                    for r in as_list(c.get("offered")):
-                        key = (int(r["actor"]), int(r["address"]))
+                    for req in ("history_before", "delta", "activation", "offered",
+                                "latent_cleared", "committed_participating", "status"):
+                        if req not in c:
+                            raise AssertionError(f"missing {req} in {name}/{ev_name}")
+                    hb = c["history_before"]
+                    if not (isinstance(hb, list) and len(hb) == C and all(len(row) == BORN + 1 for row in hb)):
+                        raise AssertionError(f"bad history_before in {name}/{ev_name}")
+                    delta_calc = {}
+                    for j in range(C):
+                        for k in range(BORN + 1):
+                            hv, xv = int(hb[j][k]), int(X[j][k])
+                            if hv != xv:
+                                delta_calc[(j, k)] = (hv, xv)
+                    delta_arch = {}
+                    for d in c["delta"]:
+                        dk = (int(d[0][0]), int(d[0][1]))
+                        if dk in delta_arch:
+                            raise AssertionError(f"duplicate delta key {dk}")
+                        delta_arch[dk] = (int(d[1]), int(d[2]))
+                    refinement["uh2_delta_calls"] += 1
+                    if delta_calc != delta_arch:
+                        refinement["uh2_delta_mismatches"] += 1
+                    delta_keys = set(delta_calc)
+                    act_arch_rows = c["activation"]
+                    offered_map = {(int(r["actor"]), int(r["address"])): r for r in c["offered"]}
+                    if len(act_arch_rows) != len(c["offered"]):
+                        refinement["uh2_activation_schema_errors"] += 1
+                    act_arch = {}
+                    for a in act_arch_rows:
+                        if len(a) != 4:
+                            refinement["uh2_activation_schema_errors"] += 1
+                            continue
+                        akey = (int(a[0]), int(a[1]))
+                        if akey in act_arch:
+                            refinement["uh2_activation_schema_errors"] += 1
+                        support = {}
+                        for item in a[2]:
+                            kk = (int(item[0][0]), int(item[0][1]))
+                            if kk in support:
+                                refinement["uh2_activation_schema_errors"] += 1
+                            support[kk] = (int(item[1]), int(item[2]))
+                        act_arch[akey] = {"support": support, "decision": a[3]}
+                    if set(act_arch) != set(offered_map):
+                        refinement["uh2_activation_schema_errors"] += 1
+                    for key, r in offered_map.items():
                         keys = eff_impl(r) & delta_keys
+                        expected_support = {k: delta_calc[k] for k in keys}
                         dec = bool(as_list(r.get("writes")) and keys)
+                        row = act_arch.get(key)
                         refinement["uh2_activation_rows"] += 1
-                        if dec != act_arch.get(key):
+                        if row is None:
+                            refinement["uh2_activation_schema_errors"] += 1
+                            refinement["uh2_activation_mismatches"] += 1
+                            continue
+                        if row["support"] != expected_support:
+                            refinement["uh2_activation_key_mismatches"] += 1
+                        if row["decision"] is not dec or row["decision"] != dec:
                             refinement["uh2_activation_mismatches"] += 1
                     cleared = set()
-                    if c.get("status") == "COMMIT":
-                        for r in as_list(c.get("committed_participating")):
+                    if c["status"] == "COMMIT":
+                        for r in as_list(c["committed_participating"]):
                             cleared |= eff_impl(r) & delta_keys
-                    arch_clear = {(int(k[0]), int(k[1])) for k in as_list(c.get("latent_cleared"))}
+                    arch_clear = {(int(k[0]), int(k[1])) for k in c["latent_cleared"]}
                     refinement["uh2_clear_calls"] += 1
                     if cleared != arch_clear:
                         refinement["uh2_clear_mismatches"] += 1
@@ -183,6 +239,10 @@ def main():
                     })
     assert ucur_calls == 11 and ucur_cost_ok == 11, (ucur_calls, ucur_cost_ok)
     assert refinement["uh2_activation_mismatches"] == 0
+    assert refinement["uh2_activation_key_mismatches"] == 0
+    assert refinement["uh2_activation_schema_errors"] == 0
+    assert refinement["uh2_activation_rows"] == 24
+    assert refinement["uh2_delta_mismatches"] == 0 and refinement["uh2_delta_calls"] == 11
     assert refinement["uh2_clear_mismatches"] == 0 and refinement["uh2_clear_calls"] == 11
     assert refinement["offered_decode_kind_mismatches"] == 0 and refinement["offered_decode_total"] == 40
     assert len(table_conflicts) == 7 and all(r["word_matches"] and r["result_matches"] for r in table_conflicts)
@@ -195,7 +255,7 @@ def main():
     assert decode_word(asm["call1_word_fields9_12"]) == {"word": [0, 2, 0, 1], "op": 2, "arg": 1, "kind": "WRITE"}
 
     result = {
-        "schema": "u1r-uh2-common-content-combination-law-v2-aud489-494",
+        "schema": "u1r-uh2-common-content-combination-law-v3-aud495-499",
         "zero_machine_transitions": True,
         "sources": {"archives": {k: {"path": v, "sha256": sha(ROOT / v)} for k, v in ARCHIVES.items()},
                     "endpoint_json": {"path": str(ENDPOINT_JSON.relative_to(ROOT)), "sha256": sha(ENDPOINT_JSON)},
@@ -220,8 +280,8 @@ def main():
                 "tape": "tuple of valid tokens: ABSENT or Unicode scalar; length unbounded across worlds",
                 "profile": "{compat, unified}; cursor 0..len(tape); credit 0..GRANT",
             },
-            "declared_restricted_finite_domain": "Fix profile=unified, one fixed finite tape of length L, fixed tick bound T<2^64, cursor 0..L, credit 0..GRANT, legal rows and legal history with epoch difference base.E-history.E in {0,1}. On this restricted domain the field-specific product is finite; full worlds over arbitrary tapes/lengths are NOT uniformly finite.",
-            "material_projection_bound_note": "4^(2*C*102)=4^552 would bound only a naive material-cell projection and is not the state-domain cardinality; control/meta fields have larger finite ranges and full world includes unbounded tape lengths.",
+            "declared_restricted_finite_domain": "Fix profile=unified, one fixed finite tape of length L, fixed tick bound T<2^64, cursor 0..L, credit 0..GRANT, legal rows and legal history with epoch difference base.E-history.E in {0,1}. On this restricted domain the field-specific product is finite; full worlds over arbitrary tapes/lengths are NOT uniformly finite. This finite subset is not necessarily invariant under successor at T or under EOF/physical boundary, and no closure is claimed.",
+            "material_projection_bound_note": "Correct material projection (base+history material cells) is 4^(2*C*92)=4^552 (2*3*92=552 material entries); this bounds only the material projection, not the full state-domain cardinality. Control/meta fields have larger finite ranges and full worlds include unbounded tape lengths.",
             "legality_epoch": "state.legal(rows,tick) enforces full shapes/ranges/HOLE/status/reference constraints; HistoryWorld requires legal(history,tick) and 0<=base.E-history.E<=1 per slot. FCCL-1 below is a descriptive slice and does not prove legality/epoch closure for all states.",
             "relations": "derived offered relations have finite actor,address,word,reads,writes; eligibility uses effective reads and history delta",
             "cost": {"base_cost": "native base work taken as recorded for archived checks, NOT derived by FCCL-1",
@@ -259,12 +319,17 @@ def main():
         ],
         "bounded_archive_refinement_checks": {
             "activation_rows_recomputed": refinement["uh2_activation_rows"],
-            "activation_mismatches": refinement["uh2_activation_mismatches"],
+            "activation_decision_mismatches": refinement["uh2_activation_mismatches"],
+            "activation_support_key_mismatches": refinement["uh2_activation_key_mismatches"],
+            "activation_schema_errors": refinement["uh2_activation_schema_errors"],
+            "delta_calls_recomputed_from_history_before_and_pre_rel": refinement["uh2_delta_calls"],
+            "delta_coordinate_and_old_new_value_mismatches": refinement["uh2_delta_mismatches"],
             "clear_calls_recomputed": refinement["uh2_clear_calls"],
             "clear_mismatches": refinement["uh2_clear_mismatches"],
-            "offered_decode_total": refinement["offered_decode_total"],
+            "offered_decode_total_all_archives": refinement["offered_decode_total"],
             "offered_decode_kind_mismatches": refinement["offered_decode_kind_mismatches"],
-            "scope": "Finite archived UH2 COMMIT calls only; bounded empirical/descriptive correspondence, not general native refinement proof. UB1 has separate schema/cost/history; widechar physics.widened law not formalized; legality/epoch/EOF/rejection paths not proven.",
+            "offered_decode_by_archive": refinement["offered_decode_by_archive"],
+            "scope": "UH2 activation/delta/clear exact support checks on 11 archived COMMIT calls plus decode on all four archives including UB1 (40 offered); bounded empirical/descriptive correspondence, not general native refinement proof. UB1 has separate schema/cost/history; widechar physics.widened law not formalized; legality/epoch/EOF/rejection paths not proven.",
         },
         "inherited_witness_verification": {
             "C0_archived_table_commits": {"count": len(table_conflicts), "word_and_result_matches": sum(1 for r in table_conflicts if r["word_matches"] and r["result_matches"]), "rows": table_conflicts},

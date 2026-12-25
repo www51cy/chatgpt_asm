@@ -1,0 +1,356 @@
+{
+ "contextual_primitive": {
+  "contribution": "partial map c: subset(P)->A, preserving coordinate contributions",
+  "distinguishing_witness": {
+   "conclusion": "Any value-only binary primitive fails because identical ordered writer values require two different archived results; the contextual primitive distinguishes them only by reading ordinary state context.",
+   "pair_same_ordered_writer_values": [
+    0,
+    1
+   ],
+   "scene_1": {
+    "context_word": [
+     1,
+     2,
+     0,
+     0
+    ],
+    "event": "S_table_control_slot1",
+    "result": 1
+   },
+   "scene_2": {
+    "context_word": [
+     2,
+     0,
+     0,
+     0
+    ],
+    "event": "S_table_new_value",
+    "result": 2
+   }
+  },
+  "instantiation_C0": "Ctx(M,(a,f),V)=aligned four-cell material word at f in M, entry TABLE_INDEX[sorted(V)]",
+  "lower_class_exclusions": {
+   "arbitrary_ordered_binary_functions": 19683,
+   "commutative_idempotent_binary_functions": 27,
+   "coordinate_only_with_conflict_reject": "reproduces coordinate assembly but commits 0/7 archived material table conflicts (cannot resolve same-position distinct values)",
+   "idempotent_ordered_binary_functions": 729,
+   "matching_all_7_archived_scenes": 0,
+   "matching_all_7_for_idempotent_or_commutative": 0,
+   "ordered_conflict_pair_with_two_results": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     2
+    ]
+   ]
+  },
+  "name": "GCR-1 guarded contextual coordinate revision primitive (schema, not machine source)",
+  "operation": {
+   "distinct_positions": "patch/union contributions preserving every distinct-coordinate value",
+   "multiple_same_position_distinct": "read declared context Ctx(M,p,V) from ordinary state positions; return ternary value or reject; value-only Ctx (constant/ignores M) is a strict special case",
+   "single_same_position": "idempotent value"
+  },
+  "reproduces_archived_conflicts": 7,
+  "reproduces_coordinate_rule_assembly": true,
+  "state": "finite map M: P->A on ordinary positions"
+ },
+ "exhaustive_value_only_impossibility": {
+  "arbitrary_binary_functions_matching_all_7": 0,
+  "arbitrary_binary_functions_tested": 19683,
+  "commutative_idempotent_matching_all_7": 0,
+  "commutative_idempotent_tested": 27,
+  "idempotent_binary_functions_matching_all_7": 0,
+  "idempotent_binary_functions_tested": 729,
+  "ordered_pair_to_results": {
+   "[0, 1]": [
+    1,
+    2
+   ],
+   "[0, 2]": [
+    1
+   ],
+   "[1, 2]": [
+    2
+   ]
+  },
+  "statement": "No binary function of the ordered pair of writer values (commutative or ordered, idempotent or not) can reproduce all 7 archived material conflict results, because the same ordered pair (0,1) has archived results 1 and 2. Any common combination primitive must condition on state/context beyond writer values."
+ },
+ "scenes": [
+  {
+   "C0_context_entry": 1,
+   "archive": "ub1_16",
+   "archived_result": 1,
+   "event": "S_table_control_slot1",
+   "field": [
+    0,
+    10
+   ],
+   "ordered_writer_values": [
+    0,
+    1
+   ],
+   "pre_rel_context_word": [
+    1,
+    2,
+    0,
+    0
+   ],
+   "table_index": 0,
+   "unordered_value_set": [
+    0,
+    1
+   ],
+   "writer_actor_value_pairs": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "writers_entries_equal_context_entry": false
+  },
+  {
+   "C0_context_entry": 2,
+   "archive": "ub1_16",
+   "archived_result": 2,
+   "event": "S_table_new_value",
+   "field": [
+    0,
+    10
+   ],
+   "ordered_writer_values": [
+    0,
+    1
+   ],
+   "pre_rel_context_word": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "table_index": 0,
+   "unordered_value_set": [
+    0,
+    1
+   ],
+   "writer_actor_value_pairs": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "writers_entries_equal_context_entry": false
+  },
+  {
+   "C0_context_entry": 1,
+   "archive": "ub1_16",
+   "archived_result": 1,
+   "event": "S_table_set02_index1",
+   "field": [
+    0,
+    13
+   ],
+   "ordered_writer_values": [
+    0,
+    2
+   ],
+   "pre_rel_context_word": [
+    0,
+    1,
+    0,
+    0
+   ],
+   "table_index": 1,
+   "unordered_value_set": [
+    0,
+    2
+   ],
+   "writer_actor_value_pairs": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "writers_entries_equal_context_entry": false
+  },
+  {
+   "C0_context_entry": 1,
+   "archive": "ub1_16",
+   "archived_result": 1,
+   "event": "S_table_update_chain",
+   "field": [
+    0,
+    10
+   ],
+   "ordered_writer_values": [
+    0,
+    1
+   ],
+   "pre_rel_context_word": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "table_index": 0,
+   "unordered_value_set": [
+    0,
+    1
+   ],
+   "writer_actor_value_pairs": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "writers_entries_equal_context_entry": false
+  },
+  {
+   "C0_context_entry": 2,
+   "archive": "ub1_16",
+   "archived_result": 2,
+   "event": "S_table_update_chain",
+   "field": [
+    0,
+    10
+   ],
+   "ordered_writer_values": [
+    0,
+    1
+   ],
+   "pre_rel_context_word": [
+    2,
+    1,
+    0,
+    0
+   ],
+   "table_index": 0,
+   "unordered_value_set": [
+    0,
+    1
+   ],
+   "writer_actor_value_pairs": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "writers_entries_equal_context_entry": false
+  },
+  {
+   "C0_context_entry": 2,
+   "archive": "uh2_fixed8",
+   "archived_result": 2,
+   "event": "S_uh2_table_history_trigger",
+   "field": [
+    0,
+    10
+   ],
+   "ordered_writer_values": [
+    0,
+    1
+   ],
+   "pre_rel_context_word": [
+    2,
+    1,
+    0,
+    0
+   ],
+   "table_index": 0,
+   "unordered_value_set": [
+    0,
+    1
+   ],
+   "writer_actor_value_pairs": [
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "writers_entries_equal_context_entry": false
+  },
+  {
+   "C0_context_entry": 2,
+   "archive": "uh2_continuous8",
+   "archived_result": 2,
+   "event": "S_endogenous_cond_chain",
+   "field": [
+    0,
+    12
+   ],
+   "ordered_writer_values": [
+    1,
+    2
+   ],
+   "pre_rel_context_word": [
+    2,
+    1,
+    2,
+    0
+   ],
+   "table_index": 2,
+   "unordered_value_set": [
+    1,
+    2
+   ],
+   "writer_actor_value_pairs": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "writers_entries_equal_context_entry": false
+  }
+ ],
+ "schema": "u1r-uh2-value-only-impossibility-contextual-primitive-v1",
+ "scope_and_boundaries": [
+  "Exhaustive impossibility is over value-only binary functions on two ternary writer values for the 7 archived conflict scenes; larger arity, additional writer metadata, or state context are outside this excluded class.",
+  "GCR-1 is a discriminating schema and actual-witness construction, not proof of a unique primitive, common Phi, natural formation, native refinement or new machine capability.",
+  "Zero machine transitions; no budget/replay/candidate/frozen change; GAP13/U10/common Phi OPEN, 9b/10 not passed."
+ ],
+ "sources": {
+  "ub1_16": {
+   "path": "artifacts/U1_R_UNIFIED/unified_basis_v1/validation_16_result.json",
+   "sha256": "c1ddb0a4e77f6b2051efbbb5745e46f6e1866759280ed35042416923a30359bf"
+  },
+  "uh2_continuous8": {
+   "path": "artifacts/U1_R_UNIFIED/unified_history_v2/continuous_validation_8_result.json",
+   "sha256": "a77fab973f0756eb2f4dac41fb09b7d18a5e9d69260bf55f11c7f939148ac4e9"
+  },
+  "uh2_fixed8": {
+   "path": "artifacts/U1_R_UNIFIED/unified_history_v2/validation_8_result.json",
+   "sha256": "837a4ef760865cd6a9385e01a1e8b3efc3dbbf5cfd6e586fa0457758e0e58381"
+  }
+ },
+ "zero_machine_transitions": true
+}

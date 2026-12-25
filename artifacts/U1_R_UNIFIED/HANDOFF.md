@@ -641,3 +641,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-25 A · Q-GAP13-5 AUD-489—494 FCCL-1更正与有界归档精化（零转移）
 
 [裁决](../../decisions/A_UH2_AUD489_494_FCCL1_DOMAIN_CORRECTION_AND_BOUNDED_REFINEMENT.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/FCCL1_AUDIT.md)、[FCCL-1 v2](../../science/Q-GAP13-5_UH2_CONTINUOUS/common_content_combination_law.json)、[MAP](../../PROJECT_MAP.md)。接受489-494；域/条件费用/推导口径更正，FCCL-1降为描述性受限投影规范；有界归档精化24激活0失配/11清除0失配/40解码0失配/11费用/7表/7W1；未形式化widechar/合法性/拒绝路径，非一般精化定理；不建候选预算/不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。
+
+
+## 2026-12-25 A · Q-GAP13-5 AUD-495—500 FCCL更正与值-only不可能/GCR-1（零转移）
+
+[裁决](../../decisions/A_UH2_AUD495_500_VALUE_ONLY_IMPOSSIBILITY_AND_CONTEXTUAL_PRIMITIVE.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/FCCL1_REVISION_AUDIT.md)、[FCCL-1 v3](../../science/Q-GAP13-5_UH2_CONTINUOUS/common_content_combination_law.json)、[值-only/GCR-1](../../science/Q-GAP13-5_UH2_CONTINUOUS/value_only_impossibility_and_contextual_primitive.json)、[MAP](../../PROJECT_MAP.md)。接受495-500；修4^552投影界/有限子集非闭包；独立delta11/11、24激活精确、11清除、40解码分档0失配；值-only19683/729/27全0匹配，同写值异上下文判别见证，GCR-1候选原语C0 7/7+坐标装配；非共同Φ/native精化/机能力；不建候选预算/不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。

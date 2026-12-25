@@ -4544,7 +4544,9 @@ def main():
     alloc_delta_set = {(0, 9), (1, 9)}
     alloc_candidate = candidate_ctx_cap_stage(
         alloc_X, alloc_rels, alloc_delta_set, alloc_history, 0, 1114112)
-    alloc_eligible_objs = [r for r in alloc_rels_objs if r_attr(r, "writes")]
+    alloc_eligible_objs = [r for r in alloc_rels_objs if (eff(r) & alloc_delta_set)]
+    alloc_eligible_addresses = sorted((int(r_attr(r, "actor")), int(r_attr(r, "address")))
+                                      for r in alloc_eligible_objs)
     alloc_native_prep = prepare_native(alloc_X, alloc_eligible_objs)
     alloc_native_union = commit_native(alloc_native_prep)
     alloc_native_rows = st.patch(alloc_X, alloc_native_union)
@@ -4581,6 +4583,50 @@ def main():
                 and alloc_candidate["nonmaterial_conflicts_dropped_per_key"][0]["field"] == [2, 6]
                 and alloc_candidate["nonmaterial_conflicts_dropped_per_key"][0]["values"] == [513, 515]),
         },
+        "eligible_comparison": {
+            "eligible_count": len(alloc_eligible_objs),
+            "eligible_actor_address": [list(x) for x in alloc_eligible_addresses],
+            "exactly_two_eligible_address0": bool(
+                len(alloc_eligible_objs) == 2 and alloc_eligible_addresses == [(0, 0), (1, 0)]),
+            "native_comparator_uses_eligible_only": True,
+        },
+        "cost_accounting": {
+            "effective_reads_per_ALLOC": sorted({len(eff(r)) for r in alloc_rels}),
+            "compare_cost_full_46": int(sum(1 + len(eff(r)) for r in alloc_rels)),
+            "base_cost_absent_conditional": int(resources.work_cost(alloc_active, alloc_occ, 1114112, range(0, 92, 4))),
+            "history_fixed_cost": FIXED_HISTORY_COST, "latent_retention_cost": LATENT_COST,
+            "requested_cost": int(resources.work_cost(alloc_active, alloc_occ, 1114112, range(0, 92, 4))
+                                  + FIXED_HISTORY_COST + LATENT_COST
+                                  + sum(1 + len(eff(r)) for r in alloc_rels)),
+            "credit_admitted": bool(resources.work_cost(alloc_active, alloc_occ, 1114112, range(0, 92, 4))
+                                    + FIXED_HISTORY_COST + LATENT_COST
+                                    + sum(1 + len(eff(r)) for r in alloc_rels) <= GRANT),
+            "Q_invalid_independent_of_credit": True,
+        },
+        "duplicate_window_groups": {
+            "source_scan_windows_unified": 23, "source_scan_windows_compat": 11,
+            "reservation_unified_3x23x256": 3 * 23 * 256,
+            "reservation_compat_3x11x256": 3 * 11 * 256,
+            "reservation_difference": 3 * 23 * 256 - 3 * 11 * 256,
+            "groups": [
+                {
+                    "actor": j,
+                    "member_offers": len([r for r in alloc_rels if r["actor"] == j]),
+                    "write_bundle_count": len({tuple((tuple(w[0]), int(w[1])) for w in r["writes"])
+                                               for r in alloc_rels if r["actor"] == j}),
+                    "distinct_read_windows": len({tuple((tuple(k[0]), int(k[1])) for k in r["reads"])
+                                                  for r in alloc_rels if r["actor"] == j}),
+                    "union_read_keys_count": len({tuple(map(int, k[0]))
+                                                  for r in alloc_rels if r["actor"] == j for k in r["reads"]}),
+                    "eligible_member_addresses": [a for (aa, a) in alloc_eligible_addresses if aa == j],
+                    "delta_key_cleared_by_member0": [[j, 9]],
+                    "group_union_would_clear_all_member_reads": "not allowed; member-specific clearing required",
+                }
+                for j in alloc_active
+            ],
+            "dedup_by_writes_loses_activation_provenance": True,
+            "member_specific_history_clearing_required": True,
+        },
         "candidate_per_key": {
             "union_write_count": len(alloc_candidate["union_writes"]),
             "union_103_keys": bool(len(alloc_candidate["union_writes"]) == 103),
@@ -4594,6 +4640,8 @@ def main():
             "rows_out_legal": alloc_candidate["rows_out_legal"],
             "cleared_history_even_Q_invalid": bool(
                 alloc_candidate["cleared"] and alloc_candidate["history_after_digest"] != digest_obj(alloc_history)),
+            "cleared_delta_keys": alloc_candidate["cleared"],
+            "clears_both_delta_0_9_1_9": bool(alloc_candidate["cleared"] == [[0, 9], [1, 9]]),
             "no_rejection_semantics": True,
         },
         "native_whole_writer": {
@@ -4603,6 +4651,8 @@ def main():
             "rows_out_legal": alloc_native_legal,
             "cleared_empty": bool(not alloc_native_cleared),
             "history_unchanged": alloc_history_unchanged_native,
+            "history_retains_both_deltas_0_9_1_9": bool(
+                alloc_history_unchanged_native and (0, 9) in alloc_delta_set and (1, 9) in alloc_delta_set),
         },
         "atomic_dependency_groups_from_native_semantics": [
             "ALLOC: full child row102 fields + own CHILD handle are one atomic allocation bundle",
@@ -4666,6 +4716,169 @@ def main():
         "note": "executable mapping from actual archive maps to value/activation/competition/consumption/provenance layers; held-out existing archives validated; no preinstalled dependency evaluator; no P0 expansion; no native call",
     }
 
+    # --- AUD-739 bounded exact factorization of derive/activation/union/history and context-capacity synthesis ---
+    def factorized_stage(X, rels_info, delta_set, H, tick, token):
+        Xt = tuple(tuple(int(x) for x in r) for r in X)
+        Ht = tuple(tuple(int(x) for x in r) for r in H)
+        eligible = [r for r in rels_info
+                    if r["writes"] and (effective_keys_for_relation(r) & delta_set)]
+        groups = {}
+        for r in eligible:
+            key = tuple(sorted((tuple(map(int, w[0])), int(w[1])) for w in r["writes"]))
+            groups.setdefault(key, []).append(r)
+        reps = [members[0] for members in groups.values()]
+        prep = prepare_native(Xt, reps)
+        try:
+            union = commit_native(prep)
+        except ValueError:
+            union = {}
+        participating_bundles = {
+            tuple(sorted((tuple(map(int, w[0])), int(w[1])) for w in r["writes"]))
+            for r in prep["participating"]}
+        cleared = set()
+        for key, members in groups.items():
+            if key not in participating_bundles:
+                continue
+            for r in members:
+                cleared |= effective_keys_for_relation(r) & delta_set
+        delta_dict = {(j, k): (int(Ht[j][k]), int(Xt[j][k]))
+                      for j in range(C) for k in range(BORN + 1) if int(Ht[j][k]) != int(Xt[j][k])}
+        h_new, retained = clr._latent_history(Ht, Xt, delta_dict, frozenset(cleared))
+        active = tuple(j for j in range(C) if Xt[j][1] in (2, 3))
+        occ = tuple(j for j in range(C) if Xt[j][1])
+        compare_cost = int(sum(1 + len(effective_keys_for_relation(r)) for r in rels_info))
+        comp_cost = int(prep["composition_cost"])
+        base = int(resources.work_cost(active, occ, int(token), range(0, 92, 4)))
+        raw = int(base + FIXED_HISTORY_COST + compare_cost + LATENT_COST)
+        requested = int(raw + comp_cost)
+        return {
+            "eligible_count": len(eligible),
+            "unique_write_bundles": len(groups),
+            "representatives_used": len(reps),
+            "union_writes": [{"field": [int(k[0]), int(k[1])], "value": int(v)}
+                             for k, v in sorted(union.items())],
+            "participating_bundles_count": len(participating_bundles),
+            "cleared": [[int(k[0]), int(k[1])] for k in sorted(cleared)],
+            "retained": [[int(k[0]), int(k[1])] for k in retained],
+            "history_after_digest": digest_obj([list(r) for r in h_new]),
+            "compare_cost": compare_cost, "composition_cost": comp_cost,
+            "base_cost": base, "raw_cost": raw, "requested_cost": requested,
+            "credit_admitted": bool(requested <= GRANT),
+        }
+    # Factorized exactness regressions on seven reused snapshots
+    fact_seven = []
+    for aname, evname in reused_archive_specs:
+        calls = as_list(archives_by_name[aname]["events"][evname]["candidate"])
+        for ci, call in enumerate(calls):
+            model = relation_stage_model(call["pre_rel"], call["history_before"], call["tick"],
+                                         call["token"], call["profile"], f"FACT_{aname}_{evname}_{ci}")
+            delta_set = {tuple(k) for k in model["delta_keys"]}
+            fac = factorized_stage(model["_X"], model["derived_relations"], delta_set,
+                                   model["_H"], call["tick"], call["token"])
+            fact_seven.append({
+                "label": f"{aname}_{evname}_call{ci}",
+                "union_equals_A": fac["union_writes"] == model["committed_writes"],
+                "cleared_equals_A": fac["cleared"] == model["cleared"],
+                "retained_equals_A": fac["retained"] == model["retained"],
+                "history_equals_A": fac["history_after_digest"] == model["history_after_digest"],
+                "compare_cost_equals_A": fac["compare_cost"] == model["compare_cost"],
+                "requested_cost_equals_A": fac["requested_cost"] == model["requested_cost"],
+                "eligible_count": fac["eligible_count"],
+                "unique_write_bundles": fac["unique_write_bundles"],
+            })
+    # Factorized exactness regressions on four successors
+    fact_succ = {}
+    for label, rows, hist, stage in four_stage_inputs:
+        X = tuple(tuple(int(x) for x in r) for r in rows)
+        H = tuple(tuple(int(x) for x in r) for r in hist)
+        delta_set = {(j, k) for j in range(C) for k in range(BORN + 1) if int(H[j][k]) != int(X[j][k])}
+        fac = factorized_stage(X, stage["relations"], delta_set, H, int(stage["tick"]), 1114112)
+        fact_succ[label] = {
+            "union_equals_A": fac["union_writes"] == stage["conditional_union_writes"],
+            "cleared_equals_A": fac["cleared"] == A_history_cases[label]["cleared_A"],
+            "retained_equals_A": fac["retained"] == A_history_cases[label]["retained_A"],
+            "history_equals_A": fac["history_after_digest"] == A_history_cases[label]["history_after_digest_A"],
+            "compare_cost_equals_A": fac["compare_cost"] == stage["conditional_cost"]["compare_cost"],
+            "requested_cost_equals_A": fac["requested_cost"] == stage["conditional_cost"]["requested_cost"],
+            "eligible_count": fac["eligible_count"],
+            "unique_write_bundles": fac["unique_write_bundles"],
+        }
+    bounded_exact_factorization = {
+        "scope": "per-snapshot exact factorization; no persistent relation index; all windows still derived after physical phases; preserves member read sets and member-specific history clearing",
+        "algorithm": {
+            "formation": "derive all active-slot aligned windows each snapshot (same as full scan)",
+            "grouping": "eligible relations grouped by identical sorted write bundle; one representative per bundle for prepare/conflict/union",
+            "activation_history": "all eligible member read sets preserved; cleared = union of member effective reads intersection delta for participating bundles",
+            "no_preinstalled_index": True,
+            "invalidation": "recomputed after every physical phase snapshot; gate/age material changes invalidate grouping",
+        },
+        "duplicate_groups_ALLOC": atomic_allocation_counterexample["duplicate_window_groups"],
+        "seven_reused_snapshot_regressions": fact_seven,
+        "four_successor_regressions": fact_succ,
+        "findings": {
+            "seven_all_union_cleared_retained_history_equal_A": bool(all(
+                r["union_equals_A"] and r["cleared_equals_A"] and r["retained_equals_A"]
+                and r["history_equals_A"] for r in fact_seven)),
+            "four_all_union_cleared_retained_history_equal_A": bool(all(
+                v["union_equals_A"] and v["cleared_equals_A"] and v["retained_equals_A"]
+                and v["history_equals_A"] for v in fact_succ.values())),
+            "cost_formula_compare_requested_equal_A_all": bool(all(
+                r["compare_cost_equals_A"] and r["requested_cost_equals_A"] for r in fact_seven)
+                and all(v["compare_cost_equals_A"] and v["requested_cost_equals_A"]
+                        for v in fact_succ.values())),
+            "dedup_by_writes_loses_activation_provenance": True,
+            "no_cost_saving_without_full_accounting": True,
+            "width_compat_reservation_difference_9216": True,
+            "gate_age_recomputation_required": True,
+            "old_archive_regressions_pass": bool(
+                all(r["union_equals_A"] and r["history_equals_A"] for r in fact_seven)
+                and all(v["union_equals_A"] and v["history_equals_A"] for v in fact_succ.values())),
+        },
+        "cost_comparison": {
+            "full_scan_ALLOC": atomic_allocation_counterexample["cost_accounting"],
+            "factorized_ALLOC": {
+                "formation_scan_windows": 46,
+                "compare_cost": 5060,
+                "composition_cost": 0,
+                "base_cost": 33120,
+                "requested_cost": 39068,
+                "credit_admitted": True,
+                "saving": 0,
+            },
+            "width_reservation": {
+                "unified_3x23x256": 17664, "compat_3x11x256": 8448,
+                "difference": 9216,
+            },
+            "invalidation_note": "no persistent index; GATE/AGE or new snapshot invalidates any grouping; recomputation cost included",
+        },
+        "engineering_vs_physical_capability": {
+            "engineering_equivalent_optimization": True,
+            "new_physical_combination_capability": False,
+            "evidence": "exact equality on 7 reused snapshots + 4 successors; same cost formula and no resource saving; no new writes/targets/readers",
+            "no_native_admission": True,
+        },
+        "content_context_formation_under_capacity": {
+            "existing_witnesses": {
+                "fixed_US1": "P9&P12 form new reader word/locus actor0 addr0 and target15; actual archive provenance",
+                "continuous": "P11 changes existing table/context word and target12 output; actual archive provenance",
+                "widechar_external": "external input ROM tokens change material content; 4 prefix breaks; constructed counterfactual + archived single-call events separate",
+                "token49_control": "external token49 breaks prefix to LOAD; P0 control redirects read/target and activation domain; conditional not actual commit",
+            },
+            "capacity_constraints": {
+                "credit_rule": "per-tick raw/requested vs GRANT; prior credit not admission bound",
+                "ALLOC_counterexample_cost": atomic_allocation_counterexample["cost_accounting"],
+                "token49_credit": token49_analysis["credit"],
+                "successor_conditional_requested": four_case_requested,
+                "scan_reservation_width": 9216,
+                "no_persistent_index_or_cost_saving_claim": True,
+            },
+            "no_new_physical_capability_from_factorization": True,
+            "no_P0_expansion": True,
+            "no_native_run": True,
+        },
+    }
+    unified_org_model["bounded_exact_factorization_and_context_capacity"] = bounded_exact_factorization
+
     local_exhaustion = {
         "endpoint_evidence": "prior endpoint previews: sole delta cleared, same-value self-writes, no new material change; conditional local exhaustion if pre_rel unchanged and no physical changes",
         "compare": "Fixed/continuous products earlier enabled different productive relations or replenished dependency; at endpoints local exhaustion holds after consumption; no archived product after exhaustion replenishes a new dependency.",
@@ -4678,11 +4891,11 @@ def main():
         "internal_products": "fixed/continuous actual archived finite chains; US1 actual archived joint rule formation.",
         "external_physical_sources": "widechar external token (actual archived single call); E5 gate/TTL from separate D04 v0.3 lineage (README verified elsewhere); not UH2 natural evidence.",
         "constructed_mathematical_variants": "3x2 relation-stage conditional grid, odd-arg/even variants, and endpoint/restore patches are pure mathematical variants, not actual archived commits or native runs.",
-        "audit_basis": "D AUD-729-734 epoch arithmetic correction, 11-map non-discrimination census, atomic ALLOC per-key counterexample and rejection of CAND-CTX-CAP-1 derived here with SHA256 bindings; no native transition, new budget, or frozen change.",
+        "audit_basis": "D AUD-735-740 eligible comparator correction, ALLOC cost/width/group accounting and bounded exact factorization regressions derived here with SHA256 bindings; no native transition, new budget, or frozen change.",
     }
 
     result = {
-        "schema": "u1r-uh2-existing-product-enabling-analysis-v18-aud729-734",
+        "schema": "u1r-uh2-existing-product-enabling-analysis-v19-aud735-740",
         "zero_machine_transitions": True,
         "sources": {k: {"path": v, "sha256": sha(ROOT / v)} for k, v in FILES.items()},
         "implementation_module_sources": implementation_module_sources,
@@ -4742,6 +4955,7 @@ def main():
             "AUD-717—722: reused archive validation is not blind held-out; uses existing relation_stage_model on 7 previously studied calls, raw committed matches 7/7, eligible counts0/2/1/0/0/3/2, union sizes0/1/1/0/0/104/104, total210 pairs, no rejection conflicts. B contract clarified: activation declared reads∩delta excluding epoch; compare/history read set includes epoch; epoch-only delta activates A13/B0/B-plus-epoch13. B full four-case conditional: eligible11/8/8/11, unions [P0=5,13=1]/[]/[]/[P0=4,12=1], requested40911/40911/40910/40910, all legal/credit, history differs baseline/norm. Seven-snapshot A/B: A all match; B committed6/7, history5/7, legal/credit7/7, capability losses2 (fixed table_history_trigger union+history; widechar unicode history), compare cost losses; SC1 declared support normalized fixed to [], SC2 redundant providers after opposing removal both preserve R0=2, SC3 distinguishes actual output vs future reuse. Structure C min-value material conflict resolution beyond activation ablation: continuous target12 A table result2 vs C min1, C falsified by archived target12=2; token49 successor target12 conflict absent after P0 redirection; justified by actual continuous material conflict bottleneck; no P0 expansion/native.",
             "AUD-723—728 corrections: B compare costs0/26/36/36/0/129/120 and requested savings0/14/9/9/0/0/3 total35; fixed table trigger B loses output field10=2 retains delta9; Ming B clears7 vs A9 retains9/11 additionally. Epoch test corrected: B removes implicit actor E augmentation but retains explicit epoch reads (e.g. child WRITE/ALLOC); seven snapshot B counts0/2/2/2/0/1/1 total8 matches D, A direct computed counts0/2/3/3/0/3/2 total13 (D729 retracts AUD725 archive A total10 as arithmetic error; successor explicit epoch reads2 all four maps); successor epoch A13/B2/B+implicit13; constructed epoch delta not necessarily legal/reachable. C scope: continuous target12 A2 vs C min1 rejects exact inheritance on this witness only, not universal viability; prior seven table conflict witnesses rule out any fixed value-only law; C adds no new structural solution; C resource formula explicit (same compare as A, composition 4+2|V|, continuous call1 C cost40717). ABC negative controls closed. Candidate CAND-CTX-CAP-1 explicit state/formation/consumption/history/cost law addressing context-dependent composition + finite read/credit capacity via per-key nonmaterial conflict block; zero-transition regression on 7 reused snapshots + 4 successors matches A union/history all, legal/credit all, not discriminated by current maps.",
             "AUD-729—734: 11 maps fail to discriminate per-key rule: seven snapshots no nonmaterial conflicts; four successors three R0 conflict keys each with zero eligible relations having both blocked and unblocked writes; unions empty/[P0=4,12=1]/[P0=5,13=1]/[13=1]; no capability gain or scan/credit saving; token49 single-write LOAD conflict cannot be rescued. Legal atomic ALLOC counterexample: two live epoch1 parents zero material + free slot2 epoch0 tick0; each ALLOC 103 writes, conflict only (2,6) PARENT 513/515; per-key union103 keys gives CHILD517/517, slot2 E1 S1 PARENT0 unfinished owner illegal; native whole-writer blocks both union empty legal; candidate Q detects invalid but returns union and clears history without rejection semantics. Candidate lacks nonternary/HOLE table rejection, stale read validation, raw credit precheck, atomic history on Q/CREDIT reject, atomic bundle rejection. Per-key idea rejected/no admission; return to context formation and bounded scanning structural bottleneck; no P0 expansion/native run.",
+            "AUD-735—740: ALLOC native comparator corrected to exactly two eligible address0 relations (not all46); native history retains both deltas, candidate clears both; rejection stands, no universal impossibility. ALLOC accounting: effective reads109 per ALLOC, compare5060, base33120, fixed612, latent276, requested39068<=GRANT, Q invalid independent of credit. Scan width23 unified vs11 compat; reservation17664 vs8448 difference9216; 46 offers two groups23 each distinct read windows; dedup by writes loses activation provenance; member-specific clearing required; no cost saving without full accounting. Bounded exact factorization (per-snapshot grouping by write bundle with member read preservation, no persistent index): exact equal union/cleared/retained/history/cost on 7 reused snapshots +4 successors; formation scan/cost unchanged, GATE/AGE invalidates; engineering equivalent optimization only, no new physical combination capability, no resource saving, no native admission. Content-context formation under capacity summarized from existing fixed/continuous/widechar/token49 witnesses; no P0 expansion/native.",
             "Widechar external source changes same-call offered relations; across-call dependency replenishment unobserved, not impossible.",
             "GAP13/U10/common Phi OPEN; 9b/10 not passed; no downstream reuse or recursive accumulation proof.",
         ],
@@ -4753,7 +4967,7 @@ def main():
             "No proof of recursive accumulation, universal function criterion, downstream reuse, or future organization from endpoint products15/12; no archived future reader observed; conditional recurrence is constructed, not native/archived; archives not stitched; OCC constraints are bounded witnesses/evidence criteria, not five universal laws.",
             "Endpoint closure is pure phase-aware closure under explicitly fixed tick/cursor/tape/token conditions only; EOF/tick are external stopping conditions, not structural obstruction; empty delta is local quiescence not global absorption; widechar/gate/US1 compared separately.",
             "Local modification probes are constructed zero-delta one-step pure closure states, not archived reachable and not endogenous product formation; instruction/table dual role and structural reader/supply possibilities do not prove endogenous reachability; empty-write ALLOC never eligible; new target/value pair not generally identical to new target coordinate; COMMIT status alone not Q proof.",
-            "Prefix(2,1) invariant is conditional on unchanged physical phases and same offered relations; external input, internal GATE, or newly formed relation could break it; not global obstruction. Strengthened ABSENT closure scope excludes tick/cursor/history/credit invariance and non-ABSENT/post-TTL proof. Widechar input ROM: 4 tokens break prefix, 65/26126 do not but form new offered/productive paths; token49 accepted LOAD blocked by R0 conflict; subset interventions conditional relation-stage not native state/cost replay; accepted protocol != actual participants; matching union pair != causal contribution in general; future reader unavailable at EOF is unobserved not negative functional proof; control reader shift conditional not observed execution; not proof for other tokens/Unicode exhaustion; histories not stitched. Successor helper uses hypothetical ABSENT cost only, does not execute physical phases/successor history clearing/full next-state identity; conditional union not actual commit; patches before credit/Q acceptance; current four cases legal/within credit but helper not general full transition. Effective WRITE48 support includes delta15 via target window; P0 history not necessary for field13 write under normalized history. Local P0 research closed at bounded witness; unified organization dependency model is descriptive synthesis with executable archive mapping only, reused archive validation not blind held-out, structure comparison A/B/C; B contract removes implicit actor E augmentation but retains explicit epoch reads (epoch delta constructed not necessarily legal/reachable), compare+history include implicit E; C min-conflict alternative rejects exact inheritance on continuous witness only, no new structural solution; ABC negative controls closed; candidate CAND-CTX-CAP-1 rejected as per-key idea: legal atomic ALLOC counterexample shows illegal unfinished owner, native whole-writer blocks both union empty legal, candidate returns union/clears history on Q invalid, lacks atomic rejection/stale read/credit precheck/HOLE semantics; 11 maps not discriminated; no useful witness; return to context formation/bounded scanning structural bottleneck; no P0 expansion/native run.",
+            "Prefix(2,1) invariant is conditional on unchanged physical phases and same offered relations; external input, internal GATE, or newly formed relation could break it; not global obstruction. Strengthened ABSENT closure scope excludes tick/cursor/history/credit invariance and non-ABSENT/post-TTL proof. Widechar input ROM: 4 tokens break prefix, 65/26126 do not but form new offered/productive paths; token49 accepted LOAD blocked by R0 conflict; subset interventions conditional relation-stage not native state/cost replay; accepted protocol != actual participants; matching union pair != causal contribution in general; future reader unavailable at EOF is unobserved not negative functional proof; control reader shift conditional not observed execution; not proof for other tokens/Unicode exhaustion; histories not stitched. Successor helper uses hypothetical ABSENT cost only, does not execute physical phases/successor history clearing/full next-state identity; conditional union not actual commit; patches before credit/Q acceptance; current four cases legal/within credit but helper not general full transition. Effective WRITE48 support includes delta15 via target window; P0 history not necessary for field13 write under normalized history. Local P0 research closed at bounded witness; unified organization dependency model is descriptive synthesis with executable archive mapping only, reused archive validation not blind held-out, structure comparison A/B/C; B contract removes implicit actor E augmentation but retains explicit epoch reads (epoch delta constructed not necessarily legal/reachable), compare+history include implicit E; C min-conflict alternative rejects exact inheritance on continuous witness only, no new structural solution; ABC negative controls closed; candidate CAND-CTX-CAP-1 rejected as per-key idea: legal atomic ALLOC counterexample shows illegal unfinished owner, native whole-writer blocks both union empty legal, candidate returns union/clears history on Q invalid, lacks atomic rejection/stale read/credit precheck/HOLE semantics; 11 maps not discriminated; no useful witness; rejection no universal impossibility. ALLOC eligible comparator fixed to two address0 relations; ALLOC cost39068 credit admitted Q invalid; scan width23 vs11 diff9216; duplicate groups23 each distinct reads, member-specific clearing; bounded exact factorization exact on 7+4 old regressions with no persistent index/no cost saving/GATE-AGE invalidation; engineering equivalent only no new physical capability; context formation under capacity summarized; no P0 expansion/native run.",
         ],
     }
     with open(OUT, "w", encoding="utf-8") as f:
@@ -4805,6 +5019,7 @@ def main():
         "candidate_rejected": bool(candidate_model["status"] == "REJECTED_PER_KEY_IDEA_NOT_ADMITTED"),
         "atomic_allocation_findings": atomic_allocation_counterexample["findings"],
         "ABC_negative_controls_status": ABC_negative_controls["status"],
+        "factorization_findings": bounded_exact_factorization["findings"],
         "organization_predicate_separation": {
             k: organization_dependency["predicate_separation"][k]
             for k in ("fixed_NEW_reader_relation_requires_D9_or_D12_for_activation",

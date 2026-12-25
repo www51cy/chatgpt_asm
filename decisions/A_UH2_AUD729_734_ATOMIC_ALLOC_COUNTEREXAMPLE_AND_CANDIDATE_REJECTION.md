@@ -29,3 +29,8 @@
 ## 四、边界
 
 - 接受AUD-729—734；全部零机器转移/只读归档/纯函数/构造数学快照；未新建候选或UH-3、未改冻结/旧入口/GRANT/旧证据、未申请或消耗预算、未运行原生调用/自动网格；MAP无节点或边变化；GAP-13/U10/共同Φ OPEN；9b/10未通过。
+
+
+## 后续更正（AUD-735—740，2026-12-25）
+
+- 候选拒绝保持，无普适不可能性；ALLOC原生比较器改为仅2个eligible address0关系；native保留两delta、候选清两delta；ALLOC费用reads109/compare5060/base33120/requested39068 credit内Q非法；扫描23vs11 reservation差9216；46 offers两组各23 distinct read windows，dedup失activation provenance，成员特异clearing；有界精确因子化7+4回归全等A、无持久索引/无cost saving/GATE-AGE需重算、仅工程等价无新物理能力。详见 [AUD-735—740](A_UH2_AUD735_740_ALLOC_ACCOUNTING_AND_BOUNDED_FACTORIZATION.md)。

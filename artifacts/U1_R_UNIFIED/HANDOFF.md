@@ -841,3 +841,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-25 A · Q-GAP13-5 AUD-729—734原子ALLOC反例/候选拒绝（零转移）
 
 [裁决](../../decisions/A_UH2_AUD729_734_ATOMIC_ALLOC_COUNTEREXAMPLE_AND_CANDIDATE_REJECTION.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/CTX_CAP_CANDIDATE_AUDIT.md)、[产品使能v18](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受729-734；epoch A13/B8；候选11maps无判别；原子ALLOC反例per-key union非法unfinished owner且Q invalid仍返回union/清history；native whole-writer空union合法；候选缺语义拒绝准入；返回context formation/bounded scanning瓶颈。零转移，不新运行预算网格候选不改冻结旧入口；MAP无节点边变化；GAP13/U10/Φ OPEN，9b/10未通过。
+
+
+## 2026-12-25 A · Q-GAP13-5 AUD-735—740 ALLOC会计/因子化（零转移）
+
+[裁决](../../decisions/A_UH2_AUD735_740_ALLOC_ACCOUNTING_AND_BOUNDED_FACTORIZATION.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/CTX_CAP_REJECTION_AUDIT.md)、[产品使能v19](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受735-740；ALLOC比较器2 eligible；费用39068 credit内Q非法；宽度差9216；重复组23 distinct reads；有界因子化7+4全等A、无索引/无节省/工程等价；上下文形成总结。零转移，不新运行预算网格候选不改冻结旧入口；MAP无节点边变化；GAP13/U10/Φ OPEN，9b/10未通过。

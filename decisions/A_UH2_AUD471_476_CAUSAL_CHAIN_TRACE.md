@@ -44,3 +44,11 @@
 ## 三、裁决
 
 - 接受AUD-471—476；更正计数/措辞并归档实际因果链；不将普查/两拍链晋升为统一律或自然能力；不建UH-3/新候选源码、不申请或消耗预算、不重跑、不改冻结/旧入口/GRANT/旧证据。
+
+
+## 更正（AUD-477—482，2026-12-25）
+
+- 链索引：`table_window`相对起点应为`tw[1]`并校验槽/对齐；归档均[0,0]旧值未变。
+- 增完整offered关系签名（同地址reads/kind/writes变化记录）、显式选中表项字段（UB1场9、continuous场11=改变字段）、严格schema/阶段断言（after==next before、ABSENT token、空age/gate/input_changes）。
+- 修正单格必要性口径：field9-only WRITE arg0、field12-only UNSUPPORTED、both WRITE arg1；静态解码非干预。
+- 端点组合备选/障碍见 [AUD-477—482端点备选](A_UH2_AUD477_482_ENDPOINT_COMBINATION_ALTERNATIVES.md)：W1写者规则词上下文0/7，C0 7/7；规则词坐标装配实际链；依赖/清除/费用闭合核对。

@@ -13,7 +13,8 @@
     "events": 7,
     "input_change_records": 0,
     "input_changed_cells": 0,
-    "multi_call_events": 1
+    "multi_call_events": 1,
+    "offered_relations": 16
    },
    "uh2_continuous8": {
     "candidate_calls": 4,
@@ -23,7 +24,8 @@
     "events": 2,
     "input_change_records": 0,
     "input_changed_cells": 0,
-    "multi_call_events": 2
+    "multi_call_events": 2,
+    "offered_relations": 12
    },
    "uh2_fixed8": {
     "candidate_calls": 4,
@@ -33,7 +35,8 @@
     "events": 3,
     "input_change_records": 0,
     "input_changed_cells": 0,
-    "multi_call_events": 1
+    "multi_call_events": 1,
+    "offered_relations": 7
    },
    "uh2_widechar6": {
     "candidate_calls": 3,
@@ -43,7 +46,8 @@
     "events": 3,
     "input_change_records": 2,
     "input_changed_cells": 46,
-    "multi_call_events": 0
+    "multi_call_events": 0,
+    "offered_relations": 5
    }
   },
   "same_value_records": 189
@@ -108,7 +112,30 @@
     0,
     1
    ],
+   "changed_signatures_in_call1": [
+    [
+     0,
+     48
+    ],
+    [
+     1,
+     48
+    ],
+    [
+     2,
+     48
+    ]
+   ],
    "classified": "machine_delta_to_composition_new_write",
+   "composed_selected_entry_fields": [
+    [
+     [
+      0,
+      9
+     ],
+     true
+    ]
+   ],
    "composed_table_word_contains_changed": true,
    "event": "S_table_update_chain",
    "input_changes_call0_call1": [
@@ -161,7 +188,18 @@
     0,
     1
    ],
+   "changed_signatures_in_call1": [
+    [
+     1,
+     48
+    ],
+    [
+     2,
+     48
+    ]
+   ],
    "classified": "rule_word_change_to_new_offered_relation_and_new_write",
+   "composed_selected_entry_fields": [],
    "composed_table_word_contains_changed": false,
    "event": "S_uh2_rule_chain",
    "input_changes_call0_call1": [
@@ -207,7 +245,22 @@
     0,
     1
    ],
+   "changed_signatures_in_call1": [
+    [
+     2,
+     48
+    ]
+   ],
    "classified": "machine_delta_to_composition_new_write",
+   "composed_selected_entry_fields": [
+    [
+     [
+      0,
+      11
+     ],
+     true
+    ]
+   ],
    "composed_table_word_contains_changed": true,
    "event": "S_endogenous_cond_chain",
    "input_changes_call0_call1": [
@@ -228,7 +281,9 @@
     0,
     1
    ],
+   "changed_signatures_in_call1": [],
    "classified": "same_value_negative_next_step",
+   "composed_selected_entry_fields": [],
    "composed_table_word_contains_changed": false,
    "event": "S_endogenous_no_table_write",
    "input_changes_call0_call1": [
@@ -348,10 +403,18 @@
       10
      ],
      "result": 2,
+     "selected_entry_field": [
+      0,
+      9
+     ],
+     "selected_entry_field_is_call0_changed": true,
+     "selected_entry_index": 0,
+     "selected_entry_value_in_table_word": 2,
      "table_window": [
       0,
       0
      ],
+     "table_window_relative_start": 0,
      "table_word": [
       2,
       1,
@@ -412,6 +475,555 @@
    "call_pair": [
     0,
     1
+   ],
+   "call_pair_phase_checks": {
+    "age_releases": [
+     [],
+     []
+    ],
+    "both_age_gate_empty": true,
+    "both_tokens_ABSENT_1114112": true,
+    "call0_after_equals_call1_before": true,
+    "gate": [
+     [],
+     []
+    ],
+    "tokens": [
+     1114112,
+     1114112
+    ]
+   },
+   "changed_relation_signature_details": [
+    {
+     "actor": 0,
+     "address": 48,
+     "call0_signature": [
+      "WRITE",
+      [
+       [
+        [
+         0,
+         1
+        ],
+        2
+       ],
+       [
+        [
+         0,
+         2
+        ],
+        1
+       ],
+       [
+        [
+         0,
+         4
+        ],
+        0
+       ],
+       [
+        [
+         0,
+         10
+        ],
+        0
+       ],
+       [
+        [
+         0,
+         57
+        ],
+        0
+       ],
+       [
+        [
+         0,
+         58
+        ],
+        2
+       ],
+       [
+        [
+         0,
+         59
+        ],
+        0
+       ],
+       [
+        [
+         0,
+         60
+        ],
+        1
+       ]
+      ],
+      [
+       [
+        [
+         0,
+         10
+        ],
+        0
+       ]
+      ]
+     ],
+     "call1_signature": [
+      "WRITE",
+      [
+       [
+        [
+         0,
+         1
+        ],
+        2
+       ],
+       [
+        [
+         0,
+         2
+        ],
+        1
+       ],
+       [
+        [
+         0,
+         4
+        ],
+        0
+       ],
+       [
+        [
+         0,
+         10
+        ],
+        1
+       ],
+       [
+        [
+         0,
+         57
+        ],
+        0
+       ],
+       [
+        [
+         0,
+         58
+        ],
+        2
+       ],
+       [
+        [
+         0,
+         59
+        ],
+        0
+       ],
+       [
+        [
+         0,
+         60
+        ],
+        1
+       ]
+      ],
+      [
+       [
+        [
+         0,
+         10
+        ],
+        0
+       ]
+      ]
+     ]
+    },
+    {
+     "actor": 1,
+     "address": 48,
+     "call0_signature": [
+      "WRITE",
+      [
+       [
+        [
+         0,
+         0
+        ],
+        1
+       ],
+       [
+        [
+         0,
+         1
+        ],
+        2
+       ],
+       [
+        [
+         0,
+         10
+        ],
+        0
+       ],
+       [
+        [
+         1,
+         1
+        ],
+        2
+       ],
+       [
+        [
+         1,
+         2
+        ],
+        1
+       ],
+       [
+        [
+         1,
+         4
+        ],
+        1
+       ],
+       [
+        [
+         1,
+         7
+        ],
+        513
+       ],
+       [
+        [
+         1,
+         57
+        ],
+        0
+       ],
+       [
+        [
+         1,
+         58
+        ],
+        2
+       ],
+       [
+        [
+         1,
+         59
+        ],
+        0
+       ],
+       [
+        [
+         1,
+         60
+        ],
+        2
+       ]
+      ],
+      [
+       [
+        [
+         0,
+         10
+        ],
+        1
+       ]
+      ]
+     ],
+     "call1_signature": [
+      "WRITE",
+      [
+       [
+        [
+         0,
+         0
+        ],
+        1
+       ],
+       [
+        [
+         0,
+         1
+        ],
+        2
+       ],
+       [
+        [
+         0,
+         10
+        ],
+        1
+       ],
+       [
+        [
+         1,
+         1
+        ],
+        2
+       ],
+       [
+        [
+         1,
+         2
+        ],
+        1
+       ],
+       [
+        [
+         1,
+         4
+        ],
+        1
+       ],
+       [
+        [
+         1,
+         7
+        ],
+        513
+       ],
+       [
+        [
+         1,
+         57
+        ],
+        0
+       ],
+       [
+        [
+         1,
+         58
+        ],
+        2
+       ],
+       [
+        [
+         1,
+         59
+        ],
+        0
+       ],
+       [
+        [
+         1,
+         60
+        ],
+        2
+       ]
+      ],
+      [
+       [
+        [
+         0,
+         10
+        ],
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "actor": 2,
+     "address": 48,
+     "call0_signature": [
+      "WRITE",
+      [
+       [
+        [
+         0,
+         0
+        ],
+        1
+       ],
+       [
+        [
+         0,
+         1
+        ],
+        2
+       ],
+       [
+        [
+         0,
+         9
+        ],
+        1
+       ],
+       [
+        [
+         2,
+         1
+        ],
+        2
+       ],
+       [
+        [
+         2,
+         2
+        ],
+        0
+       ],
+       [
+        [
+         2,
+         4
+        ],
+        2
+       ],
+       [
+        [
+         2,
+         7
+        ],
+        513
+       ],
+       [
+        [
+         2,
+         57
+        ],
+        0
+       ],
+       [
+        [
+         2,
+         58
+        ],
+        2
+       ],
+       [
+        [
+         2,
+         59
+        ],
+        0
+       ],
+       [
+        [
+         2,
+         60
+        ],
+        2
+       ]
+      ],
+      [
+       [
+        [
+         0,
+         9
+        ],
+        2
+       ]
+      ]
+     ],
+     "call1_signature": [
+      "WRITE",
+      [
+       [
+        [
+         0,
+         0
+        ],
+        1
+       ],
+       [
+        [
+         0,
+         1
+        ],
+        2
+       ],
+       [
+        [
+         0,
+         9
+        ],
+        2
+       ],
+       [
+        [
+         2,
+         1
+        ],
+        2
+       ],
+       [
+        [
+         2,
+         2
+        ],
+        0
+       ],
+       [
+        [
+         2,
+         4
+        ],
+        2
+       ],
+       [
+        [
+         2,
+         7
+        ],
+        513
+       ],
+       [
+        [
+         2,
+         57
+        ],
+        0
+       ],
+       [
+        [
+         2,
+         58
+        ],
+        2
+       ],
+       [
+        [
+         2,
+         59
+        ],
+        0
+       ],
+       [
+        [
+         2,
+         60
+        ],
+        2
+       ]
+      ],
+      [
+       [
+        [
+         0,
+         9
+        ],
+        2
+       ]
+      ]
+     ]
+    }
+   ],
+   "changed_relation_signatures_at_same_address": [
+    [
+     0,
+     48
+    ],
+    [
+     1,
+     48
+    ],
+    [
+     2,
+     48
+    ]
    ],
    "event": "S_table_update_chain",
    "new_offered_details": [],
@@ -608,6 +1220,407 @@
    "call_pair": [
     0,
     1
+   ],
+   "call_pair_phase_checks": {
+    "age_releases": [
+     [],
+     []
+    ],
+    "both_age_gate_empty": true,
+    "both_tokens_ABSENT_1114112": true,
+    "call0_after_equals_call1_before": true,
+    "gate": [
+     [],
+     []
+    ],
+    "tokens": [
+     1114112,
+     1114112
+    ]
+   },
+   "changed_relation_signature_details": [
+    {
+     "actor": 1,
+     "address": 48,
+     "call0_signature": [
+      "WRITE",
+      [
+       [
+        [
+         0,
+         0
+        ],
+        1
+       ],
+       [
+        [
+         0,
+         1
+        ],
+        2
+       ],
+       [
+        [
+         0,
+         9
+        ],
+        2
+       ],
+       [
+        [
+         1,
+         1
+        ],
+        2
+       ],
+       [
+        [
+         1,
+         2
+        ],
+        0
+       ],
+       [
+        [
+         1,
+         4
+        ],
+        0
+       ],
+       [
+        [
+         1,
+         7
+        ],
+        513
+       ],
+       [
+        [
+         1,
+         57
+        ],
+        0
+       ],
+       [
+        [
+         1,
+         58
+        ],
+        2
+       ],
+       [
+        [
+         1,
+         59
+        ],
+        0
+       ],
+       [
+        [
+         1,
+         60
+        ],
+        2
+       ]
+      ],
+      [
+       [
+        [
+         0,
+         9
+        ],
+        0
+       ]
+      ]
+     ],
+     "call1_signature": [
+      "WRITE",
+      [
+       [
+        [
+         0,
+         0
+        ],
+        1
+       ],
+       [
+        [
+         0,
+         1
+        ],
+        2
+       ],
+       [
+        [
+         0,
+         9
+        ],
+        0
+       ],
+       [
+        [
+         1,
+         1
+        ],
+        2
+       ],
+       [
+        [
+         1,
+         2
+        ],
+        0
+       ],
+       [
+        [
+         1,
+         4
+        ],
+        0
+       ],
+       [
+        [
+         1,
+         7
+        ],
+        513
+       ],
+       [
+        [
+         1,
+         57
+        ],
+        0
+       ],
+       [
+        [
+         1,
+         58
+        ],
+        2
+       ],
+       [
+        [
+         1,
+         59
+        ],
+        0
+       ],
+       [
+        [
+         1,
+         60
+        ],
+        2
+       ]
+      ],
+      [
+       [
+        [
+         0,
+         9
+        ],
+        0
+       ]
+      ]
+     ]
+    },
+    {
+     "actor": 2,
+     "address": 48,
+     "call0_signature": [
+      "WRITE",
+      [
+       [
+        [
+         0,
+         0
+        ],
+        1
+       ],
+       [
+        [
+         0,
+         1
+        ],
+        2
+       ],
+       [
+        [
+         0,
+         12
+        ],
+        0
+       ],
+       [
+        [
+         2,
+         1
+        ],
+        2
+       ],
+       [
+        [
+         2,
+         2
+        ],
+        3
+       ],
+       [
+        [
+         2,
+         4
+        ],
+        1
+       ],
+       [
+        [
+         2,
+         7
+        ],
+        513
+       ],
+       [
+        [
+         2,
+         57
+        ],
+        0
+       ],
+       [
+        [
+         2,
+         58
+        ],
+        2
+       ],
+       [
+        [
+         2,
+         59
+        ],
+        0
+       ],
+       [
+        [
+         2,
+         60
+        ],
+        2
+       ]
+      ],
+      [
+       [
+        [
+         0,
+         12
+        ],
+        1
+       ]
+      ]
+     ],
+     "call1_signature": [
+      "WRITE",
+      [
+       [
+        [
+         0,
+         0
+        ],
+        1
+       ],
+       [
+        [
+         0,
+         1
+        ],
+        2
+       ],
+       [
+        [
+         0,
+         12
+        ],
+        1
+       ],
+       [
+        [
+         2,
+         1
+        ],
+        2
+       ],
+       [
+        [
+         2,
+         2
+        ],
+        3
+       ],
+       [
+        [
+         2,
+         4
+        ],
+        1
+       ],
+       [
+        [
+         2,
+         7
+        ],
+        513
+       ],
+       [
+        [
+         2,
+         57
+        ],
+        0
+       ],
+       [
+        [
+         2,
+         58
+        ],
+        2
+       ],
+       [
+        [
+         2,
+         59
+        ],
+        0
+       ],
+       [
+        [
+         2,
+         60
+        ],
+        2
+       ]
+      ],
+      [
+       [
+        [
+         0,
+         12
+        ],
+        1
+       ]
+      ]
+     ]
+    }
+   ],
+   "changed_relation_signatures_at_same_address": [
+    [
+     1,
+     48
+    ],
+    [
+     2,
+     48
+    ]
    ],
    "event": "S_uh2_rule_chain",
    "new_offered_details": [
@@ -815,10 +1828,18 @@
       12
      ],
      "result": 2,
+     "selected_entry_field": [
+      0,
+      11
+     ],
+     "selected_entry_field_is_call0_changed": true,
+     "selected_entry_index": 2,
+     "selected_entry_value_in_table_word": 2,
      "table_window": [
       0,
       0
      ],
+     "table_window_relative_start": 0,
      "table_word": [
       2,
       1,
@@ -867,6 +1888,217 @@
    "call_pair": [
     0,
     1
+   ],
+   "call_pair_phase_checks": {
+    "age_releases": [
+     [],
+     []
+    ],
+    "both_age_gate_empty": true,
+    "both_tokens_ABSENT_1114112": true,
+    "call0_after_equals_call1_before": true,
+    "gate": [
+     [],
+     []
+    ],
+    "tokens": [
+     1114112,
+     1114112
+    ]
+   },
+   "changed_relation_signature_details": [
+    {
+     "actor": 2,
+     "address": 48,
+     "call0_signature": [
+      "WRITE",
+      [
+       [
+        [
+         0,
+         0
+        ],
+        1
+       ],
+       [
+        [
+         0,
+         1
+        ],
+        2
+       ],
+       [
+        [
+         0,
+         11
+        ],
+        0
+       ],
+       [
+        [
+         2,
+         1
+        ],
+        2
+       ],
+       [
+        [
+         2,
+         2
+        ],
+        2
+       ],
+       [
+        [
+         2,
+         4
+        ],
+        2
+       ],
+       [
+        [
+         2,
+         7
+        ],
+        513
+       ],
+       [
+        [
+         2,
+         57
+        ],
+        0
+       ],
+       [
+        [
+         2,
+         58
+        ],
+        2
+       ],
+       [
+        [
+         2,
+         59
+        ],
+        0
+       ],
+       [
+        [
+         2,
+         60
+        ],
+        2
+       ]
+      ],
+      [
+       [
+        [
+         0,
+         11
+        ],
+        2
+       ]
+      ]
+     ],
+     "call1_signature": [
+      "WRITE",
+      [
+       [
+        [
+         0,
+         0
+        ],
+        1
+       ],
+       [
+        [
+         0,
+         1
+        ],
+        2
+       ],
+       [
+        [
+         0,
+         11
+        ],
+        2
+       ],
+       [
+        [
+         2,
+         1
+        ],
+        2
+       ],
+       [
+        [
+         2,
+         2
+        ],
+        2
+       ],
+       [
+        [
+         2,
+         4
+        ],
+        2
+       ],
+       [
+        [
+         2,
+         7
+        ],
+        513
+       ],
+       [
+        [
+         2,
+         57
+        ],
+        0
+       ],
+       [
+        [
+         2,
+         58
+        ],
+        2
+       ],
+       [
+        [
+         2,
+         59
+        ],
+        0
+       ],
+       [
+        [
+         2,
+         60
+        ],
+        2
+       ]
+      ],
+      [
+       [
+        [
+         0,
+         11
+        ],
+        2
+       ]
+      ]
+     ]
+    }
+   ],
+   "changed_relation_signatures_at_same_address": [
+    [
+     2,
+     48
+    ]
    ],
    "event": "S_endogenous_cond_chain",
    "new_offered_details": [],
@@ -941,6 +2173,25 @@
     0,
     1
    ],
+   "call_pair_phase_checks": {
+    "age_releases": [
+     [],
+     []
+    ],
+    "both_age_gate_empty": true,
+    "both_tokens_ABSENT_1114112": true,
+    "call0_after_equals_call1_before": true,
+    "gate": [
+     [],
+     []
+    ],
+    "tokens": [
+     1114112,
+     1114112
+    ]
+   },
+   "changed_relation_signature_details": [],
+   "changed_relation_signatures_at_same_address": [],
    "event": "S_endogenous_no_table_write",
    "new_offered_details": [],
    "new_offered_in_call1": [],
@@ -965,6 +2216,25 @@
    "path": "artifacts/U1_R_UNIFIED/unified_history_v2/widechar_validation_6_result.json",
    "sha256": "c60295eb9dca0259b551db91afb7aca5d3cd33e71159835cd3f0f0092956c831"
   }
+ },
+ "strict_schema_checks": {
+  "call_pair_state_chain_after_equals_next_before": true,
+  "hardcoded_offered_count": false,
+  "missing_fields_default_empty": false,
+  "phase_snapshots_absent_token_and_empty_age_gate": true,
+  "required_call_keys": [
+   "pre_rel",
+   "committed_writes",
+   "offered",
+   "delta",
+   "activation",
+   "before",
+   "after",
+   "token",
+   "input_changes",
+   "age_releases",
+   "gate"
+  ]
  },
  "zero_machine_transitions": true
 }

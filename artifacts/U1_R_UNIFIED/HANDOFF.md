@@ -626,3 +626,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-25 A · Q-GAP13-5 AUD-471—476计数更正与两拍因果链（零转移）
 
 [裁决](../../decisions/A_UH2_AUD471_476_CAUSAL_CHAIN_TRACE.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/ORDINARY_CONTENT_RELATION_STRUCTURE_AUDIT.md)、[关系结构v2](../../science/Q-GAP13-5_UH2_CONTINUOUS/ordinary_content_relation_structure.json)、[因果链结果](../../science/Q-GAP13-5_UH2_CONTINUOUS/actual_causal_chain_trace.json)、[MAP](../../PROJECT_MAP.md)。接受471-476；204材料记录15变189同值；2窗重叠均同值；4条两拍链(fixed规则词→新offered→写15；continuous delta+表窗→写12；UB1独立；no_table即时负控)；仅两拍无第三拍下游，不证共同Φ/递归自然；不建候选预算/不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。
+
+
+## 2026-12-25 A · Q-GAP13-5 AUD-477—482链索引更正与端点组合备选（零转移）
+
+[裁决](../../decisions/A_UH2_AUD477_482_ENDPOINT_COMBINATION_ALTERNATIVES.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/ACTUAL_CAUSAL_CHAIN_AUDIT.md)、[因果链v2](../../science/Q-GAP13-5_UH2_CONTINUOUS/actual_causal_chain_trace.json)、[端点组合备选](../../science/Q-GAP13-5_UH2_CONTINUOUS/endpoint_combination_alternatives.json)、[MAP](../../PROJECT_MAP.md)。接受477-482；修tw[1]/签名/选中表项/严格断言；W1写者规则词0/7 vs C0 7/7有界障碍；坐标装配实际fixed链；依赖/清除/费用闭合；不建候选预算/不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。

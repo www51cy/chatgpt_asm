@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-25 A · Q-GAP13-5 AUD-477—482链索引更正与端点组合备选/有界障碍（零转移）。** [裁决](decisions/A_UH2_AUD477_482_ENDPOINT_COMBINATION_ALTERNATIVES.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/ACTUAL_CAUSAL_CHAIN_AUDIT.md) · [因果链v2](science/Q-GAP13-5_UH2_CONTINUOUS/actual_causal_chain_trace.json) · [端点组合备选](science/Q-GAP13-5_UH2_CONTINUOUS/endpoint_combination_alternatives.json) · [MAP](PROJECT_MAP.md)。接受477-482；修tw[1]索引/槽校验、完整关系签名同址变化、选中表项字段(UB1场9/continuous场11)、严格schema/阶段断言(after==next before、ABSENT token、空age/gate/input)；单格非必要静态解码field9-only WRITE arg0/field12-only UNSUPPORTED/both WRITE arg1非干预。W1写者规则词上下文min/max对7归档结果与表字均0/7(C0 7/7)构成有界障碍；坐标装配实际fixed链旧[2,2,0,0] UNSUPPORTED→两格改[0,2,0,1] WRITE arg1→新offered(0,0)写[0,15]（不同坐标贡献非冲突表）；UH2正链改变字段均在激活真键/reads/cleared且选中表项对应，compare45/comp0或8；UB1独立schema。仅有限两拍/7表提交，不证共同Φ/递归/自然/单格必要；不建候选预算不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。
+
+
 **2026-12-25 A · Q-GAP13-5 AUD-471—476计数更正与实际两拍因果链追踪（零转移）。** [裁决](decisions/A_UH2_AUD471_476_CAUSAL_CHAIN_TRACE.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/ORDINARY_CONTENT_RELATION_STRUCTURE_AUDIT.md) · [关系结构v2](science/Q-GAP13-5_UH2_CONTINUOUS/ordinary_content_relation_structure.json) · [因果链结果](science/Q-GAP13-5_UH2_CONTINUOUS/actual_causal_chain_trace.json) · [MAP](PROJECT_MAP.md)。接受471-476；63词为opcode类支持非合法offered；204材料提交仅15相对pre_rel值变化(UB1 8/9、连续2/4、固定4/6、宽字符1/185)、189同值、98字段/92位置；2窗重叠均同值(field9 0→0/f12 1→1)；不称全改写/不推一般无未来效应。实际两拍链4条：fixed rule_chain call0改[0,9]2→0/[0,12]0→1→call1新offered(0,0)词窗含改格读改格写[0,15]0→2；continuous cond call0写[0,11]0→2→call1 delta触发且表窗含改格冲突[0,12]→2；UB1 update独立链写[0,10]1→2；no_table同值[0,11]0→0→下拍空delta无激活负控(仅即时)。多拍input_changes均0，宽字符单拍不混；仅两拍无第三拍下游，不证共同Φ/递归/自然；不建候选预算不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。
 
 

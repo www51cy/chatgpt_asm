@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-25 A · Q-GAP13-5 AUD-543—548下游身份/端点历史更正与精确端点依赖预览（零转移）。** [裁决](decisions/A_UH2_AUD543_548_ENDPOINT_DEPENDENCY_PREVIEW.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/DOWNSTREAM_PRODUCT_AUDIT.md) · [下游审计v2](science/Q-GAP13-5_UH2_CONTINUOUS/downstream_product_consumption_audit.json) · [MAP](PROJECT_MAP.md)。接受543-548；计数24/24一致19调用分离；fixed accepted actor0 addr0读(0,12)=1指令arg写15=2、actor2 addr48读目标重写1、三accepted、清9/12、端点字段12 base/history均1；字段改endpoint_base_history_difference(INPUT/AGE/GATE可改变差异)；端点词连续[2,1,2,2]/fixed窗4[2,1,2,0] op7不支持；普查按创建记录跟踪含accepted/activation/delta/offered，范围四归档候选。精确端点prepare-only预览：连续端点delta[0,12]三offered依赖C0三合格冲突表[2,1,2,2]结果2提交[0,12]=2/[0,11]=2均同值changed=[]清[0,12]compare45/comp8/40717；fixed端点delta[0,15]仅actor0合格写[0,15]=2同值changed=[]清[0,15]compare45/comp0/40709。产品有依赖但仅同值/自记账无生产性新内容/关系；不自动延长链/不建候选预算/不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。
+
+
 **2026-12-25 A · Q-GAP13-5 AUD-537—542内容控制口径更正与下游产品消费审计（零转移）。** [裁决](decisions/A_UH2_AUD537_542_DOWNSTREAM_PRODUCT_CONSUMPTION.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/NATIVE_CONTENT_CONTEXT_AUDIT.md) · [内容控制v2](science/Q-GAP13-5_UH2_CONTINUOUS/native_content_formed_context_control.json) · [下游消费审计](science/Q-GAP13-5_UH2_CONTINUOUS/downstream_product_consumption_audit.json) · [MAP](PROJECT_MAP.md)。接受537-542；补fixed链断言(after==before/写9=0,12=1/词变/三激活/无冲突/写15=2/charged40709)、连续负控(改变C.R0非孤立表值干预)、条件查表边界(非整转移干预，值0负控确认无激活，值1无执行)。下游审计：fixed call0创建[0,12]=1在call1被offered读/同值写/delta消费并保持值1，同时创建[0,15]=2；连续最终[0,12]=2与fixed最终[0,15]=2无后续调用无消费；其他出现属独立种子/候选不拼接；两最终base_after2≠history_after0若下一拍会成为delta但无归档下一拍/native prepare；缺失同种子第三拍对产品键有效读取且激活/提交依赖新值。值变化≠功能贡献/递归/共同Φ/自然；不建候选预算不改冻结旧入口证据；MAP无节点边变化，9b/10未通过。
 
 

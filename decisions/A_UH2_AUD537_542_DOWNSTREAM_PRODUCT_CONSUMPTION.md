@@ -28,3 +28,10 @@
 
 - 接受AUD-537—542；完成内容控制口径更正与下游产品消费/保持审计；不重复两拍分析、不自动延长链、不建UH-3/新候选源码、不申请或消耗预算、不重跑、不改冻结/旧入口/GRANT/旧证据；GAP-13/U10/共同Φ OPEN；MAP无节点边变化，9b/10未通过。
 - 下一步（零转移）：可围绕fixed `[0,12]=1`消费与最终产品缺失依赖给出更精确功能贡献/保持条件或具体有界障碍；任何实际候选/实验须新预注册+独立D准入+用户明确授权。
+
+
+## 更正（AUD-543—548，2026-12-25）
+
+- 下游身份按创建记录跟踪、消费含accepted/activation/delta/offered；范围四归档候选臂；fixed accepted actor0 addr0读(0,12)=1指令arg写15=2、actor2 addr48读目标重写1、三accepted、清9/12、端点字段12 base/history均1。
+- 字段改endpoint_base_history_difference；INPUT/AGE/GATE可改变差异；端点词连续[2,1,2,2]/fixed窗4[2,1,2,0] op7不支持。
+- 精确端点prepare-only预览：连续/fixed产品进入delta与依赖但C0只同值写changed_writes=[]；详见 [AUD-543—548](A_UH2_AUD543_548_ENDPOINT_DEPENDENCY_PREVIEW.md)。

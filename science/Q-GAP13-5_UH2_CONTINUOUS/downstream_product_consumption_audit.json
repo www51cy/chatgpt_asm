@@ -10,16 +10,826 @@
   "Cross-event/cross-run/cross-candidate occurrences are not concatenated into one natural trajectory.",
   "No new budget/replay/frozen change; GAP13/U10/common Phi OPEN; 9b/10 not passed."
  ],
+ "endpoint_native_dependency_previews": [
+  {
+   "active": [
+    0,
+    1,
+    2
+   ],
+   "archive": "uh2_continuous8",
+   "delta_keys": [
+    [
+     0,
+     12
+    ]
+   ],
+   "endpoint_base_history_difference": true,
+   "endpoint_base_value": 2,
+   "endpoint_history_value": 0,
+   "endpoint_words_first16": [
+    {
+     "arg": 8,
+     "kind": "UNSUPPORTED",
+     "op": 7,
+     "window_relative_start": 0,
+     "word": [
+      2,
+      1,
+      2,
+      2
+     ]
+    },
+    {
+     "arg": 0,
+     "kind": "UNSUPPORTED",
+     "op": 7,
+     "window_relative_start": 4,
+     "word": [
+      2,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "arg": 0,
+     "kind": "UNSUPPORTED",
+     "op": 7,
+     "window_relative_start": 8,
+     "word": [
+      2,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "arg": 0,
+     "kind": "UNSUPPORTED",
+     "op": 7,
+     "window_relative_start": 12,
+     "word": [
+      2,
+      1,
+      0,
+      0
+     ]
+    }
+   ],
+   "event": "S_endogenous_cond_chain",
+   "note": "Zero-transition prepare-only preview of exact archived endpoint; not an executed third call. Product appears in delta and offered dependencies, but preview commits only same-value writes/no new value change; target bookkeeping/self-rewrite is distinguished from productive new content.",
+   "offered_count": 3,
+   "offered_relations": [
+    {
+     "actor": 0,
+     "address": 48,
+     "reads": [
+      [
+       [
+        0,
+        1
+       ],
+       2
+      ],
+      [
+       [
+        0,
+        2
+       ],
+       3
+      ],
+      [
+       [
+        0,
+        4
+       ],
+       1
+      ],
+      [
+       [
+        0,
+        12
+       ],
+       2
+      ],
+      [
+       [
+        0,
+        57
+       ],
+       0
+      ],
+      [
+       [
+        0,
+        58
+       ],
+       2
+      ],
+      [
+       [
+        0,
+        59
+       ],
+       0
+      ],
+      [
+       [
+        0,
+        60
+       ],
+       1
+      ]
+     ],
+     "writes": [
+      [
+       [
+        0,
+        12
+       ],
+       1
+      ]
+     ]
+    },
+    {
+     "actor": 1,
+     "address": 48,
+     "reads": [
+      [
+       [
+        0,
+        0
+       ],
+       1
+      ],
+      [
+       [
+        0,
+        1
+       ],
+       2
+      ],
+      [
+       [
+        0,
+        12
+       ],
+       2
+      ],
+      [
+       [
+        1,
+        1
+       ],
+       2
+      ],
+      [
+       [
+        1,
+        2
+       ],
+       3
+      ],
+      [
+       [
+        1,
+        4
+       ],
+       2
+      ],
+      [
+       [
+        1,
+        7
+       ],
+       513
+      ],
+      [
+       [
+        1,
+        57
+       ],
+       0
+      ],
+      [
+       [
+        1,
+        58
+       ],
+       2
+      ],
+      [
+       [
+        1,
+        59
+       ],
+       0
+      ],
+      [
+       [
+        1,
+        60
+       ],
+       2
+      ]
+     ],
+     "writes": [
+      [
+       [
+        0,
+        12
+       ],
+       2
+      ]
+     ]
+    },
+    {
+     "actor": 2,
+     "address": 48,
+     "reads": [
+      [
+       [
+        0,
+        0
+       ],
+       1
+      ],
+      [
+       [
+        0,
+        1
+       ],
+       2
+      ],
+      [
+       [
+        0,
+        11
+       ],
+       2
+      ],
+      [
+       [
+        2,
+        1
+       ],
+       2
+      ],
+      [
+       [
+        2,
+        2
+       ],
+       2
+      ],
+      [
+       [
+        2,
+        4
+       ],
+       2
+      ],
+      [
+       [
+        2,
+        7
+       ],
+       513
+      ],
+      [
+       [
+        2,
+        57
+       ],
+       0
+      ],
+      [
+       [
+        2,
+        58
+       ],
+       2
+      ],
+      [
+       [
+        2,
+        59
+       ],
+       0
+      ],
+      [
+       [
+        2,
+        60
+       ],
+       2
+      ]
+     ],
+     "writes": [
+      [
+       [
+        0,
+        11
+       ],
+       2
+      ]
+     ]
+    }
+   ],
+   "prepare_only": true,
+   "primitive_C0_preview": {
+    "changed_writes_relative_to_endpoint": [],
+    "charged_cost": 40717,
+    "cleared": [
+     [
+      0,
+      12
+     ]
+    ],
+    "committed_writes": [
+     {
+      "field": [
+       0,
+       11
+      ],
+      "value": 2
+     },
+     {
+      "field": [
+       0,
+       12
+      ],
+      "value": 2
+     }
+    ],
+    "compare_cost": 45,
+    "composed_conflicts": [
+     {
+      "field": [
+       0,
+       12
+      ],
+      "result": 2,
+      "table_index": 2,
+      "table_window": [
+       0,
+       0
+      ],
+      "table_word": [
+       2,
+       1,
+       2,
+       2
+      ],
+      "values": [
+       1,
+       2
+      ]
+     }
+    ],
+    "composition_cost": 8,
+    "eligible_count": 3
+   },
+   "product": [
+    0,
+    12
+   ],
+   "product_in_delta": true
+  },
+  {
+   "active": [
+    0,
+    1,
+    2
+   ],
+   "archive": "uh2_fixed8",
+   "delta_keys": [
+    [
+     0,
+     15
+    ]
+   ],
+   "endpoint_base_history_difference": true,
+   "endpoint_base_value": 2,
+   "endpoint_history_value": 0,
+   "endpoint_words_first16": [
+    {
+     "arg": 1,
+     "kind": "WRITE",
+     "op": 2,
+     "window_relative_start": 0,
+     "word": [
+      0,
+      2,
+      0,
+      1
+     ]
+    },
+    {
+     "arg": 6,
+     "kind": "UNSUPPORTED",
+     "op": 7,
+     "window_relative_start": 4,
+     "word": [
+      2,
+      1,
+      2,
+      0
+     ]
+    },
+    {
+     "arg": 0,
+     "kind": "UNSUPPORTED",
+     "op": 7,
+     "window_relative_start": 8,
+     "word": [
+      2,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "arg": 0,
+     "kind": "UNSUPPORTED",
+     "op": 7,
+     "window_relative_start": 12,
+     "word": [
+      2,
+      1,
+      0,
+      0
+     ]
+    }
+   ],
+   "event": "S_uh2_rule_chain",
+   "note": "Zero-transition prepare-only preview of exact archived endpoint; not an executed third call. Product appears in delta and offered dependencies, but preview commits only same-value writes/no new value change; target bookkeeping/self-rewrite is distinguished from productive new content.",
+   "offered_count": 3,
+   "offered_relations": [
+    {
+     "actor": 0,
+     "address": 0,
+     "reads": [
+      [
+       [
+        0,
+        1
+       ],
+       2
+      ],
+      [
+       [
+        0,
+        2
+       ],
+       6
+      ],
+      [
+       [
+        0,
+        4
+       ],
+       2
+      ],
+      [
+       [
+        0,
+        9
+       ],
+       0
+      ],
+      [
+       [
+        0,
+        10
+       ],
+       2
+      ],
+      [
+       [
+        0,
+        11
+       ],
+       0
+      ],
+      [
+       [
+        0,
+        12
+       ],
+       1
+      ],
+      [
+       [
+        0,
+        15
+       ],
+       2
+      ]
+     ],
+     "writes": [
+      [
+       [
+        0,
+        15
+       ],
+       2
+      ]
+     ]
+    },
+    {
+     "actor": 1,
+     "address": 48,
+     "reads": [
+      [
+       [
+        0,
+        0
+       ],
+       1
+      ],
+      [
+       [
+        0,
+        1
+       ],
+       2
+      ],
+      [
+       [
+        0,
+        9
+       ],
+       0
+      ],
+      [
+       [
+        1,
+        1
+       ],
+       2
+      ],
+      [
+       [
+        1,
+        2
+       ],
+       0
+      ],
+      [
+       [
+        1,
+        4
+       ],
+       0
+      ],
+      [
+       [
+        1,
+        7
+       ],
+       513
+      ],
+      [
+       [
+        1,
+        57
+       ],
+       0
+      ],
+      [
+       [
+        1,
+        58
+       ],
+       2
+      ],
+      [
+       [
+        1,
+        59
+       ],
+       0
+      ],
+      [
+       [
+        1,
+        60
+       ],
+       2
+      ]
+     ],
+     "writes": [
+      [
+       [
+        0,
+        9
+       ],
+       0
+      ]
+     ]
+    },
+    {
+     "actor": 2,
+     "address": 48,
+     "reads": [
+      [
+       [
+        0,
+        0
+       ],
+       1
+      ],
+      [
+       [
+        0,
+        1
+       ],
+       2
+      ],
+      [
+       [
+        0,
+        12
+       ],
+       1
+      ],
+      [
+       [
+        2,
+        1
+       ],
+       2
+      ],
+      [
+       [
+        2,
+        2
+       ],
+       3
+      ],
+      [
+       [
+        2,
+        4
+       ],
+       1
+      ],
+      [
+       [
+        2,
+        7
+       ],
+       513
+      ],
+      [
+       [
+        2,
+        57
+       ],
+       0
+      ],
+      [
+       [
+        2,
+        58
+       ],
+       2
+      ],
+      [
+       [
+        2,
+        59
+       ],
+       0
+      ],
+      [
+       [
+        2,
+        60
+       ],
+       2
+      ]
+     ],
+     "writes": [
+      [
+       [
+        0,
+        12
+       ],
+       1
+      ]
+     ]
+    }
+   ],
+   "prepare_only": true,
+   "primitive_C0_preview": {
+    "changed_writes_relative_to_endpoint": [],
+    "charged_cost": 40709,
+    "cleared": [
+     [
+      0,
+      15
+     ]
+    ],
+    "committed_writes": [
+     {
+      "field": [
+       0,
+       15
+      ],
+      "value": 2
+     }
+    ],
+    "compare_cost": 45,
+    "composed_conflicts": [],
+    "composition_cost": 0,
+    "eligible_count": 1
+   },
+   "product": [
+    0,
+    15
+   ],
+   "product_in_delta": true
+  }
+ ],
  "findings": [
   "Actual downstream consumption exists for the fixed-chain call0-created [0,12]=1: in uh2_fixed8 S_uh2_rule_chain call1 it is read by offered relations, written same-value, and appears as a delta key; call1 also creates [0,15]=2. This is actual consumption/preservation of [0,12]=1 within the fixed trajectory, not consumption of the continuous-chain [0,12]=2.",
   "Final products [0,12]=2 (uh2_continuous8 S_endogenous_cond_chain call1) and [0,15]=2 (uh2_fixed8 S_uh2_rule_chain call1) have no subsequent call in their trajectories; no downstream consumption of these final values is archived.",
   "Other occurrences of [0,12]/[0,15] across archives belong to separate events/seeds or candidate laws (e.g., UB1 S_unified_content_rule writes [0,15]=2) and are not concatenated into one natural trajectory.",
-  "For both final creation calls, base_after product value differs from history_after value, so a hypothetical next call would see the product as a history delta key; however no next call is archived and no native prepare/derive for it exists.",
-  "Fixed-chain [0,12]=1 consumption is actual read/write/delta participation; single-cell functional necessity is not proved (field9 alone enables WRITE arg0, both changed cells give arg1). Value change alone is not functional contribution; no recursive accumulation, common Phi or natural formation is proved."
+  "For both final creation calls, endpoint base/history differ (base2 vs history0); physical INPUT/AGE/GATE precede next pre_rel and may erase or change this difference, so no guarantee of next delta or activation. Zero-transition prepare-only preview of exact endpoints shows product in delta and offered dependencies, but primitive C0 preview commits only same-value writes/no new value change; target bookkeeping/self-rewrite is distinguished from productive new content.",
+  "Fixed-chain [0,12]=1 consumption is actual accepted read/write/delta participation: actor0 addr0 reads (0,12)=1 as instruction arg and writes (0,15)=2; actor2 addr48 reads same target and rewrites1; all three accepted, cleared (0,9),(0,12), endpoint base/history both1 for field12. Target read is not necessarily productive; single-cell functional necessity is not proved (field9 alone enables WRITE arg0, both changed cells give arg1). Value change alone is not functional contribution; no recursive accumulation, common Phi or natural formation is proved."
  ],
+ "fixed_accepted_consumption_detail": {
+  "accepted": [
+   {
+    "actor": 0,
+    "address": 0,
+    "kind": "WRITE",
+    "reads_product_0_12": [
+     1
+    ],
+    "writes": [
+     [
+      [
+       0,
+       15
+      ],
+      2
+     ]
+    ]
+   },
+   {
+    "actor": 1,
+    "address": 48,
+    "kind": "WRITE",
+    "reads_product_0_12": [],
+    "writes": [
+     [
+      [
+       0,
+       9
+      ],
+      0
+     ]
+    ]
+   },
+   {
+    "actor": 2,
+    "address": 48,
+    "kind": "WRITE",
+    "reads_product_0_12": [
+     1
+    ],
+    "writes": [
+     [
+      [
+       0,
+       12
+      ],
+      1
+     ]
+    ]
+   }
+  ],
+  "cleared": [
+   [
+    0,
+    9
+   ],
+   [
+    0,
+    12
+   ]
+  ],
+  "endpoint_field12_base": 1,
+  "endpoint_field12_history": 1
+ },
  "missing_dependency": {
-  "discriminating_construction_if_later_authorized": "Preregister a third-call extension in the same seed with native prepare/derive, explicit product-key dependency and negative control; not authorized here and not automatically executed.",
-  "statement": "A third call in the same seed/trajectory whose native offered relations have effective reads including the product key/window and whose activation/commit depends on the new product value is absent from existing archives."
+  "discriminating_construction_if_later_authorized": "A third-call extension in the same seed with native prepare/derive, explicit product-key dependency and negative control is one possible test, not a universal criterion; not authorized here and not automatically executed.",
+  "scope": "Four archives candidate arms only, not all project evidence; census tracks coordinates and accepted/activation/delta participation, not general identity/reuse detector.",
+  "statement": "Actual archived downstream consumption exists for fixed call0-created [0,12]=1; final products [0,12]=2 and [0,15]=2 have no executed subsequent call. Exact-endpoint prepare-only preview shows product dependency but only same-value/self-rewrite commits, no productive new content change."
  },
  "occurrences": [
   {
@@ -585,26 +1395,28 @@
   {
    "archive": "uh2_continuous8",
    "base_after_value": 2,
+   "endpoint_base_history_difference": true,
    "event": "S_endogenous_cond_chain",
    "history_after_value": 0,
+   "note": "Physical INPUT/AGE/GATE precede next pre_rel and may erase or change this difference; no guarantee of next delta or activation.",
    "product": [
     0,
     12
    ],
-   "subsequent_call_archived": false,
-   "would_be_next_delta_if_next_call": true
+   "subsequent_call_archived": false
   },
   {
    "archive": "uh2_fixed8",
    "base_after_value": 2,
+   "endpoint_base_history_difference": true,
    "event": "S_uh2_rule_chain",
    "history_after_value": 0,
+   "note": "Physical INPUT/AGE/GATE precede next pre_rel and may erase or change this difference; no guarantee of next delta or activation.",
    "product": [
     0,
     15
    ],
-   "subsequent_call_archived": false,
-   "would_be_next_delta_if_next_call": true
+   "subsequent_call_archived": false
   }
  ],
  "products": [
@@ -617,7 +1429,7 @@
    15
   ]
  ],
- "schema": "u1r-uh2-downstream-product-consumption-audit-v1",
+ "schema": "u1r-uh2-downstream-product-consumption-audit-v2-aud543-547",
  "sources": {
   "ub1_16": {
    "path": "artifacts/U1_R_UNIFIED/unified_basis_v1/validation_16_result.json",
@@ -640,12 +1452,15 @@
   {
    "archive": "uh2_fixed8",
    "consumed": [
+    "accepted_read",
+    "accepted_write",
+    "activation_key",
+    "delta",
     "offered_read",
-    "offered_read",
-    "offered_write",
-    "delta"
+    "offered_write"
    ],
    "created_call": 0,
+   "created_value": 1,
    "event": "S_uh2_rule_chain",
    "later_call": 1,
    "product": [

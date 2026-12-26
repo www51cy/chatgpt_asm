@@ -8433,9 +8433,12 @@ def main():
                 "realized_writers": realized_any,
                 "new_map_realized_changed_material": realized_new,
                 "preserved_old_function_participating": preserved,
-                "new_productive_formation": productive_changed,
+                "any_changed_material_output": productive_changed,
+                "new_map_present_in_transition": bool(new_keys),
+                "new_productive_formation": bool(productive_changed and new_keys),
                 "matching_new_writer_present": bool(realized_new),
-                "joint_preservation_productive_formation": bool(preserved and productive_changed),
+                "joint_preservation_productive_formation": bool(preserved and new_keys and productive_changed),
+                "narrow_coexistence_preserved_and_changed": bool(preserved and productive_changed),
                 "narrow_coexistence_predicate_independent_of_writer_match": True,
                 "same_value_only_preserved_participation": bool(preserved and not changed),
                 "further_changed_development": bool(changed and realized_any),
@@ -8544,17 +8547,23 @@ def main():
             preserved = p0 & p1
             changed = e["steps"][1]["changed_material_writes"]
             realized = []
+            changed_with_writers = []
             for cw in changed:
                 t = tuple(cw["field"]); v = int(cw["value"])
+                all_writers = [r for r in e["steps"][1]["participants"]
+                               if any(tuple(map(int, w[0])) == t for w in r["writes"])]
                 for r in e["steps"][1]["participants"]:
                     if any(tuple(map(int, w[0])) == t and int(w[1]) == v for w in r["writes"]):
                         realized.append({"target": list(t), "value": v,
                                          "actor": r["actor"], "address": r["address"],
                                          "is_new_vs_step0": r["functional_map_key"] not in p0})
+                changed_with_writers.append({"target": list(t), "value": v,
+                                             "all_target_writer_count": len(all_writers)})
             return {
                 "step0_participants": len(p0), "step1_participants": len(p1),
                 "old_preserved_count": len(preserved),
                 "changed_material": changed,
+                "changed_with_writer_counts": changed_with_writers,
                 "matching_writers": realized,
                 "productive_coexistence_with_old_available_narrow": bool(preserved and changed),
                 "writer_match_not_used_for_coexistence": True,
@@ -8601,7 +8610,10 @@ def main():
                  "offers": [[list(map(int, w[0])), int(w[1])] for w in as_list(r.get("writes"))]}
                 for r in th_participants],
             "matching_writers_for_realized_value": th_matching,
-            "zero_matching_writers_actual_changed_output": len(th_matching) == 0,
+            "zero_matching_writers_actual_changed_output": bool(
+                len(th_matching) == 0 and th_changed_field10 is not None
+                and int(th_pre[0][10]) != int(th_changed_field10[2])
+                and any(int(e["result"]) == int(th_changed_field10[2]) for e in th_table)),
             "raw_scene_preservation_not_claimed": True,
         }
         eval_table = {
@@ -8658,7 +8670,7 @@ def main():
                 "fixed8_joint_productive_narrow_coexistence": fx["productive_coexistence_with_old_available_narrow"],
                 "continuous_joint_productive_narrow_coexistence_table_joint": bool(
                     co["productive_coexistence_with_old_available_narrow"]
-                    and len(co["matching_writers"]) >= 0),
+                    and any(x["all_target_writer_count"] > 1 for x in co["changed_with_writer_counts"])),
                 "Ming_joint_productive_transient_narrow_coexistence": mi["productive_coexistence_with_old_available_narrow"],
                 "CONS1_history_activation_without_changed_output": bool(
                     eval_table["CONS1_step0_to_step1"]["history_activation_product_key_cleared"]
@@ -8746,18 +8758,10 @@ def main():
                 "remaining_delta_no_stage2_reader": b2["checks"]["remaining_delta_after_step2_no_reader_in_stage2_derived_maps"],
                 "no_global_stop_claimed": True,
             },
-            "bounded_stricter_new_to_further_obstruction": {
-                "property": "a new basic map itself uniquely causes later changed productive output while all old functional maps are retained",
-                "instances_tested": {
-                    "BASE2": "old actor2 causal for restored next field15; new child15 removal does not affect next; new map replaced",
-                    "BASE1": "new addr0/addr12 child15 outputs redundant; addr36 unique parent15 but old maps not exactly preserved; no next unique loss pattern",
-                    "CONS1": "new field10 removal loses old next participation/delta but old outputs same-value, no changed material",
-                    "COM3": "new field9 removal loses old restoration change but within existing periodic cycle and external ZERO0 seed",
-                },
-                "obstruction_within_tested_assets": True,
-                "not_structural_or_universal": True,
-                "no_new_coordinate_variant_search": True,
-                "no_forced_reader_loop_birth": True,
+            "strict_new_to_further_obstruction_claim_retracted": {
+                "retracted": True,
+                "reason": "four named assets (BASE2/BASE1/CONS1/COM3) do not prove obstruction; COM3 cycle/external seed exclusion is not part of stated property; redundancy may still contribute; literal obstruction flag removed; no exhaustive domain proof",
+                "no_obstruction_claim": True,
             },
             "boundaries": [
                 "BASE2 constructed pure relation-stage from archived bases; researcher recombination not native/endogenous",
@@ -8766,11 +8770,323 @@ def main():
                 "92 is research object not fixed design target; no PDC2 created",
             ],
         }
+        # AUD-880 enumerate all 8 subsets of BASE2 three disjoint offers (new0 bit1, old1 bit2, old2 bit4)
+        f0c = as_list(fixed["events"]["S_uh2_rule_chain"]["candidate"])[0]
+        Xb2_l = [list(map(int, r)) for r in f0c["pre_rel"]]
+        for i, v in enumerate((0, 2, 0, 2)):
+            Xb2_l[0][M + i] = v
+        Xb2_l[0][7] = 517
+        Xb2 = tuple(tuple(r) for r in Xb2_l)
+        Hb2 = tuple(tuple(int(x) for x in r) for r in f0c["history_before"])
+        tb2 = int(f0c["tick"]); tokb2 = int(f0c["token"]); profb2 = f0c.get("profile", "unified")
+        m0b2 = relation_stage_model(Xb2, Hb2, tb2, tokb2, profb2, "base2_subset_base")
+        offers = list(m0b2["_eligible_relations"])
+        by_key = {(int(r["actor"]), int(r["address"])): r for r in offers}
+        assert set(by_key) == {(0, 0), (1, 48), (2, 48)}
+        bit_offer = {1: by_key[(0, 0)], 2: by_key[(1, 48)], 4: by_key[(2, 48)]}
+        delta_b2 = {(j, k): (int(Hb2[j][k]), int(Xb2[j][k])) for j in range(C)
+                    for k in range(BORN + 1) if int(Hb2[j][k]) != int(Xb2[j][k])}
+
+        def b2_subset(mask):
+            sub = [bit_offer[b] for b in (1, 2, 4) if mask & b]
+            prep = prepare_native(Xb2, sub)
+            raw = (int(m0b2["base_cost"]) + int(m0b2["history_fixed_cost"])
+                   + int(m0b2["latent_retention_cost"]) + int(m0b2["compare_cost"]))
+            req = raw + int(prep["composition_cost"])
+            status = "COMMIT"
+            if req > GRANT:
+                status = "CREDIT_REJECT"
+                union = {}
+                rows = Xb2
+            else:
+                union = commit_native(prep)
+                rows = st.patch(Xb2, union)
+                if not st.legal(rows, tb2):
+                    status = "Q_REJECT"; rows = Xb2; union = {}
+            cleared = set()
+            if status == "COMMIT":
+                for r in prep["participating"]:
+                    cleared |= eff(r) & set(delta_b2)
+            hnew, ret = clr._latent_history(Hb2, Xb2, delta_b2, frozenset(cleared))
+            changed = []
+            if status == "COMMIT":
+                for k, v in sorted(union.items()):
+                    pre = int(Xb2[k[0]][k[1]])
+                    if pre != int(v):
+                        changed.append({"field": [int(k[0]), int(k[1])], "pre": pre, "value": int(v)})
+            child15 = any(list(map(int, w["field"])) == [2, 15] and int(w["value"]) == 2 for w in changed)
+            field12 = any(list(map(int, w["field"])) == [0, 12] and int(w["pre"]) == 2 and int(w["value"]) == 1 for w in changed)
+            post_word = [int(rows[0][M + i]) for i in range(4)]
+            next_parent15 = False
+            next_status = None
+            next_participants = []
+            if status == "COMMIT":
+                mn = relation_stage_model(rows, hnew, tb2 + 1, tokb2, profb2, "base2_subset_next_%d" % mask)
+                next_status = mn["status"]
+                next_parent15 = any(list(map(int, w["field"])) == [0, 15]
+                                    and int(w["pre"]) == 0 and int(w["value"]) == 2
+                                    for w in mn["changed_writes"])
+                next_participants = [[int(a), int(ad)] for a, ad in mn["eligible_actor_address"]]
+            return {
+                "mask": mask, "bits": {str(b): bool(mask & b) for b in (1, 2, 4)},
+                "subset_status": status, "requested_cost": req,
+                "composition_cost": int(prep["composition_cost"]),
+                "changed_writes": changed,
+                "child15_2_changed": child15,
+                "parent12_2_to_1_changed": field12,
+                "post_actor0_word_fields9_12": post_word,
+                "restored_0201": post_word == [0, 2, 0, 1],
+                "next_status": next_status,
+                "next_parent15_changed_0_to_2": next_parent15,
+                "next_participants": next_participants,
+                "cleared_keys": sorted([[int(k[0]), int(k[1])] for k in cleared]),
+            }
+
+        subset8 = [b2_subset(mask) for mask in range(8)]
+        def b2_check(fn):
+            return bool(all(fn(r) for r in subset8))
+        bit1_only_child = b2_check(lambda r: r["child15_2_changed"] == bool(r["mask"] & 1))
+        bit4_only_word = b2_check(lambda r: r["restored_0201"] == bool(r["mask"] & 4))
+        bit4_only_next = b2_check(lambda r: r["next_parent15_changed_0_to_2"] == bool(r["mask"] & 4))
+        no_bit1_effect_on_next = all(
+            a["next_parent15_changed_0_to_2"] == b["next_parent15_changed_0_to_2"]
+            for a in subset8 for b in subset8
+            if (a["mask"] & 1) and (a["mask"] & 4) == (b["mask"] & 4) and (b["mask"] & 1) == 0)
+        no_bit4_effect_on_child = all(
+            a["child15_2_changed"] == b["child15_2_changed"]
+            for a in subset8 for b in subset8
+            if (a["mask"] & 4) and (a["mask"] & 1) == (b["mask"] & 1) and (b["mask"] & 4) == 0)
+        construction["eight_subset_material_activation_algebra"] = {
+            "offers": {"bit1": "new actor0 addr0 child15 WRITE", "bit2": "old actor1 addr48 field9=0 WRITE",
+                       "bit4": "old actor2 addr48 field12=1 WRITE"},
+            "rows": subset8,
+            "checks": {
+                "child15_changed_iff_bit1": bit1_only_child,
+                "post_word_restored_0201_iff_bit4": bit4_only_word,
+                "next_parent15_production_iff_bit4": bit4_only_next,
+                "bit1_no_effect_on_next_parent15": no_bit1_effect_on_next,
+                "bit4_no_effect_on_child15": no_bit4_effect_on_child,
+                "independent_bit_control_no_joint_dependence": bool(
+                    bit1_only_child and bit4_only_word and bit4_only_next
+                    and no_bit1_effect_on_next and no_bit4_effect_on_child),
+                "old2_sufficient_in_fixed_context_not_general_necessity": True,
+                "conditional_material_activation_algebra_not_full_native_Q_credit_replay": True,
+            },
+        }
         return construction
 
     basic_combination_causal_result = basic_combination_causal_retention()
     requirement_witness["basic_combination_causal_retention"] = basic_combination_causal_result
     unified_org_model["basic_combination_causal_retention"] = basic_combination_causal_result
+
+    # --- AUD-881: COMB-1 explicit exhaustive local combination law over whole-network states.
+    def combination_law_exhaustive():
+        def fmap_key_rel_dict(r):
+            return digest_obj({"actor": int(r["actor"]), "address": int(r["address"]),
+                               "kind": r["kind"], "word": [int(x) for x in r["word"]],
+                               "writes": [[list(map(int, w[0])), int(w[1])] for w in r["writes"]]})
+        def fmap_key_obj(r):
+            return digest_obj({"actor": int(r.actor), "address": int(r.address),
+                               "kind": r.kind, "word": [int(x) for x in r.word],
+                               "writes": [[list(map(int, k)), int(v)] for k, v in r.writes]})
+        def fresh_keys_after(Xp, tickp):
+            active = tuple(j for j in range(C) if Xp[j][S] in (2, 3))
+            occ = tuple(j for j in range(C) if Xp[j][S])
+            out = set()
+            for j in active:
+                for addr in range(0, 92, 4):
+                    r = relmod.derive(Xp, j, addr, tickp, occ, active)
+                    if r is not None and r.writes:
+                        out.add(fmap_key_obj(r))
+            return out
+
+        # Build whole-network state list (archived 8 first-call states + constructed network states)
+        states = []
+        for an, arch in (("fixed8", fixed), ("continuous8", cont), ("widechar6", wide)):
+            for en, ev in arch.get("events", {}).items():
+                calls = as_list(ev.get("candidate"))
+                if not calls or not isinstance(calls[0], dict) or "pre_rel" not in calls[0]:
+                    continue
+                c = calls[0]
+                states.append({"label": "%s/%s" % (an, en),
+                               "X": tuple(tuple(int(x) for x in r) for r in c["pre_rel"]),
+                               "H": tuple(tuple(int(x) for x in r) for r in c["history_before"]),
+                               "tick": int(c.get("tick", 0)), "token": int(c.get("token", 1114112)),
+                               "profile": c.get("profile", "unified")})
+        # BASE1 state
+        ming_c = as_list(wide["events"]["S_wide_unicode_ming"]["candidate"])[0]
+        mm0 = relation_stage_model(ming_c["pre_rel"], ming_c["history_before"], int(ming_c["tick"]),
+                                   int(ming_c["token"]), ming_c.get("profile", "unified"), "comb_b1_m0")
+        xb1 = [list(r) for r in mm0["_rows_out"]]
+        for i, v in enumerate((0, 2, 0, 2)):
+            xb1[0][M + i] = v
+        xb1[0][2] = 6; xb1[0][4] = 2
+        states.append({"label": "BASE1_constructed", "X": tuple(tuple(r) for r in xb1),
+                       "H": mm0["_history_after"], "tick": int(ming_c["tick"]) + 1,
+                       "token": int(ming_c["token"]), "profile": ming_c.get("profile", "unified")})
+        # BASE2 state
+        f0c = as_list(fixed["events"]["S_uh2_rule_chain"]["candidate"])[0]
+        xb2 = [list(map(int, r)) for r in f0c["pre_rel"]]
+        for i, v in enumerate((0, 2, 0, 2)):
+            xb2[0][M + i] = v
+        xb2[0][7] = 517
+        states.append({"label": "BASE2_constructed_livechild", "X": tuple(tuple(r) for r in xb2),
+                       "H": tuple(tuple(int(x) for x in r) for r in f0c["history_before"]),
+                       "tick": int(f0c["tick"]), "token": int(f0c["token"]),
+                       "profile": f0c.get("profile", "unified")})
+        # CONS1 state
+        f1c = as_list(fixed["events"]["S_uh2_rule_chain"]["candidate"])[1]
+        xc1 = [list(map(int, r)) for r in f1c["pre_rel"]]
+        xc1[0][2] = 1; xc1[0][4] = 0
+        states.append({"label": "CONS1_constructed", "X": tuple(tuple(r) for r in xc1),
+                       "H": tuple(tuple(int(x) for x in r) for r in f1c["history_before"]),
+                       "tick": int(f1c["tick"]), "token": int(f1c["token"]),
+                       "profile": f1c.get("profile", "unified")})
+        # COM3 step1 and step2 constructed states
+        com3_rows = [list(r) for r in f0_stage["_rows_out"]]
+        for i, v in enumerate((1, 0, 0, 2)):
+            com3_rows[0][13 + i] = v
+        Xc3 = tuple(tuple(r) for r in com3_rows)
+        Hc3 = f0_stage["_history_after"]
+        tc3 = int(f0["tick"]) + 1; tokc3 = int(f0["token"]); profc3 = f0["profile"]
+        mc3a = relation_stage_model(Xc3, Hc3, tc3, tokc3, profc3, "comb_com3_s1")
+        states.append({"label": "COM3_constructed_step1", "X": Xc3, "H": Hc3,
+                       "tick": tc3, "token": tokc3, "profile": profc3})
+        states.append({"label": "COM3_constructed_step2", "X": mc3a["_rows_out"],
+                       "H": mc3a["_history_after"], "tick": tc3 + 1, "token": tokc3, "profile": profc3})
+
+        def subset_outcome(X, H, tick, prof, base_m, sub_offers):
+            prep = prepare_native(X, sub_offers)
+            raw = (int(base_m["base_cost"]) + int(base_m["history_fixed_cost"])
+                   + int(base_m["latent_retention_cost"]) + int(base_m["compare_cost"]))
+            req = raw + int(prep["composition_cost"])
+            status = "COMMIT"
+            rows_out = X
+            union = {}
+            if req > GRANT:
+                status = "CREDIT_REJECT"
+            else:
+                union = commit_native(prep)
+                cand = st.patch(X, union)
+                if not st.legal(cand, tick):
+                    status = "Q_REJECT"
+                else:
+                    rows_out = cand
+            delta = {(j, k): (int(H[j][k]), int(X[j][k])) for j in range(C)
+                     for k in range(BORN + 1) if int(H[j][k]) != int(X[j][k])}
+            cleared = set()
+            if status == "COMMIT":
+                for r in prep["participating"]:
+                    cleared |= eff(r) & set(delta)
+            hnew, _ = clr._latent_history(H, X, delta, frozenset(cleared))
+            changed = []
+            if status == "COMMIT":
+                for k, v in sorted(union.items()):
+                    pre = int(X[k[0]][k[1]])
+                    if pre != int(v):
+                        changed.append({"field": [int(k[0]), int(k[1])], "pre": pre, "value": int(v)})
+            return {"status": status, "requested_cost": req,
+                    "participating_keys": [fmap_key_rel_dict(r) for r in prep["participating"]],
+                    "rows_out": rows_out, "history_after": hnew,
+                    "cleared_keys": sorted([[int(k[0]), int(k[1])] for k in cleared]),
+                    "changed_writes": changed,
+                    "blocked_keys": [[int(k[0]), int(k[1])] for k in prep["blocked_keys"]]}
+
+        per_state = []
+        global_counts = {
+            "states": 0, "states_with_offers": 0, "total_nonempty_offers": 0,
+            "total_subsets": 0, "valid_commit_subsets": 0,
+            "subsets_with_changed_material": 0, "subsets_with_old_retained": 0,
+            "subsets_joint_productive_coexistence": 0,
+            "states_with_joint_witness": 0, "states_with_local_obstruction": 0,
+            "table_result_differing_all_writers_targets": 0,
+        }
+        for sd in states:
+            global_counts["states"] += 1
+            m = relation_stage_model(sd["X"], sd["H"], sd["tick"], sd["token"], sd["profile"], "comb_base_" + sd["label"])
+            offers = list(m.get("_eligible_relations", [])) if m["status"] == "COMMIT" else []
+            rec = {
+                "state": sd["label"], "baseline_status": m["status"],
+                "offer_count": len(offers), "subsets": [], "minimal_joint_witness": None,
+                "local_obstruction_zero_joint_subsets": False,
+            }
+            if not offers:
+                rec["local_obstruction_zero_joint_subsets"] = True
+                rec["reason"] = "no eligible derived offers at state"
+                global_counts["states_with_local_obstruction"] += 1
+                per_state.append(rec)
+                continue
+            global_counts["states_with_offers"] += 1
+            global_counts["total_nonempty_offers"] += len(offers)
+            n = len(offers)
+            joint_witnesses = []
+            for mask in range(1, 1 << n):
+                sub = [offers[i] for i in range(n) if mask >> i & 1]
+                out = subset_outcome(sd["X"], sd["H"], sd["tick"], sd["profile"], m, sub)
+                global_counts["total_subsets"] += 1
+                rec_sub = {
+                    "mask": mask, "offer_indices": [i for i in range(n) if mask >> i & 1],
+                    "status": out["status"], "requested_cost": out["requested_cost"],
+                    "changed_material": [w for w in out["changed_writes"]
+                                         if M <= int(w["field"][1]) < BORN],
+                }
+                if out["status"] != "COMMIT":
+                    rec["subsets"].append(rec_sub)
+                    continue
+                global_counts["valid_commit_subsets"] += 1
+                fresh_after = fresh_keys_after(out["rows_out"], sd["tick"] + 1)
+                old_retained = sorted(k for k in set(out["participating_keys"]) if k in fresh_after)
+                changed_mat = rec_sub["changed_material"]
+                if changed_mat:
+                    global_counts["subsets_with_changed_material"] += 1
+                if old_retained:
+                    global_counts["subsets_with_old_retained"] += 1
+                # table differing all writers for a changed target
+                writer_vals_by_target = {}
+                for r in sub:
+                    for w in r["writes"]:
+                        writer_vals_by_target.setdefault(tuple(map(int, w[0])), set()).add(int(w[1]))
+                for cw in changed_mat:
+                    t = tuple(map(int, cw["field"])); v = int(cw["value"])
+                    if t in writer_vals_by_target and v not in writer_vals_by_target[t]:
+                        global_counts["table_result_differing_all_writers_targets"] += 1
+                        rec_sub["table_result_differs_all_writer_values"] = True
+                rec_sub["old_retained_keys"] = old_retained
+                rec_sub["joint_productive_coexistence"] = bool(old_retained and changed_mat)
+                if rec_sub["joint_productive_coexistence"]:
+                    global_counts["subsets_joint_productive_coexistence"] += 1
+                    joint_witnesses.append(rec_sub)
+                rec["subsets"].append(rec_sub)
+            if joint_witnesses:
+                joint_witnesses.sort(key=lambda x: (len(x["offer_indices"]), x["mask"]))
+                rec["minimal_joint_witness"] = joint_witnesses[0]
+                global_counts["states_with_joint_witness"] += 1
+            else:
+                rec["local_obstruction_zero_joint_subsets"] = True
+                global_counts["states_with_local_obstruction"] += 1
+            per_state.append(rec)
+        return {
+            "name": "COMB-1 explicit exhaustive local combination law over whole-network state/offer lattice",
+            "law": {
+                "local_combination_operator": "For any subset C of eligible offers derived from state S: coordinate union with single-writer values; material ternary same-key conflicts resolved by pre-relation aligned table word TABLE_INDEX[sorted(values)]; nonmaterial/nonternary conflicts block whole writer; history cleared = union Eff(participating)∩Delta; realized changed material target values determined after composition/Q legality.",
+                "local_joint_productive_coexistence": "Subset C exhibits joint productive coexistence iff a participating offer whose functional map key is freshly re-derived unchanged in successor state (old retained) coexists with nonempty realized committed changed material output. This predicate is independent of matching writer and table result may differ from every writer.",
+                "scoped_obstruction_theorem": "For a fixed state S with finite derived eligible offer set R(S), if exhaustive evaluation of all nonempty subsets C⊆R(S) yields zero joint productive coexistence subsets (respecting fixed composition/Q/resource checks), then no single-step combination of offers derived from S can realize joint old-retained + changed-material production under frozen law. Scope is this state/offer/single-step compiled domain only; not future reachability, new offers, new inputs, or native execution.",
+                "exhaustiveness": "All nonempty subsets of R(S) enumerated; finite lattice complete for fixed S/R(S).",
+            },
+            "counts": global_counts,
+            "per_state": per_state,
+            "scoped_obstruction_states": [r["state"] for r in per_state if r["local_obstruction_zero_joint_subsets"]],
+            "boundaries": [
+                "pure relation-stage exhaustive local subset enumeration; no native run/Q/credit/ROM/SHA/physical replay",
+                "states are exposed whole-network archived/constructed states; not all possible World states",
+                "obstruction scoped to fixed state/offer/single-step; no global impossibility or forced reader/loop",
+                "92 is research object not fixed design target; no new coordinate variant search",
+            ],
+        }
+
+    combination_law_result = combination_law_exhaustive()
+    requirement_witness["combination_law_exhaustive"] = combination_law_result
+    unified_org_model["combination_law_exhaustive"] = combination_law_result
     unified_org_model["finite_domain_combination_obstruction"] = finite_domain_obstruction
     unified_org_model["explicit_combination_law_reuse"] = explicit_combination_law
     unified_org_model["requirement_discriminating_witness_and_obstruction"] = requirement_witness
@@ -8795,7 +9111,7 @@ def main():
     }
 
     result = {
-        "schema": "u1r-uh2-existing-product-enabling-analysis-v42-aud871-876",
+        "schema": "u1r-uh2-existing-product-enabling-analysis-v43-aud877-882",
         "zero_machine_transitions": True,
         "sources": {k: {"path": v, "sha256": sha(ROOT / v)} for k, v in FILES.items()},
         "implementation_module_sources": implementation_module_sources,
@@ -9027,7 +9343,11 @@ def main():
             and basic_combination_causal_result["old_function_retention"]["old_maps_preserved_participant_step1"]
             and basic_combination_causal_result["causal_further_capability"]["actor2_old_offer_removed_next_changed_loss"]
             and basic_combination_causal_result["causal_further_capability"]["actor2_old_offer_removed_next_participants_lost"]),
-        "BASE2_stricter_new_to_further_bounded_obstruction": basic_combination_causal_result["bounded_stricter_new_to_further_obstruction"]["obstruction_within_tested_assets"],
+        "BASE2_strict_new_to_further_obstruction_claim_retracted": basic_combination_causal_result["strict_new_to_further_obstruction_claim_retracted"]["retracted"],
+        "BASE2_eight_subset_independent_bit_control": basic_combination_causal_result["eight_subset_material_activation_algebra"]["checks"]["independent_bit_control_no_joint_dependence"],
+        "COMB1_exhaustive_law_subsets_total": combination_law_result["counts"]["total_subsets"],
+        "COMB1_joint_coexistence_subset_count": combination_law_result["counts"]["subsets_joint_productive_coexistence"],
+        "COMB1_scoped_obstruction_state_count": combination_law_result["counts"]["states_with_local_obstruction"],
         "PDC1_fixed_continuous_ming_BASE2_productive_development": bool(
             productive_development_result["checks"]["fixed8_joint_productive_narrow_coexistence"]
             and productive_development_result["checks"]["continuous_joint_productive_narrow_coexistence_table_joint"]

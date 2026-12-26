@@ -945,3 +945,7 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-26 A · Q-GAP13-5 AUD-871—876 BASE2因果保留（零转移）
 
 [裁决](../../decisions/A_UH2_AUD871_876_BASIC_CAUSAL_RETENTION_CONSTRUCTION.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/PDC1_DEVELOPMENT_AUDIT.md)、[产品使能v42](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受871-876；raw table zero-match；JPF/PDC修正；BASE2 old maps retained step0/1，old actor2 removal lost next field15 changed+old participants causal；new removal only current child15；strict new→further tested obstruction非普遍；无PDC2/原生/新预算/冻结改/MAP不例行修订；GAP13/U10/Φ OPEN，9b/10未通过。
+
+## 2026-12-26 A · Q-GAP13-5 AUD-877—882 COMB-1组合律（零转移）
+
+[裁决](../../decisions/A_UH2_AUD877_882_EXHAUSTIVE_COMBINATION_LAW.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/BASE2_CAUSAL_RETENTION_AUDIT.md)、[产品使能v43](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受877-882；BASE2八子集独立bit；COMB1 13states/57subsets/32joint/4local obstruction scoped；retract四assets obstruction；无原生/新预算/冻结改/MAP不例行修订；GAP13/U10/Φ OPEN，9b/10未通过。

@@ -5920,9 +5920,11 @@ def main():
             "P1_overlap_R0_W1_only_same_value": 0,
             "P1_no_changed_write_overlap": 0,
             "P2_no_changed_write_overlap": 0,
+            "P1_R1_other_delta_support_outside_W0": 0,
         }
         p1_costs = {}
         p2_costs = {}
+        both_costs = {}
         mis_iff = 0
         first_p2_b6 = None
         first_p1_b6_not_p2 = None
@@ -5976,8 +5978,11 @@ def main():
                                         counts["P2_support_closed_R0_subset_D"] += 1
                                     if R1 & Dp:
                                         counts["P2_both_old_and_new_eligible_next_step"] += 1
+                                        both_costs[cost] = both_costs.get(cost, 0) + 1
                                 if R1 & Dp:
                                     counts["P1_new_eligible_next_step"] += 1
+                                if (R1 & D) - set(W0):
+                                    counts["P1_R1_other_delta_support_outside_W0"] += 1
                                 if not (R0 & set(W1)):
                                     counts["P1_disjoint_R0_all_W1"] += 1
                                 if (R0 & set(W1)) and not overlap_new:
@@ -6029,6 +6034,10 @@ def main():
                 **counts,
                 "P1_cost_distribution": {str(k): p1_costs[k] for k in sorted(p1_costs)},
                 "P2_cost_distribution": {str(k): p2_costs[k] for k in sorted(p2_costs)},
+                "P2_both_next_cost_distribution": {str(k): both_costs[k] for k in sorted(both_costs)},
+                "P2_both_next_minimum_cost": min(both_costs) if both_costs else None,
+                "P2_both_next_none_at_cost6": both_costs.get(6, 0) == 0,
+                "P2_both_next_96_at_cost7": both_costs.get(7, 0) == 96,
                 "P2_equivalence_mismatches_with_reading_changed_new_write": mis_iff,
                 "minimum_P1_cost": min(p1_costs) if p1_costs else None,
                 "maximum_P1_cost": max(p1_costs) if p1_costs else None,
@@ -6055,11 +6064,202 @@ def main():
                 "meaning": "old product-map preservation plus old-key support to new formation (P1) is insufficient for old eligibility after the step when the old effective reads do not intersect newly changed write fields; every old delta read is cleared and no new delta intersects R0. This is a finite-model structural obstruction, not universal impossibility.",
             },
             "discriminator_conclusion": "P1 witness exists even at minimum budget 6; P2 witness also exists at minimum budget 6 when old R0 overlaps a newly changed write field; P2 is impossible in the same model class when no such overlap exists. Thus overlap with newly changed write fields is the finite-model discriminator for next-step retention, not old-product-map preservation or support closure alone.",
-            "boundary": "pure abstract finite model over 3 binary material fields; no native transition/archive replay, no conflict scalar output replay, no control/Q/stale/credit validation, no new machine law and no common Phi / 9b / 10 proof; all counts are restricted finite-domain enumeration.",
+            "scope_corrections_aud793_796": {
+                "eligibility_is_not_functional_retention": True,
+                "O1_supplied_initially_not_formed_by_machine": True,
+                "old_product_provenance_assumed_not_demonstrated": True,
+                "fixed_write_maps_not_content_derived": True,
+                "P1_support_intersection_not_causal_necessity": True,
+                "P1_R1_other_delta_support_outside_W0_count": counts["P1_R1_other_delta_support_outside_W0"],
+                "removing_O0_same_value_write_preserves_Xprime_but_may_change_history_clearing": True,
+                "generalizes_to_any_finite_alphabet_field_count_under_same_assumptions": True,
+            },
+            "boundary": "pure abstract finite model over 3 binary material fields; O1 is supplied initially not formed by machine and write maps are not content-derived; no native transition/archive replay, no conflict scalar output replay, no control/Q/stale/credit validation, no new machine law and no common Phi / 9b / 10 proof; all counts are restricted finite-domain enumeration.",
         }
     productive_organization_model = form_model()
     requirement_witness["productive_organization_retention_model"] = productive_organization_model
     unified_org_model["productive_organization_retention_model"] = productive_organization_model
+
+    # --- AUD-797: COM-1 content-derived organization model/witness from frozen
+    # derive and inherited legal/resource/Q relation-stage constraints (pure).
+    def content_rel_identity(r):
+        return (
+            int(r["actor"]), int(r["address"]), r["kind"],
+            tuple(int(x) for x in r["word"]),
+            tuple((tuple(int(y) for y in k), int(v)) for k, v in r["reads"]),
+            tuple((tuple(int(y) for y in w[0]), int(w[1])) for w in r["writes"]),
+        )
+
+    def content_derived_model():
+        c0_arch, c1_arch = f0, f1
+        f0_rel_ids = {content_rel_identity(r) for r in f0_stage["derived_relations"]}
+        f1_rel_ids = {content_rel_identity(r) for r in f1_stage["derived_relations"]}
+        f0_offered_ids = {content_rel_identity(r) for r in as_list(c0_arch.get("offered"))}
+        f1_offered_ids = {content_rel_identity(r) for r in as_list(c1_arch.get("offered"))}
+        f1_o1_rels = [r for r in f1_stage["derived_relations"]
+                      if int(r["actor"]) == 0 and int(r["address"]) == 0]
+        f1_o1_id = content_rel_identity(f1_o1_rels[0]) if f1_o1_rels else None
+        o1_support = next((s for s in f1_stage["support_independent"]
+                           if int(s["actor"]) == 0 and int(s["address"]) == 0), None)
+        X1_arch = [[int(x) for x in row] for row in c1_arch["pre_rel"]]
+        H1_arch = c1_arch["history_before"]
+        tick1 = int(c1_arch["tick"]); token1 = int(c1_arch["token"]); profile1 = c1_arch["profile"]
+        actual_word = [int(X1_arch[0][M + i]) for i in range(4)]
+        words_scan = []
+        scan_counts = {
+            "words_total": 0, "legal_words": 0,
+            "derived_actor0addr0": 0, "derived_empty_write": 0,
+            "derived_with_write": 0, "eligible_actor0addr0": 0,
+            "committed_actor0addr0": 0, "changed_field15_0_to_2": 0,
+            "distinct_actor0addr0_identities": 0,
+        }
+        scan_ids = set()
+        target_word_rows = []
+        focus_rows = []
+        for vals in itertools.product((0, 1, 2), repeat=4):
+            scan_counts["words_total"] += 1
+            Xv_l = [list(row) for row in X1_arch]
+            for i, v in enumerate(vals):
+                Xv_l[0][M + i] = int(v)
+            Xv = tuple(tuple(row) for row in Xv_l)
+            if not st.legal(Xv, tick1):
+                words_scan.append({"word": list(vals), "legal": False})
+                continue
+            scan_counts["legal_words"] += 1
+            mv = relation_stage_model(Xv, H1_arch, tick1, token1, profile1, "content_word_scan")
+            r0s = [r for r in mv["derived_relations"]
+                   if int(r["actor"]) == 0 and int(r["address"]) == 0]
+            sup = next((s for s in mv["support_independent"]
+                        if int(s["actor"]) == 0 and int(s["address"]) == 0), None)
+            writes0 = [w for r in r0s for w in r["writes"]]
+            changed15 = any(
+                list(map(int, w["field"])) == [0, 15] and int(w["pre"]) == 0 and int(w["value"]) == 2
+                for w in mv["changed_writes"])
+            if r0s:
+                scan_counts["derived_actor0addr0"] += 1
+                for r in r0s:
+                    scan_ids.add(content_rel_identity(r))
+                if writes0:
+                    scan_counts["derived_with_write"] += 1
+                else:
+                    scan_counts["derived_empty_write"] += 1
+                if sup and sup["eligible"]:
+                    scan_counts["eligible_actor0addr0"] += 1
+                if writes0 and sup and sup["eligible"] and mv["status"] == "COMMIT":
+                    scan_counts["committed_actor0addr0"] += 1
+            if changed15:
+                scan_counts["changed_field15_0_to_2"] += 1
+            target15_w = bool(writes0 and any(
+                list(map(int, w[0])) == [0, 15] and int(w[1]) == 2 for w in writes0))
+            row = {
+                "word": list(vals), "kind": r0s[0]["kind"] if r0s else None,
+                "writes": writes0, "eligible": bool(sup and sup["eligible"]),
+                "status": mv["status"], "changed15_0_to_2": changed15,
+            }
+            if target15_w:
+                target_word_rows.append(row)
+            if vals[1] == 2 and vals[2] == 0:
+                focus_rows.append(row)
+        scan_counts["distinct_actor0addr0_identities"] = len(scan_ids)
+        assert scan_counts["words_total"] == 81 and scan_counts["legal_words"] == 81
+        assert scan_counts["derived_actor0addr0"] == 49
+        assert scan_counts["derived_with_write"] == 40
+        assert scan_counts["eligible_actor0addr0"] == 40
+        assert scan_counts["committed_actor0addr0"] == 40
+        assert scan_counts["changed_field15_0_to_2"] == 4
+        assert sorted(actual_word) == [0, 0, 1, 2] and tuple(actual_word) == (0, 2, 0, 1)
+        focus_by_word = {tuple(r["word"]): r for r in focus_rows}
+        actual_feedback = {
+            "archived_case": "fixed8 S_uh2_rule_chain call0->call1",
+            "constructed_seeded_archive_not_natural": True,
+            "call0_old_derived_identities_actor_address": sorted((r["actor"], r["address"]) for r in f0_stage["derived_relations"]),
+            "call0_committed_writes": f0_stage["committed_writes"],
+            "call1_actor0_material_word_fields9_12": actual_word,
+            "word_slots_from_old_products": {
+                "slot0_field9_value": actual_word[0], "slot3_field12_value": actual_word[3],
+                "others_seed_slots": [actual_word[1], actual_word[2]],
+                "old_call0_product_fields": [9, 12],
+            },
+            "call1_derived_identity_count": len(f1_stage["derived_relations"]),
+            "new_o1_identity_not_in_call0_derived": bool(f1_o1_id is not None and f1_o1_id not in f0_rel_ids),
+            "new_o1_identity_not_in_call0_archive_offered": bool(f1_o1_id is not None and f1_o1_id not in f0_offered_ids),
+            "new_o1_identity_in_call1_derived_and_archive_offered": bool(
+                f1_o1_id is not None and f1_o1_id in f1_rel_ids and f1_o1_id in f1_offered_ids),
+            "derived_identity_is_content_computed_not_hand_authored": True,
+            "o1_identity_summary": {
+                "actor": 0, "address": 0, "kind": f1_o1_rels[0]["kind"],
+                "word": f1_o1_rels[0]["word"], "writes": f1_o1_rels[0]["writes"],
+                "reads_count": len(f1_o1_rels[0]["reads"]),
+                "reads_include_old_product_fields_9_12": all(
+                    any(list(map(int, r["reads"][i][0])) == [0, f] for i in range(len(r["reads"])))
+                    for f in (9, 12)) if f1_o1_rels else False,
+            } if f1_o1_rels else None,
+            "o1_support_keys": o1_support["keys"] if o1_support else None,
+            "o1_eligible": bool(o1_support and o1_support["eligible"]),
+            "call1_status_commit": f1_stage["status"] == "COMMIT",
+            "call1_requested_cost": f1_stage["requested_cost"],
+            "call1_requested_le_GRANT": f1_stage["requested_cost"] <= GRANT,
+            "call1_q_legal": f1_stage["q_legal"],
+            "call1_cleared_keys": f1_stage["cleared"],
+            "call1_changed_writes": f1_stage["changed_writes"],
+            "call1_blocked_keys": f1_stage["blocked_keys"],
+            "call1_archive_model_all_checks_true": all_checks_true(f1_match),
+            "eligibility_vs_productive_function": {
+                "eligibility": "o1_support_keys nonempty and effective_reads intersect delta; readiness to participate",
+                "productive_function": "actual derived write map committed under legal/Q/resource constraints with changed field15 0->2; not merely eligible",
+                "eligible_without_changed_material_output_in_scan": scan_counts["eligible_actor0addr0"] - scan_counts["changed_field15_0_to_2"],
+                "changed_material_output_commits_in_scan": scan_counts["changed_field15_0_to_2"],
+            },
+            "external_input_distinction": {
+                "archived_call1_token": token1,
+                "token_is_absent_control": token1 == 1114112,
+                "no_external_input_required_for_witness": token1 == 1114112,
+                "external_input_allowed_under_ROOT_with_provenance": True,
+            },
+            "feedback_scope": "relation-stage content dependency: old product field values occupy word slots 0 and 3 and actual frozen derive computes O1 identity/read-write map; scan shows only (v9,v12)=(0,1) with fixed (v10,v11)=(2,0) writes field15=2. Eligibility support intersection alone is not claimed causal necessity; phrase/input/physical phases not replayed; no native transition; old producers same-value replay in call1 and cleared union is not exclusive attribution.",
+        }
+        content_model = {
+            "name": "COM-1 content-derived organization identity/read-write model",
+            "purpose": "derive organization identity/read-write maps from legal state content via frozen relations.derive; exhibit archived content-derived formation/feedback witness without preinstalled O1, under relation-stage legal/resource/Q constraints; plus finite content-word scan",
+            "method": {
+                "source_functions": ["u1r.relations.derive", "u1r.resources.work_cost", "u1r.state.legal", "u1r.state.patch", "relation_stage_model"],
+                "organization_identity": "(actor,address,kind,word,reads,writes) from frozen derive, not hand-authored R/W",
+                "constraints": "legal X/H rows, active/occupied slots, fixed history cost 612 + latent 276 + compare + composition <= GRANT, atomic whole-writer conflict handling, Q legality; relation-stage starts at post-input/age/gate pre_rel boundary (physical phases not replayed)",
+                "no_preinstalled_o1": "O1 is not hand-authored; absent from call0 derived/offered and computed by derive from call1 material word content",
+            },
+            "actual_archived_witness": actual_feedback,
+            "finite_content_word_scan": {
+                "domain": "all 81 four-trit words {0,1,2}^4 at actor0 material window fields9..12 in archived fixed8 call1 legal pre_rel state; other state/history/tick/token fixed",
+                "pure_constructed_variants_not_native": True,
+                "counts": scan_counts,
+                "target15_write_words": target_word_rows,
+                "focus_fields10_2_fields11_0": focus_rows,
+                "focus_outcome_counts": {
+                    "word_0_1_writes_field15": bool(
+                        (0, 2, 0, 1) in focus_by_word
+                        and any(list(map(int, w[0])) == [0, 15] and int(w[1]) == 2
+                                for w in focus_by_word[(0, 2, 0, 1)]["writes"])),
+                    "focus_total": len(focus_rows),
+                    "focus_write_field15": sum(
+                        1 for r in focus_rows
+                        if any(list(map(int, w[0])) == [0, 15] and int(w[1]) == 2 for w in r["writes"])),
+                    "focus_halt": sum(1 for r in focus_rows if r["kind"] == "HALT"),
+                    "focus_no_relation": sum(1 for r in focus_rows if r["kind"] is None),
+                },
+                "scan_shows_content_derived_identity_not_preinstalled": True,
+            },
+            "boundaries": [
+                "COM-1 uses actual frozen derive/cost/legal pure functions on archived legal state and pure finite content variants; zero machine transitions, no native step/run/budget/frozen change",
+                "archived fixed8 is a constructed seeded archived chain, not natural unseeded lineage; causal production proof remains false per prior demand audits; cleared union is not exclusive old attribution; no subsequent consumption of field15 observed",
+                "content-level word dependency does not imply full physical-phase causality; relation-stage boundary excludes input/age/gate phase replay; external input is allowed under ROOT but archived token is ABSENT and not varied",
+                "resource/Q/atomic constraints are inherited relation-stage constraints, not new native admission and not common Phi/9b/10 proof",
+            ],
+        }
+        return content_model
+
+    content_derived_organization_model = content_derived_model()
+    requirement_witness["content_derived_organization_model"] = content_derived_organization_model
+    unified_org_model["content_derived_organization_model"] = content_derived_organization_model
     unified_org_model["finite_domain_combination_obstruction"] = finite_domain_obstruction
     unified_org_model["explicit_combination_law_reuse"] = explicit_combination_law
     unified_org_model["requirement_discriminating_witness_and_obstruction"] = requirement_witness
@@ -6080,11 +6280,11 @@ def main():
         "internal_products": "fixed/continuous actual archived finite chains; US1 actual archived joint rule formation.",
         "external_physical_sources": "widechar external token (actual archived single call); E5 gate/TTL from separate D04 v0.3 lineage (README verified elsewhere); not UH2 natural evidence.",
         "constructed_mathematical_variants": "3x2 relation-stage conditional grid, odd-arg/even variants, and endpoint/restore patches are pure mathematical variants, not actual archived commits or native runs.",
-        "audit_basis": "D AUD-787-792 accepts prior corrections and seven-conflict closure, clarifies 161 entries are overlapping family enumeration counts (F1 one output vector; F2 subset F1; F0 observed sets only), inherited obstruction and reconstructs-native-table limitation; new FORM-1 abstract finite model of productive-organization retention plus further formation with exhaustive enumeration, minimal witnesses, exact changed-write overlap characterization and restricted-class obstruction; no native transition, new budget, or frozen change.",
+        "audit_basis": "D AUD-793-798 independently verifies FORM-1 counts/proof and adds D795/D796 corrections (6480 other support; both-next min7/96 at7/0 at6; eligibility not functional retention; O1 initially supplied/write maps not content-derived); new COM-1 content-derived organization model uses frozen relations.derive on archived legal fixed8 state and 81-word pure content scan to exhibit O1 formation/feedback without preinstalled O1 under inherited relation-stage legal/resource/Q constraints; no native transition, new budget, or frozen change.",
     }
 
     result = {
-        "schema": "u1r-uh2-existing-product-enabling-analysis-v28-aud787-792",
+        "schema": "u1r-uh2-existing-product-enabling-analysis-v29-aud793-798",
         "zero_machine_transitions": True,
         "sources": {k: {"path": v, "sha256": sha(ROOT / v)} for k, v in FILES.items()},
         "implementation_module_sources": implementation_module_sources,
@@ -6235,6 +6435,17 @@ def main():
         "organization_retention_model_P1_witness": productive_organization_model["enumerated_results"]["P1_one_step_retention_formation"] > 0,
         "organization_retention_model_P2_witness": productive_organization_model["enumerated_results"]["P2_retained_eligible_next_step"] > 0,
         "organization_retention_model_obstruction_zero_without_changed_write_overlap": productive_organization_model["obstruction_on_property"]["P2_in_restricted_class"] == 0,
+        "organization_model_D795_other_support_6480": productive_organization_model["enumerated_results"]["P1_R1_other_delta_support_outside_W0"] == 6480,
+        "organization_model_D796_both_next_min7_96_at7_none_at6": bool(
+            productive_organization_model["enumerated_results"]["P2_both_next_minimum_cost"] == 7
+            and productive_organization_model["enumerated_results"]["P2_both_next_none_at_cost6"]
+            and productive_organization_model["enumerated_results"]["P2_both_next_96_at_cost7"]),
+        "content_derived_model_o1_not_in_call0": content_derived_organization_model["actual_archived_witness"]["new_o1_identity_not_in_call0_derived"],
+        "content_derived_model_word_scan_81_49_40_4": bool(
+            content_derived_organization_model["finite_content_word_scan"]["counts"]["legal_words"] == 81
+            and content_derived_organization_model["finite_content_word_scan"]["counts"]["derived_actor0addr0"] == 49
+            and content_derived_organization_model["finite_content_word_scan"]["counts"]["derived_with_write"] == 40
+            and content_derived_organization_model["finite_content_word_scan"]["counts"]["changed_field15_0_to_2"] == 4),
         "organization_predicate_separation": {
             k: organization_dependency["predicate_separation"][k]
             for k in ("fixed_NEW_reader_relation_requires_D9_or_D12_for_activation",

@@ -889,3 +889,7 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-26 A · Q-GAP13-5 AUD-787—792七冲突关闭/FORM-1组织保持模型（零转移）
 
 [裁决](../../decisions/A_UH2_AUD787_792_PRODUCTIVE_ORGANIZATION_RETENTION_MODEL.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/FINITE_COMBINATION_DOMAIN_AUDIT.md)、[产品使能v28](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受787-792；161为重叠族枚举非不同law、F1单输出/F2⊂F1/F0仅观测集、继承障碍非独立预测、七冲突关闭。FORM-1有限抽象：64状态/7 R/26 W/互斥两组织/最小成本6；P1 14832(B6 384)、P2 8976(B6 96,闭包4224)、无changed写重叠类P1 5856/P2 0；精确P2⇔R0∩ChangedFields(W1)≠∅失配0；最小成本6 P2见证与P1非P2见证；纯抽象非native/冲突标量回放/Q-stale，不声称归档P2；无原生/新预算/冻结改；MAP不例行修订；GAP13/U10/Φ OPEN，9b/10未通过。
+
+## 2026-12-26 A · Q-GAP13-5 AUD-793—798 FORM-1边界/COM-1内容派生模型（零转移）
+
+[裁决](../../decisions/A_UH2_AUD793_798_CONTENT_DERIVED_ORGANIZATION_MODEL.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/FORM1_ORGANIZATION_MODEL_AUDIT.md)、[产品使能v29](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受793-798；FORM-1计数/证明复现；补记6480/14832 W0外支持、双eligible min7/96@7/0@6、eligibility≠functional retention、O1预装/写图非内容派生。COM-1用冻结derive内容派生O1身份(actor0addr0 WRITE word0201写15=2 reads9/12 support{9,12} eligible COMMIT40709≤GRANT q合法 cleared{9,12} changed15 0→2)，不在call0 derived/offered，不预装；81字扫描81 legal/49 identities/9 empty/40 write/40 eligible/40 committed/4 changed15；焦点9组合仅(0,1)写15其余3 HALT/5无关系；eligibility≠productive；token ABSENT外部输入不用；归档constructed非自然/旧因果仍false/内容级非完整物理因果；无原生/新预算/冻结改/MAP不例行修订；GAP13/U10/Φ OPEN，9b/10未通过。

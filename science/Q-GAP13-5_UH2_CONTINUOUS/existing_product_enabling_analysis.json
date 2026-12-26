@@ -14097,7 +14097,7 @@
   "supported_instruction_requires_prefix_change_from_2_1": true,
   "write_fields_disjoint_from_prefix_fields": true
  },
- "schema": "u1r-uh2-existing-product-enabling-analysis-v29-aud793-798",
+ "schema": "u1r-uh2-existing-product-enabling-analysis-v30-aud799-804",
  "sources": {
   "continuous8": {
    "path": "artifacts/U1_R_UNIFIED/unified_history_v2/continuous_validation_8_result.json",
@@ -20047,10 +20047,11 @@
     "constructed_seeded_archive_not_natural": true,
     "derived_identity_is_content_computed_not_hand_authored": true,
     "eligibility_vs_productive_function": {
-     "changed_material_output_commits_in_scan": 4,
      "eligibility": "o1_support_keys nonempty and effective_reads intersect delta; readiness to participate",
-     "eligible_without_changed_material_output_in_scan": 36,
-     "productive_function": "actual derived write map committed under legal/Q/resource constraints with changed field15 0->2; not merely eligible"
+     "eligible_without_field15_changed_output_in_scan": 36,
+     "field15_changed_output_commits_in_scan": 4,
+     "note_36_not_claim_no_changed_output_or_no_productive_function": "36 is 40 eligible nonempty minus 4 field15-change words; other outputs (control/register/HALT etc.) may still change and need separate productivity definition",
+     "productive_function": "actual derived write map committed under legal/Q/resource constraints with changed field15 0->2; not merely eligible; does not claim other 36 lack productive function under other outputs"
     },
     "external_input_distinction": {
      "archived_call1_token": 1114112,
@@ -20059,6 +20060,16 @@
      "token_is_absent_control": true
     },
     "feedback_scope": "relation-stage content dependency: old product field values occupy word slots 0 and 3 and actual frozen derive computes O1 identity/read-write map; scan shows only (v9,v12)=(0,1) with fixed (v10,v11)=(2,0) writes field15=2. Eligibility support intersection alone is not claimed causal necessity; phrase/input/physical phases not replayed; no native transition; old producers same-value replay in call1 and cleared union is not exclusive attribution.",
+    "identity_levels_and_old_producer_persistence": {
+     "archived_fixed8_changed_product_only_field15": true,
+     "archived_fixed8_feedback_absent_old_reads_exclude_field15": true,
+     "exact_word_not_necessary_for_same_self_write_map": true,
+     "old_producer_functional_write_maps_same": true,
+     "old_producer_locus_word_same_call0_call1": true,
+     "old_producer_read_values_changed_note": "old producers read target window values before/after; full snapshot identity differs despite same word/write functional map",
+     "old_producer_snapshot_identity_changes_call0_call1": true,
+     "snapshot_identity_includes_read_write_values_no_explicit_epoch": true
+    },
     "new_o1_identity_in_call1_derived_and_archive_offered": true,
     "new_o1_identity_not_in_call0_archive_offered": true,
     "new_o1_identity_not_in_call0_derived": true,
@@ -20116,13 +20127,25 @@
    ],
    "finite_content_word_scan": {
     "counts": {
+     "blocked_actor0addr0": 0,
      "changed_field15_0_to_2": 4,
-     "committed_actor0addr0": 40,
+     "committed_actor0addr0_actual_participant": 40,
      "derived_actor0addr0": 49,
      "derived_empty_write": 9,
      "derived_with_write": 40,
      "distinct_actor0addr0_identities": 49,
      "eligible_actor0addr0": 40,
+     "empty_write_kind_counts": {
+      "ALLOC": 9
+     },
+     "kind_counts": {
+      "ALLOC": 9,
+      "HALT": 9,
+      "LOAD": 9,
+      "READ": 9,
+      "WRITE": 4,
+      "control": 9
+     },
      "legal_words": 81,
      "words_total": 81
     },
@@ -20388,6 +20411,1817 @@
    },
    "name": "COM-1 content-derived organization identity/read-write model",
    "purpose": "derive organization identity/read-write maps from legal state content via frozen relations.derive; exhibit archived content-derived formation/feedback witness without preinstalled O1, under relation-stage legal/resource/Q constraints; plus finite content-word scan"
+  },
+  "content_feedback_formation_chain": {
+   "boundaries": [
+    "step1 control P0 field2=2 is a constructed pure variant from step0; step0 equals archived fixed8 call0 relation-stage output and its rows equal archived call1 pre_rel rows at the boundary",
+    "relation-stage starts at post-input/age/gate pre_rel; physical phases not replayed; no native step/World/evolve/fetch/run/new budget/frozen change",
+    "old snapshot identity includes read values and may change while locus/word/write map persists; no epoch field in identity tuple; no persistent functional identity claimed beyond recorded maps",
+    "field11 is in aligned window 9..12 read by old producers' effective reads; this is content-derived feedback, not general feedback theorem or common Phi/9b/10 proof"
+   ],
+   "checks": {
+    "constructed_pure_counterfactual_steps": true,
+    "external_input_not_used": true,
+    "new_archive_witness": false,
+    "old_producer_snapshot_digests": {
+     "step0_archived_call0": [
+      "ccfe1687ae4525167f72fb57ebee24541d7b346ce423734c2ea7ce31d6ea916d",
+      "34cd54765f81582bdd16f6e981eff7fa931c9e5d39508106198c9a172c628bee"
+     ],
+     "step1_constructed_P0_2": [
+      "59ccb03b555096f3f7009173c0e2b47b3d7db5ed19ac3aed55b5f84c4688fe05",
+      "3dc3085a01a284c62ee2fc3460ee7a77975adaa8b277a9f4b7d8a460553f5789"
+     ],
+     "step2_feedback": [
+      "59ccb03b555096f3f7009173c0e2b47b3d7db5ed19ac3aed55b5f84c4688fe05",
+      "3dc3085a01a284c62ee2fc3460ee7a77975adaa8b277a9f4b7d8a460553f5789"
+     ],
+     "step3_after": [
+      "59ccb03b555096f3f7009173c0e2b47b3d7db5ed19ac3aed55b5f84c4688fe05",
+      "3dc3085a01a284c62ee2fc3460ee7a77975adaa8b277a9f4b7d8a460553f5789"
+     ]
+    },
+    "old_producer_snapshot_identity_changes_across_steps": true,
+    "one_formation_feedback_cycle_then_saturation": true,
+    "recursive_unbounded_accumulation_established": false,
+    "step0_old_producers_locus_and_write_maps_stable_all_steps": true,
+    "step0_rows_equal_archive_call1_pre_rel": true,
+    "step1_actor0_derived_new_word0201_writes_field11_changed_0_to_2": true,
+    "step1_cleared_keys": [
+     [
+      0,
+      2
+     ],
+     [
+      0,
+      9
+     ],
+     [
+      0,
+      12
+     ]
+    ],
+    "step1_new_o1_differs_from_step0_actor0_state": true,
+    "step1_old_producer_effective_reads_include_field11": true,
+    "step1_requested_le_GRANT_q_legal_status_COMMIT": true,
+    "step2_actor0_word_changed_0201_to_0221": true,
+    "step2_cleared_keys": [
+     [
+      0,
+      11
+     ]
+    ],
+    "step2_no_changed_writes": true,
+    "step2_old_producers_eligible_with_support_field11": true,
+    "step2_sole_delta_is_field11": true,
+    "step3_delta_empty": true,
+    "step3_no_eligible_or_changed_output": true
+   },
+   "meaning": "Step1 content-derived O1 forms a changed product field11 inside old producers' aligned effective-read window; step2's sole delta field11 reactivates old producers and changes O1 word to0221, but all writes are same-value and cleared; step3 has empty delta/no eligible relations. This supplies a content-dependent formation+feedback witness and its immediate saturation obstruction, not recursive accumulation, natural formation, or native evidence.",
+   "name": "COM-2 content-derived formation+feedback chain followed by saturation",
+   "setup": {
+    "profile": "unified",
+    "step0": "archived fixed8 call0 pure relation-stage state (COMMIT)",
+    "step0_rows_equal_archive_fixed8_call1_pre_rel_rows": true,
+    "step1_constructed_change": {
+     "actor0_P0_field2_after": 2,
+     "actor0_P0_field2_before": 6,
+     "counterfactual_constructed_not_archive": true,
+     "reason": "redirect content-derived WRITE from target15 to target11 inside old producers' target aligned window 9..12"
+    },
+    "step2_step3": "pure relation-stage recurrence from prior rows_out/history_after; no physical phase replay",
+    "surface_calls": "relation_stage_model only; no u1r.step/World/evolve/native recovery",
+    "token": 1114112,
+    "token_is_absent": true
+   },
+   "stages": [
+    {
+     "actor0_addr0": null,
+     "blocked_keys": [],
+     "changed_writes": [
+      {
+       "field": [
+        0,
+        9
+       ],
+       "pre": 2,
+       "value": 0
+      },
+      {
+       "field": [
+        0,
+        12
+       ],
+       "pre": 0,
+       "value": 1
+      }
+     ],
+     "charged_cost": 40696,
+     "cleared_keys": [
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       2
+      ]
+     ],
+     "delta_keys": [
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       2
+      ]
+     ],
+     "derived_relations": [
+      {
+       "actor": 1,
+       "address": 48,
+       "effective_read_keys": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         9
+        ],
+        [
+         0,
+         10
+        ],
+        [
+         0,
+         11
+        ],
+        [
+         0,
+         12
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         1,
+         1
+        ],
+        [
+         1,
+         2
+        ],
+        [
+         1,
+         4
+        ],
+        [
+         1,
+         7
+        ],
+        [
+         1,
+         57
+        ],
+        [
+         1,
+         58
+        ],
+        [
+         1,
+         59
+        ],
+        [
+         1,
+         60
+        ]
+       ],
+       "kind": "WRITE",
+       "reads_count": 11,
+       "word": [
+        0,
+        2,
+        0,
+        2
+       ],
+       "writes": [
+        [
+         [
+          0,
+          9
+         ],
+         0
+        ]
+       ]
+      },
+      {
+       "actor": 2,
+       "address": 48,
+       "effective_read_keys": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         9
+        ],
+        [
+         0,
+         10
+        ],
+        [
+         0,
+         11
+        ],
+        [
+         0,
+         12
+        ],
+        [
+         2,
+         0
+        ],
+        [
+         2,
+         1
+        ],
+        [
+         2,
+         2
+        ],
+        [
+         2,
+         4
+        ],
+        [
+         2,
+         7
+        ],
+        [
+         2,
+         57
+        ],
+        [
+         2,
+         58
+        ],
+        [
+         2,
+         59
+        ],
+        [
+         2,
+         60
+        ]
+       ],
+       "kind": "WRITE",
+       "reads_count": 11,
+       "word": [
+        0,
+        2,
+        0,
+        2
+       ],
+       "writes": [
+        [
+         [
+          0,
+          12
+         ],
+         1
+        ]
+       ]
+      }
+     ],
+     "old_producers_actors1_2_addr48": [
+      {
+       "actor": 1,
+       "address": 48,
+       "effective_reads_include_field11": true,
+       "eligible": true,
+       "functional_map": {
+        "word": [
+         0,
+         2,
+         0,
+         2
+        ],
+        "writes": [
+         [
+          [
+           0,
+           9
+          ],
+          0
+         ]
+        ]
+       },
+       "kind": "WRITE",
+       "snapshot_identity_digest": "ccfe1687ae4525167f72fb57ebee24541d7b346ce423734c2ea7ce31d6ea916d",
+       "support_keys": [
+        [
+         1,
+         2
+        ]
+       ],
+       "word": [
+        0,
+        2,
+        0,
+        2
+       ],
+       "writes": [
+        [
+         [
+          0,
+          9
+         ],
+         0
+        ]
+       ]
+      },
+      {
+       "actor": 2,
+       "address": 48,
+       "effective_reads_include_field11": true,
+       "eligible": true,
+       "functional_map": {
+        "word": [
+         0,
+         2,
+         0,
+         2
+        ],
+        "writes": [
+         [
+          [
+           0,
+           12
+          ],
+          1
+         ]
+        ]
+       },
+       "kind": "WRITE",
+       "snapshot_identity_digest": "34cd54765f81582bdd16f6e981eff7fa931c9e5d39508106198c9a172c628bee",
+       "support_keys": [
+        [
+         2,
+         2
+        ]
+       ],
+       "word": [
+        0,
+        2,
+        0,
+        2
+       ],
+       "writes": [
+        [
+         [
+          0,
+          12
+         ],
+         1
+        ]
+       ]
+      }
+     ],
+     "participating_relations": [
+      [
+       1,
+       48
+      ],
+      [
+       2,
+       48
+      ]
+     ],
+     "q_legal": true,
+     "requested_cost": 40696,
+     "requested_le_GRANT": true,
+     "status": "COMMIT",
+     "step": "step0_archived_call0",
+     "tick": 0
+    },
+    {
+     "actor0_addr0": {
+      "actual_participant": true,
+      "blocked_by_whole_writer_key": false,
+      "effective_read_keys": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        4
+       ],
+       [
+        0,
+        9
+       ],
+       [
+        0,
+        10
+       ],
+       [
+        0,
+        11
+       ],
+       [
+        0,
+        12
+       ]
+      ],
+      "eligible": true,
+      "kind": "WRITE",
+      "reads": [
+       [
+        [
+         0,
+         1
+        ],
+        2
+       ],
+       [
+        [
+         0,
+         2
+        ],
+        2
+       ],
+       [
+        [
+         0,
+         4
+        ],
+        2
+       ],
+       [
+        [
+         0,
+         9
+        ],
+        0
+       ],
+       [
+        [
+         0,
+         10
+        ],
+        2
+       ],
+       [
+        [
+         0,
+         11
+        ],
+        0
+       ],
+       [
+        [
+         0,
+         12
+        ],
+        1
+       ]
+      ],
+      "snapshot_identity_digest": "63bc3c7eab48aa1d3e25217b9e5f3f2940f0ef6fbc04b0f67dd97f9b93e57b8e",
+      "support_keys": [
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        9
+       ],
+       [
+        0,
+        12
+       ]
+      ],
+      "word": [
+       0,
+       2,
+       0,
+       1
+      ],
+      "writes": [
+       [
+        [
+         0,
+         11
+        ],
+        2
+       ]
+      ]
+     },
+     "blocked_keys": [],
+     "changed_writes": [
+      {
+       "field": [
+        0,
+        11
+       ],
+       "pre": 0,
+       "value": 2
+      }
+     ],
+     "charged_cost": 40705,
+     "cleared_keys": [
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       9
+      ],
+      [
+       0,
+       12
+      ]
+     ],
+     "delta_keys": [
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       9
+      ],
+      [
+       0,
+       12
+      ]
+     ],
+     "derived_relations": [
+      {
+       "actor": 0,
+       "address": 0,
+       "effective_read_keys": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         0,
+         4
+        ],
+        [
+         0,
+         9
+        ],
+        [
+         0,
+         10
+        ],
+        [
+         0,
+         11
+        ],
+        [
+         0,
+         12
+        ]
+       ],
+       "kind": "WRITE",
+       "reads_count": 7,
+       "word": [
+        0,
+        2,
+        0,
+        1
+       ],
+       "writes": [
+        [
+         [
+          0,
+          11
+         ],
+         2
+        ]
+       ]
+      },
+      {
+       "actor": 1,
+       "address": 48,
+       "effective_read_keys": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         9
+        ],
+        [
+         0,
+         10
+        ],
+        [
+         0,
+         11
+        ],
+        [
+         0,
+         12
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         1,
+         1
+        ],
+        [
+         1,
+         2
+        ],
+        [
+         1,
+         4
+        ],
+        [
+         1,
+         7
+        ],
+        [
+         1,
+         57
+        ],
+        [
+         1,
+         58
+        ],
+        [
+         1,
+         59
+        ],
+        [
+         1,
+         60
+        ]
+       ],
+       "kind": "WRITE",
+       "reads_count": 11,
+       "word": [
+        0,
+        2,
+        0,
+        2
+       ],
+       "writes": [
+        [
+         [
+          0,
+          9
+         ],
+         0
+        ]
+       ]
+      },
+      {
+       "actor": 2,
+       "address": 48,
+       "effective_read_keys": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         9
+        ],
+        [
+         0,
+         10
+        ],
+        [
+         0,
+         11
+        ],
+        [
+         0,
+         12
+        ],
+        [
+         2,
+         0
+        ],
+        [
+         2,
+         1
+        ],
+        [
+         2,
+         2
+        ],
+        [
+         2,
+         4
+        ],
+        [
+         2,
+         7
+        ],
+        [
+         2,
+         57
+        ],
+        [
+         2,
+         58
+        ],
+        [
+         2,
+         59
+        ],
+        [
+         2,
+         60
+        ]
+       ],
+       "kind": "WRITE",
+       "reads_count": 11,
+       "word": [
+        0,
+        2,
+        0,
+        2
+       ],
+       "writes": [
+        [
+         [
+          0,
+          12
+         ],
+         1
+        ]
+       ]
+      }
+     ],
+     "old_producers_actors1_2_addr48": [
+      {
+       "actor": 1,
+       "address": 48,
+       "effective_reads_include_field11": true,
+       "eligible": true,
+       "functional_map": {
+        "word": [
+         0,
+         2,
+         0,
+         2
+        ],
+        "writes": [
+         [
+          [
+           0,
+           9
+          ],
+          0
+         ]
+        ]
+       },
+       "kind": "WRITE",
+       "snapshot_identity_digest": "59ccb03b555096f3f7009173c0e2b47b3d7db5ed19ac3aed55b5f84c4688fe05",
+       "support_keys": [
+        [
+         0,
+         9
+        ],
+        [
+         0,
+         12
+        ]
+       ],
+       "word": [
+        0,
+        2,
+        0,
+        2
+       ],
+       "writes": [
+        [
+         [
+          0,
+          9
+         ],
+         0
+        ]
+       ]
+      },
+      {
+       "actor": 2,
+       "address": 48,
+       "effective_reads_include_field11": true,
+       "eligible": true,
+       "functional_map": {
+        "word": [
+         0,
+         2,
+         0,
+         2
+        ],
+        "writes": [
+         [
+          [
+           0,
+           12
+          ],
+          1
+         ]
+        ]
+       },
+       "kind": "WRITE",
+       "snapshot_identity_digest": "3dc3085a01a284c62ee2fc3460ee7a77975adaa8b277a9f4b7d8a460553f5789",
+       "support_keys": [
+        [
+         0,
+         9
+        ],
+        [
+         0,
+         12
+        ]
+       ],
+       "word": [
+        0,
+        2,
+        0,
+        2
+       ],
+       "writes": [
+        [
+         [
+          0,
+          12
+         ],
+         1
+        ]
+       ]
+      }
+     ],
+     "participating_relations": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       48
+      ],
+      [
+       2,
+       48
+      ]
+     ],
+     "q_legal": true,
+     "requested_cost": 40705,
+     "requested_le_GRANT": true,
+     "status": "COMMIT",
+     "step": "step1_constructed_P0_2",
+     "tick": 1
+    },
+    {
+     "actor0_addr0": {
+      "actual_participant": true,
+      "blocked_by_whole_writer_key": false,
+      "effective_read_keys": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        4
+       ],
+       [
+        0,
+        9
+       ],
+       [
+        0,
+        10
+       ],
+       [
+        0,
+        11
+       ],
+       [
+        0,
+        12
+       ]
+      ],
+      "eligible": true,
+      "kind": "WRITE",
+      "reads": [
+       [
+        [
+         0,
+         1
+        ],
+        2
+       ],
+       [
+        [
+         0,
+         2
+        ],
+        2
+       ],
+       [
+        [
+         0,
+         4
+        ],
+        2
+       ],
+       [
+        [
+         0,
+         9
+        ],
+        0
+       ],
+       [
+        [
+         0,
+         10
+        ],
+        2
+       ],
+       [
+        [
+         0,
+         11
+        ],
+        2
+       ],
+       [
+        [
+         0,
+         12
+        ],
+        1
+       ]
+      ],
+      "snapshot_identity_digest": "fe6755fece697a93048db773135ecf58f411377a84d7c9726d52aa632048fcbe",
+      "support_keys": [
+       [
+        0,
+        11
+       ]
+      ],
+      "word": [
+       0,
+       2,
+       2,
+       1
+      ],
+      "writes": [
+       [
+        [
+         0,
+         11
+        ],
+        2
+       ]
+      ]
+     },
+     "blocked_keys": [],
+     "changed_writes": [],
+     "charged_cost": 40705,
+     "cleared_keys": [
+      [
+       0,
+       11
+      ]
+     ],
+     "delta_keys": [
+      [
+       0,
+       11
+      ]
+     ],
+     "derived_relations": [
+      {
+       "actor": 0,
+       "address": 0,
+       "effective_read_keys": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         0,
+         4
+        ],
+        [
+         0,
+         9
+        ],
+        [
+         0,
+         10
+        ],
+        [
+         0,
+         11
+        ],
+        [
+         0,
+         12
+        ]
+       ],
+       "kind": "WRITE",
+       "reads_count": 7,
+       "word": [
+        0,
+        2,
+        2,
+        1
+       ],
+       "writes": [
+        [
+         [
+          0,
+          11
+         ],
+         2
+        ]
+       ]
+      },
+      {
+       "actor": 1,
+       "address": 48,
+       "effective_read_keys": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         9
+        ],
+        [
+         0,
+         10
+        ],
+        [
+         0,
+         11
+        ],
+        [
+         0,
+         12
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         1,
+         1
+        ],
+        [
+         1,
+         2
+        ],
+        [
+         1,
+         4
+        ],
+        [
+         1,
+         7
+        ],
+        [
+         1,
+         57
+        ],
+        [
+         1,
+         58
+        ],
+        [
+         1,
+         59
+        ],
+        [
+         1,
+         60
+        ]
+       ],
+       "kind": "WRITE",
+       "reads_count": 11,
+       "word": [
+        0,
+        2,
+        0,
+        2
+       ],
+       "writes": [
+        [
+         [
+          0,
+          9
+         ],
+         0
+        ]
+       ]
+      },
+      {
+       "actor": 2,
+       "address": 48,
+       "effective_read_keys": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         9
+        ],
+        [
+         0,
+         10
+        ],
+        [
+         0,
+         11
+        ],
+        [
+         0,
+         12
+        ],
+        [
+         2,
+         0
+        ],
+        [
+         2,
+         1
+        ],
+        [
+         2,
+         2
+        ],
+        [
+         2,
+         4
+        ],
+        [
+         2,
+         7
+        ],
+        [
+         2,
+         57
+        ],
+        [
+         2,
+         58
+        ],
+        [
+         2,
+         59
+        ],
+        [
+         2,
+         60
+        ]
+       ],
+       "kind": "WRITE",
+       "reads_count": 11,
+       "word": [
+        0,
+        2,
+        0,
+        2
+       ],
+       "writes": [
+        [
+         [
+          0,
+          12
+         ],
+         1
+        ]
+       ]
+      }
+     ],
+     "old_producers_actors1_2_addr48": [
+      {
+       "actor": 1,
+       "address": 48,
+       "effective_reads_include_field11": true,
+       "eligible": true,
+       "functional_map": {
+        "word": [
+         0,
+         2,
+         0,
+         2
+        ],
+        "writes": [
+         [
+          [
+           0,
+           9
+          ],
+          0
+         ]
+        ]
+       },
+       "kind": "WRITE",
+       "snapshot_identity_digest": "59ccb03b555096f3f7009173c0e2b47b3d7db5ed19ac3aed55b5f84c4688fe05",
+       "support_keys": [
+        [
+         0,
+         11
+        ]
+       ],
+       "word": [
+        0,
+        2,
+        0,
+        2
+       ],
+       "writes": [
+        [
+         [
+          0,
+          9
+         ],
+         0
+        ]
+       ]
+      },
+      {
+       "actor": 2,
+       "address": 48,
+       "effective_reads_include_field11": true,
+       "eligible": true,
+       "functional_map": {
+        "word": [
+         0,
+         2,
+         0,
+         2
+        ],
+        "writes": [
+         [
+          [
+           0,
+           12
+          ],
+          1
+         ]
+        ]
+       },
+       "kind": "WRITE",
+       "snapshot_identity_digest": "3dc3085a01a284c62ee2fc3460ee7a77975adaa8b277a9f4b7d8a460553f5789",
+       "support_keys": [
+        [
+         0,
+         11
+        ]
+       ],
+       "word": [
+        0,
+        2,
+        0,
+        2
+       ],
+       "writes": [
+        [
+         [
+          0,
+          12
+         ],
+         1
+        ]
+       ]
+      }
+     ],
+     "participating_relations": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       48
+      ],
+      [
+       2,
+       48
+      ]
+     ],
+     "q_legal": true,
+     "requested_cost": 40705,
+     "requested_le_GRANT": true,
+     "status": "COMMIT",
+     "step": "step2_feedback",
+     "tick": 2
+    },
+    {
+     "actor0_addr0": {
+      "actual_participant": false,
+      "blocked_by_whole_writer_key": false,
+      "effective_read_keys": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        4
+       ],
+       [
+        0,
+        9
+       ],
+       [
+        0,
+        10
+       ],
+       [
+        0,
+        11
+       ],
+       [
+        0,
+        12
+       ]
+      ],
+      "eligible": false,
+      "kind": "WRITE",
+      "reads": [
+       [
+        [
+         0,
+         1
+        ],
+        2
+       ],
+       [
+        [
+         0,
+         2
+        ],
+        2
+       ],
+       [
+        [
+         0,
+         4
+        ],
+        2
+       ],
+       [
+        [
+         0,
+         9
+        ],
+        0
+       ],
+       [
+        [
+         0,
+         10
+        ],
+        2
+       ],
+       [
+        [
+         0,
+         11
+        ],
+        2
+       ],
+       [
+        [
+         0,
+         12
+        ],
+        1
+       ]
+      ],
+      "snapshot_identity_digest": "fe6755fece697a93048db773135ecf58f411377a84d7c9726d52aa632048fcbe",
+      "support_keys": [],
+      "word": [
+       0,
+       2,
+       2,
+       1
+      ],
+      "writes": [
+       [
+        [
+         0,
+         11
+        ],
+        2
+       ]
+      ]
+     },
+     "blocked_keys": [],
+     "changed_writes": [],
+     "charged_cost": 40705,
+     "cleared_keys": [],
+     "delta_keys": [],
+     "derived_relations": [
+      {
+       "actor": 0,
+       "address": 0,
+       "effective_read_keys": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         0,
+         4
+        ],
+        [
+         0,
+         9
+        ],
+        [
+         0,
+         10
+        ],
+        [
+         0,
+         11
+        ],
+        [
+         0,
+         12
+        ]
+       ],
+       "kind": "WRITE",
+       "reads_count": 7,
+       "word": [
+        0,
+        2,
+        2,
+        1
+       ],
+       "writes": [
+        [
+         [
+          0,
+          11
+         ],
+         2
+        ]
+       ]
+      },
+      {
+       "actor": 1,
+       "address": 48,
+       "effective_read_keys": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         9
+        ],
+        [
+         0,
+         10
+        ],
+        [
+         0,
+         11
+        ],
+        [
+         0,
+         12
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         1,
+         1
+        ],
+        [
+         1,
+         2
+        ],
+        [
+         1,
+         4
+        ],
+        [
+         1,
+         7
+        ],
+        [
+         1,
+         57
+        ],
+        [
+         1,
+         58
+        ],
+        [
+         1,
+         59
+        ],
+        [
+         1,
+         60
+        ]
+       ],
+       "kind": "WRITE",
+       "reads_count": 11,
+       "word": [
+        0,
+        2,
+        0,
+        2
+       ],
+       "writes": [
+        [
+         [
+          0,
+          9
+         ],
+         0
+        ]
+       ]
+      },
+      {
+       "actor": 2,
+       "address": 48,
+       "effective_read_keys": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         9
+        ],
+        [
+         0,
+         10
+        ],
+        [
+         0,
+         11
+        ],
+        [
+         0,
+         12
+        ],
+        [
+         2,
+         0
+        ],
+        [
+         2,
+         1
+        ],
+        [
+         2,
+         2
+        ],
+        [
+         2,
+         4
+        ],
+        [
+         2,
+         7
+        ],
+        [
+         2,
+         57
+        ],
+        [
+         2,
+         58
+        ],
+        [
+         2,
+         59
+        ],
+        [
+         2,
+         60
+        ]
+       ],
+       "kind": "WRITE",
+       "reads_count": 11,
+       "word": [
+        0,
+        2,
+        0,
+        2
+       ],
+       "writes": [
+        [
+         [
+          0,
+          12
+         ],
+         1
+        ]
+       ]
+      }
+     ],
+     "old_producers_actors1_2_addr48": [
+      {
+       "actor": 1,
+       "address": 48,
+       "effective_reads_include_field11": true,
+       "eligible": false,
+       "functional_map": {
+        "word": [
+         0,
+         2,
+         0,
+         2
+        ],
+        "writes": [
+         [
+          [
+           0,
+           9
+          ],
+          0
+         ]
+        ]
+       },
+       "kind": "WRITE",
+       "snapshot_identity_digest": "59ccb03b555096f3f7009173c0e2b47b3d7db5ed19ac3aed55b5f84c4688fe05",
+       "support_keys": [],
+       "word": [
+        0,
+        2,
+        0,
+        2
+       ],
+       "writes": [
+        [
+         [
+          0,
+          9
+         ],
+         0
+        ]
+       ]
+      },
+      {
+       "actor": 2,
+       "address": 48,
+       "effective_reads_include_field11": true,
+       "eligible": false,
+       "functional_map": {
+        "word": [
+         0,
+         2,
+         0,
+         2
+        ],
+        "writes": [
+         [
+          [
+           0,
+           12
+          ],
+          1
+         ]
+        ]
+       },
+       "kind": "WRITE",
+       "snapshot_identity_digest": "3dc3085a01a284c62ee2fc3460ee7a77975adaa8b277a9f4b7d8a460553f5789",
+       "support_keys": [],
+       "word": [
+        0,
+        2,
+        0,
+        2
+       ],
+       "writes": [
+        [
+         [
+          0,
+          12
+         ],
+         1
+        ]
+       ]
+      }
+     ],
+     "participating_relations": [],
+     "q_legal": true,
+     "requested_cost": 40705,
+     "requested_le_GRANT": true,
+     "status": "COMMIT",
+     "step": "step3_after",
+     "tick": 3
+    }
+   ],
+   "status": "LIMITED_CONSTRUCTED_RELATION_STAGE_FEEDBACK_WITNESS_NOT_NATIVE_OR_RECURSIVE_PROOF"
   },
   "executable_external_dependency_mapping": {
    "combination_structure_comparison": {
@@ -34993,10 +36827,11 @@
      "constructed_seeded_archive_not_natural": true,
      "derived_identity_is_content_computed_not_hand_authored": true,
      "eligibility_vs_productive_function": {
-      "changed_material_output_commits_in_scan": 4,
       "eligibility": "o1_support_keys nonempty and effective_reads intersect delta; readiness to participate",
-      "eligible_without_changed_material_output_in_scan": 36,
-      "productive_function": "actual derived write map committed under legal/Q/resource constraints with changed field15 0->2; not merely eligible"
+      "eligible_without_field15_changed_output_in_scan": 36,
+      "field15_changed_output_commits_in_scan": 4,
+      "note_36_not_claim_no_changed_output_or_no_productive_function": "36 is 40 eligible nonempty minus 4 field15-change words; other outputs (control/register/HALT etc.) may still change and need separate productivity definition",
+      "productive_function": "actual derived write map committed under legal/Q/resource constraints with changed field15 0->2; not merely eligible; does not claim other 36 lack productive function under other outputs"
      },
      "external_input_distinction": {
       "archived_call1_token": 1114112,
@@ -35005,6 +36840,16 @@
       "token_is_absent_control": true
      },
      "feedback_scope": "relation-stage content dependency: old product field values occupy word slots 0 and 3 and actual frozen derive computes O1 identity/read-write map; scan shows only (v9,v12)=(0,1) with fixed (v10,v11)=(2,0) writes field15=2. Eligibility support intersection alone is not claimed causal necessity; phrase/input/physical phases not replayed; no native transition; old producers same-value replay in call1 and cleared union is not exclusive attribution.",
+     "identity_levels_and_old_producer_persistence": {
+      "archived_fixed8_changed_product_only_field15": true,
+      "archived_fixed8_feedback_absent_old_reads_exclude_field15": true,
+      "exact_word_not_necessary_for_same_self_write_map": true,
+      "old_producer_functional_write_maps_same": true,
+      "old_producer_locus_word_same_call0_call1": true,
+      "old_producer_read_values_changed_note": "old producers read target window values before/after; full snapshot identity differs despite same word/write functional map",
+      "old_producer_snapshot_identity_changes_call0_call1": true,
+      "snapshot_identity_includes_read_write_values_no_explicit_epoch": true
+     },
      "new_o1_identity_in_call1_derived_and_archive_offered": true,
      "new_o1_identity_not_in_call0_archive_offered": true,
      "new_o1_identity_not_in_call0_derived": true,
@@ -35062,13 +36907,25 @@
     ],
     "finite_content_word_scan": {
      "counts": {
+      "blocked_actor0addr0": 0,
       "changed_field15_0_to_2": 4,
-      "committed_actor0addr0": 40,
+      "committed_actor0addr0_actual_participant": 40,
       "derived_actor0addr0": 49,
       "derived_empty_write": 9,
       "derived_with_write": 40,
       "distinct_actor0addr0_identities": 49,
       "eligible_actor0addr0": 40,
+      "empty_write_kind_counts": {
+       "ALLOC": 9
+      },
+      "kind_counts": {
+       "ALLOC": 9,
+       "HALT": 9,
+       "LOAD": 9,
+       "READ": 9,
+       "WRITE": 4,
+       "control": 9
+      },
       "legal_words": 81,
       "words_total": 81
      },
@@ -35334,6 +37191,1817 @@
     },
     "name": "COM-1 content-derived organization identity/read-write model",
     "purpose": "derive organization identity/read-write maps from legal state content via frozen relations.derive; exhibit archived content-derived formation/feedback witness without preinstalled O1, under relation-stage legal/resource/Q constraints; plus finite content-word scan"
+   },
+   "content_feedback_formation_chain": {
+    "boundaries": [
+     "step1 control P0 field2=2 is a constructed pure variant from step0; step0 equals archived fixed8 call0 relation-stage output and its rows equal archived call1 pre_rel rows at the boundary",
+     "relation-stage starts at post-input/age/gate pre_rel; physical phases not replayed; no native step/World/evolve/fetch/run/new budget/frozen change",
+     "old snapshot identity includes read values and may change while locus/word/write map persists; no epoch field in identity tuple; no persistent functional identity claimed beyond recorded maps",
+     "field11 is in aligned window 9..12 read by old producers' effective reads; this is content-derived feedback, not general feedback theorem or common Phi/9b/10 proof"
+    ],
+    "checks": {
+     "constructed_pure_counterfactual_steps": true,
+     "external_input_not_used": true,
+     "new_archive_witness": false,
+     "old_producer_snapshot_digests": {
+      "step0_archived_call0": [
+       "ccfe1687ae4525167f72fb57ebee24541d7b346ce423734c2ea7ce31d6ea916d",
+       "34cd54765f81582bdd16f6e981eff7fa931c9e5d39508106198c9a172c628bee"
+      ],
+      "step1_constructed_P0_2": [
+       "59ccb03b555096f3f7009173c0e2b47b3d7db5ed19ac3aed55b5f84c4688fe05",
+       "3dc3085a01a284c62ee2fc3460ee7a77975adaa8b277a9f4b7d8a460553f5789"
+      ],
+      "step2_feedback": [
+       "59ccb03b555096f3f7009173c0e2b47b3d7db5ed19ac3aed55b5f84c4688fe05",
+       "3dc3085a01a284c62ee2fc3460ee7a77975adaa8b277a9f4b7d8a460553f5789"
+      ],
+      "step3_after": [
+       "59ccb03b555096f3f7009173c0e2b47b3d7db5ed19ac3aed55b5f84c4688fe05",
+       "3dc3085a01a284c62ee2fc3460ee7a77975adaa8b277a9f4b7d8a460553f5789"
+      ]
+     },
+     "old_producer_snapshot_identity_changes_across_steps": true,
+     "one_formation_feedback_cycle_then_saturation": true,
+     "recursive_unbounded_accumulation_established": false,
+     "step0_old_producers_locus_and_write_maps_stable_all_steps": true,
+     "step0_rows_equal_archive_call1_pre_rel": true,
+     "step1_actor0_derived_new_word0201_writes_field11_changed_0_to_2": true,
+     "step1_cleared_keys": [
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       9
+      ],
+      [
+       0,
+       12
+      ]
+     ],
+     "step1_new_o1_differs_from_step0_actor0_state": true,
+     "step1_old_producer_effective_reads_include_field11": true,
+     "step1_requested_le_GRANT_q_legal_status_COMMIT": true,
+     "step2_actor0_word_changed_0201_to_0221": true,
+     "step2_cleared_keys": [
+      [
+       0,
+       11
+      ]
+     ],
+     "step2_no_changed_writes": true,
+     "step2_old_producers_eligible_with_support_field11": true,
+     "step2_sole_delta_is_field11": true,
+     "step3_delta_empty": true,
+     "step3_no_eligible_or_changed_output": true
+    },
+    "meaning": "Step1 content-derived O1 forms a changed product field11 inside old producers' aligned effective-read window; step2's sole delta field11 reactivates old producers and changes O1 word to0221, but all writes are same-value and cleared; step3 has empty delta/no eligible relations. This supplies a content-dependent formation+feedback witness and its immediate saturation obstruction, not recursive accumulation, natural formation, or native evidence.",
+    "name": "COM-2 content-derived formation+feedback chain followed by saturation",
+    "setup": {
+     "profile": "unified",
+     "step0": "archived fixed8 call0 pure relation-stage state (COMMIT)",
+     "step0_rows_equal_archive_fixed8_call1_pre_rel_rows": true,
+     "step1_constructed_change": {
+      "actor0_P0_field2_after": 2,
+      "actor0_P0_field2_before": 6,
+      "counterfactual_constructed_not_archive": true,
+      "reason": "redirect content-derived WRITE from target15 to target11 inside old producers' target aligned window 9..12"
+     },
+     "step2_step3": "pure relation-stage recurrence from prior rows_out/history_after; no physical phase replay",
+     "surface_calls": "relation_stage_model only; no u1r.step/World/evolve/native recovery",
+     "token": 1114112,
+     "token_is_absent": true
+    },
+    "stages": [
+     {
+      "actor0_addr0": null,
+      "blocked_keys": [],
+      "changed_writes": [
+       {
+        "field": [
+         0,
+         9
+        ],
+        "pre": 2,
+        "value": 0
+       },
+       {
+        "field": [
+         0,
+         12
+        ],
+        "pre": 0,
+        "value": 1
+       }
+      ],
+      "charged_cost": 40696,
+      "cleared_keys": [
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        2
+       ]
+      ],
+      "delta_keys": [
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        2
+       ]
+      ],
+      "derived_relations": [
+       {
+        "actor": 1,
+        "address": 48,
+        "effective_read_keys": [
+         [
+          0,
+          0
+         ],
+         [
+          0,
+          1
+         ],
+         [
+          0,
+          9
+         ],
+         [
+          0,
+          10
+         ],
+         [
+          0,
+          11
+         ],
+         [
+          0,
+          12
+         ],
+         [
+          1,
+          0
+         ],
+         [
+          1,
+          1
+         ],
+         [
+          1,
+          2
+         ],
+         [
+          1,
+          4
+         ],
+         [
+          1,
+          7
+         ],
+         [
+          1,
+          57
+         ],
+         [
+          1,
+          58
+         ],
+         [
+          1,
+          59
+         ],
+         [
+          1,
+          60
+         ]
+        ],
+        "kind": "WRITE",
+        "reads_count": 11,
+        "word": [
+         0,
+         2,
+         0,
+         2
+        ],
+        "writes": [
+         [
+          [
+           0,
+           9
+          ],
+          0
+         ]
+        ]
+       },
+       {
+        "actor": 2,
+        "address": 48,
+        "effective_read_keys": [
+         [
+          0,
+          0
+         ],
+         [
+          0,
+          1
+         ],
+         [
+          0,
+          9
+         ],
+         [
+          0,
+          10
+         ],
+         [
+          0,
+          11
+         ],
+         [
+          0,
+          12
+         ],
+         [
+          2,
+          0
+         ],
+         [
+          2,
+          1
+         ],
+         [
+          2,
+          2
+         ],
+         [
+          2,
+          4
+         ],
+         [
+          2,
+          7
+         ],
+         [
+          2,
+          57
+         ],
+         [
+          2,
+          58
+         ],
+         [
+          2,
+          59
+         ],
+         [
+          2,
+          60
+         ]
+        ],
+        "kind": "WRITE",
+        "reads_count": 11,
+        "word": [
+         0,
+         2,
+         0,
+         2
+        ],
+        "writes": [
+         [
+          [
+           0,
+           12
+          ],
+          1
+         ]
+        ]
+       }
+      ],
+      "old_producers_actors1_2_addr48": [
+       {
+        "actor": 1,
+        "address": 48,
+        "effective_reads_include_field11": true,
+        "eligible": true,
+        "functional_map": {
+         "word": [
+          0,
+          2,
+          0,
+          2
+         ],
+         "writes": [
+          [
+           [
+            0,
+            9
+           ],
+           0
+          ]
+         ]
+        },
+        "kind": "WRITE",
+        "snapshot_identity_digest": "ccfe1687ae4525167f72fb57ebee24541d7b346ce423734c2ea7ce31d6ea916d",
+        "support_keys": [
+         [
+          1,
+          2
+         ]
+        ],
+        "word": [
+         0,
+         2,
+         0,
+         2
+        ],
+        "writes": [
+         [
+          [
+           0,
+           9
+          ],
+          0
+         ]
+        ]
+       },
+       {
+        "actor": 2,
+        "address": 48,
+        "effective_reads_include_field11": true,
+        "eligible": true,
+        "functional_map": {
+         "word": [
+          0,
+          2,
+          0,
+          2
+         ],
+         "writes": [
+          [
+           [
+            0,
+            12
+           ],
+           1
+          ]
+         ]
+        },
+        "kind": "WRITE",
+        "snapshot_identity_digest": "34cd54765f81582bdd16f6e981eff7fa931c9e5d39508106198c9a172c628bee",
+        "support_keys": [
+         [
+          2,
+          2
+         ]
+        ],
+        "word": [
+         0,
+         2,
+         0,
+         2
+        ],
+        "writes": [
+         [
+          [
+           0,
+           12
+          ],
+          1
+         ]
+        ]
+       }
+      ],
+      "participating_relations": [
+       [
+        1,
+        48
+       ],
+       [
+        2,
+        48
+       ]
+      ],
+      "q_legal": true,
+      "requested_cost": 40696,
+      "requested_le_GRANT": true,
+      "status": "COMMIT",
+      "step": "step0_archived_call0",
+      "tick": 0
+     },
+     {
+      "actor0_addr0": {
+       "actual_participant": true,
+       "blocked_by_whole_writer_key": false,
+       "effective_read_keys": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         0,
+         4
+        ],
+        [
+         0,
+         9
+        ],
+        [
+         0,
+         10
+        ],
+        [
+         0,
+         11
+        ],
+        [
+         0,
+         12
+        ]
+       ],
+       "eligible": true,
+       "kind": "WRITE",
+       "reads": [
+        [
+         [
+          0,
+          1
+         ],
+         2
+        ],
+        [
+         [
+          0,
+          2
+         ],
+         2
+        ],
+        [
+         [
+          0,
+          4
+         ],
+         2
+        ],
+        [
+         [
+          0,
+          9
+         ],
+         0
+        ],
+        [
+         [
+          0,
+          10
+         ],
+         2
+        ],
+        [
+         [
+          0,
+          11
+         ],
+         0
+        ],
+        [
+         [
+          0,
+          12
+         ],
+         1
+        ]
+       ],
+       "snapshot_identity_digest": "63bc3c7eab48aa1d3e25217b9e5f3f2940f0ef6fbc04b0f67dd97f9b93e57b8e",
+       "support_keys": [
+        [
+         0,
+         2
+        ],
+        [
+         0,
+         9
+        ],
+        [
+         0,
+         12
+        ]
+       ],
+       "word": [
+        0,
+        2,
+        0,
+        1
+       ],
+       "writes": [
+        [
+         [
+          0,
+          11
+         ],
+         2
+        ]
+       ]
+      },
+      "blocked_keys": [],
+      "changed_writes": [
+       {
+        "field": [
+         0,
+         11
+        ],
+        "pre": 0,
+        "value": 2
+       }
+      ],
+      "charged_cost": 40705,
+      "cleared_keys": [
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        9
+       ],
+       [
+        0,
+        12
+       ]
+      ],
+      "delta_keys": [
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        9
+       ],
+       [
+        0,
+        12
+       ]
+      ],
+      "derived_relations": [
+       {
+        "actor": 0,
+        "address": 0,
+        "effective_read_keys": [
+         [
+          0,
+          0
+         ],
+         [
+          0,
+          1
+         ],
+         [
+          0,
+          2
+         ],
+         [
+          0,
+          4
+         ],
+         [
+          0,
+          9
+         ],
+         [
+          0,
+          10
+         ],
+         [
+          0,
+          11
+         ],
+         [
+          0,
+          12
+         ]
+        ],
+        "kind": "WRITE",
+        "reads_count": 7,
+        "word": [
+         0,
+         2,
+         0,
+         1
+        ],
+        "writes": [
+         [
+          [
+           0,
+           11
+          ],
+          2
+         ]
+        ]
+       },
+       {
+        "actor": 1,
+        "address": 48,
+        "effective_read_keys": [
+         [
+          0,
+          0
+         ],
+         [
+          0,
+          1
+         ],
+         [
+          0,
+          9
+         ],
+         [
+          0,
+          10
+         ],
+         [
+          0,
+          11
+         ],
+         [
+          0,
+          12
+         ],
+         [
+          1,
+          0
+         ],
+         [
+          1,
+          1
+         ],
+         [
+          1,
+          2
+         ],
+         [
+          1,
+          4
+         ],
+         [
+          1,
+          7
+         ],
+         [
+          1,
+          57
+         ],
+         [
+          1,
+          58
+         ],
+         [
+          1,
+          59
+         ],
+         [
+          1,
+          60
+         ]
+        ],
+        "kind": "WRITE",
+        "reads_count": 11,
+        "word": [
+         0,
+         2,
+         0,
+         2
+        ],
+        "writes": [
+         [
+          [
+           0,
+           9
+          ],
+          0
+         ]
+        ]
+       },
+       {
+        "actor": 2,
+        "address": 48,
+        "effective_read_keys": [
+         [
+          0,
+          0
+         ],
+         [
+          0,
+          1
+         ],
+         [
+          0,
+          9
+         ],
+         [
+          0,
+          10
+         ],
+         [
+          0,
+          11
+         ],
+         [
+          0,
+          12
+         ],
+         [
+          2,
+          0
+         ],
+         [
+          2,
+          1
+         ],
+         [
+          2,
+          2
+         ],
+         [
+          2,
+          4
+         ],
+         [
+          2,
+          7
+         ],
+         [
+          2,
+          57
+         ],
+         [
+          2,
+          58
+         ],
+         [
+          2,
+          59
+         ],
+         [
+          2,
+          60
+         ]
+        ],
+        "kind": "WRITE",
+        "reads_count": 11,
+        "word": [
+         0,
+         2,
+         0,
+         2
+        ],
+        "writes": [
+         [
+          [
+           0,
+           12
+          ],
+          1
+         ]
+        ]
+       }
+      ],
+      "old_producers_actors1_2_addr48": [
+       {
+        "actor": 1,
+        "address": 48,
+        "effective_reads_include_field11": true,
+        "eligible": true,
+        "functional_map": {
+         "word": [
+          0,
+          2,
+          0,
+          2
+         ],
+         "writes": [
+          [
+           [
+            0,
+            9
+           ],
+           0
+          ]
+         ]
+        },
+        "kind": "WRITE",
+        "snapshot_identity_digest": "59ccb03b555096f3f7009173c0e2b47b3d7db5ed19ac3aed55b5f84c4688fe05",
+        "support_keys": [
+         [
+          0,
+          9
+         ],
+         [
+          0,
+          12
+         ]
+        ],
+        "word": [
+         0,
+         2,
+         0,
+         2
+        ],
+        "writes": [
+         [
+          [
+           0,
+           9
+          ],
+          0
+         ]
+        ]
+       },
+       {
+        "actor": 2,
+        "address": 48,
+        "effective_reads_include_field11": true,
+        "eligible": true,
+        "functional_map": {
+         "word": [
+          0,
+          2,
+          0,
+          2
+         ],
+         "writes": [
+          [
+           [
+            0,
+            12
+           ],
+           1
+          ]
+         ]
+        },
+        "kind": "WRITE",
+        "snapshot_identity_digest": "3dc3085a01a284c62ee2fc3460ee7a77975adaa8b277a9f4b7d8a460553f5789",
+        "support_keys": [
+         [
+          0,
+          9
+         ],
+         [
+          0,
+          12
+         ]
+        ],
+        "word": [
+         0,
+         2,
+         0,
+         2
+        ],
+        "writes": [
+         [
+          [
+           0,
+           12
+          ],
+          1
+         ]
+        ]
+       }
+      ],
+      "participating_relations": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        48
+       ],
+       [
+        2,
+        48
+       ]
+      ],
+      "q_legal": true,
+      "requested_cost": 40705,
+      "requested_le_GRANT": true,
+      "status": "COMMIT",
+      "step": "step1_constructed_P0_2",
+      "tick": 1
+     },
+     {
+      "actor0_addr0": {
+       "actual_participant": true,
+       "blocked_by_whole_writer_key": false,
+       "effective_read_keys": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         0,
+         4
+        ],
+        [
+         0,
+         9
+        ],
+        [
+         0,
+         10
+        ],
+        [
+         0,
+         11
+        ],
+        [
+         0,
+         12
+        ]
+       ],
+       "eligible": true,
+       "kind": "WRITE",
+       "reads": [
+        [
+         [
+          0,
+          1
+         ],
+         2
+        ],
+        [
+         [
+          0,
+          2
+         ],
+         2
+        ],
+        [
+         [
+          0,
+          4
+         ],
+         2
+        ],
+        [
+         [
+          0,
+          9
+         ],
+         0
+        ],
+        [
+         [
+          0,
+          10
+         ],
+         2
+        ],
+        [
+         [
+          0,
+          11
+         ],
+         2
+        ],
+        [
+         [
+          0,
+          12
+         ],
+         1
+        ]
+       ],
+       "snapshot_identity_digest": "fe6755fece697a93048db773135ecf58f411377a84d7c9726d52aa632048fcbe",
+       "support_keys": [
+        [
+         0,
+         11
+        ]
+       ],
+       "word": [
+        0,
+        2,
+        2,
+        1
+       ],
+       "writes": [
+        [
+         [
+          0,
+          11
+         ],
+         2
+        ]
+       ]
+      },
+      "blocked_keys": [],
+      "changed_writes": [],
+      "charged_cost": 40705,
+      "cleared_keys": [
+       [
+        0,
+        11
+       ]
+      ],
+      "delta_keys": [
+       [
+        0,
+        11
+       ]
+      ],
+      "derived_relations": [
+       {
+        "actor": 0,
+        "address": 0,
+        "effective_read_keys": [
+         [
+          0,
+          0
+         ],
+         [
+          0,
+          1
+         ],
+         [
+          0,
+          2
+         ],
+         [
+          0,
+          4
+         ],
+         [
+          0,
+          9
+         ],
+         [
+          0,
+          10
+         ],
+         [
+          0,
+          11
+         ],
+         [
+          0,
+          12
+         ]
+        ],
+        "kind": "WRITE",
+        "reads_count": 7,
+        "word": [
+         0,
+         2,
+         2,
+         1
+        ],
+        "writes": [
+         [
+          [
+           0,
+           11
+          ],
+          2
+         ]
+        ]
+       },
+       {
+        "actor": 1,
+        "address": 48,
+        "effective_read_keys": [
+         [
+          0,
+          0
+         ],
+         [
+          0,
+          1
+         ],
+         [
+          0,
+          9
+         ],
+         [
+          0,
+          10
+         ],
+         [
+          0,
+          11
+         ],
+         [
+          0,
+          12
+         ],
+         [
+          1,
+          0
+         ],
+         [
+          1,
+          1
+         ],
+         [
+          1,
+          2
+         ],
+         [
+          1,
+          4
+         ],
+         [
+          1,
+          7
+         ],
+         [
+          1,
+          57
+         ],
+         [
+          1,
+          58
+         ],
+         [
+          1,
+          59
+         ],
+         [
+          1,
+          60
+         ]
+        ],
+        "kind": "WRITE",
+        "reads_count": 11,
+        "word": [
+         0,
+         2,
+         0,
+         2
+        ],
+        "writes": [
+         [
+          [
+           0,
+           9
+          ],
+          0
+         ]
+        ]
+       },
+       {
+        "actor": 2,
+        "address": 48,
+        "effective_read_keys": [
+         [
+          0,
+          0
+         ],
+         [
+          0,
+          1
+         ],
+         [
+          0,
+          9
+         ],
+         [
+          0,
+          10
+         ],
+         [
+          0,
+          11
+         ],
+         [
+          0,
+          12
+         ],
+         [
+          2,
+          0
+         ],
+         [
+          2,
+          1
+         ],
+         [
+          2,
+          2
+         ],
+         [
+          2,
+          4
+         ],
+         [
+          2,
+          7
+         ],
+         [
+          2,
+          57
+         ],
+         [
+          2,
+          58
+         ],
+         [
+          2,
+          59
+         ],
+         [
+          2,
+          60
+         ]
+        ],
+        "kind": "WRITE",
+        "reads_count": 11,
+        "word": [
+         0,
+         2,
+         0,
+         2
+        ],
+        "writes": [
+         [
+          [
+           0,
+           12
+          ],
+          1
+         ]
+        ]
+       }
+      ],
+      "old_producers_actors1_2_addr48": [
+       {
+        "actor": 1,
+        "address": 48,
+        "effective_reads_include_field11": true,
+        "eligible": true,
+        "functional_map": {
+         "word": [
+          0,
+          2,
+          0,
+          2
+         ],
+         "writes": [
+          [
+           [
+            0,
+            9
+           ],
+           0
+          ]
+         ]
+        },
+        "kind": "WRITE",
+        "snapshot_identity_digest": "59ccb03b555096f3f7009173c0e2b47b3d7db5ed19ac3aed55b5f84c4688fe05",
+        "support_keys": [
+         [
+          0,
+          11
+         ]
+        ],
+        "word": [
+         0,
+         2,
+         0,
+         2
+        ],
+        "writes": [
+         [
+          [
+           0,
+           9
+          ],
+          0
+         ]
+        ]
+       },
+       {
+        "actor": 2,
+        "address": 48,
+        "effective_reads_include_field11": true,
+        "eligible": true,
+        "functional_map": {
+         "word": [
+          0,
+          2,
+          0,
+          2
+         ],
+         "writes": [
+          [
+           [
+            0,
+            12
+           ],
+           1
+          ]
+         ]
+        },
+        "kind": "WRITE",
+        "snapshot_identity_digest": "3dc3085a01a284c62ee2fc3460ee7a77975adaa8b277a9f4b7d8a460553f5789",
+        "support_keys": [
+         [
+          0,
+          11
+         ]
+        ],
+        "word": [
+         0,
+         2,
+         0,
+         2
+        ],
+        "writes": [
+         [
+          [
+           0,
+           12
+          ],
+          1
+         ]
+        ]
+       }
+      ],
+      "participating_relations": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        48
+       ],
+       [
+        2,
+        48
+       ]
+      ],
+      "q_legal": true,
+      "requested_cost": 40705,
+      "requested_le_GRANT": true,
+      "status": "COMMIT",
+      "step": "step2_feedback",
+      "tick": 2
+     },
+     {
+      "actor0_addr0": {
+       "actual_participant": false,
+       "blocked_by_whole_writer_key": false,
+       "effective_read_keys": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         1
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         0,
+         4
+        ],
+        [
+         0,
+         9
+        ],
+        [
+         0,
+         10
+        ],
+        [
+         0,
+         11
+        ],
+        [
+         0,
+         12
+        ]
+       ],
+       "eligible": false,
+       "kind": "WRITE",
+       "reads": [
+        [
+         [
+          0,
+          1
+         ],
+         2
+        ],
+        [
+         [
+          0,
+          2
+         ],
+         2
+        ],
+        [
+         [
+          0,
+          4
+         ],
+         2
+        ],
+        [
+         [
+          0,
+          9
+         ],
+         0
+        ],
+        [
+         [
+          0,
+          10
+         ],
+         2
+        ],
+        [
+         [
+          0,
+          11
+         ],
+         2
+        ],
+        [
+         [
+          0,
+          12
+         ],
+         1
+        ]
+       ],
+       "snapshot_identity_digest": "fe6755fece697a93048db773135ecf58f411377a84d7c9726d52aa632048fcbe",
+       "support_keys": [],
+       "word": [
+        0,
+        2,
+        2,
+        1
+       ],
+       "writes": [
+        [
+         [
+          0,
+          11
+         ],
+         2
+        ]
+       ]
+      },
+      "blocked_keys": [],
+      "changed_writes": [],
+      "charged_cost": 40705,
+      "cleared_keys": [],
+      "delta_keys": [],
+      "derived_relations": [
+       {
+        "actor": 0,
+        "address": 0,
+        "effective_read_keys": [
+         [
+          0,
+          0
+         ],
+         [
+          0,
+          1
+         ],
+         [
+          0,
+          2
+         ],
+         [
+          0,
+          4
+         ],
+         [
+          0,
+          9
+         ],
+         [
+          0,
+          10
+         ],
+         [
+          0,
+          11
+         ],
+         [
+          0,
+          12
+         ]
+        ],
+        "kind": "WRITE",
+        "reads_count": 7,
+        "word": [
+         0,
+         2,
+         2,
+         1
+        ],
+        "writes": [
+         [
+          [
+           0,
+           11
+          ],
+          2
+         ]
+        ]
+       },
+       {
+        "actor": 1,
+        "address": 48,
+        "effective_read_keys": [
+         [
+          0,
+          0
+         ],
+         [
+          0,
+          1
+         ],
+         [
+          0,
+          9
+         ],
+         [
+          0,
+          10
+         ],
+         [
+          0,
+          11
+         ],
+         [
+          0,
+          12
+         ],
+         [
+          1,
+          0
+         ],
+         [
+          1,
+          1
+         ],
+         [
+          1,
+          2
+         ],
+         [
+          1,
+          4
+         ],
+         [
+          1,
+          7
+         ],
+         [
+          1,
+          57
+         ],
+         [
+          1,
+          58
+         ],
+         [
+          1,
+          59
+         ],
+         [
+          1,
+          60
+         ]
+        ],
+        "kind": "WRITE",
+        "reads_count": 11,
+        "word": [
+         0,
+         2,
+         0,
+         2
+        ],
+        "writes": [
+         [
+          [
+           0,
+           9
+          ],
+          0
+         ]
+        ]
+       },
+       {
+        "actor": 2,
+        "address": 48,
+        "effective_read_keys": [
+         [
+          0,
+          0
+         ],
+         [
+          0,
+          1
+         ],
+         [
+          0,
+          9
+         ],
+         [
+          0,
+          10
+         ],
+         [
+          0,
+          11
+         ],
+         [
+          0,
+          12
+         ],
+         [
+          2,
+          0
+         ],
+         [
+          2,
+          1
+         ],
+         [
+          2,
+          2
+         ],
+         [
+          2,
+          4
+         ],
+         [
+          2,
+          7
+         ],
+         [
+          2,
+          57
+         ],
+         [
+          2,
+          58
+         ],
+         [
+          2,
+          59
+         ],
+         [
+          2,
+          60
+         ]
+        ],
+        "kind": "WRITE",
+        "reads_count": 11,
+        "word": [
+         0,
+         2,
+         0,
+         2
+        ],
+        "writes": [
+         [
+          [
+           0,
+           12
+          ],
+          1
+         ]
+        ]
+       }
+      ],
+      "old_producers_actors1_2_addr48": [
+       {
+        "actor": 1,
+        "address": 48,
+        "effective_reads_include_field11": true,
+        "eligible": false,
+        "functional_map": {
+         "word": [
+          0,
+          2,
+          0,
+          2
+         ],
+         "writes": [
+          [
+           [
+            0,
+            9
+           ],
+           0
+          ]
+         ]
+        },
+        "kind": "WRITE",
+        "snapshot_identity_digest": "59ccb03b555096f3f7009173c0e2b47b3d7db5ed19ac3aed55b5f84c4688fe05",
+        "support_keys": [],
+        "word": [
+         0,
+         2,
+         0,
+         2
+        ],
+        "writes": [
+         [
+          [
+           0,
+           9
+          ],
+          0
+         ]
+        ]
+       },
+       {
+        "actor": 2,
+        "address": 48,
+        "effective_reads_include_field11": true,
+        "eligible": false,
+        "functional_map": {
+         "word": [
+          0,
+          2,
+          0,
+          2
+         ],
+         "writes": [
+          [
+           [
+            0,
+            12
+           ],
+           1
+          ]
+         ]
+        },
+        "kind": "WRITE",
+        "snapshot_identity_digest": "3dc3085a01a284c62ee2fc3460ee7a77975adaa8b277a9f4b7d8a460553f5789",
+        "support_keys": [],
+        "word": [
+         0,
+         2,
+         0,
+         2
+        ],
+        "writes": [
+         [
+          [
+           0,
+           12
+          ],
+          1
+         ]
+        ]
+       }
+      ],
+      "participating_relations": [],
+      "q_legal": true,
+      "requested_cost": 40705,
+      "requested_le_GRANT": true,
+      "status": "COMMIT",
+      "step": "step3_after",
+      "tick": 3
+     }
+    ],
+    "status": "LIMITED_CONSTRUCTED_RELATION_STAGE_FEEDBACK_WITNESS_NOT_NATIVE_OR_RECURSIVE_PROOF"
    },
    "exact_inheritance_constraints_conditional_on_exact_projection_not_universal_necessity": true,
    "explicit_combination_law_reuse": {

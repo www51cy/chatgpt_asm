@@ -6110,10 +6110,14 @@ def main():
             "words_total": 0, "legal_words": 0,
             "derived_actor0addr0": 0, "derived_empty_write": 0,
             "derived_with_write": 0, "eligible_actor0addr0": 0,
-            "committed_actor0addr0": 0, "changed_field15_0_to_2": 0,
+            "committed_actor0addr0_actual_participant": 0,
+            "blocked_actor0addr0": 0,
+            "changed_field15_0_to_2": 0,
             "distinct_actor0addr0_identities": 0,
         }
         scan_ids = set()
+        kind_counts = {}
+        empty_kind_counts = {}
         target_word_rows = []
         focus_rows = []
         for vals in itertools.product((0, 1, 2), repeat=4):
@@ -6139,14 +6143,24 @@ def main():
                 scan_counts["derived_actor0addr0"] += 1
                 for r in r0s:
                     scan_ids.add(content_rel_identity(r))
+                    kk = r["kind"]
+                    kk_group = "control" if kk in ("NEXT0", "SET0", "ZERO0") else kk
+                    kind_counts[kk_group] = kind_counts.get(kk_group, 0) + 1
+                    if not r["writes"]:
+                        empty_kind_counts[kk_group] = empty_kind_counts.get(kk_group, 0) + 1
+                blocked_set = {tuple(map(int, k)) for k in as_list(mv.get("blocked_keys"))}
+                is_blocked = any(tuple(map(int, w[0])) in blocked_set for w in writes0)
                 if writes0:
                     scan_counts["derived_with_write"] += 1
                 else:
                     scan_counts["derived_empty_write"] += 1
                 if sup and sup["eligible"]:
                     scan_counts["eligible_actor0addr0"] += 1
-                if writes0 and sup and sup["eligible"] and mv["status"] == "COMMIT":
-                    scan_counts["committed_actor0addr0"] += 1
+                if (writes0 and sup and sup["eligible"] and mv["status"] == "COMMIT"
+                        and not is_blocked):
+                    scan_counts["committed_actor0addr0_actual_participant"] += 1
+                if is_blocked:
+                    scan_counts["blocked_actor0addr0"] += 1
             if changed15:
                 scan_counts["changed_field15_0_to_2"] += 1
             target15_w = bool(writes0 and any(
@@ -6161,12 +6175,18 @@ def main():
             if vals[1] == 2 and vals[2] == 0:
                 focus_rows.append(row)
         scan_counts["distinct_actor0addr0_identities"] = len(scan_ids)
+        scan_counts["kind_counts"] = kind_counts
+        scan_counts["empty_write_kind_counts"] = empty_kind_counts
         assert scan_counts["words_total"] == 81 and scan_counts["legal_words"] == 81
         assert scan_counts["derived_actor0addr0"] == 49
         assert scan_counts["derived_with_write"] == 40
         assert scan_counts["eligible_actor0addr0"] == 40
-        assert scan_counts["committed_actor0addr0"] == 40
+        assert scan_counts["committed_actor0addr0_actual_participant"] == 40
+        assert scan_counts["blocked_actor0addr0"] == 0
         assert scan_counts["changed_field15_0_to_2"] == 4
+        assert kind_counts.get("WRITE") == 4 and kind_counts.get("READ") == 9
+        assert kind_counts.get("ALLOC") == 9 and kind_counts.get("HALT") == 9
+        assert kind_counts.get("LOAD") == 9 and kind_counts.get("control") == 9
         assert sorted(actual_word) == [0, 0, 1, 2] and tuple(actual_word) == (0, 2, 0, 1)
         focus_by_word = {tuple(r["word"]): r for r in focus_rows}
         actual_feedback = {
@@ -6204,11 +6224,40 @@ def main():
             "call1_changed_writes": f1_stage["changed_writes"],
             "call1_blocked_keys": f1_stage["blocked_keys"],
             "call1_archive_model_all_checks_true": all_checks_true(f1_match),
+            "identity_levels_and_old_producer_persistence": {
+                "snapshot_identity_includes_read_write_values_no_explicit_epoch": True,
+                "old_producer_locus_word_same_call0_call1": bool(
+                    sorted((r["actor"], r["address"], r["kind"], tuple(r["word"]))
+                           for r in f0_stage["derived_relations"]
+                           if r["writes"])
+                    == sorted((r["actor"], r["address"], r["kind"], tuple(r["word"]))
+                              for r in f1_stage["derived_relations"]
+                              if r["writes"] and int(r["actor"]) in (1, 2))),
+                "old_producer_functional_write_maps_same": bool(
+                    sorted((r["actor"], r["address"], r["kind"], tuple(r["word"]), tuple((tuple(w[0]), int(w[1])) for w in r["writes"]))
+                           for r in f0_stage["derived_relations"] if r["writes"])
+                    == sorted((r["actor"], r["address"], r["kind"], tuple(r["word"]), tuple((tuple(w[0]), int(w[1])) for w in r["writes"]))
+                              for r in f1_stage["derived_relations"] if r["writes"] and int(r["actor"]) in (1, 2))),
+                "old_producer_snapshot_identity_changes_call0_call1": bool(
+                    {content_rel_identity(r) for r in f0_stage["derived_relations"] if r["writes"]}
+                    != {content_rel_identity(r) for r in f1_stage["derived_relations"]
+                        if r["writes"] and int(r["actor"]) in (1, 2)}),
+                "old_producer_read_values_changed_note": "old producers read target window values before/after; full snapshot identity differs despite same word/write functional map",
+                "archived_fixed8_feedback_absent_old_reads_exclude_field15": bool(
+                    all((0, 15) not in eff(r) for r in f1_stage["derived_relations"]
+                        if int(r["actor"]) in (1, 2) and int(r["address"]) == 48)),
+                "archived_fixed8_changed_product_only_field15": f1_stage["changed_writes"] == [
+                    {"field": [0, 15], "pre": 0, "value": 2}],
+                "exact_word_not_necessary_for_same_self_write_map": bool(
+                    scan_counts["changed_field15_0_to_2"] == 4
+                    and all(r["writes"] == [[[0, 15], 2]] for r in target_word_rows)),
+            },
             "eligibility_vs_productive_function": {
                 "eligibility": "o1_support_keys nonempty and effective_reads intersect delta; readiness to participate",
-                "productive_function": "actual derived write map committed under legal/Q/resource constraints with changed field15 0->2; not merely eligible",
-                "eligible_without_changed_material_output_in_scan": scan_counts["eligible_actor0addr0"] - scan_counts["changed_field15_0_to_2"],
-                "changed_material_output_commits_in_scan": scan_counts["changed_field15_0_to_2"],
+                "productive_function": "actual derived write map committed under legal/Q/resource constraints with changed field15 0->2; not merely eligible; does not claim other 36 lack productive function under other outputs",
+                "eligible_without_field15_changed_output_in_scan": scan_counts["eligible_actor0addr0"] - scan_counts["changed_field15_0_to_2"],
+                "field15_changed_output_commits_in_scan": scan_counts["changed_field15_0_to_2"],
+                "note_36_not_claim_no_changed_output_or_no_productive_function": "36 is 40 eligible nonempty minus 4 field15-change words; other outputs (control/register/HALT etc.) may still change and need separate productivity definition",
             },
             "external_input_distinction": {
                 "archived_call1_token": token1,
@@ -6260,6 +6309,189 @@ def main():
     content_derived_organization_model = content_derived_model()
     requirement_witness["content_derived_organization_model"] = content_derived_organization_model
     unified_org_model["content_derived_organization_model"] = content_derived_organization_model
+
+    # --- AUD-803: content-derived formation + feedback construction, then saturation.
+    # Step0 is archived fixed8 call0 relation-stage output; step1 changes control P0
+    # (constructed counterfactual), then steps2-3 are pure relation-stage recurrence.
+    def content_feedback_chain():
+        tick0 = int(f0["tick"]); token0 = int(f0["token"]); profile0 = f0["profile"]
+        X0_out = f0_stage["_rows_out"]
+        H0_after = f0_stage["_history_after"]
+        archive_call1_rows = tuple(tuple(int(x) for x in r) for r in f1["pre_rel"])
+        step0_rows_equal_call1_pre_rel = (X0_out == archive_call1_rows)
+        # constructed step1 control change: actor0 P0 field2 6 -> 2
+        X1_l = [list(r) for r in X0_out]
+        p0_before = int(X1_l[0][2])
+        X1_l[0][2] = 2
+        X1_c = tuple(tuple(r) for r in X1_l)
+        s1 = relation_stage_model(X1_c, H0_after, tick0 + 1, token0, profile0, "feedback_step1")
+        s2 = relation_stage_model(s1["_rows_out"], s1["_history_after"], tick0 + 2, token0, profile0, "feedback_step2")
+        s3 = relation_stage_model(s2["_rows_out"], s2["_history_after"], tick0 + 3, token0, profile0, "feedback_step3")
+        stages = [("step0_archived_call0", f0_stage), ("step1_constructed_P0_2", s1),
+                  ("step2_feedback", s2), ("step3_after", s3)]
+
+        def summarize_stage(name, m, tick_val):
+            rels = m["derived_relations"]
+            sup_by_key = {(int(s["actor"]), int(s["address"])): s for s in m["support_independent"]}
+            blocked = {tuple(map(int, k)) for k in as_list(m.get("blocked_keys"))}
+            out = {
+                "step": name,
+                "tick": int(tick_val),
+                "status": m["status"], "q_legal": m["q_legal"],
+                "requested_cost": m["requested_cost"], "charged_cost": m["charged_cost"],
+                "requested_le_GRANT": m["requested_cost"] <= GRANT,
+                "blocked_keys": m["blocked_keys"],
+                "delta_keys": m["delta_keys"],
+                "cleared_keys": m["cleared"],
+                "changed_writes": m["changed_writes"],
+                "derived_relations": [
+                    {"actor": r["actor"], "address": r["address"], "kind": r["kind"],
+                     "word": r["word"], "writes": r["writes"],
+                     "reads_count": len(r["reads"]),
+                     "effective_read_keys": [list(k) for k in sorted(eff(r))]}
+                    for r in rels
+                ],
+                "old_producers_actors1_2_addr48": [],
+                "actor0_addr0": None,
+                "participating_relations": [],
+            }
+            for r in rels:
+                key = (int(r["actor"]), int(r["address"]))
+                sup = sup_by_key.get(key)
+                if int(r["actor"]) in (1, 2) and int(r["address"]) == 48:
+                    out["old_producers_actors1_2_addr48"].append({
+                        "actor": int(r["actor"]), "address": int(r["address"]),
+                        "kind": r["kind"], "word": r["word"], "writes": r["writes"],
+                        "snapshot_identity_digest": digest_obj({
+                            "actor": r["actor"], "address": r["address"], "kind": r["kind"],
+                            "word": r["word"], "reads": r["reads"], "writes": r["writes"]}),
+                        "functional_map": {"word": r["word"], "writes": r["writes"]},
+                        "support_keys": sup["keys"] if sup else None,
+                        "eligible": bool(sup and sup["eligible"]),
+                        "effective_reads_include_field11": [0, 11] in [list(k) for k in eff(r)],
+                    })
+                if int(r["actor"]) == 0 and int(r["address"]) == 0:
+                    is_blocked = any(tuple(map(int, w[0])) in blocked for w in r["writes"])
+                    out["actor0_addr0"] = {
+                        "kind": r["kind"], "word": r["word"], "writes": r["writes"],
+                        "reads": r["reads"],
+                        "effective_read_keys": [list(k) for k in sorted(eff(r))],
+                        "support_keys": sup["keys"] if sup else None,
+                        "eligible": bool(sup and sup["eligible"]),
+                        "blocked_by_whole_writer_key": is_blocked,
+                        "actual_participant": bool(sup and sup["eligible"] and r["writes"]
+                                                    and m["status"] == "COMMIT" and not is_blocked),
+                        "snapshot_identity_digest": digest_obj({
+                            "actor": r["actor"], "address": r["address"], "kind": r["kind"],
+                            "word": r["word"], "reads": r["reads"], "writes": r["writes"]}),
+                    }
+                if sup and sup["eligible"] and r["writes"] and m["status"] == "COMMIT":
+                    is_blocked = any(tuple(map(int, w[0])) in blocked for w in r["writes"])
+                    if not is_blocked:
+                        out["participating_relations"].append([int(r["actor"]), int(r["address"])])
+            return out
+
+        tick_vals = [tick0, tick0 + 1, tick0 + 2, tick0 + 3]
+        summaries = [summarize_stage(name, m, tv) for (name, m), tv in zip(stages, tick_vals)]
+        summary_by = {x["step"]: x for x in summaries}
+        st0, st1, st2, st3 = [summary_by[n] for n in
+                              ("step0_archived_call0", "step1_constructed_P0_2",
+                               "step2_feedback", "step3_after")]
+        step0_new_word = [int(f0["pre_rel"][0][M + i]) for i in range(4)]
+        step0_old_func = [(x["actor"], tuple(x["word"]), tuple(tuple(w) for w in x["writes"]))
+                          for x in st0["old_producers_actors1_2_addr48"]]
+        old_funcs_stable = all(
+            [(x["actor"], tuple(x["word"]), tuple(tuple(w) for w in x["writes"]))
+             for x in st["old_producers_actors1_2_addr48"]] == step0_old_func
+            for st in summaries)
+        old_loci_same = all(
+            all(x["kind"] == "WRITE" and x["word"] == [0, 2, 0, 2] and x["writes"] in
+                ([[[0, 9], 0]], [[[0, 12], 1]]) for x in st["old_producers_actors1_2_addr48"])
+            for st in summaries)
+        old_snapshot_digests = {
+            s["step"]: [x["snapshot_identity_digest"] for x in s["old_producers_actors1_2_addr48"]]
+            for s in summaries
+        }
+        old_snapshot_changes = len({tuple(v) for v in old_snapshot_digests.values()}) > 1
+        step0_o1_absorbed = st0["actor0_addr0"]
+        step1_o1 = st1["actor0_addr0"]
+        step2_o1 = st2["actor0_addr0"]
+        feedback_field = [0, 11]
+        step1_new_for_11 = bool(
+            step1_o1 and step1_o1["actual_participant"]
+            and step1_o1["word"] == [0, 2, 0, 1]
+            and step1_o1["writes"] == [[[0, 11], 2]]
+            and any(list(map(int, w["field"])) == feedback_field
+                    and int(w["pre"]) == 0 and int(w["value"]) == 2
+                    for w in st1["changed_writes"]))
+        old_reads_include11 = all(x["effective_reads_include_field11"]
+                                  for x in st1["old_producers_actors1_2_addr48"])
+        step2_old_eligible_via11 = all(x["eligible"] and x["support_keys"] == [[0, 11]]
+                                       for x in st2["old_producers_actors1_2_addr48"])
+        step2_o1_word_0221 = bool(step2_o1 and step2_o1["word"] == [0, 2, 2, 1])
+        step2_no_changed = st2["changed_writes"] == []
+        step3_empty_delta = st3["delta_keys"] == []
+        step3_no_eligible = len(st3["participating_relations"]) == 0 and (
+            st3["actor0_addr0"] is None or not st3["actor0_addr0"]["eligible"])
+        step1_o1_new_vs_step0 = bool(
+            step1_o1 and (st0["actor0_addr0"] is None
+                          or step1_o1["snapshot_identity_digest"] != st0["actor0_addr0"]["snapshot_identity_digest"]
+                          or step1_o1["word"] != st0["actor0_addr0"]["word"]))
+        return {
+            "name": "COM-2 content-derived formation+feedback chain followed by saturation",
+            "status": "LIMITED_CONSTRUCTED_RELATION_STAGE_FEEDBACK_WITNESS_NOT_NATIVE_OR_RECURSIVE_PROOF",
+            "setup": {
+                "step0": "archived fixed8 call0 pure relation-stage state (COMMIT)",
+                "step0_rows_equal_archive_fixed8_call1_pre_rel_rows": step0_rows_equal_call1_pre_rel,
+                "step1_constructed_change": {
+                    "actor0_P0_field2_before": p0_before, "actor0_P0_field2_after": 2,
+                    "reason": "redirect content-derived WRITE from target15 to target11 inside old producers' target aligned window 9..12",
+                    "counterfactual_constructed_not_archive": True,
+                },
+                "step2_step3": "pure relation-stage recurrence from prior rows_out/history_after; no physical phase replay",
+                "surface_calls": "relation_stage_model only; no u1r.step/World/evolve/native recovery",
+                "token": token0, "token_is_absent": token0 == 1114112,
+                "profile": profile0,
+            },
+            "stages": summaries,
+            "checks": {
+                "step0_rows_equal_archive_call1_pre_rel": step0_rows_equal_call1_pre_rel,
+                "step0_old_producers_locus_and_write_maps_stable_all_steps": bool(old_loci_same and old_funcs_stable),
+                "old_producer_snapshot_identity_changes_across_steps": bool(old_snapshot_changes),
+                "old_producer_snapshot_digests": old_snapshot_digests,
+                "step1_actor0_derived_new_word0201_writes_field11_changed_0_to_2": step1_new_for_11,
+                "step1_new_o1_differs_from_step0_actor0_state": step1_o1_new_vs_step0,
+                "step1_old_producer_effective_reads_include_field11": old_reads_include11,
+                "step1_requested_le_GRANT_q_legal_status_COMMIT": bool(
+                    st1["requested_le_GRANT"] and st1["q_legal"] and st1["status"] == "COMMIT"),
+                "step1_cleared_keys": st1["cleared_keys"],
+                "step2_sole_delta_is_field11": st2["delta_keys"] == [[0, 11]],
+                "step2_old_producers_eligible_with_support_field11": step2_old_eligible_via11,
+                "step2_actor0_word_changed_0201_to_0221": step2_o1_word_0221,
+                "step2_no_changed_writes": step2_no_changed,
+                "step2_cleared_keys": st2["cleared_keys"],
+                "step3_delta_empty": step3_empty_delta,
+                "step3_no_eligible_or_changed_output": bool(step3_no_eligible and st3["changed_writes"] == []),
+                "one_formation_feedback_cycle_then_saturation": bool(
+                    step1_new_for_11 and old_reads_include11 and step2_old_eligible_via11
+                    and step2_no_changed and step3_empty_delta and step3_no_eligible),
+                "recursive_unbounded_accumulation_established": False,
+                "new_archive_witness": False,
+                "constructed_pure_counterfactual_steps": True,
+                "external_input_not_used": token0 == 1114112,
+            },
+            "meaning": "Step1 content-derived O1 forms a changed product field11 inside old producers' aligned effective-read window; step2's sole delta field11 reactivates old producers and changes O1 word to0221, but all writes are same-value and cleared; step3 has empty delta/no eligible relations. This supplies a content-dependent formation+feedback witness and its immediate saturation obstruction, not recursive accumulation, natural formation, or native evidence.",
+            "boundaries": [
+                "step1 control P0 field2=2 is a constructed pure variant from step0; step0 equals archived fixed8 call0 relation-stage output and its rows equal archived call1 pre_rel rows at the boundary",
+                "relation-stage starts at post-input/age/gate pre_rel; physical phases not replayed; no native step/World/evolve/fetch/run/new budget/frozen change",
+                "old snapshot identity includes read values and may change while locus/word/write map persists; no epoch field in identity tuple; no persistent functional identity claimed beyond recorded maps",
+                "field11 is in aligned window 9..12 read by old producers' effective reads; this is content-derived feedback, not general feedback theorem or common Phi/9b/10 proof",
+            ],
+        }
+
+    content_feedback_chain_result = content_feedback_chain()
+    requirement_witness["content_feedback_formation_chain"] = content_feedback_chain_result
+    unified_org_model["content_feedback_formation_chain"] = content_feedback_chain_result
     unified_org_model["finite_domain_combination_obstruction"] = finite_domain_obstruction
     unified_org_model["explicit_combination_law_reuse"] = explicit_combination_law
     unified_org_model["requirement_discriminating_witness_and_obstruction"] = requirement_witness
@@ -6284,7 +6516,7 @@ def main():
     }
 
     result = {
-        "schema": "u1r-uh2-existing-product-enabling-analysis-v29-aud793-798",
+        "schema": "u1r-uh2-existing-product-enabling-analysis-v30-aud799-804",
         "zero_machine_transitions": True,
         "sources": {k: {"path": v, "sha256": sha(ROOT / v)} for k, v in FILES.items()},
         "implementation_module_sources": implementation_module_sources,
@@ -6446,6 +6678,10 @@ def main():
             and content_derived_organization_model["finite_content_word_scan"]["counts"]["derived_actor0addr0"] == 49
             and content_derived_organization_model["finite_content_word_scan"]["counts"]["derived_with_write"] == 40
             and content_derived_organization_model["finite_content_word_scan"]["counts"]["changed_field15_0_to_2"] == 4),
+        "content_feedback_chain_step0_matches_archive_call1_rows": content_feedback_chain_result["checks"]["step0_rows_equal_archive_call1_pre_rel"],
+        "content_feedback_chain_step1_field11_feedback": content_feedback_chain_result["checks"]["step1_actor0_derived_new_word0201_writes_field11_changed_0_to_2"],
+        "content_feedback_chain_step2_old_reactivated_by_field11": content_feedback_chain_result["checks"]["step2_old_producers_eligible_with_support_field11"],
+        "content_feedback_chain_step3_saturation": content_feedback_chain_result["checks"]["step3_no_eligible_or_changed_output"],
         "organization_predicate_separation": {
             k: organization_dependency["predicate_separation"][k]
             for k in ("fixed_NEW_reader_relation_requires_D9_or_D12_for_activation",

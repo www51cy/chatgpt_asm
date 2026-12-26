@@ -5744,9 +5744,14 @@ def main():
     for n in f1_counts:
         f1_total *= n
     f1_matches = 0
+    f1_output_vectors = set()
     for combo in itertools.product(*[range(n) for n in f1_counts]):
-        if all(s["participating_entries"][combo[i]]["entry"] == s["result"] for i, s in enumerate(fd_scenes)):
+        vec = tuple(fd_scenes[i]["participating_entries"][combo[i]]["entry"]
+                    for i in range(len(fd_scenes)))
+        f1_output_vectors.add(vec)
+        if all(v == s["result"] for v, s in zip(vec, fd_scenes)):
             f1_matches += 1
+    assert len(f1_output_vectors) == 1
     f2_results = {}
     for fn_name, fn in (("lexicographic_min_word", min), ("lexicographic_max_word", max)):
         out_vals = [fn([e["word"] for e in s["participating_entries"]], key=lambda w: tuple(w))[s["index"]]
@@ -5776,12 +5781,16 @@ def main():
             "F0_state_independent_function_of_conflict_value_set": {
                 "description": "all scalar functions from observed sorted conflict value sets to {0,1,2}",
                 "domain_count": len(fd_value_sets), "rules_enumerated": f0_total,
+                "observed_value_sets_only_not_all_conflict_sets": True,
                 "matching_all_7": f0_matches,
                 "obstruction": f0_matches == 0,
             },
             "F1_single_participating_writer_same_index_selector": {
                 "description": "all per-scene selections of one participating writer's same-index relation-word entry",
                 "entries_per_scene": f1_counts, "rules_enumerated": f1_total,
+                "distinct_output_vectors": len(f1_output_vectors),
+                "all_choices_same_output_vector": len(f1_output_vectors) == 1,
+                "per_scene_selector_table_not_necessarily_uniform_implementable_law": True,
                 "matching_all_7": f1_matches,
                 "all_entries_equal_7_of_7": all(s["all_entries_equal"] for s in fd_scenes),
                 "all_entries_differ_result_7_of_7": all(s["all_entries_differ_result"] for s in fd_scenes),
@@ -5806,9 +5815,22 @@ def main():
             "all_table_words_match_pre_rel": all(s["table_word_matches"] for s in fd_scenes),
             "no_new_law_forced_on_this_domain": current_law_matches == 7,
         },
-        "finite_obstruction_conclusion": "Within the explicitly enumerated local families on 7 archived conflict scenes, 0/161 rules match all results, while the existing FCCL-1 table-index law matches 7/7; therefore no new combination law is forced by these constraints. This is a concrete finite-domain obstruction, not a universal impossibility theorem.",
+        "finite_obstruction_conclusion": "Within the explicitly enumerated local family entries on 7 archived conflict scenes, 0 of 161 entries match all results (entries overlap and are not 161 distinct laws), while the existing FCCL-1 table-index law matches 7/7; therefore no new combination law is forced by these constraints. This is a concrete restricted finite-domain obstruction, not a universal impossibility theorem or independent predictive validation.",
         "family_rules_total": f0_total + f1_total + 2 + 4,
+        "family_enumeration_entries_total": f0_total + f1_total + 2 + 4,
+        "entries_are_not_distinct_laws": True,
+        "F2_is_subset_of_F1_selections": True,
         "family_matching_total": f0_matches + f1_matches + sum(1 for r in f2_results.values() if r["matches_of_7"] == 7) + sum(1 for r in f3_rows if r["matches_of_7"] == 7),
+        "inherited_and_scope": {
+            "F0_W1_prior_witnesses": "AUD441-446, AUD483-488, AUD489-506",
+            "F2_prior_rejection": "AUD753-758",
+            "F3_fixed_coordinate_prior": "AUD459-464",
+            "new_structural_obstruction": False,
+            "packaging_and_explicit_enumeration_only": True,
+            "current_7_of_7_reconstructs_native_table_definition": True,
+            "independent_predictive_validation": False,
+        },
+        "topic_status": "CLOSED_FOR_SEVEN_CONFLICT_FAMILY; next = FORM-1 productive organization retention/formation model",
     }
     explicit_combination_law = {
         "name": "FCCL-1 current-law explicit statement (reused, not new machine law)",
@@ -5829,10 +5851,215 @@ def main():
             "finite_domain_candidate_families_matched": 0,
             "no_forced_new_law": True,
         },
-        "evidence_boundary": "explicit finite-domain law/obstruction from existing archives and frozen constraints; not new native evidence, not forced novelty, not universal theorem",
+        "evidence_boundary": "explicit finite-domain law/obstruction from existing archives and frozen constraints; reconstructs native table definition rather than independent predictive validation; omits full physical phase/Q/stale validation/atomic rejection details; not common Phi, not new native evidence, not forced novelty, not universal theorem",
+        "scope_flags": {
+            "omits_full_phase_Q_stale_validation_atomic_rejection": True,
+            "not_common_Phi": True,
+            "not_independent_predictive_validation": True,
+        },
     }
     requirement_witness["finite_domain_combination_obstruction"] = finite_domain_obstruction
     requirement_witness["explicit_combination_law_reuse"] = explicit_combination_law
+
+    # --- AUD-791: FORM-1 abstract finite model of productive-organization
+    # retention and further formation (pure finite enumeration; no native law/conflict replay).
+    def form_model():
+        mfields = (0, 1, 2)
+        mvalues = (0, 1)
+        r_subsets = [frozenset(c) for r in (1, 2, 3) for c in itertools.combinations(mfields, r)]
+
+        def delta_of(X, H):
+            return frozenset(k for k in mfields if H[k] != X[k])
+
+        def write_maps(kind, X):
+            out = []
+            for mask in range(1, 1 << len(mfields)):
+                keys = [k for k in mfields if mask >> k & 1]
+                for vals in itertools.product(mvalues, repeat=len(keys)):
+                    w = dict(zip(keys, vals))
+                    changed = any(w[k] != X[k] for k in keys)
+                    if kind == "same" and changed:
+                        continue
+                    if kind == "changed" and not changed:
+                        continue
+                    out.append(w)
+            return out
+
+        def witness_obj(X, H, D, R0, W0, R1, W1, Xp, Hp, Dp, cleared, cost, changed_w1, p1, p2):
+            return {
+                "pre_state_X": list(X), "history_H": list(H),
+                "delta_D": sorted(D),
+                "old_org": {"locus": "O0", "effective_reads_R0": sorted(R0),
+                            "write_map_W0": {str(k): int(v) for k, v in sorted(W0.items())},
+                            "same_value_write": True},
+                "new_org": {"locus": "O1", "effective_reads_R1": sorted(R1),
+                            "write_map_W1": {str(k): int(v) for k, v in sorted(W1.items())},
+                            "changed_write_fields": sorted(changed_w1)},
+                "old_product_keys_supporting_new": sorted(set(W0) & D & R1),
+                "cleared_keys": sorted(cleared),
+                "post_state_X": list(Xp), "post_history_H": list(Hp),
+                "post_delta_D": sorted(Dp),
+                "old_eligible_next_step": bool(p2),
+                "new_eligible_next_step": bool(R1 & Dp),
+                "p1_one_step_retention_formation": bool(p1),
+                "p2_retained_eligible_next_step": bool(p2),
+                "abstract_cost": int(cost),
+                "cost_breakdown": {"old": 1 + len(R0) + len(W0), "new": 1 + len(R1) + len(W1)},
+            }
+
+        counts = {
+            "states_total": 0, "states_with_nonempty_delta": 0,
+            "P1_one_step_retention_formation": 0,
+            "P1_within_budget6": 0,
+            "P2_retained_eligible_next_step": 0,
+            "P2_within_budget6": 0,
+            "P2_support_closed_R0_subset_D": 0,
+            "P1_new_eligible_next_step": 0,
+            "P2_both_old_and_new_eligible_next_step": 0,
+            "P1_disjoint_R0_all_W1": 0,
+            "P1_overlap_R0_W1_only_same_value": 0,
+            "P1_no_changed_write_overlap": 0,
+            "P2_no_changed_write_overlap": 0,
+        }
+        p1_costs = {}
+        p2_costs = {}
+        mis_iff = 0
+        first_p2_b6 = None
+        first_p1_b6_not_p2 = None
+        first_interW1_same_only = None
+        for xvals in itertools.product(mvalues, repeat=len(mfields)):
+            for hvals in itertools.product(mvalues, repeat=len(mfields)):
+                X, H = tuple(xvals), tuple(hvals)
+                counts["states_total"] += 1
+                D = delta_of(X, H)
+                if not D:
+                    continue
+                counts["states_with_nonempty_delta"] += 1
+                same_maps = write_maps("same", X)
+                changed_maps = write_maps("changed", X)
+                for W0 in same_maps:
+                    oldkeys = set(W0) & D
+                    if not oldkeys:
+                        continue
+                    for R0 in r_subsets:
+                        if not R0 & D:
+                            continue
+                        for W1 in changed_maps:
+                            if set(W1) & set(W0):
+                                continue
+                            changed_w1 = {k for k in W1 if W1[k] != X[k]}
+                            for R1 in r_subsets:
+                                if not R1 & D or not R1 & oldkeys:
+                                    continue
+                                Xp_l = list(X)
+                                for k, v in {**W0, **W1}.items():
+                                    Xp_l[k] = v
+                                Xp = tuple(Xp_l)
+                                cleared = (R0 | R1) & D
+                                Hp = tuple(X[k] if k in cleared else H[k] for k in mfields)
+                                Dp = delta_of(Xp, Hp)
+                                cost = (1 + len(R0) + len(W0)) + (1 + len(R1) + len(W1))
+                                overlap_new = bool(R0 & changed_w1)
+                                p2 = bool(R0 & Dp)
+                                counts["P1_one_step_retention_formation"] += 1
+                                p1_costs[cost] = p1_costs.get(cost, 0) + 1
+                                if cost <= 6:
+                                    counts["P1_within_budget6"] += 1
+                                if p2 != overlap_new:
+                                    mis_iff += 1
+                                if p2:
+                                    counts["P2_retained_eligible_next_step"] += 1
+                                    p2_costs[cost] = p2_costs.get(cost, 0) + 1
+                                    if cost <= 6:
+                                        counts["P2_within_budget6"] += 1
+                                    if R0 <= D:
+                                        counts["P2_support_closed_R0_subset_D"] += 1
+                                    if R1 & Dp:
+                                        counts["P2_both_old_and_new_eligible_next_step"] += 1
+                                if R1 & Dp:
+                                    counts["P1_new_eligible_next_step"] += 1
+                                if not (R0 & set(W1)):
+                                    counts["P1_disjoint_R0_all_W1"] += 1
+                                if (R0 & set(W1)) and not overlap_new:
+                                    counts["P1_overlap_R0_W1_only_same_value"] += 1
+                                    if first_interW1_same_only is None:
+                                        first_interW1_same_only = witness_obj(
+                                            X, H, D, R0, W0, R1, W1, Xp, Hp, Dp, cleared, cost, changed_w1, True, p2)
+                                if not overlap_new:
+                                    counts["P1_no_changed_write_overlap"] += 1
+                                    if p2:
+                                        counts["P2_no_changed_write_overlap"] += 1
+                                if cost <= 6 and p2 and first_p2_b6 is None:
+                                    first_p2_b6 = witness_obj(
+                                        X, H, D, R0, W0, R1, W1, Xp, Hp, Dp, cleared, cost, changed_w1, True, p2)
+                                if cost <= 6 and not p2 and first_p1_b6_not_p2 is None:
+                                    first_p1_b6_not_p2 = witness_obj(
+                                        X, H, D, R0, W0, R1, W1, Xp, Hp, Dp, cleared, cost, changed_w1, True, p2)
+        return {
+            "name": "FORM-1 finite abstract productive-organization retention/formation model",
+            "purpose": "test old productive organization retention + further distinct productive formation with actual finite enumeration; not conflict scalar replay and not native validation",
+            "domain": {
+                "fields": 3, "field_labels": list(mfields), "material_value_alphabet": list(mvalues),
+                "states_X_H": 64, "state_space": "all pairs X,H in {0,1}^3 x {0,1}^3",
+                "delta_definition": "D = {k : H[k] != X[k]}",
+                "organization_classes": {
+                    "effective_read_set_R": "nonempty subset of 3 fields (7 choices)",
+                    "write_map_W": "nonempty partial map field->{0,1} (26 choices; relative to a fixed X, 7 same-value and 19 changed)",
+                    "loci": "O0 and O1 are distinct organization identities (two loci)",
+                },
+                "write_map_families_for_fixed_X": {
+                    "same_value_maps": len(write_maps("same", (0, 0, 0))),
+                    "changed_maps": len(write_maps("changed", (0, 0, 0))),
+                },
+                "restrictions": [
+                    "only material fields and binary equality/difference; no control/phase/Q/stale/conflict-table states",
+                    "disjoint writes W0,W1 only, so no same-key conflict scalar is exercised",
+                    "two organizations per step, one old O0 and one new O1",
+                ],
+            },
+            "definitions": {
+                "eligibility": "O=(R,W) eligible at (X,H) iff R intersect D nonempty and W nonempty",
+                "P1_one_step_retention_formation": "O0,O1 both eligible in initial state; W0 same-value on X (old product map preserved); W1 changes at least one field (new productive change); W0,W1 disjoint; new org support intersects old product keys in D; both commit atomically in the abstract transition",
+                "P2_retained_eligible_next_step": "P1 and O0 remains eligible in the successor state (retention beyond the formation step)",
+                "transition": "X'=patch X with W0 union W1; cleared=(R0 union R1) intersect D; H'[k]=X[k] if k in cleared else H[k]; D'={k:H'[k]!=X'[k]}",
+                "cost": "abstract additive cost c(O)=1+|R|+|W|; total c(O0)+c(O1); budget B=6 is the minimum possible for two nonempty R,W organizations (3+3), not native GRANT units",
+                "native_tie": "transition is an abstraction of relation-stage delta/eligibility/patch/clear/latent history semantics; it omits full native physically phased Q/credit/table/control behavior",
+            },
+            "enumerated_results": {
+                **counts,
+                "P1_cost_distribution": {str(k): p1_costs[k] for k in sorted(p1_costs)},
+                "P2_cost_distribution": {str(k): p2_costs[k] for k in sorted(p2_costs)},
+                "P2_equivalence_mismatches_with_reading_changed_new_write": mis_iff,
+                "minimum_P1_cost": min(p1_costs) if p1_costs else None,
+                "maximum_P1_cost": max(p1_costs) if p1_costs else None,
+                "minimum_P2_cost": min(p2_costs) if p2_costs else None,
+                "maximum_P2_cost": max(p2_costs) if p2_costs else None,
+            },
+            "exact_characterization": {
+                "statement": "Within FORM-1, for every P1 pair, O0 is eligible in the next state iff R0 intersects the set of fields whose values are changed by W1.",
+                "proof": "For k in R0: if k in D then k in cleared, so H'[k]=X[k]; if k not in D then H'[k]=H[k]=X[k]. Thus H'[k]=X[k] for all k in R0. Since X'[k]!=X[k] exactly when k is a changed field of W1, k in D' iff k in ChangedFields(W1). Taking intersection with R0 gives R0 intersect D' = R0 intersect ChangedFields(W1).",
+                "verification": "all P1 pairs checked; mismatch count = " + str(mis_iff),
+            },
+            "discriminating_witnesses": {
+                "minimal_P2_cost6": first_p2_b6,
+                "minimal_P1_cost6_not_P2": first_p1_b6_not_p2,
+                "P1_overlap_only_on_same_value_new_write_not_P2": first_interW1_same_only,
+            },
+            "obstruction_on_property": {
+                "restricted_class": "P1 pairs where R0 is disjoint from ChangedFields(W1)",
+                "P1_in_restricted_class": counts["P1_no_changed_write_overlap"],
+                "P2_in_restricted_class": counts["P2_no_changed_write_overlap"],
+                "includes_R0_disjoint_all_W1": counts["P1_disjoint_R0_all_W1"],
+                "includes_R0_overlap_only_same_value_W1_fields": counts["P1_overlap_R0_W1_only_same_value"],
+                "obstruction_holds": counts["P2_no_changed_write_overlap"] == 0,
+                "meaning": "old product-map preservation plus old-key support to new formation (P1) is insufficient for old eligibility after the step when the old effective reads do not intersect newly changed write fields; every old delta read is cleared and no new delta intersects R0. This is a finite-model structural obstruction, not universal impossibility.",
+            },
+            "discriminator_conclusion": "P1 witness exists even at minimum budget 6; P2 witness also exists at minimum budget 6 when old R0 overlaps a newly changed write field; P2 is impossible in the same model class when no such overlap exists. Thus overlap with newly changed write fields is the finite-model discriminator for next-step retention, not old-product-map preservation or support closure alone.",
+            "boundary": "pure abstract finite model over 3 binary material fields; no native transition/archive replay, no conflict scalar output replay, no control/Q/stale/credit validation, no new machine law and no common Phi / 9b / 10 proof; all counts are restricted finite-domain enumeration.",
+        }
+    productive_organization_model = form_model()
+    requirement_witness["productive_organization_retention_model"] = productive_organization_model
+    unified_org_model["productive_organization_retention_model"] = productive_organization_model
     unified_org_model["finite_domain_combination_obstruction"] = finite_domain_obstruction
     unified_org_model["explicit_combination_law_reuse"] = explicit_combination_law
     unified_org_model["requirement_discriminating_witness_and_obstruction"] = requirement_witness
@@ -5853,11 +6080,11 @@ def main():
         "internal_products": "fixed/continuous actual archived finite chains; US1 actual archived joint rule formation.",
         "external_physical_sources": "widechar external token (actual archived single call); E5 gate/TTL from separate D04 v0.3 lineage (README verified elsewhere); not UH2 natural evidence.",
         "constructed_mathematical_variants": "3x2 relation-stage conditional grid, odd-arg/even variants, and endpoint/restore patches are pure mathematical variants, not actual archived commits or native runs.",
-        "audit_basis": "D AUD-781-786 producer-map persistence checks, observed-no-witness vs bounded-impossibility correction, root external-input/continuous-witness boundaries and concrete finite-domain combination obstruction over 7 archived conflict scenes with enumerated candidate law families and reuse of FCCL-1; derived here with SHA256 bindings; no native transition, new budget, or frozen change.",
+        "audit_basis": "D AUD-787-792 accepts prior corrections and seven-conflict closure, clarifies 161 entries are overlapping family enumeration counts (F1 one output vector; F2 subset F1; F0 observed sets only), inherited obstruction and reconstructs-native-table limitation; new FORM-1 abstract finite model of productive-organization retention plus further formation with exhaustive enumeration, minimal witnesses, exact changed-write overlap characterization and restricted-class obstruction; no native transition, new budget, or frozen change.",
     }
 
     result = {
-        "schema": "u1r-uh2-existing-product-enabling-analysis-v27-aud781-786",
+        "schema": "u1r-uh2-existing-product-enabling-analysis-v28-aud787-792",
         "zero_machine_transitions": True,
         "sources": {k: {"path": v, "sha256": sha(ROOT / v)} for k, v in FILES.items()},
         "implementation_module_sources": implementation_module_sources,
@@ -6005,6 +6232,9 @@ def main():
         "finite_domain_obstruction_families_zero_match": finite_domain_obstruction["family_matching_total"] == 0,
         "finite_domain_obstruction_current_law_7_of_7": finite_domain_obstruction["current_law_match"]["no_new_law_forced_on_this_domain"],
         "explicit_combination_law_reused": explicit_combination_law["name"],
+        "organization_retention_model_P1_witness": productive_organization_model["enumerated_results"]["P1_one_step_retention_formation"] > 0,
+        "organization_retention_model_P2_witness": productive_organization_model["enumerated_results"]["P2_retained_eligible_next_step"] > 0,
+        "organization_retention_model_obstruction_zero_without_changed_write_overlap": productive_organization_model["obstruction_on_property"]["P2_in_restricted_class"] == 0,
         "organization_predicate_separation": {
             k: organization_dependency["predicate_separation"][k]
             for k in ("fixed_NEW_reader_relation_requires_D9_or_D12_for_activation",

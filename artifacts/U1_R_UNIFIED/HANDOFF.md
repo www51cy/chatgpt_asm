@@ -885,3 +885,7 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-25 A · Q-GAP13-5 AUD-781—786整网约束/有限域阻碍（零转移）
 
 [裁决](../../decisions/A_UH2_AUD781_786_FINITE_DOMAIN_COMBINATION_OBSTRUCTION.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/WHOLE_NETWORK_CONSTRAINT_AUDIT.md)、[产品使能v27](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受781-786；producer map 8/8/elig6/8/matching2/8仅条件persistence；整网撤销有界不可能/无新位点即无功能组织误述，external/ROOT与复用grid边界；实际计算7归档冲突有限域161候选规则0全匹配、FCCL-1现行law 7/7不强制新法；非普遍不可能；不扩展token-grid/P0/不重复fixed8 endpoint、无原生/新预算/冻结改；MAP不例行修订；GAP13/U10/Φ OPEN，9b/10未通过。
+
+## 2026-12-26 A · Q-GAP13-5 AUD-787—792七冲突关闭/FORM-1组织保持模型（零转移）
+
+[裁决](../../decisions/A_UH2_AUD787_792_PRODUCTIVE_ORGANIZATION_RETENTION_MODEL.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/FINITE_COMBINATION_DOMAIN_AUDIT.md)、[产品使能v28](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受787-792；161为重叠族枚举非不同law、F1单输出/F2⊂F1/F0仅观测集、继承障碍非独立预测、七冲突关闭。FORM-1有限抽象：64状态/7 R/26 W/互斥两组织/最小成本6；P1 14832(B6 384)、P2 8976(B6 96,闭包4224)、无changed写重叠类P1 5856/P2 0；精确P2⇔R0∩ChangedFields(W1)≠∅失配0；最小成本6 P2见证与P1非P2见证；纯抽象非native/冲突标量回放/Q-stale，不声称归档P2；无原生/新预算/冻结改；MAP不例行修订；GAP13/U10/Φ OPEN，9b/10未通过。

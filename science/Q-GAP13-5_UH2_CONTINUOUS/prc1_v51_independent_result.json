@@ -1,0 +1,315 @@
+{
+  "audited_commit": "b652c188068b30bdcf20f9925a50808bc37741cb",
+  "evidence_sha256": "376ef6da48357ed543a5e4dfea44473f6f35b40748ef691c8cbdf5195ba53250",
+  "independent_stage_matches": 5,
+  "independent_removal_matches": 5,
+  "costs": [
+    40712,
+    40713,
+    40714,
+    40714,
+    40714
+  ],
+  "delta_counts": [
+    7,
+    2,
+    2,
+    1,
+    0
+  ],
+  "participant_counts": [
+    3,
+    4,
+    3,
+    2,
+    0
+  ],
+  "changed_counts": [
+    2,
+    2,
+    1,
+    0,
+    0
+  ],
+  "removal_checks": [
+    {
+      "stage": 0,
+      "removed_offer": [
+        0,
+        0
+      ],
+      "checks": 8,
+      "match": true
+    },
+    {
+      "stage": 0,
+      "removed_offer": [
+        2,
+        48
+      ],
+      "checks": 8,
+      "match": true
+    },
+    {
+      "stage": 1,
+      "removed_offer": [
+        2,
+        0
+      ],
+      "checks": 8,
+      "match": true
+    },
+    {
+      "stage": 1,
+      "removed_offer": [
+        0,
+        0
+      ],
+      "checks": 8,
+      "match": true
+    },
+    {
+      "stage": 2,
+      "removed_offer": [
+        2,
+        0
+      ],
+      "checks": 8,
+      "match": true
+    }
+  ],
+  "actor1_available_stages": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "actor1_participating_stages": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "actor2_value2_participating_stages": [
+    2,
+    3
+  ],
+  "actor2_value2_actual_change_stages": [
+    2
+  ],
+  "PRC_reported_value2_steps": 2,
+  "PRC_top_check_recomputed": true,
+  "LOAD_removal_recovery_trace": [
+    {
+      "stage": 1,
+      "R0": 1,
+      "field12": 1,
+      "changed": [
+        {
+          "field": [
+            0,
+            10
+          ],
+          "pre": 2,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "stage": 2,
+      "R0": 2,
+      "field12": 1,
+      "changed": []
+    },
+    {
+      "stage": 3,
+      "R0": 2,
+      "field12": 2,
+      "changed": [
+        {
+          "field": [
+            0,
+            12
+          ],
+          "pre": 1,
+          "value": 2
+        }
+      ],
+      "participants": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          48
+        ]
+      ],
+      "delta": [
+        [
+          2,
+          4
+        ]
+      ]
+    },
+    {
+      "stage": 4,
+      "R0": 2,
+      "field12": 2,
+      "changed": [],
+      "participants": [
+        [
+          1,
+          48
+        ],
+        [
+          2,
+          48
+        ]
+      ],
+      "delta": [
+        [
+          0,
+          12
+        ]
+      ]
+    }
+  ],
+  "lifecycle_old_set_coverage": {
+    "S_uh2_rule_chain": {
+      "old_count": 2,
+      "available_counts": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "participating_counts": [
+        2,
+        2,
+        0,
+        0
+      ]
+    },
+    "S_endogenous_cond_chain": {
+      "old_count": 1,
+      "available_counts": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "participating_counts": [
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    "S_wide_ascii_A": {
+      "old_count": 3,
+      "available_counts": [
+        3,
+        2,
+        2,
+        2
+      ],
+      "participating_counts": [
+        3,
+        2,
+        0,
+        0
+      ]
+    },
+    "S_wide_unicode_ming": {
+      "old_count": 2,
+      "available_counts": [
+        2,
+        1,
+        0,
+        0
+      ],
+      "participating_counts": [
+        2,
+        1,
+        0,
+        0
+      ]
+    }
+  },
+  "eligible_vs_committed_negative_control": {
+    "legal_input_history_output": true,
+    "status": "COMMIT",
+    "requested_cost": 40713,
+    "blocked_nonmaterial": [
+      [
+        0,
+        4
+      ]
+    ],
+    "eligible": [
+      [
+        0,
+        0,
+        "LOAD"
+      ],
+      [
+        0,
+        4,
+        "LOAD"
+      ],
+      [
+        1,
+        48,
+        "WRITE"
+      ],
+      [
+        2,
+        48,
+        "WRITE"
+      ]
+    ],
+    "committed": [
+      [
+        1,
+        48,
+        "WRITE"
+      ],
+      [
+        2,
+        48,
+        "WRITE"
+      ]
+    ],
+    "report_model_eligible_clear": [
+      [
+        0,
+        9
+      ],
+      [
+        0,
+        13
+      ]
+    ],
+    "frozen_committed_clear": [
+      [
+        0,
+        9
+      ]
+    ],
+    "report_retained": [],
+    "frozen_retained": [
+      [
+        0,
+        13
+      ]
+    ],
+    "report_vs_frozen_H_0_13": [
+      2,
+      1
+    ]
+  },
+  "forbidden_machine_entry_calls": 0,
+  "scope": "Frozen post-physical relation-stage helpers only; no full machine transition or new natural run."
+}

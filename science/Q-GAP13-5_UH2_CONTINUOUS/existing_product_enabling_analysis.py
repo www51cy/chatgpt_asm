@@ -7000,6 +7000,7 @@ def main():
                         "q_legal": m["q_legal"], "blocked_keys": m["blocked_keys"],
                         "delta_keys": m["delta_keys"], "cleared_keys": m["cleared"],
                         "changed_material_writes": changed_material,
+                        "lookups": m["lookups"],
                         "derived_relations": rels,
                         "participants": participants,
                         "pre_state_rows_digest": digest_obj([list(r) for r in X]),
@@ -7063,9 +7064,13 @@ def main():
                         word_preserved = (word_u == old_r["word"])
                         status_u = int(pre_states[u][a][S])
                         actor_live = (status_u == 2)
-                        derived_u = any(int(rr["actor"]) == a and int(rr["address"]) == ad
-                                        and rr["word"] == old_r["word"]
-                                        for rr in steps[u]["derived_relations"])
+                        derived_matches_u = [rr for rr in steps[u]["derived_relations"]
+                                             if int(rr["actor"]) == a and int(rr["address"]) == ad
+                                             and rr["word"] == old_r["word"]]
+                        derived_u = bool(derived_matches_u)
+                        fresh_writes_u = (derived_matches_u[0]["writes"] if derived_matches_u else None)
+                        fresh_kind_u = (derived_matches_u[0]["kind"] if derived_matches_u else None)
+                        fresh_eligible_u = bool(derived_matches_u and derived_matches_u[0]["eligible"])
                         participant_u = any(rr["functional_map_key"] == old_r["functional_map_key"]
                                             for rr in steps[u]["participants"])
                         delta_u = {tuple(k) for k in steps[u]["delta_keys"]}
@@ -7075,6 +7080,10 @@ def main():
                             "word_preserved": word_preserved,
                             "actor_status_S": status_u, "actor_live": actor_live,
                             "derived_at_same_word": derived_u,
+                            "fresh_derived_kind": fresh_kind_u,
+                            "fresh_derived_writes": fresh_writes_u,
+                            "fresh_derived_nonempty_writes": bool(fresh_writes_u),
+                            "fresh_derived_eligible": fresh_eligible_u,
                             "participant": participant_u,
                             "delta_support_intersects": support_intersects,
                             "latent_live_word_available": bool(word_preserved and actor_live and derived_u),
@@ -7236,6 +7245,43 @@ def main():
                 and x["support_renewal_targets_in_step2_write"]
                 and x["reported_step3_eligible"] for x in com3_old))
 
+        def realized_changed_material_production(ev, step_idx=1):
+            out = []
+            for cw in ev["steps"][step_idx]["changed_material_writes"]:
+                target = tuple(cw["field"]); val = int(cw["value"])
+                writers = [r for r in ev["steps"][step_idx]["participants"]
+                           if any(tuple(map(int, w[0])) == target for w in r["writes"])]
+                matching = [r for r in writers
+                            if any(tuple(map(int, w[0])) == target and int(w[1]) == val
+                                   for w in r["writes"])]
+                out.append({
+                    "target": list(target), "pre": int(cw["pre"]), "value": val,
+                    "writer_count": len(writers),
+                    "writers": [[r["actor"], r["address"], r["kind"]] for r in writers],
+                    "realized_value_matches_writer": bool(matching),
+                    "unique_writer": len(writers) == 1,
+                    "joint_attribution_ambiguous": len(writers) > 1,
+                })
+            return out
+        fixed_rule_lc = lifecycle_by_event[("fixed8", "S_uh2_rule_chain")]
+        cont_cond_lc = lifecycle_by_event[("continuous8", "S_endogenous_cond_chain")]
+        ming_lc = lifecycle_by_event[("widechar6", "S_wide_unicode_ming")]
+        ascii_lc = lifecycle_by_event[("widechar6", "S_wide_ascii_A")]
+        std_fixed_n = realized_changed_material_production(fixed_rule_lc, 1)
+        std_cont_n = realized_changed_material_production(cont_cond_lc, 1)
+        std_ming_n = realized_changed_material_production(ming_lc, 1)
+        ascii_fresh_maps = []
+        for p in ascii_ev.get("capabilities", []):
+            st1 = next((x for x in p["later_states"] if x["step"] == 1), None)
+            ascii_fresh_maps.append({
+                "actor": p["actor"], "address": p["address"], "kind": p["kind"],
+                "step1_word_preserved": st1["word_preserved"] if st1 else None,
+                "step1_actor_live": st1["actor_live"] if st1 else None,
+                "step1_derived": st1["derived_at_same_word"] if st1 else None,
+                "step1_fresh_writes": st1["fresh_derived_writes"] if st1 else None,
+                "step1_fresh_nonempty_writes": st1["fresh_derived_nonempty_writes"] if st1 else None,
+                "step1_fresh_eligible": st1["fresh_derived_eligible"] if st1 else None,
+            })
         # specific obstruction classification for Ming old WRITE36 profile
         ming_old_wr36 = next((c for c in ming["capabilities"]
                               if c["actor"] == 0 and c["address"] == 36 and c["kind"] == "WRITE"), None)
@@ -7254,21 +7300,26 @@ def main():
             "name": "PAC-1 preservation-availability / further-formation condition",
             "definitions": {
                 "old_capability_O": "content-derived functional map (actor,address,kind,word,writes) participating in an earlier state",
-                "live_word_availability": "word at O locus unchanged AND actor status S=2 so frozen derive guard not-live cannot reject; not equivalent to participation in every step",
-                "support_renewal": "there exists a later committed changed-material write target k intersect Eff(O), creating/holding delta that makes O eligible; O may be inactive in intermediate steps",
-                "further_productive_formation": "a distinct content-derived relation N commits a realized changed material output while preserving O's live word or allowing its later restoration",
-                "intermittent_allowed": "O may be inactive in intermediate steps and some steps need not change scalar output",
+                "live_word_availability_INSUFFICIENT": "word at O locus unchanged AND actor S=2 is NOT sufficient: frozen derive also depends on active membership, P0,R0, child handle/epoch/status/parent, occupancy, tick and other cells; fresh derive must yield same functional map with nonempty writes",
+                "fresh_map_condition": "derive on the current state at O locus produces same (kind,word,writes) functional map with nonempty valid writes; availability is defined by fresh map, not cached word/old neural map",
+                "current_Eff_condition": "eligibility uses fresh relation's current effective reads Eff_current(O) intersect current Delta; old Eff cannot substitute current Eff",
+                "participation_condition": "fresh nonempty writes + current Eff intersect Delta + no blocked key + requested<=GRANT + Q legal + COMMIT",
+                "exact_history_renewal": "for committed key k, H_next(k)=X_pre(k) if k cleared else H_pre(k); delta_next(k) iff X_post(k)!=H_next(k). A changed write to old Eff is insufficient: cleared requires X_post!=X_pre; uncleared requires X_post!=H_pre (write equal to H cancels delta)",
+                "further_productive_formation": "distinct fresh content-derived relation N commits a realized changed material output under current resource/Q constraints while O fresh map/guard remains or is restored",
+                "intermittent_allowed": "O may be inactive in intermediate steps and some steps need not change scalar output, but every reactivation requires fresh map + current Eff + exact history condition + resource/Q",
             },
-            "constructive_sufficient_condition": "If (i) O word content is preserved and actor status remains S=2 (guard not permanently disabled), (ii) some later distinct relation N commits a realized changed material target (further productive formation), and (iii) either O participates at that step or a later delta/write in Eff(O) renews support, then preservation availability and further productive formation coexist; uninterrupted participation and scalar change every step are NOT required.",
-            "status_guard_obstruction": "If a committed write sets the actor status S=3 (HALT when child s<2) and no reachable relation restores S=2, frozen derive guard get(j,S)!=2 rejects every relation of that actor even if its material word is preserved; word preservation alone is insufficient. Within the recorded relation-stage trace no revival occurs; this is a status-guard obstruction, not general impossibility outside the lifecycle domain.",
-            "support_latency_distinction": "If word and S=2 remain but no delta intersects Eff(O), O is latent available but inactive; this is not structural obstruction because a later changed write targeting Eff(O) can renew support (as COM-3 field9 write does).",
-            "proof_sketch": "Frozen derive is deterministic on the unchanged 4-trit word and live status; once status/word are preserved, eligibility reduces to Eff(O) intersect Delta. Clearing removes old delta from reads of committed relations, but a later write to a key in Eff(O) makes that key differ from aligned history again (new delta), re-enabling O. Minimal guard check for non-live status gives S!=2 rejection independent of delta/word.",
+            "constructive_condition_corrected": "PAC-1 condition corrected after AUD829-834: must use fresh derive map/functional writes, current Eff/delta, exact history renewal inequality, and current composition/credit/Q. Word+live+S2 alone is not sufficient (ASCII ALLOC same word S2 derived empty writes; nine P0/R0 maps for word0201 show fresh map dependence; history cancellation counterexample).",
+            "status_guard_obstruction_scope": "Recorded Ming step2/3 S=3 blocks own derive, but this is NOT general permanent loss: frozen child WRITE to stopped target p>=48 with changed value sets S2 and FAULT0. No such recovery writer/path occurs in the recorded trace; no reachability proof beyond it; obstruction is conditional on absence of reachable recovery.",
+            "history_renewal_exactness": "Committed-key update formula gives delta_next iff X_post != H_next; exhaustive ternary changed-write triples show 6 uncleared cancellations and 0 cleared cancellations. Changed write to old Eff alone is not support renewal.",
+            "proof_sketch": "Frozen derive function is deterministic on full current state (active/S/P0/R0/child/occupancy/tick/cells), so fresh map equality requires recomputation not word caching. Eligibility reduces to current Eff intersection current delta. Commit history update aligns cleared keys to X_pre and retains uncleared H; hence exact independent inequality determines next delta. Resource/Q gate actual participation.",
         }
         return {
             "condition": condition,
             "evaluations": {
                 "archived_events": event_evaluations,
                 "fixed8_rule_step1_constructive": fixed_rule_constructive_step1,
+                "fixed8_rule_step1_N_realized_changed_material": std_fixed_n,
+                "fixed8_rule_step1_N_realized": any(x["realized_value_matches_writer"] for x in std_fixed_n),
                 "fixed8_rule_latent_step2_without_trace_support_renewal": bool(
                     fixed_rule_constructive_step1
                     and all(c["word_preserved_later"]
@@ -7276,14 +7327,22 @@ def main():
                             and not c["support_renewal_targets_in_trace"]
                             for c in fixed_rule["capabilities"])),
                 "continuous_cond_constructive": cont_constructive,
-                "ming_status_guard_obstruction": ming_obstruction,
+                "continuous_cond_step1_N_realized_changed_material": std_cont_n,
+                "continuous_cond_step1_N_realized": any(x["realized_value_matches_writer"] for x in std_cont_n),
+                "continuous_cond_step1_N_attribution_ambiguous": any(x["joint_attribution_ambiguous"] for x in std_cont_n),
+                "ming_step1_N_realized_changed_material": std_ming_n,
+                "ming_step1_N_realized": any(x["realized_value_matches_writer"] for x in std_ming_n),
+                "ming_status_guard_obstruction_in_recorded_trace": ming_obstruction,
+                "ming_status_guard_is_not_general_permanent_loss": True,
+                "ming_recovery_mechanism_from_frozen_derive": "child WRITE to stopped target p>=48 with changed value sets S2 and FAULT0; none occurs in recorded trace; no reachability proof beyond trace",
                 "ming_old_wr36_profile": ming_old_wr36,
-                "ascii_no_old_productive_capability": len(ascii_ev["capabilities"]) == 0
-                    or all(not c.get("later_changed_material_targets") for c in ascii_ev["capabilities"]),
+                "ascii_old_capabilities_fresh_map_eval": ascii_fresh_maps,
+                "ascii_no_changed_material_production_step1": len(ascii_lc["steps"][1]["changed_material_writes"]) == 0,
+                "ascii_label_no_old_productive_capability_inferred_from_no_later_changes_invalid": True,
                 "absent_no_capability": len(absent["capabilities"]) == 0,
                 "COM3_intermittent_constructive_reuse": com3_positive,
                 "COM3_old_profiles": com3_old,
-                "COM3_note": "reuses reported COM-3 steps 1..3; no new cycle extension",
+                "COM3_note": "reuses reported COM-3 steps 1..3; constructed seed1002 externally patched not new evidence; no new cycle extension",
                 "wide_input_latent_enabling_and_obstruction": {
                     "latent_guard_enabled_new": "wide Ming child WRITE12 word0200 preexists; allocation/guard release enables it (new formation via latent word, not new word content)",
                     "status_guard_obstructed_old": ming_obstruction,
@@ -7300,6 +7359,149 @@ def main():
     preservation_availability_condition_result = preservation_availability_condition()
     requirement_witness["preservation_availability_condition"] = preservation_availability_condition_result
     unified_org_model["preservation_availability_condition"] = preservation_availability_condition_result
+
+    # --- AUD-829-834: fresh-map/guard/history/resource exact condition + discriminating counterexamples.
+    def fresh_map_history_resource_condition():
+        # 1) Nine fresh maps for same word0201/S2 varying P0,R0 on legal fixed8 call1 state
+        base_rows = [list(map(int, r)) for r in f1["pre_rel"]]
+        tick_c = int(f1["tick"])
+        nine_maps = []
+        for p0 in (0, 1, 6):
+            for r0 in (0, 1, 2):
+                Xv = [list(r) for r in base_rows]
+                for i, v in enumerate((0, 2, 0, 1)):
+                    Xv[0][M + i] = v
+                Xv[0][2] = p0
+                Xv[0][4] = r0
+                Xv = tuple(tuple(r) for r in Xv)
+                legal = st.legal(Xv, tick_c)
+                active = tuple(j for j in range(C) if Xv[j][S] in (2, 3))
+                occ = tuple(j for j in range(C) if Xv[j][S])
+                r = relmod.derive(Xv, 0, 0, tick_c, occ, active) if legal else None
+                writes = [[list(map(int, k)), int(v)] for k, v in r.writes] if r else []
+                target_values = sorted({(int(w[0][0]), int(w[0][1]), int(w[1])) for w in writes})
+                nine_maps.append({
+                    "P0": p0, "R0": r0, "legal": bool(legal),
+                    "S2_live": bool(legal and Xv[0][S] == 2),
+                    "word": [0, 2, 0, 1],
+                    "derived_kind": r.kind if r else None,
+                    "derived_word": list(map(int, r.word)) if r else None,
+                    "writes": writes,
+                    "target_value_map": [list(x) for x in target_values],
+                    "nonempty_write": bool(writes),
+                })
+        assert len(nine_maps) == 9 and all(x["legal"] and x["S2_live"] for x in nine_maps)
+        n_distinct_maps = len({tuple(map(tuple, x["target_value_map"])) for x in nine_maps})
+        assert n_distinct_maps == 9
+        # 2) History-renewal ternary enumeration on committed key k
+        history_cases = []
+        for x in (0, 1, 2):
+            for h in (0, 1, 2):
+                for xp in (0, 1, 2):
+                    if xp == x:
+                        continue
+                    for cleared in (False, True):
+                        h_next = x if cleared else h
+                        delta_next = (xp != h_next)
+                        history_cases.append({
+                            "X_pre": x, "H_pre": h, "X_post": xp,
+                            "changed_write": True, "cleared": cleared,
+                            "H_next": h_next, "delta_next": delta_next,
+                        })
+        triples = {(c["X_pre"], c["H_pre"], c["X_post"]) for c in history_cases}
+        uncleared = [c for c in history_cases if not c["cleared"]]
+        cleared = [c for c in history_cases if c["cleared"]]
+        assert len(triples) == 18 and len(uncleared) == 18 and len(cleared) == 18
+        cancellation_uncleared = [c for c in uncleared if not c["delta_next"]]
+        cancellation_cleared = [c for c in cleared if not c["delta_next"]]
+        assert len(cancellation_uncleared) == 6 and len(cancellation_cleared) == 0
+        example_cancel = next(c for c in cancellation_uncleared
+                              if c["X_pre"] == 0 and c["H_pre"] == 2 and c["X_post"] == 2)
+        example_cleared_renew = next(c for c in cleared
+                                     if c["X_pre"] == 0 and c["H_pre"] == 2 and c["X_post"] == 2)
+        example_uncleared_renew = next(c for c in uncleared
+                                       if c["X_pre"] == 0 and c["H_pre"] == 2 and c["X_post"] == 1)
+        # 3) ASCII ALLOC counterexample from lifecycle fresh-map fields
+        ascii_lc = next(e for e in whole_network_lifecycle_result["events"]
+                        if e["archive"] == "widechar6" and e["event"] == "S_wide_ascii_A")
+        ascii_alloc_profile = next((p for p in ascii_lc["old_capability_preservation_profiles"]
+                                    if p["kind"] == "ALLOC"), None)
+        alloc_step1 = (next((x for x in ascii_alloc_profile["later_states"] if x["step"] == 1), None)
+                       if ascii_alloc_profile else None)
+        ascii_counterexample = bool(
+            alloc_step1 and alloc_step1["word_preserved"] and alloc_step1["actor_live"]
+            and alloc_step1["derived_at_same_word"]
+            and not alloc_step1["fresh_derived_nonempty_writes"])
+        condition = {
+            "name": "FRH-1 fresh-map / guard / history / resource exact local condition",
+            "definitions": {
+                "fresh_map": "Given full current state S, recompute frozen derive at O locus; availability requires fresh relation exists and its (kind,word,writes) equals old functional map with nonempty valid writes. Word/live/S2 or cached old map is insufficient because derive depends on active,S,P0,R0,child handle/epoch/status/parent,occupancy,tick,other cells.",
+                "eligibility": "fresh relation writes nonempty and current Eff(r) intersects current Delta; old Eff cannot substitute current Eff.",
+                "participation": "eligibility plus no whole-writer blocked key plus requested cost<=GRANT plus Q legal plus COMMIT; resource/Q are checked on fresh relation/current state.",
+                "history_renewal_exact": "After commit C, H_next(k)=X_pre(k) if k in cleared(C) else H_pre(k); delta_next(k) iff X_post(k)!=H_next(k). A changed write (X_post!=X_pre) renews k only when X_post!=H_next; if cleared, this is automatic for changed write; if uncleared, writing H_pre cancels delta (counterexample X_pre=0,H_pre=2,X_post=2).",
+                "further_productive_formation": "fresh distinct relation N with nonempty writes is participating and realizes a changed material value target under fresh resource/Q and composition/blocking conditions.",
+                "preservation_without_uninterrupted_participation": "O may be inactive on intermediate steps; preservation/re-enable requires fresh-map equality, non-disabled guard and exact history renewal at the re-enable step, not scalar change every step or participation every step.",
+            },
+            "exact_local_statement": "Within one deterministic relation-stage transition from complete state S, availability/eligibility/participation of old map M and next-delta renewal of key k are exactly characterized by fresh_map(S,M), current Eff(S) intersect Delta(S), resource/Q/blocking checks, and the committed-key update formula above. This is a local exact constraint, not a global reachability theorem.",
+            "necessary_constraints_for_joint_property": [
+                "fresh derive at O locus yields same functional map with nonempty writes (not merely same word/S2)",
+                "fresh relation current Eff intersects current delta for eligibility; old Eff not sufficient",
+                "resource/blocking/Q gates participation",
+                "for next-step renewal via changed write to k, exact inequality X_post(k)!=H_next(k) holds; changed write to old Eff alone is insufficient",
+                "if actor status leaves S2, only an explicit reachable recovery (e.g., frozen child WRITE to stopped target p>=48 with changed value setting S2/FAULT0) can restore own derive; word persistence alone insufficient",
+            ],
+        }
+        return {
+            "condition": condition,
+            "fresh_map_enumerations": {
+                "cases": nine_maps,
+                "count": len(nine_maps),
+                "distinct_target_value_maps": n_distinct_maps,
+                "same_word_live_state_different_maps": True,
+                "archived_fixed8_call1_P0_6_R0_2_map": [x for x in nine_maps if x["P0"] == 6 and x["R0"] == 2][0],
+                "same_word_alternative_P0_0_R0_2_map": [x for x in nine_maps if x["P0"] == 0 and x["R0"] == 2][0],
+                "no_natural_reachability_claim": True,
+            },
+            "history_renewal_enumeration": {
+                "changed_write_triples_total": len(triples),
+                "uncleared_checked": len(uncleared),
+                "cleared_checked": len(cleared),
+                "uncleared_delta_cancellations": len(cancellation_uncleared),
+                "cleared_delta_cancellations": len(cancellation_cleared),
+                "example_uncleared_cancel_X0_H2_Xp2": example_cancel,
+                "example_cleared_renew_X0_H2_Xp2": example_cleared_renew,
+                "example_uncleared_renew_X0_H2_Xp1": example_uncleared_renew,
+                "changed_write_to_old_Eff_alone_insufficient": True,
+            },
+            "resource_and_availability_counterexample": {
+                "ascii_ALLOC_same_word_S2_derived_but_empty_write": ascii_counterexample,
+                "ascii_ALLOC_step1_fresh_derived_writes": alloc_step1["fresh_derived_writes"] if alloc_step1 else None,
+                "meaning": "word+live+S2+derived does not imply available functional map when fresh writes empty; nonempty valid write required",
+            },
+            "status_recovery_scope": {
+                "ming_S3_blocks_own_derive_in_recorded_trace": True,
+                "not_general_permanent_loss": True,
+                "frozen_child_write_recovery": "child WRITE to stopped target p>=48 with changed value sets target S=2 and FAULT=0; requires reachable writer/child path; none in recorded Ming trace",
+                "reachability_beyond_trace_proved": False,
+            },
+            "discriminating_result": {
+                "fresh_map_same_word_diff_maps_9": True,
+                "history_uncleared_cancel_6_of_18_cleared_0": True,
+                "ascii_empty_write_counterexample": ascii_counterexample,
+                "old_map_preservation_and_further_formation_fresh_conditions": "verified on fixed8/continuous/Ming existing states and COM-3 renewal reuse; no new native/seed loop extension",
+                "no_forced_new_physics_loop": True,
+            },
+            "boundaries": [
+                "conditional fresh-map enumeration on legal fixed8 call1 state variants; not natural reachability proof; no native run",
+                "history scalar enumeration exact for committed key update formula; global multi-key/phase interplay not proved",
+                "child-write recovery mechanism stated from frozen derive source, not executed; no reachability proof beyond recorded trace",
+                "no common Phi/9b/10 proof; GAP13/U10 OPEN",
+            ],
+        }
+
+    fresh_map_history_resource_result = fresh_map_history_resource_condition()
+    requirement_witness["fresh_map_history_resource_condition"] = fresh_map_history_resource_result
+    unified_org_model["fresh_map_history_resource_condition"] = fresh_map_history_resource_result
     unified_org_model["finite_domain_combination_obstruction"] = finite_domain_obstruction
     unified_org_model["explicit_combination_law_reuse"] = explicit_combination_law
     unified_org_model["requirement_discriminating_witness_and_obstruction"] = requirement_witness
@@ -7324,7 +7526,7 @@ def main():
     }
 
     result = {
-        "schema": "u1r-uh2-existing-product-enabling-analysis-v34-aud823-828",
+        "schema": "u1r-uh2-existing-product-enabling-analysis-v35-aud829-834",
         "zero_machine_transitions": True,
         "sources": {k: {"path": v, "sha256": sha(ROOT / v)} for k, v in FILES.items()},
         "implementation_module_sources": implementation_module_sources,
@@ -7501,7 +7703,12 @@ def main():
         "whole_network_lifecycle_finite_trace_conjunction_zero": whole_network_lifecycle_result["finite_trace_negative"]["conjunction_count_zero"],
         "whole_network_lifecycle_events_analyzed_8": whole_network_lifecycle_result["counts"]["events_analyzed"] == 8,
         "PAC1_constructive_condition_holds_in_evidence": preservation_availability_condition_result["evaluations"]["fixed8_rule_step1_constructive"] and preservation_availability_condition_result["evaluations"]["continuous_cond_constructive"] and preservation_availability_condition_result["evaluations"]["COM3_intermittent_constructive_reuse"],
-        "PAC1_status_guard_obstruction_ming": preservation_availability_condition_result["evaluations"]["ming_status_guard_obstruction"],
+        "PAC1_status_guard_obstruction_ming_in_recorded_trace": preservation_availability_condition_result["evaluations"]["ming_status_guard_obstruction_in_recorded_trace"],
+        "FRH_fresh_map_nine_distinct_maps": fresh_map_history_resource_result["fresh_map_enumerations"]["distinct_target_value_maps"] == 9,
+        "FRH_history_uncleared_cancel_6_cleared_0": bool(
+            fresh_map_history_resource_result["history_renewal_enumeration"]["uncleared_delta_cancellations"] == 6
+            and fresh_map_history_resource_result["history_renewal_enumeration"]["cleared_delta_cancellations"] == 0),
+        "FRH_ascii_empty_write_counterexample": fresh_map_history_resource_result["resource_and_availability_counterexample"]["ascii_ALLOC_same_word_S2_derived_but_empty_write"],
         "organization_predicate_separation": {
             k: organization_dependency["predicate_separation"][k]
             for k in ("fixed_NEW_reader_relation_requires_D9_or_D12_for_activation",

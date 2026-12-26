@@ -14097,7 +14097,7 @@
   "supported_instruction_requires_prefix_change_from_2_1": true,
   "write_fields_disjoint_from_prefix_fields": true
  },
- "schema": "u1r-uh2-existing-product-enabling-analysis-v34-aud823-828",
+ "schema": "u1r-uh2-existing-product-enabling-analysis-v35-aud829-834",
  "sources": {
   "continuous8": {
    "path": "artifacts/U1_R_UNIFIED/unified_history_v2/continuous_validation_8_result.json",
@@ -48546,6 +48546,490 @@
    "scope": "restricted finite domain of 7 archived same-key material conflict commits in four frozen archives; not exhaustive over all possible World states or all laws",
    "topic_status": "CLOSED_FOR_SEVEN_CONFLICT_FAMILY; next = FORM-1 productive organization retention/formation model"
   },
+  "fresh_map_history_resource_condition": {
+   "boundaries": [
+    "conditional fresh-map enumeration on legal fixed8 call1 state variants; not natural reachability proof; no native run",
+    "history scalar enumeration exact for committed key update formula; global multi-key/phase interplay not proved",
+    "child-write recovery mechanism stated from frozen derive source, not executed; no reachability proof beyond recorded trace",
+    "no common Phi/9b/10 proof; GAP13/U10 OPEN"
+   ],
+   "condition": {
+    "definitions": {
+     "eligibility": "fresh relation writes nonempty and current Eff(r) intersects current Delta; old Eff cannot substitute current Eff.",
+     "fresh_map": "Given full current state S, recompute frozen derive at O locus; availability requires fresh relation exists and its (kind,word,writes) equals old functional map with nonempty valid writes. Word/live/S2 or cached old map is insufficient because derive depends on active,S,P0,R0,child handle/epoch/status/parent,occupancy,tick,other cells.",
+     "further_productive_formation": "fresh distinct relation N with nonempty writes is participating and realizes a changed material value target under fresh resource/Q and composition/blocking conditions.",
+     "history_renewal_exact": "After commit C, H_next(k)=X_pre(k) if k in cleared(C) else H_pre(k); delta_next(k) iff X_post(k)!=H_next(k). A changed write (X_post!=X_pre) renews k only when X_post!=H_next; if cleared, this is automatic for changed write; if uncleared, writing H_pre cancels delta (counterexample X_pre=0,H_pre=2,X_post=2).",
+     "participation": "eligibility plus no whole-writer blocked key plus requested cost<=GRANT plus Q legal plus COMMIT; resource/Q are checked on fresh relation/current state.",
+     "preservation_without_uninterrupted_participation": "O may be inactive on intermediate steps; preservation/re-enable requires fresh-map equality, non-disabled guard and exact history renewal at the re-enable step, not scalar change every step or participation every step."
+    },
+    "exact_local_statement": "Within one deterministic relation-stage transition from complete state S, availability/eligibility/participation of old map M and next-delta renewal of key k are exactly characterized by fresh_map(S,M), current Eff(S) intersect Delta(S), resource/Q/blocking checks, and the committed-key update formula above. This is a local exact constraint, not a global reachability theorem.",
+    "name": "FRH-1 fresh-map / guard / history / resource exact local condition",
+    "necessary_constraints_for_joint_property": [
+     "fresh derive at O locus yields same functional map with nonempty writes (not merely same word/S2)",
+     "fresh relation current Eff intersects current delta for eligibility; old Eff not sufficient",
+     "resource/blocking/Q gates participation",
+     "for next-step renewal via changed write to k, exact inequality X_post(k)!=H_next(k) holds; changed write to old Eff alone is insufficient",
+     "if actor status leaves S2, only an explicit reachable recovery (e.g., frozen child WRITE to stopped target p>=48 with changed value setting S2/FAULT0) can restore own derive; word persistence alone insufficient"
+    ]
+   },
+   "discriminating_result": {
+    "ascii_empty_write_counterexample": true,
+    "fresh_map_same_word_diff_maps_9": true,
+    "history_uncleared_cancel_6_of_18_cleared_0": true,
+    "no_forced_new_physics_loop": true,
+    "old_map_preservation_and_further_formation_fresh_conditions": "verified on fixed8/continuous/Ming existing states and COM-3 renewal reuse; no new native/seed loop extension"
+   },
+   "fresh_map_enumerations": {
+    "archived_fixed8_call1_P0_6_R0_2_map": {
+     "P0": 6,
+     "R0": 2,
+     "S2_live": true,
+     "derived_kind": "WRITE",
+     "derived_word": [
+      0,
+      2,
+      0,
+      1
+     ],
+     "legal": true,
+     "nonempty_write": true,
+     "target_value_map": [
+      [
+       0,
+       15,
+       2
+      ]
+     ],
+     "word": [
+      0,
+      2,
+      0,
+      1
+     ],
+     "writes": [
+      [
+       [
+        0,
+        15
+       ],
+       2
+      ]
+     ]
+    },
+    "cases": [
+     {
+      "P0": 0,
+      "R0": 0,
+      "S2_live": true,
+      "derived_kind": "WRITE",
+      "derived_word": [
+       0,
+       2,
+       0,
+       1
+      ],
+      "legal": true,
+      "nonempty_write": true,
+      "target_value_map": [
+       [
+        0,
+        9,
+        0
+       ]
+      ],
+      "word": [
+       0,
+       2,
+       0,
+       1
+      ],
+      "writes": [
+       [
+        [
+         0,
+         9
+        ],
+        0
+       ]
+      ]
+     },
+     {
+      "P0": 0,
+      "R0": 1,
+      "S2_live": true,
+      "derived_kind": "WRITE",
+      "derived_word": [
+       0,
+       2,
+       0,
+       1
+      ],
+      "legal": true,
+      "nonempty_write": true,
+      "target_value_map": [
+       [
+        0,
+        9,
+        1
+       ]
+      ],
+      "word": [
+       0,
+       2,
+       0,
+       1
+      ],
+      "writes": [
+       [
+        [
+         0,
+         9
+        ],
+        1
+       ]
+      ]
+     },
+     {
+      "P0": 0,
+      "R0": 2,
+      "S2_live": true,
+      "derived_kind": "WRITE",
+      "derived_word": [
+       0,
+       2,
+       0,
+       1
+      ],
+      "legal": true,
+      "nonempty_write": true,
+      "target_value_map": [
+       [
+        0,
+        9,
+        2
+       ]
+      ],
+      "word": [
+       0,
+       2,
+       0,
+       1
+      ],
+      "writes": [
+       [
+        [
+         0,
+         9
+        ],
+        2
+       ]
+      ]
+     },
+     {
+      "P0": 1,
+      "R0": 0,
+      "S2_live": true,
+      "derived_kind": "WRITE",
+      "derived_word": [
+       0,
+       2,
+       0,
+       1
+      ],
+      "legal": true,
+      "nonempty_write": true,
+      "target_value_map": [
+       [
+        0,
+        10,
+        0
+       ]
+      ],
+      "word": [
+       0,
+       2,
+       0,
+       1
+      ],
+      "writes": [
+       [
+        [
+         0,
+         10
+        ],
+        0
+       ]
+      ]
+     },
+     {
+      "P0": 1,
+      "R0": 1,
+      "S2_live": true,
+      "derived_kind": "WRITE",
+      "derived_word": [
+       0,
+       2,
+       0,
+       1
+      ],
+      "legal": true,
+      "nonempty_write": true,
+      "target_value_map": [
+       [
+        0,
+        10,
+        1
+       ]
+      ],
+      "word": [
+       0,
+       2,
+       0,
+       1
+      ],
+      "writes": [
+       [
+        [
+         0,
+         10
+        ],
+        1
+       ]
+      ]
+     },
+     {
+      "P0": 1,
+      "R0": 2,
+      "S2_live": true,
+      "derived_kind": "WRITE",
+      "derived_word": [
+       0,
+       2,
+       0,
+       1
+      ],
+      "legal": true,
+      "nonempty_write": true,
+      "target_value_map": [
+       [
+        0,
+        10,
+        2
+       ]
+      ],
+      "word": [
+       0,
+       2,
+       0,
+       1
+      ],
+      "writes": [
+       [
+        [
+         0,
+         10
+        ],
+        2
+       ]
+      ]
+     },
+     {
+      "P0": 6,
+      "R0": 0,
+      "S2_live": true,
+      "derived_kind": "WRITE",
+      "derived_word": [
+       0,
+       2,
+       0,
+       1
+      ],
+      "legal": true,
+      "nonempty_write": true,
+      "target_value_map": [
+       [
+        0,
+        15,
+        0
+       ]
+      ],
+      "word": [
+       0,
+       2,
+       0,
+       1
+      ],
+      "writes": [
+       [
+        [
+         0,
+         15
+        ],
+        0
+       ]
+      ]
+     },
+     {
+      "P0": 6,
+      "R0": 1,
+      "S2_live": true,
+      "derived_kind": "WRITE",
+      "derived_word": [
+       0,
+       2,
+       0,
+       1
+      ],
+      "legal": true,
+      "nonempty_write": true,
+      "target_value_map": [
+       [
+        0,
+        15,
+        1
+       ]
+      ],
+      "word": [
+       0,
+       2,
+       0,
+       1
+      ],
+      "writes": [
+       [
+        [
+         0,
+         15
+        ],
+        1
+       ]
+      ]
+     },
+     {
+      "P0": 6,
+      "R0": 2,
+      "S2_live": true,
+      "derived_kind": "WRITE",
+      "derived_word": [
+       0,
+       2,
+       0,
+       1
+      ],
+      "legal": true,
+      "nonempty_write": true,
+      "target_value_map": [
+       [
+        0,
+        15,
+        2
+       ]
+      ],
+      "word": [
+       0,
+       2,
+       0,
+       1
+      ],
+      "writes": [
+       [
+        [
+         0,
+         15
+        ],
+        2
+       ]
+      ]
+     }
+    ],
+    "count": 9,
+    "distinct_target_value_maps": 9,
+    "no_natural_reachability_claim": true,
+    "same_word_alternative_P0_0_R0_2_map": {
+     "P0": 0,
+     "R0": 2,
+     "S2_live": true,
+     "derived_kind": "WRITE",
+     "derived_word": [
+      0,
+      2,
+      0,
+      1
+     ],
+     "legal": true,
+     "nonempty_write": true,
+     "target_value_map": [
+      [
+       0,
+       9,
+       2
+      ]
+     ],
+     "word": [
+      0,
+      2,
+      0,
+      1
+     ],
+     "writes": [
+      [
+       [
+        0,
+        9
+       ],
+       2
+      ]
+     ]
+    },
+    "same_word_live_state_different_maps": true
+   },
+   "history_renewal_enumeration": {
+    "changed_write_to_old_Eff_alone_insufficient": true,
+    "changed_write_triples_total": 18,
+    "cleared_checked": 18,
+    "cleared_delta_cancellations": 0,
+    "example_cleared_renew_X0_H2_Xp2": {
+     "H_next": 0,
+     "H_pre": 2,
+     "X_post": 2,
+     "X_pre": 0,
+     "changed_write": true,
+     "cleared": true,
+     "delta_next": true
+    },
+    "example_uncleared_cancel_X0_H2_Xp2": {
+     "H_next": 2,
+     "H_pre": 2,
+     "X_post": 2,
+     "X_pre": 0,
+     "changed_write": true,
+     "cleared": false,
+     "delta_next": false
+    },
+    "example_uncleared_renew_X0_H2_Xp1": {
+     "H_next": 2,
+     "H_pre": 2,
+     "X_post": 1,
+     "X_pre": 0,
+     "changed_write": true,
+     "cleared": false,
+     "delta_next": true
+    },
+    "uncleared_checked": 18,
+    "uncleared_delta_cancellations": 6
+   },
+   "resource_and_availability_counterexample": {
+    "ascii_ALLOC_same_word_S2_derived_but_empty_write": true,
+    "ascii_ALLOC_step1_fresh_derived_writes": [],
+    "meaning": "word+live+S2+derived does not imply available functional map when fresh writes empty; nonempty valid write required"
+   },
+   "status_recovery_scope": {
+    "frozen_child_write_recovery": "child WRITE to stopped target p>=48 with changed value sets target S=2 and FAULT=0; requires reachable writer/child path; none in recorded Ming trace",
+    "ming_S3_blocks_own_derive_in_recorded_trace": true,
+    "not_general_permanent_loss": true,
+    "reachability_beyond_trace_proved": false
+   }
+  },
   "inherited_capability_comparison": {
    "capability_axes": {
     "control_P0_target_and_activation_domain_shift": [
@@ -48590,22 +49074,25 @@
     "no forced child birth, no mandatory loop, no scalar change requirement, no common Phi/9b/10 proof"
    ],
    "condition": {
-    "constructive_sufficient_condition": "If (i) O word content is preserved and actor status remains S=2 (guard not permanently disabled), (ii) some later distinct relation N commits a realized changed material target (further productive formation), and (iii) either O participates at that step or a later delta/write in Eff(O) renews support, then preservation availability and further productive formation coexist; uninterrupted participation and scalar change every step are NOT required.",
+    "constructive_condition_corrected": "PAC-1 condition corrected after AUD829-834: must use fresh derive map/functional writes, current Eff/delta, exact history renewal inequality, and current composition/credit/Q. Word+live+S2 alone is not sufficient (ASCII ALLOC same word S2 derived empty writes; nine P0/R0 maps for word0201 show fresh map dependence; history cancellation counterexample).",
     "definitions": {
-     "further_productive_formation": "a distinct content-derived relation N commits a realized changed material output while preserving O's live word or allowing its later restoration",
-     "intermittent_allowed": "O may be inactive in intermediate steps and some steps need not change scalar output",
-     "live_word_availability": "word at O locus unchanged AND actor status S=2 so frozen derive guard not-live cannot reject; not equivalent to participation in every step",
+     "current_Eff_condition": "eligibility uses fresh relation's current effective reads Eff_current(O) intersect current Delta; old Eff cannot substitute current Eff",
+     "exact_history_renewal": "for committed key k, H_next(k)=X_pre(k) if k cleared else H_pre(k); delta_next(k) iff X_post(k)!=H_next(k). A changed write to old Eff is insufficient: cleared requires X_post!=X_pre; uncleared requires X_post!=H_pre (write equal to H cancels delta)",
+     "fresh_map_condition": "derive on the current state at O locus produces same (kind,word,writes) functional map with nonempty valid writes; availability is defined by fresh map, not cached word/old neural map",
+     "further_productive_formation": "distinct fresh content-derived relation N commits a realized changed material output under current resource/Q constraints while O fresh map/guard remains or is restored",
+     "intermittent_allowed": "O may be inactive in intermediate steps and some steps need not change scalar output, but every reactivation requires fresh map + current Eff + exact history condition + resource/Q",
+     "live_word_availability_INSUFFICIENT": "word at O locus unchanged AND actor S=2 is NOT sufficient: frozen derive also depends on active membership, P0,R0, child handle/epoch/status/parent, occupancy, tick and other cells; fresh derive must yield same functional map with nonempty writes",
      "old_capability_O": "content-derived functional map (actor,address,kind,word,writes) participating in an earlier state",
-     "support_renewal": "there exists a later committed changed-material write target k intersect Eff(O), creating/holding delta that makes O eligible; O may be inactive in intermediate steps"
+     "participation_condition": "fresh nonempty writes + current Eff intersect Delta + no blocked key + requested<=GRANT + Q legal + COMMIT"
     },
+    "history_renewal_exactness": "Committed-key update formula gives delta_next iff X_post != H_next; exhaustive ternary changed-write triples show 6 uncleared cancellations and 0 cleared cancellations. Changed write to old Eff alone is not support renewal.",
     "name": "PAC-1 preservation-availability / further-formation condition",
-    "proof_sketch": "Frozen derive is deterministic on the unchanged 4-trit word and live status; once status/word are preserved, eligibility reduces to Eff(O) intersect Delta. Clearing removes old delta from reads of committed relations, but a later write to a key in Eff(O) makes that key differ from aligned history again (new delta), re-enabling O. Minimal guard check for non-live status gives S!=2 rejection independent of delta/word.",
-    "status_guard_obstruction": "If a committed write sets the actor status S=3 (HALT when child s<2) and no reachable relation restores S=2, frozen derive guard get(j,S)!=2 rejects every relation of that actor even if its material word is preserved; word preservation alone is insufficient. Within the recorded relation-stage trace no revival occurs; this is a status-guard obstruction, not general impossibility outside the lifecycle domain.",
-    "support_latency_distinction": "If word and S=2 remain but no delta intersects Eff(O), O is latent available but inactive; this is not structural obstruction because a later changed write targeting Eff(O) can renew support (as COM-3 field9 write does)."
+    "proof_sketch": "Frozen derive function is deterministic on full current state (active/S/P0/R0/child/occupancy/tick/cells), so fresh map equality requires recomputation not word caching. Eligibility reduces to current Eff intersection current delta. Commit history update aligns cleared keys to X_pre and retains uncleared H; hence exact independent inequality determines next delta. Resource/Q gate actual participation.",
+    "status_guard_obstruction_scope": "Recorded Ming step2/3 S=3 blocks own derive, but this is NOT general permanent loss: frozen child WRITE to stopped target p>=48 with changed value sets S2 and FAULT0. No such recovery writer/path occurs in the recorded trace; no reachability proof beyond it; obstruction is conditional on absence of reachable recovery."
    },
    "evaluations": {
     "COM3_intermittent_constructive_reuse": true,
-    "COM3_note": "reuses reported COM-3 steps 1..3; no new cycle extension",
+    "COM3_note": "reuses reported COM-3 steps 1..3; constructed seed1002 externally patched not new evidence; no new cycle extension",
     "COM3_old_profiles": [
      {
       "actor": 1,
@@ -48830,6 +49317,18 @@
           "actor_status_S": 2,
           "delta_support_intersects": true,
           "derived_at_same_word": true,
+          "fresh_derived_eligible": true,
+          "fresh_derived_kind": "WRITE",
+          "fresh_derived_nonempty_writes": true,
+          "fresh_derived_writes": [
+           [
+            [
+             0,
+             9
+            ],
+            0
+           ]
+          ],
           "latent_live_word_available": true,
           "participant": true,
           "step": 1,
@@ -48846,6 +49345,18 @@
           "actor_status_S": 2,
           "delta_support_intersects": false,
           "derived_at_same_word": true,
+          "fresh_derived_eligible": false,
+          "fresh_derived_kind": "WRITE",
+          "fresh_derived_nonempty_writes": true,
+          "fresh_derived_writes": [
+           [
+            [
+             0,
+             9
+            ],
+            0
+           ]
+          ],
           "latent_live_word_available": true,
           "participant": false,
           "step": 2,
@@ -48862,6 +49373,18 @@
           "actor_status_S": 2,
           "delta_support_intersects": false,
           "derived_at_same_word": true,
+          "fresh_derived_eligible": false,
+          "fresh_derived_kind": "WRITE",
+          "fresh_derived_nonempty_writes": true,
+          "fresh_derived_writes": [
+           [
+            [
+             0,
+             9
+            ],
+            0
+           ]
+          ],
           "latent_live_word_available": true,
           "participant": false,
           "step": 3,
@@ -48913,6 +49436,18 @@
           "actor_status_S": 2,
           "delta_support_intersects": true,
           "derived_at_same_word": true,
+          "fresh_derived_eligible": true,
+          "fresh_derived_kind": "WRITE",
+          "fresh_derived_nonempty_writes": true,
+          "fresh_derived_writes": [
+           [
+            [
+             0,
+             12
+            ],
+            1
+           ]
+          ],
           "latent_live_word_available": true,
           "participant": true,
           "step": 1,
@@ -48929,6 +49464,18 @@
           "actor_status_S": 2,
           "delta_support_intersects": false,
           "derived_at_same_word": true,
+          "fresh_derived_eligible": false,
+          "fresh_derived_kind": "WRITE",
+          "fresh_derived_nonempty_writes": true,
+          "fresh_derived_writes": [
+           [
+            [
+             0,
+             12
+            ],
+            1
+           ]
+          ],
           "latent_live_word_available": true,
           "participant": false,
           "step": 2,
@@ -48945,6 +49492,18 @@
           "actor_status_S": 2,
           "delta_support_intersects": false,
           "derived_at_same_word": true,
+          "fresh_derived_eligible": false,
+          "fresh_derived_kind": "WRITE",
+          "fresh_derived_nonempty_writes": true,
+          "fresh_derived_writes": [
+           [
+            [
+             0,
+             12
+            ],
+            1
+           ]
+          ],
           "latent_live_word_available": true,
           "participant": false,
           "step": 3,
@@ -49018,6 +49577,18 @@
           "actor_status_S": 2,
           "delta_support_intersects": true,
           "derived_at_same_word": true,
+          "fresh_derived_eligible": true,
+          "fresh_derived_kind": "WRITE",
+          "fresh_derived_nonempty_writes": true,
+          "fresh_derived_writes": [
+           [
+            [
+             0,
+             10
+            ],
+            0
+           ]
+          ],
           "latent_live_word_available": true,
           "participant": true,
           "step": 1,
@@ -49034,6 +49605,18 @@
           "actor_status_S": 2,
           "delta_support_intersects": false,
           "derived_at_same_word": true,
+          "fresh_derived_eligible": false,
+          "fresh_derived_kind": "WRITE",
+          "fresh_derived_nonempty_writes": true,
+          "fresh_derived_writes": [
+           [
+            [
+             0,
+             10
+            ],
+            0
+           ]
+          ],
           "latent_live_word_available": true,
           "participant": false,
           "step": 2,
@@ -49050,6 +49633,18 @@
           "actor_status_S": 2,
           "delta_support_intersects": false,
           "derived_at_same_word": true,
+          "fresh_derived_eligible": false,
+          "fresh_derived_kind": "WRITE",
+          "fresh_derived_nonempty_writes": true,
+          "fresh_derived_writes": [
+           [
+            [
+             0,
+             10
+            ],
+            0
+           ]
+          ],
           "latent_live_word_available": true,
           "participant": false,
           "step": 3,
@@ -49096,6 +49691,18 @@
           "actor_status_S": 2,
           "delta_support_intersects": true,
           "derived_at_same_word": true,
+          "fresh_derived_eligible": true,
+          "fresh_derived_kind": "WRITE",
+          "fresh_derived_nonempty_writes": true,
+          "fresh_derived_writes": [
+           [
+            [
+             0,
+             10
+            ],
+            1
+           ]
+          ],
           "latent_live_word_available": true,
           "participant": true,
           "step": 1,
@@ -49112,6 +49719,18 @@
           "actor_status_S": 2,
           "delta_support_intersects": false,
           "derived_at_same_word": true,
+          "fresh_derived_eligible": false,
+          "fresh_derived_kind": "WRITE",
+          "fresh_derived_nonempty_writes": true,
+          "fresh_derived_writes": [
+           [
+            [
+             0,
+             10
+            ],
+            1
+           ]
+          ],
           "latent_live_word_available": true,
           "participant": false,
           "step": 2,
@@ -49128,6 +49747,18 @@
           "actor_status_S": 2,
           "delta_support_intersects": false,
           "derived_at_same_word": true,
+          "fresh_derived_eligible": false,
+          "fresh_derived_kind": "WRITE",
+          "fresh_derived_nonempty_writes": true,
+          "fresh_derived_writes": [
+           [
+            [
+             0,
+             10
+            ],
+            1
+           ]
+          ],
           "latent_live_word_available": true,
           "participant": false,
           "step": 3,
@@ -49197,6 +49828,18 @@
           "actor_status_S": 2,
           "delta_support_intersects": true,
           "derived_at_same_word": true,
+          "fresh_derived_eligible": true,
+          "fresh_derived_kind": "WRITE",
+          "fresh_derived_nonempty_writes": true,
+          "fresh_derived_writes": [
+           [
+            [
+             0,
+             11
+            ],
+            2
+           ]
+          ],
           "latent_live_word_available": true,
           "participant": true,
           "step": 1,
@@ -49213,6 +49856,18 @@
           "actor_status_S": 2,
           "delta_support_intersects": true,
           "derived_at_same_word": true,
+          "fresh_derived_eligible": true,
+          "fresh_derived_kind": "WRITE",
+          "fresh_derived_nonempty_writes": true,
+          "fresh_derived_writes": [
+           [
+            [
+             0,
+             11
+            ],
+            2
+           ]
+          ],
           "latent_live_word_available": true,
           "participant": true,
           "step": 2,
@@ -49229,6 +49884,18 @@
           "actor_status_S": 2,
           "delta_support_intersects": false,
           "derived_at_same_word": true,
+          "fresh_derived_eligible": false,
+          "fresh_derived_kind": "WRITE",
+          "fresh_derived_nonempty_writes": true,
+          "fresh_derived_writes": [
+           [
+            [
+             0,
+             11
+            ],
+            2
+           ]
+          ],
           "latent_live_word_available": true,
           "participant": false,
           "step": 3,
@@ -49303,6 +49970,18 @@
           "actor_status_S": 2,
           "delta_support_intersects": false,
           "derived_at_same_word": true,
+          "fresh_derived_eligible": false,
+          "fresh_derived_kind": "WRITE",
+          "fresh_derived_nonempty_writes": true,
+          "fresh_derived_writes": [
+           [
+            [
+             0,
+             11
+            ],
+            0
+           ]
+          ],
           "latent_live_word_available": true,
           "participant": false,
           "step": 1,
@@ -49319,6 +49998,18 @@
           "actor_status_S": 2,
           "delta_support_intersects": false,
           "derived_at_same_word": true,
+          "fresh_derived_eligible": false,
+          "fresh_derived_kind": "WRITE",
+          "fresh_derived_nonempty_writes": true,
+          "fresh_derived_writes": [
+           [
+            [
+             0,
+             11
+            ],
+            0
+           ]
+          ],
           "latent_live_word_available": true,
           "participant": false,
           "step": 2,
@@ -49335,6 +50026,18 @@
           "actor_status_S": 2,
           "delta_support_intersects": false,
           "derived_at_same_word": true,
+          "fresh_derived_eligible": false,
+          "fresh_derived_kind": "WRITE",
+          "fresh_derived_nonempty_writes": true,
+          "fresh_derived_writes": [
+           [
+            [
+             0,
+             11
+            ],
+            0
+           ]
+          ],
           "latent_live_word_available": true,
           "participant": false,
           "step": 3,
@@ -49406,6 +50109,10 @@
           "actor_status_S": 2,
           "delta_support_intersects": true,
           "derived_at_same_word": true,
+          "fresh_derived_eligible": false,
+          "fresh_derived_kind": "ALLOC",
+          "fresh_derived_nonempty_writes": false,
+          "fresh_derived_writes": [],
           "latent_live_word_available": true,
           "participant": false,
           "step": 1,
@@ -49422,6 +50129,10 @@
           "actor_status_S": 2,
           "delta_support_intersects": false,
           "derived_at_same_word": true,
+          "fresh_derived_eligible": false,
+          "fresh_derived_kind": "ALLOC",
+          "fresh_derived_nonempty_writes": false,
+          "fresh_derived_writes": [],
           "latent_live_word_available": true,
           "participant": false,
           "step": 2,
@@ -49438,6 +50149,10 @@
           "actor_status_S": 2,
           "delta_support_intersects": false,
           "derived_at_same_word": true,
+          "fresh_derived_eligible": false,
+          "fresh_derived_kind": "ALLOC",
+          "fresh_derived_nonempty_writes": false,
+          "fresh_derived_writes": [],
           "latent_live_word_available": true,
           "participant": false,
           "step": 3,
@@ -49484,6 +50199,18 @@
           "actor_status_S": 2,
           "delta_support_intersects": true,
           "derived_at_same_word": true,
+          "fresh_derived_eligible": true,
+          "fresh_derived_kind": "LOAD",
+          "fresh_derived_nonempty_writes": true,
+          "fresh_derived_writes": [
+           [
+            [
+             0,
+             4
+            ],
+            1
+           ]
+          ],
           "latent_live_word_available": true,
           "participant": true,
           "step": 1,
@@ -49500,6 +50227,18 @@
           "actor_status_S": 2,
           "delta_support_intersects": false,
           "derived_at_same_word": true,
+          "fresh_derived_eligible": false,
+          "fresh_derived_kind": "LOAD",
+          "fresh_derived_nonempty_writes": true,
+          "fresh_derived_writes": [
+           [
+            [
+             0,
+             4
+            ],
+            1
+           ]
+          ],
           "latent_live_word_available": true,
           "participant": false,
           "step": 2,
@@ -49516,6 +50255,18 @@
           "actor_status_S": 2,
           "delta_support_intersects": false,
           "derived_at_same_word": true,
+          "fresh_derived_eligible": false,
+          "fresh_derived_kind": "LOAD",
+          "fresh_derived_nonempty_writes": true,
+          "fresh_derived_writes": [
+           [
+            [
+             0,
+             4
+            ],
+            1
+           ]
+          ],
           "latent_live_word_available": true,
           "participant": false,
           "step": 3,
@@ -49562,6 +50313,18 @@
           "actor_status_S": 2,
           "delta_support_intersects": true,
           "derived_at_same_word": true,
+          "fresh_derived_eligible": true,
+          "fresh_derived_kind": "LOAD",
+          "fresh_derived_nonempty_writes": true,
+          "fresh_derived_writes": [
+           [
+            [
+             0,
+             4
+            ],
+            1
+           ]
+          ],
           "latent_live_word_available": true,
           "participant": true,
           "step": 1,
@@ -49578,6 +50341,18 @@
           "actor_status_S": 2,
           "delta_support_intersects": false,
           "derived_at_same_word": true,
+          "fresh_derived_eligible": false,
+          "fresh_derived_kind": "LOAD",
+          "fresh_derived_nonempty_writes": true,
+          "fresh_derived_writes": [
+           [
+            [
+             0,
+             4
+            ],
+            1
+           ]
+          ],
           "latent_live_word_available": true,
           "participant": false,
           "step": 2,
@@ -49594,6 +50369,18 @@
           "actor_status_S": 2,
           "delta_support_intersects": false,
           "derived_at_same_word": true,
+          "fresh_derived_eligible": false,
+          "fresh_derived_kind": "LOAD",
+          "fresh_derived_nonempty_writes": true,
+          "fresh_derived_writes": [
+           [
+            [
+             0,
+             4
+            ],
+            1
+           ]
+          ],
           "latent_live_word_available": true,
           "participant": false,
           "step": 3,
@@ -49656,6 +50443,10 @@
           "actor_status_S": 2,
           "delta_support_intersects": true,
           "derived_at_same_word": true,
+          "fresh_derived_eligible": false,
+          "fresh_derived_kind": "ALLOC",
+          "fresh_derived_nonempty_writes": false,
+          "fresh_derived_writes": [],
           "latent_live_word_available": true,
           "participant": false,
           "step": 1,
@@ -49672,6 +50463,10 @@
           "actor_status_S": 3,
           "delta_support_intersects": true,
           "derived_at_same_word": false,
+          "fresh_derived_eligible": false,
+          "fresh_derived_kind": null,
+          "fresh_derived_nonempty_writes": false,
+          "fresh_derived_writes": null,
           "latent_live_word_available": false,
           "participant": false,
           "step": 2,
@@ -49688,6 +50483,10 @@
           "actor_status_S": 3,
           "delta_support_intersects": true,
           "derived_at_same_word": false,
+          "fresh_derived_eligible": false,
+          "fresh_derived_kind": null,
+          "fresh_derived_nonempty_writes": false,
+          "fresh_derived_writes": null,
           "latent_live_word_available": false,
           "participant": false,
           "step": 3,
@@ -49742,6 +50541,18 @@
           "actor_status_S": 2,
           "delta_support_intersects": true,
           "derived_at_same_word": true,
+          "fresh_derived_eligible": true,
+          "fresh_derived_kind": "WRITE",
+          "fresh_derived_nonempty_writes": true,
+          "fresh_derived_writes": [
+           [
+            [
+             0,
+             10
+            ],
+            2
+           ]
+          ],
           "latent_live_word_available": true,
           "participant": true,
           "step": 1,
@@ -49758,6 +50569,10 @@
           "actor_status_S": 3,
           "delta_support_intersects": true,
           "derived_at_same_word": false,
+          "fresh_derived_eligible": false,
+          "fresh_derived_kind": null,
+          "fresh_derived_nonempty_writes": false,
+          "fresh_derived_writes": null,
           "latent_live_word_available": false,
           "participant": false,
           "step": 2,
@@ -49774,6 +50589,10 @@
           "actor_status_S": 3,
           "delta_support_intersects": false,
           "derived_at_same_word": false,
+          "fresh_derived_eligible": false,
+          "fresh_derived_kind": null,
+          "fresh_derived_nonempty_writes": false,
+          "fresh_derived_writes": null,
           "latent_live_word_available": false,
           "participant": false,
           "step": 3,
@@ -49823,9 +50642,111 @@
       "token": 26126
      }
     ],
-    "ascii_no_old_productive_capability": true,
+    "ascii_label_no_old_productive_capability_inferred_from_no_later_changes_invalid": true,
+    "ascii_no_changed_material_production_step1": true,
+    "ascii_old_capabilities_fresh_map_eval": [
+     {
+      "actor": 0,
+      "address": 12,
+      "kind": "ALLOC",
+      "step1_actor_live": true,
+      "step1_derived": true,
+      "step1_fresh_eligible": false,
+      "step1_fresh_nonempty_writes": false,
+      "step1_fresh_writes": [],
+      "step1_word_preserved": true
+     },
+     {
+      "actor": 0,
+      "address": 24,
+      "kind": "LOAD",
+      "step1_actor_live": true,
+      "step1_derived": true,
+      "step1_fresh_eligible": true,
+      "step1_fresh_nonempty_writes": true,
+      "step1_fresh_writes": [
+       [
+        [
+         0,
+         4
+        ],
+        1
+       ]
+      ],
+      "step1_word_preserved": true
+     },
+     {
+      "actor": 0,
+      "address": 36,
+      "kind": "LOAD",
+      "step1_actor_live": true,
+      "step1_derived": true,
+      "step1_fresh_eligible": true,
+      "step1_fresh_nonempty_writes": true,
+      "step1_fresh_writes": [
+       [
+        [
+         0,
+         4
+        ],
+        1
+       ]
+      ],
+      "step1_word_preserved": true
+     }
+    ],
     "continuous_cond_constructive": true,
+    "continuous_cond_step1_N_attribution_ambiguous": true,
+    "continuous_cond_step1_N_realized": true,
+    "continuous_cond_step1_N_realized_changed_material": [
+     {
+      "joint_attribution_ambiguous": true,
+      "pre": 0,
+      "realized_value_matches_writer": true,
+      "target": [
+       0,
+       12
+      ],
+      "unique_writer": false,
+      "value": 2,
+      "writer_count": 2,
+      "writers": [
+       [
+        0,
+        48,
+        "WRITE"
+       ],
+       [
+        1,
+        48,
+        "WRITE"
+       ]
+      ]
+     }
+    ],
     "fixed8_rule_latent_step2_without_trace_support_renewal": true,
+    "fixed8_rule_step1_N_realized": true,
+    "fixed8_rule_step1_N_realized_changed_material": [
+     {
+      "joint_attribution_ambiguous": false,
+      "pre": 0,
+      "realized_value_matches_writer": true,
+      "target": [
+       0,
+       15
+      ],
+      "unique_writer": true,
+      "value": 2,
+      "writer_count": 1,
+      "writers": [
+       [
+        0,
+        0,
+        "WRITE"
+       ]
+      ]
+     }
+    ],
     "fixed8_rule_step1_constructive": true,
     "ming_old_wr36_profile": {
      "actor": 0,
@@ -49848,6 +50769,18 @@
        "actor_status_S": 2,
        "delta_support_intersects": true,
        "derived_at_same_word": true,
+       "fresh_derived_eligible": true,
+       "fresh_derived_kind": "WRITE",
+       "fresh_derived_nonempty_writes": true,
+       "fresh_derived_writes": [
+        [
+         [
+          0,
+          10
+         ],
+         2
+        ]
+       ],
        "latent_live_word_available": true,
        "participant": true,
        "step": 1,
@@ -49864,6 +50797,10 @@
        "actor_status_S": 3,
        "delta_support_intersects": true,
        "derived_at_same_word": false,
+       "fresh_derived_eligible": false,
+       "fresh_derived_kind": null,
+       "fresh_derived_nonempty_writes": false,
+       "fresh_derived_writes": null,
        "latent_live_word_available": false,
        "participant": false,
        "step": 2,
@@ -49880,6 +50817,10 @@
        "actor_status_S": 3,
        "delta_support_intersects": false,
        "derived_at_same_word": false,
+       "fresh_derived_eligible": false,
+       "fresh_derived_kind": null,
+       "fresh_derived_nonempty_writes": false,
+       "fresh_derived_writes": null,
        "latent_live_word_available": false,
        "participant": false,
        "step": 3,
@@ -49908,7 +50849,31 @@
      ],
      "word_preserved_later": true
     },
-    "ming_status_guard_obstruction": true,
+    "ming_recovery_mechanism_from_frozen_derive": "child WRITE to stopped target p>=48 with changed value sets S2 and FAULT0; none occurs in recorded trace; no reachability proof beyond trace",
+    "ming_status_guard_is_not_general_permanent_loss": true,
+    "ming_status_guard_obstruction_in_recorded_trace": true,
+    "ming_step1_N_realized": true,
+    "ming_step1_N_realized_changed_material": [
+     {
+      "joint_attribution_ambiguous": false,
+      "pre": 3,
+      "realized_value_matches_writer": true,
+      "target": [
+       1,
+       10
+      ],
+      "unique_writer": true,
+      "value": 2,
+      "writer_count": 1,
+      "writers": [
+       [
+        0,
+        12,
+        "WRITE"
+       ]
+      ]
+     }
+    ],
     "wide_input_latent_enabling_and_obstruction": {
      "latent_guard_enabled_new": "wide Ming child WRITE12 word0200 preexists; allocation/guard release enables it (new formation via latent word, not new word content)",
      "status_guard_obstructed_old": true
@@ -65215,6 +66180,490 @@
     "scope": "restricted finite domain of 7 archived same-key material conflict commits in four frozen archives; not exhaustive over all possible World states or all laws",
     "topic_status": "CLOSED_FOR_SEVEN_CONFLICT_FAMILY; next = FORM-1 productive organization retention/formation model"
    },
+   "fresh_map_history_resource_condition": {
+    "boundaries": [
+     "conditional fresh-map enumeration on legal fixed8 call1 state variants; not natural reachability proof; no native run",
+     "history scalar enumeration exact for committed key update formula; global multi-key/phase interplay not proved",
+     "child-write recovery mechanism stated from frozen derive source, not executed; no reachability proof beyond recorded trace",
+     "no common Phi/9b/10 proof; GAP13/U10 OPEN"
+    ],
+    "condition": {
+     "definitions": {
+      "eligibility": "fresh relation writes nonempty and current Eff(r) intersects current Delta; old Eff cannot substitute current Eff.",
+      "fresh_map": "Given full current state S, recompute frozen derive at O locus; availability requires fresh relation exists and its (kind,word,writes) equals old functional map with nonempty valid writes. Word/live/S2 or cached old map is insufficient because derive depends on active,S,P0,R0,child handle/epoch/status/parent,occupancy,tick,other cells.",
+      "further_productive_formation": "fresh distinct relation N with nonempty writes is participating and realizes a changed material value target under fresh resource/Q and composition/blocking conditions.",
+      "history_renewal_exact": "After commit C, H_next(k)=X_pre(k) if k in cleared(C) else H_pre(k); delta_next(k) iff X_post(k)!=H_next(k). A changed write (X_post!=X_pre) renews k only when X_post!=H_next; if cleared, this is automatic for changed write; if uncleared, writing H_pre cancels delta (counterexample X_pre=0,H_pre=2,X_post=2).",
+      "participation": "eligibility plus no whole-writer blocked key plus requested cost<=GRANT plus Q legal plus COMMIT; resource/Q are checked on fresh relation/current state.",
+      "preservation_without_uninterrupted_participation": "O may be inactive on intermediate steps; preservation/re-enable requires fresh-map equality, non-disabled guard and exact history renewal at the re-enable step, not scalar change every step or participation every step."
+     },
+     "exact_local_statement": "Within one deterministic relation-stage transition from complete state S, availability/eligibility/participation of old map M and next-delta renewal of key k are exactly characterized by fresh_map(S,M), current Eff(S) intersect Delta(S), resource/Q/blocking checks, and the committed-key update formula above. This is a local exact constraint, not a global reachability theorem.",
+     "name": "FRH-1 fresh-map / guard / history / resource exact local condition",
+     "necessary_constraints_for_joint_property": [
+      "fresh derive at O locus yields same functional map with nonempty writes (not merely same word/S2)",
+      "fresh relation current Eff intersects current delta for eligibility; old Eff not sufficient",
+      "resource/blocking/Q gates participation",
+      "for next-step renewal via changed write to k, exact inequality X_post(k)!=H_next(k) holds; changed write to old Eff alone is insufficient",
+      "if actor status leaves S2, only an explicit reachable recovery (e.g., frozen child WRITE to stopped target p>=48 with changed value setting S2/FAULT0) can restore own derive; word persistence alone insufficient"
+     ]
+    },
+    "discriminating_result": {
+     "ascii_empty_write_counterexample": true,
+     "fresh_map_same_word_diff_maps_9": true,
+     "history_uncleared_cancel_6_of_18_cleared_0": true,
+     "no_forced_new_physics_loop": true,
+     "old_map_preservation_and_further_formation_fresh_conditions": "verified on fixed8/continuous/Ming existing states and COM-3 renewal reuse; no new native/seed loop extension"
+    },
+    "fresh_map_enumerations": {
+     "archived_fixed8_call1_P0_6_R0_2_map": {
+      "P0": 6,
+      "R0": 2,
+      "S2_live": true,
+      "derived_kind": "WRITE",
+      "derived_word": [
+       0,
+       2,
+       0,
+       1
+      ],
+      "legal": true,
+      "nonempty_write": true,
+      "target_value_map": [
+       [
+        0,
+        15,
+        2
+       ]
+      ],
+      "word": [
+       0,
+       2,
+       0,
+       1
+      ],
+      "writes": [
+       [
+        [
+         0,
+         15
+        ],
+        2
+       ]
+      ]
+     },
+     "cases": [
+      {
+       "P0": 0,
+       "R0": 0,
+       "S2_live": true,
+       "derived_kind": "WRITE",
+       "derived_word": [
+        0,
+        2,
+        0,
+        1
+       ],
+       "legal": true,
+       "nonempty_write": true,
+       "target_value_map": [
+        [
+         0,
+         9,
+         0
+        ]
+       ],
+       "word": [
+        0,
+        2,
+        0,
+        1
+       ],
+       "writes": [
+        [
+         [
+          0,
+          9
+         ],
+         0
+        ]
+       ]
+      },
+      {
+       "P0": 0,
+       "R0": 1,
+       "S2_live": true,
+       "derived_kind": "WRITE",
+       "derived_word": [
+        0,
+        2,
+        0,
+        1
+       ],
+       "legal": true,
+       "nonempty_write": true,
+       "target_value_map": [
+        [
+         0,
+         9,
+         1
+        ]
+       ],
+       "word": [
+        0,
+        2,
+        0,
+        1
+       ],
+       "writes": [
+        [
+         [
+          0,
+          9
+         ],
+         1
+        ]
+       ]
+      },
+      {
+       "P0": 0,
+       "R0": 2,
+       "S2_live": true,
+       "derived_kind": "WRITE",
+       "derived_word": [
+        0,
+        2,
+        0,
+        1
+       ],
+       "legal": true,
+       "nonempty_write": true,
+       "target_value_map": [
+        [
+         0,
+         9,
+         2
+        ]
+       ],
+       "word": [
+        0,
+        2,
+        0,
+        1
+       ],
+       "writes": [
+        [
+         [
+          0,
+          9
+         ],
+         2
+        ]
+       ]
+      },
+      {
+       "P0": 1,
+       "R0": 0,
+       "S2_live": true,
+       "derived_kind": "WRITE",
+       "derived_word": [
+        0,
+        2,
+        0,
+        1
+       ],
+       "legal": true,
+       "nonempty_write": true,
+       "target_value_map": [
+        [
+         0,
+         10,
+         0
+        ]
+       ],
+       "word": [
+        0,
+        2,
+        0,
+        1
+       ],
+       "writes": [
+        [
+         [
+          0,
+          10
+         ],
+         0
+        ]
+       ]
+      },
+      {
+       "P0": 1,
+       "R0": 1,
+       "S2_live": true,
+       "derived_kind": "WRITE",
+       "derived_word": [
+        0,
+        2,
+        0,
+        1
+       ],
+       "legal": true,
+       "nonempty_write": true,
+       "target_value_map": [
+        [
+         0,
+         10,
+         1
+        ]
+       ],
+       "word": [
+        0,
+        2,
+        0,
+        1
+       ],
+       "writes": [
+        [
+         [
+          0,
+          10
+         ],
+         1
+        ]
+       ]
+      },
+      {
+       "P0": 1,
+       "R0": 2,
+       "S2_live": true,
+       "derived_kind": "WRITE",
+       "derived_word": [
+        0,
+        2,
+        0,
+        1
+       ],
+       "legal": true,
+       "nonempty_write": true,
+       "target_value_map": [
+        [
+         0,
+         10,
+         2
+        ]
+       ],
+       "word": [
+        0,
+        2,
+        0,
+        1
+       ],
+       "writes": [
+        [
+         [
+          0,
+          10
+         ],
+         2
+        ]
+       ]
+      },
+      {
+       "P0": 6,
+       "R0": 0,
+       "S2_live": true,
+       "derived_kind": "WRITE",
+       "derived_word": [
+        0,
+        2,
+        0,
+        1
+       ],
+       "legal": true,
+       "nonempty_write": true,
+       "target_value_map": [
+        [
+         0,
+         15,
+         0
+        ]
+       ],
+       "word": [
+        0,
+        2,
+        0,
+        1
+       ],
+       "writes": [
+        [
+         [
+          0,
+          15
+         ],
+         0
+        ]
+       ]
+      },
+      {
+       "P0": 6,
+       "R0": 1,
+       "S2_live": true,
+       "derived_kind": "WRITE",
+       "derived_word": [
+        0,
+        2,
+        0,
+        1
+       ],
+       "legal": true,
+       "nonempty_write": true,
+       "target_value_map": [
+        [
+         0,
+         15,
+         1
+        ]
+       ],
+       "word": [
+        0,
+        2,
+        0,
+        1
+       ],
+       "writes": [
+        [
+         [
+          0,
+          15
+         ],
+         1
+        ]
+       ]
+      },
+      {
+       "P0": 6,
+       "R0": 2,
+       "S2_live": true,
+       "derived_kind": "WRITE",
+       "derived_word": [
+        0,
+        2,
+        0,
+        1
+       ],
+       "legal": true,
+       "nonempty_write": true,
+       "target_value_map": [
+        [
+         0,
+         15,
+         2
+        ]
+       ],
+       "word": [
+        0,
+        2,
+        0,
+        1
+       ],
+       "writes": [
+        [
+         [
+          0,
+          15
+         ],
+         2
+        ]
+       ]
+      }
+     ],
+     "count": 9,
+     "distinct_target_value_maps": 9,
+     "no_natural_reachability_claim": true,
+     "same_word_alternative_P0_0_R0_2_map": {
+      "P0": 0,
+      "R0": 2,
+      "S2_live": true,
+      "derived_kind": "WRITE",
+      "derived_word": [
+       0,
+       2,
+       0,
+       1
+      ],
+      "legal": true,
+      "nonempty_write": true,
+      "target_value_map": [
+       [
+        0,
+        9,
+        2
+       ]
+      ],
+      "word": [
+       0,
+       2,
+       0,
+       1
+      ],
+      "writes": [
+       [
+        [
+         0,
+         9
+        ],
+        2
+       ]
+      ]
+     },
+     "same_word_live_state_different_maps": true
+    },
+    "history_renewal_enumeration": {
+     "changed_write_to_old_Eff_alone_insufficient": true,
+     "changed_write_triples_total": 18,
+     "cleared_checked": 18,
+     "cleared_delta_cancellations": 0,
+     "example_cleared_renew_X0_H2_Xp2": {
+      "H_next": 0,
+      "H_pre": 2,
+      "X_post": 2,
+      "X_pre": 0,
+      "changed_write": true,
+      "cleared": true,
+      "delta_next": true
+     },
+     "example_uncleared_cancel_X0_H2_Xp2": {
+      "H_next": 2,
+      "H_pre": 2,
+      "X_post": 2,
+      "X_pre": 0,
+      "changed_write": true,
+      "cleared": false,
+      "delta_next": false
+     },
+     "example_uncleared_renew_X0_H2_Xp1": {
+      "H_next": 2,
+      "H_pre": 2,
+      "X_post": 1,
+      "X_pre": 0,
+      "changed_write": true,
+      "cleared": false,
+      "delta_next": true
+     },
+     "uncleared_checked": 18,
+     "uncleared_delta_cancellations": 6
+    },
+    "resource_and_availability_counterexample": {
+     "ascii_ALLOC_same_word_S2_derived_but_empty_write": true,
+     "ascii_ALLOC_step1_fresh_derived_writes": [],
+     "meaning": "word+live+S2+derived does not imply available functional map when fresh writes empty; nonempty valid write required"
+    },
+    "status_recovery_scope": {
+     "frozen_child_write_recovery": "child WRITE to stopped target p>=48 with changed value sets target S=2 and FAULT=0; requires reachable writer/child path; none in recorded Ming trace",
+     "ming_S3_blocks_own_derive_in_recorded_trace": true,
+     "not_general_permanent_loss": true,
+     "reachability_beyond_trace_proved": false
+    }
+   },
    "law_requirement_matrix": {
     "A_current_law": {
      "alloc_atomic": "TRUE_OBSERVED",
@@ -65511,22 +66960,25 @@
      "no forced child birth, no mandatory loop, no scalar change requirement, no common Phi/9b/10 proof"
     ],
     "condition": {
-     "constructive_sufficient_condition": "If (i) O word content is preserved and actor status remains S=2 (guard not permanently disabled), (ii) some later distinct relation N commits a realized changed material target (further productive formation), and (iii) either O participates at that step or a later delta/write in Eff(O) renews support, then preservation availability and further productive formation coexist; uninterrupted participation and scalar change every step are NOT required.",
+     "constructive_condition_corrected": "PAC-1 condition corrected after AUD829-834: must use fresh derive map/functional writes, current Eff/delta, exact history renewal inequality, and current composition/credit/Q. Word+live+S2 alone is not sufficient (ASCII ALLOC same word S2 derived empty writes; nine P0/R0 maps for word0201 show fresh map dependence; history cancellation counterexample).",
      "definitions": {
-      "further_productive_formation": "a distinct content-derived relation N commits a realized changed material output while preserving O's live word or allowing its later restoration",
-      "intermittent_allowed": "O may be inactive in intermediate steps and some steps need not change scalar output",
-      "live_word_availability": "word at O locus unchanged AND actor status S=2 so frozen derive guard not-live cannot reject; not equivalent to participation in every step",
+      "current_Eff_condition": "eligibility uses fresh relation's current effective reads Eff_current(O) intersect current Delta; old Eff cannot substitute current Eff",
+      "exact_history_renewal": "for committed key k, H_next(k)=X_pre(k) if k cleared else H_pre(k); delta_next(k) iff X_post(k)!=H_next(k). A changed write to old Eff is insufficient: cleared requires X_post!=X_pre; uncleared requires X_post!=H_pre (write equal to H cancels delta)",
+      "fresh_map_condition": "derive on the current state at O locus produces same (kind,word,writes) functional map with nonempty valid writes; availability is defined by fresh map, not cached word/old neural map",
+      "further_productive_formation": "distinct fresh content-derived relation N commits a realized changed material output under current resource/Q constraints while O fresh map/guard remains or is restored",
+      "intermittent_allowed": "O may be inactive in intermediate steps and some steps need not change scalar output, but every reactivation requires fresh map + current Eff + exact history condition + resource/Q",
+      "live_word_availability_INSUFFICIENT": "word at O locus unchanged AND actor S=2 is NOT sufficient: frozen derive also depends on active membership, P0,R0, child handle/epoch/status/parent, occupancy, tick and other cells; fresh derive must yield same functional map with nonempty writes",
       "old_capability_O": "content-derived functional map (actor,address,kind,word,writes) participating in an earlier state",
-      "support_renewal": "there exists a later committed changed-material write target k intersect Eff(O), creating/holding delta that makes O eligible; O may be inactive in intermediate steps"
+      "participation_condition": "fresh nonempty writes + current Eff intersect Delta + no blocked key + requested<=GRANT + Q legal + COMMIT"
      },
+     "history_renewal_exactness": "Committed-key update formula gives delta_next iff X_post != H_next; exhaustive ternary changed-write triples show 6 uncleared cancellations and 0 cleared cancellations. Changed write to old Eff alone is not support renewal.",
      "name": "PAC-1 preservation-availability / further-formation condition",
-     "proof_sketch": "Frozen derive is deterministic on the unchanged 4-trit word and live status; once status/word are preserved, eligibility reduces to Eff(O) intersect Delta. Clearing removes old delta from reads of committed relations, but a later write to a key in Eff(O) makes that key differ from aligned history again (new delta), re-enabling O. Minimal guard check for non-live status gives S!=2 rejection independent of delta/word.",
-     "status_guard_obstruction": "If a committed write sets the actor status S=3 (HALT when child s<2) and no reachable relation restores S=2, frozen derive guard get(j,S)!=2 rejects every relation of that actor even if its material word is preserved; word preservation alone is insufficient. Within the recorded relation-stage trace no revival occurs; this is a status-guard obstruction, not general impossibility outside the lifecycle domain.",
-     "support_latency_distinction": "If word and S=2 remain but no delta intersects Eff(O), O is latent available but inactive; this is not structural obstruction because a later changed write targeting Eff(O) can renew support (as COM-3 field9 write does)."
+     "proof_sketch": "Frozen derive function is deterministic on full current state (active/S/P0/R0/child/occupancy/tick/cells), so fresh map equality requires recomputation not word caching. Eligibility reduces to current Eff intersection current delta. Commit history update aligns cleared keys to X_pre and retains uncleared H; hence exact independent inequality determines next delta. Resource/Q gate actual participation.",
+     "status_guard_obstruction_scope": "Recorded Ming step2/3 S=3 blocks own derive, but this is NOT general permanent loss: frozen child WRITE to stopped target p>=48 with changed value sets S2 and FAULT0. No such recovery writer/path occurs in the recorded trace; no reachability proof beyond it; obstruction is conditional on absence of reachable recovery."
     },
     "evaluations": {
      "COM3_intermittent_constructive_reuse": true,
-     "COM3_note": "reuses reported COM-3 steps 1..3; no new cycle extension",
+     "COM3_note": "reuses reported COM-3 steps 1..3; constructed seed1002 externally patched not new evidence; no new cycle extension",
      "COM3_old_profiles": [
       {
        "actor": 1,
@@ -65751,6 +67203,18 @@
            "actor_status_S": 2,
            "delta_support_intersects": true,
            "derived_at_same_word": true,
+           "fresh_derived_eligible": true,
+           "fresh_derived_kind": "WRITE",
+           "fresh_derived_nonempty_writes": true,
+           "fresh_derived_writes": [
+            [
+             [
+              0,
+              9
+             ],
+             0
+            ]
+           ],
            "latent_live_word_available": true,
            "participant": true,
            "step": 1,
@@ -65767,6 +67231,18 @@
            "actor_status_S": 2,
            "delta_support_intersects": false,
            "derived_at_same_word": true,
+           "fresh_derived_eligible": false,
+           "fresh_derived_kind": "WRITE",
+           "fresh_derived_nonempty_writes": true,
+           "fresh_derived_writes": [
+            [
+             [
+              0,
+              9
+             ],
+             0
+            ]
+           ],
            "latent_live_word_available": true,
            "participant": false,
            "step": 2,
@@ -65783,6 +67259,18 @@
            "actor_status_S": 2,
            "delta_support_intersects": false,
            "derived_at_same_word": true,
+           "fresh_derived_eligible": false,
+           "fresh_derived_kind": "WRITE",
+           "fresh_derived_nonempty_writes": true,
+           "fresh_derived_writes": [
+            [
+             [
+              0,
+              9
+             ],
+             0
+            ]
+           ],
            "latent_live_word_available": true,
            "participant": false,
            "step": 3,
@@ -65834,6 +67322,18 @@
            "actor_status_S": 2,
            "delta_support_intersects": true,
            "derived_at_same_word": true,
+           "fresh_derived_eligible": true,
+           "fresh_derived_kind": "WRITE",
+           "fresh_derived_nonempty_writes": true,
+           "fresh_derived_writes": [
+            [
+             [
+              0,
+              12
+             ],
+             1
+            ]
+           ],
            "latent_live_word_available": true,
            "participant": true,
            "step": 1,
@@ -65850,6 +67350,18 @@
            "actor_status_S": 2,
            "delta_support_intersects": false,
            "derived_at_same_word": true,
+           "fresh_derived_eligible": false,
+           "fresh_derived_kind": "WRITE",
+           "fresh_derived_nonempty_writes": true,
+           "fresh_derived_writes": [
+            [
+             [
+              0,
+              12
+             ],
+             1
+            ]
+           ],
            "latent_live_word_available": true,
            "participant": false,
            "step": 2,
@@ -65866,6 +67378,18 @@
            "actor_status_S": 2,
            "delta_support_intersects": false,
            "derived_at_same_word": true,
+           "fresh_derived_eligible": false,
+           "fresh_derived_kind": "WRITE",
+           "fresh_derived_nonempty_writes": true,
+           "fresh_derived_writes": [
+            [
+             [
+              0,
+              12
+             ],
+             1
+            ]
+           ],
            "latent_live_word_available": true,
            "participant": false,
            "step": 3,
@@ -65939,6 +67463,18 @@
            "actor_status_S": 2,
            "delta_support_intersects": true,
            "derived_at_same_word": true,
+           "fresh_derived_eligible": true,
+           "fresh_derived_kind": "WRITE",
+           "fresh_derived_nonempty_writes": true,
+           "fresh_derived_writes": [
+            [
+             [
+              0,
+              10
+             ],
+             0
+            ]
+           ],
            "latent_live_word_available": true,
            "participant": true,
            "step": 1,
@@ -65955,6 +67491,18 @@
            "actor_status_S": 2,
            "delta_support_intersects": false,
            "derived_at_same_word": true,
+           "fresh_derived_eligible": false,
+           "fresh_derived_kind": "WRITE",
+           "fresh_derived_nonempty_writes": true,
+           "fresh_derived_writes": [
+            [
+             [
+              0,
+              10
+             ],
+             0
+            ]
+           ],
            "latent_live_word_available": true,
            "participant": false,
            "step": 2,
@@ -65971,6 +67519,18 @@
            "actor_status_S": 2,
            "delta_support_intersects": false,
            "derived_at_same_word": true,
+           "fresh_derived_eligible": false,
+           "fresh_derived_kind": "WRITE",
+           "fresh_derived_nonempty_writes": true,
+           "fresh_derived_writes": [
+            [
+             [
+              0,
+              10
+             ],
+             0
+            ]
+           ],
            "latent_live_word_available": true,
            "participant": false,
            "step": 3,
@@ -66017,6 +67577,18 @@
            "actor_status_S": 2,
            "delta_support_intersects": true,
            "derived_at_same_word": true,
+           "fresh_derived_eligible": true,
+           "fresh_derived_kind": "WRITE",
+           "fresh_derived_nonempty_writes": true,
+           "fresh_derived_writes": [
+            [
+             [
+              0,
+              10
+             ],
+             1
+            ]
+           ],
            "latent_live_word_available": true,
            "participant": true,
            "step": 1,
@@ -66033,6 +67605,18 @@
            "actor_status_S": 2,
            "delta_support_intersects": false,
            "derived_at_same_word": true,
+           "fresh_derived_eligible": false,
+           "fresh_derived_kind": "WRITE",
+           "fresh_derived_nonempty_writes": true,
+           "fresh_derived_writes": [
+            [
+             [
+              0,
+              10
+             ],
+             1
+            ]
+           ],
            "latent_live_word_available": true,
            "participant": false,
            "step": 2,
@@ -66049,6 +67633,18 @@
            "actor_status_S": 2,
            "delta_support_intersects": false,
            "derived_at_same_word": true,
+           "fresh_derived_eligible": false,
+           "fresh_derived_kind": "WRITE",
+           "fresh_derived_nonempty_writes": true,
+           "fresh_derived_writes": [
+            [
+             [
+              0,
+              10
+             ],
+             1
+            ]
+           ],
            "latent_live_word_available": true,
            "participant": false,
            "step": 3,
@@ -66118,6 +67714,18 @@
            "actor_status_S": 2,
            "delta_support_intersects": true,
            "derived_at_same_word": true,
+           "fresh_derived_eligible": true,
+           "fresh_derived_kind": "WRITE",
+           "fresh_derived_nonempty_writes": true,
+           "fresh_derived_writes": [
+            [
+             [
+              0,
+              11
+             ],
+             2
+            ]
+           ],
            "latent_live_word_available": true,
            "participant": true,
            "step": 1,
@@ -66134,6 +67742,18 @@
            "actor_status_S": 2,
            "delta_support_intersects": true,
            "derived_at_same_word": true,
+           "fresh_derived_eligible": true,
+           "fresh_derived_kind": "WRITE",
+           "fresh_derived_nonempty_writes": true,
+           "fresh_derived_writes": [
+            [
+             [
+              0,
+              11
+             ],
+             2
+            ]
+           ],
            "latent_live_word_available": true,
            "participant": true,
            "step": 2,
@@ -66150,6 +67770,18 @@
            "actor_status_S": 2,
            "delta_support_intersects": false,
            "derived_at_same_word": true,
+           "fresh_derived_eligible": false,
+           "fresh_derived_kind": "WRITE",
+           "fresh_derived_nonempty_writes": true,
+           "fresh_derived_writes": [
+            [
+             [
+              0,
+              11
+             ],
+             2
+            ]
+           ],
            "latent_live_word_available": true,
            "participant": false,
            "step": 3,
@@ -66224,6 +67856,18 @@
            "actor_status_S": 2,
            "delta_support_intersects": false,
            "derived_at_same_word": true,
+           "fresh_derived_eligible": false,
+           "fresh_derived_kind": "WRITE",
+           "fresh_derived_nonempty_writes": true,
+           "fresh_derived_writes": [
+            [
+             [
+              0,
+              11
+             ],
+             0
+            ]
+           ],
            "latent_live_word_available": true,
            "participant": false,
            "step": 1,
@@ -66240,6 +67884,18 @@
            "actor_status_S": 2,
            "delta_support_intersects": false,
            "derived_at_same_word": true,
+           "fresh_derived_eligible": false,
+           "fresh_derived_kind": "WRITE",
+           "fresh_derived_nonempty_writes": true,
+           "fresh_derived_writes": [
+            [
+             [
+              0,
+              11
+             ],
+             0
+            ]
+           ],
            "latent_live_word_available": true,
            "participant": false,
            "step": 2,
@@ -66256,6 +67912,18 @@
            "actor_status_S": 2,
            "delta_support_intersects": false,
            "derived_at_same_word": true,
+           "fresh_derived_eligible": false,
+           "fresh_derived_kind": "WRITE",
+           "fresh_derived_nonempty_writes": true,
+           "fresh_derived_writes": [
+            [
+             [
+              0,
+              11
+             ],
+             0
+            ]
+           ],
            "latent_live_word_available": true,
            "participant": false,
            "step": 3,
@@ -66327,6 +67995,10 @@
            "actor_status_S": 2,
            "delta_support_intersects": true,
            "derived_at_same_word": true,
+           "fresh_derived_eligible": false,
+           "fresh_derived_kind": "ALLOC",
+           "fresh_derived_nonempty_writes": false,
+           "fresh_derived_writes": [],
            "latent_live_word_available": true,
            "participant": false,
            "step": 1,
@@ -66343,6 +68015,10 @@
            "actor_status_S": 2,
            "delta_support_intersects": false,
            "derived_at_same_word": true,
+           "fresh_derived_eligible": false,
+           "fresh_derived_kind": "ALLOC",
+           "fresh_derived_nonempty_writes": false,
+           "fresh_derived_writes": [],
            "latent_live_word_available": true,
            "participant": false,
            "step": 2,
@@ -66359,6 +68035,10 @@
            "actor_status_S": 2,
            "delta_support_intersects": false,
            "derived_at_same_word": true,
+           "fresh_derived_eligible": false,
+           "fresh_derived_kind": "ALLOC",
+           "fresh_derived_nonempty_writes": false,
+           "fresh_derived_writes": [],
            "latent_live_word_available": true,
            "participant": false,
            "step": 3,
@@ -66405,6 +68085,18 @@
            "actor_status_S": 2,
            "delta_support_intersects": true,
            "derived_at_same_word": true,
+           "fresh_derived_eligible": true,
+           "fresh_derived_kind": "LOAD",
+           "fresh_derived_nonempty_writes": true,
+           "fresh_derived_writes": [
+            [
+             [
+              0,
+              4
+             ],
+             1
+            ]
+           ],
            "latent_live_word_available": true,
            "participant": true,
            "step": 1,
@@ -66421,6 +68113,18 @@
            "actor_status_S": 2,
            "delta_support_intersects": false,
            "derived_at_same_word": true,
+           "fresh_derived_eligible": false,
+           "fresh_derived_kind": "LOAD",
+           "fresh_derived_nonempty_writes": true,
+           "fresh_derived_writes": [
+            [
+             [
+              0,
+              4
+             ],
+             1
+            ]
+           ],
            "latent_live_word_available": true,
            "participant": false,
            "step": 2,
@@ -66437,6 +68141,18 @@
            "actor_status_S": 2,
            "delta_support_intersects": false,
            "derived_at_same_word": true,
+           "fresh_derived_eligible": false,
+           "fresh_derived_kind": "LOAD",
+           "fresh_derived_nonempty_writes": true,
+           "fresh_derived_writes": [
+            [
+             [
+              0,
+              4
+             ],
+             1
+            ]
+           ],
            "latent_live_word_available": true,
            "participant": false,
            "step": 3,
@@ -66483,6 +68199,18 @@
            "actor_status_S": 2,
            "delta_support_intersects": true,
            "derived_at_same_word": true,
+           "fresh_derived_eligible": true,
+           "fresh_derived_kind": "LOAD",
+           "fresh_derived_nonempty_writes": true,
+           "fresh_derived_writes": [
+            [
+             [
+              0,
+              4
+             ],
+             1
+            ]
+           ],
            "latent_live_word_available": true,
            "participant": true,
            "step": 1,
@@ -66499,6 +68227,18 @@
            "actor_status_S": 2,
            "delta_support_intersects": false,
            "derived_at_same_word": true,
+           "fresh_derived_eligible": false,
+           "fresh_derived_kind": "LOAD",
+           "fresh_derived_nonempty_writes": true,
+           "fresh_derived_writes": [
+            [
+             [
+              0,
+              4
+             ],
+             1
+            ]
+           ],
            "latent_live_word_available": true,
            "participant": false,
            "step": 2,
@@ -66515,6 +68255,18 @@
            "actor_status_S": 2,
            "delta_support_intersects": false,
            "derived_at_same_word": true,
+           "fresh_derived_eligible": false,
+           "fresh_derived_kind": "LOAD",
+           "fresh_derived_nonempty_writes": true,
+           "fresh_derived_writes": [
+            [
+             [
+              0,
+              4
+             ],
+             1
+            ]
+           ],
            "latent_live_word_available": true,
            "participant": false,
            "step": 3,
@@ -66577,6 +68329,10 @@
            "actor_status_S": 2,
            "delta_support_intersects": true,
            "derived_at_same_word": true,
+           "fresh_derived_eligible": false,
+           "fresh_derived_kind": "ALLOC",
+           "fresh_derived_nonempty_writes": false,
+           "fresh_derived_writes": [],
            "latent_live_word_available": true,
            "participant": false,
            "step": 1,
@@ -66593,6 +68349,10 @@
            "actor_status_S": 3,
            "delta_support_intersects": true,
            "derived_at_same_word": false,
+           "fresh_derived_eligible": false,
+           "fresh_derived_kind": null,
+           "fresh_derived_nonempty_writes": false,
+           "fresh_derived_writes": null,
            "latent_live_word_available": false,
            "participant": false,
            "step": 2,
@@ -66609,6 +68369,10 @@
            "actor_status_S": 3,
            "delta_support_intersects": true,
            "derived_at_same_word": false,
+           "fresh_derived_eligible": false,
+           "fresh_derived_kind": null,
+           "fresh_derived_nonempty_writes": false,
+           "fresh_derived_writes": null,
            "latent_live_word_available": false,
            "participant": false,
            "step": 3,
@@ -66663,6 +68427,18 @@
            "actor_status_S": 2,
            "delta_support_intersects": true,
            "derived_at_same_word": true,
+           "fresh_derived_eligible": true,
+           "fresh_derived_kind": "WRITE",
+           "fresh_derived_nonempty_writes": true,
+           "fresh_derived_writes": [
+            [
+             [
+              0,
+              10
+             ],
+             2
+            ]
+           ],
            "latent_live_word_available": true,
            "participant": true,
            "step": 1,
@@ -66679,6 +68455,10 @@
            "actor_status_S": 3,
            "delta_support_intersects": true,
            "derived_at_same_word": false,
+           "fresh_derived_eligible": false,
+           "fresh_derived_kind": null,
+           "fresh_derived_nonempty_writes": false,
+           "fresh_derived_writes": null,
            "latent_live_word_available": false,
            "participant": false,
            "step": 2,
@@ -66695,6 +68475,10 @@
            "actor_status_S": 3,
            "delta_support_intersects": false,
            "derived_at_same_word": false,
+           "fresh_derived_eligible": false,
+           "fresh_derived_kind": null,
+           "fresh_derived_nonempty_writes": false,
+           "fresh_derived_writes": null,
            "latent_live_word_available": false,
            "participant": false,
            "step": 3,
@@ -66744,9 +68528,111 @@
        "token": 26126
       }
      ],
-     "ascii_no_old_productive_capability": true,
+     "ascii_label_no_old_productive_capability_inferred_from_no_later_changes_invalid": true,
+     "ascii_no_changed_material_production_step1": true,
+     "ascii_old_capabilities_fresh_map_eval": [
+      {
+       "actor": 0,
+       "address": 12,
+       "kind": "ALLOC",
+       "step1_actor_live": true,
+       "step1_derived": true,
+       "step1_fresh_eligible": false,
+       "step1_fresh_nonempty_writes": false,
+       "step1_fresh_writes": [],
+       "step1_word_preserved": true
+      },
+      {
+       "actor": 0,
+       "address": 24,
+       "kind": "LOAD",
+       "step1_actor_live": true,
+       "step1_derived": true,
+       "step1_fresh_eligible": true,
+       "step1_fresh_nonempty_writes": true,
+       "step1_fresh_writes": [
+        [
+         [
+          0,
+          4
+         ],
+         1
+        ]
+       ],
+       "step1_word_preserved": true
+      },
+      {
+       "actor": 0,
+       "address": 36,
+       "kind": "LOAD",
+       "step1_actor_live": true,
+       "step1_derived": true,
+       "step1_fresh_eligible": true,
+       "step1_fresh_nonempty_writes": true,
+       "step1_fresh_writes": [
+        [
+         [
+          0,
+          4
+         ],
+         1
+        ]
+       ],
+       "step1_word_preserved": true
+      }
+     ],
      "continuous_cond_constructive": true,
+     "continuous_cond_step1_N_attribution_ambiguous": true,
+     "continuous_cond_step1_N_realized": true,
+     "continuous_cond_step1_N_realized_changed_material": [
+      {
+       "joint_attribution_ambiguous": true,
+       "pre": 0,
+       "realized_value_matches_writer": true,
+       "target": [
+        0,
+        12
+       ],
+       "unique_writer": false,
+       "value": 2,
+       "writer_count": 2,
+       "writers": [
+        [
+         0,
+         48,
+         "WRITE"
+        ],
+        [
+         1,
+         48,
+         "WRITE"
+        ]
+       ]
+      }
+     ],
      "fixed8_rule_latent_step2_without_trace_support_renewal": true,
+     "fixed8_rule_step1_N_realized": true,
+     "fixed8_rule_step1_N_realized_changed_material": [
+      {
+       "joint_attribution_ambiguous": false,
+       "pre": 0,
+       "realized_value_matches_writer": true,
+       "target": [
+        0,
+        15
+       ],
+       "unique_writer": true,
+       "value": 2,
+       "writer_count": 1,
+       "writers": [
+        [
+         0,
+         0,
+         "WRITE"
+        ]
+       ]
+      }
+     ],
      "fixed8_rule_step1_constructive": true,
      "ming_old_wr36_profile": {
       "actor": 0,
@@ -66769,6 +68655,18 @@
         "actor_status_S": 2,
         "delta_support_intersects": true,
         "derived_at_same_word": true,
+        "fresh_derived_eligible": true,
+        "fresh_derived_kind": "WRITE",
+        "fresh_derived_nonempty_writes": true,
+        "fresh_derived_writes": [
+         [
+          [
+           0,
+           10
+          ],
+          2
+         ]
+        ],
         "latent_live_word_available": true,
         "participant": true,
         "step": 1,
@@ -66785,6 +68683,10 @@
         "actor_status_S": 3,
         "delta_support_intersects": true,
         "derived_at_same_word": false,
+        "fresh_derived_eligible": false,
+        "fresh_derived_kind": null,
+        "fresh_derived_nonempty_writes": false,
+        "fresh_derived_writes": null,
         "latent_live_word_available": false,
         "participant": false,
         "step": 2,
@@ -66801,6 +68703,10 @@
         "actor_status_S": 3,
         "delta_support_intersects": false,
         "derived_at_same_word": false,
+        "fresh_derived_eligible": false,
+        "fresh_derived_kind": null,
+        "fresh_derived_nonempty_writes": false,
+        "fresh_derived_writes": null,
         "latent_live_word_available": false,
         "participant": false,
         "step": 3,
@@ -66829,7 +68735,31 @@
       ],
       "word_preserved_later": true
      },
-     "ming_status_guard_obstruction": true,
+     "ming_recovery_mechanism_from_frozen_derive": "child WRITE to stopped target p>=48 with changed value sets S2 and FAULT0; none occurs in recorded trace; no reachability proof beyond trace",
+     "ming_status_guard_is_not_general_permanent_loss": true,
+     "ming_status_guard_obstruction_in_recorded_trace": true,
+     "ming_step1_N_realized": true,
+     "ming_step1_N_realized_changed_material": [
+      {
+       "joint_attribution_ambiguous": false,
+       "pre": 3,
+       "realized_value_matches_writer": true,
+       "target": [
+        1,
+        10
+       ],
+       "unique_writer": true,
+       "value": 2,
+       "writer_count": 1,
+       "writers": [
+        [
+         0,
+         12,
+         "WRITE"
+        ]
+       ]
+      }
+     ],
      "wide_input_latent_enabling_and_obstruction": {
       "latent_guard_enabled_new": "wide Ming child WRITE12 word0200 preexists; allocation/guard release enables it (new formation via latent word, not new word content)",
       "status_guard_obstructed_old": true
@@ -68558,6 +70488,7 @@
          ]
         ],
         "derived_relations": [],
+        "lookups": [],
         "participants": [],
         "pre_state_history_digest": "8177f6d95baf0f02191612cae7432df1d235ff3fbe7701c14b95bdf487eb1b2f",
         "pre_state_rows_digest": "7bbb3903816d20a6246d1b7c931577c602e4227dd07b73359a29abd831cc52ea",
@@ -68577,6 +70508,7 @@
          ]
         ],
         "derived_relations": [],
+        "lookups": [],
         "participants": [],
         "pre_state_history_digest": "8177f6d95baf0f02191612cae7432df1d235ff3fbe7701c14b95bdf487eb1b2f",
         "pre_state_rows_digest": "7bbb3903816d20a6246d1b7c931577c602e4227dd07b73359a29abd831cc52ea",
@@ -68597,6 +70529,7 @@
          ]
         ],
         "derived_relations": [],
+        "lookups": [],
         "participants": [],
         "pre_state_history_digest": "8177f6d95baf0f02191612cae7432df1d235ff3fbe7701c14b95bdf487eb1b2f",
         "pre_state_rows_digest": "7bbb3903816d20a6246d1b7c931577c602e4227dd07b73359a29abd831cc52ea",
@@ -68617,6 +70550,7 @@
          ]
         ],
         "derived_relations": [],
+        "lookups": [],
         "participants": [],
         "pre_state_history_digest": "8177f6d95baf0f02191612cae7432df1d235ff3fbe7701c14b95bdf487eb1b2f",
         "pre_state_rows_digest": "7bbb3903816d20a6246d1b7c931577c602e4227dd07b73359a29abd831cc52ea",
@@ -68740,6 +70674,18 @@
           "actor_status_S": 2,
           "delta_support_intersects": true,
           "derived_at_same_word": true,
+          "fresh_derived_eligible": true,
+          "fresh_derived_kind": "WRITE",
+          "fresh_derived_nonempty_writes": true,
+          "fresh_derived_writes": [
+           [
+            [
+             0,
+             9
+            ],
+            0
+           ]
+          ],
           "latent_live_word_available": true,
           "participant": true,
           "step": 1,
@@ -68756,6 +70702,18 @@
           "actor_status_S": 2,
           "delta_support_intersects": false,
           "derived_at_same_word": true,
+          "fresh_derived_eligible": false,
+          "fresh_derived_kind": "WRITE",
+          "fresh_derived_nonempty_writes": true,
+          "fresh_derived_writes": [
+           [
+            [
+             0,
+             9
+            ],
+            0
+           ]
+          ],
           "latent_live_word_available": true,
           "participant": false,
           "step": 2,
@@ -68772,6 +70730,18 @@
           "actor_status_S": 2,
           "delta_support_intersects": false,
           "derived_at_same_word": true,
+          "fresh_derived_eligible": false,
+          "fresh_derived_kind": "WRITE",
+          "fresh_derived_nonempty_writes": true,
+          "fresh_derived_writes": [
+           [
+            [
+             0,
+             9
+            ],
+            0
+           ]
+          ],
           "latent_live_word_available": true,
           "participant": false,
           "step": 3,
@@ -68875,6 +70845,18 @@
           "actor_status_S": 2,
           "delta_support_intersects": true,
           "derived_at_same_word": true,
+          "fresh_derived_eligible": true,
+          "fresh_derived_kind": "WRITE",
+          "fresh_derived_nonempty_writes": true,
+          "fresh_derived_writes": [
+           [
+            [
+             0,
+             12
+            ],
+            1
+           ]
+          ],
           "latent_live_word_available": true,
           "participant": true,
           "step": 1,
@@ -68891,6 +70873,18 @@
           "actor_status_S": 2,
           "delta_support_intersects": false,
           "derived_at_same_word": true,
+          "fresh_derived_eligible": false,
+          "fresh_derived_kind": "WRITE",
+          "fresh_derived_nonempty_writes": true,
+          "fresh_derived_writes": [
+           [
+            [
+             0,
+             12
+            ],
+            1
+           ]
+          ],
           "latent_live_word_available": true,
           "participant": false,
           "step": 2,
@@ -68907,6 +70901,18 @@
           "actor_status_S": 2,
           "delta_support_intersects": false,
           "derived_at_same_word": true,
+          "fresh_derived_eligible": false,
+          "fresh_derived_kind": "WRITE",
+          "fresh_derived_nonempty_writes": true,
+          "fresh_derived_writes": [
+           [
+            [
+             0,
+             12
+            ],
+            1
+           ]
+          ],
           "latent_live_word_available": true,
           "participant": false,
           "step": 3,
@@ -69169,6 +71175,7 @@
           ]
          }
         ],
+        "lookups": [],
         "participants": [
          {
           "actor": 1,
@@ -69672,6 +71679,7 @@
           ]
          }
         ],
+        "lookups": [],
         "participants": [
          {
           "actor": 0,
@@ -70232,6 +72240,7 @@
           ]
          }
         ],
+        "lookups": [],
         "participants": [
          {
           "actor": 0,
@@ -70578,6 +72587,7 @@
           ]
          }
         ],
+        "lookups": [],
         "participants": [],
         "pre_state_history_digest": "43fd237a51d15c8fb1c45d9afe762ef9b72ad4adc5fa7af3a8ba713b6506d949",
         "pre_state_rows_digest": "43fd237a51d15c8fb1c45d9afe762ef9b72ad4adc5fa7af3a8ba713b6506d949",
@@ -70735,6 +72745,18 @@
           "actor_status_S": 2,
           "delta_support_intersects": true,
           "derived_at_same_word": true,
+          "fresh_derived_eligible": true,
+          "fresh_derived_kind": "WRITE",
+          "fresh_derived_nonempty_writes": true,
+          "fresh_derived_writes": [
+           [
+            [
+             0,
+             10
+            ],
+            0
+           ]
+          ],
           "latent_live_word_available": true,
           "participant": true,
           "step": 1,
@@ -70751,6 +72773,18 @@
           "actor_status_S": 2,
           "delta_support_intersects": false,
           "derived_at_same_word": true,
+          "fresh_derived_eligible": false,
+          "fresh_derived_kind": "WRITE",
+          "fresh_derived_nonempty_writes": true,
+          "fresh_derived_writes": [
+           [
+            [
+             0,
+             10
+            ],
+            0
+           ]
+          ],
           "latent_live_word_available": true,
           "participant": false,
           "step": 2,
@@ -70767,6 +72801,18 @@
           "actor_status_S": 2,
           "delta_support_intersects": false,
           "derived_at_same_word": true,
+          "fresh_derived_eligible": false,
+          "fresh_derived_kind": "WRITE",
+          "fresh_derived_nonempty_writes": true,
+          "fresh_derived_writes": [
+           [
+            [
+             0,
+             10
+            ],
+            0
+           ]
+          ],
           "latent_live_word_available": true,
           "participant": false,
           "step": 3,
@@ -70870,6 +72916,18 @@
           "actor_status_S": 2,
           "delta_support_intersects": true,
           "derived_at_same_word": true,
+          "fresh_derived_eligible": true,
+          "fresh_derived_kind": "WRITE",
+          "fresh_derived_nonempty_writes": true,
+          "fresh_derived_writes": [
+           [
+            [
+             0,
+             10
+            ],
+            1
+           ]
+          ],
           "latent_live_word_available": true,
           "participant": true,
           "step": 1,
@@ -70886,6 +72944,18 @@
           "actor_status_S": 2,
           "delta_support_intersects": false,
           "derived_at_same_word": true,
+          "fresh_derived_eligible": false,
+          "fresh_derived_kind": "WRITE",
+          "fresh_derived_nonempty_writes": true,
+          "fresh_derived_writes": [
+           [
+            [
+             0,
+             10
+            ],
+            1
+           ]
+          ],
           "latent_live_word_available": true,
           "participant": false,
           "step": 2,
@@ -70902,6 +72972,18 @@
           "actor_status_S": 2,
           "delta_support_intersects": false,
           "derived_at_same_word": true,
+          "fresh_derived_eligible": false,
+          "fresh_derived_kind": "WRITE",
+          "fresh_derived_nonempty_writes": true,
+          "fresh_derived_writes": [
+           [
+            [
+             0,
+             10
+            ],
+            1
+           ]
+          ],
           "latent_live_word_available": true,
           "participant": false,
           "step": 3,
@@ -71145,6 +73227,30 @@
             ],
             1
            ]
+          ]
+         }
+        ],
+        "lookups": [
+         {
+          "field": [
+           0,
+           10
+          ],
+          "result": 2,
+          "table_index": 0,
+          "table_window": [
+           0,
+           0
+          ],
+          "table_word": [
+           2,
+           1,
+           0,
+           0
+          ],
+          "values": [
+           0,
+           1
           ]
          }
         ],
@@ -71542,6 +73648,30 @@
           ]
          }
         ],
+        "lookups": [
+         {
+          "field": [
+           0,
+           10
+          ],
+          "result": 2,
+          "table_index": 0,
+          "table_window": [
+           0,
+           0
+          ],
+          "table_word": [
+           2,
+           2,
+           0,
+           0
+          ],
+          "values": [
+           0,
+           1
+          ]
+         }
+        ],
         "participants": [
          {
           "actor": 1,
@@ -71920,6 +74050,7 @@
           ]
          }
         ],
+        "lookups": [],
         "participants": [],
         "pre_state_history_digest": "f8876c3624936c94f0165ba7d024dac7c4732d97b195dc88992d9ce1a193489d",
         "pre_state_rows_digest": "f8876c3624936c94f0165ba7d024dac7c4732d97b195dc88992d9ce1a193489d",
@@ -72110,6 +74241,7 @@
           ]
          }
         ],
+        "lookups": [],
         "participants": [],
         "pre_state_history_digest": "f8876c3624936c94f0165ba7d024dac7c4732d97b195dc88992d9ce1a193489d",
         "pre_state_rows_digest": "f8876c3624936c94f0165ba7d024dac7c4732d97b195dc88992d9ce1a193489d",
@@ -72238,6 +74370,18 @@
           "actor_status_S": 2,
           "delta_support_intersects": true,
           "derived_at_same_word": true,
+          "fresh_derived_eligible": true,
+          "fresh_derived_kind": "WRITE",
+          "fresh_derived_nonempty_writes": true,
+          "fresh_derived_writes": [
+           [
+            [
+             0,
+             11
+            ],
+            2
+           ]
+          ],
           "latent_live_word_available": true,
           "participant": true,
           "step": 1,
@@ -72254,6 +74398,18 @@
           "actor_status_S": 2,
           "delta_support_intersects": true,
           "derived_at_same_word": true,
+          "fresh_derived_eligible": true,
+          "fresh_derived_kind": "WRITE",
+          "fresh_derived_nonempty_writes": true,
+          "fresh_derived_writes": [
+           [
+            [
+             0,
+             11
+            ],
+            2
+           ]
+          ],
           "latent_live_word_available": true,
           "participant": true,
           "step": 2,
@@ -72270,6 +74426,18 @@
           "actor_status_S": 2,
           "delta_support_intersects": false,
           "derived_at_same_word": true,
+          "fresh_derived_eligible": false,
+          "fresh_derived_kind": "WRITE",
+          "fresh_derived_nonempty_writes": true,
+          "fresh_derived_writes": [
+           [
+            [
+             0,
+             11
+            ],
+            2
+           ]
+          ],
           "latent_live_word_available": true,
           "participant": false,
           "step": 3,
@@ -72586,6 +74754,7 @@
           ]
          }
         ],
+        "lookups": [],
         "participants": [
          {
           "actor": 2,
@@ -72974,6 +75143,30 @@
             ],
             2
            ]
+          ]
+         }
+        ],
+        "lookups": [
+         {
+          "field": [
+           0,
+           12
+          ],
+          "result": 2,
+          "table_index": 2,
+          "table_window": [
+           0,
+           0
+          ],
+          "table_word": [
+           2,
+           1,
+           2,
+           0
+          ],
+          "values": [
+           1,
+           2
           ]
          }
         ],
@@ -73534,6 +75727,30 @@
           ]
          }
         ],
+        "lookups": [
+         {
+          "field": [
+           0,
+           12
+          ],
+          "result": 2,
+          "table_index": 2,
+          "table_window": [
+           0,
+           0
+          ],
+          "table_word": [
+           2,
+           1,
+           2,
+           2
+          ],
+          "values": [
+           1,
+           2
+          ]
+         }
+        ],
         "participants": [
          {
           "actor": 0,
@@ -74066,6 +76283,7 @@
           ]
          }
         ],
+        "lookups": [],
         "participants": [],
         "pre_state_history_digest": "eb91b6ab27f040f618ed0fcb4d7a4c15f0140cbbc2938cc131ed73c9ee7ebf3c",
         "pre_state_rows_digest": "eb91b6ab27f040f618ed0fcb4d7a4c15f0140cbbc2938cc131ed73c9ee7ebf3c",
@@ -74252,6 +76470,18 @@
           "actor_status_S": 2,
           "delta_support_intersects": false,
           "derived_at_same_word": true,
+          "fresh_derived_eligible": false,
+          "fresh_derived_kind": "WRITE",
+          "fresh_derived_nonempty_writes": true,
+          "fresh_derived_writes": [
+           [
+            [
+             0,
+             11
+            ],
+            0
+           ]
+          ],
           "latent_live_word_available": true,
           "participant": false,
           "step": 1,
@@ -74268,6 +76498,18 @@
           "actor_status_S": 2,
           "delta_support_intersects": false,
           "derived_at_same_word": true,
+          "fresh_derived_eligible": false,
+          "fresh_derived_kind": "WRITE",
+          "fresh_derived_nonempty_writes": true,
+          "fresh_derived_writes": [
+           [
+            [
+             0,
+             11
+            ],
+            0
+           ]
+          ],
           "latent_live_word_available": true,
           "participant": false,
           "step": 2,
@@ -74284,6 +76526,18 @@
           "actor_status_S": 2,
           "delta_support_intersects": false,
           "derived_at_same_word": true,
+          "fresh_derived_eligible": false,
+          "fresh_derived_kind": "WRITE",
+          "fresh_derived_nonempty_writes": true,
+          "fresh_derived_writes": [
+           [
+            [
+             0,
+             11
+            ],
+            0
+           ]
+          ],
           "latent_live_word_available": true,
           "participant": false,
           "step": 3,
@@ -74591,6 +76845,7 @@
           ]
          }
         ],
+        "lookups": [],
         "participants": [
          {
           "actor": 2,
@@ -74948,6 +77203,7 @@
           ]
          }
         ],
+        "lookups": [],
         "participants": [],
         "pre_state_history_digest": "e1dd597789e879435c2f8b248658f205b33709a3ac4cc01998017ddb46c388ef",
         "pre_state_rows_digest": "e1dd597789e879435c2f8b248658f205b33709a3ac4cc01998017ddb46c388ef",
@@ -75213,6 +77469,7 @@
           ]
          }
         ],
+        "lookups": [],
         "participants": [],
         "pre_state_history_digest": "e1dd597789e879435c2f8b248658f205b33709a3ac4cc01998017ddb46c388ef",
         "pre_state_rows_digest": "e1dd597789e879435c2f8b248658f205b33709a3ac4cc01998017ddb46c388ef",
@@ -75478,6 +77735,7 @@
           ]
          }
         ],
+        "lookups": [],
         "participants": [],
         "pre_state_history_digest": "e1dd597789e879435c2f8b248658f205b33709a3ac4cc01998017ddb46c388ef",
         "pre_state_rows_digest": "e1dd597789e879435c2f8b248658f205b33709a3ac4cc01998017ddb46c388ef",
@@ -75539,6 +77797,7 @@
         "cleared_keys": [],
         "delta_keys": [],
         "derived_relations": [],
+        "lookups": [],
         "participants": [],
         "pre_state_history_digest": "b6a2c82079293bec995871862184cd22f3138aa1e7be0b36295860162119b0ff",
         "pre_state_rows_digest": "b6a2c82079293bec995871862184cd22f3138aa1e7be0b36295860162119b0ff",
@@ -75553,6 +77812,7 @@
         "cleared_keys": [],
         "delta_keys": [],
         "derived_relations": [],
+        "lookups": [],
         "participants": [],
         "pre_state_history_digest": "b6a2c82079293bec995871862184cd22f3138aa1e7be0b36295860162119b0ff",
         "pre_state_rows_digest": "b6a2c82079293bec995871862184cd22f3138aa1e7be0b36295860162119b0ff",
@@ -75568,6 +77828,7 @@
         "cleared_keys": [],
         "delta_keys": [],
         "derived_relations": [],
+        "lookups": [],
         "participants": [],
         "pre_state_history_digest": "b6a2c82079293bec995871862184cd22f3138aa1e7be0b36295860162119b0ff",
         "pre_state_rows_digest": "b6a2c82079293bec995871862184cd22f3138aa1e7be0b36295860162119b0ff",
@@ -75583,6 +77844,7 @@
         "cleared_keys": [],
         "delta_keys": [],
         "derived_relations": [],
+        "lookups": [],
         "participants": [],
         "pre_state_history_digest": "b6a2c82079293bec995871862184cd22f3138aa1e7be0b36295860162119b0ff",
         "pre_state_rows_digest": "b6a2c82079293bec995871862184cd22f3138aa1e7be0b36295860162119b0ff",
@@ -76082,6 +78344,10 @@
           "actor_status_S": 2,
           "delta_support_intersects": true,
           "derived_at_same_word": true,
+          "fresh_derived_eligible": false,
+          "fresh_derived_kind": "ALLOC",
+          "fresh_derived_nonempty_writes": false,
+          "fresh_derived_writes": [],
           "latent_live_word_available": true,
           "participant": false,
           "step": 1,
@@ -76098,6 +78364,10 @@
           "actor_status_S": 2,
           "delta_support_intersects": false,
           "derived_at_same_word": true,
+          "fresh_derived_eligible": false,
+          "fresh_derived_kind": "ALLOC",
+          "fresh_derived_nonempty_writes": false,
+          "fresh_derived_writes": [],
           "latent_live_word_available": true,
           "participant": false,
           "step": 2,
@@ -76114,6 +78384,10 @@
           "actor_status_S": 2,
           "delta_support_intersects": false,
           "derived_at_same_word": true,
+          "fresh_derived_eligible": false,
+          "fresh_derived_kind": "ALLOC",
+          "fresh_derived_nonempty_writes": false,
+          "fresh_derived_writes": [],
           "latent_live_word_available": true,
           "participant": false,
           "step": 3,
@@ -76907,6 +79181,18 @@
           "actor_status_S": 2,
           "delta_support_intersects": true,
           "derived_at_same_word": true,
+          "fresh_derived_eligible": true,
+          "fresh_derived_kind": "LOAD",
+          "fresh_derived_nonempty_writes": true,
+          "fresh_derived_writes": [
+           [
+            [
+             0,
+             4
+            ],
+            1
+           ]
+          ],
           "latent_live_word_available": true,
           "participant": true,
           "step": 1,
@@ -76923,6 +79209,18 @@
           "actor_status_S": 2,
           "delta_support_intersects": false,
           "derived_at_same_word": true,
+          "fresh_derived_eligible": false,
+          "fresh_derived_kind": "LOAD",
+          "fresh_derived_nonempty_writes": true,
+          "fresh_derived_writes": [
+           [
+            [
+             0,
+             4
+            ],
+            1
+           ]
+          ],
           "latent_live_word_available": true,
           "participant": false,
           "step": 2,
@@ -76939,6 +79237,18 @@
           "actor_status_S": 2,
           "delta_support_intersects": false,
           "derived_at_same_word": true,
+          "fresh_derived_eligible": false,
+          "fresh_derived_kind": "LOAD",
+          "fresh_derived_nonempty_writes": true,
+          "fresh_derived_writes": [
+           [
+            [
+             0,
+             4
+            ],
+            1
+           ]
+          ],
           "latent_live_word_available": true,
           "participant": false,
           "step": 3,
@@ -77014,6 +79324,18 @@
           "actor_status_S": 2,
           "delta_support_intersects": true,
           "derived_at_same_word": true,
+          "fresh_derived_eligible": true,
+          "fresh_derived_kind": "LOAD",
+          "fresh_derived_nonempty_writes": true,
+          "fresh_derived_writes": [
+           [
+            [
+             0,
+             4
+            ],
+            1
+           ]
+          ],
           "latent_live_word_available": true,
           "participant": true,
           "step": 1,
@@ -77030,6 +79352,18 @@
           "actor_status_S": 2,
           "delta_support_intersects": false,
           "derived_at_same_word": true,
+          "fresh_derived_eligible": false,
+          "fresh_derived_kind": "LOAD",
+          "fresh_derived_nonempty_writes": true,
+          "fresh_derived_writes": [
+           [
+            [
+             0,
+             4
+            ],
+            1
+           ]
+          ],
           "latent_live_word_available": true,
           "participant": false,
           "step": 2,
@@ -77046,6 +79380,18 @@
           "actor_status_S": 2,
           "delta_support_intersects": false,
           "derived_at_same_word": true,
+          "fresh_derived_eligible": false,
+          "fresh_derived_kind": "LOAD",
+          "fresh_derived_nonempty_writes": true,
+          "fresh_derived_writes": [
+           [
+            [
+             0,
+             4
+            ],
+            1
+           ]
+          ],
           "latent_live_word_available": true,
           "participant": false,
           "step": 3,
@@ -78553,6 +80899,7 @@
           ]
          }
         ],
+        "lookups": [],
         "participants": [
          {
           "actor": 0,
@@ -80193,6 +82540,7 @@
           ]
          }
         ],
+        "lookups": [],
         "participants": [
          {
           "actor": 0,
@@ -80587,6 +82935,7 @@
           ]
          }
         ],
+        "lookups": [],
         "participants": [],
         "pre_state_history_digest": "9a004e2409a25dbc0a9669d4e17e6a0ff63e9566b3be2db03ae95200d301b7e5",
         "pre_state_rows_digest": "7d142f86a846b516830931b99779d2491a463da72beda41f1fe5e39addf0067a",
@@ -80845,6 +83194,7 @@
           ]
          }
         ],
+        "lookups": [],
         "participants": [],
         "pre_state_history_digest": "9a004e2409a25dbc0a9669d4e17e6a0ff63e9566b3be2db03ae95200d301b7e5",
         "pre_state_rows_digest": "7d142f86a846b516830931b99779d2491a463da72beda41f1fe5e39addf0067a",
@@ -81347,6 +83697,10 @@
           "actor_status_S": 2,
           "delta_support_intersects": true,
           "derived_at_same_word": true,
+          "fresh_derived_eligible": false,
+          "fresh_derived_kind": "ALLOC",
+          "fresh_derived_nonempty_writes": false,
+          "fresh_derived_writes": [],
           "latent_live_word_available": true,
           "participant": false,
           "step": 1,
@@ -81363,6 +83717,10 @@
           "actor_status_S": 3,
           "delta_support_intersects": true,
           "derived_at_same_word": false,
+          "fresh_derived_eligible": false,
+          "fresh_derived_kind": null,
+          "fresh_derived_nonempty_writes": false,
+          "fresh_derived_writes": null,
           "latent_live_word_available": false,
           "participant": false,
           "step": 2,
@@ -81379,6 +83737,10 @@
           "actor_status_S": 3,
           "delta_support_intersects": true,
           "derived_at_same_word": false,
+          "fresh_derived_eligible": false,
+          "fresh_derived_kind": null,
+          "fresh_derived_nonempty_writes": false,
+          "fresh_derived_writes": null,
           "latent_live_word_available": false,
           "participant": false,
           "step": 3,
@@ -82184,6 +84546,18 @@
           "actor_status_S": 2,
           "delta_support_intersects": true,
           "derived_at_same_word": true,
+          "fresh_derived_eligible": true,
+          "fresh_derived_kind": "WRITE",
+          "fresh_derived_nonempty_writes": true,
+          "fresh_derived_writes": [
+           [
+            [
+             0,
+             10
+            ],
+            2
+           ]
+          ],
           "latent_live_word_available": true,
           "participant": true,
           "step": 1,
@@ -82200,6 +84574,10 @@
           "actor_status_S": 3,
           "delta_support_intersects": true,
           "derived_at_same_word": false,
+          "fresh_derived_eligible": false,
+          "fresh_derived_kind": null,
+          "fresh_derived_nonempty_writes": false,
+          "fresh_derived_writes": null,
           "latent_live_word_available": false,
           "participant": false,
           "step": 2,
@@ -82216,6 +84594,10 @@
           "actor_status_S": 3,
           "delta_support_intersects": false,
           "derived_at_same_word": false,
+          "fresh_derived_eligible": false,
+          "fresh_derived_kind": null,
+          "fresh_derived_nonempty_writes": false,
+          "fresh_derived_writes": null,
           "latent_live_word_available": false,
           "participant": false,
           "step": 3,
@@ -83684,6 +86066,7 @@
           ]
          }
         ],
+        "lookups": [],
         "participants": [
          {
           "actor": 0,
@@ -85445,6 +87828,7 @@
           ]
          }
         ],
+        "lookups": [],
         "participants": [
          {
           "actor": 0,
@@ -85792,6 +88176,7 @@
          ]
         ],
         "derived_relations": [],
+        "lookups": [],
         "participants": [],
         "pre_state_history_digest": "6c569ff438217c3d79d98619902e971f4c37edda482505c2dda92ee959c63efc",
         "pre_state_rows_digest": "758662dada73d427a37cbc3caf54dae00d516b317a2480e1d11f0fa436d56339",
@@ -85812,6 +88197,7 @@
          ]
         ],
         "derived_relations": [],
+        "lookups": [],
         "participants": [],
         "pre_state_history_digest": "b4b1bb9f3eb35d1bbb21c37f35b063bae15dcf563813461ff770be6b6d60dca0",
         "pre_state_rows_digest": "758662dada73d427a37cbc3caf54dae00d516b317a2480e1d11f0fa436d56339",
@@ -86189,6 +88575,7 @@
         ]
        ],
        "derived_relations": [],
+       "lookups": [],
        "participants": [],
        "pre_state_history_digest": "8177f6d95baf0f02191612cae7432df1d235ff3fbe7701c14b95bdf487eb1b2f",
        "pre_state_rows_digest": "7bbb3903816d20a6246d1b7c931577c602e4227dd07b73359a29abd831cc52ea",
@@ -86208,6 +88595,7 @@
         ]
        ],
        "derived_relations": [],
+       "lookups": [],
        "participants": [],
        "pre_state_history_digest": "8177f6d95baf0f02191612cae7432df1d235ff3fbe7701c14b95bdf487eb1b2f",
        "pre_state_rows_digest": "7bbb3903816d20a6246d1b7c931577c602e4227dd07b73359a29abd831cc52ea",
@@ -86228,6 +88616,7 @@
         ]
        ],
        "derived_relations": [],
+       "lookups": [],
        "participants": [],
        "pre_state_history_digest": "8177f6d95baf0f02191612cae7432df1d235ff3fbe7701c14b95bdf487eb1b2f",
        "pre_state_rows_digest": "7bbb3903816d20a6246d1b7c931577c602e4227dd07b73359a29abd831cc52ea",
@@ -86248,6 +88637,7 @@
         ]
        ],
        "derived_relations": [],
+       "lookups": [],
        "participants": [],
        "pre_state_history_digest": "8177f6d95baf0f02191612cae7432df1d235ff3fbe7701c14b95bdf487eb1b2f",
        "pre_state_rows_digest": "7bbb3903816d20a6246d1b7c931577c602e4227dd07b73359a29abd831cc52ea",
@@ -86371,6 +88761,18 @@
          "actor_status_S": 2,
          "delta_support_intersects": true,
          "derived_at_same_word": true,
+         "fresh_derived_eligible": true,
+         "fresh_derived_kind": "WRITE",
+         "fresh_derived_nonempty_writes": true,
+         "fresh_derived_writes": [
+          [
+           [
+            0,
+            9
+           ],
+           0
+          ]
+         ],
          "latent_live_word_available": true,
          "participant": true,
          "step": 1,
@@ -86387,6 +88789,18 @@
          "actor_status_S": 2,
          "delta_support_intersects": false,
          "derived_at_same_word": true,
+         "fresh_derived_eligible": false,
+         "fresh_derived_kind": "WRITE",
+         "fresh_derived_nonempty_writes": true,
+         "fresh_derived_writes": [
+          [
+           [
+            0,
+            9
+           ],
+           0
+          ]
+         ],
          "latent_live_word_available": true,
          "participant": false,
          "step": 2,
@@ -86403,6 +88817,18 @@
          "actor_status_S": 2,
          "delta_support_intersects": false,
          "derived_at_same_word": true,
+         "fresh_derived_eligible": false,
+         "fresh_derived_kind": "WRITE",
+         "fresh_derived_nonempty_writes": true,
+         "fresh_derived_writes": [
+          [
+           [
+            0,
+            9
+           ],
+           0
+          ]
+         ],
          "latent_live_word_available": true,
          "participant": false,
          "step": 3,
@@ -86506,6 +88932,18 @@
          "actor_status_S": 2,
          "delta_support_intersects": true,
          "derived_at_same_word": true,
+         "fresh_derived_eligible": true,
+         "fresh_derived_kind": "WRITE",
+         "fresh_derived_nonempty_writes": true,
+         "fresh_derived_writes": [
+          [
+           [
+            0,
+            12
+           ],
+           1
+          ]
+         ],
          "latent_live_word_available": true,
          "participant": true,
          "step": 1,
@@ -86522,6 +88960,18 @@
          "actor_status_S": 2,
          "delta_support_intersects": false,
          "derived_at_same_word": true,
+         "fresh_derived_eligible": false,
+         "fresh_derived_kind": "WRITE",
+         "fresh_derived_nonempty_writes": true,
+         "fresh_derived_writes": [
+          [
+           [
+            0,
+            12
+           ],
+           1
+          ]
+         ],
          "latent_live_word_available": true,
          "participant": false,
          "step": 2,
@@ -86538,6 +88988,18 @@
          "actor_status_S": 2,
          "delta_support_intersects": false,
          "derived_at_same_word": true,
+         "fresh_derived_eligible": false,
+         "fresh_derived_kind": "WRITE",
+         "fresh_derived_nonempty_writes": true,
+         "fresh_derived_writes": [
+          [
+           [
+            0,
+            12
+           ],
+           1
+          ]
+         ],
          "latent_live_word_available": true,
          "participant": false,
          "step": 3,
@@ -86800,6 +89262,7 @@
          ]
         }
        ],
+       "lookups": [],
        "participants": [
         {
          "actor": 1,
@@ -87303,6 +89766,7 @@
          ]
         }
        ],
+       "lookups": [],
        "participants": [
         {
          "actor": 0,
@@ -87863,6 +90327,7 @@
          ]
         }
        ],
+       "lookups": [],
        "participants": [
         {
          "actor": 0,
@@ -88209,6 +90674,7 @@
          ]
         }
        ],
+       "lookups": [],
        "participants": [],
        "pre_state_history_digest": "43fd237a51d15c8fb1c45d9afe762ef9b72ad4adc5fa7af3a8ba713b6506d949",
        "pre_state_rows_digest": "43fd237a51d15c8fb1c45d9afe762ef9b72ad4adc5fa7af3a8ba713b6506d949",
@@ -88366,6 +90832,18 @@
          "actor_status_S": 2,
          "delta_support_intersects": true,
          "derived_at_same_word": true,
+         "fresh_derived_eligible": true,
+         "fresh_derived_kind": "WRITE",
+         "fresh_derived_nonempty_writes": true,
+         "fresh_derived_writes": [
+          [
+           [
+            0,
+            10
+           ],
+           0
+          ]
+         ],
          "latent_live_word_available": true,
          "participant": true,
          "step": 1,
@@ -88382,6 +90860,18 @@
          "actor_status_S": 2,
          "delta_support_intersects": false,
          "derived_at_same_word": true,
+         "fresh_derived_eligible": false,
+         "fresh_derived_kind": "WRITE",
+         "fresh_derived_nonempty_writes": true,
+         "fresh_derived_writes": [
+          [
+           [
+            0,
+            10
+           ],
+           0
+          ]
+         ],
          "latent_live_word_available": true,
          "participant": false,
          "step": 2,
@@ -88398,6 +90888,18 @@
          "actor_status_S": 2,
          "delta_support_intersects": false,
          "derived_at_same_word": true,
+         "fresh_derived_eligible": false,
+         "fresh_derived_kind": "WRITE",
+         "fresh_derived_nonempty_writes": true,
+         "fresh_derived_writes": [
+          [
+           [
+            0,
+            10
+           ],
+           0
+          ]
+         ],
          "latent_live_word_available": true,
          "participant": false,
          "step": 3,
@@ -88501,6 +91003,18 @@
          "actor_status_S": 2,
          "delta_support_intersects": true,
          "derived_at_same_word": true,
+         "fresh_derived_eligible": true,
+         "fresh_derived_kind": "WRITE",
+         "fresh_derived_nonempty_writes": true,
+         "fresh_derived_writes": [
+          [
+           [
+            0,
+            10
+           ],
+           1
+          ]
+         ],
          "latent_live_word_available": true,
          "participant": true,
          "step": 1,
@@ -88517,6 +91031,18 @@
          "actor_status_S": 2,
          "delta_support_intersects": false,
          "derived_at_same_word": true,
+         "fresh_derived_eligible": false,
+         "fresh_derived_kind": "WRITE",
+         "fresh_derived_nonempty_writes": true,
+         "fresh_derived_writes": [
+          [
+           [
+            0,
+            10
+           ],
+           1
+          ]
+         ],
          "latent_live_word_available": true,
          "participant": false,
          "step": 2,
@@ -88533,6 +91059,18 @@
          "actor_status_S": 2,
          "delta_support_intersects": false,
          "derived_at_same_word": true,
+         "fresh_derived_eligible": false,
+         "fresh_derived_kind": "WRITE",
+         "fresh_derived_nonempty_writes": true,
+         "fresh_derived_writes": [
+          [
+           [
+            0,
+            10
+           ],
+           1
+          ]
+         ],
          "latent_live_word_available": true,
          "participant": false,
          "step": 3,
@@ -88776,6 +91314,30 @@
            ],
            1
           ]
+         ]
+        }
+       ],
+       "lookups": [
+        {
+         "field": [
+          0,
+          10
+         ],
+         "result": 2,
+         "table_index": 0,
+         "table_window": [
+          0,
+          0
+         ],
+         "table_word": [
+          2,
+          1,
+          0,
+          0
+         ],
+         "values": [
+          0,
+          1
          ]
         }
        ],
@@ -89173,6 +91735,30 @@
          ]
         }
        ],
+       "lookups": [
+        {
+         "field": [
+          0,
+          10
+         ],
+         "result": 2,
+         "table_index": 0,
+         "table_window": [
+          0,
+          0
+         ],
+         "table_word": [
+          2,
+          2,
+          0,
+          0
+         ],
+         "values": [
+          0,
+          1
+         ]
+        }
+       ],
        "participants": [
         {
          "actor": 1,
@@ -89551,6 +92137,7 @@
          ]
         }
        ],
+       "lookups": [],
        "participants": [],
        "pre_state_history_digest": "f8876c3624936c94f0165ba7d024dac7c4732d97b195dc88992d9ce1a193489d",
        "pre_state_rows_digest": "f8876c3624936c94f0165ba7d024dac7c4732d97b195dc88992d9ce1a193489d",
@@ -89741,6 +92328,7 @@
          ]
         }
        ],
+       "lookups": [],
        "participants": [],
        "pre_state_history_digest": "f8876c3624936c94f0165ba7d024dac7c4732d97b195dc88992d9ce1a193489d",
        "pre_state_rows_digest": "f8876c3624936c94f0165ba7d024dac7c4732d97b195dc88992d9ce1a193489d",
@@ -89869,6 +92457,18 @@
          "actor_status_S": 2,
          "delta_support_intersects": true,
          "derived_at_same_word": true,
+         "fresh_derived_eligible": true,
+         "fresh_derived_kind": "WRITE",
+         "fresh_derived_nonempty_writes": true,
+         "fresh_derived_writes": [
+          [
+           [
+            0,
+            11
+           ],
+           2
+          ]
+         ],
          "latent_live_word_available": true,
          "participant": true,
          "step": 1,
@@ -89885,6 +92485,18 @@
          "actor_status_S": 2,
          "delta_support_intersects": true,
          "derived_at_same_word": true,
+         "fresh_derived_eligible": true,
+         "fresh_derived_kind": "WRITE",
+         "fresh_derived_nonempty_writes": true,
+         "fresh_derived_writes": [
+          [
+           [
+            0,
+            11
+           ],
+           2
+          ]
+         ],
          "latent_live_word_available": true,
          "participant": true,
          "step": 2,
@@ -89901,6 +92513,18 @@
          "actor_status_S": 2,
          "delta_support_intersects": false,
          "derived_at_same_word": true,
+         "fresh_derived_eligible": false,
+         "fresh_derived_kind": "WRITE",
+         "fresh_derived_nonempty_writes": true,
+         "fresh_derived_writes": [
+          [
+           [
+            0,
+            11
+           ],
+           2
+          ]
+         ],
          "latent_live_word_available": true,
          "participant": false,
          "step": 3,
@@ -90217,6 +92841,7 @@
          ]
         }
        ],
+       "lookups": [],
        "participants": [
         {
          "actor": 2,
@@ -90605,6 +93230,30 @@
            ],
            2
           ]
+         ]
+        }
+       ],
+       "lookups": [
+        {
+         "field": [
+          0,
+          12
+         ],
+         "result": 2,
+         "table_index": 2,
+         "table_window": [
+          0,
+          0
+         ],
+         "table_word": [
+          2,
+          1,
+          2,
+          0
+         ],
+         "values": [
+          1,
+          2
          ]
         }
        ],
@@ -91165,6 +93814,30 @@
          ]
         }
        ],
+       "lookups": [
+        {
+         "field": [
+          0,
+          12
+         ],
+         "result": 2,
+         "table_index": 2,
+         "table_window": [
+          0,
+          0
+         ],
+         "table_word": [
+          2,
+          1,
+          2,
+          2
+         ],
+         "values": [
+          1,
+          2
+         ]
+        }
+       ],
        "participants": [
         {
          "actor": 0,
@@ -91697,6 +94370,7 @@
          ]
         }
        ],
+       "lookups": [],
        "participants": [],
        "pre_state_history_digest": "eb91b6ab27f040f618ed0fcb4d7a4c15f0140cbbc2938cc131ed73c9ee7ebf3c",
        "pre_state_rows_digest": "eb91b6ab27f040f618ed0fcb4d7a4c15f0140cbbc2938cc131ed73c9ee7ebf3c",
@@ -91883,6 +94557,18 @@
          "actor_status_S": 2,
          "delta_support_intersects": false,
          "derived_at_same_word": true,
+         "fresh_derived_eligible": false,
+         "fresh_derived_kind": "WRITE",
+         "fresh_derived_nonempty_writes": true,
+         "fresh_derived_writes": [
+          [
+           [
+            0,
+            11
+           ],
+           0
+          ]
+         ],
          "latent_live_word_available": true,
          "participant": false,
          "step": 1,
@@ -91899,6 +94585,18 @@
          "actor_status_S": 2,
          "delta_support_intersects": false,
          "derived_at_same_word": true,
+         "fresh_derived_eligible": false,
+         "fresh_derived_kind": "WRITE",
+         "fresh_derived_nonempty_writes": true,
+         "fresh_derived_writes": [
+          [
+           [
+            0,
+            11
+           ],
+           0
+          ]
+         ],
          "latent_live_word_available": true,
          "participant": false,
          "step": 2,
@@ -91915,6 +94613,18 @@
          "actor_status_S": 2,
          "delta_support_intersects": false,
          "derived_at_same_word": true,
+         "fresh_derived_eligible": false,
+         "fresh_derived_kind": "WRITE",
+         "fresh_derived_nonempty_writes": true,
+         "fresh_derived_writes": [
+          [
+           [
+            0,
+            11
+           ],
+           0
+          ]
+         ],
          "latent_live_word_available": true,
          "participant": false,
          "step": 3,
@@ -92222,6 +94932,7 @@
          ]
         }
        ],
+       "lookups": [],
        "participants": [
         {
          "actor": 2,
@@ -92579,6 +95290,7 @@
          ]
         }
        ],
+       "lookups": [],
        "participants": [],
        "pre_state_history_digest": "e1dd597789e879435c2f8b248658f205b33709a3ac4cc01998017ddb46c388ef",
        "pre_state_rows_digest": "e1dd597789e879435c2f8b248658f205b33709a3ac4cc01998017ddb46c388ef",
@@ -92844,6 +95556,7 @@
          ]
         }
        ],
+       "lookups": [],
        "participants": [],
        "pre_state_history_digest": "e1dd597789e879435c2f8b248658f205b33709a3ac4cc01998017ddb46c388ef",
        "pre_state_rows_digest": "e1dd597789e879435c2f8b248658f205b33709a3ac4cc01998017ddb46c388ef",
@@ -93109,6 +95822,7 @@
          ]
         }
        ],
+       "lookups": [],
        "participants": [],
        "pre_state_history_digest": "e1dd597789e879435c2f8b248658f205b33709a3ac4cc01998017ddb46c388ef",
        "pre_state_rows_digest": "e1dd597789e879435c2f8b248658f205b33709a3ac4cc01998017ddb46c388ef",
@@ -93170,6 +95884,7 @@
        "cleared_keys": [],
        "delta_keys": [],
        "derived_relations": [],
+       "lookups": [],
        "participants": [],
        "pre_state_history_digest": "b6a2c82079293bec995871862184cd22f3138aa1e7be0b36295860162119b0ff",
        "pre_state_rows_digest": "b6a2c82079293bec995871862184cd22f3138aa1e7be0b36295860162119b0ff",
@@ -93184,6 +95899,7 @@
        "cleared_keys": [],
        "delta_keys": [],
        "derived_relations": [],
+       "lookups": [],
        "participants": [],
        "pre_state_history_digest": "b6a2c82079293bec995871862184cd22f3138aa1e7be0b36295860162119b0ff",
        "pre_state_rows_digest": "b6a2c82079293bec995871862184cd22f3138aa1e7be0b36295860162119b0ff",
@@ -93199,6 +95915,7 @@
        "cleared_keys": [],
        "delta_keys": [],
        "derived_relations": [],
+       "lookups": [],
        "participants": [],
        "pre_state_history_digest": "b6a2c82079293bec995871862184cd22f3138aa1e7be0b36295860162119b0ff",
        "pre_state_rows_digest": "b6a2c82079293bec995871862184cd22f3138aa1e7be0b36295860162119b0ff",
@@ -93214,6 +95931,7 @@
        "cleared_keys": [],
        "delta_keys": [],
        "derived_relations": [],
+       "lookups": [],
        "participants": [],
        "pre_state_history_digest": "b6a2c82079293bec995871862184cd22f3138aa1e7be0b36295860162119b0ff",
        "pre_state_rows_digest": "b6a2c82079293bec995871862184cd22f3138aa1e7be0b36295860162119b0ff",
@@ -93713,6 +96431,10 @@
          "actor_status_S": 2,
          "delta_support_intersects": true,
          "derived_at_same_word": true,
+         "fresh_derived_eligible": false,
+         "fresh_derived_kind": "ALLOC",
+         "fresh_derived_nonempty_writes": false,
+         "fresh_derived_writes": [],
          "latent_live_word_available": true,
          "participant": false,
          "step": 1,
@@ -93729,6 +96451,10 @@
          "actor_status_S": 2,
          "delta_support_intersects": false,
          "derived_at_same_word": true,
+         "fresh_derived_eligible": false,
+         "fresh_derived_kind": "ALLOC",
+         "fresh_derived_nonempty_writes": false,
+         "fresh_derived_writes": [],
          "latent_live_word_available": true,
          "participant": false,
          "step": 2,
@@ -93745,6 +96471,10 @@
          "actor_status_S": 2,
          "delta_support_intersects": false,
          "derived_at_same_word": true,
+         "fresh_derived_eligible": false,
+         "fresh_derived_kind": "ALLOC",
+         "fresh_derived_nonempty_writes": false,
+         "fresh_derived_writes": [],
          "latent_live_word_available": true,
          "participant": false,
          "step": 3,
@@ -94538,6 +97268,18 @@
          "actor_status_S": 2,
          "delta_support_intersects": true,
          "derived_at_same_word": true,
+         "fresh_derived_eligible": true,
+         "fresh_derived_kind": "LOAD",
+         "fresh_derived_nonempty_writes": true,
+         "fresh_derived_writes": [
+          [
+           [
+            0,
+            4
+           ],
+           1
+          ]
+         ],
          "latent_live_word_available": true,
          "participant": true,
          "step": 1,
@@ -94554,6 +97296,18 @@
          "actor_status_S": 2,
          "delta_support_intersects": false,
          "derived_at_same_word": true,
+         "fresh_derived_eligible": false,
+         "fresh_derived_kind": "LOAD",
+         "fresh_derived_nonempty_writes": true,
+         "fresh_derived_writes": [
+          [
+           [
+            0,
+            4
+           ],
+           1
+          ]
+         ],
          "latent_live_word_available": true,
          "participant": false,
          "step": 2,
@@ -94570,6 +97324,18 @@
          "actor_status_S": 2,
          "delta_support_intersects": false,
          "derived_at_same_word": true,
+         "fresh_derived_eligible": false,
+         "fresh_derived_kind": "LOAD",
+         "fresh_derived_nonempty_writes": true,
+         "fresh_derived_writes": [
+          [
+           [
+            0,
+            4
+           ],
+           1
+          ]
+         ],
          "latent_live_word_available": true,
          "participant": false,
          "step": 3,
@@ -94645,6 +97411,18 @@
          "actor_status_S": 2,
          "delta_support_intersects": true,
          "derived_at_same_word": true,
+         "fresh_derived_eligible": true,
+         "fresh_derived_kind": "LOAD",
+         "fresh_derived_nonempty_writes": true,
+         "fresh_derived_writes": [
+          [
+           [
+            0,
+            4
+           ],
+           1
+          ]
+         ],
          "latent_live_word_available": true,
          "participant": true,
          "step": 1,
@@ -94661,6 +97439,18 @@
          "actor_status_S": 2,
          "delta_support_intersects": false,
          "derived_at_same_word": true,
+         "fresh_derived_eligible": false,
+         "fresh_derived_kind": "LOAD",
+         "fresh_derived_nonempty_writes": true,
+         "fresh_derived_writes": [
+          [
+           [
+            0,
+            4
+           ],
+           1
+          ]
+         ],
          "latent_live_word_available": true,
          "participant": false,
          "step": 2,
@@ -94677,6 +97467,18 @@
          "actor_status_S": 2,
          "delta_support_intersects": false,
          "derived_at_same_word": true,
+         "fresh_derived_eligible": false,
+         "fresh_derived_kind": "LOAD",
+         "fresh_derived_nonempty_writes": true,
+         "fresh_derived_writes": [
+          [
+           [
+            0,
+            4
+           ],
+           1
+          ]
+         ],
          "latent_live_word_available": true,
          "participant": false,
          "step": 3,
@@ -96184,6 +98986,7 @@
          ]
         }
        ],
+       "lookups": [],
        "participants": [
         {
          "actor": 0,
@@ -97824,6 +100627,7 @@
          ]
         }
        ],
+       "lookups": [],
        "participants": [
         {
          "actor": 0,
@@ -98218,6 +101022,7 @@
          ]
         }
        ],
+       "lookups": [],
        "participants": [],
        "pre_state_history_digest": "9a004e2409a25dbc0a9669d4e17e6a0ff63e9566b3be2db03ae95200d301b7e5",
        "pre_state_rows_digest": "7d142f86a846b516830931b99779d2491a463da72beda41f1fe5e39addf0067a",
@@ -98476,6 +101281,7 @@
          ]
         }
        ],
+       "lookups": [],
        "participants": [],
        "pre_state_history_digest": "9a004e2409a25dbc0a9669d4e17e6a0ff63e9566b3be2db03ae95200d301b7e5",
        "pre_state_rows_digest": "7d142f86a846b516830931b99779d2491a463da72beda41f1fe5e39addf0067a",
@@ -98978,6 +101784,10 @@
          "actor_status_S": 2,
          "delta_support_intersects": true,
          "derived_at_same_word": true,
+         "fresh_derived_eligible": false,
+         "fresh_derived_kind": "ALLOC",
+         "fresh_derived_nonempty_writes": false,
+         "fresh_derived_writes": [],
          "latent_live_word_available": true,
          "participant": false,
          "step": 1,
@@ -98994,6 +101804,10 @@
          "actor_status_S": 3,
          "delta_support_intersects": true,
          "derived_at_same_word": false,
+         "fresh_derived_eligible": false,
+         "fresh_derived_kind": null,
+         "fresh_derived_nonempty_writes": false,
+         "fresh_derived_writes": null,
          "latent_live_word_available": false,
          "participant": false,
          "step": 2,
@@ -99010,6 +101824,10 @@
          "actor_status_S": 3,
          "delta_support_intersects": true,
          "derived_at_same_word": false,
+         "fresh_derived_eligible": false,
+         "fresh_derived_kind": null,
+         "fresh_derived_nonempty_writes": false,
+         "fresh_derived_writes": null,
          "latent_live_word_available": false,
          "participant": false,
          "step": 3,
@@ -99815,6 +102633,18 @@
          "actor_status_S": 2,
          "delta_support_intersects": true,
          "derived_at_same_word": true,
+         "fresh_derived_eligible": true,
+         "fresh_derived_kind": "WRITE",
+         "fresh_derived_nonempty_writes": true,
+         "fresh_derived_writes": [
+          [
+           [
+            0,
+            10
+           ],
+           2
+          ]
+         ],
          "latent_live_word_available": true,
          "participant": true,
          "step": 1,
@@ -99831,6 +102661,10 @@
          "actor_status_S": 3,
          "delta_support_intersects": true,
          "derived_at_same_word": false,
+         "fresh_derived_eligible": false,
+         "fresh_derived_kind": null,
+         "fresh_derived_nonempty_writes": false,
+         "fresh_derived_writes": null,
          "latent_live_word_available": false,
          "participant": false,
          "step": 2,
@@ -99847,6 +102681,10 @@
          "actor_status_S": 3,
          "delta_support_intersects": false,
          "derived_at_same_word": false,
+         "fresh_derived_eligible": false,
+         "fresh_derived_kind": null,
+         "fresh_derived_nonempty_writes": false,
+         "fresh_derived_writes": null,
          "latent_live_word_available": false,
          "participant": false,
          "step": 3,
@@ -101315,6 +104153,7 @@
          ]
         }
        ],
+       "lookups": [],
        "participants": [
         {
          "actor": 0,
@@ -103076,6 +105915,7 @@
          ]
         }
        ],
+       "lookups": [],
        "participants": [
         {
          "actor": 0,
@@ -103423,6 +106263,7 @@
         ]
        ],
        "derived_relations": [],
+       "lookups": [],
        "participants": [],
        "pre_state_history_digest": "6c569ff438217c3d79d98619902e971f4c37edda482505c2dda92ee959c63efc",
        "pre_state_rows_digest": "758662dada73d427a37cbc3caf54dae00d516b317a2480e1d11f0fa436d56339",
@@ -103443,6 +106284,7 @@
         ]
        ],
        "derived_relations": [],
+       "lookups": [],
        "participants": [],
        "pre_state_history_digest": "b4b1bb9f3eb35d1bbb21c37f35b063bae15dcf563813461ff770be6b6d60dca0",
        "pre_state_rows_digest": "758662dada73d427a37cbc3caf54dae00d516b317a2480e1d11f0fa436d56339",

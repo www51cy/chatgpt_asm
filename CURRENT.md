@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-26 A · Q-GAP13-5 AUD-829—834 FRH新鲜映射/历史/资源判据（零转移）。** [裁决](decisions/A_UH2_AUD829_834_FRESH_MAP_HISTORY_RESOURCE_CONDITION.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/PAC1_AVAILABILITY_AUDIT.md) · [产品使能v35](science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json) · [MAP v0.6草稿](PROJECT_MAP.md)。接受829-834；撤回PAC-1 word+live通用充分条件，改FRH-1精确局部条件：fresh derive同映射非空写+current Eff∩current Delta+blocked/credit/Q+精确history renewal。实际枚举：word0201 S2 P0{0,1,6}×R0{0,1,2}→9不同target/value maps(field9/10/15×val0/1/2)；18 changed三元组uncleared取消delta6/cleared0（X0,H2,X'2取消；cleared则renew），改写到旧Eff不足；ASCII ALLOC同word/S2/derived但empty writes反例，LOAD有写无changed材料；Ming S3仅记录trace阻断，非永久(child WRITE stopped p>=48 changed可S2/FAULT0，trace无恢复/未证reachability)；fixed/continuous N realized核对(fixed field15唯一；continuous field12两写者表2 joint attribution ambiguous)；COM-3复用T,F,T但seed1002外部patch非新证据；不更多profile枚举/不新物理loop/无native。零转移；无原生/新预算/冻结改/MAP不例行修订；GAP13/U10/Φ OPEN，9b/10未通过。
+
+
 **2026-12-26 A · Q-GAP13-5 AUD-823—828 保持可用性条件与状态守卫阻碍（零转移）。** [裁决](decisions/A_UH2_AUD823_828_PRESERVATION_AVAILABILITY_CONDITION.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/CAP1_LIFECYCLE_AUDIT.md) · [产品使能v34](science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json) · [MAP v0.6草稿](PROJECT_MAP.md)。接受823-828；CAP-1输出新颖度/能力新颖度区分、word+locus分类限制；生命周期为有限痕负结果非结构阻碍/不加durable硬编码/step3五事件仍derive/token成本非新输入/8首call种子非全部快照/COM3排除且不扩展。新建PAC-1保持可用性条件：word保持+actor S=2 live可用即可，不要求连续每步参与或每步标量变化；进一步不同生产与Eff(O)支持更新可共存；Ming HALT S=3 word虽留但derive not-live永久拒绝=状态守卫阻碍；fixed8 step1构造成立step2 latent support gap非阻碍；continuous构造成立；COM-3既有step1-3复用见证间歇T,F,T：step2写field9改变材料并更新旧Eff支持、step3 delta9重新eligible，无新增周期/无强制闭环/无native。零转移；无原生/新预算/冻结改/MAP不例行修订；GAP13/U10/Φ OPEN，9b/10未通过。
 
 

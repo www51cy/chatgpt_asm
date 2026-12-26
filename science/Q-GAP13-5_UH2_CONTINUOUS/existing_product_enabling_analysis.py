@@ -10647,6 +10647,7 @@ def main():
 
         HORIZON = 4
         results = []
+        ledger_inputs = []
         for sd in state_defs:
             base = []
             X, H = sd["X"], sd["H"]
@@ -10668,11 +10669,13 @@ def main():
             new_keys = sorted(k for k in all_keys if k not in set(old_keys))
 
             def run_suppress(target_keys, start_stage=0, once=False,
-                             suppress_stage_set=None, h_edit_at_stage=None, h_edit_mode=None):
+                             suppress_stage_set=None, h_edit_at_stage=None, h_edit_mode=None,
+                             return_states=False):
                 tset = set(target_keys)
                 X, H = sd["X"], sd["H"]
                 stages = []
                 suppressed = []
+                stage_states = []
                 hit_done = False
                 h_edit_info = None
                 for si in range(HORIZON):
@@ -10681,7 +10684,7 @@ def main():
                                     for j in range(C) for k in range(len(H[j]))
                                     if int(H[j][k]) != int(X[j][k])]
                         H_edited = [list(map(int, r)) for r in H]
-                        if h_edit_mode == "ablate_unique_history_diff":
+                        if h_edit_mode == "ablate_all_history_diffs":
                             for j, k, hv, xv in pre_diff:
                                 H_edited[j][k] = xv
                             sham_coord = None
@@ -10831,6 +10834,8 @@ def main():
                         "consumer_old_only_history_only_overlap_coords": [list(x) for x in sorted(set(consumer_auto_hist_only))[:12]],
                         "consumer_relation_sample": consumer_rel_sample,
                     })
+                    if return_states:
+                        stage_states.append((cur_rows, cur_hist))
                     X, H = cur_rows, cur_hist
                 first_diff = next((s["stage"] for s in stages
                                    if s["rows_diff_count"] or s["history_diff_count"]), None)
@@ -10867,6 +10872,7 @@ def main():
                                 for j in range(ii, HORIZON))), None) if once else None),
                     "all_stages_commit_q_legal_within_GRANT": all(
                         s["status"] == "COMMIT" and s["requested_cost"] <= GRANT for s in stages),
+                    "_stage_states": stage_states if return_states else None,
                 }
 
             old_results = {k: run_suppress([k], 0) for k in old_keys}
@@ -10977,11 +10983,20 @@ def main():
             for k in old_keys:
                 rr_del = run_suppress([k], 0, suppress_stage_set={0, 1})
                 rr_neg = run_suppress([k], 0, suppress_stage_set={1})
-                rr_rel = run_suppress([k], 0, once=True)
+                rr_rel = run_suppress([k], 0, once=True, return_states=True)
                 rr_abl = run_suppress([k], 0, once=True, h_edit_at_stage=1,
-                                      h_edit_mode="ablate_unique_history_diff")
+                                      h_edit_mode="ablate_all_history_diffs", return_states=True)
                 rr_sham = run_suppress([k], 0, once=True, h_edit_at_stage=1,
-                                       h_edit_mode="sham_equal_overwrite")
+                                       h_edit_mode="sham_equal_overwrite", return_states=True)
+                # real path-vs-path compare at stage1 (ablation vs release control)
+                rel_x, rel_h = rr_rel["_stage_states"][1]
+                abl_x, abl_h = rr_abl["_stage_states"][1]
+                abl_rel_row_diff = [[j, kk, int(abl_x[j][kk]), int(rel_x[j][kk])]
+                                    for j in range(C) for kk in range(len(abl_x[j]))
+                                    if int(abl_x[j][kk]) != int(rel_x[j][kk])]
+                abl_rel_hist_diff = [[j, kk, int(abl_h[j][kk]), int(rel_h[j][kk])]
+                                     for j in range(C) for kk in range(len(abl_h[j]))
+                                     if int(abl_h[j][kk]) != int(rel_h[j][kk])]
                 def endpoint_summary(rr):
                     last = rr["stage_records"][-1]
                     return {
@@ -11034,8 +11049,15 @@ def main():
                     "sham_stage1_derived_digest_matches_release_control": bool(
                         rr_sham["stage_records"][1]["derived_map_keys_digest"]
                         == rr_rel["stage_records"][1]["derived_map_keys_digest"]),
-                    "ablation_stage1_vs_release_stage1_rows_history_diff_counts": [
+                    "ablation_stage1_vs_baseline_rows_history_diff_counts": [
                         rr_abl["stage_records"][1]["rows_diff_count"], rr_abl["stage_records"][1]["history_diff_count"]],
+                    "ablation_stage1_vs_release_control_rows_history_diff_counts": [
+                        len(abl_rel_row_diff), len(abl_rel_hist_diff)],
+                    "ablation_stage1_vs_release_control_rows_diff_values": abl_rel_row_diff[:12],
+                    "ablation_stage1_vs_release_control_history_diff_values": abl_rel_hist_diff[:12],
+                    "pre_edit_diff_count": len(abl_info["pre_edit_H_to_X_diff_coords"]),
+                    "single_unique_history_diff_at_edit": len(abl_info["pre_edit_H_to_X_diff_coords"]) == 1,
+                    "ablation_mode_name_scope": "ablate_all_history_diffs clears all current H-X differences; unique only when pre_edit_diff_count==1",
                     "ablation_endpoint": endpoint_summary(rr_abl),
                     "sham_endpoint": endpoint_summary(rr_sham),
                     "release_endpoint": endpoint_summary(rr_rel),
@@ -11045,6 +11067,7 @@ def main():
                 stages_derived = [si for si in range(HORIZON)
                                   if any(fmap_key_rel(r) == k for r in base[si]["m"]["derived_relations"])]
                 new_first_derived[k] = stages_derived[0] if stages_derived else None
+            ledger_inputs.append((sd, list(old_keys)))
             results.append({
                 "state": sd["name"], "archived_old": sd["archived_old"],
                 "old_key_count": len(old_keys), "new_key_count": len(new_keys),
@@ -11074,6 +11097,195 @@ def main():
                 "set_level_simultaneous_suppression": set_level,
                 "minimal_suppression_sets_by_start_stage": minimal_sets,
             })
+        # Exact relation-stage support-difference balance ledger (AUD-964/965) over 24 trajectories x horizon8.
+        def support_balance_ledger():
+            ledger_stages = []
+            traj_meta = []
+            def make_scenarios(olds):
+                out = [("baseline", None)]
+                for k in olds:
+                    out.append(("single_first_dropout_" + k, ("single", k)))
+                out.append(("all_old_stage0_once_release", ("all_stage0_once", None)))
+                out.append(("all_old_from_stage1_sustained", ("all_start1_sustained", None)))
+                return out
+            for sd, olds in ledger_inputs:
+                for sname, rule in make_scenarios(olds):
+                    X, H = sd["X"], sd["H"]
+                    hit_done = False
+                    for si in range(8):
+                        m = relation_stage_model(X, H, sd["tick"] + si, sd["token"], sd["profile"],
+                                                 "ledger_%s_%s_%d" % (sd["name"], sname.split("_")[0], si))
+                        elig = list(m.get("_eligible_relations", []))
+                        elig_keys = [fmap_key_rel(r) for r in elig]
+                        remove_keys = set()
+                        if rule:
+                            if rule[0] == "single":
+                                if (not hit_done) and rule[1] in elig_keys:
+                                    remove_keys = {rule[1]}; hit_done = True
+                            elif rule[0] == "all_stage0_once":
+                                if si == 0 and any(k in elig_keys for k in olds):
+                                    remove_keys = set(olds)
+                            elif rule[0] == "all_start1_sustained":
+                                if si >= 1 and any(k in elig_keys for k in olds):
+                                    remove_keys = set(olds)
+                        if remove_keys:
+                            sub = [r for r in elig if fmap_key_rel(r) not in remove_keys]
+                            out = compose_subset(X, H, sd["tick"] + si, m, sub)
+                            Y, Hp, status, req = out["rows"], out["history"], out["status"], out["requested_cost"]
+                            parts = list(out["participating"]); changed = out["changed_material"]
+                        else:
+                            Y, Hp, status, req = m["_rows_out"], m["_history_after"], m["status"], m["requested_cost"]
+                            parts = (list(prepare_native(m["_X"], m.get("_eligible_relations", []))["participating"])
+                                     if status == "COMMIT" else [])
+                            changed = [w for w in m["changed_writes"] if M <= int(w["field"][1]) < BORN]
+                        Dset = {(j, k) for j in range(C) for k in range(len(X[j]))
+                                if int(H[j][k]) != int(X[j][k])}
+                        Wset = {(j, k) for j in range(C) for k in range(len(X[j]))
+                                if int(Y[j][k]) != int(X[j][k])}
+                        delta = {(j, k): (int(H[j][k]), int(X[j][k])) for j, k in Dset}
+                        H0, _ = clr._latent_history(H, X, delta, frozenset())
+                        H0t = tuple(tuple(int(x) for x in r) for r in H0)
+                        Hpt = tuple(tuple(int(x) for x in r) for r in Hp)
+                        Yt = tuple(tuple(int(x) for x in r) for r in Y)
+                        Nset = {(j, k) for j in range(C) for k in range(len(X[j]))
+                                if int(H0t[j][k]) != int(X[j][k])}
+                        Rset = {(j, k) for j in range(C) for k in range(len(X[j]))
+                                if int(Hpt[j][k]) != int(X[j][k])}
+                        Cset = set()
+                        for rr in parts:
+                            Cset |= eff(rr) & Dset
+                        A_auto = Dset - Nset
+                        C_eff = Nset - Rset
+                        C_mark_no_effect = Cset - C_eff
+                        R_no_W = Rset - Wset
+                        W_no_R = Wset - Rset
+                        both = Rset & Wset
+                        modified_ret = {(j, k) for j, k in both if int(Yt[j][k]) != int(Hpt[j][k])}
+                        write_cancel = {(j, k) for j, k in both if int(Yt[j][k]) == int(Hpt[j][k])}
+                        Dnext = {(j, k) for j in range(C) for k in range(len(X[j]))
+                                 if int(Hpt[j][k]) != int(Yt[j][k])}
+                        decomp = R_no_W | W_no_R | modified_ret
+                        disjoint_ok = not (R_no_W & W_no_R) and not (R_no_W & modified_ret) and not (W_no_R & modified_ret)
+                        balance_ok = bool(disjoint_ok and decomp == Dnext and not (write_cancel & Dnext))
+                        auto_nonclear = A_auto - Cset
+                        delta_empty = not Dset
+                        ledger_stages.append({
+                            "origin": sd["name"], "trajectory": sname, "stage": si,
+                            "status": status, "requested_cost": req,
+                            "committed_within_GRANT": bool(status == "COMMIT" and req <= GRANT),
+                            "eligible_count": len(elig), "participant_count": len(parts),
+                            "suppressed_keys_count": len(remove_keys),
+                            "D_coords_sample": [list(x) for x in sorted(Dset)[:12]],
+                            "C_eff_coords_sample": [list(x) for x in sorted(C_eff)[:12]],
+                            "A_auto_nonclear_coords_sample": [list(x) for x in sorted(auto_nonclear)[:12]],
+                            "C_mark_no_effect_coords_sample": [list(x) for x in sorted(C_mark_no_effect)[:12]],
+                            "W_no_R_coords_sample": [list(x) for x in sorted(W_no_R)[:12]],
+                            "R_no_W_coords_sample": [list(x) for x in sorted(R_no_W)[:12]],
+                            "Dnext_coords_sample": [list(x) for x in sorted(Dnext)[:12]],
+                            "counts": {
+                                "D": len(Dset), "C": len(Cset), "C_eff": len(C_eff),
+                                "C_mark_no_effect": len(C_mark_no_effect),
+                                "A_auto": len(A_auto), "A_auto_nonclear": len(auto_nonclear),
+                                "N": len(Nset), "R": len(Rset), "W": len(Wset),
+                                "R_no_W": len(R_no_W), "W_no_R": len(W_no_R),
+                                "modified_retention": len(modified_ret),
+                                "write_cancel": len(write_cancel), "Dnext": len(Dnext),
+                                "changed_material": len(changed),
+                            },
+                            "balance_equation_verified": balance_ok,
+                            "delta_empty": delta_empty,
+                            "delta_empty_has_no_eligible_or_participant": bool(
+                                (not delta_empty) or (len(elig) == 0 and len(parts) == 0)),
+                            "materials_cleared_C_eff_nonempty": bool(C_eff),
+                            "write_creates_or_refreshes_diff_W_no_R_nonempty": bool(W_no_R),
+                            "unchanged_retained_diff_R_no_W_nonempty": bool(R_no_W),
+                            "modified_retention_nonempty": bool(modified_ret),
+                            "write_cancel_nonempty": bool(write_cancel),
+                            "auto_nonclear_nonempty": bool(auto_nonclear),
+                            "C_mark_no_effect_nonempty": bool(C_mark_no_effect),
+                        })
+                        X, H = Y, Hp
+                    traj_meta.append({"origin": sd["name"], "trajectory": sname})
+            agg = {
+                "trajectories": len(traj_meta), "stages": len(ledger_stages),
+                "all_commit_q_legal_within_GRANT": all(x["committed_within_GRANT"] for x in ledger_stages),
+                "all_balance_equations_verified": all(x["balance_equation_verified"] for x in ledger_stages),
+                "auto_nonclear_stage_count": sum(1 for x in ledger_stages if x["auto_nonclear_nonempty"]),
+                "C_mark_no_effect_stage_count": sum(1 for x in ledger_stages if x["C_mark_no_effect_nonempty"]),
+                "C_eff_clear_stage_count": sum(1 for x in ledger_stages if x["materials_cleared_C_eff_nonempty"]),
+                "C_eff_material_clear_stage_count": sum(1 for x in ledger_stages
+                    if any(M <= c[1] < BORN for c in x["C_eff_coords_sample"]) or x["counts"]["C_eff"] > 0),
+                "W_no_R_stage_count": sum(1 for x in ledger_stages if x["write_creates_or_refreshes_diff_W_no_R_nonempty"]),
+                "R_no_W_stage_count": sum(1 for x in ledger_stages if x["unchanged_retained_diff_R_no_W_nonempty"]),
+                "modified_retention_stage_count": sum(1 for x in ledger_stages if x["modified_retention_nonempty"]),
+                "write_cancel_stage_count": sum(1 for x in ledger_stages if x["write_cancel_nonempty"]),
+                "delta_empty_stage_count": sum(1 for x in ledger_stages if x["delta_empty"]),
+                "delta_empty_all_no_eligible_or_participant": all(
+                    x["delta_empty_has_no_eligible_or_participant"] for x in ledger_stages),
+                "delta_empty_next_delta_empty_count": sum(
+                    1 for i, x in enumerate(ledger_stages)
+                    if x["delta_empty"] and i + 1 < len(ledger_stages)
+                    and ledger_stages[i + 1]["trajectory"] == x["trajectory"]
+                    and ledger_stages[i + 1]["origin"] == x["origin"]
+                    and ledger_stages[i + 1]["counts"]["D"] == 0),
+                "delta_empty_terminal_stage_count": sum(
+                    1 for x in ledger_stages if x["stage"] == 7 and x["delta_empty"]),
+            }
+            def find_stage(origin, traj_prefix, stage):
+                return next((x for x in ledger_stages if x["origin"] == origin
+                             and x["trajectory"].startswith(traj_prefix) and x["stage"] == stage), None)
+            examples = {
+                "fixed8_all_old_stage0_dropout_stage0": find_stage("fixed8_archived_call0", "all_old_stage0", 0),
+                "BASE2_baseline_stage4_retained_unconsumed": find_stage("BASE2_constructed", "baseline", 4),
+                "CONS1_stage1_sustained_stage2_retained_unconsumed": find_stage(
+                    "CONS1_constructed", "all_old_from_stage1", 2),
+            }
+            return {
+                "name": "SBL-1 exact relation-stage support difference balance ledger",
+                "definitions": {
+                    "D": "{c: H(c) != X(c)} input history difference",
+                    "C": "union Eff(participant) intersect D actual committed clear markers",
+                    "H0": "latent_history(H,X,D,empty clear set)",
+                    "N": "{c: H0(c) != X(c)} normalized difference excluding effective clearing",
+                    "Hprime": "actual latent_history(H,X,D,C)",
+                    "R": "{c: Hprime(c) != X(c)}",
+                    "A_auto": "D - N automatic normalization difference (may include unmarked controls/epoch/free)",
+                    "C_eff": "N - R difference whose value is actually changed by clear markers",
+                    "C_mark_no_effect": "C - C_eff clear marker with no marginal historical effect",
+                    "W": "{c: Y(c) != X(c)} actual post-relation write difference",
+                    "D_next": "{c: Hprime(c) != Y(c)}",
+                    "balance_equation": "D_next = (R-W) union (W-R) union {c in R∩W: Y(c)!=Hprime(c)}, three disjoint terms; R∩W with Y=Hprime is write cancellation",
+                },
+                "aggregate": agg,
+                "examples": examples,
+                "stage_ledger": ledger_stages,
+                "scope": "pure relation-stage frozen helper identity; finite 24 trajectories x 8 stages from 5 origins; no INPUT/AGE/GATE/native transition; empty-delta absorption only for pure relation stage",
+            }
+
+        ledger_result = support_balance_ledger()
+        renewable_condition = {
+            "condition_definition": [
+                "positive actual material write/product W_t at stage t from a participating known map",
+                "next stage D_{t+1} or retained normalized support R_{t+1} intersects Eff of a known derived map O at stage t+1 via effective support production",
+                "O becomes eligible/participates and consumes support with realized current material/control output W_{t+1}, not merely history-only or retained-unconsumed difference",
+                "same mechanism identity/provenance maintained and no external suppression/release/seed; chain can be repeated beyond finite relay",
+            ],
+            "finite_observations": {
+                "trajectories_stages": [ledger_result["aggregate"]["trajectories"], ledger_result["aggregate"]["stages"]],
+                "fixed8_single_dropout_support_relay": "finite sequence (0,9)->(0,12)->(0,15)->empty across compensation stages; stage4 onward empty; exhaustion/exhaust not cycle",
+                "BASE2_baseline_retained_unconsumed": "retained (2,15) diff with no eligible/participant/write, not support production",
+                "CONS1_stage1_sustained_retained_with_suppressed_eligible": "retained (0,10) diff; eligible old maps suppressed, no participation/write",
+                "auto_control_normalization_without_clear": ledger_result["aggregate"]["auto_nonclear_stage_count"],
+                "clear_mark_no_effect_stages": ledger_result["aggregate"]["C_mark_no_effect_stage_count"],
+                "actual_clear_stages": ledger_result["aggregate"]["C_eff_clear_stage_count"],
+                "write_creates_or_refreshes_diff_stages": ledger_result["aggregate"]["W_no_R_stage_count"],
+                "unchanged_retained_diff_stages": ledger_result["aggregate"]["R_no_W_stage_count"],
+                "delta_empty_no_eligible_or_part_stages": ledger_result["aggregate"]["delta_empty_stage_count"],
+                "sustained_renewable_chain_observed_in_finite_ledger": False,
+                "scope": "no global impossibility/formation proof; finite relation-stage ledger only; no new constructed inputs or fixed-law changes",
+            },
+        }
+
         return {
             "name": "JCE-1 v2 per-map and set-level sustained suppression complete-state endpoints with subsequent-interval intervention",
             "domain": "5 trajectories fixed8/continuous archived call0 + BASE2/CONS1/CPX constructed; horizon4; old/new exact functional keys suppressed individually from stage0 and from subsequent stage1; simultaneous all nonempty old subsets from stage0/stage1; complete rows+history differences, delayed first diff, history-only flag, H(0,10) values, consumer decomposition declared reads vs window/epoch Eff overlap, final exact availability, Q/credit/GRANT",
@@ -11168,6 +11380,10 @@ def main():
                                 v["ablation_endpoint"]["final_rows_diff_count"],
                                 v["ablation_endpoint"]["final_history_diff_count"]],
                             "ablation_endpoint_diff_values": v["ablation_endpoint"]["final_rows_diff_values"],
+                            "ablation_stage1_vs_baseline_rows_history_diff_counts": v["ablation_stage1_vs_baseline_rows_history_diff_counts"],
+                            "ablation_stage1_vs_release_control_rows_history_diff_counts": v["ablation_stage1_vs_release_control_rows_history_diff_counts"],
+                            "pre_edit_diff_count": v["pre_edit_diff_count"],
+                            "single_unique_history_diff_at_edit": v["single_unique_history_diff_at_edit"],
                         } for k, v in r["history_window_ablation"].items()}
                     for r in results},
                 "delayed_release_stage0_and1_by_state_key": {
@@ -11192,6 +11408,8 @@ def main():
                                       if v["consumer_actual_get_history_only_overlap_observed"]),
                     } for r in results},
             },
+            "support_balance_ledger": ledger_result,
+            "renewable_condition_analysis": renewable_condition,
             "scope_qualification": {
                 "joint_positive_is_initial_contribution_availability_consumer_eff_overlap_not_productive_renewal": True,
                 "subsequent_interval_old_contribution_not_demonstrated_for_four_jce_positive_keys": True,
@@ -11205,6 +11423,11 @@ def main():
                 "history_only_ablation_X_unchanged_derived_maps_unchanged_Q_legal_is_mathematical_counterfactual_not_native_history": True,
                 "recovery_stage_after_release_only_defined_for_once_release_not_sustained_suppression": True,
                 "support_three_condition_composition_is_finite_implication_not_global_theorem": True,
+                "ablation_mode_is_all_current_H_X_differences_not_unique_for_all_keys": True,
+                "fixed8_only_both_ablation_keys_have_single_unique_history_diff": True,
+                "eff_intersection_existence_is_support_availability_not_production_proof": True,
+                "retained_unconsumed_diff_and_history_only_clear_no_extra_effect_distinguished": True,
+                "empty_delta_absorption_finite_relation_stage_only_not_full_native": True,
                 "new_key_is_participating_map_set_difference_not_new_formation_identity_proof": True,
                 "strong_recurrent_productive_certificate_requires": [
                     "subsequent independent interval complete future-effective output difference",
@@ -11277,7 +11500,7 @@ def main():
     }
 
     result = {
-        "schema": "u1r-uh2-existing-product-enabling-analysis-v56-aud955-960",
+        "schema": "u1r-uh2-existing-product-enabling-analysis-v57-aud961-966",
         "zero_machine_transitions": True,
         "sources": {k: {"path": v, "sha256": sha(ROOT / v)} for k, v in FILES.items()},
         "implementation_module_sources": implementation_module_sources,
@@ -11571,6 +11794,7 @@ def main():
             and v["release_stage3_equal"] and v["sham_stage3_equal"]
             and not v["ablation_stage3_equal"]
             and v["ablation_endpoint_rows_history_diff_counts"] == [2, 2]
+            and v["ablation_stage1_vs_release_control_rows_history_diff_counts"] == [1, 0]
             for v in causal_endpoint_result["summary"]["history_window_ablation_by_state_key"]["fixed8_archived_call0"].values()),
         "JCE1_delayed_release_fixed8_both_directions_2x2": all(
             v["final_rows_history_diff_counts"] == [2, 2]
@@ -11580,6 +11804,11 @@ def main():
         "JCE1_CPX_actual_get_history_only_observed": bool(
             causal_endpoint_result["summary"]["actual_get_history_only_states_keys"]["CPX_constructed"]["old"]
             or causal_endpoint_result["summary"]["actual_get_history_only_states_keys"]["CPX_constructed"]["new"]),
+        "SBL1_all_balance_equations_192_stages": bool(
+            causal_endpoint_result["support_balance_ledger"]["aggregate"]["stages"] == 192
+            and causal_endpoint_result["support_balance_ledger"]["aggregate"]["all_balance_equations_verified"]
+            and causal_endpoint_result["support_balance_ledger"]["aggregate"]["all_commit_q_legal_within_GRANT"]),
+        "SBL1_support_balance_counts": causal_endpoint_result["support_balance_ledger"]["aggregate"],
         "CTS1_channels_instruction_word_history_resource_present": bool(
             coupled_target_synthesis_result["channel_presence_counts"]["instruction_word_overlap"] > 0
             and coupled_target_synthesis_result["channel_presence_counts"]["history_delta_clear_coupling"] > 0

@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-26 A · Q-GAP13-5 AUD-961—966 支持差异平衡账本与可再生条件（零转移）。** [裁决](decisions/A_UH2_AUD961_966_SUPPORT_BALANCE_LEDGER.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/JCE1_V56_SUPPORT_BALANCE_CAUSAL_AUDIT.md) · [产品使能v57](science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json) · [MAP v0.6草稿](PROJECT_MAP.md)。接受961-966有限结论；修比较参照（vs release实测fixed8 1,0/cont0,0/BASE2 0,0/CPX1,0并存vs baseline）；更名ablate_all_history_diffs；纠f879消融(0,9)intervention2/baseline0、fixed8全old释放3行3历史。新增192阶段平衡账本（D_next=(R\W)∪(W\R)∪{R∩W:Y≠H'}全验证）：auto_nonclear11/Cmark_noeffect26/Ceff52/WnoR40/RnoW28/modret0/cancel0；delta_empty107全无eligible/participant，87非终后继全空+20终；fixed8控制自动归一化、单缺失有限接力、BASE2/CONS保留未消费例。可再生条件有限账本未观察到持续链。零转移；无原生/新预算/冻结改/MAP不例行修订；GAP13/U10/Φ OPEN，9b/10未通过。
+
+
 **2026-12-26 A · Q-GAP13-5 AUD-955—960 历史窗口消融/延迟释放/支持三条件（零转移）。** [裁决](decisions/A_UH2_AUD955_960_HISTORY_WINDOW_SUPPORT_TRIPLE.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/JCE1_V55_HISTORY_WINDOW_CAUSAL_AUDIT.md) · [产品使能v56](science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json) · [MAP v0.6草稿](PROJECT_MAP.md)。接受955-960；纠正集合泛化：后续区间逐map旧贡献零仅逐map非集合(CONS1双抑制history-only例外)。H-only消融fixed8两方向：唯一H-X(0,9)/(0,12)以X覆盖Q合法→X/derived maps同release、delta空、target derived非eligible/participating、stage3仍2rows/2history差异(目标与(0,15)0 vs baseline)；release/sham追平。延迟释放stage0&1抑制delta 2,1,0,0→stage2释放仍2×2差异；stage1-only负控5态全等。actual get拆current-diff vs history-only同值CPX 121a/b090；recovery仅once。支持生产/消费/保持三条件有限蕴含+vectors非全局定理；recurrent仍全负。零转移；无原生/新预算/冻结改/MAP不例行修订；GAP13/U10/Φ OPEN，9b/10未通过。
 
 

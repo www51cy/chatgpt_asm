@@ -1001,3 +1001,7 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-26 A · Q-GAP13-5 AUD-955—960 历史窗口/支持三条件（零转移）
 
 [裁决](../../decisions/A_UH2_AUD955_960_HISTORY_WINDOW_SUPPORT_TRIPLE.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/JCE1_V55_HISTORY_WINDOW_CAUSAL_AUDIT.md)、[产品使能v56](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受955-960；集合泛化纠正；H-only消融fixed8两向/延迟释放2×2/stage1 neg全等；actual get current vs history-only；三条件组合有限非定理；无原生/新预算/冻结改/MAP不例行修订；GAP13/U10/Φ OPEN，9b/10未通过。
+
+## 2026-12-26 A · Q-GAP13-5 AUD-961—966 支持差异平衡账本（零转移）
+
+[裁决](../../decisions/A_UH2_AUD961_966_SUPPORT_BALANCE_LEDGER.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/JCE1_V56_SUPPORT_BALANCE_CAUSAL_AUDIT.md)、[产品使能v57](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受961-966；比较参照/模式命名/数值纠偏；192阶段平衡式全验证、聚合11/26/52/40/28/0/0/107；可再生条件有限未观察持续链；无原生/新预算/冻结改/MAP不例行修订；GAP13/U10/Φ OPEN，9b/10未通过。

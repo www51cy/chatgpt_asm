@@ -909,3 +909,7 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-26 A · Q-GAP13-5 AUD-817—822 CAP-1修正/生命周期阻碍（零转移）
 
 [裁决](../../decisions/A_UH2_AUD817_822_CAPABILITY_LIFECYCLE_OBSTRUCTION.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/CAP1_WIDENING_AUDIT.md)、[产品使能v33](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受817-822；CAP-1目标/归因/身份/非consumed/潜能使能分类修正，Ming见证保留；整网8事件×4步：latent guard1(Ming WRITE12)、existing activation1(continuous)、new word2(fixed8/Ming HALT)、transient vs durable1(continuous step2无changed)；step2 changed0、durable+step2 further production0有界阻碍；不强迫child birth/闭环/周期扩展/原生；无原生/新预算/冻结改/MAP不例行修订；GAP13/U10/Φ OPEN，9b/10未通过。
+
+## 2026-12-26 A · Q-GAP13-5 AUD-823—828 PAC-1可用性条件/守卫阻碍（零转移）
+
+[裁决](../../decisions/A_UH2_AUD823_828_PRESERVATION_AVAILABILITY_CONDITION.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/CAP1_LIFECYCLE_AUDIT.md)、[产品使能v34](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受823-828；生命周期有限痕说明修正；PAC-1：word保留+S2 live可用不要求连续参与/每步标量变化；构造充分条件+Eff支持更新；Ming HALT S3状态守卫阻碍；fixed8 step2 latent support gap；continuous构造成立；COM-3既有step1-3间歇T,F,T step2写9更新支持step3恢复，复用不扩周期；无原生/新预算/冻结改/MAP不例行修订；GAP13/U10/Φ OPEN，9b/10未通过。

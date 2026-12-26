@@ -6903,9 +6903,10 @@ def main():
             "domain": "three archived widechar6 events (ABSENT, ASCII A token65, Unicode Ming token26126) plus 2 pure relation-stage continuations each from archived rows_out/history_after; no arbitrary material patch and no native step",
             "capability_definition": {
                 "content_derived_identity": "(actor,address,kind,word,reads,writes) from frozen derive",
-                "effective_capability": "participating relation: eligible support, nonempty writes, status COMMIT, no whole-writer blocked key",
-                "preservation": "same functional_map (kind,word,writes) remains participating at next step; same-value output allowed; no general snapshot identity equation claimed",
-                "distinct_further_productive_capability": "new participating functional map not present at previous step, writing a changed material target not among old material targets",
+                "effective_capability": "participating relation: eligible support, nonempty writes, status COMMIT, no whole-writer blocked key; functional map key includes actor,address,kind,word,writes; snapshot identity includes read values and no explicit epoch",
+                "preservation": "same functional map key remains participating at next step; same-value output allowed; no general snapshot identity/functional equivalence claimed",
+                "distinct_further_productive_capability": "new participating functional map writing realized changed material output target; old target subtraction uses step0 changed outputs, so this is output novelty not general capability novelty",
+                "word_locus_classification_limit": "prior word/locus comparison alone cannot generally distinguish changed supply/target map from activation; actual new word not necessarily new function",
                 "not_imposed": ["monotonic growth", "mandatory closed loop", "periodic count extension", "arbitrary material patch", "universal old causal necessity"],
             },
             "events": event_results,
@@ -6985,6 +6986,7 @@ def main():
                             "support_keys": sup["keys"] if sup else None,
                             "eligible": bool(sup and sup["eligible"]),
                             "actual_participant": part,
+                            "effective_read_keys": [list(k) for k in sorted(eff(r))],
                         }
                         rels.append(rec)
                         if part:
@@ -7051,8 +7053,44 @@ def main():
                 property_durable_plus_step2_production = bool(durable_to_step2 and step2_changed_material)
                 # Also exact "beyond HALT": any event where parent/actor is halted/stopped before step2?
                 halted_or_no_part_step2 = len(steps[2]["participants"]) == 0
+                old_cap_profiles = []
+                for old_r in steps[0]["participants"]:
+                    a, ad = int(old_r["actor"]), int(old_r["address"])
+                    old_eff = {tuple(k) for k in old_r["effective_read_keys"]}
+                    later_states = []
+                    for u in (1, 2, 3):
+                        word_u = [int(pre_states[u][a][M + ad + i]) for i in range(4)]
+                        word_preserved = (word_u == old_r["word"])
+                        status_u = int(pre_states[u][a][S])
+                        actor_live = (status_u == 2)
+                        derived_u = any(int(rr["actor"]) == a and int(rr["address"]) == ad
+                                        and rr["word"] == old_r["word"]
+                                        for rr in steps[u]["derived_relations"])
+                        participant_u = any(rr["functional_map_key"] == old_r["functional_map_key"]
+                                            for rr in steps[u]["participants"])
+                        delta_u = {tuple(k) for k in steps[u]["delta_keys"]}
+                        support_intersects = bool(old_eff & delta_u)
+                        later_states.append({
+                            "step": u, "word_at_locus": word_u,
+                            "word_preserved": word_preserved,
+                            "actor_status_S": status_u, "actor_live": actor_live,
+                            "derived_at_same_word": derived_u,
+                            "participant": participant_u,
+                            "delta_support_intersects": support_intersects,
+                            "latent_live_word_available": bool(word_preserved and actor_live and derived_u),
+                        })
+                    old_cap_profiles.append({
+                        "actor": a, "address": ad, "kind": old_r["kind"],
+                        "word": old_r["word"], "writes": old_r["writes"],
+                        "functional_map_key": old_r["functional_map_key"],
+                        "effective_read_keys": old_r["effective_read_keys"],
+                        "later_states": later_states,
+                        "status_guard_destroyed_later": any(not x["actor_live"] for x in later_states),
+                        "word_destroyed_later": any(not x["word_preserved"] for x in later_states),
+                    })
                 event_rows.append({
                     "archive": archive_name, "event": ev_name, "token": tok,
+                    "old_capability_preservation_profiles": old_cap_profiles,
                     "archive_call_count": len(calls),
                     "steps": steps,
                     "transition_notes": transition_notes,
@@ -7071,9 +7109,10 @@ def main():
             "events_with_existing_word_activation_enabling_step0_to_1": sum(1 for e in event_rows if e["transition_notes"][0]["existing_word_activation_enabling_participants"]),
             "events_with_new_word_formation_step0_to_1": sum(1 for e in event_rows if e["transition_notes"][0]["new_word_content_formation_participants"]),
             "events_with_step1_preserved_step0_cap": sum(1 for e in event_rows if e["transition_notes"][0]["preserved_participants"] > 0),
-            "events_with_durable_step0_cap_through_step2": sum(1 for e in event_rows if e["durable_step0_caps_preserved_through_step2"]),
+            "events_with_step0_cap_participating_through_step1_and_step2": sum(1 for e in event_rows if e["durable_step0_caps_preserved_through_step2"]),
             "events_with_step2_changed_material": sum(1 for e in event_rows if e["step2_changed_material_writes"]),
-            "events_property_beyond_step1_with_durable_preservation": sum(1 for e in event_rows if e["property_durable_preserved_org_plus_further_step2_production"]),
+            "events_property_step0_cap_consecutive_participation_step2_plus_step2_changed": sum(1 for e in event_rows if e["property_durable_preserved_org_plus_further_step2_production"]),
+            "events_step3_zero_participants_but_nonzero_derived": sum(1 for e in event_rows if len(e["steps"][3]["participants"]) == 0 and len(e["steps"][3]["derived_relations"]) > 0),
         }
         return {
             "name": "WHOLE-NET lifecycle study of latent enabling, word formation, transient preservation and durable availability",
@@ -7081,20 +7120,25 @@ def main():
             "counts": summary_counts,
             "events": event_rows,
             "excluded": excluded,
-            "bounded_obstruction": {
-                "statement": "Within the explicit 8-event x 4-step archived continuation domain, no event has a step0 effective capability durably preserved through step2 together with changed material production at step2; all preservation beyond step1 is transient or without further changed material output.",
-                "property_holds_count": summary_counts["events_property_beyond_step1_with_durable_preservation"],
-                "obstruction_holds": summary_counts["events_property_beyond_step1_with_durable_preservation"] == 0,
+            "finite_trace_negative": {
+                "statement": "Within the explicit 8-event x 4-step archived first-seed relation-stage continuation domain, the conjunction of consecutive step0-participation through step2 plus changed material output at step2 has count 0; this is a finite trace negative, not a structural obstruction proof, and preservation conjunct adds no discrimination because all step2 changed material counts are already zero.",
+                "property_holds_count": summary_counts["events_property_step0_cap_consecutive_participation_step2_plus_step2_changed"],
+                "conjunction_count_zero": summary_counts["events_property_step0_cap_consecutive_participation_step2_plus_step2_changed"] == 0,
+                "structural_obstruction_proven": False,
                 "explicit_domain_not_universal": True,
                 "no_forced_child_birth_or_loop": True,
                 "no_new_native_run": True,
+                "token_cost_parameter_not_new_input": True,
+                "first_call_seeds_not_all_archive_snapshots": True,
+                "COM3_excluded_from_this_eight_event_domain": True,
             },
             "classifications": {
                 "latent_guard_enabling_example": "Ming child WRITE12 word0200 preexists but was not derived; allocation/guard release enables it; not new word formation",
                 "existing_word_activation_enabling_example": "continuous pair relations derive at step0 but only become participants at step1 after delta/eligibility change",
                 "actual_word_formation_example": "Ming parent word1110->1210 after WRITE36 field10 change yields HALT",
                 "transient_participation": "Ming old WRITE36 participates at step1 then parent S=3/HALT prevents derive at step2",
-                "durable_functional_availability_absent_in_domain": True,
+                "consecutive_participation_not_equivalent_to_durable_functional_availability": True,
+                "durable_functional_availability_claimed_absent": False,
                 "further_production_absence_reasons": "step2 changed material empty in all 8 events; HALT/stop or same-value clearing",
             },
             "boundaries": [
@@ -7107,6 +7151,155 @@ def main():
     whole_network_lifecycle_result = whole_network_lifecycle_study()
     requirement_witness["whole_network_lifecycle_obstruction"] = whole_network_lifecycle_result
     unified_org_model["whole_network_lifecycle_obstruction"] = whole_network_lifecycle_result
+
+    # --- AUD-827: constructive availability condition and status-guard obstruction.
+    def preservation_availability_condition():
+        lifecycle_by_event = {
+            (e["archive"], e["event"]): e for e in whole_network_lifecycle_result["events"]
+        }
+        event_evaluations = []
+        for e in whole_network_lifecycle_result["events"]:
+            cap_evals = []
+            for p in e.get("old_capability_preservation_profiles", []):
+                eff_keys = {tuple(k) for k in p.get("effective_read_keys", [])}
+                later_changed_targets = {
+                    tuple(cw["field"]) for u in (1, 2, 3)
+                    for cw in e["steps"][u]["changed_material_writes"]}
+                support_renewal_targets = sorted(t for t in later_changed_targets if t in eff_keys)
+                seq = [(u, any(x["step"] == u and x["participant"] for x in p["later_states"]))
+                       for u in (1, 2, 3)]
+                intermittent = any(not seq[i][1] and any(seq[j][1] for j in range(i + 1, len(seq)))
+                                   for i in range(len(seq)))
+                cap_evals.append({
+                    "actor": p["actor"], "address": p["address"], "kind": p["kind"],
+                    "word": p["word"], "functional_map_key": p["functional_map_key"],
+                    "word_preserved_later": not p["word_destroyed_later"],
+                    "status_guard_destroyed_later": p["status_guard_destroyed_later"],
+                    "later_states": p["later_states"],
+                    "later_changed_material_targets": [list(t) for t in sorted(later_changed_targets)],
+                    "support_renewal_targets_in_trace": [list(t) for t in support_renewal_targets],
+                    "participant_sequence_steps1_2_3": [x[1] for x in seq],
+                    "intermittent_reactivation_in_trace": intermittent,
+                    "latent_live_word_steps": [x["step"] for x in p["later_states"]
+                                               if x["latent_live_word_available"]],
+                    "live_word_available_some_step": any(x["latent_live_word_available"]
+                                                         for x in p["later_states"]),
+                })
+            event_evaluations.append({
+                "archive": e["archive"], "event": e["event"], "token": e["token"],
+                "capabilities": cap_evals,
+                "step_changed_material_sequence": [
+                    [w["field"] for w in e["steps"][u]["changed_material_writes"]]
+                    for u in (0, 1, 2, 3)],
+            })
+
+        def get_event(archive, name):
+            return next(x for x in event_evaluations if x["archive"] == archive and x["event"] == name)
+
+        fixed_rule = get_event("fixed8", "S_uh2_rule_chain")
+        cont_cond = get_event("continuous8", "S_endogenous_cond_chain")
+        ming = get_event("widechar6", "S_wide_unicode_ming")
+        ascii_ev = get_event("widechar6", "S_wide_ascii_A")
+        absent = get_event("widechar6", "S_wide_absent_control")
+
+        # Reuse existing COM-3 reported stages 1..3 (no new recurrence extension)
+        com3_stages = content_control_provenance_cycle_result["stages"][:3]
+        com3_old = []
+        for old_actor in (1, 2):
+            recs = []
+            for st in com3_stages:
+                r = next((x for x in st["old_producers"] if x["actor"] == old_actor), None)
+                recs.append({
+                    "step": st["step"], "word": r["word"] if r else None,
+                    "effective_reads_keys": r["effective_reads_keys"] if r else None,
+                    "eligible": r["eligible"] if r else None,
+                    "actual_participant": r["actual_participant"] if r else None,
+                    "delta_keys": st["delta_keys"], "changed_writes": st["changed_writes"],
+                })
+            old_eff = {tuple(k) for k in recs[0]["effective_reads_keys"]} if recs[0]["effective_reads_keys"] else set()
+            vis = [recs[0]["actual_participant"], recs[1]["actual_participant"], recs[2]["actual_participant"]]
+            changed_step2 = [tuple(cw["field"]) for cw in com3_stages[1]["changed_writes"]
+                             if M <= int(cw["field"][1]) < BORN]
+            com3_old.append({
+                "actor": old_actor,
+                "word_preserved_steps1_2_3": all(r["word"] == [0, 2, 0, 2] for r in recs),
+                "effective_read_keys": sorted([list(k) for k in old_eff]),
+                "participant_sequence_steps1_2_3": vis,
+                "inactive_step2_then_active_step3": bool(vis[0] and not vis[1] and vis[2]),
+                "step2_changed_material_targets": [list(t) for t in changed_step2],
+                "support_renewal_targets_in_step2_write": [list(t) for t in changed_step2 if t in old_eff],
+                "reported_step3_delta_keys": com3_stages[2]["delta_keys"],
+                "reported_step3_eligible": recs[2]["eligible"],
+            })
+        com3_positive = bool(
+            all(x["word_preserved_steps1_2_3"] and x["inactive_step2_then_active_step3"]
+                and x["support_renewal_targets_in_step2_write"]
+                and x["reported_step3_eligible"] for x in com3_old))
+
+        # specific obstruction classification for Ming old WRITE36 profile
+        ming_old_wr36 = next((c for c in ming["capabilities"]
+                              if c["actor"] == 0 and c["address"] == 36 and c["kind"] == "WRITE"), None)
+        ming_obstruction = bool(
+            ming_old_wr36 and ming_old_wr36["word_preserved_later"]
+            and ming_old_wr36["status_guard_destroyed_later"]
+            and any(not x["actor_live"] for x in ming_old_wr36["later_states"]))
+        fixed_rule_constructive_step1 = any(
+            c["actor"] in (1, 2) and c["word_preserved_later"]
+            and any(x["step"] == 1 and x["participant"] for x in c["later_states"])
+            for c in fixed_rule["capabilities"])
+        cont_constructive = any(
+            c["word_preserved_later"] and any(x["participant"] for x in c["later_states"])
+            for c in cont_cond["capabilities"])
+        condition = {
+            "name": "PAC-1 preservation-availability / further-formation condition",
+            "definitions": {
+                "old_capability_O": "content-derived functional map (actor,address,kind,word,writes) participating in an earlier state",
+                "live_word_availability": "word at O locus unchanged AND actor status S=2 so frozen derive guard not-live cannot reject; not equivalent to participation in every step",
+                "support_renewal": "there exists a later committed changed-material write target k intersect Eff(O), creating/holding delta that makes O eligible; O may be inactive in intermediate steps",
+                "further_productive_formation": "a distinct content-derived relation N commits a realized changed material output while preserving O's live word or allowing its later restoration",
+                "intermittent_allowed": "O may be inactive in intermediate steps and some steps need not change scalar output",
+            },
+            "constructive_sufficient_condition": "If (i) O word content is preserved and actor status remains S=2 (guard not permanently disabled), (ii) some later distinct relation N commits a realized changed material target (further productive formation), and (iii) either O participates at that step or a later delta/write in Eff(O) renews support, then preservation availability and further productive formation coexist; uninterrupted participation and scalar change every step are NOT required.",
+            "status_guard_obstruction": "If a committed write sets the actor status S=3 (HALT when child s<2) and no reachable relation restores S=2, frozen derive guard get(j,S)!=2 rejects every relation of that actor even if its material word is preserved; word preservation alone is insufficient. Within the recorded relation-stage trace no revival occurs; this is a status-guard obstruction, not general impossibility outside the lifecycle domain.",
+            "support_latency_distinction": "If word and S=2 remain but no delta intersects Eff(O), O is latent available but inactive; this is not structural obstruction because a later changed write targeting Eff(O) can renew support (as COM-3 field9 write does).",
+            "proof_sketch": "Frozen derive is deterministic on the unchanged 4-trit word and live status; once status/word are preserved, eligibility reduces to Eff(O) intersect Delta. Clearing removes old delta from reads of committed relations, but a later write to a key in Eff(O) makes that key differ from aligned history again (new delta), re-enabling O. Minimal guard check for non-live status gives S!=2 rejection independent of delta/word.",
+        }
+        return {
+            "condition": condition,
+            "evaluations": {
+                "archived_events": event_evaluations,
+                "fixed8_rule_step1_constructive": fixed_rule_constructive_step1,
+                "fixed8_rule_latent_step2_without_trace_support_renewal": bool(
+                    fixed_rule_constructive_step1
+                    and all(c["word_preserved_later"]
+                            and not c["status_guard_destroyed_later"]
+                            and not c["support_renewal_targets_in_trace"]
+                            for c in fixed_rule["capabilities"])),
+                "continuous_cond_constructive": cont_constructive,
+                "ming_status_guard_obstruction": ming_obstruction,
+                "ming_old_wr36_profile": ming_old_wr36,
+                "ascii_no_old_productive_capability": len(ascii_ev["capabilities"]) == 0
+                    or all(not c.get("later_changed_material_targets") for c in ascii_ev["capabilities"]),
+                "absent_no_capability": len(absent["capabilities"]) == 0,
+                "COM3_intermittent_constructive_reuse": com3_positive,
+                "COM3_old_profiles": com3_old,
+                "COM3_note": "reuses reported COM-3 steps 1..3; no new cycle extension",
+                "wide_input_latent_enabling_and_obstruction": {
+                    "latent_guard_enabled_new": "wide Ming child WRITE12 word0200 preexists; allocation/guard release enables it (new formation via latent word, not new word content)",
+                    "status_guard_obstructed_old": ming_obstruction,
+                },
+            },
+            "boundaries": [
+                "condition verified on existing archived lifecycles and reported COM-3 steps; no new native/seed loop extension",
+                "guard obstruction uses frozen derive not-live/child guards; external physical reset or new relation writing S=2 not included; finite-domain scope",
+                "no claim full general functional equivalence; live-word map preservation is functional map availability, not snapshot identity",
+                "no forced child birth, no mandatory loop, no scalar change requirement, no common Phi/9b/10 proof",
+            ],
+        }
+
+    preservation_availability_condition_result = preservation_availability_condition()
+    requirement_witness["preservation_availability_condition"] = preservation_availability_condition_result
+    unified_org_model["preservation_availability_condition"] = preservation_availability_condition_result
     unified_org_model["finite_domain_combination_obstruction"] = finite_domain_obstruction
     unified_org_model["explicit_combination_law_reuse"] = explicit_combination_law
     unified_org_model["requirement_discriminating_witness_and_obstruction"] = requirement_witness
@@ -7131,7 +7324,7 @@ def main():
     }
 
     result = {
-        "schema": "u1r-uh2-existing-product-enabling-analysis-v33-aud817-822",
+        "schema": "u1r-uh2-existing-product-enabling-analysis-v34-aud823-828",
         "zero_machine_transitions": True,
         "sources": {k: {"path": v, "sha256": sha(ROOT / v)} for k, v in FILES.items()},
         "implementation_module_sources": implementation_module_sources,
@@ -7305,8 +7498,10 @@ def main():
             content_capability_widening_result["discriminating_result"]["absent_control_no_capability"]
             and content_capability_widening_result["discriminating_result"]["ascii_A_no_distinct_new_productive_capability"]),
         "capability_widening_ming_predicate_corrected_still_holds": content_capability_widening_result["discriminating_result"]["unicode_ming_holds_preserve_and_extend"],
-        "whole_network_lifecycle_bounded_obstruction": whole_network_lifecycle_result["bounded_obstruction"]["obstruction_holds"],
+        "whole_network_lifecycle_finite_trace_conjunction_zero": whole_network_lifecycle_result["finite_trace_negative"]["conjunction_count_zero"],
         "whole_network_lifecycle_events_analyzed_8": whole_network_lifecycle_result["counts"]["events_analyzed"] == 8,
+        "PAC1_constructive_condition_holds_in_evidence": preservation_availability_condition_result["evaluations"]["fixed8_rule_step1_constructive"] and preservation_availability_condition_result["evaluations"]["continuous_cond_constructive"] and preservation_availability_condition_result["evaluations"]["COM3_intermittent_constructive_reuse"],
+        "PAC1_status_guard_obstruction_ming": preservation_availability_condition_result["evaluations"]["ming_status_guard_obstruction"],
         "organization_predicate_separation": {
             k: organization_dependency["predicate_separation"][k]
             for k in ("fixed_NEW_reader_relation_requires_D9_or_D12_for_activation",

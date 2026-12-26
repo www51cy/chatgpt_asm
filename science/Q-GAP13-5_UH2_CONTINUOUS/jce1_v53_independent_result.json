@@ -1,0 +1,2375 @@
+{
+  "audited_commit": "40709cbea878363aa07eead631358658735404bb",
+  "baseline_stages": 20,
+  "cpx_six_stage_checks": {
+    "single_stage0": {
+      "all_rows_history_cost_changed_equal": true,
+      "suppressed": [
+        0
+      ]
+    },
+    "single_stage1": {
+      "all_rows_history_cost_changed_equal": true,
+      "suppressed": [
+        1
+      ]
+    },
+    "single_stage2": {
+      "all_rows_history_cost_changed_equal": true,
+      "suppressed": [
+        2
+      ]
+    },
+    "sustained_all_eligible_stages0_to5": {
+      "all_rows_history_cost_changed_equal": true,
+      "suppressed": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  "dependencies_matched": 16,
+  "evidence_sha256": "6ebc50004a00f93485e93147e19bfbcde0a05b0aece37004bfba7ac466237e0b",
+  "forbidden_machine_entry_calls": 0,
+  "per_map_interventions": 19,
+  "results": [
+    {
+      "all_old_later_single_stage_effects": [
+        {
+          "cost_delta": 0,
+          "history_diff": [],
+          "row_diff": [],
+          "stage": 1
+        }
+      ],
+      "all_old_later_sustained_detailed": [
+        {
+          "history": [],
+          "rows": []
+        },
+        {
+          "history": [],
+          "rows": []
+        },
+        {
+          "history": [],
+          "rows": []
+        },
+        {
+          "history": [],
+          "rows": []
+        }
+      ],
+      "all_old_later_sustained_effects": [
+        {
+          "history_diff": [],
+          "row_diff": [],
+          "stage": 0
+        },
+        {
+          "history_diff": [],
+          "row_diff": [],
+          "stage": 1
+        },
+        {
+          "history_diff": [],
+          "row_diff": [],
+          "stage": 2
+        },
+        {
+          "history_diff": [],
+          "row_diff": [],
+          "stage": 3
+        }
+      ],
+      "all_old_sustained_differences": [
+        {
+          "history": [],
+          "rows": [
+            [
+              0,
+              9,
+              0,
+              2
+            ],
+            [
+              0,
+              12,
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "history": [
+            [
+              0,
+              9,
+              0,
+              2
+            ],
+            [
+              0,
+              12,
+              1,
+              0
+            ]
+          ],
+          "rows": [
+            [
+              0,
+              9,
+              0,
+              2
+            ],
+            [
+              0,
+              12,
+              1,
+              0
+            ],
+            [
+              0,
+              15,
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "history": [
+            [
+              0,
+              9,
+              0,
+              2
+            ],
+            [
+              0,
+              12,
+              1,
+              0
+            ],
+            [
+              0,
+              15,
+              2,
+              0
+            ]
+          ],
+          "rows": [
+            [
+              0,
+              9,
+              0,
+              2
+            ],
+            [
+              0,
+              12,
+              1,
+              0
+            ],
+            [
+              0,
+              15,
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "history": [
+            [
+              0,
+              9,
+              0,
+              2
+            ],
+            [
+              0,
+              12,
+              1,
+              0
+            ],
+            [
+              0,
+              15,
+              2,
+              0
+            ]
+          ],
+          "rows": [
+            [
+              0,
+              9,
+              0,
+              2
+            ],
+            [
+              0,
+              12,
+              1,
+              0
+            ],
+            [
+              0,
+              15,
+              2,
+              0
+            ]
+          ]
+        }
+      ],
+      "joint_old_keys": [
+        "121a2a755d1a0b76f41b98611992eb9f1e7e6dab8950150f468b63bff90c8ed1",
+        "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c"
+      ],
+      "joint_old_later_actually_causal": [],
+      "joint_reproduced": true,
+      "maps": {
+        "121a2a755d1a0b76f41b98611992eb9f1e7e6dab8950150f468b63bff90c8ed1": {
+          "baseline_available": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "baseline_eligible": [
+            0,
+            1
+          ],
+          "baseline_participating": [
+            0,
+            1
+          ],
+          "consumer_eff_overlap": true,
+          "first_diff": 0,
+          "group": "old",
+          "later_single_causal_effect": false,
+          "map": [
+            2,
+            48,
+            "WRITE",
+            [
+              0,
+              2,
+              0,
+              2
+            ],
+            [
+              [
+                [
+                  0,
+                  12
+                ],
+                1
+              ]
+            ]
+          ],
+          "single_stage_causal_effects": [
+            {
+              "cost_delta": 0,
+              "history_diff": [],
+              "row_diff": [
+                [
+                  0,
+                  12
+                ]
+              ],
+              "stage": 0
+            },
+            {
+              "cost_delta": 0,
+              "history_diff": [],
+              "row_diff": [],
+              "stage": 1
+            }
+          ],
+          "suppressed": [
+            0,
+            1
+          ],
+          "sustained_state_diff_counts": [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        },
+        "57da9c0fd0540ef3afd7ce021ad2f34b6b30cf4acdd84024367119641761793e": {
+          "baseline_available": [
+            1,
+            2,
+            3
+          ],
+          "baseline_eligible": [
+            1,
+            2
+          ],
+          "baseline_participating": [
+            1,
+            2
+          ],
+          "consumer_eff_overlap": true,
+          "first_diff": 1,
+          "group": "new",
+          "later_single_causal_effect": true,
+          "map": [
+            0,
+            0,
+            "WRITE",
+            [
+              0,
+              2,
+              0,
+              1
+            ],
+            [
+              [
+                [
+                  0,
+                  15
+                ],
+                2
+              ]
+            ]
+          ],
+          "single_stage_causal_effects": [
+            {
+              "cost_delta": 0,
+              "history_diff": [],
+              "row_diff": [
+                [
+                  0,
+                  15
+                ]
+              ],
+              "stage": 1
+            },
+            {
+              "cost_delta": 0,
+              "history_diff": [
+                [
+                  0,
+                  15
+                ]
+              ],
+              "row_diff": [],
+              "stage": 2
+            }
+          ],
+          "suppressed": [
+            1
+          ],
+          "sustained_state_diff_counts": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c": {
+          "baseline_available": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "baseline_eligible": [
+            0,
+            1
+          ],
+          "baseline_participating": [
+            0,
+            1
+          ],
+          "consumer_eff_overlap": true,
+          "first_diff": 0,
+          "group": "old",
+          "later_single_causal_effect": false,
+          "map": [
+            1,
+            48,
+            "WRITE",
+            [
+              0,
+              2,
+              0,
+              2
+            ],
+            [
+              [
+                [
+                  0,
+                  9
+                ],
+                0
+              ]
+            ]
+          ],
+          "single_stage_causal_effects": [
+            {
+              "cost_delta": 0,
+              "history_diff": [],
+              "row_diff": [
+                [
+                  0,
+                  9
+                ]
+              ],
+              "stage": 0
+            },
+            {
+              "cost_delta": 0,
+              "history_diff": [],
+              "row_diff": [],
+              "stage": 1
+            }
+          ],
+          "suppressed": [
+            0,
+            1
+          ],
+          "sustained_state_diff_counts": [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        }
+      },
+      "new_actual_keys": [
+        "57da9c0fd0540ef3afd7ce021ad2f34b6b30cf4acdd84024367119641761793e"
+      ],
+      "state": "fixed8_archived_call0"
+    },
+    {
+      "all_old_later_single_stage_effects": [
+        {
+          "cost_delta": 0,
+          "history_diff": [],
+          "row_diff": [],
+          "stage": 1
+        },
+        {
+          "cost_delta": 0,
+          "history_diff": [],
+          "row_diff": [],
+          "stage": 2
+        }
+      ],
+      "all_old_later_sustained_detailed": [
+        {
+          "history": [],
+          "rows": []
+        },
+        {
+          "history": [],
+          "rows": []
+        },
+        {
+          "history": [],
+          "rows": []
+        },
+        {
+          "history": [],
+          "rows": []
+        }
+      ],
+      "all_old_later_sustained_effects": [
+        {
+          "history_diff": [],
+          "row_diff": [],
+          "stage": 0
+        },
+        {
+          "history_diff": [],
+          "row_diff": [],
+          "stage": 1
+        },
+        {
+          "history_diff": [],
+          "row_diff": [],
+          "stage": 2
+        },
+        {
+          "history_diff": [],
+          "row_diff": [],
+          "stage": 3
+        }
+      ],
+      "all_old_sustained_differences": [
+        {
+          "history": [],
+          "rows": [
+            [
+              0,
+              11,
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "history": [
+            [
+              0,
+              11,
+              2,
+              0
+            ]
+          ],
+          "rows": [
+            [
+              0,
+              11,
+              2,
+              0
+            ],
+            [
+              0,
+              12,
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "history": [
+            [
+              0,
+              11,
+              2,
+              0
+            ],
+            [
+              0,
+              12,
+              2,
+              0
+            ]
+          ],
+          "rows": [
+            [
+              0,
+              11,
+              2,
+              0
+            ],
+            [
+              0,
+              12,
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "history": [
+            [
+              0,
+              11,
+              2,
+              0
+            ],
+            [
+              0,
+              12,
+              2,
+              0
+            ]
+          ],
+          "rows": [
+            [
+              0,
+              11,
+              2,
+              0
+            ],
+            [
+              0,
+              12,
+              2,
+              0
+            ]
+          ]
+        }
+      ],
+      "joint_old_keys": [
+        "9c7f17b3597c718afd7fc1ea23bce570dd533d9157b7958b148105ce3aab7926"
+      ],
+      "joint_old_later_actually_causal": [],
+      "joint_reproduced": true,
+      "maps": {
+        "2e7e9bd59d76c87ef5e412c43cdea7f83f7b45c4b4ae12db75c6e37757af7ed6": {
+          "baseline_available": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "baseline_eligible": [
+            1,
+            2
+          ],
+          "baseline_participating": [
+            1,
+            2
+          ],
+          "consumer_eff_overlap": false,
+          "first_diff": null,
+          "group": "new",
+          "later_single_causal_effect": false,
+          "map": [
+            0,
+            48,
+            "WRITE",
+            [
+              0,
+              2,
+              0,
+              1
+            ],
+            [
+              [
+                [
+                  0,
+                  12
+                ],
+                1
+              ]
+            ]
+          ],
+          "single_stage_causal_effects": [
+            {
+              "cost_delta": -8,
+              "history_diff": [],
+              "row_diff": [],
+              "stage": 1
+            },
+            {
+              "cost_delta": -8,
+              "history_diff": [],
+              "row_diff": [],
+              "stage": 2
+            }
+          ],
+          "suppressed": [
+            1,
+            2
+          ],
+          "sustained_state_diff_counts": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "9c7f17b3597c718afd7fc1ea23bce570dd533d9157b7958b148105ce3aab7926": {
+          "baseline_available": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "baseline_eligible": [
+            0,
+            1,
+            2
+          ],
+          "baseline_participating": [
+            0,
+            1,
+            2
+          ],
+          "consumer_eff_overlap": true,
+          "first_diff": 0,
+          "group": "old",
+          "later_single_causal_effect": false,
+          "map": [
+            2,
+            48,
+            "WRITE",
+            [
+              0,
+              2,
+              0,
+              2
+            ],
+            [
+              [
+                [
+                  0,
+                  11
+                ],
+                2
+              ]
+            ]
+          ],
+          "single_stage_causal_effects": [
+            {
+              "cost_delta": 0,
+              "history_diff": [],
+              "row_diff": [
+                [
+                  0,
+                  11
+                ]
+              ],
+              "stage": 0
+            },
+            {
+              "cost_delta": 0,
+              "history_diff": [],
+              "row_diff": [],
+              "stage": 1
+            },
+            {
+              "cost_delta": 0,
+              "history_diff": [],
+              "row_diff": [],
+              "stage": 2
+            }
+          ],
+          "suppressed": [
+            0
+          ],
+          "sustained_state_diff_counts": [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        },
+        "cb55e375a970dd7f2ee22f041e508a17ae17a293006fc2740faa327b92b5f8ef": {
+          "baseline_available": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "baseline_eligible": [
+            1,
+            2
+          ],
+          "baseline_participating": [
+            1,
+            2
+          ],
+          "consumer_eff_overlap": true,
+          "first_diff": 1,
+          "group": "new",
+          "later_single_causal_effect": true,
+          "map": [
+            1,
+            48,
+            "WRITE",
+            [
+              0,
+              2,
+              0,
+              2
+            ],
+            [
+              [
+                [
+                  0,
+                  12
+                ],
+                2
+              ]
+            ]
+          ],
+          "single_stage_causal_effects": [
+            {
+              "cost_delta": -8,
+              "history_diff": [],
+              "row_diff": [
+                [
+                  0,
+                  12
+                ]
+              ],
+              "stage": 1
+            },
+            {
+              "cost_delta": -8,
+              "history_diff": [],
+              "row_diff": [
+                [
+                  0,
+                  12
+                ]
+              ],
+              "stage": 2
+            }
+          ],
+          "suppressed": [
+            1,
+            2
+          ],
+          "sustained_state_diff_counts": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      },
+      "new_actual_keys": [
+        "cb55e375a970dd7f2ee22f041e508a17ae17a293006fc2740faa327b92b5f8ef"
+      ],
+      "state": "continuous_archived_call0"
+    },
+    {
+      "all_old_later_single_stage_effects": [
+        {
+          "cost_delta": 0,
+          "history_diff": [],
+          "row_diff": [],
+          "stage": 1
+        }
+      ],
+      "all_old_later_sustained_detailed": [
+        {
+          "history": [],
+          "rows": []
+        },
+        {
+          "history": [],
+          "rows": []
+        },
+        {
+          "history": [],
+          "rows": []
+        },
+        {
+          "history": [],
+          "rows": []
+        }
+      ],
+      "all_old_later_sustained_effects": [
+        {
+          "history_diff": [],
+          "row_diff": [],
+          "stage": 0
+        },
+        {
+          "history_diff": [],
+          "row_diff": [],
+          "stage": 1
+        },
+        {
+          "history_diff": [],
+          "row_diff": [],
+          "stage": 2
+        },
+        {
+          "history_diff": [],
+          "row_diff": [],
+          "stage": 3
+        }
+      ],
+      "all_old_sustained_differences": [
+        {
+          "history": [],
+          "rows": [
+            [
+              0,
+              12,
+              1,
+              2
+            ]
+          ]
+        },
+        {
+          "history": [
+            [
+              0,
+              12,
+              1,
+              2
+            ],
+            [
+              2,
+              15,
+              0,
+              2
+            ]
+          ],
+          "rows": [
+            [
+              0,
+              12,
+              1,
+              2
+            ],
+            [
+              0,
+              15,
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "history": [
+            [
+              0,
+              12,
+              1,
+              2
+            ],
+            [
+              0,
+              15,
+              2,
+              0
+            ],
+            [
+              2,
+              15,
+              0,
+              2
+            ]
+          ],
+          "rows": [
+            [
+              0,
+              12,
+              1,
+              2
+            ],
+            [
+              0,
+              15,
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "history": [
+            [
+              0,
+              12,
+              1,
+              2
+            ],
+            [
+              0,
+              15,
+              2,
+              0
+            ],
+            [
+              2,
+              15,
+              0,
+              2
+            ]
+          ],
+          "rows": [
+            [
+              0,
+              12,
+              1,
+              2
+            ],
+            [
+              0,
+              15,
+              2,
+              0
+            ]
+          ]
+        }
+      ],
+      "joint_old_keys": [
+        "121a2a755d1a0b76f41b98611992eb9f1e7e6dab8950150f468b63bff90c8ed1"
+      ],
+      "joint_old_later_actually_causal": [],
+      "joint_reproduced": true,
+      "maps": {
+        "121a2a755d1a0b76f41b98611992eb9f1e7e6dab8950150f468b63bff90c8ed1": {
+          "baseline_available": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "baseline_eligible": [
+            0,
+            1
+          ],
+          "baseline_participating": [
+            0,
+            1
+          ],
+          "consumer_eff_overlap": true,
+          "first_diff": 0,
+          "group": "old",
+          "later_single_causal_effect": false,
+          "map": [
+            2,
+            48,
+            "WRITE",
+            [
+              0,
+              2,
+              0,
+              2
+            ],
+            [
+              [
+                [
+                  0,
+                  12
+                ],
+                1
+              ]
+            ]
+          ],
+          "single_stage_causal_effects": [
+            {
+              "cost_delta": 0,
+              "history_diff": [],
+              "row_diff": [
+                [
+                  0,
+                  12
+                ]
+              ],
+              "stage": 0
+            },
+            {
+              "cost_delta": 0,
+              "history_diff": [],
+              "row_diff": [],
+              "stage": 1
+            }
+          ],
+          "suppressed": [
+            0
+          ],
+          "sustained_state_diff_counts": [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        },
+        "57da9c0fd0540ef3afd7ce021ad2f34b6b30cf4acdd84024367119641761793e": {
+          "baseline_available": [
+            1,
+            2,
+            3
+          ],
+          "baseline_eligible": [
+            1,
+            2
+          ],
+          "baseline_participating": [
+            1,
+            2
+          ],
+          "consumer_eff_overlap": true,
+          "first_diff": 1,
+          "group": "new",
+          "later_single_causal_effect": true,
+          "map": [
+            0,
+            0,
+            "WRITE",
+            [
+              0,
+              2,
+              0,
+              1
+            ],
+            [
+              [
+                [
+                  0,
+                  15
+                ],
+                2
+              ]
+            ]
+          ],
+          "single_stage_causal_effects": [
+            {
+              "cost_delta": 0,
+              "history_diff": [],
+              "row_diff": [
+                [
+                  0,
+                  15
+                ]
+              ],
+              "stage": 1
+            },
+            {
+              "cost_delta": 0,
+              "history_diff": [
+                [
+                  0,
+                  15
+                ]
+              ],
+              "row_diff": [],
+              "stage": 2
+            }
+          ],
+          "suppressed": [
+            1
+          ],
+          "sustained_state_diff_counts": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        "c1b66dd7888757c06b740528ccd9df2c9ea4bc1b537064b291f4c3b34eaaf364": {
+          "baseline_available": [
+            0
+          ],
+          "baseline_eligible": [
+            0
+          ],
+          "baseline_participating": [
+            0
+          ],
+          "consumer_eff_overlap": false,
+          "first_diff": 0,
+          "group": "new",
+          "later_single_causal_effect": false,
+          "map": [
+            0,
+            0,
+            "WRITE",
+            [
+              0,
+              2,
+              0,
+              2
+            ],
+            [
+              [
+                [
+                  2,
+                  15
+                ],
+                2
+              ]
+            ]
+          ],
+          "single_stage_causal_effects": [
+            {
+              "cost_delta": 0,
+              "history_diff": [],
+              "row_diff": [
+                [
+                  2,
+                  15
+                ]
+              ],
+              "stage": 0
+            }
+          ],
+          "suppressed": [
+            0
+          ],
+          "sustained_state_diff_counts": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c": {
+          "baseline_available": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "baseline_eligible": [
+            0,
+            1
+          ],
+          "baseline_participating": [
+            0,
+            1
+          ],
+          "consumer_eff_overlap": false,
+          "first_diff": null,
+          "group": "old",
+          "later_single_causal_effect": false,
+          "map": [
+            1,
+            48,
+            "WRITE",
+            [
+              0,
+              2,
+              0,
+              2
+            ],
+            [
+              [
+                [
+                  0,
+                  9
+                ],
+                0
+              ]
+            ]
+          ],
+          "single_stage_causal_effects": [
+            {
+              "cost_delta": 0,
+              "history_diff": [],
+              "row_diff": [],
+              "stage": 0
+            },
+            {
+              "cost_delta": 0,
+              "history_diff": [],
+              "row_diff": [],
+              "stage": 1
+            }
+          ],
+          "suppressed": [
+            0,
+            1
+          ],
+          "sustained_state_diff_counts": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "new_actual_keys": [
+        "57da9c0fd0540ef3afd7ce021ad2f34b6b30cf4acdd84024367119641761793e",
+        "c1b66dd7888757c06b740528ccd9df2c9ea4bc1b537064b291f4c3b34eaaf364"
+      ],
+      "state": "BASE2_constructed"
+    },
+    {
+      "all_old_later_single_stage_effects": [
+        {
+          "cost_delta": 0,
+          "history_diff": [
+            [
+              0,
+              10
+            ]
+          ],
+          "row_diff": [],
+          "stage": 1
+        }
+      ],
+      "all_old_later_sustained_detailed": [
+        {
+          "history": [],
+          "rows": []
+        },
+        {
+          "history": [
+            [
+              0,
+              10,
+              0,
+              2
+            ]
+          ],
+          "rows": []
+        },
+        {
+          "history": [
+            [
+              0,
+              10,
+              0,
+              2
+            ]
+          ],
+          "rows": []
+        },
+        {
+          "history": [
+            [
+              0,
+              10,
+              0,
+              2
+            ]
+          ],
+          "rows": []
+        }
+      ],
+      "all_old_later_sustained_effects": [
+        {
+          "history_diff": [],
+          "row_diff": [],
+          "stage": 0
+        },
+        {
+          "history_diff": [
+            [
+              0,
+              10
+            ]
+          ],
+          "row_diff": [],
+          "stage": 1
+        },
+        {
+          "history_diff": [
+            [
+              0,
+              10
+            ]
+          ],
+          "row_diff": [],
+          "stage": 2
+        },
+        {
+          "history_diff": [
+            [
+              0,
+              10
+            ]
+          ],
+          "row_diff": [],
+          "stage": 3
+        }
+      ],
+      "all_old_sustained_differences": [
+        {
+          "history": [],
+          "rows": []
+        },
+        {
+          "history": [
+            [
+              0,
+              10,
+              0,
+              2
+            ]
+          ],
+          "rows": []
+        },
+        {
+          "history": [
+            [
+              0,
+              10,
+              0,
+              2
+            ]
+          ],
+          "rows": []
+        },
+        {
+          "history": [
+            [
+              0,
+              10,
+              0,
+              2
+            ]
+          ],
+          "rows": []
+        }
+      ],
+      "joint_old_keys": [],
+      "joint_old_later_actually_causal": [],
+      "joint_reproduced": false,
+      "maps": {
+        "121a2a755d1a0b76f41b98611992eb9f1e7e6dab8950150f468b63bff90c8ed1": {
+          "baseline_available": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "baseline_eligible": [
+            0,
+            1
+          ],
+          "baseline_participating": [
+            0,
+            1
+          ],
+          "consumer_eff_overlap": false,
+          "first_diff": null,
+          "group": "old",
+          "later_single_causal_effect": false,
+          "map": [
+            2,
+            48,
+            "WRITE",
+            [
+              0,
+              2,
+              0,
+              2
+            ],
+            [
+              [
+                [
+                  0,
+                  12
+                ],
+                1
+              ]
+            ]
+          ],
+          "single_stage_causal_effects": [
+            {
+              "cost_delta": 0,
+              "history_diff": [],
+              "row_diff": [],
+              "stage": 0
+            },
+            {
+              "cost_delta": 0,
+              "history_diff": [],
+              "row_diff": [],
+              "stage": 1
+            }
+          ],
+          "suppressed": [
+            0,
+            1
+          ],
+          "sustained_state_diff_counts": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "69278f1914af3b46f0dbc3bb86e110ec391fa21b6c3bdd6f74336facdac86f5b": {
+          "baseline_available": [
+            0
+          ],
+          "baseline_eligible": [
+            0
+          ],
+          "baseline_participating": [
+            0
+          ],
+          "consumer_eff_overlap": true,
+          "first_diff": 0,
+          "group": "new",
+          "later_single_causal_effect": false,
+          "map": [
+            0,
+            0,
+            "WRITE",
+            [
+              0,
+              2,
+              0,
+              1
+            ],
+            [
+              [
+                [
+                  0,
+                  10
+                ],
+                0
+              ]
+            ]
+          ],
+          "single_stage_causal_effects": [
+            {
+              "cost_delta": 0,
+              "history_diff": [],
+              "row_diff": [
+                [
+                  0,
+                  10
+                ]
+              ],
+              "stage": 0
+            }
+          ],
+          "suppressed": [
+            0
+          ],
+          "sustained_state_diff_counts": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c": {
+          "baseline_available": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "baseline_eligible": [
+            0,
+            1
+          ],
+          "baseline_participating": [
+            0,
+            1
+          ],
+          "consumer_eff_overlap": false,
+          "first_diff": null,
+          "group": "old",
+          "later_single_causal_effect": false,
+          "map": [
+            1,
+            48,
+            "WRITE",
+            [
+              0,
+              2,
+              0,
+              2
+            ],
+            [
+              [
+                [
+                  0,
+                  9
+                ],
+                0
+              ]
+            ]
+          ],
+          "single_stage_causal_effects": [
+            {
+              "cost_delta": 0,
+              "history_diff": [],
+              "row_diff": [],
+              "stage": 0
+            },
+            {
+              "cost_delta": 0,
+              "history_diff": [],
+              "row_diff": [],
+              "stage": 1
+            }
+          ],
+          "suppressed": [
+            0,
+            1
+          ],
+          "sustained_state_diff_counts": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "new_actual_keys": [
+        "69278f1914af3b46f0dbc3bb86e110ec391fa21b6c3bdd6f74336facdac86f5b"
+      ],
+      "state": "CONS1_constructed"
+    },
+    {
+      "all_old_later_single_stage_effects": [
+        {
+          "cost_delta": 0,
+          "history_diff": [],
+          "row_diff": [],
+          "stage": 1
+        },
+        {
+          "cost_delta": 0,
+          "history_diff": [],
+          "row_diff": [],
+          "stage": 2
+        },
+        {
+          "cost_delta": 0,
+          "history_diff": [],
+          "row_diff": [],
+          "stage": 3
+        }
+      ],
+      "all_old_later_sustained_detailed": [
+        {
+          "history": [],
+          "rows": []
+        },
+        {
+          "history": [],
+          "rows": []
+        },
+        {
+          "history": [],
+          "rows": []
+        },
+        {
+          "history": [],
+          "rows": []
+        }
+      ],
+      "all_old_later_sustained_effects": [
+        {
+          "history_diff": [],
+          "row_diff": [],
+          "stage": 0
+        },
+        {
+          "history_diff": [],
+          "row_diff": [],
+          "stage": 1
+        },
+        {
+          "history_diff": [],
+          "row_diff": [],
+          "stage": 2
+        },
+        {
+          "history_diff": [],
+          "row_diff": [],
+          "stage": 3
+        }
+      ],
+      "all_old_sustained_differences": [
+        {
+          "history": [],
+          "rows": [
+            [
+              0,
+              12,
+              1,
+              2
+            ]
+          ]
+        },
+        {
+          "history": [
+            [
+              0,
+              12,
+              1,
+              2
+            ]
+          ],
+          "rows": [
+            [
+              0,
+              10,
+              0,
+              2
+            ],
+            [
+              0,
+              12,
+              1,
+              2
+            ]
+          ]
+        },
+        {
+          "history": [
+            [
+              0,
+              10,
+              0,
+              2
+            ],
+            [
+              0,
+              12,
+              1,
+              2
+            ]
+          ],
+          "rows": [
+            [
+              0,
+              10,
+              0,
+              2
+            ]
+          ]
+        },
+        {
+          "history": [
+            [
+              0,
+              10,
+              0,
+              2
+            ]
+          ],
+          "rows": [
+            [
+              0,
+              10,
+              0,
+              2
+            ]
+          ]
+        }
+      ],
+      "joint_old_keys": [],
+      "joint_old_later_actually_causal": [],
+      "joint_reproduced": false,
+      "maps": {
+        "121a2a755d1a0b76f41b98611992eb9f1e7e6dab8950150f468b63bff90c8ed1": {
+          "baseline_available": [
+            0,
+            1
+          ],
+          "baseline_eligible": [
+            0,
+            1
+          ],
+          "baseline_participating": [
+            0,
+            1
+          ],
+          "consumer_eff_overlap": true,
+          "first_diff": 0,
+          "group": "old",
+          "later_single_causal_effect": false,
+          "map": [
+            2,
+            48,
+            "WRITE",
+            [
+              0,
+              2,
+              0,
+              2
+            ],
+            [
+              [
+                [
+                  0,
+                  12
+                ],
+                1
+              ]
+            ]
+          ],
+          "single_stage_causal_effects": [
+            {
+              "cost_delta": 0,
+              "history_diff": [],
+              "row_diff": [
+                [
+                  0,
+                  12
+                ]
+              ],
+              "stage": 0
+            },
+            {
+              "cost_delta": 0,
+              "history_diff": [],
+              "row_diff": [],
+              "stage": 1
+            }
+          ],
+          "suppressed": [
+            0
+          ],
+          "sustained_state_diff_counts": [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        "69278f1914af3b46f0dbc3bb86e110ec391fa21b6c3bdd6f74336facdac86f5b": {
+          "baseline_available": [
+            1
+          ],
+          "baseline_eligible": [
+            1
+          ],
+          "baseline_participating": [
+            1
+          ],
+          "consumer_eff_overlap": true,
+          "first_diff": 1,
+          "group": "new",
+          "later_single_causal_effect": true,
+          "map": [
+            0,
+            0,
+            "WRITE",
+            [
+              0,
+              2,
+              0,
+              1
+            ],
+            [
+              [
+                [
+                  0,
+                  10
+                ],
+                0
+              ]
+            ]
+          ],
+          "single_stage_causal_effects": [
+            {
+              "cost_delta": 0,
+              "history_diff": [],
+              "row_diff": [
+                [
+                  0,
+                  10
+                ]
+              ],
+              "stage": 1
+            }
+          ],
+          "suppressed": [
+            1
+          ],
+          "sustained_state_diff_counts": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        "9cc4bd58eef280a04f77e11e1c080101c3c3c86fca4a22c7ae452c4e3f8dcf79": {
+          "baseline_available": [
+            0
+          ],
+          "baseline_eligible": [
+            0
+          ],
+          "baseline_participating": [
+            0
+          ],
+          "consumer_eff_overlap": true,
+          "first_diff": 0,
+          "group": "new",
+          "later_single_causal_effect": false,
+          "map": [
+            0,
+            0,
+            "WRITE",
+            [
+              0,
+              2,
+              0,
+              2
+            ],
+            [
+              [
+                [
+                  2,
+                  10
+                ],
+                0
+              ]
+            ]
+          ],
+          "single_stage_causal_effects": [
+            {
+              "cost_delta": 0,
+              "history_diff": [],
+              "row_diff": [
+                [
+                  2,
+                  10
+                ]
+              ],
+              "stage": 0
+            }
+          ],
+          "suppressed": [
+            0
+          ],
+          "sustained_state_diff_counts": [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              3
+            ]
+          ]
+        },
+        "b09056a7f825eb53a33253e93d90b30a832ca24140cf7f0872e664da04424c0a": {
+          "baseline_available": [
+            1,
+            2,
+            3
+          ],
+          "baseline_eligible": [
+            1,
+            2
+          ],
+          "baseline_participating": [
+            1,
+            2
+          ],
+          "consumer_eff_overlap": true,
+          "first_diff": 1,
+          "group": "new",
+          "later_single_causal_effect": true,
+          "map": [
+            2,
+            0,
+            "LOAD",
+            [
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              [
+                [
+                  2,
+                  4
+                ],
+                2
+              ]
+            ]
+          ],
+          "single_stage_causal_effects": [
+            {
+              "cost_delta": 0,
+              "history_diff": [
+                [
+                  2,
+                  10
+                ]
+              ],
+              "row_diff": [
+                [
+                  2,
+                  4
+                ]
+              ],
+              "stage": 1
+            },
+            {
+              "cost_delta": 0,
+              "history_diff": [],
+              "row_diff": [],
+              "stage": 2
+            }
+          ],
+          "suppressed": [
+            1,
+            2,
+            3
+          ],
+          "sustained_state_diff_counts": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        },
+        "be6f4ab513afcbe0544fd87ff7216a7e1e1f574591f79ce1977da06770b5c1df": {
+          "baseline_available": [
+            2,
+            3
+          ],
+          "baseline_eligible": [
+            2,
+            3
+          ],
+          "baseline_participating": [
+            2,
+            3
+          ],
+          "consumer_eff_overlap": true,
+          "first_diff": 2,
+          "group": "new",
+          "later_single_causal_effect": true,
+          "map": [
+            2,
+            48,
+            "WRITE",
+            [
+              0,
+              2,
+              0,
+              2
+            ],
+            [
+              [
+                [
+                  0,
+                  12
+                ],
+                2
+              ]
+            ]
+          ],
+          "single_stage_causal_effects": [
+            {
+              "cost_delta": 0,
+              "history_diff": [],
+              "row_diff": [
+                [
+                  0,
+                  12
+                ]
+              ],
+              "stage": 2
+            },
+            {
+              "cost_delta": 0,
+              "history_diff": [],
+              "row_diff": [],
+              "stage": 3
+            }
+          ],
+          "suppressed": [
+            2
+          ],
+          "sustained_state_diff_counts": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c": {
+          "baseline_available": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "baseline_eligible": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "baseline_participating": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "consumer_eff_overlap": false,
+          "first_diff": null,
+          "group": "old",
+          "later_single_causal_effect": false,
+          "map": [
+            1,
+            48,
+            "WRITE",
+            [
+              0,
+              2,
+              0,
+              2
+            ],
+            [
+              [
+                [
+                  0,
+                  9
+                ],
+                0
+              ]
+            ]
+          ],
+          "single_stage_causal_effects": [
+            {
+              "cost_delta": 0,
+              "history_diff": [],
+              "row_diff": [],
+              "stage": 0
+            },
+            {
+              "cost_delta": 0,
+              "history_diff": [],
+              "row_diff": [],
+              "stage": 1
+            },
+            {
+              "cost_delta": 0,
+              "history_diff": [],
+              "row_diff": [],
+              "stage": 2
+            },
+            {
+              "cost_delta": 0,
+              "history_diff": [],
+              "row_diff": [],
+              "stage": 3
+            }
+          ],
+          "suppressed": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "sustained_state_diff_counts": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "new_actual_keys": [
+        "69278f1914af3b46f0dbc3bb86e110ec391fa21b6c3bdd6f74336facdac86f5b",
+        "9cc4bd58eef280a04f77e11e1c080101c3c3c86fca4a22c7ae452c4e3f8dcf79",
+        "b09056a7f825eb53a33253e93d90b30a832ca24140cf7f0872e664da04424c0a",
+        "be6f4ab513afcbe0544fd87ff7216a7e1e1f574591f79ce1977da06770b5c1df"
+      ],
+      "state": "CPX_constructed"
+    }
+  ],
+  "scope": "Pure relation-stage replay, archived initial boundary or constructed rows; not native run, no complete World trajectory. Single-stage interventions hold all earlier state fixed.",
+  "suppression_stages_matched": 76
+}

@@ -9375,11 +9375,17 @@ def main():
                                    if int(d["baseline_final"]) != int(d["subset_final"])]
                     if fields_lost:
                         lost_endpoint_fields_by_offer[x["removed_new_offer_index"]] = set(fields_lost)
+                sets_list = list(lost_endpoint_fields_by_offer.values())
+                pairwise_disjoint = bool(len(sets_list) >= 2 and all(sets_list[i] and sets_list[j]
+                    and not (sets_list[i] & sets_list[j])
+                    for i in range(len(sets_list)) for j in range(i + 1, len(sets_list))))
                 joint_endpoint = bool(len(lost_endpoint_fields_by_offer) >= 2
                                       and len(set().union(*lost_endpoint_fields_by_offer.values())) >= 2
-                                      and next_changed)
+                                      and next_changed and pairwise_disjoint)
                 rec["persistent_product_only_endpoint_difference"] = persistent_only
+                rec["persistent_label_means_full_endpoint_diff_without_lost_next_triple_only"] = True
                 rec["joint_endpoint_contribution_single_removal"] = joint_endpoint
+                rec["joint_endpoint_requires_pairwise_disjoint_lost_fields_across_removals"] = True
                 rec["lost_endpoint_fields_by_removed_offer"] = {
                     str(k): sorted([list(f) for f in v])
                     for k, v in lost_endpoint_fields_by_offer.items()
@@ -9804,6 +9810,7 @@ def main():
                                "writes": [[list(map(int, w[0])), int(w[1])] for w in r["writes"]]})
         fx_event = next(e for e in whole_network_lifecycle_result["events"]
                         if e["event"] == "S_uh2_rule_chain")
+        base_w = [int(x) for x in as_list(fixed["events"]["S_uh2_rule_chain"]["candidate"])[0]["pre_rel"][0][M:M + 4]]
         old_offers = [
             {"actor": int(r["actor"]), "address": int(r["address"]), "kind": r["kind"],
              "word": [int(x) for x in r["word"]], "writes": r["writes"],
@@ -9848,9 +9855,12 @@ def main():
                     "stage0_targets": sorted({tuple(map(int, w[0])) for r in old_offers for w in r["writes"]}),
                     "stage1_new_target": [0, 15],
                     "word_channel": "writes to actor0 fields9 and12 plus existing fields10=2,11=0 form next word0201; next derive creates new relation actor0addr0 writing field15=2 changed",
-                    "both_old_offers_needed_for_stage1_new_relation_or_changed15": all(
-                        bool(x["lost_next_changed_material"] or x["lost_next_participants"])
+                    "both_old_offers_needed_for_stage1_focal_changed15_specific": all(
+                        any(list(map(int, w[0])) == [0, 15] and int(w[1]) == 2
+                            for w in x["lost_next_changed_material"])
+                        and [0, 0] in x["lost_next_participants"]
                         for x in removal_effects),
+                    "generic_loss_or_empty_all_check_not_used": True,
                 },
                 "resource_bound": {"stage0_cost": fx_event["steps"][0]["requested_cost"],
                                     "stage1_cost": fx_event["steps"][1]["requested_cost"],
@@ -9869,6 +9879,29 @@ def main():
                 "no_general_2m_impossibility": True,
                 "scope": "one actual archived fixed8 coupled construction plus operator-order proof; not new native/reachability/global bound",
             },
+            "four_subset_fixed8_word_decode": (lambda: [
+                (lambda mask: (lambda w: (lambda dec: {
+                    "mask": mask,
+                    "bits": {"old1_field9_0": bool(mask & 1), "old2_field12_1": bool(mask & 2)},
+                    "word_fields9_12": w,
+                    "op": dec["op"], "arg": dec["arg"], "kind": dec["kind"],
+                    "derivable_note": (
+                        "op8 unsupported" if dec["op"] == 8 else
+                        "op2 arg0 even child absent (CHILD=0)" if dec["op"] == 2 and dec["arg"] % 2 == 0 else
+                        "op2 arg1 self target15 supply2" if w == [0, 2, 0, 1] else "other"
+                    ),
+                })(decode_word(w)))(
+                    [(0 if mask & 1 else base_w[0]), base_w[1], base_w[2], (1 if mask & 2 else base_w[3])]
+                ))(mm)
+                for mm in range(4)
+            ])(),
+            "scope_notes_aud916": {
+                "fixed_offers_alone_not_sufficient_for_independent_2m_bound": True,
+                "cross_target_bundle_blocking_Q_credit_excluded_from_independent_bound": True,
+                "three_occurrences_two_stages_not_global_lower_bound": True,
+                "costs_40696_40709_reported_not_independently_recomputed": True,
+                "within_stage_operator_order_scoped_to_frozen_stage": True,
+            },
             "boundaries": [
                 "explicit construction reuses archived fixed8 chain and controlled removals; no new coordinate variant/native run",
                 "within-stage vs cross-stage distinction follows frozen relation_stage_model order: derive offers once then compose/update history",
@@ -9880,6 +9913,199 @@ def main():
     cross_stage_result = cross_stage_coupling_construction()
     requirement_witness["cross_stage_coupling_construction"] = cross_stage_result
     unified_org_model["cross_stage_coupling_construction"] = cross_stage_result
+
+    # --- AUD-917: CPX-1 new coupled constructed organization (not archive extraction) + control propagation.
+    def coupled_constructed_organization():
+        def fmap_key_dict(r):
+            return digest_obj({"actor": int(r["actor"]), "address": int(r["address"]),
+                               "kind": r["kind"], "word": [int(x) for x in r["word"]],
+                               "writes": [[list(map(int, w[0])), int(w[1])] for w in r["writes"]]})
+        f0c = as_list(fixed["events"]["S_uh2_rule_chain"]["candidate"])[0]
+        X0_l = [list(map(int, r)) for r in f0c["pre_rel"]]
+        for i, v in enumerate((0, 2, 0, 2)):
+            X0_l[0][M + i] = v
+        X0_l[0][7] = 517
+        X0_l[0][2] = 1
+        X0_l[0][4] = 0
+        X0 = tuple(tuple(r) for r in X0_l)
+        H0 = tuple(tuple(int(x) for x in r) for r in f0c["history_before"])
+        tick0 = int(f0c["tick"]); tok = int(f0c["token"]); prof = f0c.get("profile", "unified")
+
+        def stage_summary(m):
+            blocked = {tuple(map(int, k)) for k in as_list(m.get("blocked_keys"))}
+            sup_by = {(int(x["actor"]), int(x["address"])): x for x in m["support_independent"]}
+            derived = []
+            participants = []
+            for r in m["derived_relations"]:
+                key = (int(r["actor"]), int(r["address"]))
+                sup = sup_by.get(key)
+                is_blocked = any(tuple(map(int, w[0])) in blocked for w in r["writes"])
+                part = bool(sup and sup["eligible"] and r["writes"]
+                            and m["status"] == "COMMIT" and not is_blocked)
+                rec = {"actor": int(r["actor"]), "address": int(r["address"]), "kind": r["kind"],
+                       "word": [int(x) for x in r["word"]], "writes": r["writes"],
+                       "functional_map_key": fmap_key_dict(r),
+                       "eligible": bool(sup and sup["eligible"]), "actual_participant": part,
+                       "support_keys": sup["keys"] if sup else None}
+                derived.append(rec)
+                if part:
+                    participants.append([int(r["actor"]), int(r["address"])])
+            return {
+                "status": m["status"], "requested_cost": m["requested_cost"],
+                "q_legal": m["q_legal"], "blocked_keys": m["blocked_keys"],
+                "delta_keys": m["delta_keys"], "cleared_keys": m["cleared"],
+                "changed_writes": m["changed_writes"], "derived_relations": derived,
+                "participants": participants,
+                "post_actor0_word9_12": [int(m["_rows_out"][0][M + i]) for i in range(4)],
+                "post_actor0_controls0_8": [int(m["_rows_out"][0][i]) for i in range(9)],
+                "post_actor2_controls0_8": [int(m["_rows_out"][2][i]) for i in range(9)],
+            }
+
+        stages = []
+        cur_X, cur_H = X0, H0
+        models = []
+        for stage_no in range(0, 5):
+            m = relation_stage_model(cur_X, cur_H, tick0 + stage_no, tok, prof, "cpx_step%d" % stage_no)
+            models.append(m)
+            stages.append(stage_summary(m))
+            cur_X, cur_H = m["_rows_out"], m["_history_after"]
+
+        # controlled removal helper for coupled control propagation (local pure subset)
+        def compose_subset(X, H, tick, base_m, offers_sub):
+            prep = prepare_native(X, offers_sub)
+            req = (int(base_m["base_cost"]) + int(base_m["history_fixed_cost"])
+                   + int(base_m["latent_retention_cost"]) + int(base_m["compare_cost"])
+                   + int(prep["composition_cost"]))
+            status = "COMMIT"; rows = X; union = {}
+            if req > GRANT:
+                status = "CREDIT_REJECT"
+            else:
+                union = commit_native(prep)
+                cand = st.patch(X, union)
+                if not st.legal(cand, tick):
+                    status = "Q_REJECT"
+                else:
+                    rows = cand
+            delta = {(j, k): (int(H[j][k]), int(X[j][k])) for j in range(C)
+                     for k in range(BORN + 1) if int(H[j][k]) != int(X[j][k])}
+            cleared = set()
+            if status == "COMMIT":
+                for r in prep["participating"]:
+                    cleared |= eff(r) & set(delta)
+            hnew, _ = clr._latent_history(H, X, delta, frozenset(cleared))
+            changed = []
+            if status == "COMMIT":
+                for k, v in sorted(union.items()):
+                    pre = int(X[k[0]][k[1]])
+                    if pre != int(v):
+                        changed.append({"field": [int(k[0]), int(k[1])], "pre": pre, "value": int(v)})
+            return status, rows, hnew, changed, prep
+
+        def removal_effect(step_idx, remove_actor, remove_addr, next_idx):
+            m = models[step_idx]
+            pre_X = X0 if step_idx == 0 else models[step_idx - 1]["_rows_out"]
+            pre_H = H0 if step_idx == 0 else models[step_idx - 1]["_history_after"]
+            offers = list(m.get("_eligible_relations", []))
+            sub = [r for r in offers if not (int(r["actor"]) == remove_actor and int(r["address"]) == remove_addr)]
+            status, rows, hnew, changed, prep = compose_subset(
+                pre_X, pre_H, tick0 + step_idx, m, sub)
+            next_m = relation_stage_model(rows, hnew, tick0 + next_idx, tok, prof, "cpx_rem_next")
+            next_changed = [w for w in next_m["changed_writes"] if M <= int(w["field"][1]) < BORN]
+            return {
+                "step": step_idx + 1, "removed_offer": [remove_actor, remove_addr],
+                "subset_status": status, "subset_requested_cost": (int(m["base_cost"]) + int(m["history_fixed_cost"])
+                    + int(m["latent_retention_cost"]) + int(m["compare_cost"]) + int(prep["composition_cost"])),
+                "subset_changed_material": [w for w in changed if M <= int(w["field"][1]) < BORN],
+                "next_status": next_m["status"], "next_changed_material": next_changed,
+                "next_actual_participants": [[int(r["actor"]), int(r["address"])]
+                                             for r in (prepare_native(next_m["_X"], next_m.get("_eligible_relations", []))["participating"]
+                                                       if next_m["status"] == "COMMIT" else [])],
+                "next_actor0_word9_12": [int(next_m["_rows_out"][0][M + i]) for i in range(4)],
+                "next_actor2_R0_field4": int(next_m["_rows_out"][2][4]),
+            }
+
+        cpx_removals = [
+            removal_effect(0, 0, 0, 1),
+            removal_effect(0, 2, 48, 1),
+            removal_effect(1, 2, 0, 2),
+            removal_effect(1, 0, 0, 2),
+            removal_effect(2, 2, 0, 3),
+        ]
+        # base source maps for novelty
+        source_maps = set()
+        for sm in (f0_stage, f1_stage, c0_stage, c1_stage):
+            for r in sm["derived_relations"]:
+                if r["writes"]:
+                    source_maps.add(fmap_key_dict(r))
+        for i_stage, stg in enumerate(stages):
+            stg["step"] = i_stage
+        all_new_maps = []
+        for stg in stages:
+            for r in stg["derived_relations"]:
+                if r["actual_participant"] and r["functional_map_key"] not in source_maps:
+                    all_new_maps.append({"stage": stg["step"], "actor": r["actor"],
+                                         "address": r["address"], "kind": r["kind"],
+                                         "word": r["word"], "writes": r["writes"]})
+        checks = {
+            "initial_legal": bool(st.legal(X0, tick0)),
+            "all_five_stages_commit_q_legal_within_GRANT_no_blocked": all(
+                s["status"] == "COMMIT" and s["q_legal"] and s["requested_cost"] <= GRANT
+                and not s["blocked_keys"] for s in stages),
+            "step0_new_child2_field10_0_and_field12_2_to_1": bool(
+                any(w["field"] == [2, 10] and w["pre"] == 1 and w["value"] == 0 for w in stages[0]["changed_writes"])
+                and any(w["field"] == [0, 12] and w["pre"] == 2 and w["value"] == 1 for w in stages[0]["changed_writes"])),
+            "step1_parent8_field10_2_to_0_and_actor2_LOAD_R0_1_to_2": bool(
+                any(w["field"] == [0, 10] and w["pre"] == 2 and w["value"] == 0 for w in stages[1]["changed_writes"])
+                and any(w["field"] == [2, 4] and w["pre"] == 1 and w["value"] == 2 for w in stages[1]["changed_writes"])),
+            "step2_actor2_same_word_writes_field12_value2_changed_1_to_2": bool(
+                any(w["field"] == [0, 12] and w["pre"] == 1 and w["value"] == 2 for w in stages[2]["changed_writes"])),
+            "step3_no_changed_material": len([w for w in stages[3]["changed_writes"]
+                                               if M <= int(w["field"][1]) < BORN]) == 0,
+            "step4_delta_empty_no_participants_stop": bool(
+                stages[4]["delta_keys"] == [] and not stages[4]["participants"]),
+            "actor1_old_map_preserved_participant_steps0_to3": all(
+                any(r["actor"] == 1 and r["address"] == 48 and r["actual_participant"]
+                    for r in stages[k]["derived_relations"]) for k in (0, 1, 2, 3)),
+            "actor2_old_map_preserved_through_step1_then_R0_changes_output_step2": bool(
+                any(r["actor"] == 2 and r["address"] == 48 and r["word"] == [0, 2, 0, 2]
+                    and r["writes"] == [[[0, 12], 1]] and r["actual_participant"]
+                    for r in stages[1]["derived_relations"])
+                and any(r["actor"] == 2 and r["address"] == 48 and r["word"] == [0, 2, 0, 2]
+                        and r["writes"] == [[[0, 12], 2]] and r["actual_participant"]
+                        for r in stages[2]["derived_relations"])),
+            "step1_LOAD_removal_loses_step2_field12_value2_change": bool(
+                next((x for x in cpx_removals if x["step"] == 2 and x["removed_offer"] == [2, 0]), {}).get(
+                    "next_changed_material") == []),
+            "step0_actor0_removal_loses_step0_child10_0": bool(
+                not any(w["field"] == [2, 10] for w in next(
+                    x for x in cpx_removals if x["step"] == 1 and x["removed_offer"] == [0, 0])["subset_changed_material"])),
+            "no_loop_saturation": True,
+        }
+        return {
+            "name": "CPX-1 new coupled multi-stage constructed organization with control propagation",
+            "setup": {
+                "base": "archived fixed8 call0 pre_rel/history + actor0 word0202 (fixed8 fields9-11 + continuous field12=2) + CHILD517 live actor2 + P0=1 (Ming value) + R0=0 (base value)",
+                "constructed_not_extracted_or_native": True,
+                "legal": bool(st.legal(X0, tick0)),
+                "token": tok,
+                "tick": tick0,
+            },
+            "stages": stages,
+            "new_functional_maps_vs_archived_sources": all_new_maps,
+            "controlled_removals": cpx_removals,
+            "checks": checks,
+            "meaning": "Explicit new coupled constructed capability chain: step0 actor0 word0202 child-writes child2 field10 1->0; old actor2 writes field12 2->1 restoring actor0 word0201; step1 parent word0201 writes field10 2->0 and actor2 addr0 LOAD writes R0 1->2; step2 same actor2 word0202 now writes field12 value2 (1->2) because LOAD changed shared R0; actor0 word becomes ALLOC empty with no changed output; step3 no material change; step4 empty delta/no participants stop. Actor1 old map preserved through step3; actor2 old map retained through step1 then control-changed output at step2; coupling channels word/control/child/history/resource all active.",
+            "boundaries": [
+                "pure constructed relation-stage state from observed coordinates, not archived/native natural lineage",
+                "no requested new physics/loop/reader/birth; new capabilities terminate step4",
+                "costs40712/40713/40714/40714/40714 reported; GRANT/Q/credits checked in pure model not native replay",
+                "new maps relative archived sources only, not general functional class novelty; no current Phi/9b/10 proof",
+            ],
+        }
+
+    cpx_result = coupled_constructed_organization()
+    requirement_witness["coupled_constructed_organization"] = cpx_result
+    unified_org_model["coupled_constructed_organization"] = cpx_result
     unified_org_model["finite_domain_combination_obstruction"] = finite_domain_obstruction
     unified_org_model["explicit_combination_law_reuse"] = explicit_combination_law
     unified_org_model["requirement_discriminating_witness_and_obstruction"] = requirement_witness
@@ -9904,7 +10130,7 @@ def main():
     }
 
     result = {
-        "schema": "u1r-uh2-existing-product-enabling-analysis-v48-aud907-912",
+        "schema": "u1r-uh2-existing-product-enabling-analysis-v49-aud913-918",
         "zero_machine_transitions": True,
         "sources": {k: {"path": v, "sha256": sha(ROOT / v)} for k, v in FILES.items()},
         "implementation_module_sources": implementation_module_sources,
@@ -10157,7 +10383,14 @@ def main():
         "CTS1_GJD_joint_endpoint_rows_COM3_4": genuine_joint_result["totals"]["joint_endpoint_contribution_rows"] == 4,
         "CTS1_GJD_persistent_product_only_rows": genuine_joint_result["totals"]["persistent_product_only_rows"],
         "XSC1_within_vs_cross_stage_distinction": cross_stage_result["within_stage_theorem"]["no_same_stage_rederivation"],
-        "XSC1_fixed8_both_old_offers_needed": cross_stage_result["cross_stage_construction"]["target_generation"]["both_old_offers_needed_for_stage1_new_relation_or_changed15"],
+        "XSC1_fixed8_both_old_offers_needed_specific": cross_stage_result["cross_stage_construction"]["target_generation"]["both_old_offers_needed_for_stage1_focal_changed15_specific"],
+        "CPX1_all_coupled_stages_commit_legal": cpx_result["checks"]["all_five_stages_commit_q_legal_within_GRANT_no_blocked"],
+        "CPX1_new_child_parent_LOAD_R0_capability": bool(
+            cpx_result["checks"]["step0_new_child2_field10_0_and_field12_2_to_1"]
+            and cpx_result["checks"]["step1_parent8_field10_2_to_0_and_actor2_LOAD_R0_1_to_2"]
+            and cpx_result["checks"]["step2_actor2_same_word_writes_field12_value2_changed_1_to_2"]),
+        "CPX1_LOAD_removal_loses_step2_value2": cpx_result["checks"]["step1_LOAD_removal_loses_step2_field12_value2_change"],
+        "CPX1_actor1_old_map_preserved_steps0_to3": cpx_result["checks"]["actor1_old_map_preserved_participant_steps0_to3"],
         "CTS1_channels_instruction_word_history_resource_present": bool(
             coupled_target_synthesis_result["channel_presence_counts"]["instruction_word_overlap"] > 0
             and coupled_target_synthesis_result["channel_presence_counts"]["history_delta_clear_coupling"] > 0

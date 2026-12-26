@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-26 A · Q-GAP13-5 AUD-913—918 XSC修正与CPX-1显式耦合构造（零转移）。** [裁决](decisions/A_UH2_AUD913_918_XSC_AUDIT_AND_CPX_CONSTRUCTION.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/XSC1_CROSS_STAGE_AUDIT.md) · [产品使能v49](science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json) · [MAP v0.6草稿](PROJECT_MAP.md)。接受913-918；GJD persistent7/joint端点4(pairwise disjoint lost字段；BASE2 mask1 parent12非child15)；XSC四subset word2200/0200/2201/0201解码；target-specific necessity lost15=2/actor0；scope costs未重算/fixed offers不足2m/bundle-blocking-Q-credit排除/3 occurrence非全局下界。新建CPX-1：fixed8基+word0202+CHILD517+P0=1/R0=0, legal 5 stages COMMIT≤GRANT costs40712/40713/40714/40714/40714：step0 child2field10 1→0+field12 2→1；step1 parent10 2→0+LOAD R0 1→2；step2 same word0202 field12 1→2 via R0，actor0 word0002 ALLOC empty；step3无change；step4 delta空停止无loop；LOAD removal失step2 value2，actor2 removal失parent10/word0202，actor0 removal失child10；newmaps6 actor1 old map preserved steps0-3。零转移；无原生/新预算/冻结改/MAP不例行修订；GAP13/U10/Φ OPEN，9b/10未通过。
+
+
 **2026-12-26 A · Q-GAP13-5 AUD-907—912 CTS修正与XSC-1跨阶段构造（零转移）。** [裁决](decisions/A_UH2_AUD907_912_CTS_CORRECTIONS_XSC_CONSTRUCTION.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/CTS1_COUPLED_STRUCTURE_AUDIT.md) · [产品使能v48](science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json) · [MAP v0.6草稿](PROJECT_MAP.md)。接受907-912；full-final/persistent区分：BASE2 masks5/7 child15持久2→0、CONS1 masks3/5/7 parent10 persistent非新causal development；COM3 step1 masks3/7/11/15 joint endpoint contribution4（WRITE丢parent15=2/ZERO0丢parent9=2）外部周期非递归；CTS标签非因果、COM3 step2 P0 0→0、Ming S1非S2无birth、token3 ABSENT+1 Ming、controls reset/GRANT非causal证/full endpoint非未来等价。XSC-1 within-stage derive once/no rederive；fixed8 old9/12→next word0201→target15，移除每旧offer失next participant/changed15/delta9或12，cost40696/40709，两阶段3offers新target；无general2m/不可能性。零转移；无原生/新预算/冻结改/MAP不例行修订；GAP13/U10/Φ OPEN，9b/10未通过。
 
 

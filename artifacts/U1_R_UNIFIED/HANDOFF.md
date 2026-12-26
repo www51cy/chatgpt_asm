@@ -1033,3 +1033,7 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-26 A · JCC1b实际终点下一宽字符扩展零原生设计
 
 [裁决](../../decisions/A_UH2_JCC1B_NEXT_WIDECHAR_EXTENSION_DESIGN.md)、[实际验收](../../decisions/A_UH2_JCC1B_NATIVE10_ACTUAL_ACCEPTANCE.md)、[设计程序](../../science/Q-GAP13-5_UH2_CONTINUOUS/jcc1b_next_widechar_design_analysis.py)、[设计结果](../../science/Q-GAP13-5_UH2_CONTINUOUS/jcc1b_next_widechar_design_result.json)。从实际原生终点boundary_10不改rows/H仅追加tape [ABS,M,M,A,ABS,M,M,A] 形成新身份fc1bee.../sha7df3...；纯关系8阶段全COMMIT/Q/≤GRANT、8状态互异、5材料阶段；旧exact actor1 s0/s2实写、oldcut全8阶段差；6新关系材料实现/2读者消费边。零原生设计仅可证伪探针，非自然延续/递归积累/执行；无授权/新预算/原生转移；独立D未在本轮；MAP不变；GAP13/U10/Φ OPEN，9b/10未通过。
+
+## 2026-12-26 A · AUD-997—1002 宽字符扩展归因/拒绝/消费链纠偏
+
+[裁决](../../decisions/A_UH2_AUD997_1002_WIDECHAR_DESIGN_CORRECTION.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/JCC1B_NEXT_WIDECHAR_DESIGN_INDEPENDENT_AUDIT.md)、[纠偏程序](../../science/Q-GAP13-5_UH2_CONTINUOUS/jcc1b_next_widechar_design_analysis.py)、[结果](../../science/Q-GAP13-5_UH2_CONTINUOUS/jcc1b_next_widechar_design_result.json)。接受997-1002；改post-physical G→Y归因old4/new4；blocked19/rejected69；局部old cut s0/2/3材料、s4仅H、else无；严格下游链0；新关系字全经INPUT变化非机器历史产品；不预注册8拍确认；旧原生10拍仍有效未重跑；零新原生/无预算/冻结不改；GAP13/U10/Φ OPEN，9b/10未通过。

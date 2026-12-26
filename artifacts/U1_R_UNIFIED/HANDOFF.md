@@ -989,3 +989,7 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-26 A · Q-GAP13-5 AUD-937—942 JCE-1端点（零转移）
 
 [裁决](../../decisions/A_UH2_AUD937_942_V52_CAUSAL_COUNTEREXAMPLE_JCE_ENDPOINTS.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/PRC1_V52_JOINT_ENDPOINT_CAUSAL_AUDIT.md)、[产品使能v53](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受937-942；actor1冗余反例/CPX非joint；JCE1 per-map fixed8/cont/BASE2 joint true，CPX/CONS false；全legal;无原生/新预算/冻结改/MAP不例行修订；GAP13/U10/Φ OPEN，9b/10未通过。
+
+## 2026-12-26 A · Q-GAP13-5 AUD-943—948 JCE后续区间/集合纠偏（零转移）
+
+[裁决](../../decisions/A_UH2_AUD943_948_JCE1_RECURRENCE_COUNTEREXAMPLE.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/JCE1_V53_INDEPENDENT_CAUSAL_AUDIT.md)、[产品使能v54](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受943-948；排序确定性；后续区间old贡献全零/弱joint非renewal；consumer decomposed非证书；CONS1 set-level history-only反例/min set2；无原生/新预算/冻结改/MAP不例行修订；GAP13/U10/Φ OPEN，9b/10未通过。

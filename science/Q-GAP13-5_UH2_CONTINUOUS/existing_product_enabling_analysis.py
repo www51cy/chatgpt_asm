@@ -10609,9 +10609,9 @@ def main():
              "tick": int(f0c["tick"]), "token": int(f0c["token"]), "profile": f0c.get("profile", "unified"),
              "archived_old": False},
         ]
-        fixed_old_keys = {r["functional_map_key"] for r in
-                          next(e for e in whole_network_lifecycle_result["events"]
-                               if e["event"] == "S_uh2_rule_chain")["steps"][0]["participants"]}
+        fixed_old_keys = sorted({r["functional_map_key"] for r in
+                                 next(e for e in whole_network_lifecycle_result["events"]
+                                      if e["event"] == "S_uh2_rule_chain")["steps"][0]["participants"]})
 
         def compose_subset(X, H, tick, base_m, sub):
             prep = prepare_native(X, sub)
@@ -10658,14 +10658,17 @@ def main():
                              "participating": parts, "status": m["status"], "requested_cost": m["requested_cost"]})
                 X, H = m["_rows_out"], m["_history_after"]
             parts0 = base[0]["participating"]
-            init_keys = {fmap_key_rel(r) for r in parts0}
-            old_keys = set(init_keys) if sd["archived_old"] else set(init_keys) & fixed_old_keys
-            all_keys = set()
+            init_keys = sorted({fmap_key_rel(r) for r in parts0})
+            old_keys = list(init_keys) if sd["archived_old"] else sorted(set(init_keys) & set(fixed_old_keys))
+            all_keys = []
             for b in base:
-                all_keys |= b["participating_keys"]
-            new_keys = all_keys - old_keys
+                for k in sorted(b["participating_keys"]):
+                    if k not in all_keys:
+                        all_keys.append(k)
+            new_keys = sorted(k for k in all_keys if k not in set(old_keys))
 
-            def run_suppress_one(target_key):
+            def run_suppress(target_keys, start_stage=0):
+                tset = set(target_keys)
                 X, H = sd["X"], sd["H"]
                 stages = []
                 suppressed = []
@@ -10673,116 +10676,201 @@ def main():
                     m = relation_stage_model(X, H, sd["tick"] + si, sd["token"], sd["profile"],
                                              "jce_%s_sup_%d" % (sd["name"], si))
                     elig = list(m.get("_eligible_relations", []))
-                    has_hit = any(fmap_key_rel(r) == target_key for r in elig)
+                    has_hit = si >= start_stage and any(fmap_key_rel(r) in tset for r in elig)
                     if has_hit:
-                        sub = [r for r in elig if fmap_key_rel(r) != target_key]
+                        sub = [r for r in elig if fmap_key_rel(r) not in tset]
                         out = compose_subset(X, H, sd["tick"] + si, m, sub)
                         suppressed.append(si)
                         cur_rows, cur_hist = out["rows"], out["history"]
                         status, req = out["status"], out["requested_cost"]
                         changed = out["changed_material"]
-                        parts = out["participating"]
                     else:
                         cur_rows, cur_hist = m["_rows_out"], m["_history_after"]
                         status, req = m["status"], m["requested_cost"]
                         changed = [w for w in m["changed_writes"] if M <= int(w["field"][1]) < BORN]
-                        parts = (list(prepare_native(m["_X"], m.get("_eligible_relations", []))["participating"])
-                                 if m["status"] == "COMMIT" else [])
                     brows = base[si]["m"]["_rows_out"]; bhist = base[si]["m"]["_history_after"]
                     row_diff = [[j, k] for j in range(C) for k in range(len(brows[j]))
                                 if int(cur_rows[j][k]) != int(brows[j][k])]
                     hist_diff = [[j, k] for j in range(C) for k in range(len(bhist[j]))
                                  if int(cur_hist[j][k]) != int(bhist[j][k])]
-                    # actual consumer at next baseline stage if diff exists
-                    consumer = False
-                    consumer_relations = []
-                    if (row_diff or hist_diff) and si + 1 < HORIZON:
-                        diff_coords = {tuple(x) for x in row_diff + hist_diff}
-                        next_parts = base[si + 1]["participating"]
-                        for rr in next_parts:
-                            if eff(rr) & diff_coords:
-                                consumer = True
-                                consumer_relations.append([int(rr["actor"]), int(rr["address"]),
-                                                           rr["kind"], rr["word"], rr["writes"]])
+                    diff_coords = {tuple(x) for x in row_diff + hist_diff}
+                    consumer_any = False
+                    consumer_declared = []
+                    consumer_window = []
+                    consumer_rel_sample = []
+                    if diff_coords and si + 1 < HORIZON:
+                        for rr in base[si + 1]["participating"]:
+                            declared = {tuple(int(x) for x in k) for k, _ in r_attr(rr, "reads")}
+                            eset = eff(rr)
+                            if eset & diff_coords:
+                                consumer_any = True
+                                d_ov = sorted(eset & diff_coords & declared)
+                                w_ov = sorted((eset - declared) & diff_coords)
+                                if d_ov:
+                                    consumer_declared.extend(d_ov)
+                                if w_ov:
+                                    consumer_window.extend(w_ov)
+                                if len(consumer_rel_sample) < 4:
+                                    consumer_rel_sample.append({
+                                        "actor": int(rr["actor"]), "address": int(rr["address"]),
+                                        "declared_overlap": [list(x) for x in d_ov],
+                                        "window_or_epoch_overlap": [list(x) for x in w_ov],
+                                    })
                     stages.append({
                         "stage": si, "status": status, "requested_cost": req,
                         "suppressed_here": has_hit, "changed_material": changed,
                         "rows_diff_count": len(row_diff), "history_diff_count": len(hist_diff),
-                        "diff_coordinate_sample": (row_diff + hist_diff)[:12],
+                        "rows_diff_coords": row_diff[:12], "history_diff_coords": hist_diff[:12],
                         "complete_rows_equal": not row_diff, "complete_history_equal": not hist_diff,
-                        "consumer_of_diff_at_next_stage": consumer,
-                        "consumer_relations": consumer_relations[:4],
+                        "history_0_10": int(cur_hist[0][10]),
+                        "baseline_history_0_10": int(bhist[0][10]),
+                        "consumer_eff_overlap": consumer_any,
+                        "consumer_declared_read_overlap_coords": [list(x) for x in sorted(set(consumer_declared))[:12]],
+                        "consumer_window_epoch_overlap_coords": [list(x) for x in sorted(set(consumer_window))[:12]],
+                        "consumer_relation_sample": consumer_rel_sample,
                     })
                     X, H = cur_rows, cur_hist
                 first_diff = next((s["stage"] for s in stages
                                    if s["rows_diff_count"] or s["history_diff_count"]), None)
+                rows_diff_any = any(s["rows_diff_count"] for s in stages)
+                hist_diff_any = any(s["history_diff_count"] for s in stages)
                 return {
-                    "target_key": target_key, "suppressed_stages": suppressed,
-                    "stage_records": stages,
+                    "target_keys": sorted(target_keys), "start_stage": int(start_stage),
+                    "suppressed_stages": suppressed, "stage_records": stages,
                     "complete_future_effective_state_diff_any_stage": first_diff is not None,
+                    "rows_diff_any_stage": rows_diff_any, "history_diff_any_stage": hist_diff_any,
+                    "history_only_diff_no_rows_diff": bool(hist_diff_any and not rows_diff_any),
                     "first_diff_stage": first_diff,
                     "delayed_effect_first_diff_after_suppression": bool(
                         first_diff is not None and suppressed and first_diff > min(suppressed)),
                     "final_complete_rows_history_equal_baseline": bool(
                         stages[-1]["complete_rows_equal"] and stages[-1]["complete_history_equal"]),
-                    "consumer_observed": any(s["consumer_of_diff_at_next_stage"] for s in stages),
+                    "consumer_eff_overlap_observed": any(s["consumer_eff_overlap"] for s in stages),
+                    "consumer_declared_read_overlap_observed": any(s["consumer_declared_read_overlap_coords"] for s in stages),
+                    "consumer_window_epoch_overlap_only": bool(
+                        any(s["consumer_eff_overlap"] for s in stages)
+                        and not any(s["consumer_declared_read_overlap_coords"] for s in stages)),
                     "all_stages_commit_q_legal_within_GRANT": all(
                         s["status"] == "COMMIT" and s["requested_cost"] <= GRANT for s in stages),
                 }
 
-            old_results = {k: run_suppress_one(k) for k in sorted(old_keys)}
-            new_results = {k: run_suppress_one(k) for k in sorted(new_keys)}
+            old_results = {k: run_suppress([k], 0) for k in old_keys}
+            old_subsequent = {k: run_suppress([k], 1) for k in old_keys}
+            new_results = {k: run_suppress([k], 0) for k in new_keys}
+            old_final_avail = {}
             old_avail_later = {}
             old_part_later = {}
-            old_final_avail = {}
             for k in old_keys:
-                old_avail_later[k] = any(
-                    any(fmap_key_rel(r) == k for r in base[si]["m"]["derived_relations"])
-                    for si in range(1, HORIZON))
+                old_avail_later[k] = any(any(fmap_key_rel(r) == k for r in base[si]["m"]["derived_relations"])
+                                         for si in range(1, HORIZON))
                 old_part_later[k] = any(k in base[si]["participating_keys"] for si in range(1, HORIZON))
                 old_final_avail[k] = any(fmap_key_rel(r) == k
                                          for r in base[HORIZON - 1]["m"]["derived_relations"])
-            old_actual_keys = [k for k, v in old_results.items()
-                               if v["complete_future_effective_state_diff_any_stage"]]
-            new_actual_keys = [k for k, v in new_results.items()
-                               if v["complete_future_effective_state_diff_any_stage"]]
-            old_consumer_keys = [k for k, v in old_results.items() if v["consumer_observed"]]
-            old_renewal_keys = [k for k in old_keys if old_final_avail[k]]
-            joint_old = [k for k in old_actual_keys if k in old_consumer_keys and k in old_renewal_keys]
-            joint = bool(joint_old and new_actual_keys)
+            old_actual_keys = sorted(k for k, v in old_results.items()
+                                     if v["complete_future_effective_state_diff_any_stage"])
+            old_subsequent_actual_keys = sorted(k for k, v in old_subsequent.items()
+                                                if v["complete_future_effective_state_diff_any_stage"])
+            new_actual_keys = sorted(k for k, v in new_results.items()
+                                     if v["complete_future_effective_state_diff_any_stage"])
+            old_consumer_keys = sorted(k for k, v in old_results.items() if v["consumer_eff_overlap_observed"])
+            old_renewal_keys = sorted(k for k in old_keys if old_final_avail[k])
+            initial_joint_old = sorted(k for k in old_actual_keys
+                                       if k in old_consumer_keys and k in old_renewal_keys)
+            recurrent_joint_old = sorted(k for k in old_subsequent_actual_keys
+                                         if k in old_consumer_keys and k in old_renewal_keys)
+            # simultaneous set suppression and all nonempty subsets, from stage0 and stage1
+            subsets = []
+            n = len(old_keys)
+            for mask in range(1, 1 << n):
+                subsets.append([old_keys[i] for i in range(n) if mask & (1 << i)])
+            set_level = []
+            for start_stage in (0, 1):
+                for sub in sorted(subsets):
+                    rr = run_suppress(sub, start_stage)
+                    set_level.append({
+                        "interval_start_stage": start_stage,
+                        "keys": sub, "key_count": len(sub),
+                        "suppressed_stages": rr["suppressed_stages"],
+                        "complete_future_effective_state_diff_any_stage": rr["complete_future_effective_state_diff_any_stage"],
+                        "rows_diff_any_stage": rr["rows_diff_any_stage"],
+                        "history_diff_any_stage": rr["history_diff_any_stage"],
+                        "history_only_diff_no_rows_diff": rr["history_only_diff_no_rows_diff"],
+                        "first_diff_stage": rr["first_diff_stage"],
+                        "final_complete_rows_history_equal_baseline": rr["final_complete_rows_history_equal_baseline"],
+                        "history_0_10_by_stage": [[s["stage"], s["baseline_history_0_10"], s["history_0_10"]]
+                                                  for s in rr["stage_records"]],
+                        "consumer_eff_overlap_observed": rr["consumer_eff_overlap_observed"],
+                        "consumer_declared_read_overlap_observed": rr["consumer_declared_read_overlap_observed"],
+                        "consumer_window_epoch_overlap_only": rr["consumer_window_epoch_overlap_only"],
+                        "all_stages_commit_q_legal_within_GRANT": rr["all_stages_commit_q_legal_within_GRANT"],
+                    })
+            minimal_sets = {}
+            for start_stage in (0, 1):
+                hits = [x for x in set_level if x["interval_start_stage"] == start_stage
+                        and x["complete_future_effective_state_diff_any_stage"]]
+                if hits:
+                    mc = min(x["key_count"] for x in hits)
+                    minimal_sets[str(start_stage)] = [x["keys"] for x in hits if x["key_count"] == mc]
+                else:
+                    minimal_sets[str(start_stage)] = []
             results.append({
                 "state": sd["name"], "archived_old": sd["archived_old"],
                 "old_key_count": len(old_keys), "new_key_count": len(new_keys),
-                "old_key_results": old_results, "new_key_results": new_results,
+                "old_key_results": old_results,
+                "old_subsequent_interval_results": old_subsequent,
+                "new_key_results": new_results,
                 "baseline_old_available_later_by_key": old_avail_later,
                 "baseline_old_participant_later_by_key": old_part_later,
                 "baseline_old_final_stage_exact_available_by_key": old_final_avail,
-                "old_actual_contribution_keys": old_actual_keys,
+                "old_initial_actual_contribution_keys": old_actual_keys,
+                "old_subsequent_interval_actual_contribution_keys": old_subsequent_actual_keys,
                 "new_actual_contribution_keys": new_actual_keys,
-                "old_consumer_keys": old_consumer_keys,
-                "old_renewal_keys": old_renewal_keys,
-                "joint_old_causal_keys_with_consumer_renewal": joint_old,
-                "joint_actual_old_and_new": joint,
+                "old_consumer_eff_overlap_keys": old_consumer_keys,
+                "old_renewal_final_available_keys": old_renewal_keys,
+                "weak_joint_availability_initial_contribution_new_actual_keys": initial_joint_old,
+                "weak_joint_initial_and_new_actual": bool(initial_joint_old and new_actual_keys),
+                "recurrent_productive_old_keys_subsequent_actual": recurrent_joint_old,
+                "recurrent_productive_renewal_established": bool(recurrent_joint_old and new_actual_keys),
+                "set_level_simultaneous_suppression": set_level,
+                "minimal_suppression_sets_by_start_stage": minimal_sets,
             })
         return {
-            "name": "JCE-1 per-map sustained suppression complete-state endpoints",
-            "domain": "5 trajectories fixed8/continuous archived + BASE2/CONS1/CPX constructed; horizon4; each old/new exact functional key suppressed individually at every eligible stage; complete rows+history every stage, diff coordinates, first/delayed diff, final catchup, next-stage consumer eff, later availability/participation, Q/credit/GRANT",
+            "name": "JCE-1 v2 per-map and set-level sustained suppression complete-state endpoints with subsequent-interval intervention",
+            "domain": "5 trajectories fixed8/continuous archived call0 + BASE2/CONS1/CPX constructed; horizon4; old/new exact functional keys suppressed individually from stage0 and from subsequent stage1; simultaneous all nonempty old subsets from stage0/stage1; complete rows+history differences, delayed first diff, history-only flag, H(0,10) values, consumer decomposition declared reads vs window/epoch Eff overlap, final exact availability, Q/credit/GRANT",
             "results": results,
             "summary": {
                 "states": len(results),
-                "old_actual_by_state": {r["state"]: r["old_actual_contribution_keys"] for r in results},
+                "old_initial_actual_by_state": {r["state"]: r["old_initial_actual_contribution_keys"] for r in results},
+                "old_subsequent_interval_actual_by_state": {r["state"]: r["old_subsequent_interval_actual_contribution_keys"] for r in results},
                 "new_actual_by_state": {r["state"]: r["new_actual_contribution_keys"] for r in results},
                 "negative_old_redundant_by_state": {
-                    r["state"]: [k for k in r["old_key_results"]
+                    r["state"]: [k for k in sorted(r["old_key_results"])
                                  if not r["old_key_results"][k]["complete_future_effective_state_diff_any_stage"]]
                     for r in results},
-                "joint_actual_old_new_states": [r["state"] for r in results if r["joint_actual_old_and_new"]],
+                "weak_joint_initial_positive_states": [r["state"] for r in results
+                                                       if r["weak_joint_initial_and_new_actual"]],
+                "recurrent_productive_renewal_established_states": [r["state"] for r in results
+                                                                       if r["recurrent_productive_renewal_established"]],
+                "history_only_pair_counterexample_CONS1_start1": next(
+                    (x["keys"] for x in next(r for r in results if r["state"] == "CONS1_constructed")
+                     ["set_level_simultaneous_suppression"]
+                     if x["interval_start_stage"] == 1 and x["key_count"] == 2
+                     and x["complete_future_effective_state_diff_any_stage"]), None),
             },
-            "conclusion": "Per-map sustained suppression avoids aggregate any()/event-count proxies; reports complete future-effective state diffs, delayed effects, actual consumer and renewal separately. CPX actor1 expected redundant; any joint positive is limited to finite constructed/archived trajectories and does not establish endogenous formation/natural accumulation or global theorem.",
+            "scope_qualification": {
+                "joint_positive_is_initial_contribution_availability_consumer_eff_overlap_not_productive_renewal": True,
+                "subsequent_interval_old_contribution_not_demonstrated_for_four_jce_positive_keys": True,
+                "consumer_eff_overlap_not_actual_causal_consumption_certificate": True,
+                "history_only_set_level_effect_not_output_or_accumulation_proof": True,
+                "individual_no_effect_does_not_imply_set_no_effect_CONS1": True,
+            },
+            "conclusion": "Separates initial old causal contribution from subsequent-interval recurrent productive contribution; complete future-effective state, declared-vs-window consumer decomposition and minimal set-level suppression show JCE initial positives do not establish productive renewal; CONS1 pair reveals history-only joint effect missed by per-map endpoints; no global impossibility/endogenous formation/accumulation proof and no new constructed variants.",
             "boundaries": [
-                "pure relation-stage constructed/archived; no native step/World/phase replay",
-                "complete state = full rows+history at each stage to horizon4; delayed/catchup captured; no global horizon/endogenous proof",
-                "per-map exact keys; consumer/renewal separate; no forced reader/cycle/birth; 92 research object",
+                "pure relation-stage constructed/archived seeds; no native step/physical/budget replay",
+                "complete state rows+history through horizon4; subsequent interval start1; no global horizon or long-term maintenance exclusion",
+                "consumer declared/window overlap is candidate evidence only, not actual causal consumption/output proof",
+                "per-map and set-level effects distinct; history-only H(0,10) difference does not establish output/recursive accumulation",
+                "92 research object; GAP13/U10/common Phi OPEN; 9b/10 not passed",
             ],
         }
 
@@ -10813,7 +10901,7 @@ def main():
     }
 
     result = {
-        "schema": "u1r-uh2-existing-product-enabling-analysis-v53-aud937-942",
+        "schema": "u1r-uh2-existing-product-enabling-analysis-v54-aud943-948",
         "zero_machine_transitions": True,
         "sources": {k: {"path": v, "sha256": sha(ROOT / v)} for k, v in FILES.items()},
         "implementation_module_sources": implementation_module_sources,
@@ -11089,7 +11177,9 @@ def main():
         "PRC1_CPX_actor2_value2_participant2_actualchanged1": bool(
             persistent_reusable_result["checked_metrics"]["CPX_actor2_value2_participant_steps"] == 2
             and persistent_reusable_result["checked_metrics"]["CPX_actor2_actual_value2_changed_steps"] == 1),
-        "JCE1_joint_actual_old_new_states_count": len(causal_endpoint_result["summary"]["joint_actual_old_new_states"]),
+        "JCE1_weak_joint_initial_positive_states_count": len(causal_endpoint_result["summary"]["weak_joint_initial_positive_states"]),
+        "JCE1_recurrent_productive_renewal_established_states": causal_endpoint_result["summary"]["recurrent_productive_renewal_established_states"],
+        "JCE1_CONS1_set_level_pair_counterexample_present": causal_endpoint_result["summary"]["history_only_pair_counterexample_CONS1_start1"] is not None,
         "JCE1_CPX_old_redundant_keys": causal_endpoint_result["summary"]["negative_old_redundant_by_state"].get("CPX_constructed", []),
         "CTS1_channels_instruction_word_history_resource_present": bool(
             coupled_target_synthesis_result["channel_presence_counts"]["instruction_word_overlap"] > 0

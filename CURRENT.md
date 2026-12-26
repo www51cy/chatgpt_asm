@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-26 A · Q-GAP13-5 AUD-907—912 CTS修正与XSC-1跨阶段构造（零转移）。** [裁决](decisions/A_UH2_AUD907_912_CTS_CORRECTIONS_XSC_CONSTRUCTION.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/CTS1_COUPLED_STRUCTURE_AUDIT.md) · [产品使能v48](science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json) · [MAP v0.6草稿](PROJECT_MAP.md)。接受907-912；full-final/persistent区分：BASE2 masks5/7 child15持久2→0、CONS1 masks3/5/7 parent10 persistent非新causal development；COM3 step1 masks3/7/11/15 joint endpoint contribution4（WRITE丢parent15=2/ZERO0丢parent9=2）外部周期非递归；CTS标签非因果、COM3 step2 P0 0→0、Ming S1非S2无birth、token3 ABSENT+1 Ming、controls reset/GRANT非causal证/full endpoint非未来等价。XSC-1 within-stage derive once/no rederive；fixed8 old9/12→next word0201→target15，移除每旧offer失next participant/changed15/delta9或12，cost40696/40709，两阶段3offers新target；无general2m/不可能性。零转移；无原生/新预算/冻结改/MAP不例行修订；GAP13/U10/Φ OPEN，9b/10未通过。
+
+
 **2026-12-26 A · Q-GAP13-5 AUD-901—906 全状态值度量、可执行2m界与CTS-1耦合综合（零转移）。** [裁决](decisions/A_UH2_AUD901_906_FULL_STATE_METRIC_GLOBAL_BOUND_COUPLED_SYNTHESIS.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/MCB1_GLOBAL_COMPOSITION_AUDIT.md) · [产品使能v47](science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json) · [MAP v0.6草稿](PROJECT_MAP.md)。接受901-906；GJD加full next material final diff：40 removals全next COMMIT/lost-triple10/losttarget final8/fullfinal19；full-final outside COM3 genuine2(BASE2 mask5/7 child15 final2→0无losttriple)、losttriple outside0；reject不causal；containment8/8。MCB可执行m1..8=87372mask全1成功/min2m 2..16/empty target0；条件上界2m仅独立no-blocking，无独立时union耦合无whole-machine界。CTS-1耦合综合7实际records(fixed8/continuous/Ming/BASE2/CONS1/COM3 step1-2)，channel word5/control6/history7/resource7/table1/token4；全状态vs lost-triple/token成本参数/phase边界；per-target不适用independent2m。零转移；无原生/新预算/冻结改/MAP不例行修订；GAP13/U10/Φ OPEN，9b/10未通过。
 
 

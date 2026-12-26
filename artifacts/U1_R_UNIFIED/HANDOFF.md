@@ -965,3 +965,7 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-26 A · Q-GAP13-5 AUD-901—906 CTS-1耦合综合（零转移）
 
 [裁决](../../decisions/A_UH2_AUD901_906_FULL_STATE_METRIC_GLOBAL_BOUND_COUPLED_SYNTHESIS.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/MCB1_GLOBAL_COMPOSITION_AUDIT.md)、[产品使能v47](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受901-906；full-final vs losttriple19/10/8；MCB m1..8 87372 mask/2m界条件；CTS1 7records/channel5/6/7/7/1/4；无native/新预算/冻结改/MAP不例行修订；GAP13/U10/Φ OPEN，9b/10未通过。
+
+## 2026-12-26 A · Q-GAP13-5 AUD-907—912 XSC-1跨阶段（零转移）
+
+[裁决](../../decisions/A_UH2_AUD907_912_CTS_CORRECTIONS_XSC_CONSTRUCTION.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/CTS1_COUPLED_STRUCTURE_AUDIT.md)、[产品使能v48](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受907-912；persistent vs joint endpoint；CTS scope；XSC fixed8 3offers two-stage newtarget；无原生/新预算/冻结改/MAP不例行修订；GAP13/U10/Φ OPEN，9b/10未通过。

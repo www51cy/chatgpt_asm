@@ -14097,7 +14097,7 @@
   "supported_instruction_requires_prefix_change_from_2_1": true,
   "write_fields_disjoint_from_prefix_fields": true
  },
- "schema": "u1r-uh2-existing-product-enabling-analysis-v47-aud901-906",
+ "schema": "u1r-uh2-existing-product-enabling-analysis-v48-aud907-912",
  "sources": {
   "continuous8": {
    "path": "artifacts/U1_R_UNIFIED/unified_history_v2/continuous_validation_8_result.json",
@@ -47855,31 +47855,40 @@
     "no forced reader/loop/birth/native authorization; not common Phi/9b/10 proof"
    ],
    "channel_presence_counts": {
+    "absent_token_records": 3,
     "aligned_table_window": 1,
-    "external_input_token_cost_only": 4,
+    "channel_counts_are_structural_label_counts_not_causal_effect_proof": true,
+    "external_nonabsent_token_records": 1,
     "history_delta_clear_coupling": 7,
     "instruction_word_overlap": 5,
-    "resource_shared_GRANT": 7,
-    "shared_control_P0_R0_status_child": 6
+    "resource_shared_GRANT_present_not_causal_coupling_proof": 7,
+    "shared_control_P0_R0_status_child": 6,
+    "token_records_count": 4
    },
    "conclusion": {
     "actual_coupled_records_synthesized": 7,
     "channels_observed": {
+     "absent_token_records": 3,
      "aligned_table_window": 1,
-     "external_input_token_cost_only": 4,
+     "channel_counts_are_structural_label_counts_not_causal_effect_proof": true,
+     "external_nonabsent_token_records": 1,
      "history_delta_clear_coupling": 7,
      "instruction_word_overlap": 5,
-     "resource_shared_GRANT": 7,
-     "shared_control_P0_R0_status_child": 6
+     "resource_shared_GRANT_present_not_causal_coupling_proof": 7,
+     "shared_control_P0_R0_status_child": 6,
+     "token_records_count": 4
     },
+    "external_material_input_phase_not_replayed": true,
     "full_final_state_vs_lost_triple_distinction": {
      "outside_com3_full_final_genuine": 2,
      "removals_final_value_effect_differs": 8,
      "removals_full_final_material_differs": 19,
      "removals_lost_change_triple": 10
     },
+    "full_material_endpoint_excludes_controls_history_lifecycle": true,
     "global_independent_2m_bound_not_applicable_under_coupling": true,
-    "no_whole_machine_constant_bound_claimed": true
+    "no_whole_machine_constant_bound_claimed": true,
+    "within_stage_fixed_offer_coupling_vs_cross_stage_rederivation_distinguished": true
    },
    "instances": [
     {
@@ -48096,7 +48105,7 @@
       29962
      ],
      "coupling_channels": {
-      "control_child_guard": "ALLOC24 creates live child/slot/handle; latent word0200 guard released; HALT S2->3 disables parent derive",
+      "control_child_guard": "ALLOC24 creates unfinished S1 child/slot/handle (not live S2); latent word0200 guard released; HALT S2->3 disables parent derive; no child birth",
       "history": {
        "cleared": [
         [
@@ -48605,7 +48614,7 @@
       ]
      ],
      "coupling_channels": {
-      "control_instruction": "ZERO0 changes P0 6->0 redirecting actor0 word0201 target15->9; shared word/control/history",
+      "control_instruction": "step1 ZERO0 changes P0 6->0 redirecting actor0 word0201 target15->9; shared word/control/history",
       "history": {
        "cleared": [
         [
@@ -48718,7 +48727,7 @@
       ]
      ],
      "coupling_channels": {
-      "control_instruction": "ZERO0 changes P0 6->0 redirecting actor0 word0201 target15->9; shared word/control/history",
+      "control_instruction": "step2 P0 pre/post 0->0 (no P0 change); word/target redirect already from prior stage; shared word/control/history",
       "history": {
        "cleared": [
         [
@@ -48779,14 +48788,280 @@
     "coupled_constraints": [
      "instruction-word overlap: writes to cells fields9..12 (or any aligned window) can change op/arg/word identity/target/read map of relations at that window",
      "shared controls/child: P0/R0 select all WRITE targets/values for an actor; S/CHILD/PARENT/occupancy gate derivation and child targets",
-     "history delta/clear: clear union Eff(participating)∩Delta over all participants couples target histories; next delta depends on full H'=X for cleared keys else H; token alone is cost parameter not material input",
+     "history delta/clear: clear union Eff(participating)∩Delta over all participants couples target histories; latent history retains only material M<=k<BORN on same nonfree epoch/status and resets controls; next delta depends H'; token alone cost parameter not material input",
      "aligned table window: conflict result depends on neighboring material word values and distinct writer values; table result may differ from all writers",
-     "shared resource: base+fixed612+latent276+compare+composition compared with GRANT per tick; no independent per-target budget",
+     "shared resource: base+fixed612+latent276+compare+composition compared with GRANT per tick; presence of shared GRANT not proof of causal resource coupling",
      "two output metrics: next changed-triple differs from full next-final-state material diff; persistent prior product can differ without lost next change (BASE2 child15)"
     ],
     "coupled_state": "A state/transition where material targets are linked by at least one frozen-law channel: shared instruction-word cells, shared actor controls (P0,R0,S,CHILD/PARENT), aligned table windows, history delta/clear union, shared GRANT, or measured token cost parameter.",
     "joint_condition": "A cross-target coupled organization transition must be evaluated jointly over all linked target cells, words/controls, history keys, table conflicts and total resource cost; per-target <=2 offer compression cannot be unioned independently because changing one target may alter another relation's word/target/eligibility/guard/table result or history clear.",
     "scope": "structural synthesis and constraints from existing whole-network records, not disjoint enumeration/larger subset grid/renamed classifier; no native reachability/Q/credit/ROM/SHA/physical proof; input phase boundary excludes external material replay"
+   }
+  },
+  "cross_stage_coupling_construction": {
+   "boundaries": [
+    "explicit construction reuses archived fixed8 chain and controlled removals; no new coordinate variant/native run",
+    "within-stage vs cross-stage distinction follows frozen relation_stage_model order: derive offers once then compose/update history",
+    "resource costs/GRANT/history/controls recorded; no forced reader/loop/birth; 92 research object",
+    "no common Phi/9b/10 proof; GAP13/U10 OPEN"
+   ],
+   "cross_stage_construction": {
+    "archived_case": "fixed8 S_uh2_rule_chain call0->call1",
+    "controlled_old_offer_removals": [
+     {
+      "history_cleared_diff": true,
+      "lost_next_changed_material": [
+       [
+        [
+         0,
+         15
+        ],
+        2
+       ]
+      ],
+      "lost_next_delta_keys": [
+       [
+        0,
+        9
+       ]
+      ],
+      "lost_next_participants": [
+       [
+        0,
+        0
+       ]
+      ],
+      "removed_offer": {
+       "actor": 1,
+       "address": 48,
+       "functional_map_key": "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c",
+       "kind": "WRITE",
+       "word": [
+        0,
+        2,
+        0,
+        2
+       ],
+       "writes": [
+        [
+         [
+          0,
+          9
+         ],
+         0
+        ]
+       ]
+      }
+     },
+     {
+      "history_cleared_diff": true,
+      "lost_next_changed_material": [
+       [
+        [
+         0,
+         15
+        ],
+        2
+       ]
+      ],
+      "lost_next_delta_keys": [
+       [
+        0,
+        12
+       ]
+      ],
+      "lost_next_participants": [
+       [
+        0,
+        0
+       ]
+      ],
+      "removed_offer": {
+       "actor": 2,
+       "address": 48,
+       "functional_map_key": "121a2a755d1a0b76f41b98611992eb9f1e7e6dab8950150f468b63bff90c8ed1",
+       "kind": "WRITE",
+       "word": [
+        0,
+        2,
+        0,
+        2
+       ],
+       "writes": [
+        [
+         [
+          0,
+          12
+         ],
+         1
+        ]
+       ]
+      }
+     }
+    ],
+    "history_note": "stage0 cleared/delta recorded; stage1 delta reflects composed material changes; controls reset per frozen latent history",
+    "input_note": "archived token1114112 ABSENT cost parameter; no external material input phase replayed",
+    "resource_bound": {
+     "GRANT": 53248,
+     "both_within_GRANT": true,
+     "stage0_cost": 40696,
+     "stage1_cost": 40709
+    },
+    "stage0_changed_material": [
+     {
+      "field": [
+       0,
+       9
+      ],
+      "pre": 2,
+      "value": 0
+     },
+     {
+      "field": [
+       0,
+       12
+      ],
+      "pre": 0,
+      "value": 1
+     }
+    ],
+    "stage0_cleared_keys": [
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      2
+     ]
+    ],
+    "stage0_cost": 40696,
+    "stage0_delta_keys": [
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      2
+     ]
+    ],
+    "stage0_offers": [
+     {
+      "actor": 1,
+      "address": 48,
+      "is_singleton_target_write": true,
+      "kind": "WRITE",
+      "word": [
+       0,
+       2,
+       0,
+       2
+      ],
+      "writes": [
+       [
+        [
+         0,
+         9
+        ],
+        0
+       ]
+      ]
+     },
+     {
+      "actor": 2,
+      "address": 48,
+      "is_singleton_target_write": true,
+      "kind": "WRITE",
+      "word": [
+       0,
+       2,
+       0,
+       2
+      ],
+      "writes": [
+       [
+        [
+         0,
+         12
+        ],
+        1
+       ]
+      ]
+     }
+    ],
+    "stage1_changed_material": [
+     {
+      "field": [
+       0,
+       15
+      ],
+      "pre": 0,
+      "value": 2
+     }
+    ],
+    "stage1_cost": 40709,
+    "stage1_new_relation": {
+     "actor": 0,
+     "address": 0,
+     "kind": "WRITE",
+     "word": [
+      0,
+      2,
+      0,
+      1
+     ],
+     "writes": [
+      [
+       [
+        0,
+        15
+       ],
+       2
+      ]
+     ]
+    },
+    "stage1_word_fields9_12": [
+     0,
+     2,
+     0,
+     1
+    ],
+    "target_generation": {
+     "both_old_offers_needed_for_stage1_new_relation_or_changed15": true,
+     "stage0_targets": [
+      [
+       0,
+       9
+      ],
+      [
+       0,
+       12
+      ]
+     ],
+     "stage1_new_target": [
+      0,
+      15
+     ],
+     "word_channel": "writes to actor0 fields9 and12 plus existing fields10=2,11=0 form next word0201; next derive creates new relation actor0addr0 writing field15=2 changed"
+    }
+   },
+   "name": "XSC-1 explicit cross-stage coupled construction and within-stage operator theorem",
+   "scoped_theorem": {
+    "fixed8_coupling_counts": {
+     "stage0_distinct_targets": 2,
+     "stage0_offers": 2,
+     "stage1_new_relation_offer": 1,
+     "total_across_two_stages_to_new_target": 3
+    },
+    "no_general_2m_impossibility": true,
+    "scope": "one actual archived fixed8 coupled construction plus operator-order proof; not new native/reachability/global bound",
+    "statement": "A general whole-process 2m bound or impossibility does NOT follow from within-stage per-target bounds. Cross-stage word/control/history rederivation can create a new target (field15) whose realization requires both prior disjoint-target offers plus next-stage offer; conversely no unconditional cross-stage coupling theorem/impossibility beyond exhibited frozen channels. Within-stage independent 2m bound remains valid only when offers are fixed and independence/no blocking holds."
+   },
+   "within_stage_theorem": {
+    "no_same_stage_rederivation": true,
+    "operator_order": "derive(X,H,tick) -> fixed offers; prepare/commit composition & history update -> X',H'; only next stage derive(X',H',tick+1) sees control/word changes.",
+    "statement": "At a fixed relation-stage step, the set of derived relation maps is computed from the pre-state X/H before composition and is not re-derived as offers write. Within that step, a material target's realized value depends only on distinct writer values at that target (plus table/blocking); writes to other targets or controls cannot alter already-derived offer targets/words until the next stage. Hence independent per-target bounds apply only within a single fixed offer set, not to dynamical word/control coupling."
    }
   },
   "executable_external_dependency_mapping": {
@@ -63650,6 +63925,15 @@
          2
         ]
        ],
+       "joint_endpoint_contribution_single_removal": false,
+       "lost_endpoint_fields_by_removed_offer": {
+        "0": [
+         [
+          0,
+          12
+         ]
+        ]
+       },
        "mask": 1,
        "new_offer_causal_for_next_changed": false,
        "new_offer_causal_for_next_changed_triple": false,
@@ -63743,6 +64027,7 @@
        "old_selected_retained_keys": [
         "c1b66dd7888757c06b740528ccd9df2c9ea4bc1b537064b291f4c3b34eaaf364"
        ],
+       "persistent_product_only_endpoint_difference": true,
        "requested_cost": 40712,
        "selected_offer_indices": [
         0
@@ -63797,6 +64082,8 @@
          2
         ]
        ],
+       "joint_endpoint_contribution_single_removal": false,
+       "lost_endpoint_fields_by_removed_offer": {},
        "mask": 2,
        "new_offer_causal_for_next_changed": false,
        "new_offer_causal_for_next_changed_triple": false,
@@ -63816,6 +64103,7 @@
        "old_selected_retained_keys": [
         "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c"
        ],
+       "persistent_product_only_endpoint_difference": false,
        "requested_cost": 40712,
        "selected_offer_indices": [
         1
@@ -63886,6 +64174,15 @@
          2
         ]
        ],
+       "joint_endpoint_contribution_single_removal": false,
+       "lost_endpoint_fields_by_removed_offer": {
+        "0": [
+         [
+          2,
+          15
+         ]
+        ]
+       },
        "mask": 3,
        "new_offer_causal_for_next_changed": false,
        "new_offer_causal_for_next_changed_triple": false,
@@ -63964,6 +64261,7 @@
         "c1b66dd7888757c06b740528ccd9df2c9ea4bc1b537064b291f4c3b34eaaf364",
         "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c"
        ],
+       "persistent_product_only_endpoint_difference": true,
        "requested_cost": 40712,
        "selected_offer_indices": [
         0,
@@ -64028,6 +64326,8 @@
          2
         ]
        ],
+       "joint_endpoint_contribution_single_removal": false,
+       "lost_endpoint_fields_by_removed_offer": {},
        "mask": 4,
        "new_offer_causal_for_next_changed": false,
        "new_offer_causal_for_next_changed_triple": false,
@@ -64074,6 +64374,7 @@
        "old_selected_retained_keys": [
         "121a2a755d1a0b76f41b98611992eb9f1e7e6dab8950150f468b63bff90c8ed1"
        ],
+       "persistent_product_only_endpoint_difference": false,
        "requested_cost": 40712,
        "selected_offer_indices": [
         2
@@ -64152,6 +64453,15 @@
          2
         ]
        ],
+       "joint_endpoint_contribution_single_removal": false,
+       "lost_endpoint_fields_by_removed_offer": {
+        "0": [
+         [
+          2,
+          15
+         ]
+        ]
+       },
        "mask": 5,
        "new_offer_causal_for_next_changed": false,
        "new_offer_causal_for_next_changed_triple": false,
@@ -64250,6 +64560,7 @@
        "old_selected_retained_keys": [
         "121a2a755d1a0b76f41b98611992eb9f1e7e6dab8950150f468b63bff90c8ed1"
        ],
+       "persistent_product_only_endpoint_difference": true,
        "requested_cost": 40712,
        "selected_offer_indices": [
         0,
@@ -64319,6 +64630,8 @@
          2
         ]
        ],
+       "joint_endpoint_contribution_single_removal": false,
+       "lost_endpoint_fields_by_removed_offer": {},
        "mask": 6,
        "new_offer_causal_for_next_changed": false,
        "new_offer_causal_for_next_changed_triple": false,
@@ -64367,6 +64680,7 @@
         "121a2a755d1a0b76f41b98611992eb9f1e7e6dab8950150f468b63bff90c8ed1",
         "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c"
        ],
+       "persistent_product_only_endpoint_difference": false,
        "requested_cost": 40712,
        "selected_offer_indices": [
         1,
@@ -64451,6 +64765,15 @@
          2
         ]
        ],
+       "joint_endpoint_contribution_single_removal": false,
+       "lost_endpoint_fields_by_removed_offer": {
+        "0": [
+         [
+          2,
+          15
+         ]
+        ]
+       },
        "mask": 7,
        "new_offer_causal_for_next_changed": false,
        "new_offer_causal_for_next_changed_triple": false,
@@ -64551,6 +64874,7 @@
         "121a2a755d1a0b76f41b98611992eb9f1e7e6dab8950150f468b63bff90c8ed1",
         "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c"
        ],
+       "persistent_product_only_endpoint_difference": true,
        "requested_cost": 40712,
        "selected_offer_indices": [
         0,
@@ -64714,6 +65038,8 @@
          12
         ]
        ],
+       "joint_endpoint_contribution_single_removal": false,
+       "lost_endpoint_fields_by_removed_offer": {},
        "mask": 1,
        "new_offer_causal_for_next_changed": false,
        "new_offer_causal_for_next_changed_triple": false,
@@ -64792,6 +65118,7 @@
        ],
        "old_function_fresh_available_after": true,
        "old_selected_retained_keys": [],
+       "persistent_product_only_endpoint_difference": false,
        "requested_cost": 40705,
        "selected_offer_indices": [
         0
@@ -64838,6 +65165,8 @@
          12
         ]
        ],
+       "joint_endpoint_contribution_single_removal": false,
+       "lost_endpoint_fields_by_removed_offer": {},
        "mask": 2,
        "new_offer_causal_for_next_changed": false,
        "new_offer_causal_for_next_changed_triple": false,
@@ -64857,6 +65186,7 @@
        "old_selected_retained_keys": [
         "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c"
        ],
+       "persistent_product_only_endpoint_difference": false,
        "requested_cost": 40705,
        "selected_offer_indices": [
         1
@@ -64923,6 +65253,15 @@
          12
         ]
        ],
+       "joint_endpoint_contribution_single_removal": false,
+       "lost_endpoint_fields_by_removed_offer": {
+        "0": [
+         [
+          0,
+          10
+         ]
+        ]
+       },
        "mask": 3,
        "new_offer_causal_for_next_changed": false,
        "new_offer_causal_for_next_changed_triple": false,
@@ -65004,6 +65343,7 @@
        "old_selected_retained_keys": [
         "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c"
        ],
+       "persistent_product_only_endpoint_difference": true,
        "requested_cost": 40705,
        "selected_offer_indices": [
         0,
@@ -65051,6 +65391,8 @@
          12
         ]
        ],
+       "joint_endpoint_contribution_single_removal": false,
+       "lost_endpoint_fields_by_removed_offer": {},
        "mask": 4,
        "new_offer_causal_for_next_changed": false,
        "new_offer_causal_for_next_changed_triple": false,
@@ -65070,6 +65412,7 @@
        "old_selected_retained_keys": [
         "121a2a755d1a0b76f41b98611992eb9f1e7e6dab8950150f468b63bff90c8ed1"
        ],
+       "persistent_product_only_endpoint_difference": false,
        "requested_cost": 40705,
        "selected_offer_indices": [
         2
@@ -65136,6 +65479,15 @@
          12
         ]
        ],
+       "joint_endpoint_contribution_single_removal": false,
+       "lost_endpoint_fields_by_removed_offer": {
+        "0": [
+         [
+          0,
+          10
+         ]
+        ]
+       },
        "mask": 5,
        "new_offer_causal_for_next_changed": false,
        "new_offer_causal_for_next_changed_triple": false,
@@ -65217,6 +65569,7 @@
        "old_selected_retained_keys": [
         "121a2a755d1a0b76f41b98611992eb9f1e7e6dab8950150f468b63bff90c8ed1"
        ],
+       "persistent_product_only_endpoint_difference": true,
        "requested_cost": 40705,
        "selected_offer_indices": [
         0,
@@ -65265,6 +65618,8 @@
          12
         ]
        ],
+       "joint_endpoint_contribution_single_removal": false,
+       "lost_endpoint_fields_by_removed_offer": {},
        "mask": 6,
        "new_offer_causal_for_next_changed": false,
        "new_offer_causal_for_next_changed_triple": false,
@@ -65286,6 +65641,7 @@
         "121a2a755d1a0b76f41b98611992eb9f1e7e6dab8950150f468b63bff90c8ed1",
         "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c"
        ],
+       "persistent_product_only_endpoint_difference": false,
        "requested_cost": 40705,
        "selected_offer_indices": [
         1,
@@ -65354,6 +65710,15 @@
          12
         ]
        ],
+       "joint_endpoint_contribution_single_removal": false,
+       "lost_endpoint_fields_by_removed_offer": {
+        "0": [
+         [
+          0,
+          10
+         ]
+        ]
+       },
        "mask": 7,
        "new_offer_causal_for_next_changed": false,
        "new_offer_causal_for_next_changed_triple": false,
@@ -65437,6 +65802,7 @@
         "121a2a755d1a0b76f41b98611992eb9f1e7e6dab8950150f468b63bff90c8ed1",
         "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c"
        ],
+       "persistent_product_only_endpoint_difference": true,
        "requested_cost": 40705,
        "selected_offer_indices": [
         0,
@@ -65764,6 +66130,8 @@
          6
         ]
        ],
+       "joint_endpoint_contribution_single_removal": false,
+       "lost_endpoint_fields_by_removed_offer": {},
        "mask": 1,
        "new_offer_causal_for_next_changed": false,
        "new_offer_causal_for_next_changed_triple": false,
@@ -65909,6 +66277,7 @@
        "old_selected_retained_keys": [
         "c297b62837dc836ca76a1f4ef02383c3a1994a65c648fd42cda4b40652e184c1"
        ],
+       "persistent_product_only_endpoint_difference": false,
        "requested_cost": 29969,
        "selected_offer_indices": [
         0
@@ -66058,6 +66427,8 @@
          6
         ]
        ],
+       "joint_endpoint_contribution_single_removal": false,
+       "lost_endpoint_fields_by_removed_offer": {},
        "mask": 2,
        "new_offer_causal_for_next_changed": false,
        "new_offer_causal_for_next_changed_triple": false,
@@ -66211,6 +66582,7 @@
        "old_selected_retained_keys": [
         "355592a95f2531411a72fb96ea997caf53a66a781913214ce739d43afd92a2ae"
        ],
+       "persistent_product_only_endpoint_difference": false,
        "requested_cost": 29969,
        "selected_offer_indices": [
         1
@@ -66378,6 +66750,8 @@
          6
         ]
        ],
+       "joint_endpoint_contribution_single_removal": false,
+       "lost_endpoint_fields_by_removed_offer": {},
        "mask": 3,
        "new_offer_causal_for_next_changed": false,
        "new_offer_causal_for_next_changed_triple": false,
@@ -66545,6 +66919,7 @@
         "355592a95f2531411a72fb96ea997caf53a66a781913214ce739d43afd92a2ae",
         "c297b62837dc836ca76a1f4ef02383c3a1994a65c648fd42cda4b40652e184c1"
        ],
+       "persistent_product_only_endpoint_difference": false,
        "requested_cost": 29969,
        "selected_offer_indices": [
         0,
@@ -66675,6 +67050,8 @@
          6
         ]
        ],
+       "joint_endpoint_contribution_single_removal": false,
+       "lost_endpoint_fields_by_removed_offer": {},
        "mask": 4,
        "new_offer_causal_for_next_changed": false,
        "new_offer_causal_for_next_changed_triple": false,
@@ -66832,6 +67209,7 @@
        "old_selected_retained_keys": [
         "318db9a6e9a5da6107331ab4d484047635ec6a17b29a99f175e165bc00c9aba9"
        ],
+       "persistent_product_only_endpoint_difference": false,
        "requested_cost": 29969,
        "selected_offer_indices": [
         2
@@ -67003,6 +67381,8 @@
          6
         ]
        ],
+       "joint_endpoint_contribution_single_removal": false,
+       "lost_endpoint_fields_by_removed_offer": {},
        "mask": 5,
        "new_offer_causal_for_next_changed": false,
        "new_offer_causal_for_next_changed_triple": false,
@@ -67187,6 +67567,7 @@
         "318db9a6e9a5da6107331ab4d484047635ec6a17b29a99f175e165bc00c9aba9",
         "c297b62837dc836ca76a1f4ef02383c3a1994a65c648fd42cda4b40652e184c1"
        ],
+       "persistent_product_only_endpoint_difference": false,
        "requested_cost": 29969,
        "selected_offer_indices": [
         0,
@@ -67351,6 +67732,8 @@
          6
         ]
        ],
+       "joint_endpoint_contribution_single_removal": false,
+       "lost_endpoint_fields_by_removed_offer": {},
        "mask": 6,
        "new_offer_causal_for_next_changed": false,
        "new_offer_causal_for_next_changed_triple": false,
@@ -67543,6 +67926,7 @@
         "318db9a6e9a5da6107331ab4d484047635ec6a17b29a99f175e165bc00c9aba9",
         "355592a95f2531411a72fb96ea997caf53a66a781913214ce739d43afd92a2ae"
        ],
+       "persistent_product_only_endpoint_difference": false,
        "requested_cost": 29969,
        "selected_offer_indices": [
         1,
@@ -67725,6 +68109,8 @@
          6
         ]
        ],
+       "joint_endpoint_contribution_single_removal": false,
+       "lost_endpoint_fields_by_removed_offer": {},
        "mask": 7,
        "new_offer_causal_for_next_changed": false,
        "new_offer_causal_for_next_changed_triple": false,
@@ -67931,6 +68317,7 @@
         "355592a95f2531411a72fb96ea997caf53a66a781913214ce739d43afd92a2ae",
         "c297b62837dc836ca76a1f4ef02383c3a1994a65c648fd42cda4b40652e184c1"
        ],
+       "persistent_product_only_endpoint_difference": false,
        "requested_cost": 29969,
        "selected_offer_indices": [
         0,
@@ -68129,6 +68516,8 @@
          16
         ]
        ],
+       "joint_endpoint_contribution_single_removal": false,
+       "lost_endpoint_fields_by_removed_offer": {},
        "mask": 1,
        "new_offer_causal_for_next_changed": false,
        "new_offer_causal_for_next_changed_triple": false,
@@ -68209,6 +68598,7 @@
        "old_selected_retained_keys": [
         "57da9c0fd0540ef3afd7ce021ad2f34b6b30cf4acdd84024367119641761793e"
        ],
+       "persistent_product_only_endpoint_difference": false,
        "requested_cost": 40717,
        "selected_offer_indices": [
         0
@@ -68265,6 +68655,19 @@
          16
         ]
        ],
+       "joint_endpoint_contribution_single_removal": false,
+       "lost_endpoint_fields_by_removed_offer": {
+        "1": [
+         [
+          0,
+          9
+         ],
+         [
+          0,
+          15
+         ]
+        ]
+       },
        "mask": 2,
        "new_offer_causal_for_next_changed": true,
        "new_offer_causal_for_next_changed_triple": true,
@@ -68406,6 +68809,7 @@
        "old_selected_retained_keys": [
         "36128847f3b52092a78537b3dcda75af43a883e29c9c170a8b7b7b16974074fc"
        ],
+       "persistent_product_only_endpoint_difference": false,
        "requested_cost": 40717,
        "selected_offer_indices": [
         1
@@ -68481,6 +68885,21 @@
          16
         ]
        ],
+       "joint_endpoint_contribution_single_removal": true,
+       "lost_endpoint_fields_by_removed_offer": {
+        "0": [
+         [
+          0,
+          15
+         ]
+        ],
+        "1": [
+         [
+          0,
+          9
+         ]
+        ]
+       },
        "mask": 3,
        "new_offer_causal_for_next_changed": true,
        "new_offer_causal_for_next_changed_triple": true,
@@ -68638,6 +69057,7 @@
        ],
        "old_function_fresh_available_after": true,
        "old_selected_retained_keys": [],
+       "persistent_product_only_endpoint_difference": false,
        "projection_reduces_to_singleton": true,
        "requested_cost": 40717,
        "selected_offer_indices": [
@@ -68691,6 +69111,8 @@
          16
         ]
        ],
+       "joint_endpoint_contribution_single_removal": false,
+       "lost_endpoint_fields_by_removed_offer": {},
        "mask": 4,
        "new_offer_causal_for_next_changed": false,
        "new_offer_causal_for_next_changed_triple": false,
@@ -68741,6 +69163,7 @@
        "old_selected_retained_keys": [
         "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c"
        ],
+       "persistent_product_only_endpoint_difference": false,
        "requested_cost": 40717,
        "selected_offer_indices": [
         2
@@ -68815,6 +69238,8 @@
          16
         ]
        ],
+       "joint_endpoint_contribution_single_removal": false,
+       "lost_endpoint_fields_by_removed_offer": {},
        "mask": 5,
        "new_offer_causal_for_next_changed": false,
        "new_offer_causal_for_next_changed_triple": false,
@@ -68897,6 +69322,7 @@
         "57da9c0fd0540ef3afd7ce021ad2f34b6b30cf4acdd84024367119641761793e",
         "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c"
        ],
+       "persistent_product_only_endpoint_difference": false,
        "requested_cost": 40717,
        "selected_offer_indices": [
         0,
@@ -68963,6 +69389,19 @@
          16
         ]
        ],
+       "joint_endpoint_contribution_single_removal": false,
+       "lost_endpoint_fields_by_removed_offer": {
+        "1": [
+         [
+          0,
+          9
+         ],
+         [
+          0,
+          15
+         ]
+        ]
+       },
        "mask": 6,
        "new_offer_causal_for_next_changed": true,
        "new_offer_causal_for_next_changed_triple": true,
@@ -69090,6 +69529,7 @@
         "36128847f3b52092a78537b3dcda75af43a883e29c9c170a8b7b7b16974074fc",
         "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c"
        ],
+       "persistent_product_only_endpoint_difference": false,
        "projection_reduces_to_singleton": true,
        "requested_cost": 40717,
        "selected_offer_indices": [
@@ -69169,6 +69609,21 @@
          16
         ]
        ],
+       "joint_endpoint_contribution_single_removal": true,
+       "lost_endpoint_fields_by_removed_offer": {
+        "0": [
+         [
+          0,
+          15
+         ]
+        ],
+        "1": [
+         [
+          0,
+          9
+         ]
+        ]
+       },
        "mask": 7,
        "new_offer_causal_for_next_changed": true,
        "new_offer_causal_for_next_changed_triple": true,
@@ -69329,6 +69784,7 @@
        "old_selected_retained_keys": [
         "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c"
        ],
+       "persistent_product_only_endpoint_difference": false,
        "projection_reduces_to_singleton": true,
        "requested_cost": 40717,
        "selected_offer_indices": [
@@ -69383,6 +69839,8 @@
          16
         ]
        ],
+       "joint_endpoint_contribution_single_removal": false,
+       "lost_endpoint_fields_by_removed_offer": {},
        "mask": 8,
        "new_offer_causal_for_next_changed": false,
        "new_offer_causal_for_next_changed_triple": false,
@@ -69433,6 +69891,7 @@
        "old_selected_retained_keys": [
         "121a2a755d1a0b76f41b98611992eb9f1e7e6dab8950150f468b63bff90c8ed1"
        ],
+       "persistent_product_only_endpoint_difference": false,
        "requested_cost": 40717,
        "selected_offer_indices": [
         3
@@ -69507,6 +69966,8 @@
          16
         ]
        ],
+       "joint_endpoint_contribution_single_removal": false,
+       "lost_endpoint_fields_by_removed_offer": {},
        "mask": 9,
        "new_offer_causal_for_next_changed": false,
        "new_offer_causal_for_next_changed_triple": false,
@@ -69589,6 +70050,7 @@
         "121a2a755d1a0b76f41b98611992eb9f1e7e6dab8950150f468b63bff90c8ed1",
         "57da9c0fd0540ef3afd7ce021ad2f34b6b30cf4acdd84024367119641761793e"
        ],
+       "persistent_product_only_endpoint_difference": false,
        "requested_cost": 40717,
        "selected_offer_indices": [
         0,
@@ -69655,6 +70117,19 @@
          16
         ]
        ],
+       "joint_endpoint_contribution_single_removal": false,
+       "lost_endpoint_fields_by_removed_offer": {
+        "1": [
+         [
+          0,
+          9
+         ],
+         [
+          0,
+          15
+         ]
+        ]
+       },
        "mask": 10,
        "new_offer_causal_for_next_changed": true,
        "new_offer_causal_for_next_changed_triple": true,
@@ -69782,6 +70257,7 @@
         "121a2a755d1a0b76f41b98611992eb9f1e7e6dab8950150f468b63bff90c8ed1",
         "36128847f3b52092a78537b3dcda75af43a883e29c9c170a8b7b7b16974074fc"
        ],
+       "persistent_product_only_endpoint_difference": false,
        "projection_reduces_to_singleton": true,
        "requested_cost": 40717,
        "selected_offer_indices": [
@@ -69861,6 +70337,21 @@
          16
         ]
        ],
+       "joint_endpoint_contribution_single_removal": true,
+       "lost_endpoint_fields_by_removed_offer": {
+        "0": [
+         [
+          0,
+          15
+         ]
+        ],
+        "1": [
+         [
+          0,
+          9
+         ]
+        ]
+       },
        "mask": 11,
        "new_offer_causal_for_next_changed": true,
        "new_offer_causal_for_next_changed_triple": true,
@@ -70021,6 +70512,7 @@
        "old_selected_retained_keys": [
         "121a2a755d1a0b76f41b98611992eb9f1e7e6dab8950150f468b63bff90c8ed1"
        ],
+       "persistent_product_only_endpoint_difference": false,
        "projection_reduces_to_singleton": true,
        "requested_cost": 40717,
        "selected_offer_indices": [
@@ -70076,6 +70568,8 @@
          16
         ]
        ],
+       "joint_endpoint_contribution_single_removal": false,
+       "lost_endpoint_fields_by_removed_offer": {},
        "mask": 12,
        "new_offer_causal_for_next_changed": false,
        "new_offer_causal_for_next_changed_triple": false,
@@ -70128,6 +70622,7 @@
         "121a2a755d1a0b76f41b98611992eb9f1e7e6dab8950150f468b63bff90c8ed1",
         "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c"
        ],
+       "persistent_product_only_endpoint_difference": false,
        "requested_cost": 40717,
        "selected_offer_indices": [
         2,
@@ -70204,6 +70699,8 @@
          16
         ]
        ],
+       "joint_endpoint_contribution_single_removal": false,
+       "lost_endpoint_fields_by_removed_offer": {},
        "mask": 13,
        "new_offer_causal_for_next_changed": false,
        "new_offer_causal_for_next_changed_triple": false,
@@ -70288,6 +70785,7 @@
         "57da9c0fd0540ef3afd7ce021ad2f34b6b30cf4acdd84024367119641761793e",
         "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c"
        ],
+       "persistent_product_only_endpoint_difference": false,
        "requested_cost": 40717,
        "selected_offer_indices": [
         0,
@@ -70356,6 +70854,19 @@
          16
         ]
        ],
+       "joint_endpoint_contribution_single_removal": false,
+       "lost_endpoint_fields_by_removed_offer": {
+        "1": [
+         [
+          0,
+          9
+         ],
+         [
+          0,
+          15
+         ]
+        ]
+       },
        "mask": 14,
        "new_offer_causal_for_next_changed": true,
        "new_offer_causal_for_next_changed_triple": true,
@@ -70485,6 +70996,7 @@
         "36128847f3b52092a78537b3dcda75af43a883e29c9c170a8b7b7b16974074fc",
         "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c"
        ],
+       "persistent_product_only_endpoint_difference": false,
        "projection_reduces_to_singleton": true,
        "requested_cost": 40717,
        "selected_offer_indices": [
@@ -70566,6 +71078,21 @@
          16
         ]
        ],
+       "joint_endpoint_contribution_single_removal": true,
+       "lost_endpoint_fields_by_removed_offer": {
+        "0": [
+         [
+          0,
+          15
+         ]
+        ],
+        "1": [
+         [
+          0,
+          9
+         ]
+        ]
+       },
        "mask": 15,
        "new_offer_causal_for_next_changed": true,
        "new_offer_causal_for_next_changed_triple": true,
@@ -70728,6 +71255,7 @@
         "121a2a755d1a0b76f41b98611992eb9f1e7e6dab8950150f468b63bff90c8ed1",
         "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c"
        ],
+       "persistent_product_only_endpoint_difference": false,
        "projection_reduces_to_singleton": true,
        "requested_cost": 40717,
        "selected_offer_indices": [
@@ -70843,6 +71371,8 @@
          15
         ]
        ],
+       "joint_endpoint_contribution_single_removal": false,
+       "lost_endpoint_fields_by_removed_offer": {},
        "mask": 1,
        "new_offer_causal_for_next_changed": true,
        "new_offer_causal_for_next_changed_triple": true,
@@ -70948,6 +71478,7 @@
        ],
        "old_function_fresh_available_after": true,
        "old_selected_retained_keys": [],
+       "persistent_product_only_endpoint_difference": false,
        "requested_cost": 40713,
        "selected_offer_indices": [
         0
@@ -70988,6 +71519,8 @@
          15
         ]
        ],
+       "joint_endpoint_contribution_single_removal": false,
+       "lost_endpoint_fields_by_removed_offer": {},
        "mask": 2,
        "new_offer_causal_for_next_changed": false,
        "new_offer_causal_for_next_changed_triple": false,
@@ -71045,6 +71578,7 @@
        "old_selected_retained_keys": [
         "c50063f89033f2ea51f0c942bd5ecd7242cfa40615386ddceebd1dacb1538baf"
        ],
+       "persistent_product_only_endpoint_difference": false,
        "requested_cost": 40713,
        "selected_offer_indices": [
         1
@@ -71096,6 +71630,8 @@
          15
         ]
        ],
+       "joint_endpoint_contribution_single_removal": false,
+       "lost_endpoint_fields_by_removed_offer": {},
        "mask": 3,
        "new_offer_causal_for_next_changed": true,
        "new_offer_causal_for_next_changed_triple": true,
@@ -71233,6 +71769,7 @@
        "old_selected_retained_keys": [
         "c50063f89033f2ea51f0c942bd5ecd7242cfa40615386ddceebd1dacb1538baf"
        ],
+       "persistent_product_only_endpoint_difference": false,
        "projection_reduces_to_singleton": true,
        "requested_cost": 40713,
        "selected_offer_indices": [
@@ -71256,9 +71793,11 @@
     "genuine_joint_outside_com3_cycle_subsets": 0,
     "genuine_joint_outside_com3_final_value_subsets": 0,
     "genuine_joint_outside_com3_full_final_subsets": 2,
+    "joint_endpoint_contribution_rows": 4,
     "multi_offer_subsets": 24,
     "new_offer_causal_next_changed_subsets": 10,
     "old_available_after_subsets": 32,
+    "persistent_product_only_rows": 7,
     "positive_rows_requiring_multi_offer_for_projection": 0,
     "positive_rows_total": 8,
     "positive_rows_with_singleton_witness": 8,
@@ -103926,31 +104465,40 @@
      "no forced reader/loop/birth/native authorization; not common Phi/9b/10 proof"
     ],
     "channel_presence_counts": {
+     "absent_token_records": 3,
      "aligned_table_window": 1,
-     "external_input_token_cost_only": 4,
+     "channel_counts_are_structural_label_counts_not_causal_effect_proof": true,
+     "external_nonabsent_token_records": 1,
      "history_delta_clear_coupling": 7,
      "instruction_word_overlap": 5,
-     "resource_shared_GRANT": 7,
-     "shared_control_P0_R0_status_child": 6
+     "resource_shared_GRANT_present_not_causal_coupling_proof": 7,
+     "shared_control_P0_R0_status_child": 6,
+     "token_records_count": 4
     },
     "conclusion": {
      "actual_coupled_records_synthesized": 7,
      "channels_observed": {
+      "absent_token_records": 3,
       "aligned_table_window": 1,
-      "external_input_token_cost_only": 4,
+      "channel_counts_are_structural_label_counts_not_causal_effect_proof": true,
+      "external_nonabsent_token_records": 1,
       "history_delta_clear_coupling": 7,
       "instruction_word_overlap": 5,
-      "resource_shared_GRANT": 7,
-      "shared_control_P0_R0_status_child": 6
+      "resource_shared_GRANT_present_not_causal_coupling_proof": 7,
+      "shared_control_P0_R0_status_child": 6,
+      "token_records_count": 4
      },
+     "external_material_input_phase_not_replayed": true,
      "full_final_state_vs_lost_triple_distinction": {
       "outside_com3_full_final_genuine": 2,
       "removals_final_value_effect_differs": 8,
       "removals_full_final_material_differs": 19,
       "removals_lost_change_triple": 10
      },
+     "full_material_endpoint_excludes_controls_history_lifecycle": true,
      "global_independent_2m_bound_not_applicable_under_coupling": true,
-     "no_whole_machine_constant_bound_claimed": true
+     "no_whole_machine_constant_bound_claimed": true,
+     "within_stage_fixed_offer_coupling_vs_cross_stage_rederivation_distinguished": true
     },
     "instances": [
      {
@@ -104167,7 +104715,7 @@
        29962
       ],
       "coupling_channels": {
-       "control_child_guard": "ALLOC24 creates live child/slot/handle; latent word0200 guard released; HALT S2->3 disables parent derive",
+       "control_child_guard": "ALLOC24 creates unfinished S1 child/slot/handle (not live S2); latent word0200 guard released; HALT S2->3 disables parent derive; no child birth",
        "history": {
         "cleared": [
          [
@@ -104676,7 +105224,7 @@
        ]
       ],
       "coupling_channels": {
-       "control_instruction": "ZERO0 changes P0 6->0 redirecting actor0 word0201 target15->9; shared word/control/history",
+       "control_instruction": "step1 ZERO0 changes P0 6->0 redirecting actor0 word0201 target15->9; shared word/control/history",
        "history": {
         "cleared": [
          [
@@ -104789,7 +105337,7 @@
        ]
       ],
       "coupling_channels": {
-       "control_instruction": "ZERO0 changes P0 6->0 redirecting actor0 word0201 target15->9; shared word/control/history",
+       "control_instruction": "step2 P0 pre/post 0->0 (no P0 change); word/target redirect already from prior stage; shared word/control/history",
        "history": {
         "cleared": [
          [
@@ -104850,14 +105398,280 @@
      "coupled_constraints": [
       "instruction-word overlap: writes to cells fields9..12 (or any aligned window) can change op/arg/word identity/target/read map of relations at that window",
       "shared controls/child: P0/R0 select all WRITE targets/values for an actor; S/CHILD/PARENT/occupancy gate derivation and child targets",
-      "history delta/clear: clear union Eff(participating)∩Delta over all participants couples target histories; next delta depends on full H'=X for cleared keys else H; token alone is cost parameter not material input",
+      "history delta/clear: clear union Eff(participating)∩Delta over all participants couples target histories; latent history retains only material M<=k<BORN on same nonfree epoch/status and resets controls; next delta depends H'; token alone cost parameter not material input",
       "aligned table window: conflict result depends on neighboring material word values and distinct writer values; table result may differ from all writers",
-      "shared resource: base+fixed612+latent276+compare+composition compared with GRANT per tick; no independent per-target budget",
+      "shared resource: base+fixed612+latent276+compare+composition compared with GRANT per tick; presence of shared GRANT not proof of causal resource coupling",
       "two output metrics: next changed-triple differs from full next-final-state material diff; persistent prior product can differ without lost next change (BASE2 child15)"
      ],
      "coupled_state": "A state/transition where material targets are linked by at least one frozen-law channel: shared instruction-word cells, shared actor controls (P0,R0,S,CHILD/PARENT), aligned table windows, history delta/clear union, shared GRANT, or measured token cost parameter.",
      "joint_condition": "A cross-target coupled organization transition must be evaluated jointly over all linked target cells, words/controls, history keys, table conflicts and total resource cost; per-target <=2 offer compression cannot be unioned independently because changing one target may alter another relation's word/target/eligibility/guard/table result or history clear.",
      "scope": "structural synthesis and constraints from existing whole-network records, not disjoint enumeration/larger subset grid/renamed classifier; no native reachability/Q/credit/ROM/SHA/physical proof; input phase boundary excludes external material replay"
+    }
+   },
+   "cross_stage_coupling_construction": {
+    "boundaries": [
+     "explicit construction reuses archived fixed8 chain and controlled removals; no new coordinate variant/native run",
+     "within-stage vs cross-stage distinction follows frozen relation_stage_model order: derive offers once then compose/update history",
+     "resource costs/GRANT/history/controls recorded; no forced reader/loop/birth; 92 research object",
+     "no common Phi/9b/10 proof; GAP13/U10 OPEN"
+    ],
+    "cross_stage_construction": {
+     "archived_case": "fixed8 S_uh2_rule_chain call0->call1",
+     "controlled_old_offer_removals": [
+      {
+       "history_cleared_diff": true,
+       "lost_next_changed_material": [
+        [
+         [
+          0,
+          15
+         ],
+         2
+        ]
+       ],
+       "lost_next_delta_keys": [
+        [
+         0,
+         9
+        ]
+       ],
+       "lost_next_participants": [
+        [
+         0,
+         0
+        ]
+       ],
+       "removed_offer": {
+        "actor": 1,
+        "address": 48,
+        "functional_map_key": "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c",
+        "kind": "WRITE",
+        "word": [
+         0,
+         2,
+         0,
+         2
+        ],
+        "writes": [
+         [
+          [
+           0,
+           9
+          ],
+          0
+         ]
+        ]
+       }
+      },
+      {
+       "history_cleared_diff": true,
+       "lost_next_changed_material": [
+        [
+         [
+          0,
+          15
+         ],
+         2
+        ]
+       ],
+       "lost_next_delta_keys": [
+        [
+         0,
+         12
+        ]
+       ],
+       "lost_next_participants": [
+        [
+         0,
+         0
+        ]
+       ],
+       "removed_offer": {
+        "actor": 2,
+        "address": 48,
+        "functional_map_key": "121a2a755d1a0b76f41b98611992eb9f1e7e6dab8950150f468b63bff90c8ed1",
+        "kind": "WRITE",
+        "word": [
+         0,
+         2,
+         0,
+         2
+        ],
+        "writes": [
+         [
+          [
+           0,
+           12
+          ],
+          1
+         ]
+        ]
+       }
+      }
+     ],
+     "history_note": "stage0 cleared/delta recorded; stage1 delta reflects composed material changes; controls reset per frozen latent history",
+     "input_note": "archived token1114112 ABSENT cost parameter; no external material input phase replayed",
+     "resource_bound": {
+      "GRANT": 53248,
+      "both_within_GRANT": true,
+      "stage0_cost": 40696,
+      "stage1_cost": 40709
+     },
+     "stage0_changed_material": [
+      {
+       "field": [
+        0,
+        9
+       ],
+       "pre": 2,
+       "value": 0
+      },
+      {
+       "field": [
+        0,
+        12
+       ],
+       "pre": 0,
+       "value": 1
+      }
+     ],
+     "stage0_cleared_keys": [
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       2
+      ]
+     ],
+     "stage0_cost": 40696,
+     "stage0_delta_keys": [
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       2
+      ]
+     ],
+     "stage0_offers": [
+      {
+       "actor": 1,
+       "address": 48,
+       "is_singleton_target_write": true,
+       "kind": "WRITE",
+       "word": [
+        0,
+        2,
+        0,
+        2
+       ],
+       "writes": [
+        [
+         [
+          0,
+          9
+         ],
+         0
+        ]
+       ]
+      },
+      {
+       "actor": 2,
+       "address": 48,
+       "is_singleton_target_write": true,
+       "kind": "WRITE",
+       "word": [
+        0,
+        2,
+        0,
+        2
+       ],
+       "writes": [
+        [
+         [
+          0,
+          12
+         ],
+         1
+        ]
+       ]
+      }
+     ],
+     "stage1_changed_material": [
+      {
+       "field": [
+        0,
+        15
+       ],
+       "pre": 0,
+       "value": 2
+      }
+     ],
+     "stage1_cost": 40709,
+     "stage1_new_relation": {
+      "actor": 0,
+      "address": 0,
+      "kind": "WRITE",
+      "word": [
+       0,
+       2,
+       0,
+       1
+      ],
+      "writes": [
+       [
+        [
+         0,
+         15
+        ],
+        2
+       ]
+      ]
+     },
+     "stage1_word_fields9_12": [
+      0,
+      2,
+      0,
+      1
+     ],
+     "target_generation": {
+      "both_old_offers_needed_for_stage1_new_relation_or_changed15": true,
+      "stage0_targets": [
+       [
+        0,
+        9
+       ],
+       [
+        0,
+        12
+       ]
+      ],
+      "stage1_new_target": [
+       0,
+       15
+      ],
+      "word_channel": "writes to actor0 fields9 and12 plus existing fields10=2,11=0 form next word0201; next derive creates new relation actor0addr0 writing field15=2 changed"
+     }
+    },
+    "name": "XSC-1 explicit cross-stage coupled construction and within-stage operator theorem",
+    "scoped_theorem": {
+     "fixed8_coupling_counts": {
+      "stage0_distinct_targets": 2,
+      "stage0_offers": 2,
+      "stage1_new_relation_offer": 1,
+      "total_across_two_stages_to_new_target": 3
+     },
+     "no_general_2m_impossibility": true,
+     "scope": "one actual archived fixed8 coupled construction plus operator-order proof; not new native/reachability/global bound",
+     "statement": "A general whole-process 2m bound or impossibility does NOT follow from within-stage per-target bounds. Cross-stage word/control/history rederivation can create a new target (field15) whose realization requires both prior disjoint-target offers plus next-stage offer; conversely no unconditional cross-stage coupling theorem/impossibility beyond exhibited frozen channels. Within-stage independent 2m bound remains valid only when offers are fixed and independence/no blocking holds."
+    },
+    "within_stage_theorem": {
+     "no_same_stage_rederivation": true,
+     "operator_order": "derive(X,H,tick) -> fixed offers; prepare/commit composition & history update -> X',H'; only next stage derive(X',H',tick+1) sees control/word changes.",
+     "statement": "At a fixed relation-stage step, the set of derived relation maps is computed from the pre-state X/H before composition and is not re-derived as offers write. Within that step, a material target's realized value depends only on distinct writer values at that target (plus table/blocking); writes to other targets or controls cannot alter already-derived offer targets/words until the next stage. Hence independent per-target bounds apply only within a single fixed offer set, not to dynamical word/control coupling."
     }
    },
    "exact_inheritance_constraints_conditional_on_exact_projection_not_universal_necessity": true,
@@ -106125,6 +106939,15 @@
           2
          ]
         ],
+        "joint_endpoint_contribution_single_removal": false,
+        "lost_endpoint_fields_by_removed_offer": {
+         "0": [
+          [
+           0,
+           12
+          ]
+         ]
+        },
         "mask": 1,
         "new_offer_causal_for_next_changed": false,
         "new_offer_causal_for_next_changed_triple": false,
@@ -106218,6 +107041,7 @@
         "old_selected_retained_keys": [
          "c1b66dd7888757c06b740528ccd9df2c9ea4bc1b537064b291f4c3b34eaaf364"
         ],
+        "persistent_product_only_endpoint_difference": true,
         "requested_cost": 40712,
         "selected_offer_indices": [
          0
@@ -106272,6 +107096,8 @@
           2
          ]
         ],
+        "joint_endpoint_contribution_single_removal": false,
+        "lost_endpoint_fields_by_removed_offer": {},
         "mask": 2,
         "new_offer_causal_for_next_changed": false,
         "new_offer_causal_for_next_changed_triple": false,
@@ -106291,6 +107117,7 @@
         "old_selected_retained_keys": [
          "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c"
         ],
+        "persistent_product_only_endpoint_difference": false,
         "requested_cost": 40712,
         "selected_offer_indices": [
          1
@@ -106361,6 +107188,15 @@
           2
          ]
         ],
+        "joint_endpoint_contribution_single_removal": false,
+        "lost_endpoint_fields_by_removed_offer": {
+         "0": [
+          [
+           2,
+           15
+          ]
+         ]
+        },
         "mask": 3,
         "new_offer_causal_for_next_changed": false,
         "new_offer_causal_for_next_changed_triple": false,
@@ -106439,6 +107275,7 @@
          "c1b66dd7888757c06b740528ccd9df2c9ea4bc1b537064b291f4c3b34eaaf364",
          "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c"
         ],
+        "persistent_product_only_endpoint_difference": true,
         "requested_cost": 40712,
         "selected_offer_indices": [
          0,
@@ -106503,6 +107340,8 @@
           2
          ]
         ],
+        "joint_endpoint_contribution_single_removal": false,
+        "lost_endpoint_fields_by_removed_offer": {},
         "mask": 4,
         "new_offer_causal_for_next_changed": false,
         "new_offer_causal_for_next_changed_triple": false,
@@ -106549,6 +107388,7 @@
         "old_selected_retained_keys": [
          "121a2a755d1a0b76f41b98611992eb9f1e7e6dab8950150f468b63bff90c8ed1"
         ],
+        "persistent_product_only_endpoint_difference": false,
         "requested_cost": 40712,
         "selected_offer_indices": [
          2
@@ -106627,6 +107467,15 @@
           2
          ]
         ],
+        "joint_endpoint_contribution_single_removal": false,
+        "lost_endpoint_fields_by_removed_offer": {
+         "0": [
+          [
+           2,
+           15
+          ]
+         ]
+        },
         "mask": 5,
         "new_offer_causal_for_next_changed": false,
         "new_offer_causal_for_next_changed_triple": false,
@@ -106725,6 +107574,7 @@
         "old_selected_retained_keys": [
          "121a2a755d1a0b76f41b98611992eb9f1e7e6dab8950150f468b63bff90c8ed1"
         ],
+        "persistent_product_only_endpoint_difference": true,
         "requested_cost": 40712,
         "selected_offer_indices": [
          0,
@@ -106794,6 +107644,8 @@
           2
          ]
         ],
+        "joint_endpoint_contribution_single_removal": false,
+        "lost_endpoint_fields_by_removed_offer": {},
         "mask": 6,
         "new_offer_causal_for_next_changed": false,
         "new_offer_causal_for_next_changed_triple": false,
@@ -106842,6 +107694,7 @@
          "121a2a755d1a0b76f41b98611992eb9f1e7e6dab8950150f468b63bff90c8ed1",
          "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c"
         ],
+        "persistent_product_only_endpoint_difference": false,
         "requested_cost": 40712,
         "selected_offer_indices": [
          1,
@@ -106926,6 +107779,15 @@
           2
          ]
         ],
+        "joint_endpoint_contribution_single_removal": false,
+        "lost_endpoint_fields_by_removed_offer": {
+         "0": [
+          [
+           2,
+           15
+          ]
+         ]
+        },
         "mask": 7,
         "new_offer_causal_for_next_changed": false,
         "new_offer_causal_for_next_changed_triple": false,
@@ -107026,6 +107888,7 @@
          "121a2a755d1a0b76f41b98611992eb9f1e7e6dab8950150f468b63bff90c8ed1",
          "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c"
         ],
+        "persistent_product_only_endpoint_difference": true,
         "requested_cost": 40712,
         "selected_offer_indices": [
          0,
@@ -107189,6 +108052,8 @@
           12
          ]
         ],
+        "joint_endpoint_contribution_single_removal": false,
+        "lost_endpoint_fields_by_removed_offer": {},
         "mask": 1,
         "new_offer_causal_for_next_changed": false,
         "new_offer_causal_for_next_changed_triple": false,
@@ -107267,6 +108132,7 @@
         ],
         "old_function_fresh_available_after": true,
         "old_selected_retained_keys": [],
+        "persistent_product_only_endpoint_difference": false,
         "requested_cost": 40705,
         "selected_offer_indices": [
          0
@@ -107313,6 +108179,8 @@
           12
          ]
         ],
+        "joint_endpoint_contribution_single_removal": false,
+        "lost_endpoint_fields_by_removed_offer": {},
         "mask": 2,
         "new_offer_causal_for_next_changed": false,
         "new_offer_causal_for_next_changed_triple": false,
@@ -107332,6 +108200,7 @@
         "old_selected_retained_keys": [
          "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c"
         ],
+        "persistent_product_only_endpoint_difference": false,
         "requested_cost": 40705,
         "selected_offer_indices": [
          1
@@ -107398,6 +108267,15 @@
           12
          ]
         ],
+        "joint_endpoint_contribution_single_removal": false,
+        "lost_endpoint_fields_by_removed_offer": {
+         "0": [
+          [
+           0,
+           10
+          ]
+         ]
+        },
         "mask": 3,
         "new_offer_causal_for_next_changed": false,
         "new_offer_causal_for_next_changed_triple": false,
@@ -107479,6 +108357,7 @@
         "old_selected_retained_keys": [
          "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c"
         ],
+        "persistent_product_only_endpoint_difference": true,
         "requested_cost": 40705,
         "selected_offer_indices": [
          0,
@@ -107526,6 +108405,8 @@
           12
          ]
         ],
+        "joint_endpoint_contribution_single_removal": false,
+        "lost_endpoint_fields_by_removed_offer": {},
         "mask": 4,
         "new_offer_causal_for_next_changed": false,
         "new_offer_causal_for_next_changed_triple": false,
@@ -107545,6 +108426,7 @@
         "old_selected_retained_keys": [
          "121a2a755d1a0b76f41b98611992eb9f1e7e6dab8950150f468b63bff90c8ed1"
         ],
+        "persistent_product_only_endpoint_difference": false,
         "requested_cost": 40705,
         "selected_offer_indices": [
          2
@@ -107611,6 +108493,15 @@
           12
          ]
         ],
+        "joint_endpoint_contribution_single_removal": false,
+        "lost_endpoint_fields_by_removed_offer": {
+         "0": [
+          [
+           0,
+           10
+          ]
+         ]
+        },
         "mask": 5,
         "new_offer_causal_for_next_changed": false,
         "new_offer_causal_for_next_changed_triple": false,
@@ -107692,6 +108583,7 @@
         "old_selected_retained_keys": [
          "121a2a755d1a0b76f41b98611992eb9f1e7e6dab8950150f468b63bff90c8ed1"
         ],
+        "persistent_product_only_endpoint_difference": true,
         "requested_cost": 40705,
         "selected_offer_indices": [
          0,
@@ -107740,6 +108632,8 @@
           12
          ]
         ],
+        "joint_endpoint_contribution_single_removal": false,
+        "lost_endpoint_fields_by_removed_offer": {},
         "mask": 6,
         "new_offer_causal_for_next_changed": false,
         "new_offer_causal_for_next_changed_triple": false,
@@ -107761,6 +108655,7 @@
          "121a2a755d1a0b76f41b98611992eb9f1e7e6dab8950150f468b63bff90c8ed1",
          "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c"
         ],
+        "persistent_product_only_endpoint_difference": false,
         "requested_cost": 40705,
         "selected_offer_indices": [
          1,
@@ -107829,6 +108724,15 @@
           12
          ]
         ],
+        "joint_endpoint_contribution_single_removal": false,
+        "lost_endpoint_fields_by_removed_offer": {
+         "0": [
+          [
+           0,
+           10
+          ]
+         ]
+        },
         "mask": 7,
         "new_offer_causal_for_next_changed": false,
         "new_offer_causal_for_next_changed_triple": false,
@@ -107912,6 +108816,7 @@
          "121a2a755d1a0b76f41b98611992eb9f1e7e6dab8950150f468b63bff90c8ed1",
          "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c"
         ],
+        "persistent_product_only_endpoint_difference": true,
         "requested_cost": 40705,
         "selected_offer_indices": [
          0,
@@ -108239,6 +109144,8 @@
           6
          ]
         ],
+        "joint_endpoint_contribution_single_removal": false,
+        "lost_endpoint_fields_by_removed_offer": {},
         "mask": 1,
         "new_offer_causal_for_next_changed": false,
         "new_offer_causal_for_next_changed_triple": false,
@@ -108384,6 +109291,7 @@
         "old_selected_retained_keys": [
          "c297b62837dc836ca76a1f4ef02383c3a1994a65c648fd42cda4b40652e184c1"
         ],
+        "persistent_product_only_endpoint_difference": false,
         "requested_cost": 29969,
         "selected_offer_indices": [
          0
@@ -108533,6 +109441,8 @@
           6
          ]
         ],
+        "joint_endpoint_contribution_single_removal": false,
+        "lost_endpoint_fields_by_removed_offer": {},
         "mask": 2,
         "new_offer_causal_for_next_changed": false,
         "new_offer_causal_for_next_changed_triple": false,
@@ -108686,6 +109596,7 @@
         "old_selected_retained_keys": [
          "355592a95f2531411a72fb96ea997caf53a66a781913214ce739d43afd92a2ae"
         ],
+        "persistent_product_only_endpoint_difference": false,
         "requested_cost": 29969,
         "selected_offer_indices": [
          1
@@ -108853,6 +109764,8 @@
           6
          ]
         ],
+        "joint_endpoint_contribution_single_removal": false,
+        "lost_endpoint_fields_by_removed_offer": {},
         "mask": 3,
         "new_offer_causal_for_next_changed": false,
         "new_offer_causal_for_next_changed_triple": false,
@@ -109020,6 +109933,7 @@
          "355592a95f2531411a72fb96ea997caf53a66a781913214ce739d43afd92a2ae",
          "c297b62837dc836ca76a1f4ef02383c3a1994a65c648fd42cda4b40652e184c1"
         ],
+        "persistent_product_only_endpoint_difference": false,
         "requested_cost": 29969,
         "selected_offer_indices": [
          0,
@@ -109150,6 +110064,8 @@
           6
          ]
         ],
+        "joint_endpoint_contribution_single_removal": false,
+        "lost_endpoint_fields_by_removed_offer": {},
         "mask": 4,
         "new_offer_causal_for_next_changed": false,
         "new_offer_causal_for_next_changed_triple": false,
@@ -109307,6 +110223,7 @@
         "old_selected_retained_keys": [
          "318db9a6e9a5da6107331ab4d484047635ec6a17b29a99f175e165bc00c9aba9"
         ],
+        "persistent_product_only_endpoint_difference": false,
         "requested_cost": 29969,
         "selected_offer_indices": [
          2
@@ -109478,6 +110395,8 @@
           6
          ]
         ],
+        "joint_endpoint_contribution_single_removal": false,
+        "lost_endpoint_fields_by_removed_offer": {},
         "mask": 5,
         "new_offer_causal_for_next_changed": false,
         "new_offer_causal_for_next_changed_triple": false,
@@ -109662,6 +110581,7 @@
          "318db9a6e9a5da6107331ab4d484047635ec6a17b29a99f175e165bc00c9aba9",
          "c297b62837dc836ca76a1f4ef02383c3a1994a65c648fd42cda4b40652e184c1"
         ],
+        "persistent_product_only_endpoint_difference": false,
         "requested_cost": 29969,
         "selected_offer_indices": [
          0,
@@ -109826,6 +110746,8 @@
           6
          ]
         ],
+        "joint_endpoint_contribution_single_removal": false,
+        "lost_endpoint_fields_by_removed_offer": {},
         "mask": 6,
         "new_offer_causal_for_next_changed": false,
         "new_offer_causal_for_next_changed_triple": false,
@@ -110018,6 +110940,7 @@
          "318db9a6e9a5da6107331ab4d484047635ec6a17b29a99f175e165bc00c9aba9",
          "355592a95f2531411a72fb96ea997caf53a66a781913214ce739d43afd92a2ae"
         ],
+        "persistent_product_only_endpoint_difference": false,
         "requested_cost": 29969,
         "selected_offer_indices": [
          1,
@@ -110200,6 +111123,8 @@
           6
          ]
         ],
+        "joint_endpoint_contribution_single_removal": false,
+        "lost_endpoint_fields_by_removed_offer": {},
         "mask": 7,
         "new_offer_causal_for_next_changed": false,
         "new_offer_causal_for_next_changed_triple": false,
@@ -110406,6 +111331,7 @@
          "355592a95f2531411a72fb96ea997caf53a66a781913214ce739d43afd92a2ae",
          "c297b62837dc836ca76a1f4ef02383c3a1994a65c648fd42cda4b40652e184c1"
         ],
+        "persistent_product_only_endpoint_difference": false,
         "requested_cost": 29969,
         "selected_offer_indices": [
          0,
@@ -110604,6 +111530,8 @@
           16
          ]
         ],
+        "joint_endpoint_contribution_single_removal": false,
+        "lost_endpoint_fields_by_removed_offer": {},
         "mask": 1,
         "new_offer_causal_for_next_changed": false,
         "new_offer_causal_for_next_changed_triple": false,
@@ -110684,6 +111612,7 @@
         "old_selected_retained_keys": [
          "57da9c0fd0540ef3afd7ce021ad2f34b6b30cf4acdd84024367119641761793e"
         ],
+        "persistent_product_only_endpoint_difference": false,
         "requested_cost": 40717,
         "selected_offer_indices": [
          0
@@ -110740,6 +111669,19 @@
           16
          ]
         ],
+        "joint_endpoint_contribution_single_removal": false,
+        "lost_endpoint_fields_by_removed_offer": {
+         "1": [
+          [
+           0,
+           9
+          ],
+          [
+           0,
+           15
+          ]
+         ]
+        },
         "mask": 2,
         "new_offer_causal_for_next_changed": true,
         "new_offer_causal_for_next_changed_triple": true,
@@ -110881,6 +111823,7 @@
         "old_selected_retained_keys": [
          "36128847f3b52092a78537b3dcda75af43a883e29c9c170a8b7b7b16974074fc"
         ],
+        "persistent_product_only_endpoint_difference": false,
         "requested_cost": 40717,
         "selected_offer_indices": [
          1
@@ -110956,6 +111899,21 @@
           16
          ]
         ],
+        "joint_endpoint_contribution_single_removal": true,
+        "lost_endpoint_fields_by_removed_offer": {
+         "0": [
+          [
+           0,
+           15
+          ]
+         ],
+         "1": [
+          [
+           0,
+           9
+          ]
+         ]
+        },
         "mask": 3,
         "new_offer_causal_for_next_changed": true,
         "new_offer_causal_for_next_changed_triple": true,
@@ -111113,6 +112071,7 @@
         ],
         "old_function_fresh_available_after": true,
         "old_selected_retained_keys": [],
+        "persistent_product_only_endpoint_difference": false,
         "projection_reduces_to_singleton": true,
         "requested_cost": 40717,
         "selected_offer_indices": [
@@ -111166,6 +112125,8 @@
           16
          ]
         ],
+        "joint_endpoint_contribution_single_removal": false,
+        "lost_endpoint_fields_by_removed_offer": {},
         "mask": 4,
         "new_offer_causal_for_next_changed": false,
         "new_offer_causal_for_next_changed_triple": false,
@@ -111216,6 +112177,7 @@
         "old_selected_retained_keys": [
          "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c"
         ],
+        "persistent_product_only_endpoint_difference": false,
         "requested_cost": 40717,
         "selected_offer_indices": [
          2
@@ -111290,6 +112252,8 @@
           16
          ]
         ],
+        "joint_endpoint_contribution_single_removal": false,
+        "lost_endpoint_fields_by_removed_offer": {},
         "mask": 5,
         "new_offer_causal_for_next_changed": false,
         "new_offer_causal_for_next_changed_triple": false,
@@ -111372,6 +112336,7 @@
          "57da9c0fd0540ef3afd7ce021ad2f34b6b30cf4acdd84024367119641761793e",
          "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c"
         ],
+        "persistent_product_only_endpoint_difference": false,
         "requested_cost": 40717,
         "selected_offer_indices": [
          0,
@@ -111438,6 +112403,19 @@
           16
          ]
         ],
+        "joint_endpoint_contribution_single_removal": false,
+        "lost_endpoint_fields_by_removed_offer": {
+         "1": [
+          [
+           0,
+           9
+          ],
+          [
+           0,
+           15
+          ]
+         ]
+        },
         "mask": 6,
         "new_offer_causal_for_next_changed": true,
         "new_offer_causal_for_next_changed_triple": true,
@@ -111565,6 +112543,7 @@
          "36128847f3b52092a78537b3dcda75af43a883e29c9c170a8b7b7b16974074fc",
          "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c"
         ],
+        "persistent_product_only_endpoint_difference": false,
         "projection_reduces_to_singleton": true,
         "requested_cost": 40717,
         "selected_offer_indices": [
@@ -111644,6 +112623,21 @@
           16
          ]
         ],
+        "joint_endpoint_contribution_single_removal": true,
+        "lost_endpoint_fields_by_removed_offer": {
+         "0": [
+          [
+           0,
+           15
+          ]
+         ],
+         "1": [
+          [
+           0,
+           9
+          ]
+         ]
+        },
         "mask": 7,
         "new_offer_causal_for_next_changed": true,
         "new_offer_causal_for_next_changed_triple": true,
@@ -111804,6 +112798,7 @@
         "old_selected_retained_keys": [
          "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c"
         ],
+        "persistent_product_only_endpoint_difference": false,
         "projection_reduces_to_singleton": true,
         "requested_cost": 40717,
         "selected_offer_indices": [
@@ -111858,6 +112853,8 @@
           16
          ]
         ],
+        "joint_endpoint_contribution_single_removal": false,
+        "lost_endpoint_fields_by_removed_offer": {},
         "mask": 8,
         "new_offer_causal_for_next_changed": false,
         "new_offer_causal_for_next_changed_triple": false,
@@ -111908,6 +112905,7 @@
         "old_selected_retained_keys": [
          "121a2a755d1a0b76f41b98611992eb9f1e7e6dab8950150f468b63bff90c8ed1"
         ],
+        "persistent_product_only_endpoint_difference": false,
         "requested_cost": 40717,
         "selected_offer_indices": [
          3
@@ -111982,6 +112980,8 @@
           16
          ]
         ],
+        "joint_endpoint_contribution_single_removal": false,
+        "lost_endpoint_fields_by_removed_offer": {},
         "mask": 9,
         "new_offer_causal_for_next_changed": false,
         "new_offer_causal_for_next_changed_triple": false,
@@ -112064,6 +113064,7 @@
          "121a2a755d1a0b76f41b98611992eb9f1e7e6dab8950150f468b63bff90c8ed1",
          "57da9c0fd0540ef3afd7ce021ad2f34b6b30cf4acdd84024367119641761793e"
         ],
+        "persistent_product_only_endpoint_difference": false,
         "requested_cost": 40717,
         "selected_offer_indices": [
          0,
@@ -112130,6 +113131,19 @@
           16
          ]
         ],
+        "joint_endpoint_contribution_single_removal": false,
+        "lost_endpoint_fields_by_removed_offer": {
+         "1": [
+          [
+           0,
+           9
+          ],
+          [
+           0,
+           15
+          ]
+         ]
+        },
         "mask": 10,
         "new_offer_causal_for_next_changed": true,
         "new_offer_causal_for_next_changed_triple": true,
@@ -112257,6 +113271,7 @@
          "121a2a755d1a0b76f41b98611992eb9f1e7e6dab8950150f468b63bff90c8ed1",
          "36128847f3b52092a78537b3dcda75af43a883e29c9c170a8b7b7b16974074fc"
         ],
+        "persistent_product_only_endpoint_difference": false,
         "projection_reduces_to_singleton": true,
         "requested_cost": 40717,
         "selected_offer_indices": [
@@ -112336,6 +113351,21 @@
           16
          ]
         ],
+        "joint_endpoint_contribution_single_removal": true,
+        "lost_endpoint_fields_by_removed_offer": {
+         "0": [
+          [
+           0,
+           15
+          ]
+         ],
+         "1": [
+          [
+           0,
+           9
+          ]
+         ]
+        },
         "mask": 11,
         "new_offer_causal_for_next_changed": true,
         "new_offer_causal_for_next_changed_triple": true,
@@ -112496,6 +113526,7 @@
         "old_selected_retained_keys": [
          "121a2a755d1a0b76f41b98611992eb9f1e7e6dab8950150f468b63bff90c8ed1"
         ],
+        "persistent_product_only_endpoint_difference": false,
         "projection_reduces_to_singleton": true,
         "requested_cost": 40717,
         "selected_offer_indices": [
@@ -112551,6 +113582,8 @@
           16
          ]
         ],
+        "joint_endpoint_contribution_single_removal": false,
+        "lost_endpoint_fields_by_removed_offer": {},
         "mask": 12,
         "new_offer_causal_for_next_changed": false,
         "new_offer_causal_for_next_changed_triple": false,
@@ -112603,6 +113636,7 @@
          "121a2a755d1a0b76f41b98611992eb9f1e7e6dab8950150f468b63bff90c8ed1",
          "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c"
         ],
+        "persistent_product_only_endpoint_difference": false,
         "requested_cost": 40717,
         "selected_offer_indices": [
          2,
@@ -112679,6 +113713,8 @@
           16
          ]
         ],
+        "joint_endpoint_contribution_single_removal": false,
+        "lost_endpoint_fields_by_removed_offer": {},
         "mask": 13,
         "new_offer_causal_for_next_changed": false,
         "new_offer_causal_for_next_changed_triple": false,
@@ -112763,6 +113799,7 @@
          "57da9c0fd0540ef3afd7ce021ad2f34b6b30cf4acdd84024367119641761793e",
          "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c"
         ],
+        "persistent_product_only_endpoint_difference": false,
         "requested_cost": 40717,
         "selected_offer_indices": [
          0,
@@ -112831,6 +113868,19 @@
           16
          ]
         ],
+        "joint_endpoint_contribution_single_removal": false,
+        "lost_endpoint_fields_by_removed_offer": {
+         "1": [
+          [
+           0,
+           9
+          ],
+          [
+           0,
+           15
+          ]
+         ]
+        },
         "mask": 14,
         "new_offer_causal_for_next_changed": true,
         "new_offer_causal_for_next_changed_triple": true,
@@ -112960,6 +114010,7 @@
          "36128847f3b52092a78537b3dcda75af43a883e29c9c170a8b7b7b16974074fc",
          "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c"
         ],
+        "persistent_product_only_endpoint_difference": false,
         "projection_reduces_to_singleton": true,
         "requested_cost": 40717,
         "selected_offer_indices": [
@@ -113041,6 +114092,21 @@
           16
          ]
         ],
+        "joint_endpoint_contribution_single_removal": true,
+        "lost_endpoint_fields_by_removed_offer": {
+         "0": [
+          [
+           0,
+           15
+          ]
+         ],
+         "1": [
+          [
+           0,
+           9
+          ]
+         ]
+        },
         "mask": 15,
         "new_offer_causal_for_next_changed": true,
         "new_offer_causal_for_next_changed_triple": true,
@@ -113203,6 +114269,7 @@
          "121a2a755d1a0b76f41b98611992eb9f1e7e6dab8950150f468b63bff90c8ed1",
          "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c"
         ],
+        "persistent_product_only_endpoint_difference": false,
         "projection_reduces_to_singleton": true,
         "requested_cost": 40717,
         "selected_offer_indices": [
@@ -113318,6 +114385,8 @@
           15
          ]
         ],
+        "joint_endpoint_contribution_single_removal": false,
+        "lost_endpoint_fields_by_removed_offer": {},
         "mask": 1,
         "new_offer_causal_for_next_changed": true,
         "new_offer_causal_for_next_changed_triple": true,
@@ -113423,6 +114492,7 @@
         ],
         "old_function_fresh_available_after": true,
         "old_selected_retained_keys": [],
+        "persistent_product_only_endpoint_difference": false,
         "requested_cost": 40713,
         "selected_offer_indices": [
          0
@@ -113463,6 +114533,8 @@
           15
          ]
         ],
+        "joint_endpoint_contribution_single_removal": false,
+        "lost_endpoint_fields_by_removed_offer": {},
         "mask": 2,
         "new_offer_causal_for_next_changed": false,
         "new_offer_causal_for_next_changed_triple": false,
@@ -113520,6 +114592,7 @@
         "old_selected_retained_keys": [
          "c50063f89033f2ea51f0c942bd5ecd7242cfa40615386ddceebd1dacb1538baf"
         ],
+        "persistent_product_only_endpoint_difference": false,
         "requested_cost": 40713,
         "selected_offer_indices": [
          1
@@ -113571,6 +114644,8 @@
           15
          ]
         ],
+        "joint_endpoint_contribution_single_removal": false,
+        "lost_endpoint_fields_by_removed_offer": {},
         "mask": 3,
         "new_offer_causal_for_next_changed": true,
         "new_offer_causal_for_next_changed_triple": true,
@@ -113708,6 +114783,7 @@
         "old_selected_retained_keys": [
          "c50063f89033f2ea51f0c942bd5ecd7242cfa40615386ddceebd1dacb1538baf"
         ],
+        "persistent_product_only_endpoint_difference": false,
         "projection_reduces_to_singleton": true,
         "requested_cost": 40713,
         "selected_offer_indices": [
@@ -113731,9 +114807,11 @@
      "genuine_joint_outside_com3_cycle_subsets": 0,
      "genuine_joint_outside_com3_final_value_subsets": 0,
      "genuine_joint_outside_com3_full_final_subsets": 2,
+     "joint_endpoint_contribution_rows": 4,
      "multi_offer_subsets": 24,
      "new_offer_causal_next_changed_subsets": 10,
      "old_available_after_subsets": 32,
+     "persistent_product_only_rows": 7,
      "positive_rows_requiring_multi_offer_for_projection": 0,
      "positive_rows_total": 8,
      "positive_rows_with_singleton_witness": 8,

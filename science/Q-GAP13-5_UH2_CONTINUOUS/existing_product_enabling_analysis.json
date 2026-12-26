@@ -14097,7 +14097,7 @@
   "supported_instruction_requires_prefix_change_from_2_1": true,
   "write_fields_disjoint_from_prefix_fields": true
  },
- "schema": "u1r-uh2-existing-product-enabling-analysis-v44-aud883-888",
+ "schema": "u1r-uh2-existing-product-enabling-analysis-v45-aud889-894",
  "sources": {
   "continuous8": {
    "path": "artifacts/U1_R_UNIFIED/unified_history_v2/continuous_validation_8_result.json",
@@ -62539,14 +62539,14 @@
     "multi_offer_genuine_joint_observed": true,
     "scoped_obstruction_within_this_discriminating_domain": {
      "beyond_com3_cycle_count": 0,
-     "statement": "Within the explicit 5-state coupled subset domain, singleton persistence is distinguished from genuine multi-offer new-product-causal next-step development; if genuine_joint_outside_COM3_cycle count is 0, no such beyond-COM3-cycle instance exists in this domain; this is a strict finite-domain obstruction, not universal impossibility."
+     "statement": "Within the explicit 5-state coupled subset domain, all 8 genuine rows have singleton containment with same exact next changed material and old availability; zero positive rows require multi-offer for this projection. Outside COM3 cycle count is 0 for recorded predicate; this is finite-domain observation, not structural impossibility or requirement redundancy never contributes."
     },
     "singleton_persistence_observed": true
    },
    "distinction_definitions": {
-    "genuine_joint_multi_offer_development": "subset size>=2, old designated function fresh-available after, next-step changed material nonempty, and removal of at least one new-designated offer causally loses next changed material; status COMMIT/Q valid",
+    "genuine_joint_multi_offer_development": "subset size>=2, old designated function fresh-available after, current and next status COMMIT, next changed material nonempty, removal of at least one actual participating new-designated offer causally loses next changed material; reject branch counted not causal",
     "history_input_resource": "history delta/cleared recorded; token only input-cost parameter (not new material input); requested cost/Q/status recorded; compare cost fixed retrospective",
-    "old_available_vs_selected_retained": "old maps fresh derive availability can be latent/nonparticipant; selected retained maps require current participation and fresh rederive",
+    "old_available_vs_selected_retained": "old maps fresh derive availability is existential, not actual old participation or preservation of all functions; selected retained maps require current participation and fresh rederive; old references differ by state; new relative map may be redirected/restored not endogenous formation",
     "singleton_persistence": "single-offer subset produces current changed material and selected map fresh-reappears; does not prove multi-offer joint development"
    },
    "domain": "explicit 5 coupled states BASE2, CONS1, BASE1, COM3 step1, COM3 step2; all nonempty subsets of eligible offers; includes history H/delta/cleared, token input-cost parameter, current/next resource/Q/status, and causal removal of each new-vs-old-designated offer",
@@ -62649,6 +62649,12 @@
      "old_maps_designated_count": 2,
      "rows": [
       {
+       "actual_new_participating_indices": [
+        0
+       ],
+       "actual_participating_indices": [
+        0
+       ],
        "current_changed_material": [
         {
          "field": [
@@ -62719,6 +62725,10 @@
           }
          ],
          "lost_next_changed_material": [],
+         "lost_next_final_value_effects": [],
+         "next_requested_cost_without": 40712,
+         "next_status_without": "COMMIT",
+         "reject_branch_not_causal_loss": false,
          "removed_new_offer_index": 0,
          "removed_offer": {
           "actor": 0,
@@ -62746,6 +62756,12 @@
          "status_without": "COMMIT"
         }
        ],
+       "next_actual_participants": [
+        [
+         0,
+         0
+        ]
+       ],
        "next_changed_material": [],
        "next_delta_keys": [
         [
@@ -62753,12 +62769,7 @@
          15
         ]
        ],
-       "next_eligible_loci": [
-        [
-         0,
-         0
-        ]
-       ],
+       "next_requested_cost": 40712,
        "next_status": "COMMIT",
        "offer_indices": [
         0
@@ -62768,11 +62779,18 @@
         "c1b66dd7888757c06b740528ccd9df2c9ea4bc1b537064b291f4c3b34eaaf364"
        ],
        "requested_cost": 40712,
+       "selected_offer_indices": [
+        0
+       ],
        "singleton_persistence_only": true,
        "status": "COMMIT",
        "subset_size": 1
       },
       {
+       "actual_new_participating_indices": [],
+       "actual_participating_indices": [
+        1
+       ],
        "current_changed_material": [],
        "genuine_joint_multi_offer_development": false,
        "history_cleared_keys": [
@@ -62814,9 +62832,10 @@
        "mask": 2,
        "new_offer_causal_for_next_changed": false,
        "new_offer_causal_removal_effects": [],
+       "next_actual_participants": [],
        "next_changed_material": [],
        "next_delta_keys": [],
-       "next_eligible_loci": [],
+       "next_requested_cost": 40712,
        "next_status": "COMMIT",
        "offer_indices": [
         1
@@ -62826,11 +62845,21 @@
         "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c"
        ],
        "requested_cost": 40712,
+       "selected_offer_indices": [
+        1
+       ],
        "singleton_persistence_only": false,
        "status": "COMMIT",
        "subset_size": 1
       },
       {
+       "actual_new_participating_indices": [
+        0
+       ],
+       "actual_participating_indices": [
+        0,
+        1
+       ],
        "current_changed_material": [
         {
          "field": [
@@ -62888,6 +62917,10 @@
         {
          "gained_next_changed_material": [],
          "lost_next_changed_material": [],
+         "lost_next_final_value_effects": [],
+         "next_requested_cost_without": 40712,
+         "next_status_without": "COMMIT",
+         "reject_branch_not_causal_loss": false,
          "removed_new_offer_index": 0,
          "removed_offer": {
           "actor": 0,
@@ -62915,6 +62948,12 @@
          "status_without": "COMMIT"
         }
        ],
+       "next_actual_participants": [
+        [
+         0,
+         0
+        ]
+       ],
        "next_changed_material": [],
        "next_delta_keys": [
         [
@@ -62922,12 +62961,7 @@
          15
         ]
        ],
-       "next_eligible_loci": [
-        [
-         0,
-         0
-        ]
-       ],
+       "next_requested_cost": 40712,
        "next_status": "COMMIT",
        "offer_indices": [
         0,
@@ -62939,11 +62973,19 @@
         "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c"
        ],
        "requested_cost": 40712,
+       "selected_offer_indices": [
+        0,
+        1
+       ],
        "singleton_persistence_only": false,
        "status": "COMMIT",
        "subset_size": 2
       },
       {
+       "actual_new_participating_indices": [],
+       "actual_participating_indices": [
+        2
+       ],
        "current_changed_material": [
         {
          "field": [
@@ -62994,6 +63036,20 @@
        "mask": 4,
        "new_offer_causal_for_next_changed": false,
        "new_offer_causal_removal_effects": [],
+       "next_actual_participants": [
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         48
+        ],
+        [
+         2,
+         48
+        ]
+       ],
        "next_changed_material": [
         {
          "field": [
@@ -63010,20 +63066,7 @@
          12
         ]
        ],
-       "next_eligible_loci": [
-        [
-         0,
-         0
-        ],
-        [
-         1,
-         48
-        ],
-        [
-         2,
-         48
-        ]
-       ],
+       "next_requested_cost": 40709,
        "next_status": "COMMIT",
        "offer_indices": [
         2
@@ -63033,11 +63076,21 @@
         "121a2a755d1a0b76f41b98611992eb9f1e7e6dab8950150f468b63bff90c8ed1"
        ],
        "requested_cost": 40712,
+       "selected_offer_indices": [
+        2
+       ],
        "singleton_persistence_only": true,
        "status": "COMMIT",
        "subset_size": 1
       },
       {
+       "actual_new_participating_indices": [
+        0
+       ],
+       "actual_participating_indices": [
+        0,
+        2
+       ],
        "current_changed_material": [
         {
          "field": [
@@ -63103,6 +63156,10 @@
         {
          "gained_next_changed_material": [],
          "lost_next_changed_material": [],
+         "lost_next_final_value_effects": [],
+         "next_requested_cost_without": 40709,
+         "next_status_without": "COMMIT",
+         "reject_branch_not_causal_loss": false,
          "removed_new_offer_index": 0,
          "removed_offer": {
           "actor": 0,
@@ -63130,6 +63187,20 @@
          "status_without": "COMMIT"
         }
        ],
+       "next_actual_participants": [
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         48
+        ],
+        [
+         2,
+         48
+        ]
+       ],
        "next_changed_material": [
         {
          "field": [
@@ -63150,20 +63221,7 @@
          15
         ]
        ],
-       "next_eligible_loci": [
-        [
-         0,
-         0
-        ],
-        [
-         1,
-         48
-        ],
-        [
-         2,
-         48
-        ]
-       ],
+       "next_requested_cost": 40709,
        "next_status": "COMMIT",
        "offer_indices": [
         0,
@@ -63174,11 +63232,20 @@
         "121a2a755d1a0b76f41b98611992eb9f1e7e6dab8950150f468b63bff90c8ed1"
        ],
        "requested_cost": 40712,
+       "selected_offer_indices": [
+        0,
+        2
+       ],
        "singleton_persistence_only": false,
        "status": "COMMIT",
        "subset_size": 2
       },
       {
+       "actual_new_participating_indices": [],
+       "actual_participating_indices": [
+        1,
+        2
+       ],
        "current_changed_material": [
         {
          "field": [
@@ -63233,6 +63300,20 @@
        "mask": 6,
        "new_offer_causal_for_next_changed": false,
        "new_offer_causal_removal_effects": [],
+       "next_actual_participants": [
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         48
+        ],
+        [
+         2,
+         48
+        ]
+       ],
        "next_changed_material": [
         {
          "field": [
@@ -63249,20 +63330,7 @@
          12
         ]
        ],
-       "next_eligible_loci": [
-        [
-         0,
-         0
-        ],
-        [
-         1,
-         48
-        ],
-        [
-         2,
-         48
-        ]
-       ],
+       "next_requested_cost": 40709,
        "next_status": "COMMIT",
        "offer_indices": [
         1,
@@ -63274,11 +63342,23 @@
         "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c"
        ],
        "requested_cost": 40712,
+       "selected_offer_indices": [
+        1,
+        2
+       ],
        "singleton_persistence_only": false,
        "status": "COMMIT",
        "subset_size": 2
       },
       {
+       "actual_new_participating_indices": [
+        0
+       ],
+       "actual_participating_indices": [
+        0,
+        1,
+        2
+       ],
        "current_changed_material": [
         {
          "field": [
@@ -63348,6 +63428,10 @@
         {
          "gained_next_changed_material": [],
          "lost_next_changed_material": [],
+         "lost_next_final_value_effects": [],
+         "next_requested_cost_without": 40709,
+         "next_status_without": "COMMIT",
+         "reject_branch_not_causal_loss": false,
          "removed_new_offer_index": 0,
          "removed_offer": {
           "actor": 0,
@@ -63375,6 +63459,20 @@
          "status_without": "COMMIT"
         }
        ],
+       "next_actual_participants": [
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         48
+        ],
+        [
+         2,
+         48
+        ]
+       ],
        "next_changed_material": [
         {
          "field": [
@@ -63395,20 +63493,7 @@
          15
         ]
        ],
-       "next_eligible_loci": [
-        [
-         0,
-         0
-        ],
-        [
-         1,
-         48
-        ],
-        [
-         2,
-         48
-        ]
-       ],
+       "next_requested_cost": 40709,
        "next_status": "COMMIT",
        "offer_indices": [
         0,
@@ -63421,6 +63506,11 @@
         "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c"
        ],
        "requested_cost": 40712,
+       "selected_offer_indices": [
+        0,
+        1,
+        2
+       ],
        "singleton_persistence_only": false,
        "status": "COMMIT",
        "subset_size": 3
@@ -63522,6 +63612,12 @@
      "old_maps_designated_count": 2,
      "rows": [
       {
+       "actual_new_participating_indices": [
+        0
+       ],
+       "actual_participating_indices": [
+        0
+       ],
        "current_changed_material": [
         {
          "field": [
@@ -63584,6 +63680,10 @@
           }
          ],
          "lost_next_changed_material": [],
+         "lost_next_final_value_effects": [],
+         "next_requested_cost_without": 40705,
+         "next_status_without": "COMMIT",
+         "reject_branch_not_causal_loss": false,
          "removed_new_offer_index": 0,
          "removed_offer": {
           "actor": 0,
@@ -63611,14 +63711,7 @@
          "status_without": "COMMIT"
         }
        ],
-       "next_changed_material": [],
-       "next_delta_keys": [
-        [
-         0,
-         10
-        ]
-       ],
-       "next_eligible_loci": [
+       "next_actual_participants": [
         [
          1,
          48
@@ -63628,6 +63721,14 @@
          48
         ]
        ],
+       "next_changed_material": [],
+       "next_delta_keys": [
+        [
+         0,
+         10
+        ]
+       ],
+       "next_requested_cost": 40704,
        "next_status": "COMMIT",
        "offer_indices": [
         0
@@ -63635,11 +63736,18 @@
        "old_function_fresh_available_after": true,
        "old_selected_retained_keys": [],
        "requested_cost": 40705,
+       "selected_offer_indices": [
+        0
+       ],
        "singleton_persistence_only": false,
        "status": "COMMIT",
        "subset_size": 1
       },
       {
+       "actual_new_participating_indices": [],
+       "actual_participating_indices": [
+        1
+       ],
        "current_changed_material": [],
        "genuine_joint_multi_offer_development": false,
        "history_cleared_keys": [
@@ -63673,9 +63781,10 @@
        "mask": 2,
        "new_offer_causal_for_next_changed": false,
        "new_offer_causal_removal_effects": [],
+       "next_actual_participants": [],
        "next_changed_material": [],
        "next_delta_keys": [],
-       "next_eligible_loci": [],
+       "next_requested_cost": 40705,
        "next_status": "COMMIT",
        "offer_indices": [
         1
@@ -63685,11 +63794,21 @@
         "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c"
        ],
        "requested_cost": 40705,
+       "selected_offer_indices": [
+        1
+       ],
        "singleton_persistence_only": false,
        "status": "COMMIT",
        "subset_size": 1
       },
       {
+       "actual_new_participating_indices": [
+        0
+       ],
+       "actual_participating_indices": [
+        0,
+        1
+       ],
        "current_changed_material": [
         {
          "field": [
@@ -63743,6 +63862,10 @@
         {
          "gained_next_changed_material": [],
          "lost_next_changed_material": [],
+         "lost_next_final_value_effects": [],
+         "next_requested_cost_without": 40705,
+         "next_status_without": "COMMIT",
+         "reject_branch_not_causal_loss": false,
          "removed_new_offer_index": 0,
          "removed_offer": {
           "actor": 0,
@@ -63770,14 +63893,7 @@
          "status_without": "COMMIT"
         }
        ],
-       "next_changed_material": [],
-       "next_delta_keys": [
-        [
-         0,
-         10
-        ]
-       ],
-       "next_eligible_loci": [
+       "next_actual_participants": [
         [
          1,
          48
@@ -63787,6 +63903,14 @@
          48
         ]
        ],
+       "next_changed_material": [],
+       "next_delta_keys": [
+        [
+         0,
+         10
+        ]
+       ],
+       "next_requested_cost": 40704,
        "next_status": "COMMIT",
        "offer_indices": [
         0,
@@ -63797,11 +63921,19 @@
         "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c"
        ],
        "requested_cost": 40705,
+       "selected_offer_indices": [
+        0,
+        1
+       ],
        "singleton_persistence_only": false,
        "status": "COMMIT",
        "subset_size": 2
       },
       {
+       "actual_new_participating_indices": [],
+       "actual_participating_indices": [
+        2
+       ],
        "current_changed_material": [],
        "genuine_joint_multi_offer_development": false,
        "history_cleared_keys": [
@@ -63835,9 +63967,10 @@
        "mask": 4,
        "new_offer_causal_for_next_changed": false,
        "new_offer_causal_removal_effects": [],
+       "next_actual_participants": [],
        "next_changed_material": [],
        "next_delta_keys": [],
-       "next_eligible_loci": [],
+       "next_requested_cost": 40705,
        "next_status": "COMMIT",
        "offer_indices": [
         2
@@ -63847,11 +63980,21 @@
         "121a2a755d1a0b76f41b98611992eb9f1e7e6dab8950150f468b63bff90c8ed1"
        ],
        "requested_cost": 40705,
+       "selected_offer_indices": [
+        2
+       ],
        "singleton_persistence_only": false,
        "status": "COMMIT",
        "subset_size": 1
       },
       {
+       "actual_new_participating_indices": [
+        0
+       ],
+       "actual_participating_indices": [
+        0,
+        2
+       ],
        "current_changed_material": [
         {
          "field": [
@@ -63905,6 +64048,10 @@
         {
          "gained_next_changed_material": [],
          "lost_next_changed_material": [],
+         "lost_next_final_value_effects": [],
+         "next_requested_cost_without": 40705,
+         "next_status_without": "COMMIT",
+         "reject_branch_not_causal_loss": false,
          "removed_new_offer_index": 0,
          "removed_offer": {
           "actor": 0,
@@ -63932,14 +64079,7 @@
          "status_without": "COMMIT"
         }
        ],
-       "next_changed_material": [],
-       "next_delta_keys": [
-        [
-         0,
-         10
-        ]
-       ],
-       "next_eligible_loci": [
+       "next_actual_participants": [
         [
          1,
          48
@@ -63949,6 +64089,14 @@
          48
         ]
        ],
+       "next_changed_material": [],
+       "next_delta_keys": [
+        [
+         0,
+         10
+        ]
+       ],
+       "next_requested_cost": 40704,
        "next_status": "COMMIT",
        "offer_indices": [
         0,
@@ -63959,11 +64107,20 @@
         "121a2a755d1a0b76f41b98611992eb9f1e7e6dab8950150f468b63bff90c8ed1"
        ],
        "requested_cost": 40705,
+       "selected_offer_indices": [
+        0,
+        2
+       ],
        "singleton_persistence_only": false,
        "status": "COMMIT",
        "subset_size": 2
       },
       {
+       "actual_new_participating_indices": [],
+       "actual_participating_indices": [
+        1,
+        2
+       ],
        "current_changed_material": [],
        "genuine_joint_multi_offer_development": false,
        "history_cleared_keys": [
@@ -63997,9 +64154,10 @@
        "mask": 6,
        "new_offer_causal_for_next_changed": false,
        "new_offer_causal_removal_effects": [],
+       "next_actual_participants": [],
        "next_changed_material": [],
        "next_delta_keys": [],
-       "next_eligible_loci": [],
+       "next_requested_cost": 40705,
        "next_status": "COMMIT",
        "offer_indices": [
         1,
@@ -64011,11 +64169,23 @@
         "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c"
        ],
        "requested_cost": 40705,
+       "selected_offer_indices": [
+        1,
+        2
+       ],
        "singleton_persistence_only": false,
        "status": "COMMIT",
        "subset_size": 2
       },
       {
+       "actual_new_participating_indices": [
+        0
+       ],
+       "actual_participating_indices": [
+        0,
+        1,
+        2
+       ],
        "current_changed_material": [
         {
          "field": [
@@ -64069,6 +64239,10 @@
         {
          "gained_next_changed_material": [],
          "lost_next_changed_material": [],
+         "lost_next_final_value_effects": [],
+         "next_requested_cost_without": 40705,
+         "next_status_without": "COMMIT",
+         "reject_branch_not_causal_loss": false,
          "removed_new_offer_index": 0,
          "removed_offer": {
           "actor": 0,
@@ -64096,14 +64270,7 @@
          "status_without": "COMMIT"
         }
        ],
-       "next_changed_material": [],
-       "next_delta_keys": [
-        [
-         0,
-         10
-        ]
-       ],
-       "next_eligible_loci": [
+       "next_actual_participants": [
         [
          1,
          48
@@ -64113,6 +64280,14 @@
          48
         ]
        ],
+       "next_changed_material": [],
+       "next_delta_keys": [
+        [
+         0,
+         10
+        ]
+       ],
+       "next_requested_cost": 40704,
        "next_status": "COMMIT",
        "offer_indices": [
         0,
@@ -64125,6 +64300,11 @@
         "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c"
        ],
        "requested_cost": 40705,
+       "selected_offer_indices": [
+        0,
+        1,
+        2
+       ],
        "singleton_persistence_only": false,
        "status": "COMMIT",
        "subset_size": 3
@@ -64298,6 +64478,12 @@
      "old_maps_designated_count": 2,
      "rows": [
       {
+       "actual_new_participating_indices": [
+        0
+       ],
+       "actual_participating_indices": [
+        0
+       ],
        "current_changed_material": [
         {
          "field": [
@@ -64452,6 +64638,10 @@
           }
          ],
          "lost_next_changed_material": [],
+         "lost_next_final_value_effects": [],
+         "next_requested_cost_without": 29969,
+         "next_status_without": "COMMIT",
+         "reject_branch_not_causal_loss": false,
          "removed_new_offer_index": 0,
          "removed_offer": {
           "actor": 0,
@@ -64478,6 +64668,20 @@
          },
          "status_without": "COMMIT"
         }
+       ],
+       "next_actual_participants": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         12
+        ],
+        [
+         0,
+         36
+        ]
        ],
        "next_changed_material": [
         {
@@ -64547,20 +64751,7 @@
          15
         ]
        ],
-       "next_eligible_loci": [
-        [
-         0,
-         0
-        ],
-        [
-         0,
-         12
-        ],
-        [
-         0,
-         36
-        ]
-       ],
+       "next_requested_cost": 29969,
        "next_status": "COMMIT",
        "offer_indices": [
         0
@@ -64570,11 +64761,20 @@
         "c297b62837dc836ca76a1f4ef02383c3a1994a65c648fd42cda4b40652e184c1"
        ],
        "requested_cost": 29969,
+       "selected_offer_indices": [
+        0
+       ],
        "singleton_persistence_only": true,
        "status": "COMMIT",
        "subset_size": 1
       },
       {
+       "actual_new_participating_indices": [
+        1
+       ],
+       "actual_participating_indices": [
+        1
+       ],
        "current_changed_material": [
         {
          "field": [
@@ -64721,6 +64921,10 @@
           }
          ],
          "lost_next_changed_material": [],
+         "lost_next_final_value_effects": [],
+         "next_requested_cost_without": 29969,
+         "next_status_without": "COMMIT",
+         "reject_branch_not_causal_loss": false,
          "removed_new_offer_index": 1,
          "removed_offer": {
           "actor": 0,
@@ -64747,6 +64951,20 @@
          },
          "status_without": "COMMIT"
         }
+       ],
+       "next_actual_participants": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         12
+        ],
+        [
+         0,
+         36
+        ]
        ],
        "next_changed_material": [
         {
@@ -64824,20 +65042,7 @@
          15
         ]
        ],
-       "next_eligible_loci": [
-        [
-         0,
-         0
-        ],
-        [
-         0,
-         12
-        ],
-        [
-         0,
-         36
-        ]
-       ],
+       "next_requested_cost": 29969,
        "next_status": "COMMIT",
        "offer_indices": [
         1
@@ -64847,11 +65052,22 @@
         "355592a95f2531411a72fb96ea997caf53a66a781913214ce739d43afd92a2ae"
        ],
        "requested_cost": 29969,
+       "selected_offer_indices": [
+        1
+       ],
        "singleton_persistence_only": true,
        "status": "COMMIT",
        "subset_size": 1
       },
       {
+       "actual_new_participating_indices": [
+        0,
+        1
+       ],
+       "actual_participating_indices": [
+        0,
+        1
+       ],
        "current_changed_material": [
         {
          "field": [
@@ -65005,6 +65221,10 @@
         {
          "gained_next_changed_material": [],
          "lost_next_changed_material": [],
+         "lost_next_final_value_effects": [],
+         "next_requested_cost_without": 29969,
+         "next_status_without": "COMMIT",
+         "reject_branch_not_causal_loss": false,
          "removed_new_offer_index": 0,
          "removed_offer": {
           "actor": 0,
@@ -65034,6 +65254,10 @@
         {
          "gained_next_changed_material": [],
          "lost_next_changed_material": [],
+         "lost_next_final_value_effects": [],
+         "next_requested_cost_without": 29969,
+         "next_status_without": "COMMIT",
+         "reject_branch_not_causal_loss": false,
          "removed_new_offer_index": 1,
          "removed_offer": {
           "actor": 0,
@@ -65060,6 +65284,20 @@
          },
          "status_without": "COMMIT"
         }
+       ],
+       "next_actual_participants": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         12
+        ],
+        [
+         0,
+         36
+        ]
        ],
        "next_changed_material": [
         {
@@ -65121,20 +65359,7 @@
          15
         ]
        ],
-       "next_eligible_loci": [
-        [
-         0,
-         0
-        ],
-        [
-         0,
-         12
-        ],
-        [
-         0,
-         36
-        ]
-       ],
+       "next_requested_cost": 29969,
        "next_status": "COMMIT",
        "offer_indices": [
         0,
@@ -65146,11 +65371,21 @@
         "c297b62837dc836ca76a1f4ef02383c3a1994a65c648fd42cda4b40652e184c1"
        ],
        "requested_cost": 29969,
+       "selected_offer_indices": [
+        0,
+        1
+       ],
        "singleton_persistence_only": false,
        "status": "COMMIT",
        "subset_size": 2
       },
       {
+       "actual_new_participating_indices": [
+        2
+       ],
+       "actual_participating_indices": [
+        2
+       ],
        "current_changed_material": [
         {
          "field": [
@@ -65277,6 +65512,10 @@
           }
          ],
          "lost_next_changed_material": [],
+         "lost_next_final_value_effects": [],
+         "next_requested_cost_without": 29969,
+         "next_status_without": "COMMIT",
+         "reject_branch_not_causal_loss": false,
          "removed_new_offer_index": 2,
          "removed_offer": {
           "actor": 0,
@@ -65303,6 +65542,20 @@
          },
          "status_without": "COMMIT"
         }
+       ],
+       "next_actual_participants": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         12
+        ],
+        [
+         0,
+         36
+        ]
        ],
        "next_changed_material": [
         {
@@ -65384,20 +65637,7 @@
          56
         ]
        ],
-       "next_eligible_loci": [
-        [
-         0,
-         0
-        ],
-        [
-         0,
-         12
-        ],
-        [
-         0,
-         36
-        ]
-       ],
+       "next_requested_cost": 29969,
        "next_status": "COMMIT",
        "offer_indices": [
         2
@@ -65407,11 +65647,22 @@
         "318db9a6e9a5da6107331ab4d484047635ec6a17b29a99f175e165bc00c9aba9"
        ],
        "requested_cost": 29969,
+       "selected_offer_indices": [
+        2
+       ],
        "singleton_persistence_only": true,
        "status": "COMMIT",
        "subset_size": 1
       },
       {
+       "actual_new_participating_indices": [
+        0,
+        2
+       ],
+       "actual_participating_indices": [
+        0,
+        2
+       ],
        "current_changed_material": [
         {
          "field": [
@@ -65578,6 +65829,10 @@
           }
          ],
          "lost_next_changed_material": [],
+         "lost_next_final_value_effects": [],
+         "next_requested_cost_without": 29969,
+         "next_status_without": "COMMIT",
+         "reject_branch_not_causal_loss": false,
          "removed_new_offer_index": 0,
          "removed_offer": {
           "actor": 0,
@@ -65616,6 +65871,10 @@
           }
          ],
          "lost_next_changed_material": [],
+         "lost_next_final_value_effects": [],
+         "next_requested_cost_without": 29969,
+         "next_status_without": "COMMIT",
+         "reject_branch_not_causal_loss": false,
          "removed_new_offer_index": 2,
          "removed_offer": {
           "actor": 0,
@@ -65642,6 +65901,20 @@
          },
          "status_without": "COMMIT"
         }
+       ],
+       "next_actual_participants": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         12
+        ],
+        [
+         0,
+         36
+        ]
        ],
        "next_changed_material": [],
        "next_delta_keys": [
@@ -65702,20 +65975,7 @@
          15
         ]
        ],
-       "next_eligible_loci": [
-        [
-         0,
-         0
-        ],
-        [
-         0,
-         12
-        ],
-        [
-         0,
-         36
-        ]
-       ],
+       "next_requested_cost": 29969,
        "next_status": "COMMIT",
        "offer_indices": [
         0,
@@ -65727,11 +65987,23 @@
         "c297b62837dc836ca76a1f4ef02383c3a1994a65c648fd42cda4b40652e184c1"
        ],
        "requested_cost": 29969,
+       "selected_offer_indices": [
+        0,
+        2
+       ],
        "singleton_persistence_only": false,
        "status": "COMMIT",
        "subset_size": 2
       },
       {
+       "actual_new_participating_indices": [
+        1,
+        2
+       ],
+       "actual_participating_indices": [
+        1,
+        2
+       ],
        "current_changed_material": [
         {
          "field": [
@@ -65890,6 +66162,10 @@
           }
          ],
          "lost_next_changed_material": [],
+         "lost_next_final_value_effects": [],
+         "next_requested_cost_without": 29969,
+         "next_status_without": "COMMIT",
+         "reject_branch_not_causal_loss": false,
          "removed_new_offer_index": 1,
          "removed_offer": {
           "actor": 0,
@@ -65928,6 +66204,10 @@
           }
          ],
          "lost_next_changed_material": [],
+         "lost_next_final_value_effects": [],
+         "next_requested_cost_without": 29969,
+         "next_status_without": "COMMIT",
+         "reject_branch_not_causal_loss": false,
          "removed_new_offer_index": 2,
          "removed_offer": {
           "actor": 0,
@@ -65954,6 +66234,20 @@
          },
          "status_without": "COMMIT"
         }
+       ],
+       "next_actual_participants": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         12
+        ],
+        [
+         0,
+         36
+        ]
        ],
        "next_changed_material": [],
        "next_delta_keys": [
@@ -66022,20 +66316,7 @@
          15
         ]
        ],
-       "next_eligible_loci": [
-        [
-         0,
-         0
-        ],
-        [
-         0,
-         12
-        ],
-        [
-         0,
-         36
-        ]
-       ],
+       "next_requested_cost": 29969,
        "next_status": "COMMIT",
        "offer_indices": [
         1,
@@ -66047,11 +66328,25 @@
         "355592a95f2531411a72fb96ea997caf53a66a781913214ce739d43afd92a2ae"
        ],
        "requested_cost": 29969,
+       "selected_offer_indices": [
+        1,
+        2
+       ],
        "singleton_persistence_only": false,
        "status": "COMMIT",
        "subset_size": 2
       },
       {
+       "actual_new_participating_indices": [
+        0,
+        1,
+        2
+       ],
+       "actual_participating_indices": [
+        0,
+        1,
+        2
+       ],
        "current_changed_material": [
         {
          "field": [
@@ -66217,6 +66512,10 @@
         {
          "gained_next_changed_material": [],
          "lost_next_changed_material": [],
+         "lost_next_final_value_effects": [],
+         "next_requested_cost_without": 29969,
+         "next_status_without": "COMMIT",
+         "reject_branch_not_causal_loss": false,
          "removed_new_offer_index": 0,
          "removed_offer": {
           "actor": 0,
@@ -66246,6 +66545,10 @@
         {
          "gained_next_changed_material": [],
          "lost_next_changed_material": [],
+         "lost_next_final_value_effects": [],
+         "next_requested_cost_without": 29969,
+         "next_status_without": "COMMIT",
+         "reject_branch_not_causal_loss": false,
          "removed_new_offer_index": 1,
          "removed_offer": {
           "actor": 0,
@@ -66284,6 +66587,10 @@
           }
          ],
          "lost_next_changed_material": [],
+         "lost_next_final_value_effects": [],
+         "next_requested_cost_without": 29969,
+         "next_status_without": "COMMIT",
+         "reject_branch_not_causal_loss": false,
          "removed_new_offer_index": 2,
          "removed_offer": {
           "actor": 0,
@@ -66310,6 +66617,20 @@
          },
          "status_without": "COMMIT"
         }
+       ],
+       "next_actual_participants": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         12
+        ],
+        [
+         0,
+         36
+        ]
        ],
        "next_changed_material": [],
        "next_delta_keys": [
@@ -66362,20 +66683,7 @@
          15
         ]
        ],
-       "next_eligible_loci": [
-        [
-         0,
-         0
-        ],
-        [
-         0,
-         12
-        ],
-        [
-         0,
-         36
-        ]
-       ],
+       "next_requested_cost": 29969,
        "next_status": "COMMIT",
        "offer_indices": [
         0,
@@ -66389,6 +66697,11 @@
         "c297b62837dc836ca76a1f4ef02383c3a1994a65c648fd42cda4b40652e184c1"
        ],
        "requested_cost": 29969,
+       "selected_offer_indices": [
+        0,
+        1,
+        2
+       ],
        "singleton_persistence_only": false,
        "status": "COMMIT",
        "subset_size": 3
@@ -66517,6 +66830,12 @@
      "old_maps_designated_count": 2,
      "rows": [
       {
+       "actual_new_participating_indices": [
+        0
+       ],
+       "actual_participating_indices": [
+        0
+       ],
        "current_changed_material": [
         {
          "field": [
@@ -66587,6 +66906,10 @@
           }
          ],
          "lost_next_changed_material": [],
+         "lost_next_final_value_effects": [],
+         "next_requested_cost_without": 40717,
+         "next_status_without": "COMMIT",
+         "reject_branch_not_causal_loss": false,
          "removed_new_offer_index": 0,
          "removed_offer": {
           "actor": 0,
@@ -66614,14 +66937,7 @@
          "status_without": "COMMIT"
         }
        ],
-       "next_changed_material": [],
-       "next_delta_keys": [
-        [
-         0,
-         15
-        ]
-       ],
-       "next_eligible_loci": [
+       "next_actual_participants": [
         [
          0,
          0
@@ -66631,6 +66947,14 @@
          4
         ]
        ],
+       "next_changed_material": [],
+       "next_delta_keys": [
+        [
+         0,
+         15
+        ]
+       ],
+       "next_requested_cost": 40717,
        "next_status": "COMMIT",
        "offer_indices": [
         0
@@ -66640,11 +66964,20 @@
         "57da9c0fd0540ef3afd7ce021ad2f34b6b30cf4acdd84024367119641761793e"
        ],
        "requested_cost": 40717,
+       "selected_offer_indices": [
+        0
+       ],
        "singleton_persistence_only": true,
        "status": "COMMIT",
        "subset_size": 1
       },
       {
+       "actual_new_participating_indices": [
+        1
+       ],
+       "actual_participating_indices": [
+        1
+       ],
        "current_changed_material": [],
        "genuine_joint_multi_offer_development": false,
        "history_cleared_keys": [
@@ -66707,6 +67040,20 @@
            "value": 2
           }
          ],
+         "lost_next_final_value_effects": [
+          {
+           "baseline_final": 2,
+           "field": [
+            0,
+            9
+           ],
+           "final_value_loss": true,
+           "subset_final": 0
+          }
+         ],
+         "next_requested_cost_without": 40717,
+         "next_status_without": "COMMIT",
+         "reject_branch_not_causal_loss": false,
          "removed_new_offer_index": 1,
          "removed_offer": {
           "actor": 0,
@@ -66734,6 +67081,24 @@
          "status_without": "COMMIT"
         }
        ],
+       "next_actual_participants": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         4
+        ],
+        [
+         1,
+         48
+        ],
+        [
+         2,
+         48
+        ]
+       ],
        "next_changed_material": [
         {
          "field": [
@@ -66758,24 +67123,7 @@
          12
         ]
        ],
-       "next_eligible_loci": [
-        [
-         0,
-         0
-        ],
-        [
-         0,
-         4
-        ],
-        [
-         1,
-         48
-        ],
-        [
-         2,
-         48
-        ]
-       ],
+       "next_requested_cost": 40721,
        "next_status": "COMMIT",
        "offer_indices": [
         1
@@ -66785,11 +67133,22 @@
         "36128847f3b52092a78537b3dcda75af43a883e29c9c170a8b7b7b16974074fc"
        ],
        "requested_cost": 40717,
+       "selected_offer_indices": [
+        1
+       ],
        "singleton_persistence_only": false,
        "status": "COMMIT",
        "subset_size": 1
       },
       {
+       "actual_new_participating_indices": [
+        0,
+        1
+       ],
+       "actual_participating_indices": [
+        0,
+        1
+       ],
        "current_changed_material": [
         {
          "field": [
@@ -66851,6 +67210,10 @@
         {
          "gained_next_changed_material": [],
          "lost_next_changed_material": [],
+         "lost_next_final_value_effects": [],
+         "next_requested_cost_without": 40721,
+         "next_status_without": "COMMIT",
+         "reject_branch_not_causal_loss": false,
          "removed_new_offer_index": 0,
          "removed_offer": {
           "actor": 0,
@@ -66889,6 +67252,20 @@
            "value": 2
           }
          ],
+         "lost_next_final_value_effects": [
+          {
+           "baseline_final": 2,
+           "field": [
+            0,
+            9
+           ],
+           "final_value_loss": true,
+           "subset_final": 0
+          }
+         ],
+         "next_requested_cost_without": 40717,
+         "next_status_without": "COMMIT",
+         "reject_branch_not_causal_loss": false,
          "removed_new_offer_index": 1,
          "removed_offer": {
           "actor": 0,
@@ -66916,6 +67293,16 @@
          "status_without": "COMMIT"
         }
        ],
+       "next_actual_participants": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         4
+        ]
+       ],
        "next_changed_material": [
         {
          "field": [
@@ -66936,16 +67323,7 @@
          15
         ]
        ],
-       "next_eligible_loci": [
-        [
-         0,
-         0
-        ],
-        [
-         0,
-         4
-        ]
-       ],
+       "next_requested_cost": 40713,
        "next_status": "COMMIT",
        "offer_indices": [
         0,
@@ -66953,12 +67331,22 @@
        ],
        "old_function_fresh_available_after": true,
        "old_selected_retained_keys": [],
+       "projection_reduces_to_singleton": true,
        "requested_cost": 40717,
+       "selected_offer_indices": [
+        0,
+        1
+       ],
+       "singleton_containment_witness_mask": 2,
        "singleton_persistence_only": false,
        "status": "COMMIT",
        "subset_size": 2
       },
       {
+       "actual_new_participating_indices": [],
+       "actual_participating_indices": [
+        2
+       ],
        "current_changed_material": [],
        "genuine_joint_multi_offer_development": false,
        "history_cleared_keys": [
@@ -66996,6 +67384,16 @@
        "mask": 4,
        "new_offer_causal_for_next_changed": false,
        "new_offer_causal_removal_effects": [],
+       "next_actual_participants": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         4
+        ]
+       ],
        "next_changed_material": [
         {
          "field": [
@@ -67020,16 +67418,7 @@
          16
         ]
        ],
-       "next_eligible_loci": [
-        [
-         0,
-         0
-        ],
-        [
-         0,
-         4
-        ]
-       ],
+       "next_requested_cost": 40717,
        "next_status": "COMMIT",
        "offer_indices": [
         2
@@ -67039,11 +67428,21 @@
         "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c"
        ],
        "requested_cost": 40717,
+       "selected_offer_indices": [
+        2
+       ],
        "singleton_persistence_only": false,
        "status": "COMMIT",
        "subset_size": 1
       },
       {
+       "actual_new_participating_indices": [
+        0
+       ],
+       "actual_participating_indices": [
+        0,
+        2
+       ],
        "current_changed_material": [
         {
          "field": [
@@ -67114,6 +67513,10 @@
           }
          ],
          "lost_next_changed_material": [],
+         "lost_next_final_value_effects": [],
+         "next_requested_cost_without": 40717,
+         "next_status_without": "COMMIT",
+         "reject_branch_not_causal_loss": false,
          "removed_new_offer_index": 0,
          "removed_offer": {
           "actor": 0,
@@ -67141,14 +67544,7 @@
          "status_without": "COMMIT"
         }
        ],
-       "next_changed_material": [],
-       "next_delta_keys": [
-        [
-         0,
-         15
-        ]
-       ],
-       "next_eligible_loci": [
+       "next_actual_participants": [
         [
          0,
          0
@@ -67158,6 +67554,14 @@
          4
         ]
        ],
+       "next_changed_material": [],
+       "next_delta_keys": [
+        [
+         0,
+         15
+        ]
+       ],
+       "next_requested_cost": 40717,
        "next_status": "COMMIT",
        "offer_indices": [
         0,
@@ -67169,11 +67573,22 @@
         "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c"
        ],
        "requested_cost": 40717,
+       "selected_offer_indices": [
+        0,
+        2
+       ],
        "singleton_persistence_only": false,
        "status": "COMMIT",
        "subset_size": 2
       },
       {
+       "actual_new_participating_indices": [
+        1
+       ],
+       "actual_participating_indices": [
+        1,
+        2
+       ],
        "current_changed_material": [],
        "genuine_joint_multi_offer_development": true,
        "history_cleared_keys": [
@@ -67244,6 +67659,20 @@
            "value": 2
           }
          ],
+         "lost_next_final_value_effects": [
+          {
+           "baseline_final": 2,
+           "field": [
+            0,
+            9
+           ],
+           "final_value_loss": true,
+           "subset_final": 0
+          }
+         ],
+         "next_requested_cost_without": 40717,
+         "next_status_without": "COMMIT",
+         "reject_branch_not_causal_loss": false,
          "removed_new_offer_index": 1,
          "removed_offer": {
           "actor": 0,
@@ -67271,6 +67700,16 @@
          "status_without": "COMMIT"
         }
        ],
+       "next_actual_participants": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         4
+        ]
+       ],
        "next_changed_material": [
         {
          "field": [
@@ -67287,16 +67726,7 @@
          2
         ]
        ],
-       "next_eligible_loci": [
-        [
-         0,
-         0
-        ],
-        [
-         0,
-         4
-        ]
-       ],
+       "next_requested_cost": 40713,
        "next_status": "COMMIT",
        "offer_indices": [
         1,
@@ -67307,12 +67737,27 @@
         "36128847f3b52092a78537b3dcda75af43a883e29c9c170a8b7b7b16974074fc",
         "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c"
        ],
+       "projection_reduces_to_singleton": true,
        "requested_cost": 40717,
+       "selected_offer_indices": [
+        1,
+        2
+       ],
+       "singleton_containment_witness_mask": 2,
        "singleton_persistence_only": false,
        "status": "COMMIT",
        "subset_size": 2
       },
       {
+       "actual_new_participating_indices": [
+        0,
+        1
+       ],
+       "actual_participating_indices": [
+        0,
+        1,
+        2
+       ],
        "current_changed_material": [
         {
          "field": [
@@ -67374,6 +67819,10 @@
         {
          "gained_next_changed_material": [],
          "lost_next_changed_material": [],
+         "lost_next_final_value_effects": [],
+         "next_requested_cost_without": 40713,
+         "next_status_without": "COMMIT",
+         "reject_branch_not_causal_loss": false,
          "removed_new_offer_index": 0,
          "removed_offer": {
           "actor": 0,
@@ -67412,6 +67861,20 @@
            "value": 2
           }
          ],
+         "lost_next_final_value_effects": [
+          {
+           "baseline_final": 2,
+           "field": [
+            0,
+            9
+           ],
+           "final_value_loss": true,
+           "subset_final": 0
+          }
+         ],
+         "next_requested_cost_without": 40717,
+         "next_status_without": "COMMIT",
+         "reject_branch_not_causal_loss": false,
          "removed_new_offer_index": 1,
          "removed_offer": {
           "actor": 0,
@@ -67439,6 +67902,16 @@
          "status_without": "COMMIT"
         }
        ],
+       "next_actual_participants": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         4
+        ]
+       ],
        "next_changed_material": [
         {
          "field": [
@@ -67459,16 +67932,7 @@
          15
         ]
        ],
-       "next_eligible_loci": [
-        [
-         0,
-         0
-        ],
-        [
-         0,
-         4
-        ]
-       ],
+       "next_requested_cost": 40713,
        "next_status": "COMMIT",
        "offer_indices": [
         0,
@@ -67479,12 +67943,23 @@
        "old_selected_retained_keys": [
         "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c"
        ],
+       "projection_reduces_to_singleton": true,
        "requested_cost": 40717,
+       "selected_offer_indices": [
+        0,
+        1,
+        2
+       ],
+       "singleton_containment_witness_mask": 2,
        "singleton_persistence_only": false,
        "status": "COMMIT",
        "subset_size": 3
       },
       {
+       "actual_new_participating_indices": [],
+       "actual_participating_indices": [
+        3
+       ],
        "current_changed_material": [],
        "genuine_joint_multi_offer_development": false,
        "history_cleared_keys": [
@@ -67522,6 +67997,16 @@
        "mask": 8,
        "new_offer_causal_for_next_changed": false,
        "new_offer_causal_removal_effects": [],
+       "next_actual_participants": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         4
+        ]
+       ],
        "next_changed_material": [
         {
          "field": [
@@ -67546,16 +68031,7 @@
          16
         ]
        ],
-       "next_eligible_loci": [
-        [
-         0,
-         0
-        ],
-        [
-         0,
-         4
-        ]
-       ],
+       "next_requested_cost": 40717,
        "next_status": "COMMIT",
        "offer_indices": [
         3
@@ -67565,11 +68041,21 @@
         "121a2a755d1a0b76f41b98611992eb9f1e7e6dab8950150f468b63bff90c8ed1"
        ],
        "requested_cost": 40717,
+       "selected_offer_indices": [
+        3
+       ],
        "singleton_persistence_only": false,
        "status": "COMMIT",
        "subset_size": 1
       },
       {
+       "actual_new_participating_indices": [
+        0
+       ],
+       "actual_participating_indices": [
+        0,
+        3
+       ],
        "current_changed_material": [
         {
          "field": [
@@ -67640,6 +68126,10 @@
           }
          ],
          "lost_next_changed_material": [],
+         "lost_next_final_value_effects": [],
+         "next_requested_cost_without": 40717,
+         "next_status_without": "COMMIT",
+         "reject_branch_not_causal_loss": false,
          "removed_new_offer_index": 0,
          "removed_offer": {
           "actor": 0,
@@ -67667,14 +68157,7 @@
          "status_without": "COMMIT"
         }
        ],
-       "next_changed_material": [],
-       "next_delta_keys": [
-        [
-         0,
-         15
-        ]
-       ],
-       "next_eligible_loci": [
+       "next_actual_participants": [
         [
          0,
          0
@@ -67684,6 +68167,14 @@
          4
         ]
        ],
+       "next_changed_material": [],
+       "next_delta_keys": [
+        [
+         0,
+         15
+        ]
+       ],
+       "next_requested_cost": 40717,
        "next_status": "COMMIT",
        "offer_indices": [
         0,
@@ -67695,11 +68186,22 @@
         "57da9c0fd0540ef3afd7ce021ad2f34b6b30cf4acdd84024367119641761793e"
        ],
        "requested_cost": 40717,
+       "selected_offer_indices": [
+        0,
+        3
+       ],
        "singleton_persistence_only": false,
        "status": "COMMIT",
        "subset_size": 2
       },
       {
+       "actual_new_participating_indices": [
+        1
+       ],
+       "actual_participating_indices": [
+        1,
+        3
+       ],
        "current_changed_material": [],
        "genuine_joint_multi_offer_development": true,
        "history_cleared_keys": [
@@ -67770,6 +68272,20 @@
            "value": 2
           }
          ],
+         "lost_next_final_value_effects": [
+          {
+           "baseline_final": 2,
+           "field": [
+            0,
+            9
+           ],
+           "final_value_loss": true,
+           "subset_final": 0
+          }
+         ],
+         "next_requested_cost_without": 40717,
+         "next_status_without": "COMMIT",
+         "reject_branch_not_causal_loss": false,
          "removed_new_offer_index": 1,
          "removed_offer": {
           "actor": 0,
@@ -67797,6 +68313,16 @@
          "status_without": "COMMIT"
         }
        ],
+       "next_actual_participants": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         4
+        ]
+       ],
        "next_changed_material": [
         {
          "field": [
@@ -67813,16 +68339,7 @@
          2
         ]
        ],
-       "next_eligible_loci": [
-        [
-         0,
-         0
-        ],
-        [
-         0,
-         4
-        ]
-       ],
+       "next_requested_cost": 40713,
        "next_status": "COMMIT",
        "offer_indices": [
         1,
@@ -67833,12 +68350,27 @@
         "121a2a755d1a0b76f41b98611992eb9f1e7e6dab8950150f468b63bff90c8ed1",
         "36128847f3b52092a78537b3dcda75af43a883e29c9c170a8b7b7b16974074fc"
        ],
+       "projection_reduces_to_singleton": true,
        "requested_cost": 40717,
+       "selected_offer_indices": [
+        1,
+        3
+       ],
+       "singleton_containment_witness_mask": 2,
        "singleton_persistence_only": false,
        "status": "COMMIT",
        "subset_size": 2
       },
       {
+       "actual_new_participating_indices": [
+        0,
+        1
+       ],
+       "actual_participating_indices": [
+        0,
+        1,
+        3
+       ],
        "current_changed_material": [
         {
          "field": [
@@ -67900,6 +68432,10 @@
         {
          "gained_next_changed_material": [],
          "lost_next_changed_material": [],
+         "lost_next_final_value_effects": [],
+         "next_requested_cost_without": 40713,
+         "next_status_without": "COMMIT",
+         "reject_branch_not_causal_loss": false,
          "removed_new_offer_index": 0,
          "removed_offer": {
           "actor": 0,
@@ -67938,6 +68474,20 @@
            "value": 2
           }
          ],
+         "lost_next_final_value_effects": [
+          {
+           "baseline_final": 2,
+           "field": [
+            0,
+            9
+           ],
+           "final_value_loss": true,
+           "subset_final": 0
+          }
+         ],
+         "next_requested_cost_without": 40717,
+         "next_status_without": "COMMIT",
+         "reject_branch_not_causal_loss": false,
          "removed_new_offer_index": 1,
          "removed_offer": {
           "actor": 0,
@@ -67965,6 +68515,16 @@
          "status_without": "COMMIT"
         }
        ],
+       "next_actual_participants": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         4
+        ]
+       ],
        "next_changed_material": [
         {
          "field": [
@@ -67985,16 +68545,7 @@
          15
         ]
        ],
-       "next_eligible_loci": [
-        [
-         0,
-         0
-        ],
-        [
-         0,
-         4
-        ]
-       ],
+       "next_requested_cost": 40713,
        "next_status": "COMMIT",
        "offer_indices": [
         0,
@@ -68005,12 +68556,24 @@
        "old_selected_retained_keys": [
         "121a2a755d1a0b76f41b98611992eb9f1e7e6dab8950150f468b63bff90c8ed1"
        ],
+       "projection_reduces_to_singleton": true,
        "requested_cost": 40717,
+       "selected_offer_indices": [
+        0,
+        1,
+        3
+       ],
+       "singleton_containment_witness_mask": 2,
        "singleton_persistence_only": false,
        "status": "COMMIT",
        "subset_size": 3
       },
       {
+       "actual_new_participating_indices": [],
+       "actual_participating_indices": [
+        2,
+        3
+       ],
        "current_changed_material": [],
        "genuine_joint_multi_offer_development": false,
        "history_cleared_keys": [
@@ -68048,6 +68611,16 @@
        "mask": 12,
        "new_offer_causal_for_next_changed": false,
        "new_offer_causal_removal_effects": [],
+       "next_actual_participants": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         4
+        ]
+       ],
        "next_changed_material": [
         {
          "field": [
@@ -68072,16 +68645,7 @@
          16
         ]
        ],
-       "next_eligible_loci": [
-        [
-         0,
-         0
-        ],
-        [
-         0,
-         4
-        ]
-       ],
+       "next_requested_cost": 40717,
        "next_status": "COMMIT",
        "offer_indices": [
         2,
@@ -68093,11 +68657,23 @@
         "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c"
        ],
        "requested_cost": 40717,
+       "selected_offer_indices": [
+        2,
+        3
+       ],
        "singleton_persistence_only": false,
        "status": "COMMIT",
        "subset_size": 2
       },
       {
+       "actual_new_participating_indices": [
+        0
+       ],
+       "actual_participating_indices": [
+        0,
+        2,
+        3
+       ],
        "current_changed_material": [
         {
          "field": [
@@ -68168,6 +68744,10 @@
           }
          ],
          "lost_next_changed_material": [],
+         "lost_next_final_value_effects": [],
+         "next_requested_cost_without": 40717,
+         "next_status_without": "COMMIT",
+         "reject_branch_not_causal_loss": false,
          "removed_new_offer_index": 0,
          "removed_offer": {
           "actor": 0,
@@ -68195,14 +68775,7 @@
          "status_without": "COMMIT"
         }
        ],
-       "next_changed_material": [],
-       "next_delta_keys": [
-        [
-         0,
-         15
-        ]
-       ],
-       "next_eligible_loci": [
+       "next_actual_participants": [
         [
          0,
          0
@@ -68212,6 +68785,14 @@
          4
         ]
        ],
+       "next_changed_material": [],
+       "next_delta_keys": [
+        [
+         0,
+         15
+        ]
+       ],
+       "next_requested_cost": 40717,
        "next_status": "COMMIT",
        "offer_indices": [
         0,
@@ -68225,11 +68806,24 @@
         "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c"
        ],
        "requested_cost": 40717,
+       "selected_offer_indices": [
+        0,
+        2,
+        3
+       ],
        "singleton_persistence_only": false,
        "status": "COMMIT",
        "subset_size": 3
       },
       {
+       "actual_new_participating_indices": [
+        1
+       ],
+       "actual_participating_indices": [
+        1,
+        2,
+        3
+       ],
        "current_changed_material": [],
        "genuine_joint_multi_offer_development": true,
        "history_cleared_keys": [
@@ -68300,6 +68894,20 @@
            "value": 2
           }
          ],
+         "lost_next_final_value_effects": [
+          {
+           "baseline_final": 2,
+           "field": [
+            0,
+            9
+           ],
+           "final_value_loss": true,
+           "subset_final": 0
+          }
+         ],
+         "next_requested_cost_without": 40717,
+         "next_status_without": "COMMIT",
+         "reject_branch_not_causal_loss": false,
          "removed_new_offer_index": 1,
          "removed_offer": {
           "actor": 0,
@@ -68327,6 +68935,16 @@
          "status_without": "COMMIT"
         }
        ],
+       "next_actual_participants": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         4
+        ]
+       ],
        "next_changed_material": [
         {
          "field": [
@@ -68343,16 +68961,7 @@
          2
         ]
        ],
-       "next_eligible_loci": [
-        [
-         0,
-         0
-        ],
-        [
-         0,
-         4
-        ]
-       ],
+       "next_requested_cost": 40713,
        "next_status": "COMMIT",
        "offer_indices": [
         1,
@@ -68365,12 +68974,29 @@
         "36128847f3b52092a78537b3dcda75af43a883e29c9c170a8b7b7b16974074fc",
         "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c"
        ],
+       "projection_reduces_to_singleton": true,
        "requested_cost": 40717,
+       "selected_offer_indices": [
+        1,
+        2,
+        3
+       ],
+       "singleton_containment_witness_mask": 2,
        "singleton_persistence_only": false,
        "status": "COMMIT",
        "subset_size": 3
       },
       {
+       "actual_new_participating_indices": [
+        0,
+        1
+       ],
+       "actual_participating_indices": [
+        0,
+        1,
+        2,
+        3
+       ],
        "current_changed_material": [
         {
          "field": [
@@ -68432,6 +69058,10 @@
         {
          "gained_next_changed_material": [],
          "lost_next_changed_material": [],
+         "lost_next_final_value_effects": [],
+         "next_requested_cost_without": 40713,
+         "next_status_without": "COMMIT",
+         "reject_branch_not_causal_loss": false,
          "removed_new_offer_index": 0,
          "removed_offer": {
           "actor": 0,
@@ -68470,6 +69100,20 @@
            "value": 2
           }
          ],
+         "lost_next_final_value_effects": [
+          {
+           "baseline_final": 2,
+           "field": [
+            0,
+            9
+           ],
+           "final_value_loss": true,
+           "subset_final": 0
+          }
+         ],
+         "next_requested_cost_without": 40717,
+         "next_status_without": "COMMIT",
+         "reject_branch_not_causal_loss": false,
          "removed_new_offer_index": 1,
          "removed_offer": {
           "actor": 0,
@@ -68497,6 +69141,16 @@
          "status_without": "COMMIT"
         }
        ],
+       "next_actual_participants": [
+        [
+         0,
+         0
+        ],
+        [
+         0,
+         4
+        ]
+       ],
        "next_changed_material": [
         {
          "field": [
@@ -68517,16 +69171,7 @@
          15
         ]
        ],
-       "next_eligible_loci": [
-        [
-         0,
-         0
-        ],
-        [
-         0,
-         4
-        ]
-       ],
+       "next_requested_cost": 40713,
        "next_status": "COMMIT",
        "offer_indices": [
         0,
@@ -68539,7 +69184,15 @@
         "121a2a755d1a0b76f41b98611992eb9f1e7e6dab8950150f468b63bff90c8ed1",
         "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c"
        ],
+       "projection_reduces_to_singleton": true,
        "requested_cost": 40717,
+       "selected_offer_indices": [
+        0,
+        1,
+        2,
+        3
+       ],
+       "singleton_containment_witness_mask": 2,
        "singleton_persistence_only": false,
        "status": "COMMIT",
        "subset_size": 4
@@ -68610,6 +69263,12 @@
      "old_maps_designated_count": 4,
      "rows": [
       {
+       "actual_new_participating_indices": [
+        0
+       ],
+       "actual_participating_indices": [
+        0
+       ],
        "current_changed_material": [
         {
          "field": [
@@ -68652,6 +69311,20 @@
            "value": 0
           }
          ],
+         "lost_next_final_value_effects": [
+          {
+           "baseline_final": 0,
+           "field": [
+            0,
+            9
+           ],
+           "final_value_loss": false,
+           "subset_final": 0
+          }
+         ],
+         "next_requested_cost_without": 40713,
+         "next_status_without": "COMMIT",
+         "reject_branch_not_causal_loss": false,
          "removed_new_offer_index": 0,
          "removed_offer": {
           "actor": 0,
@@ -68679,6 +69352,20 @@
          "status_without": "COMMIT"
         }
        ],
+       "next_actual_participants": [
+        [
+         0,
+         4
+        ],
+        [
+         1,
+         48
+        ],
+        [
+         2,
+         48
+        ]
+       ],
        "next_changed_material": [
         {
          "field": [
@@ -68699,20 +69386,7 @@
          15
         ]
        ],
-       "next_eligible_loci": [
-        [
-         0,
-         4
-        ],
-        [
-         1,
-         48
-        ],
-        [
-         2,
-         48
-        ]
-       ],
+       "next_requested_cost": 40704,
        "next_status": "COMMIT",
        "offer_indices": [
         0
@@ -68720,11 +69394,20 @@
        "old_function_fresh_available_after": true,
        "old_selected_retained_keys": [],
        "requested_cost": 40713,
+       "selected_offer_indices": [
+        0
+       ],
        "singleton_persistence_only": false,
        "status": "COMMIT",
        "subset_size": 1
       },
       {
+       "actual_new_participating_indices": [
+        1
+       ],
+       "actual_participating_indices": [
+        1
+       ],
        "current_changed_material": [],
        "genuine_joint_multi_offer_development": false,
        "history_cleared_keys": [
@@ -68753,6 +69436,10 @@
         {
          "gained_next_changed_material": [],
          "lost_next_changed_material": [],
+         "lost_next_final_value_effects": [],
+         "next_requested_cost_without": 40713,
+         "next_status_without": "COMMIT",
+         "reject_branch_not_causal_loss": false,
          "removed_new_offer_index": 1,
          "removed_offer": {
           "actor": 0,
@@ -68780,9 +69467,10 @@
          "status_without": "COMMIT"
         }
        ],
+       "next_actual_participants": [],
        "next_changed_material": [],
        "next_delta_keys": [],
-       "next_eligible_loci": [],
+       "next_requested_cost": 40713,
        "next_status": "COMMIT",
        "offer_indices": [
         1
@@ -68792,11 +69480,22 @@
         "c50063f89033f2ea51f0c942bd5ecd7242cfa40615386ddceebd1dacb1538baf"
        ],
        "requested_cost": 40713,
+       "selected_offer_indices": [
+        1
+       ],
        "singleton_persistence_only": false,
        "status": "COMMIT",
        "subset_size": 1
       },
       {
+       "actual_new_participating_indices": [
+        0,
+        1
+       ],
+       "actual_participating_indices": [
+        0,
+        1
+       ],
        "current_changed_material": [
         {
          "field": [
@@ -68843,6 +69542,20 @@
            "value": 0
           }
          ],
+         "lost_next_final_value_effects": [
+          {
+           "baseline_final": 0,
+           "field": [
+            0,
+            9
+           ],
+           "final_value_loss": false,
+           "subset_final": 0
+          }
+         ],
+         "next_requested_cost_without": 40713,
+         "next_status_without": "COMMIT",
+         "reject_branch_not_causal_loss": false,
          "removed_new_offer_index": 0,
          "removed_offer": {
           "actor": 0,
@@ -68872,6 +69585,10 @@
         {
          "gained_next_changed_material": [],
          "lost_next_changed_material": [],
+         "lost_next_final_value_effects": [],
+         "next_requested_cost_without": 40704,
+         "next_status_without": "COMMIT",
+         "reject_branch_not_causal_loss": false,
          "removed_new_offer_index": 1,
          "removed_offer": {
           "actor": 0,
@@ -68899,6 +69616,16 @@
          "status_without": "COMMIT"
         }
        ],
+       "next_actual_participants": [
+        [
+         1,
+         48
+        ],
+        [
+         2,
+         48
+        ]
+       ],
        "next_changed_material": [
         {
          "field": [
@@ -68915,16 +69642,7 @@
          9
         ]
        ],
-       "next_eligible_loci": [
-        [
-         1,
-         48
-        ],
-        [
-         2,
-         48
-        ]
-       ],
+       "next_requested_cost": 40704,
        "next_status": "COMMIT",
        "offer_indices": [
         0,
@@ -68934,7 +69652,13 @@
        "old_selected_retained_keys": [
         "c50063f89033f2ea51f0c942bd5ecd7242cfa40615386ddceebd1dacb1538baf"
        ],
+       "projection_reduces_to_singleton": true,
        "requested_cost": 40713,
+       "selected_offer_indices": [
+        0,
+        1
+       ],
+       "singleton_containment_witness_mask": 1,
        "singleton_persistence_only": false,
        "status": "COMMIT",
        "subset_size": 2
@@ -68950,6 +69674,9 @@
     "multi_offer_subsets": 24,
     "new_offer_causal_next_changed_subsets": 10,
     "old_available_after_subsets": 32,
+    "positive_rows_requiring_multi_offer_for_projection": 0,
+    "positive_rows_total": 8,
+    "positive_rows_with_singleton_witness": 8,
     "singleton_persistence_subsets": 6,
     "states": 5,
     "subsets": 39
@@ -69595,6 +70322,155 @@
    "future_consumption",
    "provenance"
   ],
+  "multi_offer_structural_bound": {
+   "boundaries": [
+    "per-target structural algebra from frozen TABLE_INDEX/ternary alphabet; not new classifier or larger subset grid",
+    "multi-offer necessity only for this target projection; redundancy/other offers may still contribute history/blocking/words; no claim redundancy never contributes",
+    "raw witness table result zero-matching proven earlier AUD873; no native/Q/credit/full replay",
+    "no forced reader/loop/birth; GAP13/U10/common Phi OPEN"
+   ],
+   "cross_checks_existing_records": {
+    "COMB_table_result_differing_all_writer_targets": 1,
+    "GJD_all_positive_singleton_projections_consistent_with_bound": true,
+    "GJD_positive_rows_requiring_multi_offer_for_projection": 0,
+    "GJD_positive_rows_total": 8,
+    "GJD_positive_rows_with_singleton_witness": 8,
+    "multi_offer_rare_but_possible": true,
+    "raw_table_trigger_minimal2_consistent_with_bound": true
+   },
+   "name": "MCB-1 frozen-composition structural per-target bound",
+   "numeric_enumeration": {
+    "V_family": "3 pairs +1 triple =4; each with3^4=81 ternary table words",
+    "alphabet": [
+     0,
+     1,
+     2
+    ],
+    "examples_multi_required": [
+     {
+      "V": [
+       0,
+       1
+      ],
+      "min_subset_size": 2,
+      "result": 2,
+      "table_word": [
+       2,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "V": [
+       0,
+       1
+      ],
+      "min_subset_size": 2,
+      "result": 2,
+      "table_word": [
+       2,
+       0,
+       0,
+       1
+      ]
+     },
+     {
+      "V": [
+       0,
+       1
+      ],
+      "min_subset_size": 2,
+      "result": 2,
+      "table_word": [
+       2,
+       0,
+       0,
+       2
+      ]
+     },
+     {
+      "V": [
+       0,
+       1
+      ],
+      "min_subset_size": 2,
+      "result": 2,
+      "table_word": [
+       2,
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "V": [
+       0,
+       1
+      ],
+      "min_subset_size": 2,
+      "result": 2,
+      "table_word": [
+       2,
+       0,
+       1,
+       1
+      ]
+     },
+     {
+      "V": [
+       0,
+       1
+      ],
+      "min_subset_size": 2,
+      "result": 2,
+      "table_word": [
+       2,
+       0,
+       1,
+       2
+      ]
+     }
+    ],
+    "min_size_counts": {
+     "1": 243,
+     "2": 81,
+     "3": 0
+    },
+    "multi_required_cases": 81,
+    "result_in_V": 243,
+    "result_not_in_V": 81,
+    "total_V_word_cases": 324
+   },
+   "raw_table_witness": {
+    "V": [
+     0,
+     1
+    ],
+    "event": "fixed8 S_uh2_table_history_trigger candidate0 field10",
+    "minimal_offer_count_for_result": 2,
+    "pair_table_output": 2,
+    "result": 2,
+    "singleton_outputs": {
+     "0": 0,
+     "1": 1
+    },
+    "table_index": 0,
+    "table_word": [
+     2,
+     1,
+     0,
+     0
+    ],
+    "zero_matching_singletons": true
+   },
+   "theorem": {
+    "non_goals": "Does not bound total offers for multi-target/history clear/old-word retention/blocking/full joint events; nonmaterial/nonternary conflicts block whole writers and composition/Q/resource remain separate; no global impossibility/native reachability.",
+    "per_target_bound": "<=2 participating offers per material target value projection; computed min witness size counts: singleton243, pair81, triple0 out of324 V/word cases.",
+    "proof_sketch": "TABLE_INDEX domain contains exactly 2- and 3-element subsets of {0,1,2}; result is a function of V and pre-rel word only. Multiplicity of identical values and writer identity do not alter V for target k, except blocking/other-key effects outside per-target bound.",
+    "statement": "Under frozen material composition, for a single material target k with participating ternary writer values V⊆{0,1,2} and no blocking/nonternary key, realized value is unique v if |V|=1 else pre-rel table_word[TABLE_INDEX[sorted(V)]]. Since the result is in {0,1,2}: if result∈V, singleton writer with that value reproduces it; if result∉V, V is the pair of the other two values (because any 3-value V contains every possible result), and the pair reproduces it. Therefore any single material-target value projection can be reproduced with at most 2 participating offers; multi-offer is structurally required exactly in the pair-result-not-in-V cases."
+   }
+  },
   "preservation_availability_condition": {
    "boundaries": [
     "condition verified on existing archived lifecycles and reported COM-3 steps; no new native/seed loop extension",
@@ -102420,14 +103296,14 @@
      "multi_offer_genuine_joint_observed": true,
      "scoped_obstruction_within_this_discriminating_domain": {
       "beyond_com3_cycle_count": 0,
-      "statement": "Within the explicit 5-state coupled subset domain, singleton persistence is distinguished from genuine multi-offer new-product-causal next-step development; if genuine_joint_outside_COM3_cycle count is 0, no such beyond-COM3-cycle instance exists in this domain; this is a strict finite-domain obstruction, not universal impossibility."
+      "statement": "Within the explicit 5-state coupled subset domain, all 8 genuine rows have singleton containment with same exact next changed material and old availability; zero positive rows require multi-offer for this projection. Outside COM3 cycle count is 0 for recorded predicate; this is finite-domain observation, not structural impossibility or requirement redundancy never contributes."
      },
      "singleton_persistence_observed": true
     },
     "distinction_definitions": {
-     "genuine_joint_multi_offer_development": "subset size>=2, old designated function fresh-available after, next-step changed material nonempty, and removal of at least one new-designated offer causally loses next changed material; status COMMIT/Q valid",
+     "genuine_joint_multi_offer_development": "subset size>=2, old designated function fresh-available after, current and next status COMMIT, next changed material nonempty, removal of at least one actual participating new-designated offer causally loses next changed material; reject branch counted not causal",
      "history_input_resource": "history delta/cleared recorded; token only input-cost parameter (not new material input); requested cost/Q/status recorded; compare cost fixed retrospective",
-     "old_available_vs_selected_retained": "old maps fresh derive availability can be latent/nonparticipant; selected retained maps require current participation and fresh rederive",
+     "old_available_vs_selected_retained": "old maps fresh derive availability is existential, not actual old participation or preservation of all functions; selected retained maps require current participation and fresh rederive; old references differ by state; new relative map may be redirected/restored not endogenous formation",
      "singleton_persistence": "single-offer subset produces current changed material and selected map fresh-reappears; does not prove multi-offer joint development"
     },
     "domain": "explicit 5 coupled states BASE2, CONS1, BASE1, COM3 step1, COM3 step2; all nonempty subsets of eligible offers; includes history H/delta/cleared, token input-cost parameter, current/next resource/Q/status, and causal removal of each new-vs-old-designated offer",
@@ -102530,6 +103406,12 @@
       "old_maps_designated_count": 2,
       "rows": [
        {
+        "actual_new_participating_indices": [
+         0
+        ],
+        "actual_participating_indices": [
+         0
+        ],
         "current_changed_material": [
          {
           "field": [
@@ -102600,6 +103482,10 @@
            }
           ],
           "lost_next_changed_material": [],
+          "lost_next_final_value_effects": [],
+          "next_requested_cost_without": 40712,
+          "next_status_without": "COMMIT",
+          "reject_branch_not_causal_loss": false,
           "removed_new_offer_index": 0,
           "removed_offer": {
            "actor": 0,
@@ -102627,6 +103513,12 @@
           "status_without": "COMMIT"
          }
         ],
+        "next_actual_participants": [
+         [
+          0,
+          0
+         ]
+        ],
         "next_changed_material": [],
         "next_delta_keys": [
          [
@@ -102634,12 +103526,7 @@
           15
          ]
         ],
-        "next_eligible_loci": [
-         [
-          0,
-          0
-         ]
-        ],
+        "next_requested_cost": 40712,
         "next_status": "COMMIT",
         "offer_indices": [
          0
@@ -102649,11 +103536,18 @@
          "c1b66dd7888757c06b740528ccd9df2c9ea4bc1b537064b291f4c3b34eaaf364"
         ],
         "requested_cost": 40712,
+        "selected_offer_indices": [
+         0
+        ],
         "singleton_persistence_only": true,
         "status": "COMMIT",
         "subset_size": 1
        },
        {
+        "actual_new_participating_indices": [],
+        "actual_participating_indices": [
+         1
+        ],
         "current_changed_material": [],
         "genuine_joint_multi_offer_development": false,
         "history_cleared_keys": [
@@ -102695,9 +103589,10 @@
         "mask": 2,
         "new_offer_causal_for_next_changed": false,
         "new_offer_causal_removal_effects": [],
+        "next_actual_participants": [],
         "next_changed_material": [],
         "next_delta_keys": [],
-        "next_eligible_loci": [],
+        "next_requested_cost": 40712,
         "next_status": "COMMIT",
         "offer_indices": [
          1
@@ -102707,11 +103602,21 @@
          "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c"
         ],
         "requested_cost": 40712,
+        "selected_offer_indices": [
+         1
+        ],
         "singleton_persistence_only": false,
         "status": "COMMIT",
         "subset_size": 1
        },
        {
+        "actual_new_participating_indices": [
+         0
+        ],
+        "actual_participating_indices": [
+         0,
+         1
+        ],
         "current_changed_material": [
          {
           "field": [
@@ -102769,6 +103674,10 @@
          {
           "gained_next_changed_material": [],
           "lost_next_changed_material": [],
+          "lost_next_final_value_effects": [],
+          "next_requested_cost_without": 40712,
+          "next_status_without": "COMMIT",
+          "reject_branch_not_causal_loss": false,
           "removed_new_offer_index": 0,
           "removed_offer": {
            "actor": 0,
@@ -102796,6 +103705,12 @@
           "status_without": "COMMIT"
          }
         ],
+        "next_actual_participants": [
+         [
+          0,
+          0
+         ]
+        ],
         "next_changed_material": [],
         "next_delta_keys": [
          [
@@ -102803,12 +103718,7 @@
           15
          ]
         ],
-        "next_eligible_loci": [
-         [
-          0,
-          0
-         ]
-        ],
+        "next_requested_cost": 40712,
         "next_status": "COMMIT",
         "offer_indices": [
          0,
@@ -102820,11 +103730,19 @@
          "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c"
         ],
         "requested_cost": 40712,
+        "selected_offer_indices": [
+         0,
+         1
+        ],
         "singleton_persistence_only": false,
         "status": "COMMIT",
         "subset_size": 2
        },
        {
+        "actual_new_participating_indices": [],
+        "actual_participating_indices": [
+         2
+        ],
         "current_changed_material": [
          {
           "field": [
@@ -102875,6 +103793,20 @@
         "mask": 4,
         "new_offer_causal_for_next_changed": false,
         "new_offer_causal_removal_effects": [],
+        "next_actual_participants": [
+         [
+          0,
+          0
+         ],
+         [
+          1,
+          48
+         ],
+         [
+          2,
+          48
+         ]
+        ],
         "next_changed_material": [
          {
           "field": [
@@ -102891,20 +103823,7 @@
           12
          ]
         ],
-        "next_eligible_loci": [
-         [
-          0,
-          0
-         ],
-         [
-          1,
-          48
-         ],
-         [
-          2,
-          48
-         ]
-        ],
+        "next_requested_cost": 40709,
         "next_status": "COMMIT",
         "offer_indices": [
          2
@@ -102914,11 +103833,21 @@
          "121a2a755d1a0b76f41b98611992eb9f1e7e6dab8950150f468b63bff90c8ed1"
         ],
         "requested_cost": 40712,
+        "selected_offer_indices": [
+         2
+        ],
         "singleton_persistence_only": true,
         "status": "COMMIT",
         "subset_size": 1
        },
        {
+        "actual_new_participating_indices": [
+         0
+        ],
+        "actual_participating_indices": [
+         0,
+         2
+        ],
         "current_changed_material": [
          {
           "field": [
@@ -102984,6 +103913,10 @@
          {
           "gained_next_changed_material": [],
           "lost_next_changed_material": [],
+          "lost_next_final_value_effects": [],
+          "next_requested_cost_without": 40709,
+          "next_status_without": "COMMIT",
+          "reject_branch_not_causal_loss": false,
           "removed_new_offer_index": 0,
           "removed_offer": {
            "actor": 0,
@@ -103011,6 +103944,20 @@
           "status_without": "COMMIT"
          }
         ],
+        "next_actual_participants": [
+         [
+          0,
+          0
+         ],
+         [
+          1,
+          48
+         ],
+         [
+          2,
+          48
+         ]
+        ],
         "next_changed_material": [
          {
           "field": [
@@ -103031,20 +103978,7 @@
           15
          ]
         ],
-        "next_eligible_loci": [
-         [
-          0,
-          0
-         ],
-         [
-          1,
-          48
-         ],
-         [
-          2,
-          48
-         ]
-        ],
+        "next_requested_cost": 40709,
         "next_status": "COMMIT",
         "offer_indices": [
          0,
@@ -103055,11 +103989,20 @@
          "121a2a755d1a0b76f41b98611992eb9f1e7e6dab8950150f468b63bff90c8ed1"
         ],
         "requested_cost": 40712,
+        "selected_offer_indices": [
+         0,
+         2
+        ],
         "singleton_persistence_only": false,
         "status": "COMMIT",
         "subset_size": 2
        },
        {
+        "actual_new_participating_indices": [],
+        "actual_participating_indices": [
+         1,
+         2
+        ],
         "current_changed_material": [
          {
           "field": [
@@ -103114,6 +104057,20 @@
         "mask": 6,
         "new_offer_causal_for_next_changed": false,
         "new_offer_causal_removal_effects": [],
+        "next_actual_participants": [
+         [
+          0,
+          0
+         ],
+         [
+          1,
+          48
+         ],
+         [
+          2,
+          48
+         ]
+        ],
         "next_changed_material": [
          {
           "field": [
@@ -103130,20 +104087,7 @@
           12
          ]
         ],
-        "next_eligible_loci": [
-         [
-          0,
-          0
-         ],
-         [
-          1,
-          48
-         ],
-         [
-          2,
-          48
-         ]
-        ],
+        "next_requested_cost": 40709,
         "next_status": "COMMIT",
         "offer_indices": [
          1,
@@ -103155,11 +104099,23 @@
          "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c"
         ],
         "requested_cost": 40712,
+        "selected_offer_indices": [
+         1,
+         2
+        ],
         "singleton_persistence_only": false,
         "status": "COMMIT",
         "subset_size": 2
        },
        {
+        "actual_new_participating_indices": [
+         0
+        ],
+        "actual_participating_indices": [
+         0,
+         1,
+         2
+        ],
         "current_changed_material": [
          {
           "field": [
@@ -103229,6 +104185,10 @@
          {
           "gained_next_changed_material": [],
           "lost_next_changed_material": [],
+          "lost_next_final_value_effects": [],
+          "next_requested_cost_without": 40709,
+          "next_status_without": "COMMIT",
+          "reject_branch_not_causal_loss": false,
           "removed_new_offer_index": 0,
           "removed_offer": {
            "actor": 0,
@@ -103256,6 +104216,20 @@
           "status_without": "COMMIT"
          }
         ],
+        "next_actual_participants": [
+         [
+          0,
+          0
+         ],
+         [
+          1,
+          48
+         ],
+         [
+          2,
+          48
+         ]
+        ],
         "next_changed_material": [
          {
           "field": [
@@ -103276,20 +104250,7 @@
           15
          ]
         ],
-        "next_eligible_loci": [
-         [
-          0,
-          0
-         ],
-         [
-          1,
-          48
-         ],
-         [
-          2,
-          48
-         ]
-        ],
+        "next_requested_cost": 40709,
         "next_status": "COMMIT",
         "offer_indices": [
          0,
@@ -103302,6 +104263,11 @@
          "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c"
         ],
         "requested_cost": 40712,
+        "selected_offer_indices": [
+         0,
+         1,
+         2
+        ],
         "singleton_persistence_only": false,
         "status": "COMMIT",
         "subset_size": 3
@@ -103403,6 +104369,12 @@
       "old_maps_designated_count": 2,
       "rows": [
        {
+        "actual_new_participating_indices": [
+         0
+        ],
+        "actual_participating_indices": [
+         0
+        ],
         "current_changed_material": [
          {
           "field": [
@@ -103465,6 +104437,10 @@
            }
           ],
           "lost_next_changed_material": [],
+          "lost_next_final_value_effects": [],
+          "next_requested_cost_without": 40705,
+          "next_status_without": "COMMIT",
+          "reject_branch_not_causal_loss": false,
           "removed_new_offer_index": 0,
           "removed_offer": {
            "actor": 0,
@@ -103492,14 +104468,7 @@
           "status_without": "COMMIT"
          }
         ],
-        "next_changed_material": [],
-        "next_delta_keys": [
-         [
-          0,
-          10
-         ]
-        ],
-        "next_eligible_loci": [
+        "next_actual_participants": [
          [
           1,
           48
@@ -103509,6 +104478,14 @@
           48
          ]
         ],
+        "next_changed_material": [],
+        "next_delta_keys": [
+         [
+          0,
+          10
+         ]
+        ],
+        "next_requested_cost": 40704,
         "next_status": "COMMIT",
         "offer_indices": [
          0
@@ -103516,11 +104493,18 @@
         "old_function_fresh_available_after": true,
         "old_selected_retained_keys": [],
         "requested_cost": 40705,
+        "selected_offer_indices": [
+         0
+        ],
         "singleton_persistence_only": false,
         "status": "COMMIT",
         "subset_size": 1
        },
        {
+        "actual_new_participating_indices": [],
+        "actual_participating_indices": [
+         1
+        ],
         "current_changed_material": [],
         "genuine_joint_multi_offer_development": false,
         "history_cleared_keys": [
@@ -103554,9 +104538,10 @@
         "mask": 2,
         "new_offer_causal_for_next_changed": false,
         "new_offer_causal_removal_effects": [],
+        "next_actual_participants": [],
         "next_changed_material": [],
         "next_delta_keys": [],
-        "next_eligible_loci": [],
+        "next_requested_cost": 40705,
         "next_status": "COMMIT",
         "offer_indices": [
          1
@@ -103566,11 +104551,21 @@
          "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c"
         ],
         "requested_cost": 40705,
+        "selected_offer_indices": [
+         1
+        ],
         "singleton_persistence_only": false,
         "status": "COMMIT",
         "subset_size": 1
        },
        {
+        "actual_new_participating_indices": [
+         0
+        ],
+        "actual_participating_indices": [
+         0,
+         1
+        ],
         "current_changed_material": [
          {
           "field": [
@@ -103624,6 +104619,10 @@
          {
           "gained_next_changed_material": [],
           "lost_next_changed_material": [],
+          "lost_next_final_value_effects": [],
+          "next_requested_cost_without": 40705,
+          "next_status_without": "COMMIT",
+          "reject_branch_not_causal_loss": false,
           "removed_new_offer_index": 0,
           "removed_offer": {
            "actor": 0,
@@ -103651,14 +104650,7 @@
           "status_without": "COMMIT"
          }
         ],
-        "next_changed_material": [],
-        "next_delta_keys": [
-         [
-          0,
-          10
-         ]
-        ],
-        "next_eligible_loci": [
+        "next_actual_participants": [
          [
           1,
           48
@@ -103668,6 +104660,14 @@
           48
          ]
         ],
+        "next_changed_material": [],
+        "next_delta_keys": [
+         [
+          0,
+          10
+         ]
+        ],
+        "next_requested_cost": 40704,
         "next_status": "COMMIT",
         "offer_indices": [
          0,
@@ -103678,11 +104678,19 @@
          "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c"
         ],
         "requested_cost": 40705,
+        "selected_offer_indices": [
+         0,
+         1
+        ],
         "singleton_persistence_only": false,
         "status": "COMMIT",
         "subset_size": 2
        },
        {
+        "actual_new_participating_indices": [],
+        "actual_participating_indices": [
+         2
+        ],
         "current_changed_material": [],
         "genuine_joint_multi_offer_development": false,
         "history_cleared_keys": [
@@ -103716,9 +104724,10 @@
         "mask": 4,
         "new_offer_causal_for_next_changed": false,
         "new_offer_causal_removal_effects": [],
+        "next_actual_participants": [],
         "next_changed_material": [],
         "next_delta_keys": [],
-        "next_eligible_loci": [],
+        "next_requested_cost": 40705,
         "next_status": "COMMIT",
         "offer_indices": [
          2
@@ -103728,11 +104737,21 @@
          "121a2a755d1a0b76f41b98611992eb9f1e7e6dab8950150f468b63bff90c8ed1"
         ],
         "requested_cost": 40705,
+        "selected_offer_indices": [
+         2
+        ],
         "singleton_persistence_only": false,
         "status": "COMMIT",
         "subset_size": 1
        },
        {
+        "actual_new_participating_indices": [
+         0
+        ],
+        "actual_participating_indices": [
+         0,
+         2
+        ],
         "current_changed_material": [
          {
           "field": [
@@ -103786,6 +104805,10 @@
          {
           "gained_next_changed_material": [],
           "lost_next_changed_material": [],
+          "lost_next_final_value_effects": [],
+          "next_requested_cost_without": 40705,
+          "next_status_without": "COMMIT",
+          "reject_branch_not_causal_loss": false,
           "removed_new_offer_index": 0,
           "removed_offer": {
            "actor": 0,
@@ -103813,14 +104836,7 @@
           "status_without": "COMMIT"
          }
         ],
-        "next_changed_material": [],
-        "next_delta_keys": [
-         [
-          0,
-          10
-         ]
-        ],
-        "next_eligible_loci": [
+        "next_actual_participants": [
          [
           1,
           48
@@ -103830,6 +104846,14 @@
           48
          ]
         ],
+        "next_changed_material": [],
+        "next_delta_keys": [
+         [
+          0,
+          10
+         ]
+        ],
+        "next_requested_cost": 40704,
         "next_status": "COMMIT",
         "offer_indices": [
          0,
@@ -103840,11 +104864,20 @@
          "121a2a755d1a0b76f41b98611992eb9f1e7e6dab8950150f468b63bff90c8ed1"
         ],
         "requested_cost": 40705,
+        "selected_offer_indices": [
+         0,
+         2
+        ],
         "singleton_persistence_only": false,
         "status": "COMMIT",
         "subset_size": 2
        },
        {
+        "actual_new_participating_indices": [],
+        "actual_participating_indices": [
+         1,
+         2
+        ],
         "current_changed_material": [],
         "genuine_joint_multi_offer_development": false,
         "history_cleared_keys": [
@@ -103878,9 +104911,10 @@
         "mask": 6,
         "new_offer_causal_for_next_changed": false,
         "new_offer_causal_removal_effects": [],
+        "next_actual_participants": [],
         "next_changed_material": [],
         "next_delta_keys": [],
-        "next_eligible_loci": [],
+        "next_requested_cost": 40705,
         "next_status": "COMMIT",
         "offer_indices": [
          1,
@@ -103892,11 +104926,23 @@
          "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c"
         ],
         "requested_cost": 40705,
+        "selected_offer_indices": [
+         1,
+         2
+        ],
         "singleton_persistence_only": false,
         "status": "COMMIT",
         "subset_size": 2
        },
        {
+        "actual_new_participating_indices": [
+         0
+        ],
+        "actual_participating_indices": [
+         0,
+         1,
+         2
+        ],
         "current_changed_material": [
          {
           "field": [
@@ -103950,6 +104996,10 @@
          {
           "gained_next_changed_material": [],
           "lost_next_changed_material": [],
+          "lost_next_final_value_effects": [],
+          "next_requested_cost_without": 40705,
+          "next_status_without": "COMMIT",
+          "reject_branch_not_causal_loss": false,
           "removed_new_offer_index": 0,
           "removed_offer": {
            "actor": 0,
@@ -103977,14 +105027,7 @@
           "status_without": "COMMIT"
          }
         ],
-        "next_changed_material": [],
-        "next_delta_keys": [
-         [
-          0,
-          10
-         ]
-        ],
-        "next_eligible_loci": [
+        "next_actual_participants": [
          [
           1,
           48
@@ -103994,6 +105037,14 @@
           48
          ]
         ],
+        "next_changed_material": [],
+        "next_delta_keys": [
+         [
+          0,
+          10
+         ]
+        ],
+        "next_requested_cost": 40704,
         "next_status": "COMMIT",
         "offer_indices": [
          0,
@@ -104006,6 +105057,11 @@
          "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c"
         ],
         "requested_cost": 40705,
+        "selected_offer_indices": [
+         0,
+         1,
+         2
+        ],
         "singleton_persistence_only": false,
         "status": "COMMIT",
         "subset_size": 3
@@ -104179,6 +105235,12 @@
       "old_maps_designated_count": 2,
       "rows": [
        {
+        "actual_new_participating_indices": [
+         0
+        ],
+        "actual_participating_indices": [
+         0
+        ],
         "current_changed_material": [
          {
           "field": [
@@ -104333,6 +105395,10 @@
            }
           ],
           "lost_next_changed_material": [],
+          "lost_next_final_value_effects": [],
+          "next_requested_cost_without": 29969,
+          "next_status_without": "COMMIT",
+          "reject_branch_not_causal_loss": false,
           "removed_new_offer_index": 0,
           "removed_offer": {
            "actor": 0,
@@ -104359,6 +105425,20 @@
           },
           "status_without": "COMMIT"
          }
+        ],
+        "next_actual_participants": [
+         [
+          0,
+          0
+         ],
+         [
+          0,
+          12
+         ],
+         [
+          0,
+          36
+         ]
         ],
         "next_changed_material": [
          {
@@ -104428,20 +105508,7 @@
           15
          ]
         ],
-        "next_eligible_loci": [
-         [
-          0,
-          0
-         ],
-         [
-          0,
-          12
-         ],
-         [
-          0,
-          36
-         ]
-        ],
+        "next_requested_cost": 29969,
         "next_status": "COMMIT",
         "offer_indices": [
          0
@@ -104451,11 +105518,20 @@
          "c297b62837dc836ca76a1f4ef02383c3a1994a65c648fd42cda4b40652e184c1"
         ],
         "requested_cost": 29969,
+        "selected_offer_indices": [
+         0
+        ],
         "singleton_persistence_only": true,
         "status": "COMMIT",
         "subset_size": 1
        },
        {
+        "actual_new_participating_indices": [
+         1
+        ],
+        "actual_participating_indices": [
+         1
+        ],
         "current_changed_material": [
          {
           "field": [
@@ -104602,6 +105678,10 @@
            }
           ],
           "lost_next_changed_material": [],
+          "lost_next_final_value_effects": [],
+          "next_requested_cost_without": 29969,
+          "next_status_without": "COMMIT",
+          "reject_branch_not_causal_loss": false,
           "removed_new_offer_index": 1,
           "removed_offer": {
            "actor": 0,
@@ -104628,6 +105708,20 @@
           },
           "status_without": "COMMIT"
          }
+        ],
+        "next_actual_participants": [
+         [
+          0,
+          0
+         ],
+         [
+          0,
+          12
+         ],
+         [
+          0,
+          36
+         ]
         ],
         "next_changed_material": [
          {
@@ -104705,20 +105799,7 @@
           15
          ]
         ],
-        "next_eligible_loci": [
-         [
-          0,
-          0
-         ],
-         [
-          0,
-          12
-         ],
-         [
-          0,
-          36
-         ]
-        ],
+        "next_requested_cost": 29969,
         "next_status": "COMMIT",
         "offer_indices": [
          1
@@ -104728,11 +105809,22 @@
          "355592a95f2531411a72fb96ea997caf53a66a781913214ce739d43afd92a2ae"
         ],
         "requested_cost": 29969,
+        "selected_offer_indices": [
+         1
+        ],
         "singleton_persistence_only": true,
         "status": "COMMIT",
         "subset_size": 1
        },
        {
+        "actual_new_participating_indices": [
+         0,
+         1
+        ],
+        "actual_participating_indices": [
+         0,
+         1
+        ],
         "current_changed_material": [
          {
           "field": [
@@ -104886,6 +105978,10 @@
          {
           "gained_next_changed_material": [],
           "lost_next_changed_material": [],
+          "lost_next_final_value_effects": [],
+          "next_requested_cost_without": 29969,
+          "next_status_without": "COMMIT",
+          "reject_branch_not_causal_loss": false,
           "removed_new_offer_index": 0,
           "removed_offer": {
            "actor": 0,
@@ -104915,6 +106011,10 @@
          {
           "gained_next_changed_material": [],
           "lost_next_changed_material": [],
+          "lost_next_final_value_effects": [],
+          "next_requested_cost_without": 29969,
+          "next_status_without": "COMMIT",
+          "reject_branch_not_causal_loss": false,
           "removed_new_offer_index": 1,
           "removed_offer": {
            "actor": 0,
@@ -104941,6 +106041,20 @@
           },
           "status_without": "COMMIT"
          }
+        ],
+        "next_actual_participants": [
+         [
+          0,
+          0
+         ],
+         [
+          0,
+          12
+         ],
+         [
+          0,
+          36
+         ]
         ],
         "next_changed_material": [
          {
@@ -105002,20 +106116,7 @@
           15
          ]
         ],
-        "next_eligible_loci": [
-         [
-          0,
-          0
-         ],
-         [
-          0,
-          12
-         ],
-         [
-          0,
-          36
-         ]
-        ],
+        "next_requested_cost": 29969,
         "next_status": "COMMIT",
         "offer_indices": [
          0,
@@ -105027,11 +106128,21 @@
          "c297b62837dc836ca76a1f4ef02383c3a1994a65c648fd42cda4b40652e184c1"
         ],
         "requested_cost": 29969,
+        "selected_offer_indices": [
+         0,
+         1
+        ],
         "singleton_persistence_only": false,
         "status": "COMMIT",
         "subset_size": 2
        },
        {
+        "actual_new_participating_indices": [
+         2
+        ],
+        "actual_participating_indices": [
+         2
+        ],
         "current_changed_material": [
          {
           "field": [
@@ -105158,6 +106269,10 @@
            }
           ],
           "lost_next_changed_material": [],
+          "lost_next_final_value_effects": [],
+          "next_requested_cost_without": 29969,
+          "next_status_without": "COMMIT",
+          "reject_branch_not_causal_loss": false,
           "removed_new_offer_index": 2,
           "removed_offer": {
            "actor": 0,
@@ -105184,6 +106299,20 @@
           },
           "status_without": "COMMIT"
          }
+        ],
+        "next_actual_participants": [
+         [
+          0,
+          0
+         ],
+         [
+          0,
+          12
+         ],
+         [
+          0,
+          36
+         ]
         ],
         "next_changed_material": [
          {
@@ -105265,20 +106394,7 @@
           56
          ]
         ],
-        "next_eligible_loci": [
-         [
-          0,
-          0
-         ],
-         [
-          0,
-          12
-         ],
-         [
-          0,
-          36
-         ]
-        ],
+        "next_requested_cost": 29969,
         "next_status": "COMMIT",
         "offer_indices": [
          2
@@ -105288,11 +106404,22 @@
          "318db9a6e9a5da6107331ab4d484047635ec6a17b29a99f175e165bc00c9aba9"
         ],
         "requested_cost": 29969,
+        "selected_offer_indices": [
+         2
+        ],
         "singleton_persistence_only": true,
         "status": "COMMIT",
         "subset_size": 1
        },
        {
+        "actual_new_participating_indices": [
+         0,
+         2
+        ],
+        "actual_participating_indices": [
+         0,
+         2
+        ],
         "current_changed_material": [
          {
           "field": [
@@ -105459,6 +106586,10 @@
            }
           ],
           "lost_next_changed_material": [],
+          "lost_next_final_value_effects": [],
+          "next_requested_cost_without": 29969,
+          "next_status_without": "COMMIT",
+          "reject_branch_not_causal_loss": false,
           "removed_new_offer_index": 0,
           "removed_offer": {
            "actor": 0,
@@ -105497,6 +106628,10 @@
            }
           ],
           "lost_next_changed_material": [],
+          "lost_next_final_value_effects": [],
+          "next_requested_cost_without": 29969,
+          "next_status_without": "COMMIT",
+          "reject_branch_not_causal_loss": false,
           "removed_new_offer_index": 2,
           "removed_offer": {
            "actor": 0,
@@ -105523,6 +106658,20 @@
           },
           "status_without": "COMMIT"
          }
+        ],
+        "next_actual_participants": [
+         [
+          0,
+          0
+         ],
+         [
+          0,
+          12
+         ],
+         [
+          0,
+          36
+         ]
         ],
         "next_changed_material": [],
         "next_delta_keys": [
@@ -105583,20 +106732,7 @@
           15
          ]
         ],
-        "next_eligible_loci": [
-         [
-          0,
-          0
-         ],
-         [
-          0,
-          12
-         ],
-         [
-          0,
-          36
-         ]
-        ],
+        "next_requested_cost": 29969,
         "next_status": "COMMIT",
         "offer_indices": [
          0,
@@ -105608,11 +106744,23 @@
          "c297b62837dc836ca76a1f4ef02383c3a1994a65c648fd42cda4b40652e184c1"
         ],
         "requested_cost": 29969,
+        "selected_offer_indices": [
+         0,
+         2
+        ],
         "singleton_persistence_only": false,
         "status": "COMMIT",
         "subset_size": 2
        },
        {
+        "actual_new_participating_indices": [
+         1,
+         2
+        ],
+        "actual_participating_indices": [
+         1,
+         2
+        ],
         "current_changed_material": [
          {
           "field": [
@@ -105771,6 +106919,10 @@
            }
           ],
           "lost_next_changed_material": [],
+          "lost_next_final_value_effects": [],
+          "next_requested_cost_without": 29969,
+          "next_status_without": "COMMIT",
+          "reject_branch_not_causal_loss": false,
           "removed_new_offer_index": 1,
           "removed_offer": {
            "actor": 0,
@@ -105809,6 +106961,10 @@
            }
           ],
           "lost_next_changed_material": [],
+          "lost_next_final_value_effects": [],
+          "next_requested_cost_without": 29969,
+          "next_status_without": "COMMIT",
+          "reject_branch_not_causal_loss": false,
           "removed_new_offer_index": 2,
           "removed_offer": {
            "actor": 0,
@@ -105835,6 +106991,20 @@
           },
           "status_without": "COMMIT"
          }
+        ],
+        "next_actual_participants": [
+         [
+          0,
+          0
+         ],
+         [
+          0,
+          12
+         ],
+         [
+          0,
+          36
+         ]
         ],
         "next_changed_material": [],
         "next_delta_keys": [
@@ -105903,20 +107073,7 @@
           15
          ]
         ],
-        "next_eligible_loci": [
-         [
-          0,
-          0
-         ],
-         [
-          0,
-          12
-         ],
-         [
-          0,
-          36
-         ]
-        ],
+        "next_requested_cost": 29969,
         "next_status": "COMMIT",
         "offer_indices": [
          1,
@@ -105928,11 +107085,25 @@
          "355592a95f2531411a72fb96ea997caf53a66a781913214ce739d43afd92a2ae"
         ],
         "requested_cost": 29969,
+        "selected_offer_indices": [
+         1,
+         2
+        ],
         "singleton_persistence_only": false,
         "status": "COMMIT",
         "subset_size": 2
        },
        {
+        "actual_new_participating_indices": [
+         0,
+         1,
+         2
+        ],
+        "actual_participating_indices": [
+         0,
+         1,
+         2
+        ],
         "current_changed_material": [
          {
           "field": [
@@ -106098,6 +107269,10 @@
          {
           "gained_next_changed_material": [],
           "lost_next_changed_material": [],
+          "lost_next_final_value_effects": [],
+          "next_requested_cost_without": 29969,
+          "next_status_without": "COMMIT",
+          "reject_branch_not_causal_loss": false,
           "removed_new_offer_index": 0,
           "removed_offer": {
            "actor": 0,
@@ -106127,6 +107302,10 @@
          {
           "gained_next_changed_material": [],
           "lost_next_changed_material": [],
+          "lost_next_final_value_effects": [],
+          "next_requested_cost_without": 29969,
+          "next_status_without": "COMMIT",
+          "reject_branch_not_causal_loss": false,
           "removed_new_offer_index": 1,
           "removed_offer": {
            "actor": 0,
@@ -106165,6 +107344,10 @@
            }
           ],
           "lost_next_changed_material": [],
+          "lost_next_final_value_effects": [],
+          "next_requested_cost_without": 29969,
+          "next_status_without": "COMMIT",
+          "reject_branch_not_causal_loss": false,
           "removed_new_offer_index": 2,
           "removed_offer": {
            "actor": 0,
@@ -106191,6 +107374,20 @@
           },
           "status_without": "COMMIT"
          }
+        ],
+        "next_actual_participants": [
+         [
+          0,
+          0
+         ],
+         [
+          0,
+          12
+         ],
+         [
+          0,
+          36
+         ]
         ],
         "next_changed_material": [],
         "next_delta_keys": [
@@ -106243,20 +107440,7 @@
           15
          ]
         ],
-        "next_eligible_loci": [
-         [
-          0,
-          0
-         ],
-         [
-          0,
-          12
-         ],
-         [
-          0,
-          36
-         ]
-        ],
+        "next_requested_cost": 29969,
         "next_status": "COMMIT",
         "offer_indices": [
          0,
@@ -106270,6 +107454,11 @@
          "c297b62837dc836ca76a1f4ef02383c3a1994a65c648fd42cda4b40652e184c1"
         ],
         "requested_cost": 29969,
+        "selected_offer_indices": [
+         0,
+         1,
+         2
+        ],
         "singleton_persistence_only": false,
         "status": "COMMIT",
         "subset_size": 3
@@ -106398,6 +107587,12 @@
       "old_maps_designated_count": 2,
       "rows": [
        {
+        "actual_new_participating_indices": [
+         0
+        ],
+        "actual_participating_indices": [
+         0
+        ],
         "current_changed_material": [
          {
           "field": [
@@ -106468,6 +107663,10 @@
            }
           ],
           "lost_next_changed_material": [],
+          "lost_next_final_value_effects": [],
+          "next_requested_cost_without": 40717,
+          "next_status_without": "COMMIT",
+          "reject_branch_not_causal_loss": false,
           "removed_new_offer_index": 0,
           "removed_offer": {
            "actor": 0,
@@ -106495,14 +107694,7 @@
           "status_without": "COMMIT"
          }
         ],
-        "next_changed_material": [],
-        "next_delta_keys": [
-         [
-          0,
-          15
-         ]
-        ],
-        "next_eligible_loci": [
+        "next_actual_participants": [
          [
           0,
           0
@@ -106512,6 +107704,14 @@
           4
          ]
         ],
+        "next_changed_material": [],
+        "next_delta_keys": [
+         [
+          0,
+          15
+         ]
+        ],
+        "next_requested_cost": 40717,
         "next_status": "COMMIT",
         "offer_indices": [
          0
@@ -106521,11 +107721,20 @@
          "57da9c0fd0540ef3afd7ce021ad2f34b6b30cf4acdd84024367119641761793e"
         ],
         "requested_cost": 40717,
+        "selected_offer_indices": [
+         0
+        ],
         "singleton_persistence_only": true,
         "status": "COMMIT",
         "subset_size": 1
        },
        {
+        "actual_new_participating_indices": [
+         1
+        ],
+        "actual_participating_indices": [
+         1
+        ],
         "current_changed_material": [],
         "genuine_joint_multi_offer_development": false,
         "history_cleared_keys": [
@@ -106588,6 +107797,20 @@
             "value": 2
            }
           ],
+          "lost_next_final_value_effects": [
+           {
+            "baseline_final": 2,
+            "field": [
+             0,
+             9
+            ],
+            "final_value_loss": true,
+            "subset_final": 0
+           }
+          ],
+          "next_requested_cost_without": 40717,
+          "next_status_without": "COMMIT",
+          "reject_branch_not_causal_loss": false,
           "removed_new_offer_index": 1,
           "removed_offer": {
            "actor": 0,
@@ -106615,6 +107838,24 @@
           "status_without": "COMMIT"
          }
         ],
+        "next_actual_participants": [
+         [
+          0,
+          0
+         ],
+         [
+          0,
+          4
+         ],
+         [
+          1,
+          48
+         ],
+         [
+          2,
+          48
+         ]
+        ],
         "next_changed_material": [
          {
           "field": [
@@ -106639,24 +107880,7 @@
           12
          ]
         ],
-        "next_eligible_loci": [
-         [
-          0,
-          0
-         ],
-         [
-          0,
-          4
-         ],
-         [
-          1,
-          48
-         ],
-         [
-          2,
-          48
-         ]
-        ],
+        "next_requested_cost": 40721,
         "next_status": "COMMIT",
         "offer_indices": [
          1
@@ -106666,11 +107890,22 @@
          "36128847f3b52092a78537b3dcda75af43a883e29c9c170a8b7b7b16974074fc"
         ],
         "requested_cost": 40717,
+        "selected_offer_indices": [
+         1
+        ],
         "singleton_persistence_only": false,
         "status": "COMMIT",
         "subset_size": 1
        },
        {
+        "actual_new_participating_indices": [
+         0,
+         1
+        ],
+        "actual_participating_indices": [
+         0,
+         1
+        ],
         "current_changed_material": [
          {
           "field": [
@@ -106732,6 +107967,10 @@
          {
           "gained_next_changed_material": [],
           "lost_next_changed_material": [],
+          "lost_next_final_value_effects": [],
+          "next_requested_cost_without": 40721,
+          "next_status_without": "COMMIT",
+          "reject_branch_not_causal_loss": false,
           "removed_new_offer_index": 0,
           "removed_offer": {
            "actor": 0,
@@ -106770,6 +108009,20 @@
             "value": 2
            }
           ],
+          "lost_next_final_value_effects": [
+           {
+            "baseline_final": 2,
+            "field": [
+             0,
+             9
+            ],
+            "final_value_loss": true,
+            "subset_final": 0
+           }
+          ],
+          "next_requested_cost_without": 40717,
+          "next_status_without": "COMMIT",
+          "reject_branch_not_causal_loss": false,
           "removed_new_offer_index": 1,
           "removed_offer": {
            "actor": 0,
@@ -106797,6 +108050,16 @@
           "status_without": "COMMIT"
          }
         ],
+        "next_actual_participants": [
+         [
+          0,
+          0
+         ],
+         [
+          0,
+          4
+         ]
+        ],
         "next_changed_material": [
          {
           "field": [
@@ -106817,16 +108080,7 @@
           15
          ]
         ],
-        "next_eligible_loci": [
-         [
-          0,
-          0
-         ],
-         [
-          0,
-          4
-         ]
-        ],
+        "next_requested_cost": 40713,
         "next_status": "COMMIT",
         "offer_indices": [
          0,
@@ -106834,12 +108088,22 @@
         ],
         "old_function_fresh_available_after": true,
         "old_selected_retained_keys": [],
+        "projection_reduces_to_singleton": true,
         "requested_cost": 40717,
+        "selected_offer_indices": [
+         0,
+         1
+        ],
+        "singleton_containment_witness_mask": 2,
         "singleton_persistence_only": false,
         "status": "COMMIT",
         "subset_size": 2
        },
        {
+        "actual_new_participating_indices": [],
+        "actual_participating_indices": [
+         2
+        ],
         "current_changed_material": [],
         "genuine_joint_multi_offer_development": false,
         "history_cleared_keys": [
@@ -106877,6 +108141,16 @@
         "mask": 4,
         "new_offer_causal_for_next_changed": false,
         "new_offer_causal_removal_effects": [],
+        "next_actual_participants": [
+         [
+          0,
+          0
+         ],
+         [
+          0,
+          4
+         ]
+        ],
         "next_changed_material": [
          {
           "field": [
@@ -106901,16 +108175,7 @@
           16
          ]
         ],
-        "next_eligible_loci": [
-         [
-          0,
-          0
-         ],
-         [
-          0,
-          4
-         ]
-        ],
+        "next_requested_cost": 40717,
         "next_status": "COMMIT",
         "offer_indices": [
          2
@@ -106920,11 +108185,21 @@
          "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c"
         ],
         "requested_cost": 40717,
+        "selected_offer_indices": [
+         2
+        ],
         "singleton_persistence_only": false,
         "status": "COMMIT",
         "subset_size": 1
        },
        {
+        "actual_new_participating_indices": [
+         0
+        ],
+        "actual_participating_indices": [
+         0,
+         2
+        ],
         "current_changed_material": [
          {
           "field": [
@@ -106995,6 +108270,10 @@
            }
           ],
           "lost_next_changed_material": [],
+          "lost_next_final_value_effects": [],
+          "next_requested_cost_without": 40717,
+          "next_status_without": "COMMIT",
+          "reject_branch_not_causal_loss": false,
           "removed_new_offer_index": 0,
           "removed_offer": {
            "actor": 0,
@@ -107022,14 +108301,7 @@
           "status_without": "COMMIT"
          }
         ],
-        "next_changed_material": [],
-        "next_delta_keys": [
-         [
-          0,
-          15
-         ]
-        ],
-        "next_eligible_loci": [
+        "next_actual_participants": [
          [
           0,
           0
@@ -107039,6 +108311,14 @@
           4
          ]
         ],
+        "next_changed_material": [],
+        "next_delta_keys": [
+         [
+          0,
+          15
+         ]
+        ],
+        "next_requested_cost": 40717,
         "next_status": "COMMIT",
         "offer_indices": [
          0,
@@ -107050,11 +108330,22 @@
          "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c"
         ],
         "requested_cost": 40717,
+        "selected_offer_indices": [
+         0,
+         2
+        ],
         "singleton_persistence_only": false,
         "status": "COMMIT",
         "subset_size": 2
        },
        {
+        "actual_new_participating_indices": [
+         1
+        ],
+        "actual_participating_indices": [
+         1,
+         2
+        ],
         "current_changed_material": [],
         "genuine_joint_multi_offer_development": true,
         "history_cleared_keys": [
@@ -107125,6 +108416,20 @@
             "value": 2
            }
           ],
+          "lost_next_final_value_effects": [
+           {
+            "baseline_final": 2,
+            "field": [
+             0,
+             9
+            ],
+            "final_value_loss": true,
+            "subset_final": 0
+           }
+          ],
+          "next_requested_cost_without": 40717,
+          "next_status_without": "COMMIT",
+          "reject_branch_not_causal_loss": false,
           "removed_new_offer_index": 1,
           "removed_offer": {
            "actor": 0,
@@ -107152,6 +108457,16 @@
           "status_without": "COMMIT"
          }
         ],
+        "next_actual_participants": [
+         [
+          0,
+          0
+         ],
+         [
+          0,
+          4
+         ]
+        ],
         "next_changed_material": [
          {
           "field": [
@@ -107168,16 +108483,7 @@
           2
          ]
         ],
-        "next_eligible_loci": [
-         [
-          0,
-          0
-         ],
-         [
-          0,
-          4
-         ]
-        ],
+        "next_requested_cost": 40713,
         "next_status": "COMMIT",
         "offer_indices": [
          1,
@@ -107188,12 +108494,27 @@
          "36128847f3b52092a78537b3dcda75af43a883e29c9c170a8b7b7b16974074fc",
          "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c"
         ],
+        "projection_reduces_to_singleton": true,
         "requested_cost": 40717,
+        "selected_offer_indices": [
+         1,
+         2
+        ],
+        "singleton_containment_witness_mask": 2,
         "singleton_persistence_only": false,
         "status": "COMMIT",
         "subset_size": 2
        },
        {
+        "actual_new_participating_indices": [
+         0,
+         1
+        ],
+        "actual_participating_indices": [
+         0,
+         1,
+         2
+        ],
         "current_changed_material": [
          {
           "field": [
@@ -107255,6 +108576,10 @@
          {
           "gained_next_changed_material": [],
           "lost_next_changed_material": [],
+          "lost_next_final_value_effects": [],
+          "next_requested_cost_without": 40713,
+          "next_status_without": "COMMIT",
+          "reject_branch_not_causal_loss": false,
           "removed_new_offer_index": 0,
           "removed_offer": {
            "actor": 0,
@@ -107293,6 +108618,20 @@
             "value": 2
            }
           ],
+          "lost_next_final_value_effects": [
+           {
+            "baseline_final": 2,
+            "field": [
+             0,
+             9
+            ],
+            "final_value_loss": true,
+            "subset_final": 0
+           }
+          ],
+          "next_requested_cost_without": 40717,
+          "next_status_without": "COMMIT",
+          "reject_branch_not_causal_loss": false,
           "removed_new_offer_index": 1,
           "removed_offer": {
            "actor": 0,
@@ -107320,6 +108659,16 @@
           "status_without": "COMMIT"
          }
         ],
+        "next_actual_participants": [
+         [
+          0,
+          0
+         ],
+         [
+          0,
+          4
+         ]
+        ],
         "next_changed_material": [
          {
           "field": [
@@ -107340,16 +108689,7 @@
           15
          ]
         ],
-        "next_eligible_loci": [
-         [
-          0,
-          0
-         ],
-         [
-          0,
-          4
-         ]
-        ],
+        "next_requested_cost": 40713,
         "next_status": "COMMIT",
         "offer_indices": [
          0,
@@ -107360,12 +108700,23 @@
         "old_selected_retained_keys": [
          "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c"
         ],
+        "projection_reduces_to_singleton": true,
         "requested_cost": 40717,
+        "selected_offer_indices": [
+         0,
+         1,
+         2
+        ],
+        "singleton_containment_witness_mask": 2,
         "singleton_persistence_only": false,
         "status": "COMMIT",
         "subset_size": 3
        },
        {
+        "actual_new_participating_indices": [],
+        "actual_participating_indices": [
+         3
+        ],
         "current_changed_material": [],
         "genuine_joint_multi_offer_development": false,
         "history_cleared_keys": [
@@ -107403,6 +108754,16 @@
         "mask": 8,
         "new_offer_causal_for_next_changed": false,
         "new_offer_causal_removal_effects": [],
+        "next_actual_participants": [
+         [
+          0,
+          0
+         ],
+         [
+          0,
+          4
+         ]
+        ],
         "next_changed_material": [
          {
           "field": [
@@ -107427,16 +108788,7 @@
           16
          ]
         ],
-        "next_eligible_loci": [
-         [
-          0,
-          0
-         ],
-         [
-          0,
-          4
-         ]
-        ],
+        "next_requested_cost": 40717,
         "next_status": "COMMIT",
         "offer_indices": [
          3
@@ -107446,11 +108798,21 @@
          "121a2a755d1a0b76f41b98611992eb9f1e7e6dab8950150f468b63bff90c8ed1"
         ],
         "requested_cost": 40717,
+        "selected_offer_indices": [
+         3
+        ],
         "singleton_persistence_only": false,
         "status": "COMMIT",
         "subset_size": 1
        },
        {
+        "actual_new_participating_indices": [
+         0
+        ],
+        "actual_participating_indices": [
+         0,
+         3
+        ],
         "current_changed_material": [
          {
           "field": [
@@ -107521,6 +108883,10 @@
            }
           ],
           "lost_next_changed_material": [],
+          "lost_next_final_value_effects": [],
+          "next_requested_cost_without": 40717,
+          "next_status_without": "COMMIT",
+          "reject_branch_not_causal_loss": false,
           "removed_new_offer_index": 0,
           "removed_offer": {
            "actor": 0,
@@ -107548,14 +108914,7 @@
           "status_without": "COMMIT"
          }
         ],
-        "next_changed_material": [],
-        "next_delta_keys": [
-         [
-          0,
-          15
-         ]
-        ],
-        "next_eligible_loci": [
+        "next_actual_participants": [
          [
           0,
           0
@@ -107565,6 +108924,14 @@
           4
          ]
         ],
+        "next_changed_material": [],
+        "next_delta_keys": [
+         [
+          0,
+          15
+         ]
+        ],
+        "next_requested_cost": 40717,
         "next_status": "COMMIT",
         "offer_indices": [
          0,
@@ -107576,11 +108943,22 @@
          "57da9c0fd0540ef3afd7ce021ad2f34b6b30cf4acdd84024367119641761793e"
         ],
         "requested_cost": 40717,
+        "selected_offer_indices": [
+         0,
+         3
+        ],
         "singleton_persistence_only": false,
         "status": "COMMIT",
         "subset_size": 2
        },
        {
+        "actual_new_participating_indices": [
+         1
+        ],
+        "actual_participating_indices": [
+         1,
+         3
+        ],
         "current_changed_material": [],
         "genuine_joint_multi_offer_development": true,
         "history_cleared_keys": [
@@ -107651,6 +109029,20 @@
             "value": 2
            }
           ],
+          "lost_next_final_value_effects": [
+           {
+            "baseline_final": 2,
+            "field": [
+             0,
+             9
+            ],
+            "final_value_loss": true,
+            "subset_final": 0
+           }
+          ],
+          "next_requested_cost_without": 40717,
+          "next_status_without": "COMMIT",
+          "reject_branch_not_causal_loss": false,
           "removed_new_offer_index": 1,
           "removed_offer": {
            "actor": 0,
@@ -107678,6 +109070,16 @@
           "status_without": "COMMIT"
          }
         ],
+        "next_actual_participants": [
+         [
+          0,
+          0
+         ],
+         [
+          0,
+          4
+         ]
+        ],
         "next_changed_material": [
          {
           "field": [
@@ -107694,16 +109096,7 @@
           2
          ]
         ],
-        "next_eligible_loci": [
-         [
-          0,
-          0
-         ],
-         [
-          0,
-          4
-         ]
-        ],
+        "next_requested_cost": 40713,
         "next_status": "COMMIT",
         "offer_indices": [
          1,
@@ -107714,12 +109107,27 @@
          "121a2a755d1a0b76f41b98611992eb9f1e7e6dab8950150f468b63bff90c8ed1",
          "36128847f3b52092a78537b3dcda75af43a883e29c9c170a8b7b7b16974074fc"
         ],
+        "projection_reduces_to_singleton": true,
         "requested_cost": 40717,
+        "selected_offer_indices": [
+         1,
+         3
+        ],
+        "singleton_containment_witness_mask": 2,
         "singleton_persistence_only": false,
         "status": "COMMIT",
         "subset_size": 2
        },
        {
+        "actual_new_participating_indices": [
+         0,
+         1
+        ],
+        "actual_participating_indices": [
+         0,
+         1,
+         3
+        ],
         "current_changed_material": [
          {
           "field": [
@@ -107781,6 +109189,10 @@
          {
           "gained_next_changed_material": [],
           "lost_next_changed_material": [],
+          "lost_next_final_value_effects": [],
+          "next_requested_cost_without": 40713,
+          "next_status_without": "COMMIT",
+          "reject_branch_not_causal_loss": false,
           "removed_new_offer_index": 0,
           "removed_offer": {
            "actor": 0,
@@ -107819,6 +109231,20 @@
             "value": 2
            }
           ],
+          "lost_next_final_value_effects": [
+           {
+            "baseline_final": 2,
+            "field": [
+             0,
+             9
+            ],
+            "final_value_loss": true,
+            "subset_final": 0
+           }
+          ],
+          "next_requested_cost_without": 40717,
+          "next_status_without": "COMMIT",
+          "reject_branch_not_causal_loss": false,
           "removed_new_offer_index": 1,
           "removed_offer": {
            "actor": 0,
@@ -107846,6 +109272,16 @@
           "status_without": "COMMIT"
          }
         ],
+        "next_actual_participants": [
+         [
+          0,
+          0
+         ],
+         [
+          0,
+          4
+         ]
+        ],
         "next_changed_material": [
          {
           "field": [
@@ -107866,16 +109302,7 @@
           15
          ]
         ],
-        "next_eligible_loci": [
-         [
-          0,
-          0
-         ],
-         [
-          0,
-          4
-         ]
-        ],
+        "next_requested_cost": 40713,
         "next_status": "COMMIT",
         "offer_indices": [
          0,
@@ -107886,12 +109313,24 @@
         "old_selected_retained_keys": [
          "121a2a755d1a0b76f41b98611992eb9f1e7e6dab8950150f468b63bff90c8ed1"
         ],
+        "projection_reduces_to_singleton": true,
         "requested_cost": 40717,
+        "selected_offer_indices": [
+         0,
+         1,
+         3
+        ],
+        "singleton_containment_witness_mask": 2,
         "singleton_persistence_only": false,
         "status": "COMMIT",
         "subset_size": 3
        },
        {
+        "actual_new_participating_indices": [],
+        "actual_participating_indices": [
+         2,
+         3
+        ],
         "current_changed_material": [],
         "genuine_joint_multi_offer_development": false,
         "history_cleared_keys": [
@@ -107929,6 +109368,16 @@
         "mask": 12,
         "new_offer_causal_for_next_changed": false,
         "new_offer_causal_removal_effects": [],
+        "next_actual_participants": [
+         [
+          0,
+          0
+         ],
+         [
+          0,
+          4
+         ]
+        ],
         "next_changed_material": [
          {
           "field": [
@@ -107953,16 +109402,7 @@
           16
          ]
         ],
-        "next_eligible_loci": [
-         [
-          0,
-          0
-         ],
-         [
-          0,
-          4
-         ]
-        ],
+        "next_requested_cost": 40717,
         "next_status": "COMMIT",
         "offer_indices": [
          2,
@@ -107974,11 +109414,23 @@
          "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c"
         ],
         "requested_cost": 40717,
+        "selected_offer_indices": [
+         2,
+         3
+        ],
         "singleton_persistence_only": false,
         "status": "COMMIT",
         "subset_size": 2
        },
        {
+        "actual_new_participating_indices": [
+         0
+        ],
+        "actual_participating_indices": [
+         0,
+         2,
+         3
+        ],
         "current_changed_material": [
          {
           "field": [
@@ -108049,6 +109501,10 @@
            }
           ],
           "lost_next_changed_material": [],
+          "lost_next_final_value_effects": [],
+          "next_requested_cost_without": 40717,
+          "next_status_without": "COMMIT",
+          "reject_branch_not_causal_loss": false,
           "removed_new_offer_index": 0,
           "removed_offer": {
            "actor": 0,
@@ -108076,14 +109532,7 @@
           "status_without": "COMMIT"
          }
         ],
-        "next_changed_material": [],
-        "next_delta_keys": [
-         [
-          0,
-          15
-         ]
-        ],
-        "next_eligible_loci": [
+        "next_actual_participants": [
          [
           0,
           0
@@ -108093,6 +109542,14 @@
           4
          ]
         ],
+        "next_changed_material": [],
+        "next_delta_keys": [
+         [
+          0,
+          15
+         ]
+        ],
+        "next_requested_cost": 40717,
         "next_status": "COMMIT",
         "offer_indices": [
          0,
@@ -108106,11 +109563,24 @@
          "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c"
         ],
         "requested_cost": 40717,
+        "selected_offer_indices": [
+         0,
+         2,
+         3
+        ],
         "singleton_persistence_only": false,
         "status": "COMMIT",
         "subset_size": 3
        },
        {
+        "actual_new_participating_indices": [
+         1
+        ],
+        "actual_participating_indices": [
+         1,
+         2,
+         3
+        ],
         "current_changed_material": [],
         "genuine_joint_multi_offer_development": true,
         "history_cleared_keys": [
@@ -108181,6 +109651,20 @@
             "value": 2
            }
           ],
+          "lost_next_final_value_effects": [
+           {
+            "baseline_final": 2,
+            "field": [
+             0,
+             9
+            ],
+            "final_value_loss": true,
+            "subset_final": 0
+           }
+          ],
+          "next_requested_cost_without": 40717,
+          "next_status_without": "COMMIT",
+          "reject_branch_not_causal_loss": false,
           "removed_new_offer_index": 1,
           "removed_offer": {
            "actor": 0,
@@ -108208,6 +109692,16 @@
           "status_without": "COMMIT"
          }
         ],
+        "next_actual_participants": [
+         [
+          0,
+          0
+         ],
+         [
+          0,
+          4
+         ]
+        ],
         "next_changed_material": [
          {
           "field": [
@@ -108224,16 +109718,7 @@
           2
          ]
         ],
-        "next_eligible_loci": [
-         [
-          0,
-          0
-         ],
-         [
-          0,
-          4
-         ]
-        ],
+        "next_requested_cost": 40713,
         "next_status": "COMMIT",
         "offer_indices": [
          1,
@@ -108246,12 +109731,29 @@
          "36128847f3b52092a78537b3dcda75af43a883e29c9c170a8b7b7b16974074fc",
          "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c"
         ],
+        "projection_reduces_to_singleton": true,
         "requested_cost": 40717,
+        "selected_offer_indices": [
+         1,
+         2,
+         3
+        ],
+        "singleton_containment_witness_mask": 2,
         "singleton_persistence_only": false,
         "status": "COMMIT",
         "subset_size": 3
        },
        {
+        "actual_new_participating_indices": [
+         0,
+         1
+        ],
+        "actual_participating_indices": [
+         0,
+         1,
+         2,
+         3
+        ],
         "current_changed_material": [
          {
           "field": [
@@ -108313,6 +109815,10 @@
          {
           "gained_next_changed_material": [],
           "lost_next_changed_material": [],
+          "lost_next_final_value_effects": [],
+          "next_requested_cost_without": 40713,
+          "next_status_without": "COMMIT",
+          "reject_branch_not_causal_loss": false,
           "removed_new_offer_index": 0,
           "removed_offer": {
            "actor": 0,
@@ -108351,6 +109857,20 @@
             "value": 2
            }
           ],
+          "lost_next_final_value_effects": [
+           {
+            "baseline_final": 2,
+            "field": [
+             0,
+             9
+            ],
+            "final_value_loss": true,
+            "subset_final": 0
+           }
+          ],
+          "next_requested_cost_without": 40717,
+          "next_status_without": "COMMIT",
+          "reject_branch_not_causal_loss": false,
           "removed_new_offer_index": 1,
           "removed_offer": {
            "actor": 0,
@@ -108378,6 +109898,16 @@
           "status_without": "COMMIT"
          }
         ],
+        "next_actual_participants": [
+         [
+          0,
+          0
+         ],
+         [
+          0,
+          4
+         ]
+        ],
         "next_changed_material": [
          {
           "field": [
@@ -108398,16 +109928,7 @@
           15
          ]
         ],
-        "next_eligible_loci": [
-         [
-          0,
-          0
-         ],
-         [
-          0,
-          4
-         ]
-        ],
+        "next_requested_cost": 40713,
         "next_status": "COMMIT",
         "offer_indices": [
          0,
@@ -108420,7 +109941,15 @@
          "121a2a755d1a0b76f41b98611992eb9f1e7e6dab8950150f468b63bff90c8ed1",
          "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c"
         ],
+        "projection_reduces_to_singleton": true,
         "requested_cost": 40717,
+        "selected_offer_indices": [
+         0,
+         1,
+         2,
+         3
+        ],
+        "singleton_containment_witness_mask": 2,
         "singleton_persistence_only": false,
         "status": "COMMIT",
         "subset_size": 4
@@ -108491,6 +110020,12 @@
       "old_maps_designated_count": 4,
       "rows": [
        {
+        "actual_new_participating_indices": [
+         0
+        ],
+        "actual_participating_indices": [
+         0
+        ],
         "current_changed_material": [
          {
           "field": [
@@ -108533,6 +110068,20 @@
             "value": 0
            }
           ],
+          "lost_next_final_value_effects": [
+           {
+            "baseline_final": 0,
+            "field": [
+             0,
+             9
+            ],
+            "final_value_loss": false,
+            "subset_final": 0
+           }
+          ],
+          "next_requested_cost_without": 40713,
+          "next_status_without": "COMMIT",
+          "reject_branch_not_causal_loss": false,
           "removed_new_offer_index": 0,
           "removed_offer": {
            "actor": 0,
@@ -108560,6 +110109,20 @@
           "status_without": "COMMIT"
          }
         ],
+        "next_actual_participants": [
+         [
+          0,
+          4
+         ],
+         [
+          1,
+          48
+         ],
+         [
+          2,
+          48
+         ]
+        ],
         "next_changed_material": [
          {
           "field": [
@@ -108580,20 +110143,7 @@
           15
          ]
         ],
-        "next_eligible_loci": [
-         [
-          0,
-          4
-         ],
-         [
-          1,
-          48
-         ],
-         [
-          2,
-          48
-         ]
-        ],
+        "next_requested_cost": 40704,
         "next_status": "COMMIT",
         "offer_indices": [
          0
@@ -108601,11 +110151,20 @@
         "old_function_fresh_available_after": true,
         "old_selected_retained_keys": [],
         "requested_cost": 40713,
+        "selected_offer_indices": [
+         0
+        ],
         "singleton_persistence_only": false,
         "status": "COMMIT",
         "subset_size": 1
        },
        {
+        "actual_new_participating_indices": [
+         1
+        ],
+        "actual_participating_indices": [
+         1
+        ],
         "current_changed_material": [],
         "genuine_joint_multi_offer_development": false,
         "history_cleared_keys": [
@@ -108634,6 +110193,10 @@
          {
           "gained_next_changed_material": [],
           "lost_next_changed_material": [],
+          "lost_next_final_value_effects": [],
+          "next_requested_cost_without": 40713,
+          "next_status_without": "COMMIT",
+          "reject_branch_not_causal_loss": false,
           "removed_new_offer_index": 1,
           "removed_offer": {
            "actor": 0,
@@ -108661,9 +110224,10 @@
           "status_without": "COMMIT"
          }
         ],
+        "next_actual_participants": [],
         "next_changed_material": [],
         "next_delta_keys": [],
-        "next_eligible_loci": [],
+        "next_requested_cost": 40713,
         "next_status": "COMMIT",
         "offer_indices": [
          1
@@ -108673,11 +110237,22 @@
          "c50063f89033f2ea51f0c942bd5ecd7242cfa40615386ddceebd1dacb1538baf"
         ],
         "requested_cost": 40713,
+        "selected_offer_indices": [
+         1
+        ],
         "singleton_persistence_only": false,
         "status": "COMMIT",
         "subset_size": 1
        },
        {
+        "actual_new_participating_indices": [
+         0,
+         1
+        ],
+        "actual_participating_indices": [
+         0,
+         1
+        ],
         "current_changed_material": [
          {
           "field": [
@@ -108724,6 +110299,20 @@
             "value": 0
            }
           ],
+          "lost_next_final_value_effects": [
+           {
+            "baseline_final": 0,
+            "field": [
+             0,
+             9
+            ],
+            "final_value_loss": false,
+            "subset_final": 0
+           }
+          ],
+          "next_requested_cost_without": 40713,
+          "next_status_without": "COMMIT",
+          "reject_branch_not_causal_loss": false,
           "removed_new_offer_index": 0,
           "removed_offer": {
            "actor": 0,
@@ -108753,6 +110342,10 @@
          {
           "gained_next_changed_material": [],
           "lost_next_changed_material": [],
+          "lost_next_final_value_effects": [],
+          "next_requested_cost_without": 40704,
+          "next_status_without": "COMMIT",
+          "reject_branch_not_causal_loss": false,
           "removed_new_offer_index": 1,
           "removed_offer": {
            "actor": 0,
@@ -108780,6 +110373,16 @@
           "status_without": "COMMIT"
          }
         ],
+        "next_actual_participants": [
+         [
+          1,
+          48
+         ],
+         [
+          2,
+          48
+         ]
+        ],
         "next_changed_material": [
          {
           "field": [
@@ -108796,16 +110399,7 @@
           9
          ]
         ],
-        "next_eligible_loci": [
-         [
-          1,
-          48
-         ],
-         [
-          2,
-          48
-         ]
-        ],
+        "next_requested_cost": 40704,
         "next_status": "COMMIT",
         "offer_indices": [
          0,
@@ -108815,7 +110409,13 @@
         "old_selected_retained_keys": [
          "c50063f89033f2ea51f0c942bd5ecd7242cfa40615386ddceebd1dacb1538baf"
         ],
+        "projection_reduces_to_singleton": true,
         "requested_cost": 40713,
+        "selected_offer_indices": [
+         0,
+         1
+        ],
+        "singleton_containment_witness_mask": 1,
         "singleton_persistence_only": false,
         "status": "COMMIT",
         "subset_size": 2
@@ -108831,6 +110431,9 @@
      "multi_offer_subsets": 24,
      "new_offer_causal_next_changed_subsets": 10,
      "old_available_after_subsets": 32,
+     "positive_rows_requiring_multi_offer_for_projection": 0,
+     "positive_rows_total": 8,
+     "positive_rows_with_singleton_witness": 8,
      "singleton_persistence_subsets": 6,
      "states": 5,
      "subsets": 39
@@ -109485,6 +111088,155 @@
    "matrix_entries_hardcoded_booleans": false,
    "matrix_is_evidence_status_not_law_execution": true,
    "matrix_status_source": "derived from existing bounded observations/records; statuses are evidence labels not independent full-law executions; untested cells explicitly NOT_TESTED",
+   "multi_offer_structural_bound": {
+    "boundaries": [
+     "per-target structural algebra from frozen TABLE_INDEX/ternary alphabet; not new classifier or larger subset grid",
+     "multi-offer necessity only for this target projection; redundancy/other offers may still contribute history/blocking/words; no claim redundancy never contributes",
+     "raw witness table result zero-matching proven earlier AUD873; no native/Q/credit/full replay",
+     "no forced reader/loop/birth; GAP13/U10/common Phi OPEN"
+    ],
+    "cross_checks_existing_records": {
+     "COMB_table_result_differing_all_writer_targets": 1,
+     "GJD_all_positive_singleton_projections_consistent_with_bound": true,
+     "GJD_positive_rows_requiring_multi_offer_for_projection": 0,
+     "GJD_positive_rows_total": 8,
+     "GJD_positive_rows_with_singleton_witness": 8,
+     "multi_offer_rare_but_possible": true,
+     "raw_table_trigger_minimal2_consistent_with_bound": true
+    },
+    "name": "MCB-1 frozen-composition structural per-target bound",
+    "numeric_enumeration": {
+     "V_family": "3 pairs +1 triple =4; each with3^4=81 ternary table words",
+     "alphabet": [
+      0,
+      1,
+      2
+     ],
+     "examples_multi_required": [
+      {
+       "V": [
+        0,
+        1
+       ],
+       "min_subset_size": 2,
+       "result": 2,
+       "table_word": [
+        2,
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "V": [
+        0,
+        1
+       ],
+       "min_subset_size": 2,
+       "result": 2,
+       "table_word": [
+        2,
+        0,
+        0,
+        1
+       ]
+      },
+      {
+       "V": [
+        0,
+        1
+       ],
+       "min_subset_size": 2,
+       "result": 2,
+       "table_word": [
+        2,
+        0,
+        0,
+        2
+       ]
+      },
+      {
+       "V": [
+        0,
+        1
+       ],
+       "min_subset_size": 2,
+       "result": 2,
+       "table_word": [
+        2,
+        0,
+        1,
+        0
+       ]
+      },
+      {
+       "V": [
+        0,
+        1
+       ],
+       "min_subset_size": 2,
+       "result": 2,
+       "table_word": [
+        2,
+        0,
+        1,
+        1
+       ]
+      },
+      {
+       "V": [
+        0,
+        1
+       ],
+       "min_subset_size": 2,
+       "result": 2,
+       "table_word": [
+        2,
+        0,
+        1,
+        2
+       ]
+      }
+     ],
+     "min_size_counts": {
+      "1": 243,
+      "2": 81,
+      "3": 0
+     },
+     "multi_required_cases": 81,
+     "result_in_V": 243,
+     "result_not_in_V": 81,
+     "total_V_word_cases": 324
+    },
+    "raw_table_witness": {
+     "V": [
+      0,
+      1
+     ],
+     "event": "fixed8 S_uh2_table_history_trigger candidate0 field10",
+     "minimal_offer_count_for_result": 2,
+     "pair_table_output": 2,
+     "result": 2,
+     "singleton_outputs": {
+      "0": 0,
+      "1": 1
+     },
+     "table_index": 0,
+     "table_word": [
+      2,
+      1,
+      0,
+      0
+     ],
+     "zero_matching_singletons": true
+    },
+    "theorem": {
+     "non_goals": "Does not bound total offers for multi-target/history clear/old-word retention/blocking/full joint events; nonmaterial/nonternary conflicts block whole writers and composition/Q/resource remain separate; no global impossibility/native reachability.",
+     "per_target_bound": "<=2 participating offers per material target value projection; computed min witness size counts: singleton243, pair81, triple0 out of324 V/word cases.",
+     "proof_sketch": "TABLE_INDEX domain contains exactly 2- and 3-element subsets of {0,1,2}; result is a function of V and pre-rel word only. Multiplicity of identical values and writer identity do not alter V for target k, except blocking/other-key effects outside per-target bound.",
+     "statement": "Under frozen material composition, for a single material target k with participating ternary writer values V⊆{0,1,2} and no blocking/nonternary key, realized value is unique v if |V|=1 else pre-rel table_word[TABLE_INDEX[sorted(V)]]. Since the result is in {0,1,2}: if result∈V, singleton writer with that value reproduces it; if result∉V, V is the pair of the other two values (because any 3-value V contains every possible result), and the pair reproduces it. Therefore any single material-target value projection can be reproduced with at most 2 participating offers; multi-offer is structurally required exactly in the pair-result-not-in-V cases."
+    }
+   },
    "negative_cases": [
     {
      "archive": "artifacts/U1_R_UNIFIED/unified_history_v2/continuous_validation_8_result.json",

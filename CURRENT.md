@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-26 A · Q-GAP13-5 AUD-889—894 单例充分性与MCB-1每目标结构界（零转移）。** [裁决](decisions/A_UH2_AUD889_894_SINGLETON_SUFFICIENCY_MCB_BOUND.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/GJD1_CAUSAL_DOMAIN_AUDIT.md) · [产品使能v45](science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json) · [MAP v0.6草稿](PROJECT_MAP.md)。接受889-894；GJD修正actual new participants/reject不算lost/next status+requested cost+counterfactual cost序列化/next actual participants/final value loss区分；old availability existential非actual/all functions；new map可redirect/restored非内源；singleton containment8/8 positive同exact next changed+old avail，0需multi for projection；COM3 step2 ZERO0同值非必要。MCB-1每目标结构界：三元V/result在V→singleton；不在V→pair补集；324枚举min1=243/min2=81/min3=0→单target value投影≤2 offers；raw table trigger V{0,1} word2100 result2 min2；GJD8/8 singleton、COMB table diff1一致；仅单target投影非history/retention/blocking/Q/full joint；redundancy仍可贡献。零转移；无原生/新预算/冻结改/MAP不例行修订；GAP13/U10/Φ OPEN，9b/10未通过。
+
+
 **2026-12-26 A · Q-GAP13-5 AUD-883—888 COMB分层与GJD-1严格joint阻碍（零转移）。** [裁决](decisions/A_UH2_AUD883_888_COMB_STRATIFICATION_GENUINE_JOINT_OBSTRUCTION.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/COMB1_EXHAUSTIVE_AUDIT.md) · [产品使能v44](science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json) · [MAP v0.6草稿](PROJECT_MAP.md)。接受883-888；BASE2 next participants实际participating/COMB table actual participants/fresh active S2/baseline reject说明；COMB stratum7 singleton/2 multi(CONS1/COM3 step2)；GJD-1 5 coupled states(BASE2/CONS1/BASE1/COM3 step1&2)39 subsets含history/token成本/resource/Q/current-next status/causal removal：singleton persistence6；genuine joint multi-offer8全在COM3 step1/2周期内；COM3-cycle外genuine joint0=严格5-state scoped obstruction；old available after32/newoffer causal next10；BASE2 old2恢复非new child15；非普遍/无新模型循环/无native。零转移；无原生/新预算/冻结改/MAP不例行修订；GAP13/U10/Φ OPEN，9b/10未通过。
 
 

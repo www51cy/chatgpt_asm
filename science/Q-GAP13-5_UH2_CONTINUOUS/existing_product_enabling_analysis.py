@@ -9218,7 +9218,10 @@ def main():
                   "multi_offer_subsets": 0, "old_available_after_subsets": 0,
                   "new_offer_causal_next_changed_subsets": 0,
                   "genuine_joint_multi_offer_development_subsets": 0,
-                  "genuine_joint_outside_com3_cycle_subsets": 0}
+                  "genuine_joint_outside_com3_cycle_subsets": 0,
+                  "positive_rows_total": 0,
+                  "positive_rows_with_singleton_witness": 0,
+                  "positive_rows_requiring_multi_offer_for_projection": 0}
         for sd in states:
             m = relation_stage_model(sd["X"], sd["H"], sd["tick"], sd["token"], sd["profile"],
                                      "gjd_base_" + sd["label"])
@@ -9251,18 +9254,26 @@ def main():
                 mn = relation_stage_model(out["rows_out"], out["history_after"], sd["tick"] + 1,
                                           sd["token"], sd["profile"], "gjd_next_%s_%d" % (sd["label"], mask))
                 next_changed = [w for w in mn["changed_writes"] if M <= int(w["field"][1]) < BORN]
-                next_parts = [[int(a), int(addr)] for a, addr in mn["eligible_actor_address"]]
+                next_parts_actual = actual_parts(mn)
+                next_parts = [[int(r["actor"]), int(r["address"])] for r in next_parts_actual]
                 rec["next_status"] = mn["status"]
+                rec["next_requested_cost"] = mn["requested_cost"]
                 rec["next_changed_material"] = next_changed
                 rec["next_delta_keys"] = mn["delta_keys"]
-                rec["next_eligible_loci"] = next_parts
+                rec["next_actual_participants"] = next_parts
                 rec["history_delta_keys"] = out["delta_keys"]
                 rec["history_cleared_keys"] = out["cleared_keys"]
-                # Causal removal test for new offers in subset
+                participating_keys = set(out["participating_keys"])
+                actual_participating_indices = [i for i in sub_idx
+                                                if map_key_dict(offers[i]) in participating_keys]
+                actual_new_participating_indices = [i for i in actual_participating_indices
+                                                    if i in new_indices]
+                rec["selected_offer_indices"] = sub_idx
+                rec["actual_participating_indices"] = actual_participating_indices
+                rec["actual_new_participating_indices"] = actual_new_participating_indices
+                # Causal removal test only for actual participating new offers; reject branch not causal loss
                 causal_new = []
-                for ni in sub_idx:
-                    if ni not in new_indices:
-                        continue
+                for ni in actual_new_participating_indices:
                     sub2 = [offers[j] for j in sub_idx if j != ni]
                     out2 = subset_outcome(sd["X"], sd["H"], sd["tick"], sd["profile"], m, sub2)
                     if out2["status"] == "COMMIT":
@@ -9271,14 +9282,32 @@ def main():
                         next_changed2 = [w for w in mn2["changed_writes"] if M <= int(w["field"][1]) < BORN]
                         lost_next = [w for w in next_changed if w not in next_changed2]
                         gained_next = [w for w in next_changed2 if w not in next_changed]
+                        final_loss = []
+                        for w in lost_next:
+                            a, f = int(w["field"][0]), int(w["field"][1])
+                            base_final = int(mn["_rows_out"][a][f])
+                            sub_final = int(mn2["_rows_out"][a][f])
+                            final_loss.append({"field": [a, f],
+                                               "baseline_final": base_final,
+                                               "subset_final": sub_final,
+                                               "final_value_loss": sub_final != base_final})
+                        causal_new.append({"removed_new_offer_index": ni, "removed_offer": offer_meta[ni],
+                                           "lost_next_changed_material": lost_next,
+                                           "gained_next_changed_material": gained_next,
+                                           "lost_next_final_value_effects": final_loss,
+                                           "next_status_without": mn2["status"],
+                                           "next_requested_cost_without": mn2["requested_cost"],
+                                           "status_without": out2["status"],
+                                           "reject_branch_not_causal_loss": False})
                     else:
-                        next_changed2 = []
-                        lost_next = list(next_changed)
-                        gained_next = []
-                    causal_new.append({"removed_new_offer_index": ni, "removed_offer": offer_meta[ni],
-                                       "lost_next_changed_material": lost_next,
-                                       "gained_next_changed_material": gained_next,
-                                       "status_without": out2["status"]})
+                        causal_new.append({"removed_new_offer_index": ni, "removed_offer": offer_meta[ni],
+                                           "lost_next_changed_material": [],
+                                           "gained_next_changed_material": [],
+                                           "lost_next_final_value_effects": [],
+                                           "next_status_without": None,
+                                           "next_requested_cost_without": None,
+                                           "status_without": out2["status"],
+                                           "reject_branch_not_causal_loss": True})
                 rec["new_offer_causal_removal_effects"] = causal_new
                 new_causal_next = any(x["lost_next_changed_material"] for x in causal_new)
                 rec["new_offer_causal_for_next_changed"] = new_causal_next
@@ -9291,13 +9320,31 @@ def main():
                     totals["multi_offer_subsets"] += 1
                 rec["singleton_persistence_only"] = singleton_persist
                 genuine = bool(len(sub_idx) >= 2 and old_available_after
-                               and new_causal_next and next_changed)
+                               and new_causal_next and next_changed and mn["status"] == "COMMIT"
+                               and bool(actual_new_participating_indices))
                 rec["genuine_joint_multi_offer_development"] = genuine
                 if genuine:
                     totals["genuine_joint_multi_offer_development_subsets"] += 1
                     if not sd["label"].startswith("COM3_"):
                         totals["genuine_joint_outside_com3_cycle_subsets"] += 1
                 rows.append(rec)
+            # AUD-891 singleton containment per positive row: same exact next_changed_material + old available true
+            for rr in rows:
+                if rr.get("genuine_joint_multi_offer_development"):
+                    totals["positive_rows_total"] += 1
+                    single_wit = None
+                    for srow in rows:
+                        if srow.get("subset_size") == 1 and srow.get("status") == "COMMIT":
+                            if (srow.get("old_function_fresh_available_after")
+                                    and srow.get("next_changed_material") == rr.get("next_changed_material")):
+                                single_wit = srow["mask"]
+                                break
+                    rr["singleton_containment_witness_mask"] = single_wit
+                    rr["projection_reduces_to_singleton"] = single_wit is not None
+                    if single_wit is not None:
+                        totals["positive_rows_with_singleton_witness"] += 1
+                    else:
+                        totals["positive_rows_requiring_multi_offer_for_projection"] += 1
             state_results.append({
                 "state": sd["label"], "token": sd["token"],
                 "old_maps_designated_count": len(sd["old_maps"]),
@@ -9309,8 +9356,8 @@ def main():
             "domain": "explicit 5 coupled states BASE2, CONS1, BASE1, COM3 step1, COM3 step2; all nonempty subsets of eligible offers; includes history H/delta/cleared, token input-cost parameter, current/next resource/Q/status, and causal removal of each new-vs-old-designated offer",
             "distinction_definitions": {
                 "singleton_persistence": "single-offer subset produces current changed material and selected map fresh-reappears; does not prove multi-offer joint development",
-                "genuine_joint_multi_offer_development": "subset size>=2, old designated function fresh-available after, next-step changed material nonempty, and removal of at least one new-designated offer causally loses next changed material; status COMMIT/Q valid",
-                "old_available_vs_selected_retained": "old maps fresh derive availability can be latent/nonparticipant; selected retained maps require current participation and fresh rederive",
+                "genuine_joint_multi_offer_development": "subset size>=2, old designated function fresh-available after, current and next status COMMIT, next changed material nonempty, removal of at least one actual participating new-designated offer causally loses next changed material; reject branch counted not causal",
+                "old_available_vs_selected_retained": "old maps fresh derive availability is existential, not actual old participation or preservation of all functions; selected retained maps require current participation and fresh rederive; old references differ by state; new relative map may be redirected/restored not endogenous formation",
                 "history_input_resource": "history delta/cleared recorded; token only input-cost parameter (not new material input); requested cost/Q/status recorded; compare cost fixed retrospective",
             },
             "totals": totals,
@@ -9320,7 +9367,7 @@ def main():
                 "multi_offer_genuine_joint_observed": totals["genuine_joint_multi_offer_development_subsets"] > 0,
                 "genuine_joint_outside_COM3_cycle_observed": totals["genuine_joint_outside_com3_cycle_subsets"] > 0,
                 "scoped_obstruction_within_this_discriminating_domain": {
-                    "statement": "Within the explicit 5-state coupled subset domain, singleton persistence is distinguished from genuine multi-offer new-product-causal next-step development; if genuine_joint_outside_COM3_cycle count is 0, no such beyond-COM3-cycle instance exists in this domain; this is a strict finite-domain obstruction, not universal impossibility.",
+                    "statement": "Within the explicit 5-state coupled subset domain, all 8 genuine rows have singleton containment with same exact next changed material and old availability; zero positive rows require multi-offer for this projection. Outside COM3 cycle count is 0 for recorded predicate; this is finite-domain observation, not structural impossibility or requirement redundancy never contributes.",
                     "beyond_com3_cycle_count": totals["genuine_joint_outside_com3_cycle_subsets"],
                 },
             },
@@ -9335,6 +9382,101 @@ def main():
     genuine_joint_result = genuine_joint_discriminating_domain()
     requirement_witness["genuine_joint_discriminating_domain"] = genuine_joint_result
     unified_org_model["genuine_joint_discriminating_domain"] = genuine_joint_result
+
+    # --- AUD-893: MCB-1 structural per-target bound on multi-offer composition (not another classifier/grid).
+    def multi_offer_structural_bound():
+        vals = (0, 1, 2)
+        table_index = {(0,): 0, (1,): 1, (2,): 2}  # unused singleton
+        table_index = {(0, 1): 0, (0, 2): 1, (1, 2): 2, (0, 1, 2): 3}
+        # Enumerate all distinct writer value subsets V and all ternary table words; compute minimal subset reproducing result
+        summary = {"total_V_word_cases": 0, "result_in_V": 0, "result_not_in_V": 0,
+                   "min_size_counts": {1: 0, 2: 0, 3: 0}, "multi_required_cases": 0}
+        examples = []
+        for rsize in (2, 3):
+            for V in itertools.combinations(vals, rsize):
+                idx = table_index[V]
+                for word in itertools.product(vals, repeat=4):
+                    result = word[idx]
+                    summary["total_V_word_cases"] += 1
+                    if result in V:
+                        summary["result_in_V"] += 1
+                    else:
+                        summary["result_not_in_V"] += 1
+                    # minimal nonempty subset of V reproducing result under same table word:
+                    # singleton produces its own value; subset size>=2 indexes table_word[TABLE_INDEX[subset]]
+                    min_size = None
+                    for k in range(1, len(V) + 1):
+                        for W in itertools.combinations(V, k):
+                            if k == 1:
+                                out = W[0]
+                            else:
+                                if W not in table_index:
+                                    continue
+                                out = word[table_index[W]]
+                            if out == result:
+                                min_size = k
+                                break
+                        if min_size is not None:
+                            break
+                    summary["min_size_counts"][min_size] = summary["min_size_counts"].get(min_size, 0) + 1
+                    if min_size and min_size >= 2:
+                        summary["multi_required_cases"] += 1
+                        if len(examples) < 6:
+                            examples.append({"V": list(V), "table_word": list(word),
+                                             "result": int(result), "min_subset_size": int(min_size)})
+        # Raw fixed8 table_history_trigger target field10 concrete minimal-2 case
+        th_call = as_list(fixed["events"]["S_uh2_table_history_trigger"]["candidate"])[0]
+        th_cc = as_list(th_call.get("composed_conflicts_committed"))[0]
+        word = [int(x) for x in th_cc["table_word"]]
+        vals_set = tuple(sorted(int(x) for x in th_cc["values"]))
+        idx = table_index[vals_set]
+        result = int(th_cc["result"])
+        singleton_outputs = {v: v for v in vals_set}
+        pair_output = word[idx] if len(vals_set) >= 2 else None
+        raw_example = {
+            "event": "fixed8 S_uh2_table_history_trigger candidate0 field10",
+            "V": list(vals_set), "table_word": word, "table_index": idx,
+            "result": result, "singleton_outputs": singleton_outputs,
+            "pair_table_output": pair_output,
+            "minimal_offer_count_for_result": 2 if result not in vals_set else 1,
+            "zero_matching_singletons": all(v != result for v in singleton_outputs.values()),
+        }
+        return {
+            "name": "MCB-1 frozen-composition structural per-target bound",
+            "theorem": {
+                "statement": "Under frozen material composition, for a single material target k with participating ternary writer values V⊆{0,1,2} and no blocking/nonternary key, realized value is unique v if |V|=1 else pre-rel table_word[TABLE_INDEX[sorted(V)]]. Since the result is in {0,1,2}: if result∈V, singleton writer with that value reproduces it; if result∉V, V is the pair of the other two values (because any 3-value V contains every possible result), and the pair reproduces it. Therefore any single material-target value projection can be reproduced with at most 2 participating offers; multi-offer is structurally required exactly in the pair-result-not-in-V cases.",
+                "per_target_bound": "<=2 participating offers per material target value projection; computed min witness size counts: singleton243, pair81, triple0 out of324 V/word cases.",
+                "non_goals": "Does not bound total offers for multi-target/history clear/old-word retention/blocking/full joint events; nonmaterial/nonternary conflicts block whole writers and composition/Q/resource remain separate; no global impossibility/native reachability.",
+                "proof_sketch": "TABLE_INDEX domain contains exactly 2- and 3-element subsets of {0,1,2}; result is a function of V and pre-rel word only. Multiplicity of identical values and writer identity do not alter V for target k, except blocking/other-key effects outside per-target bound.",
+            },
+            "numeric_enumeration": {
+                "alphabet": [0, 1, 2],
+                "V_family": "3 pairs +1 triple =4; each with3^4=81 ternary table words",
+                **summary,
+                "examples_multi_required": examples,
+            },
+            "raw_table_witness": raw_example,
+            "cross_checks_existing_records": {
+                "GJD_positive_rows_total": genuine_joint_result["totals"]["positive_rows_total"],
+                "GJD_positive_rows_with_singleton_witness": genuine_joint_result["totals"]["positive_rows_with_singleton_witness"],
+                "GJD_positive_rows_requiring_multi_offer_for_projection": genuine_joint_result["totals"]["positive_rows_requiring_multi_offer_for_projection"],
+                "COMB_table_result_differing_all_writer_targets": combination_law_result["counts"]["table_result_differing_all_writers_targets"],
+                "raw_table_trigger_minimal2_consistent_with_bound": raw_example["minimal_offer_count_for_result"] == 2,
+                "GJD_all_positive_singleton_projections_consistent_with_bound": (
+                    genuine_joint_result["totals"]["positive_rows_requiring_multi_offer_for_projection"] == 0),
+                "multi_offer_rare_but_possible": raw_example["zero_matching_singletons"],
+            },
+            "boundaries": [
+                "per-target structural algebra from frozen TABLE_INDEX/ternary alphabet; not new classifier or larger subset grid",
+                "multi-offer necessity only for this target projection; redundancy/other offers may still contribute history/blocking/words; no claim redundancy never contributes",
+                "raw witness table result zero-matching proven earlier AUD873; no native/Q/credit/full replay",
+                "no forced reader/loop/birth; GAP13/U10/common Phi OPEN",
+            ],
+        }
+
+    multi_offer_bound_result = multi_offer_structural_bound()
+    requirement_witness["multi_offer_structural_bound"] = multi_offer_bound_result
+    unified_org_model["multi_offer_structural_bound"] = multi_offer_bound_result
     unified_org_model["finite_domain_combination_obstruction"] = finite_domain_obstruction
     unified_org_model["explicit_combination_law_reuse"] = explicit_combination_law
     unified_org_model["requirement_discriminating_witness_and_obstruction"] = requirement_witness
@@ -9359,7 +9501,7 @@ def main():
     }
 
     result = {
-        "schema": "u1r-uh2-existing-product-enabling-analysis-v44-aud883-888",
+        "schema": "u1r-uh2-existing-product-enabling-analysis-v45-aud889-894",
         "zero_machine_transitions": True,
         "sources": {k: {"path": v, "sha256": sha(ROOT / v)} for k, v in FILES.items()},
         "implementation_module_sources": implementation_module_sources,
@@ -9601,6 +9743,9 @@ def main():
             and combination_law_result["counts"]["states_positive_multi_offer_min"] == 2),
         "GJD1_genuine_joint_outside_COM3_count_zero": genuine_joint_result["totals"]["genuine_joint_outside_com3_cycle_subsets"] == 0,
         "GJD1_singleton_persistence_observed": genuine_joint_result["totals"]["singleton_persistence_subsets"] > 0,
+        "GJD1_all8_positive_singleton_containment": genuine_joint_result["totals"]["positive_rows_with_singleton_witness"] == 8,
+        "MCB1_raw_table_minimal2": multi_offer_bound_result["raw_table_witness"]["minimal_offer_count_for_result"] == 2,
+        "MCB1_per_target_bound_le2": all(int(k) <= 2 for k in multi_offer_bound_result["numeric_enumeration"]["min_size_counts"]),
         "PDC1_fixed_continuous_ming_BASE2_productive_development": bool(
             productive_development_result["checks"]["fixed8_joint_productive_narrow_coexistence"]
             and productive_development_result["checks"]["continuous_joint_productive_narrow_coexistence_table_joint"]

@@ -14097,7 +14097,7 @@
   "supported_instruction_requires_prefix_change_from_2_1": true,
   "write_fields_disjoint_from_prefix_fields": true
  },
- "schema": "u1r-uh2-existing-product-enabling-analysis-v50-aud919-924",
+ "schema": "u1r-uh2-existing-product-enabling-analysis-v51-prc1-supplement",
  "sources": {
   "continuous8": {
    "path": "artifacts/U1_R_UNIFIED/unified_history_v2/continuous_validation_8_result.json",
@@ -47858,7 +47858,6 @@
     "actor1_old_map_exact_functional_key_preserved_participant_steps0_to3": true,
     "actor2_old_map_preserved_through_step1_then_R0_changes_output_step2": true,
     "all_five_stages_commit_q_legal_within_GRANT_no_blocked": true,
-    "full_chain_causal_claim_requires_multistage_product_intervention": true,
     "initial_legal": true,
     "local_quiescence_step4_empty_delta_no_participants_reported_only": true,
     "no_general_cycle_absence_proved": false,
@@ -48227,6 +48226,10 @@
     }
    ],
    "new_maps_relative_to_four_source_stages_only": true,
+   "scope_declarations": {
+    "full_chain_global_causal_claim_not_established_by_single_removals": true,
+    "multi_stage_product_intervention_needed_for_full_chain_causality": true
+   },
    "setup": {
     "base": "archived fixed8 call0 pre_rel/history + actor0 word0202 (fixed8 fields9-11 + continuous field12=2) + CHILD517 live actor2 + P0=1 (Ming value) + R0=0 (base value)",
     "constructed_not_extracted_or_native": true,
@@ -74218,256 +74221,268 @@
   },
   "persistent_reusable_organization_constraint": {
    "boundaries": [
-    "structural constraint derived from whole-network existing records; no new coordinate variant/forced reader/loop/birth",
-    "availability vs participation vs changed productive output distinguished; same-value persistence not accumulation",
-    "no universal persistence theorem or common Phi/9b/10 proof; relation-stage only",
-    "92 is research object not fixed design target; no native authorization/budget/frozen change"
+    "finite-trajectory diagnostic from whole-network records; not global semantics/necessary-sufficient theorem",
+    "no new coordinate variant/forced reader/loop/birth; same fmap digest does not guarantee effective footprint/context equivalence",
+    "committed clearing fix verified by legal negative control; old v50 snapshot preserved in git; no native budget/frozen change",
+    "92 is research object not fixed design target; common Phi/9b/10 OPEN"
    ],
    "checked_metrics": {
-    "BASE2_old_exact_participant_steps": 2,
-    "BASE2_old_fresh_available_steps": 3,
-    "COM3_old_participant_steps_first4_reported": 3,
-    "CONS1_old_participant_steps": 2,
+    "BASE2_per_map_tracks": [
+     {
+      "availability_mask": "111",
+      "availability_steps": 3,
+      "changed_cooccurrence_mask": "100",
+      "changed_cooccurrence_steps": 1,
+      "functional_map_key": "121a2a755d1a0b76f41b98611992eb9f1e7e6dab8950150f468b63bff90c8ed1",
+      "participation_mask": "110",
+      "participation_steps": 2
+     },
+     {
+      "availability_mask": "111",
+      "availability_steps": 3,
+      "changed_cooccurrence_mask": "000",
+      "changed_cooccurrence_steps": 0,
+      "functional_map_key": "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c",
+      "participation_mask": "110",
+      "participation_steps": 2
+     }
+    ],
+    "BASE2_set_level_any_availability_mask": "111",
+    "BASE2_set_level_any_participation_mask": "110",
+    "COM3_per_map_tracks": [
+     {
+      "eligible_mask": "1011",
+      "eligible_steps": 3,
+      "functional_map_key": "121a2a755d1a0b76f41b98611992eb9f1e7e6dab8950150f468b63bff90c8ed1",
+      "participation_mask": "1011",
+      "participation_steps": 3
+     },
+     {
+      "eligible_mask": "1011",
+      "eligible_steps": 3,
+      "functional_map_key": "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c",
+      "participation_mask": "1011",
+      "participation_steps": 3
+     }
+    ],
+    "CONS1_per_map_tracks": [
+     {
+      "availability_mask": "111",
+      "availability_steps": 3,
+      "changed_cooccurrence_mask": "000",
+      "changed_cooccurrence_steps": 0,
+      "functional_map_key": "121a2a755d1a0b76f41b98611992eb9f1e7e6dab8950150f468b63bff90c8ed1",
+      "participation_mask": "110",
+      "participation_steps": 2
+     },
+     {
+      "availability_mask": "111",
+      "availability_steps": 3,
+      "changed_cooccurrence_mask": "000",
+      "changed_cooccurrence_steps": 0,
+      "functional_map_key": "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c",
+      "participation_mask": "110",
+      "participation_steps": 2
+     }
+    ],
     "CPX_LOAD_removal_delayed_R0_catchup": true,
-    "CPX_actor1_changed_output_steps": 0,
+    "CPX_actor1_changed_cooccurrence_steps": 0,
+    "CPX_actor1_exact_availability_steps": 5,
     "CPX_actor1_exact_participant_steps": 4,
-    "CPX_actor2_changed_value2_steps": 2,
+    "CPX_actor2_actual_value2_changed_steps": 1,
     "CPX_actor2_old_exact_participant_steps": 2,
-    "CPX_full_chain_multistage_intervention_needed": true,
-    "continuous_old_participant_steps": 3
+    "CPX_actor2_value2_participant_steps": 2,
+    "lifecycle_per_map_track_counts": {
+     "ASCII": 3,
+     "continuous_cond": 1,
+     "fixed8_rule": 2,
+     "ming_wide": 2
+    },
+    "negative_control_matches_frozen_committed_clearing": true
    },
    "constraint": {
-    "definition": "An organization O=(locus,kind,word,writes) is persistently reusable over a whole-network trajectory when at each relevant step O's fresh derive map equals O (availability), its guard/word/control/child context is preserved or explicitly restorable, a support-renewal path exists (current Eff∩Delta or later write/delta in Eff), and per-step resource/Q/credit are legal; productive reuse additionally requires a changed material target pre-value/word/control or new relation producing changed output.",
+    "definition": "A finite-trajectory diagnostic: O=(locus,kind,word,writes) has availability when fresh derive map equals O; participation when available+eligible and whole-writer/Q/credit admit; direct changed material co-occurrence when a committed changed target matches O's write map. Causal contribution, productive preservation, maintenance/history value, and future causal utility require matched interventions/horizons and are not inferred from co-occurrence alone.",
     "invariant_context": [
-     "word/kind/locus invariants: instruction cells at locus must remain O.word or be restored; shared actor word can encode other targets",
-     "control invariants: P0 selects target, R0 write value, S/CHILD/PARENT/occupancy gate derivation; changing R0 alters write value even with same word (CPX actor2), changing P0 redirects target",
-     "history renewal: cleared=union Eff(participating)∩Delta; next H'=X for cleared else H; controls reset, only material retained; reuse needs retained/renewed Delta intersecting Eff(O)",
-     "child/guard invariants: unfinished S1 child can release latent guard without birth; S3 blocks derive but recovery via frozen child write p>=48 changed may exist; no forced recovery/birth",
-     "resource invariants: shared GRANT across base+612+276+compare+composition each stage; token is cost parameter not material input",
-     "output distinction: availability/participation/same-value persistence are not productive reuse; productive reuse requires realized changed material or changed prerequisite"
+     "word/kind/locus invariants: instruction cells at locus remain O.word or restored; shared actor word encodes other targets",
+     "control invariants: P0 target selector, R0 write value, S/CHILD/PARENT/occupancy derivation guards; R0 change alters output value even with same word (CPX actor2), P0 change redirects target",
+     "history renewal: cleared = union Eff(committed participating)∩Delta (frozen UH2 semantics; not eligible-only); H'=X for cleared else H; controls reset, only material retained; reuse needs renewed/retained Delta intersect Eff",
+     "child/guard invariants: unfinished S1 child can release latent guard without birth; S3 blocks derive, recovery writer may exist; no forced recovery/birth",
+     "resource invariants: shared GRANT across base+612+276+compare+composition each stage; token cost parameter only",
+     "output distinction: same-value participation may affect history clearing or later enablement; zero direct changed co-occurrence does not prove zero future causal utility or maintenance value"
     ],
-    "obstruction_corollaries": [
-     "If O word/control/locus is mutated and not restorable, exact O map is lost even if some related output occurs",
-     "If no Delta/Eff renewal exists and no retained material delta intersects Eff(O), O is at most latent/quiescent not reusable",
-     "Same-value participation across steps (CPX actor1 steps0-3, continuous old actor2 steps0-2) shows persistence of availability/participation without productive reuse",
-     "Delayed catch-up after intervention (LOAD removal delays R0 change to next stage) shows timing-specific effect, not permanent causal loss; full-chain claims need multi-stage intervention",
-     "No sustained accumulation without restored word/control/support or external seed; COM3 periodic restoration is external-seeded cycle, not accumulation"
+    "joint_retained_old_plus_new_consumed_constraint": {
+     "evidence_status_in_whole_network": {
+      "BASE2": "old maps available3/part2; new actor0 child15; old actor2 causal for restored parent15; child15 not causal for next; external patch provenance",
+      "COM3": "old actors intermittent participant with external seed periodic restoration; not accumulation",
+      "CPX": "actor1 exact map participant4/availability5/changed cooccurrence0; actor2 old map participant2 then R0 control alters value; new child10->LOAD->R0->field12 branch; delayed R0 catchup; constructed external patch provenance",
+      "Ming": "old WRITE36 transient participant; HALT S3 blocks; latent child guard no birth",
+      "continuous_archived": "old actor2 participant steps0-2; new field12 table-conflict joint output; no further changed after step1",
+      "fixed8_archived": "old maps retained participant steps0-1 and removed old offers lose focal actor0 field15 (controlled); constructed seeded archive provenance"
+     },
+     "requirements_over_same_trajectory": [
+      "retained old organization: exact fresh map O available/participating over declared causal horizon, with word/control/child/guard preserved or restorable",
+      "new organization/capability: distinct N with realized changed material output or changed target/value/control prerequisite, or explicitly consumed old product enabling later output",
+      "renewal: Delta/Eff renewal or retained material Delta, with cleared=Eff(committed participants)∩Delta and actual consumption/read footprint",
+      "causal horizon: matched offer-removal/product intervention and next/full-state endpoint status COMMIT, distinguishing delayed recovery from permanent loss",
+      "finite resources: every stage base+612+276+compare+composition≤GRANT, shared across old/new; token only cost parameter",
+      "provenance: endogenous formation vs latent enabling vs restored map vs external/seed patch separately labeled; no preinstalled O1 claim"
+     ],
+     "status": "joint constraint assembled from finite whole-network evidence; no single recorded trajectory yet establishes all requirements with endogenous provenance and full causal horizon; not necessary/sufficient theorem"
+    },
+    "qualified_scope": [
+     "PRC-1 is a finite-evidence candidate constraint, not necessary/sufficient theorem or global permanent loss proof",
+     "support intersection plus legal resources is not sufficient for productive preservation; requires actual reachable consumption, read footprint, competition/atomic Q and causal committed contribution",
+     "per-map tracks exact actor/address/kind/word/writes; context-sensitive functional equivalence across states not assumed",
+     "COM3 periodic restoration not accumulation; CPX local quiescence not global termination"
     ]
    },
    "evidence": {
     "ASCII": {
+     "aggregate_is_set_level_any_not_individual_certificate": true,
      "event": "S_wide_ascii_A",
-     "old_maps": 3,
-     "tracks": [
+     "old_maps_count": 3,
+     "per_map_tracks": [
       {
-       "old_changed_output": false,
-       "old_fresh_available": true,
-       "old_participant": true,
-       "step": 0
+       "availability_mask": "1111",
+       "availability_steps": 4,
+       "changed_cooccurrence_mask": "0000",
+       "changed_cooccurrence_steps": 0,
+       "functional_map_key": "4ee9bc5e74fd3944b20b212c58e33bd9f7e00412a9031d523a5d1c31498b68fa",
+       "participation_mask": "1100",
+       "participation_steps": 2
       },
       {
-       "old_changed_output": false,
-       "old_fresh_available": true,
-       "old_participant": true,
-       "step": 1
+       "availability_mask": "1000",
+       "availability_steps": 1,
+       "changed_cooccurrence_mask": "0000",
+       "changed_cooccurrence_steps": 0,
+       "functional_map_key": "53dbea5d60c067592c5c889115e935713a6f0136cb8515d4782a1f5e3dec18a9",
+       "participation_mask": "1000",
+       "participation_steps": 1
       },
       {
-       "old_changed_output": false,
-       "old_fresh_available": true,
-       "old_participant": false,
-       "step": 2
-      },
-      {
-       "old_changed_output": false,
-       "old_fresh_available": true,
-       "old_participant": false,
-       "step": 3
+       "availability_mask": "1111",
+       "availability_steps": 4,
+       "changed_cooccurrence_mask": "0000",
+       "changed_cooccurrence_steps": 0,
+       "functional_map_key": "a4336a7ede99e531b48b4786bb27446a3338841cc03e06d2827f7592b6d35365",
+       "participation_mask": "1100",
+       "participation_steps": 2
       }
+     ],
+     "set_level_any_availability_mask": "1111",
+     "set_level_any_participation_mask": "1100"
+    },
+    "BASE2_old": {
+     "aggregate_is_set_level_any_not_individual_certificate": true,
+     "old_maps_count": 2,
+     "per_map_tracks": [
+      {
+       "availability_mask": "111",
+       "availability_steps": 3,
+       "changed_cooccurrence_mask": "100",
+       "changed_cooccurrence_steps": 1,
+       "functional_map_key": "121a2a755d1a0b76f41b98611992eb9f1e7e6dab8950150f468b63bff90c8ed1",
+       "participation_mask": "110",
+       "participation_steps": 2
+      },
+      {
+       "availability_mask": "111",
+       "availability_steps": 3,
+       "changed_cooccurrence_mask": "000",
+       "changed_cooccurrence_steps": 0,
+       "functional_map_key": "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c",
+       "participation_mask": "110",
+       "participation_steps": 2
+      }
+     ],
+     "set_level_any_availability_mask": "111",
+     "set_level_any_participation_mask": "110",
+     "stage_names": [
+      "step0",
+      "step1",
+      "step2"
      ]
     },
-    "BASE2_old": [
-     {
-      "old_changed_output": true,
-      "old_fresh_available": true,
-      "old_participant": true,
-      "stage": "step0"
-     },
-     {
-      "old_changed_output": false,
-      "old_fresh_available": true,
-      "old_participant": true,
-      "stage": "step1"
-     },
-     {
-      "old_changed_output": false,
-      "old_fresh_available": true,
-      "old_participant": false,
-      "stage": "step2"
-     }
-    ],
     "COM3_old": [
      {
-      "changed_material": [
-       {
-        "field": [
-         0,
-         15
-        ],
-        "pre": 0,
-        "value": 2
-       }
-      ],
-      "old_eligible": true,
-      "old_participant": true,
-      "old_support_keys": [
-       [
-        [
-         0,
-         9
-        ],
-        [
-         0,
-         12
-        ]
-       ],
-       [
-        [
-         0,
-         9
-        ],
-        [
-         0,
-         12
-        ]
-       ]
-      ],
-      "step": 1
+      "eligible_mask": "1011",
+      "eligible_steps": 3,
+      "functional_map_key": "121a2a755d1a0b76f41b98611992eb9f1e7e6dab8950150f468b63bff90c8ed1",
+      "participation_mask": "1011",
+      "participation_steps": 3
      },
      {
-      "changed_material": [
-       {
-        "field": [
-         0,
-         9
-        ],
-        "pre": 0,
-        "value": 2
-       }
-      ],
-      "old_eligible": false,
-      "old_participant": false,
-      "old_support_keys": [
-       [],
-       []
-      ],
-      "step": 2
-     },
-     {
-      "changed_material": [
-       {
-        "field": [
-         0,
-         9
-        ],
-        "pre": 2,
-        "value": 0
-       }
-      ],
-      "old_eligible": true,
-      "old_participant": true,
-      "old_support_keys": [
-       [
-        [
-         0,
-         9
-        ]
-       ],
-       [
-        [
-         0,
-         9
-        ]
-       ]
-      ],
-      "step": 3
-     },
-     {
-      "changed_material": [
-       {
-        "field": [
-         0,
-         9
-        ],
-        "pre": 0,
-        "value": 2
-       }
-      ],
-      "old_eligible": true,
-      "old_participant": true,
-      "old_support_keys": [
-       [
-        [
-         0,
-         9
-        ]
-       ],
-       [
-        [
-         0,
-         9
-        ]
-       ]
-      ],
-      "step": 4
+      "eligible_mask": "1011",
+      "eligible_steps": 3,
+      "functional_map_key": "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c",
+      "participation_mask": "1011",
+      "participation_steps": 3
      }
     ],
-    "CONS1_old": [
-     {
-      "old_changed_output": false,
-      "old_fresh_available": true,
-      "old_participant": true,
-      "stage": "step0"
-     },
-     {
-      "old_changed_output": false,
-      "old_fresh_available": true,
-      "old_participant": true,
-      "stage": "step1"
-     },
-     {
-      "old_changed_output": false,
-      "old_fresh_available": true,
-      "old_participant": false,
-      "stage": "step2"
-     }
-    ],
+    "CONS1_old": {
+     "aggregate_is_set_level_any_not_individual_certificate": true,
+     "old_maps_count": 2,
+     "per_map_tracks": [
+      {
+       "availability_mask": "111",
+       "availability_steps": 3,
+       "changed_cooccurrence_mask": "000",
+       "changed_cooccurrence_steps": 0,
+       "functional_map_key": "121a2a755d1a0b76f41b98611992eb9f1e7e6dab8950150f468b63bff90c8ed1",
+       "participation_mask": "110",
+       "participation_steps": 2
+      },
+      {
+       "availability_mask": "111",
+       "availability_steps": 3,
+       "changed_cooccurrence_mask": "000",
+       "changed_cooccurrence_steps": 0,
+       "functional_map_key": "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c",
+       "participation_mask": "110",
+       "participation_steps": 2
+      }
+     ],
+     "set_level_any_availability_mask": "111",
+     "set_level_any_participation_mask": "110",
+     "stage_names": [
+      "step0",
+      "step1",
+      "step2"
+     ]
+    },
     "CPX_actor1": [
      {
-      "changed_output_by_map": false,
+      "changed_target_value_cooccurrence": false,
+      "cooccurrence_is_not_causal_attribution": true,
       "exact_fresh_available": true,
       "exact_participant": true,
       "stage": 0
      },
      {
-      "changed_output_by_map": false,
+      "changed_target_value_cooccurrence": false,
+      "cooccurrence_is_not_causal_attribution": true,
       "exact_fresh_available": true,
       "exact_participant": true,
       "stage": 1
      },
      {
-      "changed_output_by_map": false,
+      "changed_target_value_cooccurrence": false,
+      "cooccurrence_is_not_causal_attribution": true,
       "exact_fresh_available": true,
       "exact_participant": true,
       "stage": 2
      },
      {
-      "changed_output_by_map": false,
+      "changed_target_value_cooccurrence": false,
+      "cooccurrence_is_not_causal_attribution": true,
       "exact_fresh_available": true,
       "exact_participant": true,
       "stage": 3
      },
      {
-      "changed_output_by_map": false,
+      "changed_target_value_cooccurrence": false,
+      "cooccurrence_is_not_causal_attribution": true,
       "exact_fresh_available": true,
       "exact_participant": false,
       "stage": 4
@@ -74475,123 +74490,153 @@
     ],
     "CPX_actor2_control_mutated": [
      {
-      "changed_value2_participant": false,
+      "actual_changed_to_value2": false,
       "old_map_exact_participant": true,
-      "stage": 0
+      "stage": 0,
+      "value2_participant": false
      },
      {
-      "changed_value2_participant": false,
+      "actual_changed_to_value2": false,
       "old_map_exact_participant": true,
-      "stage": 1
+      "stage": 1,
+      "value2_participant": false
      },
      {
-      "changed_value2_participant": true,
+      "actual_changed_to_value2": true,
       "old_map_exact_participant": false,
-      "stage": 2
+      "stage": 2,
+      "value2_participant": true
      },
      {
-      "changed_value2_participant": true,
+      "actual_changed_to_value2": false,
       "old_map_exact_participant": false,
-      "stage": 3
+      "stage": 3,
+      "value2_participant": true
      },
      {
-      "changed_value2_participant": false,
+      "actual_changed_to_value2": false,
       "old_map_exact_participant": false,
-      "stage": 4
+      "stage": 4,
+      "value2_participant": false
      }
     ],
     "continuous_cond": {
+     "aggregate_is_set_level_any_not_individual_certificate": true,
      "event": "S_endogenous_cond_chain",
-     "old_maps": 1,
-     "tracks": [
+     "old_maps_count": 1,
+     "per_map_tracks": [
       {
-       "old_changed_output": true,
-       "old_fresh_available": true,
-       "old_participant": true,
-       "step": 0
-      },
-      {
-       "old_changed_output": false,
-       "old_fresh_available": true,
-       "old_participant": true,
-       "step": 1
-      },
-      {
-       "old_changed_output": false,
-       "old_fresh_available": true,
-       "old_participant": true,
-       "step": 2
-      },
-      {
-       "old_changed_output": false,
-       "old_fresh_available": true,
-       "old_participant": false,
-       "step": 3
+       "availability_mask": "1111",
+       "availability_steps": 4,
+       "changed_cooccurrence_mask": "1000",
+       "changed_cooccurrence_steps": 1,
+       "functional_map_key": "9c7f17b3597c718afd7fc1ea23bce570dd533d9157b7958b148105ce3aab7926",
+       "participation_mask": "1110",
+       "participation_steps": 3
       }
-     ]
+     ],
+     "set_level_any_availability_mask": "1111",
+     "set_level_any_participation_mask": "1110"
     },
     "fixed8_rule": {
+     "aggregate_is_set_level_any_not_individual_certificate": true,
      "event": "S_uh2_rule_chain",
-     "old_maps": 2,
-     "tracks": [
+     "old_maps_count": 2,
+     "per_map_tracks": [
       {
-       "old_changed_output": true,
-       "old_fresh_available": true,
-       "old_participant": true,
-       "step": 0
+       "availability_mask": "1111",
+       "availability_steps": 4,
+       "changed_cooccurrence_mask": "1000",
+       "changed_cooccurrence_steps": 1,
+       "functional_map_key": "121a2a755d1a0b76f41b98611992eb9f1e7e6dab8950150f468b63bff90c8ed1",
+       "participation_mask": "1100",
+       "participation_steps": 2
       },
       {
-       "old_changed_output": false,
-       "old_fresh_available": true,
-       "old_participant": true,
-       "step": 1
-      },
-      {
-       "old_changed_output": false,
-       "old_fresh_available": true,
-       "old_participant": false,
-       "step": 2
-      },
-      {
-       "old_changed_output": false,
-       "old_fresh_available": true,
-       "old_participant": false,
-       "step": 3
+       "availability_mask": "1111",
+       "availability_steps": 4,
+       "changed_cooccurrence_mask": "1000",
+       "changed_cooccurrence_steps": 1,
+       "functional_map_key": "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c",
+       "participation_mask": "1100",
+       "participation_steps": 2
       }
-     ]
+     ],
+     "set_level_any_availability_mask": "1111",
+     "set_level_any_participation_mask": "1100"
     },
     "ming_wide": {
+     "aggregate_is_set_level_any_not_individual_certificate": true,
      "event": "S_wide_unicode_ming",
-     "old_maps": 2,
-     "tracks": [
+     "old_maps_count": 2,
+     "per_map_tracks": [
       {
-       "old_changed_output": true,
-       "old_fresh_available": true,
-       "old_participant": true,
-       "step": 0
+       "availability_mask": "1100",
+       "availability_steps": 2,
+       "changed_cooccurrence_mask": "1000",
+       "changed_cooccurrence_steps": 1,
+       "functional_map_key": "27f59d8da6f69dafbe9a7d76713116f631902a5cfdb47178154c02325aba0c9f",
+       "participation_mask": "1100",
+       "participation_steps": 2
       },
       {
-       "old_changed_output": false,
-       "old_fresh_available": true,
-       "old_participant": true,
-       "step": 1
-      },
-      {
-       "old_changed_output": false,
-       "old_fresh_available": false,
-       "old_participant": false,
-       "step": 2
-      },
-      {
-       "old_changed_output": false,
-       "old_fresh_available": false,
-       "old_participant": false,
-       "step": 3
+       "availability_mask": "1000",
+       "availability_steps": 1,
+       "changed_cooccurrence_mask": "0000",
+       "changed_cooccurrence_steps": 0,
+       "functional_map_key": "85402bf4491a6c98445ed786b40ffb643690f91c9b93b4ba7763faeceb947869",
+       "participation_mask": "1000",
+       "participation_steps": 1
       }
-     ]
+     ],
+     "set_level_any_availability_mask": "1100",
+     "set_level_any_participation_mask": "1100"
+    },
+    "negative_control_committed_clearing": {
+     "blocked_keys": [
+      [
+       0,
+       4
+      ]
+     ],
+     "cleared_keys": [
+      [
+       0,
+       9
+      ]
+     ],
+     "expected_blocked": [
+      [
+       0,
+       4
+      ]
+     ],
+     "expected_cleared": [
+      [
+       0,
+       9
+      ]
+     ],
+     "expected_history_0_13": 1,
+     "history_0_13_after": 1,
+     "legal": true,
+     "matches_frozen_committed_semantics": true,
+     "old_v50_eligible_clearing_bug_removed": true,
+     "requested_cost": 40713,
+     "status": "COMMIT"
     }
    },
-   "name": "PRC-1 persistent reusable organization structural constraint from whole network"
+   "name": "PRC-1 persistent reusable organization finite-trajectory diagnostic constraint (not global theorem)",
+   "scope_flags": {
+    "actual_contribution_requires_matched_intervention_horizon": true,
+    "aggregate_any_is_set_level_not_individual_persistence_certificate": true,
+    "availability_vs_participation_vs_changed_cooccurrence_vs_causal_contribution_distinguished": true,
+    "finite_evidence_candidate_constraint_not_necessary_sufficient_theorem": true,
+    "no_global_permanent_loss_or_accumulation_claim": true,
+    "same_value_participation_may_alter_history_or_downstream": true,
+    "support_intersection_and_legal_resources_not_sufficient_for_productive_preservation": true,
+    "zero_direct_changed_cooccurrence_does_not_exclude_future_causal_maintenance": true
+   }
   },
   "preservation_availability_condition": {
    "boundaries": [
@@ -106333,7 +106378,6 @@
      "actor1_old_map_exact_functional_key_preserved_participant_steps0_to3": true,
      "actor2_old_map_preserved_through_step1_then_R0_changes_output_step2": true,
      "all_five_stages_commit_q_legal_within_GRANT_no_blocked": true,
-     "full_chain_causal_claim_requires_multistage_product_intervention": true,
      "initial_legal": true,
      "local_quiescence_step4_empty_delta_no_participants_reported_only": true,
      "no_general_cycle_absence_proved": false,
@@ -106702,6 +106746,10 @@
      }
     ],
     "new_maps_relative_to_four_source_stages_only": true,
+    "scope_declarations": {
+     "full_chain_global_causal_claim_not_established_by_single_removals": true,
+     "multi_stage_product_intervention_needed_for_full_chain_causality": true
+    },
     "setup": {
      "base": "archived fixed8 call0 pre_rel/history + actor0 word0202 (fixed8 fields9-11 + continuous field12=2) + CHILD517 live actor2 + P0=1 (Ming value) + R0=0 (base value)",
      "constructed_not_extracted_or_native": true,
@@ -119195,256 +119243,268 @@
    ],
    "persistent_reusable_organization_constraint": {
     "boundaries": [
-     "structural constraint derived from whole-network existing records; no new coordinate variant/forced reader/loop/birth",
-     "availability vs participation vs changed productive output distinguished; same-value persistence not accumulation",
-     "no universal persistence theorem or common Phi/9b/10 proof; relation-stage only",
-     "92 is research object not fixed design target; no native authorization/budget/frozen change"
+     "finite-trajectory diagnostic from whole-network records; not global semantics/necessary-sufficient theorem",
+     "no new coordinate variant/forced reader/loop/birth; same fmap digest does not guarantee effective footprint/context equivalence",
+     "committed clearing fix verified by legal negative control; old v50 snapshot preserved in git; no native budget/frozen change",
+     "92 is research object not fixed design target; common Phi/9b/10 OPEN"
     ],
     "checked_metrics": {
-     "BASE2_old_exact_participant_steps": 2,
-     "BASE2_old_fresh_available_steps": 3,
-     "COM3_old_participant_steps_first4_reported": 3,
-     "CONS1_old_participant_steps": 2,
+     "BASE2_per_map_tracks": [
+      {
+       "availability_mask": "111",
+       "availability_steps": 3,
+       "changed_cooccurrence_mask": "100",
+       "changed_cooccurrence_steps": 1,
+       "functional_map_key": "121a2a755d1a0b76f41b98611992eb9f1e7e6dab8950150f468b63bff90c8ed1",
+       "participation_mask": "110",
+       "participation_steps": 2
+      },
+      {
+       "availability_mask": "111",
+       "availability_steps": 3,
+       "changed_cooccurrence_mask": "000",
+       "changed_cooccurrence_steps": 0,
+       "functional_map_key": "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c",
+       "participation_mask": "110",
+       "participation_steps": 2
+      }
+     ],
+     "BASE2_set_level_any_availability_mask": "111",
+     "BASE2_set_level_any_participation_mask": "110",
+     "COM3_per_map_tracks": [
+      {
+       "eligible_mask": "1011",
+       "eligible_steps": 3,
+       "functional_map_key": "121a2a755d1a0b76f41b98611992eb9f1e7e6dab8950150f468b63bff90c8ed1",
+       "participation_mask": "1011",
+       "participation_steps": 3
+      },
+      {
+       "eligible_mask": "1011",
+       "eligible_steps": 3,
+       "functional_map_key": "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c",
+       "participation_mask": "1011",
+       "participation_steps": 3
+      }
+     ],
+     "CONS1_per_map_tracks": [
+      {
+       "availability_mask": "111",
+       "availability_steps": 3,
+       "changed_cooccurrence_mask": "000",
+       "changed_cooccurrence_steps": 0,
+       "functional_map_key": "121a2a755d1a0b76f41b98611992eb9f1e7e6dab8950150f468b63bff90c8ed1",
+       "participation_mask": "110",
+       "participation_steps": 2
+      },
+      {
+       "availability_mask": "111",
+       "availability_steps": 3,
+       "changed_cooccurrence_mask": "000",
+       "changed_cooccurrence_steps": 0,
+       "functional_map_key": "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c",
+       "participation_mask": "110",
+       "participation_steps": 2
+      }
+     ],
      "CPX_LOAD_removal_delayed_R0_catchup": true,
-     "CPX_actor1_changed_output_steps": 0,
+     "CPX_actor1_changed_cooccurrence_steps": 0,
+     "CPX_actor1_exact_availability_steps": 5,
      "CPX_actor1_exact_participant_steps": 4,
-     "CPX_actor2_changed_value2_steps": 2,
+     "CPX_actor2_actual_value2_changed_steps": 1,
      "CPX_actor2_old_exact_participant_steps": 2,
-     "CPX_full_chain_multistage_intervention_needed": true,
-     "continuous_old_participant_steps": 3
+     "CPX_actor2_value2_participant_steps": 2,
+     "lifecycle_per_map_track_counts": {
+      "ASCII": 3,
+      "continuous_cond": 1,
+      "fixed8_rule": 2,
+      "ming_wide": 2
+     },
+     "negative_control_matches_frozen_committed_clearing": true
     },
     "constraint": {
-     "definition": "An organization O=(locus,kind,word,writes) is persistently reusable over a whole-network trajectory when at each relevant step O's fresh derive map equals O (availability), its guard/word/control/child context is preserved or explicitly restorable, a support-renewal path exists (current Eff∩Delta or later write/delta in Eff), and per-step resource/Q/credit are legal; productive reuse additionally requires a changed material target pre-value/word/control or new relation producing changed output.",
+     "definition": "A finite-trajectory diagnostic: O=(locus,kind,word,writes) has availability when fresh derive map equals O; participation when available+eligible and whole-writer/Q/credit admit; direct changed material co-occurrence when a committed changed target matches O's write map. Causal contribution, productive preservation, maintenance/history value, and future causal utility require matched interventions/horizons and are not inferred from co-occurrence alone.",
      "invariant_context": [
-      "word/kind/locus invariants: instruction cells at locus must remain O.word or be restored; shared actor word can encode other targets",
-      "control invariants: P0 selects target, R0 write value, S/CHILD/PARENT/occupancy gate derivation; changing R0 alters write value even with same word (CPX actor2), changing P0 redirects target",
-      "history renewal: cleared=union Eff(participating)∩Delta; next H'=X for cleared else H; controls reset, only material retained; reuse needs retained/renewed Delta intersecting Eff(O)",
-      "child/guard invariants: unfinished S1 child can release latent guard without birth; S3 blocks derive but recovery via frozen child write p>=48 changed may exist; no forced recovery/birth",
-      "resource invariants: shared GRANT across base+612+276+compare+composition each stage; token is cost parameter not material input",
-      "output distinction: availability/participation/same-value persistence are not productive reuse; productive reuse requires realized changed material or changed prerequisite"
+      "word/kind/locus invariants: instruction cells at locus remain O.word or restored; shared actor word encodes other targets",
+      "control invariants: P0 target selector, R0 write value, S/CHILD/PARENT/occupancy derivation guards; R0 change alters output value even with same word (CPX actor2), P0 change redirects target",
+      "history renewal: cleared = union Eff(committed participating)∩Delta (frozen UH2 semantics; not eligible-only); H'=X for cleared else H; controls reset, only material retained; reuse needs renewed/retained Delta intersect Eff",
+      "child/guard invariants: unfinished S1 child can release latent guard without birth; S3 blocks derive, recovery writer may exist; no forced recovery/birth",
+      "resource invariants: shared GRANT across base+612+276+compare+composition each stage; token cost parameter only",
+      "output distinction: same-value participation may affect history clearing or later enablement; zero direct changed co-occurrence does not prove zero future causal utility or maintenance value"
      ],
-     "obstruction_corollaries": [
-      "If O word/control/locus is mutated and not restorable, exact O map is lost even if some related output occurs",
-      "If no Delta/Eff renewal exists and no retained material delta intersects Eff(O), O is at most latent/quiescent not reusable",
-      "Same-value participation across steps (CPX actor1 steps0-3, continuous old actor2 steps0-2) shows persistence of availability/participation without productive reuse",
-      "Delayed catch-up after intervention (LOAD removal delays R0 change to next stage) shows timing-specific effect, not permanent causal loss; full-chain claims need multi-stage intervention",
-      "No sustained accumulation without restored word/control/support or external seed; COM3 periodic restoration is external-seeded cycle, not accumulation"
+     "joint_retained_old_plus_new_consumed_constraint": {
+      "evidence_status_in_whole_network": {
+       "BASE2": "old maps available3/part2; new actor0 child15; old actor2 causal for restored parent15; child15 not causal for next; external patch provenance",
+       "COM3": "old actors intermittent participant with external seed periodic restoration; not accumulation",
+       "CPX": "actor1 exact map participant4/availability5/changed cooccurrence0; actor2 old map participant2 then R0 control alters value; new child10->LOAD->R0->field12 branch; delayed R0 catchup; constructed external patch provenance",
+       "Ming": "old WRITE36 transient participant; HALT S3 blocks; latent child guard no birth",
+       "continuous_archived": "old actor2 participant steps0-2; new field12 table-conflict joint output; no further changed after step1",
+       "fixed8_archived": "old maps retained participant steps0-1 and removed old offers lose focal actor0 field15 (controlled); constructed seeded archive provenance"
+      },
+      "requirements_over_same_trajectory": [
+       "retained old organization: exact fresh map O available/participating over declared causal horizon, with word/control/child/guard preserved or restorable",
+       "new organization/capability: distinct N with realized changed material output or changed target/value/control prerequisite, or explicitly consumed old product enabling later output",
+       "renewal: Delta/Eff renewal or retained material Delta, with cleared=Eff(committed participants)∩Delta and actual consumption/read footprint",
+       "causal horizon: matched offer-removal/product intervention and next/full-state endpoint status COMMIT, distinguishing delayed recovery from permanent loss",
+       "finite resources: every stage base+612+276+compare+composition≤GRANT, shared across old/new; token only cost parameter",
+       "provenance: endogenous formation vs latent enabling vs restored map vs external/seed patch separately labeled; no preinstalled O1 claim"
+      ],
+      "status": "joint constraint assembled from finite whole-network evidence; no single recorded trajectory yet establishes all requirements with endogenous provenance and full causal horizon; not necessary/sufficient theorem"
+     },
+     "qualified_scope": [
+      "PRC-1 is a finite-evidence candidate constraint, not necessary/sufficient theorem or global permanent loss proof",
+      "support intersection plus legal resources is not sufficient for productive preservation; requires actual reachable consumption, read footprint, competition/atomic Q and causal committed contribution",
+      "per-map tracks exact actor/address/kind/word/writes; context-sensitive functional equivalence across states not assumed",
+      "COM3 periodic restoration not accumulation; CPX local quiescence not global termination"
      ]
     },
     "evidence": {
      "ASCII": {
+      "aggregate_is_set_level_any_not_individual_certificate": true,
       "event": "S_wide_ascii_A",
-      "old_maps": 3,
-      "tracks": [
+      "old_maps_count": 3,
+      "per_map_tracks": [
        {
-        "old_changed_output": false,
-        "old_fresh_available": true,
-        "old_participant": true,
-        "step": 0
+        "availability_mask": "1111",
+        "availability_steps": 4,
+        "changed_cooccurrence_mask": "0000",
+        "changed_cooccurrence_steps": 0,
+        "functional_map_key": "4ee9bc5e74fd3944b20b212c58e33bd9f7e00412a9031d523a5d1c31498b68fa",
+        "participation_mask": "1100",
+        "participation_steps": 2
        },
        {
-        "old_changed_output": false,
-        "old_fresh_available": true,
-        "old_participant": true,
-        "step": 1
+        "availability_mask": "1000",
+        "availability_steps": 1,
+        "changed_cooccurrence_mask": "0000",
+        "changed_cooccurrence_steps": 0,
+        "functional_map_key": "53dbea5d60c067592c5c889115e935713a6f0136cb8515d4782a1f5e3dec18a9",
+        "participation_mask": "1000",
+        "participation_steps": 1
        },
        {
-        "old_changed_output": false,
-        "old_fresh_available": true,
-        "old_participant": false,
-        "step": 2
-       },
-       {
-        "old_changed_output": false,
-        "old_fresh_available": true,
-        "old_participant": false,
-        "step": 3
+        "availability_mask": "1111",
+        "availability_steps": 4,
+        "changed_cooccurrence_mask": "0000",
+        "changed_cooccurrence_steps": 0,
+        "functional_map_key": "a4336a7ede99e531b48b4786bb27446a3338841cc03e06d2827f7592b6d35365",
+        "participation_mask": "1100",
+        "participation_steps": 2
        }
+      ],
+      "set_level_any_availability_mask": "1111",
+      "set_level_any_participation_mask": "1100"
+     },
+     "BASE2_old": {
+      "aggregate_is_set_level_any_not_individual_certificate": true,
+      "old_maps_count": 2,
+      "per_map_tracks": [
+       {
+        "availability_mask": "111",
+        "availability_steps": 3,
+        "changed_cooccurrence_mask": "100",
+        "changed_cooccurrence_steps": 1,
+        "functional_map_key": "121a2a755d1a0b76f41b98611992eb9f1e7e6dab8950150f468b63bff90c8ed1",
+        "participation_mask": "110",
+        "participation_steps": 2
+       },
+       {
+        "availability_mask": "111",
+        "availability_steps": 3,
+        "changed_cooccurrence_mask": "000",
+        "changed_cooccurrence_steps": 0,
+        "functional_map_key": "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c",
+        "participation_mask": "110",
+        "participation_steps": 2
+       }
+      ],
+      "set_level_any_availability_mask": "111",
+      "set_level_any_participation_mask": "110",
+      "stage_names": [
+       "step0",
+       "step1",
+       "step2"
       ]
      },
-     "BASE2_old": [
-      {
-       "old_changed_output": true,
-       "old_fresh_available": true,
-       "old_participant": true,
-       "stage": "step0"
-      },
-      {
-       "old_changed_output": false,
-       "old_fresh_available": true,
-       "old_participant": true,
-       "stage": "step1"
-      },
-      {
-       "old_changed_output": false,
-       "old_fresh_available": true,
-       "old_participant": false,
-       "stage": "step2"
-      }
-     ],
      "COM3_old": [
       {
-       "changed_material": [
-        {
-         "field": [
-          0,
-          15
-         ],
-         "pre": 0,
-         "value": 2
-        }
-       ],
-       "old_eligible": true,
-       "old_participant": true,
-       "old_support_keys": [
-        [
-         [
-          0,
-          9
-         ],
-         [
-          0,
-          12
-         ]
-        ],
-        [
-         [
-          0,
-          9
-         ],
-         [
-          0,
-          12
-         ]
-        ]
-       ],
-       "step": 1
+       "eligible_mask": "1011",
+       "eligible_steps": 3,
+       "functional_map_key": "121a2a755d1a0b76f41b98611992eb9f1e7e6dab8950150f468b63bff90c8ed1",
+       "participation_mask": "1011",
+       "participation_steps": 3
       },
       {
-       "changed_material": [
-        {
-         "field": [
-          0,
-          9
-         ],
-         "pre": 0,
-         "value": 2
-        }
-       ],
-       "old_eligible": false,
-       "old_participant": false,
-       "old_support_keys": [
-        [],
-        []
-       ],
-       "step": 2
-      },
-      {
-       "changed_material": [
-        {
-         "field": [
-          0,
-          9
-         ],
-         "pre": 2,
-         "value": 0
-        }
-       ],
-       "old_eligible": true,
-       "old_participant": true,
-       "old_support_keys": [
-        [
-         [
-          0,
-          9
-         ]
-        ],
-        [
-         [
-          0,
-          9
-         ]
-        ]
-       ],
-       "step": 3
-      },
-      {
-       "changed_material": [
-        {
-         "field": [
-          0,
-          9
-         ],
-         "pre": 0,
-         "value": 2
-        }
-       ],
-       "old_eligible": true,
-       "old_participant": true,
-       "old_support_keys": [
-        [
-         [
-          0,
-          9
-         ]
-        ],
-        [
-         [
-          0,
-          9
-         ]
-        ]
-       ],
-       "step": 4
+       "eligible_mask": "1011",
+       "eligible_steps": 3,
+       "functional_map_key": "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c",
+       "participation_mask": "1011",
+       "participation_steps": 3
       }
      ],
-     "CONS1_old": [
-      {
-       "old_changed_output": false,
-       "old_fresh_available": true,
-       "old_participant": true,
-       "stage": "step0"
-      },
-      {
-       "old_changed_output": false,
-       "old_fresh_available": true,
-       "old_participant": true,
-       "stage": "step1"
-      },
-      {
-       "old_changed_output": false,
-       "old_fresh_available": true,
-       "old_participant": false,
-       "stage": "step2"
-      }
-     ],
+     "CONS1_old": {
+      "aggregate_is_set_level_any_not_individual_certificate": true,
+      "old_maps_count": 2,
+      "per_map_tracks": [
+       {
+        "availability_mask": "111",
+        "availability_steps": 3,
+        "changed_cooccurrence_mask": "000",
+        "changed_cooccurrence_steps": 0,
+        "functional_map_key": "121a2a755d1a0b76f41b98611992eb9f1e7e6dab8950150f468b63bff90c8ed1",
+        "participation_mask": "110",
+        "participation_steps": 2
+       },
+       {
+        "availability_mask": "111",
+        "availability_steps": 3,
+        "changed_cooccurrence_mask": "000",
+        "changed_cooccurrence_steps": 0,
+        "functional_map_key": "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c",
+        "participation_mask": "110",
+        "participation_steps": 2
+       }
+      ],
+      "set_level_any_availability_mask": "111",
+      "set_level_any_participation_mask": "110",
+      "stage_names": [
+       "step0",
+       "step1",
+       "step2"
+      ]
+     },
      "CPX_actor1": [
       {
-       "changed_output_by_map": false,
+       "changed_target_value_cooccurrence": false,
+       "cooccurrence_is_not_causal_attribution": true,
        "exact_fresh_available": true,
        "exact_participant": true,
        "stage": 0
       },
       {
-       "changed_output_by_map": false,
+       "changed_target_value_cooccurrence": false,
+       "cooccurrence_is_not_causal_attribution": true,
        "exact_fresh_available": true,
        "exact_participant": true,
        "stage": 1
       },
       {
-       "changed_output_by_map": false,
+       "changed_target_value_cooccurrence": false,
+       "cooccurrence_is_not_causal_attribution": true,
        "exact_fresh_available": true,
        "exact_participant": true,
        "stage": 2
       },
       {
-       "changed_output_by_map": false,
+       "changed_target_value_cooccurrence": false,
+       "cooccurrence_is_not_causal_attribution": true,
        "exact_fresh_available": true,
        "exact_participant": true,
        "stage": 3
       },
       {
-       "changed_output_by_map": false,
+       "changed_target_value_cooccurrence": false,
+       "cooccurrence_is_not_causal_attribution": true,
        "exact_fresh_available": true,
        "exact_participant": false,
        "stage": 4
@@ -119452,123 +119512,153 @@
      ],
      "CPX_actor2_control_mutated": [
       {
-       "changed_value2_participant": false,
+       "actual_changed_to_value2": false,
        "old_map_exact_participant": true,
-       "stage": 0
+       "stage": 0,
+       "value2_participant": false
       },
       {
-       "changed_value2_participant": false,
+       "actual_changed_to_value2": false,
        "old_map_exact_participant": true,
-       "stage": 1
+       "stage": 1,
+       "value2_participant": false
       },
       {
-       "changed_value2_participant": true,
+       "actual_changed_to_value2": true,
        "old_map_exact_participant": false,
-       "stage": 2
+       "stage": 2,
+       "value2_participant": true
       },
       {
-       "changed_value2_participant": true,
+       "actual_changed_to_value2": false,
        "old_map_exact_participant": false,
-       "stage": 3
+       "stage": 3,
+       "value2_participant": true
       },
       {
-       "changed_value2_participant": false,
+       "actual_changed_to_value2": false,
        "old_map_exact_participant": false,
-       "stage": 4
+       "stage": 4,
+       "value2_participant": false
       }
      ],
      "continuous_cond": {
+      "aggregate_is_set_level_any_not_individual_certificate": true,
       "event": "S_endogenous_cond_chain",
-      "old_maps": 1,
-      "tracks": [
+      "old_maps_count": 1,
+      "per_map_tracks": [
        {
-        "old_changed_output": true,
-        "old_fresh_available": true,
-        "old_participant": true,
-        "step": 0
-       },
-       {
-        "old_changed_output": false,
-        "old_fresh_available": true,
-        "old_participant": true,
-        "step": 1
-       },
-       {
-        "old_changed_output": false,
-        "old_fresh_available": true,
-        "old_participant": true,
-        "step": 2
-       },
-       {
-        "old_changed_output": false,
-        "old_fresh_available": true,
-        "old_participant": false,
-        "step": 3
+        "availability_mask": "1111",
+        "availability_steps": 4,
+        "changed_cooccurrence_mask": "1000",
+        "changed_cooccurrence_steps": 1,
+        "functional_map_key": "9c7f17b3597c718afd7fc1ea23bce570dd533d9157b7958b148105ce3aab7926",
+        "participation_mask": "1110",
+        "participation_steps": 3
        }
-      ]
+      ],
+      "set_level_any_availability_mask": "1111",
+      "set_level_any_participation_mask": "1110"
      },
      "fixed8_rule": {
+      "aggregate_is_set_level_any_not_individual_certificate": true,
       "event": "S_uh2_rule_chain",
-      "old_maps": 2,
-      "tracks": [
+      "old_maps_count": 2,
+      "per_map_tracks": [
        {
-        "old_changed_output": true,
-        "old_fresh_available": true,
-        "old_participant": true,
-        "step": 0
+        "availability_mask": "1111",
+        "availability_steps": 4,
+        "changed_cooccurrence_mask": "1000",
+        "changed_cooccurrence_steps": 1,
+        "functional_map_key": "121a2a755d1a0b76f41b98611992eb9f1e7e6dab8950150f468b63bff90c8ed1",
+        "participation_mask": "1100",
+        "participation_steps": 2
        },
        {
-        "old_changed_output": false,
-        "old_fresh_available": true,
-        "old_participant": true,
-        "step": 1
-       },
-       {
-        "old_changed_output": false,
-        "old_fresh_available": true,
-        "old_participant": false,
-        "step": 2
-       },
-       {
-        "old_changed_output": false,
-        "old_fresh_available": true,
-        "old_participant": false,
-        "step": 3
+        "availability_mask": "1111",
+        "availability_steps": 4,
+        "changed_cooccurrence_mask": "1000",
+        "changed_cooccurrence_steps": 1,
+        "functional_map_key": "f8790980c3f4cda3df592e12a7dc8e1dda3aa93291f1f05bbaa7889dbf3a4d4c",
+        "participation_mask": "1100",
+        "participation_steps": 2
        }
-      ]
+      ],
+      "set_level_any_availability_mask": "1111",
+      "set_level_any_participation_mask": "1100"
      },
      "ming_wide": {
+      "aggregate_is_set_level_any_not_individual_certificate": true,
       "event": "S_wide_unicode_ming",
-      "old_maps": 2,
-      "tracks": [
+      "old_maps_count": 2,
+      "per_map_tracks": [
        {
-        "old_changed_output": true,
-        "old_fresh_available": true,
-        "old_participant": true,
-        "step": 0
+        "availability_mask": "1100",
+        "availability_steps": 2,
+        "changed_cooccurrence_mask": "1000",
+        "changed_cooccurrence_steps": 1,
+        "functional_map_key": "27f59d8da6f69dafbe9a7d76713116f631902a5cfdb47178154c02325aba0c9f",
+        "participation_mask": "1100",
+        "participation_steps": 2
        },
        {
-        "old_changed_output": false,
-        "old_fresh_available": true,
-        "old_participant": true,
-        "step": 1
-       },
-       {
-        "old_changed_output": false,
-        "old_fresh_available": false,
-        "old_participant": false,
-        "step": 2
-       },
-       {
-        "old_changed_output": false,
-        "old_fresh_available": false,
-        "old_participant": false,
-        "step": 3
+        "availability_mask": "1000",
+        "availability_steps": 1,
+        "changed_cooccurrence_mask": "0000",
+        "changed_cooccurrence_steps": 0,
+        "functional_map_key": "85402bf4491a6c98445ed786b40ffb643690f91c9b93b4ba7763faeceb947869",
+        "participation_mask": "1000",
+        "participation_steps": 1
        }
-      ]
+      ],
+      "set_level_any_availability_mask": "1100",
+      "set_level_any_participation_mask": "1100"
+     },
+     "negative_control_committed_clearing": {
+      "blocked_keys": [
+       [
+        0,
+        4
+       ]
+      ],
+      "cleared_keys": [
+       [
+        0,
+        9
+       ]
+      ],
+      "expected_blocked": [
+       [
+        0,
+        4
+       ]
+      ],
+      "expected_cleared": [
+       [
+        0,
+        9
+       ]
+      ],
+      "expected_history_0_13": 1,
+      "history_0_13_after": 1,
+      "legal": true,
+      "matches_frozen_committed_semantics": true,
+      "old_v50_eligible_clearing_bug_removed": true,
+      "requested_cost": 40713,
+      "status": "COMMIT"
      }
     },
-    "name": "PRC-1 persistent reusable organization structural constraint from whole network"
+    "name": "PRC-1 persistent reusable organization finite-trajectory diagnostic constraint (not global theorem)",
+    "scope_flags": {
+     "actual_contribution_requires_matched_intervention_horizon": true,
+     "aggregate_any_is_set_level_not_individual_persistence_certificate": true,
+     "availability_vs_participation_vs_changed_cooccurrence_vs_causal_contribution_distinguished": true,
+     "finite_evidence_candidate_constraint_not_necessary_sufficient_theorem": true,
+     "no_global_permanent_loss_or_accumulation_claim": true,
+     "same_value_participation_may_alter_history_or_downstream": true,
+     "support_intersection_and_legal_resources_not_sufficient_for_productive_preservation": true,
+     "zero_direct_changed_cooccurrence_does_not_exclude_future_causal_maintenance": true
+    }
    },
    "positive_witness_fixed8": {
     "actual_consumption_cleared_9_12": true,

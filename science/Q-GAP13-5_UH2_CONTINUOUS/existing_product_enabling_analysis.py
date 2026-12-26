@@ -235,6 +235,7 @@ def main():
         rows_out = X
         requested = raw
         charged = base_cost + FIXED_HISTORY_COST + LATENT_COST
+        committed_participating = []
         if raw <= GRANT:
             prepared = prepare_native(X, eligible)
             lookups = prepared["lookups"]
@@ -258,9 +259,10 @@ def main():
                     status = "Q_REJECT"; rows_out = X; union = {}
                 else:
                     status = "COMMIT"
+                    committed_participating = list(prepared["participating"])
         cleared = set()
         if status == "COMMIT":
-            for r in eligible:
+            for r in committed_participating:
                 cleared |= eff(r) & set(delta)
         h_new, retained = clr._latent_history(H, X, delta, frozenset(cleared))
         changed_writes = []
@@ -310,6 +312,8 @@ def main():
                                  for k, v in sorted(union.items())],
             "changed_writes": changed_writes,
             "cleared": [[int(k[0]), int(k[1])] for k in sorted(cleared)],
+            "committed_participating_count": len(committed_participating),
+            "clearing_basis": "committed_participating_effective_reads_intersect_delta",
             "retained": [[int(k[0]), int(k[1])] for k in sorted(retained)],
             "rows_changed_fields": rows_changed,
             "history_changed_fields": history_changed,
@@ -10101,8 +10105,12 @@ def main():
             "stage0_actor2_removal_loses_parent10_but_LOAD_remains": bool(
                 a2_removal["next_changed_material"] == []
                 and [2, 0] in a2_removal["next_actual_participants"]),
-            "parent10_branch_independent_not_necessary_for_focal_control_propagation": True,
-            "full_chain_causal_claim_requires_multistage_product_intervention": True,
+            "parent10_branch_independent_not_necessary_for_focal_control_propagation": bool(
+                parent_removal["subset_status"] == "COMMIT"
+                and parent_removal["next_status"] == "COMMIT"
+                and baseline_stage2_field12
+                and any(w["field"] == [0, 12] and w["pre"] == 1 and w["value"] == 2
+                        for w in parent_removal["next_changed_material"])),
             "step0_actor0_removal_loses_step0_child10_0": bool(
                 not any(w["field"] == [2, 10] for w in next(
                     x for x in cpx_removals if x["step"] == 1 and x["removed_offer"] == [0, 0])["subset_changed_material"])),
@@ -10128,6 +10136,10 @@ def main():
             "new_maps_relative_to_four_source_stages_only": True,
             "controlled_removals": cpx_removals,
             "checks": checks,
+            "scope_declarations": {
+                "full_chain_global_causal_claim_not_established_by_single_removals": True,
+                "multi_stage_product_intervention_needed_for_full_chain_causality": True,
+            },
             "meaning": "CPX-1 is a constructed multi-stage coupled trajectory, not a new basic law/native capability. Branches distinguished: (A) child2field10 1->0 (stage0 actor0) is sole recorded support(2,10) for stage1 actor2 LOAD word2000; LOAD writes R0 1->2 causing stage2 actor2 word0202 to write field12 value2; removing LOAD loses immediate stage2 change but R0 catches up at stage2 (timing-specific delayed effect, not permanent loss). (B) parent10 field10 2->0 stage1 actor0 branch is independent: removing its offer still leaves stage2 field12 value2. Actor1 exact functional map retained steps0-3; actor2 old map retained step1 then output value changed by shared R0 at stage2. Stage4 empty delta/no participants is local quiescence only, not proof no future/global cycles. External patch is non-endogenous; CHILD517 existing live actor, no birth.",
             "boundaries": [
                 "pure constructed relation-stage state from observed coordinates, not archived/native natural lineage",
@@ -10147,46 +10159,62 @@ def main():
             return digest_obj({"actor": int(r["actor"]), "address": int(r["address"]),
                                "kind": r["kind"], "word": [int(x) for x in r["word"]],
                                "writes": [[list(map(int, w[0])), int(w[1])] for w in r["writes"]]})
-        def writes_match(cw, rec):
+        def writes_cooccur(cw, rec):
             t = [int(cw["field"][0]), int(cw["field"][1])]
             v = int(cw["value"])
             return any(list(map(int, w[0])) == t and int(w[1]) == v for w in rec["writes"])
+        def masks_from(bools):
+            return "".join("1" if b else "0" for b in bools)
 
         def lifecycle_track(ev_name):
             e = next(x for x in whole_network_lifecycle_result["events"] if x["event"] == ev_name)
-            step0_keys = {r["functional_map_key"] for r in e["steps"][0]["participants"]}
-            tracks = []
-            for s in e["steps"]:
-                avail = {r["functional_map_key"] for r in s["derived_relations"]
-                         if r["functional_map_key"] in step0_keys}
-                part = {r["functional_map_key"] for r in s["participants"]
-                        if r["functional_map_key"] in step0_keys}
-                changed_old = any(
-                    writes_match(cw, r) for cw in s["changed_material_writes"]
-                    for r in s["participants"] if r["functional_map_key"] in step0_keys)
-                tracks.append({"step": s["step"], "old_fresh_available": bool(avail),
-                               "old_participant": bool(part), "old_changed_output": bool(changed_old)})
-            return {"event": ev_name, "old_maps": len(step0_keys), "tracks": tracks}
+            step0_keys = sorted({r["functional_map_key"] for r in e["steps"][0]["participants"]})
+            per_map = []
+            for key in step0_keys:
+                avail = []; part = []; cooc = []
+                for s in e["steps"]:
+                    avail.append(any(r["functional_map_key"] == key for r in s["derived_relations"]))
+                    part.append(any(r["functional_map_key"] == key and r["actual_participant"]
+                                    for r in s["participants"]))
+                    cooc.append(any(
+                        writes_cooccur(cw, r) for cw in s["changed_material_writes"]
+                        for r in s["participants"]
+                        if r["functional_map_key"] == key and r["actual_participant"]))
+                per_map.append({
+                    "functional_map_key": key,
+                    "availability_mask": masks_from(avail), "participation_mask": masks_from(part),
+                    "changed_cooccurrence_mask": masks_from(cooc),
+                    "availability_steps": sum(avail), "participation_steps": sum(part),
+                    "changed_cooccurrence_steps": sum(cooc),
+                })
+            return {
+                "event": ev_name, "old_maps_count": len(step0_keys),
+                "per_map_tracks": per_map,
+                "set_level_any_availability_mask": masks_from([
+                    any(int(x["availability_mask"][i]) for x in per_map)
+                    for i in range(len(e["steps"]))]) if per_map else "" ,
+                "set_level_any_participation_mask": masks_from([
+                    any(int(x["participation_mask"][i]) for x in per_map)
+                    for i in range(len(e["steps"]))]) if per_map else "",
+                "aggregate_is_set_level_any_not_individual_certificate": True,
+            }
 
-        # CPX tracks
         cpx = cpx_result["stages"]
         cpx_actor1_key = next(r["functional_map_key"] for r in cpx[0]["derived_relations"]
                               if r["actor"] == 1 and r["address"] == 48 and r["actual_participant"])
         cpx_actor1 = []
         cpx_actor2 = []
-        actor2_key = next(r["functional_map_key"] for r in cpx[0]["derived_relations"]
-                          if r["actor"] == 2 and r["address"] == 48 and r["actual_participant"])
         for stg in cpx:
             cpx_actor1.append({
                 "stage": stg["step"],
-                "exact_fresh_available": any(map_key == cpx_actor1_key for map_key in
-                    (r["functional_map_key"] for r in stg["derived_relations"])),
+                "exact_fresh_available": any(r["functional_map_key"] == cpx_actor1_key for r in stg["derived_relations"]),
                 "exact_participant": any(r["functional_map_key"] == cpx_actor1_key and r["actual_participant"]
                                          for r in stg["derived_relations"]),
-                "changed_output_by_map": any(
+                "changed_target_value_cooccurrence": any(
                     any(r["functional_map_key"] == cpx_actor1_key and r["actual_participant"]
-                        and writes_match(cw, r) for r in stg["derived_relations"])
+                        and writes_cooccur(cw, r) for r in stg["derived_relations"])
                     for cw in stg["changed_writes"] if M <= int(cw["field"][1]) < BORN),
+                "cooccurrence_is_not_causal_attribution": True,
             })
             cpx_actor2.append({
                 "stage": stg["step"],
@@ -10194,56 +10222,92 @@ def main():
                     r["actor"] == 2 and r["address"] == 48 and r["word"] == [0, 2, 0, 2]
                     and r["writes"] == [[[0, 12], 1]] and r["actual_participant"]
                     for r in stg["derived_relations"]),
-                "changed_value2_participant": any(
+                "value2_participant": any(
                     r["actor"] == 2 and r["address"] == 48 and r["word"] == [0, 2, 0, 2]
                     and r["writes"] == [[[0, 12], 2]] and r["actual_participant"]
                     for r in stg["derived_relations"]),
+                "actual_changed_to_value2": any(
+                    w["field"] == [0, 12] and w["pre"] != 2 and w["value"] == 2
+                    for w in stg["changed_writes"]),
             })
-        # BASE2 old maps track
+
+        def stage_indexed_track(stages_dict, old_keys, stage_names):
+            per_map = []
+            for key in sorted(old_keys):
+                avail = []; part = []; cooc = []
+                for sname in stage_names:
+                    derived = stages_dict[sname]["derived_relations"]
+                    avail.append(any(r["functional_map_key"] == key for r in derived))
+                    part.append(any(r["functional_map_key"] == key and r["actual_participant"]
+                                    for r in derived))
+                    cooc.append(any(
+                        writes_cooccur(cw, r) for cw in stages_dict[sname].get("changed_writes", [])
+                        if M <= int(cw["field"][1]) < BORN
+                        for r in derived if r["functional_map_key"] == key and r["actual_participant"]))
+                per_map.append({
+                    "functional_map_key": key,
+                    "availability_mask": masks_from(avail), "participation_mask": masks_from(part),
+                    "changed_cooccurrence_mask": masks_from(cooc),
+                    "availability_steps": sum(avail), "participation_steps": sum(part),
+                    "changed_cooccurrence_steps": sum(cooc),
+                })
+            return {
+                "stage_names": list(stage_names), "old_maps_count": len(old_keys),
+                "per_map_tracks": per_map,
+                "set_level_any_availability_mask": masks_from([
+                    any(int(x["availability_mask"][i]) for x in per_map)
+                    for i in range(len(stage_names))]) if per_map else "",
+                "set_level_any_participation_mask": masks_from([
+                    any(int(x["participation_mask"][i]) for x in per_map)
+                    for i in range(len(stage_names))]) if per_map else "",
+                "aggregate_is_set_level_any_not_individual_certificate": True,
+            }
+
         b2stages = base2_live_child_result["stages"]
-        base2_old_keys = {r["functional_map_key"] for r in b2stages["step0"]["derived_relations"]
-                          if r["actual_participant"] and r["actor"] in (1, 2) and r["address"] == 48}
-        base2_track = []
-        for sname in ("step0", "step1", "step2"):
-            derived = b2stages[sname]["derived_relations"]
-            base2_track.append({
-                "stage": sname,
-                "old_fresh_available": any(r["functional_map_key"] in base2_old_keys for r in derived),
-                "old_participant": any(r["functional_map_key"] in base2_old_keys and r["actual_participant"]
-                                       for r in derived),
-                "old_changed_output": any(
-                    writes_match(cw, r) for cw in b2stages[sname]["changed_writes"]
-                    if M <= int(cw["field"][1]) < BORN
-                    for r in derived if r["functional_map_key"] in base2_old_keys and r["actual_participant"]),
-            })
-        # COM3 old producers track (reuse prior reported steps)
-        com3_track = []
-        for stg in content_control_provenance_cycle_result["stages"][:4]:
-            olds = stg["old_producers"]
-            com3_track.append({
-                "step": stg["step"],
-                "old_participant": any(r["actual_participant"] for r in olds),
-                "old_eligible": any(r["eligible"] for r in olds),
-                "old_support_keys": [r["support_keys"] for r in olds],
-                "changed_material": [w for w in stg["changed_writes"] if M <= int(w["field"][1]) < BORN],
-            })
-        # CONS1 track
+        base2_old_keys = sorted({r["functional_map_key"] for r in b2stages["step0"]["derived_relations"]
+                                 if r["actual_participant"] and r["actor"] in (1, 2) and r["address"] == 48})
+        base2_track = stage_indexed_track(b2stages, base2_old_keys, ("step0", "step1", "step2"))
         cons = product_consumption_result["stages"]
-        cons_keys = {r["functional_map_key"] for r in cons["step0"]["derived_relations"]
-                     if r["actual_participant"] and r["actor"] in (1, 2)}
-        cons_track = []
-        for sname in ("step0", "step1", "step2"):
-            derived = cons[sname]["derived_relations"]
-            cons_track.append({
-                "stage": sname,
-                "old_fresh_available": any(r["functional_map_key"] in cons_keys for r in derived),
-                "old_participant": any(r["functional_map_key"] in cons_keys and r["actual_participant"]
-                                       for r in derived),
-                "old_changed_output": any(
-                    writes_match(cw, r) for cw in cons[sname]["changed_writes"]
-                    if M <= int(cw["field"][1]) < BORN
-                    for r in derived if r["functional_map_key"] in cons_keys and r["actual_participant"]),
-            })
+        cons_keys = sorted({r["functional_map_key"] for r in cons["step0"]["derived_relations"]
+                            if r["actual_participant"] and r["actor"] in (1, 2)})
+        cons_track = stage_indexed_track(cons, cons_keys, ("step0", "step1", "step2"))
+        # COM3 per-map tracks from reported old_producers records
+        com3_stages = content_control_provenance_cycle_result["stages"][:4]
+        com3_keys = sorted({fmap_key_dict(r) for r in com3_stages[0]["old_producers"]})
+        com3_track = []
+        for key in com3_keys:
+            part = []; elig = []
+            for stg in com3_stages:
+                recs = [r for r in stg["old_producers"] if fmap_key_dict(r) == key]
+                part.append(any(r["actual_participant"] for r in recs))
+                elig.append(any(r["eligible"] for r in recs))
+            com3_track.append({"functional_map_key": key,
+                               "participation_mask": masks_from(part),
+                               "eligible_mask": masks_from(elig),
+                               "participation_steps": sum(part), "eligible_steps": sum(elig)})
+
+        # Negative control regression for frozen committed-participant clearing (AUD supplemental #4)
+        f0c = as_list(fixed["events"]["S_uh2_rule_chain"]["candidate"])[0]
+        nx = [list(map(int, r)) for r in f0c["pre_rel"]]
+        nx[0][9:17] = [2, 0, 0, 0, 2, 0, 0, 1]
+        nh = [list(r) for r in nx]
+        nh[0][9] = nh[0][13] = 1
+        nx_t = tuple(tuple(r) for r in nx); nh_t = tuple(tuple(r) for r in nh)
+        neg_m = relation_stage_model(nx_t, nh_t, int(f0c["tick"]), int(f0c["token"]),
+                                     f0c.get("profile", "unified"), "negative_control_committed_clearing")
+        neg_ctrl = {
+            "legal": bool(st.legal(nx_t, int(f0c["tick"])) and st.legal(nh_t, int(f0c["tick"]))),
+            "status": neg_m["status"], "requested_cost": neg_m["requested_cost"],
+            "blocked_keys": neg_m["blocked_keys"], "cleared_keys": neg_m["cleared"],
+            "history_0_13_after": int(neg_m["_history_after"][0][13]),
+            "expected_blocked": [[0, 4]], "expected_cleared": [[0, 9]],
+            "expected_history_0_13": 1,
+            "matches_frozen_committed_semantics": bool(
+                neg_m["status"] == "COMMIT" and neg_m["blocked_keys"] == [[0, 4]]
+                and neg_m["cleared"] == [[0, 9]] and int(neg_m["_history_after"][0][13]) == 1),
+            "old_v50_eligible_clearing_bug_removed": True,
+        }
+
         evidence = {
             "fixed8_rule": lifecycle_track("S_uh2_rule_chain"),
             "continuous_cond": lifecycle_track("S_endogenous_cond_chain"),
@@ -10254,49 +10318,80 @@ def main():
             "BASE2_old": base2_track,
             "COM3_old": com3_track,
             "CONS1_old": cons_track,
+            "negative_control_committed_clearing": neg_ctrl,
         }
         return {
-            "name": "PRC-1 persistent reusable organization structural constraint from whole network",
+            "name": "PRC-1 persistent reusable organization finite-trajectory diagnostic constraint (not global theorem)",
             "constraint": {
-                "definition": "An organization O=(locus,kind,word,writes) is persistently reusable over a whole-network trajectory when at each relevant step O's fresh derive map equals O (availability), its guard/word/control/child context is preserved or explicitly restorable, a support-renewal path exists (current Eff∩Delta or later write/delta in Eff), and per-step resource/Q/credit are legal; productive reuse additionally requires a changed material target pre-value/word/control or new relation producing changed output.",
+                "definition": "A finite-trajectory diagnostic: O=(locus,kind,word,writes) has availability when fresh derive map equals O; participation when available+eligible and whole-writer/Q/credit admit; direct changed material co-occurrence when a committed changed target matches O's write map. Causal contribution, productive preservation, maintenance/history value, and future causal utility require matched interventions/horizons and are not inferred from co-occurrence alone.",
                 "invariant_context": [
-                    "word/kind/locus invariants: instruction cells at locus must remain O.word or be restored; shared actor word can encode other targets",
-                    "control invariants: P0 selects target, R0 write value, S/CHILD/PARENT/occupancy gate derivation; changing R0 alters write value even with same word (CPX actor2), changing P0 redirects target",
-                    "history renewal: cleared=union Eff(participating)∩Delta; next H'=X for cleared else H; controls reset, only material retained; reuse needs retained/renewed Delta intersecting Eff(O)",
-                    "child/guard invariants: unfinished S1 child can release latent guard without birth; S3 blocks derive but recovery via frozen child write p>=48 changed may exist; no forced recovery/birth",
-                    "resource invariants: shared GRANT across base+612+276+compare+composition each stage; token is cost parameter not material input",
-                    "output distinction: availability/participation/same-value persistence are not productive reuse; productive reuse requires realized changed material or changed prerequisite",
+                    "word/kind/locus invariants: instruction cells at locus remain O.word or restored; shared actor word encodes other targets",
+                    "control invariants: P0 target selector, R0 write value, S/CHILD/PARENT/occupancy derivation guards; R0 change alters output value even with same word (CPX actor2), P0 change redirects target",
+                    "history renewal: cleared = union Eff(committed participating)∩Delta (frozen UH2 semantics; not eligible-only); H'=X for cleared else H; controls reset, only material retained; reuse needs renewed/retained Delta intersect Eff",
+                    "child/guard invariants: unfinished S1 child can release latent guard without birth; S3 blocks derive, recovery writer may exist; no forced recovery/birth",
+                    "resource invariants: shared GRANT across base+612+276+compare+composition each stage; token cost parameter only",
+                    "output distinction: same-value participation may affect history clearing or later enablement; zero direct changed co-occurrence does not prove zero future causal utility or maintenance value",
                 ],
-                "obstruction_corollaries": [
-                    "If O word/control/locus is mutated and not restorable, exact O map is lost even if some related output occurs",
-                    "If no Delta/Eff renewal exists and no retained material delta intersects Eff(O), O is at most latent/quiescent not reusable",
-                    "Same-value participation across steps (CPX actor1 steps0-3, continuous old actor2 steps0-2) shows persistence of availability/participation without productive reuse",
-                    "Delayed catch-up after intervention (LOAD removal delays R0 change to next stage) shows timing-specific effect, not permanent causal loss; full-chain claims need multi-stage intervention",
-                    "No sustained accumulation without restored word/control/support or external seed; COM3 periodic restoration is external-seeded cycle, not accumulation",
+                "joint_retained_old_plus_new_consumed_constraint": {
+                    "requirements_over_same_trajectory": [
+                        "retained old organization: exact fresh map O available/participating over declared causal horizon, with word/control/child/guard preserved or restorable",
+                        "new organization/capability: distinct N with realized changed material output or changed target/value/control prerequisite, or explicitly consumed old product enabling later output",
+                        "renewal: Delta/Eff renewal or retained material Delta, with cleared=Eff(committed participants)∩Delta and actual consumption/read footprint",
+                        "causal horizon: matched offer-removal/product intervention and next/full-state endpoint status COMMIT, distinguishing delayed recovery from permanent loss",
+                        "finite resources: every stage base+612+276+compare+composition≤GRANT, shared across old/new; token only cost parameter",
+                        "provenance: endogenous formation vs latent enabling vs restored map vs external/seed patch separately labeled; no preinstalled O1 claim",
+                    ],
+                    "evidence_status_in_whole_network": {
+                        "fixed8_archived": "old maps retained participant steps0-1 and removed old offers lose focal actor0 field15 (controlled); constructed seeded archive provenance",
+                        "continuous_archived": "old actor2 participant steps0-2; new field12 table-conflict joint output; no further changed after step1",
+                        "BASE2": "old maps available3/part2; new actor0 child15; old actor2 causal for restored parent15; child15 not causal for next; external patch provenance",
+                        "CPX": "actor1 exact map participant4/availability5/changed cooccurrence0; actor2 old map participant2 then R0 control alters value; new child10->LOAD->R0->field12 branch; delayed R0 catchup; constructed external patch provenance",
+                        "COM3": "old actors intermittent participant with external seed periodic restoration; not accumulation",
+                        "Ming": "old WRITE36 transient participant; HALT S3 blocks; latent child guard no birth",
+                    },
+                    "status": "joint constraint assembled from finite whole-network evidence; no single recorded trajectory yet establishes all requirements with endogenous provenance and full causal horizon; not necessary/sufficient theorem",
+                },
+                "qualified_scope": [
+                    "PRC-1 is a finite-evidence candidate constraint, not necessary/sufficient theorem or global permanent loss proof",
+                    "support intersection plus legal resources is not sufficient for productive preservation; requires actual reachable consumption, read footprint, competition/atomic Q and causal committed contribution",
+                    "per-map tracks exact actor/address/kind/word/writes; context-sensitive functional equivalence across states not assumed",
+                    "COM3 periodic restoration not accumulation; CPX local quiescence not global termination",
                 ],
             },
             "evidence": evidence,
             "checked_metrics": {
+                "CPX_actor1_exact_availability_steps": sum(1 for x in cpx_actor1 if x["exact_fresh_available"]),
                 "CPX_actor1_exact_participant_steps": sum(1 for x in cpx_actor1 if x["exact_participant"]),
-                "CPX_actor1_changed_output_steps": sum(1 for x in cpx_actor1 if x["changed_output_by_map"]),
+                "CPX_actor1_changed_cooccurrence_steps": sum(1 for x in cpx_actor1 if x["changed_target_value_cooccurrence"]),
                 "CPX_actor2_old_exact_participant_steps": sum(1 for x in cpx_actor2 if x["old_map_exact_participant"]),
-                "CPX_actor2_changed_value2_steps": sum(1 for x in cpx_actor2 if x["changed_value2_participant"]),
-                "BASE2_old_exact_participant_steps": sum(1 for x in base2_track if x["old_participant"]),
-                "BASE2_old_fresh_available_steps": sum(1 for x in base2_track if x["old_fresh_available"]),
-                "continuous_old_participant_steps": sum(1 for x in evidence["continuous_cond"]["tracks"]
-                                                         if x["old_participant"]),
-                "COM3_old_participant_steps_first4_reported": sum(1 for x in com3_track if x["old_participant"]),
-                "CONS1_old_participant_steps": sum(1 for x in cons_track if x["old_participant"]),
+                "CPX_actor2_value2_participant_steps": sum(1 for x in cpx_actor2 if x["value2_participant"]),
+                "CPX_actor2_actual_value2_changed_steps": sum(1 for x in cpx_actor2 if x["actual_changed_to_value2"]),
+                "BASE2_per_map_tracks": base2_track["per_map_tracks"],
+                "BASE2_set_level_any_availability_mask": base2_track["set_level_any_availability_mask"],
+                "BASE2_set_level_any_participation_mask": base2_track["set_level_any_participation_mask"],
+                "CONS1_per_map_tracks": cons_track["per_map_tracks"],
+                "COM3_per_map_tracks": com3_track,
+                "lifecycle_per_map_track_counts": {k: len(evidence[k]["per_map_tracks"])
+                                                   for k in ("fixed8_rule", "continuous_cond", "ming_wide", "ASCII")},
                 "CPX_LOAD_removal_delayed_R0_catchup": cpx_result["checks"][
                     "step1_LOAD_removal_R0_catches_up_stage2_delayed_not_permanent"],
-                "CPX_full_chain_multistage_intervention_needed": cpx_result["checks"][
-                    "full_chain_causal_claim_requires_multistage_product_intervention"],
+                "negative_control_matches_frozen_committed_clearing": neg_ctrl["matches_frozen_committed_semantics"],
+            },
+            "scope_flags": {
+                "finite_evidence_candidate_constraint_not_necessary_sufficient_theorem": True,
+                "support_intersection_and_legal_resources_not_sufficient_for_productive_preservation": True,
+                "zero_direct_changed_cooccurrence_does_not_exclude_future_causal_maintenance": True,
+                "same_value_participation_may_alter_history_or_downstream": True,
+                "actual_contribution_requires_matched_intervention_horizon": True,
+                "aggregate_any_is_set_level_not_individual_persistence_certificate": True,
+                "availability_vs_participation_vs_changed_cooccurrence_vs_causal_contribution_distinguished": True,
+                "no_global_permanent_loss_or_accumulation_claim": True,
             },
             "boundaries": [
-                "structural constraint derived from whole-network existing records; no new coordinate variant/forced reader/loop/birth",
-                "availability vs participation vs changed productive output distinguished; same-value persistence not accumulation",
-                "no universal persistence theorem or common Phi/9b/10 proof; relation-stage only",
-                "92 is research object not fixed design target; no native authorization/budget/frozen change",
+                "finite-trajectory diagnostic from whole-network records; not global semantics/necessary-sufficient theorem",
+                "no new coordinate variant/forced reader/loop/birth; same fmap digest does not guarantee effective footprint/context equivalence",
+                "committed clearing fix verified by legal negative control; old v50 snapshot preserved in git; no native budget/frozen change",
+                "92 is research object not fixed design target; common Phi/9b/10 OPEN",
             ],
         }
 
@@ -10327,7 +10422,7 @@ def main():
     }
 
     result = {
-        "schema": "u1r-uh2-existing-product-enabling-analysis-v50-aud919-924",
+        "schema": "u1r-uh2-existing-product-enabling-analysis-v51-prc1-supplement",
         "zero_machine_transitions": True,
         "sources": {k: {"path": v, "sha256": sha(ROOT / v)} for k, v in FILES.items()},
         "implementation_module_sources": implementation_module_sources,
@@ -10590,13 +10685,19 @@ def main():
         "CPX1_actor1_old_map_exact_preserved_steps0_to3": cpx_result["checks"]["actor1_old_map_exact_functional_key_preserved_participant_steps0_to3"],
         "PRC1_CPX_actor1_participant4_changed0": bool(
             persistent_reusable_result["checked_metrics"]["CPX_actor1_exact_participant_steps"] == 4
-            and persistent_reusable_result["checked_metrics"]["CPX_actor1_changed_output_steps"] == 0),
+            and persistent_reusable_result["checked_metrics"]["CPX_actor1_changed_cooccurrence_steps"] == 0),
         "PRC1_CPX_actor2_control_mutated_after_step1": bool(
             persistent_reusable_result["checked_metrics"]["CPX_actor2_old_exact_participant_steps"] == 2
-            and persistent_reusable_result["checked_metrics"]["CPX_actor2_changed_value2_steps"] == 1),
-        "PRC1_BASE2_old_available3_participant2": bool(
-            persistent_reusable_result["checked_metrics"]["BASE2_old_fresh_available_steps"] == 3
-            and persistent_reusable_result["checked_metrics"]["BASE2_old_exact_participant_steps"] == 2),
+            and persistent_reusable_result["checked_metrics"]["CPX_actor2_actual_value2_changed_steps"] == 1
+            and persistent_reusable_result["checked_metrics"]["CPX_actor2_value2_participant_steps"] == 2),
+        "PRC1_BASE2_per_map_available3_participant2": bool(
+            persistent_reusable_result["checked_metrics"]["BASE2_per_map_tracks"]
+            and all(x["availability_steps"] == 3 and x["participation_steps"] == 2
+                    for x in persistent_reusable_result["checked_metrics"]["BASE2_per_map_tracks"])),
+        "PRC1_negative_control_committed_clearing_matches_frozen": persistent_reusable_result["checked_metrics"]["negative_control_matches_frozen_committed_clearing"],
+        "PRC1_CPX_actor2_value2_participant2_actualchanged1": bool(
+            persistent_reusable_result["checked_metrics"]["CPX_actor2_value2_participant_steps"] == 2
+            and persistent_reusable_result["checked_metrics"]["CPX_actor2_actual_value2_changed_steps"] == 1),
         "CTS1_channels_instruction_word_history_resource_present": bool(
             coupled_target_synthesis_result["channel_presence_counts"]["instruction_word_overlap"] > 0
             and coupled_target_synthesis_result["channel_presence_counts"]["history_delta_clear_coupling"] > 0

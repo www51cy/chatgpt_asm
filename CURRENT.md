@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-26 A · Q-GAP13-5 AUD-955—960 历史窗口消融/延迟释放/支持三条件（零转移）。** [裁决](decisions/A_UH2_AUD955_960_HISTORY_WINDOW_SUPPORT_TRIPLE.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/JCE1_V55_HISTORY_WINDOW_CAUSAL_AUDIT.md) · [产品使能v56](science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json) · [MAP v0.6草稿](PROJECT_MAP.md)。接受955-960；纠正集合泛化：后续区间逐map旧贡献零仅逐map非集合(CONS1双抑制history-only例外)。H-only消融fixed8两方向：唯一H-X(0,9)/(0,12)以X覆盖Q合法→X/derived maps同release、delta空、target derived非eligible/participating、stage3仍2rows/2history差异(目标与(0,15)0 vs baseline)；release/sham追平。延迟释放stage0&1抑制delta 2,1,0,0→stage2释放仍2×2差异；stage1-only负控5态全等。actual get拆current-diff vs history-only同值CPX 121a/b090；recovery仅once。支持生产/消费/保持三条件有限蕴含+vectors非全局定理；recurrent仍全负。零转移；无原生/新预算/冻结改/MAP不例行修订；GAP13/U10/Φ OPEN，9b/10未通过。
+
+
 **2026-12-26 A · Q-GAP13-5 AUD-949—954 首次缺失释放恢复/get审计（零转移）。** [裁决](decisions/A_UH2_AUD949_954_RELEASE_RECOVERY_GET_AUDIT.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/JCE1_V54_RELEASE_RECOVERY_CAUSAL_AUDIT.md) · [产品使能v55](science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json) · [MAP v0.6草稿](PROJECT_MAP.md)。接受949-954；纠正歧义：stage1起全old抑制rows/history相等只fixed8/cont/BASE2/CPX，CONS1为例外H(0,10)history-only。首次缺失释放：fixed8单缺失actor1/2互补写(0,9)/(0,12)后stage1/2参与stage3追平(补偿非再产)；fixed8双old仅stage0缺失后stage1-3可派生但Eff∩delta空无参与，材料(0,9)(0,12)(0,15)+3hist差异保持；continuous/BASE2单缺失后无再参与，终点2/2与2/3差异；CPX未追平(0,10)；CONS all-old仅stage0失配释放全等。derive(audit)分actual get vs old_only；CPX新键9cc4/b090含old_only(2,4)自动追加；4/9 new actual键stage0已派生→new只是集合差非形成证明。强生产性门槛记录current recurrent仍全负。零转移；无原生/新预算/冻结改/MAP不例行修订；GAP13/U10/Φ OPEN，9b/10未通过。
 
 

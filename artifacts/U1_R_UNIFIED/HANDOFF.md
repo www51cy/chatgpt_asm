@@ -997,3 +997,7 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-26 A · Q-GAP13-5 AUD-949—954 首次缺失释放恢复/get审计（零转移）
 
 [裁决](../../decisions/A_UH2_AUD949_954_RELEASE_RECOVERY_GET_AUDIT.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/JCE1_V54_RELEASE_RECOVERY_CAUSAL_AUDIT.md)、[产品使能v55](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受949-954；纠正stage1全old equal范围排除CONS1；fixed8单缺失补偿追平/双缺失失败；continuous/BASE2不恢复；actual get vs old_only；4/9 new stage0派生；recurrent仍负；无原生/新预算/冻结改/MAP不例行修订；GAP13/U10/Φ OPEN，9b/10未通过。
+
+## 2026-12-26 A · Q-GAP13-5 AUD-955—960 历史窗口/支持三条件（零转移）
+
+[裁决](../../decisions/A_UH2_AUD955_960_HISTORY_WINDOW_SUPPORT_TRIPLE.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/JCE1_V55_HISTORY_WINDOW_CAUSAL_AUDIT.md)、[产品使能v56](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受955-960；集合泛化纠正；H-only消融fixed8两向/延迟释放2×2/stage1 neg全等；actual get current vs history-only；三条件组合有限非定理；无原生/新预算/冻结改/MAP不例行修订；GAP13/U10/Φ OPEN，9b/10未通过。

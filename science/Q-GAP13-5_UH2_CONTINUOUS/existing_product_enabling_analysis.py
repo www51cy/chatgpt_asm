@@ -10667,18 +10667,55 @@ def main():
                         all_keys.append(k)
             new_keys = sorted(k for k in all_keys if k not in set(old_keys))
 
-            def run_suppress(target_keys, start_stage=0, once=False):
+            def run_suppress(target_keys, start_stage=0, once=False,
+                             suppress_stage_set=None, h_edit_at_stage=None, h_edit_mode=None):
                 tset = set(target_keys)
                 X, H = sd["X"], sd["H"]
                 stages = []
                 suppressed = []
                 hit_done = False
+                h_edit_info = None
                 for si in range(HORIZON):
+                    if h_edit_at_stage == si:
+                        pre_diff = [[j, k, int(H[j][k]), int(X[j][k])]
+                                    for j in range(C) for k in range(len(H[j]))
+                                    if int(H[j][k]) != int(X[j][k])]
+                        H_edited = [list(map(int, r)) for r in H]
+                        if h_edit_mode == "ablate_unique_history_diff":
+                            for j, k, hv, xv in pre_diff:
+                                H_edited[j][k] = xv
+                            sham_coord = None
+                        else:
+                            diffset = {(j, k) for j, k, _, _ in pre_diff}
+                            cand = next(((j, k) for j in range(C) for k in range(BORN)
+                                         if (j, k) not in diffset and int(H[j][k]) == int(X[j][k])), None)
+                            sham_coord = list(cand) if cand else None
+                            if cand:
+                                H_edited[cand[0]][cand[1]] = int(X[cand[0]][cand[1]])
+                        H_t = tuple(tuple(r) for r in H_edited)
+                        post_diff = [[j, k, int(H_t[j][k]), int(X[j][k])]
+                                     for j in range(C) for k in range(len(H_t[j]))
+                                     if int(H_t[j][k]) != int(X[j][k])]
+                        h_edit_info = {
+                            "edit_stage": si, "mode": h_edit_mode,
+                            "pre_edit_H_to_X_diff_coords": [[j, k, hv, xv] for j, k, hv, xv in pre_diff],
+                            "post_edit_H_to_X_diff_coords": [[j, k, hv, xv] for j, k, hv, xv in post_diff],
+                            "H_edit_q_legal": bool(st.legal(H_t, sd["tick"] + si)),
+                            "X_unchanged": True,
+                            "sham_overwrite_coord": sham_coord,
+                        }
+                        H = H_t
                     m = relation_stage_model(X, H, sd["tick"] + si, sd["token"], sd["profile"],
                                              "jce_%s_sup_%d" % (sd["name"], si))
                     elig = list(m.get("_eligible_relations", []))
-                    has_hit = (si >= start_stage and any(fmap_key_rel(r) in tset for r in elig)
-                               and (not once or not hit_done))
+                    eligible_target_here = sorted({fmap_key_rel(r) for r in elig
+                                                   if fmap_key_rel(r) in tset})
+                    delta_here = m["delta_keys"]
+                    if suppress_stage_set is not None:
+                        has_hit = (si in suppress_stage_set and bool(eligible_target_here))
+                    else:
+                        has_hit = (si >= start_stage and bool(eligible_target_here)
+                                   and (not once or not hit_done))
                     derived_here = sorted({fmap_key_rel(r) for r in m["derived_relations"]
                                            if fmap_key_rel(r) in tset})
                     if has_hit:
@@ -10707,8 +10744,14 @@ def main():
                     consumer_declared = []
                     consumer_window = []
                     consumer_actual_get = []
+                    consumer_actual_current = []
+                    consumer_actual_hist_only = []
                     consumer_auto_old = []
+                    consumer_auto_current = []
+                    consumer_auto_hist_only = []
                     consumer_rel_sample = []
+                    row_diff_set = {tuple(x) for x in row_diff}
+                    hist_diff_set = {tuple(x) for x in hist_diff}
                     if diff_coords and si + 1 < HORIZON:
                         nxtm = base[si + 1]["m"]
                         nhX = nxtm["_X"]
@@ -10728,37 +10771,64 @@ def main():
                                 w_ov = sorted((eset - declared) & diff_coords)
                                 g_ov = sorted(got & diff_coords)
                                 o_ov = sorted(old_only & diff_coords)
+                                g_cur = sorted(got & row_diff_set)
+                                g_hist = sorted((got & hist_diff_set) - row_diff_set)
+                                o_cur = sorted(old_only & row_diff_set)
+                                o_hist = sorted((old_only & hist_diff_set) - row_diff_set)
                                 if d_ov:
                                     consumer_declared.extend(d_ov)
                                 if w_ov:
                                     consumer_window.extend(w_ov)
                                 if g_ov:
                                     consumer_actual_get.extend(g_ov)
+                                if g_cur:
+                                    consumer_actual_current.extend(g_cur)
+                                if g_hist:
+                                    consumer_actual_hist_only.extend(g_hist)
                                 if o_ov:
                                     consumer_auto_old.extend(o_ov)
+                                if o_cur:
+                                    consumer_auto_current.extend(o_cur)
+                                if o_hist:
+                                    consumer_auto_hist_only.extend(o_hist)
                                 if len(consumer_rel_sample) < 4:
                                     consumer_rel_sample.append({
                                         "actor": int(rr["actor"]), "address": int(rr["address"]),
                                         "declared_overlap": [list(x) for x in d_ov],
                                         "window_or_epoch_overlap": [list(x) for x in w_ov],
                                         "actual_get_consumed_overlap": [list(x) for x in g_ov],
+                                        "actual_get_current_value_diff": [list(x) for x in g_cur],
+                                        "actual_get_history_only_same_current": [list(x) for x in g_hist],
                                         "old_only_overlap": [list(x) for x in o_ov],
+                                        "old_only_current_value_diff": [list(x) for x in o_cur],
+                                        "old_only_history_only_same_current": [list(x) for x in o_hist],
                                     })
                     stages.append({
                         "stage": si, "status": status, "requested_cost": req,
                         "suppressed_here": has_hit, "changed_material": changed,
                         "rows_diff_count": len(row_diff), "history_diff_count": len(hist_diff),
                         "rows_diff_coords": row_diff[:12], "history_diff_coords": hist_diff[:12],
+                        "rows_diff_values": [[j, k, int(cur_rows[j][k]), int(brows[j][k])]
+                                             for j, k in row_diff[:12]],
+                        "history_diff_values": [[j, k, int(cur_hist[j][k]), int(bhist[j][k])]
+                                                for j, k in hist_diff[:12]],
                         "complete_rows_equal": not row_diff, "complete_history_equal": not hist_diff,
                         "history_0_10": int(cur_hist[0][10]),
                         "baseline_history_0_10": int(bhist[0][10]),
                         "target_exact_derived_keys": derived_here,
+                        "target_eligible_keys": eligible_target_here,
                         "target_participating_keys": part_here,
+                        "delta_keys_count": len(delta_here),
+                        "derived_map_keys_digest": digest_obj(sorted(fmap_key_rel(r) for r in m["derived_relations"])),
                         "consumer_eff_overlap": consumer_any,
                         "consumer_declared_read_overlap_coords": [list(x) for x in sorted(set(consumer_declared))[:12]],
                         "consumer_window_epoch_overlap_coords": [list(x) for x in sorted(set(consumer_window))[:12]],
                         "consumer_actual_get_consumed_overlap_coords": [list(x) for x in sorted(set(consumer_actual_get))[:12]],
+                        "consumer_actual_get_current_value_diff_coords": [list(x) for x in sorted(set(consumer_actual_current))[:12]],
+                        "consumer_actual_get_history_only_overlap_coords": [list(x) for x in sorted(set(consumer_actual_hist_only))[:12]],
                         "consumer_old_only_overlap_coords": [list(x) for x in sorted(set(consumer_auto_old))[:12]],
+                        "consumer_old_only_current_value_diff_coords": [list(x) for x in sorted(set(consumer_auto_current))[:12]],
+                        "consumer_old_only_history_only_overlap_coords": [list(x) for x in sorted(set(consumer_auto_hist_only))[:12]],
                         "consumer_relation_sample": consumer_rel_sample,
                     })
                     X, H = cur_rows, cur_hist
@@ -10780,14 +10850,21 @@ def main():
                     "consumer_eff_overlap_observed": any(s["consumer_eff_overlap"] for s in stages),
                     "consumer_declared_read_overlap_observed": any(s["consumer_declared_read_overlap_coords"] for s in stages),
                     "consumer_actual_get_consumed_overlap_observed": any(s["consumer_actual_get_consumed_overlap_coords"] for s in stages),
+                    "consumer_actual_get_current_value_diff_observed": any(s["consumer_actual_get_current_value_diff_coords"] for s in stages),
+                    "consumer_actual_get_history_only_overlap_observed": any(
+                        s["consumer_actual_get_history_only_overlap_coords"] for s in stages),
+                    "consumer_actual_get_history_only_overlap_only_observed": bool(
+                        any(s["consumer_actual_get_history_only_overlap_coords"] for s in stages)
+                        and not any(s["consumer_actual_get_current_value_diff_coords"] for s in stages)),
                     "consumer_old_only_overlap_observed": any(s["consumer_old_only_overlap_coords"] for s in stages),
+                    "history_edit_info": h_edit_info,
                     "consumer_window_epoch_overlap_only": bool(
                         any(s["consumer_eff_overlap"] for s in stages)
                         and not any(s["consumer_declared_read_overlap_coords"] for s in stages)),
-                    "recovery_stage_after_release": next(
+                    "recovery_stage_after_release": (next(
                         (ii for ii in range((min(suppressed) + 1) if suppressed else 0, HORIZON)
                          if all(stages[j]["complete_rows_equal"] and stages[j]["complete_history_equal"]
-                                for j in range(ii, HORIZON))), None),
+                                for j in range(ii, HORIZON))), None) if once else None),
                     "all_stages_commit_q_legal_within_GRANT": all(
                         s["status"] == "COMMIT" and s["requested_cost"] <= GRANT for s in stages),
                 }
@@ -10894,6 +10971,75 @@ def main():
                 "final_complete_equal_baseline": all_old_once["final_complete_rows_history_equal_baseline"],
                 "all_stages_commit_q_legal_within_GRANT": all_old_once["all_stages_commit_q_legal_within_GRANT"],
             }
+            delayed_release = {}
+            negative_stage1 = {}
+            history_ablation = {}
+            for k in old_keys:
+                rr_del = run_suppress([k], 0, suppress_stage_set={0, 1})
+                rr_neg = run_suppress([k], 0, suppress_stage_set={1})
+                rr_rel = run_suppress([k], 0, once=True)
+                rr_abl = run_suppress([k], 0, once=True, h_edit_at_stage=1,
+                                      h_edit_mode="ablate_unique_history_diff")
+                rr_sham = run_suppress([k], 0, once=True, h_edit_at_stage=1,
+                                       h_edit_mode="sham_equal_overwrite")
+                def endpoint_summary(rr):
+                    last = rr["stage_records"][-1]
+                    return {
+                        "suppressed_stages": rr["suppressed_stages"],
+                        "target_derived_stages": [s["stage"] for s in rr["stage_records"]
+                                                  if k in s["target_exact_derived_keys"]],
+                        "target_eligible_stages": [s["stage"] for s in rr["stage_records"]
+                                                   if k in s["target_eligible_keys"]],
+                        "target_participating_stages": [s["stage"] for s in rr["stage_records"]
+                                                        if k in s["target_participating_keys"]],
+                        "final_rows_diff_count": last["rows_diff_count"],
+                        "final_history_diff_count": last["history_diff_count"],
+                        "final_rows_diff_values": last["rows_diff_values"],
+                        "final_history_diff_values": last["history_diff_values"],
+                        "final_complete_equal_baseline": rr["final_complete_rows_history_equal_baseline"],
+                    }
+                delayed_release[k] = endpoint_summary(rr_del) | {
+                    "delta_keys_count_by_stage": [[s["stage"], s["delta_keys_count"]]
+                                                  for s in rr_del["stage_records"]],
+                }
+                negative_stage1[k] = endpoint_summary(rr_neg) | {
+                    "all_stages_complete_equal_baseline": all(
+                        s["complete_rows_equal"] and s["complete_history_equal"]
+                        for s in rr_neg["stage_records"]),
+                }
+                abl_last = rr_abl["stage_records"][-1]
+                sham_last = rr_sham["stage_records"][-1]
+                rel_last = rr_rel["stage_records"][-1]
+                abl_info = rr_abl["history_edit_info"]
+                sham_info = rr_sham["history_edit_info"]
+                history_ablation[k] = {
+                    "ablation_edit": abl_info,
+                    "sham_edit": sham_info,
+                    "release_control_stage3_complete_equal_baseline": bool(
+                        rel_last["complete_rows_equal"] and rel_last["complete_history_equal"]),
+                    "sham_control_stage3_complete_equal_baseline": bool(
+                        sham_last["complete_rows_equal"] and sham_last["complete_history_equal"]),
+                    "ablation_stage3_complete_equal_baseline": bool(
+                        abl_last["complete_rows_equal"] and abl_last["complete_history_equal"]),
+                    "ablation_stage1_target_derived": bool(
+                        k in rr_abl["stage_records"][1]["target_exact_derived_keys"]),
+                    "ablation_stage1_target_eligible": bool(
+                        k in rr_abl["stage_records"][1]["target_eligible_keys"]),
+                    "ablation_stage1_target_participating": bool(
+                        k in rr_abl["stage_records"][1]["target_participating_keys"]),
+                    "ablation_stage1_delta_keys_count": rr_abl["stage_records"][1]["delta_keys_count"],
+                    "ablation_stage1_derived_digest_matches_release_control": bool(
+                        rr_abl["stage_records"][1]["derived_map_keys_digest"]
+                        == rr_rel["stage_records"][1]["derived_map_keys_digest"]),
+                    "sham_stage1_derived_digest_matches_release_control": bool(
+                        rr_sham["stage_records"][1]["derived_map_keys_digest"]
+                        == rr_rel["stage_records"][1]["derived_map_keys_digest"]),
+                    "ablation_stage1_vs_release_stage1_rows_history_diff_counts": [
+                        rr_abl["stage_records"][1]["rows_diff_count"], rr_abl["stage_records"][1]["history_diff_count"]],
+                    "ablation_endpoint": endpoint_summary(rr_abl),
+                    "sham_endpoint": endpoint_summary(rr_sham),
+                    "release_endpoint": endpoint_summary(rr_rel),
+                }
             new_first_derived = {}
             for k in new_keys:
                 stages_derived = [si for si in range(HORIZON)
@@ -10903,6 +11049,9 @@ def main():
                 "state": sd["name"], "archived_old": sd["archived_old"],
                 "old_key_count": len(old_keys), "new_key_count": len(new_keys),
                 "first_dropout_then_release_old_map": one_shot_individual,
+                "delayed_release_suppress_stage0_and1": delayed_release,
+                "negative_control_suppress_stage1_only": negative_stage1,
+                "history_window_ablation": history_ablation,
                 "all_old_maps_stage0_dropout_then_release": all_old_once_summary,
                 "new_key_first_baseline_derived_stage": new_first_derived,
                 "new_actual_keys_derived_at_stage0": sorted(
@@ -11001,6 +11150,47 @@ def main():
                     "CONS1_all_old_stage0_once_release": "returns completely equal baseline; sustained pair suppression remains the history-only H(0,10) counterexample",
                     "baseline_recurrent_productive_effect": "subsequent-interval old contribution keys empty in all 5 trajectories; no recurrent productive certificate",
                 },
+                "history_window_ablation_by_state_key": {
+                    r["state"]: {
+                        k: {
+                            "pre_edit_H_to_X_diff_coords": v["ablation_edit"]["pre_edit_H_to_X_diff_coords"],
+                            "post_edit_H_to_X_diff_empty": v["ablation_edit"]["post_edit_H_to_X_diff_coords"] == [],
+                            "H_edit_q_legal": v["ablation_edit"]["H_edit_q_legal"],
+                            "stage1_target_derived": v["ablation_stage1_target_derived"],
+                            "stage1_target_eligible": v["ablation_stage1_target_eligible"],
+                            "stage1_target_participating": v["ablation_stage1_target_participating"],
+                            "stage1_delta_count": v["ablation_stage1_delta_keys_count"],
+                            "stage1_derived_digest_matches_release": v["ablation_stage1_derived_digest_matches_release_control"],
+                            "release_stage3_equal": v["release_control_stage3_complete_equal_baseline"],
+                            "sham_stage3_equal": v["sham_control_stage3_complete_equal_baseline"],
+                            "ablation_stage3_equal": v["ablation_stage3_complete_equal_baseline"],
+                            "ablation_endpoint_rows_history_diff_counts": [
+                                v["ablation_endpoint"]["final_rows_diff_count"],
+                                v["ablation_endpoint"]["final_history_diff_count"]],
+                            "ablation_endpoint_diff_values": v["ablation_endpoint"]["final_rows_diff_values"],
+                        } for k, v in r["history_window_ablation"].items()}
+                    for r in results},
+                "delayed_release_stage0_and1_by_state_key": {
+                    r["state"]: {k: {
+                        "final_rows_history_diff_counts": [v["final_rows_diff_count"], v["final_history_diff_count"]],
+                        "final_diff_values": v["final_rows_diff_values"],
+                        "delta_count_by_stage": v["delta_keys_count_by_stage"],
+                        "target_eligible_stages": v["target_eligible_stages"],
+                        "target_participating_stages": v["target_participating_stages"],
+                        "final_complete_equal": v["final_complete_equal_baseline"],
+                    } for k, v in r["delayed_release_suppress_stage0_and1"].items()}
+                    for r in results},
+                "negative_control_suppress_stage1_only_all_equal_states": [
+                    r["state"] for r in results
+                    if all(v["all_stages_complete_equal_baseline"]
+                           for v in r["negative_control_suppress_stage1_only"].values())],
+                "actual_get_history_only_states_keys": {
+                    r["state"]: {
+                        "old": sorted(k for k, v in r["old_key_results"].items()
+                                      if v["consumer_actual_get_history_only_overlap_observed"]),
+                        "new": sorted(k for k, v in r["new_key_results"].items()
+                                      if v["consumer_actual_get_history_only_overlap_observed"]),
+                    } for r in results},
             },
             "scope_qualification": {
                 "joint_positive_is_initial_contribution_availability_consumer_eff_overlap_not_productive_renewal": True,
@@ -11011,6 +11201,10 @@ def main():
                 "first_absent_then_release_recovery_is_compensatory_not_steady_recurrent_production": True,
                 "joint_old_stage0_absence_can_fail_even_when_each_single_absence_recovers": True,
                 "actual_get_audit_distinguishes_consumed_vs_old_only_but_not_output_causal_effect": True,
+                "actual_get_current_value_diff_distinguished_from_history_only_same_current_value_overlap": True,
+                "history_only_ablation_X_unchanged_derived_maps_unchanged_Q_legal_is_mathematical_counterfactual_not_native_history": True,
+                "recovery_stage_after_release_only_defined_for_once_release_not_sustained_suppression": True,
+                "support_three_condition_composition_is_finite_implication_not_global_theorem": True,
                 "new_key_is_participating_map_set_difference_not_new_formation_identity_proof": True,
                 "strong_recurrent_productive_certificate_requires": [
                     "subsequent independent interval complete future-effective output difference",
@@ -11020,7 +11214,33 @@ def main():
                 ],
                 "current_boolean_true_would_not_be_sufficient_production_certificate": True,
             },
-            "conclusion": "Separates initial old causal contribution from subsequent-interval recurrent productive contribution; complete future-effective state, declared-vs-window consumer decomposition and minimal set-level suppression show JCE initial positives do not establish productive renewal; CONS1 pair reveals history-only joint effect missed by per-map endpoints; no global impossibility/endogenous formation/accumulation proof and no new constructed variants.",
+            "support_production_consumption_retention_composition": {
+                "definitions": {
+                    "delta_t": "{(slot,field): H_t != X_t} at stage t",
+                    "derived_availability": "O in D(X_t) exact functional map derived (independent of H)",
+                    "effective_support_production": "Eff(O) intersects delta_t nonempty (target four-cell window/declared reads/epoch support, not direct product value get)",
+                    "support_consumption": "O participates (eligible + Q + credit), with distinction between actual get current-value consumption, history-window support overlap, old_only auto target read, and realized material output",
+                    "retention_renewal": "at later t', Eff(O) intersects delta_t' from renewed/retained history or unchanged material; support can dissipate if no participant produces delta intersecting Eff",
+                },
+                "finite_implications": [
+                    "derived availability alone does not imply participation or changed material output",
+                    "participation requires effective support plus Q/credit; actual get of current product is neither necessary nor sufficient for history-window activation",
+                    "history-only difference with no current-row change and no later actual consumption/output is not productive output",
+                    "subsequent independent output requires a support-production/retention step at a later stage; a single dropout can be compensated by another map, but missing first and compensation stages can let delta empty and prevent later output despite derivability",
+                    "history H-only ablation with identical X and derived maps blocks participation by making delta empty, showing history support necessity in fixed8 tested window; not global uniqueness or general implication",
+                ],
+                "observed_vectors": {
+                    "fixed8_single_dropout_compensatory_recovery": "other map writes target window field during first absence; target joins next stage; downstream field15 delayed; stage3 equal; not recurrent steady production",
+                    "fixed8_joint_stage0_dropout": "both maps derivable stages1-3 but no Eff∩delta/participation; material and history diffs persist",
+                    "fixed8_delayed_release_missed_window": "suppress stages0&1 then release: delta stage2 empty; target not eligible/participating; 2 rows/2 history diffs remain",
+                    "fixed8_history_only_ablation": "H overwrite to X at stage1 empties delta, derived maps identical, target ineligible; endpoint 2x2 diff; sham/release equal baseline",
+                    "continuous_BASE2_single_dropout": "derivable later but support not consumed/participating; endpoint diffs persist",
+                    "CPX_initial_only": "old actor2 initial support effect only, subsequent interval zero; actor1 redundant; no recurrent productive renewal",
+                    "CONS1_sustained_pair": "individual no effect; joint suppression history-only H(0,10) diff, rows equal, no output/declared consumption",
+                },
+                "scope": "finite relation-stage composition conditions and observed vectors; not universal necessity/sufficiency theorem; no new machine law/formation mechanism",
+            },
+            "conclusion": "Separates initial old causal contribution from subsequent-interval recurrent productive contribution; complete future-effective state, declared-vs-window consumer decomposition and minimal set-level suppression show JCE initial positives do not establish productive renewal; history-window H-only ablation and delayed release show finite dependence on effective history support rather than direct get or steady renewable organization; CONS1 pair reveals history-only joint effect missed by per-map endpoints; no global impossibility/endogenous formation/accumulation proof and no new constructed variants.",
             "boundaries": [
                 "pure relation-stage constructed/archived seeds; no native step/physical/budget replay",
                 "complete state rows+history through horizon4; subsequent interval start1; no global horizon or long-term maintenance exclusion",
@@ -11057,7 +11277,7 @@ def main():
     }
 
     result = {
-        "schema": "u1r-uh2-existing-product-enabling-analysis-v55-aud949-954",
+        "schema": "u1r-uh2-existing-product-enabling-analysis-v56-aud955-960",
         "zero_machine_transitions": True,
         "sources": {k: {"path": v, "sha256": sha(ROOT / v)} for k, v in FILES.items()},
         "implementation_module_sources": implementation_module_sources,
@@ -11344,6 +11564,22 @@ def main():
             v == 3 for v in causal_endpoint_result["summary"]["single_first_dropout_recovery_states_by_key"]["fixed8_archived_call0"].values()),
         "JCE1_new_actual_stage0_derived_count": sum(
             len(v) for v in causal_endpoint_result["summary"]["new_actual_keys_derived_at_stage0_by_state"].values()),
+        "JCE1_history_ablation_fixed8_both_directions": all(
+            v["post_edit_H_to_X_diff_empty"] and v["H_edit_q_legal"]
+            and v["stage1_target_derived"] and not v["stage1_target_eligible"]
+            and v["stage1_delta_count"] == 0 and v["stage1_derived_digest_matches_release"]
+            and v["release_stage3_equal"] and v["sham_stage3_equal"]
+            and not v["ablation_stage3_equal"]
+            and v["ablation_endpoint_rows_history_diff_counts"] == [2, 2]
+            for v in causal_endpoint_result["summary"]["history_window_ablation_by_state_key"]["fixed8_archived_call0"].values()),
+        "JCE1_delayed_release_fixed8_both_directions_2x2": all(
+            v["final_rows_history_diff_counts"] == [2, 2]
+            and v["delta_count_by_stage"][2][1] == 0 and not v["final_complete_equal"]
+            for v in causal_endpoint_result["summary"]["delayed_release_stage0_and1_by_state_key"]["fixed8_archived_call0"].values()),
+        "JCE1_negative_stage1_all_equal_count": len(causal_endpoint_result["summary"]["negative_control_suppress_stage1_only_all_equal_states"]),
+        "JCE1_CPX_actual_get_history_only_observed": bool(
+            causal_endpoint_result["summary"]["actual_get_history_only_states_keys"]["CPX_constructed"]["old"]
+            or causal_endpoint_result["summary"]["actual_get_history_only_states_keys"]["CPX_constructed"]["new"]),
         "CTS1_channels_instruction_word_history_resource_present": bool(
             coupled_target_synthesis_result["channel_presence_counts"]["instruction_word_overlap"] > 0
             and coupled_target_synthesis_result["channel_presence_counts"]["history_delta_clear_coupling"] > 0

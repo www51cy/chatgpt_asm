@@ -941,3 +941,7 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-26 A · Q-GAP13-5 AUD-865—870 history反例/PDC-1（零转移）
 
 [裁决](../../decisions/A_UH2_AUD865_870_HISTORY_ACTIVATION_PDC_CONDITION.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/JPF1_JOINT_FORMATION_AUDIT.md)、[产品使能v41](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受865-870；D861撤回；PDC1 history激活反例、joint table/writer非必要、fixed/continuous/Ming/BASE2 productive，CONS1 history激活无changed，BASE1 disproof；JPF scope纠正；无原生/新预算/冻结改/MAP不例行修订；GAP13/U10/Φ OPEN，9b/10未通过。
+
+## 2026-12-26 A · Q-GAP13-5 AUD-871—876 BASE2因果保留（零转移）
+
+[裁决](../../decisions/A_UH2_AUD871_876_BASIC_CAUSAL_RETENTION_CONSTRUCTION.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/PDC1_DEVELOPMENT_AUDIT.md)、[产品使能v42](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受871-876；raw table zero-match；JPF/PDC修正；BASE2 old maps retained step0/1，old actor2 removal lost next field15 changed+old participants causal；new removal only current child15；strict new→further tested obstruction非普遍；无PDC2/原生/新预算/冻结改/MAP不例行修订；GAP13/U10/Φ OPEN，9b/10未通过。

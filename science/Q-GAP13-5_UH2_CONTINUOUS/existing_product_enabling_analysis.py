@@ -8423,7 +8423,7 @@ def main():
                     if map_key(r) in new_keys:
                         realized_new.append(item)
             preserved = bool(preserved_keys)
-            productive_new = bool(realized_new)
+            productive_changed = bool(changed)
             return {
                 "prev_participant_map_count": len(prev_maps),
                 "next_participant_map_count": len(next_maps),
@@ -8433,10 +8433,13 @@ def main():
                 "realized_writers": realized_any,
                 "new_map_realized_changed_material": realized_new,
                 "preserved_old_function_participating": preserved,
-                "new_productive_formation": productive_new,
-                "joint_preservation_productive_formation": bool(preserved and productive_new),
+                "new_productive_formation": productive_changed,
+                "matching_new_writer_present": bool(realized_new),
+                "joint_preservation_productive_formation": bool(preserved and productive_changed),
+                "narrow_coexistence_predicate_independent_of_writer_match": True,
                 "same_value_only_preserved_participation": bool(preserved and not changed),
                 "further_changed_development": bool(changed and realized_any),
+                "further_changed_development_note": "descriptive changed+matching writer only, not causal/narrow coexistence predicate",
                 "joint_attribution_ambiguous": any(x["all_target_writer_count"] > 1 for x in realized_any),
             }
 
@@ -8480,7 +8483,7 @@ def main():
                 },
                 "joint_condition": "Joint preservation + productive formation holds at a step iff old fresh map remains preserved and participates while a distinct new-map relation satisfies realized changed material output with legal current Eff/composition/credit/Q; old participation may be same-value or changed, and old need not be uninterrupted across other steps.",
                 "further_development_condition_corrected": "Rejects universal necessity of changed target/word/control/map/Eff: history/delta alone can activate an unchanged fresh map whose target pre-value differs from its written value, producing changed output (abstract fixed-X target0, W target1, read k: H(k)!=X(k) eligible vs H(k)=X(k) ineligible). Changed output is also not necessary for all effective development (enabling/retention). The classification's further_changed_development field is descriptive realized changed output + matching writer for focal rows, not a causal test or universal necessity.",
-                "proof_sketch": "Composition/table/types determine realized outputs; fresh derive/Feasibility determine participation. Changing a delta key inside old Eff without changing old write output or fresh prerequisites leaves old participation same-value and clears history. Further changed output requires a changed prerequisite/target value or fresh relation/map; writer match plus realized value is necessary at that later step. Table joint attribution can make single-writer causal claims impossible.",
+                "proof_sketch_corrected": "Narrow coexistence is simply nonempty adjacent preserved participant-map intersection AND nonempty committed changed material set; it is independent of writer match and not causal development. Composition/table may realize output different from all writers (table_history_trigger raw counterexample). History/delta alone can activate unchanged map and produce changed output when pre-target differs from write value (D868 abstract case). Further development is not proved necessary to change target/word/control/map/Eff.",
             },
             "classifications": classifications,
             "whole_network_summary": {
@@ -8552,8 +8555,9 @@ def main():
                 "step0_participants": len(p0), "step1_participants": len(p1),
                 "old_preserved_count": len(preserved),
                 "changed_material": changed,
-                "realized_matching_writers": realized,
-                "productive_development_with_old_available": bool(preserved and realized),
+                "matching_writers": realized,
+                "productive_coexistence_with_old_available_narrow": bool(preserved and changed),
+                "writer_match_not_used_for_coexistence": True,
             }
 
         fx = life_eval("S_uh2_rule_chain")
@@ -8572,10 +8576,39 @@ def main():
         b2_p1 = {r["functional_map_key"] for r in b2["stages"]["step1"]["derived_relations"]
                  if r["actual_participant"]}
         b2_changed = b2["stages"]["step1"]["changed_writes"]
+        # Raw fixed8 table_history_trigger candidate0 zero-matching-writer counterexample (AUD873)
+        th_call = as_list(fixed["events"]["S_uh2_table_history_trigger"]["candidate"])[0]
+        th_pre = th_call["pre_rel"]
+        th_changed = th_call.get("relation_changes", [])
+        th_participants = th_call.get("committed_participating", [])
+        th_table = th_call.get("composed_conflicts_committed", [])
+        th_changed_field10 = next((x for x in th_changed if list(map(int, x[0])) == [0, 10]), None)
+        th_matching = []
+        if th_changed_field10 is not None:
+            target = tuple(map(int, th_changed_field10[0])); val = int(th_changed_field10[2])
+            for r in th_participants:
+                for w in as_list(r.get("writes")):
+                    if tuple(map(int, w[0])) == target and int(w[1]) == val:
+                        th_matching.append([int(r["actor"]), int(r["address"])])
+        raw_table_eval = {
+            "event": "fixed8 S_uh2_table_history_trigger candidate0",
+            "field": [0, 10],
+            "pre_value": int(th_pre[0][10]),
+            "changed_value": int(th_changed_field10[2]) if th_changed_field10 else None,
+            "table_entries": th_table,
+            "commit_participant_offers": [
+                {"actor": int(r["actor"]), "address": int(r["address"]),
+                 "offers": [[list(map(int, w[0])), int(w[1])] for w in as_list(r.get("writes"))]}
+                for r in th_participants],
+            "matching_writers_for_realized_value": th_matching,
+            "zero_matching_writers_actual_changed_output": len(th_matching) == 0,
+            "raw_scene_preservation_not_claimed": True,
+        }
         eval_table = {
-            "fixed8_rule_step0_to_step1": fx,
-            "continuous_cond_step0_to_step1": co,
-            "ming_step0_to_step1_transient": mi,
+            "fixed8_table_history_trigger_raw_zero_match_counterexample": raw_table_eval,
+            "fixed8_rule_step0_to_step1_narrow_coexistence": fx,
+            "continuous_cond_step0_to_step1_narrow_coexistence": co,
+            "ming_step0_to_step1_transient_narrow_coexistence": mi,
             "ASCII_step0_to_step1": ascii_e,
             "absent_control": absent_e,
             "CONS1_step0_to_step1": {
@@ -8583,22 +8616,22 @@ def main():
                 "history_activation_product_key_cleared": [0, 10] in cons["stages"]["step1"]["cleared_keys"],
                 "changed_material": [w for w in cons["stages"]["step1"]["changed_writes"]
                                      if M <= int(w["field"][1]) < BORN],
-                "productive_development_with_old_available": False,
+                "productive_coexistence_with_old_available_narrow": False,
+                "computed_changed_material_count": 0,
                 "why_no_productive": "history delta field10 activates/clears old maps but old writes remain same-value (pre9=0/out0, pre12=1/out1)",
             },
             "BASE2_step0_to_step1": {
                 "old_preserved_count": len(b2_p0 & b2_p1),
                 "changed_material_step1": [w for w in b2_changed if M <= int(w["field"][1]) < BORN],
                 "realized_actor0_field15": True,
-                "productive_development_with_old_available": bool(b2_p0 & b2_p1 and any(
+                "productive_coexistence_with_old_available_narrow": bool(b2_p0 & b2_p1 and any(
                     M <= int(w["field"][1]) < BORN for w in b2_changed)),
                 "new_child15_product_not_causal_for_parent15": True,
                 "restored_word0201_not_new_functional_class": True,
             },
-            "BASE1_reported": {
-                "old_exact_maps_preserved": False,
-                "productive_development_with_old_available": False,
-                "why": "shared P0 redirects old target child10/parent10; no exact old map preservation in reported states",
+            "BASE1_reported_not_classified_here": {
+                "classified": False,
+                "why": "not part of adjacent stage classifier; prior controlled intervention rows retained separately; no bounded disproof claimed",
             },
             "D868_abstract_history_activation": hist_counterexample,
         }
@@ -8613,7 +8646,7 @@ def main():
                 "resource_Q_credit": "fresh nonempty writes + no blocked key + requested<=GRANT + Q legal for actual commit.",
             },
             "local_condition": "A productive development event with old available occurs iff there is a fresh committed relation N with current Eff(N)∩Delta≠empty, nonempty legal writes, composition/blocking/credit/Q pass, and realized target result (after table/composition) differs from pre-state target value, while an old fresh map remains live/available or is restorable via recorded history/word/control rules. No universal requirement that target pre-value/word/control/map/Eff change before activation; no universal requirement writer matches realized table result; changed output not necessary for all enabling/retention development.",
-            "disproof_criterion": "In an explicit domain, productive development with old available is disproved if no reachable state has a fresh committed N satisfying eligibility/resource/Q with realized changed target value while any old fresh map remains available/restorable. Bounded instances: BASE1 reported old exact maps not preserved; CONS1 step1 old available with history activation but pre-target values equal old outputs (no changed material); Ming post-step1 parent S3/non-live so no fresh old parent availability in recorded trace.",
+            "bounded_observation_note": "Finite observations are not exhaustive bounded impossibility; text-allowable fresh availability/restorability is not verified by adjacent participant digest code. S3 is stopped live carrier: derive blocked but recovery possible; blocked-key condition scoped to participating writer, not global absence of blocked offers.",
             "evaluations": eval_table,
             "checks": {
                 "D868_history_activation_counterexample_valid": bool(
@@ -8622,16 +8655,21 @@ def main():
                     and not hist_counterexample[1]["eligible_via_Eff_intersect_delta"]
                     and not hist_counterexample[1]["changed_output_realized"]
                     and hist_counterexample[0]["same_map_and_Eff"] and hist_counterexample[1]["same_map_and_Eff"]),
-                "fixed8_joint_productive": fx["productive_development_with_old_available"],
-                "continuous_joint_productive_table_attribution": bool(
-                    co["productive_development_with_old_available"]
-                    and len(co["realized_matching_writers"]) >= 1),
-                "Ming_joint_productive_transient": mi["productive_development_with_old_available"],
+                "fixed8_joint_productive_narrow_coexistence": fx["productive_coexistence_with_old_available_narrow"],
+                "continuous_joint_productive_narrow_coexistence_table_joint": bool(
+                    co["productive_coexistence_with_old_available_narrow"]
+                    and len(co["matching_writers"]) >= 0),
+                "Ming_joint_productive_transient_narrow_coexistence": mi["productive_coexistence_with_old_available_narrow"],
                 "CONS1_history_activation_without_changed_output": bool(
                     eval_table["CONS1_step0_to_step1"]["history_activation_product_key_cleared"]
-                    and not eval_table["CONS1_step0_to_step1"]["productive_development_with_old_available"]),
-                "BASE2_joint_productive_next": eval_table["BASE2_step0_to_step1"]["productive_development_with_old_available"],
-                "BASE1_disproof_reported": not eval_table["BASE1_reported"]["productive_development_with_old_available"],
+                    and not eval_table["CONS1_step0_to_step1"]["productive_coexistence_with_old_available_narrow"]),
+                "BASE2_joint_productive_next_narrow_coexistence": eval_table["BASE2_step0_to_step1"]["productive_coexistence_with_old_available_narrow"],
+                "raw_table_zero_match_changed_output": raw_table_eval["zero_matching_writers_actual_changed_output"],
+                "BASE1_not_classified_no_bounded_disproof_claim": True,
+                "finite_observations_not_exhaustive_bounded_impossibility": True,
+                "S3_is_stopped_live_carrier_not_nonlive_recovery_possible": True,
+                "blocked_key_scoped_to_participating_writer_not_global_absence": True,
+                "fresh_availability_restoration_not_verified_by_code": True,
                 "writer_matching_not_universal_necessity": True,
                 "changed_target_word_control_not_universal_necessity": True,
                 "native_reachability_not_claimed": True,
@@ -8647,6 +8685,92 @@ def main():
     productive_development_result = productive_development_condition()
     requirement_witness["productive_development_condition"] = productive_development_result
     unified_org_model["productive_development_condition"] = productive_development_result
+
+    # --- AUD-875: BASE2 causal-retention construction + bounded stricter new->further obstruction.
+    def basic_combination_causal_retention():
+        b2 = base2_live_child_result
+        rows = [r for r in controlled_offer_intervention_result["interventions"]
+                if r["state"] == "BASE2_livechild@step0"]
+        row_old1 = next(r for r in rows if r["offer"]["actor"] == 1 and r["offer"]["address"] == 48)
+        row_old2 = next(r for r in rows if r["offer"]["actor"] == 2 and r["offer"]["address"] == 48)
+        row_new0 = next(r for r in rows if r["offer"]["actor"] == 0 and r["offer"]["address"] == 0)
+        cons_row = product_consumption_result["controlled_removal"]
+        base1_rows = [r for r in controlled_offer_intervention_result["interventions"]
+                      if r["state"] == "BASE1_combined@step1"]
+        construction = {
+            "name": "BASE2 explicit basic combination construction with old-function retention and causal further capability",
+            "basic_combination": {
+                "F_base": "archived fixed8 call0 actor0 fields9,10,11=(0,2,0), P0=6,R0=2 and old producer maps actors1/2 addr48 word0202 writes9=0/12=1",
+                "C_base": "continuous changed material value actor0 field12=2",
+                "M_base": "live actor2 child target via CHILD handle517=handle(actor2,epoch1); no birth/ALLOC/SEAL",
+                "constructed_state": "fields9..12=0202, CHILD=517; pure relation_stage_model",
+            },
+            "old_function_retention": {
+                "old_maps_preserved_participant_step0": b2["checks"]["old_actor1_actor2_maps_preserved_participant_step0"],
+                "old_maps_preserved_participant_step1": b2["checks"]["old_actor1_actor2_maps_preserved_participant_step1"],
+                "step0_and_step1_participants": [b2["stages"]["step0"]["participants"],
+                                                 b2["stages"]["step1"]["participants"]],
+            },
+            "causal_further_capability": {
+                "actor2_old_offer_removed_next_changed_loss": row_old2["next_effective_diff"]["lost_next_changed_material"],
+                "actor2_old_offer_removed_next_participants_lost": row_old2["next_effective_diff"]["lost_next_participants"],
+                "actor2_old_offer_removed_next_delta_lost": row_old2["next_delta_lost_vs_baseline"],
+                "actor2_old_offer_removed_current_output_loss": row_old2["output_novelty_unique_targets"],
+                "other_offers_preserved_identity_compare": row_old2["preserved_other_offers_in_subset_identity_compare"],
+                "actor2_write_field12_2_to_1_restores_word0201": b2["checks"]["step0_old_actor2_changes_field12_2_to_1_restoring_word0201_next"],
+                "step1_actor0_word0201_field15_changed_0_to_2": b2["checks"]["step1_actor0_word0201_changes_own_field15_0_to_2"],
+                "causal_mechanism": "old actor2 participates in step0 and writes field12 2->1, restoring actor0 word0202->0201; fresh next derive writes parent field15 0->2 changed; holding all else fixed, removing old actor2 offer removes next field15 change and old next participation",
+                "old_function_basis": "old actors1/2 maps unchanged and participants step0 and step1 baseline",
+                "not_merely_matching_writer": True,
+                "controlled_removal_evidence": True,
+            },
+            "non_causal_or_limited_controls": {
+                "old_actor1_removed": {
+                    "next_changed_loss": row_old1["next_effective_diff"]["lost_next_changed_material"],
+                    "next_delta_lost": row_old1["next_delta_lost_vs_baseline"],
+                    "history_clear_diff": row_old1["history_contribution_cleared_diff"],
+                    "interpretation": "no next material change loss; history clear contribution differs, not no contribution",
+                },
+                "new_actor0_removed": {
+                    "current_output_loss": row_new0["output_novelty_unique_targets"],
+                    "next_changed_loss": row_new0["next_effective_diff"]["lost_next_changed_material"],
+                    "next_participants_lost": row_new0["next_effective_diff"]["lost_next_participants"],
+                    "next_delta_lost": row_new0["next_delta_lost_vs_baseline"],
+                    "interpretation": "new child15 output not causal for next parent15; new map replaced by restored map",
+                },
+            },
+            "resource_legality": {
+                "all_three_steps_commit_q_legal_within_GRANT_no_blocked": b2["checks"]["all_three_steps_commit_q_legal_within_GRANT_no_blocked"],
+                "requested_costs": [b2["stages"][k]["requested_cost"] for k in ("step0", "step1", "step2")],
+                "remaining_delta_after_step2": b2["checks"]["remaining_delta_after_step2"],
+                "remaining_delta_no_stage2_reader": b2["checks"]["remaining_delta_after_step2_no_reader_in_stage2_derived_maps"],
+                "no_global_stop_claimed": True,
+            },
+            "bounded_stricter_new_to_further_obstruction": {
+                "property": "a new basic map itself uniquely causes later changed productive output while all old functional maps are retained",
+                "instances_tested": {
+                    "BASE2": "old actor2 causal for restored next field15; new child15 removal does not affect next; new map replaced",
+                    "BASE1": "new addr0/addr12 child15 outputs redundant; addr36 unique parent15 but old maps not exactly preserved; no next unique loss pattern",
+                    "CONS1": "new field10 removal loses old next participation/delta but old outputs same-value, no changed material",
+                    "COM3": "new field9 removal loses old restoration change but within existing periodic cycle and external ZERO0 seed",
+                },
+                "obstruction_within_tested_assets": True,
+                "not_structural_or_universal": True,
+                "no_new_coordinate_variant_search": True,
+                "no_forced_reader_loop_birth": True,
+            },
+            "boundaries": [
+                "BASE2 constructed pure relation-stage from archived bases; researcher recombination not native/endogenous",
+                "causal evidence is controlled retrospective offer-removal algebra, not native reachability or full Q/credit replay",
+                "old retention verified only for reported steps; no global persistence/loop claim",
+                "92 is research object not fixed design target; no PDC2 created",
+            ],
+        }
+        return construction
+
+    basic_combination_causal_result = basic_combination_causal_retention()
+    requirement_witness["basic_combination_causal_retention"] = basic_combination_causal_result
+    unified_org_model["basic_combination_causal_retention"] = basic_combination_causal_result
     unified_org_model["finite_domain_combination_obstruction"] = finite_domain_obstruction
     unified_org_model["explicit_combination_law_reuse"] = explicit_combination_law
     unified_org_model["requirement_discriminating_witness_and_obstruction"] = requirement_witness
@@ -8671,7 +8795,7 @@ def main():
     }
 
     result = {
-        "schema": "u1r-uh2-existing-product-enabling-analysis-v41-aud865-870",
+        "schema": "u1r-uh2-existing-product-enabling-analysis-v42-aud871-876",
         "zero_machine_transitions": True,
         "sources": {k: {"path": v, "sha256": sha(ROOT / v)} for k, v in FILES.items()},
         "implementation_module_sources": implementation_module_sources,
@@ -8898,11 +9022,17 @@ def main():
             and joint_preservation_formation_result["whole_network_summary"]["BASE2_step0_to_step1_further_changed_development"]),
         "PDC1_D868_history_activation_counterexample": productive_development_result["checks"]["D868_history_activation_counterexample_valid"],
         "PDC1_CONS1_history_activation_no_changed": productive_development_result["checks"]["CONS1_history_activation_without_changed_output"],
+        "BASE2_causal_old_retention_further_capability": bool(
+            basic_combination_causal_result["old_function_retention"]["old_maps_preserved_participant_step0"]
+            and basic_combination_causal_result["old_function_retention"]["old_maps_preserved_participant_step1"]
+            and basic_combination_causal_result["causal_further_capability"]["actor2_old_offer_removed_next_changed_loss"]
+            and basic_combination_causal_result["causal_further_capability"]["actor2_old_offer_removed_next_participants_lost"]),
+        "BASE2_stricter_new_to_further_bounded_obstruction": basic_combination_causal_result["bounded_stricter_new_to_further_obstruction"]["obstruction_within_tested_assets"],
         "PDC1_fixed_continuous_ming_BASE2_productive_development": bool(
-            productive_development_result["checks"]["fixed8_joint_productive"]
-            and productive_development_result["checks"]["continuous_joint_productive_table_attribution"]
-            and productive_development_result["checks"]["Ming_joint_productive_transient"]
-            and productive_development_result["checks"]["BASE2_joint_productive_next"]),
+            productive_development_result["checks"]["fixed8_joint_productive_narrow_coexistence"]
+            and productive_development_result["checks"]["continuous_joint_productive_narrow_coexistence_table_joint"]
+            and productive_development_result["checks"]["Ming_joint_productive_transient_narrow_coexistence"]
+            and productive_development_result["checks"]["BASE2_joint_productive_next_narrow_coexistence"]),
         "organization_predicate_separation": {
             k: organization_dependency["predicate_separation"][k]
             for k in ("fixed_NEW_reader_relation_requires_D9_or_D12_for_activation",

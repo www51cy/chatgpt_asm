@@ -1,0 +1,69 @@
+{
+  "authority_contract": {
+    "actual_user_message_required": true,
+    "branch": "main",
+    "local_lock_before_remote_claim": true,
+    "manager_mode_requires_explicit_user_acceptance": true,
+    "no_signing_or_authorization_by_self_review": true,
+    "remote_claim_create_only": true,
+    "repository": "www51cy/chatgpt_asm",
+    "review_modes": [
+      "INDEPENDENT_D",
+      "MANAGER_REVIEW_USER_ACCEPTED"
+    ],
+    "same_live_process_only": true
+  },
+  "authority_paths": {
+    "claim": "science/Q-GAP13-5_UH2_CONTINUOUS/JCC1B_NATIVE_ONE_SHOT_CLAIM.json",
+    "review": "science/Q-GAP13-5_UH2_CONTINUOUS/JCC1B_NATIVE_V2_REVIEW_RECEIPT.json",
+    "review_report": "science/Q-GAP13-5_UH2_CONTINUOUS/JCC1B_NATIVE_V2_ADMISSION_REVIEW.md",
+    "user": "science/Q-GAP13-5_UH2_CONTINUOUS/JCC1B_NATIVE_V2_USER_AUTHORIZATION.json"
+  },
+  "base_commit": "6e696162901174722ef374bb54f591b04c3fd849",
+  "evidence_contract": "fixed run path; pre-call attempt and durable raw gzip event/checkpoint before assertions; never resume; unknown hard interruption",
+  "host_lock": {
+    "identity": {
+      "boot_identity_sha256": "e0130be0b2c1397d392bdf8d30b856a90a8ebea163b7195def1820d4938c6d8b",
+      "hostname": "f41044c01352",
+      "local_claim_path_sha256": "84c9f46d83498baf3221fe23d68391675c476e74c4c8d4e2cb041112006a5c04",
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "python_executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "python_version": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+      "root_path_sha256": "03381af6844897424659c4919eb71aea7f20efe5939131c43be0a016afde1b90",
+      "run_path_sha256": "9c74e94a850fc348fc1366f75165a8c64207aefd1cdf8cbdfc46720b16b4a0eb"
+    },
+    "locked_runner_path": "science/Q-GAP13-5_UH2_CONTINUOUS/run_jcc1b_native_acceptance_v2.py",
+    "locked_runner_sha256": "fd9a2246fb4a6dec6aa31188852d95c280988568610bae15e90ad7da41696a66"
+  },
+  "locked_files": {
+    "artifacts/D09_I08_ORIGIN144/unified/candidate/D04_MICROPROGRAM_CONTRACT.json": "10c07c4bf98bc32165f97db5b9d0e94d84ef0ee5fcda4a402f4812da34a12d4d",
+    "bases/U1-R/src/u1r/__init__.py": "c359377aab7371acfc99ce37dd5cdca28d90ddfbf7d38600a543c7679633b686",
+    "bases/U1-R/src/u1r/combination_v1.py": "6b4306a8b3297bad335e204a4c8f136bee9ee592dd06345f3fd7b542bfcfec18",
+    "bases/U1-R/src/u1r/observe.py": "ff3adbdb87454ca6c39cc388e3f7b37060b46d4fd0b736d73531a17118d377f4",
+    "bases/U1-R/src/u1r/physics.py": "2814b5ae1523ec64feb053beef6c67d6b6bf9040f8ecdeda04dab9e5d999c1ca",
+    "bases/U1-R/src/u1r/relations.py": "431f3f6e51f93496fbaab65633b286a5345ba695ee580feb408c70097df24eeb",
+    "bases/U1-R/src/u1r/resources.py": "64ea91b41d8c6b044f673a1301c47c1e373817f52363d9bd6e211f550929ce59",
+    "bases/U1-R/src/u1r/state.py": "aa20dec2b941997ad3fd67b4aa14b88fe9a32c3e08f2a459c3900dd8a221e1c9",
+    "bases/U1-R/src/u1r/transition.py": "fde052e5802c4b6ae91d1b385fe8557b4ab693182412fafac5348d9cd0f28a05",
+    "bases/U1-R/src/u1r/unified_basis_v1.py": "6d29d53d905734f4f379a0689808b459194c6fc67f24e670eddce5088fb8d63c",
+    "bases/U1-R/src/u1r/unified_history_v2.py": "1802885ae7852492173330d3d039b6ac8072274417b3a0c2356510bd50d5f9e3",
+    "design/D04_SHA48_MICROPROGRAM.json": "bb536f149291990824f22defcac6333af5b151636073141d8ef1e3155037b27f",
+    "science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json": "c96cfcd32783a84ccb4fded4df0c265a75677bd2535329cffce6c14ac9be46dc",
+    "science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.py": "d0c9b7c119cc95f8052de9afe0084b54bb25dca99e0cc70bc6f44a07a3e1dd70",
+    "science/Q-GAP13-5_UH2_CONTINUOUS/jcc1_v60_independent_result.json": "d7219519a7665f815035cd75f3a3b097e25e95b3de529ae3b149086d8a094f11",
+    "science/Q-GAP13-5_UH2_CONTINUOUS/jcc1b_absent10_prestart_d_verified.json": "fff0cbbebb4e21215834e157f62e832a5b72379dc982a340bea12fefa8b95681",
+    "science/Q-GAP13-5_UH2_CONTINUOUS/jcc1b_native_acceptance_prereg_v1.json": "a8f8931efb433964820ff20f2b0e349f14488ba2c50724b6923deccd6e25415f",
+    "science/Q-GAP13-5_UH2_CONTINUOUS/jcc1b_prereg_v1_independent_result.json": "bd7c96a053cee6ae7aa2778db52b8305aca9ce9c25c9b703dfe8d26476a8c08b"
+  },
+  "predictions": "exact v1 + D60 full chain unchanged; compare canonical checkpoints, actual complete relation fields and raw event",
+  "schema": "u1r-uh2-jcc1b-native-acceptance-prereg-v2",
+  "scientific_boundary": "constructed JCC1b only; 10 ABSENT positions, not natural genesis or continuous widechar or recursive accumulation",
+  "scope": {
+    "budget_transitions": 10,
+    "candidate": "JCC1b_W4_synced_H",
+    "no_retry": true,
+    "one_shot": true,
+    "protocol": "JCC1B_NATIVE_10"
+  },
+  "status": "PREREGISTERED_NOT_AUTHORIZED_NO_RUN"
+}

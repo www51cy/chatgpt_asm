@@ -1017,3 +1017,7 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-26 A · Q-GAP13-5 AUD-979—984 JCC-1纠偏与checkpoint映射（零转移）
 
 [裁决](../../decisions/A_UH2_AUD979_984_JCC1_READER_MINIMALITY_CHECKPOINT.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/JCC1_V59_INDEPENDENT_COMPOSITION_AUDIT.md)、[产品使能v60](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受979-984；reader-local7 vs cooc8；late cuts6阶段/period2；最小性W4 syncH 3格/W12非必要；完整UH2 checkpt合法+10/10物理identity（未native运行）；无原生/新预算/冻结改/MAP不例行修订；GAP13/U10/Φ OPEN，9b/10未通过。
+
+## 2026-12-26 A · Q-GAP13-5 AUD-985—990 预测链/坐标/预注册（零转移）
+
+[裁决](../../decisions/A_UH2_AUD985_990_PREDICTION_COORDINATE_PREREG.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/JCC1_V60_NATIVE_PRESTART_AND_COORDINATE_AUDIT.md)、[产品使能v61](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[JCC1b预注册](../../science/Q-GAP13-5_UH2_CONTINUOUS/jcc1b_native_acceptance_prereg_v1.json)、[接力runner](../../science/Q-GAP13-5_UH2_CONTINUOUS/run_jcc1b_native_acceptance.py)、[MAP](../../PROJECT_MAP.md)。接受985-990；修W8/W12绝对坐标+单相位诊断；22边界预测与D端点一致；value_rescue；JCC1b单次预注册/锁定dormant runner未执行待D+用户授权；无原生/新预算/冻结改/MAP不例行修订；GAP13/U10/Φ OPEN，9b/10未通过。

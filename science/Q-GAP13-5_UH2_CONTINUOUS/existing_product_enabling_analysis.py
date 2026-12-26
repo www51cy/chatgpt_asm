@@ -11707,7 +11707,7 @@ def main():
             }
 
         def run_trajectory(mode, n=10):
-            if mode == "equal_value_sham":
+            if mode == "value_rescue":
                 X, H = Xsh, Hbase
             else:
                 X, H = Xc, Hbase
@@ -11720,7 +11720,7 @@ def main():
                     remove_keys = set(old_keys)
                 elif mode == "old_cut_sustained":
                     remove_keys = set(old_keys)
-                elif mode == "equal_value_sham" and si == 0:
+                elif mode == "value_rescue" and si == 0:
                     remove_keys = set(old_keys)
                 elig = list(m.get("_eligible_relations", []))
                 hit_remove = bool(remove_keys and any(fmap_key_r(r) in remove_keys for r in elig))
@@ -11823,7 +11823,7 @@ def main():
         traj_base = run_trajectory("candidate_baseline", 10)
         traj_cut = run_trajectory("old_cut_stage0", 10)
         traj_cut_s = run_trajectory("old_cut_sustained", 10)
-        traj_sham = run_trajectory("equal_value_sham", 10)
+        traj_sham = run_trajectory("value_rescue", 10)
         # baseline prestates for late cuts / periodicity
         pre_states = [(Xc, Hbase)]
         for rec in traj_base["records"][:-1]:
@@ -12051,6 +12051,70 @@ def main():
                                                for rec in traj_base["records"]])
         native_map_w4 = native_mapping_check("JCC1b_W4_synced_H", Xw4, Hw4_sync,
                                              w4_sync_base["rows_after"])
+        # single-phase non-ABSENT input diagnostics (no age/gate/relation)
+        single_phase_input_results = {}
+        for cname, Xcand in (("JCC1_full_three_block", Xc), ("JCC1b_W4_synced_H", Xw4)):
+            for tlabel, etok in (("Ming_26126", int(wming["token"])), ("ASCII_65", int(wascii["token"]))):
+                active = tuple(a for a, r in enumerate(Xcand) if r[S] in (2, 3))
+                Xafter = Xcand
+                for a in active:
+                    Xafter = physics.input_one(Xafter, a, etok, active)
+                changes = [[j, k, int(Xcand[j][k]), int(Xafter[j][k])]
+                           for j in range(C) for k in range(M, BORN)
+                           if int(Xcand[j][k]) != int(Xafter[j][k])]
+                single_phase_input_results["%s__%s" % (cname, tlabel)] = {
+                    "changed_material_count": len(changes),
+                    "changed_material_sample": changes[:12],
+                    "input_identity": len(changes) == 0,
+                    "no_age_gate_relation_executed": True,
+                }
+        def build_predicted_boundary_chain(label, Xinit, Hinit, rows_list, hist_list, cost_list):
+            tape = tuple([st.ABSENT] * 10)
+            boundaries = []
+            init_base = st.World("unified", Xinit, tick0, tape, 0, st.GRANT)
+            init_w = uhmod.UH2World(HWClass(init_base, Hinit))
+            init_cp = uhmod.checkpoint_uh2(init_w)
+            boundaries.append({
+                "step": 0, "tick": tick0, "cursor": 0, "credit": st.GRANT,
+                "world_digest": init_w.digest(),
+                "checkpoint_sha256": hashlib.sha256(init_cp).hexdigest(),
+                "checkpoint_restore_digest_matches": bool(uhmod.restore_uh2(init_cp).digest() == init_w.digest()),
+                "complete_checkpoint_image": init_w.image(),
+            })
+            for si in range(10):
+                credit = int(st.GRANT) - int(cost_list[si])
+                bw = st.World("unified", rows_list[si], tick0 + si + 1, tape, si + 1, credit)
+                uw = uhmod.UH2World(HWClass(bw, hist_list[si]))
+                cp = uhmod.checkpoint_uh2(uw)
+                rest = uhmod.restore_uh2(cp)
+                boundaries.append({
+                    "step": si + 1, "tick": tick0 + si + 1, "cursor": si + 1, "credit": credit,
+                    "world_digest": uw.digest(),
+                    "checkpoint_sha256": hashlib.sha256(cp).hexdigest(),
+                    "checkpoint_restore_digest_matches": bool(rest.digest() == uw.digest()),
+                    "complete_checkpoint_image": uw.image(),
+                })
+            return {
+                "candidate": label,
+                "initial_tick_cursor_credit_tape": [tick0, 0, st.GRANT, [st.ABSENT] * 10],
+                "requested_costs": [int(x) for x in cost_list],
+                "boundaries": boundaries,
+                "endpoint_step10_tick_cursor_credit": [tick0 + 10, 10, int(st.GRANT) - int(cost_list[9])],
+                "endpoint_world_digest": boundaries[-1]["world_digest"],
+                "endpoint_checkpoint_sha256": boundaries[-1]["checkpoint_sha256"],
+                "all_restore_matches": all(b["checkpoint_restore_digest_matches"] for b in boundaries),
+                "all_legal_checkpoint_objects": True,
+                "native_transition_called": False,
+            }
+        chain_jcc1 = build_predicted_boundary_chain(
+            "JCC1_full_three_block", Xc, Hbase,
+            [tuple(tuple(r) for r in rec["rows_after"]) for rec in traj_base["records"]],
+            [tuple(tuple(r) for r in rec["history_after"]) for rec in traj_base["records"]],
+            [int(rec["requested_cost"]) for rec in traj_base["records"]])
+        chain_w4 = build_predicted_boundary_chain(
+            "JCC1b_W4_synced_H", Xw4, Hw4_sync,
+            w4_sync_base["rows_after"], w4_sync_base["history_after"],
+            [int(req) for _, req in w4_sync_base["statuses"]])
         return {
             "name": "JCC-1 falsifiable minimal composed relation-stage candidate with old-gated actual reader/output chain",
             "construction": {
@@ -12077,7 +12141,7 @@ def main():
             "paired_controls": {
                 "old_cut_stage0": traj_cut,
                 "old_cut_sustained": traj_cut_s,
-                "equal_value_sham_preinstall_old_products_and_suppress_old_stage0": traj_sham,
+                "value_rescue_preinstall_old_products_and_suppress_old_stage0": traj_sham,
                 "no_forced_reader": {
                     "baseline_suppresses_no_offer_after_stage0": True,
                     "all_post_suppression_eligible_committed_all_stages": traj_base["all_eligible_committed_every_stage"],
@@ -12116,10 +12180,40 @@ def main():
                 "no_native_step_executed": True,
                 "not_native_admission_or_run": True,
                 "widechar_input_provenance": {
-                    "W8_source_Ming_fields45_48": "fields46,47 changed by archived widechar input change",
-                    "W12_source_ASCII_fields49_52": "source fields unchanged in archived ASCII input_changes",
+                    "event_input_changes_second_column_is_relative_offset_M": M,
+                    "W8_source_Ming_token": int(wming["token"]),
+                    "W8_source_Ming_absolute_changes_fields45_48": [
+                        [M + int(ch[1]), int(ch[2]), int(ch[3])]
+                        for ch in wming.get("input_changes", [])
+                        if 45 <= M + int(ch[1]) <= 48],
+                    "W12_source_ASCII_token": int(wascii["token"]),
+                    "W12_source_ASCII_absolute_changes_fields49_52": [
+                        [M + int(ch[1]), int(ch[2]), int(ch[3])]
+                        for ch in wascii.get("input_changes", [])
+                        if 49 <= M + int(ch[1]) <= 52],
+                    "W8_all_4_fields_changed_corrected": True,
+                    "W12_3_of_4_fields_changed_field49_unchanged_corrected": True,
+                    "previous_W8_only_46_47_W12_none_claim_retracted": True,
                     "candidate_words_copied_external_not_whole_word_generated_by_that_input": True,
                     "fixed8_base_external_constructed_archive_not_natural_origin": True,
+                },
+                "single_phase_non_ABSENT_input_diagnostic": {
+                    "method": "frozen physics.input_one only; no age/gate/relation; applied original Ming/ASCII tokens to JCC1/JCC1b initial states",
+                    "results": single_phase_input_results,
+                    "scope": "shows ABSENT identity does not extend to non-ABSENT input; not a full native trajectory or cycle failure claim",
+                },
+                "complete_predicted_native_boundary_chain": {
+                    "JCC1_full_three_block": chain_jcc1,
+                    "JCC1b_W4_synced_H": chain_w4,
+                    "method": "static boundary fields from frozen source semantics; World/HistoryWorld/UH2World constructors+checkpoint_uh2/restore_uh2 only; no native step/prepare/advance/evolve/_successor called",
+                    "expected_independent_D_endpoints": {
+                        "JCC1_full_three_block": {
+                            "endpoint_world_digest": "3aa4b4a4b40c1164e6f9e7f5f96675656f0ffe9af7dc0cd11a37b95476580976",
+                            "endpoint_checkpoint_sha256": "d1868a1345dddf8067b2b4f44cbd606d00497144b43326d39ee853e54817c03c"},
+                        "JCC1b_W4_synced_H": {
+                            "endpoint_world_digest": "c1d9a071179df9763dda5b753c4a6fcb495c5826981c6426acbcd231de9aee3f",
+                            "endpoint_checkpoint_sha256": "c83874dd161d4fcb70e74d0b717b83fcd5aa5d4355d4a593ad15c98994472675"},
+                    },
                 },
             },
             "falsifiable_predictions": {
@@ -12181,7 +12275,7 @@ def main():
     }
 
     result = {
-        "schema": "u1r-uh2-existing-product-enabling-analysis-v60-aud979-984",
+        "schema": "u1r-uh2-existing-product-enabling-analysis-v61-aud985-990",
         "zero_machine_transitions": True,
         "sources": {k: {"path": v, "sha256": sha(ROOT / v)} for k, v in FILES.items()},
         "implementation_module_sources": implementation_module_sources,
@@ -12522,7 +12616,23 @@ def main():
             and joint_composition_result["native_prestart_checkpoint_mapping"]["JCC1_full_three_block"]["all_10_stages_input_age_gate_identity"]),
         "JCC1_old_cut_loses_later_material_outputs": joint_composition_result["falsifiable_predictions"]["old_cut_loses_later_material_outputs"],
         "JCC1_no_forced_reader_all_eligible_committed": joint_composition_result["baseline_candidate"]["all_eligible_committed_every_stage"],
-        "JCC1_sham_preinstall_observation": joint_composition_result["paired_controls"]["equal_value_sham_preinstall_old_products_and_suppress_old_stage0"]["material_output_stages"],
+        "JCC1_value_rescue_observation": joint_composition_result["paired_controls"]["value_rescue_preinstall_old_products_and_suppress_old_stage0"]["material_output_stages"],
+        "JCC1b_predicted_endpoint_matches_D": bool(
+            joint_composition_result["native_prestart_checkpoint_mapping"]["complete_predicted_native_boundary_chain"]["JCC1b_W4_synced_H"]["endpoint_world_digest"]
+            == "c1d9a071179df9763dda5b753c4a6fcb495c5826981c6426acbcd231de9aee3f"
+            and joint_composition_result["native_prestart_checkpoint_mapping"]["complete_predicted_native_boundary_chain"]["JCC1b_W4_synced_H"]["endpoint_checkpoint_sha256"]
+            == "c83874dd161d4fcb70e74d0b717b83fcd5aa5d4355d4a593ad15c98994472675"),
+        "JCC1_full_predicted_endpoint_matches_D": bool(
+            joint_composition_result["native_prestart_checkpoint_mapping"]["complete_predicted_native_boundary_chain"]["JCC1_full_three_block"]["endpoint_world_digest"]
+            == "3aa4b4a4b40c1164e6f9e7f5f96675656f0ffe9af7dc0cd11a37b95476580976"
+            and joint_composition_result["native_prestart_checkpoint_mapping"]["complete_predicted_native_boundary_chain"]["JCC1_full_three_block"]["endpoint_checkpoint_sha256"]
+            == "d1868a1345dddf8067b2b4f44cbd606d00497144b43326d39ee853e54817c03c"),
+        "JCC1_widechar_absolute_changes_corrected": bool(
+            len(joint_composition_result["native_prestart_checkpoint_mapping"]["widechar_input_provenance"]["W8_source_Ming_absolute_changes_fields45_48"]) == 4
+            and len(joint_composition_result["native_prestart_checkpoint_mapping"]["widechar_input_provenance"]["W12_source_ASCII_absolute_changes_fields49_52"]) == 3),
+        "JCC1_single_phase_non_ABSENT_counts": {
+            k: v["changed_material_count"] for k, v in
+            joint_composition_result["native_prestart_checkpoint_mapping"]["single_phase_non_ABSENT_input_diagnostic"]["results"].items()},
         "CTS1_channels_instruction_word_history_resource_present": bool(
             coupled_target_synthesis_result["channel_presence_counts"]["instruction_word_overlap"] > 0
             and coupled_target_synthesis_result["channel_presence_counts"]["history_delta_clear_coupling"] > 0

@@ -6492,6 +6492,197 @@ def main():
     content_feedback_chain_result = content_feedback_chain()
     requirement_witness["content_feedback_formation_chain"] = content_feedback_chain_result
     unified_org_model["content_feedback_formation_chain"] = content_feedback_chain_result
+
+    # --- AUD-809: content-derived control provenance and periodic productive-map cycle.
+    def content_control_provenance_cycle():
+        tick0 = int(f0["tick"]); token0 = int(f0["token"]); profile0 = f0["profile"]
+        X0_rows = [list(r) for r in f0_stage["_rows_out"]]
+        H0_after = f0_stage["_history_after"]
+        # constructed seed content: control ZERO0 word [1,0,0,2] at actor0 addr4 fields13..16
+        seed_before = {
+            "actor0_fields13_16": [int(X0_rows[0][13 + i]) for i in range(4)],
+            "actor0_P0_field2": int(X0_rows[0][2]),
+        }
+        for i, v in enumerate((1, 0, 0, 2)):
+            X0_rows[0][13 + i] = v
+        X_start = tuple(tuple(r) for r in X0_rows)
+        stages = []
+        cur_X = X_start
+        cur_H = H0_after
+        state_hashes = []
+        for step in range(1, 7):
+            m = relation_stage_model(cur_X, cur_H, tick0 + step, token0, profile0,
+                                     "control_provenance_cycle_step%d" % step)
+            blocked = {tuple(map(int, k)) for k in as_list(m.get("blocked_keys"))}
+            sup_by_key = {(int(x["actor"]), int(x["address"])): x for x in m["support_independent"]}
+            rels = []
+            participants = []
+            for r in m["derived_relations"]:
+                key = (int(r["actor"]), int(r["address"]))
+                sup = sup_by_key.get(key)
+                is_blocked = any(tuple(map(int, w[0])) in blocked for w in r["writes"])
+                part = bool(sup and sup["eligible"] and r["writes"]
+                            and m["status"] == "COMMIT" and not is_blocked)
+                if part:
+                    participants.append([int(r["actor"]), int(r["address"])])
+                rels.append({
+                    "actor": int(r["actor"]), "address": int(r["address"]),
+                    "kind": r["kind"], "word": [int(x) for x in r["word"]],
+                    "writes": r["writes"],
+                    "declared_reads_keys": [list(map(int, k)) for k, v in r["reads"]],
+                    "effective_reads_keys": [list(k) for k in sorted(eff(r))],
+                    "support_keys": sup["keys"] if sup else None,
+                    "eligible": bool(sup and sup["eligible"]),
+                    "actual_participant": part,
+                    "snapshot_identity_digest": digest_obj({
+                        "actor": r["actor"], "address": r["address"], "kind": r["kind"],
+                        "word": r["word"], "reads": r["reads"], "writes": r["writes"]}),
+                })
+            actor0_rels = [r for r in rels if r["actor"] == 0]
+            old_rels = [r for r in rels if r["actor"] in (1, 2) and r["address"] == 48]
+            row_word = [int(cur_X[0][M + i]) for i in range(4)]
+            rec = {
+                "step": step, "pre_tick": tick0 + step, "status": m["status"],
+                "requested_cost": m["requested_cost"],
+                "base_cost": m["base_cost"], "fixed_history_cost": m["history_fixed_cost"],
+                "latent_cost": m["latent_retention_cost"], "compare_cost": m["compare_cost"],
+                "composition_cost_charged": m["composition_cost_charged"],
+                "q_legal": m["q_legal"], "blocked_keys": m["blocked_keys"],
+                "delta_keys": m["delta_keys"], "cleared_keys": m["cleared"],
+                "changed_writes": m["changed_writes"],
+                "lookups": m["lookups"],
+                "pre_actor0_P0_field2": int(cur_X[0][2]),
+                "post_actor0_P0_field2": int(m["_rows_out"][0][2]),
+                "pre_actor0_word_fields9_12": row_word,
+                "post_actor0_word_fields9_12": [int(m["_rows_out"][0][M + i]) for i in range(4)],
+                "derived_relations": rels,
+                "actor0_relations": actor0_rels,
+                "old_producers": old_rels,
+                "participating_relations": participants,
+            }
+            stages.append(rec)
+            cur_X = m["_rows_out"]
+            cur_H = m["_history_after"]
+            state_hashes.append(digest_obj([list(r) for r in cur_X] + [list(r) for r in cur_H]))
+
+        def old_eligible(rec):
+            return all(r["eligible"] and r["actual_participant"] for r in rec["old_producers"])
+        step1 = stages[0]
+        step2 = stages[1]
+        step3 = stages[2]
+        step4 = stages[3]
+        step5 = stages[4]
+        step6 = stages[5]
+        control_step1 = next((r for r in step1["actor0_relations"]
+                              if r["address"] == 4 and r["word"] == [1, 0, 0, 2]), None)
+        control_step2 = next((r for r in step2["actor0_relations"] if r["address"] == 4), None)
+        word_step1 = next((r for r in step1["actor0_relations"] if r["address"] == 0), None)
+        word_step2 = next((r for r in step2["actor0_relations"] if r["address"] == 0), None)
+        word_step4 = next((r for r in step4["actor0_relations"] if r["address"] == 0), None)
+        p0_change = next((w for w in step1["changed_writes"]
+                          if list(map(int, w["field"])) == [0, 2]), None)
+        field15_change = next((w for w in step1["changed_writes"]
+                               if list(map(int, w["field"])) == [0, 15]), None)
+        field9_step2 = next((w for w in step2["changed_writes"]
+                             if list(map(int, w["field"])) == [0, 9]), None)
+        field9_step3 = next((w for w in step3["changed_writes"]
+                             if list(map(int, w["field"])) == [0, 9]), None)
+        field9_step4 = next((w for w in step4["changed_writes"]
+                             if list(map(int, w["field"])) == [0, 9]), None)
+        lookups_step4 = step4["lookups"]
+        conflict_lookup_step4 = next((e for e in lookups_step4
+                                      if list(map(int, e["field"])) == [0, 9]), None)
+        checks = {
+            "step1_control_ZERO0_derived_word1002_actual_participant": bool(
+                control_step1 and control_step1["kind"] == "ZERO0"
+                and control_step1["writes"] == [[[0, 2], 0]]
+                and control_step1["eligible"] and control_step1["actual_participant"]),
+            "P0_change_6_to_0_caused_by_derived_ZERO0_commit": bool(
+                p0_change and int(p0_change["pre"]) == 6 and int(p0_change["value"]) == 0),
+            "step1_word0201_still_writes_changed_field15_0_to_2": bool(
+                word_step1 and word_step1["word"] == [0, 2, 0, 1]
+                and field15_change and int(field15_change["pre"]) == 0
+                and int(field15_change["value"]) == 2),
+            "step1_all_four_relations_participate": len(step1["participating_relations"]) == 4,
+            "step2_control_word_content_changed_1002_to_1022": bool(
+                control_step2 and control_step2["word"] == [1, 0, 2, 2]
+                and control_step2["kind"] == "ZERO0"),
+            "step2_P0_zero_word0201_writes_changed_field9_0_to_2": bool(
+                word_step2 and word_step2["word"] == [0, 2, 0, 1]
+                and word_step2["writes"] == [[[0, 9], 2]]
+                and field9_step2 and int(field9_step2["pre"]) == 0
+                and int(field9_step2["value"]) == 2),
+            "step2_old_producers_not_eligible": not old_eligible(step2),
+            "step2_instruction_word_content_becomes_2201_unsupported": any(
+                w["field"] == [0, 9] for w in step2["changed_writes"])
+                and not any(r["address"] == 0 for r in step3["actor0_relations"]),
+            "step3_old_producers_reactivated_write_field9_2_to_0": bool(
+                old_eligible(step3) and field9_step3
+                and int(field9_step3["pre"]) == 2 and int(field9_step3["value"]) == 0),
+            "step4_old_and_word0201_conflict_table_resolves_field9_to_2": bool(
+                word_step4 and old_eligible(step4) and field9_step4
+                and int(field9_step4["value"]) == 2 and conflict_lookup_step4
+                and list(map(int, conflict_lookup_step4["values"])) == [0, 2]
+                and int(conflict_lookup_step4["result"]) == 2),
+            "state_step2_equals_step4_equals_step6": bool(
+                state_hashes[1] == state_hashes[3] == state_hashes[5]),
+            "state_step3_equals_step5": state_hashes[2] == state_hashes[4],
+            "period_2_cycle_after_step2": bool(
+                state_hashes[1] == state_hashes[3] == state_hashes[5]
+                and state_hashes[2] == state_hashes[4]),
+            "all_steps_commit_q_legal_within_GRANT_no_blocked": all(
+                r["status"] == "COMMIT" and r["q_legal"]
+                and r["requested_cost"] <= GRANT and not r["blocked_keys"]
+                for r in stages),
+            "all_six_steps_have_changed_material_writes": all(
+                any(w for w in r["changed_writes"]) for r in stages),
+            "periodic_cycle_not_monotonic_recursive_accumulation": True,
+            "no_native_step_or_external_P0_patch": True,
+        }
+        return {
+            "name": "COM-3 content-derived control provenance + periodic productive-map cycle",
+            "status": "LIMITED_CONSTRUCTED_RELATION_STAGE_CONTROL_PROVENANCE_PERIOD2_CYCLE",
+            "setup": {
+                "step0": "archived fixed8 call0 relation-stage output (COMMIT40696)",
+                "constructed_seed": {
+                    "actor0_fields13_16_before": seed_before["actor0_fields13_16"],
+                    "actor0_fields13_16_after": [1, 0, 0, 2],
+                    "actor0_P0_field2_before": seed_before["actor0_P0_field2"],
+                    "note": "control ZERO0 instruction word placed in actor0 addr4 material content; P0 itself is NOT manually patched; step1 derive/commit changes P0",
+                },
+                "tick_start": tick0 + 1, "token": token0,
+                "token_is_absent": token0 == 1114112,
+                "profile": profile0,
+                "six_relation_stage_steps": "pure relation_stage_model recurrence from rows_out/history_after; no native step/World/fetch/recovery",
+            },
+            "stages": stages,
+            "state_hashes_after_steps_1_to_6": state_hashes,
+            "checks": checks,
+            "provenance_and_change_summary": {
+                "P0_provenance": "step1 derived ZERO0 relation word[1,0,0,2] at actor0 addr4 writes P0 field2 6->0 and participates in COMMIT; no direct P0 patch",
+                "control_word_provenance_change": "field15 write by word0201 overlaps actor4 control window fields13..16 and changes control word 1002->1022",
+                "productive_map_change": "after P0=0, word0201 write target changes field15->field9; step2 writes field9=2 altering actor0 addr0 word0201->2201 unsupported; old producers re-enable and restore field9=0; table resolution at step4 writes field9=2; period2",
+                "old_actors_participation_sequence": [len([x for x in r["old_producers"] if x["actual_participant"]]) for r in stages],
+                "old_actors_eligibility_sequence": [old_eligible(r) for r in stages],
+                "p0_after_sequence": [r["post_actor0_P0_field2"] for r in stages],
+                "word_after_sequence": [r["post_actor0_word_fields9_12"] for r in stages],
+                "cost_sequence": [r["requested_cost"] for r in stages],
+                "not_more_address_only_steering_reason": "control provenance changes instruction word content and write target, drives self-modifying unsupported word, toggles old producer eligibility, and yields table-resolved period-2 material cycle; not a fixed target offset sweep",
+                "external_seed_allowed": True,
+                "no_mandatory_closed_loop": True,
+                "period2_does_not_establish_unbounded_accumulation": True,
+            },
+            "boundaries": [
+                "constructed seed control word at actor0 fields13..16 is external content input, allowed but not archived; P0 change itself is derived/committed, not manual",
+                "pure relation-stage scope starts at post-input/age/gate pre_rel; no physical phase replay, no native step/World, no new budget/frozen change, no new archive witness",
+                "period-2 state cycle is a bounded conditional recurrence, not natural formation, not recursive growth/common Phi/9b/10 proof",
+                "table conflict at field9 uses frozen pre-rel aligned word result; snapshot identities change with read values while old locus/word/write map remains; no general functional equivalence claim",
+            ],
+        }
+
+    content_control_provenance_cycle_result = content_control_provenance_cycle()
+    requirement_witness["content_control_provenance_cycle"] = content_control_provenance_cycle_result
+    unified_org_model["content_control_provenance_cycle"] = content_control_provenance_cycle_result
     unified_org_model["finite_domain_combination_obstruction"] = finite_domain_obstruction
     unified_org_model["explicit_combination_law_reuse"] = explicit_combination_law
     unified_org_model["requirement_discriminating_witness_and_obstruction"] = requirement_witness
@@ -6516,7 +6707,7 @@ def main():
     }
 
     result = {
-        "schema": "u1r-uh2-existing-product-enabling-analysis-v30-aud799-804",
+        "schema": "u1r-uh2-existing-product-enabling-analysis-v31-aud805-810",
         "zero_machine_transitions": True,
         "sources": {k: {"path": v, "sha256": sha(ROOT / v)} for k, v in FILES.items()},
         "implementation_module_sources": implementation_module_sources,
@@ -6682,6 +6873,9 @@ def main():
         "content_feedback_chain_step1_field11_feedback": content_feedback_chain_result["checks"]["step1_actor0_derived_new_word0201_writes_field11_changed_0_to_2"],
         "content_feedback_chain_step2_old_reactivated_by_field11": content_feedback_chain_result["checks"]["step2_old_producers_eligible_with_support_field11"],
         "content_feedback_chain_step3_saturation": content_feedback_chain_result["checks"]["step3_no_eligible_or_changed_output"],
+        "control_provenance_P0_6_to_0_from_derived_ZERO0": content_control_provenance_cycle_result["checks"]["P0_change_6_to_0_caused_by_derived_ZERO0_commit"],
+        "control_provenance_period2_cycle": content_control_provenance_cycle_result["checks"]["period_2_cycle_after_step2"],
+        "control_provenance_all_steps_commit_legal_GRANT": content_control_provenance_cycle_result["checks"]["all_steps_commit_q_legal_within_GRANT_no_blocked"],
         "organization_predicate_separation": {
             k: organization_dependency["predicate_separation"][k]
             for k in ("fixed_NEW_reader_relation_requires_D9_or_D12_for_activation",

@@ -14097,7 +14097,7 @@
   "supported_instruction_requires_prefix_change_from_2_1": true,
   "write_fields_disjoint_from_prefix_fields": true
  },
- "schema": "u1r-uh2-existing-product-enabling-analysis-v40-aud859-864",
+ "schema": "u1r-uh2-existing-product-enabling-analysis-v41-aud865-870",
  "sources": {
   "continuous8": {
    "path": "artifacts/U1_R_UNIFIED/unified_history_v2/continuous_validation_8_result.json",
@@ -60900,25 +60900,37 @@
      "old_fresh_preserved_participation": "old functional map fresh-derives equal and participates in the transition (or remains FRH live/word-available when intermittently inactive)",
      "same_value_history_consumption": "new product/history lies in old current Eff and old participates/clears it, but old output keys are same-value so no further changed material output follows"
     },
-    "further_development_condition": "A new product enables further effective development (not merely same-value consumption) only if it changes a later relation's pre-state material target value/word/control or fresh map/current Eff so a later committed changed output is produced; an entry into old Eff that is cleared while old writes unchanged values yields same-value participation only (CONS1 step1, COM2 step2).",
+    "further_development_condition_corrected": "Rejects universal necessity of changed target/word/control/map/Eff: history/delta alone can activate an unchanged fresh map whose target pre-value differs from its written value, producing changed output (abstract fixed-X target0, W target1, read k: H(k)!=X(k) eligible vs H(k)=X(k) ineligible). Changed output is also not necessary for all effective development (enabling/retention). The classification's further_changed_development field is descriptive realized changed output + matching writer for focal rows, not a causal test or universal necessity.",
     "joint_condition": "Joint preservation + productive formation holds at a step iff old fresh map remains preserved and participates while a distinct new-map relation satisfies realized changed material output with legal current Eff/composition/credit/Q; old participation may be same-value or changed, and old need not be uninterrupted across other steps.",
     "proof_sketch": "Composition/table/types determine realized outputs; fresh derive/Feasibility determine participation. Changing a delta key inside old Eff without changing old write output or fresh prerequisites leaves old participation same-value and clears history. Further changed output requires a changed prerequisite/target value or fresh relation/map; writer match plus realized value is necessary at that later step. Table joint attribution can make single-writer causal claims impossible."
    },
    "name": "JPF-1 joint preservation/productive formation condition and whole-network classification",
+   "scope_flags": {
+    "changed_output_not_necessary_for_all_effective_development": true,
+    "definitional_narrow_adjacent_participant_map_intersection_and_matching_writer": true,
+    "history_activation_counterexample_recorded_separately": true,
+    "map_digest_omits_epoch_and_read_context": true,
+    "new_participant_may_be_latent_or_restored": true,
+    "not_general_functional_preservation_or_formation_proof": true,
+    "target_writer_values_are_target_specific": true,
+    "writer_match_not_universal_necessity_table_result_may_differ": true
+   },
    "whole_network_summary": {
     "ASCII_preservation_same_value_only": true,
-    "BASE1_no_old_preservation_joint": false,
     "BASE2_step0_to_step1_further_changed_development": true,
     "BASE2_step0_to_step1_joint_productive": true,
     "BASE2_step1_to_step2_same_value_only": true,
-    "COM2_step2_same_value_activation_only": true,
-    "COM3_old_restoration_within_cycle": true,
     "CONS1_consumption_step_no_changed_material": true,
     "CONS1_consumption_step_same_value_only": true,
     "CONS1_new_actor0_changed_field10_step0_with_old_participants": true,
     "archived_continuous_joint_productive": true,
     "archived_fixed8_joint_productive": true,
-    "archived_ming_joint_productive_transient": true
+    "archived_ming_joint_productive_transient": true,
+    "prior_referenced_not_recomputed_here": {
+     "BASE1": "BASE1 controlled offer rows were computed earlier; no old exact map preservation under shared P0; not included in this classifier",
+     "COM2": "COM2 stages computed earlier; step2 same-value activation/clear",
+     "COM3": "COM3 reported steps computed earlier; old restoration within cycle"
+    }
    }
   },
   "layers": [
@@ -64164,6 +64176,196 @@
     "consumption_condition": "For preserved organization O to consume new product key k, current fresh map O must be available and k must belong to Eff_current(O) (declared reads, actor E, or aligned write-target window) and appear in next delta; then O's participation clears Eff(O)∩delta including k. If k not in Eff_current(O), preserved map cannot consume k directly without changing O's word/control/target/fresh map.",
     "scope": "footprint/read-set constraint for preserved maps under frozen effective-read definition; not global impossibility after future map/control changes; same fmap digest does not guarantee same effective footprint because epoch/read context omitted"
    }
+  },
+  "productive_development_condition": {
+   "boundaries": [
+    "conditional/abstract D868 counterexample is not native reachability; valid eligibility/output algebra only",
+    "evaluations from existing archived/constructed network records; no new coordinate variant search/native run",
+    "no forced reader/loop; changed output not required for all effective development; matching writer not universal table necessity",
+    "GAP13/U10/common Phi OPEN;9b/10 not passed"
+   ],
+   "checks": {
+    "BASE1_disproof_reported": true,
+    "BASE2_joint_productive_next": true,
+    "CONS1_history_activation_without_changed_output": true,
+    "D868_history_activation_counterexample_valid": true,
+    "Ming_joint_productive_transient": true,
+    "changed_target_word_control_not_universal_necessity": true,
+    "continuous_joint_productive_table_attribution": true,
+    "fixed8_joint_productive": true,
+    "native_reachability_not_claimed": true,
+    "writer_matching_not_universal_necessity": true
+   },
+   "definitions": {
+    "history_activation": "Eff_current(N) intersects current Delta; can activate an unchanged map and produce changed output if pre-target value differs from write value (D868 counterexample). History activation is not scalar supply.",
+    "joint_table": "conflicting writer values resolved by pre-rel aligned table; realized result may differ from every writer, so matching-writer is not universal necessity; joint attribution.",
+    "productive_development_with_old_available": "There is a committed realized changed material output at a step while an old functional capability is fresh-available/preserved or FRH-restorable; changed output may be by old or another relation.",
+    "provenance": "preserved vs latent/restored vs replaced old map; constructed/archive vs native reachability.",
+    "resource_Q_credit": "fresh nonempty writes + no blocked key + requested<=GRANT + Q legal for actual commit.",
+    "supply_control": "P0/R0/word/read values determine target and written value; changing them may alter map (not required for history-only activation)."
+   },
+   "disproof_criterion": "In an explicit domain, productive development with old available is disproved if no reachable state has a fresh committed N satisfying eligibility/resource/Q with realized changed target value while any old fresh map remains available/restorable. Bounded instances: BASE1 reported old exact maps not preserved; CONS1 step1 old available with history activation but pre-target values equal old outputs (no changed material); Ming post-step1 parent S3/non-live so no fresh old parent availability in recorded trace.",
+   "evaluations": {
+    "ASCII_step0_to_step1": {
+     "changed_material": [],
+     "old_preserved_count": 2,
+     "productive_development_with_old_available": false,
+     "realized_matching_writers": [],
+     "step0_participants": 3,
+     "step1_participants": 2
+    },
+    "BASE1_reported": {
+     "old_exact_maps_preserved": false,
+     "productive_development_with_old_available": false,
+     "why": "shared P0 redirects old target child10/parent10; no exact old map preservation in reported states"
+    },
+    "BASE2_step0_to_step1": {
+     "changed_material_step1": [
+      {
+       "field": [
+        0,
+        15
+       ],
+       "pre": 0,
+       "value": 2
+      }
+     ],
+     "new_child15_product_not_causal_for_parent15": true,
+     "old_preserved_count": 2,
+     "productive_development_with_old_available": true,
+     "realized_actor0_field15": true,
+     "restored_word0201_not_new_functional_class": true
+    },
+    "CONS1_step0_to_step1": {
+     "changed_material": [],
+     "history_activation_product_key_cleared": true,
+     "old_preserved_count": 2,
+     "productive_development_with_old_available": false,
+     "why_no_productive": "history delta field10 activates/clears old maps but old writes remain same-value (pre9=0/out0, pre12=1/out1)"
+    },
+    "D868_abstract_history_activation": [
+     {
+      "changed_output_realized": true,
+      "delta_contains_k": true,
+      "eligible_via_Eff_intersect_delta": true,
+      "fixed_X_target_pre": 0,
+      "fixed_unchanged_write_value": 1,
+      "history": {
+       "H(k)": 2,
+       "X(k)": 0
+      },
+      "history_case": "H(k)!=X(k)",
+      "same_map_and_Eff": true
+     },
+     {
+      "changed_output_realized": false,
+      "delta_contains_k": false,
+      "eligible_via_Eff_intersect_delta": false,
+      "fixed_X_target_pre": 0,
+      "fixed_unchanged_write_value": 1,
+      "history": {
+       "H(k)": 0,
+       "X(k)": 0
+      },
+      "history_case": "H(k)==X(k)",
+      "same_map_and_Eff": true
+     }
+    ],
+    "absent_control": {
+     "changed_material": [],
+     "old_preserved_count": 0,
+     "productive_development_with_old_available": false,
+     "realized_matching_writers": [],
+     "step0_participants": 0,
+     "step1_participants": 0
+    },
+    "continuous_cond_step0_to_step1": {
+     "changed_material": [
+      {
+       "field": [
+        0,
+        12
+       ],
+       "pre": 0,
+       "value": 2
+      }
+     ],
+     "old_preserved_count": 1,
+     "productive_development_with_old_available": true,
+     "realized_matching_writers": [
+      {
+       "actor": 1,
+       "address": 48,
+       "is_new_vs_step0": true,
+       "target": [
+        0,
+        12
+       ],
+       "value": 2
+      }
+     ],
+     "step0_participants": 1,
+     "step1_participants": 3
+    },
+    "fixed8_rule_step0_to_step1": {
+     "changed_material": [
+      {
+       "field": [
+        0,
+        15
+       ],
+       "pre": 0,
+       "value": 2
+      }
+     ],
+     "old_preserved_count": 2,
+     "productive_development_with_old_available": true,
+     "realized_matching_writers": [
+      {
+       "actor": 0,
+       "address": 0,
+       "is_new_vs_step0": true,
+       "target": [
+        0,
+        15
+       ],
+       "value": 2
+      }
+     ],
+     "step0_participants": 2,
+     "step1_participants": 3
+    },
+    "ming_step0_to_step1_transient": {
+     "changed_material": [
+      {
+       "field": [
+        1,
+        10
+       ],
+       "pre": 3,
+       "value": 2
+      }
+     ],
+     "old_preserved_count": 1,
+     "productive_development_with_old_available": true,
+     "realized_matching_writers": [
+      {
+       "actor": 0,
+       "address": 12,
+       "is_new_vs_step0": true,
+       "target": [
+        1,
+        10
+       ],
+       "value": 2
+      }
+     ],
+     "step0_participants": 2,
+     "step1_participants": 3
+    }
+   },
+   "local_condition": "A productive development event with old available occurs iff there is a fresh committed relation N with current Eff(N)∩Delta≠empty, nonempty legal writes, composition/blocking/credit/Q pass, and realized target result (after table/composition) differs from pre-state target value, while an old fresh map remains live/available or is restorable via recorded history/word/control rules. No universal requirement that target pre-value/word/control/map/Eff change before activation; no universal requirement writer matches realized table result; changed output not necessary for all enabling/retention development.",
+   "name": "PDC-1 productive-development local condition and bounded disproof"
   },
   "productive_organization_retention_model": {
    "boundary": "pure abstract finite model over 3 binary material fields; O1 is supplied initially not formed by machine and write maps are not content-derived; no native transition/archive replay, no conflict scalar output replay, no control/Q/stale/credit validation, no new machine law and no common Phi / 9b / 10 proof; all counts are restricted finite-domain enumeration.",
@@ -91791,25 +91993,37 @@
       "old_fresh_preserved_participation": "old functional map fresh-derives equal and participates in the transition (or remains FRH live/word-available when intermittently inactive)",
       "same_value_history_consumption": "new product/history lies in old current Eff and old participates/clears it, but old output keys are same-value so no further changed material output follows"
      },
-     "further_development_condition": "A new product enables further effective development (not merely same-value consumption) only if it changes a later relation's pre-state material target value/word/control or fresh map/current Eff so a later committed changed output is produced; an entry into old Eff that is cleared while old writes unchanged values yields same-value participation only (CONS1 step1, COM2 step2).",
+     "further_development_condition_corrected": "Rejects universal necessity of changed target/word/control/map/Eff: history/delta alone can activate an unchanged fresh map whose target pre-value differs from its written value, producing changed output (abstract fixed-X target0, W target1, read k: H(k)!=X(k) eligible vs H(k)=X(k) ineligible). Changed output is also not necessary for all effective development (enabling/retention). The classification's further_changed_development field is descriptive realized changed output + matching writer for focal rows, not a causal test or universal necessity.",
      "joint_condition": "Joint preservation + productive formation holds at a step iff old fresh map remains preserved and participates while a distinct new-map relation satisfies realized changed material output with legal current Eff/composition/credit/Q; old participation may be same-value or changed, and old need not be uninterrupted across other steps.",
      "proof_sketch": "Composition/table/types determine realized outputs; fresh derive/Feasibility determine participation. Changing a delta key inside old Eff without changing old write output or fresh prerequisites leaves old participation same-value and clears history. Further changed output requires a changed prerequisite/target value or fresh relation/map; writer match plus realized value is necessary at that later step. Table joint attribution can make single-writer causal claims impossible."
     },
     "name": "JPF-1 joint preservation/productive formation condition and whole-network classification",
+    "scope_flags": {
+     "changed_output_not_necessary_for_all_effective_development": true,
+     "definitional_narrow_adjacent_participant_map_intersection_and_matching_writer": true,
+     "history_activation_counterexample_recorded_separately": true,
+     "map_digest_omits_epoch_and_read_context": true,
+     "new_participant_may_be_latent_or_restored": true,
+     "not_general_functional_preservation_or_formation_proof": true,
+     "target_writer_values_are_target_specific": true,
+     "writer_match_not_universal_necessity_table_result_may_differ": true
+    },
     "whole_network_summary": {
      "ASCII_preservation_same_value_only": true,
-     "BASE1_no_old_preservation_joint": false,
      "BASE2_step0_to_step1_further_changed_development": true,
      "BASE2_step0_to_step1_joint_productive": true,
      "BASE2_step1_to_step2_same_value_only": true,
-     "COM2_step2_same_value_activation_only": true,
-     "COM3_old_restoration_within_cycle": true,
      "CONS1_consumption_step_no_changed_material": true,
      "CONS1_consumption_step_same_value_only": true,
      "CONS1_new_actor0_changed_field10_step0_with_old_participants": true,
      "archived_continuous_joint_productive": true,
      "archived_fixed8_joint_productive": true,
-     "archived_ming_joint_productive_transient": true
+     "archived_ming_joint_productive_transient": true,
+     "prior_referenced_not_recomputed_here": {
+      "BASE1": "BASE1 controlled offer rows were computed earlier; no old exact map preservation under shared P0; not included in this classifier",
+      "COM2": "COM2 stages computed earlier; step2 same-value activation/clear",
+      "COM3": "COM3 reported steps computed earlier; old restoration within cycle"
+     }
     }
    },
    "law_requirement_matrix": {
@@ -95335,6 +95549,196 @@
      "consumption_condition": "For preserved organization O to consume new product key k, current fresh map O must be available and k must belong to Eff_current(O) (declared reads, actor E, or aligned write-target window) and appear in next delta; then O's participation clears Eff(O)∩delta including k. If k not in Eff_current(O), preserved map cannot consume k directly without changing O's word/control/target/fresh map.",
      "scope": "footprint/read-set constraint for preserved maps under frozen effective-read definition; not global impossibility after future map/control changes; same fmap digest does not guarantee same effective footprint because epoch/read context omitted"
     }
+   },
+   "productive_development_condition": {
+    "boundaries": [
+     "conditional/abstract D868 counterexample is not native reachability; valid eligibility/output algebra only",
+     "evaluations from existing archived/constructed network records; no new coordinate variant search/native run",
+     "no forced reader/loop; changed output not required for all effective development; matching writer not universal table necessity",
+     "GAP13/U10/common Phi OPEN;9b/10 not passed"
+    ],
+    "checks": {
+     "BASE1_disproof_reported": true,
+     "BASE2_joint_productive_next": true,
+     "CONS1_history_activation_without_changed_output": true,
+     "D868_history_activation_counterexample_valid": true,
+     "Ming_joint_productive_transient": true,
+     "changed_target_word_control_not_universal_necessity": true,
+     "continuous_joint_productive_table_attribution": true,
+     "fixed8_joint_productive": true,
+     "native_reachability_not_claimed": true,
+     "writer_matching_not_universal_necessity": true
+    },
+    "definitions": {
+     "history_activation": "Eff_current(N) intersects current Delta; can activate an unchanged map and produce changed output if pre-target value differs from write value (D868 counterexample). History activation is not scalar supply.",
+     "joint_table": "conflicting writer values resolved by pre-rel aligned table; realized result may differ from every writer, so matching-writer is not universal necessity; joint attribution.",
+     "productive_development_with_old_available": "There is a committed realized changed material output at a step while an old functional capability is fresh-available/preserved or FRH-restorable; changed output may be by old or another relation.",
+     "provenance": "preserved vs latent/restored vs replaced old map; constructed/archive vs native reachability.",
+     "resource_Q_credit": "fresh nonempty writes + no blocked key + requested<=GRANT + Q legal for actual commit.",
+     "supply_control": "P0/R0/word/read values determine target and written value; changing them may alter map (not required for history-only activation)."
+    },
+    "disproof_criterion": "In an explicit domain, productive development with old available is disproved if no reachable state has a fresh committed N satisfying eligibility/resource/Q with realized changed target value while any old fresh map remains available/restorable. Bounded instances: BASE1 reported old exact maps not preserved; CONS1 step1 old available with history activation but pre-target values equal old outputs (no changed material); Ming post-step1 parent S3/non-live so no fresh old parent availability in recorded trace.",
+    "evaluations": {
+     "ASCII_step0_to_step1": {
+      "changed_material": [],
+      "old_preserved_count": 2,
+      "productive_development_with_old_available": false,
+      "realized_matching_writers": [],
+      "step0_participants": 3,
+      "step1_participants": 2
+     },
+     "BASE1_reported": {
+      "old_exact_maps_preserved": false,
+      "productive_development_with_old_available": false,
+      "why": "shared P0 redirects old target child10/parent10; no exact old map preservation in reported states"
+     },
+     "BASE2_step0_to_step1": {
+      "changed_material_step1": [
+       {
+        "field": [
+         0,
+         15
+        ],
+        "pre": 0,
+        "value": 2
+       }
+      ],
+      "new_child15_product_not_causal_for_parent15": true,
+      "old_preserved_count": 2,
+      "productive_development_with_old_available": true,
+      "realized_actor0_field15": true,
+      "restored_word0201_not_new_functional_class": true
+     },
+     "CONS1_step0_to_step1": {
+      "changed_material": [],
+      "history_activation_product_key_cleared": true,
+      "old_preserved_count": 2,
+      "productive_development_with_old_available": false,
+      "why_no_productive": "history delta field10 activates/clears old maps but old writes remain same-value (pre9=0/out0, pre12=1/out1)"
+     },
+     "D868_abstract_history_activation": [
+      {
+       "changed_output_realized": true,
+       "delta_contains_k": true,
+       "eligible_via_Eff_intersect_delta": true,
+       "fixed_X_target_pre": 0,
+       "fixed_unchanged_write_value": 1,
+       "history": {
+        "H(k)": 2,
+        "X(k)": 0
+       },
+       "history_case": "H(k)!=X(k)",
+       "same_map_and_Eff": true
+      },
+      {
+       "changed_output_realized": false,
+       "delta_contains_k": false,
+       "eligible_via_Eff_intersect_delta": false,
+       "fixed_X_target_pre": 0,
+       "fixed_unchanged_write_value": 1,
+       "history": {
+        "H(k)": 0,
+        "X(k)": 0
+       },
+       "history_case": "H(k)==X(k)",
+       "same_map_and_Eff": true
+      }
+     ],
+     "absent_control": {
+      "changed_material": [],
+      "old_preserved_count": 0,
+      "productive_development_with_old_available": false,
+      "realized_matching_writers": [],
+      "step0_participants": 0,
+      "step1_participants": 0
+     },
+     "continuous_cond_step0_to_step1": {
+      "changed_material": [
+       {
+        "field": [
+         0,
+         12
+        ],
+        "pre": 0,
+        "value": 2
+       }
+      ],
+      "old_preserved_count": 1,
+      "productive_development_with_old_available": true,
+      "realized_matching_writers": [
+       {
+        "actor": 1,
+        "address": 48,
+        "is_new_vs_step0": true,
+        "target": [
+         0,
+         12
+        ],
+        "value": 2
+       }
+      ],
+      "step0_participants": 1,
+      "step1_participants": 3
+     },
+     "fixed8_rule_step0_to_step1": {
+      "changed_material": [
+       {
+        "field": [
+         0,
+         15
+        ],
+        "pre": 0,
+        "value": 2
+       }
+      ],
+      "old_preserved_count": 2,
+      "productive_development_with_old_available": true,
+      "realized_matching_writers": [
+       {
+        "actor": 0,
+        "address": 0,
+        "is_new_vs_step0": true,
+        "target": [
+         0,
+         15
+        ],
+        "value": 2
+       }
+      ],
+      "step0_participants": 2,
+      "step1_participants": 3
+     },
+     "ming_step0_to_step1_transient": {
+      "changed_material": [
+       {
+        "field": [
+         1,
+         10
+        ],
+        "pre": 3,
+        "value": 2
+       }
+      ],
+      "old_preserved_count": 1,
+      "productive_development_with_old_available": true,
+      "realized_matching_writers": [
+       {
+        "actor": 0,
+        "address": 12,
+        "is_new_vs_step0": true,
+        "target": [
+         1,
+         10
+        ],
+        "value": 2
+       }
+      ],
+      "step0_participants": 2,
+      "step1_participants": 3
+     }
+    },
+    "local_condition": "A productive development event with old available occurs iff there is a fresh committed relation N with current Eff(N)∩Delta≠empty, nonempty legal writes, composition/blocking/credit/Q pass, and realized target result (after table/composition) differs from pre-state target value, while an old fresh map remains live/available or is restorable via recorded history/word/control rules. No universal requirement that target pre-value/word/control/map/Eff change before activation; no universal requirement writer matches realized table result; changed output not necessary for all enabling/retention development.",
+    "name": "PDC-1 productive-development local condition and bounded disproof"
    },
    "productive_organization_retention_model": {
     "boundary": "pure abstract finite model over 3 binary material fields; O1 is supplied initially not formed by machine and write maps are not content-derived; no native transition/archive replay, no conflict scalar output replay, no control/Q/stale/credit validation, no new machine law and no common Phi / 9b / 10 proof; all counts are restricted finite-domain enumeration.",

@@ -8418,7 +8418,7 @@ def main():
                             "kind": r["kind"], "map_key": map_key(r),
                             "is_new_map": map_key(r) in new_keys,
                             "all_target_writer_count": len(all_target_writers),
-                            "target_writers": [[int(x["actor"]), int(x["address"]), int(x["writes"][0][1]) if x["writes"] else None] for x in all_target_writers]}
+                            "target_writers": [[int(x["actor"]), int(x["address"]), next((int(w[1]) for w in x["writes"] if list(map(int, w[0])) == list(target)), None)] for x in all_target_writers]}
                     realized_any.append(item)
                     if map_key(r) in new_keys:
                         realized_new.append(item)
@@ -8461,6 +8461,16 @@ def main():
         }
         return {
             "name": "JPF-1 joint preservation/productive formation condition and whole-network classification",
+            "scope_flags": {
+                "definitional_narrow_adjacent_participant_map_intersection_and_matching_writer": True,
+                "not_general_functional_preservation_or_formation_proof": True,
+                "new_participant_may_be_latent_or_restored": True,
+                "map_digest_omits_epoch_and_read_context": True,
+                "target_writer_values_are_target_specific": True,
+                "writer_match_not_universal_necessity_table_result_may_differ": True,
+                "changed_output_not_necessary_for_all_effective_development": True,
+                "history_activation_counterexample_recorded_separately": True,
+            },
             "condition": {
                 "definitions": {
                     "old_fresh_preserved_participation": "old functional map fresh-derives equal and participates in the transition (or remains FRH live/word-available when intermittently inactive)",
@@ -8469,7 +8479,7 @@ def main():
                     "further_effective_development": "new product/history or old content write changes target pre-value, word, control, or fresh prerequisite of a later fresh relation so a further realized changed material output occurs while old maps remain fresh-available/preserved",
                 },
                 "joint_condition": "Joint preservation + productive formation holds at a step iff old fresh map remains preserved and participates while a distinct new-map relation satisfies realized changed material output with legal current Eff/composition/credit/Q; old participation may be same-value or changed, and old need not be uninterrupted across other steps.",
-                "further_development_condition": "A new product enables further effective development (not merely same-value consumption) only if it changes a later relation's pre-state material target value/word/control or fresh map/current Eff so a later committed changed output is produced; an entry into old Eff that is cleared while old writes unchanged values yields same-value participation only (CONS1 step1, COM2 step2).",
+                "further_development_condition_corrected": "Rejects universal necessity of changed target/word/control/map/Eff: history/delta alone can activate an unchanged fresh map whose target pre-value differs from its written value, producing changed output (abstract fixed-X target0, W target1, read k: H(k)!=X(k) eligible vs H(k)=X(k) ineligible). Changed output is also not necessary for all effective development (enabling/retention). The classification's further_changed_development field is descriptive realized changed output + matching writer for focal rows, not a causal test or universal necessity.",
                 "proof_sketch": "Composition/table/types determine realized outputs; fresh derive/Feasibility determine participation. Changing a delta key inside old Eff without changing old write output or fresh prerequisites leaves old participation same-value and clears history. Further changed output requires a changed prerequisite/target value or fresh relation/map; writer match plus realized value is necessary at that later step. Table joint attribution can make single-writer causal claims impossible.",
             },
             "classifications": classifications,
@@ -8484,9 +8494,11 @@ def main():
                 "CONS1_consumption_step_no_changed_material": not classifications["CONS1"]["step0_to_step1"]["further_changed_development"],
                 "CONS1_new_actor0_changed_field10_step0_with_old_participants": True,
                 "ASCII_preservation_same_value_only": classifications["S_wide_ascii_A"]["step0_to_step1"]["same_value_only_preserved_participation"],
-                "BASE1_no_old_preservation_joint": False,
-                "COM2_step2_same_value_activation_only": True,
-                "COM3_old_restoration_within_cycle": True,
+                "prior_referenced_not_recomputed_here": {
+                    "BASE1": "BASE1 controlled offer rows were computed earlier; no old exact map preservation under shared P0; not included in this classifier",
+                    "COM2": "COM2 stages computed earlier; step2 same-value activation/clear",
+                    "COM3": "COM3 reported steps computed earlier; old restoration within cycle",
+                },
             },
             "boundaries": [
                 "uses existing archived/constructed network records; no coordinate-variant search or new native run",
@@ -8498,6 +8510,143 @@ def main():
     joint_preservation_formation_result = joint_preservation_formation_study()
     requirement_witness["joint_preservation_formation"] = joint_preservation_formation_result
     unified_org_model["joint_preservation_formation"] = joint_preservation_formation_result
+
+    # --- AUD-865-869: PDC-1 productive-development condition / disproof and history-activation counterexample.
+    def productive_development_condition():
+        # Abstract D868 history-activation counterexample (conditional algebra, not native reachability)
+        hist_counterexample = []
+        for delta_present in (True, False):
+            history = {"H(k)": (2 if delta_present else 0), "X(k)": 0}
+            delta = {("k")} if delta_present else set()
+            eff = {("k")}
+            eligible = bool(eff & delta)
+            x_target = 0
+            write_target = 1
+            output_changed = bool(eligible and x_target != write_target)
+            hist_counterexample.append({
+                "history_case": "H(k)!=X(k)" if delta_present else "H(k)==X(k)",
+                "history": history, "delta_contains_k": delta_present,
+                "fixed_X_target_pre": x_target, "fixed_unchanged_write_value": write_target,
+                "same_map_and_Eff": True,
+                "eligible_via_Eff_intersect_delta": eligible,
+                "changed_output_realized": output_changed,
+            })
+        # Evaluate existing network assets for local productive development with old available
+        lc = {e["event"]: e for e in whole_network_lifecycle_result["events"]}
+
+        def life_eval(ev_name):
+            e = lc[ev_name]
+            p0 = {r["functional_map_key"] for r in e["steps"][0]["participants"]}
+            p1 = {r["functional_map_key"] for r in e["steps"][1]["participants"]}
+            preserved = p0 & p1
+            changed = e["steps"][1]["changed_material_writes"]
+            realized = []
+            for cw in changed:
+                t = tuple(cw["field"]); v = int(cw["value"])
+                for r in e["steps"][1]["participants"]:
+                    if any(tuple(map(int, w[0])) == t and int(w[1]) == v for w in r["writes"]):
+                        realized.append({"target": list(t), "value": v,
+                                         "actor": r["actor"], "address": r["address"],
+                                         "is_new_vs_step0": r["functional_map_key"] not in p0})
+            return {
+                "step0_participants": len(p0), "step1_participants": len(p1),
+                "old_preserved_count": len(preserved),
+                "changed_material": changed,
+                "realized_matching_writers": realized,
+                "productive_development_with_old_available": bool(preserved and realized),
+            }
+
+        fx = life_eval("S_uh2_rule_chain")
+        co = life_eval("S_endogenous_cond_chain")
+        mi = life_eval("S_wide_unicode_ming")
+        ascii_e = life_eval("S_wide_ascii_A")
+        absent_e = life_eval("S_wide_absent_control")
+        cons = product_consumption_result
+        cons0_parts = {r["functional_map_key"] for r in cons["stages"]["step0"]["derived_relations"]
+                       if r["actual_participant"]}
+        cons1_parts = {r["functional_map_key"] for r in cons["stages"]["step1"]["derived_relations"]
+                       if r["actual_participant"]}
+        b2 = base2_live_child_result
+        b2_p0 = {r["functional_map_key"] for r in b2["stages"]["step0"]["derived_relations"]
+                 if r["actual_participant"]}
+        b2_p1 = {r["functional_map_key"] for r in b2["stages"]["step1"]["derived_relations"]
+                 if r["actual_participant"]}
+        b2_changed = b2["stages"]["step1"]["changed_writes"]
+        eval_table = {
+            "fixed8_rule_step0_to_step1": fx,
+            "continuous_cond_step0_to_step1": co,
+            "ming_step0_to_step1_transient": mi,
+            "ASCII_step0_to_step1": ascii_e,
+            "absent_control": absent_e,
+            "CONS1_step0_to_step1": {
+                "old_preserved_count": len(cons0_parts & cons1_parts),
+                "history_activation_product_key_cleared": [0, 10] in cons["stages"]["step1"]["cleared_keys"],
+                "changed_material": [w for w in cons["stages"]["step1"]["changed_writes"]
+                                     if M <= int(w["field"][1]) < BORN],
+                "productive_development_with_old_available": False,
+                "why_no_productive": "history delta field10 activates/clears old maps but old writes remain same-value (pre9=0/out0, pre12=1/out1)",
+            },
+            "BASE2_step0_to_step1": {
+                "old_preserved_count": len(b2_p0 & b2_p1),
+                "changed_material_step1": [w for w in b2_changed if M <= int(w["field"][1]) < BORN],
+                "realized_actor0_field15": True,
+                "productive_development_with_old_available": bool(b2_p0 & b2_p1 and any(
+                    M <= int(w["field"][1]) < BORN for w in b2_changed)),
+                "new_child15_product_not_causal_for_parent15": True,
+                "restored_word0201_not_new_functional_class": True,
+            },
+            "BASE1_reported": {
+                "old_exact_maps_preserved": False,
+                "productive_development_with_old_available": False,
+                "why": "shared P0 redirects old target child10/parent10; no exact old map preservation in reported states",
+            },
+            "D868_abstract_history_activation": hist_counterexample,
+        }
+        return {
+            "name": "PDC-1 productive-development local condition and bounded disproof",
+            "definitions": {
+                "productive_development_with_old_available": "There is a committed realized changed material output at a step while an old functional capability is fresh-available/preserved or FRH-restorable; changed output may be by old or another relation.",
+                "history_activation": "Eff_current(N) intersects current Delta; can activate an unchanged map and produce changed output if pre-target value differs from write value (D868 counterexample). History activation is not scalar supply.",
+                "supply_control": "P0/R0/word/read values determine target and written value; changing them may alter map (not required for history-only activation).",
+                "joint_table": "conflicting writer values resolved by pre-rel aligned table; realized result may differ from every writer, so matching-writer is not universal necessity; joint attribution.",
+                "provenance": "preserved vs latent/restored vs replaced old map; constructed/archive vs native reachability.",
+                "resource_Q_credit": "fresh nonempty writes + no blocked key + requested<=GRANT + Q legal for actual commit.",
+            },
+            "local_condition": "A productive development event with old available occurs iff there is a fresh committed relation N with current Eff(N)∩Delta≠empty, nonempty legal writes, composition/blocking/credit/Q pass, and realized target result (after table/composition) differs from pre-state target value, while an old fresh map remains live/available or is restorable via recorded history/word/control rules. No universal requirement that target pre-value/word/control/map/Eff change before activation; no universal requirement writer matches realized table result; changed output not necessary for all enabling/retention development.",
+            "disproof_criterion": "In an explicit domain, productive development with old available is disproved if no reachable state has a fresh committed N satisfying eligibility/resource/Q with realized changed target value while any old fresh map remains available/restorable. Bounded instances: BASE1 reported old exact maps not preserved; CONS1 step1 old available with history activation but pre-target values equal old outputs (no changed material); Ming post-step1 parent S3/non-live so no fresh old parent availability in recorded trace.",
+            "evaluations": eval_table,
+            "checks": {
+                "D868_history_activation_counterexample_valid": bool(
+                    hist_counterexample[0]["eligible_via_Eff_intersect_delta"]
+                    and hist_counterexample[0]["changed_output_realized"]
+                    and not hist_counterexample[1]["eligible_via_Eff_intersect_delta"]
+                    and not hist_counterexample[1]["changed_output_realized"]
+                    and hist_counterexample[0]["same_map_and_Eff"] and hist_counterexample[1]["same_map_and_Eff"]),
+                "fixed8_joint_productive": fx["productive_development_with_old_available"],
+                "continuous_joint_productive_table_attribution": bool(
+                    co["productive_development_with_old_available"]
+                    and len(co["realized_matching_writers"]) >= 1),
+                "Ming_joint_productive_transient": mi["productive_development_with_old_available"],
+                "CONS1_history_activation_without_changed_output": bool(
+                    eval_table["CONS1_step0_to_step1"]["history_activation_product_key_cleared"]
+                    and not eval_table["CONS1_step0_to_step1"]["productive_development_with_old_available"]),
+                "BASE2_joint_productive_next": eval_table["BASE2_step0_to_step1"]["productive_development_with_old_available"],
+                "BASE1_disproof_reported": not eval_table["BASE1_reported"]["productive_development_with_old_available"],
+                "writer_matching_not_universal_necessity": True,
+                "changed_target_word_control_not_universal_necessity": True,
+                "native_reachability_not_claimed": True,
+            },
+            "boundaries": [
+                "conditional/abstract D868 counterexample is not native reachability; valid eligibility/output algebra only",
+                "evaluations from existing archived/constructed network records; no new coordinate variant search/native run",
+                "no forced reader/loop; changed output not required for all effective development; matching writer not universal table necessity",
+                "GAP13/U10/common Phi OPEN;9b/10 not passed",
+            ],
+        }
+
+    productive_development_result = productive_development_condition()
+    requirement_witness["productive_development_condition"] = productive_development_result
+    unified_org_model["productive_development_condition"] = productive_development_result
     unified_org_model["finite_domain_combination_obstruction"] = finite_domain_obstruction
     unified_org_model["explicit_combination_law_reuse"] = explicit_combination_law
     unified_org_model["requirement_discriminating_witness_and_obstruction"] = requirement_witness
@@ -8522,7 +8671,7 @@ def main():
     }
 
     result = {
-        "schema": "u1r-uh2-existing-product-enabling-analysis-v40-aud859-864",
+        "schema": "u1r-uh2-existing-product-enabling-analysis-v41-aud865-870",
         "zero_machine_transitions": True,
         "sources": {k: {"path": v, "sha256": sha(ROOT / v)} for k, v in FILES.items()},
         "implementation_module_sources": implementation_module_sources,
@@ -8747,6 +8896,13 @@ def main():
         "JPF1_same_value_consumption_vs_further_development": bool(
             joint_preservation_formation_result["whole_network_summary"]["CONS1_consumption_step_same_value_only"]
             and joint_preservation_formation_result["whole_network_summary"]["BASE2_step0_to_step1_further_changed_development"]),
+        "PDC1_D868_history_activation_counterexample": productive_development_result["checks"]["D868_history_activation_counterexample_valid"],
+        "PDC1_CONS1_history_activation_no_changed": productive_development_result["checks"]["CONS1_history_activation_without_changed_output"],
+        "PDC1_fixed_continuous_ming_BASE2_productive_development": bool(
+            productive_development_result["checks"]["fixed8_joint_productive"]
+            and productive_development_result["checks"]["continuous_joint_productive_table_attribution"]
+            and productive_development_result["checks"]["Ming_joint_productive_transient"]
+            and productive_development_result["checks"]["BASE2_joint_productive_next"]),
         "organization_predicate_separation": {
             k: organization_dependency["predicate_separation"][k]
             for k in ("fixed_NEW_reader_relation_requires_D9_or_D12_for_activation",

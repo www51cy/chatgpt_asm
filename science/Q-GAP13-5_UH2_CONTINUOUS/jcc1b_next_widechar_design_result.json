@@ -1,5 +1,5 @@
 {
- "audit_correction_ref": "D AUD-997-1002",
+ "audit_correction_ref": "D AUD-997-1002 + AUD-1003-1006",
  "authorization_status": "NO_NATIVE_RUN_AUTHORIZED_THIS_ROUND; not a confirmation native prereg; future native requires separate purpose, D admission, and user one-shot authorization",
  "consumer_and_causal_tests": {
   "adjacent_edge_count": 5,
@@ -84,13 +84,13 @@
   "adjacent_strict_necessary_chain_count": 0,
   "all_candidate_count": 5,
   "all_candidates_necessary_complete_chain_count": 0,
+  "all_candidates_product_value_single_cut_necessary_count": 3,
   "all_candidates_strict_sustained_value_identity_count": 0,
   "all_product_before_read_candidates": [
    {
-    "all_intermediate_boundaries_value_equal": false,
-    "all_intermediate_phases_value_equal": false,
     "candidate_product_before_read_with_own_reader_change": true,
     "complete_strict_chain": false,
+    "intermediate_stages_all_phases_and_boundaries_equal": false,
     "producer": [
      1,
      48,
@@ -140,6 +140,7 @@
     "reader_actual_get_value": 2,
     "reader_own_realized_material_count": 1,
     "reader_single_cut_necessary": true,
+    "reader_single_cut_necessary_product_value": true,
     "reader_single_cut_test": {
      "baseline_material_changes": [
       [
@@ -167,18 +168,19 @@
      ],
      "cut_reader_realized_count": 0,
      "material_result_changed": true,
+     "reader_specific_identity_change_is_not_necessity": true,
      "reader_specific_realization_lost": true,
      "status": "COMMIT"
     },
     "reader_stage": 2,
+    "reader_stage_pre_read_phases_equal_excluding_post_reader_Y": false,
     "strict_sustained_value_identity_chain_candidate": false,
     "value_identity": false
    },
    {
-    "all_intermediate_boundaries_value_equal": false,
-    "all_intermediate_phases_value_equal": false,
     "candidate_product_before_read_with_own_reader_change": true,
     "complete_strict_chain": false,
+    "intermediate_stages_all_phases_and_boundaries_equal": false,
     "producer": [
      1,
      48,
@@ -228,6 +230,7 @@
     "reader_actual_get_value": 1,
     "reader_own_realized_material_count": 1,
     "reader_single_cut_necessary": true,
+    "reader_single_cut_necessary_product_value": true,
     "reader_single_cut_test": {
      "baseline_material_changes": [
       [
@@ -242,18 +245,19 @@
      "cut_material_changes": [],
      "cut_reader_realized_count": 0,
      "material_result_changed": true,
+     "reader_specific_identity_change_is_not_necessity": true,
      "reader_specific_realization_lost": true,
      "status": "COMMIT"
     },
     "reader_stage": 3,
+    "reader_stage_pre_read_phases_equal_excluding_post_reader_Y": false,
     "strict_sustained_value_identity_chain_candidate": false,
     "value_identity": false
    },
    {
-    "all_intermediate_boundaries_value_equal": false,
-    "all_intermediate_phases_value_equal": false,
     "candidate_product_before_read_with_own_reader_change": true,
     "complete_strict_chain": false,
+    "intermediate_stages_all_phases_and_boundaries_equal": false,
     "producer": [
      1,
      36,
@@ -302,7 +306,8 @@
     ],
     "reader_actual_get_value": 1,
     "reader_own_realized_material_count": 1,
-    "reader_single_cut_necessary": true,
+    "reader_single_cut_necessary": false,
+    "reader_single_cut_necessary_product_value": false,
     "reader_single_cut_test": {
      "baseline_material_changes": [
       [
@@ -324,18 +329,19 @@
      ],
      "cut_reader_realized_count": 0,
      "material_result_changed": false,
+     "reader_specific_identity_change_is_not_necessity": true,
      "reader_specific_realization_lost": true,
      "status": "COMMIT"
     },
     "reader_stage": 7,
+    "reader_stage_pre_read_phases_equal_excluding_post_reader_Y": false,
     "strict_sustained_value_identity_chain_candidate": false,
     "value_identity": false
    },
    {
-    "all_intermediate_boundaries_value_equal": false,
-    "all_intermediate_phases_value_equal": false,
     "candidate_product_before_read_with_own_reader_change": true,
     "complete_strict_chain": false,
+    "intermediate_stages_all_phases_and_boundaries_equal": false,
     "producer": [
      1,
      36,
@@ -384,7 +390,8 @@
     ],
     "reader_actual_get_value": 1,
     "reader_own_realized_material_count": 1,
-    "reader_single_cut_necessary": true,
+    "reader_single_cut_necessary": false,
+    "reader_single_cut_necessary_product_value": false,
     "reader_single_cut_test": {
      "baseline_material_changes": [
       [
@@ -406,18 +413,19 @@
      ],
      "cut_reader_realized_count": 0,
      "material_result_changed": false,
+     "reader_specific_identity_change_is_not_necessity": true,
      "reader_specific_realization_lost": true,
      "status": "COMMIT"
     },
     "reader_stage": 7,
+    "reader_stage_pre_read_phases_equal_excluding_post_reader_Y": false,
     "strict_sustained_value_identity_chain_candidate": false,
     "value_identity": false
    },
    {
-    "all_intermediate_boundaries_value_equal": true,
-    "all_intermediate_phases_value_equal": false,
     "candidate_product_before_read_with_own_reader_change": true,
     "complete_strict_chain": false,
+    "intermediate_stages_all_phases_and_boundaries_equal": true,
     "producer": [
      1,
      48,
@@ -467,6 +475,7 @@
     "reader_actual_get_value": 1,
     "reader_own_realized_material_count": 1,
     "reader_single_cut_necessary": true,
+    "reader_single_cut_necessary_product_value": true,
     "reader_single_cut_test": {
      "baseline_material_changes": [
       [
@@ -481,12 +490,512 @@
      "cut_material_changes": [],
      "cut_reader_realized_count": 0,
      "material_result_changed": true,
+     "reader_specific_identity_change_is_not_necessity": true,
      "reader_specific_realization_lost": true,
      "status": "COMMIT"
     },
     "reader_stage": 3,
+    "reader_stage_pre_read_phases_equal_excluding_post_reader_Y": false,
     "strict_sustained_value_identity_chain_candidate": false,
     "value_identity": false
+   }
+  ],
+  "joint_reader_minimal_cut_groups": [
+   {
+    "baseline_material_changes": [
+     [
+      0,
+      9,
+      2,
+      0
+     ],
+     [
+      0,
+      12,
+      0,
+      1
+     ]
+    ],
+    "has_joint_only_helpful_pair_or_group": false,
+    "minimal_material_helping_sets": [
+     {
+      "cut_material_changes": [
+       [
+        0,
+        12,
+        0,
+        1
+       ]
+      ],
+      "keys": [
+       [
+        1,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           9
+          ],
+          0
+         ]
+        ]
+       ]
+      ],
+      "reader_keys_idx": [
+       0
+      ]
+     }
+    ],
+    "reader_count": 1,
+    "reader_keys": [
+     [
+      1,
+      48,
+      "WRITE",
+      [
+       0,
+       2,
+       0,
+       2
+      ],
+      [
+       [
+        [
+         0,
+         9
+        ],
+        0
+       ]
+      ]
+     ]
+    ],
+    "single_necessary_keys": [
+     [
+      [
+       1,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         0
+        ]
+       ]
+      ]
+     ]
+    ],
+    "stage": 2,
+    "subset_tests": [
+     {
+      "cut_material_changes": [
+       [
+        0,
+        12,
+        0,
+        1
+       ]
+      ],
+      "keys": [
+       [
+        1,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           9
+          ],
+          0
+         ]
+        ]
+       ]
+      ],
+      "material_result_changed": true,
+      "reader_indices": [
+       0
+      ],
+      "status": "COMMIT"
+     }
+    ]
+   },
+   {
+    "baseline_material_changes": [
+     [
+      0,
+      9,
+      1,
+      0
+     ]
+    ],
+    "has_joint_only_helpful_pair_or_group": false,
+    "minimal_material_helping_sets": [
+     {
+      "cut_material_changes": [],
+      "keys": [
+       [
+        1,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           9
+          ],
+          0
+         ]
+        ]
+       ]
+      ],
+      "reader_keys_idx": [
+       0
+      ]
+     }
+    ],
+    "reader_count": 1,
+    "reader_keys": [
+     [
+      1,
+      48,
+      "WRITE",
+      [
+       0,
+       2,
+       0,
+       2
+      ],
+      [
+       [
+        [
+         0,
+         9
+        ],
+        0
+       ]
+      ]
+     ]
+    ],
+    "single_necessary_keys": [
+     [
+      [
+       1,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         0
+        ]
+       ]
+      ]
+     ]
+    ],
+    "stage": 3,
+    "subset_tests": [
+     {
+      "cut_material_changes": [],
+      "keys": [
+       [
+        1,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           9
+          ],
+          0
+         ]
+        ]
+       ]
+      ],
+      "material_result_changed": true,
+      "reader_indices": [
+       0
+      ],
+      "status": "COMMIT"
+     }
+    ]
+   },
+   {
+    "baseline_material_changes": [
+     [
+      1,
+      9,
+      1,
+      0
+     ]
+    ],
+    "has_joint_only_helpful_pair_or_group": true,
+    "minimal_material_helping_sets": [
+     {
+      "cut_material_changes": [],
+      "keys": [
+       [
+        1,
+        20,
+        "WRITE",
+        [
+         0,
+         2,
+         2,
+         1
+        ],
+        [
+         [
+          [
+           1,
+           9
+          ],
+          0
+         ]
+        ]
+       ],
+       [
+        1,
+        36,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         1
+        ],
+        [
+         [
+          [
+           1,
+           9
+          ],
+          0
+         ]
+        ]
+       ]
+      ],
+      "reader_keys_idx": [
+       0,
+       1
+      ]
+     }
+    ],
+    "reader_count": 2,
+    "reader_keys": [
+     [
+      1,
+      20,
+      "WRITE",
+      [
+       0,
+       2,
+       2,
+       1
+      ],
+      [
+       [
+        [
+         1,
+         9
+        ],
+        0
+       ]
+      ]
+     ],
+     [
+      1,
+      36,
+      "WRITE",
+      [
+       0,
+       2,
+       0,
+       1
+      ],
+      [
+       [
+        [
+         1,
+         9
+        ],
+        0
+       ]
+      ]
+     ]
+    ],
+    "single_necessary_keys": [],
+    "stage": 7,
+    "subset_tests": [
+     {
+      "cut_material_changes": [
+       [
+        1,
+        9,
+        1,
+        0
+       ]
+      ],
+      "keys": [
+       [
+        1,
+        20,
+        "WRITE",
+        [
+         0,
+         2,
+         2,
+         1
+        ],
+        [
+         [
+          [
+           1,
+           9
+          ],
+          0
+         ]
+        ]
+       ]
+      ],
+      "material_result_changed": false,
+      "reader_indices": [
+       0
+      ],
+      "status": "COMMIT"
+     },
+     {
+      "cut_material_changes": [
+       [
+        1,
+        9,
+        1,
+        0
+       ]
+      ],
+      "keys": [
+       [
+        1,
+        36,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         1
+        ],
+        [
+         [
+          [
+           1,
+           9
+          ],
+          0
+         ]
+        ]
+       ]
+      ],
+      "material_result_changed": false,
+      "reader_indices": [
+       1
+      ],
+      "status": "COMMIT"
+     },
+     {
+      "cut_material_changes": [],
+      "keys": [
+       [
+        1,
+        20,
+        "WRITE",
+        [
+         0,
+         2,
+         2,
+         1
+        ],
+        [
+         [
+          [
+           1,
+           9
+          ],
+          0
+         ]
+        ]
+       ],
+       [
+        1,
+        36,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         1
+        ],
+        [
+         [
+          [
+           1,
+           9
+          ],
+          0
+         ]
+        ]
+       ]
+      ],
+      "material_result_changed": true,
+      "reader_indices": [
+       0,
+       1
+      ],
+      "status": "COMMIT"
+     }
+    ]
    }
   ],
   "local_cut_history_only_diff_stages": [
@@ -684,6 +1193,8 @@
     "token": 65
    }
   ],
+  "necessity_definition": "reader single-cut is necessary only if material result changes vs baseline, not merely reader disappears from own realization log; joint minimal cuts recorded",
+  "retention_boundary_definition": "up to pre-relation G at actual read; reader post-write Y excluded; intermediate stages include phases+Y boundaries",
   "sustained_from_start_old_cut_state_diff_stages": [
    0,
    1,
@@ -22490,7 +23001,7 @@
    "COMMIT"
   ]
  },
- "schema": "u1r-uh2-jcc1b-next-widechar-design-v2-corrected",
+ "schema": "u1r-uh2-jcc1b-next-widechar-design-v3-corrected-necessity-and-retention",
  "scope": "pure frozen-relationship corrected attribution/consumption design; external tape extension not natural continuation; no recursive accumulation/new native capability; current strict product-consumer chain negative in this window",
  "source_endpoint": {
   "credit": 12527,

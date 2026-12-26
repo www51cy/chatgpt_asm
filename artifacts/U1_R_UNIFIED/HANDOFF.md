@@ -1037,3 +1037,7 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-26 A · AUD-997—1002 宽字符扩展归因/拒绝/消费链纠偏
 
 [裁决](../../decisions/A_UH2_AUD997_1002_WIDECHAR_DESIGN_CORRECTION.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/JCC1B_NEXT_WIDECHAR_DESIGN_INDEPENDENT_AUDIT.md)、[纠偏程序](../../science/Q-GAP13-5_UH2_CONTINUOUS/jcc1b_next_widechar_design_analysis.py)、[结果](../../science/Q-GAP13-5_UH2_CONTINUOUS/jcc1b_next_widechar_design_result.json)。接受997-1002；改post-physical G→Y归因old4/new4；blocked19/rejected69；局部old cut s0/2/3材料、s4仅H、else无；严格下游链0；新关系字全经INPUT变化非机器历史产品；不预注册8拍确认；旧原生10拍仍有效未重跑；零新原生/无预算/冻结不改；GAP13/U10/Φ OPEN，9b/10未通过。
+
+## 2026-12-26 A · AUD-1003—1006 读者必要性与读取时序纠偏
+
+[裁决](../../decisions/A_UH2_AUD1003_1006_READER_NECESSITY_JOINT_CONSTRAINT.md)、[纠偏程序](../../science/Q-GAP13-5_UH2_CONTINUOUS/jcc1b_next_widechar_design_analysis.py)、[结果](../../science/Q-GAP13-5_UH2_CONTINUOUS/jcc1b_next_widechar_design_result.json)。接受1003-1006；必要性=材料结果变化3/5、stage7冗余对联合最小size2；保持截止读取前G排除写后Y；严格链0/5；下一步机器历史材料→跨输入保持→真实消费→单/联合贡献→再参与构造约束；无新原生/预算/授权，GAP13/U10/Φ OPEN，9b/10未通过。

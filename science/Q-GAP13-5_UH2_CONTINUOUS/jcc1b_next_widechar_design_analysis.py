@@ -187,13 +187,16 @@ def main():
             'cut_status': rec_cut['status'], 'base_status': base['status'],
         })
     # strict adjacent and all-pair product value identity / reader necessity tests
-    def phase_values(stage_idx, coord):
+    def phase_values_pre_read(stage_idx, coord):
         pr = stages[stage_idx]['_phase_rows']
         return {'after_input': int(pr['after_input'][coord[0]][coord[1]]),
                 'after_age': int(pr['after_age'][coord[0]][coord[1]]),
                 'after_gate': int(pr['after_gate'][coord[0]][coord[1]]),
-                'G_pre_relation': int(pr['G'][coord[0]][coord[1]]),
-                'Y_post_relation': int(pr['Y'][coord[0]][coord[1]])}
+                'G_pre_relation': int(pr['G'][coord[0]][coord[1]])}
+    def phase_values_all(stage_idx, coord):
+        out = phase_values_pre_read(stage_idx, coord)
+        out['Y_post_relation'] = int(stages[stage_idx]['_phase_rows']['Y'][coord[0]][coord[1]])
+        return out
     def actual_get_at_stage(stage_idx, rk, coord):
         for c, v in stages[stage_idx]['read_values'].get(rk, []):
             if tuple(c) == tuple(coord): return int(v)
@@ -213,6 +216,7 @@ def main():
             'cut_material_changes': rec_c['material_changes'],
             'material_result_changed': base['material_changes'] != rec_c['material_changes'],
             'reader_specific_realization_lost': bool(base_real and not cut_real),
+            'reader_specific_identity_change_is_not_necessity': True,
             'complete_state_changed': Yc != Yb or Hc != Hb,
         }
     adjacent_edges = []; all_candidates = []
@@ -232,9 +236,8 @@ def main():
             got = actual_get_at_stage(i + 1, rk, c)
             if got is None: continue
             own_real = stages[i + 1]['realized_by_map'].get(rk, [])
-            phases = [phase_values(k, c) for k in range(i + 1, i + 2)]
-            retained = all(x == v for k in range(i + 1, i + 2)
-                           for x in phase_values(k, c).values())
+            # retention boundary is up to actual read (G); reader's post-write Y excluded
+            retained = all(x == v for x in phase_values_pre_read(i + 1, c).values())
             edge = {
                 'product_stage': i, 'reader_stage': i + 1,
                 'product_coord': list(c), 'product_value': v,
@@ -247,7 +250,7 @@ def main():
             }
             if edge['adjacent_strict_chain_candidate']:
                 edge['reader_single_cut_test'] = reader_cut_necessary(i + 1, rk)
-                edge['reader_single_cut_necessary'] = bool(edge['reader_single_cut_test']['reader_specific_realization_lost'])
+                edge['reader_single_cut_necessary'] = bool(edge['reader_single_cut_test']['material_result_changed'])
             adjacent_edges.append(edge)
     # all product-before-read pairs including non-adjacent
     for p in products:
@@ -260,28 +263,71 @@ def main():
                 own_real = stages[j]['realized_by_map'].get(rk, [])
                 # candidate requires actual get of same coordinate and reader own material realization
                 if not own_real: continue
-                all_phases_same = all(
-                    all(x == v for x in phase_values(k, c).values())
-                    for k in range(i + 1, j + 1))
-                # plus intermediate boundary state Y of stages i+1..j-1 equals v
-                boundary_same = all(int(states[k][0][c[0]][c[1]]) == v for k in range(i + 1, j))
-                strict = bool(got == v and all_phases_same and boundary_same and own_real)
+                # retention through intermediate stages includes their phases+Y boundaries;
+                # at the reader stage retention boundary stops at G (actual read), excluding reader's post-write Y.
+                intermediate_ok = True
+                for k in range(i + 1, j):
+                    if not all(x == v for x in phase_values_all(k, c).values()):
+                        intermediate_ok = False; break
+                    if int(states[k][0][c[0]][c[1]]) != v:
+                        intermediate_ok = False; break
+                reader_pre_read_ok = all(x == v for x in phase_values_pre_read(j, c).values())
+                strict = bool(got == v and intermediate_ok and reader_pre_read_ok and own_real)
                 item = {
                     'product_stage': i, 'reader_stage': j,
                     'producer': p['producer'], 'reader': rk,
                     'product_coord': list(c), 'product_value': v,
                     'reader_actual_get_value': got,
                     'value_identity': got == v,
-                    'all_intermediate_phases_value_equal': all_phases_same,
-                    'all_intermediate_boundaries_value_equal': boundary_same,
+                    'intermediate_stages_all_phases_and_boundaries_equal': intermediate_ok,
+                    'reader_stage_pre_read_phases_equal_excluding_post_reader_Y': reader_pre_read_ok,
                     'reader_own_realized_material_count': len(own_real),
                     'candidate_product_before_read_with_own_reader_change': True,
                     'strict_sustained_value_identity_chain_candidate': strict,
                     'reader_single_cut_test': reader_cut_necessary(j, rk),
                 }
-                item['reader_single_cut_necessary'] = bool(item['reader_single_cut_test']['reader_specific_realization_lost'])
+                # necessity is material-result contribution, not disappearance from the reader's own realization log
+                item['reader_single_cut_necessary_product_value'] = bool(
+                    item['reader_single_cut_test']['material_result_changed'])
+                item['reader_single_cut_necessary'] = item['reader_single_cut_necessary_product_value']
                 item['complete_strict_chain'] = bool(strict and item['reader_single_cut_necessary'])
                 all_candidates.append(item)
+    # joint/minimal reader cut groups for all candidate readers per stage:
+    # single deletion leaving same material result is not necessary; simultaneous deletion can be helpful.
+    joint_cut_groups = []
+    by_stage_readers = {}
+    for item in all_candidates:
+        by_stage_readers.setdefault(item['reader_stage'], set()).add(item['reader'])
+    for stg in sorted(by_stage_readers):
+        rkeys = sorted(by_stage_readers[stg], key=repr)
+        Xpre, Hpre = pre_states[stg]; tok = ext_tokens[stg]
+        base = stages[stg]; base_mat = base['material_changes']
+        subsets = []
+        minimal = []
+        for r in range(1, len(rkeys) + 1):
+            for inds in __import__('itertools').combinations(range(len(rkeys)), r):
+                subset = [rkeys[i] for i in inds]
+                pred = lambda rel_r, subset=set(subset): key(rel_r) in subset
+                Yc, Hc, rec_c = stage_pure(Xpre, Hpre, tick0 + stg, tok, pred)
+                changed = rec_c['material_changes'] != base_mat
+                subsets.append({'reader_indices': list(inds), 'keys': [[kk[0], kk[1], kk[2], list(kk[3]), [[list(c),v] for c,v in kk[4]]] for kk in subset],
+                                'material_result_changed': changed,
+                                'cut_material_changes': rec_c['material_changes'],
+                                'status': rec_c['status']})
+                if changed:
+                    # inclusion-minimal if no proper subset tested changed
+                    existing_min_sets = [set(m['reader_keys_idx']) for m in minimal]
+                    if not any(set(inds) > prev for prev in existing_min_sets):
+                        minimal.append({'reader_keys_idx': list(inds), 'keys': subsets[-1]['keys'], 'cut_material_changes': rec_c['material_changes']})
+        joint_cut_groups.append({
+            'stage': stg, 'reader_count': len(rkeys),
+            'reader_keys': [[kk[0], kk[1], kk[2], list(kk[3]), [[list(c),v] for c,v in kk[4]]] for kk in rkeys],
+            'baseline_material_changes': base_mat,
+            'subset_tests': subsets,
+            'minimal_material_helping_sets': minimal,
+            'single_necessary_keys': [subsets[i]['keys'] for i,s in enumerate(subsets) if len(s['reader_indices']) == 1 and s['material_result_changed']],
+            'has_joint_only_helpful_pair_or_group': any(len(m['reader_keys_idx']) > 1 for m in minimal),
+        })
     # predicted boundary checkpoints (pure static boundary construction; no native step)
     orig_tape = tuple(ep_w.base.tape); new_tape = orig_tape + tuple(ext_tokens)
     base0 = st.World('unified', X0, tick0, new_tape, int(ep_w.base.cursor), int(ep_w.base.credit))
@@ -318,9 +364,9 @@ def main():
             'realized_by_map': {repr(k): vv for k, vv in y['realized_by_map'].items()},
         }
     result = {
-        'schema': 'u1r-uh2-jcc1b-next-widechar-design-v2-corrected',
+        'schema': 'u1r-uh2-jcc1b-next-widechar-design-v3-corrected-necessity-and-retention',
         'status': 'ZERO_TRANSITION_PURE_DESIGN_NOT_AUTHORIZED_NOT_RUN',
-        'audit_correction_ref': 'D AUD-997-1002',
+        'audit_correction_ref': 'D AUD-997-1002 + AUD-1003-1006',
         'source_endpoint': {'path': str(ENDPOINT.relative_to(ROOT)), 'gzip_sha256': sha(ENDPOINT),
                             'envelope_sha256': EXPECTED_ENDPOINT_SHA, 'world_digest': ep_w.digest(),
                             'tick': tick0, 'cursor': int(ep_w.base.cursor), 'credit': int(ep_w.base.credit),
@@ -375,7 +421,11 @@ def main():
             'all_product_before_read_candidates': all_candidates,
             'all_candidate_count': len(all_candidates),
             'all_candidates_strict_sustained_value_identity_count': sum(1 for x in all_candidates if x['strict_sustained_value_identity_chain_candidate']),
+            'all_candidates_product_value_single_cut_necessary_count': sum(1 for x in all_candidates if x['reader_single_cut_necessary_product_value']),
             'all_candidates_necessary_complete_chain_count': sum(1 for x in all_candidates if x['complete_strict_chain']),
+            'joint_reader_minimal_cut_groups': joint_cut_groups,
+            'retention_boundary_definition': 'up to pre-relation G at actual read; reader post-write Y excluded; intermediate stages include phases+Y boundaries',
+            'necessity_definition': 'reader single-cut is necessary only if material result changes vs baseline, not merely reader disappears from own realization log; joint minimal cuts recorded',
         },
         'native_step_calls': len(forbidden),
         'authorization_status': 'NO_NATIVE_RUN_AUTHORIZED_THIS_ROUND; not a confirmation native prereg; future native requires separate purpose, D admission, and user one-shot authorization',
@@ -392,6 +442,8 @@ def main():
         'local_no_state_diff_stages': [x['stage'] for x in local_cuts if x['rows_equal_baseline'] and x['history_equal_baseline']],
         'adjacent_edges': len(adjacent_edges), 'adjacent_strict': sum(1 for x in adjacent_edges if x['adjacent_strict_chain_candidate']),
         'all_candidates': len(all_candidates), 'strict_value_identity': sum(1 for x in all_candidates if x['strict_sustained_value_identity_chain_candidate']),
+        'product_value_single_cut_necessary': sum(1 for x in all_candidates if x['reader_single_cut_necessary_product_value']),
+        'joint_minimal_cut_groups': [(g['stage'], [m['reader_keys_idx'] for m in g['minimal_material_helping_sets']]) for g in joint_cut_groups if g['has_joint_only_helpful_pair_or_group']],
         'complete_chain': sum(1 for x in all_candidates if x['complete_strict_chain']),
         'states_distinct': len(set((repr(a), repr(b)) for a, b in states)),
         'pred_endpoint_digest': pred_bounds[-1]['world_digest'],

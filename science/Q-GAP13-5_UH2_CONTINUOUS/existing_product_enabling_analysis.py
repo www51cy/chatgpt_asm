@@ -24,6 +24,7 @@ FILES = {
     "continuous_prereg": "artifacts/U1_R_UNIFIED/unified_history_v2/continuous_prereg.json",
     "native_uh2_source": "bases/U1-R/src/u1r/unified_history_v2.py",
     "ub1_16": "artifacts/U1_R_UNIFIED/unified_basis_v1/validation_16_result.json",
+    "unified_material_uc1": "artifacts/U1_R_UNIFIED/unified_material_uc1/uc1_result.json",
 }
 M, BORN, C, GRANT = 9, 101, 3, 53248
 E, S, CHILD = 0, 1, 7
@@ -11748,20 +11749,36 @@ def main():
                 act = tuple(i for i, r in enumerate(X) if r[S] in (2, 3))
                 occ = tuple(i for i, r in enumerate(X) if r[S])
                 reader_edges = []
+                reader_local_edges = []
                 for rr in parts:
                     tr = {}
                     relmod.derive(X, int(r_attr(rr, "actor")), int(r_attr(rr, "address")),
                                   tick0 + si, occ, act, audit=tr)
                     got = {(int(k[0]), int(k[1])) for k, _ in tr.get("consumed", ())}
                     overlap = sorted(set(prev_w) & got)
+                    local_writes = []
+                    for wk, wv in writes_of(rr):
+                        wkk = (int(wk[0]), int(wk[1]))
+                        realized = (M <= wkk[1] < BORN and wkk in Wdict
+                                    and int(Y[wkk[0]][wkk[1]]) == int(wv)
+                                    and int(X[wkk[0]][wkk[1]]) != int(wv))
+                        if realized:
+                            local_writes.append({"target": list(wkk), "value": int(wv),
+                                                 "final_value": int(Y[wkk[0]][wkk[1]]),
+                                                 "pre_value": int(X[wkk[0]][wkk[1]])})
                     if overlap:
-                        reader_edges.append({
+                        item = {
                             "reader": [int(r_attr(rr, "actor")), int(r_attr(rr, "address")),
                                        r_attr(rr, "kind"), [int(x) for x in r_attr(rr, "word")]],
                             "previous_product_coords": [list(c) for c in overlap],
                             "previous_product_values_after": [prev_w[c][1] for c in overlap],
-                            "current_material_output_nonempty": bool(mat_changed),
-                        })
+                            "reader_local_realized_material_writes": local_writes,
+                            "current_stage_material_output_nonempty": bool(mat_changed),
+                            "reader_local_material_output": bool(local_writes),
+                        }
+                        reader_edges.append(item)
+                        if local_writes:
+                            reader_local_edges.append(item)
                 records.append({
                     "stage": si, "status": status, "q_legal": qlegal,
                     "requested_cost": req, "within_GRANT": bool(req <= GRANT),
@@ -11774,24 +11791,27 @@ def main():
                     "derived_offer_count": len(m.get("derived_relations", [])),
                     "changed_material": mat_changed, "changed_controls": ctrl_changed,
                     "material_output_nonempty": bool(mat_changed),
-                    "reader_edges_from_previous_material_product": reader_edges,
+                    "stage_cooccurrence_reader_edges": reader_edges,
+                    "reader_local_material_production_edges": reader_local_edges,
+                    "stage_cooccurrence_reader_output_nonempty": bool(
+                        reader_edges and mat_changed),
+                    "reader_local_material_output_nonempty": bool(reader_local_edges),
                     "rows_after": [list(map(int, r)) for r in Y],
                     "history_after": [list(map(int, r)) for r in Hn],
                 })
-                prev_w = (j, k, v) and {}
                 prev_w = {c: v for c, v in Wdict.items() if M <= c[1] < BORN}
                 X, H = Y, Hn
-            prod_edges = [{"stage": s["stage"], "edges": [e for e in s["reader_edges_from_previous_material_product"]
-                                                          if e["current_material_output_nonempty"]]}
-                          for s in records if any(e["current_material_output_nonempty"]
-                                                 for e in s["reader_edges_from_previous_material_product"])]
+            stage_cooc_stages = [s["stage"] for s in records if s["stage_cooccurrence_reader_output_nonempty"]]
+            local_edges = [{"stage": s["stage"], "edges": s["reader_local_material_production_edges"]}
+                           for s in records if s["reader_local_material_production_edges"]]
             return {
                 "mode": mode,
                 "records": records,
                 "material_output_stages": [s["stage"] for s in records if s["material_output_nonempty"]],
-                "reader_edge_stages": [s["stage"] for s in records if s["reader_edges_from_previous_material_product"]],
-                "productive_reader_output_stages": [x["stage"] for x in prod_edges],
-                "productive_reader_edges": prod_edges,
+                "reader_overlap_edge_stages": [s["stage"] for s in records if s["stage_cooccurrence_reader_edges"]],
+                "stage_cooccurrence_reader_output_stages": stage_cooc_stages,
+                "reader_local_material_output_stages": [x["stage"] for x in local_edges],
+                "reader_local_material_production_edges": local_edges,
                 "all_stages_commit_q_legal_within_GRANT": all(
                     s["status"] == "COMMIT" and s["q_legal"] and s["within_GRANT"] and not s["blocked_keys"]
                     for s in records),
@@ -11804,6 +11824,233 @@ def main():
         traj_cut = run_trajectory("old_cut_stage0", 10)
         traj_cut_s = run_trajectory("old_cut_sustained", 10)
         traj_sham = run_trajectory("equal_value_sham", 10)
+        # baseline prestates for late cuts / periodicity
+        pre_states = [(Xc, Hbase)]
+        for rec in traj_base["records"][:-1]:
+            pre_states.append((tuple(tuple(r) for r in rec["rows_after"]),
+                               tuple(tuple(r) for r in rec["history_after"])))
+        # identify exact map predicates
+        def key_of_actor_addr_word(actor, address, word):
+            # match participant relation key by attributes from a model at baseline stage0/1
+            return None
+        old_f879_key = next(k for k in old_keys
+                            if any(fmap_key_r(r) == k and int(r_attr(r, "actor")) == 1
+                                   and int(r_attr(r, "address")) == 48 for r in parts0))
+        old_121a_key = next(k for k in old_keys
+                            if any(fmap_key_r(r) == k and int(r_attr(r, "actor")) == 2
+                                   and int(r_attr(r, "address")) == 48 for r in parts0))
+        # late-stage single cuts 3..9
+        late_cut_records = []
+        for si in range(3, 10):
+            Xpre, Hpre = pre_states[si]
+            m = relation_stage_model(Xpre, Hpre, tick0 + si, tok0, prof0, "jcc_late_%d" % si)
+            elig = list(m.get("_eligible_relations", []))
+            base_mat = traj_base["records"][si]["changed_material"]
+            def has_key(r, key):
+                return fmap_key_r(r) == key
+            cuts = {
+                "old_all": [fmap_key_r(r) for r in elig
+                            if fmap_key_r(r) in old_keys],
+                "old_f879_actor1_addr48": [fmap_key_r(r) for r in elig
+                                           if fmap_key_r(r) == old_f879_key],
+                "old_121a_actor2_addr48": [fmap_key_r(r) for r in elig
+                                           if fmap_key_r(r) == old_121a_key],
+                "new_actor0_addr0_word0201": [fmap_key_r(r) for r in elig
+                                              if int(r_attr(r, "actor")) == 0
+                                              and int(r_attr(r, "address")) == 0
+                                              and tuple(int(x) for x in r_attr(r, "word")) == (0, 2, 0, 1)],
+            }
+            stage_cut = {"stage": si, "baseline_material_changed": base_mat, "cuts": {}}
+            for cname, ckeys in cuts.items():
+                if not ckeys:
+                    stage_cut["cuts"][cname] = {"eligible_target_found": False,
+                                                "material_change_present": bool(base_mat),
+                                                "changed_material_after_cut": base_mat}
+                    continue
+                if cname == "old_all":
+                    out = apply_subset(Xpre, Hpre, tick0 + si, m, set(old_keys))
+                    cchanged = [{"field": [int(w["field"][0]), int(w["field"][1])],
+                                 "pre": int(w["pre"]), "value": int(w["value"])}
+                                for w in out["changed_fields"] if M <= int(w["field"][1]) < BORN]
+                    status = out["status"]
+                else:
+                    out = apply_subset(Xpre, Hpre, tick0 + si, m, set(ckeys))
+                    cchanged = [{"field": [int(w["field"][0]), int(w["field"][1])],
+                                 "pre": int(w["pre"]), "value": int(w["value"])}
+                                for w in out["changed_fields"] if M <= int(w["field"][1]) < BORN]
+                    status = out["status"]
+                stage_cut["cuts"][cname] = {
+                    "eligible_target_found": True, "target_keys": sorted(ckeys),
+                    "status": status, "material_change_present": bool(cchanged),
+                    "changed_material_after_cut": cchanged,
+                    "current_material_change_lost": bool(base_mat) and not bool(cchanged),
+                }
+            late_cut_records.append(stage_cut)
+        # sustained old cut starting stage4 from baseline prestate
+        X4, H4 = pre_states[4]
+        Xc4, Hc4 = X4, H4
+        cut_from4_stages = []
+        for si in range(4, 10):
+            m = relation_stage_model(Xc4, Hc4, tick0 + si, tok0, prof0, "jcc_from4_%d" % si)
+            elig = list(m.get("_eligible_relations", []))
+            if any(fmap_key_r(r) in old_keys for r in elig):
+                out = apply_subset(Xc4, Hc4, tick0 + si, m, set(old_keys))
+                Y4, Hn4, ch4, status4 = out["rows"], out["history"], out["changed_fields"], out["status"]
+            else:
+                Y4, Hn4, status4 = m["_rows_out"], m["_history_after"], m["status"]
+                ch4 = m["changed_writes"]
+            cm4 = [{"field": [int(w["field"][0]), int(w["field"][1])],
+                    "pre": int(w["pre"]), "value": int(w["value"])}
+                   for w in ch4 if M <= int(w["field"][1]) < BORN]
+            cut_from4_stages.append({"stage": si, "material_changed": cm4})
+            Xc4, Hc4 = Y4, Hn4
+        # periodicity on baseline complete rows+history
+        base_rows = [tuple(tuple(r) for r in rec["rows_after"]) for rec in traj_base["records"]]
+        base_hist = [tuple(tuple(r) for r in rec["history_after"]) for rec in traj_base["records"]]
+        period2_pairs = {
+            "pairs_checked": [[t, t + 2] for t in range(3, 8)],
+            "rows_history_equal_t_t_plus_2": [
+                base_rows[t] == base_rows[t + 2] and base_hist[t] == base_hist[t + 2]
+                for t in range(3, 8)],
+            "adjacent_states_unequal": [
+                base_rows[t] != base_rows[t + 1] or base_hist[t] != base_hist[t + 1]
+                for t in range(0, 9)],
+        }
+        # minimality: 8 subsets of three blocks, baseline and stage0 old-cut
+        block_words = [
+            ("W4", 13, 17, w4),
+            ("W8", 17, 21, w8),
+            ("W12", 21, 25, w12),
+        ]
+        def make_variant(mask, sync_h=False):
+            Xv = [list(r) for r in Xbase]
+            changed_coords = []
+            for bi, (nm, lo, hi, word) in enumerate(block_words):
+                if mask & (1 << bi):
+                    for idx, val in zip(range(lo, hi), word):
+                        if int(Xv[0][idx]) != int(val):
+                            changed_coords.append((0, idx, int(Xv[0][idx]), int(val)))
+                        Xv[0][idx] = int(val)
+            Xt = tuple(tuple(r) for r in Xv)
+            Hv = [list(r) for r in Hbase]
+            if sync_h:
+                for j, idx, oldv, newv in changed_coords:
+                    Hv[j][idx] = newv
+            return Xt, tuple(tuple(r) for r in Hv), changed_coords
+        def run_basic(Xinit, Hinit, cut_stage0=False, n=10):
+            X, H = Xinit, Hinit
+            mats = []
+            rows_list = []
+            hist_list = []
+            st_list = []
+            for si in range(n):
+                m = relation_stage_model(X, H, tick0 + si, tok0, prof0, "jcc_var_%d" % si)
+                elig = list(m.get("_eligible_relations", []))
+                if cut_stage0 and si == 0 and any(fmap_key_r(r) in old_keys for r in elig):
+                    out = apply_subset(X, H, tick0 + si, m, set(old_keys))
+                    Y, Hn, status, req = out["rows"], out["history"], out["status"], out["requested_cost"]
+                    ch = out["changed_fields"]
+                else:
+                    Y, Hn, status, req = m["_rows_out"], m["_history_after"], m["status"], int(m["requested_cost"])
+                    ch = m["changed_writes"]
+                cm = [{"field": [int(w["field"][0]), int(w["field"][1])],
+                       "pre": int(w["pre"]), "value": int(w["value"])}
+                      for w in ch if M <= int(w["field"][1]) < BORN]
+                if cm:
+                    mats.append({"stage": si, "changed_material": cm})
+                rows_list.append(tuple(tuple(r) for r in Y))
+                hist_list.append(tuple(tuple(r) for r in Hn))
+                st_list.append((status, req))
+                X, H = Y, Hn
+            return {"material_output_stages": [x["stage"] for x in mats],
+                    "material_outputs": mats, "rows_after": rows_list,
+                    "history_after": hist_list, "statuses": st_list}
+        subset_results = []
+        for mask in range(8):
+            names = [block_words[bi][0] for bi in range(3) if mask & (1 << bi)]
+            Xv, Hv, chcoords = make_variant(mask, sync_h=False)
+            rb = run_basic(Xv, Hv, False, 10)
+            rc = run_basic(Xv, Hv, True, 10)
+            subset_results.append({
+                "included_blocks": names, "actual_changed_cells": [[j, k, a, b] for j, k, a, b in chcoords],
+                "changed_cell_count": len(chcoords),
+                "baseline_material_output_stages": rb["material_output_stages"],
+                "old_cut_stage0_material_output_stages": rc["material_output_stages"],
+                "all_commit_q_legal": all(s == "COMMIT" for s, _ in rb["statuses"] + rc["statuses"]),
+            })
+        Xw4, Hw4_sync, w4changed = make_variant(1, sync_h=True)
+        w4_sync_base = run_basic(Xw4, Hw4_sync, False, 10)
+        w4_sync_cut = run_basic(Xw4, Hw4_sync, True, 10)
+        w4pairs = [[t, t + 2] for t in range(5, 8)]
+        w4_period2 = all(w4_sync_base["rows_after"][t] == w4_sync_base["rows_after"][t + 2]
+                         and w4_sync_base["history_after"][t] == w4_sync_base["history_after"][t + 2]
+                         for t in range(5, 8))
+        w4_adjacent_unequal = all(
+            w4_sync_base["rows_after"][t] != w4_sync_base["rows_after"][t + 1]
+            or w4_sync_base["history_after"][t] != w4_sync_base["history_after"][t + 1]
+            for t in range(5, 8))
+        # full 3-block H-synced control
+        Xall_sync, Hall_sync, allsync_ch = make_variant(7, sync_h=True)
+        all_sync_base = run_basic(Xall_sync, Hall_sync, False, 10)
+        all_sync_cut = run_basic(Xall_sync, Hall_sync, True, 10)
+        # native pre-start checkpoint + physical helper identity for baseline Xc and W4-sync
+        from u1r import unified_history_v2 as uhmod
+        from u1r.combination_v1 import HistoryWorld as HWClass
+        def native_mapping_check(label, Xinit, Hinit, baseline_rows_after):
+            legal_ok = bool(st.legal(Xinit, tick0) and st.legal(Hinit, tick0))
+            base_w = st.World("unified", Xinit, tick0, tuple([st.ABSENT] * 10), 0, st.GRANT)
+            hw = HWClass(base_w, Hinit)
+            uw = uhmod.UH2World(hw)
+            cp_bytes = uhmod.checkpoint_uh2(uw)
+            restored = uhmod.restore_uh2(cp_bytes)
+            cp_sha = hashlib.sha256(cp_bytes).hexdigest()
+            states = [Xinit] + list(baseline_rows_after[:-1])
+            stages = []
+            for si, Xs in enumerate(states):
+                active = tuple(a for a, r in enumerate(Xs) if r[S] in (2, 3))
+                occ = tuple(a for a, r in enumerate(Xs) if r[S])
+                Xin = Xs
+                for a in active:
+                    Xin = physics.input_one(Xin, a, st.ABSENT, active)
+                Xag = Xin; kills = []
+                for a in occ:
+                    Xag, kk = physics.age_one(Xag, a, tick0 + si, occ)
+                    kills.extend(kk)
+                Xg = Xag; gates = []
+                for a in active:
+                    Xg, gg = physics.gate_one(Xg, a, active)
+                    if gg is not None:
+                        gates.append(list(gg))
+                stages.append({
+                    "stage": si, "legal": bool(st.legal(Xs, tick0 + si)),
+                    "input_identity_ABSENT": Xin == Xs,
+                    "age_identity": Xag == Xs and not kills,
+                    "gate_identity": Xg == Xs and not gates,
+                })
+            return {
+                "label": label,
+                "schema": uw.image()["schema"], "candidate_id": uhmod.CANDIDATE_ID,
+                "profile": base_w.profile, "rows": [list(map(int, r)) for r in Xinit],
+                "history": [list(map(int, r)) for r in Hinit], "tick": tick0,
+                "tape": list(base_w.tape), "cursor": base_w.cursor, "credit": base_w.credit,
+                "complete_checkpoint_image": uw.image(),
+                "checkpoint_envelope_sha256": cp_sha,
+                "checkpoint_restore_digest_matches": bool(restored.digest() == uw.digest()),
+                "world_digest": uw.digest(),
+                "legal_complete_world": legal_ok,
+                "physical_identity_per_stage": stages,
+                "all_10_stages_input_age_gate_identity": all(
+                    x["input_identity_ABSENT"] and x["age_identity"] and x["gate_identity"]
+                    for x in stages),
+                "native_step_prepare_or_advance_called": False,
+                "native_transition_authorized": False,
+                "note": "checkpoint + pure input/age/gate helpers only; no native step/advance/prepare executed; pre-registration for independent D review and user authorization",
+            }
+        native_map_jcc1 = native_mapping_check("JCC1_full_three_block_baseline", Xc, Hbase,
+                                              [tuple(tuple(r) for r in rec["rows_after"])
+                                               for rec in traj_base["records"]])
+        native_map_w4 = native_mapping_check("JCC1b_W4_synced_H", Xw4, Hw4_sync,
+                                             w4_sync_base["rows_after"])
         return {
             "name": "JCC-1 falsifiable minimal composed relation-stage candidate with old-gated actual reader/output chain",
             "construction": {
@@ -11838,20 +12085,59 @@ def main():
                     "all_committed_by_frozen_atomic_composition": True,
                 },
             },
+            "late_stage_cuts_and_periodicity": {
+                "stage_cuts": late_cut_records,
+                "old_cut_from_stage4_sustained": cut_from4_stages,
+                "period2_complete_rows_history_pairs": period2_pairs,
+            },
+            "minimality_and_smaller_candidate_tests": {
+                "eight_subsets_of_three_blocks": subset_results,
+                "W4_single_block_synced_H_candidate_JCC1b": {
+                    "actual_changed_cells": [[j, k, a, b] for j, k, a, b in w4changed],
+                    "changed_cell_count": len(w4changed),
+                    "baseline_material_output_stages": w4_sync_base["material_output_stages"],
+                    "old_cut_stage0_material_output_stages": w4_sync_cut["material_output_stages"],
+                    "period2_complete_rows_history_equal_stages5_to9": w4_period2,
+                    "adjacent_states_unequal_stages5_to9": w4_adjacent_unequal,
+                    "all_commit_q_legal": all(s == "COMMIT" for s, _ in w4_sync_base["statuses"] + w4_sync_cut["statuses"]),
+                    "rows_after": [[list(r) for r in rows] for rows in w4_sync_base["rows_after"]],
+                    "scope": "smaller candidate in tested three-block subset domain; external construction not endogenous; not global 3-cell minimality proof",
+                },
+                "all_three_blocks_synced_H_control": {
+                    "actual_changed_cells_count": len(allsync_ch),
+                    "baseline_material_output_stages": all_sync_base["material_output_stages"],
+                    "old_cut_stage0_material_output_stages": all_sync_cut["material_output_stages"],
+                },
+                "minimality_claim_corrected": "three-block candidate not minimal; W12 unnecessary; W4+W8 gives every-stage material outputs; W4 single with synced H gives smaller 3-cell nonconstant period2 witness in tested domain, not global minimum proof",
+            },
+            "native_prestart_checkpoint_mapping": {
+                "JCC1_full_three_block": native_map_jcc1,
+                "JCC1b_W4_synced_H": native_map_w4,
+                "no_native_step_executed": True,
+                "not_native_admission_or_run": True,
+                "widechar_input_provenance": {
+                    "W8_source_Ming_fields45_48": "fields46,47 changed by archived widechar input change",
+                    "W12_source_ASCII_fields49_52": "source fields unchanged in archived ASCII input_changes",
+                    "candidate_words_copied_external_not_whole_word_generated_by_that_input": True,
+                    "fixed8_base_external_constructed_archive_not_natural_origin": True,
+                },
+            },
             "falsifiable_predictions": {
                 "baseline_material_output_stages": traj_base["material_output_stages"],
-                "baseline_productive_reader_output_stages": traj_base["productive_reader_output_stages"],
+                "baseline_stage_cooccurrence_reader_output_stages": traj_base["stage_cooccurrence_reader_output_stages"],
+                "baseline_reader_local_material_output_stages": traj_base["reader_local_material_output_stages"],
                 "old_cut_material_output_stages": traj_cut["material_output_stages"],
                 "old_cut_sustained_material_output_stages": traj_cut_s["material_output_stages"],
                 "sham_material_output_stages": traj_sham["material_output_stages"],
                 "old_cut_loses_later_material_outputs": bool(
                     set(traj_base["material_output_stages"]) - set(traj_cut["material_output_stages"])),
-                "old_contribution_cut_changes_productive_reader_chain": bool(
-                    traj_base["productive_reader_edges"] != traj_cut["productive_reader_edges"]),
+                "old_contribution_cut_changes_reader_local_output_chain": bool(
+                    traj_base["reader_local_material_output_stages"]
+                    != traj_cut["reader_local_material_output_stages"]),
                 "sham_old_equal_value_preinstall_differs_from_old_cut": bool(
                     traj_sham["material_output_stages"] != traj_cut["material_output_stages"]),
                 "candidate_old_gated_actual_reconsumption_observed": bool(
-                    traj_base["productive_reader_output_stages"]
+                    traj_base["reader_local_material_output_stages"]
                     and set(traj_base["material_output_stages"]) - set(traj_cut["material_output_stages"])),
                 "predicted_counterexample": "if old_cut still produces same reader/output chain or sham==cut under frozen law, candidate falsified; if repeated beyond horizon only via hidden forced reader, reject",
             },
@@ -11861,6 +12147,10 @@ def main():
                 "finite_horizon10_periodicity_observed_not_global_theorem": True,
                 "requires_independent_D_review_and_user_authorization_before_any_native": True,
                 "no_frozen_physics_budget_change": True,
+                "stage_cooccurrence_reader_output_not_reader_local_certificate": True,
+                "reader_local_material_output_requires_actual_get_and_same_reader_changed_material_write": True,
+                "late_cut_and_minimality_corrections_applied": True,
+                "native_prestart_checkpoint_mapped_without_native_step": True,
             },
         }
 
@@ -11891,7 +12181,7 @@ def main():
     }
 
     result = {
-        "schema": "u1r-uh2-existing-product-enabling-analysis-v59-aud973-978",
+        "schema": "u1r-uh2-existing-product-enabling-analysis-v60-aud979-984",
         "zero_machine_transitions": True,
         "sources": {k: {"path": v, "sha256": sha(ROOT / v)} for k, v in FILES.items()},
         "implementation_module_sources": implementation_module_sources,
@@ -12216,7 +12506,20 @@ def main():
             and joint_composition_result["construction"]["words"]["W8_actor0_addr8_fields17_20"] == [0, 2, 2, 1]
             and joint_composition_result["construction"]["words"]["W12_actor0_addr12_fields21_24"] == [2, 2, 2, 2]),
         "JCC1_baseline_all_stages_commit_legal": joint_composition_result["baseline_candidate"]["all_stages_commit_q_legal_within_GRANT"],
-        "JCC1_baseline_productive_reader_output_stage_count": len(joint_composition_result["baseline_candidate"]["productive_reader_output_stages"]),
+        "JCC1_baseline_stage_cooccurrence_reader_output_stage_count": len(joint_composition_result["baseline_candidate"]["stage_cooccurrence_reader_output_stages"]),
+        "JCC1_baseline_reader_local_material_output_stage_count": len(joint_composition_result["baseline_candidate"]["reader_local_material_output_stages"]),
+        "JCC1_late_stage_cut_loss_stages_all": [x["stage"] for x in joint_composition_result["late_stage_cuts_and_periodicity"]["stage_cuts"]
+            if x["cuts"]["old_f879_actor1_addr48"].get("current_material_change_lost")
+            or x["cuts"]["new_actor0_addr0_word0201"].get("current_material_change_lost")],
+        "JCC1_reader_local_single_cut_loss_stages": [x["stage"] for x in joint_composition_result["late_stage_cuts_and_periodicity"]["stage_cuts"]
+            if x["stage"] in joint_composition_result["baseline_candidate"]["reader_local_material_output_stages"]
+            and (x["cuts"]["old_f879_actor1_addr48"].get("current_material_change_lost")
+                 or x["cuts"]["new_actor0_addr0_word0201"].get("current_material_change_lost"))],
+        "JCC1_W4_synced_H_material_stages": joint_composition_result["minimality_and_smaller_candidate_tests"]["W4_single_block_synced_H_candidate_JCC1b"]["baseline_material_output_stages"],
+        "JCC1_native_checkpoint_valid_and_physical_identity": bool(
+            joint_composition_result["native_prestart_checkpoint_mapping"]["JCC1_full_three_block"]["legal_complete_world"]
+            and joint_composition_result["native_prestart_checkpoint_mapping"]["JCC1_full_three_block"]["checkpoint_restore_digest_matches"]
+            and joint_composition_result["native_prestart_checkpoint_mapping"]["JCC1_full_three_block"]["all_10_stages_input_age_gate_identity"]),
         "JCC1_old_cut_loses_later_material_outputs": joint_composition_result["falsifiable_predictions"]["old_cut_loses_later_material_outputs"],
         "JCC1_no_forced_reader_all_eligible_committed": joint_composition_result["baseline_candidate"]["all_eligible_committed_every_stage"],
         "JCC1_sham_preinstall_observation": joint_composition_result["paired_controls"]["equal_value_sham_preinstall_old_products_and_suppress_old_stage0"]["material_output_stages"],

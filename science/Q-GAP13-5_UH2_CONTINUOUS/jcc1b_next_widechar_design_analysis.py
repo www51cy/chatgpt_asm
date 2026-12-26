@@ -208,6 +208,12 @@ def main():
                                    lambda r: key(r) == reader_key)
         base_real = [x for x in base['realized_by_map'].get(reader_key, [])]
         cut_real = [x for x in rec_c['realized_by_map'].get(reader_key, [])]
+        L = []
+        for item in base_real:
+            c = tuple(item['coord']); v = int(item['post_Y'])
+            ycut = int(Yc[c[0]][c[1]])
+            if ycut != v:
+                L.append({'coord': list(c), 'baseline_reader_product_value': v, 'cut_value': ycut})
         return {
             'status': rec_c['status'],
             'baseline_reader_realized_count': len(base_real),
@@ -215,6 +221,8 @@ def main():
             'baseline_material_changes': base['material_changes'],
             'cut_material_changes': rec_c['material_changes'],
             'material_result_changed': base['material_changes'] != rec_c['material_changes'],
+            'reader_target_product_value_necessity_set_L': L,
+            'reader_target_product_value_necessary': bool(L),
             'reader_specific_realization_lost': bool(base_real and not cut_real),
             'reader_specific_identity_change_is_not_necessity': True,
             'complete_state_changed': Yc != Yb or Hc != Hb,
@@ -250,7 +258,7 @@ def main():
             }
             if edge['adjacent_strict_chain_candidate']:
                 edge['reader_single_cut_test'] = reader_cut_necessary(i + 1, rk)
-                edge['reader_single_cut_necessary'] = bool(edge['reader_single_cut_test']['material_result_changed'])
+                edge['reader_single_cut_necessary'] = bool(edge['reader_single_cut_test']['reader_target_product_value_necessary'])
             adjacent_edges.append(edge)
     # all product-before-read pairs including non-adjacent
     for p in products:
@@ -286,9 +294,9 @@ def main():
                     'strict_sustained_value_identity_chain_candidate': strict,
                     'reader_single_cut_test': reader_cut_necessary(j, rk),
                 }
-                # necessity is material-result contribution, not disappearance from the reader's own realization log
+                # necessity is specified reader target product value loss L(r), not identity disappearance or global unrelated diff alone
                 item['reader_single_cut_necessary_product_value'] = bool(
-                    item['reader_single_cut_test']['material_result_changed'])
+                    item['reader_single_cut_test']['reader_target_product_value_necessary'])
                 item['reader_single_cut_necessary'] = item['reader_single_cut_necessary_product_value']
                 item['complete_strict_chain'] = bool(strict and item['reader_single_cut_necessary'])
                 all_candidates.append(item)
@@ -302,6 +310,10 @@ def main():
         rkeys = sorted(by_stage_readers[stg], key=repr)
         Xpre, Hpre = pre_states[stg]; tok = ext_tokens[stg]
         base = stages[stg]; base_mat = base['material_changes']
+        target_products = {}
+        for rk in rkeys:
+            for item in base['realized_by_map'].get(rk, []):
+                c = tuple(item['coord']); target_products[c] = int(item['post_Y'])
         subsets = []
         minimal = []
         for r in range(1, len(rkeys) + 1):
@@ -309,16 +321,20 @@ def main():
                 subset = [rkeys[i] for i in inds]
                 pred = lambda rel_r, subset=set(subset): key(rel_r) in subset
                 Yc, Hc, rec_c = stage_pure(Xpre, Hpre, tick0 + stg, tok, pred)
-                changed = rec_c['material_changes'] != base_mat
+                L = [{'coord': list(c), 'baseline_group_product_value': v, 'cut_value': int(Yc[c[0]][c[1]])}
+                     for c, v in sorted(target_products.items()) if int(Yc[c[0]][c[1]]) != v]
+                changed = bool(L)
                 subsets.append({'reader_indices': list(inds), 'keys': [[kk[0], kk[1], kk[2], list(kk[3]), [[list(c),v] for c,v in kk[4]]] for kk in subset],
+                                'group_product_necessity_set_L': L,
                                 'material_result_changed': changed,
                                 'cut_material_changes': rec_c['material_changes'],
                                 'status': rec_c['status']})
                 if changed:
-                    # inclusion-minimal if no proper subset tested changed
                     existing_min_sets = [set(m['reader_keys_idx']) for m in minimal]
                     if not any(set(inds) > prev for prev in existing_min_sets):
-                        minimal.append({'reader_keys_idx': list(inds), 'keys': subsets[-1]['keys'], 'cut_material_changes': rec_c['material_changes']})
+                        minimal.append({'reader_keys_idx': list(inds), 'keys': subsets[-1]['keys'],
+                                        'group_product_necessity_set_L': L,
+                                        'cut_material_changes': rec_c['material_changes']})
         joint_cut_groups.append({
             'stage': stg, 'reader_count': len(rkeys),
             'reader_keys': [[kk[0], kk[1], kk[2], list(kk[3]), [[list(c),v] for c,v in kk[4]]] for kk in rkeys],
@@ -425,7 +441,7 @@ def main():
             'all_candidates_necessary_complete_chain_count': sum(1 for x in all_candidates if x['complete_strict_chain']),
             'joint_reader_minimal_cut_groups': joint_cut_groups,
             'retention_boundary_definition': 'up to pre-relation G at actual read; reader post-write Y excluded; intermediate stages include phases+Y boundaries',
-            'necessity_definition': 'reader single-cut is necessary only if material result changes vs baseline, not merely reader disappears from own realization log; joint minimal cuts recorded',
+            'necessity_definition': 'L(r)={actual reader G->Y product (c,v): cut Y[c]!=v}; single necessary iff L nonempty; global diff or identity loss alone not necessity; joint minimal cuts record group product loss sets',
         },
         'native_step_calls': len(forbidden),
         'authorization_status': 'NO_NATIVE_RUN_AUTHORIZED_THIS_ROUND; not a confirmation native prereg; future native requires separate purpose, D admission, and user one-shot authorization',

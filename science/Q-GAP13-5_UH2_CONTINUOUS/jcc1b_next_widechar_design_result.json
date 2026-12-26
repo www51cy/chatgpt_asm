@@ -170,6 +170,17 @@
      "material_result_changed": true,
      "reader_specific_identity_change_is_not_necessity": true,
      "reader_specific_realization_lost": true,
+     "reader_target_product_value_necessary": true,
+     "reader_target_product_value_necessity_set_L": [
+      {
+       "baseline_reader_product_value": 0,
+       "coord": [
+        0,
+        9
+       ],
+       "cut_value": 2
+      }
+     ],
      "status": "COMMIT"
     },
     "reader_stage": 2,
@@ -247,6 +258,17 @@
      "material_result_changed": true,
      "reader_specific_identity_change_is_not_necessity": true,
      "reader_specific_realization_lost": true,
+     "reader_target_product_value_necessary": true,
+     "reader_target_product_value_necessity_set_L": [
+      {
+       "baseline_reader_product_value": 0,
+       "coord": [
+        0,
+        9
+       ],
+       "cut_value": 1
+      }
+     ],
      "status": "COMMIT"
     },
     "reader_stage": 3,
@@ -331,6 +353,8 @@
      "material_result_changed": false,
      "reader_specific_identity_change_is_not_necessity": true,
      "reader_specific_realization_lost": true,
+     "reader_target_product_value_necessary": false,
+     "reader_target_product_value_necessity_set_L": [],
      "status": "COMMIT"
     },
     "reader_stage": 7,
@@ -415,6 +439,8 @@
      "material_result_changed": false,
      "reader_specific_identity_change_is_not_necessity": true,
      "reader_specific_realization_lost": true,
+     "reader_target_product_value_necessary": false,
+     "reader_target_product_value_necessity_set_L": [],
      "status": "COMMIT"
     },
     "reader_stage": 7,
@@ -492,6 +518,17 @@
      "material_result_changed": true,
      "reader_specific_identity_change_is_not_necessity": true,
      "reader_specific_realization_lost": true,
+     "reader_target_product_value_necessary": true,
+     "reader_target_product_value_necessity_set_L": [
+      {
+       "baseline_reader_product_value": 0,
+       "coord": [
+        0,
+        9
+       ],
+       "cut_value": 1
+      }
+     ],
      "status": "COMMIT"
     },
     "reader_stage": 3,
@@ -526,6 +563,16 @@
         0,
         1
        ]
+      ],
+      "group_product_necessity_set_L": [
+       {
+        "baseline_group_product_value": 0,
+        "coord": [
+         0,
+         9
+        ],
+        "cut_value": 2
+       }
       ],
       "keys": [
        [
@@ -612,6 +659,16 @@
         1
        ]
       ],
+      "group_product_necessity_set_L": [
+       {
+        "baseline_group_product_value": 0,
+        "coord": [
+         0,
+         9
+        ],
+        "cut_value": 2
+       }
+      ],
       "keys": [
        [
         1,
@@ -655,6 +712,16 @@
     "minimal_material_helping_sets": [
      {
       "cut_material_changes": [],
+      "group_product_necessity_set_L": [
+       {
+        "baseline_group_product_value": 0,
+        "coord": [
+         0,
+         9
+        ],
+        "cut_value": 1
+       }
+      ],
       "keys": [
        [
         1,
@@ -733,6 +800,16 @@
     "subset_tests": [
      {
       "cut_material_changes": [],
+      "group_product_necessity_set_L": [
+       {
+        "baseline_group_product_value": 0,
+        "coord": [
+         0,
+         9
+        ],
+        "cut_value": 1
+       }
+      ],
       "keys": [
        [
         1,
@@ -776,6 +853,16 @@
     "minimal_material_helping_sets": [
      {
       "cut_material_changes": [],
+      "group_product_necessity_set_L": [
+       {
+        "baseline_group_product_value": 0,
+        "coord": [
+         1,
+         9
+        ],
+        "cut_value": 1
+       }
+      ],
       "keys": [
        [
         1,
@@ -879,6 +966,7 @@
         0
        ]
       ],
+      "group_product_necessity_set_L": [],
       "keys": [
        [
         1,
@@ -916,6 +1004,7 @@
         0
        ]
       ],
+      "group_product_necessity_set_L": [],
       "keys": [
        [
         1,
@@ -946,6 +1035,16 @@
      },
      {
       "cut_material_changes": [],
+      "group_product_necessity_set_L": [
+       {
+        "baseline_group_product_value": 0,
+        "coord": [
+         1,
+         9
+        ],
+        "cut_value": 1
+       }
+      ],
       "keys": [
        [
         1,
@@ -1193,7 +1292,7 @@
     "token": 65
    }
   ],
-  "necessity_definition": "reader single-cut is necessary only if material result changes vs baseline, not merely reader disappears from own realization log; joint minimal cuts recorded",
+  "necessity_definition": "L(r)={actual reader G->Y product (c,v): cut Y[c]!=v}; single necessary iff L nonempty; global diff or identity loss alone not necessity; joint minimal cuts record group product loss sets",
   "retention_boundary_definition": "up to pre-relation G at actual read; reader post-write Y excluded; intermediate stages include phases+Y boundaries",
   "sustained_from_start_old_cut_state_diff_stages": [
    0,

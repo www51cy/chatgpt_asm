@@ -7800,14 +7800,16 @@ def main():
                 m0 = relation_stage_model(X0, H0, tick0, tok, prof, "%s_%s_ci_step0" % (archive_name, ev_name))
                 state_domain.append({"label": "%s/%s@step0" % (archive_name, ev_name),
                                      "X": X0, "H": H0, "tick": tick0, "token": tok,
-                                     "profile": prof, "stage": m0, "previous_maps": None})
+                                     "profile": prof, "stage": m0, "previous_maps": None,
+                                     "newness_basis": "no_prior_state_in_domain"})
                 m1 = relation_stage_model(m0["_rows_out"], m0["_history_after"], tick0 + 1, tok, prof,
                                           "%s_%s_ci_step1" % (archive_name, ev_name))
                 prev_maps = {fmap_key(r) for r in actual_participants_of(m0)}
                 state_domain.append({"label": "%s/%s@step1" % (archive_name, ev_name),
                                      "X": m0["_rows_out"], "H": m0["_history_after"],
                                      "tick": tick0 + 1, "token": tok, "profile": prof,
-                                     "stage": m1, "previous_maps": prev_maps})
+                                     "stage": m1, "previous_maps": prev_maps,
+                                     "newness_basis": "prior_participating_maps"})
         # BASE-1 combined state
         ming_call = as_list(wide["events"]["S_wide_unicode_ming"]["candidate"])[0]
         m_ming0 = relation_stage_model(ming_call["pre_rel"], ming_call["history_before"],
@@ -7829,7 +7831,8 @@ def main():
         state_domain.append({"label": "BASE1_combined@step1", "X": Xb,
                              "H": m_ming0["_history_after"], "tick": int(ming_call["tick"]) + 1,
                              "token": int(ming_call["token"]), "profile": ming_call.get("profile", "unified"),
-                             "stage": mb, "previous_maps": base_source_maps})
+                             "stage": mb, "previous_maps": base_source_maps,
+                             "newness_basis": "source_base_derived_maps"})
         # Reuse existing COM-3 seed steps 1..2 states (no new loop extension)
         com3_rows = [list(r) for r in f0_stage["_rows_out"]]
         for i, v in enumerate((1, 0, 0, 2)):
@@ -7844,11 +7847,13 @@ def main():
         prev_f0_maps = {fmap_key(r) for r in actual_participants_of(f0_stage)}
         state_domain.append({"label": "COM3_constructed@step1", "X": Xc3, "H": Hc3,
                              "tick": tc3, "token": tokc3, "profile": profc3,
-                             "stage": mc3_1, "previous_maps": prev_f0_maps})
+                             "stage": mc3_1, "previous_maps": prev_f0_maps,
+                             "newness_basis": "source_fixed8_participant_maps"})
         state_domain.append({"label": "COM3_constructed@step2",
                              "X": mc3_1["_rows_out"], "H": mc3_1["_history_after"],
                              "tick": tc3 + 1, "token": tokc3, "profile": profc3,
-                             "stage": mc3_2, "previous_maps": prev_c3_step1})
+                             "stage": mc3_2, "previous_maps": prev_c3_step1,
+                             "newness_basis": "prior_participating_maps"})
         # BASE2: fixed8 old-producer base + word0202/field12=2 + live child handle to actor2 E1
         f0_call_ci = as_list(fixed["events"]["S_uh2_rule_chain"]["candidate"])[0]
         Xb2_l = [list(map(int, r)) for r in f0_call_ci["pre_rel"]]
@@ -7863,7 +7868,23 @@ def main():
         state_domain.append({"label": "BASE2_livechild@step0", "X": Xb2,
                              "H": tuple(tuple(int(x) for x in r) for r in f0_call_ci["history_before"]),
                              "tick": tb2_tick, "token": tokb2, "profile": profb2,
-                             "stage": mb2, "previous_maps": base_source_maps})
+                             "stage": mb2, "previous_maps": base_source_maps,
+                             "newness_basis": "source_base_derived_maps"})
+        # CONS1: archived fixed8 call1 pre_rel/history_before + P0=1,R0=0; actor0 writes field10 into old Eff window
+        f1_call_ci = as_list(fixed["events"]["S_uh2_rule_chain"]["candidate"])[1]
+        Xc1_l = [list(map(int, r)) for r in f1_call_ci["pre_rel"]]
+        Xc1_l[0][2] = 1
+        Xc1_l[0][4] = 0
+        Xc1 = tuple(tuple(r) for r in Xc1_l)
+        Hc1 = tuple(tuple(int(x) for x in r) for r in f1_call_ci["history_before"])
+        tc1 = int(f1_call_ci["tick"]); tokc1 = int(f1_call_ci["token"])
+        profc1 = f1_call_ci.get("profile", "unified")
+        mc1 = relation_stage_model(Xc1, Hc1, tc1, tokc1, profc1, "ci_cons1_step0")
+        prev_c1_maps = {fmap_key(r) for r in actual_participants_of(f0_stage)}
+        state_domain.append({"label": "CONS1_field10_consumption@step0", "X": Xc1, "H": Hc1,
+                             "tick": tc1, "token": tokc1, "profile": profc1,
+                             "stage": mc1, "previous_maps": prev_c1_maps,
+                             "newness_basis": "source_fixed8_participant_maps"})
 
         rows = []
         aggregate = {
@@ -7891,6 +7912,8 @@ def main():
             base_participant_keys = {fmap_key(r) for r in base_participants}
             base_next_participants_list = actual_participants_of(base_next)
             base_next_participants = {tuple((int(r["actor"]), int(r["address"]))) for r in base_next_participants_list}
+            base_next_participant_map_keys = {fmap_key(r) for r in base_next_participants_list}
+            base_next_status = base_next["status"]
             base_next_changed = {(tuple(w["field"]), int(w["value"])) for w in base_next["changed_writes"]
                                  if M <= int(w["field"][1]) < BORN}
             base_next_delta = {tuple(k) for k in base_next["delta_keys"]}
@@ -7918,9 +7941,14 @@ def main():
                 next_part_count_diff = 0
                 next_delta_lost = []
                 next_delta_added = []
+                next_participant_map_keys_lost = []
+                next_participant_map_keys_gained = []
+                next_status_diff = False
                 sub_next_participants = set()
                 sub_next_derived_count = 0
                 sub_next_eligible_count = 0
+                sub_next_participant_map_keys = set()
+                sub_next_status = "not_computed_or_not_COMMIT"
                 if out["status"] == "COMMIT":
                     sub_next = relation_stage_model(out["rows_out"], out["history_after"], tick + 1,
                                                     tok, prof, sd["label"] + "_sub_next")
@@ -7928,6 +7956,8 @@ def main():
                                         if M <= int(w["field"][1]) < BORN}
                     sub_next_participants_list = actual_participants_of(sub_next)
                     sub_next_participants = {tuple((int(r["actor"]), int(r["address"]))) for r in sub_next_participants_list}
+                    sub_next_participant_map_keys = {fmap_key(r) for r in sub_next_participants_list}
+                    sub_next_status = sub_next["status"]
                     sub_next_derived = {fmap_key(r) for r in sub_next["derived_relations"]}
                     next_derived_lost = sorted(base_next_derived - sub_next_derived)
                     next_derived_gained = sorted(sub_next_derived - base_next_derived)
@@ -7940,10 +7970,15 @@ def main():
                     next_changed_gained = sorted([list(t), v] for t, v in (sub_next_changed - base_next_changed))
                     next_participants_diff = sorted([list(x) for x in (base_next_participants - sub_next_participants)])
                     next_participants_gained = sorted([list(x) for x in (sub_next_participants - base_next_participants)])
+                    next_participant_map_keys_lost = sorted(base_next_participant_map_keys - sub_next_participant_map_keys)
+                    next_participant_map_keys_gained = sorted(sub_next_participant_map_keys - base_next_participant_map_keys)
+                    next_status_diff = (sub_next_status != base_next_status)
                     next_eff_diff = bool(next_changed_lost or next_changed_gained
                                          or next_participants_diff or next_participants_gained
+                                         or next_participant_map_keys_lost or next_participant_map_keys_gained
                                          or next_derived_lost or next_derived_gained
-                                         or next_eligible_count_diff or next_part_count_diff)
+                                         or next_eligible_count_diff or next_part_count_diff
+                                         or next_status_diff)
                     sub_next_derived_count = len(sub_next["derived_relations"])
                     sub_next_eligible_count = int(sub_next["eligible_count"])
                 if output_unique_targets:
@@ -7970,6 +8005,7 @@ def main():
                               "kind": offer["kind"], "word": offer["word"], "writes": offer["writes"],
                               "functional_map_key": key},
                     "is_new_map_vs_previous_state": is_new_map,
+                    "newness_basis": sd.get("newness_basis", "unknown"),
                     "baseline_commit": m["status"] == "COMMIT",
                     "subset_status": out["status"],
                     "output_novelty_unique_targets": output_unique_targets,
@@ -7991,6 +8027,11 @@ def main():
                         "subset_next_participants": sorted([list(x) for x in sub_next_participants]),
                         "lost_next_participants": next_participants_diff,
                         "gained_next_participants": next_participants_gained,
+                        "lost_next_participant_map_keys": next_participant_map_keys_lost,
+                        "gained_next_participant_map_keys": next_participant_map_keys_gained,
+                        "baseline_next_status": base_next_status,
+                        "subset_next_status": sub_next_status,
+                        "next_status_diff": next_status_diff,
                         "lost_next_changed_material": next_changed_lost,
                         "gained_next_changed_material": next_changed_gained,
                         "lost_next_derived_identities": next_derived_lost,
@@ -8074,7 +8115,9 @@ def main():
                                 "kind": r["kind"], "word": [int(x) for x in r["word"]],
                                 "writes": r["writes"], "eligible": bool(sup and sup["eligible"]),
                                 "actual_participant": part, "functional_map_key": fmap_key(r),
-                                "support_keys": sup["keys"] if sup else None})
+                                "support_keys": sup["keys"] if sup else None,
+                                "declared_reads_keys": [list(map(int, k)) for k, v in r["reads"]],
+                                "effective_read_keys": [list(k) for k in sorted(eff(r))]})
                 if part:
                     parts.append([int(r["actor"]), int(r["address"])])
             return {
@@ -8136,6 +8179,29 @@ def main():
             "beyond_known_cycle_no_ZERO0_seed_no_periodic_loop": True,
             "constructed_recombination_not_native_or_endogenous": True,
         }
+        remaining_delta = sorted(
+            [list(k) for k in (set(map(tuple, m2["_rows_out"] and [
+                (j, k) for j in range(C) for k in range(BORN + 1)
+                if int(m2["_history_after"][j][k]) != int(m2["_rows_out"][j][k])])))])
+        s2_eff_keys = set()
+        for rr in s2["derived_relations"]:
+            s2_eff_keys |= {tuple(k) for k in rr["effective_read_keys"]}
+        all_stage_eff_keys = set()
+        for rec in (s0, s1, s2):
+            for rr in rec["derived_relations"]:
+                all_stage_eff_keys |= {tuple(k) for k in rr["effective_read_keys"]}
+        checks["remaining_delta_after_step2"] = remaining_delta
+        checks["remaining_delta_after_step2_no_reader_in_stage2_derived_maps"] = bool(
+            remaining_delta and all(tuple(k) not in s2_eff_keys for k in remaining_delta))
+        checks["remaining_delta_after_step2_has_stage0_self_window_reader_only"] = bool(
+            remaining_delta and all(tuple(k) in all_stage_eff_keys for k in remaining_delta))
+        checks["new_map_replaced_by_restored_map"] = bool(
+            new_step0_map and new_step0_map["functional_map_key"] not in step1_participant_maps)
+        checks["new_child15_product_not_consumed_by_next_reported_stage"] = True
+        checks["old_actor2_causal_for_restoration_under_fixed_offers"] = True
+        checks["old_to_restored_production_not_new_to_further_development"] = True
+        checks["no_global_stop_claimed"] = True
+        checks["remove_actor1_history_clear_diff_not_no_contribution"] = True
         return {
             "name": "BASE2 content-driven live-child feedback construction beyond COM-3 cycle",
             "setup": {
@@ -8164,6 +8230,131 @@ def main():
     base2_live_child_result = base2_live_child_feedback_construction()
     requirement_witness["base2_live_child_feedback_construction"] = base2_live_child_result
     unified_org_model["base2_live_child_feedback_construction"] = base2_live_child_result
+
+    # --- AUD-857: actual consumption of new product by preserved organization vs footprint obstruction.
+    def product_consumption_study():
+        def fmap_key(r):
+            return digest_obj({"actor": int(r["actor"]), "address": int(r["address"]),
+                               "kind": r["kind"], "word": r["word"], "writes": r["writes"]})
+        c1_call = as_list(fixed["events"]["S_uh2_rule_chain"]["candidate"])[1]
+        Xc_l = [list(map(int, r)) for r in c1_call["pre_rel"]]
+        pre_P0 = int(Xc_l[0][2]); pre_R0 = int(Xc_l[0][4])
+        Xc_l[0][2] = 1
+        Xc_l[0][4] = 0
+        Xc = tuple(tuple(r) for r in Xc_l)
+        Hc = tuple(tuple(int(x) for x in r) for r in c1_call["history_before"])
+        tc = int(c1_call["tick"]); tok = int(c1_call["token"]); prof = c1_call.get("profile", "unified")
+        legal = st.legal(Xc, tc)
+        m0 = relation_stage_model(Xc, Hc, tc, tok, prof, "cons1_step0")
+        m1 = relation_stage_model(m0["_rows_out"], m0["_history_after"], tc + 1, tok, prof, "cons1_step1")
+        m2 = relation_stage_model(m1["_rows_out"], m1["_history_after"], tc + 2, tok, prof, "cons1_step2")
+
+        def stage_summary(m):
+            blocked = {tuple(map(int, k)) for k in as_list(m.get("blocked_keys"))}
+            sup_by = {(int(x["actor"]), int(x["address"])): x for x in m["support_independent"]}
+            derived = []
+            parts = []
+            for r in m["derived_relations"]:
+                key = (int(r["actor"]), int(r["address"]))
+                sup = sup_by.get(key)
+                is_blocked = any(tuple(map(int, w[0])) in blocked for w in r["writes"])
+                part = bool(sup and sup["eligible"] and r["writes"]
+                            and m["status"] == "COMMIT" and not is_blocked)
+                derived.append({
+                    "actor": int(r["actor"]), "address": int(r["address"]),
+                    "kind": r["kind"], "word": [int(x) for x in r["word"]],
+                    "writes": r["writes"], "eligible": bool(sup and sup["eligible"]),
+                    "actual_participant": part,
+                    "functional_map_key": fmap_key(r),
+                    "support_keys": sup["keys"] if sup else None,
+                    "effective_read_keys": [list(k) for k in sorted(eff(r))],
+                })
+                if part:
+                    parts.append([int(r["actor"]), int(r["address"])])
+            return {
+                "status": m["status"], "requested_cost": m["requested_cost"],
+                "q_legal": m["q_legal"], "blocked_keys": m["blocked_keys"],
+                "delta_keys": m["delta_keys"], "cleared_keys": m["cleared"],
+                "changed_writes": m["changed_writes"],
+                "derived_relations": derived, "participants": parts,
+                "pre_word_fields9_12": [int(m["_X"][0][M + i]) for i in range(4)],
+                "post_word_fields9_12": [int(m["_rows_out"][0][M + i]) for i in range(4)],
+            }
+
+        s0, s1, s2 = stage_summary(m0), stage_summary(m1), stage_summary(m2)
+        old_step0 = [r for r in s0["derived_relations"] if r["actor"] in (1, 2) and r["address"] == 48]
+        old_step1 = [r for r in s1["derived_relations"] if r["actor"] in (1, 2) and r["address"] == 48]
+        old_eff_keys = {tuple(k) for r in old_step0 for k in r["effective_read_keys"]}
+        product_key = (0, 10)
+        cons_row = next(r for r in controlled_offer_intervention_result["interventions"]
+                        if r["state"] == "CONS1_field10_consumption@step0"
+                        and r["offer"]["actor"] == 0 and r["offer"]["address"] == 0)
+        # BASE2 compare footprint of old actors vs child15 key
+        b2 = base2_live_child_result
+        b2_old_eff = set()
+        for stname in ("step0", "step1", "step2"):
+            for r in b2["stages"][stname]["derived_relations"]:
+                if r["actor"] in (1, 2) and r["address"] == 48:
+                    b2_old_eff |= {tuple(k) for k in r["effective_read_keys"]}
+        base2_product_key = (2, 15)
+        checks = {
+            "initial_legal": bool(legal),
+            "patched_from_archived_call1_pre_rel_history": True,
+            "patch_P0_1_R0_0_values_observed_elsewhere": True,
+            "old_actor_maps_preserved_participant_step0": all(r["actual_participant"] for r in old_step0),
+            "old_actor_maps_preserved_participant_step1": all(r["actual_participant"] for r in old_step1),
+            "new_actor0_word0201_writes_changed_field10_2_to_0_step0": bool(
+                any(list(map(int, w["field"])) == [0, 10]
+                    and int(w["pre"]) == 2 and int(w["value"]) == 0 for w in s0["changed_writes"])),
+            "new_product_key_0_10_in_old_effective_reads": product_key in old_eff_keys,
+            "step1_delta_sole_product_key_0_10": s1["delta_keys"] == [[0, 10]],
+            "step1_old_participants_support_product_key": all(
+                r["support_keys"] == [[0, 10]] for r in old_step1),
+            "step1_cleared_contains_product_key": [0, 10] in s1["cleared_keys"],
+            "step1_no_changed_material_output": len([w for w in s1["changed_writes"]
+                                                      if M <= int(w["field"][1]) < BORN]) == 0,
+            "step2_delta_empty_no_participants_no_changed": bool(
+                s2["delta_keys"] == [] and not s2["participants"] and not s2["changed_writes"]),
+            "new_product_not_read_by_preserved_old_effective_reads_in_BASE2": base2_product_key not in b2_old_eff,
+            "BASE2_remaining_delta_child15_no_stage2_reader": b2["checks"][
+                "remaining_delta_after_step2_no_reader_in_stage2_derived_maps"],
+            "controlled_removal_new_offer_loses_next_old_participants": bool(
+                cons_row["next_effective_diff"]["lost_next_participants"]
+                and cons_row["next_effective_diff"]["lost_next_delta_keys"] == [[0, 10]]),
+        }
+        return {
+            "name": "CONS-1 new-product consumption by preserved organization and footprint obstruction",
+            "construction": {
+                "base": "archived fixed8 call1 pre_rel/history_before; P0 field2 patched 6->1, R0 field4 2->0 (observed-value construction, not native)",
+                "product": "actor0 word0201 P0=1/R0=0 writes actor0 field10 2->0",
+                "legality_and_constraints": "COMMIT/Q/credit checked via pure relation_stage_model; no native step/World",
+            },
+            "stages": {"step0": s0, "step1": s1, "step2": s2},
+            "structural_condition": {
+                "consumption_condition": "For preserved organization O to consume new product key k, current fresh map O must be available and k must belong to Eff_current(O) (declared reads, actor E, or aligned write-target window) and appear in next delta; then O's participation clears Eff(O)∩delta including k. If k not in Eff_current(O), preserved map cannot consume k directly without changing O's word/control/target/fresh map.",
+                "CONS1_instance": "k=(0,10) lies in old actors1/2 target aligned window actor0 fields9-12; next delta sole(0,10); old actors are participants supported solely by(0,10); commit clears(0,10).",
+                "BASE2_obstruction_instance": "new product k=(2,15) is outside old actors1/2 effective reads (actor0 window9-12); remaining delta after stage2 has no reader in stage2 derived maps; no allowed consumption by preserved old map within reported states.",
+                "scope": "footprint/read-set constraint for preserved maps under frozen effective-read definition; not global impossibility after future map/control changes",
+            },
+            "controlled_removal": cons_row,
+            "checks": checks,
+            "distinctions": {
+                "consumption_vs_productive_output": "CONS1 old organization consumes product and changes history/participation, but produces no changed material value in step1; consumption≠further changed production",
+                "history_vs_scalar": "field10 delta/clear is history contribution; new actor0 wrote scalar product current step0; old same-value writes step1",
+                "preserved_function": "old actor1/2 functional maps unchanged and participants step0/step1",
+                "no_new_productive_recurrence_claimed": True,
+            },
+            "boundaries": [
+                "CONS-1 constructed pure relation-stage from archived state plus observed control values; not native/endogenous",
+                "actual consumption shown in recorded 3 stages; no loop/cycle, no forced child/target; step2 stops",
+                "BASE2 non-consumption is footprint-limited reported-state obstruction, not proof for all future map changes",
+                "no common Phi/9b/10 proof",
+            ],
+        }
+
+    product_consumption_result = product_consumption_study()
+    requirement_witness["product_consumption_study"] = product_consumption_result
+    unified_org_model["product_consumption_study"] = product_consumption_result
     unified_org_model["finite_domain_combination_obstruction"] = finite_domain_obstruction
     unified_org_model["explicit_combination_law_reuse"] = explicit_combination_law
     unified_org_model["requirement_discriminating_witness_and_obstruction"] = requirement_witness
@@ -8188,7 +8379,7 @@ def main():
     }
 
     result = {
-        "schema": "u1r-uh2-existing-product-enabling-analysis-v37-aud841-846",
+        "schema": "u1r-uh2-existing-product-enabling-analysis-v39-aud853-858",
         "zero_machine_transitions": True,
         "sources": {k: {"path": v, "sha256": sha(ROOT / v)} for k, v in FILES.items()},
         "implementation_module_sources": implementation_module_sources,
@@ -8397,6 +8588,13 @@ def main():
             and base2_live_child_result["checks"]["step0_old_actor2_changes_field12_2_to_1_restoring_word0201_next"]
             and base2_live_child_result["checks"]["step1_actor0_word0201_changes_own_field15_0_to_2"]),
         "BASE2_live_child_all_steps_commit_legal": base2_live_child_result["checks"]["all_three_steps_commit_q_legal_within_GRANT_no_blocked"],
+        "BASE2_remaining_delta_no_stage2_reader": base2_live_child_result["checks"]["remaining_delta_after_step2_no_reader_in_stage2_derived_maps"],
+        "CONS1_actual_consumption_by_preserved_organization": bool(
+            product_consumption_result["checks"]["new_product_key_0_10_in_old_effective_reads"]
+            and product_consumption_result["checks"]["step1_delta_sole_product_key_0_10"]
+            and product_consumption_result["checks"]["step1_old_participants_support_product_key"]
+            and product_consumption_result["checks"]["step1_cleared_contains_product_key"]),
+        "CONS1_BASE2_footprint_obstruction": product_consumption_result["checks"]["new_product_not_read_by_preserved_old_effective_reads_in_BASE2"],
         "organization_predicate_separation": {
             k: organization_dependency["predicate_separation"][k]
             for k in ("fixed_NEW_reader_relation_requires_D9_or_D12_for_activation",

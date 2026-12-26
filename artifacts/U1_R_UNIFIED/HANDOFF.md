@@ -929,3 +929,7 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-26 A · Q-GAP13-5 AUD-847—852 CI修正/BASE2（零转移）
 
 [裁决](../../decisions/A_UH2_AUD847_852_CI_CORRECTION_BASE2_CONSTRUCTION.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/CI1_CONTROLLED_INTERVENTION_AUDIT.md)、[产品使能v38](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受847-852；CI源语义/度量修正36全COMMIT；COM3 shared cycle caveat；BASE2 beyond-cycle: old maps step0/1保持参与，new child(2,15)=2 step0，field12 2→1恢复word0201→step1 own15=2，step2饱和；移除actor2失next old参与者+next15；移除new失current仅；非native/内源/周期；无原生/新预算/冻结改/MAP不例行修订；GAP13/U10/Φ OPEN，9b/10未通过。
+
+## 2026-12-26 A · Q-GAP13-5 AUD-853—858 CONS-1消费/足迹（零转移）
+
+[裁决](../../decisions/A_UH2_AUD853_858_PRODUCT_CONSUMPTION_FOOTPRINT_OBSTRUCTION.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/BASE2_FEEDBACK_AUDIT.md)、[产品使能v39](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受853-858；CI scope补齐；BASE2剩余delta无stage2 reader；CONS1实际消费：new field10=0 inside old Eff→step1 delta10/support old仅10/clear10参与，无changed；移除new丢next旧参与者/delta；BASE2 child15 not in old Eff足迹阻碍；非native/内源/loop；无原生/新预算/冻结改/MAP不例行修订；GAP13/U10/Φ OPEN，9b/10未通过。

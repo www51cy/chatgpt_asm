@@ -6716,17 +6716,24 @@ def main():
                         "actor": int(r["actor"]), "address": int(r["address"]),
                         "kind": r["kind"], "word": [int(x) for x in r["word"]],
                         "writes": r["writes"],
-                        "functional_map_key": digest_obj({"kind": r["kind"], "word": r["word"],
+                        "functional_map_key": digest_obj({"actor": r["actor"], "address": r["address"],
+                                                          "kind": r["kind"], "word": r["word"],
                                                           "writes": r["writes"]}),
                         "support_keys": sup["keys"] if sup else None,
                         "eligible": bool(sup and sup["eligible"]),
                         "actual_participant": participant,
                         "identity_key": digest_obj(content_rel_identity(r)),
+                        "snapshot_identity_key": digest_obj(content_rel_identity(r)),
+                        "read_domain_values_in_snapshot_identity": True,
+                        "epoch_explicit_in_identity": False,
                     })
                 changed_material = [w for w in m["changed_writes"]
                                     if M <= int(w["field"][1]) < BORN]
                 stage_records.append({
                     "step": step, "status": m["status"], "requested_cost": m["requested_cost"],
+                    "base_cost": m["base_cost"], "fixed_history_cost": m["history_fixed_cost"],
+                    "latent_cost": m["latent_retention_cost"], "compare_cost": m["compare_cost"],
+                    "composition_cost_charged": m["composition_cost_charged"],
                     "q_legal": m["q_legal"], "blocked_keys": m["blocked_keys"],
                     "delta_keys": m["delta_keys"], "cleared_keys": m["cleared"],
                     "changed_writes": m["changed_writes"],
@@ -6753,25 +6760,66 @@ def main():
             new_participants = [r for k, r in caps1.items() if k not in caps0]
             new_material_productive = []
             old_material_targets = {
-                (int(r["actor"]), tuple(w[0])) for k, r in caps0.items() for w in r["writes"]
-                if M <= int(w[0][1]) < BORN}
+                tuple(map(int, cw["field"])) for cw in s0["changed_material_writes"]}
+            old_material_targets_definition = (
+                "step0 actual changed material targets (not all same-value/ALLOC HOLE initialization writes)")
+            changed_material_map = {
+                tuple(map(int, cw["field"])): (int(cw["pre"]), int(cw["value"]))
+                for cw in s1["changed_material_writes"]}
+            participant_target_writers = {}
+            for r in caps1.values():
+                for w in r["writes"]:
+                    t = tuple(map(int, w[0]))
+                    participant_target_writers.setdefault(t, []).append(
+                        [int(r["actor"]), int(r["address"]), int(w[1])])
             for r in new_participants:
-                changed_fields = {(int(r["actor"]), tuple(w[0])) for w in r["writes"]
-                                  if any(list(map(int, cw["field"])) == list(map(int, w[0]))
-                                         and int(cw["pre"]) != int(cw["value"])
-                                         for cw in s1["changed_material_writes"])}
-                # actual changed target is recorded in changed_material_writes target actor/field
-                changed_targets = {tuple(map(int, cw["field"])) for cw in s1["changed_material_writes"]}
-                targets = {tuple(map(int, w[0])) for w in r["writes"]}
-                if targets & changed_targets and targets - old_material_targets:
+                written = {}
+                for w in r["writes"]:
+                    t = tuple(map(int, w[0]))
+                    if M <= t[1] < BORN:
+                        written[t] = int(w[1])
+                realized_targets = []
+                for t, val in sorted(written.items()):
+                    if t in changed_material_map and changed_material_map[t][1] == val:
+                        if t not in old_material_targets:
+                            realized_targets.append(t)
+                if realized_targets:
+                    unique_writers = all(len(participant_target_writers.get(t, [])) == 1
+                                         for t in realized_targets)
                     new_material_productive.append({
                         "actor": r["actor"], "address": r["address"], "kind": r["kind"],
                         "word": r["word"], "writes": r["writes"],
-                        "changed_material_targets": [list(t) for t in sorted(targets & changed_targets)],
+                        "changed_material_targets": [list(t) for t in realized_targets],
+                        "realized_value_matches_changed_write": True,
+                        "unique_participant_writer_for_changed_target": unique_writers,
+                        "joint_attribution_ambiguous": not unique_writers,
                         "functional_map_key": r["functional_map_key"], "identity_key": r["identity_key"],
                     })
             old_alloc = [r for r in caps0.values() if r["kind"] == "ALLOC"]
-            consumed_old_not_preserved = [r for k, r in caps0.items() if k not in caps1]
+            not_participating_next = [r for k, r in caps0.items() if k not in caps1]
+            caps2 = {r["functional_map_key"]: r for r in s2["derived_relations"] if r["actual_participant"]}
+            transient_preserved = [r for r in preserved if r["functional_map_key"] not in caps2]
+            durable_preserved = [r for r in preserved if r["functional_map_key"] in caps2]
+            # latent preexisting word vs new word formed, relative to archive pre_rel
+            arch_pre = archive_call["pre_rel"]
+            latent_new_rels = []
+            new_word_formed_rels = []
+            for r in new_participants:
+                a, ad = int(r["actor"]), int(r["address"])
+                pre_word = [int(arch_pre[a][M + ad + i]) for i in range(4)]
+                if pre_word == r["word"]:
+                    latent_new_rels.append({"actor": a, "address": ad, "kind": r["kind"],
+                                            "word": r["word"], "preexisting_archive_pre_rel_word": pre_word})
+                else:
+                    new_word_formed_rels.append({"actor": a, "address": ad, "kind": r["kind"],
+                                                 "word": r["word"], "archive_pre_rel_word": pre_word})
+            old_alloc_step1_derived = [
+                r for r in s1["derived_relations"]
+                if r["actor"] == 0 and r["address"] == 24 and r["kind"] == "ALLOC"]
+            old_alloc_empty_not_participant = bool(
+                old_alloc and old_alloc_step1_derived
+                and all(len(r["writes"]) == 0 and not r["actual_participant"]
+                        for r in old_alloc_step1_derived))
             # child target provenance: did step0 ALLOC create slot used by step1 new WRITE?
             old_alloc_created_slots = sorted({
                 int(w[0][0]) for r in old_alloc for w in r["writes"]
@@ -6810,10 +6858,24 @@ def main():
                         {"actor": r["actor"], "address": r["address"], "kind": r["kind"],
                          "word": r["word"], "writes": r["writes"], "functional_map_key": r["functional_map_key"]}
                         for r in preserved],
-                    "consumed_or_replaced_old_capabilities": [
+                    "not_participating_next_step_capabilities": [
                         {"actor": r["actor"], "address": r["address"], "kind": r["kind"],
                          "word": r["word"], "writes": r["writes"], "functional_map_key": r["functional_map_key"]}
-                        for r in consumed_old_not_preserved],
+                        for r in not_participating_next],
+                    "not_participating_does_not_imply_consumed_or_replaced": True,
+                    "old_alloc_empty_due_unfinished_child_guard_not_proof_consumed": old_alloc_empty_not_participant,
+                    "old_material_targets": [list(t) for t in sorted(old_material_targets)],
+                    "old_material_targets_definition": old_material_targets_definition,
+                    "new_material_criterion_intersects_current_changed_material_first_then_subtracts_old": True,
+                    "new_material_criterion_checks_realized_value_and_attribution": True,
+                    "preserved_transient_not_at_step2_count": len(transient_preserved),
+                    "preserved_durable_across_step1_and_step2_count": len(durable_preserved),
+                    "preserved_is_transient_only": bool(preserved and not durable_preserved),
+                    "new_participants_with_preexisting_archive_pre_rel_word_latent_enabling": latent_new_rels,
+                    "new_participants_with_new_word_content_actual_rule_formation": new_word_formed_rels,
+                    "latent_enabling_distinct_from_new_word_formation": True,
+                    "capability_key_includes_actor_address_not_collapsed": True,
+                    "snapshot_identity_includes_read_values_no_explicit_epoch": True,
                     "new_distinct_participating_capability_count": len(new_participants),
                     "new_distinct_material_productive_capabilities": new_material_productive,
                     "new_material_productive_count": len(new_material_productive),
@@ -6870,6 +6932,181 @@ def main():
     content_capability_widening_result = content_capability_widening()
     requirement_witness["content_capability_widening"] = content_capability_widening_result
     unified_org_model["content_capability_widening"] = content_capability_widening_result
+
+    # --- AUD-821: whole-network lifecycle study / bounded obstruction for further
+    # production with durable preserved effective organization beyond HALT.
+    def whole_network_lifecycle_study():
+        archive_sources = [("fixed8", fixed), ("continuous8", cont), ("widechar6", wide)]
+        event_rows = []
+        excluded = []
+        for archive_name, arch in archive_sources:
+            for ev_name, ev in arch.get("events", {}).items():
+                calls = as_list(ev.get("candidate"))
+                if not calls:
+                    excluded.append({"archive": archive_name, "event": ev_name, "reason": "no_candidate_call"})
+                    continue
+                c = calls[0]
+                if not isinstance(c, dict) or "pre_rel" not in c or "history_before" not in c:
+                    excluded.append({"archive": archive_name, "event": ev_name,
+                                     "reason": "missing_pre_rel_or_history_before"})
+                    continue
+                X = tuple(tuple(int(x) for x in r) for r in c["pre_rel"])
+                H = tuple(tuple(int(x) for x in r) for r in c["history_before"])
+                t0 = int(c.get("tick", 0)); tok = int(c.get("token", 1114112))
+                prof = c.get("profile", "unified")
+                pre_states = []
+                steps = []
+                for step in range(0, 4):
+                    pre_states.append(X)
+                    m = relation_stage_model(X, H, t0 + step, tok, prof,
+                                             "%s_%s_lifecycle_step%d" % (archive_name, ev_name, step))
+                    blocked = {tuple(map(int, k)) for k in as_list(m.get("blocked_keys"))}
+                    sup_by_key = {(int(x["actor"]), int(x["address"])): x
+                                  for x in m["support_independent"]}
+                    rels = []
+                    participants = []
+                    for r in m["derived_relations"]:
+                        key = (int(r["actor"]), int(r["address"]))
+                        sup = sup_by_key.get(key)
+                        is_blocked = any(tuple(map(int, w[0])) in blocked for w in r["writes"])
+                        part = bool(sup and sup["eligible"] and r["writes"]
+                                    and m["status"] == "COMMIT" and not is_blocked)
+                        fmap = {
+                            "actor": int(r["actor"]), "address": int(r["address"]),
+                            "kind": r["kind"], "word": [int(x) for x in r["word"]],
+                            "writes": r["writes"],
+                        }
+                        fkey = digest_obj(fmap)
+                        rec = {
+                            "actor": fmap["actor"], "address": fmap["address"],
+                            "kind": fmap["kind"], "word": fmap["word"],
+                            "writes": fmap["writes"], "functional_map_key": fkey,
+                            "snapshot_identity_key": digest_obj(content_rel_identity(r)),
+                            "support_keys": sup["keys"] if sup else None,
+                            "eligible": bool(sup and sup["eligible"]),
+                            "actual_participant": part,
+                        }
+                        rels.append(rec)
+                        if part:
+                            participants.append(rec)
+                    changed_material = [
+                        {"field": [int(w["field"][0]), int(w["field"][1])],
+                         "pre": int(w["pre"]), "value": int(w["value"])}
+                        for w in m["changed_writes"] if M <= int(w["field"][1]) < BORN]
+                    steps.append({
+                        "step": step, "status": m["status"], "requested_cost": m["requested_cost"],
+                        "q_legal": m["q_legal"], "blocked_keys": m["blocked_keys"],
+                        "delta_keys": m["delta_keys"], "cleared_keys": m["cleared"],
+                        "changed_material_writes": changed_material,
+                        "derived_relations": rels,
+                        "participants": participants,
+                        "pre_state_rows_digest": digest_obj([list(r) for r in X]),
+                        "pre_state_history_digest": digest_obj([list(r) for r in H]),
+                    })
+                    X = m["_rows_out"]; H = m["_history_after"]
+                # transition classification step t -> t+1 for t=0,1,2
+                transition_notes = []
+                for t in range(0, 3):
+                    prev_part_keys = {r["functional_map_key"]: r for r in steps[t]["participants"]}
+                    cur_part_keys = {r["functional_map_key"]: r for r in steps[t + 1]["participants"]}
+                    prev_derived = {(r["actor"], r["address"]): r for r in steps[t]["derived_relations"]}
+                    new_parts = [r for k, r in cur_part_keys.items() if k not in prev_part_keys]
+                    latent = []
+                    activation = []
+                    formed = []
+                    for r in new_parts:
+                        a, ad = int(r["actor"]), int(r["address"])
+                        prev_pre_word = [int(pre_states[t][a][M + ad + i]) for i in range(4)]
+                        prev_d = prev_derived.get((a, ad))
+                        item = {"actor": a, "address": ad, "kind": r["kind"],
+                                "word": r["word"], "writes": r["writes"],
+                                "functional_map_key": r["functional_map_key"],
+                                "prev_step_pre_state_word": prev_pre_word,
+                                "previously_derived_at_window": prev_d is not None}
+                        if prev_pre_word == r["word"]:
+                            if prev_d is None:
+                                latent.append(item)
+                            else:
+                                activation.append(item)
+                        else:
+                            formed.append(item)
+                    preserved = [cur_part_keys[k] for k in prev_part_keys if k in cur_part_keys]
+                    transition_notes.append({
+                        "from_step": t, "to_step": t + 1,
+                        "new_participants": len(new_parts),
+                        "latent_word_guard_enabling_participants": latent,
+                        "existing_word_activation_enabling_participants": activation,
+                        "new_word_content_formation_participants": formed,
+                        "preserved_participants": len(preserved),
+                        "preserved_functional_map_keys": [r["functional_map_key"] for r in preserved],
+                    })
+                step0_keys = {r["functional_map_key"] for r in steps[0]["participants"]}
+                for st_idx in (1, 2, 3):
+                    steps[st_idx]["step0_caps_preserved_here"] = [
+                        r["functional_map_key"] for r in steps[st_idx]["participants"]
+                        if r["functional_map_key"] in step0_keys]
+                durable_to_step2 = sorted(set(steps[1]["step0_caps_preserved_here"])
+                                          & set(steps[2]["step0_caps_preserved_here"]))
+                step2_changed_material = steps[2]["changed_material_writes"]
+                property_durable_plus_step2_production = bool(durable_to_step2 and step2_changed_material)
+                # Also exact "beyond HALT": any event where parent/actor is halted/stopped before step2?
+                halted_or_no_part_step2 = len(steps[2]["participants"]) == 0
+                event_rows.append({
+                    "archive": archive_name, "event": ev_name, "token": tok,
+                    "archive_call_count": len(calls),
+                    "steps": steps,
+                    "transition_notes": transition_notes,
+                    "durable_step0_caps_preserved_through_step2": durable_to_step2,
+                    "step2_changed_material_writes": step2_changed_material,
+                    "step2_has_participants": len(steps[2]["participants"]) > 0,
+                    "step2_no_participants_or_halt": halted_or_no_part_step2,
+                    "property_durable_preserved_org_plus_further_step2_production": property_durable_plus_step2_production,
+                })
+        summary_counts = {
+            "events_analyzed": len(event_rows),
+            "events_excluded": len(excluded),
+            "events_with_step1_changed_material": sum(1 for e in event_rows if e["steps"][1]["changed_material_writes"]),
+            "events_with_step1_new_participants": sum(1 for e in event_rows if e["steps"][1]["participants"] and e["transition_notes"][0]["new_participants"] > 0),
+            "events_with_latent_word_guard_enabling_step0_to_1": sum(1 for e in event_rows if e["transition_notes"][0]["latent_word_guard_enabling_participants"]),
+            "events_with_existing_word_activation_enabling_step0_to_1": sum(1 for e in event_rows if e["transition_notes"][0]["existing_word_activation_enabling_participants"]),
+            "events_with_new_word_formation_step0_to_1": sum(1 for e in event_rows if e["transition_notes"][0]["new_word_content_formation_participants"]),
+            "events_with_step1_preserved_step0_cap": sum(1 for e in event_rows if e["transition_notes"][0]["preserved_participants"] > 0),
+            "events_with_durable_step0_cap_through_step2": sum(1 for e in event_rows if e["durable_step0_caps_preserved_through_step2"]),
+            "events_with_step2_changed_material": sum(1 for e in event_rows if e["step2_changed_material_writes"]),
+            "events_property_beyond_step1_with_durable_preservation": sum(1 for e in event_rows if e["property_durable_preserved_org_plus_further_step2_production"]),
+        }
+        return {
+            "name": "WHOLE-NET lifecycle study of latent enabling, word formation, transient preservation and durable availability",
+            "domain": "all 8 archived events with relation-stage pre_rel/history_before in fixed8(3), continuous8(2), widechar6(3), each with 4 pure relation-stage steps (0..3); UB1/US1 excluded as lacking relation-stage history_before schema",
+            "counts": summary_counts,
+            "events": event_rows,
+            "excluded": excluded,
+            "bounded_obstruction": {
+                "statement": "Within the explicit 8-event x 4-step archived continuation domain, no event has a step0 effective capability durably preserved through step2 together with changed material production at step2; all preservation beyond step1 is transient or without further changed material output.",
+                "property_holds_count": summary_counts["events_property_beyond_step1_with_durable_preservation"],
+                "obstruction_holds": summary_counts["events_property_beyond_step1_with_durable_preservation"] == 0,
+                "explicit_domain_not_universal": True,
+                "no_forced_child_birth_or_loop": True,
+                "no_new_native_run": True,
+            },
+            "classifications": {
+                "latent_guard_enabling_example": "Ming child WRITE12 word0200 preexists but was not derived; allocation/guard release enables it; not new word formation",
+                "existing_word_activation_enabling_example": "continuous pair relations derive at step0 but only become participants at step1 after delta/eligibility change",
+                "actual_word_formation_example": "Ming parent word1110->1210 after WRITE36 field10 change yields HALT",
+                "transient_participation": "Ming old WRITE36 participates at step1 then parent S=3/HALT prevents derive at step2",
+                "durable_functional_availability_absent_in_domain": True,
+                "further_production_absence_reasons": "step2 changed material empty in all 8 events; HALT/stop or same-value clearing",
+            },
+            "boundaries": [
+                "explicit finite archived-event continuation domain; not universal obstruction outside these 8 events x 4 pure steps",
+                "no full Q/physical replay, no native step/World/fetch/recovery, no new budget/frozen change",
+                "classification uses content words/guards observed; latent enabling not actual rule formation; transient participation not durable availability",
+            ],
+        }
+
+    whole_network_lifecycle_result = whole_network_lifecycle_study()
+    requirement_witness["whole_network_lifecycle_obstruction"] = whole_network_lifecycle_result
+    unified_org_model["whole_network_lifecycle_obstruction"] = whole_network_lifecycle_result
     unified_org_model["finite_domain_combination_obstruction"] = finite_domain_obstruction
     unified_org_model["explicit_combination_law_reuse"] = explicit_combination_law
     unified_org_model["requirement_discriminating_witness_and_obstruction"] = requirement_witness
@@ -6894,7 +7131,7 @@ def main():
     }
 
     result = {
-        "schema": "u1r-uh2-existing-product-enabling-analysis-v32-aud811-816",
+        "schema": "u1r-uh2-existing-product-enabling-analysis-v33-aud817-822",
         "zero_machine_transitions": True,
         "sources": {k: {"path": v, "sha256": sha(ROOT / v)} for k, v in FILES.items()},
         "implementation_module_sources": implementation_module_sources,
@@ -7067,6 +7304,9 @@ def main():
         "capability_widening_absent_ascii_controls_fail": bool(
             content_capability_widening_result["discriminating_result"]["absent_control_no_capability"]
             and content_capability_widening_result["discriminating_result"]["ascii_A_no_distinct_new_productive_capability"]),
+        "capability_widening_ming_predicate_corrected_still_holds": content_capability_widening_result["discriminating_result"]["unicode_ming_holds_preserve_and_extend"],
+        "whole_network_lifecycle_bounded_obstruction": whole_network_lifecycle_result["bounded_obstruction"]["obstruction_holds"],
+        "whole_network_lifecycle_events_analyzed_8": whole_network_lifecycle_result["counts"]["events_analyzed"] == 8,
         "organization_predicate_separation": {
             k: organization_dependency["predicate_separation"][k]
             for k in ("fixed_NEW_reader_relation_requires_D9_or_D12_for_activation",

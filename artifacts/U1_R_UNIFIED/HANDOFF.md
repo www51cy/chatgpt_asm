@@ -905,3 +905,7 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-26 A · Q-GAP13-5 AUD-811—816 CAP-1能力保持扩展（零转移）
 
 [裁决](../../decisions/A_UH2_AUD811_816_CAPABILITY_PRESERVATION_WIDENING.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/COM3_CONTROL_CYCLE_AUDIT.md)、[产品使能v32](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受811-816；CAP-1实际widechar6三事件(ABSENT/ASCII65/Ming26126)+2纯续步无任意patch：Ming step0 ALLOC24+WRITE36(field10 1→2)；step1保持WRITE36 map、消耗ALLOC24(child slot1 created used by new写)、新HALT控制+WRITE12 actor1 field10 3→2，COMMIT29962/Q合法/无blocked；step2停止；ABSENT/ASCII无新productive；仅Ming preservation+extension true；非周期/单调/闭环/普遍/因果必然；无原生/新预算/冻结改/MAP不例行修订；GAP13/U10/Φ OPEN，9b/10未通过。
+
+## 2026-12-26 A · Q-GAP13-5 AUD-817—822 CAP-1修正/生命周期阻碍（零转移）
+
+[裁决](../../decisions/A_UH2_AUD817_822_CAPABILITY_LIFECYCLE_OBSTRUCTION.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/CAP1_WIDENING_AUDIT.md)、[产品使能v33](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受817-822；CAP-1目标/归因/身份/非consumed/潜能使能分类修正，Ming见证保留；整网8事件×4步：latent guard1(Ming WRITE12)、existing activation1(continuous)、new word2(fixed8/Ming HALT)、transient vs durable1(continuous step2无changed)；step2 changed0、durable+step2 further production0有界阻碍；不强迫child birth/闭环/周期扩展/原生；无原生/新预算/冻结改/MAP不例行修订；GAP13/U10/Φ OPEN，9b/10未通过。

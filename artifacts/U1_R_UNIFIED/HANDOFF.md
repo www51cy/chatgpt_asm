@@ -981,3 +981,7 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-26 A · Q-GAP13-5 AUD-925—930 PRC补充纠偏（零转移）
 
 [裁决](../../decisions/A_UH2_AUD925_930_PRC1_SUPPLEMENT_CORRECTION.md)、[D主审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/PRC1_PERSISTENT_REUSE_AUDIT.md)、[D补充审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/PRC1_INDEPENDENT_STAGE_COUNTEREXAMPLE_SUPPLEMENT.md)、[产品使能v51](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受925-930；actor2 2/1分开；history committed负控通过；per-map/PRC scope/joint constraint；无原生/新预算/冻结改/MAP不例行修订；GAP13/U10/Φ OPEN，9b/10未通过。
+
+## 2026-12-26 A · Q-GAP13-5 AUD-931—936 CPX联合端点（零转移）
+
+[裁决](../../decisions/A_UH2_AUD931_936_PRC_SUPPLEMENT_ACCEPTANCE_JOINT_ENDPOINTS.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/PRC1_V51_CORRECTION_REGRESSION_AUDIT.md)、[产品使能v52](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受931-936；v51回归/243case确认；LOAD delayed stage3/old endpoint renew;continuations legal;joint finite;无原生/新预算/冻结改/MAP不例行修订；GAP13/U10/Φ OPEN，9b/10未通过。

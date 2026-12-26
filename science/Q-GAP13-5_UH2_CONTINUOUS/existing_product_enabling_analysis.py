@@ -10016,6 +10016,27 @@ def main():
                 pre_X, pre_H, tick0 + step_idx, m, sub)
             next_m = relation_stage_model(rows, hnew, tick0 + next_idx, tok, prof, "cpx_rem_next")
             next_changed = [w for w in next_m["changed_writes"] if M <= int(w["field"][1]) < BORN]
+            cont = []
+            c_x, c_h = rows, hnew
+            for jj in range(3):
+                cm = relation_stage_model(c_x, c_h, tick0 + step_idx + 1 + jj, tok, prof,
+                                          "cpx_rem_cont_%d_%d_%d" % (step_idx, remove_actor, jj))
+                cparts = ([[int(r["actor"]), int(r["address"])]
+                           for r in prepare_native(cm["_X"], cm.get("_eligible_relations", []))["participating"]]
+                          if cm["status"] == "COMMIT" else [])
+                actor1_avail = any(int(r["actor"]) == 1 and int(r["address"]) == 48
+                                   and r["word"] == [0, 2, 0, 2]
+                                   and r["writes"] == [[[0, 9], 0]] for r in cm["derived_relations"])
+                cont.append({
+                    "stage_index": step_idx + 1 + jj, "status": cm["status"],
+                    "q_legal": cm["q_legal"], "blocked_keys": cm["blocked_keys"],
+                    "requested_cost": cm["requested_cost"], "delta_keys": cm["delta_keys"],
+                    "changed_material": [w for w in cm["changed_writes"] if M <= int(w["field"][1]) < BORN],
+                    "participants": cparts, "actor1_exact_map_available": actor1_avail,
+                    "actor0_word9_12": [int(cm["_rows_out"][0][M + i]) for i in range(4)],
+                    "actor2_R0": int(cm["_rows_out"][2][4]),
+                })
+                c_x, c_h = cm["_rows_out"], cm["_history_after"]
             return {
                 "step": step_idx + 1, "stage_index_zero_based": step_idx,
                 "transition_step_one_based": step_idx + 1,
@@ -10023,12 +10044,18 @@ def main():
                 "subset_status": status, "subset_requested_cost": (int(m["base_cost"]) + int(m["history_fixed_cost"])
                     + int(m["latent_retention_cost"]) + int(m["compare_cost"]) + int(prep["composition_cost"])),
                 "subset_changed_material": [w for w in changed if M <= int(w["field"][1]) < BORN],
-                "next_status": next_m["status"], "next_changed_material": next_changed,
+                "subset_cleared_keys": sorted([[int(k[0]), int(k[1])] for k in
+                    (set().union(*[eff(r) & {(j, k) for j in range(C) for k in range(BORN + 1)
+                                               if int(pre_H[j][k]) != int(pre_X[j][k])}
+                                    for r in prep["participating"]]) if prep["participating"] else set())]),
+                "next_status": next_m["status"], "next_delta_keys": next_m["delta_keys"],
+                "next_changed_material": next_changed,
                 "next_actual_participants": [[int(r["actor"]), int(r["address"])]
                                              for r in (prepare_native(next_m["_X"], next_m.get("_eligible_relations", []))["participating"]
                                                        if next_m["status"] == "COMMIT" else [])],
                 "next_actor0_word9_12": [int(next_m["_rows_out"][0][M + i]) for i in range(4)],
                 "next_actor2_R0_field4": int(next_m["_rows_out"][2][4]),
+                "continuation_after_removal": cont,
             }
 
         cpx_removals = [
@@ -10037,6 +10064,9 @@ def main():
             removal_effect(1, 2, 0, 2),
             removal_effect(1, 0, 0, 2),
             removal_effect(2, 2, 0, 3),
+            removal_effect(0, 1, 48, 1),
+            removal_effect(1, 1, 48, 2),
+            removal_effect(2, 1, 48, 3),
         ]
         # base source maps for novelty
         source_maps = set()
@@ -10060,6 +10090,9 @@ def main():
                 and r["functional_map_key"] == actor1_map0 for r in stages[k]["derived_relations"])
             for k in (0, 1, 2, 3)))
         load_removal = next(x for x in cpx_removals if x["step"] == 2 and x["removed_offer"] == [2, 0])
+        actor1_removal_stage0 = next(x for x in cpx_removals if x["step"] == 1 and x["removed_offer"] == [1, 48])
+        actor1_removal_stage1 = next(x for x in cpx_removals if x["step"] == 2 and x["removed_offer"] == [1, 48])
+        actor1_removal_stage2 = next(x for x in cpx_removals if x["step"] == 3 and x["removed_offer"] == [1, 48])
         a0_removal = next(x for x in cpx_removals if x["step"] == 1 and x["removed_offer"] == [0, 0])
         a2_removal = next(x for x in cpx_removals if x["step"] == 1 and x["removed_offer"] == [2, 48])
         parent_removal = next(x for x in cpx_removals if x["step"] == 2 and x["removed_offer"] == [0, 0])
@@ -10117,6 +10150,36 @@ def main():
             "local_quiescence_step4_empty_delta_no_participants_reported_only": bool(
                 stages[4]["delta_keys"] == [] and not stages[4]["participants"]),
             "no_general_cycle_absence_proved": False,
+            "LOAD_removal_delayed_focal_field12_1_to_2_recovery_stage3": bool(
+                len(load_removal["continuation_after_removal"]) >= 2
+                and load_removal["continuation_after_removal"][0]["changed_material"] == []
+                and any(w["field"] == [0, 12] and w["pre"] == 1 and w["value"] == 2
+                        for w in load_removal["continuation_after_removal"][1]["changed_material"])),
+            "LOAD_removal_stage4_not_baseline_quiescence": bool(
+                len(load_removal["continuation_after_removal"]) >= 3
+                and load_removal["continuation_after_removal"][2]["delta_keys"] != []
+                and len(load_removal["continuation_after_removal"][2]["participants"]) >= 2),
+            "LOAD_removal_old_actor1_stage2_present_gap_stage3_returns_stage4": bool(
+                len(load_removal["continuation_after_removal"]) >= 3
+                and [1, 48] in load_removal["continuation_after_removal"][0]["participants"]
+                and [1, 48] not in load_removal["continuation_after_removal"][1]["participants"]
+                and [1, 48] in load_removal["continuation_after_removal"][2]["participants"]),
+            "LOAD_removal_old_actor1_renews_stage4_after_gap": bool(
+                len(load_removal["continuation_after_removal"]) >= 3
+                and [1, 48] in load_removal["continuation_after_removal"][0]["participants"]
+                and [1, 48] not in load_removal["continuation_after_removal"][1]["participants"]
+                and [1, 48] in load_removal["continuation_after_removal"][2]["participants"]),
+            "old_actor1_stage0_removal_new_focal_field12_value2_survives_at_stage2": bool(
+                len(actor1_removal_stage0["continuation_after_removal"]) >= 2
+                and any(w["field"] == [0, 12] and w["pre"] == 1 and w["value"] == 2
+                        for w in actor1_removal_stage0["continuation_after_removal"][1]["changed_material"])),
+            "old_actor1_stage0_removal_old_map_renews_stage1_to3": bool(
+                all([1, 48] in c["participants"]
+                    for c in actor1_removal_stage0["continuation_after_removal"])),
+            "all_removal_continuations_commit_q_legal_within_GRANT": all(
+                c["status"] == "COMMIT" and c["q_legal"] and c["requested_cost"] <= GRANT
+                and not c["blocked_keys"]
+                for x in cpx_removals for c in x["continuation_after_removal"]),
         }
         return {
             "name": "CPX-1 new coupled multi-stage constructed organization with control propagation",
@@ -10136,6 +10199,24 @@ def main():
             "new_maps_relative_to_four_source_stages_only": True,
             "controlled_removals": cpx_removals,
             "checks": checks,
+            "joint_preservation_renewal_independent_formation_endpoints": {
+                "baseline_old": "actor1 exact map available 5 stages, participant stages0-3, cooccurrence0; new focal field12 value2 changed stage2 via child10->LOAD->R0 branch",
+                "old_intervention_endpoint": {
+                    "removed": "actor1 addr48 offer at stage0",
+                    "result": "stage2 focal field12 1->2 still produced; old actor1 exact map returns as participant stages1-3; resources/legal",
+                    "checks": ["old_actor1_stage0_removal_new_focal_field12_value2_survives_at_stage2",
+                               "old_actor1_stage0_removal_old_map_renews_stage1_to3",
+                               "all_removal_continuations_commit_q_legal_within_GRANT"],
+                },
+                "new_intervention_endpoint": {
+                    "removed": "LOAD actor2addr0 offer at stage1",
+                    "result": "immediate stage2 focal field12 value2 lost; stage3 delayed focal field12 1->2 recovery; stage4 nonquiescent delta/participants; old actor1 participant stage2, absent stage3, returns stage4",
+                    "checks": ["LOAD_removal_delayed_focal_field12_1_to_2_recovery_stage3",
+                               "LOAD_removal_stage4_not_baseline_quiescence",
+                               "LOAD_removal_old_actor1_renews_stage4_after_gap"],
+                },
+                "scope": "constructed fixed-law CPX trajectory with explicit old/new removal endpoints and finite resource/legal continuation; provenance external patch not endogenous; no universal necessity/global horizon proof",
+            },
             "scope_declarations": {
                 "full_chain_global_causal_claim_not_established_by_single_removals": True,
                 "multi_stage_product_intervention_needed_for_full_chain_causality": True,
@@ -10349,7 +10430,7 @@ def main():
                         "COM3": "old actors intermittent participant with external seed periodic restoration; not accumulation",
                         "Ming": "old WRITE36 transient participant; HALT S3 blocks; latent child guard no birth",
                     },
-                    "status": "joint constraint assembled from finite whole-network evidence; no single recorded trajectory yet establishes all requirements with endogenous provenance and full causal horizon; not necessary/sufficient theorem",
+                    "status": "joint constraint assembled from finite whole-network evidence; CPX constructed trajectory provides explicit old/new intervention endpoints at finite horizon (old removal preserves independent focal output and old map renews; LOAD removal yields delayed focal recovery and stage4 old renewal), but provenance is external patch not endogenous and no long universal horizon proof; no single recorded endogenous trajectory yet establishes all requirements; not necessary/sufficient theorem",
                 },
                 "qualified_scope": [
                     "PRC-1 is a finite-evidence candidate constraint, not necessary/sufficient theorem or global permanent loss proof",
@@ -10376,6 +10457,12 @@ def main():
                 "CPX_LOAD_removal_delayed_R0_catchup": cpx_result["checks"][
                     "step1_LOAD_removal_R0_catches_up_stage2_delayed_not_permanent"],
                 "negative_control_matches_frozen_committed_clearing": neg_ctrl["matches_frozen_committed_semantics"],
+                "CPX_joint_old_endpoint_independent_new_and_renewal": bool(
+                    cpx_result["checks"]["old_actor1_stage0_removal_new_focal_field12_value2_survives_at_stage2"]
+                    and cpx_result["checks"]["old_actor1_stage0_removal_old_map_renews_stage1_to3"]),
+                "CPX_joint_new_endpoint_delayed_recovery_and_old_renewal": bool(
+                    cpx_result["checks"]["LOAD_removal_delayed_focal_field12_1_to_2_recovery_stage3"]
+                    and cpx_result["checks"]["LOAD_removal_old_actor1_renews_stage4_after_gap"]),
             },
             "scope_flags": {
                 "finite_evidence_candidate_constraint_not_necessary_sufficient_theorem": True,
@@ -10422,7 +10509,7 @@ def main():
     }
 
     result = {
-        "schema": "u1r-uh2-existing-product-enabling-analysis-v51-prc1-supplement",
+        "schema": "u1r-uh2-existing-product-enabling-analysis-v52-aud931-936",
         "zero_machine_transitions": True,
         "sources": {k: {"path": v, "sha256": sha(ROOT / v)} for k, v in FILES.items()},
         "implementation_module_sources": implementation_module_sources,

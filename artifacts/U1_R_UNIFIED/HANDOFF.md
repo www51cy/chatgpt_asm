@@ -1005,3 +1005,7 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-26 A · Q-GAP13-5 AUD-961—966 支持差异平衡账本（零转移）
 
 [裁决](../../decisions/A_UH2_AUD961_966_SUPPORT_BALANCE_LEDGER.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/JCE1_V56_SUPPORT_BALANCE_CAUSAL_AUDIT.md)、[产品使能v57](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受961-966；比较参照/模式命名/数值纠偏；192阶段平衡式全验证、聚合11/26/52/40/28/0/0/107；可再生条件有限未观察持续链；无原生/新预算/冻结改/MAP不例行修订；GAP13/U10/Φ OPEN，9b/10未通过。
+
+## 2026-12-26 A · Q-GAP13-5 AUD-967—972 产出边界与下轮约束（零转移）
+
+[裁决](../../decisions/A_UH2_AUD967_972_OUTPUT_FRONTIER_COMPOSITION_CONSTRAINTS.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/JCE1_V57_OUTPUT_FRONTIER_CAUSAL_AUDIT.md)、[产品使能v58](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受967-972；45无产出阶段121子集三分38/2/5；可再生非通用detector最长W3；下轮同物理最小组合+宽字符真实再消费约束，先可证伪数学/D复审/用户授权；无原生/新预算/冻结改/MAP不例行修订；GAP13/U10/Φ OPEN，9b/10未通过。

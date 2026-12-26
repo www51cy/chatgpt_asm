@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-26 A · Q-GAP13-5 AUD-967—972 产出边界三分法与组合约束（零转移）。** [裁决](decisions/A_UH2_AUD967_972_OUTPUT_FRONTIER_COMPOSITION_CONSTRAINTS.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/JCE1_V57_OUTPUT_FRONTIER_CAUSAL_AUDIT.md) · [产品使能v58](science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json) · [MAP v0.6草稿](PROJECT_MAP.md)。接受967-972；修C_eff材料计数、可再生字面量（计算最长材料W连续段3/38非空W阶段，非通用detector）、消融pre_diff分布9=6单/1空/2双与范围flag。实现45无产出阶段全部eligible子集含空121次纯组合：三分法38穷尽(fixed8 4/BASE2 18/CONS1 11/CPX 5)+2支撑可达不足(BASE2)+5组合选择(continuous4/fixed8 1)，无Q/信用拒绝；即时条件：P(X)全部提案v=X(c)则任何子集无新值。记录下轮约束：旧机制exact身份+actual贡献生产值改变后续真实派生/供值/目标，后继输出被真实再消费；同物理最小单元+宽字符通路；先数学/构造可证伪，D复审/用户授权后才原生；不扩台账。零转移；无原生/新预算/冻结改/MAP不例行修订；GAP13/U10/Φ OPEN，9b/10未通过。
+
+
 **2026-12-26 A · Q-GAP13-5 AUD-961—966 支持差异平衡账本与可再生条件（零转移）。** [裁决](decisions/A_UH2_AUD961_966_SUPPORT_BALANCE_LEDGER.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/JCE1_V56_SUPPORT_BALANCE_CAUSAL_AUDIT.md) · [产品使能v57](science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json) · [MAP v0.6草稿](PROJECT_MAP.md)。接受961-966有限结论；修比较参照（vs release实测fixed8 1,0/cont0,0/BASE2 0,0/CPX1,0并存vs baseline）；更名ablate_all_history_diffs；纠f879消融(0,9)intervention2/baseline0、fixed8全old释放3行3历史。新增192阶段平衡账本（D_next=(R\W)∪(W\R)∪{R∩W:Y≠H'}全验证）：auto_nonclear11/Cmark_noeffect26/Ceff52/WnoR40/RnoW28/modret0/cancel0；delta_empty107全无eligible/participant，87非终后继全空+20终；fixed8控制自动归一化、单缺失有限接力、BASE2/CONS保留未消费例。可再生条件有限账本未观察到持续链。零转移；无原生/新预算/冻结改/MAP不例行修订；GAP13/U10/Φ OPEN，9b/10未通过。
 
 

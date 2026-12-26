@@ -11142,6 +11142,7 @@ def main():
                                 if int(H[j][k]) != int(X[j][k])}
                         Wset = {(j, k) for j in range(C) for k in range(len(X[j]))
                                 if int(Y[j][k]) != int(X[j][k])}
+                        W_material = sorted(c for c in Wset if M <= c[1] < BORN)
                         delta = {(j, k): (int(H[j][k]), int(X[j][k])) for j, k in Dset}
                         H0, _ = clr._latent_history(H, X, delta, frozenset())
                         H0t = tuple(tuple(int(x) for x in r) for r in H0)
@@ -11169,6 +11170,58 @@ def main():
                         balance_ok = bool(disjoint_ok and decomp == Dnext and not (write_cancel & Dnext))
                         auto_nonclear = A_auto - Cset
                         delta_empty = not Dset
+                        C_eff_material_count = sum(1 for j, k in C_eff if M <= k < BORN)
+                        frontier_record = None
+                        if Dset and not Wset:
+                            P_maps = [r for r in m["derived_relations"] if r.get("writes")]
+                            raw_proposals = []
+                            for r in P_maps:
+                                for c, v in r["writes"]:
+                                    cc = (int(c[0]), int(c[1]))
+                                    raw_proposals.append((cc, int(v), int(X[cc[0]][cc[1]])))
+                            all_raw_equal_current = all(v == cur for _, v, cur in raw_proposals)
+                            elist = list(elig)
+                            nsub = max(0, (1 << len(elist)) - 1)
+                            any_subset_output_change = False
+                            any_q_reject = False
+                            any_credit_reject = False
+                            subset_changed_rows_max = 0
+                            subset_eval_count = 0
+                            for mask in range(0, 1 << len(elist)):
+                                sub = [elist[i] for i in range(len(elist)) if mask & (1 << i)]
+                                out_sub = compose_subset(X, H, sd["tick"] + si, m, sub)
+                                subset_eval_count += 1
+                                if out_sub["status"] == "CREDIT_REJECT":
+                                    any_credit_reject = True
+                                elif out_sub["status"] == "Q_REJECT":
+                                    any_q_reject = True
+                                else:
+                                    if out_sub["rows"] != X:
+                                        any_subset_output_change = True
+                                        diffn = sum(1 for j in range(C) for k in range(len(X[j]))
+                                                    if int(out_sub["rows"][j][k]) != int(X[j][k]))
+                                        if diffn > subset_changed_rows_max:
+                                            subset_changed_rows_max = diffn
+                            if all_raw_equal_current:
+                                cls = "existing_output_space_exhausted"
+                            elif not any_subset_output_change:
+                                cls = "support_reachability_insufficient"
+                            else:
+                                cls = "combination_selection_or_intervention_limit"
+                            frontier_record = {
+                                "origin": sd["name"], "trajectory": sname, "stage": si,
+                                "D_count": len(Dset), "W_count": len(Wset),
+                                "P_derived_nonempty_write_count": len(P_maps),
+                                "raw_proposal_count": len(raw_proposals),
+                                "raw_proposals_all_equal_current": all_raw_equal_current,
+                                "eligible_offer_count": len(elist),
+                                "eligible_subset_count_evaluated": subset_eval_count,
+                                "subset_enumeration_includes_empty": True,
+                                "any_eligible_subset_output_change": any_subset_output_change,
+                                "max_changed_rows_in_subset": subset_changed_rows_max,
+                                "any_q_reject": any_q_reject, "any_credit_reject": any_credit_reject,
+                                "classification": cls,
+                            }
                         ledger_stages.append({
                             "origin": sd["name"], "trajectory": sname, "stage": si,
                             "status": status, "requested_cost": req,
@@ -11181,9 +11234,12 @@ def main():
                             "C_mark_no_effect_coords_sample": [list(x) for x in sorted(C_mark_no_effect)[:12]],
                             "W_no_R_coords_sample": [list(x) for x in sorted(W_no_R)[:12]],
                             "R_no_W_coords_sample": [list(x) for x in sorted(R_no_W)[:12]],
+                            "W_material_coords_sample": [list(x) for x in W_material[:12]],
+                            "W_material_count": len(W_material),
                             "Dnext_coords_sample": [list(x) for x in sorted(Dnext)[:12]],
                             "counts": {
                                 "D": len(Dset), "C": len(Cset), "C_eff": len(C_eff),
+                                "C_eff_material": C_eff_material_count,
                                 "C_mark_no_effect": len(C_mark_no_effect),
                                 "A_auto": len(A_auto), "A_auto_nonclear": len(auto_nonclear),
                                 "N": len(Nset), "R": len(Rset), "W": len(Wset),
@@ -11193,6 +11249,7 @@ def main():
                                 "changed_material": len(changed),
                             },
                             "balance_equation_verified": balance_ok,
+                            "output_frontier_if_D_nonempty_W_empty": frontier_record,
                             "delta_empty": delta_empty,
                             "delta_empty_has_no_eligible_or_participant": bool(
                                 (not delta_empty) or (len(elig) == 0 and len(parts) == 0)),
@@ -11213,8 +11270,7 @@ def main():
                 "auto_nonclear_stage_count": sum(1 for x in ledger_stages if x["auto_nonclear_nonempty"]),
                 "C_mark_no_effect_stage_count": sum(1 for x in ledger_stages if x["C_mark_no_effect_nonempty"]),
                 "C_eff_clear_stage_count": sum(1 for x in ledger_stages if x["materials_cleared_C_eff_nonempty"]),
-                "C_eff_material_clear_stage_count": sum(1 for x in ledger_stages
-                    if any(M <= c[1] < BORN for c in x["C_eff_coords_sample"]) or x["counts"]["C_eff"] > 0),
+                "C_eff_material_clear_stage_count": sum(1 for x in ledger_stages if x["counts"]["C_eff_material"] > 0),
                 "W_no_R_stage_count": sum(1 for x in ledger_stages if x["write_creates_or_refreshes_diff_W_no_R_nonempty"]),
                 "R_no_W_stage_count": sum(1 for x in ledger_stages if x["unchanged_retained_diff_R_no_W_nonempty"]),
                 "modified_retention_stage_count": sum(1 for x in ledger_stages if x["modified_retention_nonempty"]),
@@ -11230,6 +11286,42 @@ def main():
                     and ledger_stages[i + 1]["counts"]["D"] == 0),
                 "delta_empty_terminal_stage_count": sum(
                     1 for x in ledger_stages if x["stage"] == 7 and x["delta_empty"]),
+                "nonempty_material_W_stage_count": sum(1 for x in ledger_stages if x["W_material_count"] > 0),
+            }
+            # longest consecutive nonempty material W run per trajectory
+            groups = {}
+            for x in ledger_stages:
+                groups.setdefault((x["origin"], x["trajectory"]), []).append(x)
+            longest_W_run = 0
+            for g in groups.values():
+                run = 0
+                for x in g:
+                    if x["W_material_count"] > 0:
+                        run += 1
+                        if run > longest_W_run:
+                            longest_W_run = run
+                    else:
+                        run = 0
+            frontier_records = [x["output_frontier_if_D_nonempty_W_empty"] for x in ledger_stages
+                                if x["output_frontier_if_D_nonempty_W_empty"] is not None]
+            frontier_agg = {
+                "stages_D_nonempty_W_empty": len(frontier_records),
+                "classification_counts": {
+                    cls: sum(1 for x in frontier_records if x["classification"] == cls)
+                    for cls in ("existing_output_space_exhausted",
+                                "support_reachability_insufficient",
+                                "combination_selection_or_intervention_limit")},
+                "classification_counts_by_origin": {
+                    origin: {
+                        cls: sum(1 for x in frontier_records
+                                 if x["origin"] == origin and x["classification"] == cls)
+                        for cls in ("existing_output_space_exhausted",
+                                    "support_reachability_insufficient",
+                                    "combination_selection_or_intervention_limit")}
+                    for origin in sorted({x["origin"] for x in frontier_records})},
+                "total_eligible_subset_evaluations": sum(x["eligible_subset_count_evaluated"] for x in frontier_records),
+                "any_q_reject": any(x["any_q_reject"] for x in frontier_records),
+                "any_credit_reject": any(x["any_credit_reject"] for x in frontier_records),
             }
             def find_stage(origin, traj_prefix, stage):
                 return next((x for x in ledger_stages if x["origin"] == origin
@@ -11258,6 +11350,22 @@ def main():
                 },
                 "aggregate": agg,
                 "examples": examples,
+                "output_frontier_constraint": {
+                    "immediate_condition": "Let P(X) be all derived nonempty-write maps at (X,t). If every proposed (c,v) of every r in P(X) has v=X(c), then every subset U of P produces only current values, no multi-value conflict table can trigger, and any legal commit Y equals X (rejection leaves X); adding/retaining history differences or selecting among these maps cannot create new values without new state/input/derivation.",
+                    "evaluation_method": "for each ledger stage with D nonempty and W empty, do not change X or H; inspect all P(X) raw write proposals; enumerate all nonempty subsets of existing eligible maps via pure composition with Q/GRANT checks",
+                    "aggregate": frontier_agg,
+                    "stage_results": frontier_records,
+                    "scope": "finite relation-stage combinatorial counterfactual; subset existence does not authorise machine selection or new trajectory; no global impossibility beyond same X,t/derived rule; time/input/new derivation may change P(X)",
+                },
+                "longest_consecutive_nonempty_material_W_stages": longest_W_run,
+                "next_composition_design_constraints": {
+                    "goal": "from actual output frontier reverse reusable composition in same fixed physics, not extend ledger or generalize",
+                    "required_old_role": "old mechanism retains executable exact identity and actual contribution (not same-value history-only); its produced value must change later real derivation, supply value or target, not merely retained unconsumed diff",
+                    "required_new_role": "subsequent actual output must be produced and re-consumed as support by real downstream derivation/reader, with complete state/balance endpoint and no externally specified reader, forced activation or repeated release of suppression",
+                    "priority": "same physical law minimal unit combination and wide-character material pathway; cell count 92 only research object not target",
+                    "admission": "falsifiable math/construction first; exact initial state, fixed law, interventions, predicted complete-state/outputs; independent D review and user authorization before any native transition; no frozen physics change or budget expansion now",
+                },
+                "examples": examples,
                 "stage_ledger": ledger_stages,
                 "scope": "pure relation-stage frozen helper identity; finite 24 trajectories x 8 stages from 5 origins; no INPUT/AGE/GATE/native transition; empty-delta absorption only for pure relation stage",
             }
@@ -11281,8 +11389,11 @@ def main():
                 "write_creates_or_refreshes_diff_stages": ledger_result["aggregate"]["W_no_R_stage_count"],
                 "unchanged_retained_diff_stages": ledger_result["aggregate"]["R_no_W_stage_count"],
                 "delta_empty_no_eligible_or_part_stages": ledger_result["aggregate"]["delta_empty_stage_count"],
-                "sustained_renewable_chain_observed_in_finite_ledger": False,
-                "scope": "no global impossibility/formation proof; finite relation-stage ledger only; no new constructed inputs or fixed-law changes",
+                "longest_consecutive_nonempty_material_W_stages": ledger_result["longest_consecutive_nonempty_material_W_stages"],
+                "nonempty_material_W_stage_count": ledger_result["aggregate"]["nonempty_material_W_stage_count"],
+                "sustained_renewable_chain_not_demonstrated_in_finite_ledger": True,
+                "renewable_chain_detector_implemented": False,
+                "scope_note": "not a generic dynamic renewable-chain checker; computed longest consecutive nonempty material W run only; no conjecture about longer/input-phase histories; no global impossibility/formation proof",
             },
         }
 
@@ -11362,6 +11473,15 @@ def main():
                     "CONS1_all_old_stage0_once_release": "returns completely equal baseline; sustained pair suppression remains the history-only H(0,10) counterexample",
                     "baseline_recurrent_productive_effect": "subsequent-interval old contribution keys empty in all 5 trajectories; no recurrent productive certificate",
                 },
+                "ablation_pre_edit_diff_count_distribution": {
+                    "single": sum(1 for r in results for v in r["history_window_ablation"].values()
+                                  if v["pre_edit_diff_count"] == 1),
+                    "empty": sum(1 for r in results for v in r["history_window_ablation"].values()
+                                 if v["pre_edit_diff_count"] == 0),
+                    "double": sum(1 for r in results for v in r["history_window_ablation"].values()
+                                  if v["pre_edit_diff_count"] == 2),
+                    "total": sum(len(r["history_window_ablation"]) for r in results),
+                },
                 "history_window_ablation_by_state_key": {
                     r["state"]: {
                         k: {
@@ -11424,7 +11544,8 @@ def main():
                 "recovery_stage_after_release_only_defined_for_once_release_not_sustained_suppression": True,
                 "support_three_condition_composition_is_finite_implication_not_global_theorem": True,
                 "ablation_mode_is_all_current_H_X_differences_not_unique_for_all_keys": True,
-                "fixed8_only_both_ablation_keys_have_single_unique_history_diff": True,
+                "fixed8_both_ablation_keys_are_core_single_diff_witnesses_not_domain_unique": True,
+                "ablation_pre_diff_count_distribution_note": "9 keys pre_edit_diff counts: 6 single, 1 empty, 2 double; fixed8 both core single-diff witnesses, not only single-diff keys in domain",
                 "eff_intersection_existence_is_support_availability_not_production_proof": True,
                 "retained_unconsumed_diff_and_history_only_clear_no_extra_effect_distinguished": True,
                 "empty_delta_absorption_finite_relation_stage_only_not_full_native": True,
@@ -11500,7 +11621,7 @@ def main():
     }
 
     result = {
-        "schema": "u1r-uh2-existing-product-enabling-analysis-v57-aud961-966",
+        "schema": "u1r-uh2-existing-product-enabling-analysis-v58-aud967-972",
         "zero_machine_transitions": True,
         "sources": {k: {"path": v, "sha256": sha(ROOT / v)} for k, v in FILES.items()},
         "implementation_module_sources": implementation_module_sources,
@@ -11809,6 +11930,14 @@ def main():
             and causal_endpoint_result["support_balance_ledger"]["aggregate"]["all_balance_equations_verified"]
             and causal_endpoint_result["support_balance_ledger"]["aggregate"]["all_commit_q_legal_within_GRANT"]),
         "SBL1_support_balance_counts": causal_endpoint_result["support_balance_ledger"]["aggregate"],
+        "SBL1_output_frontier_38_2_5": (
+            causal_endpoint_result["support_balance_ledger"]["output_frontier_constraint"]["aggregate"]["classification_counts"]
+            == {"existing_output_space_exhausted": 38,
+                "support_reachability_insufficient": 2,
+                "combination_selection_or_intervention_limit": 5}
+            and causal_endpoint_result["support_balance_ledger"]["output_frontier_constraint"]["aggregate"]["stages_D_nonempty_W_empty"] == 45),
+        "SBL1_longest_material_W_run": causal_endpoint_result["support_balance_ledger"]["longest_consecutive_nonempty_material_W_stages"],
+        "SBL1_ablation_pre_diff_distribution": causal_endpoint_result["summary"]["ablation_pre_edit_diff_count_distribution"],
         "CTS1_channels_instruction_word_history_resource_present": bool(
             coupled_target_synthesis_result["channel_presence_counts"]["instruction_word_overlap"] > 0
             and coupled_target_synthesis_result["channel_presence_counts"]["history_delta_clear_coupling"] > 0

@@ -1,0 +1,49 @@
+{
+  "boundary": "synthetic fixtures only, native execution and actual production not observed",
+  "checkpoint_hash_mutation_rejected": 11,
+  "complete_checkpoint_restores": 11,
+  "input_commit": "6e696162901174722ef374bb54f591b04c3fd849",
+  "malformed_receipts_rejected": 2,
+  "native_entry_guard_hits": [],
+  "native_transitions": 0,
+  "old_cli_refused": true,
+  "original_v1_plus_D_locked_files": 18,
+  "overwrite_and_duplicate_claim_directory_refused": true,
+  "prereg_sha256": "8810dd9f3d0c2e9e468b0ff457306de818a77925493c12c8e16aedbe5138e0b4",
+  "production_claim_absent": true,
+  "production_result_absent": true,
+  "raw_tuple_vs_JSON_list_unequal_but_canonical_pass": 11,
+  "review_status": "MANAGER_SOFTWARE_REVIEW_NOT_INDEPENDENT_D_NOT_ADMISSION",
+  "runner_sha256": "fd9a2246fb4a6dec6aa31188852d95c280988568610bae15e90ad7da41696a66",
+  "schema": "jcc1b-v2-manager-zero-transition-retest",
+  "synthetic_interruption": {
+    "attempt_persisted_unknown_return": true,
+    "calls": 1,
+    "counts": {
+      "attempted": 1,
+      "boundary_persisted": 0,
+      "event_persisted": 0,
+      "returned": 0,
+      "verified": 0
+    },
+    "second_call": false
+  },
+  "synthetic_mismatch_first_return": {
+    "calls": 1,
+    "counts": {
+      "attempted": 1,
+      "boundary_persisted": 1,
+      "event_persisted": 1,
+      "returned": 1,
+      "verified": 0
+    },
+    "raw_event_and_actual_checkpoint_preserved": true,
+    "second_call": false
+  },
+  "synthetic_required_event_field_mutations_rejected": 270,
+  "synthetic_success": {
+    "calls": 10,
+    "manifest_raw_files_verified": 41,
+    "verification_records": 10
+  }
+}

@@ -9226,6 +9226,9 @@ def main():
                   "removals_next_commit": 0,
                   "removals_lost_change_triple": 0,
                   "removals_final_value_effect_differs": 0,
+                  "removals_full_final_material_differs": 0,
+                  "genuine_joint_full_final_value_subsets": 0,
+                  "genuine_joint_outside_com3_full_final_subsets": 0,
                   "genuine_joint_final_value_subsets": 0,
                   "genuine_joint_outside_com3_final_value_subsets": 0}
         for sd in states:
@@ -9297,10 +9300,21 @@ def main():
                                                "baseline_final": base_final,
                                                "subset_final": sub_final,
                                                "final_value_loss": sub_final != base_final})
+                        full_final_diff = []
+                        for jj in range(C):
+                            for kk in range(M, BORN):
+                                bv = int(mn["_rows_out"][jj][kk])
+                                sv = int(mn2["_rows_out"][jj][kk])
+                                if bv != sv:
+                                    full_final_diff.append({"field": [jj, kk],
+                                                            "baseline_final": bv,
+                                                            "subset_final": sv})
                         causal_new.append({"removed_new_offer_index": ni, "removed_offer": offer_meta[ni],
                                            "lost_next_changed_material": lost_next,
                                            "gained_next_changed_material": gained_next,
                                            "lost_next_final_value_effects": final_loss,
+                                           "full_next_material_final_differences": full_final_diff,
+                                           "full_final_material_differs": bool(full_final_diff),
                                            "lost_change_triple_any": bool(lost_next),
                                            "final_value_loss_any": any(x["final_value_loss"] for x in final_loss),
                                            "next_status_without": mn2["status"],
@@ -9312,6 +9326,8 @@ def main():
                                            "lost_next_changed_material": [],
                                            "gained_next_changed_material": [],
                                            "lost_next_final_value_effects": [],
+                                           "full_next_material_final_differences": [],
+                                           "full_final_material_differs": False,
                                            "lost_change_triple_any": False,
                                            "final_value_loss_any": False,
                                            "next_status_without": None,
@@ -9326,11 +9342,19 @@ def main():
                         totals["removals_lost_change_triple"] += 1
                     if cx.get("final_value_loss_any"):
                         totals["removals_final_value_effect_differs"] += 1
+                    if cx.get("full_final_material_differs"):
+                        totals["removals_full_final_material_differs"] += 1
                 rec["new_offer_causal_removal_effects"] = causal_new
                 new_causal_next = any(x["lost_next_changed_material"] for x in causal_new)
                 new_causal_final = any(x.get("final_value_loss_any") for x in causal_new)
+                new_causal_full = any(x.get("full_final_material_differs")
+                                      and x.get("next_status_without") == "COMMIT"
+                                      for x in causal_new)
                 rec["new_offer_causal_for_next_changed_triple"] = new_causal_next
+                rec["new_offer_causal_for_next_losttarget_final_value"] = new_causal_final
                 rec["new_offer_causal_for_next_final_value"] = new_causal_final
+                rec["new_offer_causal_for_next_full_final_value"] = new_causal_full
+                rec["counterfactual_reject_not_counted_causal"] = True
                 rec["new_offer_causal_for_next_changed"] = new_causal_next
                 if new_causal_next:
                     totals["new_offer_causal_next_changed_subsets"] += 1
@@ -9346,8 +9370,12 @@ def main():
                 genuine_final = bool(len(sub_idx) >= 2 and old_available_after
                                      and new_causal_final and next_changed and mn["status"] == "COMMIT"
                                      and bool(actual_new_participating_indices))
+                genuine_full = bool(len(sub_idx) >= 2 and old_available_after
+                                    and new_causal_full and next_changed and mn["status"] == "COMMIT"
+                                    and bool(actual_new_participating_indices))
                 rec["genuine_joint_multi_offer_development"] = genuine
                 rec["genuine_joint_multi_offer_development_final_value"] = genuine_final
+                rec["genuine_joint_multi_offer_development_full_final_value"] = genuine_full
                 if genuine:
                     totals["genuine_joint_multi_offer_development_subsets"] += 1
                     if not sd["label"].startswith("COM3_"):
@@ -9356,6 +9384,10 @@ def main():
                     totals["genuine_joint_final_value_subsets"] += 1
                     if not sd["label"].startswith("COM3_"):
                         totals["genuine_joint_outside_com3_final_value_subsets"] += 1
+                if genuine_full:
+                    totals["genuine_joint_full_final_value_subsets"] += 1
+                    if not sd["label"].startswith("COM3_"):
+                        totals["genuine_joint_outside_com3_full_final_subsets"] += 1
                 rows.append(rec)
             # AUD-891 singleton containment per positive row: same exact next_changed_material + old available true
             for rr in rows:
@@ -9366,7 +9398,8 @@ def main():
                         if (srow.get("subset_size") == 1 and srow.get("status") == "COMMIT"
                                 and (rr["mask"] & srow["mask"]) == srow["mask"]):
                             if (srow.get("old_function_fresh_available_after")
-                                    and srow.get("next_changed_material") == rr.get("next_changed_material")):
+                                    and srow.get("next_changed_material") == rr.get("next_changed_material")
+                                    and srow.get("next_status") == rr.get("next_status")):
                                 single_wit = srow["mask"]
                                 break
                     rr["singleton_containment_witness_mask"] = single_wit
@@ -9395,10 +9428,13 @@ def main():
             "conclusion": {
                 "singleton_persistence_observed": totals["singleton_persistence_subsets"] > 0,
                 "multi_offer_genuine_joint_observed": totals["genuine_joint_multi_offer_development_subsets"] > 0,
-                "genuine_joint_outside_COM3_cycle_observed": totals["genuine_joint_outside_com3_cycle_subsets"] > 0,
-                "scoped_obstruction_within_this_discriminating_domain": {
-                    "statement": "Within the explicit 5-state coupled subset domain, all 8 genuine rows have singleton containment with same exact next changed material and old availability; zero positive rows require multi-offer for this projection. Outside COM3 cycle count is 0 for recorded predicate; this is finite-domain observation, not structural impossibility or requirement redundancy never contributes.",
-                    "beyond_com3_cycle_count": totals["genuine_joint_outside_com3_cycle_subsets"],
+                "genuine_joint_outside_COM3_cycle_losttriple_observed": totals["genuine_joint_outside_com3_cycle_subsets"] > 0,
+                "genuine_joint_outside_COM3_cycle_full_final_observed": totals["genuine_joint_outside_com3_full_final_subsets"] > 0,
+                "full_final_diff_distinguishes_lost_triple_vs_persistent_product": True,
+                "scoped_observation_within_this_discriminating_domain": {
+                    "statement": "Within the explicit 5-state coupled subset domain, all 8 genuine change-triple rows have singleton containment with same exact next changed material and old availability; zero positive rows require multi-offer for this projection. Outside COM3 cycle count is 0 for lost-next-change-triple metric. Full next-final-state material diff (not only lost-change targets) detects 2 outside-COM3 rows (BASE2 masks5/7): removing new0 changes final child15 2->0 without a lost next change triple; this is full-state/persistent-product difference, not lost next-changed output. Neither metric is structural impossibility or proves redundancy never contributes.",
+                    "beyond_com3_cycle_change_triple_count": totals["genuine_joint_outside_com3_cycle_subsets"],
+                    "beyond_com3_cycle_full_final_count": totals["genuine_joint_outside_com3_full_final_subsets"],
                 },
             },
             "boundaries": [
@@ -9478,6 +9514,19 @@ def main():
             "minimal_offer_count_for_result": 2 if result not in vals_set else 1,
             "zero_matching_singletons": all(v != result for v in singleton_outputs.values()),
         }
+        global_m_examples = []
+        for mm in range(1, 9):
+            n_offers = 2 * mm
+            succ = 0
+            for mask in range(1, 1 << n_offers):
+                if all(((mask >> (2 * t)) & 3) == 3 for t in range(mm)):
+                    succ += 1
+            global_m_examples.append({
+                "m": mm, "offers": n_offers,
+                "nonempty_subsets": (1 << n_offers) - 1,
+                "successful_subsets_all_outputs2": succ,
+                "minimal_offers_reproducing_all_result2": 2 * mm if succ else None,
+            })
         return {
             "name": "MCB-1 frozen-composition structural per-target bound",
             "theorem": {
@@ -9493,13 +9542,17 @@ def main():
                 "examples_multi_required": examples,
             },
             "global_noncompression_theorem": {
-                "statement": "Per-target <=2 bound does NOT imply a global <=2 offer bound or relation compression. For m disjoint material targets, each with two offers writing values 0 and 1 and fixed pre-rel table producing result 2 (not in V={0,1}), reproducing all m output values 2 requires both offers for every target, i.e. 2m offers. Any subset omitting one target's offer yields that target output 0 or 1, not 2. Proof is per-target necessity plus disjoint independence/no blocking.",
-                "m_examples_abstract": [
-                    {"m": mm, "offers": 2 * mm, "minimal_offers_reproducing_all_result2": 2 * mm,
-                     "subset_count": 2 ** (2 * mm) - 1}
-                    for mm in (1, 2, 3)
-                ],
-                "scope": "abstract disjoint targets with independent fixed table outputs; not native reachability and no blocking/control/history/Q interaction; demonstrates no global constant bound and need to study joint target/history/control/resource structure",
+                "statement": "Under independence, fixed tables and no blocking, m material target projections have conditional upper bound 2m (choose <=2 offers per target by MCB-1 and union); tight by m disjoint targets each requiring pair offers {0,1} with table result2 (not in V). Per-target <=2 does NOT imply a global constant <=2 or relation compression. Without independence, union can alter another target's value set/blocking/history; no whole-machine bound follows.",
+                "conditional_upper_bound": "2m for m independent material target projections with fixed tables/no blocking",
+                "tight_disjoint_construction": {
+                    "description": "m disjoint targets, each two offers values0/1, both needed for table result2; absent target default0; singleton gives0/1",
+                    "executable_enumeration_m_1_to_8": global_m_examples,
+                    "total_nonempty_masks_m1_to_8": sum(x["nonempty_subsets"] for x in global_m_examples),
+                    "successful_subsets_each_m": [x["successful_subsets_all_outputs2"] for x in global_m_examples],
+                    "minimal_2m_sequence": [x["minimal_offers_reproducing_all_result2"] for x in global_m_examples],
+                    "empty_target_default0_assumed": True,
+                },
+                "scope": "abstract disjoint targets with independent fixed tables/default0, no native reachability/Q/credit/history/blocking; no larger disjoint enumeration planned; needs cross-target coupled synthesis using history/input/control/resources",
                 "not_scalar_frequency_claim": True,
             },
             "frequency_disclaimer": "324 enumeration is uniform combinatorial coverage of V/table-word cases, not natural empirical frequency; raw table trigger is inherited AUD873 witness.",
@@ -9525,6 +9578,185 @@ def main():
     multi_offer_bound_result = multi_offer_structural_bound()
     requirement_witness["multi_offer_structural_bound"] = multi_offer_bound_result
     unified_org_model["multi_offer_structural_bound"] = multi_offer_bound_result
+
+    # --- AUD-905: cross-target coupled organization synthesis using history/input/control/resource.
+    def coupled_target_synthesis():
+        lc_by = {e["event"]: e for e in whole_network_lifecycle_result["events"]}
+        fx = lc_by["S_uh2_rule_chain"]
+        co = lc_by["S_endogenous_cond_chain"]
+        mi = lc_by["S_wide_unicode_ming"]
+        asc = lc_by["S_wide_ascii_A"]
+        b2 = base2_live_child_result
+        cons = product_consumption_result
+        com3 = content_control_provenance_cycle_result
+
+        def stage_changed(stage, key="changed_material_writes"):
+            return stage.get(key, [])
+        def stage_costs(stage, key="requested_cost"):
+            return int(stage.get(key, 0))
+        fixed_instance = {
+            "name": "fixed8 old-products->actor0 word->field15 chain",
+            "token": fx["token"],
+            "step0_changed_material": fx["steps"][0]["changed_material_writes"],
+            "step1_changed_material": fx["steps"][1]["changed_material_writes"],
+            "step0_delta_keys": fx["steps"][0]["delta_keys"],
+            "step0_cleared_keys": fx["steps"][0]["cleared_keys"],
+            "costs": [stage_costs(fx["steps"][0]), stage_costs(fx["steps"][1])],
+            "coupling_channels": {
+                "instruction_word_overlap": {
+                    "word_fields": [0, 9], "overlapping_written_fields": [0, 9, 0, 12],
+                    "next_relation_target": [0, 15],
+                    "explanation": "old writes to fields9 and12 occupy trits0 and3 of actor0 word fields9..12; word0201 next writes field15",
+                },
+                "history": {
+                    "old_delta_keys": fx["steps"][0]["delta_keys"],
+                    "cleared": fx["steps"][0]["cleared_keys"],
+                },
+                "control_context": "actor0 P0=6 selects target field15; old actors own P0/R0 select9/12",
+                "resource": {"costs": [stage_costs(fx["steps"][0]), stage_costs(fx["steps"][1])], "GRANT": GRANT},
+            },
+        }
+        cont_instance = {
+            "name": "continuous cond table/joint-target chain",
+            "token": co["token"],
+            "step0_changed_material": co["steps"][0]["changed_material_writes"],
+            "step1_changed_material": co["steps"][1]["changed_material_writes"],
+            "delta_keys": co["steps"][0]["delta_keys"],
+            "cleared_keys": co["steps"][0]["cleared_keys"],
+            "costs": [stage_costs(co["steps"][0]), stage_costs(co["steps"][1])],
+            "joint_attribution_ambiguous": joint_preservation_formation_result["classifications"][
+                "S_endogenous_cond_chain"]["step0_to_step1"]["joint_attribution_ambiguous"],
+            "coupling_channels": {
+                "aligned_table_window": "field12 conflict writers actor0 val1/actor1 val2; pre-rel table word result2 at TABLE_INDEX({1,2})",
+                "instruction_word_overlap": "target field12 is last trit of actor0 word fields9..12",
+                "history": {"delta": co["steps"][0]["delta_keys"], "cleared": co["steps"][0]["cleared_keys"]},
+                "resource": {"costs": [stage_costs(co["steps"][0]), stage_costs(co["steps"][1])]},
+            },
+        }
+        ming_instance = {
+            "name": "wide-input Ming ALLOC/latent-child/word-HALT coupling",
+            "token": mi["token"],
+            "external_token_material_input": False,
+            "token_cost_parameter": True,
+            "step0_changed_material": mi["steps"][0]["changed_material_writes"],
+            "step1_changed_material": mi["steps"][1]["changed_material_writes"],
+            "delta_keys": mi["steps"][0]["delta_keys"],
+            "cleared_keys": mi["steps"][0]["cleared_keys"],
+            "costs": [stage_costs(mi["steps"][0]), stage_costs(mi["steps"][1])],
+            "coupling_channels": {
+                "instruction_word_overlap": "WRITE36 fills parent field10, changing parent word1110->1210(HALT); child WRITE12 also writes child field10",
+                "control_child_guard": "ALLOC24 creates live child/slot/handle; latent word0200 guard released; HALT S2->3 disables parent derive",
+                "latent_guard_enabling": True,
+                "history": {"delta": mi["steps"][0]["delta_keys"], "cleared": mi["steps"][0]["cleared_keys"]},
+                "resource": {"costs": [stage_costs(mi["steps"][0]), stage_costs(mi["steps"][1])]},
+            },
+        }
+        base2_instance = {
+            "name": "BASE2 live-child shared-P0/word restore coupling",
+            "token": int(as_list(fixed["events"]["S_uh2_rule_chain"]["candidate"])[0]["token"]),
+            "step0_changed_material": [w for w in b2["stages"]["step0"]["changed_writes"]
+                                      if M <= int(w["field"][1]) < BORN],
+            "step1_changed_material": [w for w in b2["stages"]["step1"]["changed_writes"]
+                                      if M <= int(w["field"][1]) < BORN],
+            "delta_keys": b2["stages"]["step0"]["delta_keys"],
+            "cleared_keys": b2["stages"]["step0"]["cleared_keys"],
+            "costs": [b2["stages"][k]["requested_cost"] for k in ("step0", "step1", "step2")],
+            "coupling_channels": {
+                "instruction_word_overlap": "old actor2 field12 write restores actor0 word0202->0201, enabling next parent field15 write",
+                "shared_controls_and_child": "P0=6,R0=2 shared by actor0 writes; CHILD=517 targets live actor2 child slot, no birth",
+                "history": {"delta": b2["stages"]["step0"]["delta_keys"],
+                            "cleared": b2["stages"]["step0"]["cleared_keys"]},
+                "resource": {"costs": [b2["stages"][k]["requested_cost"] for k in ("step0", "step1", "step2")]},
+                "full_final_state_persistence_diff": "removing new0 leaves final child15=0 vs2 without next-change-triple loss",
+                "remaining_delta_after_step2": b2["checks"]["remaining_delta_after_step2"],
+            },
+        }
+        cons_instance = {
+            "name": "CONS1 control/supply->word/old-window history consumption",
+            "step0_changed_material": [w for w in cons["stages"]["step0"]["changed_writes"]
+                                      if M <= int(w["field"][1]) < BORN],
+            "step1_changed_material": cons["stages"]["step1"]["changed_material_writes"]
+                if "changed_material_writes" in cons["stages"]["step1"] else
+                [w for w in cons["stages"]["step1"]["changed_writes"] if M <= int(w["field"][1]) < BORN],
+            "costs": [cons["stages"]["step0"]["requested_cost"], cons["stages"]["step1"]["requested_cost"]],
+            "coupling_channels": {
+                "instruction_word_overlap": "field10 is second trit of actor0 word fields9..12; write changes word0201->0001",
+                "control_supply": "P0=1 selects field10; R0=0 writes value0",
+                "history": {"delta": cons["stages"]["step0"]["delta_keys"],
+                            "cleared": cons["stages"]["step0"]["cleared_keys"]},
+                "old_effective_window": "field10 lies in old actors aligned target window9..12; history activation consumption only",
+                "resource": {"costs": [cons["stages"]["step0"]["requested_cost"], cons["stages"]["step1"]["requested_cost"]]},
+            },
+        }
+        com3_instances = []
+        for idx in (0, 1):
+            st = com3["stages"][idx]
+            com3_instances.append({
+                "name": "COM3 step%d"% (idx + 1),
+                "step": st["step"], "requested_cost": st["requested_cost"],
+                "delta_keys": st["delta_keys"], "cleared_keys": st["cleared_keys"],
+                "changed_writes": st["changed_writes"],
+                "pre_actor0_P0": st["pre_actor0_P0_field2"], "post_actor0_P0": st["post_actor0_P0_field2"],
+                "pre_word_fields9_12": st["pre_actor0_word_fields9_12"],
+                "post_word_fields9_12": st["post_actor0_word_fields9_12"],
+                "coupling_channels": {
+                    "control_instruction": "ZERO0 changes P0 6->0 redirecting actor0 word0201 target15->9; shared word/control/history",
+                    "history": {"delta": st["delta_keys"], "cleared": st["cleared_keys"]},
+                    "resource": {"requested_cost": st["requested_cost"]},
+                },
+            })
+        instances = [fixed_instance, cont_instance, ming_instance, base2_instance, cons_instance] + com3_instances
+        channel_presence = {
+            "instruction_word_overlap": sum(1 for x in instances if "instruction_word_overlap" in x["coupling_channels"]),
+            "shared_control_P0_R0_status_child": sum(1 for x in instances if any(
+                "control" in k or "P0" in k or "shared_controls" in k or "old_effective_window" in k
+                for k in x["coupling_channels"])),
+            "history_delta_clear_coupling": sum(1 for x in instances if "history" in x["coupling_channels"]),
+            "resource_shared_GRANT": sum(1 for x in instances if "resource" in x["coupling_channels"]),
+            "aligned_table_window": sum(1 for x in instances if "aligned_table_window" in x["coupling_channels"]),
+            "external_input_token_cost_only": sum(1 for x in instances if x.get("token") is not None),
+        }
+        return {
+            "name": "CTS-1 cross-target coupled organization synthesis using history/input/control/resources",
+            "instances": instances,
+            "channel_presence_counts": channel_presence,
+            "synthesis_condition": {
+                "coupled_state": "A state/transition where material targets are linked by at least one frozen-law channel: shared instruction-word cells, shared actor controls (P0,R0,S,CHILD/PARENT), aligned table windows, history delta/clear union, shared GRANT, or measured token cost parameter.",
+                "joint_condition": "A cross-target coupled organization transition must be evaluated jointly over all linked target cells, words/controls, history keys, table conflicts and total resource cost; per-target <=2 offer compression cannot be unioned independently because changing one target may alter another relation's word/target/eligibility/guard/table result or history clear.",
+                "coupled_constraints": [
+                    "instruction-word overlap: writes to cells fields9..12 (or any aligned window) can change op/arg/word identity/target/read map of relations at that window",
+                    "shared controls/child: P0/R0 select all WRITE targets/values for an actor; S/CHILD/PARENT/occupancy gate derivation and child targets",
+                    "history delta/clear: clear union Eff(participating)∩Delta over all participants couples target histories; next delta depends on full H'=X for cleared keys else H; token alone is cost parameter not material input",
+                    "aligned table window: conflict result depends on neighboring material word values and distinct writer values; table result may differ from all writers",
+                    "shared resource: base+fixed612+latent276+compare+composition compared with GRANT per tick; no independent per-target budget",
+                    "two output metrics: next changed-triple differs from full next-final-state material diff; persistent prior product can differ without lost next change (BASE2 child15)",
+                ],
+                "scope": "structural synthesis and constraints from existing whole-network records, not disjoint enumeration/larger subset grid/renamed classifier; no native reachability/Q/credit/ROM/SHA/physical proof; input phase boundary excludes external material replay",
+            },
+            "conclusion": {
+                "global_independent_2m_bound_not_applicable_under_coupling": True,
+                "no_whole_machine_constant_bound_claimed": True,
+                "actual_coupled_records_synthesized": len(instances),
+                "channels_observed": channel_presence,
+                "full_final_state_vs_lost_triple_distinction": {
+                    "removals_lost_change_triple": genuine_joint_result["totals"]["removals_lost_change_triple"],
+                    "removals_final_value_effect_differs": genuine_joint_result["totals"]["removals_final_value_effect_differs"],
+                    "removals_full_final_material_differs": genuine_joint_result["totals"]["removals_full_final_material_differs"],
+                    "outside_com3_full_final_genuine": genuine_joint_result["totals"][
+                        "genuine_joint_outside_com3_full_final_subsets"],
+                },
+            },
+            "boundaries": [
+                "uses existing archived/constructed records for coupled instances; no new native/coordinate variant",
+                "abstract disjoint 2m bound and coupled constraints coexist: 2m only under independence/no blocking; coupling invalidates independent union",
+                "history/input/control/resource included; token is cost parameter not material input; relation-stage excludes physical phases",
+                "no forced reader/loop/birth/native authorization; not common Phi/9b/10 proof",
+            ],
+        }
+
+    coupled_target_synthesis_result = coupled_target_synthesis()
+    requirement_witness["coupled_target_synthesis"] = coupled_target_synthesis_result
+    unified_org_model["coupled_target_synthesis"] = coupled_target_synthesis_result
     unified_org_model["finite_domain_combination_obstruction"] = finite_domain_obstruction
     unified_org_model["explicit_combination_law_reuse"] = explicit_combination_law
     unified_org_model["requirement_discriminating_witness_and_obstruction"] = requirement_witness
@@ -9549,7 +9781,7 @@ def main():
     }
 
     result = {
-        "schema": "u1r-uh2-existing-product-enabling-analysis-v46-aud895-900",
+        "schema": "u1r-uh2-existing-product-enabling-analysis-v47-aud901-906",
         "zero_machine_transitions": True,
         "sources": {k: {"path": v, "sha256": sha(ROOT / v)} for k, v in FILES.items()},
         "implementation_module_sources": implementation_module_sources,
@@ -9789,14 +10021,24 @@ def main():
         "COMB1_singleton_vs_multi_stratum_7_2": bool(
             combination_law_result["counts"]["states_positive_singleton_min"] == 7
             and combination_law_result["counts"]["states_positive_multi_offer_min"] == 2),
-        "GJD1_genuine_joint_outside_COM3_count_zero": genuine_joint_result["totals"]["genuine_joint_outside_com3_cycle_subsets"] == 0,
+        "GJD1_genuine_joint_outside_COM3_losttriple_count_zero": genuine_joint_result["totals"]["genuine_joint_outside_com3_cycle_subsets"] == 0,
+        "GJD1_full_final_outside_COM3_count": genuine_joint_result["totals"]["genuine_joint_outside_com3_full_final_subsets"],
+        "GJD1_full_final_diff_metric_not_losttriple_only": genuine_joint_result["totals"]["removals_full_final_material_differs"] >= genuine_joint_result["totals"]["removals_final_value_effect_differs"],
         "GJD1_singleton_persistence_observed": genuine_joint_result["totals"]["singleton_persistence_subsets"] > 0,
         "GJD1_all8_positive_singleton_containment": genuine_joint_result["totals"]["positive_rows_with_singleton_witness"] == 8,
         "MCB1_raw_table_minimal2": multi_offer_bound_result["raw_table_witness"]["minimal_offer_count_for_result"] == 2,
         "MCB1_per_target_bound_le2_positive_counts": all(
             int(k) <= 2 for k, v in multi_offer_bound_result["numeric_enumeration"]["min_size_counts"].items() if v > 0),
         "MCB1_min_size_3_count_zero": multi_offer_bound_result["numeric_enumeration"]["min_size_counts"].get(3, 0) == 0,
-        "MCB1_global_2m_noncompression": True,
+        "CTS1_coupled_instance_count": coupled_target_synthesis_result["conclusion"]["actual_coupled_records_synthesized"],
+        "CTS1_channels_instruction_word_history_resource_present": bool(
+            coupled_target_synthesis_result["channel_presence_counts"]["instruction_word_overlap"] > 0
+            and coupled_target_synthesis_result["channel_presence_counts"]["history_delta_clear_coupling"] > 0
+            and coupled_target_synthesis_result["channel_presence_counts"]["resource_shared_GRANT"] > 0),
+        "MCB1_global_2m_noncompression": bool(
+            multi_offer_bound_result["global_noncompression_theorem"]["tight_disjoint_construction"]["total_nonempty_masks_m1_to_8"] == 87372
+            and all(x == 1 for x in multi_offer_bound_result["global_noncompression_theorem"]["tight_disjoint_construction"]["successful_subsets_each_m"])
+            and multi_offer_bound_result["global_noncompression_theorem"]["tight_disjoint_construction"]["minimal_2m_sequence"] == [2, 4, 6, 8, 10, 12, 14, 16]),
         "PDC1_fixed_continuous_ming_BASE2_productive_development": bool(
             productive_development_result["checks"]["fixed8_joint_productive_narrow_coexistence"]
             and productive_development_result["checks"]["continuous_joint_productive_narrow_coexistence_table_joint"]

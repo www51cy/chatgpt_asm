@@ -14097,7 +14097,7 @@
   "supported_instruction_requires_prefix_change_from_2_1": true,
   "write_fields_disjoint_from_prefix_fields": true
  },
- "schema": "u1r-uh2-existing-product-enabling-analysis-v46-aud895-900",
+ "schema": "u1r-uh2-existing-product-enabling-analysis-v47-aud901-906",
  "sources": {
   "continuous8": {
    "path": "artifacts/U1_R_UNIFIED/unified_history_v2/continuous_validation_8_result.json",
@@ -47847,6 +47847,948 @@
     }
    ]
   },
+  "coupled_target_synthesis": {
+   "boundaries": [
+    "uses existing archived/constructed records for coupled instances; no new native/coordinate variant",
+    "abstract disjoint 2m bound and coupled constraints coexist: 2m only under independence/no blocking; coupling invalidates independent union",
+    "history/input/control/resource included; token is cost parameter not material input; relation-stage excludes physical phases",
+    "no forced reader/loop/birth/native authorization; not common Phi/9b/10 proof"
+   ],
+   "channel_presence_counts": {
+    "aligned_table_window": 1,
+    "external_input_token_cost_only": 4,
+    "history_delta_clear_coupling": 7,
+    "instruction_word_overlap": 5,
+    "resource_shared_GRANT": 7,
+    "shared_control_P0_R0_status_child": 6
+   },
+   "conclusion": {
+    "actual_coupled_records_synthesized": 7,
+    "channels_observed": {
+     "aligned_table_window": 1,
+     "external_input_token_cost_only": 4,
+     "history_delta_clear_coupling": 7,
+     "instruction_word_overlap": 5,
+     "resource_shared_GRANT": 7,
+     "shared_control_P0_R0_status_child": 6
+    },
+    "full_final_state_vs_lost_triple_distinction": {
+     "outside_com3_full_final_genuine": 2,
+     "removals_final_value_effect_differs": 8,
+     "removals_full_final_material_differs": 19,
+     "removals_lost_change_triple": 10
+    },
+    "global_independent_2m_bound_not_applicable_under_coupling": true,
+    "no_whole_machine_constant_bound_claimed": true
+   },
+   "instances": [
+    {
+     "costs": [
+      40696,
+      40709
+     ],
+     "coupling_channels": {
+      "control_context": "actor0 P0=6 selects target field15; old actors own P0/R0 select9/12",
+      "history": {
+       "cleared": [
+        [
+         1,
+         2
+        ],
+        [
+         2,
+         2
+        ]
+       ],
+       "old_delta_keys": [
+        [
+         1,
+         2
+        ],
+        [
+         2,
+         2
+        ]
+       ]
+      },
+      "instruction_word_overlap": {
+       "explanation": "old writes to fields9 and12 occupy trits0 and3 of actor0 word fields9..12; word0201 next writes field15",
+       "next_relation_target": [
+        0,
+        15
+       ],
+       "overlapping_written_fields": [
+        0,
+        9,
+        0,
+        12
+       ],
+       "word_fields": [
+        0,
+        9
+       ]
+      },
+      "resource": {
+       "GRANT": 53248,
+       "costs": [
+        40696,
+        40709
+       ]
+      }
+     },
+     "name": "fixed8 old-products->actor0 word->field15 chain",
+     "step0_changed_material": [
+      {
+       "field": [
+        0,
+        9
+       ],
+       "pre": 2,
+       "value": 0
+      },
+      {
+       "field": [
+        0,
+        12
+       ],
+       "pre": 0,
+       "value": 1
+      }
+     ],
+     "step0_cleared_keys": [
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       2
+      ]
+     ],
+     "step0_delta_keys": [
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       2
+      ]
+     ],
+     "step1_changed_material": [
+      {
+       "field": [
+        0,
+        15
+       ],
+       "pre": 0,
+       "value": 2
+      }
+     ],
+     "token": 1114112
+    },
+    {
+     "cleared_keys": [
+      [
+       2,
+       2
+      ]
+     ],
+     "costs": [
+      40709,
+      40717
+     ],
+     "coupling_channels": {
+      "aligned_table_window": "field12 conflict writers actor0 val1/actor1 val2; pre-rel table word result2 at TABLE_INDEX({1,2})",
+      "history": {
+       "cleared": [
+        [
+         2,
+         2
+        ]
+       ],
+       "delta": [
+        [
+         2,
+         2
+        ]
+       ]
+      },
+      "instruction_word_overlap": "target field12 is last trit of actor0 word fields9..12",
+      "resource": {
+       "costs": [
+        40709,
+        40717
+       ]
+      }
+     },
+     "delta_keys": [
+      [
+       2,
+       2
+      ]
+     ],
+     "joint_attribution_ambiguous": true,
+     "name": "continuous cond table/joint-target chain",
+     "step0_changed_material": [
+      {
+       "field": [
+        0,
+        11
+       ],
+       "pre": 0,
+       "value": 2
+      }
+     ],
+     "step1_changed_material": [
+      {
+       "field": [
+        0,
+        12
+       ],
+       "pre": 0,
+       "value": 2
+      }
+     ],
+     "token": 1114112
+    },
+    {
+     "cleared_keys": [
+      [
+       0,
+       9
+      ],
+      [
+       0,
+       11
+      ],
+      [
+       0,
+       33
+      ],
+      [
+       0,
+       34
+      ],
+      [
+       0,
+       35
+      ],
+      [
+       0,
+       45
+      ],
+      [
+       0,
+       46
+      ],
+      [
+       0,
+       47
+      ],
+      [
+       0,
+       48
+      ]
+     ],
+     "costs": [
+      29523,
+      29962
+     ],
+     "coupling_channels": {
+      "control_child_guard": "ALLOC24 creates live child/slot/handle; latent word0200 guard released; HALT S2->3 disables parent derive",
+      "history": {
+       "cleared": [
+        [
+         0,
+         9
+        ],
+        [
+         0,
+         11
+        ],
+        [
+         0,
+         33
+        ],
+        [
+         0,
+         34
+        ],
+        [
+         0,
+         35
+        ],
+        [
+         0,
+         45
+        ],
+        [
+         0,
+         46
+        ],
+        [
+         0,
+         47
+        ],
+        [
+         0,
+         48
+        ]
+       ],
+       "delta": [
+        [
+         0,
+         9
+        ],
+        [
+         0,
+         11
+        ],
+        [
+         0,
+         16
+        ],
+        [
+         0,
+         19
+        ],
+        [
+         0,
+         21
+        ],
+        [
+         0,
+         22
+        ],
+        [
+         0,
+         27
+        ],
+        [
+         0,
+         28
+        ],
+        [
+         0,
+         30
+        ],
+        [
+         0,
+         31
+        ],
+        [
+         0,
+         33
+        ],
+        [
+         0,
+         34
+        ],
+        [
+         0,
+         35
+        ],
+        [
+         0,
+         39
+        ],
+        [
+         0,
+         43
+        ],
+        [
+         0,
+         45
+        ],
+        [
+         0,
+         46
+        ],
+        [
+         0,
+         47
+        ],
+        [
+         0,
+         48
+        ],
+        [
+         0,
+         52
+        ],
+        [
+         0,
+         55
+        ],
+        [
+         0,
+         56
+        ]
+       ]
+      },
+      "instruction_word_overlap": "WRITE36 fills parent field10, changing parent word1110->1210(HALT); child WRITE12 also writes child field10",
+      "latent_guard_enabling": true,
+      "resource": {
+       "costs": [
+        29523,
+        29962
+       ]
+      }
+     },
+     "delta_keys": [
+      [
+       0,
+       9
+      ],
+      [
+       0,
+       11
+      ],
+      [
+       0,
+       16
+      ],
+      [
+       0,
+       19
+      ],
+      [
+       0,
+       21
+      ],
+      [
+       0,
+       22
+      ],
+      [
+       0,
+       27
+      ],
+      [
+       0,
+       28
+      ],
+      [
+       0,
+       30
+      ],
+      [
+       0,
+       31
+      ],
+      [
+       0,
+       33
+      ],
+      [
+       0,
+       34
+      ],
+      [
+       0,
+       35
+      ],
+      [
+       0,
+       39
+      ],
+      [
+       0,
+       43
+      ],
+      [
+       0,
+       45
+      ],
+      [
+       0,
+       46
+      ],
+      [
+       0,
+       47
+      ],
+      [
+       0,
+       48
+      ],
+      [
+       0,
+       52
+      ],
+      [
+       0,
+       55
+      ],
+      [
+       0,
+       56
+      ]
+     ],
+     "external_token_material_input": false,
+     "name": "wide-input Ming ALLOC/latent-child/word-HALT coupling",
+     "step0_changed_material": [
+      {
+       "field": [
+        0,
+        10
+       ],
+       "pre": 1,
+       "value": 2
+      }
+     ],
+     "step1_changed_material": [
+      {
+       "field": [
+        1,
+        10
+       ],
+       "pre": 3,
+       "value": 2
+      }
+     ],
+     "token": 26126,
+     "token_cost_parameter": true
+    },
+    {
+     "cleared_keys": [
+      [
+       0,
+       7
+      ],
+      [
+       0,
+       9
+      ],
+      [
+       0,
+       12
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       2
+      ]
+     ],
+     "costs": [
+      40712,
+      40709,
+      40709
+     ],
+     "coupling_channels": {
+      "full_final_state_persistence_diff": "removing new0 leaves final child15=0 vs2 without next-change-triple loss",
+      "history": {
+       "cleared": [
+        [
+         0,
+         7
+        ],
+        [
+         0,
+         9
+        ],
+        [
+         0,
+         12
+        ],
+        [
+         1,
+         2
+        ],
+        [
+         2,
+         2
+        ]
+       ],
+       "delta": [
+        [
+         0,
+         7
+        ],
+        [
+         0,
+         9
+        ],
+        [
+         0,
+         12
+        ],
+        [
+         1,
+         2
+        ],
+        [
+         2,
+         2
+        ]
+       ]
+      },
+      "instruction_word_overlap": "old actor2 field12 write restores actor0 word0202->0201, enabling next parent field15 write",
+      "remaining_delta_after_step2": [
+       [
+        2,
+        15
+       ]
+      ],
+      "resource": {
+       "costs": [
+        40712,
+        40709,
+        40709
+       ]
+      },
+      "shared_controls_and_child": "P0=6,R0=2 shared by actor0 writes; CHILD=517 targets live actor2 child slot, no birth"
+     },
+     "delta_keys": [
+      [
+       0,
+       7
+      ],
+      [
+       0,
+       9
+      ],
+      [
+       0,
+       12
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       2
+      ]
+     ],
+     "name": "BASE2 live-child shared-P0/word restore coupling",
+     "step0_changed_material": [
+      {
+       "field": [
+        0,
+        12
+       ],
+       "pre": 2,
+       "value": 1
+      },
+      {
+       "field": [
+        2,
+        15
+       ],
+       "pre": 0,
+       "value": 2
+      }
+     ],
+     "step1_changed_material": [
+      {
+       "field": [
+        0,
+        15
+       ],
+       "pre": 0,
+       "value": 2
+      }
+     ],
+     "token": 1114112
+    },
+    {
+     "costs": [
+      40705,
+      40704
+     ],
+     "coupling_channels": {
+      "control_supply": "P0=1 selects field10; R0=0 writes value0",
+      "history": {
+       "cleared": [
+        [
+         0,
+         2
+        ],
+        [
+         0,
+         4
+        ],
+        [
+         0,
+         9
+        ],
+        [
+         0,
+         12
+        ]
+       ],
+       "delta": [
+        [
+         0,
+         2
+        ],
+        [
+         0,
+         4
+        ],
+        [
+         0,
+         9
+        ],
+        [
+         0,
+         12
+        ]
+       ]
+      },
+      "instruction_word_overlap": "field10 is second trit of actor0 word fields9..12; write changes word0201->0001",
+      "old_effective_window": "field10 lies in old actors aligned target window9..12; history activation consumption only",
+      "resource": {
+       "costs": [
+        40705,
+        40704
+       ]
+      }
+     },
+     "name": "CONS1 control/supply->word/old-window history consumption",
+     "step0_changed_material": [
+      {
+       "field": [
+        0,
+        10
+       ],
+       "pre": 2,
+       "value": 0
+      }
+     ],
+     "step1_changed_material": []
+    },
+    {
+     "changed_writes": [
+      {
+       "field": [
+        0,
+        2
+       ],
+       "pre": 6,
+       "value": 0
+      },
+      {
+       "field": [
+        0,
+        15
+       ],
+       "pre": 0,
+       "value": 2
+      }
+     ],
+     "cleared_keys": [
+      [
+       0,
+       9
+      ],
+      [
+       0,
+       12
+      ],
+      [
+       0,
+       13
+      ],
+      [
+       0,
+       14
+      ],
+      [
+       0,
+       16
+      ]
+     ],
+     "coupling_channels": {
+      "control_instruction": "ZERO0 changes P0 6->0 redirecting actor0 word0201 target15->9; shared word/control/history",
+      "history": {
+       "cleared": [
+        [
+         0,
+         9
+        ],
+        [
+         0,
+         12
+        ],
+        [
+         0,
+         13
+        ],
+        [
+         0,
+         14
+        ],
+        [
+         0,
+         16
+        ]
+       ],
+       "delta": [
+        [
+         0,
+         9
+        ],
+        [
+         0,
+         12
+        ],
+        [
+         0,
+         13
+        ],
+        [
+         0,
+         14
+        ],
+        [
+         0,
+         16
+        ]
+       ]
+      },
+      "resource": {
+       "requested_cost": 40717
+      }
+     },
+     "delta_keys": [
+      [
+       0,
+       9
+      ],
+      [
+       0,
+       12
+      ],
+      [
+       0,
+       13
+      ],
+      [
+       0,
+       14
+      ],
+      [
+       0,
+       16
+      ]
+     ],
+     "name": "COM3 step1",
+     "post_actor0_P0": 0,
+     "post_word_fields9_12": [
+      0,
+      2,
+      0,
+      1
+     ],
+     "pre_actor0_P0": 6,
+     "pre_word_fields9_12": [
+      0,
+      2,
+      0,
+      1
+     ],
+     "requested_cost": 40717,
+     "step": 1
+    },
+    {
+     "changed_writes": [
+      {
+       "field": [
+        0,
+        9
+       ],
+       "pre": 0,
+       "value": 2
+      }
+     ],
+     "cleared_keys": [
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       15
+      ]
+     ],
+     "coupling_channels": {
+      "control_instruction": "ZERO0 changes P0 6->0 redirecting actor0 word0201 target15->9; shared word/control/history",
+      "history": {
+       "cleared": [
+        [
+         0,
+         2
+        ],
+        [
+         0,
+         15
+        ]
+       ],
+       "delta": [
+        [
+         0,
+         2
+        ],
+        [
+         0,
+         15
+        ]
+       ]
+      },
+      "resource": {
+       "requested_cost": 40713
+      }
+     },
+     "delta_keys": [
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       15
+      ]
+     ],
+     "name": "COM3 step2",
+     "post_actor0_P0": 0,
+     "post_word_fields9_12": [
+      2,
+      2,
+      0,
+      1
+     ],
+     "pre_actor0_P0": 0,
+     "pre_word_fields9_12": [
+      0,
+      2,
+      0,
+      1
+     ],
+     "requested_cost": 40713,
+     "step": 2
+    }
+   ],
+   "name": "CTS-1 cross-target coupled organization synthesis using history/input/control/resources",
+   "synthesis_condition": {
+    "coupled_constraints": [
+     "instruction-word overlap: writes to cells fields9..12 (or any aligned window) can change op/arg/word identity/target/read map of relations at that window",
+     "shared controls/child: P0/R0 select all WRITE targets/values for an actor; S/CHILD/PARENT/occupancy gate derivation and child targets",
+     "history delta/clear: clear union Eff(participating)∩Delta over all participants couples target histories; next delta depends on full H'=X for cleared keys else H; token alone is cost parameter not material input",
+     "aligned table window: conflict result depends on neighboring material word values and distinct writer values; table result may differ from all writers",
+     "shared resource: base+fixed612+latent276+compare+composition compared with GRANT per tick; no independent per-target budget",
+     "two output metrics: next changed-triple differs from full next-final-state material diff; persistent prior product can differ without lost next change (BASE2 child15)"
+    ],
+    "coupled_state": "A state/transition where material targets are linked by at least one frozen-law channel: shared instruction-word cells, shared actor controls (P0,R0,S,CHILD/PARENT), aligned table windows, history delta/clear union, shared GRANT, or measured token cost parameter.",
+    "joint_condition": "A cross-target coupled organization transition must be evaluated jointly over all linked target cells, words/controls, history keys, table conflicts and total resource cost; per-target <=2 offer compression cannot be unioned independently because changing one target may alter another relation's word/target/eligibility/guard/table result or history clear.",
+    "scope": "structural synthesis and constraints from existing whole-network records, not disjoint enumeration/larger subset grid/renamed classifier; no native reachability/Q/credit/ROM/SHA/physical proof; input phase boundary excludes external material replay"
+   }
+  },
   "executable_external_dependency_mapping": {
    "combination_structure_comparison": {
     "B_full_and_epoch_test": {
@@ -62535,11 +63477,14 @@
     "COM3 cycle/external seed classified separately; BASE2 old actor2 causal restoration distinguished from new child15"
    ],
    "conclusion": {
-    "genuine_joint_outside_COM3_cycle_observed": false,
+    "full_final_diff_distinguishes_lost_triple_vs_persistent_product": true,
+    "genuine_joint_outside_COM3_cycle_full_final_observed": true,
+    "genuine_joint_outside_COM3_cycle_losttriple_observed": false,
     "multi_offer_genuine_joint_observed": true,
-    "scoped_obstruction_within_this_discriminating_domain": {
-     "beyond_com3_cycle_count": 0,
-     "statement": "Within the explicit 5-state coupled subset domain, all 8 genuine rows have singleton containment with same exact next changed material and old availability; zero positive rows require multi-offer for this projection. Outside COM3 cycle count is 0 for recorded predicate; this is finite-domain observation, not structural impossibility or requirement redundancy never contributes."
+    "scoped_observation_within_this_discriminating_domain": {
+     "beyond_com3_cycle_change_triple_count": 0,
+     "beyond_com3_cycle_full_final_count": 2,
+     "statement": "Within the explicit 5-state coupled subset domain, all 8 genuine change-triple rows have singleton containment with same exact next changed material and old availability; zero positive rows require multi-offer for this projection. Outside COM3 cycle count is 0 for lost-next-change-triple metric. Full next-final-state material diff (not only lost-change targets) detects 2 outside-COM3 rows (BASE2 masks5/7): removing new0 changes final child15 2->0 without a lost next change triple; this is full-state/persistent-product difference, not lost next-changed output. Neither metric is structural impossibility or proves redundancy never contributes."
     },
     "singleton_persistence_observed": true
    },
@@ -62655,6 +63600,7 @@
        "actual_participating_indices": [
         0
        ],
+       "counterfactual_reject_not_counted_causal": true,
        "current_changed_material": [
         {
          "field": [
@@ -62667,6 +63613,7 @@
        ],
        "genuine_joint_multi_offer_development": false,
        "genuine_joint_multi_offer_development_final_value": false,
+       "genuine_joint_multi_offer_development_full_final_value": false,
        "history_cleared_keys": [
         [
          0,
@@ -62707,9 +63654,22 @@
        "new_offer_causal_for_next_changed": false,
        "new_offer_causal_for_next_changed_triple": false,
        "new_offer_causal_for_next_final_value": false,
+       "new_offer_causal_for_next_full_final_value": true,
+       "new_offer_causal_for_next_losttarget_final_value": false,
        "new_offer_causal_removal_effects": [
         {
          "final_value_loss_any": false,
+         "full_final_material_differs": true,
+         "full_next_material_final_differences": [
+          {
+           "baseline_final": 2,
+           "field": [
+            0,
+            12
+           ],
+           "subset_final": 1
+          }
+         ],
          "gained_next_changed_material": [
           {
            "field": [
@@ -62796,9 +63756,11 @@
        "actual_participating_indices": [
         1
        ],
+       "counterfactual_reject_not_counted_causal": true,
        "current_changed_material": [],
        "genuine_joint_multi_offer_development": false,
        "genuine_joint_multi_offer_development_final_value": false,
+       "genuine_joint_multi_offer_development_full_final_value": false,
        "history_cleared_keys": [
         [
          0,
@@ -62839,6 +63801,8 @@
        "new_offer_causal_for_next_changed": false,
        "new_offer_causal_for_next_changed_triple": false,
        "new_offer_causal_for_next_final_value": false,
+       "new_offer_causal_for_next_full_final_value": false,
+       "new_offer_causal_for_next_losttarget_final_value": false,
        "new_offer_causal_removal_effects": [],
        "next_actual_participants": [],
        "next_changed_material": [],
@@ -62868,6 +63832,7 @@
         0,
         1
        ],
+       "counterfactual_reject_not_counted_causal": true,
        "current_changed_material": [
         {
          "field": [
@@ -62880,6 +63845,7 @@
        ],
        "genuine_joint_multi_offer_development": false,
        "genuine_joint_multi_offer_development_final_value": false,
+       "genuine_joint_multi_offer_development_full_final_value": false,
        "history_cleared_keys": [
         [
          0,
@@ -62924,9 +63890,22 @@
        "new_offer_causal_for_next_changed": false,
        "new_offer_causal_for_next_changed_triple": false,
        "new_offer_causal_for_next_final_value": false,
+       "new_offer_causal_for_next_full_final_value": true,
+       "new_offer_causal_for_next_losttarget_final_value": false,
        "new_offer_causal_removal_effects": [
         {
          "final_value_loss_any": false,
+         "full_final_material_differs": true,
+         "full_next_material_final_differences": [
+          {
+           "baseline_final": 2,
+           "field": [
+            2,
+            15
+           ],
+           "subset_final": 0
+          }
+         ],
          "gained_next_changed_material": [],
          "lost_change_triple_any": false,
          "lost_next_changed_material": [],
@@ -62999,6 +63978,7 @@
        "actual_participating_indices": [
         2
        ],
+       "counterfactual_reject_not_counted_causal": true,
        "current_changed_material": [
         {
          "field": [
@@ -63011,6 +63991,7 @@
        ],
        "genuine_joint_multi_offer_development": false,
        "genuine_joint_multi_offer_development_final_value": false,
+       "genuine_joint_multi_offer_development_full_final_value": false,
        "history_cleared_keys": [
         [
          0,
@@ -63051,6 +64032,8 @@
        "new_offer_causal_for_next_changed": false,
        "new_offer_causal_for_next_changed_triple": false,
        "new_offer_causal_for_next_final_value": false,
+       "new_offer_causal_for_next_full_final_value": false,
+       "new_offer_causal_for_next_losttarget_final_value": false,
        "new_offer_causal_removal_effects": [],
        "next_actual_participants": [
         [
@@ -63107,6 +64090,7 @@
         0,
         2
        ],
+       "counterfactual_reject_not_counted_causal": true,
        "current_changed_material": [
         {
          "field": [
@@ -63127,6 +64111,7 @@
        ],
        "genuine_joint_multi_offer_development": false,
        "genuine_joint_multi_offer_development_final_value": false,
+       "genuine_joint_multi_offer_development_full_final_value": true,
        "history_cleared_keys": [
         [
          0,
@@ -63171,9 +64156,22 @@
        "new_offer_causal_for_next_changed": false,
        "new_offer_causal_for_next_changed_triple": false,
        "new_offer_causal_for_next_final_value": false,
+       "new_offer_causal_for_next_full_final_value": true,
+       "new_offer_causal_for_next_losttarget_final_value": false,
        "new_offer_causal_removal_effects": [
         {
          "final_value_loss_any": false,
+         "full_final_material_differs": true,
+         "full_next_material_final_differences": [
+          {
+           "baseline_final": 2,
+           "field": [
+            2,
+            15
+           ],
+           "subset_final": 0
+          }
+         ],
          "gained_next_changed_material": [],
          "lost_change_triple_any": false,
          "lost_next_changed_material": [],
@@ -63267,6 +64265,7 @@
         1,
         2
        ],
+       "counterfactual_reject_not_counted_causal": true,
        "current_changed_material": [
         {
          "field": [
@@ -63279,6 +64278,7 @@
        ],
        "genuine_joint_multi_offer_development": false,
        "genuine_joint_multi_offer_development_final_value": false,
+       "genuine_joint_multi_offer_development_full_final_value": false,
        "history_cleared_keys": [
         [
          0,
@@ -63323,6 +64323,8 @@
        "new_offer_causal_for_next_changed": false,
        "new_offer_causal_for_next_changed_triple": false,
        "new_offer_causal_for_next_final_value": false,
+       "new_offer_causal_for_next_full_final_value": false,
+       "new_offer_causal_for_next_losttarget_final_value": false,
        "new_offer_causal_removal_effects": [],
        "next_actual_participants": [
         [
@@ -63383,6 +64385,7 @@
         1,
         2
        ],
+       "counterfactual_reject_not_counted_causal": true,
        "current_changed_material": [
         {
          "field": [
@@ -63403,6 +64406,7 @@
        ],
        "genuine_joint_multi_offer_development": false,
        "genuine_joint_multi_offer_development_final_value": false,
+       "genuine_joint_multi_offer_development_full_final_value": true,
        "history_cleared_keys": [
         [
          0,
@@ -63451,9 +64455,22 @@
        "new_offer_causal_for_next_changed": false,
        "new_offer_causal_for_next_changed_triple": false,
        "new_offer_causal_for_next_final_value": false,
+       "new_offer_causal_for_next_full_final_value": true,
+       "new_offer_causal_for_next_losttarget_final_value": false,
        "new_offer_causal_removal_effects": [
         {
          "final_value_loss_any": false,
+         "full_final_material_differs": true,
+         "full_next_material_final_differences": [
+          {
+           "baseline_final": 2,
+           "field": [
+            2,
+            15
+           ],
+           "subset_final": 0
+          }
+         ],
          "gained_next_changed_material": [],
          "lost_change_triple_any": false,
          "lost_next_changed_material": [],
@@ -63647,6 +64664,7 @@
        "actual_participating_indices": [
         0
        ],
+       "counterfactual_reject_not_counted_causal": true,
        "current_changed_material": [
         {
          "field": [
@@ -63659,6 +64677,7 @@
        ],
        "genuine_joint_multi_offer_development": false,
        "genuine_joint_multi_offer_development_final_value": false,
+       "genuine_joint_multi_offer_development_full_final_value": false,
        "history_cleared_keys": [
         [
          0,
@@ -63699,9 +64718,13 @@
        "new_offer_causal_for_next_changed": false,
        "new_offer_causal_for_next_changed_triple": false,
        "new_offer_causal_for_next_final_value": false,
+       "new_offer_causal_for_next_full_final_value": false,
+       "new_offer_causal_for_next_losttarget_final_value": false,
        "new_offer_causal_removal_effects": [
         {
          "final_value_loss_any": false,
+         "full_final_material_differs": false,
+         "full_next_material_final_differences": [],
          "gained_next_changed_material": [
           {
            "field": [
@@ -63782,9 +64805,11 @@
        "actual_participating_indices": [
         1
        ],
+       "counterfactual_reject_not_counted_causal": true,
        "current_changed_material": [],
        "genuine_joint_multi_offer_development": false,
        "genuine_joint_multi_offer_development_final_value": false,
+       "genuine_joint_multi_offer_development_full_final_value": false,
        "history_cleared_keys": [
         [
          0,
@@ -63817,6 +64842,8 @@
        "new_offer_causal_for_next_changed": false,
        "new_offer_causal_for_next_changed_triple": false,
        "new_offer_causal_for_next_final_value": false,
+       "new_offer_causal_for_next_full_final_value": false,
+       "new_offer_causal_for_next_losttarget_final_value": false,
        "new_offer_causal_removal_effects": [],
        "next_actual_participants": [],
        "next_changed_material": [],
@@ -63846,6 +64873,7 @@
         0,
         1
        ],
+       "counterfactual_reject_not_counted_causal": true,
        "current_changed_material": [
         {
          "field": [
@@ -63858,6 +64886,7 @@
        ],
        "genuine_joint_multi_offer_development": false,
        "genuine_joint_multi_offer_development_final_value": false,
+       "genuine_joint_multi_offer_development_full_final_value": false,
        "history_cleared_keys": [
         [
          0,
@@ -63898,9 +64927,22 @@
        "new_offer_causal_for_next_changed": false,
        "new_offer_causal_for_next_changed_triple": false,
        "new_offer_causal_for_next_final_value": false,
+       "new_offer_causal_for_next_full_final_value": true,
+       "new_offer_causal_for_next_losttarget_final_value": false,
        "new_offer_causal_removal_effects": [
         {
          "final_value_loss_any": false,
+         "full_final_material_differs": true,
+         "full_next_material_final_differences": [
+          {
+           "baseline_final": 0,
+           "field": [
+            0,
+            10
+           ],
+           "subset_final": 2
+          }
+         ],
          "gained_next_changed_material": [],
          "lost_change_triple_any": false,
          "lost_next_changed_material": [],
@@ -63976,9 +65018,11 @@
        "actual_participating_indices": [
         2
        ],
+       "counterfactual_reject_not_counted_causal": true,
        "current_changed_material": [],
        "genuine_joint_multi_offer_development": false,
        "genuine_joint_multi_offer_development_final_value": false,
+       "genuine_joint_multi_offer_development_full_final_value": false,
        "history_cleared_keys": [
         [
          0,
@@ -64011,6 +65055,8 @@
        "new_offer_causal_for_next_changed": false,
        "new_offer_causal_for_next_changed_triple": false,
        "new_offer_causal_for_next_final_value": false,
+       "new_offer_causal_for_next_full_final_value": false,
+       "new_offer_causal_for_next_losttarget_final_value": false,
        "new_offer_causal_removal_effects": [],
        "next_actual_participants": [],
        "next_changed_material": [],
@@ -64040,6 +65086,7 @@
         0,
         2
        ],
+       "counterfactual_reject_not_counted_causal": true,
        "current_changed_material": [
         {
          "field": [
@@ -64052,6 +65099,7 @@
        ],
        "genuine_joint_multi_offer_development": false,
        "genuine_joint_multi_offer_development_final_value": false,
+       "genuine_joint_multi_offer_development_full_final_value": false,
        "history_cleared_keys": [
         [
          0,
@@ -64092,9 +65140,22 @@
        "new_offer_causal_for_next_changed": false,
        "new_offer_causal_for_next_changed_triple": false,
        "new_offer_causal_for_next_final_value": false,
+       "new_offer_causal_for_next_full_final_value": true,
+       "new_offer_causal_for_next_losttarget_final_value": false,
        "new_offer_causal_removal_effects": [
         {
          "final_value_loss_any": false,
+         "full_final_material_differs": true,
+         "full_next_material_final_differences": [
+          {
+           "baseline_final": 0,
+           "field": [
+            0,
+            10
+           ],
+           "subset_final": 2
+          }
+         ],
          "gained_next_changed_material": [],
          "lost_change_triple_any": false,
          "lost_next_changed_material": [],
@@ -64171,9 +65232,11 @@
         1,
         2
        ],
+       "counterfactual_reject_not_counted_causal": true,
        "current_changed_material": [],
        "genuine_joint_multi_offer_development": false,
        "genuine_joint_multi_offer_development_final_value": false,
+       "genuine_joint_multi_offer_development_full_final_value": false,
        "history_cleared_keys": [
         [
          0,
@@ -64206,6 +65269,8 @@
        "new_offer_causal_for_next_changed": false,
        "new_offer_causal_for_next_changed_triple": false,
        "new_offer_causal_for_next_final_value": false,
+       "new_offer_causal_for_next_full_final_value": false,
+       "new_offer_causal_for_next_losttarget_final_value": false,
        "new_offer_causal_removal_effects": [],
        "next_actual_participants": [],
        "next_changed_material": [],
@@ -64239,6 +65304,7 @@
         1,
         2
        ],
+       "counterfactual_reject_not_counted_causal": true,
        "current_changed_material": [
         {
          "field": [
@@ -64251,6 +65317,7 @@
        ],
        "genuine_joint_multi_offer_development": false,
        "genuine_joint_multi_offer_development_final_value": false,
+       "genuine_joint_multi_offer_development_full_final_value": false,
        "history_cleared_keys": [
         [
          0,
@@ -64291,9 +65358,22 @@
        "new_offer_causal_for_next_changed": false,
        "new_offer_causal_for_next_changed_triple": false,
        "new_offer_causal_for_next_final_value": false,
+       "new_offer_causal_for_next_full_final_value": true,
+       "new_offer_causal_for_next_losttarget_final_value": false,
        "new_offer_causal_removal_effects": [
         {
          "final_value_loss_any": false,
+         "full_final_material_differs": true,
+         "full_next_material_final_differences": [
+          {
+           "baseline_final": 0,
+           "field": [
+            0,
+            10
+           ],
+           "subset_final": 2
+          }
+         ],
          "gained_next_changed_material": [],
          "lost_change_triple_any": false,
          "lost_next_changed_material": [],
@@ -64542,6 +65622,7 @@
        "actual_participating_indices": [
         0
        ],
+       "counterfactual_reject_not_counted_causal": true,
        "current_changed_material": [
         {
          "field": [
@@ -64554,6 +65635,7 @@
        ],
        "genuine_joint_multi_offer_development": false,
        "genuine_joint_multi_offer_development_final_value": false,
+       "genuine_joint_multi_offer_development_full_final_value": false,
        "history_cleared_keys": [
         [
          0,
@@ -64686,9 +65768,13 @@
        "new_offer_causal_for_next_changed": false,
        "new_offer_causal_for_next_changed_triple": false,
        "new_offer_causal_for_next_final_value": false,
+       "new_offer_causal_for_next_full_final_value": false,
+       "new_offer_causal_for_next_losttarget_final_value": false,
        "new_offer_causal_removal_effects": [
         {
          "final_value_loss_any": false,
+         "full_final_material_differs": false,
+         "full_next_material_final_differences": [],
          "gained_next_changed_material": [
           {
            "field": [
@@ -64838,6 +65924,7 @@
        "actual_participating_indices": [
         1
        ],
+       "counterfactual_reject_not_counted_causal": true,
        "current_changed_material": [
         {
          "field": [
@@ -64850,6 +65937,7 @@
        ],
        "genuine_joint_multi_offer_development": false,
        "genuine_joint_multi_offer_development_final_value": false,
+       "genuine_joint_multi_offer_development_full_final_value": false,
        "history_cleared_keys": [
         [
          0,
@@ -64974,9 +66062,13 @@
        "new_offer_causal_for_next_changed": false,
        "new_offer_causal_for_next_changed_triple": false,
        "new_offer_causal_for_next_final_value": false,
+       "new_offer_causal_for_next_full_final_value": false,
+       "new_offer_causal_for_next_losttarget_final_value": false,
        "new_offer_causal_removal_effects": [
         {
          "final_value_loss_any": false,
+         "full_final_material_differs": false,
+         "full_next_material_final_differences": [],
          "gained_next_changed_material": [
           {
            "field": [
@@ -65136,6 +66228,7 @@
         0,
         1
        ],
+       "counterfactual_reject_not_counted_causal": true,
        "current_changed_material": [
         {
          "field": [
@@ -65148,6 +66241,7 @@
        ],
        "genuine_joint_multi_offer_development": false,
        "genuine_joint_multi_offer_development_final_value": false,
+       "genuine_joint_multi_offer_development_full_final_value": false,
        "history_cleared_keys": [
         [
          0,
@@ -65288,9 +66382,13 @@
        "new_offer_causal_for_next_changed": false,
        "new_offer_causal_for_next_changed_triple": false,
        "new_offer_causal_for_next_final_value": false,
+       "new_offer_causal_for_next_full_final_value": false,
+       "new_offer_causal_for_next_losttarget_final_value": false,
        "new_offer_causal_removal_effects": [
         {
          "final_value_loss_any": false,
+         "full_final_material_differs": false,
+         "full_next_material_final_differences": [],
          "gained_next_changed_material": [],
          "lost_change_triple_any": false,
          "lost_next_changed_material": [],
@@ -65326,6 +66424,8 @@
         },
         {
          "final_value_loss_any": false,
+         "full_final_material_differs": false,
+         "full_next_material_final_differences": [],
          "gained_next_changed_material": [],
          "lost_change_triple_any": false,
          "lost_next_changed_material": [],
@@ -65461,6 +66561,7 @@
        "actual_participating_indices": [
         2
        ],
+       "counterfactual_reject_not_counted_causal": true,
        "current_changed_material": [
         {
          "field": [
@@ -65473,6 +66574,7 @@
        ],
        "genuine_joint_multi_offer_development": false,
        "genuine_joint_multi_offer_development_final_value": false,
+       "genuine_joint_multi_offer_development_full_final_value": false,
        "history_cleared_keys": [
         [
          0,
@@ -65577,9 +66679,13 @@
        "new_offer_causal_for_next_changed": false,
        "new_offer_causal_for_next_changed_triple": false,
        "new_offer_causal_for_next_final_value": false,
+       "new_offer_causal_for_next_full_final_value": false,
+       "new_offer_causal_for_next_losttarget_final_value": false,
        "new_offer_causal_removal_effects": [
         {
          "final_value_loss_any": false,
+         "full_final_material_differs": false,
+         "full_next_material_final_differences": [],
          "gained_next_changed_material": [
           {
            "field": [
@@ -65743,6 +66849,7 @@
         0,
         2
        ],
+       "counterfactual_reject_not_counted_causal": true,
        "current_changed_material": [
         {
          "field": [
@@ -65763,6 +66870,7 @@
        ],
        "genuine_joint_multi_offer_development": false,
        "genuine_joint_multi_offer_development_final_value": false,
+       "genuine_joint_multi_offer_development_full_final_value": false,
        "history_cleared_keys": [
         [
          0,
@@ -65899,9 +67007,13 @@
        "new_offer_causal_for_next_changed": false,
        "new_offer_causal_for_next_changed_triple": false,
        "new_offer_causal_for_next_final_value": false,
+       "new_offer_causal_for_next_full_final_value": false,
+       "new_offer_causal_for_next_losttarget_final_value": false,
        "new_offer_causal_removal_effects": [
         {
          "final_value_loss_any": false,
+         "full_final_material_differs": false,
+         "full_next_material_final_differences": [],
          "gained_next_changed_material": [
           {
            "field": [
@@ -65946,6 +67058,8 @@
         },
         {
          "final_value_loss_any": false,
+         "full_final_material_differs": false,
+         "full_next_material_final_differences": [],
          "gained_next_changed_material": [
           {
            "field": [
@@ -66091,6 +67205,7 @@
         1,
         2
        ],
+       "counterfactual_reject_not_counted_causal": true,
        "current_changed_material": [
         {
          "field": [
@@ -66111,6 +67226,7 @@
        ],
        "genuine_joint_multi_offer_development": false,
        "genuine_joint_multi_offer_development_final_value": false,
+       "genuine_joint_multi_offer_development_full_final_value": false,
        "history_cleared_keys": [
         [
          0,
@@ -66239,9 +67355,13 @@
        "new_offer_causal_for_next_changed": false,
        "new_offer_causal_for_next_changed_triple": false,
        "new_offer_causal_for_next_final_value": false,
+       "new_offer_causal_for_next_full_final_value": false,
+       "new_offer_causal_for_next_losttarget_final_value": false,
        "new_offer_causal_removal_effects": [
         {
          "final_value_loss_any": false,
+         "full_final_material_differs": false,
+         "full_next_material_final_differences": [],
          "gained_next_changed_material": [
           {
            "field": [
@@ -66286,6 +67406,8 @@
         },
         {
          "final_value_loss_any": false,
+         "full_final_material_differs": false,
+         "full_next_material_final_differences": [],
          "gained_next_changed_material": [
           {
            "field": [
@@ -66441,6 +67563,7 @@
         1,
         2
        ],
+       "counterfactual_reject_not_counted_causal": true,
        "current_changed_material": [
         {
          "field": [
@@ -66461,6 +67584,7 @@
        ],
        "genuine_joint_multi_offer_development": false,
        "genuine_joint_multi_offer_development_final_value": false,
+       "genuine_joint_multi_offer_development_full_final_value": false,
        "history_cleared_keys": [
         [
          0,
@@ -66605,9 +67729,13 @@
        "new_offer_causal_for_next_changed": false,
        "new_offer_causal_for_next_changed_triple": false,
        "new_offer_causal_for_next_final_value": false,
+       "new_offer_causal_for_next_full_final_value": false,
+       "new_offer_causal_for_next_losttarget_final_value": false,
        "new_offer_causal_removal_effects": [
         {
          "final_value_loss_any": false,
+         "full_final_material_differs": false,
+         "full_next_material_final_differences": [],
          "gained_next_changed_material": [],
          "lost_change_triple_any": false,
          "lost_next_changed_material": [],
@@ -66643,6 +67771,8 @@
         },
         {
          "final_value_loss_any": false,
+         "full_final_material_differs": false,
+         "full_next_material_final_differences": [],
          "gained_next_changed_material": [],
          "lost_change_triple_any": false,
          "lost_next_changed_material": [],
@@ -66678,6 +67808,8 @@
         },
         {
          "final_value_loss_any": false,
+         "full_final_material_differs": false,
+         "full_next_material_final_differences": [],
          "gained_next_changed_material": [
           {
            "field": [
@@ -66939,6 +68071,7 @@
        "actual_participating_indices": [
         0
        ],
+       "counterfactual_reject_not_counted_causal": true,
        "current_changed_material": [
         {
          "field": [
@@ -66951,6 +68084,7 @@
        ],
        "genuine_joint_multi_offer_development": false,
        "genuine_joint_multi_offer_development_final_value": false,
+       "genuine_joint_multi_offer_development_full_final_value": false,
        "history_cleared_keys": [
         [
          0,
@@ -66999,9 +68133,13 @@
        "new_offer_causal_for_next_changed": false,
        "new_offer_causal_for_next_changed_triple": false,
        "new_offer_causal_for_next_final_value": false,
+       "new_offer_causal_for_next_full_final_value": false,
+       "new_offer_causal_for_next_losttarget_final_value": false,
        "new_offer_causal_removal_effects": [
         {
          "final_value_loss_any": false,
+         "full_final_material_differs": false,
+         "full_next_material_final_differences": [],
          "gained_next_changed_material": [
           {
            "field": [
@@ -67086,9 +68224,11 @@
        "actual_participating_indices": [
         1
        ],
+       "counterfactual_reject_not_counted_causal": true,
        "current_changed_material": [],
        "genuine_joint_multi_offer_development": false,
        "genuine_joint_multi_offer_development_final_value": false,
+       "genuine_joint_multi_offer_development_full_final_value": false,
        "history_cleared_keys": [
         [
          0,
@@ -67129,9 +68269,30 @@
        "new_offer_causal_for_next_changed": true,
        "new_offer_causal_for_next_changed_triple": true,
        "new_offer_causal_for_next_final_value": true,
+       "new_offer_causal_for_next_full_final_value": true,
+       "new_offer_causal_for_next_losttarget_final_value": true,
        "new_offer_causal_removal_effects": [
         {
          "final_value_loss_any": true,
+         "full_final_material_differs": true,
+         "full_next_material_final_differences": [
+          {
+           "baseline_final": 2,
+           "field": [
+            0,
+            9
+           ],
+           "subset_final": 0
+          },
+          {
+           "baseline_final": 0,
+           "field": [
+            0,
+            15
+           ],
+           "subset_final": 2
+          }
+         ],
          "gained_next_changed_material": [
           {
            "field": [
@@ -67262,6 +68423,7 @@
         0,
         1
        ],
+       "counterfactual_reject_not_counted_causal": true,
        "current_changed_material": [
         {
          "field": [
@@ -67274,6 +68436,7 @@
        ],
        "genuine_joint_multi_offer_development": true,
        "genuine_joint_multi_offer_development_final_value": true,
+       "genuine_joint_multi_offer_development_full_final_value": true,
        "history_cleared_keys": [
         [
          0,
@@ -67322,9 +68485,22 @@
        "new_offer_causal_for_next_changed": true,
        "new_offer_causal_for_next_changed_triple": true,
        "new_offer_causal_for_next_final_value": true,
+       "new_offer_causal_for_next_full_final_value": true,
+       "new_offer_causal_for_next_losttarget_final_value": true,
        "new_offer_causal_removal_effects": [
         {
          "final_value_loss_any": false,
+         "full_final_material_differs": true,
+         "full_next_material_final_differences": [
+          {
+           "baseline_final": 2,
+           "field": [
+            0,
+            15
+           ],
+           "subset_final": 0
+          }
+         ],
          "gained_next_changed_material": [],
          "lost_change_triple_any": false,
          "lost_next_changed_material": [],
@@ -67360,6 +68536,17 @@
         },
         {
          "final_value_loss_any": true,
+         "full_final_material_differs": true,
+         "full_next_material_final_differences": [
+          {
+           "baseline_final": 2,
+           "field": [
+            0,
+            9
+           ],
+           "subset_final": 0
+          }
+         ],
          "gained_next_changed_material": [],
          "lost_change_triple_any": true,
          "lost_next_changed_material": [
@@ -67467,9 +68654,11 @@
        "actual_participating_indices": [
         2
        ],
+       "counterfactual_reject_not_counted_causal": true,
        "current_changed_material": [],
        "genuine_joint_multi_offer_development": false,
        "genuine_joint_multi_offer_development_final_value": false,
+       "genuine_joint_multi_offer_development_full_final_value": false,
        "history_cleared_keys": [
         [
          0,
@@ -67506,6 +68695,8 @@
        "new_offer_causal_for_next_changed": false,
        "new_offer_causal_for_next_changed_triple": false,
        "new_offer_causal_for_next_final_value": false,
+       "new_offer_causal_for_next_full_final_value": false,
+       "new_offer_causal_for_next_losttarget_final_value": false,
        "new_offer_causal_removal_effects": [],
        "next_actual_participants": [
         [
@@ -67566,6 +68757,7 @@
         0,
         2
        ],
+       "counterfactual_reject_not_counted_causal": true,
        "current_changed_material": [
         {
          "field": [
@@ -67578,6 +68770,7 @@
        ],
        "genuine_joint_multi_offer_development": false,
        "genuine_joint_multi_offer_development_final_value": false,
+       "genuine_joint_multi_offer_development_full_final_value": false,
        "history_cleared_keys": [
         [
          0,
@@ -67626,9 +68819,13 @@
        "new_offer_causal_for_next_changed": false,
        "new_offer_causal_for_next_changed_triple": false,
        "new_offer_causal_for_next_final_value": false,
+       "new_offer_causal_for_next_full_final_value": false,
+       "new_offer_causal_for_next_losttarget_final_value": false,
        "new_offer_causal_removal_effects": [
         {
          "final_value_loss_any": false,
+         "full_final_material_differs": false,
+         "full_next_material_final_differences": [],
          "gained_next_changed_material": [
           {
            "field": [
@@ -67717,9 +68914,11 @@
         1,
         2
        ],
+       "counterfactual_reject_not_counted_causal": true,
        "current_changed_material": [],
        "genuine_joint_multi_offer_development": true,
        "genuine_joint_multi_offer_development_final_value": true,
+       "genuine_joint_multi_offer_development_full_final_value": true,
        "history_cleared_keys": [
         [
          0,
@@ -67768,9 +68967,30 @@
        "new_offer_causal_for_next_changed": true,
        "new_offer_causal_for_next_changed_triple": true,
        "new_offer_causal_for_next_final_value": true,
+       "new_offer_causal_for_next_full_final_value": true,
+       "new_offer_causal_for_next_losttarget_final_value": true,
        "new_offer_causal_removal_effects": [
         {
          "final_value_loss_any": true,
+         "full_final_material_differs": true,
+         "full_next_material_final_differences": [
+          {
+           "baseline_final": 2,
+           "field": [
+            0,
+            9
+           ],
+           "subset_final": 0
+          },
+          {
+           "baseline_final": 0,
+           "field": [
+            0,
+            15
+           ],
+           "subset_final": 2
+          }
+         ],
          "gained_next_changed_material": [
           {
            "field": [
@@ -67891,6 +69111,7 @@
         1,
         2
        ],
+       "counterfactual_reject_not_counted_causal": true,
        "current_changed_material": [
         {
          "field": [
@@ -67903,6 +69124,7 @@
        ],
        "genuine_joint_multi_offer_development": true,
        "genuine_joint_multi_offer_development_final_value": true,
+       "genuine_joint_multi_offer_development_full_final_value": true,
        "history_cleared_keys": [
         [
          0,
@@ -67951,9 +69173,22 @@
        "new_offer_causal_for_next_changed": true,
        "new_offer_causal_for_next_changed_triple": true,
        "new_offer_causal_for_next_final_value": true,
+       "new_offer_causal_for_next_full_final_value": true,
+       "new_offer_causal_for_next_losttarget_final_value": true,
        "new_offer_causal_removal_effects": [
         {
          "final_value_loss_any": false,
+         "full_final_material_differs": true,
+         "full_next_material_final_differences": [
+          {
+           "baseline_final": 2,
+           "field": [
+            0,
+            15
+           ],
+           "subset_final": 0
+          }
+         ],
          "gained_next_changed_material": [],
          "lost_change_triple_any": false,
          "lost_next_changed_material": [],
@@ -67989,6 +69224,17 @@
         },
         {
          "final_value_loss_any": true,
+         "full_final_material_differs": true,
+         "full_next_material_final_differences": [
+          {
+           "baseline_final": 2,
+           "field": [
+            0,
+            9
+           ],
+           "subset_final": 0
+          }
+         ],
          "gained_next_changed_material": [],
          "lost_change_triple_any": true,
          "lost_next_changed_material": [
@@ -68100,9 +69346,11 @@
        "actual_participating_indices": [
         3
        ],
+       "counterfactual_reject_not_counted_causal": true,
        "current_changed_material": [],
        "genuine_joint_multi_offer_development": false,
        "genuine_joint_multi_offer_development_final_value": false,
+       "genuine_joint_multi_offer_development_full_final_value": false,
        "history_cleared_keys": [
         [
          0,
@@ -68139,6 +69387,8 @@
        "new_offer_causal_for_next_changed": false,
        "new_offer_causal_for_next_changed_triple": false,
        "new_offer_causal_for_next_final_value": false,
+       "new_offer_causal_for_next_full_final_value": false,
+       "new_offer_causal_for_next_losttarget_final_value": false,
        "new_offer_causal_removal_effects": [],
        "next_actual_participants": [
         [
@@ -68199,6 +69449,7 @@
         0,
         3
        ],
+       "counterfactual_reject_not_counted_causal": true,
        "current_changed_material": [
         {
          "field": [
@@ -68211,6 +69462,7 @@
        ],
        "genuine_joint_multi_offer_development": false,
        "genuine_joint_multi_offer_development_final_value": false,
+       "genuine_joint_multi_offer_development_full_final_value": false,
        "history_cleared_keys": [
         [
          0,
@@ -68259,9 +69511,13 @@
        "new_offer_causal_for_next_changed": false,
        "new_offer_causal_for_next_changed_triple": false,
        "new_offer_causal_for_next_final_value": false,
+       "new_offer_causal_for_next_full_final_value": false,
+       "new_offer_causal_for_next_losttarget_final_value": false,
        "new_offer_causal_removal_effects": [
         {
          "final_value_loss_any": false,
+         "full_final_material_differs": false,
+         "full_next_material_final_differences": [],
          "gained_next_changed_material": [
           {
            "field": [
@@ -68350,9 +69606,11 @@
         1,
         3
        ],
+       "counterfactual_reject_not_counted_causal": true,
        "current_changed_material": [],
        "genuine_joint_multi_offer_development": true,
        "genuine_joint_multi_offer_development_final_value": true,
+       "genuine_joint_multi_offer_development_full_final_value": true,
        "history_cleared_keys": [
         [
          0,
@@ -68401,9 +69659,30 @@
        "new_offer_causal_for_next_changed": true,
        "new_offer_causal_for_next_changed_triple": true,
        "new_offer_causal_for_next_final_value": true,
+       "new_offer_causal_for_next_full_final_value": true,
+       "new_offer_causal_for_next_losttarget_final_value": true,
        "new_offer_causal_removal_effects": [
         {
          "final_value_loss_any": true,
+         "full_final_material_differs": true,
+         "full_next_material_final_differences": [
+          {
+           "baseline_final": 2,
+           "field": [
+            0,
+            9
+           ],
+           "subset_final": 0
+          },
+          {
+           "baseline_final": 0,
+           "field": [
+            0,
+            15
+           ],
+           "subset_final": 2
+          }
+         ],
          "gained_next_changed_material": [
           {
            "field": [
@@ -68524,6 +69803,7 @@
         1,
         3
        ],
+       "counterfactual_reject_not_counted_causal": true,
        "current_changed_material": [
         {
          "field": [
@@ -68536,6 +69816,7 @@
        ],
        "genuine_joint_multi_offer_development": true,
        "genuine_joint_multi_offer_development_final_value": true,
+       "genuine_joint_multi_offer_development_full_final_value": true,
        "history_cleared_keys": [
         [
          0,
@@ -68584,9 +69865,22 @@
        "new_offer_causal_for_next_changed": true,
        "new_offer_causal_for_next_changed_triple": true,
        "new_offer_causal_for_next_final_value": true,
+       "new_offer_causal_for_next_full_final_value": true,
+       "new_offer_causal_for_next_losttarget_final_value": true,
        "new_offer_causal_removal_effects": [
         {
          "final_value_loss_any": false,
+         "full_final_material_differs": true,
+         "full_next_material_final_differences": [
+          {
+           "baseline_final": 2,
+           "field": [
+            0,
+            15
+           ],
+           "subset_final": 0
+          }
+         ],
          "gained_next_changed_material": [],
          "lost_change_triple_any": false,
          "lost_next_changed_material": [],
@@ -68622,6 +69916,17 @@
         },
         {
          "final_value_loss_any": true,
+         "full_final_material_differs": true,
+         "full_next_material_final_differences": [
+          {
+           "baseline_final": 2,
+           "field": [
+            0,
+            9
+           ],
+           "subset_final": 0
+          }
+         ],
          "gained_next_changed_material": [],
          "lost_change_triple_any": true,
          "lost_next_changed_material": [
@@ -68734,9 +70039,11 @@
         2,
         3
        ],
+       "counterfactual_reject_not_counted_causal": true,
        "current_changed_material": [],
        "genuine_joint_multi_offer_development": false,
        "genuine_joint_multi_offer_development_final_value": false,
+       "genuine_joint_multi_offer_development_full_final_value": false,
        "history_cleared_keys": [
         [
          0,
@@ -68773,6 +70080,8 @@
        "new_offer_causal_for_next_changed": false,
        "new_offer_causal_for_next_changed_triple": false,
        "new_offer_causal_for_next_final_value": false,
+       "new_offer_causal_for_next_full_final_value": false,
+       "new_offer_causal_for_next_losttarget_final_value": false,
        "new_offer_causal_removal_effects": [],
        "next_actual_participants": [
         [
@@ -68837,6 +70146,7 @@
         2,
         3
        ],
+       "counterfactual_reject_not_counted_causal": true,
        "current_changed_material": [
         {
          "field": [
@@ -68849,6 +70159,7 @@
        ],
        "genuine_joint_multi_offer_development": false,
        "genuine_joint_multi_offer_development_final_value": false,
+       "genuine_joint_multi_offer_development_full_final_value": false,
        "history_cleared_keys": [
         [
          0,
@@ -68897,9 +70208,13 @@
        "new_offer_causal_for_next_changed": false,
        "new_offer_causal_for_next_changed_triple": false,
        "new_offer_causal_for_next_final_value": false,
+       "new_offer_causal_for_next_full_final_value": false,
+       "new_offer_causal_for_next_losttarget_final_value": false,
        "new_offer_causal_removal_effects": [
         {
          "final_value_loss_any": false,
+         "full_final_material_differs": false,
+         "full_next_material_final_differences": [],
          "gained_next_changed_material": [
           {
            "field": [
@@ -68992,9 +70307,11 @@
         2,
         3
        ],
+       "counterfactual_reject_not_counted_causal": true,
        "current_changed_material": [],
        "genuine_joint_multi_offer_development": true,
        "genuine_joint_multi_offer_development_final_value": true,
+       "genuine_joint_multi_offer_development_full_final_value": true,
        "history_cleared_keys": [
         [
          0,
@@ -69043,9 +70360,30 @@
        "new_offer_causal_for_next_changed": true,
        "new_offer_causal_for_next_changed_triple": true,
        "new_offer_causal_for_next_final_value": true,
+       "new_offer_causal_for_next_full_final_value": true,
+       "new_offer_causal_for_next_losttarget_final_value": true,
        "new_offer_causal_removal_effects": [
         {
          "final_value_loss_any": true,
+         "full_final_material_differs": true,
+         "full_next_material_final_differences": [
+          {
+           "baseline_final": 2,
+           "field": [
+            0,
+            9
+           ],
+           "subset_final": 0
+          },
+          {
+           "baseline_final": 0,
+           "field": [
+            0,
+            15
+           ],
+           "subset_final": 2
+          }
+         ],
          "gained_next_changed_material": [
           {
            "field": [
@@ -69170,6 +70508,7 @@
         2,
         3
        ],
+       "counterfactual_reject_not_counted_causal": true,
        "current_changed_material": [
         {
          "field": [
@@ -69182,6 +70521,7 @@
        ],
        "genuine_joint_multi_offer_development": true,
        "genuine_joint_multi_offer_development_final_value": true,
+       "genuine_joint_multi_offer_development_full_final_value": true,
        "history_cleared_keys": [
         [
          0,
@@ -69230,9 +70570,22 @@
        "new_offer_causal_for_next_changed": true,
        "new_offer_causal_for_next_changed_triple": true,
        "new_offer_causal_for_next_final_value": true,
+       "new_offer_causal_for_next_full_final_value": true,
+       "new_offer_causal_for_next_losttarget_final_value": true,
        "new_offer_causal_removal_effects": [
         {
          "final_value_loss_any": false,
+         "full_final_material_differs": true,
+         "full_next_material_final_differences": [
+          {
+           "baseline_final": 2,
+           "field": [
+            0,
+            15
+           ],
+           "subset_final": 0
+          }
+         ],
          "gained_next_changed_material": [],
          "lost_change_triple_any": false,
          "lost_next_changed_material": [],
@@ -69268,6 +70621,17 @@
         },
         {
          "final_value_loss_any": true,
+         "full_final_material_differs": true,
+         "full_next_material_final_differences": [
+          {
+           "baseline_final": 2,
+           "field": [
+            0,
+            9
+           ],
+           "subset_final": 0
+          }
+         ],
          "gained_next_changed_material": [],
          "lost_change_triple_any": true,
          "lost_next_changed_material": [
@@ -69449,6 +70813,7 @@
        "actual_participating_indices": [
         0
        ],
+       "counterfactual_reject_not_counted_causal": true,
        "current_changed_material": [
         {
          "field": [
@@ -69461,6 +70826,7 @@
        ],
        "genuine_joint_multi_offer_development": false,
        "genuine_joint_multi_offer_development_final_value": false,
+       "genuine_joint_multi_offer_development_full_final_value": false,
        "history_cleared_keys": [
         [
          0,
@@ -69481,9 +70847,13 @@
        "new_offer_causal_for_next_changed": true,
        "new_offer_causal_for_next_changed_triple": true,
        "new_offer_causal_for_next_final_value": false,
+       "new_offer_causal_for_next_full_final_value": false,
+       "new_offer_causal_for_next_losttarget_final_value": false,
        "new_offer_causal_removal_effects": [
         {
          "final_value_loss_any": false,
+         "full_final_material_differs": false,
+         "full_next_material_final_differences": [],
          "gained_next_changed_material": [],
          "lost_change_triple_any": true,
          "lost_next_changed_material": [
@@ -69593,9 +70963,11 @@
        "actual_participating_indices": [
         1
        ],
+       "counterfactual_reject_not_counted_causal": true,
        "current_changed_material": [],
        "genuine_joint_multi_offer_development": false,
        "genuine_joint_multi_offer_development_final_value": false,
+       "genuine_joint_multi_offer_development_full_final_value": false,
        "history_cleared_keys": [
         [
          0,
@@ -69620,9 +70992,13 @@
        "new_offer_causal_for_next_changed": false,
        "new_offer_causal_for_next_changed_triple": false,
        "new_offer_causal_for_next_final_value": false,
+       "new_offer_causal_for_next_full_final_value": false,
+       "new_offer_causal_for_next_losttarget_final_value": false,
        "new_offer_causal_removal_effects": [
         {
          "final_value_loss_any": false,
+         "full_final_material_differs": false,
+         "full_next_material_final_differences": [],
          "gained_next_changed_material": [],
          "lost_change_triple_any": false,
          "lost_next_changed_material": [],
@@ -69686,6 +71062,7 @@
         0,
         1
        ],
+       "counterfactual_reject_not_counted_causal": true,
        "current_changed_material": [
         {
          "field": [
@@ -69698,6 +71075,7 @@
        ],
        "genuine_joint_multi_offer_development": true,
        "genuine_joint_multi_offer_development_final_value": false,
+       "genuine_joint_multi_offer_development_full_final_value": false,
        "history_cleared_keys": [
         [
          0,
@@ -69722,9 +71100,13 @@
        "new_offer_causal_for_next_changed": true,
        "new_offer_causal_for_next_changed_triple": true,
        "new_offer_causal_for_next_final_value": false,
+       "new_offer_causal_for_next_full_final_value": false,
+       "new_offer_causal_for_next_losttarget_final_value": false,
        "new_offer_causal_removal_effects": [
         {
          "final_value_loss_any": false,
+         "full_final_material_differs": false,
+         "full_next_material_final_differences": [],
          "gained_next_changed_material": [],
          "lost_change_triple_any": true,
          "lost_next_changed_material": [
@@ -69779,6 +71161,8 @@
         },
         {
          "final_value_loss_any": false,
+         "full_final_material_differs": false,
+         "full_next_material_final_differences": [],
          "gained_next_changed_material": [],
          "lost_change_triple_any": false,
          "lost_next_changed_material": [],
@@ -69867,9 +71251,11 @@
    ],
    "totals": {
     "genuine_joint_final_value_subsets": 7,
+    "genuine_joint_full_final_value_subsets": 9,
     "genuine_joint_multi_offer_development_subsets": 8,
     "genuine_joint_outside_com3_cycle_subsets": 0,
     "genuine_joint_outside_com3_final_value_subsets": 0,
+    "genuine_joint_outside_com3_full_final_subsets": 2,
     "multi_offer_subsets": 24,
     "new_offer_causal_next_changed_subsets": 10,
     "old_available_after_subsets": 32,
@@ -69877,6 +71263,7 @@
     "positive_rows_total": 8,
     "positive_rows_with_singleton_witness": 8,
     "removals_final_value_effect_differs": 8,
+    "removals_full_final_material_differs": 19,
     "removals_lost_change_triple": 10,
     "removals_next_commit": 40,
     "removals_total": 40,
@@ -70543,29 +71930,93 @@
    },
    "frequency_disclaimer": "324 enumeration is uniform combinatorial coverage of V/table-word cases, not natural empirical frequency; raw table trigger is inherited AUD873 witness.",
    "global_noncompression_theorem": {
-    "m_examples_abstract": [
-     {
-      "m": 1,
-      "minimal_offers_reproducing_all_result2": 2,
-      "offers": 2,
-      "subset_count": 3
-     },
-     {
-      "m": 2,
-      "minimal_offers_reproducing_all_result2": 4,
-      "offers": 4,
-      "subset_count": 15
-     },
-     {
-      "m": 3,
-      "minimal_offers_reproducing_all_result2": 6,
-      "offers": 6,
-      "subset_count": 63
-     }
-    ],
+    "conditional_upper_bound": "2m for m independent material target projections with fixed tables/no blocking",
     "not_scalar_frequency_claim": true,
-    "scope": "abstract disjoint targets with independent fixed table outputs; not native reachability and no blocking/control/history/Q interaction; demonstrates no global constant bound and need to study joint target/history/control/resource structure",
-    "statement": "Per-target <=2 bound does NOT imply a global <=2 offer bound or relation compression. For m disjoint material targets, each with two offers writing values 0 and 1 and fixed pre-rel table producing result 2 (not in V={0,1}), reproducing all m output values 2 requires both offers for every target, i.e. 2m offers. Any subset omitting one target's offer yields that target output 0 or 1, not 2. Proof is per-target necessity plus disjoint independence/no blocking."
+    "scope": "abstract disjoint targets with independent fixed tables/default0, no native reachability/Q/credit/history/blocking; no larger disjoint enumeration planned; needs cross-target coupled synthesis using history/input/control/resources",
+    "statement": "Under independence, fixed tables and no blocking, m material target projections have conditional upper bound 2m (choose <=2 offers per target by MCB-1 and union); tight by m disjoint targets each requiring pair offers {0,1} with table result2 (not in V). Per-target <=2 does NOT imply a global constant <=2 or relation compression. Without independence, union can alter another target's value set/blocking/history; no whole-machine bound follows.",
+    "tight_disjoint_construction": {
+     "description": "m disjoint targets, each two offers values0/1, both needed for table result2; absent target default0; singleton gives0/1",
+     "empty_target_default0_assumed": true,
+     "executable_enumeration_m_1_to_8": [
+      {
+       "m": 1,
+       "minimal_offers_reproducing_all_result2": 2,
+       "nonempty_subsets": 3,
+       "offers": 2,
+       "successful_subsets_all_outputs2": 1
+      },
+      {
+       "m": 2,
+       "minimal_offers_reproducing_all_result2": 4,
+       "nonempty_subsets": 15,
+       "offers": 4,
+       "successful_subsets_all_outputs2": 1
+      },
+      {
+       "m": 3,
+       "minimal_offers_reproducing_all_result2": 6,
+       "nonempty_subsets": 63,
+       "offers": 6,
+       "successful_subsets_all_outputs2": 1
+      },
+      {
+       "m": 4,
+       "minimal_offers_reproducing_all_result2": 8,
+       "nonempty_subsets": 255,
+       "offers": 8,
+       "successful_subsets_all_outputs2": 1
+      },
+      {
+       "m": 5,
+       "minimal_offers_reproducing_all_result2": 10,
+       "nonempty_subsets": 1023,
+       "offers": 10,
+       "successful_subsets_all_outputs2": 1
+      },
+      {
+       "m": 6,
+       "minimal_offers_reproducing_all_result2": 12,
+       "nonempty_subsets": 4095,
+       "offers": 12,
+       "successful_subsets_all_outputs2": 1
+      },
+      {
+       "m": 7,
+       "minimal_offers_reproducing_all_result2": 14,
+       "nonempty_subsets": 16383,
+       "offers": 14,
+       "successful_subsets_all_outputs2": 1
+      },
+      {
+       "m": 8,
+       "minimal_offers_reproducing_all_result2": 16,
+       "nonempty_subsets": 65535,
+       "offers": 16,
+       "successful_subsets_all_outputs2": 1
+      }
+     ],
+     "minimal_2m_sequence": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16
+     ],
+     "successful_subsets_each_m": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "total_nonempty_masks_m1_to_8": 87372
+    }
    },
    "name": "MCB-1 frozen-composition structural per-target bound",
    "numeric_enumeration": {
@@ -102467,6 +103918,948 @@
      }
     ]
    },
+   "coupled_target_synthesis": {
+    "boundaries": [
+     "uses existing archived/constructed records for coupled instances; no new native/coordinate variant",
+     "abstract disjoint 2m bound and coupled constraints coexist: 2m only under independence/no blocking; coupling invalidates independent union",
+     "history/input/control/resource included; token is cost parameter not material input; relation-stage excludes physical phases",
+     "no forced reader/loop/birth/native authorization; not common Phi/9b/10 proof"
+    ],
+    "channel_presence_counts": {
+     "aligned_table_window": 1,
+     "external_input_token_cost_only": 4,
+     "history_delta_clear_coupling": 7,
+     "instruction_word_overlap": 5,
+     "resource_shared_GRANT": 7,
+     "shared_control_P0_R0_status_child": 6
+    },
+    "conclusion": {
+     "actual_coupled_records_synthesized": 7,
+     "channels_observed": {
+      "aligned_table_window": 1,
+      "external_input_token_cost_only": 4,
+      "history_delta_clear_coupling": 7,
+      "instruction_word_overlap": 5,
+      "resource_shared_GRANT": 7,
+      "shared_control_P0_R0_status_child": 6
+     },
+     "full_final_state_vs_lost_triple_distinction": {
+      "outside_com3_full_final_genuine": 2,
+      "removals_final_value_effect_differs": 8,
+      "removals_full_final_material_differs": 19,
+      "removals_lost_change_triple": 10
+     },
+     "global_independent_2m_bound_not_applicable_under_coupling": true,
+     "no_whole_machine_constant_bound_claimed": true
+    },
+    "instances": [
+     {
+      "costs": [
+       40696,
+       40709
+      ],
+      "coupling_channels": {
+       "control_context": "actor0 P0=6 selects target field15; old actors own P0/R0 select9/12",
+       "history": {
+        "cleared": [
+         [
+          1,
+          2
+         ],
+         [
+          2,
+          2
+         ]
+        ],
+        "old_delta_keys": [
+         [
+          1,
+          2
+         ],
+         [
+          2,
+          2
+         ]
+        ]
+       },
+       "instruction_word_overlap": {
+        "explanation": "old writes to fields9 and12 occupy trits0 and3 of actor0 word fields9..12; word0201 next writes field15",
+        "next_relation_target": [
+         0,
+         15
+        ],
+        "overlapping_written_fields": [
+         0,
+         9,
+         0,
+         12
+        ],
+        "word_fields": [
+         0,
+         9
+        ]
+       },
+       "resource": {
+        "GRANT": 53248,
+        "costs": [
+         40696,
+         40709
+        ]
+       }
+      },
+      "name": "fixed8 old-products->actor0 word->field15 chain",
+      "step0_changed_material": [
+       {
+        "field": [
+         0,
+         9
+        ],
+        "pre": 2,
+        "value": 0
+       },
+       {
+        "field": [
+         0,
+         12
+        ],
+        "pre": 0,
+        "value": 1
+       }
+      ],
+      "step0_cleared_keys": [
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        2
+       ]
+      ],
+      "step0_delta_keys": [
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        2
+       ]
+      ],
+      "step1_changed_material": [
+       {
+        "field": [
+         0,
+         15
+        ],
+        "pre": 0,
+        "value": 2
+       }
+      ],
+      "token": 1114112
+     },
+     {
+      "cleared_keys": [
+       [
+        2,
+        2
+       ]
+      ],
+      "costs": [
+       40709,
+       40717
+      ],
+      "coupling_channels": {
+       "aligned_table_window": "field12 conflict writers actor0 val1/actor1 val2; pre-rel table word result2 at TABLE_INDEX({1,2})",
+       "history": {
+        "cleared": [
+         [
+          2,
+          2
+         ]
+        ],
+        "delta": [
+         [
+          2,
+          2
+         ]
+        ]
+       },
+       "instruction_word_overlap": "target field12 is last trit of actor0 word fields9..12",
+       "resource": {
+        "costs": [
+         40709,
+         40717
+        ]
+       }
+      },
+      "delta_keys": [
+       [
+        2,
+        2
+       ]
+      ],
+      "joint_attribution_ambiguous": true,
+      "name": "continuous cond table/joint-target chain",
+      "step0_changed_material": [
+       {
+        "field": [
+         0,
+         11
+        ],
+        "pre": 0,
+        "value": 2
+       }
+      ],
+      "step1_changed_material": [
+       {
+        "field": [
+         0,
+         12
+        ],
+        "pre": 0,
+        "value": 2
+       }
+      ],
+      "token": 1114112
+     },
+     {
+      "cleared_keys": [
+       [
+        0,
+        9
+       ],
+       [
+        0,
+        11
+       ],
+       [
+        0,
+        33
+       ],
+       [
+        0,
+        34
+       ],
+       [
+        0,
+        35
+       ],
+       [
+        0,
+        45
+       ],
+       [
+        0,
+        46
+       ],
+       [
+        0,
+        47
+       ],
+       [
+        0,
+        48
+       ]
+      ],
+      "costs": [
+       29523,
+       29962
+      ],
+      "coupling_channels": {
+       "control_child_guard": "ALLOC24 creates live child/slot/handle; latent word0200 guard released; HALT S2->3 disables parent derive",
+       "history": {
+        "cleared": [
+         [
+          0,
+          9
+         ],
+         [
+          0,
+          11
+         ],
+         [
+          0,
+          33
+         ],
+         [
+          0,
+          34
+         ],
+         [
+          0,
+          35
+         ],
+         [
+          0,
+          45
+         ],
+         [
+          0,
+          46
+         ],
+         [
+          0,
+          47
+         ],
+         [
+          0,
+          48
+         ]
+        ],
+        "delta": [
+         [
+          0,
+          9
+         ],
+         [
+          0,
+          11
+         ],
+         [
+          0,
+          16
+         ],
+         [
+          0,
+          19
+         ],
+         [
+          0,
+          21
+         ],
+         [
+          0,
+          22
+         ],
+         [
+          0,
+          27
+         ],
+         [
+          0,
+          28
+         ],
+         [
+          0,
+          30
+         ],
+         [
+          0,
+          31
+         ],
+         [
+          0,
+          33
+         ],
+         [
+          0,
+          34
+         ],
+         [
+          0,
+          35
+         ],
+         [
+          0,
+          39
+         ],
+         [
+          0,
+          43
+         ],
+         [
+          0,
+          45
+         ],
+         [
+          0,
+          46
+         ],
+         [
+          0,
+          47
+         ],
+         [
+          0,
+          48
+         ],
+         [
+          0,
+          52
+         ],
+         [
+          0,
+          55
+         ],
+         [
+          0,
+          56
+         ]
+        ]
+       },
+       "instruction_word_overlap": "WRITE36 fills parent field10, changing parent word1110->1210(HALT); child WRITE12 also writes child field10",
+       "latent_guard_enabling": true,
+       "resource": {
+        "costs": [
+         29523,
+         29962
+        ]
+       }
+      },
+      "delta_keys": [
+       [
+        0,
+        9
+       ],
+       [
+        0,
+        11
+       ],
+       [
+        0,
+        16
+       ],
+       [
+        0,
+        19
+       ],
+       [
+        0,
+        21
+       ],
+       [
+        0,
+        22
+       ],
+       [
+        0,
+        27
+       ],
+       [
+        0,
+        28
+       ],
+       [
+        0,
+        30
+       ],
+       [
+        0,
+        31
+       ],
+       [
+        0,
+        33
+       ],
+       [
+        0,
+        34
+       ],
+       [
+        0,
+        35
+       ],
+       [
+        0,
+        39
+       ],
+       [
+        0,
+        43
+       ],
+       [
+        0,
+        45
+       ],
+       [
+        0,
+        46
+       ],
+       [
+        0,
+        47
+       ],
+       [
+        0,
+        48
+       ],
+       [
+        0,
+        52
+       ],
+       [
+        0,
+        55
+       ],
+       [
+        0,
+        56
+       ]
+      ],
+      "external_token_material_input": false,
+      "name": "wide-input Ming ALLOC/latent-child/word-HALT coupling",
+      "step0_changed_material": [
+       {
+        "field": [
+         0,
+         10
+        ],
+        "pre": 1,
+        "value": 2
+       }
+      ],
+      "step1_changed_material": [
+       {
+        "field": [
+         1,
+         10
+        ],
+        "pre": 3,
+        "value": 2
+       }
+      ],
+      "token": 26126,
+      "token_cost_parameter": true
+     },
+     {
+      "cleared_keys": [
+       [
+        0,
+        7
+       ],
+       [
+        0,
+        9
+       ],
+       [
+        0,
+        12
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        2
+       ]
+      ],
+      "costs": [
+       40712,
+       40709,
+       40709
+      ],
+      "coupling_channels": {
+       "full_final_state_persistence_diff": "removing new0 leaves final child15=0 vs2 without next-change-triple loss",
+       "history": {
+        "cleared": [
+         [
+          0,
+          7
+         ],
+         [
+          0,
+          9
+         ],
+         [
+          0,
+          12
+         ],
+         [
+          1,
+          2
+         ],
+         [
+          2,
+          2
+         ]
+        ],
+        "delta": [
+         [
+          0,
+          7
+         ],
+         [
+          0,
+          9
+         ],
+         [
+          0,
+          12
+         ],
+         [
+          1,
+          2
+         ],
+         [
+          2,
+          2
+         ]
+        ]
+       },
+       "instruction_word_overlap": "old actor2 field12 write restores actor0 word0202->0201, enabling next parent field15 write",
+       "remaining_delta_after_step2": [
+        [
+         2,
+         15
+        ]
+       ],
+       "resource": {
+        "costs": [
+         40712,
+         40709,
+         40709
+        ]
+       },
+       "shared_controls_and_child": "P0=6,R0=2 shared by actor0 writes; CHILD=517 targets live actor2 child slot, no birth"
+      },
+      "delta_keys": [
+       [
+        0,
+        7
+       ],
+       [
+        0,
+        9
+       ],
+       [
+        0,
+        12
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        2
+       ]
+      ],
+      "name": "BASE2 live-child shared-P0/word restore coupling",
+      "step0_changed_material": [
+       {
+        "field": [
+         0,
+         12
+        ],
+        "pre": 2,
+        "value": 1
+       },
+       {
+        "field": [
+         2,
+         15
+        ],
+        "pre": 0,
+        "value": 2
+       }
+      ],
+      "step1_changed_material": [
+       {
+        "field": [
+         0,
+         15
+        ],
+        "pre": 0,
+        "value": 2
+       }
+      ],
+      "token": 1114112
+     },
+     {
+      "costs": [
+       40705,
+       40704
+      ],
+      "coupling_channels": {
+       "control_supply": "P0=1 selects field10; R0=0 writes value0",
+       "history": {
+        "cleared": [
+         [
+          0,
+          2
+         ],
+         [
+          0,
+          4
+         ],
+         [
+          0,
+          9
+         ],
+         [
+          0,
+          12
+         ]
+        ],
+        "delta": [
+         [
+          0,
+          2
+         ],
+         [
+          0,
+          4
+         ],
+         [
+          0,
+          9
+         ],
+         [
+          0,
+          12
+         ]
+        ]
+       },
+       "instruction_word_overlap": "field10 is second trit of actor0 word fields9..12; write changes word0201->0001",
+       "old_effective_window": "field10 lies in old actors aligned target window9..12; history activation consumption only",
+       "resource": {
+        "costs": [
+         40705,
+         40704
+        ]
+       }
+      },
+      "name": "CONS1 control/supply->word/old-window history consumption",
+      "step0_changed_material": [
+       {
+        "field": [
+         0,
+         10
+        ],
+        "pre": 2,
+        "value": 0
+       }
+      ],
+      "step1_changed_material": []
+     },
+     {
+      "changed_writes": [
+       {
+        "field": [
+         0,
+         2
+        ],
+        "pre": 6,
+        "value": 0
+       },
+       {
+        "field": [
+         0,
+         15
+        ],
+        "pre": 0,
+        "value": 2
+       }
+      ],
+      "cleared_keys": [
+       [
+        0,
+        9
+       ],
+       [
+        0,
+        12
+       ],
+       [
+        0,
+        13
+       ],
+       [
+        0,
+        14
+       ],
+       [
+        0,
+        16
+       ]
+      ],
+      "coupling_channels": {
+       "control_instruction": "ZERO0 changes P0 6->0 redirecting actor0 word0201 target15->9; shared word/control/history",
+       "history": {
+        "cleared": [
+         [
+          0,
+          9
+         ],
+         [
+          0,
+          12
+         ],
+         [
+          0,
+          13
+         ],
+         [
+          0,
+          14
+         ],
+         [
+          0,
+          16
+         ]
+        ],
+        "delta": [
+         [
+          0,
+          9
+         ],
+         [
+          0,
+          12
+         ],
+         [
+          0,
+          13
+         ],
+         [
+          0,
+          14
+         ],
+         [
+          0,
+          16
+         ]
+        ]
+       },
+       "resource": {
+        "requested_cost": 40717
+       }
+      },
+      "delta_keys": [
+       [
+        0,
+        9
+       ],
+       [
+        0,
+        12
+       ],
+       [
+        0,
+        13
+       ],
+       [
+        0,
+        14
+       ],
+       [
+        0,
+        16
+       ]
+      ],
+      "name": "COM3 step1",
+      "post_actor0_P0": 0,
+      "post_word_fields9_12": [
+       0,
+       2,
+       0,
+       1
+      ],
+      "pre_actor0_P0": 6,
+      "pre_word_fields9_12": [
+       0,
+       2,
+       0,
+       1
+      ],
+      "requested_cost": 40717,
+      "step": 1
+     },
+     {
+      "changed_writes": [
+       {
+        "field": [
+         0,
+         9
+        ],
+        "pre": 0,
+        "value": 2
+       }
+      ],
+      "cleared_keys": [
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        15
+       ]
+      ],
+      "coupling_channels": {
+       "control_instruction": "ZERO0 changes P0 6->0 redirecting actor0 word0201 target15->9; shared word/control/history",
+       "history": {
+        "cleared": [
+         [
+          0,
+          2
+         ],
+         [
+          0,
+          15
+         ]
+        ],
+        "delta": [
+         [
+          0,
+          2
+         ],
+         [
+          0,
+          15
+         ]
+        ]
+       },
+       "resource": {
+        "requested_cost": 40713
+       }
+      },
+      "delta_keys": [
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        15
+       ]
+      ],
+      "name": "COM3 step2",
+      "post_actor0_P0": 0,
+      "post_word_fields9_12": [
+       2,
+       2,
+       0,
+       1
+      ],
+      "pre_actor0_P0": 0,
+      "pre_word_fields9_12": [
+       0,
+       2,
+       0,
+       1
+      ],
+      "requested_cost": 40713,
+      "step": 2
+     }
+    ],
+    "name": "CTS-1 cross-target coupled organization synthesis using history/input/control/resources",
+    "synthesis_condition": {
+     "coupled_constraints": [
+      "instruction-word overlap: writes to cells fields9..12 (or any aligned window) can change op/arg/word identity/target/read map of relations at that window",
+      "shared controls/child: P0/R0 select all WRITE targets/values for an actor; S/CHILD/PARENT/occupancy gate derivation and child targets",
+      "history delta/clear: clear union Eff(participating)∩Delta over all participants couples target histories; next delta depends on full H'=X for cleared keys else H; token alone is cost parameter not material input",
+      "aligned table window: conflict result depends on neighboring material word values and distinct writer values; table result may differ from all writers",
+      "shared resource: base+fixed612+latent276+compare+composition compared with GRANT per tick; no independent per-target budget",
+      "two output metrics: next changed-triple differs from full next-final-state material diff; persistent prior product can differ without lost next change (BASE2 child15)"
+     ],
+     "coupled_state": "A state/transition where material targets are linked by at least one frozen-law channel: shared instruction-word cells, shared actor controls (P0,R0,S,CHILD/PARENT), aligned table windows, history delta/clear union, shared GRANT, or measured token cost parameter.",
+     "joint_condition": "A cross-target coupled organization transition must be evaluated jointly over all linked target cells, words/controls, history keys, table conflicts and total resource cost; per-target <=2 offer compression cannot be unioned independently because changing one target may alter another relation's word/target/eligibility/guard/table result or history clear.",
+     "scope": "structural synthesis and constraints from existing whole-network records, not disjoint enumeration/larger subset grid/renamed classifier; no native reachability/Q/credit/ROM/SHA/physical proof; input phase boundary excludes external material replay"
+    }
+   },
    "exact_inheritance_constraints_conditional_on_exact_projection_not_universal_necessity": true,
    "explicit_combination_law_reuse": {
     "definition": {
@@ -103559,11 +105952,14 @@
      "COM3 cycle/external seed classified separately; BASE2 old actor2 causal restoration distinguished from new child15"
     ],
     "conclusion": {
-     "genuine_joint_outside_COM3_cycle_observed": false,
+     "full_final_diff_distinguishes_lost_triple_vs_persistent_product": true,
+     "genuine_joint_outside_COM3_cycle_full_final_observed": true,
+     "genuine_joint_outside_COM3_cycle_losttriple_observed": false,
      "multi_offer_genuine_joint_observed": true,
-     "scoped_obstruction_within_this_discriminating_domain": {
-      "beyond_com3_cycle_count": 0,
-      "statement": "Within the explicit 5-state coupled subset domain, all 8 genuine rows have singleton containment with same exact next changed material and old availability; zero positive rows require multi-offer for this projection. Outside COM3 cycle count is 0 for recorded predicate; this is finite-domain observation, not structural impossibility or requirement redundancy never contributes."
+     "scoped_observation_within_this_discriminating_domain": {
+      "beyond_com3_cycle_change_triple_count": 0,
+      "beyond_com3_cycle_full_final_count": 2,
+      "statement": "Within the explicit 5-state coupled subset domain, all 8 genuine change-triple rows have singleton containment with same exact next changed material and old availability; zero positive rows require multi-offer for this projection. Outside COM3 cycle count is 0 for lost-next-change-triple metric. Full next-final-state material diff (not only lost-change targets) detects 2 outside-COM3 rows (BASE2 masks5/7): removing new0 changes final child15 2->0 without a lost next change triple; this is full-state/persistent-product difference, not lost next-changed output. Neither metric is structural impossibility or proves redundancy never contributes."
      },
      "singleton_persistence_observed": true
     },
@@ -103679,6 +106075,7 @@
         "actual_participating_indices": [
          0
         ],
+        "counterfactual_reject_not_counted_causal": true,
         "current_changed_material": [
          {
           "field": [
@@ -103691,6 +106088,7 @@
         ],
         "genuine_joint_multi_offer_development": false,
         "genuine_joint_multi_offer_development_final_value": false,
+        "genuine_joint_multi_offer_development_full_final_value": false,
         "history_cleared_keys": [
          [
           0,
@@ -103731,9 +106129,22 @@
         "new_offer_causal_for_next_changed": false,
         "new_offer_causal_for_next_changed_triple": false,
         "new_offer_causal_for_next_final_value": false,
+        "new_offer_causal_for_next_full_final_value": true,
+        "new_offer_causal_for_next_losttarget_final_value": false,
         "new_offer_causal_removal_effects": [
          {
           "final_value_loss_any": false,
+          "full_final_material_differs": true,
+          "full_next_material_final_differences": [
+           {
+            "baseline_final": 2,
+            "field": [
+             0,
+             12
+            ],
+            "subset_final": 1
+           }
+          ],
           "gained_next_changed_material": [
            {
             "field": [
@@ -103820,9 +106231,11 @@
         "actual_participating_indices": [
          1
         ],
+        "counterfactual_reject_not_counted_causal": true,
         "current_changed_material": [],
         "genuine_joint_multi_offer_development": false,
         "genuine_joint_multi_offer_development_final_value": false,
+        "genuine_joint_multi_offer_development_full_final_value": false,
         "history_cleared_keys": [
          [
           0,
@@ -103863,6 +106276,8 @@
         "new_offer_causal_for_next_changed": false,
         "new_offer_causal_for_next_changed_triple": false,
         "new_offer_causal_for_next_final_value": false,
+        "new_offer_causal_for_next_full_final_value": false,
+        "new_offer_causal_for_next_losttarget_final_value": false,
         "new_offer_causal_removal_effects": [],
         "next_actual_participants": [],
         "next_changed_material": [],
@@ -103892,6 +106307,7 @@
          0,
          1
         ],
+        "counterfactual_reject_not_counted_causal": true,
         "current_changed_material": [
          {
           "field": [
@@ -103904,6 +106320,7 @@
         ],
         "genuine_joint_multi_offer_development": false,
         "genuine_joint_multi_offer_development_final_value": false,
+        "genuine_joint_multi_offer_development_full_final_value": false,
         "history_cleared_keys": [
          [
           0,
@@ -103948,9 +106365,22 @@
         "new_offer_causal_for_next_changed": false,
         "new_offer_causal_for_next_changed_triple": false,
         "new_offer_causal_for_next_final_value": false,
+        "new_offer_causal_for_next_full_final_value": true,
+        "new_offer_causal_for_next_losttarget_final_value": false,
         "new_offer_causal_removal_effects": [
          {
           "final_value_loss_any": false,
+          "full_final_material_differs": true,
+          "full_next_material_final_differences": [
+           {
+            "baseline_final": 2,
+            "field": [
+             2,
+             15
+            ],
+            "subset_final": 0
+           }
+          ],
           "gained_next_changed_material": [],
           "lost_change_triple_any": false,
           "lost_next_changed_material": [],
@@ -104023,6 +106453,7 @@
         "actual_participating_indices": [
          2
         ],
+        "counterfactual_reject_not_counted_causal": true,
         "current_changed_material": [
          {
           "field": [
@@ -104035,6 +106466,7 @@
         ],
         "genuine_joint_multi_offer_development": false,
         "genuine_joint_multi_offer_development_final_value": false,
+        "genuine_joint_multi_offer_development_full_final_value": false,
         "history_cleared_keys": [
          [
           0,
@@ -104075,6 +106507,8 @@
         "new_offer_causal_for_next_changed": false,
         "new_offer_causal_for_next_changed_triple": false,
         "new_offer_causal_for_next_final_value": false,
+        "new_offer_causal_for_next_full_final_value": false,
+        "new_offer_causal_for_next_losttarget_final_value": false,
         "new_offer_causal_removal_effects": [],
         "next_actual_participants": [
          [
@@ -104131,6 +106565,7 @@
          0,
          2
         ],
+        "counterfactual_reject_not_counted_causal": true,
         "current_changed_material": [
          {
           "field": [
@@ -104151,6 +106586,7 @@
         ],
         "genuine_joint_multi_offer_development": false,
         "genuine_joint_multi_offer_development_final_value": false,
+        "genuine_joint_multi_offer_development_full_final_value": true,
         "history_cleared_keys": [
          [
           0,
@@ -104195,9 +106631,22 @@
         "new_offer_causal_for_next_changed": false,
         "new_offer_causal_for_next_changed_triple": false,
         "new_offer_causal_for_next_final_value": false,
+        "new_offer_causal_for_next_full_final_value": true,
+        "new_offer_causal_for_next_losttarget_final_value": false,
         "new_offer_causal_removal_effects": [
          {
           "final_value_loss_any": false,
+          "full_final_material_differs": true,
+          "full_next_material_final_differences": [
+           {
+            "baseline_final": 2,
+            "field": [
+             2,
+             15
+            ],
+            "subset_final": 0
+           }
+          ],
           "gained_next_changed_material": [],
           "lost_change_triple_any": false,
           "lost_next_changed_material": [],
@@ -104291,6 +106740,7 @@
          1,
          2
         ],
+        "counterfactual_reject_not_counted_causal": true,
         "current_changed_material": [
          {
           "field": [
@@ -104303,6 +106753,7 @@
         ],
         "genuine_joint_multi_offer_development": false,
         "genuine_joint_multi_offer_development_final_value": false,
+        "genuine_joint_multi_offer_development_full_final_value": false,
         "history_cleared_keys": [
          [
           0,
@@ -104347,6 +106798,8 @@
         "new_offer_causal_for_next_changed": false,
         "new_offer_causal_for_next_changed_triple": false,
         "new_offer_causal_for_next_final_value": false,
+        "new_offer_causal_for_next_full_final_value": false,
+        "new_offer_causal_for_next_losttarget_final_value": false,
         "new_offer_causal_removal_effects": [],
         "next_actual_participants": [
          [
@@ -104407,6 +106860,7 @@
          1,
          2
         ],
+        "counterfactual_reject_not_counted_causal": true,
         "current_changed_material": [
          {
           "field": [
@@ -104427,6 +106881,7 @@
         ],
         "genuine_joint_multi_offer_development": false,
         "genuine_joint_multi_offer_development_final_value": false,
+        "genuine_joint_multi_offer_development_full_final_value": true,
         "history_cleared_keys": [
          [
           0,
@@ -104475,9 +106930,22 @@
         "new_offer_causal_for_next_changed": false,
         "new_offer_causal_for_next_changed_triple": false,
         "new_offer_causal_for_next_final_value": false,
+        "new_offer_causal_for_next_full_final_value": true,
+        "new_offer_causal_for_next_losttarget_final_value": false,
         "new_offer_causal_removal_effects": [
          {
           "final_value_loss_any": false,
+          "full_final_material_differs": true,
+          "full_next_material_final_differences": [
+           {
+            "baseline_final": 2,
+            "field": [
+             2,
+             15
+            ],
+            "subset_final": 0
+           }
+          ],
           "gained_next_changed_material": [],
           "lost_change_triple_any": false,
           "lost_next_changed_material": [],
@@ -104671,6 +107139,7 @@
         "actual_participating_indices": [
          0
         ],
+        "counterfactual_reject_not_counted_causal": true,
         "current_changed_material": [
          {
           "field": [
@@ -104683,6 +107152,7 @@
         ],
         "genuine_joint_multi_offer_development": false,
         "genuine_joint_multi_offer_development_final_value": false,
+        "genuine_joint_multi_offer_development_full_final_value": false,
         "history_cleared_keys": [
          [
           0,
@@ -104723,9 +107193,13 @@
         "new_offer_causal_for_next_changed": false,
         "new_offer_causal_for_next_changed_triple": false,
         "new_offer_causal_for_next_final_value": false,
+        "new_offer_causal_for_next_full_final_value": false,
+        "new_offer_causal_for_next_losttarget_final_value": false,
         "new_offer_causal_removal_effects": [
          {
           "final_value_loss_any": false,
+          "full_final_material_differs": false,
+          "full_next_material_final_differences": [],
           "gained_next_changed_material": [
            {
             "field": [
@@ -104806,9 +107280,11 @@
         "actual_participating_indices": [
          1
         ],
+        "counterfactual_reject_not_counted_causal": true,
         "current_changed_material": [],
         "genuine_joint_multi_offer_development": false,
         "genuine_joint_multi_offer_development_final_value": false,
+        "genuine_joint_multi_offer_development_full_final_value": false,
         "history_cleared_keys": [
          [
           0,
@@ -104841,6 +107317,8 @@
         "new_offer_causal_for_next_changed": false,
         "new_offer_causal_for_next_changed_triple": false,
         "new_offer_causal_for_next_final_value": false,
+        "new_offer_causal_for_next_full_final_value": false,
+        "new_offer_causal_for_next_losttarget_final_value": false,
         "new_offer_causal_removal_effects": [],
         "next_actual_participants": [],
         "next_changed_material": [],
@@ -104870,6 +107348,7 @@
          0,
          1
         ],
+        "counterfactual_reject_not_counted_causal": true,
         "current_changed_material": [
          {
           "field": [
@@ -104882,6 +107361,7 @@
         ],
         "genuine_joint_multi_offer_development": false,
         "genuine_joint_multi_offer_development_final_value": false,
+        "genuine_joint_multi_offer_development_full_final_value": false,
         "history_cleared_keys": [
          [
           0,
@@ -104922,9 +107402,22 @@
         "new_offer_causal_for_next_changed": false,
         "new_offer_causal_for_next_changed_triple": false,
         "new_offer_causal_for_next_final_value": false,
+        "new_offer_causal_for_next_full_final_value": true,
+        "new_offer_causal_for_next_losttarget_final_value": false,
         "new_offer_causal_removal_effects": [
          {
           "final_value_loss_any": false,
+          "full_final_material_differs": true,
+          "full_next_material_final_differences": [
+           {
+            "baseline_final": 0,
+            "field": [
+             0,
+             10
+            ],
+            "subset_final": 2
+           }
+          ],
           "gained_next_changed_material": [],
           "lost_change_triple_any": false,
           "lost_next_changed_material": [],
@@ -105000,9 +107493,11 @@
         "actual_participating_indices": [
          2
         ],
+        "counterfactual_reject_not_counted_causal": true,
         "current_changed_material": [],
         "genuine_joint_multi_offer_development": false,
         "genuine_joint_multi_offer_development_final_value": false,
+        "genuine_joint_multi_offer_development_full_final_value": false,
         "history_cleared_keys": [
          [
           0,
@@ -105035,6 +107530,8 @@
         "new_offer_causal_for_next_changed": false,
         "new_offer_causal_for_next_changed_triple": false,
         "new_offer_causal_for_next_final_value": false,
+        "new_offer_causal_for_next_full_final_value": false,
+        "new_offer_causal_for_next_losttarget_final_value": false,
         "new_offer_causal_removal_effects": [],
         "next_actual_participants": [],
         "next_changed_material": [],
@@ -105064,6 +107561,7 @@
          0,
          2
         ],
+        "counterfactual_reject_not_counted_causal": true,
         "current_changed_material": [
          {
           "field": [
@@ -105076,6 +107574,7 @@
         ],
         "genuine_joint_multi_offer_development": false,
         "genuine_joint_multi_offer_development_final_value": false,
+        "genuine_joint_multi_offer_development_full_final_value": false,
         "history_cleared_keys": [
          [
           0,
@@ -105116,9 +107615,22 @@
         "new_offer_causal_for_next_changed": false,
         "new_offer_causal_for_next_changed_triple": false,
         "new_offer_causal_for_next_final_value": false,
+        "new_offer_causal_for_next_full_final_value": true,
+        "new_offer_causal_for_next_losttarget_final_value": false,
         "new_offer_causal_removal_effects": [
          {
           "final_value_loss_any": false,
+          "full_final_material_differs": true,
+          "full_next_material_final_differences": [
+           {
+            "baseline_final": 0,
+            "field": [
+             0,
+             10
+            ],
+            "subset_final": 2
+           }
+          ],
           "gained_next_changed_material": [],
           "lost_change_triple_any": false,
           "lost_next_changed_material": [],
@@ -105195,9 +107707,11 @@
          1,
          2
         ],
+        "counterfactual_reject_not_counted_causal": true,
         "current_changed_material": [],
         "genuine_joint_multi_offer_development": false,
         "genuine_joint_multi_offer_development_final_value": false,
+        "genuine_joint_multi_offer_development_full_final_value": false,
         "history_cleared_keys": [
          [
           0,
@@ -105230,6 +107744,8 @@
         "new_offer_causal_for_next_changed": false,
         "new_offer_causal_for_next_changed_triple": false,
         "new_offer_causal_for_next_final_value": false,
+        "new_offer_causal_for_next_full_final_value": false,
+        "new_offer_causal_for_next_losttarget_final_value": false,
         "new_offer_causal_removal_effects": [],
         "next_actual_participants": [],
         "next_changed_material": [],
@@ -105263,6 +107779,7 @@
          1,
          2
         ],
+        "counterfactual_reject_not_counted_causal": true,
         "current_changed_material": [
          {
           "field": [
@@ -105275,6 +107792,7 @@
         ],
         "genuine_joint_multi_offer_development": false,
         "genuine_joint_multi_offer_development_final_value": false,
+        "genuine_joint_multi_offer_development_full_final_value": false,
         "history_cleared_keys": [
          [
           0,
@@ -105315,9 +107833,22 @@
         "new_offer_causal_for_next_changed": false,
         "new_offer_causal_for_next_changed_triple": false,
         "new_offer_causal_for_next_final_value": false,
+        "new_offer_causal_for_next_full_final_value": true,
+        "new_offer_causal_for_next_losttarget_final_value": false,
         "new_offer_causal_removal_effects": [
          {
           "final_value_loss_any": false,
+          "full_final_material_differs": true,
+          "full_next_material_final_differences": [
+           {
+            "baseline_final": 0,
+            "field": [
+             0,
+             10
+            ],
+            "subset_final": 2
+           }
+          ],
           "gained_next_changed_material": [],
           "lost_change_triple_any": false,
           "lost_next_changed_material": [],
@@ -105566,6 +108097,7 @@
         "actual_participating_indices": [
          0
         ],
+        "counterfactual_reject_not_counted_causal": true,
         "current_changed_material": [
          {
           "field": [
@@ -105578,6 +108110,7 @@
         ],
         "genuine_joint_multi_offer_development": false,
         "genuine_joint_multi_offer_development_final_value": false,
+        "genuine_joint_multi_offer_development_full_final_value": false,
         "history_cleared_keys": [
          [
           0,
@@ -105710,9 +108243,13 @@
         "new_offer_causal_for_next_changed": false,
         "new_offer_causal_for_next_changed_triple": false,
         "new_offer_causal_for_next_final_value": false,
+        "new_offer_causal_for_next_full_final_value": false,
+        "new_offer_causal_for_next_losttarget_final_value": false,
         "new_offer_causal_removal_effects": [
          {
           "final_value_loss_any": false,
+          "full_final_material_differs": false,
+          "full_next_material_final_differences": [],
           "gained_next_changed_material": [
            {
             "field": [
@@ -105862,6 +108399,7 @@
         "actual_participating_indices": [
          1
         ],
+        "counterfactual_reject_not_counted_causal": true,
         "current_changed_material": [
          {
           "field": [
@@ -105874,6 +108412,7 @@
         ],
         "genuine_joint_multi_offer_development": false,
         "genuine_joint_multi_offer_development_final_value": false,
+        "genuine_joint_multi_offer_development_full_final_value": false,
         "history_cleared_keys": [
          [
           0,
@@ -105998,9 +108537,13 @@
         "new_offer_causal_for_next_changed": false,
         "new_offer_causal_for_next_changed_triple": false,
         "new_offer_causal_for_next_final_value": false,
+        "new_offer_causal_for_next_full_final_value": false,
+        "new_offer_causal_for_next_losttarget_final_value": false,
         "new_offer_causal_removal_effects": [
          {
           "final_value_loss_any": false,
+          "full_final_material_differs": false,
+          "full_next_material_final_differences": [],
           "gained_next_changed_material": [
            {
             "field": [
@@ -106160,6 +108703,7 @@
          0,
          1
         ],
+        "counterfactual_reject_not_counted_causal": true,
         "current_changed_material": [
          {
           "field": [
@@ -106172,6 +108716,7 @@
         ],
         "genuine_joint_multi_offer_development": false,
         "genuine_joint_multi_offer_development_final_value": false,
+        "genuine_joint_multi_offer_development_full_final_value": false,
         "history_cleared_keys": [
          [
           0,
@@ -106312,9 +108857,13 @@
         "new_offer_causal_for_next_changed": false,
         "new_offer_causal_for_next_changed_triple": false,
         "new_offer_causal_for_next_final_value": false,
+        "new_offer_causal_for_next_full_final_value": false,
+        "new_offer_causal_for_next_losttarget_final_value": false,
         "new_offer_causal_removal_effects": [
          {
           "final_value_loss_any": false,
+          "full_final_material_differs": false,
+          "full_next_material_final_differences": [],
           "gained_next_changed_material": [],
           "lost_change_triple_any": false,
           "lost_next_changed_material": [],
@@ -106350,6 +108899,8 @@
          },
          {
           "final_value_loss_any": false,
+          "full_final_material_differs": false,
+          "full_next_material_final_differences": [],
           "gained_next_changed_material": [],
           "lost_change_triple_any": false,
           "lost_next_changed_material": [],
@@ -106485,6 +109036,7 @@
         "actual_participating_indices": [
          2
         ],
+        "counterfactual_reject_not_counted_causal": true,
         "current_changed_material": [
          {
           "field": [
@@ -106497,6 +109049,7 @@
         ],
         "genuine_joint_multi_offer_development": false,
         "genuine_joint_multi_offer_development_final_value": false,
+        "genuine_joint_multi_offer_development_full_final_value": false,
         "history_cleared_keys": [
          [
           0,
@@ -106601,9 +109154,13 @@
         "new_offer_causal_for_next_changed": false,
         "new_offer_causal_for_next_changed_triple": false,
         "new_offer_causal_for_next_final_value": false,
+        "new_offer_causal_for_next_full_final_value": false,
+        "new_offer_causal_for_next_losttarget_final_value": false,
         "new_offer_causal_removal_effects": [
          {
           "final_value_loss_any": false,
+          "full_final_material_differs": false,
+          "full_next_material_final_differences": [],
           "gained_next_changed_material": [
            {
             "field": [
@@ -106767,6 +109324,7 @@
          0,
          2
         ],
+        "counterfactual_reject_not_counted_causal": true,
         "current_changed_material": [
          {
           "field": [
@@ -106787,6 +109345,7 @@
         ],
         "genuine_joint_multi_offer_development": false,
         "genuine_joint_multi_offer_development_final_value": false,
+        "genuine_joint_multi_offer_development_full_final_value": false,
         "history_cleared_keys": [
          [
           0,
@@ -106923,9 +109482,13 @@
         "new_offer_causal_for_next_changed": false,
         "new_offer_causal_for_next_changed_triple": false,
         "new_offer_causal_for_next_final_value": false,
+        "new_offer_causal_for_next_full_final_value": false,
+        "new_offer_causal_for_next_losttarget_final_value": false,
         "new_offer_causal_removal_effects": [
          {
           "final_value_loss_any": false,
+          "full_final_material_differs": false,
+          "full_next_material_final_differences": [],
           "gained_next_changed_material": [
            {
             "field": [
@@ -106970,6 +109533,8 @@
          },
          {
           "final_value_loss_any": false,
+          "full_final_material_differs": false,
+          "full_next_material_final_differences": [],
           "gained_next_changed_material": [
            {
             "field": [
@@ -107115,6 +109680,7 @@
          1,
          2
         ],
+        "counterfactual_reject_not_counted_causal": true,
         "current_changed_material": [
          {
           "field": [
@@ -107135,6 +109701,7 @@
         ],
         "genuine_joint_multi_offer_development": false,
         "genuine_joint_multi_offer_development_final_value": false,
+        "genuine_joint_multi_offer_development_full_final_value": false,
         "history_cleared_keys": [
          [
           0,
@@ -107263,9 +109830,13 @@
         "new_offer_causal_for_next_changed": false,
         "new_offer_causal_for_next_changed_triple": false,
         "new_offer_causal_for_next_final_value": false,
+        "new_offer_causal_for_next_full_final_value": false,
+        "new_offer_causal_for_next_losttarget_final_value": false,
         "new_offer_causal_removal_effects": [
          {
           "final_value_loss_any": false,
+          "full_final_material_differs": false,
+          "full_next_material_final_differences": [],
           "gained_next_changed_material": [
            {
             "field": [
@@ -107310,6 +109881,8 @@
          },
          {
           "final_value_loss_any": false,
+          "full_final_material_differs": false,
+          "full_next_material_final_differences": [],
           "gained_next_changed_material": [
            {
             "field": [
@@ -107465,6 +110038,7 @@
          1,
          2
         ],
+        "counterfactual_reject_not_counted_causal": true,
         "current_changed_material": [
          {
           "field": [
@@ -107485,6 +110059,7 @@
         ],
         "genuine_joint_multi_offer_development": false,
         "genuine_joint_multi_offer_development_final_value": false,
+        "genuine_joint_multi_offer_development_full_final_value": false,
         "history_cleared_keys": [
          [
           0,
@@ -107629,9 +110204,13 @@
         "new_offer_causal_for_next_changed": false,
         "new_offer_causal_for_next_changed_triple": false,
         "new_offer_causal_for_next_final_value": false,
+        "new_offer_causal_for_next_full_final_value": false,
+        "new_offer_causal_for_next_losttarget_final_value": false,
         "new_offer_causal_removal_effects": [
          {
           "final_value_loss_any": false,
+          "full_final_material_differs": false,
+          "full_next_material_final_differences": [],
           "gained_next_changed_material": [],
           "lost_change_triple_any": false,
           "lost_next_changed_material": [],
@@ -107667,6 +110246,8 @@
          },
          {
           "final_value_loss_any": false,
+          "full_final_material_differs": false,
+          "full_next_material_final_differences": [],
           "gained_next_changed_material": [],
           "lost_change_triple_any": false,
           "lost_next_changed_material": [],
@@ -107702,6 +110283,8 @@
          },
          {
           "final_value_loss_any": false,
+          "full_final_material_differs": false,
+          "full_next_material_final_differences": [],
           "gained_next_changed_material": [
            {
             "field": [
@@ -107963,6 +110546,7 @@
         "actual_participating_indices": [
          0
         ],
+        "counterfactual_reject_not_counted_causal": true,
         "current_changed_material": [
          {
           "field": [
@@ -107975,6 +110559,7 @@
         ],
         "genuine_joint_multi_offer_development": false,
         "genuine_joint_multi_offer_development_final_value": false,
+        "genuine_joint_multi_offer_development_full_final_value": false,
         "history_cleared_keys": [
          [
           0,
@@ -108023,9 +110608,13 @@
         "new_offer_causal_for_next_changed": false,
         "new_offer_causal_for_next_changed_triple": false,
         "new_offer_causal_for_next_final_value": false,
+        "new_offer_causal_for_next_full_final_value": false,
+        "new_offer_causal_for_next_losttarget_final_value": false,
         "new_offer_causal_removal_effects": [
          {
           "final_value_loss_any": false,
+          "full_final_material_differs": false,
+          "full_next_material_final_differences": [],
           "gained_next_changed_material": [
            {
             "field": [
@@ -108110,9 +110699,11 @@
         "actual_participating_indices": [
          1
         ],
+        "counterfactual_reject_not_counted_causal": true,
         "current_changed_material": [],
         "genuine_joint_multi_offer_development": false,
         "genuine_joint_multi_offer_development_final_value": false,
+        "genuine_joint_multi_offer_development_full_final_value": false,
         "history_cleared_keys": [
          [
           0,
@@ -108153,9 +110744,30 @@
         "new_offer_causal_for_next_changed": true,
         "new_offer_causal_for_next_changed_triple": true,
         "new_offer_causal_for_next_final_value": true,
+        "new_offer_causal_for_next_full_final_value": true,
+        "new_offer_causal_for_next_losttarget_final_value": true,
         "new_offer_causal_removal_effects": [
          {
           "final_value_loss_any": true,
+          "full_final_material_differs": true,
+          "full_next_material_final_differences": [
+           {
+            "baseline_final": 2,
+            "field": [
+             0,
+             9
+            ],
+            "subset_final": 0
+           },
+           {
+            "baseline_final": 0,
+            "field": [
+             0,
+             15
+            ],
+            "subset_final": 2
+           }
+          ],
           "gained_next_changed_material": [
            {
             "field": [
@@ -108286,6 +110898,7 @@
          0,
          1
         ],
+        "counterfactual_reject_not_counted_causal": true,
         "current_changed_material": [
          {
           "field": [
@@ -108298,6 +110911,7 @@
         ],
         "genuine_joint_multi_offer_development": true,
         "genuine_joint_multi_offer_development_final_value": true,
+        "genuine_joint_multi_offer_development_full_final_value": true,
         "history_cleared_keys": [
          [
           0,
@@ -108346,9 +110960,22 @@
         "new_offer_causal_for_next_changed": true,
         "new_offer_causal_for_next_changed_triple": true,
         "new_offer_causal_for_next_final_value": true,
+        "new_offer_causal_for_next_full_final_value": true,
+        "new_offer_causal_for_next_losttarget_final_value": true,
         "new_offer_causal_removal_effects": [
          {
           "final_value_loss_any": false,
+          "full_final_material_differs": true,
+          "full_next_material_final_differences": [
+           {
+            "baseline_final": 2,
+            "field": [
+             0,
+             15
+            ],
+            "subset_final": 0
+           }
+          ],
           "gained_next_changed_material": [],
           "lost_change_triple_any": false,
           "lost_next_changed_material": [],
@@ -108384,6 +111011,17 @@
          },
          {
           "final_value_loss_any": true,
+          "full_final_material_differs": true,
+          "full_next_material_final_differences": [
+           {
+            "baseline_final": 2,
+            "field": [
+             0,
+             9
+            ],
+            "subset_final": 0
+           }
+          ],
           "gained_next_changed_material": [],
           "lost_change_triple_any": true,
           "lost_next_changed_material": [
@@ -108491,9 +111129,11 @@
         "actual_participating_indices": [
          2
         ],
+        "counterfactual_reject_not_counted_causal": true,
         "current_changed_material": [],
         "genuine_joint_multi_offer_development": false,
         "genuine_joint_multi_offer_development_final_value": false,
+        "genuine_joint_multi_offer_development_full_final_value": false,
         "history_cleared_keys": [
          [
           0,
@@ -108530,6 +111170,8 @@
         "new_offer_causal_for_next_changed": false,
         "new_offer_causal_for_next_changed_triple": false,
         "new_offer_causal_for_next_final_value": false,
+        "new_offer_causal_for_next_full_final_value": false,
+        "new_offer_causal_for_next_losttarget_final_value": false,
         "new_offer_causal_removal_effects": [],
         "next_actual_participants": [
          [
@@ -108590,6 +111232,7 @@
          0,
          2
         ],
+        "counterfactual_reject_not_counted_causal": true,
         "current_changed_material": [
          {
           "field": [
@@ -108602,6 +111245,7 @@
         ],
         "genuine_joint_multi_offer_development": false,
         "genuine_joint_multi_offer_development_final_value": false,
+        "genuine_joint_multi_offer_development_full_final_value": false,
         "history_cleared_keys": [
          [
           0,
@@ -108650,9 +111294,13 @@
         "new_offer_causal_for_next_changed": false,
         "new_offer_causal_for_next_changed_triple": false,
         "new_offer_causal_for_next_final_value": false,
+        "new_offer_causal_for_next_full_final_value": false,
+        "new_offer_causal_for_next_losttarget_final_value": false,
         "new_offer_causal_removal_effects": [
          {
           "final_value_loss_any": false,
+          "full_final_material_differs": false,
+          "full_next_material_final_differences": [],
           "gained_next_changed_material": [
            {
             "field": [
@@ -108741,9 +111389,11 @@
          1,
          2
         ],
+        "counterfactual_reject_not_counted_causal": true,
         "current_changed_material": [],
         "genuine_joint_multi_offer_development": true,
         "genuine_joint_multi_offer_development_final_value": true,
+        "genuine_joint_multi_offer_development_full_final_value": true,
         "history_cleared_keys": [
          [
           0,
@@ -108792,9 +111442,30 @@
         "new_offer_causal_for_next_changed": true,
         "new_offer_causal_for_next_changed_triple": true,
         "new_offer_causal_for_next_final_value": true,
+        "new_offer_causal_for_next_full_final_value": true,
+        "new_offer_causal_for_next_losttarget_final_value": true,
         "new_offer_causal_removal_effects": [
          {
           "final_value_loss_any": true,
+          "full_final_material_differs": true,
+          "full_next_material_final_differences": [
+           {
+            "baseline_final": 2,
+            "field": [
+             0,
+             9
+            ],
+            "subset_final": 0
+           },
+           {
+            "baseline_final": 0,
+            "field": [
+             0,
+             15
+            ],
+            "subset_final": 2
+           }
+          ],
           "gained_next_changed_material": [
            {
             "field": [
@@ -108915,6 +111586,7 @@
          1,
          2
         ],
+        "counterfactual_reject_not_counted_causal": true,
         "current_changed_material": [
          {
           "field": [
@@ -108927,6 +111599,7 @@
         ],
         "genuine_joint_multi_offer_development": true,
         "genuine_joint_multi_offer_development_final_value": true,
+        "genuine_joint_multi_offer_development_full_final_value": true,
         "history_cleared_keys": [
          [
           0,
@@ -108975,9 +111648,22 @@
         "new_offer_causal_for_next_changed": true,
         "new_offer_causal_for_next_changed_triple": true,
         "new_offer_causal_for_next_final_value": true,
+        "new_offer_causal_for_next_full_final_value": true,
+        "new_offer_causal_for_next_losttarget_final_value": true,
         "new_offer_causal_removal_effects": [
          {
           "final_value_loss_any": false,
+          "full_final_material_differs": true,
+          "full_next_material_final_differences": [
+           {
+            "baseline_final": 2,
+            "field": [
+             0,
+             15
+            ],
+            "subset_final": 0
+           }
+          ],
           "gained_next_changed_material": [],
           "lost_change_triple_any": false,
           "lost_next_changed_material": [],
@@ -109013,6 +111699,17 @@
          },
          {
           "final_value_loss_any": true,
+          "full_final_material_differs": true,
+          "full_next_material_final_differences": [
+           {
+            "baseline_final": 2,
+            "field": [
+             0,
+             9
+            ],
+            "subset_final": 0
+           }
+          ],
           "gained_next_changed_material": [],
           "lost_change_triple_any": true,
           "lost_next_changed_material": [
@@ -109124,9 +111821,11 @@
         "actual_participating_indices": [
          3
         ],
+        "counterfactual_reject_not_counted_causal": true,
         "current_changed_material": [],
         "genuine_joint_multi_offer_development": false,
         "genuine_joint_multi_offer_development_final_value": false,
+        "genuine_joint_multi_offer_development_full_final_value": false,
         "history_cleared_keys": [
          [
           0,
@@ -109163,6 +111862,8 @@
         "new_offer_causal_for_next_changed": false,
         "new_offer_causal_for_next_changed_triple": false,
         "new_offer_causal_for_next_final_value": false,
+        "new_offer_causal_for_next_full_final_value": false,
+        "new_offer_causal_for_next_losttarget_final_value": false,
         "new_offer_causal_removal_effects": [],
         "next_actual_participants": [
          [
@@ -109223,6 +111924,7 @@
          0,
          3
         ],
+        "counterfactual_reject_not_counted_causal": true,
         "current_changed_material": [
          {
           "field": [
@@ -109235,6 +111937,7 @@
         ],
         "genuine_joint_multi_offer_development": false,
         "genuine_joint_multi_offer_development_final_value": false,
+        "genuine_joint_multi_offer_development_full_final_value": false,
         "history_cleared_keys": [
          [
           0,
@@ -109283,9 +111986,13 @@
         "new_offer_causal_for_next_changed": false,
         "new_offer_causal_for_next_changed_triple": false,
         "new_offer_causal_for_next_final_value": false,
+        "new_offer_causal_for_next_full_final_value": false,
+        "new_offer_causal_for_next_losttarget_final_value": false,
         "new_offer_causal_removal_effects": [
          {
           "final_value_loss_any": false,
+          "full_final_material_differs": false,
+          "full_next_material_final_differences": [],
           "gained_next_changed_material": [
            {
             "field": [
@@ -109374,9 +112081,11 @@
          1,
          3
         ],
+        "counterfactual_reject_not_counted_causal": true,
         "current_changed_material": [],
         "genuine_joint_multi_offer_development": true,
         "genuine_joint_multi_offer_development_final_value": true,
+        "genuine_joint_multi_offer_development_full_final_value": true,
         "history_cleared_keys": [
          [
           0,
@@ -109425,9 +112134,30 @@
         "new_offer_causal_for_next_changed": true,
         "new_offer_causal_for_next_changed_triple": true,
         "new_offer_causal_for_next_final_value": true,
+        "new_offer_causal_for_next_full_final_value": true,
+        "new_offer_causal_for_next_losttarget_final_value": true,
         "new_offer_causal_removal_effects": [
          {
           "final_value_loss_any": true,
+          "full_final_material_differs": true,
+          "full_next_material_final_differences": [
+           {
+            "baseline_final": 2,
+            "field": [
+             0,
+             9
+            ],
+            "subset_final": 0
+           },
+           {
+            "baseline_final": 0,
+            "field": [
+             0,
+             15
+            ],
+            "subset_final": 2
+           }
+          ],
           "gained_next_changed_material": [
            {
             "field": [
@@ -109548,6 +112278,7 @@
          1,
          3
         ],
+        "counterfactual_reject_not_counted_causal": true,
         "current_changed_material": [
          {
           "field": [
@@ -109560,6 +112291,7 @@
         ],
         "genuine_joint_multi_offer_development": true,
         "genuine_joint_multi_offer_development_final_value": true,
+        "genuine_joint_multi_offer_development_full_final_value": true,
         "history_cleared_keys": [
          [
           0,
@@ -109608,9 +112340,22 @@
         "new_offer_causal_for_next_changed": true,
         "new_offer_causal_for_next_changed_triple": true,
         "new_offer_causal_for_next_final_value": true,
+        "new_offer_causal_for_next_full_final_value": true,
+        "new_offer_causal_for_next_losttarget_final_value": true,
         "new_offer_causal_removal_effects": [
          {
           "final_value_loss_any": false,
+          "full_final_material_differs": true,
+          "full_next_material_final_differences": [
+           {
+            "baseline_final": 2,
+            "field": [
+             0,
+             15
+            ],
+            "subset_final": 0
+           }
+          ],
           "gained_next_changed_material": [],
           "lost_change_triple_any": false,
           "lost_next_changed_material": [],
@@ -109646,6 +112391,17 @@
          },
          {
           "final_value_loss_any": true,
+          "full_final_material_differs": true,
+          "full_next_material_final_differences": [
+           {
+            "baseline_final": 2,
+            "field": [
+             0,
+             9
+            ],
+            "subset_final": 0
+           }
+          ],
           "gained_next_changed_material": [],
           "lost_change_triple_any": true,
           "lost_next_changed_material": [
@@ -109758,9 +112514,11 @@
          2,
          3
         ],
+        "counterfactual_reject_not_counted_causal": true,
         "current_changed_material": [],
         "genuine_joint_multi_offer_development": false,
         "genuine_joint_multi_offer_development_final_value": false,
+        "genuine_joint_multi_offer_development_full_final_value": false,
         "history_cleared_keys": [
          [
           0,
@@ -109797,6 +112555,8 @@
         "new_offer_causal_for_next_changed": false,
         "new_offer_causal_for_next_changed_triple": false,
         "new_offer_causal_for_next_final_value": false,
+        "new_offer_causal_for_next_full_final_value": false,
+        "new_offer_causal_for_next_losttarget_final_value": false,
         "new_offer_causal_removal_effects": [],
         "next_actual_participants": [
          [
@@ -109861,6 +112621,7 @@
          2,
          3
         ],
+        "counterfactual_reject_not_counted_causal": true,
         "current_changed_material": [
          {
           "field": [
@@ -109873,6 +112634,7 @@
         ],
         "genuine_joint_multi_offer_development": false,
         "genuine_joint_multi_offer_development_final_value": false,
+        "genuine_joint_multi_offer_development_full_final_value": false,
         "history_cleared_keys": [
          [
           0,
@@ -109921,9 +112683,13 @@
         "new_offer_causal_for_next_changed": false,
         "new_offer_causal_for_next_changed_triple": false,
         "new_offer_causal_for_next_final_value": false,
+        "new_offer_causal_for_next_full_final_value": false,
+        "new_offer_causal_for_next_losttarget_final_value": false,
         "new_offer_causal_removal_effects": [
          {
           "final_value_loss_any": false,
+          "full_final_material_differs": false,
+          "full_next_material_final_differences": [],
           "gained_next_changed_material": [
            {
             "field": [
@@ -110016,9 +112782,11 @@
          2,
          3
         ],
+        "counterfactual_reject_not_counted_causal": true,
         "current_changed_material": [],
         "genuine_joint_multi_offer_development": true,
         "genuine_joint_multi_offer_development_final_value": true,
+        "genuine_joint_multi_offer_development_full_final_value": true,
         "history_cleared_keys": [
          [
           0,
@@ -110067,9 +112835,30 @@
         "new_offer_causal_for_next_changed": true,
         "new_offer_causal_for_next_changed_triple": true,
         "new_offer_causal_for_next_final_value": true,
+        "new_offer_causal_for_next_full_final_value": true,
+        "new_offer_causal_for_next_losttarget_final_value": true,
         "new_offer_causal_removal_effects": [
          {
           "final_value_loss_any": true,
+          "full_final_material_differs": true,
+          "full_next_material_final_differences": [
+           {
+            "baseline_final": 2,
+            "field": [
+             0,
+             9
+            ],
+            "subset_final": 0
+           },
+           {
+            "baseline_final": 0,
+            "field": [
+             0,
+             15
+            ],
+            "subset_final": 2
+           }
+          ],
           "gained_next_changed_material": [
            {
             "field": [
@@ -110194,6 +112983,7 @@
          2,
          3
         ],
+        "counterfactual_reject_not_counted_causal": true,
         "current_changed_material": [
          {
           "field": [
@@ -110206,6 +112996,7 @@
         ],
         "genuine_joint_multi_offer_development": true,
         "genuine_joint_multi_offer_development_final_value": true,
+        "genuine_joint_multi_offer_development_full_final_value": true,
         "history_cleared_keys": [
          [
           0,
@@ -110254,9 +113045,22 @@
         "new_offer_causal_for_next_changed": true,
         "new_offer_causal_for_next_changed_triple": true,
         "new_offer_causal_for_next_final_value": true,
+        "new_offer_causal_for_next_full_final_value": true,
+        "new_offer_causal_for_next_losttarget_final_value": true,
         "new_offer_causal_removal_effects": [
          {
           "final_value_loss_any": false,
+          "full_final_material_differs": true,
+          "full_next_material_final_differences": [
+           {
+            "baseline_final": 2,
+            "field": [
+             0,
+             15
+            ],
+            "subset_final": 0
+           }
+          ],
           "gained_next_changed_material": [],
           "lost_change_triple_any": false,
           "lost_next_changed_material": [],
@@ -110292,6 +113096,17 @@
          },
          {
           "final_value_loss_any": true,
+          "full_final_material_differs": true,
+          "full_next_material_final_differences": [
+           {
+            "baseline_final": 2,
+            "field": [
+             0,
+             9
+            ],
+            "subset_final": 0
+           }
+          ],
           "gained_next_changed_material": [],
           "lost_change_triple_any": true,
           "lost_next_changed_material": [
@@ -110473,6 +113288,7 @@
         "actual_participating_indices": [
          0
         ],
+        "counterfactual_reject_not_counted_causal": true,
         "current_changed_material": [
          {
           "field": [
@@ -110485,6 +113301,7 @@
         ],
         "genuine_joint_multi_offer_development": false,
         "genuine_joint_multi_offer_development_final_value": false,
+        "genuine_joint_multi_offer_development_full_final_value": false,
         "history_cleared_keys": [
          [
           0,
@@ -110505,9 +113322,13 @@
         "new_offer_causal_for_next_changed": true,
         "new_offer_causal_for_next_changed_triple": true,
         "new_offer_causal_for_next_final_value": false,
+        "new_offer_causal_for_next_full_final_value": false,
+        "new_offer_causal_for_next_losttarget_final_value": false,
         "new_offer_causal_removal_effects": [
          {
           "final_value_loss_any": false,
+          "full_final_material_differs": false,
+          "full_next_material_final_differences": [],
           "gained_next_changed_material": [],
           "lost_change_triple_any": true,
           "lost_next_changed_material": [
@@ -110617,9 +113438,11 @@
         "actual_participating_indices": [
          1
         ],
+        "counterfactual_reject_not_counted_causal": true,
         "current_changed_material": [],
         "genuine_joint_multi_offer_development": false,
         "genuine_joint_multi_offer_development_final_value": false,
+        "genuine_joint_multi_offer_development_full_final_value": false,
         "history_cleared_keys": [
          [
           0,
@@ -110644,9 +113467,13 @@
         "new_offer_causal_for_next_changed": false,
         "new_offer_causal_for_next_changed_triple": false,
         "new_offer_causal_for_next_final_value": false,
+        "new_offer_causal_for_next_full_final_value": false,
+        "new_offer_causal_for_next_losttarget_final_value": false,
         "new_offer_causal_removal_effects": [
          {
           "final_value_loss_any": false,
+          "full_final_material_differs": false,
+          "full_next_material_final_differences": [],
           "gained_next_changed_material": [],
           "lost_change_triple_any": false,
           "lost_next_changed_material": [],
@@ -110710,6 +113537,7 @@
          0,
          1
         ],
+        "counterfactual_reject_not_counted_causal": true,
         "current_changed_material": [
          {
           "field": [
@@ -110722,6 +113550,7 @@
         ],
         "genuine_joint_multi_offer_development": true,
         "genuine_joint_multi_offer_development_final_value": false,
+        "genuine_joint_multi_offer_development_full_final_value": false,
         "history_cleared_keys": [
          [
           0,
@@ -110746,9 +113575,13 @@
         "new_offer_causal_for_next_changed": true,
         "new_offer_causal_for_next_changed_triple": true,
         "new_offer_causal_for_next_final_value": false,
+        "new_offer_causal_for_next_full_final_value": false,
+        "new_offer_causal_for_next_losttarget_final_value": false,
         "new_offer_causal_removal_effects": [
          {
           "final_value_loss_any": false,
+          "full_final_material_differs": false,
+          "full_next_material_final_differences": [],
           "gained_next_changed_material": [],
           "lost_change_triple_any": true,
           "lost_next_changed_material": [
@@ -110803,6 +113636,8 @@
          },
          {
           "final_value_loss_any": false,
+          "full_final_material_differs": false,
+          "full_next_material_final_differences": [],
           "gained_next_changed_material": [],
           "lost_change_triple_any": false,
           "lost_next_changed_material": [],
@@ -110891,9 +113726,11 @@
     ],
     "totals": {
      "genuine_joint_final_value_subsets": 7,
+     "genuine_joint_full_final_value_subsets": 9,
      "genuine_joint_multi_offer_development_subsets": 8,
      "genuine_joint_outside_com3_cycle_subsets": 0,
      "genuine_joint_outside_com3_final_value_subsets": 0,
+     "genuine_joint_outside_com3_full_final_subsets": 2,
      "multi_offer_subsets": 24,
      "new_offer_causal_next_changed_subsets": 10,
      "old_available_after_subsets": 32,
@@ -110901,6 +113738,7 @@
      "positive_rows_total": 8,
      "positive_rows_with_singleton_witness": 8,
      "removals_final_value_effect_differs": 8,
+     "removals_full_final_material_differs": 19,
      "removals_lost_change_triple": 10,
      "removals_next_commit": 40,
      "removals_total": 40,
@@ -111576,29 +114414,93 @@
     },
     "frequency_disclaimer": "324 enumeration is uniform combinatorial coverage of V/table-word cases, not natural empirical frequency; raw table trigger is inherited AUD873 witness.",
     "global_noncompression_theorem": {
-     "m_examples_abstract": [
-      {
-       "m": 1,
-       "minimal_offers_reproducing_all_result2": 2,
-       "offers": 2,
-       "subset_count": 3
-      },
-      {
-       "m": 2,
-       "minimal_offers_reproducing_all_result2": 4,
-       "offers": 4,
-       "subset_count": 15
-      },
-      {
-       "m": 3,
-       "minimal_offers_reproducing_all_result2": 6,
-       "offers": 6,
-       "subset_count": 63
-      }
-     ],
+     "conditional_upper_bound": "2m for m independent material target projections with fixed tables/no blocking",
      "not_scalar_frequency_claim": true,
-     "scope": "abstract disjoint targets with independent fixed table outputs; not native reachability and no blocking/control/history/Q interaction; demonstrates no global constant bound and need to study joint target/history/control/resource structure",
-     "statement": "Per-target <=2 bound does NOT imply a global <=2 offer bound or relation compression. For m disjoint material targets, each with two offers writing values 0 and 1 and fixed pre-rel table producing result 2 (not in V={0,1}), reproducing all m output values 2 requires both offers for every target, i.e. 2m offers. Any subset omitting one target's offer yields that target output 0 or 1, not 2. Proof is per-target necessity plus disjoint independence/no blocking."
+     "scope": "abstract disjoint targets with independent fixed tables/default0, no native reachability/Q/credit/history/blocking; no larger disjoint enumeration planned; needs cross-target coupled synthesis using history/input/control/resources",
+     "statement": "Under independence, fixed tables and no blocking, m material target projections have conditional upper bound 2m (choose <=2 offers per target by MCB-1 and union); tight by m disjoint targets each requiring pair offers {0,1} with table result2 (not in V). Per-target <=2 does NOT imply a global constant <=2 or relation compression. Without independence, union can alter another target's value set/blocking/history; no whole-machine bound follows.",
+     "tight_disjoint_construction": {
+      "description": "m disjoint targets, each two offers values0/1, both needed for table result2; absent target default0; singleton gives0/1",
+      "empty_target_default0_assumed": true,
+      "executable_enumeration_m_1_to_8": [
+       {
+        "m": 1,
+        "minimal_offers_reproducing_all_result2": 2,
+        "nonempty_subsets": 3,
+        "offers": 2,
+        "successful_subsets_all_outputs2": 1
+       },
+       {
+        "m": 2,
+        "minimal_offers_reproducing_all_result2": 4,
+        "nonempty_subsets": 15,
+        "offers": 4,
+        "successful_subsets_all_outputs2": 1
+       },
+       {
+        "m": 3,
+        "minimal_offers_reproducing_all_result2": 6,
+        "nonempty_subsets": 63,
+        "offers": 6,
+        "successful_subsets_all_outputs2": 1
+       },
+       {
+        "m": 4,
+        "minimal_offers_reproducing_all_result2": 8,
+        "nonempty_subsets": 255,
+        "offers": 8,
+        "successful_subsets_all_outputs2": 1
+       },
+       {
+        "m": 5,
+        "minimal_offers_reproducing_all_result2": 10,
+        "nonempty_subsets": 1023,
+        "offers": 10,
+        "successful_subsets_all_outputs2": 1
+       },
+       {
+        "m": 6,
+        "minimal_offers_reproducing_all_result2": 12,
+        "nonempty_subsets": 4095,
+        "offers": 12,
+        "successful_subsets_all_outputs2": 1
+       },
+       {
+        "m": 7,
+        "minimal_offers_reproducing_all_result2": 14,
+        "nonempty_subsets": 16383,
+        "offers": 14,
+        "successful_subsets_all_outputs2": 1
+       },
+       {
+        "m": 8,
+        "minimal_offers_reproducing_all_result2": 16,
+        "nonempty_subsets": 65535,
+        "offers": 16,
+        "successful_subsets_all_outputs2": 1
+       }
+      ],
+      "minimal_2m_sequence": [
+       2,
+       4,
+       6,
+       8,
+       10,
+       12,
+       14,
+       16
+      ],
+      "successful_subsets_each_m": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "total_nonempty_masks_m1_to_8": 87372
+     }
     },
     "name": "MCB-1 frozen-composition structural per-target bound",
     "numeric_enumeration": {

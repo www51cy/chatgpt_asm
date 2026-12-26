@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-26 A · Q-GAP13-5 AUD-901—906 全状态值度量、可执行2m界与CTS-1耦合综合（零转移）。** [裁决](decisions/A_UH2_AUD901_906_FULL_STATE_METRIC_GLOBAL_BOUND_COUPLED_SYNTHESIS.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/MCB1_GLOBAL_COMPOSITION_AUDIT.md) · [产品使能v47](science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json) · [MAP v0.6草稿](PROJECT_MAP.md)。接受901-906；GJD加full next material final diff：40 removals全next COMMIT/lost-triple10/losttarget final8/fullfinal19；full-final outside COM3 genuine2(BASE2 mask5/7 child15 final2→0无losttriple)、losttriple outside0；reject不causal；containment8/8。MCB可执行m1..8=87372mask全1成功/min2m 2..16/empty target0；条件上界2m仅独立no-blocking，无独立时union耦合无whole-machine界。CTS-1耦合综合7实际records(fixed8/continuous/Ming/BASE2/CONS1/COM3 step1-2)，channel word5/control6/history7/resource7/table1/token4；全状态vs lost-triple/token成本参数/phase边界；per-target不适用independent2m。零转移；无原生/新预算/冻结改/MAP不例行修订；GAP13/U10/Φ OPEN，9b/10未通过。
+
+
 **2026-12-26 A · Q-GAP13-5 AUD-895—900 MCB计数修正与全局2m非压缩定理（零转移）。** [裁决](decisions/A_UH2_AUD895_900_MCB_COUNTS_NONCOMPRESSION.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/MCB1_STRUCTURAL_BOUND_AUDIT.md) · [产品使能v46](science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json) · [MAP v0.6草稿](PROJECT_MAP.md)。接受895-900；GJD containment mask条件修正；40 removals全next COMMIT，10 lost change triple/8 final value differ，2处change-only(COM3 step2移除WRITE final仍0)；genuine change-triple8/final-value7 outside0。MCB per-V triple81/0 pairs54/27 each，总243/81/0；顶层检查只检>0键且明示key3=0；324组合枚举非自然频率；raw min2继承。新增全局非压缩定理：m disjoint targets各0/1 offers表结果2→全输出需2m offers(m=1/2/3→2/4/6)，per-target≤2不推出全局≤2/关系压缩；抽象非native。下一步joint target/history/control/resource结构非又一标量枚举。零转移；无原生/新预算/冻结改/MAP不例行修订；GAP13/U10/Φ OPEN，9b/10未通过。
 
 

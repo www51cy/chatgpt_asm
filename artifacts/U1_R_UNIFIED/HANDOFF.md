@@ -961,3 +961,7 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-26 A · Q-GAP13-5 AUD-895—900 MCB非压缩定理（零转移）
 
 [裁决](../../decisions/A_UH2_AUD895_900_MCB_COUNTS_NONCOMPRESSION.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/MCB1_STRUCTURAL_BOUND_AUDIT.md)、[产品使能v46](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受895-900；change-triple vs final-value区分(10/8)；MCB per-V计数/positive-key检查；global 2m非压缩(m1/2/3=2/4/6)；不全局≤2；无原生/新预算/冻结改/MAP不例行修订；GAP13/U10/Φ OPEN，9b/10未通过。
+
+## 2026-12-26 A · Q-GAP13-5 AUD-901—906 CTS-1耦合综合（零转移）
+
+[裁决](../../decisions/A_UH2_AUD901_906_FULL_STATE_METRIC_GLOBAL_BOUND_COUPLED_SYNTHESIS.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/MCB1_GLOBAL_COMPOSITION_AUDIT.md)、[产品使能v47](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受901-906；full-final vs losttriple19/10/8；MCB m1..8 87372 mask/2m界条件；CTS1 7records/channel5/6/7/7/1/4；无native/新预算/冻结改/MAP不例行修订；GAP13/U10/Φ OPEN，9b/10未通过。

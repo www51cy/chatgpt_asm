@@ -933,3 +933,7 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-26 A · Q-GAP13-5 AUD-853—858 CONS-1消费/足迹（零转移）
 
 [裁决](../../decisions/A_UH2_AUD853_858_PRODUCT_CONSUMPTION_FOOTPRINT_OBSTRUCTION.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/BASE2_FEEDBACK_AUDIT.md)、[产品使能v39](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受853-858；CI scope补齐；BASE2剩余delta无stage2 reader；CONS1实际消费：new field10=0 inside old Eff→step1 delta10/support old仅10/clear10参与，无changed；移除new丢next旧参与者/delta；BASE2 child15 not in old Eff足迹阻碍；非native/内源/loop；无原生/新预算/冻结改/MAP不例行修订；GAP13/U10/Φ OPEN，9b/10未通过。
+
+## 2026-12-26 A · Q-GAP13-5 AUD-859—864 latent history/JPF-1（零转移）
+
+[裁决](../../decisions/A_UH2_AUD859_864_LATENT_HISTORY_CONTROL_AND_JOINT_CLASSIFICATION.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/CONS1_PRODUCT_CONSUMPTION_AUDIT.md)、[产品使能v40](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受859-864；冻结_latent_history controls不retain，D861 residual为反事实；JPF-1 whole-network分类joint fixed8/continuous/Ming/BASE2 true，CONS1/ASCII same-value only；further需改target/word/control/fresh；无fmap footprint保证；无原生/新预算/冻结改/MAP不例行修订；GAP13/U10/Φ OPEN，9b/10未通过。

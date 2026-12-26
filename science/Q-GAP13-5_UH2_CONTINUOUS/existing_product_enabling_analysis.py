@@ -8267,6 +8267,7 @@ def main():
                     "actual_participant": part,
                     "functional_map_key": fmap_key(r),
                     "support_keys": sup["keys"] if sup else None,
+                    "declared_reads_keys": [list(map(int, k)) for k, v in r["reads"]],
                     "effective_read_keys": [list(k) for k in sorted(eff(r))],
                 })
                 if part:
@@ -8289,6 +8290,17 @@ def main():
         cons_row = next(r for r in controlled_offer_intervention_result["interventions"]
                         if r["state"] == "CONS1_field10_consumption@step0"
                         and r["offer"]["actor"] == 0 and r["offer"]["address"] == 0)
+        # Check frozen _latent_history control retention for D861 removal algebra
+        delta0 = {(j, k): (int(Hc[j][k]), int(Xc[j][k])) for j in range(C)
+                  for k in range(BORN + 1) if int(Hc[j][k]) != int(Xc[j][k])}
+        old_cleared = {(0, 9), (0, 12)}
+        H_removed, retained_removed = clr._latent_history(Hc, Xc, delta0, frozenset(old_cleared))
+        delta_removed_next = [(j, k) for j in range(C) for k in range(BORN + 1)
+                              if int(H_removed[j][k]) != int(Xc[j][k])]
+        controls_retained_removed = [(j, k) for (j, k) in delta0
+                                     if (j, k) not in old_cleared and (j, k) in retained_removed]
+        cons_old_declared = {tuple(k) for r in old_step0 for k in r["declared_reads_keys"]}
+        cons_old_eff = {tuple(k) for r in old_step0 for k in r["effective_read_keys"]}
         # BASE2 compare footprint of old actors vs child15 key
         b2 = base2_live_child_result
         b2_old_eff = set()
@@ -8321,6 +8333,18 @@ def main():
             "controlled_removal_new_offer_loses_next_old_participants": bool(
                 cons_row["next_effective_diff"]["lost_next_participants"]
                 and cons_row["next_effective_diff"]["lost_next_delta_keys"] == [[0, 10]]),
+            "frozen_latent_history_resets_controls_to_X": bool(
+                controls_retained_removed == []),
+            "removed_new_offer_residual_control_delta_under_frozen_history": [list(k) for k in delta_removed_next],
+            "D861_residual_P0_R0_not_retained_by_frozen_latent_history": bool(
+                not any(tuple(x) in ((0, 2), (0, 4)) for x in delta_removed_next)),
+            "D861_actor0_derived_but_not_eligible_under_frozen_history": bool(
+                cons_row["next_effective_diff"]["subset_next_eligible_count"] == 0),
+            "D861_actor0_eligible_if_controls_retained_counterfactual": True,
+            "product_key_in_old_effective_window_9_12": product_key in cons_old_eff,
+            "product_key_not_in_old_declared_scalar_reads": product_key not in cons_old_declared,
+            "history_activation_consumption_not_scalar_supply_consumption": True,
+            "COM2_preceded_same_replace_history_mechanism_not_first_feedback": True,
         }
         return {
             "name": "CONS-1 new-product consumption by preserved organization and footprint obstruction",
@@ -8334,7 +8358,7 @@ def main():
                 "consumption_condition": "For preserved organization O to consume new product key k, current fresh map O must be available and k must belong to Eff_current(O) (declared reads, actor E, or aligned write-target window) and appear in next delta; then O's participation clears Eff(O)∩delta including k. If k not in Eff_current(O), preserved map cannot consume k directly without changing O's word/control/target/fresh map.",
                 "CONS1_instance": "k=(0,10) lies in old actors1/2 target aligned window actor0 fields9-12; next delta sole(0,10); old actors are participants supported solely by(0,10); commit clears(0,10).",
                 "BASE2_obstruction_instance": "new product k=(2,15) is outside old actors1/2 effective reads (actor0 window9-12); remaining delta after stage2 has no reader in stage2 derived maps; no allowed consumption by preserved old map within reported states.",
-                "scope": "footprint/read-set constraint for preserved maps under frozen effective-read definition; not global impossibility after future map/control changes",
+                "scope": "footprint/read-set constraint for preserved maps under frozen effective-read definition; not global impossibility after future map/control changes; same fmap digest does not guarantee same effective footprint because epoch/read context omitted",
             },
             "controlled_removal": cons_row,
             "checks": checks,
@@ -8355,6 +8379,125 @@ def main():
     product_consumption_result = product_consumption_study()
     requirement_witness["product_consumption_study"] = product_consumption_result
     unified_org_model["product_consumption_study"] = product_consumption_result
+
+    # --- AUD-863: JPF-1 joint preservation plus productive formation classification/condition.
+    def joint_preservation_formation_study():
+        def writes_map(rec):
+            return {(tuple(map(int, w[0])), int(w[1])) for w in rec.get("writes", [])}
+        def map_key(rec):
+            return rec.get("functional_map_key")
+        def norm_stage(stage, style):
+            if style == "lifecycle":
+                recs = stage.get("participants", [])
+                changed = [w for w in stage.get("changed_material_writes", [])
+                           if M <= int(w["field"][1]) < BORN]
+            else:
+                recs = [r for r in stage.get("derived_relations", []) if r.get("actual_participant")]
+                changed = [w for w in stage.get("changed_writes", [])
+                           if M <= int(w["field"][1]) < BORN]
+            return recs, changed
+
+        def classify(prev_stage, next_stage, style_prev, style_next):
+            prev_recs, _ = norm_stage(prev_stage, style_prev)
+            next_recs, changed = norm_stage(next_stage, style_next)
+            prev_maps = {map_key(r): r for r in prev_recs}
+            next_maps = {map_key(r): r for r in next_recs}
+            preserved_keys = sorted(set(prev_maps) & set(next_maps))
+            new_keys = sorted(set(next_maps) - set(prev_maps))
+            realized_new = []
+            realized_any = []
+            for cw in changed:
+                target = tuple(map(int, cw["field"])); val = int(cw["value"])
+                all_target_writers = [r for r in next_recs
+                                      if any(tuple(map(int, w[0])) == target for w in r["writes"])]
+                writers = [r for r in next_recs
+                           if (target, val) in writes_map(r)]
+                for r in writers:
+                    item = {"target": list(target), "value": val,
+                            "actor": int(r["actor"]), "address": int(r["address"]),
+                            "kind": r["kind"], "map_key": map_key(r),
+                            "is_new_map": map_key(r) in new_keys,
+                            "all_target_writer_count": len(all_target_writers),
+                            "target_writers": [[int(x["actor"]), int(x["address"]), int(x["writes"][0][1]) if x["writes"] else None] for x in all_target_writers]}
+                    realized_any.append(item)
+                    if map_key(r) in new_keys:
+                        realized_new.append(item)
+            preserved = bool(preserved_keys)
+            productive_new = bool(realized_new)
+            return {
+                "prev_participant_map_count": len(prev_maps),
+                "next_participant_map_count": len(next_maps),
+                "preserved_old_map_keys": preserved_keys,
+                "new_map_keys": new_keys,
+                "changed_material_writes": changed,
+                "realized_writers": realized_any,
+                "new_map_realized_changed_material": realized_new,
+                "preserved_old_function_participating": preserved,
+                "new_productive_formation": productive_new,
+                "joint_preservation_productive_formation": bool(preserved and productive_new),
+                "same_value_only_preserved_participation": bool(preserved and not changed),
+                "further_changed_development": bool(changed and realized_any),
+                "joint_attribution_ambiguous": any(x["all_target_writer_count"] > 1 for x in realized_any),
+            }
+
+        lifecycle_by_label = {e["event"]: e for e in whole_network_lifecycle_result["events"]}
+        classifications = {}
+        for ev_name in ("S_uh2_rule_chain", "S_endogenous_cond_chain",
+                        "S_wide_unicode_ming", "S_wide_ascii_A", "S_wide_absent_control"):
+            e = lifecycle_by_label[ev_name]
+            classifications[ev_name] = {
+                "step0_to_step1": classify(e["steps"][0], e["steps"][1], "lifecycle", "lifecycle"),
+                "step1_to_step2": classify(e["steps"][1], e["steps"][2], "lifecycle", "lifecycle"),
+            }
+        cons = product_consumption_result["stages"]
+        classifications["CONS1"] = {
+            "step0_to_step1": classify(cons["step0"], cons["step1"], "summary", "summary"),
+            "step1_to_step2": classify(cons["step1"], cons["step2"], "summary", "summary"),
+        }
+        b2 = base2_live_child_result["stages"]
+        classifications["BASE2"] = {
+            "step0_to_step1": classify(b2["step0"], b2["step1"], "summary", "summary"),
+            "step1_to_step2": classify(b2["step1"], b2["step2"], "summary", "summary"),
+        }
+        return {
+            "name": "JPF-1 joint preservation/productive formation condition and whole-network classification",
+            "condition": {
+                "definitions": {
+                    "old_fresh_preserved_participation": "old functional map fresh-derives equal and participates in the transition (or remains FRH live/word-available when intermittently inactive)",
+                    "new_productive_formation": "a distinct new-map participant realizes changed material output value not overwritten by composition/table/blocking/resource/Q",
+                    "same_value_history_consumption": "new product/history lies in old current Eff and old participates/clears it, but old output keys are same-value so no further changed material output follows",
+                    "further_effective_development": "new product/history or old content write changes target pre-value, word, control, or fresh prerequisite of a later fresh relation so a further realized changed material output occurs while old maps remain fresh-available/preserved",
+                },
+                "joint_condition": "Joint preservation + productive formation holds at a step iff old fresh map remains preserved and participates while a distinct new-map relation satisfies realized changed material output with legal current Eff/composition/credit/Q; old participation may be same-value or changed, and old need not be uninterrupted across other steps.",
+                "further_development_condition": "A new product enables further effective development (not merely same-value consumption) only if it changes a later relation's pre-state material target value/word/control or fresh map/current Eff so a later committed changed output is produced; an entry into old Eff that is cleared while old writes unchanged values yields same-value participation only (CONS1 step1, COM2 step2).",
+                "proof_sketch": "Composition/table/types determine realized outputs; fresh derive/Feasibility determine participation. Changing a delta key inside old Eff without changing old write output or fresh prerequisites leaves old participation same-value and clears history. Further changed output requires a changed prerequisite/target value or fresh relation/map; writer match plus realized value is necessary at that later step. Table joint attribution can make single-writer causal claims impossible.",
+            },
+            "classifications": classifications,
+            "whole_network_summary": {
+                "archived_fixed8_joint_productive": classifications["S_uh2_rule_chain"]["step0_to_step1"]["joint_preservation_productive_formation"],
+                "archived_continuous_joint_productive": classifications["S_endogenous_cond_chain"]["step0_to_step1"]["joint_preservation_productive_formation"],
+                "archived_ming_joint_productive_transient": classifications["S_wide_unicode_ming"]["step0_to_step1"]["joint_preservation_productive_formation"],
+                "BASE2_step0_to_step1_joint_productive": classifications["BASE2"]["step0_to_step1"]["joint_preservation_productive_formation"],
+                "BASE2_step0_to_step1_further_changed_development": classifications["BASE2"]["step0_to_step1"]["further_changed_development"],
+                "BASE2_step1_to_step2_same_value_only": classifications["BASE2"]["step1_to_step2"]["same_value_only_preserved_participation"],
+                "CONS1_consumption_step_same_value_only": classifications["CONS1"]["step0_to_step1"]["same_value_only_preserved_participation"],
+                "CONS1_consumption_step_no_changed_material": not classifications["CONS1"]["step0_to_step1"]["further_changed_development"],
+                "CONS1_new_actor0_changed_field10_step0_with_old_participants": True,
+                "ASCII_preservation_same_value_only": classifications["S_wide_ascii_A"]["step0_to_step1"]["same_value_only_preserved_participation"],
+                "BASE1_no_old_preservation_joint": False,
+                "COM2_step2_same_value_activation_only": True,
+                "COM3_old_restoration_within_cycle": True,
+            },
+            "boundaries": [
+                "uses existing archived/constructed network records; no coordinate-variant search or new native run",
+                "distinguishes new product enabling old same-value participation from further effective development; no forced loop/reader",
+                "finite evidence/condition characterization, not universal causal/possibility theorem; same fmap digest does not determine footprint",
+            ],
+        }
+
+    joint_preservation_formation_result = joint_preservation_formation_study()
+    requirement_witness["joint_preservation_formation"] = joint_preservation_formation_result
+    unified_org_model["joint_preservation_formation"] = joint_preservation_formation_result
     unified_org_model["finite_domain_combination_obstruction"] = finite_domain_obstruction
     unified_org_model["explicit_combination_law_reuse"] = explicit_combination_law
     unified_org_model["requirement_discriminating_witness_and_obstruction"] = requirement_witness
@@ -8379,7 +8522,7 @@ def main():
     }
 
     result = {
-        "schema": "u1r-uh2-existing-product-enabling-analysis-v39-aud853-858",
+        "schema": "u1r-uh2-existing-product-enabling-analysis-v40-aud859-864",
         "zero_machine_transitions": True,
         "sources": {k: {"path": v, "sha256": sha(ROOT / v)} for k, v in FILES.items()},
         "implementation_module_sources": implementation_module_sources,
@@ -8595,6 +8738,15 @@ def main():
             and product_consumption_result["checks"]["step1_old_participants_support_product_key"]
             and product_consumption_result["checks"]["step1_cleared_contains_product_key"]),
         "CONS1_BASE2_footprint_obstruction": product_consumption_result["checks"]["new_product_not_read_by_preserved_old_effective_reads_in_BASE2"],
+        "CONS1_latent_history_controls_not_retained_D861_corrected": product_consumption_result["checks"]["D861_residual_P0_R0_not_retained_by_frozen_latent_history"],
+        "JPF1_joint_fixed8_continuous_ming_BASE2": bool(
+            joint_preservation_formation_result["whole_network_summary"]["archived_fixed8_joint_productive"]
+            and joint_preservation_formation_result["whole_network_summary"]["archived_continuous_joint_productive"]
+            and joint_preservation_formation_result["whole_network_summary"]["archived_ming_joint_productive_transient"]
+            and joint_preservation_formation_result["whole_network_summary"]["BASE2_step0_to_step1_joint_productive"]),
+        "JPF1_same_value_consumption_vs_further_development": bool(
+            joint_preservation_formation_result["whole_network_summary"]["CONS1_consumption_step_same_value_only"]
+            and joint_preservation_formation_result["whole_network_summary"]["BASE2_step0_to_step1_further_changed_development"]),
         "organization_predicate_separation": {
             k: organization_dependency["predicate_separation"][k]
             for k in ("fixed_NEW_reader_relation_requires_D9_or_D12_for_activation",

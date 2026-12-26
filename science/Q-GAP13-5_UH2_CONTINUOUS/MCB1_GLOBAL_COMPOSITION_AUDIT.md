@@ -1,0 +1,8 @@
+# D AUD-901–906
+Audited 19749bb32de359e6d8b8671eaff6dc805cbe5f9e. LIMITED ACCEPTANCE.
+901 MCB positive-count assertion and GJD containment fixed; per-V counts, frequency scope, 2m abstract counterexample inherited.
+902 D independently recounted 40 removals,40 next COMMIT,10 lost change triples,8 final-value differences on lost targets;7 multi-offer final-value positives all COM3 step1 masks3,6,7,10,11,14,15, each singleton mask2 same next-change projection. No new witness.
+903 Final-value metric only inspects lost-change targets, not full final state; e.g. baseline no change x=0, intervention x=1 gives no lost triple but different final value. Counterfactual next reject still not excluded by causal flag; all40 COMMIT here. No full replay.
+904 D independently enumerated disjoint abstract targets m=1..8, total87372 nonempty masks; exactly one successful subset each, min2m=2,4,6,8,10,12,14,16. Empty target default0 assumed; no native reachability/Q/credit/history. A m examples arithmetic literals and global check True not executable proof. Theorem follows per-target necessity.
+905 General conditional upper bound 2m for m target projections under fixed tables, independent single-target offers and no blocking: choose <=2 per target and union; tight by disjoint example. Without independence union can alter other target value sets; no whole-machine bound. Need actual cross-target coupled organization synthesis using history/input/control/resources, not larger disjoint enumeration or renamed classifier.
+906 Source diff and records inspected, independent abstract enumeration, no full39 replay/Q/credit/ROM/SHA/physical. No frozen changes/native budget. GAP13/U10/common Phi OPEN;9b/10 not passed.

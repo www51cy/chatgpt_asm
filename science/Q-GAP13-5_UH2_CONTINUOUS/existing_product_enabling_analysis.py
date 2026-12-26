@@ -10098,6 +10098,63 @@ def main():
         parent_removal = next(x for x in cpx_removals if x["step"] == 2 and x["removed_offer"] == [0, 0])
         baseline_stage2_field12 = any(w["field"] == [0, 12] and w["pre"] == 1 and w["value"] == 2
                                       for w in stages[2]["changed_writes"])
+        # extend baseline to 6 stages for complete future-effective state comparisons
+        base_ext = []
+        bx, bh = X0, H0
+        for si in range(6):
+            bm = relation_stage_model(bx, bh, tick0 + si, tok, prof, "cpx_base_ext%d" % si)
+            base_ext.append(bm)
+            bx, bh = bm["_rows_out"], bm["_history_after"]
+
+        def suppress_actor1(suppress_stage_set):
+            X, H = X0, H0
+            recs = []
+            suppressed = []
+            for si in range(6):
+                bm = relation_stage_model(X, H, tick0 + si, tok, prof, "cpx_sup_%s_%d" % (sorted(suppress_stage_set), si))
+                elig = list(bm.get("_eligible_relations", []))
+                has_a1 = any(int(r["actor"]) == 1 and int(r["address"]) == 48 for r in elig)
+                if si in suppress_stage_set and has_a1:
+                    sub = [r for r in elig if not (int(r["actor"]) == 1 and int(r["address"]) == 48)]
+                    st_sub, rows, hnew, changed, prep = compose_subset(X, H, tick0 + si, bm, sub)
+                    req_sub = (int(bm["base_cost"]) + int(bm["history_fixed_cost"])
+                               + int(bm["latent_retention_cost"]) + int(bm["compare_cost"])
+                               + int(prep["composition_cost"]))
+                    suppressed.append(si)
+                    cur = {"status": st_sub, "requested": req_sub, "rows": rows, "history": hnew, "changed": changed}
+                else:
+                    cur = {"status": bm["status"], "requested": bm["requested_cost"],
+                           "rows": bm["_rows_out"], "history": bm["_history_after"],
+                           "changed": bm["changed_writes"]}
+                bref = base_ext[si]
+                recs.append({
+                    "stage_index": si,
+                    "suppressed_here": si in suppressed,
+                    "rows_equal_baseline": cur["rows"] == bref["_rows_out"],
+                    "history_equal_baseline": cur["history"] == bref["_history_after"],
+                    "status_equal_baseline": cur["status"] == bref["status"],
+                    "requested_equal_baseline": cur["requested"] == bref["requested_cost"],
+                    "changed_equal_baseline": cur["changed"] == bref["changed_writes"],
+                    "status": cur["status"], "requested_cost": cur["requested"],
+                })
+                X, H = cur["rows"], cur["history"]
+            return {
+                "requested_suppress_stages": sorted(suppress_stage_set),
+                "actually_suppressed_stages": suppressed,
+                "stage_records": recs,
+                "all_six_complete_rows_equal_baseline": all(r["rows_equal_baseline"] for r in recs),
+                "all_six_complete_history_equal_baseline": all(r["history_equal_baseline"] for r in recs),
+                "all_six_status_requested_changed_equal_baseline": all(
+                    r["status_equal_baseline"] and r["requested_equal_baseline"]
+                    and r["changed_equal_baseline"] for r in recs),
+            }
+
+        actor1_suppression = {
+            "single_stage0": suppress_actor1({0}),
+            "single_stage1": suppress_actor1({1}),
+            "single_stage2": suppress_actor1({2}),
+            "sustained_all_eligible_stages0_to5": suppress_actor1({0, 1, 2, 3, 4, 5}),
+        }
         checks = {
             "initial_legal": bool(st.legal(X0, tick0)),
             "all_five_stages_commit_q_legal_within_GRANT_no_blocked": all(
@@ -10164,8 +10221,9 @@ def main():
                 and [1, 48] in load_removal["continuation_after_removal"][0]["participants"]
                 and [1, 48] not in load_removal["continuation_after_removal"][1]["participants"]
                 and [1, 48] in load_removal["continuation_after_removal"][2]["participants"]),
-            "LOAD_removal_old_actor1_renews_stage4_after_gap": bool(
+            "LOAD_removal_old_actor1_exact_available_through_gap_participates_stage4": bool(
                 len(load_removal["continuation_after_removal"]) >= 3
+                and all(c["actor1_exact_map_available"] for c in load_removal["continuation_after_removal"])
                 and [1, 48] in load_removal["continuation_after_removal"][0]["participants"]
                 and [1, 48] not in load_removal["continuation_after_removal"][1]["participants"]
                 and [1, 48] in load_removal["continuation_after_removal"][2]["participants"]),
@@ -10173,9 +10231,29 @@ def main():
                 len(actor1_removal_stage0["continuation_after_removal"]) >= 2
                 and any(w["field"] == [0, 12] and w["pre"] == 1 and w["value"] == 2
                         for w in actor1_removal_stage0["continuation_after_removal"][1]["changed_material"])),
-            "old_actor1_stage0_removal_old_map_renews_stage1_to3": bool(
-                all([1, 48] in c["participants"]
+            "old_actor1_stage0_removal_old_map_renews_stage1_to3_exact": bool(
+                all(c["actor1_exact_map_available"] and [1, 48] in c["participants"]
                     for c in actor1_removal_stage0["continuation_after_removal"])),
+            "all_removal_continuations_expected_length3_nonvacuous": bool(
+                all(len(x["continuation_after_removal"]) == 3 for x in cpx_removals)),
+            "actor1_single_stage0_removal_complete_state_equal_baseline": bool(
+                actor1_suppression["single_stage0"]["all_six_complete_rows_equal_baseline"]
+                and actor1_suppression["single_stage0"]["all_six_complete_history_equal_baseline"]
+                and actor1_suppression["single_stage0"]["all_six_status_requested_changed_equal_baseline"]),
+            "actor1_single_stage1_removal_complete_state_equal_baseline": bool(
+                actor1_suppression["single_stage1"]["all_six_complete_rows_equal_baseline"]
+                and actor1_suppression["single_stage1"]["all_six_complete_history_equal_baseline"]
+                and actor1_suppression["single_stage1"]["all_six_status_requested_changed_equal_baseline"]),
+            "actor1_single_stage2_removal_complete_state_equal_baseline": bool(
+                actor1_suppression["single_stage2"]["all_six_complete_rows_equal_baseline"]
+                and actor1_suppression["single_stage2"]["all_six_complete_history_equal_baseline"]
+                and actor1_suppression["single_stage2"]["all_six_status_requested_changed_equal_baseline"]),
+            "actor1_sustained_removal_all_eligible_stages_complete_state_equal_baseline": bool(
+                actor1_suppression["sustained_all_eligible_stages0_to5"]["actually_suppressed_stages"] == [0, 1, 2, 3]
+                and actor1_suppression["sustained_all_eligible_stages0_to5"]["all_six_complete_rows_equal_baseline"]
+                and actor1_suppression["sustained_all_eligible_stages0_to5"]["all_six_complete_history_equal_baseline"]
+                and actor1_suppression["sustained_all_eligible_stages0_to5"]["all_six_status_requested_changed_equal_baseline"]),
+            "actor1_redundant_in_CPX_finite_trajectory_not_general_claim": True,
             "all_removal_continuations_commit_q_legal_within_GRANT": all(
                 c["status"] == "COMMIT" and c["q_legal"] and c["requested_cost"] <= GRANT
                 and not c["blocked_keys"]
@@ -10199,14 +10277,16 @@ def main():
             "new_maps_relative_to_four_source_stages_only": True,
             "controlled_removals": cpx_removals,
             "checks": checks,
+            "actor1_suppression_counterfactuals_complete_state": actor1_suppression,
             "joint_preservation_renewal_independent_formation_endpoints": {
                 "baseline_old": "actor1 exact map available 5 stages, participant stages0-3, cooccurrence0; new focal field12 value2 changed stage2 via child10->LOAD->R0 branch",
                 "old_intervention_endpoint": {
                     "removed": "actor1 addr48 offer at stage0",
-                    "result": "stage2 focal field12 1->2 still produced; old actor1 exact map returns as participant stages1-3; resources/legal",
+                    "result": "stage2 focal field12 1->2 still produced; old actor1 exact map returns as participant stages1-3; however complete rows/history/continuations through stage5 are identical to baseline for single stage0/1/2 and sustained suppression stages0-3: actor1 is redundant for future-effective state in this finite CPX trajectory and provides no old causal contribution/renewal contribution",
                     "checks": ["old_actor1_stage0_removal_new_focal_field12_value2_survives_at_stage2",
-                               "old_actor1_stage0_removal_old_map_renews_stage1_to3",
-                               "all_removal_continuations_commit_q_legal_within_GRANT"],
+                               "actor1_single_stage0_removal_complete_state_equal_baseline",
+                               "actor1_sustained_removal_all_eligible_stages_complete_state_equal_baseline"],
+                    "causal_status": "NO_OLD_CAUSAL_CONTRIBUTION_OBSERVED; participation return is not causal contribution",
                 },
                 "new_intervention_endpoint": {
                     "removed": "LOAD actor2addr0 offer at stage1",
@@ -10430,7 +10510,7 @@ def main():
                         "COM3": "old actors intermittent participant with external seed periodic restoration; not accumulation",
                         "Ming": "old WRITE36 transient participant; HALT S3 blocks; latent child guard no birth",
                     },
-                    "status": "joint constraint assembled from finite whole-network evidence; CPX constructed trajectory provides explicit old/new intervention endpoints at finite horizon (old removal preserves independent focal output and old map renews; LOAD removal yields delayed focal recovery and stage4 old renewal), but provenance is external patch not endogenous and no long universal horizon proof; no single recorded endogenous trajectory yet establishes all requirements; not necessary/sufficient theorem",
+                    "status": "joint constraint assembled from finite whole-network evidence; CPX constructed trajectory provides new/delayed focal recovery but old actor1 is redundant under single/sustained suppression (identical complete rows/history through stage5), so CPX is NOT a joint productive-organization preservation witness; external patch provenance, no endogenous recorded trajectory meets all requirements; not necessary/sufficient theorem",
                 },
                 "qualified_scope": [
                     "PRC-1 is a finite-evidence candidate constraint, not necessary/sufficient theorem or global permanent loss proof",
@@ -10457,12 +10537,14 @@ def main():
                 "CPX_LOAD_removal_delayed_R0_catchup": cpx_result["checks"][
                     "step1_LOAD_removal_R0_catches_up_stage2_delayed_not_permanent"],
                 "negative_control_matches_frozen_committed_clearing": neg_ctrl["matches_frozen_committed_semantics"],
-                "CPX_joint_old_endpoint_independent_new_and_renewal": bool(
+                "CPX_actor1_removal_focal_survives_and_map_renews_not_causal": bool(
                     cpx_result["checks"]["old_actor1_stage0_removal_new_focal_field12_value2_survives_at_stage2"]
-                    and cpx_result["checks"]["old_actor1_stage0_removal_old_map_renews_stage1_to3"]),
-                "CPX_joint_new_endpoint_delayed_recovery_and_old_renewal": bool(
+                    and cpx_result["checks"]["old_actor1_stage0_removal_old_map_renews_stage1_to3_exact"]),
+                "CPX_actor1_sustained_removal_complete_state_equal_baseline": bool(
+                    cpx_result["checks"]["actor1_sustained_removal_all_eligible_stages_complete_state_equal_baseline"]),
+                "CPX_LOAD_removal_delayed_recovery_and_old_participation_return": bool(
                     cpx_result["checks"]["LOAD_removal_delayed_focal_field12_1_to_2_recovery_stage3"]
-                    and cpx_result["checks"]["LOAD_removal_old_actor1_renews_stage4_after_gap"]),
+                    and cpx_result["checks"]["LOAD_removal_old_actor1_exact_available_through_gap_participates_stage4"]),
             },
             "scope_flags": {
                 "finite_evidence_candidate_constraint_not_necessary_sufficient_theorem": True,
@@ -10485,6 +10567,228 @@ def main():
     persistent_reusable_result = persistent_reusable_organization_constraint()
     requirement_witness["persistent_reusable_organization_constraint"] = persistent_reusable_result
     unified_org_model["persistent_reusable_organization_constraint"] = persistent_reusable_result
+
+    # --- AUD-937..942: JCE-1 sustained old/new suppression with complete future-effective state endpoints.
+    def causal_endpoint_discrimination():
+        def fmap_key_rel(r):
+            return digest_obj({"actor": int(r["actor"]), "address": int(r["address"]),
+                               "kind": r["kind"], "word": [int(x) for x in r["word"]],
+                               "writes": [[list(map(int, w[0])), int(w[1])] for w in r["writes"]]})
+        f0c = as_list(fixed["events"]["S_uh2_rule_chain"]["candidate"])[0]
+        f1c = as_list(fixed["events"]["S_uh2_rule_chain"]["candidate"])[1]
+        cont_c = as_list(cont["events"]["S_endogenous_cond_chain"]["candidate"])[0]
+        xb2 = [list(map(int, r)) for r in f0c["pre_rel"]]
+        for i, v in enumerate((0, 2, 0, 2)):
+            xb2[0][M + i] = v
+        xb2[0][7] = 517
+        xc1 = [list(map(int, r)) for r in f1c["pre_rel"]]
+        xc1[0][2] = 1; xc1[0][4] = 0
+        xcp = [list(map(int, r)) for r in f0c["pre_rel"]]
+        for i, v in enumerate((0, 2, 0, 2)):
+            xcp[0][M + i] = v
+        xcp[0][7] = 517; xcp[0][2] = 1; xcp[0][4] = 0
+        state_defs = [
+            {"name": "fixed8_archived_call0", "X": tuple(tuple(map(int, r)) for r in f0c["pre_rel"]),
+             "H": tuple(tuple(int(x) for x in r) for r in f0c["history_before"]),
+             "tick": int(f0c["tick"]), "token": int(f0c["token"]), "profile": f0c.get("profile", "unified"),
+             "archived_old": True},
+            {"name": "continuous_archived_call0", "X": tuple(tuple(map(int, r)) for r in cont_c["pre_rel"]),
+             "H": tuple(tuple(int(x) for x in r) for r in cont_c["history_before"]),
+             "tick": int(cont_c["tick"]), "token": int(cont_c["token"]), "profile": cont_c.get("profile", "unified"),
+             "archived_old": True},
+            {"name": "BASE2_constructed", "X": tuple(tuple(r) for r in xb2),
+             "H": tuple(tuple(int(x) for x in r) for r in f0c["history_before"]),
+             "tick": int(f0c["tick"]), "token": int(f0c["token"]), "profile": f0c.get("profile", "unified"),
+             "archived_old": False},
+            {"name": "CONS1_constructed", "X": tuple(tuple(r) for r in xc1),
+             "H": tuple(tuple(int(x) for x in r) for r in f1c["history_before"]),
+             "tick": int(f1c["tick"]), "token": int(f1c["token"]), "profile": f1c.get("profile", "unified"),
+             "archived_old": False},
+            {"name": "CPX_constructed", "X": tuple(tuple(r) for r in xcp),
+             "H": tuple(tuple(int(x) for x in r) for r in f0c["history_before"]),
+             "tick": int(f0c["tick"]), "token": int(f0c["token"]), "profile": f0c.get("profile", "unified"),
+             "archived_old": False},
+        ]
+        fixed_old_keys = {r["functional_map_key"] for r in
+                          next(e for e in whole_network_lifecycle_result["events"]
+                               if e["event"] == "S_uh2_rule_chain")["steps"][0]["participants"]}
+
+        def compose_subset(X, H, tick, base_m, sub):
+            prep = prepare_native(X, sub)
+            req = (int(base_m["base_cost"]) + int(base_m["history_fixed_cost"])
+                   + int(base_m["latent_retention_cost"]) + int(base_m["compare_cost"])
+                   + int(prep["composition_cost"]))
+            status = "COMMIT"; rows = X; union = {}
+            if req > GRANT:
+                status = "CREDIT_REJECT"
+            else:
+                union = commit_native(prep)
+                cand = st.patch(X, union)
+                if not st.legal(cand, tick):
+                    status = "Q_REJECT"
+                else:
+                    rows = cand
+            delta = {(j, k): (int(H[j][k]), int(X[j][k])) for j in range(C)
+                     for k in range(BORN + 1) if int(H[j][k]) != int(X[j][k])}
+            cleared = set()
+            if status == "COMMIT":
+                for r in prep["participating"]:
+                    cleared |= eff(r) & set(delta)
+            hnew, _ = clr._latent_history(H, X, delta, frozenset(cleared))
+            changed = []
+            if status == "COMMIT":
+                for k, v in sorted(union.items()):
+                    pre = int(X[k[0]][k[1]])
+                    if pre != int(v):
+                        changed.append({"field": [int(k[0]), int(k[1])], "pre": pre, "value": int(v)})
+            return {"status": status, "requested_cost": req, "rows": rows, "history": hnew,
+                    "changed_material": [w for w in changed if M <= int(w["field"][1]) < BORN],
+                    "participating": list(prep["participating"]), "blocked_keys": prep["blocked_keys"]}
+
+        HORIZON = 4
+        results = []
+        for sd in state_defs:
+            base = []
+            X, H = sd["X"], sd["H"]
+            for si in range(HORIZON):
+                m = relation_stage_model(X, H, sd["tick"] + si, sd["token"], sd["profile"],
+                                         "jce_%s_base%d" % (sd["name"], si))
+                parts = list(prepare_native(m["_X"], m.get("_eligible_relations", []))["participating"]) if m["status"] == "COMMIT" else []
+                base.append({"m": m, "X": X, "H": H, "participating_keys": {fmap_key_rel(r) for r in parts},
+                             "participating": parts, "status": m["status"], "requested_cost": m["requested_cost"]})
+                X, H = m["_rows_out"], m["_history_after"]
+            parts0 = base[0]["participating"]
+            init_keys = {fmap_key_rel(r) for r in parts0}
+            old_keys = set(init_keys) if sd["archived_old"] else set(init_keys) & fixed_old_keys
+            all_keys = set()
+            for b in base:
+                all_keys |= b["participating_keys"]
+            new_keys = all_keys - old_keys
+
+            def run_suppress_one(target_key):
+                X, H = sd["X"], sd["H"]
+                stages = []
+                suppressed = []
+                for si in range(HORIZON):
+                    m = relation_stage_model(X, H, sd["tick"] + si, sd["token"], sd["profile"],
+                                             "jce_%s_sup_%d" % (sd["name"], si))
+                    elig = list(m.get("_eligible_relations", []))
+                    has_hit = any(fmap_key_rel(r) == target_key for r in elig)
+                    if has_hit:
+                        sub = [r for r in elig if fmap_key_rel(r) != target_key]
+                        out = compose_subset(X, H, sd["tick"] + si, m, sub)
+                        suppressed.append(si)
+                        cur_rows, cur_hist = out["rows"], out["history"]
+                        status, req = out["status"], out["requested_cost"]
+                        changed = out["changed_material"]
+                        parts = out["participating"]
+                    else:
+                        cur_rows, cur_hist = m["_rows_out"], m["_history_after"]
+                        status, req = m["status"], m["requested_cost"]
+                        changed = [w for w in m["changed_writes"] if M <= int(w["field"][1]) < BORN]
+                        parts = (list(prepare_native(m["_X"], m.get("_eligible_relations", []))["participating"])
+                                 if m["status"] == "COMMIT" else [])
+                    brows = base[si]["m"]["_rows_out"]; bhist = base[si]["m"]["_history_after"]
+                    row_diff = [[j, k] for j in range(C) for k in range(len(brows[j]))
+                                if int(cur_rows[j][k]) != int(brows[j][k])]
+                    hist_diff = [[j, k] for j in range(C) for k in range(len(bhist[j]))
+                                 if int(cur_hist[j][k]) != int(bhist[j][k])]
+                    # actual consumer at next baseline stage if diff exists
+                    consumer = False
+                    consumer_relations = []
+                    if (row_diff or hist_diff) and si + 1 < HORIZON:
+                        diff_coords = {tuple(x) for x in row_diff + hist_diff}
+                        next_parts = base[si + 1]["participating"]
+                        for rr in next_parts:
+                            if eff(rr) & diff_coords:
+                                consumer = True
+                                consumer_relations.append([int(rr["actor"]), int(rr["address"]),
+                                                           rr["kind"], rr["word"], rr["writes"]])
+                    stages.append({
+                        "stage": si, "status": status, "requested_cost": req,
+                        "suppressed_here": has_hit, "changed_material": changed,
+                        "rows_diff_count": len(row_diff), "history_diff_count": len(hist_diff),
+                        "diff_coordinate_sample": (row_diff + hist_diff)[:12],
+                        "complete_rows_equal": not row_diff, "complete_history_equal": not hist_diff,
+                        "consumer_of_diff_at_next_stage": consumer,
+                        "consumer_relations": consumer_relations[:4],
+                    })
+                    X, H = cur_rows, cur_hist
+                first_diff = next((s["stage"] for s in stages
+                                   if s["rows_diff_count"] or s["history_diff_count"]), None)
+                return {
+                    "target_key": target_key, "suppressed_stages": suppressed,
+                    "stage_records": stages,
+                    "complete_future_effective_state_diff_any_stage": first_diff is not None,
+                    "first_diff_stage": first_diff,
+                    "delayed_effect_first_diff_after_suppression": bool(
+                        first_diff is not None and suppressed and first_diff > min(suppressed)),
+                    "final_complete_rows_history_equal_baseline": bool(
+                        stages[-1]["complete_rows_equal"] and stages[-1]["complete_history_equal"]),
+                    "consumer_observed": any(s["consumer_of_diff_at_next_stage"] for s in stages),
+                    "all_stages_commit_q_legal_within_GRANT": all(
+                        s["status"] == "COMMIT" and s["requested_cost"] <= GRANT for s in stages),
+                }
+
+            old_results = {k: run_suppress_one(k) for k in sorted(old_keys)}
+            new_results = {k: run_suppress_one(k) for k in sorted(new_keys)}
+            old_avail_later = {}
+            old_part_later = {}
+            old_final_avail = {}
+            for k in old_keys:
+                old_avail_later[k] = any(
+                    any(fmap_key_rel(r) == k for r in base[si]["m"]["derived_relations"])
+                    for si in range(1, HORIZON))
+                old_part_later[k] = any(k in base[si]["participating_keys"] for si in range(1, HORIZON))
+                old_final_avail[k] = any(fmap_key_rel(r) == k
+                                         for r in base[HORIZON - 1]["m"]["derived_relations"])
+            old_actual_keys = [k for k, v in old_results.items()
+                               if v["complete_future_effective_state_diff_any_stage"]]
+            new_actual_keys = [k for k, v in new_results.items()
+                               if v["complete_future_effective_state_diff_any_stage"]]
+            old_consumer_keys = [k for k, v in old_results.items() if v["consumer_observed"]]
+            old_renewal_keys = [k for k in old_keys if old_final_avail[k]]
+            joint_old = [k for k in old_actual_keys if k in old_consumer_keys and k in old_renewal_keys]
+            joint = bool(joint_old and new_actual_keys)
+            results.append({
+                "state": sd["name"], "archived_old": sd["archived_old"],
+                "old_key_count": len(old_keys), "new_key_count": len(new_keys),
+                "old_key_results": old_results, "new_key_results": new_results,
+                "baseline_old_available_later_by_key": old_avail_later,
+                "baseline_old_participant_later_by_key": old_part_later,
+                "baseline_old_final_stage_exact_available_by_key": old_final_avail,
+                "old_actual_contribution_keys": old_actual_keys,
+                "new_actual_contribution_keys": new_actual_keys,
+                "old_consumer_keys": old_consumer_keys,
+                "old_renewal_keys": old_renewal_keys,
+                "joint_old_causal_keys_with_consumer_renewal": joint_old,
+                "joint_actual_old_and_new": joint,
+            })
+        return {
+            "name": "JCE-1 per-map sustained suppression complete-state endpoints",
+            "domain": "5 trajectories fixed8/continuous archived + BASE2/CONS1/CPX constructed; horizon4; each old/new exact functional key suppressed individually at every eligible stage; complete rows+history every stage, diff coordinates, first/delayed diff, final catchup, next-stage consumer eff, later availability/participation, Q/credit/GRANT",
+            "results": results,
+            "summary": {
+                "states": len(results),
+                "old_actual_by_state": {r["state"]: r["old_actual_contribution_keys"] for r in results},
+                "new_actual_by_state": {r["state"]: r["new_actual_contribution_keys"] for r in results},
+                "negative_old_redundant_by_state": {
+                    r["state"]: [k for k in r["old_key_results"]
+                                 if not r["old_key_results"][k]["complete_future_effective_state_diff_any_stage"]]
+                    for r in results},
+                "joint_actual_old_new_states": [r["state"] for r in results if r["joint_actual_old_and_new"]],
+            },
+            "conclusion": "Per-map sustained suppression avoids aggregate any()/event-count proxies; reports complete future-effective state diffs, delayed effects, actual consumer and renewal separately. CPX actor1 expected redundant; any joint positive is limited to finite constructed/archived trajectories and does not establish endogenous formation/natural accumulation or global theorem.",
+            "boundaries": [
+                "pure relation-stage constructed/archived; no native step/World/phase replay",
+                "complete state = full rows+history at each stage to horizon4; delayed/catchup captured; no global horizon/endogenous proof",
+                "per-map exact keys; consumer/renewal separate; no forced reader/cycle/birth; 92 research object",
+            ],
+        }
+
+    causal_endpoint_result = causal_endpoint_discrimination()
+    requirement_witness["causal_endpoint_discrimination"] = causal_endpoint_result
+    unified_org_model["causal_endpoint_discrimination"] = causal_endpoint_result
     unified_org_model["finite_domain_combination_obstruction"] = finite_domain_obstruction
     unified_org_model["explicit_combination_law_reuse"] = explicit_combination_law
     unified_org_model["requirement_discriminating_witness_and_obstruction"] = requirement_witness
@@ -10509,7 +10813,7 @@ def main():
     }
 
     result = {
-        "schema": "u1r-uh2-existing-product-enabling-analysis-v52-aud931-936",
+        "schema": "u1r-uh2-existing-product-enabling-analysis-v53-aud937-942",
         "zero_machine_transitions": True,
         "sources": {k: {"path": v, "sha256": sha(ROOT / v)} for k, v in FILES.items()},
         "implementation_module_sources": implementation_module_sources,
@@ -10785,6 +11089,8 @@ def main():
         "PRC1_CPX_actor2_value2_participant2_actualchanged1": bool(
             persistent_reusable_result["checked_metrics"]["CPX_actor2_value2_participant_steps"] == 2
             and persistent_reusable_result["checked_metrics"]["CPX_actor2_actual_value2_changed_steps"] == 1),
+        "JCE1_joint_actual_old_new_states_count": len(causal_endpoint_result["summary"]["joint_actual_old_new_states"]),
+        "JCE1_CPX_old_redundant_keys": causal_endpoint_result["summary"]["negative_old_redundant_by_state"].get("CPX_constructed", []),
         "CTS1_channels_instruction_word_history_resource_present": bool(
             coupled_target_synthesis_result["channel_presence_counts"]["instruction_word_overlap"] > 0
             and coupled_target_synthesis_result["channel_presence_counts"]["history_delta_clear_coupling"] > 0

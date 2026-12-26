@@ -985,3 +985,7 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-26 A · Q-GAP13-5 AUD-931—936 CPX联合端点（零转移）
 
 [裁决](../../decisions/A_UH2_AUD931_936_PRC_SUPPLEMENT_ACCEPTANCE_JOINT_ENDPOINTS.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/PRC1_V51_CORRECTION_REGRESSION_AUDIT.md)、[产品使能v52](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受931-936；v51回归/243case确认；LOAD delayed stage3/old endpoint renew;continuations legal;joint finite;无原生/新预算/冻结改/MAP不例行修订；GAP13/U10/Φ OPEN，9b/10未通过。
+
+## 2026-12-26 A · Q-GAP13-5 AUD-937—942 JCE-1端点（零转移）
+
+[裁决](../../decisions/A_UH2_AUD937_942_V52_CAUSAL_COUNTEREXAMPLE_JCE_ENDPOINTS.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/PRC1_V52_JOINT_ENDPOINT_CAUSAL_AUDIT.md)、[产品使能v53](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受937-942；actor1冗余反例/CPX非joint；JCE1 per-map fixed8/cont/BASE2 joint true，CPX/CONS false；全legal;无原生/新预算/冻结改/MAP不例行修订；GAP13/U10/Φ OPEN，9b/10未通过。

@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-26 A · Q-GAP13-5 AUD-937—942 v52因果反例纠偏与JCE-1逐map端点（零转移）。** [裁决](decisions/A_UH2_AUD937_942_V52_CAUSAL_COUNTEREXAMPLE_JCE_ENDPOINTS.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/PRC1_V52_JOINT_ENDPOINT_CAUSAL_AUDIT.md) · [产品使能v53](science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json) · [MAP v0.6草稿](PROJECT_MAP.md)。接受937-942；撤回actor1 removal改next delta/R0因果说法；CPX加single0/1/2/sustained actor1 suppression complete rows/history/cost/changed/delta全等（suppress0-3）→actor1冗余CPX非joint preservation；non-vacuous len3/exact renewal checks；PRC status修正。JCE-1 5轨迹固定horizon4逐map sustained suppression complete state/consumer/final availability/Q：fixed8 old2+new actual joint true；continuous old actor2 joint true；BASE2 old actor2 actual/final avail joint true actor1 redundant；CONS1 old2冗余joint false；CPX actor1冗余actor2 actual但final unavailable joint false;new actual存在；全阶段COMMIT≤GRANT；保留negative。零转移；无原生/新预算/冻结改/MAP不例行修订；GAP13/U10/Φ OPEN，9b/10未通过。
+
+
 **2026-12-26 A · Q-GAP13-5 AUD-931—936 PRC v51回归确认与CPX联合端点（零转移）。** [裁决](decisions/A_UH2_AUD931_936_PRC_SUPPLEMENT_ACCEPTANCE_JOINT_ENDPOINTS.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/PRC1_V51_CORRECTION_REGRESSION_AUDIT.md) · [产品使能v52](science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json) · [MAP v0.6草稿](PROJECT_MAP.md)。接受931-936；确认v51 D复现/16hash/native0/5summary true/243-case clearing243匹配65blocked旧58差；保留旧v50快照。CPX continuation新增：LOAD removal stage2 parent12=1→stage3 delayed 1→2→stage4 delta+2part≠quiescence；old actor1 stage0 removal focal stage2 value2存活且old renews stages1-3；new endpoint old actor1 stage2在/stage3 gap/stage4返回；continuations全COMMIT/Q/≤GRANT。CPX有限固定law构造端点支持old preservation/renewal+new independent/delayed formation；外部patch非内源、无global horizon/必要充分。PRC finite诊断/cooccurrence非因果/per-map+setlevel/zero cooc不排维护/joint status更新。零转移；无原生/新预算/冻结改/MAP不例行修订；GAP13/U10/Φ OPEN，9b/10未通过。
 
 

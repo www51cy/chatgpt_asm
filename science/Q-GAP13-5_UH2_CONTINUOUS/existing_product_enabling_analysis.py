@@ -7752,9 +7752,9 @@ def main():
                     rows_out = cand
             cleared = set()
             if status == "COMMIT":
-                for r in eligible_sub:
+                for r in prepared["participating"]:
                     cleared |= eff(r) & set(delta)
-            hnew, retained = clr._latent_history(H, X, delta, frozenset(cleared)) if status == "COMMIT" else (H, ())
+            hnew, retained = clr._latent_history(H, X, delta, frozenset(cleared))
             changed = []
             if status == "COMMIT":
                 for k, v in sorted(union.items()):
@@ -7779,7 +7779,13 @@ def main():
             return digest_obj({"actor": int(r["actor"]), "address": int(r["address"]),
                                "kind": r["kind"], "word": r["word"], "writes": r["writes"]})
 
-        # Build explicit finite state domain: archived 8 events at step0/step1 + BASE-1 combined state.
+        def actual_participants_of(m):
+            if m.get("status") != "COMMIT":
+                return []
+            prep = prepare_native(m["_X"], m.get("_eligible_relations", []))
+            return list(prep["participating"])
+
+        # Build explicit finite state domain.
         state_domain = []
         for archive_name, arch in (("fixed8", fixed), ("continuous8", cont), ("widechar6", wide)):
             for ev_name, ev in arch.get("events", {}).items():
@@ -7797,7 +7803,7 @@ def main():
                                      "profile": prof, "stage": m0, "previous_maps": None})
                 m1 = relation_stage_model(m0["_rows_out"], m0["_history_after"], tick0 + 1, tok, prof,
                                           "%s_%s_ci_step1" % (archive_name, ev_name))
-                prev_maps = {fmap_key(r) for r in as_list(m0.get("_eligible_relations"))}
+                prev_maps = {fmap_key(r) for r in actual_participants_of(m0)}
                 state_domain.append({"label": "%s/%s@step1" % (archive_name, ev_name),
                                      "X": m0["_rows_out"], "H": m0["_history_after"],
                                      "tick": tick0 + 1, "token": tok, "profile": prof,
@@ -7834,10 +7840,8 @@ def main():
         mc3_1 = relation_stage_model(Xc3, Hc3, tc3, tokc3, profc3, "ci_com3_step1")
         mc3_2 = relation_stage_model(mc3_1["_rows_out"], mc3_1["_history_after"], tc3 + 1,
                                      tokc3, profc3, "ci_com3_step2")
-        prev_c3_step1 = {fmap_key(r) for r in mc3_1["derived_relations"] if r["writes"]}
-        prev_c3_step2 = {fmap_key(r) for r in mc3_2["_eligible_relations"]} if False else {
-            fmap_key(r) for r in mc3_1["derived_relations"] if r["writes"]}
-        prev_f0_maps = {fmap_key(r) for r in f0_stage["derived_relations"] if r["writes"]}
+        prev_c3_step1 = {fmap_key(r) for r in actual_participants_of(mc3_1)}
+        prev_f0_maps = {fmap_key(r) for r in actual_participants_of(f0_stage)}
         state_domain.append({"label": "COM3_constructed@step1", "X": Xc3, "H": Hc3,
                              "tick": tc3, "token": tokc3, "profile": profc3,
                              "stage": mc3_1, "previous_maps": prev_f0_maps})
@@ -7845,6 +7849,21 @@ def main():
                              "X": mc3_1["_rows_out"], "H": mc3_1["_history_after"],
                              "tick": tc3 + 1, "token": tokc3, "profile": profc3,
                              "stage": mc3_2, "previous_maps": prev_c3_step1})
+        # BASE2: fixed8 old-producer base + word0202/field12=2 + live child handle to actor2 E1
+        f0_call_ci = as_list(fixed["events"]["S_uh2_rule_chain"]["candidate"])[0]
+        Xb2_l = [list(map(int, r)) for r in f0_call_ci["pre_rel"]]
+        for i, v in enumerate((0, 2, 0, 2)):
+            Xb2_l[0][M + i] = v
+        Xb2_l[0][7] = 517
+        Xb2 = tuple(tuple(r) for r in Xb2_l)
+        tb2_tick = int(f0_call_ci["tick"]); tokb2 = int(f0_call_ci["token"])
+        profb2 = f0_call_ci.get("profile", "unified")
+        mb2 = relation_stage_model(Xb2, f0_call_ci["history_before"], tb2_tick, tokb2, profb2,
+                                   "ci_base2_step0")
+        state_domain.append({"label": "BASE2_livechild@step0", "X": Xb2,
+                             "H": tuple(tuple(int(x) for x in r) for r in f0_call_ci["history_before"]),
+                             "tick": tb2_tick, "token": tokb2, "profile": profb2,
+                             "stage": mb2, "previous_maps": base_source_maps})
 
         rows = []
         aggregate = {
@@ -7868,10 +7887,14 @@ def main():
             base_changed = {(tuple(w["field"]), int(w["value"])) for w in m["changed_writes"]
                             if M <= int(w["field"][1]) < BORN}
             base_cleared = {tuple(k) for k in m["cleared"]}
+            base_participants = actual_participants_of(m)
+            base_participant_keys = {fmap_key(r) for r in base_participants}
+            base_next_participants_list = actual_participants_of(base_next)
+            base_next_participants = {tuple((int(r["actor"]), int(r["address"]))) for r in base_next_participants_list}
             base_next_changed = {(tuple(w["field"]), int(w["value"])) for w in base_next["changed_writes"]
                                  if M <= int(w["field"][1]) < BORN}
-            base_next_participants = {tuple(x) for x in base_next["eligible_actor_address"]}
             base_next_delta = {tuple(k) for k in base_next["delta_keys"]}
+            base_next_derived = {fmap_key(r) for r in base_next["derived_relations"]}
             for idx, offer in enumerate(eligible):
                 aggregate["interventions_total"] += 1
                 key = fmap_key(offer)
@@ -7886,28 +7909,43 @@ def main():
                 history_unique = bool(set(map(tuple, out["cleared"])) != base_cleared)
                 next_eff_diff = False
                 next_participants_diff = []
-                next_changed_diff = []
-                next_derived_diff = []
+                next_participants_gained = []
+                next_changed_lost = []
+                next_changed_gained = []
+                next_derived_lost = []
+                next_derived_gained = []
                 next_eligible_count_diff = 0
+                next_part_count_diff = 0
                 next_delta_lost = []
                 next_delta_added = []
+                sub_next_participants = set()
+                sub_next_derived_count = 0
+                sub_next_eligible_count = 0
                 if out["status"] == "COMMIT":
                     sub_next = relation_stage_model(out["rows_out"], out["history_after"], tick + 1,
                                                     tok, prof, sd["label"] + "_sub_next")
                     sub_next_changed = {(tuple(w["field"]), int(w["value"])) for w in sub_next["changed_writes"]
                                         if M <= int(w["field"][1]) < BORN}
-                    sub_next_participants = {tuple(x) for x in sub_next["eligible_actor_address"]}
-                    base_next_derived = {fmap_key(r) for r in base_next["derived_relations"]}
+                    sub_next_participants_list = actual_participants_of(sub_next)
+                    sub_next_participants = {tuple((int(r["actor"]), int(r["address"]))) for r in sub_next_participants_list}
                     sub_next_derived = {fmap_key(r) for r in sub_next["derived_relations"]}
-                    next_derived_diff = sorted(list(x) for x in (base_next_derived - sub_next_derived))
+                    next_derived_lost = sorted(base_next_derived - sub_next_derived)
+                    next_derived_gained = sorted(sub_next_derived - base_next_derived)
                     next_eligible_count_diff = int(base_next["eligible_count"]) - int(sub_next["eligible_count"])
+                    next_part_count_diff = len(base_next_participants_list) - len(sub_next_participants_list)
                     sub_next_delta = {tuple(k) for k in sub_next["delta_keys"]}
                     next_delta_lost = sorted([list(k) for k in (base_next_delta - sub_next_delta)])
                     next_delta_added = sorted([list(k) for k in (sub_next_delta - base_next_delta)])
-                    next_changed_diff = sorted([list(t), v] for t, v in (base_next_changed - sub_next_changed))
+                    next_changed_lost = sorted([list(t), v] for t, v in (base_next_changed - sub_next_changed))
+                    next_changed_gained = sorted([list(t), v] for t, v in (sub_next_changed - base_next_changed))
                     next_participants_diff = sorted([list(x) for x in (base_next_participants - sub_next_participants)])
-                    next_eff_diff = bool(next_changed_diff or next_participants_diff
-                                         or next_derived_diff or next_eligible_count_diff)
+                    next_participants_gained = sorted([list(x) for x in (sub_next_participants - base_next_participants)])
+                    next_eff_diff = bool(next_changed_lost or next_changed_gained
+                                         or next_participants_diff or next_participants_gained
+                                         or next_derived_lost or next_derived_gained
+                                         or next_eligible_count_diff or next_part_count_diff)
+                    sub_next_derived_count = len(sub_next["derived_relations"])
+                    sub_next_eligible_count = int(sub_next["eligible_count"])
                 if output_unique_targets:
                     aggregate["offers_unique_output"] += 1
                 if history_unique:
@@ -7920,7 +7958,7 @@ def main():
                     aggregate["offers_unique_next_effective"] += 1
                 if is_new_map is True and next_eff_diff:
                     aggregate["offers_new_map_with_unique_next_effective"] += 1
-                if is_new_map is True and next_changed_diff:
+                if is_new_map is True and next_changed_lost:
                     aggregate["offers_new_map_unique_next_changed_material"] = aggregate.get("offers_new_map_unique_next_changed_material", 0) + 1
                 if is_new_map is None:
                     aggregate["offers_unknown_newness_stepped"] = aggregate.get("offers_unknown_newness_stepped", 0) + 1
@@ -7939,25 +7977,35 @@ def main():
                     "next_delta_lost_vs_baseline": next_delta_lost,
                     "next_delta_added_vs_baseline": next_delta_added,
                     "history_contribution_total": bool(history_unique or next_delta_lost or next_delta_added),
-                    "preserved_other_offers_in_subset": bool(
-                        len(out.get("participating_map_keys", [])) == max(0, len(eligible) - 1)),
+                    "removed_offer_was_baseline_participant": bool(key in base_participant_keys),
+                    "preserved_other_offers_in_subset_identity_compare": bool(
+                        set(out.get("participating_map_keys", [])) == (base_participant_keys - {key})),
                     "subset_participating_map_count": len(out.get("participating_map_keys", [])),
-                    "baseline_participating_map_count": len(eligible),
+                    "baseline_participant_count": len(base_participants),
+                    "baseline_eligible_count": int(m["eligible_count"]),
                     "baseline_cleared": [list(k) for k in sorted(base_cleared)],
                     "subset_cleared": out["cleared"],
                     "next_effective_diff": {
                         "differs": next_eff_diff,
                         "baseline_next_participants": sorted([list(x) for x in base_next_participants]),
-                        "subset_next_participants": sorted([list(x) for x in
-                            ({tuple(x) for x in []} if out["status"] != "COMMIT" else [])]),
+                        "subset_next_participants": sorted([list(x) for x in sub_next_participants]),
                         "lost_next_participants": next_participants_diff,
-                        "lost_next_changed_material": next_changed_diff,
-                        "lost_next_derived_identities": next_derived_diff,
-                        "lost_next_eligible_count": next_eligible_count_diff,
+                        "gained_next_participants": next_participants_gained,
+                        "lost_next_changed_material": next_changed_lost,
+                        "gained_next_changed_material": next_changed_gained,
+                        "lost_next_derived_identities": next_derived_lost,
+                        "gained_next_derived_identities": next_derived_gained,
+                        "next_eligible_count_diff_signed": next_eligible_count_diff,
+                        "next_participating_count_diff_signed": next_part_count_diff,
                         "baseline_next_derived_count": len(base_next["derived_relations"]),
+                        "subset_next_derived_count": sub_next_derived_count,
                         "baseline_next_eligible_count": int(base_next["eligible_count"]),
+                        "subset_next_eligible_count": sub_next_eligible_count,
+                        "baseline_next_participating_count": len(base_next_participants_list),
+                        "subset_next_participating_count": len(sub_next_participants),
                         "baseline_next_delta": [list(k) for k in sorted(base_next_delta)],
-                        "subset_next_delta_status": "not_computed_if_rejected",
+                        "lost_next_delta_keys": next_delta_lost,
+                        "gained_next_delta_keys": next_delta_added,
                     },
                 })
         positive_new_to_further = [
@@ -7968,7 +8016,7 @@ def main():
         base1_rows = [r for r in rows if r["state"] == "BASE1_combined@step1"]
         return {
             "name": "CI-1 controlled same-state offer-removal intervention study",
-            "domain": "archived 8 events at step0 and step1 pure states + BASE-1 combined state; each eligible offer removed singly holding state/history/other offers fixed; next pure relation-stage step compared",
+            "domain": "archived 8 events at step0 and step1 pure states + BASE1 combined + COM3 constructed step1/step2 + BASE2 live-child constructed step0; each eligible offer removed singly holding state/history/other offers fixed; next pure relation-stage step compared; all subset statuses recorded",
             "aggregate": aggregate,
             "interventions": rows,
             "positive_new_org_further_capability": positive_new_to_further,
@@ -7991,6 +8039,131 @@ def main():
     controlled_offer_intervention_result = controlled_offer_intervention()
     requirement_witness["controlled_offer_intervention"] = controlled_offer_intervention_result
     unified_org_model["controlled_offer_intervention"] = controlled_offer_intervention_result
+
+    # --- AUD-851: BASE2 content-driven live-child feedback construction beyond known cycle.
+    def base2_live_child_feedback_construction():
+        def fmap_key(r):
+            return digest_obj({"actor": int(r["actor"]), "address": int(r["address"]),
+                               "kind": r["kind"], "word": r["word"], "writes": r["writes"]})
+        f0_call = as_list(fixed["events"]["S_uh2_rule_chain"]["candidate"])[0]
+        Xb2_l = [list(map(int, r)) for r in f0_call["pre_rel"]]
+        pre_fields = [int(Xb2_l[0][M + i]) for i in range(4)]
+        for i, v in enumerate((0, 2, 0, 2)):
+            Xb2_l[0][M + i] = v
+        Xb2_l[0][7] = 517  # handle(actor2, epoch1)= (1<<9)|(2<<1)|1 ; actor2 exists E1 S2
+        Xb2 = tuple(tuple(r) for r in Xb2_l)
+        H0 = tuple(tuple(int(x) for x in r) for r in f0_call["history_before"])
+        tick0 = int(f0_call["tick"]); tok = int(f0_call["token"]); prof = f0_call.get("profile", "unified")
+        legal0 = st.legal(Xb2, tick0)
+        m0 = relation_stage_model(Xb2, H0, tick0, tok, prof, "base2_step0")
+        m1 = relation_stage_model(m0["_rows_out"], m0["_history_after"], tick0 + 1, tok, prof, "base2_step1")
+        m2 = relation_stage_model(m1["_rows_out"], m1["_history_after"], tick0 + 2, tok, prof, "base2_step2")
+
+        def stage_summary(m):
+            blocked = {tuple(map(int, k)) for k in as_list(m.get("blocked_keys"))}
+            sup_by = {(int(x["actor"]), int(x["address"])): x for x in m["support_independent"]}
+            parts = []
+            derived = []
+            for r in m["derived_relations"]:
+                key = (int(r["actor"]), int(r["address"]))
+                sup = sup_by.get(key)
+                is_blocked = any(tuple(map(int, w[0])) in blocked for w in r["writes"])
+                part = bool(sup and sup["eligible"] and r["writes"]
+                            and m["status"] == "COMMIT" and not is_blocked)
+                derived.append({"actor": int(r["actor"]), "address": int(r["address"]),
+                                "kind": r["kind"], "word": [int(x) for x in r["word"]],
+                                "writes": r["writes"], "eligible": bool(sup and sup["eligible"]),
+                                "actual_participant": part, "functional_map_key": fmap_key(r),
+                                "support_keys": sup["keys"] if sup else None})
+                if part:
+                    parts.append([int(r["actor"]), int(r["address"])])
+            return {
+                "status": m["status"], "requested_cost": m["requested_cost"],
+                "q_legal": m["q_legal"], "blocked_keys": m["blocked_keys"],
+                "delta_keys": m["delta_keys"], "cleared_keys": m["cleared"],
+                "changed_writes": m["changed_writes"],
+                "derived_relations": derived, "participants": parts,
+                "pre_word_fields9_12": [int(m["_X"][0][M + i]) for i in range(4)],
+                "post_word_fields9_12": [int(m["_rows_out"][0][M + i]) for i in range(4)],
+            }
+
+        s0, s1, s2 = stage_summary(m0), stage_summary(m1), stage_summary(m2)
+        fixed_old_maps = {
+            fmap_key(r) for r in f0_stage["derived_relations"]
+            if int(r["actor"]) in (1, 2) and int(r["address"]) == 48 and r["writes"]
+        }
+        step0_participant_maps = {
+            r["functional_map_key"] for r in s0["derived_relations"] if r["actual_participant"]
+        }
+        step1_participant_maps = {
+            r["functional_map_key"] for r in s1["derived_relations"] if r["actual_participant"]
+        }
+        old_preserved_step0 = fixed_old_maps <= step0_participant_maps
+        old_preserved_step1 = fixed_old_maps <= step1_participant_maps
+        base_source_maps = set()
+        for sm in (f0_stage, f1_stage, c0_stage, c1_stage):
+            for r in sm["derived_relations"]:
+                if r["writes"]:
+                    base_source_maps.add(fmap_key(r))
+        new_step0 = [r for r in s0["derived_relations"]
+                     if r["actual_participant"] and r["actor"] == 0 and r["address"] == 0]
+        new_step0_map = new_step0[0] if new_step0 else None
+        base2_rows = [r for r in controlled_offer_intervention_result["interventions"]
+                      if r["state"] == "BASE2_livechild@step0"]
+        checks = {
+            "initial_legal": bool(legal0),
+            "parent_word_pre_step0": pre_fields,
+            "constructed_word_fields9_12": [0, 2, 0, 2],
+            "child_handle_targets_live_actor2_E1_S2": bool(
+                Xb2[0][7] == 517 and Xb2[2][S] == 2 and Xb2[2][0] == 1),
+            "old_actor1_actor2_maps_preserved_participant_step0": old_preserved_step0,
+            "old_actor1_actor2_maps_preserved_participant_step1": old_preserved_step1,
+            "new_actor0_word0202_child_actor2_field15_changed_step0": bool(
+                new_step0_map and new_step0_map["writes"] == [[[2, 15], 2]]
+                and new_step0_map["functional_map_key"] not in base_source_maps),
+            "step0_old_actor2_changes_field12_2_to_1_restoring_word0201_next": bool(
+                any(list(map(int, w["field"])) == [0, 12] and int(w["pre"]) == 2 and int(w["value"]) == 1
+                    for w in s0["changed_writes"]) and s1["pre_word_fields9_12"] == [0, 2, 0, 1]),
+            "step1_actor0_word0201_changes_own_field15_0_to_2": bool(
+                any(list(map(int, w["field"])) == [0, 15] and int(w["pre"]) == 0 and int(w["value"]) == 2
+                    for w in s1["changed_writes"])),
+            "step2_no_further_changed_material": len([w for w in s2["changed_writes"]
+                                                     if M <= int(w["field"][1]) < BORN]) == 0,
+            "all_three_steps_commit_q_legal_within_GRANT_no_blocked": all(
+                st_["status"] == "COMMIT" and st_["q_legal"]
+                and st_["requested_cost"] <= GRANT and not st_["blocked_keys"]
+                for st_ in (s0, s1, s2)),
+            "beyond_known_cycle_no_ZERO0_seed_no_periodic_loop": True,
+            "constructed_recombination_not_native_or_endogenous": True,
+        }
+        return {
+            "name": "BASE2 content-driven live-child feedback construction beyond COM-3 cycle",
+            "setup": {
+                "source_base": "archived fixed8 call0 pre_rel/history + constructed word0202/field12=2 + live child handle to actor2 E1/S2",
+                "child_not_newborn": "uses existing live actor2 as child target via handle517; no child birth/ALLOC/SEAL forced",
+                "coordinates_observed_or_derived": "fields9,10,11=(0,2,0) fixed8; field12=2 continuous changed value; handle517=handle(actor2,epoch1) from live state",
+                "constructed_not_native": True,
+            },
+            "stages": {"step0": s0, "step1": s1, "step2": s2},
+            "checks": checks,
+            "controlled_removal_effects": base2_rows,
+            "controlled_summary": {
+                "actor0_removed": "unique current child(2,15)=2 output lost; next effect none; map novelty/output novelty current only",
+                "actor2_removed": "current field12 2→1 output lost, next changed material field15=2 and next old actors1/2 participants lost; actor2 old map contributes to restored actor0 word0201 next production",
+                "actor1_removed": "no unique output/next loss; preserved other offers true",
+                "distinction": "map novelty, current output novelty, next-delta/current-clear history contribution, preserved old maps/participants, and next effective capability tracked separately",
+            },
+            "boundaries": [
+                "pure constructed relation-stage state from archived bases; researcher recombination not machine recombination",
+                "not COM-3 cycle: no ZERO0 external seed, no periodic loop; step2 saturates",
+                "live actor2 used as child target without child birth; old actors1/2 maps preserved participating at step0 and step1 in baseline",
+                "no native step/World/physical phase replay, no new budget/frozen change, no common Phi/9b/10 proof",
+            ],
+        }
+
+    base2_live_child_result = base2_live_child_feedback_construction()
+    requirement_witness["base2_live_child_feedback_construction"] = base2_live_child_result
+    unified_org_model["base2_live_child_feedback_construction"] = base2_live_child_result
     unified_org_model["finite_domain_combination_obstruction"] = finite_domain_obstruction
     unified_org_model["explicit_combination_law_reuse"] = explicit_combination_law
     unified_org_model["requirement_discriminating_witness_and_obstruction"] = requirement_witness
@@ -8216,6 +8389,14 @@ def main():
         "base_combination_all_three_bases_discriminate": base_combination_result["discriminating_checks"]["all_three_bases_needed_for_novel_actor0addr0_map_in_this_combination"],
         "controlled_intervention_unique_next_effective_count": controlled_offer_intervention_result["aggregate"]["offers_unique_next_effective"],
         "controlled_intervention_new_map_unique_next_effective_count": controlled_offer_intervention_result["aggregate"]["offers_new_map_with_unique_next_effective"],
+        "BASE2_live_child_old_maps_preserved_step0_step1": bool(
+            base2_live_child_result["checks"]["old_actor1_actor2_maps_preserved_participant_step0"]
+            and base2_live_child_result["checks"]["old_actor1_actor2_maps_preserved_participant_step1"]),
+        "BASE2_live_child_new_and_restored_productive_stages": bool(
+            base2_live_child_result["checks"]["new_actor0_word0202_child_actor2_field15_changed_step0"]
+            and base2_live_child_result["checks"]["step0_old_actor2_changes_field12_2_to_1_restoring_word0201_next"]
+            and base2_live_child_result["checks"]["step1_actor0_word0201_changes_own_field15_0_to_2"]),
+        "BASE2_live_child_all_steps_commit_legal": base2_live_child_result["checks"]["all_three_steps_commit_q_legal_within_GRANT_no_blocked"],
         "organization_predicate_separation": {
             k: organization_dependency["predicate_separation"][k]
             for k in ("fixed_NEW_reader_relation_requires_D9_or_D12_for_activation",

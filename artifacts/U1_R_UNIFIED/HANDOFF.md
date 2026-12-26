@@ -925,3 +925,7 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-26 A · Q-GAP13-5 AUD-841—846 CI-1受控干预（零转移）
 
 [裁决](../../decisions/A_UH2_AUD841_846_CONTROLLED_INTERVENTION_NEW_ORG_CONTRIBUTION.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/BASE1_COMBINATION_AUDIT.md)、[产品使能v37](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受841-846；BASE-1解释修正；CI-1 19states/33offer-removal：newmap→next changed material 2例均COM3 constructed(step2 actor0addr0写9丢next old参与者及9→0；step1 ZERO0丢nextdelta/next9)；BASE1三offer无next effect；COM3 seed外部patch非新证据不扩周期；无原生/新预算/冻结改/MAP不例行修订；GAP13/U10/Φ OPEN，9b/10未通过。
+
+## 2026-12-26 A · Q-GAP13-5 AUD-847—852 CI修正/BASE2（零转移）
+
+[裁决](../../decisions/A_UH2_AUD847_852_CI_CORRECTION_BASE2_CONSTRUCTION.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/CI1_CONTROLLED_INTERVENTION_AUDIT.md)、[产品使能v38](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受847-852；CI源语义/度量修正36全COMMIT；COM3 shared cycle caveat；BASE2 beyond-cycle: old maps step0/1保持参与，new child(2,15)=2 step0，field12 2→1恢复word0201→step1 own15=2，step2饱和；移除actor2失next old参与者+next15；移除new失current仅；非native/内源/周期；无原生/新预算/冻结改/MAP不例行修订；GAP13/U10/Φ OPEN，9b/10未通过。

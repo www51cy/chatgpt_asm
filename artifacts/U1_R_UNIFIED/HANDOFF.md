@@ -957,3 +957,7 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-26 A · Q-GAP13-5 AUD-889—894 GJD/MCB结构界（零转移）
 
 [裁决](../../decisions/A_UH2_AUD889_894_SINGLETON_SUFFICIENCY_MCB_BOUND.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/GJD1_CAUSAL_DOMAIN_AUDIT.md)、[产品使能v45](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受889-894；GJD8/8 singleton containment0 multi projection；MCB1 per-target≤2 offers(324枚举243/81/0) raw trigger min2；scope单target非full joint；无原生/新预算/冻结改/MAP不例行修订；GAP13/U10/Φ OPEN，9b/10未通过。
+
+## 2026-12-26 A · Q-GAP13-5 AUD-895—900 MCB非压缩定理（零转移）
+
+[裁决](../../decisions/A_UH2_AUD895_900_MCB_COUNTS_NONCOMPRESSION.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/MCB1_STRUCTURAL_BOUND_AUDIT.md)、[产品使能v46](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受895-900；change-triple vs final-value区分(10/8)；MCB per-V计数/positive-key检查；global 2m非压缩(m1/2/3=2/4/6)；不全局≤2；无原生/新预算/冻结改/MAP不例行修订；GAP13/U10/Φ OPEN，9b/10未通过。

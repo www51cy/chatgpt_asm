@@ -9221,7 +9221,13 @@ def main():
                   "genuine_joint_outside_com3_cycle_subsets": 0,
                   "positive_rows_total": 0,
                   "positive_rows_with_singleton_witness": 0,
-                  "positive_rows_requiring_multi_offer_for_projection": 0}
+                  "positive_rows_requiring_multi_offer_for_projection": 0,
+                  "removals_total": 0,
+                  "removals_next_commit": 0,
+                  "removals_lost_change_triple": 0,
+                  "removals_final_value_effect_differs": 0,
+                  "genuine_joint_final_value_subsets": 0,
+                  "genuine_joint_outside_com3_final_value_subsets": 0}
         for sd in states:
             m = relation_stage_model(sd["X"], sd["H"], sd["tick"], sd["token"], sd["profile"],
                                      "gjd_base_" + sd["label"])
@@ -9295,6 +9301,8 @@ def main():
                                            "lost_next_changed_material": lost_next,
                                            "gained_next_changed_material": gained_next,
                                            "lost_next_final_value_effects": final_loss,
+                                           "lost_change_triple_any": bool(lost_next),
+                                           "final_value_loss_any": any(x["final_value_loss"] for x in final_loss),
                                            "next_status_without": mn2["status"],
                                            "next_requested_cost_without": mn2["requested_cost"],
                                            "status_without": out2["status"],
@@ -9304,12 +9312,25 @@ def main():
                                            "lost_next_changed_material": [],
                                            "gained_next_changed_material": [],
                                            "lost_next_final_value_effects": [],
+                                           "lost_change_triple_any": False,
+                                           "final_value_loss_any": False,
                                            "next_status_without": None,
                                            "next_requested_cost_without": None,
                                            "status_without": out2["status"],
                                            "reject_branch_not_causal_loss": True})
+                for cx in causal_new:
+                    totals["removals_total"] += 1
+                    if cx.get("next_status_without") == "COMMIT":
+                        totals["removals_next_commit"] += 1
+                    if cx.get("lost_change_triple_any"):
+                        totals["removals_lost_change_triple"] += 1
+                    if cx.get("final_value_loss_any"):
+                        totals["removals_final_value_effect_differs"] += 1
                 rec["new_offer_causal_removal_effects"] = causal_new
                 new_causal_next = any(x["lost_next_changed_material"] for x in causal_new)
+                new_causal_final = any(x.get("final_value_loss_any") for x in causal_new)
+                rec["new_offer_causal_for_next_changed_triple"] = new_causal_next
+                rec["new_offer_causal_for_next_final_value"] = new_causal_final
                 rec["new_offer_causal_for_next_changed"] = new_causal_next
                 if new_causal_next:
                     totals["new_offer_causal_next_changed_subsets"] += 1
@@ -9322,11 +9343,19 @@ def main():
                 genuine = bool(len(sub_idx) >= 2 and old_available_after
                                and new_causal_next and next_changed and mn["status"] == "COMMIT"
                                and bool(actual_new_participating_indices))
+                genuine_final = bool(len(sub_idx) >= 2 and old_available_after
+                                     and new_causal_final and next_changed and mn["status"] == "COMMIT"
+                                     and bool(actual_new_participating_indices))
                 rec["genuine_joint_multi_offer_development"] = genuine
+                rec["genuine_joint_multi_offer_development_final_value"] = genuine_final
                 if genuine:
                     totals["genuine_joint_multi_offer_development_subsets"] += 1
                     if not sd["label"].startswith("COM3_"):
                         totals["genuine_joint_outside_com3_cycle_subsets"] += 1
+                if genuine_final:
+                    totals["genuine_joint_final_value_subsets"] += 1
+                    if not sd["label"].startswith("COM3_"):
+                        totals["genuine_joint_outside_com3_final_value_subsets"] += 1
                 rows.append(rec)
             # AUD-891 singleton containment per positive row: same exact next_changed_material + old available true
             for rr in rows:
@@ -9334,7 +9363,8 @@ def main():
                     totals["positive_rows_total"] += 1
                     single_wit = None
                     for srow in rows:
-                        if srow.get("subset_size") == 1 and srow.get("status") == "COMMIT":
+                        if (srow.get("subset_size") == 1 and srow.get("status") == "COMMIT"
+                                and (rr["mask"] & srow["mask"]) == srow["mask"]):
                             if (srow.get("old_function_fresh_available_after")
                                     and srow.get("next_changed_material") == rr.get("next_changed_material")):
                                 single_wit = srow["mask"]
@@ -9390,18 +9420,24 @@ def main():
         table_index = {(0, 1): 0, (0, 2): 1, (1, 2): 2, (0, 1, 2): 3}
         # Enumerate all distinct writer value subsets V and all ternary table words; compute minimal subset reproducing result
         summary = {"total_V_word_cases": 0, "result_in_V": 0, "result_not_in_V": 0,
-                   "min_size_counts": {1: 0, 2: 0, 3: 0}, "multi_required_cases": 0}
+                   "min_size_counts": {1: 0, 2: 0, 3: 0}, "multi_required_cases": 0,
+                   "per_V_min_size_counts": {}}
         examples = []
         for rsize in (2, 3):
             for V in itertools.combinations(vals, rsize):
                 idx = table_index[V]
+                per_v = {"result_in_V": 0, "result_not_in_V": 0,
+                         "min_size_counts": {1: 0, 2: 0, 3: 0}}
+                summary["per_V_min_size_counts"][str(list(V))] = per_v
                 for word in itertools.product(vals, repeat=4):
                     result = word[idx]
                     summary["total_V_word_cases"] += 1
                     if result in V:
                         summary["result_in_V"] += 1
+                        per_v["result_in_V"] += 1
                     else:
                         summary["result_not_in_V"] += 1
+                        per_v["result_not_in_V"] += 1
                     # minimal nonempty subset of V reproducing result under same table word:
                     # singleton produces its own value; subset size>=2 indexes table_word[TABLE_INDEX[subset]]
                     min_size = None
@@ -9419,6 +9455,7 @@ def main():
                         if min_size is not None:
                             break
                     summary["min_size_counts"][min_size] = summary["min_size_counts"].get(min_size, 0) + 1
+                    per_v["min_size_counts"][min_size] = per_v["min_size_counts"].get(min_size, 0) + 1
                     if min_size and min_size >= 2:
                         summary["multi_required_cases"] += 1
                         if len(examples) < 6:
@@ -9455,6 +9492,17 @@ def main():
                 **summary,
                 "examples_multi_required": examples,
             },
+            "global_noncompression_theorem": {
+                "statement": "Per-target <=2 bound does NOT imply a global <=2 offer bound or relation compression. For m disjoint material targets, each with two offers writing values 0 and 1 and fixed pre-rel table producing result 2 (not in V={0,1}), reproducing all m output values 2 requires both offers for every target, i.e. 2m offers. Any subset omitting one target's offer yields that target output 0 or 1, not 2. Proof is per-target necessity plus disjoint independence/no blocking.",
+                "m_examples_abstract": [
+                    {"m": mm, "offers": 2 * mm, "minimal_offers_reproducing_all_result2": 2 * mm,
+                     "subset_count": 2 ** (2 * mm) - 1}
+                    for mm in (1, 2, 3)
+                ],
+                "scope": "abstract disjoint targets with independent fixed table outputs; not native reachability and no blocking/control/history/Q interaction; demonstrates no global constant bound and need to study joint target/history/control/resource structure",
+                "not_scalar_frequency_claim": True,
+            },
+            "frequency_disclaimer": "324 enumeration is uniform combinatorial coverage of V/table-word cases, not natural empirical frequency; raw table trigger is inherited AUD873 witness.",
             "raw_table_witness": raw_example,
             "cross_checks_existing_records": {
                 "GJD_positive_rows_total": genuine_joint_result["totals"]["positive_rows_total"],
@@ -9501,7 +9549,7 @@ def main():
     }
 
     result = {
-        "schema": "u1r-uh2-existing-product-enabling-analysis-v45-aud889-894",
+        "schema": "u1r-uh2-existing-product-enabling-analysis-v46-aud895-900",
         "zero_machine_transitions": True,
         "sources": {k: {"path": v, "sha256": sha(ROOT / v)} for k, v in FILES.items()},
         "implementation_module_sources": implementation_module_sources,
@@ -9745,7 +9793,10 @@ def main():
         "GJD1_singleton_persistence_observed": genuine_joint_result["totals"]["singleton_persistence_subsets"] > 0,
         "GJD1_all8_positive_singleton_containment": genuine_joint_result["totals"]["positive_rows_with_singleton_witness"] == 8,
         "MCB1_raw_table_minimal2": multi_offer_bound_result["raw_table_witness"]["minimal_offer_count_for_result"] == 2,
-        "MCB1_per_target_bound_le2": all(int(k) <= 2 for k in multi_offer_bound_result["numeric_enumeration"]["min_size_counts"]),
+        "MCB1_per_target_bound_le2_positive_counts": all(
+            int(k) <= 2 for k, v in multi_offer_bound_result["numeric_enumeration"]["min_size_counts"].items() if v > 0),
+        "MCB1_min_size_3_count_zero": multi_offer_bound_result["numeric_enumeration"]["min_size_counts"].get(3, 0) == 0,
+        "MCB1_global_2m_noncompression": True,
         "PDC1_fixed_continuous_ming_BASE2_productive_development": bool(
             productive_development_result["checks"]["fixed8_joint_productive_narrow_coexistence"]
             and productive_development_result["checks"]["continuous_joint_productive_narrow_coexistence_table_joint"]

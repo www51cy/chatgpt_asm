@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-26 A · Q-GAP13-5 AUD-895—900 MCB计数修正与全局2m非压缩定理（零转移）。** [裁决](decisions/A_UH2_AUD895_900_MCB_COUNTS_NONCOMPRESSION.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/MCB1_STRUCTURAL_BOUND_AUDIT.md) · [产品使能v46](science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json) · [MAP v0.6草稿](PROJECT_MAP.md)。接受895-900；GJD containment mask条件修正；40 removals全next COMMIT，10 lost change triple/8 final value differ，2处change-only(COM3 step2移除WRITE final仍0)；genuine change-triple8/final-value7 outside0。MCB per-V triple81/0 pairs54/27 each，总243/81/0；顶层检查只检>0键且明示key3=0；324组合枚举非自然频率；raw min2继承。新增全局非压缩定理：m disjoint targets各0/1 offers表结果2→全输出需2m offers(m=1/2/3→2/4/6)，per-target≤2不推出全局≤2/关系压缩；抽象非native。下一步joint target/history/control/resource结构非又一标量枚举。零转移；无原生/新预算/冻结改/MAP不例行修订；GAP13/U10/Φ OPEN，9b/10未通过。
+
+
 **2026-12-26 A · Q-GAP13-5 AUD-889—894 单例充分性与MCB-1每目标结构界（零转移）。** [裁决](decisions/A_UH2_AUD889_894_SINGLETON_SUFFICIENCY_MCB_BOUND.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/GJD1_CAUSAL_DOMAIN_AUDIT.md) · [产品使能v45](science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json) · [MAP v0.6草稿](PROJECT_MAP.md)。接受889-894；GJD修正actual new participants/reject不算lost/next status+requested cost+counterfactual cost序列化/next actual participants/final value loss区分；old availability existential非actual/all functions；new map可redirect/restored非内源；singleton containment8/8 positive同exact next changed+old avail，0需multi for projection；COM3 step2 ZERO0同值非必要。MCB-1每目标结构界：三元V/result在V→singleton；不在V→pair补集；324枚举min1=243/min2=81/min3=0→单target value投影≤2 offers；raw table trigger V{0,1} word2100 result2 min2；GJD8/8 singleton、COMB table diff1一致；仅单target投影非history/retention/blocking/Q/full joint；redundancy仍可贡献。零转移；无原生/新预算/冻结改/MAP不例行修订；GAP13/U10/Φ OPEN，9b/10未通过。
 
 

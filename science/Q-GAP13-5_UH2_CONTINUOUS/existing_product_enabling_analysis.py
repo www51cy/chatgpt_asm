@@ -6683,6 +6683,193 @@ def main():
     content_control_provenance_cycle_result = content_control_provenance_cycle()
     requirement_witness["content_control_provenance_cycle"] = content_control_provenance_cycle_result
     unified_org_model["content_control_provenance_cycle"] = content_control_provenance_cycle_result
+
+    # --- AUD-815: capability preservation + distinct further productive capability
+    # using archived wide external-input states and pure relation-stage continuations.
+    def content_capability_widening():
+        event_results = []
+        for ev_name in ("S_wide_absent_control", "S_wide_ascii_A", "S_wide_unicode_ming"):
+            ev = wide["events"][ev_name]
+            calls = as_list(ev.get("candidate"))
+            archive_call = calls[0]
+            tick0 = int(archive_call["tick"]); token0 = int(archive_call["token"])
+            profile0 = archive_call.get("profile", "unified")
+            stage_records = []
+            step0_model = None
+            cur_X = tuple(tuple(int(x) for x in r) for r in archive_call["pre_rel"])
+            cur_H = tuple(tuple(int(x) for x in r) for r in archive_call["history_before"])
+            for step in range(0, 3):
+                m = relation_stage_model(cur_X, cur_H, tick0 + step, token0, profile0,
+                                         "%s_cap_step%d" % (ev_name, step))
+                if step == 0:
+                    step0_model = m
+                blocked = {tuple(map(int, k)) for k in as_list(m.get("blocked_keys"))}
+                sup_by_key = {(int(x["actor"]), int(x["address"])): x for x in m["support_independent"]}
+                rels = []
+                for r in m["derived_relations"]:
+                    key = (int(r["actor"]), int(r["address"]))
+                    sup = sup_by_key.get(key)
+                    is_blocked = any(tuple(map(int, w[0])) in blocked for w in r["writes"])
+                    participant = bool(sup and sup["eligible"] and r["writes"]
+                                       and m["status"] == "COMMIT" and not is_blocked)
+                    rels.append({
+                        "actor": int(r["actor"]), "address": int(r["address"]),
+                        "kind": r["kind"], "word": [int(x) for x in r["word"]],
+                        "writes": r["writes"],
+                        "functional_map_key": digest_obj({"kind": r["kind"], "word": r["word"],
+                                                          "writes": r["writes"]}),
+                        "support_keys": sup["keys"] if sup else None,
+                        "eligible": bool(sup and sup["eligible"]),
+                        "actual_participant": participant,
+                        "identity_key": digest_obj(content_rel_identity(r)),
+                    })
+                changed_material = [w for w in m["changed_writes"]
+                                    if M <= int(w["field"][1]) < BORN]
+                stage_records.append({
+                    "step": step, "status": m["status"], "requested_cost": m["requested_cost"],
+                    "q_legal": m["q_legal"], "blocked_keys": m["blocked_keys"],
+                    "delta_keys": m["delta_keys"], "cleared_keys": m["cleared"],
+                    "changed_writes": m["changed_writes"],
+                    "changed_material_writes": changed_material,
+                    "derived_relations": rels,
+                    "participating_relations": [[r["actor"], r["address"]] for r in rels
+                                                if r["actual_participant"]],
+                    "state_rows_digest": digest_obj([list(r) for r in cur_X]),
+                    "state_history_digest": digest_obj([list(r) for r in cur_H]),
+                })
+                cur_X = m["_rows_out"]; cur_H = m["_history_after"]
+            for i, rec in enumerate(stage_records):
+                # attach post-state digests for equality/continuation
+                if i == 0:
+                    rec["post_state_rows_digest"] = stage_records[1]["state_rows_digest"]
+                    rec["post_state_history_digest"] = stage_records[1]["state_history_digest"]
+                elif i == 1:
+                    rec["post_state_rows_digest"] = stage_records[2]["state_rows_digest"]
+                    rec["post_state_history_digest"] = stage_records[2]["state_history_digest"]
+            s0, s1, s2 = stage_records
+            caps0 = {r["functional_map_key"]: r for r in s0["derived_relations"] if r["actual_participant"]}
+            caps1 = {r["functional_map_key"]: r for r in s1["derived_relations"] if r["actual_participant"]}
+            preserved = [caps1[k] for k in caps0 if k in caps1]
+            new_participants = [r for k, r in caps1.items() if k not in caps0]
+            new_material_productive = []
+            old_material_targets = {
+                (int(r["actor"]), tuple(w[0])) for k, r in caps0.items() for w in r["writes"]
+                if M <= int(w[0][1]) < BORN}
+            for r in new_participants:
+                changed_fields = {(int(r["actor"]), tuple(w[0])) for w in r["writes"]
+                                  if any(list(map(int, cw["field"])) == list(map(int, w[0]))
+                                         and int(cw["pre"]) != int(cw["value"])
+                                         for cw in s1["changed_material_writes"])}
+                # actual changed target is recorded in changed_material_writes target actor/field
+                changed_targets = {tuple(map(int, cw["field"])) for cw in s1["changed_material_writes"]}
+                targets = {tuple(map(int, w[0])) for w in r["writes"]}
+                if targets & changed_targets and targets - old_material_targets:
+                    new_material_productive.append({
+                        "actor": r["actor"], "address": r["address"], "kind": r["kind"],
+                        "word": r["word"], "writes": r["writes"],
+                        "changed_material_targets": [list(t) for t in sorted(targets & changed_targets)],
+                        "functional_map_key": r["functional_map_key"], "identity_key": r["identity_key"],
+                    })
+            old_alloc = [r for r in caps0.values() if r["kind"] == "ALLOC"]
+            consumed_old_not_preserved = [r for k, r in caps0.items() if k not in caps1]
+            # child target provenance: did step0 ALLOC create slot used by step1 new WRITE?
+            old_alloc_created_slots = sorted({
+                int(w[0][0]) for r in old_alloc for w in r["writes"]
+                if int(w[0][1]) <= 8 and int(w[0][0]) != int(r["actor"])})
+            new_write_target_actors = sorted({
+                int(t[0]) for r in new_material_productive for t in
+                [tuple(map(int, w[0])) for w in r["writes"]]})
+            alloc_created_new_target = bool(old_alloc_created_slots and new_write_target_actors
+                                            and set(new_write_target_actors) <= set(old_alloc_created_slots))
+            preserved_effective = len(preserved) > 0
+            new_distinct_productive = len(new_material_productive) > 0
+            new_nonmaterial = [
+                {"actor": r["actor"], "address": r["address"], "kind": r["kind"],
+                 "word": r["word"], "writes": r["writes"]}
+                for r in new_participants
+                if not any(r["functional_map_key"] == x["functional_map_key"]
+                           for x in new_material_productive)
+            ]
+            step0_archive_match = compare_model_to_archive(step0_model, archive_call)
+            event_results.append({
+                "event": ev_name, "token": token0,
+                "step0_archive_match_all_checks_true": all_checks_true(step0_archive_match),
+                "step0_archive_match": step0_archive_match,
+                "token_class": "ABSENT" if token0 == 1114112 else "EXTERNAL_WIDE_CHAR",
+                "archive_single_call_only": True,
+                "constructed_pure_next_steps": [1, 2],
+                "stages": stage_records,
+                "capability_analysis": {
+                    "step0_effective_capability_count": len(caps0),
+                    "step0_effective_capabilities": [
+                        {"actor": r["actor"], "address": r["address"], "kind": r["kind"],
+                         "word": r["word"], "writes": r["writes"], "functional_map_key": r["functional_map_key"]}
+                        for r in caps0.values()],
+                    "preserved_effective_capability_count": len(preserved),
+                    "preserved_effective_capabilities": [
+                        {"actor": r["actor"], "address": r["address"], "kind": r["kind"],
+                         "word": r["word"], "writes": r["writes"], "functional_map_key": r["functional_map_key"]}
+                        for r in preserved],
+                    "consumed_or_replaced_old_capabilities": [
+                        {"actor": r["actor"], "address": r["address"], "kind": r["kind"],
+                         "word": r["word"], "writes": r["writes"], "functional_map_key": r["functional_map_key"]}
+                        for r in consumed_old_not_preserved],
+                    "new_distinct_participating_capability_count": len(new_participants),
+                    "new_distinct_material_productive_capabilities": new_material_productive,
+                    "new_material_productive_count": len(new_material_productive),
+                    "new_distinct_nonmaterial_capabilities": new_nonmaterial,
+                    "preserve_earlier_effective_capability": preserved_effective,
+                    "generate_distinct_further_productive_capability": new_distinct_productive,
+                    "both_property_holds": bool(preserved_effective and new_distinct_productive),
+                    "old_alloc_created_slots": old_alloc_created_slots,
+                    "new_material_write_target_actors": new_write_target_actors,
+                    "old_alloc_created_target_slot_used_by_new_write": alloc_created_new_target,
+                    "step0_changed_outputs": s0["changed_material_writes"],
+                    "step1_changed_outputs": s1["changed_material_writes"],
+                    "step2_no_participants_or_changes": bool(
+                        len(s2["participating_relations"]) == 0 and len(s2["changed_writes"]) == 0),
+                    "step2_derived_count": len(s2["derived_relations"]),
+                },
+            })
+        by_event = {x["event"]: x for x in event_results}
+        ming = by_event["S_wide_unicode_ming"]
+        ascii_ev = by_event["S_wide_ascii_A"]
+        absent = by_event["S_wide_absent_control"]
+        return {
+            "name": "CAP-1 external-wide-input content-derived capability widening study",
+            "status": "BOUNDED_CONSTRUCTED_WITNESS_FOR_PRESERVATION_PLUS_DISTINCT_PRODUCTIVE_CAPABILITY",
+            "domain": "three archived widechar6 events (ABSENT, ASCII A token65, Unicode Ming token26126) plus 2 pure relation-stage continuations each from archived rows_out/history_after; no arbitrary material patch and no native step",
+            "capability_definition": {
+                "content_derived_identity": "(actor,address,kind,word,reads,writes) from frozen derive",
+                "effective_capability": "participating relation: eligible support, nonempty writes, status COMMIT, no whole-writer blocked key",
+                "preservation": "same functional_map (kind,word,writes) remains participating at next step; same-value output allowed; no general snapshot identity equation claimed",
+                "distinct_further_productive_capability": "new participating functional map not present at previous step, writing a changed material target not among old material targets",
+                "not_imposed": ["monotonic growth", "mandatory closed loop", "periodic count extension", "arbitrary material patch", "universal old causal necessity"],
+            },
+            "events": event_results,
+            "discriminating_result": {
+                "absent_control_no_capability": not absent["capability_analysis"]["both_property_holds"],
+                "ascii_A_no_distinct_new_productive_capability": not ascii_ev["capability_analysis"]["generate_distinct_further_productive_capability"],
+                "unicode_ming_holds_preserve_and_extend": ming["capability_analysis"]["both_property_holds"],
+                "ming_preserved_effective_caps": ming["capability_analysis"]["preserved_effective_capabilities"],
+                "ming_new_distinct_material_productive_caps": ming["capability_analysis"]["new_distinct_material_productive_capabilities"],
+                "ming_old_alloc_created_target_slot_used_by_new_write": ming["capability_analysis"]["old_alloc_created_target_slot_used_by_new_write"],
+                "ming_step2_saturation": ming["capability_analysis"]["step2_no_participants_or_changes"],
+                "external_wide_input_allowed_and_used": True,
+                "arbitrary_material_patch_not_used": True,
+                "constructed_pure_next_step_not_native": True,
+            },
+            "boundaries": [
+                "widechar6 archive has only single calls; steps1-2 are pure constructed relation-stage continuations, not archived/native runs",
+                "external wide token26126 is actual archived input provenance; absent/ASCII controls actual archived events; no arbitrary material patch",
+                "property holds for Ming instance under recorded step1 constraints; not universal; old ALLOC consumed/replaced while old WRITE map preserved; child target slot created by old ALLOC is content provenance, not full causal proof",
+                "step2 has no active derived/participating relations after HALT/stop; no loop/growth claimed; relation-stage boundary excludes physical phase replay; no common Phi/9b/10 proof",
+            ],
+        }
+
+    content_capability_widening_result = content_capability_widening()
+    requirement_witness["content_capability_widening"] = content_capability_widening_result
+    unified_org_model["content_capability_widening"] = content_capability_widening_result
     unified_org_model["finite_domain_combination_obstruction"] = finite_domain_obstruction
     unified_org_model["explicit_combination_law_reuse"] = explicit_combination_law
     unified_org_model["requirement_discriminating_witness_and_obstruction"] = requirement_witness
@@ -6707,7 +6894,7 @@ def main():
     }
 
     result = {
-        "schema": "u1r-uh2-existing-product-enabling-analysis-v31-aud805-810",
+        "schema": "u1r-uh2-existing-product-enabling-analysis-v32-aud811-816",
         "zero_machine_transitions": True,
         "sources": {k: {"path": v, "sha256": sha(ROOT / v)} for k, v in FILES.items()},
         "implementation_module_sources": implementation_module_sources,
@@ -6876,6 +7063,10 @@ def main():
         "control_provenance_P0_6_to_0_from_derived_ZERO0": content_control_provenance_cycle_result["checks"]["P0_change_6_to_0_caused_by_derived_ZERO0_commit"],
         "control_provenance_period2_cycle": content_control_provenance_cycle_result["checks"]["period_2_cycle_after_step2"],
         "control_provenance_all_steps_commit_legal_GRANT": content_control_provenance_cycle_result["checks"]["all_steps_commit_q_legal_within_GRANT_no_blocked"],
+        "capability_widening_unicode_ming_holds_preserve_extend": content_capability_widening_result["discriminating_result"]["unicode_ming_holds_preserve_and_extend"],
+        "capability_widening_absent_ascii_controls_fail": bool(
+            content_capability_widening_result["discriminating_result"]["absent_control_no_capability"]
+            and content_capability_widening_result["discriminating_result"]["ascii_A_no_distinct_new_productive_capability"]),
         "organization_predicate_separation": {
             k: organization_dependency["predicate_separation"][k]
             for k in ("fixed_NEW_reader_relation_requires_D9_or_D12_for_activation",

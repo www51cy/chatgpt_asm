@@ -901,3 +901,7 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-26 A · Q-GAP13-5 AUD-805—810 COM-3控制溯源/周期2（零转移）
 
 [裁决](../../decisions/A_UH2_AUD805_810_CONTROL_PROVENANCE_PERIOD2_CYCLE.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/COM2_FEEDBACK_CHAIN_AUDIT.md)、[产品使能v31](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受805-810；COM-3 seed控制word1002于actor0 addr4，step1 derive ZERO0实际写P0 6→0+word0201写15=2(4参与,40717)；step2 target改9写2/control1002→1022/word2201不支持(40713)；step3 old重激活写9=0(word恢复0201,40704)；step4 field9表冲突解析2(comp8,40721)；step5=3、step6=4精确周期2；六步COMMIT/Q合法≤GRANT/无blocked且均changed；非固定扫址/非native/非递归增长/seed外部允许/无新归档；无原生/新预算/冻结改/MAP不例行修订；GAP13/U10/Φ OPEN，9b/10未通过。
+
+## 2026-12-26 A · Q-GAP13-5 AUD-811—816 CAP-1能力保持扩展（零转移）
+
+[裁决](../../decisions/A_UH2_AUD811_816_CAPABILITY_PRESERVATION_WIDENING.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/COM3_CONTROL_CYCLE_AUDIT.md)、[产品使能v32](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受811-816；CAP-1实际widechar6三事件(ABSENT/ASCII65/Ming26126)+2纯续步无任意patch：Ming step0 ALLOC24+WRITE36(field10 1→2)；step1保持WRITE36 map、消耗ALLOC24(child slot1 created used by new写)、新HALT控制+WRITE12 actor1 field10 3→2，COMMIT29962/Q合法/无blocked；step2停止；ABSENT/ASCII无新productive；仅Ming preservation+extension true；非周期/单调/闭环/普遍/因果必然；无原生/新预算/冻结改/MAP不例行修订；GAP13/U10/Φ OPEN，9b/10未通过。

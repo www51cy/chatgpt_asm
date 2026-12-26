@@ -11175,10 +11175,20 @@ def main():
                         if Dset and not Wset:
                             P_maps = [r for r in m["derived_relations"] if r.get("writes")]
                             raw_proposals = []
+                            potential_changing_maps = []
                             for r in P_maps:
-                                for c, v in r["writes"]:
+                                rwrites = r.get("writes")
+                                is_elig = any(fmap_key_rel(r) == fmap_key_rel(e) for e in elig) if elig else False
+                                for c, v in rwrites:
                                     cc = (int(c[0]), int(c[1]))
                                     raw_proposals.append((cc, int(v), int(X[cc[0]][cc[1]])))
+                                    if int(v) != int(X[cc[0]][cc[1]]):
+                                        potential_changing_maps.append({
+                                            "map": {"actor": int(r["actor"]), "address": int(r["address"]),
+                                                    "kind": r["kind"], "word": r["word"], "writes": rwrites},
+                                            "coord": list(cc), "proposed_value": int(v), "current_value": int(X[cc[0]][cc[1]]),
+                                            "map_currently_eligible": is_elig,
+                                        })
                             all_raw_equal_current = all(v == cur for _, v, cur in raw_proposals)
                             elist = list(elig)
                             nsub = max(0, (1 << len(elist)) - 1)
@@ -11208,17 +11218,36 @@ def main():
                                 cls = "support_reachability_insufficient"
                             else:
                                 cls = "combination_selection_or_intervention_limit"
+                            potential_changing_maps_to_check = []
+                            for pm in potential_changing_maps:
+                                if not pm["map_currently_eligible"]:
+                                    rr_obj = next((r for r in P_maps
+                                                   if int(r["actor"]) == pm["map"]["actor"]
+                                                   and int(r["address"]) == pm["map"]["address"]
+                                                   and r["word"] == pm["map"]["word"]), None)
+                                    hyp = None
+                                    if rr_obj is not None:
+                                        out_h = compose_subset(X, H, sd["tick"] + si, m, [rr_obj])
+                                        hyp = {
+                                            "status": out_h["status"], "requested_cost": out_h["requested_cost"],
+                                            "q_legal": out_h["status"] == "COMMIT",
+                                            "changed_material": out_h["changed_material"],
+                                        }
+                                    potential_changing_maps_to_check.append(pm | {
+                                        "hypothetical_single_map_if_selected_not_authorized": hyp})
                             frontier_record = {
                                 "origin": sd["name"], "trajectory": sname, "stage": si,
+                                "is_unsuppressed_baseline_trajectory": bool(sname == "baseline"),
                                 "D_count": len(Dset), "W_count": len(Wset),
                                 "P_derived_nonempty_write_count": len(P_maps),
                                 "raw_proposal_count": len(raw_proposals),
                                 "raw_proposals_all_equal_current": all_raw_equal_current,
+                                "potential_changing_maps": potential_changing_maps_to_check,
                                 "eligible_offer_count": len(elist),
                                 "eligible_subset_count_evaluated": subset_eval_count,
                                 "subset_enumeration_includes_empty": True,
                                 "any_eligible_subset_output_change": any_subset_output_change,
-                                "max_changed_rows_in_subset": subset_changed_rows_max,
+                                "max_changed_coordinates_in_subset": subset_changed_rows_max,
                                 "any_q_reject": any_q_reject, "any_credit_reject": any_credit_reject,
                                 "classification": cls,
                             }
@@ -11322,6 +11351,18 @@ def main():
                 "total_eligible_subset_evaluations": sum(x["eligible_subset_count_evaluated"] for x in frontier_records),
                 "any_q_reject": any(x["any_q_reject"] for x in frontier_records),
                 "any_credit_reject": any(x["any_credit_reject"] for x in frontier_records),
+                "baseline_vs_intervention_counts": {
+                    "unsuppressed_baseline": sum(1 for x in frontier_records if x["is_unsuppressed_baseline_trajectory"]),
+                    "intervention": sum(1 for x in frontier_records if not x["is_unsuppressed_baseline_trajectory"]),
+                    "classification_counts_baseline": {
+                        cls: sum(1 for x in frontier_records if x["is_unsuppressed_baseline_trajectory"] and x["classification"] == cls)
+                        for cls in ("existing_output_space_exhausted", "support_reachability_insufficient",
+                                    "combination_selection_or_intervention_limit")},
+                    "classification_counts_intervention": {
+                        cls: sum(1 for x in frontier_records if not x["is_unsuppressed_baseline_trajectory"] and x["classification"] == cls)
+                        for cls in ("existing_output_space_exhausted", "support_reachability_insufficient",
+                                    "combination_selection_or_intervention_limit")},
+                },
             }
             def find_stage(origin, traj_prefix, stage):
                 return next((x for x in ledger_stages if x["origin"] == origin
@@ -11352,7 +11393,7 @@ def main():
                 "examples": examples,
                 "output_frontier_constraint": {
                     "immediate_condition": "Let P(X) be all derived nonempty-write maps at (X,t). If every proposed (c,v) of every r in P(X) has v=X(c), then every subset U of P produces only current values, no multi-value conflict table can trigger, and any legal commit Y equals X (rejection leaves X); adding/retaining history differences or selecting among these maps cannot create new values without new state/input/derivation.",
-                    "evaluation_method": "for each ledger stage with D nonempty and W empty, do not change X or H; inspect all P(X) raw write proposals; enumerate all nonempty subsets of existing eligible maps via pure composition with Q/GRANT checks",
+                    "evaluation_method": "for each ledger stage with D nonempty and W empty, do not change X or H; inspect all P(X) raw write proposals; enumerate all subsets (including the empty subset) of existing eligible maps via pure composition with Q/GRANT checks",
                     "aggregate": frontier_agg,
                     "stage_results": frontier_records,
                     "scope": "finite relation-stage combinatorial counterfactual; subset existence does not authorise machine selection or new trajectory; no global impossibility beyond same X,t/derived rule; time/input/new derivation may change P(X)",
@@ -11597,6 +11638,235 @@ def main():
     causal_endpoint_result = causal_endpoint_discrimination()
     requirement_witness["causal_endpoint_discrimination"] = causal_endpoint_result
     unified_org_model["causal_endpoint_discrimination"] = causal_endpoint_result
+
+    def joint_composition_candidate():
+        def fmap_key_r(r):
+            return digest_obj({"actor": int(r_attr(r, "actor")), "address": int(r_attr(r, "address")),
+                               "kind": r_attr(r, "kind"), "word": [int(x) for x in r_attr(r, "word")],
+                               "writes": [[list(map(int, w[0])), int(w[1])] for w in r_attr(r, "writes")]})
+        f0c = as_list(fixed["events"]["S_uh2_rule_chain"]["candidate"])[0]
+        wming = wide["events"]["S_wide_unicode_ming"]["candidate"][0]
+        wascii = wide["events"]["S_wide_ascii_A"]["candidate"][0]
+        uc1p = ROOT / "artifacts/U1_R_UNIFIED/unified_material_uc1/uc1_result.json"
+        uc1 = json.loads(uc1p.read_text(encoding="utf-8"))
+        w4 = tuple(int(x) for x in uc1["length4_validation"]["rows"][10]["word"])
+        w8 = tuple(int(x) for x in wming["pre_rel"][0][45:49])
+        w12 = tuple(int(x) for x in wascii["pre_rel"][0][49:53])
+        Xbase = tuple(tuple(int(x) for x in r) for r in f0c["pre_rel"])
+        Hbase = tuple(tuple(int(x) for x in r) for r in f0c["history_before"])
+        tick0, tok0, prof0 = int(f0c["tick"]), int(f0c["token"]), f0c.get("profile", "unified")
+        Xc = [list(r) for r in Xbase]
+        Xc[0][13:25] = list(w4) + list(w8) + list(w12)
+        Xc = tuple(tuple(r) for r in Xc)
+        Xsh = [list(r) for r in Xc]
+        Xsh[0][9] = 0; Xsh[0][12] = 1
+        Xsh = tuple(tuple(r) for r in Xsh)
+
+        # old exact offers from archived fixed8 call0 stage0
+        m0 = relation_stage_model(Xbase, Hbase, tick0, tok0, prof0, "jcc_old_ident")
+        parts0 = (list(prepare_native(Xbase, m0.get("_eligible_relations", []))["participating"])
+                  if m0["status"] == "COMMIT" else [])
+        old_keys = frozenset(fmap_key_r(r) for r in parts0)
+
+        def apply_subset(X, H, t, base_m, remove_keys):
+            elig = list(base_m.get("_eligible_relations", []))
+            sub = [r for r in elig if fmap_key_r(r) not in remove_keys]
+            prep = prepare_native(X, sub)
+            req = (int(base_m["base_cost"]) + int(base_m["history_fixed_cost"])
+                   + int(base_m["latent_retention_cost"]) + int(base_m["compare_cost"])
+                   + int(prep["composition_cost"]))
+            status = "COMMIT"; rows = X; union = {}
+            if req > GRANT:
+                status = "CREDIT_REJECT"
+            else:
+                union = commit_native(prep)
+                cand = st.patch(X, union)
+                if not st.legal(cand, t):
+                    status = "Q_REJECT"
+                else:
+                    rows = cand
+            delta = {(j, k): (int(H[j][k]), int(X[j][k])) for j in range(C)
+                     for k in range(BORN + 1) if int(H[j][k]) != int(X[j][k])}
+            cleared = set()
+            if status == "COMMIT":
+                for r in prep["participating"]:
+                    cleared |= eff(r) & set(delta)
+            hnew, _ = clr._latent_history(H, X, delta, frozenset(cleared))
+            changed = []
+            if status == "COMMIT":
+                for k, v in sorted(union.items()):
+                    pre = int(X[k[0]][k[1]])
+                    if pre != int(v):
+                        changed.append({"field": [int(k[0]), int(k[1])], "pre": pre, "value": int(v)})
+            return {
+                "status": status, "q_legal": bool(status == "COMMIT"), "requested_cost": req,
+                "blocked_keys": [list(x) for x in prep.get("blocked_keys", [])],
+                "rows": rows, "history": hnew, "participating": list(prep["participating"]),
+                "changed_fields": changed,
+            }
+
+        def run_trajectory(mode, n=10):
+            if mode == "equal_value_sham":
+                X, H = Xsh, Hbase
+            else:
+                X, H = Xc, Hbase
+            records = []
+            prev_w = {}
+            for si in range(n):
+                m = relation_stage_model(X, H, tick0 + si, tok0, prof0, "jcc_%s_%d" % (mode, si))
+                remove_keys = set()
+                if mode == "old_cut_stage0" and si == 0:
+                    remove_keys = set(old_keys)
+                elif mode == "old_cut_sustained":
+                    remove_keys = set(old_keys)
+                elif mode == "equal_value_sham" and si == 0:
+                    remove_keys = set(old_keys)
+                elig = list(m.get("_eligible_relations", []))
+                hit_remove = bool(remove_keys and any(fmap_key_r(r) in remove_keys for r in elig))
+                if hit_remove:
+                    out = apply_subset(X, H, tick0 + si, m, remove_keys)
+                    Y, Hn, status, qlegal = out["rows"], out["history"], out["status"], out["q_legal"]
+                    req, blocked, parts = out["requested_cost"], out["blocked_keys"], out["participating"]
+                    changed = out["changed_fields"]
+                else:
+                    Y, Hn, status = m["_rows_out"], m["_history_after"], m["status"]
+                    qlegal = bool(m.get("q_legal", status == "COMMIT" and not m.get("blocked_keys")))
+                    req = int(m["requested_cost"]); blocked = [list(x) for x in m.get("blocked_keys", [])]
+                    parts = (list(prepare_native(X, elig)["participating"]) if status == "COMMIT" else [])
+                    changed = [{"field": [int(w["field"][0]), int(w["field"][1])],
+                                "pre": int(w["pre"]), "value": int(w["value"])} for w in m["changed_writes"]]
+                Wdict = {}
+                for j in range(C):
+                    for k in range(BORN + 1):
+                        if int(Y[j][k]) != int(X[j][k]):
+                            Wdict[(j, k)] = (int(X[j][k]), int(Y[j][k]))
+                mat_changed = [{"field": [j, k], "pre": Wdict[(j, k)][0], "value": Wdict[(j, k)][1]}
+                               for (j, k) in sorted(Wdict) if M <= k < BORN]
+                ctrl_changed = [{"field": [j, k], "pre": Wdict[(j, k)][0], "value": Wdict[(j, k)][1]}
+                                for (j, k) in sorted(Wdict) if k < M]
+                # actual get reader audit on pre-state for committed participants
+                act = tuple(i for i, r in enumerate(X) if r[S] in (2, 3))
+                occ = tuple(i for i, r in enumerate(X) if r[S])
+                reader_edges = []
+                for rr in parts:
+                    tr = {}
+                    relmod.derive(X, int(r_attr(rr, "actor")), int(r_attr(rr, "address")),
+                                  tick0 + si, occ, act, audit=tr)
+                    got = {(int(k[0]), int(k[1])) for k, _ in tr.get("consumed", ())}
+                    overlap = sorted(set(prev_w) & got)
+                    if overlap:
+                        reader_edges.append({
+                            "reader": [int(r_attr(rr, "actor")), int(r_attr(rr, "address")),
+                                       r_attr(rr, "kind"), [int(x) for x in r_attr(rr, "word")]],
+                            "previous_product_coords": [list(c) for c in overlap],
+                            "previous_product_values_after": [prev_w[c][1] for c in overlap],
+                            "current_material_output_nonempty": bool(mat_changed),
+                        })
+                records.append({
+                    "stage": si, "status": status, "q_legal": qlegal,
+                    "requested_cost": req, "within_GRANT": bool(req <= GRANT),
+                    "blocked_keys": blocked, "suppressed_old_at_stage": hit_remove,
+                    "eligible_count": len(elig),
+                    "all_eligible_committed": bool(
+                        set(fmap_key_r(r) for r in elig if not (hit_remove and fmap_key_r(r) in remove_keys))
+                        == set(fmap_key_r(r) for r in parts)),
+                    "participants": [rel_dict(r) for r in parts],
+                    "derived_offer_count": len(m.get("derived_relations", [])),
+                    "changed_material": mat_changed, "changed_controls": ctrl_changed,
+                    "material_output_nonempty": bool(mat_changed),
+                    "reader_edges_from_previous_material_product": reader_edges,
+                    "rows_after": [list(map(int, r)) for r in Y],
+                    "history_after": [list(map(int, r)) for r in Hn],
+                })
+                prev_w = (j, k, v) and {}
+                prev_w = {c: v for c, v in Wdict.items() if M <= c[1] < BORN}
+                X, H = Y, Hn
+            prod_edges = [{"stage": s["stage"], "edges": [e for e in s["reader_edges_from_previous_material_product"]
+                                                          if e["current_material_output_nonempty"]]}
+                          for s in records if any(e["current_material_output_nonempty"]
+                                                 for e in s["reader_edges_from_previous_material_product"])]
+            return {
+                "mode": mode,
+                "records": records,
+                "material_output_stages": [s["stage"] for s in records if s["material_output_nonempty"]],
+                "reader_edge_stages": [s["stage"] for s in records if s["reader_edges_from_previous_material_product"]],
+                "productive_reader_output_stages": [x["stage"] for x in prod_edges],
+                "productive_reader_edges": prod_edges,
+                "all_stages_commit_q_legal_within_GRANT": all(
+                    s["status"] == "COMMIT" and s["q_legal"] and s["within_GRANT"] and not s["blocked_keys"]
+                    for s in records),
+                "all_eligible_committed_every_stage": all(s["all_eligible_committed"] for s in records),
+                "stage0_material_output": records[0]["changed_material"] if records else [],
+                "final_stage_material_output": records[-1]["changed_material"] if records else [],
+            }
+
+        traj_base = run_trajectory("candidate_baseline", 10)
+        traj_cut = run_trajectory("old_cut_stage0", 10)
+        traj_cut_s = run_trajectory("old_cut_sustained", 10)
+        traj_sham = run_trajectory("equal_value_sham", 10)
+        return {
+            "name": "JCC-1 falsifiable minimal composed relation-stage candidate with old-gated actual reader/output chain",
+            "construction": {
+                "base_original": "fixed8 archived S_uh2_rule_chain call0 pre_rel/history_before unchanged except three material word blocks in row0",
+                "patched_material_only": "row0 fields13..24 = words W4,W8,W12; all controls/status/other rows/history/tick/token unchanged",
+                "words": {
+                    "W4_actor0_addr4_fields13_16": list(w4),
+                    "W8_actor0_addr8_fields17_20": list(w8),
+                    "W12_actor0_addr12_fields21_24": list(w12),
+                    "provenance": {
+                        "W4": {"source": "artifacts/U1_R_UNIFIED/unified_material_uc1/uc1_result.json",
+                               "sha256": sha(uc1p), "node": "length4_validation.rows[10]", "word": "1010", "pair": "2,0"},
+                        "W8": {"source": FILES["widechar6"], "sha256": sha(ROOT / FILES["widechar6"]),
+                               "node": "events.S_wide_unicode_ming.candidate[0].pre_rel[0][45:49]"},
+                        "W12": {"source": FILES["widechar6"], "sha256": sha(ROOT / FILES["widechar6"]),
+                                "node": "events.S_wide_ascii_A.candidate[0].pre_rel[0][49:53]"},
+                    },
+                },
+                "old_exact_offer_keys": sorted(old_keys),
+                "no_new_cells_slots_or_frozen_law_change": True,
+                "constructed_candidate_not_native_or_endogenous": True,
+            },
+            "baseline_candidate": traj_base,
+            "paired_controls": {
+                "old_cut_stage0": traj_cut,
+                "old_cut_sustained": traj_cut_s,
+                "equal_value_sham_preinstall_old_products_and_suppress_old_stage0": traj_sham,
+                "no_forced_reader": {
+                    "baseline_suppresses_no_offer_after_stage0": True,
+                    "all_post_suppression_eligible_committed_all_stages": traj_base["all_eligible_committed_every_stage"],
+                    "no_external_reader_selected_or_subset_forced": True,
+                    "all_committed_by_frozen_atomic_composition": True,
+                },
+            },
+            "falsifiable_predictions": {
+                "baseline_material_output_stages": traj_base["material_output_stages"],
+                "baseline_productive_reader_output_stages": traj_base["productive_reader_output_stages"],
+                "old_cut_material_output_stages": traj_cut["material_output_stages"],
+                "old_cut_sustained_material_output_stages": traj_cut_s["material_output_stages"],
+                "sham_material_output_stages": traj_sham["material_output_stages"],
+                "old_cut_loses_later_material_outputs": bool(
+                    set(traj_base["material_output_stages"]) - set(traj_cut["material_output_stages"])),
+                "old_contribution_cut_changes_productive_reader_chain": bool(
+                    traj_base["productive_reader_edges"] != traj_cut["productive_reader_edges"]),
+                "sham_old_equal_value_preinstall_differs_from_old_cut": bool(
+                    traj_sham["material_output_stages"] != traj_cut["material_output_stages"]),
+                "candidate_old_gated_actual_reconsumption_observed": bool(
+                    traj_base["productive_reader_output_stages"]
+                    and set(traj_base["material_output_stages"]) - set(traj_cut["material_output_stages"])),
+                "predicted_counterexample": "if old_cut still produces same reader/output chain or sham==cut under frozen law, candidate falsified; if repeated beyond horizon only via hidden forced reader, reject",
+            },
+            "scope": {
+                "pure_relation_stage_constructed_candidate_not_native_run": True,
+                "not_endogenous_natural_lineage_or_recursive_accumulation": True,
+                "finite_horizon10_periodicity_observed_not_global_theorem": True,
+                "requires_independent_D_review_and_user_authorization_before_any_native": True,
+                "no_frozen_physics_budget_change": True,
+            },
+        }
+
+    joint_composition_result = joint_composition_candidate()
+    requirement_witness["joint_composition_candidate"] = joint_composition_result
+    unified_org_model["joint_composition_candidate"] = joint_composition_result
     unified_org_model["finite_domain_combination_obstruction"] = finite_domain_obstruction
     unified_org_model["explicit_combination_law_reuse"] = explicit_combination_law
     unified_org_model["requirement_discriminating_witness_and_obstruction"] = requirement_witness
@@ -11621,7 +11891,7 @@ def main():
     }
 
     result = {
-        "schema": "u1r-uh2-existing-product-enabling-analysis-v58-aud967-972",
+        "schema": "u1r-uh2-existing-product-enabling-analysis-v59-aud973-978",
         "zero_machine_transitions": True,
         "sources": {k: {"path": v, "sha256": sha(ROOT / v)} for k, v in FILES.items()},
         "implementation_module_sources": implementation_module_sources,
@@ -11938,6 +12208,18 @@ def main():
             and causal_endpoint_result["support_balance_ledger"]["output_frontier_constraint"]["aggregate"]["stages_D_nonempty_W_empty"] == 45),
         "SBL1_longest_material_W_run": causal_endpoint_result["support_balance_ledger"]["longest_consecutive_nonempty_material_W_stages"],
         "SBL1_ablation_pre_diff_distribution": causal_endpoint_result["summary"]["ablation_pre_edit_diff_count_distribution"],
+        "SBL1_frontier_baseline10_intervention35": bool(
+            causal_endpoint_result["support_balance_ledger"]["output_frontier_constraint"]["aggregate"]["baseline_vs_intervention_counts"]["unsuppressed_baseline"] == 10
+            and causal_endpoint_result["support_balance_ledger"]["output_frontier_constraint"]["aggregate"]["baseline_vs_intervention_counts"]["intervention"] == 35),
+        "JCC1_candidate_constructed_from_archived_words": bool(
+            joint_composition_result["construction"]["words"]["W4_actor0_addr4_fields13_16"] == [1, 0, 1, 0]
+            and joint_composition_result["construction"]["words"]["W8_actor0_addr8_fields17_20"] == [0, 2, 2, 1]
+            and joint_composition_result["construction"]["words"]["W12_actor0_addr12_fields21_24"] == [2, 2, 2, 2]),
+        "JCC1_baseline_all_stages_commit_legal": joint_composition_result["baseline_candidate"]["all_stages_commit_q_legal_within_GRANT"],
+        "JCC1_baseline_productive_reader_output_stage_count": len(joint_composition_result["baseline_candidate"]["productive_reader_output_stages"]),
+        "JCC1_old_cut_loses_later_material_outputs": joint_composition_result["falsifiable_predictions"]["old_cut_loses_later_material_outputs"],
+        "JCC1_no_forced_reader_all_eligible_committed": joint_composition_result["baseline_candidate"]["all_eligible_committed_every_stage"],
+        "JCC1_sham_preinstall_observation": joint_composition_result["paired_controls"]["equal_value_sham_preinstall_old_products_and_suppress_old_stage0"]["material_output_stages"],
         "CTS1_channels_instruction_word_history_resource_present": bool(
             coupled_target_synthesis_result["channel_presence_counts"]["instruction_word_overlap"] > 0
             and coupled_target_synthesis_result["channel_presence_counts"]["history_delta_clear_coupling"] > 0

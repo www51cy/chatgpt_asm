@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-26 A · Q-GAP13-5 AUD-973—978 JCC-1具体可证伪组合候选（零转移）。** [裁决](decisions/A_UH2_AUD973_978_JCC1_FALSIFIABLE_COMPOSITION_CANDIDATE.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/JCE1_V58_OUTPUT_FRONTIER_INHERITANCE_AUDIT.md) · [产品使能v59](science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json) · [MAP v0.6草稿](PROJECT_MAP.md)。接受973-978有限核验且不重复账本；边际修evaluation_method含空集/max changed coords；frontier基线10干预35/支持可达详情（BASE2 actor2addr48 raw(0,12)1 vs2非eligible；假设选中Q合法40712仅诊断）。交付JCC-1：fixed8 archived call0原件仅patch row0 material fields13-24三既有词块 W4(1010 UC1)/W8(0221 Ming)/W12(2222 ASCII)，controls/history/tick/token不变。纯关系阶段horizon10：baseline全10 COMMIT/Q/≤GRANT/全eligible提交（无强制reader），material输出0..9，productive actual-get reader-output8 stages(1,2,4,5,6,7,8,9);旧maps写9/12启动actor0 WRITE16并使stage4-9 period-2实际读/写9。old_cut_stage0/sustained仅输出0-2丢3-9；等值sham预置9=0,12=1+suppress old跑满10阶段（材料值承载，非隐藏事件）。候选非原生/自然/累积，待独立D复审+用户授权；无原生/新预算/冻结改/MAP不例行修订；GAP13/U10/Φ OPEN，9b/10未通过。
+
+
 **2026-12-26 A · Q-GAP13-5 AUD-967—972 产出边界三分法与组合约束（零转移）。** [裁决](decisions/A_UH2_AUD967_972_OUTPUT_FRONTIER_COMPOSITION_CONSTRAINTS.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/JCE1_V57_OUTPUT_FRONTIER_CAUSAL_AUDIT.md) · [产品使能v58](science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json) · [MAP v0.6草稿](PROJECT_MAP.md)。接受967-972；修C_eff材料计数、可再生字面量（计算最长材料W连续段3/38非空W阶段，非通用detector）、消融pre_diff分布9=6单/1空/2双与范围flag。实现45无产出阶段全部eligible子集含空121次纯组合：三分法38穷尽(fixed8 4/BASE2 18/CONS1 11/CPX 5)+2支撑可达不足(BASE2)+5组合选择(continuous4/fixed8 1)，无Q/信用拒绝；即时条件：P(X)全部提案v=X(c)则任何子集无新值。记录下轮约束：旧机制exact身份+actual贡献生产值改变后续真实派生/供值/目标，后继输出被真实再消费；同物理最小单元+宽字符通路；先数学/构造可证伪，D复审/用户授权后才原生；不扩台账。零转移；无原生/新预算/冻结改/MAP不例行修订；GAP13/U10/Φ OPEN，9b/10未通过。
 
 

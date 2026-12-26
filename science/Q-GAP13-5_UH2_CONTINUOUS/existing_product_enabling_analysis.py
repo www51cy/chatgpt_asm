@@ -10667,27 +10667,36 @@ def main():
                         all_keys.append(k)
             new_keys = sorted(k for k in all_keys if k not in set(old_keys))
 
-            def run_suppress(target_keys, start_stage=0):
+            def run_suppress(target_keys, start_stage=0, once=False):
                 tset = set(target_keys)
                 X, H = sd["X"], sd["H"]
                 stages = []
                 suppressed = []
+                hit_done = False
                 for si in range(HORIZON):
                     m = relation_stage_model(X, H, sd["tick"] + si, sd["token"], sd["profile"],
                                              "jce_%s_sup_%d" % (sd["name"], si))
                     elig = list(m.get("_eligible_relations", []))
-                    has_hit = si >= start_stage and any(fmap_key_rel(r) in tset for r in elig)
+                    has_hit = (si >= start_stage and any(fmap_key_rel(r) in tset for r in elig)
+                               and (not once or not hit_done))
+                    derived_here = sorted({fmap_key_rel(r) for r in m["derived_relations"]
+                                           if fmap_key_rel(r) in tset})
                     if has_hit:
                         sub = [r for r in elig if fmap_key_rel(r) not in tset]
                         out = compose_subset(X, H, sd["tick"] + si, m, sub)
                         suppressed.append(si)
+                        hit_done = True
                         cur_rows, cur_hist = out["rows"], out["history"]
                         status, req = out["status"], out["requested_cost"]
                         changed = out["changed_material"]
+                        parts_here = out["participating"]
                     else:
                         cur_rows, cur_hist = m["_rows_out"], m["_history_after"]
                         status, req = m["status"], m["requested_cost"]
                         changed = [w for w in m["changed_writes"] if M <= int(w["field"][1]) < BORN]
+                        parts_here = (list(prepare_native(m["_X"], m.get("_eligible_relations", []))["participating"])
+                                      if m["status"] == "COMMIT" else [])
+                    part_here = sorted({fmap_key_rel(r) for r in parts_here if fmap_key_rel(r) in tset})
                     brows = base[si]["m"]["_rows_out"]; bhist = base[si]["m"]["_history_after"]
                     row_diff = [[j, k] for j in range(C) for k in range(len(brows[j]))
                                 if int(cur_rows[j][k]) != int(brows[j][k])]
@@ -10697,24 +10706,43 @@ def main():
                     consumer_any = False
                     consumer_declared = []
                     consumer_window = []
+                    consumer_actual_get = []
+                    consumer_auto_old = []
                     consumer_rel_sample = []
                     if diff_coords and si + 1 < HORIZON:
+                        nxtm = base[si + 1]["m"]
+                        nhX = nxtm["_X"]
+                        nact = tuple(j for j, r in enumerate(nhX) if r[S] in (2, 3))
+                        nocc = tuple(j for j, r in enumerate(nhX) if r[S])
                         for rr in base[si + 1]["participating"]:
                             declared = {tuple(int(x) for x in k) for k, _ in r_attr(rr, "reads")}
                             eset = eff(rr)
+                            tr = {}
+                            relmod.derive(nhX, int(rr["actor"]), int(rr["address"]),
+                                          sd["tick"] + si + 1, nocc, nact, audit=tr)
+                            got = {(int(k[0]), int(k[1])) for k, _ in tr.get("consumed", ())}
+                            old_only = {(int(k[0]), int(k[1])) for k, _ in tr.get("old_only", ())}
                             if eset & diff_coords:
                                 consumer_any = True
                                 d_ov = sorted(eset & diff_coords & declared)
                                 w_ov = sorted((eset - declared) & diff_coords)
+                                g_ov = sorted(got & diff_coords)
+                                o_ov = sorted(old_only & diff_coords)
                                 if d_ov:
                                     consumer_declared.extend(d_ov)
                                 if w_ov:
                                     consumer_window.extend(w_ov)
+                                if g_ov:
+                                    consumer_actual_get.extend(g_ov)
+                                if o_ov:
+                                    consumer_auto_old.extend(o_ov)
                                 if len(consumer_rel_sample) < 4:
                                     consumer_rel_sample.append({
                                         "actor": int(rr["actor"]), "address": int(rr["address"]),
                                         "declared_overlap": [list(x) for x in d_ov],
                                         "window_or_epoch_overlap": [list(x) for x in w_ov],
+                                        "actual_get_consumed_overlap": [list(x) for x in g_ov],
+                                        "old_only_overlap": [list(x) for x in o_ov],
                                     })
                     stages.append({
                         "stage": si, "status": status, "requested_cost": req,
@@ -10724,9 +10752,13 @@ def main():
                         "complete_rows_equal": not row_diff, "complete_history_equal": not hist_diff,
                         "history_0_10": int(cur_hist[0][10]),
                         "baseline_history_0_10": int(bhist[0][10]),
+                        "target_exact_derived_keys": derived_here,
+                        "target_participating_keys": part_here,
                         "consumer_eff_overlap": consumer_any,
                         "consumer_declared_read_overlap_coords": [list(x) for x in sorted(set(consumer_declared))[:12]],
                         "consumer_window_epoch_overlap_coords": [list(x) for x in sorted(set(consumer_window))[:12]],
+                        "consumer_actual_get_consumed_overlap_coords": [list(x) for x in sorted(set(consumer_actual_get))[:12]],
+                        "consumer_old_only_overlap_coords": [list(x) for x in sorted(set(consumer_auto_old))[:12]],
                         "consumer_relation_sample": consumer_rel_sample,
                     })
                     X, H = cur_rows, cur_hist
@@ -10747,9 +10779,15 @@ def main():
                         stages[-1]["complete_rows_equal"] and stages[-1]["complete_history_equal"]),
                     "consumer_eff_overlap_observed": any(s["consumer_eff_overlap"] for s in stages),
                     "consumer_declared_read_overlap_observed": any(s["consumer_declared_read_overlap_coords"] for s in stages),
+                    "consumer_actual_get_consumed_overlap_observed": any(s["consumer_actual_get_consumed_overlap_coords"] for s in stages),
+                    "consumer_old_only_overlap_observed": any(s["consumer_old_only_overlap_coords"] for s in stages),
                     "consumer_window_epoch_overlap_only": bool(
                         any(s["consumer_eff_overlap"] for s in stages)
                         and not any(s["consumer_declared_read_overlap_coords"] for s in stages)),
+                    "recovery_stage_after_release": next(
+                        (ii for ii in range((min(suppressed) + 1) if suppressed else 0, HORIZON)
+                         if all(stages[j]["complete_rows_equal"] and stages[j]["complete_history_equal"]
+                                for j in range(ii, HORIZON))), None),
                     "all_stages_commit_q_legal_within_GRANT": all(
                         s["status"] == "COMMIT" and s["requested_cost"] <= GRANT for s in stages),
                 }
@@ -10813,9 +10851,62 @@ def main():
                     minimal_sets[str(start_stage)] = [x["keys"] for x in hits if x["key_count"] == mc]
                 else:
                     minimal_sets[str(start_stage)] = []
+            # one-shot first eligible dropout then release (single map and all old maps)
+            one_shot_individual = {}
+            for k in old_keys:
+                rr = run_suppress([k], 0, once=True)
+                sup_stage = rr["suppressed_stages"][0] if rr["suppressed_stages"] else None
+                one_shot_individual[k] = {
+                    "one_shot_suppressed_stage": sup_stage,
+                    "subset_changed_material_at_suppressed_stage": (
+                        rr["stage_records"][sup_stage]["changed_material"] if sup_stage is not None else []),
+                    "subsequent_exact_derived_stages": [
+                        s["stage"] for s in rr["stage_records"]
+                        if sup_stage is not None and s["stage"] > sup_stage
+                        and k in s["target_exact_derived_keys"]],
+                    "subsequent_participating_stages": [
+                        s["stage"] for s in rr["stage_records"]
+                        if sup_stage is not None and s["stage"] > sup_stage
+                        and k in s["target_participating_keys"]],
+                    "complete_recovery_stage": rr["recovery_stage_after_release"],
+                    "final_rows_diff_count": rr["stage_records"][-1]["rows_diff_count"],
+                    "final_history_diff_count": rr["stage_records"][-1]["history_diff_count"],
+                    "final_rows_diff_coords": rr["stage_records"][-1]["rows_diff_coords"],
+                    "final_history_diff_coords": rr["stage_records"][-1]["history_diff_coords"],
+                    "final_complete_equal_baseline": rr["final_complete_rows_history_equal_baseline"],
+                    "all_stages_commit_q_legal_within_GRANT": rr["all_stages_commit_q_legal_within_GRANT"],
+                }
+            all_old_once = run_suppress(old_keys, 0, once=True)
+            all_old_once_summary = {
+                "target_keys": sorted(old_keys),
+                "suppressed_stages": all_old_once["suppressed_stages"],
+                "subsequent_derived_mask_by_stage": [
+                    [s["stage"], sorted(k for k in old_keys if k in s["target_exact_derived_keys"])]
+                    for s in all_old_once["stage_records"]],
+                "subsequent_participating_mask_by_stage": [
+                    [s["stage"], sorted(k for k in old_keys if k in s["target_participating_keys"])]
+                    for s in all_old_once["stage_records"]],
+                "final_rows_diff_count": all_old_once["stage_records"][-1]["rows_diff_count"],
+                "final_history_diff_count": all_old_once["stage_records"][-1]["history_diff_count"],
+                "final_rows_diff_coords": all_old_once["stage_records"][-1]["rows_diff_coords"],
+                "final_history_diff_coords": all_old_once["stage_records"][-1]["history_diff_coords"],
+                "complete_recovery_stage": all_old_once["recovery_stage_after_release"],
+                "final_complete_equal_baseline": all_old_once["final_complete_rows_history_equal_baseline"],
+                "all_stages_commit_q_legal_within_GRANT": all_old_once["all_stages_commit_q_legal_within_GRANT"],
+            }
+            new_first_derived = {}
+            for k in new_keys:
+                stages_derived = [si for si in range(HORIZON)
+                                  if any(fmap_key_rel(r) == k for r in base[si]["m"]["derived_relations"])]
+                new_first_derived[k] = stages_derived[0] if stages_derived else None
             results.append({
                 "state": sd["name"], "archived_old": sd["archived_old"],
                 "old_key_count": len(old_keys), "new_key_count": len(new_keys),
+                "first_dropout_then_release_old_map": one_shot_individual,
+                "all_old_maps_stage0_dropout_then_release": all_old_once_summary,
+                "new_key_first_baseline_derived_stage": new_first_derived,
+                "new_actual_keys_derived_at_stage0": sorted(
+                    k for k in new_actual_keys if new_first_derived.get(k) == 0),
                 "old_key_results": old_results,
                 "old_subsequent_interval_results": old_subsequent,
                 "new_key_results": new_results,
@@ -10856,6 +10947,60 @@ def main():
                      ["set_level_simultaneous_suppression"]
                      if x["interval_start_stage"] == 1 and x["key_count"] == 2
                      and x["complete_future_effective_state_diff_any_stage"]), None),
+                "all_old_maps_from_stage1_complete_state_equal_states": [
+                    r["state"] for r in results
+                    if any(x["interval_start_stage"] == 1 and x["key_count"] == r["old_key_count"]
+                           and not x["complete_future_effective_state_diff_any_stage"]
+                           for x in r["set_level_simultaneous_suppression"])],
+                "all_old_maps_from_stage1_history_only_exception_states": [
+                    r["state"] for r in results
+                    if any(x["interval_start_stage"] == 1 and x["key_count"] == r["old_key_count"]
+                           and x["complete_future_effective_state_diff_any_stage"]
+                           and x["history_only_diff_no_rows_diff"]
+                           for x in r["set_level_simultaneous_suppression"])],
+                "single_first_dropout_recovery_states_by_key": {
+                    r["state"]: {k: v["complete_recovery_stage"]
+                                 for k, v in r["first_dropout_then_release_old_map"].items()
+                                 if k in r["old_initial_actual_contribution_keys"]}
+                    for r in results},
+                "all_old_stage0_dropout_release_equal_states": [
+                    r["state"] for r in results
+                    if r["all_old_maps_stage0_dropout_then_release"]["final_complete_equal_baseline"]],
+                "all_old_stage0_dropout_release_diff_states": {
+                    r["state"]: {
+                        "final_rows_diff_count": r["all_old_maps_stage0_dropout_then_release"]["final_rows_diff_count"],
+                        "final_history_diff_count": r["all_old_maps_stage0_dropout_then_release"]["final_history_diff_count"],
+                        "final_rows_diff_coords": r["all_old_maps_stage0_dropout_then_release"]["final_rows_diff_coords"],
+                        "final_history_diff_coords": r["all_old_maps_stage0_dropout_then_release"]["final_history_diff_coords"],
+                    } for r in results
+                    if not r["all_old_maps_stage0_dropout_then_release"]["final_complete_equal_baseline"]},
+                "new_actual_keys_derived_at_stage0_by_state": {
+                    r["state"]: r["new_actual_keys_derived_at_stage0"] for r in results},
+                "new_key_label_is_set_difference_not_formation_proof": True,
+                "consumer_actual_get_overlap_old_keys_by_state": {
+                    r["state"]: sorted(k for k, v in r["old_key_results"].items()
+                                       if v["consumer_actual_get_consumed_overlap_observed"])
+                    for r in results},
+                "consumer_old_only_overlap_old_keys_by_state": {
+                    r["state"]: sorted(k for k, v in r["old_key_results"].items()
+                                       if v["consumer_old_only_overlap_observed"])
+                    for r in results},
+                "consumer_actual_get_overlap_new_keys_by_state": {
+                    r["state"]: sorted(k for k, v in r["new_key_results"].items()
+                                       if v["consumer_actual_get_consumed_overlap_observed"])
+                    for r in results},
+                "consumer_old_only_overlap_new_keys_by_state": {
+                    r["state"]: sorted(k for k, v in r["new_key_results"].items()
+                                       if v["consumer_old_only_overlap_observed"])
+                    for r in results},
+                "mechanism_boundary_summary": {
+                    "fixed8_single_dropout_recovery": "each old map absent once is compensated by the other writing its field; both re-participate stages1-2; endpoint stage3 equal; this is compensatory recovery not steady repeated production",
+                    "fixed8_joint_stage0_dropout": "both old maps exact-derivable stages1-3 but Eff∩delta empty/no participation; material diffs (0,9),(0,12),(0,15) and 3 history diffs persist; individual recovery does not imply set recovery",
+                    "continuous_BASE2_single_dropout": "old map remains derivable later but does not re-participate; endpoint differences persist (continuous2 rows/2 history; BASE2 2 rows/3 history)",
+                    "CPX_all_old_first_absence": "no endpoint catchup (1 row/1 history difference remains)",
+                    "CONS1_all_old_stage0_once_release": "returns completely equal baseline; sustained pair suppression remains the history-only H(0,10) counterexample",
+                    "baseline_recurrent_productive_effect": "subsequent-interval old contribution keys empty in all 5 trajectories; no recurrent productive certificate",
+                },
             },
             "scope_qualification": {
                 "joint_positive_is_initial_contribution_availability_consumer_eff_overlap_not_productive_renewal": True,
@@ -10863,6 +11008,17 @@ def main():
                 "consumer_eff_overlap_not_actual_causal_consumption_certificate": True,
                 "history_only_set_level_effect_not_output_or_accumulation_proof": True,
                 "individual_no_effect_does_not_imply_set_no_effect_CONS1": True,
+                "first_absent_then_release_recovery_is_compensatory_not_steady_recurrent_production": True,
+                "joint_old_stage0_absence_can_fail_even_when_each_single_absence_recovers": True,
+                "actual_get_audit_distinguishes_consumed_vs_old_only_but_not_output_causal_effect": True,
+                "new_key_is_participating_map_set_difference_not_new_formation_identity_proof": True,
+                "strong_recurrent_productive_certificate_requires": [
+                    "subsequent independent interval complete future-effective output difference",
+                    "actual get reader consumption of same product and downstream output counterfactual",
+                    "same mechanism provenance/retention not history-only",
+                    "joint old retention and distinct new formation/consumption conditions",
+                ],
+                "current_boolean_true_would_not_be_sufficient_production_certificate": True,
             },
             "conclusion": "Separates initial old causal contribution from subsequent-interval recurrent productive contribution; complete future-effective state, declared-vs-window consumer decomposition and minimal set-level suppression show JCE initial positives do not establish productive renewal; CONS1 pair reveals history-only joint effect missed by per-map endpoints; no global impossibility/endogenous formation/accumulation proof and no new constructed variants.",
             "boundaries": [
@@ -10901,7 +11057,7 @@ def main():
     }
 
     result = {
-        "schema": "u1r-uh2-existing-product-enabling-analysis-v54-aud943-948",
+        "schema": "u1r-uh2-existing-product-enabling-analysis-v55-aud949-954",
         "zero_machine_transitions": True,
         "sources": {k: {"path": v, "sha256": sha(ROOT / v)} for k, v in FILES.items()},
         "implementation_module_sources": implementation_module_sources,
@@ -11181,6 +11337,13 @@ def main():
         "JCE1_recurrent_productive_renewal_established_states": causal_endpoint_result["summary"]["recurrent_productive_renewal_established_states"],
         "JCE1_CONS1_set_level_pair_counterexample_present": causal_endpoint_result["summary"]["history_only_pair_counterexample_CONS1_start1"] is not None,
         "JCE1_CPX_old_redundant_keys": causal_endpoint_result["summary"]["negative_old_redundant_by_state"].get("CPX_constructed", []),
+        "JCE1_all_old_stage1_equal_excludes_CONS1": (
+            "CONS1_constructed" not in causal_endpoint_result["summary"]["all_old_maps_from_stage1_complete_state_equal_states"]
+            and "CONS1_constructed" in causal_endpoint_result["summary"]["all_old_maps_from_stage1_history_only_exception_states"]),
+        "JCE1_fixed8_single_dropout_recovery_stage3": all(
+            v == 3 for v in causal_endpoint_result["summary"]["single_first_dropout_recovery_states_by_key"]["fixed8_archived_call0"].values()),
+        "JCE1_new_actual_stage0_derived_count": sum(
+            len(v) for v in causal_endpoint_result["summary"]["new_actual_keys_derived_at_stage0_by_state"].values()),
         "CTS1_channels_instruction_word_history_resource_present": bool(
             coupled_target_synthesis_result["channel_presence_counts"]["instruction_word_overlap"] > 0
             and coupled_target_synthesis_result["channel_presence_counts"]["history_delta_clear_coupling"] > 0

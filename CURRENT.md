@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-26 A · Q-GAP13-5 AUD-949—954 首次缺失释放恢复/get审计（零转移）。** [裁决](decisions/A_UH2_AUD949_954_RELEASE_RECOVERY_GET_AUDIT.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/JCE1_V54_RELEASE_RECOVERY_CAUSAL_AUDIT.md) · [产品使能v55](science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json) · [MAP v0.6草稿](PROJECT_MAP.md)。接受949-954；纠正歧义：stage1起全old抑制rows/history相等只fixed8/cont/BASE2/CPX，CONS1为例外H(0,10)history-only。首次缺失释放：fixed8单缺失actor1/2互补写(0,9)/(0,12)后stage1/2参与stage3追平(补偿非再产)；fixed8双old仅stage0缺失后stage1-3可派生但Eff∩delta空无参与，材料(0,9)(0,12)(0,15)+3hist差异保持；continuous/BASE2单缺失后无再参与，终点2/2与2/3差异；CPX未追平(0,10)；CONS all-old仅stage0失配释放全等。derive(audit)分actual get vs old_only；CPX新键9cc4/b090含old_only(2,4)自动追加；4/9 new actual键stage0已派生→new只是集合差非形成证明。强生产性门槛记录current recurrent仍全负。零转移；无原生/新预算/冻结改/MAP不例行修订；GAP13/U10/Φ OPEN，9b/10未通过。
+
+
 **2026-12-26 A · Q-GAP13-5 AUD-943—948 JCE-1后续区间/集合层纠偏（零转移）。** [裁决](decisions/A_UH2_AUD943_948_JCE1_RECURRENCE_COUNTEREXAMPLE.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/JCE1_V53_INDEPENDENT_CAUSAL_AUDIT.md) · [产品使能v54](science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json) · [MAP v0.6草稿](PROJECT_MAP.md)。接受943-948；撤回productive renewal强解释。排序set列表→两次重跑JSON SHA一致确定性；后续stage1独立old抑制4阳性键/states全零差异，从stage1全体old map同时抑制全等→recurrent_productive_renewal_established_states=[]；weak joint只fixed8/continuous/BASE2且仅initial contribution+availability+Eff overlap非再次贡献；consumer分declared reads vs window/epoch Eff overlap且非因果消费证书。CONS1双old同时抑制from0/from1 rows全等、H(0,10) baseline0 vs2 stages1-3、min set size2、history-only无输出/declared consumer；集合反例保留；CPX/CONS负结果。19map/set抑制全COMMIT/Q/≤GRANT。零转移；无原生/新预算/冻结改/MAP不例行修订；GAP13/U10/Φ OPEN，9b/10未通过。
 
 

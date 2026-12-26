@@ -1,0 +1,436 @@
+{
+  "audited_commit": "4ee61605e250908b6cba6b44e40f4638b6569a7b",
+  "evidence_sha256": "8958a7ef88c4ec1823749ea62746e5377931145e342cc5aefeaf11d87cdf9b84",
+  "baseline_stage_matches": 5,
+  "independent_removal_matches": 8,
+  "continuation_matches": 24,
+  "checks": [
+    {
+      "removed_at": 0,
+      "offer": [
+        0,
+        0
+      ],
+      "subset_checks": 4,
+      "continuation_matches": 3
+    },
+    {
+      "removed_at": 0,
+      "offer": [
+        2,
+        48
+      ],
+      "subset_checks": 4,
+      "continuation_matches": 3
+    },
+    {
+      "removed_at": 1,
+      "offer": [
+        2,
+        0
+      ],
+      "subset_checks": 4,
+      "continuation_matches": 3
+    },
+    {
+      "removed_at": 1,
+      "offer": [
+        0,
+        0
+      ],
+      "subset_checks": 4,
+      "continuation_matches": 3
+    },
+    {
+      "removed_at": 2,
+      "offer": [
+        2,
+        0
+      ],
+      "subset_checks": 4,
+      "continuation_matches": 3
+    },
+    {
+      "removed_at": 0,
+      "offer": [
+        1,
+        48
+      ],
+      "subset_checks": 4,
+      "continuation_matches": 3
+    },
+    {
+      "removed_at": 1,
+      "offer": [
+        1,
+        48
+      ],
+      "subset_checks": 4,
+      "continuation_matches": 3
+    },
+    {
+      "removed_at": 2,
+      "offer": [
+        1,
+        48
+      ],
+      "subset_checks": 4,
+      "continuation_matches": 3
+    }
+  ],
+  "single_old_offer_endpoints": [
+    [
+      {
+        "stage": 0,
+        "row_diff": [],
+        "history_diff": [],
+        "clear_baseline": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            0,
+            9
+          ],
+          [
+            0,
+            12
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "clear_removal": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            0,
+            9
+          ],
+          [
+            0,
+            12
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      {
+        "stage": 1,
+        "row_diff": [],
+        "history_diff": [],
+        "delta_equal": true,
+        "R0_equal": true,
+        "actor1_available": true,
+        "actor1_participates": true
+      },
+      {
+        "stage": 2,
+        "row_diff": [],
+        "history_diff": [],
+        "delta_equal": true,
+        "R0_equal": true,
+        "actor1_available": true,
+        "actor1_participates": true
+      },
+      {
+        "stage": 3,
+        "row_diff": [],
+        "history_diff": [],
+        "delta_equal": true,
+        "R0_equal": true,
+        "actor1_available": true,
+        "actor1_participates": true
+      }
+    ],
+    [
+      {
+        "stage": 1,
+        "row_diff": [],
+        "history_diff": [],
+        "clear_baseline": [
+          [
+            0,
+            12
+          ],
+          [
+            2,
+            10
+          ]
+        ],
+        "clear_removal": [
+          [
+            0,
+            12
+          ],
+          [
+            2,
+            10
+          ]
+        ]
+      },
+      {
+        "stage": 2,
+        "row_diff": [],
+        "history_diff": [],
+        "delta_equal": true,
+        "R0_equal": true,
+        "actor1_available": true,
+        "actor1_participates": true
+      },
+      {
+        "stage": 3,
+        "row_diff": [],
+        "history_diff": [],
+        "delta_equal": true,
+        "R0_equal": true,
+        "actor1_available": true,
+        "actor1_participates": true
+      },
+      {
+        "stage": 4,
+        "row_diff": [],
+        "history_diff": [],
+        "delta_equal": true,
+        "R0_equal": true,
+        "actor1_available": true,
+        "actor1_participates": false
+      }
+    ],
+    [
+      {
+        "stage": 2,
+        "row_diff": [],
+        "history_diff": [],
+        "clear_baseline": [
+          [
+            0,
+            10
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "clear_removal": [
+          [
+            0,
+            10
+          ],
+          [
+            2,
+            4
+          ]
+        ]
+      },
+      {
+        "stage": 3,
+        "row_diff": [],
+        "history_diff": [],
+        "delta_equal": true,
+        "R0_equal": true,
+        "actor1_available": true,
+        "actor1_participates": true
+      },
+      {
+        "stage": 4,
+        "row_diff": [],
+        "history_diff": [],
+        "delta_equal": true,
+        "R0_equal": true,
+        "actor1_available": true,
+        "actor1_participates": false
+      },
+      {
+        "stage": 5,
+        "row_diff": [],
+        "history_diff": [],
+        "delta_equal": true,
+        "R0_equal": true,
+        "actor1_available": true,
+        "actor1_participates": false
+      }
+    ]
+  ],
+  "load_removal_endpoints": [
+    {
+      "stage": 1,
+      "row_diff": [
+        [
+          2,
+          4,
+          2,
+          1
+        ]
+      ],
+      "history_diff": [
+        [
+          2,
+          10,
+          0,
+          1
+        ]
+      ],
+      "clear_baseline": [
+        [
+          0,
+          12
+        ],
+        [
+          2,
+          10
+        ]
+      ],
+      "clear_removal": [
+        [
+          0,
+          12
+        ]
+      ]
+    },
+    {
+      "stage": 2,
+      "row_diff": [
+        [
+          0,
+          12,
+          2,
+          1
+        ]
+      ],
+      "history_diff": [
+        [
+          2,
+          4,
+          2,
+          1
+        ]
+      ],
+      "delta_equal": false,
+      "R0_equal": true,
+      "actor1_available": true,
+      "actor1_participates": true
+    },
+    {
+      "stage": 3,
+      "row_diff": [],
+      "history_diff": [
+        [
+          0,
+          12,
+          2,
+          1
+        ]
+      ],
+      "delta_equal": false,
+      "R0_equal": true,
+      "actor1_available": true,
+      "actor1_participates": false
+    },
+    {
+      "stage": 4,
+      "row_diff": [],
+      "history_diff": [],
+      "delta_equal": false,
+      "R0_equal": true,
+      "actor1_available": true,
+      "actor1_participates": true
+    }
+  ],
+  "persistent_old_offer_suppression": [
+    {
+      "stage": 0,
+      "removed": true,
+      "status": "COMMIT",
+      "cost": 40712,
+      "row_diff": [],
+      "history_diff": [],
+      "cleared_equal": false,
+      "changed_writes_equal": true,
+      "delta_equal": true
+    },
+    {
+      "stage": 1,
+      "removed": true,
+      "status": "COMMIT",
+      "cost": 40713,
+      "row_diff": [],
+      "history_diff": [],
+      "cleared_equal": true,
+      "changed_writes_equal": true,
+      "delta_equal": true
+    },
+    {
+      "stage": 2,
+      "removed": true,
+      "status": "COMMIT",
+      "cost": 40714,
+      "row_diff": [],
+      "history_diff": [],
+      "cleared_equal": true,
+      "changed_writes_equal": true,
+      "delta_equal": true
+    },
+    {
+      "stage": 3,
+      "removed": true,
+      "status": "COMMIT",
+      "cost": 40714,
+      "row_diff": [],
+      "history_diff": [],
+      "cleared_equal": true,
+      "changed_writes_equal": true,
+      "delta_equal": true
+    },
+    {
+      "stage": 4,
+      "removed": false,
+      "status": "COMMIT",
+      "cost": 40714,
+      "row_diff": [],
+      "history_diff": [],
+      "cleared_equal": true,
+      "changed_writes_equal": true,
+      "delta_equal": true
+    },
+    {
+      "stage": 5,
+      "removed": false,
+      "status": "COMMIT",
+      "cost": 40714,
+      "row_diff": [],
+      "history_diff": [],
+      "cleared_equal": true,
+      "changed_writes_equal": true,
+      "delta_equal": true
+    }
+  ],
+  "forbidden_machine_entry_calls": 0,
+  "scope": "Constructed CPX, six pure relation stages from supplied post-physical state; no native transition; not universal causal redundancy."
+}

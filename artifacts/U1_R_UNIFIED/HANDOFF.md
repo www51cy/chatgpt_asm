@@ -949,3 +949,7 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-26 A · Q-GAP13-5 AUD-877—882 COMB-1组合律（零转移）
 
 [裁决](../../decisions/A_UH2_AUD877_882_EXHAUSTIVE_COMBINATION_LAW.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/BASE2_CAUSAL_RETENTION_AUDIT.md)、[产品使能v43](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受877-882；BASE2八子集独立bit；COMB1 13states/57subsets/32joint/4local obstruction scoped；retract四assets obstruction；无原生/新预算/冻结改/MAP不例行修订；GAP13/U10/Φ OPEN，9b/10未通过。
+
+## 2026-12-26 A · Q-GAP13-5 AUD-883—888 GJD-1严格joint阻碍（零转移）
+
+[裁决](../../decisions/A_UH2_AUD883_888_COMB_STRATIFICATION_GENUINE_JOINT_OBSTRUCTION.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/COMB1_EXHAUSTIVE_AUDIT.md)、[产品使能v44](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受883-888；hline修复；COMB7/2分层；GJD1 5states/39subsets singleton6/genuine8仅COM3 cycle/outside0 scoped；无原生/新预算/冻结改/MAP不例行修订；GAP13/U10/Φ OPEN，9b/10未通过。

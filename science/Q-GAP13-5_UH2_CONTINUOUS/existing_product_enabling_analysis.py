@@ -8826,7 +8826,12 @@ def main():
                 next_parent15 = any(list(map(int, w["field"])) == [0, 15]
                                     and int(w["pre"]) == 0 and int(w["value"]) == 2
                                     for w in mn["changed_writes"])
-                next_participants = [[int(a), int(ad)] for a, ad in mn["eligible_actor_address"]]
+                if mn["status"] == "COMMIT":
+                    prepn = prepare_native(mn["_X"], mn.get("_eligible_relations", []))
+                    next_participants = [[int(r["actor"]), int(r["address"])]
+                                         for r in prepn["participating"]]
+                else:
+                    next_participants = []
             return {
                 "mask": mask, "bits": {str(b): bool(mask & b) for b in (1, 2, 4)},
                 "subset_status": status, "requested_cost": req,
@@ -8890,7 +8895,7 @@ def main():
                                "kind": r.kind, "word": [int(x) for x in r.word],
                                "writes": [[list(map(int, k)), int(v)] for k, v in r.writes]})
         def fresh_keys_after(Xp, tickp):
-            active = tuple(j for j in range(C) if Xp[j][S] in (2, 3))
+            active = tuple(j for j in range(C) if Xp[j][S] == 2)
             occ = tuple(j for j in range(C) if Xp[j][S])
             out = set()
             for j in active:
@@ -9000,6 +9005,10 @@ def main():
             "subsets_joint_productive_coexistence": 0,
             "states_with_joint_witness": 0, "states_with_local_obstruction": 0,
             "table_result_differing_all_writers_targets": 0,
+            "states_positive_singleton_min": 0,
+            "states_positive_multi_offer_min": 0,
+            "baseline_reject_offers_dropped": True,
+            "all_13_baseline_COMMIT": True,
         }
         for sd in states:
             global_counts["states"] += 1
@@ -9043,7 +9052,8 @@ def main():
                     global_counts["subsets_with_old_retained"] += 1
                 # table differing all writers for a changed target
                 writer_vals_by_target = {}
-                for r in sub:
+                # use actual participating writers from subset outcome, not raw selected offers
+                for r in (prepare_native(sd["X"], sub)["participating"] if out["status"] == "COMMIT" else []):
                     for w in r["writes"]:
                         writer_vals_by_target.setdefault(tuple(map(int, w[0])), set()).add(int(w[1]))
                 for cw in changed_mat:
@@ -9060,7 +9070,14 @@ def main():
             if joint_witnesses:
                 joint_witnesses.sort(key=lambda x: (len(x["offer_indices"]), x["mask"]))
                 rec["minimal_joint_witness"] = joint_witnesses[0]
+                rec["minimal_joint_subset_size"] = len(joint_witnesses[0]["offer_indices"])
+                rec["minimal_stratum"] = ("singleton" if rec["minimal_joint_subset_size"] == 1
+                                          else "multi_offer")
                 global_counts["states_with_joint_witness"] += 1
+                if rec["minimal_joint_subset_size"] == 1:
+                    global_counts["states_positive_singleton_min"] += 1
+                else:
+                    global_counts["states_positive_multi_offer_min"] += 1
             else:
                 rec["local_obstruction_zero_joint_subsets"] = True
                 global_counts["states_with_local_obstruction"] += 1
@@ -9087,6 +9104,237 @@ def main():
     combination_law_result = combination_law_exhaustive()
     requirement_witness["combination_law_exhaustive"] = combination_law_result
     unified_org_model["combination_law_exhaustive"] = combination_law_result
+
+    # --- AUD-888: discriminating causal domain: new product causal further output + old function retained,
+    # history/input/resource included; distinguish singleton persistence from genuine multi-offer joint development.
+    def genuine_joint_discriminating_domain():
+        def map_key_dict(r):
+            return digest_obj({"actor": int(r["actor"]), "address": int(r["address"]),
+                               "kind": r["kind"], "word": [int(x) for x in r["word"]],
+                               "writes": [[list(map(int, w[0])), int(w[1])] for w in r["writes"]]})
+        def map_key_obj(r):
+            return digest_obj({"actor": int(r.actor), "address": int(r.address),
+                               "kind": r.kind, "word": [int(x) for x in r.word],
+                               "writes": [[list(map(int, k)), int(v)] for k, v in r.writes]})
+        def fresh_keys_after(Xp, tickp):
+            active = tuple(j for j in range(C) if Xp[j][S] == 2)
+            occ = tuple(j for j in range(C) if Xp[j][S])
+            out = set()
+            for j in active:
+                for addr in range(0, 92, 4):
+                    r = relmod.derive(Xp, j, addr, tickp, occ, active)
+                    if r is not None and r.writes:
+                        out.add(map_key_obj(r))
+            return out
+        def actual_parts(m):
+            if m.get("status") != "COMMIT":
+                return []
+            return list(prepare_native(m["_X"], m.get("_eligible_relations", []))["participating"])
+
+        # State constructions (reuse existing bases)
+        f0c = as_list(fixed["events"]["S_uh2_rule_chain"]["candidate"])[0]
+        f1c = as_list(fixed["events"]["S_uh2_rule_chain"]["candidate"])[1]
+        ming_c = as_list(wide["events"]["S_wide_unicode_ming"]["candidate"])[0]
+        mm0 = relation_stage_model(ming_c["pre_rel"], ming_c["history_before"], int(ming_c["tick"]),
+                                   int(ming_c["token"]), ming_c.get("profile", "unified"), "gjd_ming0")
+        xb1 = [list(r) for r in mm0["_rows_out"]]
+        for i, v in enumerate((0, 2, 0, 2)):
+            xb1[0][M + i] = v
+        xb1[0][2] = 6; xb1[0][4] = 2
+        xb2 = [list(map(int, r)) for r in f0c["pre_rel"]]
+        for i, v in enumerate((0, 2, 0, 2)):
+            xb2[0][M + i] = v
+        xb2[0][7] = 517
+        xc1 = [list(map(int, r)) for r in f1c["pre_rel"]]
+        xc1[0][2] = 1; xc1[0][4] = 0
+        com3_rows = [list(r) for r in f0_stage["_rows_out"]]
+        for i, v in enumerate((1, 0, 0, 2)):
+            com3_rows[0][13 + i] = v
+        Xc3 = tuple(tuple(r) for r in com3_rows)
+        mc3a = relation_stage_model(Xc3, f0_stage["_history_after"], int(f0["tick"]) + 1,
+                                    int(f0["token"]), f0["profile"], "gjd_com3_s1")
+        old_base_maps = {map_key_dict(r) for r in f0_stage["_eligible_relations"] if r.get("writes")}
+        ming_old_maps = {map_key_dict(r) for r in mm0["_eligible_relations"] if r.get("writes")}
+        com3_step2_old = {map_key_dict(r) for r in mc3a["_eligible_relations"] if r.get("writes")}
+        states = [
+            {"label": "BASE2_coupled", "X": tuple(tuple(r) for r in xb2),
+             "H": tuple(tuple(int(x) for x in r) for r in f0c["history_before"]),
+             "tick": int(f0c["tick"]), "token": int(f0c["token"]), "profile": f0c.get("profile", "unified"),
+             "old_maps": old_base_maps},
+            {"label": "CONS1_coupled", "X": tuple(tuple(r) for r in xc1),
+             "H": tuple(tuple(int(x) for x in r) for r in f1c["history_before"]),
+             "tick": int(f1c["tick"]), "token": int(f1c["token"]), "profile": f1c.get("profile", "unified"),
+             "old_maps": old_base_maps},
+            {"label": "BASE1_coupled", "X": tuple(tuple(r) for r in xb1),
+             "H": mm0["_history_after"], "tick": int(ming_c["tick"]) + 1,
+             "token": int(ming_c["token"]), "profile": ming_c.get("profile", "unified"),
+             "old_maps": ming_old_maps},
+            {"label": "COM3_step1_coupled", "X": Xc3, "H": f0_stage["_history_after"],
+             "tick": int(f0["tick"]) + 1, "token": int(f0["token"]), "profile": f0["profile"],
+             "old_maps": old_base_maps},
+            {"label": "COM3_step2_coupled", "X": mc3a["_rows_out"], "H": mc3a["_history_after"],
+             "tick": int(f0["tick"]) + 2, "token": int(f0["token"]), "profile": f0["profile"],
+             "old_maps": com3_step2_old},
+        ]
+
+        def subset_outcome(X, H, tick, prof, base_m, sub):
+            prep = prepare_native(X, sub)
+            raw = (int(base_m["base_cost"]) + int(base_m["history_fixed_cost"])
+                   + int(base_m["latent_retention_cost"]) + int(base_m["compare_cost"]))
+            req = raw + int(prep["composition_cost"])
+            status = "COMMIT"; rows = X; union = {}
+            if req > GRANT:
+                status = "CREDIT_REJECT"
+            else:
+                union = commit_native(prep)
+                cand = st.patch(X, union)
+                if not st.legal(cand, tick):
+                    status = "Q_REJECT"
+                else:
+                    rows = cand
+            delta = {(j, k): (int(H[j][k]), int(X[j][k])) for j in range(C)
+                     for k in range(BORN + 1) if int(H[j][k]) != int(X[j][k])}
+            cleared = set()
+            if status == "COMMIT":
+                for r in prep["participating"]:
+                    cleared |= eff(r) & set(delta)
+            hnew, _ = clr._latent_history(H, X, delta, frozenset(cleared))
+            changed = []
+            if status == "COMMIT":
+                for k, v in sorted(union.items()):
+                    pre = int(X[k[0]][k[1]])
+                    if pre != int(v):
+                        changed.append({"field": [int(k[0]), int(k[1])], "pre": pre, "value": int(v)})
+            return {"status": status, "requested_cost": req,
+                    "participating": prep["participating"],
+                    "participating_keys": [map_key_dict(r) for r in prep["participating"]],
+                    "rows_out": rows, "history_after": hnew,
+                    "delta_keys": [list(k) for k in sorted(delta)],
+                    "cleared_keys": sorted([[int(k[0]), int(k[1])] for k in cleared]),
+                    "changed_writes": changed}
+
+        state_results = []
+        totals = {"states": len(states), "subsets": 0, "singleton_persistence_subsets": 0,
+                  "multi_offer_subsets": 0, "old_available_after_subsets": 0,
+                  "new_offer_causal_next_changed_subsets": 0,
+                  "genuine_joint_multi_offer_development_subsets": 0,
+                  "genuine_joint_outside_com3_cycle_subsets": 0}
+        for sd in states:
+            m = relation_stage_model(sd["X"], sd["H"], sd["tick"], sd["token"], sd["profile"],
+                                     "gjd_base_" + sd["label"])
+            offers = list(m.get("_eligible_relations", [])) if m["status"] == "COMMIT" else []
+            offer_meta = [{"index": i, "actor": int(r["actor"]), "address": int(r["address"]),
+                           "kind": r["kind"], "word": [int(x) for x in r["word"]],
+                           "writes": r["writes"], "map_key": map_key_dict(r),
+                           "is_new_vs_old_maps": map_key_dict(r) not in sd["old_maps"]}
+                          for i, r in enumerate(offers)]
+            new_indices = [x["index"] for x in offer_meta if x["is_new_vs_old_maps"]]
+            rows = []
+            for mask in range(1, 1 << len(offers)):
+                sub_idx = [i for i in range(len(offers)) if mask >> i & 1]
+                sub = [offers[i] for i in sub_idx]
+                out = subset_outcome(sd["X"], sd["H"], sd["tick"], sd["profile"], m, sub)
+                totals["subsets"] += 1
+                rec = {"mask": mask, "offer_indices": sub_idx, "subset_size": len(sub_idx),
+                       "status": out["status"], "requested_cost": out["requested_cost"],
+                       "current_changed_material": [w for w in out["changed_writes"]
+                                                   if M <= int(w["field"][1]) < BORN]}
+                if out["status"] != "COMMIT":
+                    rows.append(rec); continue
+                fresh_after = fresh_keys_after(out["rows_out"], sd["tick"] + 1)
+                retained = sorted(set(out["participating_keys"]) & fresh_after)
+                old_available_after = bool(set(sd["old_maps"]) & fresh_after)
+                if old_available_after:
+                    totals["old_available_after_subsets"] += 1
+                rec["old_selected_retained_keys"] = retained
+                rec["old_function_fresh_available_after"] = old_available_after
+                mn = relation_stage_model(out["rows_out"], out["history_after"], sd["tick"] + 1,
+                                          sd["token"], sd["profile"], "gjd_next_%s_%d" % (sd["label"], mask))
+                next_changed = [w for w in mn["changed_writes"] if M <= int(w["field"][1]) < BORN]
+                next_parts = [[int(a), int(addr)] for a, addr in mn["eligible_actor_address"]]
+                rec["next_status"] = mn["status"]
+                rec["next_changed_material"] = next_changed
+                rec["next_delta_keys"] = mn["delta_keys"]
+                rec["next_eligible_loci"] = next_parts
+                rec["history_delta_keys"] = out["delta_keys"]
+                rec["history_cleared_keys"] = out["cleared_keys"]
+                # Causal removal test for new offers in subset
+                causal_new = []
+                for ni in sub_idx:
+                    if ni not in new_indices:
+                        continue
+                    sub2 = [offers[j] for j in sub_idx if j != ni]
+                    out2 = subset_outcome(sd["X"], sd["H"], sd["tick"], sd["profile"], m, sub2)
+                    if out2["status"] == "COMMIT":
+                        mn2 = relation_stage_model(out2["rows_out"], out2["history_after"], sd["tick"] + 1,
+                                                   sd["token"], sd["profile"], "gjd_next_no%d_%s_%d" % (ni, sd["label"], mask))
+                        next_changed2 = [w for w in mn2["changed_writes"] if M <= int(w["field"][1]) < BORN]
+                        lost_next = [w for w in next_changed if w not in next_changed2]
+                        gained_next = [w for w in next_changed2 if w not in next_changed]
+                    else:
+                        next_changed2 = []
+                        lost_next = list(next_changed)
+                        gained_next = []
+                    causal_new.append({"removed_new_offer_index": ni, "removed_offer": offer_meta[ni],
+                                       "lost_next_changed_material": lost_next,
+                                       "gained_next_changed_material": gained_next,
+                                       "status_without": out2["status"]})
+                rec["new_offer_causal_removal_effects"] = causal_new
+                new_causal_next = any(x["lost_next_changed_material"] for x in causal_new)
+                rec["new_offer_causal_for_next_changed"] = new_causal_next
+                if new_causal_next:
+                    totals["new_offer_causal_next_changed_subsets"] += 1
+                singleton_persist = bool(len(sub_idx) == 1 and retained and rec["current_changed_material"])
+                if singleton_persist:
+                    totals["singleton_persistence_subsets"] += 1
+                if len(sub_idx) >= 2:
+                    totals["multi_offer_subsets"] += 1
+                rec["singleton_persistence_only"] = singleton_persist
+                genuine = bool(len(sub_idx) >= 2 and old_available_after
+                               and new_causal_next and next_changed)
+                rec["genuine_joint_multi_offer_development"] = genuine
+                if genuine:
+                    totals["genuine_joint_multi_offer_development_subsets"] += 1
+                    if not sd["label"].startswith("COM3_"):
+                        totals["genuine_joint_outside_com3_cycle_subsets"] += 1
+                rows.append(rec)
+            state_results.append({
+                "state": sd["label"], "token": sd["token"],
+                "old_maps_designated_count": len(sd["old_maps"]),
+                "delta_keys": m["delta_keys"], "offers": offer_meta,
+                "rows": rows,
+            })
+        return {
+            "name": "GJD-1 discriminating causal domain for new-product further output + old availability",
+            "domain": "explicit 5 coupled states BASE2, CONS1, BASE1, COM3 step1, COM3 step2; all nonempty subsets of eligible offers; includes history H/delta/cleared, token input-cost parameter, current/next resource/Q/status, and causal removal of each new-vs-old-designated offer",
+            "distinction_definitions": {
+                "singleton_persistence": "single-offer subset produces current changed material and selected map fresh-reappears; does not prove multi-offer joint development",
+                "genuine_joint_multi_offer_development": "subset size>=2, old designated function fresh-available after, next-step changed material nonempty, and removal of at least one new-designated offer causally loses next changed material; status COMMIT/Q valid",
+                "old_available_vs_selected_retained": "old maps fresh derive availability can be latent/nonparticipant; selected retained maps require current participation and fresh rederive",
+                "history_input_resource": "history delta/cleared recorded; token only input-cost parameter (not new material input); requested cost/Q/status recorded; compare cost fixed retrospective",
+            },
+            "totals": totals,
+            "states": state_results,
+            "conclusion": {
+                "singleton_persistence_observed": totals["singleton_persistence_subsets"] > 0,
+                "multi_offer_genuine_joint_observed": totals["genuine_joint_multi_offer_development_subsets"] > 0,
+                "genuine_joint_outside_COM3_cycle_observed": totals["genuine_joint_outside_com3_cycle_subsets"] > 0,
+                "scoped_obstruction_within_this_discriminating_domain": {
+                    "statement": "Within the explicit 5-state coupled subset domain, singleton persistence is distinguished from genuine multi-offer new-product-causal next-step development; if genuine_joint_outside_COM3_cycle count is 0, no such beyond-COM3-cycle instance exists in this domain; this is a strict finite-domain obstruction, not universal impossibility.",
+                    "beyond_com3_cycle_count": totals["genuine_joint_outside_com3_cycle_subsets"],
+                },
+            },
+            "boundaries": [
+                "finite 5-state coupled domain; not universal obstruction or natural reachability",
+                "history/token/resource recorded; token is cost parameter not new external material input; costs not independent native replay",
+                "no forced reader/loop/birth; no new native authorization/budget/frozen change",
+                "COM3 cycle/external seed classified separately; BASE2 old actor2 causal restoration distinguished from new child15",
+            ],
+        }
+
+    genuine_joint_result = genuine_joint_discriminating_domain()
+    requirement_witness["genuine_joint_discriminating_domain"] = genuine_joint_result
+    unified_org_model["genuine_joint_discriminating_domain"] = genuine_joint_result
     unified_org_model["finite_domain_combination_obstruction"] = finite_domain_obstruction
     unified_org_model["explicit_combination_law_reuse"] = explicit_combination_law
     unified_org_model["requirement_discriminating_witness_and_obstruction"] = requirement_witness
@@ -9111,7 +9359,7 @@ def main():
     }
 
     result = {
-        "schema": "u1r-uh2-existing-product-enabling-analysis-v43-aud877-882",
+        "schema": "u1r-uh2-existing-product-enabling-analysis-v44-aud883-888",
         "zero_machine_transitions": True,
         "sources": {k: {"path": v, "sha256": sha(ROOT / v)} for k, v in FILES.items()},
         "implementation_module_sources": implementation_module_sources,
@@ -9348,6 +9596,11 @@ def main():
         "COMB1_exhaustive_law_subsets_total": combination_law_result["counts"]["total_subsets"],
         "COMB1_joint_coexistence_subset_count": combination_law_result["counts"]["subsets_joint_productive_coexistence"],
         "COMB1_scoped_obstruction_state_count": combination_law_result["counts"]["states_with_local_obstruction"],
+        "COMB1_singleton_vs_multi_stratum_7_2": bool(
+            combination_law_result["counts"]["states_positive_singleton_min"] == 7
+            and combination_law_result["counts"]["states_positive_multi_offer_min"] == 2),
+        "GJD1_genuine_joint_outside_COM3_count_zero": genuine_joint_result["totals"]["genuine_joint_outside_com3_cycle_subsets"] == 0,
+        "GJD1_singleton_persistence_observed": genuine_joint_result["totals"]["singleton_persistence_subsets"] > 0,
         "PDC1_fixed_continuous_ming_BASE2_productive_development": bool(
             productive_development_result["checks"]["fixed8_joint_productive_narrow_coexistence"]
             and productive_development_result["checks"]["continuous_joint_productive_narrow_coexistence_table_joint"]

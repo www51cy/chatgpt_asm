@@ -921,3 +921,7 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-26 A · Q-GAP13-5 AUD-835—840 BASE-1三基组合（零转移）
 
 [裁决](../../decisions/A_UH2_AUD835_840_BASE_COMBINATION_CONSTRUCTION.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/FRH1_LOCAL_CONSTRAINT_AUDIT.md)、[产品使能v36](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受835-840；history dirty分区修正；BASE-1 F/C/M三基组合产生novel actor0addr0 word0202→child15=2(COMMIT29969/Q合法；三ablation判别；step2饱和)；非native/普遍/因果必然；无原生/新预算/冻结改/MAP不例行修订；GAP13/U10/Φ OPEN，9b/10未通过。
+
+## 2026-12-26 A · Q-GAP13-5 AUD-841—846 CI-1受控干预（零转移）
+
+[裁决](../../decisions/A_UH2_AUD841_846_CONTROLLED_INTERVENTION_NEW_ORG_CONTRIBUTION.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/BASE1_COMBINATION_AUDIT.md)、[产品使能v37](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受841-846；BASE-1解释修正；CI-1 19states/33offer-removal：newmap→next changed material 2例均COM3 constructed(step2 actor0addr0写9丢next old参与者及9→0；step1 ZERO0丢nextdelta/next9)；BASE1三offer无next effect；COM3 seed外部patch非新证据不扩周期；无原生/新预算/冻结改/MAP不例行修订；GAP13/U10/Φ OPEN，9b/10未通过。

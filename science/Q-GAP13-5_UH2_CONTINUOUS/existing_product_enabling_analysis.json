@@ -14097,7 +14097,7 @@
   "supported_instruction_requires_prefix_change_from_2_1": true,
   "write_fields_disjoint_from_prefix_fields": true
  },
- "schema": "u1r-uh2-existing-product-enabling-analysis-v35-aud829-834",
+ "schema": "u1r-uh2-existing-product-enabling-analysis-v36-aud835-840",
  "sources": {
   "continuous8": {
    "path": "artifacts/U1_R_UNIFIED/unified_history_v2/continuous_validation_8_result.json",
@@ -14133,6 +14133,351 @@
   }
  },
  "unified_organization_dependency_model": {
+  "base_combination_construction": {
+   "ablations": {
+    "no_C_field12_2": {
+     "actor0addr0_kind": "WRITE",
+     "actor0addr0_word": [
+      0,
+      2,
+      0,
+      1
+     ],
+     "actor0addr0_writes": [
+      [
+       [
+        0,
+        15
+       ],
+       2
+      ]
+     ],
+     "legal": true,
+     "status": "COMMIT",
+     "target_1_15_changed": true
+    },
+    "no_F_P0_6": {
+     "actor0addr0_kind": "WRITE",
+     "actor0addr0_word": [
+      0,
+      2,
+      0,
+      2
+     ],
+     "actor0addr0_writes": [
+      [
+       [
+        1,
+        10
+       ],
+       2
+      ]
+     ],
+     "legal": true,
+     "status": "COMMIT",
+     "target_1_15_changed": false
+    },
+    "no_M_child_geometry": {
+     "actor0addr0_derived": false,
+     "changed_material": [
+      {
+       "field": [
+        0,
+        12
+       ],
+       "pre": 2,
+       "value": 1
+      }
+     ],
+     "legal": true,
+     "status": "COMMIT",
+     "target_1_15_changed": false
+    }
+   },
+   "base_map_counts": {
+    "continuous8": 3,
+    "fixed8": 3,
+    "ming": 2
+   },
+   "boundaries": [
+    "constructed pure relation-stage combination from observed base values; not archived/native/endogenous formation proof",
+    "uses existing unfinished child from Ming ALLOC step0; does not force child birth or new physics",
+    "step2 has no further changed material and no loop/monotonic claim",
+    "novel map criterion is actor/address/kind/word/writes map not general capability novelty; no causal necessity beyond this finite ablation"
+   ],
+   "combination_coordinates": {
+    "all_coordinate_values_observed_in_source_bases": true,
+    "constructed_not_archive_or_native": true,
+    "from_continuous_C": {
+     "actor0_field12": 2
+    },
+    "from_fixed8_F": {
+     "P0_field2": 6,
+     "R0_field4": 2,
+     "actor0_fields9_10_11": [
+      0,
+      2,
+      0
+     ]
+    },
+    "from_ming_M": {
+     "base_M_step0_rows_and_history": true,
+     "child_handle_actor0_CHILD": 515,
+     "child_slot_actor1_S_E_PARENT": [
+      1,
+      1,
+      513
+     ]
+    }
+   },
+   "combined_step1": {
+    "actor0addr0_derived": true,
+    "actor0addr0_kind": "WRITE",
+    "actor0addr0_map_key": "c297b62837dc836ca76a1f4ef02383c3a1994a65c648fd42cda4b40652e184c1",
+    "actor0addr0_word": [
+     0,
+     2,
+     0,
+     2
+    ],
+    "actor0addr0_writes": [
+     [
+      [
+       1,
+       15
+      ],
+      2
+     ]
+    ],
+    "blocked_keys": [],
+    "changed_writes": [
+     {
+      "field": [
+       0,
+       15
+      ],
+      "pre": 0,
+      "value": 2
+     },
+     {
+      "field": [
+       1,
+       15
+      ],
+      "pre": 3,
+      "value": 2
+     }
+    ],
+    "child1_field15_changed_3_to_2": [
+     3,
+     2
+    ],
+    "child1_field15_same_value_idempotent": true,
+    "child1_field15_writer_count": 2,
+    "child1_field15_writers_in_combination": [
+     {
+      "actor": 0,
+      "address": 0,
+      "kind": "WRITE",
+      "value": 2,
+      "word": [
+       0,
+       2,
+       0,
+       2
+      ]
+     },
+     {
+      "actor": 0,
+      "address": 12,
+      "kind": "WRITE",
+      "value": 2,
+      "word": [
+       0,
+       2,
+       0,
+       0
+      ]
+     }
+    ],
+    "cleared_keys": [
+     [
+      0,
+      2
+     ],
+     [
+      0,
+      7
+     ],
+     [
+      0,
+      9
+     ],
+     [
+      0,
+      10
+     ],
+     [
+      0,
+      11
+     ],
+     [
+      0,
+      12
+     ],
+     [
+      0,
+      16
+     ],
+     [
+      0,
+      21
+     ],
+     [
+      0,
+      22
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      6
+     ]
+    ],
+    "delta_keys": [
+     [
+      0,
+      2
+     ],
+     [
+      0,
+      7
+     ],
+     [
+      0,
+      9
+     ],
+     [
+      0,
+      10
+     ],
+     [
+      0,
+      11
+     ],
+     [
+      0,
+      12
+     ],
+     [
+      0,
+      16
+     ],
+     [
+      0,
+      19
+     ],
+     [
+      0,
+      21
+     ],
+     [
+      0,
+      22
+     ],
+     [
+      0,
+      27
+     ],
+     [
+      0,
+      28
+     ],
+     [
+      0,
+      30
+     ],
+     [
+      0,
+      31
+     ],
+     [
+      0,
+      39
+     ],
+     [
+      0,
+      43
+     ],
+     [
+      0,
+      52
+     ],
+     [
+      0,
+      55
+     ],
+     [
+      0,
+      56
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      6
+     ]
+    ],
+    "legal": true,
+    "novel_map_not_in_any_base": true,
+    "participants": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      12
+     ],
+     [
+      0,
+      36
+     ]
+    ],
+    "q_legal": true,
+    "requested_cost": 29969,
+    "status": "COMMIT"
+   },
+   "combined_step2_saturation": {
+    "changed_writes": [],
+    "derived_count": 4,
+    "no_further_changed_material": true,
+    "q_legal": true,
+    "requested_cost": 29969,
+    "status": "COMMIT"
+   },
+   "discriminating_checks": {
+    "all_three_bases_needed_for_novel_actor0addr0_map_in_this_combination": true,
+    "combination_is_discriminating_witness_not_native_or_universal": true,
+    "no_C_actor0addr0_target_owner15_not_child15": true,
+    "no_F_actor0addr0_target_child10_not_child15": true,
+    "no_M_no_actor0addr0_relation": true,
+    "realized_child15_joint_writer_attribution": true
+   },
+   "name": "BASE-1 three-base combination construction (fixed8 word/control + continuous field12 + Ming child geometry)"
+  },
   "boundaries": {
    "GAP13_U10_common_Phi_OPEN": true,
    "conditional_union_not_actual_commit": true,
@@ -48984,10 +49329,18 @@
     "same_word_live_state_different_maps": true
    },
    "history_renewal_enumeration": {
+    "cancellation_conditional_fraction_on_dirty": "6/12 = 1/2 for n=3 dirty changed cases",
     "changed_write_to_old_Eff_alone_insufficient": true,
     "changed_write_triples_total": 18,
+    "clean_cleared_abstract_cases_cannot_be_actual_clear_events": true,
+    "clear_set_subset_prior_delta": true,
     "cleared_checked": 18,
     "cleared_delta_cancellations": 0,
+    "dirty_cleared_produce_delta": 12,
+    "dirty_uncleared_retain_vs_cancel": [
+     6,
+     6
+    ],
     "example_cleared_renew_X0_H2_Xp2": {
      "H_next": 0,
      "H_pre": 2,
@@ -49015,6 +49368,15 @@
      "cleared": false,
      "delta_next": true
     },
+    "general_n_formula": {
+     "cancellations": "n(n-1)",
+     "dirty_changed": "n(n-1)^2",
+     "fraction_counting_equally_not_probability": "1/(n-1)"
+    },
+    "prior_clean_cleared_abstract_cases_not_realizable": 6,
+    "prior_clean_triples": 6,
+    "prior_clean_uncleared_produce_delta": 6,
+    "prior_dirty_triples": 12,
     "uncleared_checked": 18,
     "uncleared_delta_cancellations": 6
    },
@@ -49022,6 +49384,14 @@
     "ascii_ALLOC_same_word_S2_derived_but_empty_write": true,
     "ascii_ALLOC_step1_fresh_derived_writes": [],
     "meaning": "word+live+S2+derived does not imply available functional map when fresh writes empty; nonempty valid write required"
+   },
+   "scope_flags": {
+    "FRH_is_local_constraint_not_global_constructive_theorem": true,
+    "epoch_and_read_domain_not_in_functional_map_equality": true,
+    "fresh_enumeration_checks_state_legal_not_full_Q_credit": true,
+    "map_equality_is_chosen_narrow_metric_not_general_functional_preservation": true,
+    "no_new_structural_construction_from_FRH_alone": true,
+    "valid_fresh_offers_full_collection_actual_phase_credit_Q_required_for_participation": true
    },
    "status_recovery_scope": {
     "frozen_child_write_recovery": "child WRITE to stopped target p>=48 with changed value sets target S=2 and FAULT=0; requires reachable writer/child path; none in recorded Ming trace",
@@ -51204,6 +51574,351 @@
     "native_union_empty": true,
     "per_key_new_organization_illegal": true,
     "scope": "specific per-key counterexample only; not general per-key boundedness"
+   },
+   "base_combination_construction": {
+    "ablations": {
+     "no_C_field12_2": {
+      "actor0addr0_kind": "WRITE",
+      "actor0addr0_word": [
+       0,
+       2,
+       0,
+       1
+      ],
+      "actor0addr0_writes": [
+       [
+        [
+         0,
+         15
+        ],
+        2
+       ]
+      ],
+      "legal": true,
+      "status": "COMMIT",
+      "target_1_15_changed": true
+     },
+     "no_F_P0_6": {
+      "actor0addr0_kind": "WRITE",
+      "actor0addr0_word": [
+       0,
+       2,
+       0,
+       2
+      ],
+      "actor0addr0_writes": [
+       [
+        [
+         1,
+         10
+        ],
+        2
+       ]
+      ],
+      "legal": true,
+      "status": "COMMIT",
+      "target_1_15_changed": false
+     },
+     "no_M_child_geometry": {
+      "actor0addr0_derived": false,
+      "changed_material": [
+       {
+        "field": [
+         0,
+         12
+        ],
+        "pre": 2,
+        "value": 1
+       }
+      ],
+      "legal": true,
+      "status": "COMMIT",
+      "target_1_15_changed": false
+     }
+    },
+    "base_map_counts": {
+     "continuous8": 3,
+     "fixed8": 3,
+     "ming": 2
+    },
+    "boundaries": [
+     "constructed pure relation-stage combination from observed base values; not archived/native/endogenous formation proof",
+     "uses existing unfinished child from Ming ALLOC step0; does not force child birth or new physics",
+     "step2 has no further changed material and no loop/monotonic claim",
+     "novel map criterion is actor/address/kind/word/writes map not general capability novelty; no causal necessity beyond this finite ablation"
+    ],
+    "combination_coordinates": {
+     "all_coordinate_values_observed_in_source_bases": true,
+     "constructed_not_archive_or_native": true,
+     "from_continuous_C": {
+      "actor0_field12": 2
+     },
+     "from_fixed8_F": {
+      "P0_field2": 6,
+      "R0_field4": 2,
+      "actor0_fields9_10_11": [
+       0,
+       2,
+       0
+      ]
+     },
+     "from_ming_M": {
+      "base_M_step0_rows_and_history": true,
+      "child_handle_actor0_CHILD": 515,
+      "child_slot_actor1_S_E_PARENT": [
+       1,
+       1,
+       513
+      ]
+     }
+    },
+    "combined_step1": {
+     "actor0addr0_derived": true,
+     "actor0addr0_kind": "WRITE",
+     "actor0addr0_map_key": "c297b62837dc836ca76a1f4ef02383c3a1994a65c648fd42cda4b40652e184c1",
+     "actor0addr0_word": [
+      0,
+      2,
+      0,
+      2
+     ],
+     "actor0addr0_writes": [
+      [
+       [
+        1,
+        15
+       ],
+       2
+      ]
+     ],
+     "blocked_keys": [],
+     "changed_writes": [
+      {
+       "field": [
+        0,
+        15
+       ],
+       "pre": 0,
+       "value": 2
+      },
+      {
+       "field": [
+        1,
+        15
+       ],
+       "pre": 3,
+       "value": 2
+      }
+     ],
+     "child1_field15_changed_3_to_2": [
+      3,
+      2
+     ],
+     "child1_field15_same_value_idempotent": true,
+     "child1_field15_writer_count": 2,
+     "child1_field15_writers_in_combination": [
+      {
+       "actor": 0,
+       "address": 0,
+       "kind": "WRITE",
+       "value": 2,
+       "word": [
+        0,
+        2,
+        0,
+        2
+       ]
+      },
+      {
+       "actor": 0,
+       "address": 12,
+       "kind": "WRITE",
+       "value": 2,
+       "word": [
+        0,
+        2,
+        0,
+        0
+       ]
+      }
+     ],
+     "cleared_keys": [
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       7
+      ],
+      [
+       0,
+       9
+      ],
+      [
+       0,
+       10
+      ],
+      [
+       0,
+       11
+      ],
+      [
+       0,
+       12
+      ],
+      [
+       0,
+       16
+      ],
+      [
+       0,
+       21
+      ],
+      [
+       0,
+       22
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       6
+      ]
+     ],
+     "delta_keys": [
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       7
+      ],
+      [
+       0,
+       9
+      ],
+      [
+       0,
+       10
+      ],
+      [
+       0,
+       11
+      ],
+      [
+       0,
+       12
+      ],
+      [
+       0,
+       16
+      ],
+      [
+       0,
+       19
+      ],
+      [
+       0,
+       21
+      ],
+      [
+       0,
+       22
+      ],
+      [
+       0,
+       27
+      ],
+      [
+       0,
+       28
+      ],
+      [
+       0,
+       30
+      ],
+      [
+       0,
+       31
+      ],
+      [
+       0,
+       39
+      ],
+      [
+       0,
+       43
+      ],
+      [
+       0,
+       52
+      ],
+      [
+       0,
+       55
+      ],
+      [
+       0,
+       56
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       6
+      ]
+     ],
+     "legal": true,
+     "novel_map_not_in_any_base": true,
+     "participants": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       12
+      ],
+      [
+       0,
+       36
+      ]
+     ],
+     "q_legal": true,
+     "requested_cost": 29969,
+     "status": "COMMIT"
+    },
+    "combined_step2_saturation": {
+     "changed_writes": [],
+     "derived_count": 4,
+     "no_further_changed_material": true,
+     "q_legal": true,
+     "requested_cost": 29969,
+     "status": "COMMIT"
+    },
+    "discriminating_checks": {
+     "all_three_bases_needed_for_novel_actor0addr0_map_in_this_combination": true,
+     "combination_is_discriminating_witness_not_native_or_universal": true,
+     "no_C_actor0addr0_target_owner15_not_child15": true,
+     "no_F_actor0addr0_target_child10_not_child15": true,
+     "no_M_no_actor0addr0_relation": true,
+     "realized_child15_joint_writer_attribution": true
+    },
+    "name": "BASE-1 three-base combination construction (fixed8 word/control + continuous field12 + Ming child geometry)"
    },
    "bounded_obstruction_constraints": [
     "Context-dependent material conflict resolution must reproduce fixed trigger field10={0,1}->2 and continuous target12={1,2}->2; fixed value-only and relation-word-only laws fail these archived witnesses (conditional on choosing exact projection).",
@@ -66618,10 +67333,18 @@
      "same_word_live_state_different_maps": true
     },
     "history_renewal_enumeration": {
+     "cancellation_conditional_fraction_on_dirty": "6/12 = 1/2 for n=3 dirty changed cases",
      "changed_write_to_old_Eff_alone_insufficient": true,
      "changed_write_triples_total": 18,
+     "clean_cleared_abstract_cases_cannot_be_actual_clear_events": true,
+     "clear_set_subset_prior_delta": true,
      "cleared_checked": 18,
      "cleared_delta_cancellations": 0,
+     "dirty_cleared_produce_delta": 12,
+     "dirty_uncleared_retain_vs_cancel": [
+      6,
+      6
+     ],
      "example_cleared_renew_X0_H2_Xp2": {
       "H_next": 0,
       "H_pre": 2,
@@ -66649,6 +67372,15 @@
       "cleared": false,
       "delta_next": true
      },
+     "general_n_formula": {
+      "cancellations": "n(n-1)",
+      "dirty_changed": "n(n-1)^2",
+      "fraction_counting_equally_not_probability": "1/(n-1)"
+     },
+     "prior_clean_cleared_abstract_cases_not_realizable": 6,
+     "prior_clean_triples": 6,
+     "prior_clean_uncleared_produce_delta": 6,
+     "prior_dirty_triples": 12,
      "uncleared_checked": 18,
      "uncleared_delta_cancellations": 6
     },
@@ -66656,6 +67388,14 @@
      "ascii_ALLOC_same_word_S2_derived_but_empty_write": true,
      "ascii_ALLOC_step1_fresh_derived_writes": [],
      "meaning": "word+live+S2+derived does not imply available functional map when fresh writes empty; nonempty valid write required"
+    },
+    "scope_flags": {
+     "FRH_is_local_constraint_not_global_constructive_theorem": true,
+     "epoch_and_read_domain_not_in_functional_map_equality": true,
+     "fresh_enumeration_checks_state_legal_not_full_Q_credit": true,
+     "map_equality_is_chosen_narrow_metric_not_general_functional_preservation": true,
+     "no_new_structural_construction_from_FRH_alone": true,
+     "valid_fresh_offers_full_collection_actual_phase_credit_Q_required_for_participation": true
     },
     "status_recovery_scope": {
      "frozen_child_write_recovery": "child WRITE to stopped target p>=48 with changed value sets target S=2 and FAULT=0; requires reachable writer/child path; none in recorded Ming trace",

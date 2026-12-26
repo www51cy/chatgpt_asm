@@ -917,3 +917,7 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-26 A · Q-GAP13-5 AUD-829—834 FRH精确条件（零转移）
 
 [裁决](../../decisions/A_UH2_AUD829_834_FRESH_MAP_HISTORY_RESOURCE_CONDITION.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/PAC1_AVAILABILITY_AUDIT.md)、[产品使能v35](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受829-834；FRH-1 fresh map/current Eff/exact history/resource-Q；9 maps P0/R0、18三元组uncleared取消6/cleared0、ASCII empty-write反例、Ming S3非永久恢复机制、fixed/continuous N realized与归因、COM3 seed外部patch非新证据；无原生/新预算/冻结改/MAP不例行修订；GAP13/U10/Φ OPEN，9b/10未通过。
+
+## 2026-12-26 A · Q-GAP13-5 AUD-835—840 BASE-1三基组合（零转移）
+
+[裁决](../../decisions/A_UH2_AUD835_840_BASE_COMBINATION_CONSTRUCTION.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/FRH1_LOCAL_CONSTRAINT_AUDIT.md)、[产品使能v36](../../science/Q-GAP13-5_UH2_CONTINUOUS/existing_product_enabling_analysis.json)、[MAP](../../PROJECT_MAP.md)。接受835-840；history dirty分区修正；BASE-1 F/C/M三基组合产生novel actor0addr0 word0202→child15=2(COMMIT29969/Q合法；三ablation判别；step2饱和)；非native/普遍/因果必然；无原生/新预算/冻结改/MAP不例行修订；GAP13/U10/Φ OPEN，9b/10未通过。

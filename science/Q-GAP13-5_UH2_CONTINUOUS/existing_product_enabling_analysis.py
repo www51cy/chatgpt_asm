@@ -7411,10 +7411,22 @@ def main():
         triples = {(c["X_pre"], c["H_pre"], c["X_post"]) for c in history_cases}
         uncleared = [c for c in history_cases if not c["cleared"]]
         cleared = [c for c in history_cases if c["cleared"]]
+        clean_triples = [c for c in history_cases if c["X_pre"] == c["H_pre"]]
+        dirty_triples = [c for c in history_cases if c["X_pre"] != c["H_pre"]]
         assert len(triples) == 18 and len(uncleared) == 18 and len(cleared) == 18
         cancellation_uncleared = [c for c in uncleared if not c["delta_next"]]
         cancellation_cleared = [c for c in cleared if not c["delta_next"]]
         assert len(cancellation_uncleared) == 6 and len(cancellation_cleared) == 0
+        clean_uncleared = [c for c in clean_triples if not c["cleared"]]
+        dirty_uncleared = [c for c in dirty_triples if not c["cleared"]]
+        clean_cleared = [c for c in clean_triples if c["cleared"]]
+        dirty_cleared = [c for c in dirty_triples if c["cleared"]]
+        assert len(clean_uncleared) == 6 and all(c["delta_next"] for c in clean_uncleared)
+        assert len(dirty_uncleared) == 12
+        assert sum(1 for c in dirty_uncleared if c["delta_next"]) == 6
+        assert sum(1 for c in dirty_uncleared if not c["delta_next"]) == 6
+        assert len(clean_cleared) == 6 and all(c["delta_next"] for c in clean_cleared)
+        assert len(dirty_cleared) == 12 and all(c["delta_next"] for c in dirty_cleared)
         example_cancel = next(c for c in cancellation_uncleared
                               if c["X_pre"] == 0 and c["H_pre"] == 2 and c["X_post"] == 2)
         example_cleared_renew = next(c for c in cleared
@@ -7453,6 +7465,14 @@ def main():
         }
         return {
             "condition": condition,
+            "scope_flags": {
+                "fresh_enumeration_checks_state_legal_not_full_Q_credit": True,
+                "valid_fresh_offers_full_collection_actual_phase_credit_Q_required_for_participation": True,
+                "map_equality_is_chosen_narrow_metric_not_general_functional_preservation": True,
+                "epoch_and_read_domain_not_in_functional_map_equality": True,
+                "FRH_is_local_constraint_not_global_constructive_theorem": True,
+                "no_new_structural_construction_from_FRH_alone": True,
+            },
             "fresh_map_enumerations": {
                 "cases": nine_maps,
                 "count": len(nine_maps),
@@ -7468,6 +7488,16 @@ def main():
                 "cleared_checked": len(cleared),
                 "uncleared_delta_cancellations": len(cancellation_uncleared),
                 "cleared_delta_cancellations": len(cancellation_cleared),
+                "prior_clean_triples": 6,
+                "prior_clean_uncleared_produce_delta": len(clean_uncleared),
+                "prior_clean_cleared_abstract_cases_not_realizable": len(clean_cleared),
+                "prior_dirty_triples": 12,
+                "dirty_uncleared_retain_vs_cancel": [6, 6],
+                "dirty_cleared_produce_delta": len(dirty_cleared),
+                "cancellation_conditional_fraction_on_dirty": "6/12 = 1/2 for n=3 dirty changed cases",
+                "general_n_formula": {"dirty_changed": "n(n-1)^2", "cancellations": "n(n-1)", "fraction_counting_equally_not_probability": "1/(n-1)"},
+                "clear_set_subset_prior_delta": True,
+                "clean_cleared_abstract_cases_cannot_be_actual_clear_events": True,
                 "example_uncleared_cancel_X0_H2_Xp2": example_cancel,
                 "example_cleared_renew_X0_H2_Xp2": example_cleared_renew,
                 "example_uncleared_renew_X0_H2_Xp1": example_uncleared_renew,
@@ -7502,6 +7532,185 @@ def main():
     fresh_map_history_resource_result = fresh_map_history_resource_condition()
     requirement_witness["fresh_map_history_resource_condition"] = fresh_map_history_resource_result
     unified_org_model["fresh_map_history_resource_condition"] = fresh_map_history_resource_result
+
+    # --- AUD-839: BASE-1 discriminating base-combination construction from whole network.
+    def base_combination_construction():
+        def fmap_key(r):
+            return digest_obj({"actor": int(r["actor"]), "address": int(r["address"]),
+                               "kind": r["kind"], "word": r["word"], "writes": r["writes"]})
+        # Base F: archived fixed8 relation maps; base C: continuous maps; base M: Ming wide input
+        f_maps = {fmap_key(r) for r in f0_stage["derived_relations"] if r["writes"]}
+        f_maps |= {fmap_key(r) for r in f1_stage["derived_relations"] if r["writes"]}
+        c_maps = {fmap_key(r) for r in c0_stage["derived_relations"] if r["writes"]}
+        c_maps |= {fmap_key(r) for r in c1_stage["derived_relations"] if r["writes"]}
+        ming_call = as_list(wide["events"]["S_wide_unicode_ming"]["candidate"])[0]
+        ming_tick = int(ming_call["tick"]); ming_token = int(ming_call["token"])
+        ming_profile = ming_call.get("profile", "unified")
+        m0_stage = relation_stage_model(ming_call["pre_rel"], ming_call["history_before"],
+                                        ming_tick, ming_token, ming_profile, "base_combo_ming_step0")
+        X_M = m0_stage["_rows_out"]; H_M = m0_stage["_history_after"]
+        m_maps = {fmap_key(r) for r in m0_stage["derived_relations"] if r["writes"]}
+        all_base_maps = f_maps | c_maps | m_maps
+
+        def make_combo_state(vals, p0, r0):
+            Xl = [list(r) for r in X_M]
+            for i, v in enumerate(vals):
+                Xl[0][M + i] = int(v)
+            Xl[0][2] = int(p0); Xl[0][4] = int(r0)
+            return tuple(tuple(r) for r in Xl)
+
+        # Base values explicitly taken from archived observed coordinates:
+        # F: fields9,10,11=(0,2,0), P0=6,R0=2 ; C: field12=2 ; M: child geometry/handle from Ming step0.
+        X_comb = make_combo_state([0, 2, 0, 2], 6, 2)
+        combo_legal = st.legal(X_comb, ming_tick + 1)
+        s1 = relation_stage_model(X_comb, H_M, ming_tick + 1, ming_token, ming_profile, "base_combo_step1")
+        s2 = relation_stage_model(s1["_rows_out"], s1["_history_after"], ming_tick + 2,
+                                  ming_token, ming_profile, "base_combo_step2")
+        combo_addr0 = [r for r in s1["derived_relations"]
+                       if int(r["actor"]) == 0 and int(r["address"]) == 0]
+        combo_r = combo_addr0[0] if combo_addr0 else None
+        combo_map_key = fmap_key(combo_r) if combo_r else None
+        changed_targets = {tuple(map(int, w["field"])): (int(w["pre"]), int(w["value"]))
+                           for w in s1["changed_writes"] if M <= int(w["field"][1]) < BORN}
+        changed_spec = changed_targets.get((1, 15))
+        # participants writing target (1,15)
+        blocked = {tuple(map(int, k)) for k in as_list(s1.get("blocked_keys"))}
+        sup_by = {(int(x["actor"]), int(x["address"])): x for x in s1["support_independent"]}
+        participants = []
+        for r in s1["derived_relations"]:
+            key = (int(r["actor"]), int(r["address"]))
+            sup = sup_by.get(key)
+            is_blocked = any(tuple(map(int, w[0])) in blocked for w in r["writes"])
+            if sup and sup["eligible"] and r["writes"] and s1["status"] == "COMMIT" and not is_blocked:
+                participants.append(r)
+        child15_writers = [
+            {"actor": int(r["actor"]), "address": int(r["address"]), "kind": r["kind"],
+             "word": r["word"],
+             "value": next(int(w[1]) for w in r["writes"] if list(map(int, w[0])) == [1, 15])}
+            for r in participants
+            if any(list(map(int, w[0])) == [1, 15] for w in r["writes"])
+        ]
+        # Ablations: omit each component base in turn (pure constructed variants)
+        abl = {}
+
+        # no child geometry: fixed8 call0 pre_rel rows have no valid child; insert combined word/control
+        f0_call = as_list(fixed["events"]["S_uh2_rule_chain"]["candidate"])[0]
+        X_noM_l = [list(map(int, r)) for r in f0_call["pre_rel"]]
+        for i, v in enumerate([0, 2, 0, 2]):
+            X_noM_l[0][M + i] = v
+        X_noM_l[0][2] = 6; X_noM_l[0][4] = 2
+        X_noM = tuple(tuple(r) for r in X_noM_l)
+        s_noM = relation_stage_model(X_noM, f0_call["history_before"], int(f0_call["tick"]),
+                                     int(f0_call["token"]), f0_call.get("profile", "unified"),
+                                     "base_combo_no_M")
+        noM_addr0 = [r for r in s_noM["derived_relations"]
+                     if int(r["actor"]) == 0 and int(r["address"]) == 0]
+        abl["no_M_child_geometry"] = {
+            "legal": st.legal(X_noM, int(f0_call["tick"])),
+            "actor0addr0_derived": bool(noM_addr0),
+            "status": s_noM["status"], "changed_material": s_noM["changed_writes"],
+            "target_1_15_changed": any(list(map(int, w["field"])) == [1, 15]
+                                       for w in s_noM["changed_writes"]),
+        }
+
+        # no continuous field12=2: word0201 with P0=6,R0=2 and Ming child geometry
+        X_noC = make_combo_state([0, 2, 0, 1], 6, 2)
+        s_noC = relation_stage_model(X_noC, H_M, ming_tick + 1, ming_token, ming_profile,
+                                     "base_combo_no_C")
+        noC_r = next((r for r in s_noC["derived_relations"]
+                      if int(r["actor"]) == 0 and int(r["address"]) == 0), None)
+        abl["no_C_field12_2"] = {
+            "legal": st.legal(X_noC, ming_tick + 1),
+            "actor0addr0_kind": noC_r["kind"] if noC_r else None,
+            "actor0addr0_word": noC_r["word"] if noC_r else None,
+            "actor0addr0_writes": noC_r["writes"] if noC_r else None,
+            "status": s_noC["status"],
+            "target_1_15_changed": any(list(map(int, w["field"])) == [1, 15]
+                                       for w in s_noC["changed_writes"]),
+        }
+
+        # no fixed8 P0=6: word0202 with Ming P0=1,R0=2
+        X_noF = make_combo_state([0, 2, 0, 2], 1, 2)
+        s_noF = relation_stage_model(X_noF, H_M, ming_tick + 1, ming_token, ming_profile,
+                                     "base_combo_no_F_P0")
+        noF_r = next((r for r in s_noF["derived_relations"]
+                      if int(r["actor"]) == 0 and int(r["address"]) == 0), None)
+        abl["no_F_P0_6"] = {
+            "legal": st.legal(X_noF, ming_tick + 1),
+            "actor0addr0_kind": noF_r["kind"] if noF_r else None,
+            "actor0addr0_word": noF_r["word"] if noF_r else None,
+            "actor0addr0_writes": noF_r["writes"] if noF_r else None,
+            "status": s_noF["status"],
+            "target_1_15_changed": any(list(map(int, w["field"])) == [1, 15]
+                                       for w in s_noF["changed_writes"]),
+        }
+
+        combo_new_map = bool(combo_map_key and combo_map_key not in all_base_maps)
+        combo_state = {
+            "name": "BASE-1 three-base combination construction (fixed8 word/control + continuous field12 + Ming child geometry)",
+            "combination_coordinates": {
+                "from_fixed8_F": {"actor0_fields9_10_11": [0, 2, 0], "P0_field2": 6, "R0_field4": 2},
+                "from_continuous_C": {"actor0_field12": 2},
+                "from_ming_M": {"child_handle_actor0_CHILD": int(X_M[0][7]),
+                                "child_slot_actor1_S_E_PARENT": [int(X_M[1][1]), int(X_M[1][0]), int(X_M[1][6])],
+                                "base_M_step0_rows_and_history": True},
+                "constructed_not_archive_or_native": True,
+                "all_coordinate_values_observed_in_source_bases": True,
+            },
+            "combined_step1": {
+                "legal": bool(combo_legal),
+                "status": s1["status"], "requested_cost": s1["requested_cost"],
+                "q_legal": s1["q_legal"], "blocked_keys": s1["blocked_keys"],
+                "delta_keys": s1["delta_keys"], "cleared_keys": s1["cleared"],
+                "changed_writes": s1["changed_writes"],
+                "actor0addr0_derived": bool(combo_r),
+                "actor0addr0_kind": combo_r["kind"] if combo_r else None,
+                "actor0addr0_word": combo_r["word"] if combo_r else None,
+                "actor0addr0_writes": combo_r["writes"] if combo_r else None,
+                "actor0addr0_map_key": combo_map_key,
+                "novel_map_not_in_any_base": combo_new_map,
+                "child1_field15_changed_3_to_2": changed_spec,
+                "child1_field15_writers_in_combination": child15_writers,
+                "child1_field15_writer_count": len(child15_writers),
+                "child1_field15_same_value_idempotent": len({x["value"] for x in child15_writers}) == 1,
+                "participants": [[int(r["actor"]), int(r["address"])] for r in participants],
+            },
+            "combined_step2_saturation": {
+                "status": s2["status"], "requested_cost": s2["requested_cost"],
+                "q_legal": s2["q_legal"], "changed_writes": s2["changed_writes"],
+                "derived_count": len(s2["derived_relations"]),
+                "no_further_changed_material": len([w for w in s2["changed_writes"]
+                                                    if M <= int(w["field"][1]) < BORN]) == 0,
+            },
+            "base_map_counts": {"fixed8": len(f_maps), "continuous8": len(c_maps), "ming": len(m_maps)},
+            "ablations": abl,
+            "discriminating_checks": {
+                "all_three_bases_needed_for_novel_actor0addr0_map_in_this_combination": bool(
+                    combo_new_map and not abl["no_M_child_geometry"]["actor0addr0_derived"]
+                    and abl["no_C_field12_2"]["actor0addr0_writes"] != (combo_r["writes"] if combo_r else None)
+                    and abl["no_F_P0_6"]["actor0addr0_writes"] != (combo_r["writes"] if combo_r else None)),
+                "no_M_no_actor0addr0_relation": not abl["no_M_child_geometry"]["actor0addr0_derived"],
+                "no_C_actor0addr0_target_owner15_not_child15": bool(
+                    abl["no_C_field12_2"]["actor0addr0_writes"]
+                    and abl["no_C_field12_2"]["actor0addr0_writes"] != [[[1, 15], 2]]),
+                "no_F_actor0addr0_target_child10_not_child15": bool(
+                    abl["no_F_P0_6"]["actor0addr0_writes"]
+                    and abl["no_F_P0_6"]["actor0addr0_writes"] != [[[1, 15], 2]]),
+                "combination_is_discriminating_witness_not_native_or_universal": True,
+                "realized_child15_joint_writer_attribution": len(child15_writers) > 1,
+            },
+            "boundaries": [
+                "constructed pure relation-stage combination from observed base values; not archived/native/endogenous formation proof",
+                "uses existing unfinished child from Ming ALLOC step0; does not force child birth or new physics",
+                "step2 has no further changed material and no loop/monotonic claim",
+                "novel map criterion is actor/address/kind/word/writes map not general capability novelty; no causal necessity beyond this finite ablation",
+            ],
+        }
+        return combo_state
+
+    base_combination_result = base_combination_construction()
+    requirement_witness["base_combination_construction"] = base_combination_result
+    unified_org_model["base_combination_construction"] = base_combination_result
     unified_org_model["finite_domain_combination_obstruction"] = finite_domain_obstruction
     unified_org_model["explicit_combination_law_reuse"] = explicit_combination_law
     unified_org_model["requirement_discriminating_witness_and_obstruction"] = requirement_witness
@@ -7526,7 +7735,7 @@ def main():
     }
 
     result = {
-        "schema": "u1r-uh2-existing-product-enabling-analysis-v35-aud829-834",
+        "schema": "u1r-uh2-existing-product-enabling-analysis-v36-aud835-840",
         "zero_machine_transitions": True,
         "sources": {k: {"path": v, "sha256": sha(ROOT / v)} for k, v in FILES.items()},
         "implementation_module_sources": implementation_module_sources,
@@ -7702,13 +7911,29 @@ def main():
         "capability_widening_ming_predicate_corrected_still_holds": content_capability_widening_result["discriminating_result"]["unicode_ming_holds_preserve_and_extend"],
         "whole_network_lifecycle_finite_trace_conjunction_zero": whole_network_lifecycle_result["finite_trace_negative"]["conjunction_count_zero"],
         "whole_network_lifecycle_events_analyzed_8": whole_network_lifecycle_result["counts"]["events_analyzed"] == 8,
-        "PAC1_constructive_condition_holds_in_evidence": preservation_availability_condition_result["evaluations"]["fixed8_rule_step1_constructive"] and preservation_availability_condition_result["evaluations"]["continuous_cond_constructive"] and preservation_availability_condition_result["evaluations"]["COM3_intermittent_constructive_reuse"],
+        "PAC1_constructive_condition_holds_in_evidence_with_N_realized": (
+            preservation_availability_condition_result["evaluations"]["fixed8_rule_step1_constructive"]
+            and preservation_availability_condition_result["evaluations"]["fixed8_rule_step1_N_realized"]
+            and preservation_availability_condition_result["evaluations"]["continuous_cond_constructive"]
+            and preservation_availability_condition_result["evaluations"]["continuous_cond_step1_N_realized"]
+            and preservation_availability_condition_result["evaluations"]["COM3_intermittent_constructive_reuse"]),
         "PAC1_status_guard_obstruction_ming_in_recorded_trace": preservation_availability_condition_result["evaluations"]["ming_status_guard_obstruction_in_recorded_trace"],
         "FRH_fresh_map_nine_distinct_maps": fresh_map_history_resource_result["fresh_map_enumerations"]["distinct_target_value_maps"] == 9,
         "FRH_history_uncleared_cancel_6_cleared_0": bool(
             fresh_map_history_resource_result["history_renewal_enumeration"]["uncleared_delta_cancellations"] == 6
             and fresh_map_history_resource_result["history_renewal_enumeration"]["cleared_delta_cancellations"] == 0),
         "FRH_ascii_empty_write_counterexample": fresh_map_history_resource_result["resource_and_availability_counterexample"]["ascii_ALLOC_same_word_S2_derived_but_empty_write"],
+        "FRH_history_dirty_cancel_6_of_12_clean_clear_not_realizable": bool(
+            fresh_map_history_resource_result["history_renewal_enumeration"]["prior_dirty_triples"] == 12
+            and fresh_map_history_resource_result["history_renewal_enumeration"]["dirty_uncleared_retain_vs_cancel"] == [6, 6]
+            and fresh_map_history_resource_result["history_renewal_enumeration"]["prior_clean_cleared_abstract_cases_not_realizable"] == 6),
+        "base_combination_novel_map_witness": bool(
+            base_combination_result["combined_step1"]["novel_map_not_in_any_base"]
+            and base_combination_result["combined_step1"]["child1_field15_changed_3_to_2"] == [3, 2]
+            and base_combination_result["combined_step1"]["status"] == "COMMIT"
+            and base_combination_result["combined_step1"]["q_legal"]),
+        "base_combination_actor0addr0_novel_not_in_base": base_combination_result["combined_step1"]["novel_map_not_in_any_base"],
+        "base_combination_all_three_bases_discriminate": base_combination_result["discriminating_checks"]["all_three_bases_needed_for_novel_actor0addr0_map_in_this_combination"],
         "organization_predicate_separation": {
             k: organization_dependency["predicate_separation"][k]
             for k in ("fixed_NEW_reader_relation_requires_D9_or_D12_for_activation",

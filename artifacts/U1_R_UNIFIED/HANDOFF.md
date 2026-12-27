@@ -1041,3 +1041,7 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-26 A · AUD-1003—1006 读者必要性与读取时序纠偏
 
 [裁决](../../decisions/A_UH2_AUD1003_1006_READER_NECESSITY_JOINT_CONSTRAINT.md)、[纠偏程序](../../science/Q-GAP13-5_UH2_CONTINUOUS/jcc1b_next_widechar_design_analysis.py)、[结果](../../science/Q-GAP13-5_UH2_CONTINUOUS/jcc1b_next_widechar_design_result.json)。接受1003-1006；必要性=L(r)指定产物值变化3/5、stage7冗余对联合最小size2；保持截止读取前G排除写后Y；严格链0/5；下一步机器历史材料→跨输入保持→真实消费→单/联合贡献→再参与构造约束；无新原生/预算/授权，GAP13/U10/Φ OPEN，9b/10未通过。
+
+## 2026-12-26 A · AUD-1007—1010 接受与实际原生10拍产物来源分析
+
+[裁决](../../decisions/A_UH2_AUD1007_1010_NATIVE10_PRODUCT_PROVENANCE.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/JCC1B_WIDECHAR_JOINT_NECESSITY_INDEPENDENT_AUDIT.md)、[来源程序](../../science/Q-GAP13-5_UH2_CONTINUOUS/jcc1b_native10_product_provenance_analysis.py)、[结果](../../science/Q-GAP13-5_UH2_CONTINUOUS/jcc1b_native10_product_provenance_result.json)。接受1007-1010；4096 OR冗余非协同；实际原生10拍9产物全关系内生，无外部输入；12严格GET/L候选，10来源值因果改提案/目标、2仅目标旧值门控；新非周期机制/递归未证，非新原生；无新转移/预算/授权；GAP13/U10/Φ OPEN，9b/10未通过。

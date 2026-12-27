@@ -1,0 +1,1132 @@
+{
+  "conclusion": "BLOCKED_NOT_ADMITTED",
+  "host_fs_log": "--- host filesystem read-only evidence ---\n74cd865b846f\n/tmp\nTARGET SOURCE FSTYPE OPTIONS\n/tmp   tmpfs  tmpfs  rw,nosuid,nodev,relatime,mode=755,uid=1000,gid=1000\nTARGET     SOURCE   FSTYPE OPTIONS\n/workspace /dev/vdb ext4   rw,nosuid,nodev,relatime\nFilesystem       1B-blocks      Used   Available Use% Mounted on\ntmpfs           5225697280         0  5225697280   0% /tmp\n/dev/vdb       20957446144 577134592 19289792512   3% /workspace\n34 /var/tmp\n65040 /workspace/scratch/eaf963060a5a/d_v6_independent\nreal_global_absent_status=0\n",
+  "native_admission": false,
+  "native_calls": 0,
+  "probe": {
+    "exit": 0,
+    "independent_guard_log": "ARMED 6\n",
+    "result": {
+      "bound_parent_rename_counterexample": {
+        "actual_detached_file_allocated_bytes": 4096,
+        "detached_claim_bytes": 36,
+        "different_inodes": true,
+        "first_returned_sha256": "74e7e5bb9d22d6db26bf76946d40fff3ea9f0346b884fd0694920fccfad15e33",
+        "ledger_at_first_success": {
+          "allocated_bytes": 4096,
+          "logical_bytes": 0,
+          "receipt_reserve_bytes": 1048576,
+          "tracked_paths": 2
+        },
+        "original_bound_path_absent_after_return": true,
+        "second_same_bound_path_create_returned_sha256": "74e7e5bb9d22d6db26bf76946d40fff3ea9f0346b884fd0694920fccfad15e33"
+      },
+      "directory_fsync_failure": {
+        "phases": [
+          "file_fsync_ok",
+          "directory_EIO"
+        ],
+        "preserved_bytes": 36,
+        "retry_refused": true
+      },
+      "fixture_only": true,
+      "hardlink_uncertain_accounting": {
+        "actual_unique_inode_allocation_including_dir": 2101248,
+        "configured_total_limit": 3158016,
+        "file_and_partial_same_inode": true,
+        "ledger": {
+          "allocated_bytes": 4198400,
+          "logical_bytes": 4194304,
+          "receipt_reserve_bytes": 1048576,
+          "tracked_paths": 3
+        },
+        "links": 2,
+        "payload_bytes": 2097152,
+        "physical_free_bytes_at_fault": 19287650304,
+        "predicted_allocated_growth_bytes": 2105344,
+        "receipt_all_three_prewrite_refusals": [
+          {
+            "message": "storage bound would be exceeded before write",
+            "type": "RuntimeError"
+          },
+          {
+            "message": "storage bound would be exceeded before write",
+            "type": "RuntimeError"
+          },
+          {
+            "message": "storage bound would be exceeded before write",
+            "type": "RuntimeError"
+          }
+        ],
+        "receipt_created": false,
+        "receipt_reserve_bytes": 1048576
+      },
+      "native_calls": 0,
+      "remote_identity_boundary": {
+        "local_device": 65040,
+        "resource_check_passed_on_same_device": true,
+        "same_device": true,
+        "surrogate_device": 65040
+      },
+      "reviewed_commit": "e55e3d730c9cdb23bbb0e33e1b0e342953d0f844",
+      "schema": "d-uh2-v6-independent-zero-native-probe/v1",
+      "true_claim_created": false,
+      "write_all_eintr_short": {
+        "actual": 36,
+        "payload": 36,
+        "sha256": "74e7e5bb9d22d6db26bf76946d40fff3ea9f0346b884fd0694920fccfad15e33",
+        "write_calls": 9
+      }
+    },
+    "stderr": ""
+  },
+  "real_claim_created": false,
+  "remote_followup": {
+    "compare": {
+      "ahead_by": 1,
+      "base": "e55e3d730c9cdb23bbb0e33e1b0e342953d0f844",
+      "base_commit": {
+        "html_url": "https://github.com/www51cy/chatgpt_asm/commit/e55e3d730c9cdb23bbb0e33e1b0e342953d0f844",
+        "sha": "e55e3d730c9cdb23bbb0e33e1b0e342953d0f844",
+        "url": "https://api.github.com/repos/www51cy/chatgpt_asm/commits/e55e3d730c9cdb23bbb0e33e1b0e342953d0f844"
+      },
+      "behind_by": 0,
+      "files": [
+        {
+          "additions": 2,
+          "changes": 2,
+          "deletions": 0,
+          "filename": "CURRENT.md",
+          "previous_filename": null,
+          "status": "modified"
+        },
+        {
+          "additions": 6,
+          "changes": 6,
+          "deletions": 0,
+          "filename": "artifacts/U1_R_UNIFIED/HANDOFF.md",
+          "previous_filename": null,
+          "status": "modified"
+        },
+        {
+          "additions": 27,
+          "changes": 27,
+          "deletions": 0,
+          "filename": "decisions/A_UH2_ORIGIN200_EXTERNAL_HOST_ADMISSION_DELEGATION.md",
+          "previous_filename": null,
+          "status": "added"
+        }
+      ],
+      "head": "f564fd026be54fe062cbcd651b53a8ebc9c6f61f",
+      "merge_base_commit": {
+        "html_url": "https://github.com/www51cy/chatgpt_asm/commit/e55e3d730c9cdb23bbb0e33e1b0e342953d0f844",
+        "sha": "e55e3d730c9cdb23bbb0e33e1b0e342953d0f844",
+        "url": "https://api.github.com/repos/www51cy/chatgpt_asm/commits/e55e3d730c9cdb23bbb0e33e1b0e342953d0f844"
+      },
+      "repository_full_name": "www51cy/chatgpt_asm",
+      "status": "ahead",
+      "too_large": null,
+      "total_commits": 1
+    },
+    "d5": {
+      "content": "{\"correction\":\"Retract packed preflight's implied UH2 origin-root -> JCC1b archived 10-event complete historical chain. Keep only short-sample compression measurement (6760 vs 14093 bytes).\",\"d_audit_commit\":\"c133b9064630da627a16c442f8467798ac012c7e\",\"d_audit_result_sha256\":\"cf52cbbb612098b75a97c2dd87616b31dbdad1a3cc7c43694992225e7781b535\",\"actual_jcc_boundary00_checkpoint_sha256\":\"fff0cbbebb4e21215834e157f62e832a5b72379dc982a340bea12fefa8b95681\",\"actual_jcc_digest\":\"397143baa2b3cf51476d8dbbdc7b98353e5f3cca37caa197a8040c0f8c15cad3\",\"first_event_before\":\"397143baa2b3cf51476d8dbbdc7b98353e5f3cca37caa197a8040c0f8c15cad3\",\"actual_jcc_tape_tokens\":10,\"origin_root_checkpoint_sha256\":\"e941beb38a11d2e982d01ee6ea7f766b7c52b25b011717a77772fbbd7309c75e\",\"origin_root_digest\":\"4bd77a2f9d7c390e042c1ad381e029d1ff0a873d5390333efb0e012bec4d1ce4\",\"origin_tape_tokens\":68488,\"schema\":\"uh2-packed-root-chain-correction/v1\"}\n",
+      "display_title": "uh2_packed_root_chain_correction.json",
+      "display_url": "https://github.com/www51cy/chatgpt_asm/blob/e55e3d730c9cdb23bbb0e33e1b0e342953d0f844/science/Q-GAP13-5_UH2_CONTINUOUS/uh2_packed_root_chain_correction.json",
+      "encoding": "utf-8",
+      "sha": "98ca5ba425a85c6673d71378289fa93f3e506213"
+    },
+    "main": {
+      "node_id": "REF_kwDOWJj73q9yZWZzL2hlYWRzL21haW4",
+      "object": {
+        "sha": "f564fd026be54fe062cbcd651b53a8ebc9c6f61f",
+        "type": "commit",
+        "url": "https://api.github.com/repos/www51cy/chatgpt_asm/git/commits/f564fd026be54fe062cbcd651b53a8ebc9c6f61f"
+      },
+      "ref": "refs/heads/main",
+      "url": "https://api.github.com/repos/www51cy/chatgpt_asm/git/refs/heads/main"
+    },
+    "sources": [
+      {
+        "blob_sha": "11044f2e2e6ae414cec62c029a7c5bf4d5a29642",
+        "characters": 1335,
+        "path": "README.md"
+      },
+      {
+        "blob_sha": "2d85bd8ac80413238963bfc50c4982e1547a0b08",
+        "characters": 2001,
+        "path": "CHARTER.md"
+      },
+      {
+        "blob_sha": "0ef056dd95219ee1f940cf5321d9806691daa36a",
+        "characters": 7051,
+        "path": "AGENTS.md"
+      },
+      {
+        "blob_sha": "a4f0ba50a8f8dcfafa4cb7b3643c17f972ed19c0",
+        "characters": 7774,
+        "path": "GOVERNANCE.md"
+      },
+      {
+        "blob_sha": "5b1be3df424159f2b34b5af8f686e13498b12271",
+        "characters": 69802,
+        "path": "PROJECT_MAP.md"
+      },
+      {
+        "blob_sha": "fd61ce55d522ddd91b571341ae7e79b5335003fd",
+        "characters": 504453,
+        "path": "CURRENT.md"
+      },
+      {
+        "blob_sha": "d4e9e77993a94598cb6a95f5b6aef7bb5f932adc",
+        "characters": 169264,
+        "path": "artifacts/U1_R_UNIFIED/HANDOFF.md"
+      },
+      {
+        "blob_sha": "088199b7cccbd6b3c6a9fecb948b0f7ac61af516",
+        "characters": 9504,
+        "path": "science/Q-GAP13-5_UH2_CONTINUOUS/D_UH2_ORIGIN200_RUNNER_V5_INDEPENDENT_REVIEW.md"
+      },
+      {
+        "blob_sha": "68d1debdc3b92bf40f79a55635c21136bdbe2bc3",
+        "characters": 20612,
+        "path": "science/Q-GAP13-5_UH2_CONTINUOUS/D_UH2_ORIGIN200_RUNNER_V5_REVIEW_READBACK.md"
+      },
+      {
+        "blob_sha": "98ca5ba425a85c6673d71378289fa93f3e506213",
+        "characters": 916,
+        "path": "science/Q-GAP13-5_UH2_CONTINUOUS/uh2_packed_root_chain_correction.json"
+      }
+    ]
+  },
+  "remote_lock": {
+    "commit": {
+      "author": {
+        "date": "2026-12-27T12:57:18Z",
+        "email": "www51cy@163.com",
+        "name": "Cywin"
+      },
+      "committer": {
+        "date": "2026-12-27T12:57:18Z",
+        "email": "www51cy@163.com",
+        "name": "Cywin"
+      },
+      "html_url": "https://github.com/www51cy/chatgpt_asm/commit/e55e3d730c9cdb23bbb0e33e1b0e342953d0f844",
+      "message": "A: remediate UH2 v6 host transaction and resource accounting; keep admission blocked",
+      "node_id": "C_kwDOWJj73toAKGU1NWUzZDczMGM5Y2RiMjNiYmIwZTMzZTFiMGUzNDI5NTNkMGY4NDQ",
+      "parents": [
+        {
+          "html_url": "https://github.com/www51cy/chatgpt_asm/commit/a5a50c4a63a86853db9db10dd32fd826d4628b74",
+          "sha": "a5a50c4a63a86853db9db10dd32fd826d4628b74",
+          "url": "https://api.github.com/repos/www51cy/chatgpt_asm/git/commits/a5a50c4a63a86853db9db10dd32fd826d4628b74"
+        }
+      ],
+      "sha": "e55e3d730c9cdb23bbb0e33e1b0e342953d0f844",
+      "tree": {
+        "sha": "7a625a2f424ba855014da3483c6f38d18222f22b",
+        "url": "https://api.github.com/repos/www51cy/chatgpt_asm/git/trees/7a625a2f424ba855014da3483c6f38d18222f22b"
+      },
+      "url": "https://api.github.com/repos/www51cy/chatgpt_asm/git/commits/e55e3d730c9cdb23bbb0e33e1b0e342953d0f844",
+      "verification": {
+        "payload": null,
+        "reason": "unsigned",
+        "signature": null,
+        "verified": false,
+        "verified_at": null
+      }
+    },
+    "compare": {
+      "ahead_by": 1,
+      "base": "a5a50c4a63a86853db9db10dd32fd826d4628b74",
+      "base_commit": {
+        "html_url": "https://github.com/www51cy/chatgpt_asm/commit/a5a50c4a63a86853db9db10dd32fd826d4628b74",
+        "sha": "a5a50c4a63a86853db9db10dd32fd826d4628b74",
+        "url": "https://api.github.com/repos/www51cy/chatgpt_asm/commits/a5a50c4a63a86853db9db10dd32fd826d4628b74"
+      },
+      "behind_by": 0,
+      "files": [
+        {
+          "additions": 2,
+          "changes": 2,
+          "deletions": 0,
+          "filename": "CURRENT.md",
+          "previous_filename": null,
+          "status": "modified"
+        },
+        {
+          "additions": 6,
+          "changes": 6,
+          "deletions": 0,
+          "filename": "artifacts/U1_R_UNIFIED/HANDOFF.md",
+          "previous_filename": null,
+          "status": "modified"
+        },
+        {
+          "additions": 54,
+          "changes": 54,
+          "deletions": 0,
+          "filename": "decisions/A_UH2_RUNNER_V6_HOST_REMEDIATION_AND_EXTERNAL_ADMISSION_BOUNDARY.md",
+          "previous_filename": null,
+          "status": "added"
+        },
+        {
+          "additions": 267,
+          "changes": 370,
+          "deletions": 103,
+          "filename": "science/Q-GAP13-5_UH2_CONTINUOUS/uh2_origin200_long_runner.py",
+          "previous_filename": null,
+          "status": "modified"
+        },
+        {
+          "additions": 1,
+          "changes": 1,
+          "deletions": 0,
+          "filename": "science/Q-GAP13-5_UH2_CONTINUOUS/uh2_origin200_long_runner_v6_preflight_result.json",
+          "previous_filename": null,
+          "status": "added"
+        },
+        {
+          "additions": 306,
+          "changes": 498,
+          "deletions": 192,
+          "filename": "science/Q-GAP13-5_UH2_CONTINUOUS/verify_uh2_origin200_long_runner.py",
+          "previous_filename": null,
+          "status": "modified"
+        }
+      ],
+      "head": "e55e3d730c9cdb23bbb0e33e1b0e342953d0f844",
+      "merge_base_commit": {
+        "html_url": "https://github.com/www51cy/chatgpt_asm/commit/a5a50c4a63a86853db9db10dd32fd826d4628b74",
+        "sha": "a5a50c4a63a86853db9db10dd32fd826d4628b74",
+        "url": "https://api.github.com/repos/www51cy/chatgpt_asm/commits/a5a50c4a63a86853db9db10dd32fd826d4628b74"
+      },
+      "repository_full_name": "www51cy/chatgpt_asm",
+      "status": "ahead",
+      "too_large": null,
+      "total_commits": 1
+    },
+    "draft_prs": [
+      {
+        "draft": true,
+        "head": "review/project-map-purpose-20261223",
+        "number": 9
+      }
+    ],
+    "files": [
+      {
+        "blob": "672b88efcc3076c8c7c3b0a0ab3bb25508f0c5c8",
+        "computed_git_blob_sha1": "672b88efcc3076c8c7c3b0a0ab3bb25508f0c5c8",
+        "computed_sha256": "c359377aab7371acfc99ce37dd5cdca28d90ddfbf7d38600a543c7679633b686",
+        "encoding": "base64",
+        "frozen_lock_matches": true,
+        "git_blob_matches": true,
+        "len": 1948,
+        "local_bytes": 1437,
+        "path": "bases/U1-R/src/u1r/__init__.py"
+      },
+      {
+        "blob": "fe3f33dcbd904803dcf335dc058ac0d92d90e418",
+        "computed_git_blob_sha1": "fe3f33dcbd904803dcf335dc058ac0d92d90e418",
+        "computed_sha256": "aa20dec2b941997ad3fd67b4aa14b88fe9a32c3e08f2a459c3900dd8a221e1c9",
+        "encoding": "base64",
+        "frozen_lock_matches": true,
+        "git_blob_matches": true,
+        "len": 8996,
+        "local_bytes": 6634,
+        "path": "bases/U1-R/src/u1r/state.py"
+      },
+      {
+        "blob": "545920ed303a1f495ffbffa47efaccc2d323a3c9",
+        "computed_git_blob_sha1": "545920ed303a1f495ffbffa47efaccc2d323a3c9",
+        "computed_sha256": "2814b5ae1523ec64feb053beef6c67d6b6bf9040f8ecdeda04dab9e5d999c1ca",
+        "encoding": "base64",
+        "frozen_lock_matches": true,
+        "git_blob_matches": true,
+        "len": 6597,
+        "local_bytes": 4866,
+        "path": "bases/U1-R/src/u1r/physics.py"
+      },
+      {
+        "blob": "49349f527482ba79a147f80f96313c25a035428e",
+        "computed_git_blob_sha1": "49349f527482ba79a147f80f96313c25a035428e",
+        "computed_sha256": "431f3f6e51f93496fbaab65633b286a5345ba695ee580feb408c70097df24eeb",
+        "encoding": "base64",
+        "frozen_lock_matches": true,
+        "git_blob_matches": true,
+        "len": 8467,
+        "local_bytes": 6246,
+        "path": "bases/U1-R/src/u1r/relations.py"
+      },
+      {
+        "blob": "a550158d86c80d71675824cbf9bbd1e39d1af7eb",
+        "computed_git_blob_sha1": "a550158d86c80d71675824cbf9bbd1e39d1af7eb",
+        "computed_sha256": "64ea91b41d8c6b044f673a1301c47c1e373817f52363d9bd6e211f550929ce59",
+        "encoding": "base64",
+        "frozen_lock_matches": true,
+        "git_blob_matches": true,
+        "len": 1944,
+        "local_bytes": 1433,
+        "path": "bases/U1-R/src/u1r/resources.py"
+      },
+      {
+        "blob": "a5180d7f0dbe0d6d4473a313d5ff80c44f94d15a",
+        "computed_git_blob_sha1": "a5180d7f0dbe0d6d4473a313d5ff80c44f94d15a",
+        "computed_sha256": "fde052e5802c4b6ae91d1b385fe8557b4ab693182412fafac5348d9cd0f28a05",
+        "encoding": "base64",
+        "frozen_lock_matches": true,
+        "git_blob_matches": true,
+        "len": 7699,
+        "local_bytes": 5678,
+        "path": "bases/U1-R/src/u1r/transition.py"
+      },
+      {
+        "blob": "d71b6b414c53dcc76478c5d6e85b9692f4ec1a5e",
+        "computed_git_blob_sha1": "d71b6b414c53dcc76478c5d6e85b9692f4ec1a5e",
+        "computed_sha256": "ff3adbdb87454ca6c39cc388e3f7b37060b46d4fd0b736d73531a17118d377f4",
+        "encoding": "base64",
+        "frozen_lock_matches": true,
+        "git_blob_matches": true,
+        "len": 5039,
+        "local_bytes": 3716,
+        "path": "bases/U1-R/src/u1r/observe.py"
+      },
+      {
+        "blob": "3d17418d73b2bc5fa54460ec1f9132e84e444396",
+        "computed_git_blob_sha1": "3d17418d73b2bc5fa54460ec1f9132e84e444396",
+        "computed_sha256": "6d29d53d905734f4f379a0689808b459194c6fc67f24e670eddce5088fb8d63c",
+        "encoding": "base64",
+        "frozen_lock_matches": true,
+        "git_blob_matches": true,
+        "len": 29041,
+        "local_bytes": 21422,
+        "path": "bases/U1-R/src/u1r/unified_basis_v1.py"
+      },
+      {
+        "blob": "324db963abb4d6a58088acebb869cf540ef0adb6",
+        "computed_git_blob_sha1": "324db963abb4d6a58088acebb869cf540ef0adb6",
+        "computed_sha256": "6b4306a8b3297bad335e204a4c8f136bee9ee592dd06345f3fd7b542bfcfec18",
+        "encoding": "base64",
+        "frozen_lock_matches": true,
+        "git_blob_matches": true,
+        "len": 23351,
+        "local_bytes": 17226,
+        "path": "bases/U1-R/src/u1r/combination_v1.py"
+      },
+      {
+        "blob": "53a0d7873d59d5ba04329bee20c5f3d4e4d786e1",
+        "computed_git_blob_sha1": "53a0d7873d59d5ba04329bee20c5f3d4e4d786e1",
+        "computed_sha256": "1802885ae7852492173330d3d039b6ac8072274417b3a0c2356510bd50d5f9e3",
+        "encoding": "base64",
+        "frozen_lock_matches": true,
+        "git_blob_matches": true,
+        "len": 15690,
+        "local_bytes": 11574,
+        "path": "bases/U1-R/src/u1r/unified_history_v2.py"
+      },
+      {
+        "blob": "5776cf95941466cc0756a1f049eb2acc02afcfea",
+        "computed_git_blob_sha1": "5776cf95941466cc0756a1f049eb2acc02afcfea",
+        "computed_sha256": "10c07c4bf98bc32165f97db5b9d0e94d84ef0ee5fcda4a402f4812da34a12d4d",
+        "encoding": "base64",
+        "frozen_lock_matches": true,
+        "git_blob_matches": true,
+        "len": 549025,
+        "local_bytes": 405016,
+        "path": "artifacts/D09_I08_ORIGIN144/unified/candidate/D04_MICROPROGRAM_CONTRACT.json"
+      },
+      {
+        "blob": "a3bce08ebba43032018ed4b8e6aaf4c294d349bc",
+        "computed_git_blob_sha1": "a3bce08ebba43032018ed4b8e6aaf4c294d349bc",
+        "computed_sha256": "bb536f149291990824f22defcac6333af5b151636073141d8ef1e3155037b27f",
+        "encoding": "base64",
+        "frozen_lock_matches": true,
+        "git_blob_matches": true,
+        "len": 281471,
+        "local_bytes": 207642,
+        "path": "design/D04_SHA48_MICROPROGRAM.json"
+      },
+      {
+        "blob": "973ad044091cd8bbe0f6b03922bf40d42be251cd",
+        "computed_git_blob_sha1": "973ad044091cd8bbe0f6b03922bf40d42be251cd",
+        "computed_sha256": "fecfe43a156bd41a37630eea64c791fb15fcaf2c9a334ff90fb0e7f60a179a5f",
+        "encoding": "base64",
+        "frozen_lock_matches": true,
+        "git_blob_matches": true,
+        "len": 7926,
+        "local_bytes": 5845,
+        "path": "artifacts/U1_R_UNIFIED/unified_history_v2/uh2_origin200_root.json.gz"
+      },
+      {
+        "blob": "7eb87e575a57a370b80ae90cbfabfad004194b03",
+        "computed_git_blob_sha1": "7eb87e575a57a370b80ae90cbfabfad004194b03",
+        "computed_sha256": "4c5647f68bdf06acdac658c46fe32d6e919dd43b255083dd9c607b58bd506f9e",
+        "encoding": "base64",
+        "frozen_lock_matches": true,
+        "git_blob_matches": true,
+        "len": 27597,
+        "local_bytes": 20356,
+        "path": "science/Q-GAP13-5_UH2_CONTINUOUS/uh2_lifecycle_observer.py"
+      },
+      {
+        "blob": "5dfbf8def56c2b887d45270e5197379d7decbe77",
+        "computed_git_blob_sha1": "5dfbf8def56c2b887d45270e5197379d7decbe77",
+        "computed_sha256": "ee683b473fe8a5aea755364754f250daaee0272818c95a41e6f66e51b1b48a4e",
+        "encoding": "base64",
+        "frozen_lock_matches": true,
+        "git_blob_matches": true,
+        "len": 12514,
+        "local_bytes": 9231,
+        "path": "science/Q-GAP13-5_UH2_CONTINUOUS/uh2_segment_archive.py"
+      },
+      {
+        "blob": "594e1462b634775c9272fd26b583093e81bf0dd1",
+        "computed_git_blob_sha1": "594e1462b634775c9272fd26b583093e81bf0dd1",
+        "computed_sha256": "94513e126bde06364575a1c6924b5c3f52e411b75abe88fced2d6009a717e145",
+        "encoding": "base64",
+        "frozen_lock_matches": true,
+        "git_blob_matches": true,
+        "len": 46474,
+        "local_bytes": 34283,
+        "path": "science/Q-GAP13-5_UH2_CONTINUOUS/uh2_origin200_long_runner.py"
+      },
+      {
+        "blob": "497e9fa4b701e482562341cfcb1b074302d54f3b",
+        "computed_git_blob_sha1": "497e9fa4b701e482562341cfcb1b074302d54f3b",
+        "computed_sha256": "f764064b7a0dca3a114700d5eb7837e0fdf39f55063ea4ca3d03acfc0c090596",
+        "encoding": "base64",
+        "frozen_lock_matches": true,
+        "git_blob_matches": true,
+        "len": 30590,
+        "local_bytes": 22565,
+        "path": "science/Q-GAP13-5_UH2_CONTINUOUS/verify_uh2_origin200_long_runner.py"
+      },
+      {
+        "blob": "3aacb18cc2f9953c3352f1955b5b1d4c12a14a99",
+        "computed_git_blob_sha1": "3aacb18cc2f9953c3352f1955b5b1d4c12a14a99",
+        "computed_sha256": "60fe9013158364afde16948ff369298e3de12ae46d5b908f39534bb9189b6633",
+        "encoding": "base64",
+        "frozen_lock_matches": true,
+        "git_blob_matches": true,
+        "len": 5751,
+        "local_bytes": 4240,
+        "path": "science/Q-GAP13-5_UH2_CONTINUOUS/uh2_origin200_long_runner_v6_preflight_result.json"
+      },
+      {
+        "blob": "9b6b06d9ae111bb87cb56d1f7ac2cd2907f9df14",
+        "computed_git_blob_sha1": "9b6b06d9ae111bb87cb56d1f7ac2cd2907f9df14",
+        "computed_sha256": "f32a120ab8b1a9297a692dbb8496efc5869e95ead9862cb31a29448b51ed3da2",
+        "encoding": "base64",
+        "frozen_lock_matches": true,
+        "git_blob_matches": true,
+        "len": 13823,
+        "local_bytes": 10195,
+        "path": "decisions/A_UH2_RUNNER_V6_HOST_REMEDIATION_AND_EXTERNAL_ADMISSION_BOUNDARY.md"
+      }
+    ],
+    "frozen": [
+      {
+        "path": "bases/U1-R/src/u1r/__init__.py",
+        "sha256": "c359377aab7371acfc99ce37dd5cdca28d90ddfbf7d38600a543c7679633b686"
+      },
+      {
+        "path": "bases/U1-R/src/u1r/state.py",
+        "sha256": "aa20dec2b941997ad3fd67b4aa14b88fe9a32c3e08f2a459c3900dd8a221e1c9"
+      },
+      {
+        "path": "bases/U1-R/src/u1r/physics.py",
+        "sha256": "2814b5ae1523ec64feb053beef6c67d6b6bf9040f8ecdeda04dab9e5d999c1ca"
+      },
+      {
+        "path": "bases/U1-R/src/u1r/relations.py",
+        "sha256": "431f3f6e51f93496fbaab65633b286a5345ba695ee580feb408c70097df24eeb"
+      },
+      {
+        "path": "bases/U1-R/src/u1r/resources.py",
+        "sha256": "64ea91b41d8c6b044f673a1301c47c1e373817f52363d9bd6e211f550929ce59"
+      },
+      {
+        "path": "bases/U1-R/src/u1r/transition.py",
+        "sha256": "fde052e5802c4b6ae91d1b385fe8557b4ab693182412fafac5348d9cd0f28a05"
+      },
+      {
+        "path": "bases/U1-R/src/u1r/observe.py",
+        "sha256": "ff3adbdb87454ca6c39cc388e3f7b37060b46d4fd0b736d73531a17118d377f4"
+      },
+      {
+        "path": "bases/U1-R/src/u1r/unified_basis_v1.py",
+        "sha256": "6d29d53d905734f4f379a0689808b459194c6fc67f24e670eddce5088fb8d63c"
+      },
+      {
+        "path": "bases/U1-R/src/u1r/combination_v1.py",
+        "sha256": "6b4306a8b3297bad335e204a4c8f136bee9ee592dd06345f3fd7b542bfcfec18"
+      },
+      {
+        "path": "bases/U1-R/src/u1r/unified_history_v2.py",
+        "sha256": "1802885ae7852492173330d3d039b6ac8072274417b3a0c2356510bd50d5f9e3"
+      },
+      {
+        "path": "artifacts/D09_I08_ORIGIN144/unified/candidate/D04_MICROPROGRAM_CONTRACT.json",
+        "sha256": "10c07c4bf98bc32165f97db5b9d0e94d84ef0ee5fcda4a402f4812da34a12d4d"
+      },
+      {
+        "path": "design/D04_SHA48_MICROPROGRAM.json",
+        "sha256": "bb536f149291990824f22defcac6333af5b151636073141d8ef1e3155037b27f"
+      },
+      {
+        "path": "artifacts/U1_R_UNIFIED/unified_history_v2/uh2_origin200_root.json.gz",
+        "sha256": "fecfe43a156bd41a37630eea64c791fb15fcaf2c9a334ff90fb0e7f60a179a5f"
+      },
+      {
+        "path": "science/Q-GAP13-5_UH2_CONTINUOUS/uh2_lifecycle_observer.py",
+        "sha256": "4c5647f68bdf06acdac658c46fe32d6e919dd43b255083dd9c607b58bd506f9e"
+      },
+      {
+        "path": "science/Q-GAP13-5_UH2_CONTINUOUS/uh2_segment_archive.py",
+        "sha256": "ee683b473fe8a5aea755364754f250daaee0272818c95a41e6f66e51b1b48a4e"
+      }
+    ],
+    "head": {
+      "node_id": "REF_kwDOWJj73q9yZWZzL2hlYWRzL21haW4",
+      "object": {
+        "sha": "e55e3d730c9cdb23bbb0e33e1b0e342953d0f844",
+        "type": "commit",
+        "url": "https://api.github.com/repos/www51cy/chatgpt_asm/git/commits/e55e3d730c9cdb23bbb0e33e1b0e342953d0f844"
+      },
+      "ref": "refs/heads/main",
+      "url": "https://api.github.com/repos/www51cy/chatgpt_asm/git/refs/heads/main"
+    },
+    "ref": "e55e3d730c9cdb23bbb0e33e1b0e342953d0f844"
+  },
+  "remote_signature_checks": [
+    {
+      "author": {
+        "date": "2026-12-27T12:21:16Z",
+        "email": "root@d282-run.debian",
+        "name": "root"
+      },
+      "committer": {
+        "date": "2026-12-27T12:21:16Z",
+        "email": "root@d282-run.debian",
+        "name": "root"
+      },
+      "sha": "168e44079c7ce222e77ec4c2b85edf683583f40d",
+      "verification": {
+        "payload": null,
+        "reason": "unsigned",
+        "signature": null,
+        "verified": false,
+        "verified_at": null
+      }
+    },
+    {
+      "author": {
+        "date": "2026-12-27T12:30:01Z",
+        "email": "root@d282-run.debian",
+        "name": "root"
+      },
+      "committer": {
+        "date": "2026-12-27T12:30:01Z",
+        "email": "root@d282-run.debian",
+        "name": "root"
+      },
+      "sha": "a12307e5407f4213d58159b0a36af9f8e24e85fd",
+      "verification": {
+        "payload": null,
+        "reason": "unsigned",
+        "signature": null,
+        "verified": false,
+        "verified_at": null
+      }
+    },
+    {
+      "author": {
+        "date": "2026-12-27T12:36:27Z",
+        "email": "www51cy@163.com",
+        "name": "Cywin"
+      },
+      "committer": {
+        "date": "2026-12-27T12:36:27Z",
+        "email": "www51cy@163.com",
+        "name": "Cywin"
+      },
+      "sha": "a5a50c4a63a86853db9db10dd32fd826d4628b74",
+      "verification": {
+        "payload": null,
+        "reason": "unsigned",
+        "signature": null,
+        "verified": false,
+        "verified_at": null
+      }
+    },
+    {
+      "author": {
+        "date": "2026-12-27T12:57:18Z",
+        "email": "www51cy@163.com",
+        "name": "Cywin"
+      },
+      "committer": {
+        "date": "2026-12-27T12:57:18Z",
+        "email": "www51cy@163.com",
+        "name": "Cywin"
+      },
+      "sha": "e55e3d730c9cdb23bbb0e33e1b0e342953d0f844",
+      "verification": {
+        "payload": null,
+        "reason": "unsigned",
+        "signature": null,
+        "verified": false,
+        "verified_at": null
+      }
+    }
+  ],
+  "review_scope": "D-UH2-V6-ZERO-NATIVE-REVIEW-01",
+  "reviewed_commit": "e55e3d730c9cdb23bbb0e33e1b0e342953d0f844",
+  "role": "D",
+  "root_canonical_sha256": "e941beb38a11d2e982d01ee6ea7f766b7c52b25b011717a77772fbbd7309c75e",
+  "root_gzip_sha256": "fecfe43a156bd41a37630eea64c791fb15fcaf2c9a334ff90fb0e7f60a179a5f",
+  "same_as_remote_preflight": true,
+  "schema": "d-uh2-origin200-runner-v6-independent-review/v1",
+  "shared_host": true,
+  "test_source_hashes": {
+    "d_v6_independent_probe.py": "363a4935723dc4ac82d796d5d4df7da3d4192e2a3a0095e3c20249c545848929",
+    "guard/sitecustomize.py": "4ce2a886f793bd7938b3547d9c02c4d492afdadb02f5022b54dc2cada886cce6"
+  },
+  "verifier_runs": {
+    "1": {
+      "PYTHONHASHSEED": 1,
+      "exit": 0,
+      "generated_sha256": "60fe9013158364afde16948ff369298e3de12ae46d5b908f39534bb9189b6633",
+      "outer_parent_guard": "ARMED 8\n",
+      "result": {
+        "external_admission": false,
+        "guard_armed": 16,
+        "guard_forbidden": 0,
+        "guard_log": [
+          "ARMED",
+          "ARMED",
+          "ARMED",
+          "ARMED",
+          "ARMED",
+          "ARMED",
+          "ARMED",
+          "ARMED",
+          "ARMED",
+          "ARMED",
+          "ARMED",
+          "ARMED",
+          "ARMED",
+          "ARMED",
+          "ARMED",
+          "ARMED"
+        ],
+        "guard_sha256": "e9d22e6ce99583ba4c8c394cfdc29085d05615d3bd093d7e5b565d5d990c8a3d",
+        "limits": [
+          "synthetic Git identity only",
+          "local allocation prediction not universal filesystem proof",
+          "no true remote storage/quota/ENOSPC",
+          "no cross-host claim",
+          "no full run",
+          "name-based guard not universal proof"
+        ],
+        "native_calls": 0,
+        "real_global_claim_created": false,
+        "runner_sha256": "94513e126bde06364575a1c6924b5c3f52e411b75abe88fced2d6009a717e145",
+        "schema": "uh2-origin200-long-runner-v6-host-preflight/v1",
+        "static_preflight": {
+          "archive_interface_sha256": "ee683b473fe8a5aea755364754f250daaee0272818c95a41e6f66e51b1b48a4e",
+          "budget": 68488,
+          "caps": {
+            "attempt": 4096,
+            "boundary": 16384,
+            "event": 65536,
+            "verified": 4096
+          },
+          "cursor": 0,
+          "host_identity": "74cd865b846f:90f7ad191093bd0b",
+          "native_admitted": false,
+          "native_blocker": "BLOCKED_NOT_ADMITTED: authenticated signers, cross-host claim and real remote storage not accepted",
+          "native_calls": 0,
+          "profile": "unified",
+          "receipt_reserve_bytes": 1048576,
+          "reserve_bytes": 2147483648,
+          "root_gzip_sha256": "fecfe43a156bd41a37630eea64c791fb15fcaf2c9a334ff90fb0e7f60a179a5f",
+          "root_sha256": "e941beb38a11d2e982d01ee6ea7f766b7c52b25b011717a77772fbbd7309c75e",
+          "runner_sha256": "94513e126bde06364575a1c6924b5c3f52e411b75abe88fced2d6009a717e145",
+          "segment_size": 128,
+          "storage_bound_bytes": 9546563584,
+          "tape_tokens": 68488,
+          "tick": 0
+        },
+        "test_count": 34,
+        "tests": {
+          "absent_blob_specific": {
+            "exit": 1,
+            "refused": "authority Git blob unavailable"
+          },
+          "all_receipts_fail_after_claim": {
+            "claim_preserved": true,
+            "failed_targets": 3,
+            "fake_calls": 1
+          },
+          "allocated_prediction_prewrite_refusal": {
+            "logical_candidate": 1,
+            "path_absent": true
+          },
+          "begin_quarantine_claim_and_premirror": {
+            "allocated_after_quarantine": 57344,
+            "allocated_increased": true,
+            "before_write_refused": true,
+            "begin_allocated": 36864,
+            "begin_logical": 12126,
+            "quarantine_logical": 10152
+          },
+          "bound_path_overlap_refused": {
+            "pass": true
+          },
+          "carrier_order_specific": {
+            "exit": 1,
+            "refused": "D admission commit must follow"
+          },
+          "changed_blob_specific": {
+            "exit": 1,
+            "refused": "D admission file not identical"
+          },
+          "duplicate_claim_refused": {
+            "pass": true
+          },
+          "fake_step_attempt_before_call": {
+            "completed": 0,
+            "fake_calls": 1,
+            "root_bytes_accounted": true
+          },
+          "frozen_root_preflight": {
+            "budget": 68488,
+            "frozen_count": 15
+          },
+          "fsync_uncertain_preserved": {
+            "size": 36
+          },
+          "global_fsync_uncertain_receipt": {
+            "claim_status": {
+              "global": "ATTEMPTED_UNCERTAIN_NO_RETRY",
+              "local": "NOT_ATTEMPTED",
+              "remote": "NOT_ATTEMPTED"
+            },
+            "fake_calls": 0
+          },
+          "incremental_ledger_matches_rescan": {
+            "matches": true
+          },
+          "low_disk_refused_preclaim": {
+            "pass": true
+          },
+          "missing_authority": {
+            "exit": 1,
+            "refused": "D and user files required"
+          },
+          "missing_commit_specific": {
+            "exit": 1,
+            "refused": "D/admission commit does not exist"
+          },
+          "missing_execute_bindings": {
+            "exit": 1,
+            "refused": "missing execute binding argument"
+          },
+          "multiple_modes": {
+            "exit": 1,
+            "refused": "exactly one mode required"
+          },
+          "no_mode": {
+            "exit": 1,
+            "refused": "exactly one mode required"
+          },
+          "outside_repo_specific": {
+            "exit": 1,
+            "refused": "authority file must be committed under repository root"
+          },
+          "partial_mirror_counted_preserved": {
+            "partial_allocated": 4096,
+            "partial_bytes": 1,
+            "remote_prefix": true
+          },
+          "primary_and_sibling_truncated_third_fallback": {
+            "partial_lengths": [
+              5,
+              5
+            ],
+            "valid_third": true
+          },
+          "readback_mismatch_refused": {
+            "pass": true
+          },
+          "remote_claim_failure_no_call": {
+            "claim_status": {
+              "global": "DURABLE_VERIFIED",
+              "local": "DURABLE_VERIFIED",
+              "remote": "ATTEMPTED_UNCERTAIN_NO_RETRY"
+            }
+          },
+          "report_hash_specific": {
+            "exit": 1,
+            "refused": "D audit report blob/hash mismatch"
+          },
+          "short_receipt_complete_valid_json": {
+            "pass": true
+          },
+          "short_write_exact": {
+            "actual": 36,
+            "expected": 36,
+            "sha256": "74e7e5bb9d22d6db26bf76946d40fff3ea9f0346b884fd0694920fccfad15e33"
+          },
+          "synthetic_chain_execute_blocked": {
+            "exit": 1,
+            "refused": "BLOCKED_NOT_ADMITTED"
+          },
+          "synthetic_chain_structure_only": {
+            "native_admitted": false,
+            "valid": true
+          },
+          "third_fallback_fixture": {
+            "errors": 2
+          },
+          "truncated_primary_falls_back": {
+            "errors": 1,
+            "truncated_bytes": 5,
+            "verified_fallback": true
+          },
+          "unknown_mode": {
+            "exit": 2,
+            "refused": "unrecognized arguments"
+          },
+          "wrong_schema_specific": {
+            "exit": 1,
+            "refused": "D schema/decision mismatch"
+          },
+          "zero_progress_no_retry": {
+            "preserved": true
+          }
+        }
+      },
+      "stderr": "",
+      "stdout": "runner 94513e126bde06364575a1c6924b5c3f52e411b75abe88fced2d6009a717e145 tests 34 guard_armed 16 native_calls=0\n"
+    },
+    "2": {
+      "PYTHONHASHSEED": 2,
+      "exit": 0,
+      "generated_sha256": "60fe9013158364afde16948ff369298e3de12ae46d5b908f39534bb9189b6633",
+      "outer_parent_guard": "ARMED 142\n",
+      "result": {
+        "external_admission": false,
+        "guard_armed": 16,
+        "guard_forbidden": 0,
+        "guard_log": [
+          "ARMED",
+          "ARMED",
+          "ARMED",
+          "ARMED",
+          "ARMED",
+          "ARMED",
+          "ARMED",
+          "ARMED",
+          "ARMED",
+          "ARMED",
+          "ARMED",
+          "ARMED",
+          "ARMED",
+          "ARMED",
+          "ARMED",
+          "ARMED"
+        ],
+        "guard_sha256": "e9d22e6ce99583ba4c8c394cfdc29085d05615d3bd093d7e5b565d5d990c8a3d",
+        "limits": [
+          "synthetic Git identity only",
+          "local allocation prediction not universal filesystem proof",
+          "no true remote storage/quota/ENOSPC",
+          "no cross-host claim",
+          "no full run",
+          "name-based guard not universal proof"
+        ],
+        "native_calls": 0,
+        "real_global_claim_created": false,
+        "runner_sha256": "94513e126bde06364575a1c6924b5c3f52e411b75abe88fced2d6009a717e145",
+        "schema": "uh2-origin200-long-runner-v6-host-preflight/v1",
+        "static_preflight": {
+          "archive_interface_sha256": "ee683b473fe8a5aea755364754f250daaee0272818c95a41e6f66e51b1b48a4e",
+          "budget": 68488,
+          "caps": {
+            "attempt": 4096,
+            "boundary": 16384,
+            "event": 65536,
+            "verified": 4096
+          },
+          "cursor": 0,
+          "host_identity": "74cd865b846f:90f7ad191093bd0b",
+          "native_admitted": false,
+          "native_blocker": "BLOCKED_NOT_ADMITTED: authenticated signers, cross-host claim and real remote storage not accepted",
+          "native_calls": 0,
+          "profile": "unified",
+          "receipt_reserve_bytes": 1048576,
+          "reserve_bytes": 2147483648,
+          "root_gzip_sha256": "fecfe43a156bd41a37630eea64c791fb15fcaf2c9a334ff90fb0e7f60a179a5f",
+          "root_sha256": "e941beb38a11d2e982d01ee6ea7f766b7c52b25b011717a77772fbbd7309c75e",
+          "runner_sha256": "94513e126bde06364575a1c6924b5c3f52e411b75abe88fced2d6009a717e145",
+          "segment_size": 128,
+          "storage_bound_bytes": 9546563584,
+          "tape_tokens": 68488,
+          "tick": 0
+        },
+        "test_count": 34,
+        "tests": {
+          "absent_blob_specific": {
+            "exit": 1,
+            "refused": "authority Git blob unavailable"
+          },
+          "all_receipts_fail_after_claim": {
+            "claim_preserved": true,
+            "failed_targets": 3,
+            "fake_calls": 1
+          },
+          "allocated_prediction_prewrite_refusal": {
+            "logical_candidate": 1,
+            "path_absent": true
+          },
+          "begin_quarantine_claim_and_premirror": {
+            "allocated_after_quarantine": 57344,
+            "allocated_increased": true,
+            "before_write_refused": true,
+            "begin_allocated": 36864,
+            "begin_logical": 12126,
+            "quarantine_logical": 10152
+          },
+          "bound_path_overlap_refused": {
+            "pass": true
+          },
+          "carrier_order_specific": {
+            "exit": 1,
+            "refused": "D admission commit must follow"
+          },
+          "changed_blob_specific": {
+            "exit": 1,
+            "refused": "D admission file not identical"
+          },
+          "duplicate_claim_refused": {
+            "pass": true
+          },
+          "fake_step_attempt_before_call": {
+            "completed": 0,
+            "fake_calls": 1,
+            "root_bytes_accounted": true
+          },
+          "frozen_root_preflight": {
+            "budget": 68488,
+            "frozen_count": 15
+          },
+          "fsync_uncertain_preserved": {
+            "size": 36
+          },
+          "global_fsync_uncertain_receipt": {
+            "claim_status": {
+              "global": "ATTEMPTED_UNCERTAIN_NO_RETRY",
+              "local": "NOT_ATTEMPTED",
+              "remote": "NOT_ATTEMPTED"
+            },
+            "fake_calls": 0
+          },
+          "incremental_ledger_matches_rescan": {
+            "matches": true
+          },
+          "low_disk_refused_preclaim": {
+            "pass": true
+          },
+          "missing_authority": {
+            "exit": 1,
+            "refused": "D and user files required"
+          },
+          "missing_commit_specific": {
+            "exit": 1,
+            "refused": "D/admission commit does not exist"
+          },
+          "missing_execute_bindings": {
+            "exit": 1,
+            "refused": "missing execute binding argument"
+          },
+          "multiple_modes": {
+            "exit": 1,
+            "refused": "exactly one mode required"
+          },
+          "no_mode": {
+            "exit": 1,
+            "refused": "exactly one mode required"
+          },
+          "outside_repo_specific": {
+            "exit": 1,
+            "refused": "authority file must be committed under repository root"
+          },
+          "partial_mirror_counted_preserved": {
+            "partial_allocated": 4096,
+            "partial_bytes": 1,
+            "remote_prefix": true
+          },
+          "primary_and_sibling_truncated_third_fallback": {
+            "partial_lengths": [
+              5,
+              5
+            ],
+            "valid_third": true
+          },
+          "readback_mismatch_refused": {
+            "pass": true
+          },
+          "remote_claim_failure_no_call": {
+            "claim_status": {
+              "global": "DURABLE_VERIFIED",
+              "local": "DURABLE_VERIFIED",
+              "remote": "ATTEMPTED_UNCERTAIN_NO_RETRY"
+            }
+          },
+          "report_hash_specific": {
+            "exit": 1,
+            "refused": "D audit report blob/hash mismatch"
+          },
+          "short_receipt_complete_valid_json": {
+            "pass": true
+          },
+          "short_write_exact": {
+            "actual": 36,
+            "expected": 36,
+            "sha256": "74e7e5bb9d22d6db26bf76946d40fff3ea9f0346b884fd0694920fccfad15e33"
+          },
+          "synthetic_chain_execute_blocked": {
+            "exit": 1,
+            "refused": "BLOCKED_NOT_ADMITTED"
+          },
+          "synthetic_chain_structure_only": {
+            "native_admitted": false,
+            "valid": true
+          },
+          "third_fallback_fixture": {
+            "errors": 2
+          },
+          "truncated_primary_falls_back": {
+            "errors": 1,
+            "truncated_bytes": 5,
+            "verified_fallback": true
+          },
+          "unknown_mode": {
+            "exit": 2,
+            "refused": "unrecognized arguments"
+          },
+          "wrong_schema_specific": {
+            "exit": 1,
+            "refused": "D schema/decision mismatch"
+          },
+          "zero_progress_no_retry": {
+            "preserved": true
+          }
+        }
+      },
+      "stderr": "",
+      "stdout": "runner 94513e126bde06364575a1c6924b5c3f52e411b75abe88fced2d6009a717e145 tests 34 guard_armed 16 native_calls=0\n"
+    }
+  },
+  "verifier_runs_byte_identical": true
+}

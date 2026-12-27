@@ -1176,3 +1176,9 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 [正式授权/范围](../../decisions/A_UH2_ORIGIN200_EXTERNAL_HOST_ADMISSION_DELEGATION.md)。继承e55e3d73，委方授权本机能做即完成、不能则委派。本机实测workspace 19.29GB可用，/var/tmp→tmpfs，无已发现独立远端挂载；main未保护、rulesets空、branch protection详情403、v6提交unsigned，Git普通文件不可视为不可回滚claim。独立D窗口已委派v6零原生审计（共享宿主，不证明异机）。新任务A-UH2-ORIGIN200-EXTERNAL-HOST-ADMISSION-01授权真实承载窗口直接完成可信签发源、跨宿主持久原子claim权威、真实远端容量/失联/ENOSPC/原件回读的限定集成和验收，提交回读后由独立D绑定最终精确SHA正式判定。任务不赋予68488拍授权，不准建真实claim、无签名代签；用户新一次性精确授权/D正式准入缺一不运行。当前无远端执行窗口已启动的证据，BLOCKED_NOT_ADMITTED，GAP13/U10/Φ OPEN，Stage9b/10未通过。
 
 另窗口直接接续上述授权，勿重复已验本机34项宿主研究。必须区分测试ID/真实run_id；当前真正运行授权仍为null，不能将本记录用作准入文件。执行端须报告具体真实端点及认证/故障证据；若无环境则记录实际阻塞，不启动原生。
+
+## 2026-12-27 A · D独立v6复审结果和外部任务新增验收义务
+
+[D复审](../../science/Q-GAP13-5_UH2_CONTINUOUS/D_UH2_ORIGIN200_RUNNER_V6_INDEPENDENT_REVIEW.md) · [D原始结果](../../science/Q-GAP13-5_UH2_CONTINUOUS/d_v6_independent_review_raw.json) · [D实测探针](../../science/Q-GAP13-5_UH2_CONTINUOUS/d_v6_independent_probe.py) · [外部执行窗口授权](../../decisions/A_UH2_ORIGIN200_EXTERNAL_HOST_ADMISSION_DELEGATION.md)。D独立上下文（共享同宿主、非异机）绑定e55e3d73，34项×2、16 ARMED×2、0 native，两次结果与远端预检JSON逐字节一致；15冻结SHA一致。增量故障实测：父目录fsync后受控rename/recreate，旧dirfd回读成功而绑定原路径消失，同路径可二次create；另一夹具link后目录fsync EIO，双名同inode保守重复计账导致实际唯一分配未超限、三路回执预算投影仍拒绝。非静止受信目录/所有文件系统的一般结论。A接受D BLOCKED_NOT_ADMITTED，两个边界并入既有A-UH2-ORIGIN200-EXTERNAL-HOST-ADMISSION-01真实宿主/端点集成，不能只删除v6硬阻断；无需再开重复本机版本支线。未创建真实claim、不消耗预算、不改物理，真实外部窗口尚需接续。GAP13/U10/Φ OPEN、9b/10未过。
+
+真实端点整改时明确受信不可移动目录/绑定路径与持久claim服务的权威一致性，目录替换/移动中止与不确定状态不重领；同inode部分/最终双名正确核算或服务侧持久失败回执独立保留，不能以保守账本预留耗尽当作回执已保存。只在隔离测试namespace做故障注入；主/备用回执无法保存时不得伪造结果。D须复审真实端点完成的版本，用户新一次性授权仍未签。不得将本机D独立上下文说成独立物理宿主。

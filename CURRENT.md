@@ -12,6 +12,8 @@
 <!-- CURRENT_STATE_BEGIN -->
 <!-- CURRENT_MAP_NODE: S01 -->
 
+**2026-12-27 A · UH2实测通道回读与容量口径纠偏：代表性传输有限通过，长程容量未证。** [裁决提案](decisions/A_UH2_TRANSPORT_READBACK_CAPACITY_ACCOUNTING_AND_LOCAL_FIRST_PROPOSAL.md) · [独立回读/计算原件](science/Q-GAP13-5_UH2_CONTINUOUS/a_uh2_transport_capacity_readback.json)。受审f082f94d；两报告/runner回读，测试分支9b3d5401实际下载7/7文件共4,707,258B，长度/SHA256/blob一致，测试与main隔离。9.546GB为单份资源预算模型（含元数据及2GiB预留），非已知待传输量；6.24GB单份规划情景、1024 STORAGE_ONLY同密度0.961GB逻辑情景均非实际自然输出；v7双副本共限额仍须明确。慢网络不是服务端拒绝/容量不足的证明。A建议指定宿主持久本地完整归档、逐段远端哈希锚、延后全量原件发布/回读，待委方选择；最终D、用户一次性68488授权仍需取得，保留阻断，不改runner/草案/真实claim。GAP13/U10/Φ OPEN、9b/10未过。
+
 **2026-12-27 A · v7 限定复核：本机修复有限接受，正式准入仍 BLOCKED_NOT_ADMITTED。** [裁决](decisions/A_UH2_V7_READBACK_AND_BOUNDED_REVIEW.md) · [复算原件](science/Q-GAP13-5_UH2_CONTINUOUS/a_v7_bounded_review_raw.json) · [增量探针](science/Q-GAP13-5_UH2_CONTINUOUS/a_v7_incremental_probe.py)。继承54613827，路线B范围已批准（非运行授权，取代下方历史待选择记录）；6路径变化无冻结物理，15/15冻结SHA/blob一致，独立双seed38/38通过且两次字节一致，仅远端/本机host_identity差异。完整合成领取中目录改名EIO、global保留/local不确定/remote未尝试、0假调用、失败回执有效；移动残件1107B/4096B不在原路径账本内，最终集成须标不确定/保留已知分配。硬链接2MiB同inode去重成功、独立重扫一致、失败回执errors=0。停止通用门禁迭代，实际单宿主GitHub运输/容量/故障测试及最终集成后交独立D；用户精确新一次性68488授权仍未取得。无真实claim/原生调用，GAP13/U10/Φ OPEN、9b/10未过。
 
 **2026-12-27 A · 外部承载实测复盘：强准入阻断维持，单宿主限定试验提案待委方裁决。** [范围复盘](decisions/A_UH2_EXTERNAL_ADMISSION_SCOPE_REVIEW_AND_SINGLE_HOST_PROPOSAL.md) · [独立回读原件](science/Q-GAP13-5_UH2_CONTINUOUS/uh2_external_admission_scope_readback.json)。继承eddcb794，外部两原件SHA一致；JCC1b既有45原件（21gzip、24473B）精确提交重新下载，45/45长度/SHA256/blob吻合，证明小样本现存GitHub归档通道，但非长程容量/故障验收。A承认将对抗跨宿主/回滚/密码学签发基础设施与科学实验绑定过强；提案B限定合作式单宿主+远端实际传输验收+独立D+委方新一次性明确授权，D v6反例不得绕过。待委方决定A保留强准入或B新预注册；B尚未批准，不改草案/runner、不建真实claim、不执行原生。BLOCKED_NOT_ADMITTED / WAIT_USER_SCOPE_DECISION，GAP13/U10/Φ OPEN，9b/10未过。

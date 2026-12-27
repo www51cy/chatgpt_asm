@@ -1,0 +1,214 @@
+{
+  "schema": "a-uh2-transport-capacity-readback/v1",
+  "reviewed_main": "f082f94d5f638cd7c74ff9b609ded39d5fe5e177",
+  "base": "254475cc179f7cc50143cca82458723ae519fbc3",
+  "role": "A engineering evidence review, not formal D admission",
+  "main_changed_paths": [
+    "CURRENT.md",
+    "artifacts/U1_R_UNIFIED/HANDOFF.md",
+    "decisions/A_UH2_SINGLE_HOST_TRANSPORT_TEST_AND_CAPACITY_BLOCK.md",
+    "science/Q-GAP13-5_UH2_CONTINUOUS/uh2_single_host_transport_test_result.json"
+  ],
+  "reviewed_main_objects": [
+    {
+      "path": "decisions/A_UH2_SINGLE_HOST_TRANSPORT_TEST_AND_CAPACITY_BLOCK.md",
+      "sha256": "3bfbdd495ec44378ac1c0904acebd26db477907855c820488cd89a00cd494d9a",
+      "git_blob": "0ef37aae53e7405919502f02df15cddfce94301d"
+    },
+    {
+      "path": "science/Q-GAP13-5_UH2_CONTINUOUS/uh2_single_host_transport_test_result.json",
+      "sha256": "5093321319fa8bf383fd460f4e5aa3529f0e1f96c1519e1b3ad3e61c3e3b77ba",
+      "git_blob": "60c97fc62c82b7e6a64cbbd5726aaf2d5e8fd009"
+    },
+    {
+      "path": "science/Q-GAP13-5_UH2_CONTINUOUS/uh2_origin200_long_runner.py",
+      "sha256": "63ca055f73b1e3ace51cd91a0b4f704739a444abd9bbf95f726c00a478912dc3",
+      "git_blob": "4c018ea42be6390bd7dfbde363bf0e7efbf9cf14"
+    },
+    {
+      "path": "science/Q-GAP13-5_UH2_CONTINUOUS/uh2_segment_archive_result.json",
+      "sha256": "7e8d506204dfd049aebc7612d2e1a98672b610676597148d67983a162217a52f",
+      "git_blob": "84b703ba2027fcaae9e67c78407c86c557334054"
+    },
+    {
+      "path": "science/Q-GAP13-5_UH2_CONTINUOUS/uh2_origin200_long_run_admission_draft.json",
+      "sha256": "a65afbb201b5d606ba138f20dad1c17434ac5ae66caebbd653f59d4adffae47b",
+      "git_blob": "89ea9f7e8f3f9dca5b714d8ed7ab040cc4f5a68f"
+    }
+  ],
+  "test_branch": "test/uh2-origin200-transport-20261227-01",
+  "test_initial_head": "25c8e98fa8887d3a98f9a860163916394f4ee8e7",
+  "test_head": "9b3d5401d38625d5bae44f1f090054014f91af6b",
+  "test_isolation": {
+    "ancestor": "254475cc179f7cc50143cca82458723ae519fbc3",
+    "test_ahead_from_main": 2,
+    "test_behind_main": 1,
+    "only_7_fixture_paths": true
+  },
+  "fixture_manifest": {
+    "created_unix": 1798378767,
+    "files": {
+      "attempt_00001.json": {
+        "bytes": 130,
+        "sha256": "59017c93d7ed27679b4c49fed7f4eb21d2564cb1cf572d27aa84b6de6e00eb9b"
+      },
+      "boundary_00001.json.gz": {
+        "bytes": 123,
+        "sha256": "d412ae0cf5e2792418347ddace1b32913c8edef94c17e9752d8ab884ae1ce7ac"
+      },
+      "event_00001.json.gz": {
+        "bytes": 117,
+        "sha256": "34bcee91b0f70a5018e1cb8f3fef985cf146c028e3a9d4134b3507e046f4fd48"
+      },
+      "payload_cap_4mib.bin.gz": {
+        "bytes": 4181298,
+        "sha256": "6af176674e905e79ed52f416ba0a2d4517574ad98394385613fb6a9b0cea8884"
+      },
+      "verified_00001.json": {
+        "bytes": 88,
+        "sha256": "c44ee1c94763cff603026bf000728b91802eb940ed5269a0b55e8aa51a048e9b"
+      }
+    },
+    "host_hostname": "d282-run",
+    "purpose": "actual GitHub raw-archive channel upload/re-download/byte verification; not scientific evidence, not 68488 run, not real claim",
+    "schema": "uh2-nonproduction-transport-test/v1",
+    "test_id": "uh2-origin200-transport-test-20261227-01"
+  },
+  "fixture_readback": {
+    "method": "GitHub exact commit content base64, decoded all bytes, independently computed SHA256 and Git SHA1 blob digest (standard abc known-answer self-test), matched prior reported hashes and remote blob; not target-host raw HTTPS bandwidth reproduction",
+    "file_count": 7,
+    "match_count": 7,
+    "total_bytes": 4707258,
+    "files": [
+      {
+        "name": "MANIFEST.json",
+        "bytes": 1036,
+        "sha256": "aa295a58dc55901d4d451f9daed4801eda23efad487cf45709f1df206ca0f570",
+        "git_blob": "5bc8386772425eddc1af8fdbb4c961508df4714a",
+        "remote_blob": "5bc8386772425eddc1af8fdbb4c961508df4714a",
+        "expected": {
+          "bytes": 1036,
+          "sha256": "aa295a58dc55901d4d451f9daed4801eda23efad487cf45709f1df206ca0f570"
+        },
+        "match": true
+      },
+      {
+        "name": "attempt_00001.json",
+        "bytes": 130,
+        "sha256": "59017c93d7ed27679b4c49fed7f4eb21d2564cb1cf572d27aa84b6de6e00eb9b",
+        "git_blob": "f4dcdd6ded5a5c6dbed7f8bcad082e30e2289686",
+        "remote_blob": "f4dcdd6ded5a5c6dbed7f8bcad082e30e2289686",
+        "expected": {
+          "bytes": 130,
+          "sha256": "59017c93d7ed27679b4c49fed7f4eb21d2564cb1cf572d27aa84b6de6e00eb9b"
+        },
+        "match": true
+      },
+      {
+        "name": "boundary_00001.json.gz",
+        "bytes": 123,
+        "sha256": "d412ae0cf5e2792418347ddace1b32913c8edef94c17e9752d8ab884ae1ce7ac",
+        "git_blob": "16a09d1f6e0571f87ea54fc044fff3271841ef1e",
+        "remote_blob": "16a09d1f6e0571f87ea54fc044fff3271841ef1e",
+        "expected": {
+          "bytes": 123,
+          "sha256": "d412ae0cf5e2792418347ddace1b32913c8edef94c17e9752d8ab884ae1ce7ac"
+        },
+        "match": true
+      },
+      {
+        "name": "event_00001.json.gz",
+        "bytes": 117,
+        "sha256": "34bcee91b0f70a5018e1cb8f3fef985cf146c028e3a9d4134b3507e046f4fd48",
+        "git_blob": "d67416475bb0e49dfb9c7148055af3c1dda47122",
+        "remote_blob": "d67416475bb0e49dfb9c7148055af3c1dda47122",
+        "expected": {
+          "bytes": 117,
+          "sha256": "34bcee91b0f70a5018e1cb8f3fef985cf146c028e3a9d4134b3507e046f4fd48"
+        },
+        "match": true
+      },
+      {
+        "name": "payload_cap_4mib.bin.gz",
+        "bytes": 4181298,
+        "sha256": "6af176674e905e79ed52f416ba0a2d4517574ad98394385613fb6a9b0cea8884",
+        "git_blob": "a568521e0d43a9d70851d4aa69e978ba841e621f",
+        "remote_blob": "a568521e0d43a9d70851d4aa69e978ba841e621f",
+        "expected": {
+          "bytes": 4181298,
+          "sha256": "6af176674e905e79ed52f416ba0a2d4517574ad98394385613fb6a9b0cea8884"
+        },
+        "match": true
+      },
+      {
+        "name": "upload_probe_512kib.bin.gz",
+        "bytes": 524466,
+        "sha256": "3641cce58ae5eb76fa808f7cf3435eefe28f63623455c13af9257c6c152f6da7",
+        "git_blob": "8b0c0646e813be0ba142abbcf78a2e03a99766ff",
+        "remote_blob": "8b0c0646e813be0ba142abbcf78a2e03a99766ff",
+        "expected": {
+          "bytes": 524466,
+          "sha256": "3641cce58ae5eb76fa808f7cf3435eefe28f63623455c13af9257c6c152f6da7"
+        },
+        "match": true
+      },
+      {
+        "name": "verified_00001.json",
+        "bytes": 88,
+        "sha256": "c44ee1c94763cff603026bf000728b91802eb940ed5269a0b55e8aa51a048e9b",
+        "git_blob": "910c2d81752e68bb7f1462e1ee59eaada1bcfeb6",
+        "remote_blob": "910c2d81752e68bb7f1462e1ee59eaada1bcfeb6",
+        "expected": {
+          "bytes": 88,
+          "sha256": "c44ee1c94763cff603026bf000728b91802eb940ed5269a0b55e8aa51a048e9b"
+        },
+        "match": true
+      }
+    ]
+  },
+  "historical_storage_result": "science/Q-GAP13-5_UH2_CONTINUOUS/uh2_segment_archive_result.json",
+  "formula_source": "science/Q-GAP13-5_UH2_CONTINUOUS/verify_uh2_segment_archive.py",
+  "calculations": {
+    "n": 68488,
+    "seg": 536,
+    "cap": 90112,
+    "raw": 6171590656,
+    "maxManifest": 70254592,
+    "planned_one_copy_max_logical_no_root": 6241845248,
+    "one_copy_budget_model": 9546563584,
+    "synthetic_logical_extrapolation": 960651213,
+    "synthetic_allocated_extrapolation": 1751649088,
+    "two_copy_caps_units_only": 12343181312,
+    "reserve": 2147483648,
+    "runner_required_free_start": 11694047232,
+    "measured_upload_Bps": 87703.34448160534,
+    "measured_download_Bps": 18674.845913354176,
+    "reported_envelope_scenario": {
+      "upload_h": 30.23628384358779,
+      "download_days": 5.91665572967657
+    },
+    "synthetic_logical_scenario": {
+      "upload_h": 3.042615542258433,
+      "download_h": 14.289143817618223
+    },
+    "one_copy_caps_scenario": {
+      "upload_h": 19.769438810692954,
+      "download_days": 3.8684966716431473
+    },
+    "reported_free_B": 921046552576,
+    "segments_at_128": 536,
+    "initial_test_total": 4182792,
+    "formula": "n*(sum(caps rounded to fs block)+4*block)+ceil(n/128)*(128KiB+16*block)+2GiB; single copy allowance, not payload; v7 resource guard aggregates both copies and extra free reserve",
+    "units": "decimal GB, bytes/s, hours/days",
+    "synthetic_fixture_limit": "1024 STORAGE_ONLY units; linear sensitivity analysis not full native archive estimation or guarantee",
+    "reported_root_capacity_is_not_my_host": true,
+    "repository_size_field_kib": 3772387,
+    "repository_size_is_not_quota": true
+  },
+  "status": "LIMITED_TRANSPORT_PASS__CAPACITY_NOT_ESTABLISHED__BLOCKED_NOT_ADMITTED",
+  "native_calls": 0,
+  "real_claim_created": false,
+  "authorization_consumed": false,
+  "formal_d_admission": false,
+  "local_first_proposal_authorized": false
+}

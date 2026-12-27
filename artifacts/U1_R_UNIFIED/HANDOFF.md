@@ -1207,3 +1207,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-27 A · UH2 单宿主真实传输测试与容量阻断
 
 [裁决](../../decisions/A_UH2_SINGLE_HOST_TRANSPORT_TEST_AND_CAPACITY_BLOCK.md) · [实测原件](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_single_host_transport_test_result.json)。继承254475cc/54613827。候选宿主d282-run:9935e1ac4ec6c9c7；真实global claim未建。非生产branch test/uh2-origin200-transport-20261227-01 @9b3d5401实际上传4,181,298B gzip+5小文件，512KiB push 5.98s；GitHub raw HTTPS超时后HTTP206续传逐字节一致，512KiB回读一致；下载~18KB/s、上传~87.7KB/s（含Git开销），9.5GB线性外推上传~30h/下载~5.9天，服务端配额未探测；尚未证明9.5GB全程容量与最终runner集成，D准入与用户68488授权均无。按实际端点/容量未满足即停，保持BLOCKED_NOT_ADMITTED，零原生/零真实claim/零预算消费。
+
+
+## 2026-12-27 A · 真实传输独立回读、预算口径与本地优先提案
+
+[裁决提案](../../decisions/A_UH2_TRANSPORT_READBACK_CAPACITY_ACCOUNTING_AND_LOCAL_FIRST_PROPOSAL.md) · [原件](../../science/Q-GAP13-5_UH2_CONTINUOUS/a_uh2_transport_capacity_readback.json)。受审f082f94d，7/7远端测试件实际重新下载（4,707,258B），长度/SHA256/blob一致，非目标宿主网络计时复现。9.546GB为单份资源预算（含元数据及2GiB应急预留），非实际传输字节；v7双副本额度不能保证满cap；6.24GB规划/0.961GB STORAGE_ONLY外推仅为情景。服务端拒绝/配额未证，当前仍阻断。建议委方决定本地持久全量原件+逐段小远端锚+延后全部原件发布及独立核验，不降低证据要求；未批准，不变草案或runner。实际存储持久性/最终承载路径、移动残件、独立D与委方新一次性68488授权未闭环，0原生/0真实claim/0预算消费，GAP13/U10/Φ OPEN、9b/10未过。

@@ -1187,3 +1187,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-27 A · 外部执行窗口 A-UH2-ORIGIN200-EXTERNAL-HOST-ADMISSION-01 实测阻断
 
 [裁决](../../decisions/A_UH2_EXTERNAL_HOST_ADMISSION_01_BLOCKED.md) · [实测原件](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_external_host_admission_01_result.json)。继承042a5e2e/f564fd02。窗口宿主d282-run:9935e1ac4ec6c9c7，LXC；/var/tmp与/同在本地/dev/loop0 ext4（923GB可用），/tmp tmpfs；/workspace不存在；无NFS/CIFS/SSHFS挂载或远端endpoint；无跨宿主原子claim服务，真实全局claim不存在；无gpg/签名配置，最近5提交unsigned，无可信D/用户签发锚。runner v6 SHA94513e12一致；只读--preflight-only退出0、15锁/root68488/native_calls=0/native_admitted=false；未重复34项夹具、未原生、未建claim/凭证。D1/D2/D4及D v6新增边界仍阻断；BLOCKED_NOT_ADMITTED，等待真实宿主/签发源/claim服务/远端存储条件，不循环通用门禁开发。
+
+
+## 2026-12-27 A · 强准入范围复盘、等待委方选择
+
+[裁决提案](../../decisions/A_UH2_EXTERNAL_ADMISSION_SCOPE_REVIEW_AND_SINGLE_HOST_PROPOSAL.md) · [原件](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_external_admission_scope_readback.json)。eddcb794两报告SHA回读一致；历史JCC1b远端45/45文件长度、SHA256与Git blob复核一致（21gzip，24473字节）。当前外部强准入BLOCKED保持，不重复门禁开发；路线B仅提议限定合作式单宿主和真实GitHub归档通道，拒绝声称抗回滚/跨宿主/密码学认证，经委方确认才重新预注册。D v6目录和硬链接反例仍须处理，真实容量/传输/故障验收、独立D最终精确SHA准入、委方另行一次性68488授权缺一不可。当前不改物理/runner/草案、不创建真实claim、不消耗授权。状态WAIT_USER_SCOPE_DECISION，BLOCKED_NOT_ADMITTED，GAP13/U10/Φ OPEN、9b/10未过。

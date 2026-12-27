@@ -1129,3 +1129,7 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-27 A · UH2生命周期只读观察与归档预检
 
 [裁决](../../decisions/A_UH2_LIFECYCLE_OBSERVATION_AND_ARCHIVE_PREFLIGHT.md)、[观察器](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_lifecycle_observer.py)、[验收](../../science/Q-GAP13-5_UH2_CONTINUOUS/verify_uh2_lifecycle_observer.py)、[结果](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_lifecycle_observer_validation_result.json)。继承d04061d5，21原有真实事件/9独立轨迹987字段、2ALLOC/0首填/0出生/0后生生产；14篡改、6简化事实fixture、两个seed、CLI两正两负、0 native。完整生命周期真实首填与出生版本，以及后继实际消费均按epoch验收；无真实出生覆盖，未签独立D。原根词带361103B，逐拍双存未压缩下界49.46GB，不等于压缩实耗。下一步同一原根和物理完成真实分段归档、资源和一次性事务负控准入、独立D；新用户授权前禁止原生。机器能力增量0，S01/GAP13/U10/Φ OPEN、9b/10未过。
+
+## 2026-12-27 A · UH2分段归档、恢复与一次性事务零原生预检
+
+[裁决](../../decisions/A_UH2_SEGMENTED_ARCHIVE_PREFLIGHT.md)、[程序](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_segmented_archive_preflight.py)、[结果](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_segmented_archive_preflight_result.json)。继承aa6a7031；宿主侧零原生预检。既有真实JCC1b10事件+11检查点按4/4/2拍分3段确定性gzip(mtime0)，manifest SHA c8729659…；10事件tick连续、11检查点restore规范字节及段checkpoint链一致，验10/11/3；双seed一致。二次O_EXCL claim拒绝；篡改event/缺文件/错序/无MANIFEST残片拒绝；前2段崩溃resume补第3段得到同SHA并复验。资源：tape68488 tokens/361103B，逐拍事件+检查点未压缩重复下界49,462,444,528B；当前free 800GiB桶>下界，但非预算/压缩吞吐证明；全68488拍归档未构造。真实出生0、自主连接/递归未证；D与用户新一次性授权前无原生；S01/GAP13/U10/Φ OPEN，9b/10未过。下一步D复核及若获预算授权的流式分段准入。

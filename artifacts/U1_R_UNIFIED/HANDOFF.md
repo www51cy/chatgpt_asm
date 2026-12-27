@@ -1119,3 +1119,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-27 A · 原生ALLOC→完整出生的生产可达边界
 
 [裁决](../../decisions/A_UH2_NATIVE_ALLOC_TO_BIRTH_PRODUCTIVITY_BOUNDARY.md)、[程序](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_allocated_child_productivity_boundary.py)、[结果](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_allocated_child_productivity_boundary_result.json)。21已归档UH2 candidate原生image身份核验，仅A/明两ALLOC0→515、slot1待生92 HOLE；初态为预构造一活两空，无外置child，非自然。38次纯模型互证0 native/0Q；双seed同。固定原tape余两ABSENT，A首填0；明首阶段GET515/PARENT513→child address1首填2、HALT，切源/读者因果；放宽全非空offer X闭包1/1/4点共23边，最大0/0/1，切HALT也无其它地址。条件截至40000前、其它输入未知。现92格共享P0每阶段最多1新首填、ALLOC和SEAL分别占阶段，完整空→出生至少94含头尾；旧自然派生CSV14出生92位/92时刻各全，版本分账。下一步从既有固定原始开局/词带和实际生命周期约束建立完整验收并复审，禁止静态补丁、搜token、无新授权原生。独立D待复核；S01/GAP13/U10/Φ OPEN、9b/10未过。
+
+
+## 2026-12-27 A · §200原始开局UH2零拍根与首次条件复活生产阻塞
+
+[裁决](../../decisions/A_UH2_ORIGIN200_ROOT_AND_FIRST_REVIVAL_BOUNDARY.md)、[零拍根](unified_history_v2/uh2_origin200_root.json.gz)、[程序](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_original_root_first_revival_boundary.py)、[结果](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_original_root_first_revival_boundary_result.json)。根由原start及D04/I08同一479B规范态独立重建，原一活两空48+44零及68488词带原序/无ABSENT、H=X、tick/cursor0，SHA e941beb3…；0 native。t0纯诊断2个同值ALLOC→515、HALT、SET/ZERO冲突P0=0；t1..30停驻INPUT/GATE材料递推/H闭式，t31门程序addr49从0→1条件复活，3 child writer同写addr0=0、3 HALT再停驻、READ48新字同值冗余。组切必要性，原地址进展未建立；18COMMIT互证/31独立SHA/residue/双seed。条件最早首填31，乐观SEAL t123最少124含头；无后续轨迹/自然实测/新预算，不外推。下一轮从零拍根建只读生命周期验收、资源/归档预检、独立D与用户授权前不得执行；不再外构加格/抑HALT/换词带。S01/GAP13/U10/Φ OPEN、9b/10未过。

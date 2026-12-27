@@ -1061,3 +1061,7 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-26 A · AUD-1023—1026 互供阶梯与RSO-1约束
 
 [裁决](../../decisions/A_UH2_AUD1023_1026_MUTUAL_PRODUCTIVE_RESTORATIVE.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/JCC1B_NATIVE10_MUTUAL_SUPPLY_INDEPENDENT_AUDIT.md)、[控制程序](../../science/Q-GAP13-5_UH2_CONTINUOUS/jcc1b_native10_complete_effective_state_control_analysis.py)、[结果](../../science/Q-GAP13-5_UH2_CONTINUOUS/jcc1b_native10_complete_effective_state_control_result.json)。接受1023-1026；前段4生产性vs后段4恢复性互供(rows0/4,H4/4)，44投影/8边；精确身份/非self历史来源/P0前提修复；下一RSO-1后继新组织；无新原生/预算/授权；冻结不改；GAP13/U10/Φ OPEN，9b/10未通过。
+
+## 2026-12-26 A · RSO-1归档后继前沿与RSO-2约束
+
+[裁决](../../decisions/A_UH2_RSO1_SUCCESSOR_FRONTIER_CONSTRAINT.md)、[前沿程序](../../science/Q-GAP13-5_UH2_CONTINUOUS/jcc1b_rso1_successor_frontier_analysis.py)、[结果](../../science/Q-GAP13-5_UH2_CONTINUOUS/jcc1b_rso1_successor_frontier_result.json)。归档全offer6表达式/10提案；suffix14 offers写目标仅{P0=0,field9=0/2,field12=1}无word13-16；新expr/proposal after5空；有限后代前沿关闭；RSO-2需非self内源供给非吸收目标/新表达式→新输出GET/L/再供给，完整状态与组切/旧贡献；不增格延拍/reset/预装；无新原生/预算/授权；GAP13/U10/Φ OPEN，9b/10未通过。

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""V7 host-only preflight. No native step, no genuine credentials or claim."""
+"""V8 host-only preflight. No native step, no genuine credentials or claim."""
 import errno, hashlib, json, os, shutil, subprocess, sys, tempfile, types
 from pathlib import Path
 from unittest.mock import patch
@@ -7,7 +7,7 @@ from unittest.mock import patch
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
 RUNNER=HERE/'uh2_origin200_long_runner.py'
-EXPECTED_RUNNER_SHA256='63ca055f73b1e3ace51cd91a0b4f704739a444abd9bbf95f726c00a478912dc3'
+EXPECTED_RUNNER_SHA256='1c09ac82fd880625dd5261a2ba8cbc81882830cb487eed704971bd6e4b3b9626'
 GUARD_SOURCE=r'''import os,sys
 def rec(s):
     with open(os.environ["UH2_V6_GUARD_LOG"],"a") as f: f.write(s+"\n")
@@ -59,7 +59,7 @@ with tempfile.TemporaryDirectory(prefix='uh2_v7_host_only_',dir=ROOT) as td:
         return p.stdout.strip()
     git('init','-q');git('config','user.name','synthetic-not-D');git('config','user.email','synthetic@example.invalid')
     rel=str(RUNNER.relative_to(ROOT))
-    for name in list(r.FROZEN)+[rel]:
+    for name in list(r.FROZEN)+list(r.ENGINEERING_LOCKS)+[rel]:
         dst=fake/name;dst.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/name,dst)
     git('add','.');git('commit','-qm','synthetic frozen tree');base=git('rev-parse','HEAD')
     report=fake/'synthetic_audit.txt';report.write_text('SYNTHETIC STRUCTURE ONLY - NOT ADMISSION\n')
@@ -359,10 +359,10 @@ with tempfile.TemporaryDirectory(prefix='uh2_v7_host_only_',dir=ROOT) as td:
     ok('allocated_prediction_prewrite_refusal',logical_candidate=1,path_absent=True)
     assert not os.path.lexists(real_global)
     trace=log.read_text().splitlines();assert trace and all(x=='ARMED' for x in trace),trace
-    result=dict(schema='uh2-origin200-long-runner-v7-host-preflight/v1',runner_sha256=info['runner_sha256'],static_preflight=info,
+    result=dict(schema='uh2-origin200-long-runner-v8-host-preflight/v1',runner_sha256=info['runner_sha256'],static_preflight=info,
                 tests=results,test_count=len(results),guard_armed=len(trace),guard_forbidden=0,guard_log=trace,guard_sha256=sha(GUARD_SOURCE.encode()),
                 native_calls=0,real_global_claim_created=False,external_admission=False,
                 limits=['synthetic Git identity only','local allocation prediction not universal filesystem proof','no true remote storage/quota/ENOSPC','no cross-host claim','no full run','name-based guard not universal proof','limited single-host cooperative scope candidate; native execute still hard-blocked pending D/user'])
-    (HERE/'uh2_origin200_long_runner_v7_preflight_result.json').write_bytes(canon(result)+b'\n')
+    (HERE/'uh2_origin200_long_runner_v8_preflight_result.json').write_bytes(canon(result)+b'\n')
     print('runner',info['runner_sha256'],'tests',len(results),'guard_armed',len(trace),'native_calls=0')
     sys.settrace(None)

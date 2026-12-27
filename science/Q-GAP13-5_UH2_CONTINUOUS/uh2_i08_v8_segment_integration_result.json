@@ -1,0 +1,194 @@
+{
+  "fixture_budget": 10,
+  "fixture_root": "fff0cbbebb4e21215834e157f62e832a5b72379dc982a340bea12fefa8b95681",
+  "host_identity": "731f3b494c56:90f7ad191093bd0b",
+  "limits": [
+    "file:// isolated Git endpoint; not designated host",
+    "Git internal temporary high-water and service quota unproven",
+    "fixture-only ref and synthetic authority; no production native entry"
+  ],
+  "native_calls": 0,
+  "read_only_observer_phase_calls": {
+    "age_one": 102,
+    "gate_one": 102,
+    "input_one": 102
+  },
+  "real_global_claim_created": false,
+  "results": {
+    "interruption_after_staged": {
+      "actual_local_git_exit": true,
+      "failed_receipt": "FAILED",
+      "local_close_preserved": true,
+      "next_attempt": false,
+      "remote_phase": "STAGED",
+      "replay_callbacks": 4,
+      "retry_refused": true,
+      "scratch_preserved": true
+    },
+    "moved_residual": {
+      "emergency_receipt": true,
+      "next_write_refused": true,
+      "residual_allocated": 4096,
+      "residual_bytes": 1107,
+      "retained": {
+        "accounting_uncertain": true,
+        "allocated_bytes": 12288,
+        "logical_bytes": 1107,
+        "receipt_reserve_bytes": 1048576,
+        "retained_allocated_bytes": 8192,
+        "retained_inodes": 2,
+        "retained_logical_bytes": 1107,
+        "tracked_paths": 2,
+        "uncertain_operations": 1,
+        "unique_inodes": 1
+      }
+    },
+    "successful_replay": {
+      "archive_equal": true,
+      "archive_files": 45,
+      "branch": "test/uh2-i08-success",
+      "published_segments": [
+        {
+          "count": 4,
+          "git_scratch_storage": {
+            "accounting_uncertain": false,
+            "allocated_bytes": 1503232,
+            "logical_bytes": 225858,
+            "receipt_reserve_bytes": 1048576,
+            "retained_allocated_bytes": 0,
+            "retained_inodes": 0,
+            "retained_logical_bytes": 0,
+            "tracked_paths": 397,
+            "uncertain_operations": 0,
+            "unique_inodes": 359
+          },
+          "head": "a956cf624763f40e2f063878d3b5825656f9f5dbfa395b65a6a698bcbd6df8e7",
+          "manifest_sha256": "9e9078146eeb1582078a2284568e3492c96684f66ac96ae4a4cea0e38bb5b837",
+          "measured_peak_allocated": 1503232,
+          "measured_peak_logical": 225858,
+          "post_cleanup_storage": {
+            "accounting_uncertain": false,
+            "allocated_bytes": 192512,
+            "logical_bytes": 26915,
+            "receipt_reserve_bytes": 1048576,
+            "retained_allocated_bytes": 0,
+            "retained_inodes": 0,
+            "retained_logical_bytes": 0,
+            "tracked_paths": 85,
+            "uncertain_operations": 0,
+            "unique_inodes": 47
+          },
+          "published": "9cb74453570b9568fd786aab8a063d8532c272ae",
+          "restored_bytes": 11081,
+          "scratch_retired": true,
+          "segment": 1,
+          "source_files": 19,
+          "staged": "0e00996d93b7fd3499fe0260b243a53787f4f379"
+        },
+        {
+          "count": 8,
+          "git_scratch_storage": {
+            "accounting_uncertain": false,
+            "allocated_bytes": 1589248,
+            "logical_bytes": 255347,
+            "receipt_reserve_bytes": 1048576,
+            "retained_allocated_bytes": 0,
+            "retained_inodes": 0,
+            "retained_logical_bytes": 0,
+            "tracked_paths": 453,
+            "uncertain_operations": 0,
+            "unique_inodes": 381
+          },
+          "head": "a58342a766dcd9726ca5ba22585ea960242f5480b08a2cf80bcc86e19be51eea",
+          "manifest_sha256": "db8282bbeab0fbd2c884c6f334aa66e3f969df63ffc9076a6716fa91fe093fbc",
+          "measured_peak_allocated": 1589248,
+          "measured_peak_logical": 255347,
+          "post_cleanup_storage": {
+            "accounting_uncertain": false,
+            "allocated_bytes": 339968,
+            "logical_bytes": 49019,
+            "receipt_reserve_bytes": 1048576,
+            "retained_allocated_bytes": 0,
+            "retained_inodes": 0,
+            "retained_logical_bytes": 0,
+            "tracked_paths": 155,
+            "uncertain_operations": 0,
+            "unique_inodes": 83
+          },
+          "published": "3ad5622adf545f88c9005726f52eb813befdc9db",
+          "restored_bytes": 11052,
+          "scratch_retired": true,
+          "segment": 2,
+          "source_files": 17,
+          "staged": "fcc15a4479c13d59b0ba5deedd116d2c8a940643"
+        },
+        {
+          "count": 10,
+          "git_scratch_storage": {
+            "accounting_uncertain": false,
+            "allocated_bytes": 1470464,
+            "logical_bytes": 236211,
+            "receipt_reserve_bytes": 1048576,
+            "retained_allocated_bytes": 0,
+            "retained_inodes": 0,
+            "retained_logical_bytes": 0,
+            "tracked_paths": 444,
+            "uncertain_operations": 0,
+            "unique_inodes": 354
+          },
+          "head": "ccfc80307fb9cfd0b3af8bd34d71d4ed9d51882bfab453563141ae60ca2f50c9",
+          "manifest_sha256": "8fb4b3779095f1446d6c67a29af34b104710fce7af4baf1b4735239f433bb659",
+          "measured_peak_allocated": 1470464,
+          "measured_peak_logical": 236211,
+          "post_cleanup_storage": {
+            "accounting_uncertain": false,
+            "allocated_bytes": 421888,
+            "logical_bytes": 60509,
+            "receipt_reserve_bytes": 1048576,
+            "retained_allocated_bytes": 0,
+            "retained_inodes": 0,
+            "retained_logical_bytes": 0,
+            "tracked_paths": 193,
+            "uncertain_operations": 0,
+            "unique_inodes": 103
+          },
+          "published": "cab2ed6547a856e899eae314e40d0b80973d24a8",
+          "restored_bytes": 5745,
+          "scratch_retired": true,
+          "segment": 3,
+          "source_files": 9,
+          "staged": "8a64f6119edb2f5ac464e5ff58a6a6e19164c049"
+        }
+      ],
+      "recorded_event_json_and_checkpoint_equal": 10,
+      "remote_head": "cab2ed6547a856e899eae314e40d0b80973d24a8",
+      "remote_phase": "PUBLISHED",
+      "remote_state": {
+        "count": 10,
+        "head": "ccfc80307fb9cfd0b3af8bd34d71d4ed9d51882bfab453563141ae60ca2f50c9",
+        "manifest_sha256": "8fb4b3779095f1446d6c67a29af34b104710fce7af4baf1b4735239f433bb659",
+        "phase": "PUBLISHED",
+        "root": "fff0cbbebb4e21215834e157f62e832a5b72379dc982a340bea12fefa8b95681",
+        "run_id": "fixture-success",
+        "schema": "UH2_I08_CLOSED_SEGMENT_FIXTURE_V1",
+        "seq": 3,
+        "staged_commit": "8a64f6119edb2f5ac464e5ff58a6a6e19164c049"
+      },
+      "replay_callbacks": 10,
+      "storage_before_receipt": {
+        "accounting_uncertain": false,
+        "allocated_bytes": 421888,
+        "logical_bytes": 60509,
+        "receipt_reserve_bytes": 1048576,
+        "retained_allocated_bytes": 0,
+        "retained_inodes": 0,
+        "retained_logical_bytes": 0,
+        "tracked_paths": 193,
+        "uncertain_operations": 0,
+        "unique_inodes": 103
+      },
+      "verified_fields": 470
+    }
+  },
+  "schema": "UH2_I08_V8_INTEGRATION_FIXTURE_1"
+}

@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """D/user-gated UH2 original-root long runner (max 68488 native transitions).
 
-v7 (single-host cooperative candidate): v6 write-all/fsync/readback remains;
+v8 (single-host cooperative integration candidate): v7 protections remain; v6 write-all/fsync/readback remains;
 create_claim now also re-verifies the bound absolute parent path and final
 path/inode/bytes after the dirfd write, rejecting directory rename/replacement;
 RunStorage charges hard-link aliases once per physical inode so residual
 final/.partial pairs cannot exhaust the failure-receipt reserve by double
-counting. Native calls remain explicitly blocked pending final independent D
+counting. A close-boundary injected I08 publication adapter and retained-inode ledger
+are tested only with disposable replay callbacks.
+Native calls remain explicitly blocked pending final independent D
 admission under the limited single-host cooperative scope and a new user
 one-time authorization. Fake callbacks are only used by disposable in-process
 zero-native tests.
@@ -37,7 +39,7 @@ STORAGE_BOUND = 9546563584
 RESERVE = 2 << 30
 RECEIPT_RESERVE = 1 << 20  # within STORAGE_BOUND, not additional allowance
 RECEIPT_CAP = 64 << 10
-NATIVE_BLOCKER = 'BLOCKED_NOT_ADMITTED: authenticated signers, cross-host claim and real remote storage not accepted'
+NATIVE_BLOCKER = 'BLOCKED_NOT_ADMITTED: designated single-host publication/storage acceptance and independent D/user authorization not complete'
 PATH_KEYS = ('archive_root', 'remote_archive_root', 'claim_file', 'remote_claim_file', 'result_file', 'global_claim_file')
 FROZEN = {
     'bases/U1-R/src/u1r/__init__.py': 'c359377aab7371acfc99ce37dd5cdca28d90ddfbf7d38600a543c7679633b686',
@@ -55,6 +57,13 @@ FROZEN = {
     'artifacts/U1_R_UNIFIED/unified_history_v2/uh2_origin200_root.json.gz': ROOT_GZ_SHA,
     'science/Q-GAP13-5_UH2_CONTINUOUS/uh2_lifecycle_observer.py': '4c5647f68bdf06acdac658c46fe32d6e919dd43b255083dd9c607b58bd506f9e',
     'science/Q-GAP13-5_UH2_CONTINUOUS/uh2_segment_archive.py': 'ee683b473fe8a5aea755364754f250daaee0272818c95a41e6f66e51b1b48a4e',
+}
+ENGINEERING_LOCKS = {
+    'science/Q-GAP13-5_UH2_CONTINUOUS/uh2_i08_segment_publication.py': '9ed081073926773f561195fcba9de708a6b382e421da66e4f6d61f33b5b56755',
+    'artifacts/D09_I08_ORIGIN144/continuity/window.py': '8885ea4c9a4386c376f4273a2d482d65b6954ea183fcfcb48092de800d179d76',
+    'artifacts/D09_I08_ORIGIN144/db_increment/publication.py': '6353eb124f14fceadb93e552ea7dfa416c02f40b595cd4e2fbf8d99fb4adaa6c',
+    'artifacts/D09_I08_ORIGIN144/window_publish/publish.py': '0c8173bd264384716a068bb5c86957a8869dfac2404ccceced67d6846cd3bba6',
+    'artifacts/D09_I08_ORIGIN144/cloud_execute/driver.py': 'fef7e25808558ef5933a29eb5596b1a15991a687e64b36d356e98d0cc60a437d',
 }
 
 def sha(b): return hashlib.sha256(b).hexdigest()
@@ -98,7 +107,7 @@ def rel_inside_root(p):
 
 def check_static():
     if not __debug__: refusal('assertions required')
-    for rel, h in FROZEN.items():
+    for rel, h in (FROZEN | ENGINEERING_LOCKS).items():
         p = ROOT / rel
         if not p.is_file() or sha(p.read_bytes()) != h:
             refusal('frozen lock mismatch ' + rel)
@@ -120,7 +129,7 @@ def check_static():
                 runner_sha256=sha(Path(__file__).read_bytes()),
                 archive_interface_sha256=FROZEN['science/Q-GAP13-5_UH2_CONTINUOUS/uh2_segment_archive.py'],
                 host_identity=actual_host_identity(), native_admitted=False,
-                receipt_reserve_bytes=RECEIPT_RESERVE, native_blocker=NATIVE_BLOCKER)
+                receipt_reserve_bytes=RECEIPT_RESERVE, publication_engineering_locks=ENGINEERING_LOCKS, native_blocker=NATIVE_BLOCKER)
 
 def check_bound_paths(d, args):
     paths = d.get('paths')
@@ -183,7 +192,7 @@ def validate_authority(d_path, u_path, host_identity, user_authorization_commit,
         refusal('archive blob at reviewed_commit mismatch')
     if sha(git_blob_at(d['reviewed_commit'], 'artifacts/U1_R_UNIFIED/unified_history_v2/uh2_origin200_root.json.gz')) != ROOT_GZ_SHA:
         refusal('root blob at reviewed_commit mismatch')
-    for rel, expected in FROZEN.items():
+    for rel, expected in (FROZEN | ENGINEERING_LOCKS).items():
         if sha(git_blob_at(d['reviewed_commit'], rel)) != expected:
             refusal('reviewed frozen blob mismatch ' + rel)
     if type(d.get('host_identity')) is not str or d['host_identity'] != host_actual: refusal('D host identity != actual host')
@@ -308,7 +317,23 @@ class RunStorage:
         self.receipt_reserve = RECEIPT_RESERVE if receipt_reserve is None else receipt_reserve
         self.records = {}
         self.by_inode = {}
-        self.logical = self.allocated = 0
+        self._logical = self._allocated = 0
+        self.retained = {}
+        self.uncertain_operations = []
+
+    def retained_totals(self):
+        missing = [v for k,v in self.retained.items() if k not in self.by_inode]
+        return sum(v[0] for v in missing), sum(v[1] for v in missing)
+
+    @property
+    def logical(self): return self._logical + self.retained_totals()[0]
+
+    @property
+    def allocated(self): return self._allocated + self.retained_totals()[1]
+
+    def retain(self, st):
+        if stat.S_ISREG(st.st_mode) or stat.S_ISDIR(st.st_mode):
+            self.retained[(st.st_dev,st.st_ino)] = (st.st_size if stat.S_ISREG(st.st_mode) else 0,st.st_blocks*512)
 
     def observe(self, p):
         p = Path(p)
@@ -327,33 +352,34 @@ class RunStorage:
         if old_key == new_key:
             if new_key is not None:
                 cnt, ol, oa = self.by_inode[new_key]
-                self.logical += now[0] - ol
-                self.allocated += now[1] - oa
+                self._logical += now[0] - ol
+                self._allocated += now[1] - oa
                 self.by_inode[new_key] = (cnt, now[0], now[1])
         else:
             if old_key is not None:
                 cnt, ol, oa = self.by_inode[old_key]
                 if cnt == 1:
                     del self.by_inode[old_key]
-                    self.logical -= ol
-                    self.allocated -= oa
+                    self._logical -= ol
+                    self._allocated -= oa
                 else:
                     self.by_inode[old_key] = (cnt - 1, ol, oa)
             if new_key is not None:
                 if new_key in self.by_inode:
                     cnt, ol, oa = self.by_inode[new_key]
                     if (ol, oa) != (now[0], now[1]):
-                        self.logical += now[0] - ol
-                        self.allocated += now[1] - oa
+                        self._logical += now[0] - ol
+                        self._allocated += now[1] - oa
                     self.by_inode[new_key] = (cnt + 1, now[0], now[1])
                 else:
                     self.by_inode[new_key] = (1, now[0], now[1])
-                    self.logical += now[0]
-                    self.allocated += now[1]
+                    self._logical += now[0]
+                    self._allocated += now[1]
         self.records[p] = now
 
     def project(self, p, size, emergency=False, directory=False):
         p = Path(p)
+        if self.uncertain_operations and not emergency: raise RuntimeError("storage accounting uncertain; stop, no retry")
         parent = p.parent
         self.observe(parent)
         # Do not silently assume remote storage identity from statvfs.
@@ -370,13 +396,32 @@ class RunStorage:
     def checked(self, p, size, op, partial=None, emergency=False, directory=False):
         p = Path(p)
         self.project(p,size,emergency,directory)
+        dfd=os.open(p.parent,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW)
         try:
-            value = op()
-        finally:
-            for q in (p, p.parent, partial):
-                if q is not None: self.observe(q)
-        cap = self.limit if emergency else self.limit-self.receipt_reserve
-        if max(self.logical,self.allocated) > cap:
+            try:
+                value=op()
+            finally:
+                made=os.fstat(dfd)
+                try: bound=p.parent.stat(follow_symlinks=False)
+                except OSError: bound=None
+                moved=bound is None or (made.st_dev,made.st_ino)!=(bound.st_dev,bound.st_ino)
+                if moved:
+                    # The original open directory still identifies residuals
+                    # even if the bound name was replaced. Charge these inodes
+                    # once, preserve all bytes, and stop all non-receipt writes.
+                    # Known allocation is a lower bound when paths moved.
+                    self.retain(made)
+                    for q in (p,partial):
+                        if q is not None:
+                            try:self.retain(os.stat(Path(q).name,dir_fd=dfd,follow_symlinks=False))
+                            except OSError:pass
+                    self.uncertain_operations.append(str(p))
+                for q in (p,p.parent,partial):
+                    if q is not None:self.observe(q)
+                if moved:raise OSError(errno.EIO,"bound storage parent moved; known residuals retained; accounting uncertain")
+        finally:os.close(dfd)
+        cap=self.limit if emergency else self.limit-self.receipt_reserve
+        if max(self.logical,self.allocated)>cap:
             raise RuntimeError('storage bound exceeded after write')
         return value
 
@@ -412,7 +457,9 @@ class RunStorage:
     def snapshot(self):
         return dict(logical_bytes=self.logical, allocated_bytes=self.allocated,
                     tracked_paths=len(self.records), unique_inodes=len(self.by_inode),
-                    receipt_reserve_bytes=self.receipt_reserve)
+                    receipt_reserve_bytes=self.receipt_reserve, retained_inodes=len(self.retained),
+                    retained_logical_bytes=self.retained_totals()[0], retained_allocated_bytes=self.retained_totals()[1],
+                    accounting_uncertain=bool(self.uncertain_operations), uncertain_operations=len(self.uncertain_operations))
 
 def checked_bytes(kind, payload):
     if type(payload) is not bytes: payload = canon(payload)
@@ -432,7 +479,9 @@ def persist_oversize_quarantine(qdir, label, data, archive_mod):
     archive_mod.persist(qdir / (label + '.manifest.json'), meta); total += len(meta)
     return total, meta
 
-def mirror_segment(local, remote, n, archive_mod):
+def mirror_segment(local, remote, n, archive_mod, publisher=None, storage=None):
+    if publisher is not None:
+        return publisher.publish(local,remote,n,archive_mod,storage)
     src = archive_mod.segpath(local, n); dst = archive_mod.segpath(remote, n)
     archive_mod.mkdir(dst); total = 0
     for p in sorted(src.iterdir()):
@@ -477,7 +526,7 @@ def persist_failure_receipt(result, result_obj, storage=None):
     raise RuntimeError('failure receipt could not be persisted: ' + json.dumps(errors,sort_keys=True))
 
 
-def run_authorized(args, step_fn=None):
+def run_authorized(args, step_fn=None, publisher_factory=None):
     d, u, dsha, usha, runner_sha = validate_authority(args.d_admission_file, args.user_authorization_file, args.host_identity, args.user_authorization_commit, args.d_admission_commit)
     # No default native path is callable in this version. Real deployment
     # requires new reviewed code with external trust gates; never use synthetic
@@ -502,6 +551,7 @@ def run_authorized(args, step_fn=None):
     except Exception as exc:
         refusal(str(exc))
     storage = RunStorage()
+    publisher = None
     attempt_count = 0; completed = 0; fields = 0; local_bytes = 0; mirror_bytes = 0
     result_obj = dict(schema='u1r-uh2-origin200-long-result-v1', state='FAILED', executed=False,
                       runner_sha256=runner_sha, d_admission_sha256=dsha, user_authorization_sha256=usha,
@@ -529,6 +579,8 @@ def run_authorized(args, step_fn=None):
             w, head0 = archive_mod.begin(local, root_gz, ROOT_SHA, SEGMENT_SIZE)
             wr, head0r = archive_mod.begin(remote, root_gz, ROOT_SHA, SEGMENT_SIZE)
             if head0 != head0r: raise RuntimeError('local/remote identity mismatch')
+            if publisher_factory is not None:
+                publisher = publisher_factory(local,remote,storage)
             tracker = archive_mod.Lifecycle('LONG_RUN', w.base.rows)
             head = head0; n = 0; start = 0; first = None; entries = {}
             for i in range(1, BUDGET + 1):
@@ -572,18 +624,18 @@ def run_authorized(args, step_fn=None):
                     archive_mod.persist(dseg / 'CLOSE.json', cb); local_bytes += len(cb); head = sha(cb)
                     # Each mirrored file is projected BEFORE write by the same
                     # budgeted frozen archive interface; failed prefixes persist.
-                    mbytes = mirror_segment(local, remote, n, archive_mod); mirror_bytes += mbytes
+                    mbytes = mirror_segment(local, remote, n, archive_mod,publisher,storage); mirror_bytes += mbytes
             check_resources(local, remote, max(storage.logical,storage.allocated))
             local_audit = archive_mod.audit(local, ROOT_SHA, BUDGET, head)
             remote_audit = archive_mod.audit(remote, ROOT_SHA, BUDGET, head)
             if local_audit != remote_audit: raise RuntimeError('local/remote audit mismatch')
-            result_obj.update(state='PASS_UH2_ORIGIN200_LONG_68488', executed=True,
+            result_obj.update(state='PASS_FIXTURE_REPLAY_ONLY_NOT_ADMITTED', executed=False,
                               completed=completed, attempt_count=attempt_count, fields=fields,
                               close_head=head, end_checkpoint_sha256=local_audit['end_checkpoint_sha256'],
                               local_audit=local_audit, remote_audit=remote_audit,
                               segment_payload_local_bytes=local_bytes, segment_payload_mirror_bytes=mirror_bytes,
                               storage_before_receipt=storage.snapshot(),
-                              budget_exhausted=True)
+                              fixture_budget_exhausted=True, publication_receipts=[] if publisher is None else publisher.receipts)
             rb = canon(result_obj) + b'\n'
             if len(rb)>RECEIPT_CAP: raise ValueError('success receipt exceeds cap')
             storage.claim(result,rb,emergency=True)
@@ -592,7 +644,8 @@ def run_authorized(args, step_fn=None):
         result_obj.update(state='FAILED', executed=False, error=str(exc)[:2048], error_type=type(exc).__name__,
                           completed=completed, attempt_count=attempt_count,
                           segment_payload_local_bytes=local_bytes, segment_payload_mirror_bytes=mirror_bytes,
-                          storage_before_receipt=storage.snapshot())
+                          storage_before_receipt=storage.snapshot(), publication_receipts=[] if publisher is None else publisher.receipts,
+                          publication_uncertain=False if publisher is None else publisher.failed)
         try:
             receipt_path, receipt_errors = persist_failure_receipt(result, result_obj, storage)
             result_obj['failure_receipt_path'] = receipt_path

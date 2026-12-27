@@ -1217,3 +1217,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-27 A · I08 长程工程继承实证（非运行授权）
 
 **2026-12-27 A · I08 长程工程实际继承有限通过，转向 UH-2 最终单宿主最小接合。** [裁决](../../decisions/A_UH2_I08_PUBLICATION_INHERITANCE.md) · [证据](../../science/Q-GAP13-5_UH2_CONTINUOUS/a_uh2_i08_publication_inheritance_result.json) · [有限复算](../../science/Q-GAP13-5_UH2_CONTINUOUS/verify_i08_publication_inheritance.py)。受审 bf7e87b9。I08 精确 EOF 2,013,112B manifest SHA核实、1,164,297原子单元/4,281段/8,584文件/9,270对象、头末段实际重取；I08 已有长程计算，不重跑旧实验。直接复用 I08 分块/manifest/filebytes 与 UH2 现有封段，真实 JCC1b 10拍（非origin200）3段/470字段，测试分支 STAGED 9e4bf35a、PUBLISHED_FIXTURE_ONLY 0fbf6dfd，47件远端冷取回、46传输件相同、45恢复件相同、41真实原始件直接逐字节核对，4负控拒绝。停止通用平台建设，保留路线B；指定宿主真实生产接合、长程承载与移动残件、独立D、新一次性68488授权仍需完成；不复用旧I08授权。零native、零真实claim、零预算消耗；BLOCKED_NOT_ADMITTED，GAP13/U10/Φ OPEN，9b/10未过。
+
+
+## 2026-12-27 A · UH2 v8 单宿主封段发布接合
+
+**2026-12-27 A · UH2 v8 封段发布接合有限通过，授权指定宿主零原生端点验收。** [裁决](../../decisions/A_UH2_V8_SINGLE_HOST_CLOSE_INTEGRATION.md) · [接合原件](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_i08_v8_segment_integration_result.json) · [预检](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_origin200_long_runner_v8_preflight_result.json)。继承19bb6b0d/CI通过。v8在runner真实CLOSE接口消费锁定I08分块/manifest/filebytes/CAS，隔离file://真实Git先STAGED→独立冷取→PUBLISHED，JCC1b已有10拍记录回放（非origin200）4/8/10三段/470字段、local/cold45文件一致；故障实际本地Git端点不可达，STAGED后停止在4回放、无下一attempt/无重试、原件与失败回执保留。迁移残件1107B/4096B已计账，accounting_uncertain、拒绝非回执、应急回执成功；38旧测试双seed逐字节一致，15物理锁+5工程锁，0 native/0真实claim。runner 1c09ac82；本窗口非d282，目标实际GitHub及长程承载未证；A只授权UH2-V8-TARGET-TRANSPORT-01新测试ref的10拍历史回放（裁决内精确命令），不授权68488，非D准入。生产ref/native default仍硬阻断；GAP13/U10/Φ OPEN，9b/10未过。

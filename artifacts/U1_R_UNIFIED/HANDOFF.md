@@ -1182,3 +1182,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 [D复审](../../science/Q-GAP13-5_UH2_CONTINUOUS/D_UH2_ORIGIN200_RUNNER_V6_INDEPENDENT_REVIEW.md) · [D原始结果](../../science/Q-GAP13-5_UH2_CONTINUOUS/d_v6_independent_review_raw.json) · [D实测探针](../../science/Q-GAP13-5_UH2_CONTINUOUS/d_v6_independent_probe.py) · [外部执行窗口授权](../../decisions/A_UH2_ORIGIN200_EXTERNAL_HOST_ADMISSION_DELEGATION.md)。D独立上下文（共享同宿主、非异机）绑定e55e3d73，34项×2、16 ARMED×2、0 native，两次结果与远端预检JSON逐字节一致；15冻结SHA一致。增量故障实测：父目录fsync后受控rename/recreate，旧dirfd回读成功而绑定原路径消失，同路径可二次create；另一夹具link后目录fsync EIO，双名同inode保守重复计账导致实际唯一分配未超限、三路回执预算投影仍拒绝。非静止受信目录/所有文件系统的一般结论。A接受D BLOCKED_NOT_ADMITTED，两个边界并入既有A-UH2-ORIGIN200-EXTERNAL-HOST-ADMISSION-01真实宿主/端点集成，不能只删除v6硬阻断；无需再开重复本机版本支线。未创建真实claim、不消耗预算、不改物理，真实外部窗口尚需接续。GAP13/U10/Φ OPEN、9b/10未过。
 
 真实端点整改时明确受信不可移动目录/绑定路径与持久claim服务的权威一致性，目录替换/移动中止与不确定状态不重领；同inode部分/最终双名正确核算或服务侧持久失败回执独立保留，不能以保守账本预留耗尽当作回执已保存。只在隔离测试namespace做故障注入；主/备用回执无法保存时不得伪造结果。D须复审真实端点完成的版本，用户新一次性授权仍未签。不得将本机D独立上下文说成独立物理宿主。
+
+
+## 2026-12-27 A · 外部执行窗口 A-UH2-ORIGIN200-EXTERNAL-HOST-ADMISSION-01 实测阻断
+
+[裁决](../../decisions/A_UH2_EXTERNAL_HOST_ADMISSION_01_BLOCKED.md) · [实测原件](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_external_host_admission_01_result.json)。继承042a5e2e/f564fd02。窗口宿主d282-run:9935e1ac4ec6c9c7，LXC；/var/tmp与/同在本地/dev/loop0 ext4（923GB可用），/tmp tmpfs；/workspace不存在；无NFS/CIFS/SSHFS挂载或远端endpoint；无跨宿主原子claim服务，真实全局claim不存在；无gpg/签名配置，最近5提交unsigned，无可信D/用户签发锚。runner v6 SHA94513e12一致；只读--preflight-only退出0、15锁/root68488/native_calls=0/native_admitted=false；未重复34项夹具、未原生、未建claim/凭证。D1/D2/D4及D v6新增边界仍阻断；BLOCKED_NOT_ADMITTED，等待真实宿主/签发源/claim服务/远端存储条件，不循环通用门禁开发。

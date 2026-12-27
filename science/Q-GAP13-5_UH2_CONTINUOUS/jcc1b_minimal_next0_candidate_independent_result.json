@@ -1,0 +1,12612 @@
+{
+ "A_fields_compared": 156,
+ "LOAD_control_outputs": [
+  {
+   "outputs": [],
+   "tick": 5
+  },
+  {
+   "outputs": [],
+   "tick": 6
+  },
+  {
+   "outputs": [
+    [
+     [
+      0,
+      4
+     ],
+     2,
+     0
+    ]
+   ],
+   "tick": 7
+  },
+  {
+   "outputs": [],
+   "tick": 8
+  },
+  {
+   "outputs": [
+    [
+     [
+      0,
+      4
+     ],
+     0,
+     2
+    ]
+   ],
+   "tick": 9
+  }
+ ],
+ "audit": "AUD-1031--1035",
+ "audited_commit": "624f25e98c4f37cfa57ebb5edf97e37170d374e0",
+ "baseline_full_checkpoint_matches": 5,
+ "constructed_checkpoint_digest": "e4e2e0a9567b010df079bd46ea24e8da94ba434db66f8495d3d119d745ba4762",
+ "constructed_checkpoint_sha256": "f065bcdd18d0c96e07de576dc2533aedc0854efbf44828546c34de0e906a2900",
+ "constructed_initial_delta": [
+  [
+   0,
+   2,
+   8,
+   0
+  ],
+  [
+   1,
+   13,
+   2,
+   1
+  ],
+  [
+   1,
+   14,
+   1,
+   0
+  ],
+  [
+   1,
+   15,
+   0,
+   2
+  ]
+ ],
+ "decision": "LIMITED_ACCEPTANCE_CONSTRUCTED_FRONTIER_OPEN__SEED_DEPENDENT__OLD_FUNCTION_LOSS__NO_NATIVE_ADMISSION",
+ "exact_patch_changes": [
+  [
+   1,
+   13,
+   2,
+   1
+  ],
+  [
+   1,
+   14,
+   1,
+   0
+  ],
+  [
+   1,
+   15,
+   0,
+   2
+  ]
+ ],
+ "helper_counts": {
+  "age_one": 264,
+  "derive": 6072,
+  "gate_one": 264,
+  "input_one": 264
+ },
+ "native_entry_calls": 0,
+ "new_expressions": [
+  [
+   1,
+   4,
+   "NEXT0",
+   [
+    1,
+    0,
+    2,
+    0
+   ]
+  ],
+  [
+   0,
+   0,
+   "LOAD",
+   [
+    2,
+    0,
+    0,
+    1
+   ]
+  ],
+  [
+   0,
+   0,
+   "LOAD",
+   [
+    2,
+    0,
+    0,
+    0
+   ]
+  ]
+ ],
+ "new_material_coordinates": [
+  [
+   0,
+   10
+  ],
+  [
+   0,
+   13
+  ]
+ ],
+ "old_actor0_phase_contribution_loss": [
+  {
+   "baseline_actor0_WRITE_cut_field9": 0,
+   "baseline_field9": 2,
+   "candidate_field9_post": 2,
+   "candidate_field9_pre": 2,
+   "tick": 7
+  },
+  {
+   "baseline_actor0_WRITE_cut_field9": 0,
+   "baseline_field9": 2,
+   "candidate_field9_post": 2,
+   "candidate_field9_pre": 2,
+   "tick": 9
+  }
+ ],
+ "old_actor2_recovery_contribution": {
+  "actual_field12": 1,
+  "cut_actor2_field12": 0,
+  "tick": 9
+ },
+ "old_phase_contribution_loss": [
+  {
+   "baseline_field9": 0,
+   "baseline_old1_cut_field9": 2,
+   "candidate_field9": 2,
+   "candidate_old1_realized_outputs": [
+    [
+     [
+      0,
+      10
+     ],
+     2,
+     0
+    ]
+   ],
+   "tick": 6
+  },
+  {
+   "baseline_field9": 0,
+   "baseline_old1_cut_field9": 2,
+   "candidate_field9": 2,
+   "candidate_old1_realized_outputs": [
+    [
+     [
+      0,
+      12
+     ],
+     1,
+     0
+    ]
+   ],
+   "tick": 8
+  }
+ ],
+ "original_boundary5_checkpoint_sha256": "62d2f608d7c5e3ac1c05c38da0b7e9b434d9e4b66154e57a1db7b5cacaff1f70",
+ "original_boundary5_world_digest": "8c2b67d3cda8e59594a44951510188643b3955040a825f34dbbf54486f64fd0a",
+ "partial_patch_all_8": [
+  {
+   "P0": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "R0": [
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "changed_cell_count": 0,
+   "mask": 0,
+   "new_material_coordinates": [],
+   "patch": [],
+   "records": [
+    {
+     "P0_actor1": 0,
+     "R0_actor0": 2,
+     "blocked_count": 0,
+     "checkpoint_digest": "458bbc6cdce68e38de1c5b201f327d79dca89c363f20e8722fe536c28baf1daf",
+     "checkpoint_sha256": "23616446472e67a6fb76fc53fab8c4e1b1ef7c925fc8d7898785c2a59a2b7f14",
+     "commit": [
+      [
+       0,
+       0,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        1
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         2
+        ]
+       ]
+      ],
+      [
+       0,
+       4,
+       "ZERO0",
+       [
+        1,
+        0,
+        2,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          2
+         ],
+         0
+        ]
+       ]
+      ]
+     ],
+     "control_changes": [],
+     "cost": 40713,
+     "gate_events": [],
+     "material_changes": [
+      [
+       0,
+       9,
+       0,
+       2
+      ]
+     ],
+     "status": "COMMIT",
+     "support": [
+      [
+       [
+        0,
+        0,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         1
+        ],
+        [
+         [
+          [
+           0,
+           9
+          ],
+          2
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         2
+        ]
+       ]
+      ],
+      [
+       [
+        0,
+        4,
+        "ZERO0",
+        [
+         1,
+         0,
+         2,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           2
+          ],
+          0
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         2
+        ]
+       ]
+      ]
+     ],
+     "tick": 5,
+     "word_actor0_addr0": [
+      2,
+      2,
+      0,
+      1
+     ],
+     "word_actor1_addr4": [
+      2,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "P0_actor1": 0,
+     "R0_actor0": 2,
+     "blocked_count": 0,
+     "checkpoint_digest": "4ade52d55634a2aee97fb0b448ab991103bc5450669da98d9e7838d749e44c95",
+     "checkpoint_sha256": "179dcd07ab3e867695e9421d72f9d7daffca4463bf83c43c5fb46978aa539f62",
+     "commit": [
+      [
+       1,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         0
+        ]
+       ]
+      ],
+      [
+       2,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          12
+         ],
+         1
+        ]
+       ]
+      ]
+     ],
+     "control_changes": [],
+     "cost": 40704,
+     "gate_events": [],
+     "material_changes": [
+      [
+       0,
+       9,
+       2,
+       0
+      ]
+     ],
+     "status": "COMMIT",
+     "support": [
+      [
+       [
+        1,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           9
+          ],
+          0
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ],
+      [
+       [
+        2,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           12
+          ],
+          1
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ]
+     ],
+     "tick": 6,
+     "word_actor0_addr0": [
+      0,
+      2,
+      0,
+      1
+     ],
+     "word_actor1_addr4": [
+      2,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "P0_actor1": 0,
+     "R0_actor0": 2,
+     "blocked_count": 0,
+     "checkpoint_digest": "441dac230ae917114daf6d18cb9c0deea102c2fb4890fa3b41a1328db4b04b31",
+     "checkpoint_sha256": "e88758c1c40b26858d1f0d57a926f233488b81493139ddf5edbc6bed5184fd12",
+     "commit": [
+      [
+       0,
+       0,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        1
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         2
+        ]
+       ]
+      ],
+      [
+       1,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         0
+        ]
+       ]
+      ],
+      [
+       2,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          12
+         ],
+         1
+        ]
+       ]
+      ]
+     ],
+     "control_changes": [],
+     "cost": 40721,
+     "gate_events": [],
+     "material_changes": [
+      [
+       0,
+       9,
+       0,
+       2
+      ]
+     ],
+     "status": "COMMIT",
+     "support": [
+      [
+       [
+        0,
+        0,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         1
+        ],
+        [
+         [
+          [
+           0,
+           9
+          ],
+          2
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ],
+      [
+       [
+        1,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           9
+          ],
+          0
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ],
+      [
+       [
+        2,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           12
+          ],
+          1
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ]
+     ],
+     "tick": 7,
+     "word_actor0_addr0": [
+      2,
+      2,
+      0,
+      1
+     ],
+     "word_actor1_addr4": [
+      2,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "P0_actor1": 0,
+     "R0_actor0": 2,
+     "blocked_count": 0,
+     "checkpoint_digest": "1f907bb1bafa8010bf9f6415991dbb33ccc3a9db1a441f2bf5a15436ee9a8591",
+     "checkpoint_sha256": "1d960d67091ba23670af383c674feaaae9e5335e9516cd0b4c4b12dd27a8866b",
+     "commit": [
+      [
+       1,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         0
+        ]
+       ]
+      ],
+      [
+       2,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          12
+         ],
+         1
+        ]
+       ]
+      ]
+     ],
+     "control_changes": [],
+     "cost": 40704,
+     "gate_events": [],
+     "material_changes": [
+      [
+       0,
+       9,
+       2,
+       0
+      ]
+     ],
+     "status": "COMMIT",
+     "support": [
+      [
+       [
+        1,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           9
+          ],
+          0
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ],
+      [
+       [
+        2,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           12
+          ],
+          1
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ]
+     ],
+     "tick": 8,
+     "word_actor0_addr0": [
+      0,
+      2,
+      0,
+      1
+     ],
+     "word_actor1_addr4": [
+      2,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "P0_actor1": 0,
+     "R0_actor0": 2,
+     "blocked_count": 0,
+     "checkpoint_digest": "c1d9a071179df9763dda5b753c4a6fcb495c5826981c6426acbcd231de9aee3f",
+     "checkpoint_sha256": "c83874dd161d4fcb70e74d0b717b83fcd5aa5d4355d4a593ad15c98994472675",
+     "commit": [
+      [
+       0,
+       0,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        1
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         2
+        ]
+       ]
+      ],
+      [
+       1,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         0
+        ]
+       ]
+      ],
+      [
+       2,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          12
+         ],
+         1
+        ]
+       ]
+      ]
+     ],
+     "control_changes": [],
+     "cost": 40721,
+     "gate_events": [],
+     "material_changes": [
+      [
+       0,
+       9,
+       0,
+       2
+      ]
+     ],
+     "status": "COMMIT",
+     "support": [
+      [
+       [
+        0,
+        0,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         1
+        ],
+        [
+         [
+          [
+           0,
+           9
+          ],
+          2
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ],
+      [
+       [
+        1,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           9
+          ],
+          0
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ],
+      [
+       [
+        2,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           12
+          ],
+          1
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ]
+     ],
+     "tick": 9,
+     "word_actor0_addr0": [
+      2,
+      2,
+      0,
+      1
+     ],
+     "word_actor1_addr4": [
+      2,
+      1,
+      0,
+      0
+     ]
+    }
+   ],
+   "same_stage_output_changes_as_full": false,
+   "word": [
+    2,
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "P0": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "R0": [
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "changed_cell_count": 1,
+   "mask": 1,
+   "new_material_coordinates": [],
+   "patch": [
+    [
+     1,
+     13,
+     1
+    ]
+   ],
+   "records": [
+    {
+     "P0_actor1": 0,
+     "R0_actor0": 2,
+     "blocked_count": 0,
+     "checkpoint_digest": "0e0f5597c0852402d5f1436761ca15f373b550bf1ddd4539e2c7d54a945ae687",
+     "checkpoint_sha256": "416d1e12c04d7eeeb56397810e5686d9867734a54a0ebf389c8826fb06e7eed9",
+     "commit": [
+      [
+       0,
+       0,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        1
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         2
+        ]
+       ]
+      ],
+      [
+       0,
+       4,
+       "ZERO0",
+       [
+        1,
+        0,
+        2,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          2
+         ],
+         0
+        ]
+       ]
+      ]
+     ],
+     "control_changes": [],
+     "cost": 40723,
+     "gate_events": [],
+     "material_changes": [
+      [
+       0,
+       9,
+       0,
+       2
+      ]
+     ],
+     "status": "COMMIT",
+     "support": [
+      [
+       [
+        0,
+        0,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         1
+        ],
+        [
+         [
+          [
+           0,
+           9
+          ],
+          2
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         2
+        ]
+       ]
+      ],
+      [
+       [
+        0,
+        4,
+        "ZERO0",
+        [
+         1,
+         0,
+         2,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           2
+          ],
+          0
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         2
+        ]
+       ]
+      ]
+     ],
+     "tick": 5,
+     "word_actor0_addr0": [
+      2,
+      2,
+      0,
+      1
+     ],
+     "word_actor1_addr4": [
+      1,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "P0_actor1": 0,
+     "R0_actor0": 2,
+     "blocked_count": 0,
+     "checkpoint_digest": "a19f606fd2c7190e91cc7127c90a18a8e0094d9db0620d63c5662deed18c46c0",
+     "checkpoint_sha256": "6e077d0848fef7d57af1c25e12d172285ba27061e7f6a29a237c0873cde5656f",
+     "commit": [
+      [
+       1,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         0
+        ]
+       ]
+      ],
+      [
+       2,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          12
+         ],
+         1
+        ]
+       ]
+      ]
+     ],
+     "control_changes": [],
+     "cost": 40714,
+     "gate_events": [],
+     "material_changes": [
+      [
+       0,
+       9,
+       2,
+       0
+      ]
+     ],
+     "status": "COMMIT",
+     "support": [
+      [
+       [
+        1,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           9
+          ],
+          0
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ],
+      [
+       [
+        2,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           12
+          ],
+          1
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ]
+     ],
+     "tick": 6,
+     "word_actor0_addr0": [
+      0,
+      2,
+      0,
+      1
+     ],
+     "word_actor1_addr4": [
+      1,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "P0_actor1": 0,
+     "R0_actor0": 2,
+     "blocked_count": 0,
+     "checkpoint_digest": "43d575200e4a0dbcc70ca2e52c026986306825c3031d76bdea011bb3b2f776f9",
+     "checkpoint_sha256": "9edbd5c597c13023f4c468dd9d1fe95bba2fe02c7973454da6dcfd2c91d8261e",
+     "commit": [
+      [
+       0,
+       0,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        1
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         2
+        ]
+       ]
+      ],
+      [
+       1,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         0
+        ]
+       ]
+      ],
+      [
+       2,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          12
+         ],
+         1
+        ]
+       ]
+      ]
+     ],
+     "control_changes": [],
+     "cost": 40731,
+     "gate_events": [],
+     "material_changes": [
+      [
+       0,
+       9,
+       0,
+       2
+      ]
+     ],
+     "status": "COMMIT",
+     "support": [
+      [
+       [
+        0,
+        0,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         1
+        ],
+        [
+         [
+          [
+           0,
+           9
+          ],
+          2
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ],
+      [
+       [
+        1,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           9
+          ],
+          0
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ],
+      [
+       [
+        2,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           12
+          ],
+          1
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ]
+     ],
+     "tick": 7,
+     "word_actor0_addr0": [
+      2,
+      2,
+      0,
+      1
+     ],
+     "word_actor1_addr4": [
+      1,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "P0_actor1": 0,
+     "R0_actor0": 2,
+     "blocked_count": 0,
+     "checkpoint_digest": "c335b09b1177edc801101a168b822fceb949fb57a477a0f2df8318984ffdad0c",
+     "checkpoint_sha256": "5271251fa16b7e1e8604ed34acfaeea50b936ab6bdc5cf49738c0d9894806e7c",
+     "commit": [
+      [
+       1,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         0
+        ]
+       ]
+      ],
+      [
+       2,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          12
+         ],
+         1
+        ]
+       ]
+      ]
+     ],
+     "control_changes": [],
+     "cost": 40714,
+     "gate_events": [],
+     "material_changes": [
+      [
+       0,
+       9,
+       2,
+       0
+      ]
+     ],
+     "status": "COMMIT",
+     "support": [
+      [
+       [
+        1,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           9
+          ],
+          0
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ],
+      [
+       [
+        2,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           12
+          ],
+          1
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ]
+     ],
+     "tick": 8,
+     "word_actor0_addr0": [
+      0,
+      2,
+      0,
+      1
+     ],
+     "word_actor1_addr4": [
+      1,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "P0_actor1": 0,
+     "R0_actor0": 2,
+     "blocked_count": 0,
+     "checkpoint_digest": "88efaf194e5d62367f17c7b56bbfb88d37eca4b3e632c0379aa421c5184046ca",
+     "checkpoint_sha256": "166fceec53a3384cd444f1484b5fdea2f6281c325b534696b81ad8ca5af046a5",
+     "commit": [
+      [
+       0,
+       0,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        1
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         2
+        ]
+       ]
+      ],
+      [
+       1,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         0
+        ]
+       ]
+      ],
+      [
+       2,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          12
+         ],
+         1
+        ]
+       ]
+      ]
+     ],
+     "control_changes": [],
+     "cost": 40731,
+     "gate_events": [],
+     "material_changes": [
+      [
+       0,
+       9,
+       0,
+       2
+      ]
+     ],
+     "status": "COMMIT",
+     "support": [
+      [
+       [
+        0,
+        0,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         1
+        ],
+        [
+         [
+          [
+           0,
+           9
+          ],
+          2
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ],
+      [
+       [
+        1,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           9
+          ],
+          0
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ],
+      [
+       [
+        2,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           12
+          ],
+          1
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ]
+     ],
+     "tick": 9,
+     "word_actor0_addr0": [
+      2,
+      2,
+      0,
+      1
+     ],
+     "word_actor1_addr4": [
+      1,
+      1,
+      0,
+      0
+     ]
+    }
+   ],
+   "same_stage_output_changes_as_full": false,
+   "word": [
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "P0": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "R0": [
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "changed_cell_count": 1,
+   "mask": 2,
+   "new_material_coordinates": [],
+   "patch": [
+    [
+     1,
+     14,
+     0
+    ]
+   ],
+   "records": [
+    {
+     "P0_actor1": 0,
+     "R0_actor0": 2,
+     "blocked_count": 0,
+     "checkpoint_digest": "51f2fca873d4ca171744714f531406ace05f585468d508c4ea902667a907f6e7",
+     "checkpoint_sha256": "1756c69590d79a4d9134f368ad0868f124266a1112f66d6751ddb36c749451b6",
+     "commit": [
+      [
+       0,
+       0,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        1
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         2
+        ]
+       ]
+      ],
+      [
+       0,
+       4,
+       "ZERO0",
+       [
+        1,
+        0,
+        2,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          2
+         ],
+         0
+        ]
+       ]
+      ],
+      [
+       1,
+       4,
+       "LOAD",
+       [
+        2,
+        0,
+        0,
+        0
+       ],
+       [
+        [
+         [
+          1,
+          4
+         ],
+         2
+        ]
+       ]
+      ]
+     ],
+     "control_changes": [
+      [
+       1,
+       4,
+       0,
+       2
+      ]
+     ],
+     "cost": 40722,
+     "gate_events": [],
+     "material_changes": [
+      [
+       0,
+       9,
+       0,
+       2
+      ]
+     ],
+     "status": "COMMIT",
+     "support": [
+      [
+       [
+        0,
+        0,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         1
+        ],
+        [
+         [
+          [
+           0,
+           9
+          ],
+          2
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         2
+        ]
+       ]
+      ],
+      [
+       [
+        0,
+        4,
+        "ZERO0",
+        [
+         1,
+         0,
+         2,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           2
+          ],
+          0
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         2
+        ]
+       ]
+      ],
+      [
+       [
+        1,
+        4,
+        "LOAD",
+        [
+         2,
+         0,
+         0,
+         0
+        ],
+        [
+         [
+          [
+           1,
+           4
+          ],
+          2
+         ]
+        ]
+       ],
+       [
+        [
+         1,
+         14
+        ]
+       ]
+      ]
+     ],
+     "tick": 5,
+     "word_actor0_addr0": [
+      2,
+      2,
+      0,
+      1
+     ],
+     "word_actor1_addr4": [
+      2,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "P0_actor1": 0,
+     "R0_actor0": 2,
+     "blocked_count": 0,
+     "checkpoint_digest": "1a918d6ade82616d5fae3a09d3282426ad465e3e1120caebe343b4c2fdaad6ca",
+     "checkpoint_sha256": "5e12199223e22ae4947826b30d737c6cab649408892af1676f06fccb5fb31e94",
+     "commit": [
+      [
+       1,
+       4,
+       "LOAD",
+       [
+        2,
+        0,
+        0,
+        0
+       ],
+       [
+        [
+         [
+          1,
+          4
+         ],
+         2
+        ]
+       ]
+      ],
+      [
+       1,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         2
+        ]
+       ]
+      ],
+      [
+       2,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          12
+         ],
+         1
+        ]
+       ]
+      ]
+     ],
+     "control_changes": [],
+     "cost": 40713,
+     "gate_events": [],
+     "material_changes": [],
+     "status": "COMMIT",
+     "support": [
+      [
+       [
+        1,
+        4,
+        "LOAD",
+        [
+         2,
+         0,
+         0,
+         0
+        ],
+        [
+         [
+          [
+           1,
+           4
+          ],
+          2
+         ]
+        ]
+       ],
+       [
+        [
+         1,
+         4
+        ]
+       ]
+      ],
+      [
+       [
+        1,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           9
+          ],
+          2
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ],
+        [
+         1,
+         4
+        ]
+       ]
+      ],
+      [
+       [
+        2,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           12
+          ],
+          1
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ]
+     ],
+     "tick": 6,
+     "word_actor0_addr0": [
+      2,
+      2,
+      0,
+      1
+     ],
+     "word_actor1_addr4": [
+      2,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "P0_actor1": 0,
+     "R0_actor0": 2,
+     "blocked_count": 0,
+     "checkpoint_digest": "9dacfb8f1aa9821d1620564b2abf5d7d8911143037e0ba77a833ac6bb3138ae5",
+     "checkpoint_sha256": "d9559cb1a60137877559b2c50eceba096034b03738a74f724aca0142e1c6325a",
+     "commit": [],
+     "control_changes": [],
+     "cost": 40713,
+     "gate_events": [],
+     "material_changes": [],
+     "status": "COMMIT",
+     "support": [],
+     "tick": 7,
+     "word_actor0_addr0": [
+      2,
+      2,
+      0,
+      1
+     ],
+     "word_actor1_addr4": [
+      2,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "P0_actor1": 0,
+     "R0_actor0": 2,
+     "blocked_count": 0,
+     "checkpoint_digest": "e41935d541a3ac9367bb517ebcd8c038f3bb1e99ffc2b3cbf971bdaf70ca9267",
+     "checkpoint_sha256": "3ada23544002d343d841681189b0171351ec14d221eb3f5279a50dc06bdf2312",
+     "commit": [],
+     "control_changes": [],
+     "cost": 40713,
+     "gate_events": [],
+     "material_changes": [],
+     "status": "COMMIT",
+     "support": [],
+     "tick": 8,
+     "word_actor0_addr0": [
+      2,
+      2,
+      0,
+      1
+     ],
+     "word_actor1_addr4": [
+      2,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "P0_actor1": 0,
+     "R0_actor0": 2,
+     "blocked_count": 0,
+     "checkpoint_digest": "fbac81af1526733f05933d7f5d5521e17e41bd5a95ad661ef229c003cb2d8e9f",
+     "checkpoint_sha256": "ce5713baf2d2f11327cd5afec71e1993537d5dd57a5abd95bb518bb6d22547b7",
+     "commit": [],
+     "control_changes": [],
+     "cost": 40713,
+     "gate_events": [],
+     "material_changes": [],
+     "status": "COMMIT",
+     "support": [],
+     "tick": 9,
+     "word_actor0_addr0": [
+      2,
+      2,
+      0,
+      1
+     ],
+     "word_actor1_addr4": [
+      2,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "same_stage_output_changes_as_full": false,
+   "word": [
+    2,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "P0": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "R0": [
+    2,
+    2,
+    0,
+    0,
+    2
+   ],
+   "changed_cell_count": 2,
+   "mask": 3,
+   "new_material_coordinates": [
+    [
+     0,
+     10
+    ],
+    [
+     0,
+     13
+    ]
+   ],
+   "patch": [
+    [
+     1,
+     13,
+     1
+    ],
+    [
+     1,
+     14,
+     0
+    ]
+   ],
+   "records": [
+    {
+     "P0_actor1": 1,
+     "R0_actor0": 2,
+     "blocked_count": 0,
+     "checkpoint_digest": "5703b61e929b65b6de99f3f98b9dda098d549d670f16ee8ac67f96ddb1614df7",
+     "checkpoint_sha256": "5fc200f592dc8389cfa3df7e899a9bcd159199d371ad19a5637bea2af193e0b1",
+     "commit": [
+      [
+       0,
+       0,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        1
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         2
+        ]
+       ]
+      ],
+      [
+       0,
+       4,
+       "ZERO0",
+       [
+        1,
+        0,
+        2,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          2
+         ],
+         0
+        ]
+       ]
+      ],
+      [
+       1,
+       4,
+       "NEXT0",
+       [
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        [
+         [
+          1,
+          2
+         ],
+         1
+        ]
+       ]
+      ]
+     ],
+     "control_changes": [
+      [
+       1,
+       2,
+       0,
+       1
+      ]
+     ],
+     "cost": 40721,
+     "gate_events": [],
+     "material_changes": [
+      [
+       0,
+       9,
+       0,
+       2
+      ]
+     ],
+     "status": "COMMIT",
+     "support": [
+      [
+       [
+        0,
+        0,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         1
+        ],
+        [
+         [
+          [
+           0,
+           9
+          ],
+          2
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         2
+        ]
+       ]
+      ],
+      [
+       [
+        0,
+        4,
+        "ZERO0",
+        [
+         1,
+         0,
+         2,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           2
+          ],
+          0
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         2
+        ]
+       ]
+      ],
+      [
+       [
+        1,
+        4,
+        "NEXT0",
+        [
+         1,
+         0,
+         0,
+         0
+        ],
+        [
+         [
+          [
+           1,
+           2
+          ],
+          1
+         ]
+        ]
+       ],
+       [
+        [
+         1,
+         13
+        ],
+        [
+         1,
+         14
+        ]
+       ]
+      ]
+     ],
+     "tick": 5,
+     "word_actor0_addr0": [
+      2,
+      2,
+      0,
+      1
+     ],
+     "word_actor1_addr4": [
+      1,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "P0_actor1": 2,
+     "R0_actor0": 2,
+     "blocked_count": 0,
+     "checkpoint_digest": "02dcc64bb4249bb649a725d83afcbaaf7f7ba51737ceac9592611b1691fbabc0",
+     "checkpoint_sha256": "6f0fe5f51ba6bf27270c57210fc321d6f8fda03d8d7579e57601830e36fe5d47",
+     "commit": [
+      [
+       1,
+       4,
+       "NEXT0",
+       [
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        [
+         [
+          1,
+          2
+         ],
+         2
+        ]
+       ]
+      ],
+      [
+       1,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          10
+         ],
+         0
+        ]
+       ]
+      ],
+      [
+       2,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          12
+         ],
+         1
+        ]
+       ]
+      ]
+     ],
+     "control_changes": [
+      [
+       1,
+       2,
+       1,
+       2
+      ]
+     ],
+     "cost": 40712,
+     "gate_events": [],
+     "material_changes": [
+      [
+       0,
+       10,
+       2,
+       0
+      ]
+     ],
+     "status": "COMMIT",
+     "support": [
+      [
+       [
+        1,
+        4,
+        "NEXT0",
+        [
+         1,
+         0,
+         0,
+         0
+        ],
+        [
+         [
+          [
+           1,
+           2
+          ],
+          2
+         ]
+        ]
+       ],
+       [
+        [
+         1,
+         2
+        ]
+       ]
+      ],
+      [
+       [
+        1,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           10
+          ],
+          0
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ],
+        [
+         1,
+         2
+        ]
+       ]
+      ],
+      [
+       [
+        2,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           12
+          ],
+          1
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ]
+     ],
+     "tick": 6,
+     "word_actor0_addr0": [
+      2,
+      0,
+      0,
+      1
+     ],
+     "word_actor1_addr4": [
+      1,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "P0_actor1": 3,
+     "R0_actor0": 0,
+     "blocked_count": 0,
+     "checkpoint_digest": "d72dae2774373605c805e2871c03cab81d83b991485781aa913ad6e7be29ec39",
+     "checkpoint_sha256": "4cbafeb14c6b43048431cece1430e2a1a637c9e5224ac463c952e08a7ba9b0f8",
+     "commit": [
+      [
+       0,
+       0,
+       "LOAD",
+       [
+        2,
+        0,
+        0,
+        1
+       ],
+       [
+        [
+         [
+          0,
+          4
+         ],
+         0
+        ]
+       ]
+      ],
+      [
+       1,
+       4,
+       "NEXT0",
+       [
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        [
+         [
+          1,
+          2
+         ],
+         3
+        ]
+       ]
+      ],
+      [
+       1,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          11
+         ],
+         0
+        ]
+       ]
+      ],
+      [
+       2,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          12
+         ],
+         1
+        ]
+       ]
+      ]
+     ],
+     "control_changes": [
+      [
+       0,
+       4,
+       2,
+       0
+      ],
+      [
+       1,
+       2,
+       2,
+       3
+      ]
+     ],
+     "cost": 40720,
+     "gate_events": [],
+     "material_changes": [],
+     "status": "COMMIT",
+     "support": [
+      [
+       [
+        0,
+        0,
+        "LOAD",
+        [
+         2,
+         0,
+         0,
+         1
+        ],
+        [
+         [
+          [
+           0,
+           4
+          ],
+          0
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         10
+        ]
+       ]
+      ],
+      [
+       [
+        1,
+        4,
+        "NEXT0",
+        [
+         1,
+         0,
+         0,
+         0
+        ],
+        [
+         [
+          [
+           1,
+           2
+          ],
+          3
+         ]
+        ]
+       ],
+       [
+        [
+         1,
+         2
+        ]
+       ]
+      ],
+      [
+       [
+        1,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           11
+          ],
+          0
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         10
+        ],
+        [
+         1,
+         2
+        ]
+       ]
+      ],
+      [
+       [
+        2,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           12
+          ],
+          1
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         10
+        ]
+       ]
+      ]
+     ],
+     "tick": 7,
+     "word_actor0_addr0": [
+      2,
+      0,
+      0,
+      1
+     ],
+     "word_actor1_addr4": [
+      1,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "P0_actor1": 4,
+     "R0_actor0": 0,
+     "blocked_count": 0,
+     "checkpoint_digest": "be57833fb9c615e52784fd1ec9a5d6f223305eafd7579e22bf163e758c730d02",
+     "checkpoint_sha256": "60b7dd544cfa390bcaa3091805a62a5c9508194a3daf80ab068fe1f8e003a134",
+     "commit": [
+      [
+       0,
+       0,
+       "LOAD",
+       [
+        2,
+        0,
+        0,
+        1
+       ],
+       [
+        [
+         [
+          0,
+          4
+         ],
+         0
+        ]
+       ]
+      ],
+      [
+       1,
+       4,
+       "NEXT0",
+       [
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        [
+         [
+          1,
+          2
+         ],
+         4
+        ]
+       ]
+      ],
+      [
+       1,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          12
+         ],
+         0
+        ]
+       ]
+      ]
+     ],
+     "control_changes": [
+      [
+       1,
+       2,
+       3,
+       4
+      ]
+     ],
+     "cost": 40720,
+     "gate_events": [],
+     "material_changes": [
+      [
+       0,
+       12,
+       1,
+       0
+      ]
+     ],
+     "status": "COMMIT",
+     "support": [
+      [
+       [
+        0,
+        0,
+        "LOAD",
+        [
+         2,
+         0,
+         0,
+         1
+        ],
+        [
+         [
+          [
+           0,
+           4
+          ],
+          0
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         4
+        ]
+       ]
+      ],
+      [
+       [
+        1,
+        4,
+        "NEXT0",
+        [
+         1,
+         0,
+         0,
+         0
+        ],
+        [
+         [
+          [
+           1,
+           2
+          ],
+          4
+         ]
+        ]
+       ],
+       [
+        [
+         1,
+         2
+        ]
+       ]
+      ],
+      [
+       [
+        1,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           12
+          ],
+          0
+         ]
+        ]
+       ],
+       [
+        [
+         1,
+         2
+        ]
+       ]
+      ]
+     ],
+     "tick": 8,
+     "word_actor0_addr0": [
+      2,
+      0,
+      0,
+      0
+     ],
+     "word_actor1_addr4": [
+      1,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "P0_actor1": 5,
+     "R0_actor0": 2,
+     "blocked_count": 0,
+     "checkpoint_digest": "824f5bd235a51c1a9a139f3da1aaff10fa8617446956e90313df3c569de61fa0",
+     "checkpoint_sha256": "671792a41d7e0af29e7268272750fb3ca4e646461acf0ae8c83492521a9d94f0",
+     "commit": [
+      [
+       0,
+       0,
+       "LOAD",
+       [
+        2,
+        0,
+        0,
+        0
+       ],
+       [
+        [
+         [
+          0,
+          4
+         ],
+         2
+        ]
+       ]
+      ],
+      [
+       1,
+       4,
+       "NEXT0",
+       [
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        [
+         [
+          1,
+          2
+         ],
+         5
+        ]
+       ]
+      ],
+      [
+       1,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          13
+         ],
+         0
+        ]
+       ]
+      ],
+      [
+       2,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          12
+         ],
+         1
+        ]
+       ]
+      ]
+     ],
+     "control_changes": [
+      [
+       0,
+       4,
+       0,
+       2
+      ],
+      [
+       1,
+       2,
+       4,
+       5
+      ]
+     ],
+     "cost": 40720,
+     "gate_events": [],
+     "material_changes": [
+      [
+       0,
+       12,
+       0,
+       1
+      ],
+      [
+       0,
+       13,
+       1,
+       0
+      ]
+     ],
+     "status": "COMMIT",
+     "support": [
+      [
+       [
+        0,
+        0,
+        "LOAD",
+        [
+         2,
+         0,
+         0,
+         0
+        ],
+        [
+         [
+          [
+           0,
+           4
+          ],
+          2
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         12
+        ]
+       ]
+      ],
+      [
+       [
+        1,
+        4,
+        "NEXT0",
+        [
+         1,
+         0,
+         0,
+         0
+        ],
+        [
+         [
+          [
+           1,
+           2
+          ],
+          5
+         ]
+        ]
+       ],
+       [
+        [
+         1,
+         2
+        ]
+       ]
+      ],
+      [
+       [
+        1,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           13
+          ],
+          0
+         ]
+        ]
+       ],
+       [
+        [
+         1,
+         2
+        ]
+       ]
+      ],
+      [
+       [
+        2,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           12
+          ],
+          1
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         12
+        ]
+       ]
+      ]
+     ],
+     "tick": 9,
+     "word_actor0_addr0": [
+      2,
+      0,
+      0,
+      1
+     ],
+     "word_actor1_addr4": [
+      1,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "same_stage_output_changes_as_full": true,
+   "word": [
+    1,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "P0": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "R0": [
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "changed_cell_count": 1,
+   "mask": 4,
+   "new_material_coordinates": [],
+   "patch": [
+    [
+     1,
+     15,
+     2
+    ]
+   ],
+   "records": [
+    {
+     "P0_actor1": 0,
+     "R0_actor0": 2,
+     "blocked_count": 0,
+     "checkpoint_digest": "1bd431df21c4fb1cdab0730d2f028446b79c48aa19327586a31d1bcba0d7eaa6",
+     "checkpoint_sha256": "64e2faee77d02e8246fc9f18d06bd6e7a4fb445ff9d59c944fb5ded5130054e2",
+     "commit": [
+      [
+       0,
+       0,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        1
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         2
+        ]
+       ]
+      ],
+      [
+       0,
+       4,
+       "ZERO0",
+       [
+        1,
+        0,
+        2,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          2
+         ],
+         0
+        ]
+       ]
+      ]
+     ],
+     "control_changes": [],
+     "cost": 40713,
+     "gate_events": [],
+     "material_changes": [
+      [
+       0,
+       9,
+       0,
+       2
+      ]
+     ],
+     "status": "COMMIT",
+     "support": [
+      [
+       [
+        0,
+        0,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         1
+        ],
+        [
+         [
+          [
+           0,
+           9
+          ],
+          2
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         2
+        ]
+       ]
+      ],
+      [
+       [
+        0,
+        4,
+        "ZERO0",
+        [
+         1,
+         0,
+         2,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           2
+          ],
+          0
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         2
+        ]
+       ]
+      ]
+     ],
+     "tick": 5,
+     "word_actor0_addr0": [
+      2,
+      2,
+      0,
+      1
+     ],
+     "word_actor1_addr4": [
+      2,
+      1,
+      2,
+      0
+     ]
+    },
+    {
+     "P0_actor1": 0,
+     "R0_actor0": 2,
+     "blocked_count": 0,
+     "checkpoint_digest": "9a3cf82b789e707c7dedfbc637a02b61b30fd42f7e94eaf6e0faaf4f48984c17",
+     "checkpoint_sha256": "d7c85dc668028e675515162ea5a76275adac9a700a0de303e8c469001ff83e41",
+     "commit": [
+      [
+       1,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         0
+        ]
+       ]
+      ],
+      [
+       2,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          12
+         ],
+         1
+        ]
+       ]
+      ]
+     ],
+     "control_changes": [],
+     "cost": 40704,
+     "gate_events": [],
+     "material_changes": [
+      [
+       0,
+       9,
+       2,
+       0
+      ]
+     ],
+     "status": "COMMIT",
+     "support": [
+      [
+       [
+        1,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           9
+          ],
+          0
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ],
+      [
+       [
+        2,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           12
+          ],
+          1
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ]
+     ],
+     "tick": 6,
+     "word_actor0_addr0": [
+      0,
+      2,
+      0,
+      1
+     ],
+     "word_actor1_addr4": [
+      2,
+      1,
+      2,
+      0
+     ]
+    },
+    {
+     "P0_actor1": 0,
+     "R0_actor0": 2,
+     "blocked_count": 0,
+     "checkpoint_digest": "75be4ca7e81558d34caedcbb7166772adbd029a8bfa4a3d3727c6913406fd1f5",
+     "checkpoint_sha256": "94b063220d605405a722207926bcd98840abfe9934ccc4efa3cfbf6666a83f23",
+     "commit": [
+      [
+       0,
+       0,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        1
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         2
+        ]
+       ]
+      ],
+      [
+       1,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         0
+        ]
+       ]
+      ],
+      [
+       2,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          12
+         ],
+         1
+        ]
+       ]
+      ]
+     ],
+     "control_changes": [],
+     "cost": 40721,
+     "gate_events": [],
+     "material_changes": [
+      [
+       0,
+       9,
+       0,
+       2
+      ]
+     ],
+     "status": "COMMIT",
+     "support": [
+      [
+       [
+        0,
+        0,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         1
+        ],
+        [
+         [
+          [
+           0,
+           9
+          ],
+          2
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ],
+      [
+       [
+        1,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           9
+          ],
+          0
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ],
+      [
+       [
+        2,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           12
+          ],
+          1
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ]
+     ],
+     "tick": 7,
+     "word_actor0_addr0": [
+      2,
+      2,
+      0,
+      1
+     ],
+     "word_actor1_addr4": [
+      2,
+      1,
+      2,
+      0
+     ]
+    },
+    {
+     "P0_actor1": 0,
+     "R0_actor0": 2,
+     "blocked_count": 0,
+     "checkpoint_digest": "2a4e7fc5e76061b13553c0cc2cc499a11c47a48b6c2612b4e66c0887646b6858",
+     "checkpoint_sha256": "fc0c41ae4be92eaf09d4e215715cdc6bdbde8374fc969a367e7197421938c8a7",
+     "commit": [
+      [
+       1,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         0
+        ]
+       ]
+      ],
+      [
+       2,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          12
+         ],
+         1
+        ]
+       ]
+      ]
+     ],
+     "control_changes": [],
+     "cost": 40704,
+     "gate_events": [],
+     "material_changes": [
+      [
+       0,
+       9,
+       2,
+       0
+      ]
+     ],
+     "status": "COMMIT",
+     "support": [
+      [
+       [
+        1,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           9
+          ],
+          0
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ],
+      [
+       [
+        2,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           12
+          ],
+          1
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ]
+     ],
+     "tick": 8,
+     "word_actor0_addr0": [
+      0,
+      2,
+      0,
+      1
+     ],
+     "word_actor1_addr4": [
+      2,
+      1,
+      2,
+      0
+     ]
+    },
+    {
+     "P0_actor1": 0,
+     "R0_actor0": 2,
+     "blocked_count": 0,
+     "checkpoint_digest": "623ed793efa811d4719637b3a3bcdec0d8c577624ab8a0c8ff94abaeba4e3d9b",
+     "checkpoint_sha256": "2bea31d4261086b495f4b7cb438ad0cdeee5ca38b39dac27710148886006403f",
+     "commit": [
+      [
+       0,
+       0,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        1
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         2
+        ]
+       ]
+      ],
+      [
+       1,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         0
+        ]
+       ]
+      ],
+      [
+       2,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          12
+         ],
+         1
+        ]
+       ]
+      ]
+     ],
+     "control_changes": [],
+     "cost": 40721,
+     "gate_events": [],
+     "material_changes": [
+      [
+       0,
+       9,
+       0,
+       2
+      ]
+     ],
+     "status": "COMMIT",
+     "support": [
+      [
+       [
+        0,
+        0,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         1
+        ],
+        [
+         [
+          [
+           0,
+           9
+          ],
+          2
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ],
+      [
+       [
+        1,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           9
+          ],
+          0
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ],
+      [
+       [
+        2,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           12
+          ],
+          1
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ]
+     ],
+     "tick": 9,
+     "word_actor0_addr0": [
+      2,
+      2,
+      0,
+      1
+     ],
+     "word_actor1_addr4": [
+      2,
+      1,
+      2,
+      0
+     ]
+    }
+   ],
+   "same_stage_output_changes_as_full": false,
+   "word": [
+    2,
+    1,
+    2,
+    0
+   ]
+  },
+  {
+   "P0": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "R0": [
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "changed_cell_count": 2,
+   "mask": 5,
+   "new_material_coordinates": [],
+   "patch": [
+    [
+     1,
+     13,
+     1
+    ],
+    [
+     1,
+     15,
+     2
+    ]
+   ],
+   "records": [
+    {
+     "P0_actor1": 0,
+     "R0_actor0": 2,
+     "blocked_count": 0,
+     "checkpoint_digest": "e53a03d10686546e32d412dadc6ffa53cb9faff5567bb5423cda4fe8e3fe3f81",
+     "checkpoint_sha256": "3c9048a9d6cfa7fe5789d164b3fa84cc13ec6c363234f2de306ed76d2a80d3be",
+     "commit": [
+      [
+       0,
+       0,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        1
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         2
+        ]
+       ]
+      ],
+      [
+       0,
+       4,
+       "ZERO0",
+       [
+        1,
+        0,
+        2,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          2
+         ],
+         0
+        ]
+       ]
+      ]
+     ],
+     "control_changes": [],
+     "cost": 40723,
+     "gate_events": [],
+     "material_changes": [
+      [
+       0,
+       9,
+       0,
+       2
+      ]
+     ],
+     "status": "COMMIT",
+     "support": [
+      [
+       [
+        0,
+        0,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         1
+        ],
+        [
+         [
+          [
+           0,
+           9
+          ],
+          2
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         2
+        ]
+       ]
+      ],
+      [
+       [
+        0,
+        4,
+        "ZERO0",
+        [
+         1,
+         0,
+         2,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           2
+          ],
+          0
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         2
+        ]
+       ]
+      ]
+     ],
+     "tick": 5,
+     "word_actor0_addr0": [
+      2,
+      2,
+      0,
+      1
+     ],
+     "word_actor1_addr4": [
+      1,
+      1,
+      2,
+      0
+     ]
+    },
+    {
+     "P0_actor1": 0,
+     "R0_actor0": 2,
+     "blocked_count": 0,
+     "checkpoint_digest": "898d16c49b9268c129327807326e686f8da8180c84e51a508ce737c8ef0df9a2",
+     "checkpoint_sha256": "139c44a6dcb724edf58950fb4e874def71252daeda269a8088efa7e747279816",
+     "commit": [
+      [
+       1,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         0
+        ]
+       ]
+      ],
+      [
+       2,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          12
+         ],
+         1
+        ]
+       ]
+      ]
+     ],
+     "control_changes": [],
+     "cost": 40714,
+     "gate_events": [],
+     "material_changes": [
+      [
+       0,
+       9,
+       2,
+       0
+      ]
+     ],
+     "status": "COMMIT",
+     "support": [
+      [
+       [
+        1,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           9
+          ],
+          0
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ],
+      [
+       [
+        2,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           12
+          ],
+          1
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ]
+     ],
+     "tick": 6,
+     "word_actor0_addr0": [
+      0,
+      2,
+      0,
+      1
+     ],
+     "word_actor1_addr4": [
+      1,
+      1,
+      2,
+      0
+     ]
+    },
+    {
+     "P0_actor1": 0,
+     "R0_actor0": 2,
+     "blocked_count": 0,
+     "checkpoint_digest": "58db9f90fc196d3fe05c140dd26a6ff0e5c14c9c9161094d43fa18122fd96aaa",
+     "checkpoint_sha256": "ff9a94928834a23b98d868be58687dbee7424b45fce750c927977c340a92e345",
+     "commit": [
+      [
+       0,
+       0,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        1
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         2
+        ]
+       ]
+      ],
+      [
+       1,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         0
+        ]
+       ]
+      ],
+      [
+       2,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          12
+         ],
+         1
+        ]
+       ]
+      ]
+     ],
+     "control_changes": [],
+     "cost": 40731,
+     "gate_events": [],
+     "material_changes": [
+      [
+       0,
+       9,
+       0,
+       2
+      ]
+     ],
+     "status": "COMMIT",
+     "support": [
+      [
+       [
+        0,
+        0,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         1
+        ],
+        [
+         [
+          [
+           0,
+           9
+          ],
+          2
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ],
+      [
+       [
+        1,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           9
+          ],
+          0
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ],
+      [
+       [
+        2,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           12
+          ],
+          1
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ]
+     ],
+     "tick": 7,
+     "word_actor0_addr0": [
+      2,
+      2,
+      0,
+      1
+     ],
+     "word_actor1_addr4": [
+      1,
+      1,
+      2,
+      0
+     ]
+    },
+    {
+     "P0_actor1": 0,
+     "R0_actor0": 2,
+     "blocked_count": 0,
+     "checkpoint_digest": "427667315d9c914db1c65746b8d153436a66cbc234c1f6d7cd58562c52feaf0f",
+     "checkpoint_sha256": "711b463fbb96cba5013bbf3807e54a6174cb386128c249ac39c939c7797074df",
+     "commit": [
+      [
+       1,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         0
+        ]
+       ]
+      ],
+      [
+       2,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          12
+         ],
+         1
+        ]
+       ]
+      ]
+     ],
+     "control_changes": [],
+     "cost": 40714,
+     "gate_events": [],
+     "material_changes": [
+      [
+       0,
+       9,
+       2,
+       0
+      ]
+     ],
+     "status": "COMMIT",
+     "support": [
+      [
+       [
+        1,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           9
+          ],
+          0
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ],
+      [
+       [
+        2,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           12
+          ],
+          1
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ]
+     ],
+     "tick": 8,
+     "word_actor0_addr0": [
+      0,
+      2,
+      0,
+      1
+     ],
+     "word_actor1_addr4": [
+      1,
+      1,
+      2,
+      0
+     ]
+    },
+    {
+     "P0_actor1": 0,
+     "R0_actor0": 2,
+     "blocked_count": 0,
+     "checkpoint_digest": "ebaca344afc019c8e0612c21117bc14ad363e3c9407fef1017998c6aa51d4ac2",
+     "checkpoint_sha256": "9f5c10267f7a7d0bcd1a42f26723eabf8c9f8291940f2ffd6b83eb4992aafad9",
+     "commit": [
+      [
+       0,
+       0,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        1
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         2
+        ]
+       ]
+      ],
+      [
+       1,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         0
+        ]
+       ]
+      ],
+      [
+       2,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          12
+         ],
+         1
+        ]
+       ]
+      ]
+     ],
+     "control_changes": [],
+     "cost": 40731,
+     "gate_events": [],
+     "material_changes": [
+      [
+       0,
+       9,
+       0,
+       2
+      ]
+     ],
+     "status": "COMMIT",
+     "support": [
+      [
+       [
+        0,
+        0,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         1
+        ],
+        [
+         [
+          [
+           0,
+           9
+          ],
+          2
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ],
+      [
+       [
+        1,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           9
+          ],
+          0
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ],
+      [
+       [
+        2,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           12
+          ],
+          1
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ]
+     ],
+     "tick": 9,
+     "word_actor0_addr0": [
+      2,
+      2,
+      0,
+      1
+     ],
+     "word_actor1_addr4": [
+      1,
+      1,
+      2,
+      0
+     ]
+    }
+   ],
+   "same_stage_output_changes_as_full": false,
+   "word": [
+    1,
+    1,
+    2,
+    0
+   ]
+  },
+  {
+   "P0": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "R0": [
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "changed_cell_count": 2,
+   "mask": 6,
+   "new_material_coordinates": [],
+   "patch": [
+    [
+     1,
+     14,
+     0
+    ],
+    [
+     1,
+     15,
+     2
+    ]
+   ],
+   "records": [
+    {
+     "P0_actor1": 0,
+     "R0_actor0": 2,
+     "blocked_count": 0,
+     "checkpoint_digest": "d247d3fc95b36342ec0da4ad080168833b24ec9b68f9d88d7bedd7df1d67d056",
+     "checkpoint_sha256": "2a5441aa0672d7589fb05bc8aa0d34d53f0f7a3bf6e12a99f686e751cf3067bd",
+     "commit": [
+      [
+       0,
+       0,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        1
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         2
+        ]
+       ]
+      ],
+      [
+       0,
+       4,
+       "ZERO0",
+       [
+        1,
+        0,
+        2,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          2
+         ],
+         0
+        ]
+       ]
+      ],
+      [
+       1,
+       4,
+       "LOAD",
+       [
+        2,
+        0,
+        2,
+        0
+       ],
+       [
+        [
+         [
+          1,
+          4
+         ],
+         2
+        ]
+       ]
+      ]
+     ],
+     "control_changes": [
+      [
+       1,
+       4,
+       0,
+       2
+      ]
+     ],
+     "cost": 40721,
+     "gate_events": [],
+     "material_changes": [
+      [
+       0,
+       9,
+       0,
+       2
+      ]
+     ],
+     "status": "COMMIT",
+     "support": [
+      [
+       [
+        0,
+        0,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         1
+        ],
+        [
+         [
+          [
+           0,
+           9
+          ],
+          2
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         2
+        ]
+       ]
+      ],
+      [
+       [
+        0,
+        4,
+        "ZERO0",
+        [
+         1,
+         0,
+         2,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           2
+          ],
+          0
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         2
+        ]
+       ]
+      ],
+      [
+       [
+        1,
+        4,
+        "LOAD",
+        [
+         2,
+         0,
+         2,
+         0
+        ],
+        [
+         [
+          [
+           1,
+           4
+          ],
+          2
+         ]
+        ]
+       ],
+       [
+        [
+         1,
+         14
+        ],
+        [
+         1,
+         15
+        ]
+       ]
+      ]
+     ],
+     "tick": 5,
+     "word_actor0_addr0": [
+      2,
+      2,
+      0,
+      1
+     ],
+     "word_actor1_addr4": [
+      2,
+      0,
+      2,
+      0
+     ]
+    },
+    {
+     "P0_actor1": 0,
+     "R0_actor0": 2,
+     "blocked_count": 0,
+     "checkpoint_digest": "364bac741215294e4706177fbb7c1013ceacd21d7a3fd4d90c329308f2ae2972",
+     "checkpoint_sha256": "93323f08698027b11943070ecf251e2540ab28ec16461965df45848c105c2ab9",
+     "commit": [
+      [
+       1,
+       4,
+       "LOAD",
+       [
+        2,
+        0,
+        2,
+        0
+       ],
+       [
+        [
+         [
+          1,
+          4
+         ],
+         2
+        ]
+       ]
+      ],
+      [
+       1,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         2
+        ]
+       ]
+      ],
+      [
+       2,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          12
+         ],
+         1
+        ]
+       ]
+      ]
+     ],
+     "control_changes": [],
+     "cost": 40712,
+     "gate_events": [],
+     "material_changes": [],
+     "status": "COMMIT",
+     "support": [
+      [
+       [
+        1,
+        4,
+        "LOAD",
+        [
+         2,
+         0,
+         2,
+         0
+        ],
+        [
+         [
+          [
+           1,
+           4
+          ],
+          2
+         ]
+        ]
+       ],
+       [
+        [
+         1,
+         4
+        ]
+       ]
+      ],
+      [
+       [
+        1,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           9
+          ],
+          2
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ],
+        [
+         1,
+         4
+        ]
+       ]
+      ],
+      [
+       [
+        2,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           12
+          ],
+          1
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ]
+     ],
+     "tick": 6,
+     "word_actor0_addr0": [
+      2,
+      2,
+      0,
+      1
+     ],
+     "word_actor1_addr4": [
+      2,
+      0,
+      2,
+      0
+     ]
+    },
+    {
+     "P0_actor1": 0,
+     "R0_actor0": 2,
+     "blocked_count": 0,
+     "checkpoint_digest": "05629500c851819e14e473510dc6914470d7c62f114c3e172c2453d902fa9b35",
+     "checkpoint_sha256": "62e7b0320b60af871d21b5beda2c30cc3a1308e85e2372d86118addaf236f171",
+     "commit": [],
+     "control_changes": [],
+     "cost": 40712,
+     "gate_events": [],
+     "material_changes": [],
+     "status": "COMMIT",
+     "support": [],
+     "tick": 7,
+     "word_actor0_addr0": [
+      2,
+      2,
+      0,
+      1
+     ],
+     "word_actor1_addr4": [
+      2,
+      0,
+      2,
+      0
+     ]
+    },
+    {
+     "P0_actor1": 0,
+     "R0_actor0": 2,
+     "blocked_count": 0,
+     "checkpoint_digest": "85fcccb1c29e4c3c9a04b905b40ebf7286c05631fbeef3b139968ab71704df2d",
+     "checkpoint_sha256": "4c0b399ec4519ef6dff5800a04c4613742a99e7689be6e8710aab9e2fe1264cf",
+     "commit": [],
+     "control_changes": [],
+     "cost": 40712,
+     "gate_events": [],
+     "material_changes": [],
+     "status": "COMMIT",
+     "support": [],
+     "tick": 8,
+     "word_actor0_addr0": [
+      2,
+      2,
+      0,
+      1
+     ],
+     "word_actor1_addr4": [
+      2,
+      0,
+      2,
+      0
+     ]
+    },
+    {
+     "P0_actor1": 0,
+     "R0_actor0": 2,
+     "blocked_count": 0,
+     "checkpoint_digest": "508f14fc1571873b09e5b49af8d8eaffbd30ba7f2f95fb2570637cd67fd9e3ae",
+     "checkpoint_sha256": "f23f095feff5fd1252e5e1e5912996312c2d83ed4b4f0d25c81f03a22d12e239",
+     "commit": [],
+     "control_changes": [],
+     "cost": 40712,
+     "gate_events": [],
+     "material_changes": [],
+     "status": "COMMIT",
+     "support": [],
+     "tick": 9,
+     "word_actor0_addr0": [
+      2,
+      2,
+      0,
+      1
+     ],
+     "word_actor1_addr4": [
+      2,
+      0,
+      2,
+      0
+     ]
+    }
+   ],
+   "same_stage_output_changes_as_full": false,
+   "word": [
+    2,
+    0,
+    2,
+    0
+   ]
+  },
+  {
+   "P0": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "R0": [
+    2,
+    2,
+    0,
+    0,
+    2
+   ],
+   "changed_cell_count": 3,
+   "mask": 7,
+   "new_material_coordinates": [
+    [
+     0,
+     10
+    ],
+    [
+     0,
+     13
+    ]
+   ],
+   "patch": [
+    [
+     1,
+     13,
+     1
+    ],
+    [
+     1,
+     14,
+     0
+    ],
+    [
+     1,
+     15,
+     2
+    ]
+   ],
+   "records": [
+    {
+     "P0_actor1": 1,
+     "R0_actor0": 2,
+     "blocked_count": 0,
+     "checkpoint_digest": "6956cd4ec60bb61eef0d0088a2c8c970600fe4a258e9c2069358d0c803115ba0",
+     "checkpoint_sha256": "fb551e3aff43526b0da4070230cf91e9c36eb66f5dc537d8e7d8e15a9db8b0c3",
+     "commit": [
+      [
+       0,
+       0,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        1
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         2
+        ]
+       ]
+      ],
+      [
+       0,
+       4,
+       "ZERO0",
+       [
+        1,
+        0,
+        2,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          2
+         ],
+         0
+        ]
+       ]
+      ],
+      [
+       1,
+       4,
+       "NEXT0",
+       [
+        1,
+        0,
+        2,
+        0
+       ],
+       [
+        [
+         [
+          1,
+          2
+         ],
+         1
+        ]
+       ]
+      ]
+     ],
+     "control_changes": [
+      [
+       1,
+       2,
+       0,
+       1
+      ]
+     ],
+     "cost": 40721,
+     "gate_events": [],
+     "material_changes": [
+      [
+       0,
+       9,
+       0,
+       2
+      ]
+     ],
+     "status": "COMMIT",
+     "support": [
+      [
+       [
+        0,
+        0,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         1
+        ],
+        [
+         [
+          [
+           0,
+           9
+          ],
+          2
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         2
+        ]
+       ]
+      ],
+      [
+       [
+        0,
+        4,
+        "ZERO0",
+        [
+         1,
+         0,
+         2,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           2
+          ],
+          0
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         2
+        ]
+       ]
+      ],
+      [
+       [
+        1,
+        4,
+        "NEXT0",
+        [
+         1,
+         0,
+         2,
+         0
+        ],
+        [
+         [
+          [
+           1,
+           2
+          ],
+          1
+         ]
+        ]
+       ],
+       [
+        [
+         1,
+         13
+        ],
+        [
+         1,
+         14
+        ],
+        [
+         1,
+         15
+        ]
+       ]
+      ]
+     ],
+     "tick": 5,
+     "word_actor0_addr0": [
+      2,
+      2,
+      0,
+      1
+     ],
+     "word_actor1_addr4": [
+      1,
+      0,
+      2,
+      0
+     ]
+    },
+    {
+     "P0_actor1": 2,
+     "R0_actor0": 2,
+     "blocked_count": 0,
+     "checkpoint_digest": "e491bb67cbf4991049110931b507de0e75d5b20f5e2b2ad481b67b8cd7653e99",
+     "checkpoint_sha256": "b6af87ca6b1b518af483c243eca1fae0054c5b6b67111e327daeab02b0ae1e0b",
+     "commit": [
+      [
+       1,
+       4,
+       "NEXT0",
+       [
+        1,
+        0,
+        2,
+        0
+       ],
+       [
+        [
+         [
+          1,
+          2
+         ],
+         2
+        ]
+       ]
+      ],
+      [
+       1,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          10
+         ],
+         0
+        ]
+       ]
+      ],
+      [
+       2,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          12
+         ],
+         1
+        ]
+       ]
+      ]
+     ],
+     "control_changes": [
+      [
+       1,
+       2,
+       1,
+       2
+      ]
+     ],
+     "cost": 40712,
+     "gate_events": [],
+     "material_changes": [
+      [
+       0,
+       10,
+       2,
+       0
+      ]
+     ],
+     "status": "COMMIT",
+     "support": [
+      [
+       [
+        1,
+        4,
+        "NEXT0",
+        [
+         1,
+         0,
+         2,
+         0
+        ],
+        [
+         [
+          [
+           1,
+           2
+          ],
+          2
+         ]
+        ]
+       ],
+       [
+        [
+         1,
+         2
+        ]
+       ]
+      ],
+      [
+       [
+        1,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           10
+          ],
+          0
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ],
+        [
+         1,
+         2
+        ]
+       ]
+      ],
+      [
+       [
+        2,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           12
+          ],
+          1
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ]
+     ],
+     "tick": 6,
+     "word_actor0_addr0": [
+      2,
+      0,
+      0,
+      1
+     ],
+     "word_actor1_addr4": [
+      1,
+      0,
+      2,
+      0
+     ]
+    },
+    {
+     "P0_actor1": 3,
+     "R0_actor0": 0,
+     "blocked_count": 0,
+     "checkpoint_digest": "4ff93ad4754eb737dce1cd0f24874c32925a9837aaa36255dbbbf4640cd2f5d7",
+     "checkpoint_sha256": "e231b570710674afdfd8184dbdee5607992a79807ffe41621eeba0846ba0a3a0",
+     "commit": [
+      [
+       0,
+       0,
+       "LOAD",
+       [
+        2,
+        0,
+        0,
+        1
+       ],
+       [
+        [
+         [
+          0,
+          4
+         ],
+         0
+        ]
+       ]
+      ],
+      [
+       1,
+       4,
+       "NEXT0",
+       [
+        1,
+        0,
+        2,
+        0
+       ],
+       [
+        [
+         [
+          1,
+          2
+         ],
+         3
+        ]
+       ]
+      ],
+      [
+       1,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          11
+         ],
+         0
+        ]
+       ]
+      ],
+      [
+       2,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          12
+         ],
+         1
+        ]
+       ]
+      ]
+     ],
+     "control_changes": [
+      [
+       0,
+       4,
+       2,
+       0
+      ],
+      [
+       1,
+       2,
+       2,
+       3
+      ]
+     ],
+     "cost": 40720,
+     "gate_events": [],
+     "material_changes": [],
+     "status": "COMMIT",
+     "support": [
+      [
+       [
+        0,
+        0,
+        "LOAD",
+        [
+         2,
+         0,
+         0,
+         1
+        ],
+        [
+         [
+          [
+           0,
+           4
+          ],
+          0
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         10
+        ]
+       ]
+      ],
+      [
+       [
+        1,
+        4,
+        "NEXT0",
+        [
+         1,
+         0,
+         2,
+         0
+        ],
+        [
+         [
+          [
+           1,
+           2
+          ],
+          3
+         ]
+        ]
+       ],
+       [
+        [
+         1,
+         2
+        ]
+       ]
+      ],
+      [
+       [
+        1,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           11
+          ],
+          0
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         10
+        ],
+        [
+         1,
+         2
+        ]
+       ]
+      ],
+      [
+       [
+        2,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           12
+          ],
+          1
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         10
+        ]
+       ]
+      ]
+     ],
+     "tick": 7,
+     "word_actor0_addr0": [
+      2,
+      0,
+      0,
+      1
+     ],
+     "word_actor1_addr4": [
+      1,
+      0,
+      2,
+      0
+     ]
+    },
+    {
+     "P0_actor1": 4,
+     "R0_actor0": 0,
+     "blocked_count": 0,
+     "checkpoint_digest": "870a1d95e5ff5856b3448c962b48e068e185c73643ed4aff6e97f81114726e46",
+     "checkpoint_sha256": "2539bfc006d5e494bf27551e7ad8f0536038a983dc03a85f3f49cd76320e39c9",
+     "commit": [
+      [
+       0,
+       0,
+       "LOAD",
+       [
+        2,
+        0,
+        0,
+        1
+       ],
+       [
+        [
+         [
+          0,
+          4
+         ],
+         0
+        ]
+       ]
+      ],
+      [
+       1,
+       4,
+       "NEXT0",
+       [
+        1,
+        0,
+        2,
+        0
+       ],
+       [
+        [
+         [
+          1,
+          2
+         ],
+         4
+        ]
+       ]
+      ],
+      [
+       1,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          12
+         ],
+         0
+        ]
+       ]
+      ]
+     ],
+     "control_changes": [
+      [
+       1,
+       2,
+       3,
+       4
+      ]
+     ],
+     "cost": 40720,
+     "gate_events": [],
+     "material_changes": [
+      [
+       0,
+       12,
+       1,
+       0
+      ]
+     ],
+     "status": "COMMIT",
+     "support": [
+      [
+       [
+        0,
+        0,
+        "LOAD",
+        [
+         2,
+         0,
+         0,
+         1
+        ],
+        [
+         [
+          [
+           0,
+           4
+          ],
+          0
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         4
+        ]
+       ]
+      ],
+      [
+       [
+        1,
+        4,
+        "NEXT0",
+        [
+         1,
+         0,
+         2,
+         0
+        ],
+        [
+         [
+          [
+           1,
+           2
+          ],
+          4
+         ]
+        ]
+       ],
+       [
+        [
+         1,
+         2
+        ]
+       ]
+      ],
+      [
+       [
+        1,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           12
+          ],
+          0
+         ]
+        ]
+       ],
+       [
+        [
+         1,
+         2
+        ]
+       ]
+      ]
+     ],
+     "tick": 8,
+     "word_actor0_addr0": [
+      2,
+      0,
+      0,
+      0
+     ],
+     "word_actor1_addr4": [
+      1,
+      0,
+      2,
+      0
+     ]
+    },
+    {
+     "P0_actor1": 5,
+     "R0_actor0": 2,
+     "blocked_count": 0,
+     "checkpoint_digest": "fd799b76e51076e5e759b128889415dc97694359aa45770d30e252f277e89c25",
+     "checkpoint_sha256": "0c1de684d6ee61426ba26c54a8395914cae6bd4e30899b43246b9ff1832d2195",
+     "commit": [
+      [
+       0,
+       0,
+       "LOAD",
+       [
+        2,
+        0,
+        0,
+        0
+       ],
+       [
+        [
+         [
+          0,
+          4
+         ],
+         2
+        ]
+       ]
+      ],
+      [
+       1,
+       4,
+       "NEXT0",
+       [
+        1,
+        0,
+        2,
+        0
+       ],
+       [
+        [
+         [
+          1,
+          2
+         ],
+         5
+        ]
+       ]
+      ],
+      [
+       1,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          13
+         ],
+         0
+        ]
+       ]
+      ],
+      [
+       2,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          12
+         ],
+         1
+        ]
+       ]
+      ]
+     ],
+     "control_changes": [
+      [
+       0,
+       4,
+       0,
+       2
+      ],
+      [
+       1,
+       2,
+       4,
+       5
+      ]
+     ],
+     "cost": 40720,
+     "gate_events": [],
+     "material_changes": [
+      [
+       0,
+       12,
+       0,
+       1
+      ],
+      [
+       0,
+       13,
+       1,
+       0
+      ]
+     ],
+     "status": "COMMIT",
+     "support": [
+      [
+       [
+        0,
+        0,
+        "LOAD",
+        [
+         2,
+         0,
+         0,
+         0
+        ],
+        [
+         [
+          [
+           0,
+           4
+          ],
+          2
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         12
+        ]
+       ]
+      ],
+      [
+       [
+        1,
+        4,
+        "NEXT0",
+        [
+         1,
+         0,
+         2,
+         0
+        ],
+        [
+         [
+          [
+           1,
+           2
+          ],
+          5
+         ]
+        ]
+       ],
+       [
+        [
+         1,
+         2
+        ]
+       ]
+      ],
+      [
+       [
+        1,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           13
+          ],
+          0
+         ]
+        ]
+       ],
+       [
+        [
+         1,
+         2
+        ]
+       ]
+      ],
+      [
+       [
+        2,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           12
+          ],
+          1
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         12
+        ]
+       ]
+      ]
+     ],
+     "tick": 9,
+     "word_actor0_addr0": [
+      2,
+      0,
+      0,
+      1
+     ],
+     "word_actor1_addr4": [
+      1,
+      0,
+      2,
+      0
+     ]
+    }
+   ],
+   "same_stage_output_changes_as_full": true,
+   "word": [
+    1,
+    0,
+    2,
+    0
+   ]
+  }
+ ],
+ "primary_and_new_arms": [
+  {
+   "materials": [
+    [
+     0,
+     9
+    ],
+    [
+     0,
+     10
+    ],
+    [
+     0,
+     12
+    ],
+    [
+     0,
+     13
+    ]
+   ],
+   "name": "candidate",
+   "records": [
+    {
+     "P0_actor1": 1,
+     "R0_actor0": 2,
+     "blocked_count": 0,
+     "checkpoint_digest": "6956cd4ec60bb61eef0d0088a2c8c970600fe4a258e9c2069358d0c803115ba0",
+     "checkpoint_sha256": "fb551e3aff43526b0da4070230cf91e9c36eb66f5dc537d8e7d8e15a9db8b0c3",
+     "commit": [
+      [
+       0,
+       0,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        1
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         2
+        ]
+       ]
+      ],
+      [
+       0,
+       4,
+       "ZERO0",
+       [
+        1,
+        0,
+        2,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          2
+         ],
+         0
+        ]
+       ]
+      ],
+      [
+       1,
+       4,
+       "NEXT0",
+       [
+        1,
+        0,
+        2,
+        0
+       ],
+       [
+        [
+         [
+          1,
+          2
+         ],
+         1
+        ]
+       ]
+      ]
+     ],
+     "control_changes": [
+      [
+       1,
+       2,
+       0,
+       1
+      ]
+     ],
+     "cost": 40721,
+     "gate_events": [],
+     "material_changes": [
+      [
+       0,
+       9,
+       0,
+       2
+      ]
+     ],
+     "status": "COMMIT",
+     "support": [
+      [
+       [
+        0,
+        0,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         1
+        ],
+        [
+         [
+          [
+           0,
+           9
+          ],
+          2
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         2
+        ]
+       ]
+      ],
+      [
+       [
+        0,
+        4,
+        "ZERO0",
+        [
+         1,
+         0,
+         2,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           2
+          ],
+          0
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         2
+        ]
+       ]
+      ],
+      [
+       [
+        1,
+        4,
+        "NEXT0",
+        [
+         1,
+         0,
+         2,
+         0
+        ],
+        [
+         [
+          [
+           1,
+           2
+          ],
+          1
+         ]
+        ]
+       ],
+       [
+        [
+         1,
+         13
+        ],
+        [
+         1,
+         14
+        ],
+        [
+         1,
+         15
+        ]
+       ]
+      ]
+     ],
+     "tick": 5,
+     "word_actor0_addr0": [
+      2,
+      2,
+      0,
+      1
+     ],
+     "word_actor1_addr4": [
+      1,
+      0,
+      2,
+      0
+     ]
+    },
+    {
+     "P0_actor1": 2,
+     "R0_actor0": 2,
+     "blocked_count": 0,
+     "checkpoint_digest": "e491bb67cbf4991049110931b507de0e75d5b20f5e2b2ad481b67b8cd7653e99",
+     "checkpoint_sha256": "b6af87ca6b1b518af483c243eca1fae0054c5b6b67111e327daeab02b0ae1e0b",
+     "commit": [
+      [
+       1,
+       4,
+       "NEXT0",
+       [
+        1,
+        0,
+        2,
+        0
+       ],
+       [
+        [
+         [
+          1,
+          2
+         ],
+         2
+        ]
+       ]
+      ],
+      [
+       1,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          10
+         ],
+         0
+        ]
+       ]
+      ],
+      [
+       2,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          12
+         ],
+         1
+        ]
+       ]
+      ]
+     ],
+     "control_changes": [
+      [
+       1,
+       2,
+       1,
+       2
+      ]
+     ],
+     "cost": 40712,
+     "gate_events": [],
+     "material_changes": [
+      [
+       0,
+       10,
+       2,
+       0
+      ]
+     ],
+     "status": "COMMIT",
+     "support": [
+      [
+       [
+        1,
+        4,
+        "NEXT0",
+        [
+         1,
+         0,
+         2,
+         0
+        ],
+        [
+         [
+          [
+           1,
+           2
+          ],
+          2
+         ]
+        ]
+       ],
+       [
+        [
+         1,
+         2
+        ]
+       ]
+      ],
+      [
+       [
+        1,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           10
+          ],
+          0
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ],
+        [
+         1,
+         2
+        ]
+       ]
+      ],
+      [
+       [
+        2,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           12
+          ],
+          1
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ]
+     ],
+     "tick": 6,
+     "word_actor0_addr0": [
+      2,
+      0,
+      0,
+      1
+     ],
+     "word_actor1_addr4": [
+      1,
+      0,
+      2,
+      0
+     ]
+    },
+    {
+     "P0_actor1": 3,
+     "R0_actor0": 0,
+     "blocked_count": 0,
+     "checkpoint_digest": "4ff93ad4754eb737dce1cd0f24874c32925a9837aaa36255dbbbf4640cd2f5d7",
+     "checkpoint_sha256": "e231b570710674afdfd8184dbdee5607992a79807ffe41621eeba0846ba0a3a0",
+     "commit": [
+      [
+       0,
+       0,
+       "LOAD",
+       [
+        2,
+        0,
+        0,
+        1
+       ],
+       [
+        [
+         [
+          0,
+          4
+         ],
+         0
+        ]
+       ]
+      ],
+      [
+       1,
+       4,
+       "NEXT0",
+       [
+        1,
+        0,
+        2,
+        0
+       ],
+       [
+        [
+         [
+          1,
+          2
+         ],
+         3
+        ]
+       ]
+      ],
+      [
+       1,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          11
+         ],
+         0
+        ]
+       ]
+      ],
+      [
+       2,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          12
+         ],
+         1
+        ]
+       ]
+      ]
+     ],
+     "control_changes": [
+      [
+       0,
+       4,
+       2,
+       0
+      ],
+      [
+       1,
+       2,
+       2,
+       3
+      ]
+     ],
+     "cost": 40720,
+     "gate_events": [],
+     "material_changes": [],
+     "status": "COMMIT",
+     "support": [
+      [
+       [
+        0,
+        0,
+        "LOAD",
+        [
+         2,
+         0,
+         0,
+         1
+        ],
+        [
+         [
+          [
+           0,
+           4
+          ],
+          0
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         10
+        ]
+       ]
+      ],
+      [
+       [
+        1,
+        4,
+        "NEXT0",
+        [
+         1,
+         0,
+         2,
+         0
+        ],
+        [
+         [
+          [
+           1,
+           2
+          ],
+          3
+         ]
+        ]
+       ],
+       [
+        [
+         1,
+         2
+        ]
+       ]
+      ],
+      [
+       [
+        1,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           11
+          ],
+          0
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         10
+        ],
+        [
+         1,
+         2
+        ]
+       ]
+      ],
+      [
+       [
+        2,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           12
+          ],
+          1
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         10
+        ]
+       ]
+      ]
+     ],
+     "tick": 7,
+     "word_actor0_addr0": [
+      2,
+      0,
+      0,
+      1
+     ],
+     "word_actor1_addr4": [
+      1,
+      0,
+      2,
+      0
+     ]
+    },
+    {
+     "P0_actor1": 4,
+     "R0_actor0": 0,
+     "blocked_count": 0,
+     "checkpoint_digest": "870a1d95e5ff5856b3448c962b48e068e185c73643ed4aff6e97f81114726e46",
+     "checkpoint_sha256": "2539bfc006d5e494bf27551e7ad8f0536038a983dc03a85f3f49cd76320e39c9",
+     "commit": [
+      [
+       0,
+       0,
+       "LOAD",
+       [
+        2,
+        0,
+        0,
+        1
+       ],
+       [
+        [
+         [
+          0,
+          4
+         ],
+         0
+        ]
+       ]
+      ],
+      [
+       1,
+       4,
+       "NEXT0",
+       [
+        1,
+        0,
+        2,
+        0
+       ],
+       [
+        [
+         [
+          1,
+          2
+         ],
+         4
+        ]
+       ]
+      ],
+      [
+       1,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          12
+         ],
+         0
+        ]
+       ]
+      ]
+     ],
+     "control_changes": [
+      [
+       1,
+       2,
+       3,
+       4
+      ]
+     ],
+     "cost": 40720,
+     "gate_events": [],
+     "material_changes": [
+      [
+       0,
+       12,
+       1,
+       0
+      ]
+     ],
+     "status": "COMMIT",
+     "support": [
+      [
+       [
+        0,
+        0,
+        "LOAD",
+        [
+         2,
+         0,
+         0,
+         1
+        ],
+        [
+         [
+          [
+           0,
+           4
+          ],
+          0
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         4
+        ]
+       ]
+      ],
+      [
+       [
+        1,
+        4,
+        "NEXT0",
+        [
+         1,
+         0,
+         2,
+         0
+        ],
+        [
+         [
+          [
+           1,
+           2
+          ],
+          4
+         ]
+        ]
+       ],
+       [
+        [
+         1,
+         2
+        ]
+       ]
+      ],
+      [
+       [
+        1,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           12
+          ],
+          0
+         ]
+        ]
+       ],
+       [
+        [
+         1,
+         2
+        ]
+       ]
+      ]
+     ],
+     "tick": 8,
+     "word_actor0_addr0": [
+      2,
+      0,
+      0,
+      0
+     ],
+     "word_actor1_addr4": [
+      1,
+      0,
+      2,
+      0
+     ]
+    },
+    {
+     "P0_actor1": 5,
+     "R0_actor0": 2,
+     "blocked_count": 0,
+     "checkpoint_digest": "fd799b76e51076e5e759b128889415dc97694359aa45770d30e252f277e89c25",
+     "checkpoint_sha256": "0c1de684d6ee61426ba26c54a8395914cae6bd4e30899b43246b9ff1832d2195",
+     "commit": [
+      [
+       0,
+       0,
+       "LOAD",
+       [
+        2,
+        0,
+        0,
+        0
+       ],
+       [
+        [
+         [
+          0,
+          4
+         ],
+         2
+        ]
+       ]
+      ],
+      [
+       1,
+       4,
+       "NEXT0",
+       [
+        1,
+        0,
+        2,
+        0
+       ],
+       [
+        [
+         [
+          1,
+          2
+         ],
+         5
+        ]
+       ]
+      ],
+      [
+       1,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          13
+         ],
+         0
+        ]
+       ]
+      ],
+      [
+       2,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          12
+         ],
+         1
+        ]
+       ]
+      ]
+     ],
+     "control_changes": [
+      [
+       0,
+       4,
+       0,
+       2
+      ],
+      [
+       1,
+       2,
+       4,
+       5
+      ]
+     ],
+     "cost": 40720,
+     "gate_events": [],
+     "material_changes": [
+      [
+       0,
+       12,
+       0,
+       1
+      ],
+      [
+       0,
+       13,
+       1,
+       0
+      ]
+     ],
+     "status": "COMMIT",
+     "support": [
+      [
+       [
+        0,
+        0,
+        "LOAD",
+        [
+         2,
+         0,
+         0,
+         0
+        ],
+        [
+         [
+          [
+           0,
+           4
+          ],
+          2
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         12
+        ]
+       ]
+      ],
+      [
+       [
+        1,
+        4,
+        "NEXT0",
+        [
+         1,
+         0,
+         2,
+         0
+        ],
+        [
+         [
+          [
+           1,
+           2
+          ],
+          5
+         ]
+        ]
+       ],
+       [
+        [
+         1,
+         2
+        ]
+       ]
+      ],
+      [
+       [
+        1,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           13
+          ],
+          0
+         ]
+        ]
+       ],
+       [
+        [
+         1,
+         2
+        ]
+       ]
+      ],
+      [
+       [
+        2,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           12
+          ],
+          1
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         12
+        ]
+       ]
+      ]
+     ],
+     "tick": 9,
+     "word_actor0_addr0": [
+      2,
+      0,
+      0,
+      1
+     ],
+     "word_actor1_addr4": [
+      1,
+      0,
+      2,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "materials": [
+    [
+     0,
+     9
+    ]
+   ],
+   "name": "baseline",
+   "records": [
+    {
+     "P0_actor1": 0,
+     "R0_actor0": 2,
+     "blocked_count": 0,
+     "checkpoint_digest": "458bbc6cdce68e38de1c5b201f327d79dca89c363f20e8722fe536c28baf1daf",
+     "checkpoint_sha256": "23616446472e67a6fb76fc53fab8c4e1b1ef7c925fc8d7898785c2a59a2b7f14",
+     "commit": [
+      [
+       0,
+       0,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        1
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         2
+        ]
+       ]
+      ],
+      [
+       0,
+       4,
+       "ZERO0",
+       [
+        1,
+        0,
+        2,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          2
+         ],
+         0
+        ]
+       ]
+      ]
+     ],
+     "control_changes": [],
+     "cost": 40713,
+     "gate_events": [],
+     "material_changes": [
+      [
+       0,
+       9,
+       0,
+       2
+      ]
+     ],
+     "status": "COMMIT",
+     "support": [
+      [
+       [
+        0,
+        0,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         1
+        ],
+        [
+         [
+          [
+           0,
+           9
+          ],
+          2
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         2
+        ]
+       ]
+      ],
+      [
+       [
+        0,
+        4,
+        "ZERO0",
+        [
+         1,
+         0,
+         2,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           2
+          ],
+          0
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         2
+        ]
+       ]
+      ]
+     ],
+     "tick": 5,
+     "word_actor0_addr0": [
+      2,
+      2,
+      0,
+      1
+     ],
+     "word_actor1_addr4": [
+      2,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "P0_actor1": 0,
+     "R0_actor0": 2,
+     "blocked_count": 0,
+     "checkpoint_digest": "4ade52d55634a2aee97fb0b448ab991103bc5450669da98d9e7838d749e44c95",
+     "checkpoint_sha256": "179dcd07ab3e867695e9421d72f9d7daffca4463bf83c43c5fb46978aa539f62",
+     "commit": [
+      [
+       1,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         0
+        ]
+       ]
+      ],
+      [
+       2,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          12
+         ],
+         1
+        ]
+       ]
+      ]
+     ],
+     "control_changes": [],
+     "cost": 40704,
+     "gate_events": [],
+     "material_changes": [
+      [
+       0,
+       9,
+       2,
+       0
+      ]
+     ],
+     "status": "COMMIT",
+     "support": [
+      [
+       [
+        1,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           9
+          ],
+          0
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ],
+      [
+       [
+        2,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           12
+          ],
+          1
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ]
+     ],
+     "tick": 6,
+     "word_actor0_addr0": [
+      0,
+      2,
+      0,
+      1
+     ],
+     "word_actor1_addr4": [
+      2,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "P0_actor1": 0,
+     "R0_actor0": 2,
+     "blocked_count": 0,
+     "checkpoint_digest": "441dac230ae917114daf6d18cb9c0deea102c2fb4890fa3b41a1328db4b04b31",
+     "checkpoint_sha256": "e88758c1c40b26858d1f0d57a926f233488b81493139ddf5edbc6bed5184fd12",
+     "commit": [
+      [
+       0,
+       0,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        1
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         2
+        ]
+       ]
+      ],
+      [
+       1,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         0
+        ]
+       ]
+      ],
+      [
+       2,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          12
+         ],
+         1
+        ]
+       ]
+      ]
+     ],
+     "control_changes": [],
+     "cost": 40721,
+     "gate_events": [],
+     "material_changes": [
+      [
+       0,
+       9,
+       0,
+       2
+      ]
+     ],
+     "status": "COMMIT",
+     "support": [
+      [
+       [
+        0,
+        0,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         1
+        ],
+        [
+         [
+          [
+           0,
+           9
+          ],
+          2
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ],
+      [
+       [
+        1,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           9
+          ],
+          0
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ],
+      [
+       [
+        2,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           12
+          ],
+          1
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ]
+     ],
+     "tick": 7,
+     "word_actor0_addr0": [
+      2,
+      2,
+      0,
+      1
+     ],
+     "word_actor1_addr4": [
+      2,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "P0_actor1": 0,
+     "R0_actor0": 2,
+     "blocked_count": 0,
+     "checkpoint_digest": "1f907bb1bafa8010bf9f6415991dbb33ccc3a9db1a441f2bf5a15436ee9a8591",
+     "checkpoint_sha256": "1d960d67091ba23670af383c674feaaae9e5335e9516cd0b4c4b12dd27a8866b",
+     "commit": [
+      [
+       1,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         0
+        ]
+       ]
+      ],
+      [
+       2,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          12
+         ],
+         1
+        ]
+       ]
+      ]
+     ],
+     "control_changes": [],
+     "cost": 40704,
+     "gate_events": [],
+     "material_changes": [
+      [
+       0,
+       9,
+       2,
+       0
+      ]
+     ],
+     "status": "COMMIT",
+     "support": [
+      [
+       [
+        1,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           9
+          ],
+          0
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ],
+      [
+       [
+        2,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           12
+          ],
+          1
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ]
+     ],
+     "tick": 8,
+     "word_actor0_addr0": [
+      0,
+      2,
+      0,
+      1
+     ],
+     "word_actor1_addr4": [
+      2,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "P0_actor1": 0,
+     "R0_actor0": 2,
+     "blocked_count": 0,
+     "checkpoint_digest": "c1d9a071179df9763dda5b753c4a6fcb495c5826981c6426acbcd231de9aee3f",
+     "checkpoint_sha256": "c83874dd161d4fcb70e74d0b717b83fcd5aa5d4355d4a593ad15c98994472675",
+     "commit": [
+      [
+       0,
+       0,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        1
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         2
+        ]
+       ]
+      ],
+      [
+       1,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         0
+        ]
+       ]
+      ],
+      [
+       2,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          12
+         ],
+         1
+        ]
+       ]
+      ]
+     ],
+     "control_changes": [],
+     "cost": 40721,
+     "gate_events": [],
+     "material_changes": [
+      [
+       0,
+       9,
+       0,
+       2
+      ]
+     ],
+     "status": "COMMIT",
+     "support": [
+      [
+       [
+        0,
+        0,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         1
+        ],
+        [
+         [
+          [
+           0,
+           9
+          ],
+          2
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ],
+      [
+       [
+        1,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           9
+          ],
+          0
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ],
+      [
+       [
+        2,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           12
+          ],
+          1
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ]
+     ],
+     "tick": 9,
+     "word_actor0_addr0": [
+      2,
+      2,
+      0,
+      1
+     ],
+     "word_actor1_addr4": [
+      2,
+      1,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "materials": [
+    [
+     0,
+     9
+    ]
+   ],
+   "name": "cutS",
+   "records": [
+    {
+     "P0_actor1": 0,
+     "R0_actor0": 2,
+     "blocked_count": 0,
+     "checkpoint_digest": "af672e18e8d2dfc724278b84f90d0c58b0e07381a8795f2cb0dcbf91d0134457",
+     "checkpoint_sha256": "ceb47dd0b7a2b3a7233f7df22a1ce54385b1f6b6a01775811587b077d2c6f84d",
+     "commit": [
+      [
+       0,
+       0,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        1
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         2
+        ]
+       ]
+      ],
+      [
+       0,
+       4,
+       "ZERO0",
+       [
+        1,
+        0,
+        2,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          2
+         ],
+         0
+        ]
+       ]
+      ]
+     ],
+     "control_changes": [],
+     "cost": 40721,
+     "gate_events": [],
+     "material_changes": [
+      [
+       0,
+       9,
+       0,
+       2
+      ]
+     ],
+     "status": "COMMIT",
+     "support": [
+      [
+       [
+        0,
+        0,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         1
+        ],
+        [
+         [
+          [
+           0,
+           9
+          ],
+          2
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         2
+        ]
+       ]
+      ],
+      [
+       [
+        0,
+        4,
+        "ZERO0",
+        [
+         1,
+         0,
+         2,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           2
+          ],
+          0
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         2
+        ]
+       ]
+      ],
+      [
+       [
+        1,
+        4,
+        "NEXT0",
+        [
+         1,
+         0,
+         2,
+         0
+        ],
+        [
+         [
+          [
+           1,
+           2
+          ],
+          1
+         ]
+        ]
+       ],
+       [
+        [
+         1,
+         13
+        ],
+        [
+         1,
+         14
+        ],
+        [
+         1,
+         15
+        ]
+       ]
+      ]
+     ],
+     "tick": 5,
+     "word_actor0_addr0": [
+      2,
+      2,
+      0,
+      1
+     ],
+     "word_actor1_addr4": [
+      1,
+      0,
+      2,
+      0
+     ]
+    },
+    {
+     "P0_actor1": 0,
+     "R0_actor0": 2,
+     "blocked_count": 0,
+     "checkpoint_digest": "ff1fd7870a68cdee5928838b033c7537fcd87f24334defe00602969969627aa7",
+     "checkpoint_sha256": "bfe2604cb2121e68d17690bde20416ce4d3e6257e46474c1e0b356c1490e031c",
+     "commit": [
+      [
+       1,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         0
+        ]
+       ]
+      ],
+      [
+       2,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          12
+         ],
+         1
+        ]
+       ]
+      ]
+     ],
+     "control_changes": [],
+     "cost": 40712,
+     "gate_events": [],
+     "material_changes": [
+      [
+       0,
+       9,
+       2,
+       0
+      ]
+     ],
+     "status": "COMMIT",
+     "support": [
+      [
+       [
+        1,
+        4,
+        "NEXT0",
+        [
+         1,
+         0,
+         2,
+         0
+        ],
+        [
+         [
+          [
+           1,
+           2
+          ],
+          1
+         ]
+        ]
+       ],
+       [
+        [
+         1,
+         13
+        ],
+        [
+         1,
+         14
+        ],
+        [
+         1,
+         15
+        ]
+       ]
+      ],
+      [
+       [
+        1,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           9
+          ],
+          0
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ],
+      [
+       [
+        2,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           12
+          ],
+          1
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ]
+     ],
+     "tick": 6,
+     "word_actor0_addr0": [
+      0,
+      2,
+      0,
+      1
+     ],
+     "word_actor1_addr4": [
+      1,
+      0,
+      2,
+      0
+     ]
+    },
+    {
+     "P0_actor1": 0,
+     "R0_actor0": 2,
+     "blocked_count": 0,
+     "checkpoint_digest": "4ff80cc286aa7f305d12c7a4cfeb26850acdd30c1750da17a70df904085f0488",
+     "checkpoint_sha256": "92376c88ca28c09a839e00d7fe04e1246c48e798b4fcec440cc7dc3821c56954",
+     "commit": [
+      [
+       0,
+       0,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        1
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         2
+        ]
+       ]
+      ],
+      [
+       1,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         0
+        ]
+       ]
+      ],
+      [
+       2,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          12
+         ],
+         1
+        ]
+       ]
+      ]
+     ],
+     "control_changes": [],
+     "cost": 40729,
+     "gate_events": [],
+     "material_changes": [
+      [
+       0,
+       9,
+       0,
+       2
+      ]
+     ],
+     "status": "COMMIT",
+     "support": [
+      [
+       [
+        0,
+        0,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         1
+        ],
+        [
+         [
+          [
+           0,
+           9
+          ],
+          2
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ],
+      [
+       [
+        1,
+        4,
+        "NEXT0",
+        [
+         1,
+         0,
+         2,
+         0
+        ],
+        [
+         [
+          [
+           1,
+           2
+          ],
+          1
+         ]
+        ]
+       ],
+       [
+        [
+         1,
+         13
+        ],
+        [
+         1,
+         14
+        ],
+        [
+         1,
+         15
+        ]
+       ]
+      ],
+      [
+       [
+        1,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           9
+          ],
+          0
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ],
+      [
+       [
+        2,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           12
+          ],
+          1
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ]
+     ],
+     "tick": 7,
+     "word_actor0_addr0": [
+      2,
+      2,
+      0,
+      1
+     ],
+     "word_actor1_addr4": [
+      1,
+      0,
+      2,
+      0
+     ]
+    },
+    {
+     "P0_actor1": 0,
+     "R0_actor0": 2,
+     "blocked_count": 0,
+     "checkpoint_digest": "82d351cc7746fd604bc640b80ca2fab377ada7781f6ff3e4e48ee2dec3cdffd4",
+     "checkpoint_sha256": "0c4acaff616e377540036a9d1364360aaa0a2ba44aaf0c8230dec9c042a278c2",
+     "commit": [
+      [
+       1,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         0
+        ]
+       ]
+      ],
+      [
+       2,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          12
+         ],
+         1
+        ]
+       ]
+      ]
+     ],
+     "control_changes": [],
+     "cost": 40712,
+     "gate_events": [],
+     "material_changes": [
+      [
+       0,
+       9,
+       2,
+       0
+      ]
+     ],
+     "status": "COMMIT",
+     "support": [
+      [
+       [
+        1,
+        4,
+        "NEXT0",
+        [
+         1,
+         0,
+         2,
+         0
+        ],
+        [
+         [
+          [
+           1,
+           2
+          ],
+          1
+         ]
+        ]
+       ],
+       [
+        [
+         1,
+         13
+        ],
+        [
+         1,
+         14
+        ],
+        [
+         1,
+         15
+        ]
+       ]
+      ],
+      [
+       [
+        1,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           9
+          ],
+          0
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ],
+      [
+       [
+        2,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           12
+          ],
+          1
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ]
+     ],
+     "tick": 8,
+     "word_actor0_addr0": [
+      0,
+      2,
+      0,
+      1
+     ],
+     "word_actor1_addr4": [
+      1,
+      0,
+      2,
+      0
+     ]
+    },
+    {
+     "P0_actor1": 0,
+     "R0_actor0": 2,
+     "blocked_count": 0,
+     "checkpoint_digest": "4c5ded839acfa6952851f809d98a66e68f2f53b398894cc5e08809889fe247c7",
+     "checkpoint_sha256": "329e07621589e32382232010b9fb78bbb7a08c6af18d538c6b60b68762601db5",
+     "commit": [
+      [
+       0,
+       0,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        1
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         2
+        ]
+       ]
+      ],
+      [
+       1,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         0
+        ]
+       ]
+      ],
+      [
+       2,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          12
+         ],
+         1
+        ]
+       ]
+      ]
+     ],
+     "control_changes": [],
+     "cost": 40729,
+     "gate_events": [],
+     "material_changes": [
+      [
+       0,
+       9,
+       0,
+       2
+      ]
+     ],
+     "status": "COMMIT",
+     "support": [
+      [
+       [
+        0,
+        0,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         1
+        ],
+        [
+         [
+          [
+           0,
+           9
+          ],
+          2
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ],
+      [
+       [
+        1,
+        4,
+        "NEXT0",
+        [
+         1,
+         0,
+         2,
+         0
+        ],
+        [
+         [
+          [
+           1,
+           2
+          ],
+          1
+         ]
+        ]
+       ],
+       [
+        [
+         1,
+         13
+        ],
+        [
+         1,
+         14
+        ],
+        [
+         1,
+         15
+        ]
+       ]
+      ],
+      [
+       [
+        1,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           9
+          ],
+          0
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ],
+      [
+       [
+        2,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           12
+          ],
+          1
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ]
+     ],
+     "tick": 9,
+     "word_actor0_addr0": [
+      2,
+      2,
+      0,
+      1
+     ],
+     "word_actor1_addr4": [
+      1,
+      0,
+      2,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "materials": [
+    [
+     0,
+     9
+    ]
+   ],
+   "name": "cutC",
+   "records": [
+    {
+     "P0_actor1": 1,
+     "R0_actor0": 2,
+     "blocked_count": 0,
+     "checkpoint_digest": "6956cd4ec60bb61eef0d0088a2c8c970600fe4a258e9c2069358d0c803115ba0",
+     "checkpoint_sha256": "fb551e3aff43526b0da4070230cf91e9c36eb66f5dc537d8e7d8e15a9db8b0c3",
+     "commit": [
+      [
+       0,
+       0,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        1
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         2
+        ]
+       ]
+      ],
+      [
+       0,
+       4,
+       "ZERO0",
+       [
+        1,
+        0,
+        2,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          2
+         ],
+         0
+        ]
+       ]
+      ],
+      [
+       1,
+       4,
+       "NEXT0",
+       [
+        1,
+        0,
+        2,
+        0
+       ],
+       [
+        [
+         [
+          1,
+          2
+         ],
+         1
+        ]
+       ]
+      ]
+     ],
+     "control_changes": [
+      [
+       1,
+       2,
+       0,
+       1
+      ]
+     ],
+     "cost": 40721,
+     "gate_events": [],
+     "material_changes": [
+      [
+       0,
+       9,
+       0,
+       2
+      ]
+     ],
+     "status": "COMMIT",
+     "support": [
+      [
+       [
+        0,
+        0,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         1
+        ],
+        [
+         [
+          [
+           0,
+           9
+          ],
+          2
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         2
+        ]
+       ]
+      ],
+      [
+       [
+        0,
+        4,
+        "ZERO0",
+        [
+         1,
+         0,
+         2,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           2
+          ],
+          0
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         2
+        ]
+       ]
+      ],
+      [
+       [
+        1,
+        4,
+        "NEXT0",
+        [
+         1,
+         0,
+         2,
+         0
+        ],
+        [
+         [
+          [
+           1,
+           2
+          ],
+          1
+         ]
+        ]
+       ],
+       [
+        [
+         1,
+         13
+        ],
+        [
+         1,
+         14
+        ],
+        [
+         1,
+         15
+        ]
+       ]
+      ]
+     ],
+     "tick": 5,
+     "word_actor0_addr0": [
+      2,
+      2,
+      0,
+      1
+     ],
+     "word_actor1_addr4": [
+      1,
+      0,
+      2,
+      0
+     ]
+    },
+    {
+     "P0_actor1": 2,
+     "R0_actor0": 2,
+     "blocked_count": 0,
+     "checkpoint_digest": "63bb638d6c794625ecdcc127908d2c089942f066dc7782335f04060b77f93714",
+     "checkpoint_sha256": "5d7371f0249847b5bb6e9d96535786d2597aa58df9eee7a4139caed5d4f2c1b9",
+     "commit": [
+      [
+       1,
+       4,
+       "NEXT0",
+       [
+        1,
+        0,
+        2,
+        0
+       ],
+       [
+        [
+         [
+          1,
+          2
+         ],
+         2
+        ]
+       ]
+      ],
+      [
+       2,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          12
+         ],
+         1
+        ]
+       ]
+      ]
+     ],
+     "control_changes": [
+      [
+       1,
+       2,
+       1,
+       2
+      ]
+     ],
+     "cost": 40712,
+     "gate_events": [],
+     "material_changes": [],
+     "status": "COMMIT",
+     "support": [
+      [
+       [
+        1,
+        4,
+        "NEXT0",
+        [
+         1,
+         0,
+         2,
+         0
+        ],
+        [
+         [
+          [
+           1,
+           2
+          ],
+          2
+         ]
+        ]
+       ],
+       [
+        [
+         1,
+         2
+        ]
+       ]
+      ],
+      [
+       [
+        1,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           10
+          ],
+          0
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ],
+        [
+         1,
+         2
+        ]
+       ]
+      ],
+      [
+       [
+        2,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           12
+          ],
+          1
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ]
+     ],
+     "tick": 6,
+     "word_actor0_addr0": [
+      2,
+      2,
+      0,
+      1
+     ],
+     "word_actor1_addr4": [
+      1,
+      0,
+      2,
+      0
+     ]
+    },
+    {
+     "P0_actor1": 3,
+     "R0_actor0": 2,
+     "blocked_count": 0,
+     "checkpoint_digest": "fd7d27b9a31419318c563c7d0b6e1488a87dc5d9a8ebbfd8c8ed1f81d8b2b36c",
+     "checkpoint_sha256": "a3c09cd76146740dde43944ea66935b5925869e65e37c3afea2375b4ca97fe3f",
+     "commit": [
+      [
+       1,
+       4,
+       "NEXT0",
+       [
+        1,
+        0,
+        2,
+        0
+       ],
+       [
+        [
+         [
+          1,
+          2
+         ],
+         3
+        ]
+       ]
+      ]
+     ],
+     "control_changes": [
+      [
+       1,
+       2,
+       2,
+       3
+      ]
+     ],
+     "cost": 40712,
+     "gate_events": [],
+     "material_changes": [],
+     "status": "COMMIT",
+     "support": [
+      [
+       [
+        1,
+        4,
+        "NEXT0",
+        [
+         1,
+         0,
+         2,
+         0
+        ],
+        [
+         [
+          [
+           1,
+           2
+          ],
+          3
+         ]
+        ]
+       ],
+       [
+        [
+         1,
+         2
+        ]
+       ]
+      ],
+      [
+       [
+        1,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           11
+          ],
+          0
+         ]
+        ]
+       ],
+       [
+        [
+         1,
+         2
+        ]
+       ]
+      ]
+     ],
+     "tick": 7,
+     "word_actor0_addr0": [
+      2,
+      2,
+      0,
+      1
+     ],
+     "word_actor1_addr4": [
+      1,
+      0,
+      2,
+      0
+     ]
+    },
+    {
+     "P0_actor1": 4,
+     "R0_actor0": 2,
+     "blocked_count": 0,
+     "checkpoint_digest": "7100c1fde889125bfe73a7932b512dd7133b97dbc4165c42c274139d0b7fc2ff",
+     "checkpoint_sha256": "15fff7d4f3ede4ab00e7ae2bc6cd919f7c713b14cd9ff689a462fefcdc3ecf0a",
+     "commit": [
+      [
+       1,
+       4,
+       "NEXT0",
+       [
+        1,
+        0,
+        2,
+        0
+       ],
+       [
+        [
+         [
+          1,
+          2
+         ],
+         4
+        ]
+       ]
+      ]
+     ],
+     "control_changes": [
+      [
+       1,
+       2,
+       3,
+       4
+      ]
+     ],
+     "cost": 40712,
+     "gate_events": [],
+     "material_changes": [],
+     "status": "COMMIT",
+     "support": [
+      [
+       [
+        1,
+        4,
+        "NEXT0",
+        [
+         1,
+         0,
+         2,
+         0
+        ],
+        [
+         [
+          [
+           1,
+           2
+          ],
+          4
+         ]
+        ]
+       ],
+       [
+        [
+         1,
+         2
+        ]
+       ]
+      ],
+      [
+       [
+        1,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           12
+          ],
+          0
+         ]
+        ]
+       ],
+       [
+        [
+         1,
+         2
+        ]
+       ]
+      ]
+     ],
+     "tick": 8,
+     "word_actor0_addr0": [
+      2,
+      2,
+      0,
+      1
+     ],
+     "word_actor1_addr4": [
+      1,
+      0,
+      2,
+      0
+     ]
+    },
+    {
+     "P0_actor1": 5,
+     "R0_actor0": 2,
+     "blocked_count": 0,
+     "checkpoint_digest": "219eae97a585eec2356213058be286102dc1a79769afa3e579dbb72c2e0f0e49",
+     "checkpoint_sha256": "e6afa05cad703cc88ebedc5432a8905c1f07cea1819f0f757ab9d97bf8978127",
+     "commit": [
+      [
+       1,
+       4,
+       "NEXT0",
+       [
+        1,
+        0,
+        2,
+        0
+       ],
+       [
+        [
+         [
+          1,
+          2
+         ],
+         5
+        ]
+       ]
+      ]
+     ],
+     "control_changes": [
+      [
+       1,
+       2,
+       4,
+       5
+      ]
+     ],
+     "cost": 40712,
+     "gate_events": [],
+     "material_changes": [],
+     "status": "COMMIT",
+     "support": [
+      [
+       [
+        1,
+        4,
+        "NEXT0",
+        [
+         1,
+         0,
+         2,
+         0
+        ],
+        [
+         [
+          [
+           1,
+           2
+          ],
+          5
+         ]
+        ]
+       ],
+       [
+        [
+         1,
+         2
+        ]
+       ]
+      ],
+      [
+       [
+        1,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           13
+          ],
+          0
+         ]
+        ]
+       ],
+       [
+        [
+         1,
+         2
+        ]
+       ]
+      ]
+     ],
+     "tick": 9,
+     "word_actor0_addr0": [
+      2,
+      2,
+      0,
+      1
+     ],
+     "word_actor1_addr4": [
+      1,
+      0,
+      2,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "materials": [
+    [
+     0,
+     9
+    ]
+   ],
+   "name": "cutBoth",
+   "records": [
+    {
+     "P0_actor1": 0,
+     "R0_actor0": 2,
+     "blocked_count": 0,
+     "checkpoint_digest": "af672e18e8d2dfc724278b84f90d0c58b0e07381a8795f2cb0dcbf91d0134457",
+     "checkpoint_sha256": "ceb47dd0b7a2b3a7233f7df22a1ce54385b1f6b6a01775811587b077d2c6f84d",
+     "commit": [
+      [
+       0,
+       0,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        1
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         2
+        ]
+       ]
+      ],
+      [
+       0,
+       4,
+       "ZERO0",
+       [
+        1,
+        0,
+        2,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          2
+         ],
+         0
+        ]
+       ]
+      ]
+     ],
+     "control_changes": [],
+     "cost": 40721,
+     "gate_events": [],
+     "material_changes": [
+      [
+       0,
+       9,
+       0,
+       2
+      ]
+     ],
+     "status": "COMMIT",
+     "support": [
+      [
+       [
+        0,
+        0,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         1
+        ],
+        [
+         [
+          [
+           0,
+           9
+          ],
+          2
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         2
+        ]
+       ]
+      ],
+      [
+       [
+        0,
+        4,
+        "ZERO0",
+        [
+         1,
+         0,
+         2,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           2
+          ],
+          0
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         2
+        ]
+       ]
+      ],
+      [
+       [
+        1,
+        4,
+        "NEXT0",
+        [
+         1,
+         0,
+         2,
+         0
+        ],
+        [
+         [
+          [
+           1,
+           2
+          ],
+          1
+         ]
+        ]
+       ],
+       [
+        [
+         1,
+         13
+        ],
+        [
+         1,
+         14
+        ],
+        [
+         1,
+         15
+        ]
+       ]
+      ]
+     ],
+     "tick": 5,
+     "word_actor0_addr0": [
+      2,
+      2,
+      0,
+      1
+     ],
+     "word_actor1_addr4": [
+      1,
+      0,
+      2,
+      0
+     ]
+    },
+    {
+     "P0_actor1": 0,
+     "R0_actor0": 2,
+     "blocked_count": 0,
+     "checkpoint_digest": "7bf3f96afacdfec1ccbe658a2b77833dbe78e80cf2558203b9e1aa4c5e83138a",
+     "checkpoint_sha256": "713c7b0b79f3a9d880b422399f0236dddbea6c72bd5d4be14bc11ad0c04dca08",
+     "commit": [
+      [
+       2,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          12
+         ],
+         1
+        ]
+       ]
+      ]
+     ],
+     "control_changes": [],
+     "cost": 40712,
+     "gate_events": [],
+     "material_changes": [],
+     "status": "COMMIT",
+     "support": [
+      [
+       [
+        1,
+        4,
+        "NEXT0",
+        [
+         1,
+         0,
+         2,
+         0
+        ],
+        [
+         [
+          [
+           1,
+           2
+          ],
+          1
+         ]
+        ]
+       ],
+       [
+        [
+         1,
+         13
+        ],
+        [
+         1,
+         14
+        ],
+        [
+         1,
+         15
+        ]
+       ]
+      ],
+      [
+       [
+        1,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           9
+          ],
+          0
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ],
+      [
+       [
+        2,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           12
+          ],
+          1
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ]
+     ],
+     "tick": 6,
+     "word_actor0_addr0": [
+      2,
+      2,
+      0,
+      1
+     ],
+     "word_actor1_addr4": [
+      1,
+      0,
+      2,
+      0
+     ]
+    },
+    {
+     "P0_actor1": 0,
+     "R0_actor0": 2,
+     "blocked_count": 0,
+     "checkpoint_digest": "7233e1aec7174082f548b7d6d03d5e757f057f3152aca4704408c7008e9e684e",
+     "checkpoint_sha256": "40ea9ffae17b4a98eb442476e3a692c6283682ce8bd4b269b306cd9a962f900d",
+     "commit": [],
+     "control_changes": [],
+     "cost": 40712,
+     "gate_events": [],
+     "material_changes": [],
+     "status": "COMMIT",
+     "support": [
+      [
+       [
+        1,
+        4,
+        "NEXT0",
+        [
+         1,
+         0,
+         2,
+         0
+        ],
+        [
+         [
+          [
+           1,
+           2
+          ],
+          1
+         ]
+        ]
+       ],
+       [
+        [
+         1,
+         13
+        ],
+        [
+         1,
+         14
+        ],
+        [
+         1,
+         15
+        ]
+       ]
+      ]
+     ],
+     "tick": 7,
+     "word_actor0_addr0": [
+      2,
+      2,
+      0,
+      1
+     ],
+     "word_actor1_addr4": [
+      1,
+      0,
+      2,
+      0
+     ]
+    },
+    {
+     "P0_actor1": 0,
+     "R0_actor0": 2,
+     "blocked_count": 0,
+     "checkpoint_digest": "6c7ad7034cf2811a6cfd7ec541e1f8d51e0249e804ed44136af3877385867857",
+     "checkpoint_sha256": "f7cd5eeccebd8997b468f8aa020ac0f2f604eb7a3e9b8198e89f41354b486509",
+     "commit": [],
+     "control_changes": [],
+     "cost": 40712,
+     "gate_events": [],
+     "material_changes": [],
+     "status": "COMMIT",
+     "support": [
+      [
+       [
+        1,
+        4,
+        "NEXT0",
+        [
+         1,
+         0,
+         2,
+         0
+        ],
+        [
+         [
+          [
+           1,
+           2
+          ],
+          1
+         ]
+        ]
+       ],
+       [
+        [
+         1,
+         13
+        ],
+        [
+         1,
+         14
+        ],
+        [
+         1,
+         15
+        ]
+       ]
+      ]
+     ],
+     "tick": 8,
+     "word_actor0_addr0": [
+      2,
+      2,
+      0,
+      1
+     ],
+     "word_actor1_addr4": [
+      1,
+      0,
+      2,
+      0
+     ]
+    },
+    {
+     "P0_actor1": 0,
+     "R0_actor0": 2,
+     "blocked_count": 0,
+     "checkpoint_digest": "be1f12863151f4cb8736c4eeeec7e783c4c77ebbed26ff0a8f3b50c2d6d08160",
+     "checkpoint_sha256": "f685796e7900b6fd0c01c5efe7f2c4a111d34b82ed59d2fc3bb55c4e012cacf1",
+     "commit": [],
+     "control_changes": [],
+     "cost": 40712,
+     "gate_events": [],
+     "material_changes": [],
+     "status": "COMMIT",
+     "support": [
+      [
+       [
+        1,
+        4,
+        "NEXT0",
+        [
+         1,
+         0,
+         2,
+         0
+        ],
+        [
+         [
+          [
+           1,
+           2
+          ],
+          1
+         ]
+        ]
+       ],
+       [
+        [
+         1,
+         13
+        ],
+        [
+         1,
+         14
+        ],
+        [
+         1,
+         15
+        ]
+       ]
+      ]
+     ],
+     "tick": 9,
+     "word_actor0_addr0": [
+      2,
+      2,
+      0,
+      1
+     ],
+     "word_actor1_addr4": [
+      1,
+      0,
+      2,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "materials": [
+    [
+     0,
+     9
+    ]
+   ],
+   "name": "seed_neutral",
+   "records": [
+    {
+     "P0_actor1": 0,
+     "R0_actor0": 2,
+     "blocked_count": 0,
+     "checkpoint_digest": "d0a7f708526be7b86d2984ca11284c9cc3304026e1ef069028ae465b271765f1",
+     "checkpoint_sha256": "2e3f941a157f2c47a8e519df8541eeb12ea12fe1cde5867af5811d15995893b2",
+     "commit": [
+      [
+       0,
+       0,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        1
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         2
+        ]
+       ]
+      ],
+      [
+       0,
+       4,
+       "ZERO0",
+       [
+        1,
+        0,
+        2,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          2
+         ],
+         0
+        ]
+       ]
+      ]
+     ],
+     "control_changes": [],
+     "cost": 40721,
+     "gate_events": [],
+     "material_changes": [
+      [
+       0,
+       9,
+       0,
+       2
+      ]
+     ],
+     "status": "COMMIT",
+     "support": [
+      [
+       [
+        0,
+        0,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         1
+        ],
+        [
+         [
+          [
+           0,
+           9
+          ],
+          2
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         2
+        ]
+       ]
+      ],
+      [
+       [
+        0,
+        4,
+        "ZERO0",
+        [
+         1,
+         0,
+         2,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           2
+          ],
+          0
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         2
+        ]
+       ]
+      ]
+     ],
+     "tick": 5,
+     "word_actor0_addr0": [
+      2,
+      2,
+      0,
+      1
+     ],
+     "word_actor1_addr4": [
+      1,
+      0,
+      2,
+      0
+     ]
+    },
+    {
+     "P0_actor1": 0,
+     "R0_actor0": 2,
+     "blocked_count": 0,
+     "checkpoint_digest": "b8275cbc010055610aa035ad1dcb9ec6bae1739f294e184907cef0b478e72d6b",
+     "checkpoint_sha256": "752b35c544d80fc743d20a8c79278fd764dd4a32a1a63345b09de0994aa7fcfd",
+     "commit": [
+      [
+       1,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         0
+        ]
+       ]
+      ],
+      [
+       2,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          12
+         ],
+         1
+        ]
+       ]
+      ]
+     ],
+     "control_changes": [],
+     "cost": 40712,
+     "gate_events": [],
+     "material_changes": [
+      [
+       0,
+       9,
+       2,
+       0
+      ]
+     ],
+     "status": "COMMIT",
+     "support": [
+      [
+       [
+        1,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           9
+          ],
+          0
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ],
+      [
+       [
+        2,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           12
+          ],
+          1
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ]
+     ],
+     "tick": 6,
+     "word_actor0_addr0": [
+      0,
+      2,
+      0,
+      1
+     ],
+     "word_actor1_addr4": [
+      1,
+      0,
+      2,
+      0
+     ]
+    },
+    {
+     "P0_actor1": 0,
+     "R0_actor0": 2,
+     "blocked_count": 0,
+     "checkpoint_digest": "63b73755de3486fef947b66c0e840c21e1272b6f237a8bd9ed40a8146de4e436",
+     "checkpoint_sha256": "e2cc84676a6ecd61ca6abe0032c8308383cb5cf0048f9c03f18866a51a57922d",
+     "commit": [
+      [
+       0,
+       0,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        1
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         2
+        ]
+       ]
+      ],
+      [
+       1,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         0
+        ]
+       ]
+      ],
+      [
+       2,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          12
+         ],
+         1
+        ]
+       ]
+      ]
+     ],
+     "control_changes": [],
+     "cost": 40729,
+     "gate_events": [],
+     "material_changes": [
+      [
+       0,
+       9,
+       0,
+       2
+      ]
+     ],
+     "status": "COMMIT",
+     "support": [
+      [
+       [
+        0,
+        0,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         1
+        ],
+        [
+         [
+          [
+           0,
+           9
+          ],
+          2
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ],
+      [
+       [
+        1,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           9
+          ],
+          0
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ],
+      [
+       [
+        2,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           12
+          ],
+          1
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ]
+     ],
+     "tick": 7,
+     "word_actor0_addr0": [
+      2,
+      2,
+      0,
+      1
+     ],
+     "word_actor1_addr4": [
+      1,
+      0,
+      2,
+      0
+     ]
+    },
+    {
+     "P0_actor1": 0,
+     "R0_actor0": 2,
+     "blocked_count": 0,
+     "checkpoint_digest": "7c6a657ab502ec58cc2724faeb50cd1310c9e902835003f8b60c4f041a8f8bc5",
+     "checkpoint_sha256": "7707a78897da5401046c6fdd618202a6370d8ae41fbe77e8f32748475db8e1bc",
+     "commit": [
+      [
+       1,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         0
+        ]
+       ]
+      ],
+      [
+       2,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          12
+         ],
+         1
+        ]
+       ]
+      ]
+     ],
+     "control_changes": [],
+     "cost": 40712,
+     "gate_events": [],
+     "material_changes": [
+      [
+       0,
+       9,
+       2,
+       0
+      ]
+     ],
+     "status": "COMMIT",
+     "support": [
+      [
+       [
+        1,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           9
+          ],
+          0
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ],
+      [
+       [
+        2,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           12
+          ],
+          1
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ]
+     ],
+     "tick": 8,
+     "word_actor0_addr0": [
+      0,
+      2,
+      0,
+      1
+     ],
+     "word_actor1_addr4": [
+      1,
+      0,
+      2,
+      0
+     ]
+    },
+    {
+     "P0_actor1": 0,
+     "R0_actor0": 2,
+     "blocked_count": 0,
+     "checkpoint_digest": "52c1e138c2bd61daa1ae074542101dbbce144811fb979bdbb52e236e486147b6",
+     "checkpoint_sha256": "d1c74fe397cd6f5272f84dc06afd7a7a43aa87dc5f6139151e8fcfb63bc26440",
+     "commit": [
+      [
+       0,
+       0,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        1
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         2
+        ]
+       ]
+      ],
+      [
+       1,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         0
+        ]
+       ]
+      ],
+      [
+       2,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          12
+         ],
+         1
+        ]
+       ]
+      ]
+     ],
+     "control_changes": [],
+     "cost": 40729,
+     "gate_events": [],
+     "material_changes": [
+      [
+       0,
+       9,
+       0,
+       2
+      ]
+     ],
+     "status": "COMMIT",
+     "support": [
+      [
+       [
+        0,
+        0,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         1
+        ],
+        [
+         [
+          [
+           0,
+           9
+          ],
+          2
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ],
+      [
+       [
+        1,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           9
+          ],
+          0
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ],
+      [
+       [
+        2,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           12
+          ],
+          1
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ]
+     ],
+     "tick": 9,
+     "word_actor0_addr0": [
+      2,
+      2,
+      0,
+      1
+     ],
+     "word_actor1_addr4": [
+      1,
+      0,
+      2,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "materials": [
+    [
+     0,
+     9
+    ],
+    [
+     0,
+     10
+    ],
+    [
+     0,
+     12
+    ],
+    [
+     0,
+     13
+    ]
+   ],
+   "name": "cutLOAD",
+   "records": [
+    {
+     "P0_actor1": 1,
+     "R0_actor0": 2,
+     "blocked_count": 0,
+     "checkpoint_digest": "6956cd4ec60bb61eef0d0088a2c8c970600fe4a258e9c2069358d0c803115ba0",
+     "checkpoint_sha256": "fb551e3aff43526b0da4070230cf91e9c36eb66f5dc537d8e7d8e15a9db8b0c3",
+     "commit": [
+      [
+       0,
+       0,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        1
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         2
+        ]
+       ]
+      ],
+      [
+       0,
+       4,
+       "ZERO0",
+       [
+        1,
+        0,
+        2,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          2
+         ],
+         0
+        ]
+       ]
+      ],
+      [
+       1,
+       4,
+       "NEXT0",
+       [
+        1,
+        0,
+        2,
+        0
+       ],
+       [
+        [
+         [
+          1,
+          2
+         ],
+         1
+        ]
+       ]
+      ]
+     ],
+     "control_changes": [
+      [
+       1,
+       2,
+       0,
+       1
+      ]
+     ],
+     "cost": 40721,
+     "gate_events": [],
+     "material_changes": [
+      [
+       0,
+       9,
+       0,
+       2
+      ]
+     ],
+     "status": "COMMIT",
+     "support": [
+      [
+       [
+        0,
+        0,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         1
+        ],
+        [
+         [
+          [
+           0,
+           9
+          ],
+          2
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         2
+        ]
+       ]
+      ],
+      [
+       [
+        0,
+        4,
+        "ZERO0",
+        [
+         1,
+         0,
+         2,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           2
+          ],
+          0
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         2
+        ]
+       ]
+      ],
+      [
+       [
+        1,
+        4,
+        "NEXT0",
+        [
+         1,
+         0,
+         2,
+         0
+        ],
+        [
+         [
+          [
+           1,
+           2
+          ],
+          1
+         ]
+        ]
+       ],
+       [
+        [
+         1,
+         13
+        ],
+        [
+         1,
+         14
+        ],
+        [
+         1,
+         15
+        ]
+       ]
+      ]
+     ],
+     "tick": 5,
+     "word_actor0_addr0": [
+      2,
+      2,
+      0,
+      1
+     ],
+     "word_actor1_addr4": [
+      1,
+      0,
+      2,
+      0
+     ]
+    },
+    {
+     "P0_actor1": 2,
+     "R0_actor0": 2,
+     "blocked_count": 0,
+     "checkpoint_digest": "e491bb67cbf4991049110931b507de0e75d5b20f5e2b2ad481b67b8cd7653e99",
+     "checkpoint_sha256": "b6af87ca6b1b518af483c243eca1fae0054c5b6b67111e327daeab02b0ae1e0b",
+     "commit": [
+      [
+       1,
+       4,
+       "NEXT0",
+       [
+        1,
+        0,
+        2,
+        0
+       ],
+       [
+        [
+         [
+          1,
+          2
+         ],
+         2
+        ]
+       ]
+      ],
+      [
+       1,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          10
+         ],
+         0
+        ]
+       ]
+      ],
+      [
+       2,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          12
+         ],
+         1
+        ]
+       ]
+      ]
+     ],
+     "control_changes": [
+      [
+       1,
+       2,
+       1,
+       2
+      ]
+     ],
+     "cost": 40712,
+     "gate_events": [],
+     "material_changes": [
+      [
+       0,
+       10,
+       2,
+       0
+      ]
+     ],
+     "status": "COMMIT",
+     "support": [
+      [
+       [
+        1,
+        4,
+        "NEXT0",
+        [
+         1,
+         0,
+         2,
+         0
+        ],
+        [
+         [
+          [
+           1,
+           2
+          ],
+          2
+         ]
+        ]
+       ],
+       [
+        [
+         1,
+         2
+        ]
+       ]
+      ],
+      [
+       [
+        1,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           10
+          ],
+          0
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ],
+        [
+         1,
+         2
+        ]
+       ]
+      ],
+      [
+       [
+        2,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           12
+          ],
+          1
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         9
+        ]
+       ]
+      ]
+     ],
+     "tick": 6,
+     "word_actor0_addr0": [
+      2,
+      0,
+      0,
+      1
+     ],
+     "word_actor1_addr4": [
+      1,
+      0,
+      2,
+      0
+     ]
+    },
+    {
+     "P0_actor1": 3,
+     "R0_actor0": 2,
+     "blocked_count": 0,
+     "checkpoint_digest": "b7ab7a65e2083a770d8380fda36031e5d13e58085a382f0be16420e1865d6a42",
+     "checkpoint_sha256": "4146a12f5eaf96934dad49b418f2a433c433dfab7eab69cbb9ec77eb52513f53",
+     "commit": [
+      [
+       1,
+       4,
+       "NEXT0",
+       [
+        1,
+        0,
+        2,
+        0
+       ],
+       [
+        [
+         [
+          1,
+          2
+         ],
+         3
+        ]
+       ]
+      ],
+      [
+       1,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          11
+         ],
+         0
+        ]
+       ]
+      ],
+      [
+       2,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          12
+         ],
+         1
+        ]
+       ]
+      ]
+     ],
+     "control_changes": [
+      [
+       1,
+       2,
+       2,
+       3
+      ]
+     ],
+     "cost": 40720,
+     "gate_events": [],
+     "material_changes": [],
+     "status": "COMMIT",
+     "support": [
+      [
+       [
+        0,
+        0,
+        "LOAD",
+        [
+         2,
+         0,
+         0,
+         1
+        ],
+        [
+         [
+          [
+           0,
+           4
+          ],
+          0
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         10
+        ]
+       ]
+      ],
+      [
+       [
+        1,
+        4,
+        "NEXT0",
+        [
+         1,
+         0,
+         2,
+         0
+        ],
+        [
+         [
+          [
+           1,
+           2
+          ],
+          3
+         ]
+        ]
+       ],
+       [
+        [
+         1,
+         2
+        ]
+       ]
+      ],
+      [
+       [
+        1,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           11
+          ],
+          0
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         10
+        ],
+        [
+         1,
+         2
+        ]
+       ]
+      ],
+      [
+       [
+        2,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           12
+          ],
+          1
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         10
+        ]
+       ]
+      ]
+     ],
+     "tick": 7,
+     "word_actor0_addr0": [
+      2,
+      0,
+      0,
+      1
+     ],
+     "word_actor1_addr4": [
+      1,
+      0,
+      2,
+      0
+     ]
+    },
+    {
+     "P0_actor1": 4,
+     "R0_actor0": 2,
+     "blocked_count": 0,
+     "checkpoint_digest": "5bb1017e8500ae374f23174ab0e6c35c15a7bca422fddc1b3552a6380177db58",
+     "checkpoint_sha256": "712bec2039280602771432213a2044d14f73c26819a6ea15f098bdefac35e843",
+     "commit": [
+      [
+       1,
+       4,
+       "NEXT0",
+       [
+        1,
+        0,
+        2,
+        0
+       ],
+       [
+        [
+         [
+          1,
+          2
+         ],
+         4
+        ]
+       ]
+      ],
+      [
+       1,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          12
+         ],
+         0
+        ]
+       ]
+      ]
+     ],
+     "control_changes": [
+      [
+       1,
+       2,
+       3,
+       4
+      ]
+     ],
+     "cost": 40720,
+     "gate_events": [],
+     "material_changes": [
+      [
+       0,
+       12,
+       1,
+       0
+      ]
+     ],
+     "status": "COMMIT",
+     "support": [
+      [
+       [
+        1,
+        4,
+        "NEXT0",
+        [
+         1,
+         0,
+         2,
+         0
+        ],
+        [
+         [
+          [
+           1,
+           2
+          ],
+          4
+         ]
+        ]
+       ],
+       [
+        [
+         1,
+         2
+        ]
+       ]
+      ],
+      [
+       [
+        1,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           12
+          ],
+          0
+         ]
+        ]
+       ],
+       [
+        [
+         1,
+         2
+        ]
+       ]
+      ]
+     ],
+     "tick": 8,
+     "word_actor0_addr0": [
+      2,
+      0,
+      0,
+      0
+     ],
+     "word_actor1_addr4": [
+      1,
+      0,
+      2,
+      0
+     ]
+    },
+    {
+     "P0_actor1": 5,
+     "R0_actor0": 2,
+     "blocked_count": 0,
+     "checkpoint_digest": "ac62a1f8ee032da2deac0928053bec4dda7979dfef825a2c840b97b03ca51f2a",
+     "checkpoint_sha256": "222073d208d7a12e31f9a45fb90058f3404f60ff3ec1c8192e98f2ed89d0207c",
+     "commit": [
+      [
+       1,
+       4,
+       "NEXT0",
+       [
+        1,
+        0,
+        2,
+        0
+       ],
+       [
+        [
+         [
+          1,
+          2
+         ],
+         5
+        ]
+       ]
+      ],
+      [
+       1,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          13
+         ],
+         0
+        ]
+       ]
+      ],
+      [
+       2,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          12
+         ],
+         1
+        ]
+       ]
+      ]
+     ],
+     "control_changes": [
+      [
+       1,
+       2,
+       4,
+       5
+      ]
+     ],
+     "cost": 40720,
+     "gate_events": [],
+     "material_changes": [
+      [
+       0,
+       12,
+       0,
+       1
+      ],
+      [
+       0,
+       13,
+       1,
+       0
+      ]
+     ],
+     "status": "COMMIT",
+     "support": [
+      [
+       [
+        0,
+        0,
+        "LOAD",
+        [
+         2,
+         0,
+         0,
+         0
+        ],
+        [
+         [
+          [
+           0,
+           4
+          ],
+          2
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         12
+        ]
+       ]
+      ],
+      [
+       [
+        1,
+        4,
+        "NEXT0",
+        [
+         1,
+         0,
+         2,
+         0
+        ],
+        [
+         [
+          [
+           1,
+           2
+          ],
+          5
+         ]
+        ]
+       ],
+       [
+        [
+         1,
+         2
+        ]
+       ]
+      ],
+      [
+       [
+        1,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           13
+          ],
+          0
+         ]
+        ]
+       ],
+       [
+        [
+         1,
+         2
+        ]
+       ]
+      ],
+      [
+       [
+        2,
+        48,
+        "WRITE",
+        [
+         0,
+         2,
+         0,
+         2
+        ],
+        [
+         [
+          [
+           0,
+           12
+          ],
+          1
+         ]
+        ]
+       ],
+       [
+        [
+         0,
+         12
+        ]
+       ]
+      ]
+     ],
+     "tick": 9,
+     "word_actor0_addr0": [
+      2,
+      0,
+      0,
+      1
+     ],
+     "word_actor1_addr4": [
+      1,
+      0,
+      2,
+      0
+     ]
+    }
+   ]
+  }
+ ],
+ "raw_checkpoint_restores": 11,
+ "scope": "Five-stage analytic trajectories and local pairwise cuts only at archived indices 5..9, no new native execution or admission; externally constructed seed and exact source word not natural origin; partial patch/seed equalization/LOAD cut are explicit mathematical counterfactuals",
+ "source_boundary3_checkpoint_sha256": "e87edcbde4ff6f81cc8be9cf519a535e9a98d7f7c9488af968d7b2dbfcd5c4df",
+ "source_consumer_edges": [
+  {
+   "actual_value": 0,
+   "consumer": [
+    1,
+    48,
+    "WRITE"
+   ],
+   "consumer_cut_value": 2,
+   "consumer_tick": 6,
+   "coord": [
+    0,
+    10
+   ],
+   "next_cut_commit": [
+    [
+     1,
+     4,
+     "NEXT0",
+     [
+      1,
+      0,
+      2,
+      0
+     ],
+     [
+      [
+       [
+        1,
+        2
+       ],
+       1
+      ]
+     ]
+    ],
+    [
+     1,
+     48,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      2
+     ],
+     [
+      [
+       [
+        0,
+        9
+       ],
+       0
+      ]
+     ]
+    ],
+    [
+     2,
+     48,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      2
+     ],
+     [
+      [
+       [
+        0,
+        12
+       ],
+       1
+      ]
+     ]
+    ]
+   ],
+   "source": [
+    1,
+    4,
+    "NEXT0"
+   ],
+   "source_cut_changed_coords": [
+    [
+     1,
+     2,
+     1,
+     0
+    ]
+   ],
+   "source_cut_next_value": 2,
+   "source_tick": 5
+  },
+  {
+   "actual_value": 0,
+   "consumer": [
+    0,
+    0,
+    "LOAD"
+   ],
+   "consumer_cut_value": 2,
+   "consumer_tick": 7,
+   "coord": [
+    0,
+    4
+   ],
+   "next_cut_commit": [
+    [
+     1,
+     4,
+     "NEXT0",
+     [
+      1,
+      0,
+      2,
+      0
+     ],
+     [
+      [
+       [
+        1,
+        2
+       ],
+       3
+      ]
+     ]
+    ],
+    [
+     1,
+     48,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      2
+     ],
+     [
+      [
+       [
+        0,
+        11
+       ],
+       0
+      ]
+     ]
+    ]
+   ],
+   "source": [
+    1,
+    48,
+    "WRITE"
+   ],
+   "source_cut_changed_coords": [
+    [
+     0,
+     10,
+     0,
+     2
+    ]
+   ],
+   "source_cut_next_value": 2,
+   "source_tick": 6
+  },
+  {
+   "actual_value": 2,
+   "consumer": [
+    0,
+    0,
+    "LOAD"
+   ],
+   "consumer_cut_value": 0,
+   "consumer_tick": 9,
+   "coord": [
+    0,
+    4
+   ],
+   "next_cut_commit": [
+    [
+     1,
+     4,
+     "NEXT0",
+     [
+      1,
+      0,
+      2,
+      0
+     ],
+     [
+      [
+       [
+        1,
+        2
+       ],
+       5
+      ]
+     ]
+    ],
+    [
+     1,
+     48,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      2
+     ],
+     [
+      [
+       [
+        0,
+        13
+       ],
+       0
+      ]
+     ]
+    ]
+   ],
+   "source": [
+    1,
+    48,
+    "WRITE"
+   ],
+   "source_cut_changed_coords": [
+    [
+     0,
+     12,
+     0,
+     1
+    ]
+   ],
+   "source_cut_next_value": 0,
+   "source_tick": 8
+  }
+ ],
+ "supplier_seed_then_self_support": [
+  {
+   "support": [
+    [
+     1,
+     13
+    ],
+    [
+     1,
+     14
+    ],
+    [
+     1,
+     15
+    ]
+   ],
+   "tick": 5
+  },
+  {
+   "support": [
+    [
+     1,
+     2
+    ]
+   ],
+   "tick": 6
+  },
+  {
+   "support": [
+    [
+     1,
+     2
+    ]
+   ],
+   "tick": 7
+  },
+  {
+   "support": [
+    [
+     1,
+     2
+    ]
+   ],
+   "tick": 8
+  },
+  {
+   "support": [
+    [
+     1,
+     2
+    ]
+   ],
+   "tick": 9
+  }
+ ],
+ "verified_locked_sources": 18,
+ "verified_manifest": 44,
+ "verified_raw_files": 45
+}

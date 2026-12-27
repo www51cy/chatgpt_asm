@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Zero-native refusal/trust/resource/claim preflight for long runner v4.
+"""Zero-native refusal/trust/resource/claim preflight for long runner v5.
 Never calls a native machine entry; temporary fake-step tests are host-only."""
 from pathlib import Path
 import hashlib, json, os, subprocess, sys, tempfile, types
@@ -35,7 +35,7 @@ with tempfile.TemporaryDirectory(prefix='uh2_runner_preflight_') as td:
         ar = t / (label + '_archive'); rr = t / (label + '_remote'); cl = t / (label + '_cl.json'); cr = t / (label + '_cr.json'); out = t / (label + '_out.json'); rp = t / (label + '_remote_root'); rp.mkdir()
         args = base_args + ['--d-admission-file', str(dpath), '--user-authorization-file', str(upath),
                             '--user-authorization-commit', ucommit,
-                            '--archive-root', str(ar), '--remote-archive-root', str(rr / 'archive'),
+                            '--d-admission-commit', '3'*40, '--archive-root', str(ar), '--remote-archive-root', str(rr / 'archive'),
                             '--claim-file', str(cl), '--remote-claim-file', str(cr),
                             '--result-file', str(out), '--host-identity', host]
         r = run(args); assert r.returncode != 0, (label, r.stdout)
@@ -66,7 +66,7 @@ with tempfile.TemporaryDirectory(prefix='uh2_runner_preflight_') as td:
     try:
         tmpD.write_bytes(canon(d)+b'\n')
         r = run(['--validate-authority-only', '--d-admission-file', str(tmpD),
-                 '--user-authorization-file', str(t / 'selfU.json'), '--user-authorization-commit', '2'*40,
+                 '--user-authorization-file', str(t / 'selfU.json'), '--user-authorization-commit', '2'*40, '--d-admission-commit', '3'*40,
                  '--host-identity', host])
         assert r.returncode != 0
         negatives.append(dict(test='fake_commit_under_repo_refused', exit=r.returncode))
@@ -100,7 +100,7 @@ with tempfile.TemporaryDirectory(prefix='uh2_runner_preflight_') as td:
         def fake_args(tag):
             ar=t/(tag+'_archive'); rr=t/(tag+'_remote_root'); rr.mkdir(exist_ok=True)
             a=types.SimpleNamespace(d_admission_file=str(t/'selfD.json'), user_authorization_file=str(t/'selfU.json'),
-                user_authorization_commit='2'*40, archive_root=str(ar), remote_archive_root=str(rr/'archive'),
+                user_authorization_commit='2'*40, d_admission_commit='3'*40, archive_root=str(ar), remote_archive_root=str(rr/'archive'),
                 claim_file=str(t/(tag+'_cl.json')), remote_claim_file=str(t/(tag+'_cr.json')),
                 result_file=str(t/(tag+'_out.json')), host_identity=host)
             return a
@@ -141,6 +141,29 @@ with tempfile.TemporaryDirectory(prefix='uh2_runner_preflight_') as td:
             assert fres['claim_global_sha256'] and fres['claim_local_sha256'] and fres['claim_remote_sha256'] is None
             assert Path(a3.claim_file).exists() and runner.GLOBAL_CLAIM_PATH.exists()
             negatives.append(dict(test='D3_remote_claim_failure_receipt', exit=ex.code))
+        # D3b: primary result receipt creation fails; fallback receipt must persist (no swallowed state).
+        a6 = fake_args('resultwritefail'); runner.GLOBAL_CLAIM_PATH = t/'fake_global_claim6.json'
+        dd6 = dict(d2); dd6['paths'] = {k: str(Path(getattr(a6, k)).resolve()) for k in ('archive_root','remote_archive_root','claim_file','remote_claim_file','result_file')}; dd6['paths']['global_claim_file']=str(runner.GLOBAL_CLAIM_PATH.resolve())
+        runner.validate_authority=lambda *args: (dd6,u,sha(canon(dd6)+b'\n'),sha(canon(u)+b'\n'),runner_sha)
+        orig_cc = runner.create_claim
+        def cc_fail_result(path, data):
+            if str(path) == a6.result_file: raise OSError('injected primary result write failure')
+            return orig_cc(path, data)
+        runner.create_claim = cc_fail_result
+        try:
+            def fake_step6(w): raise RuntimeError('FAKE_STEP_RESULT_WRITE_FAIL')
+            try:
+                runner.run_authorized(a6, step_fn=fake_step6); raise AssertionError('D3b did not stop')
+            except SystemExit as ex:
+                assert ex.code==2
+                fb = Path(a6.result_file + '.FAILURE_FALLBACK.json')
+                assert fb.exists(), 'fallback failure receipt missing'
+                fres6 = json.loads(fb.read_bytes())
+                assert fres6['state']=='FAILED' and fres6['error']=='FAKE_STEP_RESULT_WRITE_FAIL'
+                assert fres6['receipt_write_errors'][0]['error']=='OSError'
+                negatives.append(dict(test='D3_result_receipt_fallback', exit=ex.code))
+        finally:
+            runner.create_claim = orig_cc
         # Fake first-step failure after authorized claims (D1 mechanics only; no native).
         a5 = fake_args('fakestep');
         dd5 = dict(d2); dd5['paths'] = {k: str(Path(getattr(a5, k)).resolve()) for k in ('archive_root','remote_archive_root','claim_file','remote_claim_file','result_file')}; runner.GLOBAL_CLAIM_PATH = t/'fake_global_claim5.json'; dd5['paths']['global_claim_file']=str(runner.GLOBAL_CLAIM_PATH.resolve())
@@ -163,11 +186,11 @@ with tempfile.TemporaryDirectory(prefix='uh2_runner_preflight_') as td:
             runner.shutil.disk_usage = orig_disk
     finally:
         runner.validate_authority = orig_validate; runner.GLOBAL_CLAIM_PATH = orig_global
-result = dict(schema='uh2-origin200-long-runner-v4-preflight/v1',
+result = dict(schema='uh2-origin200-long-runner-v5-preflight/v1',
               scope='zero-native runner trust/refusal/path/resource/claim-failure preflight; no native execute; fake-step harness in temp only',
               runner_sha256=runner_sha, static_preflight=info, negative_count=len(negatives), negatives=negatives,
               fake_failure_path=fake_failure, native_calls=0,
               limits=dict(no_real_authority_acceptance=True, no_repo_claim=True, no_native_admission=True,
                           no_full_long_run=True, fake_mechanism_test_only=True))
-(HERE / 'uh2_origin200_long_runner_v4_preflight_result.json').write_bytes(canon(result) + b'\n')
+(HERE / 'uh2_origin200_long_runner_v5_preflight_result.json').write_bytes(canon(result) + b'\n')
 print('runner', runner_sha, 'negatives', len(negatives), 'preflight_ok')

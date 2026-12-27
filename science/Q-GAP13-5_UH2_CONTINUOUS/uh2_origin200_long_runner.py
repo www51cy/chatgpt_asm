@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """D/user-gated UH2 original-root long runner (max 68488 native transitions).
 
-v4 addresses D audit blockers D1-D4: trusted git-anchored D/user admission and
-actual host identity, immutable run-ID and bound paths, fixed global one-shot
-claim, failure receipt on local/remote claim failures, total-resource admission
-and mirrored-byte accounting, and chunked emergency quarantine.
-No authority files present => no claim and no machine call.
+v5 partial remediation after D v4 static audit: separates D admission content
+from carrier commit (d_admission_commit) and binds D audit-report blob at prior
+d_audit_commit; fixed global claim under host /var/tmp; failure receipts use
+sibling and host fallbacks when primary create fails; quarantine/mirror logical
+and allocated bytes included in storage accounting. Still no cross-host claim,
+no authenticated publisher identity, no remote-loss failover, and no real
+authority acceptance => BLOCKED_NOT_ADMITTED; no native call.
 """
 if not __debug__:
     raise RuntimeError('assertions required')
@@ -17,7 +19,7 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE))
 SRC = ROOT / 'bases/U1-R/src'
 ROOT_GZ = ROOT / 'artifacts/U1_R_UNIFIED/unified_history_v2/uh2_origin200_root.json.gz'
-GLOBAL_CLAIM_PATH = ROOT / 'artifacts/U1_R_UNIFIED/unified_history_v2/UH2_ORIGIN200_GLOBAL_ONE_SHOT_CLAIM.json'
+GLOBAL_CLAIM_PATH = Path('/var/tmp/uh2_origin200_global_one_shot_claim.json')
 ROOT_SHA = 'e941beb38a11d2e982d01ee6ea7f766b7c52b25b011717a77772fbbd7309c75e'
 ROOT_GZ_SHA = 'fecfe43a156bd41a37630eea64c791fb15fcaf2c9a334ff90fb0e7f60a179a5f'
 RUNNER_SCHEMA = 'u1r-uh2-origin200-long-runner-v1'
@@ -123,7 +125,7 @@ def check_bound_paths(d, args):
         raise ValueError('bound paths must all be distinct')
     return paths
 
-def validate_authority(d_path, u_path, host_identity, user_authorization_commit):
+def validate_authority(d_path, u_path, host_identity, user_authorization_commit, d_admission_commit):
     check_static()
     dp = Path(d_path); up = Path(u_path)
     if not dp.is_file() or not up.is_file(): refusal('D and user files required')
@@ -141,11 +143,21 @@ def validate_authority(d_path, u_path, host_identity, user_authorization_commit)
     if d.get('root_sha256') != ROOT_SHA: refusal('D root binding mismatch')
     if d.get('archive_interface_sha256') != archive_sha: refusal('D archive interface mismatch')
     if d.get('budget_transitions') != BUDGET or d.get('segment_size') != SEGMENT_SIZE: refusal('D budget/segment mismatch')
-    if not git_commit_exists(d.get('reviewed_commit')) or not git_commit_exists(d.get('d_audit_commit')):
-        refusal('D commit does not exist in repository')
+    if not git_commit_exists(d.get('reviewed_commit')) or not git_commit_exists(d.get('d_audit_commit')) or not git_commit_exists(d_admission_commit):
+        refusal('D/admission commit does not exist in repository')
     if d['reviewed_commit'] == d['d_audit_commit']: refusal('D audit commit must follow reviewed commit')
     if not git_is_ancestor(d['reviewed_commit'], d['d_audit_commit']): refusal('D audit commit not descendant of reviewed commit')
-    if git_blob_at(d['d_audit_commit'], drel) != dp.read_bytes(): refusal('D admission file not identical to committed blob at d_audit_commit')
+    if not git_is_ancestor(d['d_audit_commit'], d_admission_commit) or d_admission_commit == d['d_audit_commit']:
+        refusal('D admission commit must follow d_audit_commit')
+    if git_blob_at(d_admission_commit, drel) != dp.read_bytes(): refusal('D admission file not identical to committed blob at d_admission_commit')
+    report_path = d.get('d_audit_report_path'); report_sha = d.get('d_audit_report_sha256')
+    if type(report_path) is not str or type(report_sha) is not str: refusal('D audit report path/hash missing')
+    try:
+        report_rel = str(Path(report_path).resolve().relative_to(ROOT.resolve())).replace(os.sep, '/')
+    except Exception:
+        refusal('D audit report path outside repo')
+    if sha(git_blob_at(d['d_audit_commit'], report_rel)) != report_sha:
+        refusal('D audit report blob/hash mismatch at d_audit_commit')
     if git_blob_at(d['reviewed_commit'], 'science/Q-GAP13-5_UH2_CONTINUOUS/uh2_origin200_long_runner.py') != Path(__file__).read_bytes():
         refusal('runner blob at reviewed_commit != running file')
     if git_blob_at(d['reviewed_commit'], 'science/Q-GAP13-5_UH2_CONTINUOUS/uh2_segment_archive.py') != (ROOT / 'science/Q-GAP13-5_UH2_CONTINUOUS/uh2_segment_archive.py').read_bytes():
@@ -160,7 +172,7 @@ def validate_authority(d_path, u_path, host_identity, user_authorization_commit)
     if d['paths'].get('global_claim_file') != str(GLOBAL_CLAIM_PATH.resolve()): refusal('D global claim path mismatch')
     # User authorization must be a later committed blob and bind D bytes, paths, run id and runner.
     if not git_commit_exists(user_authorization_commit): refusal('user authorization commit does not exist')
-    if not git_is_ancestor(d['d_audit_commit'], user_authorization_commit): refusal('user commit not descendant of D commit')
+    if not git_is_ancestor(d_admission_commit, user_authorization_commit) or user_authorization_commit == d_admission_commit: refusal('user commit not descendant of D admission commit')
     if git_blob_at(user_authorization_commit, urel) != up.read_bytes(): refusal('user file not identical to committed blob')
     if git_blob_at(user_authorization_commit, 'science/Q-GAP13-5_UH2_CONTINUOUS/uh2_origin200_long_runner.py') != Path(__file__).read_bytes():
         refusal('runner changed after D reviewed commit')
@@ -194,13 +206,13 @@ def gz(b): return gzip.compress(b, compresslevel=6, mtime=0)
 
 def persist_oversize_quarantine(qdir, label, data, archive_mod):
     chunks = max(1, (len(data) + archive_mod.CAP - 1) // archive_mod.CAP)
-    names = []
+    names = []; total = 0
     for k in range(chunks):
         chunk = data[k*archive_mod.CAP:(k+1)*archive_mod.CAP]
-        nm = f'{label}.chunk_{k:05d}.bin'; archive_mod.persist(qdir / nm, chunk); names.append(nm)
+        nm = f'{label}.chunk_{k:05d}.bin'; archive_mod.persist(qdir / nm, chunk); names.append(nm); total += len(chunk)
     meta = canon(dict(label=label, total_bytes=len(data), sha256=sha(data), chunks=names))
-    archive_mod.persist(qdir / (label + '.manifest.json'), meta)
-    return meta
+    archive_mod.persist(qdir / (label + '.manifest.json'), meta); total += len(meta)
+    return total, meta
 
 def mirror_segment(local, remote, n, archive_mod):
     src = archive_mod.segpath(local, n); dst = archive_mod.segpath(remote, n)
@@ -216,8 +228,33 @@ def check_resources(local, remote, total_bytes=0):
     if shutil.disk_usage(local.parent).free < need or shutil.disk_usage(remote.parent).free < need:
         raise RuntimeError('disk free below remaining storage bound + reserve')
 
+def allocated_tree_bytes(paths):
+    total = 0
+    for root in paths:
+        root = Path(root)
+        if not root.exists(): continue
+        for p in root.rglob('*'):
+            if p.is_file(): total += p.stat().st_blocks * 512
+    return total
+
+def persist_failure_receipt(result, result_obj):
+    errors = []
+    candidates = [result, result.with_name(result.name + '.FAILURE_FALLBACK.json'),
+                  Path('/var/tmp') / (result.name + '.UH2_FAILURE_UNCERTAIN.json')]
+    data = None
+    out = None
+    for idx, target in enumerate(candidates):
+        obj = dict(result_obj)
+        if errors: obj['receipt_write_errors'] = list(errors)
+        try:
+            create_claim(target, canon(obj) + b'\n')
+            return str(target), errors
+        except Exception as exc:
+            errors.append(dict(target=str(target), error=type(exc).__name__, message=str(exc)))
+    raise RuntimeError('failure receipt could not be persisted: ' + json.dumps(errors))
+
 def run_authorized(args, step_fn=None):
-    d, u, dsha, usha, runner_sha = validate_authority(args.d_admission_file, args.user_authorization_file, args.host_identity, args.user_authorization_commit)
+    d, u, dsha, usha, runner_sha = validate_authority(args.d_admission_file, args.user_authorization_file, args.host_identity, args.user_authorization_commit, args.d_admission_commit)
     local = Path(args.archive_root).resolve(); remote = Path(args.remote_archive_root).resolve()
     claim_l = Path(args.claim_file).resolve(); claim_r = Path(args.remote_claim_file).resolve()
     result = Path(args.result_file).resolve()
@@ -232,7 +269,7 @@ def run_authorized(args, step_fn=None):
         check_resources(local, remote, 0)
     except Exception as exc:
         refusal(str(exc))
-    attempt_count = 0; completed = 0; fields = 0; local_bytes = 0; mirror_bytes = 0; total_bytes = 0
+    attempt_count = 0; completed = 0; fields = 0; local_bytes = 0; mirror_bytes = 0; total_bytes = 0; allocated_bytes = 0
     result_obj = dict(schema='u1r-uh2-origin200-long-result-v1', state='FAILED', executed=False,
                       runner_sha256=runner_sha, d_admission_sha256=dsha, user_authorization_sha256=usha,
                       budget_transitions=BUDGET, host_identity=actual_host_identity(), run_id=d['run_id'],
@@ -276,8 +313,9 @@ def run_authorized(args, step_fn=None):
                 checked_bytes('event', event_file); checked_bytes('boundary', boundary_file)
             except ValueError:
                 qdir = result.parent / 'QUARANTINE'; qdir.mkdir(parents=True, exist_ok=True)
-                persist_oversize_quarantine(qdir, f'event_{i:05d}', event_file, archive_mod)
-                persist_oversize_quarantine(qdir, f'boundary_{i:05d}', boundary_file, archive_mod)
+                qb1, _ = persist_oversize_quarantine(qdir, f'event_{i:05d}', event_file, archive_mod)
+                qb2, _ = persist_oversize_quarantine(qdir, f'boundary_{i:05d}', boundary_file, archive_mod)
+                local_bytes += qb1 + qb2; total_bytes += qb1 + qb2
                 raise
             archive_mod.persist(dseg / archive_mod.name('event', i), event_file)
             archive_mod.persist(dseg / archive_mod.name('boundary', i), boundary_file)
@@ -295,8 +333,12 @@ def run_authorized(args, step_fn=None):
                 image = archive_mod.close_image(n, start, i, head, ROOT_SHA, first, sha(w.checkpoint()), entries)
                 cb = canon(image)
                 archive_mod.persist(dseg / 'CLOSE.json', cb); local_bytes += len(cb); total_bytes += len(cb); head = sha(cb)
+                seg_logical = sum(archive_mod.read(p).__len__() for p in dseg.iterdir() if p.is_file())
+                if total_bytes + seg_logical > STORAGE_BOUND: raise RuntimeError('mirror would exceed storage bound')
                 mbytes = mirror_segment(local, remote, n, archive_mod); mirror_bytes += mbytes; total_bytes += mbytes
-                if total_bytes > STORAGE_BOUND: raise RuntimeError('storage bound exceeded')
+                allocated_bytes = allocated_tree_bytes([local, remote])
+                if total_bytes > STORAGE_BOUND or allocated_bytes > STORAGE_BOUND:
+                    raise RuntimeError('storage bound exceeded (logical or allocated)')
         check_resources(local, remote, total_bytes)
         local_audit = archive_mod.audit(local, ROOT_SHA, BUDGET, head)
         remote_audit = archive_mod.audit(remote, ROOT_SHA, BUDGET, head)
@@ -305,18 +347,20 @@ def run_authorized(args, step_fn=None):
                           completed=completed, attempt_count=attempt_count, fields=fields,
                           close_head=head, end_checkpoint_sha256=local_audit['end_checkpoint_sha256'],
                           local_audit=local_audit, remote_audit=remote_audit,
-                          local_bytes=local_bytes, mirror_bytes=mirror_bytes, total_bytes=total_bytes,
+                          local_bytes=local_bytes, mirror_bytes=mirror_bytes, total_bytes=total_bytes, allocated_bytes=allocated_bytes,
                           budget_exhausted=True)
         create_claim(result, canon(result_obj) + b'\n')
         print(json.dumps({'state': result_obj['state'], 'completed': completed}, sort_keys=True))
     except Exception as exc:
         result_obj.update(state='FAILED', executed=False, error=str(exc), error_type=type(exc).__name__,
                           completed=completed, attempt_count=attempt_count,
-                          local_bytes=local_bytes, mirror_bytes=mirror_bytes, total_bytes=total_bytes)
+                          local_bytes=local_bytes, mirror_bytes=mirror_bytes, total_bytes=total_bytes,
+                          allocated_bytes=allocated_bytes)
         try:
-            create_claim(result, canon(result_obj) + b'\n')
-        except Exception:
-            pass
+            receipt_path, receipt_errors = persist_failure_receipt(result, result_obj)
+            result_obj['failure_receipt_path'] = receipt_path
+        except Exception as receipt_exc:
+            raise RuntimeError('fatal: ' + str(exc) + '; failure receipt persistence failed: ' + str(receipt_exc))
         raise SystemExit(2)
 
 def main(argv=None):
@@ -326,7 +370,7 @@ def main(argv=None):
     ap.add_argument('--validate-authority-only', action='store_true')
     ap.add_argument('--execute-after-d-admission', action='store_true')
     ap.add_argument('--d-admission-file'); ap.add_argument('--user-authorization-file')
-    ap.add_argument('--user-authorization-commit')
+    ap.add_argument('--user-authorization-commit'); ap.add_argument('--d-admission-commit')
     ap.add_argument('--archive-root'); ap.add_argument('--remote-archive-root')
     ap.add_argument('--claim-file'); ap.add_argument('--remote-claim-file')
     ap.add_argument('--result-file'); ap.add_argument('--host-identity')
@@ -347,10 +391,10 @@ def main(argv=None):
         info['native_calls'] = 0
         print(canon(info).decode()); return 0
     if args.validate_authority_only:
-        d, u, dsha, usha, rsha = validate_authority(args.d_admission_file, args.user_authorization_file, args.host_identity, args.user_authorization_commit)
+        d, u, dsha, usha, rsha = validate_authority(args.d_admission_file, args.user_authorization_file, args.host_identity, args.user_authorization_commit, args.d_admission_commit)
         print(canon(dict(valid=True, d_admission_sha256=dsha, user_authorization_sha256=usha, runner_sha256=rsha)).decode()); return 0
     if not args.execute_after_d_admission: refusal('explicit --preflight-only or --execute-after-d-admission required')
-    need = ['d_admission_file', 'user_authorization_file', 'user_authorization_commit', 'archive_root', 'remote_archive_root', 'claim_file', 'remote_claim_file', 'result_file', 'host_identity']
+    need = ['d_admission_file', 'user_authorization_file', 'd_admission_commit', 'user_authorization_commit', 'archive_root', 'remote_archive_root', 'claim_file', 'remote_claim_file', 'result_file', 'host_identity']
     if any(not getattr(args, n) for n in need): refusal('missing execute binding argument')
     run_authorized(args); return 0
 

@@ -1159,3 +1159,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-27 A · UH2长程运行器v4：D1—D4修复与D5根链纠正
 
 [裁决](../../decisions/A_UH2_RUNNER_V4_D1_D5_REMEDIATION.md)、[运行器v4](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_origin200_long_runner.py)、[预检程序](../../science/Q-GAP13-5_UH2_CONTINUOUS/verify_uh2_origin200_long_runner.py)、[v4结果](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_origin200_long_runner_v4_preflight_result.json)、[D5纠正](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_packed_root_chain_correction.json)。继承c133b906并接受D BLOCKED及D1—D5。v4 runner SHAe0c11077…：D/user仓库commit/祖先/blob信任锚、machine-id实际host、run_id+六路径绑定、固定global claim、remote claim失败失败回执、资源总预算+镜像计账与分块隔离。零原生10负控通过，双seed一致，0原生/未写真实claim/未调用68488拍。D5撤回packed原根→JCC1b链，只留短样本压缩测量。残留：git锚非外部签名、非跨宿主共享claim、逻辑字节非块分配/真实远端；D复审+用户新授权+真实host/remote前零原生。S01/GAP13/U10/Φ OPEN，9b/10未过。
+
+
+## 2026-12-27 A · UH2长程运行器v5：部分修复但维持阻断
+
+[裁决](../../decisions/A_UH2_RUNNER_V5_PARTIAL_REMEDIATION_AND_EXTERNAL_BLOCKERS.md)、[运行器v5](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_origin200_long_runner.py)、[预检程序](../../science/Q-GAP13-5_UH2_CONTINUOUS/verify_uh2_origin200_long_runner.py)、[v5结果](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_origin200_long_runner_v5_preflight_result.json)。继承03bfc24d（D v4静态审计BLOCKED_NOT_ADMITTED）。v5 runner SHA d62c778c…；新增--d-admission-commit分离审计报告提交与准入载体提交，解除D1自引用；D3失败结果回退回执（同目录+宿主/var/tmp，移除静默吞异常）；D4镜像前逻辑检查、镜像后st_blocks分配检查、隔离字节入总账；全局claim移至/var/tmp并纳入绑定；D5根链撤回保持。零原生两次运行一致：11负控、native_calls=0。可信发布者认证、跨宿主/远端claim身份、远端存储失联/ENOSPC仍无闭环，D1/D2/D4阻断保持；无正式D准入、无用户一次性授权、未运行68488原生；GAP13/U10/Φ OPEN、9b/10未过。

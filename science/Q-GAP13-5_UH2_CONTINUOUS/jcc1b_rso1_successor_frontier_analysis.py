@@ -100,8 +100,10 @@ def main():
         'P0_all_offers_write_value_0': coord_map.get('0,2') == [0],
         'field12_all_offers_write_value_1': coord_map.get('0,12') == [1],
         'field9_all_offers_write_values_0_or_2': coord_map.get('0,9') == [0, 2],
-        'any_subset_leaves_P0_zero_and_field12_one': True,
-        'any_subset_can_only_toggle_field9_between_0_and_2': True,
+        'descriptive_target_coordinate_closure_P0_zero_field12_one_field9_0_or_2': bool(
+            coord_map.get('0,2') == [0] and coord_map.get('0,12') == [1] and coord_map.get('0,9') == [0, 2]
+            and sorted(by_coord.keys()) == [(0, 2), (0, 9), (0, 12)]),
+        'closure_proof_inherited_from_audit': 'AUD-1029 conditional induction over arbitrary legal H masks; not inferred from hardcoded booleans',
         'word_cells13_16_not_written_by_any_suffix_offer': all(tuple(w['target']) not in {(0, 13), (0, 14), (0, 15), (0, 16)}
                                                               for x in suffix for w in x['write_proposals']),
         'scope': 'pointwise target-value closure of all real derived offers at stages6-9 in archived preimages; arbitrary offer subsets cannot write any coordinate outside listed targets; not a claim of future period/global impossibility or legal-run proof',
@@ -114,13 +116,17 @@ def main():
         'exact_ZERO0_eff_keys': [list(k) for k in sorted(zero0_eff_keys)],
         'archived_suffix_has_non_self_supplier_for_new_P0_nonzero_state': bool(nonzero_p0_writes),
         'archived_suffix_has_new_expression_or_proposal_after_stage5': bool(new_expr_after5 or new_prop_after5),
-        'archived_suffix_successor_frontier_open': False,
-        'scope': 'finite archived suffix derived-offer domain; demonstrates no available non-self supplier/new expression within stages6-9; does not prove other inputs/states/constructions cannot form successors',
+        'descriptive_archived_suffix_successor_frontier_open': bool(new_expr_after5 or new_prop_after5 or nonzero_p0_writes or changing_eff_writes),
+        'scope': 'finite archived suffix derived-offer domain descriptive fields; conditional closure proof for arbitrary history masks is AUD-1029, not a hardcoded boolean; does not prove other inputs/states/constructions cannot form successors',
     }
     result = {
         'schema': 'u1r-uh2-jcc1b-rso1-successor-frontier-v1',
         'status': 'ZERO_NATIVE_TRANSITION_ARCHIVED_ANALYSIS',
-        'start_end_digests': [bounds[0], bounds[-1]],
+        'start_end_boundary_metadata_NOT_digests': [bounds[0], bounds[-1]],
+        'start_boundary_world_digest': uh.restore_uh2(raw_b[0]).digest(),
+        'end_boundary_world_digest': uh.restore_uh2(raw_b[-1]).digest(),
+        'start_boundary_checkpoint_sha256': hashlib.sha256(uh.restore_uh2(raw_b[0]).checkpoint()).hexdigest(),
+        'end_boundary_checkpoint_sha256': hashlib.sha256(uh.restore_uh2(raw_b[-1]).checkpoint()).hexdigest(),
         'stage_offer_records': stage_records,
         'distinct_offer_expression_count': len(expr_first_seen),
         'distinct_offer_proposal_count': len(prop_first_seen),
@@ -135,7 +141,8 @@ def main():
             'new_proposals_after5': new_prop_after5,
             'nonzero_P0_supplier_stages_after5': nonzero_p0_writes,
             'changing_eff_offers_after5_count': len(changing_eff_writes),
-            'successor_frontier_open_in_archived_suffix': False,
+            'descriptive_archived_suffix_successor_frontier_open': bool(new_expr_after5 or new_prop_after5 or nonzero_p0_writes or changing_eff_writes),
+            'conditional_row_invariance_proof_scope': 'AUD-1029 finite proof for fixed archived rows/ABSENT/lifecycle; not universal input/construct impossibility',
         },
         'native_step_calls': len(forbidden),
         'scope': 'A zero-transition frontier calculation on archived originals; next work must construct a new minimal-unit composition with a non-self endogenous supplier that creates a nonabsorbing target/writable support and a successor expression with actual consumed output; no new native admission/budget; all prior limits kept',

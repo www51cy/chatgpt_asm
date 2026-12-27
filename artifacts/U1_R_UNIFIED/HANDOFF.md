@@ -1065,3 +1065,7 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-26 A · RSO-1归档后继前沿与RSO-2约束
 
 [裁决](../../decisions/A_UH2_RSO1_SUCCESSOR_FRONTIER_CONSTRAINT.md)、[前沿程序](../../science/Q-GAP13-5_UH2_CONTINUOUS/jcc1b_rso1_successor_frontier_analysis.py)、[结果](../../science/Q-GAP13-5_UH2_CONTINUOUS/jcc1b_rso1_successor_frontier_result.json)。归档全offer6表达式/10提案；suffix14 offers写目标仅{P0=0,field9=0/2,field12=1}无word13-16；新expr/proposal after5空；有限后代前沿关闭；RSO-2需非self内源供给非吸收目标/新表达式→新输出GET/L/再供给，完整状态与组切/旧贡献；不增格延拍/reset/预装；无新原生/预算/授权；GAP13/U10/Φ OPEN，9b/10未通过。
+
+## 2026-12-26 A · AUD-1027—1030 条件不变性与最小NEXT0迁移候选
+
+[裁决](../../decisions/A_UH2_AUD1027_1030_CONDITIONAL_CLOSURE_MINIMAL_NEXT0_CANDIDATE.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/JCC1B_RSO1_FRONTIER_INDEPENDENT_AUDIT.md)、[RSO前沿程序](../../science/Q-GAP13-5_UH2_CONTINUOUS/jcc1b_rso1_successor_frontier_analysis.py)、[候选程序](../../science/Q-GAP13-5_UH2_CONTINUOUS/jcc1b_minimal_next0_successor_candidate.py)、[候选结果](../../science/Q-GAP13-5_UH2_CONTINUOUS/jcc1b_minimal_next0_successor_candidate_result.json)。接受1027-1030；条件闭包限定；修硬编码/摘要；构造boundary5+archived NEXT0词迁actor1addr4，新checkpoint digest e4e2.../sha f065...；5拍全合法，新fields10/13、新expr NEXT0/LOAD2001/2000、P0 actor1→1..5、旧actor1+LOAD实际GET/控制R0；单切supplier/consumer失新字段；有限开前沿，非自然/递归积累/原生准入；无新预算/授权；GAP13/U10/Φ OPEN，9b/10未通过。

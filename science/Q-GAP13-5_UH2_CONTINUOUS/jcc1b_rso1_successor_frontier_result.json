@@ -2,7 +2,7 @@
  "RSO1_successor_frontier": {
   "archived_suffix_has_new_expression_or_proposal_after_stage5": false,
   "archived_suffix_has_non_self_supplier_for_new_P0_nonzero_state": false,
-  "archived_suffix_successor_frontier_open": false,
+  "descriptive_archived_suffix_successor_frontier_open": false,
   "exact_ZERO0_eff_keys": [
    [
     0,
@@ -37,10 +37,12 @@
   "new_proposal_identities_after_stage5": [],
   "nonzero_P0_supplier_offer_stages_after_stage5": [],
   "offers_changing_exact_ZERO0_eff_after_stage5": [],
-  "scope": "finite archived suffix derived-offer domain; demonstrates no available non-self supplier/new expression within stages6-9; does not prove other inputs/states/constructions cannot form successors"
+  "scope": "finite archived suffix derived-offer domain descriptive fields; conditional closure proof for arbitrary history masks is AUD-1029, not a hardcoded boolean; does not prove other inputs/states/constructions cannot form successors"
  },
  "distinct_offer_expression_count": 6,
  "distinct_offer_proposal_count": 10,
+ "end_boundary_checkpoint_sha256": "c83874dd161d4fcb70e74d0b717b83fcd5aa5d4355d4a593ad15c98994472675",
+ "end_boundary_world_digest": "c1d9a071179df9763dda5b753c4a6fcb495c5826981c6426acbcd231de9aee3f",
  "native_step_calls": 0,
  "schema": "u1r-uh2-jcc1b-rso1-successor-frontier-v1",
  "scope": "A zero-transition frontier calculation on archived originals; next work must construct a new minimal-unit composition with a non-self endogenous supplier that creates a nonabsorbing target/writable support and a successor expression with actual consumed output; no new native admission/budget; all prior limits kept",
@@ -1835,7 +1837,9 @@
    ]
   }
  ],
- "start_end_digests": [
+ "start_boundary_checkpoint_sha256": "fff0cbbebb4e21215834e157f62e832a5b72379dc982a340bea12fefa8b95681",
+ "start_boundary_world_digest": "397143baa2b3cf51476d8dbbdc7b98353e5f3cca37caa197a8040c0f8c15cad3",
+ "start_end_boundary_metadata_NOT_digests": [
   {
    "credit": 53248,
    "cursor": 0,
@@ -3130,8 +3134,8 @@
  "status": "ZERO_NATIVE_TRANSITION_ARCHIVED_ANALYSIS",
  "suffix_local_target_closure": {
   "P0_all_offers_write_value_0": true,
-  "any_subset_can_only_toggle_field9_between_0_and_2": true,
-  "any_subset_leaves_P0_zero_and_field12_one": true,
+  "closure_proof_inherited_from_audit": "AUD-1029 conditional induction over arbitrary legal H masks; not inferred from hardcoded booleans",
+  "descriptive_target_coordinate_closure_P0_zero_field12_one_field9_0_or_2": true,
   "field12_all_offers_write_value_1": true,
   "field9_all_offers_write_values_0_or_2": true,
   "only_target_coords_are_P0_field9_field12": true,
@@ -3152,6 +3156,8 @@
  },
  "summary": {
   "changing_eff_offers_after5_count": 0,
+  "conditional_row_invariance_proof_scope": "AUD-1029 finite proof for fixed archived rows/ABSENT/lifecycle; not universal input/construct impossibility",
+  "descriptive_archived_suffix_successor_frontier_open": false,
   "distinct_expression_count": 6,
   "distinct_proposal_count": 10,
   "new_expressions_after5": [],
@@ -3169,7 +3175,6 @@
    3,
    4
   ],
-  "successor_frontier_open_in_archived_suffix": false,
   "suffix_target_values": {
    "0,12": [
     1

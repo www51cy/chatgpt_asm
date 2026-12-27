@@ -1143,3 +1143,7 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-27 A · UH2打包分段流与有界INDEX零原生预检
 
 [裁决](../../decisions/A_UH2_PACKED_SEGMENT_PREFLIGHT.md)、[程序](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_packed_segment_preflight.py)、[结果](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_packed_segment_preflight_result.json)。并行继承54140de8（远端b438已含另一原根分段归档与资源预检；本项仅作比较性宿主预检，不维持第二套正式raw格式）；真实JCC1b10事件+11检查点按4/4/2分3段打包JSONL-gzip，段清单+INDEX SHA6a6b1c9d…/590B；10事件逐tick身份、10段后+根=11检查点restore及链一致。短真实样本压缩6760B vs逐文件14093B省7333B(仅短样本)；双seed一致/0原生。二次claim/篡改/缺流/无INDEX残片拒绝；resume同INDEX复验。全长结构计数N68488，段4/64/256/1024→17122/1071/268/67段、51368/3215/806/203文件，未压缩下界49,462,444,528B不变；未构造全长。真实出生0/自主连接/递归未证；D及用户新一次性授权前无原生；S01/GAP13/U10/Φ OPEN，9b/10未过；下一步D复核、授权后流式分段实准入。
+
+## 2026-12-27 A · UH2原始开局长程运行器D/用户门控与拒绝路径预检
+
+[裁决](../../decisions/A_UH2_ORIGIN200_RUNNER_REFUSAL_PREFLIGHT.md)、[运行器草案](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_origin200_long_runner.py)、[预检程序](../../science/Q-GAP13-5_UH2_CONTINUOUS/verify_uh2_origin200_long_runner.py)、[结果](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_origin200_long_runner_preflight_result.json)。继承40ff2b8e；新runner SHA10d06bae…，--preflight-only检查18冻结锁/原根/68488无ABSENT词带/caps/预算，0原生；11负控通过（缺D/user、错schema、host/D-userhash/runner绑错拒绝；双O_EXCL claim重复FileExistsError；event/attempt cap ValueError）。临时valid-shaped D+user仅validate-only通过，未进入execute/不建claim；未执行有效授权、未写真实claim/原生转移。D/user合同与唯一raw接口草案待独立D审查、实际远端/宿主/容量及用户新一次性68488授权；无原生准入/预算；S01/GAP13/U10/Φ OPEN，9b/10未过。

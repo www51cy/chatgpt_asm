@@ -1114,3 +1114,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-27 A · 无外构固定输入后像/自主连接形成阻塞（AUD-1057—1062接续）
 
 [裁决](../../decisions/A_UH2_AUD1057_1062_UNPATCHED_STARTUP_OBSTRUCTION.md)、[程序](../../science/Q-GAP13-5_UH2_CONTINUOUS/jcc1b_unpatched_startup_obstruction.py)、[结果](../../science/Q-GAP13-5_UH2_CONTINUOUS/jcc1b_unpatched_startup_obstruction_result.json)。接受D；主三净材料/P0重定位保留，f55及迟发W44无独立净贡献，parity替代拒绝。无外构同步ABSENT/A/明30检查点SHA全继承；3020 eligible子集、1544无支持放宽子集、30全量=4594互证，0原生/0Q/双seed一致。固定阶段0/3/4，Δ0/55/44；A控制冲突且放宽512子集无材料变，明1024子集X/H全同；满3槽无非空生命周期，CHILD0/513/513固定，不能生成row0→row2的517连接。ABSENT条件下至首TTL前固定归纳（未实跑）。下一步复核此次结果，然后仅用既有自然出生/释放/ALLOC/SEAL原件寻找自主合法连接和跨行净贡献证据；不增加静态构造、不搜token、不启动自然机器、不扩大预算。S01不变，GAP13/U10/Φ OPEN，Stage9b/10未通过。
+
+
+## 2026-12-27 A · 原生ALLOC→完整出生的生产可达边界
+
+[裁决](../../decisions/A_UH2_NATIVE_ALLOC_TO_BIRTH_PRODUCTIVITY_BOUNDARY.md)、[程序](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_allocated_child_productivity_boundary.py)、[结果](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_allocated_child_productivity_boundary_result.json)。21已归档UH2 candidate原生image身份核验，仅A/明两ALLOC0→515、slot1待生92 HOLE；初态为预构造一活两空，无外置child，非自然。38次纯模型互证0 native/0Q；双seed同。固定原tape余两ABSENT，A首填0；明首阶段GET515/PARENT513→child address1首填2、HALT，切源/读者因果；放宽全非空offer X闭包1/1/4点共23边，最大0/0/1，切HALT也无其它地址。条件截至40000前、其它输入未知。现92格共享P0每阶段最多1新首填、ALLOC和SEAL分别占阶段，完整空→出生至少94含头尾；旧自然派生CSV14出生92位/92时刻各全，版本分账。下一步从既有固定原始开局/词带和实际生命周期约束建立完整验收并复审，禁止静态补丁、搜token、无新授权原生。独立D待复核；S01/GAP13/U10/Φ OPEN、9b/10未过。

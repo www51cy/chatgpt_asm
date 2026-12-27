@@ -1073,3 +1073,7 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-26 A · AUD-1031—1035 种子无关SET0候选
 
 [裁决](../../decisions/A_UH2_AUD1031_1035_SEED_NEUTRAL_SET0_CANDIDATE.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/JCC1B_MINIMAL_NEXT0_CANDIDATE_INDEPENDENT_AUDIT.md)、[候选程序](../../science/Q-GAP13-5_UH2_CONTINUOUS/jcc1b_seed_neutral_set0_candidate.py)、[结果](../../science/Q-GAP13-5_UH2_CONTINUOUS/jcc1b_seed_neutral_set0_candidate_result.json)。接受1031-1035种子/2格/LOAD/旧功能反证；新boundary0单格field16 0→1 X/H同步无种子Δ；10拍全合法，旧产物9/12触发新SET0 P0→22，actor0 WRITE写新field31，切旧/新输出消失；旧周期未保持/31未再消费/耗尽；无新原生/预算/授权；GAP13/U10/Φ OPEN，9b/10未通过。
+
+## 2026-12-26 A · AUD-1036—1040 SET0继承启动边界与后继缺口
+
+[裁决](../../decisions/A_UH2_AUD1036_1040_SET0_INHERITED_SEED_BOUNDARY.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/JCC1B_SEED_NEUTRAL_SET0_INDEPENDENT_AUDIT.md)、[修正候选](../../science/Q-GAP13-5_UH2_CONTINUOUS/jcc1b_seed_neutral_set0_candidate.py)、[结果](../../science/Q-GAP13-5_UH2_CONTINUOUS/jcc1b_seed_neutral_set0_candidate_result.json)。接受1036-1040；撤回自主启动称法；继承两控制差负控；SET0预存/word1021同op/field31仅同值无后继/旧field9替代；下一步内生启动/旧贡献保持/新产物真实消费三问；无新原生/预算/授权；GAP13/U10/Φ OPEN，9b/10未通过。

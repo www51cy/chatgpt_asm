@@ -96,13 +96,78 @@ def main():
     base_w = st.World('unified', Xc, tick0, tape0, cursor0, credit0)
     uw = uh.UH2World(HistoryWorld(base_w, Hc)); cp = uw.checkpoint()
     horizon = len(tape0) - cursor0
-    def run(pred=None):
-        X, H = Xc, Hc; recs = []; states = []
+    def run_with(Xstart, Hstart, pred=None, stage_pred=None):
+        X, H = Xstart, Hstart; recs = []; states = []
         for i in range(horizon):
-            Y, Hn, rec = stage_pure(X, H, tick0 + i, st.ABSENT, pred)
+            pr = pred
+            if stage_pred is not None:
+                pr = stage_pred(i)
+            Y, Hn, rec = stage_pure(X, H, tick0 + i, st.ABSENT, pr)
             recs.append(rec); states.append((Y, Hn)); X, H = Y, Hn
         return recs, states
+    def run(pred=None):
+        return run_with(Xc, Hc, pred)
     stages, states = run(None)
+    # D AUD-1037 inherited seed controls and D AUD-1038/1039 corrections
+    inherited_diffs = [[j, k, int(H0[j][k]), int(X0[j][k])] for j in range(3) for k in range(102)
+                       if int(H0[j][k]) != int(X0[j][k])]
+    def sync_h_controls(sync_first=False, sync_second=False):
+        Hl2 = [list(r) for r in Hc]
+        if sync_first: Hl2[1][2] = Xc[1][2]
+        if sync_second: Hl2[2][2] = Xc[2][2]
+        return run_with(Xc, tuple(tuple(r) for r in Hl2))
+    neg_seed = {}
+    for name, first, second in (('keep_both', False, False), ('sync_row1_field2_P0', True, False),
+                                 ('sync_row2_field2_P0', False, True), ('sync_both_inherited_controls', True, True)):
+        rr, ss = sync_h_controls(first, second)
+        f31 = []
+        for i, (YY, HH) in enumerate(ss):
+            if i == 0: continue
+            if int(ss[i - 1][0][0][31]) != 2 and int(YY[0][31]) == 2:
+                f31.append(i)
+        neg_seed[name] = {
+            'initial_HX_diff_coords': [[j, k, int(H0[j][k]), int(X0[j][k])] for j, k, hv, xv in inherited_diffs
+                                       if (j, k) not in ((1, 2) if first else (),)] if first else inherited_diffs,
+            'field31_first_changed_to_2_stage': f31[0] if f31 else None,
+            'field31_final_value': int(ss[-1][0][0][31]),
+            'material_fields': sorted({(x[0], x[1]) for rec in rr for x in rec['material_changes_vs_G']}),
+            'stages_with_any_commit': [i for i, rec in enumerate(rr) if rec['committed_maps']],
+            'final_P0_row0': int(ss[-1][0][0][st.P0]),
+            'all_legal': all(rec['status'] == 'COMMIT' and rec['within_GRANT'] for rec in rr),
+        }
+    # alternative patch field16=2 synced
+    Xa = [list(r) for r in X0]; Ha = [list(r) for r in H0]; Xa[0][16] = 2; Ha[0][16] = 2
+    ra, sa = run_with(tuple(tuple(r) for r in Xa), tuple(tuple(r) for r in Ha))
+    alt_field16_2 = {
+        'stage_material_fields': [(i, [(x[0], x[1], x[2], x[3]) for x in rec['material_changes_vs_G']])
+                                  for i, rec in enumerate(ra) if rec['material_changes_vs_G']],
+        'field31_present': any(x[1] == 31 for rec in ra for x in rec['material_changes_vs_G']),
+        'field98_present': any(x[1] == 98 for rec in ra for x in rec['material_changes_vs_G']),
+        'all_legal': all(rec['status'] == 'COMMIT' and rec['within_GRANT'] for rec in ra),
+    }
+    # stage1 only actor0 write cut then rederive stage2
+    rw, sw = run_with(Xc, Hc, stage_pred=lambda ii: (lambda r: int(r.actor) == 0 and int(r.address) == 0 and r.kind == 'WRITE') if ii == 1 else None)
+    stage1_wr_cut_stage2 = {
+        'stage1_committed_maps': [e for e in rw[1]['committed_maps']],
+        'stage2_material_changes': rw[2]['material_changes_vs_G'],
+        'field31_stage2_value': int(sw[2][0][0][31]),
+        'word1021_present_stage2': any(e[2] == 'SET0' and e[3] == [1, 0, 2, 1] for e in rw[2]['expressions']),
+        'all_legal': all(rec['status'] == 'COMMIT' and rec['within_GRANT'] for rec in rw),
+    }
+    # SET0 preexisting offer at candidate initial X/H and word1021 operator identity
+    act_init = tuple(i for i, r in enumerate(Xc) if r[st.S] in (2, 3)); occ_init = tuple(i for i, r in enumerate(Xc) if r[st.S])
+    # direct frozen derive at addr4 candidate starting state
+    r_init = rel.derive(Xc, 0, 4, tick0, occ_init, act_init)
+    set0_preexisting = bool(r_init is not None and r_init.kind == 'SET0')
+    # field31 readers from stages3..9
+    f31_read_events = []
+    for i, rec in enumerate(stages):
+        for mk in rec['committed_maps']:
+            kk = (mk[0], mk[1], mk[2], tuple(mk[3]), tuple((tuple(c), int(v)) for c, v in mk[4]))
+            rv = rec['reads'].get(repr(kk), [])
+            for c, v in rv:
+                if c == [0, 31]:
+                    f31_read_events.append({'stage': i, 'reader': [mk[0], mk[1], mk[2], mk[3]], 'read_value': v})
     # controls: cut old1/old2/both; cut SET0; cut new actor0 write
     cuts = {
         'cut_old1_actor1_addr48': lambda r: int(r.actor) == 1 and int(r.address) == 48 and r.kind == 'WRITE',
@@ -164,7 +229,7 @@ def main():
                               'control_changes_vs_G': rec['control_changes_vs_G'],
                               'P0_after': P0s, 'R0_after': R0s})
     result = {
-        'schema': 'u1r-uh2-jcc1b-seed-neutral-set0-candidate-v1',
+        'schema': 'u1r-uh2-jcc1b-seed-neutral-set0-candidate-v2-aud1036-1040',
         'status': 'ZERO_NATIVE_TRANSITION_PURE_CONSTRUCTED_CANDIDATE_SEED_NEUTRAL',
         'construction': {
             'base_boundary': 0, 'base_world_digest': uh.restore_uh2(raw0).digest(),
@@ -172,6 +237,8 @@ def main():
             'changed_cell': 'actor0 field16 0 -> 1 in both X and H',
             'patch_source_value': 'existing archived ternary value 1 (e.g. boundary0 actor0 field13=1); no added cells/law/controls',
             'initial_patch_cell_X_H_values': [int(Xc[0][16]), int(Hc[0][16])],
+            'inherited_initial_H_to_X_differences': inherited_diffs,
+            'corrected_claim': 'patch cell itself has zero X-H difference, but original constructed boundary0 retains two inherited control H->X differences; not autonomous seed-free startup',
             'initial_patch_delta_at_cell_X_minus_H': int(Xc[0][16]) - int(Hc[0][16]),
             'initial_patch_delta_zero_by_H_sync': bool(Xc[0][16] != X0[0][16] and Hc[0][16] == Xc[0][16] and H0[0][16] == 0),
             'other_rows_controls_tape_tick_cursor_credit_history_unchanged': True,
@@ -186,6 +253,18 @@ def main():
         'archived_native_material_fields_union': [list(c) for c in sorted(archived_native_fields)],
         'new_material_fields_outside_archived_native_material_repertoire': new_relative_archive,
         'controls': cut_results,
+        'D_AUD1036_1040_corrections': {
+            'inherited_seed_negative_controls': neg_seed,
+            'SET0_word1011_preexisting_derived_at_candidate_initial_state': set0_preexisting,
+            'SET0_word1011_at_initial_state': None if r_init is None else [int(x) for x in r_init.word],
+            'word1021_same_SET0_operator_not_new_operator': True,
+            'new_operator_count': 0,
+            'stage1_actor0_WRITE_cut_then_stage2_rederive': stage1_wr_cut_stage2,
+            'alternative_patch_field16_2_XH_synced': alt_field16_2,
+            'field31_actual_reader_events_in_10_stages': f31_read_events,
+            'field31_productively_consumed': False,
+            'old_field9_cycle_preserved_beyond_stage0': False,
+        },
         'all_candidate_stages_legal': all(r['status'] == 'COMMIT' and r['within_GRANT'] and r['blocked_count'] == 0 for r in stages),
         'seed_neutral_activation_by_history_products': True,
         'old_actors_products_required_for_SET0_computed_P0': {
@@ -197,8 +276,9 @@ def main():
             'cut_actor0_WRITE_material_fields': cut_results['cut_new_actor0_addr0_WRITE']['material_fields'],
         },
         'scope_evaluation': {
-            'machine_history_products_activate_new_supply_relation_seed_neutral': True,
+            'machine_history_products_activate_preexisting_SET0_expression_with_inherited_startup_controls': True,
             'new_SET0_control_output_P0_22_consumed_by_actor0_WRITE_to_new_field31': True,
+            'seed_free_autonomous_start_proven': False,
             'old_contributions_used_in_new_control_value': True,
             'old_phase_cycle_preserved_beyond_initial_contribution': False,
             'continuation_after_stage3_exhausts_empty_participants': all(not stg['committed_maps'] for stg in stages[4:]),

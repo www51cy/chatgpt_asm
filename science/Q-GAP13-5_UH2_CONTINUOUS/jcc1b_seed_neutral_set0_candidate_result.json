@@ -1,4 +1,312 @@
 {
+ "D_AUD1036_1040_corrections": {
+  "SET0_word1011_at_initial_state": [
+   1,
+   0,
+   1,
+   1
+  ],
+  "SET0_word1011_preexisting_derived_at_candidate_initial_state": true,
+  "alternative_patch_field16_2_XH_synced": {
+   "all_legal": true,
+   "field31_present": true,
+   "field98_present": true,
+   "stage_material_fields": [
+    [
+     0,
+     [
+      [
+       0,
+       9,
+       2,
+       0
+      ],
+      [
+       0,
+       12,
+       0,
+       1
+      ]
+     ]
+    ],
+    [
+     1,
+     [
+      [
+       0,
+       98,
+       1,
+       2
+      ]
+     ]
+    ],
+    [
+     2,
+     [
+      [
+       0,
+       31,
+       0,
+       2
+      ]
+     ]
+    ]
+   ]
+  },
+  "field31_actual_reader_events_in_10_stages": [
+   {
+    "read_value": 0,
+    "reader": [
+     0,
+     0,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      1
+     ]
+    ],
+    "stage": 2
+   },
+   {
+    "read_value": 2,
+    "reader": [
+     0,
+     0,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      1
+     ]
+    ],
+    "stage": 3
+   }
+  ],
+  "field31_productively_consumed": false,
+  "inherited_seed_negative_controls": {
+   "keep_both": {
+    "all_legal": true,
+    "field31_final_value": 2,
+    "field31_first_changed_to_2_stage": 2,
+    "final_P0_row0": 22,
+    "initial_HX_diff_coords": [
+     [
+      1,
+      2,
+      1,
+      0
+     ],
+     [
+      2,
+      2,
+      2,
+      3
+     ]
+    ],
+    "material_fields": [
+     [
+      0,
+      9
+     ],
+     [
+      0,
+      12
+     ],
+     [
+      0,
+      15
+     ],
+     [
+      0,
+      31
+     ]
+    ],
+    "stages_with_any_commit": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   "sync_both_inherited_controls": {
+    "all_legal": true,
+    "field31_final_value": 0,
+    "field31_first_changed_to_2_stage": null,
+    "final_P0_row0": 6,
+    "initial_HX_diff_coords": [
+     [
+      2,
+      2,
+      2,
+      3
+     ]
+    ],
+    "material_fields": [],
+    "stages_with_any_commit": []
+   },
+   "sync_row1_field2_P0": {
+    "all_legal": true,
+    "field31_final_value": 2,
+    "field31_first_changed_to_2_stage": 3,
+    "final_P0_row0": 22,
+    "initial_HX_diff_coords": [
+     [
+      2,
+      2,
+      2,
+      3
+     ]
+    ],
+    "material_fields": [
+     [
+      0,
+      9
+     ],
+     [
+      0,
+      12
+     ],
+     [
+      0,
+      31
+     ]
+    ],
+    "stages_with_any_commit": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "sync_row2_field2_P0": {
+    "all_legal": true,
+    "field31_final_value": 2,
+    "field31_first_changed_to_2_stage": 3,
+    "final_P0_row0": 22,
+    "initial_HX_diff_coords": [
+     [
+      1,
+      2,
+      1,
+      0
+     ],
+     [
+      2,
+      2,
+      2,
+      3
+     ]
+    ],
+    "material_fields": [
+     [
+      0,
+      9
+     ],
+     [
+      0,
+      12
+     ],
+     [
+      0,
+      31
+     ],
+     [
+      0,
+      96
+     ]
+    ],
+    "stages_with_any_commit": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  "new_operator_count": 0,
+  "old_field9_cycle_preserved_beyond_stage0": false,
+  "stage1_actor0_WRITE_cut_then_stage2_rederive": {
+   "all_legal": true,
+   "field31_stage2_value": 2,
+   "stage1_committed_maps": [
+    [
+     0,
+     4,
+     "SET0",
+     [
+      1,
+      0,
+      1,
+      1
+     ],
+     [
+      [
+       [
+        0,
+        2
+       ],
+       22
+      ]
+     ]
+    ],
+    [
+     1,
+     48,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      2
+     ],
+     [
+      [
+       [
+        0,
+        9
+       ],
+       0
+      ]
+     ]
+    ],
+    [
+     2,
+     48,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      2
+     ],
+     [
+      [
+       [
+        0,
+        12
+       ],
+       1
+      ]
+     ]
+    ]
+   ],
+   "stage2_material_changes": [
+    [
+     0,
+     31,
+     0,
+     2
+    ]
+   ],
+   "word1021_present_stage2": false
+  },
+  "word1021_same_SET0_operator_not_new_operator": true
+ },
  "all_candidate_stages_legal": true,
  "archived_native_material_fields_union": [
   [
@@ -677,6 +985,21 @@
     "schema": "U1-R-G1/v1"
    }
   },
+  "corrected_claim": "patch cell itself has zero X-H difference, but original constructed boundary0 retains two inherited control H->X differences; not autonomous seed-free startup",
+  "inherited_initial_H_to_X_differences": [
+   [
+    1,
+    2,
+    1,
+    0
+   ],
+   [
+    2,
+    2,
+    2,
+    3
+   ]
+  ],
   "initial_patch_cell_X_H_values": [
    1,
    1
@@ -1082,17 +1405,18 @@
   "cut_old2_P0_final": 87,
   "cut_old_both_P0_final": 6
  },
- "schema": "u1r-uh2-jcc1b-seed-neutral-set0-candidate-v1",
+ "schema": "u1r-uh2-jcc1b-seed-neutral-set0-candidate-v2-aud1036-1040",
  "scope": "finite constructed zero-native-transition candidate; initial one-cell constant change in X/H synced; no added cells/law/budget/authorization; requires independent D review before any native test",
  "scope_evaluation": {
   "continuation_after_stage3_exhausts_empty_participants": true,
   "full_recursive_accumulation_or_natural_origin_proven": false,
-  "machine_history_products_activate_new_supply_relation_seed_neutral": true,
+  "machine_history_products_activate_preexisting_SET0_expression_with_inherited_startup_controls": true,
   "new_SET0_control_output_P0_22_consumed_by_actor0_WRITE_to_new_field31": true,
   "new_field31_subsequently_consumed_by_another_mechanism": false,
   "note": "candidate addresses seed-neutral history-product activation and new control-to-material downstream production; does not preserve later old cycle or recursive accumulation; constructed pure model, not native capability",
   "old_contributions_used_in_new_control_value": true,
-  "old_phase_cycle_preserved_beyond_initial_contribution": false
+  "old_phase_cycle_preserved_beyond_initial_contribution": false,
+  "seed_free_autonomous_start_proven": false
  },
  "seed_neutral_activation_by_history_products": true,
  "stage_summary": [

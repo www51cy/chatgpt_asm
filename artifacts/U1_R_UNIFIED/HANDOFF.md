@@ -1085,3 +1085,7 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-27 A · 旧功能与新反馈共同保持：组合表耦合与相位条件
 
 [裁决](../../decisions/A_UH2_JOINT_COMPOSITION_PHASE_SELECTIVE_CONSTRAINT.md)、[程序](../../science/Q-GAP13-5_UH2_CONTINUOUS/jcc1b_joint_composition_constraint_analysis.py)、[结果](../../science/Q-GAP13-5_UH2_CONTINUOUS/jcc1b_joint_composition_constraint_analysis_result.json)。固定明/9ABSENT、H=X，96单trit+92受限补偿像、10臂100阶段；field10既指令又冲突表，stage5全128子集证32共同正负提交均输出1；隔离修复后旧/新writer同值冗余、stage4新writer保持2阻断恢复。外部相位切控恢复旧周期但不是合法内生gate；全部未干预外构分析臂旧相位0/5。下一步普通内容实现相位敏感必要性或目标分工，同一候选旧贡献+新反馈；无新原生/预算，独立D待复核；GAP13/U10/Φ OPEN。
+
+## 2026-12-27 A · 旧field17产物内生形成新LOAD关系与条件控制回路
+
+[裁决](../../decisions/A_UH2_ENDOGENOUS_LOAD_FORMATION.md)、[程序](../../science/Q-GAP13-5_UH2_CONTINUOUS/jcc1b_endogenous_load_formation_analysis.py)、[结果](../../science/Q-GAP13-5_UH2_CONTINUOUS/jcc1b_endogenous_load_formation_analysis_result.json)。纯冻结helper十拍，0原生/0Q_REJECT；原归档H/X差异保留，同改X/H row0 field17/18使addr8初始0000(Δ不增)。10/10合法COMMIT，原归档全阶段提交map保留、旧field9 phase5–9=[2,0,2,0,2]。旧stage4写field17=2使addr8字(2,0,0,0)=LOAD arg0，新表达式不在归档前缀；stage5支持仅(0,17)，GET field9→R0交替；切stage6/8 LOAD失stage7/9 field9=2，切旧writer5/7/9失2；切旧stage4 writer新LOAD不形成而旧相位仍全保留；整站恢复原word旧周期/R0=2原样。仅有限正证旧产物→新表达式→控制消费；无旧外新材料，必要性为自身先改R0后的条件自补偿；站点8/12各80字中旧相位+新字段=0。构造外构，非自然/递归；无预算授权/D准入；GAP13/U10/Φ OPEN，9b/10未过。下一步保留旧map/五相位并产旧外新材料被另一GET消费且整站删除改变新贡献。

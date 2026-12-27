@@ -1077,3 +1077,7 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-26 A · AUD-1036—1040 SET0继承启动边界与后继缺口
 
 [裁决](../../decisions/A_UH2_AUD1036_1040_SET0_INHERITED_SEED_BOUNDARY.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/JCC1B_SEED_NEUTRAL_SET0_INDEPENDENT_AUDIT.md)、[修正候选](../../science/Q-GAP13-5_UH2_CONTINUOUS/jcc1b_seed_neutral_set0_candidate.py)、[结果](../../science/Q-GAP13-5_UH2_CONTINUOUS/jcc1b_seed_neutral_set0_candidate_result.json)。接受1036-1040；撤回自主启动称法；继承两控制差负控；SET0预存/word1021同op/field31仅同值无后继/旧field9替代；下一步内生启动/旧贡献保持/新产物真实消费三问；无新原生/预算/授权；GAP13/U10/Φ OPEN，9b/10未通过。
+
+## 2026-12-27 A · AUD-1041—1044 接受与同步历史宽字符启动/控制中介反馈
+
+[裁决](../../decisions/A_UH2_AUD1041_1044_SYNCED_WIDECHAR_STARTUP.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/JCC1B_SET0_INHERITED_SEED_BOUNDARY_REVISION_AUDIT.md)、[v3程序](../../science/Q-GAP13-5_UH2_CONTINUOUS/jcc1b_set0_inherited_seed_candidate_v3.py)、[v3结果](../../science/Q-GAP13-5_UH2_CONTINUOUS/jcc1b_set0_inherited_seed_candidate_v3_result.json)、[启动分析](../../science/Q-GAP13-5_UH2_CONTINUOUS/jcc1b_synced_widechar_startup_analysis.py)、[完整结果](../../science/Q-GAP13-5_UH2_CONTINUOUS/jcc1b_synced_widechar_startup_analysis_result.json)。纠偏后旧轨迹不变；H=X合法输入启动及patch+明内部NEXT0→WRITE field16→ZERO0→WRITE field9三边切控正证；直接材料产值链0/3、旧phase5–9保持0/5、未产field31；下一步共同保留原旧贡献与新链、源/读者必要性、再次改变形成条件。新分析0原生；独立D待复核；无预算或授权；GAP13/U10/Φ OPEN，9b/10未过。

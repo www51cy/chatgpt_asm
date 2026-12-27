@@ -1,0 +1,1814 @@
+{
+ "D_AUD1036_1040_corrections": {
+  "SET0_word1011_at_initial_state": [
+   1,
+   0,
+   1,
+   1
+  ],
+  "SET0_word1011_preexisting_derived_at_candidate_initial_state": true,
+  "alternative_patch_field16_2_XH_synced": {
+   "all_legal": true,
+   "field31_present": true,
+   "field98_present": true,
+   "stage_material_fields": [
+    [
+     0,
+     [
+      [
+       0,
+       9,
+       2,
+       0
+      ],
+      [
+       0,
+       12,
+       0,
+       1
+      ]
+     ]
+    ],
+    [
+     1,
+     [
+      [
+       0,
+       98,
+       1,
+       2
+      ]
+     ]
+    ],
+    [
+     2,
+     [
+      [
+       0,
+       31,
+       0,
+       2
+      ]
+     ]
+    ]
+   ]
+  },
+  "field31_actual_reader_events_in_10_stages": [
+   {
+    "read_value": 0,
+    "reader": [
+     0,
+     0,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      1
+     ]
+    ],
+    "stage": 2
+   },
+   {
+    "read_value": 2,
+    "reader": [
+     0,
+     0,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      1
+     ]
+    ],
+    "stage": 3
+   }
+  ],
+  "field31_productively_consumed": false,
+  "inherited_seed_negative_controls": {
+   "keep_both": {
+    "all_legal": true,
+    "field31_final_value": 2,
+    "field31_first_changed_to_2_stage": 2,
+    "final_P0_row0": 22,
+    "initial_HX_diff_coords": [
+     [
+      1,
+      2,
+      1,
+      0
+     ],
+     [
+      2,
+      2,
+      2,
+      3
+     ]
+    ],
+    "material_fields": [
+     [
+      0,
+      9
+     ],
+     [
+      0,
+      12
+     ],
+     [
+      0,
+      15
+     ],
+     [
+      0,
+      31
+     ]
+    ],
+    "stages_with_any_commit": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   "sync_both_inherited_controls": {
+    "all_legal": true,
+    "field31_final_value": 0,
+    "field31_first_changed_to_2_stage": null,
+    "final_P0_row0": 6,
+    "initial_HX_diff_coords": [],
+    "material_fields": [],
+    "stages_with_any_commit": []
+   },
+   "sync_row1_field2_P0": {
+    "all_legal": true,
+    "field31_final_value": 2,
+    "field31_first_changed_to_2_stage": 3,
+    "final_P0_row0": 22,
+    "initial_HX_diff_coords": [
+     [
+      2,
+      2,
+      2,
+      3
+     ]
+    ],
+    "material_fields": [
+     [
+      0,
+      9
+     ],
+     [
+      0,
+      12
+     ],
+     [
+      0,
+      31
+     ]
+    ],
+    "stages_with_any_commit": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "sync_row2_field2_P0": {
+    "all_legal": true,
+    "field31_final_value": 2,
+    "field31_first_changed_to_2_stage": 3,
+    "final_P0_row0": 22,
+    "initial_HX_diff_coords": [
+     [
+      1,
+      2,
+      1,
+      0
+     ]
+    ],
+    "material_fields": [
+     [
+      0,
+      9
+     ],
+     [
+      0,
+      12
+     ],
+     [
+      0,
+      31
+     ],
+     [
+      0,
+      96
+     ]
+    ],
+    "stages_with_any_commit": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  "new_candidate_operator_kind_relative_to_archived_offers": [
+   "SET0"
+  ],
+  "new_frozen_primitive_count": 0,
+  "old_field9_cycle_preserved_beyond_stage0": false,
+  "stage1_actor0_WRITE_cut_then_stage2_rederive": {
+   "all_legal": true,
+   "field31_stage2_value": 2,
+   "stage1_committed_maps": [
+    [
+     0,
+     4,
+     "SET0",
+     [
+      1,
+      0,
+      1,
+      1
+     ],
+     [
+      [
+       [
+        0,
+        2
+       ],
+       22
+      ]
+     ]
+    ],
+    [
+     1,
+     48,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      2
+     ],
+     [
+      [
+       [
+        0,
+        9
+       ],
+       0
+      ]
+     ]
+    ],
+    [
+     2,
+     48,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      2
+     ],
+     [
+      [
+       [
+        0,
+        12
+       ],
+       1
+      ]
+     ]
+    ]
+   ],
+   "stage2_material_changes": [
+    [
+     0,
+     31,
+     0,
+     2
+    ]
+   ],
+   "word1021_present_stage2": false
+  },
+  "word1021_same_SET0_operator_not_new_operator": true
+ },
+ "all_candidate_stages_legal": true,
+ "archived_native_material_fields_union": [
+  [
+   0,
+   9
+  ],
+  [
+   0,
+   12
+  ],
+  [
+   0,
+   15
+  ],
+  [
+   0,
+   16
+  ]
+ ],
+ "construction": {
+  "base_boundary": 0,
+  "base_checkpoint_sha256": "fff0cbbebb4e21215834e157f62e832a5b72379dc982a340bea12fefa8b95681",
+  "base_world_digest": "397143baa2b3cf51476d8dbbdc7b98353e5f3cca37caa197a8040c0f8c15cad3",
+  "changed_cell": "actor0 field16 0 -> 1 in both X and H",
+  "complete_checkpoint_image": {
+   "candidate_id": "U1-R-UH-2",
+   "schema": "U1-R-G1-UH2/v1",
+   "world": {
+    "base": {
+     "credit": 53248,
+     "cursor": 0,
+     "profile": "unified",
+     "rows": [
+      [
+       1,
+       2,
+       6,
+       0,
+       2,
+       0,
+       0,
+       0,
+       0,
+       2,
+       2,
+       0,
+       0,
+       1,
+       0,
+       1,
+       1,
+       2,
+       1,
+       0,
+       0,
+       2,
+       1,
+       0,
+       0,
+       2,
+       1,
+       0,
+       0,
+       2,
+       1,
+       0,
+       0,
+       2,
+       1,
+       0,
+       0,
+       2,
+       1,
+       0,
+       0,
+       2,
+       1,
+       0,
+       0,
+       2,
+       1,
+       0,
+       0,
+       2,
+       1,
+       0,
+       0,
+       2,
+       1,
+       0,
+       0,
+       2,
+       1,
+       0,
+       0,
+       2,
+       1,
+       0,
+       0,
+       2,
+       1,
+       0,
+       0,
+       2,
+       1,
+       0,
+       0,
+       2,
+       1,
+       0,
+       0,
+       2,
+       1,
+       0,
+       0,
+       2,
+       1,
+       0,
+       0,
+       2,
+       1,
+       0,
+       0,
+       2,
+       1,
+       0,
+       0,
+       2,
+       1,
+       0,
+       0,
+       2,
+       1,
+       0,
+       0,
+       0
+      ],
+      [
+       1,
+       2,
+       0,
+       0,
+       0,
+       0,
+       0,
+       513,
+       0,
+       2,
+       1,
+       0,
+       0,
+       2,
+       1,
+       0,
+       0,
+       2,
+       1,
+       0,
+       0,
+       2,
+       1,
+       0,
+       0,
+       2,
+       1,
+       0,
+       0,
+       2,
+       1,
+       0,
+       0,
+       2,
+       1,
+       0,
+       0,
+       2,
+       1,
+       0,
+       0,
+       2,
+       1,
+       0,
+       0,
+       2,
+       1,
+       0,
+       0,
+       2,
+       1,
+       0,
+       0,
+       2,
+       1,
+       0,
+       0,
+       0,
+       2,
+       0,
+       2,
+       2,
+       1,
+       0,
+       0,
+       2,
+       1,
+       0,
+       0,
+       2,
+       1,
+       0,
+       0,
+       2,
+       1,
+       0,
+       0,
+       2,
+       1,
+       0,
+       0,
+       2,
+       1,
+       0,
+       0,
+       2,
+       1,
+       0,
+       0,
+       2,
+       1,
+       0,
+       0,
+       2,
+       1,
+       0,
+       0,
+       2,
+       1,
+       0,
+       0,
+       0
+      ],
+      [
+       1,
+       2,
+       3,
+       0,
+       1,
+       0,
+       0,
+       513,
+       0,
+       2,
+       1,
+       0,
+       0,
+       2,
+       1,
+       0,
+       0,
+       2,
+       1,
+       0,
+       0,
+       2,
+       1,
+       0,
+       0,
+       2,
+       1,
+       0,
+       0,
+       2,
+       1,
+       0,
+       0,
+       2,
+       1,
+       0,
+       0,
+       2,
+       1,
+       0,
+       0,
+       2,
+       1,
+       0,
+       0,
+       2,
+       1,
+       0,
+       0,
+       2,
+       1,
+       0,
+       0,
+       2,
+       1,
+       0,
+       0,
+       0,
+       2,
+       0,
+       2,
+       2,
+       1,
+       0,
+       0,
+       2,
+       1,
+       0,
+       0,
+       2,
+       1,
+       0,
+       0,
+       2,
+       1,
+       0,
+       0,
+       2,
+       1,
+       0,
+       0,
+       2,
+       1,
+       0,
+       0,
+       2,
+       1,
+       0,
+       0,
+       2,
+       1,
+       0,
+       0,
+       2,
+       1,
+       0,
+       0,
+       2,
+       1,
+       0,
+       0,
+       0
+      ]
+     ],
+     "schema": "U1-R-G0/v1",
+     "tape": [
+      1114112,
+      1114112,
+      1114112,
+      1114112,
+      1114112,
+      1114112,
+      1114112,
+      1114112,
+      1114112,
+      1114112
+     ],
+     "tick": 0
+    },
+    "history": [
+     [
+      1,
+      2,
+      6,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      2,
+      2,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      2,
+      1,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      2,
+      1,
+      0,
+      0,
+      0,
+      0,
+      513,
+      0,
+      2,
+      1,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0,
+      0,
+      2,
+      0,
+      2,
+      2,
+      1,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      2,
+      2,
+      0,
+      1,
+      0,
+      0,
+      513,
+      0,
+      2,
+      1,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0,
+      0,
+      2,
+      0,
+      2,
+      2,
+      1,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0,
+      0
+     ]
+    ],
+    "schema": "U1-R-G1/v1"
+   }
+  },
+  "corrected_claim": "patch cell itself has zero X-H difference, but original constructed boundary0 retains two inherited control H->X differences; not autonomous seed-free startup",
+  "inherited_initial_H_to_X_differences": [
+   [
+    1,
+    2,
+    1,
+    0
+   ],
+   [
+    2,
+    2,
+    2,
+    3
+   ]
+  ],
+  "initial_patch_cell_X_H_values": [
+   1,
+   1
+  ],
+  "initial_patch_delta_at_cell_X_minus_H": 0,
+  "initial_patch_delta_zero_by_H_sync": true,
+  "new_checkpoint_restore_matches": true,
+  "new_checkpoint_sha256": "7a290543c7d4b7328e75b5c6fbfa08a11e0e18d37186aa9a50b77f9fd5a9b966",
+  "new_checkpoint_world_digest": "ecfbf87b892a7a1379059d28fdfa1fc148b22dfe4c9463ae1342c3e4e0636f09",
+  "other_rows_controls_tape_tick_cursor_credit_history_unchanged": true,
+  "patch_source_value": "existing archived ternary value 1 (e.g. boundary0 actor0 field13=1); no added cells/law/controls"
+ },
+ "controls": {
+  "cut_new_SET0_actor0_addr4": {
+   "all_legal": true,
+   "control_changing_stages": [],
+   "final_P0_row0": 6,
+   "final_row0_material_sample": [
+    0,
+    2,
+    0,
+    1,
+    1,
+    0,
+    2,
+    1,
+    2,
+    1,
+    0,
+    0,
+    2,
+    1,
+    0,
+    0,
+    2,
+    1,
+    0,
+    0,
+    2,
+    1,
+    0,
+    0,
+    2,
+    1
+   ],
+   "material_changing_stages": [
+    [
+     0,
+     [
+      [
+       0,
+       9,
+       2,
+       0
+      ],
+      [
+       0,
+       12,
+       0,
+       1
+      ]
+     ]
+    ],
+    [
+     1,
+     [
+      [
+       0,
+       15,
+       1,
+       2
+      ]
+     ]
+    ]
+   ],
+   "material_fields": [
+    [
+     0,
+     9
+    ],
+    [
+     0,
+     12
+    ],
+    [
+     0,
+     15
+    ]
+   ]
+  },
+  "cut_new_actor0_addr0_WRITE": {
+   "all_legal": true,
+   "control_changing_stages": [
+    [
+     1,
+     [
+      [
+       0,
+       2,
+       6,
+       22
+      ]
+     ]
+    ]
+   ],
+   "final_P0_row0": 22,
+   "final_row0_material_sample": [
+    0,
+    2,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    2,
+    1,
+    0,
+    0,
+    2,
+    1,
+    0,
+    0,
+    2,
+    1,
+    0,
+    0,
+    2,
+    1,
+    0,
+    0,
+    2,
+    1
+   ],
+   "material_changing_stages": [
+    [
+     0,
+     [
+      [
+       0,
+       9,
+       2,
+       0
+      ],
+      [
+       0,
+       12,
+       0,
+       1
+      ]
+     ]
+    ]
+   ],
+   "material_fields": [
+    [
+     0,
+     9
+    ],
+    [
+     0,
+     12
+    ]
+   ]
+  },
+  "cut_old1_actor1_addr48": {
+   "all_legal": true,
+   "control_changing_stages": [
+    [
+     1,
+     [
+      [
+       0,
+       2,
+       6,
+       24
+      ]
+     ]
+    ]
+   ],
+   "final_P0_row0": 24,
+   "final_row0_material_sample": [
+    2,
+    2,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    2,
+    1,
+    0,
+    0,
+    2,
+    1,
+    0,
+    0,
+    2,
+    1,
+    0,
+    0,
+    2,
+    1,
+    0,
+    0,
+    2,
+    1
+   ],
+   "material_changing_stages": [
+    [
+     0,
+     [
+      [
+       0,
+       12,
+       0,
+       1
+      ]
+     ]
+    ]
+   ],
+   "material_fields": [
+    [
+     0,
+     12
+    ]
+   ]
+  },
+  "cut_old2_actor2_addr48": {
+   "all_legal": true,
+   "control_changing_stages": [
+    [
+     1,
+     [
+      [
+       0,
+       2,
+       6,
+       87
+      ]
+     ]
+    ]
+   ],
+   "final_P0_row0": 87,
+   "final_row0_material_sample": [
+    0,
+    2,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    2,
+    1,
+    0,
+    0,
+    2,
+    1,
+    0,
+    0,
+    2,
+    1,
+    0,
+    0,
+    2,
+    1,
+    0,
+    0,
+    2,
+    1
+   ],
+   "material_changing_stages": [
+    [
+     0,
+     [
+      [
+       0,
+       9,
+       2,
+       0
+      ]
+     ]
+    ]
+   ],
+   "material_fields": [
+    [
+     0,
+     9
+    ]
+   ]
+  },
+  "cut_old_both": {
+   "all_legal": true,
+   "control_changing_stages": [],
+   "final_P0_row0": 6,
+   "final_row0_material_sample": [
+    2,
+    2,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    2,
+    1,
+    0,
+    0,
+    2,
+    1,
+    0,
+    0,
+    2,
+    1,
+    0,
+    0,
+    2,
+    1,
+    0,
+    0,
+    2,
+    1
+   ],
+   "material_changing_stages": [],
+   "material_fields": []
+  }
+ },
+ "inherited_seed_dependent_in_absent_window": true,
+ "native_step_calls": 0,
+ "new_expressions_outside_archived_prefix": [
+  [
+   0,
+   4,
+   "SET0",
+   [
+    1,
+    0,
+    1,
+    1
+   ]
+  ],
+  [
+   0,
+   4,
+   "SET0",
+   [
+    1,
+    0,
+    2,
+    1
+   ]
+  ]
+ ],
+ "new_material_fields_outside_archived_native_material_repertoire": [
+  [
+   0,
+   31,
+   0,
+   2
+  ]
+ ],
+ "new_material_fields_outside_closed_suffix": [
+  [
+   0,
+   15,
+   1,
+   2
+  ],
+  [
+   0,
+   31,
+   0,
+   2
+  ]
+ ],
+ "old_actors_products_required_for_SET0_computed_P0": {
+  "baseline_P0_row0_final": 22,
+  "cut_SET0_material_fields": [
+   [
+    0,
+    9
+   ],
+   [
+    0,
+    12
+   ],
+   [
+    0,
+    15
+   ]
+  ],
+  "cut_actor0_WRITE_material_fields": [
+   [
+    0,
+    9
+   ],
+   [
+    0,
+    12
+   ]
+  ],
+  "cut_old1_P0_final": 24,
+  "cut_old2_P0_final": 87,
+  "cut_old_both_P0_final": 6
+ },
+ "patch_delta_zero": true,
+ "schema": "u1r-uh2-jcc1b-set0-inherited-seed-candidate-v3-aud1041-1044",
+ "scope": "finite constructed zero-native-transition candidate; initial one-cell constant change in X/H synced; no added cells/law/budget/authorization; requires independent D review before any native test",
+ "scope_evaluation": {
+  "continuation_after_stage3_exhausts_empty_participants": true,
+  "full_recursive_accumulation_or_natural_origin_proven": false,
+  "machine_history_products_activate_preexisting_SET0_expression_with_inherited_startup_controls": true,
+  "new_SET0_control_output_P0_22_consumed_by_actor0_WRITE_to_new_field31": true,
+  "new_field31_subsequently_consumed_by_another_mechanism": false,
+  "note": "candidate activates a preexisting SET0 using history products with inherited startup differences and new control-to-material downstream production; does not preserve later old cycle or recursive accumulation; constructed pure model, not native capability",
+  "old_contributions_used_in_new_control_value": true,
+  "old_phase_cycle_preserved_beyond_initial_contribution": false,
+  "seed_free_autonomous_start_proven": false
+ },
+ "stage_summary": [
+  {
+   "P0_after": [
+    6,
+    0,
+    3
+   ],
+   "R0_after": [
+    2,
+    0,
+    1
+   ],
+   "committed_maps": [
+    [
+     1,
+     48,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      2
+     ],
+     [
+      [
+       [
+        0,
+        9
+       ],
+       0
+      ]
+     ]
+    ],
+    [
+     2,
+     48,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      2
+     ],
+     [
+      [
+       [
+        0,
+        12
+       ],
+       1
+      ]
+     ]
+    ]
+   ],
+   "control_changes_vs_G": [],
+   "cost": 40708,
+   "material_changes_vs_G": [
+    [
+     0,
+     9,
+     2,
+     0
+    ],
+    [
+     0,
+     12,
+     0,
+     1
+    ]
+   ],
+   "stage": 0,
+   "status": "COMMIT"
+  },
+  {
+   "P0_after": [
+    22,
+    0,
+    3
+   ],
+   "R0_after": [
+    2,
+    0,
+    1
+   ],
+   "committed_maps": [
+    [
+     0,
+     0,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      1
+     ],
+     [
+      [
+       [
+        0,
+        15
+       ],
+       2
+      ]
+     ]
+    ],
+    [
+     0,
+     4,
+     "SET0",
+     [
+      1,
+      0,
+      1,
+      1
+     ],
+     [
+      [
+       [
+        0,
+        2
+       ],
+       22
+      ]
+     ]
+    ],
+    [
+     1,
+     48,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      2
+     ],
+     [
+      [
+       [
+        0,
+        9
+       ],
+       0
+      ]
+     ]
+    ],
+    [
+     2,
+     48,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      2
+     ],
+     [
+      [
+       [
+        0,
+        12
+       ],
+       1
+      ]
+     ]
+    ]
+   ],
+   "control_changes_vs_G": [
+    [
+     0,
+     2,
+     6,
+     22
+    ]
+   ],
+   "cost": 40721,
+   "material_changes_vs_G": [
+    [
+     0,
+     15,
+     1,
+     2
+    ]
+   ],
+   "stage": 1,
+   "status": "COMMIT"
+  },
+  {
+   "P0_after": [
+    22,
+    0,
+    3
+   ],
+   "R0_after": [
+    2,
+    0,
+    1
+   ],
+   "committed_maps": [
+    [
+     0,
+     0,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      1
+     ],
+     [
+      [
+       [
+        0,
+        31
+       ],
+       2
+      ]
+     ]
+    ],
+    [
+     0,
+     4,
+     "SET0",
+     [
+      1,
+      0,
+      2,
+      1
+     ],
+     [
+      [
+       [
+        0,
+        2
+       ],
+       22
+      ]
+     ]
+    ]
+   ],
+   "control_changes_vs_G": [],
+   "cost": 40721,
+   "material_changes_vs_G": [
+    [
+     0,
+     31,
+     0,
+     2
+    ]
+   ],
+   "stage": 2,
+   "status": "COMMIT"
+  },
+  {
+   "P0_after": [
+    22,
+    0,
+    3
+   ],
+   "R0_after": [
+    2,
+    0,
+    1
+   ],
+   "committed_maps": [
+    [
+     0,
+     0,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      1
+     ],
+     [
+      [
+       [
+        0,
+        31
+       ],
+       2
+      ]
+     ]
+    ]
+   ],
+   "control_changes_vs_G": [],
+   "cost": 40721,
+   "material_changes_vs_G": [],
+   "stage": 3,
+   "status": "COMMIT"
+  },
+  {
+   "P0_after": [
+    22,
+    0,
+    3
+   ],
+   "R0_after": [
+    2,
+    0,
+    1
+   ],
+   "committed_maps": [],
+   "control_changes_vs_G": [],
+   "cost": 40721,
+   "material_changes_vs_G": [],
+   "stage": 4,
+   "status": "COMMIT"
+  },
+  {
+   "P0_after": [
+    22,
+    0,
+    3
+   ],
+   "R0_after": [
+    2,
+    0,
+    1
+   ],
+   "committed_maps": [],
+   "control_changes_vs_G": [],
+   "cost": 40721,
+   "material_changes_vs_G": [],
+   "stage": 5,
+   "status": "COMMIT"
+  },
+  {
+   "P0_after": [
+    22,
+    0,
+    3
+   ],
+   "R0_after": [
+    2,
+    0,
+    1
+   ],
+   "committed_maps": [],
+   "control_changes_vs_G": [],
+   "cost": 40721,
+   "material_changes_vs_G": [],
+   "stage": 6,
+   "status": "COMMIT"
+  },
+  {
+   "P0_after": [
+    22,
+    0,
+    3
+   ],
+   "R0_after": [
+    2,
+    0,
+    1
+   ],
+   "committed_maps": [],
+   "control_changes_vs_G": [],
+   "cost": 40721,
+   "material_changes_vs_G": [],
+   "stage": 7,
+   "status": "COMMIT"
+  },
+  {
+   "P0_after": [
+    22,
+    0,
+    3
+   ],
+   "R0_after": [
+    2,
+    0,
+    1
+   ],
+   "committed_maps": [],
+   "control_changes_vs_G": [],
+   "cost": 40721,
+   "material_changes_vs_G": [],
+   "stage": 8,
+   "status": "COMMIT"
+  },
+  {
+   "P0_after": [
+    22,
+    0,
+    3
+   ],
+   "R0_after": [
+    2,
+    0,
+    1
+   ],
+   "committed_maps": [],
+   "control_changes_vs_G": [],
+   "cost": 40721,
+   "material_changes_vs_G": [],
+   "stage": 9,
+   "status": "COMMIT"
+  }
+ ],
+ "status": "ZERO_NATIVE_TRANSITION_PATCH_DELTA_ZERO_INHERITED_SEED_DEPENDENT"
+}

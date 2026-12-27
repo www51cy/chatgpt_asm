@@ -1134,9 +1134,12 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 
 [裁决](../../decisions/A_UH2_SEGMENTED_ARCHIVE_PREFLIGHT.md)、[程序](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_segmented_archive_preflight.py)、[结果](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_segmented_archive_preflight_result.json)。继承aa6a7031；宿主侧零原生预检。既有真实JCC1b10事件+11检查点按4/4/2拍分3段确定性gzip(mtime0)，manifest SHA c8729659…；10事件tick连续、11检查点restore规范字节及段checkpoint链一致，验10/11/3；双seed一致。二次O_EXCL claim拒绝；篡改event/缺文件/错序/无MANIFEST残片拒绝；前2段崩溃resume补第3段得到同SHA并复验。资源：tape68488 tokens/361103B，逐拍事件+检查点未压缩重复下界49,462,444,528B；当前free 800GiB桶>下界，但非预算/压缩吞吐证明；全68488拍归档未构造。真实出生0、自主连接/递归未证；D与用户新一次性授权前无原生；S01/GAP13/U10/Φ OPEN，9b/10未过。下一步D复核及若获预算授权的流式分段准入。
 
-
 ## 2026-12-27 A · UH2原始开局分段原件归档与宿主资源预检
 
 [裁决](../../decisions/A_UH2_ORIGIN200_SEGMENT_ARCHIVE_AND_RESOURCE_ADMISSION.md)、[分段实现](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_segment_archive.py)、[验收](../../science/Q-GAP13-5_UH2_CONTINUOUS/verify_uh2_segment_archive.py)、[结果](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_segment_archive_result.json)、[未授权草案](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_origin200_long_run_admission_draft.json)。继承aa6a7031。JCC1b三段41原件470字段保持，头ec18e4f1…，16负控、11次实际进程退出，双seed核心fa984f5b…；0 native。1024非事件完整词带I/O单元实测26.19MB磁盘、拟定全程限额和预留9.547GB、当前19.308GB可用，非运行耗时/未来大小保证。科学能力增量0；同一原根固定物理下一步仅实际长程runner、一次性事务/异常保存和远端容量准入，独立D及新用户明示授权前不调用机器转移。S01/GAP13/U10/Φ OPEN、9b/10未过。
 
 并行54140de8的短程封段/claim预检及原件保留；本轮只作不同宿主交叉验证、真实进程退出和完整词带容量补证，最终长程runner整合为单一raw归档接口，不维护两套正式平台。
+
+## 2026-12-27 A · UH2打包分段流与有界INDEX零原生预检
+
+[裁决](../../decisions/A_UH2_PACKED_SEGMENT_PREFLIGHT.md)、[程序](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_packed_segment_preflight.py)、[结果](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_packed_segment_preflight_result.json)。并行继承54140de8（远端b438已含另一原根分段归档与资源预检；本项仅作比较性宿主预检，不维持第二套正式raw格式）；真实JCC1b10事件+11检查点按4/4/2分3段打包JSONL-gzip，段清单+INDEX SHA6a6b1c9d…/590B；10事件逐tick身份、10段后+根=11检查点restore及链一致。短真实样本压缩6760B vs逐文件14093B省7333B(仅短样本)；双seed一致/0原生。二次claim/篡改/缺流/无INDEX残片拒绝；resume同INDEX复验。全长结构计数N68488，段4/64/256/1024→17122/1071/268/67段、51368/3215/806/203文件，未压缩下界49,462,444,528B不变；未构造全长。真实出生0/自主连接/递归未证；D及用户新一次性授权前无原生；S01/GAP13/U10/Φ OPEN，9b/10未过；下一步D复核、授权后流式分段实准入。

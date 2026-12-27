@@ -41,17 +41,24 @@ def pure_offer_eligible(G, H, tick):
     return offers, eligible, active, occ
 
 def main():
-    raw_b = [gzip.decompress((RUN / ('boundary_%02d.json.gz' % i)).read_bytes()) for i in range(11)]
-    raw_e = [gzip.decompress((RUN / ('event_%02d.json.gz' % i)).read_bytes()) for i in range(1, 11)]
+    raw_b_gz = [(RUN / ('boundary_%02d.json.gz' % i)).read_bytes() for i in range(11)]
+    raw_e_gz = [(RUN / ('event_%02d.json.gz' % i)).read_bytes() for i in range(1, 11)]
+    raw_b = [gzip.decompress(x) for x in raw_b_gz]
+    raw_e = [gzip.decompress(x) for x in raw_e_gz]
     bdoc = [json.loads(x) for x in raw_b]; ev = [json.loads(x) for x in raw_e]
     bounds = []
     for doc in bdoc:
         w = doc['image']['world']; b = w['base']
         bounds.append({'rows': tuple(tuple(int(x) for x in r) for r in b['rows']),
                        'history': tuple(tuple(int(x) for x in r) for r in w['history']),
-                       'tick': int(b['tick']), 'cursor': int(b['cursor']), 'credit': int(b['credit'])})
+                       'tick': int(b['tick']), 'cursor': int(b['cursor']), 'credit': int(b['credit']),
+                       'tape': tuple(int(x) for x in b['tape'])})
     assert uh.restore_uh2(raw_b[0]).digest() == START_DIGEST
     assert uh.restore_uh2(raw_b[10]).digest() == END_DIGEST
+    boundary_world_digests = [uh.restore_uh2(x).digest() for x in raw_b]
+    boundary_meta = [[i, bounds[i]['tick'], bounds[i]['cursor'], bounds[i]['credit'],
+                      list(bounds[i]['tape'])] for i in range(11)]
+    zero0_support_ledger = []
     # distinct structural identities and first/last participation
     identity_stages = {}
     identity_full_variants = {}
@@ -78,6 +85,29 @@ def main():
                 if any(k == [0, 2] for k, _ in writes):
                     ctrl_maps.append({'actor': int(r['actor']), 'address': int(r['address']), 'kind': r['kind'],
                                       'word': [int(x) for x in r['word']], 'writes': writes})
+        # exact ZERO0 control relation support ledger at this stage
+        r0 = rel.derive(G, 0, 4, s, occ, active)
+        zero0_valid = bool(r0 is not None and r0.kind == 'ZERO0')
+        zero0_eff = sorted(uh._effective_reads(r0)) if zero0_valid else []
+        delta_keys_here = sorted(ub._delta_dict(H, G).keys())
+        zero0_support = sorted(set(zero0_eff) & set(delta_keys_here)) if zero0_valid else []
+        zero0_eligible_here = bool(zero0_valid and r0.writes and zero0_support)
+        zero0_committed_here = bool(zero0_valid and any(
+            int(r['actor']) == 0 and int(r['address']) == 4 and r['kind'] == 'ZERO0'
+            and tuple(int(x) for x in r['word']) == tuple(int(x) for x in r0.word)
+            and tuple((tuple(int(x) for x in k), int(v)) for k, v in r['writes'])
+                == tuple((tuple(int(x) for x in k), int(v)) for k, v in r0.writes)
+            for r in ev_maps))
+        zero0_p0_change = bool(zero0_committed_here and int(G[0][st.P0]) != int(Y[0][st.P0]))
+        zero0_support_ledger.append({
+            'stage': s, 'tick': s, 'zero0_derived_exact': zero0_valid,
+            'word': None if not zero0_valid else [int(x) for x in r0.word],
+            'effective_read_keys': [[int(k[0]), int(k[1])] for k in zero0_eff],
+            'delta_keys': [[int(k[0]), int(k[1])] for k in delta_keys_here],
+            'support_keys_eff_intersect_delta': [[int(k[0]), int(k[1])] for k in zero0_support],
+            'eligible_with_support': zero0_eligible_here,
+            'committed': zero0_committed_here, 'actual_p0_control_change': zero0_p0_change,
+        })
         stage_records.append({
             'stage': s, 'tick': s, 'token': int(ev[s]['token']),
             'input_changes_count': len(ev[s].get('input_changes', [])),
@@ -92,6 +122,34 @@ def main():
             'boundary_rows_digest': hashlib.sha256(json.dumps(Y).encode()).hexdigest(),
             'boundary_history_digest': hashlib.sha256(json.dumps(Hn).encode()).hexdigest(),
         })
+    zero0_eff_union = set()
+    for x in zero0_support_ledger:
+        for c in x['effective_read_keys']:
+            zero0_eff_union.add(tuple(c))
+    future_write_targets_by_stage = {}
+    future_eff_intersections = {}
+    for s in range(6, 10):
+        targets = set()
+        for r in ev[s]['committed_participating']:
+            for k, v in r['writes']:
+                targets.add((int(k[0]), int(k[1])))
+        future_write_targets_by_stage[str(s)] = [list(c) for c in sorted(targets)]
+        future_eff_intersections[str(s)] = [list(c) for c in sorted(targets & zero0_eff_union)]
+    zero0_counts = {
+        'derived_exact_stages': [x['stage'] for x in zero0_support_ledger if x['zero0_derived_exact']],
+        'eligible_support_stages': [x['stage'] for x in zero0_support_ledger if x['eligible_with_support']],
+        'committed_stages': [x['stage'] for x in zero0_support_ledger if x['committed']],
+        'actual_control_change_stages': [x['stage'] for x in zero0_support_ledger if x['actual_p0_control_change']],
+        'second_initial_commit_same_control_stage5': [
+            x['stage'] for x in zero0_support_ledger
+            if x['committed'] and x['stage'] > min([y['stage'] for y in zero0_support_ledger if y['committed']] or [99])],
+        'post_stage5_effective_reactivation_stages': [
+            x['stage'] for x in zero0_support_ledger if x['stage'] > 5 and (x['eligible_with_support'] or x['committed'])],
+        'later_effective_reactivation_count_after_stage5': len([
+            x['stage'] for x in zero0_support_ledger if x['stage'] > 5 and (x['eligible_with_support'] or x['committed'])]),
+        'effective_read_key_union': [list(c) for c in sorted(zero0_eff_union)],
+        'future_committed_write_targets_intersect_zero0_eff_after_stage5': future_eff_intersections,
+    }
     first_seen = {repr(k): {'key': [k[0], k[1], k[2], list(k[3]), [[list(wc), int(wv)] for wc, wv in k[4]]],
                             'stages': identity_stages[k], 'full_read_variants_count': len(identity_full_variants[k])}
                   for k in sorted(identity_stages, key=lambda z: (identity_stages[z][0], repr(z)))}
@@ -109,22 +167,60 @@ def main():
     successor_new = [k for k, stg in identity_stages.items() if stg[0] == 5]
     post_stage5_new = [k for k, stg in identity_stages.items() if stg[0] > 5]
     # next-control-successor criteria applied to complete effective state
+    rows_hist_period2 = all([a, b] in rows_hist_equal_pairs for a, b in ([6, 8], [7, 9], [8, 10]))
+    complete_world_equal_pairs = [[a, b] for a in range(11) for b in range(a + 1, 11)
+                                  if boundary_world_digests[a] == boundary_world_digests[b]]
     constraints = {
-        'NCS_1_complete_future_effective_state': True,
+        'NCS1_is_finite_candidate_constraint_not_universal_sufficient_theorem': True,
         'target_control_mechanism_formed_from_history_product': any(k[2] == 'ZERO0' for k in zero0_keys),
         'control_mechanism_persists_beyond_single_step': any(len(identity_stages[k]) >= 2 for k in zero0_keys),
-        'new_effective_identity_formed_after_control_stage4': len(successor_new) > 0,
-        'new_effective_identity_formed_after_stage5': len(post_stage5_new) > 0,
-        'complete_rows_more_history_period2_after_stage5': all([a, b] in rows_hist_equal_pairs for a, b in ([6, 8], [7, 9], [8, 10])),
+        'new_submitted_proposal_identity_including_writes_after_control_stage4': len(successor_new) > 0,
+        'new_operator_expression_identity_after_control_stage4_proven': False,
+        'new_submitted_proposal_identity_including_writes_after_stage5': len(post_stage5_new) > 0,
+        'new_expression_function_after_stage5_proven': False,
+        'rows_history_period2_pairs_after_stage5_computed': rows_hist_period2,
+        'complete_checkpoint_world_equal_pairs_computed': complete_world_equal_pairs,
+        'complete_future_state_period_after_stage5_proved': False if not complete_world_equal_pairs else True,
         'observed_window_satisfies_new_control_sustained_distinct_successor': bool(
-            successor_new and post_stage5_new and not all([x, x + 2] in rows_hist_equal_pairs for x in (6, 7, 8))),
+            successor_new and post_stage5_new and not rows_hist_period2),
+        'zero0_later_effective_reactivation_stages_computed': zero0_counts['post_stage5_effective_reactivation_stages'],
+        'zero0_future_self_reactivation_observed': bool(zero0_counts['post_stage5_effective_reactivation_stages']),
     }
+    expression_keys = {}
+    locus_kind_keys = {}
+    for sstage, evv in enumerate(ev):
+        for r in evv['committed_participating']:
+            ek = (int(r['actor']), int(r['address']), r['kind'], tuple(int(x) for x in r['word']))
+            lk = (int(r['actor']), int(r['address']), r['kind'])
+            expression_keys.setdefault(ek, []).append(sstage)
+            locus_kind_keys.setdefault(lk, []).append(sstage)
+    boundary_remaining = [len(bounds[i]['tape']) - int(bounds[i]['cursor']) for i in range(11)]
+    pair_diff_meta = {}
+    for a, b in rows_hist_equal_pairs:
+        pair_diff_meta[f'{a}-{b}'] = {
+            'ticks': [bounds[a]['tick'], bounds[b]['tick']],
+            'cursors': [bounds[a]['cursor'], bounds[b]['cursor']],
+            'credits': [bounds[a]['credit'], bounds[b]['credit']],
+            'remaining_tape': [boundary_remaining[a], boundary_remaining[b]],
+            'world_digests': [boundary_world_digests[a], boundary_world_digests[b]],
+            'complete_world_equal': boundary_world_digests[a] == boundary_world_digests[b],
+        }
     result = {
-        'schema': 'u1r-uh2-jcc1b-native10-complete-effective-state-control-v1',
+        'schema': 'u1r-uh2-jcc1b-native10-complete-effective-state-control-v2-aud1015-1018',
+        'expression_identity_count_actor_address_kind_word': len(expression_keys),
+        'expression_identity_first_stages': {
+            repr(k): min(v) for k, v in sorted(expression_keys.items(), key=lambda kv: (min(kv[1]), repr(kv[0])))},
+        'locus_kind_identity_count': len(locus_kind_keys),
+        'submitted_proposal_identity_count_including_writes': len(first_seen),
+        'boundary_remaining_tape': boundary_remaining,
+        'rows_hist_equal_pair_complete_difference_details': pair_diff_meta,
         'status': 'ZERO_NATIVE_TRANSITION_ANALYSIS_ARCHIVED_ORIGINALS',
         'audit_ref': 'AUD-1011-1014',
-        'source_boundary_gzip_sha256': [hashlib.sha256(x).hexdigest() for x in raw_b],
-        'source_event_gzip_sha256': [hashlib.sha256(x).hexdigest() for x in raw_e],
+        'source_boundary_decompressed_sha256_NOT_gzip_container': [hashlib.sha256(x).hexdigest() for x in raw_b],
+        'source_event_decompressed_sha256_NOT_gzip_container': [hashlib.sha256(x).hexdigest() for x in raw_e],
+        'source_boundary_gzip_container_sha256': [hashlib.sha256(x).hexdigest() for x in raw_b_gz],
+        'source_event_gzip_container_sha256': [hashlib.sha256(x).hexdigest() for x in raw_e_gz],
+        'hash_scope_correction': 'previous labels said gzip_sha256 but hashed decompressed original bytes; both now distinguished',
         'start_digest': START_DIGEST, 'end_digest': END_DIGEST,
         'stage_effective_states': stage_records,
         'structural_identity_repertoire': first_seen,
@@ -134,17 +230,32 @@ def main():
         'zero0_control_identities': [[k[0], k[1], k[2], list(k[3]), [[list(wc), int(wv)] for wc, wv in k[4]]] for k in zero0_keys],
         'complete_rows_history_equal_boundary_pairs': rows_hist_equal_pairs,
         'NCS1_constraint_evaluation': constraints,
+        'complete_boundary_world_digests': boundary_world_digests,
+        'boundary_tick_cursor_credit_tape': boundary_meta,
+        'zero0_control_support_ledger': zero0_support_ledger,
+        'zero0_activation_counts': zero0_counts,
         'summary': {
-            'structural_identity_count': len(first_seen),
+            'structural_identity_count_including_writes': len(first_seen),
+            'expression_identity_count_actor_address_kind_word': len(expression_keys),
+            'locus_kind_identity_count': len(locus_kind_keys),
+            'rows_hist_equal_pairs_complete_world_all_different': all(
+                boundary_world_digests[a] != boundary_world_digests[b] for a, b in rows_hist_equal_pairs),
+            'boundary10_eof_cursor_equals_tape_len': bool(bounds[10]['cursor'] == len(bounds[10]['tape'])),
+            'complete_pair_difference_details': pair_diff_meta,
             'zero0_identity_count': len(zero0_keys),
             'successor_identity_formed_at_stage5_count': len(successor_new),
             'new_identity_count_after_stage5': len(post_stage5_new),
             'rows_hist_period2_pairs_boundary': [p for p in rows_hist_equal_pairs if p[1] - p[0] == 2],
             'control_path_p0_sequence_boundaries': [[b['tick'], [int(r[st.P0]) for r in b['rows']]] for b in bounds],
             'observed_new_control_sustained_distinct_successor': constraints['observed_window_satisfies_new_control_sustained_distinct_successor'],
-            'negative_reason': ('control mechanism ZERO0 participates only at stages 4/5 and after stage5 no new structural relation identity appears; '
-                                'stage5 new WRITE9=2 repeats with old WRITE producers in a complete rows+history period-2 regime (boundary pairs (6,8),(7,9),(8,10)); '
-                                'thus no sustained distinct successor mechanism in this archived window'),
+            'zero0_counts': zero0_counts,
+            'complete_checkpoint_world_digests_distinct_count': len(set(boundary_world_digests)),
+            'complete_world_equal_pairs': complete_world_equal_pairs,
+            'complete_future_state_periodicity_not_proved': len(complete_world_equal_pairs) == 0,
+            'negative_reason': ('control mechanism ZERO0 is exact derived six stages but eligible/committed only stages4/5, actual control change only stage4; '
+                                'after stage5 no new structural identity or future committed write intersects its effective-read keys; '
+                                'stage5 WRITE9=2 repeats with old producers in local rows+history period-2 (pairs boundary 6,8;7,9;8,10) while all 11 complete checkpoint world digests differ; '
+                                'no later effective reactivation or sustained distinct successor mechanism in this archived window; not NCS1 universal proof'),
         },
         'native_step_calls': len(forbidden),
         'scope': 'pure frozen-relation projection and complete-state equality on archived originals; controls included; no new native run/budget/admission; initial externally constructed; finite period2 not invalidated as old capability but not Stage9 accumulation',
@@ -156,6 +267,7 @@ def main():
                       'post5_new': [repr(k) for k in post_stage5_new],
                       'rows_hist_pairs': rows_hist_equal_pairs,
                       'observed_new_control_sustained': constraints['observed_window_satisfies_new_control_sustained_distinct_successor'],
+                      'zero0_counts': zero0_counts, 'complete_world_distinct': len(set(boundary_world_digests)),
                       'p0_seq': result['summary']['control_path_p0_sequence_boundaries']}, sort_keys=True))
 
 if __name__ == '__main__':

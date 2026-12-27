@@ -91,7 +91,8 @@ def main():
             r0 is not None and r0.kind == 'ZERO0'
             and tuple(int(x) for x in r0.word) == (1, 0, 2, 2)
             and tuple((tuple(int(x) for x in k), int(v)) for k, v in r0.writes) == (((0, 2), 0),))
-        zero0_valid = bool(r0 is not None and r0.kind == 'ZERO0')
+        # exact mechanism identity must include word and writes for support/activation chain
+        zero0_valid = zero0_word_writes_exact
         zero0_eff = sorted(uh._effective_reads(r0)) if zero0_valid else []
         delta_keys_here = sorted(ub._delta_dict(H, G).keys())
         zero0_support = sorted(set(zero0_eff) & set(delta_keys_here)) if zero0_valid else []
@@ -188,14 +189,36 @@ def main():
             x['stage'] for x in zero0_support_ledger if x['stage'] > 5 and (x['eligible_with_support'] or x['committed'])],
         'later_effective_reactivation_count_after_stage5_descriptive_window': len([
             x['stage'] for x in zero0_support_ledger if x['stage'] > 5 and (x['eligible_with_support'] or x['committed'])]),
-        'post_stage5_non_self_endogenous_support_producer_active_stages': [
-            x['stage'] for x in zero0_support_ledger
-            if x['stage'] > 5 and x['eligible_with_support']
-            and x['support_closure_all_offers']['non_self_offers_count'] > 0
-            and len(x['support_closure_all_offers']['offers_changing_zero0_eff_coords']) > 0],
         'effective_read_key_union': [list(c) for c in sorted(zero0_eff_union)],
         'future_committed_write_targets_intersect_zero0_eff_after_stage5': future_eff_intersections,
     }
+    zero0_eff_by_stage = {x['stage']: set(tuple(c) for c in x['effective_read_keys']) for x in zero0_support_ledger}
+    for x in zero0_support_ledger:
+        ss = x['stage']
+        if ss == 0:
+            x['non_self_prior_stage_realized_writes_into_zero0_eff'] = []
+            continue
+        Gprev = bounds[ss - 1]['rows']; Yprev = bounds[ss]['rows']
+        sources = []
+        for rr in ev[ss - 1]['committed_participating']:
+            is_self_prev = (int(rr['actor']) == 0 and int(rr['address']) == 4 and rr['kind'] == 'ZERO0'
+                            and tuple(int(z) for z in rr['word']) == (1, 0, 2, 2)
+                            and tuple((tuple(int(z) for z in k), int(v)) for k, v in rr['writes']) == (((0, 2), 0),))
+            if is_self_prev:
+                continue
+            for wk, wv in rr['writes']:
+                c = (int(wk[0]), int(wk[1]))
+                if (c in zero0_eff_by_stage[ss] and int(Yprev[c[0]][c[1]]) == int(wv)
+                        and int(Gprev[c[0]][c[1]]) != int(wv)):
+                    sources.append({'stage': ss - 1, 'producer': [int(rr['actor']), int(rr['address']), rr['kind'],
+                                                                 list(rr['word']), [[list(k), int(v)] for k, v in rr['writes']]],
+                                    'coord': list(c), 'pre': int(Gprev[c[0]][c[1]]), 'value': int(wv)})
+        x['non_self_prior_stage_realized_writes_into_zero0_eff'] = sources
+    for x in zero0_support_ledger:
+        pass
+    zero0_counts['post_stage5_non_self_endogenous_support_producer_active_stages'] = [
+        x['stage'] for x in zero0_support_ledger
+        if x['stage'] > 5 and x['eligible_with_support'] and x['non_self_prior_stage_realized_writes_into_zero0_eff']]
     offers6_9 = [x['support_closure_all_offers'] for x in zero0_support_ledger if x['stage'] >= 6]
     support_closure_summary = {
         'stages': [x['stage'] for x in offers6_9],
@@ -213,7 +236,8 @@ def main():
         'zero0_writes_target_P0_value_fixed_0': True,
         'legal_P0_domain': [0, 91],
         'legal_P0_value_count': 92,
-        'actual_P0_change_iff_pre_P0_nonzero': True,
+        'conditioned_on_exact_ZERO0_legal_commit_and_its_write_realized': True,
+        'actual_P0_change_iff_pre_P0_nonzero_under_that_premise': True,
         'nonzero_pre_count_that_can_change_to_0': 91,
         'pre_zero_count_that_cannot_change': 1,
         'observed_post_stage5_actual_P0_value': int(bounds[6]['rows'][0][st.P0]),

@@ -1057,3 +1057,7 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-26 A · AUD-1019—1022 接受与MPS-1互供约束
 
 [裁决](../../decisions/A_UH2_AUD1019_1022_SUPPORT_CLOSURE_RESET_PRECONDITION.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/JCC1B_NATIVE10_REACTIVATION_GAP_INDEPENDENT_AUDIT.md)、[控制程序](../../science/Q-GAP13-5_UH2_CONTINUOUS/jcc1b_native10_complete_effective_state_control_analysis.py)、[结果](../../science/Q-GAP13-5_UH2_CONTINUOUS/jcc1b_native10_complete_effective_state_control_result.json)。接受1019-1022；14 offers/非self10写改变支持0；48子集有限阴性；P0前置0吸收/92域仅非零可change；A通用字段修正为描述；下一MPS-1机制互供组合；不修ZERO0/外重置/增格；无新原生/预算/授权；GAP13/U10/Φ OPEN，9b/10未通过。
+
+## 2026-12-26 A · AUD-1023—1026 互供阶梯与RSO-1约束
+
+[裁决](../../decisions/A_UH2_AUD1023_1026_MUTUAL_PRODUCTIVE_RESTORATIVE.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/JCC1B_NATIVE10_MUTUAL_SUPPLY_INDEPENDENT_AUDIT.md)、[控制程序](../../science/Q-GAP13-5_UH2_CONTINUOUS/jcc1b_native10_complete_effective_state_control_analysis.py)、[结果](../../science/Q-GAP13-5_UH2_CONTINUOUS/jcc1b_native10_complete_effective_state_control_result.json)。接受1023-1026；前段4生产性vs后段4恢复性互供(rows0/4,H4/4)，44投影/8边；精确身份/非self历史来源/P0前提修复；下一RSO-1后继新组织；无新原生/预算/授权；冻结不改；GAP13/U10/Φ OPEN，9b/10未通过。

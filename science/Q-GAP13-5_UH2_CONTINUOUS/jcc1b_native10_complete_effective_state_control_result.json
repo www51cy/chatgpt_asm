@@ -26,7 +26,8 @@
   "zero0_non_self_endogenous_reactivation_observed": false
  },
  "P0_productive_output_precondition": {
-  "actual_P0_change_iff_pre_P0_nonzero": true,
+  "actual_P0_change_iff_pre_P0_nonzero_under_that_premise": true,
+  "conditioned_on_exact_ZERO0_legal_commit_and_its_write_realized": true,
   "legal_P0_domain": [
    0,
    91
@@ -1826,7 +1827,8 @@
  "submitted_proposal_identity_count_including_writes": 9,
  "summary": {
   "P0_productive_output_precondition": {
-   "actual_P0_change_iff_pre_P0_nonzero": true,
+   "actual_P0_change_iff_pre_P0_nonzero_under_that_premise": true,
+   "conditioned_on_exact_ZERO0_legal_commit_and_its_write_realized": true,
    "legal_P0_domain": [
     0,
     91
@@ -2244,6 +2246,7 @@
    "effective_read_keys": [],
    "eligible_with_support": false,
    "exact_word1022_writes_P0_0_ZERO0": false,
+   "non_self_prior_stage_realized_writes_into_zero0_eff": [],
    "stage": 0,
    "support_closure_all_offers": {
     "all_derived_offers_count": 3,
@@ -2276,6 +2279,7 @@
    "effective_read_keys": [],
    "eligible_with_support": false,
    "exact_word1022_writes_P0_0_ZERO0": false,
+   "non_self_prior_stage_realized_writes_into_zero0_eff": [],
    "stage": 1,
    "support_closure_all_offers": {
     "all_derived_offers_count": 4,
@@ -2304,6 +2308,7 @@
    "effective_read_keys": [],
    "eligible_with_support": false,
    "exact_word1022_writes_P0_0_ZERO0": false,
+   "non_self_prior_stage_realized_writes_into_zero0_eff": [],
    "stage": 2,
    "support_closure_all_offers": {
     "all_derived_offers_count": 4,
@@ -2332,6 +2337,7 @@
    "effective_read_keys": [],
    "eligible_with_support": false,
    "exact_word1022_writes_P0_0_ZERO0": false,
+   "non_self_prior_stage_realized_writes_into_zero0_eff": [],
    "stage": 3,
    "support_closure_all_offers": {
     "all_derived_offers_count": 4,
@@ -2393,6 +2399,66 @@
    ],
    "eligible_with_support": true,
    "exact_word1022_writes_P0_0_ZERO0": true,
+   "non_self_prior_stage_realized_writes_into_zero0_eff": [
+    {
+     "coord": [
+      0,
+      16
+     ],
+     "pre": 0,
+     "producer": [
+      0,
+      0,
+      "WRITE",
+      [
+       0,
+       2,
+       0,
+       1
+      ],
+      [
+       [
+        [
+         0,
+         16
+        ],
+        2
+       ]
+      ]
+     ],
+     "stage": 3,
+     "value": 2
+    },
+    {
+     "coord": [
+      0,
+      2
+     ],
+     "pre": 7,
+     "producer": [
+      0,
+      4,
+      "NEXT0",
+      [
+       1,
+       0,
+       2,
+       0
+      ],
+      [
+       [
+        [
+         0,
+         2
+        ],
+        8
+       ]
+      ]
+     ],
+     "stage": 3,
+     "value": 8
+    }
+   ],
    "stage": 4,
    "support_closure_all_offers": {
     "all_derived_offers_count": 4,
@@ -2488,6 +2554,7 @@
    ],
    "eligible_with_support": true,
    "exact_word1022_writes_P0_0_ZERO0": true,
+   "non_self_prior_stage_realized_writes_into_zero0_eff": [],
    "stage": 5,
    "support_closure_all_offers": {
     "all_derived_offers_count": 4,
@@ -2567,6 +2634,7 @@
    ],
    "eligible_with_support": false,
    "exact_word1022_writes_P0_0_ZERO0": true,
+   "non_self_prior_stage_realized_writes_into_zero0_eff": [],
    "stage": 6,
    "support_closure_all_offers": {
     "all_derived_offers_count": 3,
@@ -2641,6 +2709,7 @@
    ],
    "eligible_with_support": false,
    "exact_word1022_writes_P0_0_ZERO0": true,
+   "non_self_prior_stage_realized_writes_into_zero0_eff": [],
    "stage": 7,
    "support_closure_all_offers": {
     "all_derived_offers_count": 4,
@@ -2715,6 +2784,7 @@
    ],
    "eligible_with_support": false,
    "exact_word1022_writes_P0_0_ZERO0": true,
+   "non_self_prior_stage_realized_writes_into_zero0_eff": [],
    "stage": 8,
    "support_closure_all_offers": {
     "all_derived_offers_count": 3,
@@ -2789,6 +2859,7 @@
    ],
    "eligible_with_support": false,
    "exact_word1022_writes_P0_0_ZERO0": true,
+   "non_self_prior_stage_realized_writes_into_zero0_eff": [],
    "stage": 9,
    "support_closure_all_offers": {
     "all_derived_offers_count": 4,

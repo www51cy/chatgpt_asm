@@ -1,0 +1,71 @@
+{
+  "host_identity": null,
+  "independent_D_receipt": null,
+  "locks": {
+    "artifacts/U1_R_UNIFIED/unified_history_v2/uh2_origin200_root.json.gz": "fecfe43a156bd41a37630eea64c791fb15fcaf2c9a334ff90fb0e7f60a179a5f",
+    "bases/U1-R/src/u1r/__init__.py": "c359377aab7371acfc99ce37dd5cdca28d90ddfbf7d38600a543c7679633b686",
+    "bases/U1-R/src/u1r/combination_v1.py": "6b4306a8b3297bad335e204a4c8f136bee9ee592dd06345f3fd7b542bfcfec18",
+    "bases/U1-R/src/u1r/observe.py": "ff3adbdb87454ca6c39cc388e3f7b37060b46d4fd0b736d73531a17118d377f4",
+    "bases/U1-R/src/u1r/physics.py": "2814b5ae1523ec64feb053beef6c67d6b6bf9040f8ecdeda04dab9e5d999c1ca",
+    "bases/U1-R/src/u1r/relations.py": "431f3f6e51f93496fbaab65633b286a5345ba695ee580feb408c70097df24eeb",
+    "bases/U1-R/src/u1r/resources.py": "64ea91b41d8c6b044f673a1301c47c1e373817f52363d9bd6e211f550929ce59",
+    "bases/U1-R/src/u1r/state.py": "aa20dec2b941997ad3fd67b4aa14b88fe9a32c3e08f2a459c3900dd8a221e1c9",
+    "bases/U1-R/src/u1r/transition.py": "fde052e5802c4b6ae91d1b385fe8557b4ab693182412fafac5348d9cd0f28a05",
+    "bases/U1-R/src/u1r/unified_basis_v1.py": "6d29d53d905734f4f379a0689808b459194c6fc67f24e670eddce5088fb8d63c",
+    "bases/U1-R/src/u1r/unified_history_v2.py": "1802885ae7852492173330d3d039b6ac8072274417b3a0c2356510bd50d5f9e3",
+    "science/Q-GAP13-5_UH2_CONTINUOUS/uh2_lifecycle_observer.py": "4c5647f68bdf06acdac658c46fe32d6e919dd43b255083dd9c607b58bd506f9e",
+    "science/Q-GAP13-5_UH2_CONTINUOUS/uh2_segment_archive.py": "ee683b473fe8a5aea755364754f250daaee0272818c95a41e6f66e51b1b48a4e",
+    "science/Q-GAP13-5_UH2_CONTINUOUS/uh2_segment_archive_result.json": "7e8d506204dfd049aebc7612d2e1a98672b610676597148d67983a162217a52f",
+    "science/Q-GAP13-5_UH2_CONTINUOUS/verify_uh2_segment_archive.py": "c89ea73d3f7d5132f46706c2f5046d316279dd6787ea39c87169c615293f0318"
+  },
+  "physical": {
+    "candidate": "U1-R-UH-2",
+    "entry": "u1r.unified_history_v2.step_uh2",
+    "no_physics_change": true,
+    "profile": "unified"
+  },
+  "proposal": {
+    "budget_transitions": 68488,
+    "interruption": "count any ABOUT_TO_CALL as potentially consumed; preserve bytes, no automatic retry/resume; stop and report",
+    "no_retry": true,
+    "one_host": true,
+    "one_shot": true,
+    "segment_size": 128,
+    "stop": [
+      "budget exhausted at original EOF",
+      "unexpected physical error or observation mismatch",
+      "resource limit or storage failure",
+      "missing/invalid authority or persistence failure"
+    ],
+    "tape": "original entire 68488 wide Unicode scalars, no search, replacement or extension"
+  },
+  "provisional_storage": {
+    "bound_including_metadata_and_2GiB_reserve": 9546563584,
+    "caps": {
+      "attempt": 4096,
+      "boundary": 16384,
+      "event": 65536,
+      "verified": 4096
+    },
+    "emergency": "persist oversized returned evidence in quarantine if possible, stop; never discard or rerun",
+    "scope": "proposed caps/stop policy only, not proven native sizes or enforced runner"
+  },
+  "required_before_run": [
+    "independent D audit of exact final runner and locked physical sources; review archive semantics including actual status branches",
+    "final single host identity, actual resource caps and remote capacity/transport",
+    "runner with durable local and remote unique one-shot claim, attempt-before-call, raw-return-before-semantic-acceptance, segment close and independent anchored readback; failure tests",
+    "explicit new user authorization binding exact reviewed commit, root and budget; old authorization nontransferable"
+  ],
+  "root": {
+    "cursor": 0,
+    "raw_sha256": "e941beb38a11d2e982d01ee6ea7f766b7c52b25b011717a77772fbbd7309c75e",
+    "relative_path": "artifacts/U1_R_UNIFIED/unified_history_v2/uh2_origin200_root.json.gz",
+    "tick": 0
+  },
+  "run_claim": null,
+  "runner": null,
+  "schema": "UH2_ORIGIN200_ADMISSION_DRAFT_V1",
+  "source_commit": "aa6a7031cc85a04267790079acb964a5b152eec8",
+  "state": "DRAFT_NOT_AUTHORIZED_NO_RUN",
+  "user_authorization": null
+}

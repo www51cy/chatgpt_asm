@@ -1053,3 +1053,7 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-26 A · AUD-1015—1018 接受与ZERO0再激活耗竭
 
 [裁决](../../decisions/A_UH2_AUD1015_1018_CONTROL_REACTIVATION_GAP.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/JCC1B_NATIVE10_CONTROL_SUCCESSOR_INDEPENDENT_AUDIT.md)、[控制分析](../../science/Q-GAP13-5_UH2_CONTINUOUS/jcc1b_native10_complete_effective_state_control_analysis.py)、[结果](../../science/Q-GAP13-5_UH2_CONTINUOUS/jcc1b_native10_complete_effective_state_control_result.json)。接受1015-1018；9提交提案/5表达式身份；P0序列精确；局部rows+H四对完整checkpoint全异；NCS-1硬编码删；ZERO0 derived6/eligible-commit2/actual1/laterreact0，stage6-9 Eff∩Δ空无写命中；四控制切除接受；NCS-2内源再支持→再激活→不同后继；当前阴性；无新原生/预算/授权；GAP13/U10/Φ OPEN，9b/10未通过。
+
+## 2026-12-26 A · AUD-1019—1022 接受与MPS-1互供约束
+
+[裁决](../../decisions/A_UH2_AUD1019_1022_SUPPORT_CLOSURE_RESET_PRECONDITION.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/JCC1B_NATIVE10_REACTIVATION_GAP_INDEPENDENT_AUDIT.md)、[控制程序](../../science/Q-GAP13-5_UH2_CONTINUOUS/jcc1b_native10_complete_effective_state_control_analysis.py)、[结果](../../science/Q-GAP13-5_UH2_CONTINUOUS/jcc1b_native10_complete_effective_state_control_result.json)。接受1019-1022；14 offers/非self10写改变支持0；48子集有限阴性；P0前置0吸收/92域仅非零可change；A通用字段修正为描述；下一MPS-1机制互供组合；不修ZERO0/外重置/增格；无新原生/预算/授权；GAP13/U10/Φ OPEN，9b/10未通过。

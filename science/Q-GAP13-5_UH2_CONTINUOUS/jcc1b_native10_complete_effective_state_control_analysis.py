@@ -87,6 +87,10 @@ def main():
                                       'word': [int(x) for x in r['word']], 'writes': writes})
         # exact ZERO0 control relation support ledger at this stage
         r0 = rel.derive(G, 0, 4, s, occ, active)
+        zero0_word_writes_exact = bool(
+            r0 is not None and r0.kind == 'ZERO0'
+            and tuple(int(x) for x in r0.word) == (1, 0, 2, 2)
+            and tuple((tuple(int(x) for x in k), int(v)) for k, v in r0.writes) == (((0, 2), 0),))
         zero0_valid = bool(r0 is not None and r0.kind == 'ZERO0')
         zero0_eff = sorted(uh._effective_reads(r0)) if zero0_valid else []
         delta_keys_here = sorted(ub._delta_dict(H, G).keys())
@@ -99,14 +103,48 @@ def main():
                 == tuple((tuple(int(x) for x in k), int(v)) for k, v in r0.writes)
             for r in ev_maps))
         zero0_p0_change = bool(zero0_committed_here and int(G[0][st.P0]) != int(Y[0][st.P0]))
+        # all derived offers at this stage vs ZERO0 support coordinates
+        zero0_eff_set = set(zero0_eff)
+        non_self_offers = [r for r in offers if not (int(r.actor) == 0 and int(r.address) == 4
+                                                     and r.kind == 'ZERO0' and tuple(int(x) for x in r.word) == (1, 0, 2, 2))]
+        offers_writing_eff = []
+        offers_changing_eff = []
+        non_self_writing_eff = []
+        non_self_changing_eff = []
+        for rr in offers:
+            is_self = any(int(rr.actor) == int(x.actor) and int(rr.address) == int(x.address)
+                           and rr.kind == x.kind and tuple(int(z) for z in rr.word) == tuple(int(z) for z in x.word)
+                           for x in [r0] if x is not None)
+            for wk, wv in rr.writes:
+                c = (int(wk[0]), int(wk[1]))
+                if c in zero0_eff_set:
+                    row = [int(rr.actor), int(rr.address), rr.kind, list(c), int(wv), int(G[c[0]][c[1]])]
+                    offers_writing_eff.append(row)
+                    if not is_self:
+                        non_self_writing_eff.append(row)
+                    if int(G[c[0]][c[1]]) != int(wv):
+                        offers_changing_eff.append(row)
+                        if not is_self:
+                            non_self_changing_eff.append(row)
+        support_closure_offers = {
+            'stage': s, 'all_derived_offers_count': len(offers),
+            'self_zero0_offers_count': len(offers) - len(non_self_offers),
+            'non_self_offers_count': len(non_self_offers),
+            'offers_writing_zero0_eff_coords': offers_writing_eff,
+            'offers_changing_zero0_eff_coords': offers_changing_eff,
+            'non_self_offers_writing_zero0_eff_coords': non_self_writing_eff,
+            'non_self_offers_changing_zero0_eff_coords': non_self_changing_eff,
+        }
         zero0_support_ledger.append({
             'stage': s, 'tick': s, 'zero0_derived_exact': zero0_valid,
             'word': None if not zero0_valid else [int(x) for x in r0.word],
+            'exact_word1022_writes_P0_0_ZERO0': zero0_word_writes_exact,
             'effective_read_keys': [[int(k[0]), int(k[1])] for k in zero0_eff],
             'delta_keys': [[int(k[0]), int(k[1])] for k in delta_keys_here],
             'support_keys_eff_intersect_delta': [[int(k[0]), int(k[1])] for k in zero0_support],
             'eligible_with_support': zero0_eligible_here,
             'committed': zero0_committed_here, 'actual_p0_control_change': zero0_p0_change,
+            'support_closure_all_offers': support_closure_offers,
         })
         stage_records.append({
             'stage': s, 'tick': s, 'token': int(ev[s]['token']),
@@ -142,13 +180,45 @@ def main():
         'actual_control_change_stages': [x['stage'] for x in zero0_support_ledger if x['actual_p0_control_change']],
         'second_initial_commit_same_control_stage5': [
             x['stage'] for x in zero0_support_ledger
+            if x['stage'] == 5 and x['committed'] and not x['actual_p0_control_change']],
+        'all_later_commits_after_first': [
+            x['stage'] for x in zero0_support_ledger
             if x['committed'] and x['stage'] > min([y['stage'] for y in zero0_support_ledger if y['committed']] or [99])],
-        'post_stage5_effective_reactivation_stages': [
+        'post_stage5_effective_reactivation_stages_descriptive_window': [
             x['stage'] for x in zero0_support_ledger if x['stage'] > 5 and (x['eligible_with_support'] or x['committed'])],
-        'later_effective_reactivation_count_after_stage5': len([
+        'later_effective_reactivation_count_after_stage5_descriptive_window': len([
             x['stage'] for x in zero0_support_ledger if x['stage'] > 5 and (x['eligible_with_support'] or x['committed'])]),
+        'post_stage5_non_self_endogenous_support_producer_active_stages': [
+            x['stage'] for x in zero0_support_ledger
+            if x['stage'] > 5 and x['eligible_with_support']
+            and x['support_closure_all_offers']['non_self_offers_count'] > 0
+            and len(x['support_closure_all_offers']['offers_changing_zero0_eff_coords']) > 0],
         'effective_read_key_union': [list(c) for c in sorted(zero0_eff_union)],
         'future_committed_write_targets_intersect_zero0_eff_after_stage5': future_eff_intersections,
+    }
+    offers6_9 = [x['support_closure_all_offers'] for x in zero0_support_ledger if x['stage'] >= 6]
+    support_closure_summary = {
+        'stages': [x['stage'] for x in offers6_9],
+        'all_derived_offers_counts': [x['all_derived_offers_count'] for x in offers6_9],
+        'all_derived_offers_total': sum(x['all_derived_offers_count'] for x in offers6_9),
+        'self_zero0_offers_total': sum(x['self_zero0_offers_count'] for x in offers6_9),
+        'non_self_offers_total': sum(x['non_self_offers_count'] for x in offers6_9),
+        'offers_writing_zero0_eff_coords_total': sum(len(x['offers_writing_zero0_eff_coords']) for x in offers6_9),
+        'offers_changing_zero0_eff_coords_total': sum(len(x['offers_changing_zero0_eff_coords']) for x in offers6_9),
+        'non_self_offers_writing_zero0_eff_coords_total': sum(len(x['non_self_offers_writing_zero0_eff_coords']) for x in offers6_9),
+        'non_self_offers_changing_zero0_eff_coords_total': sum(len(x['non_self_offers_changing_zero0_eff_coords']) for x in offers6_9),
+        'scope': 'all real derived offers at archived stages6-9; finite preimages only',
+    }
+    p0_precondition = {
+        'zero0_writes_target_P0_value_fixed_0': True,
+        'legal_P0_domain': [0, 91],
+        'legal_P0_value_count': 92,
+        'actual_P0_change_iff_pre_P0_nonzero': True,
+        'nonzero_pre_count_that_can_change_to_0': 91,
+        'pre_zero_count_that_cannot_change': 1,
+        'observed_post_stage5_actual_P0_value': int(bounds[6]['rows'][0][st.P0]),
+        'observed_post_stage5_self_output_precondition_met': int(bounds[6]['rows'][0][st.P0]) != 0,
+        'scope': 'direct frozen ZERO0 writes P0=0; current P0=0 blocks new actual control change even if reactivated; requires independent endogenous non-self mechanism to restore nonzero P0 first; does not make P0 universal requirement for other organizations',
     }
     first_seen = {repr(k): {'key': [k[0], k[1], k[2], list(k[3]), [[list(wc), int(wv)] for wc, wv in k[4]]],
                             'stages': identity_stages[k], 'full_read_variants_count': len(identity_full_variants[k])}
@@ -170,6 +240,7 @@ def main():
     rows_hist_period2 = all([a, b] in rows_hist_equal_pairs for a, b in ([6, 8], [7, 9], [8, 10]))
     complete_world_equal_pairs = [[a, b] for a in range(11) for b in range(a + 1, 11)
                                   if boundary_world_digests[a] == boundary_world_digests[b]]
+    complete_world_equal_pairs_post_stage5 = [[a, b] for a, b in complete_world_equal_pairs if a >= 6 and b >= 6]
     constraints = {
         'NCS1_is_finite_candidate_constraint_not_universal_sufficient_theorem': True,
         'target_control_mechanism_formed_from_history_product': any(k[2] == 'ZERO0' for k in zero0_keys),
@@ -180,11 +251,15 @@ def main():
         'new_expression_function_after_stage5_proven': False,
         'rows_history_period2_pairs_after_stage5_computed': rows_hist_period2,
         'complete_checkpoint_world_equal_pairs_computed': complete_world_equal_pairs,
-        'complete_future_state_period_after_stage5_proved': False if not complete_world_equal_pairs else True,
+        'complete_checkpoint_world_equal_pairs_post_stage5': complete_world_equal_pairs_post_stage5,
+        'complete_state_repeat_observed_post_stage5_descriptive': bool(complete_world_equal_pairs_post_stage5),
+        'complete_future_state_period_after_stage5_proved': False,
         'observed_window_satisfies_new_control_sustained_distinct_successor': bool(
             successor_new and post_stage5_new and not rows_hist_period2),
-        'zero0_later_effective_reactivation_stages_computed': zero0_counts['post_stage5_effective_reactivation_stages'],
-        'zero0_future_self_reactivation_observed': bool(zero0_counts['post_stage5_effective_reactivation_stages']),
+        'zero0_later_effective_reactivation_stages_descriptive_window': zero0_counts['post_stage5_effective_reactivation_stages_descriptive_window'],
+        'zero0_exact_word1022_writes_P0_0_derived_stages': [x['stage'] for x in zero0_support_ledger if x['exact_word1022_writes_P0_0_ZERO0']],
+        'zero0_future_self_reactivation_observed_descriptive_window': bool(zero0_counts['post_stage5_effective_reactivation_stages_descriptive_window']),
+        'zero0_non_self_endogenous_reactivation_observed': bool(zero0_counts['post_stage5_non_self_endogenous_support_producer_active_stages']),
     }
     expression_keys = {}
     locus_kind_keys = {}
@@ -234,6 +309,8 @@ def main():
         'boundary_tick_cursor_credit_tape': boundary_meta,
         'zero0_control_support_ledger': zero0_support_ledger,
         'zero0_activation_counts': zero0_counts,
+        'zero0_support_closure_offers_stages6_9': support_closure_summary,
+        'P0_productive_output_precondition': p0_precondition,
         'summary': {
             'structural_identity_count_including_writes': len(first_seen),
             'expression_identity_count_actor_address_kind_word': len(expression_keys),
@@ -249,6 +326,8 @@ def main():
             'control_path_p0_sequence_boundaries': [[b['tick'], [int(r[st.P0]) for r in b['rows']]] for b in bounds],
             'observed_new_control_sustained_distinct_successor': constraints['observed_window_satisfies_new_control_sustained_distinct_successor'],
             'zero0_counts': zero0_counts,
+            'support_closure_summary': support_closure_summary,
+            'P0_productive_output_precondition': p0_precondition,
             'complete_checkpoint_world_digests_distinct_count': len(set(boundary_world_digests)),
             'complete_world_equal_pairs': complete_world_equal_pairs,
             'complete_future_state_periodicity_not_proved': len(complete_world_equal_pairs) == 0,

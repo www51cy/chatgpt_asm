@@ -2,7 +2,9 @@
  "NCS1_constraint_evaluation": {
   "NCS1_is_finite_candidate_constraint_not_universal_sufficient_theorem": true,
   "complete_checkpoint_world_equal_pairs_computed": [],
+  "complete_checkpoint_world_equal_pairs_post_stage5": [],
   "complete_future_state_period_after_stage5_proved": false,
+  "complete_state_repeat_observed_post_stage5_descriptive": false,
   "control_mechanism_persists_beyond_single_step": true,
   "new_expression_function_after_stage5_proven": false,
   "new_operator_expression_identity_after_control_stage4_proven": false,
@@ -11,8 +13,31 @@
   "observed_window_satisfies_new_control_sustained_distinct_successor": false,
   "rows_history_period2_pairs_after_stage5_computed": true,
   "target_control_mechanism_formed_from_history_product": true,
-  "zero0_future_self_reactivation_observed": false,
-  "zero0_later_effective_reactivation_stages_computed": []
+  "zero0_exact_word1022_writes_P0_0_derived_stages": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "zero0_future_self_reactivation_observed_descriptive_window": false,
+  "zero0_later_effective_reactivation_stages_descriptive_window": [],
+  "zero0_non_self_endogenous_reactivation_observed": false
+ },
+ "P0_productive_output_precondition": {
+  "actual_P0_change_iff_pre_P0_nonzero": true,
+  "legal_P0_domain": [
+   0,
+   91
+  ],
+  "legal_P0_value_count": 92,
+  "nonzero_pre_count_that_can_change_to_0": 91,
+  "observed_post_stage5_actual_P0_value": 0,
+  "observed_post_stage5_self_output_precondition_met": false,
+  "pre_zero_count_that_cannot_change": 1,
+  "scope": "direct frozen ZERO0 writes P0=0; current P0=0 blocks new actual control change even if reactivated; requires independent endogenous non-self mechanism to restore nonzero P0 first; does not make P0 universal requirement for other organizations",
+  "zero0_writes_target_P0_value_fixed_0": true
  },
  "audit_ref": "AUD-1011-1014",
  "boundary_remaining_tape": [
@@ -1800,6 +1825,20 @@
  },
  "submitted_proposal_identity_count_including_writes": 9,
  "summary": {
+  "P0_productive_output_precondition": {
+   "actual_P0_change_iff_pre_P0_nonzero": true,
+   "legal_P0_domain": [
+    0,
+    91
+   ],
+   "legal_P0_value_count": 92,
+   "nonzero_pre_count_that_can_change_to_0": 91,
+   "observed_post_stage5_actual_P0_value": 0,
+   "observed_post_stage5_self_output_precondition_met": false,
+   "pre_zero_count_that_cannot_change": 1,
+   "scope": "direct frozen ZERO0 writes P0=0; current P0=0 blocks new actual control change even if reactivated; requires independent endogenous non-self mechanism to restore nonzero P0 first; does not make P0 universal requirement for other organizations",
+   "zero0_writes_target_P0_value_fixed_0": true
+  },
   "boundary10_eof_cursor_equals_tape_len": true,
   "complete_checkpoint_world_digests_distinct_count": 11,
   "complete_future_state_periodicity_not_proved": true,
@@ -2010,9 +2049,34 @@
   ],
   "structural_identity_count_including_writes": 9,
   "successor_identity_formed_at_stage5_count": 1,
+  "support_closure_summary": {
+   "all_derived_offers_counts": [
+    3,
+    4,
+    3,
+    4
+   ],
+   "all_derived_offers_total": 14,
+   "non_self_offers_changing_zero0_eff_coords_total": 0,
+   "non_self_offers_total": 10,
+   "non_self_offers_writing_zero0_eff_coords_total": 0,
+   "offers_changing_zero0_eff_coords_total": 0,
+   "offers_writing_zero0_eff_coords_total": 4,
+   "scope": "all real derived offers at archived stages6-9; finite preimages only",
+   "self_zero0_offers_total": 4,
+   "stages": [
+    6,
+    7,
+    8,
+    9
+   ]
+  },
   "zero0_counts": {
    "actual_control_change_stages": [
     4
+   ],
+   "all_later_commits_after_first": [
+    5
    ],
    "committed_stages": [
     4,
@@ -2066,8 +2130,9 @@
     "8": [],
     "9": []
    },
-   "later_effective_reactivation_count_after_stage5": 0,
-   "post_stage5_effective_reactivation_stages": [],
+   "later_effective_reactivation_count_after_stage5_descriptive_window": 0,
+   "post_stage5_effective_reactivation_stages_descriptive_window": [],
+   "post_stage5_non_self_endogenous_support_producer_active_stages": [],
    "second_initial_commit_same_control_stage5": [
     5
    ]
@@ -2077,6 +2142,9 @@
  "zero0_activation_counts": {
   "actual_control_change_stages": [
    4
+  ],
+  "all_later_commits_after_first": [
+   5
   ],
   "committed_stages": [
    4,
@@ -2130,8 +2198,9 @@
    "8": [],
    "9": []
   },
-  "later_effective_reactivation_count_after_stage5": 0,
-  "post_stage5_effective_reactivation_stages": [],
+  "later_effective_reactivation_count_after_stage5_descriptive_window": 0,
+  "post_stage5_effective_reactivation_stages_descriptive_window": [],
+  "post_stage5_non_self_endogenous_support_producer_active_stages": [],
   "second_initial_commit_same_control_stage5": [
    5
   ]
@@ -2174,7 +2243,18 @@
    ],
    "effective_read_keys": [],
    "eligible_with_support": false,
+   "exact_word1022_writes_P0_0_ZERO0": false,
    "stage": 0,
+   "support_closure_all_offers": {
+    "all_derived_offers_count": 3,
+    "non_self_offers_changing_zero0_eff_coords": [],
+    "non_self_offers_count": 3,
+    "non_self_offers_writing_zero0_eff_coords": [],
+    "offers_changing_zero0_eff_coords": [],
+    "offers_writing_zero0_eff_coords": [],
+    "self_zero0_offers_count": 0,
+    "stage": 0
+   },
    "support_keys_eff_intersect_delta": [],
    "tick": 0,
    "word": null,
@@ -2195,7 +2275,18 @@
    ],
    "effective_read_keys": [],
    "eligible_with_support": false,
+   "exact_word1022_writes_P0_0_ZERO0": false,
    "stage": 1,
+   "support_closure_all_offers": {
+    "all_derived_offers_count": 4,
+    "non_self_offers_changing_zero0_eff_coords": [],
+    "non_self_offers_count": 4,
+    "non_self_offers_writing_zero0_eff_coords": [],
+    "offers_changing_zero0_eff_coords": [],
+    "offers_writing_zero0_eff_coords": [],
+    "self_zero0_offers_count": 0,
+    "stage": 1
+   },
    "support_keys_eff_intersect_delta": [],
    "tick": 1,
    "word": null,
@@ -2212,7 +2303,18 @@
    ],
    "effective_read_keys": [],
    "eligible_with_support": false,
+   "exact_word1022_writes_P0_0_ZERO0": false,
    "stage": 2,
+   "support_closure_all_offers": {
+    "all_derived_offers_count": 4,
+    "non_self_offers_changing_zero0_eff_coords": [],
+    "non_self_offers_count": 4,
+    "non_self_offers_writing_zero0_eff_coords": [],
+    "offers_changing_zero0_eff_coords": [],
+    "offers_writing_zero0_eff_coords": [],
+    "self_zero0_offers_count": 0,
+    "stage": 2
+   },
    "support_keys_eff_intersect_delta": [],
    "tick": 2,
    "word": null,
@@ -2229,7 +2331,18 @@
    ],
    "effective_read_keys": [],
    "eligible_with_support": false,
+   "exact_word1022_writes_P0_0_ZERO0": false,
    "stage": 3,
+   "support_closure_all_offers": {
+    "all_derived_offers_count": 4,
+    "non_self_offers_changing_zero0_eff_coords": [],
+    "non_self_offers_count": 4,
+    "non_self_offers_writing_zero0_eff_coords": [],
+    "offers_changing_zero0_eff_coords": [],
+    "offers_writing_zero0_eff_coords": [],
+    "self_zero0_offers_count": 0,
+    "stage": 3
+   },
    "support_keys_eff_intersect_delta": [],
    "tick": 3,
    "word": null,
@@ -2279,7 +2392,42 @@
     ]
    ],
    "eligible_with_support": true,
+   "exact_word1022_writes_P0_0_ZERO0": true,
    "stage": 4,
+   "support_closure_all_offers": {
+    "all_derived_offers_count": 4,
+    "non_self_offers_changing_zero0_eff_coords": [],
+    "non_self_offers_count": 3,
+    "non_self_offers_writing_zero0_eff_coords": [],
+    "offers_changing_zero0_eff_coords": [
+     [
+      0,
+      4,
+      "ZERO0",
+      [
+       0,
+       2
+      ],
+      0,
+      8
+     ]
+    ],
+    "offers_writing_zero0_eff_coords": [
+     [
+      0,
+      4,
+      "ZERO0",
+      [
+       0,
+       2
+      ],
+      0,
+      8
+     ]
+    ],
+    "self_zero0_offers_count": 1,
+    "stage": 4
+   },
    "support_keys_eff_intersect_delta": [
     [
      0,
@@ -2339,7 +2487,30 @@
     ]
    ],
    "eligible_with_support": true,
+   "exact_word1022_writes_P0_0_ZERO0": true,
    "stage": 5,
+   "support_closure_all_offers": {
+    "all_derived_offers_count": 4,
+    "non_self_offers_changing_zero0_eff_coords": [],
+    "non_self_offers_count": 3,
+    "non_self_offers_writing_zero0_eff_coords": [],
+    "offers_changing_zero0_eff_coords": [],
+    "offers_writing_zero0_eff_coords": [
+     [
+      0,
+      4,
+      "ZERO0",
+      [
+       0,
+       2
+      ],
+      0,
+      0
+     ]
+    ],
+    "self_zero0_offers_count": 1,
+    "stage": 5
+   },
    "support_keys_eff_intersect_delta": [
     [
      0,
@@ -2395,7 +2566,30 @@
     ]
    ],
    "eligible_with_support": false,
+   "exact_word1022_writes_P0_0_ZERO0": true,
    "stage": 6,
+   "support_closure_all_offers": {
+    "all_derived_offers_count": 3,
+    "non_self_offers_changing_zero0_eff_coords": [],
+    "non_self_offers_count": 2,
+    "non_self_offers_writing_zero0_eff_coords": [],
+    "offers_changing_zero0_eff_coords": [],
+    "offers_writing_zero0_eff_coords": [
+     [
+      0,
+      4,
+      "ZERO0",
+      [
+       0,
+       2
+      ],
+      0,
+      0
+     ]
+    ],
+    "self_zero0_offers_count": 1,
+    "stage": 6
+   },
    "support_keys_eff_intersect_delta": [],
    "tick": 6,
    "word": [
@@ -2446,7 +2640,30 @@
     ]
    ],
    "eligible_with_support": false,
+   "exact_word1022_writes_P0_0_ZERO0": true,
    "stage": 7,
+   "support_closure_all_offers": {
+    "all_derived_offers_count": 4,
+    "non_self_offers_changing_zero0_eff_coords": [],
+    "non_self_offers_count": 3,
+    "non_self_offers_writing_zero0_eff_coords": [],
+    "offers_changing_zero0_eff_coords": [],
+    "offers_writing_zero0_eff_coords": [
+     [
+      0,
+      4,
+      "ZERO0",
+      [
+       0,
+       2
+      ],
+      0,
+      0
+     ]
+    ],
+    "self_zero0_offers_count": 1,
+    "stage": 7
+   },
    "support_keys_eff_intersect_delta": [],
    "tick": 7,
    "word": [
@@ -2497,7 +2714,30 @@
     ]
    ],
    "eligible_with_support": false,
+   "exact_word1022_writes_P0_0_ZERO0": true,
    "stage": 8,
+   "support_closure_all_offers": {
+    "all_derived_offers_count": 3,
+    "non_self_offers_changing_zero0_eff_coords": [],
+    "non_self_offers_count": 2,
+    "non_self_offers_writing_zero0_eff_coords": [],
+    "offers_changing_zero0_eff_coords": [],
+    "offers_writing_zero0_eff_coords": [
+     [
+      0,
+      4,
+      "ZERO0",
+      [
+       0,
+       2
+      ],
+      0,
+      0
+     ]
+    ],
+    "self_zero0_offers_count": 1,
+    "stage": 8
+   },
    "support_keys_eff_intersect_delta": [],
    "tick": 8,
    "word": [
@@ -2548,7 +2788,30 @@
     ]
    ],
    "eligible_with_support": false,
+   "exact_word1022_writes_P0_0_ZERO0": true,
    "stage": 9,
+   "support_closure_all_offers": {
+    "all_derived_offers_count": 4,
+    "non_self_offers_changing_zero0_eff_coords": [],
+    "non_self_offers_count": 3,
+    "non_self_offers_writing_zero0_eff_coords": [],
+    "offers_changing_zero0_eff_coords": [],
+    "offers_writing_zero0_eff_coords": [
+     [
+      0,
+      4,
+      "ZERO0",
+      [
+       0,
+       2
+      ],
+      0,
+      0
+     ]
+    ],
+    "self_zero0_offers_count": 1,
+    "stage": 9
+   },
    "support_keys_eff_intersect_delta": [],
    "tick": 9,
    "word": [
@@ -2559,5 +2822,27 @@
    ],
    "zero0_derived_exact": true
   }
- ]
+ ],
+ "zero0_support_closure_offers_stages6_9": {
+  "all_derived_offers_counts": [
+   3,
+   4,
+   3,
+   4
+  ],
+  "all_derived_offers_total": 14,
+  "non_self_offers_changing_zero0_eff_coords_total": 0,
+  "non_self_offers_total": 10,
+  "non_self_offers_writing_zero0_eff_coords_total": 0,
+  "offers_changing_zero0_eff_coords_total": 0,
+  "offers_writing_zero0_eff_coords_total": 4,
+  "scope": "all real derived offers at archived stages6-9; finite preimages only",
+  "self_zero0_offers_total": 4,
+  "stages": [
+   6,
+   7,
+   8,
+   9
+  ]
+ }
 }

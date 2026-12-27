@@ -1,0 +1,170 @@
+{
+  "capacity_and_failure_boundaries": {
+    "endpoint_acceptance_limit": {
+      "accepted": true,
+      "reason": "would require destructive/large transfer; forbidden by bounded non-destructive test rule",
+      "server_quota_or_rejection_limit_probed": false,
+      "tested_max_single_file_bytes": 4181298
+    },
+    "linear_extrapolation_only_not_guarantee": {
+      "download_at_measured_combined_rate_days": 5.92,
+      "note": "Network/proxy dependent, not endpoint quota; actual 9.5GB capacity not tested and not filled intentionally",
+      "upload_at_measured_512kib_rate_hours": 30.2
+    },
+    "local_storage_fault_probe": {
+      "failure_receipt_fallback": {
+        "cleaned_up": true,
+        "errors": 2,
+        "state": "FAILED",
+        "target": "/var/tmp/result.json.UH2_FAILURE_UNCERTAIN.json"
+      },
+      "native_calls": 0,
+      "native_forbidden": [],
+      "note": "tight budget and zero-free are host-side fault injections; no actual disk exhaustion performed",
+      "tight_budget": {
+        "message": "storage bound would be exceeded before write",
+        "path_exists": false,
+        "raised": "RuntimeError"
+      },
+      "zero_free_simulated": {
+        "message": "filesystem free below projected write",
+        "path_exists": false,
+        "raised": "RuntimeError"
+      }
+    },
+    "storage_bound_bytes": 9546563584,
+    "transport_interruption": {
+      "client_resume_verified": true,
+      "note": "not a runner-native retry; no machine step retried",
+      "observed": "direct HTTPS timed out after 196608/4181298 bytes; proxy then timed out at 1216046; range resume HTTP 206 completed exact bytes"
+    },
+    "unreachable_endpoint_probe": {
+      "command": "curl -x http://127.0.0.1:9 ... MANIFEST.json --max-time 5",
+      "exit": 7,
+      "http": 0,
+      "note": "host-side simulated unreachable proxy, not actual GitHub outage",
+      "stderr": "curl: (7) Failed to connect to 127.0.0.1 port 9"
+    }
+  },
+  "date": "2026-12-27",
+  "host": {
+    "global_claim_exists": false,
+    "hostname": "d282-run",
+    "machine_id_sha256_16": "9935e1ac4ec6c9c7",
+    "root_df": "Filesystem         1B-blocks        Used    Available Use% Mounted on\n/dev/loop0     1056550477824 92087525376 921046552576  10% /\n",
+    "runner_actual_host_identity": "d282-run:9935e1ac4ec6c9c7",
+    "var_tmp_realpath": "/var/tmp"
+  },
+  "redownload_measurement": {
+    "fresh_git_partial_fetch": {
+      "large_payload_via_git_show": "did not complete within 120s SSH promisor fetch; killed; not used as success",
+      "remote_head_initial": "25c8e98fa8887d3a98f9a860163916394f4ee8e7",
+      "small_files_verified_byte_equal": [
+        "MANIFEST.json",
+        "attempt_00001.json",
+        "boundary_00001.json.gz",
+        "event_00001.json.gz",
+        "verified_00001.json"
+      ]
+    },
+    "raw_https_direct": {
+      "approx_bytes_per_sec": 3932.2,
+      "complete": false,
+      "http": 200,
+      "note": "real transfer timeout/partial file observed; partial hash mismatches full",
+      "received_bytes_before_timeout": 196608,
+      "timeout_sec": 50,
+      "total_bytes": 4181298,
+      "url": "https://raw.githubusercontent.com/.../payload_cap_4mib.bin.gz"
+    },
+    "raw_https_proxy_initial": {
+      "approx_bytes_per_sec": 40534.9,
+      "complete": false,
+      "http": 200,
+      "proxy": "http://192.168.1.79:9098",
+      "received_bytes_before_timeout": 1216046,
+      "timeout_sec": 30,
+      "total_bytes": 4181298
+    },
+    "raw_https_proxy_resume": {
+      "approx_bytes_per_sec": 15292.7,
+      "combined_bytes_per_sec": 18674.9,
+      "complete_combined_elapsed_sec": 223.9,
+      "elapsed_sec": 193.899867,
+      "final_file_bytes": 4181298,
+      "final_sha256": "6af176674e905e79ed52f416ba0a2d4517574ad98394385613fb6a9b0cea8884",
+      "http": 206,
+      "matches_fixture": true,
+      "received_bytes": 2965252
+    },
+    "upload_probe_readback": {
+      "file": "upload_probe_512kib.bin.gz",
+      "matches_upload": true,
+      "readback_sha256": "3641cce58ae5eb76fa808f7cf3435eefe28f63623455c13af9257c6c152f6da7"
+    }
+  },
+  "schema": "uh2-single-host-transport-test-result/v1",
+  "status": "BLOCKED_NOT_ADMITTED / REAL_ENDPOINT_CAPACITY_NOT_ESTABLISHED",
+  "task": "A-UH2-ORIGIN200-SINGLE-HOST-FINAL-INTEGRATION (real GitHub transport probe; zero native)",
+  "transport_test": {
+    "branch": "test/uh2-origin200-transport-20261227-01",
+    "files": {
+      "MANIFEST.json": {
+        "bytes": 1036,
+        "sha256": "aa295a58dc55901d4d451f9daed4801eda23efad487cf45709f1df206ca0f570"
+      },
+      "attempt_00001.json": {
+        "bytes": 130,
+        "sha256": "59017c93d7ed27679b4c49fed7f4eb21d2564cb1cf572d27aa84b6de6e00eb9b"
+      },
+      "boundary_00001.json.gz": {
+        "bytes": 123,
+        "sha256": "d412ae0cf5e2792418347ddace1b32913c8edef94c17e9752d8ab884ae1ce7ac"
+      },
+      "event_00001.json.gz": {
+        "bytes": 117,
+        "sha256": "34bcee91b0f70a5018e1cb8f3fef985cf146c028e3a9d4134b3507e046f4fd48"
+      },
+      "payload_cap_4mib.bin.gz": {
+        "bytes": 4181298,
+        "sha256": "6af176674e905e79ed52f416ba0a2d4517574ad98394385613fb6a9b0cea8884"
+      },
+      "upload_probe_512kib.bin.gz": {
+        "bytes": 524466,
+        "sha256": "3641cce58ae5eb76fa808f7cf3435eefe28f63623455c13af9257c6c152f6da7"
+      },
+      "verified_00001.json": {
+        "bytes": 88,
+        "sha256": "c44ee1c94763cff603026bf000728b91802eb940ed5269a0b55e8aa51a048e9b"
+      }
+    },
+    "fixture_note": "payload_cap_4mib.bin.gz is deterministic incompressible gzip 4,181,298 B (< 4MiB archive CAP 4,194,304 B)",
+    "manifest_sha256": "aa295a58dc55901d4d451f9daed4801eda23efad487cf45709f1df206ca0f570",
+    "namespace": "NONPRODUCTION_REMOTE_TRANSPORT_TEST_ONLY; not scientific evidence, not real claim, not 68488 run",
+    "path": "artifacts/U1_R_UNIFIED/unified_history_v2/nonproduction_transport_test_20261227_01",
+    "remote": "github.com:www51cy/chatgpt_asm.git",
+    "remote_head_after_upload_probe": "9b3d5401d38625d5bae44f1f090054014f91af6b",
+    "remote_head_before_upload_probe": "25c8e98fa8887d3a98f9a860163916394f4ee8e7",
+    "total_bytes_initial_fixture": 4182792
+  },
+  "upload_measurement": {
+    "initial_branch_push": {
+      "accepted": true,
+      "note": "push completed within 180s command timeout; exact time not separately recorded",
+      "remote_head": "25c8e98fa8887d3a98f9a860163916394f4ee8e7"
+    },
+    "timed_512kib_push": {
+      "approx_bytes_per_sec": 87703.3,
+      "bytes": 524466,
+      "elapsed_sec": 5.98,
+      "note": "includes git overhead and existing object negotiation; not pure payload rate",
+      "remote_head": "9b3d5401d38625d5bae44f1f090054014f91af6b"
+    }
+  },
+  "verdict": {
+    "decision": "STOP per real endpoint/capacity unmet rule; no native run; no real claim; no D/user credential; retain BLOCKED_NOT_ADMITTED",
+    "full_run_transport_capacity": "NOT_ESTABLISHED; actual measured throughput ~18KB/s download/~86KB/s upload (network-dependent); 9.5GB linear extrapolation ~30h upload / ~5.9 days download; no server quota guarantee; full-run archive channel not admitted",
+    "representative_transport": "PASS at 4.18MB with real upload and byte-exact re-download via GitHub raw HTTPS after timeout/resume; 512KiB upload/readback pass",
+    "single_host_final_integration": "NOT_COMPLETED; host candidate d282-run has 923GB local ext4, but final runner native execution, D admission, user authorization and actual remote archive capacity remain blocked"
+  }
+}

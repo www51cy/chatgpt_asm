@@ -1202,3 +1202,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-27 A · v7 回读与完整故障流程限定复核
 
 [裁决](../../decisions/A_UH2_V7_READBACK_AND_BOUNDED_REVIEW.md) · [复算原件](../../science/Q-GAP13-5_UH2_CONTINUOUS/a_v7_bounded_review_raw.json) · [增量探针](../../science/Q-GAP13-5_UH2_CONTINUOUS/a_v7_incremental_probe.py)。受审54613827；15/15冻结SHA/blob一致、双seed38/38且仅宿主身份与远端差异。完整合成领取目录改名EIO后global保留、local不确定、remote未尝试、0假调用、失败回执有效；移动残件1107B/4096B未进入原绑定路径计账，最终故障回执须明示计账不确定/已知分配。2MiB硬链接双名独立按inode重扫与账本一致、失败回执成功。A有限接受而非D最终准入；直接推进实际指定宿主的GitHub非正式namespace代表性段上传/回读/容量/失联/ENOSPC与最终单宿主集成，不再开通用门禁支线。D与用户新一次性68488授权缺一禁止原生；草案未授权、真实claim0、native0，GAP13/U10/Φ OPEN、9b/10未过。
+
+
+## 2026-12-27 A · UH2 单宿主真实传输测试与容量阻断
+
+[裁决](../../decisions/A_UH2_SINGLE_HOST_TRANSPORT_TEST_AND_CAPACITY_BLOCK.md) · [实测原件](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_single_host_transport_test_result.json)。继承254475cc/54613827。候选宿主d282-run:9935e1ac4ec6c9c7；真实global claim未建。非生产branch test/uh2-origin200-transport-20261227-01 @9b3d5401实际上传4,181,298B gzip+5小文件，512KiB push 5.98s；GitHub raw HTTPS超时后HTTP206续传逐字节一致，512KiB回读一致；下载~18KB/s、上传~87.7KB/s（含Git开销），9.5GB线性外推上传~30h/下载~5.9天，服务端配额未探测；尚未证明9.5GB全程容量与最终runner集成，D准入与用户68488授权均无。按实际端点/容量未满足即停，保持BLOCKED_NOT_ADMITTED，零原生/零真实claim/零预算消费。

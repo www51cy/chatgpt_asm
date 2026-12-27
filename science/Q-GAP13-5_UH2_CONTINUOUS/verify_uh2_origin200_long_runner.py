@@ -3,11 +3,11 @@
 Never passes --execute-after-d-admission with valid authorization; no machine
 step is invoked. All temp paths are outside the repository."""
 from pathlib import Path
-import hashlib, json, os, subprocess, sys, tempfile
+import hashlib, json, os, subprocess, sys, tempfile, types
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 RUNNER = HERE / 'uh2_origin200_long_runner.py'
-EXPECTED_RUNNER_SHA256 = '93ecd16e1cbc68283c4799806f71e132ae4763f867e3e88ab35f343189a6ce5d'
+EXPECTED_RUNNER_SHA256 = '7acb5d1c2855fb9380ae7e774beed1668741c1d28c4845184e0313a557930a65'
 def sha(b): return hashlib.sha256(b).hexdigest()
 def canon(x): return json.dumps(x, sort_keys=True, separators=(',', ':'), allow_nan=False).encode()
 def run(args):
@@ -103,6 +103,33 @@ with tempfile.TemporaryDirectory(prefix='uh2_runner_preflight_') as td:
         runner.checked_bytes('attempt', b'x' * (runner.CAPS['attempt'] + 1)); raise AssertionError('attempt cap passed')
     except ValueError:
         negatives.append(dict(test='attempt_cap_exceeded', rejected='ValueError'))
+
+    # 5) synthetic no-native first-step failure exercises claims + attempt-before-call + failure receipt.
+    fake_calls = []
+    def fake_step(_w):
+        fake_calls.append(1)
+        raise RuntimeError('FAKE_STEP_NO_NATIVE_FOR_HARNESS')
+    fa = t / 'fake_archive'; fru = t / 'fake_remote_root'; fru.mkdir()
+    fargs = types.SimpleNamespace(
+        d_admission_file=str(t / 'validD.json'), user_authorization_file=str(t / 'validU.json'),
+        archive_root=str(fa), remote_archive_root=str(fru / 'archive'),
+        claim_file=str(t / 'fake_claim_l.json'), remote_claim_file=str(t / 'fake_claim_r.json'),
+        result_file=str(t / 'fake_result.json'), host_identity='test-host')
+    try:
+        runner.run_authorized(fargs, step_fn=fake_step); raise AssertionError('fake failure did not stop')
+    except SystemExit as ex:
+        assert ex.code == 2
+    assert fake_calls == [1]
+    assert (t / 'fake_claim_l.json').is_file() and (t / 'fake_claim_r.json').is_file()
+    assert (fa / 'identity.json').is_file() and (fru / 'archive' / 'identity.json').is_file()
+    assert (fa / 'segment_00001' / 'attempt_00001.json').is_file()
+    assert not (fa / 'segment_00001' / 'event_00001.json.gz').exists()
+    fres = json.loads((t / 'fake_result.json').read_bytes())
+    assert fres['state'] == 'FAILED' and fres['attempt_count'] == 1 and fres['completed'] == 0
+    fake_failure = dict(claims_created=True, local_and_remote_identity=True,
+                        attempt_before_call=True, no_event_after_failed_call=True,
+                        failure_receipt_created=True, fake_step_calls=len(fake_calls),
+                        native_calls=0)
 # Ensure no machine steps invoked in this verification process itself.
 forbidden = []
 def guard(frame, event, arg):
@@ -115,8 +142,8 @@ def guard(frame, event, arg):
 result = dict(schema='uh2-origin200-long-runner-preflight/v1',
               scope='zero-native runner refusal, authority binding, claim-conflict and cap preflight; no valid execute call; no native transition',
               runner_sha256=runner_sha, static_preflight=info,
-              valid_authority_validation_only=True, negative_count=len(negatives), negatives=negatives,
+              valid_authority_validation_only=True, negative_count=len(negatives), negatives=negatives, fake_failure_path=fake_failure,
               native_calls=0, limits=dict(no_execute_valid_authority=True, no_claim_in_repo=True,
                                           no_full_long_run=True, no_native_admission=True))
-(HERE / 'uh2_origin200_long_runner_v2_preflight_result.json').write_bytes(canon(result) + b'\n')
+(HERE / 'uh2_origin200_long_runner_v3_preflight_result.json').write_bytes(canon(result) + b'\n')
 print('runner', runner_sha, 'negatives', len(negatives), 'preflight_ok')

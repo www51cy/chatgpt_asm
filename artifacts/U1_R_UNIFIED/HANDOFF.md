@@ -1151,3 +1151,7 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-27 A · UH2长程运行器v2失败回执与只创建结果修复
 
 [裁决](../../decisions/A_UH2_RUNNER_V2_FAILURE_RECEIPT.md)、[运行器v2](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_origin200_long_runner.py)、[预检程序](../../science/Q-GAP13-5_UH2_CONTINUOUS/verify_uh2_origin200_long_runner.py)、[v2结果](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_origin200_long_runner_v2_preflight_result.json)。继承102f4be6；循环内磁盘/校验/存储/远端audit失败改RuntimeError→只创建失败回执；成功/失败结果均O_EXCL+fsync；隔离不双.partial/不空占位/不重试。v2 runner SHA93ecd16e…，双seed一致，static0 native，11负控通过；valid D+user仅validate-only不进入execute/不建claim/未调用原生。旧102f4be6旧结果保留；完整有效执行/远端容量/D与用户新一次性68488授权仍缺；S01/GAP13/U10/Φ OPEN，9b/10未过。
+
+## 2026-12-27 A · UH2长程运行器v3导入路径与无原生失败回路预检
+
+[裁决](../../decisions/A_UH2_RUNNER_V3_MECHANICS_FAILURE_PATH.md)、[运行器v3](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_origin200_long_runner.py)、[预检程序](../../science/Q-GAP13-5_UH2_CONTINUOUS/verify_uh2_origin200_long_runner.py)、[v3结果](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_origin200_long_runner_v3_preflight_result.json)。继承2edbc51c；修HERE未入sys.path导致archive模块导入失败、postclaim begin无失败回执；v3 runner SHA7acb5d1c…，静态0原生/原11负控/valid D+user仅validate-only。新增fake-step harness在临时目录走过run_authorized双claim/本地远端identity/attempt先持久/fake一次/无event/FAILED回执attempt1completed0，未调用native/无仓库claim。旧v2结果保留；真实有效执行/68488拍/远端/D+用户新授权未齐；S01/GAP13/U10/Φ OPEN，9b/10未过。

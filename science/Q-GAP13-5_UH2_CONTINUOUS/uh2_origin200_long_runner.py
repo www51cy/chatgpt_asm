@@ -14,6 +14,7 @@ import gzip, hashlib, json, os, re, shutil, sys, time
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+sys.path.insert(0, str(HERE))
 SRC = ROOT / 'bases/U1-R/src'
 ROOT_GZ = ROOT / 'artifacts/U1_R_UNIFIED/unified_history_v2/uh2_origin200_root.json.gz'
 ROOT_SHA = 'e941beb38a11d2e982d01ee6ea7f766b7c52b25b011717a77772fbbd7309c75e'
@@ -135,7 +136,7 @@ def mirror_segment(local, remote, n, archive_mod):
     for p in sorted(src.iterdir()):
         archive_mod.persist(dst / p.name, archive_mod.read(p))
 
-def run_authorized(args):
+def run_authorized(args, step_fn=None):
     d, u, dsha, usha, runner_sha = validate_authority(args.d_admission_file, args.user_authorization_file, args.host_identity)
     local = Path(args.archive_root).resolve(); remote = Path(args.remote_archive_root).resolve()
     claim_l = Path(args.claim_file).resolve(); claim_r = Path(args.remote_claim_file).resolve()
@@ -145,7 +146,6 @@ def run_authorized(args):
     if not remote.parent.exists(): refusal('remote root parent missing')
     if shutil.disk_usage(local.parent).free < RESERVE or shutil.disk_usage(remote.parent).free < RESERVE:
         refusal('host free space below reserve')
-    # Claims are both created before importing/restoring the machine or calling step.
     claims = dict(schema='u1r-uh2-origin200-long-claim-v1',
                   state='DURABLY_CLAIMED_BEFORE_FIRST_CALL', timestamp_unix=time.time(),
                   runner_sha256=runner_sha, d_admission_sha256=dsha, user_authorization_sha256=usha,
@@ -155,21 +155,22 @@ def run_authorized(args):
     payload = canon(claims) + b'\n'
     if claim_l == claim_r or local == remote: refusal('local and remote must be distinct')
     lsha = create_claim(claim_l, payload)
-    # If remote claim fails, local claim remains consumed: conservative no-retry.
-    rsha = create_claim(claim_r, payload)
-    archive_mod = __import__('uh2_segment_archive')
-    from u1r import unified_history_v2 as uh
-    root_gz = ROOT_GZ.read_bytes()
-    w, head0 = archive_mod.begin(local, root_gz, ROOT_SHA, SEGMENT_SIZE)
-    wr, head0r = archive_mod.begin(remote, root_gz, ROOT_SHA, SEGMENT_SIZE)
-    if head0 != head0r: refusal('local/remote identity mismatch')
-    tracker = archive_mod.Lifecycle('LONG_RUN', w.base.rows)
-    attempt_count = 0; completed = 0; fields = 0; head = head0; n = 0; start = 0; first = None; entries = {}; bytes_written = 0
+    rsha = create_claim(claim_r, payload)  # local claim remains consumed if this fails
+    attempt_count = 0; completed = 0; fields = 0; bytes_written = 0
     result_obj = dict(schema='u1r-uh2-origin200-long-result-v1', state='FAILED', executed=False,
                       runner_sha256=runner_sha, d_admission_sha256=dsha, user_authorization_sha256=usha,
                       claim_local_sha256=lsha, claim_remote_sha256=rsha, budget_transitions=BUDGET,
-                      attempt_count=attempt_count, completed=completed)
+                      host_identity=args.host_identity, attempt_count=0, completed=0)
     try:
+        archive_mod = __import__('uh2_segment_archive')
+        from u1r import unified_history_v2 as uh
+        if step_fn is None: step_fn = uh.step_uh2
+        root_gz = ROOT_GZ.read_bytes()
+        w, head0 = archive_mod.begin(local, root_gz, ROOT_SHA, SEGMENT_SIZE)
+        wr, head0r = archive_mod.begin(remote, root_gz, ROOT_SHA, SEGMENT_SIZE)
+        if head0 != head0r: raise RuntimeError('local/remote identity mismatch')
+        tracker = archive_mod.Lifecycle('LONG_RUN', w.base.rows)
+        head = head0; n = 0; start = 0; first = None; entries = {}
         for i in range(1, BUDGET + 1):
             if i == 1 or (i - 1) % SEGMENT_SIZE == 0:
                 n = (i - 1) // SEGMENT_SIZE + 1
@@ -182,12 +183,12 @@ def run_authorized(args):
             archive_mod.persist(dseg / archive_mod.name('attempt', i), ab)
             bytes_written += len(ab); attempt_count += 1
             before_w = w
-            after, event = uh.step_uh2(w)
+            after, event = step_fn(before_w)
             event_raw = canon(event); boundary_raw = after.checkpoint()
             event_file = gz(event_raw); boundary_file = gz(boundary_raw)
             try:
                 checked_bytes('event', event_file); checked_bytes('boundary', boundary_file)
-            except ValueError as cap_exc:
+            except ValueError:
                 qdir = Path(args.result_file).parent / 'QUARANTINE'; qdir.mkdir(parents=True, exist_ok=True)
                 if len(event_file) <= archive_mod.CAP:
                     archive_mod.persist(qdir / f'event_{i:05d}.json.gz', event_file)
@@ -224,8 +225,7 @@ def run_authorized(args):
         print(json.dumps({'state': result_obj['state'], 'completed': completed}, sort_keys=True))
     except Exception as exc:
         result_obj.update(state='FAILED', executed=False, error=str(exc), error_type=type(exc).__name__,
-                          completed=completed, attempt_count=attempt_count)
-        # create-only failure receipt; never overwrite claim or prior evidence
+                          completed=completed, attempt_count=attempt_count, bytes_written=bytes_written)
         try:
             create_claim(result, canon(result_obj) + b'\n')
         except FileExistsError:

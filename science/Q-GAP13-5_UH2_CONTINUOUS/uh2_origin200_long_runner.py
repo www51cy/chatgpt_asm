@@ -1,25 +1,26 @@
 #!/usr/bin/env python3
 """D/user-gated UH2 original-root long runner (max 68488 native transitions).
 
-v5 partial remediation after D v4 static audit: separates D admission content
-from carrier commit (d_admission_commit) and binds D audit-report blob at prior
-d_audit_commit; fixed global claim under host /var/tmp; failure receipts use
-sibling and host fallbacks when primary create fails; quarantine/mirror logical
-and allocated bytes included in storage accounting. Still no cross-host claim,
-no authenticated publisher identity, no remote-loss failover, and no real
-authority acceptance => BLOCKED_NOT_ADMITTED; no native call.
+v6: exact write-all, fsync and readback for claim/result receipts; explicit
+uncertain claim states (never retry); incremental host-side resource accounting
+covers metadata, files, partials, claims, receipts and quarantine. Native calls
+remain explicitly blocked pending externally authenticated authority, a
+cross-host one-shot ledger and real remote storage validation. Fake callbacks
+are only used by disposable in-process zero-native tests.
 """
 if not __debug__:
     raise RuntimeError('assertions required')
 from pathlib import Path
-import gzip, hashlib, json, os, re, shutil, socket, subprocess, sys, time
+import errno, gzip, hashlib, json, os, re, shutil, socket, stat, subprocess, sys, time
+from contextlib import contextmanager
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE))
 SRC = ROOT / 'bases/U1-R/src'
 ROOT_GZ = ROOT / 'artifacts/U1_R_UNIFIED/unified_history_v2/uh2_origin200_root.json.gz'
-GLOBAL_CLAIM_PATH = Path('/var/tmp/uh2_origin200_global_one_shot_claim.json')
+HOST_RECEIPT_DIR = Path('/var/tmp').resolve()
+GLOBAL_CLAIM_PATH = HOST_RECEIPT_DIR / 'uh2_origin200_global_one_shot_claim.json'
 ROOT_SHA = 'e941beb38a11d2e982d01ee6ea7f766b7c52b25b011717a77772fbbd7309c75e'
 ROOT_GZ_SHA = 'fecfe43a156bd41a37630eea64c791fb15fcaf2c9a334ff90fb0e7f60a179a5f'
 RUNNER_SCHEMA = 'u1r-uh2-origin200-long-runner-v1'
@@ -31,6 +32,9 @@ SEGMENT_SIZE = 128
 CAPS = {'attempt': 4096, 'event': 65536, 'boundary': 16384, 'verified': 4096}
 STORAGE_BOUND = 9546563584
 RESERVE = 2 << 30
+RECEIPT_RESERVE = 1 << 20  # within STORAGE_BOUND, not additional allowance
+RECEIPT_CAP = 64 << 10
+NATIVE_BLOCKER = 'BLOCKED_NOT_ADMITTED: authenticated signers, cross-host claim and real remote storage not accepted'
 PATH_KEYS = ('archive_root', 'remote_archive_root', 'claim_file', 'remote_claim_file', 'result_file', 'global_claim_file')
 FROZEN = {
     'bases/U1-R/src/u1r/__init__.py': 'c359377aab7371acfc99ce37dd5cdca28d90ddfbf7d38600a543c7679633b686',
@@ -43,6 +47,8 @@ FROZEN = {
     'bases/U1-R/src/u1r/unified_basis_v1.py': '6d29d53d905734f4f379a0689808b459194c6fc67f24e670eddce5088fb8d63c',
     'bases/U1-R/src/u1r/combination_v1.py': '6b4306a8b3297bad335e204a4c8f136bee9ee592dd06345f3fd7b542bfcfec18',
     'bases/U1-R/src/u1r/unified_history_v2.py': '1802885ae7852492173330d3d039b6ac8072274417b3a0c2356510bd50d5f9e3',
+    'artifacts/D09_I08_ORIGIN144/unified/candidate/D04_MICROPROGRAM_CONTRACT.json': '10c07c4bf98bc32165f97db5b9d0e94d84ef0ee5fcda4a402f4812da34a12d4d',
+    'design/D04_SHA48_MICROPROGRAM.json': 'bb536f149291990824f22defcac6333af5b151636073141d8ef1e3155037b27f',
     'artifacts/U1_R_UNIFIED/unified_history_v2/uh2_origin200_root.json.gz': ROOT_GZ_SHA,
     'science/Q-GAP13-5_UH2_CONTINUOUS/uh2_lifecycle_observer.py': '4c5647f68bdf06acdac658c46fe32d6e919dd43b255083dd9c607b58bd506f9e',
     'science/Q-GAP13-5_UH2_CONTINUOUS/uh2_segment_archive.py': 'ee683b473fe8a5aea755364754f250daaee0272818c95a41e6f66e51b1b48a4e',
@@ -76,7 +82,8 @@ def git_is_ancestor(a, b):
     return r.returncode == 0
 
 def git_blob_at(commit, rel):
-    return git_bytes('show', f'{commit}:{rel}')
+    try: return git_bytes('show', f'{commit}:{rel}')
+    except ValueError as exc: refusal('authority Git blob unavailable: ' + str(exc))
 
 def rel_inside_root(p):
     p = Path(p).resolve()
@@ -109,7 +116,8 @@ def check_static():
                 caps=CAPS, storage_bound_bytes=STORAGE_BOUND, reserve_bytes=RESERVE,
                 runner_sha256=sha(Path(__file__).read_bytes()),
                 archive_interface_sha256=FROZEN['science/Q-GAP13-5_UH2_CONTINUOUS/uh2_segment_archive.py'],
-                host_identity=actual_host_identity())
+                host_identity=actual_host_identity(), native_admitted=False,
+                receipt_reserve_bytes=RECEIPT_RESERVE, native_blocker=NATIVE_BLOCKER)
 
 def check_bound_paths(d, args):
     paths = d.get('paths')
@@ -123,15 +131,22 @@ def check_bound_paths(d, args):
     if paths != got: raise ValueError('D bound paths do not match exact CLI resolved paths')
     if len({paths['archive_root'], paths['remote_archive_root'], paths['claim_file'], paths['remote_claim_file'], paths['result_file'], paths['global_claim_file']}) != 6:
         raise ValueError('bound paths must all be distinct')
+    # A path may not be an ancestor of another bound destination. This keeps
+    # the run-owned namespaces and archive accounting independent.
+    pp = [Path(v) for v in paths.values()]
+    if any(x in y.parents or y in x.parents for i,x in enumerate(pp) for y in pp[i+1:]):
+        raise ValueError('bound paths must not overlap')
     return paths
 
 def validate_authority(d_path, u_path, host_identity, user_authorization_commit, d_admission_commit):
     check_static()
+    if not d_path or not u_path: refusal('D and user files required')
     dp = Path(d_path); up = Path(u_path)
     if not dp.is_file() or not up.is_file(): refusal('D and user files required')
     try:
         dp, drel = rel_inside_root(dp); up, urel = rel_inside_root(up)
         d = read(dp); u = read(up)
+        if type(d) is not dict or type(u) is not dict: raise ValueError('D and user must be JSON objects')
     except Exception as exc:
         refusal('authority source/path error: ' + str(exc))
     runner_sha = sha(Path(__file__).read_bytes())
@@ -153,7 +168,8 @@ def validate_authority(d_path, u_path, host_identity, user_authorization_commit,
     report_path = d.get('d_audit_report_path'); report_sha = d.get('d_audit_report_sha256')
     if type(report_path) is not str or type(report_sha) is not str: refusal('D audit report path/hash missing')
     try:
-        report_rel = str(Path(report_path).resolve().relative_to(ROOT.resolve())).replace(os.sep, '/')
+        rp = Path(report_path)
+        report_rel = str((ROOT / rp).resolve().relative_to(ROOT.resolve())).replace(os.sep, '/')
     except Exception:
         refusal('D audit report path outside repo')
     if sha(git_blob_at(d['d_audit_commit'], report_rel)) != report_sha:
@@ -164,6 +180,9 @@ def validate_authority(d_path, u_path, host_identity, user_authorization_commit,
         refusal('archive blob at reviewed_commit mismatch')
     if sha(git_blob_at(d['reviewed_commit'], 'artifacts/U1_R_UNIFIED/unified_history_v2/uh2_origin200_root.json.gz')) != ROOT_GZ_SHA:
         refusal('root blob at reviewed_commit mismatch')
+    for rel, expected in FROZEN.items():
+        if sha(git_blob_at(d['reviewed_commit'], rel)) != expected:
+            refusal('reviewed frozen blob mismatch ' + rel)
     if type(d.get('host_identity')) is not str or d['host_identity'] != host_actual: refusal('D host identity != actual host')
     if type(d.get('run_id')) is not str or not re.fullmatch(r'[A-Za-z0-9._-]{8,128}', d['run_id']): refusal('D run_id invalid')
     if d.get('caps') != CAPS or d.get('storage_bound_bytes') != STORAGE_BOUND: refusal('D caps/storage mismatch')
@@ -186,15 +205,139 @@ def validate_authority(d_path, u_path, host_identity, user_authorization_commit,
     if 'UH2' not in scope or '68488' not in scope: refusal('user scope missing UH2/68488')
     return d, u, sha(dp.read_bytes()), sha(up.read_bytes()), runner_sha
 
+def write_all(fd, payload):
+    """Only return after the entire buffer was accepted; zero progress is EIO."""
+    data = memoryview(payload)
+    while data:
+        try: n = os.write(fd, data)
+        except InterruptedError: continue
+        if not isinstance(n, int) or not 0 < n <= len(data):
+            raise OSError(errno.EIO, 'write made invalid or zero progress')
+        data = data[n:]
+
+
 def create_claim(path, payload):
-    p = Path(path); p.parent.mkdir(parents=True, exist_ok=True)
-    fd = os.open(str(p), os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
-    try: os.write(fd, payload); os.fsync(fd)
-    finally: os.close(fd)
-    dfd = os.open(str(p.parent), os.O_RDONLY | os.O_DIRECTORY)
-    try: os.fsync(dfd)
+    """Create only. Never remove an uncertain or partial claim/receipt.
+    Verify complete bytes and inode via an independent final pathname read.
+    Ancestor dirs must already exist; the bound parent itself is no-follow.
+    """
+    p = Path(path)
+    if type(payload) is not bytes or not payload:
+        raise ValueError('claim payload must be nonempty bytes')
+    dfd = os.open(str(p.parent), os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        fd = os.open(p.name, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600, dir_fd=dfd)
+        try:
+            write_all(fd, payload); os.fsync(fd)
+            made = os.fstat(fd)
+        finally: os.close(fd)
+        os.fsync(dfd)
+        fd = os.open(p.name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=dfd)
+        try:
+            actual = os.fstat(fd)
+            if not stat.S_ISREG(actual.st_mode) or (made.st_dev,made.st_ino) != (actual.st_dev,actual.st_ino) or actual.st_size != len(payload):
+                raise OSError(errno.EIO, 'claim final inode/size mismatch')
+            out = bytearray()
+            while len(out) < len(payload)+1:
+                chunk = os.read(fd, min(65536, len(payload)+1-len(out)))
+                if not chunk: break
+                out.extend(chunk)
+            if bytes(out) != payload:
+                raise OSError(errno.EIO, 'claim final bytes mismatch')
+        finally: os.close(fd)
+        return sha(payload)
     finally: os.close(dfd)
-    return sha(p.read_bytes())
+
+
+class RunStorage:
+    """Host-side conservative accounting, not remote authentication/quota proof.
+
+    Tracks every run-written pathname, .partial, and affected directory using
+    incremental stat deltas. Hard-link duplicates are charged twice if present
+    (safe overcount). Predict block-rounded growth + directory overhead before
+    every operation; measure afterwards. No universal filesystem allocation
+    bound is asserted. Keep a dedicated receipt reserve within STORAGE_BOUND.
+    """
+    def __init__(self, limit=None, receipt_reserve=None):
+        self.limit = STORAGE_BOUND if limit is None else limit
+        self.receipt_reserve = RECEIPT_RESERVE if receipt_reserve is None else receipt_reserve
+        self.records = {}
+        self.logical = self.allocated = 0
+
+    def observe(self, p):
+        p = Path(p)
+        old = self.records.get(p, (0,0))
+        try:
+            st = p.lstat()
+        except (FileNotFoundError, NotADirectoryError):
+            now = (0,0)
+        else:
+            if not (stat.S_ISREG(st.st_mode) or stat.S_ISDIR(st.st_mode)):
+                raise RuntimeError('unexpected storage object ' + str(p))
+            now = (st.st_size if stat.S_ISREG(st.st_mode) else 0, st.st_blocks * 512)
+        self.logical += now[0]-old[0]; self.allocated += now[1]-old[1]
+        self.records[p] = now
+
+    def project(self, p, size, emergency=False, directory=False):
+        p = Path(p)
+        parent = p.parent
+        self.observe(parent)
+        # Do not silently assume remote storage identity from statvfs.
+        v = os.statvfs(parent)
+        block = max(4096, v.f_frsize, v.f_bsize)
+        predicted = ((max(size,1)+block-1)//block)*block + 2*block
+        cap = self.limit if emergency else self.limit-self.receipt_reserve
+        if self.logical + size > cap or self.allocated + predicted > cap:
+            raise RuntimeError('storage bound would be exceeded before write')
+        if shutil.disk_usage(parent).free < predicted:
+            raise RuntimeError('filesystem free below projected write')
+        return predicted
+
+    def checked(self, p, size, op, partial=None, emergency=False, directory=False):
+        p = Path(p)
+        self.project(p,size,emergency,directory)
+        try:
+            value = op()
+        finally:
+            for q in (p, p.parent, partial):
+                if q is not None: self.observe(q)
+        cap = self.limit if emergency else self.limit-self.receipt_reserve
+        if max(self.logical,self.allocated) > cap:
+            raise RuntimeError('storage bound exceeded after write')
+        return value
+
+    def claim(self, p, data, emergency=False):
+        return self.checked(p,len(data),lambda: create_claim(p,data),emergency=emergency)
+
+    @contextmanager
+    def archive_writes(self, mod):
+        orig_persist, orig_mkdir = mod.persist, mod.mkdir
+        def persist(p,b,*args,**kwargs):
+            p=Path(p)
+            def write():
+                orig_persist(p,b,*args,**kwargs)
+                if mod.read(p)!=b: raise OSError(errno.EIO,'archive final bytes mismatch')
+            return self.checked(p,len(b),write,partial=p.with_name('.'+p.name+'.partial'))
+        def mkdir(p):
+            return self.checked(p,0,lambda: orig_mkdir(p),directory=True)
+        mod.persist,mod.mkdir=persist,mkdir
+        try: yield
+        finally: mod.persist,mod.mkdir=orig_persist,orig_mkdir
+
+    def pre_call(self, local_segment, remote_parent):
+        projected_logical = 2*sum(CAPS.values())
+        projected_allocated = 0
+        for parent in (local_segment,remote_parent):
+            v = os.statvfs(parent)
+            block = max(4096,v.f_frsize,v.f_bsize)
+            projected_allocated += sum(((n+block-1)//block)*block+2*block for n in CAPS.values())
+        cap = self.limit-self.receipt_reserve
+        if self.logical+projected_logical > cap or self.allocated+projected_allocated > cap:
+            raise RuntimeError('next capped unit would exceed storage bound before call')
+
+    def snapshot(self):
+        return dict(logical_bytes=self.logical, allocated_bytes=self.allocated,
+                    tracked_paths=len(self.records), receipt_reserve_bytes=self.receipt_reserve)
 
 def checked_bytes(kind, payload):
     if type(payload) is not bytes: payload = canon(payload)
@@ -237,24 +380,34 @@ def allocated_tree_bytes(paths):
             if p.is_file(): total += p.stat().st_blocks * 512
     return total
 
-def persist_failure_receipt(result, result_obj):
+def receipt_paths(result):
+    return [result, result.with_name(result.name + '.FAILURE_FALLBACK.json'),
+            HOST_RECEIPT_DIR / (result.name + '.UH2_FAILURE_UNCERTAIN.json')]
+
+
+def persist_failure_receipt(result, result_obj, storage=None):
     errors = []
-    candidates = [result, result.with_name(result.name + '.FAILURE_FALLBACK.json'),
-                  Path('/var/tmp') / (result.name + '.UH2_FAILURE_UNCERTAIN.json')]
-    data = None
-    out = None
-    for idx, target in enumerate(candidates):
+    for target in receipt_paths(result):
         obj = dict(result_obj)
         if errors: obj['receipt_write_errors'] = list(errors)
         try:
-            create_claim(target, canon(obj) + b'\n')
+            data = canon(obj) + b'\n'
+            if len(data) > RECEIPT_CAP: raise ValueError('failure receipt exceeds cap')
+            if storage is None: create_claim(target,data)
+            else: storage.claim(target,data,emergency=True)
             return str(target), errors
         except Exception as exc:
-            errors.append(dict(target=str(target), error=type(exc).__name__, message=str(exc)))
-    raise RuntimeError('failure receipt could not be persisted: ' + json.dumps(errors))
+            errors.append(dict(target=str(target), error=type(exc).__name__, message=str(exc)[:1024],
+                               existing_path_must_be_preserved=os.path.lexists(target)))
+    raise RuntimeError('failure receipt could not be persisted: ' + json.dumps(errors,sort_keys=True))
+
 
 def run_authorized(args, step_fn=None):
     d, u, dsha, usha, runner_sha = validate_authority(args.d_admission_file, args.user_authorization_file, args.host_identity, args.user_authorization_commit, args.d_admission_commit)
+    # No default native path is callable in this version. Real deployment
+    # requires new reviewed code with external trust gates; never use synthetic
+    # authority to enable execution. Explicit fake callbacks for tests only.
+    if step_fn is None: refusal(NATIVE_BLOCKER)
     local = Path(args.archive_root).resolve(); remote = Path(args.remote_archive_root).resolve()
     claim_l = Path(args.claim_file).resolve(); claim_r = Path(args.remote_claim_file).resolve()
     result = Path(args.result_file).resolve()
@@ -262,19 +415,25 @@ def run_authorized(args, step_fn=None):
         check_bound_paths(d, args)
     except Exception as exc:
         refusal(str(exc))
-    if local.exists() or remote.exists() or claim_l.exists() or claim_r.exists() or result.exists() or GLOBAL_CLAIM_PATH.exists():
+    qdir = result.with_name(result.name + '.QUARANTINE')
+    destinations = [local,remote,claim_l,claim_r,GLOBAL_CLAIM_PATH,qdir,*receipt_paths(result)]
+    if len(set(destinations))!=len(destinations) or any(x in y.parents or y in x.parents for i,x in enumerate(destinations) for y in destinations[i+1:]):
+        refusal('derived storage paths overlap')
+    if any(os.path.lexists(p) for p in destinations):
         refusal('archive/claim/result/global-claim path already exists (no retry)')
     if not remote.parent.exists(): refusal('remote root parent missing')
     try:
         check_resources(local, remote, 0)
     except Exception as exc:
         refusal(str(exc))
-    attempt_count = 0; completed = 0; fields = 0; local_bytes = 0; mirror_bytes = 0; total_bytes = 0; allocated_bytes = 0
+    storage = RunStorage()
+    attempt_count = 0; completed = 0; fields = 0; local_bytes = 0; mirror_bytes = 0
     result_obj = dict(schema='u1r-uh2-origin200-long-result-v1', state='FAILED', executed=False,
                       runner_sha256=runner_sha, d_admission_sha256=dsha, user_authorization_sha256=usha,
                       budget_transitions=BUDGET, host_identity=actual_host_identity(), run_id=d['run_id'],
                       claim_global_sha256=None, claim_local_sha256=None, claim_remote_sha256=None,
-                      attempt_count=0, completed=0)
+                      attempt_count=0, completed=0, claim_status=dict.fromkeys(('global','local','remote'),'NOT_ATTEMPTED'),
+                      no_retry_after_claim_attempt=True)
     try:
         claims = dict(schema='u1r-uh2-origin200-long-claim-v1',
                       state='DURABLY_CLAIMED_BEFORE_FIRST_CALL', timestamp_unix=time.time(),
@@ -283,81 +442,84 @@ def run_authorized(args, step_fn=None):
                       run_id=d['run_id'], bound_paths=d['paths'], one_shot_consumed=True,
                       no_retry_after_interruption=True)
         payload = canon(claims) + b'\n'
-        gsha = create_claim(GLOBAL_CLAIM_PATH, payload); result_obj['claim_global_sha256'] = gsha
-        lsha = create_claim(claim_l, payload); result_obj['claim_local_sha256'] = lsha
-        rsha = create_claim(claim_r, payload); result_obj['claim_remote_sha256'] = rsha
+        for name, path in (('global',GLOBAL_CLAIM_PATH),('local',claim_l),('remote',claim_r)):
+            result_obj['claim_status'][name] = 'ATTEMPTED_UNCERTAIN_NO_RETRY'
+            result_obj['claim_'+name+'_sha256'] = storage.claim(path,payload)
+            result_obj['claim_status'][name] = 'DURABLE_VERIFIED'
         archive_mod = __import__('uh2_segment_archive')
-        from u1r import unified_history_v2 as uh
-        if step_fn is None: step_fn = uh.step_uh2
-        root_gz = ROOT_GZ.read_bytes()
-        w, head0 = archive_mod.begin(local, root_gz, ROOT_SHA, SEGMENT_SIZE)
-        wr, head0r = archive_mod.begin(remote, root_gz, ROOT_SHA, SEGMENT_SIZE)
-        if head0 != head0r: raise RuntimeError('local/remote identity mismatch')
-        tracker = archive_mod.Lifecycle('LONG_RUN', w.base.rows)
-        head = head0; n = 0; start = 0; first = None; entries = {}
-        for i in range(1, BUDGET + 1):
-            if i == 1 or (i - 1) % SEGMENT_SIZE == 0:
-                n = (i - 1) // SEGMENT_SIZE + 1
-                dseg = archive_mod.segpath(local, n); archive_mod.mkdir(dseg)
-                start = i; first = sha(w.checkpoint()); entries = {}
-            check_resources(local, remote, total_bytes)
-            attempt = dict(before=w.digest(), before_checkpoint_sha256=sha(w.checkpoint()), state='ABOUT_TO_CALL_NO_RETRY', step=i)
-            ab = checked_bytes('attempt', canon(attempt))
-            archive_mod.persist(dseg / archive_mod.name('attempt', i), ab)
-            local_bytes += len(ab); total_bytes += len(ab); attempt_count += 1
-            before_w = w
-            after, event = step_fn(before_w)
-            event_raw = canon(event); boundary_raw = after.checkpoint()
-            event_file = gz(event_raw); boundary_file = gz(boundary_raw)
-            try:
-                checked_bytes('event', event_file); checked_bytes('boundary', boundary_file)
-            except ValueError:
-                qdir = result.parent / 'QUARANTINE'; qdir.mkdir(parents=True, exist_ok=True)
-                qb1, _ = persist_oversize_quarantine(qdir, f'event_{i:05d}', event_file, archive_mod)
-                qb2, _ = persist_oversize_quarantine(qdir, f'boundary_{i:05d}', boundary_file, archive_mod)
-                local_bytes += qb1 + qb2; total_bytes += qb1 + qb2
-                raise
-            archive_mod.persist(dseg / archive_mod.name('event', i), event_file)
-            archive_mod.persist(dseg / archive_mod.name('boundary', i), boundary_file)
-            local_bytes += len(event_file) + len(boundary_file); total_bytes += len(event_file) + len(boundary_file)
-            verified = dict(checkpoint_sha256=sha(boundary_raw), event_sha256=sha(event_raw), step=i, world_digest=after.digest())
-            vb = checked_bytes('verified', canon(verified))
-            unit = {'attempt': ab, 'event': event_file, 'boundary': boundary_file, 'verified': vb}
-            verified_after, mfields = archive_mod.check_unit(before_w, i, unit, tracker)
-            if verified_after.checkpoint() != after.checkpoint(): raise RuntimeError('verified after mismatch')
-            archive_mod.persist(dseg / archive_mod.name('verified', i), vb)
-            local_bytes += len(vb); total_bytes += len(vb); fields += mfields; completed = i; w = after
-            for kind in archive_mod.KINDS:
-                entries[archive_mod.name(kind, i)] = archive_mod.info(unit[kind], kind)
-            if i % SEGMENT_SIZE == 0 or i == BUDGET:
-                image = archive_mod.close_image(n, start, i, head, ROOT_SHA, first, sha(w.checkpoint()), entries)
-                cb = canon(image)
-                archive_mod.persist(dseg / 'CLOSE.json', cb); local_bytes += len(cb); total_bytes += len(cb); head = sha(cb)
-                seg_logical = sum(archive_mod.read(p).__len__() for p in dseg.iterdir() if p.is_file())
-                if total_bytes + seg_logical > STORAGE_BOUND: raise RuntimeError('mirror would exceed storage bound')
-                mbytes = mirror_segment(local, remote, n, archive_mod); mirror_bytes += mbytes; total_bytes += mbytes
-                allocated_bytes = allocated_tree_bytes([local, remote])
-                if total_bytes > STORAGE_BOUND or allocated_bytes > STORAGE_BOUND:
-                    raise RuntimeError('storage bound exceeded (logical or allocated)')
-        check_resources(local, remote, total_bytes)
-        local_audit = archive_mod.audit(local, ROOT_SHA, BUDGET, head)
-        remote_audit = archive_mod.audit(remote, ROOT_SHA, BUDGET, head)
-        if local_audit != remote_audit: raise RuntimeError('local/remote audit mismatch')
-        result_obj.update(state='PASS_UH2_ORIGIN200_LONG_68488', executed=True,
-                          completed=completed, attempt_count=attempt_count, fields=fields,
-                          close_head=head, end_checkpoint_sha256=local_audit['end_checkpoint_sha256'],
-                          local_audit=local_audit, remote_audit=remote_audit,
-                          local_bytes=local_bytes, mirror_bytes=mirror_bytes, total_bytes=total_bytes, allocated_bytes=allocated_bytes,
-                          budget_exhausted=True)
-        create_claim(result, canon(result_obj) + b'\n')
-        print(json.dumps({'state': result_obj['state'], 'completed': completed}, sort_keys=True))
+        # Frozen archive functions are unchanged; wrap only their host-side
+        # persist/mkdir entry points during this run.
+        with storage.archive_writes(archive_mod):
+            root_gz = ROOT_GZ.read_bytes()
+            w, head0 = archive_mod.begin(local, root_gz, ROOT_SHA, SEGMENT_SIZE)
+            wr, head0r = archive_mod.begin(remote, root_gz, ROOT_SHA, SEGMENT_SIZE)
+            if head0 != head0r: raise RuntimeError('local/remote identity mismatch')
+            tracker = archive_mod.Lifecycle('LONG_RUN', w.base.rows)
+            head = head0; n = 0; start = 0; first = None; entries = {}
+            for i in range(1, BUDGET + 1):
+                if i == 1 or (i - 1) % SEGMENT_SIZE == 0:
+                    n = (i - 1) // SEGMENT_SIZE + 1
+                    dseg = archive_mod.segpath(local, n); archive_mod.mkdir(dseg)
+                    start = i; first = sha(w.checkpoint()); entries = {}
+                check_resources(local, remote, max(storage.logical,storage.allocated))
+                storage.pre_call(dseg,remote)
+                attempt = dict(before=w.digest(), before_checkpoint_sha256=sha(w.checkpoint()), state='ABOUT_TO_CALL_NO_RETRY', step=i)
+                ab = checked_bytes('attempt', canon(attempt))
+                archive_mod.persist(dseg / archive_mod.name('attempt', i), ab)
+                local_bytes += len(ab); attempt_count += 1
+                before_w = w
+                after, event = step_fn(before_w)
+                event_raw = canon(event); boundary_raw = after.checkpoint()
+                event_file = gz(event_raw); boundary_file = gz(boundary_raw)
+                try:
+                    checked_bytes('event', event_file); checked_bytes('boundary', boundary_file)
+                except ValueError:
+                    archive_mod.mkdir(qdir)
+                    qb1, _ = persist_oversize_quarantine(qdir, f'event_{i:05d}', event_file, archive_mod)
+                    qb2, _ = persist_oversize_quarantine(qdir, f'boundary_{i:05d}', boundary_file, archive_mod)
+                    local_bytes += qb1 + qb2
+                    raise
+                archive_mod.persist(dseg / archive_mod.name('event', i), event_file)
+                archive_mod.persist(dseg / archive_mod.name('boundary', i), boundary_file)
+                local_bytes += len(event_file) + len(boundary_file)
+                verified = dict(checkpoint_sha256=sha(boundary_raw), event_sha256=sha(event_raw), step=i, world_digest=after.digest())
+                vb = checked_bytes('verified', canon(verified))
+                unit = {'attempt': ab, 'event': event_file, 'boundary': boundary_file, 'verified': vb}
+                verified_after, mfields = archive_mod.check_unit(before_w, i, unit, tracker)
+                if verified_after.checkpoint() != after.checkpoint(): raise RuntimeError('verified after mismatch')
+                archive_mod.persist(dseg / archive_mod.name('verified', i), vb)
+                local_bytes += len(vb); fields += mfields; completed = i; w = after
+                for kind in archive_mod.KINDS:
+                    entries[archive_mod.name(kind, i)] = archive_mod.info(unit[kind], kind)
+                if i % SEGMENT_SIZE == 0 or i == BUDGET:
+                    image = archive_mod.close_image(n, start, i, head, ROOT_SHA, first, sha(w.checkpoint()), entries)
+                    cb = canon(image)
+                    archive_mod.persist(dseg / 'CLOSE.json', cb); local_bytes += len(cb); head = sha(cb)
+                    # Each mirrored file is projected BEFORE write by the same
+                    # budgeted frozen archive interface; failed prefixes persist.
+                    mbytes = mirror_segment(local, remote, n, archive_mod); mirror_bytes += mbytes
+            check_resources(local, remote, max(storage.logical,storage.allocated))
+            local_audit = archive_mod.audit(local, ROOT_SHA, BUDGET, head)
+            remote_audit = archive_mod.audit(remote, ROOT_SHA, BUDGET, head)
+            if local_audit != remote_audit: raise RuntimeError('local/remote audit mismatch')
+            result_obj.update(state='PASS_UH2_ORIGIN200_LONG_68488', executed=True,
+                              completed=completed, attempt_count=attempt_count, fields=fields,
+                              close_head=head, end_checkpoint_sha256=local_audit['end_checkpoint_sha256'],
+                              local_audit=local_audit, remote_audit=remote_audit,
+                              segment_payload_local_bytes=local_bytes, segment_payload_mirror_bytes=mirror_bytes,
+                              storage_before_receipt=storage.snapshot(),
+                              budget_exhausted=True)
+            rb = canon(result_obj) + b'\n'
+            if len(rb)>RECEIPT_CAP: raise ValueError('success receipt exceeds cap')
+            storage.claim(result,rb,emergency=True)
+            print(json.dumps({'state': result_obj['state'], 'completed': completed}, sort_keys=True))
     except Exception as exc:
-        result_obj.update(state='FAILED', executed=False, error=str(exc), error_type=type(exc).__name__,
+        result_obj.update(state='FAILED', executed=False, error=str(exc)[:2048], error_type=type(exc).__name__,
                           completed=completed, attempt_count=attempt_count,
-                          local_bytes=local_bytes, mirror_bytes=mirror_bytes, total_bytes=total_bytes,
-                          allocated_bytes=allocated_bytes)
+                          segment_payload_local_bytes=local_bytes, segment_payload_mirror_bytes=mirror_bytes,
+                          storage_before_receipt=storage.snapshot())
         try:
-            receipt_path, receipt_errors = persist_failure_receipt(result, result_obj)
+            receipt_path, receipt_errors = persist_failure_receipt(result, result_obj, storage)
             result_obj['failure_receipt_path'] = receipt_path
         except Exception as receipt_exc:
             raise RuntimeError('fatal: ' + str(exc) + '; failure receipt persistence failed: ' + str(receipt_exc))
@@ -375,6 +537,8 @@ def main(argv=None):
     ap.add_argument('--claim-file'); ap.add_argument('--remote-claim-file')
     ap.add_argument('--result-file'); ap.add_argument('--host-identity')
     args = ap.parse_args(argv)
+    if sum((args.preflight_only,args.validate_authority_only,args.execute_after_d_admission)) != 1:
+        refusal('exactly one mode required')
     if args.preflight_only:
         if len(sys.argv) > 2: refusal('preflight-only takes no other arguments')
         forbidden = []
@@ -392,7 +556,7 @@ def main(argv=None):
         print(canon(info).decode()); return 0
     if args.validate_authority_only:
         d, u, dsha, usha, rsha = validate_authority(args.d_admission_file, args.user_authorization_file, args.host_identity, args.user_authorization_commit, args.d_admission_commit)
-        print(canon(dict(valid=True, d_admission_sha256=dsha, user_authorization_sha256=usha, runner_sha256=rsha)).decode()); return 0
+        print(canon(dict(valid=True, native_admitted=False, native_blocker=NATIVE_BLOCKER, d_admission_sha256=dsha, user_authorization_sha256=usha, runner_sha256=rsha)).decode()); return 0
     if not args.execute_after_d_admission: refusal('explicit --preflight-only or --execute-after-d-admission required')
     need = ['d_admission_file', 'user_authorization_file', 'd_admission_commit', 'user_authorization_commit', 'archive_root', 'remote_archive_root', 'claim_file', 'remote_claim_file', 'result_file', 'host_identity']
     if any(not getattr(args, n) for n in need): refusal('missing execute binding argument')

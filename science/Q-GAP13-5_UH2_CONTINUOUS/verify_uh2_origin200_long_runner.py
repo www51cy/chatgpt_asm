@@ -1,196 +1,310 @@
 #!/usr/bin/env python3
-"""Zero-native refusal/trust/resource/claim preflight for long runner v5.
-Never calls a native machine entry; temporary fake-step tests are host-only."""
+"""V6 host-only preflight. No native step, no genuine credentials or claim."""
+import errno, hashlib, json, os, shutil, subprocess, sys, tempfile, types
 from pathlib import Path
-import hashlib, json, os, subprocess, sys, tempfile, types
-HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[1]
-RUNNER = HERE / 'uh2_origin200_long_runner.py'
-EXPECTED_RUNNER_SHA256 = None  # filled after final runner hash
-def sha(b): return hashlib.sha256(b).hexdigest()
-def canon(x): return json.dumps(x, sort_keys=True, separators=(',', ':'), allow_nan=False).encode()
-def run(args):
-    return subprocess.run([sys.executable, '-B', str(RUNNER)] + args, capture_output=True, text=True)
-runner_raw = RUNNER.read_bytes(); runner_sha = sha(runner_raw)
-if EXPECTED_RUNNER_SHA256 is not None:
-    assert runner_sha == EXPECTED_RUNNER_SHA256
-p = run(['--preflight-only']); assert p.returncode == 0, p.stderr
-info = json.loads(p.stdout)
-assert info['native_calls'] == 0 and info['budget'] == 68488 and info['tape_tokens'] == 68488
-assert info['root_sha256'] == 'e941beb38a11d2e982d01ee6ea7f766b7c52b25b011717a77772fbbd7309c75e'
-assert info['runner_sha256'] == runner_sha
-host = info['host_identity']
-negatives = []
-for label, args in [('no_args', []), ('bad_mode', ['--unknown']), ('execute_missing_args', ['--execute-after-d-admission'])]:
-    r = run(args); assert r.returncode != 0, (label, r.stdout)
-    negatives.append(dict(test=label, exit=r.returncode))
-sys.path.insert(0, str(HERE))
-import uh2_origin200_long_runner as runner
-# Positive-path fake-step and failure mechanics use monkeypatched authority only in-process;
-# public CLI valid-authority path remains git-commit/host-anchored and untested without real D/user.
-with tempfile.TemporaryDirectory(prefix='uh2_runner_preflight_') as td:
-    t = Path(td)
-    base_args = ['--execute-after-d-admission']
-    def execute_refusal(label, dpath, upath, ucommit='0'*40):
-        ar = t / (label + '_archive'); rr = t / (label + '_remote'); cl = t / (label + '_cl.json'); cr = t / (label + '_cr.json'); out = t / (label + '_out.json'); rp = t / (label + '_remote_root'); rp.mkdir()
-        args = base_args + ['--d-admission-file', str(dpath), '--user-authorization-file', str(upath),
-                            '--user-authorization-commit', ucommit,
-                            '--d-admission-commit', '3'*40, '--archive-root', str(ar), '--remote-archive-root', str(rr / 'archive'),
-                            '--claim-file', str(cl), '--remote-claim-file', str(cr),
-                            '--result-file', str(out), '--host-identity', host]
-        r = run(args); assert r.returncode != 0, (label, r.stdout)
-        assert not ar.exists() and not rr.exists() and not cl.exists() and not cr.exists() and not out.exists(), label
-        negatives.append(dict(test=label, exit=r.returncode))
-    execute_refusal('missing_authority', t / 'absentD.json', t / 'absentU.json')
-    (t / 'badD.json').write_text('{"schema":"wrong"}'); (t / 'badU.json').write_text('{"authorized":false}')
-    execute_refusal('wrong_schema', t / 'badD.json', t / 'badU.json')
-    # D1: self-created valid-shaped file with all-zero reviewed/audit commits outside repo must refuse
-    d = dict(schema='u1r-uh2-origin200-d-admission-v1', decision='ADMIT_UH2_ORIGIN200_LONG_68488',
-             runner_sha256=runner_sha, root_sha256=info['root_sha256'],
-             archive_interface_sha256=info['archive_interface_sha256'],
-             budget_transitions=68488, segment_size=128,
-             reviewed_commit='0'*40, d_audit_commit='1'*40, host_identity=host,
-             run_id='uh2-test-fixture-0001', caps=info['caps'],
-             storage_bound_bytes=info['storage_bound_bytes'], one_shot=True, no_retry=True,
-             paths={k: str(t / ('bound_' + k)) for k in runner.PATH_KEYS})
-    (t / 'selfD.json').write_bytes(canon(d)+b'\n')
-    u = dict(schema='u1r-uh2-origin200-user-authorization-v1', authorized=True,
-             runner_sha256=runner_sha, root_sha256=info['root_sha256'],
-             d_admission_sha256=sha((t / 'selfD.json').read_bytes()), budget_transitions=68488,
-             host_identity=host, one_shot=True, no_retry=True, run_id=d['run_id'], paths=d['paths'],
-             scope='UH2 origin200 long 68488 forged fixture')
-    (t / 'selfU.json').write_bytes(canon(u)+b'\n')
-    execute_refusal('self_created_untrusted_authority', t / 'selfD.json', t / 'selfU.json', '2'*40)
-    # D1b: authority file placed under repo path but with nonexistent fake commits still refuses
-    tmpD = ROOT / '.uh2_runner_forged_AUDIT_TEST.json'
+from unittest.mock import patch
+
+HERE=Path(__file__).resolve().parent
+ROOT=HERE.parents[1]
+RUNNER=HERE/'uh2_origin200_long_runner.py'
+EXPECTED_RUNNER_SHA256='94513e126bde06364575a1c6924b5c3f52e411b75abe88fced2d6009a717e145'
+GUARD_SOURCE=r'''import os,sys
+def rec(s):
+    with open(os.environ["UH2_V6_GUARD_LOG"],"a") as f: f.write(s+"\n")
+def guard(frame,event,arg):
+    if event=="call" and "/u1r/" in frame.f_code.co_filename.replace("\\","/"):
+        n=frame.f_code.co_name
+        if n.startswith(("step","advance","evolve","_evolve","prepare","_prepare")) or n in ("_successor","physical","_physical","step_law","_input_one","input_one","age_one","gate_one","widened","_decoded_expression","_formation_permit","shared_prepare"):
+            rec("FORBIDDEN "+n)
+            os._exit(97)
+    return None
+rec("ARMED")
+sys.settrace(guard)
+'''
+def sha(x): return hashlib.sha256(x).hexdigest()
+def canon(x): return json.dumps(x,sort_keys=True,separators=(',',':'),allow_nan=False).encode()
+assert sha(RUNNER.read_bytes())==EXPECTED_RUNNER_SHA256
+# isolate tmp files in the checkout volume, not a small default /tmp.
+with tempfile.TemporaryDirectory(prefix='uh2_v6_host_only_',dir=ROOT) as td:
+    t=Path(td); guard=t/'guard'; guard.mkdir(); (guard/'sitecustomize.py').write_text(GUARD_SOURCE)
+    log=t/'trace.log'; os.environ['UH2_V6_GUARD_LOG']=str(log)
+    exec(compile(GUARD_SOURCE,str(guard/'sitecustomize.py'),'exec'),{})
+    env=dict(os.environ,PYTHONPATH=str(guard),PYTHONDONTWRITEBYTECODE='1')
+    sys.path.insert(0,str(HERE))
+    import uh2_origin200_long_runner as r
+    import uh2_segment_archive as archive
+    real_global=r.GLOBAL_CLAIM_PATH
+    assert not os.path.lexists(real_global)
+    results={}
+    def ok(name,**data):
+        assert name not in results; results[name]=data or {'pass':True}
+    def cli(args, runner=RUNNER):
+        return subprocess.run([sys.executable,'-B',str(runner)]+args,capture_output=True,text=True,env=env)
+    def refuse(name,args,needle,runner=RUNNER):
+        p=cli(args,runner); assert p.returncode!=0 and needle in p.stderr,(name,p.returncode,p.stderr)
+        ok(name,exit=p.returncode,refused=needle)
+    pre=cli(['--preflight-only']); assert pre.returncode==0,pre.stderr
+    info=json.loads(pre.stdout); assert info['native_calls']==0 and info['tape_tokens']==68488 and info['tick']==0 and not info['native_admitted']
+    ok('frozen_root_preflight',frozen_count=len(r.FROZEN),budget=info['budget'])
+    refuse('no_mode',[],'exactly one mode required')
+    refuse('unknown_mode',['--unknown'],'unrecognized arguments')
+    refuse('multiple_modes',['--preflight-only','--validate-authority-only'],'exactly one mode required')
+    refuse('missing_execute_bindings',['--execute-after-d-admission'],'missing execute binding argument')
+    refuse('missing_authority',['--validate-authority-only'],'D and user files required')
+    # A fresh local Git repository, synthetic blobs only. Never use real D/user.
+    fake=t/'synthetic'; fake.mkdir()
+    def git(*args):
+        p=subprocess.run(['git','-C',str(fake),*args],capture_output=True,text=True)
+        assert p.returncode==0,p.stderr
+        return p.stdout.strip()
+    git('init','-q');git('config','user.name','synthetic-not-D');git('config','user.email','synthetic@example.invalid')
+    rel=str(RUNNER.relative_to(ROOT))
+    for name in list(r.FROZEN)+[rel]:
+        dst=fake/name;dst.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/name,dst)
+    git('add','.');git('commit','-qm','synthetic frozen tree');base=git('rev-parse','HEAD')
+    report=fake/'synthetic_audit.txt';report.write_text('SYNTHETIC STRUCTURE ONLY - NOT ADMISSION\n')
+    git('add','.');git('commit','-qm','synthetic audit');audit=git('rev-parse','HEAD')
+    host=info['host_identity']; paths=dict(archive_root=str(t/'real_never_local'),remote_archive_root=str(t/'real_never_remote'),claim_file=str(t/'real_never_claim_l'),remote_claim_file=str(t/'real_never_claim_r'),result_file=str(t/'real_never_result'),global_claim_file=str(real_global.resolve()))
+    D=dict(schema=r.D_SCHEMA,decision=r.D_DECISION,runner_sha256=info['runner_sha256'],root_sha256=r.ROOT_SHA,archive_interface_sha256=info['archive_interface_sha256'],budget_transitions=r.BUDGET,segment_size=r.SEGMENT_SIZE,reviewed_commit=base,d_audit_commit=audit,d_audit_report_path=str(report),d_audit_report_sha256=sha(report.read_bytes()),host_identity=host,run_id='synthetic-only-0001',caps=r.CAPS,storage_bound_bytes=r.STORAGE_BOUND,one_shot=True,no_retry=True,paths=paths)
+    dp=fake/'D_synthetic.json';up=fake/'U_synthetic.json'
+    dp.write_bytes(canon(D)+b'\n');git('add','.');git('commit','-qm','synthetic D carrier');dc=git('rev-parse','HEAD')
+    U=dict(schema=r.U_SCHEMA,authorized=True,runner_sha256=info['runner_sha256'],root_sha256=r.ROOT_SHA,d_admission_sha256=sha(dp.read_bytes()),budget_transitions=r.BUDGET,host_identity=host,one_shot=True,no_retry=True,run_id=D['run_id'],paths=paths,scope='UH2 68488 SYNTHETIC ONLY')
+    up.write_bytes(canon(U)+b'\n');git('add','.');git('commit','-qm','synthetic U carrier');uc=git('rev-parse','HEAD')
+    fr=fake/rel
+    args=['--d-admission-file',str(dp),'--user-authorization-file',str(up),'--d-admission-commit',dc,'--user-authorization-commit',uc,'--host-identity',host]
+    valid=cli(['--validate-authority-only']+args,fr)
+    assert valid.returncode==0,valid.stderr
+    v=json.loads(valid.stdout);assert v['valid'] and not v['native_admitted']
+    ok('synthetic_chain_structure_only',valid=True,native_admitted=False)
+    execute=['--execute-after-d-admission']+args
+    for k in ('archive_root','remote_archive_root','claim_file','remote_claim_file','result_file'):execute+=['--'+k.replace('_','-'),paths[k]]
+    refuse('synthetic_chain_execute_blocked',execute,'BLOCKED_NOT_ADMITTED',fr)
+    assert not any(os.path.lexists(p) for p in paths.values())
+    original=dp.read_bytes()
+    dp.write_bytes(canon(dict(D,schema='wrong'))+b'\n')
+    refuse('wrong_schema_specific',['--validate-authority-only']+args,'D schema/decision mismatch',fr)
+    dp.write_bytes(canon(dict(D,reviewed_commit='0'*40))+b'\n')
+    refuse('missing_commit_specific',['--validate-authority-only']+args,'D/admission commit does not exist',fr)
+    dp.write_bytes(original+b' ')
+    refuse('changed_blob_specific',['--validate-authority-only']+args,'D admission file not identical',fr)
+    dp.write_bytes(original)
+    missing=list(args);missing[missing.index(dc)]=audit
+    # carrier=audit is rejected before blob; direct blob helper tests controlled absent blob.
+    refuse('carrier_order_specific',['--validate-authority-only']+missing,'D admission commit must follow',fr)
+    # Make a valid descendant that lacks D path, retain original working-tree D file.
+    dp.unlink();git('add','-A');git('commit','-qm','synthetic absent blob');no_blob=git('rev-parse','HEAD');dp.write_bytes(original)
+    missing=list(args);missing[missing.index(dc)]=no_blob
+    refuse('absent_blob_specific',['--validate-authority-only']+missing,'authority Git blob unavailable',fr)
+    dp.write_bytes(canon(dict(D,d_audit_report_sha256='0'*64))+b'\n')
+    git('add',str(dp.relative_to(fake)));git('commit','-qm','synthetic incorrect report digest');bad_report=git('rev-parse','HEAD')
+    bad_args=list(args);bad_args[bad_args.index(dc)]=bad_report
+    refuse('report_hash_specific',['--validate-authority-only']+bad_args,'D audit report blob/hash mismatch',fr)
+    dp.write_bytes(original)
+    outside=t/'outside.json';outside.write_bytes(original)
+    outside_args=list(args);outside_args[1]=str(outside)
+    refuse('outside_repo_specific',['--validate-authority-only']+outside_args,'authority file must be committed under repository root',fr)
+    # Exact short write and zero progress; only disposable host files.
+    payload=b'0123456789abcdefghijklmnopqrstuvwxyz';realwrite=os.write
+    with patch.object(r.os,'write',lambda fd,b:realwrite(fd,b[:5])):
+        p=t/'write_all'
+        assert r.create_claim(p,payload)==sha(payload) and p.read_bytes()==payload
+    ok('short_write_exact',expected=len(payload),actual=p.stat().st_size,sha256=sha(p.read_bytes()))
+    with patch.object(r.os,'write',return_value=0):
+        p=t/'zero_progress'
+        try:r.create_claim(p,payload);raise AssertionError('zero progress accepted')
+        except OSError as e:assert e.errno==errno.EIO and p.exists() and p.stat().st_size==0
+    ok('zero_progress_no_retry',preserved=True)
+    with patch.object(r.os,'fsync',side_effect=OSError(errno.EIO,'injected')):
+        p=t/'fsync_failure'
+        try:r.create_claim(p,payload);raise AssertionError('fsync accepted')
+        except OSError as e:assert e.errno==errno.EIO and p.read_bytes()==payload
+    ok('fsync_uncertain_preserved',size=p.stat().st_size)
+    try:r.create_claim(p,payload);raise AssertionError('duplicate accepted')
+    except FileExistsError:pass
+    ok('duplicate_claim_refused')
+    # D3 primary truncated result, then successful fallback. Force zero
+    # progress only after first 5 bytes, so the incomplete primary persists.
+    real_create=r.create_claim; p=t/'short_receipt.json';writes=[]
+    def partial_then_zero(fd,b):
+        if not writes:writes.append(1);return realwrite(fd,b[:5])
+        return 0
+    def inject_primary(path,data):
+        if Path(path)==p:
+            with patch.object(r.os,'write',partial_then_zero):return real_create(path,data)
+        return real_create(path,data)
+    with patch.object(r,'create_claim',inject_primary):
+        target,errors=r.persist_failure_receipt(p,{'state':'FAILED','error':'FIXTURE'})
+    assert p.stat().st_size==5 and len(errors)==1
+    assert Path(target)==r.receipt_paths(p)[1] and json.loads(Path(target).read_bytes())['state']=='FAILED'
+    ok('truncated_primary_falls_back',truncated_bytes=5,verified_fallback=True,errors=len(errors))
+    # Real short writes that make progress are completed, not false success.
+    p=t/'short_receipt_full.json'
+    with patch.object(r.os,'write',lambda fd,b:realwrite(fd,b[:5])):
+        target,errors=r.persist_failure_receipt(p,{'state':'FAILED'})
+    assert Path(target)==p and not errors and json.loads(p.read_bytes())=={'state':'FAILED'}
+    ok('short_receipt_complete_valid_json')
+    # Test actual post-write mismatch, not just a partial return.
+    realread=os.read
+    with patch.object(r.os,'read',lambda fd,n:b'!'*min(n,1) if n else b''):
+        p=t/'readback_mismatch'
+        try:r.create_claim(p,payload);raise AssertionError('mismatch accepted')
+        except OSError as e:assert e.errno==errno.EIO and p.read_bytes()==payload
+    ok('readback_mismatch_refused')
+    # Host fallback with two failed targets, but never use actual /var/tmp.
+    p=t/'host_fallback.json';host_fallback=t/'host_sink.json'
+    def fallback_paths(result):return [result,result.with_name(result.name+'.FAILURE_FALLBACK.json'),host_fallback]
+    def fail_two(path,data):
+        if Path(path)!=host_fallback:raise OSError(errno.ENOSPC,'injected')
+        return real_create(path,data)
+    with patch.object(r,'receipt_paths',fallback_paths),patch.object(r,'create_claim',fail_two):
+        target,errors=r.persist_failure_receipt(p,{'state':'FAILED'})
+    assert Path(target)==host_fallback and len(errors)==2 and len(json.loads(host_fallback.read_bytes())['receipt_write_errors'])==2
+    ok('third_fallback_fixture',errors=2)
+    # Primary and sibling short-write then zero-progress must not suppress
+    # the third fallback. Third path is a disposable stand-in, not /var/tmp.
+    p=t/'two_partial_receipts.json';third=t/'third_after_two_partial.json'
+    targets=[p,p.with_name(p.name+'.FAILURE_FALLBACK.json'),third]
+    def truncate_two(path,data):
+        if Path(path) in targets[:2]:
+            seen=[False]
+            def short_zero(fd,b):
+                if not seen[0]: seen[0]=True; return realwrite(fd,b[:5])
+                return 0
+            with patch.object(r.os,'write',short_zero):return real_create(path,data)
+        return real_create(path,data)
+    with patch.object(r,'receipt_paths',return_value=targets),patch.object(r,'create_claim',truncate_two):
+        target,errors=r.persist_failure_receipt(p,{'state':'FAILED'})
+    assert Path(target)==third and len(errors)==2 and all(x.stat().st_size==5 for x in targets[:2])
+    assert json.loads(third.read_bytes())['state']=='FAILED'
+    ok('primary_and_sibling_truncated_third_fallback',partial_lengths=[x.stat().st_size for x in targets[:2]],valid_third=True)
+    # Reject overlap rather than silently treating an archive as a claim parent.
+    a=types.SimpleNamespace(**{k:v for k,v in paths.items() if k!='global_claim_file'})
+    a.claim_file=str(Path(a.archive_root)/'claim.json')
+    dd=dict(D,paths=paths|{'claim_file':a.claim_file})
+    try:r.check_bound_paths(dd,a);raise AssertionError('overlap accepted')
+    except ValueError as e:assert 'overlap' in str(e)
+    ok('bound_path_overlap_refused')
+
+    # Host fixture mechanics, not real authority. All claim paths disposable.
+    orig_validate=r.validate_authority
+    fake_disk=types.SimpleNamespace(free=64<<30,total=100<<30,used=36<<30)
+    def fixture(tag):
+        b=t/tag;b.mkdir();(b/'remote_parent').mkdir();r.GLOBAL_CLAIM_PATH=b/'global.json'
+        a=types.SimpleNamespace(d_admission_file='synthetic',user_authorization_file='synthetic',host_identity=host,user_authorization_commit=uc,d_admission_commit=dc,archive_root=str(b/'archive'),remote_archive_root=str(b/'remote_parent'/'archive'),claim_file=str(b/'local.json'),remote_claim_file=str(b/'remote.json'),result_file=str(b/'result.json'))
+        d=dict(D,paths={k:str(Path(getattr(a,k)).resolve()) for k in r.PATH_KEYS if k!='global_claim_file'}|{'global_claim_file':str(r.GLOBAL_CLAIM_PATH)})
+        r.validate_authority=lambda *args:(d,U,sha(canon(d)),sha(canon(U)),info['runner_sha256'])
+        # Never write actual /var/tmp even if an injection reaches all fallback paths.
+        def receipts(p):return [p,p.with_name(p.name+'.FAILURE_FALLBACK.json'),b/'host_fallback.json']
+        return b,a,receipts
+    def count_fail(calls):
+        def fail(w):calls.append(w.base.tick);raise RuntimeError('FAKE_STEP')
+        return fail
+    def stopped(a,fn):
+        try:r.run_authorized(a,step_fn=fn);raise AssertionError('did not stop')
+        except SystemExit as e:assert e.code==2,e.code
     try:
-        tmpD.write_bytes(canon(d)+b'\n')
-        r = run(['--validate-authority-only', '--d-admission-file', str(tmpD),
-                 '--user-authorization-file', str(t / 'selfU.json'), '--user-authorization-commit', '2'*40, '--d-admission-commit', '3'*40,
-                 '--host-identity', host])
-        assert r.returncode != 0
-        negatives.append(dict(test='fake_commit_under_repo_refused', exit=r.returncode))
-    finally:
-        tmpD.unlink(missing_ok=True)
-    # Helper-level D2 path binding rejection
-    good_args = types.SimpleNamespace(
-        archive_root=str(t/'b_archive'), remote_archive_root=str(t/'b_remote/archive'),
-        claim_file=str(t/'b_cl.json'), remote_claim_file=str(t/'b_cr.json'),
-        result_file=str(t/'b_out.json'))
-    paths = {k: str(Path(getattr(good_args, k)).resolve()) for k in ('archive_root','remote_archive_root','claim_file','remote_claim_file','result_file')}
-    paths['global_claim_file'] = str(Path(runner.GLOBAL_CLAIM_PATH).resolve())
-    d2 = dict(d); d2['paths'] = paths
-    runner.check_bound_paths(d2, good_args)
-    changed = types.SimpleNamespace(**vars(good_args)); changed.claim_file = str(t/'other_claim.json')
-    try:
-        runner.check_bound_paths(d2, changed); raise AssertionError('D2 changed path accepted')
-    except ValueError:
-        negatives.append(dict(test='D2_changed_bound_path_refused', rejected='ValueError'))
-    # Fake mechanics harness: monkeypatch in-process authority and global claim path to temp only.
-    orig_validate = runner.validate_authority; orig_global = runner.GLOBAL_CLAIM_PATH
-    try:
-        def fake_validate(*args):
-            return d2, u, sha(canon(d2)+b'\n'), sha(canon(u)+b'\n'), runner_sha
-        runner.validate_authority = fake_validate
-        # D4 low-disk refusal: free 3GiB > reserve 2GiB but < storage_bound 9.546GB
-        runner.GLOBAL_CLAIM_PATH = t / 'fake_global_claim.json'
-        d4 = dict(d2); d4['paths'] = dict(paths)
-        d4['paths']['global_claim_file'] = str(runner.GLOBAL_CLAIM_PATH.resolve())
-        # paths in d must match args incl global claim path; rebuild helper for each
-        def fake_args(tag):
-            ar=t/(tag+'_archive'); rr=t/(tag+'_remote_root'); rr.mkdir(exist_ok=True)
-            a=types.SimpleNamespace(d_admission_file=str(t/'selfD.json'), user_authorization_file=str(t/'selfU.json'),
-                user_authorization_commit='2'*40, d_admission_commit='3'*40, archive_root=str(ar), remote_archive_root=str(rr/'archive'),
-                claim_file=str(t/(tag+'_cl.json')), remote_claim_file=str(t/(tag+'_cr.json')),
-                result_file=str(t/(tag+'_out.json')), host_identity=host)
-            return a
-        a4 = fake_args('lowdisk')
-        dd4 = dict(d2); dd4['paths'] = {k: str(Path(getattr(a4, k)).resolve()) for k in ('archive_root','remote_archive_root','claim_file','remote_claim_file','result_file')}; dd4['paths']['global_claim_file'] = str(runner.GLOBAL_CLAIM_PATH.resolve())
-        def fake_disk(path):
-            return types.SimpleNamespace(free=3*(1<<30), total=4*(1<<30), used=1*(1<<30))
-        orig_disk = runner.shutil.disk_usage; runner.shutil.disk_usage = fake_disk
+        b,a,receipts=fixture('low_disk'); calls=[]
+        with patch.object(r,'receipt_paths',receipts),patch.object(r.shutil,'disk_usage',return_value=types.SimpleNamespace(free=3<<30)):
+            try:r.run_authorized(a,step_fn=count_fail(calls));raise AssertionError('no low disk refusal')
+            except SystemExit as e:assert 'disk free' in str(e)
+        assert not calls and not r.GLOBAL_CLAIM_PATH.exists()
+        ok('low_disk_refused_preclaim')
+        b,a,receipts=fixture('fsync_global');calls=[]
+        orig_fsync=os.fsync;n=[0]
+        def first_fsync(fd):
+            n[0]+=1
+            if n[0]==1:raise OSError(errno.EIO,'injected global fsync')
+            return orig_fsync(fd)
+        with patch.object(r,'receipt_paths',receipts),patch.object(r.shutil,'disk_usage',return_value=fake_disk),patch.object(r.os,'fsync',first_fsync):
+            stopped(a,count_fail(calls))
+        rec=json.loads(Path(a.result_file).read_bytes())
+        assert rec['claim_status']=={'global':'ATTEMPTED_UNCERTAIN_NO_RETRY','local':'NOT_ATTEMPTED','remote':'NOT_ATTEMPTED'} and r.GLOBAL_CLAIM_PATH.exists() and not calls
+        ok('global_fsync_uncertain_receipt',claim_status=rec['claim_status'],fake_calls=0)
+        b,a,receipts=fixture('remote_claim');calls=[]
+        def fail_remote(path,data):
+            if str(path)==a.remote_claim_file:raise OSError(errno.ENOSPC,'injected remote claim')
+            return real_create(path,data)
+        with patch.object(r,'receipt_paths',receipts),patch.object(r.shutil,'disk_usage',return_value=fake_disk),patch.object(r,'create_claim',fail_remote):
+            stopped(a,count_fail(calls))
+        rec=json.loads(Path(a.result_file).read_bytes())
+        assert rec['claim_status']=={'global':'DURABLE_VERIFIED','local':'DURABLE_VERIFIED','remote':'ATTEMPTED_UNCERTAIN_NO_RETRY'} and not calls
+        ok('remote_claim_failure_no_call',claim_status=rec['claim_status'])
+        b,a,receipts=fixture('fake_step');calls=[]
+        with patch.object(r,'receipt_paths',receipts),patch.object(r.shutil,'disk_usage',return_value=fake_disk):
+            stopped(a,count_fail(calls))
+        rec=json.loads(Path(a.result_file).read_bytes())
+        assert calls==[0] and rec['attempt_count']==1 and rec['completed']==0 and rec['error']=='FAKE_STEP'
+        assert all(v=='DURABLE_VERIFIED' for v in rec['claim_status'].values())
+        assert (Path(a.archive_root)/'segment_00001'/'attempt_00001.json').exists()
+        assert not (Path(a.archive_root)/'segment_00001'/'event_00001.json.gz').exists()
+        snap=rec['storage_before_receipt'];assert snap['logical_bytes']>12126 and snap['allocated_bytes']>0
+        ok('fake_step_attempt_before_call',fake_calls=1,completed=0,root_bytes_accounted=True)
+        b,a,receipts=fixture('all_receipts_fail_after_claim');calls=[]
+        failed=[]
+        def all_fail(path,data):
+            if Path(path) in receipts(Path(a.result_file)):
+                failed.append(Path(path).name);raise OSError(errno.ENOSPC,'injected all receipts fail')
+            return real_create(path,data)
+        with patch.object(r,'receipt_paths',receipts),patch.object(r.shutil,'disk_usage',return_value=fake_disk),patch.object(r,'create_claim',all_fail):
+            try:r.run_authorized(a,step_fn=count_fail(calls));raise AssertionError('did not fail fatally')
+            except RuntimeError as e:assert 'failure receipt persistence failed' in str(e)
+        assert calls==[0] and len(failed)==3 and r.GLOBAL_CLAIM_PATH.exists() and Path(a.claim_file).exists() and Path(a.remote_claim_file).exists()
+        ok('all_receipts_fail_after_claim',fake_calls=1,claim_preserved=True,failed_targets=len(failed))
+    finally:r.validate_authority=orig_validate;r.GLOBAL_CLAIM_PATH=real_global
+    # D4 local measured logical/allocated accounting and pre-write refusal.
+    b=t/'accounting';b.mkdir();L=b/'local';R=b/'remote';q=b/'q'
+    ledger=r.RunStorage()
+    with ledger.archive_writes(archive):
+        archive.begin(L,r.ROOT_GZ.read_bytes(),r.ROOT_SHA,r.SEGMENT_SIZE)
+        archive.begin(R,r.ROOT_GZ.read_bytes(),r.ROOT_SHA,r.SEGMENT_SIZE)
+        assert ledger.logical==12126
+        begin=ledger.snapshot()
+        archive.mkdir(q);qbytes,_=r.persist_oversize_quarantine(q,'fixture',b'K'*10000,archive)
+        assert ledger.logical==12126+qbytes and ledger.allocated>begin['allocated_bytes']
+        q_snapshot=ledger.snapshot()
+        ledger.claim(b/'claim.json',payload)
+        assert ledger.logical==12126+qbytes+36
+        seg=archive.segpath(L,1);archive.mkdir(seg);archive.persist(seg/'a.bin',b'a');archive.persist(seg/'b.bin',b'b')
+        # lower cap deliberately: no additional write may occur.
+        oldlimit=ledger.limit;ledger.limit=max(ledger.logical,ledger.allocated)+ledger.receipt_reserve
         try:
-            d4_tuple=(dd4,u,sha(canon(dd4)+b'\n'),sha(canon(u)+b'\n'),runner_sha)
-            runner.validate_authority=lambda *args: d4_tuple
-            calls=[]; runner.run_authorized(a4, step_fn=lambda w:(calls.append(1),(_ for _ in ()).throw(RuntimeError('should not call')))[1])
-            raise AssertionError('D4 low disk entered call')
-        except SystemExit:
-            assert calls==[] and not Path(a4.claim_file).exists() and not Path(a4.remote_claim_file).exists()
-            assert not runner.GLOBAL_CLAIM_PATH.exists() and not Path(a4.result_file).exists()
-            negatives.append(dict(test='D4_low_disk_refused_before_claims', rejected='SystemExit'))
-        finally:
-            runner.shutil.disk_usage = orig_disk
-        # D3 remote claim failure must create failure receipt while local/global claims remain consumed.
-        # Set remote claim parent to a regular file to force create_claim failure.
-        a3 = fake_args('remoteclaimfail')
-        blocker = t/'remote_claim_parent_file'; blocker.write_text('x')
-        a3.remote_claim_file = str(blocker / 'claim.json')
-        dd3 = dict(d2); dd3['paths'] = {k: str(Path(getattr(a3, k)).resolve()) for k in ('archive_root','remote_archive_root','claim_file','remote_claim_file','result_file')}; dd3['paths']['global_claim_file'] = str(runner.GLOBAL_CLAIM_PATH.resolve())
-        # a3.remote_archive_root parent exists? rr path from fake_args exists; fine
-        d3_tuple=(dd3,u,sha(canon(dd3)+b'\n'),sha(canon(u)+b'\n'),runner_sha)
-        runner.validate_authority=lambda *args: d3_tuple
-        runner.GLOBAL_CLAIM_PATH = t/'fake_global_claim3.json'; dd3['paths']['global_claim_file']=str(runner.GLOBAL_CLAIM_PATH.resolve())
-        calls3=[]
-        try:
-            runner.run_authorized(a3, step_fn=lambda w:(calls3.append(1),(_ for _ in ()).throw(RuntimeError('no call')))[1])
-            raise AssertionError('D3 remote claim failure did not stop')
-        except SystemExit as ex:
-            assert ex.code==2 and calls3==[]
-            fres=json.loads(Path(a3.result_file).read_bytes())
-            assert fres['state']=='FAILED' and fres['attempt_count']==0 and fres['completed']==0
-            assert fres['claim_global_sha256'] and fres['claim_local_sha256'] and fres['claim_remote_sha256'] is None
-            assert Path(a3.claim_file).exists() and runner.GLOBAL_CLAIM_PATH.exists()
-            negatives.append(dict(test='D3_remote_claim_failure_receipt', exit=ex.code))
-        # D3b: primary result receipt creation fails; fallback receipt must persist (no swallowed state).
-        a6 = fake_args('resultwritefail'); runner.GLOBAL_CLAIM_PATH = t/'fake_global_claim6.json'
-        dd6 = dict(d2); dd6['paths'] = {k: str(Path(getattr(a6, k)).resolve()) for k in ('archive_root','remote_archive_root','claim_file','remote_claim_file','result_file')}; dd6['paths']['global_claim_file']=str(runner.GLOBAL_CLAIM_PATH.resolve())
-        runner.validate_authority=lambda *args: (dd6,u,sha(canon(dd6)+b'\n'),sha(canon(u)+b'\n'),runner_sha)
-        orig_cc = runner.create_claim
-        def cc_fail_result(path, data):
-            if str(path) == a6.result_file: raise OSError('injected primary result write failure')
-            return orig_cc(path, data)
-        runner.create_claim = cc_fail_result
-        try:
-            def fake_step6(w): raise RuntimeError('FAKE_STEP_RESULT_WRITE_FAIL')
-            try:
-                runner.run_authorized(a6, step_fn=fake_step6); raise AssertionError('D3b did not stop')
-            except SystemExit as ex:
-                assert ex.code==2
-                fb = Path(a6.result_file + '.FAILURE_FALLBACK.json')
-                assert fb.exists(), 'fallback failure receipt missing'
-                fres6 = json.loads(fb.read_bytes())
-                assert fres6['state']=='FAILED' and fres6['error']=='FAKE_STEP_RESULT_WRITE_FAIL'
-                assert fres6['receipt_write_errors'][0]['error']=='OSError'
-                negatives.append(dict(test='D3_result_receipt_fallback', exit=ex.code))
-        finally:
-            runner.create_claim = orig_cc
-        # Fake first-step failure after authorized claims (D1 mechanics only; no native).
-        a5 = fake_args('fakestep');
-        dd5 = dict(d2); dd5['paths'] = {k: str(Path(getattr(a5, k)).resolve()) for k in ('archive_root','remote_archive_root','claim_file','remote_claim_file','result_file')}; runner.GLOBAL_CLAIM_PATH = t/'fake_global_claim5.json'; dd5['paths']['global_claim_file']=str(runner.GLOBAL_CLAIM_PATH.resolve())
-        d5_tuple=(dd5,u,sha(canon(dd5)+b'\n'),sha(canon(u)+b'\n'),runner_sha)
-        runner.validate_authority=lambda *args: d5_tuple
-        fake_calls=[]; orig_disk=runner.shutil.disk_usage; runner.shutil.disk_usage=lambda p: types.SimpleNamespace(free=64*(1<<30), total=100*(1<<30), used=36*(1<<30))
-        try:
-            def fake_step(w): fake_calls.append(1); raise RuntimeError('FAKE_STEP_NO_NATIVE')
-            try:
-                runner.run_authorized(a5, step_fn=fake_step); raise AssertionError('fake fail did not stop')
-            except SystemExit as ex:
-                assert ex.code==2 and fake_calls==[1]
-                fres=json.loads(Path(a5.result_file).read_bytes())
-                assert fres['state']=='FAILED' and fres['attempt_count']==1 and fres['completed']==0
-                assert Path(a5.claim_file).exists() and Path(a5.remote_claim_file).exists() and runner.GLOBAL_CLAIM_PATH.exists()
-                assert not (Path(a5.archive_root)/'segment_00001'/'event_00001.json.gz').exists()
-                fake_failure=dict(claims_created=True, attempt_before_call=True, no_event=True,
-                                  failure_receipt=True, fake_calls=1, native_calls=0)
-        finally:
-            runner.shutil.disk_usage = orig_disk
-    finally:
-        runner.validate_authority = orig_validate; runner.GLOBAL_CLAIM_PATH = orig_global
-result = dict(schema='uh2-origin200-long-runner-v5-preflight/v1',
-              scope='zero-native runner trust/refusal/path/resource/claim-failure preflight; no native execute; fake-step harness in temp only',
-              runner_sha256=runner_sha, static_preflight=info, negative_count=len(negatives), negatives=negatives,
-              fake_failure_path=fake_failure, native_calls=0,
-              limits=dict(no_real_authority_acceptance=True, no_repo_claim=True, no_native_admission=True,
-                          no_full_long_run=True, fake_mechanism_test_only=True))
-(HERE / 'uh2_origin200_long_runner_v5_preflight_result.json').write_bytes(canon(result) + b'\n')
-print('runner', runner_sha, 'negatives', len(negatives), 'preflight_ok')
+            try:r.mirror_segment(L,R,1,archive);raise AssertionError('mirror accepted')
+            except RuntimeError as e:assert 'before write' in str(e)
+            assert not archive.segpath(R,1).exists()
+        finally:ledger.limit=oldlimit
+    ok('begin_quarantine_claim_and_premirror',begin_logical=begin['logical_bytes'],begin_allocated=begin['allocated_bytes'],quarantine_logical=qbytes,allocated_after_quarantine=q_snapshot['allocated_bytes'],allocated_increased=q_snapshot['allocated_bytes']>begin['allocated_bytes'],before_write_refused=True)
+    # Inject fault after first remote file via frozen raw persist; partial remains and is counted.
+    first=archive.persist
+    def inject_partial(path,data,*args,**kwargs):
+        if Path(path).parent.parent==R and Path(path).name=='b.bin':
+            Path(path).with_name('.b.bin.partial').write_bytes(b'b')
+            raise OSError(errno.ENOSPC,'injected mirror partial')
+        return first(path,data,*args,**kwargs)
+    with patch.object(archive,'persist',inject_partial),ledger.archive_writes(archive):
+        try:r.mirror_segment(L,R,1,archive);raise AssertionError('mirror accepted')
+        except OSError as e:assert e.errno==errno.ENOSPC
+    partial=archive.segpath(R,1)/'.b.bin.partial'
+    assert partial.exists() and ledger.records[partial][0]==1
+    ok('partial_mirror_counted_preserved',partial_bytes=ledger.records[partial][0],partial_allocated=ledger.records[partial][1],remote_prefix=True)
+    # Independent local sum over tracked namespace (conservative duplicate hardlink count).
+    expected_logical=expected_allocated=0
+    for p in ledger.records:
+        if p.exists():
+            st=p.lstat()
+            if p.is_file():expected_logical+=st.st_size
+            expected_allocated+=st.st_blocks*512
+    assert (ledger.logical,ledger.allocated)==(expected_logical,expected_allocated)
+    ok('incremental_ledger_matches_rescan',matches=True)
+    b=t/'cap';b.mkdir();tight=r.RunStorage(limit=8192,receipt_reserve=1024)
+    try:tight.claim(b/'tiny',b'x');raise AssertionError('allocation prediction accepted')
+    except RuntimeError as e:assert 'before write' in str(e) and not (b/'tiny').exists()
+    ok('allocated_prediction_prewrite_refusal',logical_candidate=1,path_absent=True)
+    assert not os.path.lexists(real_global)
+    trace=log.read_text().splitlines();assert trace and all(x=='ARMED' for x in trace),trace
+    result=dict(schema='uh2-origin200-long-runner-v6-host-preflight/v1',runner_sha256=info['runner_sha256'],static_preflight=info,
+                tests=results,test_count=len(results),guard_armed=len(trace),guard_forbidden=0,guard_log=trace,guard_sha256=sha(GUARD_SOURCE.encode()),
+                native_calls=0,real_global_claim_created=False,external_admission=False,
+                limits=['synthetic Git identity only','local allocation prediction not universal filesystem proof','no true remote storage/quota/ENOSPC','no cross-host claim','no full run','name-based guard not universal proof'])
+    (HERE/'uh2_origin200_long_runner_v6_preflight_result.json').write_bytes(canon(result)+b'\n')
+    print('runner',info['runner_sha256'],'tests',len(results),'guard_armed',len(trace),'native_calls=0')
+    sys.settrace(None)

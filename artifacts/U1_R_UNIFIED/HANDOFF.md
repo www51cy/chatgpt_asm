@@ -1124,3 +1124,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-27 A · §200原始开局UH2零拍根与首次条件复活生产阻塞
 
 [裁决](../../decisions/A_UH2_ORIGIN200_ROOT_AND_FIRST_REVIVAL_BOUNDARY.md)、[零拍根](unified_history_v2/uh2_origin200_root.json.gz)、[程序](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_original_root_first_revival_boundary.py)、[结果](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_original_root_first_revival_boundary_result.json)。根由原start及D04/I08同一479B规范态独立重建，原一活两空48+44零及68488词带原序/无ABSENT、H=X、tick/cursor0，SHA e941beb3…；0 native。t0纯诊断2个同值ALLOC→515、HALT、SET/ZERO冲突P0=0；t1..30停驻INPUT/GATE材料递推/H闭式，t31门程序addr49从0→1条件复活，3 child writer同写addr0=0、3 HALT再停驻、READ48新字同值冗余。组切必要性，原地址进展未建立；18COMMIT互证/31独立SHA/residue/双seed。条件最早首填31，乐观SEAL t123最少124含头；无后续轨迹/自然实测/新预算，不外推。下一轮从零拍根建只读生命周期验收、资源/归档预检、独立D与用户授权前不得执行；不再外构加格/抑HALT/换词带。S01/GAP13/U10/Φ OPEN、9b/10未过。
+
+
+## 2026-12-27 A · UH2生命周期只读观察与归档预检
+
+[裁决](../../decisions/A_UH2_LIFECYCLE_OBSERVATION_AND_ARCHIVE_PREFLIGHT.md)、[观察器](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_lifecycle_observer.py)、[验收](../../science/Q-GAP13-5_UH2_CONTINUOUS/verify_uh2_lifecycle_observer.py)、[结果](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_lifecycle_observer_validation_result.json)。继承d04061d5，21原有真实事件/9独立轨迹987字段、2ALLOC/0首填/0出生/0后生生产；14篡改、6简化事实fixture、两个seed、CLI两正两负、0 native。完整生命周期真实首填与出生版本，以及后继实际消费均按epoch验收；无真实出生覆盖，未签独立D。原根词带361103B，逐拍双存未压缩下界49.46GB，不等于压缩实耗。下一步同一原根和物理完成真实分段归档、资源和一次性事务负控准入、独立D；新用户授权前禁止原生。机器能力增量0，S01/GAP13/U10/Φ OPEN、9b/10未过。

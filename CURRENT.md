@@ -12,6 +12,9 @@
 <!-- CURRENT_STATE_BEGIN -->
 <!-- CURRENT_MAP_NODE: S01 -->
 
+**2026-12-27 A · UH-2只读生命周期验收与归档预检（零原生）。** [裁决](decisions/A_UH2_LIFECYCLE_OBSERVATION_AND_ARCHIVE_PREFLIGHT.md) · [观察器](science/Q-GAP13-5_UH2_CONTINUOUS/uh2_lifecycle_observer.py) · [验收](science/Q-GAP13-5_UH2_CONTINUOUS/verify_uh2_lifecycle_observer.py) · [结果](science/Q-GAP13-5_UH2_CONTINUOUS/uh2_lifecycle_observer_validation_result.json)。继承d04061d5原始零拍根；9独立轨迹21已有真实事件、987字段、JCC1b 11边界逐项复核，2ALLOC/0首填/0出生/0后生生产；实际14篡改拒绝、6简化reducer fixture分账、CLI十事件及零拍根读取/错根缺事件拒绝、双seed结果8384974d…、0 native。slot+epoch/实际GET/WRITE/92先于SEAL/出生版本/后继出生字消费验收接通，不把消费等同必要性；真实出生/拒绝分支未覆盖。全词带361103B、68488拍每拍事件及检查点原词带重复未压缩下界49.46GB（不等于压缩实耗），当前可用19.36GB；长程分段存储、恢复与资源准入待验。机器自身能力增量0，S01/GAP13/U10/Φ OPEN、9b/10未过。下一步同一物理/根完成实际归档与宿主准入及独立D；无新明示授权前不执行，不调整静态机器或词带。
+
+
 
 **2026-12-27 A · UH-2原始开局零拍重建、首次条件复活与生产组合阻塞（零原生）。** [裁决](decisions/A_UH2_ORIGIN200_ROOT_AND_FIRST_REVIVAL_BOUNDARY.md) · [零拍根](artifacts/U1_R_UNIFIED/unified_history_v2/uh2_origin200_root.json.gz) · [程序](science/Q-GAP13-5_UH2_CONTINUOUS/uh2_original_root_first_revival_boundary.py) · [结果](science/Q-GAP13-5_UH2_CONTINUOUS/uh2_original_root_first_revival_boundary_result.json)。继承7d161397；取§200 start+清单、旧D04/I08位域根，479B位级同一；源原词带68488标量/25异值/首丙2000连续，205464B LE21逐字节同，原48+44零程序/一活两空/TTL40000原样映射UH2 H=X/tick/cursor/credit0，根SHA e941beb3…、gzip fecfe43a…，恢复/篡改拒绝/双seed一致；非旧机后态等价。t0纯诊断33内容变化、20offer/9eligible/7COMMIT，2同值ALLOC→515待生92hole、HALT停驻，同拍SET0=22与ZERO0=0冲突P0仍0。条件停驻期间t1..30仅独立INPUT/SHA材料递推/H闭式校验，无活体关系无门写；31次SHA256/residue独立同。t31门addr49 0→1使父复活、局部诊断11/11COMMIT，3同值child WRITE读515/旧P0/R0=0仅首填addr0=0，3同值HALT再次停驻，单切冗余/组切必要；新READ48实际GET field58=1但切除X/H/cost/首填全同。非执行后续机器拍，停在首次复活诊断。t31最早首填故乐观最早SEAL t123（含首124阶段）必要非充分，不是授权预算。18 COMMIT互证/0Q/0原生；零拍根已入库，停止静态补丁，下一步独立只读全生命周期观察/资源与准入预检，未取得新D+用户授权前不启自然。S01/GAP13/U10/Φ OPEN、9b/10未过。
 

@@ -1192,3 +1192,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-27 A · 强准入范围复盘、等待委方选择
 
 [裁决提案](../../decisions/A_UH2_EXTERNAL_ADMISSION_SCOPE_REVIEW_AND_SINGLE_HOST_PROPOSAL.md) · [原件](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_external_admission_scope_readback.json)。eddcb794两报告SHA回读一致；历史JCC1b远端45/45文件长度、SHA256与Git blob复核一致（21gzip，24473字节）。当前外部强准入BLOCKED保持，不重复门禁开发；路线B仅提议限定合作式单宿主和真实GitHub归档通道，拒绝声称抗回滚/跨宿主/密码学认证，经委方确认才重新预注册。D v6目录和硬链接反例仍须处理，真实容量/传输/故障验收、独立D最终精确SHA准入、委方另行一次性68488授权缺一不可。当前不改物理/runner/草案、不创建真实claim、不消耗授权。状态WAIT_USER_SCOPE_DECISION，BLOCKED_NOT_ADMITTED，GAP13/U10/Φ OPEN、9b/10未过。
+
+
+## 2026-12-27 A · 限定单宿主范围批准与 v7 反例修复
+
+[裁决](../../decisions/A_UH2_SINGLE_HOST_SCOPE_APPROVAL_AND_V7_COUNTEREXAMPLE_REMEDIATION.md) · [v7运行器](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_origin200_long_runner.py) · [v7验收](../../science/Q-GAP13-5_UH2_CONTINUOUS/verify_uh2_origin200_long_runner.py) · [v7结果](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_origin200_long_runner_v7_preflight_result.json)。继承85338c40与D v6；A批准路线B限定单宿主合作式范围（非68488授权），停止通用分布式门禁。v7 runner SHA63ca055f…修复D v6目录改名绑定反例（绑定父目录与最终inode/字节二次核验、失败保留残件）与hardlink双名重复计账反例（按unique inode计账、回执预留可用）。双seed 38项通过、16 guard、0原生、真实global claim未建；保留NATIVE_BLOCKER，仍需GitHub原档案通道实际测试、单宿主最终集成、独立D最终准入及用户一次性68488授权。

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""V6 host-only preflight. No native step, no genuine credentials or claim."""
+"""V7 host-only preflight. No native step, no genuine credentials or claim."""
 import errno, hashlib, json, os, shutil, subprocess, sys, tempfile, types
 from pathlib import Path
 from unittest.mock import patch
@@ -7,7 +7,7 @@ from unittest.mock import patch
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
 RUNNER=HERE/'uh2_origin200_long_runner.py'
-EXPECTED_RUNNER_SHA256='94513e126bde06364575a1c6924b5c3f52e411b75abe88fced2d6009a717e145'
+EXPECTED_RUNNER_SHA256='63ca055f73b1e3ace51cd91a0b4f704739a444abd9bbf95f726c00a478912dc3'
 GUARD_SOURCE=r'''import os,sys
 def rec(s):
     with open(os.environ["UH2_V6_GUARD_LOG"],"a") as f: f.write(s+"\n")
@@ -25,7 +25,7 @@ def sha(x): return hashlib.sha256(x).hexdigest()
 def canon(x): return json.dumps(x,sort_keys=True,separators=(',',':'),allow_nan=False).encode()
 assert sha(RUNNER.read_bytes())==EXPECTED_RUNNER_SHA256
 # isolate tmp files in the checkout volume, not a small default /tmp.
-with tempfile.TemporaryDirectory(prefix='uh2_v6_host_only_',dir=ROOT) as td:
+with tempfile.TemporaryDirectory(prefix='uh2_v7_host_only_',dir=ROOT) as td:
     t=Path(td); guard=t/'guard'; guard.mkdir(); (guard/'sitecustomize.py').write_text(GUARD_SOURCE)
     log=t/'trace.log'; os.environ['UH2_V6_GUARD_LOG']=str(log)
     exec(compile(GUARD_SOURCE,str(guard/'sitecustomize.py'),'exec'),{})
@@ -150,6 +150,34 @@ with tempfile.TemporaryDirectory(prefix='uh2_v6_host_only_',dir=ROOT) as td:
         try:r.create_claim(p,payload);raise AssertionError('mismatch accepted')
         except OSError as e:assert e.errno==errno.EIO and p.read_bytes()==payload
     ok('readback_mismatch_refused')
+    # Directory fsync only failure: file fsync succeeded, full bytes preserved.
+    real_fsync = os.fsync; dphases = []
+    def fail_dir_fsync(fd):
+        if __import__('stat').S_ISDIR(os.fstat(fd).st_mode):
+            dphases.append('directory'); raise OSError(errno.EIO, 'injected directory fsync')
+        dphases.append('file'); return real_fsync(fd)
+    p=t/'dir_fsync_failure'
+    with patch.object(r.os,'fsync',fail_dir_fsync):
+        try:r.create_claim(p,payload);raise AssertionError('directory fsync accepted')
+        except OSError as e:assert e.errno==errno.EIO
+    assert dphases==['file','directory'] and p.read_bytes()==payload
+    try:r.create_claim(p,payload);raise AssertionError('duplicate after dir fsync accepted')
+    except FileExistsError:pass
+    ok('directory_fsync_uncertain_preserved',phases=dphases,size=p.stat().st_size)
+    # v7 D3 counterexample fix: bound parent renamed/replaced after file fsync.
+    import stat as _stat
+    bound=t/'bound_parent'; moved=t/'moved_parent'; bound.mkdir()
+    bp=bound/'fixture.json'; changed=[False]
+    def rename_after_file_fsync(fd):
+        res=real_fsync(fd)
+        if not changed[0] and _stat.S_ISREG(os.fstat(fd).st_mode):
+            changed[0]=True; bound.rename(moved); bound.mkdir()
+        return res
+    with patch.object(r.os,'fsync',rename_after_file_fsync):
+        try:r.create_claim(bp,payload);raise AssertionError('bound parent rename accepted')
+        except OSError as e:assert e.errno==errno.EIO and 'bound claim parent changed' in str(e)
+    assert changed[0] and not bp.exists() and (moved/'fixture.json').read_bytes()==payload
+    ok('bound_parent_rename_refused',changed=changed[0],bound_path_absent=not bp.exists(),preserved_bytes=(moved/'fixture.json').stat().st_size)
     # Host fallback with two failed targets, but never use actual /var/tmp.
     p=t/'host_fallback.json';host_fallback=t/'host_sink.json'
     def fallback_paths(result):return [result,result.with_name(result.name+'.FAILURE_FALLBACK.json'),host_fallback]
@@ -295,16 +323,46 @@ with tempfile.TemporaryDirectory(prefix='uh2_v6_host_only_',dir=ROOT) as td:
             expected_allocated+=st.st_blocks*512
     assert (ledger.logical,ledger.allocated)==(expected_logical,expected_allocated)
     ok('incremental_ledger_matches_rescan',matches=True)
+    # v7 D4 counterexample fix: hard-link aliases share one physical inode and
+    # are charged once; removing one alias leaves the other charged.
+    b0=t/'inode_dedupe';b0.mkdir();fp=b0/'a';fq=b0/'b'
+    fp.write_bytes(b'x'*10000);os.link(fp,fq)
+    led=r.RunStorage();led.observe(fp);led.observe(fq)
+    st=fp.stat();assert led.logical==st.st_size and led.allocated==st.st_blocks*512 and len(led.by_inode)==1
+    fq.unlink();led.observe(fq);assert led.logical==st.st_size
+    fp.unlink();led.observe(fp);assert led.logical==0 and led.allocated==0 and len(led.by_inode)==0
+    ok('hardlink_inode_counted_once',logical=st.st_size,allocated=st.st_blocks*512)
+    # Residual final/.partial hard-link pair after directory fsync EIO must not
+    # double-charge the receipt reserve; failure receipt remains writable.
+    b=t/'hardlink_reserve';b.mkdir()
+    hp=b/'quarantine.chunk_00000.bin';hpart=b/('.'+hp.name+'.partial')
+    hdata=b'q'*(2<<20);reserve=r.RECEIPT_RESERVE
+    v=os.statvfs(b);block=max(4096,v.f_frsize,v.f_bsize)
+    proj=((len(hdata)+block-1)//block)*block+2*block
+    allocated_dir=b.stat().st_blocks*512
+    ledger=r.RunStorage(limit=allocated_dir+proj+reserve)
+    with patch.object(archive,'fsync_dir',side_effect=OSError(errno.EIO,'fixture fsync after hard-link')),ledger.archive_writes(archive):
+        try:archive.persist(hp,hdata);raise AssertionError('persist hardlink accepted')
+        except OSError as e:assert e.errno==errno.EIO
+    assert hp.exists() and hpart.exists() and hp.stat().st_ino==hpart.stat().st_ino and hp.stat().st_nlink==2
+    assert hp.read_bytes()==hdata
+    hsnap=ledger.snapshot()
+    assert hsnap['logical_bytes']<ledger.limit and hsnap['allocated_bytes']<ledger.limit
+    targets=[b/'result',b/'fallback',b/'host_fixture_fallback']
+    with patch.object(r,'receipt_paths',return_value=targets):
+        htarget,herrors=r.persist_failure_receipt(targets[0],{'state':'FAILED','error':'fixture_hardlink'},storage=ledger)
+    assert Path(htarget)==targets[0] and herrors==[] and json.loads(Path(htarget).read_bytes())['state']=='FAILED'
+    ok('hardlink_residual_reserve_usable',logical=hsnap['logical_bytes'],allocated=hsnap['allocated_bytes'],limit=ledger.limit,receipt_errors=len(herrors),aliases_nlink=hp.stat().st_nlink)
     b=t/'cap';b.mkdir();tight=r.RunStorage(limit=8192,receipt_reserve=1024)
     try:tight.claim(b/'tiny',b'x');raise AssertionError('allocation prediction accepted')
     except RuntimeError as e:assert 'before write' in str(e) and not (b/'tiny').exists()
     ok('allocated_prediction_prewrite_refusal',logical_candidate=1,path_absent=True)
     assert not os.path.lexists(real_global)
     trace=log.read_text().splitlines();assert trace and all(x=='ARMED' for x in trace),trace
-    result=dict(schema='uh2-origin200-long-runner-v6-host-preflight/v1',runner_sha256=info['runner_sha256'],static_preflight=info,
+    result=dict(schema='uh2-origin200-long-runner-v7-host-preflight/v1',runner_sha256=info['runner_sha256'],static_preflight=info,
                 tests=results,test_count=len(results),guard_armed=len(trace),guard_forbidden=0,guard_log=trace,guard_sha256=sha(GUARD_SOURCE.encode()),
                 native_calls=0,real_global_claim_created=False,external_admission=False,
-                limits=['synthetic Git identity only','local allocation prediction not universal filesystem proof','no true remote storage/quota/ENOSPC','no cross-host claim','no full run','name-based guard not universal proof'])
-    (HERE/'uh2_origin200_long_runner_v6_preflight_result.json').write_bytes(canon(result)+b'\n')
+                limits=['synthetic Git identity only','local allocation prediction not universal filesystem proof','no true remote storage/quota/ENOSPC','no cross-host claim','no full run','name-based guard not universal proof','limited single-host cooperative scope candidate; native execute still hard-blocked pending D/user'])
+    (HERE/'uh2_origin200_long_runner_v7_preflight_result.json').write_bytes(canon(result)+b'\n')
     print('runner',info['runner_sha256'],'tests',len(results),'guard_armed',len(trace),'native_calls=0')
     sys.settrace(None)

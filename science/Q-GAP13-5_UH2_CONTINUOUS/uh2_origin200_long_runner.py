@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 """D/user-gated UH2 original-root long runner (max 68488 native transitions).
 
-v6: exact write-all, fsync and readback for claim/result receipts; explicit
-uncertain claim states (never retry); incremental host-side resource accounting
-covers metadata, files, partials, claims, receipts and quarantine. Native calls
-remain explicitly blocked pending externally authenticated authority, a
-cross-host one-shot ledger and real remote storage validation. Fake callbacks
-are only used by disposable in-process zero-native tests.
+v7 (single-host cooperative candidate): v6 write-all/fsync/readback remains;
+create_claim now also re-verifies the bound absolute parent path and final
+path/inode/bytes after the dirfd write, rejecting directory rename/replacement;
+RunStorage charges hard-link aliases once per physical inode so residual
+final/.partial pairs cannot exhaust the failure-receipt reserve by double
+counting. Native calls remain explicitly blocked pending final independent D
+admission under the limited single-host cooperative scope and a new user
+one-time authorization. Fake callbacks are only used by disposable in-process
+zero-native tests.
 """
 if not __debug__:
     raise RuntimeError('assertions required')
@@ -232,6 +235,7 @@ def create_claim(path, payload):
             made = os.fstat(fd)
         finally: os.close(fd)
         os.fsync(dfd)
+        # Re-read via the original parent dirfd (write/fsync/readback path).
         fd = os.open(p.name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=dfd)
         try:
             actual = os.fstat(fd)
@@ -245,37 +249,107 @@ def create_claim(path, payload):
             if bytes(out) != payload:
                 raise OSError(errno.EIO, 'claim final bytes mismatch')
         finally: os.close(fd)
+        # Bind the claim to the caller's absolute path too. If the parent
+        # directory was renamed/replaced while writing, the old dfd can still
+        # hold complete bytes while the bound path points elsewhere/absent.
+        made_dir = os.fstat(dfd)
+        try:
+            pfd = os.open(str(p.parent), os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+        except OSError as exc:
+            raise OSError(errno.EIO, 'bound claim parent unavailable after write: ' + str(exc))
+        try:
+            bound_dir = os.fstat(pfd)
+            if (bound_dir.st_dev, bound_dir.st_ino) != (made_dir.st_dev, made_dir.st_ino):
+                raise OSError(errno.EIO, 'bound claim parent changed during write')
+            fd2 = os.open(p.name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=pfd)
+            try:
+                actual2 = os.fstat(fd2)
+                if not stat.S_ISREG(actual2.st_mode) or (made.st_dev,made.st_ino) != (actual2.st_dev,actual2.st_ino) or actual2.st_size != len(payload):
+                    raise OSError(errno.EIO, 'bound claim path inode/size mismatch')
+                out2 = bytearray()
+                while len(out2) < len(payload)+1:
+                    chunk = os.read(fd2, min(65536, len(payload)+1-len(out2)))
+                    if not chunk: break
+                    out2.extend(chunk)
+                if bytes(out2) != payload:
+                    raise OSError(errno.EIO, 'bound claim path bytes mismatch')
+            finally:
+                os.close(fd2)
+            try:
+                pfd2 = os.open(str(p.parent), os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+            except OSError as exc:
+                raise OSError(errno.EIO, 'bound claim parent disappeared after verify: ' + str(exc))
+            try:
+                bound_dir2 = os.fstat(pfd2)
+                if (bound_dir2.st_dev, bound_dir2.st_ino) != (bound_dir.st_dev, bound_dir.st_ino):
+                    raise OSError(errno.EIO, 'bound claim parent changed during verification')
+            finally:
+                os.close(pfd2)
+        finally:
+            os.close(pfd)
         return sha(payload)
     finally: os.close(dfd)
 
 
 class RunStorage:
-    """Host-side conservative accounting, not remote authentication/quota proof.
+    """Host-side conservative accounting (single-host cooperative scope).
 
     Tracks every run-written pathname, .partial, and affected directory using
-    incremental stat deltas. Hard-link duplicates are charged twice if present
-    (safe overcount). Predict block-rounded growth + directory overhead before
-    every operation; measure afterwards. No universal filesystem allocation
-    bound is asserted. Keep a dedicated receipt reserve within STORAGE_BOUND.
+    incremental stat deltas. Multiple hard-link names of one physical inode are
+    charged once by (st_dev, st_ino); this avoids double-charging residual
+    final/.partial aliases and keeps the receipt reserve usable. Not a remote
+    authentication/quota proof. Predict block-rounded growth + directory
+    overhead before every operation; measure afterwards. No universal
+    filesystem allocation bound is asserted. Keep a dedicated receipt reserve
+    within STORAGE_BOUND.
     """
     def __init__(self, limit=None, receipt_reserve=None):
         self.limit = STORAGE_BOUND if limit is None else limit
         self.receipt_reserve = RECEIPT_RESERVE if receipt_reserve is None else receipt_reserve
         self.records = {}
+        self.by_inode = {}
         self.logical = self.allocated = 0
 
     def observe(self, p):
         p = Path(p)
-        old = self.records.get(p, (0,0))
+        old = self.records.get(p, (0, 0, None))
+        old_key = old[2]
         try:
             st = p.lstat()
         except (FileNotFoundError, NotADirectoryError):
-            now = (0,0)
+            now = (0, 0, None)
         else:
             if not (stat.S_ISREG(st.st_mode) or stat.S_ISDIR(st.st_mode)):
                 raise RuntimeError('unexpected storage object ' + str(p))
-            now = (st.st_size if stat.S_ISREG(st.st_mode) else 0, st.st_blocks * 512)
-        self.logical += now[0]-old[0]; self.allocated += now[1]-old[1]
+            now = (st.st_size if stat.S_ISREG(st.st_mode) else 0,
+                   st.st_blocks * 512, (st.st_dev, st.st_ino))
+        new_key = now[2]
+        if old_key == new_key:
+            if new_key is not None:
+                cnt, ol, oa = self.by_inode[new_key]
+                self.logical += now[0] - ol
+                self.allocated += now[1] - oa
+                self.by_inode[new_key] = (cnt, now[0], now[1])
+        else:
+            if old_key is not None:
+                cnt, ol, oa = self.by_inode[old_key]
+                if cnt == 1:
+                    del self.by_inode[old_key]
+                    self.logical -= ol
+                    self.allocated -= oa
+                else:
+                    self.by_inode[old_key] = (cnt - 1, ol, oa)
+            if new_key is not None:
+                if new_key in self.by_inode:
+                    cnt, ol, oa = self.by_inode[new_key]
+                    if (ol, oa) != (now[0], now[1]):
+                        self.logical += now[0] - ol
+                        self.allocated += now[1] - oa
+                    self.by_inode[new_key] = (cnt + 1, now[0], now[1])
+                else:
+                    self.by_inode[new_key] = (1, now[0], now[1])
+                    self.logical += now[0]
+                    self.allocated += now[1]
         self.records[p] = now
 
     def project(self, p, size, emergency=False, directory=False):
@@ -337,7 +411,8 @@ class RunStorage:
 
     def snapshot(self):
         return dict(logical_bytes=self.logical, allocated_bytes=self.allocated,
-                    tracked_paths=len(self.records), receipt_reserve_bytes=self.receipt_reserve)
+                    tracked_paths=len(self.records), unique_inodes=len(self.by_inode),
+                    receipt_reserve_bytes=self.receipt_reserve)
 
 def checked_bytes(kind, payload):
     if type(payload) is not bytes: payload = canon(payload)

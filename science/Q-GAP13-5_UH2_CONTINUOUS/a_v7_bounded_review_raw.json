@@ -1,0 +1,737 @@
+{
+  "schema": "a-uh2-v7-bounded-review/v1",
+  "reviewed_commit": "546138270e0b7281c3b9ef3b5ccb3af35955a472",
+  "previous_commit": "85338c4072f6d10dcc0a3e9be0236405e6021274",
+  "role": "A: independent-of-v7-author readback/recompute; not formal independent D admission",
+  "changed_paths": [
+    "CURRENT.md",
+    "artifacts/U1_R_UNIFIED/HANDOFF.md",
+    "decisions/A_UH2_SINGLE_HOST_SCOPE_APPROVAL_AND_V7_COUNTEREXAMPLE_REMEDIATION.md",
+    "science/Q-GAP13-5_UH2_CONTINUOUS/uh2_origin200_long_runner.py",
+    "science/Q-GAP13-5_UH2_CONTINUOUS/uh2_origin200_long_runner_v7_preflight_result.json",
+    "science/Q-GAP13-5_UH2_CONTINUOUS/verify_uh2_origin200_long_runner.py"
+  ],
+  "remote_artifacts": [
+    {
+      "path": "decisions/A_UH2_SINGLE_HOST_SCOPE_APPROVAL_AND_V7_COUNTEREXAMPLE_REMEDIATION.md",
+      "sha256": "221529f3f5d43b0d216ff83927c55daa2d36465690bc9f10817af973bff31b7f",
+      "blob": "2b5e961e0bbabeed5d05ea6e9325840e4c9d3270"
+    },
+    {
+      "path": "science/Q-GAP13-5_UH2_CONTINUOUS/uh2_origin200_long_runner.py",
+      "sha256": "63ca055f73b1e3ace51cd91a0b4f704739a444abd9bbf95f726c00a478912dc3",
+      "blob": "4c018ea42be6390bd7dfbde363bf0e7efbf9cf14"
+    },
+    {
+      "path": "science/Q-GAP13-5_UH2_CONTINUOUS/verify_uh2_origin200_long_runner.py",
+      "sha256": "ca3db586361e6e3f0772b3bae259918a4dd048bfe9e40d4e795d07d037fe187c",
+      "blob": "5a8ffed6609f7391afc3d8c44ad1866ea4a2ec9a"
+    },
+    {
+      "path": "science/Q-GAP13-5_UH2_CONTINUOUS/uh2_origin200_long_runner_v7_preflight_result.json",
+      "sha256": "d06e07d0584c4c77df1d7adccc6abe467d40d0c087b95aabf4e2fa1a91bffe3d",
+      "blob": "c3e78c5bd02a414261caebcea9571a360477e3fe"
+    }
+  ],
+  "frozen_locks": [
+    {
+      "path": "bases/U1-R/src/u1r/__init__.py",
+      "expect": "c359377aab7371acfc99ce37dd5cdca28d90ddfbf7d38600a543c7679633b686",
+      "remote_blob": "672b88efcc3076c8c7c3b0a0ab3bb25508f0c5c8",
+      "error": false,
+      "actual_sha256": "c359377aab7371acfc99ce37dd5cdca28d90ddfbf7d38600a543c7679633b686",
+      "actual_blob": "672b88efcc3076c8c7c3b0a0ab3bb25508f0c5c8",
+      "match": true
+    },
+    {
+      "path": "bases/U1-R/src/u1r/state.py",
+      "expect": "aa20dec2b941997ad3fd67b4aa14b88fe9a32c3e08f2a459c3900dd8a221e1c9",
+      "remote_blob": "fe3f33dcbd904803dcf335dc058ac0d92d90e418",
+      "error": false,
+      "actual_sha256": "aa20dec2b941997ad3fd67b4aa14b88fe9a32c3e08f2a459c3900dd8a221e1c9",
+      "actual_blob": "fe3f33dcbd904803dcf335dc058ac0d92d90e418",
+      "match": true
+    },
+    {
+      "path": "bases/U1-R/src/u1r/physics.py",
+      "expect": "2814b5ae1523ec64feb053beef6c67d6b6bf9040f8ecdeda04dab9e5d999c1ca",
+      "remote_blob": "545920ed303a1f495ffbffa47efaccc2d323a3c9",
+      "error": false,
+      "actual_sha256": "2814b5ae1523ec64feb053beef6c67d6b6bf9040f8ecdeda04dab9e5d999c1ca",
+      "actual_blob": "545920ed303a1f495ffbffa47efaccc2d323a3c9",
+      "match": true
+    },
+    {
+      "path": "bases/U1-R/src/u1r/relations.py",
+      "expect": "431f3f6e51f93496fbaab65633b286a5345ba695ee580feb408c70097df24eeb",
+      "remote_blob": "49349f527482ba79a147f80f96313c25a035428e",
+      "error": false,
+      "actual_sha256": "431f3f6e51f93496fbaab65633b286a5345ba695ee580feb408c70097df24eeb",
+      "actual_blob": "49349f527482ba79a147f80f96313c25a035428e",
+      "match": true
+    },
+    {
+      "path": "bases/U1-R/src/u1r/resources.py",
+      "expect": "64ea91b41d8c6b044f673a1301c47c1e373817f52363d9bd6e211f550929ce59",
+      "remote_blob": "a550158d86c80d71675824cbf9bbd1e39d1af7eb",
+      "error": false,
+      "actual_sha256": "64ea91b41d8c6b044f673a1301c47c1e373817f52363d9bd6e211f550929ce59",
+      "actual_blob": "a550158d86c80d71675824cbf9bbd1e39d1af7eb",
+      "match": true
+    },
+    {
+      "path": "bases/U1-R/src/u1r/transition.py",
+      "expect": "fde052e5802c4b6ae91d1b385fe8557b4ab693182412fafac5348d9cd0f28a05",
+      "remote_blob": "a5180d7f0dbe0d6d4473a313d5ff80c44f94d15a",
+      "error": false,
+      "actual_sha256": "fde052e5802c4b6ae91d1b385fe8557b4ab693182412fafac5348d9cd0f28a05",
+      "actual_blob": "a5180d7f0dbe0d6d4473a313d5ff80c44f94d15a",
+      "match": true
+    },
+    {
+      "path": "bases/U1-R/src/u1r/observe.py",
+      "expect": "ff3adbdb87454ca6c39cc388e3f7b37060b46d4fd0b736d73531a17118d377f4",
+      "remote_blob": "d71b6b414c53dcc76478c5d6e85b9692f4ec1a5e",
+      "error": false,
+      "actual_sha256": "ff3adbdb87454ca6c39cc388e3f7b37060b46d4fd0b736d73531a17118d377f4",
+      "actual_blob": "d71b6b414c53dcc76478c5d6e85b9692f4ec1a5e",
+      "match": true
+    },
+    {
+      "path": "bases/U1-R/src/u1r/unified_basis_v1.py",
+      "expect": "6d29d53d905734f4f379a0689808b459194c6fc67f24e670eddce5088fb8d63c",
+      "remote_blob": "3d17418d73b2bc5fa54460ec1f9132e84e444396",
+      "error": false,
+      "actual_sha256": "6d29d53d905734f4f379a0689808b459194c6fc67f24e670eddce5088fb8d63c",
+      "actual_blob": "3d17418d73b2bc5fa54460ec1f9132e84e444396",
+      "match": true
+    },
+    {
+      "path": "bases/U1-R/src/u1r/combination_v1.py",
+      "expect": "6b4306a8b3297bad335e204a4c8f136bee9ee592dd06345f3fd7b542bfcfec18",
+      "remote_blob": "324db963abb4d6a58088acebb869cf540ef0adb6",
+      "error": false,
+      "actual_sha256": "6b4306a8b3297bad335e204a4c8f136bee9ee592dd06345f3fd7b542bfcfec18",
+      "actual_blob": "324db963abb4d6a58088acebb869cf540ef0adb6",
+      "match": true
+    },
+    {
+      "path": "bases/U1-R/src/u1r/unified_history_v2.py",
+      "expect": "1802885ae7852492173330d3d039b6ac8072274417b3a0c2356510bd50d5f9e3",
+      "remote_blob": "53a0d7873d59d5ba04329bee20c5f3d4e4d786e1",
+      "error": false,
+      "actual_sha256": "1802885ae7852492173330d3d039b6ac8072274417b3a0c2356510bd50d5f9e3",
+      "actual_blob": "53a0d7873d59d5ba04329bee20c5f3d4e4d786e1",
+      "match": true
+    },
+    {
+      "path": "artifacts/D09_I08_ORIGIN144/unified/candidate/D04_MICROPROGRAM_CONTRACT.json",
+      "expect": "10c07c4bf98bc32165f97db5b9d0e94d84ef0ee5fcda4a402f4812da34a12d4d",
+      "remote_blob": "5776cf95941466cc0756a1f049eb2acc02afcfea",
+      "error": false,
+      "actual_sha256": "10c07c4bf98bc32165f97db5b9d0e94d84ef0ee5fcda4a402f4812da34a12d4d",
+      "actual_blob": "5776cf95941466cc0756a1f049eb2acc02afcfea",
+      "match": true
+    },
+    {
+      "path": "design/D04_SHA48_MICROPROGRAM.json",
+      "expect": "bb536f149291990824f22defcac6333af5b151636073141d8ef1e3155037b27f",
+      "remote_blob": "a3bce08ebba43032018ed4b8e6aaf4c294d349bc",
+      "error": false,
+      "actual_sha256": "bb536f149291990824f22defcac6333af5b151636073141d8ef1e3155037b27f",
+      "actual_blob": "a3bce08ebba43032018ed4b8e6aaf4c294d349bc",
+      "match": true
+    },
+    {
+      "path": "science/Q-GAP13-5_UH2_CONTINUOUS/uh2_lifecycle_observer.py",
+      "expect": "4c5647f68bdf06acdac658c46fe32d6e919dd43b255083dd9c607b58bd506f9e",
+      "remote_blob": "7eb87e575a57a370b80ae90cbfabfad004194b03",
+      "error": false,
+      "actual_sha256": "4c5647f68bdf06acdac658c46fe32d6e919dd43b255083dd9c607b58bd506f9e",
+      "actual_blob": "7eb87e575a57a370b80ae90cbfabfad004194b03",
+      "match": true
+    },
+    {
+      "path": "science/Q-GAP13-5_UH2_CONTINUOUS/uh2_segment_archive.py",
+      "expect": "ee683b473fe8a5aea755364754f250daaee0272818c95a41e6f66e51b1b48a4e",
+      "remote_blob": "5dfbf8def56c2b887d45270e5197379d7decbe77",
+      "error": false,
+      "actual_sha256": "ee683b473fe8a5aea755364754f250daaee0272818c95a41e6f66e51b1b48a4e",
+      "actual_blob": "5dfbf8def56c2b887d45270e5197379d7decbe77",
+      "match": true
+    },
+    {
+      "path": "artifacts/U1_R_UNIFIED/unified_history_v2/uh2_origin200_root.json.gz",
+      "expect": "fecfe43a156bd41a37630eea64c791fb15fcaf2c9a334ff90fb0e7f60a179a5f",
+      "remote_blob": "973ad044091cd8bbe0f6b03922bf40d42be251cd",
+      "error": false,
+      "actual_sha256": "fecfe43a156bd41a37630eea64c791fb15fcaf2c9a334ff90fb0e7f60a179a5f",
+      "actual_blob": "973ad044091cd8bbe0f6b03922bf40d42be251cd",
+      "match": true
+    }
+  ],
+  "independent_recompute": {
+    "method": "isolated copy, remote exact runner/verifier, local frozen bytes SHA256 and Git blob compared with exact remote HEAD, PYTHONHASHSEED=1/2",
+    "exit_codes": [
+      0,
+      0
+    ],
+    "seed_sha256": [
+      "127bcf89f83b316356117a7858aefa4cf3eb8f3ff07bf24c99a7e9b6db43fca8",
+      "127bcf89f83b316356117a7858aefa4cf3eb8f3ff07bf24c99a7e9b6db43fca8"
+    ],
+    "seed_results": [
+      {
+        "external_admission": false,
+        "guard_armed": 16,
+        "guard_forbidden": 0,
+        "guard_log": [
+          "ARMED",
+          "ARMED",
+          "ARMED",
+          "ARMED",
+          "ARMED",
+          "ARMED",
+          "ARMED",
+          "ARMED",
+          "ARMED",
+          "ARMED",
+          "ARMED",
+          "ARMED",
+          "ARMED",
+          "ARMED",
+          "ARMED",
+          "ARMED"
+        ],
+        "guard_sha256": "e9d22e6ce99583ba4c8c394cfdc29085d05615d3bd093d7e5b565d5d990c8a3d",
+        "limits": [
+          "synthetic Git identity only",
+          "local allocation prediction not universal filesystem proof",
+          "no true remote storage/quota/ENOSPC",
+          "no cross-host claim",
+          "no full run",
+          "name-based guard not universal proof",
+          "limited single-host cooperative scope candidate; native execute still hard-blocked pending D/user"
+        ],
+        "native_calls": 0,
+        "real_global_claim_created": false,
+        "runner_sha256": "63ca055f73b1e3ace51cd91a0b4f704739a444abd9bbf95f726c00a478912dc3",
+        "schema": "uh2-origin200-long-runner-v7-host-preflight/v1",
+        "static_preflight": {
+          "archive_interface_sha256": "ee683b473fe8a5aea755364754f250daaee0272818c95a41e6f66e51b1b48a4e",
+          "budget": 68488,
+          "caps": {
+            "attempt": 4096,
+            "boundary": 16384,
+            "event": 65536,
+            "verified": 4096
+          },
+          "cursor": 0,
+          "host_identity": "53273914663f:90f7ad191093bd0b",
+          "native_admitted": false,
+          "native_blocker": "BLOCKED_NOT_ADMITTED: authenticated signers, cross-host claim and real remote storage not accepted",
+          "native_calls": 0,
+          "profile": "unified",
+          "receipt_reserve_bytes": 1048576,
+          "reserve_bytes": 2147483648,
+          "root_gzip_sha256": "fecfe43a156bd41a37630eea64c791fb15fcaf2c9a334ff90fb0e7f60a179a5f",
+          "root_sha256": "e941beb38a11d2e982d01ee6ea7f766b7c52b25b011717a77772fbbd7309c75e",
+          "runner_sha256": "63ca055f73b1e3ace51cd91a0b4f704739a444abd9bbf95f726c00a478912dc3",
+          "segment_size": 128,
+          "storage_bound_bytes": 9546563584,
+          "tape_tokens": 68488,
+          "tick": 0
+        },
+        "test_count": 38,
+        "tests": {
+          "absent_blob_specific": {
+            "exit": 1,
+            "refused": "authority Git blob unavailable"
+          },
+          "all_receipts_fail_after_claim": {
+            "claim_preserved": true,
+            "failed_targets": 3,
+            "fake_calls": 1
+          },
+          "allocated_prediction_prewrite_refusal": {
+            "logical_candidate": 1,
+            "path_absent": true
+          },
+          "begin_quarantine_claim_and_premirror": {
+            "allocated_after_quarantine": 57344,
+            "allocated_increased": true,
+            "before_write_refused": true,
+            "begin_allocated": 36864,
+            "begin_logical": 12126,
+            "quarantine_logical": 10152
+          },
+          "bound_parent_rename_refused": {
+            "bound_path_absent": true,
+            "changed": true,
+            "preserved_bytes": 36
+          },
+          "bound_path_overlap_refused": {
+            "pass": true
+          },
+          "carrier_order_specific": {
+            "exit": 1,
+            "refused": "D admission commit must follow"
+          },
+          "changed_blob_specific": {
+            "exit": 1,
+            "refused": "D admission file not identical"
+          },
+          "directory_fsync_uncertain_preserved": {
+            "phases": [
+              "file",
+              "directory"
+            ],
+            "size": 36
+          },
+          "duplicate_claim_refused": {
+            "pass": true
+          },
+          "fake_step_attempt_before_call": {
+            "completed": 0,
+            "fake_calls": 1,
+            "root_bytes_accounted": true
+          },
+          "frozen_root_preflight": {
+            "budget": 68488,
+            "frozen_count": 15
+          },
+          "fsync_uncertain_preserved": {
+            "size": 36
+          },
+          "global_fsync_uncertain_receipt": {
+            "claim_status": {
+              "global": "ATTEMPTED_UNCERTAIN_NO_RETRY",
+              "local": "NOT_ATTEMPTED",
+              "remote": "NOT_ATTEMPTED"
+            },
+            "fake_calls": 0
+          },
+          "hardlink_inode_counted_once": {
+            "allocated": 12288,
+            "logical": 10000
+          },
+          "hardlink_residual_reserve_usable": {
+            "aliases_nlink": 2,
+            "allocated": 2101248,
+            "limit": 3158016,
+            "logical": 2097152,
+            "receipt_errors": 0
+          },
+          "incremental_ledger_matches_rescan": {
+            "matches": true
+          },
+          "low_disk_refused_preclaim": {
+            "pass": true
+          },
+          "missing_authority": {
+            "exit": 1,
+            "refused": "D and user files required"
+          },
+          "missing_commit_specific": {
+            "exit": 1,
+            "refused": "D/admission commit does not exist"
+          },
+          "missing_execute_bindings": {
+            "exit": 1,
+            "refused": "missing execute binding argument"
+          },
+          "multiple_modes": {
+            "exit": 1,
+            "refused": "exactly one mode required"
+          },
+          "no_mode": {
+            "exit": 1,
+            "refused": "exactly one mode required"
+          },
+          "outside_repo_specific": {
+            "exit": 1,
+            "refused": "authority file must be committed under repository root"
+          },
+          "partial_mirror_counted_preserved": {
+            "partial_allocated": 4096,
+            "partial_bytes": 1,
+            "remote_prefix": true
+          },
+          "primary_and_sibling_truncated_third_fallback": {
+            "partial_lengths": [
+              5,
+              5
+            ],
+            "valid_third": true
+          },
+          "readback_mismatch_refused": {
+            "pass": true
+          },
+          "remote_claim_failure_no_call": {
+            "claim_status": {
+              "global": "DURABLE_VERIFIED",
+              "local": "DURABLE_VERIFIED",
+              "remote": "ATTEMPTED_UNCERTAIN_NO_RETRY"
+            }
+          },
+          "report_hash_specific": {
+            "exit": 1,
+            "refused": "D audit report blob/hash mismatch"
+          },
+          "short_receipt_complete_valid_json": {
+            "pass": true
+          },
+          "short_write_exact": {
+            "actual": 36,
+            "expected": 36,
+            "sha256": "74e7e5bb9d22d6db26bf76946d40fff3ea9f0346b884fd0694920fccfad15e33"
+          },
+          "synthetic_chain_execute_blocked": {
+            "exit": 1,
+            "refused": "BLOCKED_NOT_ADMITTED"
+          },
+          "synthetic_chain_structure_only": {
+            "native_admitted": false,
+            "valid": true
+          },
+          "third_fallback_fixture": {
+            "errors": 2
+          },
+          "truncated_primary_falls_back": {
+            "errors": 1,
+            "truncated_bytes": 5,
+            "verified_fallback": true
+          },
+          "unknown_mode": {
+            "exit": 2,
+            "refused": "unrecognized arguments"
+          },
+          "wrong_schema_specific": {
+            "exit": 1,
+            "refused": "D schema/decision mismatch"
+          },
+          "zero_progress_no_retry": {
+            "preserved": true
+          }
+        }
+      },
+      {
+        "external_admission": false,
+        "guard_armed": 16,
+        "guard_forbidden": 0,
+        "guard_log": [
+          "ARMED",
+          "ARMED",
+          "ARMED",
+          "ARMED",
+          "ARMED",
+          "ARMED",
+          "ARMED",
+          "ARMED",
+          "ARMED",
+          "ARMED",
+          "ARMED",
+          "ARMED",
+          "ARMED",
+          "ARMED",
+          "ARMED",
+          "ARMED"
+        ],
+        "guard_sha256": "e9d22e6ce99583ba4c8c394cfdc29085d05615d3bd093d7e5b565d5d990c8a3d",
+        "limits": [
+          "synthetic Git identity only",
+          "local allocation prediction not universal filesystem proof",
+          "no true remote storage/quota/ENOSPC",
+          "no cross-host claim",
+          "no full run",
+          "name-based guard not universal proof",
+          "limited single-host cooperative scope candidate; native execute still hard-blocked pending D/user"
+        ],
+        "native_calls": 0,
+        "real_global_claim_created": false,
+        "runner_sha256": "63ca055f73b1e3ace51cd91a0b4f704739a444abd9bbf95f726c00a478912dc3",
+        "schema": "uh2-origin200-long-runner-v7-host-preflight/v1",
+        "static_preflight": {
+          "archive_interface_sha256": "ee683b473fe8a5aea755364754f250daaee0272818c95a41e6f66e51b1b48a4e",
+          "budget": 68488,
+          "caps": {
+            "attempt": 4096,
+            "boundary": 16384,
+            "event": 65536,
+            "verified": 4096
+          },
+          "cursor": 0,
+          "host_identity": "53273914663f:90f7ad191093bd0b",
+          "native_admitted": false,
+          "native_blocker": "BLOCKED_NOT_ADMITTED: authenticated signers, cross-host claim and real remote storage not accepted",
+          "native_calls": 0,
+          "profile": "unified",
+          "receipt_reserve_bytes": 1048576,
+          "reserve_bytes": 2147483648,
+          "root_gzip_sha256": "fecfe43a156bd41a37630eea64c791fb15fcaf2c9a334ff90fb0e7f60a179a5f",
+          "root_sha256": "e941beb38a11d2e982d01ee6ea7f766b7c52b25b011717a77772fbbd7309c75e",
+          "runner_sha256": "63ca055f73b1e3ace51cd91a0b4f704739a444abd9bbf95f726c00a478912dc3",
+          "segment_size": 128,
+          "storage_bound_bytes": 9546563584,
+          "tape_tokens": 68488,
+          "tick": 0
+        },
+        "test_count": 38,
+        "tests": {
+          "absent_blob_specific": {
+            "exit": 1,
+            "refused": "authority Git blob unavailable"
+          },
+          "all_receipts_fail_after_claim": {
+            "claim_preserved": true,
+            "failed_targets": 3,
+            "fake_calls": 1
+          },
+          "allocated_prediction_prewrite_refusal": {
+            "logical_candidate": 1,
+            "path_absent": true
+          },
+          "begin_quarantine_claim_and_premirror": {
+            "allocated_after_quarantine": 57344,
+            "allocated_increased": true,
+            "before_write_refused": true,
+            "begin_allocated": 36864,
+            "begin_logical": 12126,
+            "quarantine_logical": 10152
+          },
+          "bound_parent_rename_refused": {
+            "bound_path_absent": true,
+            "changed": true,
+            "preserved_bytes": 36
+          },
+          "bound_path_overlap_refused": {
+            "pass": true
+          },
+          "carrier_order_specific": {
+            "exit": 1,
+            "refused": "D admission commit must follow"
+          },
+          "changed_blob_specific": {
+            "exit": 1,
+            "refused": "D admission file not identical"
+          },
+          "directory_fsync_uncertain_preserved": {
+            "phases": [
+              "file",
+              "directory"
+            ],
+            "size": 36
+          },
+          "duplicate_claim_refused": {
+            "pass": true
+          },
+          "fake_step_attempt_before_call": {
+            "completed": 0,
+            "fake_calls": 1,
+            "root_bytes_accounted": true
+          },
+          "frozen_root_preflight": {
+            "budget": 68488,
+            "frozen_count": 15
+          },
+          "fsync_uncertain_preserved": {
+            "size": 36
+          },
+          "global_fsync_uncertain_receipt": {
+            "claim_status": {
+              "global": "ATTEMPTED_UNCERTAIN_NO_RETRY",
+              "local": "NOT_ATTEMPTED",
+              "remote": "NOT_ATTEMPTED"
+            },
+            "fake_calls": 0
+          },
+          "hardlink_inode_counted_once": {
+            "allocated": 12288,
+            "logical": 10000
+          },
+          "hardlink_residual_reserve_usable": {
+            "aliases_nlink": 2,
+            "allocated": 2101248,
+            "limit": 3158016,
+            "logical": 2097152,
+            "receipt_errors": 0
+          },
+          "incremental_ledger_matches_rescan": {
+            "matches": true
+          },
+          "low_disk_refused_preclaim": {
+            "pass": true
+          },
+          "missing_authority": {
+            "exit": 1,
+            "refused": "D and user files required"
+          },
+          "missing_commit_specific": {
+            "exit": 1,
+            "refused": "D/admission commit does not exist"
+          },
+          "missing_execute_bindings": {
+            "exit": 1,
+            "refused": "missing execute binding argument"
+          },
+          "multiple_modes": {
+            "exit": 1,
+            "refused": "exactly one mode required"
+          },
+          "no_mode": {
+            "exit": 1,
+            "refused": "exactly one mode required"
+          },
+          "outside_repo_specific": {
+            "exit": 1,
+            "refused": "authority file must be committed under repository root"
+          },
+          "partial_mirror_counted_preserved": {
+            "partial_allocated": 4096,
+            "partial_bytes": 1,
+            "remote_prefix": true
+          },
+          "primary_and_sibling_truncated_third_fallback": {
+            "partial_lengths": [
+              5,
+              5
+            ],
+            "valid_third": true
+          },
+          "readback_mismatch_refused": {
+            "pass": true
+          },
+          "remote_claim_failure_no_call": {
+            "claim_status": {
+              "global": "DURABLE_VERIFIED",
+              "local": "DURABLE_VERIFIED",
+              "remote": "ATTEMPTED_UNCERTAIN_NO_RETRY"
+            }
+          },
+          "report_hash_specific": {
+            "exit": 1,
+            "refused": "D audit report blob/hash mismatch"
+          },
+          "short_receipt_complete_valid_json": {
+            "pass": true
+          },
+          "short_write_exact": {
+            "actual": 36,
+            "expected": 36,
+            "sha256": "74e7e5bb9d22d6db26bf76946d40fff3ea9f0346b884fd0694920fccfad15e33"
+          },
+          "synthetic_chain_execute_blocked": {
+            "exit": 1,
+            "refused": "BLOCKED_NOT_ADMITTED"
+          },
+          "synthetic_chain_structure_only": {
+            "native_admitted": false,
+            "valid": true
+          },
+          "third_fallback_fixture": {
+            "errors": 2
+          },
+          "truncated_primary_falls_back": {
+            "errors": 1,
+            "truncated_bytes": 5,
+            "verified_fallback": true
+          },
+          "unknown_mode": {
+            "exit": 2,
+            "refused": "unrecognized arguments"
+          },
+          "wrong_schema_specific": {
+            "exit": 1,
+            "refused": "D schema/decision mismatch"
+          },
+          "zero_progress_no_retry": {
+            "preserved": true
+          }
+        }
+      }
+    ],
+    "byte_equal": true,
+    "remote_result_sha256": "d06e07d0584c4c77df1d7adccc6abe467d40d0c087b95aabf4e2fa1a91bffe3d",
+    "remote_diff": [
+      {
+        "key": "static_preflight.host_identity",
+        "remote": "d282-run:9935e1ac4ec6c9c7",
+        "local": "53273914663f:90f7ad191093bd0b"
+      }
+    ]
+  },
+  "extra_probe": {
+    "source_path": "science/Q-GAP13-5_UH2_CONTINUOUS/a_v7_incremental_probe.py",
+    "source_sha256": "c234c3ac67e390bc20e6c5d9ae22c2739c67ee1122ab6031af181cb956a24c39",
+    "result": {
+      "fixture_only": true,
+      "hardlink_unique_scan_and_receipt": {
+        "after": {
+          "allocated_bytes": 2105344,
+          "logical_bytes": 2097186,
+          "receipt_reserve_bytes": 1048576,
+          "tracked_paths": 4,
+          "unique_inodes": 3
+        },
+        "before": {
+          "allocated_bytes": 2101248,
+          "logical_bytes": 2097152,
+          "receipt_reserve_bytes": 1048576,
+          "tracked_paths": 3,
+          "unique_inodes": 2
+        },
+        "file_and_partial_same_inode": true,
+        "limit": 3158016,
+        "links": 2,
+        "receipt_after_unique_scan_match": true,
+        "receipt_errors": 0,
+        "receipt_valid": true,
+        "unique_bytes": [
+          2097152,
+          2101248
+        ]
+      },
+      "native_calls": 0,
+      "path_rename_full_failure": {
+        "attempt_count": 0,
+        "bound_path_absent": true,
+        "claim_status": {
+          "global": "DURABLE_VERIFIED",
+          "local": "ATTEMPTED_UNCERTAIN_NO_RETRY",
+          "remote": "NOT_ATTEMPTED"
+        },
+        "completed": 0,
+        "detached_allocated": 4096,
+        "detached_claim_bytes": 1107,
+        "detached_file_not_in_path_ledger": true,
+        "error": "[Errno 5] bound claim parent changed during write",
+        "fake_calls": 0,
+        "fixture_global_claim_preserved": true,
+        "preserved_original": true,
+        "receipt_valid": true,
+        "storage_before_receipt": {
+          "allocated_bytes": 12288,
+          "logical_bytes": 1107,
+          "receipt_reserve_bytes": 1048576,
+          "tracked_paths": 4,
+          "unique_inodes": 3
+        }
+      },
+      "real_global_claim_created": false,
+      "reviewed_commit": "546138270e0b7281c3b9ef3b5ccb3af35955a472",
+      "schema": "a-v7-incremental-probe/v1"
+    },
+    "result_sha256": "667b1ee24fba48cd656ab8892b88b5cff8e5a4503e0ae2792605d59b1e1f0328",
+    "outer_guard_source": "import os, sys\nlog = os.environ['D_UH2_TRACE_LOG']\ndef rec(s):\n    with open(log, 'a', encoding='utf-8') as f: f.write(s+'\\n')\ndef trace(frame, event, arg):\n    if event=='call' and '/u1r/' in frame.f_code.co_filename.replace('\\\\','/'):\n        n=frame.f_code.co_name\n        if n.startswith(('step','advance','evolve','_evolve','prepare','_prepare')) or n in ('_successor','physical','_physical','step_law','_input_one','input_one','age_one','gate_one','widened','_decoded_expression','_formation_permit','shared_prepare'):\n            rec('FORBIDDEN '+str(os.getpid())+' '+n)\n            os._exit(97)\n    return None\nrec('ARMED '+str(os.getpid()))\nsys.settrace(trace)\n",
+    "outer_guard_trace": "ARMED 8\n",
+    "outer_guard_trace_sha256": "862ea8fb5302fabb7d316e2250c75665ddd08400712bcf43c7b59551ee2f1a07",
+    "exit_code": 0
+  },
+  "draft_state": "DRAFT_NOT_AUTHORIZED_NO_RUN",
+  "native_calls": 0,
+  "real_claim_created": false,
+  "authorization_consumed": false,
+  "formal_d_admission": false,
+  "remote_capacity_or_transport_test": false,
+  "status": "LIMITED_ACCEPTANCE_V7_LOCAL_REMEDIATION__BLOCKED_NOT_ADMITTED"
+}

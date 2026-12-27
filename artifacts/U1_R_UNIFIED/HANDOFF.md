@@ -1212,3 +1212,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-27 A · 真实传输独立回读、预算口径与本地优先提案
 
 [裁决提案](../../decisions/A_UH2_TRANSPORT_READBACK_CAPACITY_ACCOUNTING_AND_LOCAL_FIRST_PROPOSAL.md) · [原件](../../science/Q-GAP13-5_UH2_CONTINUOUS/a_uh2_transport_capacity_readback.json)。受审f082f94d，7/7远端测试件实际重新下载（4,707,258B），长度/SHA256/blob一致，非目标宿主网络计时复现。9.546GB为单份资源预算（含元数据及2GiB应急预留），非实际传输字节；v7双副本额度不能保证满cap；6.24GB规划/0.961GB STORAGE_ONLY外推仅为情景。服务端拒绝/配额未证，当前仍阻断。建议委方决定本地持久全量原件+逐段小远端锚+延后全部原件发布及独立核验，不降低证据要求；未批准，不变草案或runner。实际存储持久性/最终承载路径、移动残件、独立D与委方新一次性68488授权未闭环，0原生/0真实claim/0预算消费，GAP13/U10/Φ OPEN、9b/10未过。
+
+
+## 2026-12-27 A · I08 长程工程继承实证（非运行授权）
+
+**2026-12-27 A · I08 长程工程实际继承有限通过，转向 UH-2 最终单宿主最小接合。** [裁决](../../decisions/A_UH2_I08_PUBLICATION_INHERITANCE.md) · [证据](../../science/Q-GAP13-5_UH2_CONTINUOUS/a_uh2_i08_publication_inheritance_result.json) · [有限复算](../../science/Q-GAP13-5_UH2_CONTINUOUS/verify_i08_publication_inheritance.py)。受审 bf7e87b9。I08 精确 EOF 2,013,112B manifest SHA核实、1,164,297原子单元/4,281段/8,584文件/9,270对象、头末段实际重取；I08 已有长程计算，不重跑旧实验。直接复用 I08 分块/manifest/filebytes 与 UH2 现有封段，真实 JCC1b 10拍（非origin200）3段/470字段，测试分支 STAGED 9e4bf35a、PUBLISHED_FIXTURE_ONLY 0fbf6dfd，47件远端冷取回、46传输件相同、45恢复件相同、41真实原始件直接逐字节核对，4负控拒绝。停止通用平台建设，保留路线B；指定宿主真实生产接合、长程承载与移动残件、独立D、新一次性68488授权仍需完成；不复用旧I08授权。零native、零真实claim、零预算消耗；BLOCKED_NOT_ADMITTED，GAP13/U10/Φ OPEN，9b/10未过。

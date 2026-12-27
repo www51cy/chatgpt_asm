@@ -7,7 +7,7 @@ import hashlib, json, os, subprocess, sys, tempfile
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 RUNNER = HERE / 'uh2_origin200_long_runner.py'
-EXPECTED_RUNNER_SHA256 = '10d06bae7f77fcd5a9244312c6d6e628a369c95e5e80a93ec1f02dfa3862937d'
+EXPECTED_RUNNER_SHA256 = '93ecd16e1cbc68283c4799806f71e132ae4763f867e3e88ab35f343189a6ce5d'
 def sha(b): return hashlib.sha256(b).hexdigest()
 def canon(x): return json.dumps(x, sort_keys=True, separators=(',', ':'), allow_nan=False).encode()
 def run(args):
@@ -118,5 +118,5 @@ result = dict(schema='uh2-origin200-long-runner-preflight/v1',
               valid_authority_validation_only=True, negative_count=len(negatives), negatives=negatives,
               native_calls=0, limits=dict(no_execute_valid_authority=True, no_claim_in_repo=True,
                                           no_full_long_run=True, no_native_admission=True))
-(HERE / 'uh2_origin200_long_runner_preflight_result.json').write_bytes(canon(result) + b'\n')
+(HERE / 'uh2_origin200_long_runner_v2_preflight_result.json').write_bytes(canon(result) + b'\n')
 print('runner', runner_sha, 'negatives', len(negatives), 'preflight_ok')

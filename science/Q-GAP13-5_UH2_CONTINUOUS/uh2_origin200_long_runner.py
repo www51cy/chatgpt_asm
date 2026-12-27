@@ -176,7 +176,7 @@ def run_authorized(args):
                 dseg = archive_mod.segpath(local, n); archive_mod.mkdir(dseg)
                 start = i; first = sha(w.checkpoint()); entries = {}
             if shutil.disk_usage(local.parent).free < RESERVE or shutil.disk_usage(remote.parent).free < RESERVE:
-                refusal('disk reserve crossed')
+                raise RuntimeError('disk reserve crossed')
             attempt = dict(before=w.digest(), before_checkpoint_sha256=sha(w.checkpoint()), state='ABOUT_TO_CALL_NO_RETRY', step=i)
             ab = checked_bytes('attempt', canon(attempt))
             archive_mod.persist(dseg / archive_mod.name('attempt', i), ab)
@@ -189,8 +189,10 @@ def run_authorized(args):
                 checked_bytes('event', event_file); checked_bytes('boundary', boundary_file)
             except ValueError as cap_exc:
                 qdir = Path(args.result_file).parent / 'QUARANTINE'; qdir.mkdir(parents=True, exist_ok=True)
-                archive_mod.persist(qdir / f'event_{i:05d}.json.gz.partial', event_file if len(event_file) <= archive_mod.CAP else b'')
-                archive_mod.persist(qdir / f'boundary_{i:05d}.json.gz.partial', boundary_file if len(boundary_file) <= archive_mod.CAP else b'')
+                if len(event_file) <= archive_mod.CAP:
+                    archive_mod.persist(qdir / f'event_{i:05d}.json.gz', event_file)
+                if len(boundary_file) <= archive_mod.CAP:
+                    archive_mod.persist(qdir / f'boundary_{i:05d}.json.gz', boundary_file)
                 raise
             archive_mod.persist(dseg / archive_mod.name('event', i), event_file)
             archive_mod.persist(dseg / archive_mod.name('boundary', i), boundary_file)
@@ -199,7 +201,7 @@ def run_authorized(args):
             vb = checked_bytes('verified', canon(verified))
             unit = {'attempt': ab, 'event': event_file, 'boundary': boundary_file, 'verified': vb}
             verified_after, mfields = archive_mod.check_unit(before_w, i, unit, tracker)
-            if verified_after.checkpoint() != after.checkpoint(): refusal('verified after mismatch')
+            if verified_after.checkpoint() != after.checkpoint(): raise RuntimeError('verified after mismatch')
             archive_mod.persist(dseg / archive_mod.name('verified', i), vb)
             bytes_written += len(vb); fields += mfields; completed = i; w = after
             for kind in archive_mod.KINDS:
@@ -209,24 +211,23 @@ def run_authorized(args):
                 cb = canon(image)
                 archive_mod.persist(dseg / 'CLOSE.json', cb); bytes_written += len(cb); head = sha(cb)
                 mirror_segment(local, remote, n, archive_mod)
-                if bytes_written > STORAGE_BOUND: refusal('storage bound exceeded')
+                if bytes_written > STORAGE_BOUND: raise RuntimeError('storage bound exceeded')
         local_audit = archive_mod.audit(local, ROOT_SHA, BUDGET, head)
         remote_audit = archive_mod.audit(remote, ROOT_SHA, BUDGET, head)
-        if local_audit != remote_audit: refusal('local/remote audit mismatch')
+        if local_audit != remote_audit: raise RuntimeError('local/remote audit mismatch')
         result_obj.update(state='PASS_UH2_ORIGIN200_LONG_68488', executed=True,
                           completed=completed, attempt_count=attempt_count, fields=fields,
                           close_head=head, end_checkpoint_sha256=local_audit['end_checkpoint_sha256'],
                           local_audit=local_audit, remote_audit=remote_audit,
                           bytes_written=bytes_written, budget_exhausted=True)
-        result.write_bytes(canon(result_obj) + b'\n')
+        create_claim(result, canon(result_obj) + b'\n')
         print(json.dumps({'state': result_obj['state'], 'completed': completed}, sort_keys=True))
     except Exception as exc:
         result_obj.update(state='FAILED', executed=False, error=str(exc), error_type=type(exc).__name__,
                           completed=completed, attempt_count=attempt_count)
         # create-only failure receipt; never overwrite claim or prior evidence
         try:
-            fd = os.open(str(result), os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
-            os.write(fd, canon(result_obj) + b'\n'); os.fsync(fd); os.close(fd)
+            create_claim(result, canon(result_obj) + b'\n')
         except FileExistsError:
             pass
         raise SystemExit(2)

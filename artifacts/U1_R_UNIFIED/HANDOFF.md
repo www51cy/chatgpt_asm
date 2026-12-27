@@ -1147,3 +1147,7 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-27 A · UH2原始开局长程运行器D/用户门控与拒绝路径预检
 
 [裁决](../../decisions/A_UH2_ORIGIN200_RUNNER_REFUSAL_PREFLIGHT.md)、[运行器草案](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_origin200_long_runner.py)、[预检程序](../../science/Q-GAP13-5_UH2_CONTINUOUS/verify_uh2_origin200_long_runner.py)、[结果](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_origin200_long_runner_preflight_result.json)。继承40ff2b8e；新runner SHA10d06bae…，--preflight-only检查18冻结锁/原根/68488无ABSENT词带/caps/预算，0原生；11负控通过（缺D/user、错schema、host/D-userhash/runner绑错拒绝；双O_EXCL claim重复FileExistsError；event/attempt cap ValueError）。临时valid-shaped D+user仅validate-only通过，未进入execute/不建claim；未执行有效授权、未写真实claim/原生转移。D/user合同与唯一raw接口草案待独立D审查、实际远端/宿主/容量及用户新一次性68488授权；无原生准入/预算；S01/GAP13/U10/Φ OPEN，9b/10未过。
+
+## 2026-12-27 A · UH2长程运行器v2失败回执与只创建结果修复
+
+[裁决](../../decisions/A_UH2_RUNNER_V2_FAILURE_RECEIPT.md)、[运行器v2](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_origin200_long_runner.py)、[预检程序](../../science/Q-GAP13-5_UH2_CONTINUOUS/verify_uh2_origin200_long_runner.py)、[v2结果](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_origin200_long_runner_v2_preflight_result.json)。继承102f4be6；循环内磁盘/校验/存储/远端audit失败改RuntimeError→只创建失败回执；成功/失败结果均O_EXCL+fsync；隔离不双.partial/不空占位/不重试。v2 runner SHA93ecd16e…，双seed一致，static0 native，11负控通过；valid D+user仅validate-only不进入execute/不建claim/未调用原生。旧102f4be6旧结果保留；完整有效执行/远端容量/D与用户新一次性68488授权仍缺；S01/GAP13/U10/Φ OPEN，9b/10未过。

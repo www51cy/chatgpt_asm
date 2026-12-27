@@ -1081,3 +1081,7 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-27 A · AUD-1041—1044 接受与同步历史宽字符启动/控制中介反馈
 
 [裁决](../../decisions/A_UH2_AUD1041_1044_SYNCED_WIDECHAR_STARTUP.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/JCC1B_SET0_INHERITED_SEED_BOUNDARY_REVISION_AUDIT.md)、[v3程序](../../science/Q-GAP13-5_UH2_CONTINUOUS/jcc1b_set0_inherited_seed_candidate_v3.py)、[v3结果](../../science/Q-GAP13-5_UH2_CONTINUOUS/jcc1b_set0_inherited_seed_candidate_v3_result.json)、[启动分析](../../science/Q-GAP13-5_UH2_CONTINUOUS/jcc1b_synced_widechar_startup_analysis.py)、[完整结果](../../science/Q-GAP13-5_UH2_CONTINUOUS/jcc1b_synced_widechar_startup_analysis_result.json)。纠偏后旧轨迹不变；H=X合法输入启动及patch+明内部NEXT0→WRITE field16→ZERO0→WRITE field9三边切控正证；直接材料产值链0/3、旧phase5–9保持0/5、未产field31；下一步共同保留原旧贡献与新链、源/读者必要性、再次改变形成条件。新分析0原生；独立D待复核；无预算或授权；GAP13/U10/Φ OPEN，9b/10未过。
+
+## 2026-12-27 A · 旧功能与新反馈共同保持：组合表耦合与相位条件
+
+[裁决](../../decisions/A_UH2_JOINT_COMPOSITION_PHASE_SELECTIVE_CONSTRAINT.md)、[程序](../../science/Q-GAP13-5_UH2_CONTINUOUS/jcc1b_joint_composition_constraint_analysis.py)、[结果](../../science/Q-GAP13-5_UH2_CONTINUOUS/jcc1b_joint_composition_constraint_analysis_result.json)。固定明/9ABSENT、H=X，96单trit+92受限补偿像、10臂100阶段；field10既指令又冲突表，stage5全128子集证32共同正负提交均输出1；隔离修复后旧/新writer同值冗余、stage4新writer保持2阻断恢复。外部相位切控恢复旧周期但不是合法内生gate；全部未干预外构分析臂旧相位0/5。下一步普通内容实现相位敏感必要性或目标分工，同一候选旧贡献+新反馈；无新原生/预算，独立D待复核；GAP13/U10/Φ OPEN。

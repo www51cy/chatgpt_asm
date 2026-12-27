@@ -1109,3 +1109,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-27 A · 第二轮语义相位切换反证：新规则自写与旧必要贡献互斥
 
 [裁决](../../decisions/A_UH2_MULTIRULE_PARITY_NECESSITY_BOUNDARY.md)、[程序](../../science/Q-GAP13-5_UH2_CONTINUOUS/jcc1b_parity_target_switch_necessity_analysis.py)、[结果](../../science/Q-GAP13-5_UH2_CONTINUOUS/jcc1b_parity_target_switch_necessity_result.json)。继承48781d4e；上轮12格外构追加静态row2.f55=1(13格：12材料+child517)；全合法COMMIT/0Q/0原生/150互证/双seed一致。F=[2,0,2,0,2]保留，row0.f55终值1；stage8写1→addr44词(0,2,1,0) arg奇；stage9新表达式(0,44,WRITE,(0,2,1,0))改为self写row0.field9=2。基线11必要旧map虽全在，但候选内逐一必要仅10：阶段9旧actor0 map不再必要；单切旧/单切新均保F，同切二者F→[2,0,2,0,0]。原因二者同P0=0/R0=2同写field9=2，变成同值冗余组。拒绝该语义切换变体为主候选，保留结构反证；上轮48781d4e有限正证未改。下一步将新规则语义改变置于旧writer不参与相位/不同目标或P0/R0；同步输入后像分支仍独立开放；无预算授权/D准入；GAP13/U10/Φ OPEN，9b/10未过。
+
+
+## 2026-12-27 A · 无外构固定输入后像/自主连接形成阻塞（AUD-1057—1062接续）
+
+[裁决](../../decisions/A_UH2_AUD1057_1062_UNPATCHED_STARTUP_OBSTRUCTION.md)、[程序](../../science/Q-GAP13-5_UH2_CONTINUOUS/jcc1b_unpatched_startup_obstruction.py)、[结果](../../science/Q-GAP13-5_UH2_CONTINUOUS/jcc1b_unpatched_startup_obstruction_result.json)。接受D；主三净材料/P0重定位保留，f55及迟发W44无独立净贡献，parity替代拒绝。无外构同步ABSENT/A/明30检查点SHA全继承；3020 eligible子集、1544无支持放宽子集、30全量=4594互证，0原生/0Q/双seed一致。固定阶段0/3/4，Δ0/55/44；A控制冲突且放宽512子集无材料变，明1024子集X/H全同；满3槽无非空生命周期，CHILD0/513/513固定，不能生成row0→row2的517连接。ABSENT条件下至首TTL前固定归纳（未实跑）。下一步复核此次结果，然后仅用既有自然出生/释放/ALLOC/SEAL原件寻找自主合法连接和跨行净贡献证据；不增加静态构造、不搜token、不启动自然机器、不扩大预算。S01不变，GAP13/U10/Φ OPEN，Stage9b/10未通过。

@@ -1,0 +1,1574 @@
+{
+ "NCS1_constraint_evaluation": {
+  "NCS_1_complete_future_effective_state": true,
+  "complete_rows_more_history_period2_after_stage5": true,
+  "control_mechanism_persists_beyond_single_step": true,
+  "new_effective_identity_formed_after_control_stage4": true,
+  "new_effective_identity_formed_after_stage5": false,
+  "observed_window_satisfies_new_control_sustained_distinct_successor": false,
+  "target_control_mechanism_formed_from_history_product": true
+ },
+ "audit_ref": "AUD-1011-1014",
+ "complete_rows_history_equal_boundary_pairs": [
+  [
+   6,
+   8
+  ],
+  [
+   6,
+   10
+  ],
+  [
+   7,
+   9
+  ],
+  [
+   8,
+   10
+  ]
+ ],
+ "end_digest": "c1d9a071179df9763dda5b753c4a6fcb495c5826981c6426acbcd231de9aee3f",
+ "native_step_calls": 0,
+ "new_structural_identities_after_stage4": [
+  [
+   0,
+   0,
+   "WRITE",
+   [
+    0,
+    2,
+    0,
+    1
+   ],
+   [
+    [
+     [
+      0,
+      9
+     ],
+     2
+    ]
+   ]
+  ]
+ ],
+ "new_structural_identities_after_stage5": [],
+ "schema": "u1r-uh2-jcc1b-native10-complete-effective-state-control-v1",
+ "scope": "pure frozen-relation projection and complete-state equality on archived originals; controls included; no new native run/budget/admission; initial externally constructed; finite period2 not invalidated as old capability but not Stage9 accumulation",
+ "source_boundary_gzip_sha256": [
+  "fff0cbbebb4e21215834e157f62e832a5b72379dc982a340bea12fefa8b95681",
+  "a0ff9261d41eb8c6b0ca1a37ae972bb51915d8228a0141cb9f416521b35f58e0",
+  "a52371b23793ce3e10ea8299b97b87bfc669cb13b725b2afdd5b61e29959dd54",
+  "e87edcbde4ff6f81cc8be9cf519a535e9a98d7f7c9488af968d7b2dbfcd5c4df",
+  "fcf21eb4943da05d74bc47fdf70e86b19949ef0da4a152e4912cbd39e3c19a39",
+  "62d2f608d7c5e3ac1c05c38da0b7e9b434d9e4b66154e57a1db7b5cacaff1f70",
+  "23616446472e67a6fb76fc53fab8c4e1b1ef7c925fc8d7898785c2a59a2b7f14",
+  "179dcd07ab3e867695e9421d72f9d7daffca4463bf83c43c5fb46978aa539f62",
+  "e88758c1c40b26858d1f0d57a926f233488b81493139ddf5edbc6bed5184fd12",
+  "1d960d67091ba23670af383c674feaaae9e5335e9516cd0b4c4b12dd27a8866b",
+  "c83874dd161d4fcb70e74d0b717b83fcd5aa5d4355d4a593ad15c98994472675"
+ ],
+ "source_event_gzip_sha256": [
+  "3750a0caa2ec3b499eca6edeba4cf4d7e8153cd52069b9381d613b98b343cbe6",
+  "faa6f39e9730545a5cbf25e0c623007b8db533d6a801a5ea946b69ce30d9dfc7",
+  "c9065daf3a6e9017bf3ef25d54ce20154a2c4ae81b092dd59fdc1349491a596a",
+  "a83c4894eda0d04d2254e6d4da1140a339eaa86166779d2c72fb44c29edbafef",
+  "0e883dcd65ab6ecfdfbe67a983aee1d224d7c03d800741869e7c84f3d4c64c7f",
+  "988cf237ea222d06e2c77028a899a083f24a6350b946acf4ad782b17342b58c5",
+  "fc5cc901c1438af31956ebbc501806ea7c0ea101e8cdb306cb8858a4c99f4d0a",
+  "20739f21e87d5654ce39d2a3d7f27ecb21c7814be1d71a880ee22f4ccb175211",
+  "9d4d99230eede4fc124099586479a6b946244d8420fafc1f8f405808c0322ef2",
+  "01ad6cdc922f1839ccad1447d0b1b68876d7495da9b7381111562483b3a08b5c"
+ ],
+ "stage_effective_states": [
+  {
+   "age_releases": [],
+   "boundary_history_digest": "7c3999bf8320f91af2afe34c2c4c91dda5d5c34d086be88899169a9bc44285ef",
+   "boundary_rows_digest": "ce5972927963087f0189bfc7a9879c4d1a1e17a6de7ea48ca672795da0f92e08",
+   "committed_map_keys": [
+    [
+     1,
+     48,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      2
+     ],
+     [
+      [
+       [
+        0,
+        9
+       ],
+       0
+      ]
+     ]
+    ],
+    [
+     2,
+     48,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      2
+     ],
+     [
+      [
+       [
+        0,
+        12
+       ],
+       1
+      ]
+     ]
+    ]
+   ],
+   "control_changes": [],
+   "controlled_map_participants": [],
+   "eligible_count_pure": 2,
+   "gate": [],
+   "input_changes_count": 0,
+   "material_changes": [
+    [
+     0,
+     9,
+     2,
+     0
+    ],
+    [
+     0,
+     12,
+     0,
+     1
+    ]
+   ],
+   "new_structural_identities_first_seen_here": [
+    [
+     1,
+     48,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      2
+     ],
+     [
+      [
+       [
+        0,
+        9
+       ],
+       0
+      ]
+     ]
+    ],
+    [
+     2,
+     48,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      2
+     ],
+     [
+      [
+       [
+        0,
+        12
+       ],
+       1
+      ]
+     ]
+    ]
+   ],
+   "offered_count_pure": 3,
+   "p0_after": [
+    6,
+    0,
+    3
+   ],
+   "p0_before": [
+    6,
+    0,
+    3
+   ],
+   "stage": 0,
+   "status": "COMMIT",
+   "tick": 0,
+   "token": 1114112
+  },
+  {
+   "age_releases": [],
+   "boundary_history_digest": "ce5972927963087f0189bfc7a9879c4d1a1e17a6de7ea48ca672795da0f92e08",
+   "boundary_rows_digest": "f04201b44f87dff4d05fb653ea2397120c4a5a11bb17cacd4496619c8c63746d",
+   "committed_map_keys": [
+    [
+     0,
+     0,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      1
+     ],
+     [
+      [
+       [
+        0,
+        15
+       ],
+       2
+      ]
+     ]
+    ],
+    [
+     1,
+     48,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      2
+     ],
+     [
+      [
+       [
+        0,
+        9
+       ],
+       0
+      ]
+     ]
+    ],
+    [
+     2,
+     48,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      2
+     ],
+     [
+      [
+       [
+        0,
+        12
+       ],
+       1
+      ]
+     ]
+    ]
+   ],
+   "control_changes": [],
+   "controlled_map_participants": [],
+   "eligible_count_pure": 3,
+   "gate": [],
+   "input_changes_count": 0,
+   "material_changes": [
+    [
+     0,
+     15,
+     1,
+     2
+    ]
+   ],
+   "new_structural_identities_first_seen_here": [
+    [
+     0,
+     0,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      1
+     ],
+     [
+      [
+       [
+        0,
+        15
+       ],
+       2
+      ]
+     ]
+    ]
+   ],
+   "offered_count_pure": 4,
+   "p0_after": [
+    6,
+    0,
+    3
+   ],
+   "p0_before": [
+    6,
+    0,
+    3
+   ],
+   "stage": 1,
+   "status": "COMMIT",
+   "tick": 1,
+   "token": 1114112
+  },
+  {
+   "age_releases": [],
+   "boundary_history_digest": "f04201b44f87dff4d05fb653ea2397120c4a5a11bb17cacd4496619c8c63746d",
+   "boundary_rows_digest": "1ba1b5956435a9184f24f5fca585a88ef4608c88323baa17ad2ba628e4007d04",
+   "committed_map_keys": [
+    [
+     0,
+     0,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      1
+     ],
+     [
+      [
+       [
+        0,
+        15
+       ],
+       2
+      ]
+     ]
+    ],
+    [
+     0,
+     4,
+     "NEXT0",
+     [
+      1,
+      0,
+      2,
+      0
+     ],
+     [
+      [
+       [
+        0,
+        2
+       ],
+       7
+      ]
+     ]
+    ]
+   ],
+   "control_changes": [
+    [
+     0,
+     2,
+     6,
+     7
+    ]
+   ],
+   "controlled_map_participants": [
+    {
+     "actor": 0,
+     "address": 4,
+     "kind": "NEXT0",
+     "word": [
+      1,
+      0,
+      2,
+      0
+     ],
+     "writes": [
+      [
+       [
+        0,
+        2
+       ],
+       7
+      ]
+     ]
+    }
+   ],
+   "eligible_count_pure": 2,
+   "gate": [],
+   "input_changes_count": 0,
+   "material_changes": [],
+   "new_structural_identities_first_seen_here": [
+    [
+     0,
+     4,
+     "NEXT0",
+     [
+      1,
+      0,
+      2,
+      0
+     ],
+     [
+      [
+       [
+        0,
+        2
+       ],
+       7
+      ]
+     ]
+    ]
+   ],
+   "offered_count_pure": 4,
+   "p0_after": [
+    7,
+    0,
+    3
+   ],
+   "p0_before": [
+    6,
+    0,
+    3
+   ],
+   "stage": 2,
+   "status": "COMMIT",
+   "tick": 2,
+   "token": 1114112
+  },
+  {
+   "age_releases": [],
+   "boundary_history_digest": "1ba1b5956435a9184f24f5fca585a88ef4608c88323baa17ad2ba628e4007d04",
+   "boundary_rows_digest": "7d32de856a1891fc182407d48e7bf89bce1c4b1cdd1051727aa4d6c0d7457fb5",
+   "committed_map_keys": [
+    [
+     0,
+     0,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      1
+     ],
+     [
+      [
+       [
+        0,
+        16
+       ],
+       2
+      ]
+     ]
+    ],
+    [
+     0,
+     4,
+     "NEXT0",
+     [
+      1,
+      0,
+      2,
+      0
+     ],
+     [
+      [
+       [
+        0,
+        2
+       ],
+       8
+      ]
+     ]
+    ]
+   ],
+   "control_changes": [
+    [
+     0,
+     2,
+     7,
+     8
+    ]
+   ],
+   "controlled_map_participants": [
+    {
+     "actor": 0,
+     "address": 4,
+     "kind": "NEXT0",
+     "word": [
+      1,
+      0,
+      2,
+      0
+     ],
+     "writes": [
+      [
+       [
+        0,
+        2
+       ],
+       8
+      ]
+     ]
+    }
+   ],
+   "eligible_count_pure": 2,
+   "gate": [],
+   "input_changes_count": 0,
+   "material_changes": [
+    [
+     0,
+     16,
+     0,
+     2
+    ]
+   ],
+   "new_structural_identities_first_seen_here": [
+    [
+     0,
+     0,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      1
+     ],
+     [
+      [
+       [
+        0,
+        16
+       ],
+       2
+      ]
+     ]
+    ],
+    [
+     0,
+     4,
+     "NEXT0",
+     [
+      1,
+      0,
+      2,
+      0
+     ],
+     [
+      [
+       [
+        0,
+        2
+       ],
+       8
+      ]
+     ]
+    ]
+   ],
+   "offered_count_pure": 4,
+   "p0_after": [
+    8,
+    0,
+    3
+   ],
+   "p0_before": [
+    7,
+    0,
+    3
+   ],
+   "stage": 3,
+   "status": "COMMIT",
+   "tick": 3,
+   "token": 1114112
+  },
+  {
+   "age_releases": [],
+   "boundary_history_digest": "7d32de856a1891fc182407d48e7bf89bce1c4b1cdd1051727aa4d6c0d7457fb5",
+   "boundary_rows_digest": "1851a71a675d593b0f8b23bb1a7954ee999eda0f3b3a33229d66e24bb11ec770",
+   "committed_map_keys": [
+    [
+     0,
+     0,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      1
+     ],
+     [
+      [
+       [
+        0,
+        17
+       ],
+       2
+      ]
+     ]
+    ],
+    [
+     0,
+     4,
+     "ZERO0",
+     [
+      1,
+      0,
+      2,
+      2
+     ],
+     [
+      [
+       [
+        0,
+        2
+       ],
+       0
+      ]
+     ]
+    ]
+   ],
+   "control_changes": [
+    [
+     0,
+     2,
+     8,
+     0
+    ]
+   ],
+   "controlled_map_participants": [
+    {
+     "actor": 0,
+     "address": 4,
+     "kind": "ZERO0",
+     "word": [
+      1,
+      0,
+      2,
+      2
+     ],
+     "writes": [
+      [
+       [
+        0,
+        2
+       ],
+       0
+      ]
+     ]
+    }
+   ],
+   "eligible_count_pure": 2,
+   "gate": [],
+   "input_changes_count": 0,
+   "material_changes": [],
+   "new_structural_identities_first_seen_here": [
+    [
+     0,
+     0,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      1
+     ],
+     [
+      [
+       [
+        0,
+        17
+       ],
+       2
+      ]
+     ]
+    ],
+    [
+     0,
+     4,
+     "ZERO0",
+     [
+      1,
+      0,
+      2,
+      2
+     ],
+     [
+      [
+       [
+        0,
+        2
+       ],
+       0
+      ]
+     ]
+    ]
+   ],
+   "offered_count_pure": 4,
+   "p0_after": [
+    0,
+    0,
+    3
+   ],
+   "p0_before": [
+    8,
+    0,
+    3
+   ],
+   "stage": 4,
+   "status": "COMMIT",
+   "tick": 4,
+   "token": 1114112
+  },
+  {
+   "age_releases": [],
+   "boundary_history_digest": "1851a71a675d593b0f8b23bb1a7954ee999eda0f3b3a33229d66e24bb11ec770",
+   "boundary_rows_digest": "79e6164d0912d5407e2bcdee02a2d46590f7165815328b9c779a927b2fc07810",
+   "committed_map_keys": [
+    [
+     0,
+     0,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      1
+     ],
+     [
+      [
+       [
+        0,
+        9
+       ],
+       2
+      ]
+     ]
+    ],
+    [
+     0,
+     4,
+     "ZERO0",
+     [
+      1,
+      0,
+      2,
+      2
+     ],
+     [
+      [
+       [
+        0,
+        2
+       ],
+       0
+      ]
+     ]
+    ]
+   ],
+   "control_changes": [],
+   "controlled_map_participants": [
+    {
+     "actor": 0,
+     "address": 4,
+     "kind": "ZERO0",
+     "word": [
+      1,
+      0,
+      2,
+      2
+     ],
+     "writes": [
+      [
+       [
+        0,
+        2
+       ],
+       0
+      ]
+     ]
+    }
+   ],
+   "eligible_count_pure": 2,
+   "gate": [],
+   "input_changes_count": 0,
+   "material_changes": [
+    [
+     0,
+     9,
+     0,
+     2
+    ]
+   ],
+   "new_structural_identities_first_seen_here": [
+    [
+     0,
+     0,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      1
+     ],
+     [
+      [
+       [
+        0,
+        9
+       ],
+       2
+      ]
+     ]
+    ]
+   ],
+   "offered_count_pure": 4,
+   "p0_after": [
+    0,
+    0,
+    3
+   ],
+   "p0_before": [
+    0,
+    0,
+    3
+   ],
+   "stage": 5,
+   "status": "COMMIT",
+   "tick": 5,
+   "token": 1114112
+  },
+  {
+   "age_releases": [],
+   "boundary_history_digest": "79e6164d0912d5407e2bcdee02a2d46590f7165815328b9c779a927b2fc07810",
+   "boundary_rows_digest": "1851a71a675d593b0f8b23bb1a7954ee999eda0f3b3a33229d66e24bb11ec770",
+   "committed_map_keys": [
+    [
+     1,
+     48,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      2
+     ],
+     [
+      [
+       [
+        0,
+        9
+       ],
+       0
+      ]
+     ]
+    ],
+    [
+     2,
+     48,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      2
+     ],
+     [
+      [
+       [
+        0,
+        12
+       ],
+       1
+      ]
+     ]
+    ]
+   ],
+   "control_changes": [],
+   "controlled_map_participants": [],
+   "eligible_count_pure": 2,
+   "gate": [],
+   "input_changes_count": 0,
+   "material_changes": [
+    [
+     0,
+     9,
+     2,
+     0
+    ]
+   ],
+   "new_structural_identities_first_seen_here": [],
+   "offered_count_pure": 3,
+   "p0_after": [
+    0,
+    0,
+    3
+   ],
+   "p0_before": [
+    0,
+    0,
+    3
+   ],
+   "stage": 6,
+   "status": "COMMIT",
+   "tick": 6,
+   "token": 1114112
+  },
+  {
+   "age_releases": [],
+   "boundary_history_digest": "1851a71a675d593b0f8b23bb1a7954ee999eda0f3b3a33229d66e24bb11ec770",
+   "boundary_rows_digest": "79e6164d0912d5407e2bcdee02a2d46590f7165815328b9c779a927b2fc07810",
+   "committed_map_keys": [
+    [
+     0,
+     0,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      1
+     ],
+     [
+      [
+       [
+        0,
+        9
+       ],
+       2
+      ]
+     ]
+    ],
+    [
+     1,
+     48,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      2
+     ],
+     [
+      [
+       [
+        0,
+        9
+       ],
+       0
+      ]
+     ]
+    ],
+    [
+     2,
+     48,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      2
+     ],
+     [
+      [
+       [
+        0,
+        12
+       ],
+       1
+      ]
+     ]
+    ]
+   ],
+   "control_changes": [],
+   "controlled_map_participants": [],
+   "eligible_count_pure": 3,
+   "gate": [],
+   "input_changes_count": 0,
+   "material_changes": [
+    [
+     0,
+     9,
+     0,
+     2
+    ]
+   ],
+   "new_structural_identities_first_seen_here": [],
+   "offered_count_pure": 4,
+   "p0_after": [
+    0,
+    0,
+    3
+   ],
+   "p0_before": [
+    0,
+    0,
+    3
+   ],
+   "stage": 7,
+   "status": "COMMIT",
+   "tick": 7,
+   "token": 1114112
+  },
+  {
+   "age_releases": [],
+   "boundary_history_digest": "79e6164d0912d5407e2bcdee02a2d46590f7165815328b9c779a927b2fc07810",
+   "boundary_rows_digest": "1851a71a675d593b0f8b23bb1a7954ee999eda0f3b3a33229d66e24bb11ec770",
+   "committed_map_keys": [
+    [
+     1,
+     48,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      2
+     ],
+     [
+      [
+       [
+        0,
+        9
+       ],
+       0
+      ]
+     ]
+    ],
+    [
+     2,
+     48,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      2
+     ],
+     [
+      [
+       [
+        0,
+        12
+       ],
+       1
+      ]
+     ]
+    ]
+   ],
+   "control_changes": [],
+   "controlled_map_participants": [],
+   "eligible_count_pure": 2,
+   "gate": [],
+   "input_changes_count": 0,
+   "material_changes": [
+    [
+     0,
+     9,
+     2,
+     0
+    ]
+   ],
+   "new_structural_identities_first_seen_here": [],
+   "offered_count_pure": 3,
+   "p0_after": [
+    0,
+    0,
+    3
+   ],
+   "p0_before": [
+    0,
+    0,
+    3
+   ],
+   "stage": 8,
+   "status": "COMMIT",
+   "tick": 8,
+   "token": 1114112
+  },
+  {
+   "age_releases": [],
+   "boundary_history_digest": "1851a71a675d593b0f8b23bb1a7954ee999eda0f3b3a33229d66e24bb11ec770",
+   "boundary_rows_digest": "79e6164d0912d5407e2bcdee02a2d46590f7165815328b9c779a927b2fc07810",
+   "committed_map_keys": [
+    [
+     0,
+     0,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      1
+     ],
+     [
+      [
+       [
+        0,
+        9
+       ],
+       2
+      ]
+     ]
+    ],
+    [
+     1,
+     48,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      2
+     ],
+     [
+      [
+       [
+        0,
+        9
+       ],
+       0
+      ]
+     ]
+    ],
+    [
+     2,
+     48,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      2
+     ],
+     [
+      [
+       [
+        0,
+        12
+       ],
+       1
+      ]
+     ]
+    ]
+   ],
+   "control_changes": [],
+   "controlled_map_participants": [],
+   "eligible_count_pure": 3,
+   "gate": [],
+   "input_changes_count": 0,
+   "material_changes": [
+    [
+     0,
+     9,
+     0,
+     2
+    ]
+   ],
+   "new_structural_identities_first_seen_here": [],
+   "offered_count_pure": 4,
+   "p0_after": [
+    0,
+    0,
+    3
+   ],
+   "p0_before": [
+    0,
+    0,
+    3
+   ],
+   "stage": 9,
+   "status": "COMMIT",
+   "tick": 9,
+   "token": 1114112
+  }
+ ],
+ "start_digest": "397143baa2b3cf51476d8dbbdc7b98353e5f3cca37caa197a8040c0f8c15cad3",
+ "status": "ZERO_NATIVE_TRANSITION_ANALYSIS_ARCHIVED_ORIGINALS",
+ "structural_identity_count": 9,
+ "structural_identity_repertoire": {
+  "(0, 0, 'WRITE', (0, 2, 0, 1), (((0, 15), 2),))": {
+   "full_read_variants_count": 2,
+   "key": [
+    0,
+    0,
+    "WRITE",
+    [
+     0,
+     2,
+     0,
+     1
+    ],
+    [
+     [
+      [
+       0,
+       15
+      ],
+      2
+     ]
+    ]
+   ],
+   "stages": [
+    1,
+    2
+   ]
+  },
+  "(0, 0, 'WRITE', (0, 2, 0, 1), (((0, 16), 2),))": {
+   "full_read_variants_count": 1,
+   "key": [
+    0,
+    0,
+    "WRITE",
+    [
+     0,
+     2,
+     0,
+     1
+    ],
+    [
+     [
+      [
+       0,
+       16
+      ],
+      2
+     ]
+    ]
+   ],
+   "stages": [
+    3
+   ]
+  },
+  "(0, 0, 'WRITE', (0, 2, 0, 1), (((0, 17), 2),))": {
+   "full_read_variants_count": 1,
+   "key": [
+    0,
+    0,
+    "WRITE",
+    [
+     0,
+     2,
+     0,
+     1
+    ],
+    [
+     [
+      [
+       0,
+       17
+      ],
+      2
+     ]
+    ]
+   ],
+   "stages": [
+    4
+   ]
+  },
+  "(0, 0, 'WRITE', (0, 2, 0, 1), (((0, 9), 2),))": {
+   "full_read_variants_count": 1,
+   "key": [
+    0,
+    0,
+    "WRITE",
+    [
+     0,
+     2,
+     0,
+     1
+    ],
+    [
+     [
+      [
+       0,
+       9
+      ],
+      2
+     ]
+    ]
+   ],
+   "stages": [
+    5,
+    7,
+    9
+   ]
+  },
+  "(0, 4, 'NEXT0', (1, 0, 2, 0), (((0, 2), 7),))": {
+   "full_read_variants_count": 1,
+   "key": [
+    0,
+    4,
+    "NEXT0",
+    [
+     1,
+     0,
+     2,
+     0
+    ],
+    [
+     [
+      [
+       0,
+       2
+      ],
+      7
+     ]
+    ]
+   ],
+   "stages": [
+    2
+   ]
+  },
+  "(0, 4, 'NEXT0', (1, 0, 2, 0), (((0, 2), 8),))": {
+   "full_read_variants_count": 1,
+   "key": [
+    0,
+    4,
+    "NEXT0",
+    [
+     1,
+     0,
+     2,
+     0
+    ],
+    [
+     [
+      [
+       0,
+       2
+      ],
+      8
+     ]
+    ]
+   ],
+   "stages": [
+    3
+   ]
+  },
+  "(0, 4, 'ZERO0', (1, 0, 2, 2), (((0, 2), 0),))": {
+   "full_read_variants_count": 2,
+   "key": [
+    0,
+    4,
+    "ZERO0",
+    [
+     1,
+     0,
+     2,
+     2
+    ],
+    [
+     [
+      [
+       0,
+       2
+      ],
+      0
+     ]
+    ]
+   ],
+   "stages": [
+    4,
+    5
+   ]
+  },
+  "(1, 48, 'WRITE', (0, 2, 0, 2), (((0, 9), 0),))": {
+   "full_read_variants_count": 2,
+   "key": [
+    1,
+    48,
+    "WRITE",
+    [
+     0,
+     2,
+     0,
+     2
+    ],
+    [
+     [
+      [
+       0,
+       9
+      ],
+      0
+     ]
+    ]
+   ],
+   "stages": [
+    0,
+    1,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "(2, 48, 'WRITE', (0, 2, 0, 2), (((0, 12), 1),))": {
+   "full_read_variants_count": 2,
+   "key": [
+    2,
+    48,
+    "WRITE",
+    [
+     0,
+     2,
+     0,
+     2
+    ],
+    [
+     [
+      [
+       0,
+       12
+      ],
+      1
+     ]
+    ]
+   ],
+   "stages": [
+    0,
+    1,
+    6,
+    7,
+    8,
+    9
+   ]
+  }
+ },
+ "summary": {
+  "control_path_p0_sequence_boundaries": [
+   [
+    0,
+    [
+     6,
+     0,
+     3
+    ]
+   ],
+   [
+    1,
+    [
+     6,
+     0,
+     3
+    ]
+   ],
+   [
+    2,
+    [
+     6,
+     0,
+     3
+    ]
+   ],
+   [
+    3,
+    [
+     7,
+     0,
+     3
+    ]
+   ],
+   [
+    4,
+    [
+     8,
+     0,
+     3
+    ]
+   ],
+   [
+    5,
+    [
+     0,
+     0,
+     3
+    ]
+   ],
+   [
+    6,
+    [
+     0,
+     0,
+     3
+    ]
+   ],
+   [
+    7,
+    [
+     0,
+     0,
+     3
+    ]
+   ],
+   [
+    8,
+    [
+     0,
+     0,
+     3
+    ]
+   ],
+   [
+    9,
+    [
+     0,
+     0,
+     3
+    ]
+   ],
+   [
+    10,
+    [
+     0,
+     0,
+     3
+    ]
+   ]
+  ],
+  "negative_reason": "control mechanism ZERO0 participates only at stages 4/5 and after stage5 no new structural relation identity appears; stage5 new WRITE9=2 repeats with old WRITE producers in a complete rows+history period-2 regime (boundary pairs (6,8),(7,9),(8,10)); thus no sustained distinct successor mechanism in this archived window",
+  "new_identity_count_after_stage5": 0,
+  "observed_new_control_sustained_distinct_successor": false,
+  "rows_hist_period2_pairs_boundary": [
+   [
+    6,
+    8
+   ],
+   [
+    7,
+    9
+   ],
+   [
+    8,
+    10
+   ]
+  ],
+  "structural_identity_count": 9,
+  "successor_identity_formed_at_stage5_count": 1,
+  "zero0_identity_count": 1
+ },
+ "zero0_control_identities": [
+  [
+   0,
+   4,
+   "ZERO0",
+   [
+    1,
+    0,
+    2,
+    2
+   ],
+   [
+    [
+     [
+      0,
+      2
+     ],
+     0
+    ]
+   ]
+  ]
+ ]
+}

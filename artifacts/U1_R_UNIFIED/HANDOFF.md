@@ -1045,3 +1045,7 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-26 A · AUD-1007—1010 接受与实际原生10拍产物来源分析
 
 [裁决](../../decisions/A_UH2_AUD1007_1010_NATIVE10_PRODUCT_PROVENANCE.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/JCC1B_WIDECHAR_JOINT_NECESSITY_INDEPENDENT_AUDIT.md)、[来源程序](../../science/Q-GAP13-5_UH2_CONTINUOUS/jcc1b_native10_product_provenance_analysis.py)、[结果](../../science/Q-GAP13-5_UH2_CONTINUOUS/jcc1b_native10_product_provenance_result.json)。接受1007-1010；4096 OR冗余非协同；实际原生10拍9产物全关系内生，无外部输入；12严格GET/L候选，10来源值因果改提案/目标、2仅目标旧值门控；新非周期机制/递归未证，非新原生；无新转移/预算/授权；GAP13/U10/Φ OPEN，9b/10未通过。
+
+## 2026-12-26 A · AUD-1011—1014 接受与完整有效状态/控制后继分析
+
+[裁决](../../decisions/A_UH2_AUD1011_1014_CONTROL_COMPLETE_EFFECTIVE_STATE.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/JCC1B_NATIVE10_PRODUCT_PROVENANCE_INDEPENDENT_AUDIT.md)、[控制分析](../../science/Q-GAP13-5_UH2_CONTINUOUS/jcc1b_native10_complete_effective_state_control_analysis.py)、[结果](../../science/Q-GAP13-5_UH2_CONTINUOUS/jcc1b_native10_complete_effective_state_control_result.json)。接受1011-1014；双来源AND 9组/源切4组/材料-控制-材料路径；完整有效状态9身份，ZERO0仅t4/t5，t5后无新身份、rows+H period2(6,8)(7,9)(8,10)，未持续新后继；NCS-1约束；无新原生/预算/授权；GAP13/U10/Φ OPEN，9b/10未通过。

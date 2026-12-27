@@ -1,0 +1,4015 @@
+{
+ "A_fields": 150,
+ "actual_EOF_tick": 10,
+ "actual_window_tick_guard_calls": 0,
+ "audit": "AUD-1027--1030",
+ "audited_commit": "1925cb4b3103f7bb66288adb87fed691fed1f463",
+ "checkpoint_restores": 11,
+ "decision": "LIMITED_ACCEPTANCE_RSO1_CONDITIONAL_INVARIANCE_NO_NATIVE_ADMISSION",
+ "derive_tick_use_count": 2,
+ "first_age_threshold_if_hypothetical_same_rows": 40000,
+ "frontier_residuals": [
+  "RSO1 any_subset and frontier booleans hardcoded; finite content true by D proof, not general gate",
+  "start_end_digests stores endpoint dictionaries, not digest or complete checkpoint identity",
+  "source prior realized write is descriptive, not necessarily current supporting delta/causal necessity outside this archive"
+ ],
+ "hash_matches": 42,
+ "helper_counts": {
+  "age_one": 6,
+  "derive": 690,
+  "gate_one": 6,
+  "input_one": 6
+ },
+ "history_mask_overapprox_count": 24,
+ "native_entry_calls": 0,
+ "offer_counts": [
+  3,
+  4,
+  4,
+  4,
+  4,
+  4,
+  3,
+  4,
+  3,
+  4
+ ],
+ "offer_expression_count": 6,
+ "offer_proposal_count": 10,
+ "phase_records": [
+  {
+   "actual_activation_mask": 6,
+   "all_offer_count": 3,
+   "all_subset_count": 8,
+   "all_subsets_closed": true,
+   "all_windows_checked": 69,
+   "effective_read_coordinate_masks": [
+    [
+     [
+      0,
+      0
+     ],
+     7
+    ],
+    [
+     [
+      0,
+      1
+     ],
+     7
+    ],
+    [
+     [
+      0,
+      2
+     ],
+     1
+    ],
+    [
+     [
+      0,
+      9
+     ],
+     6
+    ],
+    [
+     [
+      0,
+      10
+     ],
+     6
+    ],
+    [
+     [
+      0,
+      11
+     ],
+     6
+    ],
+    [
+     [
+      0,
+      12
+     ],
+     6
+    ],
+    [
+     [
+      0,
+      13
+     ],
+     1
+    ],
+    [
+     [
+      0,
+      14
+     ],
+     1
+    ],
+    [
+     [
+      0,
+      15
+     ],
+     1
+    ],
+    [
+     [
+      0,
+      16
+     ],
+     1
+    ],
+    [
+     [
+      1,
+      0
+     ],
+     2
+    ],
+    [
+     [
+      1,
+      1
+     ],
+     2
+    ],
+    [
+     [
+      1,
+      2
+     ],
+     2
+    ],
+    [
+     [
+      1,
+      4
+     ],
+     2
+    ],
+    [
+     [
+      1,
+      7
+     ],
+     2
+    ],
+    [
+     [
+      1,
+      57
+     ],
+     2
+    ],
+    [
+     [
+      1,
+      58
+     ],
+     2
+    ],
+    [
+     [
+      1,
+      59
+     ],
+     2
+    ],
+    [
+     [
+      1,
+      60
+     ],
+     2
+    ],
+    [
+     [
+      2,
+      0
+     ],
+     4
+    ],
+    [
+     [
+      2,
+      1
+     ],
+     4
+    ],
+    [
+     [
+      2,
+      2
+     ],
+     4
+    ],
+    [
+     [
+      2,
+      4
+     ],
+     4
+    ],
+    [
+     [
+      2,
+      7
+     ],
+     4
+    ],
+    [
+     [
+      2,
+      57
+     ],
+     4
+    ],
+    [
+     [
+      2,
+      58
+     ],
+     4
+    ],
+    [
+     [
+      2,
+      59
+     ],
+     4
+    ],
+    [
+     [
+      2,
+      60
+     ],
+     4
+    ]
+   ],
+   "effective_read_union_count": 29,
+   "field9": 2,
+   "full_subsets": [
+    {
+     "abstract_history_mask_possible": true,
+     "changes": [],
+     "cost": 40704,
+     "mask": 0,
+     "out_field9": 2,
+     "out_rows_sha256": "28dc10383fdf9f18c912c86b1570bc3f86c28fac8c8d8efc6fccf09ae58c3f45",
+     "selected": []
+    },
+    {
+     "abstract_history_mask_possible": true,
+     "changes": [],
+     "cost": 40704,
+     "mask": 1,
+     "out_field9": 2,
+     "out_rows_sha256": "28dc10383fdf9f18c912c86b1570bc3f86c28fac8c8d8efc6fccf09ae58c3f45",
+     "selected": [
+      [
+       0,
+       4,
+       "ZERO0",
+       [
+        1,
+        0,
+        2,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          2
+         ],
+         0
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "abstract_history_mask_possible": true,
+     "changes": [
+      [
+       0,
+       9,
+       2,
+       0
+      ]
+     ],
+     "cost": 40704,
+     "mask": 2,
+     "out_field9": 0,
+     "out_rows_sha256": "3119865198b746c550dc83076a7842ba5483b7bf3e0f35a777961a2d1d5d6940",
+     "selected": [
+      [
+       1,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         0
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "abstract_history_mask_possible": true,
+     "changes": [
+      [
+       0,
+       9,
+       2,
+       0
+      ]
+     ],
+     "cost": 40704,
+     "mask": 3,
+     "out_field9": 0,
+     "out_rows_sha256": "3119865198b746c550dc83076a7842ba5483b7bf3e0f35a777961a2d1d5d6940",
+     "selected": [
+      [
+       0,
+       4,
+       "ZERO0",
+       [
+        1,
+        0,
+        2,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          2
+         ],
+         0
+        ]
+       ]
+      ],
+      [
+       1,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         0
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "abstract_history_mask_possible": true,
+     "changes": [],
+     "cost": 40704,
+     "mask": 4,
+     "out_field9": 2,
+     "out_rows_sha256": "28dc10383fdf9f18c912c86b1570bc3f86c28fac8c8d8efc6fccf09ae58c3f45",
+     "selected": [
+      [
+       2,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          12
+         ],
+         1
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "abstract_history_mask_possible": true,
+     "changes": [],
+     "cost": 40704,
+     "mask": 5,
+     "out_field9": 2,
+     "out_rows_sha256": "28dc10383fdf9f18c912c86b1570bc3f86c28fac8c8d8efc6fccf09ae58c3f45",
+     "selected": [
+      [
+       0,
+       4,
+       "ZERO0",
+       [
+        1,
+        0,
+        2,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          2
+         ],
+         0
+        ]
+       ]
+      ],
+      [
+       2,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          12
+         ],
+         1
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "abstract_history_mask_possible": true,
+     "changes": [
+      [
+       0,
+       9,
+       2,
+       0
+      ]
+     ],
+     "cost": 40704,
+     "mask": 6,
+     "out_field9": 0,
+     "out_rows_sha256": "3119865198b746c550dc83076a7842ba5483b7bf3e0f35a777961a2d1d5d6940",
+     "selected": [
+      [
+       1,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         0
+        ]
+       ]
+      ],
+      [
+       2,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          12
+         ],
+         1
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "abstract_history_mask_possible": true,
+     "changes": [
+      [
+       0,
+       9,
+       2,
+       0
+      ]
+     ],
+     "cost": 40704,
+     "mask": 7,
+     "out_field9": 0,
+     "out_rows_sha256": "3119865198b746c550dc83076a7842ba5483b7bf3e0f35a777961a2d1d5d6940",
+     "selected": [
+      [
+       0,
+       4,
+       "ZERO0",
+       [
+        1,
+        0,
+        2,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          2
+         ],
+         0
+        ]
+       ]
+      ],
+      [
+       1,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         0
+        ]
+       ]
+      ],
+      [
+       2,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          12
+         ],
+         1
+        ]
+       ]
+      ]
+     ]
+    }
+   ],
+   "history_mask_count": 8,
+   "max_cost": 40704,
+   "min_cost": 40704,
+   "offer_ids": [
+    [
+     0,
+     4,
+     "ZERO0",
+     [
+      1,
+      0,
+      2,
+      2
+     ],
+     [
+      [
+       [
+        0,
+        2
+       ],
+       0
+      ]
+     ]
+    ],
+    [
+     1,
+     48,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      2
+     ],
+     [
+      [
+       [
+        0,
+        9
+       ],
+       0
+      ]
+     ]
+    ],
+    [
+     2,
+     48,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      2
+     ],
+     [
+      [
+       [
+        0,
+        12
+       ],
+       1
+      ]
+     ]
+    ]
+   ],
+   "phase_stage": 6,
+   "possible_history_activation_masks": [
+    {
+     "mask": 0,
+     "one_minimal_unconstrained_delta_witness": []
+    },
+    {
+     "mask": 1,
+     "one_minimal_unconstrained_delta_witness": [
+      [
+       0,
+       2
+      ]
+     ]
+    },
+    {
+     "mask": 2,
+     "one_minimal_unconstrained_delta_witness": [
+      [
+       1,
+       0
+      ]
+     ]
+    },
+    {
+     "mask": 3,
+     "one_minimal_unconstrained_delta_witness": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    },
+    {
+     "mask": 4,
+     "one_minimal_unconstrained_delta_witness": [
+      [
+       2,
+       0
+      ]
+     ]
+    },
+    {
+     "mask": 5,
+     "one_minimal_unconstrained_delta_witness": [
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       0
+      ]
+     ]
+    },
+    {
+     "mask": 6,
+     "one_minimal_unconstrained_delta_witness": [
+      [
+       0,
+       9
+      ]
+     ]
+    },
+    {
+     "mask": 7,
+     "one_minimal_unconstrained_delta_witness": [
+      [
+       0,
+       0
+      ]
+     ]
+    }
+   ],
+   "rows_sha256": "28dc10383fdf9f18c912c86b1570bc3f86c28fac8c8d8efc6fccf09ae58c3f45"
+  },
+  {
+   "actual_activation_mask": 13,
+   "all_offer_count": 4,
+   "all_subset_count": 16,
+   "all_subsets_closed": true,
+   "all_windows_checked": 69,
+   "effective_read_coordinate_masks": [
+    [
+     [
+      0,
+      0
+     ],
+     15
+    ],
+    [
+     [
+      0,
+      1
+     ],
+     15
+    ],
+    [
+     [
+      0,
+      2
+     ],
+     3
+    ],
+    [
+     [
+      0,
+      4
+     ],
+     1
+    ],
+    [
+     [
+      0,
+      9
+     ],
+     13
+    ],
+    [
+     [
+      0,
+      10
+     ],
+     13
+    ],
+    [
+     [
+      0,
+      11
+     ],
+     13
+    ],
+    [
+     [
+      0,
+      12
+     ],
+     13
+    ],
+    [
+     [
+      0,
+      13
+     ],
+     2
+    ],
+    [
+     [
+      0,
+      14
+     ],
+     2
+    ],
+    [
+     [
+      0,
+      15
+     ],
+     2
+    ],
+    [
+     [
+      0,
+      16
+     ],
+     2
+    ],
+    [
+     [
+      1,
+      0
+     ],
+     4
+    ],
+    [
+     [
+      1,
+      1
+     ],
+     4
+    ],
+    [
+     [
+      1,
+      2
+     ],
+     4
+    ],
+    [
+     [
+      1,
+      4
+     ],
+     4
+    ],
+    [
+     [
+      1,
+      7
+     ],
+     4
+    ],
+    [
+     [
+      1,
+      57
+     ],
+     4
+    ],
+    [
+     [
+      1,
+      58
+     ],
+     4
+    ],
+    [
+     [
+      1,
+      59
+     ],
+     4
+    ],
+    [
+     [
+      1,
+      60
+     ],
+     4
+    ],
+    [
+     [
+      2,
+      0
+     ],
+     8
+    ],
+    [
+     [
+      2,
+      1
+     ],
+     8
+    ],
+    [
+     [
+      2,
+      2
+     ],
+     8
+    ],
+    [
+     [
+      2,
+      4
+     ],
+     8
+    ],
+    [
+     [
+      2,
+      7
+     ],
+     8
+    ],
+    [
+     [
+      2,
+      57
+     ],
+     8
+    ],
+    [
+     [
+      2,
+      58
+     ],
+     8
+    ],
+    [
+     [
+      2,
+      59
+     ],
+     8
+    ],
+    [
+     [
+      2,
+      60
+     ],
+     8
+    ]
+   ],
+   "effective_read_union_count": 30,
+   "field9": 0,
+   "full_subsets": [
+    {
+     "abstract_history_mask_possible": true,
+     "changes": [],
+     "cost": 40713,
+     "mask": 0,
+     "out_field9": 0,
+     "out_rows_sha256": "3119865198b746c550dc83076a7842ba5483b7bf3e0f35a777961a2d1d5d6940",
+     "selected": []
+    },
+    {
+     "abstract_history_mask_possible": true,
+     "changes": [
+      [
+       0,
+       9,
+       0,
+       2
+      ]
+     ],
+     "cost": 40713,
+     "mask": 1,
+     "out_field9": 2,
+     "out_rows_sha256": "28dc10383fdf9f18c912c86b1570bc3f86c28fac8c8d8efc6fccf09ae58c3f45",
+     "selected": [
+      [
+       0,
+       0,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        1
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         2
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "abstract_history_mask_possible": true,
+     "changes": [],
+     "cost": 40713,
+     "mask": 2,
+     "out_field9": 0,
+     "out_rows_sha256": "3119865198b746c550dc83076a7842ba5483b7bf3e0f35a777961a2d1d5d6940",
+     "selected": [
+      [
+       0,
+       4,
+       "ZERO0",
+       [
+        1,
+        0,
+        2,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          2
+         ],
+         0
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "abstract_history_mask_possible": true,
+     "changes": [
+      [
+       0,
+       9,
+       0,
+       2
+      ]
+     ],
+     "cost": 40713,
+     "mask": 3,
+     "out_field9": 2,
+     "out_rows_sha256": "28dc10383fdf9f18c912c86b1570bc3f86c28fac8c8d8efc6fccf09ae58c3f45",
+     "selected": [
+      [
+       0,
+       0,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        1
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         2
+        ]
+       ]
+      ],
+      [
+       0,
+       4,
+       "ZERO0",
+       [
+        1,
+        0,
+        2,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          2
+         ],
+         0
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "abstract_history_mask_possible": true,
+     "changes": [],
+     "cost": 40713,
+     "mask": 4,
+     "out_field9": 0,
+     "out_rows_sha256": "3119865198b746c550dc83076a7842ba5483b7bf3e0f35a777961a2d1d5d6940",
+     "selected": [
+      [
+       1,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         0
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "abstract_history_mask_possible": true,
+     "changes": [
+      [
+       0,
+       9,
+       0,
+       2
+      ]
+     ],
+     "cost": 40721,
+     "mask": 5,
+     "out_field9": 2,
+     "out_rows_sha256": "28dc10383fdf9f18c912c86b1570bc3f86c28fac8c8d8efc6fccf09ae58c3f45",
+     "selected": [
+      [
+       0,
+       0,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        1
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         2
+        ]
+       ]
+      ],
+      [
+       1,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         0
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "abstract_history_mask_possible": true,
+     "changes": [],
+     "cost": 40713,
+     "mask": 6,
+     "out_field9": 0,
+     "out_rows_sha256": "3119865198b746c550dc83076a7842ba5483b7bf3e0f35a777961a2d1d5d6940",
+     "selected": [
+      [
+       0,
+       4,
+       "ZERO0",
+       [
+        1,
+        0,
+        2,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          2
+         ],
+         0
+        ]
+       ]
+      ],
+      [
+       1,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         0
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "abstract_history_mask_possible": true,
+     "changes": [
+      [
+       0,
+       9,
+       0,
+       2
+      ]
+     ],
+     "cost": 40721,
+     "mask": 7,
+     "out_field9": 2,
+     "out_rows_sha256": "28dc10383fdf9f18c912c86b1570bc3f86c28fac8c8d8efc6fccf09ae58c3f45",
+     "selected": [
+      [
+       0,
+       0,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        1
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         2
+        ]
+       ]
+      ],
+      [
+       0,
+       4,
+       "ZERO0",
+       [
+        1,
+        0,
+        2,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          2
+         ],
+         0
+        ]
+       ]
+      ],
+      [
+       1,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         0
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "abstract_history_mask_possible": true,
+     "changes": [],
+     "cost": 40713,
+     "mask": 8,
+     "out_field9": 0,
+     "out_rows_sha256": "3119865198b746c550dc83076a7842ba5483b7bf3e0f35a777961a2d1d5d6940",
+     "selected": [
+      [
+       2,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          12
+         ],
+         1
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "abstract_history_mask_possible": true,
+     "changes": [
+      [
+       0,
+       9,
+       0,
+       2
+      ]
+     ],
+     "cost": 40713,
+     "mask": 9,
+     "out_field9": 2,
+     "out_rows_sha256": "28dc10383fdf9f18c912c86b1570bc3f86c28fac8c8d8efc6fccf09ae58c3f45",
+     "selected": [
+      [
+       0,
+       0,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        1
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         2
+        ]
+       ]
+      ],
+      [
+       2,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          12
+         ],
+         1
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "abstract_history_mask_possible": true,
+     "changes": [],
+     "cost": 40713,
+     "mask": 10,
+     "out_field9": 0,
+     "out_rows_sha256": "3119865198b746c550dc83076a7842ba5483b7bf3e0f35a777961a2d1d5d6940",
+     "selected": [
+      [
+       0,
+       4,
+       "ZERO0",
+       [
+        1,
+        0,
+        2,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          2
+         ],
+         0
+        ]
+       ]
+      ],
+      [
+       2,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          12
+         ],
+         1
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "abstract_history_mask_possible": true,
+     "changes": [
+      [
+       0,
+       9,
+       0,
+       2
+      ]
+     ],
+     "cost": 40713,
+     "mask": 11,
+     "out_field9": 2,
+     "out_rows_sha256": "28dc10383fdf9f18c912c86b1570bc3f86c28fac8c8d8efc6fccf09ae58c3f45",
+     "selected": [
+      [
+       0,
+       0,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        1
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         2
+        ]
+       ]
+      ],
+      [
+       0,
+       4,
+       "ZERO0",
+       [
+        1,
+        0,
+        2,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          2
+         ],
+         0
+        ]
+       ]
+      ],
+      [
+       2,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          12
+         ],
+         1
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "abstract_history_mask_possible": true,
+     "changes": [],
+     "cost": 40713,
+     "mask": 12,
+     "out_field9": 0,
+     "out_rows_sha256": "3119865198b746c550dc83076a7842ba5483b7bf3e0f35a777961a2d1d5d6940",
+     "selected": [
+      [
+       1,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         0
+        ]
+       ]
+      ],
+      [
+       2,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          12
+         ],
+         1
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "abstract_history_mask_possible": true,
+     "changes": [
+      [
+       0,
+       9,
+       0,
+       2
+      ]
+     ],
+     "cost": 40721,
+     "mask": 13,
+     "out_field9": 2,
+     "out_rows_sha256": "28dc10383fdf9f18c912c86b1570bc3f86c28fac8c8d8efc6fccf09ae58c3f45",
+     "selected": [
+      [
+       0,
+       0,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        1
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         2
+        ]
+       ]
+      ],
+      [
+       1,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         0
+        ]
+       ]
+      ],
+      [
+       2,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          12
+         ],
+         1
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "abstract_history_mask_possible": true,
+     "changes": [],
+     "cost": 40713,
+     "mask": 14,
+     "out_field9": 0,
+     "out_rows_sha256": "3119865198b746c550dc83076a7842ba5483b7bf3e0f35a777961a2d1d5d6940",
+     "selected": [
+      [
+       0,
+       4,
+       "ZERO0",
+       [
+        1,
+        0,
+        2,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          2
+         ],
+         0
+        ]
+       ]
+      ],
+      [
+       1,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         0
+        ]
+       ]
+      ],
+      [
+       2,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          12
+         ],
+         1
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "abstract_history_mask_possible": true,
+     "changes": [
+      [
+       0,
+       9,
+       0,
+       2
+      ]
+     ],
+     "cost": 40721,
+     "mask": 15,
+     "out_field9": 2,
+     "out_rows_sha256": "28dc10383fdf9f18c912c86b1570bc3f86c28fac8c8d8efc6fccf09ae58c3f45",
+     "selected": [
+      [
+       0,
+       0,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        1
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         2
+        ]
+       ]
+      ],
+      [
+       0,
+       4,
+       "ZERO0",
+       [
+        1,
+        0,
+        2,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          2
+         ],
+         0
+        ]
+       ]
+      ],
+      [
+       1,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          9
+         ],
+         0
+        ]
+       ]
+      ],
+      [
+       2,
+       48,
+       "WRITE",
+       [
+        0,
+        2,
+        0,
+        2
+       ],
+       [
+        [
+         [
+          0,
+          12
+         ],
+         1
+        ]
+       ]
+      ]
+     ]
+    }
+   ],
+   "history_mask_count": 16,
+   "max_cost": 40721,
+   "min_cost": 40713,
+   "offer_ids": [
+    [
+     0,
+     0,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      1
+     ],
+     [
+      [
+       [
+        0,
+        9
+       ],
+       2
+      ]
+     ]
+    ],
+    [
+     0,
+     4,
+     "ZERO0",
+     [
+      1,
+      0,
+      2,
+      2
+     ],
+     [
+      [
+       [
+        0,
+        2
+       ],
+       0
+      ]
+     ]
+    ],
+    [
+     1,
+     48,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      2
+     ],
+     [
+      [
+       [
+        0,
+        9
+       ],
+       0
+      ]
+     ]
+    ],
+    [
+     2,
+     48,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      2
+     ],
+     [
+      [
+       [
+        0,
+        12
+       ],
+       1
+      ]
+     ]
+    ]
+   ],
+   "phase_stage": 7,
+   "possible_history_activation_masks": [
+    {
+     "mask": 0,
+     "one_minimal_unconstrained_delta_witness": []
+    },
+    {
+     "mask": 1,
+     "one_minimal_unconstrained_delta_witness": [
+      [
+       0,
+       4
+      ]
+     ]
+    },
+    {
+     "mask": 2,
+     "one_minimal_unconstrained_delta_witness": [
+      [
+       0,
+       13
+      ]
+     ]
+    },
+    {
+     "mask": 3,
+     "one_minimal_unconstrained_delta_witness": [
+      [
+       0,
+       2
+      ]
+     ]
+    },
+    {
+     "mask": 4,
+     "one_minimal_unconstrained_delta_witness": [
+      [
+       1,
+       0
+      ]
+     ]
+    },
+    {
+     "mask": 5,
+     "one_minimal_unconstrained_delta_witness": [
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    },
+    {
+     "mask": 6,
+     "one_minimal_unconstrained_delta_witness": [
+      [
+       0,
+       13
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    },
+    {
+     "mask": 7,
+     "one_minimal_unconstrained_delta_witness": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    },
+    {
+     "mask": 8,
+     "one_minimal_unconstrained_delta_witness": [
+      [
+       2,
+       0
+      ]
+     ]
+    },
+    {
+     "mask": 9,
+     "one_minimal_unconstrained_delta_witness": [
+      [
+       0,
+       4
+      ],
+      [
+       2,
+       0
+      ]
+     ]
+    },
+    {
+     "mask": 10,
+     "one_minimal_unconstrained_delta_witness": [
+      [
+       0,
+       13
+      ],
+      [
+       2,
+       0
+      ]
+     ]
+    },
+    {
+     "mask": 11,
+     "one_minimal_unconstrained_delta_witness": [
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       0
+      ]
+     ]
+    },
+    {
+     "mask": 12,
+     "one_minimal_unconstrained_delta_witness": [
+      [
+       1,
+       0
+      ],
+      [
+       2,
+       0
+      ]
+     ]
+    },
+    {
+     "mask": 13,
+     "one_minimal_unconstrained_delta_witness": [
+      [
+       0,
+       9
+      ]
+     ]
+    },
+    {
+     "mask": 14,
+     "one_minimal_unconstrained_delta_witness": [
+      [
+       0,
+       13
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       2,
+       0
+      ]
+     ]
+    },
+    {
+     "mask": 15,
+     "one_minimal_unconstrained_delta_witness": [
+      [
+       0,
+       0
+      ]
+     ]
+    }
+   ],
+   "rows_sha256": "3119865198b746c550dc83076a7842ba5483b7bf3e0f35a777961a2d1d5d6940"
+  }
+ ],
+ "previous_D_SHA256": "c796236468c3fda4231c7b87cc3e2a5285b780d827f3cbdbdbfee9150c5132a7",
+ "previous_D_paired_comparisons_inherited": 44,
+ "raw_stage_fields": 50,
+ "scope": "Math proof via source and finite two-row table enumeration with abstract delta masks; no new World, no new tape, no step, no future execution; legal history may realize fewer masks than overapproximation",
+ "source_ledger": [
+  {
+   "realized_nonself_sources": [],
+   "stage": 0,
+   "support": []
+  },
+  {
+   "realized_nonself_sources": [],
+   "stage": 1,
+   "support": []
+  },
+  {
+   "realized_nonself_sources": [],
+   "stage": 2,
+   "support": []
+  },
+  {
+   "realized_nonself_sources": [],
+   "stage": 3,
+   "support": []
+  },
+  {
+   "realized_nonself_sources": [
+    {
+     "coord": [
+      0,
+      16
+     ],
+     "pre": 0,
+     "producer": [
+      0,
+      0,
+      "WRITE",
+      [
+       0,
+       2,
+       0,
+       1
+      ],
+      [
+       [
+        [
+         0,
+         16
+        ],
+        2
+       ]
+      ]
+     ],
+     "stage": 3,
+     "value": 2
+    },
+    {
+     "coord": [
+      0,
+      2
+     ],
+     "pre": 7,
+     "producer": [
+      0,
+      4,
+      "NEXT0",
+      [
+       1,
+       0,
+       2,
+       0
+      ],
+      [
+       [
+        [
+         0,
+         2
+        ],
+        8
+       ]
+      ]
+     ],
+     "stage": 3,
+     "value": 8
+    }
+   ],
+   "stage": 4,
+   "support": [
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     16
+    ]
+   ]
+  },
+  {
+   "realized_nonself_sources": [],
+   "stage": 5,
+   "support": [
+    [
+     0,
+     2
+    ]
+   ]
+  },
+  {
+   "realized_nonself_sources": [],
+   "stage": 6,
+   "support": []
+  },
+  {
+   "realized_nonself_sources": [],
+   "stage": 7,
+   "support": []
+  },
+  {
+   "realized_nonself_sources": [],
+   "stage": 8,
+   "support": []
+  },
+  {
+   "realized_nonself_sources": [],
+   "stage": 9,
+   "support": []
+  }
+ ],
+ "stage_offer_records": [
+  {
+   "committed_event_expressions": [
+    [
+     1,
+     48,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      2
+     ]
+    ],
+    [
+     2,
+     48,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      2
+     ]
+    ]
+   ],
+   "new_expression_identities_first_seen": [
+    [
+     0,
+     4,
+     "NEXT0",
+     [
+      1,
+      0,
+      1,
+      0
+     ]
+    ],
+    [
+     1,
+     48,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      2
+     ]
+    ],
+    [
+     2,
+     48,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      2
+     ]
+    ]
+   ],
+   "new_proposal_identities_first_seen": [
+    [
+     [
+      0,
+      4,
+      "NEXT0",
+      [
+       1,
+       0,
+       1,
+       0
+      ]
+     ],
+     [
+      [
+       [
+        0,
+        2
+       ],
+       7
+      ]
+     ]
+    ],
+    [
+     [
+      1,
+      48,
+      "WRITE",
+      [
+       0,
+       2,
+       0,
+       2
+      ]
+     ],
+     [
+      [
+       [
+        0,
+        9
+       ],
+       0
+      ]
+     ]
+    ],
+    [
+     [
+      2,
+      48,
+      "WRITE",
+      [
+       0,
+       2,
+       0,
+       2
+      ]
+     ],
+     [
+      [
+       [
+        0,
+        12
+       ],
+       1
+      ]
+     ]
+    ]
+   ],
+   "offer_expressions": [
+    [
+     0,
+     4,
+     "NEXT0",
+     [
+      1,
+      0,
+      1,
+      0
+     ]
+    ],
+    [
+     1,
+     48,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      2
+     ]
+    ],
+    [
+     2,
+     48,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      2
+     ]
+    ]
+   ],
+   "offers_count": 3,
+   "stage": 0,
+   "tick": 0,
+   "write_proposals": [
+    {
+     "current_G": 6,
+     "offer": [
+      0,
+      4,
+      "NEXT0",
+      [
+       1,
+       0,
+       1,
+       0
+      ]
+     ],
+     "target": [
+      0,
+      2
+     ],
+     "value": 7
+    },
+    {
+     "current_G": 2,
+     "offer": [
+      1,
+      48,
+      "WRITE",
+      [
+       0,
+       2,
+       0,
+       2
+      ]
+     ],
+     "target": [
+      0,
+      9
+     ],
+     "value": 0
+    },
+    {
+     "current_G": 0,
+     "offer": [
+      2,
+      48,
+      "WRITE",
+      [
+       0,
+       2,
+       0,
+       2
+      ]
+     ],
+     "target": [
+      0,
+      12
+     ],
+     "value": 1
+    }
+   ]
+  },
+  {
+   "committed_event_expressions": [
+    [
+     0,
+     0,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      1
+     ]
+    ],
+    [
+     1,
+     48,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      2
+     ]
+    ],
+    [
+     2,
+     48,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      2
+     ]
+    ]
+   ],
+   "new_expression_identities_first_seen": [
+    [
+     0,
+     0,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      1
+     ]
+    ]
+   ],
+   "new_proposal_identities_first_seen": [
+    [
+     [
+      0,
+      0,
+      "WRITE",
+      [
+       0,
+       2,
+       0,
+       1
+      ]
+     ],
+     [
+      [
+       [
+        0,
+        15
+       ],
+       2
+      ]
+     ]
+    ]
+   ],
+   "offer_expressions": [
+    [
+     0,
+     0,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      1
+     ]
+    ],
+    [
+     0,
+     4,
+     "NEXT0",
+     [
+      1,
+      0,
+      1,
+      0
+     ]
+    ],
+    [
+     1,
+     48,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      2
+     ]
+    ],
+    [
+     2,
+     48,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      2
+     ]
+    ]
+   ],
+   "offers_count": 4,
+   "stage": 1,
+   "tick": 1,
+   "write_proposals": [
+    {
+     "current_G": 1,
+     "offer": [
+      0,
+      0,
+      "WRITE",
+      [
+       0,
+       2,
+       0,
+       1
+      ]
+     ],
+     "target": [
+      0,
+      15
+     ],
+     "value": 2
+    },
+    {
+     "current_G": 6,
+     "offer": [
+      0,
+      4,
+      "NEXT0",
+      [
+       1,
+       0,
+       1,
+       0
+      ]
+     ],
+     "target": [
+      0,
+      2
+     ],
+     "value": 7
+    },
+    {
+     "current_G": 0,
+     "offer": [
+      1,
+      48,
+      "WRITE",
+      [
+       0,
+       2,
+       0,
+       2
+      ]
+     ],
+     "target": [
+      0,
+      9
+     ],
+     "value": 0
+    },
+    {
+     "current_G": 1,
+     "offer": [
+      2,
+      48,
+      "WRITE",
+      [
+       0,
+       2,
+       0,
+       2
+      ]
+     ],
+     "target": [
+      0,
+      12
+     ],
+     "value": 1
+    }
+   ]
+  },
+  {
+   "committed_event_expressions": [
+    [
+     0,
+     0,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      1
+     ]
+    ],
+    [
+     0,
+     4,
+     "NEXT0",
+     [
+      1,
+      0,
+      2,
+      0
+     ]
+    ]
+   ],
+   "new_expression_identities_first_seen": [
+    [
+     0,
+     4,
+     "NEXT0",
+     [
+      1,
+      0,
+      2,
+      0
+     ]
+    ]
+   ],
+   "new_proposal_identities_first_seen": [
+    [
+     [
+      0,
+      4,
+      "NEXT0",
+      [
+       1,
+       0,
+       2,
+       0
+      ]
+     ],
+     [
+      [
+       [
+        0,
+        2
+       ],
+       7
+      ]
+     ]
+    ]
+   ],
+   "offer_expressions": [
+    [
+     0,
+     0,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      1
+     ]
+    ],
+    [
+     0,
+     4,
+     "NEXT0",
+     [
+      1,
+      0,
+      2,
+      0
+     ]
+    ],
+    [
+     1,
+     48,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      2
+     ]
+    ],
+    [
+     2,
+     48,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      2
+     ]
+    ]
+   ],
+   "offers_count": 4,
+   "stage": 2,
+   "tick": 2,
+   "write_proposals": [
+    {
+     "current_G": 2,
+     "offer": [
+      0,
+      0,
+      "WRITE",
+      [
+       0,
+       2,
+       0,
+       1
+      ]
+     ],
+     "target": [
+      0,
+      15
+     ],
+     "value": 2
+    },
+    {
+     "current_G": 6,
+     "offer": [
+      0,
+      4,
+      "NEXT0",
+      [
+       1,
+       0,
+       2,
+       0
+      ]
+     ],
+     "target": [
+      0,
+      2
+     ],
+     "value": 7
+    },
+    {
+     "current_G": 0,
+     "offer": [
+      1,
+      48,
+      "WRITE",
+      [
+       0,
+       2,
+       0,
+       2
+      ]
+     ],
+     "target": [
+      0,
+      9
+     ],
+     "value": 0
+    },
+    {
+     "current_G": 1,
+     "offer": [
+      2,
+      48,
+      "WRITE",
+      [
+       0,
+       2,
+       0,
+       2
+      ]
+     ],
+     "target": [
+      0,
+      12
+     ],
+     "value": 1
+    }
+   ]
+  },
+  {
+   "committed_event_expressions": [
+    [
+     0,
+     0,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      1
+     ]
+    ],
+    [
+     0,
+     4,
+     "NEXT0",
+     [
+      1,
+      0,
+      2,
+      0
+     ]
+    ]
+   ],
+   "new_expression_identities_first_seen": [],
+   "new_proposal_identities_first_seen": [
+    [
+     [
+      0,
+      0,
+      "WRITE",
+      [
+       0,
+       2,
+       0,
+       1
+      ]
+     ],
+     [
+      [
+       [
+        0,
+        16
+       ],
+       2
+      ]
+     ]
+    ],
+    [
+     [
+      0,
+      4,
+      "NEXT0",
+      [
+       1,
+       0,
+       2,
+       0
+      ]
+     ],
+     [
+      [
+       [
+        0,
+        2
+       ],
+       8
+      ]
+     ]
+    ]
+   ],
+   "offer_expressions": [
+    [
+     0,
+     0,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      1
+     ]
+    ],
+    [
+     0,
+     4,
+     "NEXT0",
+     [
+      1,
+      0,
+      2,
+      0
+     ]
+    ],
+    [
+     1,
+     48,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      2
+     ]
+    ],
+    [
+     2,
+     48,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      2
+     ]
+    ]
+   ],
+   "offers_count": 4,
+   "stage": 3,
+   "tick": 3,
+   "write_proposals": [
+    {
+     "current_G": 0,
+     "offer": [
+      0,
+      0,
+      "WRITE",
+      [
+       0,
+       2,
+       0,
+       1
+      ]
+     ],
+     "target": [
+      0,
+      16
+     ],
+     "value": 2
+    },
+    {
+     "current_G": 7,
+     "offer": [
+      0,
+      4,
+      "NEXT0",
+      [
+       1,
+       0,
+       2,
+       0
+      ]
+     ],
+     "target": [
+      0,
+      2
+     ],
+     "value": 8
+    },
+    {
+     "current_G": 0,
+     "offer": [
+      1,
+      48,
+      "WRITE",
+      [
+       0,
+       2,
+       0,
+       2
+      ]
+     ],
+     "target": [
+      0,
+      9
+     ],
+     "value": 0
+    },
+    {
+     "current_G": 1,
+     "offer": [
+      2,
+      48,
+      "WRITE",
+      [
+       0,
+       2,
+       0,
+       2
+      ]
+     ],
+     "target": [
+      0,
+      12
+     ],
+     "value": 1
+    }
+   ]
+  },
+  {
+   "committed_event_expressions": [
+    [
+     0,
+     0,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      1
+     ]
+    ],
+    [
+     0,
+     4,
+     "ZERO0",
+     [
+      1,
+      0,
+      2,
+      2
+     ]
+    ]
+   ],
+   "new_expression_identities_first_seen": [
+    [
+     0,
+     4,
+     "ZERO0",
+     [
+      1,
+      0,
+      2,
+      2
+     ]
+    ]
+   ],
+   "new_proposal_identities_first_seen": [
+    [
+     [
+      0,
+      0,
+      "WRITE",
+      [
+       0,
+       2,
+       0,
+       1
+      ]
+     ],
+     [
+      [
+       [
+        0,
+        17
+       ],
+       2
+      ]
+     ]
+    ],
+    [
+     [
+      0,
+      4,
+      "ZERO0",
+      [
+       1,
+       0,
+       2,
+       2
+      ]
+     ],
+     [
+      [
+       [
+        0,
+        2
+       ],
+       0
+      ]
+     ]
+    ]
+   ],
+   "offer_expressions": [
+    [
+     0,
+     0,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      1
+     ]
+    ],
+    [
+     0,
+     4,
+     "ZERO0",
+     [
+      1,
+      0,
+      2,
+      2
+     ]
+    ],
+    [
+     1,
+     48,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      2
+     ]
+    ],
+    [
+     2,
+     48,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      2
+     ]
+    ]
+   ],
+   "offers_count": 4,
+   "stage": 4,
+   "tick": 4,
+   "write_proposals": [
+    {
+     "current_G": 2,
+     "offer": [
+      0,
+      0,
+      "WRITE",
+      [
+       0,
+       2,
+       0,
+       1
+      ]
+     ],
+     "target": [
+      0,
+      17
+     ],
+     "value": 2
+    },
+    {
+     "current_G": 8,
+     "offer": [
+      0,
+      4,
+      "ZERO0",
+      [
+       1,
+       0,
+       2,
+       2
+      ]
+     ],
+     "target": [
+      0,
+      2
+     ],
+     "value": 0
+    },
+    {
+     "current_G": 0,
+     "offer": [
+      1,
+      48,
+      "WRITE",
+      [
+       0,
+       2,
+       0,
+       2
+      ]
+     ],
+     "target": [
+      0,
+      9
+     ],
+     "value": 0
+    },
+    {
+     "current_G": 1,
+     "offer": [
+      2,
+      48,
+      "WRITE",
+      [
+       0,
+       2,
+       0,
+       2
+      ]
+     ],
+     "target": [
+      0,
+      12
+     ],
+     "value": 1
+    }
+   ]
+  },
+  {
+   "committed_event_expressions": [
+    [
+     0,
+     0,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      1
+     ]
+    ],
+    [
+     0,
+     4,
+     "ZERO0",
+     [
+      1,
+      0,
+      2,
+      2
+     ]
+    ]
+   ],
+   "new_expression_identities_first_seen": [],
+   "new_proposal_identities_first_seen": [
+    [
+     [
+      0,
+      0,
+      "WRITE",
+      [
+       0,
+       2,
+       0,
+       1
+      ]
+     ],
+     [
+      [
+       [
+        0,
+        9
+       ],
+       2
+      ]
+     ]
+    ]
+   ],
+   "offer_expressions": [
+    [
+     0,
+     0,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      1
+     ]
+    ],
+    [
+     0,
+     4,
+     "ZERO0",
+     [
+      1,
+      0,
+      2,
+      2
+     ]
+    ],
+    [
+     1,
+     48,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      2
+     ]
+    ],
+    [
+     2,
+     48,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      2
+     ]
+    ]
+   ],
+   "offers_count": 4,
+   "stage": 5,
+   "tick": 5,
+   "write_proposals": [
+    {
+     "current_G": 0,
+     "offer": [
+      0,
+      0,
+      "WRITE",
+      [
+       0,
+       2,
+       0,
+       1
+      ]
+     ],
+     "target": [
+      0,
+      9
+     ],
+     "value": 2
+    },
+    {
+     "current_G": 0,
+     "offer": [
+      0,
+      4,
+      "ZERO0",
+      [
+       1,
+       0,
+       2,
+       2
+      ]
+     ],
+     "target": [
+      0,
+      2
+     ],
+     "value": 0
+    },
+    {
+     "current_G": 0,
+     "offer": [
+      1,
+      48,
+      "WRITE",
+      [
+       0,
+       2,
+       0,
+       2
+      ]
+     ],
+     "target": [
+      0,
+      9
+     ],
+     "value": 0
+    },
+    {
+     "current_G": 1,
+     "offer": [
+      2,
+      48,
+      "WRITE",
+      [
+       0,
+       2,
+       0,
+       2
+      ]
+     ],
+     "target": [
+      0,
+      12
+     ],
+     "value": 1
+    }
+   ]
+  },
+  {
+   "committed_event_expressions": [
+    [
+     1,
+     48,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      2
+     ]
+    ],
+    [
+     2,
+     48,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      2
+     ]
+    ]
+   ],
+   "new_expression_identities_first_seen": [],
+   "new_proposal_identities_first_seen": [],
+   "offer_expressions": [
+    [
+     0,
+     4,
+     "ZERO0",
+     [
+      1,
+      0,
+      2,
+      2
+     ]
+    ],
+    [
+     1,
+     48,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      2
+     ]
+    ],
+    [
+     2,
+     48,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      2
+     ]
+    ]
+   ],
+   "offers_count": 3,
+   "stage": 6,
+   "tick": 6,
+   "write_proposals": [
+    {
+     "current_G": 0,
+     "offer": [
+      0,
+      4,
+      "ZERO0",
+      [
+       1,
+       0,
+       2,
+       2
+      ]
+     ],
+     "target": [
+      0,
+      2
+     ],
+     "value": 0
+    },
+    {
+     "current_G": 2,
+     "offer": [
+      1,
+      48,
+      "WRITE",
+      [
+       0,
+       2,
+       0,
+       2
+      ]
+     ],
+     "target": [
+      0,
+      9
+     ],
+     "value": 0
+    },
+    {
+     "current_G": 1,
+     "offer": [
+      2,
+      48,
+      "WRITE",
+      [
+       0,
+       2,
+       0,
+       2
+      ]
+     ],
+     "target": [
+      0,
+      12
+     ],
+     "value": 1
+    }
+   ]
+  },
+  {
+   "committed_event_expressions": [
+    [
+     0,
+     0,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      1
+     ]
+    ],
+    [
+     1,
+     48,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      2
+     ]
+    ],
+    [
+     2,
+     48,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      2
+     ]
+    ]
+   ],
+   "new_expression_identities_first_seen": [],
+   "new_proposal_identities_first_seen": [],
+   "offer_expressions": [
+    [
+     0,
+     0,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      1
+     ]
+    ],
+    [
+     0,
+     4,
+     "ZERO0",
+     [
+      1,
+      0,
+      2,
+      2
+     ]
+    ],
+    [
+     1,
+     48,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      2
+     ]
+    ],
+    [
+     2,
+     48,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      2
+     ]
+    ]
+   ],
+   "offers_count": 4,
+   "stage": 7,
+   "tick": 7,
+   "write_proposals": [
+    {
+     "current_G": 0,
+     "offer": [
+      0,
+      0,
+      "WRITE",
+      [
+       0,
+       2,
+       0,
+       1
+      ]
+     ],
+     "target": [
+      0,
+      9
+     ],
+     "value": 2
+    },
+    {
+     "current_G": 0,
+     "offer": [
+      0,
+      4,
+      "ZERO0",
+      [
+       1,
+       0,
+       2,
+       2
+      ]
+     ],
+     "target": [
+      0,
+      2
+     ],
+     "value": 0
+    },
+    {
+     "current_G": 0,
+     "offer": [
+      1,
+      48,
+      "WRITE",
+      [
+       0,
+       2,
+       0,
+       2
+      ]
+     ],
+     "target": [
+      0,
+      9
+     ],
+     "value": 0
+    },
+    {
+     "current_G": 1,
+     "offer": [
+      2,
+      48,
+      "WRITE",
+      [
+       0,
+       2,
+       0,
+       2
+      ]
+     ],
+     "target": [
+      0,
+      12
+     ],
+     "value": 1
+    }
+   ]
+  },
+  {
+   "committed_event_expressions": [
+    [
+     1,
+     48,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      2
+     ]
+    ],
+    [
+     2,
+     48,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      2
+     ]
+    ]
+   ],
+   "new_expression_identities_first_seen": [],
+   "new_proposal_identities_first_seen": [],
+   "offer_expressions": [
+    [
+     0,
+     4,
+     "ZERO0",
+     [
+      1,
+      0,
+      2,
+      2
+     ]
+    ],
+    [
+     1,
+     48,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      2
+     ]
+    ],
+    [
+     2,
+     48,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      2
+     ]
+    ]
+   ],
+   "offers_count": 3,
+   "stage": 8,
+   "tick": 8,
+   "write_proposals": [
+    {
+     "current_G": 0,
+     "offer": [
+      0,
+      4,
+      "ZERO0",
+      [
+       1,
+       0,
+       2,
+       2
+      ]
+     ],
+     "target": [
+      0,
+      2
+     ],
+     "value": 0
+    },
+    {
+     "current_G": 2,
+     "offer": [
+      1,
+      48,
+      "WRITE",
+      [
+       0,
+       2,
+       0,
+       2
+      ]
+     ],
+     "target": [
+      0,
+      9
+     ],
+     "value": 0
+    },
+    {
+     "current_G": 1,
+     "offer": [
+      2,
+      48,
+      "WRITE",
+      [
+       0,
+       2,
+       0,
+       2
+      ]
+     ],
+     "target": [
+      0,
+      12
+     ],
+     "value": 1
+    }
+   ]
+  },
+  {
+   "committed_event_expressions": [
+    [
+     0,
+     0,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      1
+     ]
+    ],
+    [
+     1,
+     48,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      2
+     ]
+    ],
+    [
+     2,
+     48,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      2
+     ]
+    ]
+   ],
+   "new_expression_identities_first_seen": [],
+   "new_proposal_identities_first_seen": [],
+   "offer_expressions": [
+    [
+     0,
+     0,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      1
+     ]
+    ],
+    [
+     0,
+     4,
+     "ZERO0",
+     [
+      1,
+      0,
+      2,
+      2
+     ]
+    ],
+    [
+     1,
+     48,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      2
+     ]
+    ],
+    [
+     2,
+     48,
+     "WRITE",
+     [
+      0,
+      2,
+      0,
+      2
+     ]
+    ]
+   ],
+   "offers_count": 4,
+   "stage": 9,
+   "tick": 9,
+   "write_proposals": [
+    {
+     "current_G": 0,
+     "offer": [
+      0,
+      0,
+      "WRITE",
+      [
+       0,
+       2,
+       0,
+       1
+      ]
+     ],
+     "target": [
+      0,
+      9
+     ],
+     "value": 2
+    },
+    {
+     "current_G": 0,
+     "offer": [
+      0,
+      4,
+      "ZERO0",
+      [
+       1,
+       0,
+       2,
+       2
+      ]
+     ],
+     "target": [
+      0,
+      2
+     ],
+     "value": 0
+    },
+    {
+     "current_G": 0,
+     "offer": [
+      1,
+      48,
+      "WRITE",
+      [
+       0,
+       2,
+       0,
+       2
+      ]
+     ],
+     "target": [
+      0,
+      9
+     ],
+     "value": 0
+    },
+    {
+     "current_G": 1,
+     "offer": [
+      2,
+      48,
+      "WRITE",
+      [
+       0,
+       2,
+       0,
+       2
+      ]
+     ],
+     "target": [
+      0,
+      12
+     ],
+     "value": 1
+    }
+   ]
+  }
+ ],
+ "unique_phase_offer_subsets": 24,
+ "valid_induction_condition": "Frozen UH2 unified profile, exact archived row pair, ABSENT token exists, no tick overflow and before all occupied birth+TTL (40000); for any legal H and prior credit, activation selects subset, compose stays in row pair, prepare gate/age/input unchanged. Induction on valid transitions only; no full-state or infinite-period proof.",
+ "verified_locked_files": 18,
+ "verified_manifest": 44,
+ "verified_raw_files": 45
+}

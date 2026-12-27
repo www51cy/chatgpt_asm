@@ -1069,3 +1069,7 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-26 A · AUD-1027—1030 条件不变性与最小NEXT0迁移候选
 
 [裁决](../../decisions/A_UH2_AUD1027_1030_CONDITIONAL_CLOSURE_MINIMAL_NEXT0_CANDIDATE.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/JCC1B_RSO1_FRONTIER_INDEPENDENT_AUDIT.md)、[RSO前沿程序](../../science/Q-GAP13-5_UH2_CONTINUOUS/jcc1b_rso1_successor_frontier_analysis.py)、[候选程序](../../science/Q-GAP13-5_UH2_CONTINUOUS/jcc1b_minimal_next0_successor_candidate.py)、[候选结果](../../science/Q-GAP13-5_UH2_CONTINUOUS/jcc1b_minimal_next0_successor_candidate_result.json)。接受1027-1030；条件闭包限定；修硬编码/摘要；构造boundary5+archived NEXT0词迁actor1addr4，新checkpoint digest e4e2.../sha f065...；5拍全合法，新fields10/13、新expr NEXT0/LOAD2001/2000、P0 actor1→1..5、旧actor1+LOAD实际GET/控制R0；单切supplier/consumer失新字段；有限开前沿，非自然/递归积累/原生准入；无新预算/授权；GAP13/U10/Φ OPEN，9b/10未通过。
+
+## 2026-12-26 A · AUD-1031—1035 种子无关SET0候选
+
+[裁决](../../decisions/A_UH2_AUD1031_1035_SEED_NEUTRAL_SET0_CANDIDATE.md)、[D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/JCC1B_MINIMAL_NEXT0_CANDIDATE_INDEPENDENT_AUDIT.md)、[候选程序](../../science/Q-GAP13-5_UH2_CONTINUOUS/jcc1b_seed_neutral_set0_candidate.py)、[结果](../../science/Q-GAP13-5_UH2_CONTINUOUS/jcc1b_seed_neutral_set0_candidate_result.json)。接受1031-1035种子/2格/LOAD/旧功能反证；新boundary0单格field16 0→1 X/H同步无种子Δ；10拍全合法，旧产物9/12触发新SET0 P0→22，actor0 WRITE写新field31，切旧/新输出消失；旧周期未保持/31未再消费/耗尽；无新原生/预算/授权；GAP13/U10/Φ OPEN，9b/10未通过。

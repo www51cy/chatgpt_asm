@@ -1,0 +1,580 @@
+{
+ "alternative_value2": {
+  "all_legal": true,
+  "field31_present": true,
+  "field98_present": true,
+  "stage_material_fields": [
+   [
+    0,
+    [
+     [
+      0,
+      9,
+      2,
+      0
+     ],
+     [
+      0,
+      12,
+      0,
+      1
+     ]
+    ]
+   ],
+   [
+    1,
+    [
+     [
+      0,
+      98,
+      1,
+      2
+     ]
+    ]
+   ],
+   [
+    2,
+    [
+     [
+      0,
+      31,
+      0,
+      2
+     ]
+    ]
+   ]
+  ]
+ },
+ "archive_offer_kinds": [
+  "NEXT0",
+  "WRITE",
+  "ZERO0"
+ ],
+ "audit": "AUD-1041--1044",
+ "audited_commit": "74067f7d892a6f8907e029c83b5f1e640bef5b00",
+ "candidate_offer_kinds": [
+  "SET0",
+  "WRITE"
+ ],
+ "corrected_initial_control_table": {
+  "keep_both": {
+   "all_legal": true,
+   "field31_final_value": 2,
+   "field31_first_changed_to_2_stage": 2,
+   "final_P0_row0": 22,
+   "initial_HX_diff_coords": [
+    [
+     1,
+     2,
+     1,
+     0
+    ],
+    [
+     2,
+     2,
+     2,
+     3
+    ]
+   ],
+   "material_fields": [
+    [
+     0,
+     9
+    ],
+    [
+     0,
+     12
+    ],
+    [
+     0,
+     15
+    ],
+    [
+     0,
+     31
+    ]
+   ],
+   "stages_with_any_commit": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "sync_both_inherited_controls": {
+   "all_legal": true,
+   "field31_final_value": 0,
+   "field31_first_changed_to_2_stage": null,
+   "final_P0_row0": 6,
+   "initial_HX_diff_coords": [],
+   "material_fields": [],
+   "stages_with_any_commit": []
+  },
+  "sync_row1_field2_P0": {
+   "all_legal": true,
+   "field31_final_value": 2,
+   "field31_first_changed_to_2_stage": 3,
+   "final_P0_row0": 22,
+   "initial_HX_diff_coords": [
+    [
+     2,
+     2,
+     2,
+     3
+    ]
+   ],
+   "material_fields": [
+    [
+     0,
+     9
+    ],
+    [
+     0,
+     12
+    ],
+    [
+     0,
+     31
+    ]
+   ],
+   "stages_with_any_commit": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  "sync_row2_field2_P0": {
+   "all_legal": true,
+   "field31_final_value": 2,
+   "field31_first_changed_to_2_stage": 3,
+   "final_P0_row0": 22,
+   "initial_HX_diff_coords": [
+    [
+     1,
+     2,
+     1,
+     0
+    ]
+   ],
+   "material_fields": [
+    [
+     0,
+     9
+    ],
+    [
+     0,
+     12
+    ],
+    [
+     0,
+     31
+    ],
+    [
+     0,
+     96
+    ]
+   ],
+   "stages_with_any_commit": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  }
+ },
+ "current_file_hashes": {
+  "candidate_program": "561f4fbc79fce4ca14161d6d8d1be636bad55e20de13801245616dbd005690f0",
+  "candidate_result": "1f231835cedc7b82a2cc3b76efc90c7055e9f45b871ebbb51a5f729fb559f9da"
+ },
+ "decision": "LIMITED_ACCEPTANCE_CALCULATIONS_REPRODUCED__REJECT_CONTROL_METADATA_AND_AMBIGUOUS_STATUS__NO_NEW_SCIENCE_OR_NATIVE_ADMISSION",
+ "field31_committing_GETs": [
+  {
+   "read_value": 0,
+   "reader": [
+    0,
+    0,
+    "WRITE",
+    [
+     0,
+     2,
+     0,
+     1
+    ]
+   ],
+   "stage": 2
+  },
+  {
+   "read_value": 2,
+   "reader": [
+    0,
+    0,
+    "WRITE",
+    [
+     0,
+     2,
+     0,
+     1
+    ]
+   ],
+   "stage": 3
+  }
+ ],
+ "field31_postproduction_readers": [
+  {
+   "actual_GET": 2,
+   "actual_changes": [],
+   "committed": true,
+   "effective_read": true,
+   "eligible": true,
+   "field31_support": true,
+   "offer": [
+    0,
+    0,
+    "WRITE",
+    [
+     0,
+     2,
+     0,
+     1
+    ],
+    [
+     [
+      [
+       0,
+       31
+      ],
+      2
+     ]
+    ]
+   ],
+   "tick": 3
+  },
+  {
+   "actual_GET": 2,
+   "actual_changes": [],
+   "committed": false,
+   "effective_read": true,
+   "eligible": false,
+   "field31_support": false,
+   "offer": [
+    0,
+    0,
+    "WRITE",
+    [
+     0,
+     2,
+     0,
+     1
+    ],
+    [
+     [
+      [
+       0,
+       31
+      ],
+      2
+     ]
+    ]
+   ],
+   "tick": 4
+  },
+  {
+   "actual_GET": 2,
+   "actual_changes": [],
+   "committed": false,
+   "effective_read": true,
+   "eligible": false,
+   "field31_support": false,
+   "offer": [
+    0,
+    0,
+    "WRITE",
+    [
+     0,
+     2,
+     0,
+     1
+    ],
+    [
+     [
+      [
+       0,
+       31
+      ],
+      2
+     ]
+    ]
+   ],
+   "tick": 5
+  },
+  {
+   "actual_GET": 2,
+   "actual_changes": [],
+   "committed": false,
+   "effective_read": true,
+   "eligible": false,
+   "field31_support": false,
+   "offer": [
+    0,
+    0,
+    "WRITE",
+    [
+     0,
+     2,
+     0,
+     1
+    ],
+    [
+     [
+      [
+       0,
+       31
+      ],
+      2
+     ]
+    ]
+   ],
+   "tick": 6
+  },
+  {
+   "actual_GET": 2,
+   "actual_changes": [],
+   "committed": false,
+   "effective_read": true,
+   "eligible": false,
+   "field31_support": false,
+   "offer": [
+    0,
+    0,
+    "WRITE",
+    [
+     0,
+     2,
+     0,
+     1
+    ],
+    [
+     [
+      [
+       0,
+       31
+      ],
+      2
+     ]
+    ]
+   ],
+   "tick": 7
+  },
+  {
+   "actual_GET": 2,
+   "actual_changes": [],
+   "committed": false,
+   "effective_read": true,
+   "eligible": false,
+   "field31_support": false,
+   "offer": [
+    0,
+    0,
+    "WRITE",
+    [
+     0,
+     2,
+     0,
+     1
+    ],
+    [
+     [
+      [
+       0,
+       31
+      ],
+      2
+     ]
+    ]
+   ],
+   "tick": 8
+  },
+  {
+   "actual_GET": 2,
+   "actual_changes": [],
+   "committed": false,
+   "effective_read": true,
+   "eligible": false,
+   "field31_support": false,
+   "offer": [
+    0,
+    0,
+    "WRITE",
+    [
+     0,
+     2,
+     0,
+     1
+    ],
+    [
+     [
+      [
+       0,
+       31
+      ],
+      2
+     ]
+    ]
+   ],
+   "tick": 9
+  }
+ ],
+ "first_WRITE_cut": {
+  "all_legal": true,
+  "field31_stage2_value": 2,
+  "stage1_committed_maps": [
+   [
+    0,
+    4,
+    "SET0",
+    [
+     1,
+     0,
+     1,
+     1
+    ],
+    [
+     [
+      [
+       0,
+       2
+      ],
+      22
+     ]
+    ]
+   ],
+   [
+    1,
+    48,
+    "WRITE",
+    [
+     0,
+     2,
+     0,
+     2
+    ],
+    [
+     [
+      [
+       0,
+       9
+      ],
+      0
+     ]
+    ]
+   ],
+   [
+    2,
+    48,
+    "WRITE",
+    [
+     0,
+     2,
+     0,
+     2
+    ],
+    [
+     [
+      [
+       0,
+       12
+      ],
+      1
+     ]
+    ]
+   ]
+  ],
+  "stage2_material_changes": [
+   [
+    0,
+    31,
+    0,
+    2
+   ]
+  ],
+  "word1021_present_stage2": false
+ },
+ "helper_counts": {
+  "age_one": 375,
+  "derive": 9384,
+  "gate_one": 375,
+  "input_one": 375
+ },
+ "mismatches": [
+  {
+   "field": "sync_row2_field2_P0.initial_HX_diff_coords",
+   "independent": [
+    [
+     1,
+     2,
+     1,
+     0
+    ]
+   ],
+   "reported": [
+    [
+     1,
+     2,
+     1,
+     0
+    ],
+    [
+     2,
+     2,
+     2,
+     3
+    ]
+   ]
+  },
+  {
+   "field": "sync_both_inherited_controls.initial_HX_diff_coords",
+   "independent": [],
+   "reported": [
+    [
+     2,
+     2,
+     2,
+     3
+    ]
+   ]
+  }
+ ],
+ "native_entry_calls": 0,
+ "new_frozen_primitive_count": 0,
+ "novel_archive_relative_kind": [
+  "SET0"
+ ],
+ "old_file_hashes": {
+  "candidate_program": "22c8e3bd5f0aabe5edab093e983042d45874062fde3187361c9110c161ca0f25",
+  "candidate_result": "70c5d2723f270a3a4b6917cd6373626642d22ece3fba54193b29286b34f06b63"
+ },
+ "prior_A_fields_compared": 110,
+ "prior_D_commit": "b8a16eafb6dbb00868c2f7930938714d054aa423",
+ "prior_D_input_pinned_commit": "97b2d5017cc0814ef762af500c065c60b3e34c36",
+ "prior_D_result_sha256": "fa8a04efc61b8e67a694760fc562520cd5d3ddfdc71f086574e1f93deecc62bc",
+ "raw_checkpoint_restores": 11,
+ "raw_checkpoint_successors": 10,
+ "raw_fields_compared": 90,
+ "revision_fields": {
+  "matched": 41,
+  "mismatched": 2
+ },
+ "scope": "12 arms x 10 stages, 4 source-cut pairs, 1 source-to-consumer re-derive pair, 1 same-preimage consumer cut; existing 10 ABSENT input indices only. No new natural or native run. No global reachability claim.",
+ "unchanged_scope_flags": {
+  "scope_note": "candidate addresses seed-neutral history-product activation and new control-to-material downstream production; does not preserve later old cycle or recursive accumulation; constructed pure model, not native capability",
+  "seed_free_autonomous_start_proven": false,
+  "seed_neutral_activation_by_history_products": true,
+  "status": "ZERO_NATIVE_TRANSITION_PURE_CONSTRUCTED_CANDIDATE_SEED_NEUTRAL"
+ },
+ "verified_locked_sources": 18,
+ "verified_manifest": 44,
+ "verified_raw_files": 45
+}

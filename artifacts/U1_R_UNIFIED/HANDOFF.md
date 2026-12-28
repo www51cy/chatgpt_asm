@@ -1222,3 +1222,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-27 A · UH2 v8 单宿主封段发布接合
 
 **2026-12-27 A · UH2 v8 封段发布接合有限通过，授权指定宿主零原生端点验收。** [裁决](../../decisions/A_UH2_V8_SINGLE_HOST_CLOSE_INTEGRATION.md) · [接合原件](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_i08_v8_segment_integration_result.json) · [预检](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_origin200_long_runner_v8_preflight_result.json)。继承19bb6b0d/CI通过。v8在runner真实CLOSE接口消费锁定I08分块/manifest/filebytes/CAS，隔离file://真实Git先STAGED→独立冷取→PUBLISHED，JCC1b已有10拍记录回放（非origin200）4/8/10三段/470字段、local/cold45文件一致；故障实际本地Git端点不可达，STAGED后停止在4回放、无下一attempt/无重试、原件与失败回执保留。迁移残件1107B/4096B已计账，accounting_uncertain、拒绝非回执、应急回执成功；38旧测试双seed逐字节一致，15物理锁+5工程锁，0 native/0真实claim。runner 1c09ac82；本窗口非d282，目标实际GitHub及长程承载未证；A只授权UH2-V8-TARGET-TRANSPORT-01新测试ref的10拍历史回放（裁决内精确命令），不授权68488，非D准入。生产ref/native default仍硬阻断；GAP13/U10/Φ OPEN，9b/10未过。
+
+
+## 2026-12-28 A · UH2 v8 指定宿主目标 GitHub 端点验收
+
+[裁决](../../decisions/A_UH2_V8_TARGET_TRANSPORT_RESULT.md) · [目标结果](../../science/Q-GAP13-5_UH2_CONTINUOUS/a_uh2_v8_target_transport_result.json) · [独立回读](../../science/Q-GAP13-5_UH2_CONTINUOUS/a_uh2_v8_target_readback.json)。任务UH2-V8-TARGET-TRANSPORT-01，宿主d282-run:9935e1ac4ec6c9c7实测匹配；目标branch test/uh2-i08-d282-v8-20261227-01 @48b55b1f（6段内STAGED/PUBLISHED提交）保留，JCC1b 10拍回放/3段发布/PUBLISHED；独立浅层Git冷回读45/45文件28,378B与本地cold_archive一致，470字段，STATE count10/headff88…；native_calls=0、真实global claim不存在。仅代表10拍目标端点通道有限通过，68488容量/生产集成/D准入/用户一次性授权仍缺，保持BLOCKED_NOT_ADMITTED。

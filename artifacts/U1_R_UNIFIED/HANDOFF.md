@@ -1274,3 +1274,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-28 A · v12 正式 D admission 归档与用户授权版本核对
 
 [记录](../../decisions/A_UH2_V12_D_ADMISSION_ARCHIVED_AWAIT_USER_V12_AUTH.md) · [D admission](../../science/Q-GAP13-5_UH2_CONTINUOUS/UH2_ORIGIN200_V12_D_ADMISSION.json) · [D报告](../../science/Q-GAP13-5_UH2_CONTINUOUS/D_UH2_ORIGIN200_V12_FINAL_REVIEW.md)。独立D已写正式admission JSON SHA d78a8e55…，绑定dc498813/runner f59bfc4e…/run_id uh2-origin200-20261228-01/宿主d282/六路径/生产字段。用户粘贴的授权模板仍绑定已否决v11 f630cb86/runner4e5054b9，须明确修正为v12并归档用户授权提交后才能执行原生；当前仍未原生/未真实claim/未消费预算。
+
+
+## 2026-12-28 A · v12 一次运行按用户指令中断与续传/并发重设计要求
+
+[记录](../../decisions/A_UH2_RUN_20261228_INTERRUPTED_AND_NEXT_RESUME_DESIGN.md)。用户要求重新做断电续传、多线程/多进程后，SIGTERM中断已授权v12运行（exit143，约44min），已发布3/536段；segment4本地128步/CLOSE已生成但未PUBLISHED，cold部分363文件，tmpfs scratch保留挂载，claims保留；旧授权/run_id不可重试。冻结UH2步为强顺序链不能并行原同步；并发仅限I/O/压缩/哈希/受控发布。拟v13仅从最后远端PUBLISHED整段边界恢复，quarantine未发布段/未知attempt，需独立D准入与用户新版本绑定授权；当前未启动新原生。

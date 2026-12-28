@@ -19,6 +19,9 @@
 **2026-12-28 A · UH2 v9 生产接合候选完成；容量/终止边界明确，仍未获独立D与用户授权（BLOCKED_NOT_ADMITTED）。** [裁决](decisions/A_UH2_V9_PRODUCTION_BINDING_AND_CAPACITY_POLICY.md) · [runner v9](science/Q-GAP13-5_UH2_CONTINUOUS/uh2_origin200_long_runner.py) · [I08适配器](science/Q-GAP13-5_UH2_CONTINUOUS/uh2_i08_segment_publication.py) · [v9预检](science/Q-GAP13-5_UH2_CONTINUOUS/uh2_origin200_long_runner_v9_preflight_result.json)。接受6499ef77独立冷回读审计，目标10拍测试结项。v9 runner SHA8690d8ec…、adapter SHA471585e2…，生产CLI默认step_uh2，但强制D/user含production_scope/publication/capacity字段；生产Publisher仅接受run/uh2-origin200-<run_id>并一次性UNARMED初始化+冷读回读，测试ref与生产ref互不冒用；fake生产路径仅PASS_PRODUCTION_MECHANICS_FIXTURE_NOT_ADMITTED/executed=false。双seed 41项一致、16 guard、0原生、真实claim未建；既有10拍本地集成仍过。容量保留9.546GB同步双副本上限，最坏双份12.343GB超2.797GB，按STOP_AT_STORAGE_BOUND_NO_RETRY写前安全停止并保留前缀/回执，不保证全长成功；真实远端68488容量/留存未证。无真实D准入/用户68488授权，禁止原生；GAP13/U10/Φ OPEN，9b/10未过。
 
 
+**2026-12-28 A · 按用户指令中断v12一次运行（3/536段已发布；segment4本地512步未发布），旧授权已消耗；拟v13支持断电续传与受控并发，需D/用户新授权。** [记录](decisions/A_UH2_RUN_20261228_INTERRUPTED_AND_NEXT_RESUME_DESIGN.md)。SIGTERM退出143，约44分钟；保留全部claims/archive/cold/receipts/tmpfs scratch（PUBLISH_SCRATCH仍挂载）。旧v12授权与run_id不可重试/继承；冻结物理强顺序步不能并行化，并发仅限I/O/压缩/哈希/受控发布；断电续传若做只能从最后远端PUBLISHED整段边界恢复并quarantine未发布段，且需新版本独立D准入与用户新绑定授权。未启动新原生计算。
+
+
 **2026-12-28 A · UH2 v12 正式D admission已归档；用户贴出的授权文本绑定v11（被D否决），须修正为v12后才能执行。** [记录](decisions/A_UH2_V12_D_ADMISSION_ARCHIVED_AWAIT_USER_V12_AUTH.md) · [D admission](science/Q-GAP13-5_UH2_CONTINUOUS/UH2_ORIGIN200_V12_D_ADMISSION.json) · [D报告](science/Q-GAP13-5_UH2_CONTINUOUS/D_UH2_ORIGIN200_V12_FINAL_REVIEW.md)。独立D已写正式admission JSON（SHA d78a8e55…，绑定reviewed dc498813/runner f59bfc4e…/run_id uh2-origin200-20261228-01/宿主d282/六路径/生产字段）。用户本轮粘贴授权仍是v11 f630cb86/runner4e5054b9，已被D否决，不得误作v12授权；等待用户明确修正为v12版本的一次性授权文本并归档user authorization commit后执行唯一一次原生68488。未原生、未真实claim/生产ref、预算未消费；GAP13/U10/Φ OPEN，9b/10未过。
 
 

@@ -1264,3 +1264,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-28 A · UH2 v12 推送前白名单修复
 
 [裁决](../../decisions/A_UH2_V12_PREPUSH_WHITELIST_FIX.md) · [D v11独立复审](../../science/Q-GAP13-5_UH2_CONTINUOUS/D_UH2_ORIGIN200_V11_FINAL_REVIEW.md) · [runner v12](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_origin200_long_runner.py) · [I08适配器](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_i08_segment_publication.py) · [v12预检](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_origin200_long_runner_v12_preflight_result.json)。独立D v11否决：锁定cas()先push后才检查diff白名单，未跟踪探针/预检后漂移可先污染远端。v12安全CAS在写前/状态/精确add/提交前cached diff/commit树diff/已提交字节cat-file/工作树干净/远端head全部通过后才push；新增两个推送前负控。双seed 51项一致、16 guard、0原生；v11集成10拍/470/45及terminal receipt-loss失败通过。D v11报告与独立测试归档；仍BLOCKED_NOT_ADMITTED，无D v12准入/用户一次性68488授权，真实容量未证；GAP13/U10/Φ OPEN，9b/10未过。
+
+
+## 2026-12-28 A · 独立 D v12 复审 ADMIT 与最后授权文件
+
+[A记录](../../decisions/A_UH2_V12_D_ADMIT_AND_FINAL_AUTH_PREPARATION.md) · [D v12报告](../../science/Q-GAP13-5_UH2_CONTINUOUS/D_UH2_ORIGIN200_V12_FINAL_REVIEW.md) · [D独立测试](../../science/Q-GAP13-5_UH2_CONTINUOUS/d_v12_independent_tests.py) · [D结果](../../science/Q-GAP13-5_UH2_CONTINUOUS/d_v12_independent_tests_result.json)。独立D对dc498813复审ADMIT：两项v11推送前反例及额外篡改窗口均push前拒绝/远端不变；正常3段、17旧blob不可变、回执链完整；51 tests×2、16 guard、0原生；P0-1/P0-3无回退；容量边界保留（最坏双份超限）、未测真实GitHub端点、未写正式D admission JSON。仍需正式D admission JSON与用户一次性68488授权文件；在此之前保持BLOCKED_NOT_ADMITTED，不执行原生、不建真实claim/生产ref。

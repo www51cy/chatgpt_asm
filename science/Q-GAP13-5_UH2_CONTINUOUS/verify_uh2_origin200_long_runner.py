@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """V10 host-only preflight. No native step, no genuine credentials or claim."""
-import errno, hashlib, json, os, shutil, subprocess, sys, tempfile, types
+import errno, hashlib, io, json, os, shutil, subprocess, sys, tempfile, types
 from pathlib import Path
 from unittest.mock import patch
+from contextlib import redirect_stdout
 
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
 RUNNER=HERE/'uh2_origin200_long_runner.py'
-EXPECTED_RUNNER_SHA256='f59bfc4edadb5ad1011f2a3930986d000938708972cd44de83b0ab8ca30ce116'
+EXPECTED_RUNNER_SHA256='1b9f8bd38cf31c7dcf2b81935fd5fe67a52a2406097519ec9f20b4573ad46479'
 GUARD_SOURCE=r'''import os,sys
 PHASE={"input_one","age_one","gate_one","widened","_input_one","_decoded_expression","_formation_permit"}
 def rec(s):
@@ -290,10 +291,11 @@ with tempfile.TemporaryDirectory(prefix='uh2_v7_host_only_',dir=ROOT) as td:
     host=info['host_identity']
     dprod=dict(D, production_scope=r.PRODUCTION_SCOPE, publication_url=r.PUBLICATION_URL,
                publication_branch=r.PUBLICATION_BRANCH_PREFIX+D['run_id'],
-               publication_mode=r.PUBLICATION_MODE, capacity_policy=r.CAPACITY_POLICY)
+               publication_mode=r.PUBLICATION_MODE, capacity_policy=r.CAPACITY_POLICY,
+               resume_policy=r.RESUME_POLICY)
     uprod=dict(U, production_scope=r.PRODUCTION_SCOPE, publication_url=r.PUBLICATION_URL,
                publication_branch=dprod['publication_branch'], publication_mode=r.PUBLICATION_MODE,
-               capacity_policy=r.CAPACITY_POLICY)
+               capacity_policy=r.CAPACITY_POLICY, resume_policy=r.RESUME_POLICY)
     try:
         r.validate_production_scope(dprod,uprod);scope_ok=True
     except SystemExit:scope_ok=False
@@ -309,8 +311,8 @@ with tempfile.TemporaryDirectory(prefix='uh2_v7_host_only_',dir=ROOT) as td:
         try:r.validate_production_scope(dprod,uu);raise AssertionError(label+' accepted')
         except SystemExit as e:assert 'BLOCKED_NOT_ADMITTED' in str(e)
     st_bad=r.production_scope_status(dprod,{})
-    assert st_bad['ready'] is False and len(st_bad['u_missing'])==5
-    ok('production_scope_fields_required',d_missing=0,u_missing_absent=5,conflicts_rejected=True)
+    assert st_bad['ready'] is False and len(st_bad['u_missing'])==6
+    ok('production_scope_fields_required',d_missing=0,u_missing_absent=6,conflicts_rejected=True)
     # Production execute mechanics with fake step/publisher only (no native/no remote).
     b,a,receipts=fixture('production_mechanics')
     dprod_fixture=dict(dprod, paths={k:str(Path(getattr(a,k)).resolve()) for k in r.PATH_KEYS if k!='global_claim_file'}|{'global_claim_file':str(r.GLOBAL_CLAIM_PATH)})
@@ -604,6 +606,81 @@ with tempfile.TemporaryDirectory(prefix='uh2_v7_host_only_',dir=ROOT) as td:
     assert term3['chain_valid'] is False and term3['present_count']==1
     assert sm3['receipt_chain']['complete'] is False and sm3['receipt_count']==1
     ok('terminal_receipt_chain_loss_rejected',missing_first=term3['missing_first'],present_count=term3['present_count'],memory_seq=p3.seq)
+    # v13 resume from last PUBLISHED segment boundary with quarantine of unpublished segment.
+    rzr,ur=read_source();rootr=sha(archive.raw(rzr));rsize=4;rbound=10
+    rb=t/'resume_fixture';rb.mkdir();rlocal=rb/'archive';rcold=rb/'cold_archive'
+    rbare=rb/'bare.git';subprocess.run(['git','init','--bare','-q',str(rbare)],check=True)
+    for kk,vv in (('uploadpack.allowFilter','true'),('uploadpack.allowAnySHA1InWant','true')):
+        subprocess.run(['git','-C',str(rbare),'config',kk,vv],check=True)
+    rurl=rbare.as_uri();rbranch='test/uh2-i08-resume-v13';rseed=rb/'seed';rseed.mkdir()
+    subprocess.run(['git','-C',str(rseed),'init','-q'],check=True)
+    subprocess.run(['git','-C',str(rseed),'config','user.name','fixture'],check=True)
+    subprocess.run(['git','-C',str(rseed),'config','user.email','fixture@invalid'],check=True)
+    rrunid='fixture-resume-v13';rident=archive.canon(dict(schema=archive.SCHEMA,root_sha256=rootr,root_gzip_sha256=sha(rzr),segment_size=rsize))
+    (rseed/'data').mkdir();(rseed/'data/STATE.json').write_bytes(pub.arc.canon(dict(schema=pub.SCHEMA,run_id=rrunid,root=rootr,phase='UNARMED',seq=0,count=0,head=sha(rident))))
+    subprocess.run(['git','-C',str(rseed),'add','.'],check=True)
+    subprocess.run(['git','-C',str(rseed),'-c','user.name=fixture','-c','user.email=fixture@invalid','commit','-q','-m','fixture'],check=True)
+    rexp=subprocess.run(['git','-C',str(rseed),'rev-parse','HEAD'],capture_output=True,text=True,check=True).stdout.strip()
+    subprocess.run(['git','-C',str(rseed),'remote','add','origin',rurl],check=True)
+    subprocess.run(['git','-C',str(rseed),'push','-q','origin','HEAD:refs/heads/'+rbranch],check=True)
+    rst=r.RunStorage();rreceipts=rb/'result.json.SEGMENT_RECEIPTS'
+    with rst.archive_writes(archive):
+        archive.ingest(rlocal,rzr,rootr,ur[:4],rsize)
+        archive.begin(rcold,rzr,rootr,rsize)
+    rpub=pub.Publisher(rurl,rbranch,rexp,rb/'initial_scratch',rst,rootr,rsize,rrunid,receipt_dir=rreceipts)
+    rpub.publish(rlocal,rcold,1,archive,rst)
+    rlast=json.loads((rreceipts/'segment_00001.json').read_bytes())
+    # Add unpublished partial segment dirs to verify quarantine.
+    (rlocal/'segment_00002').mkdir();(rlocal/'segment_00002'/'partial_tail.bin').write_bytes(b'TAIL')
+    (rcold/'segment_00002').mkdir();(rcold/'segment_00002'/'partial_tail.bin').write_bytes(b'TAIL')
+    rresult=rb/'result.json';rarchive_root=rlocal;rremote_root=rcold
+    rclaim_l=rb/'claim_local.json';rclaim_r=rb/'claim_remote.json';rglobal=rb/'global_claim.json'
+    ra=types.SimpleNamespace(d_admission_file='not-real',user_authorization_file='not-real',d_admission_commit='not-real',user_authorization_commit='not-real',host_identity='not-real',
+        archive_root=str(rarchive_root),remote_archive_root=str(rremote_root),claim_file=str(rclaim_l),remote_claim_file=str(rclaim_r),result_file=str(rresult))
+    rpaths={k:str(Path(getattr(ra,k)).resolve()) for k in r.PATH_KEYS if k!='global_claim_file'}|{'global_claim_file':str(rglobal.resolve())}
+    rd=dict(run_id=rrunid,paths=rpaths);ru={};rdsha='fixture-D';rusha='fixture-U'
+    rinfo=json.loads(cli(['--preflight-only']).stdout) if False else None
+    # Build claims in the same layout as production without touching real global claim.
+    old_budget,old_size,old_roota,old_rootgz,old_global=r.BUDGET,r.SEGMENT_SIZE,r.ROOT_SHA,r.ROOT_GZ,r.GLOBAL_CLAIM_PATH
+    r.BUDGET=rbound;r.SEGMENT_SIZE=rsize;r.ROOT_SHA=rootr;r.ROOT_GZ=rb/'root.gz';r.GLOBAL_CLAIM_PATH=rglobal
+    (rb/'root.gz').write_bytes(rzr)
+    try:
+        rclaims=dict(r.claim_core(rd,{},rdsha,rusha,sha(RUNNER.read_bytes())),timestamp_unix=1234567890)
+        rcraw=canon(rclaims)+b'\n'
+        for cp in (rglobal,rclaim_l,rclaim_r):
+            r.create_claim(cp,rcraw)
+        # Need authority validator stub using patched BUDGET/ROOT etc.
+        calls2=[];rpubs=[]
+        def replay2(w):
+            i=w.base.cursor+1;calls2.append(i)
+            assert archive.decode(ur[i-1]['attempt'])['before']==w.digest()
+            return archive.uh.restore_uh2(archive.raw(ur[i-1]['boundary'])),archive.decode(archive.raw(ur[i-1]['event']))
+        def factory2(local,cold,storage):
+            p=pub.Publisher(rurl,rbranch,rlast['published'],rb/'resume_scratch',storage,rootr,rsize,rrunid,
+                            receipt_dir=rreceipts,resume_mode=True)
+            rpubs.append(p);return p
+        def rreceipts_fn(p):return [p,p.with_name(p.name+'.FAILURE_FALLBACK.json'),rb/'host_fallback']
+        with patch.multiple(r,validate_authority=lambda *a:(rd,ru,rdsha,rusha,sha(RUNNER.read_bytes())),receipt_paths=rreceipts_fn):
+            try:
+                with redirect_stdout(io.StringIO()):
+                    r.run_authorized(ra,step_fn=replay2,publisher_factory=factory2,production=False,resume=True)
+            except BaseException:
+                print('RESUME ERR',rresult.read_text() if rresult.exists() else 'no result',file=sys.stderr)
+                raise
+        rrec=json.loads(rresult.read_bytes());rsm=rrec['publication_summary']
+        assert rrec['state']=='PASS_FIXTURE_REPLAY_ONLY_NOT_ADMITTED' and rrec['executed'] is False
+        assert rrec['resumed_from_segment']==1 and rrec['resumed_from_count']==4 and rrec['completed']==10 and rrec['attempt_count']==10
+        assert calls2==[5,6,7,8,9,10] and rrec['resume_index']==1
+        assert rrec['publication_terminal']['terminal_complete'] is True
+        assert rsm['segment_count']==3 and rsm['receipt_count']==3 and len(list(rreceipts.iterdir()))==3
+        pq=Path(rrec['resume_quarantine'])
+        assert (pq/'archive'/'segment_00002'/'partial_tail.bin').read_bytes()==b'TAIL'
+        assert (pq/'cold_archive'/'segment_00002'/'partial_tail.bin').read_bytes()==b'TAIL'
+        assert Path(rrec['resume_journal_path']).is_file() and json.loads(Path(rrec['resume_journal_path']).read_bytes())['last_published_segment']==1
+        ok('resume_from_last_published_boundary',replayed=calls2,quarantined=len(rrec['resume_moved_paths']),receipts=3,terminal=True)
+    finally:
+        r.BUDGET=old_budget;r.SEGMENT_SIZE=old_size;r.ROOT_SHA=old_roota;r.ROOT_GZ=old_rootgz;r.GLOBAL_CLAIM_PATH=old_global
+
     # D4 local measured logical/allocated accounting and pre-write refusal.
     b=t/'accounting';b.mkdir();L=b/'local';R=b/'remote';q=b/'q'
     ledger=r.RunStorage()
@@ -684,10 +761,10 @@ with tempfile.TemporaryDirectory(prefix='uh2_v7_host_only_',dir=ROOT) as td:
     ok('allocated_prediction_prewrite_refusal',logical_candidate=1,path_absent=True)
     assert not os.path.lexists(real_global)
     trace=log.read_text().splitlines();assert trace and all(x=='ARMED' for x in trace),trace
-    result=dict(schema='uh2-origin200-long-runner-v12-host-preflight/v1',runner_sha256=info['runner_sha256'],static_preflight=info,
+    result=dict(schema='uh2-origin200-long-runner-v13-host-preflight/v1',runner_sha256=info['runner_sha256'],static_preflight=info,
                 tests=results,test_count=len(results),guard_armed=len(trace),guard_forbidden=0,guard_log=trace,guard_sha256=sha(GUARD_SOURCE.encode()),
                 native_calls=0,real_global_claim_created=False,external_admission=False,
                 limits=['synthetic Git identity only','local allocation prediction not universal filesystem proof','no true remote storage/quota/ENOSPC','no cross-host claim','no full run','name-based guard not universal proof','limited single-host cooperative scope candidate; native execute still hard-blocked pending D/user'])
-    (HERE/'uh2_origin200_long_runner_v12_preflight_result.json').write_bytes(canon(result)+b'\n')
+    (HERE/'uh2_origin200_long_runner_v13_preflight_result.json').write_bytes(canon(result)+b'\n')
     print('runner',info['runner_sha256'],'tests',len(results),'guard_armed',len(trace),'native_calls=0')
     sys.settrace(None)

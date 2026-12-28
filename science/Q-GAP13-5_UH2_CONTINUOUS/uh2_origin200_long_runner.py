@@ -20,6 +20,7 @@ if not __debug__:
 from pathlib import Path
 import errno, gzip, hashlib, json, os, re, shutil, socket, stat, subprocess, sys, time
 from contextlib import contextmanager
+from concurrent.futures import ThreadPoolExecutor
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -27,7 +28,7 @@ sys.path.insert(0, str(HERE))
 SRC = ROOT / 'bases/U1-R/src'
 ROOT_GZ = ROOT / 'artifacts/U1_R_UNIFIED/unified_history_v2/uh2_origin200_root.json.gz'
 HOST_RECEIPT_DIR = Path('/var/tmp').resolve()
-GLOBAL_CLAIM_PATH = HOST_RECEIPT_DIR / 'uh2_origin200_global_one_shot_claim.json'
+GLOBAL_CLAIM_PATH = HOST_RECEIPT_DIR / 'uh2_origin200_global_one_shot_claim_v13.json'
 ROOT_SHA = 'e941beb38a11d2e982d01ee6ea7f766b7c52b25b011717a77772fbbd7309c75e'
 ROOT_GZ_SHA = 'fecfe43a156bd41a37630eea64c791fb15fcaf2c9a334ff90fb0e7f60a179a5f'
 RUNNER_SCHEMA = 'u1r-uh2-origin200-long-runner-v1'
@@ -48,6 +49,9 @@ PUBLICATION_URL = 'https://github.com/www51cy/chatgpt_asm'
 PUBLICATION_BRANCH_PREFIX = 'run/uh2-origin200-'
 PUBLICATION_MODE = 'SYNC_STAGED_COLD_READBACK_PUBLISHED'
 CAPACITY_POLICY = 'SAFE_STOP_AT_STORAGE_BOUND_NO_RETRY'
+RESUME_POLICY = 'LAST_PUBLISHED_SEGMENT_BOUNDARY_V1'
+CONCURRENCY_POLICY = 'NATIVE_SEQUENTIAL_IO_COMPRESSION_THREADS_2'
+IO_COMPRESSION_WORKERS = 2
 WORST_CASE_SINGLE_COPY_BYTES = BUDGET * sum(CAPS.values())
 WORST_CASE_DUAL_COPY_BYTES = 2 * WORST_CASE_SINGLE_COPY_BYTES
 PATH_KEYS = ('archive_root', 'remote_archive_root', 'claim_file', 'remote_claim_file', 'result_file', 'global_claim_file')
@@ -69,7 +73,7 @@ FROZEN = {
     'science/Q-GAP13-5_UH2_CONTINUOUS/uh2_segment_archive.py': 'ee683b473fe8a5aea755364754f250daaee0272818c95a41e6f66e51b1b48a4e',
 }
 ENGINEERING_LOCKS = {
-    'science/Q-GAP13-5_UH2_CONTINUOUS/uh2_i08_segment_publication.py': 'f50c3855b2f7e8b1d2e37442150a54fc4a8990a9e9f8bceb68b51b8527564ca8',
+    'science/Q-GAP13-5_UH2_CONTINUOUS/uh2_i08_segment_publication.py': '4f16953e523a6d1b188b3a7b19752642a4655b3801cee0adad52fd8dd49a83b8',
     'artifacts/D09_I08_ORIGIN144/continuity/window.py': '8885ea4c9a4386c376f4273a2d482d65b6954ea183fcfcb48092de800d179d76',
     'artifacts/D09_I08_ORIGIN144/db_increment/publication.py': '6353eb124f14fceadb93e552ea7dfa416c02f40b595cd4e2fbf8d99fb4adaa6c',
     'artifacts/D09_I08_ORIGIN144/window_publish/publish.py': '0c8173bd264384716a068bb5c86957a8869dfac2404ccceced67d6846cd3bba6',
@@ -143,6 +147,8 @@ def check_static():
                 native_blocker=NATIVE_BLOCKER, production_scope=PRODUCTION_SCOPE,
                 publication_url=PUBLICATION_URL, publication_branch_prefix=PUBLICATION_BRANCH_PREFIX,
                 publication_mode=PUBLICATION_MODE, capacity_policy=CAPACITY_POLICY,
+                resume_policy=RESUME_POLICY, concurrency_policy=CONCURRENCY_POLICY,
+                io_compression_workers=IO_COMPRESSION_WORKERS,
                 git_scratch_fs_bytes=GIT_SCRATCH_FS_BYTES,
                 worst_case_single_copy_bytes=WORST_CASE_SINGLE_COPY_BYTES,
                 worst_case_dual_copy_bytes=WORST_CASE_DUAL_COPY_BYTES,
@@ -234,12 +240,13 @@ def validate_authority(d_path, u_path, host_identity, user_authorization_commit,
     if 'UH2' not in scope or '68488' not in scope: refusal('user scope missing UH2/68488')
     return d, u, sha(dp.read_bytes()), sha(up.read_bytes()), runner_sha
 
-PRODUCTION_FIELDS = ('production_scope', 'publication_url', 'publication_branch', 'publication_mode', 'capacity_policy')
+PRODUCTION_FIELDS = ('production_scope', 'publication_url', 'publication_branch', 'publication_mode', 'capacity_policy', 'resume_policy')
 
 def production_scope_status(d, u=None):
     expected = dict(production_scope=PRODUCTION_SCOPE, publication_url=PUBLICATION_URL,
                     publication_branch=PUBLICATION_BRANCH_PREFIX + str(d.get('run_id')),
-                    publication_mode=PUBLICATION_MODE, capacity_policy=CAPACITY_POLICY)
+                    publication_mode=PUBLICATION_MODE, capacity_policy=CAPACITY_POLICY,
+                    resume_policy=RESUME_POLICY)
     missing_d = [k for k in PRODUCTION_FIELDS if d.get(k) != expected[k]]
     if u is None:
         return dict(d_missing=missing_d, u_missing=[], ready=not missing_d)
@@ -661,16 +668,93 @@ def ensure_bounded_git_scratch(path, other_paths, size=GIT_SCRATCH_FS_BYTES):
     du=shutil.disk_usage(p)
     return dict(path=str(p),size_bytes=int(size),total_bytes=total,free_bytes=du.free,mounted_by_runner=True)
 
-def run_authorized(args, step_fn=None, publisher_factory=None, production=False):
+def claim_core(d,u,dsha,usha,runner_sha):
+    return dict(schema='u1r-uh2-origin200-long-claim-v1',
+                state='DURABLY_CLAIMED_BEFORE_FIRST_CALL',
+                runner_sha256=runner_sha,d_admission_sha256=dsha,user_authorization_sha256=usha,
+                root_sha256=ROOT_SHA,budget_transitions=BUDGET,host_identity=actual_host_identity(),
+                run_id=d['run_id'],bound_paths=d['paths'],one_shot_consumed=True,
+                no_retry_after_interruption=True)
+
+def verify_existing_claims(d,u,dsha,usha,runner_sha):
+    paths=[GLOBAL_CLAIM_PATH,Path(d['paths']['claim_file']),Path(d['paths']['remote_claim_file'])]
+    raws=[]
+    for p in paths:
+        if not p.is_file(): raise RuntimeError('resume claim missing: '+str(p))
+        raws.append(p.read_bytes())
+    if not (raws[0]==raws[1]==raws[2]): raise RuntimeError('resume claim bytes differ')
+    try: obj=json.loads(raws[0])
+    except Exception as exc: raise RuntimeError('resume claim JSON invalid: '+str(exc))
+    if raws[0]!=canon(obj)+b'\n': raise RuntimeError('resume claim noncanonical')
+    core=claim_core(d,u,dsha,usha,runner_sha)
+    for k,v in core.items():
+        if obj.get(k)!=v: raise RuntimeError('resume claim field mismatch: '+k)
+    if type(obj.get('timestamp_unix')) not in (int,float): raise RuntimeError('resume claim timestamp missing')
+    return sha(raws[0])
+
+def resume_prefix(local,remote,receipts_dir,result,archive_mod):
+    rd=Path(receipts_dir)
+    if not rd.is_dir(): raise RuntimeError('resume receipt directory missing')
+    files={}
+    for p in sorted(rd.iterdir()):
+        if not p.is_file(): continue
+        m=re.fullmatch(r'segment_(\d{5})\.json',p.name)
+        if not m: raise RuntimeError('unexpected receipt file in resume: '+p.name)
+        n=int(m.group(1));files[n]=p
+    if not files: raise RuntimeError('no published segment receipts to resume')
+    nums=sorted(files)
+    if nums!=list(range(1,nums[-1]+1)): raise RuntimeError('resume receipt segments not contiguous')
+    K=nums[-1]; last_raw=files[K].read_bytes()
+    try: last=json.loads(last_raw)
+    except Exception as exc: raise RuntimeError('resume last receipt invalid: '+str(exc))
+    if last_raw!=canon(last)+b'\n': raise RuntimeError('resume last receipt noncanonical')
+    last_count=last.get('count');last_head=last.get('head');last_published=last.get('published')
+    exp_count=min(K*SEGMENT_SIZE,BUDGET)
+    if last_count!=exp_count: raise RuntimeError(f'resume last receipt count {last_count} != {exp_count}')
+    # Quarantine unpublised/extra segments after K on local and cold archives.
+    resume_base=result.with_name(result.name+'.RESUME_QUARANTINE')
+    existing=sorted([p for p in resume_base.glob('resume_*') if p.is_dir()]) if resume_base.exists() else []
+    idx=max([int(p.name.split('_')[-1]) for p in existing]+[0])+1
+    qdir=resume_base/f'resume_{idx:04d}';qdir.mkdir(parents=True)
+    moved=[]
+    for label,base in (('archive',Path(local)),('cold_archive',Path(remote))):
+        for p in sorted(base.glob('segment_*')):
+            if not p.is_dir(): raise RuntimeError('unexpected segment object: '+str(p))
+            m=re.fullmatch(r'segment_(\d{5})',p.name)
+            if not m: raise RuntimeError('unexpected segment directory: '+str(p))
+            if int(m.group(1))>K:
+                dst=qdir/label/p.name;dst.parent.mkdir(parents=True,exist_ok=True)
+                shutil.move(str(p),str(dst));moved.append(dict(source=str(p),destination=str(dst)))
+    la=archive_mod.audit(Path(local),ROOT_SHA,last_count,last_head)
+    ra=archive_mod.audit(Path(remote),ROOT_SHA,last_count,last_head)
+    if la!=ra: raise RuntimeError('resume local/cold prefix audit mismatch')
+    if la.get('tail') is not None: raise RuntimeError('resume prefix has tail')
+    # Restore exact world from last published boundary.
+    bpath=archive_mod.segpath(Path(local),K)/archive_mod.name('boundary',last_count)
+    cp=archive_mod.raw(archive_mod.read(bpath))
+    if sha(cp)!=la['end_checkpoint_sha256']: raise RuntimeError('resume boundary hash mismatch')
+    w=archive_mod.uh.restore_uh2(cp)
+    if w.checkpoint()!=cp or w.base.cursor!=last_count or w.base.tick!=last_count: raise RuntimeError('resume world checkpoint mismatch')
+    # Verify receipt chain from disk using adapter helper.
+    from uh2_i08_segment_publication import verify_receipt_files
+    first=json.loads(files[1].read_bytes())
+    initial_head=first.get('previous_published_commit')
+    if not re.fullmatch(r'[0-9a-f]{40}',str(initial_head)): raise RuntimeError('resume initial commit missing')
+    chain_head=sha(last_raw)
+    vr=verify_receipt_files(rd,local,K,SEGMENT_SIZE,initial_head,chain_head)
+    if not vr['complete']: raise RuntimeError('resume receipt chain invalid: '+json.dumps(vr,sort_keys=True))
+    if vr['last_published_commit']!=last_published or vr['last_head']!=last_head or vr['last_count']!=last_count: raise RuntimeError('resume receipt last fields mismatch')
+    return dict(segment=K,count=last_count,head=last_head,published=last_published,initial_head=initial_head,
+                chain_head=chain_head,last_receipt=last,receipt_verify=vr,audit=la,world=w,
+                resume_index=idx,quarantine_dir=str(qdir),moved=moved)
+
+def run_authorized(args, step_fn=None, publisher_factory=None, production=False, resume=False):
     d, u, dsha, usha, runner_sha = validate_authority(args.d_admission_file, args.user_authorization_file, args.host_identity, args.user_authorization_commit, args.d_admission_commit)
     if production:
         validate_production_scope(d, u)
     native_default = bool(production and step_fn is None)
     if step_fn is None:
         if not production: refusal(NATIVE_BLOCKER)
-        # Real production path only: final D admission and user one-time
-        # authorization were validated above; ordinary fixture tests never
-        # reach this branch without an explicit fake callback.
         from u1r import unified_history_v2 as uh
         step_fn = uh.step_uh2
     local = Path(args.archive_root).resolve(); remote = Path(args.remote_archive_root).resolve()
@@ -681,16 +765,37 @@ def run_authorized(args, step_fn=None, publisher_factory=None, production=False)
     except Exception as exc:
         refusal(str(exc))
     qdir = result.with_name(result.name + '.QUARANTINE')
-    publish_scratch = result.with_name(result.name + '.PUBLISH_SCRATCH')
     publish_receipts_dir = result.with_name(result.name + '.SEGMENT_RECEIPTS')
     audit_local_path = result.with_name(result.name + '.LOCAL_AUDIT.json')
     audit_remote_path = result.with_name(result.name + '.REMOTE_AUDIT.json')
-    destinations = [local,remote,claim_l,claim_r,GLOBAL_CLAIM_PATH,qdir,publish_scratch,publish_receipts_dir,
-                    audit_local_path,audit_remote_path,*receipt_paths(result)]
-    if len(set(destinations))!=len(destinations) or any(x in y.parents or y in x.parents for i,x in enumerate(destinations) for y in destinations[i+1:]):
-        refusal('derived storage paths overlap')
-    if any(os.path.lexists(p) for p in destinations):
-        refusal('archive/claim/result/global-claim path already exists (no retry)')
+    resume_info=None; resume_journal_path=None; resume_publish_scratch=None
+    if resume:
+        if not result.parent.exists(): refusal('run parent missing')
+        if os.path.lexists(result) or os.path.lexists(audit_local_path) or os.path.lexists(audit_remote_path):
+            refusal('resume requires absent result/audit attachments')
+        if not local.is_dir() or not remote.is_dir(): refusal('resume archive roots missing')
+        archive_mod=__import__('uh2_segment_archive')
+        try:
+            resume_info=resume_prefix(local,remote,publish_receipts_dir,result,archive_mod)
+        except Exception as exc:
+            refusal('resume refused: '+str(exc))
+        resume_idx=resume_info['resume_index']
+        publish_scratch=result.with_name(result.name + f'.PUBLISH_SCRATCH_RESUME_{resume_idx:04d}')
+        resume_journal_path=result.with_name(result.name + f'.RESUME_{resume_idx:04d}.json')
+        if os.path.lexists(publish_scratch) or os.path.lexists(resume_journal_path):
+            refusal('resume scratch/journal path already exists')
+        claim_sha=verify_existing_claims(d,u,dsha,usha,runner_sha)
+        if not production:
+            # fixture-only resume still needs a work directory; no production tmpfs required
+            publish_scratch.mkdir(mode=0o700)
+    else:
+        publish_scratch = result.with_name(result.name + '.PUBLISH_SCRATCH')
+        destinations = [local,remote,claim_l,claim_r,GLOBAL_CLAIM_PATH,qdir,publish_scratch,publish_receipts_dir,
+                        audit_local_path,audit_remote_path,*receipt_paths(result)]
+        if len(set(destinations))!=len(destinations) or any(x in y.parents or y in x.parents for i,x in enumerate(destinations) for y in destinations[i+1:]):
+            refusal('derived storage paths overlap')
+        if any(os.path.lexists(p) for p in destinations):
+            refusal('archive/claim/result/global-claim path already exists (no retry)')
     if not remote.parent.exists(): refusal('remote root parent missing')
     try:
         check_resources(local, remote, 0)
@@ -705,6 +810,12 @@ def run_authorized(args, step_fn=None, publisher_factory=None, production=False)
             refusal('bounded git scratch unavailable: '+str(exc))
     storage = RunStorage(bounded_scratch_root=(publish_scratch if production else None),
                          bounded_scratch_cap=(GIT_SCRATCH_FS_BYTES if production else None))
+    if resume:
+        for root in (local,remote,publish_receipts_dir,result.with_name(result.name+'.RESUME_QUARANTINE')):
+            if root.exists(): storage.reconcile_tree(root,'resume_scan',False)
+        for cpath in (claim_l,claim_r,GLOBAL_CLAIM_PATH): storage.observe(cpath)
+        if storage.max_used() > STORAGE_BOUND - RECEIPT_RESERVE:
+            refusal('resume prefix already exceeds storage bound')
     publisher = None
     attempt_count = 0; completed = 0; fields = 0; local_bytes = 0; mirror_bytes = 0
     result_obj = dict(schema='u1r-uh2-origin200-long-result-v1', state='FAILED', executed=False,
@@ -713,47 +824,79 @@ def run_authorized(args, step_fn=None, publisher_factory=None, production=False)
                       production_mode=production, production_scope=PRODUCTION_SCOPE,
                       publication_url=PUBLICATION_URL, publication_branch=d.get('publication_branch'),
                       publication_mode=PUBLICATION_MODE, capacity_policy=CAPACITY_POLICY,
+                      resume_policy=RESUME_POLICY, concurrency_policy=CONCURRENCY_POLICY,
+                      io_compression_workers=IO_COMPRESSION_WORKERS,
                       bounded_git_scratch=scratch_info,
                       claim_global_sha256=None, claim_local_sha256=None, claim_remote_sha256=None,
                       attempt_count=0, completed=0, claim_status=dict.fromkeys(('global','local','remote'),'NOT_ATTEMPTED'),
                       no_retry_after_claim_attempt=True)
+    compression_pool=ThreadPoolExecutor(max_workers=IO_COMPRESSION_WORKERS) if production else None
     try:
-        claims = dict(schema='u1r-uh2-origin200-long-claim-v1',
-                      state='DURABLY_CLAIMED_BEFORE_FIRST_CALL', timestamp_unix=time.time(),
-                      runner_sha256=runner_sha, d_admission_sha256=dsha, user_authorization_sha256=usha,
-                      root_sha256=ROOT_SHA, budget_transitions=BUDGET, host_identity=actual_host_identity(),
-                      run_id=d['run_id'], bound_paths=d['paths'], one_shot_consumed=True,
-                      no_retry_after_interruption=True)
-        payload = canon(claims) + b'\n'
-        for name, path in (('global',GLOBAL_CLAIM_PATH),('local',claim_l),('remote',claim_r)):
-            result_obj['claim_status'][name] = 'ATTEMPTED_UNCERTAIN_NO_RETRY'
-            result_obj['claim_'+name+'_sha256'] = storage.claim(path,payload)
-            result_obj['claim_status'][name] = 'DURABLE_VERIFIED'
+        if resume:
+            claim_status={k:'DURABLE_VERIFIED' for k in ('global','local','remote')}
+            result_obj.update(claim_global_sha256=claim_sha,claim_local_sha256=claim_sha,claim_remote_sha256=claim_sha,
+                              claim_status=claim_status,
+                              resumed_from_segment=resume_info['segment'],resumed_from_count=resume_info['count'],
+                              resume_index=resume_info['resume_index'],resume_quarantine=resume_info['quarantine_dir'],
+                              resume_moved_paths=resume_info['moved'])
+            storage.claim(resume_journal_path,canon(dict(schema='UH2_RESUME_JOURNAL_V1',
+                runner_sha256=runner_sha,d_admission_sha256=dsha,user_authorization_sha256=usha,run_id=d['run_id'],
+                resume_index=resume_info['resume_index'],last_published_segment=resume_info['segment'],
+                last_published_count=resume_info['count'],last_published_head=resume_info['head'],
+                last_published_commit=resume_info['published'],receipt_chain_head=resume_info['chain_head'],
+                quarantine_dir=resume_info['quarantine_dir'],moved=resume_info['moved'],
+                resumed_at_unix=time.time()))+b'\n')
+            result_obj['resume_journal_path']=str(resume_journal_path)
+        else:
+            claims = dict(claim_core(d,u,dsha,usha,runner_sha),timestamp_unix=time.time())
+            payload = canon(claims) + b'\n'
+            for name, path in (('global',GLOBAL_CLAIM_PATH),('local',claim_l),('remote',claim_r)):
+                result_obj['claim_status'][name] = 'ATTEMPTED_UNCERTAIN_NO_RETRY'
+                result_obj['claim_'+name+'_sha256'] = storage.claim(path,payload)
+                result_obj['claim_status'][name] = 'DURABLE_VERIFIED'
         archive_mod = __import__('uh2_segment_archive')
-        # Frozen archive functions are unchanged; wrap only their host-side
-        # persist/mkdir entry points during this run.
         with storage.archive_writes(archive_mod):
-            root_gz = ROOT_GZ.read_bytes()
-            w, head0 = archive_mod.begin(local, root_gz, ROOT_SHA, SEGMENT_SIZE)
-            wr, head0r = archive_mod.begin(remote, root_gz, ROOT_SHA, SEGMENT_SIZE)
-            if head0 != head0r: raise RuntimeError('local/remote identity mismatch')
+            if resume:
+                w=resume_info['world']
+                head=resume_info['head']; last_count=resume_info['count']; K=resume_info['segment']
+                attempt_count=last_count; completed=last_count; fields=resume_info['audit']['fields']
+                # prefix payload size is accounted by storage scan; local_bytes reports prefix bytes baseline
+                local_bytes=0; mirror_bytes=0
+                n=K; start=0; first=None; entries={}
+            else:
+                root_gz = ROOT_GZ.read_bytes()
+                w, head0 = archive_mod.begin(local, root_gz, ROOT_SHA, SEGMENT_SIZE)
+                wr, head0r = archive_mod.begin(remote, root_gz, ROOT_SHA, SEGMENT_SIZE)
+                if head0 != head0r: raise RuntimeError('local/remote identity mismatch')
+                head=head0; last_count=0; n=0; start=0; first=None; entries={}
             if publisher_factory is None and production:
                 from uh2_i08_segment_publication import Publisher
                 init_head = sha((local/'identity.json').read_bytes())
-                def production_factory(local,remote,storage):
-                    return Publisher(PUBLICATION_URL, d['publication_branch'], None, publish_scratch/'work',
-                                     storage, ROOT_SHA, SEGMENT_SIZE, d['run_id'],
-                                     allow_production=True, initial_state_head=init_head,
-                                     receipt_dir=publish_receipts_dir)
+                if resume:
+                    def production_factory(local,remote,storage):
+                        return Publisher(PUBLICATION_URL, d['publication_branch'], resume_info['published'], publish_scratch/'work',
+                                         storage, ROOT_SHA, SEGMENT_SIZE, d['run_id'],
+                                         allow_production=True, initial_state_head=None,
+                                         receipt_dir=publish_receipts_dir)
+                else:
+                    def production_factory(local,remote,storage):
+                        return Publisher(PUBLICATION_URL, d['publication_branch'], None, publish_scratch/'work',
+                                         storage, ROOT_SHA, SEGMENT_SIZE, d['run_id'],
+                                         allow_production=True, initial_state_head=init_head,
+                                         receipt_dir=publish_receipts_dir)
                 publisher_factory = production_factory
             if publisher_factory is not None:
                 publisher = publisher_factory(local,remote,storage)
-            if production:
+            if resume:
+                if publisher is None or not hasattr(publisher,'attach_resume'): raise RuntimeError('resume publisher missing attach_resume')
+                publisher.attach_resume(local,resume_info['published'],resume_info['segment'],resume_info['count'],
+                    resume_info['head'],resume_info['audit']['end_checkpoint_sha256'],resume_info['initial_head'],
+                    resume_info['chain_head'],resume_info['last_receipt'])
+            elif production:
                 if publisher is None or not hasattr(publisher,'initialize'): raise RuntimeError('production publisher missing initialize')
                 publisher.initialize()
             tracker = archive_mod.Lifecycle('LONG_RUN', w.base.rows)
-            head = head0; n = 0; start = 0; first = None; entries = {}
-            for i in range(1, BUDGET + 1):
+            for i in range(last_count + 1, BUDGET + 1):
                 if i == 1 or (i - 1) % SEGMENT_SIZE == 0:
                     n = (i - 1) // SEGMENT_SIZE + 1
                     dseg = archive_mod.segpath(local, n); archive_mod.mkdir(dseg)
@@ -767,7 +910,11 @@ def run_authorized(args, step_fn=None, publisher_factory=None, production=False)
                 before_w = w
                 after, event = step_fn(before_w)
                 event_raw = canon(event); boundary_raw = after.checkpoint()
-                event_file = gz(event_raw); boundary_file = gz(boundary_raw)
+                if compression_pool is not None:
+                    fe=compression_pool.submit(gz,event_raw); fb=compression_pool.submit(gz,boundary_raw)
+                    event_file=fe.result(); boundary_file=fb.result()
+                else:
+                    event_file = gz(event_raw); boundary_file = gz(boundary_raw)
                 try:
                     checked_bytes('event', event_file); checked_bytes('boundary', boundary_file)
                 except ValueError:
@@ -792,8 +939,6 @@ def run_authorized(args, step_fn=None, publisher_factory=None, production=False)
                     image = archive_mod.close_image(n, start, i, head, ROOT_SHA, first, sha(w.checkpoint()), entries)
                     cb = canon(image)
                     archive_mod.persist(dseg / 'CLOSE.json', cb); local_bytes += len(cb); head = sha(cb)
-                    # Each mirrored file is projected BEFORE write by the same
-                    # budgeted frozen archive interface; failed prefixes persist.
                     mbytes = mirror_segment(local, remote, n, archive_mod,publisher,storage); mirror_bytes += mbytes
             check_resources(local, remote, storage.max_used())
             local_audit = archive_mod.audit(local, ROOT_SHA, BUDGET, head)
@@ -848,6 +993,9 @@ def run_authorized(args, step_fn=None, publisher_factory=None, production=False)
         except Exception as receipt_exc:
             raise RuntimeError('fatal: ' + str(exc) + '; failure receipt persistence failed: ' + str(receipt_exc))
         raise SystemExit(2)
+    finally:
+        if compression_pool is not None:
+            compression_pool.shutdown(wait=True)
 
 def main(argv=None):
     import argparse
@@ -855,6 +1003,7 @@ def main(argv=None):
     ap.add_argument('--preflight-only', action='store_true')
     ap.add_argument('--validate-authority-only', action='store_true')
     ap.add_argument('--execute-after-d-admission', action='store_true')
+    ap.add_argument('--resume-after-interruption', action='store_true')
     ap.add_argument('--d-admission-file'); ap.add_argument('--user-authorization-file')
     ap.add_argument('--user-authorization-commit'); ap.add_argument('--d-admission-commit')
     ap.add_argument('--archive-root'); ap.add_argument('--remote-archive-root')
@@ -863,6 +1012,8 @@ def main(argv=None):
     args = ap.parse_args(argv)
     if sum((args.preflight_only,args.validate_authority_only,args.execute_after_d_admission)) != 1:
         refusal('exactly one mode required')
+    if args.resume_after_interruption and not args.execute_after_d_admission:
+        refusal('--resume-after-interruption requires --execute-after-d-admission')
     if args.preflight_only:
         if len(sys.argv) > 2: refusal('preflight-only takes no other arguments')
         forbidden = []
@@ -889,7 +1040,7 @@ def main(argv=None):
     if not args.execute_after_d_admission: refusal('explicit --preflight-only or --execute-after-d-admission required')
     need = ['d_admission_file', 'user_authorization_file', 'd_admission_commit', 'user_authorization_commit', 'archive_root', 'remote_archive_root', 'claim_file', 'remote_claim_file', 'result_file', 'host_identity']
     if any(not getattr(args, n) for n in need): refusal('missing execute binding argument')
-    run_authorized(args, production=True); return 0
+    run_authorized(args, production=True, resume=args.resume_after_interruption); return 0
 
 if __name__ == '__main__':
     main()

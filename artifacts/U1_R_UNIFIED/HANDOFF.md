@@ -1279,3 +1279,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-28 A · v12 一次运行按用户指令中断与续传/并发重设计要求
 
 [记录](../../decisions/A_UH2_RUN_20261228_INTERRUPTED_AND_NEXT_RESUME_DESIGN.md)。用户要求重新做断电续传、多线程/多进程后，SIGTERM中断已授权v12运行（exit143，约44min），已发布3/536段；segment4本地128步/CLOSE已生成但未PUBLISHED，cold部分363文件，tmpfs scratch保留挂载，claims保留；旧授权/run_id不可重试。冻结UH2步为强顺序链不能并行原同步；并发仅限I/O/压缩/哈希/受控发布。拟v13仅从最后远端PUBLISHED整段边界恢复，quarantine未发布段/未知attempt，需独立D准入与用户新版本绑定授权；当前未启动新原生。
+
+
+## 2026-12-28 A · UH2 v13 断电续传与受控并发候选
+
+[裁决](../../decisions/A_UH2_V13_RESUME_AND_CONTROLLED_CONCURRENCY.md) · [runner v13](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_origin200_long_runner.py) · [I08适配器](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_i08_segment_publication.py) · [v13预检](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_origin200_long_runner_v13_preflight_result.json) · [v13集成](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_i08_v13_segment_integration_result.json)。继承v12中断与用户续传/并发指令。runner SHA1b9f8bd3…、adapter SHA4f16953e…：新增resume_policy与--resume-after-interruption；从最后磁盘回执认可的PUBLISHED整段K恢复，quarantine未发布段、校验local/cold前缀、恢复boundary world、验证既有claims、新tmpfs scratch、attach_resume核验远端状态/回执/tip、写resume日志；新全局claim_v13.json；生产2线程压缩，原生步顺序。双seed 52项、16 guard、0原生；resume fixture与v11集成10拍通过。仍BLOCKED_NOT_ADMITTED待独立D准入与用户v13新授权；容量边界保留。

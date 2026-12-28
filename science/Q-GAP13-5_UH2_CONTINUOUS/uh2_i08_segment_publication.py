@@ -70,6 +70,60 @@ def locked(storage):
     ns['pack_loop']=compile(ast.fix_missing_locations(ast.Module(body=[lp],type_ignores=[])),'<I08 pack loop: selected delta>','exec')
     return ns
 
+def verify_receipt_files(receipt_dir,local,expected_segments,size,initial_head,chain_head):
+    expected=int(expected_segments);rd=Path(receipt_dir)
+    out=dict(schema='UH2_RECEIPT_CHAIN_VERIFY_V1',expected_count=expected,present_count=0,disk_file_count=0,
+             missing_count=0,missing_first=[],unexpected_files=[],chain_valid=False,complete=False,
+             chain_head=None,last_segment=None,last_published_commit=None,last_head=None,last_manifest_sha256=None,
+             last_staged=None,last_count=None,error_count=0,errors_first=[])
+    errors=[]
+    if expected<0:raise ValueError('expected segments')
+    if not rd.is_dir():
+        if expected==0:out.update(chain_valid=True,complete=True,chain_head=None);return out
+        errors.append('receipt_dir missing');out['error_count']=len(errors);out['errors_first']=[x[:160] for x in errors[:8]];return out
+    files={p.name:p for p in rd.iterdir() if p.is_file()}
+    out['disk_file_count']=len(files)
+    unexpected=sorted(nm for nm in files if not re.fullmatch(r'segment_\d{5}\.json',nm))
+    out['unexpected_files']=unexpected[:16]
+    missing=[];prev=None;chain_ok=True;last=None;present=0
+    for n in range(1,expected+1):
+        name=f'segment_{n:05d}.json';p=rd/name
+        if not p.is_file():missing.append(n);chain_ok=False;continue
+        present+=1;raw=p.read_bytes();digest=arc.sha(raw)
+        try:
+            obj=json.loads(raw)
+            need(raw==arc.canon(obj)+b'\n','noncanonical receipt bytes')
+            need(obj.get('segment')==n,'segment ordinal')
+            need(obj.get('previous_receipt_sha256')==prev,'previous receipt hash link')
+            if n==1:need(obj.get('previous_published_commit')==initial_head,'first previous published commit')
+            elif last is not None:need(obj.get('previous_published_commit')==last.get('published'),'published commit link')
+            need(re.fullmatch(r'[0-9a-f]{64}',str(obj.get('manifest_sha256'))),'manifest sha')
+            need(re.fullmatch(r'[0-9a-f]{40}',str(obj.get('staged'))) and re.fullmatch(r'[0-9a-f]{40}',str(obj.get('published'))),'commit ids')
+            if local is not None:
+                close=Path(local)/f'segment_{n:05d}'/'CLOSE.json'
+                need(close.is_file() and arc.sha(close.read_bytes())==obj.get('head'),'receipt head vs local CLOSE')
+                cobj=arc.decode(close.read_bytes())
+                need(cobj.get('segment')==n and cobj.get('end')==obj.get('count'),'receipt count/segment vs local CLOSE')
+            last=obj
+        except Exception as exc:
+            chain_ok=False;errors.append(f'segment {n}: {exc}')
+        prev=digest
+    if missing:errors.append(f'missing segments {missing[:8]}')
+    if unexpected:errors.append('unexpected receipt files')
+    if expected==0 and files:chain_ok=False;errors.append('unexpected receipts for zero segments')
+    head_ok=(prev==chain_head) or (expected==0 and prev is None and chain_head is None)
+    if not head_ok:chain_ok=False;errors.append('chain head mismatch')
+    out.update(present_count=present,missing_count=len(missing),missing_first=missing[:16],chain_valid=chain_ok,
+               complete=chain_ok and not missing and not unexpected and len(files)==expected and prev==chain_head,
+               chain_head=prev,last_segment=(last.get('segment') if last else None),
+               last_published_commit=(last.get('published') if last else None),
+               last_head=(last.get('head') if last else None),
+               last_manifest_sha256=(last.get('manifest_sha256') if last else None),
+               last_staged=(last.get('staged') if last else None),
+               last_count=(last.get('count') if last else None),
+               error_count=len(errors),errors_first=[x[:160] for x in errors[:8]])
+    return out
+
 class Publisher:
     """Synchronous closed-segment publication through a cooperative Git ref.
 
@@ -82,11 +136,11 @@ class Publisher:
     artifacts are retained. The caller owns the source/cold archive roots and
     storage ledger.
     """
-    def __init__(self,url,branch,expected,work,storage,root_sha,segment_size,run_id,allow_production=False,initial_state_head=None,receipt_dir=None):
+    def __init__(self,url,branch,expected,work,storage,root_sha,segment_size,run_id,allow_production=False,initial_state_head=None,receipt_dir=None,resume_mode=False):
         if allow_production:
             need(re.fullmatch(r'run/uh2-origin200-[A-Za-z0-9._-]+',branch),'production ref pattern')
-            need(expected is None,'production publisher expects initialization')
-            need(type(initial_state_head) is str and re.fullmatch(r'[0-9a-f]{64}',initial_state_head),'initial state head')
+            need(expected is None or bool(re.fullmatch(r'[0-9a-f]{40}',str(expected))),'production expected head')
+            need(initial_state_head is None or (type(initial_state_head) is str and re.fullmatch(r'[0-9a-f]{64}',initial_state_head)),'initial state head')
             need(url=='https://github.com/www51cy/chatgpt_asm','production endpoint only')
             broot=getattr(storage,'bounded_scratch_root',None)
             wpath=Path(work).resolve()
@@ -98,13 +152,13 @@ class Publisher:
         need(url.startswith('file://') or url in ('https://github.com/www51cy/chatgpt_asm','https://github.com/www51cy/chatgpt_asm.git'),'candidate endpoint only')
         self.url,self.ref,self.expected=url,'refs/heads/'+branch,expected
         self.allow_production=allow_production;self.initial_state_head=initial_state_head
-        self.initialized=(expected is not None);self.init_snapshot=None
+        self.initialized=(expected is not None and not allow_production and not resume_mode);self.init_snapshot=None
         self.work=Path(work);self.storage=storage;self.root_sha=root_sha
         self.size=segment_size;self.run_id=run_id;self.head=None;self.count=0;self.seq=0;self.last_checkpoint=root_sha
         self.receipts=[];self.failed=False;self.peak_logical=0;self.peak_allocated=0
         self.receipt_dir=Path(receipt_dir) if receipt_dir is not None else None
         self.receipt_chain_head=None;self.last_receipt_path=None;self._verify_context=None
-        self.initial_head=expected
+        self.initial_head=expected if not allow_production else initial_state_head
         self.ns=locked(storage);self.ns.update(REF=self.ref,git=self.git)
         self.storage.checked(self.work,0,lambda:self.work.mkdir(),directory=True)
     def remote_tip(self):
@@ -114,57 +168,24 @@ class Publisher:
         return lines[0].split()[0]
     def verify_receipt_chain(self,local=None,expected_segments=None):
         expected=self.seq if expected_segments is None else int(expected_segments)
-        rd=self.receipt_dir
-        if expected<0:raise ValueError('expected segments')
-        out=dict(schema='UH2_RECEIPT_CHAIN_VERIFY_V1',expected_count=expected,present_count=0,disk_file_count=0,
-                 missing_count=0,missing_first=[],unexpected_files=[],chain_valid=False,complete=False,
-                 chain_head=None,last_segment=None,last_published_commit=None,last_head=None,error_count=0,errors_first=[])
-        errors=[]
-        if rd is None:
-            if expected==0:out.update(chain_valid=True,complete=True,chain_head=None)
-            else:errors.append('receipt_dir missing')
-            out['error_count']=len(errors);out['errors_first']=[x[:160] for x in errors[:8]]
-            return out
-        files={p.name:p for p in rd.iterdir() if p.is_file()} if rd.is_dir() else {}
-        out['disk_file_count']=len(files)
-        unexpected=sorted(nm for nm in files if not re.fullmatch(r'segment_\d{5}\.json',nm))
-        out['unexpected_files']=unexpected[:16]
-        missing=[];prev=None;chain_ok=True;last=None;present=0
-        for n in range(1,expected+1):
-            name=f'segment_{n:05d}.json';p=rd/name
-            if not p.is_file():
-                missing.append(n);chain_ok=False;continue
-            present+=1;raw=p.read_bytes();digest=arc.sha(raw)
-            try:
-                obj=json.loads(raw)
-                need(raw==arc.canon(obj)+b'\n','noncanonical receipt bytes')
-                need(obj.get('segment')==n,'segment ordinal')
-                need(obj.get('previous_receipt_sha256')==prev,'previous receipt hash link')
-                if n==1:need(obj.get('previous_published_commit')==self.initial_head,'first previous published commit')
-                elif last is not None:need(obj.get('previous_published_commit')==last.get('published'),'published commit link')
-                need(re.fullmatch(r'[0-9a-f]{64}',str(obj.get('manifest_sha256'))),'manifest sha')
-                need(re.fullmatch(r'[0-9a-f]{40}',str(obj.get('staged'))) and re.fullmatch(r'[0-9a-f]{40}',str(obj.get('published'))),'commit ids')
-                if local is not None:
-                    close=Path(local)/f'segment_{n:05d}'/'CLOSE.json'
-                    need(close.is_file() and arc.sha(close.read_bytes())==obj.get('head'),'receipt head vs local CLOSE')
-                    cobj=arc.decode(close.read_bytes())
-                    need(cobj.get('segment')==n and cobj.get('end')==obj.get('count'),'receipt count/segment vs local CLOSE')
-                last=obj
-            except Exception as exc:
-                chain_ok=False;errors.append(f'segment {n}: {exc}')
-            prev=digest
-        if missing:errors.append(f'missing segments {missing[:8]}')
-        if unexpected:errors.append('unexpected receipt files')
-        if expected==0 and files:chain_ok=False;errors.append('unexpected receipts for zero segments')
-        if expected==0 and not rd.exists():chain_ok=True
-        head_ok=(prev==self.receipt_chain_head) or (expected==0 and prev is None and self.receipt_chain_head is None)
-        if not head_ok:chain_ok=False;errors.append('chain head mismatch')
-        out.update(present_count=present,missing_count=len(missing),missing_first=missing[:16],chain_valid=chain_ok,
-                   complete=chain_ok and not missing and not unexpected and len(files)==expected and prev==self.receipt_chain_head,
-                   chain_head=prev,last_segment=(last.get('segment') if last else None),
-                   last_published_commit=(last.get('published') if last else None),
-                   last_head=(last.get('head') if last else None),
-                   error_count=len(errors),errors_first=[x[:160] for x in errors[:8]])
+        return verify_receipt_files(self.receipt_dir,local,expected,self.size,self.initial_head,self.receipt_chain_head)
+    def attach_resume(self,local,expected_published,seq,count,head,last_checkpoint,initial_head,receipt_chain_head,last_receipt):
+        need(not self.failed and not self.initialized,'resume attach state')
+        self.failed=True
+        need(self.allow_production or isinstance(self.expected,str),'resume mode')
+        self.initial_head=initial_head
+        self.receipt_chain_head=receipt_chain_head
+        self.resumed_last_receipt=last_receipt
+        out=verify_receipt_files(self.receipt_dir,local,seq,self.size,initial_head,receipt_chain_head)
+        need(out['complete'] and out['last_segment']==seq,'resume receipt chain invalid')
+        need(out['last_published_commit']==expected_published,'resume receipt published mismatch')
+        need(out['last_head']==head and out['last_count']==count,'resume receipt head/count mismatch')
+        need(out['last_manifest_sha256']==last_receipt.get('manifest_sha256') and out['last_staged']==last_receipt.get('staged'),'resume receipt last mismatch')
+        self.expected=expected_published;self.seq=seq;self.count=count;self.head=head;self.last_checkpoint=last_checkpoint
+        rb=self.work/f'resume_readback_{seq:05d}';self.fresh(rb,expected_published,f'segment_{seq:05d}')
+        need(self.read_state(rb)==dict(schema=SCHEMA,run_id=self.run_id,root=self.root_sha,phase='PUBLISHED',seq=seq,count=count,head=head,manifest_sha256=last_receipt.get('manifest_sha256'),staged_commit=last_receipt.get('staged')),'resume remote state mismatch')
+        need(self.remote_tip()==expected_published,'resume remote tip mismatch')
+        self.initialized=True;self.failed=False
         return out
     def verify_terminal(self,local,expected_segments):
         ch=self.verify_receipt_chain(local,expected_segments)
@@ -178,7 +199,7 @@ class Publisher:
                   remote_error=tip_err,terminal_complete=bool(ch['complete'] and tip==self.expected and tip is not None))
         return ch
     def summary(self,local=None,expected_segments=None):
-        last=self.receipts[-1] if self.receipts else None
+        last=self.receipts[-1] if self.receipts else getattr(self,'resumed_last_receipt',None)
         chain=self.verify_receipt_chain(local,expected_segments) if (local is not None or expected_segments is not None) else None
         return dict(schema=RECEIPT_SUMMARY_SCHEMA,segment_count=self.seq,
                     receipt_count=(chain['present_count'] if chain is not None else len(self.receipts)),

@@ -12,6 +12,8 @@
 <!-- CURRENT_STATE_BEGIN -->
 <!-- CURRENT_MAP_NODE: S01 -->
 
+**2026-12-28 A/D · v9 独立最终复审否决，BLOCKED_NOT_ADMITTED。** [A裁决](decisions/A_UH2_V9_FINAL_ADMISSION_BLOCK_AND_D_HANDOFF.md) · [独立D](science/Q-GAP13-5_UH2_CONTINUOUS/D_UH2_ORIGIN200_V9_INDEPENDENT_FINAL_REVIEW.md) · [A原件](science/Q-GAP13-5_UH2_CONTINUOUS/a_uh2_v9_production_blockers_result.json) · [D原件](science/Q-GAP13-5_UH2_CONTINUOUS/d_v9_targeted_counterexamples_result.json)。精确d7ebc47e，15冻结+5工程锁20/20匹配，双seed 41项一致/16 guard/0 native；三个P0：536段成功/失败回执必超65536B，三回退全拒；真实隔离128KiB Git初始化写后达458752B才拒；独立D以JCC1b单拍旧档复现STAGED后191B对象单字节损坏仍报PUBLISHED、47字段一致却最终对象哈希不符。D为另设逻辑窗口、共享执行环境，未认证d282宿主。只修复这三项（有界回执链、真实Git写前额度与残件、最终PUBLISHED对象冷核验）及只读字段一致性；v8小样本结项不重复，禁止真实claim/原生/凭证，68488未消费。修订后独立D复审及用户本人一次性精确授权；GAP13/U10/Φ OPEN，9b/10未过。
+
 **2026-12-28 A · UH2 v9 生产接合候选完成；容量/终止边界明确，仍未获独立D与用户授权（BLOCKED_NOT_ADMITTED）。** [裁决](decisions/A_UH2_V9_PRODUCTION_BINDING_AND_CAPACITY_POLICY.md) · [runner v9](science/Q-GAP13-5_UH2_CONTINUOUS/uh2_origin200_long_runner.py) · [I08适配器](science/Q-GAP13-5_UH2_CONTINUOUS/uh2_i08_segment_publication.py) · [v9预检](science/Q-GAP13-5_UH2_CONTINUOUS/uh2_origin200_long_runner_v9_preflight_result.json)。接受6499ef77独立冷回读审计，目标10拍测试结项。v9 runner SHA8690d8ec…、adapter SHA471585e2…，生产CLI默认step_uh2，但强制D/user含production_scope/publication/capacity字段；生产Publisher仅接受run/uh2-origin200-<run_id>并一次性UNARMED初始化+冷读回读，测试ref与生产ref互不冒用；fake生产路径仅PASS_PRODUCTION_MECHANICS_FIXTURE_NOT_ADMITTED/executed=false。双seed 41项一致、16 guard、0原生、真实claim未建；既有10拍本地集成仍过。容量保留9.546GB同步双副本上限，最坏双份12.343GB超2.797GB，按STOP_AT_STORAGE_BOUND_NO_RETRY写前安全停止并保留前缀/回执，不保证全长成功；真实远端68488容量/留存未证。无真实D准入/用户68488授权，禁止原生；GAP13/U10/Φ OPEN，9b/10未过。
 
 

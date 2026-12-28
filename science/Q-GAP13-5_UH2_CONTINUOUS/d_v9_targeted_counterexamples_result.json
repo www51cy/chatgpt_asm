@@ -1,0 +1,63 @@
+{
+  "auth_issued": false,
+  "guard_u1r_calls": 20944,
+  "native_calls": 0,
+  "production_fields": {
+    "authority_validation_stubbed": true,
+    "exec_rejects_empty_user_production_fields": "REFUSED: BLOCKED_NOT_ADMITTED: user production scope/publication/capacity binding missing/mismatch",
+    "production_fields_ready_with_empty_user_production_fields": true,
+    "user_url_mode_explicit_mismatch_accepted": true,
+    "user_url_mode_missing_accepted": true
+  },
+  "production_ref_created": false,
+  "published_integrity": {
+    "actual_published_state": {
+      "count": 1,
+      "head": "ea16fd1e34030b64a77260c649acb5b8dc37a233b59937fb423361fec2ed3cf2",
+      "manifest_sha256": "ac08b6620dc96d0bc5cd4834d86f58b9e40e976fd7b948581de4244fec3719b8",
+      "phase": "PUBLISHED",
+      "root": "fff0cbbebb4e21215834e157f62e832a5b72379dc982a340bea12fefa8b95681",
+      "run_id": "fixture-d-v9-1",
+      "schema": "UH2_I08_CLOSED_SEGMENT_FIXTURE_V1",
+      "seq": 1,
+      "staged_commit": "8f55b9ac3ba390127edef0afa229ebe286e6f4a1"
+    },
+    "corrupted_fixture_object": {
+      "bytes": 191,
+      "changed_sha256": "b46abfff0806aac51b6348c417e502b348a20dd06e1413426afa05376d0db01b",
+      "expected_sha256": "02da818d6878abd16b74525a89f7006e8e68ecf0cca5dd54756ea2d19f5e3cc8",
+      "path": "data/segment_00001/objects/02da818d6878abd16b74525a89f7006e8e68ecf0cca5dd54756ea2d19f5e3cc8"
+    },
+    "field_count": 47,
+    "git_tip_matches_receipt": true,
+    "local_cold_audits_equal": true,
+    "manifest_expected_hash_but_published_mismatch": true,
+    "phase": "PUBLISHED",
+    "publication_reported_success": true,
+    "published": "7195ea53a8c00798a6df55f7d4bb12f1965ba00c",
+    "published_blob_sha256": "b46abfff0806aac51b6348c417e502b348a20dd06e1413426afa05376d0db01b",
+    "restored_bytes": 3063,
+    "scope": "local file:// test branch only",
+    "scratch_retired": true,
+    "source_fixture_count": 1,
+    "staged": "8f55b9ac3ba390127edef0afa229ebe286e6f4a1",
+    "staged_blob_sha256": "02da818d6878abd16b74525a89f7006e8e68ecf0cca5dd54756ea2d19f5e3cc8"
+  },
+  "real_global_claim_created": false,
+  "receipt": {
+    "attempted_writes": 0,
+    "full_segments": 536,
+    "hash_values_only_lower_bound": 111488,
+    "receipt_cap": 65536,
+    "receipt_error": "failure receipt could not be persisted: [{\"error\": \"ValueError\", \"existing_path_must_be_preserved\": false, \"message\": \"failure receipt exceeds cap\", \"target\": \"TEST_DIR/fixture.json\"}, {\"error\": \"ValueError\", \"existing_path_must_be_preserved\": false, \"message\": \"failure receipt exceeds cap\", \"target\": \"TEST_DIR/fixture.json.FAILURE_FALLBACK.json\"}, {\"error\": \"ValueError\", \"existing_path_must_be_preserved\": false, \"message\": \"failure receipt exceeds cap\", \"target\": \"TEST_DIR/fixture.json.UH2_FAILURE_UNCERTAIN.json\"}]",
+    "representative_first_over_cap_segment": 66,
+    "representative_full_bytes": 539603
+  },
+  "reviewed_commit": "d7ebc47efb2503d8c979348fc9aa0030b7c894e7",
+  "reviewed_files": {
+    "uh2_i08_segment_publication.py": "471585e214fdfc0b814915451c34ae5636744bccfa638bd4fbfba0c116dd06d2",
+    "uh2_origin200_long_runner.py": "8690d8eccff3224e7f186d941465408eb4e356eca71abaedb9f68504ea0d33a5",
+    "verify_uh2_origin200_long_runner.py": "8617c9cd8a290d54ecfc0af3cd28f90408ca01cfba6c7fe31ea3718ede707c97"
+  },
+  "schema": "D_UH2_V9_TARGETED_COUNTEREXAMPLES_1"
+}

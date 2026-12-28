@@ -1,0 +1,125 @@
+{
+  "fixture_budget": 10,
+  "fixture_root": "fff0cbbebb4e21215834e157f62e832a5b72379dc982a340bea12fefa8b95681",
+  "host_identity": "4a300aaefe1b:90f7ad191093bd0b",
+  "limits": [
+    "file:// isolated Git endpoint; not designated host",
+    "Git internal temporary high-water and service quota unproven",
+    "fixture-only ref and synthetic authority; no production native entry"
+  ],
+  "native_calls": 0,
+  "read_only_observer_phase_calls": {
+    "age_one": 102,
+    "gate_one": 102,
+    "input_one": 102
+  },
+  "real_global_claim_created": false,
+  "results": {
+    "interruption_after_staged": {
+      "actual_local_git_exit": true,
+      "failed_receipt": "FAILED",
+      "local_close_preserved": true,
+      "next_attempt": false,
+      "remote_phase": "STAGED",
+      "replay_callbacks": 4,
+      "retry_refused": true,
+      "scratch_preserved": true,
+      "storage_uncertain": true,
+      "summary": {
+        "chain_head": null,
+        "last_head": null,
+        "last_manifest_sha256": null,
+        "last_published_commit": null,
+        "last_published_count": 0,
+        "last_receipt_path": null,
+        "last_segment": 0,
+        "publisher_failed": true,
+        "receipt_count": 0,
+        "receipt_file_cap": 16384,
+        "receipts_dir": "/workspace/scratch/eaf963060a5a/v10_audit/repo/uh2_i08_v8_fixture_e189a4ys/cold-failure/receipts",
+        "schema": "UH2_SEGMENT_RECEIPT_SUMMARY_V1",
+        "segment_count": 0
+      }
+    },
+    "moved_residual": {
+      "emergency_receipt": true,
+      "next_write_refused": true,
+      "residual_allocated": 4096,
+      "residual_bytes": 1107,
+      "retained": {
+        "accounting_uncertain": true,
+        "allocated_bytes": 12288,
+        "effective_allocated_bytes": 12288,
+        "effective_logical_bytes": 1107,
+        "logical_bytes": 1107,
+        "receipt_reserve_bytes": 1048576,
+        "reserved_allocated_bytes": 0,
+        "reserved_logical_bytes": 0,
+        "retained_allocated_bytes": 8192,
+        "retained_inodes": 2,
+        "retained_logical_bytes": 1107,
+        "tracked_paths": 2,
+        "uncertain_operations": 1,
+        "unique_inodes": 1
+      }
+    },
+    "successful_replay": {
+      "archive_equal": true,
+      "archive_files": 45,
+      "branch": "test/uh2-i08-success",
+      "publication_summary": {
+        "chain_head": "1c3bccfe030f79a72bdfe5d98e82f9bce0f9ff2c98e135f78f809c397854a5c7",
+        "last_head": "ccfc80307fb9cfd0b3af8bd34d71d4ed9d51882bfab453563141ae60ca2f50c9",
+        "last_manifest_sha256": "8fb4b3779095f1446d6c67a29af34b104710fce7af4baf1b4735239f433bb659",
+        "last_published_commit": "9b7b35b81100289012fdba049b5f4ac202d64bb1",
+        "last_published_count": 10,
+        "last_receipt_path": "/workspace/scratch/eaf963060a5a/v10_audit/repo/uh2_i08_v8_fixture_e189a4ys/success/receipts/segment_00003.json",
+        "last_segment": 3,
+        "publisher_failed": false,
+        "receipt_count": 3,
+        "receipt_file_cap": 16384,
+        "receipts_dir": "/workspace/scratch/eaf963060a5a/v10_audit/repo/uh2_i08_v8_fixture_e189a4ys/success/receipts",
+        "schema": "UH2_SEGMENT_RECEIPT_SUMMARY_V1",
+        "segment_count": 3
+      },
+      "recorded_event_json_and_checkpoint_equal": 10,
+      "remote_head": "9b7b35b81100289012fdba049b5f4ac202d64bb1",
+      "remote_phase": "PUBLISHED",
+      "remote_state": {
+        "count": 10,
+        "head": "ccfc80307fb9cfd0b3af8bd34d71d4ed9d51882bfab453563141ae60ca2f50c9",
+        "manifest_sha256": "8fb4b3779095f1446d6c67a29af34b104710fce7af4baf1b4735239f433bb659",
+        "phase": "PUBLISHED",
+        "root": "fff0cbbebb4e21215834e157f62e832a5b72379dc982a340bea12fefa8b95681",
+        "run_id": "fixture-success",
+        "schema": "UH2_I08_CLOSED_SEGMENT_FIXTURE_V1",
+        "seq": 3,
+        "staged_commit": "b85327f414a66e825a1d6a238c5dcc5c9b54c08b"
+      },
+      "replay_callbacks": 10,
+      "segment_receipt_source_files": [
+        19,
+        17,
+        9
+      ],
+      "storage_before_receipt": {
+        "accounting_uncertain": false,
+        "allocated_bytes": 438272,
+        "effective_allocated_bytes": 438272,
+        "effective_logical_bytes": 64367,
+        "logical_bytes": 64367,
+        "receipt_reserve_bytes": 1048576,
+        "reserved_allocated_bytes": 0,
+        "reserved_logical_bytes": 0,
+        "retained_allocated_bytes": 0,
+        "retained_inodes": 0,
+        "retained_logical_bytes": 0,
+        "tracked_paths": 197,
+        "uncertain_operations": 0,
+        "unique_inodes": 107
+      },
+      "verified_fields": 470
+    }
+  },
+  "schema": "UH2_I08_V10_INTEGRATION_FIXTURE_1"
+}

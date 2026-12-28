@@ -1,0 +1,66 @@
+{
+  "auth_issued": false,
+  "cross_segment_published_integrity": {
+    "actual_final_published": "c377a0f1706e6ecd19f4c26c3c7556784e91f33e",
+    "actual_prior_published": "4a37639e3e668fe1792aa003c434153d715ce192",
+    "actual_second_staged": "f31c74b3f8bfd82d755a651c378b654c1c968e4a",
+    "earlier_object_manifest_mismatch": true,
+    "executed": false,
+    "final_published_blob_sha256": "c6530442aa6cb2da7f0ae739a042b2fbf447d0b536494f7c64efbb3f36f1188c",
+    "first_published_blob_sha256": "0a552e383cd9f02c2740d145e23bab997189bd367ce8267b5d3ed1bd1a9bd8e1",
+    "fixture_result": "PASS_FIXTURE_REPLAY_ONLY_NOT_ADMITTED",
+    "injected": {
+      "bytes": 201,
+      "changed_sha256": "c6530442aa6cb2da7f0ae739a042b2fbf447d0b536494f7c64efbb3f36f1188c",
+      "expected_sha256": "0a552e383cd9f02c2740d145e23bab997189bd367ce8267b5d3ed1bd1a9bd8e1",
+      "path": "data/segment_00001/objects/0a552e383cd9f02c2740d145e23bab997189bd367ce8267b5d3ed1bd1a9bd8e1"
+    },
+    "local_cold_audits_equal": true,
+    "phase": "PUBLISHED",
+    "published_diff_only_state": true,
+    "publisher_failed": false,
+    "reported_chain_head": "30bde1b476023bf31efc2722a46db82a9d1925f1b56c4e45b16a672ea4121e13",
+    "reported_receipts": 2,
+    "reported_segments": 2,
+    "scratch_empty": true,
+    "second_staged_blob_sha256": "c6530442aa6cb2da7f0ae739a042b2fbf447d0b536494f7c64efbb3f36f1188c",
+    "stage_diff_contains_prior_segment": true,
+    "tip_matches_summary": true,
+    "verified_fields": 94
+  },
+  "guard_u1r_calls": 62693,
+  "native_calls": 0,
+  "production_ref_created": false,
+  "real_global_claim_created": false,
+  "receipt_chain_loss": {
+    "actual_disk_count": 1,
+    "executed": false,
+    "fixture_result": "PASS_FIXTURE_REPLAY_ONLY_NOT_ADMITTED",
+    "injected": {
+      "prior_path_exists_before": true,
+      "receipt_sha_before_loss": "04e7e4fb4c78efff39e2ee78c0c8dbb1e8fb0171271ed0e04080243d306f6bcb"
+    },
+    "last_receipt_sha_matches_report": true,
+    "local_cold_audits_equal": true,
+    "phase": "PUBLISHED",
+    "publisher_failed": false,
+    "receipt_chain_missing_predecessor": true,
+    "receipt_disk_inventory": [
+      "segment_00002.json"
+    ],
+    "reported_chain_head": "2fb33bb51618f9b46733133e0b25fad42d5813ba3d76ac314a71d9b16d5120e9",
+    "reported_receipts": 2,
+    "reported_segments": 2,
+    "scratch_empty": true,
+    "second_previous_receipt_sha256": "04e7e4fb4c78efff39e2ee78c0c8dbb1e8fb0171271ed0e04080243d306f6bcb",
+    "tip_matches_summary": true,
+    "verified_fields": 94
+  },
+  "reviewed_commit": "dfdae2fefff199d0c9edbaff424853b58e792a4c",
+  "reviewed_files": {
+    "uh2_i08_segment_publication.py": "ac94deb9da71a847e7ad779411eb7a526e0e466ad3f616a2a72187b3afe21652",
+    "uh2_origin200_long_runner.py": "3a0f88728029f586e3c227aa625ab45b9b2f2b6c6ef3f3fa9d9019b7bcef7aa3",
+    "verify_uh2_origin200_long_runner.py": "49ec97d08ac1eca5911f89e170dca0b9f18cb1f1ffa52fa8e7cf2938af8afa82"
+  },
+  "schema": "D_UH2_V10_TARGETED_COUNTEREXAMPLES_1"
+}

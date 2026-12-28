@@ -1269,3 +1269,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-28 A · 独立 D v12 复审 ADMIT 与最后授权文件
 
 [A记录](../../decisions/A_UH2_V12_D_ADMIT_AND_FINAL_AUTH_PREPARATION.md) · [D v12报告](../../science/Q-GAP13-5_UH2_CONTINUOUS/D_UH2_ORIGIN200_V12_FINAL_REVIEW.md) · [D独立测试](../../science/Q-GAP13-5_UH2_CONTINUOUS/d_v12_independent_tests.py) · [D结果](../../science/Q-GAP13-5_UH2_CONTINUOUS/d_v12_independent_tests_result.json)。独立D对dc498813复审ADMIT：两项v11推送前反例及额外篡改窗口均push前拒绝/远端不变；正常3段、17旧blob不可变、回执链完整；51 tests×2、16 guard、0原生；P0-1/P0-3无回退；容量边界保留（最坏双份超限）、未测真实GitHub端点、未写正式D admission JSON。仍需正式D admission JSON与用户一次性68488授权文件；在此之前保持BLOCKED_NOT_ADMITTED，不执行原生、不建真实claim/生产ref。
+
+
+## 2026-12-28 A · v12 正式 D admission 归档与用户授权版本核对
+
+[记录](../../decisions/A_UH2_V12_D_ADMISSION_ARCHIVED_AWAIT_USER_V12_AUTH.md) · [D admission](../../science/Q-GAP13-5_UH2_CONTINUOUS/UH2_ORIGIN200_V12_D_ADMISSION.json) · [D报告](../../science/Q-GAP13-5_UH2_CONTINUOUS/D_UH2_ORIGIN200_V12_FINAL_REVIEW.md)。独立D已写正式admission JSON SHA d78a8e55…，绑定dc498813/runner f59bfc4e…/run_id uh2-origin200-20261228-01/宿主d282/六路径/生产字段。用户粘贴的授权模板仍绑定已否决v11 f630cb86/runner4e5054b9，须明确修正为v12并归档用户授权提交后才能执行原生；当前仍未原生/未真实claim/未消费预算。

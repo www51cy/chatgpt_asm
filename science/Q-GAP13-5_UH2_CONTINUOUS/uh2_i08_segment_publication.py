@@ -200,6 +200,24 @@ class Publisher:
         if args and args[0]=='fetch' and 'filtering not recognized' in err:
             raise RuntimeError('Git server does not support blob filter; refusing degraded full-history fetch')
         return p.stdout.decode().strip()
+    def git_raw(self,*args,cwd=None,env=None):
+        cwd=Path(cwd) if cwd is not None else self.writer
+        e=dict(os.environ,GIT_TERMINAL_PROMPT='0',GIT_CONFIG_NOSYSTEM='1') if env is None else env
+        p=subprocess.run(['git','-c','gc.auto=0','-c','maintenance.auto=false',*args],cwd=cwd,env=e,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=600)
+        if p.returncode:raise RuntimeError('Git operation failed: '+str(args[0])+' exit='+str(p.returncode))
+        return p.stdout
+    def _status_lines(self):
+        out=self.git_raw('status','--porcelain','--untracked-files=all','--','data',cwd=self.writer).decode()
+        return out.splitlines()
+    def _diff_map(self,old,new):
+        lines=self.git('diff','--name-status',old,new,cwd=self.writer).splitlines()
+        out={}
+        for line in lines:
+            parts=line.split('\t')
+            need(len(parts)>=2,'diff status format')
+            need(parts[1] not in out,'duplicate diff path')
+            out[parts[1]]=parts[0]
+        return out
     def initialize(self):
         """Create the production run ref once with UNARMED state; verify cold readback.
         A conservative scratch reservation is charged BEFORE any Git write; on any
@@ -309,34 +327,72 @@ class Publisher:
         need(self.ns['J'](s)==b and s.get('schema')==SCHEMA and s.get('run_id')==self.run_id and s.get('root')==self.root_sha,'state identity')
         return s
     def transition(self,state,extra,label):
-        # Exact I08 cas with explicit tree/diff whitelist. A new STAGED commit
-        # may only add the new segment manifest/objects and modify STATE; old
-        # segment paths/blobs must remain identical. PUBLISHED is STATE-only.
+        # Safe CAS: verify all tree/diff whitelists and exact committed bytes
+        # BEFORE pushing anything. Unexpected untracked/modified paths cause a
+        # pre-push failure; the remote branch is not mutated on rejection.
         phase=state.get('phase');old_expected=self.expected
+        need(re.fullmatch(r'[0-9a-f]{40}',str(old_expected)),'expected commit')
         need(self.git('rev-parse','HEAD',cwd=self.writer)==old_expected,'writer head != expected')
-        dirty=self.git('diff','--name-only','HEAD',cwd=self.writer).splitlines()
-        need(dirty==[],'writer has modified tracked paths before transition: '+','.join(dirty[:4]))
+        need(self.status(self.writer)==old_expected,'stale remote head')
+        need(self._status_lines()==[],'writer not clean before transition: '+','.join(self._status_lines()[:4]))
         if phase=='PUBLISHED' and self._verify_context is not None:
             self._pre_published_verify(self._verify_context['staged_state'])
         self.measure()
-        target=self.ns['cas'](self.writer,old_expected,state,extra,label)
-        need(self.git('rev-parse',target+'^',cwd=self.writer)==old_expected,'commit parent mismatch')
-        statuses=self.git('diff','--name-status',old_expected,target,cwd=self.writer).splitlines()
-        parsed=[]
-        for line in statuses:
-            parts=line.split('\t');need(len(parts)>=2,'diff status format');parsed.append((parts[0],parts[1]))
-        names={p for _,p in parsed}
         if phase=='STAGED':
-            allowed=set(extra)|{STATE}
-            need(names==allowed,'staged diff whitelist mismatch')
-            for st,p in parsed:
-                if p==STATE:need(st=='M','state diff must modify STATE')
-                else:need(st=='A','new evidence path must be added: '+p)
+            need(all(isinstance(p,str) and p.startswith('data/') and p!=STATE and '..' not in Path(p).parts for p in extra),'extra data paths')
+            allowed_extra=sorted(extra)
         elif phase=='PUBLISHED':
-            need(parsed==[('M',STATE)],'published diff must modify STATE only')
+            need(not extra,'published extra files forbidden');allowed_extra=[]
         else:
             raise RuntimeError('unexpected transition phase')
-        self.expected=target;self.measure()
+        expected_paths=set(allowed_extra)|{STATE}
+        # Write only expected paths; refuse conflict with existing content.
+        state_raw=self.ns['J'](state)
+        for path in allowed_extra:
+            dest=self.writer/path;raw=extra[path]
+            if dest.exists():need(dest.read_bytes()==raw,'immutable evidence conflict')
+            else:
+                dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(raw)
+        (self.writer/STATE).write_bytes(state_raw)
+        # Working tree may now contain only allowed new paths and STATE.
+        now_paths=set()
+        for line in self._status_lines():
+            need(len(line)>=4,'status format')
+            code,path=line[:2],line[3:]
+            need(path in expected_paths,'unexpected path before staging: '+path)
+            need(code in ('??',' M'),'unexpected status before staging: '+code+' '+path)
+            now_paths.add(path)
+        need(now_paths==expected_paths,'missing expected working paths')
+        self.git('add','--',*sorted(expected_paths),cwd=self.writer)
+        # Exact staged diff must match whitelist (checked before commit).
+        # git diff --cached --name-status HEAD compares index against HEAD.
+        cached_lines=self.git('diff','--cached','--name-status','HEAD',cwd=self.writer).splitlines()
+        cached={}
+        for line in cached_lines:
+            parts=line.split('\t');need(len(parts)>=2,'cached diff format');cached[parts[1]]=parts[0]
+        expected_map={p:'A' for p in allowed_extra};expected_map[STATE]='M'
+        need(cached==expected_map,'staged diff whitelist mismatch')
+        # No untracked/unstaged leftovers; all expected paths staged A/M.
+        for line in self._status_lines():
+            code,path=line[:2],line[3:]
+            need(path in expected_paths,'unexpected path after staging: '+path)
+            need((path==STATE and code=='M ') or (path in allowed_extra and code=='A '),'unexpected staged status '+code+' '+path)
+        self.git('-c','user.name=ASM I08 workflow','-c','user.email=asm-i08@users.noreply.github.com','commit','-q','-m',label,cwd=self.writer)
+        target=self.git('rev-parse','HEAD',cwd=self.writer)
+        need(self.git('rev-parse',target+'^',cwd=self.writer)==old_expected,'commit parent mismatch')
+        # Verify committed tree diff and exact committed bytes before push.
+        committed=self._diff_map(old_expected,target)
+        need(committed==expected_map,'committed diff whitelist mismatch')
+        for path in allowed_extra:
+            need(self.git_raw('cat-file','blob',f'{target}:{path}',cwd=self.writer)==extra[path],'committed extra bytes mismatch: '+path)
+        need(self.git_raw('cat-file','blob',f'{target}:{STATE}',cwd=self.writer)==state_raw,'committed STATE bytes mismatch')
+        need(self._status_lines()==[],'writer dirty after commit: '+','.join(self._status_lines()[:4]))
+        # Recheck remote head immediately before non-force push.
+        need(self.status(self.writer)==old_expected,'stale remote head before push')
+        self.git('push','origin','HEAD:'+self.ref,cwd=self.writer)
+        need(self.status(self.writer)==target,'push readback head')
+        self.measure()
+        self.expected=target
         return target
     def publish(self,local,cold,n,archive_mod,storage):
         need(storage is self.storage and archive_mod is arc and not self.failed,'publisher not reusable after failure')

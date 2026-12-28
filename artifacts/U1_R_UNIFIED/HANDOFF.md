@@ -1259,3 +1259,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-28 A · UH2 v11 隔离 scratch、跨段与终局回执修复
 
 [裁决](../../decisions/A_UH2_V11_ISOLATED_SCRATCH_CROSS_SEGMENT_TERMINAL_CHAIN.md) · [runner v11](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_origin200_long_runner.py) · [I08适配器](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_i08_segment_publication.py) · [v11预检](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_origin200_long_runner_v11_preflight_result.json) · [v11集成](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_i08_v11_segment_integration_result.json)。继承dd897a4c D v10否决。runner SHA4e5054b9…、adapter SHA133312d6…：生产挂载独立512MiB tmpfs Git scratch(st_dev/容量核验，scratch不入主账本)，拒绝blob-filter降级；STAGED/PUBLISHED diff白名单保护旧段；终局从磁盘核验全部回执、链、CLOSE、previous_published_commit与远端tip；审计长详情独立附件。双seed 49项一致、16 guard、0原生；tmpfs ENOSPC主账本0且主FS回执成功、filter拒绝、跨段旧对象翻转推送前拒绝、删首段回执终局FAILED；v11集成10拍/470/45及receipt-loss通过。仍BLOCKED_NOT_ADMITTED，无D准入/用户授权，真实全程容量未证；GAP13/U10/Φ OPEN，9b/10未过。
+
+
+## 2026-12-28 A · UH2 v12 推送前白名单修复
+
+[裁决](../../decisions/A_UH2_V12_PREPUSH_WHITELIST_FIX.md) · [D v11独立复审](../../science/Q-GAP13-5_UH2_CONTINUOUS/D_UH2_ORIGIN200_V11_FINAL_REVIEW.md) · [runner v12](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_origin200_long_runner.py) · [I08适配器](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_i08_segment_publication.py) · [v12预检](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_origin200_long_runner_v12_preflight_result.json)。独立D v11否决：锁定cas()先push后才检查diff白名单，未跟踪探针/预检后漂移可先污染远端。v12安全CAS在写前/状态/精确add/提交前cached diff/commit树diff/已提交字节cat-file/工作树干净/远端head全部通过后才push；新增两个推送前负控。双seed 51项一致、16 guard、0原生；v11集成10拍/470/45及terminal receipt-loss失败通过。D v11报告与独立测试归档；仍BLOCKED_NOT_ADMITTED，无D v12准入/用户一次性68488授权，真实容量未证；GAP13/U10/Φ OPEN，9b/10未过。

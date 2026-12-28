@@ -7,7 +7,7 @@ from unittest.mock import patch
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
 RUNNER=HERE/'uh2_origin200_long_runner.py'
-EXPECTED_RUNNER_SHA256='4e5054b90d7eb94aa528d0245a2f789c65b85edc2d0afd791bff550ff5062ecd'
+EXPECTED_RUNNER_SHA256='f59bfc4edadb5ad1011f2a3930986d000938708972cd44de83b0ab8ca30ce116'
 GUARD_SOURCE=r'''import os,sys
 PHASE={"input_one","age_one","gate_one","widened","_input_one","_decoded_expression","_formation_permit"}
 def rec(s):
@@ -564,6 +564,37 @@ with tempfile.TemporaryDirectory(prefix='uh2_v7_host_only_',dir=ROOT) as td:
     assert not (fx2['base']/'receipts'/'segment_00002.json').exists()
     assert p2.verify_terminal(fx2['local'],1)['terminal_complete'] is True
     ok('cross_segment_corruption_rejected',error=errc,remote_tip_unchanged=True,prior_receipt_preserved=True)
+    # D v11 audit: whitelist must be enforced before push (untracked probe and late drift).
+    fx4=two_seg_fixture('untracked-probe');p4=fx4['p'];p4.publish(fx4['local'],fx4['cold'],1,archive,fx4['alloc'])
+    first4=p4.expected;orig_trans4=p4.transition;probe4={}
+    def inject_untracked(state,extra,label):
+        if state.get('phase')=='STAGED' and state.get('seq')==2:
+            d=p4.writer/'data/segment_00002';d.mkdir(parents=True,exist_ok=True)
+            (d/'unexpected_probe.bin').write_bytes(b'PROBE');probe4['path']='data/segment_00002/unexpected_probe.bin'
+        return orig_trans4(state,extra,label)
+    p4.transition=inject_untracked
+    try:p4.publish(fx4['local'],fx4['cold'],2,archive,fx4['alloc']);raise AssertionError('untracked probe accepted')
+    except RuntimeError as e4:err4=str(e4)
+    tip4=subprocess.run(['git','-C',str(fx4['bare']),'rev-parse','refs/heads/'+fx4['branch']],capture_output=True,text=True,check=True).stdout.strip()
+    assert probe4 and tip4==first4 and p4.seq==1 and p4.failed
+    ok('prepush_untracked_probe_rejected',error=err4,remote_tip_unchanged=True)
+    fx5=two_seg_fixture('late-drift');p5=fx5['p'];p5.publish(fx5['local'],fx5['cold'],1,archive,fx5['alloc'])
+    first5=p5.expected;orig_raw5=p5.git_raw;done5=[False];inject5={}
+    def late_raw(*args,cwd=None,env=None):
+        out=orig_raw5(*args,cwd=cwd,env=env)
+        if not done5[0] and args and args[0]=='status' and args[1:3]==('--porcelain','--untracked-files=all'):
+            done5[0]=True
+            p5.git('sparse-checkout','set','--no-cone','/'+pub.STATE,'/data/segment_00001/**','/data/segment_00002/**',cwd=p5.writer)
+            target=next(iter(sorted((p5.writer/'data/segment_00001/objects').iterdir())))
+            raw=target.read_bytes();target.write_bytes(bytes([raw[0]^1])+raw[1:])
+            inject5.update(path=str(target.relative_to(p5.writer)),expected=sha(raw),changed=sha(target.read_bytes()))
+        return out
+    p5.git_raw=late_raw
+    try:p5.publish(fx5['local'],fx5['cold'],2,archive,fx5['alloc']);raise AssertionError('late drift accepted')
+    except RuntimeError as e5:err5=str(e5)
+    tip5=subprocess.run(['git','-C',str(fx5['bare']),'rev-parse','refs/heads/'+fx5['branch']],capture_output=True,text=True,check=True).stdout.strip()
+    assert done5[0] and inject5 and tip5==first5 and p5.seq==1 and p5.failed
+    ok('prepush_late_drift_rejected',error=err5,remote_tip_unchanged=True,injected=inject5['path'])
     # P0-3 missing first receipt: disk verification must report incomplete, not memory count.
     fx3=two_seg_fixture('receipt-loss');p3=fx3['p'];p3.publish(fx3['local'],fx3['cold'],1,archive,fx3['alloc'])
     (fx3['base']/'receipts'/'segment_00001.json').unlink()
@@ -653,10 +684,10 @@ with tempfile.TemporaryDirectory(prefix='uh2_v7_host_only_',dir=ROOT) as td:
     ok('allocated_prediction_prewrite_refusal',logical_candidate=1,path_absent=True)
     assert not os.path.lexists(real_global)
     trace=log.read_text().splitlines();assert trace and all(x=='ARMED' for x in trace),trace
-    result=dict(schema='uh2-origin200-long-runner-v11-host-preflight/v1',runner_sha256=info['runner_sha256'],static_preflight=info,
+    result=dict(schema='uh2-origin200-long-runner-v12-host-preflight/v1',runner_sha256=info['runner_sha256'],static_preflight=info,
                 tests=results,test_count=len(results),guard_armed=len(trace),guard_forbidden=0,guard_log=trace,guard_sha256=sha(GUARD_SOURCE.encode()),
                 native_calls=0,real_global_claim_created=False,external_admission=False,
                 limits=['synthetic Git identity only','local allocation prediction not universal filesystem proof','no true remote storage/quota/ENOSPC','no cross-host claim','no full run','name-based guard not universal proof','limited single-host cooperative scope candidate; native execute still hard-blocked pending D/user'])
-    (HERE/'uh2_origin200_long_runner_v11_preflight_result.json').write_bytes(canon(result)+b'\n')
+    (HERE/'uh2_origin200_long_runner_v12_preflight_result.json').write_bytes(canon(result)+b'\n')
     print('runner',info['runner_sha256'],'tests',len(results),'guard_armed',len(trace),'native_calls=0')
     sys.settrace(None)

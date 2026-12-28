@@ -1,0 +1,209 @@
+{
+  "guard_u1r_calls": 53035,
+  "native_calls": 0,
+  "production_ref_created": false,
+  "real_global_claim_created": false,
+  "real_remote_contact": false,
+  "results": {
+    "bounded_scratch_and_filter": {
+      "filter_fallback_refused": {
+        "error": "Git server does not support blob filter; refusing degraded full-history fetch",
+        "p_failed": true,
+        "p_seq": 0,
+        "receipts_dir_exists": false,
+        "remote_ref_unchanged": true,
+        "scratch_retained": true
+      },
+      "mounts_left_after_test": [],
+      "mounts_left_after_test2": [],
+      "prewrite_reserve_against_tmpfs": {
+        "error": "git scratch reservation exceeds bounded scratch filesystem free space",
+        "initialize_dir_exists": false,
+        "main_allocated": 0,
+        "main_logical": 0,
+        "publisher_failed": true,
+        "ref_created": false,
+        "reserve_bytes": 110362624,
+        "scratch_total": 4194304
+      },
+      "production_unbounded_rejected": "production requires bounded git scratch filesystem",
+      "tmpfs_hard_bound_and_main_receipt": {
+        "declared_cap": 4194304,
+        "enospc_errno": 28,
+        "enospc_is_enospc": true,
+        "main_allocated": 0,
+        "main_logical": 0,
+        "mounted_total": 4194304,
+        "receipt_errors": [],
+        "receipt_state": "FAILED",
+        "receipt_written": true,
+        "scratch_total": 4194304,
+        "scratch_used": 4194304
+      }
+    },
+    "capacity_arithmetic": {
+      "budget": 68488,
+      "caps": {
+        "attempt": 4096,
+        "boundary": 16384,
+        "event": 65536,
+        "verified": 4096
+      },
+      "dual": 12343181312,
+      "dual_exceeds_bound_by": 2796617728,
+      "git_scratch_fs_bytes": 536870912,
+      "init_reserve": 16777216,
+      "matches_preflight_constants": true,
+      "per_segment_git_reserve": 110362624,
+      "receipt_reserve": 1048576,
+      "segment_size": 128,
+      "single": 6171590656,
+      "storage_bound": 9546563584
+    },
+    "old_object_change_between_precheck_and_push": {
+      "diff_lines": [
+        "M\tdata/STATE.json",
+        "M\tdata/segment_00001/objects/2b8e74cd254a3903d6497903d6953b93d0e89b285b1a5f7bb713eea6d8f1d6b4",
+        "A\tdata/segment_00002/manifest.json",
+        "A\tdata/segment_00002/objects/0e09ed09f352b4ec38f37cc7be7fd869a170166d50cb66a179c6b0f95fbce6e5",
+        "A\tdata/segment_00002/objects/15644b907dc96686a2b3211c25af714207e050dc72a109f66cc293c06eab556b",
+        "A\tdata/segment_00002/objects/55a98f31aa37027b1f9c4b0e954a64c17bf313df4bd90b5b1acc76277fe1c82a",
+        "A\tdata/segment_00002/objects/7244cfa4d20721b8660dc1b8814c88aaea99a71d92255268281477460e71fd5b",
+        "A\tdata/segment_00002/objects/97cb56fd703fcac918fbc4f6f878a726bea2da9ad46e673e33146d533f483725"
+      ],
+      "error": "staged diff whitelist mismatch",
+      "expected_old_sha256": "2b8e74cd254a3903d6497903d6953b93d0e89b285b1a5f7bb713eea6d8f1d6b4",
+      "injected": {
+        "bytes": 188,
+        "changed_sha256": "0842c3c31f089356a5ca0f0a74b220e40a1d16da75b9ff24f021e530a6d55ca5",
+        "expected_sha256": "2b8e74cd254a3903d6497903d6953b93d0e89b285b1a5f7bb713eea6d8f1d6b4",
+        "path": "data/segment_00001/objects/2b8e74cd254a3903d6497903d6953b93d0e89b285b1a5f7bb713eea6d8f1d6b4"
+      },
+      "manifest_expected_old_sha_present": true,
+      "old_blob_corrupted_on_remote": true,
+      "old_path_in_pushed_diff": true,
+      "p_failed": true,
+      "p_seq": 1,
+      "receipts_count": 1,
+      "remote_old_blob_sha256": "0842c3c31f089356a5ca0f0a74b220e40a1d16da75b9ff24f021e530a6d55ca5",
+      "remote_state_phase": "STAGED",
+      "remote_state_seq": 2,
+      "remote_tip_after": "ac1e9f3bb20d50cb67b3559a2df5a938857054e9",
+      "remote_tip_before": "48e8bbebf0d38e88f1a0c8e60b969c1f0f2e0581",
+      "remote_tip_moved": true,
+      "scratch_retained": true
+    },
+    "old_object_existing_drift": {
+      "error": "writer has modified tracked paths before transition: data/segment_00001/objects/2b8e74cd254a3903d6497903d6953b93d0e89b285b1a5f7bb713eea6d8f1d6b4",
+      "first_pub": "281e8a8d1fa17df9ea8ce405a0d5da7afe7ecbaa",
+      "first_receipt_unchanged": true,
+      "injected": {
+        "bytes": 188,
+        "changed_sha256": "0842c3c31f089356a5ca0f0a74b220e40a1d16da75b9ff24f021e530a6d55ca5",
+        "expected_sha256": "2b8e74cd254a3903d6497903d6953b93d0e89b285b1a5f7bb713eea6d8f1d6b4",
+        "path": "data/segment_00001/objects/2b8e74cd254a3903d6497903d6953b93d0e89b285b1a5f7bb713eea6d8f1d6b4"
+      },
+      "p_failed": true,
+      "p_seq": 1,
+      "receipt2_exists": false,
+      "receipts_count": 1,
+      "rejected_before_push": true,
+      "remote_tip": "281e8a8d1fa17df9ea8ce405a0d5da7afe7ecbaa",
+      "remote_tip_unchanged": true,
+      "scratch_retained": true
+    },
+    "stray_untracked_pushed_then_rejected": {
+      "allowed_shape_violated_after_push": true,
+      "diff_lines": [
+        "M\tdata/STATE.json",
+        "A\tdata/segment_00002/manifest.json",
+        "A\tdata/segment_00002/objects/0e09ed09f352b4ec38f37cc7be7fd869a170166d50cb66a179c6b0f95fbce6e5",
+        "A\tdata/segment_00002/objects/15644b907dc96686a2b3211c25af714207e050dc72a109f66cc293c06eab556b",
+        "A\tdata/segment_00002/objects/55a98f31aa37027b1f9c4b0e954a64c17bf313df4bd90b5b1acc76277fe1c82a",
+        "A\tdata/segment_00002/objects/7244cfa4d20721b8660dc1b8814c88aaea99a71d92255268281477460e71fd5b",
+        "A\tdata/segment_00002/objects/97cb56fd703fcac918fbc4f6f878a726bea2da9ad46e673e33146d533f483725",
+        "A\tdata/segment_00002/unexpected_probe.bin"
+      ],
+      "error": "staged diff whitelist mismatch",
+      "p_failed": true,
+      "p_seq": 1,
+      "receipts_count": 1,
+      "remote_state_phase": "STAGED",
+      "remote_state_seq": 2,
+      "remote_tip_after": "a9b90e35c9ad5db00562595c7fcac305ad447d11",
+      "remote_tip_before": "9bf414b27d213266053cbad49cb5187f8db1726a",
+      "remote_tip_moved": true,
+      "scratch_retained": true,
+      "stray_in_remote_commit": true
+    },
+    "terminal_receipt_chain": {
+      "byte_flip": {
+        "chain_valid": false,
+        "complete": false,
+        "error_count": 2,
+        "errors_first": [
+          "segment 2: Expecting ',' delimiter: line 1 column 9 (char 8)",
+          "chain head mismatch"
+        ],
+        "terminal_complete": false
+      },
+      "delete_first": {
+        "chain_valid": false,
+        "complete": false,
+        "missing_first": [
+          1
+        ],
+        "present_count": 1,
+        "remote_matches_expected": true,
+        "terminal_complete": false
+      },
+      "expected_count_mismatch": {
+        "complete": false,
+        "missing_first": [
+          3
+        ],
+        "present_count": 2,
+        "terminal_complete": false
+      },
+      "healthy_after_restore": {
+        "summary_chain_valid": true,
+        "summary_receipt_count": 2,
+        "terminal_complete": true
+      },
+      "remote_ref_missing": {
+        "complete": true,
+        "remote_error": "remote ref status",
+        "remote_tip": null,
+        "terminal_complete": false
+      },
+      "remote_tip_moved_back": {
+        "complete": true,
+        "expected_tip": "e3afdcc0b7cdc31a382df57aa92fc3d440bbdd97",
+        "remote_matches_expected": false,
+        "remote_tip": "05172ea9634bc3dfd6bcf35759b2f3a1d9de39ba",
+        "terminal_complete": false
+      },
+      "truncated": {
+        "chain_valid": false,
+        "complete": false,
+        "error_count": 2,
+        "missing_first": [],
+        "terminal_complete": false
+      },
+      "unexpected_file": {
+        "complete": false,
+        "errors_first": [],
+        "terminal_complete": false,
+        "unexpected_files": []
+      }
+    }
+  },
+  "reviewed_commit": "f630cb86c4f44a6f09b25ca31f6b092cb1667da5",
+  "reviewed_hashes": {
+    "uh2_i08_segment_publication.py": "133312d62b88e08ddd1e05fb79e17decec5014193eab9b3776567f84c921545e",
+    "uh2_origin200_long_runner.py": "4e5054b90d7eb94aa528d0245a2f789c65b85edc2d0afd791bff550ff5062ecd",
+    "verify_uh2_i08_segment_integration_v11.py": "f3f4abde5a371436eb5c6e6db8f6bd56e8ee8c706cf1169262c5585db1e0bc82",
+    "verify_uh2_origin200_long_runner.py": "4239a3d8b4c9fcd4aff135a8be6864a6d1840e21defc759f9c960a42384128cc"
+  },
+  "schema": "D_UH2_V11_INDEPENDENT_TESTS_1"
+}

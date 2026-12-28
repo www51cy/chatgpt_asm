@@ -1304,3 +1304,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-28 A · 独立 D v16 复审 ADMIT
 
 [记录](../../decisions/A_UH2_V16_D_ADMIT_AND_FINAL_AUTH_PREPARATION.md) · [D v16报告](../../science/Q-GAP13-5_UH2_CONTINUOUS/D_UH2_ORIGIN200_V16_FINAL_REVIEW.md) · [D测试](../../science/Q-GAP13-5_UH2_CONTINUOUS/d_v16_resume_tests.py) · [D结果](../../science/Q-GAP13-5_UH2_CONTINUOUS/d_v16_resume_result.json)。独立D对acaf8978复审ADMIT（55 tests/集成/并发/历史payload树攻击/旧证据保留/容量边界）；未原生、未写正式admission JSON。待D写正式v16 admission与提交后，用户确认v16精确绑定一次性授权（建议新run_id uh2-origin200-20261228-02、新路径run_20261228_02、global claim_v13.json）。当前仍BLOCKED_NOT_ADMITTED。
+
+
+## 2026-12-28 A · v16 正式 D admission 归档
+
+[D admission](../../science/Q-GAP13-5_UH2_CONTINUOUS/UH2_ORIGIN200_V16_D_ADMISSION.json) · [D报告](../../science/Q-GAP13-5_UH2_CONTINUOUS/D_UH2_ORIGIN200_V16_FINAL_REVIEW.md) · [授权准备](decisions/A_UH2_V16_D_ADMIT_AND_FINAL_AUTH_PREPARATION.md)。独立D写正式v16 admission SHA32da9596…，绑定acaf8978/runner552693b1…/edf983f4/run_id uh2-origin200-20261228-02/宿主d282/新路径run_20261228_02/global claim_v13.json；等待用户v16精确一次性授权文件后才执行。未原生/未claim/未生产ref。

@@ -1299,3 +1299,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-28 A · UH2 v16 历史 manifest 条目与 Git payload 树绑定
 
 [裁决](../../decisions/A_UH2_V16_HISTORY_PAYLOAD_TREE_BINDING.md) · [D v15否决](../../science/Q-GAP13-5_UH2_CONTINUOUS/D_UH2_ORIGIN200_V15_FINAL_REVIEW.md) · [runner v16](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_origin200_long_runner.py) · [v16预检](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_origin200_long_runner_v16_preflight_result.json)。D v15一致伪造manifest/无payload：v16从local archive逐文件重算size/sha/512KiB chunks并比对manifest条目，计算Git blob SHA1与最终published树data/segment_*/objects路径/blob哈希精确集合，校验dirs；保留隔离前只读校验/后置失败计量/续传/P0/2线程gzip。双seed 55项、16 guard、0原生；旧v12证据与global claim保留；新claim路径_v13.json未创建。仍BLOCKED_NOT_ADMITTED，待独立D v16与用户新授权；容量边界保留。
+
+
+## 2026-12-28 A · 独立 D v16 复审 ADMIT
+
+[记录](../../decisions/A_UH2_V16_D_ADMIT_AND_FINAL_AUTH_PREPARATION.md) · [D v16报告](../../science/Q-GAP13-5_UH2_CONTINUOUS/D_UH2_ORIGIN200_V16_FINAL_REVIEW.md) · [D测试](../../science/Q-GAP13-5_UH2_CONTINUOUS/d_v16_resume_tests.py) · [D结果](../../science/Q-GAP13-5_UH2_CONTINUOUS/d_v16_resume_result.json)。独立D对acaf8978复审ADMIT（55 tests/集成/并发/历史payload树攻击/旧证据保留/容量边界）；未原生、未写正式admission JSON。待D写正式v16 admission与提交后，用户确认v16精确绑定一次性授权（建议新run_id uh2-origin200-20261228-02、新路径run_20261228_02、global claim_v13.json）。当前仍BLOCKED_NOT_ADMITTED。

@@ -1227,3 +1227,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-28 A · UH2 v8 指定宿主目标 GitHub 端点验收
 
 [裁决](../../decisions/A_UH2_V8_TARGET_TRANSPORT_RESULT.md) · [目标结果](../../science/Q-GAP13-5_UH2_CONTINUOUS/a_uh2_v8_target_transport_result.json) · [独立回读](../../science/Q-GAP13-5_UH2_CONTINUOUS/a_uh2_v8_target_readback.json)。任务UH2-V8-TARGET-TRANSPORT-01，宿主d282-run:9935e1ac4ec6c9c7实测匹配；目标branch test/uh2-i08-d282-v8-20261227-01 @48b55b1f（6段内STAGED/PUBLISHED提交）保留，JCC1b 10拍回放/3段发布/PUBLISHED；独立浅层Git冷回读45/45文件28,378B与本地cold_archive一致，470字段，STATE count10/headff88…；native_calls=0、真实global claim不存在。仅代表10拍目标端点通道有限通过，68488容量/生产集成/D准入/用户一次性授权仍缺，保持BLOCKED_NOT_ADMITTED。
+
+
+## 2026-12-28 A · v8目标端点独立冷回读审计
+
+**2026-12-28 A · v8真实目标端点独立冷回读审计有限通过；最终准入仍阻断。** [审计](../../decisions/A_UH2_V8_TARGET_INDEPENDENT_COLD_AUDIT.md) · [原件](../../science/Q-GAP13-5_UH2_CONTINUOUS/a_uh2_v8_target_independent_cold_audit.json) · [复算](../../science/Q-GAP13-5_UH2_CONTINUOUS/verify_v8_target_transport_readback.py)。受审62f7c7e7，CI通过、5路径仅报告，23物理/工程/验证器对象与锁一致；实际读取目标ref@48b55b1f与7级提交链，61件下载blob/SHA核验、45/45归档文件28,378B、10/10历史事件与完整检查点语义复算、470字段通过；本窗口独立回读非d282宿主复现，0 native/0真实claim。关闭代表性目标端点验收，不重复；双本地副本最坏单元payload12,343,181,312B > 当前总限额9,546,563,584B（非实际输出），Git scratch峰值及容量/配额待明确。生产ref/native default仍未接合，草案无D/用户/claim；最终生产候选及实际承载与停止义务闭环后独立D、新用户一次性68488授权。BLOCKED_NOT_ADMITTED；GAP13/U10/Φ OPEN、9b/10未过。

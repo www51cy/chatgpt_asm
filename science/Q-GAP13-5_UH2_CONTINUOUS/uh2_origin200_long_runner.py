@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
 """D/user-gated UH2 original-root long runner (max 68488 native transitions).
 
-v9 (single-host cooperative production candidate): v7/v8 protections remain;
-create_claim re-verifies bound path; RunStorage accounts unique inodes and
-all tracked metadata/scratch; close-boundary I08 publication accepts explicit
-production mode (run/uh2-origin200-<run_id>, one-time UNARMED initialization,
-STAGED/cold-readback/PUBLISHED). Production execute requires a D admission
-carrying explicit production_scope/publication/capacity fields and a later
-user authorization; step_fn defaults to u1r.unified_history_v2.step_uh2 only
-in that production path. Capacity policy is explicit safe stop at
-STORAGE_BOUND with no retry; worst-case dual-copy caps may stop before 68488.
-Fake callbacks remain only for disposable zero-native tests.
+v10 (single-host cooperative production candidate): v9 production binding
+remains. Addresses independent D v9 counterexamples:
+- bounded per-segment receipt hash chain persisted as immutable files; final
+  success/failure result contains only a fixed-size summary, not all 536
+  receipts;
+- Git scratch operations reserve a conservative pre-write budget, reconcile
+  scratch after success/failure, retain residuals and mark uncertain on Git
+  failure; failure receipts keep their reserved space;
+- PUBLISHED transitions require parent/STATE-only diff and exact cold readback
+  of manifest/objects/original bytes before scratch retirement;
+- D and user production fields must both be complete and exact.
+Native calls require real D admission with production fields and user
+authorization; fake callbacks remain zero-native mechanism tests only.
 """
 if not __debug__:
     raise RuntimeError('assertions required')
@@ -65,7 +68,7 @@ FROZEN = {
     'science/Q-GAP13-5_UH2_CONTINUOUS/uh2_segment_archive.py': 'ee683b473fe8a5aea755364754f250daaee0272818c95a41e6f66e51b1b48a4e',
 }
 ENGINEERING_LOCKS = {
-    'science/Q-GAP13-5_UH2_CONTINUOUS/uh2_i08_segment_publication.py': '471585e214fdfc0b814915451c34ae5636744bccfa638bd4fbfba0c116dd06d2',
+    'science/Q-GAP13-5_UH2_CONTINUOUS/uh2_i08_segment_publication.py': 'ac94deb9da71a847e7ad779411eb7a526e0e466ad3f616a2a72187b3afe21652',
     'artifacts/D09_I08_ORIGIN144/continuity/window.py': '8885ea4c9a4386c376f4273a2d482d65b6954ea183fcfcb48092de800d179d76',
     'artifacts/D09_I08_ORIGIN144/db_increment/publication.py': '6353eb124f14fceadb93e552ea7dfa416c02f40b595cd4e2fbf8d99fb4adaa6c',
     'artifacts/D09_I08_ORIGIN144/window_publish/publish.py': '0c8173bd264384716a068bb5c86957a8869dfac2404ccceced67d6846cd3bba6',
@@ -229,21 +232,24 @@ def validate_authority(d_path, u_path, host_identity, user_authorization_commit,
     if 'UH2' not in scope or '68488' not in scope: refusal('user scope missing UH2/68488')
     return d, u, sha(dp.read_bytes()), sha(up.read_bytes()), runner_sha
 
-def production_scope_status(d):
-    missing=[]
-    if d.get('production_scope') != PRODUCTION_SCOPE: missing.append('production_scope')
-    if d.get('publication_url') != PUBLICATION_URL: missing.append('publication_url')
-    if d.get('publication_branch') != PUBLICATION_BRANCH_PREFIX + str(d.get('run_id')): missing.append('publication_branch')
-    if d.get('publication_mode') != PUBLICATION_MODE: missing.append('publication_mode')
-    if d.get('capacity_policy') != CAPACITY_POLICY: missing.append('capacity_policy')
-    return missing
+PRODUCTION_FIELDS = ('production_scope', 'publication_url', 'publication_branch', 'publication_mode', 'capacity_policy')
+
+def production_scope_status(d, u=None):
+    expected = dict(production_scope=PRODUCTION_SCOPE, publication_url=PUBLICATION_URL,
+                    publication_branch=PUBLICATION_BRANCH_PREFIX + str(d.get('run_id')),
+                    publication_mode=PUBLICATION_MODE, capacity_policy=CAPACITY_POLICY)
+    missing_d = [k for k in PRODUCTION_FIELDS if d.get(k) != expected[k]]
+    if u is None:
+        return dict(d_missing=missing_d, u_missing=[], ready=not missing_d)
+    missing_u = [k for k in PRODUCTION_FIELDS if u.get(k) != expected[k]]
+    return dict(d_missing=missing_d, u_missing=missing_u, ready=not missing_d and not missing_u)
 
 def validate_production_scope(d, u):
-    missing=production_scope_status(d)
-    if missing:
-        refusal('BLOCKED_NOT_ADMITTED: final production admission fields missing/mismatch: ' + ','.join(missing))
-    if u.get('production_scope') != PRODUCTION_SCOPE or u.get('publication_branch') != d.get('publication_branch') or u.get('capacity_policy') != CAPACITY_POLICY:
-        refusal('BLOCKED_NOT_ADMITTED: user production scope/publication/capacity binding missing/mismatch')
+    st = production_scope_status(d, u)
+    if st['d_missing']:
+        refusal('BLOCKED_NOT_ADMITTED: final production admission fields missing/mismatch: ' + ','.join(st['d_missing']))
+    if st['u_missing']:
+        refusal('BLOCKED_NOT_ADMITTED: user production fields missing/mismatch: ' + ','.join(st['u_missing']))
     return True
 
 def write_all(fd, payload):
@@ -347,8 +353,42 @@ class RunStorage:
         self.records = {}
         self.by_inode = {}
         self._logical = self._allocated = 0
+        self.reserved_logical = self.reserved_allocated = 0
         self.retained = {}
         self.uncertain_operations = []
+
+    def reserve(self, p, amount, label='reserved'):
+        p = Path(p)
+        if self.uncertain_operations:
+            raise RuntimeError('storage accounting uncertain; stop, no retry')
+        self.observe(p.parent)
+        cap = self.limit - self.receipt_reserve
+        if not isinstance(amount, int) or amount < 0: raise ValueError('invalid reservation')
+        if self.logical + self.reserved_logical + amount > cap or self.allocated + self.reserved_allocated + amount > cap:
+            raise RuntimeError('git scratch reservation would exceed storage bound before write')
+        if shutil.disk_usage(p.parent).free < amount:
+            raise RuntimeError('filesystem free below git scratch reservation')
+        self.reserved_logical += amount; self.reserved_allocated += amount
+        return dict(label=label, amount=amount, active=True)
+
+    def release_reservation(self, token):
+        if token and token.get('active'):
+            self.reserved_logical -= token['amount']; self.reserved_allocated -= token['amount']
+            token['active'] = False
+
+    def max_used(self):
+        return max(self.logical + self.reserved_logical, self.allocated + self.reserved_allocated)
+
+    def reconcile_tree(self, root, label, mark_uncertain=False):
+        root = Path(root)
+        if root.exists():
+            for p in [root, *sorted(root.rglob('*'))]:
+                try: self.observe(p)
+                except Exception as exc:
+                    self.uncertain_operations.append(f'{label}:unobserved:{p}:{type(exc).__name__}:{str(exc)[:160]}')
+        if mark_uncertain:
+            self.uncertain_operations.append(label + ':failure_residual_retained')
+        return self.snapshot()
 
     def retained_totals(self):
         missing = [v for k,v in self.retained.items() if k not in self.by_inode]
@@ -416,7 +456,7 @@ class RunStorage:
         block = max(4096, v.f_frsize, v.f_bsize)
         predicted = ((max(size,1)+block-1)//block)*block + 2*block
         cap = self.limit if emergency else self.limit-self.receipt_reserve
-        if self.logical + size > cap or self.allocated + predicted > cap:
+        if self.logical + self.reserved_logical + size > cap or self.allocated + self.reserved_allocated + predicted > cap:
             raise RuntimeError('storage bound would be exceeded before write')
         if shutil.disk_usage(parent).free < predicted:
             raise RuntimeError('filesystem free below projected write')
@@ -450,7 +490,7 @@ class RunStorage:
                 if moved:raise OSError(errno.EIO,"bound storage parent moved; known residuals retained; accounting uncertain")
         finally:os.close(dfd)
         cap=self.limit if emergency else self.limit-self.receipt_reserve
-        if max(self.logical,self.allocated)>cap:
+        if max(self.logical+self.reserved_logical,self.allocated+self.reserved_allocated)>cap:
             raise RuntimeError('storage bound exceeded after write')
         return value
 
@@ -480,11 +520,14 @@ class RunStorage:
             block = max(4096,v.f_frsize,v.f_bsize)
             projected_allocated += sum(((n+block-1)//block)*block+2*block for n in CAPS.values())
         cap = self.limit-self.receipt_reserve
-        if self.logical+projected_logical > cap or self.allocated+projected_allocated > cap:
+        if self.logical+self.reserved_logical+projected_logical > cap or self.allocated+self.reserved_allocated+projected_allocated > cap:
             raise RuntimeError('next capped unit would exceed storage bound before call')
 
     def snapshot(self):
         return dict(logical_bytes=self.logical, allocated_bytes=self.allocated,
+                    reserved_logical_bytes=self.reserved_logical, reserved_allocated_bytes=self.reserved_allocated,
+                    effective_logical_bytes=self.logical+self.reserved_logical,
+                    effective_allocated_bytes=self.allocated+self.reserved_allocated,
                     tracked_paths=len(self.records), unique_inodes=len(self.by_inode),
                     receipt_reserve_bytes=self.receipt_reserve, retained_inodes=len(self.retained),
                     retained_logical_bytes=self.retained_totals()[0], retained_allocated_bytes=self.retained_totals()[1],
@@ -576,7 +619,8 @@ def run_authorized(args, step_fn=None, publisher_factory=None, production=False)
         refusal(str(exc))
     qdir = result.with_name(result.name + '.QUARANTINE')
     publish_scratch = result.with_name(result.name + '.PUBLISH_SCRATCH')
-    destinations = [local,remote,claim_l,claim_r,GLOBAL_CLAIM_PATH,qdir,publish_scratch,*receipt_paths(result)]
+    publish_receipts_dir = result.with_name(result.name + '.SEGMENT_RECEIPTS')
+    destinations = [local,remote,claim_l,claim_r,GLOBAL_CLAIM_PATH,qdir,publish_scratch,publish_receipts_dir,*receipt_paths(result)]
     if len(set(destinations))!=len(destinations) or any(x in y.parents or y in x.parents for i,x in enumerate(destinations) for y in destinations[i+1:]):
         refusal('derived storage paths overlap')
     if any(os.path.lexists(p) for p in destinations):
@@ -624,7 +668,8 @@ def run_authorized(args, step_fn=None, publisher_factory=None, production=False)
                 def production_factory(local,remote,storage):
                     return Publisher(PUBLICATION_URL, d['publication_branch'], None, publish_scratch,
                                      storage, ROOT_SHA, SEGMENT_SIZE, d['run_id'],
-                                     allow_production=True, initial_state_head=init_head)
+                                     allow_production=True, initial_state_head=init_head,
+                                     receipt_dir=publish_receipts_dir)
                 publisher_factory = production_factory
             if publisher_factory is not None:
                 publisher = publisher_factory(local,remote,storage)
@@ -638,7 +683,7 @@ def run_authorized(args, step_fn=None, publisher_factory=None, production=False)
                     n = (i - 1) // SEGMENT_SIZE + 1
                     dseg = archive_mod.segpath(local, n); archive_mod.mkdir(dseg)
                     start = i; first = sha(w.checkpoint()); entries = {}
-                check_resources(local, remote, max(storage.logical,storage.allocated))
+                check_resources(local, remote, storage.max_used())
                 storage.pre_call(dseg,remote)
                 attempt = dict(before=w.digest(), before_checkpoint_sha256=sha(w.checkpoint()), state='ABOUT_TO_CALL_NO_RETRY', step=i)
                 ab = checked_bytes('attempt', canon(attempt))
@@ -675,7 +720,7 @@ def run_authorized(args, step_fn=None, publisher_factory=None, production=False)
                     # Each mirrored file is projected BEFORE write by the same
                     # budgeted frozen archive interface; failed prefixes persist.
                     mbytes = mirror_segment(local, remote, n, archive_mod,publisher,storage); mirror_bytes += mbytes
-            check_resources(local, remote, max(storage.logical,storage.allocated))
+            check_resources(local, remote, storage.max_used())
             local_audit = archive_mod.audit(local, ROOT_SHA, BUDGET, head)
             remote_audit = archive_mod.audit(remote, ROOT_SHA, BUDGET, head)
             if local_audit != remote_audit: raise RuntimeError('local/remote audit mismatch')
@@ -689,7 +734,7 @@ def run_authorized(args, step_fn=None, publisher_factory=None, production=False)
                               segment_payload_local_bytes=local_bytes, segment_payload_mirror_bytes=mirror_bytes,
                               storage_before_receipt=storage.snapshot(),
                               budget_exhausted=True, fixture_budget_exhausted=not production,
-                              publication_receipts=[] if publisher is None else publisher.receipts)
+                              publication_summary=(publisher.summary() if publisher is not None and hasattr(publisher,'summary') else None))
             rb = canon(result_obj) + b'\n'
             if len(rb)>RECEIPT_CAP: raise ValueError('success receipt exceeds cap')
             storage.claim(result,rb,emergency=True)
@@ -698,7 +743,8 @@ def run_authorized(args, step_fn=None, publisher_factory=None, production=False)
         result_obj.update(state='FAILED', executed=False, error=str(exc)[:2048], error_type=type(exc).__name__,
                           completed=completed, attempt_count=attempt_count,
                           segment_payload_local_bytes=local_bytes, segment_payload_mirror_bytes=mirror_bytes,
-                          storage_before_receipt=storage.snapshot(), publication_receipts=[] if publisher is None else publisher.receipts,
+                          storage_before_receipt=storage.snapshot(),
+                          publication_summary=(publisher.summary() if publisher is not None and hasattr(publisher,'summary') else None),
                           publication_uncertain=False if publisher is None else publisher.failed)
         try:
             receipt_path, receipt_errors = persist_failure_receipt(result, result_obj, storage)
@@ -738,9 +784,11 @@ def main(argv=None):
         print(canon(info).decode()); return 0
     if args.validate_authority_only:
         d, u, dsha, usha, rsha = validate_authority(args.d_admission_file, args.user_authorization_file, args.host_identity, args.user_authorization_commit, args.d_admission_commit)
+        pst=production_scope_status(d,u)
         print(canon(dict(valid=True, native_admitted=False, native_blocker=NATIVE_BLOCKER,
-                         production_fields_ready=not production_scope_status(d),
-                         missing_production_fields=production_scope_status(d),
+                         production_fields_ready=pst['ready'],
+                         missing_d_production_fields=pst['d_missing'],
+                         missing_u_production_fields=pst['u_missing'],
                          d_admission_sha256=dsha, user_authorization_sha256=usha, runner_sha256=rsha)).decode()); return 0
     if not args.execute_after_d_admission: refusal('explicit --preflight-only or --execute-after-d-admission required')
     need = ['d_admission_file', 'user_authorization_file', 'd_admission_commit', 'user_authorization_commit', 'archive_root', 'remote_archive_root', 'claim_file', 'remote_claim_file', 'result_file', 'host_identity']

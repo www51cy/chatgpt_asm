@@ -1,0 +1,125 @@
+{
+  "fixture_budget": 10,
+  "fixture_root": "fff0cbbebb4e21215834e157f62e832a5b72379dc982a340bea12fefa8b95681",
+  "host_identity": "d282-run:9935e1ac4ec6c9c7",
+  "limits": [
+    "file:// isolated Git endpoint; not designated host",
+    "Git internal temporary high-water and service quota unproven",
+    "fixture-only ref and synthetic authority; no production native entry"
+  ],
+  "native_calls": 0,
+  "read_only_observer_phase_calls": {
+    "age_one": 102,
+    "gate_one": 102,
+    "input_one": 102
+  },
+  "real_global_claim_created": false,
+  "results": {
+    "interruption_after_staged": {
+      "actual_local_git_exit": true,
+      "failed_receipt": "FAILED",
+      "local_close_preserved": true,
+      "next_attempt": false,
+      "remote_phase": "STAGED",
+      "replay_callbacks": 4,
+      "retry_refused": true,
+      "scratch_preserved": true,
+      "storage_uncertain": true,
+      "summary": {
+        "chain_head": null,
+        "last_head": null,
+        "last_manifest_sha256": null,
+        "last_published_commit": null,
+        "last_published_count": 0,
+        "last_receipt_path": null,
+        "last_segment": 0,
+        "publisher_failed": true,
+        "receipt_count": 0,
+        "receipt_file_cap": 16384,
+        "receipts_dir": "/root/chatgpt_asm/uh2_i08_v8_fixture_769ey2x3/cold-failure/receipts",
+        "schema": "UH2_SEGMENT_RECEIPT_SUMMARY_V1",
+        "segment_count": 0
+      }
+    },
+    "moved_residual": {
+      "emergency_receipt": true,
+      "next_write_refused": true,
+      "residual_allocated": 4096,
+      "residual_bytes": 1107,
+      "retained": {
+        "accounting_uncertain": true,
+        "allocated_bytes": 12288,
+        "effective_allocated_bytes": 12288,
+        "effective_logical_bytes": 1107,
+        "logical_bytes": 1107,
+        "receipt_reserve_bytes": 1048576,
+        "reserved_allocated_bytes": 0,
+        "reserved_logical_bytes": 0,
+        "retained_allocated_bytes": 8192,
+        "retained_inodes": 2,
+        "retained_logical_bytes": 1107,
+        "tracked_paths": 2,
+        "uncertain_operations": 1,
+        "unique_inodes": 1
+      }
+    },
+    "successful_replay": {
+      "archive_equal": true,
+      "archive_files": 45,
+      "branch": "test/uh2-i08-success",
+      "publication_summary": {
+        "chain_head": "e3e34ffba67a20aefd4e0ebe1d28ffeb7c922c36bd5022887c819d12f68ff026",
+        "last_head": "ff88d102b6b8c29dad98903ae6cdff8972178d2daba85034ebb40966d3e0d8ec",
+        "last_manifest_sha256": "386de0dc4bb03c81f1bb8249ac273701e46f2e92df0dfbff36ba58901700e56c",
+        "last_published_commit": "f4aedcb3e41e1ab4200c4e2b668323c6b7bd0cba",
+        "last_published_count": 10,
+        "last_receipt_path": "/root/chatgpt_asm/uh2_i08_v8_fixture_769ey2x3/success/receipts/segment_00003.json",
+        "last_segment": 3,
+        "publisher_failed": false,
+        "receipt_count": 3,
+        "receipt_file_cap": 16384,
+        "receipts_dir": "/root/chatgpt_asm/uh2_i08_v8_fixture_769ey2x3/success/receipts",
+        "schema": "UH2_SEGMENT_RECEIPT_SUMMARY_V1",
+        "segment_count": 3
+      },
+      "recorded_event_json_and_checkpoint_equal": 10,
+      "remote_head": "f4aedcb3e41e1ab4200c4e2b668323c6b7bd0cba",
+      "remote_phase": "PUBLISHED",
+      "remote_state": {
+        "count": 10,
+        "head": "ff88d102b6b8c29dad98903ae6cdff8972178d2daba85034ebb40966d3e0d8ec",
+        "manifest_sha256": "386de0dc4bb03c81f1bb8249ac273701e46f2e92df0dfbff36ba58901700e56c",
+        "phase": "PUBLISHED",
+        "root": "fff0cbbebb4e21215834e157f62e832a5b72379dc982a340bea12fefa8b95681",
+        "run_id": "fixture-success",
+        "schema": "UH2_I08_CLOSED_SEGMENT_FIXTURE_V1",
+        "seq": 3,
+        "staged_commit": "e15aaa5cf337848fefb43ad901cd8c89f68ac9d0"
+      },
+      "replay_callbacks": 10,
+      "segment_receipt_source_files": [
+        19,
+        17,
+        9
+      ],
+      "storage_before_receipt": {
+        "accounting_uncertain": false,
+        "allocated_bytes": 438272,
+        "effective_allocated_bytes": 438272,
+        "effective_logical_bytes": 63833,
+        "logical_bytes": 63833,
+        "receipt_reserve_bytes": 1048576,
+        "reserved_allocated_bytes": 0,
+        "reserved_logical_bytes": 0,
+        "retained_allocated_bytes": 0,
+        "retained_inodes": 0,
+        "retained_logical_bytes": 0,
+        "tracked_paths": 197,
+        "uncertain_operations": 0,
+        "unique_inodes": 107
+      },
+      "verified_fields": 470
+    }
+  },
+  "schema": "UH2_I08_V10_INTEGRATION_FIXTURE_1"
+}

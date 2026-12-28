@@ -8,7 +8,7 @@ from contextlib import redirect_stdout
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
 RUNNER=HERE/'uh2_origin200_long_runner.py'
-EXPECTED_RUNNER_SHA256='2129c12fadd36c9433aa17f7504c24f34a189ab1901b07846182c53ab2d59b25'
+EXPECTED_RUNNER_SHA256='e6437cbb19940ad18dc8d329930baf33c4d32245c84a9b734230c3355fecf2b1'
 GUARD_SOURCE=r'''import os,sys
 PHASE={"input_one","age_one","gate_one","widened","_input_one","_decoded_expression","_formation_permit"}
 def rec(s):
@@ -702,6 +702,33 @@ with tempfile.TemporaryDirectory(prefix='uh2_v7_host_only_',dir=ROOT) as td:
         assert tree_inventory(fb/'archive')==fbefore and tree_inventory(fb/'cold_archive')==fcold
         ok('resume_forged_receipt_history_rejected_no_quarantine',error=fobj['error'][:120],archive_unchanged=True)
         r.GLOBAL_CLAIM_PATH=rglobal
+        # Post-quarantine audit failure: failure receipt must report actual residuals/quarantine.
+        ab,aba,abd,acl,acr,acg,ares=make_neg_copy('resume_audit_fail')
+        with open(ab/'cold_archive'/'segment_00001'/'attempt_00001.json','ab') as fh: fh.write(b'!')
+        callsa=[];rpubs_a=[]
+        def replaya(w):callsa.append(1);raise AssertionError('native should not run')
+        def factorya(local,cold,storage):
+            pp=pub.Publisher(rurl,rbranch,rlast['published'],ab/'resume_scratch',storage,rootr,rsize,rrunid,
+                             receipt_dir=ab/'result.json.SEGMENT_RECEIPTS',resume_mode=True)
+            rpubs_a.append(pp);return pp
+        def areceipts(p):return [p,p.with_name(p.name+'.FAILURE_FALLBACK.json'),ab/'host_fallback.json']
+        r.GLOBAL_CLAIM_PATH=acg
+        try:
+            with patch.multiple(r,validate_authority=lambda *a:(abd,{},rdsha,rusha,sha(RUNNER.read_bytes())),receipt_paths=areceipts):
+                try:
+                    r.run_authorized(aba,step_fn=replaya,publisher_factory=factorya,production=False,resume=True)
+                    raise AssertionError('post-quarantine audit failure accepted')
+                except SystemExit as ex:assert ex.code==2
+            aobj=json.loads(ares.read_bytes());asb=aobj['storage_before_receipt']
+            assert aobj['state']=='FAILED' and not callsa
+            assert aobj.get('resume_quarantine') and aobj.get('resume_moved_paths')
+            assert Path(aobj['resume_quarantine']).is_dir() and (Path(aobj['resume_quarantine'])/'archive'/'segment_00002'/'partial_tail.bin').exists()
+            assert asb['logical_bytes']>0 and asb['tracked_paths']>0 and asb['accounting_uncertain'] is True
+            ok('resume_post_quarantine_failure_accounted',error=aobj['error'][:120],storage_logical_nonzero=asb['logical_bytes']>0,tracked_nonzero=asb['tracked_paths']>0,moved=len(aobj['resume_moved_paths']))
+        finally:
+            r.GLOBAL_CLAIM_PATH=rglobal
+        # Also test forged manifest empty-file rejection at history check is impossible via valid history;
+        # existing forged receipt test covers remote-history rejection.
         # Need authority validator stub using patched BUDGET/ROOT etc.
         calls2=[];rpubs=[]
         def replay2(w):
@@ -814,10 +841,10 @@ with tempfile.TemporaryDirectory(prefix='uh2_v7_host_only_',dir=ROOT) as td:
     ok('allocated_prediction_prewrite_refusal',logical_candidate=1,path_absent=True)
     assert not os.path.lexists(real_global)
     trace=log.read_text().splitlines();assert trace and all(x=='ARMED' for x in trace),trace
-    result=dict(schema='uh2-origin200-long-runner-v14-host-preflight/v1',runner_sha256=info['runner_sha256'],static_preflight=info,
+    result=dict(schema='uh2-origin200-long-runner-v15-host-preflight/v1',runner_sha256=info['runner_sha256'],static_preflight=info,
                 tests=results,test_count=len(results),guard_armed=len(trace),guard_forbidden=0,guard_log=trace,guard_sha256=sha(GUARD_SOURCE.encode()),
                 native_calls=0,real_global_claim_created=False,external_admission=False,
                 limits=['synthetic Git identity only','local allocation prediction not universal filesystem proof','no true remote storage/quota/ENOSPC','no cross-host claim','no full run','name-based guard not universal proof','limited single-host cooperative scope candidate; native execute still hard-blocked pending D/user'])
-    (HERE/'uh2_origin200_long_runner_v14_preflight_result.json').write_bytes(canon(result)+b'\n')
+    (HERE/'uh2_origin200_long_runner_v15_preflight_result.json').write_bytes(canon(result)+b'\n')
     print('runner',info['runner_sha256'],'tests',len(results),'guard_armed',len(trace),'native_calls=0')
     sys.settrace(None)

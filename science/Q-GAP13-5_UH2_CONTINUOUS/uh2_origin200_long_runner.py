@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """D/user-gated UH2 original-root long runner (max 68488 native transitions).
 
-v14 (single-host cooperative resumable candidate): preserves v12/v13
+v15 (single-host cooperative resumable candidate): preserves v14/v12/v13
 production binding, bounded tmpfs Git scratch, pre-push CAS whitelist,
 terminal receipt chain/remote tip verification, audit attachments and
 state-only history protection. Adds segment-boundary power-loss resume:
@@ -15,7 +15,10 @@ state-only history protection. Adds segment-boundary power-loss resume:
 - new unique bounded tmpfs scratch per resume; resume journal recorded;
 - production step_uh2 sequence stays strictly sequential; a 2-thread pool
   only compresses independent event/boundary gzip bytes.
-Native calls require real v14 D admission and user authorization; fake
+- resume history additionally binds initial UNARMED state to local identity,
+  nonempty exact manifest file lists to CLOSE, and reports actual storage/
+  quarantine residuals if post-quarantine verification fails.
+Native calls require real v15 D admission and user authorization; fake
 callbacks remain zero-native mechanism tests only.
 """
 if not __debug__:
@@ -76,7 +79,7 @@ FROZEN = {
     'science/Q-GAP13-5_UH2_CONTINUOUS/uh2_segment_archive.py': 'ee683b473fe8a5aea755364754f250daaee0272818c95a41e6f66e51b1b48a4e',
 }
 ENGINEERING_LOCKS = {
-    'science/Q-GAP13-5_UH2_CONTINUOUS/uh2_i08_segment_publication.py': 'c7a40a5a601e03262c84c3ad2524e89f56d5cd9052b6f84958854b0e1b1e56d5',
+    'science/Q-GAP13-5_UH2_CONTINUOUS/uh2_i08_segment_publication.py': 'c17f8dfc4810b5ab364d8ec06b418b4b5bb9243baa58a0109f08c281f38cbbf7',
     'artifacts/D09_I08_ORIGIN144/continuity/window.py': '8885ea4c9a4386c376f4273a2d482d65b6954ea183fcfcb48092de800d179d76',
     'artifacts/D09_I08_ORIGIN144/db_increment/publication.py': '6353eb124f14fceadb93e552ea7dfa416c02f40b595cd4e2fbf8d99fb4adaa6c',
     'artifacts/D09_I08_ORIGIN144/window_publish/publish.py': '0c8173bd264384716a068bb5c86957a8869dfac2404ccceced67d6846cd3bba6',
@@ -736,10 +739,12 @@ def resume_read_prefix(local,receipts_dir,archive_mod):
 
 def resume_restore_prefix(local,remote,result,archive_mod,info):
     K=info['segment'];last_count=info['count'];last_head=info['head']
+    info['restore_started']=True
     resume_base=Path(result).with_name(Path(result).name+'.RESUME_QUARANTINE')
     idx=next_resume_index(result)
     qdir=resume_base/f'resume_{idx:04d}';qdir.mkdir(parents=True)
-    moved=[]
+    info.update(resume_index=idx,quarantine_dir=str(qdir),moved=[])
+    moved=info['moved']
     for label,base in (('archive',Path(local)),('cold_archive',Path(remote))):
         for p in sorted(base.glob('segment_*')):
             if not p.is_dir(): raise RuntimeError('unexpected segment object: '+str(p))
@@ -758,8 +763,8 @@ def resume_restore_prefix(local,remote,result,archive_mod,info):
     if sha(cp)!=la['end_checkpoint_sha256']: raise RuntimeError('resume boundary hash mismatch')
     w=archive_mod.uh.restore_uh2(cp)
     if w.checkpoint()!=cp or w.base.cursor!=last_count or w.base.tick!=last_count: raise RuntimeError('resume world checkpoint mismatch')
-    out=dict(info);out.update(resume_index=idx,quarantine_dir=str(qdir),moved=moved,audit=la,world=w)
-    return out
+    info.update(audit=la,world=w)
+    return dict(info)
 
 def run_authorized(args, step_fn=None, publisher_factory=None, production=False, resume=False):
     d, u, dsha, usha, runner_sha = validate_authority(args.d_admission_file, args.user_authorization_file, args.host_identity, args.user_authorization_commit, args.d_admission_commit)
@@ -1044,6 +1049,24 @@ def run_authorized(args, step_fn=None, publisher_factory=None, production=False,
         storage.claim(result,rb,emergency=True)
         print(json.dumps({'state': result_obj['state'], 'completed': completed}, sort_keys=True))
     except Exception as exc:
+        if resume:
+            # Report actual on-disk state even if failure happened after quarantine.
+            try:
+                for root in (local,remote,publish_receipts_dir,result.with_name(result.name+'.RESUME_QUARANTINE')):
+                    if root.exists(): storage.reconcile_tree(root,'resume_failure_scan',False)
+                for cpath in (claim_l,claim_r,GLOBAL_CLAIM_PATH):
+                    if cpath.exists(): storage.observe(cpath)
+                if isinstance(locals().get('resume_info'),dict):
+                    ri=resume_info
+                    if 'quarantine_dir' in ri: result_obj['resume_quarantine']=ri.get('quarantine_dir')
+                    if 'moved' in ri: result_obj['resume_moved_paths']=ri.get('moved')
+                    if 'resume_index' in ri: result_obj['resume_index']=ri.get('resume_index')
+                    if 'segment' in ri:
+                        result_obj['resumed_from_segment']=ri.get('segment');result_obj['resumed_from_count']=ri.get('count')
+                    if ri.get('restore_started'):
+                        storage.uncertain_operations.append('resume_restore_failed_after_quarantine')
+            except Exception as scan_exc:
+                storage.uncertain_operations.append('resume_failure_scan_error:'+type(scan_exc).__name__)
         result_obj.update(state='FAILED', executed=False, error=str(exc)[:2048], error_type=type(exc).__name__,
                           completed=completed, attempt_count=attempt_count,
                           segment_payload_local_bytes=local_bytes, segment_payload_mirror_bytes=mirror_bytes,

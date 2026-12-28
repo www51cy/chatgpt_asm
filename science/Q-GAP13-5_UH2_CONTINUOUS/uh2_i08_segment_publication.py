@@ -1,6 +1,6 @@
 """UH2 close-boundary adapter for the existing I08 publication engine.
 
-v14 production candidate: explicit test (test/uh2-i08-*) and production
+v15 production candidate: explicit test (test/uh2-i08-*) and production
 (run/uh2-origin200-<run_id>) modes; production initializes one UNARMED ref,
 verifies STAGED and PUBLISHED cold trees byte-for-byte, enforces pre-push CAS
 whitelists, reserves bounded Git scratch, persists bounded per-segment
@@ -193,6 +193,12 @@ class Publisher:
         root_line=self.git('rev-list','--parents','-n','1',prev_pub,cwd=d).split()
         need(root_line==[prev_pub],'initial published commit is not root')
         self.git('merge-base','--is-ancestor',prev_pub,expected_published,cwd=d)
+        ident_bytes=(Path(local)/'identity.json').read_bytes()
+        init_state_raw=self.git_raw('show',f'{prev_pub}:{STATE}',cwd=d)
+        init_state=json.loads(init_state_raw)
+        need(init_state_raw==arc.canon(init_state),'initial state noncanonical')
+        need(init_state==dict(schema=SCHEMA,run_id=self.run_id,root=self.root_sha,phase='UNARMED',seq=0,count=0,head=arc.sha(ident_bytes)),'initial root state mismatch')
+        prev_head=arc.sha(ident_bytes)
         for obj in receipts:
             st=obj.get('staged');pub=obj.get('published');man=obj.get('manifest_sha256')
             head=obj.get('head');count=obj.get('count');n=obj.get('segment')
@@ -204,8 +210,15 @@ class Publisher:
             mb=mpath.read_bytes()
             need(arc.sha(mb)==man,'published manifest sha256 mismatch '+str(n))
             m=json.loads(mb)
-            need(m.get('anchor')==head and m.get('segment')==n and m.get('end')==count,'published manifest anchor/segment/count mismatch '+str(n))
-            prev_pub=pub
+            need(m.get('schema')==SCHEMA and m.get('run_id')==self.run_id and m.get('root')==self.root_sha,'published manifest identity mismatch '+str(n))
+            need(m.get('anchor')==head and m.get('segment')==n and m.get('end')==count and m.get('previous')==prev_head,'published manifest anchor/segment/count/previous mismatch '+str(n))
+            close_obj=arc.decode((Path(local)/f'segment_{n:05d}'/'CLOSE.json').read_bytes())
+            expected_paths={f'segment_{n:05d}/{nm}' for nm in close_obj['files']}|{f'segment_{n:05d}/CLOSE.json'}
+            if n==1:expected_paths|={'identity.json','boundary_00000.json.gz'}
+            got_paths={f.get('path') for f in m.get('files',[])}
+            need(got_paths==expected_paths,'published manifest file list mismatch '+str(n))
+            need(m.get('start')==close_obj.get('start') and m.get('end')==close_obj.get('end'),'published manifest start/end mismatch '+str(n))
+            prev_pub=pub;prev_head=head
         need(prev_pub==expected_published,'history final commit mismatch')
         self.measure()
         return True

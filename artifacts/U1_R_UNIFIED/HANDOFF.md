@@ -1289,3 +1289,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-28 A · UH2 v14 续传历史与隔离前校验修复
 
 [裁决](../../decisions/A_UH2_V14_RESUME_HISTORY_AND_PREQUARANTINE_VERIFICATION.md) · [D v13否决](../../science/Q-GAP13-5_UH2_CONTINUOUS/D_UH2_ORIGIN200_V13_FINAL_REVIEW.md) · [runner v14](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_origin200_long_runner.py) · [适配器](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_i08_segment_publication.py) · [v14预检](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_origin200_long_runner_v14_preflight_result.json)。D v13 P1-A/P1-B：v14新增独立远端历史clone核验全部receipt commit/parent/root/manifests SHA+anchor，并将claims/receipt/远端校验前置于quarantine；失败无archive/cold改动、无quarantine、写失败回执。双seed 54项一致、16 guard、0原生；正常续传/负控/集成通过。仍BLOCKED_NOT_ADMITTED待独立D v14与用户新授权；旧v12/ v13证据保留；容量边界保留。
+
+
+## 2026-12-28 A · UH2 v15 续传失败计量与历史绑定修复
+
+[裁决](../../decisions/A_UH2_V15_RESUME_FAILURE_ACCOUNTING_AND_HISTORY_BINDING.md) · [D v14否决](../../science/Q-GAP13-5_UH2_CONTINUOUS/D_UH2_ORIGIN200_V14_FINAL_REVIEW.md) · [runner v15](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_origin200_long_runner.py) · [v15预检](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_origin200_long_runner_v15_preflight_result.json)。D v14后置quarantine失败未计量与manifest信任边界：v15记录restore_started/quarantine/moved，失败重扫并标uncertain、失败回执含实际存储与resume字段；verify_resume_history绑定初始UNARMED state到local identity及每段manifest精确files/anchor/segment/start/end/count/previous。双seed 55项、16 guard、0原生；新增post-quarantine audit failure负控通过。仍BLOCKED_NOT_ADMITTED，待独立D v15与用户新授权；旧v12/v13/v14证据保留；容量边界保留。

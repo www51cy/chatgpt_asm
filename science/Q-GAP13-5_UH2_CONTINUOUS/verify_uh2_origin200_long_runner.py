@@ -7,7 +7,7 @@ from unittest.mock import patch
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
 RUNNER=HERE/'uh2_origin200_long_runner.py'
-EXPECTED_RUNNER_SHA256='3a0f88728029f586e3c227aa625ab45b9b2f2b6c6ef3f3fa9d9019b7bcef7aa3'
+EXPECTED_RUNNER_SHA256='4e5054b90d7eb94aa528d0245a2f789c65b85edc2d0afd791bff550ff5062ecd'
 GUARD_SOURCE=r'''import os,sys
 PHASE={"input_one","age_one","gate_one","widened","_input_one","_decoded_expression","_formation_permit"}
 def rec(s):
@@ -321,7 +321,7 @@ with tempfile.TemporaryDirectory(prefix='uh2_v7_host_only_',dir=ROOT) as td:
         receipts=[]
         def initialize(self): events.append('initialize')
         def publish(self,*args): raise AssertionError('publish not expected before fake step failure')
-        def summary(self): return dict(schema='fixture-summary',segment_count=0,chain_head=None,publisher_failed=self.failed)
+        def summary(self,*args,**kwargs): return dict(schema='fixture-summary',segment_count=0,chain_head=None,publisher_failed=self.failed)
     def prod_step(w): events.append('step'); raise RuntimeError('FAKE_STEP_PROD')
     with patch.object(r,'receipt_paths',receipts),patch.object(r.shutil,'disk_usage',return_value=fake_disk):
         try:r.run_authorized(a,step_fn=prod_step,publisher_factory=lambda l,rm,s:FakePublisher(),production=True);raise AssertionError('production fake not stopped')
@@ -329,7 +329,9 @@ with tempfile.TemporaryDirectory(prefix='uh2_v7_host_only_',dir=ROOT) as td:
     rec=json.loads(Path(a.result_file).read_bytes())
     assert events==['initialize','step'] and rec['state']=='FAILED' and rec['production_mode'] is True
     assert rec['publication_branch']==dprod['publication_branch'] and rec['capacity_policy']==r.CAPACITY_POLICY
-    ok('production_initialize_before_first_step',sequence=events,publication_uncertain=rec['publication_uncertain'])
+    assert rec['bounded_git_scratch']['mounted_by_runner'] is True
+    subprocess.run(['umount',rec['bounded_git_scratch']['path']],check=True)
+    ok('production_initialize_before_first_step',sequence=events,publication_uncertain=rec['publication_uncertain'],bounded_scratch_mounted=True)
     # Adapter production interface constraints (no network).
     import uh2_i08_segment_publication as pub
     p0=t/'pub_interface'; st0=r.RunStorage()
@@ -338,75 +340,92 @@ with tempfile.TemporaryDirectory(prefix='uh2_v7_host_only_',dir=ROOT) as td:
         raise AssertionError('test ref accepted as production')
     except RuntimeError as e:assert 'production ref pattern' in str(e)
     pdir=t/'pub_prod_interface'
+    pfs=t/'pub_prod_scratchfs'
     bare=t/'pub_prod_local.git'
     subprocess.run(['git','init','--bare','-q',str(bare)],check=True)
     for k,v in (('uploadpack.allowFilter','true'),('uploadpack.allowAnySHA1InWant','true')):
         subprocess.run(['git','-C',str(bare),'config',k,v],check=True)
     init_head=sha(b'fixture-initial-state-head')
-    pp=pub.Publisher(r.PUBLICATION_URL,'run/uh2-origin200-run-test01',None,pdir,st0,r.ROOT_SHA,r.SEGMENT_SIZE,'run-test01',allow_production=True,initial_state_head=init_head)
-    orig_git=pp.git
-    def local_git(*args,cwd=None,env=None):
-        a=list(args)
-        if a[:4]==['remote','add','origin',r.PUBLICATION_URL]: a[3]=bare.as_uri()
-        if 'commit' in a:
-            e=dict(os.environ if env is None else env,
-                   GIT_AUTHOR_DATE='2000-01-01T00:00:00+0000',GIT_COMMITTER_DATE='2000-01-01T00:00:00+0000')
-            return orig_git(*a,cwd=cwd,env=e)
-        return orig_git(*a,cwd=cwd,env=env)
-    pp.git=local_git
-    initial=pp.initialize()
-    branch_head=subprocess.run(['git','-C',str(bare),'rev-parse','refs/heads/run/uh2-origin200-run-test01'],capture_output=True,text=True,check=True).stdout.strip()
-    st=json.loads(subprocess.run(['git','-C',str(bare),'show',initial+':data/STATE.json'],capture_output=True,text=True,check=True).stdout)
-    assert initial==branch_head and st['phase']=='UNARMED' and st['head']==init_head and pp.initialized and pp.expected==initial
-    ok('publisher_production_initialize_local_fixture',branch_head=branch_head,state_phase=st['phase'],init_snapshot=pp.init_snapshot['logical_bytes'])
-    # P0-2 pre-write Git scratch reservation: tiny cap must fail BEFORE any Git write/ref.
+    r.ensure_bounded_git_scratch(pfs,[t],64<<20)
+    try:
+        st_bound=r.RunStorage(bounded_scratch_root=pfs,bounded_scratch_cap=64<<20)
+        pp=pub.Publisher(r.PUBLICATION_URL,'run/uh2-origin200-run-test01',None,pfs/'work',st_bound,r.ROOT_SHA,r.SEGMENT_SIZE,'run-test01',allow_production=True,initial_state_head=init_head)
+        orig_git=pp.git
+        def local_git(*args,cwd=None,env=None):
+            a=list(args)
+            if a[:4]==['remote','add','origin',r.PUBLICATION_URL]: a[3]=bare.as_uri()
+            if 'commit' in a:
+                e=dict(os.environ if env is None else env,
+                       GIT_AUTHOR_DATE='2000-01-01T00:00:00+0000',GIT_COMMITTER_DATE='2000-01-01T00:00:00+0000')
+                return orig_git(*a,cwd=cwd,env=e)
+            return orig_git(*a,cwd=cwd,env=env)
+        pp.git=local_git
+        initial=pp.initialize()
+        branch_head=subprocess.run(['git','-C',str(bare),'rev-parse','refs/heads/run/uh2-origin200-run-test01'],capture_output=True,text=True,check=True).stdout.strip()
+        st=json.loads(subprocess.run(['git','-C',str(bare),'show',initial+':data/STATE.json'],capture_output=True,text=True,check=True).stdout)
+        assert initial==branch_head and st['phase']=='UNARMED' and st['head']==init_head and pp.initialized and pp.expected==initial
+        bs=st_bound.snapshot()
+        assert bs['logical_bytes']==0 and bs['allocated_bytes']==0 and bs['bounded_git_scratch']['used_bytes']>0
+        ok('publisher_production_initialize_local_fixture',branch_head=branch_head,state_phase=st['phase'],init_snapshot=pp.init_snapshot['logical_bytes'],bounded_scratch_used=bs['bounded_git_scratch']['used_bytes'])
+    finally:
+        subprocess.run(['umount',str(pfs)],check=True)
+    # P0-2 pre-write bounded scratch reservation: scratch tmpfs smaller than reserve must fail BEFORE any Git write/ref.
     rb=t/'git_reserve_small';rb.mkdir()
     bare_small=rb/'bare.git';subprocess.run(['git','init','--bare','-q',str(bare_small)],check=True)
-    st_small=r.RunStorage(limit=131072,receipt_reserve=1024)
-    work_small=rb/'scratch'
-    ps=pub.Publisher(r.PUBLICATION_URL,'run/uh2-origin200-tiny001',None,work_small,st_small,r.ROOT_SHA,r.SEGMENT_SIZE,'tiny001',allow_production=True,initial_state_head=sha(b'fixture-small'))
-    og=ps.git
-    def small_git(*args,cwd=None,env=None):
-        a=list(args)
-        if a[:4]==['remote','add','origin',r.PUBLICATION_URL]:a[3]=bare_small.as_uri()
-        return og(*a,cwd=cwd,env=env)
-    ps.git=small_git
-    before_small=st_small.snapshot()
-    try:ps.initialize();raise AssertionError('tiny cap git init accepted')
-    except RuntimeError as e:err_small=str(e)
-    after_small=st_small.snapshot()
-    ref_check=subprocess.run(['git','-C',str(bare_small),'rev-parse','--verify','refs/heads/run/uh2-origin200-tiny001'],capture_output=True,text=True)
-    assert 'reservation would exceed storage bound' in err_small and ref_check.returncode!=0
-    assert not (work_small/'initialize').exists() and after_small['allocated_bytes']==before_small['allocated_bytes']
-    assert after_small['reserved_allocated_bytes']==0
-    ok('git_scratch_prewrite_reservation_refused',error=err_small,before_allocated=before_small['allocated_bytes'],after_allocated=after_small['allocated_bytes'])
-    # P0-2 failed Git operation: residual retained, rescanned, marked uncertain; emergency receipt remains writable.
+    sfs=rb/'scratchfs';r.ensure_bounded_git_scratch(sfs,[rb],8<<20)
+    try:
+        st_small=r.RunStorage(bounded_scratch_root=sfs,bounded_scratch_cap=8<<20)
+        work_small=sfs/'work'
+        ps=pub.Publisher(r.PUBLICATION_URL,'run/uh2-origin200-tiny001',None,work_small,st_small,r.ROOT_SHA,r.SEGMENT_SIZE,'tiny001',allow_production=True,initial_state_head=sha(b'fixture-small'))
+        og=ps.git
+        def small_git(*args,cwd=None,env=None):
+            a=list(args)
+            if a[:4]==['remote','add','origin',r.PUBLICATION_URL]:a[3]=bare_small.as_uri()
+            return og(*a,cwd=cwd,env=env)
+        ps.git=small_git
+        before_small=st_small.snapshot()
+        try:ps.initialize();raise AssertionError('tiny bounded scratch git init accepted')
+        except RuntimeError as e:err_small=str(e)
+        after_small=st_small.snapshot()
+        ref_check=subprocess.run(['git','-C',str(bare_small),'rev-parse','--verify','refs/heads/run/uh2-origin200-tiny001'],capture_output=True,text=True)
+        assert 'reservation exceeds bounded scratch filesystem free space' in err_small and ref_check.returncode!=0
+        assert not (work_small/'initialize').exists() and after_small['logical_bytes']==0 and after_small['allocated_bytes']==0
+        assert after_small['reserved_allocated_bytes']==0
+        ok('git_scratch_prewrite_reservation_refused',error=err_small,before_scratch_used=before_small['bounded_git_scratch']['used_bytes'],after_scratch_used=after_small['bounded_git_scratch']['used_bytes'])
+    finally:
+        subprocess.run(['umount',str(sfs)],check=True)
+    # P0-2 failed Git operation: residual retained on bounded scratch, main ledger unaffected/uncertain marked; emergency receipt writable.
     rb2=t/'git_fail_reconcile';rb2.mkdir()
     bare2=rb2/'bare.git';subprocess.run(['git','init','--bare','-q',str(bare2)],check=True)
-    st2=r.RunStorage();work2=rb2/'scratch'
-    pf=pub.Publisher(r.PUBLICATION_URL,'run/uh2-origin200-fail001',None,work2,st2,r.ROOT_SHA,r.SEGMENT_SIZE,'fail001',allow_production=True,initial_state_head=sha(b'fixture-fail'))
-    og2=pf.git
-    def fail_git(*args,cwd=None,env=None):
-        a=list(args)
-        if a[:4]==['remote','add','origin',r.PUBLICATION_URL]:a[3]=bare2.as_uri()
-        if a and a[0]=='push':raise RuntimeError('injected git push failure')
-        if 'commit' in a:
-            e=dict(os.environ if env is None else env,GIT_AUTHOR_DATE='2000-01-01T00:00:00+0000',GIT_COMMITTER_DATE='2000-01-01T00:00:00+0000')
-            return og2(*a,cwd=cwd,env=e)
-        return og2(*a,cwd=cwd,env=env)
-    pf.git=fail_git
-    before2=st2.snapshot()
-    try:pf.initialize();raise AssertionError('injected push failure accepted')
-    except RuntimeError as e:assert 'injected git push failure' in str(e)
-    snap2=st2.snapshot()
-    assert pf.failed and (work2/'initialize').exists() and snap2['accounting_uncertain'] and snap2['reserved_allocated_bytes']==0
-    assert snap2['allocated_bytes']>before2['allocated_bytes']
-    block2=rb2/'block_file';block2.write_text('x')
-    targets2=[block2/'res.json',block2/'fallback.json',rb2/'host_fallback.json']
-    with patch.object(r,'receipt_paths',return_value=targets2):
-        tgt2,errs2=r.persist_failure_receipt(targets2[0],{'state':'FAILED','publication_summary':pf.summary()},storage=st2)
-    assert Path(tgt2)==targets2[2] and len(errs2)==2 and json.loads(Path(tgt2).read_bytes())['state']=='FAILED'
-    ok('git_failure_residual_uncertain_and_receipt',residual_allocated=snap2['allocated_bytes']-before2['allocated_bytes'],fallback_errors=len(errs2))
+    sfs2=rb2/'scratchfs';r.ensure_bounded_git_scratch(sfs2,[rb2],64<<20)
+    try:
+        st2=r.RunStorage(bounded_scratch_root=sfs2,bounded_scratch_cap=64<<20);work2=sfs2/'work'
+        pf=pub.Publisher(r.PUBLICATION_URL,'run/uh2-origin200-fail001',None,work2,st2,r.ROOT_SHA,r.SEGMENT_SIZE,'fail001',allow_production=True,initial_state_head=sha(b'fixture-fail'))
+        og2=pf.git
+        def fail_git(*args,cwd=None,env=None):
+            a=list(args)
+            if a[:4]==['remote','add','origin',r.PUBLICATION_URL]:a[3]=bare2.as_uri()
+            if a and a[0]=='push':raise RuntimeError('injected git push failure')
+            if 'commit' in a:
+                e=dict(os.environ if env is None else env,GIT_AUTHOR_DATE='2000-01-01T00:00:00+0000',GIT_COMMITTER_DATE='2000-01-01T00:00:00+0000')
+                return og2(*a,cwd=cwd,env=e)
+            return og2(*a,cwd=cwd,env=env)
+        pf.git=fail_git
+        before2=st2.snapshot()
+        try:pf.initialize();raise AssertionError('injected push failure accepted')
+        except RuntimeError as e:assert 'injected git push failure' in str(e)
+        snap2=st2.snapshot()
+        assert pf.failed and (work2/'initialize').exists() and snap2['accounting_uncertain'] and snap2['reserved_allocated_bytes']==0
+        assert snap2['logical_bytes']==0 and snap2['allocated_bytes']==0
+        assert snap2['bounded_git_scratch']['used_bytes']>before2['bounded_git_scratch']['used_bytes']
+        block2=rb2/'block_file';block2.write_text('x')
+        targets2=[block2/'res.json',block2/'fallback.json',rb2/'host_fallback.json']
+        with patch.object(r,'receipt_paths',return_value=targets2):
+            tgt2,errs2=r.persist_failure_receipt(targets2[0],{'state':'FAILED','publication_summary':pf.summary()},storage=st2)
+        assert Path(tgt2)==targets2[2] and len(errs2)==2 and json.loads(Path(tgt2).read_bytes())['state']=='FAILED'
+        ok('git_failure_residual_uncertain_and_receipt',scratch_residual=snap2['bounded_git_scratch']['used_bytes']-before2['bounded_git_scratch']['used_bytes'],main_allocated=snap2['allocated_bytes'],fallback_errors=len(errs2))
+    finally:
+        subprocess.run(['umount',str(sfs2)],check=True)
     # P0-3 PUBLISHED integrity: corrupt one writer object before PUBLISHED transition; must reject before push/retire.
     from verify_uh2_segment_archive import read_source
     rz,units=read_source();proot=sha(archive.raw(rz));psize=128
@@ -477,6 +496,83 @@ with tempfile.TemporaryDirectory(prefix='uh2_v7_host_only_',dir=ROOT) as td:
         tgt536,errs536=r.persist_failure_receipt(targets536[0],late_failure)
     assert Path(tgt536)==targets536[2] and len(errs536)==2 and json.loads(Path(tgt536).read_bytes())['state']=='FAILED'
     ok('long_536_receipt_chain_bounded',segments=536,total_receipt_bytes=receipt_total_bytes,bounded_success_bytes=len(canon(bounded_success)+b'\n'),bounded_failure_bytes=len(canon(late_failure)+b'\n'),late_fallback_errors=len(errs536))
+    # v11 D-audit counterexamples: isolated bounded tmpfs capacity; filter fallback; cross-segment and receipt-loss.
+    def two_seg_fixture(tag,allow_filter=True):
+        rz2,u2=read_source();root2=sha(archive.raw(rz2));size=1;base=t/tag;base.mkdir()
+        bare=base/'bare.git';subprocess.run(['git','init','--bare','-q',str(bare)],check=True)
+        for kk,vv in (('uploadpack.allowFilter','true' if allow_filter else 'false'),('uploadpack.allowAnySHA1InWant','true')):
+            subprocess.run(['git','-C',str(bare),'config',kk,vv],check=True)
+        url=bare.as_uri();branch='test/uh2-i08-'+tag;seed=base/'seed';seed.mkdir()
+        subprocess.run(['git','-C',str(seed),'init','-q'],check=True)
+        subprocess.run(['git','-C',str(seed),'config','user.name','fixture'],check=True)
+        subprocess.run(['git','-C',str(seed),'config','user.email','fixture@invalid'],check=True)
+        runid='fixture-'+tag;ident=archive.canon(dict(schema=archive.SCHEMA,root_sha256=root2,root_gzip_sha256=sha(rz2),segment_size=size))
+        (seed/'data').mkdir();(seed/'data/STATE.json').write_bytes(pub.arc.canon(dict(schema=pub.SCHEMA,run_id=runid,root=root2,phase='UNARMED',seq=0,count=0,head=sha(ident))))
+        subprocess.run(['git','-C',str(seed),'add','.'],check=True)
+        subprocess.run(['git','-C',str(seed),'-c','user.name=fixture','-c','user.email=fixture@invalid','commit','-q','-m','fixture'],check=True)
+        expected=subprocess.run(['git','-C',str(seed),'rev-parse','HEAD'],capture_output=True,text=True,check=True).stdout.strip()
+        subprocess.run(['git','-C',str(seed),'remote','add','origin',url],check=True)
+        subprocess.run(['git','-C',str(seed),'push','-q','origin','HEAD:refs/heads/'+branch],check=True)
+        local=base/'local';cold=base/'cold';alloc=r.RunStorage()
+        with alloc.archive_writes(archive):
+            archive.ingest(local,rz2,root2,u2[:2],size)
+            archive.begin(cold,rz2,root2,size)
+        p=pub.Publisher(url,branch,expected,base/'scratch',alloc,root2,size,runid,receipt_dir=base/'receipts')
+        return dict(base=base,bare=bare,url=url,branch=branch,expected=expected,local=local,cold=cold,alloc=alloc,p=p,root2=root2,size=size)
+    # P0-1 bounded tmpfs capacity truly stops writes; main receipt space unaffected.
+    sb=t/'bounded_scratch_iso';r.ensure_bounded_git_scratch(sb,[t],4<<20)
+    try:
+        stb=r.RunStorage(bounded_scratch_root=sb,bounded_scratch_cap=4<<20)
+        try:
+            with open(sb/'fill','wb') as fh:
+                for _ in range(5): fh.write(b'x'*(1<<20)); fh.flush()
+            raise AssertionError('tmpfs quota not enforced')
+        except OSError as exc:assert exc.errno==errno.ENOSPC
+        snapb=stb.snapshot()
+        assert snapb['logical_bytes']==0 and snapb['allocated_bytes']==0
+        assert snapb['bounded_git_scratch']['total_bytes']<=4<<20 and snapb['bounded_git_scratch']['used_bytes']>0
+        tb=[t/'bounded_failure_result.json',t/'bounded_failure_fallback.json',t/'bounded_failure_host.json']
+        with patch.object(r,'receipt_paths',return_value=tb):
+            tbpath,tberr=r.persist_failure_receipt(tb[0],{'state':'FAILED','publication_summary':{'bounded_git_scratch':snapb['bounded_git_scratch']}},storage=stb)
+        assert Path(tbpath)==tb[0] and tberr==[] and json.loads(tb[0].read_bytes())['state']=='FAILED'
+        ok('bounded_tmpfs_isolated_receipt',scratch_used=snapb['bounded_git_scratch']['used_bytes'],main_logical=snapb['logical_bytes'],receipt_written=True)
+    finally:
+        subprocess.run(['umount',str(sb)],check=True)
+    # P0-1 filter-unsupported server refused before full default fetch is accepted; failure preserves scratch/claims, no success.
+    fx=two_seg_fixture('filter-fallback',allow_filter=False);pp=fx['p']
+    try:pp.publish(fx['local'],fx['cold'],1,archive,fx['alloc']);raise AssertionError('filter fallback accepted')
+    except RuntimeError as exc:errf=str(exc)
+    assert 'blob filter' in errf and pp.failed and not pp.receipts and (fx['base']/'scratch'/'segment_00001').exists()
+    assert not (fx['base']/'receipts').exists()
+    ok('git_filter_fallback_refused',error=errf,scratch_retained=True,receipts_absent=True)
+    # P0-2 cross-segment old object corruption: reject before new STAGED pushes; first receipt/chain stays.
+    fx2=two_seg_fixture('cross-seg');p2=fx2['p'];p2.publish(fx2['local'],fx2['cold'],1,archive,fx2['alloc'])
+    first_pub=p2.expected;first_receipt=json.loads((fx2['base']/'receipts'/'segment_00001.json').read_bytes())
+    orig_trans=p2.transition;inj={}
+    def corrupt_old(state,extra,label):
+        if state.get('phase')=='STAGED' and state.get('seq')==2:
+            p2.git('sparse-checkout','set','--no-cone','/'+pub.STATE,'/data/segment_00001/**','/data/segment_00002/**',cwd=p2.writer)
+            target=next(iter(sorted((p2.writer/'data/segment_00001/objects').iterdir())))
+            raw=target.read_bytes();chg=bytes([raw[0]^1])+raw[1:];target.write_bytes(chg)
+            inj.update(path=str(target.relative_to(p2.writer)),expected=sha(raw),changed=sha(chg))
+        return orig_trans(state,extra,label)
+    p2.transition=corrupt_old
+    try:p2.publish(fx2['local'],fx2['cold'],2,archive,fx2['alloc']);raise AssertionError('cross-segment corruption accepted')
+    except RuntimeError as exc:errc=str(exc)
+    tip2=subprocess.run(['git','-C',str(fx2['bare']),'rev-parse','refs/heads/'+fx2['branch']],capture_output=True,text=True,check=True).stdout.strip()
+    assert inj and p2.failed and p2.seq==1 and tip2==first_pub and len(p2.receipts)==1
+    assert not (fx2['base']/'receipts'/'segment_00002.json').exists()
+    assert p2.verify_terminal(fx2['local'],1)['terminal_complete'] is True
+    ok('cross_segment_corruption_rejected',error=errc,remote_tip_unchanged=True,prior_receipt_preserved=True)
+    # P0-3 missing first receipt: disk verification must report incomplete, not memory count.
+    fx3=two_seg_fixture('receipt-loss');p3=fx3['p'];p3.publish(fx3['local'],fx3['cold'],1,archive,fx3['alloc'])
+    (fx3['base']/'receipts'/'segment_00001.json').unlink()
+    p3.publish(fx3['local'],fx3['cold'],2,archive,fx3['alloc'])
+    term3=p3.verify_terminal(fx3['local'],2);sm3=p3.summary(fx3['local'],2)
+    assert term3['complete'] is False and term3['terminal_complete'] is False and term3['missing_first']==[1]
+    assert term3['chain_valid'] is False and term3['present_count']==1
+    assert sm3['receipt_chain']['complete'] is False and sm3['receipt_count']==1
+    ok('terminal_receipt_chain_loss_rejected',missing_first=term3['missing_first'],present_count=term3['present_count'],memory_seq=p3.seq)
     # D4 local measured logical/allocated accounting and pre-write refusal.
     b=t/'accounting';b.mkdir();L=b/'local';R=b/'remote';q=b/'q'
     ledger=r.RunStorage()
@@ -557,10 +653,10 @@ with tempfile.TemporaryDirectory(prefix='uh2_v7_host_only_',dir=ROOT) as td:
     ok('allocated_prediction_prewrite_refusal',logical_candidate=1,path_absent=True)
     assert not os.path.lexists(real_global)
     trace=log.read_text().splitlines();assert trace and all(x=='ARMED' for x in trace),trace
-    result=dict(schema='uh2-origin200-long-runner-v10-host-preflight/v1',runner_sha256=info['runner_sha256'],static_preflight=info,
+    result=dict(schema='uh2-origin200-long-runner-v11-host-preflight/v1',runner_sha256=info['runner_sha256'],static_preflight=info,
                 tests=results,test_count=len(results),guard_armed=len(trace),guard_forbidden=0,guard_log=trace,guard_sha256=sha(GUARD_SOURCE.encode()),
                 native_calls=0,real_global_claim_created=False,external_admission=False,
                 limits=['synthetic Git identity only','local allocation prediction not universal filesystem proof','no true remote storage/quota/ENOSPC','no cross-host claim','no full run','name-based guard not universal proof','limited single-host cooperative scope candidate; native execute still hard-blocked pending D/user'])
-    (HERE/'uh2_origin200_long_runner_v10_preflight_result.json').write_bytes(canon(result)+b'\n')
+    (HERE/'uh2_origin200_long_runner_v11_preflight_result.json').write_bytes(canon(result)+b'\n')
     print('runner',info['runner_sha256'],'tests',len(results),'guard_armed',len(trace),'native_calls=0')
     sys.settrace(None)

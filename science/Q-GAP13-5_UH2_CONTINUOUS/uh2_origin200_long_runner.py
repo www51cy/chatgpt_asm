@@ -41,6 +41,7 @@ STORAGE_BOUND = 9546563584
 RESERVE = 2 << 30
 RECEIPT_RESERVE = 1 << 20  # within STORAGE_BOUND, not additional allowance
 RECEIPT_CAP = 64 << 10
+GIT_SCRATCH_FS_BYTES = 512 << 20  # dedicated bounded tmpfs for all Git scratch
 NATIVE_BLOCKER = 'BLOCKED_NOT_ADMITTED: final production admission and user one-time authorization not complete'
 PRODUCTION_SCOPE = 'SINGLE_HOST_COOPERATIVE_V1'
 PUBLICATION_URL = 'https://github.com/www51cy/chatgpt_asm'
@@ -68,7 +69,7 @@ FROZEN = {
     'science/Q-GAP13-5_UH2_CONTINUOUS/uh2_segment_archive.py': 'ee683b473fe8a5aea755364754f250daaee0272818c95a41e6f66e51b1b48a4e',
 }
 ENGINEERING_LOCKS = {
-    'science/Q-GAP13-5_UH2_CONTINUOUS/uh2_i08_segment_publication.py': 'ac94deb9da71a847e7ad779411eb7a526e0e466ad3f616a2a72187b3afe21652',
+    'science/Q-GAP13-5_UH2_CONTINUOUS/uh2_i08_segment_publication.py': '133312d62b88e08ddd1e05fb79e17decec5014193eab9b3776567f84c921545e',
     'artifacts/D09_I08_ORIGIN144/continuity/window.py': '8885ea4c9a4386c376f4273a2d482d65b6954ea183fcfcb48092de800d179d76',
     'artifacts/D09_I08_ORIGIN144/db_increment/publication.py': '6353eb124f14fceadb93e552ea7dfa416c02f40b595cd4e2fbf8d99fb4adaa6c',
     'artifacts/D09_I08_ORIGIN144/window_publish/publish.py': '0c8173bd264384716a068bb5c86957a8869dfac2404ccceced67d6846cd3bba6',
@@ -142,6 +143,7 @@ def check_static():
                 native_blocker=NATIVE_BLOCKER, production_scope=PRODUCTION_SCOPE,
                 publication_url=PUBLICATION_URL, publication_branch_prefix=PUBLICATION_BRANCH_PREFIX,
                 publication_mode=PUBLICATION_MODE, capacity_policy=CAPACITY_POLICY,
+                git_scratch_fs_bytes=GIT_SCRATCH_FS_BYTES,
                 worst_case_single_copy_bytes=WORST_CASE_SINGLE_COPY_BYTES,
                 worst_case_dual_copy_bytes=WORST_CASE_DUAL_COPY_BYTES,
                 worst_case_dual_exceeds_bound_by=WORST_CASE_DUAL_COPY_BYTES - STORAGE_BOUND)
@@ -347,7 +349,7 @@ class RunStorage:
     filesystem allocation bound is asserted. Keep a dedicated receipt reserve
     within STORAGE_BOUND.
     """
-    def __init__(self, limit=None, receipt_reserve=None):
+    def __init__(self, limit=None, receipt_reserve=None, bounded_scratch_root=None, bounded_scratch_cap=None):
         self.limit = STORAGE_BOUND if limit is None else limit
         self.receipt_reserve = RECEIPT_RESERVE if receipt_reserve is None else receipt_reserve
         self.records = {}
@@ -356,24 +358,49 @@ class RunStorage:
         self.reserved_logical = self.reserved_allocated = 0
         self.retained = {}
         self.uncertain_operations = []
+        self.bounded_scratch_root = Path(bounded_scratch_root).resolve() if bounded_scratch_root is not None else None
+        self.bounded_scratch_cap = bounded_scratch_cap
+
+    def _in_scratch(self, p):
+        if self.bounded_scratch_root is None: return False
+        p = Path(p).resolve()
+        return p == self.bounded_scratch_root or self.bounded_scratch_root in p.parents
+
+    def scratch_snapshot(self):
+        if self.bounded_scratch_root is None: return None
+        root = self.bounded_scratch_root
+        try:
+            du = shutil.disk_usage(root)
+            return dict(path=str(root), cap_bytes=self.bounded_scratch_cap,
+                        total_bytes=du.total, used_bytes=du.used, free_bytes=du.free)
+        except Exception as exc:
+            return dict(path=str(root), cap_bytes=self.bounded_scratch_cap, error=type(exc).__name__+':'+str(exc))
 
     def reserve(self, p, amount, label='reserved'):
         p = Path(p)
         if self.uncertain_operations:
             raise RuntimeError('storage accounting uncertain; stop, no retry')
+        if not isinstance(amount, int) or amount < 0: raise ValueError('invalid reservation')
+        if self._in_scratch(p):
+            if self.bounded_scratch_root is None or not self.bounded_scratch_root.is_dir():
+                raise RuntimeError('bounded git scratch filesystem missing')
+            free = shutil.disk_usage(self.bounded_scratch_root).free
+            if amount > free:
+                raise RuntimeError('git scratch reservation exceeds bounded scratch filesystem free space')
+            return dict(label=label, amount=amount, active=True, scratch=True)
         self.observe(p.parent)
         cap = self.limit - self.receipt_reserve
-        if not isinstance(amount, int) or amount < 0: raise ValueError('invalid reservation')
         if self.logical + self.reserved_logical + amount > cap or self.allocated + self.reserved_allocated + amount > cap:
             raise RuntimeError('git scratch reservation would exceed storage bound before write')
         if shutil.disk_usage(p.parent).free < amount:
             raise RuntimeError('filesystem free below git scratch reservation')
         self.reserved_logical += amount; self.reserved_allocated += amount
-        return dict(label=label, amount=amount, active=True)
+        return dict(label=label, amount=amount, active=True, scratch=False)
 
     def release_reservation(self, token):
         if token and token.get('active'):
-            self.reserved_logical -= token['amount']; self.reserved_allocated -= token['amount']
+            if not token.get('scratch'):
+                self.reserved_logical -= token['amount']; self.reserved_allocated -= token['amount']
             token['active'] = False
 
     def max_used(self):
@@ -406,6 +433,8 @@ class RunStorage:
 
     def observe(self, p):
         p = Path(p)
+        if self._in_scratch(p):
+            return
         old = self.records.get(p, (0, 0, None))
         old_key = old[2]
         try:
@@ -449,6 +478,14 @@ class RunStorage:
     def project(self, p, size, emergency=False, directory=False):
         p = Path(p)
         if self.uncertain_operations and not emergency: raise RuntimeError("storage accounting uncertain; stop, no retry")
+        if self._in_scratch(p):
+            root = self.bounded_scratch_root
+            if root is None or not root.is_dir(): raise RuntimeError('bounded git scratch filesystem missing')
+            v = os.statvfs(root); block = max(4096, v.f_frsize, v.f_bsize)
+            predicted = ((max(size,1)+block-1)//block)*block + 2*block
+            if shutil.disk_usage(root).free < predicted:
+                raise RuntimeError('bounded git scratch filesystem full before write')
+            return predicted
         parent = p.parent
         self.observe(parent)
         # Do not silently assume remote storage identity from statvfs.
@@ -489,6 +526,8 @@ class RunStorage:
                     if q is not None:self.observe(q)
                 if moved:raise OSError(errno.EIO,"bound storage parent moved; known residuals retained; accounting uncertain")
         finally:os.close(dfd)
+        if self._in_scratch(p):
+            return value
         cap=self.limit if emergency else self.limit-self.receipt_reserve
         if max(self.logical+self.reserved_logical,self.allocated+self.reserved_allocated)>cap:
             raise RuntimeError('storage bound exceeded after write')
@@ -531,7 +570,8 @@ class RunStorage:
                     tracked_paths=len(self.records), unique_inodes=len(self.by_inode),
                     receipt_reserve_bytes=self.receipt_reserve, retained_inodes=len(self.retained),
                     retained_logical_bytes=self.retained_totals()[0], retained_allocated_bytes=self.retained_totals()[1],
-                    accounting_uncertain=bool(self.uncertain_operations), uncertain_operations=len(self.uncertain_operations))
+                    accounting_uncertain=bool(self.uncertain_operations), uncertain_operations=len(self.uncertain_operations),
+                    bounded_git_scratch=self.scratch_snapshot())
 
 def checked_bytes(kind, payload):
     if type(payload) is not bytes: payload = canon(payload)
@@ -598,6 +638,29 @@ def persist_failure_receipt(result, result_obj, storage=None):
     raise RuntimeError('failure receipt could not be persisted: ' + json.dumps(errors,sort_keys=True))
 
 
+def ensure_bounded_git_scratch(path, other_paths, size=GIT_SCRATCH_FS_BYTES):
+    """Create and verify a dedicated size-bounded tmpfs for all Git scratch.
+    Failure receipts/archive stay on the main filesystem, outside this quota.
+    """
+    p=Path(path)
+    if os.path.lexists(p): raise RuntimeError('bounded scratch path already exists')
+    p.mkdir(mode=0o700)
+    r=subprocess.run(['mount','-t','tmpfs','-o',f'size={int(size)},mode=0700','tmpfs',str(p)],capture_output=True,text=True)
+    if r.returncode!=0 or not os.path.ismount(p):
+        try:p.rmdir()
+        except Exception:pass
+        raise RuntimeError('failed to mount bounded git scratch tmpfs: '+r.stderr.strip()[:200])
+    v=os.statvfs(p); total=v.f_blocks*v.f_frsize
+    if total<=0 or total>int(size):
+        raise RuntimeError(f'bounded git scratch filesystem capacity mismatch: {total} > {size}')
+    st=os.stat(p)
+    for q in other_paths:
+        qp=Path(q)
+        if qp.exists() and os.stat(qp).st_dev==st.st_dev:
+            raise RuntimeError('bounded git scratch must be on a distinct filesystem from run evidence')
+    du=shutil.disk_usage(p)
+    return dict(path=str(p),size_bytes=int(size),total_bytes=total,free_bytes=du.free,mounted_by_runner=True)
+
 def run_authorized(args, step_fn=None, publisher_factory=None, production=False):
     d, u, dsha, usha, runner_sha = validate_authority(args.d_admission_file, args.user_authorization_file, args.host_identity, args.user_authorization_commit, args.d_admission_commit)
     if production:
@@ -620,7 +683,10 @@ def run_authorized(args, step_fn=None, publisher_factory=None, production=False)
     qdir = result.with_name(result.name + '.QUARANTINE')
     publish_scratch = result.with_name(result.name + '.PUBLISH_SCRATCH')
     publish_receipts_dir = result.with_name(result.name + '.SEGMENT_RECEIPTS')
-    destinations = [local,remote,claim_l,claim_r,GLOBAL_CLAIM_PATH,qdir,publish_scratch,publish_receipts_dir,*receipt_paths(result)]
+    audit_local_path = result.with_name(result.name + '.LOCAL_AUDIT.json')
+    audit_remote_path = result.with_name(result.name + '.REMOTE_AUDIT.json')
+    destinations = [local,remote,claim_l,claim_r,GLOBAL_CLAIM_PATH,qdir,publish_scratch,publish_receipts_dir,
+                    audit_local_path,audit_remote_path,*receipt_paths(result)]
     if len(set(destinations))!=len(destinations) or any(x in y.parents or y in x.parents for i,x in enumerate(destinations) for y in destinations[i+1:]):
         refusal('derived storage paths overlap')
     if any(os.path.lexists(p) for p in destinations):
@@ -630,7 +696,15 @@ def run_authorized(args, step_fn=None, publisher_factory=None, production=False)
         check_resources(local, remote, 0)
     except Exception as exc:
         refusal(str(exc))
-    storage = RunStorage()
+    scratch_info=None
+    if production:
+        try:
+            scratch_info=ensure_bounded_git_scratch(publish_scratch,
+                [result.parent,local.parent,remote.parent,claim_l.parent,claim_r.parent],GIT_SCRATCH_FS_BYTES)
+        except Exception as exc:
+            refusal('bounded git scratch unavailable: '+str(exc))
+    storage = RunStorage(bounded_scratch_root=(publish_scratch if production else None),
+                         bounded_scratch_cap=(GIT_SCRATCH_FS_BYTES if production else None))
     publisher = None
     attempt_count = 0; completed = 0; fields = 0; local_bytes = 0; mirror_bytes = 0
     result_obj = dict(schema='u1r-uh2-origin200-long-result-v1', state='FAILED', executed=False,
@@ -639,6 +713,7 @@ def run_authorized(args, step_fn=None, publisher_factory=None, production=False)
                       production_mode=production, production_scope=PRODUCTION_SCOPE,
                       publication_url=PUBLICATION_URL, publication_branch=d.get('publication_branch'),
                       publication_mode=PUBLICATION_MODE, capacity_policy=CAPACITY_POLICY,
+                      bounded_git_scratch=scratch_info,
                       claim_global_sha256=None, claim_local_sha256=None, claim_remote_sha256=None,
                       attempt_count=0, completed=0, claim_status=dict.fromkeys(('global','local','remote'),'NOT_ATTEMPTED'),
                       no_retry_after_claim_attempt=True)
@@ -666,7 +741,7 @@ def run_authorized(args, step_fn=None, publisher_factory=None, production=False)
                 from uh2_i08_segment_publication import Publisher
                 init_head = sha((local/'identity.json').read_bytes())
                 def production_factory(local,remote,storage):
-                    return Publisher(PUBLICATION_URL, d['publication_branch'], None, publish_scratch,
+                    return Publisher(PUBLICATION_URL, d['publication_branch'], None, publish_scratch/'work',
                                      storage, ROOT_SHA, SEGMENT_SIZE, d['run_id'],
                                      allow_production=True, initial_state_head=init_head,
                                      receipt_dir=publish_receipts_dir)
@@ -724,17 +799,38 @@ def run_authorized(args, step_fn=None, publisher_factory=None, production=False)
             local_audit = archive_mod.audit(local, ROOT_SHA, BUDGET, head)
             remote_audit = archive_mod.audit(remote, ROOT_SHA, BUDGET, head)
             if local_audit != remote_audit: raise RuntimeError('local/remote audit mismatch')
+            lab=canon(local_audit)+b'\n';rab=canon(remote_audit)+b'\n'
+            storage.claim(audit_local_path,lab);storage.claim(audit_remote_path,rab)
+            def audit_meta(meta,path,raw):
+                return dict(path=str(path),sha256=sha(raw),bytes=len(raw),verified=meta.get('verified'),
+                            closed=meta.get('closed'),fields=meta.get('fields'),head=meta.get('head'),
+                            end_checkpoint_sha256=meta.get('end_checkpoint_sha256'),
+                            tail_present=meta.get('tail') is not None,terminal=meta.get('terminal'))
+            expected_segments=(BUDGET+SEGMENT_SIZE-1)//SEGMENT_SIZE
+            terminal=None
+            if publisher is not None and hasattr(publisher,'verify_terminal'):
+                terminal=publisher.verify_terminal(local,expected_segments)
+                if not terminal.get('terminal_complete'):
+                    small=dict(complete=terminal.get('complete'),receipt_chain=terminal.get('receipt_chain'),
+                               remote_tip=terminal.get('remote_tip'),expected_tip=terminal.get('expected_tip'),
+                               missing_count=terminal.get('missing_count'),error_count=terminal.get('error_count'))
+                    raise RuntimeError('terminal receipt/Git chain verification failed: '+json.dumps(small,sort_keys=True))
+            elif production:
+                raise RuntimeError('production publisher missing verify_terminal')
             final_state = ('PASS_UH2_ORIGIN200_LONG_68488' if (production and native_default)
                            else ('PASS_PRODUCTION_MECHANICS_FIXTURE_NOT_ADMITTED' if production
                                  else 'PASS_FIXTURE_REPLAY_ONLY_NOT_ADMITTED'))
+            pub_summary=(publisher.summary(local,expected_segments) if publisher is not None and hasattr(publisher,'summary') else None)
             result_obj.update(state=final_state, executed=bool(production and native_default),
                               completed=completed, attempt_count=attempt_count, fields=fields,
                               close_head=head, end_checkpoint_sha256=local_audit['end_checkpoint_sha256'],
-                              local_audit=local_audit, remote_audit=remote_audit,
+                              local_audit_attachment=audit_meta(local_audit,audit_local_path,lab),
+                              remote_audit_attachment=audit_meta(remote_audit,audit_remote_path,rab),
+                              audits_equal=True,
                               segment_payload_local_bytes=local_bytes, segment_payload_mirror_bytes=mirror_bytes,
                               storage_before_receipt=storage.snapshot(),
                               budget_exhausted=True, fixture_budget_exhausted=not production,
-                              publication_summary=(publisher.summary() if publisher is not None and hasattr(publisher,'summary') else None))
+                              publication_summary=pub_summary,publication_terminal=terminal)
             rb = canon(result_obj) + b'\n'
             if len(rb)>RECEIPT_CAP: raise ValueError('success receipt exceeds cap')
             storage.claim(result,rb,emergency=True)
@@ -744,7 +840,7 @@ def run_authorized(args, step_fn=None, publisher_factory=None, production=False)
                           completed=completed, attempt_count=attempt_count,
                           segment_payload_local_bytes=local_bytes, segment_payload_mirror_bytes=mirror_bytes,
                           storage_before_receipt=storage.snapshot(),
-                          publication_summary=(publisher.summary() if publisher is not None and hasattr(publisher,'summary') else None),
+                          publication_summary=(publisher.summary(local,getattr(publisher,'seq',0)) if publisher is not None and hasattr(publisher,'summary') else None),
                           publication_uncertain=False if publisher is None else publisher.failed)
         try:
             receipt_path, receipt_errors = persist_failure_receipt(result, result_obj, storage)

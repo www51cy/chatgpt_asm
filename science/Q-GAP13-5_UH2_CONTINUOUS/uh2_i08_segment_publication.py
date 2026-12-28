@@ -88,6 +88,9 @@ class Publisher:
             need(expected is None,'production publisher expects initialization')
             need(type(initial_state_head) is str and re.fullmatch(r'[0-9a-f]{64}',initial_state_head),'initial state head')
             need(url=='https://github.com/www51cy/chatgpt_asm','production endpoint only')
+            broot=getattr(storage,'bounded_scratch_root',None)
+            wpath=Path(work).resolve()
+            need(broot is not None and (wpath==broot or broot in wpath.parents),'production requires bounded git scratch filesystem')
         else:
             need(re.fullmatch(r'test/uh2-i08-[A-Za-z0-9._-]+',branch),'test ref only')
             need(re.fullmatch(r'[0-9a-f]{40}',expected),'expected Git head')
@@ -101,24 +104,101 @@ class Publisher:
         self.receipts=[];self.failed=False;self.peak_logical=0;self.peak_allocated=0
         self.receipt_dir=Path(receipt_dir) if receipt_dir is not None else None
         self.receipt_chain_head=None;self.last_receipt_path=None;self._verify_context=None
+        self.initial_head=expected
         self.ns=locked(storage);self.ns.update(REF=self.ref,git=self.git)
         self.storage.checked(self.work,0,lambda:self.work.mkdir(),directory=True)
-    def summary(self):
+    def remote_tip(self):
+        out=self.git('ls-remote','--heads',self.url,self.ref,cwd=self.work)
+        lines=[x for x in out.splitlines() if x.strip()]
+        need(len(lines)==1 and lines[0].endswith(self.ref) and re.fullmatch('[0-9a-f]{40}',lines[0].split()[0]),'remote ref status')
+        return lines[0].split()[0]
+    def verify_receipt_chain(self,local=None,expected_segments=None):
+        expected=self.seq if expected_segments is None else int(expected_segments)
+        rd=self.receipt_dir
+        if expected<0:raise ValueError('expected segments')
+        out=dict(schema='UH2_RECEIPT_CHAIN_VERIFY_V1',expected_count=expected,present_count=0,disk_file_count=0,
+                 missing_count=0,missing_first=[],unexpected_files=[],chain_valid=False,complete=False,
+                 chain_head=None,last_segment=None,last_published_commit=None,last_head=None,error_count=0,errors_first=[])
+        errors=[]
+        if rd is None:
+            if expected==0:out.update(chain_valid=True,complete=True,chain_head=None)
+            else:errors.append('receipt_dir missing')
+            out['error_count']=len(errors);out['errors_first']=[x[:160] for x in errors[:8]]
+            return out
+        files={p.name:p for p in rd.iterdir() if p.is_file()} if rd.is_dir() else {}
+        out['disk_file_count']=len(files)
+        unexpected=sorted(nm for nm in files if not re.fullmatch(r'segment_\d{5}\.json',nm))
+        out['unexpected_files']=unexpected[:16]
+        missing=[];prev=None;chain_ok=True;last=None;present=0
+        for n in range(1,expected+1):
+            name=f'segment_{n:05d}.json';p=rd/name
+            if not p.is_file():
+                missing.append(n);chain_ok=False;continue
+            present+=1;raw=p.read_bytes();digest=arc.sha(raw)
+            try:
+                obj=json.loads(raw)
+                need(raw==arc.canon(obj)+b'\n','noncanonical receipt bytes')
+                need(obj.get('segment')==n,'segment ordinal')
+                need(obj.get('previous_receipt_sha256')==prev,'previous receipt hash link')
+                if n==1:need(obj.get('previous_published_commit')==self.initial_head,'first previous published commit')
+                elif last is not None:need(obj.get('previous_published_commit')==last.get('published'),'published commit link')
+                need(re.fullmatch(r'[0-9a-f]{64}',str(obj.get('manifest_sha256'))),'manifest sha')
+                need(re.fullmatch(r'[0-9a-f]{40}',str(obj.get('staged'))) and re.fullmatch(r'[0-9a-f]{40}',str(obj.get('published'))),'commit ids')
+                if local is not None:
+                    close=Path(local)/f'segment_{n:05d}'/'CLOSE.json'
+                    need(close.is_file() and arc.sha(close.read_bytes())==obj.get('head'),'receipt head vs local CLOSE')
+                    cobj=arc.decode(close.read_bytes())
+                    need(cobj.get('segment')==n and cobj.get('end')==obj.get('count'),'receipt count/segment vs local CLOSE')
+                last=obj
+            except Exception as exc:
+                chain_ok=False;errors.append(f'segment {n}: {exc}')
+            prev=digest
+        if missing:errors.append(f'missing segments {missing[:8]}')
+        if unexpected:errors.append('unexpected receipt files')
+        if expected==0 and files:chain_ok=False;errors.append('unexpected receipts for zero segments')
+        if expected==0 and not rd.exists():chain_ok=True
+        head_ok=(prev==self.receipt_chain_head) or (expected==0 and prev is None and self.receipt_chain_head is None)
+        if not head_ok:chain_ok=False;errors.append('chain head mismatch')
+        out.update(present_count=present,missing_count=len(missing),missing_first=missing[:16],chain_valid=chain_ok,
+                   complete=chain_ok and not missing and not unexpected and len(files)==expected and prev==self.receipt_chain_head,
+                   chain_head=prev,last_segment=(last.get('segment') if last else None),
+                   last_published_commit=(last.get('published') if last else None),
+                   last_head=(last.get('head') if last else None),
+                   error_count=len(errors),errors_first=[x[:160] for x in errors[:8]])
+        return out
+    def verify_terminal(self,local,expected_segments):
+        ch=self.verify_receipt_chain(local,expected_segments)
+        ch=dict(ch)
+        try:
+            tip=self.remote_tip();tip_err=None
+        except Exception as exc:
+            tip=None;tip_err=str(exc)
+        ch.update(remote_ref=self.ref,remote_tip=tip,expected_tip=self.expected,
+                  remote_matches_expected=(tip==self.expected and tip is not None),
+                  remote_error=tip_err,terminal_complete=bool(ch['complete'] and tip==self.expected and tip is not None))
+        return ch
+    def summary(self,local=None,expected_segments=None):
         last=self.receipts[-1] if self.receipts else None
-        return dict(schema=RECEIPT_SUMMARY_SCHEMA,segment_count=self.seq,receipt_count=len(self.receipts),
+        chain=self.verify_receipt_chain(local,expected_segments) if (local is not None or expected_segments is not None) else None
+        return dict(schema=RECEIPT_SUMMARY_SCHEMA,segment_count=self.seq,
+                    receipt_count=(chain['present_count'] if chain is not None else len(self.receipts)),
                     chain_head=self.receipt_chain_head,last_receipt_path=self.last_receipt_path,
                     last_segment=self.seq,last_published_count=self.count,
                     last_published_commit=(last['published'] if last else None),
                     last_manifest_sha256=(last['manifest_sha256'] if last else None),
                     last_head=(last['head'] if last else None),
                     receipts_dir=(str(self.receipt_dir) if self.receipt_dir is not None else None),
-                    receipt_file_cap=RECEIPT_FILE_CAP,publisher_failed=self.failed)
+                    receipt_file_cap=RECEIPT_FILE_CAP,publisher_failed=self.failed,
+                    receipt_chain=chain)
     def git(self,*args,cwd=None,env=None):
         cwd=Path(cwd) if cwd is not None else self.writer
         # No remote credential printed; cooperative repo configured by caller.
         e=dict(os.environ,GIT_TERMINAL_PROMPT='0',GIT_CONFIG_NOSYSTEM='1') if env is None else env
         p=subprocess.run(['git','-c','gc.auto=0','-c','maintenance.auto=false',*args],cwd=cwd,env=e,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=600)
         if p.returncode:raise RuntimeError('Git operation failed: '+str(args[0])+' exit='+str(p.returncode))
+        err=p.stderr.decode(errors='replace')
+        if args and args[0]=='fetch' and 'filtering not recognized' in err:
+            raise RuntimeError('Git server does not support blob filter; refusing degraded full-history fetch')
         return p.stdout.decode().strip()
     def initialize(self):
         """Create the production run ref once with UNARMED state; verify cold readback.
@@ -146,7 +226,7 @@ class Publisher:
             need(self.status(d)==initial,'initial push readback')
             rb=self.work/'initialize_readback';self.fresh(rb,initial,'segment_00001')
             need(self.read_state(rb)==state,'initial UNARMED cold readback')
-            self.expected=initial;self.initialized=True;self.failed=False
+            self.expected=initial;self.initial_head=initial;self.initialized=True;self.failed=False
             self.end_git_phase(token,'git_initialize',ok=True)
             self.init_snapshot=self.measure()
             return initial
@@ -229,14 +309,33 @@ class Publisher:
         need(self.ns['J'](s)==b and s.get('schema')==SCHEMA and s.get('run_id')==self.run_id and s.get('root')==self.root_sha,'state identity')
         return s
     def transition(self,state,extra,label):
-        # Exact I08 cas: external/local expected SHA, immutable object paths,
-        # one-parent commit, ordinary non-force push and remote head readback.
-        # Before PUBLISHED commit, re-verify the writer's STAGED tree bytes so a
-        # mutated object cannot be promoted into the PUBLISHED commit.
-        if state.get('phase')=='PUBLISHED' and self._verify_context is not None:
+        # Exact I08 cas with explicit tree/diff whitelist. A new STAGED commit
+        # may only add the new segment manifest/objects and modify STATE; old
+        # segment paths/blobs must remain identical. PUBLISHED is STATE-only.
+        phase=state.get('phase');old_expected=self.expected
+        need(self.git('rev-parse','HEAD',cwd=self.writer)==old_expected,'writer head != expected')
+        dirty=self.git('diff','--name-only','HEAD',cwd=self.writer).splitlines()
+        need(dirty==[],'writer has modified tracked paths before transition: '+','.join(dirty[:4]))
+        if phase=='PUBLISHED' and self._verify_context is not None:
             self._pre_published_verify(self._verify_context['staged_state'])
         self.measure()
-        target=self.ns['cas'](self.writer,self.expected,state,extra,label)
+        target=self.ns['cas'](self.writer,old_expected,state,extra,label)
+        need(self.git('rev-parse',target+'^',cwd=self.writer)==old_expected,'commit parent mismatch')
+        statuses=self.git('diff','--name-status',old_expected,target,cwd=self.writer).splitlines()
+        parsed=[]
+        for line in statuses:
+            parts=line.split('\t');need(len(parts)>=2,'diff status format');parsed.append((parts[0],parts[1]))
+        names={p for _,p in parsed}
+        if phase=='STAGED':
+            allowed=set(extra)|{STATE}
+            need(names==allowed,'staged diff whitelist mismatch')
+            for st,p in parsed:
+                if p==STATE:need(st=='M','state diff must modify STATE')
+                else:need(st=='A','new evidence path must be added: '+p)
+        elif phase=='PUBLISHED':
+            need(parsed==[('M',STATE)],'published diff must modify STATE only')
+        else:
+            raise RuntimeError('unexpected transition phase')
         self.expected=target;self.measure()
         return target
     def publish(self,local,cold,n,archive_mod,storage):
@@ -268,6 +367,7 @@ class Publisher:
             s=self.read_state(self.writer)
             need(s==dict(schema=SCHEMA,run_id=self.run_id,root=self.root_sha,phase='UNARMED',seq=0,count=0,head=prior) if n==1 else
                  s.get('phase')=='PUBLISHED' and s.get('seq')==self.seq and s.get('count')==self.count and s.get('head')==prior,'prior state')
+            previous_published=self.expected
             state=dict(schema=SCHEMA,run_id=self.run_id,root=self.root_sha,phase='STAGED',seq=n,count=c['end'],head=m['anchor'],manifest_sha256=mh)
             prefix='data/'+seg+'/';extra={prefix+str(p.relative_to(out)):p.read_bytes() for p in sorted(out.rglob('*')) if p.is_file()}
             staged=self.transition(state,extra,'UH2 fixture STAGED '+seg)
@@ -313,6 +413,7 @@ class Publisher:
                 if self.storage.records[q]==(0,0,None):del self.storage.records[q]
             post=self.measure()
             rec=dict(segment=n,count=c['end'],head=m['anchor'],manifest_sha256=mh,staged=staged,published=pub,
+                     previous_published_commit=previous_published,
                      source_files=len(m['files']),restored_bytes=restored,git_scratch_storage=measured,
                      measured_peak_logical=self.peak_logical,measured_peak_allocated=self.peak_allocated,
                      post_cleanup_storage=post,scratch_retired=not w.exists(),

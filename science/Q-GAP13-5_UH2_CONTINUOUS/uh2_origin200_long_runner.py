@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """D/user-gated UH2 original-root long runner (max 68488 native transitions).
 
-v16 (single-host cooperative resumable candidate): preserves v15/v14/v12/v13
+v17 (single-host cooperative fast-resumable candidate): preserves v16/v15/v14/v12/v13
 production binding, bounded tmpfs Git scratch, pre-push CAS whitelist,
 terminal receipt chain/remote tip verification, audit attachments and
 state-only history protection. Adds segment-boundary power-loss resume:
@@ -18,7 +18,11 @@ state-only history protection. Adds segment-boundary power-loss resume:
 - resume history additionally binds initial UNARMED state to local identity,
   nonempty exact manifest file lists to CLOSE, and reports actual storage/
   quarantine residuals if post-quarantine verification fails.
-Native calls require real v16 D admission and user authorization; fake
+- v17: active-segment archive writes go through page cache/create-only fast
+  paths with one filesystem syncfs per closed segment; cold restore syncfs
+  once; final PUBLISHED readback verifies STATE plus Git tree identity of the
+  unchanged STAGED segment instead of re-downloading all payload blobs.
+Native calls require real v17 D admission and user authorization; fake
 callbacks remain zero-native mechanism tests only.
 """
 if not __debug__:
@@ -34,7 +38,7 @@ sys.path.insert(0, str(HERE))
 SRC = ROOT / 'bases/U1-R/src'
 ROOT_GZ = ROOT / 'artifacts/U1_R_UNIFIED/unified_history_v2/uh2_origin200_root.json.gz'
 HOST_RECEIPT_DIR = Path('/var/tmp').resolve()
-GLOBAL_CLAIM_PATH = HOST_RECEIPT_DIR / 'uh2_origin200_global_one_shot_claim_v13.json'
+GLOBAL_CLAIM_PATH = HOST_RECEIPT_DIR / 'uh2_origin200_global_one_shot_claim_v17.json'
 ROOT_SHA = 'e941beb38a11d2e982d01ee6ea7f766b7c52b25b011717a77772fbbd7309c75e'
 ROOT_GZ_SHA = 'fecfe43a156bd41a37630eea64c791fb15fcaf2c9a334ff90fb0e7f60a179a5f'
 RUNNER_SCHEMA = 'u1r-uh2-origin200-long-runner-v1'
@@ -79,7 +83,7 @@ FROZEN = {
     'science/Q-GAP13-5_UH2_CONTINUOUS/uh2_segment_archive.py': 'ee683b473fe8a5aea755364754f250daaee0272818c95a41e6f66e51b1b48a4e',
 }
 ENGINEERING_LOCKS = {
-    'science/Q-GAP13-5_UH2_CONTINUOUS/uh2_i08_segment_publication.py': '012c1e2578d1e6f610177091a0dbf2a766531af18c488c14810ae8324811ffbf',
+    'science/Q-GAP13-5_UH2_CONTINUOUS/uh2_i08_segment_publication.py': '18a2923747cb1dda1171dc5474e4a7f4a62652ab9cdd11fbfad7ecfd4d3b32ea',
     'artifacts/D09_I08_ORIGIN144/continuity/window.py': '8885ea4c9a4386c376f4273a2d482d65b6954ea183fcfcb48092de800d179d76',
     'artifacts/D09_I08_ORIGIN144/db_increment/publication.py': '6353eb124f14fceadb93e552ea7dfa416c02f40b595cd4e2fbf8d99fb4adaa6c',
     'artifacts/D09_I08_ORIGIN144/window_publish/publish.py': '0c8173bd264384716a068bb5c86957a8869dfac2404ccceced67d6846cd3bba6',
@@ -674,6 +678,41 @@ def ensure_bounded_git_scratch(path, other_paths, size=GIT_SCRATCH_FS_BYTES):
     du=shutil.disk_usage(p)
     return dict(path=str(p),size_bytes=int(size),total_bytes=total,free_bytes=du.free,mounted_by_runner=True)
 
+def syncfs_path(path):
+    import ctypes
+    fd=os.open(str(path),os.O_RDONLY|os.O_DIRECTORY)
+    try:
+        libc=ctypes.CDLL(None,use_errno=True)
+        rc=libc.syncfs(fd)
+        if rc!=0:
+            raise OSError(ctypes.get_errno(),'syncfs failed')
+    finally:
+        os.close(fd)
+
+def fast_persist_bytes(p,b):
+    from pathlib import Path as _P
+    p=_P(p)
+    if len(b)>4*1024*1024: raise ValueError('file cap')
+    q=p.with_name('.'+p.name+'.partial')
+    fd=os.open(q,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600)
+    try: write_all(fd,b)
+    finally: os.close(fd)
+    os.link(q,p,follow_symlinks=False)
+    q.unlink()
+
+def fast_mkdir_path(p):
+    from pathlib import Path as _P
+    _P(p).mkdir(mode=0o700)
+
+@contextmanager
+def fast_archive_context(archive_mod):
+    orig_p,orig_m=archive_mod.persist,archive_mod.mkdir
+    archive_mod.persist=fast_persist_bytes
+    archive_mod.mkdir=fast_mkdir_path
+    try: yield
+    finally:
+        archive_mod.persist=orig_p;archive_mod.mkdir=orig_m
+
 def claim_core(d,u,dsha,usha,runner_sha):
     return dict(schema='u1r-uh2-origin200-long-claim-v1',
                 state='DURABLY_CLAIMED_BEFORE_FIRST_CALL',
@@ -895,7 +934,7 @@ def run_authorized(args, step_fn=None, publisher_factory=None, production=False,
                 result_obj['claim_status'][name] = 'ATTEMPTED_UNCERTAIN_NO_RETRY'
                 result_obj['claim_'+name+'_sha256'] = storage.claim(path,payload)
                 result_obj['claim_status'][name] = 'DURABLE_VERIFIED'
-            with storage.archive_writes(archive_mod):
+            with fast_archive_context(archive_mod), storage.archive_writes(archive_mod):
                 root_gz = ROOT_GZ.read_bytes()
                 w, head0 = archive_mod.begin(local, root_gz, ROOT_SHA, SEGMENT_SIZE)
                 wr, head0r = archive_mod.begin(remote, root_gz, ROOT_SHA, SEGMENT_SIZE)
@@ -960,9 +999,12 @@ def run_authorized(args, step_fn=None, publisher_factory=None, production=False,
                         image = archive_mod.close_image(n, start, i, head, ROOT_SHA, first, sha(w.checkpoint()), entries)
                         cb = canon(image)
                         archive_mod.persist(dseg / 'CLOSE.json', cb); local_bytes += len(cb); head = sha(cb)
+                        
+                        syncfs_path(local)
+
                         mbytes = mirror_segment(local, remote, n, archive_mod,publisher,storage); mirror_bytes += mbytes
         if resume:
-            with storage.archive_writes(archive_mod):
+            with fast_archive_context(archive_mod), storage.archive_writes(archive_mod):
                 tracker = archive_mod.Lifecycle('LONG_RUN', w.base.rows)
                 for i in range(last_count + 1, BUDGET + 1):
                     if (i - 1) % SEGMENT_SIZE == 0:
@@ -1007,6 +1049,9 @@ def run_authorized(args, step_fn=None, publisher_factory=None, production=False,
                         image = archive_mod.close_image(n, start, i, head, ROOT_SHA, first, sha(w.checkpoint()), entries)
                         cb = canon(image)
                         archive_mod.persist(dseg / 'CLOSE.json', cb); local_bytes += len(cb); head = sha(cb)
+                        
+                        syncfs_path(local)
+
                         mbytes = mirror_segment(local, remote, n, archive_mod,publisher,storage); mirror_bytes += mbytes
         check_resources(local, remote, storage.max_used())
         local_audit = archive_mod.audit(local, ROOT_SHA, BUDGET, head)

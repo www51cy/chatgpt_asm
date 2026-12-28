@@ -1309,3 +1309,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-28 A · v16 正式 D admission 归档
 
 [D admission](../../science/Q-GAP13-5_UH2_CONTINUOUS/UH2_ORIGIN200_V16_D_ADMISSION.json) · [D报告](../../science/Q-GAP13-5_UH2_CONTINUOUS/D_UH2_ORIGIN200_V16_FINAL_REVIEW.md) · [授权准备](decisions/A_UH2_V16_D_ADMIT_AND_FINAL_AUTH_PREPARATION.md)。独立D写正式v16 admission SHA32da9596…，绑定acaf8978/runner552693b1…/edf983f4/run_id uh2-origin200-20261228-02/宿主d282/新路径run_20261228_02/global claim_v13.json；等待用户v16精确一次性授权文件后才执行。未原生/未claim/未生产ref。
+
+
+## 2026-12-28 A · v17 page-cache 批量落盘与快速发布优化
+
+[裁决](../../decisions/A_UH2_V17_PAGECACHE_BATCH_SYNC_AND_FAST_PUBLISH.md) · [runner v17](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_origin200_long_runner.py) · [适配器](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_i08_segment_publication.py) · [v17预检](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_origin200_long_runner_v17_preflight_result.json)。v16（11段回执）按用户要求中断保留证据；v17 fast create-only写+段末syncfs，PUBLISHED只STATE冷读+tree object id校验替代重复整段下载，本地基准0.083s写+1.043s syncfs；新claim_v17.json；双seed 55项/集成通过、0原生。仍需独立D v17准入与用户v17新授权；协议上未封段page cache断电最多损失未发布段。容量边界保留。

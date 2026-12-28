@@ -1232,3 +1232,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-28 A · v8目标端点独立冷回读审计
 
 **2026-12-28 A · v8真实目标端点独立冷回读审计有限通过；最终准入仍阻断。** [审计](../../decisions/A_UH2_V8_TARGET_INDEPENDENT_COLD_AUDIT.md) · [原件](../../science/Q-GAP13-5_UH2_CONTINUOUS/a_uh2_v8_target_independent_cold_audit.json) · [复算](../../science/Q-GAP13-5_UH2_CONTINUOUS/verify_v8_target_transport_readback.py)。受审62f7c7e7，CI通过、5路径仅报告，23物理/工程/验证器对象与锁一致；实际读取目标ref@48b55b1f与7级提交链，61件下载blob/SHA核验、45/45归档文件28,378B、10/10历史事件与完整检查点语义复算、470字段通过；本窗口独立回读非d282宿主复现，0 native/0真实claim。关闭代表性目标端点验收，不重复；双本地副本最坏单元payload12,343,181,312B > 当前总限额9,546,563,584B（非实际输出），Git scratch峰值及容量/配额待明确。生产ref/native default仍未接合，草案无D/用户/claim；最终生产候选及实际承载与停止义务闭环后独立D、新用户一次性68488授权。BLOCKED_NOT_ADMITTED；GAP13/U10/Φ OPEN、9b/10未过。
+
+
+## 2026-12-28 A · UH2 v9 生产接合候选与容量/终止边界
+
+[裁决](../../decisions/A_UH2_V9_PRODUCTION_BINDING_AND_CAPACITY_POLICY.md) · [runner v9](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_origin200_long_runner.py) · [I08适配器](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_i08_segment_publication.py) · [v9预检](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_origin200_long_runner_v9_preflight_result.json)。继承6499ef77；目标10拍端点验收结项。v9 runner SHA8690d8ec…，adapter SHA471585e2…：生产CLI仅在校验D/user生产字段后默认调用step_uh2；生产ref run/uh2-origin200-<run_id>一次性UNARMED初始化+冷读回读；生产fake路径标记机制夹具不冒充PASS。双seed 41项一致、16 guard、native0、真实claim未建；既有JCC1b 10拍本地集成通过。保留同步模式9.546GB上限；最坏双副本12.343GB超2.797GB，写前安全停止/保留残件/不重试，不保证全长成功，真实远端容量/留存未证。D最终准入与用户一次性68488授权仍缺，禁止原生；GAP13/U10/Φ OPEN，9b/10未过。

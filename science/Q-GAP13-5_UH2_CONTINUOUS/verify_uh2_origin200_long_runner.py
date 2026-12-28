@@ -7,7 +7,7 @@ from unittest.mock import patch
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
 RUNNER=HERE/'uh2_origin200_long_runner.py'
-EXPECTED_RUNNER_SHA256='1c09ac82fd880625dd5261a2ba8cbc81882830cb487eed704971bd6e4b3b9626'
+EXPECTED_RUNNER_SHA256='8690d8eccff3224e7f186d941465408eb4e356eca71abaedb9f68504ea0d33a5'
 GUARD_SOURCE=r'''import os,sys
 def rec(s):
     with open(os.environ["UH2_V6_GUARD_LOG"],"a") as f: f.write(s+"\n")
@@ -75,7 +75,8 @@ with tempfile.TemporaryDirectory(prefix='uh2_v7_host_only_',dir=ROOT) as td:
     valid=cli(['--validate-authority-only']+args,fr)
     assert valid.returncode==0,valid.stderr
     v=json.loads(valid.stdout);assert v['valid'] and not v['native_admitted']
-    ok('synthetic_chain_structure_only',valid=True,native_admitted=False)
+    assert v.get('production_fields_ready') is False and v.get('missing_production_fields')
+    ok('synthetic_chain_structure_only',valid=True,native_admitted=False,production_fields_ready=False)
     execute=['--execute-after-d-admission']+args
     for k in ('archive_root','remote_archive_root','claim_file','remote_claim_file','result_file'):execute+=['--'+k.replace('_','-'),paths[k]]
     refuse('synthetic_chain_execute_blocked',execute,'BLOCKED_NOT_ADMITTED',fr)
@@ -279,6 +280,72 @@ with tempfile.TemporaryDirectory(prefix='uh2_v7_host_only_',dir=ROOT) as td:
         assert calls==[0] and len(failed)==3 and r.GLOBAL_CLAIM_PATH.exists() and Path(a.claim_file).exists() and Path(a.remote_claim_file).exists()
         ok('all_receipts_fail_after_claim',fake_calls=1,claim_preserved=True,failed_targets=len(failed))
     finally:r.validate_authority=orig_validate;r.GLOBAL_CLAIM_PATH=real_global
+    # v9 production admission fields: missing/mismatch must refuse before claims/steps.
+    host=info['host_identity']
+    dprod=dict(D, production_scope=r.PRODUCTION_SCOPE, publication_url=r.PUBLICATION_URL,
+               publication_branch=r.PUBLICATION_BRANCH_PREFIX+D['run_id'],
+               publication_mode=r.PUBLICATION_MODE, capacity_policy=r.CAPACITY_POLICY)
+    uprod=dict(U, production_scope=r.PRODUCTION_SCOPE, publication_branch=dprod['publication_branch'],
+               capacity_policy=r.CAPACITY_POLICY)
+    try:
+        r.validate_production_scope(dprod,uprod)
+        scope_ok=True
+    except SystemExit:
+        scope_ok=False
+    assert scope_ok
+    badprod=dict(dprod); badprod['publication_branch']='run/uh2-origin200-wrong-run'
+    try:r.validate_production_scope(badprod,uprod);raise AssertionError('bad production branch accepted')
+    except SystemExit as e:assert 'BLOCKED_NOT_ADMITTED' in str(e)
+    try:r.validate_production_scope(dprod,U);raise AssertionError('user missing production fields accepted')
+    except SystemExit as e:assert 'BLOCKED_NOT_ADMITTED' in str(e)
+    ok('production_scope_fields_required')
+    # Production execute mechanics with fake step/publisher only (no native/no remote).
+    b,a,receipts=fixture('production_mechanics')
+    dprod_fixture=dict(dprod, paths={k:str(Path(getattr(a,k)).resolve()) for k in r.PATH_KEYS if k!='global_claim_file'}|{'global_claim_file':str(r.GLOBAL_CLAIM_PATH)})
+    r.validate_authority=lambda *args:(dprod_fixture,uprod,sha(canon(dprod_fixture)),sha(canon(uprod)),info['runner_sha256'])
+    events=[]
+    class FakePublisher:
+        failed=False
+        receipts=[]
+        def initialize(self): events.append('initialize')
+        def publish(self,*args): raise AssertionError('publish not expected before fake step failure')
+    def prod_step(w): events.append('step'); raise RuntimeError('FAKE_STEP_PROD')
+    with patch.object(r,'receipt_paths',receipts),patch.object(r.shutil,'disk_usage',return_value=fake_disk):
+        try:r.run_authorized(a,step_fn=prod_step,publisher_factory=lambda l,rm,s:FakePublisher(),production=True);raise AssertionError('production fake not stopped')
+        except SystemExit as e:assert e.code==2
+    rec=json.loads(Path(a.result_file).read_bytes())
+    assert events==['initialize','step'] and rec['state']=='FAILED' and rec['production_mode'] is True
+    assert rec['publication_branch']==dprod['publication_branch'] and rec['capacity_policy']==r.CAPACITY_POLICY
+    ok('production_initialize_before_first_step',sequence=events,publication_uncertain=rec['publication_uncertain'])
+    # Adapter production interface constraints (no network).
+    import uh2_i08_segment_publication as pub
+    p0=t/'pub_interface'; st0=r.RunStorage()
+    try:
+        pub.Publisher(r.PUBLICATION_URL,'test/uh2-i08-x',None,p0,st0,r.ROOT_SHA,r.SEGMENT_SIZE,'run-test01',allow_production=True,initial_state_head='a'*64)
+        raise AssertionError('test ref accepted as production')
+    except RuntimeError as e:assert 'production ref pattern' in str(e)
+    pdir=t/'pub_prod_interface'
+    bare=t/'pub_prod_local.git'
+    subprocess.run(['git','init','--bare','-q',str(bare)],check=True)
+    for k,v in (('uploadpack.allowFilter','true'),('uploadpack.allowAnySHA1InWant','true')):
+        subprocess.run(['git','-C',str(bare),'config',k,v],check=True)
+    init_head=sha(b'fixture-initial-state-head')
+    pp=pub.Publisher(r.PUBLICATION_URL,'run/uh2-origin200-run-test01',None,pdir,st0,r.ROOT_SHA,r.SEGMENT_SIZE,'run-test01',allow_production=True,initial_state_head=init_head)
+    orig_git=pp.git
+    def local_git(*args,cwd=None,env=None):
+        a=list(args)
+        if a[:4]==['remote','add','origin',r.PUBLICATION_URL]: a[3]=bare.as_uri()
+        if 'commit' in a:
+            e=dict(os.environ if env is None else env,
+                   GIT_AUTHOR_DATE='2000-01-01T00:00:00+0000',GIT_COMMITTER_DATE='2000-01-01T00:00:00+0000')
+            return orig_git(*a,cwd=cwd,env=e)
+        return orig_git(*a,cwd=cwd,env=env)
+    pp.git=local_git
+    initial=pp.initialize()
+    branch_head=subprocess.run(['git','-C',str(bare),'rev-parse','refs/heads/run/uh2-origin200-run-test01'],capture_output=True,text=True,check=True).stdout.strip()
+    st=json.loads(subprocess.run(['git','-C',str(bare),'show',initial+':data/STATE.json'],capture_output=True,text=True,check=True).stdout)
+    assert initial==branch_head and st['phase']=='UNARMED' and st['head']==init_head and pp.initialized and pp.expected==initial
+    ok('publisher_production_initialize_local_fixture',branch_head=branch_head,state_phase=st['phase'],init_snapshot=pp.init_snapshot['logical_bytes'])
     # D4 local measured logical/allocated accounting and pre-write refusal.
     b=t/'accounting';b.mkdir();L=b/'local';R=b/'remote';q=b/'q'
     ledger=r.RunStorage()
@@ -359,10 +426,10 @@ with tempfile.TemporaryDirectory(prefix='uh2_v7_host_only_',dir=ROOT) as td:
     ok('allocated_prediction_prewrite_refusal',logical_candidate=1,path_absent=True)
     assert not os.path.lexists(real_global)
     trace=log.read_text().splitlines();assert trace and all(x=='ARMED' for x in trace),trace
-    result=dict(schema='uh2-origin200-long-runner-v8-host-preflight/v1',runner_sha256=info['runner_sha256'],static_preflight=info,
+    result=dict(schema='uh2-origin200-long-runner-v9-host-preflight/v1',runner_sha256=info['runner_sha256'],static_preflight=info,
                 tests=results,test_count=len(results),guard_armed=len(trace),guard_forbidden=0,guard_log=trace,guard_sha256=sha(GUARD_SOURCE.encode()),
                 native_calls=0,real_global_claim_created=False,external_admission=False,
                 limits=['synthetic Git identity only','local allocation prediction not universal filesystem proof','no true remote storage/quota/ENOSPC','no cross-host claim','no full run','name-based guard not universal proof','limited single-host cooperative scope candidate; native execute still hard-blocked pending D/user'])
-    (HERE/'uh2_origin200_long_runner_v8_preflight_result.json').write_bytes(canon(result)+b'\n')
+    (HERE/'uh2_origin200_long_runner_v9_preflight_result.json').write_bytes(canon(result)+b'\n')
     print('runner',info['runner_sha256'],'tests',len(results),'guard_armed',len(trace),'native_calls=0')
     sys.settrace(None)

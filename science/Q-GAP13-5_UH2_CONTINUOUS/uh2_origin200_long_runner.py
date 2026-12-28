@@ -1,17 +1,16 @@
 #!/usr/bin/env python3
 """D/user-gated UH2 original-root long runner (max 68488 native transitions).
 
-v8 (single-host cooperative integration candidate): v7 protections remain; v6 write-all/fsync/readback remains;
-create_claim now also re-verifies the bound absolute parent path and final
-path/inode/bytes after the dirfd write, rejecting directory rename/replacement;
-RunStorage charges hard-link aliases once per physical inode so residual
-final/.partial pairs cannot exhaust the failure-receipt reserve by double
-counting. A close-boundary injected I08 publication adapter and retained-inode ledger
-are tested only with disposable replay callbacks.
-Native calls remain explicitly blocked pending final independent D
-admission under the limited single-host cooperative scope and a new user
-one-time authorization. Fake callbacks are only used by disposable in-process
-zero-native tests.
+v9 (single-host cooperative production candidate): v7/v8 protections remain;
+create_claim re-verifies bound path; RunStorage accounts unique inodes and
+all tracked metadata/scratch; close-boundary I08 publication accepts explicit
+production mode (run/uh2-origin200-<run_id>, one-time UNARMED initialization,
+STAGED/cold-readback/PUBLISHED). Production execute requires a D admission
+carrying explicit production_scope/publication/capacity fields and a later
+user authorization; step_fn defaults to u1r.unified_history_v2.step_uh2 only
+in that production path. Capacity policy is explicit safe stop at
+STORAGE_BOUND with no retry; worst-case dual-copy caps may stop before 68488.
+Fake callbacks remain only for disposable zero-native tests.
 """
 if not __debug__:
     raise RuntimeError('assertions required')
@@ -39,7 +38,14 @@ STORAGE_BOUND = 9546563584
 RESERVE = 2 << 30
 RECEIPT_RESERVE = 1 << 20  # within STORAGE_BOUND, not additional allowance
 RECEIPT_CAP = 64 << 10
-NATIVE_BLOCKER = 'BLOCKED_NOT_ADMITTED: designated single-host publication/storage acceptance and independent D/user authorization not complete'
+NATIVE_BLOCKER = 'BLOCKED_NOT_ADMITTED: final production admission and user one-time authorization not complete'
+PRODUCTION_SCOPE = 'SINGLE_HOST_COOPERATIVE_V1'
+PUBLICATION_URL = 'https://github.com/www51cy/chatgpt_asm'
+PUBLICATION_BRANCH_PREFIX = 'run/uh2-origin200-'
+PUBLICATION_MODE = 'SYNC_STAGED_COLD_READBACK_PUBLISHED'
+CAPACITY_POLICY = 'SAFE_STOP_AT_STORAGE_BOUND_NO_RETRY'
+WORST_CASE_SINGLE_COPY_BYTES = BUDGET * sum(CAPS.values())
+WORST_CASE_DUAL_COPY_BYTES = 2 * WORST_CASE_SINGLE_COPY_BYTES
 PATH_KEYS = ('archive_root', 'remote_archive_root', 'claim_file', 'remote_claim_file', 'result_file', 'global_claim_file')
 FROZEN = {
     'bases/U1-R/src/u1r/__init__.py': 'c359377aab7371acfc99ce37dd5cdca28d90ddfbf7d38600a543c7679633b686',
@@ -59,7 +65,7 @@ FROZEN = {
     'science/Q-GAP13-5_UH2_CONTINUOUS/uh2_segment_archive.py': 'ee683b473fe8a5aea755364754f250daaee0272818c95a41e6f66e51b1b48a4e',
 }
 ENGINEERING_LOCKS = {
-    'science/Q-GAP13-5_UH2_CONTINUOUS/uh2_i08_segment_publication.py': '9ed081073926773f561195fcba9de708a6b382e421da66e4f6d61f33b5b56755',
+    'science/Q-GAP13-5_UH2_CONTINUOUS/uh2_i08_segment_publication.py': '471585e214fdfc0b814915451c34ae5636744bccfa638bd4fbfba0c116dd06d2',
     'artifacts/D09_I08_ORIGIN144/continuity/window.py': '8885ea4c9a4386c376f4273a2d482d65b6954ea183fcfcb48092de800d179d76',
     'artifacts/D09_I08_ORIGIN144/db_increment/publication.py': '6353eb124f14fceadb93e552ea7dfa416c02f40b595cd4e2fbf8d99fb4adaa6c',
     'artifacts/D09_I08_ORIGIN144/window_publish/publish.py': '0c8173bd264384716a068bb5c86957a8869dfac2404ccceced67d6846cd3bba6',
@@ -129,7 +135,13 @@ def check_static():
                 runner_sha256=sha(Path(__file__).read_bytes()),
                 archive_interface_sha256=FROZEN['science/Q-GAP13-5_UH2_CONTINUOUS/uh2_segment_archive.py'],
                 host_identity=actual_host_identity(), native_admitted=False,
-                receipt_reserve_bytes=RECEIPT_RESERVE, publication_engineering_locks=ENGINEERING_LOCKS, native_blocker=NATIVE_BLOCKER)
+                receipt_reserve_bytes=RECEIPT_RESERVE, publication_engineering_locks=ENGINEERING_LOCKS,
+                native_blocker=NATIVE_BLOCKER, production_scope=PRODUCTION_SCOPE,
+                publication_url=PUBLICATION_URL, publication_branch_prefix=PUBLICATION_BRANCH_PREFIX,
+                publication_mode=PUBLICATION_MODE, capacity_policy=CAPACITY_POLICY,
+                worst_case_single_copy_bytes=WORST_CASE_SINGLE_COPY_BYTES,
+                worst_case_dual_copy_bytes=WORST_CASE_DUAL_COPY_BYTES,
+                worst_case_dual_exceeds_bound_by=WORST_CASE_DUAL_COPY_BYTES - STORAGE_BOUND)
 
 def check_bound_paths(d, args):
     paths = d.get('paths')
@@ -216,6 +228,23 @@ def validate_authority(d_path, u_path, host_identity, user_authorization_commit,
     scope = str(u.get('scope', ''))
     if 'UH2' not in scope or '68488' not in scope: refusal('user scope missing UH2/68488')
     return d, u, sha(dp.read_bytes()), sha(up.read_bytes()), runner_sha
+
+def production_scope_status(d):
+    missing=[]
+    if d.get('production_scope') != PRODUCTION_SCOPE: missing.append('production_scope')
+    if d.get('publication_url') != PUBLICATION_URL: missing.append('publication_url')
+    if d.get('publication_branch') != PUBLICATION_BRANCH_PREFIX + str(d.get('run_id')): missing.append('publication_branch')
+    if d.get('publication_mode') != PUBLICATION_MODE: missing.append('publication_mode')
+    if d.get('capacity_policy') != CAPACITY_POLICY: missing.append('capacity_policy')
+    return missing
+
+def validate_production_scope(d, u):
+    missing=production_scope_status(d)
+    if missing:
+        refusal('BLOCKED_NOT_ADMITTED: final production admission fields missing/mismatch: ' + ','.join(missing))
+    if u.get('production_scope') != PRODUCTION_SCOPE or u.get('publication_branch') != d.get('publication_branch') or u.get('capacity_policy') != CAPACITY_POLICY:
+        refusal('BLOCKED_NOT_ADMITTED: user production scope/publication/capacity binding missing/mismatch')
+    return True
 
 def write_all(fd, payload):
     """Only return after the entire buffer was accepted; zero progress is EIO."""
@@ -526,12 +555,18 @@ def persist_failure_receipt(result, result_obj, storage=None):
     raise RuntimeError('failure receipt could not be persisted: ' + json.dumps(errors,sort_keys=True))
 
 
-def run_authorized(args, step_fn=None, publisher_factory=None):
+def run_authorized(args, step_fn=None, publisher_factory=None, production=False):
     d, u, dsha, usha, runner_sha = validate_authority(args.d_admission_file, args.user_authorization_file, args.host_identity, args.user_authorization_commit, args.d_admission_commit)
-    # No default native path is callable in this version. Real deployment
-    # requires new reviewed code with external trust gates; never use synthetic
-    # authority to enable execution. Explicit fake callbacks for tests only.
-    if step_fn is None: refusal(NATIVE_BLOCKER)
+    if production:
+        validate_production_scope(d, u)
+    native_default = bool(production and step_fn is None)
+    if step_fn is None:
+        if not production: refusal(NATIVE_BLOCKER)
+        # Real production path only: final D admission and user one-time
+        # authorization were validated above; ordinary fixture tests never
+        # reach this branch without an explicit fake callback.
+        from u1r import unified_history_v2 as uh
+        step_fn = uh.step_uh2
     local = Path(args.archive_root).resolve(); remote = Path(args.remote_archive_root).resolve()
     claim_l = Path(args.claim_file).resolve(); claim_r = Path(args.remote_claim_file).resolve()
     result = Path(args.result_file).resolve()
@@ -540,7 +575,8 @@ def run_authorized(args, step_fn=None, publisher_factory=None):
     except Exception as exc:
         refusal(str(exc))
     qdir = result.with_name(result.name + '.QUARANTINE')
-    destinations = [local,remote,claim_l,claim_r,GLOBAL_CLAIM_PATH,qdir,*receipt_paths(result)]
+    publish_scratch = result.with_name(result.name + '.PUBLISH_SCRATCH')
+    destinations = [local,remote,claim_l,claim_r,GLOBAL_CLAIM_PATH,qdir,publish_scratch,*receipt_paths(result)]
     if len(set(destinations))!=len(destinations) or any(x in y.parents or y in x.parents for i,x in enumerate(destinations) for y in destinations[i+1:]):
         refusal('derived storage paths overlap')
     if any(os.path.lexists(p) for p in destinations):
@@ -556,6 +592,9 @@ def run_authorized(args, step_fn=None, publisher_factory=None):
     result_obj = dict(schema='u1r-uh2-origin200-long-result-v1', state='FAILED', executed=False,
                       runner_sha256=runner_sha, d_admission_sha256=dsha, user_authorization_sha256=usha,
                       budget_transitions=BUDGET, host_identity=actual_host_identity(), run_id=d['run_id'],
+                      production_mode=production, production_scope=PRODUCTION_SCOPE,
+                      publication_url=PUBLICATION_URL, publication_branch=d.get('publication_branch'),
+                      publication_mode=PUBLICATION_MODE, capacity_policy=CAPACITY_POLICY,
                       claim_global_sha256=None, claim_local_sha256=None, claim_remote_sha256=None,
                       attempt_count=0, completed=0, claim_status=dict.fromkeys(('global','local','remote'),'NOT_ATTEMPTED'),
                       no_retry_after_claim_attempt=True)
@@ -579,8 +618,19 @@ def run_authorized(args, step_fn=None, publisher_factory=None):
             w, head0 = archive_mod.begin(local, root_gz, ROOT_SHA, SEGMENT_SIZE)
             wr, head0r = archive_mod.begin(remote, root_gz, ROOT_SHA, SEGMENT_SIZE)
             if head0 != head0r: raise RuntimeError('local/remote identity mismatch')
+            if publisher_factory is None and production:
+                from uh2_i08_segment_publication import Publisher
+                init_head = sha((local/'identity.json').read_bytes())
+                def production_factory(local,remote,storage):
+                    return Publisher(PUBLICATION_URL, d['publication_branch'], None, publish_scratch,
+                                     storage, ROOT_SHA, SEGMENT_SIZE, d['run_id'],
+                                     allow_production=True, initial_state_head=init_head)
+                publisher_factory = production_factory
             if publisher_factory is not None:
                 publisher = publisher_factory(local,remote,storage)
+            if production:
+                if publisher is None or not hasattr(publisher,'initialize'): raise RuntimeError('production publisher missing initialize')
+                publisher.initialize()
             tracker = archive_mod.Lifecycle('LONG_RUN', w.base.rows)
             head = head0; n = 0; start = 0; first = None; entries = {}
             for i in range(1, BUDGET + 1):
@@ -629,13 +679,17 @@ def run_authorized(args, step_fn=None, publisher_factory=None):
             local_audit = archive_mod.audit(local, ROOT_SHA, BUDGET, head)
             remote_audit = archive_mod.audit(remote, ROOT_SHA, BUDGET, head)
             if local_audit != remote_audit: raise RuntimeError('local/remote audit mismatch')
-            result_obj.update(state='PASS_FIXTURE_REPLAY_ONLY_NOT_ADMITTED', executed=False,
+            final_state = ('PASS_UH2_ORIGIN200_LONG_68488' if (production and native_default)
+                           else ('PASS_PRODUCTION_MECHANICS_FIXTURE_NOT_ADMITTED' if production
+                                 else 'PASS_FIXTURE_REPLAY_ONLY_NOT_ADMITTED'))
+            result_obj.update(state=final_state, executed=bool(production and native_default),
                               completed=completed, attempt_count=attempt_count, fields=fields,
                               close_head=head, end_checkpoint_sha256=local_audit['end_checkpoint_sha256'],
                               local_audit=local_audit, remote_audit=remote_audit,
                               segment_payload_local_bytes=local_bytes, segment_payload_mirror_bytes=mirror_bytes,
                               storage_before_receipt=storage.snapshot(),
-                              fixture_budget_exhausted=True, publication_receipts=[] if publisher is None else publisher.receipts)
+                              budget_exhausted=True, fixture_budget_exhausted=not production,
+                              publication_receipts=[] if publisher is None else publisher.receipts)
             rb = canon(result_obj) + b'\n'
             if len(rb)>RECEIPT_CAP: raise ValueError('success receipt exceeds cap')
             storage.claim(result,rb,emergency=True)
@@ -684,11 +738,14 @@ def main(argv=None):
         print(canon(info).decode()); return 0
     if args.validate_authority_only:
         d, u, dsha, usha, rsha = validate_authority(args.d_admission_file, args.user_authorization_file, args.host_identity, args.user_authorization_commit, args.d_admission_commit)
-        print(canon(dict(valid=True, native_admitted=False, native_blocker=NATIVE_BLOCKER, d_admission_sha256=dsha, user_authorization_sha256=usha, runner_sha256=rsha)).decode()); return 0
+        print(canon(dict(valid=True, native_admitted=False, native_blocker=NATIVE_BLOCKER,
+                         production_fields_ready=not production_scope_status(d),
+                         missing_production_fields=production_scope_status(d),
+                         d_admission_sha256=dsha, user_authorization_sha256=usha, runner_sha256=rsha)).decode()); return 0
     if not args.execute_after_d_admission: refusal('explicit --preflight-only or --execute-after-d-admission required')
     need = ['d_admission_file', 'user_authorization_file', 'd_admission_commit', 'user_authorization_commit', 'archive_root', 'remote_archive_root', 'claim_file', 'remote_claim_file', 'result_file', 'host_identity']
     if any(not getattr(args, n) for n in need): refusal('missing execute binding argument')
-    run_authorized(args); return 0
+    run_authorized(args, production=True); return 0
 
 if __name__ == '__main__':
     main()

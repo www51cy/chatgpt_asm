@@ -53,16 +53,29 @@ def locked(storage):
 class Publisher:
     """Synchronous closed-segment publication through a cooperative Git ref.
 
-    For the limited acceptance test, the ref must be test/uh2-i08-*. Writer
-    and cold Git databases are separate, shallow and sparse; failure artifacts
-    are retained. No production credential or namespace is accepted by the
-    v8 runner. The caller owns the source/cold archive roots and storage ledger.
+    Two explicit modes share the same I08 locked code:
+    - default test mode: ref must be test/uh2-i08-*, expected 40-hex head;
+    - production mode (allow_production=True): ref must be
+      run/uh2-origin200-<run_id>, expected is None, and initialize() creates
+      the initial UNARMED state ref once before the first segment.
+    Writer and cold Git databases are separate, shallow and sparse; failure
+    artifacts are retained. The caller owns the source/cold archive roots and
+    storage ledger.
     """
-    def __init__(self,url,branch,expected,work,storage,root_sha,segment_size,run_id):
-        need(re.fullmatch(r'test/uh2-i08-[A-Za-z0-9._-]+',branch),'test ref only')
+    def __init__(self,url,branch,expected,work,storage,root_sha,segment_size,run_id,allow_production=False,initial_state_head=None):
+        if allow_production:
+            need(re.fullmatch(r'run/uh2-origin200-[A-Za-z0-9._-]+',branch),'production ref pattern')
+            need(expected is None,'production publisher expects initialization')
+            need(type(initial_state_head) is str and re.fullmatch(r'[0-9a-f]{64}',initial_state_head),'initial state head')
+            need(url=='https://github.com/www51cy/chatgpt_asm','production endpoint only')
+        else:
+            need(re.fullmatch(r'test/uh2-i08-[A-Za-z0-9._-]+',branch),'test ref only')
+            need(re.fullmatch(r'[0-9a-f]{40}',expected),'expected Git head')
+            need(initial_state_head is None,'test publisher has no initialization')
         need(url.startswith('file://') or url in ('https://github.com/www51cy/chatgpt_asm','https://github.com/www51cy/chatgpt_asm.git'),'candidate endpoint only')
-        need(re.fullmatch(r'[0-9a-f]{40}',expected),'expected Git head')
         self.url,self.ref,self.expected=url,'refs/heads/'+branch,expected
+        self.allow_production=allow_production;self.initial_state_head=initial_state_head
+        self.initialized=(expected is not None);self.init_snapshot=None
         self.work=Path(work);self.storage=storage;self.root_sha=root_sha
         self.size=segment_size;self.run_id=run_id;self.head=None;self.count=0;self.seq=0;self.last_checkpoint=root_sha
         self.receipts=[];self.failed=False;self.peak_logical=0;self.peak_allocated=0
@@ -72,9 +85,33 @@ class Publisher:
         cwd=Path(cwd) if cwd is not None else self.writer
         # No remote credential printed; cooperative repo configured by caller.
         e=dict(os.environ,GIT_TERMINAL_PROMPT='0',GIT_CONFIG_NOSYSTEM='1') if env is None else env
-        p=subprocess.run(['git','-c','gc.auto=0','-c','maintenance.auto=false',*args],cwd=cwd,env=e,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=120)
+        p=subprocess.run(['git','-c','gc.auto=0','-c','maintenance.auto=false',*args],cwd=cwd,env=e,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=600)
         if p.returncode:raise RuntimeError('Git operation failed: '+str(args[0])+' exit='+str(p.returncode))
         return p.stdout.decode().strip()
+    def initialize(self):
+        """Create the production run ref once with UNARMED state; verify cold readback."""
+        need(self.allow_production and not self.initialized and not self.failed,'initialize state')
+        self.failed=True
+        d=self.work/'initialize';d.mkdir()
+        self.git('init','-q',cwd=d)
+        self.git('config','user.name','ASM UH2 runner',cwd=d)
+        self.git('config','user.email','asm-uh2@invalid',cwd=d)
+        self.git('remote','add','origin',self.url,cwd=d)
+        seen=self.git('ls-remote','--heads','origin',self.ref,cwd=d)
+        need(seen=='','production ref already exists or unavailable')
+        (d/'data').mkdir()
+        state=dict(schema=SCHEMA,run_id=self.run_id,root=self.root_sha,phase='UNARMED',seq=0,count=0,head=self.initial_state_head)
+        (d/STATE).write_bytes(self.ns['J'](state))
+        self.git('add',STATE,cwd=d)
+        self.git('commit','-q','-m','UH2 origin200 UNARMED '+self.run_id,cwd=d)
+        initial=self.git('rev-parse','HEAD',cwd=d)
+        self.git('push','origin','HEAD:'+self.ref,cwd=d)
+        need(self.status(d)==initial,'initial push readback')
+        rb=self.work/'initialize_readback';self.fresh(rb,initial,'segment_00001')
+        need(self.read_state(rb)==state,'initial UNARMED cold readback')
+        self.expected=initial;self.initialized=True;self.failed=False
+        self.init_snapshot=self.measure()
+        return initial
     def status(self,cwd):
         q=self.git('ls-remote','--exit-code','origin',self.ref,cwd=cwd).split()
         need(len(q)==2 and q[1]==self.ref and re.fullmatch('[0-9a-f]{40}',q[0]),'remote ref')
@@ -171,5 +208,5 @@ class Publisher:
             if self.storage.records[q]==(0,0,None):del self.storage.records[q]
         post=self.measure()
         self.seq=n;self.count=c['end'];self.head=m['anchor'];self.last_checkpoint=c['after_checkpoint_sha256'];self.failed=False
-        self.receipts.append(dict(segment=n,count=self.count,head=self.head,manifest_sha256=mh,staged=staged,published=pub,source_files=len(m['files']),restored_bytes=restored,git_scratch_storage=measured,measured_peak_logical=self.peak_logical,measured_peak_allocated=self.peak_allocated,post_cleanup_storage=post,scratch_retired=not w.exists()))
+        self.receipts.append(dict(segment=n,count=self.count,head=self.head,manifest_sha256=mh,staged=staged,published=pub,source_files=len(m['files']),restored_bytes=restored,git_scratch_storage=measured,measured_peak_logical=self.peak_logical,measured_peak_allocated=self.peak_allocated,post_cleanup_storage=post,scratch_retired=not w.exists(),initial_publication_storage=self.init_snapshot if n==1 else None))
         return restored

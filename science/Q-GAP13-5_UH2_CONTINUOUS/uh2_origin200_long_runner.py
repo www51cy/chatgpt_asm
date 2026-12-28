@@ -1,19 +1,22 @@
 #!/usr/bin/env python3
 """D/user-gated UH2 original-root long runner (max 68488 native transitions).
 
-v10 (single-host cooperative production candidate): v9 production binding
-remains. Addresses independent D v9 counterexamples:
-- bounded per-segment receipt hash chain persisted as immutable files; final
-  success/failure result contains only a fixed-size summary, not all 536
-  receipts;
-- Git scratch operations reserve a conservative pre-write budget, reconcile
-  scratch after success/failure, retain residuals and mark uncertain on Git
-  failure; failure receipts keep their reserved space;
-- PUBLISHED transitions require parent/STATE-only diff and exact cold readback
-  of manifest/objects/original bytes before scratch retirement;
-- D and user production fields must both be complete and exact.
-Native calls require real D admission with production fields and user
-authorization; fake callbacks remain zero-native mechanism tests only.
+v14 (single-host cooperative resumable candidate): preserves v12/v13
+production binding, bounded tmpfs Git scratch, pre-push CAS whitelist,
+terminal receipt chain/remote tip verification, audit attachments and
+state-only history protection. Adds segment-boundary power-loss resume:
+- only last contiguous disk receipt and remote PUBLISHED segment K is used;
+- full receipt commit/manifest history is verified against a fresh remote
+  history clone before any local archive/cold mutation;
+- unpublised segments >K are quarantined (never deleted), local/cold prefix
+  audited and boundary checkpoint restored;
+- existing claims are verified read-only before quarantine; resume failure
+  writes bounded failure receipt without mutating archives;
+- new unique bounded tmpfs scratch per resume; resume journal recorded;
+- production step_uh2 sequence stays strictly sequential; a 2-thread pool
+  only compresses independent event/boundary gzip bytes.
+Native calls require real v14 D admission and user authorization; fake
+callbacks remain zero-native mechanism tests only.
 """
 if not __debug__:
     raise RuntimeError('assertions required')
@@ -73,7 +76,7 @@ FROZEN = {
     'science/Q-GAP13-5_UH2_CONTINUOUS/uh2_segment_archive.py': 'ee683b473fe8a5aea755364754f250daaee0272818c95a41e6f66e51b1b48a4e',
 }
 ENGINEERING_LOCKS = {
-    'science/Q-GAP13-5_UH2_CONTINUOUS/uh2_i08_segment_publication.py': '4f16953e523a6d1b188b3a7b19752642a4655b3801cee0adad52fd8dd49a83b8',
+    'science/Q-GAP13-5_UH2_CONTINUOUS/uh2_i08_segment_publication.py': 'c7a40a5a601e03262c84c3ad2524e89f56d5cd9052b6f84958854b0e1b1e56d5',
     'artifacts/D09_I08_ORIGIN144/continuity/window.py': '8885ea4c9a4386c376f4273a2d482d65b6954ea183fcfcb48092de800d179d76',
     'artifacts/D09_I08_ORIGIN144/db_increment/publication.py': '6353eb124f14fceadb93e552ea7dfa416c02f40b595cd4e2fbf8d99fb4adaa6c',
     'artifacts/D09_I08_ORIGIN144/window_publish/publish.py': '0c8173bd264384716a068bb5c86957a8869dfac2404ccceced67d6846cd3bba6',
@@ -692,7 +695,12 @@ def verify_existing_claims(d,u,dsha,usha,runner_sha):
     if type(obj.get('timestamp_unix')) not in (int,float): raise RuntimeError('resume claim timestamp missing')
     return sha(raws[0])
 
-def resume_prefix(local,remote,receipts_dir,result,archive_mod):
+def next_resume_index(result):
+    rb=Path(result).with_name(Path(result).name+'.RESUME_QUARANTINE')
+    existing=sorted([p for p in rb.glob('resume_*') if p.is_dir()]) if rb.exists() else []
+    return max([int(p.name.split('_')[-1]) for p in existing]+[0])+1
+
+def resume_read_prefix(local,receipts_dir,archive_mod):
     rd=Path(receipts_dir)
     if not rd.is_dir(): raise RuntimeError('resume receipt directory missing')
     files={}
@@ -700,21 +708,36 @@ def resume_prefix(local,remote,receipts_dir,result,archive_mod):
         if not p.is_file(): continue
         m=re.fullmatch(r'segment_(\d{5})\.json',p.name)
         if not m: raise RuntimeError('unexpected receipt file in resume: '+p.name)
-        n=int(m.group(1));files[n]=p
+        files[int(m.group(1))]=p
     if not files: raise RuntimeError('no published segment receipts to resume')
     nums=sorted(files)
     if nums!=list(range(1,nums[-1]+1)): raise RuntimeError('resume receipt segments not contiguous')
-    K=nums[-1]; last_raw=files[K].read_bytes()
-    try: last=json.loads(last_raw)
+    K=nums[-1];last_raw=files[K].read_bytes()
+    try:last=json.loads(last_raw)
     except Exception as exc: raise RuntimeError('resume last receipt invalid: '+str(exc))
     if last_raw!=canon(last)+b'\n': raise RuntimeError('resume last receipt noncanonical')
     last_count=last.get('count');last_head=last.get('head');last_published=last.get('published')
     exp_count=min(K*SEGMENT_SIZE,BUDGET)
     if last_count!=exp_count: raise RuntimeError(f'resume last receipt count {last_count} != {exp_count}')
-    # Quarantine unpublised/extra segments after K on local and cold archives.
-    resume_base=result.with_name(result.name+'.RESUME_QUARANTINE')
-    existing=sorted([p for p in resume_base.glob('resume_*') if p.is_dir()]) if resume_base.exists() else []
-    idx=max([int(p.name.split('_')[-1]) for p in existing]+[0])+1
+    from uh2_i08_segment_publication import verify_receipt_files
+    first=json.loads(files[1].read_bytes());initial_head=first.get('previous_published_commit')
+    if not re.fullmatch(r'[0-9a-f]{40}',str(initial_head)): raise RuntimeError('resume initial commit missing')
+    chain_head=sha(last_raw)
+    vr=verify_receipt_files(rd,local,K,SEGMENT_SIZE,initial_head,chain_head)
+    if not vr['complete']: raise RuntimeError('resume receipt chain invalid: '+json.dumps(vr,sort_keys=True))
+    if vr['last_published_commit']!=last_published or vr['last_head']!=last_head or vr['last_count']!=last_count: raise RuntimeError('resume receipt last fields mismatch')
+    close=archive_mod.segpath(Path(local),K)/'CLOSE.json'
+    if not close.is_file(): raise RuntimeError('resume local close missing')
+    cobj=archive_mod.decode(close.read_bytes())
+    last_checkpoint=cobj.get('after_checkpoint_sha256')
+    if not re.fullmatch(r'[0-9a-f]{64}',str(last_checkpoint)): raise RuntimeError('resume close checkpoint missing')
+    return dict(segment=K,count=last_count,head=last_head,published=last_published,initial_head=initial_head,
+                chain_head=chain_head,last_receipt=last,receipt_verify=vr,last_checkpoint=last_checkpoint)
+
+def resume_restore_prefix(local,remote,result,archive_mod,info):
+    K=info['segment'];last_count=info['count'];last_head=info['head']
+    resume_base=Path(result).with_name(Path(result).name+'.RESUME_QUARANTINE')
+    idx=next_resume_index(result)
     qdir=resume_base/f'resume_{idx:04d}';qdir.mkdir(parents=True)
     moved=[]
     for label,base in (('archive',Path(local)),('cold_archive',Path(remote))):
@@ -729,24 +752,14 @@ def resume_prefix(local,remote,receipts_dir,result,archive_mod):
     ra=archive_mod.audit(Path(remote),ROOT_SHA,last_count,last_head)
     if la!=ra: raise RuntimeError('resume local/cold prefix audit mismatch')
     if la.get('tail') is not None: raise RuntimeError('resume prefix has tail')
-    # Restore exact world from last published boundary.
+    if la.get('end_checkpoint_sha256')!=info['last_checkpoint']: raise RuntimeError('resume endpoint checkpoint mismatch')
     bpath=archive_mod.segpath(Path(local),K)/archive_mod.name('boundary',last_count)
     cp=archive_mod.raw(archive_mod.read(bpath))
     if sha(cp)!=la['end_checkpoint_sha256']: raise RuntimeError('resume boundary hash mismatch')
     w=archive_mod.uh.restore_uh2(cp)
     if w.checkpoint()!=cp or w.base.cursor!=last_count or w.base.tick!=last_count: raise RuntimeError('resume world checkpoint mismatch')
-    # Verify receipt chain from disk using adapter helper.
-    from uh2_i08_segment_publication import verify_receipt_files
-    first=json.loads(files[1].read_bytes())
-    initial_head=first.get('previous_published_commit')
-    if not re.fullmatch(r'[0-9a-f]{40}',str(initial_head)): raise RuntimeError('resume initial commit missing')
-    chain_head=sha(last_raw)
-    vr=verify_receipt_files(rd,local,K,SEGMENT_SIZE,initial_head,chain_head)
-    if not vr['complete']: raise RuntimeError('resume receipt chain invalid: '+json.dumps(vr,sort_keys=True))
-    if vr['last_published_commit']!=last_published or vr['last_head']!=last_head or vr['last_count']!=last_count: raise RuntimeError('resume receipt last fields mismatch')
-    return dict(segment=K,count=last_count,head=last_head,published=last_published,initial_head=initial_head,
-                chain_head=chain_head,last_receipt=last,receipt_verify=vr,audit=la,world=w,
-                resume_index=idx,quarantine_dir=str(qdir),moved=moved)
+    out=dict(info);out.update(resume_index=idx,quarantine_dir=str(qdir),moved=moved,audit=la,world=w)
+    return out
 
 def run_authorized(args, step_fn=None, publisher_factory=None, production=False, resume=False):
     d, u, dsha, usha, runner_sha = validate_authority(args.d_admission_file, args.user_authorization_file, args.host_identity, args.user_authorization_commit, args.d_admission_commit)
@@ -768,28 +781,20 @@ def run_authorized(args, step_fn=None, publisher_factory=None, production=False,
     publish_receipts_dir = result.with_name(result.name + '.SEGMENT_RECEIPTS')
     audit_local_path = result.with_name(result.name + '.LOCAL_AUDIT.json')
     audit_remote_path = result.with_name(result.name + '.REMOTE_AUDIT.json')
-    resume_info=None; resume_journal_path=None; resume_publish_scratch=None
+    resume_idx=next_resume_index(result) if resume else None
     if resume:
         if not result.parent.exists(): refusal('run parent missing')
         if os.path.lexists(result) or os.path.lexists(audit_local_path) or os.path.lexists(audit_remote_path):
             refusal('resume requires absent result/audit attachments')
         if not local.is_dir() or not remote.is_dir(): refusal('resume archive roots missing')
-        archive_mod=__import__('uh2_segment_archive')
-        try:
-            resume_info=resume_prefix(local,remote,publish_receipts_dir,result,archive_mod)
-        except Exception as exc:
-            refusal('resume refused: '+str(exc))
-        resume_idx=resume_info['resume_index']
         publish_scratch=result.with_name(result.name + f'.PUBLISH_SCRATCH_RESUME_{resume_idx:04d}')
         resume_journal_path=result.with_name(result.name + f'.RESUME_{resume_idx:04d}.json')
         if os.path.lexists(publish_scratch) or os.path.lexists(resume_journal_path):
             refusal('resume scratch/journal path already exists')
-        claim_sha=verify_existing_claims(d,u,dsha,usha,runner_sha)
-        if not production:
-            # fixture-only resume still needs a work directory; no production tmpfs required
-            publish_scratch.mkdir(mode=0o700)
+        if not (publish_receipts_dir.is_dir()): refusal('resume receipt directory missing')
     else:
         publish_scratch = result.with_name(result.name + '.PUBLISH_SCRATCH')
+        resume_journal_path=None
         destinations = [local,remote,claim_l,claim_r,GLOBAL_CLAIM_PATH,qdir,publish_scratch,publish_receipts_dir,
                         audit_local_path,audit_remote_path,*receipt_paths(result)]
         if len(set(destinations))!=len(destinations) or any(x in y.parents or y in x.parents for i,x in enumerate(destinations) for y in destinations[i+1:]):
@@ -802,20 +807,14 @@ def run_authorized(args, step_fn=None, publisher_factory=None, production=False,
     except Exception as exc:
         refusal(str(exc))
     scratch_info=None
-    if production:
+    if production and not resume:
         try:
             scratch_info=ensure_bounded_git_scratch(publish_scratch,
                 [result.parent,local.parent,remote.parent,claim_l.parent,claim_r.parent],GIT_SCRATCH_FS_BYTES)
         except Exception as exc:
             refusal('bounded git scratch unavailable: '+str(exc))
-    storage = RunStorage(bounded_scratch_root=(publish_scratch if production else None),
-                         bounded_scratch_cap=(GIT_SCRATCH_FS_BYTES if production else None))
-    if resume:
-        for root in (local,remote,publish_receipts_dir,result.with_name(result.name+'.RESUME_QUARANTINE')):
-            if root.exists(): storage.reconcile_tree(root,'resume_scan',False)
-        for cpath in (claim_l,claim_r,GLOBAL_CLAIM_PATH): storage.observe(cpath)
-        if storage.max_used() > STORAGE_BOUND - RECEIPT_RESERVE:
-            refusal('resume prefix already exceeds storage bound')
+    storage = RunStorage(bounded_scratch_root=(publish_scratch if (production and not resume) else None),
+                         bounded_scratch_cap=(GIT_SCRATCH_FS_BYTES if (production and not resume) else None))
     publisher = None
     attempt_count = 0; completed = 0; fields = 0; local_bytes = 0; mirror_bytes = 0
     result_obj = dict(schema='u1r-uh2-origin200-long-result-v1', state='FAILED', executed=False,
@@ -832,7 +831,41 @@ def run_authorized(args, step_fn=None, publisher_factory=None, production=False,
                       no_retry_after_claim_attempt=True)
     compression_pool=ThreadPoolExecutor(max_workers=IO_COMPRESSION_WORKERS) if production else None
     try:
+        archive_mod = __import__('uh2_segment_archive')
         if resume:
+            # All read-only checks happen BEFORE any archive/cold mutation.
+            claim_sha=verify_existing_claims(d,u,dsha,usha,runner_sha)
+            resume_info=resume_read_prefix(local,publish_receipts_dir,archive_mod)
+            if production:
+                scratch_info=ensure_bounded_git_scratch(publish_scratch,
+                    [result.parent,local.parent,remote.parent,claim_l.parent,claim_r.parent],GIT_SCRATCH_FS_BYTES)
+                result_obj['bounded_git_scratch']=scratch_info
+                storage.bounded_scratch_root=Path(publish_scratch).resolve()
+                storage.bounded_scratch_cap=GIT_SCRATCH_FS_BYTES
+            else:
+                publish_scratch.mkdir(mode=0o700)
+            # Build publisher and verify remote state/history BEFORE quarantine.
+            if publisher_factory is None and production:
+                from uh2_i08_segment_publication import Publisher
+                def production_factory(local,remote,storage):
+                    return Publisher(PUBLICATION_URL, d['publication_branch'], resume_info['published'], publish_scratch/'work',
+                                     storage, ROOT_SHA, SEGMENT_SIZE, d['run_id'],
+                                     allow_production=True, initial_state_head=None,
+                                     receipt_dir=publish_receipts_dir)
+                publisher_factory=production_factory
+            if publisher_factory is not None:
+                publisher=publisher_factory(local,remote,storage)
+            if publisher is None or not hasattr(publisher,'attach_resume'): raise RuntimeError('resume publisher missing attach_resume')
+            publisher.attach_resume(local,resume_info['published'],resume_info['segment'],resume_info['count'],
+                resume_info['head'],resume_info['last_checkpoint'],resume_info['initial_head'],
+                resume_info['chain_head'],resume_info['last_receipt'])
+            # Only after all prechecks pass, quarantine unaccepted segments and restore prefix.
+            resume_info=resume_restore_prefix(local,remote,result,archive_mod,resume_info)
+            for root in (local,remote,publish_receipts_dir,result.with_name(result.name+'.RESUME_QUARANTINE')):
+                if root.exists(): storage.reconcile_tree(root,'resume_scan',False)
+            for cpath in (claim_l,claim_r,GLOBAL_CLAIM_PATH): storage.observe(cpath)
+            if storage.max_used() > STORAGE_BOUND - RECEIPT_RESERVE:
+                raise RuntimeError('resume prefix exceeds storage bound')
             claim_status={k:'DURABLE_VERIFIED' for k in ('global','local','remote')}
             result_obj.update(claim_global_sha256=claim_sha,claim_local_sha256=claim_sha,claim_remote_sha256=claim_sha,
                               claim_status=claim_status,
@@ -847,6 +880,9 @@ def run_authorized(args, step_fn=None, publisher_factory=None, production=False,
                 quarantine_dir=resume_info['quarantine_dir'],moved=resume_info['moved'],
                 resumed_at_unix=time.time()))+b'\n')
             result_obj['resume_journal_path']=str(resume_journal_path)
+            w=resume_info['world'];head=resume_info['head'];last_count=resume_info['count'];K=resume_info['segment']
+            attempt_count=last_count;completed=last_count;fields=resume_info['audit']['fields']
+            n=K;start=0;first=None;entries={}
         else:
             claims = dict(claim_core(d,u,dsha,usha,runner_sha),timestamp_unix=time.time())
             payload = canon(claims) + b'\n'
@@ -854,132 +890,159 @@ def run_authorized(args, step_fn=None, publisher_factory=None, production=False,
                 result_obj['claim_status'][name] = 'ATTEMPTED_UNCERTAIN_NO_RETRY'
                 result_obj['claim_'+name+'_sha256'] = storage.claim(path,payload)
                 result_obj['claim_status'][name] = 'DURABLE_VERIFIED'
-        archive_mod = __import__('uh2_segment_archive')
-        with storage.archive_writes(archive_mod):
-            if resume:
-                w=resume_info['world']
-                head=resume_info['head']; last_count=resume_info['count']; K=resume_info['segment']
-                attempt_count=last_count; completed=last_count; fields=resume_info['audit']['fields']
-                # prefix payload size is accounted by storage scan; local_bytes reports prefix bytes baseline
-                local_bytes=0; mirror_bytes=0
-                n=K; start=0; first=None; entries={}
-            else:
+            with storage.archive_writes(archive_mod):
                 root_gz = ROOT_GZ.read_bytes()
                 w, head0 = archive_mod.begin(local, root_gz, ROOT_SHA, SEGMENT_SIZE)
                 wr, head0r = archive_mod.begin(remote, root_gz, ROOT_SHA, SEGMENT_SIZE)
                 if head0 != head0r: raise RuntimeError('local/remote identity mismatch')
-                head=head0; last_count=0; n=0; start=0; first=None; entries={}
-            if publisher_factory is None and production:
-                from uh2_i08_segment_publication import Publisher
-                init_head = sha((local/'identity.json').read_bytes())
-                if resume:
-                    def production_factory(local,remote,storage):
-                        return Publisher(PUBLICATION_URL, d['publication_branch'], resume_info['published'], publish_scratch/'work',
-                                         storage, ROOT_SHA, SEGMENT_SIZE, d['run_id'],
-                                         allow_production=True, initial_state_head=None,
-                                         receipt_dir=publish_receipts_dir)
-                else:
+                head=head0;last_count=0;n=0;start=0;first=None;entries={}
+                if publisher_factory is None and production:
+                    from uh2_i08_segment_publication import Publisher
+                    init_head = sha((local/'identity.json').read_bytes())
                     def production_factory(local,remote,storage):
                         return Publisher(PUBLICATION_URL, d['publication_branch'], None, publish_scratch/'work',
                                          storage, ROOT_SHA, SEGMENT_SIZE, d['run_id'],
                                          allow_production=True, initial_state_head=init_head,
                                          receipt_dir=publish_receipts_dir)
-                publisher_factory = production_factory
-            if publisher_factory is not None:
-                publisher = publisher_factory(local,remote,storage)
-            if resume:
-                if publisher is None or not hasattr(publisher,'attach_resume'): raise RuntimeError('resume publisher missing attach_resume')
-                publisher.attach_resume(local,resume_info['published'],resume_info['segment'],resume_info['count'],
-                    resume_info['head'],resume_info['audit']['end_checkpoint_sha256'],resume_info['initial_head'],
-                    resume_info['chain_head'],resume_info['last_receipt'])
-            elif production:
-                if publisher is None or not hasattr(publisher,'initialize'): raise RuntimeError('production publisher missing initialize')
-                publisher.initialize()
-            tracker = archive_mod.Lifecycle('LONG_RUN', w.base.rows)
-            for i in range(last_count + 1, BUDGET + 1):
-                if i == 1 or (i - 1) % SEGMENT_SIZE == 0:
-                    n = (i - 1) // SEGMENT_SIZE + 1
-                    dseg = archive_mod.segpath(local, n); archive_mod.mkdir(dseg)
-                    start = i; first = sha(w.checkpoint()); entries = {}
-                check_resources(local, remote, storage.max_used())
-                storage.pre_call(dseg,remote)
-                attempt = dict(before=w.digest(), before_checkpoint_sha256=sha(w.checkpoint()), state='ABOUT_TO_CALL_NO_RETRY', step=i)
-                ab = checked_bytes('attempt', canon(attempt))
-                archive_mod.persist(dseg / archive_mod.name('attempt', i), ab)
-                local_bytes += len(ab); attempt_count += 1
-                before_w = w
-                after, event = step_fn(before_w)
-                event_raw = canon(event); boundary_raw = after.checkpoint()
-                if compression_pool is not None:
-                    fe=compression_pool.submit(gz,event_raw); fb=compression_pool.submit(gz,boundary_raw)
-                    event_file=fe.result(); boundary_file=fb.result()
-                else:
-                    event_file = gz(event_raw); boundary_file = gz(boundary_raw)
-                try:
-                    checked_bytes('event', event_file); checked_bytes('boundary', boundary_file)
-                except ValueError:
-                    archive_mod.mkdir(qdir)
-                    qb1, _ = persist_oversize_quarantine(qdir, f'event_{i:05d}', event_file, archive_mod)
-                    qb2, _ = persist_oversize_quarantine(qdir, f'boundary_{i:05d}', boundary_file, archive_mod)
-                    local_bytes += qb1 + qb2
-                    raise
-                archive_mod.persist(dseg / archive_mod.name('event', i), event_file)
-                archive_mod.persist(dseg / archive_mod.name('boundary', i), boundary_file)
-                local_bytes += len(event_file) + len(boundary_file)
-                verified = dict(checkpoint_sha256=sha(boundary_raw), event_sha256=sha(event_raw), step=i, world_digest=after.digest())
-                vb = checked_bytes('verified', canon(verified))
-                unit = {'attempt': ab, 'event': event_file, 'boundary': boundary_file, 'verified': vb}
-                verified_after, mfields = archive_mod.check_unit(before_w, i, unit, tracker)
-                if verified_after.checkpoint() != after.checkpoint(): raise RuntimeError('verified after mismatch')
-                archive_mod.persist(dseg / archive_mod.name('verified', i), vb)
-                local_bytes += len(vb); fields += mfields; completed = i; w = after
-                for kind in archive_mod.KINDS:
-                    entries[archive_mod.name(kind, i)] = archive_mod.info(unit[kind], kind)
-                if i % SEGMENT_SIZE == 0 or i == BUDGET:
-                    image = archive_mod.close_image(n, start, i, head, ROOT_SHA, first, sha(w.checkpoint()), entries)
-                    cb = canon(image)
-                    archive_mod.persist(dseg / 'CLOSE.json', cb); local_bytes += len(cb); head = sha(cb)
-                    mbytes = mirror_segment(local, remote, n, archive_mod,publisher,storage); mirror_bytes += mbytes
-            check_resources(local, remote, storage.max_used())
-            local_audit = archive_mod.audit(local, ROOT_SHA, BUDGET, head)
-            remote_audit = archive_mod.audit(remote, ROOT_SHA, BUDGET, head)
-            if local_audit != remote_audit: raise RuntimeError('local/remote audit mismatch')
-            lab=canon(local_audit)+b'\n';rab=canon(remote_audit)+b'\n'
-            storage.claim(audit_local_path,lab);storage.claim(audit_remote_path,rab)
-            def audit_meta(meta,path,raw):
-                return dict(path=str(path),sha256=sha(raw),bytes=len(raw),verified=meta.get('verified'),
-                            closed=meta.get('closed'),fields=meta.get('fields'),head=meta.get('head'),
-                            end_checkpoint_sha256=meta.get('end_checkpoint_sha256'),
-                            tail_present=meta.get('tail') is not None,terminal=meta.get('terminal'))
-            expected_segments=(BUDGET+SEGMENT_SIZE-1)//SEGMENT_SIZE
-            terminal=None
-            if publisher is not None and hasattr(publisher,'verify_terminal'):
-                terminal=publisher.verify_terminal(local,expected_segments)
-                if not terminal.get('terminal_complete'):
-                    small=dict(complete=terminal.get('complete'),receipt_chain=terminal.get('receipt_chain'),
-                               remote_tip=terminal.get('remote_tip'),expected_tip=terminal.get('expected_tip'),
-                               missing_count=terminal.get('missing_count'),error_count=terminal.get('error_count'))
-                    raise RuntimeError('terminal receipt/Git chain verification failed: '+json.dumps(small,sort_keys=True))
-            elif production:
-                raise RuntimeError('production publisher missing verify_terminal')
-            final_state = ('PASS_UH2_ORIGIN200_LONG_68488' if (production and native_default)
-                           else ('PASS_PRODUCTION_MECHANICS_FIXTURE_NOT_ADMITTED' if production
-                                 else 'PASS_FIXTURE_REPLAY_ONLY_NOT_ADMITTED'))
-            pub_summary=(publisher.summary(local,expected_segments) if publisher is not None and hasattr(publisher,'summary') else None)
-            result_obj.update(state=final_state, executed=bool(production and native_default),
-                              completed=completed, attempt_count=attempt_count, fields=fields,
-                              close_head=head, end_checkpoint_sha256=local_audit['end_checkpoint_sha256'],
-                              local_audit_attachment=audit_meta(local_audit,audit_local_path,lab),
-                              remote_audit_attachment=audit_meta(remote_audit,audit_remote_path,rab),
-                              audits_equal=True,
-                              segment_payload_local_bytes=local_bytes, segment_payload_mirror_bytes=mirror_bytes,
-                              storage_before_receipt=storage.snapshot(),
-                              budget_exhausted=True, fixture_budget_exhausted=not production,
-                              publication_summary=pub_summary,publication_terminal=terminal)
-            rb = canon(result_obj) + b'\n'
-            if len(rb)>RECEIPT_CAP: raise ValueError('success receipt exceeds cap')
-            storage.claim(result,rb,emergency=True)
-            print(json.dumps({'state': result_obj['state'], 'completed': completed}, sort_keys=True))
+                    publisher_factory=production_factory
+                if publisher_factory is not None:
+                    publisher=publisher_factory(local,remote,storage)
+                if production:
+                    if publisher is None or not hasattr(publisher,'initialize'): raise RuntimeError('production publisher missing initialize')
+                    publisher.initialize()
+                # loop handled below inside same with for normal flow
+                tracker = archive_mod.Lifecycle('LONG_RUN', w.base.rows)
+                for i in range(last_count + 1, BUDGET + 1):
+                    if i == 1 or (i - 1) % SEGMENT_SIZE == 0:
+                        n = (i - 1) // SEGMENT_SIZE + 1
+                        dseg = archive_mod.segpath(local, n); archive_mod.mkdir(dseg)
+                        start = i; first = sha(w.checkpoint()); entries = {}
+                    check_resources(local, remote, storage.max_used())
+                    storage.pre_call(dseg,remote)
+                    attempt = dict(before=w.digest(), before_checkpoint_sha256=sha(w.checkpoint()), state='ABOUT_TO_CALL_NO_RETRY', step=i)
+                    ab = checked_bytes('attempt', canon(attempt))
+                    archive_mod.persist(dseg / archive_mod.name('attempt', i), ab)
+                    local_bytes += len(ab); attempt_count += 1
+                    before_w = w
+                    after, event = step_fn(before_w)
+                    event_raw = canon(event); boundary_raw = after.checkpoint()
+                    if compression_pool is not None:
+                        fe=compression_pool.submit(gz,event_raw); fb=compression_pool.submit(gz,boundary_raw)
+                        event_file=fe.result(); boundary_file=fb.result()
+                    else:
+                        event_file = gz(event_raw); boundary_file = gz(boundary_raw)
+                    try:
+                        checked_bytes('event', event_file); checked_bytes('boundary', boundary_file)
+                    except ValueError:
+                        archive_mod.mkdir(qdir)
+                        qb1, _ = persist_oversize_quarantine(qdir, f'event_{i:05d}', event_file, archive_mod)
+                        qb2, _ = persist_oversize_quarantine(qdir, f'boundary_{i:05d}', boundary_file, archive_mod)
+                        local_bytes += qb1 + qb2
+                        raise
+                    archive_mod.persist(dseg / archive_mod.name('event', i), event_file)
+                    archive_mod.persist(dseg / archive_mod.name('boundary', i), boundary_file)
+                    local_bytes += len(event_file) + len(boundary_file)
+                    verified = dict(checkpoint_sha256=sha(boundary_raw), event_sha256=sha(event_raw), step=i, world_digest=after.digest())
+                    vb = checked_bytes('verified', canon(verified))
+                    unit = {'attempt': ab, 'event': event_file, 'boundary': boundary_file, 'verified': vb}
+                    verified_after, mfields = archive_mod.check_unit(before_w, i, unit, tracker)
+                    if verified_after.checkpoint() != after.checkpoint(): raise RuntimeError('verified after mismatch')
+                    archive_mod.persist(dseg / archive_mod.name('verified', i), vb)
+                    local_bytes += len(vb); fields += mfields; completed = i; w = after
+                    for kind in archive_mod.KINDS:
+                        entries[archive_mod.name(kind, i)] = archive_mod.info(unit[kind], kind)
+                    if i % SEGMENT_SIZE == 0 or i == BUDGET:
+                        image = archive_mod.close_image(n, start, i, head, ROOT_SHA, first, sha(w.checkpoint()), entries)
+                        cb = canon(image)
+                        archive_mod.persist(dseg / 'CLOSE.json', cb); local_bytes += len(cb); head = sha(cb)
+                        mbytes = mirror_segment(local, remote, n, archive_mod,publisher,storage); mirror_bytes += mbytes
+        if resume:
+            with storage.archive_writes(archive_mod):
+                tracker = archive_mod.Lifecycle('LONG_RUN', w.base.rows)
+                for i in range(last_count + 1, BUDGET + 1):
+                    if (i - 1) % SEGMENT_SIZE == 0:
+                        n = (i - 1) // SEGMENT_SIZE + 1
+                        dseg = archive_mod.segpath(local, n); archive_mod.mkdir(dseg)
+                        start = i; first = sha(w.checkpoint()); entries = {}
+                    check_resources(local, remote, storage.max_used())
+                    storage.pre_call(dseg,remote)
+                    attempt = dict(before=w.digest(), before_checkpoint_sha256=sha(w.checkpoint()), state='ABOUT_TO_CALL_NO_RETRY', step=i)
+                    ab = checked_bytes('attempt', canon(attempt))
+                    archive_mod.persist(dseg / archive_mod.name('attempt', i), ab)
+                    local_bytes += len(ab); attempt_count += 1
+                    before_w = w
+                    after, event = step_fn(before_w)
+                    event_raw = canon(event); boundary_raw = after.checkpoint()
+                    if compression_pool is not None:
+                        fe=compression_pool.submit(gz,event_raw); fb=compression_pool.submit(gz,boundary_raw)
+                        event_file=fe.result(); boundary_file=fb.result()
+                    else:
+                        event_file = gz(event_raw); boundary_file = gz(boundary_raw)
+                    try:
+                        checked_bytes('event', event_file); checked_bytes('boundary', boundary_file)
+                    except ValueError:
+                        archive_mod.mkdir(qdir)
+                        qb1, _ = persist_oversize_quarantine(qdir, f'event_{i:05d}', event_file, archive_mod)
+                        qb2, _ = persist_oversize_quarantine(qdir, f'boundary_{i:05d}', boundary_file, archive_mod)
+                        local_bytes += qb1 + qb2
+                        raise
+                    archive_mod.persist(dseg / archive_mod.name('event', i), event_file)
+                    archive_mod.persist(dseg / archive_mod.name('boundary', i), boundary_file)
+                    local_bytes += len(event_file) + len(boundary_file)
+                    verified = dict(checkpoint_sha256=sha(boundary_raw), event_sha256=sha(event_raw), step=i, world_digest=after.digest())
+                    vb = checked_bytes('verified', canon(verified))
+                    unit = {'attempt': ab, 'event': event_file, 'boundary': boundary_file, 'verified': vb}
+                    verified_after, mfields = archive_mod.check_unit(before_w, i, unit, tracker)
+                    if verified_after.checkpoint() != after.checkpoint(): raise RuntimeError('verified after mismatch')
+                    archive_mod.persist(dseg / archive_mod.name('verified', i), vb)
+                    local_bytes += len(vb); fields += mfields; completed = i; w = after
+                    for kind in archive_mod.KINDS:
+                        entries[archive_mod.name(kind, i)] = archive_mod.info(unit[kind], kind)
+                    if i % SEGMENT_SIZE == 0 or i == BUDGET:
+                        image = archive_mod.close_image(n, start, i, head, ROOT_SHA, first, sha(w.checkpoint()), entries)
+                        cb = canon(image)
+                        archive_mod.persist(dseg / 'CLOSE.json', cb); local_bytes += len(cb); head = sha(cb)
+                        mbytes = mirror_segment(local, remote, n, archive_mod,publisher,storage); mirror_bytes += mbytes
+        check_resources(local, remote, storage.max_used())
+        local_audit = archive_mod.audit(local, ROOT_SHA, BUDGET, head)
+        remote_audit = archive_mod.audit(remote, ROOT_SHA, BUDGET, head)
+        if local_audit != remote_audit: raise RuntimeError('local/remote audit mismatch')
+        lab=canon(local_audit)+b'\n';rab=canon(remote_audit)+b'\n'
+        storage.claim(audit_local_path,lab);storage.claim(audit_remote_path,rab)
+        def audit_meta(meta,path,raw):
+            return dict(path=str(path),sha256=sha(raw),bytes=len(raw),verified=meta.get('verified'),
+                        closed=meta.get('closed'),fields=meta.get('fields'),head=meta.get('head'),
+                        end_checkpoint_sha256=meta.get('end_checkpoint_sha256'),
+                        tail_present=meta.get('tail') is not None,terminal=meta.get('terminal'))
+        expected_segments=(BUDGET+SEGMENT_SIZE-1)//SEGMENT_SIZE
+        terminal=None
+        if publisher is not None and hasattr(publisher,'verify_terminal'):
+            terminal=publisher.verify_terminal(local,expected_segments)
+            if not terminal.get('terminal_complete'):
+                small=dict(complete=terminal.get('complete'),receipt_chain=terminal.get('receipt_chain'),
+                           remote_tip=terminal.get('remote_tip'),expected_tip=terminal.get('expected_tip'),
+                           missing_count=terminal.get('missing_count'),error_count=terminal.get('error_count'))
+                raise RuntimeError('terminal receipt/Git chain verification failed: '+json.dumps(small,sort_keys=True))
+        elif production:
+            raise RuntimeError('production publisher missing verify_terminal')
+        final_state = ('PASS_UH2_ORIGIN200_LONG_68488' if (production and native_default)
+                       else ('PASS_PRODUCTION_MECHANICS_FIXTURE_NOT_ADMITTED' if production
+                             else 'PASS_FIXTURE_REPLAY_ONLY_NOT_ADMITTED'))
+        pub_summary=(publisher.summary(local,expected_segments) if publisher is not None and hasattr(publisher,'summary') else None)
+        result_obj.update(state=final_state, executed=bool(production and native_default),
+                          completed=completed, attempt_count=attempt_count, fields=fields,
+                          close_head=head, end_checkpoint_sha256=local_audit['end_checkpoint_sha256'],
+                          local_audit_attachment=audit_meta(local_audit,audit_local_path,lab),
+                          remote_audit_attachment=audit_meta(remote_audit,audit_remote_path,rab),
+                          audits_equal=True,
+                          segment_payload_local_bytes=local_bytes, segment_payload_mirror_bytes=mirror_bytes,
+                          storage_before_receipt=storage.snapshot(),
+                          budget_exhausted=True, fixture_budget_exhausted=not production,
+                          publication_summary=pub_summary,publication_terminal=terminal)
+        rb = canon(result_obj) + b'\n'
+        if len(rb)>RECEIPT_CAP: raise ValueError('success receipt exceeds cap')
+        storage.claim(result,rb,emergency=True)
+        print(json.dumps({'state': result_obj['state'], 'completed': completed}, sort_keys=True))
     except Exception as exc:
         result_obj.update(state='FAILED', executed=False, error=str(exc)[:2048], error_type=type(exc).__name__,
                           completed=completed, attempt_count=attempt_count,

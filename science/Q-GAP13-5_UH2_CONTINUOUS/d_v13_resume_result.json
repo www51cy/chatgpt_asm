@@ -1,0 +1,1306 @@
+{
+  "guard_u1r_calls": 2089159,
+  "host": "d282-run",
+  "native_calls": 0,
+  "production_ref_created": false,
+  "real_global_claim_created": false,
+  "real_remote_contact": false,
+  "results": {
+    "attack_cold_local_mismatch": {
+      "attempt_count": null,
+      "calls": [],
+      "completed": null,
+      "error": "REFUSED: resume refused: close manifest",
+      "exception": null,
+      "fallback_exists": false,
+      "host_fallback_exists": false,
+      "journal_files": [],
+      "publication_summary": null,
+      "publication_uncertain": null,
+      "quarantine_dirs": [
+        "result.json.RESUME_QUARANTINE/resume_0001"
+      ],
+      "quarantined_preserved": null,
+      "receipt_count": 1,
+      "rejected": "REFUSED: resume refused: close manifest",
+      "remote_commit_count": 3,
+      "remote_tip": "162348fc1fac8ce9d805917e655d76a0eddb929c",
+      "result_exists": false,
+      "resume_index": null,
+      "resume_journal_path": null,
+      "resume_moved": null,
+      "resumed_from_count": null,
+      "resumed_from_segment": null,
+      "returned": false,
+      "scratch_dirs": [],
+      "state": null,
+      "system_exit": "REFUSED: resume refused: close manifest",
+      "terminal": null
+    },
+    "attack_forge_intermediate_receipts_k2": {
+      "accepted_full_resume": true,
+      "attempt_count": 10,
+      "calls": [
+        9,
+        10
+      ],
+      "completed": 10,
+      "error": null,
+      "exception": null,
+      "fallback_exists": false,
+      "forged_commits_exist": {
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": false,
+        "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb": false,
+        "dddddddddddddddddddddddddddddddddddddddd": false
+      },
+      "forged_fields": {
+        "manifest_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "previous_published_commit": "dddddddddddddddddddddddddddddddddddddddd",
+        "published": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "staged": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      "host_fallback_exists": false,
+      "journal_files": [
+        "result.json.RESUME_0001.json"
+      ],
+      "publication_summary": 3,
+      "publication_uncertain": null,
+      "publisher_initial_head": "dddddddddddddddddddddddddddddddddddddddd",
+      "quarantine_dirs": [
+        "result.json.RESUME_QUARANTINE/resume_0001"
+      ],
+      "receipt_count": 3,
+      "remote_commit_count": 7,
+      "remote_tip": "101ca8cc3a8e8b54a9e1656636ac2b4b5ea14a6b",
+      "result_exists": true,
+      "resume_index": 1,
+      "resume_journal_path": "/root/d_v13_audit/work/resume/v13-forge_intermediate-en20tqih/result.json.RESUME_0001.json",
+      "resume_moved": [
+        {
+          "destination": "/root/d_v13_audit/work/resume/v13-forge_intermediate-en20tqih/result.json.RESUME_QUARANTINE/resume_0001/archive/segment_00003",
+          "source": "/root/d_v13_audit/work/resume/v13-forge_intermediate-en20tqih/archive/segment_00003"
+        },
+        {
+          "destination": "/root/d_v13_audit/work/resume/v13-forge_intermediate-en20tqih/result.json.RESUME_QUARANTINE/resume_0001/cold_archive/segment_00003",
+          "source": "/root/d_v13_audit/work/resume/v13-forge_intermediate-en20tqih/cold_archive/segment_00003"
+        }
+      ],
+      "resumed_from_count": 8,
+      "resumed_from_segment": 2,
+      "returned": true,
+      "scratch_dirs": [
+        "result.json.PUBLISH_SCRATCH_RESUME_0001"
+      ],
+      "state": "PASS_FIXTURE_REPLAY_ONLY_NOT_ADMITTED",
+      "system_exit": null,
+      "terminal": true,
+      "terminal_complete": true
+    },
+    "attack_forge_receipt1_initial_head_k1": {
+      "accepted_full_resume": true,
+      "attempt_count": 10,
+      "calls": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "completed": 10,
+      "error": null,
+      "exception": null,
+      "fallback_exists": false,
+      "forged_commit_exists_in_remote": false,
+      "forged_initial_head": "ffffffffffffffffffffffffffffffffffffffff",
+      "host_fallback_exists": false,
+      "journal_exists": true,
+      "journal_files": [
+        "result.json.RESUME_0001.json"
+      ],
+      "publication_summary": 3,
+      "publication_uncertain": null,
+      "publisher_initial_head": "ffffffffffffffffffffffffffffffffffffffff",
+      "quarantine_dirs": [
+        "result.json.RESUME_QUARANTINE/resume_0001"
+      ],
+      "receipt_count": 3,
+      "remote_commit_count": 7,
+      "remote_tip": "86b37f1ecfeee37f2e4b4f87a4252dc15eb01939",
+      "result_exists": true,
+      "resume_index": 1,
+      "resume_journal_path": "/root/d_v13_audit/work/resume/v13-forge_initial-zjt95_29/result.json.RESUME_0001.json",
+      "resume_moved": [
+        {
+          "destination": "/root/d_v13_audit/work/resume/v13-forge_initial-zjt95_29/result.json.RESUME_QUARANTINE/resume_0001/archive/segment_00002",
+          "source": "/root/d_v13_audit/work/resume/v13-forge_initial-zjt95_29/archive/segment_00002"
+        },
+        {
+          "destination": "/root/d_v13_audit/work/resume/v13-forge_initial-zjt95_29/result.json.RESUME_QUARANTINE/resume_0001/cold_archive/segment_00002",
+          "source": "/root/d_v13_audit/work/resume/v13-forge_initial-zjt95_29/cold_archive/segment_00002"
+        }
+      ],
+      "resumed_from_count": 4,
+      "resumed_from_segment": 1,
+      "returned": true,
+      "scratch_dirs": [
+        "result.json.PUBLISH_SCRATCH_RESUME_0001"
+      ],
+      "state": "PASS_FIXTURE_REPLAY_ONLY_NOT_ADMITTED",
+      "system_exit": null,
+      "terminal": true,
+      "terminal_complete": true
+    },
+    "attack_identity_segment_size_mismatch": {
+      "accepted_initial_boundary": false,
+      "attempt_count": 4,
+      "calls": [],
+      "completed": 4,
+      "error": "resume remote state mismatch",
+      "exception": null,
+      "failure_result_exists": true,
+      "fallback_exists": false,
+      "host_fallback_exists": false,
+      "journal_exists": true,
+      "journal_files": [
+        "result.json.RESUME_0001.json"
+      ],
+      "local_segment2_exists": false,
+      "local_segment3_exists": false,
+      "publication_summary": 1,
+      "publication_uncertain": true,
+      "quarantine_dirs": [
+        "result.json.RESUME_QUARANTINE/resume_0001"
+      ],
+      "receipt_count": 1,
+      "receipt_count_after": 1,
+      "remote_after": "162348fc1fac8ce9d805917e655d76a0eddb929c",
+      "remote_commit_count": 3,
+      "remote_commit_count_after": 3,
+      "remote_tip": "162348fc1fac8ce9d805917e655d76a0eddb929c",
+      "result_error": "resume remote state mismatch",
+      "result_exists": true,
+      "result_state": "FAILED",
+      "resume_index": 1,
+      "resume_journal_path": "/root/d_v13_audit/work/resume/v13-identity_size-gjcwa6_n/result.json.RESUME_0001.json",
+      "resume_moved": [
+        {
+          "destination": "/root/d_v13_audit/work/resume/v13-identity_size-gjcwa6_n/result.json.RESUME_QUARANTINE/resume_0001/archive/segment_00002",
+          "source": "/root/d_v13_audit/work/resume/v13-identity_size-gjcwa6_n/archive/segment_00002"
+        },
+        {
+          "destination": "/root/d_v13_audit/work/resume/v13-identity_size-gjcwa6_n/result.json.RESUME_QUARANTINE/resume_0001/cold_archive/segment_00002",
+          "source": "/root/d_v13_audit/work/resume/v13-identity_size-gjcwa6_n/cold_archive/segment_00002"
+        }
+      ],
+      "resumed_from_count": 4,
+      "resumed_from_segment": 1,
+      "returned": false,
+      "scratch_dirs": [
+        "result.json.PUBLISH_SCRATCH_RESUME_0001"
+      ],
+      "state": "FAILED",
+      "system_exit": "2",
+      "terminal": null
+    },
+    "attack_last_receipt_staged_tamper": {
+      "attempt_count": 4,
+      "calls": [],
+      "completed": 4,
+      "error": "resume remote state mismatch",
+      "error_hint": "resume remote state mismatch",
+      "exception": null,
+      "fallback_exists": false,
+      "host_fallback_exists": false,
+      "journal_exists": true,
+      "journal_files": [
+        "result.json.RESUME_0001.json"
+      ],
+      "publication_summary": 1,
+      "publication_uncertain": true,
+      "quarantine_dirs": [
+        "result.json.RESUME_QUARANTINE/resume_0001"
+      ],
+      "quarantined_marker": true,
+      "receipt_count": 1,
+      "rejected": true,
+      "remote_commit_count": 3,
+      "remote_tip": "162348fc1fac8ce9d805917e655d76a0eddb929c",
+      "result_exists": true,
+      "resume_index": 1,
+      "resume_journal_path": "/root/d_v13_audit/work/resume/v13-bad_last_staged-gvezmayf/result.json.RESUME_0001.json",
+      "resume_moved": [
+        {
+          "destination": "/root/d_v13_audit/work/resume/v13-bad_last_staged-gvezmayf/result.json.RESUME_QUARANTINE/resume_0001/archive/segment_00002",
+          "source": "/root/d_v13_audit/work/resume/v13-bad_last_staged-gvezmayf/archive/segment_00002"
+        },
+        {
+          "destination": "/root/d_v13_audit/work/resume/v13-bad_last_staged-gvezmayf/result.json.RESUME_QUARANTINE/resume_0001/cold_archive/segment_00002",
+          "source": "/root/d_v13_audit/work/resume/v13-bad_last_staged-gvezmayf/cold_archive/segment_00002"
+        }
+      ],
+      "resumed_from_count": 4,
+      "resumed_from_segment": 1,
+      "returned": false,
+      "scratch_dirs": [
+        "result.json.PUBLISH_SCRATCH_RESUME_0001"
+      ],
+      "state": "FAILED",
+      "system_exit": "2",
+      "terminal": null
+    },
+    "attack_remote_state_mismatch": {
+      "attempt_count": 4,
+      "calls": [],
+      "completed": 4,
+      "error": "resume remote state mismatch",
+      "exception": null,
+      "fake_tip": "72540915194d7d78205691cde194f3a2d232ac82",
+      "fallback_exists": false,
+      "host_fallback_exists": false,
+      "journal_files": [
+        "result.json.RESUME_0001.json"
+      ],
+      "publication_summary": 1,
+      "publication_uncertain": true,
+      "quarantine_dirs": [
+        "result.json.RESUME_QUARANTINE/resume_0001"
+      ],
+      "receipt_count": 1,
+      "rejected": true,
+      "remote_commit_count": 1,
+      "remote_tip": "72540915194d7d78205691cde194f3a2d232ac82",
+      "result_exists": true,
+      "resume_index": 1,
+      "resume_journal_path": "/root/d_v13_audit/work/resume/v13-bad_remote_state-a655c1nh/result.json.RESUME_0001.json",
+      "resume_moved": [
+        {
+          "destination": "/root/d_v13_audit/work/resume/v13-bad_remote_state-a655c1nh/result.json.RESUME_QUARANTINE/resume_0001/archive/segment_00002",
+          "source": "/root/d_v13_audit/work/resume/v13-bad_remote_state-a655c1nh/archive/segment_00002"
+        },
+        {
+          "destination": "/root/d_v13_audit/work/resume/v13-bad_remote_state-a655c1nh/result.json.RESUME_QUARANTINE/resume_0001/cold_archive/segment_00002",
+          "source": "/root/d_v13_audit/work/resume/v13-bad_remote_state-a655c1nh/cold_archive/segment_00002"
+        }
+      ],
+      "resumed_from_count": 4,
+      "resumed_from_segment": 1,
+      "returned": false,
+      "scratch_dirs": [
+        "result.json.PUBLISH_SCRATCH_RESUME_0001"
+      ],
+      "state": "FAILED",
+      "system_exit": "2",
+      "terminal": null
+    },
+    "attack_remote_tip_staged_not_published": {
+      "attempt_count": 4,
+      "calls": [],
+      "completed": 4,
+      "error": "fresh stale remote head",
+      "exception": null,
+      "fallback_exists": false,
+      "host_fallback_exists": false,
+      "journal_exists": true,
+      "journal_files": [
+        "result.json.RESUME_0001.json"
+      ],
+      "publication_summary": 1,
+      "publication_uncertain": true,
+      "quarantine_dirs": [
+        "result.json.RESUME_QUARANTINE/resume_0001"
+      ],
+      "receipt_count": 1,
+      "rejected": true,
+      "remote_commit_count": 2,
+      "remote_tip": "cc6301260c97b4324f78461a58efcaaa73d8f6f5",
+      "remote_tip_is_staged": true,
+      "result_exists": true,
+      "resume_index": 1,
+      "resume_journal_path": "/root/d_v13_audit/work/resume/v13-bad_remote_tip-z_3sxl7f/result.json.RESUME_0001.json",
+      "resume_moved": [
+        {
+          "destination": "/root/d_v13_audit/work/resume/v13-bad_remote_tip-z_3sxl7f/result.json.RESUME_QUARANTINE/resume_0001/archive/segment_00002",
+          "source": "/root/d_v13_audit/work/resume/v13-bad_remote_tip-z_3sxl7f/archive/segment_00002"
+        },
+        {
+          "destination": "/root/d_v13_audit/work/resume/v13-bad_remote_tip-z_3sxl7f/result.json.RESUME_QUARANTINE/resume_0001/cold_archive/segment_00002",
+          "source": "/root/d_v13_audit/work/resume/v13-bad_remote_tip-z_3sxl7f/cold_archive/segment_00002"
+        }
+      ],
+      "resumed_from_count": 4,
+      "resumed_from_segment": 1,
+      "returned": false,
+      "scratch_dirs": [
+        "result.json.PUBLISH_SCRATCH_RESUME_0001"
+      ],
+      "state": "FAILED",
+      "system_exit": "2",
+      "terminal": null
+    },
+    "attack_resume_quarantine_base_file": {
+      "attempt_count": null,
+      "calls": [],
+      "completed": null,
+      "error": "REFUSED: resume refused: [Errno 20] Not a directory: '/root/d_v13_audit/work/resume/v13-derived_collision-d0rivtcs/result.json.RESUME_QUARANTINE/resume_0001'",
+      "exception": null,
+      "fallback_exists": false,
+      "host_fallback_exists": false,
+      "journal_files": [],
+      "local_segment2_still_exists": true,
+      "publication_summary": null,
+      "publication_uncertain": null,
+      "quarantine_base_bytes": "<bytes len=15 sha256=3518070367ad1304be5ffd021d8deac4b706c9e5e2a127476f32b35d2fd1ed86>",
+      "quarantine_dirs": [],
+      "receipt_count": 1,
+      "rejected": true,
+      "remote_commit_count": 3,
+      "remote_tip": "162348fc1fac8ce9d805917e655d76a0eddb929c",
+      "result_exists": false,
+      "resume_index": null,
+      "resume_journal_path": null,
+      "resume_moved": null,
+      "resumed_from_count": null,
+      "resumed_from_segment": null,
+      "returned": false,
+      "scratch_dirs": [],
+      "state": null,
+      "system_exit": "REFUSED: resume refused: [Errno 20] Not a directory: '/root/d_v13_audit/work/resume/v13-derived_collision-d0rivtcs/result.json.RESUME_QUARANTINE/resume_0001'",
+      "terminal": null
+    },
+    "claim_attacks": {
+      "all_no_retry_false": {
+        "calls": [],
+        "calls_len": 0,
+        "error": "RuntimeError: resume claim field mismatch: no_retry_after_interruption",
+        "exception": "RuntimeError: resume claim field mismatch: no_retry_after_interruption",
+        "journal_exists": false,
+        "local_tree_changed": true,
+        "quarantine_marker_exists": true,
+        "rejected": true,
+        "result_exists": false
+      },
+      "all_one_shot_false": {
+        "calls": [],
+        "calls_len": 0,
+        "error": "RuntimeError: resume claim field mismatch: one_shot_consumed",
+        "exception": "RuntimeError: resume claim field mismatch: one_shot_consumed",
+        "journal_exists": false,
+        "local_tree_changed": true,
+        "quarantine_marker_exists": true,
+        "rejected": true,
+        "result_exists": false
+      },
+      "all_timestamp_bool": {
+        "calls": [],
+        "calls_len": 0,
+        "error": "RuntimeError: resume claim timestamp missing",
+        "exception": "RuntimeError: resume claim timestamp missing",
+        "journal_exists": false,
+        "local_tree_changed": true,
+        "quarantine_marker_exists": true,
+        "rejected": true,
+        "result_exists": false
+      },
+      "all_timestamp_missing": {
+        "calls": [],
+        "calls_len": 0,
+        "error": "RuntimeError: resume claim timestamp missing",
+        "exception": "RuntimeError: resume claim timestamp missing",
+        "journal_exists": false,
+        "local_tree_changed": true,
+        "quarantine_marker_exists": true,
+        "rejected": true,
+        "result_exists": false
+      },
+      "all_wrong_budget": {
+        "calls": [],
+        "calls_len": 0,
+        "error": "RuntimeError: resume claim field mismatch: budget_transitions",
+        "exception": "RuntimeError: resume claim field mismatch: budget_transitions",
+        "journal_exists": false,
+        "local_tree_changed": true,
+        "quarantine_marker_exists": true,
+        "rejected": true,
+        "result_exists": false
+      },
+      "all_wrong_dsha": {
+        "calls": [],
+        "calls_len": 0,
+        "error": "RuntimeError: resume claim field mismatch: d_admission_sha256",
+        "exception": "RuntimeError: resume claim field mismatch: d_admission_sha256",
+        "journal_exists": false,
+        "local_tree_changed": true,
+        "quarantine_marker_exists": true,
+        "rejected": true,
+        "result_exists": false
+      },
+      "all_wrong_host": {
+        "calls": [],
+        "calls_len": 0,
+        "error": "RuntimeError: resume claim field mismatch: host_identity",
+        "exception": "RuntimeError: resume claim field mismatch: host_identity",
+        "journal_exists": false,
+        "local_tree_changed": true,
+        "quarantine_marker_exists": true,
+        "rejected": true,
+        "result_exists": false
+      },
+      "all_wrong_paths": {
+        "calls": [],
+        "calls_len": 0,
+        "error": "RuntimeError: resume claim field mismatch: bound_paths",
+        "exception": "RuntimeError: resume claim field mismatch: bound_paths",
+        "journal_exists": false,
+        "local_tree_changed": true,
+        "quarantine_marker_exists": true,
+        "rejected": true,
+        "result_exists": false
+      },
+      "all_wrong_root": {
+        "calls": [],
+        "calls_len": 0,
+        "error": "RuntimeError: resume claim field mismatch: root_sha256",
+        "exception": "RuntimeError: resume claim field mismatch: root_sha256",
+        "journal_exists": false,
+        "local_tree_changed": true,
+        "quarantine_marker_exists": true,
+        "rejected": true,
+        "result_exists": false
+      },
+      "all_wrong_run_id": {
+        "calls": [],
+        "calls_len": 0,
+        "error": "RuntimeError: resume claim field mismatch: run_id",
+        "exception": "RuntimeError: resume claim field mismatch: run_id",
+        "journal_exists": false,
+        "local_tree_changed": true,
+        "quarantine_marker_exists": true,
+        "rejected": true,
+        "result_exists": false
+      },
+      "all_wrong_runner": {
+        "calls": [],
+        "calls_len": 0,
+        "error": "RuntimeError: resume claim field mismatch: runner_sha256",
+        "exception": "RuntimeError: resume claim field mismatch: runner_sha256",
+        "journal_exists": false,
+        "local_tree_changed": true,
+        "quarantine_marker_exists": true,
+        "rejected": true,
+        "result_exists": false
+      },
+      "all_wrong_schema": {
+        "calls": [],
+        "calls_len": 0,
+        "error": "RuntimeError: resume claim field mismatch: schema",
+        "exception": "RuntimeError: resume claim field mismatch: schema",
+        "journal_exists": false,
+        "local_tree_changed": true,
+        "quarantine_marker_exists": true,
+        "rejected": true,
+        "result_exists": false
+      },
+      "all_wrong_state": {
+        "calls": [],
+        "calls_len": 0,
+        "error": "RuntimeError: resume claim field mismatch: state",
+        "exception": "RuntimeError: resume claim field mismatch: state",
+        "journal_exists": false,
+        "local_tree_changed": true,
+        "quarantine_marker_exists": true,
+        "rejected": true,
+        "result_exists": false
+      },
+      "all_wrong_usha": {
+        "calls": [],
+        "calls_len": 0,
+        "error": "RuntimeError: resume claim field mismatch: user_authorization_sha256",
+        "exception": "RuntimeError: resume claim field mismatch: user_authorization_sha256",
+        "journal_exists": false,
+        "local_tree_changed": true,
+        "quarantine_marker_exists": true,
+        "rejected": true,
+        "result_exists": false
+      },
+      "bytes_differ_global": {
+        "calls": [],
+        "calls_len": 0,
+        "error": "RuntimeError: resume claim bytes differ",
+        "exception": "RuntimeError: resume claim bytes differ",
+        "journal_exists": false,
+        "local_segment2_after_exists": false,
+        "local_segment2_before_exists": true,
+        "local_tree_changed": true,
+        "quarantine_marker_exists": true,
+        "rejected": true,
+        "result_exists": false,
+        "system_exit": null
+      },
+      "bytes_differ_local": {
+        "calls": [],
+        "calls_len": 0,
+        "error": "RuntimeError: resume claim bytes differ",
+        "exception": "RuntimeError: resume claim bytes differ",
+        "journal_exists": false,
+        "local_segment2_after_exists": false,
+        "local_segment2_before_exists": true,
+        "local_tree_changed": true,
+        "quarantine_marker_exists": true,
+        "rejected": true,
+        "result_exists": false,
+        "system_exit": null
+      },
+      "missing_global": {
+        "calls": [],
+        "calls_len": 0,
+        "error": "RuntimeError: resume claim missing: /root/d_v13_audit/work/resume/v13-claim_missing_global-yfvryjlq/global_claim.json",
+        "exception": "RuntimeError: resume claim missing: /root/d_v13_audit/work/resume/v13-claim_missing_global-yfvryjlq/global_claim.json",
+        "journal_exists": false,
+        "local_segment2_after_exists": false,
+        "local_segment2_before_exists": true,
+        "local_tree_changed": true,
+        "quarantine_marker_exists": true,
+        "rejected": true,
+        "result_exists": false,
+        "system_exit": null
+      },
+      "missing_local": {
+        "calls": [],
+        "calls_len": 0,
+        "error": "RuntimeError: resume claim missing: /root/d_v13_audit/work/resume/v13-claim_missing_local-u1d102b5/claim_local.json",
+        "exception": "RuntimeError: resume claim missing: /root/d_v13_audit/work/resume/v13-claim_missing_local-u1d102b5/claim_local.json",
+        "journal_exists": false,
+        "local_segment2_after_exists": false,
+        "local_segment2_before_exists": true,
+        "local_tree_changed": true,
+        "quarantine_marker_exists": true,
+        "rejected": true,
+        "result_exists": false,
+        "system_exit": null
+      },
+      "missing_remote": {
+        "calls": [],
+        "calls_len": 0,
+        "error": "RuntimeError: resume claim missing: /root/d_v13_audit/work/resume/v13-claim_missing_remote-2jx6wnat/claim_remote.json",
+        "exception": "RuntimeError: resume claim missing: /root/d_v13_audit/work/resume/v13-claim_missing_remote-2jx6wnat/claim_remote.json",
+        "journal_exists": false,
+        "local_segment2_after_exists": false,
+        "local_segment2_before_exists": true,
+        "local_tree_changed": true,
+        "quarantine_marker_exists": true,
+        "rejected": true,
+        "result_exists": false,
+        "system_exit": null
+      },
+      "no_retry_false": {
+        "calls": [],
+        "calls_len": 0,
+        "error": "RuntimeError: resume claim bytes differ",
+        "exception": "RuntimeError: resume claim bytes differ",
+        "journal_exists": false,
+        "local_segment2_after_exists": false,
+        "local_segment2_before_exists": true,
+        "local_tree_changed": true,
+        "quarantine_marker_exists": true,
+        "rejected": true,
+        "result_exists": false,
+        "system_exit": null
+      },
+      "noncanonical": {
+        "calls": [],
+        "calls_len": 0,
+        "error": "RuntimeError: resume claim bytes differ",
+        "exception": "RuntimeError: resume claim bytes differ",
+        "journal_exists": false,
+        "local_segment2_after_exists": false,
+        "local_segment2_before_exists": true,
+        "local_tree_changed": true,
+        "quarantine_marker_exists": true,
+        "rejected": true,
+        "result_exists": false,
+        "system_exit": null
+      },
+      "old_v12_claim_bytes": {
+        "calls": [],
+        "error": "RuntimeError: resume claim field mismatch: runner_sha256",
+        "exception": "RuntimeError: resume claim field mismatch: runner_sha256",
+        "journal_exists": false,
+        "local_tree_changed": true,
+        "quarantine_marker_exists": true,
+        "rejected": true,
+        "result_exists": false,
+        "system_exit": null
+      },
+      "one_shot_false": {
+        "calls": [],
+        "calls_len": 0,
+        "error": "RuntimeError: resume claim bytes differ",
+        "exception": "RuntimeError: resume claim bytes differ",
+        "journal_exists": false,
+        "local_segment2_after_exists": false,
+        "local_segment2_before_exists": true,
+        "local_tree_changed": true,
+        "quarantine_marker_exists": true,
+        "rejected": true,
+        "result_exists": false,
+        "system_exit": null
+      },
+      "timestamp_bool": {
+        "calls": [],
+        "calls_len": 0,
+        "error": "RuntimeError: resume claim bytes differ",
+        "exception": "RuntimeError: resume claim bytes differ",
+        "journal_exists": false,
+        "local_segment2_after_exists": false,
+        "local_segment2_before_exists": true,
+        "local_tree_changed": true,
+        "quarantine_marker_exists": true,
+        "rejected": true,
+        "result_exists": false,
+        "system_exit": null
+      },
+      "timestamp_missing": {
+        "calls": [],
+        "calls_len": 0,
+        "error": "RuntimeError: resume claim bytes differ",
+        "exception": "RuntimeError: resume claim bytes differ",
+        "journal_exists": false,
+        "local_segment2_after_exists": false,
+        "local_segment2_before_exists": true,
+        "local_tree_changed": true,
+        "quarantine_marker_exists": true,
+        "rejected": true,
+        "result_exists": false,
+        "system_exit": null
+      },
+      "wrong_budget": {
+        "calls": [],
+        "calls_len": 0,
+        "error": "RuntimeError: resume claim bytes differ",
+        "exception": "RuntimeError: resume claim bytes differ",
+        "journal_exists": false,
+        "local_segment2_after_exists": false,
+        "local_segment2_before_exists": true,
+        "local_tree_changed": true,
+        "quarantine_marker_exists": true,
+        "rejected": true,
+        "result_exists": false,
+        "system_exit": null
+      },
+      "wrong_dsha": {
+        "calls": [],
+        "calls_len": 0,
+        "error": "RuntimeError: resume claim bytes differ",
+        "exception": "RuntimeError: resume claim bytes differ",
+        "journal_exists": false,
+        "local_segment2_after_exists": false,
+        "local_segment2_before_exists": true,
+        "local_tree_changed": true,
+        "quarantine_marker_exists": true,
+        "rejected": true,
+        "result_exists": false,
+        "system_exit": null
+      },
+      "wrong_host": {
+        "calls": [],
+        "calls_len": 0,
+        "error": "RuntimeError: resume claim bytes differ",
+        "exception": "RuntimeError: resume claim bytes differ",
+        "journal_exists": false,
+        "local_segment2_after_exists": false,
+        "local_segment2_before_exists": true,
+        "local_tree_changed": true,
+        "quarantine_marker_exists": true,
+        "rejected": true,
+        "result_exists": false,
+        "system_exit": null
+      },
+      "wrong_paths": {
+        "calls": [],
+        "calls_len": 0,
+        "error": "RuntimeError: resume claim bytes differ",
+        "exception": "RuntimeError: resume claim bytes differ",
+        "journal_exists": false,
+        "local_segment2_after_exists": false,
+        "local_segment2_before_exists": true,
+        "local_tree_changed": true,
+        "quarantine_marker_exists": true,
+        "rejected": true,
+        "result_exists": false,
+        "system_exit": null
+      },
+      "wrong_root": {
+        "calls": [],
+        "calls_len": 0,
+        "error": "RuntimeError: resume claim bytes differ",
+        "exception": "RuntimeError: resume claim bytes differ",
+        "journal_exists": false,
+        "local_segment2_after_exists": false,
+        "local_segment2_before_exists": true,
+        "local_tree_changed": true,
+        "quarantine_marker_exists": true,
+        "rejected": true,
+        "result_exists": false,
+        "system_exit": null
+      },
+      "wrong_run_id": {
+        "calls": [],
+        "calls_len": 0,
+        "error": "RuntimeError: resume claim bytes differ",
+        "exception": "RuntimeError: resume claim bytes differ",
+        "journal_exists": false,
+        "local_segment2_after_exists": false,
+        "local_segment2_before_exists": true,
+        "local_tree_changed": true,
+        "quarantine_marker_exists": true,
+        "rejected": true,
+        "result_exists": false,
+        "system_exit": null
+      },
+      "wrong_runner": {
+        "calls": [],
+        "calls_len": 0,
+        "error": "RuntimeError: resume claim bytes differ",
+        "exception": "RuntimeError: resume claim bytes differ",
+        "journal_exists": false,
+        "local_segment2_after_exists": false,
+        "local_segment2_before_exists": true,
+        "local_tree_changed": true,
+        "quarantine_marker_exists": true,
+        "rejected": true,
+        "result_exists": false,
+        "system_exit": null
+      },
+      "wrong_schema": {
+        "calls": [],
+        "calls_len": 0,
+        "error": "RuntimeError: resume claim bytes differ",
+        "exception": "RuntimeError: resume claim bytes differ",
+        "journal_exists": false,
+        "local_segment2_after_exists": false,
+        "local_segment2_before_exists": true,
+        "local_tree_changed": true,
+        "quarantine_marker_exists": true,
+        "rejected": true,
+        "result_exists": false,
+        "system_exit": null
+      },
+      "wrong_state": {
+        "calls": [],
+        "calls_len": 0,
+        "error": "RuntimeError: resume claim bytes differ",
+        "exception": "RuntimeError: resume claim bytes differ",
+        "journal_exists": false,
+        "local_segment2_after_exists": false,
+        "local_segment2_before_exists": true,
+        "local_tree_changed": true,
+        "quarantine_marker_exists": true,
+        "rejected": true,
+        "result_exists": false,
+        "system_exit": null
+      },
+      "wrong_usha": {
+        "calls": [],
+        "calls_len": 0,
+        "error": "RuntimeError: resume claim bytes differ",
+        "exception": "RuntimeError: resume claim bytes differ",
+        "journal_exists": false,
+        "local_segment2_after_exists": false,
+        "local_segment2_before_exists": true,
+        "local_tree_changed": true,
+        "quarantine_marker_exists": true,
+        "rejected": true,
+        "result_exists": false,
+        "system_exit": null
+      }
+    },
+    "happy_k1_attach_and_terminal": {
+      "attempt_count": 10,
+      "calls": [
+        [
+          5,
+          4,
+          126075728500608
+        ],
+        [
+          6,
+          5,
+          126075728500608
+        ],
+        [
+          7,
+          6,
+          126075728500608
+        ],
+        [
+          8,
+          7,
+          126075728500608
+        ],
+        [
+          9,
+          8,
+          126075728500608
+        ],
+        [
+          10,
+          9,
+          126075728500608
+        ]
+      ],
+      "completed": 10,
+      "error": null,
+      "exception": null,
+      "fallback_exists": false,
+      "final_verified_steps": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "host_fallback_exists": false,
+      "journal": {
+        "chain_head_matches": true,
+        "last_count": 4,
+        "last_published_segment": 1
+      },
+      "journal_files": [
+        "result.json.RESUME_0001.json"
+      ],
+      "old_prefix_unchanged": true,
+      "post_resume_segment_payload_local_bytes": 16797,
+      "post_resume_segment_payload_mirror_bytes": 16797,
+      "publication_summary": 3,
+      "publication_uncertain": null,
+      "publisher_count": 10,
+      "publisher_initial_head": "6b00ba6bc6d48239f847ab70ebb31e10eae83f1c",
+      "publisher_initialized": true,
+      "publisher_seq": 3,
+      "quarantine_dirs": [
+        "result.json.RESUME_QUARANTINE/resume_0001"
+      ],
+      "quarantined_files_ok": true,
+      "receipt_count": 3,
+      "remote_commit_count": 7,
+      "remote_tip": "205edf371c2f769ffb0e70f8ba89bc2a72f11006",
+      "result_exists": true,
+      "resume_index": 1,
+      "resume_journal_path": "/root/d_v13_audit/work/resume/v13-happy1-d1iabemx/result.json.RESUME_0001.json",
+      "resume_moved": [
+        {
+          "destination": "/root/d_v13_audit/work/resume/v13-happy1-d1iabemx/result.json.RESUME_QUARANTINE/resume_0001/archive/segment_00002",
+          "source": "/root/d_v13_audit/work/resume/v13-happy1-d1iabemx/archive/segment_00002"
+        },
+        {
+          "destination": "/root/d_v13_audit/work/resume/v13-happy1-d1iabemx/result.json.RESUME_QUARANTINE/resume_0001/cold_archive/segment_00002",
+          "source": "/root/d_v13_audit/work/resume/v13-happy1-d1iabemx/cold_archive/segment_00002"
+        }
+      ],
+      "resumed_from_count": 4,
+      "resumed_from_segment": 1,
+      "returned": true,
+      "scratch_dirs": [
+        "result.json.PUBLISH_SCRATCH_RESUME_0001"
+      ],
+      "state": "PASS_FIXTURE_REPLAY_ONLY_NOT_ADMITTED",
+      "storage_before_receipt": {
+        "accounting_uncertain": false,
+        "allocated_bytes": 827392,
+        "bounded_git_scratch": null,
+        "effective_allocated_bytes": 827392,
+        "effective_logical_bytes": 128210,
+        "logical_bytes": 128210,
+        "receipt_reserve_bytes": 1048576,
+        "reserved_allocated_bytes": 0,
+        "reserved_logical_bytes": 0,
+        "retained_allocated_bytes": 0,
+        "retained_inodes": 0,
+        "retained_logical_bytes": 0,
+        "tracked_paths": 251,
+        "uncertain_operations": 0,
+        "unique_inodes": 199
+      },
+      "system_exit": null,
+      "terminal": true
+    },
+    "happy_k2_two_receipt_prefix": {
+      "attempt_count": 10,
+      "calls": [
+        9,
+        10
+      ],
+      "completed": 10,
+      "error": null,
+      "exception": null,
+      "fallback_exists": false,
+      "host_fallback_exists": false,
+      "journal_files": [
+        "result.json.RESUME_0001.json"
+      ],
+      "publication_summary": 3,
+      "publication_uncertain": null,
+      "publisher_seq": 3,
+      "quarantine_dirs": [
+        "result.json.RESUME_QUARANTINE/resume_0001"
+      ],
+      "quarantined_seg": [
+        "result.json.RESUME_QUARANTINE/resume_0001/archive",
+        "result.json.RESUME_QUARANTINE/resume_0001/archive/segment_00003",
+        "result.json.RESUME_QUARANTINE/resume_0001/archive/segment_00003/.event_00005.json.gz.partial",
+        "result.json.RESUME_QUARANTINE/resume_0001/archive/segment_00003/attempt_00005.json",
+        "result.json.RESUME_QUARANTINE/resume_0001/archive/segment_00003/partial_tail.bin",
+        "result.json.RESUME_QUARANTINE/resume_0001/cold_archive",
+        "result.json.RESUME_QUARANTINE/resume_0001/cold_archive/segment_00003",
+        "result.json.RESUME_QUARANTINE/resume_0001/cold_archive/segment_00003/.event_00005.json.gz.partial",
+        "result.json.RESUME_QUARANTINE/resume_0001/cold_archive/segment_00003/partial_tail.bin"
+      ],
+      "receipt_count": 3,
+      "remote_commit_count": 7,
+      "remote_tip": "c002135f88645d08777f446520e633833c35defc",
+      "result_exists": true,
+      "resume_index": 1,
+      "resume_journal_path": "/root/d_v13_audit/work/resume/v13-happy2-ozni7ggp/result.json.RESUME_0001.json",
+      "resume_moved": [
+        {
+          "destination": "/root/d_v13_audit/work/resume/v13-happy2-ozni7ggp/result.json.RESUME_QUARANTINE/resume_0001/archive/segment_00003",
+          "source": "/root/d_v13_audit/work/resume/v13-happy2-ozni7ggp/archive/segment_00003"
+        },
+        {
+          "destination": "/root/d_v13_audit/work/resume/v13-happy2-ozni7ggp/result.json.RESUME_QUARANTINE/resume_0001/cold_archive/segment_00003",
+          "source": "/root/d_v13_audit/work/resume/v13-happy2-ozni7ggp/cold_archive/segment_00003"
+        }
+      ],
+      "resumed_from_count": 8,
+      "resumed_from_segment": 2,
+      "returned": true,
+      "scratch_dirs": [
+        "result.json.PUBLISH_SCRATCH_RESUME_0001"
+      ],
+      "state": "PASS_FIXTURE_REPLAY_ONLY_NOT_ADMITTED",
+      "system_exit": null,
+      "terminal": true
+    },
+    "receipt_attacks": {
+      "chain_hash_mismatch_with_quarantine_side_effect": {
+        "attempt_count": null,
+        "calls": [],
+        "completed": null,
+        "error": "REFUSED: resume refused: resume receipt chain invalid: {\"chain_head\": \"8ad4d7f41d143a2f75918c8df7276c62458a78ec5c5695207c326884b1f80b4e\", \"chain_valid\": false, \"complete\": false, \"disk_file_count\": 2, \"error_count\": 2, \"errors_first\": [\"segment 1: manifest sha\", \"segment 2: previous receipt hash link\"], \"expected_count\": 2, \"last_count\": null, \"last_head\": null, \"last_manifest_sha256\": null, \"last_published_commit\": null, \"last_segment\": null, \"last_staged\": null, \"missing_count\": 0, \"missing_first\": [], \"present_count\": 2, \"schema\": \"UH2_RECEIPT_CHAIN_VERIFY_V1\", \"unexpected_files\": []}",
+        "exception": null,
+        "fallback_exists": false,
+        "host_fallback_exists": false,
+        "journal_files": [],
+        "publication_summary": null,
+        "publication_uncertain": null,
+        "quarantine_dirs": [
+          "result.json.RESUME_QUARANTINE/resume_0001"
+        ],
+        "receipt_count": 2,
+        "rejected": true,
+        "remote_commit_count": 5,
+        "remote_tip": "ce18788424fd1e2812a9c0c9034ad22255a9832c",
+        "result_exists": false,
+        "resume_index": null,
+        "resume_journal_path": null,
+        "resume_moved": null,
+        "resumed_from_count": null,
+        "resumed_from_segment": null,
+        "returned": false,
+        "scratch_dirs": [],
+        "state": null,
+        "system_exit": "REFUSED: resume refused: resume receipt chain invalid: {\"chain_head\": \"8ad4d7f41d143a2f75918c8df7276c62458a78ec5c5695207c326884b1f80b4e\", \"chain_valid\": false, \"complete\": false, \"disk_file_count\": 2, \"error_count\": 2, \"errors_first\": [\"segment 1: manifest sha\", \"segment 2: previous receipt hash link\"], \"expected_count\": 2, \"last_count\": null, \"last_head\": null, \"last_manifest_sha256\": null, \"last_published_commit\": null, \"last_segment\": null, \"last_staged\": null, \"missing_count\": 0, \"missing_first\": [], \"present_count\": 2, \"schema\": \"UH2_RECEIPT_CHAIN_VERIFY_V1\", \"unexpected_files\": []}",
+        "terminal": null
+      },
+      "extra_segment_shape_receipt": {
+        "attempt_count": null,
+        "calls": [],
+        "completed": null,
+        "error": "REFUSED: resume refused: resume last receipt count None != 8",
+        "exception": null,
+        "fallback_exists": false,
+        "host_fallback_exists": false,
+        "journal_files": [],
+        "publication_summary": null,
+        "publication_uncertain": null,
+        "quarantine_dirs": [],
+        "quarantine_marker_moved": null,
+        "receipt_count": 2,
+        "rejected": true,
+        "remote_commit_count": 3,
+        "remote_tip": "162348fc1fac8ce9d805917e655d76a0eddb929c",
+        "result_exists": false,
+        "resume_index": null,
+        "resume_journal_path": null,
+        "resume_moved": null,
+        "resumed_from_count": null,
+        "resumed_from_segment": null,
+        "returned": false,
+        "scratch_dirs": [],
+        "state": null,
+        "system_exit": "REFUSED: resume refused: resume last receipt count None != 8",
+        "terminal": null
+      },
+      "gap_missing_first_of_two": {
+        "attempt_count": null,
+        "calls": [],
+        "completed": null,
+        "error": "REFUSED: resume refused: resume receipt segments not contiguous",
+        "exception": null,
+        "fallback_exists": false,
+        "host_fallback_exists": false,
+        "journal_files": [],
+        "publication_summary": null,
+        "publication_uncertain": null,
+        "quarantine_dirs": [],
+        "receipt_count": 1,
+        "rejected": true,
+        "remote_commit_count": 5,
+        "remote_tip": "ce18788424fd1e2812a9c0c9034ad22255a9832c",
+        "result_exists": false,
+        "resume_index": null,
+        "resume_journal_path": null,
+        "resume_moved": null,
+        "resumed_from_count": null,
+        "resumed_from_segment": null,
+        "returned": false,
+        "scratch_dirs": [],
+        "state": null,
+        "system_exit": "REFUSED: resume refused: resume receipt segments not contiguous",
+        "terminal": null
+      },
+      "missing_receipt": {
+        "attempt_count": null,
+        "calls": [],
+        "completed": null,
+        "error": "REFUSED: resume refused: no published segment receipts to resume",
+        "exception": null,
+        "fallback_exists": false,
+        "host_fallback_exists": false,
+        "journal_files": [],
+        "publication_summary": null,
+        "publication_uncertain": null,
+        "quarantine_dirs": [],
+        "quarantine_marker_moved": null,
+        "receipt_count": 0,
+        "rejected": true,
+        "remote_commit_count": 3,
+        "remote_tip": "162348fc1fac8ce9d805917e655d76a0eddb929c",
+        "result_exists": false,
+        "resume_index": null,
+        "resume_journal_path": null,
+        "resume_moved": null,
+        "resumed_from_count": null,
+        "resumed_from_segment": null,
+        "returned": false,
+        "scratch_dirs": [],
+        "state": null,
+        "system_exit": "REFUSED: resume refused: no published segment receipts to resume",
+        "terminal": null
+      },
+      "noncanonical_last_receipt": {
+        "attempt_count": null,
+        "calls": [],
+        "completed": null,
+        "error": "REFUSED: resume refused: resume last receipt noncanonical",
+        "exception": null,
+        "fallback_exists": false,
+        "host_fallback_exists": false,
+        "journal_files": [],
+        "publication_summary": null,
+        "publication_uncertain": null,
+        "quarantine_dirs": [],
+        "quarantine_marker_moved": null,
+        "receipt_count": 1,
+        "rejected": true,
+        "remote_commit_count": 3,
+        "remote_tip": "162348fc1fac8ce9d805917e655d76a0eddb929c",
+        "result_exists": false,
+        "resume_index": null,
+        "resume_journal_path": null,
+        "resume_moved": null,
+        "resumed_from_count": null,
+        "resumed_from_segment": null,
+        "returned": false,
+        "scratch_dirs": [],
+        "state": null,
+        "system_exit": "REFUSED: resume refused: resume last receipt noncanonical",
+        "terminal": null
+      },
+      "unexpected_receipt_file": {
+        "attempt_count": null,
+        "calls": [],
+        "completed": null,
+        "error": "REFUSED: resume refused: unexpected receipt file in resume: extra.txt",
+        "exception": null,
+        "fallback_exists": false,
+        "host_fallback_exists": false,
+        "journal_files": [],
+        "publication_summary": null,
+        "publication_uncertain": null,
+        "quarantine_dirs": [],
+        "quarantine_marker_moved": null,
+        "receipt_count": 1,
+        "rejected": true,
+        "remote_commit_count": 3,
+        "remote_tip": "162348fc1fac8ce9d805917e655d76a0eddb929c",
+        "result_exists": false,
+        "resume_index": null,
+        "resume_journal_path": null,
+        "resume_moved": null,
+        "resumed_from_count": null,
+        "resumed_from_segment": null,
+        "returned": false,
+        "scratch_dirs": [],
+        "state": null,
+        "system_exit": "REFUSED: resume refused: unexpected receipt file in resume: extra.txt",
+        "terminal": null
+      },
+      "wrong_last_count": {
+        "attempt_count": null,
+        "calls": [],
+        "completed": null,
+        "error": "REFUSED: resume refused: resume last receipt count 3 != 4",
+        "exception": null,
+        "fallback_exists": false,
+        "host_fallback_exists": false,
+        "journal_files": [],
+        "publication_summary": null,
+        "publication_uncertain": null,
+        "quarantine_dirs": [],
+        "quarantine_marker_moved": null,
+        "receipt_count": 1,
+        "rejected": true,
+        "remote_commit_count": 3,
+        "remote_tip": "162348fc1fac8ce9d805917e655d76a0eddb929c",
+        "result_exists": false,
+        "resume_index": null,
+        "resume_journal_path": null,
+        "resume_moved": null,
+        "resumed_from_count": null,
+        "resumed_from_segment": null,
+        "returned": false,
+        "scratch_dirs": [],
+        "state": null,
+        "system_exit": "REFUSED: resume refused: resume last receipt count 3 != 4",
+        "terminal": null
+      }
+    },
+    "repeated_resume_index_and_partial_quarantine": {
+      "first": {
+        "calls": [
+          5
+        ],
+        "local_segment2_attempt_exists": true,
+        "quarantine_dirs": [
+          "result.json.RESUME_QUARANTINE/resume_0001",
+          "result.json.RESUME_QUARANTINE/resume_0002"
+        ],
+        "result_exists": false,
+        "system_exit": "143"
+      },
+      "second": {
+        "accepted": true,
+        "attempt_count": 10,
+        "calls": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "completed": 10,
+        "error": null,
+        "exception": null,
+        "fallback_exists": false,
+        "host_fallback_exists": false,
+        "journal_files": [
+          "result.json.RESUME_0001.json",
+          "result.json.RESUME_0002.json"
+        ],
+        "publication_summary": 3,
+        "publication_uncertain": null,
+        "quarantine_dirs": [
+          "result.json.RESUME_QUARANTINE/resume_0001",
+          "result.json.RESUME_QUARANTINE/resume_0002"
+        ],
+        "quarantine_dirs_after": [
+          "result.json.RESUME_QUARANTINE/resume_0001",
+          "result.json.RESUME_QUARANTINE/resume_0002"
+        ],
+        "receipt_count": 3,
+        "remote_commit_count": 7,
+        "remote_tip": "c364058bb5ee7ec9a6db5c43f874a48b76665034",
+        "result_exists": true,
+        "resume_index": 2,
+        "resume_journal_path": "/root/d_v13_audit/work/resume/v13-resume_twice-5aqq560c/result.json.RESUME_0002.json",
+        "resume_moved": [
+          {
+            "destination": "/root/d_v13_audit/work/resume/v13-resume_twice-5aqq560c/result.json.RESUME_QUARANTINE/resume_0002/archive/segment_00002",
+            "source": "/root/d_v13_audit/work/resume/v13-resume_twice-5aqq560c/archive/segment_00002"
+          }
+        ],
+        "resumed_from_count": 4,
+        "resumed_from_segment": 1,
+        "returned": true,
+        "scratch_dirs": [
+          "result.json.PUBLISH_SCRATCH_RESUME_0001",
+          "result.json.PUBLISH_SCRATCH_RESUME_0002"
+        ],
+        "state": "PASS_FIXTURE_REPLAY_ONLY_NOT_ADMITTED",
+        "system_exit": null,
+        "terminal": true
+      }
+    },
+    "resume_existing_result_refused": {
+      "calls": [],
+      "local_segment2_still": true,
+      "quarantine_exists": false,
+      "rejected": true,
+      "result_bytes": "{\"state\":\"EXISTING\"}\n",
+      "system_exit": "REFUSED: resume requires absent result/audit attachments"
+    },
+    "terminal_536_synthetic_chain": {
+      "chain_valid": true,
+      "complete": true,
+      "exact_536_synthetic_all_present": true,
+      "expected_segments_runner": 536,
+      "missing_count": 0,
+      "missing_mid": {
+        "complete": false,
+        "missing_first": [
+          268
+        ],
+        "present_count": 535,
+        "terminal_complete": false
+      },
+      "present_count": 536,
+      "remote_matches_expected": true,
+      "tampered_receipt": {
+        "chain_valid": false,
+        "complete": false,
+        "error_count": 137
+      },
+      "terminal_complete": true,
+      "wrong_count": {
+        "complete": false,
+        "missing_count": 1,
+        "present_count": 534
+      }
+    }
+  },
+  "reviewed_commit": "c5e848c49eb75cfcefce721f44eefacbaf0bca9f",
+  "reviewed_hashes": {
+    "uh2_i08_segment_publication.py": "4f16953e523a6d1b188b3a7b19752642a4655b3801cee0adad52fd8dd49a83b8",
+    "uh2_origin200_long_runner.py": "1b9f8bd38cf31c7dcf2b81935fd5fe67a52a2406097519ec9f20b4573ad46479",
+    "verify_uh2_origin200_long_runner.py": "65374cea9a0475c2acfda08804d370b5b431cf32c93f59a94b9e0847b45b86f9"
+  },
+  "schema": "D_UH2_V13_RESUME_INDEPENDENT_TESTS_1"
+}

@@ -1,0 +1,326 @@
+{
+  "guard_u1r_calls": 104193,
+  "native_calls": 0,
+  "production_ref_created": false,
+  "real_global_claim_created": false,
+  "real_remote_contact": false,
+  "results": {
+    "bounded_scratch_and_filter": {
+      "filter_fallback_refused": {
+        "error": "Git server does not support blob filter; refusing degraded full-history fetch",
+        "p_failed": true,
+        "p_seq": 0,
+        "receipts_dir_exists": false,
+        "remote_ref_unchanged": true,
+        "scratch_retained": true
+      },
+      "mounts_left_1": [],
+      "mounts_left_2": [],
+      "mounts_left_3": [],
+      "prewrite_reserve_on_4m": {
+        "error": "git scratch reservation exceeds bounded scratch filesystem free space",
+        "initialize_dir_exists": false,
+        "main_allocated": 0,
+        "main_logical": 0,
+        "publisher_failed": true,
+        "ref_created": false,
+        "reserve_bytes": 110362624,
+        "scratch_total": 4194304
+      },
+      "production_initialize_24m_tmpfs": {
+        "bounds_ok": true,
+        "error": null,
+        "init_sha": "ac178edcf29c199b42a2c5a5bf8a2a9fe8886468",
+        "initialized": true,
+        "main_allocated": 0,
+        "main_logical": 0,
+        "remote_ls_remote": "ac178edcf29c199b42a2c5a5bf8a2a9fe8886468\trefs/heads/run/uh2-origin200-dv12init",
+        "scratch_total": 25165824,
+        "scratch_used": 274432,
+        "state_phase": "UNARMED"
+      },
+      "production_unbounded_rejected": "production requires bounded git scratch filesystem",
+      "tmpfs_4m_hard_bound_and_main_receipt": {
+        "enospc_errno": 28,
+        "enospc_is_enospc": true,
+        "main_allocated": 0,
+        "main_logical": 0,
+        "mounted_total": 4194304,
+        "receipt_errors": [],
+        "receipt_state": "FAILED",
+        "receipt_written": true,
+        "scratch_used": 4194304
+      }
+    },
+    "capacity_arithmetic": {
+      "budget": 68488,
+      "caps": {
+        "attempt": 4096,
+        "boundary": 16384,
+        "event": 65536,
+        "verified": 4096
+      },
+      "dual": 12343181312,
+      "dual_exceeds_bound_by": 2796617728,
+      "git_scratch_fs_bytes": 536870912,
+      "init_reserve": 16777216,
+      "matches_preflight_constants": true,
+      "per_segment_git_reserve": 110362624,
+      "receipt_reserve": 1048576,
+      "segment_size": 128,
+      "single": 6171590656,
+      "storage_bound": 9546563584
+    },
+    "late_old_object_drift_after_precheck": {
+      "commit_count_unchanged": true,
+      "error": "unexpected path before staging: data/segment_00001/objects/2b8e74cd254a3903d6497903d6953b93d0e89b285b1a5f7bb713eea6d8f1d6b4",
+      "expected_old_sha256": "2b8e74cd254a3903d6497903d6953b93d0e89b285b1a5f7bb713eea6d8f1d6b4",
+      "injected": true,
+      "injected_path": "data/segment_00001/objects/2b8e74cd254a3903d6497903d6953b93d0e89b285b1a5f7bb713eea6d8f1d6b4",
+      "local_head": "7a95fc3f6bfc8f6bb6febb022025ea0d9a25e29b",
+      "local_head_unchanged": true,
+      "p_expected_unchanged": true,
+      "p_failed": true,
+      "p_seq": 1,
+      "receipt2_exists": false,
+      "rejected_before_push": true,
+      "remote_commit_count_after": 3,
+      "remote_commit_count_before": 3,
+      "remote_has_injected_change": false,
+      "remote_old_blob_sha256": "2b8e74cd254a3903d6497903d6953b93d0e89b285b1a5f7bb713eea6d8f1d6b4",
+      "remote_old_blob_unchanged": true,
+      "remote_state_phase": "PUBLISHED",
+      "remote_tip_after": "7a95fc3f6bfc8f6bb6febb022025ea0d9a25e29b",
+      "remote_tip_before": "7a95fc3f6bfc8f6bb6febb022025ea0d9a25e29b",
+      "remote_tip_unchanged": true,
+      "scratch_retained": true
+    },
+    "normal_3_segment": {
+      "chain_complete": true,
+      "chain_links": [
+        true,
+        true,
+        true
+      ],
+      "chain_valid": true,
+      "commit_count_remote": 7,
+      "count": 3,
+      "locked_cas_called": false,
+      "observed_phases": [
+        [
+          "STAGED",
+          1
+        ],
+        [
+          "PUBLISHED",
+          1
+        ],
+        [
+          "STAGED",
+          2
+        ],
+        [
+          "PUBLISHED",
+          2
+        ],
+        [
+          "STAGED",
+          3
+        ],
+        [
+          "PUBLISHED",
+          3
+        ]
+      ],
+      "observed_shape_errors": [],
+      "old_blobs_immutable": 17,
+      "present_count": 3,
+      "published_segments": 3,
+      "receipt_chain_head_matches": true,
+      "receipts": 3,
+      "remote_state_count": 3,
+      "remote_state_phase": "PUBLISHED",
+      "remote_state_seq": 3,
+      "terminal_complete": true
+    },
+    "old_object_drift_at_commit": {
+      "error": "writer dirty after commit:  M data/segment_00001/objects/2b8e74cd254a3903d6497903d6953b93d0e89b285b1a5f7bb713eea6d8f1d6b4",
+      "injected": true,
+      "local_head": "77c638830d08de5968c197eaa763fe138db8c356",
+      "local_head_advanced_but_not_pushed": true,
+      "p_failed": true,
+      "p_seq": 1,
+      "receipt2_exists": false,
+      "rejected_before_push": true,
+      "remote_commit_count_unchanged": true,
+      "remote_old_blob_unchanged": true,
+      "remote_state_phase": "PUBLISHED",
+      "remote_tip_after": "2f7c297510bdc133497e00c659b0e805fae5eb1b",
+      "remote_tip_before": "2f7c297510bdc133497e00c659b0e805fae5eb1b",
+      "remote_tip_unchanged": true,
+      "scratch_retained": true
+    },
+    "old_object_drift_before_add": {
+      "error": "unexpected path after staging: data/segment_00001/objects/2b8e74cd254a3903d6497903d6953b93d0e89b285b1a5f7bb713eea6d8f1d6b4",
+      "injected": true,
+      "local_head": "18316921c8e6350be1e640e590547546e740182f",
+      "local_head_unchanged": true,
+      "p_failed": true,
+      "p_seq": 1,
+      "receipt2_exists": false,
+      "rejected_before_push": true,
+      "remote_commit_count_unchanged": true,
+      "remote_old_blob_unchanged": true,
+      "remote_tip_after": "18316921c8e6350be1e640e590547546e740182f",
+      "remote_tip_before": "18316921c8e6350be1e640e590547546e740182f",
+      "remote_tip_unchanged": true,
+      "scratch_retained": true
+    },
+    "tampered_new_path_before_add": {
+      "error": "committed extra bytes mismatch: data/segment_00002/manifest.json",
+      "injected": true,
+      "local_head": "de63caca898ead82eab2a3bd90ead3ea72c27d0d",
+      "local_head_advanced_but_not_pushed": true,
+      "p_failed": true,
+      "p_seq": 1,
+      "receipt2_exists": false,
+      "rejected_before_push": true,
+      "remote_commit_count_unchanged": true,
+      "remote_has_bad_manifest": false,
+      "remote_state_phase": "PUBLISHED",
+      "remote_tip_after": "ebd9dce588e81ba485ab98cdf925e6fd7e2ad8a7",
+      "remote_tip_before": "ebd9dce588e81ba485ab98cdf925e6fd7e2ad8a7",
+      "remote_tip_unchanged": true,
+      "scratch_retained": true,
+      "tamper": {
+        "orig_sha256": "925db031d1460330d70856cd16f73f94822240c187f54133bd30738d8e7a0507",
+        "path": "data/segment_00002/manifest.json",
+        "tampered_sha256": "fb63e4a9a10234a0fdb3d279cddc293020377432d83cf792fe8ed14402f565c7"
+      }
+    },
+    "tampered_state_before_add": {
+      "error": "committed STATE bytes mismatch",
+      "injected": true,
+      "local_head": "2c5c51f66f7b4f3f6f8f8afaa6c34226655002a8",
+      "local_head_advanced_but_not_pushed": true,
+      "p_failed": true,
+      "p_seq": 1,
+      "receipt2_exists": false,
+      "rejected_before_push": true,
+      "remote_commit_count_unchanged": true,
+      "remote_state_phase": "PUBLISHED",
+      "remote_tip_after": "ecd226ca460398e4df6ba7bfa3158924d5716d78",
+      "remote_tip_before": "ecd226ca460398e4df6ba7bfa3158924d5716d78",
+      "remote_tip_unchanged": true,
+      "scratch_retained": true
+    },
+    "terminal_receipt_chain": {
+      "byte_flip": {
+        "chain_valid": false,
+        "complete": false,
+        "error_count": 2,
+        "terminal_complete": false
+      },
+      "delete_first": {
+        "chain_valid": false,
+        "complete": false,
+        "missing_first": [
+          1
+        ],
+        "present_count": 1,
+        "remote_matches_expected": true,
+        "terminal_complete": false
+      },
+      "expected_count_mismatch": {
+        "complete": false,
+        "missing_first": [
+          3
+        ],
+        "present_count": 2,
+        "terminal_complete": false
+      },
+      "extra_nonsegment": {
+        "complete": false,
+        "terminal_complete": false,
+        "unexpected_files": [
+          "extra.txt"
+        ]
+      },
+      "extra_segment_shaped": {
+        "complete": false,
+        "terminal_complete": false,
+        "unexpected_files": []
+      },
+      "healthy_restored": {
+        "chain_valid": true,
+        "complete": true,
+        "terminal_complete": true
+      },
+      "remote_ref_missing": {
+        "complete": true,
+        "remote_error": "remote ref status",
+        "remote_tip": null,
+        "terminal_complete": false
+      },
+      "remote_tip_moved_back": {
+        "expected_tip": "bb10e0081c164b39fedef241e872d60aaceaf382",
+        "remote_matches_expected": false,
+        "remote_tip": "b11b8156ab4bc593537589b469a8f35113ac576a",
+        "terminal_complete": false
+      },
+      "truncated": {
+        "chain_valid": false,
+        "complete": false,
+        "error_count": 2,
+        "terminal_complete": false
+      }
+    },
+    "untracked_after_precheck": {
+      "commit_count_unchanged": true,
+      "error": "unexpected path before staging: data/segment_00002/late_probe.bin",
+      "injected": true,
+      "local_head": "ae5b3a7691c2c6d0beeae98ccdcc969ca0dd190a",
+      "local_head_unchanged": true,
+      "p_expected_unchanged": true,
+      "p_failed": true,
+      "p_seq": 1,
+      "receipt2_exists": false,
+      "rejected_before_push": true,
+      "remote_commit_count_after": 3,
+      "remote_commit_count_before": 3,
+      "remote_has_probe": false,
+      "remote_tip_after": "ae5b3a7691c2c6d0beeae98ccdcc969ca0dd190a",
+      "remote_tip_before": "ae5b3a7691c2c6d0beeae98ccdcc969ca0dd190a",
+      "remote_tip_unchanged": true,
+      "scratch_retained": true
+    },
+    "untracked_before_staged": {
+      "commit_count_unchanged": true,
+      "error": "writer not clean before transition: ?? data/segment_00002/unexpected_probe.bin",
+      "local_head": "ac6e0e194abdd5b63db1e2383a7a54dc5353b928",
+      "local_head_unchanged": true,
+      "p_expected_unchanged": true,
+      "p_failed": true,
+      "p_seq": 1,
+      "receipt1_unchanged": true,
+      "receipt2_exists": false,
+      "rejected_before_push": true,
+      "remote_commit_count_after": 3,
+      "remote_commit_count_before": 3,
+      "remote_has_probe": false,
+      "remote_state_phase": "PUBLISHED",
+      "remote_tip_after": "ac6e0e194abdd5b63db1e2383a7a54dc5353b928",
+      "remote_tip_before": "ac6e0e194abdd5b63db1e2383a7a54dc5353b928",
+      "remote_tip_unchanged": true,
+      "scratch_retained": true
+    }
+  },
+  "reviewed_commit": "c5e848c49eb75cfcefce721f44eefacbaf0bca9f",
+  "reviewed_hashes": {
+    "uh2_i08_segment_publication.py": "4f16953e523a6d1b188b3a7b19752642a4655b3801cee0adad52fd8dd49a83b8",
+    "uh2_origin200_long_runner.py": "1b9f8bd38cf31c7dcf2b81935fd5fe67a52a2406097519ec9f20b4573ad46479",
+    "verify_uh2_i08_segment_integration_v11.py": "f3f4abde5a371436eb5c6e6db8f6bd56e8ee8c706cf1169262c5585db1e0bc82",
+    "verify_uh2_origin200_long_runner.py": "65374cea9a0475c2acfda08804d370b5b431cf32c93f59a94b9e0847b45b86f9"
+  },
+  "schema": "D_UH2_V12_INDEPENDENT_TESTS_1"
+}

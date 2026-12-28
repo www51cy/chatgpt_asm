@@ -8,7 +8,7 @@ from contextlib import redirect_stdout
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
 RUNNER=HERE/'uh2_origin200_long_runner.py'
-EXPECTED_RUNNER_SHA256='1b9f8bd38cf31c7dcf2b81935fd5fe67a52a2406097519ec9f20b4573ad46479'
+EXPECTED_RUNNER_SHA256='2129c12fadd36c9433aa17f7504c24f34a189ab1901b07846182c53ab2d59b25'
 GUARD_SOURCE=r'''import os,sys
 PHASE={"input_one","age_one","gate_one","widened","_input_one","_decoded_expression","_formation_permit"}
 def rec(s):
@@ -649,6 +649,59 @@ with tempfile.TemporaryDirectory(prefix='uh2_v7_host_only_',dir=ROOT) as td:
         rcraw=canon(rclaims)+b'\n'
         for cp in (rglobal,rclaim_l,rclaim_r):
             r.create_claim(cp,rcraw)
+        def tree_inventory(root):
+            root=Path(root);return {str(p.relative_to(root)):sha(p.read_bytes()) for p in sorted(root.rglob('*')) if p.is_file()}
+        def make_neg_copy(tag):
+            nb=t/tag;nb.mkdir()
+            shutil.copytree(rlocal,nb/'archive');shutil.copytree(rcold,nb/'cold_archive')
+            shutil.copytree(rreceipts,nb/'result.json.SEGMENT_RECEIPTS')
+            cl=nb/'claim_local.json';cr=nb/'claim_remote.json';cg=nb/'global_claim.json';res=nb/'result.json'
+            na=types.SimpleNamespace(d_admission_file='not-real',user_authorization_file='not-real',d_admission_commit='not-real',user_authorization_commit='not-real',host_identity='not-real',
+                archive_root=str(nb/'archive'),remote_archive_root=str(nb/'cold_archive'),claim_file=str(cl),remote_claim_file=str(cr),result_file=str(res))
+            npaths={k:str(Path(getattr(na,k)).resolve()) for k in r.PATH_KEYS if k!='global_claim_file'}|{'global_claim_file':str(cg.resolve())}
+            nd=dict(run_id=rrunid,paths=npaths);raw=canon(dict(r.claim_core(nd,{},rdsha,rusha,sha(RUNNER.read_bytes())),timestamp_unix=1234567890))+b'\n'
+            for cp in (cg,cl,cr): r.create_claim(cp,raw)
+            return nb,na,nd,cl,cr,cg,res
+        # P1-B regression: invalid claim must fail before any quarantine move and leave a failure receipt.
+        nb,na,nd,ncl,ncr,ncg,nres=make_neg_copy('resume_claim_neg')
+        with open(ncr,'ab') as fh: fh.write(b'!')
+        before_inv=tree_inventory(nb/'archive');before_cold=tree_inventory(nb/'cold_archive')
+        r.GLOBAL_CLAIM_PATH=ncg
+        def nreceipts(p):return [p,p.with_name(p.name+'.FAILURE_FALLBACK.json'),nb/'host_fallback.json']
+        with patch.multiple(r,validate_authority=lambda *a:(nd,{},rdsha,rusha,sha(RUNNER.read_bytes())),receipt_paths=nreceipts):
+            try:
+                r.run_authorized(na,step_fn=lambda w:(_ for _ in ()).throw(AssertionError('native should not run')),publisher_factory=lambda *a:(_ for _ in ()).throw(AssertionError('publisher should not run')),production=False,resume=True)
+                raise AssertionError('invalid resume claim accepted')
+            except SystemExit as ex:assert ex.code==2
+        nres_obj=json.loads(nres.read_bytes())
+        assert nres_obj['state']=='FAILED' and 'resume claim' in nres_obj['error']
+        assert not (nb/'result.json.RESUME_QUARANTINE').exists() and not list(nb.glob('result.json.RESUME_*.json'))
+        assert tree_inventory(nb/'archive')==before_inv and tree_inventory(nb/'cold_archive')==before_cold
+        ok('resume_invalid_claim_no_quarantine_failure_receipt',error=nres_obj['error'][:120],archive_unchanged=True)
+        r.GLOBAL_CLAIM_PATH=rglobal
+        # P1-A regression: forged receipt history must be rejected by remote history check before quarantine.
+        fb,fba,fbd,fcl,fcr,fcg,fres=make_neg_copy('resume_forged_receipt')
+        rp=fb/'result.json.SEGMENT_RECEIPTS'/'segment_00001.json';robj=json.loads(rp.read_bytes())
+        robj['previous_published_commit']='f'*40;rp.write_bytes(canon(robj)+b'\n')
+        fbefore=tree_inventory(fb/'archive');fcold=tree_inventory(fb/'cold_archive')
+        callsf=[]
+        def replayf(w):callsf.append(w.base.tick);raise AssertionError('native should not run')
+        def factoryf(local,cold,storage):
+            return pub.Publisher(rurl,rbranch,robj['published'],fb/'resume_scratch',storage,rootr,rsize,rrunid,
+                                 receipt_dir=fb/'result.json.SEGMENT_RECEIPTS',resume_mode=True)
+        def freceipts(p):return [p,p.with_name(p.name+'.FAILURE_FALLBACK.json'),fb/'host_fallback.json']
+        r.GLOBAL_CLAIM_PATH=fcg
+        with patch.multiple(r,validate_authority=lambda *a:(fbd,{},rdsha,rusha,sha(RUNNER.read_bytes())),receipt_paths=freceipts):
+            try:
+                r.run_authorized(fba,step_fn=replayf,publisher_factory=factoryf,production=False,resume=True)
+                raise AssertionError('forged receipt history accepted')
+            except SystemExit as ex:assert ex.code==2
+        fobj=json.loads(fres.read_bytes())
+        assert fobj['state']=='FAILED' and not callsf
+        assert not (fb/'result.json.RESUME_QUARANTINE').exists() and not list(fb.glob('result.json.RESUME_*.json'))
+        assert tree_inventory(fb/'archive')==fbefore and tree_inventory(fb/'cold_archive')==fcold
+        ok('resume_forged_receipt_history_rejected_no_quarantine',error=fobj['error'][:120],archive_unchanged=True)
+        r.GLOBAL_CLAIM_PATH=rglobal
         # Need authority validator stub using patched BUDGET/ROOT etc.
         calls2=[];rpubs=[]
         def replay2(w):
@@ -761,10 +814,10 @@ with tempfile.TemporaryDirectory(prefix='uh2_v7_host_only_',dir=ROOT) as td:
     ok('allocated_prediction_prewrite_refusal',logical_candidate=1,path_absent=True)
     assert not os.path.lexists(real_global)
     trace=log.read_text().splitlines();assert trace and all(x=='ARMED' for x in trace),trace
-    result=dict(schema='uh2-origin200-long-runner-v13-host-preflight/v1',runner_sha256=info['runner_sha256'],static_preflight=info,
+    result=dict(schema='uh2-origin200-long-runner-v14-host-preflight/v1',runner_sha256=info['runner_sha256'],static_preflight=info,
                 tests=results,test_count=len(results),guard_armed=len(trace),guard_forbidden=0,guard_log=trace,guard_sha256=sha(GUARD_SOURCE.encode()),
                 native_calls=0,real_global_claim_created=False,external_admission=False,
                 limits=['synthetic Git identity only','local allocation prediction not universal filesystem proof','no true remote storage/quota/ENOSPC','no cross-host claim','no full run','name-based guard not universal proof','limited single-host cooperative scope candidate; native execute still hard-blocked pending D/user'])
-    (HERE/'uh2_origin200_long_runner_v13_preflight_result.json').write_bytes(canon(result)+b'\n')
+    (HERE/'uh2_origin200_long_runner_v14_preflight_result.json').write_bytes(canon(result)+b'\n')
     print('runner',info['runner_sha256'],'tests',len(results),'guard_armed',len(trace),'native_calls=0')
     sys.settrace(None)

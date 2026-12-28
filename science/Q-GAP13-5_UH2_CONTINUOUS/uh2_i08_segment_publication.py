@@ -1,11 +1,11 @@
 """UH2 close-boundary adapter for the existing I08 publication engine.
 
-v10 production candidate: explicit test (test/uh2-i08-*) and production
+v14 production candidate: explicit test (test/uh2-i08-*) and production
 (run/uh2-origin200-<run_id>) modes; production initializes one UNARMED ref,
-verifies STAGED and PUBLISHED cold trees byte-for-byte, reserves Git scratch
-before writes and persists bounded per-segment receipt hash chains. No
-authority/credential issuance, native entry or physical checkpoint generation;
-destination-host quota is still not certified.
+verifies STAGED and PUBLISHED cold trees byte-for-byte, enforces pre-push CAS
+whitelists, reserves bounded Git scratch, persists bounded per-segment
+receipt hash chains, and supports resume attachment with full receipt commit/
+manifest history verification before unpublised segments are quarantined.
 """
 import ast, gzip, hashlib, json, os, re, shutil, subprocess, sys
 from pathlib import Path, PurePosixPath
@@ -169,6 +169,46 @@ class Publisher:
     def verify_receipt_chain(self,local=None,expected_segments=None):
         expected=self.seq if expected_segments is None else int(expected_segments)
         return verify_receipt_files(self.receipt_dir,local,expected,self.size,self.initial_head,self.receipt_chain_head)
+    def verify_resume_history(self,local,expected_published,seq):
+        # Independent history clone: verify all receipt commits, parent chain,
+        # root initial commit, and published manifests in the final tree.
+        need(self.allow_production or isinstance(self.expected,str),'history mode')
+        need(self.receipt_dir is not None,'receipt dir required for history check')
+        d=self.work/'resume_history';d.mkdir()
+        self.git('init','-q',cwd=d)
+        self.git('remote','add','origin',self.url,cwd=d)
+        self.git('sparse-checkout','init','--no-cone',cwd=d)
+        self.git('sparse-checkout','set','--no-cone','/'+STATE,'/data/segment_*/manifest.json',cwd=d)
+        self.git('fetch','--no-tags','--filter=blob:none','origin',self.ref,cwd=d)
+        self.git('checkout','--detach','FETCH_HEAD',cwd=d)
+        need(self.git('rev-parse','HEAD',cwd=d)==expected_published,'history HEAD mismatch')
+        need(self.status(d)==expected_published,'history remote tip mismatch')
+        receipts=[]
+        for n in range(1,seq+1):
+            p=self.receipt_dir/f'segment_{n:05d}.json'
+            need(p.is_file(),'history receipt missing '+str(n))
+            receipts.append(json.loads(p.read_bytes()))
+        prev_pub=receipts[0].get('previous_published_commit')
+        need(re.fullmatch(r'[0-9a-f]{40}',str(prev_pub)),'initial commit format')
+        root_line=self.git('rev-list','--parents','-n','1',prev_pub,cwd=d).split()
+        need(root_line==[prev_pub],'initial published commit is not root')
+        self.git('merge-base','--is-ancestor',prev_pub,expected_published,cwd=d)
+        for obj in receipts:
+            st=obj.get('staged');pub=obj.get('published');man=obj.get('manifest_sha256')
+            head=obj.get('head');count=obj.get('count');n=obj.get('segment')
+            need(re.fullmatch(r'[0-9a-f]{40}',str(st)) and re.fullmatch(r'[0-9a-f]{40}',str(pub)),'receipt commit format')
+            need(self.git('rev-parse',st+'^',cwd=d)==prev_pub,'staged parent is not previous published')
+            need(self.git('rev-parse',pub+'^',cwd=d)==st,'published parent is not staged')
+            mpath=d/'data'/f'segment_{n:05d}'/'manifest.json'
+            need(mpath.is_file(),'published manifest missing '+str(n))
+            mb=mpath.read_bytes()
+            need(arc.sha(mb)==man,'published manifest sha256 mismatch '+str(n))
+            m=json.loads(mb)
+            need(m.get('anchor')==head and m.get('segment')==n and m.get('end')==count,'published manifest anchor/segment/count mismatch '+str(n))
+            prev_pub=pub
+        need(prev_pub==expected_published,'history final commit mismatch')
+        self.measure()
+        return True
     def attach_resume(self,local,expected_published,seq,count,head,last_checkpoint,initial_head,receipt_chain_head,last_receipt):
         need(not self.failed and not self.initialized,'resume attach state')
         self.failed=True
@@ -182,6 +222,7 @@ class Publisher:
         need(out['last_head']==head and out['last_count']==count,'resume receipt head/count mismatch')
         need(out['last_manifest_sha256']==last_receipt.get('manifest_sha256') and out['last_staged']==last_receipt.get('staged'),'resume receipt last mismatch')
         self.expected=expected_published;self.seq=seq;self.count=count;self.head=head;self.last_checkpoint=last_checkpoint
+        self.verify_resume_history(local,expected_published,seq)
         rb=self.work/f'resume_readback_{seq:05d}';self.fresh(rb,expected_published,f'segment_{seq:05d}')
         need(self.read_state(rb)==dict(schema=SCHEMA,run_id=self.run_id,root=self.root_sha,phase='PUBLISHED',seq=seq,count=count,head=head,manifest_sha256=last_receipt.get('manifest_sha256'),staged_commit=last_receipt.get('staged')),'resume remote state mismatch')
         need(self.remote_tip()==expected_published,'resume remote tip mismatch')

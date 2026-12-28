@@ -1284,3 +1284,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-28 A · UH2 v13 断电续传与受控并发候选
 
 [裁决](../../decisions/A_UH2_V13_RESUME_AND_CONTROLLED_CONCURRENCY.md) · [runner v13](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_origin200_long_runner.py) · [I08适配器](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_i08_segment_publication.py) · [v13预检](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_origin200_long_runner_v13_preflight_result.json) · [v13集成](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_i08_v13_segment_integration_result.json)。继承v12中断与用户续传/并发指令。runner SHA1b9f8bd3…、adapter SHA4f16953e…：新增resume_policy与--resume-after-interruption；从最后磁盘回执认可的PUBLISHED整段K恢复，quarantine未发布段、校验local/cold前缀、恢复boundary world、验证既有claims、新tmpfs scratch、attach_resume核验远端状态/回执/tip、写resume日志；新全局claim_v13.json；生产2线程压缩，原生步顺序。双seed 52项、16 guard、0原生；resume fixture与v11集成10拍通过。仍BLOCKED_NOT_ADMITTED待独立D准入与用户v13新授权；容量边界保留。
+
+
+## 2026-12-28 A · UH2 v14 续传历史与隔离前校验修复
+
+[裁决](../../decisions/A_UH2_V14_RESUME_HISTORY_AND_PREQUARANTINE_VERIFICATION.md) · [D v13否决](../../science/Q-GAP13-5_UH2_CONTINUOUS/D_UH2_ORIGIN200_V13_FINAL_REVIEW.md) · [runner v14](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_origin200_long_runner.py) · [适配器](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_i08_segment_publication.py) · [v14预检](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_origin200_long_runner_v14_preflight_result.json)。D v13 P1-A/P1-B：v14新增独立远端历史clone核验全部receipt commit/parent/root/manifests SHA+anchor，并将claims/receipt/远端校验前置于quarantine；失败无archive/cold改动、无quarantine、写失败回执。双seed 54项一致、16 guard、0原生；正常续传/负控/集成通过。仍BLOCKED_NOT_ADMITTED待独立D v14与用户新授权；旧v12/ v13证据保留；容量边界保留。

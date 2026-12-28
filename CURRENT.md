@@ -22,6 +22,9 @@
 **2026-12-28 A · UH2 v16 正式D admission已归档（SHA32da9596…）；等待用户v16精确一次性授权。** [裁决记录](decisions/A_UH2_V16_D_ADMIT_AND_FINAL_AUTH_PREPARATION.md) · [D admission](science/Q-GAP13-5_UH2_CONTINUOUS/UH2_ORIGIN200_V16_D_ADMISSION.json) · [D报告](science/Q-GAP13-5_UH2_CONTINUOUS/D_UH2_ORIGIN200_V16_FINAL_REVIEW.md)。独立D已写正式admission，绑定reviewed acaf8978、runner 552693b1…、d_audit_commit edf983f4、run_id uh2-origin200-20261228-02、宿主d282、新路径run_20261228_02、global claim_v13.json及六项production字段(含resume_policy)。尚无用户v16绑定授权文件，旧v12/v13授权不可继承；未启动原生、未创建claim/生产ref。待用户确认v16精确文本后执行。
 
 
+**2026-12-28 A · UH2 v18 正式D admission已归档；按用户总授权归档v18绑定授权并准备执行。** [裁决](decisions/A_UH2_V18_FULL_PUBLISHED_COLD_READBACK_RESTORED.md) · [D admission](science/Q-GAP13-5_UH2_CONTINUOUS/UH2_ORIGIN200_V18_D_ADMISSION.json) · [D报告](science/Q-GAP13-5_UH2_CONTINUOUS/D_UH2_ORIGIN200_V18_FINAL_REVIEW.md)。独立D写formal admission SHA c72866a0…，绑定reviewed 650ebd5d/runner e8f3c71d/d_audit a3a3c158/run_id uh2-origin200-20261228-03/宿主d282/新路径run_20261228_03/global claim_v17.json；用户“授权你独立完成所有”覆盖v18最终执行。
+
+
 **2026-12-28 A · UH2 v18：D v17阻断后恢复PUBLISHED全量独立冷读/逐字节校验，保留page-cache批量syncfs优化；待D复审与用户新授权。** [裁决](decisions/A_UH2_V18_FULL_PUBLISHED_COLD_READBACK_RESTORED.md) · [D v17否决](science/Q-GAP13-5_UH2_CONTINUOUS/D_UH2_ORIGIN200_V17_FINAL_REVIEW.md) · [runner v18](science/Q-GAP13-5_UH2_CONTINUOUS/uh2_origin200_long_runner.py) · [v18预检](science/Q-GAP13-5_UH2_CONTINUOUS/uh2_origin200_long_runner_v18_preflight_result.json)。D v17发现STATE-only最终读取+tree id无法检测STAGED/PUBLISHED后远端payload对象被替换，git fsck报hash-path/missing blob；v18恢复fresh(final,pub,seg)全量冷读+_verify_tree逐字节对STAGED/本地一致，其他fast persist/段末syncfs/cold syncfs/resume/CAS/终局链/并发保留。双seed 55项一致、16 guard、0原生；集成10拍通过。仍BLOCKED_NOT_ADMITTED待独立D v18准入与用户v18授权；v17未运行claim_v17.json未创建；旧证据保留；容量边界保留；GAP13/U10/Φ OPEN，9b/10未过。
 
 

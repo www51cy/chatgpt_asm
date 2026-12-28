@@ -1319,3 +1319,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-28 A · UH2 v18 恢复 PUBLISHED 全量冷读
 
 [裁决](../../decisions/A_UH2_V18_FULL_PUBLISHED_COLD_READBACK_RESTORED.md) · [D v17否决](../../science/Q-GAP13-5_UH2_CONTINUOUS/D_UH2_ORIGIN200_V17_FINAL_REVIEW.md) · [runner v18](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_origin200_long_runner.py) · [v18预检](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_origin200_long_runner_v18_preflight_result.json)。D v17发现STATE-only最终读取无法检测远端payload对象替换；v18恢复完整fresh(final,pub,seg)+_verify_tree逐字节校验，保留fast persist/段末syncfs与全部v16/v17续传/并发逻辑。双seed 55项/集成通过；仍BLOCKED_NOT_ADMITTED待D v18与用户新授权；旧v12/v16证据/claims保留。
+
+
+## 2026-12-28 A · v18 正式 D admission 归档
+
+[D admission](../../science/Q-GAP13-5_UH2_CONTINUOUS/UH2_ORIGIN200_V18_D_ADMISSION.json) · [D报告](../../science/Q-GAP13-5_UH2_CONTINUOUS/D_UH2_ORIGIN200_V18_FINAL_REVIEW.md)。D formal admission SHA c72866a0…绑定reviewed 650ebd5d/runner e8f3c71d/d_audit a3a3c158/run_id uh2-origin200-20261228-03/宿主d282/新路径run_20261228_03/global claim_v17.json；用户“授权你独立完成所有”覆盖最终执行。

@@ -1,0 +1,336 @@
+{
+  "guard_u1r_calls": 121998,
+  "native_calls": 0,
+  "production_ref_created": false,
+  "real_global_claim_created": false,
+  "real_remote_contact": false,
+  "results": {
+    "gzip_boundary_failure": {
+      "active_threads_after": [],
+      "attempt_count": 1,
+      "attempt_file_exists": true,
+      "boundary_01_exists": false,
+      "completed": 0,
+      "error": "INJECTED_GZIP_BOUNDARY_FAILURE_STEP1",
+      "event_01_exists": false,
+      "failure_result_exists": true,
+      "injected_gz": [
+        {
+          "input_sha": "a0ff9261d41eb8c6b0ca1a37ae972bb51915d8228a0141cb9f416521b35f58e0",
+          "thread_id": 139062701242048
+        }
+      ],
+      "mount_left": false,
+      "publication_uncertain": false,
+      "state": "FAILED",
+      "step2_absent": true,
+      "steps": [
+        1
+      ],
+      "storage_before_receipt": {
+        "accounting_uncertain": false,
+        "allocated_bytes": 49152,
+        "bounded_git_scratch": {
+          "cap_bytes": 536870912,
+          "free_bytes": 536870912,
+          "path": "/root/d_v17_audit/work/concurrency/v13-conc-err_boundary-yx6agd06/result.json.PUBLISH_SCRATCH",
+          "total_bytes": 536870912,
+          "used_bytes": 0
+        },
+        "effective_allocated_bytes": 49152,
+        "effective_logical_bytes": 4975,
+        "logical_bytes": 4975,
+        "receipt_reserve_bytes": 1048576,
+        "reserved_allocated_bytes": 0,
+        "reserved_logical_bytes": 0,
+        "retained_allocated_bytes": 0,
+        "retained_inodes": 0,
+        "retained_logical_bytes": 0,
+        "tracked_paths": 17,
+        "uncertain_operations": 0,
+        "unique_inodes": 12
+      }
+    },
+    "gzip_event_failure": {
+      "active_threads_after": [],
+      "attempt_count": 2,
+      "attempt_file_exists": true,
+      "boundary_02_exists": false,
+      "completed": 1,
+      "error": "INJECTED_GZIP_EVENT_FAILURE_STEP2",
+      "event_02_exists": false,
+      "failure_result_exists": true,
+      "injected_gz": [
+        {
+          "input_sha": "faa6f39e9730545a5cbf25e0c623007b8db533d6a801a5ea946b69ce30d9dfc7",
+          "thread_id": 139062701242048
+        }
+      ],
+      "mount_left": false,
+      "publication_uncertain": false,
+      "state": "FAILED",
+      "step3_absent": true,
+      "steps": [
+        1,
+        2
+      ],
+      "storage_before_receipt": {
+        "accounting_uncertain": false,
+        "allocated_bytes": 65536,
+        "bounded_git_scratch": {
+          "cap_bytes": 536870912,
+          "free_bytes": 536870912,
+          "path": "/root/d_v17_audit/work/concurrency/v13-conc-err_event-a80tpiqm/result.json.PUBLISH_SCRATCH",
+          "total_bytes": 536870912,
+          "used_bytes": 0
+        },
+        "effective_allocated_bytes": 65536,
+        "effective_logical_bytes": 6795,
+        "logical_bytes": 6795,
+        "receipt_reserve_bytes": 1048576,
+        "reserved_allocated_bytes": 0,
+        "reserved_logical_bytes": 0,
+        "retained_allocated_bytes": 0,
+        "retained_inodes": 0,
+        "retained_logical_bytes": 0,
+        "tracked_paths": 25,
+        "uncertain_operations": 0,
+        "unique_inodes": 16
+      }
+    },
+    "happy_production": {
+      "active_threads_after": [],
+      "archive_local_equals_remote": true,
+      "archive_local_files": 19,
+      "archive_remote_files": 19,
+      "attempt_count": 4,
+      "bounded_scratch": {
+        "free_bytes": 536870912,
+        "mounted_by_runner": true,
+        "path": "/root/d_v17_audit/work/concurrency/v13-conc-happy-ymto28fy/result.json.PUBLISH_SCRATCH",
+        "size_bytes": 536870912,
+        "total_bytes": 536870912
+      },
+      "completed": 4,
+      "compression_thread_ids": [
+        139062692849344,
+        139062701242048
+      ],
+      "compression_thread_names": [
+        "ThreadPoolExecutor-0_0",
+        "ThreadPoolExecutor-0_1"
+      ],
+      "executed": false,
+      "gz_records": [
+        {
+          "bytes_equal_to_sequential": true,
+          "input_len": 1612,
+          "input_sha": "a0ff9261d41eb8c6b0ca1a37ae972bb51915d8228a0141cb9f416521b35f58e0",
+          "is_main": false,
+          "output_len": 290,
+          "output_sha": "796f8c07fe7ceb72de3fbf5f74fdf390bfa976f9366336246d1e6dbdd4513d7c",
+          "thread_id": 139062692849344,
+          "thread_name": "ThreadPoolExecutor-0_1"
+        },
+        {
+          "bytes_equal_to_sequential": true,
+          "input_len": 7252,
+          "input_sha": "3750a0caa2ec3b499eca6edeba4cf4d7e8153cd52069b9381d613b98b343cbe6",
+          "is_main": false,
+          "output_len": 1119,
+          "output_sha": "1b0cc2279eaddbb77d373ef4b33770e865a34f00de722f29dba5b2ba4e3a529c",
+          "thread_id": 139062701242048,
+          "thread_name": "ThreadPoolExecutor-0_0"
+        },
+        {
+          "bytes_equal_to_sequential": true,
+          "input_len": 1612,
+          "input_sha": "a52371b23793ce3e10ea8299b97b87bfc669cb13b725b2afdd5b61e29959dd54",
+          "is_main": false,
+          "output_len": 289,
+          "output_sha": "f95443071bdaa916563d6fc13a614e4e448bd297ef76081fe015fc4b1460fac0",
+          "thread_id": 139062701242048,
+          "thread_name": "ThreadPoolExecutor-0_0"
+        },
+        {
+          "bytes_equal_to_sequential": true,
+          "input_len": 8283,
+          "input_sha": "faa6f39e9730545a5cbf25e0c623007b8db533d6a801a5ea946b69ce30d9dfc7",
+          "is_main": false,
+          "output_len": 1160,
+          "output_sha": "697475301cacbe0e132a3120aaefea2f20576dbaa1c68069229b684efb8ff228",
+          "thread_id": 139062692849344,
+          "thread_name": "ThreadPoolExecutor-0_1"
+        },
+        {
+          "bytes_equal_to_sequential": true,
+          "input_len": 1612,
+          "input_sha": "e87edcbde4ff6f81cc8be9cf519a535e9a98d7f7c9488af968d7b2dbfcd5c4df",
+          "is_main": false,
+          "output_len": 288,
+          "output_sha": "da2ae76cb54304d1381ed12b4b393db785bfc730fd1246c56ed14dac39457ed7",
+          "thread_id": 139062692849344,
+          "thread_name": "ThreadPoolExecutor-0_1"
+        },
+        {
+          "bytes_equal_to_sequential": true,
+          "input_len": 7062,
+          "input_sha": "c9065daf3a6e9017bf3ef25d54ce20154a2c4ae81b092dd59fdc1349491a596a",
+          "is_main": false,
+          "output_len": 1121,
+          "output_sha": "6c095d4484d6276ea37bdd0e1fb48beac4ebfd88bc75e7ec94eb6593dc86c3eb",
+          "thread_id": 139062701242048,
+          "thread_name": "ThreadPoolExecutor-0_0"
+        },
+        {
+          "bytes_equal_to_sequential": true,
+          "input_len": 1612,
+          "input_sha": "fcf21eb4943da05d74bc47fdf70e86b19949ef0da4a152e4912cbd39e3c19a39",
+          "is_main": false,
+          "output_len": 294,
+          "output_sha": "f74a017ee461deae09cbe2785568b37bcf5dad8a7532a287bbe8f20e62ced241",
+          "thread_id": 139062701242048,
+          "thread_name": "ThreadPoolExecutor-0_0"
+        },
+        {
+          "bytes_equal_to_sequential": true,
+          "input_len": 7071,
+          "input_sha": "a83c4894eda0d04d2254e6d4da1140a339eaa86166779d2c72fb44c29edbafef",
+          "is_main": false,
+          "output_len": 1122,
+          "output_sha": "9ecea01f00ce3c2214f993a9085c66d261bacb79dc4990c3d9603d8fe5ca98a3",
+          "thread_id": 139062692849344,
+          "thread_name": "ThreadPoolExecutor-0_1"
+        }
+      ],
+      "gzip_workers": 8,
+      "max_concurrent_gzip": 2,
+      "mount_left": false,
+      "mount_mounted": true,
+      "publisher_events": [
+        [
+          "initialize",
+          139062729328512,
+          "MainThread"
+        ],
+        [
+          "publish",
+          1,
+          139062729328512,
+          "MainThread"
+        ],
+        [
+          "verify_terminal",
+          1,
+          139062729328512
+        ]
+      ],
+      "state": "PASS_PRODUCTION_MECHANICS_FIXTURE_NOT_ADMITTED",
+      "step_threads": [
+        {
+          "is_main": true,
+          "step": 1,
+          "thread_id": 139062729328512,
+          "thread_name": "MainThread"
+        },
+        {
+          "is_main": true,
+          "step": 2,
+          "thread_id": 139062729328512,
+          "thread_name": "MainThread"
+        },
+        {
+          "is_main": true,
+          "step": 3,
+          "thread_id": 139062729328512,
+          "thread_name": "MainThread"
+        },
+        {
+          "is_main": true,
+          "step": 4,
+          "thread_id": 139062729328512,
+          "thread_name": "MainThread"
+        }
+      ],
+      "storage_before_receipt": {
+        "accounting_uncertain": false,
+        "allocated_bytes": 196608,
+        "bounded_git_scratch": {
+          "cap_bytes": 536870912,
+          "free_bytes": 536870912,
+          "path": "/root/d_v17_audit/work/concurrency/v13-conc-happy-ymto28fy/result.json.PUBLISH_SCRATCH",
+          "total_bytes": 536870912,
+          "used_bytes": 0
+        },
+        "effective_allocated_bytes": 196608,
+        "effective_logical_bytes": 28879,
+        "logical_bytes": 28879,
+        "receipt_reserve_bytes": 1048576,
+        "reserved_allocated_bytes": 0,
+        "reserved_logical_bytes": 0,
+        "retained_allocated_bytes": 0,
+        "retained_inodes": 0,
+        "retained_logical_bytes": 0,
+        "tracked_paths": 86,
+        "uncertain_operations": 0,
+        "unique_inodes": 48
+      }
+    },
+    "policy": {
+      "concurrency_policy": "NATIVE_SEQUENTIAL_IO_COMPRESSION_THREADS_2",
+      "production_fields": [
+        "production_scope",
+        "publication_url",
+        "publication_branch",
+        "publication_mode",
+        "capacity_policy",
+        "resume_policy"
+      ],
+      "resume_policy": "LAST_PUBLISHED_SEGMENT_BOUNDARY_V1",
+      "workers": 2
+    },
+    "sequential_baseline": {
+      "archive_local_equals_concurrent": true,
+      "archive_remote_equals_concurrent": true,
+      "attempt_count": 4,
+      "completed": 4,
+      "executed": false,
+      "mount_left": false,
+      "mount_mounted": false,
+      "state": "PASS_FIXTURE_REPLAY_ONLY_NOT_ADMITTED",
+      "step_threads": [
+        {
+          "is_main": true,
+          "step": 1,
+          "thread_id": 139062729328512,
+          "thread_name": "MainThread"
+        },
+        {
+          "is_main": true,
+          "step": 2,
+          "thread_id": 139062729328512,
+          "thread_name": "MainThread"
+        },
+        {
+          "is_main": true,
+          "step": 3,
+          "thread_id": 139062729328512,
+          "thread_name": "MainThread"
+        },
+        {
+          "is_main": true,
+          "step": 4,
+          "thread_id": 139062729328512,
+          "thread_name": "MainThread"
+        }
+      ]
+    }
+  },
+  "reviewed_commit": "5a9aebc388ca8c2b621b8546a7697f454ce238f7",
+  "reviewed_hashes": {
+    "uh2_i08_segment_publication.py": "18a2923747cb1dda1171dc5474e4a7f4a62652ab9cdd11fbfad7ecfd4d3b32ea",
+    "uh2_origin200_long_runner.py": "8b2fb3ea4014e4d0f63e1c7b53d98d6c31054a9f0fb78851b35090f082d29df3",
+    "verify_uh2_origin200_long_runner.py": "6fa488fc10db6adc6fa2f816b3825005894a1b7eb5d20d96b871c96cb5f65237"
+  },
+  "schema": "D_UH2_V17_CONCURRENCY_INDEPENDENT_TESTS_1"
+}

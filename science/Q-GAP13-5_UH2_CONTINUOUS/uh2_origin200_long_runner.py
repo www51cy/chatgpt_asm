@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """D/user-gated UH2 original-root long runner (max 68488 native transitions).
 
-v17 (single-host cooperative fast-resumable candidate): preserves v16/v15/v14/v12/v13
+v18 (single-host cooperative fast-resumable candidate): preserves v17/v16/v15/v14/v12/v13
 production binding, bounded tmpfs Git scratch, pre-push CAS whitelist,
 terminal receipt chain/remote tip verification, audit attachments and
 state-only history protection. Adds segment-boundary power-loss resume:
@@ -18,11 +18,12 @@ state-only history protection. Adds segment-boundary power-loss resume:
 - resume history additionally binds initial UNARMED state to local identity,
   nonempty exact manifest file lists to CLOSE, and reports actual storage/
   quarantine residuals if post-quarantine verification fails.
-- v17: active-segment archive writes go through page cache/create-only fast
+- v17/v18: active-segment archive writes go through page cache/create-only fast
   paths with one filesystem syncfs per closed segment; cold restore syncfs
-  once; final PUBLISHED readback verifies STATE plus Git tree identity of the
-  unchanged STAGED segment instead of re-downloading all payload blobs.
-Native calls require real v17 D admission and user authorization; fake
+  once; v18 restores full independent POST-PUBLISHED cold download and
+  byte-for-byte payload verification (v17 state-only final readback was
+  rejected by independent D after remote loose-object corruption).
+Native calls require real v18 D admission and user authorization; fake
 callbacks remain zero-native mechanism tests only.
 """
 if not __debug__:
@@ -83,7 +84,7 @@ FROZEN = {
     'science/Q-GAP13-5_UH2_CONTINUOUS/uh2_segment_archive.py': 'ee683b473fe8a5aea755364754f250daaee0272818c95a41e6f66e51b1b48a4e',
 }
 ENGINEERING_LOCKS = {
-    'science/Q-GAP13-5_UH2_CONTINUOUS/uh2_i08_segment_publication.py': '18a2923747cb1dda1171dc5474e4a7f4a62652ab9cdd11fbfad7ecfd4d3b32ea',
+    'science/Q-GAP13-5_UH2_CONTINUOUS/uh2_i08_segment_publication.py': 'ef7993311a8fab8d04dcca28ba8152611792381649508d01317c12ac28a54db5',
     'artifacts/D09_I08_ORIGIN144/continuity/window.py': '8885ea4c9a4386c376f4273a2d482d65b6954ea183fcfcb48092de800d179d76',
     'artifacts/D09_I08_ORIGIN144/db_increment/publication.py': '6353eb124f14fceadb93e552ea7dfa416c02f40b595cd4e2fbf8d99fb4adaa6c',
     'artifacts/D09_I08_ORIGIN144/window_publish/publish.py': '0c8173bd264384716a068bb5c86957a8869dfac2404ccceced67d6846cd3bba6',

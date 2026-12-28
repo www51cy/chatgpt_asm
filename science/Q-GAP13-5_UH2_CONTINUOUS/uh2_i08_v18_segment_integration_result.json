@@ -1,0 +1,217 @@
+{
+  "fixture_budget": 10,
+  "fixture_root": "fff0cbbebb4e21215834e157f62e832a5b72379dc982a340bea12fefa8b95681",
+  "host_identity": "d282-run:9935e1ac4ec6c9c7",
+  "limits": [
+    "file:// isolated Git endpoint; not designated host",
+    "Git internal temporary high-water and service quota unproven",
+    "fixture-only ref and synthetic authority; no production native entry"
+  ],
+  "native_calls": 0,
+  "read_only_observer_phase_calls": {
+    "age_one": 192,
+    "gate_one": 192,
+    "input_one": 192
+  },
+  "real_global_claim_created": false,
+  "results": {
+    "interruption_after_staged": {
+      "actual_local_git_exit": true,
+      "failed_receipt": "FAILED",
+      "local_close_preserved": true,
+      "next_attempt": false,
+      "remote_phase": "STAGED",
+      "replay_callbacks": 4,
+      "retry_refused": true,
+      "scratch_preserved": true,
+      "storage_uncertain": true,
+      "summary": {
+        "chain_head": null,
+        "last_head": null,
+        "last_manifest_sha256": null,
+        "last_published_commit": null,
+        "last_published_count": 0,
+        "last_receipt_path": null,
+        "last_segment": 0,
+        "publisher_failed": true,
+        "receipt_chain": {
+          "chain_head": null,
+          "chain_valid": true,
+          "complete": true,
+          "disk_file_count": 0,
+          "error_count": 0,
+          "errors_first": [],
+          "expected_count": 0,
+          "last_count": null,
+          "last_head": null,
+          "last_manifest_sha256": null,
+          "last_published_commit": null,
+          "last_segment": null,
+          "last_staged": null,
+          "missing_count": 0,
+          "missing_first": [],
+          "present_count": 0,
+          "schema": "UH2_RECEIPT_CHAIN_VERIFY_V1",
+          "unexpected_files": []
+        },
+        "receipt_count": 0,
+        "receipt_file_cap": 16384,
+        "receipts_dir": "/root/chatgpt_asm/uh2_i08_v8_fixture_lckgej09/cold-failure/receipts",
+        "schema": "UH2_SEGMENT_RECEIPT_SUMMARY_V1",
+        "segment_count": 0
+      }
+    },
+    "moved_residual": {
+      "emergency_receipt": true,
+      "next_write_refused": true,
+      "residual_allocated": 4096,
+      "residual_bytes": 1107,
+      "retained": {
+        "accounting_uncertain": true,
+        "allocated_bytes": 12288,
+        "bounded_git_scratch": null,
+        "effective_allocated_bytes": 12288,
+        "effective_logical_bytes": 1107,
+        "logical_bytes": 1107,
+        "receipt_reserve_bytes": 1048576,
+        "reserved_allocated_bytes": 0,
+        "reserved_logical_bytes": 0,
+        "retained_allocated_bytes": 8192,
+        "retained_inodes": 2,
+        "retained_logical_bytes": 1107,
+        "tracked_paths": 2,
+        "uncertain_operations": 1,
+        "unique_inodes": 1
+      }
+    },
+    "successful_replay": {
+      "archive_equal": true,
+      "archive_files": 45,
+      "branch": "test/uh2-i08-success",
+      "publication_summary": {
+        "chain_head": "5eb87118511d6440e3f25f3bb50a2a6026c75db15cc32ee5a7c17e36f9cda65b",
+        "last_head": "ff88d102b6b8c29dad98903ae6cdff8972178d2daba85034ebb40966d3e0d8ec",
+        "last_manifest_sha256": "386de0dc4bb03c81f1bb8249ac273701e46f2e92df0dfbff36ba58901700e56c",
+        "last_published_commit": "486f093d3415b6911ba39883b90585a58786a30e",
+        "last_published_count": 10,
+        "last_receipt_path": "/root/chatgpt_asm/uh2_i08_v8_fixture_lckgej09/success/receipts/segment_00003.json",
+        "last_segment": 3,
+        "publisher_failed": false,
+        "receipt_chain": {
+          "chain_head": "5eb87118511d6440e3f25f3bb50a2a6026c75db15cc32ee5a7c17e36f9cda65b",
+          "chain_valid": true,
+          "complete": true,
+          "disk_file_count": 3,
+          "error_count": 0,
+          "errors_first": [],
+          "expected_count": 3,
+          "last_count": 10,
+          "last_head": "ff88d102b6b8c29dad98903ae6cdff8972178d2daba85034ebb40966d3e0d8ec",
+          "last_manifest_sha256": "386de0dc4bb03c81f1bb8249ac273701e46f2e92df0dfbff36ba58901700e56c",
+          "last_published_commit": "486f093d3415b6911ba39883b90585a58786a30e",
+          "last_segment": 3,
+          "last_staged": "812c0a2b7283ca9301198b1fe621744c9f8c758f",
+          "missing_count": 0,
+          "missing_first": [],
+          "present_count": 3,
+          "schema": "UH2_RECEIPT_CHAIN_VERIFY_V1",
+          "unexpected_files": []
+        },
+        "receipt_count": 3,
+        "receipt_file_cap": 16384,
+        "receipts_dir": "/root/chatgpt_asm/uh2_i08_v8_fixture_lckgej09/success/receipts",
+        "schema": "UH2_SEGMENT_RECEIPT_SUMMARY_V1",
+        "segment_count": 3
+      },
+      "recorded_event_json_and_checkpoint_equal": 10,
+      "remote_head": "486f093d3415b6911ba39883b90585a58786a30e",
+      "remote_phase": "PUBLISHED",
+      "remote_state": {
+        "count": 10,
+        "head": "ff88d102b6b8c29dad98903ae6cdff8972178d2daba85034ebb40966d3e0d8ec",
+        "manifest_sha256": "386de0dc4bb03c81f1bb8249ac273701e46f2e92df0dfbff36ba58901700e56c",
+        "phase": "PUBLISHED",
+        "root": "fff0cbbebb4e21215834e157f62e832a5b72379dc982a340bea12fefa8b95681",
+        "run_id": "fixture-success",
+        "schema": "UH2_I08_CLOSED_SEGMENT_FIXTURE_V1",
+        "seq": 3,
+        "staged_commit": "812c0a2b7283ca9301198b1fe621744c9f8c758f"
+      },
+      "replay_callbacks": 10,
+      "segment_receipt_source_files": [
+        19,
+        17,
+        9
+      ],
+      "storage_before_receipt": {
+        "accounting_uncertain": false,
+        "allocated_bytes": 446464,
+        "bounded_git_scratch": null,
+        "effective_allocated_bytes": 446464,
+        "effective_logical_bytes": 66315,
+        "logical_bytes": 66315,
+        "receipt_reserve_bytes": 1048576,
+        "reserved_allocated_bytes": 0,
+        "reserved_logical_bytes": 0,
+        "retained_allocated_bytes": 0,
+        "retained_inodes": 0,
+        "retained_logical_bytes": 0,
+        "tracked_paths": 199,
+        "uncertain_operations": 0,
+        "unique_inodes": 109
+      },
+      "verified_fields": 470
+    },
+    "terminal_receipt_loss": {
+      "error": "terminal receipt/Git chain verification failed: {\"complete\": false, \"error_count\": 2, \"expected_tip\": \"54ed85aa4b18e1927052c33986e31ae72f833af4\", \"missing_count\": 1, \"receipt_chain\": null, \"remote_tip\": \"54ed85aa4b18e1927052c33986e31ae72f833af4\"}",
+      "failed_receipt": "FAILED",
+      "missing_first": [
+        1
+      ],
+      "present_count": 2,
+      "remote_phase": "PUBLISHED",
+      "replay_callbacks": 10,
+      "summary": {
+        "chain_head": "0764b487b50ed1768d4380fe84d150039c8aa322c1af2ca9c1bfca52e5dae63a",
+        "last_head": "ff88d102b6b8c29dad98903ae6cdff8972178d2daba85034ebb40966d3e0d8ec",
+        "last_manifest_sha256": "a1cbcdacea250af7b576715a8ab7039458c870ad73f3b51e90a4cc8de4feca2f",
+        "last_published_commit": "54ed85aa4b18e1927052c33986e31ae72f833af4",
+        "last_published_count": 10,
+        "last_receipt_path": "/root/chatgpt_asm/uh2_i08_v8_fixture_lckgej09/receipt-loss/receipts/segment_00003.json",
+        "last_segment": 3,
+        "publisher_failed": false,
+        "receipt_chain": {
+          "chain_head": "0764b487b50ed1768d4380fe84d150039c8aa322c1af2ca9c1bfca52e5dae63a",
+          "chain_valid": false,
+          "complete": false,
+          "disk_file_count": 2,
+          "error_count": 2,
+          "errors_first": [
+            "segment 2: previous receipt hash link",
+            "missing segments [1]"
+          ],
+          "expected_count": 3,
+          "last_count": 10,
+          "last_head": "ff88d102b6b8c29dad98903ae6cdff8972178d2daba85034ebb40966d3e0d8ec",
+          "last_manifest_sha256": "a1cbcdacea250af7b576715a8ab7039458c870ad73f3b51e90a4cc8de4feca2f",
+          "last_published_commit": "54ed85aa4b18e1927052c33986e31ae72f833af4",
+          "last_segment": 3,
+          "last_staged": "f1fc6a55c52e23bf2adfe2d6c524eb75a2e57ec2",
+          "missing_count": 1,
+          "missing_first": [
+            1
+          ],
+          "present_count": 2,
+          "schema": "UH2_RECEIPT_CHAIN_VERIFY_V1",
+          "unexpected_files": []
+        },
+        "receipt_count": 2,
+        "receipt_file_cap": 16384,
+        "receipts_dir": "/root/chatgpt_asm/uh2_i08_v8_fixture_lckgej09/receipt-loss/receipts",
+        "schema": "UH2_SEGMENT_RECEIPT_SUMMARY_V1",
+        "segment_count": 3
+      }
+    }
+  },
+  "schema": "UH2_I08_V11_INTEGRATION_FIXTURE_1"
+}

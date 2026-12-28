@@ -1314,3 +1314,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-28 A · v17 page-cache 批量落盘与快速发布优化
 
 [裁决](../../decisions/A_UH2_V17_PAGECACHE_BATCH_SYNC_AND_FAST_PUBLISH.md) · [runner v17](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_origin200_long_runner.py) · [适配器](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_i08_segment_publication.py) · [v17预检](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_origin200_long_runner_v17_preflight_result.json)。v16（11段回执）按用户要求中断保留证据；v17 fast create-only写+段末syncfs，PUBLISHED只STATE冷读+tree object id校验替代重复整段下载，本地基准0.083s写+1.043s syncfs；新claim_v17.json；双seed 55项/集成通过、0原生。仍需独立D v17准入与用户v17新授权；协议上未封段page cache断电最多损失未发布段。容量边界保留。
+
+
+## 2026-12-28 A · UH2 v18 恢复 PUBLISHED 全量冷读
+
+[裁决](../../decisions/A_UH2_V18_FULL_PUBLISHED_COLD_READBACK_RESTORED.md) · [D v17否决](../../science/Q-GAP13-5_UH2_CONTINUOUS/D_UH2_ORIGIN200_V17_FINAL_REVIEW.md) · [runner v18](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_origin200_long_runner.py) · [v18预检](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_origin200_long_runner_v18_preflight_result.json)。D v17发现STATE-only最终读取无法检测远端payload对象替换；v18恢复完整fresh(final,pub,seg)+_verify_tree逐字节校验，保留fast persist/段末syncfs与全部v16/v17续传/并发逻辑。双seed 55项/集成通过；仍BLOCKED_NOT_ADMITTED待D v18与用户新授权；旧v12/v16证据/claims保留。

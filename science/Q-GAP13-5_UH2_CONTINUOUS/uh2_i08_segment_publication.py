@@ -1,6 +1,6 @@
 """UH2 close-boundary adapter for the existing I08 publication engine.
 
-v17 production candidate: explicit test (test/uh2-i08-*) and production
+v18 production candidate: explicit test (test/uh2-i08-*) and production
 (run/uh2-origin200-<run_id>) modes; production initializes one UNARMED ref,
 verifies STAGED and PUBLISHED cold trees byte-for-byte, enforces pre-push CAS
 whitelists, reserves bounded Git scratch, persists bounded per-segment
@@ -510,17 +510,6 @@ class Publisher:
             if libc.syncfs(fd)!=0: raise OSError(ctypes.get_errno(),'syncfs failed')
         finally:
             os.close(fd)
-    def fresh_state_only(self,d,expected):
-        d.mkdir()
-        self.git('init','-q',cwd=d);self.git('remote','add','origin',self.url,cwd=d)
-        need(self.status(d)==expected,'fresh_state stale remote head')
-        self.git('sparse-checkout','init','--no-cone',cwd=d)
-        self.git('sparse-checkout','set','--no-cone','/'+STATE,cwd=d)
-        self.git('fetch','--depth=1','--filter=blob:none','origin',self.ref,cwd=d)
-        need(self.git('rev-parse','FETCH_HEAD',cwd=d)==expected,'fresh_state fetch head race')
-        self.git('checkout','--detach','FETCH_HEAD',cwd=d)
-        need(self.git('rev-parse','HEAD',cwd=d)==expected and self.status(d)==expected,'fresh_state cold head')
-        self.measure()
     def publish(self,local,cold,n,archive_mod,storage):
         need(storage is self.storage and archive_mod is arc and not self.failed,'publisher not reusable after failure')
         self.failed=True  # cleared only after exact verified publication, never on error
@@ -583,13 +572,14 @@ class Publisher:
             need(changed==[STATE],'published diff must be STATE only')
             # Final PUBLISHED commit cold readback: exact manifest/objects/bytes
             # must equal the STAGED cold-verified objects and local originals.
-            # Verify published tree unchanged except STATE using Git tree object ids;
-            # STAGED cold read already verified all segment payload bytes, so the
-            # final PUBLISHED readback fetches only STATE (no payload re-download).
+            # v18 restores full independent PUBLISHED cold read after D v17
+            # showed remote payload corruption after STAGED/PUBLISHED could evade
+            # state-only readback; no payload download may be skipped here.
             need(self.git('rev-parse',staged+':data/'+seg)==self.git('rev-parse',pub+':data/'+seg),'published segment tree changed')
             need(self.git('rev-parse',staged+':'+STATE)!=self.git('rev-parse',pub+':'+STATE),'published state unchanged')
-            final=w/'final';self.fresh_state_only(final,pub)
+            final=w/'final';self.fresh(final,pub,seg)
             need(self.read_state(final)==pubstate,'published state readback')
+            self._verify_tree(final,seg,m,mb,mh,local,cold,cb,ns,state_expected=pubstate,staged_pkt=pkt)
             self._verify_context=None
             measured=self.measure()
             # Retire only the disposable transfer workspace AFTER final

@@ -1,0 +1,219 @@
+{
+  "guard_u1r_calls": 478090,
+  "native_calls": 0,
+  "production_ref_created": false,
+  "real_global_claim_created": false,
+  "real_remote_contact": false,
+  "results": {
+    "cold_syncfs_failure_after_staged_no_publish": {
+      "error": "[Errno 5] injected cold syncfs failure",
+      "publication_uncertain": true,
+      "receipt_absent": true,
+      "remote_phase": "STAGED"
+    },
+    "fast_persist_create_only_cap_partial_mkdir": {
+      "existing_partial_bytes": 5,
+      "partial_write_bytes": 37
+    },
+    "fast_persist_zero_fsync_restore": {
+      "payload_bytes": 10258
+    },
+    "local_syncfs_failure_stops_before_publish": {
+      "claim_present": true,
+      "error": "[Errno 5] injected local syncfs failure",
+      "receipt_absent": true,
+      "remote_tip_unchanged": true
+    },
+    "old_claims_untouched_and_real_v18_claim_absent": {
+      "old_v12_sha": "c2b9e8ac17beeefed0d8ef9e917e72141b93539835081e095083da1211d42ede",
+      "old_v16_sha": "5b3c5d5dbfeaa67a501fdfa4aec4463d737741e6ee0157c9a1c578b85db7552e",
+      "v18_claim_absent": true
+    },
+    "publisher_positive_full_published_cold_proof": {
+      "diff": [
+        "data/STATE.json"
+      ],
+      "final_files": 13,
+      "final_has_segment_payload": true,
+      "final_has_state": true,
+      "fresh_calls": [
+        "writer",
+        "cold",
+        "final"
+      ],
+      "payload_blobs_in_final": 11,
+      "staged_tree_equals_published": true,
+      "verify_calls": [
+        {
+          "has_staged_pkt": true,
+          "root": "writer",
+          "state_phase": "STAGED"
+        },
+        {
+          "has_staged_pkt": true,
+          "root": "writer",
+          "state_phase": "STAGED"
+        },
+        {
+          "has_staged_pkt": true,
+          "root": "final",
+          "state_phase": "PUBLISHED"
+        }
+      ]
+    },
+    "publisher_writer_corruption_before_published_rejected": {
+      "error": "writer not clean before transition:  M data/segment_00001/objects/0e09ed09f352b4ec38f37cc7be7fd869a170166d50cb66a179c6b0f95fbce6e5",
+      "injected": true,
+      "remote_phase": "STAGED"
+    },
+    "remote_postpublished_payload_corruption_rejected": {
+      "accepted": false,
+      "actual_object_sha1": "237c2820509e8a513ed90a89f6d4a481886a05b5",
+      "error": "RuntimeError: Git operation failed: checkout exit=128",
+      "expected_object_id": "4827f43a7aa411d8f204af30121067a025665a21",
+      "fsck_rc": 3,
+      "injected": {
+        "corrupt_len": 40,
+        "corrupt_sha": "d20053afca3d2754d13aa55b419ca67f8ad67623e673c52a54de4a6a665e0d0f",
+        "loose": "/root/d_v18_audit/work/targeted/pub_corrupt_remote_postpush/bare.git/objects/48/27f43a7aa411d8f204af30121067a025665a21",
+        "oid": "4827f43a7aa411d8f204af30121067a025665a21",
+        "original_len": 224,
+        "original_sha": "803464f618093371d06951e8f54e9962deb94975fef528720bee56a39852639f",
+        "path": "data/segment_00001/objects/0e09ed09f352b4ec38f37cc7be7fd869a170166d50cb66a179c6b0f95fbce6e5"
+      },
+      "publisher_count": 0,
+      "publisher_failed": true,
+      "publisher_seq": 0,
+      "receipt_written": false,
+      "rejected": true,
+      "remote_phase": "PUBLISHED",
+      "remote_tip": "fad590d427dbb03ce123784820129c9d0d600932",
+      "terminal_complete": false
+    },
+    "remote_prepublished_payload_corruption_rejected": {
+      "accepted": false,
+      "error": "RuntimeError: Git operation failed: checkout exit=128",
+      "fsck_rc": 3,
+      "injected": {
+        "corrupt_sha": "61c88ef5cf3a41693f63688153ca921de29b6a83741eb441f1c4ad8edead9a18",
+        "loose": "/root/d_v18_audit/work/targeted/pub_corrupt_remote_prepublished/bare.git/objects/48/27f43a7aa411d8f204af30121067a025665a21",
+        "oid": "4827f43a7aa411d8f204af30121067a025665a21",
+        "original_sha": "803464f618093371d06951e8f54e9962deb94975fef528720bee56a39852639f",
+        "path": "data/segment_00001/objects/0e09ed09f352b4ec38f37cc7be7fd869a170166d50cb66a179c6b0f95fbce6e5"
+      },
+      "publisher_count": 0,
+      "publisher_failed": true,
+      "publisher_seq": 0,
+      "receipt_written": false,
+      "rejected": true,
+      "remote_phase": "PUBLISHED",
+      "remote_tip": "5e738be057a818ab599694ad911ae57d35a9cfb5",
+      "terminal_complete": false
+    },
+    "remote_published_ahead_of_receipt_refused": {
+      "calls": [],
+      "error": "history HEAD mismatch",
+      "quarantine_absent": true,
+      "remote_tip": "ebef7277ced9eeee837de43ec3bebd5d3195f531"
+    },
+    "remote_tip_race_after_staged_rejected": {
+      "error": "stale remote head",
+      "new_tip": "18cd7e83ff15967cb6c6e51d3215db8c8ba4dba2",
+      "receipt_absent": true
+    },
+    "resume_from_receipt_boundary_after_lost_unsealed": {
+      "moved": [],
+      "receipts": 2,
+      "replayed": [
+        5,
+        6
+      ]
+    },
+    "resume_quarantines_durable_but_unpublished_segment": {
+      "quarantined": 1,
+      "replayed": [
+        5,
+        6
+      ]
+    },
+    "resume_quarantines_partial_unsealed_and_completes": {
+      "quarantined": 2,
+      "receipts": 2,
+      "replayed": [
+        5,
+        6
+      ],
+      "resume_events": [
+        [
+          "local_sync",
+          [
+            "segment_00001",
+            "segment_00002"
+          ]
+        ],
+        [
+          "cold_sync",
+          [
+            "segment_00001",
+            "segment_00002"
+          ]
+        ]
+      ]
+    },
+    "runner_fast_syncfs_order_and_identity": {
+      "completed": 4,
+      "events": [
+        [
+          "local_sync",
+          1
+        ],
+        [
+          "publish_start",
+          1
+        ],
+        [
+          "cold_sync",
+          1
+        ],
+        [
+          "publish_end",
+          1
+        ],
+        [
+          "local_sync",
+          2
+        ],
+        [
+          "publish_start",
+          2
+        ],
+        [
+          "cold_sync",
+          2
+        ],
+        [
+          "publish_end",
+          2
+        ]
+      ],
+      "fast_persist_calls": 40,
+      "receipts": 2
+    },
+    "storage_fast_readback_accounting": {
+      "logical_first": 12000,
+      "logical_overwrite": 12500,
+      "logical_partial_failure": 11
+    },
+    "syncfs_actual_fake_failure_fd_close": {
+      "failed_errno": 5,
+      "fake_ok_calls": 2
+    }
+  },
+  "reviewed_commit": "650ebd5d8682bf3f1a8236ba91ce25fa1e1301b9",
+  "reviewed_hashes": {
+    "uh2_i08_segment_publication.py": "ef7993311a8fab8d04dcca28ba8152611792381649508d01317c12ac28a54db5",
+    "uh2_origin200_long_runner.py": "e8f3c71d3bc4f5a5b7e9bdc782e9a9fb16048dfd107b7e2414eb4dcf54b8dd03",
+    "verify_uh2_origin200_long_runner.py": "421a3c2424569407d9911796a24ee57243d725d547040206fe1218d5d78c37f0"
+  },
+  "schema": "D_UH2_V18_TARGETED_INDEPENDENT_TESTS_1"
+}

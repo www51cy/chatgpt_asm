@@ -8,7 +8,7 @@ from contextlib import redirect_stdout
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
 RUNNER=HERE/'uh2_origin200_long_runner.py'
-EXPECTED_RUNNER_SHA256='e6437cbb19940ad18dc8d329930baf33c4d32245c84a9b734230c3355fecf2b1'
+EXPECTED_RUNNER_SHA256='552693b1289a24f2d2d5a32013902e302cfbac67c14eb3d2057df4415f213eae'
 GUARD_SOURCE=r'''import os,sys
 PHASE={"input_one","age_one","gate_one","widened","_input_one","_decoded_expression","_formation_permit"}
 def rec(s):
@@ -841,10 +841,10 @@ with tempfile.TemporaryDirectory(prefix='uh2_v7_host_only_',dir=ROOT) as td:
     ok('allocated_prediction_prewrite_refusal',logical_candidate=1,path_absent=True)
     assert not os.path.lexists(real_global)
     trace=log.read_text().splitlines();assert trace and all(x=='ARMED' for x in trace),trace
-    result=dict(schema='uh2-origin200-long-runner-v15-host-preflight/v1',runner_sha256=info['runner_sha256'],static_preflight=info,
+    result=dict(schema='uh2-origin200-long-runner-v16-host-preflight/v1',runner_sha256=info['runner_sha256'],static_preflight=info,
                 tests=results,test_count=len(results),guard_armed=len(trace),guard_forbidden=0,guard_log=trace,guard_sha256=sha(GUARD_SOURCE.encode()),
                 native_calls=0,real_global_claim_created=False,external_admission=False,
                 limits=['synthetic Git identity only','local allocation prediction not universal filesystem proof','no true remote storage/quota/ENOSPC','no cross-host claim','no full run','name-based guard not universal proof','limited single-host cooperative scope candidate; native execute still hard-blocked pending D/user'])
-    (HERE/'uh2_origin200_long_runner_v15_preflight_result.json').write_bytes(canon(result)+b'\n')
+    (HERE/'uh2_origin200_long_runner_v16_preflight_result.json').write_bytes(canon(result)+b'\n')
     print('runner',info['runner_sha256'],'tests',len(results),'guard_armed',len(trace),'native_calls=0')
     sys.settrace(None)

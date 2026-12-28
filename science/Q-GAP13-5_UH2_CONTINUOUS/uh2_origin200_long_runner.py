@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """D/user-gated UH2 original-root long runner (max 68488 native transitions).
 
-v15 (single-host cooperative resumable candidate): preserves v14/v12/v13
+v16 (single-host cooperative resumable candidate): preserves v15/v14/v12/v13
 production binding, bounded tmpfs Git scratch, pre-push CAS whitelist,
 terminal receipt chain/remote tip verification, audit attachments and
 state-only history protection. Adds segment-boundary power-loss resume:
@@ -18,7 +18,7 @@ state-only history protection. Adds segment-boundary power-loss resume:
 - resume history additionally binds initial UNARMED state to local identity,
   nonempty exact manifest file lists to CLOSE, and reports actual storage/
   quarantine residuals if post-quarantine verification fails.
-Native calls require real v15 D admission and user authorization; fake
+Native calls require real v16 D admission and user authorization; fake
 callbacks remain zero-native mechanism tests only.
 """
 if not __debug__:
@@ -79,7 +79,7 @@ FROZEN = {
     'science/Q-GAP13-5_UH2_CONTINUOUS/uh2_segment_archive.py': 'ee683b473fe8a5aea755364754f250daaee0272818c95a41e6f66e51b1b48a4e',
 }
 ENGINEERING_LOCKS = {
-    'science/Q-GAP13-5_UH2_CONTINUOUS/uh2_i08_segment_publication.py': 'c17f8dfc4810b5ab364d8ec06b418b4b5bb9243baa58a0109f08c281f38cbbf7',
+    'science/Q-GAP13-5_UH2_CONTINUOUS/uh2_i08_segment_publication.py': '012c1e2578d1e6f610177091a0dbf2a766531af18c488c14810ae8324811ffbf',
     'artifacts/D09_I08_ORIGIN144/continuity/window.py': '8885ea4c9a4386c376f4273a2d482d65b6954ea183fcfcb48092de800d179d76',
     'artifacts/D09_I08_ORIGIN144/db_increment/publication.py': '6353eb124f14fceadb93e552ea7dfa416c02f40b595cd4e2fbf8d99fb4adaa6c',
     'artifacts/D09_I08_ORIGIN144/window_publish/publish.py': '0c8173bd264384716a068bb5c86957a8869dfac2404ccceced67d6846cd3bba6',

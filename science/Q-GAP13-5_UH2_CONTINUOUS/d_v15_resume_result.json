@@ -1,0 +1,3449 @@
+{
+  "guard_u1r_calls": 713902,
+  "host": "d282-run",
+  "native_calls": 0,
+  "production_ref_created": false,
+  "real_global_claim_created": false,
+  "real_remote_contact": false,
+  "results": {
+    "attack_cold_local_mismatch": {
+      "attempt_count": 0,
+      "calls": [],
+      "completed": 0,
+      "error": "close manifest",
+      "exception": null,
+      "fallback_exists": false,
+      "host_fallback_exists": false,
+      "journal_files": [],
+      "publication_summary": 1,
+      "publication_uncertain": false,
+      "quarantine_dirs": [
+        "result.json.RESUME_QUARANTINE/resume_0001"
+      ],
+      "quarantined_preserved": true,
+      "receipt_count": 1,
+      "rejected": true,
+      "remote_commit_count": 3,
+      "remote_tip": "5630475cca22ee8d119053a81f8af1979e708d78",
+      "result_exists": true,
+      "resume_index": 1,
+      "resume_journal_path": null,
+      "resume_moved": [
+        {
+          "destination": "/root/d_v15_audit/work/resume/v13-cold_mismatch-2pzgyf2u/result.json.RESUME_QUARANTINE/resume_0001/archive/segment_00002",
+          "source": "/root/d_v15_audit/work/resume/v13-cold_mismatch-2pzgyf2u/archive/segment_00002"
+        },
+        {
+          "destination": "/root/d_v15_audit/work/resume/v13-cold_mismatch-2pzgyf2u/result.json.RESUME_QUARANTINE/resume_0001/cold_archive/segment_00002",
+          "source": "/root/d_v15_audit/work/resume/v13-cold_mismatch-2pzgyf2u/cold_archive/segment_00002"
+        }
+      ],
+      "resumed_from_count": 4,
+      "resumed_from_segment": 1,
+      "returned": false,
+      "scratch_dirs": [
+        "result.json.PUBLISH_SCRATCH_RESUME_0001"
+      ],
+      "state": "FAILED",
+      "system_exit": "2",
+      "terminal": null
+    },
+    "attack_forge_intermediate_receipts_k2": {
+      "accepted_full_resume": false,
+      "attempt_count": 0,
+      "calls": [],
+      "completed": 0,
+      "error": "Git operation failed: rev-list exit=128",
+      "exception": null,
+      "fallback_exists": false,
+      "forged_commits_exist": {
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": false,
+        "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb": false,
+        "dddddddddddddddddddddddddddddddddddddddd": false
+      },
+      "forged_fields": {
+        "manifest_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "previous_published_commit": "dddddddddddddddddddddddddddddddddddddddd",
+        "published": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "staged": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      "host_fallback_exists": false,
+      "journal_files": [],
+      "publication_summary": 2,
+      "publication_uncertain": true,
+      "publisher_initial_head": "dddddddddddddddddddddddddddddddddddddddd",
+      "quarantine_dirs": [],
+      "receipt_count": 2,
+      "remote_commit_count": 5,
+      "remote_tip": "9dcbfa301b80ded5549389aedb146994d19e2c59",
+      "result_exists": true,
+      "resume_index": null,
+      "resume_journal_path": null,
+      "resume_moved": null,
+      "resumed_from_count": 8,
+      "resumed_from_segment": 2,
+      "returned": false,
+      "scratch_dirs": [
+        "result.json.PUBLISH_SCRATCH_RESUME_0001"
+      ],
+      "state": "FAILED",
+      "system_exit": "2",
+      "terminal": null,
+      "terminal_complete": null
+    },
+    "attack_forge_receipt1_initial_head_k1": {
+      "accepted_full_resume": false,
+      "attempt_count": 0,
+      "calls": [],
+      "completed": 0,
+      "error": "Git operation failed: rev-list exit=128",
+      "exception": null,
+      "fallback_exists": false,
+      "forged_commit_exists_in_remote": false,
+      "forged_initial_head": "ffffffffffffffffffffffffffffffffffffffff",
+      "host_fallback_exists": false,
+      "journal_exists": false,
+      "journal_files": [],
+      "publication_summary": 1,
+      "publication_uncertain": true,
+      "publisher_initial_head": "ffffffffffffffffffffffffffffffffffffffff",
+      "quarantine_dirs": [],
+      "receipt_count": 1,
+      "remote_commit_count": 3,
+      "remote_tip": "5630475cca22ee8d119053a81f8af1979e708d78",
+      "result_exists": true,
+      "resume_index": null,
+      "resume_journal_path": null,
+      "resume_moved": null,
+      "resumed_from_count": 4,
+      "resumed_from_segment": 1,
+      "returned": false,
+      "scratch_dirs": [
+        "result.json.PUBLISH_SCRATCH_RESUME_0001"
+      ],
+      "state": "FAILED",
+      "system_exit": "2",
+      "terminal": null,
+      "terminal_complete": null
+    },
+    "attack_identity_segment_size_mismatch": {
+      "accepted_initial_boundary": false,
+      "attempt_count": 0,
+      "calls": [],
+      "completed": 0,
+      "error": "initial root state mismatch",
+      "exception": null,
+      "failure_result_exists": true,
+      "fallback_exists": false,
+      "host_fallback_exists": false,
+      "journal_exists": false,
+      "journal_files": [],
+      "local_segment2_exists": true,
+      "local_segment3_exists": false,
+      "publication_summary": 1,
+      "publication_uncertain": true,
+      "quarantine_dirs": [],
+      "receipt_count": 1,
+      "receipt_count_after": 1,
+      "remote_after": "5630475cca22ee8d119053a81f8af1979e708d78",
+      "remote_commit_count": 3,
+      "remote_commit_count_after": 3,
+      "remote_tip": "5630475cca22ee8d119053a81f8af1979e708d78",
+      "result_error": "initial root state mismatch",
+      "result_exists": true,
+      "result_state": "FAILED",
+      "resume_index": null,
+      "resume_journal_path": null,
+      "resume_moved": null,
+      "resumed_from_count": 4,
+      "resumed_from_segment": 1,
+      "returned": false,
+      "scratch_dirs": [
+        "result.json.PUBLISH_SCRATCH_RESUME_0001"
+      ],
+      "state": "FAILED",
+      "system_exit": "2",
+      "terminal": null
+    },
+    "attack_last_receipt_staged_tamper": {
+      "attempt_count": 0,
+      "calls": [],
+      "completed": 0,
+      "error": "Git operation failed: rev-parse exit=128",
+      "error_hint": "Git operation failed: rev-parse exit=128",
+      "exception": null,
+      "fallback_exists": false,
+      "host_fallback_exists": false,
+      "journal_exists": false,
+      "journal_files": [],
+      "publication_summary": 1,
+      "publication_uncertain": true,
+      "quarantine_dirs": [],
+      "quarantined_marker": false,
+      "receipt_count": 1,
+      "rejected": true,
+      "remote_commit_count": 3,
+      "remote_tip": "5630475cca22ee8d119053a81f8af1979e708d78",
+      "result_exists": true,
+      "resume_index": null,
+      "resume_journal_path": null,
+      "resume_moved": null,
+      "resumed_from_count": 4,
+      "resumed_from_segment": 1,
+      "returned": false,
+      "scratch_dirs": [
+        "result.json.PUBLISH_SCRATCH_RESUME_0001"
+      ],
+      "state": "FAILED",
+      "system_exit": "2",
+      "terminal": null
+    },
+    "attack_remote_state_mismatch": {
+      "attempt_count": 0,
+      "calls": [],
+      "completed": 0,
+      "error": "Git operation failed: merge-base exit=1",
+      "exception": null,
+      "fake_tip": "bd89282b8ba0776e6a3566820e097d9a3430ed47",
+      "fallback_exists": false,
+      "host_fallback_exists": false,
+      "journal_files": [],
+      "publication_summary": 1,
+      "publication_uncertain": true,
+      "quarantine_dirs": [],
+      "receipt_count": 1,
+      "rejected": true,
+      "remote_commit_count": 1,
+      "remote_tip": "bd89282b8ba0776e6a3566820e097d9a3430ed47",
+      "result_exists": true,
+      "resume_index": null,
+      "resume_journal_path": null,
+      "resume_moved": null,
+      "resumed_from_count": 4,
+      "resumed_from_segment": 1,
+      "returned": false,
+      "scratch_dirs": [
+        "result.json.PUBLISH_SCRATCH_RESUME_0001"
+      ],
+      "state": "FAILED",
+      "system_exit": "2",
+      "terminal": null
+    },
+    "attack_remote_tip_staged_not_published": {
+      "attempt_count": 0,
+      "calls": [],
+      "completed": 0,
+      "error": "history HEAD mismatch",
+      "exception": null,
+      "fallback_exists": false,
+      "host_fallback_exists": false,
+      "journal_exists": false,
+      "journal_files": [],
+      "publication_summary": 1,
+      "publication_uncertain": true,
+      "quarantine_dirs": [],
+      "receipt_count": 1,
+      "rejected": true,
+      "remote_commit_count": 2,
+      "remote_tip": "4eeb1312e60a35a7881a6a96482ed66f7713d0fa",
+      "remote_tip_is_staged": true,
+      "result_exists": true,
+      "resume_index": null,
+      "resume_journal_path": null,
+      "resume_moved": null,
+      "resumed_from_count": 4,
+      "resumed_from_segment": 1,
+      "returned": false,
+      "scratch_dirs": [
+        "result.json.PUBLISH_SCRATCH_RESUME_0001"
+      ],
+      "state": "FAILED",
+      "system_exit": "2",
+      "terminal": null
+    },
+    "attack_resume_quarantine_base_file": {
+      "attempt_count": 0,
+      "calls": [],
+      "completed": 0,
+      "error": "[Errno 20] Not a directory: '/root/d_v15_audit/work/resume/v13-derived_collision-movbw5zd/result.json.RESUME_QUARANTINE/resume_0001'",
+      "exception": null,
+      "fallback_exists": false,
+      "host_fallback_exists": false,
+      "journal_files": [],
+      "local_segment2_still_exists": true,
+      "publication_summary": 1,
+      "publication_uncertain": false,
+      "quarantine_base_bytes": "<bytes len=15 sha256=3518070367ad1304be5ffd021d8deac4b706c9e5e2a127476f32b35d2fd1ed86>",
+      "quarantine_dirs": [],
+      "receipt_count": 1,
+      "rejected": true,
+      "remote_commit_count": 3,
+      "remote_tip": "5630475cca22ee8d119053a81f8af1979e708d78",
+      "result_exists": true,
+      "resume_index": null,
+      "resume_journal_path": null,
+      "resume_moved": null,
+      "resumed_from_count": 4,
+      "resumed_from_segment": 1,
+      "returned": false,
+      "scratch_dirs": [
+        "result.json.PUBLISH_SCRATCH_RESUME_0001"
+      ],
+      "state": "FAILED",
+      "system_exit": "2",
+      "terminal": null
+    },
+    "claim_attacks": {
+      "all_no_retry_false": {
+        "calls": [],
+        "calls_len": 0,
+        "error": "resume claim field mismatch: no_retry_after_interruption",
+        "exception": null,
+        "journal_exists": false,
+        "local_tree_changed": false,
+        "quarantine_marker_exists": false,
+        "rejected": true,
+        "result_exists": true
+      },
+      "all_one_shot_false": {
+        "calls": [],
+        "calls_len": 0,
+        "error": "resume claim field mismatch: one_shot_consumed",
+        "exception": null,
+        "journal_exists": false,
+        "local_tree_changed": false,
+        "quarantine_marker_exists": false,
+        "rejected": true,
+        "result_exists": true
+      },
+      "all_timestamp_bool": {
+        "calls": [],
+        "calls_len": 0,
+        "error": "resume claim timestamp missing",
+        "exception": null,
+        "journal_exists": false,
+        "local_tree_changed": false,
+        "quarantine_marker_exists": false,
+        "rejected": true,
+        "result_exists": true
+      },
+      "all_timestamp_missing": {
+        "calls": [],
+        "calls_len": 0,
+        "error": "resume claim timestamp missing",
+        "exception": null,
+        "journal_exists": false,
+        "local_tree_changed": false,
+        "quarantine_marker_exists": false,
+        "rejected": true,
+        "result_exists": true
+      },
+      "all_wrong_budget": {
+        "calls": [],
+        "calls_len": 0,
+        "error": "resume claim field mismatch: budget_transitions",
+        "exception": null,
+        "journal_exists": false,
+        "local_tree_changed": false,
+        "quarantine_marker_exists": false,
+        "rejected": true,
+        "result_exists": true
+      },
+      "all_wrong_dsha": {
+        "calls": [],
+        "calls_len": 0,
+        "error": "resume claim field mismatch: d_admission_sha256",
+        "exception": null,
+        "journal_exists": false,
+        "local_tree_changed": false,
+        "quarantine_marker_exists": false,
+        "rejected": true,
+        "result_exists": true
+      },
+      "all_wrong_host": {
+        "calls": [],
+        "calls_len": 0,
+        "error": "resume claim field mismatch: host_identity",
+        "exception": null,
+        "journal_exists": false,
+        "local_tree_changed": false,
+        "quarantine_marker_exists": false,
+        "rejected": true,
+        "result_exists": true
+      },
+      "all_wrong_paths": {
+        "calls": [],
+        "calls_len": 0,
+        "error": "resume claim field mismatch: bound_paths",
+        "exception": null,
+        "journal_exists": false,
+        "local_tree_changed": false,
+        "quarantine_marker_exists": false,
+        "rejected": true,
+        "result_exists": true
+      },
+      "all_wrong_root": {
+        "calls": [],
+        "calls_len": 0,
+        "error": "resume claim field mismatch: root_sha256",
+        "exception": null,
+        "journal_exists": false,
+        "local_tree_changed": false,
+        "quarantine_marker_exists": false,
+        "rejected": true,
+        "result_exists": true
+      },
+      "all_wrong_run_id": {
+        "calls": [],
+        "calls_len": 0,
+        "error": "resume claim field mismatch: run_id",
+        "exception": null,
+        "journal_exists": false,
+        "local_tree_changed": false,
+        "quarantine_marker_exists": false,
+        "rejected": true,
+        "result_exists": true
+      },
+      "all_wrong_runner": {
+        "calls": [],
+        "calls_len": 0,
+        "error": "resume claim field mismatch: runner_sha256",
+        "exception": null,
+        "journal_exists": false,
+        "local_tree_changed": false,
+        "quarantine_marker_exists": false,
+        "rejected": true,
+        "result_exists": true
+      },
+      "all_wrong_schema": {
+        "calls": [],
+        "calls_len": 0,
+        "error": "resume claim field mismatch: schema",
+        "exception": null,
+        "journal_exists": false,
+        "local_tree_changed": false,
+        "quarantine_marker_exists": false,
+        "rejected": true,
+        "result_exists": true
+      },
+      "all_wrong_state": {
+        "calls": [],
+        "calls_len": 0,
+        "error": "resume claim field mismatch: state",
+        "exception": null,
+        "journal_exists": false,
+        "local_tree_changed": false,
+        "quarantine_marker_exists": false,
+        "rejected": true,
+        "result_exists": true
+      },
+      "all_wrong_usha": {
+        "calls": [],
+        "calls_len": 0,
+        "error": "resume claim field mismatch: user_authorization_sha256",
+        "exception": null,
+        "journal_exists": false,
+        "local_tree_changed": false,
+        "quarantine_marker_exists": false,
+        "rejected": true,
+        "result_exists": true
+      },
+      "bytes_differ_global": {
+        "calls": [],
+        "calls_len": 0,
+        "error": "resume claim bytes differ",
+        "exception": null,
+        "journal_exists": false,
+        "local_segment2_after_exists": true,
+        "local_segment2_before_exists": true,
+        "local_tree_changed": false,
+        "quarantine_marker_exists": false,
+        "rejected": true,
+        "result_exists": true,
+        "system_exit": "2"
+      },
+      "bytes_differ_local": {
+        "calls": [],
+        "calls_len": 0,
+        "error": "resume claim bytes differ",
+        "exception": null,
+        "journal_exists": false,
+        "local_segment2_after_exists": true,
+        "local_segment2_before_exists": true,
+        "local_tree_changed": false,
+        "quarantine_marker_exists": false,
+        "rejected": true,
+        "result_exists": true,
+        "system_exit": "2"
+      },
+      "missing_global": {
+        "calls": [],
+        "calls_len": 0,
+        "error": "resume claim missing: /root/d_v15_audit/work/resume/v13-claim_missing_global-enpptuoe/global_claim.json",
+        "exception": null,
+        "journal_exists": false,
+        "local_segment2_after_exists": true,
+        "local_segment2_before_exists": true,
+        "local_tree_changed": false,
+        "quarantine_marker_exists": false,
+        "rejected": true,
+        "result_exists": true,
+        "system_exit": "2"
+      },
+      "missing_local": {
+        "calls": [],
+        "calls_len": 0,
+        "error": "resume claim missing: /root/d_v15_audit/work/resume/v13-claim_missing_local-hruufgak/claim_local.json",
+        "exception": null,
+        "journal_exists": false,
+        "local_segment2_after_exists": true,
+        "local_segment2_before_exists": true,
+        "local_tree_changed": false,
+        "quarantine_marker_exists": false,
+        "rejected": true,
+        "result_exists": true,
+        "system_exit": "2"
+      },
+      "missing_remote": {
+        "calls": [],
+        "calls_len": 0,
+        "error": "resume claim missing: /root/d_v15_audit/work/resume/v13-claim_missing_remote-sl7k4wmw/claim_remote.json",
+        "exception": null,
+        "journal_exists": false,
+        "local_segment2_after_exists": true,
+        "local_segment2_before_exists": true,
+        "local_tree_changed": false,
+        "quarantine_marker_exists": false,
+        "rejected": true,
+        "result_exists": true,
+        "system_exit": "2"
+      },
+      "no_retry_false": {
+        "calls": [],
+        "calls_len": 0,
+        "error": "resume claim bytes differ",
+        "exception": null,
+        "journal_exists": false,
+        "local_segment2_after_exists": true,
+        "local_segment2_before_exists": true,
+        "local_tree_changed": false,
+        "quarantine_marker_exists": false,
+        "rejected": true,
+        "result_exists": true,
+        "system_exit": "2"
+      },
+      "noncanonical": {
+        "calls": [],
+        "calls_len": 0,
+        "error": "resume claim bytes differ",
+        "exception": null,
+        "journal_exists": false,
+        "local_segment2_after_exists": true,
+        "local_segment2_before_exists": true,
+        "local_tree_changed": false,
+        "quarantine_marker_exists": false,
+        "rejected": true,
+        "result_exists": true,
+        "system_exit": "2"
+      },
+      "old_v12_claim_bytes": {
+        "calls": [],
+        "error": "resume claim field mismatch: runner_sha256",
+        "exception": null,
+        "journal_exists": false,
+        "local_tree_changed": false,
+        "quarantine_marker_exists": false,
+        "rejected": true,
+        "result_exists": true,
+        "system_exit": "2"
+      },
+      "one_shot_false": {
+        "calls": [],
+        "calls_len": 0,
+        "error": "resume claim bytes differ",
+        "exception": null,
+        "journal_exists": false,
+        "local_segment2_after_exists": true,
+        "local_segment2_before_exists": true,
+        "local_tree_changed": false,
+        "quarantine_marker_exists": false,
+        "rejected": true,
+        "result_exists": true,
+        "system_exit": "2"
+      },
+      "timestamp_bool": {
+        "calls": [],
+        "calls_len": 0,
+        "error": "resume claim bytes differ",
+        "exception": null,
+        "journal_exists": false,
+        "local_segment2_after_exists": true,
+        "local_segment2_before_exists": true,
+        "local_tree_changed": false,
+        "quarantine_marker_exists": false,
+        "rejected": true,
+        "result_exists": true,
+        "system_exit": "2"
+      },
+      "timestamp_missing": {
+        "calls": [],
+        "calls_len": 0,
+        "error": "resume claim bytes differ",
+        "exception": null,
+        "journal_exists": false,
+        "local_segment2_after_exists": true,
+        "local_segment2_before_exists": true,
+        "local_tree_changed": false,
+        "quarantine_marker_exists": false,
+        "rejected": true,
+        "result_exists": true,
+        "system_exit": "2"
+      },
+      "wrong_budget": {
+        "calls": [],
+        "calls_len": 0,
+        "error": "resume claim bytes differ",
+        "exception": null,
+        "journal_exists": false,
+        "local_segment2_after_exists": true,
+        "local_segment2_before_exists": true,
+        "local_tree_changed": false,
+        "quarantine_marker_exists": false,
+        "rejected": true,
+        "result_exists": true,
+        "system_exit": "2"
+      },
+      "wrong_dsha": {
+        "calls": [],
+        "calls_len": 0,
+        "error": "resume claim bytes differ",
+        "exception": null,
+        "journal_exists": false,
+        "local_segment2_after_exists": true,
+        "local_segment2_before_exists": true,
+        "local_tree_changed": false,
+        "quarantine_marker_exists": false,
+        "rejected": true,
+        "result_exists": true,
+        "system_exit": "2"
+      },
+      "wrong_host": {
+        "calls": [],
+        "calls_len": 0,
+        "error": "resume claim bytes differ",
+        "exception": null,
+        "journal_exists": false,
+        "local_segment2_after_exists": true,
+        "local_segment2_before_exists": true,
+        "local_tree_changed": false,
+        "quarantine_marker_exists": false,
+        "rejected": true,
+        "result_exists": true,
+        "system_exit": "2"
+      },
+      "wrong_paths": {
+        "calls": [],
+        "calls_len": 0,
+        "error": "resume claim bytes differ",
+        "exception": null,
+        "journal_exists": false,
+        "local_segment2_after_exists": true,
+        "local_segment2_before_exists": true,
+        "local_tree_changed": false,
+        "quarantine_marker_exists": false,
+        "rejected": true,
+        "result_exists": true,
+        "system_exit": "2"
+      },
+      "wrong_root": {
+        "calls": [],
+        "calls_len": 0,
+        "error": "resume claim bytes differ",
+        "exception": null,
+        "journal_exists": false,
+        "local_segment2_after_exists": true,
+        "local_segment2_before_exists": true,
+        "local_tree_changed": false,
+        "quarantine_marker_exists": false,
+        "rejected": true,
+        "result_exists": true,
+        "system_exit": "2"
+      },
+      "wrong_run_id": {
+        "calls": [],
+        "calls_len": 0,
+        "error": "resume claim bytes differ",
+        "exception": null,
+        "journal_exists": false,
+        "local_segment2_after_exists": true,
+        "local_segment2_before_exists": true,
+        "local_tree_changed": false,
+        "quarantine_marker_exists": false,
+        "rejected": true,
+        "result_exists": true,
+        "system_exit": "2"
+      },
+      "wrong_runner": {
+        "calls": [],
+        "calls_len": 0,
+        "error": "resume claim bytes differ",
+        "exception": null,
+        "journal_exists": false,
+        "local_segment2_after_exists": true,
+        "local_segment2_before_exists": true,
+        "local_tree_changed": false,
+        "quarantine_marker_exists": false,
+        "rejected": true,
+        "result_exists": true,
+        "system_exit": "2"
+      },
+      "wrong_schema": {
+        "calls": [],
+        "calls_len": 0,
+        "error": "resume claim bytes differ",
+        "exception": null,
+        "journal_exists": false,
+        "local_segment2_after_exists": true,
+        "local_segment2_before_exists": true,
+        "local_tree_changed": false,
+        "quarantine_marker_exists": false,
+        "rejected": true,
+        "result_exists": true,
+        "system_exit": "2"
+      },
+      "wrong_state": {
+        "calls": [],
+        "calls_len": 0,
+        "error": "resume claim bytes differ",
+        "exception": null,
+        "journal_exists": false,
+        "local_segment2_after_exists": true,
+        "local_segment2_before_exists": true,
+        "local_tree_changed": false,
+        "quarantine_marker_exists": false,
+        "rejected": true,
+        "result_exists": true,
+        "system_exit": "2"
+      },
+      "wrong_usha": {
+        "calls": [],
+        "calls_len": 0,
+        "error": "resume claim bytes differ",
+        "exception": null,
+        "journal_exists": false,
+        "local_segment2_after_exists": true,
+        "local_segment2_before_exists": true,
+        "local_tree_changed": false,
+        "quarantine_marker_exists": false,
+        "rejected": true,
+        "result_exists": true,
+        "system_exit": "2"
+      }
+    },
+    "happy_k1_attach_and_terminal": {
+      "attempt_count": 10,
+      "calls": [
+        [
+          5,
+          4,
+          125076695771008
+        ],
+        [
+          6,
+          5,
+          125076695771008
+        ],
+        [
+          7,
+          6,
+          125076695771008
+        ],
+        [
+          8,
+          7,
+          125076695771008
+        ],
+        [
+          9,
+          8,
+          125076695771008
+        ],
+        [
+          10,
+          9,
+          125076695771008
+        ]
+      ],
+      "completed": 10,
+      "error": null,
+      "exception": null,
+      "fallback_exists": false,
+      "final_verified_steps": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "host_fallback_exists": false,
+      "journal": {
+        "chain_head_matches": true,
+        "last_count": 4,
+        "last_published_segment": 1
+      },
+      "journal_files": [
+        "result.json.RESUME_0001.json"
+      ],
+      "old_prefix_unchanged": true,
+      "post_resume_segment_payload_local_bytes": 16797,
+      "post_resume_segment_payload_mirror_bytes": 16797,
+      "publication_summary": 3,
+      "publication_uncertain": null,
+      "publisher_count": 10,
+      "publisher_initial_head": "5fd0f43f9d086f89b140a4c6b0eaf1977fbbf730",
+      "publisher_initialized": true,
+      "publisher_seq": 3,
+      "quarantine_dirs": [
+        "result.json.RESUME_QUARANTINE/resume_0001"
+      ],
+      "quarantined_files_ok": true,
+      "receipt_count": 3,
+      "remote_commit_count": 7,
+      "remote_tip": "ab5484ead218f282c7eabc8e581c77db3fbca729",
+      "result_exists": true,
+      "resume_index": 1,
+      "resume_journal_path": "/root/d_v15_audit/work/resume/v13-happy1-sd692xlg/result.json.RESUME_0001.json",
+      "resume_moved": [
+        {
+          "destination": "/root/d_v15_audit/work/resume/v13-happy1-sd692xlg/result.json.RESUME_QUARANTINE/resume_0001/archive/segment_00002",
+          "source": "/root/d_v15_audit/work/resume/v13-happy1-sd692xlg/archive/segment_00002"
+        },
+        {
+          "destination": "/root/d_v15_audit/work/resume/v13-happy1-sd692xlg/result.json.RESUME_QUARANTINE/resume_0001/cold_archive/segment_00002",
+          "source": "/root/d_v15_audit/work/resume/v13-happy1-sd692xlg/cold_archive/segment_00002"
+        }
+      ],
+      "resumed_from_count": 4,
+      "resumed_from_segment": 1,
+      "returned": true,
+      "scratch_dirs": [
+        "result.json.PUBLISH_SCRATCH_RESUME_0001"
+      ],
+      "state": "PASS_FIXTURE_REPLAY_ONLY_NOT_ADMITTED",
+      "storage_before_receipt": {
+        "accounting_uncertain": false,
+        "allocated_bytes": 1073152,
+        "bounded_git_scratch": null,
+        "effective_allocated_bytes": 1073152,
+        "effective_logical_bytes": 171850,
+        "logical_bytes": 171850,
+        "receipt_reserve_bytes": 1048576,
+        "reserved_allocated_bytes": 0,
+        "reserved_logical_bytes": 0,
+        "retained_allocated_bytes": 0,
+        "retained_inodes": 0,
+        "retained_logical_bytes": 0,
+        "tracked_paths": 311,
+        "uncertain_operations": 0,
+        "unique_inodes": 259
+      },
+      "system_exit": null,
+      "terminal": true
+    },
+    "happy_k2_two_receipt_prefix": {
+      "attempt_count": 10,
+      "calls": [
+        9,
+        10
+      ],
+      "completed": 10,
+      "error": null,
+      "exception": null,
+      "fallback_exists": false,
+      "host_fallback_exists": false,
+      "journal_files": [
+        "result.json.RESUME_0001.json"
+      ],
+      "publication_summary": 3,
+      "publication_uncertain": null,
+      "publisher_seq": 3,
+      "quarantine_dirs": [
+        "result.json.RESUME_QUARANTINE/resume_0001"
+      ],
+      "quarantined_seg": [
+        "result.json.RESUME_QUARANTINE/resume_0001/archive",
+        "result.json.RESUME_QUARANTINE/resume_0001/archive/segment_00003",
+        "result.json.RESUME_QUARANTINE/resume_0001/archive/segment_00003/.event_00005.json.gz.partial",
+        "result.json.RESUME_QUARANTINE/resume_0001/archive/segment_00003/attempt_00005.json",
+        "result.json.RESUME_QUARANTINE/resume_0001/archive/segment_00003/partial_tail.bin",
+        "result.json.RESUME_QUARANTINE/resume_0001/cold_archive",
+        "result.json.RESUME_QUARANTINE/resume_0001/cold_archive/segment_00003",
+        "result.json.RESUME_QUARANTINE/resume_0001/cold_archive/segment_00003/.event_00005.json.gz.partial",
+        "result.json.RESUME_QUARANTINE/resume_0001/cold_archive/segment_00003/partial_tail.bin"
+      ],
+      "receipt_count": 3,
+      "remote_commit_count": 7,
+      "remote_tip": "6c17e2f108e39651aa6de9dc82cc7b822b63b607",
+      "result_exists": true,
+      "resume_index": 1,
+      "resume_journal_path": "/root/d_v15_audit/work/resume/v13-happy2-g6vev2gi/result.json.RESUME_0001.json",
+      "resume_moved": [
+        {
+          "destination": "/root/d_v15_audit/work/resume/v13-happy2-g6vev2gi/result.json.RESUME_QUARANTINE/resume_0001/archive/segment_00003",
+          "source": "/root/d_v15_audit/work/resume/v13-happy2-g6vev2gi/archive/segment_00003"
+        },
+        {
+          "destination": "/root/d_v15_audit/work/resume/v13-happy2-g6vev2gi/result.json.RESUME_QUARANTINE/resume_0001/cold_archive/segment_00003",
+          "source": "/root/d_v15_audit/work/resume/v13-happy2-g6vev2gi/cold_archive/segment_00003"
+        }
+      ],
+      "resumed_from_count": 8,
+      "resumed_from_segment": 2,
+      "returned": true,
+      "scratch_dirs": [
+        "result.json.PUBLISH_SCRATCH_RESUME_0001"
+      ],
+      "state": "PASS_FIXTURE_REPLAY_ONLY_NOT_ADMITTED",
+      "system_exit": null,
+      "terminal": true
+    },
+    "receipt_attacks": {
+      "chain_hash_mismatch_with_quarantine_side_effect": {
+        "attempt_count": 0,
+        "calls": [],
+        "completed": 0,
+        "error": "resume receipt chain invalid: {\"chain_head\": \"8bec3692dc2fbd5e0a962d19835181c897e8edd12704e4a4ba4dfe89a0c3f21e\", \"chain_valid\": false, \"complete\": false, \"disk_file_count\": 2, \"error_count\": 2, \"errors_first\": [\"segment 1: manifest sha\", \"segment 2: previous receipt hash link\"], \"expected_count\": 2, \"last_count\": null, \"last_head\": null, \"last_manifest_sha256\": null, \"last_published_commit\": null, \"last_segment\": null, \"last_staged\": null, \"missing_count\": 0, \"missing_first\": [], \"present_count\": 2, \"schema\": \"UH2_RECEIPT_CHAIN_VERIFY_V1\", \"unexpected_files\": []}",
+        "exception": null,
+        "fallback_exists": false,
+        "host_fallback_exists": false,
+        "journal_files": [],
+        "publication_summary": null,
+        "publication_uncertain": false,
+        "quarantine_dirs": [],
+        "receipt_count": 2,
+        "rejected": true,
+        "remote_commit_count": 5,
+        "remote_tip": "9dcbfa301b80ded5549389aedb146994d19e2c59",
+        "result_exists": true,
+        "resume_index": null,
+        "resume_journal_path": null,
+        "resume_moved": null,
+        "resumed_from_count": null,
+        "resumed_from_segment": null,
+        "returned": false,
+        "scratch_dirs": [],
+        "state": "FAILED",
+        "system_exit": "2",
+        "terminal": null
+      },
+      "extra_segment_shape_receipt": {
+        "attempt_count": 0,
+        "calls": [],
+        "completed": 0,
+        "error": "resume last receipt count None != 8",
+        "exception": null,
+        "fallback_exists": false,
+        "host_fallback_exists": false,
+        "journal_files": [],
+        "publication_summary": null,
+        "publication_uncertain": false,
+        "quarantine_dirs": [],
+        "quarantine_marker_moved": null,
+        "receipt_count": 2,
+        "rejected": true,
+        "remote_commit_count": 3,
+        "remote_tip": "5630475cca22ee8d119053a81f8af1979e708d78",
+        "result_exists": true,
+        "resume_index": null,
+        "resume_journal_path": null,
+        "resume_moved": null,
+        "resumed_from_count": null,
+        "resumed_from_segment": null,
+        "returned": false,
+        "scratch_dirs": [],
+        "state": "FAILED",
+        "system_exit": "2",
+        "terminal": null
+      },
+      "gap_missing_first_of_two": {
+        "attempt_count": 0,
+        "calls": [],
+        "completed": 0,
+        "error": "resume receipt segments not contiguous",
+        "exception": null,
+        "fallback_exists": false,
+        "host_fallback_exists": false,
+        "journal_files": [],
+        "publication_summary": null,
+        "publication_uncertain": false,
+        "quarantine_dirs": [],
+        "receipt_count": 1,
+        "rejected": true,
+        "remote_commit_count": 5,
+        "remote_tip": "9dcbfa301b80ded5549389aedb146994d19e2c59",
+        "result_exists": true,
+        "resume_index": null,
+        "resume_journal_path": null,
+        "resume_moved": null,
+        "resumed_from_count": null,
+        "resumed_from_segment": null,
+        "returned": false,
+        "scratch_dirs": [],
+        "state": "FAILED",
+        "system_exit": "2",
+        "terminal": null
+      },
+      "missing_receipt": {
+        "attempt_count": 0,
+        "calls": [],
+        "completed": 0,
+        "error": "no published segment receipts to resume",
+        "exception": null,
+        "fallback_exists": false,
+        "host_fallback_exists": false,
+        "journal_files": [],
+        "publication_summary": null,
+        "publication_uncertain": false,
+        "quarantine_dirs": [],
+        "quarantine_marker_moved": null,
+        "receipt_count": 0,
+        "rejected": true,
+        "remote_commit_count": 3,
+        "remote_tip": "5630475cca22ee8d119053a81f8af1979e708d78",
+        "result_exists": true,
+        "resume_index": null,
+        "resume_journal_path": null,
+        "resume_moved": null,
+        "resumed_from_count": null,
+        "resumed_from_segment": null,
+        "returned": false,
+        "scratch_dirs": [],
+        "state": "FAILED",
+        "system_exit": "2",
+        "terminal": null
+      },
+      "noncanonical_last_receipt": {
+        "attempt_count": 0,
+        "calls": [],
+        "completed": 0,
+        "error": "resume last receipt noncanonical",
+        "exception": null,
+        "fallback_exists": false,
+        "host_fallback_exists": false,
+        "journal_files": [],
+        "publication_summary": null,
+        "publication_uncertain": false,
+        "quarantine_dirs": [],
+        "quarantine_marker_moved": null,
+        "receipt_count": 1,
+        "rejected": true,
+        "remote_commit_count": 3,
+        "remote_tip": "5630475cca22ee8d119053a81f8af1979e708d78",
+        "result_exists": true,
+        "resume_index": null,
+        "resume_journal_path": null,
+        "resume_moved": null,
+        "resumed_from_count": null,
+        "resumed_from_segment": null,
+        "returned": false,
+        "scratch_dirs": [],
+        "state": "FAILED",
+        "system_exit": "2",
+        "terminal": null
+      },
+      "unexpected_receipt_file": {
+        "attempt_count": 0,
+        "calls": [],
+        "completed": 0,
+        "error": "unexpected receipt file in resume: extra.txt",
+        "exception": null,
+        "fallback_exists": false,
+        "host_fallback_exists": false,
+        "journal_files": [],
+        "publication_summary": null,
+        "publication_uncertain": false,
+        "quarantine_dirs": [],
+        "quarantine_marker_moved": null,
+        "receipt_count": 1,
+        "rejected": true,
+        "remote_commit_count": 3,
+        "remote_tip": "5630475cca22ee8d119053a81f8af1979e708d78",
+        "result_exists": true,
+        "resume_index": null,
+        "resume_journal_path": null,
+        "resume_moved": null,
+        "resumed_from_count": null,
+        "resumed_from_segment": null,
+        "returned": false,
+        "scratch_dirs": [],
+        "state": "FAILED",
+        "system_exit": "2",
+        "terminal": null
+      },
+      "wrong_last_count": {
+        "attempt_count": 0,
+        "calls": [],
+        "completed": 0,
+        "error": "resume last receipt count 3 != 4",
+        "exception": null,
+        "fallback_exists": false,
+        "host_fallback_exists": false,
+        "journal_files": [],
+        "publication_summary": null,
+        "publication_uncertain": false,
+        "quarantine_dirs": [],
+        "quarantine_marker_moved": null,
+        "receipt_count": 1,
+        "rejected": true,
+        "remote_commit_count": 3,
+        "remote_tip": "5630475cca22ee8d119053a81f8af1979e708d78",
+        "result_exists": true,
+        "resume_index": null,
+        "resume_journal_path": null,
+        "resume_moved": null,
+        "resumed_from_count": null,
+        "resumed_from_segment": null,
+        "returned": false,
+        "scratch_dirs": [],
+        "state": "FAILED",
+        "system_exit": "2",
+        "terminal": null
+      }
+    },
+    "repeated_resume_index_and_partial_quarantine": {
+      "first": {
+        "calls": [
+          5
+        ],
+        "local_segment2_attempt_exists": true,
+        "quarantine_dirs": [
+          "result.json.RESUME_QUARANTINE/resume_0001",
+          "result.json.RESUME_QUARANTINE/resume_0002"
+        ],
+        "result_exists": false,
+        "system_exit": "143"
+      },
+      "second": {
+        "accepted": true,
+        "attempt_count": 10,
+        "calls": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "completed": 10,
+        "error": null,
+        "exception": null,
+        "fallback_exists": false,
+        "host_fallback_exists": false,
+        "journal_files": [
+          "result.json.RESUME_0001.json",
+          "result.json.RESUME_0002.json"
+        ],
+        "publication_summary": 3,
+        "publication_uncertain": null,
+        "quarantine_dirs": [
+          "result.json.RESUME_QUARANTINE/resume_0001",
+          "result.json.RESUME_QUARANTINE/resume_0002"
+        ],
+        "quarantine_dirs_after": [
+          "result.json.RESUME_QUARANTINE/resume_0001",
+          "result.json.RESUME_QUARANTINE/resume_0002"
+        ],
+        "receipt_count": 3,
+        "remote_commit_count": 7,
+        "remote_tip": "501a7df24867326215d4cc87f2d8692fcea7f440",
+        "result_exists": true,
+        "resume_index": 2,
+        "resume_journal_path": "/root/d_v15_audit/work/resume/v13-resume_twice-901h6zqs/result.json.RESUME_0002.json",
+        "resume_moved": [
+          {
+            "destination": "/root/d_v15_audit/work/resume/v13-resume_twice-901h6zqs/result.json.RESUME_QUARANTINE/resume_0002/archive/segment_00002",
+            "source": "/root/d_v15_audit/work/resume/v13-resume_twice-901h6zqs/archive/segment_00002"
+          }
+        ],
+        "resumed_from_count": 4,
+        "resumed_from_segment": 1,
+        "returned": true,
+        "scratch_dirs": [
+          "result.json.PUBLISH_SCRATCH_RESUME_0001",
+          "result.json.PUBLISH_SCRATCH_RESUME_0002"
+        ],
+        "state": "PASS_FIXTURE_REPLAY_ONLY_NOT_ADMITTED",
+        "system_exit": null,
+        "terminal": true
+      }
+    },
+    "resume_existing_result_refused": {
+      "calls": [],
+      "local_segment2_still": true,
+      "quarantine_exists": false,
+      "rejected": true,
+      "result_bytes": "{\"state\":\"EXISTING\"}\n",
+      "system_exit": "REFUSED: resume requires absent result/audit attachments"
+    },
+    "terminal_536_synthetic_chain": {
+      "chain_valid": true,
+      "complete": true,
+      "exact_536_synthetic_all_present": true,
+      "expected_segments_runner": 536,
+      "missing_count": 0,
+      "missing_mid": {
+        "complete": false,
+        "missing_first": [
+          268
+        ],
+        "present_count": 535,
+        "terminal_complete": false
+      },
+      "present_count": 536,
+      "remote_matches_expected": true,
+      "tampered_receipt": {
+        "chain_valid": false,
+        "complete": false,
+        "error_count": 137
+      },
+      "terminal_complete": true,
+      "wrong_count": {
+        "complete": false,
+        "missing_count": 1,
+        "present_count": 534
+      }
+    },
+    "v15_history_coherent_fake_names_boundary": {
+      "accepted": true,
+      "attempt_count": 10,
+      "calls": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "completed": 10,
+      "error": null,
+      "exception": null,
+      "fake_history": {
+        "fake_manifest": {
+          "anchor": "1cb2dde6da75afcdb6fdf8cc1b74f4457aa804d1fdd9d84cdbdc998787162910",
+          "dirs": [],
+          "end": 4,
+          "files": [
+            {
+              "chunks": [
+                "0000000000000000000000000000000000000000000000000000000000000000"
+              ],
+              "path": "boundary_00000.json.gz",
+              "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+              "size": 1
+            },
+            {
+              "chunks": [
+                "0000000000000000000000000000000000000000000000000000000000000000"
+              ],
+              "path": "identity.json",
+              "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+              "size": 1
+            },
+            {
+              "chunks": [
+                "0000000000000000000000000000000000000000000000000000000000000000"
+              ],
+              "path": "segment_00001/CLOSE.json",
+              "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+              "size": 1
+            },
+            {
+              "chunks": [
+                "0000000000000000000000000000000000000000000000000000000000000000"
+              ],
+              "path": "segment_00001/attempt_00001.json",
+              "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+              "size": 1
+            },
+            {
+              "chunks": [
+                "0000000000000000000000000000000000000000000000000000000000000000"
+              ],
+              "path": "segment_00001/attempt_00002.json",
+              "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+              "size": 1
+            },
+            {
+              "chunks": [
+                "0000000000000000000000000000000000000000000000000000000000000000"
+              ],
+              "path": "segment_00001/attempt_00003.json",
+              "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+              "size": 1
+            },
+            {
+              "chunks": [
+                "0000000000000000000000000000000000000000000000000000000000000000"
+              ],
+              "path": "segment_00001/attempt_00004.json",
+              "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+              "size": 1
+            },
+            {
+              "chunks": [
+                "0000000000000000000000000000000000000000000000000000000000000000"
+              ],
+              "path": "segment_00001/boundary_00001.json.gz",
+              "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+              "size": 1
+            },
+            {
+              "chunks": [
+                "0000000000000000000000000000000000000000000000000000000000000000"
+              ],
+              "path": "segment_00001/boundary_00002.json.gz",
+              "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+              "size": 1
+            },
+            {
+              "chunks": [
+                "0000000000000000000000000000000000000000000000000000000000000000"
+              ],
+              "path": "segment_00001/boundary_00003.json.gz",
+              "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+              "size": 1
+            },
+            {
+              "chunks": [
+                "0000000000000000000000000000000000000000000000000000000000000000"
+              ],
+              "path": "segment_00001/boundary_00004.json.gz",
+              "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+              "size": 1
+            },
+            {
+              "chunks": [
+                "0000000000000000000000000000000000000000000000000000000000000000"
+              ],
+              "path": "segment_00001/event_00001.json.gz",
+              "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+              "size": 1
+            },
+            {
+              "chunks": [
+                "0000000000000000000000000000000000000000000000000000000000000000"
+              ],
+              "path": "segment_00001/event_00002.json.gz",
+              "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+              "size": 1
+            },
+            {
+              "chunks": [
+                "0000000000000000000000000000000000000000000000000000000000000000"
+              ],
+              "path": "segment_00001/event_00003.json.gz",
+              "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+              "size": 1
+            },
+            {
+              "chunks": [
+                "0000000000000000000000000000000000000000000000000000000000000000"
+              ],
+              "path": "segment_00001/event_00004.json.gz",
+              "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+              "size": 1
+            },
+            {
+              "chunks": [
+                "0000000000000000000000000000000000000000000000000000000000000000"
+              ],
+              "path": "segment_00001/verified_00001.json",
+              "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+              "size": 1
+            },
+            {
+              "chunks": [
+                "0000000000000000000000000000000000000000000000000000000000000000"
+              ],
+              "path": "segment_00001/verified_00002.json",
+              "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+              "size": 1
+            },
+            {
+              "chunks": [
+                "0000000000000000000000000000000000000000000000000000000000000000"
+              ],
+              "path": "segment_00001/verified_00003.json",
+              "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+              "size": 1
+            },
+            {
+              "chunks": [
+                "0000000000000000000000000000000000000000000000000000000000000000"
+              ],
+              "path": "segment_00001/verified_00004.json",
+              "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+              "size": 1
+            }
+          ],
+          "previous": "358b7712220fda101d98419c295c8dbf0f97ffb13fa78e520add5ad0a4febbd0",
+          "root": "fff0cbbebb4e21215834e157f62e832a5b72379dc982a340bea12fefa8b95681",
+          "run_id": "fixture-v13-template_K1_size4_b10",
+          "schema": "UH2_I08_CLOSED_SEGMENT_FIXTURE_V1",
+          "segment": 1,
+          "start": 1
+        },
+        "fake_published": "c2cd727888c4f4732f7e234a38a20a9d489f5f2d",
+        "fake_root_commit": "5fd0f43f9d086f89b140a4c6b0eaf1977fbbf730",
+        "fake_staged": "3c562aefb4bb45c027fdcecae03353c12961884d",
+        "fake_tree_files": [
+          "data/STATE.json",
+          "data/segment_00001/manifest.json"
+        ],
+        "manifest_bytes": 4232,
+        "manifest_sha256": "15bf62f557e8ae465e4b1c28597bc96f62240be264175baa6b0c49f28eb7ed67"
+      },
+      "fallback_exists": false,
+      "final_remote_manifest": "{\"anchor\":\"1cb2dde6da75afcdb6fdf8cc1b74f4457aa804d1fdd9d84cdbdc998787162910\",\"dirs\":[],\"end\":4,\"files\":[{\"chunks\":[\"0000000000000000000000000000000000000000000000000000000000000000\"],\"path\":\"boundary_00000.json.gz\",\"sha\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"size\":1},{\"chunks\":[\"0000000000000000000000000000000000000000000000000000000000000000\"],\"path\":\"identity.json\",\"sha\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"size\":1},{\"chunks\":[\"0000000000000000000000000000000000000000000000000000000000000000\"],\"path\":\"segment_00001/CLOSE.json\",\"sha\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"size\":1},{\"chunks\":[\"0000000000000000000000000000000000000000000000000000000000000000\"],\"path\":\"segment_00001/attempt_00001.json\",\"sha\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"size\":1},{\"chunks\":[\"0000000000000000000000000000000000000000000000000000000000000000\"],\"path\":\"segment_00001/attempt_00002.json\",\"sha\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"size\":1},{\"chunks\":[\"0000000000000000000000000000000000000000000000000000000000000000\"],\"path\":\"segment_00001/attempt_00003.json\",\"sha\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"size\":1},{\"chunks\":[\"0000000000000000000000000000000000000000000000000000000000000000\"],\"path\":\"segment_00001/attempt_00004.json\",\"sha\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"size\":1},{\"chunks\":[\"0000000000000000000000000000000000000000000000000000000000000000\"],\"path\":\"segment_00001/boundary_00001.json.gz\",\"sha\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"size\":1},{\"chunks\":[\"0000000000000000000000000000000000000000000000000000000000000000\"],\"path\":\"segment_00001/boundary_00002.json.gz\",\"sha\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"size\":1},{\"chunks\":[\"0000000000000000000000000000000000000000000000000000000000000000\"],\"path\":\"segment_00001/boundary_00003.json.gz\",\"sha\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"size\":1},{\"chunks\":[\"0000000000000000000000000000000000000000000000000000000000000000\"],\"path\":\"segment_00001/boundary_00004.json.gz\",\"sha\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"size\":1},{\"chunks\":[\"0000000000000000000000000000000000000000000000000000000000000000\"],\"path\":\"segment_00001/event_00001.json.gz\",\"sha\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"size\":1},{\"chunks\":[\"0000000000000000000000000000000000000000000000000000000000000000\"],\"path\":\"segment_00001/event_00002.json.gz\",\"sha\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"size\":1},{\"chunks\":[\"0000000000000000000000000000000000000000000000000000000000000000\"],\"path\":\"segment_00001/event_00003.json.gz\",\"sha\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"size\":1},{\"chunks\":[\"0000000000000000000000000000000000000000000000000000000000000000\"],\"path\":\"segment_00001/event_00004.json.gz\",\"sha\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"size\":1},{\"chunks\":[\"0000000000000000000000000000000000000000000000000000000000000000\"],\"path\":\"segment_00001/verified_00001.json\",\"sha\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"size\":1},{\"chunks\":[\"0000000000000000000000000000000000000000000000000000000000000000\"],\"path\":\"segment_00001/verified_00002.json\",\"sha\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"size\":1},{\"chunks\":[\"0000000000000000000000000000000000000000000000000000000000000000\"],\"path\":\"segment_00001/verified_00003.json\",\"sha\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"size\":1},{\"chunks\":[\"0000000000000000000000000000000000000000000000000000000000000000\"],\"path\":\"segment_00001/verified_00004.json\",\"sha\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"size\":1}],\"previous\":\"358b7712220fda101d98419c295c8dbf0f97ffb13fa78e520add5ad0a4febbd0\",\"root\":\"fff0cbbebb4e21215834e157f62e832a5b72379dc982a340bea12fefa8b95681\",\"run_id\":\"fixture-v13-template_K1_size4_b10\",\"schema\":\"UH2_I08_CLOSED_SEGMENT_FIXTURE_V1\",\"segment\":1,\"start\":1}",
+      "host_fallback_exists": false,
+      "journal_files": [
+        "result.json.RESUME_0001.json"
+      ],
+      "publication_summary": 3,
+      "publication_uncertain": null,
+      "quarantine_dirs": [
+        "result.json.RESUME_QUARANTINE/resume_0001"
+      ],
+      "receipt_count": 3,
+      "remote_commit_count": 7,
+      "remote_commit_count_after": 7,
+      "remote_tip": "2f3636920f7471c76f9e465b55dc06d96fa9f450",
+      "remote_tip_after": "2f3636920f7471c76f9e465b55dc06d96fa9f450",
+      "result_exists": true,
+      "result_state": "PASS_FIXTURE_REPLAY_ONLY_NOT_ADMITTED",
+      "resume_index": 1,
+      "resume_journal_path": "/root/d_v15_audit/work/resume/v13-hist_fake_names_minimal-2vcbz0oa/result.json.RESUME_0001.json",
+      "resume_moved": [
+        {
+          "destination": "/root/d_v15_audit/work/resume/v13-hist_fake_names_minimal-2vcbz0oa/result.json.RESUME_QUARANTINE/resume_0001/archive/segment_00002",
+          "source": "/root/d_v15_audit/work/resume/v13-hist_fake_names_minimal-2vcbz0oa/archive/segment_00002"
+        },
+        {
+          "destination": "/root/d_v15_audit/work/resume/v13-hist_fake_names_minimal-2vcbz0oa/result.json.RESUME_QUARANTINE/resume_0001/cold_archive/segment_00002",
+          "source": "/root/d_v15_audit/work/resume/v13-hist_fake_names_minimal-2vcbz0oa/cold_archive/segment_00002"
+        }
+      ],
+      "resumed_from_count": 4,
+      "resumed_from_segment": 1,
+      "returned": true,
+      "scratch_dirs": [
+        "result.json.PUBLISH_SCRATCH_RESUME_0001"
+      ],
+      "state": "PASS_FIXTURE_REPLAY_ONLY_NOT_ADMITTED",
+      "system_exit": null,
+      "terminal": true,
+      "terminal_complete": true
+    },
+    "v15_history_existing_commits_wrong_parent_k2": {
+      "attempt_count": 0,
+      "calls": [],
+      "cold_unchanged": true,
+      "completed": 0,
+      "error": "staged parent is not previous published",
+      "exception": null,
+      "existing_commits_fetched": {
+        "9dcbfa301b80ded5549389aedb146994d19e2c59": true,
+        "b95c8a234fb68d15d34f044a9d1ac50069364feb": true
+      },
+      "fallback_exists": false,
+      "host_fallback_exists": false,
+      "journal_files": [],
+      "local_unchanged": true,
+      "publication_summary": 2,
+      "publication_uncertain": true,
+      "quarantine_dirs": [],
+      "quarantine_exists": false,
+      "receipt_count": 2,
+      "remote_commit_count": 5,
+      "remote_tip": "9dcbfa301b80ded5549389aedb146994d19e2c59",
+      "result_exists": true,
+      "result_state": "FAILED",
+      "resume_index": null,
+      "resume_journal_path": null,
+      "resume_moved": null,
+      "resumed_from_count": 8,
+      "resumed_from_segment": 2,
+      "returned": false,
+      "scratch_dirs": [
+        "result.json.PUBLISH_SCRATCH_RESUME_0001"
+      ],
+      "state": "FAILED",
+      "system_exit": "2",
+      "terminal": null
+    },
+    "v15_history_fake_manifest_field_mismatches": {
+      "anchor_mismatch": {
+        "attempt_count": 0,
+        "calls": [],
+        "cold_unchanged": true,
+        "completed": 0,
+        "error": "published manifest anchor/segment/count/previous mismatch 1",
+        "exception": null,
+        "fake_history": {
+          "fake_manifest": {
+            "anchor": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "dirs": [],
+            "end": 4,
+            "files": [],
+            "previous": "358b7712220fda101d98419c295c8dbf0f97ffb13fa78e520add5ad0a4febbd0",
+            "root": "fff0cbbebb4e21215834e157f62e832a5b72379dc982a340bea12fefa8b95681",
+            "run_id": "fixture-v13-template_K1_size4_b10",
+            "schema": "UH2_I08_CLOSED_SEGMENT_FIXTURE_V1",
+            "segment": 1,
+            "start": 1
+          },
+          "fake_published": "3e7c01807b51ea1b37c0568aecac5fc310706f87",
+          "fake_root_commit": "5fd0f43f9d086f89b140a4c6b0eaf1977fbbf730",
+          "fake_staged": "95050275b99faa7dc1d00884a58c1aad26bec9bf",
+          "fake_tree_files": [
+            "data/STATE.json",
+            "data/segment_00001/manifest.json"
+          ],
+          "manifest_bytes": 370,
+          "manifest_sha256": "ac497f1b5c9adff245998e49195272805961e99b31ddedfaae46813e8721319d"
+        },
+        "fallback_exists": false,
+        "host_fallback_exists": false,
+        "journal_exists": false,
+        "journal_files": [],
+        "local_unchanged": true,
+        "publication_summary": 1,
+        "publication_uncertain": true,
+        "quarantine_dirs": [],
+        "quarantine_exists": false,
+        "receipt_count": 1,
+        "remote_commit_count": 3,
+        "remote_tip": "3e7c01807b51ea1b37c0568aecac5fc310706f87",
+        "result_exists": true,
+        "result_state": "FAILED",
+        "resume_index": null,
+        "resume_journal_path": null,
+        "resume_moved": null,
+        "resumed_from_count": 4,
+        "resumed_from_segment": 1,
+        "returned": false,
+        "scratch_dirs": [
+          "result.json.PUBLISH_SCRATCH_RESUME_0001"
+        ],
+        "state": "FAILED",
+        "system_exit": "2",
+        "terminal": null
+      },
+      "end_mismatch": {
+        "attempt_count": 0,
+        "calls": [],
+        "cold_unchanged": true,
+        "completed": 0,
+        "error": "published manifest anchor/segment/count/previous mismatch 1",
+        "exception": null,
+        "fake_history": {
+          "fake_manifest": {
+            "anchor": "1cb2dde6da75afcdb6fdf8cc1b74f4457aa804d1fdd9d84cdbdc998787162910",
+            "dirs": [],
+            "end": 5,
+            "files": [],
+            "previous": "358b7712220fda101d98419c295c8dbf0f97ffb13fa78e520add5ad0a4febbd0",
+            "root": "fff0cbbebb4e21215834e157f62e832a5b72379dc982a340bea12fefa8b95681",
+            "run_id": "fixture-v13-template_K1_size4_b10",
+            "schema": "UH2_I08_CLOSED_SEGMENT_FIXTURE_V1",
+            "segment": 1,
+            "start": 1
+          },
+          "fake_published": "68203d2a5bf339f20a8e01b3b732ca63a4bd29a5",
+          "fake_root_commit": "5fd0f43f9d086f89b140a4c6b0eaf1977fbbf730",
+          "fake_staged": "7ea5bdfd0f79108f42fe42f499efc909d9a791af",
+          "fake_tree_files": [
+            "data/STATE.json",
+            "data/segment_00001/manifest.json"
+          ],
+          "manifest_bytes": 370,
+          "manifest_sha256": "9059f757ed6c93cdeacc1f4a1f3a175253f3737e55729c4453f9dc6f99c972a0"
+        },
+        "fallback_exists": false,
+        "host_fallback_exists": false,
+        "journal_exists": false,
+        "journal_files": [],
+        "local_unchanged": true,
+        "publication_summary": 1,
+        "publication_uncertain": true,
+        "quarantine_dirs": [],
+        "quarantine_exists": false,
+        "receipt_count": 1,
+        "remote_commit_count": 3,
+        "remote_tip": "68203d2a5bf339f20a8e01b3b732ca63a4bd29a5",
+        "result_exists": true,
+        "result_state": "FAILED",
+        "resume_index": null,
+        "resume_journal_path": null,
+        "resume_moved": null,
+        "resumed_from_count": 4,
+        "resumed_from_segment": 1,
+        "returned": false,
+        "scratch_dirs": [
+          "result.json.PUBLISH_SCRATCH_RESUME_0001"
+        ],
+        "state": "FAILED",
+        "system_exit": "2",
+        "terminal": null
+      },
+      "files_empty": {
+        "attempt_count": 0,
+        "calls": [],
+        "cold_unchanged": true,
+        "completed": 0,
+        "error": "published manifest file list mismatch 1",
+        "exception": null,
+        "fake_history": {
+          "fake_manifest": {
+            "anchor": "1cb2dde6da75afcdb6fdf8cc1b74f4457aa804d1fdd9d84cdbdc998787162910",
+            "dirs": [],
+            "end": 4,
+            "files": [],
+            "previous": "358b7712220fda101d98419c295c8dbf0f97ffb13fa78e520add5ad0a4febbd0",
+            "root": "fff0cbbebb4e21215834e157f62e832a5b72379dc982a340bea12fefa8b95681",
+            "run_id": "fixture-v13-template_K1_size4_b10",
+            "schema": "UH2_I08_CLOSED_SEGMENT_FIXTURE_V1",
+            "segment": 1,
+            "start": 1
+          },
+          "fake_published": "9d33087d34e52580c88f62b0f3d65218057c3a4d",
+          "fake_root_commit": "5fd0f43f9d086f89b140a4c6b0eaf1977fbbf730",
+          "fake_staged": "c53e27714c7bdeacf95b1092f61ea7c41b284ab4",
+          "fake_tree_files": [
+            "data/STATE.json",
+            "data/segment_00001/manifest.json"
+          ],
+          "manifest_bytes": 370,
+          "manifest_sha256": "0d41ce8d4a5c996d940a649f935a8cadeabdfe9fc20f7f6d88bb9ab7f07e0568"
+        },
+        "fallback_exists": false,
+        "host_fallback_exists": false,
+        "journal_exists": false,
+        "journal_files": [],
+        "local_unchanged": true,
+        "publication_summary": 1,
+        "publication_uncertain": true,
+        "quarantine_dirs": [],
+        "quarantine_exists": false,
+        "receipt_count": 1,
+        "remote_commit_count": 3,
+        "remote_tip": "9d33087d34e52580c88f62b0f3d65218057c3a4d",
+        "result_exists": true,
+        "result_state": "FAILED",
+        "resume_index": null,
+        "resume_journal_path": null,
+        "resume_moved": null,
+        "resumed_from_count": 4,
+        "resumed_from_segment": 1,
+        "returned": false,
+        "scratch_dirs": [
+          "result.json.PUBLISH_SCRATCH_RESUME_0001"
+        ],
+        "state": "FAILED",
+        "system_exit": "2",
+        "terminal": null
+      },
+      "files_extra": {
+        "attempt_count": 0,
+        "calls": [],
+        "cold_unchanged": true,
+        "completed": 0,
+        "error": "published manifest file list mismatch 1",
+        "exception": null,
+        "fake_history": {
+          "fake_manifest": {
+            "anchor": "1cb2dde6da75afcdb6fdf8cc1b74f4457aa804d1fdd9d84cdbdc998787162910",
+            "dirs": [],
+            "end": 4,
+            "files": [
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "boundary_00000.json.gz",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "identity.json",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/CLOSE.json",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/attempt_00001.json",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/attempt_00002.json",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/attempt_00003.json",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/attempt_00004.json",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/boundary_00001.json.gz",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/boundary_00002.json.gz",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/boundary_00003.json.gz",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/boundary_00004.json.gz",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/event_00001.json.gz",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/event_00002.json.gz",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/event_00003.json.gz",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/event_00004.json.gz",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/verified_00001.json",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/verified_00002.json",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/verified_00003.json",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/verified_00004.json",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/extra.bin",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              }
+            ],
+            "previous": "358b7712220fda101d98419c295c8dbf0f97ffb13fa78e520add5ad0a4febbd0",
+            "root": "fff0cbbebb4e21215834e157f62e832a5b72379dc982a340bea12fefa8b95681",
+            "run_id": "fixture-v13-template_K1_size4_b10",
+            "schema": "UH2_I08_CLOSED_SEGMENT_FIXTURE_V1",
+            "segment": 1,
+            "start": 1
+          },
+          "fake_published": "08c82138033ab63ad5a0503048f47a6805b666c4",
+          "fake_root_commit": "5fd0f43f9d086f89b140a4c6b0eaf1977fbbf730",
+          "fake_staged": "c53e27714c7bdeacf95b1092f61ea7c41b284ab4",
+          "fake_tree_files": [
+            "data/STATE.json",
+            "data/segment_00001/manifest.json"
+          ],
+          "manifest_bytes": 4427,
+          "manifest_sha256": "23501af2f22f35a0f662d053a86067f2faff9debcc61ab74eb1c5f9d058f5a29"
+        },
+        "fallback_exists": false,
+        "host_fallback_exists": false,
+        "journal_exists": false,
+        "journal_files": [],
+        "local_unchanged": true,
+        "publication_summary": 1,
+        "publication_uncertain": true,
+        "quarantine_dirs": [],
+        "quarantine_exists": false,
+        "receipt_count": 1,
+        "remote_commit_count": 3,
+        "remote_tip": "08c82138033ab63ad5a0503048f47a6805b666c4",
+        "result_exists": true,
+        "result_state": "FAILED",
+        "resume_index": null,
+        "resume_journal_path": null,
+        "resume_moved": null,
+        "resumed_from_count": 4,
+        "resumed_from_segment": 1,
+        "returned": false,
+        "scratch_dirs": [
+          "result.json.PUBLISH_SCRATCH_RESUME_0001"
+        ],
+        "state": "FAILED",
+        "system_exit": "2",
+        "terminal": null
+      },
+      "files_missing": {
+        "attempt_count": 0,
+        "calls": [],
+        "cold_unchanged": true,
+        "completed": 0,
+        "error": "published manifest file list mismatch 1",
+        "exception": null,
+        "fake_history": {
+          "fake_manifest": {
+            "anchor": "1cb2dde6da75afcdb6fdf8cc1b74f4457aa804d1fdd9d84cdbdc998787162910",
+            "dirs": [],
+            "end": 4,
+            "files": [
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "identity.json",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/CLOSE.json",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/attempt_00001.json",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/attempt_00002.json",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/attempt_00003.json",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/attempt_00004.json",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/boundary_00001.json.gz",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/boundary_00002.json.gz",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/boundary_00003.json.gz",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/boundary_00004.json.gz",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/event_00001.json.gz",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/event_00002.json.gz",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/event_00003.json.gz",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/event_00004.json.gz",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/verified_00001.json",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/verified_00002.json",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/verified_00003.json",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/verified_00004.json",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              }
+            ],
+            "previous": "358b7712220fda101d98419c295c8dbf0f97ffb13fa78e520add5ad0a4febbd0",
+            "root": "fff0cbbebb4e21215834e157f62e832a5b72379dc982a340bea12fefa8b95681",
+            "run_id": "fixture-v13-template_K1_size4_b10",
+            "schema": "UH2_I08_CLOSED_SEGMENT_FIXTURE_V1",
+            "segment": 1,
+            "start": 1
+          },
+          "fake_published": "3b7e8b057be378ee550a6d022c73346ce95c37a3",
+          "fake_root_commit": "5fd0f43f9d086f89b140a4c6b0eaf1977fbbf730",
+          "fake_staged": "c53e27714c7bdeacf95b1092f61ea7c41b284ab4",
+          "fake_tree_files": [
+            "data/STATE.json",
+            "data/segment_00001/manifest.json"
+          ],
+          "manifest_bytes": 4038,
+          "manifest_sha256": "587d8b3d06fd86d081a973ede7e89151608d0ddbb084ef8506028ec429cc3955"
+        },
+        "fallback_exists": false,
+        "host_fallback_exists": false,
+        "journal_exists": false,
+        "journal_files": [],
+        "local_unchanged": true,
+        "publication_summary": 1,
+        "publication_uncertain": true,
+        "quarantine_dirs": [],
+        "quarantine_exists": false,
+        "receipt_count": 1,
+        "remote_commit_count": 3,
+        "remote_tip": "3b7e8b057be378ee550a6d022c73346ce95c37a3",
+        "result_exists": true,
+        "result_state": "FAILED",
+        "resume_index": null,
+        "resume_journal_path": null,
+        "resume_moved": null,
+        "resumed_from_count": 4,
+        "resumed_from_segment": 1,
+        "returned": false,
+        "scratch_dirs": [
+          "result.json.PUBLISH_SCRATCH_RESUME_0001"
+        ],
+        "state": "FAILED",
+        "system_exit": "2",
+        "terminal": null
+      },
+      "initial_state_wrong_head": {
+        "attempt_count": 0,
+        "calls": [],
+        "cold_unchanged": true,
+        "completed": 0,
+        "error": "initial root state mismatch",
+        "exception": null,
+        "fake_history": {
+          "fake_manifest": {
+            "anchor": "1cb2dde6da75afcdb6fdf8cc1b74f4457aa804d1fdd9d84cdbdc998787162910",
+            "dirs": [],
+            "end": 4,
+            "files": [
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "boundary_00000.json.gz",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "identity.json",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/CLOSE.json",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/attempt_00001.json",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/attempt_00002.json",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/attempt_00003.json",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/attempt_00004.json",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/boundary_00001.json.gz",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/boundary_00002.json.gz",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/boundary_00003.json.gz",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/boundary_00004.json.gz",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/event_00001.json.gz",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/event_00002.json.gz",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/event_00003.json.gz",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/event_00004.json.gz",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/verified_00001.json",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/verified_00002.json",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/verified_00003.json",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/verified_00004.json",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              }
+            ],
+            "previous": "358b7712220fda101d98419c295c8dbf0f97ffb13fa78e520add5ad0a4febbd0",
+            "root": "fff0cbbebb4e21215834e157f62e832a5b72379dc982a340bea12fefa8b95681",
+            "run_id": "fixture-v13-template_K1_size4_b10",
+            "schema": "UH2_I08_CLOSED_SEGMENT_FIXTURE_V1",
+            "segment": 1,
+            "start": 1
+          },
+          "fake_published": "aab3c8a62bdf7106285ba5a8cc5bb6acbf1e1d57",
+          "fake_root_commit": "dc0d2fe2c987bf211eeaa47ca5efb6a9727a53d9",
+          "fake_staged": "78627b80a53ca51bbdfffb42083a99440be2040a",
+          "fake_tree_files": [
+            "data/STATE.json",
+            "data/segment_00001/manifest.json"
+          ],
+          "manifest_bytes": 4232,
+          "manifest_sha256": "15bf62f557e8ae465e4b1c28597bc96f62240be264175baa6b0c49f28eb7ed67"
+        },
+        "fallback_exists": false,
+        "host_fallback_exists": false,
+        "journal_exists": false,
+        "journal_files": [],
+        "local_unchanged": true,
+        "publication_summary": 1,
+        "publication_uncertain": true,
+        "quarantine_dirs": [],
+        "quarantine_exists": false,
+        "receipt_count": 1,
+        "remote_commit_count": 3,
+        "remote_tip": "aab3c8a62bdf7106285ba5a8cc5bb6acbf1e1d57",
+        "result_exists": true,
+        "result_state": "FAILED",
+        "resume_index": null,
+        "resume_journal_path": null,
+        "resume_moved": null,
+        "resumed_from_count": 4,
+        "resumed_from_segment": 1,
+        "returned": false,
+        "scratch_dirs": [
+          "result.json.PUBLISH_SCRATCH_RESUME_0001"
+        ],
+        "state": "FAILED",
+        "system_exit": "2",
+        "terminal": null
+      },
+      "initial_state_wrong_phase": {
+        "attempt_count": 0,
+        "calls": [],
+        "cold_unchanged": true,
+        "completed": 0,
+        "error": "initial root state mismatch",
+        "exception": null,
+        "fake_history": {
+          "fake_manifest": {
+            "anchor": "1cb2dde6da75afcdb6fdf8cc1b74f4457aa804d1fdd9d84cdbdc998787162910",
+            "dirs": [],
+            "end": 4,
+            "files": [
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "boundary_00000.json.gz",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "identity.json",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/CLOSE.json",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/attempt_00001.json",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/attempt_00002.json",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/attempt_00003.json",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/attempt_00004.json",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/boundary_00001.json.gz",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/boundary_00002.json.gz",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/boundary_00003.json.gz",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/boundary_00004.json.gz",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/event_00001.json.gz",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/event_00002.json.gz",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/event_00003.json.gz",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/event_00004.json.gz",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/verified_00001.json",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/verified_00002.json",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/verified_00003.json",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/verified_00004.json",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              }
+            ],
+            "previous": "358b7712220fda101d98419c295c8dbf0f97ffb13fa78e520add5ad0a4febbd0",
+            "root": "fff0cbbebb4e21215834e157f62e832a5b72379dc982a340bea12fefa8b95681",
+            "run_id": "fixture-v13-template_K1_size4_b10",
+            "schema": "UH2_I08_CLOSED_SEGMENT_FIXTURE_V1",
+            "segment": 1,
+            "start": 1
+          },
+          "fake_published": "3a03565ba00ba24b1c6f6c33ad2f09b8b6ec92b1",
+          "fake_root_commit": "2972d7611cba33df899c4b394fa86e96c50e8f79",
+          "fake_staged": "a1c1a907ef79d27a8c5b954b6fe45941a5f4347d",
+          "fake_tree_files": [
+            "data/STATE.json",
+            "data/segment_00001/manifest.json"
+          ],
+          "manifest_bytes": 4232,
+          "manifest_sha256": "15bf62f557e8ae465e4b1c28597bc96f62240be264175baa6b0c49f28eb7ed67"
+        },
+        "fallback_exists": false,
+        "host_fallback_exists": false,
+        "journal_exists": false,
+        "journal_files": [],
+        "local_unchanged": true,
+        "publication_summary": 1,
+        "publication_uncertain": true,
+        "quarantine_dirs": [],
+        "quarantine_exists": false,
+        "receipt_count": 1,
+        "remote_commit_count": 3,
+        "remote_tip": "3a03565ba00ba24b1c6f6c33ad2f09b8b6ec92b1",
+        "result_exists": true,
+        "result_state": "FAILED",
+        "resume_index": null,
+        "resume_journal_path": null,
+        "resume_moved": null,
+        "resumed_from_count": 4,
+        "resumed_from_segment": 1,
+        "returned": false,
+        "scratch_dirs": [
+          "result.json.PUBLISH_SCRATCH_RESUME_0001"
+        ],
+        "state": "FAILED",
+        "system_exit": "2",
+        "terminal": null
+      },
+      "initial_state_wrong_seq": {
+        "attempt_count": 0,
+        "calls": [],
+        "cold_unchanged": true,
+        "completed": 0,
+        "error": "initial root state mismatch",
+        "exception": null,
+        "fake_history": {
+          "fake_manifest": {
+            "anchor": "1cb2dde6da75afcdb6fdf8cc1b74f4457aa804d1fdd9d84cdbdc998787162910",
+            "dirs": [],
+            "end": 4,
+            "files": [
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "boundary_00000.json.gz",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "identity.json",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/CLOSE.json",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/attempt_00001.json",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/attempt_00002.json",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/attempt_00003.json",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/attempt_00004.json",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/boundary_00001.json.gz",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/boundary_00002.json.gz",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/boundary_00003.json.gz",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/boundary_00004.json.gz",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/event_00001.json.gz",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/event_00002.json.gz",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/event_00003.json.gz",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/event_00004.json.gz",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/verified_00001.json",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/verified_00002.json",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/verified_00003.json",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              },
+              {
+                "chunks": [
+                  "0000000000000000000000000000000000000000000000000000000000000000"
+                ],
+                "path": "segment_00001/verified_00004.json",
+                "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+                "size": 1
+              }
+            ],
+            "previous": "358b7712220fda101d98419c295c8dbf0f97ffb13fa78e520add5ad0a4febbd0",
+            "root": "fff0cbbebb4e21215834e157f62e832a5b72379dc982a340bea12fefa8b95681",
+            "run_id": "fixture-v13-template_K1_size4_b10",
+            "schema": "UH2_I08_CLOSED_SEGMENT_FIXTURE_V1",
+            "segment": 1,
+            "start": 1
+          },
+          "fake_published": "7c4ca289b46435441d63bec99db71357bc021162",
+          "fake_root_commit": "d7cae9833c8bfbadd68fa75dee1c33d4febdc4c0",
+          "fake_staged": "7172d001d06e6e0d57b50289fdb371429eed362f",
+          "fake_tree_files": [
+            "data/STATE.json",
+            "data/segment_00001/manifest.json"
+          ],
+          "manifest_bytes": 4232,
+          "manifest_sha256": "15bf62f557e8ae465e4b1c28597bc96f62240be264175baa6b0c49f28eb7ed67"
+        },
+        "fallback_exists": false,
+        "host_fallback_exists": false,
+        "journal_exists": false,
+        "journal_files": [],
+        "local_unchanged": true,
+        "publication_summary": 1,
+        "publication_uncertain": true,
+        "quarantine_dirs": [],
+        "quarantine_exists": false,
+        "receipt_count": 1,
+        "remote_commit_count": 3,
+        "remote_tip": "7c4ca289b46435441d63bec99db71357bc021162",
+        "result_exists": true,
+        "result_state": "FAILED",
+        "resume_index": null,
+        "resume_journal_path": null,
+        "resume_moved": null,
+        "resumed_from_count": 4,
+        "resumed_from_segment": 1,
+        "returned": false,
+        "scratch_dirs": [
+          "result.json.PUBLISH_SCRATCH_RESUME_0001"
+        ],
+        "state": "FAILED",
+        "system_exit": "2",
+        "terminal": null
+      },
+      "manifest_missing": {
+        "attempt_count": 0,
+        "calls": [],
+        "cold_unchanged": true,
+        "completed": 0,
+        "error": "published manifest missing 1",
+        "exception": null,
+        "fake_history": {
+          "fake_manifest": {
+            "anchor": "1cb2dde6da75afcdb6fdf8cc1b74f4457aa804d1fdd9d84cdbdc998787162910",
+            "dirs": [],
+            "end": 4,
+            "files": [],
+            "previous": "358b7712220fda101d98419c295c8dbf0f97ffb13fa78e520add5ad0a4febbd0",
+            "root": "fff0cbbebb4e21215834e157f62e832a5b72379dc982a340bea12fefa8b95681",
+            "run_id": "fixture-v13-template_K1_size4_b10",
+            "schema": "UH2_I08_CLOSED_SEGMENT_FIXTURE_V1",
+            "segment": 1,
+            "start": 1
+          },
+          "fake_published": "db74067ed80f9a341a8326a9ce2e4dbe07cdb083",
+          "fake_root_commit": "5fd0f43f9d086f89b140a4c6b0eaf1977fbbf730",
+          "fake_staged": "7ea5bdfd0f79108f42fe42f499efc909d9a791af",
+          "fake_tree_files": [
+            "data/STATE.json"
+          ],
+          "manifest_bytes": 0,
+          "manifest_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        },
+        "fallback_exists": false,
+        "host_fallback_exists": false,
+        "journal_exists": false,
+        "journal_files": [],
+        "local_unchanged": true,
+        "publication_summary": 1,
+        "publication_uncertain": true,
+        "quarantine_dirs": [],
+        "quarantine_exists": false,
+        "receipt_count": 1,
+        "remote_commit_count": 3,
+        "remote_tip": "db74067ed80f9a341a8326a9ce2e4dbe07cdb083",
+        "result_exists": true,
+        "result_state": "FAILED",
+        "resume_index": null,
+        "resume_journal_path": null,
+        "resume_moved": null,
+        "resumed_from_count": 4,
+        "resumed_from_segment": 1,
+        "returned": false,
+        "scratch_dirs": [
+          "result.json.PUBLISH_SCRATCH_RESUME_0001"
+        ],
+        "state": "FAILED",
+        "system_exit": "2",
+        "terminal": null
+      },
+      "previous_mismatch": {
+        "attempt_count": 0,
+        "calls": [],
+        "cold_unchanged": true,
+        "completed": 0,
+        "error": "published manifest anchor/segment/count/previous mismatch 1",
+        "exception": null,
+        "fake_history": {
+          "fake_manifest": {
+            "anchor": "1cb2dde6da75afcdb6fdf8cc1b74f4457aa804d1fdd9d84cdbdc998787162910",
+            "dirs": [],
+            "end": 4,
+            "files": [],
+            "previous": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "root": "fff0cbbebb4e21215834e157f62e832a5b72379dc982a340bea12fefa8b95681",
+            "run_id": "fixture-v13-template_K1_size4_b10",
+            "schema": "UH2_I08_CLOSED_SEGMENT_FIXTURE_V1",
+            "segment": 1,
+            "start": 1
+          },
+          "fake_published": "5e8275171805db99bee49ba743c5115a69c607d6",
+          "fake_root_commit": "5fd0f43f9d086f89b140a4c6b0eaf1977fbbf730",
+          "fake_staged": "a7ad370d3f78bf75d94a66f21f0188566285eebb",
+          "fake_tree_files": [
+            "data/STATE.json",
+            "data/segment_00001/manifest.json"
+          ],
+          "manifest_bytes": 370,
+          "manifest_sha256": "323fba94660bdc3590ebd5342038bb786210327799c3f816c7959eeabd9ff49f"
+        },
+        "fallback_exists": false,
+        "host_fallback_exists": false,
+        "journal_exists": false,
+        "journal_files": [],
+        "local_unchanged": true,
+        "publication_summary": 1,
+        "publication_uncertain": true,
+        "quarantine_dirs": [],
+        "quarantine_exists": false,
+        "receipt_count": 1,
+        "remote_commit_count": 3,
+        "remote_tip": "5e8275171805db99bee49ba743c5115a69c607d6",
+        "result_exists": true,
+        "result_state": "FAILED",
+        "resume_index": null,
+        "resume_journal_path": null,
+        "resume_moved": null,
+        "resumed_from_count": 4,
+        "resumed_from_segment": 1,
+        "returned": false,
+        "scratch_dirs": [
+          "result.json.PUBLISH_SCRATCH_RESUME_0001"
+        ],
+        "state": "FAILED",
+        "system_exit": "2",
+        "terminal": null
+      },
+      "root_mismatch": {
+        "attempt_count": 0,
+        "calls": [],
+        "cold_unchanged": true,
+        "completed": 0,
+        "error": "published manifest identity mismatch 1",
+        "exception": null,
+        "fake_history": {
+          "fake_manifest": {
+            "anchor": "1cb2dde6da75afcdb6fdf8cc1b74f4457aa804d1fdd9d84cdbdc998787162910",
+            "dirs": [],
+            "end": 4,
+            "files": [],
+            "previous": "358b7712220fda101d98419c295c8dbf0f97ffb13fa78e520add5ad0a4febbd0",
+            "root": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "run_id": "fixture-v13-template_K1_size4_b10",
+            "schema": "UH2_I08_CLOSED_SEGMENT_FIXTURE_V1",
+            "segment": 1,
+            "start": 1
+          },
+          "fake_published": "a7035c02872b2663d5c1e618a3b2d074fa62f018",
+          "fake_root_commit": "5fd0f43f9d086f89b140a4c6b0eaf1977fbbf730",
+          "fake_staged": "a7ad370d3f78bf75d94a66f21f0188566285eebb",
+          "fake_tree_files": [
+            "data/STATE.json",
+            "data/segment_00001/manifest.json"
+          ],
+          "manifest_bytes": 370,
+          "manifest_sha256": "a7380986d811830be83a5219e84574aad207b8eed92680a251a32fda10967e2e"
+        },
+        "fallback_exists": false,
+        "host_fallback_exists": false,
+        "journal_exists": false,
+        "journal_files": [],
+        "local_unchanged": true,
+        "publication_summary": 1,
+        "publication_uncertain": true,
+        "quarantine_dirs": [],
+        "quarantine_exists": false,
+        "receipt_count": 1,
+        "remote_commit_count": 3,
+        "remote_tip": "a7035c02872b2663d5c1e618a3b2d074fa62f018",
+        "result_exists": true,
+        "result_state": "FAILED",
+        "resume_index": null,
+        "resume_journal_path": null,
+        "resume_moved": null,
+        "resumed_from_count": 4,
+        "resumed_from_segment": 1,
+        "returned": false,
+        "scratch_dirs": [
+          "result.json.PUBLISH_SCRATCH_RESUME_0001"
+        ],
+        "state": "FAILED",
+        "system_exit": "2",
+        "terminal": null
+      },
+      "run_id_mismatch": {
+        "attempt_count": 0,
+        "calls": [],
+        "cold_unchanged": true,
+        "completed": 0,
+        "error": "published manifest identity mismatch 1",
+        "exception": null,
+        "fake_history": {
+          "fake_manifest": {
+            "anchor": "1cb2dde6da75afcdb6fdf8cc1b74f4457aa804d1fdd9d84cdbdc998787162910",
+            "dirs": [],
+            "end": 4,
+            "files": [],
+            "previous": "358b7712220fda101d98419c295c8dbf0f97ffb13fa78e520add5ad0a4febbd0",
+            "root": "fff0cbbebb4e21215834e157f62e832a5b72379dc982a340bea12fefa8b95681",
+            "run_id": "wrong-run-id",
+            "schema": "UH2_I08_CLOSED_SEGMENT_FIXTURE_V1",
+            "segment": 1,
+            "start": 1
+          },
+          "fake_published": "44fb0adf6a461c63903098bba16b5fc6a555c553",
+          "fake_root_commit": "5fd0f43f9d086f89b140a4c6b0eaf1977fbbf730",
+          "fake_staged": "a7ad370d3f78bf75d94a66f21f0188566285eebb",
+          "fake_tree_files": [
+            "data/STATE.json",
+            "data/segment_00001/manifest.json"
+          ],
+          "manifest_bytes": 349,
+          "manifest_sha256": "bc776d51d5d9daad000896ae9067105a67061e279590df73b7e1c81313e6d2d3"
+        },
+        "fallback_exists": false,
+        "host_fallback_exists": false,
+        "journal_exists": false,
+        "journal_files": [],
+        "local_unchanged": true,
+        "publication_summary": 1,
+        "publication_uncertain": true,
+        "quarantine_dirs": [],
+        "quarantine_exists": false,
+        "receipt_count": 1,
+        "remote_commit_count": 3,
+        "remote_tip": "44fb0adf6a461c63903098bba16b5fc6a555c553",
+        "result_exists": true,
+        "result_state": "FAILED",
+        "resume_index": null,
+        "resume_journal_path": null,
+        "resume_moved": null,
+        "resumed_from_count": 4,
+        "resumed_from_segment": 1,
+        "returned": false,
+        "scratch_dirs": [
+          "result.json.PUBLISH_SCRATCH_RESUME_0001"
+        ],
+        "state": "FAILED",
+        "system_exit": "2",
+        "terminal": null
+      },
+      "schema_mismatch": {
+        "attempt_count": 0,
+        "calls": [],
+        "cold_unchanged": true,
+        "completed": 0,
+        "error": "published manifest identity mismatch 1",
+        "exception": null,
+        "fake_history": {
+          "fake_manifest": {
+            "anchor": "1cb2dde6da75afcdb6fdf8cc1b74f4457aa804d1fdd9d84cdbdc998787162910",
+            "dirs": [],
+            "end": 4,
+            "files": [],
+            "previous": "358b7712220fda101d98419c295c8dbf0f97ffb13fa78e520add5ad0a4febbd0",
+            "root": "fff0cbbebb4e21215834e157f62e832a5b72379dc982a340bea12fefa8b95681",
+            "run_id": "fixture-v13-template_K1_size4_b10",
+            "schema": "BAD_MANIFEST_SCHEMA",
+            "segment": 1,
+            "start": 1
+          },
+          "fake_published": "cbab745f257b1e4d0f6f6af0cec050de44d7ee93",
+          "fake_root_commit": "5fd0f43f9d086f89b140a4c6b0eaf1977fbbf730",
+          "fake_staged": "7ea5bdfd0f79108f42fe42f499efc909d9a791af",
+          "fake_tree_files": [
+            "data/STATE.json",
+            "data/segment_00001/manifest.json"
+          ],
+          "manifest_bytes": 356,
+          "manifest_sha256": "e6eb39a439edd2a468a696b9906f233c64eabdb60e0235838689ee9767151e31"
+        },
+        "fallback_exists": false,
+        "host_fallback_exists": false,
+        "journal_exists": false,
+        "journal_files": [],
+        "local_unchanged": true,
+        "publication_summary": 1,
+        "publication_uncertain": true,
+        "quarantine_dirs": [],
+        "quarantine_exists": false,
+        "receipt_count": 1,
+        "remote_commit_count": 3,
+        "remote_tip": "cbab745f257b1e4d0f6f6af0cec050de44d7ee93",
+        "result_exists": true,
+        "result_state": "FAILED",
+        "resume_index": null,
+        "resume_journal_path": null,
+        "resume_moved": null,
+        "resumed_from_count": 4,
+        "resumed_from_segment": 1,
+        "returned": false,
+        "scratch_dirs": [
+          "result.json.PUBLISH_SCRATCH_RESUME_0001"
+        ],
+        "state": "FAILED",
+        "system_exit": "2",
+        "terminal": null
+      },
+      "segment_mismatch": {
+        "attempt_count": 0,
+        "calls": [],
+        "cold_unchanged": true,
+        "completed": 0,
+        "error": "published manifest anchor/segment/count/previous mismatch 1",
+        "exception": null,
+        "fake_history": {
+          "fake_manifest": {
+            "anchor": "1cb2dde6da75afcdb6fdf8cc1b74f4457aa804d1fdd9d84cdbdc998787162910",
+            "dirs": [],
+            "end": 4,
+            "files": [],
+            "previous": "358b7712220fda101d98419c295c8dbf0f97ffb13fa78e520add5ad0a4febbd0",
+            "root": "fff0cbbebb4e21215834e157f62e832a5b72379dc982a340bea12fefa8b95681",
+            "run_id": "fixture-v13-template_K1_size4_b10",
+            "schema": "UH2_I08_CLOSED_SEGMENT_FIXTURE_V1",
+            "segment": 2,
+            "start": 1
+          },
+          "fake_published": "66792eca5659155633153abedd5a794db3cba024",
+          "fake_root_commit": "5fd0f43f9d086f89b140a4c6b0eaf1977fbbf730",
+          "fake_staged": "7ea5bdfd0f79108f42fe42f499efc909d9a791af",
+          "fake_tree_files": [
+            "data/STATE.json",
+            "data/segment_00001/manifest.json"
+          ],
+          "manifest_bytes": 370,
+          "manifest_sha256": "ecbf3d4da5015ed3e03377bc3f9ae6cef4ab8ba1bc3241305672cb5023556164"
+        },
+        "fallback_exists": false,
+        "host_fallback_exists": false,
+        "journal_exists": false,
+        "journal_files": [],
+        "local_unchanged": true,
+        "publication_summary": 1,
+        "publication_uncertain": true,
+        "quarantine_dirs": [],
+        "quarantine_exists": false,
+        "receipt_count": 1,
+        "remote_commit_count": 3,
+        "remote_tip": "66792eca5659155633153abedd5a794db3cba024",
+        "result_exists": true,
+        "result_state": "FAILED",
+        "resume_index": null,
+        "resume_journal_path": null,
+        "resume_moved": null,
+        "resumed_from_count": 4,
+        "resumed_from_segment": 1,
+        "returned": false,
+        "scratch_dirs": [
+          "result.json.PUBLISH_SCRATCH_RESUME_0001"
+        ],
+        "state": "FAILED",
+        "system_exit": "2",
+        "terminal": null
+      },
+      "start_mismatch": {
+        "attempt_count": 0,
+        "calls": [],
+        "cold_unchanged": true,
+        "completed": 0,
+        "error": "published manifest file list mismatch 1",
+        "exception": null,
+        "fake_history": {
+          "fake_manifest": {
+            "anchor": "1cb2dde6da75afcdb6fdf8cc1b74f4457aa804d1fdd9d84cdbdc998787162910",
+            "dirs": [],
+            "end": 4,
+            "files": [],
+            "previous": "358b7712220fda101d98419c295c8dbf0f97ffb13fa78e520add5ad0a4febbd0",
+            "root": "fff0cbbebb4e21215834e157f62e832a5b72379dc982a340bea12fefa8b95681",
+            "run_id": "fixture-v13-template_K1_size4_b10",
+            "schema": "UH2_I08_CLOSED_SEGMENT_FIXTURE_V1",
+            "segment": 1,
+            "start": 2
+          },
+          "fake_published": "a04b9986722dd340c2492d662df16852e77f5ef8",
+          "fake_root_commit": "5fd0f43f9d086f89b140a4c6b0eaf1977fbbf730",
+          "fake_staged": "c53e27714c7bdeacf95b1092f61ea7c41b284ab4",
+          "fake_tree_files": [
+            "data/STATE.json",
+            "data/segment_00001/manifest.json"
+          ],
+          "manifest_bytes": 370,
+          "manifest_sha256": "1d9b404a3356f2a49de51cfd1e93b6a6e38f971f2f173e2c08d3ab14f710934b"
+        },
+        "fallback_exists": false,
+        "host_fallback_exists": false,
+        "journal_exists": false,
+        "journal_files": [],
+        "local_unchanged": true,
+        "publication_summary": 1,
+        "publication_uncertain": true,
+        "quarantine_dirs": [],
+        "quarantine_exists": false,
+        "receipt_count": 1,
+        "remote_commit_count": 3,
+        "remote_tip": "a04b9986722dd340c2492d662df16852e77f5ef8",
+        "result_exists": true,
+        "result_state": "FAILED",
+        "resume_index": null,
+        "resume_journal_path": null,
+        "resume_moved": null,
+        "resumed_from_count": 4,
+        "resumed_from_segment": 1,
+        "returned": false,
+        "scratch_dirs": [
+          "result.json.PUBLISH_SCRATCH_RESUME_0001"
+        ],
+        "state": "FAILED",
+        "system_exit": "2",
+        "terminal": null
+      }
+    },
+    "v15_history_final_manifest_tamper_k1": {
+      "attempt_count": 0,
+      "calls": [],
+      "cold_unchanged": true,
+      "completed": 0,
+      "error": "published manifest sha256 mismatch 1",
+      "exception": null,
+      "fallback_exists": false,
+      "host_fallback_exists": false,
+      "journal_files": [],
+      "local_unchanged": true,
+      "publication_summary": 1,
+      "publication_uncertain": true,
+      "quarantine_dirs": [],
+      "quarantine_exists": false,
+      "receipt_count": 1,
+      "remote_commit_count": 3,
+      "remote_tip": "5630475cca22ee8d119053a81f8af1979e708d78",
+      "result_exists": true,
+      "result_state": "FAILED",
+      "resume_index": null,
+      "resume_journal_path": null,
+      "resume_moved": null,
+      "resumed_from_count": 4,
+      "resumed_from_segment": 1,
+      "returned": false,
+      "scratch_dirs": [
+        "result.json.PUBLISH_SCRATCH_RESUME_0001"
+      ],
+      "state": "FAILED",
+      "system_exit": "2",
+      "terminal": null
+    },
+    "v15_history_nonfinal_manifest_tamper_k2": {
+      "attempt_count": 0,
+      "calls": [],
+      "cold_unchanged": true,
+      "completed": 0,
+      "error": "published manifest sha256 mismatch 1",
+      "exception": null,
+      "fallback_exists": false,
+      "host_fallback_exists": false,
+      "journal_exists": false,
+      "journal_files": [],
+      "local_unchanged": true,
+      "publication_summary": 2,
+      "publication_uncertain": true,
+      "quarantine_dirs": [],
+      "quarantine_exists": false,
+      "receipt_count": 2,
+      "remote_commit_count": 5,
+      "remote_tip": "9dcbfa301b80ded5549389aedb146994d19e2c59",
+      "result_exists": true,
+      "result_state": "FAILED",
+      "resume_index": null,
+      "resume_journal_path": null,
+      "resume_moved": null,
+      "resumed_from_count": 8,
+      "resumed_from_segment": 2,
+      "returned": false,
+      "scratch_dirs": [
+        "result.json.PUBLISH_SCRATCH_RESUME_0001"
+      ],
+      "state": "FAILED",
+      "system_exit": "2",
+      "terminal": null
+    },
+    "v15_production_forged_history_pre_quarantine": {
+      "attempt_count": 0,
+      "bounded_git_scratch": {
+        "fixture_no_mount": true,
+        "free_bytes": 536870912,
+        "mounted_by_runner": false,
+        "path": "/root/d_v15_audit/work/resume/v13-prod_forged_history-fzpbadna/result.json.PUBLISH_SCRATCH_RESUME_0001",
+        "size_bytes": 536870912,
+        "total_bytes": 536870912
+      },
+      "calls": [],
+      "cold_unchanged": true,
+      "completed": 0,
+      "error": "Git operation failed: rev-list exit=128",
+      "exception": null,
+      "fallback_exists": false,
+      "host_fallback_exists": false,
+      "journal_exists": false,
+      "journal_files": [],
+      "local_unchanged": true,
+      "production_mode": true,
+      "publication_summary": 1,
+      "publication_uncertain": true,
+      "quarantine_dirs": [],
+      "quarantine_exists": false,
+      "receipt_count": 1,
+      "remote_commit_count": 3,
+      "remote_tip": "5630475cca22ee8d119053a81f8af1979e708d78",
+      "result_exists": true,
+      "result_state": "FAILED",
+      "resume_index": null,
+      "resume_journal_path": null,
+      "resume_moved": null,
+      "resumed_from_count": 4,
+      "resumed_from_segment": 1,
+      "returned": false,
+      "scratch_calls": [
+        {
+          "path": "/root/d_v15_audit/work/resume/v13-prod_forged_history-fzpbadna/result.json.PUBLISH_SCRATCH_RESUME_0001",
+          "size": 536870912
+        }
+      ],
+      "scratch_dirs": [
+        "result.json.PUBLISH_SCRATCH_RESUME_0001"
+      ],
+      "state": "FAILED",
+      "system_exit": "2",
+      "terminal": null
+    },
+    "v15_production_invalid_claim_pre_quarantine": {
+      "attempt_count": 0,
+      "calls": [],
+      "cold_unchanged": true,
+      "completed": 0,
+      "error": "resume claim bytes differ",
+      "exception": null,
+      "fallback_exists": false,
+      "host_fallback_exists": false,
+      "journal_exists": false,
+      "journal_files": [],
+      "local_unchanged": true,
+      "production_mode": true,
+      "publication_summary": null,
+      "publication_uncertain": false,
+      "quarantine_dirs": [],
+      "quarantine_exists": false,
+      "receipt_count": 1,
+      "remote_commit_count": 3,
+      "remote_tip": "5630475cca22ee8d119053a81f8af1979e708d78",
+      "result_exists": true,
+      "result_state": "FAILED",
+      "resume_index": null,
+      "resume_journal_path": null,
+      "resume_moved": null,
+      "resumed_from_count": null,
+      "resumed_from_segment": null,
+      "returned": false,
+      "scratch_calls": [],
+      "scratch_dirs": [],
+      "state": "FAILED",
+      "system_exit": "2",
+      "terminal": null
+    },
+    "v15_production_restore_failure_quarantine_accounting": {
+      "actual_local_cold_quarantine_logical": 23270,
+      "actual_quarantine_logical": 157,
+      "attempt_count": 0,
+      "calls": [],
+      "cold_changed": true,
+      "completed": 0,
+      "error": "close manifest",
+      "exception": null,
+      "fallback_exists": false,
+      "host_fallback_exists": false,
+      "journal_exists": false,
+      "journal_files": [],
+      "local_changed": true,
+      "production_mode": true,
+      "publication_summary": 1,
+      "publication_uncertain": false,
+      "quarantine_dirs": [
+        "result.json.RESUME_QUARANTINE/resume_0001"
+      ],
+      "quarantine_exists": true,
+      "quarantine_files": [
+        "archive/segment_00002/.event_00005.json.gz.partial",
+        "archive/segment_00002/attempt_00005.json",
+        "archive/segment_00002/partial_tail.bin",
+        "cold_archive/segment_00002/.event_00005.json.gz.partial",
+        "cold_archive/segment_00002/partial_tail.bin"
+      ],
+      "quarantine_marker_preserved": true,
+      "receipt_count": 1,
+      "receipt_storage": {
+        "accounting_uncertain": true,
+        "allocated_bytes": 237568,
+        "bounded_git_scratch": {
+          "cap_bytes": 536870912,
+          "free_bytes": 912825462784,
+          "path": "/root/d_v15_audit/work/resume/v13-prod_restore_failure_accounting-so_3b6s9/result.json.PUBLISH_SCRATCH_RESUME_0001",
+          "total_bytes": 1056550477824,
+          "used_bytes": 100308615168
+        },
+        "effective_allocated_bytes": 237568,
+        "effective_logical_bytes": 28344,
+        "logical_bytes": 28344,
+        "receipt_reserve_bytes": 1048576,
+        "reserved_allocated_bytes": 0,
+        "reserved_logical_bytes": 0,
+        "retained_allocated_bytes": 0,
+        "retained_inodes": 0,
+        "retained_logical_bytes": 0,
+        "tracked_paths": 58,
+        "uncertain_operations": 1,
+        "unique_inodes": 58
+      },
+      "remote_commit_count": 3,
+      "remote_tip": "5630475cca22ee8d119053a81f8af1979e708d78",
+      "result_exists": true,
+      "result_has_resume_moved_paths": true,
+      "result_has_resume_quarantine": true,
+      "result_resume_index": 1,
+      "result_resume_quarantine": "/root/d_v15_audit/work/resume/v13-prod_restore_failure_accounting-so_3b6s9/result.json.RESUME_QUARANTINE/resume_0001",
+      "result_resumed_from_count": 4,
+      "result_resumed_from_segment": 1,
+      "result_state": "FAILED",
+      "resume_index": 1,
+      "resume_journal_path": null,
+      "resume_moved": [
+        {
+          "destination": "/root/d_v15_audit/work/resume/v13-prod_restore_failure_accounting-so_3b6s9/result.json.RESUME_QUARANTINE/resume_0001/archive/segment_00002",
+          "source": "/root/d_v15_audit/work/resume/v13-prod_restore_failure_accounting-so_3b6s9/archive/segment_00002"
+        },
+        {
+          "destination": "/root/d_v15_audit/work/resume/v13-prod_restore_failure_accounting-so_3b6s9/result.json.RESUME_QUARANTINE/resume_0001/cold_archive/segment_00002",
+          "source": "/root/d_v15_audit/work/resume/v13-prod_restore_failure_accounting-so_3b6s9/cold_archive/segment_00002"
+        }
+      ],
+      "resumed_from_count": 4,
+      "resumed_from_segment": 1,
+      "returned": false,
+      "scratch_calls": [
+        {
+          "path": "/root/d_v15_audit/work/resume/v13-prod_restore_failure_accounting-so_3b6s9/result.json.PUBLISH_SCRATCH_RESUME_0001",
+          "size": 536870912
+        }
+      ],
+      "scratch_dirs": [
+        "result.json.PUBLISH_SCRATCH_RESUME_0001"
+      ],
+      "state": "FAILED",
+      "storage_accounting_uncertain": true,
+      "storage_logical_bytes": 28344,
+      "storage_tracked_paths": 58,
+      "system_exit": "2",
+      "terminal": null,
+      "tracked_paths_under_cold": 21,
+      "tracked_paths_under_local": 21,
+      "tracked_paths_under_quarantine": 11
+    },
+    "v15_restore_failure_quarantine_accounting": {
+      "actual_local_cold_quarantine_logical": 23260,
+      "actual_quarantine_logical": 147,
+      "attempt_count": 0,
+      "calls": [],
+      "cold_changed": true,
+      "completed": 0,
+      "error": "close manifest",
+      "exception": null,
+      "fallback_exists": false,
+      "host_fallback_exists": false,
+      "journal_exists": false,
+      "journal_files": [],
+      "local_changed": true,
+      "publication_summary": 1,
+      "publication_uncertain": false,
+      "quarantine_dirs": [
+        "result.json.RESUME_QUARANTINE/resume_0001"
+      ],
+      "quarantine_exists": true,
+      "quarantine_files": [
+        "archive/segment_00002/.event_00005.json.gz.partial",
+        "archive/segment_00002/attempt_00005.json",
+        "archive/segment_00002/partial_tail.bin",
+        "cold_archive/segment_00002/.event_00005.json.gz.partial",
+        "cold_archive/segment_00002/partial_tail.bin"
+      ],
+      "quarantine_marker_preserved": true,
+      "receipt_count": 1,
+      "receipt_storage": {
+        "accounting_uncertain": true,
+        "allocated_bytes": 819200,
+        "bounded_git_scratch": null,
+        "effective_allocated_bytes": 819200,
+        "effective_logical_bytes": 132453,
+        "logical_bytes": 132453,
+        "receipt_reserve_bytes": 1048576,
+        "reserved_allocated_bytes": 0,
+        "reserved_logical_bytes": 0,
+        "retained_allocated_bytes": 0,
+        "retained_inodes": 0,
+        "retained_logical_bytes": 0,
+        "tracked_paths": 197,
+        "uncertain_operations": 1,
+        "unique_inodes": 197
+      },
+      "remote_commit_count": 3,
+      "remote_tip": "5630475cca22ee8d119053a81f8af1979e708d78",
+      "result_exists": true,
+      "result_has_resume_moved_paths": true,
+      "result_has_resume_quarantine": true,
+      "result_resume_index": 1,
+      "result_resume_quarantine": "/root/d_v15_audit/work/resume/v13-restore_failure_accounting-ft87lka2/result.json.RESUME_QUARANTINE/resume_0001",
+      "result_resumed_from_count": 4,
+      "result_resumed_from_segment": 1,
+      "result_state": "FAILED",
+      "resume_index": 1,
+      "resume_journal_path": null,
+      "resume_moved": [
+        {
+          "destination": "/root/d_v15_audit/work/resume/v13-restore_failure_accounting-ft87lka2/result.json.RESUME_QUARANTINE/resume_0001/archive/segment_00002",
+          "source": "/root/d_v15_audit/work/resume/v13-restore_failure_accounting-ft87lka2/archive/segment_00002"
+        },
+        {
+          "destination": "/root/d_v15_audit/work/resume/v13-restore_failure_accounting-ft87lka2/result.json.RESUME_QUARANTINE/resume_0001/cold_archive/segment_00002",
+          "source": "/root/d_v15_audit/work/resume/v13-restore_failure_accounting-ft87lka2/cold_archive/segment_00002"
+        }
+      ],
+      "resumed_from_count": 4,
+      "resumed_from_segment": 1,
+      "returned": false,
+      "scratch_dirs": [
+        "result.json.PUBLISH_SCRATCH_RESUME_0001"
+      ],
+      "state": "FAILED",
+      "storage_accounting_uncertain": true,
+      "storage_logical_bytes": 132453,
+      "storage_tracked_paths": 197,
+      "system_exit": "2",
+      "terminal": null,
+      "tracked_paths_under_cold": 21,
+      "tracked_paths_under_local": 21,
+      "tracked_paths_under_quarantine": 11
+    }
+  },
+  "reviewed_commit": "0d505e4817db60dd286b93527e63793cb8e5e263",
+  "reviewed_hashes": {
+    "uh2_i08_segment_publication.py": "c17f8dfc4810b5ab364d8ec06b418b4b5bb9243baa58a0109f08c281f38cbbf7",
+    "uh2_origin200_long_runner.py": "e6437cbb19940ad18dc8d329930baf33c4d32245c84a9b734230c3355fecf2b1",
+    "verify_uh2_origin200_long_runner.py": "dd8e2e25cfabdc05696ff4612131f537afc52f2dbf93bd7cc7a5cb1ca8f79bde"
+  },
+  "schema": "D_UH2_V15_RESUME_INDEPENDENT_TESTS_1"
+}

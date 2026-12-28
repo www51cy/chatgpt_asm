@@ -1,6 +1,6 @@
 """UH2 close-boundary adapter for the existing I08 publication engine.
 
-v15 production candidate: explicit test (test/uh2-i08-*) and production
+v16 production candidate: explicit test (test/uh2-i08-*) and production
 (run/uh2-origin200-<run_id>) modes; production initializes one UNARMED ref,
 verifies STAGED and PUBLISHED cold trees byte-for-byte, enforces pre-push CAS
 whitelists, reserves bounded Git scratch, persists bounded per-segment
@@ -199,6 +199,7 @@ class Publisher:
         need(init_state_raw==arc.canon(init_state),'initial state noncanonical')
         need(init_state==dict(schema=SCHEMA,run_id=self.run_id,root=self.root_sha,phase='UNARMED',seq=0,count=0,head=arc.sha(ident_bytes)),'initial root state mismatch')
         prev_head=arc.sha(ident_bytes)
+        expected_objects={}
         for obj in receipts:
             st=obj.get('staged');pub=obj.get('published');man=obj.get('manifest_sha256')
             head=obj.get('head');count=obj.get('count');n=obj.get('segment')
@@ -215,11 +216,42 @@ class Publisher:
             close_obj=arc.decode((Path(local)/f'segment_{n:05d}'/'CLOSE.json').read_bytes())
             expected_paths={f'segment_{n:05d}/{nm}' for nm in close_obj['files']}|{f'segment_{n:05d}/CLOSE.json'}
             if n==1:expected_paths|={'identity.json','boundary_00000.json.gz'}
-            got_paths={f.get('path') for f in m.get('files',[])}
+            got_files=m.get('files',[])
+            need(isinstance(got_files,list) and got_files and all(isinstance(f,dict) for f in got_files),'published manifest files malformed '+str(n))
+            got_paths={f.get('path') for f in got_files}
             need(got_paths==expected_paths,'published manifest file list mismatch '+str(n))
+            need(m.get('dirs')==[f'segment_{n:05d}'],'published manifest dirs mismatch '+str(n))
             need(m.get('start')==close_obj.get('start') and m.get('end')==close_obj.get('end'),'published manifest start/end mismatch '+str(n))
+            got_by_path={f.get('path'):f for f in got_files}
+            for fpath in sorted(expected_paths):
+                f=got_by_path[fpath]
+                local_file=Path(local)/fpath
+                need(local_file.is_file(),'local archive file missing '+fpath)
+                raw=local_file.read_bytes()
+                need(f.get('size')==len(raw) and f.get('sha')==arc.sha(raw),'manifest size/sha vs local mismatch '+fpath)
+                z=raw if fpath.endswith('.gz') else gzip.compress(raw,mtime=0)
+                expected_chunks=[]
+                for off in range(0,len(z),512*1024):
+                    b=z[off:off+512*1024]
+                    h=arc.sha(b);expected_chunks.append(h)
+                    objpath=f'data/segment_{n:05d}/objects/{h}'
+                    objsha1=hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
+                    if objpath in expected_objects:need(expected_objects[objpath]==objsha1,'duplicate object hash conflict')
+                    expected_objects[objpath]=objsha1
+                need(f.get('chunks')==expected_chunks,'manifest chunks vs local mismatch '+fpath)
             prev_pub=pub;prev_head=head
         need(prev_pub==expected_published,'history final commit mismatch')
+        tree_raw=self.git_raw('ls-tree','-r','-z',expected_published,'--','data',cwd=d)
+        tree_objects={}
+        for rec in tree_raw.split(b'\0'):
+            if not rec: continue
+            meta,_,path=rec.partition(b'\t')
+            parts=meta.split()
+            need(len(parts)>=3,'ls-tree format')
+            path=path.decode()
+            if path.startswith('data/segment_') and '/objects/' in path:
+                tree_objects[path]=parts[2].decode()
+        need(tree_objects==expected_objects,'remote published tree objects mismatch expected manifests/local payload')
         self.measure()
         return True
     def attach_resume(self,local,expected_published,seq,count,head,last_checkpoint,initial_head,receipt_chain_head,last_receipt):

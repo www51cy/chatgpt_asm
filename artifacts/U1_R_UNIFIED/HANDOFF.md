@@ -1294,3 +1294,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-28 A · UH2 v15 续传失败计量与历史绑定修复
 
 [裁决](../../decisions/A_UH2_V15_RESUME_FAILURE_ACCOUNTING_AND_HISTORY_BINDING.md) · [D v14否决](../../science/Q-GAP13-5_UH2_CONTINUOUS/D_UH2_ORIGIN200_V14_FINAL_REVIEW.md) · [runner v15](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_origin200_long_runner.py) · [v15预检](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_origin200_long_runner_v15_preflight_result.json)。D v14后置quarantine失败未计量与manifest信任边界：v15记录restore_started/quarantine/moved，失败重扫并标uncertain、失败回执含实际存储与resume字段；verify_resume_history绑定初始UNARMED state到local identity及每段manifest精确files/anchor/segment/start/end/count/previous。双seed 55项、16 guard、0原生；新增post-quarantine audit failure负控通过。仍BLOCKED_NOT_ADMITTED，待独立D v15与用户新授权；旧v12/v13/v14证据保留；容量边界保留。
+
+
+## 2026-12-28 A · UH2 v16 历史 manifest 条目与 Git payload 树绑定
+
+[裁决](../../decisions/A_UH2_V16_HISTORY_PAYLOAD_TREE_BINDING.md) · [D v15否决](../../science/Q-GAP13-5_UH2_CONTINUOUS/D_UH2_ORIGIN200_V15_FINAL_REVIEW.md) · [runner v16](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_origin200_long_runner.py) · [v16预检](../../science/Q-GAP13-5_UH2_CONTINUOUS/uh2_origin200_long_runner_v16_preflight_result.json)。D v15一致伪造manifest/无payload：v16从local archive逐文件重算size/sha/512KiB chunks并比对manifest条目，计算Git blob SHA1与最终published树data/segment_*/objects路径/blob哈希精确集合，校验dirs；保留隔离前只读校验/后置失败计量/续传/P0/2线程gzip。双seed 55项、16 guard、0原生；旧v12证据与global claim保留；新claim路径_v13.json未创建。仍BLOCKED_NOT_ADMITTED，待独立D v16与用户新授权；容量边界保留。

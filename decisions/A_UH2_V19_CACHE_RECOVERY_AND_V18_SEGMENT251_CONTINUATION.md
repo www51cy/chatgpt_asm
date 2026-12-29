@@ -25,9 +25,9 @@
 
 ## 3. 工程变更要点（待独立 D 审计）
 
-- `science/Q-GAP13-5_UH2_CONTINUOUS/uh2_i08_segment_publication.py`：生产模式新增 `_tree_cache.git`（唯一对象集为 commit/tree，`--filter=blob:none` 且测试断言无 blob）；`fresh(..., base=...)` 在独立 fresh repo 中用 alternates 指向缓存树对象并设置基 commit、shallow 边界与 sparse-checkout；writer 无需下载旧树；cold/final 仍各自对新 commit 做 `git fetch --filter=blob:none`（无 `--depth`，以基 commit 协商仅取增量 commit/tree）并在 checkout 时从远端 promisor 新拉取当前段 payload blob；PUBLISHED 最终 `_verify_tree` 通过后才 `cache_update(pub)`。远端 loose payload 替换（STAGED 后/PUBLISHED 后）本地对抗已复现为 `checkout exit=128` 拒绝、无 receipt、cache_base 不前进。新增 `recover_published()`/`finalize_recovered()`，核验 PUBLISHED->STAGED->前 PUBLISHED 父链、commit tree 差仅 STATE、STAGED 段 tree 白名单精确等于 manifest+chunk objects、STAGED/前段 STATE blob 从远端校验、fresh PUBLISHED checkout 与 local/cold `_verify_tree` 及 archive audit 一致；恢复验证不写旧回执。
-- `uh2_origin200_long_runner.py`：新全局 claim 路径 `/var/tmp/uh2_origin200_global_one_shot_claim_v19.json`；`--recover-v18-published-unreceipted` 仅可与 `--execute-after-d-admission` 同用，绑定 D/用户完全相同的 `recovery` 结构（旧 v18 result/claim/回执路径与哈希、旧授权摘要、精确 remote state/commits）；运行时只读校验旧证据并审计 local/cold 档案与边界 checkpoint 世界恢复；写新三路 claim 后才创建 publisher 验证远端；在新回执目录复制并校验 1..250 前缀，追加 segment_00251 恢复回执（含 recovery 元数据，不伪造未知历史存储峰值字段），写 new RECOVERY_JOURNAL；不覆盖 v18 result/claims/receipts/scratch；继续原预算至 68488。只读 Git 网络操作有限重试（transient 判定，不改 push/commit 一次性语义），长读超时 1800s。
-- `verify_uh2_origin200_long_runner.py`：在原有 55 项上新增 5 项（共 60）：生产树缓存两段正控（断言缓存无 blob、cold/final 基 commit 与 fresh 调用）、远端 payload 替换 pre/post 双反例、恢复正控（错误远端 commit 拒绝、恢复验证、回执与继续 segment3/终局）、恢复 runner 模式端到端合成 v18 失败夹具（新 claims/journal/回执、旧证据字节不变、完成 10 拍预算）、恢复 runtime/scope 篡改拒绝。preflight 输出改名 `uh2_origin200_long_runner_v19_preflight_result.json`。
+- `science/Q-GAP13-5_UH2_CONTINUOUS/uh2_i08_segment_publication.py`：生产模式新增 `_tree_cache.git`（普通段仅 commit/tree，`--filter=blob:none` 且测试断言无 blob；显式恢复的 STAGED/前段 STATE 小元数据 blob 可能保留在该缓存，当前段 payload chunk 永不缓存且必须新拉取）；`fresh(..., base=...)` 在独立 fresh repo 中用 alternates 指向缓存树对象并设置基 commit、shallow 边界与 sparse-checkout；writer 无需下载旧树；cold/final 仍各自对新 commit 做 `git fetch --filter=blob:none`（无 `--depth`，以基 commit 协商仅取增量 commit/tree）并在 checkout 时从远端 promisor 新拉取当前段 payload blob；PUBLISHED 最终 `_verify_tree` 通过后才 `cache_update(pub)`。远端 loose payload 替换（STAGED 后/PUBLISHED 后）本地对抗已复现为 `checkout exit=128` 拒绝、无 receipt、cache_base 不前进。新增 `recover_published()`/`finalize_recovered()`，核验 PUBLISHED->STAGED->前 PUBLISHED 父链、commit tree 差仅 STATE、STAGED 段 tree 白名单精确等于 manifest+chunk objects、STAGED/前段 STATE blob 从远端校验、fresh PUBLISHED checkout 与 local/cold `_verify_tree` 及 archive audit 一致；恢复验证不写旧回执。
+- `uh2_origin200_long_runner.py`：新全局 claim 路径 `/var/tmp/uh2_origin200_global_one_shot_claim_v19.json`；`--recover-v18-published-unreceipted` 仅可与 `--execute-after-d-admission` 同用，绑定 D/用户完全相同的 `recovery` 结构（旧 v18 result/claim/回执路径与哈希、旧授权摘要、精确 remote state/commits）；运行时只读校验旧证据并审计 local/cold 档案与边界 checkpoint 世界恢复；创建 publisher 并完成远端父链/STATE/tree/字节级只读验证后才写新三路 claim；在新回执目录复制并校验 1..250 前缀，追加 segment_00251 恢复回执（含 recovery 元数据，不伪造未知历史存储峰值字段），写 new RECOVERY_JOURNAL；不覆盖 v18 result/claims/receipts/scratch；继续原预算至 68488。只读 Git 网络操作有限重试（transient 判定，不改 push/commit 一次性语义），长读超时 1800s。
+- `verify_uh2_origin200_long_runner.py`：在原有 55 项上新增 5 项（共 60）：生产树缓存两段正控（断言缓存无 blob、cold/final 基 commit 与 fresh 调用）、远端 payload 替换 pre/post 双反例、恢复正控（错误远端 commit 拒绝、恢复验证、回执与继续 segment3/终局）、恢复 runner 模式端到端合成 v18 失败夹具（新 claims/journal/回执、旧证据字节不变、完成 10 拍预算；另补 D v19 首轮 P1 回归：远端校验前失败不写新 claim、失败会计继承已验证 v18 前缀并保持 publication_uncertain=true）、恢复 runtime/scope 篡改拒绝。preflight 输出改名 `uh2_origin200_long_runner_v19_preflight_result.json`。
 - 容量：`BUDGET=68488`、`SEGMENT_SIZE=128`、`STORAGE_BOUND=9546563584`、`GIT_SCRATCH_FS_BYTES=536870912`、`RECEIPT_RESERVE=1048576`、dual worst-case 超限边界均未放宽；缓存位于有界 tmpfs 且实测远小于配额。
 
 ## 4. v19 恢复精确绑定（D/用户需逐字段一致）
@@ -59,3 +59,12 @@
 - 网络重试只作用于只读命令 `fetch`/`ls-remote`/`checkout`/`show`；不重试 push/commit、不重放原生步骤、不覆盖旧证据。
 - 预估耗时：恢复验证首次树缓存下载约 8–9 MB 一次性 + 后续每段约上传/两次远端 payload 冷读（受宿主机实际 GitHub 链路速率限制，无法在协议内跳过 PUBLISHED 全字节冷证）；不承诺固定完成时刻，但不再随历史段数重复下载全树。
 - 独立 D 未核验前，本候选不得执行任何原生 68488/恢复接续运行。
+
+
+## 6. 独立 D 首轮反馈与修正
+
+独立 D 首轮审查提交 `1af3d9b1` 判 `BLOCKED`（2 个 P1，无 P0；报告 `D_UH2_ORIGIN200_V19_FINAL_REVIEW.md` 保留）：(1) 恢复失败路径会计为 0、早期预填 `recovered_*` 且 `publication_uncertain=false`；(2) 先写新 claim 后做远端校验。本修订提交：
+- 远端完整校验移到任何新 claim/证据写入之前；校验失败时不创建新 claim/新回执目录；校验成功后才写新 claim 并复制前缀/写恢复回执/journal。
+- 移除初始化时未验证 `recovered_*` 预填；在旧结果/claims/回执/档案/boundary/world 全部验证通过后立即继承 `attempt_count/completed/fields/segment_payload_local_bytes/mirror_bytes`、`recovered_segment/recovered_count/v18_receipt_chain_head`；`recover_published` 返回后才累加 restored 字节；远端回执 `finalize_recovered` 后才置 `recovery_finalized=true`。
+- 恢复未完成/失败时保持 `publication_uncertain=(recovery and not recovery_finalized) or (publisher and publisher.failed)`；新增 scope 约束 `failed_attempt_count == failed_count`。
+- 文档/注释澄清恢复缓存可保留小 STATE 元数据 blob、永不缓存当前 payload chunk。

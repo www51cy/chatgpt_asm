@@ -103,7 +103,7 @@ FROZEN = {
     'science/Q-GAP13-5_UH2_CONTINUOUS/uh2_segment_archive.py': 'ee683b473fe8a5aea755364754f250daaee0272818c95a41e6f66e51b1b48a4e',
 }
 ENGINEERING_LOCKS = {
-    'science/Q-GAP13-5_UH2_CONTINUOUS/uh2_i08_segment_publication.py': 'bc2cecba2bd7e457ab8ca228572b4571d9d1f04be80a2bc16eba23db17ffdfd6',
+    'science/Q-GAP13-5_UH2_CONTINUOUS/uh2_i08_segment_publication.py': '2e1c0a91b60596b7879dd9a65f784cc16ce42b3762d9d9926f72507b5fb83670',
     'artifacts/D09_I08_ORIGIN144/continuity/window.py': '8885ea4c9a4386c376f4273a2d482d65b6954ea183fcfcb48092de800d179d76',
     'artifacts/D09_I08_ORIGIN144/db_increment/publication.py': '6353eb124f14fceadb93e552ea7dfa416c02f40b595cd4e2fbf8d99fb4adaa6c',
     'artifacts/D09_I08_ORIGIN144/window_publish/publish.py': '0c8173bd264384716a068bb5c86957a8869dfac2404ccceced67d6846cd3bba6',
@@ -227,6 +227,8 @@ def validate_recovery_scope(d, u):
         if type(rd.get(k)) is not int or rd[k] <= 0: refusal('recovery integer ' + k)
     if rd['failed_segment'] != rd['v18_receipt_count'] + 1 or rd['failed_count'] != rd['failed_segment'] * SEGMENT_SIZE:
         refusal('recovery segment/count relation')
+    if rd['failed_attempt_count'] != rd['failed_count']:
+        refusal('recovery attempt/count relation')
     if not (1 <= rd['failed_segment'] <= (BUDGET + SEGMENT_SIZE - 1) // SEGMENT_SIZE):
         refusal('recovery segment range')
     st = rd.get('remote_state')
@@ -1019,6 +1021,7 @@ def run_authorized(args, step_fn=None, publisher_factory=None, production=False,
     storage = RunStorage(bounded_scratch_root=(publish_scratch if (production and not resume) else None),
                          bounded_scratch_cap=(GIT_SCRATCH_FS_BYTES if (production and not resume) else None))
     publisher = None
+    recovery_finalized = False
     attempt_count = 0; completed = 0; fields = 0; local_bytes = 0; mirror_bytes = 0
     result_obj = dict(schema='u1r-uh2-origin200-long-result-v1', state='FAILED', executed=False,
                       runner_sha256=runner_sha, d_admission_sha256=dsha, user_authorization_sha256=usha,
@@ -1033,11 +1036,7 @@ def run_authorized(args, step_fn=None, publisher_factory=None, production=False,
                       attempt_count=0, completed=0, claim_status=dict.fromkeys(('global','local','remote'),'NOT_ATTEMPTED'),
                       no_retry_after_claim_attempt=True)
     if recovery:
-        result_obj.update(recovery_mode=True, v18_result_file=rec_binding['v18_result_file'],
-                          v18_result_sha256=rec_binding['v18_result_sha256'],
-                          v18_receipt_chain_head=rec_binding['v18_receipt_chain_head'],
-                          recovered_segment=rec_binding['failed_segment'],
-                          recovered_count=rec_binding['failed_count'])
+        result_obj['recovery_mode']=True
     compression_pool=ThreadPoolExecutor(max_workers=IO_COMPRESSION_WORKERS) if production else None
     try:
         archive_mod = __import__('uh2_segment_archive')
@@ -1111,18 +1110,18 @@ def run_authorized(args, step_fn=None, publisher_factory=None, production=False,
             w = archive_mod.uh.restore_uh2(cp)
             if w.checkpoint() != cp or w.base.cursor != last_count or w.base.tick != last_count:
                 raise RuntimeError('recovery world checkpoint mismatch')
-            # New one-shot claims for this recovery authorization; v18 claims stay untouched.
-            claims = dict(claim_core(d,u,dsha,usha,runner_sha),timestamp_unix=time.time())
-            payload = canon(claims) + b'\n'
-            for name, path in (('global',GLOBAL_CLAIM_PATH),('local',claim_l),('remote',claim_r)):
-                result_obj['claim_status'][name] = 'ATTEMPTED_UNCERTAIN_NO_RETRY'
-                result_obj['claim_'+name+'_sha256'] = storage.claim(path,payload)
-                result_obj['claim_status'][name] = 'DURABLE_VERIFIED'
-            claim_sha = result_obj['claim_global_sha256']
+            # Validated old prefix accounting (fail-closed; no unverified recovery claims).
+            attempt_count = old['v18_result']['attempt_count']
+            completed = old['v18_result']['completed']
+            fields = la['fields']
+            local_bytes = old['v18_result'].get('segment_payload_local_bytes', 0)
+            mirror_bytes = old['v18_result'].get('segment_payload_mirror_bytes', 0)
+            result_obj.update(v18_result_file=rec_binding['v18_result_file'],
+                              v18_result_sha256=rec_binding['v18_result_sha256'],
+                              v18_receipt_chain_head=rec_binding['v18_receipt_chain_head'],
+                              recovered_segment=K, recovered_count=last_count)
             for root in (local,remote,Path(rec_binding['v18_receipts_dir'])):
                 if root.exists(): storage.reconcile_tree(root,'recovery_scan',False)
-            for cpath in (claim_l,claim_r,GLOBAL_CLAIM_PATH):
-                storage.observe(cpath)
             for cpath in rec_binding['v18_claim_files'].values():
                 storage.observe(Path(cpath))
             if storage.max_used() > STORAGE_BOUND - RECEIPT_RESERVE:
@@ -1139,8 +1138,21 @@ def run_authorized(args, step_fn=None, publisher_factory=None, production=False,
                 publisher=publisher_factory(local,remote,storage)
             if publisher is None or not hasattr(publisher,'recover_published') or not hasattr(publisher,'finalize_recovered'):
                 raise RuntimeError('recovery publisher missing recover/finalize methods')
+            # All remote parent/state/tree/payload verification happens BEFORE
+            # any new claim or evidence mutation (read-only wrt evidence).
             info = publisher.recover_published(local,remote,K,rec_binding,old['last_receipt'],
                                                old['chain_head'],old['initial_head'],audits={'local':la,'remote':ra})
+            mirror_bytes += info['restored_bytes']
+            # Only after complete read-only verification: write new one-shot claims.
+            claims = dict(claim_core(d,u,dsha,usha,runner_sha),timestamp_unix=time.time())
+            payload = canon(claims) + b'\n'
+            for name, path in (('global',GLOBAL_CLAIM_PATH),('local',claim_l),('remote',claim_r)):
+                result_obj['claim_status'][name] = 'ATTEMPTED_UNCERTAIN_NO_RETRY'
+                result_obj['claim_'+name+'_sha256'] = storage.claim(path,payload)
+                result_obj['claim_status'][name] = 'DURABLE_VERIFIED'
+            claim_sha = result_obj['claim_global_sha256']
+            for cpath in (claim_l,claim_r,GLOBAL_CLAIM_PATH):
+                storage.observe(cpath)
             from uh2_i08_segment_publication import verify_receipt_files, append_segment_receipt
             if os.path.lexists(publish_receipts_dir): raise RuntimeError('recovery receipts dir already exists')
             storage.checked(publish_receipts_dir,0,lambda: publish_receipts_dir.mkdir(mode=0o700),directory=True)
@@ -1170,6 +1182,7 @@ def run_authorized(args, step_fn=None, publisher_factory=None, production=False,
             rpath, rdigest, rec_obj = append_segment_receipt(publish_receipts_dir, rec_obj,
                                                              old['chain_head'], storage)
             publisher.finalize_recovered(local,rec_obj,rpath,rdigest)
+            recovery_finalized = True
             storage.claim(recovery_journal_path, canon(dict(schema='UH2_V19_RECOVERY_JOURNAL_V1',
                 runner_sha256=runner_sha,d_admission_sha256=dsha,user_authorization_sha256=usha,run_id=d['run_id'],
                 v18_result_sha256=rec_binding['v18_result_sha256'],v18_receipt_chain_head=old['chain_head'],
@@ -1182,14 +1195,12 @@ def run_authorized(args, step_fn=None, publisher_factory=None, production=False,
             storage.observe(recovery_journal_path)
             result_obj.update(claim_global_sha256=claim_sha,claim_local_sha256=claim_sha,claim_remote_sha256=claim_sha,
                               claim_status={k:'DURABLE_VERIFIED' for k in ('global','local','remote')},
+                              recovered_segment=info['segment'],recovered_count=info['count'],
                               recovered_from_v18_result_sha256=rec_binding['v18_result_sha256'],
                               recovery_receipt_path=str(rpath),recovery_receipt_sha256=rdigest,
                               recovery_chain_head=rdigest,recovery_restored_bytes=info['restored_bytes'],
                               recovery_journal_path=str(recovery_journal_path))
-            head = info['head']; attempt_count = old['v18_result']['attempt_count']
-            completed = old['v18_result']['completed']; fields = la['fields']
-            local_bytes = old['v18_result'].get('segment_payload_local_bytes',0)
-            mirror_bytes = old['v18_result'].get('segment_payload_mirror_bytes',0) + info['restored_bytes']
+            head = info['head']
             n = K; start = 0; first = None; entries = {}
         else:
             claims = dict(claim_core(d,u,dsha,usha,runner_sha),timestamp_unix=time.time())
@@ -1391,7 +1402,7 @@ def run_authorized(args, step_fn=None, publisher_factory=None, production=False,
                           segment_payload_local_bytes=local_bytes, segment_payload_mirror_bytes=mirror_bytes,
                           storage_before_receipt=storage.snapshot(),
                           publication_summary=(publisher.summary(local,getattr(publisher,'seq',0)) if publisher is not None and hasattr(publisher,'summary') else None),
-                          publication_uncertain=False if publisher is None else publisher.failed)
+                          publication_uncertain=((recovery and not recovery_finalized) or (publisher is not None and publisher.failed)))
         try:
             receipt_path, receipt_errors = persist_failure_receipt(result, result_obj, storage)
             result_obj['failure_receipt_path'] = receipt_path

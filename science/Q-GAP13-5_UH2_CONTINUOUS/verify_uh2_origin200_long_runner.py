@@ -8,7 +8,7 @@ from contextlib import redirect_stdout
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
 RUNNER=HERE/'uh2_origin200_long_runner.py'
-EXPECTED_RUNNER_SHA256='153a4f0dc2e7e8835008779701a3260255dafe1a1d6cef924e1dbcec8cf7333d'
+EXPECTED_RUNNER_SHA256='a9bded81ea77fb11f77ff17afad96b4b453a07637c5cd54bc90802555633e3a9'
 GUARD_SOURCE=r'''import os,sys
 PHASE={"input_one","age_one","gate_one","widened","_input_one","_decoded_expression","_formation_permit"}
 def rec(s):
@@ -1003,7 +1003,7 @@ with tempfile.TemporaryDirectory(prefix='uh2_v7_host_only_',dir=ROOT) as td:
         publication_summary=dict(last_segment=1,receipt_count=1,chain_head=chain1,last_published_count=4,
             last_published_commit=r1['published'],last_head=r1['head'],last_manifest_sha256=r1['manifest_sha256'],
             receipt_chain=dict(complete=True,last_segment=1,chain_head=chain1)),
-        segment_payload_local_bytes=0,segment_payload_mirror_bytes=0,storage_before_receipt={})
+        segment_payload_local_bytes=5000,segment_payload_mirror_bytes=4000,storage_before_receipt={})
     oldbound=dict(archive_root=str(fxrun['local']),remote_archive_root=str(fxrun['cold']),
         claim_file=oldclaims['local'],remote_claim_file=oldclaims['remote'],result_file=str(oldres_path),
         global_claim_file=oldclaims['global'])
@@ -1044,7 +1044,42 @@ with tempfile.TemporaryDirectory(prefix='uh2_v7_host_only_',dir=ROOT) as td:
     scratch_path=newres.with_name(newres.name+'.PUBLISH_SCRATCH')
     try:
         r.BUDGET=10; r.SEGMENT_SIZE=4; r.ROOT_SHA=fxrun['root']; r.ROOT_GZ=b/'root.gz'
-        r.GLOBAL_CLAIM_PATH=newglob; r.HOST_RECEIPT_DIR=hostdir
+        r.HOST_RECEIPT_DIR=hostdir
+        # D v19 P1 regressions: run BEFORE the positive continuation so archives are
+        # still at the failed-segment prefix count; remote verification failure must
+        # happen BEFORE new claims, preserve validated old-prefix accounting, and
+        # keep publication_uncertain=true.
+        bad_dir=b/'v19bad'; bad_dir.mkdir(); bad_res=bad_dir/'result.json'
+        bcl=bad_dir/'claim_local.json'; bcr=bad_dir/'claim_remote.json'; bglob=bad_dir/'global_claim.json'
+        badpaths=dict(archive_root=str(fxrun['local']),remote_archive_root=str(fxrun['cold']),claim_file=str(bcl),
+            remote_claim_file=str(bcr),result_file=str(bad_res),global_claim_file=str(bglob))
+        rd_badrec=dict(rdrec,remote_published_commit='0'*40)
+        d_badrec=dict(drec,paths=badpaths,recovery=rd_badrec); u_badrec=dict(d_badrec,authorized=True)
+        a_badrec=types.SimpleNamespace(d_admission_file='x',user_authorization_file='x',d_admission_commit='x',
+            user_authorization_commit='x',host_identity='x',archive_root=str(fxrun['local']),
+            remote_archive_root=str(fxrun['cold']),claim_file=str(bcl),remote_claim_file=str(bcr),result_file=str(bad_res))
+        r.GLOBAL_CLAIM_PATH=bglob
+        r.validate_authority=lambda *a:(d_badrec,u_badrec,sha(canon(d_badrec)),sha(canon(u_badrec)),sha(RUNNER.read_bytes()))
+        badscratch=bad_res.with_name(bad_res.name+'.PUBLISH_SCRATCH')
+        try:
+            with redirect_stdout(io.StringIO()):
+                r.run_authorized(a_badrec,step_fn=steprec,publisher_factory=lambda l,rm,stc:fxrun['make_pub'](Path(stc.bounded_scratch_root),stc,bad_dir/'result.json.SEGMENT_RECEIPTS'),production=True,recovery=True)
+            raise AssertionError('wrong remote recovery accepted')
+        except SystemExit as ebad:
+            assert ebad.code==2
+        finally:
+            if os.path.lexists(badscratch): subprocess.run(['umount',str(badscratch)],capture_output=True)
+        bres=json.loads(bad_res.read_bytes())
+        assert bres['state']=='FAILED' and bres['error']=='recovery remote tip mismatch',bres.get('error')
+        assert bres['completed']==8 and bres['attempt_count']==8
+        assert bres['segment_payload_local_bytes']==5000 and bres['segment_payload_mirror_bytes']==4000
+        assert bres['publication_uncertain'] is True
+        assert bres.get('recovered_segment')==2 and bres.get('recovered_count')==8
+        assert bres['claim_status']=={'global':'NOT_ATTEMPTED','local':'NOT_ATTEMPTED','remote':'NOT_ATTEMPTED'}
+        assert not any(os.path.lexists(p) for p in (bcl,bcr,bglob)) and not (bad_dir/'result.json.SEGMENT_RECEIPTS').exists()
+        ok('v19_recovery_failure_accounting_no_claims',completed=bres['completed'],local_bytes=bres['segment_payload_local_bytes'],mirror_bytes=bres['segment_payload_mirror_bytes'],publication_uncertain=bres['publication_uncertain'],new_claims_absent=True)
+        # Positive recovery and continuation to 10-step synthetic budget.
+        r.GLOBAL_CLAIM_PATH=newglob
         r.validate_authority=lambda *a:(drec,urec,sha(canon(drec)),sha(canon(urec)),sha(RUNNER.read_bytes()))
         try:
             with redirect_stdout(io.StringIO()):
@@ -1063,6 +1098,8 @@ with tempfile.TemporaryDirectory(prefix='uh2_v7_host_only_',dir=ROOT) as td:
     finally:
         r.BUDGET,r.SEGMENT_SIZE,r.ROOT_SHA,r.ROOT_GZ,r.GLOBAL_CLAIM_PATH,r.HOST_RECEIPT_DIR,r.validate_authority=oldg
         if os.path.lexists(scratch_path): subprocess.run(['umount',str(scratch_path)],capture_output=True)
+        badsp=b/'v19bad'/'result.json.PUBLISH_SCRATCH'
+        if os.path.lexists(badsp): subprocess.run(['umount',str(badsp)],capture_output=True)
     # Recovery runtime rejects tampered old result bytes before any claims/remote work.
     badold=t/'v19_bad_v18_result.json'; badold.write_bytes(b'{"state":"FAILED"}')
     rd_bad=dict(schema=r.RECOVERY_SCHEMA,v18_result_file=str(badold),v18_result_sha256='0'*64)

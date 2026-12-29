@@ -56,7 +56,7 @@
         },
         "receipt_count": 0,
         "receipt_file_cap": 16384,
-        "receipts_dir": "/root/chatgpt_asm/uh2_i08_v8_fixture_ofdim3ix/cold-failure/receipts",
+        "receipts_dir": "/root/chatgpt_asm/uh2_i08_v8_fixture_q8k3_lql/cold-failure/receipts",
         "schema": "UH2_SEGMENT_RECEIPT_SUMMARY_V1",
         "segment_count": 0
       }
@@ -89,16 +89,16 @@
       "archive_files": 45,
       "branch": "test/uh2-i08-success",
       "publication_summary": {
-        "chain_head": "ca93194b5db33eeb1f585993ab0741854ec9724ce5696b7b4a1fc1d078e1864d",
+        "chain_head": "a1a5fe277b4a360126f37d8f02729eaa2a9416302b011f561f7d41c464776ec7",
         "last_head": "ff88d102b6b8c29dad98903ae6cdff8972178d2daba85034ebb40966d3e0d8ec",
         "last_manifest_sha256": "386de0dc4bb03c81f1bb8249ac273701e46f2e92df0dfbff36ba58901700e56c",
-        "last_published_commit": "9383d740860dbb878174b7bf7dbbf6e76fa935e0",
+        "last_published_commit": "c80754c8c17a160111dead92aff8efcf5d445c88",
         "last_published_count": 10,
-        "last_receipt_path": "/root/chatgpt_asm/uh2_i08_v8_fixture_ofdim3ix/success/receipts/segment_00003.json",
+        "last_receipt_path": "/root/chatgpt_asm/uh2_i08_v8_fixture_q8k3_lql/success/receipts/segment_00003.json",
         "last_segment": 3,
         "publisher_failed": false,
         "receipt_chain": {
-          "chain_head": "ca93194b5db33eeb1f585993ab0741854ec9724ce5696b7b4a1fc1d078e1864d",
+          "chain_head": "a1a5fe277b4a360126f37d8f02729eaa2a9416302b011f561f7d41c464776ec7",
           "chain_valid": true,
           "complete": true,
           "disk_file_count": 3,
@@ -108,9 +108,9 @@
           "last_count": 10,
           "last_head": "ff88d102b6b8c29dad98903ae6cdff8972178d2daba85034ebb40966d3e0d8ec",
           "last_manifest_sha256": "386de0dc4bb03c81f1bb8249ac273701e46f2e92df0dfbff36ba58901700e56c",
-          "last_published_commit": "9383d740860dbb878174b7bf7dbbf6e76fa935e0",
+          "last_published_commit": "c80754c8c17a160111dead92aff8efcf5d445c88",
           "last_segment": 3,
-          "last_staged": "d52f0b31a093265bfad31e82907a41e5fac56216",
+          "last_staged": "7cf30ccd55059f6982ac0ec06830872b50843267",
           "missing_count": 0,
           "missing_first": [],
           "present_count": 3,
@@ -119,12 +119,12 @@
         },
         "receipt_count": 3,
         "receipt_file_cap": 16384,
-        "receipts_dir": "/root/chatgpt_asm/uh2_i08_v8_fixture_ofdim3ix/success/receipts",
+        "receipts_dir": "/root/chatgpt_asm/uh2_i08_v8_fixture_q8k3_lql/success/receipts",
         "schema": "UH2_SEGMENT_RECEIPT_SUMMARY_V1",
         "segment_count": 3
       },
       "recorded_event_json_and_checkpoint_equal": 10,
-      "remote_head": "9383d740860dbb878174b7bf7dbbf6e76fa935e0",
+      "remote_head": "c80754c8c17a160111dead92aff8efcf5d445c88",
       "remote_phase": "PUBLISHED",
       "remote_state": {
         "count": 10,
@@ -135,7 +135,7 @@
         "run_id": "fixture-success",
         "schema": "UH2_I08_CLOSED_SEGMENT_FIXTURE_V1",
         "seq": 3,
-        "staged_commit": "d52f0b31a093265bfad31e82907a41e5fac56216"
+        "staged_commit": "7cf30ccd55059f6982ac0ec06830872b50843267"
       },
       "replay_callbacks": 10,
       "segment_receipt_source_files": [
@@ -163,7 +163,7 @@
       "verified_fields": 470
     },
     "terminal_receipt_loss": {
-      "error": "terminal receipt/Git chain verification failed: {\"complete\": false, \"error_count\": 2, \"expected_tip\": \"115fce77b4f04dbe332dcbb1eaeb10831882e670\", \"missing_count\": 1, \"receipt_chain\": null, \"remote_tip\": \"115fce77b4f04dbe332dcbb1eaeb10831882e670\"}",
+      "error": "terminal receipt/Git chain verification failed: {\"complete\": false, \"error_count\": 2, \"expected_tip\": \"04665b70763d3ff515f757aef7b1682119b839f3\", \"missing_count\": 1, \"receipt_chain\": null, \"remote_tip\": \"04665b70763d3ff515f757aef7b1682119b839f3\"}",
       "failed_receipt": "FAILED",
       "missing_first": [
         1
@@ -172,16 +172,16 @@
       "remote_phase": "PUBLISHED",
       "replay_callbacks": 10,
       "summary": {
-        "chain_head": "745089669dc5dafe0e527b6c0559d84da3652d819c5783d4b0845cc0ae6308bb",
+        "chain_head": "c46916c4e0261f7bbcae23561e113149c72efbaadc8fa2f3be65eeacc7b1879f",
         "last_head": "ff88d102b6b8c29dad98903ae6cdff8972178d2daba85034ebb40966d3e0d8ec",
         "last_manifest_sha256": "a1cbcdacea250af7b576715a8ab7039458c870ad73f3b51e90a4cc8de4feca2f",
-        "last_published_commit": "115fce77b4f04dbe332dcbb1eaeb10831882e670",
+        "last_published_commit": "04665b70763d3ff515f757aef7b1682119b839f3",
         "last_published_count": 10,
-        "last_receipt_path": "/root/chatgpt_asm/uh2_i08_v8_fixture_ofdim3ix/receipt-loss/receipts/segment_00003.json",
+        "last_receipt_path": "/root/chatgpt_asm/uh2_i08_v8_fixture_q8k3_lql/receipt-loss/receipts/segment_00003.json",
         "last_segment": 3,
         "publisher_failed": false,
         "receipt_chain": {
-          "chain_head": "745089669dc5dafe0e527b6c0559d84da3652d819c5783d4b0845cc0ae6308bb",
+          "chain_head": "c46916c4e0261f7bbcae23561e113149c72efbaadc8fa2f3be65eeacc7b1879f",
           "chain_valid": false,
           "complete": false,
           "disk_file_count": 2,
@@ -194,9 +194,9 @@
           "last_count": 10,
           "last_head": "ff88d102b6b8c29dad98903ae6cdff8972178d2daba85034ebb40966d3e0d8ec",
           "last_manifest_sha256": "a1cbcdacea250af7b576715a8ab7039458c870ad73f3b51e90a4cc8de4feca2f",
-          "last_published_commit": "115fce77b4f04dbe332dcbb1eaeb10831882e670",
+          "last_published_commit": "04665b70763d3ff515f757aef7b1682119b839f3",
           "last_segment": 3,
-          "last_staged": "f9055d809ed5ccfb14215adc571b8ae03b98a7f6",
+          "last_staged": "fd9ed314ce8de134d4dc89cf98f4a6a491665c87",
           "missing_count": 1,
           "missing_first": [
             1
@@ -207,7 +207,7 @@
         },
         "receipt_count": 2,
         "receipt_file_cap": 16384,
-        "receipts_dir": "/root/chatgpt_asm/uh2_i08_v8_fixture_ofdim3ix/receipt-loss/receipts",
+        "receipts_dir": "/root/chatgpt_asm/uh2_i08_v8_fixture_q8k3_lql/receipt-loss/receipts",
         "schema": "UH2_SEGMENT_RECEIPT_SUMMARY_V1",
         "segment_count": 3
       }

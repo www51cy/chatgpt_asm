@@ -6,12 +6,15 @@ verifies STAGED and PUBLISHED cold trees byte-for-byte, enforces pre-push CAS
 whitelists, reserves bounded Git scratch, persists bounded per-segment
 receipt hash chains, and supports resume attachment with full receipt commit/
 manifest history verification before unpublised segments are quarantined.
-v19 adds a bounded production tree-object cache (commits/trees only, never
-current-segment payload blobs) so fresh writer/cold/final repositories avoid
-redownloading all historical tree packs on every segment, while STAGED and
-PUBLISHED payload blobs are still freshly fetched from the remote branch for
-byte verification. It also supports recovery of a PUBLISHED remote segment
-whose receipt was not written after a v18 final-fetch failure.
+v19 adds a bounded production tree-object cache (commits/trees; never
+current-segment payload chunk blobs) so fresh writer/cold/final repositories
+avoid redownloading all historical tree packs on every segment, while STAGED
+and PUBLISHED payload blobs are still freshly fetched from the remote branch
+for byte verification. During explicit recovery verification only, small
+verified STATE metadata blobs read via git show may also be retained in the
+cache; payload chunks are never cached. It also supports recovery of a
+PUBLISHED remote segment whose receipt was not written after a v18 final-fetch
+failure.
 """
 import ast, gzip, hashlib, json, os, re, shutil, subprocess, sys
 from pathlib import Path, PurePosixPath
@@ -351,7 +354,8 @@ class Publisher:
         expected_diff={p:'A' for p in expected_tree}; expected_diff[STATE]='M'
         need(diff_prev==expected_diff,'recovery staged diff whitelist mismatch')
         # Verify STAGED and previous PUBLISHED state blobs freshly from remote;
-        # these are small STATE blobs, fetched after the PUBLISHED payload checkout.
+        # these small STATE metadata blobs may enter the cache, while current
+        # segment payload chunk blobs were absent and were fetched fresh above.
         staged_state_raw=self.git_raw('show',f'{staged}:{STATE}',cwd=self.cache_path)
         try: staged_state=json.loads(staged_state_raw)
         except Exception as exc: raise RuntimeError('recovery staged state invalid: '+str(exc))

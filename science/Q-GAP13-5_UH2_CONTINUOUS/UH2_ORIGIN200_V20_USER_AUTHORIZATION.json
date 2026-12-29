@@ -1,0 +1,62 @@
+{
+  "authorized": true,
+  "budget_transitions": 68488,
+  "capacity_policy": "SAFE_STOP_AT_STORAGE_BOUND_NO_RETRY",
+  "d_admission_sha256": "2d6d7f372ea1401b3d03b639e2f846858b1491fb9f3d84eeaac5327adabe439b",
+  "host_identity": "d282-run:9935e1ac4ec6c9c7",
+  "no_retry": true,
+  "one_shot": true,
+  "paths": {
+    "archive_root": "/root/uh2_origin200_run_20261228_03/archive",
+    "claim_file": "/root/uh2_origin200_run_20261228_03/claim_v20_local.json",
+    "global_claim_file": "/var/tmp/uh2_origin200_global_one_shot_claim_v20.json",
+    "remote_archive_root": "/root/uh2_origin200_run_20261228_03/cold_archive",
+    "remote_claim_file": "/root/uh2_origin200_run_20261228_03/claim_v20_remote.json",
+    "result_file": "/root/uh2_origin200_run_20261228_03/result_v20.json"
+  },
+  "production_scope": "SINGLE_HOST_COOPERATIVE_V1",
+  "publication_branch": "run/uh2-origin200-uh2-origin200-20261228-03",
+  "publication_mode": "SYNC_STAGED_COLD_READBACK_PUBLISHED",
+  "publication_url": "https://github.com/www51cy/chatgpt_asm",
+  "recovery": {
+    "failed_attempt_count": 32128,
+    "failed_count": 32128,
+    "failed_segment": 251,
+    "remote_previous_published_commit": "6df43853e04b39279f69b6340b2142af31812e0c",
+    "remote_published_commit": "5b4d0ca8fc3993c4a4426538f2dd4c28cd51400a",
+    "remote_staged_commit": "7d558e0a1a73b36c9ee86d98c4b9262119b08b01",
+    "remote_state": {
+      "count": 32128,
+      "head": "8371ec0bddabd4bac5c522d8f2abd82f0244ab00c901424eda899d2c860c86ef",
+      "manifest_sha256": "46bd7b21551c4fb45baffc0be69dd692f3cd3d2e040c54ca5af4fbb6c72c975e",
+      "phase": "PUBLISHED",
+      "root": "e941beb38a11d2e982d01ee6ea7f766b7c52b25b011717a77772fbbd7309c75e",
+      "run_id": "uh2-origin200-20261228-03",
+      "schema": "UH2_I08_CLOSED_SEGMENT_FIXTURE_V1",
+      "seq": 251,
+      "staged_commit": "7d558e0a1a73b36c9ee86d98c4b9262119b08b01"
+    },
+    "schema": "UH2_V18_PUBLISHED_SEGMENT251_RECOVERY_V1",
+    "v18_claim_files": {
+      "global": "/var/tmp/uh2_origin200_global_one_shot_claim_v17.json",
+      "local": "/root/uh2_origin200_run_20261228_03/claim_local.json",
+      "remote": "/root/uh2_origin200_run_20261228_03/claim_remote.json"
+    },
+    "v18_claim_sha256": "f1ddc7c772332d1c7d758bbbe866a5a9c5f6f2dac36ccae4369fc41865cfbbc0",
+    "v18_d_admission_sha256": "c72866a091ccf2818816e859167a99ed8990d2da4be4b2c4de8461ab539477ca",
+    "v18_last_receipt_sha256": "39d555c08415f6d3b0068e3e87b9f9d99b29f4b3a0e2c6b82ba764b1325bc909",
+    "v18_receipt_chain_head": "39d555c08415f6d3b0068e3e87b9f9d99b29f4b3a0e2c6b82ba764b1325bc909",
+    "v18_receipt_count": 250,
+    "v18_receipts_dir": "/root/uh2_origin200_run_20261228_03/result.json.SEGMENT_RECEIPTS",
+    "v18_result_file": "/root/uh2_origin200_run_20261228_03/result.json",
+    "v18_result_sha256": "2afe26db045993e5eba52da7a60d78220f7c760c162817cd027c670587dcf913",
+    "v18_runner_sha256": "e8f3c71d3bc4f5a5b7e9bdc782e9a9fb16048dfd107b7e2414eb4dcf54b8dd03",
+    "v18_user_authorization_sha256": "ae73b4b3b02f79258fbcbb8026bb48992c7f9e0b74838ba34c36fc20ecc6965d"
+  },
+  "resume_policy": "LAST_PUBLISHED_SEGMENT_BOUNDARY_V1",
+  "root_sha256": "e941beb38a11d2e982d01ee6ea7f766b7c52b25b011717a77772fbbd7309c75e",
+  "run_id": "uh2-origin200-20261228-03",
+  "runner_sha256": "9ecd04006a49a3672e5fd7746eeed2d6f9d72557e81ad01ad67d157f8abdb35e",
+  "schema": "u1r-uh2-origin200-user-authorization-v1",
+  "scope": "UH2 origin200 v20 one-shot recovery continuation for run uh2-origin200-20261228-03: exact v20 commit 524c2b5d5c3edc0dbfa6dab4f5d43151d1c1101e, D admission 2d6d7f372ea1401b3d03b639e2f846858b1491fb9f3d84eeaac5327adabe439b, original root full 68488 transitions with steps 1..32128 preserved from verified v18 prefix and no replay, remote PUBLISHED segment251 receipt recovery plus continuation 32129..68488; v19 run aborted pre-claim with no evidence write; user blanket instruction 2026-12-28: \u6211\u6388\u6743\u4f60\u72ec\u7acb\u5b8c\u6210\u6240\u6709"
+}

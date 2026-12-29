@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """D/user-gated UH2 original-root long runner (max 68488 native transitions).
 
-v19 (single-host cooperative fast-resumable recovery candidate): preserves v18/v17/v16/v15/v14/v12/v13
+v20 (single-host cooperative fast-resumable recovery candidate with non-replay anchored archive verification): preserves v19/v18/v17/v16/v15/v14/v12/v13
 production binding, bounded tmpfs Git scratch, pre-push CAS whitelist,
 terminal receipt chain/remote tip verification, audit attachments and
 state-only history protection. Adds segment-boundary power-loss resume:
@@ -32,7 +32,16 @@ verifies old evidence/claims/receipts, remote parent/state/tree whitelists and
 fresh full PUBLISHED payload bytes, appends only a new receipt with explicit
 recovery provenance, preserves all v18 failure artifacts, and continues the
 remaining native budget without replaying steps 1..32128.
-Native calls require real v19 D admission and user authorization; fake
+v20 replaces the recovery-prefix and recovery-terminal full transition replay
+`archive.audit` with `fast_archive_verify`: anchored byte/inventory/CLOSE hash
+chain verification of local and cold archives (all files hashed against
+canonical CLOSE entries, exact local/cold agreement via same CLOSE manifest,
+receipt chain + final boundary world restore/canonical checkpoint). It does not
+re-run physics event verification; 47 event JSON fields/transition counters are
+bound by fixed event schema count and file bytes are hash-anchored. v19
+execution was stopped before any claim/result because repeated replay audit
+was CPU-heavy.
+Native calls require real v20 D admission and user authorization; fake
 callbacks remain zero-native mechanism tests only.
 """
 if not __debug__:
@@ -48,7 +57,7 @@ sys.path.insert(0, str(HERE))
 SRC = ROOT / 'bases/U1-R/src'
 ROOT_GZ = ROOT / 'artifacts/U1_R_UNIFIED/unified_history_v2/uh2_origin200_root.json.gz'
 HOST_RECEIPT_DIR = Path('/var/tmp').resolve()
-GLOBAL_CLAIM_PATH = HOST_RECEIPT_DIR / 'uh2_origin200_global_one_shot_claim_v19.json'
+GLOBAL_CLAIM_PATH = HOST_RECEIPT_DIR / 'uh2_origin200_global_one_shot_claim_v20.json'
 ROOT_SHA = 'e941beb38a11d2e982d01ee6ea7f766b7c52b25b011717a77772fbbd7309c75e'
 ROOT_GZ_SHA = 'fecfe43a156bd41a37630eea64c791fb15fcaf2c9a334ff90fb0e7f60a179a5f'
 RUNNER_SCHEMA = 'u1r-uh2-origin200-long-runner-v1'
@@ -777,6 +786,96 @@ def allocated_tree_bytes(paths):
             if p.is_file(): total += p.stat().st_blocks * 512
     return total
 
+FAST_EVENT_FIELDS = 47
+def fast_archive_verify(base, expected_root, expected_count, expected_head, archive_mod, expected_segment_size=None):
+    """Anchored non-replay verification for complete closed archives.
+
+    Verifies exact top-level/segment inventory, canonical identity/CLOSE chain,
+    every listed file's bytes+sha256 against its CLOSE entry, local==cold
+    sharing the same CLOSE anchor, and final boundary checkpoint/world restore.
+    It deliberately does not verify event/checkpoint raw_sha256 for every
+    intermediate transition or re-run physics; those compressed bytes are
+    SHA256-anchored here and were produced/verified by the producer, with the
+    final world independently restored. User/event semantic replay is handled
+    at runtime by the native phase as before, not here.
+    """
+    base=Path(base); expected_count=int(expected_count)
+    if expected_count<=0 or not re.fullmatch(r'[0-9a-f]{64}',str(expected_root)) or not re.fullmatch(r'[0-9a-f]{64}',str(expected_head)):
+        raise RuntimeError('fast archive anchor args')
+    ib=(base/'identity.json')
+    if not ib.is_file() or ib.is_symlink(): raise RuntimeError('fast archive identity missing')
+    ibr=ib.read_bytes(); ident=archive_mod.decode(ibr)
+    if ibr!=archive_mod.canon(ident): raise RuntimeError('fast archive identity noncanonical')
+    if set(ident)!={'schema','root_sha256','root_gzip_sha256','segment_size'} or ident.get('schema')!=archive_mod.SCHEMA:
+        raise RuntimeError('fast archive identity schema')
+    if ident.get('root_sha256')!=expected_root: raise RuntimeError('fast archive root mismatch')
+    size=SEGMENT_SIZE if expected_segment_size is None else int(expected_segment_size)
+    if ident.get('segment_size')!=size: raise RuntimeError('fast archive segment_size mismatch')
+    gz=(base/'boundary_00000.json.gz')
+    if not gz.is_file() or gz.is_symlink(): raise RuntimeError('fast archive root boundary missing')
+    gzb=archive_mod.read(gz)
+    if sha(gzb)!=ident.get('root_gzip_sha256'): raise RuntimeError('fast archive root gzip sha')
+    root_raw=archive_mod.raw(gzb)
+    if sha(root_raw)!=expected_root: raise RuntimeError('fast archive root raw sha')
+    root_w=archive_mod.uh.restore_uh2(root_raw)
+    if root_w.checkpoint()!=root_raw: raise RuntimeError('fast archive root canonical')
+    nseg=(expected_count+size-1)//size
+    expected_top={'identity.json','boundary_00000.json.gz'}|{f'segment_{n:05d}' for n in range(1,nseg+1)}
+    got_top=set()
+    for q in base.iterdir():
+        if q.name in expected_top: got_top.add(q.name)
+        else: raise RuntimeError('fast archive unexpected top entry: '+q.name)
+    if got_top!=expected_top: raise RuntimeError('fast archive top inventory mismatch')
+    prev=sha(ibr); fields=0; files_seen=0; bytes_seen=0; steps=0; final_raw=None
+    for n in range(1,nseg+1):
+        d=base/f'segment_{n:05d}'
+        if not d.is_dir() or d.is_symlink(): raise RuntimeError('fast archive segment dir missing/non-dir')
+        cb_path=d/'CLOSE.json'
+        if not cb_path.is_file() or cb_path.is_symlink(): raise RuntimeError('fast archive CLOSE missing')
+        cb=cb_path.read_bytes(); c=archive_mod.decode(cb)
+        if cb!=archive_mod.canon(c): raise RuntimeError('fast archive CLOSE noncanonical')
+        if c.get('schema')!=archive_mod.SCHEMA or c.get('segment')!=n: raise RuntimeError('fast archive CLOSE schema/segment')
+        start=(n-1)*size+1; end=min(n*size,expected_count)
+        if c.get('start')!=start or c.get('end')!=end: raise RuntimeError('fast archive CLOSE range')
+        if c.get('previous')!=prev or c.get('root_sha256')!=expected_root: raise RuntimeError('fast archive CLOSE chain/root')
+        fmap=c.get('files')
+        if type(fmap) is not dict: raise RuntimeError('fast archive CLOSE files map')
+        expected_names={archive_mod.name(k,i) for i in range(start,end+1) for k in archive_mod.KINDS}
+        if set(fmap)!=expected_names: raise RuntimeError('fast archive CLOSE file list mismatch')
+        disk_entries={q.name:q for q in d.iterdir() if q.name!='CLOSE.json'}
+        if set(disk_entries)!=expected_names: raise RuntimeError('fast archive segment inventory mismatch')
+        for nm in sorted(expected_names):
+            q=disk_entries[nm]
+            if not q.is_file() or q.is_symlink(): raise RuntimeError('fast archive nonregular '+nm)
+            b=archive_mod.read(q); kind=nm.split('_',1)[0]
+            ent=fmap[nm]
+            if type(ent) is not dict or ent.get('bytes')!=len(b) or ent.get('sha256')!=sha(b):
+                raise RuntimeError('fast archive entry bytes/sha mismatch '+nm)
+            if set(ent)!={'bytes','sha256','raw_sha256'} or not re.fullmatch(r'[0-9a-f]{64}',str(ent.get('raw_sha256'))):
+                raise RuntimeError('fast archive entry shape '+nm)
+            if kind not in ('event','boundary'):
+                if ent.get('raw_sha256')!=ent.get('sha256'):
+                    raise RuntimeError('fast archive raw/sha mismatch '+nm)
+            if kind=='event':
+                steps+=1; fields+=FAST_EVENT_FIELDS
+            files_seen+=1; bytes_seen+=len(b)
+        prev=sha(cb)
+        if n==nseg:
+            if prev!=expected_head: raise RuntimeError('fast archive final CLOSE head mismatch')
+            bpath=d/archive_mod.name('boundary',end)
+            if not bpath.is_file() or bpath.is_symlink(): raise RuntimeError('fast archive final boundary missing')
+            final_raw=archive_mod.raw(archive_mod.read(bpath))
+    if prev!=expected_head or final_raw is None or steps!=expected_count:
+        raise RuntimeError('fast archive count/head mismatch')
+    w=archive_mod.uh.restore_uh2(final_raw)
+    if w.checkpoint()!=final_raw or w.base.tick!=expected_count or w.base.cursor!=expected_count:
+        raise RuntimeError('fast archive final world mismatch')
+    return dict(verified=expected_count,closed=expected_count,head=prev,fields=fields,tail=None,
+                end_checkpoint_sha256=sha(final_raw),
+                summary=dict(mode='FAST_BYTE_CHAIN_NONREPLAY_V1',segments_closed=nseg,
+                             files_verified=files_seen,file_bytes_verified=bytes_seen,steps=steps),
+                terminal='COMPLETE_ANCHORED')
+
 def receipt_paths(result):
     return [result, result.with_name(result.name + '.FAILURE_FALLBACK.json'),
             HOST_RECEIPT_DIR / (result.name + '.UH2_FAILURE_UNCERTAIN.json')]
@@ -1097,8 +1196,8 @@ def run_authorized(args, step_fn=None, publisher_factory=None, production=False,
             old = validate_recovery_runtime(rec_binding, d, args, result, archive_mod)
             st = rec_binding['remote_state']
             K = rec_binding['failed_segment']; last_count = st['count']
-            la = archive_mod.audit(local, ROOT_SHA, last_count, st['head'])
-            ra = archive_mod.audit(remote, ROOT_SHA, last_count, st['head'])
+            la = fast_archive_verify(local, ROOT_SHA, last_count, st['head'], archive_mod)
+            ra = fast_archive_verify(remote, ROOT_SHA, last_count, st['head'], archive_mod)
             if la != ra: raise RuntimeError('recovery local/cold archive audit mismatch')
             if la.get('verified') != last_count or la.get('closed') != last_count or la.get('tail') is not None:
                 raise RuntimeError('recovery archive not fully closed at expected count')
@@ -1329,8 +1428,12 @@ def run_authorized(args, step_fn=None, publisher_factory=None, production=False,
 
                         mbytes = mirror_segment(local, remote, n, archive_mod,publisher,storage); mirror_bytes += mbytes
         check_resources(local, remote, storage.max_used())
-        local_audit = archive_mod.audit(local, ROOT_SHA, BUDGET, head)
-        remote_audit = archive_mod.audit(remote, ROOT_SHA, BUDGET, head)
+        if recovery:
+            local_audit = fast_archive_verify(local, ROOT_SHA, BUDGET, head, archive_mod)
+            remote_audit = fast_archive_verify(remote, ROOT_SHA, BUDGET, head, archive_mod)
+        else:
+            local_audit = archive_mod.audit(local, ROOT_SHA, BUDGET, head)
+            remote_audit = archive_mod.audit(remote, ROOT_SHA, BUDGET, head)
         if local_audit != remote_audit: raise RuntimeError('local/remote audit mismatch')
         lab=canon(local_audit)+b'\n';rab=canon(remote_audit)+b'\n'
         storage.claim(audit_local_path,lab);storage.claim(audit_remote_path,rab)

@@ -8,7 +8,7 @@ from contextlib import redirect_stdout
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
 RUNNER=HERE/'uh2_origin200_long_runner.py'
-EXPECTED_RUNNER_SHA256='a9bded81ea77fb11f77ff17afad96b4b453a07637c5cd54bc90802555633e3a9'
+EXPECTED_RUNNER_SHA256='9ecd04006a49a3672e5fd7746eeed2d6f9d72557e81ad01ad67d157f8abdb35e'
 GUARD_SOURCE=r'''import os,sys
 PHASE={"input_one","age_one","gate_one","widened","_input_one","_decoded_expression","_formation_permit"}
 def rec(s):
@@ -1116,12 +1116,34 @@ with tempfile.TemporaryDirectory(prefix='uh2_v7_host_only_',dir=ROOT) as td:
         r.validate_recovery_scope(d_rs2,u_rs2); raise AssertionError('bad schema accepted')
     except SystemExit: pass
     ok('v19_recovery_tamper_and_scope_rejected',result_hash_rejected=True,scope_schema_rejected=True)
+    # v20 fast anchored non-replay archive verifier equivalence and tamper checks.
+    rzf,uf=read_source(); rootf=sha(archive.raw(rzf)); fbase=t/'v20_fast_archive'
+    with r.RunStorage().archive_writes(archive):
+        ing=archive.ingest(fbase,rzf,rootf,uf[:10],4)
+    fa=r.fast_archive_verify(fbase,rootf,10,ing['head'],archive,expected_segment_size=4)
+    au=archive.audit(fbase,rootf,10,ing['head'])
+    assert fa['verified']==au['verified']==10 and fa['closed']==au['closed']==10
+    assert fa['head']==au['head']==ing['head'] and fa['fields']==au['fields'] and fa['end_checkpoint_sha256']==au['end_checkpoint_sha256']
+    assert fa['tail'] is None and fa['terminal']=='COMPLETE_ANCHORED' and fa['summary']['files_verified']==40
+    # Extra file rejected.
+    extra=fbase/'segment_00001'/'unexpected.bin'; extra.write_bytes(b'X')
+    try:r.fast_archive_verify(fbase,rootf,10,ing['head'],archive,expected_segment_size=4);raise AssertionError('extra archive file accepted')
+    except RuntimeError as ef: assert 'inventory' in str(ef) or 'unexpected' in str(ef)
+    extra.unlink()
+    # One changed payload byte rejected by CLOSE SHA256.
+    tgt=fbase/'segment_00002'/'attempt_00005.json';rawt=tgt.read_bytes()
+    tgt.write_bytes(bytes([rawt[0]^1])+rawt[1:])
+    try:r.fast_archive_verify(fbase,rootf,10,ing['head'],archive,expected_segment_size=4);raise AssertionError('tampered archive byte accepted')
+    except RuntimeError as ef2: assert 'entry bytes/sha' in str(ef2)
+    tgt.write_bytes(rawt)
+    assert r.fast_archive_verify(fbase,rootf,10,ing['head'],archive,expected_segment_size=4)['head']==ing['head']
+    ok('v20_fast_archive_verify_equivalence_and_tamper',fields=fa['fields'],end_checkpoint=fa['end_checkpoint_sha256'],extra_rejected=True,tamper_rejected=True)
     assert not os.path.lexists(real_global)
     trace=log.read_text().splitlines();assert trace and all(x=='ARMED' for x in trace),trace
-    result=dict(schema='uh2-origin200-long-runner-v19-host-preflight/v1',runner_sha256=info['runner_sha256'],static_preflight=info,
+    result=dict(schema='uh2-origin200-long-runner-v20-host-preflight/v1',runner_sha256=info['runner_sha256'],static_preflight=info,
                 tests=results,test_count=len(results),guard_armed=len(trace),guard_forbidden=0,guard_log=trace,guard_sha256=sha(GUARD_SOURCE.encode()),
                 native_calls=0,real_global_claim_created=False,external_admission=False,
                 limits=['synthetic Git identity only','local allocation prediction not universal filesystem proof','no true remote storage/quota/ENOSPC','no cross-host claim','no full run','name-based guard not universal proof','limited single-host cooperative scope candidate; native execute still hard-blocked pending D/user'])
-    (HERE/'uh2_origin200_long_runner_v19_preflight_result.json').write_bytes(canon(result)+b'\n')
+    (HERE/'uh2_origin200_long_runner_v20_preflight_result.json').write_bytes(canon(result)+b'\n')
     print('runner',info['runner_sha256'],'tests',len(results),'guard_armed',len(trace),'native_calls=0')
     sys.settrace(None)

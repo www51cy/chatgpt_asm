@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """V10 host-only preflight. No native step, no genuine credentials or claim."""
-import errno, hashlib, io, json, os, shutil, subprocess, sys, tempfile, types
+import errno, hashlib, io, json, os, shutil, subprocess, sys, tempfile, types, zlib
 from pathlib import Path
 from unittest.mock import patch
 from contextlib import redirect_stdout
@@ -8,7 +8,7 @@ from contextlib import redirect_stdout
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
 RUNNER=HERE/'uh2_origin200_long_runner.py'
-EXPECTED_RUNNER_SHA256='e8f3c71d3bc4f5a5b7e9bdc782e9a9fb16048dfd107b7e2414eb4dcf54b8dd03'
+EXPECTED_RUNNER_SHA256='153a4f0dc2e7e8835008779701a3260255dafe1a1d6cef924e1dbcec8cf7333d'
 GUARD_SOURCE=r'''import os,sys
 PHASE={"input_one","age_one","gate_one","widened","_input_one","_decoded_expression","_formation_permit"}
 def rec(s):
@@ -839,12 +839,252 @@ with tempfile.TemporaryDirectory(prefix='uh2_v7_host_only_',dir=ROOT) as td:
     try:tight.claim(b/'tiny',b'x');raise AssertionError('allocation prediction accepted')
     except RuntimeError as e:assert 'before write' in str(e) and not (b/'tiny').exists()
     ok('allocated_prediction_prewrite_refusal',logical_candidate=1,path_absent=True)
+    # v19 production tree-cache and recovery tests (synthetic file://, zero native).
+    def cache_fixture(tag,n_units=8,loose=False):
+        rzc,uc=read_source(); rootc=sha(archive.raw(rzc)); sz=4
+        b=t/tag; b.mkdir(); barec=b/'bare.git'
+        subprocess.run(['git','init','--bare','-q',str(barec)],check=True)
+        cfg=[('uploadpack.allowFilter','true'),('uploadpack.allowAnySHA1InWant','true')]
+        if loose: cfg += [('receive.unpackLimit','999999'),('transfer.unpackLimit','1')]
+        for kk,vv in cfg: subprocess.run(['git','-C',str(barec),'config',kk,vv],check=True)
+        sc=b/'scratch'; sc.mkdir(); loc=b/'local'; cod=b/'cold'; recd=b/'receipts'
+        st=r.RunStorage(bounded_scratch_root=sc,bounded_scratch_cap=64<<20)
+        with st.archive_writes(archive):
+            archive.ingest(loc,rzc,rootc,uc[:n_units],sz)
+            _,initc=archive.begin(cod,rzc,rootc,sz)
+        runid='fixture-v19-'+tag; branchc='run/uh2-origin200-'+runid
+        def make_pub(scratch,storage,receipt_dir,initial_head=initc):
+            pp=pub.Publisher(r.PUBLICATION_URL,branchc,None,scratch/'work',storage,rootc,sz,runid,
+                             allow_production=True,initial_state_head=initial_head,receipt_dir=receipt_dir)
+            og=pp.git
+            def lg(*args,cwd=None,env=None):
+                a=[barec.as_uri() if x==r.PUBLICATION_URL else x for x in args]
+                if 'commit' in a:
+                    e=dict(os.environ if env is None else env,GIT_AUTHOR_DATE='2000-01-01T00:00:00+0000',GIT_COMMITTER_DATE='2000-01-01T00:00:00+0000')
+                    return og(*a,cwd=cwd,env=e)
+                return og(*a,cwd=cwd,env=env)
+            pp.git=lg; return pp
+        return dict(b=b,bare=barec,scratch=sc,local=loc,cold=cod,receipts=recd,storage=st,root=rootc,size=sz,
+                    runid=runid,branch=branchc,initial=initc,make_pub=make_pub)
+    # Cache mode positive: two segments; cache contains commits/trees but no payload blobs;
+    # each cold/final checkout uses its own fresh repo and expected base commit.
+    fx=cache_fixture('v19-cache-pos'); p=fx['make_pub'](fx['scratch'],fx['storage'],fx['receipts'])
+    initc=p.initialize(); assert p.cache_path.is_dir() and p.cache_base==initc
+    fresh_calls=[]; orig_fresh=p.fresh
+    def log_fresh(d,expected,seg,base=None):
+        fresh_calls.append((d.name,expected,base)); return orig_fresh(d,expected,seg,base=base)
+    p.fresh=log_fresh
+    p.publish(fx['local'],fx['cold'],1,archive,fx['storage'])
+    p.publish(fx['local'],fx['cold'],2,archive,fx['storage'])
+    assert len(p.receipts)==2 and p.seq==2 and p.count==8 and p.cache_base==p.expected
+    assert [c[0] for c in fresh_calls]==['writer','cold','final','writer','cold','final']
+    assert fresh_calls[0]==('writer',initc,initc)
+    assert fresh_calls[1][0]=='cold' and fresh_calls[1][2]==initc
+    assert fresh_calls[2][0]=='final' and fresh_calls[2][2]==initc
+    pub1=fresh_calls[2][1]
+    assert fresh_calls[3]==('writer',pub1,pub1)
+    assert fresh_calls[4][0]=='cold' and fresh_calls[4][2]==pub1
+    assert fresh_calls[5][0]=='final' and fresh_calls[5][2]==pub1
+    objtypes=subprocess.run(['git','-C',str(p.cache_path),'cat-file','--batch-all-objects','--batch-check=%(objecttype)'],capture_output=True,text=True,check=True).stdout.split()
+    assert objtypes and 'blob' not in objtypes
+    la=archive.audit(fx['local'],fx['root'],8,p.head); ra=archive.audit(fx['cold'],fx['root'],8,p.head)
+    assert la==ra and p.verify_terminal(fx['local'],2)['terminal_complete']
+    ok('v19_production_cache_multisegment',cache_types=sorted(set(objtypes)),fresh_calls=len(fresh_calls),receipts=2,terminal=True)
+    # Cache mode remote payload corruption after STAGED / PUBLISHED push must be rejected by final fresh checkout.
+    atk={}
+    for mode in ('pre','post'):
+        fxa=cache_fixture('v19-cache-atk-'+mode,loose=True)
+        pa=fxa['make_pub'](fxa['scratch'],fxa['storage'],fxa['receipts']); pa.initialize()
+        pa.publish(fxa['local'],fxa['cold'],1,archive,fxa['storage'])
+        before_base=pa.cache_base
+        orig_trans=pa.transition; used={}
+        def corrupt_remote(tree):
+            out=subprocess.run(['git','-C',str(fxa['bare']),'ls-tree','-r','-z',tree,'--','data/segment_00002/objects'],capture_output=True,check=True).stdout
+            recs=[x for x in out.split(b'\0') if x]; meta,_,pathx=recs[0].partition(b'\t'); oid=meta.split()[2].decode()
+            obj=fxa['bare']/'objects'/oid[:2]/oid[2:]
+            if not obj.exists(): raise RuntimeError('expected loose remote blob for fixture')
+            raw=obj.read_bytes(); new=zlib.compress(b'blob 1\0X')
+            obj.chmod(0o644); obj.write_bytes(new)
+            used.update(oid=oid,path=pathx.decode(),old_sha=sha(raw),new_sha=sha(new))
+        def trans_a(state,extra,label):
+            if state.get('phase')=='PUBLISHED' and state.get('seq')==2 and mode=='pre':
+                tip=subprocess.run(['git','-C',str(fxa['bare']),'rev-parse','refs/heads/'+fxa['branch']],capture_output=True,text=True,check=True).stdout.strip()
+                corrupt_remote(tip)
+            out=orig_trans(state,extra,label)
+            if state.get('phase')=='PUBLISHED' and state.get('seq')==2 and mode=='post': corrupt_remote(out)
+            return out
+        pa.transition=trans_a
+        try:
+            pa.publish(fxa['local'],fxa['cold'],2,archive,fxa['storage']); raise AssertionError('corrupted remote accepted '+mode)
+        except RuntimeError as ea:
+            assert 'checkout exit=128' in str(ea)
+        assert used and pa.failed and pa.seq==1 and pa.cache_base==before_base
+        assert not (fxa['receipts']/'segment_00002.json').exists()
+        atk[mode]=dict(error='checkout exit=128',oid=used['oid'],cache_base_unchanged=True)
+    ok('v19_cache_payload_corruption_rejected',**atk)
+    # Recovery positive: segment2 PUBLISHED remote exists without receipt after injected final-fetch
+    # failure; new publisher verifies remote chain/manifest/payload, appends recovery receipt and
+    # continues with segment3 using the recovered cache/expected state.
+    fxr=cache_fixture('v19-recovery-pos',n_units=8); pr=fxr['make_pub'](fxr['scratch'],fxr['storage'],fxr['receipts'])
+    pr.initialize(); pr.publish(fxr['local'],fxr['cold'],1,archive,fxr['storage'])
+    orig_freshr=pr.fresh
+    def fail_final(d,expected,seg,base=None):
+        if d.name=='final': raise RuntimeError('Git operation failed: fetch exit=128')
+        return orig_freshr(d,expected,seg,base=base)
+    pr.fresh=fail_final
+    try:
+        pr.publish(fxr['local'],fxr['cold'],2,archive,fxr['storage']); raise AssertionError('injected final failure accepted')
+    except RuntimeError as er: assert 'fetch exit=128' in str(er)
+    assert pr.failed and pr.seq==1
+    r1p=fxr['receipts']/'segment_00001.json'; r1=json.loads(r1p.read_bytes())
+    chain1=sha(r1p.read_bytes()); init_head1=r1['previous_published_commit']
+    tip2=subprocess.run(['git','-C',str(fxr['bare']),'rev-parse','refs/heads/'+fxr['branch']],capture_output=True,text=True,check=True).stdout.strip()
+    st2=json.loads(subprocess.run(['git','-C',str(fxr['bare']),'show',tip2+':data/STATE.json'],capture_output=True,text=True,check=True).stdout)
+    staged2=subprocess.run(['git','-C',str(fxr['bare']),'rev-parse',tip2+'^'],capture_output=True,text=True,check=True).stdout.strip()
+    prev2=subprocess.run(['git','-C',str(fxr['bare']),'rev-parse',staged2+'^'],capture_output=True,text=True,check=True).stdout.strip()
+    assert prev2==r1['published']
+    exp=dict(remote_state=st2,remote_published_commit=tip2,remote_staged_commit=staged2,remote_previous_published_commit=prev2)
+    sc2=fxr['b']/'scratch2'; sc2.mkdir(); st2r=r.RunStorage(bounded_scratch_root=sc2,bounded_scratch_cap=64<<20)
+    rec2dir=fxr['b']/'receipts2'; rec2dir.mkdir(); shutil.copyfile(r1p,rec2dir/'segment_00001.json')
+    scbad=fxr['b']/'scratch_bad'; scbad.mkdir(); stbad=r.RunStorage(bounded_scratch_root=scbad,bounded_scratch_cap=64<<20)
+    pbad=fxr['make_pub'](scbad,stbad,rec2dir)
+    # Wrong expected published commit must be rejected before mutation.
+    bad=dict(exp,remote_published_commit='0'*40)
+    try:pbad.recover_published(fxr['local'],fxr['cold'],2,bad,r1,chain1,init_head1);raise AssertionError('wrong recovery remote accepted')
+    except RuntimeError as eb: assert 'remote tip mismatch' in str(eb)
+    pr2=fxr['make_pub'](sc2,st2r,rec2dir)
+    rinfo=pr2.recover_published(fxr['local'],fxr['cold'],2,exp,r1,chain1,init_head1)
+    assert rinfo['segment']==2 and rinfo['count']==8 and rinfo['restored_bytes']>0 and rinfo['source_files']>0
+    rec=dict(segment=rinfo['segment'],count=rinfo['count'],head=rinfo['head'],manifest_sha256=rinfo['manifest_sha256'],
+             staged=rinfo['staged_commit'],published=rinfo['published_commit'],previous_published_commit=rinfo['previous_published_commit'],
+             source_files=rinfo['source_files'],restored_bytes=rinfo['restored_bytes'],initial_publication_storage=None,
+             recovery=dict(schema=r.RECOVERY_RECEIPT_SCHEMA))
+    rp2,rd2,rec2=pub.append_segment_receipt(rec2dir,rec,chain1,st2r); pr2.finalize_recovered(fxr['local'],rec2,rp2,rd2)
+    assert pr2.seq==2 and pr2.count==8 and pr2.receipts and pr2.receipts[-1]['recovery']['schema']==r.RECOVERY_RECEIPT_SCHEMA
+    # construct segment3 local files from a complete deterministic ingest into a separate root
+    allbase2=fxr['b']/'all_local2'; rzb,ub=read_source()
+    with st2r.archive_writes(archive): archive.ingest(allbase2,rzb,fxr['root'],ub[:10],4)
+    shutil.copytree(allbase2/'segment_00003',fxr['local']/'segment_00003')
+    pr2.publish(fxr['local'],fxr['cold'],3,archive,st2r)
+    la2=archive.audit(fxr['local'],fxr['root'],10,pr2.head); ra2=archive.audit(fxr['cold'],fxr['root'],10,pr2.head)
+    assert la2==ra2 and pr2.verify_terminal(fxr['local'],3)['terminal_complete']
+    vrrec=pub.verify_receipt_files(rec2dir,fxr['local'],3,4,init_head1,pr2.receipt_chain_head)
+    assert vrrec['complete'] and (rec2dir/'segment_00002.json').read_bytes()==canon(rec2)+b'\n'
+    ok('v19_recovery_verify_and_continue',recovered_segment=2,restored_bytes=rinfo['restored_bytes'],source_files=rinfo['source_files'],terminal=True,receipt_segments=3)
+    # Full runner recovery mode end-to-end on a synthetic v18-style failed final fetch:
+    # new claims/journal/receipt chain, old v18 failure artifacts preserved, continuation to budget.
+    fxrun=cache_fixture('v19-runrec',n_units=8); b=fxrun['b']
+    olddir=b/'v18old'; olddir.mkdir(); newdir=b/'v19new'; newdir.mkdir(); hostdir=b/'host'; hostdir.mkdir()
+    prun=fxrun['make_pub'](fxrun['scratch'],fxrun['storage'],fxrun['receipts']); prun.initialize()
+    prun.publish(fxrun['local'],fxrun['cold'],1,archive,fxrun['storage'])
+    orig_fr=prun.fresh
+    def fail_fr(d,expected,seg,base=None):
+        if d.name=='final': raise RuntimeError('Git operation failed: fetch exit=128')
+        return orig_fr(d,expected,seg,base=base)
+    prun.fresh=fail_fr
+    try:
+        prun.publish(fxrun['local'],fxrun['cold'],2,archive,fxrun['storage']); raise AssertionError('run fixture fail not injected')
+    except RuntimeError: pass
+    assert prun.failed and prun.seq==1 and not (fxrun['receipts']/'segment_00002.json').exists()
+    r1p=fxrun['receipts']/'segment_00001.json'; r1=json.loads(r1p.read_bytes()); chain1=sha(r1p.read_bytes())
+    tip2=subprocess.run(['git','-C',str(fxrun['bare']),'rev-parse','refs/heads/'+fxrun['branch']],capture_output=True,text=True,check=True).stdout.strip()
+    staged2=subprocess.run(['git','-C',str(fxrun['bare']),'rev-parse',tip2+'^'],capture_output=True,text=True,check=True).stdout.strip()
+    prev2=subprocess.run(['git','-C',str(fxrun['bare']),'rev-parse',staged2+'^'],capture_output=True,text=True,check=True).stdout.strip()
+    st2=json.loads(subprocess.run(['git','-C',str(fxrun['bare']),'show',tip2+':data/STATE.json'],capture_output=True,text=True,check=True).stdout)
+    oldres_path=olddir/'result.json'; oldclaims={'global':str(olddir/'claim_global.json'),'local':str(olddir/'claim_local.json'),'remote':str(olddir/'claim_remote.json')}
+    v18_runner='1'*64; v18_d='2'*64; v18_u='3'*64
+    oldres=dict(schema='u1r-uh2-origin200-long-result-v1',state='FAILED',executed=False,
+        error='Git operation failed: fetch exit=128',error_type='RuntimeError',completed=8,attempt_count=8,
+        runner_sha256=v18_runner,d_admission_sha256=v18_d,user_authorization_sha256=v18_u,run_id=fxrun['runid'],
+        budget_transitions=10,host_identity=r.actual_host_identity(),production_scope=r.PRODUCTION_SCOPE,
+        publication_url=r.PUBLICATION_URL,publication_branch=fxrun['branch'],publication_mode=r.PUBLICATION_MODE,
+        capacity_policy=r.CAPACITY_POLICY,resume_policy=r.RESUME_POLICY,publication_uncertain=True,
+        claim_global_sha256='',claim_local_sha256='',claim_remote_sha256='',
+        publication_summary=dict(last_segment=1,receipt_count=1,chain_head=chain1,last_published_count=4,
+            last_published_commit=r1['published'],last_head=r1['head'],last_manifest_sha256=r1['manifest_sha256'],
+            receipt_chain=dict(complete=True,last_segment=1,chain_head=chain1)),
+        segment_payload_local_bytes=0,segment_payload_mirror_bytes=0,storage_before_receipt={})
+    oldbound=dict(archive_root=str(fxrun['local']),remote_archive_root=str(fxrun['cold']),
+        claim_file=oldclaims['local'],remote_claim_file=oldclaims['remote'],result_file=str(oldres_path),
+        global_claim_file=oldclaims['global'])
+    oldclaim=dict(schema='u1r-uh2-origin200-long-claim-v1',state='DURABLY_CLAIMED_BEFORE_FIRST_CALL',
+        runner_sha256=v18_runner,d_admission_sha256=v18_d,user_authorization_sha256=v18_u,root_sha256=fxrun['root'],
+        budget_transitions=10,host_identity=r.actual_host_identity(),run_id=fxrun['runid'],bound_paths=oldbound,
+        one_shot_consumed=True,no_retry_after_interruption=True,timestamp_unix=123.0)
+    oldclaim_raw=canon(oldclaim)+b'\n'; ocsha=sha(oldclaim_raw)
+    for pth in oldclaims.values(): Path(pth).write_bytes(oldclaim_raw)
+    oldres['claim_global_sha256']=oldres['claim_local_sha256']=oldres['claim_remote_sha256']=ocsha
+    oldres_raw=canon(oldres)+b'\n'; oldres_path.write_bytes(oldres_raw)
+    rdrec=dict(schema=r.RECOVERY_SCHEMA,v18_result_file=str(oldres_path),v18_result_sha256=sha(oldres_raw),
+        v18_claim_files=oldclaims,v18_claim_sha256=ocsha,v18_receipts_dir=str(fxrun['receipts']),
+        v18_receipt_count=1,v18_receipt_chain_head=chain1,v18_last_receipt_sha256=chain1,
+        v18_runner_sha256=v18_runner,v18_d_admission_sha256=v18_d,v18_user_authorization_sha256=v18_u,
+        failed_segment=2,failed_count=8,failed_attempt_count=8,remote_published_commit=tip2,
+        remote_staged_commit=staged2,remote_previous_published_commit=prev2,remote_state=st2)
+    newcl=newdir/'claim_local.json'; newcr=newdir/'claim_remote.json'; newglob=newdir/'global_claim.json'
+    newres=newdir/'result.json'
+    newpaths=dict(archive_root=str(fxrun['local']),remote_archive_root=str(fxrun['cold']),claim_file=str(newcl),
+        remote_claim_file=str(newcr),result_file=str(newres),global_claim_file=str(newglob))
+    drec=dict(run_id=fxrun['runid'],paths=newpaths,recovery=rdrec,production_scope=r.PRODUCTION_SCOPE,
+        publication_url=r.PUBLICATION_URL,publication_branch=fxrun['branch'],publication_mode=r.PUBLICATION_MODE,
+        capacity_policy=r.CAPACITY_POLICY,resume_policy=r.RESUME_POLICY)
+    urec=dict(drec,authorized=True)
+    arec=types.SimpleNamespace(d_admission_file='x',user_authorization_file='x',d_admission_commit='x',
+        user_authorization_commit='x',host_identity='x',archive_root=str(fxrun['local']),
+        remote_archive_root=str(fxrun['cold']),claim_file=str(newcl),remote_claim_file=str(newcr),result_file=str(newres))
+    def rfrec(local_arg,remote_arg,stc):
+        return fxrun['make_pub'](Path(stc.bounded_scratch_root),stc,newdir/'result.json.SEGMENT_RECEIPTS')
+    rec_units=read_source()[1]
+    def steprec(w):
+        i=w.base.cursor+1
+        assert archive.decode(rec_units[i-1]['attempt'])['before']==w.digest()
+        return archive.uh.restore_uh2(archive.raw(rec_units[i-1]['boundary'])),archive.decode(archive.raw(rec_units[i-1]['event']))
+    oldg=(r.BUDGET,r.SEGMENT_SIZE,r.ROOT_SHA,r.ROOT_GZ,r.GLOBAL_CLAIM_PATH,r.HOST_RECEIPT_DIR,r.validate_authority)
+    (b/'root.gz').write_bytes(read_source()[0])
+    scratch_path=newres.with_name(newres.name+'.PUBLISH_SCRATCH')
+    try:
+        r.BUDGET=10; r.SEGMENT_SIZE=4; r.ROOT_SHA=fxrun['root']; r.ROOT_GZ=b/'root.gz'
+        r.GLOBAL_CLAIM_PATH=newglob; r.HOST_RECEIPT_DIR=hostdir
+        r.validate_authority=lambda *a:(drec,urec,sha(canon(drec)),sha(canon(urec)),sha(RUNNER.read_bytes()))
+        try:
+            with redirect_stdout(io.StringIO()):
+                r.run_authorized(arec,step_fn=steprec,publisher_factory=rfrec,production=True,recovery=True)
+        except SystemExit:
+            if newres.exists(): print('RECOVERY TEST FAIL',newres.read_text()[:4000],file=sys.stderr)
+            raise
+        recj=json.loads(newres.read_bytes())
+        assert recj['state']=='PASS_PRODUCTION_MECHANICS_FIXTURE_NOT_ADMITTED' and recj['executed'] is False
+        assert recj['completed']==10 and recj['attempt_count']==10 and recj['recovery_receipt_path'].endswith('segment_00002.json')
+        assert recj['publication_summary']['segment_count']==3 and recj['publication_summary']['receipt_count']==3
+        assert recj['publication_terminal']['terminal_complete'] and newres.with_name(newres.name+'.RECOVERY_JOURNAL.json').is_file()
+        vrr=pub.verify_receipt_files(newdir/'result.json.SEGMENT_RECEIPTS',fxrun['local'],3,4,r1['previous_published_commit'],recj['publication_summary']['chain_head'])
+        assert vrr['complete'] and oldres_path.read_bytes()==oldres_raw
+        ok('v19_recovery_runner_end_to_end',completed=recj['completed'],segments=3,terminal=True,old_evidence_preserved=True)
+    finally:
+        r.BUDGET,r.SEGMENT_SIZE,r.ROOT_SHA,r.ROOT_GZ,r.GLOBAL_CLAIM_PATH,r.HOST_RECEIPT_DIR,r.validate_authority=oldg
+        if os.path.lexists(scratch_path): subprocess.run(['umount',str(scratch_path)],capture_output=True)
+    # Recovery runtime rejects tampered old result bytes before any claims/remote work.
+    badold=t/'v19_bad_v18_result.json'; badold.write_bytes(b'{"state":"FAILED"}')
+    rd_bad=dict(schema=r.RECOVERY_SCHEMA,v18_result_file=str(badold),v18_result_sha256='0'*64)
+    try:
+        r.validate_recovery_runtime(rd_bad,dict(run_id='synthetic-only-0001',paths={}),object(),t/'v19_new_result.json',archive)
+        raise AssertionError('tampered v18 result accepted')
+    except RuntimeError as et: assert 'hash mismatch' in str(et)
+    d_rs=dict(run_id='x',recovery=dict(schema='x'));u_rs=dict(run_id='x')
+    try:
+        r.validate_recovery_scope(d_rs,u_rs); raise AssertionError('mismatched recovery accepted')
+    except SystemExit: pass
+    d_rs2=dict(run_id='x',recovery=dict(schema='wrong'));u_rs2=dict(run_id='x',recovery=dict(schema='wrong'))
+    try:
+        r.validate_recovery_scope(d_rs2,u_rs2); raise AssertionError('bad schema accepted')
+    except SystemExit: pass
+    ok('v19_recovery_tamper_and_scope_rejected',result_hash_rejected=True,scope_schema_rejected=True)
     assert not os.path.lexists(real_global)
     trace=log.read_text().splitlines();assert trace and all(x=='ARMED' for x in trace),trace
-    result=dict(schema='uh2-origin200-long-runner-v18-host-preflight/v1',runner_sha256=info['runner_sha256'],static_preflight=info,
+    result=dict(schema='uh2-origin200-long-runner-v19-host-preflight/v1',runner_sha256=info['runner_sha256'],static_preflight=info,
                 tests=results,test_count=len(results),guard_armed=len(trace),guard_forbidden=0,guard_log=trace,guard_sha256=sha(GUARD_SOURCE.encode()),
                 native_calls=0,real_global_claim_created=False,external_admission=False,
                 limits=['synthetic Git identity only','local allocation prediction not universal filesystem proof','no true remote storage/quota/ENOSPC','no cross-host claim','no full run','name-based guard not universal proof','limited single-host cooperative scope candidate; native execute still hard-blocked pending D/user'])
-    (HERE/'uh2_origin200_long_runner_v18_preflight_result.json').write_bytes(canon(result)+b'\n')
+    (HERE/'uh2_origin200_long_runner_v19_preflight_result.json').write_bytes(canon(result)+b'\n')
     print('runner',info['runner_sha256'],'tests',len(results),'guard_armed',len(trace),'native_calls=0')
     sys.settrace(None)

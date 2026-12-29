@@ -1,11 +1,17 @@
 """UH2 close-boundary adapter for the existing I08 publication engine.
 
-v18 production candidate: explicit test (test/uh2-i08-*) and production
+v19 production candidate: explicit test (test/uh2-i08-*) and production
 (run/uh2-origin200-<run_id>) modes; production initializes one UNARMED ref,
 verifies STAGED and PUBLISHED cold trees byte-for-byte, enforces pre-push CAS
 whitelists, reserves bounded Git scratch, persists bounded per-segment
 receipt hash chains, and supports resume attachment with full receipt commit/
 manifest history verification before unpublised segments are quarantined.
+v19 adds a bounded production tree-object cache (commits/trees only, never
+current-segment payload blobs) so fresh writer/cold/final repositories avoid
+redownloading all historical tree packs on every segment, while STAGED and
+PUBLISHED payload blobs are still freshly fetched from the remote branch for
+byte verification. It also supports recovery of a PUBLISHED remote segment
+whose receipt was not written after a v18 final-fetch failure.
 """
 import ast, gzip, hashlib, json, os, re, shutil, subprocess, sys
 from pathlib import Path, PurePosixPath
@@ -27,6 +33,8 @@ RECEIPT_SUMMARY_SCHEMA='UH2_SEGMENT_RECEIPT_SUMMARY_V1'
 GIT_INIT_RESERVE=16<<20
 SEGMENT_UNIT_CAP=90112  # sum of frozen archive caps per transition
 CLOSE_CAP=131072
+CACHE_DIR='_tree_cache.git'
+GIT_NETWORK_RETRIES=3
 def git_segment_reserve(size):
     return 8*(size*SEGMENT_UNIT_CAP+CLOSE_CAP+32768)+(16<<20)
 def need(v,m):
@@ -159,6 +167,9 @@ class Publisher:
         self.receipt_dir=Path(receipt_dir) if receipt_dir is not None else None
         self.receipt_chain_head=None;self.last_receipt_path=None;self._verify_context=None
         self.initial_head=expected if not allow_production else initial_state_head
+        self.cache_enabled=bool(allow_production)
+        self.cache_path=self.work/CACHE_DIR
+        self.cache_base=None
         self.ns=locked(storage);self.ns.update(REF=self.ref,git=self.git)
         self.storage.checked(self.work,0,lambda:self.work.mkdir(),directory=True)
     def remote_tip(self):
@@ -273,6 +284,124 @@ class Publisher:
         need(self.remote_tip()==expected_published,'resume remote tip mismatch')
         self.initialized=True;self.failed=False
         return out
+    def recover_published(self,local,cold,n,expected,prev_receipt,old_chain_head,initial_head,audits=None):
+        """Recover one remote PUBLISHED segment whose receipt was not written.
+
+        v19 only: production cache mode. Verifies remote ref equals the exact
+        expected PUBLISHED commit, parent commit chain (published -> staged ->
+        previous published), STAGED/PUBLISHED STATE blobs, tree-only whitelist,
+        and performs a fresh independent cold checkout of PUBLISHED payload
+        bytes from the remote branch (blobs are absent from the tree cache) that
+        must equal local archive, cold archive and the expected state/manifest.
+        No native transition is executed here and no receipt is written here.
+        """
+        need(self.allow_production and self.cache_enabled,'recovery requires production cache mode')
+        need(not self.initialized and not self.failed,'recovery publisher state')
+        need(self._verify_context is None,'recovery verify context')
+        self.failed=True
+        st=expected.get('state') if isinstance(expected.get('state'),dict) else expected.get('remote_state')
+        pub=expected.get('published_commit') or expected.get('remote_published_commit')
+        staged=expected.get('staged_commit') or expected.get('remote_staged_commit')
+        prev=expected.get('previous_published_commit') or expected.get('remote_previous_published_commit')
+        need(isinstance(st,dict) and st.get('schema')==SCHEMA and st.get('run_id')==self.run_id and st.get('root')==self.root_sha,'recovery state identity')
+        need(st.get('phase')=='PUBLISHED' and st.get('seq')==n,'recovery state phase/seq')
+        need(st.get('staged_commit')==staged,'recovery state staged commit')
+        need(re.fullmatch(r'[0-9a-f]{40}',str(pub)) and re.fullmatch(r'[0-9a-f]{40}',str(staged)) and re.fullmatch(r'[0-9a-f]{40}',str(prev)),'recovery commit format')
+        need(re.fullmatch(r'[0-9a-f]{64}',str(st.get('head'))) and re.fullmatch(r'[0-9a-f]{64}',str(st.get('manifest_sha256'))),'recovery state hashes')
+        need(type(st.get('count')) is int,'recovery count')
+        need(prev_receipt.get('segment')==n-1 and prev_receipt.get('published')==prev,'recovery previous receipt commit')
+        need(prev_receipt.get('count',-1)+1<=st['count']<=prev_receipt.get('count',-1)+self.size,'recovery count range')
+        need(re.fullmatch(r'[0-9a-f]{64}',str(old_chain_head)) and re.fullmatch(r'[0-9a-f]{40}',str(initial_head)),'recovery chain/initial')
+        # Remote tip must be exactly the expected PUBLISHED commit.
+        need(self.remote_tip()==pub,'recovery remote tip mismatch')
+        self.cache_init(pub,depth=3)
+        # Verify parent commit objects and graph from the remote-fetched commit/trees.
+        for oid in (pub,staged,prev):
+            need(self._cache_git('cat-file','-t',oid)=='commit','recovery commit object missing '+oid)
+        need(self._cache_git('rev-parse',pub+'^')==staged,'recovery published parent != staged')
+        need(self._cache_git('rev-parse',staged+'^')==prev,'recovery staged parent != previous published')
+        need(self._cache_git('rev-parse',pub+':data/'+f'segment_{n:05d}')==self._cache_git('rev-parse',staged+':data/'+f'segment_{n:05d}'),'recovery published segment tree changed')
+        diff_pub=self._cache_git('diff','--name-status',staged,pub).splitlines()
+        need(diff_pub==['M\t'+STATE],'recovery published diff not STATE-only')
+        # Fresh checkout of PUBLISHED STATE + segment tree; cache has no current
+        # segment payload blobs, so checkout must fetch them from the remote.
+        seg=f'segment_{n:05d}'
+        rb=self.work/'recovery_published'
+        self.fresh(rb,pub,seg,base=prev)
+        state=self.read_state(rb)
+        need(state==st,'recovery PUBLISHED state mismatch')
+        segdir=rb/'data'/seg
+        mb=(segdir/'manifest.json').read_bytes()
+        need(arc.sha(mb)==st['manifest_sha256'],'recovery manifest sha mismatch')
+        m=self.ns['manifest'](segdir/'manifest.json',st['manifest_sha256'])
+        need(m.get('schema')==SCHEMA and m.get('run_id')==self.run_id and m.get('root')==self.root_sha,'recovery manifest identity')
+        need(m.get('segment')==n and m.get('start')==prev_receipt['count']+1 and m.get('end')==st['count'],'recovery manifest range')
+        need(m.get('previous')==prev_receipt.get('head') and m.get('anchor')==st['head'],'recovery manifest chain/anchor')
+        need(m.get('dirs')==[seg],'recovery manifest dirs')
+        # Tree whitelist for previous->staged must be exactly the new segment's
+        # manifest+chunk objects plus STATE, and nothing else.
+        expected_tree={f'data/{seg}/manifest.json'} | {f'data/{seg}/objects/{h}' for f in m['files'] for h in f['chunks']}
+        got_tree=set(self._cache_git('ls-tree','-r','--name-only',staged,'--','data/'+seg).splitlines())
+        need(got_tree==expected_tree,'recovery staged segment tree whitelist mismatch')
+        diff_prev={}
+        for line in self._cache_git('diff','--name-status',prev,staged).splitlines():
+            parts=line.split('\t')
+            need(len(parts)==2,'recovery diff format')
+            diff_prev[parts[1]]=parts[0]
+        expected_diff={p:'A' for p in expected_tree}; expected_diff[STATE]='M'
+        need(diff_prev==expected_diff,'recovery staged diff whitelist mismatch')
+        # Verify STAGED and previous PUBLISHED state blobs freshly from remote;
+        # these are small STATE blobs, fetched after the PUBLISHED payload checkout.
+        staged_state_raw=self.git_raw('show',f'{staged}:{STATE}',cwd=self.cache_path)
+        try: staged_state=json.loads(staged_state_raw)
+        except Exception as exc: raise RuntimeError('recovery staged state invalid: '+str(exc))
+        need(staged_state_raw==self.ns['J'](staged_state),'recovery staged state noncanonical')
+        need(staged_state==dict(schema=SCHEMA,run_id=self.run_id,root=self.root_sha,phase='STAGED',seq=n,count=st['count'],head=m['anchor'],manifest_sha256=st['manifest_sha256']),'recovery staged state mismatch')
+        prev_state_raw=self.git_raw('show',f'{prev}:{STATE}',cwd=self.cache_path)
+        try: prev_state=json.loads(prev_state_raw)
+        except Exception as exc: raise RuntimeError('recovery previous state invalid: '+str(exc))
+        need(prev_state_raw==self.ns['J'](prev_state),'recovery previous state noncanonical')
+        need(prev_state==dict(schema=SCHEMA,run_id=self.run_id,root=self.root_sha,phase='PUBLISHED',seq=n-1,count=prev_receipt['count'],head=prev_receipt['head'],manifest_sha256=prev_receipt['manifest_sha256'],staged_commit=prev_receipt['staged']),'recovery previous state mismatch')
+        # Local/cold archive prefix audit and exact fresh PUBLISHED payload check.
+        if audits is None:
+            la=arc.audit(Path(local),self.root_sha,st['count'],st['head'])
+            ra=arc.audit(Path(cold),self.root_sha,st['count'],st['head'])
+        else:
+            la=audits.get('local');ra=audits.get('remote')
+        need(isinstance(la,dict) and isinstance(ra,dict) and la==ra,'recovery local/cold audit mismatch')
+        need(la.get('verified')==st['count'] and la.get('closed')==st['count'] and la.get('head')==st['head'] and la.get('tail') is None,'recovery audit anchor mismatch')
+        cb=arc.read(Path(local)/seg/'CLOSE.json')
+        c=arc.decode(cb)
+        need(cb==arc.canon(c) and c.get('segment')==n and c.get('start')==prev_receipt['count']+1 and c.get('end')==st['count'],'recovery close identity/range')
+        need(c.get('previous')==prev_receipt.get('head') and c.get('root_sha256')==self.root_sha,'recovery close chain/root')
+        need(arc.sha(cb)==m['anchor'],'recovery close anchor mismatch')
+        need(c.get('after_checkpoint_sha256')==la.get('end_checkpoint_sha256'),'recovery close checkpoint mismatch')
+        self._verify_tree(rb,seg,m,mb,st['manifest_sha256'],Path(local),Path(cold),cb,self.ns,state_expected=st,staged_pkt=None)
+        restored=sum(len(self.ns['filebytes'](f,segdir/'objects')) for f in m['files'])
+        self.recovered_info=dict(segment=n,count=st['count'],head=m['anchor'],manifest_sha256=st['manifest_sha256'],
+                                 staged_commit=staged,published_commit=pub,previous_published_commit=prev,
+                                 previous_receipt=prev_receipt,initial_head=initial_head,old_chain_head=old_chain_head,
+                                 state=state,staged_state=staged_state,previous_state=prev_state,manifest=m,
+                                 close_obj=c,restored_bytes=restored,source_files=len(m['files']),
+                                 local_audit=la,previous_checkpoint=c.get('before_checkpoint_sha256'),
+                                 checkpoint=c.get('after_checkpoint_sha256'))
+        self.initialized=True
+        self.measure()
+        return self.recovered_info
+    def finalize_recovered(self,local,rec,path,digest):
+        need(self.allow_production and self.recovered_info is not None and self.failed,'finalize recovery state')
+        info=self.recovered_info
+        need(rec.get('segment')==info['segment'] and rec.get('count')==info['count'] and rec.get('head')==info['head'],'recovery receipt fields')
+        need(rec.get('manifest_sha256')==info['manifest_sha256'] and rec.get('staged')==info['staged_commit'] and rec.get('published')==info['published_commit'],'recovery receipt commits/manifest')
+        need(rec.get('previous_published_commit')==info['previous_published_commit'],'recovery receipt previous commit')
+        vr=verify_receipt_files(self.receipt_dir,Path(local),info['segment'],self.size,info['initial_head'],digest)
+        need(vr['complete'] and vr['last_segment']==info['segment'] and vr['last_published_commit']==info['published_commit'],'recovery receipt chain invalid')
+        need(vr['last_head']==info['head'] and vr['last_count']==info['count'] and vr['last_manifest_sha256']==info['manifest_sha256'],'recovery receipt summary mismatch')
+        self.expected=info['published_commit'];self.seq=info['segment'];self.count=info['count'];self.head=info['head']
+        self.last_checkpoint=info['checkpoint'];self.initial_head=info['initial_head'];self.receipt_chain_head=digest
+        self.last_receipt_path=path;self.receipts=[rec];self.resumed_last_receipt=rec
+        self.initialized=True;self.failed=False;self._verify_context=None
+        return True
     def verify_terminal(self,local,expected_segments):
         ch=self.verify_receipt_chain(local,expected_segments)
         ch=dict(ch)
@@ -297,22 +426,67 @@ class Publisher:
                     receipts_dir=(str(self.receipt_dir) if self.receipt_dir is not None else None),
                     receipt_file_cap=RECEIPT_FILE_CAP,publisher_failed=self.failed,
                     receipt_chain=chain)
+    @staticmethod
+    def _transient_git_error(err):
+        e=err.lower()
+        if 'filtering not recognized' in e:return False
+        return any(x in e for x in ('unable to access','connection','timed out','remote end hung up','gnutls',
+                                    'tls','kex_exchange','broken pipe','early eof','temporary failure',
+                                    'could not resolve','reset by peer','operation timed out','ssh: connect'))
     def git(self,*args,cwd=None,env=None):
         cwd=Path(cwd) if cwd is not None else self.writer
         # No remote credential printed; cooperative repo configured by caller.
         e=dict(os.environ,GIT_TERMINAL_PROMPT='0',GIT_CONFIG_NOSYSTEM='1') if env is None else env
-        p=subprocess.run(['git','-c','gc.auto=0','-c','maintenance.auto=false',*args],cwd=cwd,env=e,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=600)
-        if p.returncode:raise RuntimeError('Git operation failed: '+str(args[0])+' exit='+str(p.returncode))
-        err=p.stderr.decode(errors='replace')
-        if args and args[0]=='fetch' and 'filtering not recognized' in err:
-            raise RuntimeError('Git server does not support blob filter; refusing degraded full-history fetch')
-        return p.stdout.decode().strip()
+        attempts=GIT_NETWORK_RETRIES if (self.allow_production and args and args[0] in ('fetch','ls-remote','checkout')) else 1
+        timeout=1800 if (self.allow_production and args and args[0] in ('fetch','checkout')) else 600
+        last=None; rc=None
+        for k in range(attempts):
+            try:
+                p=subprocess.run(['git','-c','gc.auto=0','-c','maintenance.auto=false',*args],cwd=cwd,env=e,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=timeout)
+            except subprocess.TimeoutExpired:
+                last='Git operation timed out'; rc='timeout'
+                if k+1<attempts:
+                    import time as _time
+                    _time.sleep(min(2**k,5))
+                    continue
+                break
+            err=p.stderr.decode(errors='replace')
+            if p.returncode==0:
+                if args and args[0]=='fetch' and 'filtering not recognized' in err:
+                    raise RuntimeError('Git server does not support blob filter; refusing degraded full-history fetch')
+                return p.stdout.decode().strip()
+            last=err; rc=p.returncode
+            if k+1<attempts and self._transient_git_error(err):
+                import time as _time
+                _time.sleep(min(2**k,5))
+                continue
+            break
+        raise RuntimeError('Git operation failed: '+str(args[0])+' exit='+str(rc))
     def git_raw(self,*args,cwd=None,env=None):
         cwd=Path(cwd) if cwd is not None else self.writer
         e=dict(os.environ,GIT_TERMINAL_PROMPT='0',GIT_CONFIG_NOSYSTEM='1') if env is None else env
-        p=subprocess.run(['git','-c','gc.auto=0','-c','maintenance.auto=false',*args],cwd=cwd,env=e,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=600)
-        if p.returncode:raise RuntimeError('Git operation failed: '+str(args[0])+' exit='+str(p.returncode))
-        return p.stdout
+        attempts=GIT_NETWORK_RETRIES if (self.allow_production and args and args[0] in ('show',)) else 1
+        timeout=1800 if (self.allow_production and args and args[0]=='show') else 600
+        rc=None
+        for k in range(attempts):
+            try:
+                p=subprocess.run(['git','-c','gc.auto=0','-c','maintenance.auto=false',*args],cwd=cwd,env=e,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=timeout)
+            except subprocess.TimeoutExpired:
+                rc='timeout'
+                if k+1<attempts:
+                    import time as _time
+                    _time.sleep(min(2**k,5))
+                    continue
+                break
+            if p.returncode==0:return p.stdout
+            rc=p.returncode
+            err=p.stderr.decode(errors='replace')
+            if k+1<attempts and self._transient_git_error(err):
+                import time as _time
+                _time.sleep(min(2**k,5))
+                continue
+            break
+        raise RuntimeError('Git operation failed: '+str(args[0])+' exit='+str(rc))
     def _status_lines(self):
         out=self.git_raw('status','--porcelain','--untracked-files=all','--','data',cwd=self.writer).decode()
         return out.splitlines()
@@ -351,6 +525,8 @@ class Publisher:
             need(self.status(d)==initial,'initial push readback')
             rb=self.work/'initialize_readback';self.fresh(rb,initial,'segment_00001')
             need(self.read_state(rb)==state,'initial UNARMED cold readback')
+            if self.cache_enabled:
+                self.cache_init(initial,depth=1)
             self.expected=initial;self.initial_head=initial;self.initialized=True;self.failed=False
             self.end_git_phase(token,'git_initialize',ok=True)
             self.init_snapshot=self.measure()
@@ -418,8 +594,57 @@ class Publisher:
             self.storage.uncertain_operations.append(label+':post_cap')
             raise RuntimeError('publication storage cap after operation')
         return used
-    def fresh(self,d,expected,seg):
+    def _cache_git(self,*args):
+        need(self.cache_path.is_dir(),'tree cache missing')
+        return self.git(*args,cwd=self.cache_path)
+    def cache_init(self,tip,depth=1):
+        need(self.cache_enabled and not self.cache_path.exists(),'cache init state')
+        need(re.fullmatch(r'[0-9a-f]{40}',str(tip)),'cache tip commit')
+        self.git('init','--bare','-q',str(self.cache_path),cwd=self.work)
+        self.git('remote','add','origin',self.url,cwd=self.cache_path)
+        self.git('config','remote.origin.promisor','true',cwd=self.cache_path)
+        self.git('config','remote.origin.partialclonefilter','blob:none',cwd=self.cache_path)
+        self._cache_git('fetch',f'--depth={int(depth)}','--filter=blob:none','origin',self.ref)
+        need(self._cache_git('rev-parse','FETCH_HEAD')==tip,'tree cache fetch head mismatch')
+        need(self.status(self.cache_path)==tip,'tree cache remote tip mismatch')
+        need(self._cache_git('cat-file','-t',tip)=='commit','tree cache commit missing')
+        self._cache_git('update-ref','refs/uh2/base',tip)
+        self.cache_base=tip
+        return tip
+    def cache_update(self,tip):
+        need(self.cache_enabled and self.cache_path.is_dir(),'tree cache missing')
+        need(self.cache_base is not None,'tree cache base missing')
+        need(re.fullmatch(r'[0-9a-f]{40}',str(tip)),'cache update commit')
+        self._cache_git('fetch','--depth=1','--filter=blob:none','origin',self.ref)
+        need(self._cache_git('rev-parse','FETCH_HEAD')==tip,'tree cache update mismatch')
+        need(self.status(self.cache_path)==tip,'tree cache update remote tip mismatch')
+        self._cache_git('update-ref','refs/uh2/base',tip)
+        self.cache_base=tip
+        return tip
+    def fresh(self,d,expected,seg,base=None):
         d.mkdir()
+        if self.cache_enabled and base is not None:
+            need(self.cache_path.is_dir(),'tree cache required for production fresh')
+            need(re.fullmatch(r'[0-9a-f]{40}',str(base)),'tree cache base commit')
+            self.git('init','-q',cwd=d);self.git('remote','add','origin',self.url,cwd=d)
+            need(self.status(d)==expected,'fresh stale remote head')
+            info=(d/'.git'/'objects'/'info');info.mkdir(parents=True,exist_ok=True)
+            (info/'alternates').write_text(str((self.cache_path/'objects').resolve())+'\n')
+            self.git('config','remote.origin.promisor','true',cwd=d)
+            self.git('config','remote.origin.partialclonefilter','blob:none',cwd=d)
+            self.git('update-ref','refs/remotes/origin/cachebase',base,cwd=d)
+            (d/'.git'/'shallow').write_text(base+'\n')
+            self.git('sparse-checkout','init','--no-cone',cwd=d)
+            self.git('sparse-checkout','set','--no-cone','/'+STATE,'/data/'+seg+'/**',cwd=d)
+            if expected!=base:
+                self.git('fetch','--filter=blob:none','origin',self.ref,cwd=d)
+                need(self.git('rev-parse','FETCH_HEAD',cwd=d)==expected,'fetch head race')
+                self.git('checkout','--detach','FETCH_HEAD',cwd=d)
+            else:
+                self.git('checkout','--detach',expected,cwd=d)
+            need(self.git('rev-parse','HEAD',cwd=d)==expected and self.status(d)==expected,'cold head')
+            self.measure()
+            return
         self.git('init','-q',cwd=d);self.git('remote','add','origin',self.url,cwd=d)
         need(self.status(d)==expected,'fresh stale remote head')
         self.git('sparse-checkout','init','--no-cone',cwd=d)
@@ -535,15 +760,16 @@ class Publisher:
             exec(ns['pack_loop'],ns)
             m=dict(schema=SCHEMA,run_id=self.run_id,root=self.root_sha,segment=n,start=c['start'],end=c['end'],previous=prior,anchor=arc.sha(cb),dirs=ns['dirs'],files=ns['files'])
             mb=ns['J'](m);mh=arc.sha(mb);ns['w'].save(out/'manifest.json',mb)
-            self.writer=w/'writer';self.fresh(self.writer,self.expected,seg)
+            previous_published=self.expected
+            cache_kw=dict(base=previous_published) if self.cache_enabled else {}
+            self.writer=w/'writer';self.fresh(self.writer,self.expected,seg,**cache_kw)
             s=self.read_state(self.writer)
             need(s==dict(schema=SCHEMA,run_id=self.run_id,root=self.root_sha,phase='UNARMED',seq=0,count=0,head=prior) if n==1 else
                  s.get('phase')=='PUBLISHED' and s.get('seq')==self.seq and s.get('count')==self.count and s.get('head')==prior,'prior state')
-            previous_published=self.expected
             state=dict(schema=SCHEMA,run_id=self.run_id,root=self.root_sha,phase='STAGED',seq=n,count=c['end'],head=m['anchor'],manifest_sha256=mh)
             prefix='data/'+seg+'/';extra={prefix+str(p.relative_to(out)):p.read_bytes() for p in sorted(out.rglob('*')) if p.is_file()}
             staged=self.transition(state,extra,'UH2 fixture STAGED '+seg)
-            coldgit=w/'cold';self.fresh(coldgit,staged,seg)
+            coldgit=w/'cold';self.fresh(coldgit,staged,seg,**cache_kw)
             need(self.read_state(coldgit)==state,'cold staged state')
             pkt=coldgit/'data'/seg;v=ns['manifest'](pkt/'manifest.json',mh)
             need(v==m and ns['J'](v)==mb and (pkt/'manifest.json').read_bytes()==mb,'cold manifest')
@@ -577,9 +803,15 @@ class Publisher:
             # state-only readback; no payload download may be skipped here.
             need(self.git('rev-parse',staged+':data/'+seg)==self.git('rev-parse',pub+':data/'+seg),'published segment tree changed')
             need(self.git('rev-parse',staged+':'+STATE)!=self.git('rev-parse',pub+':'+STATE),'published state unchanged')
-            final=w/'final';self.fresh(final,pub,seg)
+            final=w/'final';self.fresh(final,pub,seg,**cache_kw)
             need(self.read_state(final)==pubstate,'published state readback')
             self._verify_tree(final,seg,m,mb,mh,local,cold,cb,ns,state_expected=pubstate,staged_pkt=pkt)
+            # Only after full PUBLISHED cold verification: advance the tree cache
+            # to include this commit's trees; current-segment payload blobs were
+            # never in the cache and are never needed by the cache for future
+            # segment payload verification.
+            if self.cache_enabled:
+                self.cache_update(pub)
             self._verify_context=None
             measured=self.measure()
             # Retire only the disposable transfer workspace AFTER final

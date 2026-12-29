@@ -1,0 +1,68 @@
+{
+  "failure_window": "v18 completed local segment_00251 and restored it to cold_archive, pushed PUBLISHED segment_00251 at 5b4d0ca8fc3993c4a4426538f2dd4c28cd51400a, then failed during final fresh fetch/readback before writing segment_00251 receipt; v18 result/claims remain immutable and the failed scratch tmpfs remains mounted.",
+  "old_evidence_preservation": "v19 recovery uses new claim paths, new result path result_v19.json, new derived receipt prefix copy + recovery receipt, and new bounded scratch tmpfs; v18 result/claims/receipts/scratch are not overwritten.",
+  "publication_branch": "run/uh2-origin200-uh2-origin200-20261228-03",
+  "recorded_at_utc": "2026-12-29T09:25:00Z",
+  "remote_observed": {
+    "branch_tip_from_ls_remote": "5b4d0ca8fc3993c4a4426538f2dd4c28cd51400a",
+    "published_commit_parent_from_fetched_commit": "7d558e0a1a73b36c9ee86d98c4b9262119b08b01",
+    "published_commit_tree_from_fetched_commit": "b72f2654a6e8011b67e9592992064d4958692e4b",
+    "raw_state": {
+      "count": 32128,
+      "head": "8371ec0bddabd4bac5c522d8f2abd82f0244ab00c901424eda899d2c860c86ef",
+      "manifest_sha256": "46bd7b21551c4fb45baffc0be69dd692f3cd3d2e040c54ca5af4fbb6c72c975e",
+      "phase": "PUBLISHED",
+      "root": "e941beb38a11d2e982d01ee6ea7f766b7c52b25b011717a77772fbbd7309c75e",
+      "run_id": "uh2-origin200-20261228-03",
+      "schema": "UH2_I08_CLOSED_SEGMENT_FIXTURE_V1",
+      "seq": 251,
+      "staged_commit": "7d558e0a1a73b36c9ee86d98c4b9262119b08b01"
+    },
+    "remote_readback_note": "Read-only checkout of branch tip at 5b4d0ca8fc3993c4a4426538f2dd4c28cd51400a in a temporary sparse clone (outside evidence run) verified manifest/objects/STATE against local and cold archives segment_00251 with Publisher._verify_tree; runner v19 re-performs independent remote/cache verification at execution time.",
+    "staged_commit_api_verified": {
+      "message": "UH2 fixture STAGED segment_00251",
+      "parents": [
+        "6df43853e04b39279f69b6340b2142af31812e0c"
+      ],
+      "sha": "7d558e0a1a73b36c9ee86d98c4b9262119b08b01",
+      "tree": "39b508ac24752bb7545a0b207bdff97d5a76b956"
+    }
+  },
+  "role": "A (observed facts from v18 run artifacts and read-only remote queries; not independent D admission)",
+  "schema": "UH2_V18_FAILED_SEGMENT251_DIAGNOSIS_V1",
+  "segment_00251_cold_close_sha256": "8371ec0bddabd4bac5c522d8f2abd82f0244ab00c901424eda899d2c860c86ef",
+  "segment_00251_local_close_equals_cold": true,
+  "segment_00251_local_close_sha256": "8371ec0bddabd4bac5c522d8f2abd82f0244ab00c901424eda899d2c860c86ef",
+  "v18_claim_files": {
+    "global": "/var/tmp/uh2_origin200_global_one_shot_claim_v17.json",
+    "local": "/root/uh2_origin200_run_20261228_03/claim_local.json",
+    "remote": "/root/uh2_origin200_run_20261228_03/claim_remote.json"
+  },
+  "v18_claim_sha256": "f1ddc7c772332d1c7d758bbbe866a5a9c5f6f2dac36ccae4369fc41865cfbbc0",
+  "v18_cold_archive_root": "/root/uh2_origin200_run_20261228_03/cold_archive",
+  "v18_d_admission_sha256": "c72866a091ccf2818816e859167a99ed8990d2da4be4b2c4de8461ab539477ca",
+  "v18_last_receipt_file": "/root/uh2_origin200_run_20261228_03/result.json.SEGMENT_RECEIPTS/segment_00250.json",
+  "v18_last_receipt_sha256": "39d555c08415f6d3b0068e3e87b9f9d99b29f4b3a0e2c6b82ba764b1325bc909",
+  "v18_last_receipt_summary": {
+    "count": 32000,
+    "head": "2277d20a87e2448c41b38942aed276de8b27f4dc7d5d6df7e966d20764721144",
+    "manifest_sha256": "9f054da6766485deb8e914219ae0961f082a812168f41d1f699d272faee2bd02",
+    "published": "6df43853e04b39279f69b6340b2142af31812e0c",
+    "segment": 250,
+    "staged": "c818be3d76eee2622ab3f9f213b40440f1dcb18c"
+  },
+  "v18_local_archive_root": "/root/uh2_origin200_run_20261228_03/archive",
+  "v18_receipt_chain_head": "39d555c08415f6d3b0068e3e87b9f9d99b29f4b3a0e2c6b82ba764b1325bc909",
+  "v18_receipt_count": 250,
+  "v18_receipts_dir": "/root/uh2_origin200_run_20261228_03/result.json.SEGMENT_RECEIPTS",
+  "v18_result_attempt_count": 32128,
+  "v18_result_completed": 32128,
+  "v18_result_error": "Git operation failed: fetch exit=128",
+  "v18_result_file": "/root/uh2_origin200_run_20261228_03/result.json",
+  "v18_result_publication_uncertain": true,
+  "v18_result_sha256": "2afe26db045993e5eba52da7a60d78220f7c760c162817cd027c670587dcf913",
+  "v18_result_state": "FAILED",
+  "v18_run_id": "uh2-origin200-20261228-03",
+  "v18_runner_sha256": "e8f3c71d3bc4f5a5b7e9bdc782e9a9fb16048dfd107b7e2414eb4dcf54b8dd03",
+  "v18_user_authorization_sha256": "ae73b4b3b02f79258fbcbb8026bb48992c7f9e0b74838ba34c36fc20ecc6965d"
+}

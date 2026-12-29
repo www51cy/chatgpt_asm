@@ -1,0 +1,357 @@
+{
+  "errors": {},
+  "failed": 0,
+  "guard_events": [],
+  "passed": 7,
+  "results": {
+    "v19_cache_update_order": {
+      "cache_base_unchanged": true,
+      "count": 0,
+      "error": "INJECTED_CACHE_UPDATE_FAILURE",
+      "events": [
+        [
+          "verify",
+          "writer"
+        ],
+        [
+          "verify",
+          "writer"
+        ],
+        [
+          "verify",
+          "final"
+        ],
+        [
+          "cache_update",
+          "c35f8d9006975b274de9a2d1ed60e9dbeabff02b"
+        ]
+      ],
+      "note": "cache_update failure after verified PUBLISHED leaves remote PUBLISHED unreceipted; fail-closed",
+      "publisher_expected_advanced_to_published": true,
+      "publisher_failed": true,
+      "receipts_absent": true,
+      "remote_phase": "PUBLISHED",
+      "remote_tip": "c35f8d9006975b274de9a2d1ed60e9dbeabff02b",
+      "scratch_segment_retained": true,
+      "seq": 0
+    },
+    "v19_direct_recovery": {
+      "continuation": {
+        "cache_blob_oids_after_continuation": [
+          "1ab4396107eadc3d9638b2fb0b4f8000d9639f34",
+          "a32255e2f8f54322b60acee0da8c3af5d2c6d9ca"
+        ],
+        "cache_types_after_continuation": [
+          "blob",
+          "commit",
+          "tree"
+        ],
+        "count": 10,
+        "head": "ec18e4f1d32b938ec136cca769b1a18f031970e3c5f3446343a791d44dd6d81f",
+        "receipt_count": 3,
+        "seq": 3,
+        "terminal_complete": true
+      },
+      "corrupt_remote_payload": {
+        "cache_types": {
+          "commit": 3,
+          "tree": 10
+        },
+        "error": "Git operation failed: checkout exit=128",
+        "oid": "3db4d32c4ea83e3f11d0af7a43ba37e59fcebea9",
+        "old_receipts_preserved": true,
+        "path": "data/segment_00002/objects/1644a18f066e6379c82fd1538ab8a456a8248f9db578745d8fea5bbf41ef8a7f"
+      },
+      "corrupt_remote_state": {
+        "error": "Git operation failed: checkout exit=128",
+        "oid": "a0a119cb0f2a519b1ca247bb2504a24b9113577b",
+        "old_evidence_preserved": true
+      },
+      "foreign": {
+        "extra_inside_segment": {
+          "error": "recovery staged segment tree whitelist mismatch",
+          "old_evidence_preserved": true
+        },
+        "extra_outside_segment": {
+          "error": "recovery staged diff whitelist mismatch",
+          "old_evidence_preserved": true
+        },
+        "segment_tree_mismatch": {
+          "error": "recovery published segment tree changed",
+          "old_evidence_preserved": true
+        }
+      },
+      "positive_recover": {
+        "cache_blobs": [
+          {
+            "len": 348,
+            "oid": "1ab4396107eadc3d9638b2fb0b4f8000d9639f34",
+            "seq": 2,
+            "state_phase": "STAGED"
+          },
+          {
+            "len": 410,
+            "oid": "a32255e2f8f54322b60acee0da8c3af5d2c6d9ca",
+            "seq": 1,
+            "state_phase": "PUBLISHED"
+          }
+        ],
+        "cache_object_counts": {
+          "blob": 2,
+          "commit": 3,
+          "tree": 10
+        },
+        "count": 8,
+        "fresh_own_blob_count": 19,
+        "payload_chunk_leaked": false,
+        "restored_bytes": 11029,
+        "segment": 2,
+        "source_files": 17
+      },
+      "wrong_expected_state": {
+        "error": "recovery PUBLISHED state mismatch",
+        "receipts_dir_created": false
+      },
+      "wrong_prev_receipt": {
+        "cache_created": false,
+        "error": "recovery previous receipt commit"
+      },
+      "wrong_remote_commit": {
+        "cache_created": false,
+        "error": "recovery remote tip mismatch"
+      }
+    },
+    "v19_loose_corruption": {
+      "post": {
+        "cache_base_unchanged": true,
+        "cache_object_types": [
+          "commit",
+          "tree"
+        ],
+        "error": "Git operation failed: checkout exit=128",
+        "new_sha": "9b56d3429a77b3737779a24ebb3b82ca2208c44f1eaebc00423db33bc71bfa72",
+        "oid": "3db4d32c4ea83e3f11d0af7a43ba37e59fcebea9",
+        "old_sha": "8381b776f8d07aff805b4977f0a520a11f865edd0c6984dedb06e8439a466dc6",
+        "path": "data/segment_00002/objects/1644a18f066e6379c82fd1538ab8a456a8248f9db578745d8fea5bbf41ef8a7f",
+        "publisher_failed": true,
+        "remote_state_phase": "PUBLISHED",
+        "remote_tip": "e944bf8a696fd374abd060e012b0b20d9fdefb13",
+        "seq": 1
+      },
+      "pre": {
+        "cache_base_unchanged": true,
+        "cache_object_types": [
+          "commit",
+          "tree"
+        ],
+        "error": "Git operation failed: checkout exit=128",
+        "new_sha": "9b56d3429a77b3737779a24ebb3b82ca2208c44f1eaebc00423db33bc71bfa72",
+        "oid": "3db4d32c4ea83e3f11d0af7a43ba37e59fcebea9",
+        "old_sha": "8381b776f8d07aff805b4977f0a520a11f865edd0c6984dedb06e8439a466dc6",
+        "path": "data/segment_00002/objects/1644a18f066e6379c82fd1538ab8a456a8248f9db578745d8fea5bbf41ef8a7f",
+        "publisher_failed": true,
+        "remote_state_phase": "PUBLISHED",
+        "remote_tip": "d049537f89a6c70027b01aa45fdd78cf3eca8b26",
+        "seq": 1
+      },
+      "state_post": {
+        "cache_base_unchanged": true,
+        "cache_object_types": [
+          "commit",
+          "tree"
+        ],
+        "error": "Git operation failed: checkout exit=128",
+        "new_sha": "9b56d3429a77b3737779a24ebb3b82ca2208c44f1eaebc00423db33bc71bfa72",
+        "oid": "f6e74421228d2bc1d613d1d6eb78a69193575ec3",
+        "old_sha": "a95bd59bf2ca8515381dcc951da8eeeafaee3acdfdc938412ac9351b513318db",
+        "path": "data/STATE.json",
+        "publisher_failed": true,
+        "remote_state_phase": "CORRUPT_STATE_BLOB",
+        "remote_tip": "ac3c85f4ff13a0255d7e66a67017d3b2d05071fb",
+        "seq": 1
+      }
+    },
+    "v19_normal_cache_multi": {
+      "cache_catfile_types": [
+        "commit",
+        "tree"
+      ],
+      "cache_stats": [
+        {
+          "cache_base": "0b119b3db8d783f50868e77b2c361429fc01f5db",
+          "cache_counts": {
+            "commit": 2,
+            "tree": 6
+          },
+          "cache_file_count": 30,
+          "cache_total_bytes": 30738,
+          "count": 2,
+          "expected": "0b119b3db8d783f50868e77b2c361429fc01f5db",
+          "n": 1,
+          "payload_chunk_overlap": 0,
+          "seq": 1
+        },
+        {
+          "cache_base": "930b36b6106935b0e856974b5e4a894c3fb18b2c",
+          "cache_counts": {
+            "commit": 3,
+            "tree": 10
+          },
+          "cache_file_count": 34,
+          "cache_total_bytes": 33172,
+          "count": 4,
+          "expected": "930b36b6106935b0e856974b5e4a894c3fb18b2c",
+          "n": 2,
+          "payload_chunk_overlap": 0,
+          "seq": 2
+        },
+        {
+          "cache_base": "cae89c03355b477b57510c1075e13f2d185c1bd6",
+          "cache_counts": {
+            "commit": 4,
+            "tree": 14
+          },
+          "cache_file_count": 38,
+          "cache_total_bytes": 35635,
+          "count": 6,
+          "expected": "cae89c03355b477b57510c1075e13f2d185c1bd6",
+          "n": 3,
+          "payload_chunk_overlap": 0,
+          "seq": 3
+        },
+        {
+          "cache_base": "c492669e880ed805bff50a8df88e6a567b43b471",
+          "cache_counts": {
+            "commit": 5,
+            "tree": 18
+          },
+          "cache_file_count": 42,
+          "cache_total_bytes": 38129,
+          "count": 8,
+          "expected": "c492669e880ed805bff50a8df88e6a567b43b471",
+          "n": 4,
+          "payload_chunk_overlap": 0,
+          "seq": 4
+        },
+        {
+          "cache_base": "49a86e4029a3840676f8212c1de17cc799b10b6a",
+          "cache_counts": {
+            "commit": 6,
+            "tree": 22
+          },
+          "cache_file_count": 46,
+          "cache_total_bytes": 40763,
+          "count": 10,
+          "expected": "49a86e4029a3840676f8212c1de17cc799b10b6a",
+          "n": 5,
+          "payload_chunk_overlap": 0,
+          "seq": 5
+        }
+      ],
+      "fresh_cold_totals": [
+        18,
+        16,
+        16,
+        16,
+        17
+      ],
+      "fresh_final_totals": [
+        21,
+        19,
+        19,
+        19,
+        20
+      ],
+      "fresh_sample": [
+        {
+          "alternates": "/root/d_v19_audit/v19fix/indep_pub_work/normal-cache/scratch/work/_tree_cache.git/objects",
+          "base": "4810b47197d7e85d51262e4cda16b4b211e48881",
+          "expected": "4810b47197d7e85d51262e4cda16b4b211e48881",
+          "head": "4810b47197d7e85d51262e4cda16b4b211e48881",
+          "name": "writer",
+          "own_counts": {
+            "blob": 1
+          },
+          "own_total": 1,
+          "shallow": "4810b47197d7e85d51262e4cda16b4b211e48881"
+        },
+        {
+          "alternates": "/root/d_v19_audit/v19fix/indep_pub_work/normal-cache/scratch/work/_tree_cache.git/objects",
+          "base": "4810b47197d7e85d51262e4cda16b4b211e48881",
+          "expected": "50bfa383d8b67595da8dfc9aac9b930ce9240d2e",
+          "head": "50bfa383d8b67595da8dfc9aac9b930ce9240d2e",
+          "manifest_chunks": 11,
+          "manifest_files": 11,
+          "manifest_missing_own": 0,
+          "missing_sample": [],
+          "name": "cold",
+          "own_counts": {
+            "blob": 13,
+            "commit": 1,
+            "tree": 4
+          },
+          "own_total": 18,
+          "shallow": "4810b47197d7e85d51262e4cda16b4b211e48881"
+        },
+        {
+          "alternates": "/root/d_v19_audit/v19fix/indep_pub_work/normal-cache/scratch/work/_tree_cache.git/objects",
+          "base": "4810b47197d7e85d51262e4cda16b4b211e48881",
+          "expected": "0b119b3db8d783f50868e77b2c361429fc01f5db",
+          "head": "0b119b3db8d783f50868e77b2c361429fc01f5db",
+          "manifest_chunks": 11,
+          "manifest_files": 11,
+          "manifest_missing_own": 0,
+          "missing_sample": [],
+          "name": "final",
+          "own_counts": {
+            "blob": 13,
+            "commit": 2,
+            "tree": 6
+          },
+          "own_total": 21,
+          "shallow": "4810b47197d7e85d51262e4cda16b4b211e48881"
+        }
+      ],
+      "terminal_complete": true,
+      "writer_totals": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "v19_prepush_untracked_rejected": {
+      "cache_base_unchanged": true,
+      "error": "writer not clean before transition: ?? data/segment_00002/extra.bin",
+      "receipts_unchanged": true,
+      "remote_seq": 1,
+      "remote_tip_unchanged": true
+    },
+    "v19_tmpfs_bound": {
+      "enospc": true,
+      "free_before_fill": 4190208,
+      "main_ledger_logical": 0,
+      "mounted": true,
+      "reserve_refused": true,
+      "scratch_used": 4096,
+      "total_bytes": 4194304
+    },
+    "v19_transient_retry": {
+      "checkout_transient_then_ok": 2,
+      "commit_error": "Git operation failed: commit exit=128",
+      "fetch_exhausted_error": "Git operation failed: fetch exit=128",
+      "fetch_transient_then_ok": 3,
+      "filter_error": "Git server does not support blob filter; refusing degraded full-history fetch",
+      "ls_remote_transient_then_ok": 2,
+      "nonproduction_error": "Git operation failed: fetch exit=128",
+      "nontransient_error": "Git operation failed: fetch exit=128",
+      "push_error": "Git operation failed: push exit=128",
+      "show_timeout_error": "Git operation failed: show exit=timeout",
+      "show_transient_then_ok": 2,
+      "status_error": "Git operation failed: status exit=128",
+      "timeout_error": "Git operation failed: fetch exit=timeout"
+    }
+  },
+  "tests_run": 7
+}

@@ -1,0 +1,231 @@
+{
+  "errors": {},
+  "failed": 0,
+  "guard_events": [],
+  "passed": 5,
+  "results": {
+    "v19_runner_main_flags": {
+      "refusals": [
+        [
+          "recover_without_execute",
+          "REFUSED: exactly one mode required",
+          0
+        ],
+        [
+          "resume_without_execute",
+          "REFUSED: exactly one mode required",
+          0
+        ],
+        [
+          "recover_resume_conflict",
+          "REFUSED: recovery and resume flags are mutually exclusive",
+          0
+        ],
+        [
+          "missing_binding",
+          "REFUSED: missing execute binding argument",
+          0
+        ]
+      ],
+      "valid_call_kwargs": {
+        "production": true,
+        "recovery": true,
+        "resume": false
+      }
+    },
+    "v19_runner_negative_cases": {
+      "corrupt_remote_payload": {
+        "attempt_accounting": 8,
+        "claims_exist": {
+          "claim_l": false,
+          "claim_r": false,
+          "global_new": false
+        },
+        "completed_accounting": 8,
+        "error": "Git operation failed: checkout exit=128",
+        "local_bytes_accounting": 5000,
+        "mirror_bytes_accounting": 4000,
+        "oid": "3db4d32c4ea83e3f11d0af7a43ba37e59fcebea9",
+        "old_result_completed": 8,
+        "old_result_local_bytes": 5000,
+        "path": "data/segment_00002/objects/1644a18f066e6379c82fd1538ab8a456a8248f9db578745d8fea5bbf41ef8a7f",
+        "publication_uncertain": true,
+        "recovered_count": 8
+      },
+      "tampered_local_archive": {
+        "claims_exist": {
+          "claim_l": false,
+          "claim_r": false,
+          "global_new": false
+        },
+        "completed_accounting": 0,
+        "error": "Incorrect length of data produced",
+        "publication_uncertain": true,
+        "recovered_segment": null
+      },
+      "tampered_old_receipt": {
+        "claims_exist": {
+          "claim_l": false,
+          "claim_r": false,
+          "global_new": false
+        },
+        "error": "v18 last receipt hash mismatch",
+        "publication_uncertain": true,
+        "recovered_segment": null
+      },
+      "tampered_old_result": {
+        "claims_exist": {
+          "claim_l": false,
+          "claim_r": false,
+          "global_new": false
+        },
+        "error": "v18 failure result missing or hash mismatch",
+        "publication_uncertain": true,
+        "recovered_segment": null
+      },
+      "wrong_remote_commit": {
+        "attempt_accounting": 8,
+        "claims_exist": {
+          "claim_l": false,
+          "claim_r": false,
+          "global_new": false
+        },
+        "completed_accounting": 8,
+        "error": "recovery remote tip mismatch",
+        "local_bytes_accounting": 5000,
+        "mirror_bytes_accounting": 4000,
+        "old_result_completed": 8,
+        "receipts_dir_exists": false,
+        "recovered_count": 8,
+        "recovered_segment": 2
+      },
+      "wrong_state_head": {
+        "claims_exist": {
+          "claim_l": false,
+          "claim_r": false,
+          "global_new": false
+        },
+        "completed_accounting": 0,
+        "error": "external close anchor/count",
+        "publication_uncertain": true,
+        "recovered_segment": null
+      }
+    },
+    "v19_runner_runtime_matrix": {
+      "rejected_count": 61,
+      "sample": [
+        [
+          "result_hash_unchanged_mismatch",
+          "v18 failure result missing or hash mismatch"
+        ],
+        [
+          "noncanonical",
+          "v18 failure result noncanonical"
+        ],
+        [
+          "state",
+          "v18 result not FAILED"
+        ],
+        [
+          "executed_true",
+          "v18 result not FAILED"
+        ],
+        [
+          "error_wrong",
+          "v18 failure error identity mismatch"
+        ],
+        [
+          "error_type_wrong",
+          "v18 failure error identity mismatch"
+        ],
+        [
+          "completed_wrong",
+          "v18 failure count mismatch"
+        ],
+        [
+          "attempt_wrong",
+          "v18 failure count mismatch"
+        ]
+      ]
+    },
+    "v19_runner_scope_matrix": {
+      "accepted": [],
+      "rejected_count": 96,
+      "sample": [
+        [
+          "one_side_missing",
+          "REFUSED: D/user recovery binding missing or mismatched"
+        ],
+        [
+          "binding_mismatch",
+          "REFUSED: D/user recovery binding missing or mismatched"
+        ],
+        [
+          "missing_schema",
+          "REFUSED: recovery binding fields mismatch"
+        ],
+        [
+          "missing_v18_result_file",
+          "REFUSED: recovery binding fields mismatch"
+        ],
+        [
+          "missing_v18_result_sha256",
+          "REFUSED: recovery binding fields mismatch"
+        ]
+      ]
+    },
+    "v19_runner_success": {
+      "attempt_count": 10,
+      "cache_blobs": [
+        {
+          "bytes": 348,
+          "oid": "07471fe28bab3d59cd778b870716b4c465c45909",
+          "phase": "STAGED",
+          "seq": 2
+        },
+        {
+          "bytes": 410,
+          "oid": "b75d7d59b286d0571babcc2244cd0958f3379566",
+          "phase": "PUBLISHED",
+          "seq": 1
+        }
+      ],
+      "cache_object_counts": {
+        "blob": 2,
+        "commit": 4,
+        "tree": 14
+      },
+      "cache_total_bytes": 37250,
+      "cache_total_files": 38,
+      "claims_bind": {
+        "budget": 10,
+        "d": "93c8310484d11f22a82721fd504a2567a24d528a971c424efb6d3043d49e8a05",
+        "root": "fff0cbbebb4e21215834e157f62e832a5b72379dc982a340bea12fefa8b95681",
+        "runner_sha": "a9bded81ea77fb11f77ff17afad96b4b453a07637c5cd54bc90802555633e3a9",
+        "u": "0f9b6605df329aa2e6ad5b836700fa0dba2b621465c0b372d8094accf2174f10"
+      },
+      "completed": 10,
+      "journal_schema": "UH2_V19_RECOVERY_JOURNAL_V1",
+      "local_bytes": 10745,
+      "mirror_bytes": 20774,
+      "old_evidence_preserved": true,
+      "payload_blob_overlap": {
+        "segment_00002": [],
+        "segment_00003": []
+      },
+      "receipt2_recovery_schema": "UH2_V19_RECOVERED_PUBLISHED_RECEIPT_V1",
+      "receipts": [
+        "segment_00001.json",
+        "segment_00002.json",
+        "segment_00003.json"
+      ],
+      "state": "PASS_PRODUCTION_MECHANICS_FIXTURE_NOT_ADMITTED",
+      "terminal": true,
+      "work_entries": [
+        "_tree_cache.git",
+        "recovery_published"
+      ]
+    }
+  },
+  "tests_run": 5
+}

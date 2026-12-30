@@ -1,0 +1,3428 @@
+{
+  "authenticated_production_events": 119,
+  "counts": {
+    "CPR": {
+      "sliding_changed_complete": 8,
+      "sliding_lost_complete": 0,
+      "sliding_new_complete": 4,
+      "steps": 54
+    },
+    "CWR": {
+      "sliding_changed_complete": 8,
+      "sliding_lost_complete": 0,
+      "sliding_new_complete": 4,
+      "steps": 54
+    },
+    "MUSC2": {
+      "accepted_mat_writes": 5,
+      "actual_mat_change_keys": 2,
+      "material_only_necessary_keys": 2,
+      "next_nonself_accepted_read_occurrences": 0,
+      "sliding_changed_complete": 9,
+      "sliding_lost_complete": 0,
+      "sliding_new_complete": 4,
+      "steps": 54
+    },
+    "SWC": {
+      "accepted_mat_writes": 26,
+      "actual_mat_change_keys": 5,
+      "material_only_necessary_keys": 5,
+      "next_nonself_accepted_read_occurrences": 12,
+      "sliding_changed_complete": 11,
+      "sliding_lost_complete": 0,
+      "sliding_new_complete": 4,
+      "steps": 54
+    },
+    "frozen": {
+      "sliding_changed_complete": 8,
+      "sliding_lost_complete": 0,
+      "sliding_new_complete": 4,
+      "steps": 54
+    }
+  },
+  "frozen_archive_matches": 27,
+  "head": "ccc75f6b0093baabbe18d05a42e92a4ac1eff5b6",
+  "headline_24402": {
+    "MUSC2": {
+      "control_only": {
+        "accepted_tokens": [],
+        "clear_diff_vs_none": [],
+        "credit": 23092,
+        "historydiff_vs_none": [],
+        "rowdiff_vs_none": [],
+        "successor": {
+          "accepted": [
+            [
+              0,
+              0,
+              "SET0",
+              [
+                [
+                  [
+                    0,
+                    2
+                  ],
+                  6
+                ]
+              ]
+            ],
+            [
+              0,
+              8,
+              "WRITE",
+              [
+                [
+                  [
+                    0,
+                    9
+                  ],
+                  1
+                ]
+              ]
+            ],
+            [
+              0,
+              16,
+              "HALT",
+              [
+                [
+                  [
+                    0,
+                    1
+                  ],
+                  3
+                ]
+              ]
+            ],
+            [
+              0,
+              24,
+              "WRITE",
+              [
+                [
+                  [
+                    1,
+                    9
+                  ],
+                  1
+                ]
+              ]
+            ],
+            [
+              0,
+              32,
+              "HALT",
+              [
+                [
+                  [
+                    0,
+                    1
+                  ],
+                  3
+                ]
+              ]
+            ],
+            [
+              0,
+              60,
+              "WRITE",
+              [
+                [
+                  [
+                    1,
+                    9
+                  ],
+                  1
+                ]
+              ]
+            ],
+            [
+              0,
+              80,
+              "WRITE",
+              [
+                [
+                  [
+                    1,
+                    9
+                  ],
+                  1
+                ]
+              ]
+            ]
+          ],
+          "material_changes": [],
+          "status": "COMMIT"
+        }
+      },
+      "full": {
+        "accepted_tokens": [
+          {
+            "id": [
+              1,
+              11,
+              "CWR_WRITE"
+            ],
+            "reads": [
+              [
+                [
+                  1,
+                  2
+                ],
+                0
+              ],
+              [
+                [
+                  1,
+                  4
+                ],
+                0
+              ],
+              [
+                [
+                  1,
+                  9
+                ],
+                2
+              ],
+              [
+                [
+                  1,
+                  11
+                ],
+                0
+              ],
+              [
+                [
+                  1,
+                  12
+                ],
+                2
+              ],
+              [
+                [
+                  1,
+                  13
+                ],
+                0
+              ],
+              [
+                [
+                  1,
+                  14
+                ],
+                0
+              ]
+            ],
+            "writes": [
+              [
+                [
+                  1,
+                  9
+                ],
+                0
+              ]
+            ]
+          }
+        ],
+        "clear_diff_vs_none": [],
+        "credit": 23068,
+        "historydiff_vs_none": [],
+        "rowdiff_vs_none": [
+          [
+            1,
+            9,
+            1,
+            2
+          ]
+        ],
+        "successor": {
+          "accepted": [
+            [
+              0,
+              0,
+              "SET0",
+              [
+                [
+                  [
+                    0,
+                    2
+                  ],
+                  6
+                ]
+              ]
+            ],
+            [
+              0,
+              8,
+              "WRITE",
+              [
+                [
+                  [
+                    0,
+                    9
+                  ],
+                  1
+                ]
+              ]
+            ],
+            [
+              0,
+              16,
+              "HALT",
+              [
+                [
+                  [
+                    0,
+                    1
+                  ],
+                  3
+                ]
+              ]
+            ],
+            [
+              0,
+              24,
+              "WRITE",
+              [
+                [
+                  [
+                    1,
+                    9
+                  ],
+                  1
+                ]
+              ]
+            ],
+            [
+              0,
+              32,
+              "HALT",
+              [
+                [
+                  [
+                    0,
+                    1
+                  ],
+                  3
+                ]
+              ]
+            ]
+          ],
+          "material_changes": [
+            [
+              1,
+              9,
+              2,
+              1
+            ]
+          ],
+          "status": "COMMIT"
+        }
+      },
+      "full_rows_off_history": {
+        "accepted_tokens": null,
+        "clear_diff_vs_none": null,
+        "credit": 23068,
+        "historydiff_vs_none": [],
+        "rowdiff_vs_none": [
+          [
+            1,
+            9,
+            1,
+            2
+          ]
+        ],
+        "successor": {
+          "accepted": [
+            [
+              0,
+              0,
+              "SET0",
+              [
+                [
+                  [
+                    0,
+                    2
+                  ],
+                  6
+                ]
+              ]
+            ],
+            [
+              0,
+              8,
+              "WRITE",
+              [
+                [
+                  [
+                    0,
+                    9
+                  ],
+                  1
+                ]
+              ]
+            ],
+            [
+              0,
+              16,
+              "HALT",
+              [
+                [
+                  [
+                    0,
+                    1
+                  ],
+                  3
+                ]
+              ]
+            ],
+            [
+              0,
+              24,
+              "WRITE",
+              [
+                [
+                  [
+                    1,
+                    9
+                  ],
+                  1
+                ]
+              ]
+            ],
+            [
+              0,
+              32,
+              "HALT",
+              [
+                [
+                  [
+                    0,
+                    1
+                  ],
+                  3
+                ]
+              ]
+            ]
+          ],
+          "material_changes": [
+            [
+              1,
+              9,
+              2,
+              1
+            ]
+          ],
+          "status": "COMMIT"
+        }
+      },
+      "material_only": {
+        "accepted_tokens": [
+          {
+            "id": [
+              1,
+              11,
+              "CWR_WRITE"
+            ],
+            "reads": [
+              [
+                [
+                  1,
+                  2
+                ],
+                0
+              ],
+              [
+                [
+                  1,
+                  4
+                ],
+                0
+              ],
+              [
+                [
+                  1,
+                  9
+                ],
+                2
+              ],
+              [
+                [
+                  1,
+                  11
+                ],
+                0
+              ],
+              [
+                [
+                  1,
+                  12
+                ],
+                2
+              ],
+              [
+                [
+                  1,
+                  13
+                ],
+                0
+              ],
+              [
+                [
+                  1,
+                  14
+                ],
+                0
+              ]
+            ],
+            "writes": [
+              [
+                [
+                  1,
+                  9
+                ],
+                0
+              ]
+            ]
+          }
+        ],
+        "clear_diff_vs_none": [],
+        "credit": 23113,
+        "historydiff_vs_none": [],
+        "rowdiff_vs_none": [
+          [
+            1,
+            9,
+            1,
+            2
+          ]
+        ],
+        "successor": {
+          "accepted": [
+            [
+              0,
+              0,
+              "SET0",
+              [
+                [
+                  [
+                    0,
+                    2
+                  ],
+                  6
+                ]
+              ]
+            ],
+            [
+              0,
+              8,
+              "WRITE",
+              [
+                [
+                  [
+                    0,
+                    9
+                  ],
+                  1
+                ]
+              ]
+            ],
+            [
+              0,
+              16,
+              "HALT",
+              [
+                [
+                  [
+                    0,
+                    1
+                  ],
+                  3
+                ]
+              ]
+            ],
+            [
+              0,
+              24,
+              "WRITE",
+              [
+                [
+                  [
+                    1,
+                    9
+                  ],
+                  1
+                ]
+              ]
+            ],
+            [
+              0,
+              32,
+              "HALT",
+              [
+                [
+                  [
+                    0,
+                    1
+                  ],
+                  3
+                ]
+              ]
+            ]
+          ],
+          "material_changes": [
+            [
+              1,
+              9,
+              2,
+              1
+            ]
+          ],
+          "status": "COMMIT"
+        }
+      },
+      "none": {
+        "accepted_tokens": [],
+        "clear_diff_vs_none": [],
+        "credit": 23137,
+        "historydiff_vs_none": [],
+        "rowdiff_vs_none": [],
+        "successor": {
+          "accepted": [
+            [
+              0,
+              0,
+              "SET0",
+              [
+                [
+                  [
+                    0,
+                    2
+                  ],
+                  6
+                ]
+              ]
+            ],
+            [
+              0,
+              8,
+              "WRITE",
+              [
+                [
+                  [
+                    0,
+                    9
+                  ],
+                  1
+                ]
+              ]
+            ],
+            [
+              0,
+              16,
+              "HALT",
+              [
+                [
+                  [
+                    0,
+                    1
+                  ],
+                  3
+                ]
+              ]
+            ],
+            [
+              0,
+              24,
+              "WRITE",
+              [
+                [
+                  [
+                    1,
+                    9
+                  ],
+                  1
+                ]
+              ]
+            ],
+            [
+              0,
+              32,
+              "HALT",
+              [
+                [
+                  [
+                    0,
+                    1
+                  ],
+                  3
+                ]
+              ]
+            ],
+            [
+              0,
+              60,
+              "WRITE",
+              [
+                [
+                  [
+                    1,
+                    9
+                  ],
+                  1
+                ]
+              ]
+            ],
+            [
+              0,
+              80,
+              "WRITE",
+              [
+                [
+                  [
+                    1,
+                    9
+                  ],
+                  1
+                ]
+              ]
+            ]
+          ],
+          "material_changes": [],
+          "status": "COMMIT"
+        }
+      },
+      "off_rows_full_history": {
+        "accepted_tokens": null,
+        "clear_diff_vs_none": null,
+        "credit": 23137,
+        "historydiff_vs_none": [],
+        "rowdiff_vs_none": [],
+        "successor": {
+          "accepted": [
+            [
+              0,
+              0,
+              "SET0",
+              [
+                [
+                  [
+                    0,
+                    2
+                  ],
+                  6
+                ]
+              ]
+            ],
+            [
+              0,
+              8,
+              "WRITE",
+              [
+                [
+                  [
+                    0,
+                    9
+                  ],
+                  1
+                ]
+              ]
+            ],
+            [
+              0,
+              16,
+              "HALT",
+              [
+                [
+                  [
+                    0,
+                    1
+                  ],
+                  3
+                ]
+              ]
+            ],
+            [
+              0,
+              24,
+              "WRITE",
+              [
+                [
+                  [
+                    1,
+                    9
+                  ],
+                  1
+                ]
+              ]
+            ],
+            [
+              0,
+              32,
+              "HALT",
+              [
+                [
+                  [
+                    0,
+                    1
+                  ],
+                  3
+                ]
+              ]
+            ],
+            [
+              0,
+              60,
+              "WRITE",
+              [
+                [
+                  [
+                    1,
+                    9
+                  ],
+                  1
+                ]
+              ]
+            ],
+            [
+              0,
+              80,
+              "WRITE",
+              [
+                [
+                  [
+                    1,
+                    9
+                  ],
+                  1
+                ]
+              ]
+            ]
+          ],
+          "material_changes": [],
+          "status": "COMMIT"
+        }
+      },
+      "off_rows_full_history_and_off_credit": {
+        "accepted_tokens": null,
+        "clear_diff_vs_none": null,
+        "credit": 23137,
+        "historydiff_vs_none": [],
+        "rowdiff_vs_none": [],
+        "successor": {
+          "accepted": [
+            [
+              0,
+              0,
+              "SET0",
+              [
+                [
+                  [
+                    0,
+                    2
+                  ],
+                  6
+                ]
+              ]
+            ],
+            [
+              0,
+              8,
+              "WRITE",
+              [
+                [
+                  [
+                    0,
+                    9
+                  ],
+                  1
+                ]
+              ]
+            ],
+            [
+              0,
+              16,
+              "HALT",
+              [
+                [
+                  [
+                    0,
+                    1
+                  ],
+                  3
+                ]
+              ]
+            ],
+            [
+              0,
+              24,
+              "WRITE",
+              [
+                [
+                  [
+                    1,
+                    9
+                  ],
+                  1
+                ]
+              ]
+            ],
+            [
+              0,
+              32,
+              "HALT",
+              [
+                [
+                  [
+                    0,
+                    1
+                  ],
+                  3
+                ]
+              ]
+            ],
+            [
+              0,
+              60,
+              "WRITE",
+              [
+                [
+                  [
+                    1,
+                    9
+                  ],
+                  1
+                ]
+              ]
+            ],
+            [
+              0,
+              80,
+              "WRITE",
+              [
+                [
+                  [
+                    1,
+                    9
+                  ],
+                  1
+                ]
+              ]
+            ]
+          ],
+          "material_changes": [],
+          "status": "COMMIT"
+        }
+      }
+    },
+    "SWC": {
+      "control_only": {
+        "accepted_tokens": [],
+        "clear_diff_vs_none": [],
+        "credit": 23081,
+        "historydiff_vs_none": [],
+        "rowdiff_vs_none": [],
+        "successor": {
+          "accepted": [
+            [
+              0,
+              0,
+              "SET0",
+              [
+                [
+                  [
+                    0,
+                    2
+                  ],
+                  6
+                ]
+              ]
+            ],
+            [
+              0,
+              8,
+              "WRITE",
+              [
+                [
+                  [
+                    0,
+                    9
+                  ],
+                  1
+                ]
+              ]
+            ],
+            [
+              0,
+              16,
+              "HALT",
+              [
+                [
+                  [
+                    0,
+                    1
+                  ],
+                  3
+                ]
+              ]
+            ],
+            [
+              0,
+              24,
+              "WRITE",
+              [
+                [
+                  [
+                    1,
+                    9
+                  ],
+                  1
+                ]
+              ]
+            ],
+            [
+              0,
+              32,
+              "HALT",
+              [
+                [
+                  [
+                    0,
+                    1
+                  ],
+                  3
+                ]
+              ]
+            ],
+            [
+              0,
+              60,
+              "WRITE",
+              [
+                [
+                  [
+                    1,
+                    9
+                  ],
+                  1
+                ]
+              ]
+            ],
+            [
+              0,
+              80,
+              "WRITE",
+              [
+                [
+                  [
+                    1,
+                    9
+                  ],
+                  1
+                ]
+              ]
+            ]
+          ],
+          "material_changes": [],
+          "status": "COMMIT"
+        }
+      },
+      "full": {
+        "accepted_tokens": [
+          {
+            "id": [
+              1,
+              11,
+              "CWR_WRITE"
+            ],
+            "reads": [
+              [
+                [
+                  1,
+                  2
+                ],
+                0
+              ],
+              [
+                [
+                  1,
+                  4
+                ],
+                0
+              ],
+              [
+                [
+                  1,
+                  9
+                ],
+                2
+              ],
+              [
+                [
+                  1,
+                  11
+                ],
+                0
+              ],
+              [
+                [
+                  1,
+                  12
+                ],
+                2
+              ],
+              [
+                [
+                  1,
+                  13
+                ],
+                0
+              ],
+              [
+                [
+                  1,
+                  14
+                ],
+                0
+              ]
+            ],
+            "writes": [
+              [
+                [
+                  1,
+                  9
+                ],
+                0
+              ]
+            ]
+          },
+          {
+            "id": [
+              1,
+              59,
+              "CWR_WRITE"
+            ],
+            "reads": [
+              [
+                [
+                  1,
+                  2
+                ],
+                0
+              ],
+              [
+                [
+                  1,
+                  4
+                ],
+                0
+              ],
+              [
+                [
+                  1,
+                  9
+                ],
+                2
+              ],
+              [
+                [
+                  1,
+                  59
+                ],
+                0
+              ],
+              [
+                [
+                  1,
+                  60
+                ],
+                2
+              ],
+              [
+                [
+                  1,
+                  61
+                ],
+                2
+              ],
+              [
+                [
+                  1,
+                  62
+                ],
+                2
+              ]
+            ],
+            "writes": [
+              [
+                [
+                  1,
+                  9
+                ],
+                0
+              ]
+            ]
+          }
+        ],
+        "clear_diff_vs_none": [
+          [
+            1,
+            60
+          ]
+        ],
+        "credit": 23039,
+        "historydiff_vs_none": [
+          [
+            1,
+            60,
+            3,
+            2
+          ]
+        ],
+        "rowdiff_vs_none": [
+          [
+            1,
+            9,
+            1,
+            2
+          ]
+        ],
+        "successor": {
+          "accepted": [
+            [
+              0,
+              0,
+              "SET0",
+              [
+                [
+                  [
+                    0,
+                    2
+                  ],
+                  6
+                ]
+              ]
+            ],
+            [
+              0,
+              8,
+              "WRITE",
+              [
+                [
+                  [
+                    0,
+                    9
+                  ],
+                  1
+                ]
+              ]
+            ],
+            [
+              0,
+              16,
+              "HALT",
+              [
+                [
+                  [
+                    0,
+                    1
+                  ],
+                  3
+                ]
+              ]
+            ],
+            [
+              0,
+              24,
+              "WRITE",
+              [
+                [
+                  [
+                    1,
+                    9
+                  ],
+                  1
+                ]
+              ]
+            ],
+            [
+              0,
+              32,
+              "HALT",
+              [
+                [
+                  [
+                    0,
+                    1
+                  ],
+                  3
+                ]
+              ]
+            ]
+          ],
+          "material_changes": [
+            [
+              1,
+              9,
+              2,
+              1
+            ]
+          ],
+          "status": "COMMIT"
+        }
+      },
+      "full_rows_off_history": {
+        "accepted_tokens": null,
+        "clear_diff_vs_none": null,
+        "credit": 23039,
+        "historydiff_vs_none": [],
+        "rowdiff_vs_none": [
+          [
+            1,
+            9,
+            1,
+            2
+          ]
+        ],
+        "successor": {
+          "accepted": [
+            [
+              0,
+              0,
+              "SET0",
+              [
+                [
+                  [
+                    0,
+                    2
+                  ],
+                  6
+                ]
+              ]
+            ],
+            [
+              0,
+              8,
+              "WRITE",
+              [
+                [
+                  [
+                    0,
+                    9
+                  ],
+                  1
+                ]
+              ]
+            ],
+            [
+              0,
+              16,
+              "HALT",
+              [
+                [
+                  [
+                    0,
+                    1
+                  ],
+                  3
+                ]
+              ]
+            ],
+            [
+              0,
+              24,
+              "WRITE",
+              [
+                [
+                  [
+                    1,
+                    9
+                  ],
+                  1
+                ]
+              ]
+            ],
+            [
+              0,
+              32,
+              "HALT",
+              [
+                [
+                  [
+                    0,
+                    1
+                  ],
+                  3
+                ]
+              ]
+            ]
+          ],
+          "material_changes": [
+            [
+              1,
+              9,
+              2,
+              1
+            ]
+          ],
+          "status": "COMMIT"
+        }
+      },
+      "material_only": {
+        "accepted_tokens": [
+          {
+            "id": [
+              1,
+              11,
+              "CWR_WRITE"
+            ],
+            "reads": [
+              [
+                [
+                  1,
+                  2
+                ],
+                0
+              ],
+              [
+                [
+                  1,
+                  4
+                ],
+                0
+              ],
+              [
+                [
+                  1,
+                  9
+                ],
+                2
+              ],
+              [
+                [
+                  1,
+                  11
+                ],
+                0
+              ],
+              [
+                [
+                  1,
+                  12
+                ],
+                2
+              ],
+              [
+                [
+                  1,
+                  13
+                ],
+                0
+              ],
+              [
+                [
+                  1,
+                  14
+                ],
+                0
+              ]
+            ],
+            "writes": [
+              [
+                [
+                  1,
+                  9
+                ],
+                0
+              ]
+            ]
+          },
+          {
+            "id": [
+              1,
+              59,
+              "CWR_WRITE"
+            ],
+            "reads": [
+              [
+                [
+                  1,
+                  2
+                ],
+                0
+              ],
+              [
+                [
+                  1,
+                  4
+                ],
+                0
+              ],
+              [
+                [
+                  1,
+                  9
+                ],
+                2
+              ],
+              [
+                [
+                  1,
+                  59
+                ],
+                0
+              ],
+              [
+                [
+                  1,
+                  60
+                ],
+                2
+              ],
+              [
+                [
+                  1,
+                  61
+                ],
+                2
+              ],
+              [
+                [
+                  1,
+                  62
+                ],
+                2
+              ]
+            ],
+            "writes": [
+              [
+                [
+                  1,
+                  9
+                ],
+                0
+              ]
+            ]
+          }
+        ],
+        "clear_diff_vs_none": [
+          [
+            1,
+            60
+          ]
+        ],
+        "credit": 23095,
+        "historydiff_vs_none": [
+          [
+            1,
+            60,
+            3,
+            2
+          ]
+        ],
+        "rowdiff_vs_none": [
+          [
+            1,
+            9,
+            1,
+            2
+          ]
+        ],
+        "successor": {
+          "accepted": [
+            [
+              0,
+              0,
+              "SET0",
+              [
+                [
+                  [
+                    0,
+                    2
+                  ],
+                  6
+                ]
+              ]
+            ],
+            [
+              0,
+              8,
+              "WRITE",
+              [
+                [
+                  [
+                    0,
+                    9
+                  ],
+                  1
+                ]
+              ]
+            ],
+            [
+              0,
+              16,
+              "HALT",
+              [
+                [
+                  [
+                    0,
+                    1
+                  ],
+                  3
+                ]
+              ]
+            ],
+            [
+              0,
+              24,
+              "WRITE",
+              [
+                [
+                  [
+                    1,
+                    9
+                  ],
+                  1
+                ]
+              ]
+            ],
+            [
+              0,
+              32,
+              "HALT",
+              [
+                [
+                  [
+                    0,
+                    1
+                  ],
+                  3
+                ]
+              ]
+            ]
+          ],
+          "material_changes": [
+            [
+              1,
+              9,
+              2,
+              1
+            ]
+          ],
+          "status": "COMMIT"
+        }
+      },
+      "none": {
+        "accepted_tokens": [],
+        "clear_diff_vs_none": [],
+        "credit": 23137,
+        "historydiff_vs_none": [],
+        "rowdiff_vs_none": [],
+        "successor": {
+          "accepted": [
+            [
+              0,
+              0,
+              "SET0",
+              [
+                [
+                  [
+                    0,
+                    2
+                  ],
+                  6
+                ]
+              ]
+            ],
+            [
+              0,
+              8,
+              "WRITE",
+              [
+                [
+                  [
+                    0,
+                    9
+                  ],
+                  1
+                ]
+              ]
+            ],
+            [
+              0,
+              16,
+              "HALT",
+              [
+                [
+                  [
+                    0,
+                    1
+                  ],
+                  3
+                ]
+              ]
+            ],
+            [
+              0,
+              24,
+              "WRITE",
+              [
+                [
+                  [
+                    1,
+                    9
+                  ],
+                  1
+                ]
+              ]
+            ],
+            [
+              0,
+              32,
+              "HALT",
+              [
+                [
+                  [
+                    0,
+                    1
+                  ],
+                  3
+                ]
+              ]
+            ],
+            [
+              0,
+              60,
+              "WRITE",
+              [
+                [
+                  [
+                    1,
+                    9
+                  ],
+                  1
+                ]
+              ]
+            ],
+            [
+              0,
+              80,
+              "WRITE",
+              [
+                [
+                  [
+                    1,
+                    9
+                  ],
+                  1
+                ]
+              ]
+            ]
+          ],
+          "material_changes": [],
+          "status": "COMMIT"
+        }
+      },
+      "off_rows_full_history": {
+        "accepted_tokens": null,
+        "clear_diff_vs_none": null,
+        "credit": 23137,
+        "historydiff_vs_none": [
+          [
+            1,
+            60,
+            3,
+            2
+          ]
+        ],
+        "rowdiff_vs_none": [],
+        "successor": {
+          "accepted": [
+            [
+              0,
+              0,
+              "SET0",
+              [
+                [
+                  [
+                    0,
+                    2
+                  ],
+                  6
+                ]
+              ]
+            ],
+            [
+              0,
+              8,
+              "WRITE",
+              [
+                [
+                  [
+                    0,
+                    9
+                  ],
+                  1
+                ]
+              ]
+            ],
+            [
+              0,
+              16,
+              "HALT",
+              [
+                [
+                  [
+                    0,
+                    1
+                  ],
+                  3
+                ]
+              ]
+            ],
+            [
+              0,
+              24,
+              "WRITE",
+              [
+                [
+                  [
+                    1,
+                    9
+                  ],
+                  1
+                ]
+              ]
+            ],
+            [
+              0,
+              32,
+              "HALT",
+              [
+                [
+                  [
+                    0,
+                    1
+                  ],
+                  3
+                ]
+              ]
+            ],
+            [
+              0,
+              60,
+              "WRITE",
+              [
+                [
+                  [
+                    1,
+                    9
+                  ],
+                  1
+                ]
+              ]
+            ],
+            [
+              0,
+              80,
+              "WRITE",
+              [
+                [
+                  [
+                    1,
+                    9
+                  ],
+                  1
+                ]
+              ]
+            ]
+          ],
+          "material_changes": [],
+          "status": "COMMIT"
+        }
+      },
+      "off_rows_full_history_and_off_credit": {
+        "accepted_tokens": null,
+        "clear_diff_vs_none": null,
+        "credit": 23137,
+        "historydiff_vs_none": [
+          [
+            1,
+            60,
+            3,
+            2
+          ]
+        ],
+        "rowdiff_vs_none": [],
+        "successor": {
+          "accepted": [
+            [
+              0,
+              0,
+              "SET0",
+              [
+                [
+                  [
+                    0,
+                    2
+                  ],
+                  6
+                ]
+              ]
+            ],
+            [
+              0,
+              8,
+              "WRITE",
+              [
+                [
+                  [
+                    0,
+                    9
+                  ],
+                  1
+                ]
+              ]
+            ],
+            [
+              0,
+              16,
+              "HALT",
+              [
+                [
+                  [
+                    0,
+                    1
+                  ],
+                  3
+                ]
+              ]
+            ],
+            [
+              0,
+              24,
+              "WRITE",
+              [
+                [
+                  [
+                    1,
+                    9
+                  ],
+                  1
+                ]
+              ]
+            ],
+            [
+              0,
+              32,
+              "HALT",
+              [
+                [
+                  [
+                    0,
+                    1
+                  ],
+                  3
+                ]
+              ]
+            ],
+            [
+              0,
+              60,
+              "WRITE",
+              [
+                [
+                  [
+                    1,
+                    9
+                  ],
+                  1
+                ]
+              ]
+            ],
+            [
+              0,
+              80,
+              "WRITE",
+              [
+                [
+                  [
+                    1,
+                    9
+                  ],
+                  1
+                ]
+              ]
+            ]
+          ],
+          "material_changes": [],
+          "status": "COMMIT"
+        }
+      }
+    }
+  },
+  "material_change_events": [
+    {
+      "arm": "SWC",
+      "branch": "C",
+      "control_only_vs_full_material_diff": [
+        [
+          1,
+          9,
+          1,
+          0
+        ]
+      ],
+      "fixture": 24402,
+      "material_changes": [
+        [
+          1,
+          9,
+          1,
+          0
+        ]
+      ],
+      "next_accepted_nonself_reads": [],
+      "sliding_changed": [
+        [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            2,
+            0,
+            2
+          ],
+          [
+            0,
+            2,
+            0,
+            2
+          ]
+        ]
+      ],
+      "sliding_new": [],
+      "step": 24405,
+      "writers": [
+        {
+          "id": [
+            1,
+            11,
+            "CWR_WRITE"
+          ],
+          "reads": [
+            [
+              [
+                1,
+                2
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                4
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                9
+              ],
+              1
+            ],
+            [
+              [
+                1,
+                11
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                12
+              ],
+              2
+            ],
+            [
+              [
+                1,
+                13
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                14
+              ],
+              0
+            ]
+          ],
+          "writes": [
+            [
+              [
+                1,
+                9
+              ],
+              0
+            ]
+          ]
+        },
+        {
+          "id": [
+            1,
+            59,
+            "CWR_WRITE"
+          ],
+          "reads": [
+            [
+              [
+                1,
+                2
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                4
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                9
+              ],
+              1
+            ],
+            [
+              [
+                1,
+                59
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                60
+              ],
+              2
+            ],
+            [
+              [
+                1,
+                61
+              ],
+              2
+            ],
+            [
+              [
+                1,
+                62
+              ],
+              2
+            ]
+          ],
+          "writes": [
+            [
+              [
+                1,
+                9
+              ],
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "MUSC2",
+      "branch": "C",
+      "control_only_vs_full_material_diff": [
+        [
+          1,
+          9,
+          1,
+          0
+        ]
+      ],
+      "fixture": 24402,
+      "material_changes": [
+        [
+          1,
+          9,
+          1,
+          0
+        ]
+      ],
+      "next_accepted_nonself_reads": [],
+      "sliding_changed": [
+        [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            2,
+            0,
+            2
+          ],
+          [
+            0,
+            2,
+            0,
+            2
+          ]
+        ]
+      ],
+      "sliding_new": [],
+      "step": 24405,
+      "writers": [
+        {
+          "id": [
+            1,
+            11,
+            "CWR_WRITE"
+          ],
+          "reads": [
+            [
+              [
+                1,
+                2
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                4
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                9
+              ],
+              1
+            ],
+            [
+              [
+                1,
+                11
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                12
+              ],
+              2
+            ],
+            [
+              [
+                1,
+                13
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                14
+              ],
+              0
+            ]
+          ],
+          "writes": [
+            [
+              [
+                1,
+                9
+              ],
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "MUSC2",
+      "branch": "F",
+      "control_only_vs_full_material_diff": [
+        [
+          1,
+          9,
+          2,
+          0
+        ]
+      ],
+      "fixture": 36592,
+      "material_changes": [
+        [
+          1,
+          9,
+          1,
+          0
+        ]
+      ],
+      "next_accepted_nonself_reads": [],
+      "sliding_changed": [
+        [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            2,
+            2
+          ],
+          [
+            0,
+            0,
+            2,
+            2
+          ]
+        ]
+      ],
+      "sliding_new": [],
+      "step": 36594,
+      "writers": [
+        {
+          "id": [
+            1,
+            10,
+            "CWR_WRITE"
+          ],
+          "reads": [
+            [
+              [
+                1,
+                2
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                4
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                9
+              ],
+              1
+            ],
+            [
+              [
+                1,
+                10
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                11
+              ],
+              2
+            ],
+            [
+              [
+                1,
+                12
+              ],
+              2
+            ],
+            [
+              [
+                1,
+                13
+              ],
+              0
+            ]
+          ],
+          "writes": [
+            [
+              [
+                1,
+                9
+              ],
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "SWC",
+      "branch": "F",
+      "control_only_vs_full_material_diff": [
+        [
+          1,
+          9,
+          2,
+          0
+        ]
+      ],
+      "fixture": 36592,
+      "material_changes": [
+        [
+          1,
+          9,
+          2,
+          0
+        ]
+      ],
+      "next_accepted_nonself_reads": [
+        {
+          "key": [
+            1,
+            9
+          ],
+          "relation": [
+            1,
+            46,
+            "CWR_LOAD"
+          ],
+          "v": 0,
+          "word_read": false,
+          "writes": [
+            [
+              [
+                1,
+                4
+              ],
+              0
+            ]
+          ]
+        },
+        {
+          "key": [
+            1,
+            9
+          ],
+          "relation": [
+            1,
+            53,
+            "CWR_LOAD"
+          ],
+          "v": 0,
+          "word_read": false,
+          "writes": [
+            [
+              [
+                1,
+                4
+              ],
+              0
+            ]
+          ]
+        },
+        {
+          "key": [
+            1,
+            9
+          ],
+          "relation": [
+            1,
+            70,
+            "CWR_READ"
+          ],
+          "v": 0,
+          "word_read": false,
+          "writes": [
+            [
+              [
+                1,
+                4
+              ],
+              0
+            ]
+          ]
+        },
+        {
+          "key": [
+            1,
+            9
+          ],
+          "relation": [
+            1,
+            78,
+            "CWR_LOAD"
+          ],
+          "v": 0,
+          "word_read": false,
+          "writes": [
+            [
+              [
+                1,
+                4
+              ],
+              0
+            ]
+          ]
+        }
+      ],
+      "sliding_changed": [
+        [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0,
+            2,
+            2
+          ],
+          [
+            0,
+            0,
+            2,
+            2
+          ]
+        ]
+      ],
+      "sliding_new": [],
+      "step": 36595,
+      "writers": [
+        {
+          "id": [
+            1,
+            10,
+            "CWR_WRITE"
+          ],
+          "reads": [
+            [
+              [
+                1,
+                2
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                4
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                9
+              ],
+              2
+            ],
+            [
+              [
+                1,
+                10
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                11
+              ],
+              2
+            ],
+            [
+              [
+                1,
+                12
+              ],
+              2
+            ],
+            [
+              [
+                1,
+                13
+              ],
+              0
+            ]
+          ],
+          "writes": [
+            [
+              [
+                1,
+                9
+              ],
+              0
+            ]
+          ]
+        },
+        {
+          "id": [
+            1,
+            22,
+            "CWR_WRITE"
+          ],
+          "reads": [
+            [
+              [
+                1,
+                2
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                4
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                9
+              ],
+              2
+            ],
+            [
+              [
+                1,
+                22
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                23
+              ],
+              2
+            ],
+            [
+              [
+                1,
+                24
+              ],
+              2
+            ],
+            [
+              [
+                1,
+                25
+              ],
+              2
+            ]
+          ],
+          "writes": [
+            [
+              [
+                1,
+                9
+              ],
+              0
+            ]
+          ]
+        },
+        {
+          "id": [
+            1,
+            39,
+            "CWR_WRITE"
+          ],
+          "reads": [
+            [
+              [
+                1,
+                2
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                4
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                9
+              ],
+              2
+            ],
+            [
+              [
+                1,
+                39
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                40
+              ],
+              2
+            ],
+            [
+              [
+                1,
+                41
+              ],
+              1
+            ],
+            [
+              [
+                1,
+                42
+              ],
+              1
+            ]
+          ],
+          "writes": [
+            [
+              [
+                1,
+                9
+              ],
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "SWC",
+      "branch": "C",
+      "control_only_vs_full_material_diff": [
+        [
+          1,
+          9,
+          2,
+          1
+        ]
+      ],
+      "fixture": 37016,
+      "material_changes": [
+        [
+          1,
+          9,
+          0,
+          1
+        ]
+      ],
+      "next_accepted_nonself_reads": [
+        {
+          "key": [
+            1,
+            9
+          ],
+          "relation": [
+            1,
+            46,
+            "CWR_LOAD"
+          ],
+          "v": 1,
+          "word_read": false,
+          "writes": [
+            [
+              [
+                1,
+                4
+              ],
+              1
+            ]
+          ]
+        },
+        {
+          "key": [
+            1,
+            9
+          ],
+          "relation": [
+            1,
+            53,
+            "CWR_LOAD"
+          ],
+          "v": 1,
+          "word_read": false,
+          "writes": [
+            [
+              [
+                1,
+                4
+              ],
+              1
+            ]
+          ]
+        },
+        {
+          "key": [
+            1,
+            9
+          ],
+          "relation": [
+            1,
+            70,
+            "CWR_READ"
+          ],
+          "v": 1,
+          "word_read": false,
+          "writes": [
+            [
+              [
+                1,
+                4
+              ],
+              1
+            ]
+          ]
+        },
+        {
+          "key": [
+            1,
+            9
+          ],
+          "relation": [
+            1,
+            78,
+            "CWR_LOAD"
+          ],
+          "v": 1,
+          "word_read": false,
+          "writes": [
+            [
+              [
+                1,
+                4
+              ],
+              1
+            ]
+          ]
+        }
+      ],
+      "sliding_changed": [
+        [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            2,
+            2
+          ],
+          [
+            1,
+            1,
+            2,
+            2
+          ]
+        ]
+      ],
+      "sliding_new": [],
+      "step": 37017,
+      "writers": [
+        {
+          "id": [
+            1,
+            22,
+            "CWR_WRITE"
+          ],
+          "reads": [
+            [
+              [
+                1,
+                2
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                4
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                9
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                22
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                23
+              ],
+              2
+            ],
+            [
+              [
+                1,
+                24
+              ],
+              2
+            ],
+            [
+              [
+                1,
+                25
+              ],
+              2
+            ]
+          ],
+          "writes": [
+            [
+              [
+                1,
+                9
+              ],
+              0
+            ]
+          ]
+        },
+        {
+          "id": [
+            1,
+            39,
+            "CWR_WRITE"
+          ],
+          "reads": [
+            [
+              [
+                1,
+                2
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                4
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                9
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                39
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                40
+              ],
+              2
+            ],
+            [
+              [
+                1,
+                41
+              ],
+              1
+            ],
+            [
+              [
+                1,
+                42
+              ],
+              1
+            ]
+          ],
+          "writes": [
+            [
+              [
+                1,
+                9
+              ],
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "SWC",
+      "branch": "C",
+      "control_only_vs_full_material_diff": [
+        [
+          1,
+          9,
+          1,
+          0
+        ]
+      ],
+      "fixture": 37016,
+      "material_changes": [
+        [
+          1,
+          9,
+          1,
+          0
+        ]
+      ],
+      "next_accepted_nonself_reads": [],
+      "sliding_changed": [
+        [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            2,
+            2
+          ],
+          [
+            0,
+            1,
+            2,
+            2
+          ]
+        ]
+      ],
+      "sliding_new": [],
+      "step": 37018,
+      "writers": [
+        {
+          "id": [
+            1,
+            22,
+            "CWR_WRITE"
+          ],
+          "reads": [
+            [
+              [
+                1,
+                2
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                4
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                9
+              ],
+              1
+            ],
+            [
+              [
+                1,
+                22
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                23
+              ],
+              2
+            ],
+            [
+              [
+                1,
+                24
+              ],
+              2
+            ],
+            [
+              [
+                1,
+                25
+              ],
+              2
+            ]
+          ],
+          "writes": [
+            [
+              [
+                1,
+                9
+              ],
+              0
+            ]
+          ]
+        },
+        {
+          "id": [
+            1,
+            39,
+            "CWR_WRITE"
+          ],
+          "reads": [
+            [
+              [
+                1,
+                2
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                4
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                9
+              ],
+              1
+            ],
+            [
+              [
+                1,
+                39
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                40
+              ],
+              2
+            ],
+            [
+              [
+                1,
+                41
+              ],
+              1
+            ],
+            [
+              [
+                1,
+                42
+              ],
+              1
+            ]
+          ],
+          "writes": [
+            [
+              [
+                1,
+                9
+              ],
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "SWC",
+      "branch": "C",
+      "control_only_vs_full_material_diff": [
+        [
+          1,
+          9,
+          0,
+          1
+        ]
+      ],
+      "fixture": 37016,
+      "material_changes": [
+        [
+          1,
+          9,
+          0,
+          1
+        ]
+      ],
+      "next_accepted_nonself_reads": [
+        {
+          "key": [
+            1,
+            9
+          ],
+          "relation": [
+            1,
+            46,
+            "CWR_LOAD"
+          ],
+          "v": 1,
+          "word_read": false,
+          "writes": [
+            [
+              [
+                1,
+                4
+              ],
+              1
+            ]
+          ]
+        },
+        {
+          "key": [
+            1,
+            9
+          ],
+          "relation": [
+            1,
+            53,
+            "CWR_LOAD"
+          ],
+          "v": 1,
+          "word_read": false,
+          "writes": [
+            [
+              [
+                1,
+                4
+              ],
+              1
+            ]
+          ]
+        },
+        {
+          "key": [
+            1,
+            9
+          ],
+          "relation": [
+            1,
+            70,
+            "CWR_READ"
+          ],
+          "v": 1,
+          "word_read": false,
+          "writes": [
+            [
+              [
+                1,
+                4
+              ],
+              1
+            ]
+          ]
+        },
+        {
+          "key": [
+            1,
+            9
+          ],
+          "relation": [
+            1,
+            78,
+            "CWR_LOAD"
+          ],
+          "v": 1,
+          "word_read": false,
+          "writes": [
+            [
+              [
+                1,
+                4
+              ],
+              1
+            ]
+          ]
+        }
+      ],
+      "sliding_changed": [
+        [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            2,
+            2
+          ],
+          [
+            1,
+            1,
+            2,
+            2
+          ]
+        ]
+      ],
+      "sliding_new": [],
+      "step": 37019,
+      "writers": [
+        {
+          "id": [
+            1,
+            22,
+            "CWR_WRITE"
+          ],
+          "reads": [
+            [
+              [
+                1,
+                2
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                4
+              ],
+              1
+            ],
+            [
+              [
+                1,
+                9
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                22
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                23
+              ],
+              2
+            ],
+            [
+              [
+                1,
+                24
+              ],
+              2
+            ],
+            [
+              [
+                1,
+                25
+              ],
+              2
+            ]
+          ],
+          "writes": [
+            [
+              [
+                1,
+                9
+              ],
+              1
+            ]
+          ]
+        },
+        {
+          "id": [
+            1,
+            39,
+            "CWR_WRITE"
+          ],
+          "reads": [
+            [
+              [
+                1,
+                2
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                4
+              ],
+              1
+            ],
+            [
+              [
+                1,
+                9
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                39
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                40
+              ],
+              2
+            ],
+            [
+              [
+                1,
+                41
+              ],
+              1
+            ],
+            [
+              [
+                1,
+                42
+              ],
+              1
+            ]
+          ],
+          "writes": [
+            [
+              [
+                1,
+                9
+              ],
+              1
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "native_calls": []
+}

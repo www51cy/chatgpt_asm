@@ -1206,6 +1206,10 @@
     "c_r12_prototype_contract": "39f03508126a582a235fed8e5bdc77c5427709dd4e0a4b3d2117056093162440",
     "c_r12_prototype_result": "fb897065a799006a057814dcd1c2f512abaa09d2741314fcc3edbb8b8c4ed018",
     "c_r12_prototype_script": "33db28dca3ebf69453982ad2a522352380019ad92d093f6512fde6423cccdf8e",
+    "c_r17_math": "6401f9e6ecca387c477f35d82aa000d007aafc18389134cb7ac23497bd63bbc3",
+    "c_r17_report": "6ef709b6389f7431e62103f20532402139a4a81ca249a0a7b0211188044e7159",
+    "c_r17_result": "13414dc2d4db0d56157e5abd2ae77780e34fde36f7f3056a606b10a332383fb6",
+    "c_r17_script": "fd0ba393881d78278eab1515cec771be68091433def9a401559e08ad7428427a",
     "conflict_recomposition_result": "d138adb5d834c475d61a766d19e6b6d560fc4ea589fb250a0c40508087dde025",
     "conflict_recomposition_script": "4779842c518ae0a465996eaa961022c7badeff30bdc90397a16dcac52a709b21",
     "d_conflict_audit_report": "8a151870555ef43a733136a96062fe86f3fef3e87453049095fcbd118dfaf512",
@@ -1987,6 +1991,34 @@
       "source auth/full D04 not closed; no natural run/Stage9"
     ],
     "verdict": "LIMITED_ACCEPTANCE_R16_FIXED_SUCCESSOR_READS_AND_LOCAL_RULE_CHAIN_ONLY"
+  },
+  "r17_submission_review": {
+    "H_only_rescue": {
+      "child_accepted": "0/23",
+      "legal": "23/23",
+      "target_restored": "4/23 coincidence baseline0"
+    },
+    "XH_rescue": {
+      "child_accepted": "23/23",
+      "legal": "23/23",
+      "target_restored": "23/23"
+    },
+    "X_only_rescue": {
+      "child_accepted": "23/23",
+      "legal": "23/23",
+      "target_restored": "23/23"
+    },
+    "b_c_commit": "6dbc2bbeabb05bf477e017ecff7bea9a793fce2f",
+    "baseline_parent_child_accepted": "23/23 and 23/23",
+    "complementary_targets": "23/23 parent target != child target",
+    "dynamic_alias": "0/23 other same-target tokens in parent prestate; ALL per-position mapping injective81",
+    "edges": 23,
+    "existing_horizon_successors": "23/23 child has successor parent link; 31 total links (15x1,8x2)",
+    "finding": "material-state rescue restores child rule formation/acceptance/output23/23 while H-only never restores; evidence for material-mediated rule-to-rule causal reformation/complementary targets, but all operations remain fixed old+1mod3 and word-coded addressing; no independent new operation/cross-generation reproduction beyond fixed window.",
+    "limitation": "D R17 audit not yet received; A review preliminary, not D audit; fixed4-step horizon only.",
+    "parent_removal_child_accepted": "0/23",
+    "parent_removal_rowdiff_fields": "1 material field in23/23; histdiff0 in18/23,1 in5/23",
+    "review_status": "A_PRELIMINARY_REVIEW_PENDING_INDEPENDENT_D_AUDIT"
   },
   "r8_entry_audit": {
     "budget_rejection_semantics": {
@@ -4035,6 +4067,40 @@
       "id": "R17_RWEL_ALL_CAUSAL_ORGANIZATION_MATCHED_RESCUE_AND_REPRODUCTION",
       "scope": "Zero-native fixed legal fixtures only; no natural run/READY_TO_RUN; source auth/full D04 after candidate selection; independent D audit and A adjudication required.",
       "statement": "Retain RWEL_ALL as limited structural research asset and test one focused proposition: whether multiple internally formed rules can jointly form an independent processing organization that preserves/recombines effective function and can be formed again. Use the 15 ALL effective propagation child relations (19 target-propagating parent edges) as fixed input. Perform matched same-law material/history rescue and deletion interventions, distinguish rule address aliases from actual functional equivalence under activation/composition, validate complementary processing and function retention, and test re-formation after perturbation. If no independent reusable processing/reproduction beyond fixed old+1 mod3 addressing and self-rewrite cycles is found, close RWEL next-generation route while retaining assets and negatives. No default version/window/flip/fill/control-token expansion."
+    },
+    {
+      "cases": {
+        "authorization": {
+          "natural_run_authorized": false,
+          "ready_to_run": false,
+          "stage10_passed": false,
+          "stage9_passed": false
+        },
+        "preserve": [
+          "strict World/HistoryWorld legal state",
+          "legal ternary material table",
+          "60-cell historical local production regression",
+          "all archived SWC/MCL1/RWEL assets and negative evidence"
+        ],
+        "prohibited": [
+          "default RWEL/SWC/MCL1 tuning, window/flip/fill/control-token expansion",
+          "fixed 92-grid/slots as universal next-machine requirement",
+          "researcher preselection of future targets or fixture-specific mapping",
+          "natural run/READY",
+          "D04/source claim before selection"
+        ],
+        "required_new_behavior": [
+          "two or more distinguishable rule-mediated transformations with composite output depending on both rules",
+          "composite function not equal to any single rule and not a preinstalled fixture/known-target lookup",
+          "functional retention/recombination/re-formation under matched material/history perturbation",
+          "dynamic substitution/alias equivalence controls and explicit failure conditions",
+          "record negative if only fixed increment/address/self-rewrite persists"
+        ],
+        "rwel_closed": "No promotion/natural route; retain 501/149 rescue/organization evidence and negative boundaries."
+      },
+      "id": "R18_POST_RWEL_MINIMAL_COMPOSITION_STRUCTURE_PIVOT",
+      "scope": "Zero-native fixed legal fixtures and candidate structure design/prototype only; no natural run/READY_TO_RUN; source auth/full D04 after candidate selection; independent D audit and A adjudication required.",
+      "statement": "Close RWEL next-generation route per R17 retirement condition and preserve it as finite research asset. Pivot to a different minimal-unit composition structure that must demonstrate independent operation/function composition beyond fixed old+1 mod3 address/self-rewrite: at least two distinguishable rule-based transformations whose combined function depends on both rule identities/versions and is not reducible to a single rule or preinstalled fixture target lookup, with retention/recombination and re-formation under perturbation, dynamic alias/equivalence falsification, strict legal state/material table/60-cell regression preservation, and all negatives reported. Do not default extend SWC/MCL1/RWEL tuning or natural run."
     }
   ],
   "role": "A construction/validation input manifest for B/C minimal unit composition law proposals; zero native; no new natural run authorization",
@@ -4268,6 +4334,29 @@
         "strict legal state/material table/60 regression/no side tables; record all negative arms"
       ],
       "retirement_condition": "if only fixed old+1mod3 address/increment and cyclic self-rewrite remain without independent reusable processing or reproduction, retire RWEL from next-gen route, retain evidence/negatives"
+    },
+    "next_stage_r18_post_rwel_pivot": {
+      "allowed": "B/C zero-native structural pivot designing/testing a different minimal-unit composition structure with independent composite operation/function, retention/reformation and controls; preserve verified assets",
+      "preserve": [
+        "strict World/HistoryWorld legal state",
+        "legal ternary material table",
+        "60-cell historical local production regression",
+        "all archived SWC/MCL1/RWEL assets and negative evidence"
+      ],
+      "prohibited": [
+        "default RWEL/SWC/MCL1 tuning, window/flip/fill/control-token expansion",
+        "fixed 92-grid/slots as universal next-machine requirement",
+        "researcher preselection of future targets or fixture-specific mapping",
+        "natural run/READY",
+        "D04/source claim before selection"
+      ],
+      "required": [
+        "two or more distinguishable rule-mediated transformations with composite output depending on both rules",
+        "composite function not equal to any single rule and not a preinstalled fixture/known-target lookup",
+        "functional retention/recombination/re-formation under matched material/history perturbation",
+        "dynamic substitution/alias equivalence controls and explicit failure conditions",
+        "record negative if only fixed increment/address/self-rewrite persists"
+      ]
     },
     "next_stage_r9_functional_causal_interface_cost": {
       "allowed": "B/C zero-native fixed paired functional-causal target tracing, full state interface repair/tests, complete optimized cost work accounting/bound; no new natural run",

@@ -1409,3 +1409,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-30 A · R16审计裁决、旧功能2×2纠正与R17匹配救援/组织复用
 
 [A裁决](../../decisions/A_UH2_ORIGIN200_R16_AUDIT_ADJUDICATION.md) · [D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/D_UH2_R16_FUNCTIONAL_INHERITANCE_AUDIT.md) · [R1–R17](../../science/Q-GAP13-5_UH2_CONTINUOUS/UH2_ORIGIN200_MINIMAL_COMPOSITION_REQUIREMENTS_V1.json)。远端main=277deba3，受审43eebe2d；接受R16计算/33事件/66记录/264配对/ALL23/23父子边传播(23/23子缺失/不接受/后继材料变，19/23子目标变覆盖15/15局部因果子，4补偿)；23条边为局部因果连接，非独立机制。纠正：旧功能2×2状态×法则，同冻结法则FF vs CF旧基础关系接受/写/首填目标后继0/33改变(行/H33/33差)→无证据旧功能受损；law-only FF vs FC首填5/5差，混合FF vs CC9/6差为风险非证损。同拍读取写前不能消费新值；下一拍不同值读ALL185/226(81.9%)/OWN253/253(100%)，旧基础0，ALL41键未读；OWN高读取非更强加工。别名静态算术非动态等价；R16只导出80/266链接；来源/D04未闭合。A保留RWEL_ALL有限资产，新增R17：15 ALL子关系/19传播边，匹配同法则材料X/历史H/输出救援；动态别名vs功能等价；互补加工/保持/扰动后再形成；若仅old+1mod3固定寻址/自改写循环则结束RWEL下一代路线保留证据；无READY_TO_RUN/新自然运行，Stage9/10未过，旧68488预算不重用。
+
+
+## 2026-12-30 A · R17收口裁决与R18不同最小组合结构转向
+
+[A裁决](../../decisions/A_UH2_ORIGIN200_R17_CLOSURE_AND_R18_PIVOT.md) · [R17报告](../../science/Q-GAP13-5_UH2_CONTINUOUS/C_UH2_R17_MATCHED_RESCUE_REPORT.md) · [R1–R18](../../science/Q-GAP13-5_UH2_CONTINUOUS/UH2_ORIGIN200_MINIMAL_COMPOSITION_REQUIREMENTS_V1.json)。远端main=6dbc2bbe；A样核(待D审)：23 ALL父子边基线23/23、父移除子0/23、行差1材料字段23/23、H差5/23；X-only救援子23/23目标23/23 vs H-only子0/23目标4/23巧合；父目标≠子目标23/23、同目标别名0/23、既有4拍31子→后继连接。有限材料介导规则再形成但全为固定old+1mod3/词码寻址，无独立新运算/跨代再生产。A结束RWEL下一代默认路线，保留资产/反证不晋升自然/Stage9；新增R18：不同最小结构，要求≥2可区分规则变换组合功能依赖双规则且非单规则/预装查表，匹配扰动下保持/重组/再形成，动态替换/别名/阴性/严格World/HistoryWorld与材料表/60回归；来源认证与完整D04后选闭合；无READY_TO_RUN/新自然运行，Stage9/10未过，旧68488预算不重用。

@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-30 A · R17管理收口：23/23 X-only材料救援恢复子规则 vs H-only 0/23、互补目标23/23、无自然别名、既有窗口31后继；仍仅固定old+1mod3/词码寻址无独立新功能/再生产，结束RWEL下一代默认路线，新增R18不同最小组合结构转向。** [A裁决](decisions/A_UH2_ORIGIN200_R17_CLOSURE_AND_R18_PIVOT.md) · [B/C报告](science/Q-GAP13-5_UH2_CONTINUOUS/C_UH2_R17_MATCHED_RESCUE_REPORT.md) · [更新R1–R18](science/Q-GAP13-5_UH2_CONTINUOUS/UH2_ORIGIN200_MINIMAL_COMPOSITION_REQUIREMENTS_V1.json)。A样核6dbc2bbe(待独立D审计)：23条ALL父子边父移除子0/23、行差异均1材料字段、H差5/23；X-only救援合法23/23、子accepted23/23、目标恢复23/23；H-only合法23/23、子0/23、目标仅4/23巧合；XH23/23；父目标≠子目标23/23；父prestate同目标其他token0/23；子规则在既有4拍作为父出现23/23(31连接)。材料介导因果再形成有限阳性但全为固定old+1mod3+词码寻址，无独立新运算/跨代再生产；A按停止条件结束RWEL下一代默认路线，保留全部资产/反证不晋升自然/Stage9；新增R18：不同最小结构需≥2可区分规则变换、组合功能依赖双规则且非单规则/预装查表，匹配扰动下保持/重组/再形成，动态替换/别名/阴性/严格域/材料表/60回归；来源认证/D04后选闭合；无READY_TO_RUN/新自然运行，Stage9/10未过，旧预算不重用。
+
+
 **2026-12-30 A · 接受D R16限定审计：ALL 23/23父子边传播因果、旧功能2×2纠正(冻结法则下旧基础写/首填0/33改变，非已证受损)、读取≠新值消费；新增R17匹配材料/历史救援与ALL因果组织复用/再生产，失败则结束RWEL路线。** [A裁决](decisions/A_UH2_ORIGIN200_R16_AUDIT_ADJUDICATION.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/D_UH2_R16_FUNCTIONAL_INHERITANCE_AUDIT.md) · [更新R1–R17](science/Q-GAP13-5_UH2_CONTINUOUS/UH2_ORIGIN200_MINIMAL_COMPOSITION_REQUIREMENTS_V1.json)。远端同步277deba3，受审43eebe2d；D LIMITED_ACCEPTANCE_R16_FIXED_SUCCESSOR_READS_AND_LOCAL_RULE_CHAIN_ONLY。核验33原始事件/66记录/264独立后继/ALL23父边：移除父23/23子不形成/不接受/后继材料变，19/23子目标变覆盖15/15 ALL局部因果子关系(4补偿)，局部因果非独立机制。纠正旧功能：2×2状态×法则(FF/CF/FC/CC)显示同冻结法则下FF vs CF行/H33/33差但旧基础关系接受/写输出/首填目标后继0/33改变，law-only FF vs FC行33/33差、首填目标5/5差；混合FF vs CC首填目标9/6差是风险非证损，不能归因状态或宣称旧功能损坏。读取纠正：同拍读取在写提交前不能消费新值；下一拍不同值读取ALL185/226(81.9%)、OWN253/253(100%)，旧基础读0，ALL41键未被下一拍accepted token读；OWN读取率高/自改写多非更强加工。别名静态算术非动态等价；R16仅导出80/266链接；来源/D04未闭合。保留RWEL_ALL有限资产，新增R17：用15 ALL子关系/19传播边，匹配同法则材料X/历史H/输出救援；动态别名vs功能等价；互补加工/功能保持/扰动后再形成；若仅固定old+1mod3寻址/自改写无独立复用再生产则结束RWEL下一代路线；无READY_TO_RUN/新自然运行，Stage9/10未过，旧预算不重用。
 
 

@@ -1334,3 +1334,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-30 A · UH2 origin200 v20 事后审计裁决与 1..40001 逐格因果分析
 
 [A裁决](../../decisions/A_UH2_ORIGIN200_V20_POSTRUN_AUDIT_ADJUDICATION_AND_40001_CELL_CAUSALITY.md) · [D事后审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/D_UH2_ORIGIN200_V20_POSTRUN_AUDIT.md) · [A逐格结果](../../science/Q-GAP13-5_UH2_CONTINUOUS/a_uh2_origin200_v20_40001_cell_causality_result.json) · [A分析程序](../../science/Q-GAP13-5_UH2_CONTINUOUS/analyze_uh2_origin200_v20_40001_cell_causality.py)。远端同步a41d0a11。独立D有限接受工程回读（非全量独立复算）并确认自然反证：子体60/92，第40001拍双AGE释放，后28487拍空机；持续出生谱系未形成，9b/10未过。A零原生扫描原始1..40001全部事件：40001 COMMIT；1571活跃；活体推导仅533拍（其余39467创始体HALT，497 gate复活）；8406 offered/3781 accepted；SEAL编码1300槽/477拍但全部因32孔seal-guard、offered=0；60格首填32..37439，721 accepted子体WRITE→163有效变化；P0访问66值=60已填+6孔；32孔=26从未P0到达+6孔(7,12,18,49,83,85)到达时仅15条奇参数自写、偶参数子写0；零子体写冲突/信用拒绝。长程工程执行通道结项；下一任务为零原生最小单元组合律候选与固定夹具约束（目标-词耦合、持久程序/活体窗口、SEAL-满覆盖同拍、保留60格生产），经D审/A裁后才谈新自然运行；不重跑同实验、不先加格/TTL/保护，无新运行授权。
+
+
+## 2026-12-30 A · UH2 1..40001 因果账本接受 D 纠偏与共同生产/组织连续性任务
+
+[A纠偏裁决](../../decisions/A_UH2_ORIGIN200_40001_CAUSALITY_CORRECTIONS_AND_NEXT_ORGANIZATION.md) · [D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/D_UH2_ORIGIN200_V20_40001_CAUSALITY_AUDIT.md) · [A v2结果](../../science/Q-GAP13-5_UH2_CONTINUOUS/a_uh2_origin200_v20_40001_cell_causality_v2_result.json) · [A v2程序](../../science/Q-GAP13-5_UH2_CONTINUOUS/analyze_uh2_origin200_v20_40001_cell_causality_v2.py)。远端同步09c15c4c；D裁决LIMITED_ACCEPTANCE_WITH_CAUSAL_AND_ACCOUNTING_CORRECTIONS；接受共同写者273参与/163变化（分布92/44/17/8/2；26多写者首填；同值448非558）、58/60多供者（36多供步骤）、23孔事件7个含上游P0/R0竞争拒绝（3指针）；v2严格补齐CLOSE链/所有文件SHA/事件raw SHA/前后链/缺文件拒绝，S2推导533、gate复活497逐条核验preS3。下一任务：共同生产组织与组织连续性（竞争→词形成→HALT/GATE→真实GET/WRITE→后继），92格仅回归对象；保持60格生产回归、无新运行授权、9b/10未过。

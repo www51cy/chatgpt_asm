@@ -1,14 +1,1166 @@
 {
+  "conflict_recomposition_inputs": {
+    "accepted_relations": 2152,
+    "boundaries": [
+      "fixed pre_rel recomposition only",
+      "no future native/state trajectory simulated",
+      "no future functional necessity claimed"
+    ],
+    "conflict_events": 191,
+    "conflict_field_combos": {
+      "0:2": 73,
+      "0:2,0:4": 49,
+      "0:4": 69
+    },
+    "conflict_rule": "all writers on a multi-value field are rejected; choosing a surviving value requires removing all writers of other values; conflict arbitration must be explicit in a candidate law",
+    "control7_steps": [
+      {
+        "choices_total": 2,
+        "conflict_fields": [
+          [
+            0,
+            4
+          ]
+        ],
+        "is_upstream_control_hole_event": true,
+        "minimal_choices": 2,
+        "minimal_outcomes": [
+          {
+            "accepted_added": 2,
+            "accepted_count": 9,
+            "accepted_removed": 0,
+            "cell_material_changes": [],
+            "child_material_changed": false,
+            "chosen_values": {
+              "0:4": 1
+            },
+            "control_changes": [
+              {
+                "field": [
+                  0,
+                  4
+                ],
+                "new": 1,
+                "old": 0
+              }
+            ],
+            "legal": true,
+            "new_p0": 8,
+            "new_r0": 1,
+            "pre_p0": 8,
+            "pre_r0": 0,
+            "removed_compare_cost": 18,
+            "removed_count": 2,
+            "removed_relations": [
+              {
+                "actor": 0,
+                "address": 72,
+                "kind": "LOAD",
+                "word": [
+                  2,
+                  0,
+                  1,
+                  0
+                ],
+                "writes": [
+                  [
+                    [
+                      0,
+                      4
+                    ],
+                    0
+                  ]
+                ]
+              },
+              {
+                "actor": 0,
+                "address": 84,
+                "kind": "LOAD",
+                "word": [
+                  2,
+                  0,
+                  1,
+                  0
+                ],
+                "writes": [
+                  [
+                    [
+                      0,
+                      4
+                    ],
+                    0
+                  ]
+                ]
+              }
+            ],
+            "state_changed": true
+          },
+          {
+            "accepted_added": 2,
+            "accepted_count": 9,
+            "accepted_removed": 0,
+            "cell_material_changes": [],
+            "child_material_changed": false,
+            "chosen_values": {
+              "0:4": 0
+            },
+            "control_changes": [],
+            "legal": true,
+            "new_p0": 8,
+            "new_r0": 0,
+            "pre_p0": 8,
+            "pre_r0": 0,
+            "removed_compare_cost": 19,
+            "removed_count": 2,
+            "removed_relations": [
+              {
+                "actor": 0,
+                "address": 52,
+                "kind": "LOAD",
+                "word": [
+                  2,
+                  0,
+                  0,
+                  1
+                ],
+                "writes": [
+                  [
+                    [
+                      0,
+                      4
+                    ],
+                    1
+                  ]
+                ]
+              },
+              {
+                "actor": 0,
+                "address": 88,
+                "kind": "READ",
+                "word": [
+                  0,
+                  1,
+                  2,
+                  2
+                ],
+                "writes": [
+                  [
+                    [
+                      0,
+                      4
+                    ],
+                    1
+                  ]
+                ]
+              }
+            ],
+            "state_changed": false
+          }
+        ],
+        "minimal_removed": 2,
+        "step": 3568,
+        "value_group_sizes": {
+          "0:4": {
+            "0": 2,
+            "1": 2
+          }
+        }
+      },
+      {
+        "choices_total": 6,
+        "conflict_fields": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "is_upstream_control_hole_event": true,
+        "minimal_choices": 2,
+        "minimal_outcomes": [
+          {
+            "accepted_added": 4,
+            "accepted_count": 9,
+            "accepted_removed": 0,
+            "cell_material_changes": [],
+            "child_material_changed": false,
+            "chosen_values": {
+              "0:2": 50,
+              "0:4": 0
+            },
+            "control_changes": [
+              {
+                "field": [
+                  0,
+                  2
+                ],
+                "new": 50,
+                "old": 49
+              }
+            ],
+            "legal": true,
+            "new_p0": 50,
+            "new_r0": 0,
+            "pre_p0": 49,
+            "pre_r0": 0,
+            "removed_compare_cost": 35,
+            "removed_count": 4,
+            "removed_relations": [
+              {
+                "actor": 0,
+                "address": 12,
+                "kind": "LOAD",
+                "word": [
+                  2,
+                  0,
+                  1,
+                  0
+                ],
+                "writes": [
+                  [
+                    [
+                      0,
+                      4
+                    ],
+                    1
+                  ]
+                ]
+              },
+              {
+                "actor": 0,
+                "address": 24,
+                "kind": "LOAD",
+                "word": [
+                  2,
+                  0,
+                  2,
+                  1
+                ],
+                "writes": [
+                  [
+                    [
+                      0,
+                      4
+                    ],
+                    2
+                  ]
+                ]
+              },
+              {
+                "actor": 0,
+                "address": 36,
+                "kind": "ZERO0",
+                "word": [
+                  1,
+                  0,
+                  1,
+                  2
+                ],
+                "writes": [
+                  [
+                    [
+                      0,
+                      2
+                    ],
+                    0
+                  ]
+                ]
+              },
+              {
+                "actor": 0,
+                "address": 52,
+                "kind": "LOAD",
+                "word": [
+                  2,
+                  0,
+                  2,
+                  0
+                ],
+                "writes": [
+                  [
+                    [
+                      0,
+                      4
+                    ],
+                    1
+                  ]
+                ]
+              }
+            ],
+            "state_changed": true
+          },
+          {
+            "accepted_added": 4,
+            "accepted_count": 9,
+            "accepted_removed": 0,
+            "cell_material_changes": [],
+            "child_material_changed": false,
+            "chosen_values": {
+              "0:2": 50,
+              "0:4": 1
+            },
+            "control_changes": [
+              {
+                "field": [
+                  0,
+                  2
+                ],
+                "new": 50,
+                "old": 49
+              },
+              {
+                "field": [
+                  0,
+                  4
+                ],
+                "new": 1,
+                "old": 0
+              }
+            ],
+            "legal": true,
+            "new_p0": 50,
+            "new_r0": 1,
+            "pre_p0": 49,
+            "pre_r0": 0,
+            "removed_compare_cost": 37,
+            "removed_count": 4,
+            "removed_relations": [
+              {
+                "actor": 0,
+                "address": 8,
+                "kind": "READ",
+                "word": [
+                  0,
+                  1,
+                  2,
+                  1
+                ],
+                "writes": [
+                  [
+                    [
+                      0,
+                      4
+                    ],
+                    0
+                  ]
+                ]
+              },
+              {
+                "actor": 0,
+                "address": 24,
+                "kind": "LOAD",
+                "word": [
+                  2,
+                  0,
+                  2,
+                  1
+                ],
+                "writes": [
+                  [
+                    [
+                      0,
+                      4
+                    ],
+                    2
+                  ]
+                ]
+              },
+              {
+                "actor": 0,
+                "address": 36,
+                "kind": "ZERO0",
+                "word": [
+                  1,
+                  0,
+                  1,
+                  2
+                ],
+                "writes": [
+                  [
+                    [
+                      0,
+                      2
+                    ],
+                    0
+                  ]
+                ]
+              },
+              {
+                "actor": 0,
+                "address": 56,
+                "kind": "READ",
+                "word": [
+                  0,
+                  1,
+                  2,
+                  0
+                ],
+                "writes": [
+                  [
+                    [
+                      0,
+                      4
+                    ],
+                    0
+                  ]
+                ]
+              }
+            ],
+            "state_changed": true
+          }
+        ],
+        "minimal_removed": 4,
+        "step": 12590,
+        "value_group_sizes": {
+          "0:2": {
+            "0": 1,
+            "50": 2
+          },
+          "0:4": {
+            "0": 2,
+            "1": 2,
+            "2": 1
+          }
+        }
+      },
+      {
+        "choices_total": 6,
+        "conflict_fields": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "is_upstream_control_hole_event": true,
+        "minimal_choices": 3,
+        "minimal_outcomes": [
+          {
+            "accepted_added": 4,
+            "accepted_count": 7,
+            "accepted_removed": 0,
+            "cell_material_changes": [],
+            "child_material_changed": false,
+            "chosen_values": {
+              "0:2": 26,
+              "0:4": 0
+            },
+            "control_changes": [
+              {
+                "field": [
+                  0,
+                  2
+                ],
+                "new": 26,
+                "old": 49
+              }
+            ],
+            "legal": true,
+            "new_p0": 26,
+            "new_r0": 0,
+            "pre_p0": 49,
+            "pre_r0": 0,
+            "removed_compare_cost": 35,
+            "removed_count": 4,
+            "removed_relations": [
+              {
+                "actor": 0,
+                "address": 52,
+                "kind": "LOAD",
+                "word": [
+                  2,
+                  0,
+                  2,
+                  0
+                ],
+                "writes": [
+                  [
+                    [
+                      0,
+                      4
+                    ],
+                    1
+                  ]
+                ]
+              },
+              {
+                "actor": 0,
+                "address": 56,
+                "kind": "READ",
+                "word": [
+                  0,
+                  1,
+                  2,
+                  0
+                ],
+                "writes": [
+                  [
+                    [
+                      0,
+                      4
+                    ],
+                    2
+                  ]
+                ]
+              },
+              {
+                "actor": 0,
+                "address": 64,
+                "kind": "NEXT0",
+                "word": [
+                  1,
+                  0,
+                  2,
+                  0
+                ],
+                "writes": [
+                  [
+                    [
+                      0,
+                      2
+                    ],
+                    50
+                  ]
+                ]
+              },
+              {
+                "actor": 0,
+                "address": 72,
+                "kind": "NEXT0",
+                "word": [
+                  1,
+                  0,
+                  2,
+                  0
+                ],
+                "writes": [
+                  [
+                    [
+                      0,
+                      2
+                    ],
+                    50
+                  ]
+                ]
+              }
+            ],
+            "state_changed": true
+          },
+          {
+            "accepted_added": 4,
+            "accepted_count": 7,
+            "accepted_removed": 0,
+            "cell_material_changes": [],
+            "child_material_changed": false,
+            "chosen_values": {
+              "0:2": 26,
+              "0:4": 1
+            },
+            "control_changes": [
+              {
+                "field": [
+                  0,
+                  2
+                ],
+                "new": 26,
+                "old": 49
+              },
+              {
+                "field": [
+                  0,
+                  4
+                ],
+                "new": 1,
+                "old": 0
+              }
+            ],
+            "legal": true,
+            "new_p0": 26,
+            "new_r0": 1,
+            "pre_p0": 49,
+            "pre_r0": 0,
+            "removed_compare_cost": 35,
+            "removed_count": 4,
+            "removed_relations": [
+              {
+                "actor": 0,
+                "address": 28,
+                "kind": "LOAD",
+                "word": [
+                  2,
+                  0,
+                  1,
+                  1
+                ],
+                "writes": [
+                  [
+                    [
+                      0,
+                      4
+                    ],
+                    0
+                  ]
+                ]
+              },
+              {
+                "actor": 0,
+                "address": 56,
+                "kind": "READ",
+                "word": [
+                  0,
+                  1,
+                  2,
+                  0
+                ],
+                "writes": [
+                  [
+                    [
+                      0,
+                      4
+                    ],
+                    2
+                  ]
+                ]
+              },
+              {
+                "actor": 0,
+                "address": 64,
+                "kind": "NEXT0",
+                "word": [
+                  1,
+                  0,
+                  2,
+                  0
+                ],
+                "writes": [
+                  [
+                    [
+                      0,
+                      2
+                    ],
+                    50
+                  ]
+                ]
+              },
+              {
+                "actor": 0,
+                "address": 72,
+                "kind": "NEXT0",
+                "word": [
+                  1,
+                  0,
+                  2,
+                  0
+                ],
+                "writes": [
+                  [
+                    [
+                      0,
+                      2
+                    ],
+                    50
+                  ]
+                ]
+              }
+            ],
+            "state_changed": true
+          },
+          {
+            "accepted_added": 4,
+            "accepted_count": 7,
+            "accepted_removed": 0,
+            "cell_material_changes": [],
+            "child_material_changed": false,
+            "chosen_values": {
+              "0:2": 26,
+              "0:4": 2
+            },
+            "control_changes": [
+              {
+                "field": [
+                  0,
+                  2
+                ],
+                "new": 26,
+                "old": 49
+              },
+              {
+                "field": [
+                  0,
+                  4
+                ],
+                "new": 2,
+                "old": 0
+              }
+            ],
+            "legal": true,
+            "new_p0": 26,
+            "new_r0": 2,
+            "pre_p0": 49,
+            "pre_r0": 0,
+            "removed_compare_cost": 34,
+            "removed_count": 4,
+            "removed_relations": [
+              {
+                "actor": 0,
+                "address": 28,
+                "kind": "LOAD",
+                "word": [
+                  2,
+                  0,
+                  1,
+                  1
+                ],
+                "writes": [
+                  [
+                    [
+                      0,
+                      4
+                    ],
+                    0
+                  ]
+                ]
+              },
+              {
+                "actor": 0,
+                "address": 52,
+                "kind": "LOAD",
+                "word": [
+                  2,
+                  0,
+                  2,
+                  0
+                ],
+                "writes": [
+                  [
+                    [
+                      0,
+                      4
+                    ],
+                    1
+                  ]
+                ]
+              },
+              {
+                "actor": 0,
+                "address": 64,
+                "kind": "NEXT0",
+                "word": [
+                  1,
+                  0,
+                  2,
+                  0
+                ],
+                "writes": [
+                  [
+                    [
+                      0,
+                      2
+                    ],
+                    50
+                  ]
+                ]
+              },
+              {
+                "actor": 0,
+                "address": 72,
+                "kind": "NEXT0",
+                "word": [
+                  1,
+                  0,
+                  2,
+                  0
+                ],
+                "writes": [
+                  [
+                    [
+                      0,
+                      2
+                    ],
+                    50
+                  ]
+                ]
+              }
+            ],
+            "state_changed": true
+          }
+        ],
+        "minimal_removed": 4,
+        "step": 12643,
+        "value_group_sizes": {
+          "0:2": {
+            "26": 3,
+            "50": 2
+          },
+          "0:4": {
+            "0": 1,
+            "1": 1,
+            "2": 1
+          }
+        }
+      },
+      {
+        "choices_total": 4,
+        "conflict_fields": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "is_upstream_control_hole_event": true,
+        "minimal_choices": 1,
+        "minimal_outcomes": [
+          {
+            "accepted_added": 8,
+            "accepted_count": 10,
+            "accepted_removed": 0,
+            "cell_material_changes": [],
+            "child_material_changed": false,
+            "chosen_values": {
+              "0:2": 50,
+              "0:4": 0
+            },
+            "control_changes": [
+              {
+                "field": [
+                  0,
+                  2
+                ],
+                "new": 50,
+                "old": 49
+              }
+            ],
+            "legal": true,
+            "new_p0": 50,
+            "new_r0": 0,
+            "pre_p0": 49,
+            "pre_r0": 0,
+            "removed_compare_cost": 22,
+            "removed_count": 2,
+            "removed_relations": [
+              {
+                "actor": 0,
+                "address": 8,
+                "kind": "SET0",
+                "word": [
+                  1,
+                  0,
+                  2,
+                  1
+                ],
+                "writes": [
+                  [
+                    [
+                      0,
+                      2
+                    ],
+                    26
+                  ]
+                ]
+              },
+              {
+                "actor": 0,
+                "address": 52,
+                "kind": "LOAD",
+                "word": [
+                  2,
+                  0,
+                  2,
+                  0
+                ],
+                "writes": [
+                  [
+                    [
+                      0,
+                      4
+                    ],
+                    2
+                  ]
+                ]
+              }
+            ],
+            "state_changed": true
+          }
+        ],
+        "minimal_removed": 2,
+        "step": 12674,
+        "value_group_sizes": {
+          "0:2": {
+            "26": 1,
+            "50": 2
+          },
+          "0:4": {
+            "0": 6,
+            "2": 1
+          }
+        }
+      },
+      {
+        "choices_total": 2,
+        "conflict_fields": [
+          [
+            0,
+            4
+          ]
+        ],
+        "is_upstream_control_hole_event": true,
+        "minimal_choices": 1,
+        "minimal_outcomes": [
+          {
+            "accepted_added": 3,
+            "accepted_count": 8,
+            "accepted_removed": 0,
+            "cell_material_changes": [],
+            "child_material_changed": false,
+            "chosen_values": {
+              "0:4": 0
+            },
+            "control_changes": [],
+            "legal": true,
+            "new_p0": 50,
+            "new_r0": 0,
+            "pre_p0": 50,
+            "pre_r0": 0,
+            "removed_compare_cost": 9,
+            "removed_count": 1,
+            "removed_relations": [
+              {
+                "actor": 0,
+                "address": 52,
+                "kind": "LOAD",
+                "word": [
+                  2,
+                  0,
+                  2,
+                  0
+                ],
+                "writes": [
+                  [
+                    [
+                      0,
+                      4
+                    ],
+                    1
+                  ]
+                ]
+              }
+            ],
+            "state_changed": false
+          }
+        ],
+        "minimal_removed": 1,
+        "step": 12865,
+        "value_group_sizes": {
+          "0:4": {
+            "0": 3,
+            "1": 1
+          }
+        }
+      },
+      {
+        "choices_total": 2,
+        "conflict_fields": [
+          [
+            0,
+            4
+          ]
+        ],
+        "is_upstream_control_hole_event": true,
+        "minimal_choices": 1,
+        "minimal_outcomes": [
+          {
+            "accepted_added": 5,
+            "accepted_count": 12,
+            "accepted_removed": 0,
+            "cell_material_changes": [],
+            "child_material_changed": false,
+            "chosen_values": {
+              "0:4": 1
+            },
+            "control_changes": [
+              {
+                "field": [
+                  0,
+                  4
+                ],
+                "new": 1,
+                "old": 2
+              }
+            ],
+            "legal": true,
+            "new_p0": 43,
+            "new_r0": 1,
+            "pre_p0": 43,
+            "pre_r0": 2,
+            "removed_compare_cost": 9,
+            "removed_count": 1,
+            "removed_relations": [
+              {
+                "actor": 0,
+                "address": 12,
+                "kind": "LOAD",
+                "word": [
+                  2,
+                  0,
+                  1,
+                  2
+                ],
+                "writes": [
+                  [
+                    [
+                      0,
+                      4
+                    ],
+                    2
+                  ]
+                ]
+              }
+            ],
+            "state_changed": true
+          }
+        ],
+        "minimal_removed": 1,
+        "step": 21605,
+        "value_group_sizes": {
+          "0:4": {
+            "1": 5,
+            "2": 1
+          }
+        }
+      },
+      {
+        "choices_total": 2,
+        "conflict_fields": [
+          [
+            0,
+            4
+          ]
+        ],
+        "is_upstream_control_hole_event": true,
+        "minimal_choices": 1,
+        "minimal_outcomes": [
+          {
+            "accepted_added": 6,
+            "accepted_count": 10,
+            "accepted_removed": 0,
+            "cell_material_changes": [],
+            "child_material_changed": false,
+            "chosen_values": {
+              "0:4": 1
+            },
+            "control_changes": [
+              {
+                "field": [
+                  0,
+                  4
+                ],
+                "new": 1,
+                "old": 2
+              }
+            ],
+            "legal": true,
+            "new_p0": 19,
+            "new_r0": 1,
+            "pre_p0": 19,
+            "pre_r0": 2,
+            "removed_compare_cost": 17,
+            "removed_count": 2,
+            "removed_relations": [
+              {
+                "actor": 0,
+                "address": 0,
+                "kind": "LOAD",
+                "word": [
+                  2,
+                  0,
+                  0,
+                  1
+                ],
+                "writes": [
+                  [
+                    [
+                      0,
+                      4
+                    ],
+                    0
+                  ]
+                ]
+              },
+              {
+                "actor": 0,
+                "address": 8,
+                "kind": "LOAD",
+                "word": [
+                  2,
+                  0,
+                  0,
+                  1
+                ],
+                "writes": [
+                  [
+                    [
+                      0,
+                      4
+                    ],
+                    0
+                  ]
+                ]
+              }
+            ],
+            "state_changed": true
+          }
+        ],
+        "minimal_removed": 2,
+        "step": 27612,
+        "value_group_sizes": {
+          "0:4": {
+            "0": 2,
+            "1": 6
+          }
+        }
+      }
+    ],
+    "eligible_relations": 3171,
+    "events_checked": 270,
+    "minimal_child_material_changed": 0,
+    "minimal_resolution_outcomes": 296,
+    "offered_relations_reproduced": 3999,
+    "rejected_conflict_relations": 1019,
+    "result_file": "a_uh2_origin200_conflict_recomposition_result.json",
+    "schema": "UH2_ORIGIN200_CONFLICT_RECOMPOSITION_V1",
+    "single_removal": {
+      "accepted_removed_state_changed": 272,
+      "accepted_removed_state_unchanged": 1880,
+      "ineligible": 828,
+      "rejected_removed_conflict_relieved": 178,
+      "rejected_removed_conflict_still_blocked": 841
+    }
+  },
   "created": "2026-12-30",
   "input_hashes": {
+    "conflict_recomposition_result": "d138adb5d834c475d61a766d19e6b6d560fc4ea589fb250a0c40508087dde025",
+    "conflict_recomposition_script": "4779842c518ae0a465996eaa961022c7badeff30bdc90397a16dcac52a709b21",
     "d_v2_audit_report": "e9633c96d3e6d49ce6ff7263068109bc9800b0c1b2115e7a6dff731e776aa15b",
     "d_v2_sidecar_gz": "38dbe04b60ec9cdb883e66d21c95cb0048f50cc23edfbd3ca756b09010ad25c1",
+    "d_v3_audit_report": "6bbad08e789c737e1828f7b02315f4edffad6458bd511fbdbf61d072df0339bc",
+    "d_v3_sidecar_gz": "d81eb1db3a152a312bdcedceb8c2846ed5d87ce97cc12427de51a4641cc46728",
+    "d_v3_verify_script": "59fae791df818c783be6405932ca25e1234b3bf51e82dd28c6cb1e5e79cdfdeb",
     "production_tip": "430d3dad4ca6251c861843ed886789826e62d8ec",
     "root_sha256": "e941beb38a11d2e982d01ee6ea7f766b7c52b25b011717a77772fbbd7309c75e",
     "v2_ledger": "ceea29cecdeb0d6882d3762ffcdd9cc938dddf7d090460978ad13fe43915ff67",
     "v2_script": "efed1f3d27b966a5da76c462aef4df8a622447effd8694144cd1bbdfa9be12f6",
-    "v3_result": "4f0c9eada055332d78a4da5634e9224dbc4ee3a383992b9cd6f8425c9ed48aa0",
-    "v3_script": "2f9698e9055eb06dd6085a523ba95893981d26f7f524fa4e30c7c368705f550f"
+    "v3_result": "f5aa37dcdfa4fc4d0c5000e80e1ee0e08b9b50186bdc3cb301dc1e66a771a140",
+    "v3_script": "f1381b3f21d7e44e6c36445009c78fac4f6b6b53614a71ef95055da09a6a06bd"
   },
   "reference_fields": {
     "v3_fixed_set": "co_production_fixed_set",
@@ -36,7 +1188,8 @@
         }
       },
       "id": "R1_PRESERVE_PROVEN_60_CELL_PRODUCTION",
-      "statement": "Any candidate regression must preserve the real observed production outcome on fixed archived snapshots: 60/92 child cells filled (37 content,23 program), 163 effective child changes (60 firstfills +103 overwrites), 163 changes realized by 273 relation occurrences; do not substitute synthetic count-only success for actual GET/WRITE/field provenance."
+      "scope": "Exact counts are fixed-archive regression for the current frozen machine only; different candidate structures are judged by functional production/retention, not count copying.",
+      "statement": "On the same frozen archived machine, preserve the real observed production outcome: 60/92 child cells filled (37 content,23 program), 163 effective child changes (60 firstfills +103 overwrites), 163 changes realized by 273 relation occurrences; do not substitute synthetic count-only success for actual GET/WRITE/field provenance. For structurally different candidate machines, do not mechanically require identical 60/92/163/273 history counts: compare functional production correspondence, actual reads/writes and counterexamples while preserving the real productive capacity."
     },
     {
       "cases": {
@@ -52,6 +1205,7 @@
         "total_minimal_single_writer_choices": 273
       },
       "id": "R2_CO_PRODUCTION_FOUR_LEVEL_SEPARATION",
+      "scope": "Fixed accepted-set local coverage proven in v3; conflict re-resolution outcomes in conflict recomposition result; future functional necessity/irreplaceability still requires separate proofs or counterexamples. Non-unique writers/suppliers are not automatically functionally invalid or redundant.",
       "statement": "Distinguish (a) relation participation, (b) state/value change, (c) functional contribution, (d) future necessity/irreplaceability. Fixed accepted-set local coverage is proven here only for archived snapshots; re-evaluating conflicts and future counterfactual necessity require separate tests; same-value writes and non-unique suppliers are not automatically invalid."
     },
     {
@@ -83,7 +1237,8 @@
         "supply_relations_with_old_only": 162
       },
       "id": "R3_EFFECTIVE_SUPPLY_VERSION_PROVENANCE",
-      "statement": "The latest accepted R0 supply is not necessarily the effective value formation. Candidate must distinguish effective R0 version change from same-value supply and retain a traceable previous effective origin; all 21 latest-same-value firstfills trace to 20 payload-supply origins (11 distinct steps) plus one root origin step0."
+      "scope": "The 21/10+1/11 counts refer to the 21 latest-same-value firstfill subset; all 60 firstfills have 29 distinct effective origin steps. Effective origin is observational version provenance, not an automatic requirement to pre-install source labels/history tables in a different candidate physical law.",
+      "statement": "The latest accepted R0 supply is not necessarily the effective value formation. Candidate must distinguish effective R0 version change from same-value supply and retain a traceable previous effective origin; the 21 latest-same-value firstfills trace to 20 firstfill cases backed by 10 distinct non-zero payload-supply origin steps (182,2580,5595,13000,17162,23204,25790,26778,29324,32996), plus 1 firstfill tracing to the root initial R0=0 at step0; total distinct effective origin steps = 11 (1 root + 10 payload), while all 60 firstfills span 29 distinct effective origin steps."
     },
     {
       "cases": {
@@ -1276,7 +2431,7 @@
         "pointer_stayed_events": 3
       },
       "id": "R4_UPSTREAM_CONTROL_COMPETITION_CONTINUITY",
-      "statement": "Direct child WRITE non-rejection does not imply competition irrelevance. In 7 hole-visit events with upstream P0/R0 competition: 4 moved P0 via accepted pointer relations, 3 stayed at hole49; accepted supply groups were empty in all 7 (R0 unchanged); direct child even writes were 0. Candidate must model competition -> pointer/supply resolution -> executable word -> real GET/WRITE -> successor, not simply relax conflict rules."
+      "statement": "Direct child WRITE non-rejection does not imply competition irrelevance. In 7 hole-visit events with upstream P0/R0 competition: 4 moved P0 via accepted pointer relations, 3 stayed at hole49; accepted supply groups were empty in all 7 (R0 unchanged); direct child even writes were 0. Candidate analysis must separate same-step competition, later word formation/execution timing, and future successor conditions; 7-event correlation is not proof of future causal necessity and must not be handled by simply relaxing conflicts."
     },
     {
       "cases": {
@@ -1291,6 +2446,7 @@
         "seal_offered": 0
       },
       "id": "R5_SEAL_FULLNESS_LIFECYCLE_COUPLING",
+      "scope": "92-cell fullness, SEAL count, and shared-TTL numbers are current frozen-machine constraints/regression facts; they are not universal structural constants required of a different minimal composition machine. Candidate must provide its own coverage/lifecycle/SEAL mechanism and preserve real productive functional capacity.",
       "statement": "Current trajectory encodes SEAL 1300 slots in 477 live ticks but all are seal-guarded by 32 holes; no SEAL offered/accepted. Candidate must co-achieve full material coverage and executable SEAL word in a live tick before shared TTL expiry; cannot rely on extending TTL/increasing grid/pretargeted protection as substitute for composition mechanism."
     },
     {
@@ -1302,6 +2458,28 @@
       },
       "id": "R6_REGRESSION_SCOPE_AND_AUTHORIZATION",
       "statement": "92 cells is the current frozen-machine regression object, not a mandatory next-generation structural constant. Preserve proven 60-cell productive functionality and competition semantics; any candidate changing frozen physics or requesting new natural execution requires separate A/D/\u59d4\u65b9 authorization; no new natural run is authorized by this manifest."
+    },
+    {
+      "cases": {
+        "conflict_events": 191,
+        "conflict_field_combos": {
+          "0:2": 73,
+          "0:2,0:4": 49,
+          "0:4": 69
+        },
+        "minimal_child_changed": 0,
+        "minimal_resolution_outcomes": 296,
+        "single_removal": {
+          "accepted_removal_state_changed": 272,
+          "accepted_removal_state_unchanged_local_covered": 1880,
+          "ineligible_single_removal_no_effect": 828,
+          "rejected_removal_conflict_relieved": 178,
+          "rejected_removal_conflict_relieved_state_changed": 152,
+          "rejected_removal_conflict_still_blocked": 841
+        }
+      },
+      "id": "R7_CONFLICT_RE_RESOLUTION_AND_ARBITRATION",
+      "statement": "Frozen rule rejects all writers on a field with >1 distinct value. Single removals and minimal surviving-value choices on 191 conflict events show accepted set/control can change (P0 198 outcomes, R0 118 outcomes) while same-event child material changes stayed 0 in all 296 minimal outcomes. A candidate minimal composition law must explicitly define value-level conflict arbitration/control selection and then separately test downstream production/functional preservation; cannot rely on all-or-nothing rejection or claim same-step preservation implies future preservation."
     }
   ],
   "role": "A construction/validation input manifest for B/C minimal unit composition law proposals; zero native; no new natural run authorization",
@@ -1309,9 +2487,17 @@
   "validation_protocol": {
     "fixed_archived_pre_rel_snapshots": "use archived 209-event D cache / 38 supply steps / 163 change events; no new generating history",
     "input_files": [
+      "a_uh2_origin200_conflict_recomposition_result.json",
       "a_uh2_origin200_v20_40001_cell_causality_v2_result.json",
       "a_uh2_origin200_v20_40001_supply_organization_v3_result.json",
       "d_v20_40001_v2_strict_increment_result.json.gz"
+    ],
+    "next_candidate_tests": [
+      "exact frozen reproduction on 270 event snapshots (offered/eligible/accepted/conflict/field values/cost)",
+      "fixed-accepted-set local coverage & conflict recomposition removal/choice tests",
+      "21 same-value-effective-origin trace and 162 supply actual GET/old_only tests",
+      "7 upstream control competition event outcomes and all 270 conflict events (191 with conflict)",
+      "downstream production regression / functional correspondence (separate fixture; no new native run without authorization)"
     ],
     "prohibited": [
       "same-value writer = functionally invalid",

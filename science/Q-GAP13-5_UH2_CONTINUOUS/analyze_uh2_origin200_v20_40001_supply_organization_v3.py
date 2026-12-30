@@ -236,7 +236,7 @@ def main():
                 firstfill_latest_supply_same_value=len(same_ff),
                 same_value_firstfill_origin_steps=same_origin_steps,
                 same_value_firstfill_origin_kinds=dict(origin_kinds),
-                same_value_firstfill_trace=trace_rows,
+                same_value_firstfill_trace=[x for x in trace_rows if not x['latest_supply_effective']],
                 all_firstfill_trace=trace_rows,
                 supply_step_classification=[dict(step=g['step'],before=timeline[g['step']]['before'],after=timeline[g['step']]['after'],
                     effective=timeline[g['step']]['effective'],co_supplier_count=len(g['co_suppliers'])) for g in groups if g['step'] in set(referred)],

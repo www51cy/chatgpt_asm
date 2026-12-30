@@ -1225,6 +1225,13 @@
     "d_r11_audit_report": "23869672cefdb9114a4d14a238ca485de7b4c4a55f3aa614f44c74cb0335b1b1",
     "d_r11_structure_result": "ec3e9929748e6a3f81b25ef79b31f5b8bee10e8a84c71b8b8333f50a4098b1a8",
     "d_r11_verify_script": "d46fb15e7a7b84641841dbfea1b4094752773ba4b66d5713f53709f620fa5919",
+    "d_r12_r13_audit_report": "2a0f0cc517f6fab0f261a3a4855a668b57575b47a97e41ff62cacca7656590d9",
+    "d_r13_causal_result": "059f822793cbadae441f488d4a232bba43b76ac747ef360f951471617589bb25",
+    "d_r13_causal_script": "60778426a0f55112cb20b0cea6b10f76be45f80442c4385f4a6ea08304ceaa6b",
+    "d_r13_conflict_result": "db02ec7f16820b2e168d9c0781a8a1ba5e3dce22f2909a2a6ade46f01041e6ad",
+    "d_r13_conflict_script": "b1d8e652553a4c56d78827cda53b1a82b59f4ac5c6b63cbc5f900dc5bd108f26",
+    "d_r13_feedback_result": "5452a8cdf0b90dae6f977dd580fc852594835ac2921ea1d061de244f9b0e5de3",
+    "d_r13_feedback_script": "a55f25c86337a11771c1728a40afbb33abba895f83e3fe28e33b5efa5ab19c61",
     "d_r8_entry_audit_report": "e79eae088ce22f4c9b0a87ccb9e81112703a85a02e95a749004e37ae04d54faf",
     "d_r8_entry_result": "9507e472e05a3724f3bd4ad851cb872028837ece4fbe4ffd18ad1b24b0e0b7f6",
     "d_r8_entry_verify_script": "d47407b7b17a7ef7ea58fde7bce9fcbe271d49497e451554e26bda12adaf815c",
@@ -1484,6 +1491,69 @@
         }
       ]
     }
+  },
+  "r12_r13_audit": {
+    "24402_correction": {
+      "details": "pre f9=2; parent proposals value1, child tokens propose0; ternary table for {0,1} index0 returns old value2; enabled f9 stays2 next frozen accepted5/material_changed1; disabled f9->1 next accepted7/changed0; next frozen both end1 rows identical, history differs (SWC2 keys,MUSC2 1); extra [0,60],[0,80] rewrite f9 only",
+      "finding": "not persistent processing gain; material competition causal only",
+      "interpretation": "same-witness competition/transient protection, not new persistent value formation; cannot call zero-effect or net gain"
+    },
+    "accepted_finite": {
+      "authenticated_events": 119,
+      "frozen_post_matches": "27/27",
+      "material_removal_tests": "7/7",
+      "native_calls": 0,
+      "programs_byte_identical": true,
+      "r12_steps": 432,
+      "r13_steps": 270
+    },
+    "d_audit_commit": "4fc5006f00f118e693d10ddff7516ccfebba2aaf",
+    "engineering_corrections": {
+      "60_cell": "local combination-layer target regression only, not full input->production->function/source path",
+      "actual_GET": "token r.reads entire set assigned to gets; lacks purpose decomposition/old-only/activation proxy/material-table read/version; D04 still open",
+      "grant_override": "composition result rewritten after the fact without recomputing metrics; not strict budget interface acceptance",
+      "source_D04": "real source auth/full D04 not closed; fixed prototypes only"
+    },
+    "feedback_discovery": {
+      "37016_chain": "f9 0->1->0->1; second step reads1 into R0=1; third two existing WRITEs write R0=1 back to1; short feedback/processing loop under existing rules, no new independent rule word/inheritable accumulation",
+      "MUSC2_feedback": 0,
+      "SWC_next_nonself_accepted_read_occurrences": 12,
+      "boundary": "feedback uses same SWC candidate next step, not frozen successor; fixed counterfactual only; existing rules repeat, not Stage9 mechanism accumulation",
+      "changed_material_keys_read_by_4_relations": 3,
+      "single_cell_interventions": "fixed H/other fields f9=0/1/2 changes successor R0 and accepted non-self read counts (e.g. 36592 F t+3 R0 0/2/2, accepted reads4/1/0; 37016 C t+1 R0 0/1/0 reads0/4/0; t+3 R0 1/1/2 reads0/4/4)",
+      "witness_steps": "36595 F->36596; 37017 C->37018; 37019 C->37020"
+    },
+    "r12_corrections": {
+      "cwr_scope": "CWR owner interface allows odd WRITE, not universally read-only control; not accepted in window",
+      "r13_confound": "R13 changed both sliding window and even-WRITE semantics; cannot attribute solely to denser windows",
+      "source_typo": "CPR code/body uses min(f,3); top comment first_hole%4 is typo, no behavioral change"
+    },
+    "r13_material_causality": {
+      "MUSC2": {
+        "accepted_mat_writes": 5,
+        "actual_mat_change_keys": 2,
+        "material_only_necessary": 2
+      },
+      "SWC": {
+        "accepted_mat_writes": 26,
+        "actual_mat_change_keys": 5,
+        "material_only_necessary": 5
+      },
+      "interpretation": "SWC changes content of existing complete rule words (11 vs 8) but creates no additional complete window positions (4 all arms); aligned-window net1 counter was wrong口径",
+      "sliding_window_counts": {
+        "existing_complete_content_changes": {
+          "CPR": 8,
+          "CWR": 8,
+          "MUSC2": 9,
+          "SWC": 11,
+          "frozen": 8
+        },
+        "lost": 0,
+        "new_complete_positions_all_arms": 4
+      }
+    },
+    "reviewed_commit": "ccc75f6b0093baabbe18d05a42e92a4ac1eff5b6",
+    "verdict": "LIMITED_ACCEPTANCE_R12_R13_FIXED_PROTOTYPES_WITH_COMPOSITION_AND_FEEDBACK_CAUSAL_CORRECTIONS"
   },
   "r12_submission_review": {
     "A_finding": "Prototype tokens produce real GET and control R0/P0 writes but zero material writes, no new complete words, no non-token row changes, no frozen-successor processing differences, no reproduction; MUSC1 not superior to single arms and gates out most CWR LOAD/READ; prototype fails R12 functional/mechanism gate in tested scope.",
@@ -3451,6 +3521,46 @@
       "id": "R13_MATERIAL_OUTPUT_AND_NEXT_MECHANISM_COUPLING",
       "scope": "Zero-native fixed legal fixtures only; no natural run/READY_TO_RUN; source auth/D04 post-selection; independent D audit remains mandatory.",
       "statement": "Retire the current MUSC1/CPR/CWR control-token prototype within tested scope and do not default to more control-token or fill/window-count tuning. Next B/C zero-native work must design and fixed-fixture test a candidate structure whose rule/condition coupling can causally commit non-control material writes or new complete words/supply usage and change successor processing or reproduction, not merely child R0/P0 control writes or history clearing. Preserve strict legal state interface, legal ternary material table, 60-cell historical local production regression and no external persistent token side tables; record negatives and eliminate candidates that fail."
+    },
+    {
+      "cases": {
+        "authorization": {
+          "natural_run_authorized": false,
+          "ready_to_run": false,
+          "stage10_passed": false,
+          "stage9_passed": false
+        },
+        "feedback_closure": {
+          "primary_witness": "37016 C branch f9 0->1->0->1 and related 36592 F/37016 C feedback events",
+          "required": "trace supply source, material version, relation identity, non-self read, successor committed output, rule change/keep/reform; separate existing-rule repetition vs new rule emergence"
+        },
+        "mechanism_accumulation_criterion": "no Stage9/upgrade from value oscillation, history activation, fill/control token counts; requires changed/recombined/inherited effective rule and again-production",
+        "must_measure": [
+          "material write relations",
+          "actual material change keys",
+          "new complete window positions vs existing complete content changes",
+          "non-self accepted READ/LOAD feedback occurrences",
+          "single-cell causal intervention",
+          "successor processing/reproduction"
+        ],
+        "prohibited": [
+          "promoting MUSC2",
+          "default adding sliding offsets/fill/control tokens",
+          "claim 24402 as persistent processing gain",
+          "claim all token material changes as new function",
+          "natural run/READY",
+          "D04/source claims before closure"
+        ],
+        "two_factor_arms": [
+          "aligned_odd",
+          "aligned_both",
+          "sliding_odd",
+          "sliding_both"
+        ]
+      },
+      "id": "R14_TWO_FACTOR_ABLATION_AND_FEEDBACK_MECHANISM_CLOSURE",
+      "scope": "Zero-native fixed legal fixtures only; no observation-window expansion, no preinstalled target selection, no lowering birth/SEAL guard; source auth/full D04 after candidate selection; D audit and A adjudication required.",
+      "statement": "Continue zero-native research retaining SWC as a limited material-output/feedback research asset, not promoting MUSC2 and not expanding sliding windows/fill/control tokens by default. Perform (1) 2x2 two-factor ablation aligned-vs-sliding windows x odd-only-vs-both-parity WRITE on same legal fixed starts/witnesses to isolate which structural change produces material output/feedback; isolate CPR gating separately; (2) close the 37016 real feedback chain on fixed candidate successor steps, tracing supply source/material version/non-self READ/LOAD/successor processing and whether effective rules themselves change/are kept/reformed; (3) distinguish feedback loop from mechanism accumulation: require evidence of rule content/identity change, recombination or again-production/inheritance, not repeated value oscillation under existing rules; if no mechanism accumulation, keep as local feedback asset and pivot to a different minimal combination structure. Preserve strict state/table/60-cell regression and real GET/WRITE provenance; no natural run/READY."
     }
   ],
   "role": "A construction/validation input manifest for B/C minimal unit composition law proposals; zero native; no new natural run authorization",
@@ -3588,6 +3698,29 @@
         "retain material table and 60-cell regression full path",
         "four-arm/ablation and token-remove interventions with real GET/WRITE",
         "record all negative arms; no choosing future targets or lowering birth/status conditions"
+      ]
+    },
+    "next_stage_r14_two_factor_feedback_closure": {
+      "allowed": "B/C zero-native 2x2 ablation (aligned/sliding x odd/both WRITE), 37016 feedback chain closure and feedback-vs-accumulation tests; SWC retained as limited asset; MUSC2 not promoted",
+      "feedback_closure": {
+        "primary_witness": "37016 C branch f9 0->1->0->1 and related 36592 F/37016 C feedback events",
+        "required": "trace supply source, material version, relation identity, non-self read, successor committed output, rule change/keep/reform; separate existing-rule repetition vs new rule emergence"
+      },
+      "prohibited": [
+        "promoting MUSC2",
+        "default adding sliding offsets/fill/control tokens",
+        "claim 24402 as persistent processing gain",
+        "claim all token material changes as new function",
+        "natural run/READY",
+        "D04/source claims before closure"
+      ],
+      "required": [
+        "material write relations",
+        "actual material change keys",
+        "new complete window positions vs existing complete content changes",
+        "non-self accepted READ/LOAD feedback occurrences",
+        "single-cell causal intervention",
+        "successor processing/reproduction"
       ]
     },
     "next_stage_r9_functional_causal_interface_cost": {

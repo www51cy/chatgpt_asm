@@ -1414,3 +1414,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-30 A · R17收口裁决与R18不同最小组合结构转向
 
 [A裁决](../../decisions/A_UH2_ORIGIN200_R17_CLOSURE_AND_R18_PIVOT.md) · [R17报告](../../science/Q-GAP13-5_UH2_CONTINUOUS/C_UH2_R17_MATCHED_RESCUE_REPORT.md) · [R1–R18](../../science/Q-GAP13-5_UH2_CONTINUOUS/UH2_ORIGIN200_MINIMAL_COMPOSITION_REQUIREMENTS_V1.json)。远端main=6dbc2bbe；A样核(待D审)：23 ALL父子边基线23/23、父移除子0/23、行差1材料字段23/23、H差5/23；X-only救援子23/23目标23/23 vs H-only子0/23目标4/23巧合；父目标≠子目标23/23、同目标别名0/23、既有4拍31子→后继连接。有限材料介导规则再形成但全为固定old+1mod3/词码寻址，无独立新运算/跨代再生产。A结束RWEL下一代默认路线，保留资产/反证不晋升自然/Stage9；新增R18：不同最小结构，要求≥2可区分规则变换组合功能依赖双规则且非单规则/预装查表，匹配扰动下保持/重组/再形成，动态替换/别名/阴性/严格World/HistoryWorld与材料表/60回归；来源认证与完整D04后选闭合；无READY_TO_RUN/新自然运行，Stage9/10未过，旧68488预算不重用。
+
+
+## 2026-12-30 A · R17时间连接纠偏与R18验收修订
+
+[A纠偏裁决](../../decisions/A_UH2_ORIGIN200_R17_TEMPORAL_JOIN_CORRECTION_AND_R18_REVISION.md) · [D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/D_UH2_R17_MATCHED_RESCUE_AND_TEMPORAL_JOIN_AUDIT.md) · [R1–R18](../../science/Q-GAP13-5_UH2_CONTINUOUS/UH2_ORIGIN200_MINIMAL_COMPOSITION_REQUIREMENTS_V1.json)。远端main=b3e7e825，受审6fd84902；接受D LIMITED_ACCEPTANCE_R17_MATERIAL_MEDIATION_WITH_TEMPORAL_JOIN_CORRECTION。纠正31后继为C索引错(用当前子身份当后继父身份)同拍自计数；真实时序边2(19/23右删失，4可观察中2有继，均28309 F/C同链题型)；非独立机制。D单键X-only救援23/23 vs H-only0/23、XH信用匹配23/23、rows/H等边界；三规则链2/2；OWN别名R17误调ALL，D六项合法控制确认OWN code0/12 target19、code1 target20等，不等于功能等价。维持RWEL收口与R18方向：固定简单原语不证明复杂性不可能；R18要求匹配规则角色、联合vs单规则消融多上下文、实际读写、保持/替换/扰动再形成、旧功能回归及资源来源闭合；不要求改元法则/预装语义结果；无READY_TO_RUN/新自然运行，Stage9/10未过，旧68488预算不重用。

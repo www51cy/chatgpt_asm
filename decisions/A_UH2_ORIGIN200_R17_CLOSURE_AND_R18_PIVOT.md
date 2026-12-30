@@ -1,5 +1,8 @@
 # A · R17 收口裁决：材料介导规则再形成有限阳性、RWEL 下一代路线退出与 R18 结构转向
 
+
+> **纠偏（2026-12-30，D R17审计后）**：本裁决中“31条后继连接/子规则23/23再形成”统计错误，真实时序连接为**2条**（同一28309夹具F/C配对链，19条右删失，4条可观察下一拍中2条有连接）；OWN别名/XH救援口径亦以 `A_UH2_ORIGIN200_R17_TEMPORAL_JOIN_CORRECTION_AND_R18_REVISION.md` 与 D `D_UH2_R17_MATCHED_RESCUE_AND_TEMPORAL_JOIN_AUDIT.md` 为准。RWEL收口与R18方向维持。
+
 - 日期：2026-12-30
 - 角色：A（科研经理；对 R17 B/C 提交作管理收口裁决，独立 D 审计仍待完成；不把样核当作 D 审计）
 - 输入提交：`6dbc2bbeabb05bf477e017ecff7bea9a793fce2f`

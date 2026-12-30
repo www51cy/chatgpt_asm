@@ -1255,6 +1255,10 @@
     "d_r16_result_gz": "e7dfe50ebbc8b4f26eb2ca111fdf11dd7b05cab933639ff51fe4891bd67b3881",
     "d_r16_result_uncompressed": "e3b9c02f225763bc3f2cbfa5b0ffcc8f79d3a6c1b71f40763ddf41c9a42c47ea",
     "d_r16_verify_script": "d67f149ee076f9549e941f9209e46565afd2ac818772530a98199201766a1577",
+    "d_r17_audit_report": "3ed46782b5fb6a734e6de0eaa479e8bd471d4c56538b4c5d456f5c8b9fe6810b",
+    "d_r17_result_gz": "2a617bb1debd86c743c4ed37d8af9e7c97dd7f16c398f6af8f3853b474f3c462",
+    "d_r17_result_uncompressed": "0750175a4b273dc5d3cf584208730fa006c31fb1f26a849a4be44e3fcc490cd5",
+    "d_r17_verify_script": "165312b10aef35144144385379590dcfaaebd7421d27050ad1e723d4f3163830",
     "d_r8_entry_audit_report": "e79eae088ce22f4c9b0a87ccb9e81112703a85a02e95a749004e37ae04d54faf",
     "d_r8_entry_result": "9507e472e05a3724f3bd4ad851cb872028837ece4fbe4ffd18ad1b24b0e0b7f6",
     "d_r8_entry_verify_script": "d47407b7b17a7ef7ea58fde7bce9fcbe271d49497e451554e26bda12adaf815c",
@@ -1993,6 +1997,13 @@
     "verdict": "LIMITED_ACCEPTANCE_R16_FIXED_SUCCESSOR_READS_AND_LOCAL_RULE_CHAIN_ONLY"
   },
   "r17_submission_review": {
+    "D_verified_rescue": {
+      "H_only": "0/23 child accepted, target matches baseline only4 removal-coincident cases (not H rescue)",
+      "XH_credit_matched": "23/23 child accepted/target baseline/full rows/H23/23",
+      "X_only_single_key_restore": "23/23 child accepted, target baseline23/23, full next rows23/23, full next H22/23 (exception fixture36592 C child36596 parent H [1,38,1,0])",
+      "boundary": "externally intervened matched rescue supporting local necessity/sufficiency of material state; not autonomous restoration, universal history irrelevance, functional equivalence or cross-generation inheritance",
+      "credit_changes": "all23 parent removal changes credit (22 save16,1 save13); rescue holds removed credit in X/XH tests"
+    },
     "H_only_rescue": {
       "child_accepted": "0/23",
       "legal": "23/23",
@@ -2008,17 +2019,43 @@
       "legal": "23/23",
       "target_restored": "23/23"
     },
+    "alias_correction": {
+      "d_corrected_controls": "OWN code0/code12 both accepted target [1,19] output1; OWN code1 accepted target[1,20] output1; ALL code0 accepted target19, code12 not accepted (hole target), ALL code1 accepted target20; all six COMMIT",
+      "r17_error": "C synthetic OWN tests actually called RWEL_ALL and checked token generation only; code4 target hole gave None/0 token",
+      "scope": "bounded synthetic same-position same-address/action alias and replacement; not full functional equivalence or natural reachability; no simultaneous alias in actual23 parents"
+    },
     "b_c_commit": "6dbc2bbeabb05bf477e017ecff7bea9a793fce2f",
     "baseline_parent_child_accepted": "23/23 and 23/23",
     "complementary_targets": "23/23 parent target != child target",
     "dynamic_alias": "0/23 other same-target tokens in parent prestate; ALL per-position mapping injective81",
     "edges": 23,
-    "existing_horizon_successors": "23/23 child has successor parent link; 31 total links (15x1,8x2)",
+    "existing_horizon_successors": "CORRECTED by D R17 audit: 2 true temporal join edges total (19/23 input occurrences at horizon final step right-censored; 4 step-3 occurrences observed next, 2/4 have continuation). Original 31 counts and 23/23 claims invalid: C joined current accepted child identity instead of actual parent identity, self-counting same step.",
     "finding": "material-state rescue restores child rule formation/acceptance/output23/23 while H-only never restores; evidence for material-mediated rule-to-rule causal reformation/complementary targets, but all operations remain fixed old+1mod3 and word-coded addressing; no independent new operation/cross-generation reproduction beyond fixed window.",
     "limitation": "D R17 audit not yet received; A review preliminary, not D audit; fixed4-step horizon only.",
     "parent_removal_child_accepted": "0/23",
     "parent_removal_rowdiff_fields": "1 material field in23/23; histdiff0 in18/23,1 in5/23",
-    "review_status": "A_PRELIMINARY_REVIEW_PENDING_INDEPENDENT_D_AUDIT"
+    "review_status": "A_PRELIMINARY_REVIEW_PENDING_INDEPENDENT_D_AUDIT",
+    "temporal_join_correction": {
+      "chains": "both fixture28309 F/C paired branches: parent step28311 offset0 [0,1,0,2] -> child step28312 offset54 [2,2,2,2] -> grandchild step28313 offset42 [0,2,2,0], target [1,75]",
+      "independent_mechanisms": false,
+      "input_edges": 23,
+      "note": "2 chains are same structure in paired F/C branches, not independent mechanisms; unobserved remaining edges not universal failure",
+      "observable_next_step_edges": 4,
+      "original_claim": "31 successor connections / 23-of-23 children (invalid)",
+      "right_censored_at_final_step": 19,
+      "true_temporal_edges": 2,
+      "with_documented_continuation": 2
+    },
+    "three_rule_chain_verified": {
+      "baseline_grandchild": "accepted target2",
+      "boundary": "stronger local material-mediated 3-rule chain; not isolated exclusive-path or autonomous/independent composite mechanism proof",
+      "branches": [
+        "F",
+        "C"
+      ],
+      "cases": "drop first parent=>not accepted target1; single material key rescue=>accepted target2; H-only=>not accepted target1; drop child=>not accepted target1; XH credit matched=>accepted target2; 2/2 both branches",
+      "fixture": 28309
+    }
   },
   "r8_entry_audit": {
     "budget_rejection_semantics": {
@@ -4076,6 +4113,12 @@
           "stage10_passed": false,
           "stage9_passed": false
         },
+        "d_r17_required_acceptance": [
+          "matched distinct rule roles and joint-vs-each-single comparison across multiple legal contexts",
+          "actual read/write output and preservation/replacement/re-formation under disturbance",
+          "old function regression and resource/provenance closure before admission",
+          "do not require evolving the fixed meta-law or preinstalling semantic operation outcomes; fixed simple primitive may in principle generate richer organization"
+        ],
         "preserve": [
           "strict World/HistoryWorld legal state",
           "legal ternary material table",

@@ -1,0 +1,7306 @@
+{
+  "alias_action_controls": {
+    "OWN_action_replacement_example": {
+      "code_a": 0,
+      "code_b": 1,
+      "target_a": 10,
+      "target_b": 11,
+      "target_changed": true,
+      "word_a": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "word_b": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "OWN_alias_example": {
+      "codes": [
+        0,
+        4,
+        8
+      ],
+      "same_target": true,
+      "words": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          2,
+          2,
+          0,
+          0
+        ]
+      ]
+    },
+    "OWN_equivalence_classes": {
+      "10": 21,
+      "11": 20,
+      "12": 20,
+      "13": 20
+    },
+    "word_code_mapping": {
+      "RWEL_ALL": {
+        "distinct_targets": 81,
+        "sample_code_to_target": {
+          "0": 10,
+          "1": 11,
+          "10": 20,
+          "11": 21,
+          "2": 12,
+          "3": 13,
+          "4": 14,
+          "5": 15,
+          "6": 16,
+          "7": 17,
+          "8": 18,
+          "9": 19
+        },
+        "target_counts": {
+          "10": 1,
+          "11": 1,
+          "12": 1,
+          "13": 1,
+          "14": 1,
+          "15": 1,
+          "16": 1,
+          "17": 1,
+          "18": 1,
+          "19": 1,
+          "20": 1,
+          "21": 1,
+          "22": 1,
+          "23": 1,
+          "24": 1,
+          "25": 1,
+          "26": 1,
+          "27": 1,
+          "28": 1,
+          "29": 1,
+          "30": 1,
+          "31": 1,
+          "32": 1,
+          "33": 1,
+          "34": 1,
+          "35": 1,
+          "36": 1,
+          "37": 1,
+          "38": 1,
+          "39": 1,
+          "40": 1,
+          "41": 1,
+          "42": 1,
+          "43": 1,
+          "44": 1,
+          "45": 1,
+          "46": 1,
+          "47": 1,
+          "48": 1,
+          "49": 1,
+          "50": 1,
+          "51": 1,
+          "52": 1,
+          "53": 1,
+          "54": 1,
+          "55": 1,
+          "56": 1,
+          "57": 1,
+          "58": 1,
+          "59": 1,
+          "60": 1,
+          "61": 1,
+          "62": 1,
+          "63": 1,
+          "64": 1,
+          "65": 1,
+          "66": 1,
+          "67": 1,
+          "68": 1,
+          "69": 1,
+          "70": 1,
+          "71": 1,
+          "72": 1,
+          "73": 1,
+          "74": 1,
+          "75": 1,
+          "76": 1,
+          "77": 1,
+          "78": 1,
+          "79": 1,
+          "80": 1,
+          "81": 1,
+          "82": 1,
+          "83": 1,
+          "84": 1,
+          "85": 1,
+          "86": 1,
+          "87": 1,
+          "88": 1,
+          "89": 1,
+          "90": 1
+        }
+      },
+      "RWEL_OWN": {
+        "distinct_targets": 4,
+        "sample_code_to_target": {
+          "0": 10,
+          "1": 11,
+          "10": 12,
+          "11": 13,
+          "2": 12,
+          "3": 13,
+          "4": 10,
+          "5": 11,
+          "6": 12,
+          "7": 13,
+          "8": 10,
+          "9": 11
+        },
+        "target_counts": {
+          "10": 21,
+          "11": 20,
+          "12": 20,
+          "13": 20
+        }
+      }
+    }
+  },
+  "boundary": [
+    "fixed zero-native analysis only; one successor probe from candidate post state is counterfactual, not natural history",
+    "real GET uses decoded relation reads; same-step/next-step consumption counts bounded; no universal function preservation proof",
+    "RWEL operation remains researcher-defined old+1 mod3 meta-law; no endogenous new operation claim",
+    "strict state/material table/60 regression retained; source auth/full D04 after candidate selection; no natural run/READY"
+  ],
+  "causal_link_records_sample": [
+    {
+      "arm": "RWEL_ALL",
+      "child": [
+        1,
+        1,
+        1,
+        [
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "child_effect": [
+        [
+          1,
+          14,
+          0,
+          1
+        ]
+      ],
+      "child_outside_own_word": true,
+      "child_target": [
+        1,
+        14
+      ],
+      "fixture": 5448,
+      "parents": [
+        [
+          1,
+          1,
+          1,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "same_offset_parent": true,
+      "step": 5451
+    },
+    {
+      "arm": "RWEL_OWN",
+      "child": [
+        1,
+        1,
+        0,
+        [
+          1,
+          1,
+          1,
+          0
+        ]
+      ],
+      "child_effect": [],
+      "child_outside_own_word": false,
+      "child_target": [
+        1,
+        10
+      ],
+      "fixture": 5448,
+      "parents": [
+        [
+          1,
+          1,
+          0,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          1,
+          1,
+          1,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "same_offset_parent": true,
+      "step": 5451
+    },
+    {
+      "arm": "RWEL_OWN",
+      "child": [
+        1,
+        1,
+        1,
+        [
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "child_effect": [],
+      "child_outside_own_word": false,
+      "child_target": [
+        1,
+        10
+      ],
+      "fixture": 5448,
+      "parents": [
+        [
+          1,
+          1,
+          1,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "same_offset_parent": true,
+      "step": 5451
+    },
+    {
+      "arm": "RWEL_OWN",
+      "child": [
+        1,
+        1,
+        0,
+        [
+          1,
+          2,
+          1,
+          1
+        ]
+      ],
+      "child_effect": [],
+      "child_outside_own_word": false,
+      "child_target": [
+        1,
+        12
+      ],
+      "fixture": 5448,
+      "parents": [
+        [
+          1,
+          1,
+          2,
+          [
+            1,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "same_offset_parent": false,
+      "step": 5452
+    },
+    {
+      "arm": "RWEL_OWN",
+      "child": [
+        1,
+        1,
+        1,
+        [
+          2,
+          1,
+          1,
+          0
+        ]
+      ],
+      "child_effect": [],
+      "child_outside_own_word": false,
+      "child_target": [
+        1,
+        12
+      ],
+      "fixture": 5448,
+      "parents": [
+        [
+          1,
+          1,
+          2,
+          [
+            1,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "same_offset_parent": false,
+      "step": 5452
+    },
+    {
+      "arm": "RWEL_OWN",
+      "child": [
+        1,
+        1,
+        2,
+        [
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "child_effect": [
+        [
+          1,
+          11,
+          1,
+          2
+        ]
+      ],
+      "child_outside_own_word": false,
+      "child_target": [
+        1,
+        11
+      ],
+      "fixture": 5448,
+      "parents": [
+        [
+          1,
+          1,
+          2,
+          [
+            1,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "same_offset_parent": true,
+      "step": 5452
+    },
+    {
+      "arm": "RWEL_ALL",
+      "child": [
+        1,
+        1,
+        37,
+        [
+          2,
+          1,
+          1,
+          0
+        ]
+      ],
+      "child_effect": [],
+      "child_outside_own_word": true,
+      "child_target": [
+        1,
+        60
+      ],
+      "fixture": 24402,
+      "parents": [
+        [
+          1,
+          1,
+          51,
+          [
+            1,
+            2,
+            2,
+            2
+          ]
+        ]
+      ],
+      "same_offset_parent": false,
+      "step": 24406
+    },
+    {
+      "arm": "RWEL_OWN",
+      "child": [
+        1,
+        1,
+        0,
+        [
+          2,
+          1,
+          2,
+          0
+        ]
+      ],
+      "child_effect": [],
+      "child_outside_own_word": false,
+      "child_target": [
+        1,
+        12
+      ],
+      "fixture": 24402,
+      "parents": [
+        [
+          1,
+          1,
+          2,
+          [
+            1,
+            2,
+            1,
+            0
+          ]
+        ],
+        [
+          1,
+          1,
+          3,
+          [
+            2,
+            1,
+            0,
+            1
+          ]
+        ]
+      ],
+      "same_offset_parent": false,
+      "step": 24405
+    },
+    {
+      "arm": "RWEL_OWN",
+      "child": [
+        1,
+        1,
+        1,
+        [
+          1,
+          2,
+          0,
+          1
+        ]
+      ],
+      "child_effect": [],
+      "child_outside_own_word": false,
+      "child_target": [
+        1,
+        12
+      ],
+      "fixture": 24402,
+      "parents": [
+        [
+          1,
+          1,
+          2,
+          [
+            1,
+            2,
+            1,
+            0
+          ]
+        ],
+        [
+          1,
+          1,
+          3,
+          [
+            2,
+            1,
+            0,
+            1
+          ]
+        ]
+      ],
+      "same_offset_parent": false,
+      "step": 24405
+    },
+    {
+      "arm": "RWEL_OWN",
+      "child": [
+        1,
+        1,
+        2,
+        [
+          2,
+          0,
+          1,
+          0
+        ]
+      ],
+      "child_effect": [],
+      "child_outside_own_word": false,
+      "child_target": [
+        1,
+        14
+      ],
+      "fixture": 24402,
+      "parents": [
+        [
+          1,
+          1,
+          2,
+          [
+            1,
+            2,
+            1,
+            0
+          ]
+        ],
+        [
+          1,
+          1,
+          3,
+          [
+            2,
+            1,
+            0,
+            1
+          ]
+        ]
+      ],
+      "same_offset_parent": true,
+      "step": 24405
+    },
+    {
+      "arm": "RWEL_OWN",
+      "child": [
+        1,
+        1,
+        3,
+        [
+          0,
+          1,
+          0,
+          1
+        ]
+      ],
+      "child_effect": [],
+      "child_outside_own_word": false,
+      "child_target": [
+        1,
+        14
+      ],
+      "fixture": 24402,
+      "parents": [
+        [
+          1,
+          1,
+          3,
+          [
+            2,
+            1,
+            0,
+            1
+          ]
+        ]
+      ],
+      "same_offset_parent": true,
+      "step": 24405
+    },
+    {
+      "arm": "RWEL_OWN",
+      "child": [
+        1,
+        1,
+        37,
+        [
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "child_effect": [
+        [
+          1,
+          46,
+          1,
+          2
+        ]
+      ],
+      "child_outside_own_word": false,
+      "child_target": [
+        1,
+        46
+      ],
+      "fixture": 24402,
+      "parents": [
+        [
+          1,
+          1,
+          37,
+          [
+            1,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "same_offset_parent": true,
+      "step": 24405
+    },
+    {
+      "arm": "RWEL_OWN",
+      "child": [
+        1,
+        1,
+        42,
+        [
+          0,
+          0,
+          2,
+          1
+        ]
+      ],
+      "child_effect": [
+        [
+          1,
+          52,
+          0,
+          1
+        ]
+      ],
+      "child_outside_own_word": false,
+      "child_target": [
+        1,
+        52
+      ],
+      "fixture": 24402,
+      "parents": [
+        [
+          1,
+          1,
+          42,
+          [
+            2,
+            0,
+            2,
+            0
+          ]
+        ],
+        [
+          1,
+          1,
+          43,
+          [
+            0,
+            2,
+            0,
+            0
+          ]
+        ]
+      ],
+      "same_offset_parent": true,
+      "step": 24405
+    },
+    {
+      "arm": "RWEL_OWN",
+      "child": [
+        1,
+        1,
+        43,
+        [
+          0,
+          2,
+          1,
+          0
+        ]
+      ],
+      "child_effect": [],
+      "child_outside_own_word": false,
+      "child_target": [
+        1,
+        55
+      ],
+      "fixture": 24402,
+      "parents": [
+        [
+          1,
+          1,
+          43,
+          [
+            0,
+            2,
+            0,
+            0
+          ]
+        ]
+      ],
+      "same_offset_parent": true,
+      "step": 24405
+    },
+    {
+      "arm": "RWEL_OWN",
+      "child": [
+        1,
+        1,
+        44,
+        [
+          2,
+          1,
+          0,
+          0
+        ]
+      ],
+      "child_effect": [
+        [
+          1,
+          54,
+          1,
+          2
+        ]
+      ],
+      "child_outside_own_word": false,
+      "child_target": [
+        1,
+        54
+      ],
+      "fixture": 24402,
+      "parents": [
+        [
+          1,
+          1,
+          43,
+          [
+            0,
+            2,
+            0,
+            0
+          ]
+        ]
+      ],
+      "same_offset_parent": false,
+      "step": 24405
+    },
+    {
+      "arm": "RWEL_OWN",
+      "child": [
+        1,
+        1,
+        45,
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "child_effect": [],
+      "child_outside_own_word": false,
+      "child_target": [
+        1,
+        55
+      ],
+      "fixture": 24402,
+      "parents": [
+        [
+          1,
+          1,
+          43,
+          [
+            0,
+            2,
+            0,
+            0
+          ]
+        ]
+      ],
+      "same_offset_parent": false,
+      "step": 24405
+    },
+    {
+      "arm": "RWEL_OWN",
+      "child": [
+        1,
+        1,
+        50,
+        [
+          0,
+          1,
+          1,
+          0
+        ]
+      ],
+      "child_effect": [
+        [
+          1,
+          59,
+          0,
+          1
+        ]
+      ],
+      "child_outside_own_word": false,
+      "child_target": [
+        1,
+        59
+      ],
+      "fixture": 24402,
+      "parents": [
+        [
+          1,
+          1,
+          50,
+          [
+            0,
+            0,
+            0,
+            2
+          ]
+        ],
+        [
+          1,
+          1,
+          51,
+          [
+            0,
+            0,
+            2,
+            2
+          ]
+        ]
+      ],
+      "same_offset_parent": true,
+      "step": 24405
+    },
+    {
+      "arm": "RWEL_OWN",
+      "child": [
+        1,
+        1,
+        51,
+        [
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "child_effect": [
+        [
+          1,
+          60,
+          1,
+          2
+        ]
+      ],
+      "child_outside_own_word": false,
+      "child_target": [
+        1,
+        60
+      ],
+      "fixture": 24402,
+      "parents": [
+        [
+          1,
+          1,
+          50,
+          [
+            0,
+            0,
+            0,
+            2
+          ]
+        ],
+        [
+          1,
+          1,
+          51,
+          [
+            0,
+            0,
+            2,
+            2
+          ]
+        ],
+        [
+          1,
+          1,
+          52,
+          [
+            0,
+            2,
+            2,
+            2
+          ]
+        ]
+      ],
+      "same_offset_parent": true,
+      "step": 24405
+    },
+    {
+      "arm": "RWEL_OWN",
+      "child": [
+        1,
+        1,
+        52,
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "child_effect": [
+        [
+          1,
+          62,
+          0,
+          1
+        ]
+      ],
+      "child_outside_own_word": false,
+      "child_target": [
+        1,
+        62
+      ],
+      "fixture": 24402,
+      "parents": [
+        [
+          1,
+          1,
+          50,
+          [
+            0,
+            0,
+            0,
+            2
+          ]
+        ],
+        [
+          1,
+          1,
+          52,
+          [
+            0,
+            2,
+            2,
+            2
+          ]
+        ]
+      ],
+      "same_offset_parent": true,
+      "step": 24405
+    },
+    {
+      "arm": "RWEL_OWN",
+      "child": [
+        1,
+        1,
+        53,
+        [
+          0,
+          0,
+          0,
+          2
+        ]
+      ],
+      "child_effect": [],
+      "child_outside_own_word": false,
+      "child_target": [
+        1,
+        64
+      ],
+      "fixture": 24402,
+      "parents": [
+        [
+          1,
+          1,
+          52,
+          [
+            0,
+            2,
+            2,
+            2
+          ]
+        ]
+      ],
+      "same_offset_parent": false,
+      "step": 24405
+    },
+    {
+      "arm": "RWEL_OWN",
+      "child": [
+        1,
+        1,
+        54,
+        [
+          0,
+          0,
+          2,
+          1
+        ]
+      ],
+      "child_effect": [],
+      "child_outside_own_word": false,
+      "child_target": [
+        1,
+        64
+      ],
+      "fixture": 24402,
+      "parents": [
+        [
+          1,
+          1,
+          52,
+          [
+            0,
+            2,
+            2,
+            2
+          ]
+        ]
+      ],
+      "same_offset_parent": false,
+      "step": 24405
+    },
+    {
+      "arm": "RWEL_OWN",
+      "child": [
+        1,
+        1,
+        69,
+        [
+          2,
+          0,
+          1,
+          1
+        ]
+      ],
+      "child_effect": [
+        [
+          1,
+          80,
+          1,
+          2
+        ]
+      ],
+      "child_outside_own_word": false,
+      "child_target": [
+        1,
+        80
+      ],
+      "fixture": 24402,
+      "parents": [
+        [
+          1,
+          1,
+          69,
+          [
+            2,
+            0,
+            1,
+            0
+          ]
+        ]
+      ],
+      "same_offset_parent": true,
+      "step": 24405
+    },
+    {
+      "arm": "RWEL_OWN",
+      "child": [
+        1,
+        1,
+        37,
+        [
+          2,
+          1,
+          0,
+          0
+        ]
+      ],
+      "child_effect": [
+        [
+          1,
+          47,
+          1,
+          2
+        ]
+      ],
+      "child_outside_own_word": false,
+      "child_target": [
+        1,
+        47
+      ],
+      "fixture": 24402,
+      "parents": [
+        [
+          1,
+          1,
+          37,
+          [
+            1,
+            1,
+            0,
+            0
+          ]
+        ]
+      ],
+      "same_offset_parent": true,
+      "step": 24406
+    },
+    {
+      "arm": "RWEL_OWN",
+      "child": [
+        1,
+        1,
+        42,
+        [
+          0,
+          1,
+          2,
+          2
+        ]
+      ],
+      "child_effect": [],
+      "child_outside_own_word": false,
+      "child_target": [
+        1,
+        54
+      ],
+      "fixture": 24402,
+      "parents": [
+        [
+          1,
+          1,
+          42,
+          [
+            0,
+            0,
+            2,
+            1
+          ]
+        ],
+        [
+          1,
+          1,
+          44,
+          [
+            2,
+            1,
+            0,
+            0
+          ]
+        ]
+      ],
+      "same_offset_parent": true,
+      "step": 24406
+    },
+    {
+      "arm": "RWEL_OWN",
+      "child": [
+        1,
+        1,
+        43,
+        [
+          1,
+          2,
+          2,
+          1
+        ]
+      ],
+      "child_effect": [
+        [
+          1,
+          52,
+          1,
+          2
+        ]
+      ],
+      "child_outside_own_word": false,
+      "child_target": [
+        1,
+        52
+      ],
+      "fixture": 24402,
+      "parents": [
+        [
+          1,
+          1,
+          42,
+          [
+            0,
+            0,
+            2,
+            1
+          ]
+        ],
+        [
+          1,
+          1,
+          44,
+          [
+            2,
+            1,
+            0,
+            0
+          ]
+        ]
+      ],
+      "same_offset_parent": false,
+      "step": 24406
+    },
+    {
+      "arm": "RWEL_OWN",
+      "child": [
+        1,
+        1,
+        44,
+        [
+          2,
+          2,
+          1,
+          0
+        ]
+      ],
+      "child_effect": [],
+      "child_outside_own_word": false,
+      "child_target": [
+        1,
+        54
+      ],
+      "fixture": 24402,
+      "parents": [
+        [
+          1,
+          1,
+          44,
+          [
+            2,
+            1,
+            0,
+            0
+          ]
+        ]
+      ],
+      "same_offset_parent": true,
+      "step": 24406
+    },
+    {
+      "arm": "RWEL_OWN",
+      "child": [
+        1,
+        1,
+        45,
+        [
+          2,
+          1,
+          0,
+          0
+        ]
+      ],
+      "child_effect": [
+        [
+          1,
+          55,
+          1,
+          2
+        ]
+      ],
+      "child_outside_own_word": false,
+      "child_target": [
+        1,
+        55
+      ],
+      "fixture": 24402,
+      "parents": [
+        [
+          1,
+          1,
+          44,
+          [
+            2,
+            1,
+            0,
+            0
+          ]
+        ]
+      ],
+      "same_offset_parent": false,
+      "step": 24406
+    },
+    {
+      "arm": "RWEL_OWN",
+      "child": [
+        1,
+        1,
+        50,
+        [
+          1,
+          2,
+          1,
+          1
+        ]
+      ],
+      "child_effect": [],
+      "child_outside_own_word": false,
+      "child_target": [
+        1,
+        62
+      ],
+      "fixture": 24402,
+      "parents": [
+        [
+          1,
+          1,
+          50,
+          [
+            0,
+            1,
+            1,
+            0
+          ]
+        ],
+        [
+          1,
+          1,
+          51,
+          [
+            1,
+            1,
+            0,
+            0
+          ]
+        ],
+        [
+          1,
+          1,
+          52,
+          [
+            1,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "same_offset_parent": true,
+      "step": 24406
+    },
+    {
+      "arm": "RWEL_OWN",
+      "child": [
+        1,
+        1,
+        51,
+        [
+          2,
+          1,
+          1,
+          0
+        ]
+      ],
+      "child_effect": [],
+      "child_outside_own_word": false,
+      "child_target": [
+        1,
+        62
+      ],
+      "fixture": 24402,
+      "parents": [
+        [
+          1,
+          1,
+          51,
+          [
+            1,
+            1,
+            0,
+            0
+          ]
+        ],
+        [
+          1,
+          1,
+          52,
+          [
+            1,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "same_offset_parent": true,
+      "step": 24406
+    },
+    {
+      "arm": "RWEL_OWN",
+      "child": [
+        1,
+        1,
+        52,
+        [
+          1,
+          1,
+          0,
+          1
+        ]
+      ],
+      "child_effect": [
+        [
+          1,
+          64,
+          1,
+          2
+        ]
+      ],
+      "child_outside_own_word": false,
+      "child_target": [
+        1,
+        64
+      ],
+      "fixture": 24402,
+      "parents": [
+        [
+          1,
+          1,
+          52,
+          [
+            1,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "same_offset_parent": true,
+      "step": 24406
+    },
+    {
+      "arm": "RWEL_OWN",
+      "child": [
+        1,
+        1,
+        53,
+        [
+          1,
+          0,
+          1,
+          2
+        ]
+      ],
+      "child_effect": [],
+      "child_outside_own_word": false,
+      "child_target": [
+        1,
+        62
+      ],
+      "fixture": 24402,
+      "parents": [
+        [
+          1,
+          1,
+          52,
+          [
+            1,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "same_offset_parent": false,
+      "step": 24406
+    },
+    {
+      "arm": "RWEL_OWN",
+      "child": [
+        1,
+        1,
+        69,
+        [
+          2,
+          0,
+          2,
+          1
+        ]
+      ],
+      "child_effect": [
+        [
+          1,
+          81,
+          1,
+          2
+        ]
+      ],
+      "child_outside_own_word": false,
+      "child_target": [
+        1,
+        81
+      ],
+      "fixture": 24402,
+      "parents": [
+        [
+          1,
+          1,
+          69,
+          [
+            2,
+            0,
+            1,
+            1
+          ]
+        ]
+      ],
+      "same_offset_parent": true,
+      "step": 24406
+    },
+    {
+      "arm": "RWEL_ALL",
+      "child": [
+        1,
+        1,
+        37,
+        [
+          2,
+          1,
+          1,
+          0
+        ]
+      ],
+      "child_effect": [],
+      "child_outside_own_word": true,
+      "child_target": [
+        1,
+        60
+      ],
+      "fixture": 24402,
+      "parents": [
+        [
+          1,
+          1,
+          51,
+          [
+            1,
+            2,
+            2,
+            2
+          ]
+        ]
+      ],
+      "same_offset_parent": false,
+      "step": 24406
+    },
+    {
+      "arm": "RWEL_OWN",
+      "child": [
+        1,
+        1,
+        0,
+        [
+          1,
+          1,
+          2,
+          0
+        ]
+      ],
+      "child_effect": [
+        [
+          1,
+          11,
+          2,
+          0
+        ]
+      ],
+      "child_outside_own_word": false,
+      "child_target": [
+        1,
+        11
+      ],
+      "fixture": 24402,
+      "parents": [
+        [
+          1,
+          1,
+          1,
+          [
+            0,
+            1,
+            2,
+            1
+          ]
+        ],
+        [
+          1,
+          1,
+          2,
+          [
+            1,
+            2,
+            1,
+            0
+          ]
+        ],
+        [
+          1,
+          1,
+          3,
+          [
+            2,
+            1,
+            0,
+            1
+          ]
+        ]
+      ],
+      "same_offset_parent": false,
+      "step": 24405
+    },
+    {
+      "arm": "RWEL_OWN",
+      "child": [
+        1,
+        1,
+        1,
+        [
+          1,
+          2,
+          0,
+          1
+        ]
+      ],
+      "child_effect": [
+        [
+          1,
+          12,
+          0,
+          1
+        ]
+      ],
+      "child_outside_own_word": false,
+      "child_target": [
+        1,
+        12
+      ],
+      "fixture": 24402,
+      "parents": [
+        [
+          1,
+          1,
+          1,
+          [
+            0,
+            1,
+            2,
+            1
+          ]
+        ],
+        [
+          1,
+          1,
+          2,
+          [
+            1,
+            2,
+            1,
+            0
+          ]
+        ],
+        [
+          1,
+          1,
+          3,
+          [
+            2,
+            1,
+            0,
+            1
+          ]
+        ]
+      ],
+      "same_offset_parent": true,
+      "step": 24405
+    },
+    {
+      "arm": "RWEL_OWN",
+      "child": [
+        1,
+        1,
+        2,
+        [
+          2,
+          0,
+          1,
+          0
+        ]
+      ],
+      "child_effect": [],
+      "child_outside_own_word": false,
+      "child_target": [
+        1,
+        14
+      ],
+      "fixture": 24402,
+      "parents": [
+        [
+          1,
+          1,
+          2,
+          [
+            1,
+            2,
+            1,
+            0
+          ]
+        ],
+        [
+          1,
+          1,
+          3,
+          [
+            2,
+            1,
+            0,
+            1
+          ]
+        ]
+      ],
+      "same_offset_parent": true,
+      "step": 24405
+    },
+    {
+      "arm": "RWEL_OWN",
+      "child": [
+        1,
+        1,
+        3,
+        [
+          0,
+          1,
+          0,
+          1
+        ]
+      ],
+      "child_effect": [],
+      "child_outside_own_word": false,
+      "child_target": [
+        1,
+        14
+      ],
+      "fixture": 24402,
+      "parents": [
+        [
+          1,
+          1,
+          3,
+          [
+            2,
+            1,
+            0,
+            1
+          ]
+        ]
+      ],
+      "same_offset_parent": true,
+      "step": 24405
+    },
+    {
+      "arm": "RWEL_OWN",
+      "child": [
+        1,
+        1,
+        37,
+        [
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "child_effect": [
+        [
+          1,
+          46,
+          1,
+          2
+        ]
+      ],
+      "child_outside_own_word": false,
+      "child_target": [
+        1,
+        46
+      ],
+      "fixture": 24402,
+      "parents": [
+        [
+          1,
+          1,
+          37,
+          [
+            1,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "same_offset_parent": true,
+      "step": 24405
+    },
+    {
+      "arm": "RWEL_OWN",
+      "child": [
+        1,
+        1,
+        42,
+        [
+          0,
+          0,
+          2,
+          1
+        ]
+      ],
+      "child_effect": [
+        [
+          1,
+          52,
+          0,
+          1
+        ]
+      ],
+      "child_outside_own_word": false,
+      "child_target": [
+        1,
+        52
+      ],
+      "fixture": 24402,
+      "parents": [
+        [
+          1,
+          1,
+          42,
+          [
+            2,
+            0,
+            2,
+            0
+          ]
+        ],
+        [
+          1,
+          1,
+          43,
+          [
+            0,
+            2,
+            0,
+            0
+          ]
+        ]
+      ],
+      "same_offset_parent": true,
+      "step": 24405
+    },
+    {
+      "arm": "RWEL_OWN",
+      "child": [
+        1,
+        1,
+        43,
+        [
+          0,
+          2,
+          1,
+          0
+        ]
+      ],
+      "child_effect": [],
+      "child_outside_own_word": false,
+      "child_target": [
+        1,
+        55
+      ],
+      "fixture": 24402,
+      "parents": [
+        [
+          1,
+          1,
+          43,
+          [
+            0,
+            2,
+            0,
+            0
+          ]
+        ]
+      ],
+      "same_offset_parent": true,
+      "step": 24405
+    },
+    {
+      "arm": "RWEL_OWN",
+      "child": [
+        1,
+        1,
+        44,
+        [
+          2,
+          1,
+          0,
+          0
+        ]
+      ],
+      "child_effect": [
+        [
+          1,
+          54,
+          1,
+          2
+        ]
+      ],
+      "child_outside_own_word": false,
+      "child_target": [
+        1,
+        54
+      ],
+      "fixture": 24402,
+      "parents": [
+        [
+          1,
+          1,
+          43,
+          [
+            0,
+            2,
+            0,
+            0
+          ]
+        ]
+      ],
+      "same_offset_parent": false,
+      "step": 24405
+    },
+    {
+      "arm": "RWEL_OWN",
+      "child": [
+        1,
+        1,
+        45,
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "child_effect": [],
+      "child_outside_own_word": false,
+      "child_target": [
+        1,
+        55
+      ],
+      "fixture": 24402,
+      "parents": [
+        [
+          1,
+          1,
+          43,
+          [
+            0,
+            2,
+            0,
+            0
+          ]
+        ]
+      ],
+      "same_offset_parent": false,
+      "step": 24405
+    },
+    {
+      "arm": "RWEL_OWN",
+      "child": [
+        1,
+        1,
+        50,
+        [
+          0,
+          1,
+          1,
+          0
+        ]
+      ],
+      "child_effect": [
+        [
+          1,
+          59,
+          0,
+          1
+        ]
+      ],
+      "child_outside_own_word": false,
+      "child_target": [
+        1,
+        59
+      ],
+      "fixture": 24402,
+      "parents": [
+        [
+          1,
+          1,
+          50,
+          [
+            0,
+            0,
+            0,
+            2
+          ]
+        ],
+        [
+          1,
+          1,
+          51,
+          [
+            0,
+            0,
+            2,
+            2
+          ]
+        ]
+      ],
+      "same_offset_parent": true,
+      "step": 24405
+    },
+    {
+      "arm": "RWEL_OWN",
+      "child": [
+        1,
+        1,
+        51,
+        [
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "child_effect": [
+        [
+          1,
+          60,
+          1,
+          2
+        ]
+      ],
+      "child_outside_own_word": false,
+      "child_target": [
+        1,
+        60
+      ],
+      "fixture": 24402,
+      "parents": [
+        [
+          1,
+          1,
+          50,
+          [
+            0,
+            0,
+            0,
+            2
+          ]
+        ],
+        [
+          1,
+          1,
+          51,
+          [
+            0,
+            0,
+            2,
+            2
+          ]
+        ],
+        [
+          1,
+          1,
+          52,
+          [
+            0,
+            2,
+            2,
+            2
+          ]
+        ]
+      ],
+      "same_offset_parent": true,
+      "step": 24405
+    },
+    {
+      "arm": "RWEL_OWN",
+      "child": [
+        1,
+        1,
+        52,
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "child_effect": [
+        [
+          1,
+          62,
+          0,
+          1
+        ]
+      ],
+      "child_outside_own_word": false,
+      "child_target": [
+        1,
+        62
+      ],
+      "fixture": 24402,
+      "parents": [
+        [
+          1,
+          1,
+          50,
+          [
+            0,
+            0,
+            0,
+            2
+          ]
+        ],
+        [
+          1,
+          1,
+          52,
+          [
+            0,
+            2,
+            2,
+            2
+          ]
+        ]
+      ],
+      "same_offset_parent": true,
+      "step": 24405
+    },
+    {
+      "arm": "RWEL_OWN",
+      "child": [
+        1,
+        1,
+        53,
+        [
+          0,
+          0,
+          0,
+          2
+        ]
+      ],
+      "child_effect": [],
+      "child_outside_own_word": false,
+      "child_target": [
+        1,
+        64
+      ],
+      "fixture": 24402,
+      "parents": [
+        [
+          1,
+          1,
+          52,
+          [
+            0,
+            2,
+            2,
+            2
+          ]
+        ]
+      ],
+      "same_offset_parent": false,
+      "step": 24405
+    },
+    {
+      "arm": "RWEL_OWN",
+      "child": [
+        1,
+        1,
+        54,
+        [
+          0,
+          0,
+          2,
+          1
+        ]
+      ],
+      "child_effect": [],
+      "child_outside_own_word": false,
+      "child_target": [
+        1,
+        64
+      ],
+      "fixture": 24402,
+      "parents": [
+        [
+          1,
+          1,
+          52,
+          [
+            0,
+            2,
+            2,
+            2
+          ]
+        ]
+      ],
+      "same_offset_parent": false,
+      "step": 24405
+    },
+    {
+      "arm": "RWEL_OWN",
+      "child": [
+        1,
+        1,
+        69,
+        [
+          2,
+          0,
+          1,
+          1
+        ]
+      ],
+      "child_effect": [
+        [
+          1,
+          80,
+          1,
+          2
+        ]
+      ],
+      "child_outside_own_word": false,
+      "child_target": [
+        1,
+        80
+      ],
+      "fixture": 24402,
+      "parents": [
+        [
+          1,
+          1,
+          69,
+          [
+            2,
+            0,
+            1,
+            0
+          ]
+        ]
+      ],
+      "same_offset_parent": true,
+      "step": 24405
+    },
+    {
+      "arm": "RWEL_OWN",
+      "child": [
+        1,
+        1,
+        0,
+        [
+          1,
+          1,
+          0,
+          1
+        ]
+      ],
+      "child_effect": [],
+      "child_outside_own_word": false,
+      "child_target": [
+        1,
+        12
+      ],
+      "fixture": 24402,
+      "parents": [
+        [
+          1,
+          1,
+          0,
+          [
+            1,
+            1,
+            2,
+            0
+          ]
+        ],
+        [
+          1,
+          1,
+          1,
+          [
+            1,
+            2,
+            0,
+            1
+          ]
+        ]
+      ],
+      "same_offset_parent": true,
+      "step": 24406
+    },
+    {
+      "arm": "RWEL_OWN",
+      "child": [
+        1,
+        1,
+        1,
+        [
+          1,
+          0,
+          1,
+          1
+        ]
+      ],
+      "child_effect": [
+        [
+          1,
+          11,
+          0,
+          1
+        ]
+      ],
+      "child_outside_own_word": false,
+      "child_target": [
+        1,
+        11
+      ],
+      "fixture": 24402,
+      "parents": [
+        [
+          1,
+          1,
+          0,
+          [
+            1,
+            1,
+            2,
+            0
+          ]
+        ],
+        [
+          1,
+          1,
+          1,
+          [
+            1,
+            2,
+            0,
+            1
+          ]
+        ]
+      ],
+      "same_offset_parent": true,
+      "step": 24406
+    },
+    {
+      "arm": "RWEL_OWN",
+      "child": [
+        1,
+        1,
+        2,
+        [
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "child_effect": [
+        [
+          1,
+          14,
+          1,
+          2
+        ]
+      ],
+      "child_outside_own_word": false,
+      "child_target": [
+        1,
+        14
+      ],
+      "fixture": 24402,
+      "parents": [
+        [
+          1,
+          1,
+          0,
+          [
+            1,
+            1,
+            2,
+            0
+          ]
+        ],
+        [
+          1,
+          1,
+          1,
+          [
+            1,
+            2,
+            0,
+            1
+          ]
+        ]
+      ],
+      "same_offset_parent": false,
+      "step": 24406
+    },
+    {
+      "arm": "RWEL_OWN",
+      "child": [
+        1,
+        1,
+        3,
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "child_effect": [],
+      "child_outside_own_word": false,
+      "child_target": [
+        1,
+        12
+      ],
+      "fixture": 24402,
+      "parents": [
+        [
+          1,
+          1,
+          1,
+          [
+            1,
+            2,
+            0,
+            1
+          ]
+        ]
+      ],
+      "same_offset_parent": false,
+      "step": 24406
+    },
+    {
+      "arm": "RWEL_OWN",
+      "child": [
+        1,
+        1,
+        37,
+        [
+          2,
+          1,
+          0,
+          0
+        ]
+      ],
+      "child_effect": [
+        [
+          1,
+          47,
+          1,
+          2
+        ]
+      ],
+      "child_outside_own_word": false,
+      "child_target": [
+        1,
+        47
+      ],
+      "fixture": 24402,
+      "parents": [
+        [
+          1,
+          1,
+          37,
+          [
+            1,
+            1,
+            0,
+            0
+          ]
+        ]
+      ],
+      "same_offset_parent": true,
+      "step": 24406
+    },
+    {
+      "arm": "RWEL_OWN",
+      "child": [
+        1,
+        1,
+        42,
+        [
+          0,
+          1,
+          2,
+          2
+        ]
+      ],
+      "child_effect": [],
+      "child_outside_own_word": false,
+      "child_target": [
+        1,
+        54
+      ],
+      "fixture": 24402,
+      "parents": [
+        [
+          1,
+          1,
+          42,
+          [
+            0,
+            0,
+            2,
+            1
+          ]
+        ],
+        [
+          1,
+          1,
+          44,
+          [
+            2,
+            1,
+            0,
+            0
+          ]
+        ]
+      ],
+      "same_offset_parent": true,
+      "step": 24406
+    },
+    {
+      "arm": "RWEL_OWN",
+      "child": [
+        1,
+        1,
+        43,
+        [
+          1,
+          2,
+          2,
+          1
+        ]
+      ],
+      "child_effect": [
+        [
+          1,
+          52,
+          1,
+          2
+        ]
+      ],
+      "child_outside_own_word": false,
+      "child_target": [
+        1,
+        52
+      ],
+      "fixture": 24402,
+      "parents": [
+        [
+          1,
+          1,
+          42,
+          [
+            0,
+            0,
+            2,
+            1
+          ]
+        ],
+        [
+          1,
+          1,
+          44,
+          [
+            2,
+            1,
+            0,
+            0
+          ]
+        ]
+      ],
+      "same_offset_parent": false,
+      "step": 24406
+    },
+    {
+      "arm": "RWEL_OWN",
+      "child": [
+        1,
+        1,
+        44,
+        [
+          2,
+          2,
+          1,
+          0
+        ]
+      ],
+      "child_effect": [],
+      "child_outside_own_word": false,
+      "child_target": [
+        1,
+        54
+      ],
+      "fixture": 24402,
+      "parents": [
+        [
+          1,
+          1,
+          44,
+          [
+            2,
+            1,
+            0,
+            0
+          ]
+        ]
+      ],
+      "same_offset_parent": true,
+      "step": 24406
+    },
+    {
+      "arm": "RWEL_OWN",
+      "child": [
+        1,
+        1,
+        45,
+        [
+          2,
+          1,
+          0,
+          0
+        ]
+      ],
+      "child_effect": [
+        [
+          1,
+          55,
+          1,
+          2
+        ]
+      ],
+      "child_outside_own_word": false,
+      "child_target": [
+        1,
+        55
+      ],
+      "fixture": 24402,
+      "parents": [
+        [
+          1,
+          1,
+          44,
+          [
+            2,
+            1,
+            0,
+            0
+          ]
+        ]
+      ],
+      "same_offset_parent": false,
+      "step": 24406
+    },
+    {
+      "arm": "RWEL_OWN",
+      "child": [
+        1,
+        1,
+        50,
+        [
+          1,
+          2,
+          1,
+          1
+        ]
+      ],
+      "child_effect": [],
+      "child_outside_own_word": false,
+      "child_target": [
+        1,
+        62
+      ],
+      "fixture": 24402,
+      "parents": [
+        [
+          1,
+          1,
+          50,
+          [
+            0,
+            1,
+            1,
+            0
+          ]
+        ],
+        [
+          1,
+          1,
+          51,
+          [
+            1,
+            1,
+            0,
+            0
+          ]
+        ],
+        [
+          1,
+          1,
+          52,
+          [
+            1,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "same_offset_parent": true,
+      "step": 24406
+    },
+    {
+      "arm": "RWEL_OWN",
+      "child": [
+        1,
+        1,
+        51,
+        [
+          2,
+          1,
+          1,
+          0
+        ]
+      ],
+      "child_effect": [],
+      "child_outside_own_word": false,
+      "child_target": [
+        1,
+        62
+      ],
+      "fixture": 24402,
+      "parents": [
+        [
+          1,
+          1,
+          51,
+          [
+            1,
+            1,
+            0,
+            0
+          ]
+        ],
+        [
+          1,
+          1,
+          52,
+          [
+            1,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "same_offset_parent": true,
+      "step": 24406
+    },
+    {
+      "arm": "RWEL_OWN",
+      "child": [
+        1,
+        1,
+        52,
+        [
+          1,
+          1,
+          0,
+          1
+        ]
+      ],
+      "child_effect": [
+        [
+          1,
+          64,
+          1,
+          2
+        ]
+      ],
+      "child_outside_own_word": false,
+      "child_target": [
+        1,
+        64
+      ],
+      "fixture": 24402,
+      "parents": [
+        [
+          1,
+          1,
+          52,
+          [
+            1,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "same_offset_parent": true,
+      "step": 24406
+    },
+    {
+      "arm": "RWEL_OWN",
+      "child": [
+        1,
+        1,
+        53,
+        [
+          1,
+          0,
+          1,
+          2
+        ]
+      ],
+      "child_effect": [],
+      "child_outside_own_word": false,
+      "child_target": [
+        1,
+        62
+      ],
+      "fixture": 24402,
+      "parents": [
+        [
+          1,
+          1,
+          52,
+          [
+            1,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "same_offset_parent": false,
+      "step": 24406
+    },
+    {
+      "arm": "RWEL_OWN",
+      "child": [
+        1,
+        1,
+        69,
+        [
+          2,
+          0,
+          2,
+          1
+        ]
+      ],
+      "child_effect": [
+        [
+          1,
+          81,
+          1,
+          2
+        ]
+      ],
+      "child_outside_own_word": false,
+      "child_target": [
+        1,
+        81
+      ],
+      "fixture": 24402,
+      "parents": [
+        [
+          1,
+          1,
+          69,
+          [
+            2,
+            0,
+            1,
+            1
+          ]
+        ]
+      ],
+      "same_offset_parent": true,
+      "step": 24406
+    },
+    {
+      "arm": "RWEL_ALL",
+      "child": [
+        1,
+        1,
+        54,
+        [
+          2,
+          2,
+          2,
+          2
+        ]
+      ],
+      "child_effect": [
+        [
+          1,
+          51,
+          2,
+          0
+        ]
+      ],
+      "child_outside_own_word": true,
+      "child_target": [
+        1,
+        51
+      ],
+      "fixture": 28309,
+      "parents": [
+        [
+          1,
+          1,
+          0,
+          [
+            0,
+            1,
+            0,
+            2
+          ]
+        ]
+      ],
+      "same_offset_parent": false,
+      "step": 28312
+    },
+    {
+      "arm": "RWEL_ALL",
+      "child": [
+        1,
+        1,
+        37,
+        [
+          2,
+          1,
+          1,
+          0
+        ]
+      ],
+      "child_effect": [],
+      "child_outside_own_word": true,
+      "child_target": [
+        1,
+        60
+      ],
+      "fixture": 28309,
+      "parents": [
+        [
+          1,
+          1,
+          51,
+          [
+            1,
+            2,
+            2,
+            2
+          ]
+        ]
+      ],
+      "same_offset_parent": false,
+      "step": 28313
+    },
+    {
+      "arm": "RWEL_ALL",
+      "child": [
+        1,
+        1,
+        42,
+        [
+          0,
+          2,
+          2,
+          0
+        ]
+      ],
+      "child_effect": [
+        [
+          1,
+          75,
+          1,
+          2
+        ]
+      ],
+      "child_outside_own_word": true,
+      "child_target": [
+        1,
+        75
+      ],
+      "fixture": 28309,
+      "parents": [
+        [
+          1,
+          1,
+          54,
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ]
+      ],
+      "same_offset_parent": false,
+      "step": 28313
+    },
+    {
+      "arm": "RWEL_OWN",
+      "child": [
+        1,
+        1,
+        0,
+        [
+          0,
+          2,
+          0,
+          1
+        ]
+      ],
+      "child_effect": [
+        [
+          1,
+          10,
+          2,
+          0
+        ]
+      ],
+      "child_outside_own_word": false,
+      "child_target": [
+        1,
+        10
+      ],
+      "fixture": 28309,
+      "parents": [
+        [
+          1,
+          1,
+          1,
+          [
+            1,
+            0,
+            0,
+            1
+          ]
+        ]
+      ],
+      "same_offset_parent": false,
+      "step": 28312
+    },
+    {
+      "arm": "RWEL_OWN",
+      "child": [
+        1,
+        1,
+        1,
+        [
+          2,
+          0,
+          1,
+          1
+        ]
+      ],
+      "child_effect": [],
+      "child_outside_own_word": false,
+      "child_target": [
+        1,
+        12
+      ],
+      "fixture": 28309,
+      "parents": [
+        [
+          1,
+          1,
+          1,
+          [
+            1,
+            0,
+            0,
+            1
+          ]
+        ]
+      ],
+      "same_offset_parent": true,
+      "step": 28312
+    },
+    {
+      "arm": "RWEL_OWN",
+      "child": [
+        1,
+        1,
+        2,
+        [
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "child_effect": [
+        [
+          1,
+          14,
+          1,
+          2
+        ]
+      ],
+      "child_outside_own_word": false,
+      "child_target": [
+        1,
+        14
+      ],
+      "fixture": 28309,
+      "parents": [
+        [
+          1,
+          1,
+          3,
+          [
+            0,
+            1,
+            0,
+            1
+          ]
+        ]
+      ],
+      "same_offset_parent": false,
+      "step": 28312
+    },
+    {
+      "arm": "RWEL_OWN",
+      "child": [
+        1,
+        1,
+        3,
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "child_effect": [],
+      "child_outside_own_word": false,
+      "child_target": [
+        1,
+        12
+      ],
+      "fixture": 28309,
+      "parents": [
+        [
+          1,
+          1,
+          3,
+          [
+            0,
+            1,
+            0,
+            1
+          ]
+        ]
+      ],
+      "same_offset_parent": true,
+      "step": 28312
+    },
+    {
+      "arm": "RWEL_OWN",
+      "child": [
+        1,
+        1,
+        13,
+        [
+          0,
+          1,
+          1,
+          2
+        ]
+      ],
+      "child_effect": [
+        [
+          1,
+          24,
+          1,
+          2
+        ]
+      ],
+      "child_outside_own_word": false,
+      "child_target": [
+        1,
+        24
+      ],
+      "fixture": 28309,
+      "parents": [
+        [
+          1,
+          1,
+          13,
+          [
+            0,
+            0,
+            0,
+            2
+          ]
+        ],
+        [
+          1,
+          1,
+          14,
+          [
+            0,
+            0,
+            2,
+            2
+          ]
+        ]
+      ],
+      "same_offset_parent": true,
+      "step": 28312
+    },
+    {
+      "arm": "RWEL_OWN",
+      "child": [
+        1,
+        1,
+        14,
+        [
+          1,
+          1,
+          2,
+          2
+        ]
+      ],
+      "child_effect": [
+        [
+          1,
+          23,
+          1,
+          2
+        ]
+      ],
+      "child_outside_own_word": false,
+      "child_target": [
+        1,
+        23
+      ],
+      "fixture": 28309,
+      "parents": [
+        [
+          1,
+          1,
+          13,
+          [
+            0,
+            0,
+            0,
+            2
+          ]
+        ],
+        [
+          1,
+          1,
+          14,
+          [
+            0,
+            0,
+            2,
+            2
+          ]
+        ]
+      ],
+      "same_offset_parent": true,
+      "step": 28312
+    },
+    {
+      "arm": "RWEL_OWN",
+      "child": [
+        1,
+        1,
+        37,
+        [
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "child_effect": [
+        [
+          1,
+          46,
+          1,
+          2
+        ]
+      ],
+      "child_outside_own_word": false,
+      "child_target": [
+        1,
+        46
+      ],
+      "fixture": 28309,
+      "parents": [
+        [
+          1,
+          1,
+          37,
+          [
+            1,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "same_offset_parent": true,
+      "step": 28312
+    },
+    {
+      "arm": "RWEL_OWN",
+      "child": [
+        1,
+        1,
+        42,
+        [
+          0,
+          0,
+          2,
+          1
+        ]
+      ],
+      "child_effect": [
+        [
+          1,
+          52,
+          0,
+          1
+        ]
+      ],
+      "child_outside_own_word": false,
+      "child_target": [
+        1,
+        52
+      ],
+      "fixture": 28309,
+      "parents": [
+        [
+          1,
+          1,
+          42,
+          [
+            2,
+            0,
+            2,
+            0
+          ]
+        ],
+        [
+          1,
+          1,
+          43,
+          [
+            0,
+            2,
+            0,
+            0
+          ]
+        ]
+      ],
+      "same_offset_parent": true,
+      "step": 28312
+    },
+    {
+      "arm": "RWEL_OWN",
+      "child": [
+        1,
+        1,
+        43,
+        [
+          0,
+          2,
+          1,
+          0
+        ]
+      ],
+      "child_effect": [],
+      "child_outside_own_word": false,
+      "child_target": [
+        1,
+        55
+      ],
+      "fixture": 28309,
+      "parents": [
+        [
+          1,
+          1,
+          43,
+          [
+            0,
+            2,
+            0,
+            0
+          ]
+        ]
+      ],
+      "same_offset_parent": true,
+      "step": 28312
+    },
+    {
+      "arm": "RWEL_OWN",
+      "child": [
+        1,
+        1,
+        44,
+        [
+          2,
+          1,
+          0,
+          0
+        ]
+      ],
+      "child_effect": [
+        [
+          1,
+          54,
+          1,
+          2
+        ]
+      ],
+      "child_outside_own_word": false,
+      "child_target": [
+        1,
+        54
+      ],
+      "fixture": 28309,
+      "parents": [
+        [
+          1,
+          1,
+          43,
+          [
+            0,
+            2,
+            0,
+            0
+          ]
+        ]
+      ],
+      "same_offset_parent": false,
+      "step": 28312
+    },
+    {
+      "arm": "RWEL_OWN",
+      "child": [
+        1,
+        1,
+        45,
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "child_effect": [],
+      "child_outside_own_word": false,
+      "child_target": [
+        1,
+        55
+      ],
+      "fixture": 28309,
+      "parents": [
+        [
+          1,
+          1,
+          43,
+          [
+            0,
+            2,
+            0,
+            0
+          ]
+        ]
+      ],
+      "same_offset_parent": false,
+      "step": 28312
+    },
+    {
+      "arm": "RWEL_OWN",
+      "child": [
+        1,
+        1,
+        50,
+        [
+          0,
+          1,
+          1,
+          0
+        ]
+      ],
+      "child_effect": [
+        [
+          1,
+          59,
+          0,
+          1
+        ]
+      ],
+      "child_outside_own_word": false,
+      "child_target": [
+        1,
+        59
+      ],
+      "fixture": 28309,
+      "parents": [
+        [
+          1,
+          1,
+          50,
+          [
+            0,
+            0,
+            0,
+            2
+          ]
+        ],
+        [
+          1,
+          1,
+          51,
+          [
+            0,
+            0,
+            2,
+            2
+          ]
+        ]
+      ],
+      "same_offset_parent": true,
+      "step": 28312
+    },
+    {
+      "arm": "RWEL_OWN",
+      "child": [
+        1,
+        1,
+        51,
+        [
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "child_effect": [
+        [
+          1,
+          60,
+          1,
+          2
+        ]
+      ],
+      "child_outside_own_word": false,
+      "child_target": [
+        1,
+        60
+      ],
+      "fixture": 28309,
+      "parents": [
+        [
+          1,
+          1,
+          50,
+          [
+            0,
+            0,
+            0,
+            2
+          ]
+        ],
+        [
+          1,
+          1,
+          51,
+          [
+            0,
+            0,
+            2,
+            2
+          ]
+        ],
+        [
+          1,
+          1,
+          52,
+          [
+            0,
+            2,
+            2,
+            2
+          ]
+        ]
+      ],
+      "same_offset_parent": true,
+      "step": 28312
+    },
+    {
+      "arm": "RWEL_OWN",
+      "child": [
+        1,
+        1,
+        52,
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "child_effect": [
+        [
+          1,
+          62,
+          0,
+          1
+        ]
+      ],
+      "child_outside_own_word": false,
+      "child_target": [
+        1,
+        62
+      ],
+      "fixture": 28309,
+      "parents": [
+        [
+          1,
+          1,
+          50,
+          [
+            0,
+            0,
+            0,
+            2
+          ]
+        ],
+        [
+          1,
+          1,
+          52,
+          [
+            0,
+            2,
+            2,
+            2
+          ]
+        ]
+      ],
+      "same_offset_parent": true,
+      "step": 28312
+    },
+    {
+      "arm": "RWEL_OWN",
+      "child": [
+        1,
+        1,
+        53,
+        [
+          0,
+          0,
+          0,
+          2
+        ]
+      ],
+      "child_effect": [],
+      "child_outside_own_word": false,
+      "child_target": [
+        1,
+        64
+      ],
+      "fixture": 28309,
+      "parents": [
+        [
+          1,
+          1,
+          52,
+          [
+            0,
+            2,
+            2,
+            2
+          ]
+        ]
+      ],
+      "same_offset_parent": false,
+      "step": 28312
+    }
+  ],
+  "causal_link_stats": {
+    "RWEL_ALL": {
+      "causal_child_outside_own_word": 15,
+      "child_material_causal": 15,
+      "child_outside_own_word": 19,
+      "different_offset_parent": 18,
+      "links_total": 19,
+      "same_offset_parent": 1
+    },
+    "RWEL_OWN": {
+      "child_material_causal": 134,
+      "child_outside_own_word": 0,
+      "different_offset_parent": 99,
+      "links_total": 247,
+      "same_offset_parent": 148
+    }
+  },
+  "inputs": {
+    "d_r15_lineage_gz_sha256": "2c6b2aafb24eb7d298bad0f8c94a2361d11377df4b903ec5153f613e99ba200e",
+    "d_r15_lineage_raw_sha256": "7634581bdb29eecd7909edf18c5c7e6d3ed7d87e6c1682020d1a1c0c19530bc4",
+    "d_r15_version_gz_sha256": "4980f2c1f0d6da9496f4cbe729a9acfd537e0cf009bf35528e995c4096318a45",
+    "d_r15_version_raw_sha256": "862eb32ee8c8adf85c02482dc27317933356fa9e361489867f1299eefc370e93",
+    "r15_script_sha256": "1921c52bf59094dc8cdf0fc10c918815400fbb3a3a451c52b576acce048fc88c"
+  },
+  "native_calls": [],
+  "new_version_event_stats": {
+    "RWEL_ALL": {
+      "causal_inside_own_word": 3,
+      "causal_material": 105,
+      "causal_outside_own_word": 102,
+      "events": 122,
+      "formed_prior_parent": 19,
+      "history_only": 2,
+      "noncausal": 17
+    },
+    "RWEL_OWN": {
+      "causal_inside_own_word": 230,
+      "causal_material": 230,
+      "causal_outside_own_word": 0,
+      "events": 379,
+      "formed_prior_parent": 247,
+      "history_only": 5,
+      "noncausal": 149
+    }
+  },
+  "regression_trace_records": [
+    {
+      "arm": "RWEL_ALL",
+      "next_differs_from_frozen": true,
+      "next_legal": true,
+      "next_reads": {
+        "keys_token": 1,
+        "token": 1
+      },
+      "next_status": "COMMIT",
+      "other_material_keys": [
+        [
+          1,
+          54
+        ],
+        [
+          1,
+          59
+        ]
+      ],
+      "row_diff_count": 2,
+      "same_step_reads": {
+        "keys_token": 3,
+        "token": 2
+      },
+      "step": 12395,
+      "target": [
+        1,
+        56,
+        0
+      ]
+    },
+    {
+      "arm": "RWEL_OWN",
+      "next_differs_from_frozen": true,
+      "next_legal": true,
+      "next_reads": {
+        "keys_token": 4,
+        "token": 3
+      },
+      "next_status": "COMMIT",
+      "other_material_keys": [
+        [
+          1,
+          51
+        ],
+        [
+          1,
+          54
+        ]
+      ],
+      "row_diff_count": 2,
+      "same_step_reads": {
+        "keys_token": 3,
+        "token": 2
+      },
+      "step": 12395,
+      "target": [
+        1,
+        56,
+        0
+      ]
+    },
+    {
+      "arm": "RWEL_ALL",
+      "next_differs_from_frozen": true,
+      "next_legal": true,
+      "next_reads": {
+        "keys_token": 3,
+        "token": 2
+      },
+      "next_status": "COMMIT",
+      "other_material_keys": [
+        [
+          1,
+          53
+        ],
+        [
+          1,
+          54
+        ],
+        [
+          1,
+          59
+        ]
+      ],
+      "row_diff_count": 3,
+      "same_step_reads": {
+        "keys_token": 7,
+        "token": 3
+      },
+      "step": 12555,
+      "target": [
+        1,
+        57,
+        0
+      ]
+    },
+    {
+      "arm": "RWEL_OWN",
+      "next_differs_from_frozen": true,
+      "next_legal": true,
+      "next_reads": {
+        "keys_token": 8,
+        "token": 4
+      },
+      "next_status": "COMMIT",
+      "other_material_keys": [
+        [
+          1,
+          51
+        ],
+        [
+          1,
+          53
+        ],
+        [
+          1,
+          54
+        ]
+      ],
+      "row_diff_count": 3,
+      "same_step_reads": {
+        "keys_token": 7,
+        "token": 3
+      },
+      "step": 12555,
+      "target": [
+        1,
+        57,
+        0
+      ]
+    },
+    {
+      "arm": "RWEL_ALL",
+      "next_differs_from_frozen": true,
+      "next_legal": true,
+      "next_reads": {
+        "keys_token": 3,
+        "token": 2
+      },
+      "next_status": "COMMIT",
+      "other_material_keys": [
+        [
+          1,
+          53
+        ],
+        [
+          1,
+          54
+        ],
+        [
+          1,
+          59
+        ]
+      ],
+      "row_diff_count": 3,
+      "same_step_reads": {
+        "keys_token": 8,
+        "token": 4
+      },
+      "step": 13018,
+      "target": [
+        1,
+        60,
+        2
+      ]
+    },
+    {
+      "arm": "RWEL_OWN",
+      "next_differs_from_frozen": true,
+      "next_legal": true,
+      "next_reads": {
+        "keys_token": 8,
+        "token": 4
+      },
+      "next_status": "COMMIT",
+      "other_material_keys": [
+        [
+          1,
+          51
+        ],
+        [
+          1,
+          53
+        ],
+        [
+          1,
+          54
+        ]
+      ],
+      "row_diff_count": 3,
+      "same_step_reads": {
+        "keys_token": 8,
+        "token": 4
+      },
+      "step": 13018,
+      "target": [
+        1,
+        60,
+        2
+      ]
+    },
+    {
+      "arm": "RWEL_ALL",
+      "next_differs_from_frozen": true,
+      "next_legal": true,
+      "next_reads": {
+        "keys_token": 4,
+        "token": 3
+      },
+      "next_status": "COMMIT",
+      "other_material_keys": [
+        [
+          1,
+          53
+        ],
+        [
+          1,
+          54
+        ],
+        [
+          1,
+          59
+        ]
+      ],
+      "row_diff_count": 3,
+      "same_step_reads": {
+        "keys_token": 8,
+        "token": 4
+      },
+      "step": 13340,
+      "target": [
+        1,
+        62,
+        2
+      ]
+    },
+    {
+      "arm": "RWEL_OWN",
+      "next_differs_from_frozen": true,
+      "next_legal": true,
+      "next_reads": {
+        "keys_token": 8,
+        "token": 4
+      },
+      "next_status": "COMMIT",
+      "other_material_keys": [
+        [
+          1,
+          51
+        ],
+        [
+          1,
+          53
+        ],
+        [
+          1,
+          54
+        ]
+      ],
+      "row_diff_count": 3,
+      "same_step_reads": {
+        "keys_token": 8,
+        "token": 4
+      },
+      "step": 13340,
+      "target": [
+        1,
+        62,
+        2
+      ]
+    },
+    {
+      "arm": "RWEL_ALL",
+      "next_differs_from_frozen": true,
+      "next_legal": true,
+      "next_reads": {
+        "keys_token": 4,
+        "token": 3
+      },
+      "next_status": "COMMIT",
+      "other_material_keys": [
+        [
+          1,
+          53
+        ],
+        [
+          1,
+          54
+        ],
+        [
+          1,
+          59
+        ]
+      ],
+      "row_diff_count": 3,
+      "same_step_reads": {
+        "keys_token": 8,
+        "token": 4
+      },
+      "step": 13415,
+      "target": [
+        1,
+        63,
+        2
+      ]
+    },
+    {
+      "arm": "RWEL_OWN",
+      "next_differs_from_frozen": true,
+      "next_legal": true,
+      "next_reads": {
+        "keys_token": 10,
+        "token": 6
+      },
+      "next_status": "COMMIT",
+      "other_material_keys": [
+        [
+          1,
+          51
+        ],
+        [
+          1,
+          53
+        ],
+        [
+          1,
+          54
+        ],
+        [
+          1,
+          61
+        ]
+      ],
+      "row_diff_count": 4,
+      "same_step_reads": {
+        "keys_token": 9,
+        "token": 5
+      },
+      "step": 13415,
+      "target": [
+        1,
+        63,
+        2
+      ]
+    },
+    {
+      "arm": "RWEL_ALL",
+      "next_differs_from_frozen": true,
+      "next_legal": true,
+      "next_reads": {
+        "keys_token": 5,
+        "token": 4
+      },
+      "next_status": "COMMIT",
+      "other_material_keys": [
+        [
+          1,
+          48
+        ],
+        [
+          1,
+          53
+        ],
+        [
+          1,
+          54
+        ],
+        [
+          1,
+          59
+        ]
+      ],
+      "row_diff_count": 4,
+      "same_step_reads": {
+        "keys_token": 9,
+        "token": 5
+      },
+      "step": 13633,
+      "target": [
+        1,
+        64,
+        2
+      ]
+    },
+    {
+      "arm": "RWEL_OWN",
+      "next_differs_from_frozen": true,
+      "next_legal": true,
+      "next_reads": {
+        "keys_token": 13,
+        "token": 7
+      },
+      "next_status": "COMMIT",
+      "other_material_keys": [
+        [
+          1,
+          51
+        ],
+        [
+          1,
+          53
+        ],
+        [
+          1,
+          54
+        ],
+        [
+          1,
+          60
+        ],
+        [
+          1,
+          61
+        ]
+      ],
+      "row_diff_count": 5,
+      "same_step_reads": {
+        "keys_token": 12,
+        "token": 6
+      },
+      "step": 13633,
+      "target": [
+        1,
+        64,
+        2
+      ]
+    },
+    {
+      "arm": "RWEL_ALL",
+      "next_differs_from_frozen": true,
+      "next_legal": true,
+      "next_reads": {
+        "keys_token": 7,
+        "token": 5
+      },
+      "next_status": "COMMIT",
+      "other_material_keys": [
+        [
+          1,
+          48
+        ],
+        [
+          1,
+          53
+        ],
+        [
+          1,
+          54
+        ],
+        [
+          1,
+          59
+        ]
+      ],
+      "row_diff_count": 4,
+      "same_step_reads": {
+        "keys_token": 9,
+        "token": 5
+      },
+      "step": 14602,
+      "target": [
+        1,
+        66,
+        1
+      ]
+    },
+    {
+      "arm": "RWEL_OWN",
+      "next_differs_from_frozen": true,
+      "next_legal": true,
+      "next_reads": {
+        "keys_token": 17,
+        "token": 8
+      },
+      "next_status": "COMMIT",
+      "other_material_keys": [
+        [
+          1,
+          51
+        ],
+        [
+          1,
+          53
+        ],
+        [
+          1,
+          54
+        ],
+        [
+          1,
+          60
+        ],
+        [
+          1,
+          61
+        ],
+        [
+          1,
+          62
+        ]
+      ],
+      "row_diff_count": 6,
+      "same_step_reads": {
+        "keys_token": 15,
+        "token": 7
+      },
+      "step": 14602,
+      "target": [
+        1,
+        66,
+        1
+      ]
+    },
+    {
+      "arm": "RWEL_ALL",
+      "next_differs_from_frozen": true,
+      "next_legal": true,
+      "next_reads": {
+        "keys_token": 7,
+        "token": 5
+      },
+      "next_status": "COMMIT",
+      "other_material_keys": [
+        [
+          1,
+          48
+        ],
+        [
+          1,
+          53
+        ],
+        [
+          1,
+          54
+        ],
+        [
+          1,
+          59
+        ]
+      ],
+      "row_diff_count": 4,
+      "same_step_reads": {
+        "keys_token": 9,
+        "token": 5
+      },
+      "step": 17012,
+      "target": [
+        1,
+        25,
+        0
+      ]
+    },
+    {
+      "arm": "RWEL_OWN",
+      "next_differs_from_frozen": true,
+      "next_legal": true,
+      "next_reads": {
+        "keys_token": 13,
+        "token": 7
+      },
+      "next_status": "COMMIT",
+      "other_material_keys": [
+        [
+          1,
+          51
+        ],
+        [
+          1,
+          53
+        ],
+        [
+          1,
+          54
+        ],
+        [
+          1,
+          60
+        ],
+        [
+          1,
+          61
+        ]
+      ],
+      "row_diff_count": 5,
+      "same_step_reads": {
+        "keys_token": 12,
+        "token": 6
+      },
+      "step": 17012,
+      "target": [
+        1,
+        25,
+        0
+      ]
+    },
+    {
+      "arm": "RWEL_ALL",
+      "next_differs_from_frozen": true,
+      "next_legal": true,
+      "next_reads": {
+        "keys_token": 7,
+        "token": 5
+      },
+      "next_status": "COMMIT",
+      "other_material_keys": [
+        [
+          1,
+          48
+        ],
+        [
+          1,
+          53
+        ],
+        [
+          1,
+          54
+        ],
+        [
+          1,
+          59
+        ]
+      ],
+      "row_diff_count": 4,
+      "same_step_reads": {
+        "keys_token": 9,
+        "token": 5
+      },
+      "step": 17257,
+      "target": [
+        1,
+        93,
+        1
+      ]
+    },
+    {
+      "arm": "RWEL_OWN",
+      "next_differs_from_frozen": true,
+      "next_legal": true,
+      "next_reads": {
+        "keys_token": 13,
+        "token": 7
+      },
+      "next_status": "COMMIT",
+      "other_material_keys": [
+        [
+          1,
+          51
+        ],
+        [
+          1,
+          53
+        ],
+        [
+          1,
+          54
+        ],
+        [
+          1,
+          60
+        ],
+        [
+          1,
+          61
+        ]
+      ],
+      "row_diff_count": 5,
+      "same_step_reads": {
+        "keys_token": 12,
+        "token": 6
+      },
+      "step": 17257,
+      "target": [
+        1,
+        93,
+        1
+      ]
+    },
+    {
+      "arm": "RWEL_ALL",
+      "next_differs_from_frozen": true,
+      "next_legal": true,
+      "next_reads": {
+        "keys_token": 6,
+        "token": 6
+      },
+      "next_status": "COMMIT",
+      "other_material_keys": [
+        [
+          1,
+          17
+        ],
+        [
+          1,
+          48
+        ],
+        [
+          1,
+          59
+        ],
+        [
+          1,
+          66
+        ]
+      ],
+      "row_diff_count": 4,
+      "same_step_reads": {
+        "keys_token": 4,
+        "token": 4
+      },
+      "step": 19182,
+      "target": [
+        1,
+        78,
+        2
+      ]
+    },
+    {
+      "arm": "RWEL_OWN",
+      "next_differs_from_frozen": true,
+      "next_legal": true,
+      "next_reads": {
+        "keys_token": 14,
+        "token": 9
+      },
+      "next_status": "COMMIT",
+      "other_material_keys": [
+        [
+          1,
+          10
+        ],
+        [
+          1,
+          13
+        ],
+        [
+          1,
+          52
+        ],
+        [
+          1,
+          53
+        ],
+        [
+          1,
+          60
+        ],
+        [
+          1,
+          61
+        ]
+      ],
+      "row_diff_count": 6,
+      "same_step_reads": {
+        "keys_token": 12,
+        "token": 7
+      },
+      "step": 19182,
+      "target": [
+        1,
+        78,
+        2
+      ]
+    },
+    {
+      "arm": "RWEL_ALL",
+      "next_differs_from_frozen": true,
+      "next_legal": true,
+      "next_reads": {
+        "keys_token": 4,
+        "token": 4
+      },
+      "next_status": "COMMIT",
+      "other_material_keys": [
+        [
+          1,
+          17
+        ],
+        [
+          1,
+          48
+        ],
+        [
+          1,
+          59
+        ]
+      ],
+      "row_diff_count": 3,
+      "same_step_reads": {
+        "keys_token": 3,
+        "token": 3
+      },
+      "step": 20710,
+      "target": [
+        1,
+        15,
+        1
+      ]
+    },
+    {
+      "arm": "RWEL_OWN",
+      "next_differs_from_frozen": true,
+      "next_legal": true,
+      "next_reads": {
+        "keys_token": 13,
+        "token": 9
+      },
+      "next_status": "COMMIT",
+      "other_material_keys": [
+        [
+          1,
+          13
+        ],
+        [
+          1,
+          52
+        ],
+        [
+          1,
+          53
+        ],
+        [
+          1,
+          60
+        ],
+        [
+          1,
+          61
+        ]
+      ],
+      "row_diff_count": 5,
+      "same_step_reads": {
+        "keys_token": 10,
+        "token": 6
+      },
+      "step": 20710,
+      "target": [
+        1,
+        15,
+        1
+      ]
+    },
+    {
+      "arm": "RWEL_ALL",
+      "next_differs_from_frozen": true,
+      "next_legal": true,
+      "next_reads": {
+        "keys_token": 4,
+        "token": 4
+      },
+      "next_status": "COMMIT",
+      "other_material_keys": [
+        [
+          1,
+          17
+        ],
+        [
+          1,
+          48
+        ],
+        [
+          1,
+          59
+        ]
+      ],
+      "row_diff_count": 3,
+      "same_step_reads": {
+        "keys_token": 3,
+        "token": 3
+      },
+      "step": 20998,
+      "target": [
+        1,
+        31,
+        2
+      ]
+    },
+    {
+      "arm": "RWEL_OWN",
+      "next_differs_from_frozen": true,
+      "next_legal": true,
+      "next_reads": {
+        "keys_token": 13,
+        "token": 9
+      },
+      "next_status": "COMMIT",
+      "other_material_keys": [
+        [
+          1,
+          13
+        ],
+        [
+          1,
+          52
+        ],
+        [
+          1,
+          53
+        ],
+        [
+          1,
+          60
+        ],
+        [
+          1,
+          61
+        ]
+      ],
+      "row_diff_count": 5,
+      "same_step_reads": {
+        "keys_token": 11,
+        "token": 7
+      },
+      "step": 20998,
+      "target": [
+        1,
+        31,
+        2
+      ]
+    },
+    {
+      "arm": "RWEL_ALL",
+      "next_differs_from_frozen": true,
+      "next_legal": true,
+      "next_reads": {
+        "keys_token": 6,
+        "token": 5
+      },
+      "next_status": "COMMIT",
+      "other_material_keys": [
+        [
+          1,
+          17
+        ],
+        [
+          1,
+          48
+        ],
+        [
+          1,
+          54
+        ],
+        [
+          1,
+          55
+        ],
+        [
+          1,
+          60
+        ]
+      ],
+      "row_diff_count": 5,
+      "same_step_reads": {
+        "keys_token": 10,
+        "token": 5
+      },
+      "step": 22462,
+      "target": [
+        1,
+        49,
+        0
+      ]
+    },
+    {
+      "arm": "RWEL_OWN",
+      "next_differs_from_frozen": true,
+      "next_legal": true,
+      "next_reads": {
+        "keys_token": 20,
+        "token": 10
+      },
+      "next_status": "COMMIT",
+      "other_material_keys": [
+        [
+          1,
+          13
+        ],
+        [
+          1,
+          52
+        ],
+        [
+          1,
+          53
+        ],
+        [
+          1,
+          54
+        ],
+        [
+          1,
+          55
+        ],
+        [
+          1,
+          60
+        ],
+        [
+          1,
+          61
+        ]
+      ],
+      "row_diff_count": 7,
+      "same_step_reads": {
+        "keys_token": 19,
+        "token": 9
+      },
+      "step": 22462,
+      "target": [
+        1,
+        49,
+        0
+      ]
+    },
+    {
+      "arm": "RWEL_ALL",
+      "next_differs_from_frozen": true,
+      "next_legal": true,
+      "next_reads": {
+        "keys_token": 6,
+        "token": 5
+      },
+      "next_status": "COMMIT",
+      "other_material_keys": [
+        [
+          1,
+          17
+        ],
+        [
+          1,
+          46
+        ],
+        [
+          1,
+          48
+        ],
+        [
+          1,
+          49
+        ],
+        [
+          1,
+          54
+        ],
+        [
+          1,
+          55
+        ],
+        [
+          1,
+          60
+        ]
+      ],
+      "row_diff_count": 7,
+      "same_step_reads": {
+        "keys_token": 14,
+        "token": 7
+      },
+      "step": 22704,
+      "target": [
+        1,
+        81,
+        0
+      ]
+    },
+    {
+      "arm": "RWEL_OWN",
+      "next_differs_from_frozen": true,
+      "next_legal": true,
+      "next_reads": {
+        "keys_token": 25,
+        "token": 12
+      },
+      "next_status": "COMMIT",
+      "other_material_keys": [
+        [
+          1,
+          12
+        ],
+        [
+          1,
+          13
+        ],
+        [
+          1,
+          46
+        ],
+        [
+          1,
+          52
+        ],
+        [
+          1,
+          53
+        ],
+        [
+          1,
+          54
+        ],
+        [
+          1,
+          55
+        ],
+        [
+          1,
+          60
+        ],
+        [
+          1,
+          61
+        ]
+      ],
+      "row_diff_count": 9,
+      "same_step_reads": {
+        "keys_token": 24,
+        "token": 11
+      },
+      "step": 22704,
+      "target": [
+        1,
+        81,
+        0
+      ]
+    },
+    {
+      "arm": "RWEL_ALL",
+      "next_differs_from_frozen": true,
+      "next_legal": true,
+      "next_reads": {
+        "keys_token": 6,
+        "token": 5
+      },
+      "next_status": "COMMIT",
+      "other_material_keys": [
+        [
+          1,
+          17
+        ],
+        [
+          1,
+          46
+        ],
+        [
+          1,
+          48
+        ],
+        [
+          1,
+          49
+        ],
+        [
+          1,
+          54
+        ],
+        [
+          1,
+          55
+        ],
+        [
+          1,
+          60
+        ],
+        [
+          1,
+          80
+        ]
+      ],
+      "row_diff_count": 8,
+      "same_step_reads": {
+        "keys_token": 15,
+        "token": 8
+      },
+      "step": 23608,
+      "target": [
+        1,
+        84,
+        2
+      ]
+    },
+    {
+      "arm": "RWEL_OWN",
+      "next_differs_from_frozen": true,
+      "next_legal": true,
+      "next_reads": {
+        "keys_token": 22,
+        "token": 12
+      },
+      "next_status": "COMMIT",
+      "other_material_keys": [
+        [
+          1,
+          13
+        ],
+        [
+          1,
+          46
+        ],
+        [
+          1,
+          52
+        ],
+        [
+          1,
+          53
+        ],
+        [
+          1,
+          54
+        ],
+        [
+          1,
+          55
+        ],
+        [
+          1,
+          60
+        ],
+        [
+          1,
+          61
+        ],
+        [
+          1,
+          80
+        ]
+      ],
+      "row_diff_count": 9,
+      "same_step_reads": {
+        "keys_token": 20,
+        "token": 10
+      },
+      "step": 23608,
+      "target": [
+        1,
+        84,
+        2
+      ]
+    },
+    {
+      "arm": "RWEL_ALL",
+      "next_differs_from_frozen": true,
+      "next_legal": true,
+      "next_reads": {
+        "keys_token": 6,
+        "token": 5
+      },
+      "next_status": "COMMIT",
+      "other_material_keys": [
+        [
+          1,
+          35
+        ],
+        [
+          1,
+          46
+        ],
+        [
+          1,
+          48
+        ],
+        [
+          1,
+          49
+        ],
+        [
+          1,
+          60
+        ],
+        [
+          1,
+          80
+        ]
+      ],
+      "row_diff_count": 6,
+      "same_step_reads": {
+        "keys_token": 9,
+        "token": 6
+      },
+      "step": 26073,
+      "target": [
+        1,
+        87,
+        1
+      ]
+    },
+    {
+      "arm": "RWEL_OWN",
+      "next_differs_from_frozen": true,
+      "next_legal": true,
+      "next_reads": {
+        "keys_token": 17,
+        "token": 11
+      },
+      "next_status": "COMMIT",
+      "other_material_keys": [
+        [
+          1,
+          10
+        ],
+        [
+          1,
+          11
+        ],
+        [
+          1,
+          13
+        ],
+        [
+          1,
+          46
+        ],
+        [
+          1,
+          52
+        ],
+        [
+          1,
+          60
+        ],
+        [
+          1,
+          61
+        ],
+        [
+          1,
+          80
+        ]
+      ],
+      "row_diff_count": 8,
+      "same_step_reads": {
+        "keys_token": 15,
+        "token": 9
+      },
+      "step": 26073,
+      "target": [
+        1,
+        87,
+        1
+      ]
+    },
+    {
+      "arm": "RWEL_ALL",
+      "next_differs_from_frozen": true,
+      "next_legal": true,
+      "next_reads": {
+        "keys_token": 6,
+        "token": 5
+      },
+      "next_status": "COMMIT",
+      "other_material_keys": [
+        [
+          1,
+          35
+        ],
+        [
+          1,
+          46
+        ],
+        [
+          1,
+          48
+        ],
+        [
+          1,
+          49
+        ],
+        [
+          1,
+          60
+        ],
+        [
+          1,
+          80
+        ]
+      ],
+      "row_diff_count": 6,
+      "same_step_reads": {
+        "keys_token": 9,
+        "token": 6
+      },
+      "step": 26292,
+      "target": [
+        1,
+        75,
+        1
+      ]
+    },
+    {
+      "arm": "RWEL_OWN",
+      "next_differs_from_frozen": true,
+      "next_legal": true,
+      "next_reads": {
+        "keys_token": 17,
+        "token": 11
+      },
+      "next_status": "COMMIT",
+      "other_material_keys": [
+        [
+          1,
+          10
+        ],
+        [
+          1,
+          11
+        ],
+        [
+          1,
+          13
+        ],
+        [
+          1,
+          46
+        ],
+        [
+          1,
+          52
+        ],
+        [
+          1,
+          60
+        ],
+        [
+          1,
+          61
+        ],
+        [
+          1,
+          80
+        ]
+      ],
+      "row_diff_count": 8,
+      "same_step_reads": {
+        "keys_token": 15,
+        "token": 9
+      },
+      "step": 26292,
+      "target": [
+        1,
+        75,
+        1
+      ]
+    },
+    {
+      "arm": "RWEL_ALL",
+      "next_differs_from_frozen": true,
+      "next_legal": true,
+      "next_reads": {
+        "keys_token": 6,
+        "token": 5
+      },
+      "next_status": "COMMIT",
+      "other_material_keys": [
+        [
+          1,
+          35
+        ],
+        [
+          1,
+          46
+        ],
+        [
+          1,
+          48
+        ],
+        [
+          1,
+          49
+        ],
+        [
+          1,
+          60
+        ],
+        [
+          1,
+          80
+        ]
+      ],
+      "row_diff_count": 6,
+      "same_step_reads": {
+        "keys_token": 9,
+        "token": 6
+      },
+      "step": 27041,
+      "target": [
+        1,
+        24,
+        2
+      ]
+    },
+    {
+      "arm": "RWEL_OWN",
+      "next_differs_from_frozen": true,
+      "next_legal": true,
+      "next_reads": {
+        "keys_token": 17,
+        "token": 11
+      },
+      "next_status": "COMMIT",
+      "other_material_keys": [
+        [
+          1,
+          10
+        ],
+        [
+          1,
+          11
+        ],
+        [
+          1,
+          13
+        ],
+        [
+          1,
+          46
+        ],
+        [
+          1,
+          52
+        ],
+        [
+          1,
+          60
+        ],
+        [
+          1,
+          61
+        ],
+        [
+          1,
+          80
+        ]
+      ],
+      "row_diff_count": 8,
+      "same_step_reads": {
+        "keys_token": 15,
+        "token": 9
+      },
+      "step": 27041,
+      "target": [
+        1,
+        24,
+        2
+      ]
+    },
+    {
+      "arm": "RWEL_ALL",
+      "next_differs_from_frozen": true,
+      "next_legal": true,
+      "next_reads": {
+        "keys_token": 7,
+        "token": 6
+      },
+      "next_status": "COMMIT",
+      "other_material_keys": [
+        [
+          1,
+          11
+        ],
+        [
+          1,
+          24
+        ],
+        [
+          1,
+          35
+        ],
+        [
+          1,
+          46
+        ],
+        [
+          1,
+          48
+        ],
+        [
+          1,
+          49
+        ],
+        [
+          1,
+          60
+        ],
+        [
+          1,
+          80
+        ]
+      ],
+      "row_diff_count": 8,
+      "same_step_reads": {
+        "keys_token": 13,
+        "token": 8
+      },
+      "step": 27768,
+      "target": [
+        1,
+        28,
+        2
+      ]
+    },
+    {
+      "arm": "RWEL_OWN",
+      "next_differs_from_frozen": true,
+      "next_legal": true,
+      "next_reads": {
+        "keys_token": 21,
+        "token": 13
+      },
+      "next_status": "COMMIT",
+      "other_material_keys": [
+        [
+          1,
+          10
+        ],
+        [
+          1,
+          11
+        ],
+        [
+          1,
+          13
+        ],
+        [
+          1,
+          23
+        ],
+        [
+          1,
+          24
+        ],
+        [
+          1,
+          46
+        ],
+        [
+          1,
+          52
+        ],
+        [
+          1,
+          60
+        ],
+        [
+          1,
+          61
+        ],
+        [
+          1,
+          80
+        ]
+      ],
+      "row_diff_count": 10,
+      "same_step_reads": {
+        "keys_token": 19,
+        "token": 11
+      },
+      "step": 27768,
+      "target": [
+        1,
+        28,
+        2
+      ]
+    },
+    {
+      "arm": "RWEL_ALL",
+      "next_differs_from_frozen": true,
+      "next_legal": true,
+      "next_reads": {
+        "keys_token": 8,
+        "token": 7
+      },
+      "next_status": "COMMIT",
+      "other_material_keys": [
+        [
+          1,
+          11
+        ],
+        [
+          1,
+          24
+        ],
+        [
+          1,
+          35
+        ],
+        [
+          1,
+          46
+        ],
+        [
+          1,
+          48
+        ],
+        [
+          1,
+          49
+        ],
+        [
+          1,
+          60
+        ],
+        [
+          1,
+          80
+        ]
+      ],
+      "row_diff_count": 8,
+      "same_step_reads": {
+        "keys_token": 13,
+        "token": 8
+      },
+      "step": 28002,
+      "target": [
+        1,
+        29,
+        2
+      ]
+    },
+    {
+      "arm": "RWEL_OWN",
+      "next_differs_from_frozen": true,
+      "next_legal": true,
+      "next_reads": {
+        "keys_token": 21,
+        "token": 13
+      },
+      "next_status": "COMMIT",
+      "other_material_keys": [
+        [
+          1,
+          10
+        ],
+        [
+          1,
+          11
+        ],
+        [
+          1,
+          13
+        ],
+        [
+          1,
+          23
+        ],
+        [
+          1,
+          24
+        ],
+        [
+          1,
+          46
+        ],
+        [
+          1,
+          52
+        ],
+        [
+          1,
+          60
+        ],
+        [
+          1,
+          61
+        ],
+        [
+          1,
+          80
+        ]
+      ],
+      "row_diff_count": 10,
+      "same_step_reads": {
+        "keys_token": 19,
+        "token": 11
+      },
+      "step": 28002,
+      "target": [
+        1,
+        29,
+        2
+      ]
+    },
+    {
+      "arm": "RWEL_ALL",
+      "next_differs_from_frozen": true,
+      "next_legal": true,
+      "next_reads": {
+        "keys_token": 9,
+        "token": 8
+      },
+      "next_status": "COMMIT",
+      "other_material_keys": [
+        [
+          1,
+          11
+        ],
+        [
+          1,
+          24
+        ],
+        [
+          1,
+          46
+        ],
+        [
+          1,
+          48
+        ],
+        [
+          1,
+          49
+        ],
+        [
+          1,
+          60
+        ],
+        [
+          1,
+          80
+        ]
+      ],
+      "row_diff_count": 7,
+      "same_step_reads": {
+        "keys_token": 11,
+        "token": 7
+      },
+      "step": 28586,
+      "target": [
+        1,
+        36,
+        2
+      ]
+    },
+    {
+      "arm": "RWEL_OWN",
+      "next_differs_from_frozen": true,
+      "next_legal": true,
+      "next_reads": {
+        "keys_token": 16,
+        "token": 12
+      },
+      "next_status": "COMMIT",
+      "other_material_keys": [
+        [
+          1,
+          13
+        ],
+        [
+          1,
+          23
+        ],
+        [
+          1,
+          24
+        ],
+        [
+          1,
+          46
+        ],
+        [
+          1,
+          52
+        ],
+        [
+          1,
+          60
+        ],
+        [
+          1,
+          61
+        ],
+        [
+          1,
+          80
+        ]
+      ],
+      "row_diff_count": 8,
+      "same_step_reads": {
+        "keys_token": 12,
+        "token": 8
+      },
+      "step": 28586,
+      "target": [
+        1,
+        36,
+        2
+      ]
+    },
+    {
+      "arm": "RWEL_ALL",
+      "next_differs_from_frozen": true,
+      "next_legal": true,
+      "next_reads": {
+        "keys_token": 9,
+        "token": 8
+      },
+      "next_status": "COMMIT",
+      "other_material_keys": [
+        [
+          1,
+          11
+        ],
+        [
+          1,
+          24
+        ],
+        [
+          1,
+          35
+        ],
+        [
+          1,
+          46
+        ],
+        [
+          1,
+          48
+        ],
+        [
+          1,
+          49
+        ],
+        [
+          1,
+          60
+        ],
+        [
+          1,
+          80
+        ]
+      ],
+      "row_diff_count": 8,
+      "same_step_reads": {
+        "keys_token": 13,
+        "token": 8
+      },
+      "step": 28595,
+      "target": [
+        1,
+        42,
+        2
+      ]
+    },
+    {
+      "arm": "RWEL_OWN",
+      "next_differs_from_frozen": true,
+      "next_legal": true,
+      "next_reads": {
+        "keys_token": 16,
+        "token": 12
+      },
+      "next_status": "COMMIT",
+      "other_material_keys": [
+        [
+          1,
+          13
+        ],
+        [
+          1,
+          23
+        ],
+        [
+          1,
+          24
+        ],
+        [
+          1,
+          46
+        ],
+        [
+          1,
+          52
+        ],
+        [
+          1,
+          60
+        ],
+        [
+          1,
+          61
+        ],
+        [
+          1,
+          80
+        ]
+      ],
+      "row_diff_count": 8,
+      "same_step_reads": {
+        "keys_token": 12,
+        "token": 8
+      },
+      "step": 28595,
+      "target": [
+        1,
+        42,
+        2
+      ]
+    },
+    {
+      "arm": "RWEL_ALL",
+      "next_differs_from_frozen": true,
+      "next_legal": true,
+      "next_reads": {
+        "keys_token": 9,
+        "token": 8
+      },
+      "next_status": "COMMIT",
+      "other_material_keys": [
+        [
+          1,
+          11
+        ],
+        [
+          1,
+          24
+        ],
+        [
+          1,
+          35
+        ],
+        [
+          1,
+          46
+        ],
+        [
+          1,
+          48
+        ],
+        [
+          1,
+          49
+        ],
+        [
+          1,
+          60
+        ],
+        [
+          1,
+          80
+        ]
+      ],
+      "row_diff_count": 8,
+      "same_step_reads": {
+        "keys_token": 13,
+        "token": 8
+      },
+      "step": 29126,
+      "target": [
+        1,
+        41,
+        1
+      ]
+    },
+    {
+      "arm": "RWEL_OWN",
+      "next_differs_from_frozen": true,
+      "next_legal": true,
+      "next_reads": {
+        "keys_token": 16,
+        "token": 12
+      },
+      "next_status": "COMMIT",
+      "other_material_keys": [
+        [
+          1,
+          13
+        ],
+        [
+          1,
+          23
+        ],
+        [
+          1,
+          24
+        ],
+        [
+          1,
+          46
+        ],
+        [
+          1,
+          52
+        ],
+        [
+          1,
+          60
+        ],
+        [
+          1,
+          61
+        ],
+        [
+          1,
+          80
+        ]
+      ],
+      "row_diff_count": 8,
+      "same_step_reads": {
+        "keys_token": 12,
+        "token": 8
+      },
+      "step": 29126,
+      "target": [
+        1,
+        41,
+        1
+      ]
+    },
+    {
+      "arm": "RWEL_ALL",
+      "next_differs_from_frozen": true,
+      "next_legal": true,
+      "next_reads": {
+        "keys_token": 14,
+        "token": 11
+      },
+      "next_status": "COMMIT",
+      "other_material_keys": [
+        [
+          1,
+          11
+        ],
+        [
+          1,
+          24
+        ],
+        [
+          1,
+          35
+        ],
+        [
+          1,
+          41
+        ],
+        [
+          1,
+          46
+        ],
+        [
+          1,
+          48
+        ],
+        [
+          1,
+          49
+        ],
+        [
+          1,
+          60
+        ],
+        [
+          1,
+          80
+        ],
+        [
+          1,
+          81
+        ]
+      ],
+      "row_diff_count": 10,
+      "same_step_reads": {
+        "keys_token": 17,
+        "token": 10
+      },
+      "step": 29696,
+      "target": [
+        1,
+        43,
+        1
+      ]
+    },
+    {
+      "arm": "RWEL_OWN",
+      "next_differs_from_frozen": true,
+      "next_legal": true,
+      "next_reads": {
+        "keys_token": 18,
+        "token": 14
+      },
+      "next_status": "COMMIT",
+      "other_material_keys": [
+        [
+          1,
+          13
+        ],
+        [
+          1,
+          23
+        ],
+        [
+          1,
+          24
+        ],
+        [
+          1,
+          41
+        ],
+        [
+          1,
+          46
+        ],
+        [
+          1,
+          52
+        ],
+        [
+          1,
+          60
+        ],
+        [
+          1,
+          61
+        ],
+        [
+          1,
+          80
+        ]
+      ],
+      "row_diff_count": 9,
+      "same_step_reads": {
+        "keys_token": 13,
+        "token": 9
+      },
+      "step": 29696,
+      "target": [
+        1,
+        43,
+        1
+      ]
+    },
+    {
+      "arm": "RWEL_ALL",
+      "next_differs_from_frozen": true,
+      "next_legal": true,
+      "next_reads": {
+        "keys_token": 14,
+        "token": 11
+      },
+      "next_status": "COMMIT",
+      "other_material_keys": [
+        [
+          1,
+          11
+        ],
+        [
+          1,
+          24
+        ],
+        [
+          1,
+          35
+        ],
+        [
+          1,
+          41
+        ],
+        [
+          1,
+          46
+        ],
+        [
+          1,
+          48
+        ],
+        [
+          1,
+          49
+        ],
+        [
+          1,
+          60
+        ],
+        [
+          1,
+          80
+        ],
+        [
+          1,
+          81
+        ]
+      ],
+      "row_diff_count": 10,
+      "same_step_reads": {
+        "keys_token": 17,
+        "token": 10
+      },
+      "step": 29825,
+      "target": [
+        1,
+        44,
+        2
+      ]
+    },
+    {
+      "arm": "RWEL_OWN",
+      "next_differs_from_frozen": true,
+      "next_legal": true,
+      "next_reads": {
+        "keys_token": 21,
+        "token": 15
+      },
+      "next_status": "COMMIT",
+      "other_material_keys": [
+        [
+          1,
+          13
+        ],
+        [
+          1,
+          23
+        ],
+        [
+          1,
+          24
+        ],
+        [
+          1,
+          40
+        ],
+        [
+          1,
+          41
+        ],
+        [
+          1,
+          46
+        ],
+        [
+          1,
+          52
+        ],
+        [
+          1,
+          60
+        ],
+        [
+          1,
+          61
+        ],
+        [
+          1,
+          80
+        ]
+      ],
+      "row_diff_count": 10,
+      "same_step_reads": {
+        "keys_token": 16,
+        "token": 10
+      },
+      "step": 29825,
+      "target": [
+        1,
+        44,
+        2
+      ]
+    },
+    {
+      "arm": "RWEL_ALL",
+      "next_differs_from_frozen": true,
+      "next_legal": true,
+      "next_reads": {
+        "keys_token": 19,
+        "token": 14
+      },
+      "next_status": "COMMIT",
+      "other_material_keys": [
+        [
+          1,
+          11
+        ],
+        [
+          1,
+          24
+        ],
+        [
+          1,
+          25
+        ],
+        [
+          1,
+          35
+        ],
+        [
+          1,
+          41
+        ],
+        [
+          1,
+          46
+        ],
+        [
+          1,
+          48
+        ],
+        [
+          1,
+          49
+        ],
+        [
+          1,
+          60
+        ],
+        [
+          1,
+          80
+        ],
+        [
+          1,
+          81
+        ]
+      ],
+      "row_diff_count": 11,
+      "same_step_reads": {
+        "keys_token": 20,
+        "token": 11
+      },
+      "step": 30157,
+      "target": [
+        1,
+        45,
+        2
+      ]
+    },
+    {
+      "arm": "RWEL_OWN",
+      "next_differs_from_frozen": true,
+      "next_legal": true,
+      "next_reads": {
+        "keys_token": 24,
+        "token": 18
+      },
+      "next_status": "COMMIT",
+      "other_material_keys": [
+        [
+          1,
+          13
+        ],
+        [
+          1,
+          23
+        ],
+        [
+          1,
+          24
+        ],
+        [
+          1,
+          40
+        ],
+        [
+          1,
+          41
+        ],
+        [
+          1,
+          46
+        ],
+        [
+          1,
+          52
+        ],
+        [
+          1,
+          60
+        ],
+        [
+          1,
+          61
+        ],
+        [
+          1,
+          80
+        ]
+      ],
+      "row_diff_count": 10,
+      "same_step_reads": {
+        "keys_token": 16,
+        "token": 10
+      },
+      "step": 30157,
+      "target": [
+        1,
+        45,
+        2
+      ]
+    },
+    {
+      "arm": "RWEL_ALL",
+      "next_differs_from_frozen": true,
+      "next_legal": true,
+      "next_reads": {
+        "keys_token": 21,
+        "token": 14
+      },
+      "next_status": "COMMIT",
+      "other_material_keys": [
+        [
+          1,
+          11
+        ],
+        [
+          1,
+          22
+        ],
+        [
+          1,
+          24
+        ],
+        [
+          1,
+          25
+        ],
+        [
+          1,
+          35
+        ],
+        [
+          1,
+          41
+        ],
+        [
+          1,
+          47
+        ],
+        [
+          1,
+          48
+        ],
+        [
+          1,
+          49
+        ],
+        [
+          1,
+          52
+        ],
+        [
+          1,
+          80
+        ],
+        [
+          1,
+          81
+        ]
+      ],
+      "row_diff_count": 12,
+      "same_step_reads": {
+        "keys_token": 23,
+        "token": 13
+      },
+      "step": 32996,
+      "target": [
+        1,
+        70,
+        0
+      ]
+    },
+    {
+      "arm": "RWEL_OWN",
+      "next_differs_from_frozen": true,
+      "next_legal": true,
+      "next_reads": {
+        "keys_token": 28,
+        "token": 16
+      },
+      "next_status": "COMMIT",
+      "other_material_keys": [
+        [
+          1,
+          13
+        ],
+        [
+          1,
+          23
+        ],
+        [
+          1,
+          24
+        ],
+        [
+          1,
+          40
+        ],
+        [
+          1,
+          41
+        ],
+        [
+          1,
+          42
+        ],
+        [
+          1,
+          46
+        ],
+        [
+          1,
+          47
+        ],
+        [
+          1,
+          48
+        ],
+        [
+          1,
+          52
+        ],
+        [
+          1,
+          80
+        ]
+      ],
+      "row_diff_count": 11,
+      "same_step_reads": {
+        "keys_token": 23,
+        "token": 12
+      },
+      "step": 32996,
+      "target": [
+        1,
+        70,
+        0
+      ]
+    },
+    {
+      "arm": "RWEL_ALL",
+      "next_differs_from_frozen": true,
+      "next_legal": true,
+      "next_reads": {
+        "keys_token": 22,
+        "token": 15
+      },
+      "next_status": "COMMIT",
+      "other_material_keys": [
+        [
+          1,
+          11
+        ],
+        [
+          1,
+          22
+        ],
+        [
+          1,
+          24
+        ],
+        [
+          1,
+          25
+        ],
+        [
+          1,
+          35
+        ],
+        [
+          1,
+          41
+        ],
+        [
+          1,
+          47
+        ],
+        [
+          1,
+          48
+        ],
+        [
+          1,
+          49
+        ],
+        [
+          1,
+          52
+        ],
+        [
+          1,
+          80
+        ],
+        [
+          1,
+          81
+        ]
+      ],
+      "row_diff_count": 12,
+      "same_step_reads": {
+        "keys_token": 23,
+        "token": 13
+      },
+      "step": 33117,
+      "target": [
+        1,
+        71,
+        1
+      ]
+    },
+    {
+      "arm": "RWEL_OWN",
+      "next_differs_from_frozen": true,
+      "next_legal": true,
+      "next_reads": {
+        "keys_token": 28,
+        "token": 16
+      },
+      "next_status": "COMMIT",
+      "other_material_keys": [
+        [
+          1,
+          13
+        ],
+        [
+          1,
+          23
+        ],
+        [
+          1,
+          24
+        ],
+        [
+          1,
+          40
+        ],
+        [
+          1,
+          41
+        ],
+        [
+          1,
+          42
+        ],
+        [
+          1,
+          46
+        ],
+        [
+          1,
+          47
+        ],
+        [
+          1,
+          48
+        ],
+        [
+          1,
+          52
+        ],
+        [
+          1,
+          80
+        ]
+      ],
+      "row_diff_count": 11,
+      "same_step_reads": {
+        "keys_token": 23,
+        "token": 12
+      },
+      "step": 33117,
+      "target": [
+        1,
+        71,
+        1
+      ]
+    },
+    {
+      "arm": "RWEL_ALL",
+      "next_differs_from_frozen": true,
+      "next_legal": true,
+      "next_reads": {
+        "keys_token": 22,
+        "token": 15
+      },
+      "next_status": "COMMIT",
+      "other_material_keys": [
+        [
+          1,
+          11
+        ],
+        [
+          1,
+          22
+        ],
+        [
+          1,
+          24
+        ],
+        [
+          1,
+          25
+        ],
+        [
+          1,
+          35
+        ],
+        [
+          1,
+          41
+        ],
+        [
+          1,
+          47
+        ],
+        [
+          1,
+          48
+        ],
+        [
+          1,
+          49
+        ],
+        [
+          1,
+          52
+        ],
+        [
+          1,
+          80
+        ],
+        [
+          1,
+          81
+        ]
+      ],
+      "row_diff_count": 12,
+      "same_step_reads": {
+        "keys_token": 23,
+        "token": 13
+      },
+      "step": 33759,
+      "target": [
+        1,
+        72,
+        1
+      ]
+    },
+    {
+      "arm": "RWEL_OWN",
+      "next_differs_from_frozen": true,
+      "next_legal": true,
+      "next_reads": {
+        "keys_token": 28,
+        "token": 16
+      },
+      "next_status": "COMMIT",
+      "other_material_keys": [
+        [
+          1,
+          13
+        ],
+        [
+          1,
+          23
+        ],
+        [
+          1,
+          24
+        ],
+        [
+          1,
+          40
+        ],
+        [
+          1,
+          41
+        ],
+        [
+          1,
+          42
+        ],
+        [
+          1,
+          46
+        ],
+        [
+          1,
+          47
+        ],
+        [
+          1,
+          48
+        ],
+        [
+          1,
+          52
+        ],
+        [
+          1,
+          80
+        ]
+      ],
+      "row_diff_count": 11,
+      "same_step_reads": {
+        "keys_token": 23,
+        "token": 12
+      },
+      "step": 33759,
+      "target": [
+        1,
+        72,
+        1
+      ]
+    },
+    {
+      "arm": "RWEL_ALL",
+      "next_differs_from_frozen": true,
+      "next_legal": true,
+      "next_reads": {
+        "keys_token": 22,
+        "token": 15
+      },
+      "next_status": "COMMIT",
+      "other_material_keys": [
+        [
+          1,
+          11
+        ],
+        [
+          1,
+          22
+        ],
+        [
+          1,
+          24
+        ],
+        [
+          1,
+          25
+        ],
+        [
+          1,
+          35
+        ],
+        [
+          1,
+          41
+        ],
+        [
+          1,
+          47
+        ],
+        [
+          1,
+          48
+        ],
+        [
+          1,
+          49
+        ],
+        [
+          1,
+          52
+        ],
+        [
+          1,
+          80
+        ],
+        [
+          1,
+          81
+        ]
+      ],
+      "row_diff_count": 12,
+      "same_step_reads": {
+        "keys_token": 23,
+        "token": 13
+      },
+      "step": 33761,
+      "target": [
+        1,
+        73,
+        1
+      ]
+    },
+    {
+      "arm": "RWEL_OWN",
+      "next_differs_from_frozen": true,
+      "next_legal": true,
+      "next_reads": {
+        "keys_token": 28,
+        "token": 16
+      },
+      "next_status": "COMMIT",
+      "other_material_keys": [
+        [
+          1,
+          13
+        ],
+        [
+          1,
+          23
+        ],
+        [
+          1,
+          24
+        ],
+        [
+          1,
+          40
+        ],
+        [
+          1,
+          41
+        ],
+        [
+          1,
+          42
+        ],
+        [
+          1,
+          46
+        ],
+        [
+          1,
+          47
+        ],
+        [
+          1,
+          48
+        ],
+        [
+          1,
+          52
+        ],
+        [
+          1,
+          80
+        ]
+      ],
+      "row_diff_count": 11,
+      "same_step_reads": {
+        "keys_token": 23,
+        "token": 12
+      },
+      "step": 33761,
+      "target": [
+        1,
+        73,
+        1
+      ]
+    },
+    {
+      "arm": "RWEL_ALL",
+      "next_differs_from_frozen": true,
+      "next_legal": true,
+      "next_reads": {
+        "keys_token": 23,
+        "token": 15
+      },
+      "next_status": "COMMIT",
+      "other_material_keys": [
+        [
+          1,
+          11
+        ],
+        [
+          1,
+          17
+        ],
+        [
+          1,
+          22
+        ],
+        [
+          1,
+          24
+        ],
+        [
+          1,
+          25
+        ],
+        [
+          1,
+          36
+        ],
+        [
+          1,
+          41
+        ],
+        [
+          1,
+          47
+        ],
+        [
+          1,
+          48
+        ],
+        [
+          1,
+          49
+        ],
+        [
+          1,
+          52
+        ],
+        [
+          1,
+          80
+        ],
+        [
+          1,
+          81
+        ]
+      ],
+      "row_diff_count": 13,
+      "same_step_reads": {
+        "keys_token": 24,
+        "token": 14
+      },
+      "step": 34496,
+      "target": [
+        1,
+        95,
+        2
+      ]
+    },
+    {
+      "arm": "RWEL_OWN",
+      "next_differs_from_frozen": true,
+      "next_legal": true,
+      "next_reads": {
+        "keys_token": 36,
+        "token": 18
+      },
+      "next_status": "COMMIT",
+      "other_material_keys": [
+        [
+          1,
+          11
+        ],
+        [
+          1,
+          12
+        ],
+        [
+          1,
+          13
+        ],
+        [
+          1,
+          23
+        ],
+        [
+          1,
+          24
+        ],
+        [
+          1,
+          40
+        ],
+        [
+          1,
+          41
+        ],
+        [
+          1,
+          42
+        ],
+        [
+          1,
+          46
+        ],
+        [
+          1,
+          47
+        ],
+        [
+          1,
+          48
+        ],
+        [
+          1,
+          52
+        ],
+        [
+          1,
+          73
+        ],
+        [
+          1,
+          80
+        ]
+      ],
+      "row_diff_count": 14,
+      "same_step_reads": {
+        "keys_token": 33,
+        "token": 16
+      },
+      "step": 34496,
+      "target": [
+        1,
+        95,
+        2
+      ]
+    },
+    {
+      "arm": "RWEL_ALL",
+      "next_differs_from_frozen": true,
+      "next_legal": true,
+      "next_reads": {
+        "keys_token": 15,
+        "token": 11
+      },
+      "next_status": "COMMIT",
+      "other_material_keys": [
+        [
+          1,
+          17
+        ],
+        [
+          1,
+          41
+        ],
+        [
+          1,
+          47
+        ],
+        [
+          1,
+          48
+        ],
+        [
+          1,
+          49
+        ],
+        [
+          1,
+          52
+        ],
+        [
+          1,
+          80
+        ],
+        [
+          1,
+          81
+        ]
+      ],
+      "row_diff_count": 8,
+      "same_step_reads": {
+        "keys_token": 17,
+        "token": 10
+      },
+      "step": 36470,
+      "target": [
+        1,
+        89,
+        2
+      ]
+    },
+    {
+      "arm": "RWEL_OWN",
+      "next_differs_from_frozen": true,
+      "next_legal": true,
+      "next_reads": {
+        "keys_token": 27,
+        "token": 15
+      },
+      "next_status": "COMMIT",
+      "other_material_keys": [
+        [
+          1,
+          13
+        ],
+        [
+          1,
+          41
+        ],
+        [
+          1,
+          43
+        ],
+        [
+          1,
+          44
+        ],
+        [
+          1,
+          45
+        ],
+        [
+          1,
+          47
+        ],
+        [
+          1,
+          48
+        ],
+        [
+          1,
+          52
+        ],
+        [
+          1,
+          73
+        ],
+        [
+          1,
+          80
+        ]
+      ],
+      "row_diff_count": 10,
+      "same_step_reads": {
+        "keys_token": 24,
+        "token": 12
+      },
+      "step": 36470,
+      "target": [
+        1,
+        89,
+        2
+      ]
+    },
+    {
+      "arm": "RWEL_ALL",
+      "next_differs_from_frozen": true,
+      "next_legal": true,
+      "next_reads": {
+        "keys_token": 21,
+        "token": 15
+      },
+      "next_status": "COMMIT",
+      "other_material_keys": [
+        [
+          1,
+          11
+        ],
+        [
+          1,
+          17
+        ],
+        [
+          1,
+          41
+        ],
+        [
+          1,
+          47
+        ],
+        [
+          1,
+          48
+        ],
+        [
+          1,
+          49
+        ],
+        [
+          1,
+          52
+        ],
+        [
+          1,
+          54
+        ],
+        [
+          1,
+          81
+        ]
+      ],
+      "row_diff_count": 9,
+      "same_step_reads": {
+        "keys_token": 18,
+        "token": 11
+      },
+      "step": 37439,
+      "target": [
+        1,
+        50,
+        0
+      ]
+    },
+    {
+      "arm": "RWEL_OWN",
+      "next_differs_from_frozen": true,
+      "next_legal": true,
+      "next_reads": {
+        "keys_token": 33,
+        "token": 19
+      },
+      "next_status": "COMMIT",
+      "other_material_keys": [
+        [
+          1,
+          9
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          1,
+          11
+        ],
+        [
+          1,
+          13
+        ],
+        [
+          1,
+          41
+        ],
+        [
+          1,
+          42
+        ],
+        [
+          1,
+          44
+        ],
+        [
+          1,
+          47
+        ],
+        [
+          1,
+          48
+        ],
+        [
+          1,
+          52
+        ],
+        [
+          1,
+          73
+        ]
+      ],
+      "row_diff_count": 11,
+      "same_step_reads": {
+        "keys_token": 24,
+        "token": 13
+      },
+      "step": 37439,
+      "target": [
+        1,
+        50,
+        0
+      ]
+    }
+  ],
+  "regression_trace_summary": {
+    "RWEL_ALL": {
+      "next_step_base_read_relations": 0,
+      "next_step_differs_from_frozen": 33,
+      "next_step_legal": 33,
+      "next_step_read_snapshots": 33,
+      "next_step_token_read_relations": 247,
+      "no_same_or_next_read_snapshots": 0,
+      "other_material_keys_total": 226,
+      "row_diff_snapshots": 33,
+      "same_step_base_read_relations": 0,
+      "same_step_read_snapshots": 33,
+      "same_step_token_read_relations": 242,
+      "snapshots": 33
+    },
+    "RWEL_OWN": {
+      "next_step_base_read_relations": 0,
+      "next_step_differs_from_frozen": 33,
+      "next_step_legal": 33,
+      "next_step_read_snapshots": 33,
+      "next_step_token_read_relations": 369,
+      "no_same_or_next_read_snapshots": 0,
+      "other_material_keys_total": 253,
+      "row_diff_snapshots": 33,
+      "same_step_base_read_relations": 0,
+      "same_step_read_snapshots": 33,
+      "same_step_token_read_relations": 284,
+      "snapshots": 33
+    }
+  },
+  "role": "B/C R16 zero-native functional inheritance analysis; pending independent D audit and A adjudication",
+  "schema": "C_UH2_R16_FUNCTIONAL_INHERITANCE_V1"
+}

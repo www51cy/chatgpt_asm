@@ -1219,6 +1219,9 @@
     "d_r10_mechanism_result_gz": "5d32e1c671359efefc397fc3d9a7a631b0169c4daad6ce1bff001087e5e92ad8",
     "d_r10_mechanism_result_uncompressed": "614060757af2b4e32ad02e02d3601210a1fca33c7f3f40f3d92ac0848839312c",
     "d_r10_mechanism_verify_script": "da7275932f556872a45170d1c8c2bfb5fb3e0a1d71dfb4250da0ef41ffab63bf",
+    "d_r11_audit_report": "23869672cefdb9114a4d14a238ca485de7b4c4a55f3aa614f44c74cb0335b1b1",
+    "d_r11_structure_result": "ec3e9929748e6a3f81b25ef79b31f5b8bee10e8a84c71b8b8333f50a4098b1a8",
+    "d_r11_verify_script": "d46fb15e7a7b84641841dbfea1b4094752773ba4b66d5713f53709f620fa5919",
     "d_r8_entry_audit_report": "e79eae088ce22f4c9b0a87ccb9e81112703a85a02e95a749004e37ae04d54faf",
     "d_r8_entry_result": "9507e472e05a3724f3bd4ad851cb872028837ece4fbe4ffd18ad1b24b0e0b7f6",
     "d_r8_entry_verify_script": "d47407b7b17a7ef7ea58fde7bce9fcbe271d49497e451554e26bda12adaf815c",
@@ -1370,6 +1373,114 @@
     },
     "reviewed_commit": "4f1a9c9252b5916206051b3a06b6022c066c7aa8",
     "verdict": "LIMITED_ACCEPTANCE_R10_RETIREMENT_RECOMMENDATION_WITH_GUARD_AND_CHAIN_SCOPE_CORRECTIONS"
+  },
+  "r11_audit": {
+    "accepted": {
+      "frozen_uploaded_inputs_negative": "4/4 SHA reject",
+      "musc1_not_validated": true,
+      "native_calls": 0,
+      "r11_evidence_numbers": true,
+      "three_hypotheses_researchable": true
+    },
+    "contract_corrections": {
+      "CPR": "distinguish check prefix/occupancy, material value, identity digest; 5448 f11 0/1/2 same 7-key path; hash identity cannot masquerade function; paired controls same prefix diff value, same value diff address/source/version, no-token/equal rewrite; record actual GET quantity; no fixture/future target preselect",
+      "CWR": "separate complete word, supported op, legal actor/target, actual rule consumption/commit; frozen S=1 cannot derive; specify legal owner consumption interface/new unified state domain; never mark hole child LIVE; paired controls same completeness diff word/unsupported, content unchanged history diff, rule removal/replacement; no fixed word-target mapping preinstall",
+      "MUSC1": "four arms frozen / CPR-only / CWR-only / CPR+CWR on same legal fixed paired fixtures; decompose formation/GET/accept/commit/successor/reproduction; define Q/token as deterministic function of X/H or explicit new physical state with identity/version/lifecycle/storage/restore/read-write closure and cost; no external persistent token side table; failure guards/metadata/activation/accepted counts not function; don't kill history/effective self-write with external causal effect if proven; preserve 60-cell regression/material table/strict interface full-path, not only inert",
+      "boundary": "no new natural run/READY; source auth/D04 post-selection; if no reproduction fail candidate in test scope not all fixed-slot structures; record failures; no Stage9/10 upgrade"
+    },
+    "d_audit_commit": "20627567cbe16dedc6c8539c881f28c871f2a66c",
+    "reviewed_commit": "6fbcd5b7e642907989f5d774ef8b374a23e61f3d",
+    "verdict": "LIMITED_ACCEPTANCE_R11_STRUCTURE_HYPOTHESES_ONLY_WITH_RULE_SEMANTICS_AND_CAUSAL_CONTRACT_CORRECTIONS",
+    "word_semantics_countercheck": {
+      "candidate_semantic_distribution": {
+        "ALLOC": 2,
+        "READ_WRITE_LOAD": 0,
+        "SEAL": 1,
+        "UNSUPPORTED": 1
+      },
+      "candidate_t3_windows": [
+        {
+          "fixture": 5448,
+          "frozen_decode": "ALLOC",
+          "is_new_vs_frozen": true,
+          "word": [
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "fixture": 24402,
+          "frozen_decode": "SEAL",
+          "is_new_vs_frozen": false,
+          "word": [
+            1,
+            1,
+            0,
+            2
+          ]
+        },
+        {
+          "fixture": 36592,
+          "frozen_decode": "ALLOC",
+          "is_new_vs_frozen": false,
+          "word": [
+            0,
+            0,
+            2,
+            2
+          ]
+        },
+        {
+          "fixture": 37016,
+          "frozen_decode": "UNSUPPORTED",
+          "is_new_vs_frozen": false,
+          "word": [
+            2,
+            1,
+            2,
+            2
+          ]
+        }
+      ],
+      "decode": "op=3*w0+w1, arg=3*w2+w3; S=2 only; static decode of target t+3 windows only",
+      "finding": "more complete words != effective processing rules; new 5448 ALLOC word is structural op not processing instruction; static semantics not execution/function superiority or loss; CWR new semantics must be declared new candidate meta-law not history-formed old rule",
+      "frozen_relations_sha256": "431f3f6e51f93496fbaab65633b286a5345ba695ee580feb408c70097df24eeb",
+      "frozen_state_sha256": "aa20dec2b941997ad3fd67b4aa14b88fe9a32c3e08f2a459c3900dd8a221e1c9",
+      "frozen_t3_windows": [
+        {
+          "fixture": 24402,
+          "frozen_decode": "UNSUPPORTED op8",
+          "word": [
+            2,
+            2,
+            0,
+            2
+          ]
+        },
+        {
+          "fixture": 36592,
+          "frozen_decode": "LOAD",
+          "word": [
+            2,
+            0,
+            2,
+            2
+          ]
+        },
+        {
+          "fixture": 37016,
+          "frozen_decode": "READ",
+          "word": [
+            0,
+            1,
+            2,
+            2
+          ]
+        }
+      ]
+    }
   },
   "r8_entry_audit": {
     "budget_rejection_semantics": {
@@ -3194,6 +3305,53 @@
       "id": "R11_MINIMAL_UNIT_COMPOSITION_STRUCTURE_RECONSTRUCTION",
       "scope": "Zero-native fixed-evidence synthesis and candidate structure design; no natural run/READY_TO_RUN; no default MCL1 tuning or observation-window extension or repeated old 191/270 ledgers; source auth/D04 closure after candidate selection.",
       "statement": "End MCL1-specialized arbitration optimization and enter zero-native reconstruction of minimal unit composition structure, guided by certified historical evidence and four questions: (1) how ordinary historical material forms actually consumable rules; (2) how local material production changes overall generation conditions; (3) how a formed mechanism truly participates in successor processing; (4) how effective processing mechanisms maintain, recombine and reproduce. Preserve verified 60-cell local regression, legal ternary material table and strict legal state interface. Any candidate must give falsifiable per-branch/per-version/read-write/timing causal evidence along production->formation->condition change->execution->again-production, while treating C1-C6 as layered research goals rather than a universal hard-coded 92-cell/3-slot verifier."
+    },
+    {
+      "cases": {
+        "CPR_required_controls": [
+          "same prefix different value",
+          "same value different address/source/version",
+          "no-token and equal-value rewrite controls",
+          "guard 0/1/2 same 7-key path vs HOLE 3-key path basis",
+          "if hash used, separate researcher mapping from endogenous material action"
+        ],
+        "CWR_required_controls": [
+          "complete word vs supported op vs legal actor/target vs actual consumption/commit",
+          "same completeness different word/unsupported word",
+          "content unchanged with history difference",
+          "rule removal/replacement paired controls",
+          "legal owner consumption interface or new unified state domain; cannot use S=1 child in frozen derive or force LIVE"
+        ],
+        "arms": [
+          "frozen_baseline",
+          "CPR_only",
+          "CWR_only",
+          "MUSC1_CPR_CWR"
+        ],
+        "authorization": {
+          "natural_run_authorized": false,
+          "old_68488_budget_reusable": false,
+          "ready_to_run": false,
+          "stage10_passed": false,
+          "stage9_passed": false
+        },
+        "post_selection_closure": [
+          "external trusted production anchors & reject self-consistent forged archive",
+          "full D04 work/path cost with all offered masks O*D, actual storage, tape validation/authenticated reuse, helper internals"
+        ],
+        "reproduction_gate": "actual inheritable mechanism reproduction/again-production; no Stage9/10 upgrade from single fixture success; record failures; fail candidate in tested scope if no processing/reproduction",
+        "same_fixture_requirement": "same legal start/branch/fixture for all arms; real actual GET/WRITE; causal interventions; decompose formation, condition participation, rule/supply consumption, committed processing, successor processing, reproduction",
+        "state_contract": [
+          "token is deterministic function of X/H or explicit new physical state included in full Q/H identity",
+          "identity/version/lifecycle/storage/restore/read-write closure and cost specified",
+          "no external persistent token side table",
+          "no changing frozen birth guard or marking hole child LIVE",
+          "preserve 60-cell historical local production functional regression, legal material table, strict state interface across full path not only inert mode"
+        ]
+      },
+      "id": "R12_MUSC1_ZERO_NATIVE_CONSTRUCTION_AND_FOUR_ARM_VALIDATION",
+      "scope": "Zero-native fixed legal fixtures and ablations only; no natural run/READY_TO_RUN; source authentication/full D04 closure after candidate selection; Stage9/10 not passed.",
+      "statement": "Authorize B/C zero-native construction of MUSC-1 dimensions (CPR-only, CWR-only, CPR+CWR) and four-arm paired fixed-fixture validation against frozen baseline on the same legal starts, with real GET/WRITE and functional causal interventions across actual processing -> successor processing -> mechanism reproduction. MUSC-1 is a to-be-built hypothesis, not validated; define complete state Q including any token state, closure/storage/restore and cost; no external persistent token side tables; preserve birth condition/no forced LIVE holes; no preinstalled word-target mapping; preserve 60-cell local production regression, ternary material table and strict state interface; if no effective processing/reproduction, eliminate candidate within tested scope rather than expanding window."
     }
   ],
   "role": "A construction/validation input manifest for B/C minimal unit composition law proposals; zero native; no new natural run authorization",
@@ -3290,6 +3448,25 @@
         "functional contribution",
         "inheritable reproduction"
       ]
+    },
+    "next_stage_r12_musc1_four_arm_construction": {
+      "allowed": "B/C zero-native construction and paired fixed-fixture four-arm validation of CPR-only, CWR-only, CPR+CWR (MUSC-1) vs frozen baseline; contract corrections from D R11 required",
+      "arms": [
+        "frozen",
+        "CPR_only",
+        "CWR_only",
+        "MUSC1"
+      ],
+      "prohibited": [
+        "claiming MUSC1 validated before four-arm evidence",
+        "preinstalled word-target mapping",
+        "same-prefix hash as endogenous function without controls",
+        "marking hole child LIVE/lowering birth guard",
+        "external persistent token side table",
+        "natural run/READY",
+        "D04/source closure claims before selection"
+      ],
+      "required": "same legal starts; actual GET/WRITE/functional causal interventions; full state Q/token closure/no external side table; preserve birth guard/60-cell regression/material table/strict interface; report negative and failed arms"
     },
     "next_stage_r9_functional_causal_interface_cost": {
       "allowed": "B/C zero-native fixed paired functional-causal target tracing, full state interface repair/tests, complete optimized cost work accounting/bound; no new natural run",

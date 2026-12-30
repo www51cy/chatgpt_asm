@@ -1213,6 +1213,12 @@
     "d_mcl1_sidecar_gz": "c8c930cb796df7de0124ca156e2bc5b17e4b089f470b341ca7df2bc9b08e062c",
     "d_mcl1_sidecar_uncompressed": "3e329c3ed4fd4d972bc16fcb64ed1266d4ea8f9a0f466005a7f8eeea6bbc9b09",
     "d_mcl1_verify_script": "ab2cb2f4977100d450268fbba15ae512974c2dcf7f47263be6a8c3a36dd565a6",
+    "d_r10_audit_report": "6223ebad35b3f49e10d69206e1d26bdb5e31ae5c887f1739f29b9a94ecaa02ec",
+    "d_r10_guard_probe_result": "e0ef9a82984a91239b94db18effc624bf0656d9c316504d92d5333b176bbab71",
+    "d_r10_guard_verify_script": "f6d1b2adea989d5f65ba9f727f5c4b38e714273ff08a8240ad3b5ce2779db0f7",
+    "d_r10_mechanism_result_gz": "5d32e1c671359efefc397fc3d9a7a631b0169c4daad6ce1bff001087e5e92ad8",
+    "d_r10_mechanism_result_uncompressed": "614060757af2b4e32ad02e02d3601210a1fca33c7f3f40f3d92ac0848839312c",
+    "d_r10_mechanism_verify_script": "da7275932f556872a45170d1c8c2bfb5fb3e0a1d71dfb4250da0ef41ffab63bf",
     "d_r8_entry_audit_report": "e79eae088ce22f4c9b0a87ccb9e81112703a85a02e95a749004e37ae04d54faf",
     "d_r8_entry_result": "9507e472e05a3724f3bd4ad851cb872028837ece4fbe4ffd18ad1b24b0e0b7f6",
     "d_r8_entry_verify_script": "d47407b7b17a7ef7ea58fde7bce9fcbe271d49497e451554e26bda12adaf815c",
@@ -1303,6 +1309,67 @@
     },
     "scope": "fixed snapshots and low-level fixtures only; not READY_TO_RUN; no natural run authorized",
     "verdict": "LIMITED_ACCEPTANCE_MCL1_FIXED_FIXTURE_ONLY"
+  },
+  "r10_audit": {
+    "accepted_finite": {
+      "actor1_offered": 0,
+      "actual_R0_writes": "40/40",
+      "child_active_states": "0/108",
+      "complete_mechanism_chain": "0/13",
+      "derive_attempts_all": 2484,
+      "four_state_cases": "4/4",
+      "frozen_archive_matches": "54/54",
+      "holes_end_C": "32..87",
+      "holes_end_F": "33..88",
+      "holes_initial": "33..88 (F/C same start)",
+      "independent_authenticated_events": 63,
+      "no_full_92_hole_free_child": true,
+      "paired_successor_states": 108
+    },
+    "chain_scope_corrections": {
+      "C1": "0/13 actual material enters rule execution; wording must be no observed actual execution/as rule-supply consumption, while material and complete-word formation do occur",
+      "C2": "13/13 across F+C both arms; F changes 2 targets, C changes 11 targets; 40 R0 writes: 22 visible effective R0 version in fixture (F4,C18), 18 pre-window unknown (F11,C7)",
+      "C3": "split actual attempted GET from offered/eligible/accepted/realized and guard/old/rule/supply; successful rule/supply processing remains 0/13; cannot say no actual non-writing GET",
+      "C4": "only excludes activation/count changes without downstream causal processing evidence; history activation not generally excluded if it causally changes successor processing/generation conditions",
+      "C5_C6": "0/13 in fixed evidence; C6 requires inheritable mechanism reproduction, not mere S=2 or birth; C1-C6 are research goals, not universal boolean verifier or fixed 92-cell/3-slot/child physics for all next machines",
+      "complete_word_windows": "candidate t+3 4 distinct non-hole 4-cell windows (5448,24402,36592,37016), one new vs frozen (5448); not executed",
+      "four_state": "finite activation proof [5,5,7,7] stands; R10 field relation_detail_changed_target_read was assigned X!=H, must be renamed/replaced by actual read-detail measurement"
+    },
+    "d_audit_commit": "a40cf55d62bb927ec4cb5cf0a6a56aa0f00a0564",
+    "disposition": {
+      "bottleneck": "P0/R0 arbitration does not close structural gap among material production organization, complete word formation, birth condition and successor actual processing; do not lower birth condition, force filling, enlarge grid or protect lineage",
+      "not_claimed": "MCL1 impossible for all future/states; replacement structure guaranteed better",
+      "preserve": [
+        "strict interface",
+        "legal material table",
+        "60-cell historical local production regression",
+        "selection/start/counterfactual evidence"
+      ],
+      "retain_MCL1_as_scientific_control_or_low_level_component": true,
+      "retire_default_MCL1_route": true
+    },
+    "guard_correction": {
+      "all_derive_attempts": 2484,
+      "failed_guard_C": 29,
+      "failed_guard_F": 25,
+      "failed_guard_GETs_after_prior_effective_target_change": 7,
+      "failed_guard_target_GETs": 54,
+      "guard_counterfactual_5448_f11": {
+        "f11_0_1_2": "reads 7 child material keys, first hole field15, no offered relation",
+        "f11_3_HOLE": "reads 3 child material keys, first hole field11, no offered relation",
+        "finding": "filled f11 changes guard read path/scope (3->7 keys), value-insensitive among 0/1/2, all seal-guard failures; material occupancy affects birth-condition checking path, not value-specific processing or birth success",
+        "fixed": "C branch step5450 legal pre_rel, change only child f11"
+      },
+      "offered_selfwrite_target_GETs": 42,
+      "old_claim": "R9 offered-only gets led to claim all actual GET were self-rewriting and no non-writing consumer; incomplete/false for failed derive paths",
+      "seal_guard_C": 31,
+      "seal_guard_F": 29,
+      "seal_guard_failures": 60,
+      "targets_involved": 7,
+      "witnesses": "C 5448 f11 four guard GETs at 5450@24,5451@24/@28/@44; F 36592 f9 three at 36594@52/@72/@76"
+    },
+    "reviewed_commit": "4f1a9c9252b5916206051b3a06b6022c066c7aa8",
+    "verdict": "LIMITED_ACCEPTANCE_R10_RETIREMENT_RECOMMENDATION_WITH_GUARD_AND_CHAIN_SCOPE_CORRECTIONS"
   },
   "r8_entry_audit": {
     "budget_rejection_semantics": {
@@ -3087,6 +3154,46 @@
       "id": "R10_COMPOSITION_LAW_SCIENTIFIC_VALIDITY_AND_POST_SELECTION_CLOSURE",
       "scope": "Zero-native fixed fixtures only; no natural run, no READY_TO_RUN; negative fixed-window results are bounded, not global impossibility.",
       "statement": "Freeze MCL1 at limited fixed-fixture status: do not default to further arbitration/fill/GET optimization or window extension. Next B/C zero-native work must reassess the composition law scientific validity and either revise or retire MCL1, with any next candidate required to pass a falsifiable mechanism chain: executable material formation -> effective version/supply origin -> real relation/rule/supply GET -> changed execution/committed processing -> successor processing -> reproduction/again production. Preserve verified 60-cell local production regression, legal ternary table composition and strict World/HistoryWorld legal state interface. Only after a next candidate is selected, perform precise source authentication and full D04-equivalent resource closure; do not run natural execution without separate authorization."
+    },
+    {
+      "cases": {
+        "authorization": {
+          "natural_run_authorized": false,
+          "old_68488_budget_reusable": false,
+          "ready_to_run": false,
+          "stage10_passed": false,
+          "stage9_passed": false
+        },
+        "four_questions": [
+          "how ordinary historical material forms actually consumable rules",
+          "how local material production changes overall generation conditions",
+          "how a formed mechanism truly participates in successor processing",
+          "how effective processing mechanisms maintain, recombine and reproduce"
+        ],
+        "guard_evidence_to_inherit": "SEAL guard failed paths are real attempted GETs and condition participation; 5448 f11 guard path sensitive to occupancy (0/1/2 read7 keys/first hole f15 vs HOLE read3/first hole f11) but no offered relation/birth",
+        "history_activation_scope": "history activation may be valid mechanism if causally linked to changed successor processing/generation; cannot be generally excluded, nor counted as function without downstream evidence",
+        "layer_separation": [
+          "material formation",
+          "complete word formation",
+          "condition participation (including failed guard GETs)",
+          "offered/eligible/accepted/realized execution",
+          "functional contribution",
+          "inheritable reproduction"
+        ],
+        "prohibited": [
+          "lowering frozen birth condition/SEAL guard",
+          "forcing hole fills or increasing grid/slot protection",
+          "preselecting future holes/targets",
+          "treating C1-C6 boolean as universal verifier or fixing 92-cell/3-slot structure for all next machines",
+          "claiming MCL1 impossibility for all futures",
+          "claiming fill/write/GET/guard-path/activation counts as effective function",
+          "natural run/READY_TO_RUN",
+          "source-certification or D04 claims from partial evidence"
+        ]
+      },
+      "id": "R11_MINIMAL_UNIT_COMPOSITION_STRUCTURE_RECONSTRUCTION",
+      "scope": "Zero-native fixed-evidence synthesis and candidate structure design; no natural run/READY_TO_RUN; no default MCL1 tuning or observation-window extension or repeated old 191/270 ledgers; source auth/D04 closure after candidate selection.",
+      "statement": "End MCL1-specialized arbitration optimization and enter zero-native reconstruction of minimal unit composition structure, guided by certified historical evidence and four questions: (1) how ordinary historical material forms actually consumable rules; (2) how local material production changes overall generation conditions; (3) how a formed mechanism truly participates in successor processing; (4) how effective processing mechanisms maintain, recombine and reproduce. Preserve verified 60-cell local regression, legal ternary material table and strict legal state interface. Any candidate must give falsifiable per-branch/per-version/read-write/timing causal evidence along production->formation->condition change->execution->again-production, while treating C1-C6 as layered research goals rather than a universal hard-coded 92-cell/3-slot verifier."
     }
   ],
   "role": "A construction/validation input manifest for B/C minimal unit composition law proposals; zero native; no new natural run authorization",
@@ -3151,6 +3258,37 @@
         "natural run/READY_TO_RUN",
         "self-consistent local archive as trust root",
         "D04 claim from partial counts"
+      ]
+    },
+    "next_stage_r11_structure_reconstruction": {
+      "allowed": "B/C zero-native minimal unit composition structure reconstruction and falsifiable candidate design/tests using certified evidence; MCL1 retained as control/low-level component; preserve 60-cell local production/table/strict interface",
+      "focus_questions": [
+        "how ordinary historical material forms actually consumable rules",
+        "how local material production changes overall generation conditions",
+        "how a formed mechanism truly participates in successor processing",
+        "how effective processing mechanisms maintain, recombine and reproduce"
+      ],
+      "post_selection_closure": [
+        "external trusted production anchor and forged-archive rejection",
+        "full D04 work path including all offered masks O*D, actual storage, tape validation/authenticated reuse, helper internals"
+      ],
+      "prohibited": [
+        "lowering frozen birth condition/SEAL guard",
+        "forcing hole fills or increasing grid/slot protection",
+        "preselecting future holes/targets",
+        "treating C1-C6 boolean as universal verifier or fixing 92-cell/3-slot structure for all next machines",
+        "claiming MCL1 impossibility for all futures",
+        "claiming fill/write/GET/guard-path/activation counts as effective function",
+        "natural run/READY_TO_RUN",
+        "source-certification or D04 claims from partial evidence"
+      ],
+      "required_layers": [
+        "material formation",
+        "complete word formation",
+        "condition participation (including failed guard GETs)",
+        "offered/eligible/accepted/realized execution",
+        "functional contribution",
+        "inheritable reproduction"
       ]
     },
     "next_stage_r9_functional_causal_interface_cost": {

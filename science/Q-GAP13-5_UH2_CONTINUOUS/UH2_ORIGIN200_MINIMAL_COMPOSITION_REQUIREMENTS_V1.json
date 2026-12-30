@@ -1224,6 +1224,11 @@
     "d_r8_validation_sidecar_gz": "8f82312d0c239e33782ef2301e5f036bc0f835347c5fb7558c54e211ca458647",
     "d_r8_validation_sidecar_uncompressed": "e49d48c02a9949e3a8ccba85b223dae27e6e4ddd092a785898fc9a835321d4bc",
     "d_r8_validation_verify_script": "3521c216ac4b81a6e16e1cbde7c35aa880d5c93710c033f796d00ba8b909a982",
+    "d_r9_audit_report": "be49ca7caad961748fb4abc72ec460eedd9c9119d6e5d05cd2083baccd6af04a",
+    "d_r9_increment_result": "c321a72e9e20dc0430c60774efa93df7337a875ee3ecfc18c1def7c0f903664d",
+    "d_r9_materialize_script": "af989711105c652f0e6986d3db734676a94da5858785f92e709e05521c5658fc",
+    "d_r9_new_objects": "0916861d1570a3ace71a2a4a894ee7db106720c0b2c0f8c2bbe97a8531733426",
+    "d_r9_verify_script": "b6dec759c4e7510c21585bc8042d06302d608900a18ffbf58bae60395be3870f",
     "d_v2_audit_report": "e9633c96d3e6d49ce6ff7263068109bc9800b0c1b2115e7a6dff731e776aa15b",
     "d_v2_sidecar_gz": "38dbe04b60ec9cdb883e66d21c95cb0048f50cc23edfbd3ca756b09010ad25c1",
     "d_v3_audit_report": "6bbad08e789c737e1828f7b02315f4edffad6458bd511fbdbf61d072df0339bc",
@@ -1458,6 +1463,84 @@
     "selection_bug": "C selection loop catches arbitrary exceptions with pass; must fail closed and bind certified source objects",
     "stage": "Stage9/10 not passed; READY_TO_RUN false; natural run not authorized; old 68488 budget not reusable",
     "verdict": "LIMITED_ACCEPTANCE_R8_PAIRED_FIXTURES_WITH_BLOCKING_INTERFACE_AND_COST_GAPS"
+  },
+  "r9_validation_audit": {
+    "accepted_finite_results": {
+      "budget_boundary_tests": "4/4",
+      "contract_negative_tests": "13/13",
+      "historical_firstfill_local_regression": "60/60",
+      "independent_actual_step98_99_reject": true,
+      "material_fixtures": "2/2",
+      "native_calls": 0,
+      "optimized_arbitration_equivalence": "191/191",
+      "paired_cell_interventions": "26/26",
+      "strict_legal_state_interface": true
+    },
+    "d_audit_commit": "8f23a41466744ea5dd0df805728704146e43cb6f",
+    "engineering_corrections": {
+      "cost_gaps": {
+        "full_path_scope": "191 pre_rel counts are not complete model_step; helper input sizes are not helper internal instruction work; worst-case bound must include tape length L, bit width, helper internals, repeated construction, sorting/observation; no D04 acceptance",
+        "mask_storage": "actual rel_masks allocated for all offered O, not only eligible N; max O*D=980 (step30577 O20,D49), eligible D bound max912, actual integer bit_length peak454 not bytes; include group/base/temp masks, eff_cache retained, GET/audit objects, containers",
+        "tape_validation": "input and output World construction validate full tape each tick: 136,976 valid_token calls = 2*68,488 in instrumented model_step; not in cost model; allow authenticated immutable tape reuse instead of skipping auth"
+      },
+      "source_auth_gap": "loader accepted forged temp archive with modified legal token and self-consistent recomputed gzip/raw/CLOSE hashes; real CLOSE d2c3a5fe... vs forged 516141d0...; loader must bind external trusted production manifest/commit/root/CLOSE anchors; unified profile binding; test_mode is not run permission",
+      "strict_state_interface": "accepted; but legal domain != production provenance"
+    },
+    "reviewed_commit": "6425d02696ab0de35a52a5252bfe6fa2663df8b4",
+    "scientific_corrections": {
+      "24402_f9_four_state_proof": {
+        "cases": [
+          {
+            "H": 2,
+            "X": 2,
+            "accepted": 5
+          },
+          {
+            "H": 1,
+            "X": 1,
+            "accepted": 5
+          },
+          {
+            "H": 1,
+            "X": 2,
+            "accepted": 7
+          },
+          {
+            "H": 2,
+            "X": 1,
+            "accepted": 7
+          }
+        ],
+        "extra_accepted_ids": [
+          [
+            0,
+            60
+          ],
+          [
+            0,
+            80
+          ]
+        ],
+        "finding": "X!=H history difference triggers the two extra accepted relations regardless of value direction; equal X=H does not; this is history-activation sensitivity, not material value 1 forming effective processing function and not proof of MCL1 functional loss/advantage",
+        "target_out_values": "f9 and f10 final = 2 in all four cases"
+      },
+      "functional_targets_window": {
+        "actual_coverage": "13 targets span 9 fixtures x 6 steps = 54 frozen successor state checks, not 15x6",
+        "endpoint_note": "first divergence intervention may not equal t+3 endpoint value; e.g. 5448 f11 0->1, 36592 f38 1->0, 36592 f9 1->2",
+        "targets_13": "no sufficient evidence of new effective processing mechanism in fixed window: 1 history-activation sensitivity, 3 relation-detail reads, 1 same-value prior write old-value read, 8 no post-write consumption/intervention effect"
+      },
+      "supply_origin_corrections": {
+        "actual_direct_supply_source": "all 40 use actor R0 as actual written supply",
+        "equal_value_actual_get_candidates": 161,
+        "interpretation": "equal-value read sets are not all causal supply sources; distinguish actual R0 supply version",
+        "prior_write_consumer_cases": 9,
+        "real_value_change_cases": 4,
+        "same_value_write_cases": 5,
+        "specifics": "5448 f10 prior reads are after same-value writes 0->0 then reads 0 before writing 2 (never reads newly formed 2); 24402 f9 frozen value2 existed at start, same-value 2->2 write; 5448 f11 candidate 1 real change; 36592 f38 candidate 2 real changes; 36592 f9 frozen 1 real change",
+        "target_accepted_write_occurrences": 40
+      }
+    },
+    "verdict": "LIMITED_ACCEPTANCE_R9_WITH_ACTIVATION_ORIGIN_AND_COST_CORRECTIONS"
   },
   "reference_fields": {
     "v3_fixed_set": "co_production_fixed_set",
@@ -2965,6 +3048,45 @@
       "id": "R9_FUNCTIONAL_CAUSAL_TARGETS_INTERFACE_AND_COST_CLOSURE",
       "scope": "Zero-native fixed paired fixtures only; counts (filled cells, writes, accepted relations, GET cardinalities) are not functionality; functional targets are fixed endpoint candidates/disagreements, not proven gains/losses.",
       "statement": "Next zero-native stage must (1) trace the 6 new endpoint child-fill targets and 7 previously filled child-value disagreements through actual relation GET/WRITE, supply versions, execution and paired counterfactual successor production, classifying function formation/preservation/replacement/loss; (2) repair full legal state interface including HistoryWorld H legality/epoch, full tape token domain, output legality, grant never above frozen GRANT, source certification and fail-closed fixtures; (3) close complete optimized-cost work accounting and worst-case bound with explicit separation from D04 credit units. Preserve 60-cell historical production regression and legal material table composition; no natural run without separate authorization."
+    },
+    {
+      "cases": {
+        "authorization": {
+          "natural_run_authorized": false,
+          "old_68488_budget_reusable": false,
+          "ready_to_run": false,
+          "stage10_passed": false,
+          "stage9_passed": false
+        },
+        "mcl1_status": "limited fixed-fixture candidate; functional processing mechanism not supported by R9 13-target evidence; both revision and retirement/negative recording allowed; no default continuation",
+        "post_candidate_selection_closure": {
+          "full_cost": "include all offered masks O*D and working storage, actual bit-length, eff sets/cache/GET objects, helper internals, input/output World/tape validation (136,976 token checks per tick unless authenticated immutable tape reuse is proven), sorting/observation/repeated construction; establish legal worst-case bound before any D04 claim",
+          "source_authentication": "bind external trusted production commit/root/manifest/CLOSE anchors and unified profile; reject forged self-consistent archive; preserve external anchor provenance"
+        },
+        "preserve": [
+          "60-cell real historical local production regression",
+          "legal ternary material table composition",
+          "strict full legal state interface World+HistoryWorld"
+        ],
+        "prohibited": [
+          "counting fills/writes/accepted/GET as effective function",
+          "treating X!=H history activation as material function",
+          "default expanding MCL1 tuning or observation window",
+          "using self-consistent local hashes as production authentication",
+          "claiming D04 from pre_rel-only or core counts",
+          "natural run/READY_TO_RUN without new authorization"
+        ],
+        "required_mechanism_chain": [
+          "executable material formation with real eligible relation provenance",
+          "effective value/version origin traced to actual supply reads (e.g. R0), not just latest write or equal-value GET count",
+          "real GET by relation rule/supply path, not mere read-value metadata or stock storage",
+          "changed execution/committed writes beyond target cell and beyond activation-condition difference",
+          "successor processing and reproduction/again production with paired counterfactual causal evidence"
+        ]
+      },
+      "id": "R10_COMPOSITION_LAW_SCIENTIFIC_VALIDITY_AND_POST_SELECTION_CLOSURE",
+      "scope": "Zero-native fixed fixtures only; no natural run, no READY_TO_RUN; negative fixed-window results are bounded, not global impossibility.",
+      "statement": "Freeze MCL1 at limited fixed-fixture status: do not default to further arbitration/fill/GET optimization or window extension. Next B/C zero-native work must reassess the composition law scientific validity and either revise or retire MCL1, with any next candidate required to pass a falsifiable mechanism chain: executable material formation -> effective version/supply origin -> real relation/rule/supply GET -> changed execution/committed processing -> successor processing -> reproduction/again production. Preserve verified 60-cell local production regression, legal ternary table composition and strict World/HistoryWorld legal state interface. Only after a next candidate is selected, perform precise source authentication and full D04-equivalent resource closure; do not run natural execution without separate authorization."
     }
   ],
   "role": "A construction/validation input manifest for B/C minimal unit composition law proposals; zero native; no new natural run authorization",
@@ -3016,6 +3138,20 @@
         "independent D audit then A adjudication"
       ],
       "source_audit": "793c5318 D LIMITED_ACCEPTANCE_MCL1_FIXED_FIXTURE_ONLY"
+    },
+    "next_stage_r10_scientific_validity_and_post_selection_closure": {
+      "allowed": "B/C zero-native composition-law scientific validity reassessment/redesign or retirement; fixed paired mechanism-chain counterfactuals; post-selection source auth and full cost closure only after candidate selection",
+      "focus": "mechanism causal chain over stock counts/activation; MCL1 revision or retirement allowed; preserve 60-cell local production/table/strict state interface",
+      "post_selection_required": [
+        "external trusted production anchor binding and forged-archive negative",
+        "full D04 work bound with tape validation/mask O*D/helper internals and all state costs"
+      ],
+      "prohibited": [
+        "default MCL1 incremental optimization",
+        "natural run/READY_TO_RUN",
+        "self-consistent local archive as trust root",
+        "D04 claim from partial counts"
+      ]
     },
     "next_stage_r9_functional_causal_interface_cost": {
       "allowed": "B/C zero-native fixed paired functional-causal target tracing, full state interface repair/tests, complete optimized cost work accounting/bound; no new natural run",

@@ -1240,6 +1240,13 @@
     "d_r14_feedback_necessity_uncompressed": "b2ed735bf3b9ca03a80e2f13e4236397dea2e968f3cbe15853f61a4bba5f9399",
     "d_r14_r0_mediation_result": "ebc627080b6dbcf5c216fef86d70bd3d0c900a9e2c6062427301dc04cdda4419",
     "d_r14_r0_mediation_script": "a53b1676005dd7f00e6d4de3ef74a9291eae9240f8167171a02f94a35ea3d3ae",
+    "d_r15_audit_report": "fbff7c2d19df69cb8a9cb0d4909330072a18b147aaba343efb772c18eb020596",
+    "d_r15_lineage_gz": "2c6b2aafb24eb7d298bad0f8c94a2361d11377df4b903ec5153f613e99ba200e",
+    "d_r15_lineage_script": "182d24898352978f2dfe6d8075ebac1c35ce9646999cf1b7f1ab897ffa16f87d",
+    "d_r15_lineage_uncompressed": "7634581bdb29eecd7909edf18c5c7e6d3ed7d87e6c1682020d1a1c0c19530bc4",
+    "d_r15_version_causality_gz": "4980f2c1f0d6da9496f4cbe729a9acfd537e0cf009bf35528e995c4096318a45",
+    "d_r15_version_causality_script": "469aadd3711894b07d9e68985075e69c4408ed0a3ce671f3675c9c6e438ec995",
+    "d_r15_version_causality_uncompressed": "862eb32ee8c8adf85c02482dc27317933356fa9e361489867f1299eefc370e93",
     "d_r8_entry_audit_report": "e79eae088ce22f4c9b0a87ccb9e81112703a85a02e95a749004e37ae04d54faf",
     "d_r8_entry_result": "9507e472e05a3724f3bd4ad851cb872028837ece4fbe4ffd18ad1b24b0e0b7f6",
     "d_r8_entry_verify_script": "d47407b7b17a7ef7ea58fde7bce9fcbe271d49497e451554e26bda12adaf815c",
@@ -1684,6 +1691,255 @@
       "r0_mediation_37018": "original f9/R0 1/1 at37019 and37020; remove all R0 writer tokens ->0/0; original poststate only R0=0 ->0/0; removed state restore R0=1 ->1/1; establishes shared material supply -> R0 -> successor WRITE -> material change"
     },
     "verdict": "LIMITED_ACCEPTANCE_R14_FACTOR_INTERACTION_AND_SHARED_SUPPLY_MEDIATION_ONLY"
+  },
+  "r15_audit": {
+    "accepted_finite": {
+      "authenticated_events": 101,
+      "causal_lineage_links": 149,
+      "frozen_archive_matches": "36/36",
+      "lineage_full_propagation_tests": "4/4",
+      "material_causal": 335,
+      "no_single_material_effect": 166,
+      "recomputed_steps": 216,
+      "single_remove_tests": 501
+    },
+    "corrected_counts": {
+      "RWEL_ALL": {
+        "XH_same": 15,
+        "accepted": 310,
+        "accepted_with_prior_single_new_rule_causal_parent": 19,
+        "causal_link_successor_material": 15,
+        "causal_material": 105,
+        "causal_outside_own_word": 102,
+        "causal_target_changed_from_start_same_pos": 100,
+        "causal_target_not_in_start_unit_addresses": 92,
+        "distinct_new_versions": 94,
+        "first_ever": 213,
+        "history_only": 2,
+        "new_accepted": 122,
+        "new_occurrences": 267,
+        "new_positions": 4,
+        "no_single_material": 17,
+        "reappeared": 54
+      },
+      "RWEL_OWN": {
+        "XH_same": 144,
+        "accepted": 497,
+        "accepted_with_prior_single_new_rule_causal_parent": 247,
+        "causal_link_successor_material": 134,
+        "causal_material": 230,
+        "causal_outside_own_word": 0,
+        "distinct_new_versions": 379,
+        "first_ever": 502,
+        "history_only": 5,
+        "new_accepted": 379,
+        "new_occurrences": 535,
+        "new_positions": 4,
+        "no_single_material": 149,
+        "reappeared": 33,
+        "same_position_target_changed": 259,
+        "same_position_target_unchanged": 108
+      },
+      "frozen_new_positions": 4,
+      "notes": "new-position count not increased relative to frozen; original changed_rule_versions field always0; original events truncated to first200, D reconstructed all501; ALL target address max81 per offset, OWN target equivalence classes 21/20/20/20; uniform operation only old+1 mod3; ensure-value-changed wording corrected to proposal differs old (table may return old)"
+    },
+    "d_audit_commit": "41f269584bf3c0a139fc6cf55296f0faf50fb343",
+    "lineage_witnesses": [
+      {
+        "arm": "RWEL_ALL",
+        "branch": "C",
+        "child": [
+          1,
+          1,
+          1,
+          [
+            1,
+            1,
+            0,
+            0
+          ]
+        ],
+        "child_step": 5451,
+        "child_target_effect": [
+          [
+            [
+              1,
+              14
+            ],
+            1
+          ]
+        ],
+        "fixture": 5448,
+        "next_rows_diff": [
+          [
+            1,
+            10,
+            0,
+            1
+          ],
+          [
+            1,
+            13,
+            1,
+            0
+          ],
+          [
+            1,
+            14,
+            0,
+            1
+          ]
+        ],
+        "parent": [
+          1,
+          1,
+          1,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "parent_removal_child_absent": true,
+        "parent_step": 5450
+      },
+      {
+        "arm": "RWEL_ALL",
+        "branch": "F",
+        "child": [
+          1,
+          1,
+          54,
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "child_step": 28312,
+        "child_target_effect": [
+          [
+            [
+              1,
+              51
+            ],
+            0
+          ]
+        ],
+        "fixture": 28309,
+        "next_rows_diff": [
+          [
+            1,
+            24,
+            2,
+            1
+          ],
+          [
+            1,
+            51,
+            2,
+            0
+          ],
+          [
+            1,
+            66,
+            1,
+            0
+          ]
+        ],
+        "parent": [
+          1,
+          1,
+          0,
+          [
+            0,
+            1,
+            0,
+            2
+          ]
+        ],
+        "parent_removal_child_absent": true,
+        "parent_step": 28311
+      },
+      {
+        "arm": "RWEL_OWN",
+        "branch": "C",
+        "child_step": 5452,
+        "child_target_effect": [
+          [
+            [
+              1,
+              11
+            ],
+            2
+          ]
+        ],
+        "fixture": 5448,
+        "next_rows_diff": [
+          [
+            1,
+            9,
+            2,
+            1
+          ],
+          [
+            1,
+            12,
+            1,
+            2
+          ]
+        ],
+        "note": "child target compensated",
+        "parent_removal_child_absent": true,
+        "parent_step": 5451
+      },
+      {
+        "arm": "RWEL_OWN",
+        "branch": "F",
+        "child_step": 24405,
+        "child_target_effect": [
+          [
+            [
+              1,
+              46
+            ],
+            2
+          ]
+        ],
+        "fixture": 24402,
+        "next_rows_diff": [
+          [
+            1,
+            46,
+            1,
+            2
+          ]
+        ],
+        "parent_removal_child_absent": true,
+        "parent_step": 24404
+      }
+    ],
+    "program_scope_issues": [
+      "version statistic fields always zero",
+      "evidence truncated at 200 of 501",
+      "per-start seq not exported",
+      "single vs combined actual value wording",
+      "full source auth/D04 still open"
+    ],
+    "regression_risk": {
+      "boundary": "not proof old function broken, but 60/60 single target does not prove full old capability inheritance; must trace real successor consumption/function",
+      "history_differ_snapshots": 33,
+      "other_material_diff_keys": {
+        "RWEL_ALL": 226,
+        "RWEL_OWN": 253
+      },
+      "rows_differ_snapshots": 33,
+      "target_pass": "60/60 both"
+    },
+    "reviewed_commit": "5244b976792347c21fa0415001807bf6ede54e01",
+    "verdict": "LIMITED_ACCEPTANCE_R15_CAUSAL_RULE_VERSION_FORMATION_AND_EXECUTION_ONLY"
   },
   "r8_entry_audit": {
     "budget_rejection_semantics": {
@@ -3669,6 +3925,39 @@
       "id": "R15_NEWLY_FORMED_RULE_EXECUTION_STRUCTURE",
       "scope": "Zero-native fixed legal fixtures and candidate structure design/prototype only; no natural run/READY_TO_RUN; source auth/full D04 after candidate selection; independent D audit and A adjudication required.",
       "statement": "Close SWC/MUSC2 specialized feedback verification as a limited research asset and pivot to a different minimal-unit composition structure in which newly formed material rules themselves actually execute, are consumed, alter successor processing/generation conditions, and can be retained, recombined and reproduced. Existing-rule feedback, shared supply mediation, material competition, token signatures or new complete positions alone are not sufficient. Preserve strict legal state interface, ternary material table, 60-cell local production regression and fixed feedback/competition evidence; no fixed 92-grid/slots as universal next-machine requirement."
+    },
+    {
+      "cases": {
+        "149_links_use": "use 149 causal successor links (19 ALL +247 OWN accepted with causal parent; 15 ALL+134 OWN successor material causal) for functional analysis; cannot count as 149 independent mechanisms/lineages; report exact subset tested",
+        "authorization": {
+          "natural_run_authorized": false,
+          "ready_to_run": false,
+          "stage10_passed": false,
+          "stage9_passed": false
+        },
+        "prioritize": [
+          "RWEL_ALL external-word action (102/105 causal outside own word; 92/105 target not in start-unit addresses)",
+          "RWEL_OWN self-modification separately explained; do not equate frequency with capability"
+        ],
+        "prohibited": [
+          "version count as function",
+          "default increase flip/amount/windows/fill",
+          "claim endogenous new operation (operation remains old+1 mod3 meta-law)",
+          "natural run/READY",
+          "D04/source claim before closure",
+          "omit full501 evidence/field fixes"
+        ],
+        "required_tests": [
+          "deterministic propagation/intervention on causal links beyond original4 where feasible",
+          "same-position same action word alias vs action replacement controls",
+          "external word/material target function effects vs own-word self-rewrite",
+          "historical 33-snapshot other-material diff tracing to real successor reads/writes/function; preserve old capability or report loss",
+          "strict state/material table/no side tables/60 regression"
+        ]
+      },
+      "id": "R16_RWEL_ALL_EXTERNAL_PROCESSING_FUNCTIONAL_INHERITANCE_AND_CAUSAL_RECOMBINATION",
+      "scope": "Zero-native fixed legal fixtures only; no natural run/READY_TO_RUN; source auth/full D04 after candidate selection.",
+      "statement": "Continue RWEL as limited research asset; do not default version count expansion or natural run. Prioritize zero-native validation of (1) RWEL_ALL external-word processing beyond rule self-modification, using the 149 local causal successor links and deterministic/all-link propagation tests to distinguish rule self-modification from effect on other processing mechanisms; (2) real functional retention/replacement/recombination rather than version counts, with same-position aliases/action replacement controls and removal/intervention; (3) historical inheritance of old 60-cell firstfill regression beyond target preservation: trace 33-differing snapshots (226/253 other material diffs) through real successor consumers/rules and determine whether old effective processing is preserved, changed, or lost. Preserve strict legal state interface, material table, 60-cell regression, no side tables; if no independent functional preservation/recombination/reproduction beyond self-rewrite, close as limited asset and do not promote Stage9."
     }
   ],
   "role": "A construction/validation input manifest for B/C minimal unit composition law proposals; zero native; no new natural run authorization",
@@ -3860,6 +4149,28 @@
         "the newly formed rule itself (not another pre-existing rule) is actually decoded/read/offered/accepted in a successor fixed step",
         "its execution causally changes non-target material/supply/processing or generation condition (paired intervention)",
         "the changed/formed effective rule can be retained, recombined, or again used to produce new rules/descendant mechanics; distinguish feedback oscillation under existing rules"
+      ]
+    },
+    "next_stage_r16_rwel_functional_inheritance": {
+      "allowed": "B/C zero-native RWEL_ALL external processing and causal-link functional validation; regression inheritance tracing; alias/action controls; no default version counting or natural run",
+      "prioritize": [
+        "RWEL_ALL external-word action (102/105 causal outside own word; 92/105 target not in start-unit addresses)",
+        "RWEL_OWN self-modification separately explained; do not equate frequency with capability"
+      ],
+      "prohibited": [
+        "version count as function",
+        "default increase flip/amount/windows/fill",
+        "claim endogenous new operation (operation remains old+1 mod3 meta-law)",
+        "natural run/READY",
+        "D04/source claim before closure",
+        "omit full501 evidence/field fixes"
+      ],
+      "required": [
+        "deterministic propagation/intervention on causal links beyond original4 where feasible",
+        "same-position same action word alias vs action replacement controls",
+        "external word/material target function effects vs own-word self-rewrite",
+        "historical 33-snapshot other-material diff tracing to real successor reads/writes/function; preserve old capability or report loss",
+        "strict state/material table/no side tables/60 regression"
       ]
     },
     "next_stage_r9_functional_causal_interface_cost": {

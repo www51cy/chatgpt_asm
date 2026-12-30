@@ -1,0 +1,153 @@
+{
+  "all_pre_prerel_post_S1": true,
+  "audited_commit": "6fbcd5b7e642907989f5d774ef8b374a23e61f3d",
+  "branch_steps": 108,
+  "changed_targets": {
+    "C": 11,
+    "F": 2
+  },
+  "complete_target_word_windows": [
+    {
+      "arg": 3,
+      "branch": "C",
+      "fixture": 5448,
+      "frozen_decode": "ALLOC",
+      "op": 0,
+      "word": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "word_start": 9
+    },
+    {
+      "arg": 2,
+      "branch": "C",
+      "fixture": 24402,
+      "frozen_decode": "SEAL",
+      "op": 4,
+      "word": [
+        1,
+        1,
+        0,
+        2
+      ],
+      "word_start": 9
+    },
+    {
+      "arg": 2,
+      "branch": "F",
+      "fixture": 24402,
+      "frozen_decode": "UNSUPPORTED",
+      "op": 8,
+      "word": [
+        2,
+        2,
+        0,
+        2
+      ],
+      "word_start": 9
+    },
+    {
+      "arg": 8,
+      "branch": "C",
+      "fixture": 36592,
+      "frozen_decode": "ALLOC",
+      "op": 0,
+      "word": [
+        0,
+        0,
+        2,
+        2
+      ],
+      "word_start": 9
+    },
+    {
+      "arg": 8,
+      "branch": "F",
+      "fixture": 36592,
+      "frozen_decode": "LOAD",
+      "op": 6,
+      "word": [
+        2,
+        0,
+        2,
+        2
+      ],
+      "word_start": 9
+    },
+    {
+      "arg": 8,
+      "branch": "C",
+      "fixture": 37016,
+      "frozen_decode": "UNSUPPORTED",
+      "op": 7,
+      "word": [
+        2,
+        1,
+        2,
+        2
+      ],
+      "word_start": 9
+    },
+    {
+      "arg": 8,
+      "branch": "F",
+      "fixture": 37016,
+      "frozen_decode": "READ",
+      "op": 1,
+      "word": [
+        0,
+        1,
+        2,
+        2
+      ],
+      "word_start": 9
+    }
+  ],
+  "effective_change_key_steps": 16,
+  "guard_distinct_filled_value_paths": 1,
+  "guard_distinct_filled_value_payloads": 3,
+  "guard_offered": 0,
+  "guard_target_reads": {
+    "C": 29,
+    "F": 25
+  },
+  "guard_target_reads_after_change": 7,
+  "native_calls": [],
+  "new_candidate_complete_window": [
+    {
+      "arg": 3,
+      "branch": "C",
+      "fixture": 5448,
+      "frozen_decode": "ALLOC",
+      "op": 0,
+      "word": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "word_start": 9
+    }
+  ],
+  "seals": {
+    "C": 31,
+    "F": 29
+  },
+  "source": "prior D authenticated R10 sidecars; no new transition",
+  "target_word_windows_t3": 22,
+  "writers": {
+    "C": {
+      "total": 25,
+      "unknown": 7,
+      "visible": 18
+    },
+    "F": {
+      "total": 15,
+      "unknown": 11,
+      "visible": 4
+    }
+  }
+}

@@ -1,0 +1,6642 @@
+{
+  "arms": [
+    "aligned_odd",
+    "aligned_both",
+    "sliding_odd",
+    "sliding_both",
+    "sliding_both_prefix_gate",
+    "sliding_both_cpr_gate"
+  ],
+  "boundary": [
+    "Zero-native fixed prototype only; candidate meta-law, no natural run/READY_TO_RUN",
+    "sliding-window metrics use all 89 offsets; existing word content change separated from new window position",
+    "feedback is same-candidate fixed successor step; not natural history; mechanism accumulation requires rule change/recombination/reproduction",
+    "source auth/full D04 after candidate selection; strict state/table/60-cell regression retained"
+  ],
+  "factor_controls": {
+    "aligned_offset0_even_write": {
+      "aligned_both": [
+        "CWR_WRITE"
+      ],
+      "aligned_odd": [],
+      "sliding_both": [
+        "CWR_WRITE"
+      ],
+      "sliding_both_cpr_gate": [
+        "CWR_WRITE"
+      ],
+      "sliding_both_prefix_gate": [
+        "CWR_WRITE"
+      ],
+      "sliding_odd": []
+    },
+    "aligned_offset0_odd_write": {
+      "aligned_both": [
+        "CWR_WRITE"
+      ],
+      "aligned_odd": [
+        "CWR_WRITE"
+      ],
+      "sliding_both": [
+        "CWR_WRITE"
+      ],
+      "sliding_both_cpr_gate": [
+        "CWR_WRITE"
+      ],
+      "sliding_both_prefix_gate": [
+        "CWR_WRITE"
+      ],
+      "sliding_odd": [
+        "CWR_WRITE"
+      ]
+    },
+    "sliding_offset1_even_write": {
+      "aligned_both": [],
+      "aligned_odd": [],
+      "sliding_both": [
+        "CWR_WRITE"
+      ],
+      "sliding_both_cpr_gate": [],
+      "sliding_both_prefix_gate": [],
+      "sliding_odd": []
+    },
+    "sliding_offset1_odd_write": {
+      "aligned_both": [],
+      "aligned_odd": [],
+      "sliding_both": [
+        "CWR_WRITE"
+      ],
+      "sliding_both_cpr_gate": [],
+      "sliding_both_prefix_gate": [],
+      "sliding_odd": [
+        "CWR_WRITE"
+      ]
+    }
+  },
+  "feedback_chain_37016_sliding_both": [
+    {
+      "P0_post": 0,
+      "P0_pre": 0,
+      "R0_post": 0,
+      "R0_pre": 0,
+      "accepted_kinds": {
+        "CWR_WRITE": 2
+      },
+      "accepted_reads_containing_f9": [
+        {
+          "reads": [
+            [
+              [
+                1,
+                0
+              ],
+              1
+            ],
+            [
+              [
+                1,
+                1
+              ],
+              1
+            ],
+            [
+              [
+                1,
+                6
+              ],
+              513
+            ],
+            [
+              [
+                1,
+                9
+              ],
+              0
+            ]
+          ],
+          "relation": [
+            0,
+            0,
+            "WRITE"
+          ],
+          "writes": [
+            [
+              [
+                1,
+                9
+              ],
+              2
+            ]
+          ]
+        },
+        {
+          "reads": [
+            [
+              [
+                1,
+                0
+              ],
+              1
+            ],
+            [
+              [
+                1,
+                1
+              ],
+              1
+            ],
+            [
+              [
+                1,
+                6
+              ],
+              513
+            ],
+            [
+              [
+                1,
+                9
+              ],
+              0
+            ]
+          ],
+          "relation": [
+            0,
+            36,
+            "WRITE"
+          ],
+          "writes": [
+            [
+              [
+                1,
+                9
+              ],
+              2
+            ]
+          ]
+        },
+        {
+          "reads": [
+            [
+              [
+                1,
+                0
+              ],
+              1
+            ],
+            [
+              [
+                1,
+                1
+              ],
+              1
+            ],
+            [
+              [
+                1,
+                6
+              ],
+              513
+            ],
+            [
+              [
+                1,
+                9
+              ],
+              0
+            ]
+          ],
+          "relation": [
+            0,
+            60,
+            "WRITE"
+          ],
+          "writes": [
+            [
+              [
+                1,
+                9
+              ],
+              2
+            ]
+          ]
+        },
+        {
+          "reads": [
+            [
+              [
+                1,
+                0
+              ],
+              1
+            ],
+            [
+              [
+                1,
+                1
+              ],
+              1
+            ],
+            [
+              [
+                1,
+                6
+              ],
+              513
+            ],
+            [
+              [
+                1,
+                9
+              ],
+              0
+            ]
+          ],
+          "relation": [
+            0,
+            64,
+            "WRITE"
+          ],
+          "writes": [
+            [
+              [
+                1,
+                9
+              ],
+              2
+            ]
+          ]
+        },
+        {
+          "reads": [
+            [
+              [
+                1,
+                2
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                4
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                9
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                22
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                23
+              ],
+              2
+            ],
+            [
+              [
+                1,
+                24
+              ],
+              2
+            ],
+            [
+              [
+                1,
+                25
+              ],
+              2
+            ]
+          ],
+          "relation": [
+            1,
+            22,
+            "CWR_WRITE"
+          ],
+          "writes": [
+            [
+              [
+                1,
+                9
+              ],
+              0
+            ]
+          ]
+        },
+        {
+          "reads": [
+            [
+              [
+                1,
+                2
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                4
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                9
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                39
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                40
+              ],
+              2
+            ],
+            [
+              [
+                1,
+                41
+              ],
+              1
+            ],
+            [
+              [
+                1,
+                42
+              ],
+              1
+            ]
+          ],
+          "relation": [
+            1,
+            39,
+            "CWR_WRITE"
+          ],
+          "writes": [
+            [
+              [
+                1,
+                9
+              ],
+              0
+            ]
+          ]
+        }
+      ],
+      "changed_existing_complete_words": [
+        [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            2,
+            2
+          ],
+          [
+            1,
+            1,
+            2,
+            2
+          ]
+        ]
+      ],
+      "changed_material_keys": [
+        [
+          1,
+          9,
+          0,
+          1
+        ]
+      ],
+      "f9_post": 1,
+      "f9_pre": 0,
+      "lost_complete_positions": [],
+      "new_complete_positions": [],
+      "step": 37017,
+      "token_material_writes": 2
+    },
+    {
+      "P0_post": 0,
+      "P0_pre": 0,
+      "R0_post": 1,
+      "R0_pre": 0,
+      "accepted_kinds": {
+        "CWR_LOAD": 4,
+        "CWR_READ": 1,
+        "CWR_WRITE": 2
+      },
+      "accepted_reads_containing_f9": [
+        {
+          "reads": [
+            [
+              [
+                1,
+                2
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                4
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                9
+              ],
+              1
+            ],
+            [
+              [
+                1,
+                22
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                23
+              ],
+              2
+            ],
+            [
+              [
+                1,
+                24
+              ],
+              2
+            ],
+            [
+              [
+                1,
+                25
+              ],
+              2
+            ]
+          ],
+          "relation": [
+            1,
+            22,
+            "CWR_WRITE"
+          ],
+          "writes": [
+            [
+              [
+                1,
+                9
+              ],
+              0
+            ]
+          ]
+        },
+        {
+          "reads": [
+            [
+              [
+                1,
+                2
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                4
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                9
+              ],
+              1
+            ],
+            [
+              [
+                1,
+                39
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                40
+              ],
+              2
+            ],
+            [
+              [
+                1,
+                41
+              ],
+              1
+            ],
+            [
+              [
+                1,
+                42
+              ],
+              1
+            ]
+          ],
+          "relation": [
+            1,
+            39,
+            "CWR_WRITE"
+          ],
+          "writes": [
+            [
+              [
+                1,
+                9
+              ],
+              0
+            ]
+          ]
+        },
+        {
+          "reads": [
+            [
+              [
+                1,
+                4
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                9
+              ],
+              1
+            ],
+            [
+              [
+                1,
+                46
+              ],
+              2
+            ],
+            [
+              [
+                1,
+                47
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                48
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                49
+              ],
+              0
+            ]
+          ],
+          "relation": [
+            1,
+            46,
+            "CWR_LOAD"
+          ],
+          "writes": [
+            [
+              [
+                1,
+                4
+              ],
+              1
+            ]
+          ]
+        },
+        {
+          "reads": [
+            [
+              [
+                1,
+                4
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                9
+              ],
+              1
+            ],
+            [
+              [
+                1,
+                53
+              ],
+              2
+            ],
+            [
+              [
+                1,
+                54
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                55
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                56
+              ],
+              0
+            ]
+          ],
+          "relation": [
+            1,
+            53,
+            "CWR_LOAD"
+          ],
+          "writes": [
+            [
+              [
+                1,
+                4
+              ],
+              1
+            ]
+          ]
+        },
+        {
+          "reads": [
+            [
+              [
+                1,
+                2
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                4
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                9
+              ],
+              1
+            ],
+            [
+              [
+                1,
+                70
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                71
+              ],
+              1
+            ],
+            [
+              [
+                1,
+                72
+              ],
+              1
+            ],
+            [
+              [
+                1,
+                73
+              ],
+              1
+            ]
+          ],
+          "relation": [
+            1,
+            70,
+            "CWR_READ"
+          ],
+          "writes": [
+            [
+              [
+                1,
+                4
+              ],
+              1
+            ]
+          ]
+        },
+        {
+          "reads": [
+            [
+              [
+                1,
+                4
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                9
+              ],
+              1
+            ],
+            [
+              [
+                1,
+                78
+              ],
+              2
+            ],
+            [
+              [
+                1,
+                79
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                80
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                81
+              ],
+              0
+            ]
+          ],
+          "relation": [
+            1,
+            78,
+            "CWR_LOAD"
+          ],
+          "writes": [
+            [
+              [
+                1,
+                4
+              ],
+              1
+            ]
+          ]
+        }
+      ],
+      "changed_existing_complete_words": [
+        [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            2,
+            2
+          ],
+          [
+            0,
+            1,
+            2,
+            2
+          ]
+        ]
+      ],
+      "changed_material_keys": [
+        [
+          1,
+          9,
+          1,
+          0
+        ]
+      ],
+      "f9_post": 0,
+      "f9_pre": 1,
+      "lost_complete_positions": [],
+      "new_complete_positions": [],
+      "step": 37018,
+      "token_material_writes": 2
+    },
+    {
+      "P0_post": 0,
+      "P0_pre": 0,
+      "R0_post": 1,
+      "R0_pre": 1,
+      "accepted_kinds": {
+        "CWR_WRITE": 2
+      },
+      "accepted_reads_containing_f9": [
+        {
+          "reads": [
+            [
+              [
+                1,
+                2
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                4
+              ],
+              1
+            ],
+            [
+              [
+                1,
+                9
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                22
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                23
+              ],
+              2
+            ],
+            [
+              [
+                1,
+                24
+              ],
+              2
+            ],
+            [
+              [
+                1,
+                25
+              ],
+              2
+            ]
+          ],
+          "relation": [
+            1,
+            22,
+            "CWR_WRITE"
+          ],
+          "writes": [
+            [
+              [
+                1,
+                9
+              ],
+              1
+            ]
+          ]
+        },
+        {
+          "reads": [
+            [
+              [
+                1,
+                2
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                4
+              ],
+              1
+            ],
+            [
+              [
+                1,
+                9
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                39
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                40
+              ],
+              2
+            ],
+            [
+              [
+                1,
+                41
+              ],
+              1
+            ],
+            [
+              [
+                1,
+                42
+              ],
+              1
+            ]
+          ],
+          "relation": [
+            1,
+            39,
+            "CWR_WRITE"
+          ],
+          "writes": [
+            [
+              [
+                1,
+                9
+              ],
+              1
+            ]
+          ]
+        }
+      ],
+      "changed_existing_complete_words": [
+        [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            2,
+            2
+          ],
+          [
+            1,
+            1,
+            2,
+            2
+          ]
+        ]
+      ],
+      "changed_material_keys": [
+        [
+          1,
+          9,
+          0,
+          1
+        ]
+      ],
+      "f9_post": 1,
+      "f9_pre": 0,
+      "lost_complete_positions": [],
+      "new_complete_positions": [],
+      "step": 37019,
+      "token_material_writes": 2
+    },
+    {
+      "P0_post": 0,
+      "P0_pre": 0,
+      "R0_post": 1,
+      "R0_pre": 1,
+      "accepted_kinds": {
+        "CWR_LOAD": 3,
+        "CWR_READ": 1,
+        "CWR_WRITE": 2
+      },
+      "accepted_reads_containing_f9": [
+        {
+          "reads": [
+            [
+              [
+                1,
+                2
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                4
+              ],
+              1
+            ],
+            [
+              [
+                1,
+                9
+              ],
+              1
+            ],
+            [
+              [
+                1,
+                22
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                23
+              ],
+              2
+            ],
+            [
+              [
+                1,
+                24
+              ],
+              2
+            ],
+            [
+              [
+                1,
+                25
+              ],
+              2
+            ]
+          ],
+          "relation": [
+            1,
+            22,
+            "CWR_WRITE"
+          ],
+          "writes": [
+            [
+              [
+                1,
+                9
+              ],
+              1
+            ]
+          ]
+        },
+        {
+          "reads": [
+            [
+              [
+                1,
+                2
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                4
+              ],
+              1
+            ],
+            [
+              [
+                1,
+                9
+              ],
+              1
+            ],
+            [
+              [
+                1,
+                39
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                40
+              ],
+              2
+            ],
+            [
+              [
+                1,
+                41
+              ],
+              1
+            ],
+            [
+              [
+                1,
+                42
+              ],
+              1
+            ]
+          ],
+          "relation": [
+            1,
+            39,
+            "CWR_WRITE"
+          ],
+          "writes": [
+            [
+              [
+                1,
+                9
+              ],
+              1
+            ]
+          ]
+        },
+        {
+          "reads": [
+            [
+              [
+                1,
+                4
+              ],
+              1
+            ],
+            [
+              [
+                1,
+                9
+              ],
+              1
+            ],
+            [
+              [
+                1,
+                46
+              ],
+              2
+            ],
+            [
+              [
+                1,
+                47
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                48
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                49
+              ],
+              0
+            ]
+          ],
+          "relation": [
+            1,
+            46,
+            "CWR_LOAD"
+          ],
+          "writes": [
+            [
+              [
+                1,
+                4
+              ],
+              1
+            ]
+          ]
+        },
+        {
+          "reads": [
+            [
+              [
+                1,
+                4
+              ],
+              1
+            ],
+            [
+              [
+                1,
+                9
+              ],
+              1
+            ],
+            [
+              [
+                1,
+                53
+              ],
+              2
+            ],
+            [
+              [
+                1,
+                54
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                55
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                56
+              ],
+              0
+            ]
+          ],
+          "relation": [
+            1,
+            53,
+            "CWR_LOAD"
+          ],
+          "writes": [
+            [
+              [
+                1,
+                4
+              ],
+              1
+            ]
+          ]
+        },
+        {
+          "reads": [
+            [
+              [
+                1,
+                2
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                4
+              ],
+              1
+            ],
+            [
+              [
+                1,
+                9
+              ],
+              1
+            ],
+            [
+              [
+                1,
+                70
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                71
+              ],
+              1
+            ],
+            [
+              [
+                1,
+                72
+              ],
+              1
+            ],
+            [
+              [
+                1,
+                73
+              ],
+              1
+            ]
+          ],
+          "relation": [
+            1,
+            70,
+            "CWR_READ"
+          ],
+          "writes": [
+            [
+              [
+                1,
+                4
+              ],
+              1
+            ]
+          ]
+        },
+        {
+          "reads": [
+            [
+              [
+                1,
+                4
+              ],
+              1
+            ],
+            [
+              [
+                1,
+                9
+              ],
+              1
+            ],
+            [
+              [
+                1,
+                78
+              ],
+              2
+            ],
+            [
+              [
+                1,
+                79
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                80
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                81
+              ],
+              0
+            ]
+          ],
+          "relation": [
+            1,
+            78,
+            "CWR_LOAD"
+          ],
+          "writes": [
+            [
+              [
+                1,
+                4
+              ],
+              1
+            ]
+          ]
+        }
+      ],
+      "changed_existing_complete_words": [],
+      "changed_material_keys": [],
+      "f9_post": 1,
+      "f9_pre": 1,
+      "lost_complete_positions": [],
+      "new_complete_positions": [],
+      "step": 37020,
+      "token_material_writes": 2
+    }
+  ],
+  "feedback_events": [
+    {
+      "accepted_nonself_reads": [
+        {
+          "key": [
+            1,
+            9
+          ],
+          "reads_value": 0,
+          "relation": [
+            1,
+            46,
+            "CWR_LOAD"
+          ],
+          "writes": [
+            [
+              [
+                1,
+                4
+              ],
+              0
+            ]
+          ]
+        },
+        {
+          "key": [
+            1,
+            9
+          ],
+          "reads_value": 0,
+          "relation": [
+            1,
+            53,
+            "CWR_LOAD"
+          ],
+          "writes": [
+            [
+              [
+                1,
+                4
+              ],
+              0
+            ]
+          ]
+        },
+        {
+          "key": [
+            1,
+            9
+          ],
+          "reads_value": 0,
+          "relation": [
+            1,
+            70,
+            "CWR_READ"
+          ],
+          "writes": [
+            [
+              [
+                1,
+                4
+              ],
+              0
+            ]
+          ]
+        },
+        {
+          "key": [
+            1,
+            9
+          ],
+          "reads_value": 0,
+          "relation": [
+            1,
+            78,
+            "CWR_LOAD"
+          ],
+          "writes": [
+            [
+              [
+                1,
+                4
+              ],
+              0
+            ]
+          ]
+        }
+      ],
+      "arm": "sliding_both",
+      "branch": "F",
+      "changed_token_keys_prev": [
+        [
+          1,
+          9,
+          2,
+          0
+        ]
+      ],
+      "fixture": 36592,
+      "new_complete_positions": [],
+      "step": 36596
+    },
+    {
+      "accepted_nonself_reads": [
+        {
+          "key": [
+            1,
+            9
+          ],
+          "reads_value": 1,
+          "relation": [
+            1,
+            46,
+            "CWR_LOAD"
+          ],
+          "writes": [
+            [
+              [
+                1,
+                4
+              ],
+              1
+            ]
+          ]
+        },
+        {
+          "key": [
+            1,
+            9
+          ],
+          "reads_value": 1,
+          "relation": [
+            1,
+            53,
+            "CWR_LOAD"
+          ],
+          "writes": [
+            [
+              [
+                1,
+                4
+              ],
+              1
+            ]
+          ]
+        },
+        {
+          "key": [
+            1,
+            9
+          ],
+          "reads_value": 1,
+          "relation": [
+            1,
+            70,
+            "CWR_READ"
+          ],
+          "writes": [
+            [
+              [
+                1,
+                4
+              ],
+              1
+            ]
+          ]
+        },
+        {
+          "key": [
+            1,
+            9
+          ],
+          "reads_value": 1,
+          "relation": [
+            1,
+            78,
+            "CWR_LOAD"
+          ],
+          "writes": [
+            [
+              [
+                1,
+                4
+              ],
+              1
+            ]
+          ]
+        }
+      ],
+      "arm": "sliding_both",
+      "branch": "C",
+      "changed_token_keys_prev": [
+        [
+          1,
+          9,
+          0,
+          1
+        ]
+      ],
+      "fixture": 37016,
+      "new_complete_positions": [],
+      "step": 37018
+    },
+    {
+      "accepted_nonself_reads": [
+        {
+          "key": [
+            1,
+            9
+          ],
+          "reads_value": 1,
+          "relation": [
+            1,
+            46,
+            "CWR_LOAD"
+          ],
+          "writes": [
+            [
+              [
+                1,
+                4
+              ],
+              1
+            ]
+          ]
+        },
+        {
+          "key": [
+            1,
+            9
+          ],
+          "reads_value": 1,
+          "relation": [
+            1,
+            53,
+            "CWR_LOAD"
+          ],
+          "writes": [
+            [
+              [
+                1,
+                4
+              ],
+              1
+            ]
+          ]
+        },
+        {
+          "key": [
+            1,
+            9
+          ],
+          "reads_value": 1,
+          "relation": [
+            1,
+            70,
+            "CWR_READ"
+          ],
+          "writes": [
+            [
+              [
+                1,
+                4
+              ],
+              1
+            ]
+          ]
+        },
+        {
+          "key": [
+            1,
+            9
+          ],
+          "reads_value": 1,
+          "relation": [
+            1,
+            78,
+            "CWR_LOAD"
+          ],
+          "writes": [
+            [
+              [
+                1,
+                4
+              ],
+              1
+            ]
+          ]
+        }
+      ],
+      "arm": "sliding_both",
+      "branch": "C",
+      "changed_token_keys_prev": [
+        [
+          1,
+          9,
+          0,
+          1
+        ]
+      ],
+      "fixture": 37016,
+      "new_complete_positions": [],
+      "step": 37020
+    }
+  ],
+  "historical_firstfill_local_regression": {
+    "aligned_both": {
+      "accepted_token_material_write_relations": 1,
+      "failed": [],
+      "passed": 60,
+      "total": 60
+    },
+    "aligned_odd": {
+      "accepted_token_material_write_relations": 0,
+      "failed": [],
+      "passed": 60,
+      "total": 60
+    },
+    "sliding_both": {
+      "accepted_token_material_write_relations": 52,
+      "failed": [],
+      "passed": 60,
+      "total": 60
+    },
+    "sliding_both_cpr_gate": {
+      "accepted_token_material_write_relations": 4,
+      "failed": [],
+      "passed": 60,
+      "total": 60
+    },
+    "sliding_both_prefix_gate": {
+      "accepted_token_material_write_relations": 4,
+      "failed": [],
+      "passed": 60,
+      "total": 60
+    },
+    "sliding_odd": {
+      "accepted_token_material_write_relations": 1,
+      "failed": [],
+      "passed": 60,
+      "total": 60
+    }
+  },
+  "horizon": 4,
+  "inputs": {
+    "core_script_sha256": "5a3d5124d8aec030f51e4e53f751b0809e22e0b51ee820a51228245073ab9e29",
+    "d_r9_result_sha256": "c321a72e9e20dc0430c60774efa93df7337a875ee3ecfc18c1def7c0f903664d",
+    "r12_script_sha256": "33db28dca3ebf69453982ad2a522352380019ad92d093f6512fde6423cccdf8e"
+  },
+  "material_events": [
+    {
+      "arm": "sliding_both",
+      "branch": "F",
+      "changed_existing_words": 0,
+      "changed_material_keys": [
+        [
+          0,
+          9,
+          1,
+          2
+        ]
+      ],
+      "fixture": 24402,
+      "lost": 0,
+      "new_complete_positions": 0,
+      "remove_material_write_matdiff_fields": 0,
+      "remove_material_write_rowdiff_fields": 0,
+      "step": 24403,
+      "token_material_write_relations": 2
+    },
+    {
+      "arm": "sliding_both_prefix_gate",
+      "branch": "F",
+      "changed_existing_words": 0,
+      "changed_material_keys": [
+        [
+          0,
+          9,
+          1,
+          2
+        ]
+      ],
+      "fixture": 24402,
+      "lost": 0,
+      "new_complete_positions": 0,
+      "remove_material_write_matdiff_fields": 0,
+      "remove_material_write_rowdiff_fields": 0,
+      "step": 24403,
+      "token_material_write_relations": 1
+    },
+    {
+      "arm": "sliding_both_cpr_gate",
+      "branch": "F",
+      "changed_existing_words": 0,
+      "changed_material_keys": [
+        [
+          0,
+          9,
+          1,
+          2
+        ]
+      ],
+      "fixture": 24402,
+      "lost": 0,
+      "new_complete_positions": 0,
+      "remove_material_write_matdiff_fields": 0,
+      "remove_material_write_rowdiff_fields": 0,
+      "step": 24403,
+      "token_material_write_relations": 1
+    },
+    {
+      "arm": "sliding_both",
+      "branch": "C",
+      "changed_existing_words": 0,
+      "changed_material_keys": [],
+      "fixture": 24402,
+      "lost": 0,
+      "new_complete_positions": 0,
+      "remove_material_write_matdiff_fields": 1,
+      "remove_material_write_rowdiff_fields": 1,
+      "step": 24403,
+      "token_material_write_relations": 2
+    },
+    {
+      "arm": "sliding_both_prefix_gate",
+      "branch": "C",
+      "changed_existing_words": 0,
+      "changed_material_keys": [],
+      "fixture": 24402,
+      "lost": 0,
+      "new_complete_positions": 0,
+      "remove_material_write_matdiff_fields": 1,
+      "remove_material_write_rowdiff_fields": 1,
+      "step": 24403,
+      "token_material_write_relations": 1
+    },
+    {
+      "arm": "sliding_both_cpr_gate",
+      "branch": "C",
+      "changed_existing_words": 0,
+      "changed_material_keys": [],
+      "fixture": 24402,
+      "lost": 0,
+      "new_complete_positions": 0,
+      "remove_material_write_matdiff_fields": 1,
+      "remove_material_write_rowdiff_fields": 1,
+      "step": 24403,
+      "token_material_write_relations": 1
+    },
+    {
+      "arm": "sliding_both",
+      "branch": "C",
+      "changed_existing_words": 1,
+      "changed_material_keys": [
+        [
+          1,
+          9,
+          1,
+          0
+        ]
+      ],
+      "fixture": 24402,
+      "lost": 0,
+      "new_complete_positions": 0,
+      "remove_material_write_matdiff_fields": 1,
+      "remove_material_write_rowdiff_fields": 1,
+      "step": 24405,
+      "token_material_write_relations": 2
+    },
+    {
+      "arm": "sliding_both_prefix_gate",
+      "branch": "C",
+      "changed_existing_words": 1,
+      "changed_material_keys": [
+        [
+          1,
+          9,
+          1,
+          0
+        ]
+      ],
+      "fixture": 24402,
+      "lost": 0,
+      "new_complete_positions": 0,
+      "remove_material_write_matdiff_fields": 1,
+      "remove_material_write_rowdiff_fields": 1,
+      "step": 24405,
+      "token_material_write_relations": 1
+    },
+    {
+      "arm": "sliding_both_cpr_gate",
+      "branch": "C",
+      "changed_existing_words": 1,
+      "changed_material_keys": [
+        [
+          1,
+          9,
+          1,
+          0
+        ]
+      ],
+      "fixture": 24402,
+      "lost": 0,
+      "new_complete_positions": 0,
+      "remove_material_write_matdiff_fields": 1,
+      "remove_material_write_rowdiff_fields": 1,
+      "step": 24405,
+      "token_material_write_relations": 1
+    },
+    {
+      "arm": "sliding_both",
+      "branch": "C",
+      "changed_existing_words": 0,
+      "changed_material_keys": [],
+      "fixture": 24402,
+      "lost": 0,
+      "new_complete_positions": 0,
+      "remove_material_write_matdiff_fields": 0,
+      "remove_material_write_rowdiff_fields": 0,
+      "step": 24406,
+      "token_material_write_relations": 3
+    },
+    {
+      "arm": "sliding_both_prefix_gate",
+      "branch": "C",
+      "changed_existing_words": 0,
+      "changed_material_keys": [],
+      "fixture": 24402,
+      "lost": 0,
+      "new_complete_positions": 0,
+      "remove_material_write_matdiff_fields": 0,
+      "remove_material_write_rowdiff_fields": 0,
+      "step": 24406,
+      "token_material_write_relations": 2
+    },
+    {
+      "arm": "sliding_both_cpr_gate",
+      "branch": "C",
+      "changed_existing_words": 0,
+      "changed_material_keys": [],
+      "fixture": 24402,
+      "lost": 0,
+      "new_complete_positions": 0,
+      "remove_material_write_matdiff_fields": 0,
+      "remove_material_write_rowdiff_fields": 0,
+      "step": 24406,
+      "token_material_write_relations": 1
+    },
+    {
+      "arm": "sliding_both",
+      "branch": "F",
+      "changed_existing_words": 0,
+      "changed_material_keys": [],
+      "fixture": 28309,
+      "lost": 0,
+      "new_complete_positions": 0,
+      "remove_material_write_matdiff_fields": 0,
+      "remove_material_write_rowdiff_fields": 0,
+      "step": 28310,
+      "token_material_write_relations": 2
+    },
+    {
+      "arm": "sliding_both",
+      "branch": "C",
+      "changed_existing_words": 0,
+      "changed_material_keys": [
+        [
+          1,
+          41,
+          3,
+          0
+        ]
+      ],
+      "fixture": 28309,
+      "lost": 0,
+      "new_complete_positions": 0,
+      "remove_material_write_matdiff_fields": 0,
+      "remove_material_write_rowdiff_fields": 0,
+      "step": 28310,
+      "token_material_write_relations": 2
+    },
+    {
+      "arm": "sliding_both",
+      "branch": "F",
+      "changed_existing_words": 0,
+      "changed_material_keys": [
+        [
+          0,
+          9,
+          2,
+          1
+        ]
+      ],
+      "fixture": 36592,
+      "lost": 0,
+      "new_complete_positions": 0,
+      "remove_material_write_matdiff_fields": 1,
+      "remove_material_write_rowdiff_fields": 1,
+      "step": 36593,
+      "token_material_write_relations": 1
+    },
+    {
+      "arm": "sliding_both_prefix_gate",
+      "branch": "F",
+      "changed_existing_words": 1,
+      "changed_material_keys": [
+        [
+          0,
+          9,
+          0,
+          2
+        ],
+        [
+          1,
+          9,
+          1,
+          0
+        ]
+      ],
+      "fixture": 36592,
+      "lost": 0,
+      "new_complete_positions": 0,
+      "remove_material_write_matdiff_fields": 1,
+      "remove_material_write_rowdiff_fields": 1,
+      "step": 36594,
+      "token_material_write_relations": 1
+    },
+    {
+      "arm": "sliding_both_cpr_gate",
+      "branch": "F",
+      "changed_existing_words": 1,
+      "changed_material_keys": [
+        [
+          0,
+          9,
+          0,
+          2
+        ],
+        [
+          1,
+          9,
+          1,
+          0
+        ]
+      ],
+      "fixture": 36592,
+      "lost": 0,
+      "new_complete_positions": 0,
+      "remove_material_write_matdiff_fields": 1,
+      "remove_material_write_rowdiff_fields": 1,
+      "step": 36594,
+      "token_material_write_relations": 1
+    },
+    {
+      "arm": "sliding_both",
+      "branch": "F",
+      "changed_existing_words": 1,
+      "changed_material_keys": [
+        [
+          1,
+          9,
+          2,
+          0
+        ]
+      ],
+      "fixture": 36592,
+      "lost": 0,
+      "new_complete_positions": 0,
+      "remove_material_write_matdiff_fields": 1,
+      "remove_material_write_rowdiff_fields": 1,
+      "step": 36595,
+      "token_material_write_relations": 3
+    },
+    {
+      "arm": "sliding_both_prefix_gate",
+      "branch": "F",
+      "changed_existing_words": 0,
+      "changed_material_keys": [],
+      "fixture": 36592,
+      "lost": 0,
+      "new_complete_positions": 0,
+      "remove_material_write_matdiff_fields": 0,
+      "remove_material_write_rowdiff_fields": 0,
+      "step": 36595,
+      "token_material_write_relations": 1
+    },
+    {
+      "arm": "sliding_both_cpr_gate",
+      "branch": "F",
+      "changed_existing_words": 0,
+      "changed_material_keys": [],
+      "fixture": 36592,
+      "lost": 0,
+      "new_complete_positions": 0,
+      "remove_material_write_matdiff_fields": 0,
+      "remove_material_write_rowdiff_fields": 0,
+      "step": 36595,
+      "token_material_write_relations": 1
+    },
+    {
+      "arm": "sliding_both",
+      "branch": "F",
+      "changed_existing_words": 1,
+      "changed_material_keys": [
+        [
+          1,
+          9,
+          0,
+          2
+        ]
+      ],
+      "fixture": 36592,
+      "lost": 0,
+      "new_complete_positions": 0,
+      "remove_material_write_matdiff_fields": 1,
+      "remove_material_write_rowdiff_fields": 1,
+      "step": 36596,
+      "token_material_write_relations": 3
+    },
+    {
+      "arm": "sliding_both",
+      "branch": "C",
+      "changed_existing_words": 0,
+      "changed_material_keys": [
+        [
+          0,
+          38,
+          0,
+          1
+        ],
+        [
+          1,
+          38,
+          3,
+          1
+        ]
+      ],
+      "fixture": 36592,
+      "lost": 0,
+      "new_complete_positions": 1,
+      "remove_material_write_matdiff_fields": 0,
+      "remove_material_write_rowdiff_fields": 0,
+      "step": 36593,
+      "token_material_write_relations": 1
+    },
+    {
+      "arm": "sliding_both",
+      "branch": "C",
+      "changed_existing_words": 0,
+      "changed_material_keys": [],
+      "fixture": 36592,
+      "lost": 0,
+      "new_complete_positions": 0,
+      "remove_material_write_matdiff_fields": 0,
+      "remove_material_write_rowdiff_fields": 0,
+      "step": 36595,
+      "token_material_write_relations": 3
+    },
+    {
+      "arm": "sliding_both",
+      "branch": "F",
+      "changed_existing_words": 0,
+      "changed_material_keys": [],
+      "fixture": 37016,
+      "lost": 0,
+      "new_complete_positions": 0,
+      "remove_material_write_matdiff_fields": 0,
+      "remove_material_write_rowdiff_fields": 0,
+      "step": 37017,
+      "token_material_write_relations": 2
+    },
+    {
+      "arm": "sliding_both",
+      "branch": "C",
+      "changed_existing_words": 1,
+      "changed_material_keys": [
+        [
+          1,
+          9,
+          0,
+          1
+        ]
+      ],
+      "fixture": 37016,
+      "lost": 0,
+      "new_complete_positions": 0,
+      "remove_material_write_matdiff_fields": 1,
+      "remove_material_write_rowdiff_fields": 1,
+      "step": 37017,
+      "token_material_write_relations": 2
+    },
+    {
+      "arm": "sliding_both",
+      "branch": "C",
+      "changed_existing_words": 1,
+      "changed_material_keys": [
+        [
+          1,
+          9,
+          1,
+          0
+        ]
+      ],
+      "fixture": 37016,
+      "lost": 0,
+      "new_complete_positions": 0,
+      "remove_material_write_matdiff_fields": 1,
+      "remove_material_write_rowdiff_fields": 1,
+      "step": 37018,
+      "token_material_write_relations": 2
+    },
+    {
+      "arm": "sliding_both",
+      "branch": "C",
+      "changed_existing_words": 1,
+      "changed_material_keys": [
+        [
+          1,
+          9,
+          0,
+          1
+        ]
+      ],
+      "fixture": 37016,
+      "lost": 0,
+      "new_complete_positions": 0,
+      "remove_material_write_matdiff_fields": 1,
+      "remove_material_write_rowdiff_fields": 1,
+      "step": 37019,
+      "token_material_write_relations": 2
+    },
+    {
+      "arm": "sliding_both",
+      "branch": "C",
+      "changed_existing_words": 0,
+      "changed_material_keys": [],
+      "fixture": 37016,
+      "lost": 0,
+      "new_complete_positions": 0,
+      "remove_material_write_matdiff_fields": 0,
+      "remove_material_write_rowdiff_fields": 0,
+      "step": 37020,
+      "token_material_write_relations": 2
+    }
+  ],
+  "native_calls": [],
+  "per_start": [
+    {
+      "branch": "F",
+      "fixture": 692,
+      "steps": [
+        {
+          "arms": {
+            "aligned_both": {
+              "changed_words": 0,
+              "mat_changed": 1,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "aligned_odd": {
+              "changed_words": 0,
+              "mat_changed": 1,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both": {
+              "changed_words": 0,
+              "mat_changed": 1,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_cpr_gate": {
+              "changed_words": 0,
+              "mat_changed": 1,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 1
+            },
+            "sliding_both_prefix_gate": {
+              "changed_words": 0,
+              "mat_changed": 1,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_odd": {
+              "changed_words": 0,
+              "mat_changed": 1,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            }
+          },
+          "step": 693
+        },
+        {
+          "arms": {
+            "aligned_both": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "aligned_odd": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_cpr_gate": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 1
+            },
+            "sliding_both_prefix_gate": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_odd": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            }
+          },
+          "step": 694
+        },
+        {
+          "arms": {
+            "aligned_both": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "aligned_odd": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_cpr_gate": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_prefix_gate": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_odd": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            }
+          },
+          "step": 695
+        },
+        {
+          "arms": {
+            "aligned_both": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "aligned_odd": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_cpr_gate": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_prefix_gate": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_odd": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            }
+          },
+          "step": 696
+        }
+      ]
+    },
+    {
+      "branch": "C",
+      "fixture": 692,
+      "steps": [
+        {
+          "arms": {
+            "aligned_both": {
+              "changed_words": 0,
+              "mat_changed": 2,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "aligned_odd": {
+              "changed_words": 0,
+              "mat_changed": 2,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both": {
+              "changed_words": 0,
+              "mat_changed": 2,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_cpr_gate": {
+              "changed_words": 0,
+              "mat_changed": 2,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 1
+            },
+            "sliding_both_prefix_gate": {
+              "changed_words": 0,
+              "mat_changed": 2,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_odd": {
+              "changed_words": 0,
+              "mat_changed": 2,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            }
+          },
+          "step": 693
+        },
+        {
+          "arms": {
+            "aligned_both": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "aligned_odd": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_cpr_gate": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 1
+            },
+            "sliding_both_prefix_gate": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_odd": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            }
+          },
+          "step": 694
+        },
+        {
+          "arms": {
+            "aligned_both": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "aligned_odd": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_cpr_gate": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_prefix_gate": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_odd": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            }
+          },
+          "step": 695
+        },
+        {
+          "arms": {
+            "aligned_both": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "aligned_odd": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_cpr_gate": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_prefix_gate": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_odd": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            }
+          },
+          "step": 696
+        }
+      ]
+    },
+    {
+      "branch": "F",
+      "fixture": 1294,
+      "steps": [
+        {
+          "arms": {
+            "aligned_both": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "aligned_odd": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_cpr_gate": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 1
+            },
+            "sliding_both_prefix_gate": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_odd": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            }
+          },
+          "step": 1295
+        },
+        {
+          "arms": {
+            "aligned_both": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "aligned_odd": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_cpr_gate": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 1
+            },
+            "sliding_both_prefix_gate": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_odd": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            }
+          },
+          "step": 1296
+        },
+        {
+          "arms": {
+            "aligned_both": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "aligned_odd": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_cpr_gate": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_prefix_gate": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_odd": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            }
+          },
+          "step": 1297
+        },
+        {
+          "arms": {
+            "aligned_both": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "aligned_odd": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_cpr_gate": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_prefix_gate": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_odd": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            }
+          },
+          "step": 1298
+        }
+      ]
+    },
+    {
+      "branch": "C",
+      "fixture": 1294,
+      "steps": [
+        {
+          "arms": {
+            "aligned_both": {
+              "changed_words": 0,
+              "mat_changed": 2,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "aligned_odd": {
+              "changed_words": 0,
+              "mat_changed": 2,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both": {
+              "changed_words": 0,
+              "mat_changed": 2,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_cpr_gate": {
+              "changed_words": 0,
+              "mat_changed": 2,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 1
+            },
+            "sliding_both_prefix_gate": {
+              "changed_words": 0,
+              "mat_changed": 2,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_odd": {
+              "changed_words": 0,
+              "mat_changed": 2,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            }
+          },
+          "step": 1295
+        },
+        {
+          "arms": {
+            "aligned_both": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "aligned_odd": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_cpr_gate": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 1
+            },
+            "sliding_both_prefix_gate": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_odd": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            }
+          },
+          "step": 1296
+        },
+        {
+          "arms": {
+            "aligned_both": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "aligned_odd": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_cpr_gate": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_prefix_gate": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_odd": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            }
+          },
+          "step": 1297
+        },
+        {
+          "arms": {
+            "aligned_both": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "aligned_odd": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_cpr_gate": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_prefix_gate": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_odd": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            }
+          },
+          "step": 1298
+        }
+      ]
+    },
+    {
+      "branch": "F",
+      "fixture": 5448,
+      "steps": [
+        {
+          "arms": {
+            "aligned_both": {
+              "changed_words": 0,
+              "mat_changed": 1,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "aligned_odd": {
+              "changed_words": 0,
+              "mat_changed": 1,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both": {
+              "changed_words": 0,
+              "mat_changed": 1,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_cpr_gate": {
+              "changed_words": 0,
+              "mat_changed": 1,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 1
+            },
+            "sliding_both_prefix_gate": {
+              "changed_words": 0,
+              "mat_changed": 1,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_odd": {
+              "changed_words": 0,
+              "mat_changed": 1,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            }
+          },
+          "step": 5449
+        },
+        {
+          "arms": {
+            "aligned_both": {
+              "changed_words": 0,
+              "mat_changed": 2,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "aligned_odd": {
+              "changed_words": 0,
+              "mat_changed": 2,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both": {
+              "changed_words": 0,
+              "mat_changed": 2,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_cpr_gate": {
+              "changed_words": 0,
+              "mat_changed": 2,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 1
+            },
+            "sliding_both_prefix_gate": {
+              "changed_words": 0,
+              "mat_changed": 2,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_odd": {
+              "changed_words": 0,
+              "mat_changed": 2,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            }
+          },
+          "step": 5450
+        },
+        {
+          "arms": {
+            "aligned_both": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "aligned_odd": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_cpr_gate": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 1
+            },
+            "sliding_both_prefix_gate": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_odd": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            }
+          },
+          "step": 5451
+        },
+        {
+          "arms": {
+            "aligned_both": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "aligned_odd": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_cpr_gate": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_prefix_gate": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_odd": {
+              "changed_words": 0,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 0,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            }
+          },
+          "step": 5452
+        }
+      ]
+    },
+    {
+      "branch": "C",
+      "fixture": 5448,
+      "steps": [
+        {
+          "arms": {
+            "aligned_both": {
+              "changed_words": 0,
+              "mat_changed": 2,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "aligned_odd": {
+              "changed_words": 0,
+              "mat_changed": 2,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both": {
+              "changed_words": 0,
+              "mat_changed": 2,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_cpr_gate": {
+              "changed_words": 0,
+              "mat_changed": 2,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 1
+            },
+            "sliding_both_prefix_gate": {
+              "changed_words": 0,
+              "mat_changed": 2,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_odd": {
+              "changed_words": 0,
+              "mat_changed": 2,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            }
+          },
+          "step": 5449
+        },
+        {
+          "arms": {
+            "aligned_both": {
+              "changed_words": 3,
+              "mat_changed": 2,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "aligned_odd": {
+              "changed_words": 3,
+              "mat_changed": 2,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both": {
+              "changed_words": 3,
+              "mat_changed": 2,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_cpr_gate": {
+              "changed_words": 3,
+              "mat_changed": 2,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 1
+            },
+            "sliding_both_prefix_gate": {
+              "changed_words": 3,
+              "mat_changed": 2,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_odd": {
+              "changed_words": 3,
+              "mat_changed": 2,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            }
+          },
+          "step": 5450
+        },
+        {
+          "arms": {
+            "aligned_both": {
+              "changed_words": 3,
+              "mat_changed": 2,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "aligned_odd": {
+              "changed_words": 3,
+              "mat_changed": 2,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both": {
+              "changed_words": 3,
+              "mat_changed": 2,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 2
+            },
+            "sliding_both_cpr_gate": {
+              "changed_words": 3,
+              "mat_changed": 2,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 1
+            },
+            "sliding_both_prefix_gate": {
+              "changed_words": 3,
+              "mat_changed": 2,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 2
+            },
+            "sliding_odd": {
+              "changed_words": 3,
+              "mat_changed": 2,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 2
+            }
+          },
+          "step": 5451
+        },
+        {
+          "arms": {
+            "aligned_both": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "aligned_odd": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 2
+            },
+            "sliding_both_cpr_gate": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 2
+            },
+            "sliding_both_prefix_gate": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 2
+            },
+            "sliding_odd": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 2
+            }
+          },
+          "step": 5452
+        }
+      ]
+    },
+    {
+      "branch": "F",
+      "fixture": 6392,
+      "steps": [
+        {
+          "arms": {
+            "aligned_both": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "aligned_odd": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_cpr_gate": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 1
+            },
+            "sliding_both_prefix_gate": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_odd": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            }
+          },
+          "step": 6393
+        },
+        {
+          "arms": {
+            "aligned_both": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "aligned_odd": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_cpr_gate": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 1
+            },
+            "sliding_both_prefix_gate": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_odd": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            }
+          },
+          "step": 6394
+        },
+        {
+          "arms": {
+            "aligned_both": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "aligned_odd": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_cpr_gate": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_prefix_gate": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_odd": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            }
+          },
+          "step": 6395
+        },
+        {
+          "arms": {
+            "aligned_both": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "aligned_odd": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_cpr_gate": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_prefix_gate": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_odd": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            }
+          },
+          "step": 6396
+        }
+      ]
+    },
+    {
+      "branch": "C",
+      "fixture": 6392,
+      "steps": [
+        {
+          "arms": {
+            "aligned_both": {
+              "changed_words": 3,
+              "mat_changed": 2,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "aligned_odd": {
+              "changed_words": 3,
+              "mat_changed": 2,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both": {
+              "changed_words": 3,
+              "mat_changed": 2,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_cpr_gate": {
+              "changed_words": 3,
+              "mat_changed": 2,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 1
+            },
+            "sliding_both_prefix_gate": {
+              "changed_words": 3,
+              "mat_changed": 2,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_odd": {
+              "changed_words": 3,
+              "mat_changed": 2,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            }
+          },
+          "step": 6393
+        },
+        {
+          "arms": {
+            "aligned_both": {
+              "changed_words": 3,
+              "mat_changed": 1,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "aligned_odd": {
+              "changed_words": 3,
+              "mat_changed": 1,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both": {
+              "changed_words": 3,
+              "mat_changed": 1,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_cpr_gate": {
+              "changed_words": 3,
+              "mat_changed": 1,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 1
+            },
+            "sliding_both_prefix_gate": {
+              "changed_words": 3,
+              "mat_changed": 1,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_odd": {
+              "changed_words": 3,
+              "mat_changed": 1,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            }
+          },
+          "step": 6394
+        },
+        {
+          "arms": {
+            "aligned_both": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "aligned_odd": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_cpr_gate": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_prefix_gate": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_odd": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            }
+          },
+          "step": 6395
+        },
+        {
+          "arms": {
+            "aligned_both": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "aligned_odd": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_cpr_gate": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_prefix_gate": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_odd": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            }
+          },
+          "step": 6396
+        }
+      ]
+    },
+    {
+      "branch": "F",
+      "fixture": 6599,
+      "steps": [
+        {
+          "arms": {
+            "aligned_both": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "aligned_odd": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_cpr_gate": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_prefix_gate": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_odd": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            }
+          },
+          "step": 6600
+        },
+        {
+          "arms": {
+            "aligned_both": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "aligned_odd": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_cpr_gate": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_prefix_gate": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_odd": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            }
+          },
+          "step": 6601
+        },
+        {
+          "arms": {
+            "aligned_both": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "aligned_odd": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_cpr_gate": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_prefix_gate": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_odd": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            }
+          },
+          "step": 6602
+        },
+        {
+          "arms": {
+            "aligned_both": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "aligned_odd": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_cpr_gate": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_prefix_gate": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_odd": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            }
+          },
+          "step": 6603
+        }
+      ]
+    },
+    {
+      "branch": "C",
+      "fixture": 6599,
+      "steps": [
+        {
+          "arms": {
+            "aligned_both": {
+              "changed_words": 3,
+              "mat_changed": 1,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "aligned_odd": {
+              "changed_words": 3,
+              "mat_changed": 1,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both": {
+              "changed_words": 3,
+              "mat_changed": 1,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_cpr_gate": {
+              "changed_words": 3,
+              "mat_changed": 1,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_prefix_gate": {
+              "changed_words": 3,
+              "mat_changed": 1,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_odd": {
+              "changed_words": 3,
+              "mat_changed": 1,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            }
+          },
+          "step": 6600
+        },
+        {
+          "arms": {
+            "aligned_both": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "aligned_odd": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_cpr_gate": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_prefix_gate": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_odd": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            }
+          },
+          "step": 6601
+        },
+        {
+          "arms": {
+            "aligned_both": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "aligned_odd": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_cpr_gate": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_prefix_gate": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_odd": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            }
+          },
+          "step": 6602
+        },
+        {
+          "arms": {
+            "aligned_both": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "aligned_odd": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_cpr_gate": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_prefix_gate": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_odd": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            }
+          },
+          "step": 6603
+        }
+      ]
+    },
+    {
+      "branch": "F",
+      "fixture": 24402,
+      "steps": [
+        {
+          "arms": {
+            "aligned_both": {
+              "changed_words": 3,
+              "mat_changed": 1,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 1
+            },
+            "aligned_odd": {
+              "changed_words": 3,
+              "mat_changed": 1,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 1
+            },
+            "sliding_both": {
+              "changed_words": 3,
+              "mat_changed": 1,
+              "mat_rel": 2,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 2
+            },
+            "sliding_both_cpr_gate": {
+              "changed_words": 3,
+              "mat_changed": 1,
+              "mat_rel": 1,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 1
+            },
+            "sliding_both_prefix_gate": {
+              "changed_words": 3,
+              "mat_changed": 1,
+              "mat_rel": 1,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 1
+            },
+            "sliding_odd": {
+              "changed_words": 3,
+              "mat_changed": 1,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            }
+          },
+          "step": 24403
+        },
+        {
+          "arms": {
+            "aligned_both": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 1
+            },
+            "aligned_odd": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 1
+            },
+            "sliding_both": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_cpr_gate": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_prefix_gate": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_odd": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            }
+          },
+          "step": 24404
+        },
+        {
+          "arms": {
+            "aligned_both": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "aligned_odd": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_cpr_gate": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_prefix_gate": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_odd": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            }
+          },
+          "step": 24405
+        },
+        {
+          "arms": {
+            "aligned_both": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "aligned_odd": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_cpr_gate": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_prefix_gate": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_odd": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            }
+          },
+          "step": 24406
+        }
+      ]
+    },
+    {
+      "branch": "C",
+      "fixture": 24402,
+      "steps": [
+        {
+          "arms": {
+            "aligned_both": {
+              "changed_words": 4,
+              "mat_changed": 1,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 1
+            },
+            "aligned_odd": {
+              "changed_words": 4,
+              "mat_changed": 1,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 1
+            },
+            "sliding_both": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 2,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 2
+            },
+            "sliding_both_cpr_gate": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 1,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 1
+            },
+            "sliding_both_prefix_gate": {
+              "changed_words": 3,
+              "mat_changed": 0,
+              "mat_rel": 1,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 1
+            },
+            "sliding_odd": {
+              "changed_words": 4,
+              "mat_changed": 1,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            }
+          },
+          "step": 24403
+        },
+        {
+          "arms": {
+            "aligned_both": {
+              "changed_words": 4,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 1
+            },
+            "aligned_odd": {
+              "changed_words": 4,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 1
+            },
+            "sliding_both": {
+              "changed_words": 4,
+              "mat_changed": 1,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_cpr_gate": {
+              "changed_words": 4,
+              "mat_changed": 1,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_prefix_gate": {
+              "changed_words": 4,
+              "mat_changed": 1,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_odd": {
+              "changed_words": 4,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            }
+          },
+          "step": 24404
+        },
+        {
+          "arms": {
+            "aligned_both": {
+              "changed_words": 4,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 1
+            },
+            "aligned_odd": {
+              "changed_words": 4,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 1
+            },
+            "sliding_both": {
+              "changed_words": 5,
+              "mat_changed": 1,
+              "mat_rel": 2,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 2
+            },
+            "sliding_both_cpr_gate": {
+              "changed_words": 5,
+              "mat_changed": 1,
+              "mat_rel": 1,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 1
+            },
+            "sliding_both_prefix_gate": {
+              "changed_words": 5,
+              "mat_changed": 1,
+              "mat_rel": 1,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 1
+            },
+            "sliding_odd": {
+              "changed_words": 4,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            }
+          },
+          "step": 24405
+        },
+        {
+          "arms": {
+            "aligned_both": {
+              "changed_words": 4,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "aligned_odd": {
+              "changed_words": 4,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both": {
+              "changed_words": 5,
+              "mat_changed": 0,
+              "mat_rel": 3,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 3
+            },
+            "sliding_both_cpr_gate": {
+              "changed_words": 5,
+              "mat_changed": 0,
+              "mat_rel": 1,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 1
+            },
+            "sliding_both_prefix_gate": {
+              "changed_words": 5,
+              "mat_changed": 0,
+              "mat_rel": 2,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 2
+            },
+            "sliding_odd": {
+              "changed_words": 4,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            }
+          },
+          "step": 24406
+        }
+      ]
+    },
+    {
+      "branch": "F",
+      "fixture": 28309,
+      "steps": [
+        {
+          "arms": {
+            "aligned_both": {
+              "changed_words": 4,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 2
+            },
+            "aligned_odd": {
+              "changed_words": 4,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 2
+            },
+            "sliding_both": {
+              "changed_words": 5,
+              "mat_changed": 0,
+              "mat_rel": 2,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 2
+            },
+            "sliding_both_cpr_gate": {
+              "changed_words": 5,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_prefix_gate": {
+              "changed_words": 5,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_odd": {
+              "changed_words": 4,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            }
+          },
+          "step": 28310
+        },
+        {
+          "arms": {
+            "aligned_both": {
+              "changed_words": 4,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "aligned_odd": {
+              "changed_words": 4,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both": {
+              "changed_words": 5,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_cpr_gate": {
+              "changed_words": 5,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_prefix_gate": {
+              "changed_words": 5,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 1
+            },
+            "sliding_odd": {
+              "changed_words": 4,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            }
+          },
+          "step": 28311
+        },
+        {
+          "arms": {
+            "aligned_both": {
+              "changed_words": 4,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "aligned_odd": {
+              "changed_words": 4,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both": {
+              "changed_words": 5,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_cpr_gate": {
+              "changed_words": 5,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_prefix_gate": {
+              "changed_words": 5,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_odd": {
+              "changed_words": 4,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            }
+          },
+          "step": 28312
+        },
+        {
+          "arms": {
+            "aligned_both": {
+              "changed_words": 4,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "aligned_odd": {
+              "changed_words": 4,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both": {
+              "changed_words": 5,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_cpr_gate": {
+              "changed_words": 5,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_prefix_gate": {
+              "changed_words": 5,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_odd": {
+              "changed_words": 4,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            }
+          },
+          "step": 28313
+        }
+      ]
+    },
+    {
+      "branch": "C",
+      "fixture": 28309,
+      "steps": [
+        {
+          "arms": {
+            "aligned_both": {
+              "changed_words": 4,
+              "mat_changed": 1,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 2
+            },
+            "aligned_odd": {
+              "changed_words": 4,
+              "mat_changed": 1,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 2
+            },
+            "sliding_both": {
+              "changed_words": 5,
+              "mat_changed": 1,
+              "mat_rel": 2,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 2
+            },
+            "sliding_both_cpr_gate": {
+              "changed_words": 5,
+              "mat_changed": 1,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_prefix_gate": {
+              "changed_words": 5,
+              "mat_changed": 1,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_odd": {
+              "changed_words": 4,
+              "mat_changed": 1,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            }
+          },
+          "step": 28310
+        },
+        {
+          "arms": {
+            "aligned_both": {
+              "changed_words": 4,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "aligned_odd": {
+              "changed_words": 4,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both": {
+              "changed_words": 5,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_cpr_gate": {
+              "changed_words": 5,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_prefix_gate": {
+              "changed_words": 5,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_odd": {
+              "changed_words": 4,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            }
+          },
+          "step": 28311
+        },
+        {
+          "arms": {
+            "aligned_both": {
+              "changed_words": 4,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "aligned_odd": {
+              "changed_words": 4,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both": {
+              "changed_words": 5,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_cpr_gate": {
+              "changed_words": 5,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_prefix_gate": {
+              "changed_words": 5,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_odd": {
+              "changed_words": 4,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            }
+          },
+          "step": 28312
+        },
+        {
+          "arms": {
+            "aligned_both": {
+              "changed_words": 4,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "aligned_odd": {
+              "changed_words": 4,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both": {
+              "changed_words": 5,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_cpr_gate": {
+              "changed_words": 5,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_prefix_gate": {
+              "changed_words": 5,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_odd": {
+              "changed_words": 4,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            }
+          },
+          "step": 28313
+        }
+      ]
+    },
+    {
+      "branch": "F",
+      "fixture": 36592,
+      "steps": [
+        {
+          "arms": {
+            "aligned_both": {
+              "changed_words": 5,
+              "mat_changed": 2,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "aligned_odd": {
+              "changed_words": 5,
+              "mat_changed": 2,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both": {
+              "changed_words": 5,
+              "mat_changed": 1,
+              "mat_rel": 1,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 5
+            },
+            "sliding_both_cpr_gate": {
+              "changed_words": 6,
+              "mat_changed": 2,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_prefix_gate": {
+              "changed_words": 6,
+              "mat_changed": 2,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 1
+            },
+            "sliding_odd": {
+              "changed_words": 5,
+              "mat_changed": 2,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 4
+            }
+          },
+          "step": 36593
+        },
+        {
+          "arms": {
+            "aligned_both": {
+              "changed_words": 6,
+              "mat_changed": 2,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 2
+            },
+            "aligned_odd": {
+              "changed_words": 6,
+              "mat_changed": 2,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 2
+            },
+            "sliding_both": {
+              "changed_words": 6,
+              "mat_changed": 2,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_cpr_gate": {
+              "changed_words": 7,
+              "mat_changed": 2,
+              "mat_rel": 1,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 1
+            },
+            "sliding_both_prefix_gate": {
+              "changed_words": 7,
+              "mat_changed": 2,
+              "mat_rel": 1,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 2
+            },
+            "sliding_odd": {
+              "changed_words": 6,
+              "mat_changed": 2,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 5
+            }
+          },
+          "step": 36594
+        },
+        {
+          "arms": {
+            "aligned_both": {
+              "changed_words": 6,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 2
+            },
+            "aligned_odd": {
+              "changed_words": 6,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 2
+            },
+            "sliding_both": {
+              "changed_words": 7,
+              "mat_changed": 1,
+              "mat_rel": 3,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 8
+            },
+            "sliding_both_cpr_gate": {
+              "changed_words": 7,
+              "mat_changed": 0,
+              "mat_rel": 1,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 1
+            },
+            "sliding_both_prefix_gate": {
+              "changed_words": 7,
+              "mat_changed": 0,
+              "mat_rel": 1,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 1
+            },
+            "sliding_odd": {
+              "changed_words": 6,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            }
+          },
+          "step": 36595
+        },
+        {
+          "arms": {
+            "aligned_both": {
+              "changed_words": 6,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 2
+            },
+            "aligned_odd": {
+              "changed_words": 6,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 2
+            },
+            "sliding_both": {
+              "changed_words": 8,
+              "mat_changed": 1,
+              "mat_rel": 3,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 8
+            },
+            "sliding_both_cpr_gate": {
+              "changed_words": 7,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_prefix_gate": {
+              "changed_words": 7,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_odd": {
+              "changed_words": 6,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 3,
+              "status": "COMMIT",
+              "tokens_acc": 5
+            }
+          },
+          "step": 36596
+        }
+      ]
+    },
+    {
+      "branch": "C",
+      "fixture": 36592,
+      "steps": [
+        {
+          "arms": {
+            "aligned_both": {
+              "changed_words": 6,
+              "mat_changed": 2,
+              "mat_rel": 0,
+              "new_pos": 4,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "aligned_odd": {
+              "changed_words": 6,
+              "mat_changed": 2,
+              "mat_rel": 0,
+              "new_pos": 4,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both": {
+              "changed_words": 8,
+              "mat_changed": 2,
+              "mat_rel": 1,
+              "new_pos": 4,
+              "status": "COMMIT",
+              "tokens_acc": 5
+            },
+            "sliding_both_cpr_gate": {
+              "changed_words": 7,
+              "mat_changed": 2,
+              "mat_rel": 0,
+              "new_pos": 4,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_prefix_gate": {
+              "changed_words": 7,
+              "mat_changed": 2,
+              "mat_rel": 0,
+              "new_pos": 4,
+              "status": "COMMIT",
+              "tokens_acc": 1
+            },
+            "sliding_odd": {
+              "changed_words": 6,
+              "mat_changed": 2,
+              "mat_rel": 0,
+              "new_pos": 4,
+              "status": "COMMIT",
+              "tokens_acc": 4
+            }
+          },
+          "step": 36593
+        },
+        {
+          "arms": {
+            "aligned_both": {
+              "changed_words": 7,
+              "mat_changed": 2,
+              "mat_rel": 0,
+              "new_pos": 4,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "aligned_odd": {
+              "changed_words": 7,
+              "mat_changed": 2,
+              "mat_rel": 0,
+              "new_pos": 4,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both": {
+              "changed_words": 9,
+              "mat_changed": 2,
+              "mat_rel": 0,
+              "new_pos": 4,
+              "status": "COMMIT",
+              "tokens_acc": 1
+            },
+            "sliding_both_cpr_gate": {
+              "changed_words": 8,
+              "mat_changed": 2,
+              "mat_rel": 0,
+              "new_pos": 4,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_prefix_gate": {
+              "changed_words": 8,
+              "mat_changed": 2,
+              "mat_rel": 0,
+              "new_pos": 4,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_odd": {
+              "changed_words": 7,
+              "mat_changed": 2,
+              "mat_rel": 0,
+              "new_pos": 4,
+              "status": "COMMIT",
+              "tokens_acc": 1
+            }
+          },
+          "step": 36594
+        },
+        {
+          "arms": {
+            "aligned_both": {
+              "changed_words": 7,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 4,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "aligned_odd": {
+              "changed_words": 7,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 4,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both": {
+              "changed_words": 9,
+              "mat_changed": 0,
+              "mat_rel": 3,
+              "new_pos": 4,
+              "status": "COMMIT",
+              "tokens_acc": 4
+            },
+            "sliding_both_cpr_gate": {
+              "changed_words": 8,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 4,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_prefix_gate": {
+              "changed_words": 8,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 4,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_odd": {
+              "changed_words": 7,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 4,
+              "status": "COMMIT",
+              "tokens_acc": 1
+            }
+          },
+          "step": 36595
+        },
+        {
+          "arms": {
+            "aligned_both": {
+              "changed_words": 7,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 4,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "aligned_odd": {
+              "changed_words": 7,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 4,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both": {
+              "changed_words": 9,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 4,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_cpr_gate": {
+              "changed_words": 8,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 4,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_prefix_gate": {
+              "changed_words": 8,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 4,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_odd": {
+              "changed_words": 7,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 4,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            }
+          },
+          "step": 36596
+        }
+      ]
+    },
+    {
+      "branch": "F",
+      "fixture": 37016,
+      "steps": [
+        {
+          "arms": {
+            "aligned_both": {
+              "changed_words": 7,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 4,
+              "status": "COMMIT",
+              "tokens_acc": 2
+            },
+            "aligned_odd": {
+              "changed_words": 7,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 4,
+              "status": "COMMIT",
+              "tokens_acc": 2
+            },
+            "sliding_both": {
+              "changed_words": 9,
+              "mat_changed": 0,
+              "mat_rel": 2,
+              "new_pos": 4,
+              "status": "COMMIT",
+              "tokens_acc": 2
+            },
+            "sliding_both_cpr_gate": {
+              "changed_words": 8,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 4,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_prefix_gate": {
+              "changed_words": 8,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 4,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_odd": {
+              "changed_words": 7,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 4,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            }
+          },
+          "step": 37017
+        },
+        {
+          "arms": {
+            "aligned_both": {
+              "changed_words": 7,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 4,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "aligned_odd": {
+              "changed_words": 7,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 4,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both": {
+              "changed_words": 9,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 4,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_cpr_gate": {
+              "changed_words": 8,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 4,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_prefix_gate": {
+              "changed_words": 8,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 4,
+              "status": "COMMIT",
+              "tokens_acc": 1
+            },
+            "sliding_odd": {
+              "changed_words": 7,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 4,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            }
+          },
+          "step": 37018
+        },
+        {
+          "arms": {
+            "aligned_both": {
+              "changed_words": 7,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 4,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "aligned_odd": {
+              "changed_words": 7,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 4,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both": {
+              "changed_words": 9,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 4,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_cpr_gate": {
+              "changed_words": 8,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 4,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_prefix_gate": {
+              "changed_words": 8,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 4,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_odd": {
+              "changed_words": 7,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 4,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            }
+          },
+          "step": 37019
+        },
+        {
+          "arms": {
+            "aligned_both": {
+              "changed_words": 7,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 4,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "aligned_odd": {
+              "changed_words": 7,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 4,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both": {
+              "changed_words": 9,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 4,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_cpr_gate": {
+              "changed_words": 8,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 4,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_prefix_gate": {
+              "changed_words": 8,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 4,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_odd": {
+              "changed_words": 7,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 4,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            }
+          },
+          "step": 37020
+        }
+      ]
+    },
+    {
+      "branch": "C",
+      "fixture": 37016,
+      "steps": [
+        {
+          "arms": {
+            "aligned_both": {
+              "changed_words": 8,
+              "mat_changed": 1,
+              "mat_rel": 0,
+              "new_pos": 4,
+              "status": "COMMIT",
+              "tokens_acc": 2
+            },
+            "aligned_odd": {
+              "changed_words": 8,
+              "mat_changed": 1,
+              "mat_rel": 0,
+              "new_pos": 4,
+              "status": "COMMIT",
+              "tokens_acc": 2
+            },
+            "sliding_both": {
+              "changed_words": 10,
+              "mat_changed": 1,
+              "mat_rel": 2,
+              "new_pos": 4,
+              "status": "COMMIT",
+              "tokens_acc": 2
+            },
+            "sliding_both_cpr_gate": {
+              "changed_words": 9,
+              "mat_changed": 1,
+              "mat_rel": 0,
+              "new_pos": 4,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_prefix_gate": {
+              "changed_words": 9,
+              "mat_changed": 1,
+              "mat_rel": 0,
+              "new_pos": 4,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_odd": {
+              "changed_words": 8,
+              "mat_changed": 1,
+              "mat_rel": 0,
+              "new_pos": 4,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            }
+          },
+          "step": 37017
+        },
+        {
+          "arms": {
+            "aligned_both": {
+              "changed_words": 8,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 4,
+              "status": "COMMIT",
+              "tokens_acc": 1
+            },
+            "aligned_odd": {
+              "changed_words": 8,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 4,
+              "status": "COMMIT",
+              "tokens_acc": 1
+            },
+            "sliding_both": {
+              "changed_words": 11,
+              "mat_changed": 1,
+              "mat_rel": 2,
+              "new_pos": 4,
+              "status": "COMMIT",
+              "tokens_acc": 7
+            },
+            "sliding_both_cpr_gate": {
+              "changed_words": 9,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 4,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_prefix_gate": {
+              "changed_words": 9,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 4,
+              "status": "COMMIT",
+              "tokens_acc": 1
+            },
+            "sliding_odd": {
+              "changed_words": 8,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 4,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            }
+          },
+          "step": 37018
+        },
+        {
+          "arms": {
+            "aligned_both": {
+              "changed_words": 8,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 4,
+              "status": "COMMIT",
+              "tokens_acc": 1
+            },
+            "aligned_odd": {
+              "changed_words": 8,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 4,
+              "status": "COMMIT",
+              "tokens_acc": 1
+            },
+            "sliding_both": {
+              "changed_words": 12,
+              "mat_changed": 1,
+              "mat_rel": 2,
+              "new_pos": 4,
+              "status": "COMMIT",
+              "tokens_acc": 2
+            },
+            "sliding_both_cpr_gate": {
+              "changed_words": 9,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 4,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_prefix_gate": {
+              "changed_words": 9,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 4,
+              "status": "COMMIT",
+              "tokens_acc": 1
+            },
+            "sliding_odd": {
+              "changed_words": 8,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 4,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            }
+          },
+          "step": 37019
+        },
+        {
+          "arms": {
+            "aligned_both": {
+              "changed_words": 8,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 4,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "aligned_odd": {
+              "changed_words": 8,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 4,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both": {
+              "changed_words": 12,
+              "mat_changed": 0,
+              "mat_rel": 2,
+              "new_pos": 4,
+              "status": "COMMIT",
+              "tokens_acc": 6
+            },
+            "sliding_both_cpr_gate": {
+              "changed_words": 9,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 4,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_both_prefix_gate": {
+              "changed_words": 9,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 4,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            },
+            "sliding_odd": {
+              "changed_words": 8,
+              "mat_changed": 0,
+              "mat_rel": 0,
+              "new_pos": 4,
+              "status": "COMMIT",
+              "tokens_acc": 0
+            }
+          },
+          "step": 37020
+        }
+      ]
+    }
+  ],
+  "role": "B/C R14 zero-native 2x2 ablation and feedback closure; pending independent D audit and A adjudication",
+  "schema": "C_UH2_R14_ABLATION_FEEDBACK_V1",
+  "single_cell_interventions_37016_sliding_both": {
+    "step_37016_plus_2": [
+      {
+        "R0_post": 0,
+        "X": 0,
+        "accepted_nonself_read_count": 0,
+        "accepted_nonself_reads": [],
+        "f9_post": 0,
+        "legal": true
+      },
+      {
+        "R0_post": 1,
+        "X": 1,
+        "accepted_nonself_read_count": 4,
+        "accepted_nonself_reads": [
+          {
+            "reads_value": 1,
+            "relation": [
+              1,
+              46,
+              "CWR_LOAD"
+            ],
+            "writes": [
+              [
+                [
+                  1,
+                  4
+                ],
+                1
+              ]
+            ]
+          },
+          {
+            "reads_value": 1,
+            "relation": [
+              1,
+              53,
+              "CWR_LOAD"
+            ],
+            "writes": [
+              [
+                [
+                  1,
+                  4
+                ],
+                1
+              ]
+            ]
+          },
+          {
+            "reads_value": 1,
+            "relation": [
+              1,
+              70,
+              "CWR_READ"
+            ],
+            "writes": [
+              [
+                [
+                  1,
+                  4
+                ],
+                1
+              ]
+            ]
+          },
+          {
+            "reads_value": 1,
+            "relation": [
+              1,
+              78,
+              "CWR_LOAD"
+            ],
+            "writes": [
+              [
+                [
+                  1,
+                  4
+                ],
+                1
+              ]
+            ]
+          }
+        ],
+        "f9_post": 0,
+        "legal": true
+      },
+      {
+        "R0_post": 0,
+        "X": 2,
+        "accepted_nonself_read_count": 0,
+        "accepted_nonself_reads": [],
+        "f9_post": 0,
+        "legal": true
+      }
+    ],
+    "step_37016_plus_4": [
+      {
+        "R0_post": 1,
+        "X": 0,
+        "accepted_nonself_read_count": 0,
+        "accepted_nonself_reads": [],
+        "f9_post": 0,
+        "legal": true
+      },
+      {
+        "R0_post": 1,
+        "X": 1,
+        "accepted_nonself_read_count": 4,
+        "accepted_nonself_reads": [
+          {
+            "reads_value": 1,
+            "relation": [
+              1,
+              46,
+              "CWR_LOAD"
+            ],
+            "writes": [
+              [
+                [
+                  1,
+                  4
+                ],
+                1
+              ]
+            ]
+          },
+          {
+            "reads_value": 1,
+            "relation": [
+              1,
+              53,
+              "CWR_LOAD"
+            ],
+            "writes": [
+              [
+                [
+                  1,
+                  4
+                ],
+                1
+              ]
+            ]
+          },
+          {
+            "reads_value": 1,
+            "relation": [
+              1,
+              70,
+              "CWR_READ"
+            ],
+            "writes": [
+              [
+                [
+                  1,
+                  4
+                ],
+                1
+              ]
+            ]
+          },
+          {
+            "reads_value": 1,
+            "relation": [
+              1,
+              78,
+              "CWR_LOAD"
+            ],
+            "writes": [
+              [
+                [
+                  1,
+                  4
+                ],
+                1
+              ]
+            ]
+          }
+        ],
+        "f9_post": 1,
+        "legal": true
+      },
+      {
+        "R0_post": 2,
+        "X": 2,
+        "accepted_nonself_read_count": 4,
+        "accepted_nonself_reads": [
+          {
+            "reads_value": 2,
+            "relation": [
+              1,
+              46,
+              "CWR_LOAD"
+            ],
+            "writes": [
+              [
+                [
+                  1,
+                  4
+                ],
+                2
+              ]
+            ]
+          },
+          {
+            "reads_value": 2,
+            "relation": [
+              1,
+              53,
+              "CWR_LOAD"
+            ],
+            "writes": [
+              [
+                [
+                  1,
+                  4
+                ],
+                2
+              ]
+            ]
+          },
+          {
+            "reads_value": 2,
+            "relation": [
+              1,
+              70,
+              "CWR_READ"
+            ],
+            "writes": [
+              [
+                [
+                  1,
+                  4
+                ],
+                2
+              ]
+            ]
+          },
+          {
+            "reads_value": 2,
+            "relation": [
+              1,
+              78,
+              "CWR_LOAD"
+            ],
+            "writes": [
+              [
+                [
+                  1,
+                  4
+                ],
+                2
+              ]
+            ]
+          }
+        ],
+        "f9_post": 1,
+        "legal": true
+      }
+    ]
+  },
+  "summary": {
+    "aligned_both": {
+      "changed_existing_complete_words": 8,
+      "commit": 72,
+      "filled_cells": 6,
+      "lost_complete_positions": 0,
+      "material_cells_changed": 30,
+      "new_complete_positions": 4,
+      "qreject": 0,
+      "steps": 72,
+      "token_control_write_relations": 21,
+      "token_cost": 288,
+      "token_material_keys_changed": 0,
+      "token_material_write_relations": 0,
+      "token_signature_changed_steps": 8,
+      "tokens_accepted": 21,
+      "tokens_generated": 48,
+      "total_changed_fields": 70
+    },
+    "aligned_odd": {
+      "changed_existing_complete_words": 8,
+      "commit": 72,
+      "filled_cells": 6,
+      "lost_complete_positions": 0,
+      "material_cells_changed": 30,
+      "new_complete_positions": 4,
+      "qreject": 0,
+      "steps": 72,
+      "token_control_write_relations": 21,
+      "token_cost": 288,
+      "token_material_keys_changed": 0,
+      "token_material_write_relations": 0,
+      "token_signature_changed_steps": 8,
+      "tokens_accepted": 21,
+      "tokens_generated": 48,
+      "total_changed_fields": 70
+    },
+    "sliding_both": {
+      "changed_existing_complete_words": 12,
+      "commit": 72,
+      "feedback_read_occurrences": 12,
+      "feedback_steps": 3,
+      "filled_cells": 6,
+      "lost_complete_positions": 0,
+      "material_cells_changed": 34,
+      "material_write_causal_steps": 8,
+      "new_complete_positions": 4,
+      "qreject": 0,
+      "steps": 72,
+      "token_control_write_relations": 33,
+      "token_cost": 1374,
+      "token_material_keys_changed": 6,
+      "token_material_write_relations": 34,
+      "token_material_write_steps": 16,
+      "token_signature_changed_steps": 10,
+      "tokens_accepted": 67,
+      "tokens_generated": 229,
+      "total_changed_fields": 74
+    },
+    "sliding_both_cpr_gate": {
+      "changed_existing_complete_words": 9,
+      "commit": 72,
+      "filled_cells": 6,
+      "lost_complete_positions": 0,
+      "material_cells_changed": 31,
+      "material_write_causal_steps": 3,
+      "new_complete_positions": 4,
+      "qreject": 0,
+      "steps": 72,
+      "token_control_write_relations": 20,
+      "token_cost": 882,
+      "token_material_keys_changed": 2,
+      "token_material_write_relations": 6,
+      "token_material_write_steps": 6,
+      "token_signature_changed_steps": 16,
+      "tokens_accepted": 26,
+      "tokens_generated": 147,
+      "total_changed_fields": 77
+    },
+    "sliding_both_prefix_gate": {
+      "changed_existing_complete_words": 9,
+      "commit": 72,
+      "filled_cells": 6,
+      "lost_complete_positions": 0,
+      "material_cells_changed": 31,
+      "material_write_causal_steps": 3,
+      "new_complete_positions": 4,
+      "qreject": 0,
+      "steps": 72,
+      "token_control_write_relations": 11,
+      "token_cost": 450,
+      "token_material_keys_changed": 2,
+      "token_material_write_relations": 7,
+      "token_material_write_steps": 6,
+      "token_signature_changed_steps": 9,
+      "tokens_accepted": 18,
+      "tokens_generated": 75,
+      "total_changed_fields": 70
+    },
+    "sliding_odd": {
+      "changed_existing_complete_words": 8,
+      "commit": 72,
+      "filled_cells": 6,
+      "lost_complete_positions": 0,
+      "material_cells_changed": 30,
+      "new_complete_positions": 4,
+      "qreject": 0,
+      "steps": 72,
+      "token_control_write_relations": 24,
+      "token_cost": 942,
+      "token_material_keys_changed": 0,
+      "token_material_write_relations": 0,
+      "token_signature_changed_steps": 7,
+      "tokens_accepted": 24,
+      "tokens_generated": 157,
+      "total_changed_fields": 69
+    }
+  },
+  "token_accepted_kind_totals": {
+    "aligned_both": {
+      "CWR_LOAD": 16,
+      "CWR_READ": 4,
+      "CWR_ZERO0": 1
+    },
+    "aligned_odd": {
+      "CWR_LOAD": 16,
+      "CWR_READ": 4,
+      "CWR_ZERO0": 1
+    },
+    "sliding_both": {
+      "CWR_LOAD": 21,
+      "CWR_NEXT0": 2,
+      "CWR_READ": 9,
+      "CWR_SET0": 1,
+      "CWR_WRITE": 34
+    },
+    "sliding_both_cpr_gate": {
+      "CPR_CONDITION": 17,
+      "CWR_NEXT0": 2,
+      "CWR_READ": 1,
+      "CWR_WRITE": 6
+    },
+    "sliding_both_prefix_gate": {
+      "CWR_LOAD": 6,
+      "CWR_NEXT0": 2,
+      "CWR_READ": 2,
+      "CWR_WRITE": 7,
+      "CWR_ZERO0": 1
+    },
+    "sliding_odd": {
+      "CWR_LOAD": 13,
+      "CWR_NEXT0": 2,
+      "CWR_READ": 7,
+      "CWR_SET0": 1,
+      "CWR_ZERO0": 1
+    }
+  }
+}

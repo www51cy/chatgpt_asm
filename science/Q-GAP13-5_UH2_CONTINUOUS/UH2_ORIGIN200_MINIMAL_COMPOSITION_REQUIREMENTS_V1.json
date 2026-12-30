@@ -1247,6 +1247,10 @@
     "d_r15_version_causality_gz": "4980f2c1f0d6da9496f4cbe729a9acfd537e0cf009bf35528e995c4096318a45",
     "d_r15_version_causality_script": "469aadd3711894b07d9e68985075e69c4408ed0a3ce671f3675c9c6e438ec995",
     "d_r15_version_causality_uncompressed": "862eb32ee8c8adf85c02482dc27317933356fa9e361489867f1299eefc370e93",
+    "d_r16_audit_report": "331ac921bb920dfd0d745fdb300f806dfa01f96722cd435f4f9474e98ace5aec",
+    "d_r16_result_gz": "e7dfe50ebbc8b4f26eb2ca111fdf11dd7b05cab933639ff51fe4891bd67b3881",
+    "d_r16_result_uncompressed": "e3b9c02f225763bc3f2cbfa5b0ffcc8f79d3a6c1b71f40763ddf41c9a42c47ea",
+    "d_r16_verify_script": "d67f149ee076f9549e941f9209e46565afd2ac818772530a98199201766a1577",
     "d_r8_entry_audit_report": "e79eae088ce22f4c9b0a87ccb9e81112703a85a02e95a749004e37ae04d54faf",
     "d_r8_entry_result": "9507e472e05a3724f3bd4ad851cb872028837ece4fbe4ffd18ad1b24b0e0b7f6",
     "d_r8_entry_verify_script": "d47407b7b17a7ef7ea58fde7bce9fcbe271d49497e451554e26bda12adaf815c",
@@ -1940,6 +1944,49 @@
     },
     "reviewed_commit": "5244b976792347c21fa0415001807bf6ede54e01",
     "verdict": "LIMITED_ACCEPTANCE_R15_CAUSAL_RULE_VERSION_FORMATION_AND_EXECUTION_ONLY"
+  },
+  "r16_audit": {
+    "ALL_propagation_extension": {
+      "child_absent": "23/23",
+      "child_not_accepted": "23/23",
+      "child_target_changed": "19/23",
+      "locally_causal_child": "15/15 covered",
+      "next_material_changed": "23/23",
+      "note": "4 edges target compensated; removal on token offer may co-vary activation/composition/H/resource; not isolated child-only mediation; OWN all edges not reexecuted",
+      "parent_pairs": 23
+    },
+    "accepted_finite": {
+      "ALL_parent_child_edges": 23,
+      "R16_result_reproduced": true,
+      "authenticated_events": 33,
+      "identities_5_5": true,
+      "independent_successor_evals": 264,
+      "native_calls": 0,
+      "regression_records": 66
+    },
+    "d_audit_commit": "277deba3b569256c6c9002ccc0f182125ca576e5",
+    "old_function_factor_correction": {
+      "FC_vs_CC": "rows differ33/33; base accepted set unchanged0; law-only FF vs FC rows differ33/33; firstfill target FF vs FC differs5/5 (ALL/OWN); same-candidate-law FC vs CC target differs6/1; mixed FF vs CC target differs9/6",
+      "FF_vs_CF": "rows/H differ33/33 both arms; base accepted relation identity/content and committed base writes unchanged0/33; firstfill target successor FF vs CF unchanged0/33",
+      "conclusion": "R16 mixed state+law comparison confounded; no evidence in this fixed window that old base processing/function destroyed; old-law base preservation is limited positive; candidate-law target deviations9/6 are risk not proven loss; need matched rescue/dynamic tests",
+      "design": "2x2 frozen/candidate post state x frozen/candidate law (FF,CF,FC,CC), 264 evals; no archive next-preimage stitching"
+    },
+    "reading_vs_consumption_correction": {
+      "base_reads": "0 accepted base readers for difference keys in same or successor step; 41 ALL keys not read by accepted tokens next snapshot despite same-step address reads",
+      "conclusion": "higher read coverage/OWN self-modification not stronger processing; distinguish relation hits/unique keys/actual different values",
+      "next_different_value_reads": {
+        "RWEL_ALL": "185/226=81.9%",
+        "RWEL_OWN": "253/253=100%"
+      },
+      "same_step": "reads happen before composition writes; cannot consume newly written values; C relation-hit counts still reproducible"
+    },
+    "reviewed_commit": "43eebe2db2d35d3e4ac6ab30e7f8363879f8d4c6",
+    "scope_gaps": [
+      "alias controls are static arithmetic only, not dynamic matched substitution/activation/equivalence tests",
+      "R16 exported only first80 of266 links; full R15 sidecar exists; R15 version counter not repaired in implementation",
+      "source auth/full D04 not closed; no natural run/Stage9"
+    ],
+    "verdict": "LIMITED_ACCEPTANCE_R16_FIXED_SUCCESSOR_READS_AND_LOCAL_RULE_CHAIN_ONLY"
   },
   "r8_entry_audit": {
     "budget_rejection_semantics": {
@@ -3958,6 +4005,36 @@
       "id": "R16_RWEL_ALL_EXTERNAL_PROCESSING_FUNCTIONAL_INHERITANCE_AND_CAUSAL_RECOMBINATION",
       "scope": "Zero-native fixed legal fixtures only; no natural run/READY_TO_RUN; source auth/full D04 after candidate selection.",
       "statement": "Continue RWEL as limited research asset; do not default version count expansion or natural run. Prioritize zero-native validation of (1) RWEL_ALL external-word processing beyond rule self-modification, using the 149 local causal successor links and deterministic/all-link propagation tests to distinguish rule self-modification from effect on other processing mechanisms; (2) real functional retention/replacement/recombination rather than version counts, with same-position aliases/action replacement controls and removal/intervention; (3) historical inheritance of old 60-cell firstfill regression beyond target preservation: trace 33-differing snapshots (226/253 other material diffs) through real successor consumers/rules and determine whether old effective processing is preserved, changed, or lost. Preserve strict legal state interface, material table, 60-cell regression, no side tables; if no independent functional preservation/recombination/reproduction beyond self-rewrite, close as limited asset and do not promote Stage9."
+    },
+    {
+      "cases": {
+        "authorization": {
+          "natural_run_authorized": false,
+          "ready_to_run": false,
+          "stage10_passed": false,
+          "stage9_passed": false
+        },
+        "input": "15 ALL locally causal propagation child relations and associated 19 target-propagating edges/witnesses; explicit subset tested; OWN not default promoted",
+        "prohibited": [
+          "default version count or window expansion",
+          "claiming old function loss from mixed FF vs CC confound",
+          "same-step pre-write GET as new material consumption",
+          "static alias arithmetic as dynamic equivalence proof",
+          "natural run/READY",
+          "D04/source claim before closure"
+        ],
+        "required_tests": [
+          "matched same-law material/history rescue: independent restore of X and H or functional output after parent/state perturbation",
+          "dynamic rule address alias vs actual functional equivalence/substitution under activation and conflict",
+          "complementary processing/functional retention across multiple rules; failure/rescue in both directions",
+          "re-formation/reproduction after perturbation beyond fixed value cycling; report if absent",
+          "strict legal state/material table/60 regression/no side tables; record all negative arms"
+        ],
+        "retirement_condition": "if only fixed old+1mod3 address/increment and cyclic self-rewrite remain without independent reusable processing or reproduction, retire RWEL from next-gen route, retain evidence/negatives"
+      },
+      "id": "R17_RWEL_ALL_CAUSAL_ORGANIZATION_MATCHED_RESCUE_AND_REPRODUCTION",
+      "scope": "Zero-native fixed legal fixtures only; no natural run/READY_TO_RUN; source auth/full D04 after candidate selection; independent D audit and A adjudication required.",
+      "statement": "Retain RWEL_ALL as limited structural research asset and test one focused proposition: whether multiple internally formed rules can jointly form an independent processing organization that preserves/recombines effective function and can be formed again. Use the 15 ALL effective propagation child relations (19 target-propagating parent edges) as fixed input. Perform matched same-law material/history rescue and deletion interventions, distinguish rule address aliases from actual functional equivalence under activation/composition, validate complementary processing and function retention, and test re-formation after perturbation. If no independent reusable processing/reproduction beyond fixed old+1 mod3 addressing and self-rewrite cycles is found, close RWEL next-generation route while retaining assets and negatives. No default version/window/flip/fill/control-token expansion."
     }
   ],
   "role": "A construction/validation input manifest for B/C minimal unit composition law proposals; zero native; no new natural run authorization",
@@ -4172,6 +4249,25 @@
         "historical 33-snapshot other-material diff tracing to real successor reads/writes/function; preserve old capability or report loss",
         "strict state/material table/no side tables/60 regression"
       ]
+    },
+    "next_stage_r17_rwel_organization_rescue": {
+      "allowed": "B/C zero-native matched same-law material/history rescue, dynamic alias/functional equivalence, complementary processing/retention and re-formation tests on 15 ALL causal child relations; retire route if absent",
+      "prohibited": [
+        "default version count or window expansion",
+        "claiming old function loss from mixed FF vs CC confound",
+        "same-step pre-write GET as new material consumption",
+        "static alias arithmetic as dynamic equivalence proof",
+        "natural run/READY",
+        "D04/source claim before closure"
+      ],
+      "required": [
+        "matched same-law material/history rescue: independent restore of X and H or functional output after parent/state perturbation",
+        "dynamic rule address alias vs actual functional equivalence/substitution under activation and conflict",
+        "complementary processing/functional retention across multiple rules; failure/rescue in both directions",
+        "re-formation/reproduction after perturbation beyond fixed value cycling; report if absent",
+        "strict legal state/material table/60 regression/no side tables; record all negative arms"
+      ],
+      "retirement_condition": "if only fixed old+1mod3 address/increment and cyclic self-rewrite remain without independent reusable processing or reproduction, retire RWEL from next-gen route, retain evidence/negatives"
     },
     "next_stage_r9_functional_causal_interface_cost": {
       "allowed": "B/C zero-native fixed paired functional-causal target tracing, full state interface repair/tests, complete optimized cost work accounting/bound; no new natural run",

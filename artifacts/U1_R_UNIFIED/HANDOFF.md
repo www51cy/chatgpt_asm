@@ -1404,3 +1404,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-30 A · R15审计裁决、规则再形成有限阳性与R16功能继承/ALL词外重组
 
 [A裁决](../../decisions/A_UH2_ORIGIN200_R15_AUDIT_ADJUDICATION.md) · [D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/D_UH2_R15_RULE_VERSION_CAUSAL_AUDIT.md) · [R1–R16](../../science/Q-GAP13-5_UH2_CONTINUOUS/UH2_ORIGIN200_MINIMAL_COMPOSITION_REQUIREMENTS_V1.json)。远端main=41f26958，受审5244b976。接受216步/101事件/36后像/501全移除：335/501材料因果(ALL105,OWN230)，166无单因非无效；149连续局部因果连接(ALL15,OWN134)，4传播见证4/4子缺失/不accepted、4/4下一拍行差、3子目标传播、1补偿；非独立谱系。纠正：ALL接受310/新122/去重94/出现267/首次213/重现54，OWN497/379/379/535/502/33，新位置均4同冻结；原版本统计恒0/截前200需修；写操作统一old+1mod3非新运算，单关系提议≠组合提交；ALL因果102/105词外(100改起始目标,92非起始地址)，OWN230全词内；60/60目标保持但各33快照行/H不同、其他材料差226/253，必须做真实功能继承。A保留RWEL有限资产，不默认扩窗/翻转/填孔/降出生；新增R16：优先RWEL_ALL词外加工，用149连接做功能保持/替换/重组与同位同动作别名/动作替换控制；追踪33快照226/253差异的真实后继规则消费/功能后果；保留严格状态/材料表/60回归/全501证据；无READY_TO_RUN/新自然运行，Stage9/10未过，旧68488预算不重用。
+
+
+## 2026-12-30 A · R16审计裁决、旧功能2×2纠正与R17匹配救援/组织复用
+
+[A裁决](../../decisions/A_UH2_ORIGIN200_R16_AUDIT_ADJUDICATION.md) · [D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/D_UH2_R16_FUNCTIONAL_INHERITANCE_AUDIT.md) · [R1–R17](../../science/Q-GAP13-5_UH2_CONTINUOUS/UH2_ORIGIN200_MINIMAL_COMPOSITION_REQUIREMENTS_V1.json)。远端main=277deba3，受审43eebe2d；接受R16计算/33事件/66记录/264配对/ALL23/23父子边传播(23/23子缺失/不接受/后继材料变，19/23子目标变覆盖15/15局部因果子，4补偿)；23条边为局部因果连接，非独立机制。纠正：旧功能2×2状态×法则，同冻结法则FF vs CF旧基础关系接受/写/首填目标后继0/33改变(行/H33/33差)→无证据旧功能受损；law-only FF vs FC首填5/5差，混合FF vs CC9/6差为风险非证损。同拍读取写前不能消费新值；下一拍不同值读ALL185/226(81.9%)/OWN253/253(100%)，旧基础0，ALL41键未读；OWN高读取非更强加工。别名静态算术非动态等价；R16只导出80/266链接；来源/D04未闭合。A保留RWEL_ALL有限资产，新增R17：15 ALL子关系/19传播边，匹配同法则材料X/历史H/输出救援；动态别名vs功能等价；互补加工/保持/扰动后再形成；若仅old+1mod3固定寻址/自改写循环则结束RWEL下一代路线保留证据；无READY_TO_RUN/新自然运行，Stage9/10未过，旧68488预算不重用。

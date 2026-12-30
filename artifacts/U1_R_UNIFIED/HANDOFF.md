@@ -1419,3 +1419,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-30 A · R17时间连接纠偏与R18验收修订
 
 [A纠偏裁决](../../decisions/A_UH2_ORIGIN200_R17_TEMPORAL_JOIN_CORRECTION_AND_R18_REVISION.md) · [D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/D_UH2_R17_MATCHED_RESCUE_AND_TEMPORAL_JOIN_AUDIT.md) · [R1–R18](../../science/Q-GAP13-5_UH2_CONTINUOUS/UH2_ORIGIN200_MINIMAL_COMPOSITION_REQUIREMENTS_V1.json)。远端main=b3e7e825，受审6fd84902；接受D LIMITED_ACCEPTANCE_R17_MATERIAL_MEDIATION_WITH_TEMPORAL_JOIN_CORRECTION。纠正31后继为C索引错(用当前子身份当后继父身份)同拍自计数；真实时序边2(19/23右删失，4可观察中2有继，均28309 F/C同链题型)；非独立机制。D单键X-only救援23/23 vs H-only0/23、XH信用匹配23/23、rows/H等边界；三规则链2/2；OWN别名R17误调ALL，D六项合法控制确认OWN code0/12 target19、code1 target20等，不等于功能等价。维持RWEL收口与R18方向：固定简单原语不证明复杂性不可能；R18要求匹配规则角色、联合vs单规则消融多上下文、实际读写、保持/替换/扰动再形成、旧功能回归及资源来源闭合；不要求改元法则/预装语义结果；无READY_TO_RUN/新自然运行，Stage9/10未过，旧68488预算不重用。
+
+
+## 2026-12-30 A · R17纠偏交接审计：manifest状态修复与R18推进
+
+[A裁决](../../decisions/A_UH2_ORIGIN200_R17_HANDOFF_AUDIT_ADJUDICATION.md) · [D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/D_UH2_R17_ADJUDICATION_R18_HANDOFF_AUDIT.md) · [R1–R18](../../science/Q-GAP13-5_UH2_CONTINUOUS/UH2_ORIGIN200_MINIMAL_COMPOSITION_REQUIREMENTS_V1.json)。远端main=71ab31e7，受审43ae84ab；D LIMITED_ACCEPTANCE_R17_CORRECTED_ADJUDICATION_WITH_STALE_CONSUMER_STATUS。科学纠偏通过：31无效/真2时序(x19右删失,4观察2有继,均28309F/C同一三规则链)/X-only23/23 vs H-only0/23/XH23/23/别名6项；R1–R17 17/17保持。修复manifest r17_submission_review残留review_status/limitation为已接受D限定状态并绑定b3e7e825审计、71ab31e7交接审计/verdict/哈希；旧C证据不静默改。R18验收符合北极星：不要求改元法则/预装语义，需匹配规则角色、多合法上下文联合vs单规则消融、实际读写、功能保持/替换与扰动再形成、旧能力继承；B/C零原生R18构造继续，保留严格状态/材料表/60回归；来源/D04后选闭合；无READY_TO_RUN/新自然运行，Stage9/10未过，旧68488预算不重用。

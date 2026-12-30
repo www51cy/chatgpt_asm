@@ -1,0 +1,2521 @@
+{
+  "budget_rejection_tests": {
+    "base_plus_fixed_plus_latent": 29912,
+    "branch_cases": [
+      {
+        "details": {
+          "charged_cost": 29912,
+          "cleared": 0,
+          "compare_charged": false,
+          "credit_out": 229,
+          "cursor_out": 693,
+          "rows_equal_pre_rel": true,
+          "status": "CREDIT_REJECT",
+          "tape_preserved": true,
+          "tick_out": 693
+        },
+        "grant": 30141,
+        "label": "raw_over_budget",
+        "ok": true
+      },
+      {
+        "details": {
+          "charged_cost": 29912,
+          "cleared": 0,
+          "compare_charged": false,
+          "credit_out": 262,
+          "cursor_out": 693,
+          "rows_equal_pre_rel": true,
+          "status": "CREDIT_REJECT",
+          "tape_preserved": true,
+          "tick_out": 693
+        },
+        "grant": 30174,
+        "label": "composition_over_budget",
+        "ok": true
+      },
+      {
+        "details": {
+          "charged_cost": 29912,
+          "cleared": 0,
+          "compare_charged": false,
+          "credit_out": 230,
+          "cursor_out": 693,
+          "rows_equal_pre_rel": true,
+          "status": "CREDIT_REJECT",
+          "tape_preserved": true,
+          "tick_out": 693
+        },
+        "grant": 30142,
+        "label": "raw_exact_boundary",
+        "ok": true
+      },
+      {
+        "details": {
+          "charged_cost": 30175,
+          "credit_out": 0,
+          "history_match_normal": true,
+          "requested_cost": 30175,
+          "rows_match_normal": true,
+          "status": "COMMIT"
+        },
+        "grant": 30175,
+        "label": "exact_request_boundary",
+        "ok": true
+      }
+    ],
+    "lifecycle_reset_on_reject_fixture": {
+      "fixture_step": 99,
+      "reset_row_equals_X": true,
+      "reset_slots": [
+        0
+      ],
+      "title": "frozen _latent_history(H, X, delta, empty) resets status-changed rows even on credit reject"
+    },
+    "next_step": 693,
+    "normal_candidate_composition_cost": 33,
+    "normal_raw_total": 30142,
+    "normal_requested_cost": 30175,
+    "start_fixture_step": 692
+  },
+  "inputs": {
+    "archive": "/root/uh2_origin200_run_20261228_03/archive",
+    "c_candidate_script_sha256": "6b12e9a6f7717c6fafcd6343051b3cc3dd7e86d47fd2efca60ba4b4a99e0b41a",
+    "d_mcl_sidecar_gz_sha256": "c8c930cb796df7de0124ca156e2bc5b17e4b089f470b341ca7df2bc9b08e062c",
+    "d_mcl_sidecar_uncompressed_sha256": "3e329c3ed4fd4d972bc16fcb64ed1266d4ea8f9a0f466005a7f8eeea6bbc9b09",
+    "d_r8_result_sha256": "9507e472e05a3724f3bd4ad851cb872028837ece4fbe4ffd18ad1b24b0e0b7f6",
+    "recomposition_result_sha256": "d138adb5d834c475d61a766d19e6b6d560fc4ea589fb250a0c40508087dde025"
+  },
+  "native_calls": [],
+  "provenance_and_interface": {
+    "budget_rejection_note": "relation-commit atomic rejection, NOT whole-tick rollback: retains pre_rel INPUT/AGE/GATE changes, rows_out=X, no clears, charged=base+fixed+latent, compare/composition uncharged, lifecycle reset via _latent_history(H,X,delta,empty), tape preserved, tick/cursor +1",
+    "fixtures_state_valid": 31,
+    "interface": "model_step(full_state, rule, grant) validates full legal state and derives offered/eligible internally; no caller eligible argument; frozen/mcl1/mcl1_optimized share transport/cost/history semantics",
+    "negative_provenance_tests": [
+      {
+        "case": "bad_profile",
+        "rejected": true
+      },
+      {
+        "case": "bad_rows_shape",
+        "rejected": true
+      },
+      {
+        "case": "bad_history_shape",
+        "rejected": true
+      },
+      {
+        "case": "cursor_out_of_tape",
+        "rejected": true
+      },
+      {
+        "case": "negative_credit",
+        "rejected": true
+      },
+      {
+        "case": "over_grant_credit",
+        "rejected": true
+      },
+      {
+        "case": "nonlegal_rows",
+        "rejected": true
+      }
+    ]
+  },
+  "role": "B/C zero-native R8 candidate validation; pending independent D audit and A adjudication",
+  "schema": "C_UH2_MCL1_R8_VALIDATION_V1",
+  "successor_paired_fixtures": {
+    "aggregate_delta_mcl1_minus_frozen": {
+      "accepted": 89,
+      "accepted_child_rel": 4,
+      "accepted_control_write_pairs": 73,
+      "accepted_material_write_pairs": 14,
+      "actual_get_distinct_keys": 380,
+      "actual_get_material_keys": 371,
+      "child_material_cells_changed": 10,
+      "filled_cells": 6,
+      "material_cells_changed": 15,
+      "total_changed_fields": 37
+    },
+    "aggregate_frozen": {
+      "accepted": 101,
+      "accepted_child_rel": 25,
+      "accepted_control_write_pairs": 28,
+      "accepted_material_write_pairs": 49,
+      "actual_get_distinct_keys": 580,
+      "actual_get_material_keys": 438,
+      "child_material_cells_changed": 4,
+      "filled_cells": 1,
+      "material_cells_changed": 12,
+      "step_count": 45,
+      "total_changed_fields": 37
+    },
+    "aggregate_mcl1": {
+      "accepted": 190,
+      "accepted_child_rel": 29,
+      "accepted_control_write_pairs": 101,
+      "accepted_material_write_pairs": 63,
+      "actual_get_distinct_keys": 960,
+      "actual_get_material_keys": 809,
+      "child_material_cells_changed": 14,
+      "filled_cells": 7,
+      "material_cells_changed": 27,
+      "step_count": 45,
+      "total_changed_fields": 74
+    },
+    "boundary": "fixed counterfactual paired fixtures only; candidate branch is not the archived natural trajectory, not stitched into original next preimages, and not evidence of future natural viability or machine-endogenous organization",
+    "criteria": {
+      "all_steps_commit": true,
+      "candidate_aggregate_strictly_greater": true,
+      "frozen_model_archive_matches": 45,
+      "no_negative_per_fixture_production_delta": true,
+      "per_fixture_control_write_decreases_informational": [
+        {
+          "delta": -1,
+          "fixture_step": 36592
+        }
+      ],
+      "production_metric_keys": [
+        "accepted",
+        "accepted_child_rel",
+        "accepted_material_write_pairs",
+        "material_cells_changed",
+        "child_material_cells_changed",
+        "filled_cells",
+        "actual_get_distinct_keys",
+        "actual_get_material_keys",
+        "total_changed_fields"
+      ],
+      "total_fixture_steps": 45,
+      "zero_native": true
+    },
+    "fixture_steps": [
+      692,
+      905,
+      1089,
+      1294,
+      2548,
+      5448,
+      6392,
+      6599,
+      11499,
+      15225,
+      24402,
+      28309,
+      36089,
+      36592,
+      37016
+    ],
+    "frozen_model_matches_archived_steps": 45,
+    "paired_fixture_details": [
+      {
+        "fixture_step": 692,
+        "start_candidate_charged": 30128,
+        "start_candidate_composition_cost": 12,
+        "start_row_diff_count": 1,
+        "steps": [
+          {
+            "frozen": {
+              "accepted": 5,
+              "accepted_child_rel": 2,
+              "accepted_control_write_pairs": 0,
+              "accepted_material_write_pairs": 3,
+              "actual_get_distinct_keys": 30,
+              "actual_get_material_keys": 22,
+              "charged": 30142,
+              "child_material_cells_changed": 0,
+              "filled_cells": 0,
+              "material_cells_changed": 1,
+              "status": "COMMIT",
+              "total_changed_fields": 2
+            },
+            "history_diff_count": 12,
+            "mcl1": {
+              "accepted": 11,
+              "accepted_child_rel": 2,
+              "accepted_control_write_pairs": 6,
+              "accepted_material_write_pairs": 3,
+              "actual_get_distinct_keys": 54,
+              "actual_get_material_keys": 46,
+              "charged": 30175,
+              "child_material_cells_changed": 1,
+              "chosen": {
+                "0:2": 52,
+                "0:4": 1
+              },
+              "filled_cells": 1,
+              "material_cells_changed": 2,
+              "status": "COMMIT",
+              "total_changed_fields": 5
+            },
+            "rows_diff_count": 5,
+            "step": 693
+          },
+          {
+            "frozen": {
+              "accepted": 0,
+              "accepted_child_rel": 0,
+              "accepted_control_write_pairs": 0,
+              "accepted_material_write_pairs": 0,
+              "actual_get_distinct_keys": 0,
+              "actual_get_material_keys": 0,
+              "charged": 29912,
+              "child_material_cells_changed": 0,
+              "filled_cells": 0,
+              "material_cells_changed": 0,
+              "status": "COMMIT",
+              "total_changed_fields": 0
+            },
+            "history_diff_count": 6,
+            "mcl1": {
+              "accepted": 0,
+              "accepted_child_rel": 0,
+              "accepted_control_write_pairs": 0,
+              "accepted_material_write_pairs": 0,
+              "actual_get_distinct_keys": 0,
+              "actual_get_material_keys": 0,
+              "charged": 29912,
+              "child_material_cells_changed": 0,
+              "chosen": {},
+              "filled_cells": 0,
+              "material_cells_changed": 0,
+              "status": "COMMIT",
+              "total_changed_fields": 0
+            },
+            "rows_diff_count": 7,
+            "step": 694
+          },
+          {
+            "frozen": {
+              "accepted": 0,
+              "accepted_child_rel": 0,
+              "accepted_control_write_pairs": 0,
+              "accepted_material_write_pairs": 0,
+              "actual_get_distinct_keys": 0,
+              "actual_get_material_keys": 0,
+              "charged": 29912,
+              "child_material_cells_changed": 0,
+              "filled_cells": 0,
+              "material_cells_changed": 0,
+              "status": "COMMIT",
+              "total_changed_fields": 0
+            },
+            "history_diff_count": 6,
+            "mcl1": {
+              "accepted": 0,
+              "accepted_child_rel": 0,
+              "accepted_control_write_pairs": 0,
+              "accepted_material_write_pairs": 0,
+              "actual_get_distinct_keys": 0,
+              "actual_get_material_keys": 0,
+              "charged": 29912,
+              "child_material_cells_changed": 0,
+              "chosen": {},
+              "filled_cells": 0,
+              "material_cells_changed": 0,
+              "status": "COMMIT",
+              "total_changed_fields": 0
+            },
+            "rows_diff_count": 13,
+            "step": 695
+          }
+        ]
+      },
+      {
+        "fixture_step": 905,
+        "start_candidate_charged": 30123,
+        "start_candidate_composition_cost": 17,
+        "start_row_diff_count": 0,
+        "steps": [
+          {
+            "frozen": {
+              "accepted": 5,
+              "accepted_child_rel": 1,
+              "accepted_control_write_pairs": 1,
+              "accepted_material_write_pairs": 3,
+              "actual_get_distinct_keys": 35,
+              "actual_get_material_keys": 27,
+              "charged": 30085,
+              "child_material_cells_changed": 1,
+              "filled_cells": 1,
+              "material_cells_changed": 2,
+              "status": "COMMIT",
+              "total_changed_fields": 4
+            },
+            "history_diff_count": 1,
+            "mcl1": {
+              "accepted": 8,
+              "accepted_child_rel": 1,
+              "accepted_control_write_pairs": 4,
+              "accepted_material_write_pairs": 3,
+              "actual_get_distinct_keys": 47,
+              "actual_get_material_keys": 39,
+              "charged": 30099,
+              "child_material_cells_changed": 1,
+              "chosen": {
+                "0:4": 0
+              },
+              "filled_cells": 1,
+              "material_cells_changed": 2,
+              "status": "COMMIT",
+              "total_changed_fields": 4
+            },
+            "rows_diff_count": 0,
+            "step": 906
+          },
+          {
+            "frozen": {
+              "accepted": 0,
+              "accepted_child_rel": 0,
+              "accepted_control_write_pairs": 0,
+              "accepted_material_write_pairs": 0,
+              "actual_get_distinct_keys": 0,
+              "actual_get_material_keys": 0,
+              "charged": 29912,
+              "child_material_cells_changed": 0,
+              "filled_cells": 0,
+              "material_cells_changed": 0,
+              "status": "COMMIT",
+              "total_changed_fields": 0
+            },
+            "history_diff_count": 0,
+            "mcl1": {
+              "accepted": 0,
+              "accepted_child_rel": 0,
+              "accepted_control_write_pairs": 0,
+              "accepted_material_write_pairs": 0,
+              "actual_get_distinct_keys": 0,
+              "actual_get_material_keys": 0,
+              "charged": 29912,
+              "child_material_cells_changed": 0,
+              "chosen": {},
+              "filled_cells": 0,
+              "material_cells_changed": 0,
+              "status": "COMMIT",
+              "total_changed_fields": 0
+            },
+            "rows_diff_count": 0,
+            "step": 907
+          },
+          {
+            "frozen": {
+              "accepted": 0,
+              "accepted_child_rel": 0,
+              "accepted_control_write_pairs": 0,
+              "accepted_material_write_pairs": 0,
+              "actual_get_distinct_keys": 0,
+              "actual_get_material_keys": 0,
+              "charged": 29912,
+              "child_material_cells_changed": 0,
+              "filled_cells": 0,
+              "material_cells_changed": 0,
+              "status": "COMMIT",
+              "total_changed_fields": 0
+            },
+            "history_diff_count": 0,
+            "mcl1": {
+              "accepted": 0,
+              "accepted_child_rel": 0,
+              "accepted_control_write_pairs": 0,
+              "accepted_material_write_pairs": 0,
+              "actual_get_distinct_keys": 0,
+              "actual_get_material_keys": 0,
+              "charged": 29912,
+              "child_material_cells_changed": 0,
+              "chosen": {},
+              "filled_cells": 0,
+              "material_cells_changed": 0,
+              "status": "COMMIT",
+              "total_changed_fields": 0
+            },
+            "rows_diff_count": 0,
+            "step": 908
+          }
+        ]
+      },
+      {
+        "fixture_step": 1089,
+        "start_candidate_charged": 30136,
+        "start_candidate_composition_cost": 15,
+        "start_row_diff_count": 0,
+        "steps": [
+          {
+            "frozen": {
+              "accepted": 4,
+              "accepted_child_rel": 1,
+              "accepted_control_write_pairs": 1,
+              "accepted_material_write_pairs": 1,
+              "actual_get_distinct_keys": 25,
+              "actual_get_material_keys": 17,
+              "charged": 30106,
+              "child_material_cells_changed": 0,
+              "filled_cells": 0,
+              "material_cells_changed": 0,
+              "status": "COMMIT",
+              "total_changed_fields": 2
+            },
+            "history_diff_count": 4,
+            "mcl1": {
+              "accepted": 7,
+              "accepted_child_rel": 1,
+              "accepted_control_write_pairs": 4,
+              "accepted_material_write_pairs": 1,
+              "actual_get_distinct_keys": 37,
+              "actual_get_material_keys": 29,
+              "charged": 30125,
+              "child_material_cells_changed": 0,
+              "chosen": {
+                "0:4": 1
+              },
+              "filled_cells": 0,
+              "material_cells_changed": 0,
+              "status": "COMMIT",
+              "total_changed_fields": 3
+            },
+            "rows_diff_count": 1,
+            "step": 1090
+          },
+          {
+            "frozen": {
+              "accepted": 0,
+              "accepted_child_rel": 0,
+              "accepted_control_write_pairs": 0,
+              "accepted_material_write_pairs": 0,
+              "actual_get_distinct_keys": 0,
+              "actual_get_material_keys": 0,
+              "charged": 29912,
+              "child_material_cells_changed": 0,
+              "filled_cells": 0,
+              "material_cells_changed": 0,
+              "status": "COMMIT",
+              "total_changed_fields": 0
+            },
+            "history_diff_count": 1,
+            "mcl1": {
+              "accepted": 0,
+              "accepted_child_rel": 0,
+              "accepted_control_write_pairs": 0,
+              "accepted_material_write_pairs": 0,
+              "actual_get_distinct_keys": 0,
+              "actual_get_material_keys": 0,
+              "charged": 29912,
+              "child_material_cells_changed": 0,
+              "chosen": {},
+              "filled_cells": 0,
+              "material_cells_changed": 0,
+              "status": "COMMIT",
+              "total_changed_fields": 0
+            },
+            "rows_diff_count": 1,
+            "step": 1091
+          },
+          {
+            "frozen": {
+              "accepted": 0,
+              "accepted_child_rel": 0,
+              "accepted_control_write_pairs": 0,
+              "accepted_material_write_pairs": 0,
+              "actual_get_distinct_keys": 0,
+              "actual_get_material_keys": 0,
+              "charged": 29912,
+              "child_material_cells_changed": 0,
+              "filled_cells": 0,
+              "material_cells_changed": 0,
+              "status": "COMMIT",
+              "total_changed_fields": 0
+            },
+            "history_diff_count": 1,
+            "mcl1": {
+              "accepted": 0,
+              "accepted_child_rel": 0,
+              "accepted_control_write_pairs": 0,
+              "accepted_material_write_pairs": 0,
+              "actual_get_distinct_keys": 0,
+              "actual_get_material_keys": 0,
+              "charged": 29912,
+              "child_material_cells_changed": 0,
+              "chosen": {},
+              "filled_cells": 0,
+              "material_cells_changed": 0,
+              "status": "COMMIT",
+              "total_changed_fields": 0
+            },
+            "rows_diff_count": 1,
+            "step": 1092
+          }
+        ]
+      },
+      {
+        "fixture_step": 1294,
+        "start_candidate_charged": 30146,
+        "start_candidate_composition_cost": 32,
+        "start_row_diff_count": 2,
+        "steps": [
+          {
+            "frozen": {
+              "accepted": 4,
+              "accepted_child_rel": 1,
+              "accepted_control_write_pairs": 0,
+              "accepted_material_write_pairs": 1,
+              "actual_get_distinct_keys": 25,
+              "actual_get_material_keys": 17,
+              "charged": 30137,
+              "child_material_cells_changed": 0,
+              "filled_cells": 0,
+              "material_cells_changed": 0,
+              "status": "COMMIT",
+              "total_changed_fields": 1
+            },
+            "history_diff_count": 15,
+            "mcl1": {
+              "accepted": 13,
+              "accepted_child_rel": 1,
+              "accepted_control_write_pairs": 8,
+              "accepted_material_write_pairs": 2,
+              "actual_get_distinct_keys": 61,
+              "actual_get_material_keys": 53,
+              "charged": 30167,
+              "child_material_cells_changed": 1,
+              "chosen": {
+                "0:2": 6,
+                "0:4": 1
+              },
+              "filled_cells": 0,
+              "material_cells_changed": 2,
+              "status": "COMMIT",
+              "total_changed_fields": 5
+            },
+            "rows_diff_count": 4,
+            "step": 1295
+          },
+          {
+            "frozen": {
+              "accepted": 0,
+              "accepted_child_rel": 0,
+              "accepted_control_write_pairs": 0,
+              "accepted_material_write_pairs": 0,
+              "actual_get_distinct_keys": 0,
+              "actual_get_material_keys": 0,
+              "charged": 29912,
+              "child_material_cells_changed": 0,
+              "filled_cells": 0,
+              "material_cells_changed": 0,
+              "status": "COMMIT",
+              "total_changed_fields": 0
+            },
+            "history_diff_count": 8,
+            "mcl1": {
+              "accepted": 0,
+              "accepted_child_rel": 0,
+              "accepted_control_write_pairs": 0,
+              "accepted_material_write_pairs": 0,
+              "actual_get_distinct_keys": 0,
+              "actual_get_material_keys": 0,
+              "charged": 29912,
+              "child_material_cells_changed": 0,
+              "chosen": {},
+              "filled_cells": 0,
+              "material_cells_changed": 0,
+              "status": "COMMIT",
+              "total_changed_fields": 0
+            },
+            "rows_diff_count": 7,
+            "step": 1296
+          },
+          {
+            "frozen": {
+              "accepted": 0,
+              "accepted_child_rel": 0,
+              "accepted_control_write_pairs": 0,
+              "accepted_material_write_pairs": 0,
+              "actual_get_distinct_keys": 0,
+              "actual_get_material_keys": 0,
+              "charged": 29912,
+              "child_material_cells_changed": 0,
+              "filled_cells": 0,
+              "material_cells_changed": 0,
+              "status": "COMMIT",
+              "total_changed_fields": 0
+            },
+            "history_diff_count": 8,
+            "mcl1": {
+              "accepted": 0,
+              "accepted_child_rel": 0,
+              "accepted_control_write_pairs": 0,
+              "accepted_material_write_pairs": 0,
+              "actual_get_distinct_keys": 0,
+              "actual_get_material_keys": 0,
+              "charged": 29912,
+              "child_material_cells_changed": 0,
+              "chosen": {},
+              "filled_cells": 0,
+              "material_cells_changed": 0,
+              "status": "COMMIT",
+              "total_changed_fields": 0
+            },
+            "rows_diff_count": 10,
+            "step": 1297
+          }
+        ]
+      },
+      {
+        "fixture_step": 2548,
+        "start_candidate_charged": 30113,
+        "start_candidate_composition_cost": 19,
+        "start_row_diff_count": 1,
+        "steps": [
+          {
+            "frozen": {
+              "accepted": 4,
+              "accepted_child_rel": 0,
+              "accepted_control_write_pairs": 0,
+              "accepted_material_write_pairs": 2,
+              "actual_get_distinct_keys": 23,
+              "actual_get_material_keys": 17,
+              "charged": 30098,
+              "child_material_cells_changed": 0,
+              "filled_cells": 0,
+              "material_cells_changed": 0,
+              "status": "COMMIT",
+              "total_changed_fields": 1
+            },
+            "history_diff_count": 6,
+            "mcl1": {
+              "accepted": 9,
+              "accepted_child_rel": 0,
+              "accepted_control_write_pairs": 4,
+              "accepted_material_write_pairs": 3,
+              "actual_get_distinct_keys": 44,
+              "actual_get_material_keys": 38,
+              "charged": 30113,
+              "child_material_cells_changed": 0,
+              "chosen": {
+                "0:4": 2
+              },
+              "filled_cells": 0,
+              "material_cells_changed": 1,
+              "status": "COMMIT",
+              "total_changed_fields": 3
+            },
+            "rows_diff_count": 1,
+            "step": 2549
+          },
+          {
+            "frozen": {
+              "accepted": 0,
+              "accepted_child_rel": 0,
+              "accepted_control_write_pairs": 0,
+              "accepted_material_write_pairs": 0,
+              "actual_get_distinct_keys": 0,
+              "actual_get_material_keys": 0,
+              "charged": 29912,
+              "child_material_cells_changed": 0,
+              "filled_cells": 0,
+              "material_cells_changed": 0,
+              "status": "COMMIT",
+              "total_changed_fields": 0
+            },
+            "history_diff_count": 1,
+            "mcl1": {
+              "accepted": 0,
+              "accepted_child_rel": 0,
+              "accepted_control_write_pairs": 0,
+              "accepted_material_write_pairs": 0,
+              "actual_get_distinct_keys": 0,
+              "actual_get_material_keys": 0,
+              "charged": 29912,
+              "child_material_cells_changed": 0,
+              "chosen": {},
+              "filled_cells": 0,
+              "material_cells_changed": 0,
+              "status": "COMMIT",
+              "total_changed_fields": 0
+            },
+            "rows_diff_count": 1,
+            "step": 2550
+          },
+          {
+            "frozen": {
+              "accepted": 0,
+              "accepted_child_rel": 0,
+              "accepted_control_write_pairs": 0,
+              "accepted_material_write_pairs": 0,
+              "actual_get_distinct_keys": 0,
+              "actual_get_material_keys": 0,
+              "charged": 29912,
+              "child_material_cells_changed": 0,
+              "filled_cells": 0,
+              "material_cells_changed": 0,
+              "status": "COMMIT",
+              "total_changed_fields": 0
+            },
+            "history_diff_count": 1,
+            "mcl1": {
+              "accepted": 0,
+              "accepted_child_rel": 0,
+              "accepted_control_write_pairs": 0,
+              "accepted_material_write_pairs": 0,
+              "actual_get_distinct_keys": 0,
+              "actual_get_material_keys": 0,
+              "charged": 29912,
+              "child_material_cells_changed": 0,
+              "chosen": {},
+              "filled_cells": 0,
+              "material_cells_changed": 0,
+              "status": "COMMIT",
+              "total_changed_fields": 0
+            },
+            "rows_diff_count": 1,
+            "step": 2551
+          }
+        ]
+      },
+      {
+        "fixture_step": 5448,
+        "start_candidate_charged": 30089,
+        "start_candidate_composition_cost": 13,
+        "start_row_diff_count": 1,
+        "steps": [
+          {
+            "frozen": {
+              "accepted": 7,
+              "accepted_child_rel": 2,
+              "accepted_control_write_pairs": 1,
+              "accepted_material_write_pairs": 6,
+              "actual_get_distinct_keys": 37,
+              "actual_get_material_keys": 29,
+              "charged": 30096,
+              "child_material_cells_changed": 0,
+              "filled_cells": 0,
+              "material_cells_changed": 1,
+              "status": "COMMIT",
+              "total_changed_fields": 2
+            },
+            "history_diff_count": 5,
+            "mcl1": {
+              "accepted": 7,
+              "accepted_child_rel": 2,
+              "accepted_control_write_pairs": 1,
+              "accepted_material_write_pairs": 6,
+              "actual_get_distinct_keys": 37,
+              "actual_get_material_keys": 29,
+              "charged": 30096,
+              "child_material_cells_changed": 1,
+              "chosen": {},
+              "filled_cells": 1,
+              "material_cells_changed": 2,
+              "status": "COMMIT",
+              "total_changed_fields": 3
+            },
+            "rows_diff_count": 5,
+            "step": 5449
+          },
+          {
+            "frozen": {
+              "accepted": 7,
+              "accepted_child_rel": 2,
+              "accepted_control_write_pairs": 2,
+              "accepted_material_write_pairs": 4,
+              "actual_get_distinct_keys": 41,
+              "actual_get_material_keys": 33,
+              "charged": 30113,
+              "child_material_cells_changed": 1,
+              "filled_cells": 0,
+              "material_cells_changed": 2,
+              "status": "COMMIT",
+              "total_changed_fields": 4
+            },
+            "history_diff_count": 18,
+            "mcl1": {
+              "accepted": 10,
+              "accepted_child_rel": 1,
+              "accepted_control_write_pairs": 7,
+              "accepted_material_write_pairs": 3,
+              "actual_get_distinct_keys": 53,
+              "actual_get_material_keys": 45,
+              "charged": 30122,
+              "child_material_cells_changed": 1,
+              "chosen": {
+                "0:4": 2
+              },
+              "filled_cells": 0,
+              "material_cells_changed": 2,
+              "status": "COMMIT",
+              "total_changed_fields": 4
+            },
+            "rows_diff_count": 14,
+            "step": 5450
+          },
+          {
+            "frozen": {
+              "accepted": 0,
+              "accepted_child_rel": 0,
+              "accepted_control_write_pairs": 0,
+              "accepted_material_write_pairs": 0,
+              "actual_get_distinct_keys": 0,
+              "actual_get_material_keys": 0,
+              "charged": 29912,
+              "child_material_cells_changed": 0,
+              "filled_cells": 0,
+              "material_cells_changed": 0,
+              "status": "COMMIT",
+              "total_changed_fields": 0
+            },
+            "history_diff_count": 27,
+            "mcl1": {
+              "accepted": 10,
+              "accepted_child_rel": 2,
+              "accepted_control_write_pairs": 5,
+              "accepted_material_write_pairs": 4,
+              "actual_get_distinct_keys": 49,
+              "actual_get_material_keys": 41,
+              "charged": 30106,
+              "child_material_cells_changed": 1,
+              "chosen": {
+                "0:4": 0
+              },
+              "filled_cells": 1,
+              "material_cells_changed": 2,
+              "status": "COMMIT",
+              "total_changed_fields": 4
+            },
+            "rows_diff_count": 16,
+            "step": 5451
+          }
+        ]
+      },
+      {
+        "fixture_step": 6392,
+        "start_candidate_charged": 30096,
+        "start_candidate_composition_cost": 12,
+        "start_row_diff_count": 1,
+        "steps": [
+          {
+            "frozen": {
+              "accepted": 5,
+              "accepted_child_rel": 1,
+              "accepted_control_write_pairs": 0,
+              "accepted_material_write_pairs": 5,
+              "actual_get_distinct_keys": 30,
+              "actual_get_material_keys": 22,
+              "charged": 30093,
+              "child_material_cells_changed": 0,
+              "filled_cells": 0,
+              "material_cells_changed": 0,
+              "status": "COMMIT",
+              "total_changed_fields": 0
+            },
+            "history_diff_count": 4,
+            "mcl1": {
+              "accepted": 11,
+              "accepted_child_rel": 1,
+              "accepted_control_write_pairs": 3,
+              "accepted_material_write_pairs": 8,
+              "actual_get_distinct_keys": 54,
+              "actual_get_material_keys": 46,
+              "charged": 30093,
+              "child_material_cells_changed": 1,
+              "chosen": {},
+              "filled_cells": 1,
+              "material_cells_changed": 2,
+              "status": "COMMIT",
+              "total_changed_fields": 3
+            },
+            "rows_diff_count": 4,
+            "step": 6393
+          },
+          {
+            "frozen": {
+              "accepted": 3,
+              "accepted_child_rel": 0,
+              "accepted_control_write_pairs": 0,
+              "accepted_material_write_pairs": 1,
+              "actual_get_distinct_keys": 19,
+              "actual_get_material_keys": 13,
+              "charged": 30088,
+              "child_material_cells_changed": 0,
+              "filled_cells": 0,
+              "material_cells_changed": 0,
+              "status": "COMMIT",
+              "total_changed_fields": 1
+            },
+            "history_diff_count": 21,
+            "mcl1": {
+              "accepted": 12,
+              "accepted_child_rel": 0,
+              "accepted_control_write_pairs": 7,
+              "accepted_material_write_pairs": 3,
+              "actual_get_distinct_keys": 59,
+              "actual_get_material_keys": 53,
+              "charged": 30123,
+              "child_material_cells_changed": 0,
+              "chosen": {
+                "0:2": 15,
+                "0:4": 0
+              },
+              "filled_cells": 0,
+              "material_cells_changed": 1,
+              "status": "COMMIT",
+              "total_changed_fields": 4
+            },
+            "rows_diff_count": 2,
+            "step": 6394
+          },
+          {
+            "frozen": {
+              "accepted": 0,
+              "accepted_child_rel": 0,
+              "accepted_control_write_pairs": 0,
+              "accepted_material_write_pairs": 0,
+              "actual_get_distinct_keys": 0,
+              "actual_get_material_keys": 0,
+              "charged": 29912,
+              "child_material_cells_changed": 0,
+              "filled_cells": 0,
+              "material_cells_changed": 0,
+              "status": "COMMIT",
+              "total_changed_fields": 0
+            },
+            "history_diff_count": 1,
+            "mcl1": {
+              "accepted": 0,
+              "accepted_child_rel": 0,
+              "accepted_control_write_pairs": 0,
+              "accepted_material_write_pairs": 0,
+              "actual_get_distinct_keys": 0,
+              "actual_get_material_keys": 0,
+              "charged": 29912,
+              "child_material_cells_changed": 0,
+              "chosen": {},
+              "filled_cells": 0,
+              "material_cells_changed": 0,
+              "status": "COMMIT",
+              "total_changed_fields": 0
+            },
+            "rows_diff_count": 2,
+            "step": 6395
+          }
+        ]
+      },
+      {
+        "fixture_step": 6599,
+        "start_candidate_charged": 30088,
+        "start_candidate_composition_cost": 18,
+        "start_row_diff_count": 1,
+        "steps": [
+          {
+            "frozen": {
+              "accepted": 7,
+              "accepted_child_rel": 1,
+              "accepted_control_write_pairs": 4,
+              "accepted_material_write_pairs": 1,
+              "actual_get_distinct_keys": 37,
+              "actual_get_material_keys": 29,
+              "charged": 30067,
+              "child_material_cells_changed": 0,
+              "filled_cells": 0,
+              "material_cells_changed": 0,
+              "status": "COMMIT",
+              "total_changed_fields": 1
+            },
+            "history_diff_count": 6,
+            "mcl1": {
+              "accepted": 12,
+              "accepted_child_rel": 1,
+              "accepted_control_write_pairs": 9,
+              "accepted_material_write_pairs": 1,
+              "actual_get_distinct_keys": 61,
+              "actual_get_material_keys": 53,
+              "charged": 30098,
+              "child_material_cells_changed": 1,
+              "chosen": {
+                "0:2": 10,
+                "0:4": 0
+              },
+              "filled_cells": 0,
+              "material_cells_changed": 1,
+              "status": "COMMIT",
+              "total_changed_fields": 4
+            },
+            "rows_diff_count": 2,
+            "step": 6600
+          },
+          {
+            "frozen": {
+              "accepted": 0,
+              "accepted_child_rel": 0,
+              "accepted_control_write_pairs": 0,
+              "accepted_material_write_pairs": 0,
+              "actual_get_distinct_keys": 0,
+              "actual_get_material_keys": 0,
+              "charged": 29912,
+              "child_material_cells_changed": 0,
+              "filled_cells": 0,
+              "material_cells_changed": 0,
+              "status": "COMMIT",
+              "total_changed_fields": 0
+            },
+            "history_diff_count": 1,
+            "mcl1": {
+              "accepted": 0,
+              "accepted_child_rel": 0,
+              "accepted_control_write_pairs": 0,
+              "accepted_material_write_pairs": 0,
+              "actual_get_distinct_keys": 0,
+              "actual_get_material_keys": 0,
+              "charged": 29912,
+              "child_material_cells_changed": 0,
+              "chosen": {},
+              "filled_cells": 0,
+              "material_cells_changed": 0,
+              "status": "COMMIT",
+              "total_changed_fields": 0
+            },
+            "rows_diff_count": 2,
+            "step": 6601
+          },
+          {
+            "frozen": {
+              "accepted": 0,
+              "accepted_child_rel": 0,
+              "accepted_control_write_pairs": 0,
+              "accepted_material_write_pairs": 0,
+              "actual_get_distinct_keys": 0,
+              "actual_get_material_keys": 0,
+              "charged": 29912,
+              "child_material_cells_changed": 0,
+              "filled_cells": 0,
+              "material_cells_changed": 0,
+              "status": "COMMIT",
+              "total_changed_fields": 0
+            },
+            "history_diff_count": 1,
+            "mcl1": {
+              "accepted": 0,
+              "accepted_child_rel": 0,
+              "accepted_control_write_pairs": 0,
+              "accepted_material_write_pairs": 0,
+              "actual_get_distinct_keys": 0,
+              "actual_get_material_keys": 0,
+              "charged": 29912,
+              "child_material_cells_changed": 0,
+              "chosen": {},
+              "filled_cells": 0,
+              "material_cells_changed": 0,
+              "status": "COMMIT",
+              "total_changed_fields": 0
+            },
+            "rows_diff_count": 2,
+            "step": 6602
+          }
+        ]
+      },
+      {
+        "fixture_step": 11499,
+        "start_candidate_charged": 30061,
+        "start_candidate_composition_cost": 17,
+        "start_row_diff_count": 1,
+        "steps": [
+          {
+            "frozen": {
+              "accepted": 1,
+              "accepted_child_rel": 0,
+              "accepted_control_write_pairs": 0,
+              "accepted_material_write_pairs": 0,
+              "actual_get_distinct_keys": 8,
+              "actual_get_material_keys": 4,
+              "charged": 30035,
+              "child_material_cells_changed": 0,
+              "filled_cells": 0,
+              "material_cells_changed": 0,
+              "status": "COMMIT",
+              "total_changed_fields": 1
+            },
+            "history_diff_count": 7,
+            "mcl1": {
+              "accepted": 7,
+              "accepted_child_rel": 0,
+              "accepted_control_write_pairs": 6,
+              "accepted_material_write_pairs": 0,
+              "actual_get_distinct_keys": 35,
+              "actual_get_material_keys": 30,
+              "charged": 30050,
+              "child_material_cells_changed": 0,
+              "chosen": {
+                "0:4": 1
+              },
+              "filled_cells": 0,
+              "material_cells_changed": 0,
+              "status": "COMMIT",
+              "total_changed_fields": 3
+            },
+            "rows_diff_count": 2,
+            "step": 11500
+          },
+          {
+            "frozen": {
+              "accepted": 0,
+              "accepted_child_rel": 0,
+              "accepted_control_write_pairs": 0,
+              "accepted_material_write_pairs": 0,
+              "actual_get_distinct_keys": 0,
+              "actual_get_material_keys": 0,
+              "charged": 29912,
+              "child_material_cells_changed": 0,
+              "filled_cells": 0,
+              "material_cells_changed": 0,
+              "status": "COMMIT",
+              "total_changed_fields": 0
+            },
+            "history_diff_count": 2,
+            "mcl1": {
+              "accepted": 0,
+              "accepted_child_rel": 0,
+              "accepted_control_write_pairs": 0,
+              "accepted_material_write_pairs": 0,
+              "actual_get_distinct_keys": 0,
+              "actual_get_material_keys": 0,
+              "charged": 29912,
+              "child_material_cells_changed": 0,
+              "chosen": {},
+              "filled_cells": 0,
+              "material_cells_changed": 0,
+              "status": "COMMIT",
+              "total_changed_fields": 0
+            },
+            "rows_diff_count": 2,
+            "step": 11501
+          },
+          {
+            "frozen": {
+              "accepted": 0,
+              "accepted_child_rel": 0,
+              "accepted_control_write_pairs": 0,
+              "accepted_material_write_pairs": 0,
+              "actual_get_distinct_keys": 0,
+              "actual_get_material_keys": 0,
+              "charged": 29912,
+              "child_material_cells_changed": 0,
+              "filled_cells": 0,
+              "material_cells_changed": 0,
+              "status": "COMMIT",
+              "total_changed_fields": 0
+            },
+            "history_diff_count": 2,
+            "mcl1": {
+              "accepted": 0,
+              "accepted_child_rel": 0,
+              "accepted_control_write_pairs": 0,
+              "accepted_material_write_pairs": 0,
+              "actual_get_distinct_keys": 0,
+              "actual_get_material_keys": 0,
+              "charged": 29912,
+              "child_material_cells_changed": 0,
+              "chosen": {},
+              "filled_cells": 0,
+              "material_cells_changed": 0,
+              "status": "COMMIT",
+              "total_changed_fields": 0
+            },
+            "rows_diff_count": 2,
+            "step": 11502
+          }
+        ]
+      },
+      {
+        "fixture_step": 15225,
+        "start_candidate_charged": 30079,
+        "start_candidate_composition_cost": 12,
+        "start_row_diff_count": 1,
+        "steps": [
+          {
+            "frozen": {
+              "accepted": 7,
+              "accepted_child_rel": 0,
+              "accepted_control_write_pairs": 5,
+              "accepted_material_write_pairs": 1,
+              "actual_get_distinct_keys": 36,
+              "actual_get_material_keys": 30,
+              "charged": 30030,
+              "child_material_cells_changed": 0,
+              "filled_cells": 0,
+              "material_cells_changed": 0,
+              "status": "COMMIT",
+              "total_changed_fields": 1
+            },
+            "history_diff_count": 1,
+            "mcl1": {
+              "accepted": 8,
+              "accepted_child_rel": 0,
+              "accepted_control_write_pairs": 6,
+              "accepted_material_write_pairs": 1,
+              "actual_get_distinct_keys": 39,
+              "actual_get_material_keys": 33,
+              "charged": 30030,
+              "child_material_cells_changed": 0,
+              "chosen": {},
+              "filled_cells": 0,
+              "material_cells_changed": 0,
+              "status": "COMMIT",
+              "total_changed_fields": 2
+            },
+            "rows_diff_count": 0,
+            "step": 15226
+          },
+          {
+            "frozen": {
+              "accepted": 0,
+              "accepted_child_rel": 0,
+              "accepted_control_write_pairs": 0,
+              "accepted_material_write_pairs": 0,
+              "actual_get_distinct_keys": 0,
+              "actual_get_material_keys": 0,
+              "charged": 29912,
+              "child_material_cells_changed": 0,
+              "filled_cells": 0,
+              "material_cells_changed": 0,
+              "status": "COMMIT",
+              "total_changed_fields": 0
+            },
+            "history_diff_count": 0,
+            "mcl1": {
+              "accepted": 0,
+              "accepted_child_rel": 0,
+              "accepted_control_write_pairs": 0,
+              "accepted_material_write_pairs": 0,
+              "actual_get_distinct_keys": 0,
+              "actual_get_material_keys": 0,
+              "charged": 29912,
+              "child_material_cells_changed": 0,
+              "chosen": {},
+              "filled_cells": 0,
+              "material_cells_changed": 0,
+              "status": "COMMIT",
+              "total_changed_fields": 0
+            },
+            "rows_diff_count": 0,
+            "step": 15227
+          },
+          {
+            "frozen": {
+              "accepted": 0,
+              "accepted_child_rel": 0,
+              "accepted_control_write_pairs": 0,
+              "accepted_material_write_pairs": 0,
+              "actual_get_distinct_keys": 0,
+              "actual_get_material_keys": 0,
+              "charged": 29912,
+              "child_material_cells_changed": 0,
+              "filled_cells": 0,
+              "material_cells_changed": 0,
+              "status": "COMMIT",
+              "total_changed_fields": 0
+            },
+            "history_diff_count": 0,
+            "mcl1": {
+              "accepted": 0,
+              "accepted_child_rel": 0,
+              "accepted_control_write_pairs": 0,
+              "accepted_material_write_pairs": 0,
+              "actual_get_distinct_keys": 0,
+              "actual_get_material_keys": 0,
+              "charged": 29912,
+              "child_material_cells_changed": 0,
+              "chosen": {},
+              "filled_cells": 0,
+              "material_cells_changed": 0,
+              "status": "COMMIT",
+              "total_changed_fields": 0
+            },
+            "rows_diff_count": 0,
+            "step": 15228
+          }
+        ]
+      },
+      {
+        "fixture_step": 24402,
+        "start_candidate_charged": 30148,
+        "start_candidate_composition_cost": 28,
+        "start_row_diff_count": 1,
+        "steps": [
+          {
+            "frozen": {
+              "accepted": 4,
+              "accepted_child_rel": 3,
+              "accepted_control_write_pairs": 0,
+              "accepted_material_write_pairs": 4,
+              "actual_get_distinct_keys": 26,
+              "actual_get_material_keys": 18,
+              "charged": 30111,
+              "child_material_cells_changed": 0,
+              "filled_cells": 0,
+              "material_cells_changed": 1,
+              "status": "COMMIT",
+              "total_changed_fields": 1
+            },
+            "history_diff_count": 12,
+            "mcl1": {
+              "accepted": 10,
+              "accepted_child_rel": 3,
+              "accepted_control_write_pairs": 6,
+              "accepted_material_write_pairs": 4,
+              "actual_get_distinct_keys": 50,
+              "actual_get_material_keys": 42,
+              "charged": 30145,
+              "child_material_cells_changed": 1,
+              "chosen": {
+                "0:2": 1,
+                "0:4": 1
+              },
+              "filled_cells": 0,
+              "material_cells_changed": 1,
+              "status": "COMMIT",
+              "total_changed_fields": 2
+            },
+            "rows_diff_count": 4,
+            "step": 24403
+          },
+          {
+            "frozen": {
+              "accepted": 5,
+              "accepted_child_rel": 1,
+              "accepted_control_write_pairs": 0,
+              "accepted_material_write_pairs": 3,
+              "actual_get_distinct_keys": 30,
+              "actual_get_material_keys": 22,
+              "charged": 30097,
+              "child_material_cells_changed": 0,
+              "filled_cells": 0,
+              "material_cells_changed": 0,
+              "status": "COMMIT",
+              "total_changed_fields": 1
+            },
+            "history_diff_count": 20,
+            "mcl1": {
+              "accepted": 13,
+              "accepted_child_rel": 3,
+              "accepted_control_write_pairs": 6,
+              "accepted_material_write_pairs": 5,
+              "actual_get_distinct_keys": 63,
+              "actual_get_material_keys": 55,
+              "charged": 30131,
+              "child_material_cells_changed": 1,
+              "chosen": {
+                "0:4": 0
+              },
+              "filled_cells": 0,
+              "material_cells_changed": 2,
+              "status": "COMMIT",
+              "total_changed_fields": 5
+            },
+            "rows_diff_count": 9,
+            "step": 24404
+          },
+          {
+            "frozen": {
+              "accepted": 0,
+              "accepted_child_rel": 0,
+              "accepted_control_write_pairs": 0,
+              "accepted_material_write_pairs": 0,
+              "actual_get_distinct_keys": 0,
+              "actual_get_material_keys": 0,
+              "charged": 29912,
+              "child_material_cells_changed": 0,
+              "filled_cells": 0,
+              "material_cells_changed": 0,
+              "status": "COMMIT",
+              "total_changed_fields": 0
+            },
+            "history_diff_count": 12,
+            "mcl1": {
+              "accepted": 0,
+              "accepted_child_rel": 0,
+              "accepted_control_write_pairs": 0,
+              "accepted_material_write_pairs": 0,
+              "actual_get_distinct_keys": 0,
+              "actual_get_material_keys": 0,
+              "charged": 29912,
+              "child_material_cells_changed": 0,
+              "chosen": {},
+              "filled_cells": 0,
+              "material_cells_changed": 0,
+              "status": "COMMIT",
+              "total_changed_fields": 0
+            },
+            "rows_diff_count": 13,
+            "step": 24405
+          }
+        ]
+      },
+      {
+        "fixture_step": 28309,
+        "start_candidate_charged": 30075,
+        "start_candidate_composition_cost": 31,
+        "start_row_diff_count": 1,
+        "steps": [
+          {
+            "frozen": {
+              "accepted": 11,
+              "accepted_child_rel": 2,
+              "accepted_control_write_pairs": 7,
+              "accepted_material_write_pairs": 2,
+              "actual_get_distinct_keys": 53,
+              "actual_get_material_keys": 45,
+              "charged": 30083,
+              "child_material_cells_changed": 0,
+              "filled_cells": 0,
+              "material_cells_changed": 0,
+              "status": "COMMIT",
+              "total_changed_fields": 3
+            },
+            "history_diff_count": 2,
+            "mcl1": {
+              "accepted": 11,
+              "accepted_child_rel": 2,
+              "accepted_control_write_pairs": 7,
+              "accepted_material_write_pairs": 2,
+              "actual_get_distinct_keys": 53,
+              "actual_get_material_keys": 45,
+              "charged": 30084,
+              "child_material_cells_changed": 1,
+              "chosen": {},
+              "filled_cells": 1,
+              "material_cells_changed": 1,
+              "status": "COMMIT",
+              "total_changed_fields": 4
+            },
+            "rows_diff_count": 2,
+            "step": 28310
+          },
+          {
+            "frozen": {
+              "accepted": 0,
+              "accepted_child_rel": 0,
+              "accepted_control_write_pairs": 0,
+              "accepted_material_write_pairs": 0,
+              "actual_get_distinct_keys": 0,
+              "actual_get_material_keys": 0,
+              "charged": 29912,
+              "child_material_cells_changed": 0,
+              "filled_cells": 0,
+              "material_cells_changed": 0,
+              "status": "COMMIT",
+              "total_changed_fields": 0
+            },
+            "history_diff_count": 2,
+            "mcl1": {
+              "accepted": 0,
+              "accepted_child_rel": 0,
+              "accepted_control_write_pairs": 0,
+              "accepted_material_write_pairs": 0,
+              "actual_get_distinct_keys": 0,
+              "actual_get_material_keys": 0,
+              "charged": 29912,
+              "child_material_cells_changed": 0,
+              "chosen": {},
+              "filled_cells": 0,
+              "material_cells_changed": 0,
+              "status": "COMMIT",
+              "total_changed_fields": 0
+            },
+            "rows_diff_count": 2,
+            "step": 28311
+          },
+          {
+            "frozen": {
+              "accepted": 0,
+              "accepted_child_rel": 0,
+              "accepted_control_write_pairs": 0,
+              "accepted_material_write_pairs": 0,
+              "actual_get_distinct_keys": 0,
+              "actual_get_material_keys": 0,
+              "charged": 29912,
+              "child_material_cells_changed": 0,
+              "filled_cells": 0,
+              "material_cells_changed": 0,
+              "status": "COMMIT",
+              "total_changed_fields": 0
+            },
+            "history_diff_count": 2,
+            "mcl1": {
+              "accepted": 0,
+              "accepted_child_rel": 0,
+              "accepted_control_write_pairs": 0,
+              "accepted_material_write_pairs": 0,
+              "actual_get_distinct_keys": 0,
+              "actual_get_material_keys": 0,
+              "charged": 29912,
+              "child_material_cells_changed": 0,
+              "chosen": {},
+              "filled_cells": 0,
+              "material_cells_changed": 0,
+              "status": "COMMIT",
+              "total_changed_fields": 0
+            },
+            "rows_diff_count": 2,
+            "step": 28312
+          }
+        ]
+      },
+      {
+        "fixture_step": 36089,
+        "start_candidate_charged": 30089,
+        "start_candidate_composition_cost": 14,
+        "start_row_diff_count": 0,
+        "steps": [
+          {
+            "frozen": {
+              "accepted": 6,
+              "accepted_child_rel": 2,
+              "accepted_control_write_pairs": 1,
+              "accepted_material_write_pairs": 4,
+              "actual_get_distinct_keys": 33,
+              "actual_get_material_keys": 25,
+              "charged": 30065,
+              "child_material_cells_changed": 0,
+              "filled_cells": 0,
+              "material_cells_changed": 1,
+              "status": "COMMIT",
+              "total_changed_fields": 3
+            },
+            "history_diff_count": 8,
+            "mcl1": {
+              "accepted": 9,
+              "accepted_child_rel": 2,
+              "accepted_control_write_pairs": 4,
+              "accepted_material_write_pairs": 4,
+              "actual_get_distinct_keys": 46,
+              "actual_get_material_keys": 38,
+              "charged": 30084,
+              "child_material_cells_changed": 0,
+              "chosen": {
+                "0:4": 1
+              },
+              "filled_cells": 0,
+              "material_cells_changed": 1,
+              "status": "COMMIT",
+              "total_changed_fields": 4
+            },
+            "rows_diff_count": 1,
+            "step": 36090
+          },
+          {
+            "frozen": {
+              "accepted": 0,
+              "accepted_child_rel": 0,
+              "accepted_control_write_pairs": 0,
+              "accepted_material_write_pairs": 0,
+              "actual_get_distinct_keys": 0,
+              "actual_get_material_keys": 0,
+              "charged": 29912,
+              "child_material_cells_changed": 0,
+              "filled_cells": 0,
+              "material_cells_changed": 0,
+              "status": "COMMIT",
+              "total_changed_fields": 0
+            },
+            "history_diff_count": 1,
+            "mcl1": {
+              "accepted": 0,
+              "accepted_child_rel": 0,
+              "accepted_control_write_pairs": 0,
+              "accepted_material_write_pairs": 0,
+              "actual_get_distinct_keys": 0,
+              "actual_get_material_keys": 0,
+              "charged": 29912,
+              "child_material_cells_changed": 0,
+              "chosen": {},
+              "filled_cells": 0,
+              "material_cells_changed": 0,
+              "status": "COMMIT",
+              "total_changed_fields": 0
+            },
+            "rows_diff_count": 1,
+            "step": 36091
+          },
+          {
+            "frozen": {
+              "accepted": 0,
+              "accepted_child_rel": 0,
+              "accepted_control_write_pairs": 0,
+              "accepted_material_write_pairs": 0,
+              "actual_get_distinct_keys": 0,
+              "actual_get_material_keys": 0,
+              "charged": 29912,
+              "child_material_cells_changed": 0,
+              "filled_cells": 0,
+              "material_cells_changed": 0,
+              "status": "COMMIT",
+              "total_changed_fields": 0
+            },
+            "history_diff_count": 1,
+            "mcl1": {
+              "accepted": 0,
+              "accepted_child_rel": 0,
+              "accepted_control_write_pairs": 0,
+              "accepted_material_write_pairs": 0,
+              "actual_get_distinct_keys": 0,
+              "actual_get_material_keys": 0,
+              "charged": 29912,
+              "child_material_cells_changed": 0,
+              "chosen": {},
+              "filled_cells": 0,
+              "material_cells_changed": 0,
+              "status": "COMMIT",
+              "total_changed_fields": 0
+            },
+            "rows_diff_count": 1,
+            "step": 36092
+          }
+        ]
+      },
+      {
+        "fixture_step": 36592,
+        "start_candidate_charged": 30052,
+        "start_candidate_composition_cost": 12,
+        "start_row_diff_count": 1,
+        "steps": [
+          {
+            "frozen": {
+              "accepted": 3,
+              "accepted_child_rel": 1,
+              "accepted_control_write_pairs": 1,
+              "accepted_material_write_pairs": 2,
+              "actual_get_distinct_keys": 22,
+              "actual_get_material_keys": 14,
+              "charged": 29992,
+              "child_material_cells_changed": 1,
+              "filled_cells": 0,
+              "material_cells_changed": 2,
+              "status": "COMMIT",
+              "total_changed_fields": 3
+            },
+            "history_diff_count": 7,
+            "mcl1": {
+              "accepted": 3,
+              "accepted_child_rel": 1,
+              "accepted_control_write_pairs": 1,
+              "accepted_material_write_pairs": 2,
+              "actual_get_distinct_keys": 22,
+              "actual_get_material_keys": 14,
+              "charged": 29992,
+              "child_material_cells_changed": 1,
+              "chosen": {},
+              "filled_cells": 1,
+              "material_cells_changed": 2,
+              "status": "COMMIT",
+              "total_changed_fields": 3
+            },
+            "rows_diff_count": 6,
+            "step": 36593
+          },
+          {
+            "frozen": {
+              "accepted": 7,
+              "accepted_child_rel": 1,
+              "accepted_control_write_pairs": 4,
+              "accepted_material_write_pairs": 2,
+              "actual_get_distinct_keys": 37,
+              "actual_get_material_keys": 29,
+              "charged": 30022,
+              "child_material_cells_changed": 1,
+              "filled_cells": 0,
+              "material_cells_changed": 2,
+              "status": "COMMIT",
+              "total_changed_fields": 4
+            },
+            "history_diff_count": 19,
+            "mcl1": {
+              "accepted": 10,
+              "accepted_child_rel": 2,
+              "accepted_control_write_pairs": 3,
+              "accepted_material_write_pairs": 4,
+              "actual_get_distinct_keys": 50,
+              "actual_get_material_keys": 42,
+              "charged": 30064,
+              "child_material_cells_changed": 1,
+              "chosen": {
+                "0:2": 3
+              },
+              "filled_cells": 0,
+              "material_cells_changed": 2,
+              "status": "COMMIT",
+              "total_changed_fields": 5
+            },
+            "rows_diff_count": 16,
+            "step": 36594
+          },
+          {
+            "frozen": {
+              "accepted": 0,
+              "accepted_child_rel": 0,
+              "accepted_control_write_pairs": 0,
+              "accepted_material_write_pairs": 0,
+              "actual_get_distinct_keys": 0,
+              "actual_get_material_keys": 0,
+              "charged": 29912,
+              "child_material_cells_changed": 0,
+              "filled_cells": 0,
+              "material_cells_changed": 0,
+              "status": "COMMIT",
+              "total_changed_fields": 0
+            },
+            "history_diff_count": 27,
+            "mcl1": {
+              "accepted": 0,
+              "accepted_child_rel": 0,
+              "accepted_control_write_pairs": 0,
+              "accepted_material_write_pairs": 0,
+              "actual_get_distinct_keys": 0,
+              "actual_get_material_keys": 0,
+              "charged": 29912,
+              "child_material_cells_changed": 0,
+              "chosen": {},
+              "filled_cells": 0,
+              "material_cells_changed": 0,
+              "status": "COMMIT",
+              "total_changed_fields": 0
+            },
+            "rows_diff_count": 26,
+            "step": 36595
+          }
+        ]
+      },
+      {
+        "fixture_step": 37016,
+        "start_candidate_charged": 30076,
+        "start_candidate_composition_cost": 18,
+        "start_row_diff_count": 1,
+        "steps": [
+          {
+            "frozen": {
+              "accepted": 6,
+              "accepted_child_rel": 4,
+              "accepted_control_write_pairs": 1,
+              "accepted_material_write_pairs": 4,
+              "actual_get_distinct_keys": 33,
+              "actual_get_material_keys": 25,
+              "charged": 30073,
+              "child_material_cells_changed": 0,
+              "filled_cells": 0,
+              "material_cells_changed": 0,
+              "status": "COMMIT",
+              "total_changed_fields": 2
+            },
+            "history_diff_count": 5,
+            "mcl1": {
+              "accepted": 9,
+              "accepted_child_rel": 4,
+              "accepted_control_write_pairs": 4,
+              "accepted_material_write_pairs": 4,
+              "actual_get_distinct_keys": 46,
+              "actual_get_material_keys": 38,
+              "charged": 30092,
+              "child_material_cells_changed": 1,
+              "chosen": {
+                "0:4": 1
+              },
+              "filled_cells": 0,
+              "material_cells_changed": 1,
+              "status": "COMMIT",
+              "total_changed_fields": 4
+            },
+            "rows_diff_count": 2,
+            "step": 37017
+          },
+          {
+            "frozen": {
+              "accepted": 0,
+              "accepted_child_rel": 0,
+              "accepted_control_write_pairs": 0,
+              "accepted_material_write_pairs": 0,
+              "actual_get_distinct_keys": 0,
+              "actual_get_material_keys": 0,
+              "charged": 29912,
+              "child_material_cells_changed": 0,
+              "filled_cells": 0,
+              "material_cells_changed": 0,
+              "status": "COMMIT",
+              "total_changed_fields": 0
+            },
+            "history_diff_count": 1,
+            "mcl1": {
+              "accepted": 0,
+              "accepted_child_rel": 0,
+              "accepted_control_write_pairs": 0,
+              "accepted_material_write_pairs": 0,
+              "actual_get_distinct_keys": 0,
+              "actual_get_material_keys": 0,
+              "charged": 29912,
+              "child_material_cells_changed": 0,
+              "chosen": {},
+              "filled_cells": 0,
+              "material_cells_changed": 0,
+              "status": "COMMIT",
+              "total_changed_fields": 0
+            },
+            "rows_diff_count": 2,
+            "step": 37018
+          },
+          {
+            "frozen": {
+              "accepted": 0,
+              "accepted_child_rel": 0,
+              "accepted_control_write_pairs": 0,
+              "accepted_material_write_pairs": 0,
+              "actual_get_distinct_keys": 0,
+              "actual_get_material_keys": 0,
+              "charged": 29912,
+              "child_material_cells_changed": 0,
+              "filled_cells": 0,
+              "material_cells_changed": 0,
+              "status": "COMMIT",
+              "total_changed_fields": 0
+            },
+            "history_diff_count": 1,
+            "mcl1": {
+              "accepted": 0,
+              "accepted_child_rel": 0,
+              "accepted_control_write_pairs": 0,
+              "accepted_material_write_pairs": 0,
+              "actual_get_distinct_keys": 0,
+              "actual_get_material_keys": 0,
+              "charged": 29912,
+              "child_material_cells_changed": 0,
+              "chosen": {},
+              "filled_cells": 0,
+              "material_cells_changed": 0,
+              "status": "COMMIT",
+              "total_changed_fields": 0
+            },
+            "rows_diff_count": 2,
+            "step": 37019
+          }
+        ]
+      }
+    ],
+    "per_fixture_summary": [
+      {
+        "delta": {
+          "accepted": 6,
+          "accepted_child_rel": 0,
+          "accepted_control_write_pairs": 6,
+          "accepted_material_write_pairs": 0,
+          "actual_get_distinct_keys": 24,
+          "actual_get_material_keys": 24,
+          "child_material_cells_changed": 1,
+          "filled_cells": 1,
+          "material_cells_changed": 1,
+          "total_changed_fields": 3
+        },
+        "fixture_step": 692,
+        "frozen": {
+          "accepted": 5,
+          "accepted_child_rel": 2,
+          "accepted_control_write_pairs": 0,
+          "accepted_material_write_pairs": 3,
+          "actual_get_distinct_keys": 30,
+          "actual_get_material_keys": 22,
+          "child_material_cells_changed": 0,
+          "filled_cells": 0,
+          "material_cells_changed": 1,
+          "total_changed_fields": 2
+        },
+        "mcl1": {
+          "accepted": 11,
+          "accepted_child_rel": 2,
+          "accepted_control_write_pairs": 6,
+          "accepted_material_write_pairs": 3,
+          "actual_get_distinct_keys": 54,
+          "actual_get_material_keys": 46,
+          "child_material_cells_changed": 1,
+          "filled_cells": 1,
+          "material_cells_changed": 2,
+          "total_changed_fields": 5
+        }
+      },
+      {
+        "delta": {
+          "accepted": 3,
+          "accepted_child_rel": 0,
+          "accepted_control_write_pairs": 3,
+          "accepted_material_write_pairs": 0,
+          "actual_get_distinct_keys": 12,
+          "actual_get_material_keys": 12,
+          "child_material_cells_changed": 0,
+          "filled_cells": 0,
+          "material_cells_changed": 0,
+          "total_changed_fields": 0
+        },
+        "fixture_step": 905,
+        "frozen": {
+          "accepted": 5,
+          "accepted_child_rel": 1,
+          "accepted_control_write_pairs": 1,
+          "accepted_material_write_pairs": 3,
+          "actual_get_distinct_keys": 35,
+          "actual_get_material_keys": 27,
+          "child_material_cells_changed": 1,
+          "filled_cells": 1,
+          "material_cells_changed": 2,
+          "total_changed_fields": 4
+        },
+        "mcl1": {
+          "accepted": 8,
+          "accepted_child_rel": 1,
+          "accepted_control_write_pairs": 4,
+          "accepted_material_write_pairs": 3,
+          "actual_get_distinct_keys": 47,
+          "actual_get_material_keys": 39,
+          "child_material_cells_changed": 1,
+          "filled_cells": 1,
+          "material_cells_changed": 2,
+          "total_changed_fields": 4
+        }
+      },
+      {
+        "delta": {
+          "accepted": 3,
+          "accepted_child_rel": 0,
+          "accepted_control_write_pairs": 3,
+          "accepted_material_write_pairs": 0,
+          "actual_get_distinct_keys": 12,
+          "actual_get_material_keys": 12,
+          "child_material_cells_changed": 0,
+          "filled_cells": 0,
+          "material_cells_changed": 0,
+          "total_changed_fields": 1
+        },
+        "fixture_step": 1089,
+        "frozen": {
+          "accepted": 4,
+          "accepted_child_rel": 1,
+          "accepted_control_write_pairs": 1,
+          "accepted_material_write_pairs": 1,
+          "actual_get_distinct_keys": 25,
+          "actual_get_material_keys": 17,
+          "child_material_cells_changed": 0,
+          "filled_cells": 0,
+          "material_cells_changed": 0,
+          "total_changed_fields": 2
+        },
+        "mcl1": {
+          "accepted": 7,
+          "accepted_child_rel": 1,
+          "accepted_control_write_pairs": 4,
+          "accepted_material_write_pairs": 1,
+          "actual_get_distinct_keys": 37,
+          "actual_get_material_keys": 29,
+          "child_material_cells_changed": 0,
+          "filled_cells": 0,
+          "material_cells_changed": 0,
+          "total_changed_fields": 3
+        }
+      },
+      {
+        "delta": {
+          "accepted": 9,
+          "accepted_child_rel": 0,
+          "accepted_control_write_pairs": 8,
+          "accepted_material_write_pairs": 1,
+          "actual_get_distinct_keys": 36,
+          "actual_get_material_keys": 36,
+          "child_material_cells_changed": 1,
+          "filled_cells": 0,
+          "material_cells_changed": 2,
+          "total_changed_fields": 4
+        },
+        "fixture_step": 1294,
+        "frozen": {
+          "accepted": 4,
+          "accepted_child_rel": 1,
+          "accepted_control_write_pairs": 0,
+          "accepted_material_write_pairs": 1,
+          "actual_get_distinct_keys": 25,
+          "actual_get_material_keys": 17,
+          "child_material_cells_changed": 0,
+          "filled_cells": 0,
+          "material_cells_changed": 0,
+          "total_changed_fields": 1
+        },
+        "mcl1": {
+          "accepted": 13,
+          "accepted_child_rel": 1,
+          "accepted_control_write_pairs": 8,
+          "accepted_material_write_pairs": 2,
+          "actual_get_distinct_keys": 61,
+          "actual_get_material_keys": 53,
+          "child_material_cells_changed": 1,
+          "filled_cells": 0,
+          "material_cells_changed": 2,
+          "total_changed_fields": 5
+        }
+      },
+      {
+        "delta": {
+          "accepted": 5,
+          "accepted_child_rel": 0,
+          "accepted_control_write_pairs": 4,
+          "accepted_material_write_pairs": 1,
+          "actual_get_distinct_keys": 21,
+          "actual_get_material_keys": 21,
+          "child_material_cells_changed": 0,
+          "filled_cells": 0,
+          "material_cells_changed": 1,
+          "total_changed_fields": 2
+        },
+        "fixture_step": 2548,
+        "frozen": {
+          "accepted": 4,
+          "accepted_child_rel": 0,
+          "accepted_control_write_pairs": 0,
+          "accepted_material_write_pairs": 2,
+          "actual_get_distinct_keys": 23,
+          "actual_get_material_keys": 17,
+          "child_material_cells_changed": 0,
+          "filled_cells": 0,
+          "material_cells_changed": 0,
+          "total_changed_fields": 1
+        },
+        "mcl1": {
+          "accepted": 9,
+          "accepted_child_rel": 0,
+          "accepted_control_write_pairs": 4,
+          "accepted_material_write_pairs": 3,
+          "actual_get_distinct_keys": 44,
+          "actual_get_material_keys": 38,
+          "child_material_cells_changed": 0,
+          "filled_cells": 0,
+          "material_cells_changed": 1,
+          "total_changed_fields": 3
+        }
+      },
+      {
+        "delta": {
+          "accepted": 13,
+          "accepted_child_rel": 1,
+          "accepted_control_write_pairs": 10,
+          "accepted_material_write_pairs": 3,
+          "actual_get_distinct_keys": 61,
+          "actual_get_material_keys": 53,
+          "child_material_cells_changed": 2,
+          "filled_cells": 2,
+          "material_cells_changed": 3,
+          "total_changed_fields": 5
+        },
+        "fixture_step": 5448,
+        "frozen": {
+          "accepted": 14,
+          "accepted_child_rel": 4,
+          "accepted_control_write_pairs": 3,
+          "accepted_material_write_pairs": 10,
+          "actual_get_distinct_keys": 78,
+          "actual_get_material_keys": 62,
+          "child_material_cells_changed": 1,
+          "filled_cells": 0,
+          "material_cells_changed": 3,
+          "total_changed_fields": 6
+        },
+        "mcl1": {
+          "accepted": 27,
+          "accepted_child_rel": 5,
+          "accepted_control_write_pairs": 13,
+          "accepted_material_write_pairs": 13,
+          "actual_get_distinct_keys": 139,
+          "actual_get_material_keys": 115,
+          "child_material_cells_changed": 3,
+          "filled_cells": 2,
+          "material_cells_changed": 6,
+          "total_changed_fields": 11
+        }
+      },
+      {
+        "delta": {
+          "accepted": 15,
+          "accepted_child_rel": 0,
+          "accepted_control_write_pairs": 10,
+          "accepted_material_write_pairs": 5,
+          "actual_get_distinct_keys": 64,
+          "actual_get_material_keys": 64,
+          "child_material_cells_changed": 1,
+          "filled_cells": 1,
+          "material_cells_changed": 3,
+          "total_changed_fields": 6
+        },
+        "fixture_step": 6392,
+        "frozen": {
+          "accepted": 8,
+          "accepted_child_rel": 1,
+          "accepted_control_write_pairs": 0,
+          "accepted_material_write_pairs": 6,
+          "actual_get_distinct_keys": 49,
+          "actual_get_material_keys": 35,
+          "child_material_cells_changed": 0,
+          "filled_cells": 0,
+          "material_cells_changed": 0,
+          "total_changed_fields": 1
+        },
+        "mcl1": {
+          "accepted": 23,
+          "accepted_child_rel": 1,
+          "accepted_control_write_pairs": 10,
+          "accepted_material_write_pairs": 11,
+          "actual_get_distinct_keys": 113,
+          "actual_get_material_keys": 99,
+          "child_material_cells_changed": 1,
+          "filled_cells": 1,
+          "material_cells_changed": 3,
+          "total_changed_fields": 7
+        }
+      },
+      {
+        "delta": {
+          "accepted": 5,
+          "accepted_child_rel": 0,
+          "accepted_control_write_pairs": 5,
+          "accepted_material_write_pairs": 0,
+          "actual_get_distinct_keys": 24,
+          "actual_get_material_keys": 24,
+          "child_material_cells_changed": 1,
+          "filled_cells": 0,
+          "material_cells_changed": 1,
+          "total_changed_fields": 3
+        },
+        "fixture_step": 6599,
+        "frozen": {
+          "accepted": 7,
+          "accepted_child_rel": 1,
+          "accepted_control_write_pairs": 4,
+          "accepted_material_write_pairs": 1,
+          "actual_get_distinct_keys": 37,
+          "actual_get_material_keys": 29,
+          "child_material_cells_changed": 0,
+          "filled_cells": 0,
+          "material_cells_changed": 0,
+          "total_changed_fields": 1
+        },
+        "mcl1": {
+          "accepted": 12,
+          "accepted_child_rel": 1,
+          "accepted_control_write_pairs": 9,
+          "accepted_material_write_pairs": 1,
+          "actual_get_distinct_keys": 61,
+          "actual_get_material_keys": 53,
+          "child_material_cells_changed": 1,
+          "filled_cells": 0,
+          "material_cells_changed": 1,
+          "total_changed_fields": 4
+        }
+      },
+      {
+        "delta": {
+          "accepted": 6,
+          "accepted_child_rel": 0,
+          "accepted_control_write_pairs": 6,
+          "accepted_material_write_pairs": 0,
+          "actual_get_distinct_keys": 27,
+          "actual_get_material_keys": 26,
+          "child_material_cells_changed": 0,
+          "filled_cells": 0,
+          "material_cells_changed": 0,
+          "total_changed_fields": 2
+        },
+        "fixture_step": 11499,
+        "frozen": {
+          "accepted": 1,
+          "accepted_child_rel": 0,
+          "accepted_control_write_pairs": 0,
+          "accepted_material_write_pairs": 0,
+          "actual_get_distinct_keys": 8,
+          "actual_get_material_keys": 4,
+          "child_material_cells_changed": 0,
+          "filled_cells": 0,
+          "material_cells_changed": 0,
+          "total_changed_fields": 1
+        },
+        "mcl1": {
+          "accepted": 7,
+          "accepted_child_rel": 0,
+          "accepted_control_write_pairs": 6,
+          "accepted_material_write_pairs": 0,
+          "actual_get_distinct_keys": 35,
+          "actual_get_material_keys": 30,
+          "child_material_cells_changed": 0,
+          "filled_cells": 0,
+          "material_cells_changed": 0,
+          "total_changed_fields": 3
+        }
+      },
+      {
+        "delta": {
+          "accepted": 1,
+          "accepted_child_rel": 0,
+          "accepted_control_write_pairs": 1,
+          "accepted_material_write_pairs": 0,
+          "actual_get_distinct_keys": 3,
+          "actual_get_material_keys": 3,
+          "child_material_cells_changed": 0,
+          "filled_cells": 0,
+          "material_cells_changed": 0,
+          "total_changed_fields": 1
+        },
+        "fixture_step": 15225,
+        "frozen": {
+          "accepted": 7,
+          "accepted_child_rel": 0,
+          "accepted_control_write_pairs": 5,
+          "accepted_material_write_pairs": 1,
+          "actual_get_distinct_keys": 36,
+          "actual_get_material_keys": 30,
+          "child_material_cells_changed": 0,
+          "filled_cells": 0,
+          "material_cells_changed": 0,
+          "total_changed_fields": 1
+        },
+        "mcl1": {
+          "accepted": 8,
+          "accepted_child_rel": 0,
+          "accepted_control_write_pairs": 6,
+          "accepted_material_write_pairs": 1,
+          "actual_get_distinct_keys": 39,
+          "actual_get_material_keys": 33,
+          "child_material_cells_changed": 0,
+          "filled_cells": 0,
+          "material_cells_changed": 0,
+          "total_changed_fields": 2
+        }
+      },
+      {
+        "delta": {
+          "accepted": 14,
+          "accepted_child_rel": 2,
+          "accepted_control_write_pairs": 12,
+          "accepted_material_write_pairs": 2,
+          "actual_get_distinct_keys": 57,
+          "actual_get_material_keys": 57,
+          "child_material_cells_changed": 2,
+          "filled_cells": 0,
+          "material_cells_changed": 2,
+          "total_changed_fields": 5
+        },
+        "fixture_step": 24402,
+        "frozen": {
+          "accepted": 9,
+          "accepted_child_rel": 4,
+          "accepted_control_write_pairs": 0,
+          "accepted_material_write_pairs": 7,
+          "actual_get_distinct_keys": 56,
+          "actual_get_material_keys": 40,
+          "child_material_cells_changed": 0,
+          "filled_cells": 0,
+          "material_cells_changed": 1,
+          "total_changed_fields": 2
+        },
+        "mcl1": {
+          "accepted": 23,
+          "accepted_child_rel": 6,
+          "accepted_control_write_pairs": 12,
+          "accepted_material_write_pairs": 9,
+          "actual_get_distinct_keys": 113,
+          "actual_get_material_keys": 97,
+          "child_material_cells_changed": 2,
+          "filled_cells": 0,
+          "material_cells_changed": 3,
+          "total_changed_fields": 7
+        }
+      },
+      {
+        "delta": {
+          "accepted": 0,
+          "accepted_child_rel": 0,
+          "accepted_control_write_pairs": 0,
+          "accepted_material_write_pairs": 0,
+          "actual_get_distinct_keys": 0,
+          "actual_get_material_keys": 0,
+          "child_material_cells_changed": 1,
+          "filled_cells": 1,
+          "material_cells_changed": 1,
+          "total_changed_fields": 1
+        },
+        "fixture_step": 28309,
+        "frozen": {
+          "accepted": 11,
+          "accepted_child_rel": 2,
+          "accepted_control_write_pairs": 7,
+          "accepted_material_write_pairs": 2,
+          "actual_get_distinct_keys": 53,
+          "actual_get_material_keys": 45,
+          "child_material_cells_changed": 0,
+          "filled_cells": 0,
+          "material_cells_changed": 0,
+          "total_changed_fields": 3
+        },
+        "mcl1": {
+          "accepted": 11,
+          "accepted_child_rel": 2,
+          "accepted_control_write_pairs": 7,
+          "accepted_material_write_pairs": 2,
+          "actual_get_distinct_keys": 53,
+          "actual_get_material_keys": 45,
+          "child_material_cells_changed": 1,
+          "filled_cells": 1,
+          "material_cells_changed": 1,
+          "total_changed_fields": 4
+        }
+      },
+      {
+        "delta": {
+          "accepted": 3,
+          "accepted_child_rel": 0,
+          "accepted_control_write_pairs": 3,
+          "accepted_material_write_pairs": 0,
+          "actual_get_distinct_keys": 13,
+          "actual_get_material_keys": 13,
+          "child_material_cells_changed": 0,
+          "filled_cells": 0,
+          "material_cells_changed": 0,
+          "total_changed_fields": 1
+        },
+        "fixture_step": 36089,
+        "frozen": {
+          "accepted": 6,
+          "accepted_child_rel": 2,
+          "accepted_control_write_pairs": 1,
+          "accepted_material_write_pairs": 4,
+          "actual_get_distinct_keys": 33,
+          "actual_get_material_keys": 25,
+          "child_material_cells_changed": 0,
+          "filled_cells": 0,
+          "material_cells_changed": 1,
+          "total_changed_fields": 3
+        },
+        "mcl1": {
+          "accepted": 9,
+          "accepted_child_rel": 2,
+          "accepted_control_write_pairs": 4,
+          "accepted_material_write_pairs": 4,
+          "actual_get_distinct_keys": 46,
+          "actual_get_material_keys": 38,
+          "child_material_cells_changed": 0,
+          "filled_cells": 0,
+          "material_cells_changed": 1,
+          "total_changed_fields": 4
+        }
+      },
+      {
+        "delta": {
+          "accepted": 3,
+          "accepted_child_rel": 1,
+          "accepted_control_write_pairs": -1,
+          "accepted_material_write_pairs": 2,
+          "actual_get_distinct_keys": 13,
+          "actual_get_material_keys": 13,
+          "child_material_cells_changed": 0,
+          "filled_cells": 1,
+          "material_cells_changed": 0,
+          "total_changed_fields": 1
+        },
+        "fixture_step": 36592,
+        "frozen": {
+          "accepted": 10,
+          "accepted_child_rel": 2,
+          "accepted_control_write_pairs": 5,
+          "accepted_material_write_pairs": 4,
+          "actual_get_distinct_keys": 59,
+          "actual_get_material_keys": 43,
+          "child_material_cells_changed": 2,
+          "filled_cells": 0,
+          "material_cells_changed": 4,
+          "total_changed_fields": 7
+        },
+        "mcl1": {
+          "accepted": 13,
+          "accepted_child_rel": 3,
+          "accepted_control_write_pairs": 4,
+          "accepted_material_write_pairs": 6,
+          "actual_get_distinct_keys": 72,
+          "actual_get_material_keys": 56,
+          "child_material_cells_changed": 2,
+          "filled_cells": 1,
+          "material_cells_changed": 4,
+          "total_changed_fields": 8
+        }
+      },
+      {
+        "delta": {
+          "accepted": 3,
+          "accepted_child_rel": 0,
+          "accepted_control_write_pairs": 3,
+          "accepted_material_write_pairs": 0,
+          "actual_get_distinct_keys": 13,
+          "actual_get_material_keys": 13,
+          "child_material_cells_changed": 1,
+          "filled_cells": 0,
+          "material_cells_changed": 1,
+          "total_changed_fields": 2
+        },
+        "fixture_step": 37016,
+        "frozen": {
+          "accepted": 6,
+          "accepted_child_rel": 4,
+          "accepted_control_write_pairs": 1,
+          "accepted_material_write_pairs": 4,
+          "actual_get_distinct_keys": 33,
+          "actual_get_material_keys": 25,
+          "child_material_cells_changed": 0,
+          "filled_cells": 0,
+          "material_cells_changed": 0,
+          "total_changed_fields": 2
+        },
+        "mcl1": {
+          "accepted": 9,
+          "accepted_child_rel": 4,
+          "accepted_control_write_pairs": 4,
+          "accepted_material_write_pairs": 4,
+          "actual_get_distinct_keys": 46,
+          "actual_get_material_keys": 38,
+          "child_material_cells_changed": 1,
+          "filled_cells": 0,
+          "material_cells_changed": 1,
+          "total_changed_fields": 4
+        }
+      }
+    ],
+    "primary_chronological_witness": 692,
+    "selection_rule": "all conflict events among the 270 frozen snapshots whose archived frozen t+1 has accepted>0 (criterion uses frozen archive only, not candidate outcomes)",
+    "successor_steps_per_fixture": 3
+  },
+  "workload_refinement": {
+    "combinations_total": 570,
+    "conflict_events": 191,
+    "naive_reference": {
+      "accepted_relation_visits_total": 5330,
+      "conflict_events": 191,
+      "effective_read_key_visits_total": 55288,
+      "formula_per_event": "C*|base| + sum_k (C/|V_k|)*sum_v |W_k(v)| relation visits; C*sum_{base}|eff| + sum_k (C/|V_k|)*sum_v sum_{r in W_k(v)}|eff(r)| key visits",
+      "matches_d_5330_55288": true,
+      "simple_upper_bound_per_event": "C*|eligible| relation visits; C*sum_{eligible}|eff(r)| key visits"
+    },
+    "optimized_bitmask_arbitration": {
+      "accepted_relation_visits_total": 2397,
+      "combo_lex_compares_total": 822,
+      "combo_mask_ops_total": 822,
+      "combo_popcounts_total": 570,
+      "combo_tuple_evals_total": 570,
+      "cost_note": "optimized arbitration preserves abstract control_cost and candidate law; operation counts are explicit work-model evidence, not a D04 credit conversion or wall-clock proof",
+      "effective_read_key_visits_total": 23801,
+      "formula_per_event": "preprocess once over eligible: |eligible| relation visits and sum_eligible|eff| key visits; per combo: K bitwise-OR mask ops, 1 popcount, 1 tuple eval, K lex compares",
+      "matches_candidate_implementation": 191,
+      "matches_naive_choices": 191,
+      "observed_maxima": {
+        "combinations": 9,
+        "eligible_relations": 19,
+        "fields": 2,
+        "naive_effective_key_visits": 887,
+        "naive_relation_visits": 84,
+        "preprocess_effective_key_visits": 278
+      },
+      "worst_case_bound_per_event": "preprocess <= |eligible| relation visits + sum_eligible|eff| key visits; combo work <= C*K mask ops + C popcounts + C tuple evals + C*K lex compares; C=product_k |V_k|, K=#conflict fields"
+    }
+  }
+}

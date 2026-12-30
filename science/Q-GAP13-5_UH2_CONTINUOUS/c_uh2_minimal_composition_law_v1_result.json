@@ -1,0 +1,548 @@
+{
+  "ablations": {
+    "history_first_nonminimal_removal_events": 28,
+    "history_first_support_tie": {
+      "accepted_added": 586,
+      "accepted_removed": 0,
+      "additional_cleared": 1203,
+      "child_material_changed": 0,
+      "clear_changed": 190,
+      "composition_cost_sum": 3631,
+      "control_arbitration_cost_sum": 3631,
+      "events": 191,
+      "history_changed": 18,
+      "lost_cleared": 0,
+      "max_remaining_credit": 23214,
+      "max_requested_cost": 30909,
+      "p0_changed": 113,
+      "r0_changed": 81,
+      "removed_one_per_event": 433,
+      "requested_cost_sum": 5749788,
+      "row_and_history_same": 25,
+      "row_changed": 163,
+      "row_same_history_changed": 3,
+      "rows_changed_from_pre": 191
+    },
+    "support_only_low_value": {
+      "accepted_added": 636,
+      "accepted_removed": 0,
+      "additional_cleared": 1043,
+      "child_material_changed": 0,
+      "clear_changed": 179,
+      "composition_cost_sum": 3631,
+      "control_arbitration_cost_sum": 3631,
+      "events": 191,
+      "history_changed": 18,
+      "lost_cleared": 0,
+      "max_remaining_credit": 23214,
+      "max_requested_cost": 30909,
+      "p0_changed": 108,
+      "r0_changed": 76,
+      "removed_one_per_event": 383,
+      "requested_cost_sum": 5749788,
+      "row_and_history_same": 28,
+      "row_changed": 158,
+      "row_same_history_changed": 5,
+      "rows_changed_from_pre": 191
+    }
+  },
+  "candidate_law": {
+    "candidate_id": "UH2-MCL1",
+    "control_composition_rule": "for conflict keys K, choose a value tuple c in product(V_k), accept all writers in W_k(c_k), reject W_k(v!=c_k); maximize support(c)=sum_k |W_k(c_k)|, then maximize history(c)=|Delta intersect union_{r in accepted(c)} effective_reads(r)|, then choose lexicographically smallest c in sorted key order; no future holes/targets/outcomes are read",
+    "control_composition_scope": "only eligible non-material P0/R0 conflicts whose writers write exactly that single key; all other non-material/non-ternary/invalid-table conflicts keep frozen whole-writer rejection",
+    "cost_boundary": "control arbitration cost is an explicit abstract candidate work envelope, not a D04 performance proof or empirical timing",
+    "cost_rule": "requested = base_cost + history_fixed_cost + compare_cost(all offered) + latent_retention_cost + material_composition_cost + control_arbitration_cost; control_arbitration_cost = sum_{k in K}(4+2*|V_k|+sum_v|W_k(v)|) + |product_k V_k|; compare is paid before arbitration; no 5950 saving is claimed",
+    "history_rule": "inherited frozen _effective_reads and _latent_history; accepted candidate relations determine cleared Delta and retained latent history",
+    "law_name": "minimal-removal-history-aware-control-composition-v1",
+    "material_composition": "unchanged frozen legal ternary 4-cell table composition; table lookups and fraction cost retained",
+    "minimal_removal_property": "for disjoint single-key conflict writers, deleted count = sum_k(|W_k|-|W_k(c_k)|); primary criterion attains the per-event minimum sum_k(|W_k|-max_v|W_k(v)|)",
+    "native_run_authorized": false,
+    "new_addresses": [],
+    "new_fields": [],
+    "new_opcodes": [],
+    "role": "B/C candidate; not admitted, not a natural run, pending independent D audit and A adjudication"
+  },
+  "candidate_primary": {
+    "conflict_events": {
+      "accepted_added": 636,
+      "accepted_removed": 0,
+      "additional_cleared": 1133,
+      "child_material_changed": 0,
+      "clear_changed": 185,
+      "composition_cost_sum": 3631,
+      "control_arbitration_cost_sum": 3631,
+      "events": 191,
+      "history_changed": 18,
+      "lost_cleared": 0,
+      "max_remaining_credit": 23214,
+      "max_requested_cost": 30909,
+      "p0_changed": 114,
+      "r0_changed": 79,
+      "removed_one_per_event": 383,
+      "requested_cost_sum": 5749788,
+      "row_and_history_same": 24,
+      "row_changed": 163,
+      "row_same_history_changed": 4,
+      "rows_changed_from_pre": 191
+    },
+    "examples_history_changed": [
+      {
+        "chosen": {
+          "0:2": 22
+        },
+        "history_diff": [
+          [
+            0,
+            13,
+            0,
+            1
+          ],
+          [
+            0,
+            21,
+            2,
+            1
+          ],
+          [
+            0,
+            22,
+            2,
+            0
+          ],
+          [
+            0,
+            24,
+            2,
+            1
+          ]
+        ],
+        "row_changed": true,
+        "step": 1
+      },
+      {
+        "chosen": {
+          "0:2": 27
+        },
+        "history_diff": [
+          [
+            0,
+            25,
+            0,
+            1
+          ],
+          [
+            0,
+            26,
+            2,
+            0
+          ],
+          [
+            0,
+            28,
+            2,
+            0
+          ]
+        ],
+        "row_changed": true,
+        "step": 692
+      },
+      {
+        "chosen": {
+          "0:4": 0
+        },
+        "history_diff": [
+          [
+            0,
+            25,
+            0,
+            2
+          ]
+        ],
+        "row_changed": false,
+        "step": 906
+      },
+      {
+        "chosen": {
+          "0:2": 0,
+          "0:4": 2
+        },
+        "history_diff": [
+          [
+            0,
+            17,
+            0,
+            2
+          ],
+          [
+            0,
+            19,
+            2,
+            1
+          ],
+          [
+            0,
+            20,
+            0,
+            2
+          ],
+          [
+            0,
+            25,
+            2,
+            1
+          ],
+          [
+            0,
+            26,
+            2,
+            0
+          ],
+          [
+            0,
+            27,
+            2,
+            1
+          ],
+          [
+            0,
+            28,
+            0,
+            2
+          ],
+          [
+            0,
+            45,
+            0,
+            2
+          ],
+          [
+            0,
+            47,
+            1,
+            2
+          ]
+        ],
+        "row_changed": false,
+        "step": 2195
+      },
+      {
+        "chosen": {
+          "0:4": 1
+        },
+        "history_diff": [
+          [
+            0,
+            14,
+            0,
+            1
+          ],
+          [
+            0,
+            41,
+            0,
+            2
+          ],
+          [
+            0,
+            42,
+            1,
+            0
+          ],
+          [
+            0,
+            43,
+            2,
+            0
+          ]
+        ],
+        "row_changed": true,
+        "step": 2667
+      },
+      {
+        "chosen": {
+          "0:2": 2
+        },
+        "history_diff": [
+          [
+            0,
+            29,
+            2,
+            1
+          ],
+          [
+            0,
+            41,
+            0,
+            1
+          ],
+          [
+            0,
+            42,
+            1,
+            0
+          ],
+          [
+            0,
+            43,
+            2,
+            1
+          ]
+        ],
+        "row_changed": true,
+        "step": 5448
+      }
+    ],
+    "examples_row_same_history_changed": [
+      {
+        "chosen": {
+          "0:4": 0
+        },
+        "history_diff": [
+          [
+            0,
+            25,
+            0,
+            2
+          ]
+        ],
+        "step": 906
+      },
+      {
+        "chosen": {
+          "0:2": 0,
+          "0:4": 2
+        },
+        "history_diff": [
+          [
+            0,
+            17,
+            0,
+            2
+          ],
+          [
+            0,
+            19,
+            2,
+            1
+          ],
+          [
+            0,
+            20,
+            0,
+            2
+          ],
+          [
+            0,
+            25,
+            2,
+            1
+          ],
+          [
+            0,
+            26,
+            2,
+            0
+          ],
+          [
+            0,
+            27,
+            2,
+            1
+          ],
+          [
+            0,
+            28,
+            0,
+            2
+          ],
+          [
+            0,
+            45,
+            0,
+            2
+          ],
+          [
+            0,
+            47,
+            1,
+            2
+          ]
+        ],
+        "step": 2195
+      },
+      {
+        "chosen": {
+          "0:4": 2
+        },
+        "history_diff": [
+          [
+            0,
+            50,
+            2,
+            1
+          ],
+          [
+            0,
+            52,
+            2,
+            1
+          ],
+          [
+            0,
+            68,
+            0,
+            2
+          ]
+        ],
+        "step": 24404
+      },
+      {
+        "chosen": {
+          "0:4": 0
+        },
+        "history_diff": [
+          [
+            0,
+            14,
+            2,
+            0
+          ],
+          [
+            0,
+            16,
+            2,
+            1
+          ],
+          [
+            0,
+            33,
+            2,
+            0
+          ],
+          [
+            0,
+            34,
+            0,
+            1
+          ],
+          [
+            0,
+            35,
+            0,
+            1
+          ]
+        ],
+        "step": 37435
+      }
+    ],
+    "nonconflict_events_identity_checked": {
+      "equal_frozen": 79,
+      "events": 79
+    },
+    "primary_choice_differs_from_support_only_events": 38,
+    "rule": "min_removal_history_tie",
+    "sidecar_checks": {
+      "choice_matches": 191,
+      "minimal_outcome_choices": 191,
+      "outcome_details_match": 191,
+      "tied_events": 83
+    }
+  },
+  "combined_material_control_fixture": {
+    "chosen_control_values": {
+      "0:2": 22
+    },
+    "composition_cost": 20,
+    "control_resolved_fields": [
+      [
+        0,
+        2
+      ]
+    ],
+    "material_lookup_count": 1,
+    "note": "fixture uses event-1 fixed pre_rel plus synthetic legal material writers; not native reachability claim",
+    "status": "COMMIT"
+  },
+  "frozen_baseline_reproduction": {
+    "accepted_relations_frozen": 2152,
+    "conflict_events": 191,
+    "eligible_relations": 3171,
+    "events_exact": 270,
+    "events_with_material_table_lookups": 0,
+    "native_calls": [],
+    "offered_relations": 3999
+  },
+  "inputs": {
+    "archive": "/root/uh2_origin200_run_20261228_03/archive",
+    "conflict_recomposition_result": {
+      "path": "/root/chatgpt_asm/science/Q-GAP13-5_UH2_CONTINUOUS/a_uh2_origin200_conflict_recomposition_result.json",
+      "sha256": "d138adb5d834c475d61a766d19e6b6d560fc4ea589fb250a0c40508087dde025"
+    },
+    "d_sidecar_gz": {
+      "path": "/root/chatgpt_asm/science/Q-GAP13-5_UH2_CONTINUOUS/d_uh2_conflict_recomposition_result.json.gz",
+      "sha256": "1c7f01ac90535d9cf89020dd239066e24657509fdc5b5564703ee1dbc20be86a"
+    },
+    "d_sidecar_uncompressed_sha256": "ae42e81b4bb804cacecb0f0558f5191285fb25dad36860a2c059369ac9b4d146",
+    "event_steps": 270,
+    "v2_result": {
+      "path": "/root/chatgpt_asm/science/Q-GAP13-5_UH2_CONTINUOUS/a_uh2_origin200_v20_40001_cell_causality_v2_result.json",
+      "sha256": "ceea29cecdeb0d6882d3762ffcdd9cc938dddf7d090460978ad13fe43915ff67"
+    }
+  },
+  "material_preservation_fixture": {
+    "control_cost": 0,
+    "fixture_charged_cost": 29420,
+    "fixture_credit_remaining": 23828,
+    "frozen_candidate_lookups_equal": true,
+    "frozen_candidate_rows_equal": true,
+    "material_cost": 8,
+    "post_cell_value": 2,
+    "pre_cell_value": 0,
+    "source_step": 1,
+    "status": "COMMIT",
+    "table_index": 1,
+    "table_result": 2,
+    "table_word": [
+      0,
+      2,
+      0,
+      1
+    ],
+    "target_field": [
+      0,
+      9
+    ],
+    "writer_values": [
+      0,
+      2
+    ]
+  },
+  "pending_audit": [
+    "independent D audit of candidate law, fixtures, history consumption and cost closure",
+    "A adjudication after D audit",
+    "downstream multi-step functional/irreplaceability fixture only after explicit next-stage authorization"
+  ],
+  "resource_closure": {
+    "compare_cost_savings_claimed": 0,
+    "frozen_compare_cost_sum": 44340,
+    "frozen_latent_retention_cost_sum": 74520,
+    "frozen_raw_total_sum": 8120068,
+    "grant": 53248,
+    "hypothetical_5950_not_claimed": true,
+    "primary_conflict_control_cost_sum": 3631,
+    "primary_conflict_requested_cost_sum": 5749788,
+    "primary_max_requested_cost": 30909,
+    "primary_min_remaining_credit": 22339
+  },
+  "role": "B/C candidate evidence; pending independent D audit and A adjudication",
+  "schema": "UH2_MCL1_CANDIDATE_VALIDATION_V1",
+  "scope_and_boundaries": [
+    "fixed frozen pre_rel/history_before snapshots only; no new native trajectory or natural run",
+    "candidate changes accepted relation set/control outputs and latent history on fixed events; future production and irreplaceability are not proven",
+    "rule is local and preregistered: reads only pre_rel offered/eligible relations and current delta; no future holes, target cells or outcome-known winner selection",
+    "all 191 archived conflicts are non-material P0/R0 with single-field writers; fallback and material preservation are tested on fixtures, not claimed native reachable",
+    "control arbitration adds explicit abstract cost; frozen compare cost remains paid before arbitration; no performance improvement or 5950 saving claimed",
+    "same-event child material changes remain 0/191; this is not evidence of future production preservation",
+    "Stage 9/10 not passed; no new natural run authorized; old 68,488 budget remains consumed"
+  ]
+}

@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-30 A · 接受 D R8入口审计（ACCEPT_R8_ENTRY_ONLY）；明确HALT→LIVE重置归因与预算拒绝非整拍回滚。** [A裁决](decisions/A_UH2_ORIGIN200_MCL1_R8_ENTRY_AUDIT_ADJUDICATION.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/D_UH2_MCL1_R8_ENTRY_AUDIT.md) · [A重置复核](science/Q-GAP13-5_UH2_CONTINUOUS/a_uh2_mcl1_reset_check_result.json) · [更新R1–R8](science/Q-GAP13-5_UH2_CONTINUOUS/UH2_ORIGIN200_MINIMAL_COMPOSITION_REQUIREMENTS_V1.json)。远端同步a923865b，受审5f1ef063；D独立重放A程序逐字节一致、191/191、636/1133/71通过，R1–R7保持，R8入口接受，无READY_TO_RUN/新自然运行。A独立复核逐事件重置归因：1133新增真实GET清除中仅71（18事件）改变持久H；1062（167事件）全部因HALT(S=3)→LIVE(S=2)触发冻结_latent_history整行重置，故真实GET但非持久H积累，0其他原因。预算拒绝澄清：冻结规则保留INPUT/AGE/GATE pre_rel变化、拒绝关系提交/清除、H按_latent_history(H,X,delta,empty)可重置、tick/cursor+1/tape保留、charged=base+fixed+latent、compare/composition不收费；关系提交原子拒绝≠整拍回滚，候选改语义须标新物理变化。Manifest已增r8_entry_audit并更新R8/next协议：B/C直接进入零原生配对后继功能验证+全成本/工作量精化或算法修订+认证前像来源校验+预算拒绝/完整状态接口；不再重复191/270账本统计；无后继增益或破坏旧功能须证伪/修正/淘汰，经D审计/A再裁决；Stage9/10未过，旧68488预算不重用。
+
+
 **2026-12-30 A · 接受 D UH2-MCL1 固定夹具限定审计；纳入真实GET/历史71、成本/接口缺口与R8后继验证入口。** [A裁决](decisions/A_UH2_ORIGIN200_MCL1_FIXED_FIXTURE_AUDIT_ADJUDICATION.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/D_UH2_MINIMAL_COMPOSITION_LAW_V1_AUDIT.md) · [A GET复核](science/Q-GAP13-5_UH2_CONTINUOUS/a_uh2_mcl1_get_check_result.json) · [更新R1–R8](science/Q-GAP13-5_UH2_CONTINUOUS/UH2_ORIGIN200_MINIMAL_COMPOSITION_REQUIREMENTS_V1.json)。远端同步793c5318，受审53e7442c；D裁决LIMITED_ACCEPTANCE_MCL1_FIXED_FIXTURE_ONLY（270/270、79/79、191/191、83并列、383移除、3631抽象成本；无局部错误；未签发READY_TO_RUN）。A独立重取191选择原始GET：新增接受636、新增清除1133、1133/1133真实GET、仅71改变H、1062清除未改H、0有效读虚假消费。MCL1局部优势有限：比support_only多清90键次但38差异事件中34同H距离/4更大；history_first清1203但28非最小移除(433)。成本：3631抽象、模型5330关系访问/55288键访问，30909≤53248仅算术闭合非D04；compose_candidate缺来源校验/信用拒绝/整机接口。材料夹具合成非offered/actor1非live仅低层兼容非自然可达；规则为外生元法则非内生组织。新增R8要求B/C零原生配对后继固定夹具验证(完整X/H/真实GET/WRITE/成本/后继生产能力、不拼接档案)与成本工作量精化/预算拒绝/接口；未完成前无READY_TO_RUN/新自然运行，Stage9/10未过，旧68488预算不重用。
 
 

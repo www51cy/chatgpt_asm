@@ -1197,6 +1197,8 @@
     "a_conflict_history_check_script": "50e44416f2b45a31678889ecd092adab681398852295ae9d9782ab107a203cce",
     "a_mcl1_get_check_result": "7e6004a1a06e0398aa00e21f083b290b1ba3b17a0f7c6bc43427b406610bcc4b",
     "a_mcl1_get_check_script": "7888572c6374f83db544f2a62231ef160611b2b78b479a9c652c0998dab4d8cd",
+    "a_mcl1_reset_check_result": "aca042a56437d39aea8ac69f4e715c1f02a64f3d23f807fd925e6247ea1ac234",
+    "a_mcl1_reset_check_script": "0c9d254cf2ab53b0c989b81ac16c27d0653d0f817364b5f98b234d8b794bca95",
     "c_mcl1_law_math": "d3e2a2e87a53916ce95592fe88738737c4dc1a3b28d7fd4e817067229bceb918",
     "c_mcl1_report": "b0f74d2b235215e9ae863ce01f1b107e448b2553c0948966a69062c9fbec7231",
     "c_mcl1_result": "8e5249fde4bf0a2c1e4b640a2dcaaeed574ce83e58d60e58ed7cd38574bce5aa",
@@ -1211,6 +1213,9 @@
     "d_mcl1_sidecar_gz": "c8c930cb796df7de0124ca156e2bc5b17e4b089f470b341ca7df2bc9b08e062c",
     "d_mcl1_sidecar_uncompressed": "3e329c3ed4fd4d972bc16fcb64ed1266d4ea8f9a0f466005a7f8eeea6bbc9b09",
     "d_mcl1_verify_script": "ab2cb2f4977100d450268fbba15ae512974c2dcf7f47263be6a8c3a36dd565a6",
+    "d_r8_entry_audit_report": "e79eae088ce22f4c9b0a87ccb9e81112703a85a02e95a749004e37ae04d54faf",
+    "d_r8_entry_result": "9507e472e05a3724f3bd4ad851cb872028837ece4fbe4ffd18ad1b24b0e0b7f6",
+    "d_r8_entry_verify_script": "d47407b7b17a7ef7ea58fde7bce9fcbe271d49497e451554e26bda12adaf815c",
     "d_v2_audit_report": "e9633c96d3e6d49ce6ff7263068109bc9800b0c1b2115e7a6dff731e776aa15b",
     "d_v2_sidecar_gz": "38dbe04b60ec9cdb883e66d21c95cb0048f50cc23edfbd3ca756b09010ad25c1",
     "d_v3_audit_report": "6bbad08e789c737e1828f7b02315f4edffad6458bd511fbdbf61d072df0339bc",
@@ -1285,6 +1290,41 @@
     },
     "scope": "fixed snapshots and low-level fixtures only; not READY_TO_RUN; no natural run authorized",
     "verdict": "LIMITED_ACCEPTANCE_MCL1_FIXED_FIXTURE_ONLY"
+  },
+  "r8_entry_audit": {
+    "budget_rejection_semantics": {
+      "candidate_change_boundary": "if candidate changes this rejection semantics it must be marked as new candidate physical change, not claimed as inherited frozen rule; interface tests must cover raw over-budget, arbitration/composition over-budget and exact budget boundary",
+      "charged_cost": "base_cost + history_fixed_cost + latent_retention_cost (frozen credit reject branch)",
+      "credit_out": "GRANT - charged_cost",
+      "history_update": "_latent_history(H, X, delta, empty) including status/epoch reset guard",
+      "rejected": "relation writes not committed; cleared set empty; compare/composition cost not charged",
+      "retained": "INPUT/AGE/GATE pre_rel changes remain in X; tape retained; tick and cursor increment; lifecycle history reset may still occur",
+      "rule": "budget rejection is atomic rejection of relation writes, NOT whole-tick rollback to pre-tick state"
+    },
+    "confirmed": {
+      "a_program_replay_byte_identical": true,
+      "events_checked": 191,
+      "native_calls": 0,
+      "new_accepted_relations": 636,
+      "new_clears_real_get": 1133,
+      "persistent_H_change_occurrences": 71,
+      "r1_r7_unchanged": true,
+      "r8_natural_run_authorized": false,
+      "r8_ready_to_run": false
+    },
+    "d_audit_commit": "a923865bb9ea1478781b5909c7d3834ce3abdf77",
+    "history_reset_attribution": {
+      "interpretation": "1062 real GET clear occurrences do not change final H because frozen _latent_history resets whole row on HALT->LIVE status boundary; they are neither fake GET nor persistent historical accumulation; 71 occurrences actually change persistent H; 1133 cannot be counted uniformly as persistent H or function.",
+      "material_retention_changed_events": 18,
+      "material_retention_changed_occurrences": 71,
+      "other_reset_causes": 0,
+      "status_pair": "HALT(H[S]=3) -> LIVE(X[S]=2)",
+      "status_reset_events": 167,
+      "status_reset_occurrences": 1062,
+      "verified_by_A_independent_check": true
+    },
+    "reviewed_commit": "5f1ef063354a7fe86c600dce366956e3a3f0a49f",
+    "verdict": "ACCEPT_R8_ENTRY_ONLY"
   },
   "reference_fields": {
     "v3_fixed_set": "co_production_fixed_set",
@@ -2631,6 +2671,37 @@
     },
     {
       "cases": {
+        "budget_rejection_and_rollback": {
+          "frozen_semantics": "relation-commit atomic reject; pre_rel INPUT/AGE/GATE retained; no relation writes/clears; lifecycle history reset still applied; tick/cursor advance; tape retained; credit=GRANT-(base+fixed+latent); compare/composition not charged",
+          "if_changed": "label candidate as new physical candidate change requiring separate authorization; do not claim frozen inheritance",
+          "required_tests": [
+            "raw_total over GRANT",
+            "arbitration/composition request over GRANT",
+            "exact budget boundary",
+            "provenance/illegal eligible rejection before commit"
+          ]
+        },
+        "history_consumption_layers": {
+          "fixed_counts": {
+            "material_retention_changed_H": 71,
+            "other_reset": 0,
+            "real_get_clear_occurrences": 1133,
+            "status_reset_HALT_to_LIVE_no_H_change": 1062
+          },
+          "layers": [
+            "real derived GET",
+            "delta/cleared occurrence",
+            "status/epoch reset cause",
+            "persistent H change",
+            "future reader/functional contribution"
+          ],
+          "rule": "do not equate status-reset GET events with persistent history or dismiss them as fake GET; do not treat 1133 as persistent H or functional accumulation"
+        },
+        "interface_requirements": {
+          "credit_reject_branch": "must implement frozen credit-reject semantics or explicitly declare deviation",
+          "source_validation": "must validate/provide provenance from certified full preimage and eligible derivation rather than trusting caller-supplied eligible list",
+          "whole_machine_state": "must define full state interface (X,H,cleared/retained,resources,cursor/tick/tape) and rollback/reject boundary before any READY_TO_RUN or natural run"
+        },
         "natural_run_authorized": false,
         "pending_successor_tests": [
           "paired frozen/candidate fixed successor production",
@@ -2675,14 +2746,25 @@
       "downstream production regression / functional correspondence (separate fixture; no new native run without authorization) preserving existing legal ternary material conflict composition"
     ],
     "next_stage_mcl1_fixed_fixture": {
-      "allowed": "zero-native paired fixed-fixture successor functional validation and cost/workload/interface refinement only",
+      "allowed": "zero-native paired fixed-fixture successor functional validation, explicit cost/workload refinement or algorithm revision, provenance validation, and frozen budget-rejection/interface implementation tests only",
+      "next_required_tests": [
+        "paired frozen/candidate fixed-fixture successor production with legal actual inputs and explicit falsifiable target/failure conditions",
+        "preserve existing legal ternary material table composition and real history consumption; report X,H,clear/retain,actual GET/WRITE,resource/cost and successor functional correspondence",
+        "full cost/workload model for tuple enumeration, accepted relation visits, effective-read key visits, set allocation/sorting/derivation overhead and worst-case bound, or revise algorithm/formula",
+        "provenance validation from certified preimage and budget rejection tests (raw over-budget, arbitration/composition over-budget, exact boundary) distinguishing atomic relation rejection from whole-tick rollback",
+        "do not repeat 191/270 fixed-snapshot ledger counts; no stitching candidate rewrites onto original archive next preimages"
+      ],
       "prohibited": [
         "READY_TO_RUN without new D audit",
         "new natural run without separate A/D/user authorization",
         "stitching candidate rewrites into original archive as continuous natural history",
         "claiming 1133 clears=1133 H changes/functional accumulation",
         "using synthetic material writers as natural reachability proof",
-        "reusing old 68488 budget"
+        "reusing old 68488 budget",
+        "claiming budget rejection equals whole-tick rollback",
+        "treating 1062 status-reset real GET clears as persistent H/function or as fake GET",
+        "repeating fixed 191/270 ledger statistics in place of successor validation",
+        "using candidate compose_candidate as natural entry without provenance/credit-reject/full-state interface"
       ],
       "required_outputs": [
         "falsifiable paired fixture design",

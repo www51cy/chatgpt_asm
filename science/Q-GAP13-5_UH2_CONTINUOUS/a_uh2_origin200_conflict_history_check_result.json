@@ -1,0 +1,441 @@
+{
+  "events_checked": 270,
+  "history": {
+    "accepted_history_changed": 151,
+    "accepted_rows_and_history_equal": 1792,
+    "accepted_rows_equal_history_changed": 88,
+    "inactive_rows_and_history_equal": 828,
+    "rejected_history_changed": 16,
+    "rejected_rows_and_history_equal": 864,
+    "rejected_rows_equal_history_changed": 3
+  },
+  "minimal": {
+    "child_changed": 0,
+    "choices": 570,
+    "history_changed": 27,
+    "hypothetical_compare_excluded_across_alternatives": 5950,
+    "max_hypothetical_compare_one_per_event": 3706,
+    "min_hypothetical_compare_one_per_event": 3404,
+    "outcomes": 296,
+    "p0_changed": 198,
+    "r0_changed": 118,
+    "removed_across_alternatives": 639,
+    "removed_one_per_event": 383,
+    "row_changed": 259,
+    "rows_and_history_equal": 32,
+    "rows_equal_history_changed": 5,
+    "tied_events": 83
+  },
+  "native_calls": [],
+  "schema": "UH2_ORIGIN200_CONFLICT_HISTORY_CHECK_V1",
+  "single_removal": {
+    "accepted_rows_changed": 272,
+    "accepted_rows_equal": 1880,
+    "inactive": 828,
+    "rejected_relief": 178,
+    "rejected_relief_rows_changed": 152,
+    "rejected_still_blocked": 841
+  },
+  "sources": {
+    "recomposition_result_sha256": "d138adb5d834c475d61a766d19e6b6d560fc4ea589fb250a0c40508087dde025",
+    "v2_result_sha256": "ceea29cecdeb0d6882d3762ffcdd9cc938dddf7d090460978ad13fe43915ff67"
+  },
+  "witnesses": [
+    {
+      "category": "accepted",
+      "history_diff": [
+        [
+          0,
+          11,
+          0,
+          1
+        ],
+        [
+          0,
+          12,
+          1,
+          2
+        ]
+      ],
+      "removed": {
+        "actor": 0,
+        "address": 0,
+        "kind": "WRITE",
+        "word": [
+          0,
+          2,
+          0,
+          1
+        ]
+      },
+      "row_diff": [],
+      "step": 1
+    },
+    {
+      "category": "rejected",
+      "history_diff": [
+        [
+          0,
+          54,
+          1,
+          0
+        ],
+        [
+          0,
+          55,
+          0,
+          2
+        ]
+      ],
+      "removed": {
+        "actor": 0,
+        "address": 12,
+        "kind": "SET0",
+        "word": [
+          1,
+          0,
+          2,
+          1
+        ]
+      },
+      "row_diff": [],
+      "step": 1
+    },
+    {
+      "category": "accepted",
+      "history_diff": [
+        [
+          0,
+          15,
+          0,
+          2
+        ],
+        [
+          0,
+          29,
+          2,
+          0
+        ],
+        [
+          0,
+          30,
+          0,
+          2
+        ],
+        [
+          0,
+          31,
+          2,
+          0
+        ],
+        [
+          0,
+          32,
+          0,
+          1
+        ]
+      ],
+      "removed": {
+        "actor": 0,
+        "address": 20,
+        "kind": "LOAD",
+        "word": [
+          2,
+          0,
+          2,
+          0
+        ]
+      },
+      "row_diff": [],
+      "step": 1
+    },
+    {
+      "category": "accepted",
+      "history_diff": [
+        [
+          0,
+          33,
+          0,
+          1
+        ],
+        [
+          0,
+          34,
+          0,
+          1
+        ],
+        [
+          0,
+          36,
+          0,
+          1
+        ]
+      ],
+      "removed": {
+        "actor": 0,
+        "address": 24,
+        "kind": "ALLOC",
+        "word": [
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "row_diff": [],
+      "step": 1
+    },
+    {
+      "category": "accepted",
+      "history_diff": [
+        [
+          0,
+          43,
+          0,
+          2
+        ]
+      ],
+      "removed": {
+        "actor": 0,
+        "address": 32,
+        "kind": "READ",
+        "word": [
+          0,
+          1,
+          0,
+          1
+        ]
+      },
+      "row_diff": [],
+      "step": 1
+    },
+    {
+      "category": "accepted",
+      "history_diff": [
+        [
+          0,
+          45,
+          0,
+          2
+        ],
+        [
+          0,
+          46,
+          1,
+          2
+        ]
+      ],
+      "removed": {
+        "actor": 0,
+        "address": 36,
+        "kind": "READ",
+        "word": [
+          0,
+          1,
+          0,
+          2
+        ]
+      },
+      "row_diff": [],
+      "step": 1
+    },
+    {
+      "category": "accepted",
+      "history_diff": [
+        [
+          0,
+          49,
+          0,
+          2
+        ],
+        [
+          0,
+          50,
+          0,
+          2
+        ],
+        [
+          0,
+          51,
+          0,
+          1
+        ],
+        [
+          0,
+          52,
+          1,
+          0
+        ]
+      ],
+      "removed": {
+        "actor": 0,
+        "address": 40,
+        "kind": "ALLOC",
+        "word": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "row_diff": [],
+      "step": 1
+    },
+    {
+      "category": "accepted",
+      "history_diff": [
+        [
+          0,
+          10,
+          2,
+          1
+        ]
+      ],
+      "removed": {
+        "actor": 0,
+        "address": 0,
+        "kind": "WRITE",
+        "word": [
+          0,
+          2,
+          0,
+          1
+        ]
+      },
+      "row_diff": [],
+      "step": 692
+    },
+    {
+      "category": "accepted",
+      "history_diff": [
+        [
+          0,
+          18,
+          2,
+          1
+        ],
+        [
+          0,
+          20,
+          2,
+          1
+        ]
+      ],
+      "removed": {
+        "actor": 0,
+        "address": 8,
+        "kind": "WRITE",
+        "word": [
+          0,
+          2,
+          1,
+          2
+        ]
+      },
+      "row_diff": [],
+      "step": 692
+    },
+    {
+      "category": "accepted",
+      "history_diff": [
+        [
+          0,
+          22,
+          1,
+          0
+        ],
+        [
+          0,
+          23,
+          2,
+          1
+        ]
+      ],
+      "removed": {
+        "actor": 0,
+        "address": 12,
+        "kind": "READ",
+        "word": [
+          0,
+          1,
+          2,
+          1
+        ]
+      },
+      "row_diff": [],
+      "step": 692
+    },
+    {
+      "category": "accepted",
+      "history_diff": [
+        [
+          0,
+          30,
+          1,
+          0
+        ],
+        [
+          0,
+          31,
+          2,
+          1
+        ],
+        [
+          0,
+          32,
+          2,
+          0
+        ]
+      ],
+      "removed": {
+        "actor": 0,
+        "address": 20,
+        "kind": "READ",
+        "word": [
+          0,
+          1,
+          2,
+          2
+        ]
+      },
+      "row_diff": [],
+      "step": 692
+    },
+    {
+      "category": "accepted",
+      "history_diff": [
+        [
+          0,
+          30,
+          2,
+          1
+        ],
+        [
+          0,
+          31,
+          1,
+          0
+        ],
+        [
+          0,
+          32,
+          0,
+          1
+        ]
+      ],
+      "removed": {
+        "actor": 0,
+        "address": 20,
+        "kind": "WRITE",
+        "word": [
+          0,
+          2,
+          1,
+          0
+        ]
+      },
+      "row_diff": [],
+      "step": 906
+    }
+  ]
+}

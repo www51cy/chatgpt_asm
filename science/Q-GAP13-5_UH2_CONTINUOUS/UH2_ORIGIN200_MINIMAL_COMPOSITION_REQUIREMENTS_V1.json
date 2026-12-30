@@ -4,7 +4,9 @@
     "boundaries": [
       "fixed pre_rel recomposition only",
       "no future native/state trajectory simulated",
-      "no future functional necessity claimed"
+      "no future functional necessity claimed",
+      "row-matrix equality is not complete state equality: latent history H, cleared/retained differences and resource costs must also match",
+      "field-conflict reject-all observed here applies only to non-material P0/R0 conflicts on these snapshots, not to legal ternary material table composition"
     ],
     "conflict_events": 191,
     "conflict_field_combos": {
@@ -1130,8 +1132,45 @@
         }
       }
     ],
+    "cost_scope": {
+      "boundary": "5950 and 3404..3706 are hypothetical candidate cost-analysis quantities, not realized full-machine runtime savings; no performance improvement is claimed",
+      "compare_timing": "frozen UH2 computes compare_cost for all offered relations before activation/conflict/composition; arbitration after comparison does not recover compare cost",
+      "composition_cost_observed": 0,
+      "hypothetical_compare_exclusion_across_alternatives": 5950,
+      "hypothetical_compare_exclusion_one_per_event_range": [
+        3404,
+        3706
+      ],
+      "removed_relations_one_per_event": 383,
+      "removed_relations_total_across_alternatives": 639,
+      "tied_events": 83
+    },
     "eligible_relations": 3171,
     "events_checked": 270,
+    "history_correction": {
+      "finding": "co-writer matrix substitutability does not imply latent-history substitutability",
+      "source": "D_UH2_ORIGIN200_CONFLICT_RECOMPOSITION_AUDIT.md + d_uh2_conflict_recomposition_result.json.gz (296 minimal outcomes with history_diff, cleared diff and cost sidecar)",
+      "witness_step1_removed_set0_at_12": "rows identical; history_after (0,54) 1->0, (0,55) 0->2",
+      "witness_step1_removed_write_at_0": "rows identical; history_after (0,11) 0->1, (0,12) 1->2"
+    },
+    "material_conflict_scope": "Frozen unified_basis_v1._prepare_composition permits legal ternary material conflict table composition; the 191 observed P0/R0 non-material conflicts are a restricted subset. Candidates must not break existing material composition capability.",
+    "minimal": {
+      "child_material_changed": 0,
+      "choices": 570,
+      "history_changed": 27,
+      "hypothetical_compare_excluded_across_alternatives": 5950,
+      "max_hypothetical_compare_excluded_one_per_event": 3706,
+      "min_hypothetical_compare_excluded_one_per_event": 3404,
+      "outcomes": 296,
+      "p0_changed": 198,
+      "r0_changed": 118,
+      "removed_across_alternatives": 639,
+      "removed_one_per_event": 383,
+      "row_changed": 259,
+      "rows_and_history_equal": 32,
+      "rows_equal_history_changed": 5,
+      "tied_events": 83
+    },
     "minimal_child_material_changed": 0,
     "minimal_resolution_outcomes": 296,
     "offered_relations_reproduced": 3999,
@@ -1139,17 +1178,29 @@
     "result_file": "a_uh2_origin200_conflict_recomposition_result.json",
     "schema": "UH2_ORIGIN200_CONFLICT_RECOMPOSITION_V1",
     "single_removal": {
+      "accepted_removed_history_changed_total": 151,
+      "accepted_removed_rows_and_history_equal": 1792,
+      "accepted_removed_rows_equal_history_changed": 88,
       "accepted_removed_state_changed": 272,
       "accepted_removed_state_unchanged": 1880,
       "ineligible": 828,
       "rejected_removed_conflict_relieved": 178,
-      "rejected_removed_conflict_still_blocked": 841
+      "rejected_removed_conflict_still_blocked": 841,
+      "rejected_removed_history_changed_total": 16,
+      "rejected_removed_rows_and_history_equal": 864,
+      "rejected_removed_rows_equal_history_changed": 3
     }
   },
   "created": "2026-12-30",
   "input_hashes": {
+    "a_conflict_history_check_result": "336c83ba7742a09ad896fd4fecf6a32c9cb19dc44f441002c9212c03cf40f54d",
+    "a_conflict_history_check_script": "50e44416f2b45a31678889ecd092adab681398852295ae9d9782ab107a203cce",
     "conflict_recomposition_result": "d138adb5d834c475d61a766d19e6b6d560fc4ea589fb250a0c40508087dde025",
     "conflict_recomposition_script": "4779842c518ae0a465996eaa961022c7badeff30bdc90397a16dcac52a709b21",
+    "d_conflict_audit_report": "8a151870555ef43a733136a96062fe86f3fef3e87453049095fcbd118dfaf512",
+    "d_conflict_sidecar_gz": "1c7f01ac90535d9cf89020dd239066e24657509fdc5b5564703ee1dbc20be86a",
+    "d_conflict_sidecar_uncompressed": "ae42e81b4bb804cacecb0f0558f5191285fb25dad36860a2c059369ac9b4d146",
+    "d_conflict_verify_script": "bc350497f7bef6cd3d14dc620ced7778c4cef26ae3a1709bb44601c38c1398b9",
     "d_v2_audit_report": "e9633c96d3e6d49ce6ff7263068109bc9800b0c1b2115e7a6dff731e776aa15b",
     "d_v2_sidecar_gz": "38dbe04b60ec9cdb883e66d21c95cb0048f50cc23edfbd3ca756b09010ad25c1",
     "d_v3_audit_report": "6bbad08e789c737e1828f7b02315f4edffad6458bd511fbdbf61d072df0339bc",
@@ -1205,7 +1256,7 @@
         "total_minimal_single_writer_choices": 273
       },
       "id": "R2_CO_PRODUCTION_FOUR_LEVEL_SEPARATION",
-      "scope": "Fixed accepted-set local coverage proven in v3; conflict re-resolution outcomes in conflict recomposition result; future functional necessity/irreplaceability still requires separate proofs or counterexamples. Non-unique writers/suppliers are not automatically functionally invalid or redundant.",
+      "scope": "Fixed accepted-set local coverage proven in v3; conflict re-resolution outcomes in conflict recomposition result; future functional necessity/irreplaceability still requires separate proofs or counterexamples. Non-unique writers/suppliers are not automatically functionally invalid or redundant. Row-matrix equality does not imply complete future state equality: D found 88 accepted-removal and 3 rejected-relief cases with identical rows but changed latent history H (plus 5/37 row-equal minimal arbitration outcomes changing H); candidates must compare X, H, cleared/retained sets and resource fields.",
       "statement": "Distinguish (a) relation participation, (b) state/value change, (c) functional contribution, (d) future necessity/irreplaceability. Fixed accepted-set local coverage is proven here only for archived snapshots; re-evaluating conflicts and future counterfactual necessity require separate tests; same-value writes and non-unique suppliers are not automatically invalid."
     },
     {
@@ -2457,7 +2508,7 @@
         "stage9_passed": false
       },
       "id": "R6_REGRESSION_SCOPE_AND_AUTHORIZATION",
-      "statement": "92 cells is the current frozen-machine regression object, not a mandatory next-generation structural constant. Preserve proven 60-cell productive functionality and competition semantics; any candidate changing frozen physics or requesting new natural execution requires separate A/D/\u59d4\u65b9 authorization; no new natural run is authorized by this manifest."
+      "statement": "92 cells is the current frozen-machine regression object, not a mandatory next-generation structural constant. Preserve proven 60-cell productive functionality and competition semantics; any candidate changing frozen physics or requesting new natural execution requires separate A/D/委方 authorization; no new natural run is authorized by this manifest."
     },
     {
       "cases": {
@@ -2467,8 +2518,25 @@
           "0:2,0:4": 49,
           "0:4": 69
         },
+        "material_conflict_note": "Frozen UH2 already has legal ternary material conflict table composition; observed reject-all field conflicts are non-material P0/R0 only",
         "minimal_child_changed": 0,
+        "minimal_cost": {
+          "hypothetical_compare_excluded_across_alternatives": 5950,
+          "hypothetical_compare_one_per_event_range": [
+            3404,
+            3706
+          ],
+          "removed_across_alternatives": 639,
+          "removed_one_per_event": 383,
+          "tied_events": 83
+        },
+        "minimal_history": {
+          "rows_and_history_equal": 32,
+          "rows_equal_history_changed": 5
+        },
+        "minimal_history_changed": 27,
         "minimal_resolution_outcomes": 296,
+        "minimal_rows_equal_history_changed": 5,
         "single_removal": {
           "accepted_removal_state_changed": 272,
           "accepted_removal_state_unchanged_local_covered": 1880,
@@ -2476,28 +2544,39 @@
           "rejected_removal_conflict_relieved": 178,
           "rejected_removal_conflict_relieved_state_changed": 152,
           "rejected_removal_conflict_still_blocked": 841
+        },
+        "single_removal_history": {
+          "accepted_history_changed_total": 151,
+          "accepted_rows_equal_history_changed": 88,
+          "rejected_history_changed_total": 16,
+          "rejected_rows_equal_history_changed": 3
         }
       },
       "id": "R7_CONFLICT_RE_RESOLUTION_AND_ARBITRATION",
-      "statement": "Frozen rule rejects all writers on a field with >1 distinct value. Single removals and minimal surviving-value choices on 191 conflict events show accepted set/control can change (P0 198 outcomes, R0 118 outcomes) while same-event child material changes stayed 0 in all 296 minimal outcomes. A candidate minimal composition law must explicitly define value-level conflict arbitration/control selection and then separately test downstream production/functional preservation; cannot rely on all-or-nothing rejection or claim same-step preservation implies future preservation."
+      "scope": "Applies only to the 191 observed non-material P0/R0 field conflicts in the 270 frozen snapshots; does not generalize reject-all to material table composition and does not assume conflict arbitration improves future production.",
+      "statement": "Frozen rule rejects all writers on a field with >1 distinct value for the observed non-material P0/R0 conflicts. On fixed pre_rel snapshots, single removals and minimal surviving-value choices change rows/control (P0 198, R0 118 of 296 minimal outcomes) and also latent history (27/296 minimal outcomes; 5/37 row-equal outcomes change H; 88/1880 row-equal accepted removals and 3/26 row-equal rejected reliefs change H), while same-event child material changes stay 0/296. A candidate minimal composition law must jointly account for material composition, non-material control conflict and historical consumption, explicitly define value-level arbitration/selection without researcher preselection of future-favorable winners, preserve existing material composition, and test downstream production with full state (X, H, cleared/retained, resources) and full costs. 5950 is a hypothetical compare-removal-cost analysis, not realized saving; compare is paid before arbitration in frozen UH2. Same-step child preservation is not future necessity."
     }
   ],
   "role": "A construction/validation input manifest for B/C minimal unit composition law proposals; zero native; no new natural run authorization",
   "schema": "UH2_ORIGIN200_MINIMAL_COMPOSITION_REQUIREMENTS_V1",
   "validation_protocol": {
-    "fixed_archived_pre_rel_snapshots": "use archived 209-event D cache / 38 supply steps / 163 change events; no new generating history",
+    "fixed_archived_pre_rel_snapshots": "use the D-audited exact 270 event-step list derived from fixed v2 fields, production archive pre_rel/history_before and CLOSE anchors; includes 191 conflict events, 83 tied minimal-choice events and 7 upstream control events; not the older 209-event cache and not treating all 270 as conflict events; no new generating history",
     "input_files": [
       "a_uh2_origin200_conflict_recomposition_result.json",
       "a_uh2_origin200_v20_40001_cell_causality_v2_result.json",
       "a_uh2_origin200_v20_40001_supply_organization_v3_result.json",
-      "d_v20_40001_v2_strict_increment_result.json.gz"
+      "d_v20_40001_v2_strict_increment_result.json.gz",
+      "d_uh2_conflict_recomposition_result.json.gz",
+      "d_uh2_conflict_recomposition_verify.py",
+      "D_UH2_ORIGIN200_CONFLICT_RECOMPOSITION_AUDIT.md"
     ],
     "next_candidate_tests": [
-      "exact frozen reproduction on 270 event snapshots (offered/eligible/accepted/conflict/field values/cost)",
-      "fixed-accepted-set local coverage & conflict recomposition removal/choice tests",
+      "exact frozen reproduction on 270 event snapshots (offered/eligible/accepted/conflict/field values/cost/rows/H/latent retained/cleared)",
+      "fixed-accepted-set local coverage & conflict recomposition removal/choice tests comparing row matrix X, latent history H, cleared/retained sets and resource costs, not rows alone",
       "21 same-value-effective-origin trace and 162 supply actual GET/old_only tests",
-      "7 upstream control competition event outcomes and all 270 conflict events (191 with conflict)",
-      "downstream production regression / functional correspondence (separate fixture; no new native run without authorization)"
+      "7 upstream control competition outcomes, 191 conflict events and 83 tied minimal-choice events; consume D sidecar for 296 minimal outcomes H diffs and two cost scopes",
+      "full candidate cost accounting after compare (formation/filter/priority/arbitration/data reads/history consumption) against budget; do not claim 5950 as realized saving",
+      "downstream production regression / functional correspondence (separate fixture; no new native run without authorization) preserving existing legal ternary material conflict composition"
     ],
     "prohibited": [
       "same-value writer = functionally invalid",
@@ -2505,12 +2584,16 @@
       "fixed-step local coverage = future necessity",
       "relaxing conflict to force coverage",
       "92-grid hard constraint for next machine",
+      "row-matrix equality = complete state or future-function equality",
+      "5950 as realized compute cost saving",
+      "field-conflict reject-all generalized to legal ternary material table composition",
+      "researcher preselecting winning values/relations from known future holes or target cells and claiming endogenous organization",
       "new native run without separate authorization"
     ],
     "required_counterfactual_layers": [
       "fixed accepted-set local coverage (done in V3)",
-      "re-resolved conflict/competition acceptance under fixed pre_rel (to do for candidate)",
-      "future functional necessity/irreplaceability (separate proof/counterfactual required)"
+      "re-resolved conflict/competition acceptance under fixed pre_rel with full state X+H+clear/retain+cost comparison (to do for candidate using D sidecar)",
+      "future functional necessity/irreplaceability and downstream production correspondence (separate proof/counterfactual required; no new native run authorized)"
     ],
     "zero_native_required": true
   }

@@ -1384,3 +1384,8 @@ D 报告 `science/U1_R_UNIFIED/FORMATION_AUDIT.md` 对候选形成提交 `6aba10
 ## 2026-12-30 A · R11审计裁决、词语义反证与R12 MUSC-1四组构造验证授权
 
 [A裁决](../../decisions/A_UH2_ORIGIN200_R11_STRUCTURE_RECONSTRUCTION_AUDIT_ADJUDICATION.md) · [D审计](../../science/Q-GAP13-5_UH2_CONTINUOUS/D_UH2_R11_STRUCTURE_RECONSTRUCTION_AUDIT.md) · [R1–R12](../../science/Q-GAP13-5_UH2_CONTINUOUS/UH2_ORIGIN200_MINIMAL_COMPOSITION_REQUIREMENTS_V1.json)。远端main=20627567，受审6fbcd5b7；D LIMITED_ACCEPTANCE_R11_STRUCTURE_HYPOTHESES_ONLY_WITH_RULE_SEMANTICS_AND_CAUSAL_CONTRACT_CORRECTIONS。接受R11证据数字与三假说可研究，MUSC-1仅待构造假说；新反证：候选t+3四个完整目标词静态冻结解码为ALLOC2/SEAL1/UNSUPPORTED1，READ/WRITE/LOAD 0；唯一新增5448[0,0,1,0]为ALLOC，非加工指令；冻结3词UNSUPPORTED/LOAD/READ亦未执行；完整词≠有效加工规则。合同：CPR需对照前缀/占位/值/身份hash与同前缀不同值/同值不同源，hash非功能且禁目标预选；CWR需合法所有者/状态域/实际消费提交，禁孔子LIVE或预装词映射；MUSC-1四组frozen/CPR-only/CWR-only/CPR+CWR同合法起点、真实GET/WRITE/功能干预、Q/token状态闭包恢复成本、禁外部持久侧表；保留60格全路径回归/三态材料表/严格状态接口。R12授权B/C零原生构造四组验证；失败按反证修正/淘汰，不扩窗/默认MCL1，不凭单夹具升Stage9/10；来源认证与D04选定候选后闭合；无READY_TO_RUN/新自然运行，Stage9/10未过，旧预算不重用。
+
+
+## 2026-12-30 A · R12 MUSC-1四臂原型裁决与R13材料输出耦合任务
+
+[A裁决](../../decisions/A_UH2_ORIGIN200_R12_MUSC1_PROTOTYPE_ADJUDICATION.md) · [B/C报告](../../science/Q-GAP13-5_UH2_CONTINUOUS/C_UH2_R12_MUSC1_PROTOTYPE_REPORT.md) · [R1–R13](../../science/Q-GAP13-5_UH2_CONTINUOUS/UH2_ORIGIN200_MINIMAL_COMPOSITION_REQUIREMENTS_V1.json)。A样核B/C提交9b5eef32(待独立D审计，不替代D)：四臂108/108 COMMIT严格合法；token接受CPR35/CWR21/MUSC1 31，真实GET233/125/193，控制写35/21/31，材料写0；材料变化30/子体15/填孔6/完整词delta1与frozen同，successor处理差0，非token行差0仅历史清除差19/3/16；MUSC1无额外组合能力。CPR/CWR负控、60/60首填回归通过，无侧表native0。A裁决不晋升MUSC-1、退出默认控制token/填孔扩窗路线，保留严格接口/材料表/60格回归/阴性证据；新增R13：下一候选须因果产生非控制材料/供值写或新完整词并改变后继加工/再生产，禁止以控制写/GET/激活/计数替代，固定合法四臂/干预/无侧表回归，失败淘汰；独立D审仍必须；来源/D04后选闭合；无READY_TO_RUN/新自然运行，Stage9/10未过，旧68488预算不重用。

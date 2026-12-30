@@ -13,6 +13,9 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2026-12-30 A · R12 MUSC-1四臂原型阴性：tokens有真实GET但零材料写/零后继加工/零再生产，MUSC1无组合增益；不晋升控制token原型，新增R13材料输出与后继机制耦合任务。** [A裁决](decisions/A_UH2_ORIGIN200_R12_MUSC1_PROTOTYPE_ADJUDICATION.md) · [B/C提交](science/Q-GAP13-5_UH2_CONTINUOUS/C_UH2_R12_MUSC1_PROTOTYPE_REPORT.md) · [更新R1–R13](science/Q-GAP13-5_UH2_CONTINUOUS/UH2_ORIGIN200_MINIMAL_COMPOSITION_REQUIREMENTS_V1.json)。A样核9b5eef32(待独立D审)：18合法起点×6步×4臂均108/108 COMMIT严格合法；CPR生成108接受35、CWR生成72接受21、MUSC1生成132接受31；token实际GET233/125/193，接受token控制写35/21/31，材料写0；四臂material_changed30/child15/filled6/complete_windows_delta1与frozen相同，successor processing diff0，无非token行差(仅历史清除差19/3/16)，MUSC1门控反失CWR多数LOAD/READ无组合增益；CPR值对照(0/1/2同7键写3,HOLE3键写2,同值异址变)与CWR词/历史对照通过，60格回归四臂60/60。A裁决不晋升MUSC-1/退出默认控制token与填孔扩窗路线；新增R13要求下一候选规则耦合须能因果提交非控制材料/供值写或新完整词并改变后继加工/再生产，保留严格接口/材料表/60格回归/无侧表，记录阴性，D审计仍必须；无READY_TO_RUN/新自然运行，Stage9/10未过，旧预算不重用。
+
+
 **2026-12-30 A · 接受D R11限定审计：完整词≠规则(候选4窗语义ALLOC2/SEAL1/不支持1，5448新增词为ALLOC)，授权B/C零原生MUSC-1四组构造验证。** [A裁决](decisions/A_UH2_ORIGIN200_R11_STRUCTURE_RECONSTRUCTION_AUDIT_ADJUDICATION.md) · [D审计](science/Q-GAP13-5_UH2_CONTINUOUS/D_UH2_R11_STRUCTURE_RECONSTRUCTION_AUDIT.md) · [更新R1–R12](science/Q-GAP13-5_UH2_CONTINUOUS/UH2_ORIGIN200_MINIMAL_COMPOSITION_REQUIREMENTS_V1.json)。远端同步20627567，受审6fbcd5b7；D LIMITED_ACCEPTANCE_R11_STRUCTURE_HYPOTHESES_ONLY_WITH_RULE_SEMANTICS_AND_CAUSAL_CONTRACT_CORRECTIONS。R11证据数字成立(18臂108后继slot1全S1、60守卫失败、54目标守卫GET、7变化后、40真R0写、16去重变化)，但完整材料词增加≠有效规则增加：候选t+3目标4窗5448[0,0,1,0]ALLOC(唯一新增)/24402[1,1,0,2]SEAL/36592[0,0,2,2]ALLOC/37016[2,1,2,2]UNSUPPORTED；READ/WRITE/LOAD 0；冻结3窗UNSUPPORTED/LOAD/READ也未执行；静态语义非功能。MUSC-1仅待构造假说非已验证。合同修正：CPR区分前缀/占位/值/身份hash，同前缀不同值、同值不同来源对照，禁hash冒充功能或预选；CWR区分完整词/受支持op/合法actor目标/实际消费提交，明确合法所有者接口或新状态域，禁标孔子LIVE或预装词功能；MUSC-1四组frozen/CPR-only/CWR-only/CPR+CWR同合法起点、真实GET/WRITE/干预，完整状态Q+token闭包/恢复/成本禁外部侧表；保留60格全路径回归/材料表/严格接口。新增R12授权B/C零原生构造与四组配对验证；失败则测试范围内修正/淘汰，不扩窗/默认MCL1；来源认证与D04选定后闭合；无READY_TO_RUN/新自然运行，Stage9/10未过，旧预算不重用。
 
 

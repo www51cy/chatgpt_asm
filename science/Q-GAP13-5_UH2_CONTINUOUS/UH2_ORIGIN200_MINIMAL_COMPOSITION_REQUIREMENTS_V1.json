@@ -1203,6 +1203,9 @@
     "c_mcl1_report": "b0f74d2b235215e9ae863ce01f1b107e448b2553c0948966a69062c9fbec7231",
     "c_mcl1_result": "8e5249fde4bf0a2c1e4b640a2dcaaeed574ce83e58d60e58ed7cd38574bce5aa",
     "c_mcl1_script": "6b12e9a6f7717c6fafcd6343051b3cc3dd7e86d47fd2efca60ba4b4a99e0b41a",
+    "c_r12_prototype_contract": "39f03508126a582a235fed8e5bdc77c5427709dd4e0a4b3d2117056093162440",
+    "c_r12_prototype_result": "fb897065a799006a057814dcd1c2f512abaa09d2741314fcc3edbb8b8c4ed018",
+    "c_r12_prototype_script": "33db28dca3ebf69453982ad2a522352380019ad92d093f6512fde6423cccdf8e",
     "conflict_recomposition_result": "d138adb5d834c475d61a766d19e6b6d560fc4ea589fb250a0c40508087dde025",
     "conflict_recomposition_script": "4779842c518ae0a465996eaa961022c7badeff30bdc90397a16dcac52a709b21",
     "d_conflict_audit_report": "8a151870555ef43a733136a96062fe86f3fef3e87453049095fcbd118dfaf512",
@@ -1481,6 +1484,69 @@
         }
       ]
     }
+  },
+  "r12_submission_review": {
+    "A_finding": "Prototype tokens produce real GET and control R0/P0 writes but zero material writes, no new complete words, no non-token row changes, no frozen-successor processing differences, no reproduction; MUSC1 not superior to single arms and gates out most CWR LOAD/READ; prototype fails R12 functional/mechanism gate in tested scope.",
+    "b_c_commit": "9b5eef323dea3326eb6248c3e417893938e46734",
+    "controls": {
+      "CPR_012_same_path_write3": true,
+      "CPR_HOLE_3key_path_write2": true,
+      "CWR_READ_LOAD_unsupported_hole_history_controls": true,
+      "firstfill_local_regression": "60/60 all four arms",
+      "native_calls": 0,
+      "no_external_token_side_table": true,
+      "same_value_different_address_control": true,
+      "strict_legal_state": "108/108 commit, no Q_REJECT"
+    },
+    "four_arm_result": {
+      "CPR": {
+        "child_material_changed": 15,
+        "commit": 108,
+        "control_writes": 35,
+        "filled": 6,
+        "material_changed": 30,
+        "material_writes": 0,
+        "steps": 108,
+        "successor_processing_diff_steps": 0,
+        "tokens_accepted": 35,
+        "tokens_generated": 108
+      },
+      "CWR": {
+        "child_material_changed": 15,
+        "commit": 108,
+        "control_writes": 21,
+        "filled": 6,
+        "material_changed": 30,
+        "material_writes": 0,
+        "steps": 108,
+        "successor_processing_diff_steps": 0,
+        "tokens_accepted": 21,
+        "tokens_generated": 72
+      },
+      "MUSC1": {
+        "child_material_changed": 15,
+        "commit": 108,
+        "control_writes": 31,
+        "filled": 6,
+        "material_changed": 30,
+        "material_writes": 0,
+        "steps": 108,
+        "successor_processing_diff_steps": 0,
+        "tokens_accepted": 31,
+        "tokens_generated": 132
+      },
+      "frozen": {
+        "child_material_changed": 15,
+        "commit": 108,
+        "filled": 6,
+        "material_changed": 30,
+        "steps": 108,
+        "tokens_accepted": 0,
+        "tokens_generated": 0
+      }
+    },
+    "limitation": "Independent D audit of R12 B/C submission not yet received; A preliminary review does not substitute for D audit or upgrade Stage9/10.",
+    "review_status": "A_PRELIMINARY_REVIEW_PENDING_INDEPENDENT_D_AUDIT"
   },
   "r8_entry_audit": {
     "budget_rejection_semantics": {
@@ -3352,6 +3418,39 @@
       "id": "R12_MUSC1_ZERO_NATIVE_CONSTRUCTION_AND_FOUR_ARM_VALIDATION",
       "scope": "Zero-native fixed legal fixtures and ablations only; no natural run/READY_TO_RUN; source authentication/full D04 closure after candidate selection; Stage9/10 not passed.",
       "statement": "Authorize B/C zero-native construction of MUSC-1 dimensions (CPR-only, CWR-only, CPR+CWR) and four-arm paired fixed-fixture validation against frozen baseline on the same legal starts, with real GET/WRITE and functional causal interventions across actual processing -> successor processing -> mechanism reproduction. MUSC-1 is a to-be-built hypothesis, not validated; define complete state Q including any token state, closure/storage/restore and cost; no external persistent token side tables; preserve birth condition/no forced LIVE holes; no preinstalled word-target mapping; preserve 60-cell local production regression, ternary material table and strict state interface; if no effective processing/reproduction, eliminate candidate within tested scope rather than expanding window."
+    },
+    {
+      "cases": {
+        "authorization": {
+          "natural_run_authorized": false,
+          "ready_to_run": false,
+          "stage10_passed": false,
+          "stage9_passed": false
+        },
+        "failure_to_fix": [
+          "zero material writes from accepted tokens",
+          "no new complete word/fill/material production change vs frozen",
+          "no non-token row change / successor processing / reproduction",
+          "no MUSC1 combination ability beyond single arms; gating removes CWR tokens"
+        ],
+        "prohibited": [
+          "default continuing CPR/CWR control-token writes",
+          "counting control writes/GET/tokens as effective processing",
+          "expanding window/fill counts or MCL1/MUSC1 tuning",
+          "natural run/READY",
+          "claiming A preliminary review equals D audit"
+        ],
+        "required_candidate_properties": [
+          "token/rule must have causal chain to non-control material/supply write or new executable word used by successor",
+          "same-state strict World/HistoryWorld closure with no external side table",
+          "retain material table and 60-cell regression full path",
+          "four-arm/ablation and token-remove interventions with real GET/WRITE",
+          "record all negative arms; no choosing future targets or lowering birth/status conditions"
+        ]
+      },
+      "id": "R13_MATERIAL_OUTPUT_AND_NEXT_MECHANISM_COUPLING",
+      "scope": "Zero-native fixed legal fixtures only; no natural run/READY_TO_RUN; source auth/D04 post-selection; independent D audit remains mandatory.",
+      "statement": "Retire the current MUSC1/CPR/CWR control-token prototype within tested scope and do not default to more control-token or fill/window-count tuning. Next B/C zero-native work must design and fixed-fixture test a candidate structure whose rule/condition coupling can causally commit non-control material writes or new complete words/supply usage and change successor processing or reproduction, not merely child R0/P0 control writes or history clearing. Preserve strict legal state interface, legal ternary material table, 60-cell historical local production regression and no external persistent token side tables; record negatives and eliminate candidates that fail."
     }
   ],
   "role": "A construction/validation input manifest for B/C minimal unit composition law proposals; zero native; no new natural run authorization",
@@ -3467,6 +3566,29 @@
         "D04/source closure claims before selection"
       ],
       "required": "same legal starts; actual GET/WRITE/functional causal interventions; full state Q/token closure/no external side table; preserve birth guard/60-cell regression/material table/strict interface; report negative and failed arms"
+    },
+    "next_stage_r13_material_output_coupling": {
+      "allowed": "B/C zero-native candidate structure design/minimal fixed-fixture prototype requiring causal non-control material/supply output and successor processing; D audit of R12 still pending",
+      "must_avoid": [
+        "zero material writes from accepted tokens",
+        "no new complete word/fill/material production change vs frozen",
+        "no non-token row change / successor processing / reproduction",
+        "no MUSC1 combination ability beyond single arms; gating removes CWR tokens"
+      ],
+      "prohibited": [
+        "default continuing CPR/CWR control-token writes",
+        "counting control writes/GET/tokens as effective processing",
+        "expanding window/fill counts or MCL1/MUSC1 tuning",
+        "natural run/READY",
+        "claiming A preliminary review equals D audit"
+      ],
+      "required": [
+        "token/rule must have causal chain to non-control material/supply write or new executable word used by successor",
+        "same-state strict World/HistoryWorld closure with no external side table",
+        "retain material table and 60-cell regression full path",
+        "four-arm/ablation and token-remove interventions with real GET/WRITE",
+        "record all negative arms; no choosing future targets or lowering birth/status conditions"
+      ]
     },
     "next_stage_r9_functional_causal_interface_cost": {
       "allowed": "B/C zero-native fixed paired functional-causal target tracing, full state interface repair/tests, complete optimized cost work accounting/bound; no new natural run",

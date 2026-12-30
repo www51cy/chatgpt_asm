@@ -1195,12 +1195,22 @@
   "input_hashes": {
     "a_conflict_history_check_result": "336c83ba7742a09ad896fd4fecf6a32c9cb19dc44f441002c9212c03cf40f54d",
     "a_conflict_history_check_script": "50e44416f2b45a31678889ecd092adab681398852295ae9d9782ab107a203cce",
+    "a_mcl1_get_check_result": "7e6004a1a06e0398aa00e21f083b290b1ba3b17a0f7c6bc43427b406610bcc4b",
+    "a_mcl1_get_check_script": "7888572c6374f83db544f2a62231ef160611b2b78b479a9c652c0998dab4d8cd",
+    "c_mcl1_law_math": "d3e2a2e87a53916ce95592fe88738737c4dc1a3b28d7fd4e817067229bceb918",
+    "c_mcl1_report": "b0f74d2b235215e9ae863ce01f1b107e448b2553c0948966a69062c9fbec7231",
+    "c_mcl1_result": "8e5249fde4bf0a2c1e4b640a2dcaaeed574ce83e58d60e58ed7cd38574bce5aa",
+    "c_mcl1_script": "6b12e9a6f7717c6fafcd6343051b3cc3dd7e86d47fd2efca60ba4b4a99e0b41a",
     "conflict_recomposition_result": "d138adb5d834c475d61a766d19e6b6d560fc4ea589fb250a0c40508087dde025",
     "conflict_recomposition_script": "4779842c518ae0a465996eaa961022c7badeff30bdc90397a16dcac52a709b21",
     "d_conflict_audit_report": "8a151870555ef43a733136a96062fe86f3fef3e87453049095fcbd118dfaf512",
     "d_conflict_sidecar_gz": "1c7f01ac90535d9cf89020dd239066e24657509fdc5b5564703ee1dbc20be86a",
     "d_conflict_sidecar_uncompressed": "ae42e81b4bb804cacecb0f0558f5191285fb25dad36860a2c059369ac9b4d146",
     "d_conflict_verify_script": "bc350497f7bef6cd3d14dc620ced7778c4cef26ae3a1709bb44601c38c1398b9",
+    "d_mcl1_audit_report": "8df10933cd177ed996b421a47eac723ffd7c1004fdfc039b30dde0a8ebfdb7d7",
+    "d_mcl1_sidecar_gz": "c8c930cb796df7de0124ca156e2bc5b17e4b089f470b341ca7df2bc9b08e062c",
+    "d_mcl1_sidecar_uncompressed": "3e329c3ed4fd4d972bc16fcb64ed1266d4ea8f9a0f466005a7f8eeea6bbc9b09",
+    "d_mcl1_verify_script": "ab2cb2f4977100d450268fbba15ae512974c2dcf7f47263be6a8c3a36dd565a6",
     "d_v2_audit_report": "e9633c96d3e6d49ce6ff7263068109bc9800b0c1b2115e7a6dff731e776aa15b",
     "d_v2_sidecar_gz": "38dbe04b60ec9cdb883e66d21c95cb0048f50cc23edfbd3ca756b09010ad25c1",
     "d_v3_audit_report": "6bbad08e789c737e1828f7b02315f4edffad6458bd511fbdbf61d072df0339bc",
@@ -1212,6 +1222,69 @@
     "v2_script": "efed1f3d27b966a5da76c462aef4df8a622447effd8694144cd1bbdfa9be12f6",
     "v3_result": "f5aa37dcdfa4fc4d0c5000e80e1ee0e08b9b50186bdc3cb301dc1e66a771a140",
     "v3_script": "f1381b3f21d7e44e6c36445009c78fac4f6b6b53614a71ef95055da09a6a06bd"
+  },
+  "mcl1_fixed_fixture_audit": {
+    "candidate_id": "UH2-MCL1",
+    "confirmed_fixed_fixture_results": {
+      "conflict_choices": 191,
+      "control_arbitration_cost_total": 3631,
+      "frozen_reproduction_events": 270,
+      "grant": 53248,
+      "max_requested_cost": 30909,
+      "min_remaining_credit": 22339,
+      "minimal_removed_relations": 383,
+      "nonconflict_preserved": 79,
+      "primary_H_changed": 18,
+      "primary_additional_cleared": 1133,
+      "primary_lost_cleared": 0,
+      "primary_new_accepted_relations": 636,
+      "primary_new_accepted_removed": 0,
+      "primary_row_changed": 163,
+      "primary_row_same_H_changed": 4,
+      "tied_minimal_events": 83
+    },
+    "cost_gap": {
+      "abstract_control_cost": 3631,
+      "assessment": "arithmetic budget closure 30909<=53248 is not D04 full cost proof; current formula charges 1 per tuple without full workload refinement/worst-case bound",
+      "interface_gap": "compose_candidate accepts caller eligible without provenance validation; no full credit-reject rollback/whole-machine state interface; cannot be used as natural entry",
+      "model_accepted_relation_visits": 5330,
+      "model_effective_key_visits": 55288
+    },
+    "d_audit_commit": "793c5318cc33d081a9c0600f07a32e9ed33b660d",
+    "governance_boundary": "UH2-MCL1 arbitration is researcher-authored meta-rule, not machine-endogenous organization; R1-R7 final obligations (successor functional production/60-cell capacity) not yet complete; Stage9/10 not passed; old 68488 budget not reusable.",
+    "material_fixture_boundary": "C synthetic material writers are not real offered relations and actor1 is non-live in fixture; proves low-level composition coexistence only, not natural reachability/eligible production.",
+    "new_actual_get_finding": {
+      "all_new_clears_actual_GET": 1133,
+      "interpretation": "1133 is real GET/cleared difference occurrences, not 1133 persistent H changes and not functional accumulation; actual H changed in 71 occurrences only",
+      "new_accepted_relations": 636,
+      "new_cleared_occurrences": 1133,
+      "new_clears_actual_change_H": 71,
+      "new_clears_no_change_H": 1062,
+      "new_effective_only_clears": 0
+    },
+    "reviewed_commit": "53e7442c65fb9c126f23e2cf76a39dba8fe0133c",
+    "rule_comparison": {
+      "boundary": "local arithmetic/ablation advantage only; no successor-production or general functional optimality claimed",
+      "history_first": {
+        "cleared": 1203,
+        "nonminimal_events": 28,
+        "removed": 433
+      },
+      "mcl1_primary": {
+        "cleared": 1133,
+        "removed": 383,
+        "ties_actual_H_equal": 34,
+        "ties_actual_H_less": 0,
+        "ties_actual_H_more": 4
+      },
+      "support_only": {
+        "choices_differing_from_primary": 38,
+        "cleared": 1043,
+        "removed": 383
+      }
+    },
+    "scope": "fixed snapshots and low-level fixtures only; not READY_TO_RUN; no natural run authorized",
+    "verdict": "LIMITED_ACCEPTANCE_MCL1_FIXED_FIXTURE_ONLY"
   },
   "reference_fields": {
     "v3_fixed_set": "co_production_fixed_set",
@@ -2555,6 +2628,29 @@
       "id": "R7_CONFLICT_RE_RESOLUTION_AND_ARBITRATION",
       "scope": "Applies only to the 191 observed non-material P0/R0 field conflicts in the 270 frozen snapshots; does not generalize reject-all to material table composition and does not assume conflict arbitration improves future production.",
       "statement": "Frozen rule rejects all writers on a field with >1 distinct value for the observed non-material P0/R0 conflicts. On fixed pre_rel snapshots, single removals and minimal surviving-value choices change rows/control (P0 198, R0 118 of 296 minimal outcomes) and also latent history (27/296 minimal outcomes; 5/37 row-equal outcomes change H; 88/1880 row-equal accepted removals and 3/26 row-equal rejected reliefs change H), while same-event child material changes stay 0/296. A candidate minimal composition law must jointly account for material composition, non-material control conflict and historical consumption, explicitly define value-level arbitration/selection without researcher preselection of future-favorable winners, preserve existing material composition, and test downstream production with full state (X, H, cleared/retained, resources) and full costs. 5950 is a hypothetical compare-removal-cost analysis, not realized saving; compare is paid before arbitration in frozen UH2. Same-step child preservation is not future necessity."
+    },
+    {
+      "cases": {
+        "natural_run_authorized": false,
+        "pending_successor_tests": [
+          "paired frozen/candidate fixed successor production",
+          "existing 60-cell functional capacity/counterfactual failure correspondence",
+          "actual GET/WRITE/history persistence vs cleared-only distinction",
+          "full candidate cost/workload bound and CREDIT_REJECT rollback"
+        ],
+        "ready_to_run": false,
+        "reject_if": [
+          "breaks existing legal ternary material table composition",
+          "loses real historical consumption or actual function",
+          "selects future-favorable values externally",
+          "claims full cost/D04 or future optimality without proof"
+        ],
+        "stage10_passed": false,
+        "stage9_passed": false
+      },
+      "id": "R8_MCL1_SUCCESSOR_FIXED_FIXTURE_COST_AND_INTERFACE",
+      "scope": "Zero-native fixed fixtures only; do not stitch candidate rewrites onto archived next preimages as continuous natural history; synthetic low-level fixtures must be labeled non-native-reachability unless accompanied by actual legal derive/eligible provenance.",
+      "statement": "Before any READY_TO_RUN or natural-run authorization, complete a paired frozen/candidate successor fixed-fixture validation with explicit falsifiable production targets, full X/H/clear-retain/actual-GET/resource evidence, and a cost/workload refinement or algorithm revision covering worst-case tuple evaluation, provenance/legal input checks and budget-rejection rollback; preserve material table composition, actual history consumption and existing productive capacity or reject the candidate."
     }
   ],
   "role": "A construction/validation input manifest for B/C minimal unit composition law proposals; zero native; no new natural run authorization",
@@ -2578,6 +2674,24 @@
       "full candidate cost accounting after compare (formation/filter/priority/arbitration/data reads/history consumption) against budget; do not claim 5950 as realized saving",
       "downstream production regression / functional correspondence (separate fixture; no new native run without authorization) preserving existing legal ternary material conflict composition"
     ],
+    "next_stage_mcl1_fixed_fixture": {
+      "allowed": "zero-native paired fixed-fixture successor functional validation and cost/workload/interface refinement only",
+      "prohibited": [
+        "READY_TO_RUN without new D audit",
+        "new natural run without separate A/D/user authorization",
+        "stitching candidate rewrites into original archive as continuous natural history",
+        "claiming 1133 clears=1133 H changes/functional accumulation",
+        "using synthetic material writers as natural reachability proof",
+        "reusing old 68488 budget"
+      ],
+      "required_outputs": [
+        "falsifiable paired fixture design",
+        "full state/actual GET/resource/cost evidence",
+        "explicit rejection conditions",
+        "independent D audit then A adjudication"
+      ],
+      "source_audit": "793c5318 D LIMITED_ACCEPTANCE_MCL1_FIXED_FIXTURE_ONLY"
+    },
     "prohibited": [
       "same-value writer = functionally invalid",
       "latest same-value supply = causal origin",

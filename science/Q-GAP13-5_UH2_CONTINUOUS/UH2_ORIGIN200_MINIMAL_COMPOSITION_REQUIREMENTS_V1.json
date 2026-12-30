@@ -1216,6 +1216,14 @@
     "d_r8_entry_audit_report": "e79eae088ce22f4c9b0a87ccb9e81112703a85a02e95a749004e37ae04d54faf",
     "d_r8_entry_result": "9507e472e05a3724f3bd4ad851cb872028837ece4fbe4ffd18ad1b24b0e0b7f6",
     "d_r8_entry_verify_script": "d47407b7b17a7ef7ea58fde7bce9fcbe271d49497e451554e26bda12adaf815c",
+    "d_r8_new_objects": "d7efe33a0f0818739ce62d66289b8853323d9a3e663987bdcc3511cc6c57644d",
+    "d_r8_selection_sidecar_gz": "5a6db943fb790a15ac8f270f11e65c8f541c94b807e1ee6fcfe76800bb8b48eb",
+    "d_r8_selection_sidecar_uncompressed": "74d4af19f45de859a55c5820f168e7712821e33c1a7ac25243699026747d0371",
+    "d_r8_selection_verify_script": "07c1e95684430b05ec034d05b4bc2e7bb33f21b68d7b56be2a70740b1ae58dc4",
+    "d_r8_validation_audit_report": "ce4f0deaef2ffdba705178b60fe17d36922469f86d406f2ca4c65cb9de3ef706",
+    "d_r8_validation_sidecar_gz": "8f82312d0c239e33782ef2301e5f036bc0f835347c5fb7558c54e211ca458647",
+    "d_r8_validation_sidecar_uncompressed": "e49d48c02a9949e3a8ccba85b223dae27e6e4ddd092a785898fc9a835321d4bc",
+    "d_r8_validation_verify_script": "3521c216ac4b81a6e16e1cbde7c35aa880d5c93710c033f796d00ba8b909a982",
     "d_v2_audit_report": "e9633c96d3e6d49ce6ff7263068109bc9800b0c1b2115e7a6dff731e776aa15b",
     "d_v2_sidecar_gz": "38dbe04b60ec9cdb883e66d21c95cb0048f50cc23edfbd3ca756b09010ad25c1",
     "d_v3_audit_report": "6bbad08e789c737e1828f7b02315f4edffad6458bd511fbdbf61d072df0339bc",
@@ -1325,6 +1333,131 @@
     },
     "reviewed_commit": "5f1ef063354a7fe86c600dce366956e3a3f0a49f",
     "verdict": "ACCEPT_R8_ENTRY_ONLY"
+  },
+  "r8_validation_audit": {
+    "accepted_finite_results": {
+      "a_reset_replay_byte_identical": true,
+      "bitmask_equivalence": 191,
+      "budget_cases": 4,
+      "excluded_176_one_step_no_accepted_both": true,
+      "frozen_archive_matches": 45,
+      "frozen_filled_to_candidate_hole": 0,
+      "independent_new_objects": 207,
+      "new_endpoint_child_fills": 6,
+      "paired_one_step_all_conflicts": 191,
+      "paired_three_step_checks": 45,
+      "previously_filled_value_disagreements": 7,
+      "retained_frozen_fill_control": 1,
+      "selection_sensitivity_frozen_matches": 191
+    },
+    "blocking_interface_defects": [
+      "illegal material value 99 in history H accepted and committed",
+      "illegal history epoch row accepted and committed",
+      "surrogate token 0xd800 and negative token -1 pass interface then fail physics (not full-tape/boundary validation)",
+      "grant=106496 accepted, producing credit 76584 > GRANT 53248",
+      "cursor==len(tape) legal stored World EOF boundary confused with executable domain",
+      "state_valid lacks HistoryWorld H legality/epoch compatibility, complete input identity, output validation, certified origin binding; production GRANT must not be overridden"
+    ],
+    "cost_gap": {
+      "boundary": "23,801 is not whole implementation work; D04 credit conversion/full-path worst-case bound still blocked; fixed bitset length up to 306 and working storage need accounting",
+      "core_preprocess": "2397 eligible relation visits / 23801 effective-key cardinalities only one stage",
+      "d_instrumented_optimized_compose": {
+        "eff_calls": 8822,
+        "returned_set_cardinalities": 88864
+      },
+      "not_counted": "repeated eligible/writer scans, mask build/clear rebuild, dictionaries/sorts, pvalues reconstruction, composition commit, helper internals, allocation; not CPU instruction counts"
+    },
+    "d_audit_commit": "e8ed4e94647f43bd5a6562de93f87854a9750ec7",
+    "functional_targets_for_next_stage": {
+      "new_endpoint_child_fills": [
+        {
+          "field": 36,
+          "fixture_step": 692,
+          "slot": 1
+        },
+        {
+          "field": 11,
+          "fixture_step": 5448,
+          "slot": 1
+        },
+        {
+          "field": 62,
+          "fixture_step": 5448,
+          "slot": 1
+        },
+        {
+          "field": 66,
+          "fixture_step": 6392,
+          "slot": 1
+        },
+        {
+          "field": 41,
+          "fixture_step": 28309,
+          "slot": 1
+        },
+        {
+          "field": 38,
+          "fixture_step": 36592,
+          "slot": 1
+        }
+      ],
+      "note": "field indices are raw state fields including st.M=9; fixed paired endpoint comparison only, not confirmed functional effect or natural history",
+      "previously_filled_child_value_disagreements": [
+        {
+          "candidate": 2,
+          "field": 9,
+          "fixture_step": 1294,
+          "frozen": 1
+        },
+        {
+          "candidate": 0,
+          "field": 10,
+          "fixture_step": 5448,
+          "frozen": 2
+        },
+        {
+          "candidate": 1,
+          "field": 13,
+          "fixture_step": 6599,
+          "frozen": 0
+        },
+        {
+          "candidate": 1,
+          "field": 9,
+          "fixture_step": 24402,
+          "frozen": 2
+        },
+        {
+          "candidate": 1,
+          "field": 10,
+          "fixture_step": 24402,
+          "frozen": 2
+        },
+        {
+          "candidate": 0,
+          "field": 9,
+          "fixture_step": 36592,
+          "frozen": 2
+        },
+        {
+          "candidate": 2,
+          "field": 9,
+          "fixture_step": 37016,
+          "frozen": 0
+        }
+      ],
+      "retained_frozen_fill_control": [
+        {
+          "field": 40,
+          "fixture_step": 905,
+          "slot": 1
+        }
+      ]
+    },
+    "reviewed_commit": "02ca4887a53cb71bb0f8aa36adf2a87b5c199a34",
+    "selection_bug": "C selection loop catches arbitrary exceptions with pass; must fail closed and bind certified source objects",
+    "stage": "Stage9/10 not passed; READY_TO_RUN false; natural run not authorized; old 68488 budget not reusable",
+    "verdict": "LIMITED_ACCEPTANCE_R8_PAIRED_FIXTURES_WITH_BLOCKING_INTERFACE_AND_COST_GAPS"
   },
   "reference_fields": {
     "v3_fixed_set": "co_production_fixed_set",
@@ -2722,6 +2855,116 @@
       "id": "R8_MCL1_SUCCESSOR_FIXED_FIXTURE_COST_AND_INTERFACE",
       "scope": "Zero-native fixed fixtures only; do not stitch candidate rewrites onto archived next preimages as continuous natural history; synthetic low-level fixtures must be labeled non-native-reachability unless accompanied by actual legal derive/eligible provenance.",
       "statement": "Before any READY_TO_RUN or natural-run authorization, complete a paired frozen/candidate successor fixed-fixture validation with explicit falsifiable production targets, full X/H/clear-retain/actual-GET/resource evidence, and a cost/workload refinement or algorithm revision covering worst-case tuple evaluation, provenance/legal input checks and budget-rejection rollback; preserve material table composition, actual history consumption and existing productive capacity or reject the candidate."
+    },
+    {
+      "cases": {
+        "authorization": {
+          "natural_run_authorized": false,
+          "ready_to_run": false,
+          "stage10_passed": false,
+          "stage9_passed": false
+        },
+        "cost_required": "count full optimized path (all eff calls, returned cardinalities, repeated scans, allocations/sorts/composition) or revise algorithm; provide worst-case bound including bitset width/working storage; do not equate work counts to CPU instructions or D04 credit",
+        "functional_method": "for each target trace actual consumer relations/GET/WRITE and supply versions, execute paired intervention/restoration on fixed fixtures and report if effective processing/后继 production is maintained, replaced, or lost; no count-only threshold; if loss found revise/eliminate candidate",
+        "functional_targets": {
+          "new_endpoint_child_fills": [
+            {
+              "field": 36,
+              "fixture_step": 692,
+              "slot": 1
+            },
+            {
+              "field": 11,
+              "fixture_step": 5448,
+              "slot": 1
+            },
+            {
+              "field": 62,
+              "fixture_step": 5448,
+              "slot": 1
+            },
+            {
+              "field": 66,
+              "fixture_step": 6392,
+              "slot": 1
+            },
+            {
+              "field": 41,
+              "fixture_step": 28309,
+              "slot": 1
+            },
+            {
+              "field": 38,
+              "fixture_step": 36592,
+              "slot": 1
+            }
+          ],
+          "note": "field indices are raw state fields including st.M=9; fixed paired endpoint comparison only, not confirmed functional effect or natural history",
+          "previously_filled_child_value_disagreements": [
+            {
+              "candidate": 2,
+              "field": 9,
+              "fixture_step": 1294,
+              "frozen": 1
+            },
+            {
+              "candidate": 0,
+              "field": 10,
+              "fixture_step": 5448,
+              "frozen": 2
+            },
+            {
+              "candidate": 1,
+              "field": 13,
+              "fixture_step": 6599,
+              "frozen": 0
+            },
+            {
+              "candidate": 1,
+              "field": 9,
+              "fixture_step": 24402,
+              "frozen": 2
+            },
+            {
+              "candidate": 1,
+              "field": 10,
+              "fixture_step": 24402,
+              "frozen": 2
+            },
+            {
+              "candidate": 0,
+              "field": 9,
+              "fixture_step": 36592,
+              "frozen": 2
+            },
+            {
+              "candidate": 2,
+              "field": 9,
+              "fixture_step": 37016,
+              "frozen": 0
+            }
+          ],
+          "retained_frozen_fill_control": [
+            {
+              "field": 40,
+              "fixture_step": 905,
+              "slot": 1
+            }
+          ]
+        },
+        "interface_required_tests": [
+          "H material domain 0..2/HOLE/legality and epoch compatibility",
+          "all tape tokens valid Unicode scalar or ABSENT across complete input domain",
+          "negative token/surrogate/EOF executable vs legal-state distinction",
+          "grant<=frozen GRANT and credit<=GRANT output bound",
+          "source/certificate binding to certified production objects",
+          "fail-closed selection without catch-all pass"
+        ],
+        "regression": "preserve 60-cell real historical production correspondence and legal ternary material composition; 92-grid not universal next-machine hard constraint"
+      },
+      "id": "R9_FUNCTIONAL_CAUSAL_TARGETS_INTERFACE_AND_COST_CLOSURE",
+      "scope": "Zero-native fixed paired fixtures only; counts (filled cells, writes, accepted relations, GET cardinalities) are not functionality; functional targets are fixed endpoint candidates/disagreements, not proven gains/losses.",
+      "statement": "Next zero-native stage must (1) trace the 6 new endpoint child-fill targets and 7 previously filled child-value disagreements through actual relation GET/WRITE, supply versions, execution and paired counterfactual successor production, classifying function formation/preservation/replacement/loss; (2) repair full legal state interface including HistoryWorld H legality/epoch, full tape token domain, output legality, grant never above frozen GRANT, source certification and fail-closed fixtures; (3) close complete optimized-cost work accounting and worst-case bound with explicit separation from D04 credit units. Preserve 60-cell historical production regression and legal material table composition; no natural run without separate authorization."
     }
   ],
   "role": "A construction/validation input manifest for B/C minimal unit composition law proposals; zero native; no new natural run authorization",
@@ -2773,6 +3016,110 @@
         "independent D audit then A adjudication"
       ],
       "source_audit": "793c5318 D LIMITED_ACCEPTANCE_MCL1_FIXED_FIXTURE_ONLY"
+    },
+    "next_stage_r9_functional_causal_interface_cost": {
+      "allowed": "B/C zero-native fixed paired functional-causal target tracing, full state interface repair/tests, complete optimized cost work accounting/bound; no new natural run",
+      "prohibited": [
+        "READY_TO_RUN or natural run before gate",
+        "counting fill/write/GET increases as functionality",
+        "modifying frozen bases/physics/original evidence/old budget",
+        "overriding frozen GRANT in production interface",
+        "catch-all exception pass in fixture selection",
+        "claiming D04 cost closure from partial core counts"
+      ],
+      "required_order": [
+        "repair interface and fail-closed source validation",
+        "complete full-path work count/algorithm revision and worst-case bound",
+        "paired functional counterfactual on the 6+7 target cells with actual GET/WRITE/supply/execution/successor evidence",
+        "independent D audit then A adjudication"
+      ],
+      "stop_repeating": "do not repeat 191/270 fixed ledger counts as substitute for target functional causality",
+      "targets": {
+        "new_endpoint_child_fills": [
+          {
+            "field": 36,
+            "fixture_step": 692,
+            "slot": 1
+          },
+          {
+            "field": 11,
+            "fixture_step": 5448,
+            "slot": 1
+          },
+          {
+            "field": 62,
+            "fixture_step": 5448,
+            "slot": 1
+          },
+          {
+            "field": 66,
+            "fixture_step": 6392,
+            "slot": 1
+          },
+          {
+            "field": 41,
+            "fixture_step": 28309,
+            "slot": 1
+          },
+          {
+            "field": 38,
+            "fixture_step": 36592,
+            "slot": 1
+          }
+        ],
+        "note": "field indices are raw state fields including st.M=9; fixed paired endpoint comparison only, not confirmed functional effect or natural history",
+        "previously_filled_child_value_disagreements": [
+          {
+            "candidate": 2,
+            "field": 9,
+            "fixture_step": 1294,
+            "frozen": 1
+          },
+          {
+            "candidate": 0,
+            "field": 10,
+            "fixture_step": 5448,
+            "frozen": 2
+          },
+          {
+            "candidate": 1,
+            "field": 13,
+            "fixture_step": 6599,
+            "frozen": 0
+          },
+          {
+            "candidate": 1,
+            "field": 9,
+            "fixture_step": 24402,
+            "frozen": 2
+          },
+          {
+            "candidate": 1,
+            "field": 10,
+            "fixture_step": 24402,
+            "frozen": 2
+          },
+          {
+            "candidate": 0,
+            "field": 9,
+            "fixture_step": 36592,
+            "frozen": 2
+          },
+          {
+            "candidate": 2,
+            "field": 9,
+            "fixture_step": 37016,
+            "frozen": 0
+          }
+        ],
+        "retained_frozen_fill_control": [
+          {
+            "field": 40,
+            "fixture_step": 905,
+            "slot": 1
+          }
+        ]
+      }
     },
     "prohibited": [
       "same-value writer = functionally invalid",

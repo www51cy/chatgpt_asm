@@ -1,0 +1,66 @@
+{
+  "D_hashes_verified": {
+    "d_r17_audit_report": "3ed46782b5fb6a734e6de0eaa479e8bd471d4c56538b4c5d456f5c8b9fe6810b",
+    "d_r17_result_gz": "2a617bb1debd86c743c4ed37d8af9e7c97dd7f16c398f6af8f3853b474f3c462",
+    "d_r17_result_uncompressed": "0750175a4b273dc5d3cf584208730fa006c31fb1f26a849a4be44e3fcc490cd5",
+    "d_r17_verify_script": "165312b10aef35144144385379590dcfaaebd7421d27050ad1e723d4f3163830"
+  },
+  "R18_authorization": {
+    "natural_run_authorized": false,
+    "ready_to_run": false,
+    "stage10_passed": false,
+    "stage9_passed": false
+  },
+  "R1_R17_unchanged": true,
+  "after_sha256": "9b2fb79ff9fbbdde3d23a30f85c90aca43b9a2a75f539e408b9cd57b4686e95d",
+  "before_sha256": "14bd1d1fe93eb868f5e8616d30541a3dc937597d994ae07eee8f84fef92ce3fa",
+  "changed_top_level": [
+    "input_hashes",
+    "r17_submission_review",
+    "requirements"
+  ],
+  "corrected_counts_actual": {
+    "H_only_H": 0,
+    "H_only_accepted": 0,
+    "H_only_rows": 0,
+    "H_only_target": 4,
+    "XH_credit_matched_H": 23,
+    "XH_credit_matched_accepted": 23,
+    "XH_credit_matched_rows": 23,
+    "XH_credit_matched_target": 23,
+    "X_only_H": 22,
+    "X_only_accepted": 23,
+    "X_only_rows": 23,
+    "X_only_target": 23,
+    "credit_changed": 23,
+    "documented_continuations": 2,
+    "edges": 23,
+    "final": 19,
+    "history_changed": 5,
+    "observed_next": 4,
+    "removed_H": 0,
+    "removed_accepted": 0,
+    "removed_rows": 0,
+    "removed_target": 4
+  },
+  "findings": [
+    {
+      "id": "R17_STALE_REVIEW_STATE",
+      "observed": {
+        "limitation": "D R17 audit not yet received; A review preliminary, not D audit; fixed4-step horizon only.",
+        "review_status": "A_PRELIMINARY_REVIEW_PENDING_INDEPENDENT_D_AUDIT"
+      },
+      "recommended": {
+        "d_audit_commit": "b3e7e82511c83cbae2a2d590df9e08d98a82970b",
+        "d_verdict": "LIMITED_ACCEPTANCE_R17_MATERIAL_MEDIATION_WITH_TEMPORAL_JOIN_CORRECTION",
+        "limitation": "D R17 accepted limited corrected fixed-window evidence; not autonomous restoration/cross-generation reproduction; no D04/source admission",
+        "review_status": "A_ACCEPTED_D_LIMITED_R17_WITH_TEMPORAL_JOIN_CORRECTION"
+      },
+      "severity": "consumer_schema_nonblocking_scientific_but_correct_before_R18_consumption"
+    }
+  ],
+  "native_calls": [],
+  "rejected_same_step_count": 31,
+  "reviewed_commit": "43ae84ab6175dbbdc9536303531fccf6900c9dc2",
+  "validation_protocol_unchanged": true
+}

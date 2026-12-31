@@ -1,0 +1,1108 @@
+{
+  "corrected_preregistration_package": {
+    "acceptance_criteria": [
+      "durable consumed-before-step sentinel+dual receipt created/fsynced before verification/step; repeat/tampered returns ALREADY_CONSUMED/INVALID/CLAIM_FAIL without step",
+      "full 84-entry manifest+pins verified and prestate read once/restored from same bytes",
+      "Stage1 qualified ready oldP/q current-edge production writes actual product material with accepted ledger/readback",
+      "Stage2 reads actual Stage1 product material via ledger+readback, computes declared product-type V=X_actual+2*Y_actual, writes signed consumer unit+product material, q-removed output differs",
+      "complete legal post checkpoint/restore/recognition/row scope/old accepted preservation/protected preservation, full evidence files written, candidate credit debited33 and GRANT checked; archived oldP/q outputs if actual R in archived set",
+      "one authorized native execution only after D admission re-review and separate exact A/user authorization; zero-native mock tests are not physics evidence"
+    ],
+    "budget": {
+      "candidate_credit_debit": 33,
+      "d04_closed": false,
+      "explicit_assignments": 33,
+      "legacy_credit_observed_only_on_authorized_run": true,
+      "max_candidate_overlay_edges": 1,
+      "max_native_legacy_steps": 1,
+      "max_total_native_steps": 1,
+      "natural_claim": false,
+      "no_retry": true,
+      "prestate_reset_forbidden": true,
+      "reuse_old_68488_budget": false,
+      "unique_material_cells": 28
+    },
+    "core_path": "artifacts/P1V2_SINGLE_LEGAL_EDGE_EXECUTOR_CORRECTION/p1v2_executor_core.py",
+    "core_sha256": "2c99a114e92eb6875bdd92cdc8264ec50b89d919d865c48751fc6130eaab50d2",
+    "executor_path": "artifacts/P1V2_SINGLE_LEGAL_EDGE_EXECUTOR_CORRECTION/p1v2_executor.py",
+    "executor_sha256": "8d585dfb9bed9ab288275969af49f223e36c81aa4c1fa6f714c181f892215286",
+    "explicit_relation_change_declared": "Old O1 coefficient-type W=P+2Q is replaced in corrected staged executor by product-type V=X_actual+2*Y_actual where X_actual,Y_actual are actual Stage1 accepted production material readbacks; oldP unit product/function X is unchanged; new q contribution is actual q product Y consumed by Stage2.",
+    "fixed_live_claim_root": "/root/chatgpt_asm/artifacts/P1V2_SINGLE_LEGAL_EDGE_EXECUTOR_CORRECTION/live_claim_root",
+    "fixed_live_sentinel_path": "/root/chatgpt_asm/artifacts/P1V2_SINGLE_LEGAL_EDGE_EXECUTOR_CORRECTION/live_claim_root/sentinel.json",
+    "fixed_prestate_path": "artifacts/P1_SINGLE_LEGAL_EDGE_JOINT_W_CONSUMER/p1_prestate_checkpoint.json",
+    "fixed_prestate_sha256": "7bc61ec7a4ba94d20bdde912fe49592ea53d2b296061c64cc939e62bf8c7179a",
+    "live_sentinel_prepared": false,
+    "native_run_authorized": false,
+    "package_id": "P1V2_ONE_SHOT_SINGLE_LEGAL_EDGE_V1",
+    "pin_manifest_path": "artifacts/P1V2_SINGLE_LEGAL_EDGE_EXECUTOR_CORRECTION/p1v2_pin_manifest.json",
+    "pin_manifest_sha256": "ed6483244d24c5a69997a1c0b6a072e8870e37a3680ee3f981ed8c2bc88daacc",
+    "sentinel_template_path": "artifacts/P1V2_SINGLE_LEGAL_EDGE_EXECUTOR_CORRECTION/p1v2_claim_sentinel_template.json",
+    "sentinel_template_sha256": "1a03a6f524c0423d9aed443686bded8ef7ea7739e7def60d6b01caadf3546136",
+    "status": "PREREGISTERED_CORRECTED_VERSION_PENDING_D_ADMISSION_AND_SEPARATE_A_USER_AUTHORIZATION",
+    "stop_conditions": [
+      "sentinel missing/corrupt/forged/already consumed/receipt preexisting -> fail before step",
+      "pin manifest/source/prestate mismatch or restore failure -> stop after consumed claim",
+      "legacy u1r.step exception/interrupt -> stop/exception consumed, no retry",
+      "post-legacy recognized units not [0,12], not ready, or P/Q changed",
+      "no blank span; any planned cell protected conflict -> atomic STOP no protected overwrite",
+      "production/feedback readback or Stage1/Stage2 ledger mismatch",
+      "q-removed consumer product equals actual consumer product -> STOP_NEGATIVE_Q_INSENSITIVE / completion gate fail",
+      "final legal/checkpoint restore/recognition/row-scope/old-accepted/protected failure or insufficient credit",
+      "any unexpected exception -> consumed stop, no retry"
+    ]
+  },
+  "correction_summary": {
+    "D_P1_01": "Durable sentinel+dual receipts created/fsynced and sentinel rewritten CONSUMED before any pin/prestate/step; missing/corrupt/forged/already/receipt-present fail before step; repeat/tamper/exception consume and never second call; candidate entry verifies pin manifest+all pins and single prestate byte buffer reused.",
+    "D_P1_02": "Explicit Stage1 writes actual source product material and records accepted-production ledger/material readback; Stage2 reads actual Stage1 product material (ledger mismatch rejected), defines explicit product-type relation V=X_actual+2*Y_actual (not old coefficient W=P+2Q), writes signed consumer unit and consumer product material; blocked q production and altered material controls reject; q-removed sensitivity required for COMPLETED.",
+    "D_P1_03": "COMPLETED gate checks legal/post checkpoint restore/old accepted preservation/row scope/protected preservation/final recognition/q sensitivity/archived match; evidence export writes full prestate/legacy-after/post checkpoint bytes, legacy obs, ledgers, result; failures/exception/STOP also export evidence and consume; candidate credit=33 explicit assignments, unique cells28, credit debited (53248->53215 in mock), GRANT check; D04 not passed; archive loader single verified buffer no re-read."
+  },
+  "deliverable_kind": "zero-native P1-v2 corrected executor: durable consumed-before-step claim, staged accepted-production consumer, full evidence/credit closure, single-buffer archive gate; isolated non-physics mock tests only",
+  "evidence_gate": {
+    "archive_gate": {
+      "bytes_read_once": 132119,
+      "gzip_sha256": "4b938e583df5334783964badc241ccb0b234dada79842f7012c4936964fab04c",
+      "logical_sha256": "519b0ad2ba027f3aaaaa5a7f233427808ce6cf781aeae931a89763293747fa80",
+      "ok": true,
+      "rows": 320,
+      "unique_keys": 320
+    },
+    "engineering_negative_controls": {
+      "actual_archive_gate_ok": true,
+      "empty_archive_structured_fail": true,
+      "empty_evidence_root_rejected": true,
+      "first_row_only_archive_structured_fail": true,
+      "missing_archive_structured_fail": true,
+      "unrelated_archive_structured_fail": true
+    },
+    "manifest_pin_count": 84,
+    "ok": true,
+    "pins": {
+      "file_count": 88,
+      "files": {
+        "artifacts/K1_CONTRIBUTION_PRESERVING_RECOMBINATION/K1_CONTRACT.md": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "artifacts/K1_CONTRIBUTION_PRESERVING_RECOMBINATION/k1_contribution_checker.py": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "artifacts/K1_CONTRIBUTION_PRESERVING_RECOMBINATION/k1_result.json": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "artifacts/K1_CONTRIBUTION_PRESERVING_RECOMBINATION/test_k1_contribution.py": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "artifacts/L1_AGGREGATE_SIDE_OBSERVATION_CONSUMER_CONSTRUCTION/K1_CONTRACT.md": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "artifacts/L1_AGGREGATE_SIDE_OBSERVATION_CONSUMER_CONSTRUCTION/l1_consumer_checker.py": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "artifacts/L1_AGGREGATE_SIDE_OBSERVATION_CONSUMER_CONSTRUCTION/l1_result.json": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "artifacts/L1_AGGREGATE_SIDE_OBSERVATION_CONSUMER_CONSTRUCTION/test_l1_consumer.py": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "artifacts/M8_MINIMAL_UNIT_WHOLE_COMPOSITION/m8_candidate.py": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "artifacts/N1_HISTORICAL_CONTRIBUTION_RETENTION_UNDER_SOURCE_LOSS/N1_CONTRACT.md": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "artifacts/N1_HISTORICAL_CONTRIBUTION_RETENTION_UNDER_SOURCE_LOSS/n1_result.json": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "artifacts/N1_HISTORICAL_CONTRIBUTION_RETENTION_UNDER_SOURCE_LOSS/n1_retention_checker.py": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "artifacts/N1_HISTORICAL_CONTRIBUTION_RETENTION_UNDER_SOURCE_LOSS/test_n1_retention.py": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "artifacts/O1_JOINT_OLD_P_FUNCTION_AND_NEW_Q_CONTRIBUTION/O1_CONTRACT.md": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "artifacts/O1_JOINT_OLD_P_FUNCTION_AND_NEW_Q_CONTRIBUTION/o1_joint_checker.py": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "artifacts/O1_JOINT_OLD_P_FUNCTION_AND_NEW_Q_CONTRIBUTION/o1_result.json": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "artifacts/O1_JOINT_OLD_P_FUNCTION_AND_NEW_Q_CONTRIBUTION/test_o1_joint.py": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "artifacts/P1V2_SINGLE_LEGAL_EDGE_EXECUTOR_CORRECTION/p1v2_claim_sentinel_template.json": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "artifacts/P1V2_SINGLE_LEGAL_EDGE_EXECUTOR_CORRECTION/p1v2_executor.py": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "artifacts/P1V2_SINGLE_LEGAL_EDGE_EXECUTOR_CORRECTION/p1v2_executor_core.py": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "artifacts/P1V2_SINGLE_LEGAL_EDGE_EXECUTOR_CORRECTION/p1v2_pin_manifest.json": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "artifacts/P1V2_SINGLE_LEGAL_EDGE_EXECUTOR_CORRECTION/p1v2_test_harness.py": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "artifacts/P1_SINGLE_LEGAL_EDGE_JOINT_W_CONSUMER/P1_CONTRACT.md": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "artifacts/P1_SINGLE_LEGAL_EDGE_JOINT_W_CONSUMER/p1_candidate_edge.py": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "artifacts/P1_SINGLE_LEGAL_EDGE_JOINT_W_CONSUMER/p1_edge_checker.py": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "artifacts/P1_SINGLE_LEGAL_EDGE_JOINT_W_CONSUMER/p1_prestate_checkpoint.json": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "artifacts/P1_SINGLE_LEGAL_EDGE_JOINT_W_CONSUMER/p1_result.json": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "artifacts/P1_SINGLE_LEGAL_EDGE_JOINT_W_CONSUMER/test_p1_edge.py": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "mathematics/L1_AGGREGATE_SIDE_OBSERVATION_MATERIAL_CONSUMER_AND_CAPACITY_BOUND.md": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "mathematics/N1_SOURCE_LOSS_HISTORICAL_CONTRIBUTION_RETENTION_AND_PROVENANCE_BOUND.md": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "mathematics/O1_JOINT_OLD_P_FUNCTION_AND_NEW_Q_CONTRIBUTION_AND_CAPACITY_BOUND.md": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "mathematics/P1_SINGLE_LEGAL_EDGE_EVIDENCE_GAP_AND_PREREGISTRATION_BOUND.md": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/D_F1_UNIFIED_PHYSICS_FOUNDATION_INDEPENDENT_AUDIT.md": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/D_F2_INHERITANCE_EQUIVALENCE_FOUNDATION_INDEPENDENT_AUDIT.md": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/D_G1_CROSS_STRUCTURE_CLOSED_SIMULATION_INDEPENDENT_AUDIT.md": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/D_H1_MINIMAL_UNIT_STRUCTURAL_REFUTATION_INDEPENDENT_AUDIT.md": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/D_J1_SHA256SUMS": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/D_J1_SPECIFIC_RELATION_REACHABILITY_INDEPENDENT_AUDIT.md": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/D_K1_CONTRIBUTION_PRESERVING_RECOMBINATION_INDEPENDENT_AUDIT.md": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/D_K1_SHA256SUMS": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/D_L1_AGGREGATE_SIDE_OBSERVATION_CONSUMER_INDEPENDENT_AUDIT.md": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/D_L1_SHA256SUMS": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/D_M1_FFFM_INDEPENDENT_AUDIT.md": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/D_M2_IFM_STRUCTURAL_INDEPENDENT_AUDIT.md": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/D_M3_UNIFIED_ACTIVE_INDEPENDENT_AUDIT.md": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/D_M4_JOINT_PRODUCTION_INDEPENDENT_AUDIT.md": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/D_M5_ACCEPTED_WRITE_VERSIONED_INDEPENDENT_AUDIT.md": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/D_M6_ENDOGENOUS_ENTRY_UNIFIED_INDEPENDENT_AUDIT.md": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/D_M7_COMMON_STATE_BLANK_ORIGIN_INDEPENDENT_AUDIT.md": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/D_M8_MATERIAL_LIFECYCLE_INDEPENDENT_AUDIT.md": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/D_N1_HISTORICAL_CONTRIBUTION_RETENTION_INDEPENDENT_AUDIT.md": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/D_N1_SHA256SUMS": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/D_O1_JOINT_OLD_P_FUNCTION_AND_NEW_Q_CONTRIBUTION_INDEPENDENT_AUDIT.md": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/D_O1_OPENING_OLD_P_ARCHIVE_ANCHOR.md": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/D_O1_OPENING_SHA256SUMS": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/D_O1_SHA256SUMS": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/D_P1_SHA256SUMS": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/D_P1_SINGLE_LEGAL_EDGE_PREREGISTRATION_INDEPENDENT_AUDIT.md": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/L1_AGGREGATE_SIDE_OBSERVATION_CONSUMER_REPORT.md": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/N1_SOURCE_LOSS_HISTORICAL_CONTRIBUTION_RETENTION_REPORT.md": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/O1_JOINT_OLD_P_FUNCTION_AND_NEW_Q_CONTRIBUTION_REPORT.md": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/P1_SINGLE_LEGAL_EDGE_PREREGISTRATION_REPORT.md": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/d_f1_independent_result.json.gz": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/d_f2_independent_result.json.gz": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/d_g1_independent_result.json": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/d_h1_independent_result.json": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/d_j1_independent_result.json": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/d_k1_independent_result.json": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/d_l1_independent_result.json": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/d_m1_independent_result.json": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/d_m2_independent_result.json.gz": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/d_m3_independent_result.json.gz": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/d_m4_independent_result.json.gz": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/d_m5_independent_result.json.gz": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/d_m6_independent_result.json.gz": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/d_m7_independent_result.json.gz": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/d_m8_independent_result.json.gz": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/d_n1_independent_result.json": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/d_o1_independent_result.json": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/d_o1_opening_old_p_archive_anchor.json": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/d_p1_independent_result.json": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/verify_j1_independent.py": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/verify_k1_independent.py": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/verify_l1_independent.py": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/verify_n1_independent.py": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/verify_o1_independent.py": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/verify_o1_old_p_archive_anchor.py": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/verify_p1_independent.py": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        }
+      },
+      "ok": true
+    },
+    "strict_state_controls": {
+      "all_d_h1_11_rejected": true,
+      "all_extra_type_negatives_rejected": true,
+      "all_nonfinite_rejected": true,
+      "d_h1_11_state_negatives": [
+        {
+          "case": "negative_token",
+          "error": "ValueError",
+          "rejected": true
+        },
+        {
+          "case": "surrogate_token",
+          "error": "ValueError",
+          "rejected": true
+        },
+        {
+          "case": "out_of_range_token",
+          "error": "ValueError",
+          "rejected": true
+        },
+        {
+          "case": "cursor_gt_eof",
+          "error": "ValueError",
+          "rejected": true
+        },
+        {
+          "case": "credit_gt_GRANT",
+          "error": "ValueError",
+          "rejected": true
+        },
+        {
+          "case": "tick_overflow",
+          "error": "ValueError",
+          "rejected": true
+        },
+        {
+          "case": "illegal_S",
+          "error": "ValueError",
+          "rejected": true
+        },
+        {
+          "case": "negative_BORN",
+          "error": "ValueError",
+          "rejected": true
+        },
+        {
+          "case": "live_HOLE",
+          "error": "ValueError",
+          "rejected": true
+        },
+        {
+          "case": "epoch_overflow",
+          "error": "ValueError",
+          "rejected": true
+        },
+        {
+          "case": "free_nonhole",
+          "error": "ValueError",
+          "rejected": true
+        }
+      ],
+      "deep_freeze_isolated": true,
+      "duplicate_key_rejected": true,
+      "extra_type_negatives": [
+        {
+          "case": "tick_bool",
+          "error": "ValueError",
+          "rejected": true
+        },
+        {
+          "case": "credit_float",
+          "error": "ValueError",
+          "rejected": true
+        },
+        {
+          "case": "token_float",
+          "error": "ValueError",
+          "rejected": true
+        },
+        {
+          "case": "profile_list",
+          "error": "ValueError",
+          "rejected": true
+        },
+        {
+          "case": "row_bool",
+          "error": "ValueError",
+          "rejected": true
+        }
+      ],
+      "frozen_historyworld_restore_legal": true,
+      "nonfinite_rejected": {
+        "-Infinity": true,
+        "Infinity": true,
+        "NaN": true
+      },
+      "valid_base_restored": true
+    }
+  },
+  "mock_control_tests": {
+    "entry_guards": {
+      "live_sentinel_absent": true,
+      "mock_mode_refuses_real_u1r_step": "PermissionError",
+      "production_wrong_auth": "PermissionError",
+      "template_present": true
+    },
+    "exception_consumes": {
+      "evidence_present": true,
+      "first_status": "P1V2_STOP_LEGACY_EXCEPTION",
+      "second_status": "P1V2_ALREADY_CONSUMED",
+      "stub_calls": 1
+    },
+    "forged_receipt": {
+      "claim_error": {
+        "error": "receipt_already_exists"
+      },
+      "status": "P1V2_CLAIM_FAIL_CLOSED",
+      "stub_calls": 0
+    },
+    "forged_sentinel_auth": {
+      "stub_calls": 0,
+      "tampered_sentinel_error": "sentinel_field_mismatch:candidate_executor_sha256",
+      "tampered_sentinel_status": "P1V2_SENTINEL_INVALID_OR_MISSING",
+      "wrong_auth_exception": "PermissionError"
+    },
+    "positive_and_durability": {
+      "V": [
+        2,
+        0,
+        0
+      ],
+      "X": [
+        1,
+        0,
+        2
+      ],
+      "Y": [
+        2,
+        0,
+        2
+      ],
+      "checkpoints_restorable": true,
+      "consumer_product": [
+        1,
+        0,
+        0
+      ],
+      "evidence_files": {
+        "legacy_after.checkpoint": {
+          "bytes": 1976,
+          "sha256": "7bc61ec7a4ba94d20bdde912fe49592ea53d2b296061c64cc939e62bf8c7179a"
+        },
+        "legacy_obs.json": {
+          "bytes": 16,
+          "sha256": "b5c663fb6c7a4d5cc0b4eae53c0497ad8b9469c42d72bf175540ff49de49fe8b"
+        },
+        "poststate.checkpoint": {
+          "bytes": 1976,
+          "sha256": "35cd2eb2304fbeb62edfb4ddcab3e4b13752f0eb755ef9481637ead134ba95e6"
+        },
+        "prestate.checkpoint": {
+          "bytes": 1976,
+          "sha256": "7bc61ec7a4ba94d20bdde912fe49592ea53d2b296061c64cc939e62bf8c7179a"
+        },
+        "result.json_present_on_disk": true
+      },
+      "evidence_on_disk": true,
+      "explicit_assignment_count": 33,
+      "first_status": "P1V2_COMPLETED",
+      "mock_evidence_export_example": {
+        "legacy_after_checkpoint_b64": "eyJpbWFnZSI6eyJiYXNlIjp7ImNyZWRpdCI6NTMyNDgsImN1cnNvciI6MCwicHJvZmlsZSI6ImNvbXBhdCIsInJvd3MiOltbMSwyLDkwLDAsMSwwLDAsNTE1LDAsMiwxLDAsMCwyLDEsMCwwLDIsMSwwLDAsMiwxLDAsMCwyLDEsMCwwLDIsMSwwLDAsMiwxLDAsMCwyLDEsMCwwLDIsMSwwLDAsMiwxLDAsMCwyLDEsMCwwLDIsMSwwLDAsMCwyLDAsMCwyLDEsMCwwLDIsMSwwLDAsMiwxLDAsMCwyLDEsMCwwLDIsMSwwLDAsMiwxLDAsMCwyLDEsMCwwLDIsMSwwLDAsMiwxLDAsMCwyLDEsMCwwLDBdLFsxLDEsMCwwLDAsMCw1MTMsMCwwLDEsMCwyLDIsMSwwLDAsMiwzLDMsMywyLDEsMSwxLDAsMSwwLDEsMCwzLDMsMywwLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDIsMiwyLDIsMiwyLDMsMywwXSxbMCwwLDAsMCwwLDAsMCwwLDAsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDBdXSwic2NoZW1hIjoiVTEtUi1HMC92MSIsInRhcGUiOlsyLDExMTQxMTIsMTExNDExMiwxMTE0MTEyLDExMTQxMTIsMTExNDExMiwxMTE0MTEyLDExMTQxMTIsMTExNDExMiwxMTE0MTEyLDExMTQxMTIsMTExNDExMiwxMTE0MTEyLDExMTQxMTIsMTExNDExMiwxMTE0MTEyLDExMTQxMTIsMTExNDExMiwxMTE0MTEyLDExMTQxMTIsMTExNDExMiwxMTE0MTEyLDExMTQxMTIsMTExNDExMiwxMTE0MTEyLDExMTQxMTIsMTExNDExMiwxMTE0MTEyLDExMTQxMTIsMTExNDExMiwxMTE0MTEyLDExMTQxMTIsMTExNDExMiwxMTE0MTEyLDExMTQxMTIsMTExNDExMiwxMTE0MTEyLDExMTQxMTIsMTExNDExMiwxMTE0MTEyLDExMTQxMTIsMTExNDExMiwxMTE0MTEyLDExMTQxMTIsMTExNDExMiwxMTE0MTEyLDExMTQxMTIsMTExNDExMiwxMTE0MTEyLDExMTQxMTIsMTExNDExMiwxMTE0MTEyLDExMTQxMTIsMTExNDExMiwxMTE0MTEyLDExMTQxMTIsMTExNDExMiwxMTE0MTEyLDExMTQxMTIsMTExNDExMiwxMTE0MTEyLDExMTQxMTIsMTExNDExMiwxMTE0MTEyXSwidGljayI6Mn0sImhpc3RvcnkiOltbMSwyLDkwLDAsMSwwLDAsNTE1LDAsMiwxLDAsMCwyLDEsMCwwLDIsMSwwLDAsMiwxLDAsMCwyLDEsMCwwLDIsMSwwLDAsMiwxLDAsMCwyLDEsMCwwLDIsMSwwLDAsMiwxLDAsMCwyLDEsMCwwLDIsMSwwLDAsMCwyLDAsMCwyLDEsMCwwLDIsMSwwLDAsMiwxLDAsMCwyLDEsMCwwLDIsMSwwLDAsMiwxLDAsMCwyLDEsMCwwLDIsMSwwLDAsMiwxLDAsMCwyLDEsMCwwLDBdLFsxLDEsMCwwLDAsMCw1MTMsMCwwLDEsMCwyLDIsMSwwLDAsMiwzLDMsMywyLDEsMSwxLDAsMSwwLDEsMCwzLDMsMywwLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDIsMiwyLDIsMiwyLDMsMywwXSxbMCwwLDAsMCwwLDAsMCwwLDAsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDBdXSwic2NoZW1hIjoiVTEtUi1HMS92MSJ9LCJzaGEyNTYiOiJhMjUyNGZmZGRkZGQ0Nzk4OGQ5ZjcwODYzZGMzMDQ5MjE1YjhjMjZkZTYxNTBjNjI5ZjYyYWQ1YjBjNDliZmI2In0=",
+        "legacy_obs": {
+          "accepted": []
+        },
+        "note": "mock control evidence only; NOT physics/native result",
+        "poststate_checkpoint_b64": "eyJpbWFnZSI6eyJiYXNlIjp7ImNyZWRpdCI6NTMyMTUsImN1cnNvciI6MCwicHJvZmlsZSI6ImNvbXBhdCIsInJvd3MiOltbMSwyLDkwLDAsMSwwLDAsNTE1LDAsMiwxLDAsMCwyLDEsMCwwLDIsMSwwLDAsMiwxLDAsMCwyLDEsMCwwLDIsMSwwLDAsMiwxLDAsMCwyLDEsMCwwLDIsMSwwLDAsMiwxLDAsMCwyLDEsMCwwLDIsMSwwLDAsMCwyLDAsMCwyLDEsMCwwLDIsMSwwLDAsMiwxLDAsMCwyLDEsMCwwLDIsMSwwLDAsMiwxLDAsMCwyLDEsMCwwLDIsMSwwLDAsMiwxLDAsMCwyLDEsMCwwLDBdLFsxLDEsMCwwLDAsMCw1MTMsMCwwLDEsMCwyLDIsMSwxLDAsMiwxLDAsMiwyLDEsMSwxLDAsMSwxLDEsMCwyLDAsMiwwLDEsMiwwLDAsMSwxLDIsMiwxLDAsMCwxLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDAsMSwyLDAsMSwyLDMsMywwXSxbMCwwLDAsMCwwLDAsMCwwLDAsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDBdXSwic2NoZW1hIjoiVTEtUi1HMC92MSIsInRhcGUiOlsyLDExMTQxMTIsMTExNDExMiwxMTE0MTEyLDExMTQxMTIsMTExNDExMiwxMTE0MTEyLDExMTQxMTIsMTExNDExMiwxMTE0MTEyLDExMTQxMTIsMTExNDExMiwxMTE0MTEyLDExMTQxMTIsMTExNDExMiwxMTE0MTEyLDExMTQxMTIsMTExNDExMiwxMTE0MTEyLDExMTQxMTIsMTExNDExMiwxMTE0MTEyLDExMTQxMTIsMTExNDExMiwxMTE0MTEyLDExMTQxMTIsMTExNDExMiwxMTE0MTEyLDExMTQxMTIsMTExNDExMiwxMTE0MTEyLDExMTQxMTIsMTExNDExMiwxMTE0MTEyLDExMTQxMTIsMTExNDExMiwxMTE0MTEyLDExMTQxMTIsMTExNDExMiwxMTE0MTEyLDExMTQxMTIsMTExNDExMiwxMTE0MTEyLDExMTQxMTIsMTExNDExMiwxMTE0MTEyLDExMTQxMTIsMTExNDExMiwxMTE0MTEyLDExMTQxMTIsMTExNDExMiwxMTE0MTEyLDExMTQxMTIsMTExNDExMiwxMTE0MTEyLDExMTQxMTIsMTExNDExMiwxMTE0MTEyLDExMTQxMTIsMTExNDExMiwxMTE0MTEyLDExMTQxMTIsMTExNDExMiwxMTE0MTEyXSwidGljayI6Mn0sImhpc3RvcnkiOltbMSwyLDkwLDAsMSwwLDAsNTE1LDAsMiwxLDAsMCwyLDEsMCwwLDIsMSwwLDAsMiwxLDAsMCwyLDEsMCwwLDIsMSwwLDAsMiwxLDAsMCwyLDEsMCwwLDIsMSwwLDAsMiwxLDAsMCwyLDEsMCwwLDIsMSwwLDAsMCwyLDAsMCwyLDEsMCwwLDIsMSwwLDAsMiwxLDAsMCwyLDEsMCwwLDIsMSwwLDAsMiwxLDAsMCwyLDEsMCwwLDIsMSwwLDAsMiwxLDAsMCwyLDEsMCwwLDBdLFsxLDEsMCwwLDAsMCw1MTMsMCwwLDEsMCwyLDIsMSwwLDAsMiwzLDMsMywyLDEsMSwxLDAsMSwwLDEsMCwzLDMsMywwLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDIsMiwyLDIsMiwyLDMsMywwXSxbMCwwLDAsMCwwLDAsMCwwLDAsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDBdXSwic2NoZW1hIjoiVTEtUi1HMS92MSJ9LCJzaGEyNTYiOiJjYTE1N2Y1NjlhZGIyN2ViMGQ4YmU1MTFlZGU2N2VlYjBiM2FkNTZhMjQwODhhYjBjMWZlMWU1NjYzODEwZTRlIn0=",
+        "prestate_checkpoint_b64": "eyJpbWFnZSI6eyJiYXNlIjp7ImNyZWRpdCI6NTMyNDgsImN1cnNvciI6MCwicHJvZmlsZSI6ImNvbXBhdCIsInJvd3MiOltbMSwyLDkwLDAsMSwwLDAsNTE1LDAsMiwxLDAsMCwyLDEsMCwwLDIsMSwwLDAsMiwxLDAsMCwyLDEsMCwwLDIsMSwwLDAsMiwxLDAsMCwyLDEsMCwwLDIsMSwwLDAsMiwxLDAsMCwyLDEsMCwwLDIsMSwwLDAsMCwyLDAsMCwyLDEsMCwwLDIsMSwwLDAsMiwxLDAsMCwyLDEsMCwwLDIsMSwwLDAsMiwxLDAsMCwyLDEsMCwwLDIsMSwwLDAsMiwxLDAsMCwyLDEsMCwwLDBdLFsxLDEsMCwwLDAsMCw1MTMsMCwwLDEsMCwyLDIsMSwwLDAsMiwzLDMsMywyLDEsMSwxLDAsMSwwLDEsMCwzLDMsMywwLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDIsMiwyLDIsMiwyLDMsMywwXSxbMCwwLDAsMCwwLDAsMCwwLDAsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDBdXSwic2NoZW1hIjoiVTEtUi1HMC92MSIsInRhcGUiOlsyLDExMTQxMTIsMTExNDExMiwxMTE0MTEyLDExMTQxMTIsMTExNDExMiwxMTE0MTEyLDExMTQxMTIsMTExNDExMiwxMTE0MTEyLDExMTQxMTIsMTExNDExMiwxMTE0MTEyLDExMTQxMTIsMTExNDExMiwxMTE0MTEyLDExMTQxMTIsMTExNDExMiwxMTE0MTEyLDExMTQxMTIsMTExNDExMiwxMTE0MTEyLDExMTQxMTIsMTExNDExMiwxMTE0MTEyLDExMTQxMTIsMTExNDExMiwxMTE0MTEyLDExMTQxMTIsMTExNDExMiwxMTE0MTEyLDExMTQxMTIsMTExNDExMiwxMTE0MTEyLDExMTQxMTIsMTExNDExMiwxMTE0MTEyLDExMTQxMTIsMTExNDExMiwxMTE0MTEyLDExMTQxMTIsMTExNDExMiwxMTE0MTEyLDExMTQxMTIsMTExNDExMiwxMTE0MTEyLDExMTQxMTIsMTExNDExMiwxMTE0MTEyLDExMTQxMTIsMTExNDExMiwxMTE0MTEyLDExMTQxMTIsMTExNDExMiwxMTE0MTEyLDExMTQxMTIsMTExNDExMiwxMTE0MTEyLDExMTQxMTIsMTExNDExMiwxMTE0MTEyLDExMTQxMTIsMTExNDExMiwxMTE0MTEyXSwidGljayI6Mn0sImhpc3RvcnkiOltbMSwyLDkwLDAsMSwwLDAsNTE1LDAsMiwxLDAsMCwyLDEsMCwwLDIsMSwwLDAsMiwxLDAsMCwyLDEsMCwwLDIsMSwwLDAsMiwxLDAsMCwyLDEsMCwwLDIsMSwwLDAsMiwxLDAsMCwyLDEsMCwwLDIsMSwwLDAsMCwyLDAsMCwyLDEsMCwwLDIsMSwwLDAsMiwxLDAsMCwyLDEsMCwwLDIsMSwwLDAsMiwxLDAsMCwyLDEsMCwwLDIsMSwwLDAsMiwxLDAsMCwyLDEsMCwwLDBdLFsxLDEsMCwwLDAsMCw1MTMsMCwwLDEsMCwyLDIsMSwwLDAsMiwzLDMsMywyLDEsMSwxLDAsMSwwLDEsMCwzLDMsMywwLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDIsMiwyLDIsMiwyLDMsMywwXSxbMCwwLDAsMCwwLDAsMCwwLDAsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDMsMywzLDBdXSwic2NoZW1hIjoiVTEtUi1HMS92MSJ9LCJzaGEyNTYiOiJhMjUyNGZmZGRkZGQ0Nzk4OGQ5ZjcwODYzZGMzMDQ5MjE1YjhjMjZkZTYxNTBjNjI5ZjYyYWQ1YjBjNDliZmI2In0=",
+        "stage1_ledger": [
+          {
+            "accepted": true,
+            "base": 0,
+            "input_R": [
+              2,
+              0,
+              2
+            ],
+            "material_digest_after": "ec9e0286eec219f81dea8faf47fdef604d1762e0dd37f79892522b91a425e7fc",
+            "material_readback": [
+              1,
+              0,
+              2
+            ],
+            "product_cells": [
+              8,
+              9,
+              10
+            ],
+            "read_window": "row1_material_product_cells",
+            "rule_coeffs": [
+              0,
+              2,
+              2
+            ],
+            "source": "oldP",
+            "writes": [
+              [
+                8,
+                1
+              ],
+              [
+                9,
+                0
+              ],
+              [
+                10,
+                2
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                5,
+                1
+              ]
+            ]
+          },
+          {
+            "accepted": true,
+            "base": 12,
+            "input_R": [
+              2,
+              0,
+              2
+            ],
+            "material_digest_after": "f69bcd90f132dba42f10fd31d0ec69e6224b89da0cc4610c579ae20b4aa88b47",
+            "material_readback": [
+              2,
+              0,
+              2
+            ],
+            "product_cells": [
+              20,
+              21,
+              22
+            ],
+            "read_window": "row1_material_product_cells",
+            "rule_coeffs": [
+              1,
+              1,
+              0
+            ],
+            "source": "q",
+            "writes": [
+              [
+                20,
+                2
+              ],
+              [
+                21,
+                0
+              ],
+              [
+                22,
+                2
+              ],
+              [
+                12,
+                0
+              ],
+              [
+                12,
+                1
+              ],
+              [
+                17,
+                1
+              ]
+            ]
+          }
+        ],
+        "stage2_ledger": {
+          "V": [
+            2,
+            0,
+            0
+          ],
+          "V_q0": [
+            1,
+            0,
+            2
+          ],
+          "X": [
+            1,
+            0,
+            2
+          ],
+          "Y": [
+            2,
+            0,
+            2
+          ],
+          "consumer_base": 24,
+          "consumer_f": [
+            1,
+            0,
+            2,
+            2
+          ],
+          "consumer_p": [
+            1,
+            2,
+            0,
+            0
+          ],
+          "consumer_product": [
+            1,
+            0,
+            0
+          ],
+          "q_changes_consumer_product": true,
+          "q_removed_product": [
+            0,
+            1,
+            1
+          ],
+          "reads": [
+            {
+              "base": 0,
+              "cells": [
+                8,
+                9,
+                10
+              ],
+              "ledger_values": [
+                1,
+                0,
+                2
+              ],
+              "source": "oldP",
+              "values": [
+                1,
+                0,
+                2
+              ]
+            },
+            {
+              "base": 12,
+              "cells": [
+                20,
+                21,
+                22
+              ],
+              "ledger_values": [
+                2,
+                0,
+                2
+              ],
+              "source": "q",
+              "values": [
+                2,
+                0,
+                2
+              ]
+            }
+          ],
+          "relation": "V = X_actual + 2*Y_actual (product-type; not O1 coefficient W=P+2Q)",
+          "setup_cells": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            35,
+            84,
+            85,
+            86,
+            87,
+            88,
+            89
+          ],
+          "source_binding": "Stage1 accepted production material readback",
+          "writes": [
+            [
+              24,
+              1
+            ],
+            [
+              25,
+              2
+            ],
+            [
+              26,
+              0
+            ],
+            [
+              27,
+              0
+            ],
+            [
+              28,
+              1
+            ],
+            [
+              29,
+              0
+            ],
+            [
+              30,
+              2
+            ],
+            [
+              31,
+              2
+            ],
+            [
+              35,
+              1
+            ],
+            [
+              84,
+              0
+            ],
+            [
+              85,
+              1
+            ],
+            [
+              86,
+              2
+            ],
+            [
+              87,
+              0
+            ],
+            [
+              88,
+              1
+            ],
+            [
+              89,
+              2
+            ],
+            [
+              32,
+              1
+            ],
+            [
+              33,
+              0
+            ],
+            [
+              34,
+              0
+            ],
+            [
+              24,
+              0
+            ],
+            [
+              24,
+              1
+            ],
+            [
+              29,
+              1
+            ]
+          ]
+        }
+      },
+      "mode": "MOCK_STUB_NOT_PHYSICS_CONTROL_ONLY",
+      "native_step_calls": 0,
+      "no_additional_stub_calls_after_tamper": true,
+      "old_accepted_fields_preserved": true,
+      "physics_execution": false,
+      "post_checkpoint_restore": true,
+      "post_row_scope_ok": true,
+      "protected_material_preserved": true,
+      "q_changes_consumer_product": true,
+      "q_removed_product": [
+        0,
+        1,
+        1
+      ],
+      "receipt_a_deleted_status": "P1V2_ALREADY_CONSUMED",
+      "recognized_final": [
+        0,
+        12,
+        24
+      ],
+      "resource_cost": {
+        "GRANT": 53248,
+        "candidate_cost": 33,
+        "candidate_credit_per_assignment": 1,
+        "credit_after": 53215,
+        "d04_closed": false,
+        "legacy_credit": 53248,
+        "note": "explicit abstract credit debit per assignment; unique cells=28, explicit assignments=33; not D04 proof"
+      },
+      "second_status": "P1V2_ALREADY_CONSUMED",
+      "sentinel_corrupted_status": "P1V2_SENTINEL_INVALID_OR_MISSING",
+      "sentinel_deleted_error": "sentinel_missing",
+      "sentinel_deleted_status": "P1V2_SENTINEL_INVALID_OR_MISSING",
+      "stage1_all_accepted": true,
+      "stage1_ledger_entries": 2,
+      "stage2_reads": [
+        {
+          "base": 0,
+          "cells": [
+            8,
+            9,
+            10
+          ],
+          "ledger_values": [
+            1,
+            0,
+            2
+          ],
+          "source": "oldP",
+          "values": [
+            1,
+            0,
+            2
+          ]
+        },
+        {
+          "base": 12,
+          "cells": [
+            20,
+            21,
+            22
+          ],
+          "ledger_values": [
+            2,
+            0,
+            2
+          ],
+          "source": "q",
+          "values": [
+            2,
+            0,
+            2
+          ]
+        }
+      ],
+      "stage2_relation": "V = X_actual + 2*Y_actual (product-type; not O1 coefficient W=P+2Q)",
+      "state_legal": true,
+      "step_function_calls": 1,
+      "unique_material_cells": 28
+    },
+    "protected_conflict": {
+      "conflict_cells": [
+        84
+      ],
+      "first_status": "P1V2_STOP_PROTECTED_CONFLICT_ATOMIC",
+      "second_status": "P1V2_ALREADY_CONSUMED",
+      "stage1_ledger_present": true,
+      "stub_calls": 1
+    },
+    "staged_controls": {
+      "blocked_q_has_no_q_accepted": true,
+      "blocked_q_status": "P1V2_STOP_MISSING_Q_ACCEPTED_PRODUCTION",
+      "insensitive_completion_failed_check": "q_changes_consumer_product",
+      "insensitive_completion_gate_status": "P1V2_STOP_NEGATIVE_COMPLETION_GATE_FAIL",
+      "material_mismatch_error": "stage2_material_ledger_mismatch",
+      "material_mismatch_status": "P1V2_STOP_STAGE2_READ_OR_LEDGER"
+    }
+  },
+  "native_step_calls": 0,
+  "natural_run": false,
+  "physics_execution": false,
+  "ready_to_run": false,
+  "real_u1r_step_forbidden_calls": 0,
+  "role": "B/C/Codex",
+  "status": "P1V2_EXECUTOR_CORRECTION_AND_MOCK_CONTROL_FLOW_DELIVERED",
+  "task": "P1V2_SINGLE_LEGAL_EDGE_ONE_SHOT_EXECUTOR_AND_ACCEPTED_PRODUCTION_CONSUMER_CORRECTION"
+}

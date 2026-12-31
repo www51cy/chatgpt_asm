@@ -1,0 +1,3117 @@
+{
+  "baseline": {
+    "B_identity_after_step1": {
+      "F": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "P": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "boundary_material_hash_per_step": [
+      "ba3286a0cf31716d34e89070040f67fa805367e8a7df3690c60fca36b96fbc59",
+      "53e0ee85d8df5d1ee6d08d25bc8d5f7c6ca978709c1a915e09e861b79309829e",
+      "1c32a110f0fec91b4c8f8b32fd28d1a7bbe5f1e406eed7512938044cdc3be456",
+      "ba3286a0cf31716d34e89070040f67fa805367e8a7df3690c60fca36b96fbc59"
+    ],
+    "complete_output_map": {
+      "80": 1,
+      "81": 2,
+      "82": 1
+    },
+    "feedback_count_per_step": [
+      1,
+      2,
+      2,
+      2
+    ],
+    "formation_step1_B_from_public_output": true,
+    "map_constant_all_steps": true,
+    "outputs_per_step": [
+      [
+        1,
+        2,
+        1
+      ],
+      [
+        1,
+        2,
+        1
+      ],
+      [
+        1,
+        2,
+        1
+      ],
+      [
+        1,
+        2,
+        1
+      ]
+    ],
+    "producer_count_per_step": [
+      1,
+      2,
+      2,
+      2
+    ],
+    "steps": [
+      {
+        "credit": 23395,
+        "event_counts": {
+          "M2_FEEDBACK": 1,
+          "M2_FORM": 1,
+          "M2_PRODUCE": 1
+        },
+        "events": [
+          {
+            "identity": [
+              1,
+              0,
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              "M2_P"
+            ],
+            "kind": "M2_PRODUCE",
+            "output_map": [
+              [
+                80,
+                81,
+                82
+              ],
+              [
+                1,
+                2,
+                1
+              ]
+            ],
+            "reads": {
+              "F": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "P": [
+                1,
+                0,
+                0,
+                0
+              ]
+            },
+            "step_tick": 1,
+            "token_new": 0,
+            "token_old": 1,
+            "writes": [
+              {
+                "cell": 80,
+                "value": 1
+              },
+              {
+                "cell": 81,
+                "value": 2
+              },
+              {
+                "cell": 82,
+                "value": 1
+              },
+              {
+                "cell": 0,
+                "value": 0
+              }
+            ]
+          },
+          {
+            "identity": [
+              1,
+              8,
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              "M2_FORM"
+            ],
+            "kind": "M2_FORM",
+            "reads_public_outputs": [
+              [
+                80,
+                81,
+                82
+              ],
+              [
+                1,
+                2,
+                1
+              ]
+            ],
+            "writes": [
+              {
+                "cell": 8,
+                "value": 1
+              },
+              {
+                "cell": 9,
+                "value": 0
+              },
+              {
+                "cell": 10,
+                "value": 0
+              },
+              {
+                "cell": 11,
+                "value": 0
+              },
+              {
+                "cell": 12,
+                "value": 1
+              },
+              {
+                "cell": 13,
+                "value": 0
+              },
+              {
+                "cell": 14,
+                "value": 0
+              },
+              {
+                "cell": 15,
+                "value": 0
+              }
+            ]
+          },
+          {
+            "identity": [
+              1,
+              4,
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              "M2_F"
+            ],
+            "kind": "M2_FEEDBACK",
+            "reads_producer_word": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "reads_public_outputs": [
+              [
+                80,
+                81,
+                82
+              ],
+              [
+                1,
+                2,
+                1
+              ]
+            ],
+            "token_new": 1,
+            "token_old": 0,
+            "writes": [
+              {
+                "cell": 0,
+                "value": 1
+              },
+              {
+                "cell": 5,
+                "value": 1
+              }
+            ]
+          }
+        ],
+        "feedback_identities": [
+          [
+            1,
+            4,
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            "M2_F"
+          ]
+        ],
+        "formed_identities": [
+          [
+            1,
+            8,
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            "M2_FORM"
+          ]
+        ],
+        "inner_digest": "a10a8f3e7b6fdc9d3091106161be74ceba70ac47e165df8ffc81971d5e7d40b6",
+        "material_hash": "ba3286a0cf31716d34e89070040f67fa805367e8a7df3690c60fca36b96fbc59",
+        "output_map_from_produces": {
+          "80": 1,
+          "81": 2,
+          "82": 1
+        },
+        "outputs_material": [
+          1,
+          2,
+          1
+        ],
+        "producer_identities": [
+          [
+            1,
+            0,
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            "M2_P"
+          ]
+        ],
+        "step": 1,
+        "tick_inner": 1,
+        "units": {
+          "0": {
+            "F": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "P": [
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          "8": {
+            "F": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "P": [
+              1,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "credit": 23383,
+        "event_counts": {
+          "M2_CLEAR_PUBLIC_OUTPUT": 1,
+          "M2_FEEDBACK": 2,
+          "M2_PRODUCE": 2
+        },
+        "events": [
+          {
+            "cleared_cells": [
+              80,
+              81,
+              82
+            ],
+            "kind": "M2_CLEAR_PUBLIC_OUTPUT",
+            "tick": 2
+          },
+          {
+            "identity": [
+              1,
+              0,
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              "M2_P"
+            ],
+            "kind": "M2_PRODUCE",
+            "output_map": [
+              [
+                80,
+                81,
+                82
+              ],
+              [
+                1,
+                2,
+                1
+              ]
+            ],
+            "reads": {
+              "F": [
+                1,
+                1,
+                0,
+                0
+              ],
+              "P": [
+                1,
+                0,
+                0,
+                0
+              ]
+            },
+            "step_tick": 2,
+            "token_new": 0,
+            "token_old": 1,
+            "writes": [
+              {
+                "cell": 80,
+                "value": 1
+              },
+              {
+                "cell": 81,
+                "value": 2
+              },
+              {
+                "cell": 82,
+                "value": 1
+              },
+              {
+                "cell": 0,
+                "value": 0
+              }
+            ]
+          },
+          {
+            "identity": [
+              1,
+              8,
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              "M2_P"
+            ],
+            "kind": "M2_PRODUCE",
+            "output_map": [
+              [
+                80,
+                81,
+                82
+              ],
+              [
+                1,
+                2,
+                1
+              ]
+            ],
+            "reads": {
+              "F": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "P": [
+                1,
+                0,
+                0,
+                0
+              ]
+            },
+            "step_tick": 2,
+            "token_new": 0,
+            "token_old": 1,
+            "writes": [
+              {
+                "cell": 80,
+                "value": 1
+              },
+              {
+                "cell": 81,
+                "value": 2
+              },
+              {
+                "cell": 82,
+                "value": 1
+              },
+              {
+                "cell": 8,
+                "value": 0
+              }
+            ]
+          },
+          {
+            "identity": [
+              1,
+              4,
+              [
+                1,
+                1,
+                0,
+                0
+              ],
+              "M2_F"
+            ],
+            "kind": "M2_FEEDBACK",
+            "reads_producer_word": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "reads_public_outputs": [
+              [
+                80,
+                81,
+                82
+              ],
+              [
+                1,
+                2,
+                1
+              ]
+            ],
+            "token_new": 1,
+            "token_old": 0,
+            "writes": [
+              {
+                "cell": 0,
+                "value": 1
+              },
+              {
+                "cell": 5,
+                "value": 2
+              }
+            ]
+          },
+          {
+            "identity": [
+              1,
+              12,
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              "M2_F"
+            ],
+            "kind": "M2_FEEDBACK",
+            "reads_producer_word": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "reads_public_outputs": [
+              [
+                80,
+                81,
+                82
+              ],
+              [
+                1,
+                2,
+                1
+              ]
+            ],
+            "token_new": 1,
+            "token_old": 0,
+            "writes": [
+              {
+                "cell": 8,
+                "value": 1
+              },
+              {
+                "cell": 13,
+                "value": 1
+              }
+            ]
+          }
+        ],
+        "feedback_identities": [
+          [
+            1,
+            4,
+            [
+              1,
+              1,
+              0,
+              0
+            ],
+            "M2_F"
+          ],
+          [
+            1,
+            12,
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            "M2_F"
+          ]
+        ],
+        "formed_identities": [],
+        "inner_digest": "738817bef0997714653eea90bd511af7f9aa11ab9d8c8d0bf56062b05c44717b",
+        "material_hash": "53e0ee85d8df5d1ee6d08d25bc8d5f7c6ca978709c1a915e09e861b79309829e",
+        "output_map_from_produces": {
+          "80": 1,
+          "81": 2,
+          "82": 1
+        },
+        "outputs_material": [
+          1,
+          2,
+          1
+        ],
+        "producer_identities": [
+          [
+            1,
+            0,
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            "M2_P"
+          ],
+          [
+            1,
+            8,
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            "M2_P"
+          ]
+        ],
+        "step": 2,
+        "tick_inner": 2,
+        "units": {
+          "0": {
+            "F": [
+              1,
+              2,
+              0,
+              0
+            ],
+            "P": [
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          "8": {
+            "F": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "P": [
+              1,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "credit": 23371,
+        "event_counts": {
+          "M2_CLEAR_PUBLIC_OUTPUT": 1,
+          "M2_FEEDBACK": 2,
+          "M2_PRODUCE": 2
+        },
+        "events": [
+          {
+            "cleared_cells": [
+              80,
+              81,
+              82
+            ],
+            "kind": "M2_CLEAR_PUBLIC_OUTPUT",
+            "tick": 3
+          },
+          {
+            "identity": [
+              1,
+              0,
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              "M2_P"
+            ],
+            "kind": "M2_PRODUCE",
+            "output_map": [
+              [
+                80,
+                81,
+                82
+              ],
+              [
+                1,
+                2,
+                1
+              ]
+            ],
+            "reads": {
+              "F": [
+                1,
+                2,
+                0,
+                0
+              ],
+              "P": [
+                1,
+                0,
+                0,
+                0
+              ]
+            },
+            "step_tick": 3,
+            "token_new": 0,
+            "token_old": 1,
+            "writes": [
+              {
+                "cell": 80,
+                "value": 1
+              },
+              {
+                "cell": 81,
+                "value": 2
+              },
+              {
+                "cell": 82,
+                "value": 1
+              },
+              {
+                "cell": 0,
+                "value": 0
+              }
+            ]
+          },
+          {
+            "identity": [
+              1,
+              8,
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              "M2_P"
+            ],
+            "kind": "M2_PRODUCE",
+            "output_map": [
+              [
+                80,
+                81,
+                82
+              ],
+              [
+                1,
+                2,
+                1
+              ]
+            ],
+            "reads": {
+              "F": [
+                1,
+                1,
+                0,
+                0
+              ],
+              "P": [
+                1,
+                0,
+                0,
+                0
+              ]
+            },
+            "step_tick": 3,
+            "token_new": 0,
+            "token_old": 1,
+            "writes": [
+              {
+                "cell": 80,
+                "value": 1
+              },
+              {
+                "cell": 81,
+                "value": 2
+              },
+              {
+                "cell": 82,
+                "value": 1
+              },
+              {
+                "cell": 8,
+                "value": 0
+              }
+            ]
+          },
+          {
+            "identity": [
+              1,
+              4,
+              [
+                1,
+                2,
+                0,
+                0
+              ],
+              "M2_F"
+            ],
+            "kind": "M2_FEEDBACK",
+            "reads_producer_word": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "reads_public_outputs": [
+              [
+                80,
+                81,
+                82
+              ],
+              [
+                1,
+                2,
+                1
+              ]
+            ],
+            "token_new": 1,
+            "token_old": 0,
+            "writes": [
+              {
+                "cell": 0,
+                "value": 1
+              },
+              {
+                "cell": 5,
+                "value": 0
+              }
+            ]
+          },
+          {
+            "identity": [
+              1,
+              12,
+              [
+                1,
+                1,
+                0,
+                0
+              ],
+              "M2_F"
+            ],
+            "kind": "M2_FEEDBACK",
+            "reads_producer_word": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "reads_public_outputs": [
+              [
+                80,
+                81,
+                82
+              ],
+              [
+                1,
+                2,
+                1
+              ]
+            ],
+            "token_new": 1,
+            "token_old": 0,
+            "writes": [
+              {
+                "cell": 8,
+                "value": 1
+              },
+              {
+                "cell": 13,
+                "value": 2
+              }
+            ]
+          }
+        ],
+        "feedback_identities": [
+          [
+            1,
+            4,
+            [
+              1,
+              2,
+              0,
+              0
+            ],
+            "M2_F"
+          ],
+          [
+            1,
+            12,
+            [
+              1,
+              1,
+              0,
+              0
+            ],
+            "M2_F"
+          ]
+        ],
+        "formed_identities": [],
+        "inner_digest": "610cf586b0b0b7a798548c0e9f730f4efcb72b06d1bf8af94e7497851975d6eb",
+        "material_hash": "1c32a110f0fec91b4c8f8b32fd28d1a7bbe5f1e406eed7512938044cdc3be456",
+        "output_map_from_produces": {
+          "80": 1,
+          "81": 2,
+          "82": 1
+        },
+        "outputs_material": [
+          1,
+          2,
+          1
+        ],
+        "producer_identities": [
+          [
+            1,
+            0,
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            "M2_P"
+          ],
+          [
+            1,
+            8,
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            "M2_P"
+          ]
+        ],
+        "step": 3,
+        "tick_inner": 3,
+        "units": {
+          "0": {
+            "F": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "P": [
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          "8": {
+            "F": [
+              1,
+              2,
+              0,
+              0
+            ],
+            "P": [
+              1,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "credit": 23359,
+        "event_counts": {
+          "M2_CLEAR_PUBLIC_OUTPUT": 1,
+          "M2_FEEDBACK": 2,
+          "M2_PRODUCE": 2
+        },
+        "events": [
+          {
+            "cleared_cells": [
+              80,
+              81,
+              82
+            ],
+            "kind": "M2_CLEAR_PUBLIC_OUTPUT",
+            "tick": 4
+          },
+          {
+            "identity": [
+              1,
+              0,
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              "M2_P"
+            ],
+            "kind": "M2_PRODUCE",
+            "output_map": [
+              [
+                80,
+                81,
+                82
+              ],
+              [
+                1,
+                2,
+                1
+              ]
+            ],
+            "reads": {
+              "F": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "P": [
+                1,
+                0,
+                0,
+                0
+              ]
+            },
+            "step_tick": 4,
+            "token_new": 0,
+            "token_old": 1,
+            "writes": [
+              {
+                "cell": 80,
+                "value": 1
+              },
+              {
+                "cell": 81,
+                "value": 2
+              },
+              {
+                "cell": 82,
+                "value": 1
+              },
+              {
+                "cell": 0,
+                "value": 0
+              }
+            ]
+          },
+          {
+            "identity": [
+              1,
+              8,
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              "M2_P"
+            ],
+            "kind": "M2_PRODUCE",
+            "output_map": [
+              [
+                80,
+                81,
+                82
+              ],
+              [
+                1,
+                2,
+                1
+              ]
+            ],
+            "reads": {
+              "F": [
+                1,
+                2,
+                0,
+                0
+              ],
+              "P": [
+                1,
+                0,
+                0,
+                0
+              ]
+            },
+            "step_tick": 4,
+            "token_new": 0,
+            "token_old": 1,
+            "writes": [
+              {
+                "cell": 80,
+                "value": 1
+              },
+              {
+                "cell": 81,
+                "value": 2
+              },
+              {
+                "cell": 82,
+                "value": 1
+              },
+              {
+                "cell": 8,
+                "value": 0
+              }
+            ]
+          },
+          {
+            "identity": [
+              1,
+              4,
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              "M2_F"
+            ],
+            "kind": "M2_FEEDBACK",
+            "reads_producer_word": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "reads_public_outputs": [
+              [
+                80,
+                81,
+                82
+              ],
+              [
+                1,
+                2,
+                1
+              ]
+            ],
+            "token_new": 1,
+            "token_old": 0,
+            "writes": [
+              {
+                "cell": 0,
+                "value": 1
+              },
+              {
+                "cell": 5,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "identity": [
+              1,
+              12,
+              [
+                1,
+                2,
+                0,
+                0
+              ],
+              "M2_F"
+            ],
+            "kind": "M2_FEEDBACK",
+            "reads_producer_word": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "reads_public_outputs": [
+              [
+                80,
+                81,
+                82
+              ],
+              [
+                1,
+                2,
+                1
+              ]
+            ],
+            "token_new": 1,
+            "token_old": 0,
+            "writes": [
+              {
+                "cell": 8,
+                "value": 1
+              },
+              {
+                "cell": 13,
+                "value": 0
+              }
+            ]
+          }
+        ],
+        "feedback_identities": [
+          [
+            1,
+            4,
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            "M2_F"
+          ],
+          [
+            1,
+            12,
+            [
+              1,
+              2,
+              0,
+              0
+            ],
+            "M2_F"
+          ]
+        ],
+        "formed_identities": [],
+        "inner_digest": "b6107c29f554a261ef890df60ba445b41ded9c09755af3779cfdd11f8c195e8c",
+        "material_hash": "ba3286a0cf31716d34e89070040f67fa805367e8a7df3690c60fca36b96fbc59",
+        "output_map_from_produces": {
+          "80": 1,
+          "81": 2,
+          "82": 1
+        },
+        "outputs_material": [
+          1,
+          2,
+          1
+        ],
+        "producer_identities": [
+          [
+            1,
+            0,
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            "M2_P"
+          ],
+          [
+            1,
+            8,
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            "M2_P"
+          ]
+        ],
+        "step": 4,
+        "tick_inner": 4,
+        "units": {
+          "0": {
+            "F": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "P": [
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          "8": {
+            "F": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "P": [
+              1,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "candidate_sha256": "86ba26cbcee6f5a601eb8a1c2d0bdd2feb362fee211537a140d37487dc033b42",
+  "evaluator_sha256": "bcfd80431e6fe76ff7c349de72f94430d79333c08506255802a710296a3b3317",
+  "feedback_block_restore": {
+    "persistent_no_production": true,
+    "persistent_step4_events": {
+      "M2_FEEDBACK_BLOCKED": 1
+    },
+    "restored_map_equals_baseline": true,
+    "restored_next_events": {
+      "M2_CLEAR_PUBLIC_OUTPUT": 1,
+      "M2_FEEDBACK": 1,
+      "M2_PRODUCE": 1
+    },
+    "restored_production_resumes": true,
+    "restored_step_events": {
+      "M2_FEEDBACK": 1,
+      "M2_PRODUCE": 1
+    },
+    "restored_step_produce_map": {
+      "80": 1,
+      "81": 2,
+      "82": 1
+    },
+    "single_key_H_diff_fields": 0,
+    "single_key_H_preserved": true,
+    "step2_B_feedback_toggle_f1": 0,
+    "step2_B_token_after": 0,
+    "step2_block_events": {
+      "M2_CLEAR_PUBLIC_OUTPUT": 1,
+      "M2_FEEDBACK_BLOCKED": 1,
+      "M2_PRODUCE": 1
+    },
+    "step2_outputs_material": [
+      1,
+      2,
+      1
+    ],
+    "step3_events": {
+      "M2_CLEAR_PUBLIC_OUTPUT": 1,
+      "M2_FEEDBACK_MISMATCH": 1
+    },
+    "step3_no_production": true,
+    "step3_outputs_material": [
+      3,
+      3,
+      3
+    ]
+  },
+  "feedback_public_output_override_27": {
+    "matching_map_feedback_count": 1,
+    "only_baseline_map_restores_feedback": true,
+    "tests": [
+      {
+        "feedback_count": 0,
+        "feedback_offsets": [],
+        "override": [
+          0,
+          0,
+          0
+        ],
+        "produce_identities": [
+          [
+            1,
+            8,
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            "M2_P"
+          ]
+        ]
+      },
+      {
+        "feedback_count": 0,
+        "feedback_offsets": [],
+        "override": [
+          0,
+          0,
+          1
+        ],
+        "produce_identities": [
+          [
+            1,
+            8,
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            "M2_P"
+          ]
+        ]
+      },
+      {
+        "feedback_count": 0,
+        "feedback_offsets": [],
+        "override": [
+          0,
+          0,
+          2
+        ],
+        "produce_identities": [
+          [
+            1,
+            8,
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            "M2_P"
+          ]
+        ]
+      },
+      {
+        "feedback_count": 0,
+        "feedback_offsets": [],
+        "override": [
+          0,
+          1,
+          0
+        ],
+        "produce_identities": [
+          [
+            1,
+            8,
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            "M2_P"
+          ]
+        ]
+      },
+      {
+        "feedback_count": 0,
+        "feedback_offsets": [],
+        "override": [
+          0,
+          1,
+          1
+        ],
+        "produce_identities": [
+          [
+            1,
+            8,
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            "M2_P"
+          ]
+        ]
+      },
+      {
+        "feedback_count": 0,
+        "feedback_offsets": [],
+        "override": [
+          0,
+          1,
+          2
+        ],
+        "produce_identities": [
+          [
+            1,
+            8,
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            "M2_P"
+          ]
+        ]
+      },
+      {
+        "feedback_count": 0,
+        "feedback_offsets": [],
+        "override": [
+          0,
+          2,
+          0
+        ],
+        "produce_identities": [
+          [
+            1,
+            8,
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            "M2_P"
+          ]
+        ]
+      },
+      {
+        "feedback_count": 0,
+        "feedback_offsets": [],
+        "override": [
+          0,
+          2,
+          1
+        ],
+        "produce_identities": [
+          [
+            1,
+            8,
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            "M2_P"
+          ]
+        ]
+      },
+      {
+        "feedback_count": 0,
+        "feedback_offsets": [],
+        "override": [
+          0,
+          2,
+          2
+        ],
+        "produce_identities": [
+          [
+            1,
+            8,
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            "M2_P"
+          ]
+        ]
+      },
+      {
+        "feedback_count": 0,
+        "feedback_offsets": [],
+        "override": [
+          1,
+          0,
+          0
+        ],
+        "produce_identities": [
+          [
+            1,
+            8,
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            "M2_P"
+          ]
+        ]
+      },
+      {
+        "feedback_count": 0,
+        "feedback_offsets": [],
+        "override": [
+          1,
+          0,
+          1
+        ],
+        "produce_identities": [
+          [
+            1,
+            8,
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            "M2_P"
+          ]
+        ]
+      },
+      {
+        "feedback_count": 0,
+        "feedback_offsets": [],
+        "override": [
+          1,
+          0,
+          2
+        ],
+        "produce_identities": [
+          [
+            1,
+            8,
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            "M2_P"
+          ]
+        ]
+      },
+      {
+        "feedback_count": 0,
+        "feedback_offsets": [],
+        "override": [
+          1,
+          1,
+          0
+        ],
+        "produce_identities": [
+          [
+            1,
+            8,
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            "M2_P"
+          ]
+        ]
+      },
+      {
+        "feedback_count": 0,
+        "feedback_offsets": [],
+        "override": [
+          1,
+          1,
+          1
+        ],
+        "produce_identities": [
+          [
+            1,
+            8,
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            "M2_P"
+          ]
+        ]
+      },
+      {
+        "feedback_count": 0,
+        "feedback_offsets": [],
+        "override": [
+          1,
+          1,
+          2
+        ],
+        "produce_identities": [
+          [
+            1,
+            8,
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            "M2_P"
+          ]
+        ]
+      },
+      {
+        "feedback_count": 0,
+        "feedback_offsets": [],
+        "override": [
+          1,
+          2,
+          0
+        ],
+        "produce_identities": [
+          [
+            1,
+            8,
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            "M2_P"
+          ]
+        ]
+      },
+      {
+        "feedback_count": 1,
+        "feedback_offsets": [
+          12
+        ],
+        "override": [
+          1,
+          2,
+          1
+        ],
+        "produce_identities": [
+          [
+            1,
+            8,
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            "M2_P"
+          ]
+        ]
+      },
+      {
+        "feedback_count": 0,
+        "feedback_offsets": [],
+        "override": [
+          1,
+          2,
+          2
+        ],
+        "produce_identities": [
+          [
+            1,
+            8,
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            "M2_P"
+          ]
+        ]
+      },
+      {
+        "feedback_count": 0,
+        "feedback_offsets": [],
+        "override": [
+          2,
+          0,
+          0
+        ],
+        "produce_identities": [
+          [
+            1,
+            8,
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            "M2_P"
+          ]
+        ]
+      },
+      {
+        "feedback_count": 0,
+        "feedback_offsets": [],
+        "override": [
+          2,
+          0,
+          1
+        ],
+        "produce_identities": [
+          [
+            1,
+            8,
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            "M2_P"
+          ]
+        ]
+      },
+      {
+        "feedback_count": 0,
+        "feedback_offsets": [],
+        "override": [
+          2,
+          0,
+          2
+        ],
+        "produce_identities": [
+          [
+            1,
+            8,
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            "M2_P"
+          ]
+        ]
+      },
+      {
+        "feedback_count": 0,
+        "feedback_offsets": [],
+        "override": [
+          2,
+          1,
+          0
+        ],
+        "produce_identities": [
+          [
+            1,
+            8,
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            "M2_P"
+          ]
+        ]
+      },
+      {
+        "feedback_count": 0,
+        "feedback_offsets": [],
+        "override": [
+          2,
+          1,
+          1
+        ],
+        "produce_identities": [
+          [
+            1,
+            8,
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            "M2_P"
+          ]
+        ]
+      },
+      {
+        "feedback_count": 0,
+        "feedback_offsets": [],
+        "override": [
+          2,
+          1,
+          2
+        ],
+        "produce_identities": [
+          [
+            1,
+            8,
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            "M2_P"
+          ]
+        ]
+      },
+      {
+        "feedback_count": 0,
+        "feedback_offsets": [],
+        "override": [
+          2,
+          2,
+          0
+        ],
+        "produce_identities": [
+          [
+            1,
+            8,
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            "M2_P"
+          ]
+        ]
+      },
+      {
+        "feedback_count": 0,
+        "feedback_offsets": [],
+        "override": [
+          2,
+          2,
+          1
+        ],
+        "produce_identities": [
+          [
+            1,
+            8,
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            "M2_P"
+          ]
+        ]
+      },
+      {
+        "feedback_count": 0,
+        "feedback_offsets": [],
+        "override": [
+          2,
+          2,
+          2
+        ],
+        "produce_identities": [
+          [
+            1,
+            8,
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            "M2_P"
+          ]
+        ]
+      }
+    ]
+  },
+  "formation_causality": {
+    "formation_required_for_replacement_after_source_suppression": true,
+    "step1_A_feedback_restored_A_token": 1,
+    "step1_B_blank_after": true,
+    "step1_blocked_formation_events": {
+      "80": 1,
+      "81": 2,
+      "82": 1
+    },
+    "step2_outputs": [
+      3,
+      3,
+      3
+    ],
+    "step2_produce_map": {},
+    "step2_suppress_A_events": {
+      "M2_CLEAR_PUBLIC_OUTPUT": 1
+    },
+    "step3_events": {},
+    "step3_outputs": [
+      3,
+      3,
+      3
+    ]
+  },
+  "formation_public_output_override_27": {
+    "A_feedback_only_when_override_matches_A_map": true,
+    "all_27_valid_triples_form_new_unit": true,
+    "distinct_formed_pwords": 27,
+    "formed_pword_equals_map_encoding": true,
+    "tests": [
+      {
+        "feedback_events": 0,
+        "formed": true,
+        "formed_pword": [
+          1,
+          2,
+          1,
+          2
+        ],
+        "override": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "feedback_events": 0,
+        "formed": true,
+        "formed_pword": [
+          1,
+          2,
+          1,
+          0
+        ],
+        "override": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "feedback_events": 0,
+        "formed": true,
+        "formed_pword": [
+          1,
+          2,
+          1,
+          1
+        ],
+        "override": [
+          0,
+          0,
+          2
+        ]
+      },
+      {
+        "feedback_events": 0,
+        "formed": true,
+        "formed_pword": [
+          1,
+          2,
+          2,
+          2
+        ],
+        "override": [
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "feedback_events": 0,
+        "formed": true,
+        "formed_pword": [
+          1,
+          2,
+          2,
+          0
+        ],
+        "override": [
+          0,
+          1,
+          1
+        ]
+      },
+      {
+        "feedback_events": 0,
+        "formed": true,
+        "formed_pword": [
+          1,
+          2,
+          2,
+          1
+        ],
+        "override": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "feedback_events": 0,
+        "formed": true,
+        "formed_pword": [
+          1,
+          2,
+          0,
+          2
+        ],
+        "override": [
+          0,
+          2,
+          0
+        ]
+      },
+      {
+        "feedback_events": 0,
+        "formed": true,
+        "formed_pword": [
+          1,
+          2,
+          0,
+          0
+        ],
+        "override": [
+          0,
+          2,
+          1
+        ]
+      },
+      {
+        "feedback_events": 0,
+        "formed": true,
+        "formed_pword": [
+          1,
+          2,
+          0,
+          1
+        ],
+        "override": [
+          0,
+          2,
+          2
+        ]
+      },
+      {
+        "feedback_events": 0,
+        "formed": true,
+        "formed_pword": [
+          1,
+          0,
+          1,
+          2
+        ],
+        "override": [
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "feedback_events": 0,
+        "formed": true,
+        "formed_pword": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "override": [
+          1,
+          0,
+          1
+        ]
+      },
+      {
+        "feedback_events": 0,
+        "formed": true,
+        "formed_pword": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "override": [
+          1,
+          0,
+          2
+        ]
+      },
+      {
+        "feedback_events": 0,
+        "formed": true,
+        "formed_pword": [
+          1,
+          0,
+          2,
+          2
+        ],
+        "override": [
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "feedback_events": 0,
+        "formed": true,
+        "formed_pword": [
+          1,
+          0,
+          2,
+          0
+        ],
+        "override": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "feedback_events": 0,
+        "formed": true,
+        "formed_pword": [
+          1,
+          0,
+          2,
+          1
+        ],
+        "override": [
+          1,
+          1,
+          2
+        ]
+      },
+      {
+        "feedback_events": 0,
+        "formed": true,
+        "formed_pword": [
+          1,
+          0,
+          0,
+          2
+        ],
+        "override": [
+          1,
+          2,
+          0
+        ]
+      },
+      {
+        "feedback_events": 1,
+        "formed": true,
+        "formed_pword": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "override": [
+          1,
+          2,
+          1
+        ]
+      },
+      {
+        "feedback_events": 0,
+        "formed": true,
+        "formed_pword": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "override": [
+          1,
+          2,
+          2
+        ]
+      },
+      {
+        "feedback_events": 0,
+        "formed": true,
+        "formed_pword": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "override": [
+          2,
+          0,
+          0
+        ]
+      },
+      {
+        "feedback_events": 0,
+        "formed": true,
+        "formed_pword": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "override": [
+          2,
+          0,
+          1
+        ]
+      },
+      {
+        "feedback_events": 0,
+        "formed": true,
+        "formed_pword": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "override": [
+          2,
+          0,
+          2
+        ]
+      },
+      {
+        "feedback_events": 0,
+        "formed": true,
+        "formed_pword": [
+          1,
+          1,
+          2,
+          2
+        ],
+        "override": [
+          2,
+          1,
+          0
+        ]
+      },
+      {
+        "feedback_events": 0,
+        "formed": true,
+        "formed_pword": [
+          1,
+          1,
+          2,
+          0
+        ],
+        "override": [
+          2,
+          1,
+          1
+        ]
+      },
+      {
+        "feedback_events": 0,
+        "formed": true,
+        "formed_pword": [
+          1,
+          1,
+          2,
+          1
+        ],
+        "override": [
+          2,
+          1,
+          2
+        ]
+      },
+      {
+        "feedback_events": 0,
+        "formed": true,
+        "formed_pword": [
+          1,
+          1,
+          0,
+          2
+        ],
+        "override": [
+          2,
+          2,
+          0
+        ]
+      },
+      {
+        "feedback_events": 0,
+        "formed": true,
+        "formed_pword": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "override": [
+          2,
+          2,
+          1
+        ]
+      },
+      {
+        "feedback_events": 0,
+        "formed": true,
+        "formed_pword": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "override": [
+          2,
+          2,
+          2
+        ]
+      }
+    ]
+  },
+  "formation_with_hole_public_output": {
+    "events": {
+      "M2_COUNTERFACTUAL_PUBLIC_OUTPUT_OVERRIDE": 1,
+      "M2_FEEDBACK_MISMATCH": 1,
+      "M2_PRODUCE": 1
+    },
+    "formed": false
+  },
+  "inherited_u1r_same_candidate": {
+    "active_mode_executes_legacy_step_first": true,
+    "archived_inner_state_digest_matches": 320,
+    "archived_legacy_mode_ticks_checked": 320,
+    "boundary": "Candidate active mode invokes frozen u1r.step on full state then M2 material layer; legacy-only flag preserves exact 320 archived old transitions in same candidate class. Not a separate bypass; however full old state/output interactions with active M2 material remain partially integrated (OPEN).",
+    "legacy_mode_exact_digest": true,
+    "widechar_input_zero_vs_0x10ffff": {
+      "credit_after": [
+        23395,
+        23417
+      ],
+      "event_kinds_equal": false,
+      "legacy_obs_processed": true,
+      "material_equal": false,
+      "rows_equal": false
+    }
+  },
+  "initial_fixture": {
+    "A_complete": true,
+    "B_blank_all_holes": true,
+    "legal": true,
+    "outputs_initial": [
+      3,
+      3,
+      3
+    ],
+    "units": {
+      "0": {
+        "F": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "P": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "8": {
+        "F": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "P": [
+          3,
+          3,
+          3,
+          3
+        ]
+      }
+    }
+  },
+  "negative_controls": {
+    "conflict_rejected": true,
+    "conflicting_maps_events": {
+      "M2_OUTPUT_CONFLICT_REJECT": 1
+    },
+    "host_structure_parameter_rejected": true,
+    "no_ready_no_production": true,
+    "no_ready_token_events": {
+      "M2_FEEDBACK_MISMATCH": 1
+    }
+  },
+  "observer_checkpoint_record": {
+    "checkpoint_restore_exact": true,
+    "checkpoint_tamper_rejected": [
+      [
+        "candidate_id",
+        true
+      ],
+      [
+        "law",
+        true
+      ],
+      [
+        "structure",
+        true
+      ],
+      [
+        "composition_enabled",
+        true
+      ]
+    ],
+    "credit_reject_parity": true,
+    "credit_reject_record_false": [
+      "ValueError",
+      "M2 credit insufficient"
+    ],
+    "credit_reject_record_true": [
+      "ValueError",
+      "M2 credit insufficient"
+    ],
+    "observer_checkpoint_unchanged": true,
+    "observer_digest_unchanged": true,
+    "observer_repeat_equal": true,
+    "record_false_events_empty": true,
+    "record_true_events_nonempty": true,
+    "record_true_false_state_equal": true,
+    "restored_step_equal_events": true,
+    "restored_step_equal_state": true
+  },
+  "old_vs_new_capability": {
+    "limitations": [
+      "Fixed two-unit canonical prototype only; initial B slot is blank but its location is part of fixed candidate structure, not a universal allocator; no claim of open-ended mechanism genesis.",
+      "Formation uses public output values to fill a blank composite slot with a generic word encoding; still researcher-defined formation law/geometry; D/A must judge whether this satisfies structural requirements generally.",
+      "Source suppression from start yields no output/no B formation (honest negative): formation requires source output bootstrap; replacement demonstrated after source formation then suppression, not from empty source.",
+      "Active mode runs legacy step then M2 material layer; interactions where old U1-R active material overlaps M2 blocks/OUT are not fully characterized; archived legacy-mode 320 replay proves old behavior preserved in same candidate class with composition flag false, while active mode integration is partial/OPEN.",
+      "Fixed prototypes/registry only; no natural run, no D04/source/Stage9/10 admission; old M1 assets/negatives retained."
+    ],
+    "new_capability": "M2-IFM: source public output forms a new composite unit from blank holes (no pre-seeded B), public output values are consumed by independent formation and feedback material scans (no private receipt), qualification set grows step1; after source position suppression B maintains full map; feedback block clears/stops production, true H-preserving single-key restore resumes; active step also executes inherited U1-R transition and widechar input affects state/credit; legacy-compatible same candidate reproduces 320 archived ticks.",
+    "new_feedback_block_stops_regeneration_and_single_key_restores": true,
+    "new_no_preseeded_second_producer_forms_B": true,
+    "new_public_output_consumed_by_feedback": true,
+    "new_public_output_consumed_by_formation": true,
+    "new_qualification_set_grows": true,
+    "new_same_candidate_legacy_320_exact": true,
+    "new_source_suppression_after_formation_maintains_complete_map": true,
+    "old_m1_feedback_public_output_closed": false,
+    "old_m1_qualification_set_growth": false
+  },
+  "role": "M2-D structural construction capability evaluation",
+  "schema": "M2_IFM_CAPABILITY_EVAL_V1",
+  "source_suppression_after_formation": {
+    "A_identity_after_suppression": false,
+    "B_feedback_identity_each_step": true,
+    "B_producer_identity_each_step": true,
+    "boundary_hash_changes_all_steps": true,
+    "complete_map_equals_baseline_all_steps": true,
+    "steps_after": [
+      {
+        "credit": 23389,
+        "event_counts": {
+          "M2_CLEAR_PUBLIC_OUTPUT": 1,
+          "M2_FEEDBACK": 1,
+          "M2_PRODUCE": 1
+        },
+        "events": [
+          {
+            "cleared_cells": [
+              80,
+              81,
+              82
+            ],
+            "kind": "M2_CLEAR_PUBLIC_OUTPUT",
+            "tick": 2
+          },
+          {
+            "identity": [
+              1,
+              8,
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              "M2_P"
+            ],
+            "kind": "M2_PRODUCE",
+            "output_map": [
+              [
+                80,
+                81,
+                82
+              ],
+              [
+                1,
+                2,
+                1
+              ]
+            ],
+            "reads": {
+              "F": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "P": [
+                1,
+                0,
+                0,
+                0
+              ]
+            },
+            "step_tick": 2,
+            "token_new": 0,
+            "token_old": 1,
+            "writes": [
+              {
+                "cell": 80,
+                "value": 1
+              },
+              {
+                "cell": 81,
+                "value": 2
+              },
+              {
+                "cell": 82,
+                "value": 1
+              },
+              {
+                "cell": 8,
+                "value": 0
+              }
+            ]
+          },
+          {
+            "identity": [
+              1,
+              12,
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              "M2_F"
+            ],
+            "kind": "M2_FEEDBACK",
+            "reads_producer_word": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "reads_public_outputs": [
+              [
+                80,
+                81,
+                82
+              ],
+              [
+                1,
+                2,
+                1
+              ]
+            ],
+            "token_new": 1,
+            "token_old": 0,
+            "writes": [
+              {
+                "cell": 8,
+                "value": 1
+              },
+              {
+                "cell": 13,
+                "value": 1
+              }
+            ]
+          }
+        ],
+        "feedback_identities": [
+          [
+            1,
+            12,
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            "M2_F"
+          ]
+        ],
+        "inner_digest": "4c9209a297324404784df02639addde5e8d8a33eb87e3ae415c820ad6f3e7188",
+        "material_hash": "cdbfdf27750529fb230e4a33cbc188877415f786bea428c6cde292a88075159c",
+        "output_map_from_produces": {
+          "80": 1,
+          "81": 2,
+          "82": 1
+        },
+        "outputs_material": [
+          1,
+          2,
+          1
+        ],
+        "producer_identities": [
+          [
+            1,
+            8,
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            "M2_P"
+          ]
+        ],
+        "step": 2,
+        "units": {
+          "0": {
+            "F": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "P": [
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          "8": {
+            "F": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "P": [
+              1,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "credit": 23383,
+        "event_counts": {
+          "M2_CLEAR_PUBLIC_OUTPUT": 1,
+          "M2_FEEDBACK": 1,
+          "M2_PRODUCE": 1
+        },
+        "events": [
+          {
+            "cleared_cells": [
+              80,
+              81,
+              82
+            ],
+            "kind": "M2_CLEAR_PUBLIC_OUTPUT",
+            "tick": 3
+          },
+          {
+            "identity": [
+              1,
+              8,
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              "M2_P"
+            ],
+            "kind": "M2_PRODUCE",
+            "output_map": [
+              [
+                80,
+                81,
+                82
+              ],
+              [
+                1,
+                2,
+                1
+              ]
+            ],
+            "reads": {
+              "F": [
+                1,
+                1,
+                0,
+                0
+              ],
+              "P": [
+                1,
+                0,
+                0,
+                0
+              ]
+            },
+            "step_tick": 3,
+            "token_new": 0,
+            "token_old": 1,
+            "writes": [
+              {
+                "cell": 80,
+                "value": 1
+              },
+              {
+                "cell": 81,
+                "value": 2
+              },
+              {
+                "cell": 82,
+                "value": 1
+              },
+              {
+                "cell": 8,
+                "value": 0
+              }
+            ]
+          },
+          {
+            "identity": [
+              1,
+              12,
+              [
+                1,
+                1,
+                0,
+                0
+              ],
+              "M2_F"
+            ],
+            "kind": "M2_FEEDBACK",
+            "reads_producer_word": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "reads_public_outputs": [
+              [
+                80,
+                81,
+                82
+              ],
+              [
+                1,
+                2,
+                1
+              ]
+            ],
+            "token_new": 1,
+            "token_old": 0,
+            "writes": [
+              {
+                "cell": 8,
+                "value": 1
+              },
+              {
+                "cell": 13,
+                "value": 2
+              }
+            ]
+          }
+        ],
+        "feedback_identities": [
+          [
+            1,
+            12,
+            [
+              1,
+              1,
+              0,
+              0
+            ],
+            "M2_F"
+          ]
+        ],
+        "inner_digest": "a98dc560b06ab618d9955b0b4471c1c2767fa077627edea8e90b46bd1117f572",
+        "material_hash": "f0fd77de5d1ce17112163b9cf5c1314a0c8e63f6a40883336a6142957c52d6ac",
+        "output_map_from_produces": {
+          "80": 1,
+          "81": 2,
+          "82": 1
+        },
+        "outputs_material": [
+          1,
+          2,
+          1
+        ],
+        "producer_identities": [
+          [
+            1,
+            8,
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            "M2_P"
+          ]
+        ],
+        "step": 3,
+        "units": {
+          "0": {
+            "F": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "P": [
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          "8": {
+            "F": [
+              1,
+              2,
+              0,
+              0
+            ],
+            "P": [
+              1,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "credit": 23377,
+        "event_counts": {
+          "M2_CLEAR_PUBLIC_OUTPUT": 1,
+          "M2_FEEDBACK": 1,
+          "M2_PRODUCE": 1
+        },
+        "events": [
+          {
+            "cleared_cells": [
+              80,
+              81,
+              82
+            ],
+            "kind": "M2_CLEAR_PUBLIC_OUTPUT",
+            "tick": 4
+          },
+          {
+            "identity": [
+              1,
+              8,
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              "M2_P"
+            ],
+            "kind": "M2_PRODUCE",
+            "output_map": [
+              [
+                80,
+                81,
+                82
+              ],
+              [
+                1,
+                2,
+                1
+              ]
+            ],
+            "reads": {
+              "F": [
+                1,
+                2,
+                0,
+                0
+              ],
+              "P": [
+                1,
+                0,
+                0,
+                0
+              ]
+            },
+            "step_tick": 4,
+            "token_new": 0,
+            "token_old": 1,
+            "writes": [
+              {
+                "cell": 80,
+                "value": 1
+              },
+              {
+                "cell": 81,
+                "value": 2
+              },
+              {
+                "cell": 82,
+                "value": 1
+              },
+              {
+                "cell": 8,
+                "value": 0
+              }
+            ]
+          },
+          {
+            "identity": [
+              1,
+              12,
+              [
+                1,
+                2,
+                0,
+                0
+              ],
+              "M2_F"
+            ],
+            "kind": "M2_FEEDBACK",
+            "reads_producer_word": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "reads_public_outputs": [
+              [
+                80,
+                81,
+                82
+              ],
+              [
+                1,
+                2,
+                1
+              ]
+            ],
+            "token_new": 1,
+            "token_old": 0,
+            "writes": [
+              {
+                "cell": 8,
+                "value": 1
+              },
+              {
+                "cell": 13,
+                "value": 0
+              }
+            ]
+          }
+        ],
+        "feedback_identities": [
+          [
+            1,
+            12,
+            [
+              1,
+              2,
+              0,
+              0
+            ],
+            "M2_F"
+          ]
+        ],
+        "inner_digest": "3532d76d024d973a868d5bec53eb18f3ca8bbc1ba76140693e27976896a6be2f",
+        "material_hash": "ba3286a0cf31716d34e89070040f67fa805367e8a7df3690c60fca36b96fbc59",
+        "output_map_from_produces": {
+          "80": 1,
+          "81": 2,
+          "82": 1
+        },
+        "outputs_material": [
+          1,
+          2,
+          1
+        ],
+        "producer_identities": [
+          [
+            1,
+            8,
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            "M2_P"
+          ]
+        ],
+        "step": 4,
+        "units": {
+          "0": {
+            "F": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "P": [
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          "8": {
+            "F": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "P": [
+              1,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    ],
+    "suppressed_positions": [
+      0,
+      4
+    ]
+  },
+  "source_suppression_from_start": {
+    "B_blank": true,
+    "event_counts": {},
+    "events": [],
+    "no_production_or_formation": true,
+    "outputs": [
+      3,
+      3,
+      3
+    ]
+  }
+}

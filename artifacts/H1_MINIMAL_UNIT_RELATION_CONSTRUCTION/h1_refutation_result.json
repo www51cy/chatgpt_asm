@@ -1,0 +1,131 @@
+{
+  "E1_reachability_closure": {
+    "T": {
+      "0": 1,
+      "1": 2,
+      "2": 2
+    },
+    "all_equal_map": {
+      "0": 1,
+      "1": 2,
+      "2": 2
+    },
+    "number_of_projected_L_maps_equal_to_T_on_reachable": 1,
+    "old_reachable_states": [
+      0,
+      1,
+      2
+    ],
+    "theorem": "On unchanged old state domain with E1/closed R from old initial states, all old-reachable projected steps equal T; any new projected downstream effect requires new initial state outside old domain or changed T/state structure (relax E1 to declared E2/E3).",
+    "violator_differs": true
+  },
+  "archive_identity_gate": {
+    "ok": true,
+    "path": "/root/chatgpt_asm/artifacts/U1_R_G1/world.jsonl.gz",
+    "per_record_evidence_fields": true,
+    "rows": 320,
+    "unique_record_keys": 320
+  },
+  "conclusion": "Strict conditional refutation: within the unchanged frozen 3-slot/92-cell state domain, frozen derive relation language and E1/closed-dynamic-simulation inheritance from old initial states, every old-reachable projected transition equals frozen T. A new processing relation that changes downstream production while preserving old capability cannot arise endogenously inside this domain: it requires either a new initial/state domain outside old reachable image or a changed base relation/activation/conflict/commit primitive (declared E2/E3, not E1). The frozen relation schema is finite and closed (3 actors, 23 windows, 9 kinds, 81 words, 3x102 fields); adding an external layer without changing this base is either old-T wrapping or violates local/nondegenerate/subject/strict-domain constraints. Changing the number 92 alone is not shown to create a new relation kind; base composition law/primitive/state domain must be revised explicitly. This is a conditional structural refutation, not a general impossibility of open evolution.",
+  "deliverable_kind": "strict conditional structural refutation + engineering-constraint validation",
+  "duplicate_archive_control": {
+    "duplicate_gate_result": {
+      "ok": false,
+      "path": "/tmp/tmp3r47il4v/duplicated.jsonl.gz",
+      "reason": "gzip_sha"
+    },
+    "rejected_by_hash": true,
+    "unique_keys_if_hash_ignored": 8
+  },
+  "header_malformed_controls": {
+    "all_rejected": true,
+    "cases": [
+      {
+        "case": "header_bit_flip",
+        "result": {
+          "ok": false,
+          "path": "/tmp/tmpbe7z2x47/header.jsonl.gz",
+          "reason": "gzip_sha"
+        }
+      },
+      {
+        "case": "malformed_gzip",
+        "result": {
+          "ok": false,
+          "path": "/tmp/tmpbe7z2x47/bad.jsonl.gz",
+          "reason": "gzip_sha"
+        }
+      }
+    ]
+  },
+  "m1_m8_assets_present": true,
+  "natural_run": false,
+  "new_machine_candidate": false,
+  "ready_to_run": false,
+  "refutation_status": "H1_STRUCTURAL_REFUTATION_PASS",
+  "relation_schema_closure": {
+    "bounds_ok": true,
+    "closure_theorem_scope": "Within frozen state domain and frozen derive/relations.py, any offered relation belongs to finite schema {3 actors} x {23 windows} x {9 kinds} x {81 words} and writes/reads 3x102 fields; no relation kind/actor/window/field outside this universe is derivable.",
+    "frozen_field_universe": 306,
+    "frozen_relation_identity_schema_universe": 50301,
+    "frozen_source_kinds_present_in_code": true,
+    "observed_accepted_total": 355,
+    "observed_actor_slots": [
+      0,
+      1
+    ],
+    "observed_addresses_count": 23,
+    "observed_kinds_subset_of_frozen_source_kinds": true,
+    "observed_offered_total": 964,
+    "observed_read_field_count": 303,
+    "observed_relation_kinds": [
+      "ALLOC",
+      "HALT",
+      "LOAD",
+      "NEXT0",
+      "READ",
+      "SEAL",
+      "SET0",
+      "WRITE",
+      "ZERO0"
+    ],
+    "observed_write_field_count": 216
+  },
+  "strict_state_domain_controls": {
+    "all_malformed_rejected": true,
+    "cases": [
+      {
+        "accepted": false,
+        "case": "fractional_tick",
+        "reason": "type:tick"
+      },
+      {
+        "accepted": false,
+        "case": "string_token",
+        "reason": "tape"
+      },
+      {
+        "accepted": false,
+        "case": "boolean_priority",
+        "reason": "priority"
+      },
+      {
+        "accepted": false,
+        "case": "fractional_material",
+        "reason": "capsules:material"
+      },
+      {
+        "accepted": false,
+        "case": "mutable_list_tape",
+        "reason": "tape"
+      },
+      {
+        "accepted": false,
+        "case": "tuple_nested_list_material",
+        "reason": "capsules:material"
+      }
+    ],
+    "duplicate_json_key_rejected": true
+  },
+  "task": "H1_MINIMAL_UNIT_COMPOSITION_STRUCTURE_DERIVATION_AND_ENDOGENOUS_RELATION_CONSTRUCTION"
+}

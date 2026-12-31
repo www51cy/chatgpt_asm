@@ -1,0 +1,699 @@
+{
+  "active_archive_replay": {
+    "archive_gz_sha256": "4b938e583df5334783964badc241ccb0b234dada79842f7012c4936964fab04c",
+    "archive_jsonl_sha256": "519b0ad2ba027f3aaaaa5a7f233427808ce6cf781aeae931a89763293747fa80",
+    "authenticated_input": true,
+    "inner_digest_exact": 320,
+    "legacy_credit_equal": 320,
+    "legacy_history_equal": 320,
+    "legacy_observation_canonical_equal": 320,
+    "legal_inner_successors": 320,
+    "min_legacy_successor_credit": 14610,
+    "preimages_total": 320,
+    "record_false_complete_equal_no_obs": 320,
+    "trigger_hits": 0
+  },
+  "blank_original_material_entry": {
+    "initial_row1_all_HOLE": true,
+    "initial_units": 0,
+    "negative_content_half_write_events": [],
+    "negative_content_half_write_trigger": false,
+    "negative_remove_history_activation_events": [],
+    "negative_remove_history_activation_exact_old": true,
+    "negative_remove_history_activation_trigger": false,
+    "ordinary_multi_step": {
+      "step2_events": [
+        "M7_PRODUCE",
+        "M7_FORM",
+        "M7_FEEDBACK"
+      ],
+      "step2_form": [
+        [
+          12,
+          [
+            1,
+            1,
+            0,
+            0
+          ]
+        ]
+      ],
+      "step2_units": [
+        0,
+        12
+      ],
+      "step3_events": [
+        "M7_PRODUCE",
+        "M7_PRODUCE",
+        "M7_FORM",
+        "M7_FEEDBACK",
+        "M7_FEEDBACK"
+      ],
+      "step3_form": [
+        [
+          24,
+          [
+            1,
+            2,
+            1,
+            1
+          ]
+        ]
+      ],
+      "step3_units": [
+        0,
+        12,
+        24
+      ]
+    },
+    "step1_blank_origin_pre_state": true,
+    "step1_events": [
+      "M7_FORM_OLD_MATERIAL_ORIGIN"
+    ],
+    "step1_form_mode": [
+      "ordinary_old_material_origin"
+    ],
+    "step1_formed_p": [
+      [
+        1,
+        1,
+        0,
+        2
+      ]
+    ],
+    "step1_old_material_writes": [
+      {
+        "actor": 0,
+        "address": 48,
+        "cell": 90,
+        "field": [
+          1,
+          99
+        ],
+        "kind": "WRITE",
+        "same_value": false,
+        "value": 1,
+        "word": [
+          0,
+          2,
+          0,
+          0
+        ]
+      }
+    ],
+    "step1_old_write_preserved": true,
+    "step1_trigger": true,
+    "step1_units_final": [
+      0
+    ],
+    "value2_formed_p": [
+      [
+        1,
+        2,
+        0,
+        0
+      ]
+    ],
+    "value2_trigger": true,
+    "value_change_changes_formed_p": true
+  },
+  "candidate_id": "M7-CSIR-v1",
+  "candidate_source_sha256": "d0522530dd44093a4ab7250a478070a717ed3b68fc88df74791b885c97a839f7",
+  "causal_update_reformation": {
+    "block0_12_formed": [],
+    "block12_formed": [
+      [
+        1,
+        0,
+        2,
+        1
+      ]
+    ],
+    "block_changes_rule": true,
+    "feedback_block_token12": 0,
+    "resume_feedback12": true,
+    "resume_produced12": true,
+    "resume_token12": 1,
+    "single_key_H_unchanged": true,
+    "single_key_credit_unchanged": true,
+    "single_key_delta_material": [
+      12
+    ],
+    "step3_normal_formed": [
+      [
+        1,
+        2,
+        1,
+        1
+      ]
+    ]
+  },
+  "certificate_and_inventory": {
+    "block_unit0_effective": [
+      12
+    ],
+    "block_unit0_produced": [
+      12
+    ],
+    "dormant_feedback_invalid": true,
+    "dormant_token0_accepted_production": [],
+    "dormant_token_after": 0,
+    "mixed_effective_bases": [],
+    "mixed_old_cell8_preserved": true,
+    "mixed_raw_inventory_event": true,
+    "mixed_unit0_produced": false
+  },
+  "complete_state": "Exactly frozen HistoryWorld; no provenance tags, writer arrays, or cumulative sequence counters.",
+  "cost_accounting": {
+    "deltas_match": true,
+    "helper_ok": true,
+    "items_sum_match": true,
+    "min_archive_credit": 14610,
+    "step1_cost": 29,
+    "step1_credit_delta": 29,
+    "step1_items": {
+      "arbitration_per_group": 1,
+      "commit": 2,
+      "conflict_per_rejected_group": 0,
+      "feedback": 0,
+      "formation": 4,
+      "old_footprint_check_per_field": 1,
+      "producer": 0,
+      "scan_per_base": 21
+    },
+    "step2_cost": 37,
+    "step2_credit_delta": 37,
+    "step3_cost": 44,
+    "step3_credit_delta": 44,
+    "synthetic_symmetric_insufficient": true
+  },
+  "frozen_core_pins": [
+    [
+      "__init__.py",
+      "c359377aab7371acfc99ce37dd5cdca28d90ddfbf7d38600a543c7679633b686"
+    ],
+    [
+      "state.py",
+      "aa20dec2b941997ad3fd67b4aa14b88fe9a32c3e08f2a459c3900dd8a221e1c9"
+    ],
+    [
+      "physics.py",
+      "2814b5ae1523ec64feb053beef6c67d6b6bf9040f8ecdeda04dab9e5d999c1ca"
+    ],
+    [
+      "relations.py",
+      "431f3f6e51f93496fbaab65633b286a5345ba695ee580feb408c70097df24eeb"
+    ],
+    [
+      "resources.py",
+      "64ea91b41d8c6b044f673a1301c47c1e373817f52363d9bd6e211f550929ce59"
+    ],
+    [
+      "transition.py",
+      "fde052e5802c4b6ae91d1b385fe8557b4ab693182412fafac5348d9cd0f28a05"
+    ],
+    [
+      "observe.py",
+      "ff3adbdb87454ca6c39cc388e3f7b37060b46d4fd0b736d73531a17118d377f4"
+    ],
+    [
+      "sha48_microprogram",
+      "bb536f149291990824f22defcac6333af5b151636073141d8ef1e3155037b27f"
+    ],
+    [
+      "microprogram",
+      "10c07c4bf98bc32165f97db5b9d0e94d84ef0ee5fcda4a402f4812da34a12d4d"
+    ]
+  ],
+  "frozen_u1r_invocation": "Every M7 step calls frozen u1r.step (both record modes; record=False suppresses returned observation/events). No native=0 claim.",
+  "gates": {
+    "archive_320_full_inner_obs_credit_record_no_trigger": true,
+    "blank_original_material_endogenous_entry": true,
+    "causal_update_reformation_feedback_restore": true,
+    "current_production_certificate_and_raw_inventory": true,
+    "full_writer_capacity_8_9_10_11_accepted_exact": true,
+    "input_history_variation": true,
+    "no_mutable_label_state_and_extra_provenance_rejected": true,
+    "no_sequence_cap_high_tick_and_constant_state_fields": true,
+    "observer_checkpoint_cost": true,
+    "old_core_and_SEAL_preserved": true,
+    "sustained_maintenance_fixed_state_resource": true
+  },
+  "high_tick_history_length": {
+    "complete_image_keys": [
+      "inner"
+    ],
+    "m7_succeeds": true,
+    "m7_tick_after": 1000001,
+    "old_succeeds": true,
+    "old_tick_after": 1000001,
+    "record_false_equal": true,
+    "start_tick": 1000000,
+    "state_size_bytes": 1902,
+    "trigger": false
+  },
+  "input_history_variation": {
+    "distinct_R": 3,
+    "distinct_formed_p": 3,
+    "token_cases": [
+      {
+        "formed_p": [
+          [
+            1,
+            2,
+            0,
+            2
+          ]
+        ],
+        "operand_R": [
+          0,
+          1,
+          1
+        ],
+        "token": 0
+      },
+      {
+        "formed_p": [
+          [
+            1,
+            0,
+            0,
+            2
+          ]
+        ],
+        "operand_R": [
+          1,
+          1,
+          1
+        ],
+        "token": 1
+      },
+      {
+        "formed_p": [
+          [
+            1,
+            1,
+            0,
+            2
+          ]
+        ],
+        "operand_R": [
+          2,
+          1,
+          1
+        ],
+        "token": 2
+      }
+    ]
+  },
+  "law": "M7-COMMON-FROZEN-STATE-BLANK-ORIGIN-v1",
+  "new_natural_run": false,
+  "no_mutable_label_state": {
+    "all_tamper_rejected": true,
+    "complete_image_fields": [
+      "inner"
+    ],
+    "extra_provenance_rejected": true,
+    "same_inner_behavior_identical": true,
+    "tamper_rejection": {
+      "candidate_source": "ValueError",
+      "core_pins": "ValueError",
+      "injected_provenance": "ValueError",
+      "outer_hash": "ValueError",
+      "structure": "ValueError"
+    }
+  },
+  "observer_checkpoint": {
+    "checkpoint_equal": true,
+    "complete_equal": true,
+    "credit_equal": true,
+    "history_equal": true,
+    "inner_equal": true,
+    "record_false_events_empty": true,
+    "record_false_obs_none": true,
+    "record_true_obs_present": true,
+    "roundtrip_checkpoint": true,
+    "roundtrip_complete": true,
+    "roundtrip_inner": true
+  },
+  "old_core_lifecycle_dual": {
+    "core_changed": {
+      "m7_final_cell1": 2,
+      "old_accepted": 1,
+      "old_final_cell1": 2,
+      "old_preserved": true,
+      "unit0_produced": false,
+      "unit0_recognized_after": false
+    },
+    "dual": {
+      "accepted_dual": 2,
+      "m7_final90": 1,
+      "old_final90": 1,
+      "old_preserved": true,
+      "state_has_no_writer_field": true,
+      "writers_by_cell_len": 2
+    },
+    "seal": {
+      "events": [],
+      "inner_exact_old": true,
+      "m7_S": 2,
+      "old_S": 2,
+      "old_accepted_SEAL": true,
+      "scope_post_old": false,
+      "trigger": false
+    }
+  },
+  "ready_to_run": false,
+  "status": "M7_COMMON_STATE_BLANK_ORIGIN_PASS",
+  "structure": {
+    "complete_state": "frozen HistoryWorld only; no added provenance/writer/sequence state",
+    "costs": {
+      "arbitration_per_group": 1,
+      "commit": 2,
+      "conflict_per_rejected_group": 1,
+      "feedback": 2,
+      "formation": 4,
+      "old_footprint_check_per_field": 1,
+      "producer": 4,
+      "scan_per_base": 1
+    },
+    "product_offset": 8,
+    "scan_bases": [
+      0,
+      4,
+      8,
+      12,
+      16,
+      20,
+      24,
+      28,
+      32,
+      36,
+      40,
+      44,
+      48,
+      52,
+      56,
+      60,
+      64,
+      68,
+      72,
+      76,
+      80
+    ],
+    "span_len": 11,
+    "unit_align": 4
+  },
+  "sustained_saturation": {
+    "final_units_count": 7,
+    "maintenance_after_saturation": true,
+    "max_units": 7,
+    "no_lifetime_counter_state": true,
+    "state_size_stable_all_steps": true,
+    "steps": [
+      {
+        "complete_size": 1906,
+        "feedback": [],
+        "forms": [
+          0
+        ],
+        "produce": [],
+        "step": 1,
+        "tick": 1,
+        "units": [
+          0
+        ]
+      },
+      {
+        "complete_size": 1906,
+        "feedback": [
+          0
+        ],
+        "forms": [
+          12
+        ],
+        "produce": [
+          0
+        ],
+        "step": 2,
+        "tick": 2,
+        "units": [
+          0,
+          12
+        ]
+      },
+      {
+        "complete_size": 1906,
+        "feedback": [
+          0,
+          12
+        ],
+        "forms": [
+          24
+        ],
+        "produce": [
+          0,
+          12
+        ],
+        "step": 3,
+        "tick": 3,
+        "units": [
+          0,
+          12,
+          24
+        ]
+      },
+      {
+        "complete_size": 1906,
+        "feedback": [
+          0,
+          12,
+          24
+        ],
+        "forms": [
+          36
+        ],
+        "produce": [
+          0,
+          12,
+          24
+        ],
+        "step": 4,
+        "tick": 4,
+        "units": [
+          0,
+          12,
+          24,
+          36
+        ]
+      },
+      {
+        "complete_size": 1906,
+        "feedback": [
+          0,
+          12,
+          24,
+          36
+        ],
+        "forms": [
+          48
+        ],
+        "produce": [
+          0,
+          12,
+          24,
+          36
+        ],
+        "step": 5,
+        "tick": 5,
+        "units": [
+          0,
+          12,
+          24,
+          36,
+          48
+        ]
+      },
+      {
+        "complete_size": 1906,
+        "feedback": [
+          0,
+          12,
+          24,
+          36,
+          48
+        ],
+        "forms": [
+          60
+        ],
+        "produce": [
+          0,
+          12,
+          24,
+          36,
+          48
+        ],
+        "step": 6,
+        "tick": 6,
+        "units": [
+          0,
+          12,
+          24,
+          36,
+          48,
+          60
+        ]
+      },
+      {
+        "complete_size": 1906,
+        "feedback": [
+          0,
+          12,
+          24,
+          36,
+          48,
+          60
+        ],
+        "forms": [
+          72
+        ],
+        "produce": [
+          0,
+          12,
+          24,
+          36,
+          48,
+          60
+        ],
+        "step": 7,
+        "tick": 7,
+        "units": [
+          0,
+          12,
+          24,
+          36,
+          48,
+          60,
+          72
+        ]
+      },
+      {
+        "complete_size": 1906,
+        "feedback": [
+          0,
+          12,
+          24,
+          36,
+          48,
+          60,
+          72
+        ],
+        "forms": [],
+        "produce": [
+          0,
+          12,
+          24,
+          36,
+          48,
+          60,
+          72
+        ],
+        "step": 8,
+        "tick": 8,
+        "units": [
+          0,
+          12,
+          24,
+          36,
+          48,
+          60,
+          72
+        ]
+      },
+      {
+        "complete_size": 1906,
+        "feedback": [
+          0,
+          12,
+          24,
+          36,
+          48,
+          60,
+          72
+        ],
+        "forms": [],
+        "produce": [
+          0,
+          12,
+          24,
+          36,
+          48,
+          60,
+          72
+        ],
+        "step": 9,
+        "tick": 9,
+        "units": [
+          0,
+          12,
+          24,
+          36,
+          48,
+          60,
+          72
+        ]
+      }
+    ]
+  },
+  "writer_capacity_8_11": {
+    "all_m7_accept_exact_old": true,
+    "all_old_accepted": true,
+    "all_record_false_equal": true,
+    "cases": [
+      {
+        "final_cell80": 1,
+        "m7_accept": true,
+        "m7_trigger": false,
+        "n": 8,
+        "old_accepted": 8,
+        "old_credit": 34764,
+        "old_fields_preserved": true,
+        "old_firstfill_preserved": true,
+        "record_false_equal": true
+      },
+      {
+        "final_cell80": 1,
+        "m7_accept": true,
+        "m7_trigger": false,
+        "n": 9,
+        "old_accepted": 9,
+        "old_credit": 34750,
+        "old_fields_preserved": true,
+        "old_firstfill_preserved": true,
+        "record_false_equal": true
+      },
+      {
+        "final_cell80": 1,
+        "m7_accept": true,
+        "m7_trigger": false,
+        "n": 10,
+        "old_accepted": 10,
+        "old_credit": 34736,
+        "old_fields_preserved": true,
+        "old_firstfill_preserved": true,
+        "record_false_equal": true
+      },
+      {
+        "final_cell80": 1,
+        "m7_accept": true,
+        "m7_trigger": false,
+        "n": 11,
+        "old_accepted": 11,
+        "old_credit": 34722,
+        "old_fields_preserved": true,
+        "old_firstfill_preserved": true,
+        "record_false_equal": true
+      }
+    ]
+  }
+}

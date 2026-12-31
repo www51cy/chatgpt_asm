@@ -2103,6 +2103,60 @@
     "next_task": "R19_INDEPENDENT_CONTENT_DEFINED_ROLES_AND_MATERIAL_EXCHANGE",
     "review_status": "A_ACCEPTED_D_LIMITED_R18_LOCAL_TABLE_COMPOSITION_ASSET_NO_PROMOTION"
   },
+  "r19_submission_review": {
+    "a_decision": "decisions/A_UH2_ORIGIN200_R19_AUDIT_ADJUDICATION_AND_R20_GATED_ROUTE.md",
+    "b_c_commit": "e7ec22fef3d679be41bde4097e7a5fde7ab8c599",
+    "d_audit_commit": "061ad371edccec3e88ced0dc3bc63cf3f014e525",
+    "d_corrections": {
+      "downstream": "joint witness target has zero accepted declared readers at next snapshot; local composite output not yet consumed by successor mechanism; no recursive accumulation proof",
+      "edge_vs_occurrence": "10 edges not 10 functions/accepted reader occurrences; 8 writer/5 reader occurrences; two strong downstream edges same unique A@29 event; other 4 reader occurrences A@30 word[2,1,1,1] same-value write offset19",
+      "grid_domain": "192 recorded configs use old=olds[0] only; full structural domain with both legal old values is384 (192 omitted); not all legal machine states",
+      "regression_scope": "60/60 target and base accepted/committed output preserved but 26/60 material changes (63 cell occurrences) and 26/60 H changes; local production preservation only; abstract cost under GRANT not D04",
+      "replacement_scope": "submitted 30/30 replacement tests change exact reader version/state but only6/30 change original downstream target value; grid 576/576 reader state vs372/576 target value; word version includes word so version change trivial",
+      "role_independence": "PA/PB content classes under fixed researcher metarule; distinct reads/targets/values but shared effective-read delta eligibility; deletion/replacement controls show local separation not endogenous origin/persistence; content-defined role independence != endogenous mechanism independence"
+    },
+    "d_files": {
+      "audit": "science/Q-GAP13-5_UH2_CONTINUOUS/D_UH2_R19_INDEPENDENT_ROLES_MATERIAL_EXCHANGE_AUDIT.md",
+      "audit_sha256": "7ea58c6f992e30452862bdfc518c3cd5e6e48596132aa3c9fd534d2ff3097047",
+      "dynamic_checkpoint": "science/Q-GAP13-5_UH2_CONTINUOUS/d_r19_dynamic_checkpoint.json",
+      "dynamic_checkpoint_sha256": "6291bba66fafcade68fcd54c32d6fa7cb3e8f8b5b9979b364c4e4fd1e9c8646f",
+      "record_scope_result": "science/Q-GAP13-5_UH2_CONTINUOUS/d_r19_record_scope_result.json",
+      "record_scope_result_sha256": "60b1bf93d9cdab28dcfbc02f743dda6c1c3419a3646b8eb37a823707eb3b33b7",
+      "record_scope_script": "science/Q-GAP13-5_UH2_CONTINUOUS/verify_r19_record_scope.py",
+      "record_scope_script_sha256": "331048964e10462cb765f257a8d04195c96940cedcf29ff95d9e94525bb0f69b",
+      "verify_script": "science/Q-GAP13-5_UH2_CONTINUOUS/verify_r19_independent.py",
+      "verify_script_sha256": "9c6e1a39a7bf35f9e058f98c1289c41a86875a53dd8f4b1002a6ce9b59d6de58"
+    },
+    "d_verdict": "LIMITED_ACCEPTANCE_R19_LOCAL_EXCHANGE_WITNESS_ONLY_WITH_SCOPE_CORRECTIONS",
+    "d_verified": {
+      "edges": "10 actual changed-material cross-role edges all B->A; grouped 8 distinct writer occurrences, 5 distinct reader occurrences; 2 strong edges share one unique productive reader occurrence (36592-C step36594 A@29 word[1,2,1,1] offset26 1->0)",
+      "fixture_stage": "9 authenticated starts, 72 fixed steps independently replayed; offered186/accepted75; predicates A27/B18/neither36/no-both; native0 checkpoint",
+      "fusion": "ICR_F same predicates/formulas/read supports/offered count only relabels kind; 72/72 full state/cleared/cost equality is label-erasure evidence, not reduction of cross-word exchange to one computation and not proof exchange absent",
+      "joint_witness": {
+        "ablation": "both writers removed: reader not accepted target=1; restore only offset31: reader not accepted target=1; restore only offset30: reader not accepted target=1; restore both offsets31&30: reader accepted target=0 baseline0",
+        "branch": "C",
+        "epoch": 1,
+        "fixture": 36592,
+        "scope": "local two-input material-mediated causal composition in fixed fixture; next snapshot zero accepted declared readers of target offset26; no natural history recovery/autonomous mechanism chain",
+        "slot": 1,
+        "steps": "writer step36593 B@33 writes abs key[1,40]=offset31; B@43 writes abs key[1,39]=offset30; reader step36594 A@29 writes offset26 1->0"
+      }
+    },
+    "limitation": "D independently reproduced 72-step fixture stage, finite predicate domain and single two-input joint witness; full C rerun and 192 alternate-old dynamic cases not final at audit snapshot; 60 regression and 192 original synthetic cases only record arithmetic/source scope not full dynamic replay; no general R19 pass, no candidate admission, no READY_TO_RUN, no D04/source/Stage9/10",
+    "next_route_gated": "R20_ENDOGENOUS_MECHANISM_FORMATION_CONSUMED_COMPOSITION_AND_RECURSIVE_REPRODUCTION",
+    "required_completion": {
+      "no_natural_run": true,
+      "no_new_budget": true,
+      "requirements": [
+        "explicit --archive passed to every worker; full R19 C program replay with exit code and byte SHA256 comparison against result faa92e90782a386a1f95b800a66b6a119181cf717a7645c6e20498d19ade2b67",
+        "dynamic baseline/causal execution over complete existing structural grid including both legal old values: 384 configs (192 first-old +192 previously omitted alternate-old where legal), report valid/invalid, unique writer, key change, reader accepted, downstream target changed, exact removal, X/H, replacement/blocking",
+        "separately distinguish submitted record arithmetic vs true dynamics; report all negatives/inconsistencies; wait independent D verification and A decision before any R20 execution"
+      ],
+      "role": "C zero-native completion only; no new candidate/roles/predicates/windows/material counts; do not modify audited R19 source/result files",
+      "task": "R19_COMPLETION_FULL_DYNAMIC_REPLAY_AND_384_OLD_DOMAIN"
+    },
+    "review_status": "A_LIMITED_ACCEPTANCE_R19_LOCAL_EXCHANGE_WITNESS_FULL_REPLAY_OPEN"
+  },
   "r8_entry_audit": {
     "budget_rejection_semantics": {
       "candidate_change_boundary": "if candidate changes this rejection semantics it must be marked as new candidate physical change, not claimed as inherited frozen rule; interface tests must cover raw over-budget, arbitration/composition over-budget and exact budget boundary",
@@ -4231,6 +4285,41 @@
       "id": "R19_INDEPENDENT_CONTENT_DEFINED_ROLES_AND_MATERIAL_EXCHANGE",
       "scope": "Zero-native fixed legal fixtures and isolated labeled legal controls only; B/C prototype/mathematics; no natural run, no READY_TO_RUN, no Stage9/10, no reuse of old 68488 budget; source authentication/full D04 only after candidate selection; independent D audit and A adjudication required.",
       "statement": "Following D R18 audit, keep DRC as limited local table-composition asset and do not promote it or claim independent irreducible mechanism. Perform a focused zero-native fixed legal prototype test of whether at least two content/context-defined rules can form and activate independently (not co-generated paired from one word; distinct identity/read/target/activation; no researcher pairing/tie-break dependence), with actual material output of one accepted rule consumed as an actual processing condition/input by another independently formed rule, demonstrated by value replacement/blocking/restoration and exact single-role removal/replacement plus a single-relation fusion counterexample check over full rows/H/cleared. Test retention/replacement/reuse/re-formation under matched perturbations, preserve strict World/HistoryWorld, legal ternary material table, no side tables, explicit cost, 60-cell historical firstfill target/base relation/base output regression with full material/H differences, portable explicit archive handling, native0; report all negatives."
+    },
+    {
+      "cases": {
+        "authorization": {
+          "execution_gate": "NOT AUTHORIZED until R19_COMPLETION_FULL_DYNAMIC_REPLAY_AND_384_OLD_DOMAIN independently verified and A explicitly opens R20",
+          "natural_run_authorized": false,
+          "ready_to_run": false,
+          "stage10_passed": false,
+          "stage9_passed": false
+        },
+        "inherits": [
+          "36592-C two-input joint material witness (offsets31+30 via B writers -> reader A@29 target offset26 1->0)",
+          "D R19 scope corrections and negative fusion/label control",
+          "strict World/HistoryWorld, ternary material table, no side tables, explicit cost, 60-cell target/base regression, frozen bases/raw evidence"
+        ],
+        "prohibited": [
+          "default ICR grid/role/predicate/window/stock/material-count expansion or tuning",
+          "preselected fixture targets/known-result lookup/preinstalled semantic outcomes",
+          "claiming local witness as endogenous mechanism formation, recursive accumulation or full state equivalence",
+          "treating declared/effective-only reads, same-value writes or target coincidence as actual successor consumption",
+          "natural run/READY_TO_RUN/old budget reuse/Stage9/10 claim",
+          "executing before R19 completion independently verified and A opens gate"
+        ],
+        "required_new_behavior": [
+          "independently formed material mechanism versions with demonstrated processing contribution, not researcher-preinstalled paired roles/content class only and not same-word co-generation",
+          "combined output actually accepted-consumed by successor mechanism (declared read of actual value plus causal downstream accepted processing change), not declared/effective-only GET or value persistence",
+          "exact writer/reader removal/replacement and value blocking/restoration distinguishing local output existence from successor causal consumption and productive output",
+          "preservation/replacement/re-formation/recursive reproduction through changed conditions; report all failures and no expansion by window/roles/counts",
+          "old 60-cell local production regression and strict state/material table/no side tables/explicit cost/native0; portable explicit archive"
+        ],
+        "stop_conditions": "If no independently formed mechanisms with productive successor consumption and changed downstream function appear, or only researcher-coded paired roles/declared reads/same-value cycles/local witness remain, record NEGATIVE and stop route expansion; retain ICR witness and negatives; no source/D04 claim."
+      },
+      "id": "R20_ENDOGENOUS_MECHANISM_FORMATION_CONSUMED_COMPOSITION_AND_RECURSIVE_REPRODUCTION",
+      "scope": "Conditional future zero-native fixed legal fixtures/isolated labeled controls only; B/C execution explicitly gated until R19 full dynamic replay/384-domain completion is independently verified and A opens execution; no natural run/READY_TO_RUN/Stage9/10; source auth/full D04 only after candidate selection; independent D audit and A adjudication required.",
+      "statement": "Following D R19 audit and A gated decision, preserve ICR as limited local cross-word exchange/joint witness asset and do not default expand ICR grid/roles/predicates. Define the next falsifiable question only after R19 completion is independently verified: can the machine internally form two material mechanism versions with independent origin/content and demonstrated processing contribution (not researcher-preinstalled paired roles or fixed content classes), have their combined material output actually accepted-consumed by a successor mechanism causing real downstream processing change, and preserve/replace/re-form or recursively participate in mechanism reproduction through changed material/history conditions? Require exact causal successor consumption, perturbation controls, old 60-cell local regression, strict legal state/material table/no side tables/explicit cost, and report NEGATIVE if only local witness, declared/effective-only reads, same-value writes, value persistence or preinstalled mechanisms remain."
     }
   ],
   "role": "A construction/validation input manifest for B/C minimal unit composition law proposals; zero native; no new natural run authorization",

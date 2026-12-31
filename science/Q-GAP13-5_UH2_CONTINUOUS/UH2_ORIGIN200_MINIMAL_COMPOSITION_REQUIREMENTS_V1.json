@@ -2104,9 +2104,41 @@
     "review_status": "A_ACCEPTED_D_LIMITED_R18_LOCAL_TABLE_COMPOSITION_ASSET_NO_PROMOTION"
   },
   "r19_submission_review": {
+    "a_completion_decision": "decisions/A_UH2_ORIGIN200_R19_COMPLETION_CLOSURE_AND_R20_OPEN.md",
     "a_decision": "decisions/A_UH2_ORIGIN200_R19_AUDIT_ADJUDICATION_AND_R20_GATED_ROUTE.md",
     "b_c_commit": "e7ec22fef3d679be41bde4097e7a5fde7ab8c599",
     "d_audit_commit": "061ad371edccec3e88ced0dc3bc63cf3f014e525",
+    "d_completion_audit": {
+      "d_audit_commit": "eca9ae617754fdbefccba9990c93d17fb60b6b4d",
+      "d_verdict": "LIMITED_ACCEPTANCE_R19_FULL_DYNAMIC_COMPLETION_WITH_LOCAL_CAUSAL_SCOPE",
+      "files": {
+        "audit": "science/Q-GAP13-5_UH2_CONTINUOUS/D_UH2_R19_COMPLETION_FULL_DYNAMIC_AUDIT.md",
+        "audit_sha256": "709ffb54bf6374f0687dcec38725c07e177061f6a6e17c484038dc20a7178528",
+        "extra_dynamic_gzip": "science/Q-GAP13-5_UH2_CONTINUOUS/d_r19_completion_extra_dynamic.jsonl.gz",
+        "extra_dynamic_gzip_sha256": "52b74115c032c311dbc19242634a58a2f3862bcec258d668fef210138bf191c5",
+        "extra_dynamic_logical_sha256": "79750c46770601231d6802fd9ddcdbf16d2d11f7d0197298039b1a0cf4066767",
+        "extra_summary": "science/Q-GAP13-5_UH2_CONTINUOUS/d_r19_completion_extra_dynamic_summary.json",
+        "extra_summary_sha256": "ba7400216a309d1aa2d883be9f00b8c4382241fc3041a8fe38cd91dc2fb06410",
+        "independent_result_gzip": "science/Q-GAP13-5_UH2_CONTINUOUS/d_r19_independent_result.json.gz",
+        "independent_result_gzip_sha256": "c8ea6b36f286a9b08746cf53de517db092e60e8d9326205a14e8457534c92715",
+        "independent_result_logical_sha256": "f077c7cb4c437868a06c5584301487bc344b9f83042c75006343d58eda259a96",
+        "record_audit": "science/Q-GAP13-5_UH2_CONTINUOUS/d_r19_completion_record_audit.json",
+        "record_audit_sha256": "47c58b03b847648981f88721dcd7c652b929bf3562e567bfa330750de919a2e2",
+        "sha256sums": "science/Q-GAP13-5_UH2_CONTINUOUS/R19_COMPLETION_D_SHA256SUMS",
+        "sha256sums_sha256": "1dd4ecbb588e38c5f7cd4f6f21350609f58fa905525ea3b7ca62681c964049af",
+        "verify_script": "science/Q-GAP13-5_UH2_CONTINUOUS/verify_r19_completion.py",
+        "verify_script_sha256": "bbf53fe531145a212ac5f3b8e51ec0c3247be8cc59d35c0a45517c4c5530e5a9"
+      },
+      "finding": "full original R19 independent replay byte-identical faa92e90782a386a1f95b800a66b6a119181cf717a7645c6e20498d19ade2b67 exit0; 384-domain independently re-enumerated and reconciled; 192 matched old-value pairs identical output/control values; full completion causal results close; no obstructing discrepancy; no native calls; no READY_TO_RUN/source admission/Stage9/10",
+      "reviewed_commit": "072c08d8ed22d949b1cb18e7aa263dd621a34618",
+      "verified_scope": {
+        "boundary": "384 fixed isolated engineered templates not all legal states/natural independent mechanisms; 136 same-value nonproductive; version changes not downstream functions; 60 regression local with26/60 material changes63occurrences and26/60 H changes; no stage increase/source admission/READY",
+        "causal": "writer removal exact reader absent384/384; X single-key rescue alternate192 and first-old full replay; X full row restore384; H-only exact reader restored0/384; reader removal target change248/384; replacements1152/1152 legal and exact reader absent, target changed744/1152; hole block384/384; native0",
+        "caution": "C summarize write_key list vs scalar tA type mismatch harmless (raw identity confirms all1152 exact reader absent); dead old-range condition no validation (0 legitimate old value); C replay wrapper not production/general runner and does not forbid path aliasing; actual used temp distinct path and D independent replay cross-validated receipt",
+        "domain": "384/384 valid legal baseline; first-old192 + alternate-old192 disjoint; independent re-enumeration set equality; both rank subsets valid192, strong target changed124 each total248; paired192 symmetry target/control outputs equal",
+        "replay": "full unmodified R19 original script explicit archive8workers independent byte-identical replay 1,239,149 bytes; 72 steps/192configs/all causal/60 firstfill; native_calls=[]"
+      }
+    },
     "d_corrections": {
       "downstream": "joint witness target has zero accepted declared readers at next snapshot; local composite output not yet consumed by successor mechanism; no recursive accumulation proof",
       "edge_vs_occurrence": "10 edges not 10 functions/accepted reader occurrences; 8 writer/5 reader occurrences; two strong downstream edges same unique A@29 event; other 4 reader occurrences A@30 word[2,1,1,1] same-value write offset19",
@@ -2142,9 +2174,11 @@
         "steps": "writer step36593 B@33 writes abs key[1,40]=offset31; B@43 writes abs key[1,39]=offset30; reader step36594 A@29 writes offset26 1->0"
       }
     },
-    "limitation": "D independently reproduced 72-step fixture stage, finite predicate domain and single two-input joint witness; full C rerun and 192 alternate-old dynamic cases not final at audit snapshot; 60 regression and 192 original synthetic cases only record arithmetic/source scope not full dynamic replay; no general R19 pass, no candidate admission, no READY_TO_RUN, no D04/source/Stage9/10",
+    "limitation": "R19 full dynamic completion closed by D independent byte-identical replay and 384-domain reconciliation; scientific acceptance bounded to fixed engineered local material exchange/joint witness only; no endogenous mechanism/natural formation/recursive accumulation; no candidate admission/D04/Stage9/10; R19 default work/replay/expansion stopped",
     "next_route_gated": "R20_ENDOGENOUS_MECHANISM_FORMATION_CONSUMED_COMPOSITION_AND_RECURSIVE_REPRODUCTION",
     "required_completion": {
+      "closure_decision": "decisions/A_UH2_ORIGIN200_R19_COMPLETION_CLOSURE_AND_R20_OPEN.md",
+      "d_audit_commit": "eca9ae617754fdbefccba9990c93d17fb60b6b4d",
       "no_natural_run": true,
       "no_new_budget": true,
       "requirements": [
@@ -2153,9 +2187,10 @@
         "separately distinguish submitted record arithmetic vs true dynamics; report all negatives/inconsistencies; wait independent D verification and A decision before any R20 execution"
       ],
       "role": "C zero-native completion only; no new candidate/roles/predicates/windows/material counts; do not modify audited R19 source/result files",
+      "status": "CLOSED_INDEPENDENTLY_VERIFIED_AT_ECA9AE61",
       "task": "R19_COMPLETION_FULL_DYNAMIC_REPLAY_AND_384_OLD_DOMAIN"
     },
-    "review_status": "A_LIMITED_ACCEPTANCE_R19_LOCAL_EXCHANGE_WITNESS_FULL_REPLAY_OPEN"
+    "review_status": "A_CLOSED_R19_FULL_DYNAMIC_COMPLETION_WITH_LOCAL_CAUSAL_SCOPE"
   },
   "r8_entry_audit": {
     "budget_rejection_semantics": {
@@ -4289,11 +4324,39 @@
     {
       "cases": {
         "authorization": {
-          "execution_gate": "NOT AUTHORIZED until R19_COMPLETION_FULL_DYNAMIC_REPLAY_AND_384_OLD_DOMAIN independently verified and A explicitly opens R20",
+          "authorized_by_a_commit": "585471874056fd4da2fb03f06e20fb5436e1352c",
+          "gate_condition": "R19 full dynamic replay/384-domain completion independently verified by D at eca9ae617754fdbefccba9990c93d17fb60b6b4d and explicitly opened by A on 2026-12-31",
           "natural_run_authorized": false,
+          "r20_open_decision": "decisions/A_UH2_ORIGIN200_R19_COMPLETION_CLOSURE_AND_R20_OPEN.md",
+          "r20_zero_native_bc_authorized": true,
           "ready_to_run": false,
           "stage10_passed": false,
           "stage9_passed": false
+        },
+        "authorized_scope": {
+          "allowed": [
+            "new fixed researcher meta-law candidate with independently formed mechanism versions and actual productive successor consumption",
+            "zero-native fixed/isolated legal contexts",
+            "exact single-mechanism removal/replacement, downstream consumer necessity, value block/restore",
+            "matched material/history perturbation and retention/replacement/re-formation/recursive reproduction tests",
+            "negative fusion/label-erasure and all NEGATIVE reporting",
+            "minimal engineering with explicit archive worker and strict World/HistoryWorld/material table/no side tables/explicit cost/native0"
+          ],
+          "prohibited": [
+            "natural run/READY/old budget",
+            "default expansion/tuning of ICR grid/roles/predicates/windows/stock/flip/fill/control-token/material-change counts",
+            "preselected fixture targets/known-result lookup/preinstalled semantic outcomes",
+            "claiming local persistence/declared GET/effective-only/version change as productive successor consumption",
+            "D04/source/Stage9/10 claims"
+          ],
+          "required": [
+            "independent mechanism versions not merely R19 fixed content classes or same-word co-generation",
+            "actual accepted declared read of composite output value and causal downstream accepted processing/output change",
+            "separate counts of version changes vs same-value writes vs actual downstream target changes",
+            "preserve 60 firstfill target/base accepted/base committed output with full material/H differences",
+            "stop/report NEGATIVE if no independent formation/activation, no accepted successor consumption/change, only preinstalled roles/same-value cycles/fusion reproduction"
+          ],
+          "roles": "B candidate law/math/criteria; C zero-native prototype/results/report; A adjudication; D independent audit"
         },
         "inherits": [
           "36592-C two-input joint material witness (offsets31+30 via B writers -> reader A@29 target offset26 1->0)",
@@ -4318,7 +4381,7 @@
         "stop_conditions": "If no independently formed mechanisms with productive successor consumption and changed downstream function appear, or only researcher-coded paired roles/declared reads/same-value cycles/local witness remain, record NEGATIVE and stop route expansion; retain ICR witness and negatives; no source/D04 claim."
       },
       "id": "R20_ENDOGENOUS_MECHANISM_FORMATION_CONSUMED_COMPOSITION_AND_RECURSIVE_REPRODUCTION",
-      "scope": "Conditional future zero-native fixed legal fixtures/isolated labeled controls only; B/C execution explicitly gated until R19 full dynamic replay/384-domain completion is independently verified and A opens execution; no natural run/READY_TO_RUN/Stage9/10; source auth/full D04 only after candidate selection; independent D audit and A adjudication required.",
+      "scope": "Zero-native fixed legal fixtures and isolated labeled legal controls only; B/C candidate meta-law/mathematics/prototype and exact causal experiments; NO natural run/READY_TO_RUN/old budget reuse/D04 or source admission/Stage9/10; independent D audit and A adjudication required.",
       "statement": "Following D R19 audit and A gated decision, preserve ICR as limited local cross-word exchange/joint witness asset and do not default expand ICR grid/roles/predicates. Define the next falsifiable question only after R19 completion is independently verified: can the machine internally form two material mechanism versions with independent origin/content and demonstrated processing contribution (not researcher-preinstalled paired roles or fixed content classes), have their combined material output actually accepted-consumed by a successor mechanism causing real downstream processing change, and preserve/replace/re-form or recursively participate in mechanism reproduction through changed material/history conditions? Require exact causal successor consumption, perturbation controls, old 60-cell local regression, strict legal state/material table/no side tables/explicit cost, and report NEGATIVE if only local witness, declared/effective-only reads, same-value writes, value persistence or preinstalled mechanisms remain."
     }
   ],

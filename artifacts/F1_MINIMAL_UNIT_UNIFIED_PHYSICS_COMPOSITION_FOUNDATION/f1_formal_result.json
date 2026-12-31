@@ -1,0 +1,153 @@
+{
+  "checks": {
+    "cost_closure": {
+      "condition": "New law must define cost_total(s)=cost_old(s)+overhead(s) <= available(s) without reducing legal old acceptance; overhead must be explicit for all scanned/recognized/footprint work; storage must be bounded by frozen structure + declared input/tape resource.",
+      "frozen_GRANT": 53248,
+      "old_cost_bound": 53248
+    },
+    "d8_counterexample_verification": {
+      "d8_logical_sha256": "9bc2877ffe026e681154e0d19ac58b8a227aae5164a505d413c377b1e8a41624",
+      "marker_all_7_to_0": true,
+      "marker_cases": 12,
+      "marker_entry_conflicts_6": true,
+      "replacement_full_maps": 2,
+      "replacement_only_1_of_27_same": true,
+      "slot_permutation_asymmetry": true,
+      "weighted_changed": 12,
+      "weighted_interventions": 30,
+      "weighted_unchanged": 18,
+      "weighted_zero_weight_pattern": true
+    },
+    "function_family": {
+      "distinct_maps": 27,
+      "injective_coefficient_to_function": true,
+      "interpretation": "within the fixed affine family, distinct coefficient triples are distinct full functions; removing old coefficients from all units removes that function from the family multiset",
+      "rank_distribution": {
+        "1": 3,
+        "2": 15,
+        "3": 9
+      }
+    },
+    "function_preservation": {
+      "criterion": "F_preserved(org_after, f) iff exists unit u in org_after with f_{P_u}=f; slot count preservation does not imply this.",
+      "equal_inputs_over_27": 1,
+      "new_p": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "old_coeffs_elsewhere": false,
+      "old_function_in_after_multiset": false,
+      "removed_p": [
+        1,
+        1,
+        0,
+        2
+      ]
+    },
+    "global_marker_degeneracy": {
+      "coefficient_count": 27,
+      "distinct_marker_vectors": 3,
+      "period_3_holds_all": true,
+      "proved_condition": "marker_k = A_k + k(B+1) mod3 -> period 3; fixed layout collapses 27 rule coefficients to <=3 marker classes",
+      "vector_is_two_residue_function": true
+    },
+    "history_information_pigeonhole": {
+      "bounds": [
+        {
+          "binary_event_histories_n_B_plus_1": 65,
+          "histories_gt_states": true,
+          "merged_exist_by_pigeonhole": true,
+          "state_bits_B": 64
+        },
+        {
+          "binary_event_histories_n_B_plus_1": 257,
+          "histories_gt_states": true,
+          "merged_exist_by_pigeonhole": true,
+          "state_bits_B": 256
+        },
+        {
+          "binary_event_histories_n_B_plus_1": 1025,
+          "histories_gt_states": true,
+          "merged_exist_by_pigeonhole": true,
+          "state_bits_B": 1024
+        }
+      ],
+      "theorem": "A deterministic bounded-state law cannot distinguish all binary histories of length > log2(#states); exact historical origin must be either quotiented/lossy, externally certified, or replaced by explicit current-state function semantics."
+    },
+    "linear_zero_weight_degeneracy": {
+      "lemma": "for linear combiner F=sum w_i y_i over F3, single-source output sensitivity iff w_i!=0; i+1 has zeros at 1-based 3rd,6th,... sources",
+      "weights_n3": [
+        1,
+        2,
+        0
+      ],
+      "weights_n7": [
+        1,
+        2,
+        0,
+        1,
+        2,
+        0,
+        1
+      ],
+      "zero_indices_n7": [
+        2,
+        5
+      ]
+    },
+    "locality_vs_global_gate": {
+      "global_gate_kill_witness": true,
+      "local_predicate_preserved_by_outside_support_flip": true,
+      "theorem": "If eligibility E_i(s) factors through support L_i only, any write outside L_i preserves E_i. A predicate requiring a global bit g independent of all L_i admits legal write g:1->0 killing every E_i simultaneously; hence no global gate can satisfy local preservation.",
+      "witness_states": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ]
+    },
+    "slot_equivariance": {
+      "local_law_equivariant": true,
+      "permuted_state": [
+        "empty",
+        "empty",
+        "A"
+      ],
+      "row1_only_law_violates_equivariance": true,
+      "theorem": "Any subject-general compositional law must satisfy sigma(E(s))=E(sigma(s)) for every legal slot permutation sigma preserving handle references. A fixed row1 predicate fails this equivariance."
+    },
+    "tape_resource_bound": {
+      "cases": [
+        {
+          "fixed_state_without_tape_bits": 676,
+          "q_accessible_bits_lower_bound": 21,
+          "tape_len": 1
+        },
+        {
+          "fixed_state_without_tape_bits": 676,
+          "q_accessible_bits_lower_bound": 1344,
+          "tape_len": 64
+        },
+        {
+          "fixed_state_without_tape_bits": 676,
+          "q_accessible_bits_lower_bound": 21504,
+          "tape_len": 1024
+        }
+      ],
+      "condition": "complete-state storage includes external tape resource; fixed storage claim requires fixed tape or explicit separation/accounting of input resource."
+    }
+  },
+  "natural_run": false,
+  "new_machine_candidate": false,
+  "ready_to_run": false,
+  "status": "F1_FORMAL_CHECKS_PASS",
+  "task": "F1_MINIMAL_UNIT_UNIFIED_PHYSICS_COMPOSITION_AXIOMATIC_FOUNDATION"
+}

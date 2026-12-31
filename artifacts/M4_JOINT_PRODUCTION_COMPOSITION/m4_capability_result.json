@@ -1,0 +1,1123 @@
+{
+  "active_always_on": {
+    "M4World_fields": [
+      "state"
+    ],
+    "composition_enabled_present_in_source": false,
+    "step_parameters": [
+      "self",
+      "record"
+    ]
+  },
+  "active_archive_replay": {
+    "archive_gz_sha256": "4b938e583df5334783964badc241ccb0b234dada79842f7012c4936964fab04c",
+    "archive_jsonl_sha256": "519b0ad2ba027f3aaaaa5a7f233427808ce6cf781aeae931a89763293747fa80",
+    "authenticated_input": true,
+    "exact_archive_after_digest": 320,
+    "legacy_credit_equal": 320,
+    "legacy_history_equal": 320,
+    "legacy_observation_canonical_equal": 320,
+    "legal_successors": 320,
+    "min_legacy_successor_credit": 14610,
+    "preimages_total": 320,
+    "record_false_equal_no_obs": 320,
+    "trigger_examples": [],
+    "trigger_hits": 0,
+    "windows": 40
+  },
+  "candidate_id": "M4-JPC-v1",
+  "candidate_source_sha256": "06cfcbd33fa54ebd7012b0973ae8b811f62d4bb245e91f3a19be0b5ca6c7117b",
+  "checkpoint": {
+    "binds_candidate_source_sha": "06cfcbd33fa54ebd7012b0973ae8b811f62d4bb245e91f3a19be0b5ca6c7117b",
+    "binds_core_pins": [
+      [
+        "__init__.py",
+        "c359377aab7371acfc99ce37dd5cdca28d90ddfbf7d38600a543c7679633b686"
+      ],
+      [
+        "state.py",
+        "aa20dec2b941997ad3fd67b4aa14b88fe9a32c3e08f2a459c3900dd8a221e1c9"
+      ],
+      [
+        "physics.py",
+        "2814b5ae1523ec64feb053beef6c67d6b6bf9040f8ecdeda04dab9e5d999c1ca"
+      ],
+      [
+        "relations.py",
+        "431f3f6e51f93496fbaab65633b286a5345ba695ee580feb408c70097df24eeb"
+      ],
+      [
+        "resources.py",
+        "64ea91b41d8c6b044f673a1301c47c1e373817f52363d9bd6e211f550929ce59"
+      ],
+      [
+        "transition.py",
+        "fde052e5802c4b6ae91d1b385fe8557b4ab693182412fafac5348d9cd0f28a05"
+      ],
+      [
+        "observe.py",
+        "ff3adbdb87454ca6c39cc388e3f7b37060b46d4fd0b736d73531a17118d377f4"
+      ],
+      [
+        "sha48_microprogram",
+        "bb536f149291990824f22defcac6333af5b151636073141d8ef1e3155037b27f"
+      ],
+      [
+        "microprogram",
+        "10c07c4bf98bc32165f97db5b9d0e94d84ef0ee5fcda4a402f4812da34a12d4d"
+      ]
+    ],
+    "roundtrip_checkpoint_equal": true,
+    "roundtrip_state_equal": true,
+    "tamper_rejection": {
+      "candidate_source_sha": "ValueError",
+      "core_pins": "ValueError",
+      "outer_hash": "ValueError",
+      "structure": "ValueError"
+    }
+  },
+  "credit_accounting": {
+    "cost_items": {
+      "step1": {
+        "clear": 3,
+        "commit": 2,
+        "conflict": 0,
+        "feedback": 2,
+        "formation": 4,
+        "ownership_check": 3,
+        "producer": 4,
+        "scan": 3
+      },
+      "step2": {
+        "clear": 3,
+        "commit": 2,
+        "conflict": 0,
+        "feedback": 4,
+        "formation": 4,
+        "ownership_check": 3,
+        "producer": 8,
+        "scan": 3
+      },
+      "step3": {
+        "clear": 3,
+        "commit": 2,
+        "conflict": 0,
+        "feedback": 6,
+        "formation": 0,
+        "ownership_check": 3,
+        "producer": 12,
+        "scan": 3
+      }
+    },
+    "default_archive_credit_sufficient": true,
+    "helper_boundary_all_ok": true,
+    "min_archive_legacy_credit": 14610,
+    "step1_actual": 21,
+    "step1_cost_expected": 21,
+    "step2_actual": 27,
+    "step2_cost_expected": 27,
+    "step3_actual": 29,
+    "step3_cost_expected": 29,
+    "synthetic_cost_stress_false_error": "M4 credit insufficient",
+    "synthetic_cost_stress_true_error": "M4 credit insufficient",
+    "synthetic_symmetric_insufficient": true
+  },
+  "d_old_committed_write_controls": {
+    "all_old_fields_match": 9,
+    "candidate_also_committed_all": 9,
+    "candidate_maps": [
+      [
+        0,
+        0,
+        2
+      ],
+      [
+        1,
+        2,
+        0
+      ],
+      [
+        2,
+        1,
+        1
+      ]
+    ],
+    "cases": [
+      {
+        "all_old_accepted_material_fields_final_match": true,
+        "candidate_produced_map_conditioned_on_old_value": [
+          1,
+          2,
+          0
+        ],
+        "final_committed_value": 0,
+        "final_differs_intermediate_only_on_candidate_fields": true,
+        "final_digest": "42f727ffebe955a952cd122f55560536ff617b33d1fd8b9c849347cd04248a86",
+        "legacy_intermediate_digest": "e5e85100593a9526135769055c242912d2b36cfcd3566b5b99dfa2c2ebcef455",
+        "new_candidate_writes_present": true,
+        "old_accepted_count": 1,
+        "old_accepted_write_fields_end_to_end_preserved": true,
+        "old_committed_material_preserved_flag": true,
+        "old_firstfill": [
+          [
+            1,
+            80,
+            0
+          ]
+        ],
+        "old_firstfill_end_to_end_preserved": true,
+        "old_ledger_intermediate_digest": "e5e85100593a9526135769055c242912d2b36cfcd3566b5b99dfa2c2ebcef455",
+        "old_protected_record": [
+          [
+            80,
+            0,
+            0
+          ]
+        ],
+        "old_stage_value": 0,
+        "old_value_end_to_end_preserved": true,
+        "runtime_ctx": 2,
+        "target": 80,
+        "unified_final_delta_owner_entries": [
+          {
+            "after_frozen_stage": 0,
+            "cell": 80,
+            "final": 0,
+            "initial": 3,
+            "owner": "old_protected"
+          }
+        ],
+        "value": 0
+      },
+      {
+        "all_old_accepted_material_fields_final_match": true,
+        "candidate_produced_map_conditioned_on_old_value": [
+          2,
+          1,
+          1
+        ],
+        "final_committed_value": 1,
+        "final_differs_intermediate_only_on_candidate_fields": true,
+        "final_digest": "16365d8b18f4d5aabfc72acfdbf4ac9e6ba2c48c0e5890226cfb9c1986921ad6",
+        "legacy_intermediate_digest": "3f6900d20fccaaa86184ac1ee3cd5941cda4a2e385ee75d16976cfe4123a74c9",
+        "new_candidate_writes_present": true,
+        "old_accepted_count": 1,
+        "old_accepted_write_fields_end_to_end_preserved": true,
+        "old_committed_material_preserved_flag": true,
+        "old_firstfill": [
+          [
+            1,
+            80,
+            1
+          ]
+        ],
+        "old_firstfill_end_to_end_preserved": true,
+        "old_ledger_intermediate_digest": "3f6900d20fccaaa86184ac1ee3cd5941cda4a2e385ee75d16976cfe4123a74c9",
+        "old_protected_record": [
+          [
+            80,
+            1,
+            1
+          ]
+        ],
+        "old_stage_value": 1,
+        "old_value_end_to_end_preserved": true,
+        "runtime_ctx": 0,
+        "target": 80,
+        "unified_final_delta_owner_entries": [
+          {
+            "after_frozen_stage": 1,
+            "cell": 80,
+            "final": 1,
+            "initial": 3,
+            "owner": "old_protected"
+          }
+        ],
+        "value": 1
+      },
+      {
+        "all_old_accepted_material_fields_final_match": true,
+        "candidate_produced_map_conditioned_on_old_value": [
+          0,
+          0,
+          2
+        ],
+        "final_committed_value": 2,
+        "final_differs_intermediate_only_on_candidate_fields": true,
+        "final_digest": "4398bdf2169375ef147996ae5d4424b3d76af7b92ccbf6380a9d287eae06ab9a",
+        "legacy_intermediate_digest": "c04f2247e84b7e53acf01af7b190ed56e7fa581e130b2d615ab07fa883e5d948",
+        "new_candidate_writes_present": true,
+        "old_accepted_count": 1,
+        "old_accepted_write_fields_end_to_end_preserved": true,
+        "old_committed_material_preserved_flag": true,
+        "old_firstfill": [
+          [
+            1,
+            80,
+            2
+          ]
+        ],
+        "old_firstfill_end_to_end_preserved": true,
+        "old_ledger_intermediate_digest": "c04f2247e84b7e53acf01af7b190ed56e7fa581e130b2d615ab07fa883e5d948",
+        "old_protected_record": [
+          [
+            80,
+            2,
+            2
+          ]
+        ],
+        "old_stage_value": 2,
+        "old_value_end_to_end_preserved": true,
+        "runtime_ctx": 1,
+        "target": 80,
+        "unified_final_delta_owner_entries": [
+          {
+            "after_frozen_stage": 2,
+            "cell": 80,
+            "final": 2,
+            "initial": 3,
+            "owner": "old_protected"
+          }
+        ],
+        "value": 2
+      },
+      {
+        "all_old_accepted_material_fields_final_match": true,
+        "candidate_produced_map_conditioned_on_old_value": [
+          1,
+          2,
+          0
+        ],
+        "final_committed_value": 0,
+        "final_differs_intermediate_only_on_candidate_fields": true,
+        "final_digest": "73ac5a12a35ded03fc3ac7f954834c2ea04eec0e8849cf23e1840f117bb9879a",
+        "legacy_intermediate_digest": "bb2c2872b324c1fadd2eb2b2d5588f8831c5e927df38d3ceec138c4e2a69d9e4",
+        "new_candidate_writes_present": true,
+        "old_accepted_count": 1,
+        "old_accepted_write_fields_end_to_end_preserved": true,
+        "old_committed_material_preserved_flag": true,
+        "old_firstfill": [
+          [
+            1,
+            81,
+            0
+          ]
+        ],
+        "old_firstfill_end_to_end_preserved": true,
+        "old_ledger_intermediate_digest": "bb2c2872b324c1fadd2eb2b2d5588f8831c5e927df38d3ceec138c4e2a69d9e4",
+        "old_protected_record": [
+          [
+            81,
+            0,
+            0
+          ]
+        ],
+        "old_stage_value": 0,
+        "old_value_end_to_end_preserved": true,
+        "runtime_ctx": 2,
+        "target": 81,
+        "unified_final_delta_owner_entries": [
+          {
+            "after_frozen_stage": 0,
+            "cell": 81,
+            "final": 0,
+            "initial": 3,
+            "owner": "old_protected"
+          }
+        ],
+        "value": 0
+      },
+      {
+        "all_old_accepted_material_fields_final_match": true,
+        "candidate_produced_map_conditioned_on_old_value": [
+          2,
+          1,
+          1
+        ],
+        "final_committed_value": 1,
+        "final_differs_intermediate_only_on_candidate_fields": true,
+        "final_digest": "34e3615ef8fd9fcc4f0b97ad7023b480d4b32b99f574e1e19fd95592b81ec125",
+        "legacy_intermediate_digest": "48f0ec092b1c199c6d99d871c0b42ba50b3bba04b045dcf41ba46e8f9403c4c6",
+        "new_candidate_writes_present": true,
+        "old_accepted_count": 1,
+        "old_accepted_write_fields_end_to_end_preserved": true,
+        "old_committed_material_preserved_flag": true,
+        "old_firstfill": [
+          [
+            1,
+            81,
+            1
+          ]
+        ],
+        "old_firstfill_end_to_end_preserved": true,
+        "old_ledger_intermediate_digest": "48f0ec092b1c199c6d99d871c0b42ba50b3bba04b045dcf41ba46e8f9403c4c6",
+        "old_protected_record": [
+          [
+            81,
+            1,
+            1
+          ]
+        ],
+        "old_stage_value": 1,
+        "old_value_end_to_end_preserved": true,
+        "runtime_ctx": 0,
+        "target": 81,
+        "unified_final_delta_owner_entries": [
+          {
+            "after_frozen_stage": 1,
+            "cell": 81,
+            "final": 1,
+            "initial": 3,
+            "owner": "old_protected"
+          }
+        ],
+        "value": 1
+      },
+      {
+        "all_old_accepted_material_fields_final_match": true,
+        "candidate_produced_map_conditioned_on_old_value": [
+          0,
+          0,
+          2
+        ],
+        "final_committed_value": 2,
+        "final_differs_intermediate_only_on_candidate_fields": true,
+        "final_digest": "ffc30d65cd58b5de0bf135d1bf09117e79ede9d8a10af32518e1ad075d1eae9c",
+        "legacy_intermediate_digest": "b1e55cb1c54ba235aeb13add6f0df699010cf5af7958a1b773d99d454d496f57",
+        "new_candidate_writes_present": true,
+        "old_accepted_count": 1,
+        "old_accepted_write_fields_end_to_end_preserved": true,
+        "old_committed_material_preserved_flag": true,
+        "old_firstfill": [
+          [
+            1,
+            81,
+            2
+          ]
+        ],
+        "old_firstfill_end_to_end_preserved": true,
+        "old_ledger_intermediate_digest": "b1e55cb1c54ba235aeb13add6f0df699010cf5af7958a1b773d99d454d496f57",
+        "old_protected_record": [
+          [
+            81,
+            2,
+            2
+          ]
+        ],
+        "old_stage_value": 2,
+        "old_value_end_to_end_preserved": true,
+        "runtime_ctx": 1,
+        "target": 81,
+        "unified_final_delta_owner_entries": [
+          {
+            "after_frozen_stage": 2,
+            "cell": 81,
+            "final": 2,
+            "initial": 3,
+            "owner": "old_protected"
+          }
+        ],
+        "value": 2
+      },
+      {
+        "all_old_accepted_material_fields_final_match": true,
+        "candidate_produced_map_conditioned_on_old_value": [
+          1,
+          2,
+          0
+        ],
+        "final_committed_value": 0,
+        "final_differs_intermediate_only_on_candidate_fields": true,
+        "final_digest": "58abeb098635773694297bacf6bc8b90ddd14aacd36c8a644d3bf54458cb5be5",
+        "legacy_intermediate_digest": "d032586834b1e8b24c0ffbc1a0ee87e3342517d3d734d16445dad76036c19967",
+        "new_candidate_writes_present": true,
+        "old_accepted_count": 1,
+        "old_accepted_write_fields_end_to_end_preserved": true,
+        "old_committed_material_preserved_flag": true,
+        "old_firstfill": [
+          [
+            1,
+            82,
+            0
+          ]
+        ],
+        "old_firstfill_end_to_end_preserved": true,
+        "old_ledger_intermediate_digest": "d032586834b1e8b24c0ffbc1a0ee87e3342517d3d734d16445dad76036c19967",
+        "old_protected_record": [
+          [
+            82,
+            0,
+            0
+          ]
+        ],
+        "old_stage_value": 0,
+        "old_value_end_to_end_preserved": true,
+        "runtime_ctx": 2,
+        "target": 82,
+        "unified_final_delta_owner_entries": [
+          {
+            "after_frozen_stage": 0,
+            "cell": 82,
+            "final": 0,
+            "initial": 3,
+            "owner": "old_protected"
+          }
+        ],
+        "value": 0
+      },
+      {
+        "all_old_accepted_material_fields_final_match": true,
+        "candidate_produced_map_conditioned_on_old_value": [
+          2,
+          1,
+          1
+        ],
+        "final_committed_value": 1,
+        "final_differs_intermediate_only_on_candidate_fields": true,
+        "final_digest": "3b796e24edd384465e6d23b8b40715834f3529f7153da0c06a5f54d3bb9f2fa4",
+        "legacy_intermediate_digest": "cbd61611a3d1ee8e1bf2a9a93af62bc2a3be42bbc92aa616db1fed363dfff9e2",
+        "new_candidate_writes_present": true,
+        "old_accepted_count": 1,
+        "old_accepted_write_fields_end_to_end_preserved": true,
+        "old_committed_material_preserved_flag": true,
+        "old_firstfill": [
+          [
+            1,
+            82,
+            1
+          ]
+        ],
+        "old_firstfill_end_to_end_preserved": true,
+        "old_ledger_intermediate_digest": "cbd61611a3d1ee8e1bf2a9a93af62bc2a3be42bbc92aa616db1fed363dfff9e2",
+        "old_protected_record": [
+          [
+            82,
+            1,
+            1
+          ]
+        ],
+        "old_stage_value": 1,
+        "old_value_end_to_end_preserved": true,
+        "runtime_ctx": 0,
+        "target": 82,
+        "unified_final_delta_owner_entries": [
+          {
+            "after_frozen_stage": 1,
+            "cell": 82,
+            "final": 1,
+            "initial": 3,
+            "owner": "old_protected"
+          }
+        ],
+        "value": 1
+      },
+      {
+        "all_old_accepted_material_fields_final_match": true,
+        "candidate_produced_map_conditioned_on_old_value": [
+          0,
+          0,
+          2
+        ],
+        "final_committed_value": 2,
+        "final_differs_intermediate_only_on_candidate_fields": true,
+        "final_digest": "c8aae8a7cb7fe4ab65460d613d57136ce748a458a9559a3169653169953190e1",
+        "legacy_intermediate_digest": "879ac44afb6a4ede9edca401f0b934e846afbf46c31a6ccec7b764c685de8739",
+        "new_candidate_writes_present": true,
+        "old_accepted_count": 1,
+        "old_accepted_write_fields_end_to_end_preserved": true,
+        "old_committed_material_preserved_flag": true,
+        "old_firstfill": [
+          [
+            1,
+            82,
+            2
+          ]
+        ],
+        "old_firstfill_end_to_end_preserved": true,
+        "old_ledger_intermediate_digest": "879ac44afb6a4ede9edca401f0b934e846afbf46c31a6ccec7b764c685de8739",
+        "old_protected_record": [
+          [
+            82,
+            2,
+            2
+          ]
+        ],
+        "old_stage_value": 2,
+        "old_value_end_to_end_preserved": true,
+        "runtime_ctx": 1,
+        "target": 82,
+        "unified_final_delta_owner_entries": [
+          {
+            "after_frozen_stage": 2,
+            "cell": 82,
+            "final": 2,
+            "initial": 3,
+            "owner": "old_protected"
+          }
+        ],
+        "value": 2
+      }
+    ],
+    "count": 9,
+    "distinct_candidate_output_maps_across_old_values": 3,
+    "old_accepted_9": 9,
+    "old_preserved_end_to_end": 9
+  },
+  "feedback_block_single_key_restore": {
+    "blocked_A_token": 0,
+    "blocked_B_token": 1,
+    "blocked_event": true,
+    "restore_credit_unchanged": true,
+    "restore_delta_cells": [
+      0
+    ],
+    "restore_history_unchanged": true,
+    "restore_legal": true,
+    "resumed_A_feedback": true,
+    "resumed_A_token_restored": true
+  },
+  "formation_block": {
+    "A_B_still_produce": true,
+    "C_remains_blank": true,
+    "formation_block_event": true
+  },
+  "frozen_core_pins": [
+    [
+      "__init__.py",
+      "c359377aab7371acfc99ce37dd5cdca28d90ddfbf7d38600a543c7679633b686"
+    ],
+    [
+      "state.py",
+      "aa20dec2b941997ad3fd67b4aa14b88fe9a32c3e08f2a459c3900dd8a221e1c9"
+    ],
+    [
+      "physics.py",
+      "2814b5ae1523ec64feb053beef6c67d6b6bf9040f8ecdeda04dab9e5d999c1ca"
+    ],
+    [
+      "relations.py",
+      "431f3f6e51f93496fbaab65633b286a5345ba695ee580feb408c70097df24eeb"
+    ],
+    [
+      "resources.py",
+      "64ea91b41d8c6b044f673a1301c47c1e373817f52363d9bd6e211f550929ce59"
+    ],
+    [
+      "transition.py",
+      "fde052e5802c4b6ae91d1b385fe8557b4ab693182412fafac5348d9cd0f28a05"
+    ],
+    [
+      "observe.py",
+      "ff3adbdb87454ca6c39cc388e3f7b37060b46d4fd0b736d73531a17118d377f4"
+    ],
+    [
+      "sha48_microprogram",
+      "bb536f149291990824f22defcac6333af5b151636073141d8ef1e3155037b27f"
+    ],
+    [
+      "microprogram",
+      "10c07c4bf98bc32165f97db5b9d0e94d84ef0ee5fcda4a402f4812da34a12d4d"
+    ]
+  ],
+  "frozen_u1r_invocation": "Every active step calls frozen u1r.step/advance_state; no blanket native=0 claim.",
+  "gates": {
+    "27_source_ordinary_coexistence": true,
+    "active_always_on_no_switch": true,
+    "archive_320_legal_exact": true,
+    "archive_320_old_obs_history_credit_record": true,
+    "candidate_writes_enter_next_frozen_history_delta": true,
+    "checkpoint_identity_tamper_rejected": true,
+    "credit_explicit_and_refusal_symmetric": true,
+    "d_9_old_writes_preserved_end_to_end": true,
+    "feedback_block_single_key_restore": true,
+    "formation_block_prevents_C_but_A_B_continue": true,
+    "invalid_signature_not_executed": true,
+    "observer_noninterference": true,
+    "old_material_conditions_new_output": true,
+    "ordinary_step2_A_B_both_produce_no_conflict": true,
+    "ordinary_step3_A_B_C_produce_feedback": true,
+    "ownership_conflict_does_not_overwrite_old": true,
+    "public_channel_causality": true,
+    "runtime_token_and_material_variation": true
+  },
+  "invalid_signature_rejected": {
+    "B_feedback": false,
+    "B_produced": false,
+    "B_product_channel_remains_hole": true,
+    "B_recognized": false,
+    "invalid_signature_event": true,
+    "trigger_still_true_from_source_A": true
+  },
+  "law": "M4-JOINT-OWNED-COMMIT-RUNTIME-RECOMBINATION-v1",
+  "new_natural_run": false,
+  "next_frozen_history_delta": {
+    "all_final_committed_changes_enter_delta": true,
+    "candidate_attempted_write_offsets": [
+      0,
+      5,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      60,
+      61,
+      62
+    ],
+    "final_committed_changes_in_next_frozen_delta": [
+      5,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      60,
+      61,
+      62
+    ],
+    "final_committed_material_changed_offsets_vs_initial": [
+      5,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      60,
+      61,
+      62
+    ],
+    "next_frozen_row1_delta_material_offsets": [
+      5,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      60,
+      61,
+      62
+    ]
+  },
+  "observer_noninterference": {
+    "checkpoint_equal": true,
+    "credit_equal": true,
+    "history_equal": true,
+    "inner_digest_equal": true,
+    "material_equal": true,
+    "record_false_events_empty": true,
+    "record_false_obs_none": true,
+    "record_true_obs_present": true
+  },
+  "ordinary_unsupervised_three_steps": {
+    "step1": {
+      "A_feedback_restored": true,
+      "A_output_map_expected": [
+        2,
+        1,
+        1
+      ],
+      "B_F_dynamic_signature": true,
+      "B_P_differs_source_P": true,
+      "B_formed": true,
+      "B_map": [
+        2,
+        2,
+        0
+      ],
+      "B_map_differs_A_output": true,
+      "cost_items_sum_matches": true,
+      "cost_total": 21,
+      "credit_delta_to_legacy": 21,
+      "ctx": 0,
+      "events": [
+        "M4_PRODUCE",
+        "M4_FORM_PROPAGATE",
+        "M4_FEEDBACK"
+      ],
+      "fixed_credit_equals_legacy_minus_cost": true,
+      "legacy_obs_present": true,
+      "product_A": [
+        2,
+        1,
+        1
+      ]
+    },
+    "step2_no_intervention": {
+      "A_token_restored": true,
+      "B_token_restored": true,
+      "C_F_dynamic_signature": true,
+      "C_map": [
+        0,
+        2,
+        1
+      ],
+      "C_map_differs_A_and_B": true,
+      "combine_events": 1,
+      "conflict_events": 0,
+      "cost_total": 27,
+      "credit_delta_to_legacy": 27,
+      "events": [
+        "M4_CLEAR_PRODUCT",
+        "M4_PRODUCE",
+        "M4_PRODUCE",
+        "M4_COMBINE_FORM",
+        "M4_FEEDBACK",
+        "M4_FEEDBACK"
+      ],
+      "feedback_bases": [
+        0,
+        8
+      ],
+      "produced_bases": [
+        0,
+        8
+      ],
+      "products": {
+        "A": [
+          2,
+          1,
+          1
+        ],
+        "B": [
+          0,
+          1,
+          0
+        ],
+        "C": [
+          3,
+          3,
+          3
+        ]
+      }
+    },
+    "step3_no_intervention": {
+      "all_three_tokens_restored": true,
+      "cost_total": 29,
+      "credit_delta_to_legacy": 29,
+      "events": [
+        "M4_CLEAR_PRODUCT",
+        "M4_CLEAR_PRODUCT",
+        "M4_PRODUCE",
+        "M4_PRODUCE",
+        "M4_PRODUCE",
+        "M4_FEEDBACK",
+        "M4_FEEDBACK",
+        "M4_FEEDBACK"
+      ],
+      "feedback_bases": [
+        0,
+        8,
+        16
+      ],
+      "produced_bases": [
+        0,
+        8,
+        16
+      ],
+      "products": {
+        "A": [
+          2,
+          1,
+          1
+        ],
+        "B": [
+          0,
+          1,
+          0
+        ],
+        "C": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  },
+  "ownership_conflict_on_candidate_channel": {
+    "A_did_not_produce": true,
+    "A_ownership_block_event": true,
+    "A_token_unchanged": true,
+    "final_cell60": 0,
+    "old_preserved": true,
+    "old_value_cell60": 0,
+    "protected_record": [
+      [
+        60,
+        0,
+        0
+      ]
+    ]
+  },
+  "public_material_causality": {
+    "combine_baseline_C_map": [
+      0,
+      2,
+      1
+    ],
+    "combine_changes_with_actual_B_channel": true,
+    "combine_override_B_channel_000_C_map": [
+      0,
+      1,
+      1
+    ],
+    "feedback_override_A_channel": {
+      "A_feedback_event": false,
+      "A_mismatch_event": true,
+      "A_token_after_override": 0,
+      "B_formed_from_actual_override_material": true
+    },
+    "override_event": true
+  },
+  "ready_to_run": false,
+  "runtime_functional_variation": {
+    "distinct_material_A_output_maps": 3,
+    "distinct_token_A_output_maps": 3,
+    "distinct_token_B_maps": 3,
+    "legacy_material_input_variation": [
+      {
+        "A_output_map": [
+          2,
+          1,
+          1
+        ],
+        "ctx": 0,
+        "legacy_public_init": [
+          0,
+          3,
+          3
+        ],
+        "legacy_public_preserved": true
+      },
+      {
+        "A_output_map": [
+          0,
+          0,
+          2
+        ],
+        "ctx": 1,
+        "legacy_public_init": [
+          1,
+          3,
+          3
+        ],
+        "legacy_public_preserved": true
+      },
+      {
+        "A_output_map": [
+          1,
+          2,
+          0
+        ],
+        "ctx": 2,
+        "legacy_public_init": [
+          2,
+          3,
+          3
+        ],
+        "legacy_public_preserved": true
+      }
+    ],
+    "legacy_public_cells_preserved_all": true,
+    "token_variation": [
+      {
+        "A_output_map": [
+          2,
+          1,
+          1
+        ],
+        "B_map": [
+          2,
+          2,
+          0
+        ],
+        "ctx": 0,
+        "token": 0
+      },
+      {
+        "A_output_map": [
+          0,
+          0,
+          2
+        ],
+        "B_map": [
+          1,
+          0,
+          0
+        ],
+        "ctx": 1,
+        "token": 1
+      },
+      {
+        "A_output_map": [
+          1,
+          2,
+          0
+        ],
+        "B_map": [
+          0,
+          1,
+          0
+        ],
+        "ctx": 2,
+        "token": 2
+      }
+    ]
+  },
+  "source_27_ordinary_coexistence": {
+    "counts": {
+      "B_differs_source": 27,
+      "n": 27,
+      "ordinary_conflict_events": 0,
+      "step1_form": 27,
+      "step2_A_B_feedback": 27,
+      "step2_A_B_produce": 27,
+      "step2_C_combine": 27,
+      "step3_A_B_C_feedback": 27,
+      "step3_A_B_C_produce": 27
+    },
+    "examples": [
+      {
+        "source_map": [
+          0,
+          0,
+          0
+        ],
+        "step2_C_map": [
+          0,
+          2,
+          2
+        ],
+        "step2_products": [
+          [
+            1,
+            2,
+            0
+          ],
+          [
+            2,
+            2,
+            2
+          ]
+        ],
+        "step3_products": [
+          [
+            1,
+            2,
+            0
+          ],
+          [
+            2,
+            2,
+            2
+          ],
+          [
+            1,
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "source_map": [
+          1,
+          2,
+          1
+        ],
+        "step2_C_map": [
+          0,
+          2,
+          1
+        ],
+        "step2_products": [
+          [
+            2,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ],
+        "step3_products": [
+          [
+            2,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ]
+      }
+    ]
+  },
+  "status": "M4_JOINT_COMPOSITION_PASS",
+  "structure": {
+    "ack_ready": 1,
+    "block_len": 4,
+    "costs": {
+      "clear": 1,
+      "commit": 2,
+      "conflict": 1,
+      "feedback": 2,
+      "formation": 4,
+      "ownership_check": 1,
+      "producer": 4,
+      "scan": 1
+    },
+    "legacy_context_cells": [
+      80,
+      81,
+      82
+    ],
+    "product_by_base": {
+      "0": [
+        60,
+        61,
+        62
+      ],
+      "16": [
+        68,
+        69,
+        70
+      ],
+      "8": [
+        64,
+        65,
+        66
+      ]
+    },
+    "token_ready": 1,
+    "trigger_bases": [
+      0,
+      8,
+      16
+    ],
+    "unit_bases": [
+      0,
+      8,
+      16
+    ]
+  }
+}

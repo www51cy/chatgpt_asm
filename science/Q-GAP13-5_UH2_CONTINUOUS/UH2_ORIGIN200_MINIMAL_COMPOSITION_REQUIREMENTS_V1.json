@@ -1847,6 +1847,124 @@
     "next_task": "O1_JOINT_OLD_P_FUNCTION_AND_NEW_Q_CONTRIBUTION_PRESERVATION_IN_LEGAL_PRODUCTION",
     "review_status": "limited_accepted_n1_closed_o1_opened"
   },
+  "o1_opening_verification": {
+    "a_addendum": "decisions/A_O1_OPENING_VERIFICATION_ADOPTION_AND_ARCHIVED_OLD_P_ANCHOR_ADDENDUM.md",
+    "accepted_anchor": {
+      "aggregate_q": [
+        1,
+        1,
+        0
+      ],
+      "all_later_product_formation_weights_zero": true,
+      "archive": "D M8 archived nine-step engineering chain, not natural history; source blob 65b4558367ee412b437b9eff155e55bcaafaf2e1/archive blob 654812b1a7514d434c7f26cab0d3c93259b09b59",
+      "formation_R": [
+        2,
+        2,
+        0
+      ],
+      "formed_step": 3,
+      "later_count": 6,
+      "later_records": [
+        {
+          "R": [
+            2,
+            1,
+            1
+          ],
+          "hypothetical_q_output": [
+            0,
+            0,
+            1
+          ],
+          "old_P_output": [
+            1,
+            0,
+            2
+          ],
+          "steps": [
+            4,
+            7
+          ]
+        },
+        {
+          "R": [
+            2,
+            2,
+            2
+          ],
+          "hypothetical_q_output": [
+            1,
+            2,
+            1
+          ],
+          "old_P_output": [
+            2,
+            0,
+            2
+          ],
+          "steps": [
+            5,
+            8
+          ]
+        },
+        {
+          "R": [
+            2,
+            1,
+            0
+          ],
+          "hypothetical_q_output": [
+            0,
+            2,
+            2
+          ],
+          "old_P_output": [
+            2,
+            0,
+            2
+          ],
+          "steps": [
+            6,
+            9
+          ]
+        }
+      ],
+      "linked_occurrences_not_independent_trials": true,
+      "old_P": [
+        0,
+        2,
+        2
+      ],
+      "pure_formula_counterfactual_not_substituted_trajectory": true,
+      "x": [
+        2,
+        2,
+        1
+      ],
+      "y": [
+        1,
+        1,
+        1
+      ],
+      "zero_weight_witness": "base24 product third in source ordering, weighted product coefficient 3 mod 3 = 0; actual production/read/feedback/formation listing does not establish nonzero causal contribution; other causal paths not ruled out"
+    },
+    "d_files": {
+      "audit": "science/Q-GAP13-5_UH2_CONTINUOUS/D_O1_OPENING_OLD_P_ARCHIVE_ANCHOR.md",
+      "audit_sha256": "ab39dcead4119742da319661f57f4f787e645c1931bfc4c472251db8020f7c69",
+      "independent_result": "science/Q-GAP13-5_UH2_CONTINUOUS/d_o1_opening_old_p_archive_anchor.json",
+      "independent_result_sha256": "7f4252f2b572ce9522dc7e98f433c46959e6eedd278fa63b8195051aff95c86a",
+      "sha256sums": "science/Q-GAP13-5_UH2_CONTINUOUS/D_O1_OPENING_SHA256SUMS",
+      "sha256sums_sha256": "8f9ae6c78222d13bc5720ad15e4b0998dcb277b4ebe0490cc3dd03b61e716e67",
+      "verify_script": "science/Q-GAP13-5_UH2_CONTINUOUS/verify_o1_old_p_archive_anchor.py",
+      "verify_script_sha256": "180b6cf73199ffe384b40744e6bd8e7bb6d79873448e2ccf82d0325dfb7a85a"
+    },
+    "d_opening_commit": "1cfc87c180dc91b70d899c11474149b04121e8ab",
+    "d_verdict": "O1_OPENING_CONTRACT_VERIFIED_NO_DELIVERY",
+    "no_new_machine_capability": true,
+    "no_o1_delivery": true,
+    "o1_research_continues_zero_native": true,
+    "scope": "opening contract check and archived old-P functional anchor supplement only"
+  },
   "r10_audit": {
     "accepted_finite": {
       "actor1_offered": 0,
@@ -5693,7 +5811,8 @@
         "inherits": [
           "D N1 audit: LIMITED_ACCEPTANCE_N1_SYNTHETIC_AGGREGATE_WRITES_ONLY_HISTORY_CONTINUITY_AND_OLD_CONTRIBUTION_NOT_ESTABLISHED; history continuity/passive inventory/R ambiguity/old P collision complete checkpoint/downstream distribution/cost refutations; D full27 later R1458/1458 synthetic writes",
           "D K1 aggregate math, K1 refutation/archive gap, L1 direct reader baseline/side block redundancy, M8 actual P formation/accepted production/footprint/phase windows, frozen U1-R complete state/archive; F1/F2/G1/H1/J1/K1 constraints",
-          "must-preserve old effective functions/causal contributions/resources/history/noninterference vs allowed new mechanisms/trajectories/observations; future-effective equivalence class not full historical identity"
+          "must-preserve old effective functions/causal contributions/resources/history/noninterference vs allowed new mechanisms/trajectories/observations; future-effective equivalence class not full historical identity",
+          "D O1 opening verification O1_OPENING_CONTRACT_VERIFIED_NO_DELIVERY: archived M8 step3 old P=(0,2,2),R=(2,2,0),x=(2,2,1),y=(1,1,1),q=(1,1,0); later linked steps4/7 R211 old output102 vs q001,5/8 R222 202/121,6/9 R210 202/022 (6/6 diff,3 contexts non-independent, pure formula not trajectory); all later base24 product weights 3 mod3=0 zero causal contribution through term; other paths not ruled out"
         ],
         "prohibited": [
           "q replacing old P, deleting old P consumers, rejecting new q, calling mechanism replacement accumulation; repeating N1 27/729 single aggregate/L1 side-block search/K1 capacity/gate-only round/artificial rebuild state as continuity",
@@ -5705,9 +5824,10 @@
           "bind complete state base rows/H/cursor/tick/credit/legal phase READ window/actual R (handle468 R ambiguity explicitly, no current match as historical R); ready/current accepted production occurrence and old footprint arbitration, reject passive notready inventory; synthetic fixtures clearly non-natural no continuity claim; downstream actual material write/feedback; real continuous state chain/native transition requires separate exact candidate commit/legal complete preimage/fixed budget/stop conditions and authorization; no artificial tick/H rebuild as continuity",
           "give concrete executable zero-native relation/candidate or strict bounded impossibility/counterexample on oldP+newq jointly preserved bounded domain: no preset92-grid/slot/label/free bypass; explicitly handle per-q-fiber27 old P complete checkpoint collision (joint preservation/equivalence-class distinction or exact collision bound why not jointly preservable); if existing material/fields/phase windows/footprint/arbitration insufficient give exact missing state/access/timing/minimal legal cost, not blanket grid expansion or full historical identity",
           "explicit cost formation/consumer/H/cursor/tick/credit/old arbitration/observer noninterference/all6 marker assignments/R scans/release-overwrite, D04/credit not passed; obey F1/F2/G1/H1/J1/K1 and4347 schema non-function-identity; engineering actual main entry missing/corrupt/unrelated archive structured FAIL (fix N1 main FileNotFoundError), real archive/pins/strict JSON state/frozen recovery embedded no gate-only round",
-          "deliver old P function/new q contribution definition/equivalence class, legal production/complete state constraints and continuity or synthetic boundary, concrete relation/candidate or strict bounded refutation, joint preservation/collision/passive inventory/R ambiguity/multi-channel negative controls, material write/downstream/old-function counterfactuals, cost/resource, tests/report; no natural/M9/H2/READY/Stage9/10/D04; if no construct and no strict refutation unresolved/NEGATIVE pause; fixed-domain negative not general open-evolution impossibility"
+          "deliver old P function/new q contribution definition/equivalence class, legal production/complete state constraints and continuity or synthetic boundary, concrete relation/candidate or strict bounded refutation, joint preservation/collision/passive inventory/R ambiguity/multi-channel negative controls, material write/downstream/old-function counterfactuals, cost/resource, tests/report; no natural/M9/H2/READY/Stage9/10/D04; if no construct and no strict refutation unresolved/NEGATIVE pause; fixed-domain negative not general open-evolution impossibility",
+          "O1 must preserve archived old-P function outputs on the fixed contexts (at least steps4-9 R=211/222/210) and prove genuinely new contribution through a real consumer with nonzero/discriminating causal control and removal/blocking functional loss; merely appearing in production/read/feedback/formation source list with zero weighted coefficient is not effective causal contribution; state whether other causal paths carry contribution; functional equivalence not full historical identity; no artificial cells/simulated continuity"
         ],
-        "stop_conditions": "If O1 cannot simultaneously preserve old P future-effective function and new q contribution in a legal complete state/production constraint and cannot give strict bounded collision/resource/production-qualification refutation, record unresolved/NEGATIVE and stop chosen candidate; no repeating single aggregate/27/729, side-block search, capacity, gate-only, artificial continuity, natural run, grid expansion, dropping old functions, full historical identity as universal necessity, M9/H2; preserve assets; fixed-domain negative not general impossibility."
+        "stop_conditions": "If O1 cannot simultaneously preserve old P future-effective function and new q contribution in a legal complete state/production constraint and cannot give strict bounded collision/resource/production-qualification refutation, record unresolved/NEGATIVE and stop chosen candidate; no repeating single aggregate/27/729, side-block search, capacity, gate-only, artificial continuity, natural run, grid expansion, dropping old functions, full historical identity as universal necessity, M9/H2; preserve assets; fixed-domain negative not general impossibility. Opening verification addendum adds old-P archived output anchor and zero-weight causal gap acceptance; no new O1 delivery/capability increment from this opening check."
       },
       "id": "O1_JOINT_OLD_P_FUNCTION_AND_NEW_Q_CONTRIBUTION_PRESERVATION_IN_LEGAL_PRODUCTION",
       "scope": "Zero-native B math + C/Codex joint preservation of old M8 P future-effective function and new q independent contribution in same complete legal production state/process, concrete executable relation/candidate or strict bounded collision/resource impossibility; existing archives/frozen assets or clearly synthetic legal fixtures; no natural run/M9/H2/READY; frozen bases/original evidence immutable; D independent audit/A adjudication required.",

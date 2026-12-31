@@ -2,7 +2,7 @@
 """D: source-bound, zero-step finite computation of M8 two-source algebra.
 No new candidate, no machine trajectory. Evidence gate negative on temporary root.
 """
-import ast, collections, hashlib, itertools, json, pathlib, sys, tempfile
+import ast, collections, gzip, hashlib, itertools, json, pathlib, sys, tempfile
 ROOT=pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'artifacts/J1_SPECIFIC_RELATION_REACHABILITY'))
 import j1_refutation_checker as j
@@ -82,7 +82,21 @@ def main():
             try:j.main();missing='returned'
             except Exception as e:missing=type(e).__name__
         finally:j.ROOT,j.SCI,j.ARCHIVE=old
-    print(json.dumps({'native_step_calls':0,'actual_M8_source_blob':'65b4558367ee412b437b9eff155e55bcaafaf2e1','fixed_R_coefficient_pairs_evaluated':total,
+    raw_d8=(ROOT/'science/Q-GAP13-5_UH2_CONTINUOUS/d_m8_independent_result.json.gz').read_bytes()
+    assert hashlib.sha256(raw_d8).hexdigest()==j.PINS['science/Q-GAP13-5_UH2_CONTINUOUS/d_m8_independent_result.json.gz']
+    found=[]
+    def walk(v,path):
+        if isinstance(v,dict):
+            if isinstance(v.get('events'),list):
+                pro=[e for e in v['events'] if e.get('kind')=='M8_PRODUCE']
+                for e in v['events']:
+                    if e.get('kind') in ('M8_FORM','M8_FORM_REPLACE') and len(e.get('reads_effective_products',[]))==2:
+                        found.append({'record_path':path,'producers':len(pro),'runtime_operands':sorted({tuple(a['runtime_operand']) for a in pro}),'new_p':e.get('new_p')})
+            for k,w in v.items():walk(w,path+'/'+k)
+        elif isinstance(v,list):
+            for i,w in enumerate(v):walk(w,path+'/'+str(i))
+    walk(json.loads(gzip.decompress(raw_d8)),'')
+    print(json.dumps({'native_step_calls':0,'archived_two_source_formation_events':found,'actual_M8_source_blob':'65b4558367ee412b437b9eff155e55bcaafaf2e1','fixed_R_coefficient_pairs_evaluated':total,
         'conditional_cases':per,'actual_formation_cancellation':cancellation,'conditional_summary':[{'single_product_states':k[0],'product_pairs':k[1],'formed_coeff_states':k[2],'max_product_pairs_per_P':k[3],'recoverable':k[4],'R_count':v} for k,v in sorted(hist.items())],
         'weighted_product_only':{'interventions':total_interventions,'changed':changed,'outputs':len(fib),'fiber_sizes':sorted(set(fib.values())),'recover_y_given_P_and_x':decode_ok,'scope':'fixed source coefficients and runtime offset; pure algebra, not certified physical formation/consumer/cost'},
         'prior_evidence_substitution':{'full_checker_status':fake['status'],'pinned_11_originals':fake['archive_evidence']['all_pins_ok'],'arbitrary_file_m1_m8':fake['archive_evidence']['m1_m8_dirs_nonempty'],'missing_archive_result':missing}},indent=2,sort_keys=True))

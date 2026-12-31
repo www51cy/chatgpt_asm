@@ -1,0 +1,140 @@
+{
+  "R_ambiguous_full_domain": {
+    "ambiguous_R_cases": 468
+  },
+  "R_ambiguous_witness": {
+    "a": [
+      0,
+      0,
+      1
+    ],
+    "alternative_R": [
+      0,
+      0,
+      1
+    ],
+    "b": [
+      0,
+      0,
+      1
+    ],
+    "origin_R": [
+      1,
+      0,
+      0
+    ],
+    "same_products": [
+      [
+        2,
+        2,
+        2
+      ],
+      [
+        2,
+        2,
+        2
+      ]
+    ]
+  },
+  "audited_head": "4c4b7d7f5336bcc9bab83be22f02d7eaf5734f12",
+  "counts": {
+    "all_later_R_material_feedback_success": 1458,
+    "downstream_legacy_tick_not_later_than_release": 27,
+    "downstream_pre_not_equal_release_checkpoint": 54,
+    "hole_coeff_recompute_given_formation_R": 54,
+    "hole_downstream_writes_all_units": 54,
+    "old_M8_formed_P_changed": 52,
+    "original_wrong_R_accepted": 0,
+    "original_wrong_R_trials": 1404,
+    "passive_two_source_not_ready_accepted": 54,
+    "release_complete_history_still_contains_both_source_spans": 54,
+    "replace_coeff_recompute_given_formation_R": 54,
+    "replace_downstream_writes_all_units": 54
+  },
+  "fixed_archive_replay_steps": 0,
+  "full_main_missing_archive": "FileNotFoundError",
+  "full_main_one_record_archive": "N1_ANALYSIS_FAIL",
+  "later_R_distinct_product_distribution_per_formation_arm": {
+    "1": 1,
+    "3": 2,
+    "9": 6,
+    "27": 18
+  },
+  "n1_tests": "N1_TESTS_PASS",
+  "native_step_calls": 0,
+  "pins": 47,
+  "repro_equal_except_one_host_path": true,
+  "same_complete_synthetic_checkpoint_collision_examples": {
+    "(1, 0, 0)": {
+      "different_source_coeff_pairs": [
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      ],
+      "distinct_old_P_per_q": 27,
+      "q": [
+        0,
+        0,
+        0
+      ],
+      "same_complete_synthetic_downstream_checkpoint": true
+    },
+    "(2, 0, 0)": {
+      "different_source_coeff_pairs": [
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      ],
+      "distinct_old_P_per_q": 27,
+      "q": [
+        0,
+        0,
+        0
+      ],
+      "same_complete_synthetic_downstream_checkpoint": true
+    }
+  },
+  "scope": "synthetic static stage writes only; no accepted old production, no actual source release transition, no history continuity, no installed candidate"
+}

@@ -1,0 +1,115 @@
+{
+  "archive_scan": {
+    "after": [
+      {
+        "index": 238,
+        "unit_bases": [
+          28
+        ]
+      }
+    ],
+    "before": [
+      {
+        "index": 239,
+        "unit_bases": [
+          28
+        ]
+      }
+    ],
+    "chain_entry_keys": [
+      [
+        "events",
+        "step",
+        "units_after",
+        "units_before"
+      ],
+      [
+        "events",
+        "step",
+        "units_after",
+        "units_before"
+      ],
+      [
+        "events",
+        "step",
+        "units_after",
+        "units_before"
+      ],
+      [
+        "events",
+        "step",
+        "units_after",
+        "units_before"
+      ],
+      [
+        "events",
+        "step",
+        "units_after",
+        "units_before"
+      ],
+      [
+        "events",
+        "step",
+        "units_after",
+        "units_before"
+      ],
+      [
+        "events",
+        "step",
+        "units_after",
+        "units_before"
+      ],
+      [
+        "events",
+        "step",
+        "units_after",
+        "units_before"
+      ],
+      [
+        "events",
+        "step",
+        "units_after",
+        "units_before"
+      ]
+    ],
+    "qualifying_after": [],
+    "reconstructed": 280,
+    "rows": 320
+  },
+  "main_failures": {
+    "bad": "P1_ARCHIVE_GATE_FAIL",
+    "first": "P1_ARCHIVE_GATE_FAIL",
+    "missing": "P1_ARCHIVE_GATE_FAIL"
+  },
+  "mock_only": {
+    "completed_without_accepted_ledger": "P1_ONE_EDGE_COMPLETED",
+    "insensitive_control_status": "P1_ONE_EDGE_COMPLETED",
+    "insensitive_q_changes": false,
+    "no_legacy_checkpoint_bytes": true,
+    "no_post_checkpoint_bytes": true,
+    "old_material_writes": [],
+    "protected_conflict": {
+      "protected_conflict_cells": [
+        84
+      ],
+      "protected_offsets": [
+        84
+      ],
+      "runtime_R": [
+        2,
+        0,
+        2
+      ],
+      "status": "P1_STOP_PROTECTED_CONFLICT_ATOMIC"
+    },
+    "repeated_calls": 2,
+    "same_start_digest": true,
+    "unique_write_offsets": 28
+  },
+  "native_step_calls": 0,
+  "pins": 73,
+  "prestate_sha256": "7bc61ec7a4ba94d20bdde912fe49592ea53d2b296061c64cc939e62bf8c7179a",
+  "result_reproduced_excluding_host_paths": true,
+  "reviewed": "fcaa51e49c88915c9f8bf23eef50c62d90feff43",
+  "scope": "mock function AST only with stubbed step; never native, fixed prestate synthetic; mock outcomes test executor control flow, not physical reachability"
+}

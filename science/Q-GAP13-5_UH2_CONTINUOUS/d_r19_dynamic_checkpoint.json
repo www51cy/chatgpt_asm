@@ -1,0 +1,102 @@
+{
+  "actual_edges": 10,
+  "authenticated_fixture_starts": 9,
+  "fixture_steps": 72,
+  "generic_full_state_equal": 72,
+  "joint_tests": [
+    {
+      "baseline": 0,
+      "branch": "C",
+      "cases": [
+        {
+          "reader_accepted": false,
+          "restored_keys": [],
+          "target": 1
+        },
+        {
+          "reader_accepted": false,
+          "restored_keys": [
+            [
+              1,
+              40
+            ]
+          ],
+          "target": 1
+        },
+        {
+          "reader_accepted": false,
+          "restored_keys": [
+            [
+              1,
+              39
+            ]
+          ],
+          "target": 1
+        },
+        {
+          "reader_accepted": true,
+          "restored_keys": [
+            [
+              1,
+              40
+            ],
+            [
+              1,
+              39
+            ]
+          ],
+          "target": 0
+        }
+      ],
+      "fixture": 36592,
+      "next_declared_readers": [],
+      "parents": [
+        [
+          1,
+          1,
+          33,
+          [
+            1,
+            1,
+            2,
+            1
+          ],
+          "ICR_B"
+        ],
+        [
+          1,
+          1,
+          43,
+          [
+            2,
+            2,
+            0,
+            0
+          ],
+          "ICR_B"
+        ]
+      ],
+      "reader": [
+        1,
+        1,
+        29,
+        [
+          1,
+          2,
+          1,
+          1
+        ],
+        "ICR_A"
+      ],
+      "target": [
+        1,
+        35
+      ]
+    }
+  ],
+  "native_guard": "installed; forbidden entry would raise before checkpoint",
+  "program_sha256": "9c6e1a39a7bf35f9e058f98c1289c41a86875a53dd8f4b1002a6ce9b59d6de58",
+  "scope": "completed independent dynamic fixture stage checkpoint; continuation not yet certified",
+  "stdout_checkpoint": "edges 10 unique_readers 5 joint [{'fixture': 36592, 'branch': 'C', 'reader': [1, 1, 29, (1, 2, 1, 1), 'ICR_A'], 'parents': [[1, 1, 33, (1, 1, 2, 1), 'ICR_B'], [1, 1, 43, (2, 2, 0, 0), 'ICR_B']], 'target': [1, 35], 'baseline': 0, 'cases': [{'restored_keys': [], 'reader_accepted': False, 'target': 1}, {'restored_keys': [[1, 40]], 'reader_accepted': False, 'target': 1}, {'restored_keys': [[1, 39]], 'reader_accepted': False, 'target': 1}, {'restored_keys': [[1, 40], [1, 39]], 'reader_accepted': True, 'target': 0}], 'next_declared_readers': []}]",
+  "unique_reader_occurrences": 5
+}

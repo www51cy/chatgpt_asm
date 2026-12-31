@@ -1,0 +1,909 @@
+{
+  "active_archive_replay": {
+    "archive_gz_sha256": "4b938e583df5334783964badc241ccb0b234dada79842f7012c4936964fab04c",
+    "archive_jsonl_sha256": "519b0ad2ba027f3aaaaa5a7f233427808ce6cf781aeae931a89763293747fa80",
+    "authenticated_input": true,
+    "inner_digest_exact": 320,
+    "legacy_credit_equal": 320,
+    "legacy_history_equal": 320,
+    "legacy_observation_canonical_equal": 320,
+    "legal_inner_successors": 320,
+    "min_legacy_successor_credit": 14610,
+    "preimages_total": 320,
+    "record_false_complete_equal_no_obs": 320,
+    "states_with_old_provenance_updates": 7,
+    "trigger_hits": 0
+  },
+  "candidate_id": "M6-EUS-v1",
+  "candidate_source_sha256": "3e9ec639c59330de936b99e874825163aad40a113b81acbc13b98cf657c202f0",
+  "checkpoint_and_single_key": {
+    "all_tamper_rejected": true,
+    "roundtrip_checkpoint": true,
+    "roundtrip_complete": true,
+    "roundtrip_inner": true,
+    "roundtrip_prov": true,
+    "single_key_credit_unchanged": true,
+    "single_key_history_unchanged": true,
+    "single_key_material_delta": [
+      58
+    ],
+    "single_key_prov_delta": [
+      58
+    ],
+    "single_key_prov_entry": [
+      0,
+      1,
+      7,
+      [
+        900005807,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      0
+    ],
+    "tamper_rejection": {
+      "candidate_source": "ValueError",
+      "core_pins": "ValueError",
+      "outer_hash": "ValueError",
+      "provenance_schema": "ValueError",
+      "structure": "ValueError"
+    }
+  },
+  "complete_state": "M6World=(HistoryWorld, 92 fixed (tick,seq,kind,writers[8],value) provenance entries); strict domain and complete digest/checkpoint.",
+  "cost_accounting": {
+    "deltas_match": true,
+    "helper_ok": true,
+    "items_sum_match": true,
+    "min_archive_credit": 14610,
+    "step1_cost": 51,
+    "step1_credit_delta": 51,
+    "step1_items": {
+      "arbitration_per_group": 3,
+      "commit": 2,
+      "conflict_per_rejected_group": 0,
+      "feedback": 2,
+      "formation": 4,
+      "old_version_update_per_cell": 1,
+      "producer": 4,
+      "scan_per_base": 21,
+      "version_update_per_cell": 14
+    },
+    "step2_cost": 65,
+    "step2_credit_delta": 65,
+    "step3_cost": 78,
+    "step3_credit_delta": 78,
+    "synthetic_symmetric_insufficient": true
+  },
+  "dual_same_value_writers": {
+    "accepted_dual_writers": 2,
+    "m6_final_cell60": 0,
+    "old_final_cell60": 0,
+    "old_preserved": true,
+    "prov60_writer_codes": [
+      12071740,
+      13067068
+    ],
+    "prov_retains_both": true,
+    "writer_codes_in_commit": [
+      [
+        0,
+        12071740
+      ],
+      [
+        0,
+        13067068
+      ]
+    ]
+  },
+  "endogenous_entry": {
+    "complete_signed_INIT_no_fill_events": [],
+    "complete_signed_INIT_no_fill_prov58_kind": "OLD_ACCEPTED_WRITE",
+    "complete_signed_INIT_no_fill_trigger_after_old": false,
+    "complete_signed_INIT_no_fill_units_before": 0,
+    "initial_F2_hole": true,
+    "initial_no_privileged_kind": true,
+    "initial_provenance_all_INIT": true,
+    "initial_recognized_units": 0,
+    "step1_cost": 51,
+    "step1_events": [
+      "M6_PRODUCE",
+      "M6_FORM",
+      "M6_FEEDBACK"
+    ],
+    "step1_feedback_bases": [
+      52
+    ],
+    "step1_final_units": [
+      0,
+      52
+    ],
+    "step1_form_bases": [
+      0
+    ],
+    "step1_old_accepted": [
+      {
+        "actor": 0,
+        "address": 48,
+        "kind": "WRITE",
+        "reads": [
+          [
+            [
+              0,
+              0
+            ],
+            1
+          ],
+          [
+            [
+              0,
+              1
+            ],
+            2
+          ],
+          [
+            [
+              0,
+              2
+            ],
+            58
+          ],
+          [
+            [
+              0,
+              4
+            ],
+            1
+          ],
+          [
+            [
+              0,
+              7
+            ],
+            515
+          ],
+          [
+            [
+              0,
+              57
+            ],
+            0
+          ],
+          [
+            [
+              0,
+              58
+            ],
+            2
+          ],
+          [
+            [
+              0,
+              59
+            ],
+            0
+          ],
+          [
+            [
+              0,
+              60
+            ],
+            0
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            1
+          ],
+          [
+            [
+              1,
+              1
+            ],
+            1
+          ],
+          [
+            [
+              1,
+              6
+            ],
+            513
+          ],
+          [
+            [
+              1,
+              67
+            ],
+            3
+          ]
+        ],
+        "word": [
+          0,
+          2,
+          0,
+          0
+        ],
+        "writes": [
+          [
+            [
+              1,
+              67
+            ],
+            1
+          ]
+        ]
+      }
+    ],
+    "step1_old_real_accepted_fill_relation": 1,
+    "step1_old_write_preserved_end_to_end": true,
+    "step1_post_old_core_kinds": [
+      [
+        "INIT",
+        "INIT",
+        "INIT",
+        "INIT",
+        "OLD_ACCEPTED_FILL",
+        "INIT"
+      ]
+    ],
+    "step1_post_old_units": [
+      52
+    ],
+    "step1_produce_bases": [
+      52
+    ],
+    "step1_prov58_after": [
+      1,
+      1,
+      2,
+      [
+        12070445,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      1
+    ],
+    "step1_scope_post_old_S1": true,
+    "step1_trigger": true
+  },
+  "forged_or_unproduced_feedback": {
+    "future_provenance_error": "provenance tick domain",
+    "future_provenance_restore_accepted": false,
+    "prior_provenance_token0_feedback_source_invalid": true,
+    "source52_produced_this_transition": false,
+    "token52_after_step": 0,
+    "token_not_revived": true
+  },
+  "frozen_core_pins": [
+    [
+      "__init__.py",
+      "c359377aab7371acfc99ce37dd5cdca28d90ddfbf7d38600a543c7679633b686"
+    ],
+    [
+      "state.py",
+      "aa20dec2b941997ad3fd67b4aa14b88fe9a32c3e08f2a459c3900dd8a221e1c9"
+    ],
+    [
+      "physics.py",
+      "2814b5ae1523ec64feb053beef6c67d6b6bf9040f8ecdeda04dab9e5d999c1ca"
+    ],
+    [
+      "relations.py",
+      "431f3f6e51f93496fbaab65633b286a5345ba695ee580feb408c70097df24eeb"
+    ],
+    [
+      "resources.py",
+      "64ea91b41d8c6b044f673a1301c47c1e373817f52363d9bd6e211f550929ce59"
+    ],
+    [
+      "transition.py",
+      "fde052e5802c4b6ae91d1b385fe8557b4ab693182412fafac5348d9cd0f28a05"
+    ],
+    [
+      "observe.py",
+      "ff3adbdb87454ca6c39cc388e3f7b37060b46d4fd0b736d73531a17118d377f4"
+    ],
+    [
+      "sha48_microprogram",
+      "bb536f149291990824f22defcac6333af5b151636073141d8ef1e3155037b27f"
+    ],
+    [
+      "microprogram",
+      "10c07c4bf98bc32165f97db5b9d0e94d84ef0ee5fcda4a402f4812da34a12d4d"
+    ]
+  ],
+  "frozen_u1r_invocation": "Every M6 step calls frozen u1r.step (both record modes obtain the same old accepted write footprint; record=False suppresses return observation/events). No native=0 claim.",
+  "gates": {
+    "archive_320_inner_obs_credit_record_no_trigger": true,
+    "costs_explicit_and_refusal_symmetric": true,
+    "dual_same_value_writers_joint_codes": true,
+    "endogenous_ordinary_material_entry_no_seed_label": true,
+    "forged_or_unproduced_provenance_cannot_feedback": true,
+    "internal_recursive_formation": true,
+    "multi_step_form_consume_feedback": true,
+    "observer_record_checkpoint_tamper": true,
+    "old_SEAL_lifecycle_skips_and_preserves": true,
+    "old_core_writes_current_snapshot": true,
+    "single_key_H_credit_preserved": true,
+    "state_history_derived_organization": true,
+    "strict_version_domain_all_rejected": true
+  },
+  "internal_recursive_formation": {
+    "blocking_changes_formed_rule": true,
+    "formed_B_enters_step2": true,
+    "formed_C_enters_step3": true,
+    "step2_block_B0_effective": [
+      52
+    ],
+    "step2_block_B0_formed": [
+      [
+        12,
+        [
+          1,
+          2,
+          0,
+          1
+        ]
+      ]
+    ],
+    "step2_block_source52_effective": [
+      0
+    ],
+    "step2_block_source_formed": [
+      [
+        12,
+        [
+          1,
+          2,
+          1,
+          0
+        ]
+      ]
+    ],
+    "step2_normal_effective": [
+      0,
+      52
+    ],
+    "step2_normal_formed": [
+      [
+        12,
+        [
+          1,
+          1,
+          2,
+          1
+        ]
+      ]
+    ],
+    "step3_block_C12_formed": [
+      [
+        24,
+        [
+          1,
+          0,
+          1,
+          2
+        ]
+      ]
+    ],
+    "step3_normal_feedback": [
+      0,
+      12,
+      52
+    ],
+    "step3_normal_formed": [
+      [
+        24,
+        [
+          1,
+          1,
+          0,
+          2
+        ]
+      ]
+    ],
+    "step3_normal_produced": [
+      0,
+      12,
+      52
+    ]
+  },
+  "law": "M6-ENDOGENOUS-ENTRY-UNIFIED-SUBJECT-VERSION-v1",
+  "lifecycle_seal_control": {
+    "events": [],
+    "inner_exact_old": true,
+    "m6_row1_S": 2,
+    "material_diff_from_old": [],
+    "old_accepted_SEAL": true,
+    "old_row1_S": 2,
+    "scope_post_old_S1": false,
+    "trigger": false
+  },
+  "new_natural_run": false,
+  "observer_noninterference": {
+    "checkpoint_equal": true,
+    "complete_equal": true,
+    "credit_equal": true,
+    "history_equal": true,
+    "inner_equal": true,
+    "prov_equal": true,
+    "record_false_events_empty": true,
+    "record_false_obs_none": true,
+    "record_true_obs_present": true
+  },
+  "ordinary_multi_step": {
+    "step1": {
+      "cost": 51,
+      "events": [
+        "M6_PRODUCE",
+        "M6_FORM",
+        "M6_FEEDBACK"
+      ],
+      "units": [
+        0,
+        52
+      ]
+    },
+    "step2": {
+      "cost": 65,
+      "effective_bases": [
+        0,
+        52
+      ],
+      "events": [
+        "M6_PRODUCE",
+        "M6_PRODUCE",
+        "M6_FORM",
+        "M6_FEEDBACK",
+        "M6_FEEDBACK"
+      ],
+      "feedback_bases": [
+        0,
+        52
+      ],
+      "formed": [
+        [
+          12,
+          [
+            1,
+            1,
+            2,
+            1
+          ]
+        ]
+      ],
+      "produced_bases": [
+        0,
+        52
+      ],
+      "units_final": [
+        0,
+        12,
+        52
+      ],
+      "units_start": [
+        0,
+        52
+      ]
+    },
+    "step3": {
+      "cost": 78,
+      "effective_bases": [
+        0,
+        12,
+        52
+      ],
+      "events": [
+        "M6_PRODUCE",
+        "M6_PRODUCE",
+        "M6_PRODUCE",
+        "M6_FORM",
+        "M6_FEEDBACK",
+        "M6_FEEDBACK",
+        "M6_FEEDBACK"
+      ],
+      "feedback_bases": [
+        0,
+        12,
+        52
+      ],
+      "formed": [
+        [
+          24,
+          [
+            1,
+            1,
+            0,
+            2
+          ]
+        ]
+      ],
+      "produced_bases": [
+        0,
+        12,
+        52
+      ],
+      "units_final": [
+        0,
+        12,
+        24,
+        52
+      ],
+      "units_start": [
+        0,
+        12,
+        52
+      ]
+    }
+  },
+  "ready_to_run": false,
+  "rule_rank_distribution": {
+    "rank1": 3,
+    "rank2": 15,
+    "rank3": 9
+  },
+  "state_history_derived_organization": {
+    "distinct_token_R": 3,
+    "distinct_token_formed": 3,
+    "distinct_token_produces": 3,
+    "single_cell_perturbation": {
+      "normal_formed": [
+        [
+          12,
+          [
+            1,
+            1,
+            2,
+            0
+          ]
+        ]
+      ],
+      "normal_units": [
+        0,
+        12
+      ],
+      "perturbed_formed": [
+        [
+          16,
+          [
+            1,
+            1,
+            2,
+            0
+          ]
+        ]
+      ],
+      "perturbed_units": [
+        0,
+        16
+      ],
+      "position_changed": true
+    },
+    "token_cases": [
+      {
+        "formed": [
+          [
+            0,
+            [
+              1,
+              1,
+              0,
+              2
+            ]
+          ]
+        ],
+        "operand_R": [
+          0,
+          1,
+          1
+        ],
+        "produces": [
+          [
+            52,
+            [
+              1,
+              0,
+              2
+            ]
+          ]
+        ],
+        "token": 0
+      },
+      {
+        "formed": [
+          [
+            0,
+            [
+              1,
+              0,
+              0,
+              2
+            ]
+          ]
+        ],
+        "operand_R": [
+          1,
+          1,
+          1
+        ],
+        "produces": [
+          [
+            52,
+            [
+              2,
+              0,
+              2
+            ]
+          ]
+        ],
+        "token": 1
+      },
+      {
+        "formed": [
+          [
+            0,
+            [
+              1,
+              2,
+              0,
+              2
+            ]
+          ]
+        ],
+        "operand_R": [
+          2,
+          1,
+          1
+        ],
+        "produces": [
+          [
+            52,
+            [
+              0,
+              0,
+              2
+            ]
+          ]
+        ],
+        "token": 2
+      }
+    ],
+    "two_states": [
+      {
+        "formed": [
+          [
+            0,
+            [
+              1,
+              2,
+              0,
+              2
+            ]
+          ]
+        ],
+        "init": {
+          "producer_p": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "source_base": 52
+        },
+        "products": {
+          "0": [
+            3,
+            3,
+            3
+          ],
+          "52": [
+            0,
+            0,
+            2
+          ]
+        },
+        "units_final": [
+          0,
+          52
+        ]
+      },
+      {
+        "formed": [
+          [
+            12,
+            [
+              1,
+              1,
+              2,
+              2
+            ]
+          ]
+        ],
+        "init": {
+          "producer_p": [
+            1,
+            1,
+            2,
+            0
+          ],
+          "source_base": 0
+        },
+        "products": {
+          "0": [
+            0,
+            0,
+            0
+          ],
+          "12": [
+            3,
+            3,
+            3
+          ]
+        },
+        "units_final": [
+          0,
+          12
+        ]
+      }
+    ],
+    "two_states_differ": true
+  },
+  "status": "M6_ENDOGENOUS_ENTRY_UNIFIED_SEMANTICS_PASS",
+  "strict_version_domain": {
+    "all_rejected": true,
+    "controls": [
+      {
+        "accepted": false,
+        "error": "provenance tick domain",
+        "name": "negative_tick"
+      },
+      {
+        "accepted": false,
+        "error": "provenance tick domain",
+        "name": "future_tick"
+      },
+      {
+        "accepted": false,
+        "error": "provenance seq domain",
+        "name": "negative_seq"
+      },
+      {
+        "accepted": false,
+        "error": "provenance kind domain",
+        "name": "unknown_kind"
+      },
+      {
+        "accepted": false,
+        "error": "provenance writer empty/invalid",
+        "name": "empty_source"
+      },
+      {
+        "accepted": false,
+        "error": "provenance value/material mismatch",
+        "name": "value_out_of_range"
+      },
+      {
+        "accepted": false,
+        "error": "provenance value/material mismatch",
+        "name": "value_mismatch"
+      },
+      {
+        "accepted": false,
+        "error": "provenance seq domain",
+        "name": "seq_out_of_bound"
+      },
+      {
+        "accepted": false,
+        "error": "provenance writer empty/invalid",
+        "name": "writer_overflow_code"
+      }
+    ],
+    "count": 9
+  },
+  "structure": {
+    "costs": {
+      "arbitration_per_group": 1,
+      "commit": 2,
+      "conflict_per_rejected_group": 1,
+      "feedback": 2,
+      "formation": 4,
+      "producer": 4,
+      "scan_per_base": 1,
+      "version_update_per_cell": 1
+    },
+    "max_seq": 4096,
+    "max_writer_code": 999999999,
+    "max_writers": 8,
+    "product_offset": 8,
+    "scan_bases": [
+      0,
+      4,
+      8,
+      12,
+      16,
+      20,
+      24,
+      28,
+      32,
+      36,
+      40,
+      44,
+      48,
+      52,
+      56,
+      60,
+      64,
+      68,
+      72,
+      76,
+      80
+    ],
+    "span_len": 11,
+    "unit_align": 4
+  },
+  "unified_old_core_writes": [
+    {
+      "events": [
+        "M6_PRODUCE",
+        "M6_PRODUCE",
+        "M6_FORM",
+        "M6_FEEDBACK",
+        "M6_FEEDBACK"
+      ],
+      "invalid_signature_at52": false,
+      "m6_final_cell53": 0,
+      "old_accepted": 1,
+      "old_final_cell53": 0,
+      "old_preserved": true,
+      "post_old_source52_recognized": true,
+      "source52_produced": true,
+      "trigger": true,
+      "value": 0
+    },
+    {
+      "events": [
+        "M6_INVALID_SIGNATURE_REJECT",
+        "M6_PRODUCE",
+        "M6_FORM",
+        "M6_FEEDBACK"
+      ],
+      "invalid_signature_at52": true,
+      "m6_final_cell53": 1,
+      "old_accepted": 1,
+      "old_final_cell53": 1,
+      "old_preserved": true,
+      "post_old_source52_recognized": false,
+      "source52_produced": false,
+      "trigger": true,
+      "value": 1
+    },
+    {
+      "events": [
+        "M6_INVALID_SIGNATURE_REJECT",
+        "M6_PRODUCE",
+        "M6_FORM",
+        "M6_FEEDBACK"
+      ],
+      "invalid_signature_at52": true,
+      "m6_final_cell53": 2,
+      "old_accepted": 1,
+      "old_final_cell53": 2,
+      "old_preserved": true,
+      "post_old_source52_recognized": false,
+      "source52_produced": false,
+      "trigger": true,
+      "value": 2
+    }
+  ]
+}

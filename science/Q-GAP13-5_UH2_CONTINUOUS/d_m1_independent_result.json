@@ -1,0 +1,102 @@
+{
+  "atomic_folded_complete_checkpoint_matches": 1458,
+  "budget_record_modes": {
+    "False": {
+      "exception": "ValueError",
+      "message": "illegal world"
+    },
+    "True": {
+      "events": [
+        {
+          "credit": 5,
+          "kind": "M1_CREDIT_REJECT",
+          "requested_cost": 6,
+          "status": "CREDIT_REJECT"
+        }
+      ],
+      "unchanged": true
+    }
+  },
+  "default_material_boundary_change_counts": [
+    9,
+    0,
+    0,
+    0
+  ],
+  "default_output_boundary_change_counts": [
+    3,
+    0,
+    0,
+    0
+  ],
+  "default_signal_boundary_change_counts": [
+    6,
+    0,
+    0,
+    0
+  ],
+  "distinct_tape_tokens_same_material_events": true,
+  "duplicate_pair_base": {
+    "F": 1,
+    "P": 2,
+    "credit": 53238,
+    "outputs": [
+      1,
+      2,
+      1
+    ],
+    "tick": 1,
+    "token": 1
+  },
+  "evaluator_candidate_sections_exact": [
+    "schema",
+    "role",
+    "baseline",
+    "source_position_suppression",
+    "feedback_block_and_restore",
+    "persistent_feedback_block",
+    "negative_controls",
+    "observer_checkpoint"
+  ],
+  "history_preserving_rescue_same_result": true,
+  "legacy_replay_skipped": true,
+  "legal_active_row1_executes": {
+    "F": 1,
+    "P": 1,
+    "credit": 53242,
+    "outputs": [
+      1,
+      2,
+      1
+    ],
+    "tick": 1,
+    "token": 1
+  },
+  "local_signal_interventions": 729,
+  "matching_signal_no_token_events": [],
+  "native_calls": [],
+  "noncanonical_pair_override": {
+    "F": 1,
+    "P": 1,
+    "credit": 53242,
+    "outputs": [
+      1,
+      2,
+      2
+    ],
+    "tick": 1,
+    "token": 1
+  },
+  "out_channel_interventions": 729,
+  "reviewed": "8baca55dc0281b82a9f3c221bd868013299853e0",
+  "single_cell_helper_history_differences": 6,
+  "source_hash_match_count": 18,
+  "without_preinstalled_B_producer_events": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "wrong_out_feedback_passes": 702,
+  "wrong_signal_feedback_blocked": 702
+}

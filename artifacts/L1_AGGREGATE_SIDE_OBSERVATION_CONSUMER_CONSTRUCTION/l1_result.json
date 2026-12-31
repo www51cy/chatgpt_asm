@@ -1,0 +1,976 @@
+{
+  "current_M8_material_audit": {
+    "M8_P_storage": "formed P coefficients are written into signed unit p cells (blank+1..3) by M8 formation; recognized/readable material",
+    "M8_R_status": "R=runtime_operand is recomputed by M8 law from token, row1 material sum, history row1 material sum, after tick; it is an event field not a material cell; recomputation requires 92+92=184 material cell scans (plus token/tick); M8 cost_items does not price this scan",
+    "M8_Z_status": "Z=ysum=x+2y is computed inside M8 formation and appears in M8_FORM event/meta payload_ysum, but M8 formation fields do not write Z into material; M8 source pinned SHA 7fe42daf...; D K1 independently confirms temporary/event only",
+    "M8_source_product_retention": "source products are written to unit product cells in production stage and overwritten by production each tick; formed unit product cells remain HOLE at formation and produced next tick; no persistent side channel assigned",
+    "current_M8_consumer": "M8 formation reads source product cells transiently to compute Z and writes P; feedback reads own product; no independent consumer reading P,Z,R for downstream production"
+  },
+  "deliverable_kind": "zero-step material/resource feasibility + synthetic legal fixture prototype of P,Z,R material consumer/downstream unit + bounded capacity/resource analysis",
+  "determination": {
+    "bounded_resource_bound": "In current 92-cell row1 layout, canonical 7-unit functional organization (only layout avoiding marker overwrite of unit products) leaves cells90,91 =2 trits =9 states <27 Z states; retaining P,Z,R requires side storage and reduces functional unit capacity to6 with current span/alignment/markers. This is a bounded layout/priority refutation, not a general 92-grid-expansion conclusion and not a claim all possible redesigned unit/consumer semantics fail.",
+    "existing_M8_as_is": "P material available; Z only transient/event, not retained material; R recomputed/event, not stored material; no independent P,Z,R consumer; no natural reachability claim",
+    "required_before_native_acceptance": "integrate side block writes/reads/markers/R scan into explicit candidate law and credit/D04 cost; prove old accepted footprint arbitration/persistence, restore/versioning of side block across states, old effective function/contribution preservation including saturated capacity policy, and authorize exact candidate commit/legal preimage/fixed budget separately before any natural run. No READY_TO_RUN is issued here.",
+    "synthetic_construction": "With a reserved existing-cell side block 72..80 and cap at <=6 units, a zero-step synthetic legal fixture realizes P,Z,R material retention, independent validated consumer reconstruction, and signed downstream M8 unit production preserving all 27 varied single-source coefficient contributions at both cancellation R while P-only downstream output is constant; old unit material/functions preserved at prototype states; capacity tradeoff and no natural-history claim remain."
+  },
+  "evidence_gate": {
+    "engineering_negative_controls": {
+      "empty_evidence_root_rejected": true,
+      "missing_archive_structured_fail": true,
+      "unrelated_evidence_replacement_rejected": true
+    },
+    "k1_strict_state_controls": {
+      "all_d_h1_11_rejected": true,
+      "all_extra_type_negatives_rejected": true,
+      "all_nonfinite_rejected": true,
+      "d_h1_11_state_negatives": [
+        {
+          "case": "negative_token",
+          "error": "ValueError",
+          "rejected": true
+        },
+        {
+          "case": "surrogate_token",
+          "error": "ValueError",
+          "rejected": true
+        },
+        {
+          "case": "out_of_range_token",
+          "error": "ValueError",
+          "rejected": true
+        },
+        {
+          "case": "cursor_gt_eof",
+          "error": "ValueError",
+          "rejected": true
+        },
+        {
+          "case": "credit_gt_GRANT",
+          "error": "ValueError",
+          "rejected": true
+        },
+        {
+          "case": "tick_overflow",
+          "error": "ValueError",
+          "rejected": true
+        },
+        {
+          "case": "illegal_S",
+          "error": "ValueError",
+          "rejected": true
+        },
+        {
+          "case": "negative_BORN",
+          "error": "ValueError",
+          "rejected": true
+        },
+        {
+          "case": "live_HOLE",
+          "error": "ValueError",
+          "rejected": true
+        },
+        {
+          "case": "epoch_overflow",
+          "error": "ValueError",
+          "rejected": true
+        },
+        {
+          "case": "free_nonhole",
+          "error": "ValueError",
+          "rejected": true
+        }
+      ],
+      "deep_freeze_isolated": true,
+      "duplicate_key_rejected": true,
+      "extra_type_negatives": [
+        {
+          "case": "tick_bool",
+          "error": "ValueError",
+          "rejected": true
+        },
+        {
+          "case": "credit_float",
+          "error": "ValueError",
+          "rejected": true
+        },
+        {
+          "case": "token_float",
+          "error": "ValueError",
+          "rejected": true
+        },
+        {
+          "case": "profile_list",
+          "error": "ValueError",
+          "rejected": true
+        },
+        {
+          "case": "row_bool",
+          "error": "ValueError",
+          "rejected": true
+        }
+      ],
+      "frozen_historyworld_restore_legal": true,
+      "nonfinite_rejected": {
+        "-Infinity": true,
+        "Infinity": true,
+        "NaN": true
+      },
+      "valid_base_restored": true
+    },
+    "ok": true,
+    "pins": {
+      "file_count": 37,
+      "files": {
+        "artifacts/K1_CONTRIBUTION_PRESERVING_RECOMBINATION/K1_CONTRACT.md": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "artifacts/K1_CONTRIBUTION_PRESERVING_RECOMBINATION/k1_contribution_checker.py": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "artifacts/K1_CONTRIBUTION_PRESERVING_RECOMBINATION/k1_result.json": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "artifacts/K1_CONTRIBUTION_PRESERVING_RECOMBINATION/test_k1_contribution.py": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "artifacts/M8_MINIMAL_UNIT_WHOLE_COMPOSITION/m8_candidate.py": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/D_F1_UNIFIED_PHYSICS_FOUNDATION_INDEPENDENT_AUDIT.md": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/D_F2_INHERITANCE_EQUIVALENCE_FOUNDATION_INDEPENDENT_AUDIT.md": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/D_G1_CROSS_STRUCTURE_CLOSED_SIMULATION_INDEPENDENT_AUDIT.md": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/D_H1_MINIMAL_UNIT_STRUCTURAL_REFUTATION_INDEPENDENT_AUDIT.md": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/D_J1_SHA256SUMS": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/D_J1_SPECIFIC_RELATION_REACHABILITY_INDEPENDENT_AUDIT.md": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/D_K1_CONTRIBUTION_PRESERVING_RECOMBINATION_INDEPENDENT_AUDIT.md": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/D_K1_SHA256SUMS": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/D_M1_FFFM_INDEPENDENT_AUDIT.md": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/D_M2_IFM_STRUCTURAL_INDEPENDENT_AUDIT.md": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/D_M3_UNIFIED_ACTIVE_INDEPENDENT_AUDIT.md": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/D_M4_JOINT_PRODUCTION_INDEPENDENT_AUDIT.md": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/D_M5_ACCEPTED_WRITE_VERSIONED_INDEPENDENT_AUDIT.md": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/D_M6_ENDOGENOUS_ENTRY_UNIFIED_INDEPENDENT_AUDIT.md": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/D_M7_COMMON_STATE_BLANK_ORIGIN_INDEPENDENT_AUDIT.md": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/D_M8_MATERIAL_LIFECYCLE_INDEPENDENT_AUDIT.md": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/d_f1_independent_result.json.gz": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/d_f2_independent_result.json.gz": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/d_g1_independent_result.json": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/d_h1_independent_result.json": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/d_j1_independent_result.json": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/d_k1_independent_result.json": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/d_m1_independent_result.json": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/d_m2_independent_result.json.gz": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/d_m3_independent_result.json.gz": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/d_m4_independent_result.json.gz": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/d_m5_independent_result.json.gz": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/d_m6_independent_result.json.gz": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/d_m7_independent_result.json.gz": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/d_m8_independent_result.json.gz": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/verify_j1_independent.py": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/verify_k1_independent.py": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        }
+      },
+      "ok": true
+    }
+  },
+  "fixed_archive_replay_steps": 0,
+  "inheritance_and_boundary": {
+    "f1_f2_g1_h1_j1_k1_constraints": "K1/D K1 conditional scope, strict frozen state, history/z or R non-free, old contribution preservation, no hidden selector/side table/cache/free event; side block is explicit indexed material opened in a declared candidate relation, cost charged",
+    "no_92_grid_expansion": true,
+    "no_weight_tuning_rule_length_freeze_change": true,
+    "old_effective_functions": "existing units 0,12,24 signatures/checks/products unchanged except org markers; recognized and eval_rule unchanged; no old rule deletion; full 7-unit saturated capacity not preserved with side block (bounded tradeoff, must be resolved at candidate/arbitration level)",
+    "stopping_route": "Native implementation/run requires separate A/user authorization with exact candidate commit, legal preimage, fixed budget and stop conditions; if capacity tradeoff/persistence/old footprint arbitration cannot be resolved, candidate route stops as bounded NEGATIVE/engineering boundary rather than natural/expansion automatic.",
+    "synthetic_declaration": "all synthetic fixtures/prototypes are engineering constructions, not natural historic states and not evidence of legal natural preimage reachability"
+  },
+  "layout_resource_analysis": {
+    "R_min_trits": 3,
+    "R_recompute_material_cell_scans": 184,
+    "R_required_states": 27,
+    "Z_min_trits": 3,
+    "Z_required_states": 27,
+    "aligned_bases": [
+      0,
+      4,
+      8,
+      12,
+      16,
+      20,
+      24,
+      28,
+      32,
+      36,
+      40,
+      44,
+      48,
+      52,
+      56,
+      60,
+      64,
+      68,
+      72,
+      76,
+      80
+    ],
+    "canonical_free_cell_trit_values": 9,
+    "canonical_free_cells": [
+      90,
+      91
+    ],
+    "canonical_layout": {
+      "bases": [
+        0,
+        12,
+        24,
+        36,
+        48,
+        60,
+        72
+      ],
+      "free_cells_outside_units_and_markers": [
+        90,
+        91
+      ],
+      "marker_overlap_cells": [],
+      "product_marker_overlap_cells": []
+    },
+    "canonical_seven_unit_layouts_without_marker_overlap": 1,
+    "finding": "Canonical functional 7-unit layout leaves only cells 90,91 (2 trits, 9 states) outside units/markers, insufficient for one 3-trit Z; all 35 other 7-unit layouts overlap org markers 84..89 with unit product cells, so marker writes overwrite production outputs; reserving side block 72..80 (or minimal 72..77) limits functional unit capacity to 6.",
+    "inventory_cells_per_row": 92,
+    "max_units_with_side6_block": {
+      "bases": [
+        0,
+        12,
+        24,
+        36,
+        48,
+        60
+      ],
+      "count": 6
+    },
+    "max_units_with_side9_block": {
+      "bases": [
+        0,
+        12,
+        24,
+        36,
+        48,
+        60
+      ],
+      "count": 6
+    },
+    "noncanonical_seven_unit_layouts_total": 35,
+    "noncanonical_seven_unit_layouts_with_product_marker_overlap": 35,
+    "seven_unit_layout_count": 36,
+    "side9_blocked_cells": [
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89
+    ]
+  },
+  "native_step_calls": 0,
+  "natural_run": false,
+  "new_whole_machine_candidate": false,
+  "prototype": {
+    "R100": {
+      "R": [
+        1,
+        0,
+        0
+      ],
+      "all_checkpoint_roundtrip": true,
+      "all_ok": true,
+      "all_old_units_still_recognized": true,
+      "all_old_units_unchanged_except_markers": true,
+      "all_states_legal": true,
+      "distinct_P": 1,
+      "distinct_Z": 27,
+      "distinct_downstream_P_only_product": 1,
+      "distinct_downstream_product": 27,
+      "distinct_q_x_plus_y": 27,
+      "downstream_bases": [
+        36
+      ],
+      "downstream_writes_per_variation": [
+        9
+      ],
+      "examples": [
+        {
+          "P": [
+            1,
+            1,
+            0
+          ],
+          "Z": [
+            1,
+            1,
+            1
+          ],
+          "checkpoint_roundtrip": true,
+          "downstream_P_only_product": [
+            0,
+            0,
+            1
+          ],
+          "downstream_base": 36,
+          "downstream_product": [
+            1,
+            1,
+            1
+          ],
+          "downstream_writes": 9,
+          "marker_changes": 4,
+          "ok": true,
+          "old_units_material_unchanged_except_markers": true,
+          "old_units_still_recognized": true,
+          "q": [
+            2,
+            2,
+            0
+          ],
+          "recognized_after": [
+            0,
+            12,
+            24,
+            36
+          ],
+          "recognized_before": [
+            0,
+            12,
+            24
+          ],
+          "side_block_cells": [
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80
+          ],
+          "state_legal": true,
+          "vary": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "P": [
+            1,
+            1,
+            0
+          ],
+          "Z": [
+            1,
+            1,
+            0
+          ],
+          "checkpoint_roundtrip": true,
+          "downstream_P_only_product": [
+            0,
+            0,
+            1
+          ],
+          "downstream_base": 36,
+          "downstream_product": [
+            1,
+            1,
+            2
+          ],
+          "downstream_writes": 9,
+          "marker_changes": 4,
+          "ok": true,
+          "old_units_material_unchanged_except_markers": true,
+          "old_units_still_recognized": true,
+          "q": [
+            2,
+            2,
+            1
+          ],
+          "recognized_after": [
+            0,
+            12,
+            24,
+            36
+          ],
+          "recognized_before": [
+            0,
+            12,
+            24
+          ],
+          "side_block_cells": [
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80
+          ],
+          "state_legal": true,
+          "vary": [
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "fixed_other_source_coeffs": [
+        1,
+        1,
+        1
+      ],
+      "marker_changes_per_variation": [
+        4
+      ],
+      "negative_controls": {
+        "corrupted_P_validation_rejected": true,
+        "corrupted_R_validation_rejected": true,
+        "missing_Z_HOLE_rejected": true
+      },
+      "recognized_after_set": [
+        [
+          0,
+          12,
+          24,
+          36
+        ]
+      ],
+      "recognized_before_set": [
+        [
+          0,
+          12,
+          24
+        ]
+      ],
+      "sample_variation": {
+        "P": [
+          1,
+          1,
+          0
+        ],
+        "Z": [
+          1,
+          1,
+          1
+        ],
+        "checkpoint_roundtrip": true,
+        "downstream_P_only_product": [
+          0,
+          0,
+          1
+        ],
+        "downstream_base": 36,
+        "downstream_product": [
+          1,
+          1,
+          1
+        ],
+        "downstream_writes": 9,
+        "marker_changes": 4,
+        "ok": true,
+        "old_units_material_unchanged_except_markers": true,
+        "old_units_still_recognized": true,
+        "q": [
+          2,
+          2,
+          0
+        ],
+        "recognized_after": [
+          0,
+          12,
+          24,
+          36
+        ],
+        "recognized_before": [
+          0,
+          12,
+          24
+        ],
+        "side_block_cells": [
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80
+        ],
+        "state_legal": true,
+        "vary": [
+          0,
+          0,
+          0
+        ]
+      },
+      "synthetic_runtime_info": {
+        "history_trit_sum": 0,
+        "material_trit_sum": 0,
+        "operand_R": [
+          1,
+          0,
+          0
+        ],
+        "tick_mod3": 0,
+        "token_mod3": 1
+      },
+      "variations": 27
+    },
+    "R200": {
+      "R": [
+        2,
+        0,
+        0
+      ],
+      "all_checkpoint_roundtrip": true,
+      "all_ok": true,
+      "all_old_units_still_recognized": true,
+      "all_old_units_unchanged_except_markers": true,
+      "all_states_legal": true,
+      "distinct_P": 1,
+      "distinct_Z": 27,
+      "distinct_downstream_P_only_product": 1,
+      "distinct_downstream_product": 27,
+      "distinct_q_x_plus_y": 27,
+      "downstream_bases": [
+        36
+      ],
+      "downstream_writes_per_variation": [
+        9
+      ],
+      "examples": [
+        {
+          "P": [
+            2,
+            1,
+            0
+          ],
+          "Z": [
+            1,
+            1,
+            1
+          ],
+          "checkpoint_roundtrip": true,
+          "downstream_P_only_product": [
+            1,
+            1,
+            1
+          ],
+          "downstream_base": 36,
+          "downstream_product": [
+            1,
+            2,
+            0
+          ],
+          "downstream_writes": 9,
+          "marker_changes": 4,
+          "ok": true,
+          "old_units_material_unchanged_except_markers": true,
+          "old_units_still_recognized": true,
+          "q": [
+            2,
+            0,
+            1
+          ],
+          "recognized_after": [
+            0,
+            12,
+            24,
+            36
+          ],
+          "recognized_before": [
+            0,
+            12,
+            24
+          ],
+          "side_block_cells": [
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80
+          ],
+          "state_legal": true,
+          "vary": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "P": [
+            2,
+            1,
+            0
+          ],
+          "Z": [
+            1,
+            1,
+            0
+          ],
+          "checkpoint_roundtrip": true,
+          "downstream_P_only_product": [
+            1,
+            1,
+            1
+          ],
+          "downstream_base": 36,
+          "downstream_product": [
+            1,
+            2,
+            1
+          ],
+          "downstream_writes": 9,
+          "marker_changes": 4,
+          "ok": true,
+          "old_units_material_unchanged_except_markers": true,
+          "old_units_still_recognized": true,
+          "q": [
+            2,
+            0,
+            0
+          ],
+          "recognized_after": [
+            0,
+            12,
+            24,
+            36
+          ],
+          "recognized_before": [
+            0,
+            12,
+            24
+          ],
+          "side_block_cells": [
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80
+          ],
+          "state_legal": true,
+          "vary": [
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "fixed_other_source_coeffs": [
+        1,
+        1,
+        1
+      ],
+      "marker_changes_per_variation": [
+        4
+      ],
+      "negative_controls": {
+        "corrupted_P_validation_rejected": true,
+        "corrupted_R_validation_rejected": true,
+        "missing_Z_HOLE_rejected": true
+      },
+      "recognized_after_set": [
+        [
+          0,
+          12,
+          24,
+          36
+        ]
+      ],
+      "recognized_before_set": [
+        [
+          0,
+          12,
+          24
+        ]
+      ],
+      "sample_variation": {
+        "P": [
+          2,
+          1,
+          0
+        ],
+        "Z": [
+          1,
+          1,
+          1
+        ],
+        "checkpoint_roundtrip": true,
+        "downstream_P_only_product": [
+          1,
+          1,
+          1
+        ],
+        "downstream_base": 36,
+        "downstream_product": [
+          1,
+          2,
+          0
+        ],
+        "downstream_writes": 9,
+        "marker_changes": 4,
+        "ok": true,
+        "old_units_material_unchanged_except_markers": true,
+        "old_units_still_recognized": true,
+        "q": [
+          2,
+          0,
+          1
+        ],
+        "recognized_after": [
+          0,
+          12,
+          24,
+          36
+        ],
+        "recognized_before": [
+          0,
+          12,
+          24
+        ],
+        "side_block_cells": [
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80
+        ],
+        "state_legal": true,
+        "vary": [
+          0,
+          0,
+          0
+        ]
+      },
+      "synthetic_runtime_info": {
+        "history_trit_sum": 0,
+        "material_trit_sum": 0,
+        "operand_R": [
+          2,
+          0,
+          0
+        ],
+        "tick_mod3": 0,
+        "token_mod3": 2
+      },
+      "variations": 27
+    },
+    "capacity_tradeoff": "side block cells 72..80 (even minimal 6-cell Z/R block 72..77) lies in aligned span 72..83 and limits recognized functional unit capacity from 7 to 6 (bases 0..60); existing 4-unit prototype preserves old unit p/f/check/product and recognition but max old 7-unit saturated capacity is not preserved simultaneously.",
+    "consumer_relation": "read actual material P,Z,R; validate P against recognized unit rule and reconstructed unordered product pair against complete source product cells; compute q=x+y via D_K1 algebra; allocate first blank aligned M8 unit span and write signed downstream rule p,f,check; update org markers; frozen eval_rule downstream production",
+    "cost_accounting_abstract_not_D04": {
+      "consumer_side_reads": 9,
+      "consumer_validation_product_reads": 6,
+      "downstream_unit_writes": 9,
+      "explicit_material_access_ops_excluding_scan": 37,
+      "marker_changes": [
+        4
+      ],
+      "note": "abstract material read/write count only; M8 D04 word-level cost/credit closure not passed, no natural run; R runtime scan is not priced inside M8 cost_items and is explicitly charged/flagged here",
+      "runtime_R_recompute_material_cell_scans_if_not_stored": 184,
+      "side_block_writes": 9
+    },
+    "fixture_kind": "synthetic legal frozen HistoryWorld fixture built from M8 row topology; no legacy/candidate step invoked",
+    "preservation_boundary": "old units (0,12,24) p/f/check/product cells unchanged, markers updated for downstream signed unit, all old units recognized; old production/feedback formulas untouched; no full dynamic old-capacity inheritance proof and no natural/synthetic M8 step; old accepted footprint priority over side block in general legal states remains required/untested.",
+    "side_block_cells": [
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80
+    ],
+    "side_layout": {
+      "P": [
+        72,
+        73,
+        74
+      ],
+      "R": [
+        78,
+        79,
+        80
+      ],
+      "Z": [
+        75,
+        76,
+        77
+      ]
+    },
+    "status": "synthetic_zero_step_material_prototype_NOT_natural_history"
+  },
+  "ready_to_run": false,
+  "role": "B/C/Codex",
+  "status": "L1_MATERIAL_CONSUMER_PROTOTYPE_AND_CAPACITY_BOUND_DELIVERED",
+  "synthetic_fixture_overlays": 54,
+  "task": "L1_AGGREGATE_SIDE_OBSERVATION_CONSUMER_CONSTRUCTION_AND_DOWNSTREAM_FUNCTION"
+}

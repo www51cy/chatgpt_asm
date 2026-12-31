@@ -1,0 +1,158 @@
+{
+  "actual_schema_keys": 4347,
+  "archive_accepted": 355,
+  "archive_distinct_schema_keys": 217,
+  "archive_offered": 964,
+  "derive_calls": 5589,
+  "empty_M1_M8_dirs_missing_D8": {
+    "assets_present": true,
+    "checker_status": "H1_STRUCTURAL_REFUTATION_PASS"
+  },
+  "fixed_primitive_composition_example": {
+    "inputs": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "scope": "abstract mathematical counterexample, not ASM endogenous formation proof",
+    "truth_tables": {
+      "AND": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "NAND": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "OR": [
+        0,
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "kind_counts": {
+    "ALLOC": 621,
+    "HALT": 621,
+    "LOAD": 621,
+    "NEXT0": 207,
+    "READ": 621,
+    "SEAL": 621,
+    "SET0": 207,
+    "WRITE": 621,
+    "ZERO0": 207
+  },
+  "reference_domain_counterexamples": {
+    "cursor_after_EOF": {
+      "frozen_accepts": false,
+      "reference_accepts": true
+    },
+    "epoch_out_of_range": {
+      "frozen_accepts": false,
+      "reference_accepts": true
+    },
+    "excess_credit": {
+      "frozen_accepts": false,
+      "reference_accepts": true
+    },
+    "free_row_nonhole": {
+      "frozen_accepts": false,
+      "reference_accepts": true
+    },
+    "hole_in_live": {
+      "frozen_accepts": false,
+      "reference_accepts": true
+    },
+    "illegal_status": {
+      "frozen_accepts": false,
+      "reference_accepts": true
+    },
+    "negative_birth": {
+      "frozen_accepts": false,
+      "reference_accepts": true
+    },
+    "negative_token": {
+      "frozen_accepts": false,
+      "reference_accepts": true
+    },
+    "out_of_range_token": {
+      "frozen_accepts": false,
+      "reference_accepts": true
+    },
+    "surrogate_token": {
+      "frozen_accepts": false,
+      "reference_accepts": true
+    },
+    "tick_overflow": {
+      "frozen_accepts": false,
+      "reference_accepts": true
+    }
+  },
+  "same_schema_different_write_example": {
+    "first": {
+      "index": 0,
+      "tick": 40881,
+      "writes": [
+        [
+          [
+            1,
+            4
+          ],
+          1
+        ]
+      ]
+    },
+    "key": [
+      1,
+      52,
+      "READ",
+      [
+        0,
+        1,
+        1,
+        0
+      ]
+    ],
+    "second": {
+      "index": 1,
+      "tick": 40882,
+      "writes": [
+        [
+          [
+            1,
+            4
+          ],
+          0
+        ]
+      ]
+    }
+  },
+  "schema_keys_multiple_payloads": 48,
+  "strict_json_nonfinite_accepted": {
+    "-Infinity": true,
+    "Infinity": true,
+    "NaN": true
+  },
+  "unsupported_words": {
+    "unsupported-control": 1242
+  },
+  "zero_machine_step": true
+}

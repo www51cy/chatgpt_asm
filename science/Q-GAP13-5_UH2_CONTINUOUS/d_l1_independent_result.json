@@ -1,0 +1,211 @@
+{
+  "R_only_substitution_attempts": 1404,
+  "R_only_wrong_accepts": 48,
+  "R_only_wrong_different_output": 45,
+  "actual_archive_verified_independently": true,
+  "all_fixture_all_later_R_pure_eval_equal": 1458,
+  "all_fixture_direct_product_reader_same_non_side_material": 54,
+  "audited_head": "25e20c50b1efb6add71a912fc2d1b483cdc9c519",
+  "direct_legal_byte_roundtrip": 54,
+  "downstream_product_material_HOLE_cases": 54,
+  "examples": {
+    "Pwrong": {
+      "R": [
+        2,
+        0,
+        0
+      ],
+      "a": [
+        0,
+        1,
+        2
+      ],
+      "actual": [
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          2
+        ],
+        [
+          2,
+          0,
+          0
+        ]
+      ],
+      "altered": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          2,
+          0,
+          1
+        ],
+        [
+          2,
+          0,
+          0
+        ]
+      ],
+      "altered_output": [
+        1,
+        0,
+        2
+      ],
+      "b": [
+        1,
+        1,
+        1
+      ],
+      "output": [
+        1,
+        0,
+        2
+      ]
+    },
+    "R_only": {
+      "P": [
+        2,
+        1,
+        0
+      ],
+      "R": [
+        2,
+        0,
+        0
+      ],
+      "Z": [
+        1,
+        1,
+        0
+      ],
+      "a": [
+        0,
+        0,
+        1
+      ],
+      "actual_R": [
+        2,
+        0,
+        0
+      ],
+      "altered_R": [
+        1,
+        1,
+        2
+      ],
+      "altered_output": [
+        1,
+        1,
+        2
+      ],
+      "b": [
+        1,
+        1,
+        1
+      ],
+      "output": [
+        1,
+        2,
+        1
+      ]
+    },
+    "Rwrong": {
+      "R": [
+        2,
+        0,
+        0
+      ],
+      "a": [
+        0,
+        0,
+        0
+      ],
+      "actual": [
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          2,
+          0,
+          0
+        ]
+      ],
+      "altered": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          2,
+          2
+        ]
+      ],
+      "altered_output": [
+        0,
+        1,
+        1
+      ],
+      "b": [
+        1,
+        1,
+        1
+      ],
+      "output": [
+        1,
+        2,
+        0
+      ]
+    }
+  },
+  "fixed_archive_replay_steps": 0,
+  "full_L1_one_row_archive_status": "L1_MATERIAL_CONSUMER_PROTOTYPE_AND_CAPACITY_BOUND_DELIVERED",
+  "l1_repro_byte_equal": true,
+  "l1_tests": "L1_TESTS_PASS",
+  "layouts": 36,
+  "marker_disjoint": 1,
+  "marker_writes": {
+    "assignments": 6,
+    "explicit_total_including_same_value_marker_assignments": 39,
+    "not_D04_cost": true,
+    "value_changes": 4
+  },
+  "native_step_calls": 0,
+  "pins": 37,
+  "product_overlap": 35,
+  "scope": "same artificial 54 fixtures, direct reader uses existing complete material product channels; no historical production identity, genuine future transition, independent source timing, R persistence, actual causality or inherited function established",
+  "side_record_accepted": {
+    "Pwrong": 4,
+    "Pwrong_different_product": 0,
+    "Rwrong": 299,
+    "Rwrong_different_product": 271
+  },
+  "side_record_substitution_attempts": {
+    "Pwrong": 206,
+    "Rwrong": 8112,
+    "Zwrong": 52
+  },
+  "third_complete_product_channel_rejected_cases": 54,
+  "wrong_R_accepts_rejected_with_external_expected_R": 299
+}

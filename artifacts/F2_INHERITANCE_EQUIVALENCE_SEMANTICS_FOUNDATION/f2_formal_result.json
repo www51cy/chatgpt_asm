@@ -1,0 +1,212 @@
+{
+  "abstract_checks": {
+    "E1_ALLOC_automorphism": {
+      "E1_equivariance_fails_for_transposition": true,
+      "all_24_s3_permutations_that_commute": 1,
+      "aut_is_identity_only": true,
+      "witness_alloc_original": 0,
+      "witness_alloc_permuted_state": 2,
+      "witness_occupied": [
+        false,
+        true,
+        true
+      ],
+      "witness_sigma_of_original_alloc": 2
+    },
+    "E2_E3_scheduling_mapping": {
+      "capability_iso_with_schedule_renaming": true,
+      "differs_from_E1_raw_slot_identity": true,
+      "mapped_old_alloc": 2,
+      "new_alloc": 2,
+      "new_priority": [
+        2,
+        1,
+        0
+      ],
+      "old_alloc": 0,
+      "old_priority": [
+        0,
+        1,
+        2
+      ]
+    },
+    "cost_contract": {
+      "budget": 10,
+      "condition": "cost law must preserve old legal acceptance within declared shared resource budget; no mandatory age-layer additive overhead.",
+      "forced_additive_overhead_would_reject": [
+        true,
+        true,
+        false
+      ],
+      "old_accept_all": true,
+      "old_legal_cost_examples": [
+        0,
+        4,
+        9
+      ],
+      "shared_resource_law_can_preserve_accept": true
+    },
+    "history_right_congruence": {
+      "ever_seen_1_cases_length_0_to_8": 511,
+      "ever_seen_1_two_state_exact_induction": true,
+      "raw_history_identity_classes_length_8": 256,
+      "right_congruence_principle": "finite state realizes exactly a finite-index right congruence of histories; required future-behavior classes determine minimum states",
+      "two_states_insufficient_for_raw_identity": true
+    },
+    "inheritance_relation_witnesses": {
+      "E1_implies_E2_E3_when_maps_identity": true,
+      "E2_does_not_imply_E1_slot_renaming": true,
+      "E2_static_capability_does_not_imply_E3_causal": true,
+      "E3_functional_equivalence_does_not_imply_E1_state_identity": true
+    },
+    "linear_weight_criterion": {
+      "full_source_slice_injective_iff_rank3_scalar_weight_nonzero": true,
+      "single_coordinate_sensitive_iff_weight_nonzero": true,
+      "weights_n7": [
+        1,
+        2,
+        0,
+        1,
+        2,
+        0,
+        1
+      ],
+      "zero_indices_n7": [
+        2,
+        5
+      ]
+    },
+    "multi_source_taxonomy": {
+      "counterexample_interpretation": "single-source sensitivity/slice injectivity does not imply joint recoverability/source independence",
+      "joint_full_recovery_requires_dim_d_ge_3n": true,
+      "joint_recoverable": false,
+      "outputs": 27,
+      "preimages_each": [
+        27
+      ],
+      "single_source_slices_injective": true,
+      "x_plus_y_input_pairs": 729
+    },
+    "resource_bounds": {
+      "material_XH_3_live_rows_lower_bits": 875,
+      "material_lower_gt_676": true,
+      "note": "lower bound is not complete state upper bound",
+      "tape_bounds": [
+        {
+          "Q": 1112065,
+          "fixed_21bit_representation": 21,
+          "packed_lower_bits": 21,
+          "tape_len": 1
+        },
+        {
+          "Q": 1112065,
+          "fixed_21bit_representation": 1344,
+          "packed_lower_bits": 1286,
+          "tape_len": 64
+        },
+        {
+          "Q": 1112065,
+          "fixed_21bit_representation": 21504,
+          "packed_lower_bits": 20567,
+          "tape_len": 1024
+        }
+      ],
+      "token_Q": 1112065,
+      "uncounted_fields": [
+        "profile",
+        "S/E/P0/R0/PARENT/CHILD/FAULT/BORN",
+        "tick",
+        "cursor",
+        "credit",
+        "H control fields",
+        "tape external resource"
+      ]
+    }
+  },
+  "abstract_checks_ok": true,
+  "evidence_gate": {
+    "conds": [
+      {
+        "expected": "9bc2877ffe026e681154e0d19ac58b8a227aae5164a505d413c377b1e8a41624",
+        "name": "trusted_D8_logical_sha",
+        "ok": true,
+        "value": "9bc2877ffe026e681154e0d19ac58b8a227aae5164a505d413c377b1e8a41624"
+      },
+      {
+        "expected": true,
+        "name": "marker_loss_exact_12_6cells_2supplies",
+        "ok": true,
+        "value": true
+      },
+      {
+        "expected": true,
+        "name": "weighted_exact_30_groups_semantics",
+        "ok": true,
+        "value": true
+      },
+      {
+        "expected": true,
+        "name": "replacement_exact_2_steps_8_9_full27",
+        "ok": true,
+        "value": true
+      },
+      {
+        "expected": true,
+        "name": "marker_entry_conflicts_exact_6",
+        "ok": true,
+        "value": true
+      },
+      {
+        "expected": true,
+        "name": "slot_permutation_1forms_2empty",
+        "ok": true,
+        "value": true
+      },
+      {
+        "expected": true,
+        "name": "required_evidence_keys",
+        "ok": true,
+        "value": true
+      }
+    ],
+    "ok": true
+  },
+  "natural_run": false,
+  "negative_controls": {
+    "all_rejected": true,
+    "cases": [
+      {
+        "case": "delete_all_12_marker_cases",
+        "rejected": true
+      },
+      {
+        "case": "delete_one_replacement_case",
+        "rejected": true
+      },
+      {
+        "case": "change_changed_weight_source_base_0_to_12",
+        "rejected": true
+      },
+      {
+        "case": "wrong_marker_count_duplicate_cell",
+        "rejected": true
+      },
+      {
+        "case": "wrong_replacement_steps",
+        "rejected": true
+      },
+      {
+        "case": "wrong_marker_entry_event",
+        "rejected": true
+      },
+      {
+        "case": "trusted_logical_hash_mismatch",
+        "rejected": true
+      }
+    ]
+  },
+  "new_machine_candidate": false,
+  "ready_to_run": false,
+  "status": "F2_FORMAL_CHECKS_PASS",
+  "task": "F2_INHERITANCE_EQUIVALENCE_SEMANTICS_AND_ALLOCATION_SCHEDULING_RECONCILIATION"
+}

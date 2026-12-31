@@ -1,0 +1,423 @@
+{
+  "active_always_on": {
+    "M3World_fields": [
+      "state"
+    ],
+    "composition_enabled_present_in_source": false,
+    "step_parameters": [
+      "self",
+      "record"
+    ]
+  },
+  "active_archive_replay": {
+    "active_candidate_trigger_hits": 0,
+    "archive_gz_sha256": "4b938e583df5334783964badc241ccb0b234dada79842f7012c4936964fab04c",
+    "archive_jsonl_sha256": "519b0ad2ba027f3aaaaa5a7f233427808ce6cf781aeae931a89763293747fa80",
+    "authenticated_input": true,
+    "exact_archive_after_digest_match": 320,
+    "legacy_credit_equal": 320,
+    "legacy_history_equal": 320,
+    "legacy_ledger_keys": [
+      "accepted",
+      "activated",
+      "activation",
+      "active",
+      "after",
+      "age_releases",
+      "allocation",
+      "base_cost",
+      "before",
+      "compare_cost",
+      "conflict",
+      "cost",
+      "delta",
+      "firstfill",
+      "gate",
+      "history",
+      "history_fixed_cost",
+      "image",
+      "input_changes",
+      "occupied",
+      "offered",
+      "pre_rel",
+      "profile",
+      "relation_changes",
+      "released",
+      "seal",
+      "status",
+      "tick",
+      "token"
+    ],
+    "legacy_observation_canonical_equal": 320,
+    "legal_successors": 320,
+    "min_legacy_successor_credit": 14610,
+    "preimages_total": 320,
+    "record_false_state_credit_equal_and_no_obs": 320,
+    "trigger_hit_examples": [],
+    "windows": 40
+  },
+  "candidate_id": "M3-UNIFIED-v1",
+  "candidate_source_sha256": "96feae535a8ef1ea3f234fa9ad1199464dca3b48c9a0f79768ef23e6fcb7be9b",
+  "checkpoint": {
+    "binds_candidate_source_sha": "96feae535a8ef1ea3f234fa9ad1199464dca3b48c9a0f79768ef23e6fcb7be9b",
+    "binds_core_pins": [
+      [
+        "__init__.py",
+        "c359377aab7371acfc99ce37dd5cdca28d90ddfbf7d38600a543c7679633b686"
+      ],
+      [
+        "state.py",
+        "aa20dec2b941997ad3fd67b4aa14b88fe9a32c3e08f2a459c3900dd8a221e1c9"
+      ],
+      [
+        "physics.py",
+        "2814b5ae1523ec64feb053beef6c67d6b6bf9040f8ecdeda04dab9e5d999c1ca"
+      ],
+      [
+        "relations.py",
+        "431f3f6e51f93496fbaab65633b286a5345ba695ee580feb408c70097df24eeb"
+      ],
+      [
+        "resources.py",
+        "64ea91b41d8c6b044f673a1301c47c1e373817f52363d9bd6e211f550929ce59"
+      ],
+      [
+        "transition.py",
+        "fde052e5802c4b6ae91d1b385fe8557b4ab693182412fafac5348d9cd0f28a05"
+      ],
+      [
+        "observe.py",
+        "ff3adbdb87454ca6c39cc388e3f7b37060b46d4fd0b736d73531a17118d377f4"
+      ],
+      [
+        "sha48_microprogram",
+        "bb536f149291990824f22defcac6333af5b151636073141d8ef1e3155037b27f"
+      ],
+      [
+        "microprogram",
+        "10c07c4bf98bc32165f97db5b9d0e94d84ef0ee5fcda4a402f4812da34a12d4d"
+      ]
+    ],
+    "roundtrip_checkpoint_equal": true,
+    "roundtrip_state_equal": true,
+    "tamper_rejection": {
+      "candidate_source_sha": "ValueError",
+      "core_pins": "ValueError",
+      "hash": "ValueError",
+      "structure": "ValueError"
+    }
+  },
+  "credit_refusal": {
+    "archived_credit_sufficient_for_any_m3_step": true,
+    "charge_helper_all_correct": true,
+    "charge_helper_cases": 30,
+    "feedback_cost": 2,
+    "formation_cost": 4,
+    "min_archived_legacy_successor_credit": 14610,
+    "producer_cost": 4,
+    "step1_cost": 10,
+    "step1_credit_delta_to_legacy": 10,
+    "step2_cost": 6,
+    "step2_credit_delta_to_legacy": 6,
+    "synthetic_cost_stress_record_false_error": "M3 credit insufficient",
+    "synthetic_cost_stress_record_true_error": "M3 credit insufficient",
+    "synthetic_cost_stress_symmetric_insufficient": true
+  },
+  "feedback_block": {
+    "B_ack_after_block": 0,
+    "B_token_after_block": 0,
+    "block_event": true,
+    "outputs": [
+      0,
+      1,
+      1
+    ]
+  },
+  "feedback_public_material_override": [
+    {
+      "A_feedback": false,
+      "A_token": 0,
+      "B_ack": 1,
+      "B_feedback": true,
+      "B_mismatch": false,
+      "B_token": 1,
+      "override": [
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "A_feedback": true,
+      "A_token": 1,
+      "B_ack": 0,
+      "B_feedback": false,
+      "B_mismatch": true,
+      "B_token": 0,
+      "override": [
+        1,
+        2,
+        1
+      ]
+    },
+    {
+      "A_feedback": false,
+      "A_token": 0,
+      "B_ack": 0,
+      "B_feedback": false,
+      "B_mismatch": true,
+      "B_token": 0,
+      "override": [
+        2,
+        2,
+        2
+      ]
+    }
+  ],
+  "formation_27_public_outputs": {
+    "copy_public_count": 0,
+    "count": 27,
+    "distinct_formed_P_words": 27,
+    "distinct_formed_maps": 27,
+    "formation_event_count": 27,
+    "formed_P_equals_source_P_count": 1,
+    "formed_P_equals_source_P_public_values": [
+      [
+        2,
+        0,
+        1
+      ]
+    ],
+    "formed_equals_T_count": 27,
+    "signature_holds_count": 27
+  },
+  "formation_block_or_invalid_public": {
+    "block_formation_B_still_blank": true,
+    "block_formation_event": true,
+    "invalid_public_B_still_blank": true,
+    "invalid_public_no_FORM_event": true,
+    "invalid_public_outputs": [
+      3,
+      3,
+      3
+    ]
+  },
+  "frozen_core_pins": [
+    [
+      "__init__.py",
+      "c359377aab7371acfc99ce37dd5cdca28d90ddfbf7d38600a543c7679633b686"
+    ],
+    [
+      "state.py",
+      "aa20dec2b941997ad3fd67b4aa14b88fe9a32c3e08f2a459c3900dd8a221e1c9"
+    ],
+    [
+      "physics.py",
+      "2814b5ae1523ec64feb053beef6c67d6b6bf9040f8ecdeda04dab9e5d999c1ca"
+    ],
+    [
+      "relations.py",
+      "431f3f6e51f93496fbaab65633b286a5345ba695ee580feb408c70097df24eeb"
+    ],
+    [
+      "resources.py",
+      "64ea91b41d8c6b044f673a1301c47c1e373817f52363d9bd6e211f550929ce59"
+    ],
+    [
+      "transition.py",
+      "fde052e5802c4b6ae91d1b385fe8557b4ab693182412fafac5348d9cd0f28a05"
+    ],
+    [
+      "observe.py",
+      "ff3adbdb87454ca6c39cc388e3f7b37060b46d4fd0b736d73531a17118d377f4"
+    ],
+    [
+      "sha48_microprogram",
+      "bb536f149291990824f22defcac6333af5b151636073141d8ef1e3155037b27f"
+    ],
+    [
+      "microprogram",
+      "10c07c4bf98bc32165f97db5b9d0e94d84ef0ee5fcda4a402f4812da34a12d4d"
+    ]
+  ],
+  "frozen_u1r_legacy_invocation": "Every M3 active step calls frozen u1r.step(record=True) or u1r.advance_state(record=False); this is engineering replay, not zero-legacy-call native.",
+  "gates": {
+    "27_public_noncopy_distinct": true,
+    "active_always_on_no_switch": true,
+    "archive_320_credit_equal": true,
+    "archive_320_exact_digest": true,
+    "archive_320_history_equal": true,
+    "archive_320_legacy_obs_equal": true,
+    "archive_320_legal": true,
+    "archive_320_record_false_equal": true,
+    "checkpoint_source_ROM_tamper_rejected": true,
+    "credit_accounting_explicit_and_refusal_symmetric": true,
+    "feedback_route_uses_public_material": true,
+    "legacy_ledger_full_returned": true,
+    "new_F_dynamic_not_fixed_template": true,
+    "new_type_not_copy_source_P": true,
+    "observer_noninterference": true,
+    "single_key_restore_preserves_H_credit": true,
+    "step2_new_map_Z_sustained_feedback": true,
+    "unified_step1_old_Y_new_Z_same_active_state": true
+  },
+  "law": "M3-ACTIVE-PUBLIC-FORMATION-RECOMBINATION-v1",
+  "new_natural_run": false,
+  "observer_noninterference": {
+    "credit_equal": true,
+    "history_equal": true,
+    "inner_digest_equal": true,
+    "material_equal": true,
+    "record_false_events_empty": true,
+    "record_false_obs_none": true,
+    "record_true_obs_present": true
+  },
+  "ready_to_run": false,
+  "single_key_restore": {
+    "halted_B_token": 0,
+    "halted_outputs": [
+      3,
+      3,
+      3
+    ],
+    "restore_credit_unchanged": true,
+    "restore_delta_cells": [
+      8
+    ],
+    "restore_history_unchanged": true,
+    "restore_legal": true,
+    "resume_B_token_restored": true,
+    "resume_outputs": [
+      0,
+      1,
+      1
+    ],
+    "resume_outputs_equal_Z": true
+  },
+  "single_key_suppress_before_step2": {
+    "credit_exact_unchanged": true,
+    "history_exact_unchanged": true,
+    "legal": true,
+    "material_delta": [
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "material_delta_cells": [
+      0
+    ]
+  },
+  "source_dependency": {
+    "B_blank": true,
+    "events": [
+      "M3_FEEDBACK_MISMATCH"
+    ],
+    "initial_with_A_token_zero_outputs": [
+      3,
+      3,
+      3
+    ]
+  },
+  "status": "M3_ACTIVE_UNIFIED_PASS",
+  "unified_active_step1": {
+    "cost_expected": 10,
+    "credit_delta_to_legacy": 10,
+    "feedback_events": 1,
+    "formation_events": 1,
+    "formed_B_P_word": [
+      1,
+      2,
+      2,
+      0
+    ],
+    "formed_B_map": [
+      0,
+      1,
+      1
+    ],
+    "formed_F_equals_M2_fixed_template": false,
+    "formed_F_is_signature_of_new_map": true,
+    "formed_F_word": [
+      1,
+      0,
+      2,
+      0
+    ],
+    "formed_P_equals_source_P": false,
+    "formed_map_equals_source_map": false,
+    "legacy_history_preserved_from_legacy_successor": true,
+    "legacy_history_preserved_from_pre_rel": true,
+    "legacy_ledger_matches_direct_u1r_step": true,
+    "legacy_ledger_returned": true,
+    "new_map_expected_compose": [
+      0,
+      1,
+      1
+    ],
+    "outputs": [
+      1,
+      2,
+      1
+    ],
+    "produce_events": 1,
+    "source_A_P_word": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "source_ack_toggled": true,
+    "source_map_expected": [
+      1,
+      2,
+      1
+    ],
+    "source_token_restored": true,
+    "trigger": true
+  },
+  "unified_active_step2_new_type": {
+    "A_token_remains_zero": true,
+    "B_ack_after_feedback": 1,
+    "B_map": [
+      0,
+      1,
+      1
+    ],
+    "B_token_restored": true,
+    "cost_expected": 6,
+    "credit_delta_to_legacy": 6,
+    "events": [
+      "M3_CLEAR_PUBLIC_OUTPUT",
+      "M3_PRODUCE",
+      "M3_FEEDBACK_MISMATCH",
+      "M3_FEEDBACK"
+    ],
+    "legacy_ledger_matches_direct_u1r_step_on_same_state": true,
+    "outputs": [
+      0,
+      1,
+      1
+    ],
+    "outputs_differ_old_Y": true,
+    "outputs_equal_new_Z": true
+  },
+  "unified_active_step3_maintenance": {
+    "B_P_word_unchanged_except_token": true,
+    "B_ack_after": 2,
+    "B_ack_before": 1,
+    "events": [
+      "M3_CLEAR_PUBLIC_OUTPUT",
+      "M3_PRODUCE",
+      "M3_FEEDBACK_MISMATCH",
+      "M3_FEEDBACK"
+    ],
+    "outputs": [
+      0,
+      1,
+      1
+    ],
+    "outputs_still_Z": true
+  }
+}

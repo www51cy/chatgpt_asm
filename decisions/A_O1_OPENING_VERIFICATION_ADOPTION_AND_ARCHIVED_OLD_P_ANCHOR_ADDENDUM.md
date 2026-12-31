@@ -5,7 +5,7 @@
 - 远端同步：`main` 更新至 `1cfc87c180dc91b70d899c11474149b04121e8ab`（D O1 开启核验提交）；受审 A/O1 开启 `6e677d1c2f4957d132373541460a62a9b7061e84`（开启 `bdb04e0b7914515773cc4a7c537f78106214e504`）；前序 D N1 `b4ae1c9f98647b5f816baae3d465146fc8cc8872`。
 - D 核验交付（A 已核对文件哈希）：
   - `science/Q-GAP13-5_UH2_CONTINUOUS/D_O1_OPENING_OLD_P_ARCHIVE_ANCHOR.md` SHA256 `ab39dcead4119742da319661f57f4f787e645c1931bfc4c472251db8020f7c69`
-  - `science/Q-GAP13-5_UH2_CONTINUOUS/verify_o1_old_p_archive_anchor.py` SHA256 `180b6cf73199ffe384b40744e6bd8e7bb6d79873448e2ccf82d0325dfb7a85a`
+  - `science/Q-GAP13-5_UH2_CONTINUOUS/verify_o1_old_p_archive_anchor.py` SHA256 `180b6cf73199ffe384b40744e46bd8e7bb6d79873448e2ccf82d0325dfb7a85a`
   - `science/Q-GAP13-5_UH2_CONTINUOUS/d_o1_opening_old_p_archive_anchor.json` SHA256 `7f4252f2b572ce9522dc7e98f433c46959e6eedd278fa63b8195051aff95c86a`
   - `science/Q-GAP13-5_UH2_CONTINUOUS/D_O1_OPENING_SHA256SUMS` SHA256 `8f9ae6c78222d13bc5720ad15e4b0998dcb277b4ebe0490cc3dd03b61e716e67`
 - 更新清单：`science/Q-GAP13-5_UH2_CONTINUOUS/UH2_ORIGIN200_MINIMAL_COMPOSITION_REQUIREMENTS_V1.json`（新增 `o1_opening_verification` 并将旧P归档基准/零权因果缺口并入 O1 requirement；`authorized_by_a_commit` 仍为 `bdb04e0b...`）。

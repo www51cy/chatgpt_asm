@@ -1,0 +1,132 @@
+{
+  "candidate_kind": "capability-preserving cross-structure capsule/priority simulation prototype (not new organization mechanism)",
+  "closed_simulation": {
+    "D_F2_02_single_step_only_witness": {
+      "closed_dynamic_simulation_rejects": true,
+      "single_step_equality_holds": true
+    },
+    "archived_preimages_checked": 320,
+    "chain_steps_total": 96,
+    "chained_window_priority_arms": 12,
+    "checkpoint_restore_equal": 1920,
+    "digest_equal": 1920,
+    "eof_rejection_parity": {
+      "new_eof": true,
+      "old_eof": true
+    },
+    "mapped_transitions_checked": 1920,
+    "obs_equal": 1920,
+    "ok": true,
+    "priorities_checked": 6,
+    "record_false_equal": 1920,
+    "symbolic_theorem": "R_rho=graph(encode_rho) closed for all legal frozen states and arbitrary token continuation by decode(step(encode(s)))=T(s); finite archive check is cross-check, not domain limit."
+  },
+  "malformed_input": {
+    "all_structured_fail": true,
+    "cases": [
+      {
+        "case": "garbage",
+        "status": "FAIL",
+        "structured_fail": true
+      },
+      {
+        "case": "truncated",
+        "status": "FAIL",
+        "structured_fail": true
+      }
+    ]
+  },
+  "natural_run": false,
+  "negative_controls": {
+    "all_rejected": true,
+    "cases": [
+      {
+        "case": "raw_gzip_header_bit_flip",
+        "executed": true,
+        "gate_ok": false,
+        "rejected": true
+      },
+      {
+        "case": "delete_marker_cases",
+        "executed": true,
+        "gate_ok": false,
+        "rejected": true
+      },
+      {
+        "case": "one_replacement_case",
+        "executed": true,
+        "gate_ok": false,
+        "rejected": true
+      },
+      {
+        "case": "wrong_weight_source_base",
+        "executed": true,
+        "gate_ok": false,
+        "rejected": true
+      },
+      {
+        "case": "duplicate_marker_record_same_count",
+        "executed": true,
+        "gate_ok": false,
+        "rejected": true
+      },
+      {
+        "case": "duplicate_weighted_record_same_count",
+        "executed": true,
+        "gate_ok": false,
+        "rejected": true
+      }
+    ]
+  },
+  "new_machine_candidate": true,
+  "pinned_evidence": {
+    "d_f1": {
+      "ok": true
+    },
+    "d_f2": {
+      "ok": true
+    },
+    "d_m8": {
+      "gate": {
+        "conds": [
+          {
+            "name": "raw_gzip_sha",
+            "ok": true
+          },
+          {
+            "name": "logical_sha",
+            "ok": true
+          },
+          {
+            "name": "parsed_matches_logical_object",
+            "ok": true
+          },
+          {
+            "name": "marker_exact12_composite_unique_semantics",
+            "ok": true
+          },
+          {
+            "name": "weighted_exact30_composite_unique_semantics",
+            "ok": true
+          },
+          {
+            "name": "replacement_exact2",
+            "ok": true
+          },
+          {
+            "name": "marker_entry_exact6",
+            "ok": true
+          },
+          {
+            "name": "slot_permutation_semantics",
+            "ok": true
+          }
+        ],
+        "ok": true
+      },
+      "ok": true
+    }
+  },
+  "ready_to_run": false,
+  "status": "G1_FORMAL_CHECKS_PASS"
+}

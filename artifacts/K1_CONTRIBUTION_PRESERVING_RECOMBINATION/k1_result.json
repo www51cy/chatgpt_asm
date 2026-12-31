@@ -1,0 +1,1496 @@
+{
+  "algebra_analysis": {
+    "actual_consumer_observability": {
+      "R(1, 0, 0)": {
+        "distinct_P": 27,
+        "distinct_P_x": 27,
+        "distinct_P_x_y": 729,
+        "distinct_P_y": 729,
+        "total_coefficient_pairs": 729
+      },
+      "R(2, 0, 0)": {
+        "distinct_P": 27,
+        "distinct_P_x": 729,
+        "distinct_P_x_y": 729,
+        "distinct_P_y": 27,
+        "total_coefficient_pairs": 729
+      }
+    },
+    "cancellation_cases": {
+      "R=(1,0,0)": {
+        "distinct_P_formed": 1,
+        "distinct_varied_source_products": 27,
+        "fixed_other_product_count": 1,
+        "fixed_other_source_coeffs": [
+          1,
+          1,
+          1
+        ],
+        "formed_P_value": [
+          1,
+          1,
+          0
+        ],
+        "varied_source_index": 1
+      },
+      "R=(2,0,0)": {
+        "distinct_P_formed": 1,
+        "distinct_varied_source_products": 27,
+        "fixed_other_product_count": 1,
+        "fixed_other_source_coeffs": [
+          1,
+          1,
+          1
+        ],
+        "formed_P_value": [
+          2,
+          1,
+          0
+        ],
+        "varied_source_index": 0
+      }
+    },
+    "coefficient_kernel_summary": {
+      "note": "P dependence on source coefficients is linear maps A_R+I (source0) and 2A_R+I (source1); complete zero maps only R=(2,0,0)/(1,0,0), other singular R give partial coefficient kernels.",
+      "source0_A_plus_I_rank_counts": {
+        "0": 1,
+        "1": 2,
+        "2": 6,
+        "3": 18
+      },
+      "source0_complete_cancellation_R": [
+        [
+          2,
+          0,
+          0
+        ]
+      ],
+      "source0_kernel_dim_counts": {
+        "0": 18,
+        "1": 6,
+        "2": 2,
+        "3": 1
+      },
+      "source1_2A_plus_I_rank_counts": {
+        "0": 1,
+        "1": 2,
+        "2": 6,
+        "3": 18
+      },
+      "source1_complete_cancellation_R": [
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "source1_kernel_dim_counts": {
+        "0": 18,
+        "1": 6,
+        "2": 2,
+        "3": 1
+      }
+    },
+    "evaluated_R_times_coefficient_pairs": 19683,
+    "groups_match_D_J1_expected": true,
+    "groups_rank_A_product_pairs_Pstates_minmax": [
+      {
+        "R_count": 1,
+        "distinct_product_pairs": 1,
+        "formed_P_states": 27,
+        "max_distinct_pairs_per_P": 1,
+        "min_distinct_pairs_per_P": 1,
+        "rank_A_R": 0
+      },
+      {
+        "R_count": 2,
+        "distinct_product_pairs": 9,
+        "formed_P_states": 27,
+        "max_distinct_pairs_per_P": 3,
+        "min_distinct_pairs_per_P": 3,
+        "rank_A_R": 1
+      },
+      {
+        "R_count": 6,
+        "distinct_product_pairs": 81,
+        "formed_P_states": 27,
+        "max_distinct_pairs_per_P": 9,
+        "min_distinct_pairs_per_P": 9,
+        "rank_A_R": 2
+      },
+      {
+        "R_count": 18,
+        "distinct_product_pairs": 729,
+        "formed_P_states": 27,
+        "max_distinct_pairs_per_P": 27,
+        "min_distinct_pairs_per_P": 27,
+        "rank_A_R": 3
+      }
+    ],
+    "per_R_ranks": [
+      {
+        "R": [
+          0,
+          0,
+          0
+        ],
+        "kernel_dim_source0_P_map": 0,
+        "kernel_dim_source1_P_map": 0,
+        "rank_2A_plus_I": 3,
+        "rank_A_plus_I": 3
+      },
+      {
+        "R": [
+          0,
+          0,
+          1
+        ],
+        "kernel_dim_source0_P_map": 0,
+        "kernel_dim_source1_P_map": 1,
+        "rank_2A_plus_I": 2,
+        "rank_A_plus_I": 3
+      },
+      {
+        "R": [
+          0,
+          0,
+          2
+        ],
+        "kernel_dim_source0_P_map": 1,
+        "kernel_dim_source1_P_map": 0,
+        "rank_2A_plus_I": 3,
+        "rank_A_plus_I": 2
+      },
+      {
+        "R": [
+          0,
+          1,
+          0
+        ],
+        "kernel_dim_source0_P_map": 0,
+        "kernel_dim_source1_P_map": 1,
+        "rank_2A_plus_I": 2,
+        "rank_A_plus_I": 3
+      },
+      {
+        "R": [
+          0,
+          1,
+          1
+        ],
+        "kernel_dim_source0_P_map": 2,
+        "kernel_dim_source1_P_map": 0,
+        "rank_2A_plus_I": 3,
+        "rank_A_plus_I": 1
+      },
+      {
+        "R": [
+          0,
+          1,
+          2
+        ],
+        "kernel_dim_source0_P_map": 0,
+        "kernel_dim_source1_P_map": 0,
+        "rank_2A_plus_I": 3,
+        "rank_A_plus_I": 3
+      },
+      {
+        "R": [
+          0,
+          2,
+          0
+        ],
+        "kernel_dim_source0_P_map": 1,
+        "kernel_dim_source1_P_map": 0,
+        "rank_2A_plus_I": 3,
+        "rank_A_plus_I": 2
+      },
+      {
+        "R": [
+          0,
+          2,
+          1
+        ],
+        "kernel_dim_source0_P_map": 0,
+        "kernel_dim_source1_P_map": 0,
+        "rank_2A_plus_I": 3,
+        "rank_A_plus_I": 3
+      },
+      {
+        "R": [
+          0,
+          2,
+          2
+        ],
+        "kernel_dim_source0_P_map": 0,
+        "kernel_dim_source1_P_map": 2,
+        "rank_2A_plus_I": 1,
+        "rank_A_plus_I": 3
+      },
+      {
+        "R": [
+          1,
+          0,
+          0
+        ],
+        "kernel_dim_source0_P_map": 0,
+        "kernel_dim_source1_P_map": 3,
+        "rank_2A_plus_I": 0,
+        "rank_A_plus_I": 3
+      },
+      {
+        "R": [
+          1,
+          0,
+          1
+        ],
+        "kernel_dim_source0_P_map": 1,
+        "kernel_dim_source1_P_map": 0,
+        "rank_2A_plus_I": 3,
+        "rank_A_plus_I": 2
+      },
+      {
+        "R": [
+          1,
+          0,
+          2
+        ],
+        "kernel_dim_source0_P_map": 0,
+        "kernel_dim_source1_P_map": 0,
+        "rank_2A_plus_I": 3,
+        "rank_A_plus_I": 3
+      },
+      {
+        "R": [
+          1,
+          1,
+          0
+        ],
+        "kernel_dim_source0_P_map": 1,
+        "kernel_dim_source1_P_map": 0,
+        "rank_2A_plus_I": 3,
+        "rank_A_plus_I": 2
+      },
+      {
+        "R": [
+          1,
+          1,
+          1
+        ],
+        "kernel_dim_source0_P_map": 0,
+        "kernel_dim_source1_P_map": 0,
+        "rank_2A_plus_I": 3,
+        "rank_A_plus_I": 3
+      },
+      {
+        "R": [
+          1,
+          1,
+          2
+        ],
+        "kernel_dim_source0_P_map": 0,
+        "kernel_dim_source1_P_map": 1,
+        "rank_2A_plus_I": 2,
+        "rank_A_plus_I": 3
+      },
+      {
+        "R": [
+          1,
+          2,
+          0
+        ],
+        "kernel_dim_source0_P_map": 0,
+        "kernel_dim_source1_P_map": 0,
+        "rank_2A_plus_I": 3,
+        "rank_A_plus_I": 3
+      },
+      {
+        "R": [
+          1,
+          2,
+          1
+        ],
+        "kernel_dim_source0_P_map": 0,
+        "kernel_dim_source1_P_map": 1,
+        "rank_2A_plus_I": 2,
+        "rank_A_plus_I": 3
+      },
+      {
+        "R": [
+          1,
+          2,
+          2
+        ],
+        "kernel_dim_source0_P_map": 2,
+        "kernel_dim_source1_P_map": 0,
+        "rank_2A_plus_I": 3,
+        "rank_A_plus_I": 1
+      },
+      {
+        "R": [
+          2,
+          0,
+          0
+        ],
+        "kernel_dim_source0_P_map": 3,
+        "kernel_dim_source1_P_map": 0,
+        "rank_2A_plus_I": 3,
+        "rank_A_plus_I": 0
+      },
+      {
+        "R": [
+          2,
+          0,
+          1
+        ],
+        "kernel_dim_source0_P_map": 0,
+        "kernel_dim_source1_P_map": 0,
+        "rank_2A_plus_I": 3,
+        "rank_A_plus_I": 3
+      },
+      {
+        "R": [
+          2,
+          0,
+          2
+        ],
+        "kernel_dim_source0_P_map": 0,
+        "kernel_dim_source1_P_map": 1,
+        "rank_2A_plus_I": 2,
+        "rank_A_plus_I": 3
+      },
+      {
+        "R": [
+          2,
+          1,
+          0
+        ],
+        "kernel_dim_source0_P_map": 0,
+        "kernel_dim_source1_P_map": 0,
+        "rank_2A_plus_I": 3,
+        "rank_A_plus_I": 3
+      },
+      {
+        "R": [
+          2,
+          1,
+          1
+        ],
+        "kernel_dim_source0_P_map": 0,
+        "kernel_dim_source1_P_map": 2,
+        "rank_2A_plus_I": 1,
+        "rank_A_plus_I": 3
+      },
+      {
+        "R": [
+          2,
+          1,
+          2
+        ],
+        "kernel_dim_source0_P_map": 1,
+        "kernel_dim_source1_P_map": 0,
+        "rank_2A_plus_I": 3,
+        "rank_A_plus_I": 2
+      },
+      {
+        "R": [
+          2,
+          2,
+          0
+        ],
+        "kernel_dim_source0_P_map": 0,
+        "kernel_dim_source1_P_map": 1,
+        "rank_2A_plus_I": 2,
+        "rank_A_plus_I": 3
+      },
+      {
+        "R": [
+          2,
+          2,
+          1
+        ],
+        "kernel_dim_source0_P_map": 1,
+        "kernel_dim_source1_P_map": 0,
+        "rank_2A_plus_I": 3,
+        "rank_A_plus_I": 2
+      },
+      {
+        "R": [
+          2,
+          2,
+          2
+        ],
+        "kernel_dim_source0_P_map": 0,
+        "kernel_dim_source1_P_map": 0,
+        "rank_2A_plus_I": 3,
+        "rank_A_plus_I": 3
+      }
+    ],
+    "product_only_sensitivity": {
+      "changed": 8748,
+      "fiber_sizes": [
+        27
+      ],
+      "fixed_R": [
+        0,
+        0,
+        0
+      ],
+      "fixed_source_coeffs": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "interventions": 8748,
+      "outputs": 27,
+      "recover_y_given_P_and_x": 729,
+      "scope": "product-only override map with fixed source coefficients/R; not full actual coefficient-conditioned formation"
+    }
+  },
+  "archive_reachability": {
+    "R_counts": {
+      "[0, 0, 0]": 11,
+      "[0, 0, 1]": 13,
+      "[0, 0, 2]": 4,
+      "[0, 1, 0]": 3,
+      "[0, 1, 1]": 7,
+      "[0, 1, 2]": 5,
+      "[0, 2, 0]": 8,
+      "[0, 2, 1]": 8,
+      "[0, 2, 2]": 7,
+      "[1, 0, 0]": 28,
+      "[1, 0, 1]": 36,
+      "[1, 0, 2]": 27,
+      "[1, 1, 0]": 27,
+      "[1, 1, 1]": 27,
+      "[1, 1, 2]": 25,
+      "[1, 2, 0]": 21,
+      "[1, 2, 1]": 13,
+      "[1, 2, 2]": 26,
+      "[2, 0, 0]": 1,
+      "[2, 0, 2]": 1,
+      "[2, 1, 0]": 5,
+      "[2, 1, 1]": 4,
+      "[2, 1, 2]": 4,
+      "[2, 2, 0]": 2,
+      "[2, 2, 1]": 2,
+      "[2, 2, 2]": 5
+    },
+    "archive_gate": {
+      "bytes": 132119,
+      "gzip_sha_ok": true,
+      "logical_sha_ok": true,
+      "ok": true,
+      "path": "/root/chatgpt_asm/artifacts/U1_R_G1/world.jsonl.gz",
+      "present": true,
+      "rows": 320,
+      "unique_keys": 320
+    },
+    "cancellation_counts": {
+      "R=(1,0,0)": 28,
+      "R=(2,0,0)": 1
+    },
+    "cancellation_hits": {
+      "R=(1,0,0)": [
+        {
+          "S_after": 3,
+          "record_index": 35,
+          "scope_ok": false,
+          "tick": 40964,
+          "token_ready": [],
+          "units_count": 0
+        },
+        {
+          "S_after": 3,
+          "record_index": 43,
+          "scope_ok": false,
+          "tick": 40964,
+          "token_ready": [],
+          "units_count": 0
+        },
+        {
+          "S_after": 3,
+          "record_index": 50,
+          "scope_ok": false,
+          "tick": 40979,
+          "token_ready": [],
+          "units_count": 0
+        },
+        {
+          "S_after": 3,
+          "record_index": 58,
+          "scope_ok": false,
+          "tick": 40979,
+          "token_ready": [],
+          "units_count": 0
+        },
+        {
+          "S_after": 3,
+          "record_index": 67,
+          "scope_ok": false,
+          "tick": 41060,
+          "token_ready": [],
+          "units_count": 0
+        },
+        {
+          "S_after": 3,
+          "record_index": 70,
+          "scope_ok": false,
+          "tick": 41063,
+          "token_ready": [],
+          "units_count": 0
+        },
+        {
+          "S_after": 3,
+          "record_index": 75,
+          "scope_ok": false,
+          "tick": 41060,
+          "token_ready": [],
+          "units_count": 0
+        },
+        {
+          "S_after": 3,
+          "record_index": 78,
+          "scope_ok": false,
+          "tick": 41063,
+          "token_ready": [],
+          "units_count": 0
+        },
+        {
+          "S_after": 3,
+          "record_index": 86,
+          "scope_ok": false,
+          "tick": 41159,
+          "token_ready": [],
+          "units_count": 0
+        },
+        {
+          "S_after": 3,
+          "record_index": 94,
+          "scope_ok": false,
+          "tick": 41159,
+          "token_ready": [],
+          "units_count": 0
+        },
+        {
+          "S_after": 3,
+          "record_index": 98,
+          "scope_ok": false,
+          "tick": 41171,
+          "token_ready": [],
+          "units_count": 0
+        },
+        {
+          "S_after": 3,
+          "record_index": 106,
+          "scope_ok": false,
+          "tick": 41171,
+          "token_ready": [],
+          "units_count": 0
+        },
+        {
+          "S_after": 3,
+          "record_index": 116,
+          "scope_ok": false,
+          "tick": 41285,
+          "token_ready": [],
+          "units_count": 0
+        },
+        {
+          "S_after": 3,
+          "record_index": 124,
+          "scope_ok": false,
+          "tick": 41285,
+          "token_ready": [],
+          "units_count": 0
+        },
+        {
+          "S_after": 3,
+          "record_index": 132,
+          "scope_ok": false,
+          "tick": 41381,
+          "token_ready": [],
+          "units_count": 0
+        },
+        {
+          "S_after": 3,
+          "record_index": 140,
+          "scope_ok": false,
+          "tick": 41381,
+          "token_ready": [],
+          "units_count": 0
+        },
+        {
+          "S_after": 3,
+          "record_index": 176,
+          "scope_ok": false,
+          "tick": 41489,
+          "token_ready": [],
+          "units_count": 0
+        },
+        {
+          "S_after": 3,
+          "record_index": 184,
+          "scope_ok": false,
+          "tick": 41489,
+          "token_ready": [],
+          "units_count": 0
+        },
+        {
+          "S_after": 3,
+          "record_index": 227,
+          "scope_ok": false,
+          "tick": 42020,
+          "token_ready": [],
+          "units_count": 0
+        },
+        {
+          "S_after": 3,
+          "record_index": 238,
+          "scope_ok": false,
+          "tick": 42023,
+          "token_ready": [
+            false
+          ],
+          "units_count": 1
+        },
+        {
+          "S_after": 1,
+          "record_index": 240,
+          "scope_ok": true,
+          "tick": 353,
+          "token_ready": [],
+          "units_count": 0
+        },
+        {
+          "S_after": 1,
+          "record_index": 248,
+          "scope_ok": true,
+          "tick": 353,
+          "token_ready": [],
+          "units_count": 0
+        },
+        {
+          "S_after": 1,
+          "record_index": 251,
+          "scope_ok": true,
+          "tick": 356,
+          "token_ready": [],
+          "units_count": 0
+        },
+        {
+          "S_after": 1,
+          "record_index": 254,
+          "scope_ok": true,
+          "tick": 359,
+          "token_ready": [],
+          "units_count": 0
+        },
+        {
+          "S_after": 1,
+          "record_index": 258,
+          "scope_ok": true,
+          "tick": 2243,
+          "token_ready": [],
+          "units_count": 0
+        },
+        {
+          "S_after": 2,
+          "record_index": 273,
+          "scope_ok": true,
+          "tick": 4418,
+          "token_ready": [],
+          "units_count": 0
+        },
+        {
+          "S_after": 2,
+          "record_index": 306,
+          "scope_ok": true,
+          "tick": 4499,
+          "token_ready": [],
+          "units_count": 0
+        },
+        {
+          "S_after": 3,
+          "record_index": 314,
+          "scope_ok": false,
+          "tick": 4499,
+          "token_ready": [],
+          "units_count": 0
+        }
+      ],
+      "R=(2,0,0)": [
+        {
+          "S_after": 2,
+          "record_index": 261,
+          "scope_ok": true,
+          "tick": 2246,
+          "token_ready": [],
+          "units_count": 0
+        }
+      ]
+    },
+    "distinct_R": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        2,
+        0
+      ],
+      [
+        0,
+        2,
+        1
+      ],
+      [
+        0,
+        2,
+        2
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        2
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        2
+      ],
+      [
+        1,
+        2,
+        0
+      ],
+      [
+        1,
+        2,
+        1
+      ],
+      [
+        1,
+        2,
+        2
+      ],
+      [
+        2,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        2
+      ],
+      [
+        2,
+        1,
+        0
+      ],
+      [
+        2,
+        1,
+        1
+      ],
+      [
+        2,
+        1,
+        2
+      ],
+      [
+        2,
+        2,
+        0
+      ],
+      [
+        2,
+        2,
+        1
+      ],
+      [
+        2,
+        2,
+        2
+      ]
+    ],
+    "distinct_R_count": 26,
+    "missing_R": [
+      [
+        2,
+        0,
+        1
+      ]
+    ],
+    "note": "R evaluated by M8 runtime_operand formula on archived legacy transitions using archived history and after-material; not an M8 trigger/formation event log.",
+    "ok": true,
+    "records": 320,
+    "scope_ok_and_units_count": 0,
+    "scope_ok_count": 58,
+    "states_with_recognized_units": [
+      {
+        "R": [
+          1,
+          0,
+          0
+        ],
+        "S_after": 3,
+        "record_index": 238,
+        "scope_ok": false,
+        "tick": 42023,
+        "token_ready": [
+          false
+        ],
+        "units_count": 1
+      }
+    ],
+    "states_with_recognized_units_count": 1
+  },
+  "consumer_refutation": {
+    "ok": true,
+    "theorem": {
+      "actual_consumer_observability": {
+        "R(1, 0, 0)": {
+          "distinct_P": 27,
+          "distinct_P_x": 27,
+          "distinct_P_x_y": 729,
+          "distinct_P_y": 729,
+          "total_coefficient_pairs": 729
+        },
+        "R(2, 0, 0)": {
+          "distinct_P": 27,
+          "distinct_P_x": 729,
+          "distinct_P_x_y": 729,
+          "distinct_P_y": 27,
+          "total_coefficient_pairs": 729
+        }
+      },
+      "conclusion": "At R=(2,0,0) a P-only consumer has zero causal dependence on source-0 coefficient/product across all 27 fixed-b variations; at R=(1,0,0) zero causal dependence on source-1 coefficient/product across all 27 fixed-a variations. P-only consumption silently annihilates that declared source contribution.",
+      "domain": {
+        "R": [
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ],
+        "consumer_restriction": "deterministic downstream transition whose only input depending on the two-source formation is formed word P (fixed context outside formation)",
+        "formation": "actual M8 formula P=(A_R+I)a+(2A_R+I)b+c(R), x=A_R a+d(R), y=A_R b+d(R)",
+        "source_coefficients": "a,b in F_3^3 (27 each)"
+      },
+      "hypothesis_verified": {
+        "R=(1,0,0)_fixed_a_varied_b": {
+          "distinct_P_formed": 1,
+          "distinct_varied_source_products": 27,
+          "fixed_other_product_count": 1,
+          "fixed_other_source_coeffs": [
+            1,
+            1,
+            1
+          ],
+          "formed_P_value": [
+            1,
+            1,
+            0
+          ],
+          "varied_source_index": 1
+        },
+        "R=(2,0,0)_fixed_b_varied_a": {
+          "distinct_P_formed": 1,
+          "distinct_varied_source_products": 27,
+          "fixed_other_product_count": 1,
+          "fixed_other_source_coeffs": [
+            1,
+            1,
+            1
+          ],
+          "formed_P_value": [
+            2,
+            1,
+            0
+          ],
+          "varied_source_index": 0
+        },
+        "note": "P is constant while the varied source product takes 27 values."
+      },
+      "id": "K1-P-ONLY-CONSUMER",
+      "kernel_form": "source-0 coefficient map A_R+I; source-1 coefficient map 2A_R+I; complete zero maps only at R=(2,0,0)/(1,0,0), with additional partial singular kernels at 8 R per source",
+      "not_claimed": [
+        "no global impossibility for all possible combination/consumer semantics",
+        "no new machine candidate or installed consumer",
+        "no claim that P-only full joint-source identity is required",
+        "no claim old trajectories must be identical; allowed extensions may create new trajectories/observations while preserving old valid functions/contributions in the extended inheritance domain"
+      ],
+      "required_changes_any_one_or_more": [
+        "C1: a legal downstream consumer relation reads a real retained observable depending on the canceled source (for the complete cases source-0 product x at R=(2,0,0), source-1 product y at R=(1,0,0), or both products/versioned source material), with explicit access/storage/cost and traceability, and actually uses it in downstream production/function.",
+        "C2: change the combination relation/carrier semantics so no source-dependent variation lies in the cancellation kernels for legal two-source R, and prove contribution preservation on the new specified domain (not a weight tweak alone).",
+        "C3: restrict legal two-source formation to R with no kernel and prove actual unreachability of cancellation R in legal production; archived runtime R values alone do not prove this.",
+        "C4: if suppression/turning is intended, make an explicit traceable arbitration/blocking decision visible to the consumer; silent algebraic cancellation is not allowed."
+      ],
+      "side_information_boundary": "In the pure product-only map with fixed coefficients, (P,x) recovers y for 729/729 pairs. In actual coefficient-conditioned formation, (P,x) is injective on 729 coefficient pairs at R=(2,0,0) but has only 27 distinct values at R=(1,0,0) (27-to-1), whereas (P,y) is injective at R=(1,0,0) and 27-to-1 at R=(2,0,0). No fixed single extra product works for both cancellation R; (P,x,y) is injective at both. This is formal observability only: no retained readable material, legal consumer relation, storage, access or cost is installed or assumed free."
+    }
+  },
+  "d_j1_crosscheck": {
+    "d_h1_exact_schema_keys_4347_not_function_identity": true,
+    "d_j1_actual_formation_cancellation_match": true,
+    "d_j1_archived_dual_source_event_match": true,
+    "d_j1_archived_two_source_events": [
+      {
+        "new_p": [
+          1,
+          0,
+          2,
+          2
+        ],
+        "producers": 2,
+        "record_path": "/nine_step_chain/2",
+        "runtime_operands": [
+          [
+            2,
+            2,
+            0
+          ]
+        ]
+      }
+    ],
+    "d_j1_conditional_summary_match": true,
+    "d_j1_fixed_R_coefficient_pairs_evaluated_19683": true,
+    "d_j1_native_step_calls_zero": true,
+    "d_j1_weighted_product_only_match": true,
+    "m8_source_blob_and_sha_match": true
+  },
+  "deliverable_kind": "zero-new-step reachability determination + strict bounded P-only consumer refutation + side-information necessity + embedded evidence/state gates",
+  "embedded_engineering_controls": {
+    "all_d_h1_11_rejected": true,
+    "all_extra_type_negatives_rejected": true,
+    "all_nonfinite_rejected": true,
+    "d_h1_11_state_negatives": [
+      {
+        "case": "negative_token",
+        "error": "ValueError",
+        "rejected": true
+      },
+      {
+        "case": "surrogate_token",
+        "error": "ValueError",
+        "rejected": true
+      },
+      {
+        "case": "out_of_range_token",
+        "error": "ValueError",
+        "rejected": true
+      },
+      {
+        "case": "cursor_gt_eof",
+        "error": "ValueError",
+        "rejected": true
+      },
+      {
+        "case": "credit_gt_GRANT",
+        "error": "ValueError",
+        "rejected": true
+      },
+      {
+        "case": "tick_overflow",
+        "error": "ValueError",
+        "rejected": true
+      },
+      {
+        "case": "illegal_S",
+        "error": "ValueError",
+        "rejected": true
+      },
+      {
+        "case": "negative_BORN",
+        "error": "ValueError",
+        "rejected": true
+      },
+      {
+        "case": "live_HOLE",
+        "error": "ValueError",
+        "rejected": true
+      },
+      {
+        "case": "epoch_overflow",
+        "error": "ValueError",
+        "rejected": true
+      },
+      {
+        "case": "free_nonhole",
+        "error": "ValueError",
+        "rejected": true
+      }
+    ],
+    "deep_freeze_isolated": true,
+    "duplicate_key_rejected": true,
+    "extra_type_negatives": [
+      {
+        "case": "tick_bool",
+        "error": "ValueError",
+        "rejected": true
+      },
+      {
+        "case": "credit_float",
+        "error": "ValueError",
+        "rejected": true
+      },
+      {
+        "case": "token_float",
+        "error": "ValueError",
+        "rejected": true
+      },
+      {
+        "case": "profile_list",
+        "error": "ValueError",
+        "rejected": true
+      },
+      {
+        "case": "row_bool",
+        "error": "ValueError",
+        "rejected": true
+      }
+    ],
+    "frozen_historyworld_restore_legal": true,
+    "nonfinite_rejected": {
+      "-Infinity": true,
+      "Infinity": true,
+      "NaN": true
+    },
+    "valid_base_restored": true
+  },
+  "evidence_gate": {
+    "archive": {
+      "bytes": 132119,
+      "gzip_sha_ok": true,
+      "logical_sha_ok": true,
+      "ok": true,
+      "path": "/root/chatgpt_asm/artifacts/U1_R_G1/world.jsonl.gz",
+      "present": true,
+      "rows": 320,
+      "unique_keys": 320
+    },
+    "engineering_negative_controls": {
+      "all_ok": true,
+      "empty_archive_structured_fail": {
+        "error": "archive_empty",
+        "ok": true
+      },
+      "empty_evidence_root_rejected": {
+        "ok": true
+      },
+      "missing_archive_structured_fail": {
+        "error": "archive_missing",
+        "ok": true,
+        "raised": false
+      },
+      "unrelated_archive_structured_fail": {
+        "error": "archive_gzip_sha_mismatch",
+        "ok": true
+      },
+      "unrelated_replacement_evidence_rejected": {
+        "ok": true
+      }
+    },
+    "m1_m8_binding": {
+      "binding": "each M1-M8 stage requires nonempty real audit and result file with exact SHA256",
+      "ok": true,
+      "stages": [
+        {
+          "audit": "science/Q-GAP13-5_UH2_CONTINUOUS/D_M1_FFFM_INDEPENDENT_AUDIT.md",
+          "audit_ok": true,
+          "ok": true,
+          "result": "science/Q-GAP13-5_UH2_CONTINUOUS/d_m1_independent_result.json",
+          "result_ok": true,
+          "stage": "M1"
+        },
+        {
+          "audit": "science/Q-GAP13-5_UH2_CONTINUOUS/D_M2_IFM_STRUCTURAL_INDEPENDENT_AUDIT.md",
+          "audit_ok": true,
+          "ok": true,
+          "result": "science/Q-GAP13-5_UH2_CONTINUOUS/d_m2_independent_result.json.gz",
+          "result_ok": true,
+          "stage": "M2"
+        },
+        {
+          "audit": "science/Q-GAP13-5_UH2_CONTINUOUS/D_M3_UNIFIED_ACTIVE_INDEPENDENT_AUDIT.md",
+          "audit_ok": true,
+          "ok": true,
+          "result": "science/Q-GAP13-5_UH2_CONTINUOUS/d_m3_independent_result.json.gz",
+          "result_ok": true,
+          "stage": "M3"
+        },
+        {
+          "audit": "science/Q-GAP13-5_UH2_CONTINUOUS/D_M4_JOINT_PRODUCTION_INDEPENDENT_AUDIT.md",
+          "audit_ok": true,
+          "ok": true,
+          "result": "science/Q-GAP13-5_UH2_CONTINUOUS/d_m4_independent_result.json.gz",
+          "result_ok": true,
+          "stage": "M4"
+        },
+        {
+          "audit": "science/Q-GAP13-5_UH2_CONTINUOUS/D_M5_ACCEPTED_WRITE_VERSIONED_INDEPENDENT_AUDIT.md",
+          "audit_ok": true,
+          "ok": true,
+          "result": "science/Q-GAP13-5_UH2_CONTINUOUS/d_m5_independent_result.json.gz",
+          "result_ok": true,
+          "stage": "M5"
+        },
+        {
+          "audit": "science/Q-GAP13-5_UH2_CONTINUOUS/D_M6_ENDOGENOUS_ENTRY_UNIFIED_INDEPENDENT_AUDIT.md",
+          "audit_ok": true,
+          "ok": true,
+          "result": "science/Q-GAP13-5_UH2_CONTINUOUS/d_m6_independent_result.json.gz",
+          "result_ok": true,
+          "stage": "M6"
+        },
+        {
+          "audit": "science/Q-GAP13-5_UH2_CONTINUOUS/D_M7_COMMON_STATE_BLANK_ORIGIN_INDEPENDENT_AUDIT.md",
+          "audit_ok": true,
+          "ok": true,
+          "result": "science/Q-GAP13-5_UH2_CONTINUOUS/d_m7_independent_result.json.gz",
+          "result_ok": true,
+          "stage": "M7"
+        },
+        {
+          "audit": "science/Q-GAP13-5_UH2_CONTINUOUS/D_M8_MATERIAL_LIFECYCLE_INDEPENDENT_AUDIT.md",
+          "audit_ok": true,
+          "ok": true,
+          "result": "science/Q-GAP13-5_UH2_CONTINUOUS/d_m8_independent_result.json.gz",
+          "result_ok": true,
+          "stage": "M8"
+        }
+      ]
+    },
+    "ok": true,
+    "pins": {
+      "file_count": 29,
+      "files": {
+        "artifacts/M8_MINIMAL_UNIT_WHOLE_COMPOSITION/m8_candidate.py": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/D_F1_UNIFIED_PHYSICS_FOUNDATION_INDEPENDENT_AUDIT.md": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/D_F2_INHERITANCE_EQUIVALENCE_FOUNDATION_INDEPENDENT_AUDIT.md": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/D_G1_CROSS_STRUCTURE_CLOSED_SIMULATION_INDEPENDENT_AUDIT.md": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/D_H1_MINIMAL_UNIT_STRUCTURAL_REFUTATION_INDEPENDENT_AUDIT.md": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/D_J1_SHA256SUMS": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/D_J1_SPECIFIC_RELATION_REACHABILITY_INDEPENDENT_AUDIT.md": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/D_M1_FFFM_INDEPENDENT_AUDIT.md": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/D_M2_IFM_STRUCTURAL_INDEPENDENT_AUDIT.md": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/D_M3_UNIFIED_ACTIVE_INDEPENDENT_AUDIT.md": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/D_M4_JOINT_PRODUCTION_INDEPENDENT_AUDIT.md": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/D_M5_ACCEPTED_WRITE_VERSIONED_INDEPENDENT_AUDIT.md": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/D_M6_ENDOGENOUS_ENTRY_UNIFIED_INDEPENDENT_AUDIT.md": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/D_M7_COMMON_STATE_BLANK_ORIGIN_INDEPENDENT_AUDIT.md": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/D_M8_MATERIAL_LIFECYCLE_INDEPENDENT_AUDIT.md": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/d_f1_independent_result.json.gz": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/d_f2_independent_result.json.gz": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/d_g1_independent_result.json": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/d_h1_independent_result.json": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/d_j1_independent_result.json": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/d_m1_independent_result.json": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/d_m2_independent_result.json.gz": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/d_m3_independent_result.json.gz": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/d_m4_independent_result.json.gz": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/d_m5_independent_result.json.gz": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/d_m6_independent_result.json.gz": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/d_m7_independent_result.json.gz": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/d_m8_independent_result.json.gz": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        },
+        "science/Q-GAP13-5_UH2_CONTINUOUS/verify_j1_independent.py": {
+          "exists_nonempty": true,
+          "ok": true,
+          "sha_ok": true
+        }
+      },
+      "ok": true
+    }
+  },
+  "fixed_archive_replay_steps": 0,
+  "inheritance_and_boundary": {
+    "f1_f2_g1_h1_j1_constraints_used": [
+      "D exact 4,347 schema keys are schema keys, not function identity",
+      "multi-source L1-L4 / actual contribution, not only product sensitivity",
+      "complete frozen state/resource/cost/D04 boundary not expanded",
+      "no weight tuning, carrier length change, extra 92-grid cells, labels, cache or free side information",
+      "no general-impossibility extrapolation beyond specified bounded relation"
+    ],
+    "no_machine_modification": true,
+    "old_valid_functions_contributions": "unchanged by this read-only analysis; no new machine candidate is installed; future extension must preserve old valid functions/contributions in the extended inheritance domain (F1/F2/G1/H1) while allowing new trajectories/observations",
+    "stopping_route": "If actual formation/consumer reachability at cancellation R or a concrete installed contribution-preserving consumer relation is required, return to A for separate authorization; this result is a bounded conditional refutation plus formal necessity, not M9/H2/READY/Stage9/10."
+  },
+  "m8_chain_evidence": {
+    "cancellation_R_in_chain_runtime_operands": false,
+    "chain_steps": 9,
+    "dual_source_count": 1,
+    "dual_source_formation_events": [
+      {
+        "kind": "M8_FORM",
+        "mode": "current_effective_products",
+        "new_p": [
+          1,
+          0,
+          2,
+          2
+        ],
+        "path": "/nine_step_chain/2/events/2",
+        "source_count": 2
+      }
+    ],
+    "formation_event_count": 8,
+    "runtime_operand_counts": {
+      "[2, 1, 0]": 12,
+      "[2, 1, 1]": 9,
+      "[2, 2, 0]": 2,
+      "[2, 2, 2]": 12
+    },
+    "runtime_operands": [
+      [
+        2,
+        1,
+        0
+      ],
+      [
+        2,
+        1,
+        1
+      ],
+      [
+        2,
+        2,
+        0
+      ],
+      [
+        2,
+        2,
+        2
+      ]
+    ]
+  },
+  "native_step_calls": 0,
+  "natural_run": false,
+  "new_machine_candidate": false,
+  "reachability_determination": {
+    "actual_M8_two_source_formation_and_consumer_at_cancellation_R": "UNOBSERVED_EVIDENCE_GAP_NOT_PROVEN_UNREACHABLE",
+    "archive_scope_warning": "R evaluated by M8 runtime_operand formula on archived legacy transitions using archived history and after-material; not an M8 trigger/formation event log.",
+    "evidence_gap_required_to_resolve": "A separate authorized fixed preimage/formation/consumer evidence package binding a legal state with two recognized ready sources, R=(2,0,0) or (1,0,0), accepted formation event and a real downstream consumer transition, with hashes; or a proof from already archived fixed data. No such evidence is created here.",
+    "existing_M8_recorded_two_source_formation": {
+      "cancellation_R_present": false,
+      "event_count": 1,
+      "events": [
+        {
+          "kind": "M8_FORM",
+          "mode": "current_effective_products",
+          "new_p": [
+            1,
+            0,
+            2,
+            2
+          ],
+          "path": "/nine_step_chain/2/events/2",
+          "source_count": 2
+        }
+      ],
+      "runtime_operands_in_nine_step_chain": [
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          2,
+          1,
+          1
+        ],
+        [
+          2,
+          2,
+          0
+        ],
+        [
+          2,
+          2,
+          2
+        ]
+      ]
+    },
+    "interpretation": "Both cancellation R occur as M8 runtime_operand values on archived legacy transitions (28 for R=(1,0,0), 1 for R=(2,0,0)), but this is only runtime-condition occurrence, not an M8 two-source formation or consumer event. Existing M8 recorded two-source formation archive has one event at R=(2,2,0); the nine-step chain runtime operands contain no cancellation R. Existing evidence therefore neither proves legal two-source formation/consumption reachability at cancellation R nor proves unreachability. No new step/natural run was performed.",
+    "runtime_R_condition_observed_in_archived_legacy_transitions": {
+      "R=(1,0,0)": 28,
+      "R=(2,0,0)": 1,
+      "observed_boolean": true
+    }
+  },
+  "ready_to_run": false,
+  "role": "B/C/Codex",
+  "status": "K1_CONDITIONAL_REFUTATION_AND_REACHABILITY_GAP_DELIVERED",
+  "task": "K1_CONTRIBUTION_PRESERVING_RECOMBINATION_REALIZABILITY_AND_CONSUMER_CAUSALITY"
+}

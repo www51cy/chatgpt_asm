@@ -1,0 +1,52 @@
+{
+  "actual_bad_gzip_rejected": true,
+  "actual_mtime_flip_rejected": true,
+  "archive": {
+    "codec": 1920,
+    "obs": 320,
+    "post": 320,
+    "pre": 320,
+    "priority_checkpoint": 1920
+  },
+  "archive_logical_sha256": "519b0ad2ba027f3aaaaa5a7f233427808ce6cf781aeae931a89763293747fa80",
+  "archive_sha256": "4b938e583df5334783964badc241ccb0b234dada79842f7012c4936964fab04c",
+  "codec_negative_controls": {
+    "boolean_priority": {
+      "accepted": true,
+      "canonical_roundtrip_same": false,
+      "old_state_equal": true
+    },
+    "duplicate_key": {
+      "accepted": true
+    },
+    "fractional_material": {
+      "accepted": true,
+      "canonical_roundtrip_same": false,
+      "old_state_equal": true
+    },
+    "fractional_tick": {
+      "accepted": true,
+      "canonical_roundtrip_same": false,
+      "old_state_equal": true
+    },
+    "mutable_direct_tape": {
+      "accepted": true,
+      "decoded_identity_changed": true,
+      "equals_canonical": false,
+      "initial_decode_equal": true
+    },
+    "string_token": {
+      "accepted": true,
+      "canonical_roundtrip_same": false,
+      "old_state_equal": true
+    }
+  },
+  "duplicate_archive": {
+    "checker_status": "G1_FORMAL_CHECKS_PASS",
+    "claimed_transitions": 1920,
+    "total_rows": 320,
+    "unique_rows": 8
+  },
+  "new_natural_run": false,
+  "scope": "fixed archived input windows and zero-transition codec tests"
+}

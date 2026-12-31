@@ -1,0 +1,260 @@
+{
+  "archive_evidence": {
+    "all_pins_ok": true,
+    "archive": {
+      "gzip_sha_ok": true,
+      "logical_sha_ok": true,
+      "ok": true,
+      "rows": 320,
+      "unique_keys": 320
+    },
+    "m1_m8_dirs": [
+      {
+        "dir": "M1_MACHINE_SYNTHESIS",
+        "files": 6,
+        "ok": true
+      },
+      {
+        "dir": "M2_STRUCTURAL_CONSTRUCTION",
+        "files": 7,
+        "ok": true
+      },
+      {
+        "dir": "M3_UNIFIED_ACTIVE_INHERITANCE",
+        "files": 6,
+        "ok": true
+      },
+      {
+        "dir": "M4_JOINT_PRODUCTION_COMPOSITION",
+        "files": 6,
+        "ok": true
+      },
+      {
+        "dir": "M5_ACCEPTED_WRITE_VERSIONED_ORGANIZATION",
+        "files": 6,
+        "ok": true
+      },
+      {
+        "dir": "M6_ENDOGENOUS_ENTRY_UNIFIED_SEMANTICS",
+        "files": 7,
+        "ok": true
+      },
+      {
+        "dir": "M7_COMMON_STATE_IDENTITY_RESOURCE_LAW",
+        "files": 7,
+        "ok": true
+      },
+      {
+        "dir": "M8_MINIMAL_UNIT_WHOLE_COMPOSITION",
+        "files": 7,
+        "ok": true
+      }
+    ],
+    "m1_m8_dirs_nonempty": true,
+    "pins": {
+      "science/Q-GAP13-5_UH2_CONTINUOUS/D_F1_UNIFIED_PHYSICS_FOUNDATION_INDEPENDENT_AUDIT.md": {
+        "exists_nonempty": true,
+        "sha_ok": true
+      },
+      "science/Q-GAP13-5_UH2_CONTINUOUS/D_F2_INHERITANCE_EQUIVALENCE_FOUNDATION_INDEPENDENT_AUDIT.md": {
+        "exists_nonempty": true,
+        "sha_ok": true
+      },
+      "science/Q-GAP13-5_UH2_CONTINUOUS/D_G1_CROSS_STRUCTURE_CLOSED_SIMULATION_INDEPENDENT_AUDIT.md": {
+        "exists_nonempty": true,
+        "sha_ok": true
+      },
+      "science/Q-GAP13-5_UH2_CONTINUOUS/D_H1_MINIMAL_UNIT_STRUCTURAL_REFUTATION_INDEPENDENT_AUDIT.md": {
+        "exists_nonempty": true,
+        "sha_ok": true
+      },
+      "science/Q-GAP13-5_UH2_CONTINUOUS/D_H1_SHA256SUMS": {
+        "exists_nonempty": true,
+        "sha_ok": true
+      },
+      "science/Q-GAP13-5_UH2_CONTINUOUS/D_M8_MATERIAL_LIFECYCLE_INDEPENDENT_AUDIT.md": {
+        "exists_nonempty": true,
+        "sha_ok": true
+      },
+      "science/Q-GAP13-5_UH2_CONTINUOUS/d_f1_independent_result.json.gz": {
+        "exists_nonempty": true,
+        "sha_ok": true
+      },
+      "science/Q-GAP13-5_UH2_CONTINUOUS/d_f2_independent_result.json.gz": {
+        "exists_nonempty": true,
+        "sha_ok": true
+      },
+      "science/Q-GAP13-5_UH2_CONTINUOUS/d_g1_independent_result.json": {
+        "exists_nonempty": true,
+        "sha_ok": true
+      },
+      "science/Q-GAP13-5_UH2_CONTINUOUS/d_h1_independent_result.json": {
+        "exists_nonempty": true,
+        "sha_ok": true
+      },
+      "science/Q-GAP13-5_UH2_CONTINUOUS/d_m8_independent_result.json.gz": {
+        "exists_nonempty": true,
+        "sha_ok": true
+      }
+    }
+  },
+  "deliverable_kind": "strict specific-relation reachability refutation (J1-R1) + engineering constraint checks",
+  "empty_evidence_root_control": {
+    "checked": 11,
+    "ok": false
+  },
+  "exact_schema_evidence": {
+    "archive_accepted": 355,
+    "archive_distinct_schema_keys": 217,
+    "archive_offered": 964,
+    "d_h1_actual_schema_keys": 4347,
+    "equals_4347": true,
+    "keys_multiple_payloads": 48,
+    "same_key_diff_write_example": {
+      "first": {
+        "index": 0,
+        "tick": 40881,
+        "writes": [
+          [
+            [
+              1,
+              4
+            ],
+            1
+          ]
+        ]
+      },
+      "key": [
+        1,
+        52,
+        "READ",
+        [
+          0,
+          1,
+          1,
+          0
+        ]
+      ],
+      "second": {
+        "index": 1,
+        "tick": 40882,
+        "writes": [
+          [
+            [
+              1,
+              4
+            ],
+            0
+          ]
+        ]
+      }
+    },
+    "schema_key_not_function_identity": true
+  },
+  "natural_run": false,
+  "new_machine_candidate": false,
+  "ready_to_run": false,
+  "selected_relation": {
+    "cardinality": {
+      "injective_possible_by_cardinality": false,
+      "min_max_preimage_size": 27,
+      "required_carrier_states": 729,
+      "required_trits_log3": 6,
+      "rule_word_states": 27,
+      "source_single_states": 27,
+      "two_source_pairs": 729
+    },
+    "m8_third_sixth_source_contribution_degenerate": true,
+    "m8_weights_n7": [
+      1,
+      2,
+      0,
+      1,
+      2,
+      0,
+      1
+    ],
+    "m8_zero_indices_0based": [
+      2,
+      5
+    ],
+    "relation_id": "J1-R1",
+    "statement": "Single 3-trit formed rule word P=(p1,p2,p3) must deterministically encode/injectively identify complete output pair (x,y) of two independent ternary 3-trit source mechanisms (full joint source identity/L3).",
+    "strict_conclusion": "No deterministic map 729 source pairs -> 27 rule words is injective; full joint source identity/recoverability unreachable with a single 3-trit rule-word carrier. Lossy/causal-contribution-only L4 is not excluded by this cardinality obstruction. Remedy requires enlarging the rule-identity carrier to >=729 states (6 trits or multiple words/units) and relation/consumer semantics; changing 92-grid cell count alone is not implied.",
+    "x_plus_y_collision_classes": 27,
+    "x_plus_y_preimage_sizes": [
+      27
+    ]
+  },
+  "status": "J1_SPECIFIC_RELATION_REFUTATION_PASS",
+  "strict_state_controls": {
+    "all_nonfinite_rejected": true,
+    "all_state_negatives_rejected": true,
+    "deep_freeze_isolated": true,
+    "duplicate_key_rejected": true,
+    "nonfinite_rejected": {
+      "-Infinity": false,
+      "Infinity": false,
+      "NaN": false
+    },
+    "state_negative_controls": [
+      {
+        "accepted": false,
+        "case": "negative_token",
+        "error": "ValueError"
+      },
+      {
+        "accepted": false,
+        "case": "surrogate_token",
+        "error": "ValueError"
+      },
+      {
+        "accepted": false,
+        "case": "out_of_range_token",
+        "error": "ValueError"
+      },
+      {
+        "accepted": false,
+        "case": "cursor_gt_eof",
+        "error": "ValueError"
+      },
+      {
+        "accepted": false,
+        "case": "credit_gt_GRANT",
+        "error": "ValueError"
+      },
+      {
+        "accepted": false,
+        "case": "tick_overflow",
+        "error": "ValueError"
+      },
+      {
+        "accepted": false,
+        "case": "illegal_S",
+        "error": "ValueError"
+      },
+      {
+        "accepted": false,
+        "case": "negative_BORN",
+        "error": "ValueError"
+      },
+      {
+        "accepted": false,
+        "case": "live_HOLE",
+        "error": "ValueError"
+      },
+      {
+        "accepted": false,
+        "case": "epoch_overflow",
+        "error": "ValueError"
+      },
+      {
+        "accepted": false,
+        "case": "free_nonhole",
+        "error": "ValueError"
+      }
+    ],
+    "valid_base_restored": true
+  },
+  "task": "J1_SPECIFIC_COMPOSITION_RELATION_CONSTRUCTIVE_REACHABILITY_AND_EXTENDED_CAPABILITY_INHERITANCE"
+}

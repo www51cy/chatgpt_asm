@@ -1,0 +1,1707 @@
+{
+  "active_archive_replay": {
+    "archive_gz_sha256": "4b938e583df5334783964badc241ccb0b234dada79842f7012c4936964fab04c",
+    "archive_jsonl_sha256": "519b0ad2ba027f3aaaaa5a7f233427808ce6cf781aeae931a89763293747fa80",
+    "authenticated_input": true,
+    "inner_digest_exact": 320,
+    "legacy_credit_equal": 320,
+    "legacy_history_equal": 320,
+    "legacy_observation_canonical_equal": 320,
+    "legal_inner_successors": 320,
+    "min_legacy_successor_credit": 14610,
+    "preimages_total": 320,
+    "record_false_complete_equal_no_obs": 320,
+    "states_with_old_provenance_updates": 306,
+    "trigger_hits": 0
+  },
+  "candidate_id": "M5-AWV-v1",
+  "candidate_source_sha256": "b201879ec211032a32fd37ebe9555c211e12b103ff0e19cefcd2b28524809843",
+  "checkpoint_provenance": {
+    "provenance_length": 92,
+    "roundtrip_checkpoint_equal": true,
+    "roundtrip_complete_digest_equal": true,
+    "roundtrip_inner_equal": true,
+    "roundtrip_provenance_equal": true,
+    "tamper_rejection": {
+      "candidate_source": "ValueError",
+      "core_pins": "ValueError",
+      "outer_hash": "ValueError",
+      "provenance": "ValueError",
+      "structure": "ValueError"
+    }
+  },
+  "complete_state": "M5World=(HistoryWorld, 92-cell provenance tuple); provenance included in complete digest and checkpoint.",
+  "cost_accounting": {
+    "helper_all_ok": true,
+    "items_sums_match": true,
+    "min_archive_credit": 14610,
+    "step1_cost": 50,
+    "step1_credit_delta": 50,
+    "step1_delta_matches_cost": true,
+    "step1_items": {
+      "arbitration_per_group": 3,
+      "commit": 2,
+      "conflict_per_rejected_group": 0,
+      "feedback": 2,
+      "formation": 4,
+      "old_version_update_per_cell": 0,
+      "producer": 4,
+      "scan_per_base": 21,
+      "version_update_per_cell": 14
+    },
+    "step2_cost": 64,
+    "step2_credit_delta": 64,
+    "step2_delta_matches_cost": true,
+    "step3_cost": 78,
+    "step3_credit_delta": 78,
+    "step3_delta_matches_cost": true,
+    "synthetic_stress_false": "M5 credit insufficient",
+    "synthetic_stress_true": "M5 credit insufficient",
+    "synthetic_symmetric_insufficient": true
+  },
+  "d_firstfill_9_controls": {
+    "candidate_formed_9": 9,
+    "candidate_produced_9": 9,
+    "cases": [
+      {
+        "candidate_formed": true,
+        "candidate_produced": true,
+        "final_value": 0,
+        "old_accepted_count": 1,
+        "old_firstfill": [
+          [
+            1,
+            80,
+            0
+          ]
+        ],
+        "old_firstfill_all_preserved": true,
+        "old_footprint_all_preserved": true,
+        "old_value": 0,
+        "old_value_preserved_end_to_end": true,
+        "protected": [
+          80
+        ],
+        "target": 80,
+        "value": 0
+      },
+      {
+        "candidate_formed": true,
+        "candidate_produced": true,
+        "final_value": 1,
+        "old_accepted_count": 1,
+        "old_firstfill": [
+          [
+            1,
+            80,
+            1
+          ]
+        ],
+        "old_firstfill_all_preserved": true,
+        "old_footprint_all_preserved": true,
+        "old_value": 1,
+        "old_value_preserved_end_to_end": true,
+        "protected": [
+          80
+        ],
+        "target": 80,
+        "value": 1
+      },
+      {
+        "candidate_formed": true,
+        "candidate_produced": true,
+        "final_value": 2,
+        "old_accepted_count": 1,
+        "old_firstfill": [
+          [
+            1,
+            80,
+            2
+          ]
+        ],
+        "old_firstfill_all_preserved": true,
+        "old_footprint_all_preserved": true,
+        "old_value": 2,
+        "old_value_preserved_end_to_end": true,
+        "protected": [
+          80
+        ],
+        "target": 80,
+        "value": 2
+      },
+      {
+        "candidate_formed": true,
+        "candidate_produced": true,
+        "final_value": 0,
+        "old_accepted_count": 1,
+        "old_firstfill": [
+          [
+            1,
+            81,
+            0
+          ]
+        ],
+        "old_firstfill_all_preserved": true,
+        "old_footprint_all_preserved": true,
+        "old_value": 0,
+        "old_value_preserved_end_to_end": true,
+        "protected": [
+          81
+        ],
+        "target": 81,
+        "value": 0
+      },
+      {
+        "candidate_formed": true,
+        "candidate_produced": true,
+        "final_value": 1,
+        "old_accepted_count": 1,
+        "old_firstfill": [
+          [
+            1,
+            81,
+            1
+          ]
+        ],
+        "old_firstfill_all_preserved": true,
+        "old_footprint_all_preserved": true,
+        "old_value": 1,
+        "old_value_preserved_end_to_end": true,
+        "protected": [
+          81
+        ],
+        "target": 81,
+        "value": 1
+      },
+      {
+        "candidate_formed": true,
+        "candidate_produced": true,
+        "final_value": 2,
+        "old_accepted_count": 1,
+        "old_firstfill": [
+          [
+            1,
+            81,
+            2
+          ]
+        ],
+        "old_firstfill_all_preserved": true,
+        "old_footprint_all_preserved": true,
+        "old_value": 2,
+        "old_value_preserved_end_to_end": true,
+        "protected": [
+          81
+        ],
+        "target": 81,
+        "value": 2
+      },
+      {
+        "candidate_formed": true,
+        "candidate_produced": true,
+        "final_value": 0,
+        "old_accepted_count": 1,
+        "old_firstfill": [
+          [
+            1,
+            82,
+            0
+          ]
+        ],
+        "old_firstfill_all_preserved": true,
+        "old_footprint_all_preserved": true,
+        "old_value": 0,
+        "old_value_preserved_end_to_end": true,
+        "protected": [
+          82
+        ],
+        "target": 82,
+        "value": 0
+      },
+      {
+        "candidate_formed": true,
+        "candidate_produced": true,
+        "final_value": 1,
+        "old_accepted_count": 1,
+        "old_firstfill": [
+          [
+            1,
+            82,
+            1
+          ]
+        ],
+        "old_firstfill_all_preserved": true,
+        "old_footprint_all_preserved": true,
+        "old_value": 1,
+        "old_value_preserved_end_to_end": true,
+        "protected": [
+          82
+        ],
+        "target": 82,
+        "value": 1
+      },
+      {
+        "candidate_formed": true,
+        "candidate_produced": true,
+        "final_value": 2,
+        "old_accepted_count": 1,
+        "old_firstfill": [
+          [
+            1,
+            82,
+            2
+          ]
+        ],
+        "old_firstfill_all_preserved": true,
+        "old_footprint_all_preserved": true,
+        "old_value": 2,
+        "old_value_preserved_end_to_end": true,
+        "protected": [
+          82
+        ],
+        "target": 82,
+        "value": 2
+      }
+    ],
+    "count": 9,
+    "old_accepted_9": 9,
+    "old_firstfill_preserved_9": 9,
+    "old_footprint_preserved_9": 9,
+    "old_value_preserved_9": 9
+  },
+  "d_same_value_9_controls": {
+    "arbitrated_rejected_9": 9,
+    "candidate_never_writes_target_9": 9,
+    "cases": [
+      {
+        "arbitration_accepted": [],
+        "arbitration_rejected": [
+          {
+            "accepted": false,
+            "conflicting_cells": [
+              60
+            ],
+            "fields": [
+              [
+                60,
+                0,
+                "M5_PRODUCE"
+              ],
+              [
+                61,
+                2,
+                "M5_PRODUCE"
+              ],
+              [
+                62,
+                2,
+                "M5_PRODUCE"
+              ],
+              [
+                52,
+                0,
+                "M5_PRODUCE"
+              ]
+            ],
+            "meta": {
+              "base": 52,
+              "output_map": [
+                0,
+                2,
+                2
+              ],
+              "product_cells": [
+                60,
+                61,
+                62
+              ],
+              "rule_coeffs": [
+                0,
+                0,
+                0
+              ]
+            },
+            "reason": "protected_old_accepted_footprint",
+            "source": "unit@52|p=1000|f=1012",
+            "stage": "produce"
+          }
+        ],
+        "candidate_writes_to_target": [],
+        "final_equals_old": true,
+        "final_value": 0,
+        "initial_material": 0,
+        "old_accepted_count": 1,
+        "old_footprint_all_preserved": true,
+        "old_value": 0,
+        "produced": false,
+        "prov_after": [
+          1,
+          1,
+          "OLD_ACCEPTED_WRITE",
+          "old:0:48:(0, 2, 0, 0):WRITE",
+          0
+        ],
+        "prov_before": [
+          0,
+          0,
+          "INIT",
+          "cell60",
+          0
+        ],
+        "prov_new_version_event": true,
+        "same_value_final_preserved": true,
+        "target": 60,
+        "value": 0
+      },
+      {
+        "arbitration_accepted": [],
+        "arbitration_rejected": [
+          {
+            "accepted": false,
+            "conflicting_cells": [
+              60
+            ],
+            "fields": [
+              [
+                60,
+                0,
+                "M5_PRODUCE"
+              ],
+              [
+                61,
+                1,
+                "M5_PRODUCE"
+              ],
+              [
+                62,
+                2,
+                "M5_PRODUCE"
+              ],
+              [
+                52,
+                0,
+                "M5_PRODUCE"
+              ]
+            ],
+            "meta": {
+              "base": 52,
+              "output_map": [
+                0,
+                1,
+                2
+              ],
+              "product_cells": [
+                60,
+                61,
+                62
+              ],
+              "rule_coeffs": [
+                0,
+                0,
+                0
+              ]
+            },
+            "reason": "protected_old_accepted_footprint",
+            "source": "unit@52|p=1000|f=1012",
+            "stage": "produce"
+          }
+        ],
+        "candidate_writes_to_target": [],
+        "final_equals_old": true,
+        "final_value": 1,
+        "initial_material": 1,
+        "old_accepted_count": 1,
+        "old_footprint_all_preserved": true,
+        "old_value": 1,
+        "produced": false,
+        "prov_after": [
+          1,
+          1,
+          "OLD_ACCEPTED_WRITE",
+          "old:0:48:(0, 2, 0, 0):WRITE",
+          1
+        ],
+        "prov_before": [
+          0,
+          0,
+          "INIT",
+          "cell60",
+          1
+        ],
+        "prov_new_version_event": true,
+        "same_value_final_preserved": true,
+        "target": 60,
+        "value": 1
+      },
+      {
+        "arbitration_accepted": [],
+        "arbitration_rejected": [
+          {
+            "accepted": false,
+            "conflicting_cells": [
+              60
+            ],
+            "fields": [
+              [
+                60,
+                0,
+                "M5_PRODUCE"
+              ],
+              [
+                61,
+                0,
+                "M5_PRODUCE"
+              ],
+              [
+                62,
+                2,
+                "M5_PRODUCE"
+              ],
+              [
+                52,
+                0,
+                "M5_PRODUCE"
+              ]
+            ],
+            "meta": {
+              "base": 52,
+              "output_map": [
+                0,
+                0,
+                2
+              ],
+              "product_cells": [
+                60,
+                61,
+                62
+              ],
+              "rule_coeffs": [
+                0,
+                0,
+                0
+              ]
+            },
+            "reason": "protected_old_accepted_footprint",
+            "source": "unit@52|p=1000|f=1012",
+            "stage": "produce"
+          }
+        ],
+        "candidate_writes_to_target": [],
+        "final_equals_old": true,
+        "final_value": 2,
+        "initial_material": 2,
+        "old_accepted_count": 1,
+        "old_footprint_all_preserved": true,
+        "old_value": 2,
+        "produced": false,
+        "prov_after": [
+          1,
+          1,
+          "OLD_ACCEPTED_WRITE",
+          "old:0:48:(0, 2, 0, 0):WRITE",
+          2
+        ],
+        "prov_before": [
+          0,
+          0,
+          "INIT",
+          "cell60",
+          2
+        ],
+        "prov_new_version_event": true,
+        "same_value_final_preserved": true,
+        "target": 60,
+        "value": 2
+      },
+      {
+        "arbitration_accepted": [],
+        "arbitration_rejected": [
+          {
+            "accepted": false,
+            "conflicting_cells": [
+              61
+            ],
+            "fields": [
+              [
+                60,
+                0,
+                "M5_PRODUCE"
+              ],
+              [
+                61,
+                2,
+                "M5_PRODUCE"
+              ],
+              [
+                62,
+                2,
+                "M5_PRODUCE"
+              ],
+              [
+                52,
+                0,
+                "M5_PRODUCE"
+              ]
+            ],
+            "meta": {
+              "base": 52,
+              "output_map": [
+                0,
+                2,
+                2
+              ],
+              "product_cells": [
+                60,
+                61,
+                62
+              ],
+              "rule_coeffs": [
+                0,
+                0,
+                0
+              ]
+            },
+            "reason": "protected_old_accepted_footprint",
+            "source": "unit@52|p=1000|f=1012",
+            "stage": "produce"
+          }
+        ],
+        "candidate_writes_to_target": [],
+        "final_equals_old": true,
+        "final_value": 0,
+        "initial_material": 0,
+        "old_accepted_count": 1,
+        "old_footprint_all_preserved": true,
+        "old_value": 0,
+        "produced": false,
+        "prov_after": [
+          1,
+          1,
+          "OLD_ACCEPTED_WRITE",
+          "old:0:48:(0, 2, 0, 0):WRITE",
+          0
+        ],
+        "prov_before": [
+          0,
+          0,
+          "INIT",
+          "cell61",
+          0
+        ],
+        "prov_new_version_event": true,
+        "same_value_final_preserved": true,
+        "target": 61,
+        "value": 0
+      },
+      {
+        "arbitration_accepted": [],
+        "arbitration_rejected": [
+          {
+            "accepted": false,
+            "conflicting_cells": [
+              61
+            ],
+            "fields": [
+              [
+                60,
+                0,
+                "M5_PRODUCE"
+              ],
+              [
+                61,
+                1,
+                "M5_PRODUCE"
+              ],
+              [
+                62,
+                2,
+                "M5_PRODUCE"
+              ],
+              [
+                52,
+                0,
+                "M5_PRODUCE"
+              ]
+            ],
+            "meta": {
+              "base": 52,
+              "output_map": [
+                0,
+                1,
+                2
+              ],
+              "product_cells": [
+                60,
+                61,
+                62
+              ],
+              "rule_coeffs": [
+                0,
+                0,
+                0
+              ]
+            },
+            "reason": "protected_old_accepted_footprint",
+            "source": "unit@52|p=1000|f=1012",
+            "stage": "produce"
+          }
+        ],
+        "candidate_writes_to_target": [],
+        "final_equals_old": true,
+        "final_value": 1,
+        "initial_material": 1,
+        "old_accepted_count": 1,
+        "old_footprint_all_preserved": true,
+        "old_value": 1,
+        "produced": false,
+        "prov_after": [
+          1,
+          1,
+          "OLD_ACCEPTED_WRITE",
+          "old:0:48:(0, 2, 0, 0):WRITE",
+          1
+        ],
+        "prov_before": [
+          0,
+          0,
+          "INIT",
+          "cell61",
+          1
+        ],
+        "prov_new_version_event": true,
+        "same_value_final_preserved": true,
+        "target": 61,
+        "value": 1
+      },
+      {
+        "arbitration_accepted": [],
+        "arbitration_rejected": [
+          {
+            "accepted": false,
+            "conflicting_cells": [
+              61
+            ],
+            "fields": [
+              [
+                60,
+                0,
+                "M5_PRODUCE"
+              ],
+              [
+                61,
+                0,
+                "M5_PRODUCE"
+              ],
+              [
+                62,
+                2,
+                "M5_PRODUCE"
+              ],
+              [
+                52,
+                0,
+                "M5_PRODUCE"
+              ]
+            ],
+            "meta": {
+              "base": 52,
+              "output_map": [
+                0,
+                0,
+                2
+              ],
+              "product_cells": [
+                60,
+                61,
+                62
+              ],
+              "rule_coeffs": [
+                0,
+                0,
+                0
+              ]
+            },
+            "reason": "protected_old_accepted_footprint",
+            "source": "unit@52|p=1000|f=1012",
+            "stage": "produce"
+          }
+        ],
+        "candidate_writes_to_target": [],
+        "final_equals_old": true,
+        "final_value": 2,
+        "initial_material": 2,
+        "old_accepted_count": 1,
+        "old_footprint_all_preserved": true,
+        "old_value": 2,
+        "produced": false,
+        "prov_after": [
+          1,
+          1,
+          "OLD_ACCEPTED_WRITE",
+          "old:0:48:(0, 2, 0, 0):WRITE",
+          2
+        ],
+        "prov_before": [
+          0,
+          0,
+          "INIT",
+          "cell61",
+          2
+        ],
+        "prov_new_version_event": true,
+        "same_value_final_preserved": true,
+        "target": 61,
+        "value": 2
+      },
+      {
+        "arbitration_accepted": [],
+        "arbitration_rejected": [
+          {
+            "accepted": false,
+            "conflicting_cells": [
+              62
+            ],
+            "fields": [
+              [
+                60,
+                0,
+                "M5_PRODUCE"
+              ],
+              [
+                61,
+                2,
+                "M5_PRODUCE"
+              ],
+              [
+                62,
+                2,
+                "M5_PRODUCE"
+              ],
+              [
+                52,
+                0,
+                "M5_PRODUCE"
+              ]
+            ],
+            "meta": {
+              "base": 52,
+              "output_map": [
+                0,
+                2,
+                2
+              ],
+              "product_cells": [
+                60,
+                61,
+                62
+              ],
+              "rule_coeffs": [
+                0,
+                0,
+                0
+              ]
+            },
+            "reason": "protected_old_accepted_footprint",
+            "source": "unit@52|p=1000|f=1012",
+            "stage": "produce"
+          }
+        ],
+        "candidate_writes_to_target": [],
+        "final_equals_old": true,
+        "final_value": 0,
+        "initial_material": 0,
+        "old_accepted_count": 1,
+        "old_footprint_all_preserved": true,
+        "old_value": 0,
+        "produced": false,
+        "prov_after": [
+          1,
+          1,
+          "OLD_ACCEPTED_WRITE",
+          "old:0:48:(0, 2, 0, 0):WRITE",
+          0
+        ],
+        "prov_before": [
+          0,
+          0,
+          "INIT",
+          "cell62",
+          0
+        ],
+        "prov_new_version_event": true,
+        "same_value_final_preserved": true,
+        "target": 62,
+        "value": 0
+      },
+      {
+        "arbitration_accepted": [],
+        "arbitration_rejected": [
+          {
+            "accepted": false,
+            "conflicting_cells": [
+              62
+            ],
+            "fields": [
+              [
+                60,
+                0,
+                "M5_PRODUCE"
+              ],
+              [
+                61,
+                1,
+                "M5_PRODUCE"
+              ],
+              [
+                62,
+                2,
+                "M5_PRODUCE"
+              ],
+              [
+                52,
+                0,
+                "M5_PRODUCE"
+              ]
+            ],
+            "meta": {
+              "base": 52,
+              "output_map": [
+                0,
+                1,
+                2
+              ],
+              "product_cells": [
+                60,
+                61,
+                62
+              ],
+              "rule_coeffs": [
+                0,
+                0,
+                0
+              ]
+            },
+            "reason": "protected_old_accepted_footprint",
+            "source": "unit@52|p=1000|f=1012",
+            "stage": "produce"
+          }
+        ],
+        "candidate_writes_to_target": [],
+        "final_equals_old": true,
+        "final_value": 1,
+        "initial_material": 1,
+        "old_accepted_count": 1,
+        "old_footprint_all_preserved": true,
+        "old_value": 1,
+        "produced": false,
+        "prov_after": [
+          1,
+          1,
+          "OLD_ACCEPTED_WRITE",
+          "old:0:48:(0, 2, 0, 0):WRITE",
+          1
+        ],
+        "prov_before": [
+          0,
+          0,
+          "INIT",
+          "cell62",
+          1
+        ],
+        "prov_new_version_event": true,
+        "same_value_final_preserved": true,
+        "target": 62,
+        "value": 1
+      },
+      {
+        "arbitration_accepted": [],
+        "arbitration_rejected": [
+          {
+            "accepted": false,
+            "conflicting_cells": [
+              62
+            ],
+            "fields": [
+              [
+                60,
+                0,
+                "M5_PRODUCE"
+              ],
+              [
+                61,
+                0,
+                "M5_PRODUCE"
+              ],
+              [
+                62,
+                2,
+                "M5_PRODUCE"
+              ],
+              [
+                52,
+                0,
+                "M5_PRODUCE"
+              ]
+            ],
+            "meta": {
+              "base": 52,
+              "output_map": [
+                0,
+                0,
+                2
+              ],
+              "product_cells": [
+                60,
+                61,
+                62
+              ],
+              "rule_coeffs": [
+                0,
+                0,
+                0
+              ]
+            },
+            "reason": "protected_old_accepted_footprint",
+            "source": "unit@52|p=1000|f=1012",
+            "stage": "produce"
+          }
+        ],
+        "candidate_writes_to_target": [],
+        "final_equals_old": true,
+        "final_value": 2,
+        "initial_material": 2,
+        "old_accepted_count": 1,
+        "old_footprint_all_preserved": true,
+        "old_value": 2,
+        "produced": false,
+        "prov_after": [
+          1,
+          1,
+          "OLD_ACCEPTED_WRITE",
+          "old:0:48:(0, 2, 0, 0):WRITE",
+          2
+        ],
+        "prov_before": [
+          0,
+          0,
+          "INIT",
+          "cell62",
+          2
+        ],
+        "prov_new_version_event": true,
+        "same_value_final_preserved": true,
+        "target": 62,
+        "value": 2
+      }
+    ],
+    "count": 9,
+    "new_version_event_9": 9,
+    "old_accepted_9": 9,
+    "old_footprint_preserved_9": 9,
+    "same_value_preserved_9": 9
+  },
+  "feedback_version_invalid_restore": {
+    "A_not_attributed": true,
+    "A_product_prov_before": [
+      [
+        1,
+        1,
+        "M5_PRODUCE",
+        "unit@0|p=1000|f=1012",
+        1
+      ],
+      [
+        1,
+        2,
+        "M5_PRODUCE",
+        "unit@0|p=1000|f=1012",
+        0
+      ],
+      [
+        1,
+        3,
+        "M5_PRODUCE",
+        "unit@0|p=1000|f=1012",
+        2
+      ]
+    ],
+    "A_token_after_stale_feedback": 0,
+    "A_token_before_step": 0,
+    "feedback_source_invalid_event": true,
+    "restore_credit_unchanged": true,
+    "restore_history_unchanged": true,
+    "restore_material_delta_cells": [
+      0
+    ],
+    "restore_prov_delta_cells": [
+      0
+    ],
+    "resumed_A_feedback_restored": true,
+    "resumed_A_token": 1
+  },
+  "formation_causal_block": {
+    "block_A_effective_bases": [
+      12
+    ],
+    "block_A_formed": [
+      [
+        24,
+        [
+          1,
+          1,
+          1,
+          2
+        ]
+      ]
+    ],
+    "block_B_effective_bases": [
+      0
+    ],
+    "block_B_formed": [
+      [
+        24,
+        [
+          1,
+          2,
+          1,
+          0
+        ]
+      ]
+    ],
+    "causal_changes": true,
+    "normal_formed": [
+      [
+        24,
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ]
+    ]
+  },
+  "frozen_core_pins": [
+    [
+      "__init__.py",
+      "c359377aab7371acfc99ce37dd5cdca28d90ddfbf7d38600a543c7679633b686"
+    ],
+    [
+      "state.py",
+      "aa20dec2b941997ad3fd67b4aa14b88fe9a32c3e08f2a459c3900dd8a221e1c9"
+    ],
+    [
+      "physics.py",
+      "2814b5ae1523ec64feb053beef6c67d6b6bf9040f8ecdeda04dab9e5d999c1ca"
+    ],
+    [
+      "relations.py",
+      "431f3f6e51f93496fbaab65633b286a5345ba695ee580feb408c70097df24eeb"
+    ],
+    [
+      "resources.py",
+      "64ea91b41d8c6b044f673a1301c47c1e373817f52363d9bd6e211f550929ce59"
+    ],
+    [
+      "transition.py",
+      "fde052e5802c4b6ae91d1b385fe8557b4ab693182412fafac5348d9cd0f28a05"
+    ],
+    [
+      "observe.py",
+      "ff3adbdb87454ca6c39cc388e3f7b37060b46d4fd0b736d73531a17118d377f4"
+    ],
+    [
+      "sha48_microprogram",
+      "bb536f149291990824f22defcac6333af5b151636073141d8ef1e3155037b27f"
+    ],
+    [
+      "microprogram",
+      "10c07c4bf98bc32165f97db5b9d0e94d84ef0ee5fcda4a402f4812da34a12d4d"
+    ]
+  ],
+  "frozen_u1r_invocation": "Every M5 step calls frozen u1r.step (also record=False, solely to obtain actual accepted write footprint; record=False suppresses returned events/observation). No native=0 claim.",
+  "gates": {
+    "active_always_content_derived_no_switch": true,
+    "actual_accepted_same_value_9_preserved": true,
+    "archive_320_inner_obs_history_credit_record": true,
+    "costs_explicit_and_refusal_symmetric": true,
+    "feedback_version_invalid_and_single_key_restore": true,
+    "firstfill_9_preserved_and_candidate_commits": true,
+    "formation_causal_block": true,
+    "mixed_inventory_not_attributed_no_form": true,
+    "observer_record_checkpoint": true,
+    "ordinary_three_step_content_derived_growth": true,
+    "single_key_material_X_only_H_credit_preserved": true,
+    "source_27_regression_hold": true,
+    "stale_provenance_ignored": true,
+    "state_history_derived_organization": true
+  },
+  "law": "M5-ACCEPTED-FOOTPRINT-VERSIONED-STATE-DERIVED-v1",
+  "mixed_provenance_inventory": {
+    "events": [
+      "M5_ARBITRATION_REJECT",
+      "M5_PRODUCTION_ARBITRATED_REJECT",
+      "M5_RAW_INVENTORY_NOT_EFFECTIVE_PRODUCT"
+    ],
+    "final_channel": [
+      2,
+      1,
+      2
+    ],
+    "final_units": [
+      52
+    ],
+    "initial_channel": [
+      0,
+      1,
+      2
+    ],
+    "no_M5_FORM": true,
+    "no_M5_PRODUCE": true,
+    "old_preserved": true,
+    "old_value": 2,
+    "old_write_target": 60,
+    "old_write_value": 2,
+    "raw_inventory_attributed_false": true,
+    "raw_inventory_event": true
+  },
+  "new_natural_run": false,
+  "observer_noninterference": {
+    "checkpoint_equal": true,
+    "complete_digest_equal": true,
+    "credit_equal": true,
+    "history_equal": true,
+    "inner_digest_equal": true,
+    "provenance_equal": true,
+    "record_false_events_empty": true,
+    "record_false_obs_none": true,
+    "record_true_obs_present": true
+  },
+  "ordinary_three_steps": {
+    "step1": {
+      "cost_items": {
+        "arbitration_per_group": 3,
+        "commit": 2,
+        "conflict_per_rejected_group": 0,
+        "feedback": 2,
+        "formation": 4,
+        "old_version_update_per_cell": 0,
+        "producer": 4,
+        "scan_per_base": 21,
+        "version_update_per_cell": 14
+      },
+      "cost_total": 50,
+      "events": [
+        "M5_PRODUCE",
+        "M5_FORM",
+        "M5_FEEDBACK"
+      ],
+      "formed": [
+        [
+          12,
+          [
+            1,
+            2,
+            1,
+            1
+          ]
+        ]
+      ],
+      "legacy_obs_present": true,
+      "products": {
+        "0": [
+          1,
+          0,
+          2
+        ],
+        "12": [
+          3,
+          3,
+          3
+        ]
+      },
+      "units_final": [
+        0,
+        12
+      ],
+      "units_start": [
+        0
+      ]
+    },
+    "step2": {
+      "cost_total": 64,
+      "effective_products_bases": [
+        0,
+        12
+      ],
+      "events": [
+        "M5_PRODUCE",
+        "M5_PRODUCE",
+        "M5_FORM",
+        "M5_FEEDBACK",
+        "M5_FEEDBACK"
+      ],
+      "feedback_bases": [
+        0,
+        12
+      ],
+      "formed": [
+        [
+          24,
+          [
+            1,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "produced_bases": [
+        0,
+        12
+      ],
+      "units_final": [
+        0,
+        12,
+        24
+      ],
+      "units_start": [
+        0,
+        12
+      ]
+    },
+    "step3": {
+      "cost_total": 78,
+      "effective_products_bases": [
+        0,
+        12,
+        24
+      ],
+      "events": [
+        "M5_PRODUCE",
+        "M5_PRODUCE",
+        "M5_PRODUCE",
+        "M5_FORM",
+        "M5_FEEDBACK",
+        "M5_FEEDBACK",
+        "M5_FEEDBACK"
+      ],
+      "feedback_bases": [
+        0,
+        12,
+        24
+      ],
+      "formed": [
+        [
+          36,
+          [
+            1,
+            0,
+            0,
+            2
+          ]
+        ]
+      ],
+      "produced_bases": [
+        0,
+        12,
+        24
+      ],
+      "units_final": [
+        0,
+        12,
+        24,
+        36
+      ],
+      "units_start": [
+        0,
+        12,
+        24
+      ]
+    }
+  },
+  "ready_to_run": false,
+  "single_key": {
+    "credit_unchanged": true,
+    "history_unchanged": true,
+    "legal": true,
+    "material_delta_cells": [
+      1
+    ],
+    "prov_changed_entry": [
+      0,
+      1,
+      "SINGLE_KEY",
+      "cell1",
+      2
+    ],
+    "prov_delta_cells": [
+      1
+    ]
+  },
+  "source_27_regression": {
+    "formed_new_p_distinct_from_source": 26,
+    "n": 27,
+    "step1_produce_form_feedback": 27,
+    "step2_AB_form_feedback": 27,
+    "step3_produce_feedback": 27
+  },
+  "stale_provenance_blocked_producer": {
+    "A_effective_in_blocked": false,
+    "A_product_cells_after_block": [
+      1,
+      0,
+      2
+    ],
+    "A_product_provenance_ticks": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ]
+    ],
+    "blocked_formed": [
+      [
+        24,
+        [
+          1,
+          1,
+          1,
+          2
+        ]
+      ]
+    ],
+    "blocked_step2_effective_bases": [
+      12
+    ],
+    "formation_function_changed": true,
+    "normal_formed": [
+      [
+        24,
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ]
+    ],
+    "normal_step2_effective_bases": [
+      0,
+      12
+    ]
+  },
+  "state_history_derived_organization": {
+    "distinct_token_R": 3,
+    "distinct_token_formed_p": 3,
+    "distinct_token_produces": 3,
+    "input_or_history_perturbation": [
+      {
+        "formed_p": [
+          [
+            12,
+            [
+              1,
+              2,
+              1,
+              1
+            ]
+          ]
+        ],
+        "operand_R": [
+          0,
+          1,
+          1
+        ],
+        "produces": [
+          [
+            0,
+            [
+              1,
+              0,
+              2
+            ]
+          ]
+        ],
+        "token": 0
+      },
+      {
+        "formed_p": [
+          [
+            12,
+            [
+              1,
+              1,
+              1,
+              1
+            ]
+          ]
+        ],
+        "operand_R": [
+          1,
+          1,
+          1
+        ],
+        "produces": [
+          [
+            0,
+            [
+              2,
+              0,
+              2
+            ]
+          ]
+        ],
+        "token": 1
+      },
+      {
+        "formed_p": [
+          [
+            12,
+            [
+              1,
+              0,
+              1,
+              1
+            ]
+          ]
+        ],
+        "operand_R": [
+          2,
+          1,
+          1
+        ],
+        "produces": [
+          [
+            0,
+            [
+              0,
+              0,
+              2
+            ]
+          ]
+        ],
+        "token": 2
+      }
+    ],
+    "single_material_perturbation": {
+      "formation_position_changed": true,
+      "normal_final_units": [
+        0,
+        12
+      ],
+      "normal_formed": [
+        [
+          12,
+          [
+            1,
+            2,
+            1,
+            1
+          ]
+        ]
+      ],
+      "perturbed_cell": 12,
+      "perturbed_final_units": [
+        0,
+        16
+      ],
+      "perturbed_formed": [
+        [
+          16,
+          [
+            1,
+            2,
+            1,
+            1
+          ]
+        ]
+      ],
+      "perturbed_value": 0
+    },
+    "two_state_organizations": [
+      {
+        "effective_bases": [
+          0
+        ],
+        "final_products": {
+          "0": [
+            8,
+            9,
+            10
+          ],
+          "12": [
+            20,
+            21,
+            22
+          ]
+        },
+        "final_units": [
+          0,
+          12
+        ],
+        "formed": [
+          [
+            12,
+            [
+              1,
+              2,
+              1,
+              1
+            ]
+          ]
+        ],
+        "initial": {
+          "source_base": 0,
+          "source_p": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        "produce_outputs": [
+          [
+            0,
+            [
+              1,
+              0,
+              2
+            ]
+          ]
+        ],
+        "start_products": {
+          "0": [
+            8,
+            9,
+            10
+          ]
+        },
+        "start_rule_coeffs": [
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "start_units": [
+          0
+        ]
+      },
+      {
+        "effective_bases": [
+          52
+        ],
+        "final_products": {
+          "0": [
+            8,
+            9,
+            10
+          ],
+          "52": [
+            60,
+            61,
+            62
+          ]
+        },
+        "final_units": [
+          0,
+          52
+        ],
+        "formed": [
+          [
+            0,
+            [
+              1,
+              2,
+              1,
+              1
+            ]
+          ]
+        ],
+        "initial": {
+          "source_base": 52,
+          "source_p": [
+            1,
+            1,
+            2,
+            0
+          ]
+        },
+        "produce_outputs": [
+          [
+            52,
+            [
+              0,
+              1,
+              2
+            ]
+          ]
+        ],
+        "start_products": {
+          "52": [
+            60,
+            61,
+            62
+          ]
+        },
+        "start_rule_coeffs": [
+          [
+            1,
+            2,
+            0
+          ]
+        ],
+        "start_units": [
+          52
+        ]
+      }
+    ],
+    "two_states_differ_positions_or_rules": true
+  },
+  "status": "M5_ACCEPTED_WRITE_VERSIONED_STATE_DERIVED_PASS",
+  "structure": {
+    "costs": {
+      "arbitration_per_group": 1,
+      "commit": 2,
+      "conflict_per_rejected_group": 1,
+      "feedback": 2,
+      "formation": 4,
+      "producer": 4,
+      "scan_per_base": 1,
+      "version_update_per_cell": 1
+    },
+    "product_offset": 8,
+    "scan_bases": [
+      0,
+      4,
+      8,
+      12,
+      16,
+      20,
+      24,
+      28,
+      32,
+      36,
+      40,
+      44,
+      48,
+      52,
+      56,
+      60,
+      64,
+      68,
+      72,
+      76,
+      80
+    ],
+    "span_len": 11,
+    "unit_align": 4
+  }
+}

@@ -1,0 +1,2266 @@
+{
+  "baseline": {
+    "complete_output_map": {
+      "80": 1,
+      "81": 2,
+      "82": 1
+    },
+    "feedback_events_per_step": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "final_outputs": [
+      1,
+      2,
+      1
+    ],
+    "initial_outputs": [
+      0,
+      0,
+      0
+    ],
+    "map_constant_all_steps": true,
+    "producer_events_per_step": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "state_initial_legal": true,
+    "steps": [
+      {
+        "event_kinds": [
+          "M1_PRODUCE",
+          "M1_PRODUCE",
+          "M1_FEEDBACK",
+          "M1_FEEDBACK"
+        ],
+        "events": [
+          {
+            "feedback_signal_cells": [
+              5,
+              6,
+              7
+            ],
+            "identity": [
+              1,
+              0,
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              "M1_P"
+            ],
+            "kind": "M1_PRODUCE",
+            "output_map": [
+              [
+                80,
+                81,
+                82
+              ],
+              [
+                1,
+                2,
+                1
+              ]
+            ],
+            "reads": {
+              "feedback_word": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "producer_word": [
+                1,
+                0,
+                0,
+                0
+              ]
+            },
+            "step": 1,
+            "token_new": 0,
+            "token_old": 1,
+            "writes": [
+              {
+                "cell": 80,
+                "value": 1
+              },
+              {
+                "cell": 81,
+                "value": 2
+              },
+              {
+                "cell": 82,
+                "value": 1
+              },
+              {
+                "cell": 0,
+                "value": 0
+              },
+              {
+                "cell": 5,
+                "value": 1
+              },
+              {
+                "cell": 6,
+                "value": 2
+              },
+              {
+                "cell": 7,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "feedback_signal_cells": [
+              13,
+              14,
+              15
+            ],
+            "identity": [
+              1,
+              8,
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              "M1_P"
+            ],
+            "kind": "M1_PRODUCE",
+            "output_map": [
+              [
+                80,
+                81,
+                82
+              ],
+              [
+                1,
+                2,
+                1
+              ]
+            ],
+            "reads": {
+              "feedback_word": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "producer_word": [
+                1,
+                0,
+                0,
+                0
+              ]
+            },
+            "step": 1,
+            "token_new": 0,
+            "token_old": 1,
+            "writes": [
+              {
+                "cell": 80,
+                "value": 1
+              },
+              {
+                "cell": 81,
+                "value": 2
+              },
+              {
+                "cell": 82,
+                "value": 1
+              },
+              {
+                "cell": 8,
+                "value": 0
+              },
+              {
+                "cell": 13,
+                "value": 1
+              },
+              {
+                "cell": 14,
+                "value": 2
+              },
+              {
+                "cell": 15,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "consumed_signal": [
+              1,
+              2,
+              1
+            ],
+            "identity": [
+              1,
+              4,
+              [
+                1,
+                1,
+                2,
+                1
+              ],
+              "M1_F"
+            ],
+            "kind": "M1_FEEDBACK",
+            "producer_identity": [
+              1,
+              0,
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              "M1_P"
+            ],
+            "step": 1,
+            "token_new": 1,
+            "token_old": 0,
+            "writes": [
+              {
+                "cell": 0,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "consumed_signal": [
+              1,
+              2,
+              1
+            ],
+            "identity": [
+              1,
+              12,
+              [
+                1,
+                1,
+                2,
+                1
+              ],
+              "M1_F"
+            ],
+            "kind": "M1_FEEDBACK",
+            "producer_identity": [
+              1,
+              8,
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              "M1_P"
+            ],
+            "step": 1,
+            "token_new": 1,
+            "token_old": 0,
+            "writes": [
+              {
+                "cell": 8,
+                "value": 1
+              }
+            ]
+          }
+        ],
+        "feedback_accept_count": 2,
+        "output_map_from_events": {
+          "80": 1,
+          "81": 2,
+          "82": 1
+        },
+        "outputs_material": [
+          1,
+          2,
+          1
+        ],
+        "producer_identities": [
+          [
+            1,
+            0,
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            "M1_P"
+          ],
+          [
+            1,
+            8,
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            "M1_P"
+          ]
+        ],
+        "step": 1,
+        "tick": 1,
+        "tokens": {
+          "0": 1,
+          "16": 3,
+          "8": 1
+        }
+      },
+      {
+        "event_kinds": [
+          "M1_PRODUCE",
+          "M1_PRODUCE",
+          "M1_FEEDBACK",
+          "M1_FEEDBACK"
+        ],
+        "events": [
+          {
+            "feedback_signal_cells": [
+              5,
+              6,
+              7
+            ],
+            "identity": [
+              1,
+              0,
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              "M1_P"
+            ],
+            "kind": "M1_PRODUCE",
+            "output_map": [
+              [
+                80,
+                81,
+                82
+              ],
+              [
+                1,
+                2,
+                1
+              ]
+            ],
+            "reads": {
+              "feedback_word": [
+                1,
+                1,
+                2,
+                1
+              ],
+              "producer_word": [
+                1,
+                0,
+                0,
+                0
+              ]
+            },
+            "step": 2,
+            "token_new": 0,
+            "token_old": 1,
+            "writes": [
+              {
+                "cell": 80,
+                "value": 1
+              },
+              {
+                "cell": 81,
+                "value": 2
+              },
+              {
+                "cell": 82,
+                "value": 1
+              },
+              {
+                "cell": 0,
+                "value": 0
+              },
+              {
+                "cell": 5,
+                "value": 1
+              },
+              {
+                "cell": 6,
+                "value": 2
+              },
+              {
+                "cell": 7,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "feedback_signal_cells": [
+              13,
+              14,
+              15
+            ],
+            "identity": [
+              1,
+              8,
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              "M1_P"
+            ],
+            "kind": "M1_PRODUCE",
+            "output_map": [
+              [
+                80,
+                81,
+                82
+              ],
+              [
+                1,
+                2,
+                1
+              ]
+            ],
+            "reads": {
+              "feedback_word": [
+                1,
+                1,
+                2,
+                1
+              ],
+              "producer_word": [
+                1,
+                0,
+                0,
+                0
+              ]
+            },
+            "step": 2,
+            "token_new": 0,
+            "token_old": 1,
+            "writes": [
+              {
+                "cell": 80,
+                "value": 1
+              },
+              {
+                "cell": 81,
+                "value": 2
+              },
+              {
+                "cell": 82,
+                "value": 1
+              },
+              {
+                "cell": 8,
+                "value": 0
+              },
+              {
+                "cell": 13,
+                "value": 1
+              },
+              {
+                "cell": 14,
+                "value": 2
+              },
+              {
+                "cell": 15,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "consumed_signal": [
+              1,
+              2,
+              1
+            ],
+            "identity": [
+              1,
+              4,
+              [
+                1,
+                1,
+                2,
+                1
+              ],
+              "M1_F"
+            ],
+            "kind": "M1_FEEDBACK",
+            "producer_identity": [
+              1,
+              0,
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              "M1_P"
+            ],
+            "step": 2,
+            "token_new": 1,
+            "token_old": 0,
+            "writes": [
+              {
+                "cell": 0,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "consumed_signal": [
+              1,
+              2,
+              1
+            ],
+            "identity": [
+              1,
+              12,
+              [
+                1,
+                1,
+                2,
+                1
+              ],
+              "M1_F"
+            ],
+            "kind": "M1_FEEDBACK",
+            "producer_identity": [
+              1,
+              8,
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              "M1_P"
+            ],
+            "step": 2,
+            "token_new": 1,
+            "token_old": 0,
+            "writes": [
+              {
+                "cell": 8,
+                "value": 1
+              }
+            ]
+          }
+        ],
+        "feedback_accept_count": 2,
+        "output_map_from_events": {
+          "80": 1,
+          "81": 2,
+          "82": 1
+        },
+        "outputs_material": [
+          1,
+          2,
+          1
+        ],
+        "producer_identities": [
+          [
+            1,
+            0,
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            "M1_P"
+          ],
+          [
+            1,
+            8,
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            "M1_P"
+          ]
+        ],
+        "step": 2,
+        "tick": 2,
+        "tokens": {
+          "0": 1,
+          "16": 3,
+          "8": 1
+        }
+      },
+      {
+        "event_kinds": [
+          "M1_PRODUCE",
+          "M1_PRODUCE",
+          "M1_FEEDBACK",
+          "M1_FEEDBACK"
+        ],
+        "events": [
+          {
+            "feedback_signal_cells": [
+              5,
+              6,
+              7
+            ],
+            "identity": [
+              1,
+              0,
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              "M1_P"
+            ],
+            "kind": "M1_PRODUCE",
+            "output_map": [
+              [
+                80,
+                81,
+                82
+              ],
+              [
+                1,
+                2,
+                1
+              ]
+            ],
+            "reads": {
+              "feedback_word": [
+                1,
+                1,
+                2,
+                1
+              ],
+              "producer_word": [
+                1,
+                0,
+                0,
+                0
+              ]
+            },
+            "step": 3,
+            "token_new": 0,
+            "token_old": 1,
+            "writes": [
+              {
+                "cell": 80,
+                "value": 1
+              },
+              {
+                "cell": 81,
+                "value": 2
+              },
+              {
+                "cell": 82,
+                "value": 1
+              },
+              {
+                "cell": 0,
+                "value": 0
+              },
+              {
+                "cell": 5,
+                "value": 1
+              },
+              {
+                "cell": 6,
+                "value": 2
+              },
+              {
+                "cell": 7,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "feedback_signal_cells": [
+              13,
+              14,
+              15
+            ],
+            "identity": [
+              1,
+              8,
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              "M1_P"
+            ],
+            "kind": "M1_PRODUCE",
+            "output_map": [
+              [
+                80,
+                81,
+                82
+              ],
+              [
+                1,
+                2,
+                1
+              ]
+            ],
+            "reads": {
+              "feedback_word": [
+                1,
+                1,
+                2,
+                1
+              ],
+              "producer_word": [
+                1,
+                0,
+                0,
+                0
+              ]
+            },
+            "step": 3,
+            "token_new": 0,
+            "token_old": 1,
+            "writes": [
+              {
+                "cell": 80,
+                "value": 1
+              },
+              {
+                "cell": 81,
+                "value": 2
+              },
+              {
+                "cell": 82,
+                "value": 1
+              },
+              {
+                "cell": 8,
+                "value": 0
+              },
+              {
+                "cell": 13,
+                "value": 1
+              },
+              {
+                "cell": 14,
+                "value": 2
+              },
+              {
+                "cell": 15,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "consumed_signal": [
+              1,
+              2,
+              1
+            ],
+            "identity": [
+              1,
+              4,
+              [
+                1,
+                1,
+                2,
+                1
+              ],
+              "M1_F"
+            ],
+            "kind": "M1_FEEDBACK",
+            "producer_identity": [
+              1,
+              0,
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              "M1_P"
+            ],
+            "step": 3,
+            "token_new": 1,
+            "token_old": 0,
+            "writes": [
+              {
+                "cell": 0,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "consumed_signal": [
+              1,
+              2,
+              1
+            ],
+            "identity": [
+              1,
+              12,
+              [
+                1,
+                1,
+                2,
+                1
+              ],
+              "M1_F"
+            ],
+            "kind": "M1_FEEDBACK",
+            "producer_identity": [
+              1,
+              8,
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              "M1_P"
+            ],
+            "step": 3,
+            "token_new": 1,
+            "token_old": 0,
+            "writes": [
+              {
+                "cell": 8,
+                "value": 1
+              }
+            ]
+          }
+        ],
+        "feedback_accept_count": 2,
+        "output_map_from_events": {
+          "80": 1,
+          "81": 2,
+          "82": 1
+        },
+        "outputs_material": [
+          1,
+          2,
+          1
+        ],
+        "producer_identities": [
+          [
+            1,
+            0,
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            "M1_P"
+          ],
+          [
+            1,
+            8,
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            "M1_P"
+          ]
+        ],
+        "step": 3,
+        "tick": 3,
+        "tokens": {
+          "0": 1,
+          "16": 3,
+          "8": 1
+        }
+      },
+      {
+        "event_kinds": [
+          "M1_PRODUCE",
+          "M1_PRODUCE",
+          "M1_FEEDBACK",
+          "M1_FEEDBACK"
+        ],
+        "events": [
+          {
+            "feedback_signal_cells": [
+              5,
+              6,
+              7
+            ],
+            "identity": [
+              1,
+              0,
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              "M1_P"
+            ],
+            "kind": "M1_PRODUCE",
+            "output_map": [
+              [
+                80,
+                81,
+                82
+              ],
+              [
+                1,
+                2,
+                1
+              ]
+            ],
+            "reads": {
+              "feedback_word": [
+                1,
+                1,
+                2,
+                1
+              ],
+              "producer_word": [
+                1,
+                0,
+                0,
+                0
+              ]
+            },
+            "step": 4,
+            "token_new": 0,
+            "token_old": 1,
+            "writes": [
+              {
+                "cell": 80,
+                "value": 1
+              },
+              {
+                "cell": 81,
+                "value": 2
+              },
+              {
+                "cell": 82,
+                "value": 1
+              },
+              {
+                "cell": 0,
+                "value": 0
+              },
+              {
+                "cell": 5,
+                "value": 1
+              },
+              {
+                "cell": 6,
+                "value": 2
+              },
+              {
+                "cell": 7,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "feedback_signal_cells": [
+              13,
+              14,
+              15
+            ],
+            "identity": [
+              1,
+              8,
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              "M1_P"
+            ],
+            "kind": "M1_PRODUCE",
+            "output_map": [
+              [
+                80,
+                81,
+                82
+              ],
+              [
+                1,
+                2,
+                1
+              ]
+            ],
+            "reads": {
+              "feedback_word": [
+                1,
+                1,
+                2,
+                1
+              ],
+              "producer_word": [
+                1,
+                0,
+                0,
+                0
+              ]
+            },
+            "step": 4,
+            "token_new": 0,
+            "token_old": 1,
+            "writes": [
+              {
+                "cell": 80,
+                "value": 1
+              },
+              {
+                "cell": 81,
+                "value": 2
+              },
+              {
+                "cell": 82,
+                "value": 1
+              },
+              {
+                "cell": 8,
+                "value": 0
+              },
+              {
+                "cell": 13,
+                "value": 1
+              },
+              {
+                "cell": 14,
+                "value": 2
+              },
+              {
+                "cell": 15,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "consumed_signal": [
+              1,
+              2,
+              1
+            ],
+            "identity": [
+              1,
+              4,
+              [
+                1,
+                1,
+                2,
+                1
+              ],
+              "M1_F"
+            ],
+            "kind": "M1_FEEDBACK",
+            "producer_identity": [
+              1,
+              0,
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              "M1_P"
+            ],
+            "step": 4,
+            "token_new": 1,
+            "token_old": 0,
+            "writes": [
+              {
+                "cell": 0,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "consumed_signal": [
+              1,
+              2,
+              1
+            ],
+            "identity": [
+              1,
+              12,
+              [
+                1,
+                1,
+                2,
+                1
+              ],
+              "M1_F"
+            ],
+            "kind": "M1_FEEDBACK",
+            "producer_identity": [
+              1,
+              8,
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              "M1_P"
+            ],
+            "step": 4,
+            "token_new": 1,
+            "token_old": 0,
+            "writes": [
+              {
+                "cell": 8,
+                "value": 1
+              }
+            ]
+          }
+        ],
+        "feedback_accept_count": 2,
+        "output_map_from_events": {
+          "80": 1,
+          "81": 2,
+          "82": 1
+        },
+        "outputs_material": [
+          1,
+          2,
+          1
+        ],
+        "producer_identities": [
+          [
+            1,
+            0,
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            "M1_P"
+          ],
+          [
+            1,
+            8,
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            "M1_P"
+          ]
+        ],
+        "step": 4,
+        "tick": 4,
+        "tokens": {
+          "0": 1,
+          "16": 3,
+          "8": 1
+        }
+      }
+    ]
+  },
+  "candidate_sha256": "ad1042bfd4cfca6537a110b90ae9955dec630e9b94a070d68c32fb092ba9cf68",
+  "evaluator_sha256": "7cf74df93ac650d1d3ea0e2538aa3691d085919f3c1b3eb4fe6f9f29cc609653",
+  "feedback_block_and_restore": {
+    "feedback_necessary_for_regeneration": true,
+    "single_key_restore_token8": {
+      "restored_equals_baseline_map": true,
+      "restored_value": 1,
+      "step4_events": [
+        {
+          "feedback_signal_cells": [
+            13,
+            14,
+            15
+          ],
+          "identity": [
+            1,
+            8,
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            "M1_P"
+          ],
+          "kind": "M1_PRODUCE",
+          "output_map": [
+            [
+              80,
+              81,
+              82
+            ],
+            [
+              1,
+              2,
+              1
+            ]
+          ],
+          "reads": {
+            "feedback_word": [
+              1,
+              1,
+              2,
+              1
+            ],
+            "producer_word": [
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          "step": 4,
+          "token_new": 0,
+          "token_old": 1,
+          "writes": [
+            {
+              "cell": 80,
+              "value": 1
+            },
+            {
+              "cell": 81,
+              "value": 2
+            },
+            {
+              "cell": 82,
+              "value": 1
+            },
+            {
+              "cell": 8,
+              "value": 0
+            },
+            {
+              "cell": 13,
+              "value": 1
+            },
+            {
+              "cell": 14,
+              "value": 2
+            },
+            {
+              "cell": 15,
+              "value": 1
+            }
+          ]
+        },
+        {
+          "consumed_signal": [
+            1,
+            2,
+            1
+          ],
+          "identity": [
+            1,
+            12,
+            [
+              1,
+              1,
+              2,
+              1
+            ],
+            "M1_F"
+          ],
+          "kind": "M1_FEEDBACK",
+          "producer_identity": [
+            1,
+            8,
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            "M1_P"
+          ],
+          "step": 4,
+          "token_new": 1,
+          "token_old": 0,
+          "writes": [
+            {
+              "cell": 8,
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "step4_feedback_count": 1,
+      "step4_output_map": {
+        "80": 1,
+        "81": 2,
+        "82": 1
+      },
+      "step4_producer_identities": [
+        [
+          1,
+          8,
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          "M1_P"
+        ]
+      ],
+      "step5_feedback_count": 1,
+      "step5_output_map": {
+        "80": 1,
+        "81": 2,
+        "82": 1
+      },
+      "step5_producer_identities": [
+        [
+          1,
+          8,
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          "M1_P"
+        ]
+      ]
+    },
+    "single_key_restores_regeneration": true,
+    "step1_blocked_feedback": {
+      "events": [
+        {
+          "feedback_signal_cells": [
+            13,
+            14,
+            15
+          ],
+          "identity": [
+            1,
+            8,
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            "M1_P"
+          ],
+          "kind": "M1_PRODUCE",
+          "output_map": [
+            [
+              80,
+              81,
+              82
+            ],
+            [
+              1,
+              2,
+              1
+            ]
+          ],
+          "reads": {
+            "feedback_word": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "producer_word": [
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          "step": 1,
+          "token_new": 0,
+          "token_old": 1,
+          "writes": [
+            {
+              "cell": 80,
+              "value": 1
+            },
+            {
+              "cell": 81,
+              "value": 2
+            },
+            {
+              "cell": 82,
+              "value": 1
+            },
+            {
+              "cell": 8,
+              "value": 0
+            },
+            {
+              "cell": 13,
+              "value": 1
+            },
+            {
+              "cell": 14,
+              "value": 2
+            },
+            {
+              "cell": 15,
+              "value": 1
+            }
+          ]
+        },
+        {
+          "base": 8,
+          "expected_map": [
+            1,
+            2,
+            1
+          ],
+          "feedback_identity": [
+            1,
+            12,
+            [
+              1,
+              1,
+              2,
+              1
+            ],
+            "M1_F"
+          ],
+          "kind": "M1_FEEDBACK_BLOCKED"
+        }
+      ],
+      "feedback_count": 0,
+      "output_map": {
+        "80": 1,
+        "81": 2,
+        "82": 1
+      },
+      "outputs_material": [
+        1,
+        2,
+        1
+      ],
+      "producer_identities": [
+        [
+          1,
+          8,
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          "M1_P"
+        ]
+      ],
+      "token_after": 0
+    },
+    "step2_no_regeneration": {
+      "events": [],
+      "feedback_count": 0,
+      "output_map": {},
+      "outputs_material_stale_persistence": [
+        1,
+        2,
+        1
+      ],
+      "producer_identities": [],
+      "token_after": 0
+    },
+    "step3_no_regeneration": {
+      "events": [],
+      "feedback_count": 0,
+      "output_map": {},
+      "producer_identities": [],
+      "token_after": 0
+    }
+  },
+  "inherited_legacy_u1r": {
+    "command": [
+      "/usr/bin/python3",
+      "-I",
+      "/root/chatgpt_asm/bases/U1-R/tests/verify_single_engine.py"
+    ],
+    "exit_code": 0,
+    "frozen_core_unchanged_by_candidate": true,
+    "legacy_entrypoint_step_present": true,
+    "source_hashes": {
+      "__init__.py": "c359377aab7371acfc99ce37dd5cdca28d90ddfbf7d38600a543c7679633b686",
+      "base_composition_v1.py": "6b261bfd4cc1da9262358616925409f864569f9991493649f7c9312c755bf7fa",
+      "combination_v1.py": "6b4306a8b3297bad335e204a4c8f136bee9ee592dd06345f3fd7b542bfcfec18",
+      "continuity.py": "0d34b5eeed9a08110aaf577f36920269387cd26878b455fc0fada7c68c1fe7f6",
+      "journal.py": "a6419169ffca61b9d04f25ae46e405ea941c38e3ccc4b6d159beab58af3e55fd",
+      "observe.py": "ff3adbdb87454ca6c39cc388e3f7b37060b46d4fd0b736d73531a17118d377f4",
+      "packed_trial.py": "0118c1337419c3b513fbc6a0f8d5449c83d793ee134d57feb996e443c91a9551",
+      "physics.py": "2814b5ae1523ec64feb053beef6c67d6b6bf9040f8ecdeda04dab9e5d999c1ca",
+      "relations.py": "431f3f6e51f93496fbaab65633b286a5345ba695ee580feb408c70097df24eeb",
+      "resources.py": "64ea91b41d8c6b044f673a1301c47c1e373817f52363d9bd6e211f550929ce59",
+      "state.py": "aa20dec2b941997ad3fd67b4aa14b88fe9a32c3e08f2a459c3900dd8a221e1c9",
+      "structural_trial.py": "e099414694cf233f77324c44c7535cabf067324f2e68104c7edd480a2eb94793",
+      "transition.py": "fde052e5802c4b6ae91d1b385fe8557b4ab693182412fafac5348d9cd0f28a05",
+      "unified_basis_v1.py": "6d29d53d905734f4f379a0689808b459194c6fc67f24e670eddce5088fb8d63c",
+      "unified_history_v1.py": "18453890519091b120a0bb852939494f43edd51b70884bd1221eaa6ae125892f",
+      "unified_history_v2.py": "1802885ae7852492173330d3d039b6ac8072274417b3a0c2356510bd50d5f9e3",
+      "unified_rewrite_v1.py": "8fb138dcdc9efa3e8998c8c135ccab7ebfef2fa90352e7bce62aad9ae00dcf7c",
+      "unified_substrate_v1.py": "01d88beb59a78fd12dd93ffbad0b45acbd4b62c84df9861de0c49e2e40f19a97"
+    },
+    "status_pass": true,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "c23b86ba4102c08f935c361fb6e7aa300ae76b8baad6a2458e83ab24dc6edfcb"
+  },
+  "negative_controls": {
+    "all_pair_positions_suppressed": {
+      "event_kinds": [],
+      "producer_events": 0
+    },
+    "conflicting_output_map": {
+      "event_kinds": [
+        "M1_OUTPUT_CONFLICT_REJECT"
+      ],
+      "output_map_from_events": {}
+    },
+    "no_ready_token": {
+      "event_kinds": [],
+      "output_map_from_events": {},
+      "producer_events": 0
+    }
+  },
+  "observer_checkpoint": {
+    "checkpoint_restore_exact": true,
+    "observer_noninterference_checkpoint": true,
+    "observer_noninterference_digest": true,
+    "observer_repeat_equal": true,
+    "restored_step_equal_events": true,
+    "restored_step_equal_state": true
+  },
+  "old_vs_new_capability": {
+    "limitations": [
+      "Fixed engineered legal fixture only; alternate composite unit B is present as initial legal material seed at distinct position; no claim of spontaneous emergence from source absence or natural evolution.",
+      "New candidate prototype implements a new composition layer on U1-R legal material/state classes; unchanged U1-R legacy engine/regression preserved, but full integration of all U1-R physics into candidate mode is not claimed in M1-C first prototype.",
+      "Fixed domain, small number of units; no Stage9/10, no natural run, no source/D04 admission; awaits independent D audit and A adjudication.",
+      "Complete function map is the candidate-defined 3-target output map + feedback token handshake; identity is B not original A (functional replacement need not restore old identity)."
+    ],
+    "new_capability": "ordered two-stage composite unit with producer-feedback handshake: complete 3-target output map is regenerated every step only when feedback consumer writes token back; survives original source-position suppression via alternate composite unit; exact feedback block stops regeneration, single-key restore resumes; feedback writes consume actual output signal.",
+    "new_m1_feedback_block_stops_regeneration": true,
+    "new_m1_fixed_prototype_complete_map_maintenance_under_source_suppression": "1/1 engineered fixed fixture (A pair source positions blocked; B composite unit)",
+    "new_m1_single_key_restore_regenerates": true,
+    "old_smc_fixed_domain_complete_function_feedback_maintenance": "0/12 (A/D R22)"
+  },
+  "persistent_feedback_block": {
+    "no_regeneration": true,
+    "step1_feedback": 0,
+    "step1_producer": [
+      [
+        1,
+        8,
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        "M1_P"
+      ]
+    ],
+    "step2_feedback": 0,
+    "step2_output_map": {},
+    "step2_producer": []
+  },
+  "role": "M1-D candidate capability evaluation",
+  "schema": "M1_FFFM_CAPABILITY_EVAL_V1",
+  "source_position_suppression": {
+    "A_feedback_identity_present": false,
+    "A_producer_identity_present": false,
+    "B_producer_identity_present_all_steps": true,
+    "complete_map_equals_baseline_all_steps": true,
+    "maps_all_steps": [
+      {
+        "80": 1,
+        "81": 2,
+        "82": 1
+      },
+      {
+        "80": 1,
+        "81": 2,
+        "82": 1
+      },
+      {
+        "80": 1,
+        "81": 2,
+        "82": 1
+      },
+      {
+        "80": 1,
+        "81": 2,
+        "82": 1
+      }
+    ],
+    "output_value_material_all_steps": [
+      [
+        1,
+        2,
+        1
+      ],
+      [
+        1,
+        2,
+        1
+      ],
+      [
+        1,
+        2,
+        1
+      ],
+      [
+        1,
+        2,
+        1
+      ]
+    ],
+    "replace_identity_same_as_source": false,
+    "steps": [
+      {
+        "event_kinds": [
+          "M1_PRODUCE",
+          "M1_FEEDBACK"
+        ],
+        "events": [
+          {
+            "feedback_signal_cells": [
+              13,
+              14,
+              15
+            ],
+            "identity": [
+              1,
+              8,
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              "M1_P"
+            ],
+            "kind": "M1_PRODUCE",
+            "output_map": [
+              [
+                80,
+                81,
+                82
+              ],
+              [
+                1,
+                2,
+                1
+              ]
+            ],
+            "reads": {
+              "feedback_word": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "producer_word": [
+                1,
+                0,
+                0,
+                0
+              ]
+            },
+            "step": 1,
+            "token_new": 0,
+            "token_old": 1,
+            "writes": [
+              {
+                "cell": 80,
+                "value": 1
+              },
+              {
+                "cell": 81,
+                "value": 2
+              },
+              {
+                "cell": 82,
+                "value": 1
+              },
+              {
+                "cell": 8,
+                "value": 0
+              },
+              {
+                "cell": 13,
+                "value": 1
+              },
+              {
+                "cell": 14,
+                "value": 2
+              },
+              {
+                "cell": 15,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "consumed_signal": [
+              1,
+              2,
+              1
+            ],
+            "identity": [
+              1,
+              12,
+              [
+                1,
+                1,
+                2,
+                1
+              ],
+              "M1_F"
+            ],
+            "kind": "M1_FEEDBACK",
+            "producer_identity": [
+              1,
+              8,
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              "M1_P"
+            ],
+            "step": 1,
+            "token_new": 1,
+            "token_old": 0,
+            "writes": [
+              {
+                "cell": 8,
+                "value": 1
+              }
+            ]
+          }
+        ],
+        "feedback_accept_count": 1,
+        "output_map_from_events": {
+          "80": 1,
+          "81": 2,
+          "82": 1
+        },
+        "outputs_material": [
+          1,
+          2,
+          1
+        ],
+        "producer_identities": [
+          [
+            1,
+            8,
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            "M1_P"
+          ]
+        ],
+        "step": 1,
+        "tick": 1,
+        "tokens": {
+          "0": 1,
+          "16": 3,
+          "8": 1
+        }
+      },
+      {
+        "event_kinds": [
+          "M1_PRODUCE",
+          "M1_FEEDBACK"
+        ],
+        "events": [
+          {
+            "feedback_signal_cells": [
+              13,
+              14,
+              15
+            ],
+            "identity": [
+              1,
+              8,
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              "M1_P"
+            ],
+            "kind": "M1_PRODUCE",
+            "output_map": [
+              [
+                80,
+                81,
+                82
+              ],
+              [
+                1,
+                2,
+                1
+              ]
+            ],
+            "reads": {
+              "feedback_word": [
+                1,
+                1,
+                2,
+                1
+              ],
+              "producer_word": [
+                1,
+                0,
+                0,
+                0
+              ]
+            },
+            "step": 2,
+            "token_new": 0,
+            "token_old": 1,
+            "writes": [
+              {
+                "cell": 80,
+                "value": 1
+              },
+              {
+                "cell": 81,
+                "value": 2
+              },
+              {
+                "cell": 82,
+                "value": 1
+              },
+              {
+                "cell": 8,
+                "value": 0
+              },
+              {
+                "cell": 13,
+                "value": 1
+              },
+              {
+                "cell": 14,
+                "value": 2
+              },
+              {
+                "cell": 15,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "consumed_signal": [
+              1,
+              2,
+              1
+            ],
+            "identity": [
+              1,
+              12,
+              [
+                1,
+                1,
+                2,
+                1
+              ],
+              "M1_F"
+            ],
+            "kind": "M1_FEEDBACK",
+            "producer_identity": [
+              1,
+              8,
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              "M1_P"
+            ],
+            "step": 2,
+            "token_new": 1,
+            "token_old": 0,
+            "writes": [
+              {
+                "cell": 8,
+                "value": 1
+              }
+            ]
+          }
+        ],
+        "feedback_accept_count": 1,
+        "output_map_from_events": {
+          "80": 1,
+          "81": 2,
+          "82": 1
+        },
+        "outputs_material": [
+          1,
+          2,
+          1
+        ],
+        "producer_identities": [
+          [
+            1,
+            8,
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            "M1_P"
+          ]
+        ],
+        "step": 2,
+        "tick": 2,
+        "tokens": {
+          "0": 1,
+          "16": 3,
+          "8": 1
+        }
+      },
+      {
+        "event_kinds": [
+          "M1_PRODUCE",
+          "M1_FEEDBACK"
+        ],
+        "events": [
+          {
+            "feedback_signal_cells": [
+              13,
+              14,
+              15
+            ],
+            "identity": [
+              1,
+              8,
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              "M1_P"
+            ],
+            "kind": "M1_PRODUCE",
+            "output_map": [
+              [
+                80,
+                81,
+                82
+              ],
+              [
+                1,
+                2,
+                1
+              ]
+            ],
+            "reads": {
+              "feedback_word": [
+                1,
+                1,
+                2,
+                1
+              ],
+              "producer_word": [
+                1,
+                0,
+                0,
+                0
+              ]
+            },
+            "step": 3,
+            "token_new": 0,
+            "token_old": 1,
+            "writes": [
+              {
+                "cell": 80,
+                "value": 1
+              },
+              {
+                "cell": 81,
+                "value": 2
+              },
+              {
+                "cell": 82,
+                "value": 1
+              },
+              {
+                "cell": 8,
+                "value": 0
+              },
+              {
+                "cell": 13,
+                "value": 1
+              },
+              {
+                "cell": 14,
+                "value": 2
+              },
+              {
+                "cell": 15,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "consumed_signal": [
+              1,
+              2,
+              1
+            ],
+            "identity": [
+              1,
+              12,
+              [
+                1,
+                1,
+                2,
+                1
+              ],
+              "M1_F"
+            ],
+            "kind": "M1_FEEDBACK",
+            "producer_identity": [
+              1,
+              8,
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              "M1_P"
+            ],
+            "step": 3,
+            "token_new": 1,
+            "token_old": 0,
+            "writes": [
+              {
+                "cell": 8,
+                "value": 1
+              }
+            ]
+          }
+        ],
+        "feedback_accept_count": 1,
+        "output_map_from_events": {
+          "80": 1,
+          "81": 2,
+          "82": 1
+        },
+        "outputs_material": [
+          1,
+          2,
+          1
+        ],
+        "producer_identities": [
+          [
+            1,
+            8,
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            "M1_P"
+          ]
+        ],
+        "step": 3,
+        "tick": 3,
+        "tokens": {
+          "0": 1,
+          "16": 3,
+          "8": 1
+        }
+      },
+      {
+        "event_kinds": [
+          "M1_PRODUCE",
+          "M1_FEEDBACK"
+        ],
+        "events": [
+          {
+            "feedback_signal_cells": [
+              13,
+              14,
+              15
+            ],
+            "identity": [
+              1,
+              8,
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              "M1_P"
+            ],
+            "kind": "M1_PRODUCE",
+            "output_map": [
+              [
+                80,
+                81,
+                82
+              ],
+              [
+                1,
+                2,
+                1
+              ]
+            ],
+            "reads": {
+              "feedback_word": [
+                1,
+                1,
+                2,
+                1
+              ],
+              "producer_word": [
+                1,
+                0,
+                0,
+                0
+              ]
+            },
+            "step": 4,
+            "token_new": 0,
+            "token_old": 1,
+            "writes": [
+              {
+                "cell": 80,
+                "value": 1
+              },
+              {
+                "cell": 81,
+                "value": 2
+              },
+              {
+                "cell": 82,
+                "value": 1
+              },
+              {
+                "cell": 8,
+                "value": 0
+              },
+              {
+                "cell": 13,
+                "value": 1
+              },
+              {
+                "cell": 14,
+                "value": 2
+              },
+              {
+                "cell": 15,
+                "value": 1
+              }
+            ]
+          },
+          {
+            "consumed_signal": [
+              1,
+              2,
+              1
+            ],
+            "identity": [
+              1,
+              12,
+              [
+                1,
+                1,
+                2,
+                1
+              ],
+              "M1_F"
+            ],
+            "kind": "M1_FEEDBACK",
+            "producer_identity": [
+              1,
+              8,
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              "M1_P"
+            ],
+            "step": 4,
+            "token_new": 1,
+            "token_old": 0,
+            "writes": [
+              {
+                "cell": 8,
+                "value": 1
+              }
+            ]
+          }
+        ],
+        "feedback_accept_count": 1,
+        "output_map_from_events": {
+          "80": 1,
+          "81": 2,
+          "82": 1
+        },
+        "outputs_material": [
+          1,
+          2,
+          1
+        ],
+        "producer_identities": [
+          [
+            1,
+            8,
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            "M1_P"
+          ]
+        ],
+        "step": 4,
+        "tick": 4,
+        "tokens": {
+          "0": 1,
+          "16": 3,
+          "8": 1
+        }
+      }
+    ],
+    "suppressed_offsets": [
+      0,
+      4
+    ]
+  }
+}

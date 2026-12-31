@@ -2270,6 +2270,38 @@
     "next_task": "R22_PRODUCTION_FUNCTION_FEEDBACK_MAINTENANCE_REPLACEMENT_AND_REGENERATION",
     "review_status": "A_CLOSED_R21_LIMITED_LOCAL_FEEDBACK_NEGATIVE_DEVELOPMENTAL_REPLACEMENT"
   },
+  "r22_submission_review": {
+    "a_decision": "decisions/A_UH2_ORIGIN200_R22_NEGATIVE_ADJUDICATION_AND_M1_MACHINE_SYNTHESIS.md",
+    "accepted": {
+      "delayed_pulses": "C regen count included4 old=new=2 same-value; 7 true late writes,3 step6 right-censored; 4 step5 observable:28309F/C@14 baseline2 then abs66->1 but prereg next baseline map empty/source position not suppressed;36592F/C@0 writes2 step6 map abs29/36/52 vs baseline zero shared keys; strong position case10 step5@50 writes abs54 0->1 then step6 map abs40/70/93 vs baseline31/51/73 zero shared/value; delete@50 map3->0, single-key X restore3/3 targets, H-only0,no writeback to@50. 8 observable matching output pulses identity5+position3 (initial3+delayed5, repeats not independent);8/8 removal map disappears,8/8 single-key X restores exact successor identities/map,H0/8,0/8 complete nonempty baseline map,no direct output consumer writes back pulse producer word",
+      "negative_result": "baseline8 cases/15 in-word actual-changed targets (14 strict cross-physical-position); identity arm source position still new words12cases/64occurrences, output match1/12, map shared3/value match1 (1/3), complete0/12; position arm source accepted0, output match2/12 (36592F/C same structure) baseline abs36->1 vs replacement abs45->1,abs47->2 0shared keys/0values, complete0/12; full R22 criterion0/12 both arms",
+      "replay": "C R22 result byte-identical 2767655f030ad43ec1c95058c96f3f2edb30de45fbf3a2594038b43a5a88e3eb;72/72 commit/legal,463/396,267 not-in-start,365 keys,max30402<=53248,label72/72,60 firstfill local target/base accepted/base committed preserved,36 material cases/213 nontarget keys/35H,native0"
+    },
+    "b_c_commit": "c8146c4f877138fa781d90de08cfc386fb56906b",
+    "corrective_notes": {
+      "actor_position": "C position filter only offset not (actor,offset); D subject-bound all81 words confirms this audit; C in-word GET lacks actor/actual GET checks; counts match here.",
+      "certificate_fields": "C output_regenerated_later lacks old!=new/proposal/prior-pulse checks; should be later accepted target value seen; 11 writer occurrences ->7 true changes. C full_R22 boolean omits feedback exact block/singlekey/feedback maintenance/regeneration/strict position; current0 reliable due map0 but not future positive certificate.",
+      "identity_vs_replacement": "new mechanism identity vs old identity recurrence: functional replacement need not restore old relation identity, but must have own real production contribution/full specified map; absolute address/value map local certificate only; relocation equivalence must preregister falsifiable equivalence/downstream consumption, no posthoc loosening.",
+      "stop_wording": "A prior stop condition wording contradiction corrected: feedback exists but function not sustained=failure; function sustained, exact feedback block destroys and matched/single-key restore recovers=causal positive; current no positive instance."
+    },
+    "d_audit_commit": "73dbae0817b9615731cc575cbd22a0926863a8ab",
+    "d_files": {
+      "audit": "science/Q-GAP13-5_UH2_CONTINUOUS/D_UH2_R22_PRODUCTION_FUNCTION_FEEDBACK_REPLACEMENT_AUDIT.md",
+      "audit_sha256": "4a34ee81a96000942f944c99e8a12ccc452d4ec7cdf02b567960af898be69909",
+      "independent_gzip": "science/Q-GAP13-5_UH2_CONTINUOUS/d_r22_independent_result.json.gz",
+      "independent_gzip_sha256": "14b215eed1e3c1e23b06d3ec1b42a9a740cf9f558d2f730d401cacd42d5e468f",
+      "independent_logical_sha256": "9fbbd939a5f7df0988c707221c95a9ef59564d0cbbf220193dc59d4f7a9cca52",
+      "sha256sums": "science/Q-GAP13-5_UH2_CONTINUOUS/R22_D_SHA256SUMS",
+      "sha256sums_sha256": "ea5827626dfe9721393c3b8a8d0377fbb83e1ae629b5253d600f7d91993487b0",
+      "verify_script": "science/Q-GAP13-5_UH2_CONTINUOUS/verify_r22_independent.py",
+      "verify_script_sha256": "2659f5fdbd660fd78d1bfd677cd817e7e5c0c710ee7a528ec529e42e41d92cc3"
+    },
+    "d_verdict": "ACCEPT_NEGATIVE_R22_FIXED_DOMAIN_FUNCTION_REPLACEMENT_WITH_CERTIFICATE_CORRECTIONS",
+    "limitation": "Negative fixed-domain R22 result accepted with certificate corrections; no complete production-function feedback maintenance/replacement/regeneration; R22 added verification reliability not new verified machine capability; SMC/default repeated verification route closed; no candidate admission/natural/READY/D04/Stage9/10",
+    "next_task": "M1_SYNTHESIS_MINIMAL_COMPOSITION_REVERSE_DESIGN_AND_INHERITING_NEW_MACHINE",
+    "review_status": "A_ACCEPTED_NEGATIVE_R22_AND_CLOSED_SMC_DEFAULT_REPETITION_ROUTE",
+    "scientific_route_correction": "R20/R21 had real scientific increments; R22 repeated same SMC/archived cases/window with stricter criteria and no new verified machine capability; A adopts sponsor correction to stop repeated verification loop, synthesize all assets U1/L567/U1-R/UH-2/earlier rounds, reverse-design foundational composition mathematics without assuming grid/role/preinstalled learning, and construct an independent inheriting new whole-machine candidate evaluated by actual capability delta; SMC/ICR/DRC/RWEL/etc default follow-up stopped; no R23 same-structure verification."
+  },
   "r8_entry_audit": {
     "budget_rejection_semantics": {
       "candidate_change_boundary": "if candidate changes this rejection semantics it must be marked as new candidate physical change, not claimed as inherited frozen rule; interface tests must cover raw over-budget, arbitration/composition over-budget and exact budget boundary",
@@ -4545,7 +4577,48 @@
       },
       "id": "R22_PRODUCTION_FUNCTION_FEEDBACK_MAINTENANCE_REPLACEMENT_AND_REGENERATION",
       "scope": "Zero-native fixed archived starts and explicitly fixed legal controls only; B/C mathematics/candidate design/evaluation and exact causal experiments; NO natural run/READY_TO_RUN/old budget reuse/D04/source admission/Stage9/10; independent D audit and A adjudication required.",
-      "statement": "Following D R21 audit and A closure of SMC default route, preserve D12 joins, 15 cross-word productive consumptions, 5 material-mediated feedback links, identity/position dual suppression and replacement pulse negative assets. Test a distinct falsifiable question: after persistent suppression of original source positions/all legal words (not only old identities), can a newly formed mechanism have its real accepted output actually consumed productively by successors and causally feed back to maintain, replace or regenerate a COMPLETE production function (multi-target/output mapping across multiple successors) through its own output, rather than one-step word change/material persistence/single pulse/relation identity restoration? Require exact feedback blocking/restoration and single-key X/H controls, separate identity vs material-output vs productive-function levels, source-position suppression persistence, output regeneration by new accepted writers, explicit partial mapping counts, strict state/material table/no side tables/explicit cost/native0/portable explicit archive, old 60-cell target/base accepted/base committed output regression with full material/H differences; report NEGATIVE if only relay/pulse/partial mapping/fusion/label reproduction remains."
+      "statement": "Following D R21 audit and A closure of SMC default route, preserve D12 joins, 15 cross-word productive consumptions, 5 material-mediated feedback links, identity/position dual suppression and replacement pulse negative assets. Test a distinct falsifiable question: after persistent suppression of original source positions/all legal words (not only old identities), can a newly formed mechanism have its real accepted output actually consumed productively by successors and causally feed back to maintain, replace or regenerate a COMPLETE production function (multi-target/output mapping across multiple successors) through its own output, rather than one-step word change/material persistence/single pulse/relation identity restoration? Require exact feedback blocking/restoration and single-key X/H controls, separate identity vs material-output vs productive-function levels, source-position suppression persistence, output regeneration by new accepted writers, explicit partial mapping counts, strict state/material table/no side tables/explicit cost/native0/portable explicit archive, old 60-cell target/base accepted/base committed output regression with full material/H differences; report NEGATIVE if only relay/pulse/partial mapping/fusion/label reproduction remains.",
+      "status": "A_ACCEPTED_NEGATIVE_R22_FIXED_DOMAIN_AND_CLOSED_SMC_REPETITION_ROUTE"
+    },
+    {
+      "cases": {
+        "authorization": {
+          "authorization_basis": "Explicit A M1 opening in this decision after D R22 negative audit and sponsor route correction; zero-native synthesis/math/independent candidate engineering only; no natural run authority",
+          "authorized_by_a_decision": "decisions/A_UH2_ORIGIN200_R22_NEGATIVE_ADJUDICATION_AND_M1_MACHINE_SYNTHESIS.md",
+          "m1_zero_native_engineering_synthesis_authorized": true,
+          "natural_run_authorized": false,
+          "ready_to_run": false,
+          "stage10_passed": false,
+          "stage9_passed": false
+        },
+        "inherits": [
+          "U1/L567/U1-R engineering assets, verified capabilities and regression suites; explicit independent versioning without modifying frozen bases/raw evidence",
+          "UH-2 and all earlier formation/inheritance/consumption/joint/reproduction evidence and negatives",
+          "D R21 corrected 15 cross-word productive consumption, 5 material feedback links, dual suppression and replacement pulses; D R22 corrected negative certificates, delayed pulse audit, three-layer identity/value/function and feedback causal block/rescue criteria",
+          "strict World/HistoryWorld, ternary material table, no side tables/hidden selectors, explicit cost, native0, portable explicit archive, single-engine regression, 60-cell local regression and provenance/D04 obligations"
+        ],
+        "prohibited": [
+          "further default SMC/ICR/DRC/RWEL/SWC/MCL1 experiments, R23 same-structure re-verification, window/start/role/count/predicate tuning or optimization",
+          "treating more tests/reports/local math refinements as machine progress; preinstalled learning/semantic outcomes/hidden selectors/target inverse solving",
+          "natural run/READY/old 68488 budget reuse/D04/source/Stage9/10 claims; modifying frozen bases or old evidence"
+        ],
+        "required_constraints": [
+          "no preset grid count/92-as-axiom, no fixed researcher role classes or paired seed target-inverse solving, no hidden external selector/side table/preinstalled semantic outcomes or learning mechanism",
+          "complete production function feedback maintenance/replacement/regeneration, actual accepted productive consumption, source-position all-word suppression, single-key causal block/restore, identity/value/function three layers, and corrected feedback causal criterion",
+          "old verified capabilities preserved; frozen bases/raw evidence immutable; independent candidate with explicit inheritance and reproducible tests/checkpoints/observer noninterference/archive",
+          "all negatives/partial matches/censored/unresolved source/D04 boundaries reported; no natural run/READY/stage claim"
+        ],
+        "required_deliverables": [
+          "M1-A comprehensive asset synthesis across all prior machines/rounds (not only R20-R22): verified machine capabilities, local-only positives, hard negative constraints, gaps/source boundaries, structural explanation why current composition laws fail mechanism accumulation",
+          "M1-B foundational minimal-unit composition reverse-design: explicit state/material/unit/rule identity/activation/consumer/composition/inheritance/feedback/reproduction mathematics without assuming grid count/4-word windows/fixed roles/preinstalled learning or semantic outcomes; freezable falsifiable predictions and preregistered capability acceptance",
+          "M1-C independent versioned inheriting whole-machine candidate preserving verified U1-R capabilities and implementing new composition foundation; no overwrite frozen bases/old evidence; no preinstalled learning/semantics; runnable source/contracts/regression and new-capability tests",
+          "M1-D actual old-vs-new machine capability matrix with preservation/loss/new capability measured; report NEGATIVE if no verified new capability or old ability lost; do not count reports/tests/word local changes as capability"
+        ],
+        "stop_conditions": "If M1 cannot produce a new candidate with verified actual capability delta over previous machine while preserving verified old capabilities, or only adds tests/local refinements/preinstalled mechanisms, record NEGATIVE, stop that candidate/route, preserve all assets and constraints; do not automatically re-verify old structures. Positive result is finite fixed-domain engineering/science evidence and still subject to D audit/A adjudication, not natural/Stage9/10."
+      },
+      "id": "M1_SYNTHESIS_MINIMAL_COMPOSITION_REVERSE_DESIGN_AND_INHERITING_NEW_MACHINE",
+      "scope": "A zero-native/engineering synthesis and independent candidate construction phase; B/C/Codex substantive deliverables required; fixed zero-native tests only after preregistration; existing frozen bases/raw evidence immutable; candidate versioned separately with explicit inheritance; no natural run or READY_TO_RUN authorization; D independent audit and A adjudication required.",
+      "statement": "Immediately stop default SMC/old-structure repeated experiments and stricter-criterion re-verification (no R23 same structure). Establish a new whole-machine synthesis phase: (M1-A) comprehensively synthesize all prior assets U1/L567/U1-R/UH-2/BR-W and MCL1/SWC/RWEL/DRC/ICR/SMC and earlier formation/inheritance/consumption/joint/reproduction evidence with verified machine capabilities vs local math positives vs negative constraints; (M1-B) reverse-design foundational minimal-unit composition mathematics without assuming grid count/rule window/fixed roles/preinstalled semantic outcomes or learning; define state/material/unit/rule formation/identity/activation/consumer/composition/inheritance/feedback/reproduction laws addressing all accumulated hard constraints and preregistered falsifiable capability criteria; (M1-C) build an independent versioned inheriting whole-machine candidate preserving verified U1-R effective capabilities while implementing new composition foundation, with source/contracts/checkpoints/observation/cost/regression/new-capability tests, no modification of frozen bases/old evidence, no preinstalled learning/semantics; (M1-D) evaluate actual machine capability delta old vs new, not more tests/reports/word changes; report NEGATIVE and stop candidate if no verified new capability/lost old capability or only preinstalled/search-based construction remains. Zero-native/engineering synthesis only; no natural run/READY_TO_RUN/new natural budget/D04 or Stage9/10 claim."
     }
   ],
   "role": "A construction/validation input manifest for B/C minimal unit composition law proposals; zero native; no new natural run authorization",

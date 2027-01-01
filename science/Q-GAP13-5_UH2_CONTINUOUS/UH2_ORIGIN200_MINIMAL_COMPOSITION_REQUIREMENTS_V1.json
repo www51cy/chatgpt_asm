@@ -6562,6 +6562,38 @@
     "next_task": null,
     "review_status": "limited_accepted_t1_negative_recursive_accumulation_paused_no_successor"
   },
+  "u1h10_preflight_error_adjudication": {
+    "a_decision": "decisions/A_U1H10_PREFLIGHT_ERROR_ADJUDICATION_AND_CORRECTED_V2_AUTHORIZATION.md",
+    "allowed_new_prereg_files": [
+      "U1H10_PREREGISTRATION_V2.md",
+      "u1h10_runner_v2.py",
+      "u1h10_pins_v2.json"
+    ],
+    "candidate_unchanged_sha256": "bc94df27a6e6956c7fa225d4dce15f3c10ec9f61a25df77c75077607f38eacae",
+    "corrected_opening_metadata": {
+      "cursor": 5,
+      "idx": 44,
+      "image_tick": 40966,
+      "profile": "unified",
+      "segment": "store/writer/segments/000000696321-000000696592.jsonl.gz",
+      "tape_len": 8,
+      "tick": 40965
+    },
+    "error_evidence_commit": "ae422e0d259551b08588dec5ceab83e851697ae9",
+    "error_evidence_file": "artifacts/U1H10_CONTINUOUS_INPUT_FUNCTION_PERSISTENCE_REGENERATION_AND_STAGED_OLD_NEW_PRODUCTION_INHERITANCE_CONSTRUCTION/u1h10_error_result.json",
+    "error_evidence_sha256": "5913eccb9a5de7161260dbbe94a7c4359dd0d9a9e2b81a55985b088767f8066e",
+    "failed_prereg_commit": "31255a75ccbc2e6ebefcd3515f716d7565659ab1",
+    "old_prereg_and_error_evidence_preserved": true,
+    "result_files": [
+      "u1h10_v2_result.json",
+      "u1h10_v2_events.jsonl.gz"
+    ],
+    "review_status": "authorized_v2_prereg_and_single_execution_pending",
+    "rules_criteria_matrix_boundaries_unchanged": true,
+    "single_execution_after_new_prereg_commit": true,
+    "transitions_executed_in_failed_preflight": 0,
+    "user_authorization_date": "2027-01-01"
+  },
   "u1h1_submission_review": {
     "a_decision": "decisions/A_U1H1_AUDIT_ADJUDICATION_CORRECTION_AND_U1H2_ACTIVATION_TO_PRODUCTIVE_CONTRIBUTION_TASK.md",
     "accepted_increments": {

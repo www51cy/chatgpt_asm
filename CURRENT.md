@@ -13,6 +13,8 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2027-01-01 A · 接受D U1H19限定审计 `LIMITED_ACCEPTANCE_FIXED_TRACE_OUTPUT_INSENSITIVITY_NO_NEW_CONSTRUCTION` 与委方方向纠偏：停止U1Hn局部窗口/包装/判据循环；恢复S01/M1历史资产综合与整机重构。** D U1H19确认41064有读取机会但值差无敏感有效后果、两臂输出收敛、U1H18 raw_note需纠正、静态包非机器构造。接受委方指正：U1H15–U1H19重复同G1/候选/窗口，机器能力未同步；A负责。启动 `S01_M1R_WHOLE_MACHINE_ASSET_SYNTHESIS_AND_RECONSTRUCTIVE_CONSTRUCTION`：先实际读取§163/§171/§195/§230原始CSV/检查点与MAP/D01-D09/92格资产，交付ASSET_SYNTHESIS+新整机候选源码/规格+可执行有限验证，综合路由改变/连续再形成/后代自产比较/新旧继承失败反证；不再本地局部换窗，不自然/Stage；用户过程授权内部连续至D审计/硬边界。** [A裁决](decisions/A_U1H19_AUDIT_ADJUDICATION_AND_S01_M1R_WHOLE_MACHINE_ASSET_SYNTHESIS_RECONSTRUCTION_DIRECTION.md)
+
 **2027-01-01 A · 接受D U1H18限定审计 `LIMITED_ACCEPTANCE_C6_REGRESSION_FIXED_NO_DIFFERENTIAL_PRODUCT`：C6输出签名修正/回归消除、ORD7/8 AST同、整体阴性；41287 LOAD@28读0写回R0=0、两臂S/R0/首填同无差异、41288被输入覆盖、P0 29→38来自SET0@44不依赖新LOAD；接受C2/C6/五负控/入口缺口。开启U1H19：继承U1H17子体[0,9]首填1vs0真差异，停止换窗重复，转向材料保持/有效读者可达/生产耦合，追踪具体差异版本覆盖前改变真实输出/规则或给精确断点/最小扩展；过程授权连续至D审计/硬边界。** [A裁决](decisions/A_U1H18_AUDIT_ADJUDICATION_CORRECTION_AND_U1H19_MATERIAL_RETENTION_READER_REACHABILITY_AND_FUNCTIONAL_COUPLING_CONSTRUCTION_TASK.md)
 
 **2027-01-01 A · 接受D U1H17限定审计 `LIMITED_ACCEPTANCE_CHILD_FIRSTFILL_C6_LOCAL_FALSE_POSITIVE`：撤回“第二次有效生产”宣称，保留41063同资格S=2下子体[0,9]首填1 vs0有限事实；C6把accepted/reads差误判差异，41064两臂七条关系写出逐项相同、两臂最终base同，敏感性分析读值None转假；接受C2/五负控probe/未定义入口/成本缺口。开启U1H18：材料/历史版本差异在覆盖前改变真实读者规则/目标/写值/控制后果；精确C6/C2/完整转移负控/全成本；过程授权连续至D审计/硬边界。** [A裁决](decisions/A_U1H17_AUDIT_ADJUDICATION_CORRECTION_AND_U1H18_CHILD_VERSION_DIFFERENCE_TO_REAL_READER_RULE_OUTPUT_CONSTRUCTION_TASK.md)

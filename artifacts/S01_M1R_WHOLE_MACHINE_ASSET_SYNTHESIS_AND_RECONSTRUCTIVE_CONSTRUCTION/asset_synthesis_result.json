@@ -1,0 +1,76 @@
+{
+  "assets": {
+    "section163_evidence_csv": {
+      "address_diff": 91,
+      "path": "artifacts/U1_FUTURE_STATE_CLOSURE/production_relation_causality/evidence_run163.csv",
+      "rows": 92,
+      "sha256": "90791d1acb49169301e67d07f0e73be3dd617c69afb1174ae00303e7588b69de"
+    },
+    "section171_lineage_csv": {
+      "birth_ticks": [
+        25793,
+        26182,
+        54912,
+        65254
+      ],
+      "path": "artifacts/U1_FUTURE_STATE_CLOSURE/witnessed_production_roles/lineage171.csv",
+      "rows": 4,
+      "sha256": "9e38724a3c874437e445cdbb14254930bf6a2ed0a2a7f81c570a8e355b05cfaf",
+      "total_advances": 674
+    },
+    "section195_evidence_csv": {
+      "path": "artifacts/U1_FUTURE_STATE_CLOSURE/descendant_material_comparison/evidence195.csv",
+      "rows": 4,
+      "sha256": "1478340f75ebc74246899572bf55282dbb31e81f356c002ec52081bfed304e5e",
+      "ticks": [
+        64964,
+        65102,
+        65102,
+        65719
+      ]
+    },
+    "section230_relations_csv": {
+      "path": "artifacts/U1_FUTURE_STATE_CLOSURE/content_route_coexistence/relations230.csv",
+      "rows": 3,
+      "sha256": "64be0eb4a9bebd12efad07cdfba8e9918ee087adfb026003850e76d53e2c9e38"
+    }
+  },
+  "boundaries": {
+    "design_phase_reference_kernel": true,
+    "not_stage9_10": true,
+    "zero_natural_run": true
+  },
+  "m1r_kernel_checks": {
+    "independent_conflict_rejected": {
+      "ok": true,
+      "result": {
+        "committed": 0,
+        "conflict_fields": [
+          0
+        ]
+      }
+    },
+    "old_version_readable_after_new": {
+      "latest_value": 1,
+      "ok": true,
+      "old_version_value": 0
+    },
+    "ordered_chain_committed": {
+      "ok": true,
+      "result": {
+        "committed": 2,
+        "conflict_fields": []
+      }
+    },
+    "route_material_changes_target": {
+      "changed": 20,
+      "ok": true,
+      "same": 10
+    }
+  },
+  "machine_transitions": 0,
+  "natural_run": false,
+  "role": "B/C/Codex",
+  "status": "M1R_ASSET_SYNTHESIS_AND_REFERENCE_KERNEL_VERIFIED",
+  "task": "S01_M1R_WHOLE_MACHINE_ASSET_SYNTHESIS_AND_RECONSTRUCTIVE_CONSTRUCTION"
+}

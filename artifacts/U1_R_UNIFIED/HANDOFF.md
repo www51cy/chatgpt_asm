@@ -1755,3 +1755,7 @@ M3已开启（仅B/C/Codex零原生/工程构造）：M3_UNIFIED_ACTIVE_LEGAL_SU
 ## 2027-01-01 A · U1H11预检文件名错误独立裁决
 
 [A裁决](../../decisions/A_U1H11_PREFLIGHT_ERROR_ADJUDICATION_AND_CORRECTED_V2_AUTHORIZATION.md)。接受059dbfcf零转移错误（runner pins 契约路径残留 V2 名）；授权新单独 u1h11_runner_v2.py/u1h11_pins_v2.json 仅修路径、先提交后单次执行，候选/契约/判据/矩阵/边界不变；旧预注册52c274dd/错误保留。
+
+## 2027-01-01 A · U1H11 V2审计裁决与U1H12开启
+
+[A裁决](../../decisions/A_U1H11_AUDIT_ADJUDICATION_CORRECTION_AND_U1H12_CONSUMED_DEPENDENCY_RECURSIVE_MECHANISM_FORMATION_AND_PERSISTENT_REPRODUCTION_CONSTRUCTION_TASK.md)：接受LIMITED_ACCEPTANCE_U1H11_ORDERED_PUBLISH_AND_ONE_SUCCESSOR_USE；保留有序发布P0=30→31及下拍5关系真实消费31/子体首填，接受old_only假因果边/C3C5判据缺陷/新词未持续/子体未出生；开启U1H12真实consumed机制再形成第二次生产与持续再生/旧能力继承。

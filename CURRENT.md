@@ -13,6 +13,8 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2027-01-01 A · 承接用户过程授权、解除自我暂停，开启 U1H15 整体 ORD 独立贡献/持续机制构造。** 用户指出碎片化局部修补并授权过程：除 D 独立审计/硬边界外不再逐次请示实现错误、预注册重做或授权。停止近邻窗口/判据/探针重复循环；按整体构造包内部连续完成 A→B/C/Codex→结果/测试/报告，形成完整证据包才停交 D。U1H15 目标：统一 ORD 候选+真实consumed有序发布；匹配反事实（资格恢复无新产物 vs 完整新值发布 vs baseline）在真实后继拍证明独立生产贡献；追踪产物版本后继与第二次/持续生产、旧能力共同作用；完整转移端到端五类负控、精确C6、独立重建。当前无U1H15成果。** [A裁决](decisions/A_USER_STANDING_AUTHORIZATION_AND_U1H15_INTEGRATED_ORD_INDEPENDENT_CONTRIBUTION_AND_PERSISTENT_MECHANISM_CONSTRUCTION_TASK.md)
+
 **2027-01-01 A · 路线重复性裁决：停止近邻窗口/外层包装自动迭代，保留 U1H11/ORD资产，暂停自动开启 U1H15。** 依据用户质询：U1H12 与U1H11轨迹逐项相同不算新能力；U1H13新增子体首填与旧READ@60同值不能归因新LOAD；U1H14 B/C报告C2/C6假且无真实有序链（D审计待补，不冒称D PASS）；U1H11核心能力后无新整机能力。路线状态 `ORD_WRAPPER_LOOP_PAUSED_NEED_SUBSTANTIVE_PROPOSAL`：不再自动派发U1Hn近邻窗口/判据修订/授权循环；恢复须先交实质提案，满足（非冻结外层包装，明确最小通用扩展或新固定合法证据具多次独立后继生产窗口且新产物与旧读者不同源；主指标为撤除新机制后后继有效生产差异+第二次/持续再生+旧能力仍作用；先预注册可审、非旧轮次重复；完整转移负控/全成本/独立重建/旧边界保持）。零新增机器转移；旧资产/旧证据/冻结基座不改。** [A路线裁决](decisions/A_U1H13_U1H14_ROUTE_REPETITION_STOP_AND_CONSOLIDATION_ADJUDICATION.md)
 
 **2027-01-01 A · 接受D U1H13限定审计 `LIMITED_ACCEPTANCE_U1H13_LOAD_AND_SINGLE_SUCCESSOR_FILL_C6_EVIDENCE_GAP`：保留六拍额外子体首填/新词资格，拒绝归因新LOAD独立供值（旧READ@60同值R0=1/有序链全空）；接受C6 allocation-seal错误与完整转移负控缺失；开启U1H14独立生产贡献、产物版本后继消费者与持续共同生产构造任务，预注册先提交，无自然/Stage/旧矩阵重跑。** [A裁决](decisions/A_U1H13_AUDIT_ADJUDICATION_CORRECTION_AND_U1H14_INDEPENDENT_CONTRIBUTION_TRACKED_SUCCESSOR_AND_PERSISTENT_CO_PRODUCTION_CONSTRUCTION_TASK.md)

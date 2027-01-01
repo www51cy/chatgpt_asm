@@ -12,6 +12,8 @@
 <!-- CURRENT_STATE_BEGIN -->
 <!-- CURRENT_MAP_NODE: S01 -->
 
+**2027-01-01 A · S01/M1R 单执行者整机继承：开放材料相对组合候选取得有限多代工程共同作用，进入固定原始开局科学问题（未启动自然运行）。** [实际结果](artifacts/S01_M1R_WHOLE_MACHINE_ASSET_SYNTHESIS_AND_RECONSTRUCTIVE_CONSTRUCTION/material_algebra/open_system/relocatable/RESULT.md) · [统一继承入口](artifacts/S01_M1R_WHOLE_MACHINE_ASSET_SYNTHESIS_AND_RECONSTRUCTIVE_CONSTRUCTION/HANDOFF.md)。委方明确不再使用其他窗口或代理；本轮自行构造与独立实现复算，非第三方D签批。基于811c9222；保持200 trit/3槽，材料相对地址、通用有限片段首填，历史§195值2/1真实驱动比较与后代操作形成；固定工程21拍，两后代出生并有效累加，原父释放后仍工作，第三代待生完整；两后代事实端点5/3，产物控制0/0，撤除新词4/2，撤除后父体实际重建。旧显式算术145/145相位、上轮归档提案相位45/46（raw236旧别名改变），宽字符入口及SHA保留但本轮输入均ABSENT且门无触发。人工父体/模板、短TTL=6，不能推定自然可达或跨真实输入保持，不升级Stage9/10，不冒称全旧能力保持。下一科学问题为同一候选的固定原始开局、完整真实输入下形成有效关系并持续生产；不再重复人工多代夹具，须认证原根/原料及一次性明确授权后执行；本轮零自然/旧原生。
+
 
 **2027-01-01 A · 接受D U1H19限定审计 `LIMITED_ACCEPTANCE_FIXED_TRACE_OUTPUT_INSENSITIVITY_NO_NEW_CONSTRUCTION` 与委方方向纠偏：停止U1Hn局部窗口/包装/判据循环；恢复S01/M1历史资产综合与整机重构。** D U1H19确认41064有读取机会但值差无敏感有效后果、两臂输出收敛、U1H18 raw_note需纠正、静态包非机器构造。接受委方指正：U1H15–U1H19重复同G1/候选/窗口，机器能力未同步；A负责。启动 `S01_M1R_WHOLE_MACHINE_ASSET_SYNTHESIS_AND_RECONSTRUCTIVE_CONSTRUCTION`：先实际读取§163/§171/§195/§230原始CSV/检查点与MAP/D01-D09/92格资产，交付ASSET_SYNTHESIS+新整机候选源码/规格+可执行有限验证，综合路由改变/连续再形成/后代自产比较/新旧继承失败反证；不再本地局部换窗，不自然/Stage；用户过程授权内部连续至D审计/硬边界。** [A裁决](decisions/A_U1H19_AUDIT_ADJUDICATION_AND_S01_M1R_WHOLE_MACHINE_ASSET_SYNTHESIS_RECONSTRUCTION_DIRECTION.md)
 

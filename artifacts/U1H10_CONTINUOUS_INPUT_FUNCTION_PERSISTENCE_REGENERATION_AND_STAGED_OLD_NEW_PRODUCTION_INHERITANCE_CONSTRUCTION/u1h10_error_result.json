@@ -1,0 +1,29 @@
+{
+  "actual_g1_record_44_metadata": {
+    "profile": "unified",
+    "segment": "store/writer/segments/000000696321-000000696592.jsonl.gz",
+    "tick": 40965
+  },
+  "candidate_sha256": "bc94df27a6e6956c7fa225d4dce15f3c10ec9f61a25df77c75077607f38eacae",
+  "command": "U1H10_PREREG_COMMIT=31255a75ccbc2e6ebefcd3515f716d7565659ab1 python3 -I artifacts/U1H10_CONTINUOUS_INPUT_FUNCTION_PERSISTENCE_REGENERATION_AND_STAGED_OLD_NEW_PRODUCTION_INHERITANCE_CONSTRUCTION/u1h10_runner.py",
+  "contract_sha256": "293bf7fff93a48c4e84bf609a5165a3e7bd1b679028b6e6a4a133a694f0b3752",
+  "error_type": "AssertionError opening metadata mismatch (segment typo in pre-registered runner/opening descriptor)",
+  "handling": "Per A U1H10 rule errors as-is stop back to A: no prereg/runner/candidate edit, no rerun, no result/ledger fabricated; error evidence committed and task stopped back to A.",
+  "input_baseline_commit": "4edd21c5b2fc5e5967e216f32bac41f20fd410c2",
+  "pins_sha256": "3e48b54f5863301e8874712dc4e401fc70b95f2a08d69cf0009baaa12f562212",
+  "pre_registration_files_modified_after_prereg_commit": false,
+  "pre_registration_separate_commit_sha": "31255a75ccbc2e6ebefcd3515f716d7565659ab1",
+  "preregistered_opening": {
+    "idx": 44,
+    "profile": "unified",
+    "segment": "store/writer/segments/000000694961-000000695232.jsonl.gz",
+    "tick": 40965
+  },
+  "result_or_ledger_written": false,
+  "role": "B/C/Codex",
+  "runner_sha256": "1dc6837c9f5e93070337583cbbb02dcdfd9931a7442eeac302f1f5ab4d0c467b",
+  "status": "U1H10_PREFLIGHT_OPENING_METADATA_ERROR_NO_TRANSITION_EXECUTED_STOPPED_BACK_TO_A",
+  "task": "U1H10_CONTINUOUS_INPUT_FUNCTION_PERSISTENCE_REGENERATION_AND_STAGED_OLD_NEW_PRODUCTION_INHERITANCE_CONSTRUCTION",
+  "traceback": "Traceback (most recent call last):\n  File \".../u1h10_runner.py\", line 484, in <module>\n    main()\n  File \".../u1h10_runner.py\", line 380, in main\n    raise AssertionError((\"opening mismatch\", op))",
+  "transitions_executed": 0
+}

@@ -1,0 +1,356 @@
+{
+  "closure_bad_events": [
+    {
+      "arm": "candidate_mav_actual",
+      "consumer_instances": 3,
+      "fields": [
+        [
+          1,
+          2
+        ]
+      ],
+      "read_occurrences": 3,
+      "step": 0
+    },
+    {
+      "arm": "candidate_mav_actual",
+      "consumer_instances": 3,
+      "fields": [
+        [
+          1,
+          2
+        ]
+      ],
+      "read_occurrences": 3,
+      "step": 3
+    },
+    {
+      "arm": "candidate_mav_variant0",
+      "consumer_instances": 3,
+      "fields": [
+        [
+          1,
+          2
+        ]
+      ],
+      "read_occurrences": 3,
+      "step": 0
+    },
+    {
+      "arm": "candidate_mav_variant0",
+      "consumer_instances": 3,
+      "fields": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          56
+        ]
+      ],
+      "read_occurrences": 6,
+      "step": 3
+    }
+  ],
+  "constructed_dangling_negative": {
+    "accepted": [
+      [
+        1,
+        64
+      ]
+    ],
+    "closure": [
+      [
+        1,
+        64,
+        1,
+        27,
+        2,
+        0
+      ]
+    ],
+    "conflicts": [
+      [
+        0,
+        4
+      ]
+    ]
+  },
+  "fingerprints": {
+    "analyze_u1h7.py": "e3ffcb664b7b63309097991fa5c0ab943d3f4729b895d4f1dcb3d28654ac29c4",
+    "test_u1h7.py": "c5518acbfb7ebf31dd245ab703d271d58018e40eb9a27571d4b728898e0a0d00",
+    "u1h7_analysis_result.json": "3cdbf89c57caec9ed16e674e8efc19fb58318506a5fab4ff5e6ee1b3773a7288"
+  },
+  "lost_old_signature_count": [
+    0,
+    1,
+    1,
+    0
+  ],
+  "mapping_facts": [
+    {
+      "actor": 1,
+      "address": 64,
+      "arm": "candidate_mav_actual",
+      "final_P0": 18,
+      "source_X": 0,
+      "source_field": [
+        1,
+        27
+      ],
+      "source_final": 2,
+      "source_matches_final": true,
+      "source_native_consumed": false,
+      "source_selected": 2,
+      "source_value_aliases_X": false,
+      "step": 0,
+      "target_native_consumed": true
+    },
+    {
+      "actor": 1,
+      "address": 68,
+      "arm": "candidate_mav_actual",
+      "final_P0": 18,
+      "source_X": 0,
+      "source_field": [
+        1,
+        27
+      ],
+      "source_final": 2,
+      "source_matches_final": true,
+      "source_native_consumed": false,
+      "source_selected": 2,
+      "source_value_aliases_X": false,
+      "step": 0,
+      "target_native_consumed": true
+    },
+    {
+      "actor": 1,
+      "address": 72,
+      "arm": "candidate_mav_actual",
+      "final_P0": 18,
+      "source_X": 0,
+      "source_field": [
+        1,
+        27
+      ],
+      "source_final": 2,
+      "source_matches_final": true,
+      "source_native_consumed": false,
+      "source_selected": 2,
+      "source_value_aliases_X": false,
+      "step": 0,
+      "target_native_consumed": true
+    },
+    {
+      "actor": 1,
+      "address": 64,
+      "arm": "candidate_mav_actual",
+      "final_P0": 30,
+      "source_X": 0,
+      "source_field": [
+        1,
+        56
+      ],
+      "source_final": 2,
+      "source_matches_final": true,
+      "source_native_consumed": false,
+      "source_selected": 2,
+      "source_value_aliases_X": false,
+      "step": 3,
+      "target_native_consumed": true
+    },
+    {
+      "actor": 1,
+      "address": 68,
+      "arm": "candidate_mav_actual",
+      "final_P0": 30,
+      "source_X": 0,
+      "source_field": [
+        1,
+        56
+      ],
+      "source_final": 2,
+      "source_matches_final": true,
+      "source_native_consumed": false,
+      "source_selected": 2,
+      "source_value_aliases_X": false,
+      "step": 3,
+      "target_native_consumed": true
+    },
+    {
+      "actor": 1,
+      "address": 72,
+      "arm": "candidate_mav_actual",
+      "final_P0": 30,
+      "source_X": 0,
+      "source_field": [
+        1,
+        56
+      ],
+      "source_final": 2,
+      "source_matches_final": true,
+      "source_native_consumed": false,
+      "source_selected": 2,
+      "source_value_aliases_X": false,
+      "step": 3,
+      "target_native_consumed": true
+    },
+    {
+      "actor": 1,
+      "address": 64,
+      "arm": "candidate_mav_variant0",
+      "final_P0": 18,
+      "source_X": 0,
+      "source_field": [
+        1,
+        27
+      ],
+      "source_final": 2,
+      "source_matches_final": false,
+      "source_native_consumed": false,
+      "source_selected": 0,
+      "source_value_aliases_X": true,
+      "step": 0,
+      "target_native_consumed": true
+    },
+    {
+      "actor": 1,
+      "address": 68,
+      "arm": "candidate_mav_variant0",
+      "final_P0": 18,
+      "source_X": 0,
+      "source_field": [
+        1,
+        27
+      ],
+      "source_final": 2,
+      "source_matches_final": false,
+      "source_native_consumed": false,
+      "source_selected": 0,
+      "source_value_aliases_X": true,
+      "step": 0,
+      "target_native_consumed": true
+    },
+    {
+      "actor": 1,
+      "address": 72,
+      "arm": "candidate_mav_variant0",
+      "final_P0": 18,
+      "source_X": 0,
+      "source_field": [
+        1,
+        27
+      ],
+      "source_final": 2,
+      "source_matches_final": false,
+      "source_native_consumed": false,
+      "source_selected": 0,
+      "source_value_aliases_X": true,
+      "step": 0,
+      "target_native_consumed": true
+    },
+    {
+      "actor": 1,
+      "address": 64,
+      "arm": "candidate_mav_variant0",
+      "final_P0": 30,
+      "source_X": 1,
+      "source_field": [
+        1,
+        56
+      ],
+      "source_final": 2,
+      "source_matches_final": false,
+      "source_native_consumed": false,
+      "source_selected": 0,
+      "source_value_aliases_X": false,
+      "step": 3,
+      "target_native_consumed": true
+    },
+    {
+      "actor": 1,
+      "address": 68,
+      "arm": "candidate_mav_variant0",
+      "final_P0": 30,
+      "source_X": 1,
+      "source_field": [
+        1,
+        56
+      ],
+      "source_final": 2,
+      "source_matches_final": false,
+      "source_native_consumed": false,
+      "source_selected": 0,
+      "source_value_aliases_X": false,
+      "step": 3,
+      "target_native_consumed": true
+    },
+    {
+      "actor": 1,
+      "address": 72,
+      "arm": "candidate_mav_variant0",
+      "final_P0": 30,
+      "source_X": 1,
+      "source_field": [
+        1,
+        56
+      ],
+      "source_final": 2,
+      "source_matches_final": false,
+      "source_native_consumed": false,
+      "source_selected": 0,
+      "source_value_aliases_X": false,
+      "step": 3,
+      "target_native_consumed": true
+    }
+  ],
+  "new_machine_transitions": 0,
+  "program_comparison": [
+    {
+      "actual_baseline_program_diffs": 0,
+      "actual_program_relation_changes": 0,
+      "actual_variant_program_diffs": 0,
+      "step": 0,
+      "variant_program_relation_changes": 0
+    },
+    {
+      "actual_baseline_program_diffs": 0,
+      "actual_program_relation_changes": 0,
+      "actual_variant_program_diffs": 0,
+      "step": 1,
+      "variant_program_relation_changes": 0
+    },
+    {
+      "actual_baseline_program_diffs": 0,
+      "actual_program_relation_changes": 0,
+      "actual_variant_program_diffs": 0,
+      "step": 2,
+      "variant_program_relation_changes": 0
+    },
+    {
+      "actual_baseline_program_diffs": 0,
+      "actual_program_relation_changes": 0,
+      "actual_variant_program_diffs": 0,
+      "step": 3,
+      "variant_program_relation_changes": 0
+    }
+  ],
+  "read_count": 664,
+  "value_support_cycle_countermodel": {
+    "accepted": [
+      [
+        1,
+        56
+      ],
+      [
+        1,
+        64
+      ]
+    ],
+    "not_native_history": true,
+    "rooted_producers": 0,
+    "value_support_violations": 0
+  }
+}

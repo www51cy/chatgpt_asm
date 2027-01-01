@@ -1,0 +1,517 @@
+{
+  "independent_scan": {
+    "candidates": [
+      {
+        "actor": 0,
+        "actual_changed_reads": [
+          [
+            1,
+            9
+          ]
+        ],
+        "address": 88,
+        "effect": [
+          [
+            [
+              1,
+              1
+            ],
+            1,
+            2
+          ],
+          [
+            [
+              1,
+              101
+            ],
+            0,
+            2244
+          ]
+        ],
+        "kind": "SEAL",
+        "new_writes": [
+          [
+            [
+              1,
+              1
+            ],
+            2
+          ],
+          [
+            [
+              1,
+              101
+            ],
+            2244
+          ]
+        ],
+        "old_only_changed_reads": [],
+        "old_writes": [
+          [
+            [
+              1,
+              1
+            ],
+            2
+          ],
+          [
+            [
+              1,
+              101
+            ],
+            2244
+          ]
+        ],
+        "opening": 258,
+        "tick": 2244
+      },
+      {
+        "actor": 1,
+        "actual_changed_reads": [
+          [
+            1,
+            9
+          ]
+        ],
+        "address": 84,
+        "effect": [
+          [
+            [
+              1,
+              4
+            ],
+            2,
+            1
+          ]
+        ],
+        "kind": "LOAD",
+        "new_writes": [
+          [
+            [
+              1,
+              4
+            ],
+            1
+          ]
+        ],
+        "old_only_changed_reads": [],
+        "old_writes": [
+          [
+            [
+              1,
+              4
+            ],
+            2
+          ]
+        ],
+        "opening": 261,
+        "tick": 2247
+      },
+      {
+        "actor": 1,
+        "actual_changed_reads": [
+          [
+            1,
+            27
+          ]
+        ],
+        "address": 64,
+        "effect": [],
+        "kind": "READ",
+        "new_writes": [
+          [
+            [
+              1,
+              4
+            ],
+            2
+          ]
+        ],
+        "old_only_changed_reads": [],
+        "old_writes": [
+          [
+            [
+              1,
+              4
+            ],
+            0
+          ]
+        ],
+        "opening": 288,
+        "tick": 4450
+      },
+      {
+        "actor": 1,
+        "actual_changed_reads": [
+          [
+            1,
+            27
+          ]
+        ],
+        "address": 68,
+        "effect": [],
+        "kind": "READ",
+        "new_writes": [
+          [
+            [
+              1,
+              4
+            ],
+            2
+          ]
+        ],
+        "old_only_changed_reads": [],
+        "old_writes": [
+          [
+            [
+              1,
+              4
+            ],
+            0
+          ]
+        ],
+        "opening": 288,
+        "tick": 4450
+      },
+      {
+        "actor": 1,
+        "actual_changed_reads": [
+          [
+            1,
+            27
+          ]
+        ],
+        "address": 72,
+        "effect": [],
+        "kind": "READ",
+        "new_writes": [
+          [
+            [
+              1,
+              4
+            ],
+            2
+          ]
+        ],
+        "old_only_changed_reads": [],
+        "old_writes": [
+          [
+            [
+              1,
+              4
+            ],
+            0
+          ]
+        ],
+        "opening": 288,
+        "tick": 4450
+      },
+      {
+        "actor": 1,
+        "actual_changed_reads": [
+          [
+            1,
+            39
+          ]
+        ],
+        "address": 64,
+        "effect": [],
+        "kind": "READ",
+        "new_writes": [
+          [
+            [
+              1,
+              4
+            ],
+            2
+          ]
+        ],
+        "old_only_changed_reads": [],
+        "old_writes": [
+          [
+            [
+              1,
+              4
+            ],
+            0
+          ]
+        ],
+        "opening": 292,
+        "tick": 4454
+      },
+      {
+        "actor": 1,
+        "actual_changed_reads": [
+          [
+            1,
+            39
+          ]
+        ],
+        "address": 68,
+        "effect": [],
+        "kind": "READ",
+        "new_writes": [
+          [
+            [
+              1,
+              4
+            ],
+            2
+          ]
+        ],
+        "old_only_changed_reads": [],
+        "old_writes": [
+          [
+            [
+              1,
+              4
+            ],
+            0
+          ]
+        ],
+        "opening": 292,
+        "tick": 4454
+      },
+      {
+        "actor": 1,
+        "actual_changed_reads": [
+          [
+            1,
+            39
+          ]
+        ],
+        "address": 72,
+        "effect": [],
+        "kind": "READ",
+        "new_writes": [
+          [
+            [
+              1,
+              4
+            ],
+            2
+          ]
+        ],
+        "old_only_changed_reads": [],
+        "old_writes": [
+          [
+            [
+              1,
+              4
+            ],
+            0
+          ]
+        ],
+        "opening": 292,
+        "tick": 4454
+      }
+    ],
+    "counts": {
+      "candidate_union_legal_events": 4,
+      "changed_kind": 0,
+      "changed_word": 0,
+      "changed_writes": 84,
+      "events": 280,
+      "first_accepted": 318,
+      "material_events": 34,
+      "material_fields": 43,
+      "new_keys": 0,
+      "new_offers": 524,
+      "old_offers": 745,
+      "touch_events": 5,
+      "verified_first_pass": 280
+    },
+    "excluded": {
+      "profile_or_tick": 39
+    },
+    "first_pass_program_changes": [],
+    "g1_sha": "4b938e583df5334783964badc241ccb0b234dada79842f7012c4936964fab04c",
+    "lost_offer_reasons": {
+      "not-live": 221
+    },
+    "profiles": {
+      "compat": 140,
+      "unified": 140
+    },
+    "records": 320,
+    "word_touches": [
+      {
+        "actor": 1,
+        "address": 28,
+        "opening": 45,
+        "post_opcode": 3,
+        "post_reason": "not-live",
+        "post_status": 3,
+        "postword": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "pre_reason": "seal-guard",
+        "pre_status": 2,
+        "preword": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "syntactically_supported": true,
+        "tick": 40967
+      },
+      {
+        "actor": 1,
+        "address": 28,
+        "opening": 76,
+        "post_opcode": 3,
+        "post_reason": "not-live",
+        "post_status": 3,
+        "postword": [
+          1,
+          0,
+          2,
+          2
+        ],
+        "pre_reason": "offered",
+        "pre_status": 2,
+        "preword": [
+          1,
+          2,
+          2,
+          2
+        ],
+        "syntactically_supported": true,
+        "tick": 41062
+      },
+      {
+        "actor": 1,
+        "address": 0,
+        "opening": 78,
+        "post_opcode": 1,
+        "post_reason": "not-live",
+        "post_status": 3,
+        "postword": [
+          0,
+          1,
+          2,
+          1
+        ],
+        "pre_reason": "unsupported-control",
+        "pre_status": 2,
+        "preword": [
+          2,
+          1,
+          2,
+          1
+        ],
+        "syntactically_supported": true,
+        "tick": 41064
+      },
+      {
+        "actor": 1,
+        "address": 28,
+        "opening": 125,
+        "post_opcode": 6,
+        "post_reason": "not-live",
+        "post_status": 3,
+        "postword": [
+          2,
+          0,
+          0,
+          2
+        ],
+        "pre_reason": "unsupported-control",
+        "pre_status": 2,
+        "preword": [
+          2,
+          2,
+          0,
+          2
+        ],
+        "syntactically_supported": true,
+        "tick": 41287
+      },
+      {
+        "actor": 1,
+        "address": 28,
+        "opening": 233,
+        "post_opcode": 6,
+        "post_reason": "not-live",
+        "post_status": 3,
+        "postword": [
+          2,
+          0,
+          0,
+          2
+        ],
+        "pre_reason": "unsupported-control",
+        "pre_status": 2,
+        "preword": [
+          2,
+          1,
+          0,
+          2
+        ],
+        "syntactically_supported": true,
+        "tick": 42019
+      }
+    ]
+  },
+  "machine_transitions": 0,
+  "provenance_counterexample": {
+    "after": {
+      "accepted_count": 2,
+      "ok": false,
+      "root_reachable_count": 1,
+      "root_reachable_ids": [
+        "Q"
+      ],
+      "stage_write_fields": 2,
+      "violations": [
+        {
+          "field": [
+            0,
+            9
+          ],
+          "id": "C",
+          "producer": "P",
+          "reason": "dangling_producer",
+          "value": 1
+        },
+        {
+          "id": "C",
+          "reason": "unrooted_relation"
+        }
+      ]
+    },
+    "any_survives": true,
+    "before": {
+      "accepted_count": 4,
+      "ok": true,
+      "root_reachable_count": 4,
+      "root_reachable_ids": [
+        "C",
+        "D",
+        "P",
+        "Q"
+      ],
+      "stage_write_fields": 2,
+      "violations": []
+    },
+    "conflict_field": [
+      0,
+      10
+    ],
+    "graph_only": true,
+    "rejected": [
+      "P",
+      "D"
+    ],
+    "survivors": [
+      "Q",
+      "C"
+    ],
+    "validator_result_not_enforced_in_evolve": true
+  },
+  "reviewed": "8f2785f3a7e7323f50930f97adfb832c8067fdb3"
+}

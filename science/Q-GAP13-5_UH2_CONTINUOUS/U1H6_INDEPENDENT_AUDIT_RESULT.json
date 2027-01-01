@@ -1,0 +1,1107 @@
+{
+  "actual_persistent_p0_at_first_mapping": 18,
+  "comparisons": [
+    {
+      "actual_first_pass_all_survive": true,
+      "actual_new_first_pass": [],
+      "actual_source_p0": 18,
+      "actual_vs_baseline": [
+        [
+          1,
+          4,
+          0,
+          2
+        ]
+      ],
+      "actual_vs_variant": [
+        [
+          1,
+          4,
+          0,
+          2
+        ]
+      ],
+      "baseline_missing_first_pass": [],
+      "step": 0,
+      "tick": 4450,
+      "variant_source_p0": 18
+    },
+    {
+      "actual_first_pass_all_survive": true,
+      "actual_new_first_pass": [
+        [
+          1,
+          56,
+          "WRITE",
+          "[[[1, 27], 0]]"
+        ]
+      ],
+      "actual_source_p0": 47,
+      "actual_vs_baseline": [
+        [
+          1,
+          4,
+          0,
+          1
+        ]
+      ],
+      "actual_vs_variant": [
+        [
+          1,
+          4,
+          0,
+          1
+        ]
+      ],
+      "baseline_missing_first_pass": [
+        [
+          1,
+          76,
+          "LOAD",
+          "[[[1, 4], 1]]"
+        ]
+      ],
+      "step": 1,
+      "tick": 4451,
+      "variant_source_p0": 47
+    },
+    {
+      "actual_first_pass_all_survive": true,
+      "actual_new_first_pass": [
+        [
+          1,
+          56,
+          "WRITE",
+          "[[[1, 56], 0]]"
+        ]
+      ],
+      "actual_source_p0": 47,
+      "actual_vs_baseline": [
+        [
+          1,
+          56,
+          0,
+          1
+        ]
+      ],
+      "actual_vs_variant": [
+        [
+          1,
+          56,
+          0,
+          1
+        ]
+      ],
+      "baseline_missing_first_pass": [
+        [
+          1,
+          56,
+          "WRITE",
+          "[[[1, 56], 1]]"
+        ]
+      ],
+      "step": 2,
+      "tick": 4452,
+      "variant_source_p0": 47
+    },
+    {
+      "actual_first_pass_all_survive": true,
+      "actual_new_first_pass": [],
+      "actual_source_p0": 30,
+      "actual_vs_baseline": [
+        [
+          1,
+          55,
+          0,
+          1
+        ]
+      ],
+      "actual_vs_variant": [
+        [
+          1,
+          4,
+          2,
+          1
+        ],
+        [
+          1,
+          55,
+          0,
+          1
+        ]
+      ],
+      "baseline_missing_first_pass": [],
+      "step": 3,
+      "tick": 4453,
+      "variant_source_p0": 30
+    }
+  ],
+  "counts": {
+    "baseline_matches": 4,
+    "events": 12,
+    "first_offered": 180,
+    "mapped_accepted": 12,
+    "mapped_offered": 12
+  },
+  "fingerprints": {
+    "U1H6_PREREGISTRATION.md": "cf3dd6f6107304e85895bea5234503ea414c242e208cbd866205eee40f05db3e",
+    "candidate/candidate_mav1.py": "8f91f1096c69bfdcd1b92bc3ef94a19864f28e3b4f9c9db344dae226383d9cdf",
+    "u1h6_events.jsonl.gz": "e4425b89bc796d44e944d4ce399b7fe651339bd8a4dd44bb27be42c896c841f8",
+    "u1h6_pins.json": "4d2d0546c5526244f9e236ed5f4ed9d88c187d6d0b4797811d9eed4d8b8d50c2",
+    "u1h6_result.json": "c96ff40f05ccb9e2c40cfd1cb75f14adbc82ff1e5276b22b72651490092521e6",
+    "u1h6_runner.py": "7f9dbeb41ac2475fcd6c603845754a0b70c0d8d1af463e25b25188c407b479a0"
+  },
+  "mapping_consumption": [
+    {
+      "actor": 1,
+      "actual_frozen_consumed": [
+        [
+          [
+            1,
+            1
+          ],
+          2
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          2
+        ],
+        [
+          [
+            1,
+            11
+          ],
+          0
+        ],
+        [
+          [
+            1,
+            73
+          ],
+          0
+        ],
+        [
+          [
+            1,
+            74
+          ],
+          1
+        ],
+        [
+          [
+            1,
+            75
+          ],
+          2
+        ],
+        [
+          [
+            1,
+            76
+          ],
+          0
+        ]
+      ],
+      "actual_value": 2,
+      "address": 64,
+      "arm": "candidate_mav_actual",
+      "persistent_p0": 18,
+      "selected": 2,
+      "source": [
+        1,
+        27
+      ],
+      "source_in_frozen_consumed": false,
+      "step": 0,
+      "target": [
+        1,
+        11
+      ],
+      "view_p0": 2,
+      "writes": [
+        [
+          [
+            1,
+            4
+          ],
+          0
+        ]
+      ]
+    },
+    {
+      "actor": 1,
+      "actual_frozen_consumed": [
+        [
+          [
+            1,
+            1
+          ],
+          2
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          2
+        ],
+        [
+          [
+            1,
+            11
+          ],
+          0
+        ],
+        [
+          [
+            1,
+            77
+          ],
+          0
+        ],
+        [
+          [
+            1,
+            78
+          ],
+          1
+        ],
+        [
+          [
+            1,
+            79
+          ],
+          0
+        ],
+        [
+          [
+            1,
+            80
+          ],
+          0
+        ]
+      ],
+      "actual_value": 2,
+      "address": 68,
+      "arm": "candidate_mav_actual",
+      "persistent_p0": 18,
+      "selected": 2,
+      "source": [
+        1,
+        27
+      ],
+      "source_in_frozen_consumed": false,
+      "step": 0,
+      "target": [
+        1,
+        11
+      ],
+      "view_p0": 2,
+      "writes": [
+        [
+          [
+            1,
+            4
+          ],
+          0
+        ]
+      ]
+    },
+    {
+      "actor": 1,
+      "actual_frozen_consumed": [
+        [
+          [
+            1,
+            1
+          ],
+          2
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          2
+        ],
+        [
+          [
+            1,
+            11
+          ],
+          0
+        ],
+        [
+          [
+            1,
+            81
+          ],
+          0
+        ],
+        [
+          [
+            1,
+            82
+          ],
+          1
+        ],
+        [
+          [
+            1,
+            83
+          ],
+          0
+        ],
+        [
+          [
+            1,
+            84
+          ],
+          2
+        ]
+      ],
+      "actual_value": 2,
+      "address": 72,
+      "arm": "candidate_mav_actual",
+      "persistent_p0": 18,
+      "selected": 2,
+      "source": [
+        1,
+        27
+      ],
+      "source_in_frozen_consumed": false,
+      "step": 0,
+      "target": [
+        1,
+        11
+      ],
+      "view_p0": 2,
+      "writes": [
+        [
+          [
+            1,
+            4
+          ],
+          0
+        ]
+      ]
+    },
+    {
+      "actor": 1,
+      "actual_frozen_consumed": [
+        [
+          [
+            1,
+            1
+          ],
+          2
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          2
+        ],
+        [
+          [
+            1,
+            11
+          ],
+          2
+        ],
+        [
+          [
+            1,
+            73
+          ],
+          0
+        ],
+        [
+          [
+            1,
+            74
+          ],
+          1
+        ],
+        [
+          [
+            1,
+            75
+          ],
+          2
+        ],
+        [
+          [
+            1,
+            76
+          ],
+          0
+        ]
+      ],
+      "actual_value": 2,
+      "address": 64,
+      "arm": "candidate_mav_actual",
+      "persistent_p0": 30,
+      "selected": 2,
+      "source": [
+        1,
+        56
+      ],
+      "source_in_frozen_consumed": false,
+      "step": 3,
+      "target": [
+        1,
+        11
+      ],
+      "view_p0": 2,
+      "writes": [
+        [
+          [
+            1,
+            4
+          ],
+          2
+        ]
+      ]
+    },
+    {
+      "actor": 1,
+      "actual_frozen_consumed": [
+        [
+          [
+            1,
+            1
+          ],
+          2
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          2
+        ],
+        [
+          [
+            1,
+            11
+          ],
+          2
+        ],
+        [
+          [
+            1,
+            77
+          ],
+          0
+        ],
+        [
+          [
+            1,
+            78
+          ],
+          1
+        ],
+        [
+          [
+            1,
+            79
+          ],
+          0
+        ],
+        [
+          [
+            1,
+            80
+          ],
+          0
+        ]
+      ],
+      "actual_value": 2,
+      "address": 68,
+      "arm": "candidate_mav_actual",
+      "persistent_p0": 30,
+      "selected": 2,
+      "source": [
+        1,
+        56
+      ],
+      "source_in_frozen_consumed": false,
+      "step": 3,
+      "target": [
+        1,
+        11
+      ],
+      "view_p0": 2,
+      "writes": [
+        [
+          [
+            1,
+            4
+          ],
+          2
+        ]
+      ]
+    },
+    {
+      "actor": 1,
+      "actual_frozen_consumed": [
+        [
+          [
+            1,
+            1
+          ],
+          2
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          2
+        ],
+        [
+          [
+            1,
+            11
+          ],
+          2
+        ],
+        [
+          [
+            1,
+            81
+          ],
+          0
+        ],
+        [
+          [
+            1,
+            82
+          ],
+          1
+        ],
+        [
+          [
+            1,
+            83
+          ],
+          0
+        ],
+        [
+          [
+            1,
+            84
+          ],
+          2
+        ]
+      ],
+      "actual_value": 2,
+      "address": 72,
+      "arm": "candidate_mav_actual",
+      "persistent_p0": 30,
+      "selected": 2,
+      "source": [
+        1,
+        56
+      ],
+      "source_in_frozen_consumed": false,
+      "step": 3,
+      "target": [
+        1,
+        11
+      ],
+      "view_p0": 2,
+      "writes": [
+        [
+          [
+            1,
+            4
+          ],
+          2
+        ]
+      ]
+    },
+    {
+      "actor": 1,
+      "actual_frozen_consumed": [
+        [
+          [
+            1,
+            1
+          ],
+          2
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          0
+        ],
+        [
+          [
+            1,
+            9
+          ],
+          2
+        ],
+        [
+          [
+            1,
+            73
+          ],
+          0
+        ],
+        [
+          [
+            1,
+            74
+          ],
+          1
+        ],
+        [
+          [
+            1,
+            75
+          ],
+          2
+        ],
+        [
+          [
+            1,
+            76
+          ],
+          0
+        ]
+      ],
+      "actual_value": 2,
+      "address": 64,
+      "arm": "candidate_mav_variant0",
+      "persistent_p0": 18,
+      "selected": 0,
+      "source": [
+        1,
+        27
+      ],
+      "source_in_frozen_consumed": false,
+      "step": 0,
+      "target": [
+        1,
+        9
+      ],
+      "view_p0": 0,
+      "writes": [
+        [
+          [
+            1,
+            4
+          ],
+          2
+        ]
+      ]
+    },
+    {
+      "actor": 1,
+      "actual_frozen_consumed": [
+        [
+          [
+            1,
+            1
+          ],
+          2
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          0
+        ],
+        [
+          [
+            1,
+            9
+          ],
+          2
+        ],
+        [
+          [
+            1,
+            77
+          ],
+          0
+        ],
+        [
+          [
+            1,
+            78
+          ],
+          1
+        ],
+        [
+          [
+            1,
+            79
+          ],
+          0
+        ],
+        [
+          [
+            1,
+            80
+          ],
+          0
+        ]
+      ],
+      "actual_value": 2,
+      "address": 68,
+      "arm": "candidate_mav_variant0",
+      "persistent_p0": 18,
+      "selected": 0,
+      "source": [
+        1,
+        27
+      ],
+      "source_in_frozen_consumed": false,
+      "step": 0,
+      "target": [
+        1,
+        9
+      ],
+      "view_p0": 0,
+      "writes": [
+        [
+          [
+            1,
+            4
+          ],
+          2
+        ]
+      ]
+    },
+    {
+      "actor": 1,
+      "actual_frozen_consumed": [
+        [
+          [
+            1,
+            1
+          ],
+          2
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          0
+        ],
+        [
+          [
+            1,
+            9
+          ],
+          2
+        ],
+        [
+          [
+            1,
+            81
+          ],
+          0
+        ],
+        [
+          [
+            1,
+            82
+          ],
+          1
+        ],
+        [
+          [
+            1,
+            83
+          ],
+          0
+        ],
+        [
+          [
+            1,
+            84
+          ],
+          2
+        ]
+      ],
+      "actual_value": 2,
+      "address": 72,
+      "arm": "candidate_mav_variant0",
+      "persistent_p0": 18,
+      "selected": 0,
+      "source": [
+        1,
+        27
+      ],
+      "source_in_frozen_consumed": false,
+      "step": 0,
+      "target": [
+        1,
+        9
+      ],
+      "view_p0": 0,
+      "writes": [
+        [
+          [
+            1,
+            4
+          ],
+          2
+        ]
+      ]
+    },
+    {
+      "actor": 1,
+      "actual_frozen_consumed": [
+        [
+          [
+            1,
+            1
+          ],
+          2
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          0
+        ],
+        [
+          [
+            1,
+            9
+          ],
+          1
+        ],
+        [
+          [
+            1,
+            73
+          ],
+          0
+        ],
+        [
+          [
+            1,
+            74
+          ],
+          1
+        ],
+        [
+          [
+            1,
+            75
+          ],
+          2
+        ],
+        [
+          [
+            1,
+            76
+          ],
+          0
+        ]
+      ],
+      "actual_value": 2,
+      "address": 64,
+      "arm": "candidate_mav_variant0",
+      "persistent_p0": 30,
+      "selected": 0,
+      "source": [
+        1,
+        56
+      ],
+      "source_in_frozen_consumed": false,
+      "step": 3,
+      "target": [
+        1,
+        9
+      ],
+      "view_p0": 0,
+      "writes": [
+        [
+          [
+            1,
+            4
+          ],
+          1
+        ]
+      ]
+    },
+    {
+      "actor": 1,
+      "actual_frozen_consumed": [
+        [
+          [
+            1,
+            1
+          ],
+          2
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          0
+        ],
+        [
+          [
+            1,
+            9
+          ],
+          1
+        ],
+        [
+          [
+            1,
+            77
+          ],
+          0
+        ],
+        [
+          [
+            1,
+            78
+          ],
+          1
+        ],
+        [
+          [
+            1,
+            79
+          ],
+          0
+        ],
+        [
+          [
+            1,
+            80
+          ],
+          0
+        ]
+      ],
+      "actual_value": 2,
+      "address": 68,
+      "arm": "candidate_mav_variant0",
+      "persistent_p0": 30,
+      "selected": 0,
+      "source": [
+        1,
+        56
+      ],
+      "source_in_frozen_consumed": false,
+      "step": 3,
+      "target": [
+        1,
+        9
+      ],
+      "view_p0": 0,
+      "writes": [
+        [
+          [
+            1,
+            4
+          ],
+          1
+        ]
+      ]
+    },
+    {
+      "actor": 1,
+      "actual_frozen_consumed": [
+        [
+          [
+            1,
+            1
+          ],
+          2
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          0
+        ],
+        [
+          [
+            1,
+            9
+          ],
+          1
+        ],
+        [
+          [
+            1,
+            81
+          ],
+          0
+        ],
+        [
+          [
+            1,
+            82
+          ],
+          1
+        ],
+        [
+          [
+            1,
+            83
+          ],
+          0
+        ],
+        [
+          [
+            1,
+            84
+          ],
+          2
+        ]
+      ],
+      "actual_value": 2,
+      "address": 72,
+      "arm": "candidate_mav_variant0",
+      "persistent_p0": 30,
+      "selected": 0,
+      "source": [
+        1,
+        56
+      ],
+      "source_in_frozen_consumed": false,
+      "step": 3,
+      "target": [
+        1,
+        9
+      ],
+      "view_p0": 0,
+      "writes": [
+        [
+          [
+            1,
+            4
+          ],
+          1
+        ]
+      ]
+    }
+  ],
+  "new_machine_transitions": 0,
+  "scope": "archived snapshots; no INPUT AGE GATE replay",
+  "source_final_equal_at_first_mapping": true
+}

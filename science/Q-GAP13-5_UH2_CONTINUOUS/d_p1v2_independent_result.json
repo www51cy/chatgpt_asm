@@ -1,0 +1,849 @@
+{
+  "frozen_core_pins": [],
+  "manifest_pins": 84,
+  "native_calls": 0,
+  "normal": {
+    "assignments": 33,
+    "credit": {
+      "GRANT": 53248,
+      "candidate_cost": 33,
+      "candidate_credit_per_assignment": 1,
+      "credit_after": 53215,
+      "d04_closed": false,
+      "legacy_credit": 53248,
+      "note": "explicit abstract credit debit per assignment; unique cells=28, explicit assignments=33; not D04 proof"
+    },
+    "files": [
+      "legacy_after.checkpoint",
+      "legacy_obs.json",
+      "poststate.checkpoint",
+      "prestate.checkpoint",
+      "result.json"
+    ],
+    "repeat": "P1V2_ALREADY_CONSUMED",
+    "status": "P1V2_COMPLETED",
+    "stub_calls": 1,
+    "unique": 28
+  },
+  "post_step_exception": {
+    "calls": 1,
+    "files": [
+      "result.json"
+    ],
+    "repeat": "P1V2_ALREADY_CONSUMED",
+    "status": "P1V2_STOP_UNEXPECTED_EXCEPTION"
+  },
+  "receipt_append_failure": {
+    "receipt_b_lines": 1,
+    "result_files": [
+      "legacy_after.checkpoint",
+      "legacy_obs.json",
+      "poststate.checkpoint",
+      "prestate.checkpoint",
+      "result.json"
+    ],
+    "status": "P1V2_COMPLETED"
+  },
+  "relation": {
+    "Q_coeff_sensitive": 24,
+    "V_eq_W_count": 1,
+    "cases": [
+      {
+        "R": [
+          0,
+          0,
+          0
+        ],
+        "V": [
+          0,
+          0,
+          0
+        ],
+        "W": [
+          2,
+          1,
+          2
+        ],
+        "change_Q_to_zero_changes": false,
+        "delete_product_changes": false,
+        "new_product": [
+          1,
+          2,
+          1
+        ],
+        "old_W_product": [
+          1,
+          2,
+          1
+        ]
+      },
+      {
+        "R": [
+          0,
+          0,
+          1
+        ],
+        "V": [
+          2,
+          2,
+          1
+        ],
+        "W": [
+          2,
+          1,
+          2
+        ],
+        "change_Q_to_zero_changes": true,
+        "delete_product_changes": true,
+        "new_product": [
+          2,
+          1,
+          1
+        ],
+        "old_W_product": [
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "R": [
+          0,
+          0,
+          2
+        ],
+        "V": [
+          1,
+          1,
+          2
+        ],
+        "W": [
+          2,
+          1,
+          2
+        ],
+        "change_Q_to_zero_changes": true,
+        "delete_product_changes": true,
+        "new_product": [
+          2,
+          1,
+          2
+        ],
+        "old_W_product": [
+          2,
+          0,
+          2
+        ]
+      },
+      {
+        "R": [
+          0,
+          1,
+          0
+        ],
+        "V": [
+          1,
+          2,
+          2
+        ],
+        "W": [
+          2,
+          1,
+          2
+        ],
+        "change_Q_to_zero_changes": true,
+        "delete_product_changes": true,
+        "new_product": [
+          0,
+          2,
+          2
+        ],
+        "old_W_product": [
+          2,
+          2,
+          0
+        ]
+      },
+      {
+        "R": [
+          0,
+          1,
+          1
+        ],
+        "V": [
+          0,
+          1,
+          0
+        ],
+        "W": [
+          2,
+          1,
+          2
+        ],
+        "change_Q_to_zero_changes": true,
+        "delete_product_changes": true,
+        "new_product": [
+          2,
+          0,
+          0
+        ],
+        "old_W_product": [
+          1,
+          1,
+          2
+        ]
+      },
+      {
+        "R": [
+          0,
+          1,
+          2
+        ],
+        "V": [
+          2,
+          0,
+          1
+        ],
+        "W": [
+          2,
+          1,
+          2
+        ],
+        "change_Q_to_zero_changes": true,
+        "delete_product_changes": true,
+        "new_product": [
+          0,
+          2,
+          2
+        ],
+        "old_W_product": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "R": [
+          0,
+          2,
+          0
+        ],
+        "V": [
+          2,
+          1,
+          1
+        ],
+        "W": [
+          2,
+          1,
+          2
+        ],
+        "change_Q_to_zero_changes": true,
+        "delete_product_changes": true,
+        "new_product": [
+          0,
+          0,
+          2
+        ],
+        "old_W_product": [
+          0,
+          2,
+          2
+        ]
+      },
+      {
+        "R": [
+          0,
+          2,
+          1
+        ],
+        "V": [
+          1,
+          0,
+          2
+        ],
+        "W": [
+          2,
+          1,
+          2
+        ],
+        "change_Q_to_zero_changes": true,
+        "delete_product_changes": true,
+        "new_product": [
+          0,
+          0,
+          1
+        ],
+        "old_W_product": [
+          2,
+          1,
+          1
+        ]
+      },
+      {
+        "R": [
+          0,
+          2,
+          2
+        ],
+        "V": [
+          0,
+          2,
+          0
+        ],
+        "W": [
+          2,
+          1,
+          2
+        ],
+        "change_Q_to_zero_changes": true,
+        "delete_product_changes": true,
+        "new_product": [
+          2,
+          1,
+          1
+        ],
+        "old_W_product": [
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "R": [
+          1,
+          0,
+          0
+        ],
+        "V": [
+          2,
+          1,
+          2
+        ],
+        "W": [
+          2,
+          1,
+          2
+        ],
+        "change_Q_to_zero_changes": true,
+        "delete_product_changes": true,
+        "new_product": [
+          1,
+          0,
+          0
+        ],
+        "old_W_product": [
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "R": [
+          1,
+          0,
+          1
+        ],
+        "V": [
+          1,
+          0,
+          0
+        ],
+        "W": [
+          2,
+          1,
+          2
+        ],
+        "change_Q_to_zero_changes": true,
+        "delete_product_changes": true,
+        "new_product": [
+          0,
+          0,
+          2
+        ],
+        "old_W_product": [
+          0,
+          2,
+          2
+        ]
+      },
+      {
+        "R": [
+          1,
+          0,
+          2
+        ],
+        "V": [
+          0,
+          2,
+          1
+        ],
+        "W": [
+          2,
+          1,
+          2
+        ],
+        "change_Q_to_zero_changes": true,
+        "delete_product_changes": true,
+        "new_product": [
+          1,
+          1,
+          2
+        ],
+        "old_W_product": [
+          2,
+          1,
+          1
+        ]
+      },
+      {
+        "R": [
+          1,
+          1,
+          0
+        ],
+        "V": [
+          0,
+          0,
+          1
+        ],
+        "W": [
+          2,
+          1,
+          2
+        ],
+        "change_Q_to_zero_changes": true,
+        "delete_product_changes": true,
+        "new_product": [
+          2,
+          1,
+          2
+        ],
+        "old_W_product": [
+          2,
+          0,
+          2
+        ]
+      },
+      {
+        "R": [
+          1,
+          1,
+          1
+        ],
+        "V": [
+          2,
+          2,
+          2
+        ],
+        "W": [
+          2,
+          1,
+          2
+        ],
+        "change_Q_to_zero_changes": false,
+        "delete_product_changes": true,
+        "new_product": [
+          2,
+          0,
+          2
+        ],
+        "old_W_product": [
+          1,
+          2,
+          1
+        ]
+      },
+      {
+        "R": [
+          1,
+          1,
+          2
+        ],
+        "V": [
+          1,
+          1,
+          0
+        ],
+        "W": [
+          2,
+          1,
+          2
+        ],
+        "change_Q_to_zero_changes": true,
+        "delete_product_changes": true,
+        "new_product": [
+          1,
+          0,
+          0
+        ],
+        "old_W_product": [
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "R": [
+          1,
+          2,
+          0
+        ],
+        "V": [
+          1,
+          2,
+          0
+        ],
+        "W": [
+          2,
+          1,
+          2
+        ],
+        "change_Q_to_zero_changes": true,
+        "delete_product_changes": true,
+        "new_product": [
+          1,
+          0,
+          0
+        ],
+        "old_W_product": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "R": [
+          1,
+          2,
+          1
+        ],
+        "V": [
+          0,
+          1,
+          1
+        ],
+        "W": [
+          2,
+          1,
+          2
+        ],
+        "change_Q_to_zero_changes": true,
+        "delete_product_changes": true,
+        "new_product": [
+          2,
+          1,
+          1
+        ],
+        "old_W_product": [
+          2,
+          2,
+          0
+        ]
+      },
+      {
+        "R": [
+          1,
+          2,
+          2
+        ],
+        "V": [
+          2,
+          0,
+          2
+        ],
+        "W": [
+          2,
+          1,
+          2
+        ],
+        "change_Q_to_zero_changes": true,
+        "delete_product_changes": true,
+        "new_product": [
+          2,
+          0,
+          0
+        ],
+        "old_W_product": [
+          1,
+          1,
+          2
+        ]
+      },
+      {
+        "R": [
+          2,
+          0,
+          0
+        ],
+        "V": [
+          1,
+          2,
+          1
+        ],
+        "W": [
+          2,
+          1,
+          2
+        ],
+        "change_Q_to_zero_changes": true,
+        "delete_product_changes": true,
+        "new_product": [
+          2,
+          0,
+          0
+        ],
+        "old_W_product": [
+          1,
+          1,
+          2
+        ]
+      },
+      {
+        "R": [
+          2,
+          0,
+          1
+        ],
+        "V": [
+          0,
+          1,
+          2
+        ],
+        "W": [
+          2,
+          1,
+          2
+        ],
+        "change_Q_to_zero_changes": true,
+        "delete_product_changes": true,
+        "new_product": [
+          2,
+          1,
+          1
+        ],
+        "old_W_product": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "R": [
+          2,
+          0,
+          2
+        ],
+        "V": [
+          2,
+          0,
+          0
+        ],
+        "W": [
+          2,
+          1,
+          2
+        ],
+        "change_Q_to_zero_changes": true,
+        "delete_product_changes": true,
+        "new_product": [
+          1,
+          0,
+          0
+        ],
+        "old_W_product": [
+          2,
+          2,
+          0
+        ]
+      },
+      {
+        "R": [
+          2,
+          1,
+          0
+        ],
+        "V": [
+          2,
+          1,
+          0
+        ],
+        "W": [
+          2,
+          1,
+          2
+        ],
+        "change_Q_to_zero_changes": true,
+        "delete_product_changes": true,
+        "new_product": [
+          2,
+          2,
+          0
+        ],
+        "old_W_product": [
+          2,
+          1,
+          1
+        ]
+      },
+      {
+        "R": [
+          2,
+          1,
+          1
+        ],
+        "V": [
+          1,
+          0,
+          1
+        ],
+        "W": [
+          2,
+          1,
+          2
+        ],
+        "change_Q_to_zero_changes": true,
+        "delete_product_changes": true,
+        "new_product": [
+          0,
+          2,
+          2
+        ],
+        "old_W_product": [
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "R": [
+          2,
+          1,
+          2
+        ],
+        "V": [
+          0,
+          2,
+          2
+        ],
+        "W": [
+          2,
+          1,
+          2
+        ],
+        "change_Q_to_zero_changes": true,
+        "delete_product_changes": true,
+        "new_product": [
+          0,
+          0,
+          2
+        ],
+        "old_W_product": [
+          0,
+          2,
+          2
+        ]
+      },
+      {
+        "R": [
+          2,
+          2,
+          0
+        ],
+        "V": [
+          0,
+          0,
+          2
+        ],
+        "W": [
+          2,
+          1,
+          2
+        ],
+        "change_Q_to_zero_changes": true,
+        "delete_product_changes": true,
+        "new_product": [
+          0,
+          2,
+          2
+        ],
+        "old_W_product": [
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "R": [
+          2,
+          2,
+          1
+        ],
+        "V": [
+          2,
+          2,
+          0
+        ],
+        "W": [
+          2,
+          1,
+          2
+        ],
+        "change_Q_to_zero_changes": true,
+        "delete_product_changes": true,
+        "new_product": [
+          2,
+          1,
+          2
+        ],
+        "old_W_product": [
+          2,
+          0,
+          2
+        ]
+      },
+      {
+        "R": [
+          2,
+          2,
+          2
+        ],
+        "V": [
+          1,
+          1,
+          1
+        ],
+        "W": [
+          2,
+          1,
+          2
+        ],
+        "change_Q_to_zero_changes": false,
+        "delete_product_changes": true,
+        "new_product": [
+          0,
+          1,
+          0
+        ],
+        "old_W_product": [
+          1,
+          2,
+          1
+        ]
+      }
+    ],
+    "delete_product_sensitive": 26,
+    "delete_sensitive_but_Q_coeff_insensitive_count": 2,
+    "output_eq_W_count": 2
+  },
+  "step_exception": {
+    "actual_stub_calls": 1,
+    "files": [
+      "prestate.checkpoint",
+      "result.json"
+    ],
+    "repeat": "P1V2_ALREADY_CONSUMED",
+    "reported_calls": 0,
+    "status": "P1V2_STOP_LEGACY_EXCEPTION"
+  }
+}

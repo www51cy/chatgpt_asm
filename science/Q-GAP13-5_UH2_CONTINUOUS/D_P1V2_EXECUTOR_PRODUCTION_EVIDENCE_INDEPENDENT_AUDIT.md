@@ -1,0 +1,28 @@
+# D P1-v2 independent admission audit
+
+Verdict **LIMITED_ACCEPTANCE_P1V2_MOCK_CORRECTIONS_BLOCKED_EXACT_ADMISSION_AND_FAILURE_EVIDENCE**.
+Reviewed main 398c54689938b45396a99635029b9d66b88cfaa3; delta from D P1 dbe015e127004c1a66fa0746332d24e909d48b19: three commits, 16 paths, A 70c2e974/cacd05bb and B/C/Codex 398c5468. A explicitly permits declared product-type alternative V, zero-native only, one corrected package, stop on remaining hard constraints. No frozen changes; no genuine live sentinel, no native authorization/step/replay. No new natural candidate or D04/Stage9/10.
+
+## Accepted correction and verification
+
+104 paths re-fetched from exact reviewed commit; submitted P1V2_TESTS_PASS; checker 88 pins, executor 84 manifest pins verified. Executor SHA256 8d585dfb9bed9ab288275969af49f223e36c81aa4c1fa6f714c181f892215286; core 2c99a114e92eb6875bdd92cdc8264ec50b89d919d865c48751fc6130eaab50d2; manifest ed6483244d24c5a69997a1c0b6a072e8870e37a3680ee3f981ed8c2bc88daacc; fixed synthetic prestate unchanged 7bc61ec7a4ba94d20bdde912fe49592ea53d2b296061c64cc939e62bf8c7179a.
+Independent verifier traps real u1r.step; zero calls. Normal temporary-root mock consumes once, repeat ALREADY_CONSUMED, one stub call; five evidence files exact size/hash and pre/legacy/post checkpoint canonical restore. 33 explicit assignments, 28 distinct cells, credit 53248->53215 in mock (abstract only). Stage1 explicitly writes/readbacks products, Stage2 reads them and forms V, blocked/mismatched product controls, protected write rejection and completion sensitivity gate accepted as local mock/control-flow design, not actual legal transition. Single-buffer archive gate accepted as scoped repair. No repeat of O1 or P1 archive scan.
+
+## D-P1V2-01 exact authority binding remains incomplete
+
+84 runtime pins contain zero paths under bases/U1-R. Imported frozen machine source/microprogram identity is not bound to expected reviewed SHA by this manifest; startup self-computed pins of u1r are not a comparison with externally authorized values. Sentinel binds executor self-hash, manifest and prestate but not exact reviewed commit or approved host/run authority; receipt only records actual hostname/pid. Local O_EXCL/fsync sentinel/receipts correctly stop repeat on same retained root, cooperative single-host trust only (not require distributed platform). Public template/constant token is not independent user authorization. Before any genuine native step, exact frozen physical source+ROM hashes and approved host/commit must be checked against independently approved values, not inferred from disk; no live claim created here.
+
+## D-P1V2-02 empirically reproduced exception/receipt gaps
+
+Independent isolated mock only, never actual step:
+- Raising step stub called once, result reports step_function_calls=0 because counter set only after return. Claim consumed and repeat denied; distinguish attempted call vs completed transition. Actual native exception must not be interpreted as zero budget consumption or silently retried.
+- Inject post-step overlay exception after stub returns a state and observation: STOP_UNEXPECTED_EXCEPTION, one stub call, but evidence_files only result.json; known pre, legacy-after and legacy_obs bytes LOST from returned evidence because outer catch finalizes with None. Claim consumed and second call denied. Violates A's available full boundary evidence obligation.
+- Inject final receipt append failure: P1V2_COMPLETED with receipt_b only one initial claim line, no final; exception swallowed. Normal evidence files present, budget consumed correctly, but false finalization success. No completed receipt claim should survive unacknowledged durable finalization. Similarly legacy checkpoint export suppresses exceptions. These are concrete failure-injection checks, not actual native trajectories. No requirement to restart any consumed budget.
+
+## D-P1V2-03 scientific relation distinction
+
+V is product relation X+2Y with X= A_R P+d, Y=A_R Q+d; V=A_R W in F3 (d+2d=0), W=P+2Q, new output E(V,R)=A_R^2 W+d, old E(W,R)=A_R W+d. Explicit relation change is allowed by A; valid local new material consumer, not preservation of O1 W behavior. Independent finite 27 R at archived fixed P=022/Q=110: V equals W at 1/27, consumer output equals old W output at 2/27. Deleting Y product changes output in 26/27; replacing Q coefficients with zero while still producing its affine output changes 24/27. At 111 and 222 product deletion sensitive but Q coefficient changes insensitive; at 222 new output010, old W121. Product-path causal sensitivity is legitimate but not necessarily sensitivity to new rule Q itself; cannot infer joint historical mechanism retention. Exact fixed prestate r0=2, runtime outcome not measured; this census is not a claim that the eventual one edge fails. Need label product contribution vs mechanistic coefficient identity; no renewed algebra round.
+
+## Decision and stop boundary
+
+Accept major engineering correction and local product consumer, not one native step authorization. D-P1V2-01 exact physical binding and D-P1V2-02 actual failure/receipt issues prevent admission under A's hard constraints; D-P1V2-03 bounds new V vs old W. Do not consume native budget, reuse old 68488 budget, attempt another synthetic permutation or default third executor cycle. A explicitly stipulated halt if corrected executor still fails hard constraints: return BLOCKED/NEGATIVE for CURRENT version; A decides closure or explicitly authorizes narrowly scoped exception for a minimal exact-authority/failure-finalization repair; no new experiment by D. No live claim created, no A documents or frozen files edited. This is an independent zero-native result, not actual single-edge physical evidence.

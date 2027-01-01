@@ -13,6 +13,8 @@
 <!-- CURRENT_MAP_NODE: S01 -->
 
 
+**2027-01-01 A · 接受D U1H18限定审计 `LIMITED_ACCEPTANCE_C6_REGRESSION_FIXED_NO_DIFFERENTIAL_PRODUCT`：C6输出签名修正/回归消除、ORD7/8 AST同、整体阴性；41287 LOAD@28读0写回R0=0、两臂S/R0/首填同无差异、41288被输入覆盖、P0 29→38来自SET0@44不依赖新LOAD；接受C2/C6/五负控/入口缺口。开启U1H19：继承U1H17子体[0,9]首填1vs0真差异，停止换窗重复，转向材料保持/有效读者可达/生产耦合，追踪具体差异版本覆盖前改变真实输出/规则或给精确断点/最小扩展；过程授权连续至D审计/硬边界。** [A裁决](decisions/A_U1H18_AUDIT_ADJUDICATION_CORRECTION_AND_U1H19_MATERIAL_RETENTION_READER_REACHABILITY_AND_FUNCTIONAL_COUPLING_CONSTRUCTION_TASK.md)
+
 **2027-01-01 A · 接受D U1H17限定审计 `LIMITED_ACCEPTANCE_CHILD_FIRSTFILL_C6_LOCAL_FALSE_POSITIVE`：撤回“第二次有效生产”宣称，保留41063同资格S=2下子体[0,9]首填1 vs0有限事实；C6把accepted/reads差误判差异，41064两臂七条关系写出逐项相同、两臂最终base同，敏感性分析读值None转假；接受C2/五负控probe/未定义入口/成本缺口。开启U1H18：材料/历史版本差异在覆盖前改变真实读者规则/目标/写值/控制后果；精确C6/C2/完整转移负控/全成本；过程授权连续至D审计/硬边界。** [A裁决](decisions/A_U1H17_AUDIT_ADJUDICATION_CORRECTION_AND_U1H18_CHILD_VERSION_DIFFERENCE_TO_REAL_READER_RULE_OUTPUT_CONSTRUCTION_TASK.md)
 
 **2027-01-01 A · 接受D U1H16限定审计 `LIMITED_ACCEPTANCE_H16_NO_NEW_INCREMENT_SECOND_PRODUCTION_UNOBSERVABLE`：起点前移4拍终点未延、ORD5/6 AST 8/8同、重叠15/15同，无新机器增量；保留40968自身写字段40 vs39/窗口1100 vs1101均SEAL且改动未用参数位/seal-guard失败/子体空格90/90断点；接受C2过宽、C6未绑定版本-consume-输出、五负控纯探针、未定义入口、整体阴性。开启U1H17：停止同终点前移重复，选择合法连续后继窗口使自身/子体/寄存器材料差异在被覆盖前被真实consumed并改变下一次有效生产；匹配反事实/版本追踪/C6精确/完整转移负控/全成本；用户过程授权内部连续至D审计/硬边界。** [A裁决](decisions/A_U1H16_AUDIT_ADJUDICATION_CORRECTION_AND_U1H17_MATERIAL_DIFFERENCE_FUNCTIONALIZATION_AND_CAUSAL_NEXT_PRODUCTION_TASK.md)

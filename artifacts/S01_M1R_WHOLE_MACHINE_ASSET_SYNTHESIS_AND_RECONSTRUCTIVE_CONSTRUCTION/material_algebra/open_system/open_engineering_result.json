@@ -1,0 +1,242 @@
+{
+  "age": {
+    "born_child_survives": true,
+    "releases": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ]
+  },
+  "formation": {
+    "absent_accepted": [
+      [
+        "HALT",
+        0,
+        0,
+        0,
+        null
+      ],
+      [
+        "HALT",
+        0,
+        10,
+        0,
+        null
+      ]
+    ],
+    "actual_accepted": [
+      [
+        "ALLOC",
+        0,
+        20,
+        1,
+        null
+      ],
+      [
+        "HALT",
+        0,
+        0,
+        0,
+        null
+      ],
+      [
+        "HALT",
+        0,
+        10,
+        0,
+        null
+      ],
+      [
+        "WRITE",
+        0,
+        30,
+        0,
+        0
+      ],
+      [
+        "WRITE",
+        0,
+        35,
+        0,
+        0
+      ]
+    ],
+    "changed_complete_words": [
+      [
+        0,
+        3,
+        [
+          2,
+          31,
+          4,
+          7,
+          0
+        ],
+        [
+          2,
+          79,
+          5,
+          62,
+          1
+        ]
+      ],
+      [
+        0,
+        4,
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          69,
+          0,
+          27,
+          42
+        ]
+      ],
+      [
+        0,
+        5,
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    ],
+    "final_material_differences": 21,
+    "relation_preimage_trit_differences": 19
+  },
+  "full_engineering_ticks": 46,
+  "ledger_sha256": "1e7770189c5f133ebbaa9739536a4d35e6d8f7093940d57fc4270cd1675dc8d9",
+  "life": {
+    "child_filled_trits": [
+      0,
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      50,
+      55,
+      60,
+      65,
+      70,
+      75,
+      80,
+      85,
+      90,
+      95,
+      100,
+      105,
+      110,
+      115,
+      120,
+      125,
+      130,
+      135,
+      140,
+      145,
+      150,
+      155,
+      160,
+      165,
+      170,
+      175,
+      180,
+      185,
+      190,
+      195,
+      200,
+      200,
+      200
+    ],
+    "child_writes": 81,
+    "distinct_child_fields": 40,
+    "events": [
+      [
+        1,
+        {
+          "actor": 0,
+          "kind": "ALLOC",
+          "raw": [
+            3,
+            0,
+            0,
+            0,
+            40
+          ],
+          "target": 1,
+          "window": 0,
+          "word": [
+            3,
+            0,
+            0,
+            0,
+            40
+          ]
+        }
+      ],
+      [
+        42,
+        {
+          "actor": 0,
+          "kind": "SEAL",
+          "raw": [
+            4,
+            0,
+            2,
+            0,
+            40
+          ],
+          "target": 1,
+          "window": 15,
+          "word": [
+            4,
+            0,
+            2,
+            0,
+            40
+          ]
+        }
+      ]
+    ],
+    "final_status": 2
+  },
+  "max_cost": 16365,
+  "native_transitions": 0,
+  "natural_run": false,
+  "phase_regressions": 145,
+  "sources": {
+    "artifacts/S01_M1R_WHOLE_MACHINE_ASSET_SYNTHESIS_AND_RECONSTRUCTIVE_CONSTRUCTION/material_algebra/material_algebra_ledger.json.gz": "57e922934626fe6beed21f747cd6debbe180ec598fd762864ab4ae25f76de0bb",
+    "artifacts/S01_M1R_WHOLE_MACHINE_ASSET_SYNTHESIS_AND_RECONSTRUCTIVE_CONSTRUCTION/material_algebra/open_system/PREREGISTRATION.md": "178aa6dd9a58177fbedfb9432744106ab06c47c7b44fa1d118096d3da2e21b90",
+    "artifacts/S01_M1R_WHOLE_MACHINE_ASSET_SYNTHESIS_AND_RECONSTRUCTIVE_CONSTRUCTION/material_algebra/open_system/open_kernel.py": "741406f972493fc0a94251b529212ff788de9004beaeff5a09175e1243be5438",
+    "artifacts/S01_M1R_WHOLE_MACHINE_ASSET_SYNTHESIS_AND_RECONSTRUCTIVE_CONSTRUCTION/material_algebra/open_system/run_open_engineering.py": "e52d0548b8e2bb7b2bdc4a4732bd9c82d1aa9631ee4fb1dff70260a99add60a8",
+    "artifacts/U1_FUTURE_STATE_CLOSURE/descendant_material_comparison/evidence195.csv": "1478340f75ebc74246899572bf55282dbb31e81f356c002ec52081bfed304e5e",
+    "artifacts/U1_R_G1/world.jsonl.gz": "4b938e583df5334783964badc241ccb0b234dada79842f7012c4936964fab04c",
+    "bases/U1-R/src/u1r/physics.py": "2814b5ae1523ec64feb053beef6c67d6b6bf9040f8ecdeda04dab9e5d999c1ca"
+  },
+  "status": "OPEN_MATERIAL_FIXED_ENGINEERING_CANDIDATE"
+}

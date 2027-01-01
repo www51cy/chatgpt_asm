@@ -1,0 +1,253 @@
+{
+  "reviewed": "31cf31da2bd0f54e521d9848df17ccd27925836a",
+  "machine_transitions": 0,
+  "analysis_sha256": "e66a50d90dd26fb98896daaa0615d33a385dd648eeba90611aaf47c2c1aca0e8",
+  "arms": [
+    {
+      "value": 1,
+      "windows": 23,
+      "offered": 17,
+      "activated": 13,
+      "accepted": 7,
+      "readers": [
+        {
+          "address": 48,
+          "reason": "seal-guard",
+          "writes": [],
+          "material_reads": [
+            [
+              [
+                0,
+                9
+              ],
+              1
+            ],
+            [
+              [
+                0,
+                10
+              ],
+              3
+            ]
+          ]
+        },
+        {
+          "address": 60,
+          "reason": "seal-guard",
+          "writes": [],
+          "material_reads": [
+            [
+              [
+                0,
+                9
+              ],
+              1
+            ],
+            [
+              [
+                0,
+                10
+              ],
+              3
+            ]
+          ]
+        },
+        {
+          "address": 76,
+          "reason": "offered",
+          "writes": [
+            [
+              [
+                0,
+                9
+              ],
+              1
+            ]
+          ],
+          "material_reads": [
+            [
+              [
+                0,
+                9
+              ],
+              1
+            ]
+          ]
+        },
+        {
+          "address": 84,
+          "reason": "seal-guard",
+          "writes": [],
+          "material_reads": [
+            [
+              [
+                0,
+                9
+              ],
+              1
+            ],
+            [
+              [
+                0,
+                10
+              ],
+              3
+            ]
+          ]
+        },
+        {
+          "address": 88,
+          "reason": "seal-guard",
+          "writes": [],
+          "material_reads": [
+            [
+              [
+                0,
+                9
+              ],
+              1
+            ],
+            [
+              [
+                0,
+                10
+              ],
+              3
+            ]
+          ]
+        }
+      ],
+      "postwrite_attempt": "seal-guard"
+    },
+    {
+      "value": 0,
+      "windows": 23,
+      "offered": 17,
+      "activated": 13,
+      "accepted": 7,
+      "readers": [
+        {
+          "address": 48,
+          "reason": "seal-guard",
+          "writes": [],
+          "material_reads": [
+            [
+              [
+                0,
+                9
+              ],
+              0
+            ],
+            [
+              [
+                0,
+                10
+              ],
+              3
+            ]
+          ]
+        },
+        {
+          "address": 60,
+          "reason": "seal-guard",
+          "writes": [],
+          "material_reads": [
+            [
+              [
+                0,
+                9
+              ],
+              0
+            ],
+            [
+              [
+                0,
+                10
+              ],
+              3
+            ]
+          ]
+        },
+        {
+          "address": 76,
+          "reason": "offered",
+          "writes": [
+            [
+              [
+                0,
+                9
+              ],
+              1
+            ]
+          ],
+          "material_reads": [
+            [
+              [
+                0,
+                9
+              ],
+              0
+            ]
+          ]
+        },
+        {
+          "address": 84,
+          "reason": "seal-guard",
+          "writes": [],
+          "material_reads": [
+            [
+              [
+                0,
+                9
+              ],
+              0
+            ],
+            [
+              [
+                0,
+                10
+              ],
+              3
+            ]
+          ]
+        },
+        {
+          "address": 88,
+          "reason": "seal-guard",
+          "writes": [],
+          "material_reads": [
+            [
+              [
+                0,
+                9
+              ],
+              0
+            ],
+            [
+              [
+                0,
+                10
+              ],
+              3
+            ]
+          ]
+        }
+      ],
+      "postwrite_attempt": "seal-guard"
+    }
+  ],
+  "h17_final_base_equal": true,
+  "h17_final_history_diff": [
+    [
+      0,
+      9,
+      1,
+      0
+    ]
+  ],
+  "h18_load28_counts": [
+    1,
+    0
+  ],
+  "h18_matched_row_differences": 0
+}

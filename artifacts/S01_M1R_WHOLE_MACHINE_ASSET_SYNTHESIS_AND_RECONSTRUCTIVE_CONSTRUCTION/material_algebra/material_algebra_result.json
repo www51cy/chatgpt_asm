@@ -1,0 +1,255 @@
+{
+  "arithmetic_config": {
+    "credit": 500,
+    "fields": 15,
+    "width": 5
+  },
+  "config": {
+    "credit": 1000,
+    "fields": 40,
+    "material_trits": 200,
+    "width": 5
+  },
+  "engineering_ticks": {
+    "arithmetic": 97,
+    "composition": 48
+  },
+  "historical_arithmetic": {
+    "163_offsets": {
+      "0": 1,
+      "10": 6,
+      "12": 3,
+      "22": 1,
+      "23": 5,
+      "63": 64,
+      "64": 9,
+      "71": 1,
+      "74": 2
+    },
+    "171_strides": [
+      51,
+      47,
+      85,
+      31
+    ],
+    "195_program_differences": [
+      50,
+      51,
+      54,
+      57,
+      63,
+      66,
+      72,
+      73,
+      75,
+      81,
+      82,
+      84,
+      85,
+      87,
+      88,
+      89
+    ],
+    "195_result": 1,
+    "230_summary": [
+      2133,
+      1768,
+      130
+    ]
+  },
+  "input_sha256": {
+    "artifacts/U1_FUTURE_STATE_CLOSURE/content_route_coexistence/relations230.csv": "64be0eb4a9bebd12efad07cdfba8e9918ee087adfb026003850e76d53e2c9e38",
+    "artifacts/U1_FUTURE_STATE_CLOSURE/descendant_material_comparison/evidence195.csv": "1478340f75ebc74246899572bf55282dbb31e81f356c002ec52081bfed304e5e",
+    "artifacts/U1_FUTURE_STATE_CLOSURE/descendant_material_comparison/evidence195.json": "cc437b4e8f03372a8b845f4e249ff9fac1ed9d6183a789b14d660f3e0e037e69",
+    "artifacts/U1_FUTURE_STATE_CLOSURE/production_relation_causality/evidence_run163.csv": "90791d1acb49169301e67d07f0e73be3dd617c69afb1174ae00303e7588b69de",
+    "artifacts/U1_FUTURE_STATE_CLOSURE/witnessed_production_roles/lineage171.csv": "9e38724a3c874437e445cdbb14254930bf6a2ed0a2a7f81c570a8e355b05cfaf"
+  },
+  "ledger_sha256": "57e922934626fe6beed21f747cd6debbe180ec598fd762864ab4ae25f76de0bb",
+  "native_transitions": 0,
+  "natural_run": false,
+  "results": [
+    {
+      "B_op": 1,
+      "C_op": 2,
+      "arm": "actual",
+      "output": 1,
+      "pair": [
+        8,
+        9
+      ],
+      "stride": 51
+    },
+    {
+      "B_op": 2,
+      "C_op": 1,
+      "arm": "replace_product",
+      "output": 2,
+      "pair": [
+        8,
+        9
+      ],
+      "stride": 51
+    },
+    {
+      "B_op": 1,
+      "C_op": null,
+      "arm": "remove_old_rule",
+      "output": null,
+      "pair": [
+        8,
+        9
+      ],
+      "stride": null
+    },
+    {
+      "B_op": null,
+      "C_op": null,
+      "arm": "remove_new_rule",
+      "output": null,
+      "pair": [
+        8,
+        9
+      ],
+      "stride": 51
+    },
+    {
+      "B_op": 1,
+      "C_op": 1,
+      "arm": "actual",
+      "output": 1,
+      "pair": [
+        9,
+        10
+      ],
+      "stride": 47
+    },
+    {
+      "B_op": 2,
+      "C_op": 0,
+      "arm": "replace_product",
+      "output": 2,
+      "pair": [
+        9,
+        10
+      ],
+      "stride": 47
+    },
+    {
+      "B_op": 1,
+      "C_op": null,
+      "arm": "remove_old_rule",
+      "output": null,
+      "pair": [
+        9,
+        10
+      ],
+      "stride": null
+    },
+    {
+      "B_op": null,
+      "C_op": null,
+      "arm": "remove_new_rule",
+      "output": null,
+      "pair": [
+        9,
+        10
+      ],
+      "stride": 47
+    },
+    {
+      "B_op": 1,
+      "C_op": 0,
+      "arm": "actual",
+      "output": 1,
+      "pair": [
+        10,
+        12
+      ],
+      "stride": 85
+    },
+    {
+      "B_op": 2,
+      "C_op": 2,
+      "arm": "replace_product",
+      "output": 2,
+      "pair": [
+        10,
+        12
+      ],
+      "stride": 85
+    },
+    {
+      "B_op": 1,
+      "C_op": null,
+      "arm": "remove_old_rule",
+      "output": null,
+      "pair": [
+        10,
+        12
+      ],
+      "stride": null
+    },
+    {
+      "B_op": null,
+      "C_op": null,
+      "arm": "remove_new_rule",
+      "output": null,
+      "pair": [
+        10,
+        12
+      ],
+      "stride": 85
+    },
+    {
+      "B_op": 1,
+      "C_op": 0,
+      "arm": "actual",
+      "output": 1,
+      "pair": [
+        12,
+        13
+      ],
+      "stride": 31
+    },
+    {
+      "B_op": 2,
+      "C_op": 2,
+      "arm": "replace_product",
+      "output": 2,
+      "pair": [
+        12,
+        13
+      ],
+      "stride": 31
+    },
+    {
+      "B_op": 1,
+      "C_op": null,
+      "arm": "remove_old_rule",
+      "output": null,
+      "pair": [
+        12,
+        13
+      ],
+      "stride": null
+    },
+    {
+      "B_op": null,
+      "C_op": null,
+      "arm": "remove_new_rule",
+      "output": null,
+      "pair": [
+        12,
+        13
+      ],
+      "stride": 31
+    }
+  ],
+  "source_commit": "25ee97e6c39d1c056d0b5f468b9e1d2ecbe0b766",
+  "source_sha256": {
+    "PREREGISTRATION.md": "2538561b49ff7f0c1b8954c9baba1e94f6da9b607c46b97c10e9e06ef746a5e4",
+    "material_kernel.py": "2a51b4707b9e25525afe32592d067026c2d9fddc356dd6d3e36b08f4ac8008bd",
+    "run_material_algebra.py": "0f7a338e845a538cc2020f892244f222700c674ccde3016b67b8713f9a4c4289"
+  },
+  "status": "FINITE_MATERIAL_RULE_COMPOSITION_FIXED_ASSET_FIXTURE"
+}

@@ -1,0 +1,94 @@
+{
+  "actual_read_copy_check": {
+    "actual_read": true,
+    "pc": 8,
+    "ptr": 90,
+    "recipient": 9,
+    "source": {
+      "op": 1,
+      "pc": 7,
+      "ptr": 90,
+      "tick": 25580,
+      "value": 2
+    },
+    "tick": 25581,
+    "writer": 8
+  },
+  "boundary": "Fixed postwrite snapshot; rule variants are pure function comparisons, not full matched machine counterfactuals. No proof of absence of other material effects or all histories.",
+  "child_program_holes_after_write": [
+    49
+  ],
+  "native_steps": 0,
+  "parent_rule_cell": 45,
+  "parent_rule_value_at_tick_end": 1,
+  "pure_function_only_variants": [
+    {
+      "rule": 0,
+      "stride": 1,
+      "target": 49
+    },
+    {
+      "rule": 1,
+      "stride": 3,
+      "target": 49
+    },
+    {
+      "rule": 2,
+      "stride": 5,
+      "target": 49
+    }
+  ],
+  "raw_sha256": {
+    "events.json.gz": "e679c4c99aa722af3cf3f93ecbfe37136184513e1490329db836f55ef1ce2385",
+    "states.jsonl.gz": "fe2d00119721907b95ac75e0620b7daece6205dfe54c07088b4c433d855cf2df"
+  },
+  "recorded_coverage_advance": {
+    "address": 90,
+    "kind": "advance",
+    "pair": [
+      8,
+      9
+    ],
+    "target": 49,
+    "tick": 25581
+  },
+  "source_git_blob": {
+    "bases/U1-R/src/u1r/relations.py": "49349f527482ba79a147f80f96313c25a035428e",
+    "bases/U1-R/src/u1r/transition.py": "a5180d7f0dbe0d6d4473a313d5ff80c44f94d15a",
+    "engineering/candidates/u1_mature_coverage.py": "4a186771277e4f6346206c71277620c4d714bdcb",
+    "engineering/candidates/u1_verified_coverage_cursor.py": "15707e3fc6874141477cb2d7840159cae6a8de78"
+  },
+  "subject": "ba3df53506c0a46547e1581cdc2a5c777022d1ac",
+  "trace": [
+    {
+      "arg": 0,
+      "child": 9,
+      "op": 1,
+      "pc": 7,
+      "ptr": 90,
+      "reg": 2,
+      "tick": 25580,
+      "uid": 8
+    },
+    {
+      "arg": 0,
+      "child": 9,
+      "op": 2,
+      "pc": 8,
+      "ptr": 90,
+      "reg": 2,
+      "tick": 25581,
+      "uid": 8
+    },
+    {
+      "arg": 0,
+      "child": 9,
+      "op": 2,
+      "pc": 9,
+      "ptr": 49,
+      "reg": 2,
+      "tick": 25582,
+      "uid": 8
+    }
+  ]
+}

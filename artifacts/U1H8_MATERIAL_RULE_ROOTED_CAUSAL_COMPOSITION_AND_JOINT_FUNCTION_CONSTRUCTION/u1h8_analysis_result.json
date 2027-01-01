@@ -1,0 +1,1462 @@
+{
+  "a_decision": "decisions/A_U1H7_AUDIT_ADJUDICATION_CORRECTION_AND_U1H8_MATERIAL_RULE_ROOTED_CAUSAL_COMPOSITION_AND_JOINT_FUNCTION_CONSTRUCTION_TASK.md",
+  "boundaries": {
+    "fixed_inputs_only": true,
+    "frozen_U1R_unmodified": true,
+    "no_claim_general_impossibility": true,
+    "no_stage9_10_natural_admission": true,
+    "no_u1h6_u1h7_rerun_or_sample_expansion_as_positive": true,
+    "prohibited_u1h5_endpoint_flagged": true,
+    "zero_u1h8_machine_transitions": true
+  },
+  "candidate_id": "U1-R-MRR-1",
+  "candidate_sha256": "15453e6f24f219c1fd238fbb43b49ba6105c7e4b58d279f172cc11a653803d9a",
+  "deliverable_kind": "zero-U1H8-machine-transition concrete candidate source plus exhaustive fixed-G1-archive structural refutation of candidate class U1-R-MRR-1; no natural run; no pre-registered execution matrix because no machine transition executed",
+  "fixed_archive_scan": {
+    "accepted_material_writes_on_word_cells_count": 5,
+    "accepted_relation_total": 318,
+    "events_with_material_changes": 34,
+    "g1_records": 320,
+    "kind_changed_count": 0,
+    "new_derived_total": 524,
+    "old_derived_total": 745,
+    "old_none_new_relation_count": 0,
+    "old_none_new_writes_count": 0,
+    "stage2_candidate_total": 8,
+    "stage2_conflict_with_A1_total": 0,
+    "stage2_rooted_valid_total": 8,
+    "stage2_state_changing_total": 2,
+    "valid_opening_events_scanned": 280,
+    "word_changed_count": 0
+  },
+  "input_baseline_commit": "1ab4513b883eb84ee168c51ff70b988bfff1f97e",
+  "inputs": {
+    "frozen_sources": {
+      "bases/U1-R/src/u1r/__init__.py": "c359377aab7371acfc99ce37dd5cdca28d90ddfbf7d38600a543c7679633b686",
+      "bases/U1-R/src/u1r/observe.py": "ff3adbdb87454ca6c39cc388e3f7b37060b46d4fd0b736d73531a17118d377f4",
+      "bases/U1-R/src/u1r/physics.py": "2814b5ae1523ec64feb053beef6c67d6b6bf9040f8ecdeda04dab9e5d999c1ca",
+      "bases/U1-R/src/u1r/relations.py": "431f3f6e51f93496fbaab65633b286a5345ba695ee580feb408c70097df24eeb",
+      "bases/U1-R/src/u1r/resources.py": "64ea91b41d8c6b044f673a1301c47c1e373817f52363d9bd6e211f550929ce59",
+      "bases/U1-R/src/u1r/state.py": "aa20dec2b941997ad3fd67b4aa14b88fe9a32c3e08f2a459c3900dd8a221e1c9",
+      "bases/U1-R/src/u1r/transition.py": "fde052e5802c4b6ae91d1b385fe8557b4ab693182412fafac5348d9cd0f28a05"
+    },
+    "g1_sha256": "4b938e583df5334783964badc241ccb0b234dada79842f7012c4936964fab04c",
+    "u1h6_ledger_sha256": "e4425b89bc796d44e944d4ce399b7fe651339bd8a4dd44bb27be42c896c841f8",
+    "u1h7_result_sha256": "3cdbf89c57caec9ed16e674e8efc19fb58318506a5fab4ff5e6ee1b3773a7288"
+  },
+  "kind_changes": [],
+  "machine_transitions": 0,
+  "material_change_events": [
+    {
+      "changed_material_field_count": 1,
+      "changed_material_fields": [
+        [
+          0,
+          38,
+          3,
+          0
+        ]
+      ],
+      "event_rec_idx": 9,
+      "opening_idx": 8,
+      "profile": "unified",
+      "tick": 40882
+    },
+    {
+      "changed_material_field_count": 1,
+      "changed_material_fields": [
+        [
+          0,
+          38,
+          3,
+          0
+        ]
+      ],
+      "event_rec_idx": 38,
+      "opening_idx": 37,
+      "profile": "compat",
+      "tick": 40967
+    },
+    {
+      "changed_material_field_count": 2,
+      "changed_material_fields": [
+        [
+          0,
+          38,
+          3,
+          0
+        ],
+        [
+          1,
+          38,
+          1,
+          0
+        ]
+      ],
+      "event_rec_idx": 46,
+      "opening_idx": 45,
+      "profile": "unified",
+      "tick": 40967
+    },
+    {
+      "changed_material_field_count": 2,
+      "changed_material_fields": [
+        [
+          0,
+          38,
+          3,
+          0
+        ],
+        [
+          1,
+          38,
+          2,
+          0
+        ]
+      ],
+      "event_rec_idx": 69,
+      "opening_idx": 68,
+      "profile": "compat",
+      "tick": 41062
+    },
+    {
+      "changed_material_field_count": 1,
+      "changed_material_fields": [
+        [
+          0,
+          38,
+          0,
+          2
+        ]
+      ],
+      "event_rec_idx": 71,
+      "opening_idx": 70,
+      "profile": "compat",
+      "tick": 41064
+    },
+    {
+      "changed_material_field_count": 2,
+      "changed_material_fields": [
+        [
+          0,
+          38,
+          3,
+          0
+        ],
+        [
+          1,
+          38,
+          2,
+          0
+        ]
+      ],
+      "event_rec_idx": 77,
+      "opening_idx": 76,
+      "profile": "unified",
+      "tick": 41062
+    },
+    {
+      "changed_material_field_count": 2,
+      "changed_material_fields": [
+        [
+          0,
+          9,
+          3,
+          0
+        ],
+        [
+          1,
+          9,
+          2,
+          0
+        ]
+      ],
+      "event_rec_idx": 79,
+      "opening_idx": 78,
+      "profile": "unified",
+      "tick": 41064
+    },
+    {
+      "changed_material_field_count": 1,
+      "changed_material_fields": [
+        [
+          0,
+          38,
+          3,
+          0
+        ]
+      ],
+      "event_rec_idx": 84,
+      "opening_idx": 83,
+      "profile": "compat",
+      "tick": 41157
+    },
+    {
+      "changed_material_field_count": 1,
+      "changed_material_fields": [
+        [
+          0,
+          38,
+          3,
+          0
+        ]
+      ],
+      "event_rec_idx": 92,
+      "opening_idx": 91,
+      "profile": "unified",
+      "tick": 41157
+    },
+    {
+      "changed_material_field_count": 1,
+      "changed_material_fields": [
+        [
+          0,
+          38,
+          3,
+          0
+        ]
+      ],
+      "event_rec_idx": 118,
+      "opening_idx": 117,
+      "profile": "compat",
+      "tick": 41287
+    },
+    {
+      "changed_material_field_count": 2,
+      "changed_material_fields": [
+        [
+          0,
+          38,
+          3,
+          0
+        ],
+        [
+          1,
+          38,
+          2,
+          0
+        ]
+      ],
+      "event_rec_idx": 126,
+      "opening_idx": 125,
+      "profile": "unified",
+      "tick": 41287
+    },
+    {
+      "changed_material_field_count": 1,
+      "changed_material_fields": [
+        [
+          0,
+          38,
+          3,
+          0
+        ]
+      ],
+      "event_rec_idx": 132,
+      "opening_idx": 131,
+      "profile": "compat",
+      "tick": 41381
+    },
+    {
+      "changed_material_field_count": 1,
+      "changed_material_fields": [
+        [
+          0,
+          38,
+          3,
+          0
+        ]
+      ],
+      "event_rec_idx": 140,
+      "opening_idx": 139,
+      "profile": "unified",
+      "tick": 41381
+    },
+    {
+      "changed_material_field_count": 1,
+      "changed_material_fields": [
+        [
+          0,
+          38,
+          3,
+          0
+        ]
+      ],
+      "event_rec_idx": 167,
+      "opening_idx": 166,
+      "profile": "compat",
+      "tick": 41464
+    },
+    {
+      "changed_material_field_count": 1,
+      "changed_material_fields": [
+        [
+          0,
+          38,
+          3,
+          0
+        ]
+      ],
+      "event_rec_idx": 175,
+      "opening_idx": 174,
+      "profile": "unified",
+      "tick": 41464
+    },
+    {
+      "changed_material_field_count": 1,
+      "changed_material_fields": [
+        [
+          0,
+          38,
+          3,
+          0
+        ]
+      ],
+      "event_rec_idx": 213,
+      "opening_idx": 212,
+      "profile": "compat",
+      "tick": 41718
+    },
+    {
+      "changed_material_field_count": 1,
+      "changed_material_fields": [
+        [
+          0,
+          38,
+          3,
+          0
+        ]
+      ],
+      "event_rec_idx": 221,
+      "opening_idx": 220,
+      "profile": "unified",
+      "tick": 41718
+    },
+    {
+      "changed_material_field_count": 1,
+      "changed_material_fields": [
+        [
+          0,
+          38,
+          3,
+          0
+        ]
+      ],
+      "event_rec_idx": 226,
+      "opening_idx": 225,
+      "profile": "compat",
+      "tick": 42019
+    },
+    {
+      "changed_material_field_count": 2,
+      "changed_material_fields": [
+        [
+          0,
+          38,
+          3,
+          0
+        ],
+        [
+          1,
+          38,
+          1,
+          0
+        ]
+      ],
+      "event_rec_idx": 234,
+      "opening_idx": 233,
+      "profile": "unified",
+      "tick": 42019
+    },
+    {
+      "changed_material_field_count": 1,
+      "changed_material_fields": [
+        [
+          1,
+          9,
+          3,
+          2
+        ]
+      ],
+      "event_rec_idx": 242,
+      "opening_idx": 241,
+      "profile": "compat",
+      "tick": 355
+    },
+    {
+      "changed_material_field_count": 1,
+      "changed_material_fields": [
+        [
+          1,
+          9,
+          2,
+          1
+        ]
+      ],
+      "event_rec_idx": 243,
+      "opening_idx": 242,
+      "profile": "compat",
+      "tick": 356
+    },
+    {
+      "changed_material_field_count": 1,
+      "changed_material_fields": [
+        [
+          1,
+          9,
+          1,
+          2
+        ]
+      ],
+      "event_rec_idx": 245,
+      "opening_idx": 244,
+      "profile": "compat",
+      "tick": 358
+    },
+    {
+      "changed_material_field_count": 1,
+      "changed_material_fields": [
+        [
+          1,
+          9,
+          2,
+          1
+        ]
+      ],
+      "event_rec_idx": 246,
+      "opening_idx": 245,
+      "profile": "compat",
+      "tick": 359
+    },
+    {
+      "changed_material_field_count": 1,
+      "changed_material_fields": [
+        [
+          1,
+          9,
+          2,
+          0
+        ]
+      ],
+      "event_rec_idx": 259,
+      "opening_idx": 258,
+      "profile": "compat",
+      "tick": 2244
+    },
+    {
+      "changed_material_field_count": 1,
+      "changed_material_fields": [
+        [
+          1,
+          9,
+          2,
+          1
+        ]
+      ],
+      "event_rec_idx": 262,
+      "opening_idx": 261,
+      "profile": "compat",
+      "tick": 2247
+    },
+    {
+      "changed_material_field_count": 1,
+      "changed_material_fields": [
+        [
+          2,
+          9,
+          0,
+          2
+        ]
+      ],
+      "event_rec_idx": 279,
+      "opening_idx": 278,
+      "profile": "compat",
+      "tick": 4424
+    },
+    {
+      "changed_material_field_count": 2,
+      "changed_material_fields": [
+        [
+          1,
+          27,
+          0,
+          2
+        ],
+        [
+          2,
+          9,
+          1,
+          0
+        ]
+      ],
+      "event_rec_idx": 289,
+      "opening_idx": 288,
+      "profile": "compat",
+      "tick": 4450
+    },
+    {
+      "changed_material_field_count": 1,
+      "changed_material_fields": [
+        [
+          1,
+          56,
+          2,
+          1
+        ]
+      ],
+      "event_rec_idx": 291,
+      "opening_idx": 290,
+      "profile": "compat",
+      "tick": 4452
+    },
+    {
+      "changed_material_field_count": 2,
+      "changed_material_fields": [
+        [
+          1,
+          56,
+          1,
+          2
+        ],
+        [
+          2,
+          9,
+          0,
+          2
+        ]
+      ],
+      "event_rec_idx": 292,
+      "opening_idx": 291,
+      "profile": "compat",
+      "tick": 4453
+    },
+    {
+      "changed_material_field_count": 1,
+      "changed_material_fields": [
+        [
+          1,
+          39,
+          0,
+          2
+        ]
+      ],
+      "event_rec_idx": 293,
+      "opening_idx": 292,
+      "profile": "compat",
+      "tick": 4454
+    },
+    {
+      "changed_material_field_count": 2,
+      "changed_material_fields": [
+        [
+          1,
+          28,
+          1,
+          2
+        ],
+        [
+          2,
+          9,
+          2,
+          0
+        ]
+      ],
+      "event_rec_idx": 295,
+      "opening_idx": 294,
+      "profile": "compat",
+      "tick": 4456
+    },
+    {
+      "changed_material_field_count": 1,
+      "changed_material_fields": [
+        [
+          2,
+          9,
+          1,
+          0
+        ]
+      ],
+      "event_rec_idx": 297,
+      "opening_idx": 296,
+      "profile": "unified",
+      "tick": 4450
+    },
+    {
+      "changed_material_field_count": 1,
+      "changed_material_fields": [
+        [
+          2,
+          9,
+          0,
+          1
+        ]
+      ],
+      "event_rec_idx": 307,
+      "opening_idx": 306,
+      "profile": "compat",
+      "tick": 4500
+    },
+    {
+      "changed_material_field_count": 1,
+      "changed_material_fields": [
+        [
+          2,
+          9,
+          1,
+          2
+        ]
+      ],
+      "event_rec_idx": 310,
+      "opening_idx": 309,
+      "profile": "compat",
+      "tick": 4503
+    }
+  ],
+  "natural_run": false,
+  "new_relations_old_none": [],
+  "provenance_validator_negative_controls": {
+    "cycle_mutual_support": {
+      "accepted_count": 2,
+      "ok": false,
+      "rejected": true,
+      "root_reachable_count": 0,
+      "violation_reasons": [
+        "cycle_dependency",
+        "generation_order_violation",
+        "unrooted_relation"
+      ]
+    },
+    "rejected_producer_dangling": {
+      "accepted_count": 1,
+      "ok": false,
+      "rejected": true,
+      "root_reachable_count": 0,
+      "violation_reasons": [
+        "dangling_producer",
+        "unrooted_relation"
+      ]
+    },
+    "same_value_source_substitution": {
+      "accepted_count": 2,
+      "ok": false,
+      "rejected": true,
+      "root_reachable_count": 2,
+      "violation_reasons": [
+        "same_value_source_substitution"
+      ]
+    }
+  },
+  "ready_to_run": false,
+  "role": "B/C/Codex",
+  "stage2_candidates": [
+    {
+      "actor": 0,
+      "address": 88,
+      "changed_material_reads": [
+        {
+          "field": [
+            1,
+            9
+          ],
+          "preimage_value": 2,
+          "producers": [
+            "S1:0:56",
+            "S1:0:80"
+          ],
+          "value": 0
+        }
+      ],
+      "conflict_with_A1": [],
+      "event_rec_idx": 259,
+      "in_or_adjacent_u1h5_opening257_chain": true,
+      "kind": "SEAL",
+      "old_relation": {
+        "kind": "SEAL",
+        "word": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "writes": [
+          [
+            [
+              1,
+              1
+            ],
+            2
+          ],
+          [
+            [
+              1,
+              101
+            ],
+            2244
+          ]
+        ]
+      },
+      "old_relation_accepted": false,
+      "opening_idx": 258,
+      "profile": "compat",
+      "root_reachable_count": 8,
+      "rooted_provenance_ok": true,
+      "state_effect_vs_rows1": [
+        [
+          [
+            1,
+            1
+          ],
+          1,
+          2
+        ],
+        [
+          [
+            1,
+            101
+          ],
+          0,
+          2244
+        ]
+      ],
+      "tick": 2244,
+      "validator_violations": [],
+      "word": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "word_kind_unchanged_from_old_offered": true,
+      "writes": [
+        [
+          [
+            1,
+            1
+          ],
+          2
+        ],
+        [
+          [
+            1,
+            101
+          ],
+          2244
+        ]
+      ]
+    },
+    {
+      "actor": 1,
+      "address": 84,
+      "changed_material_reads": [
+        {
+          "field": [
+            1,
+            9
+          ],
+          "preimage_value": 2,
+          "producers": [
+            "S1:0:56",
+            "S1:0:80"
+          ],
+          "value": 1
+        }
+      ],
+      "conflict_with_A1": [],
+      "event_rec_idx": 262,
+      "in_or_adjacent_u1h5_opening257_chain": true,
+      "kind": "LOAD",
+      "old_relation": {
+        "kind": "LOAD",
+        "word": [
+          2,
+          0,
+          0,
+          0
+        ],
+        "writes": [
+          [
+            [
+              1,
+              4
+            ],
+            2
+          ]
+        ]
+      },
+      "old_relation_accepted": false,
+      "opening_idx": 261,
+      "profile": "compat",
+      "root_reachable_count": 9,
+      "rooted_provenance_ok": true,
+      "state_effect_vs_rows1": [
+        [
+          [
+            1,
+            4
+          ],
+          2,
+          1
+        ]
+      ],
+      "tick": 2247,
+      "validator_violations": [],
+      "word": [
+        2,
+        0,
+        0,
+        0
+      ],
+      "word_kind_unchanged_from_old_offered": true,
+      "writes": [
+        [
+          [
+            1,
+            4
+          ],
+          1
+        ]
+      ]
+    },
+    {
+      "actor": 1,
+      "address": 64,
+      "changed_material_reads": [
+        {
+          "field": [
+            1,
+            27
+          ],
+          "preimage_value": 0,
+          "producers": [
+            "S1:1:56"
+          ],
+          "value": 2
+        }
+      ],
+      "conflict_with_A1": [],
+      "event_rec_idx": 289,
+      "in_or_adjacent_u1h5_opening257_chain": false,
+      "kind": "READ",
+      "old_relation": {
+        "kind": "READ",
+        "word": [
+          0,
+          1,
+          2,
+          0
+        ],
+        "writes": [
+          [
+            [
+              1,
+              4
+            ],
+            0
+          ]
+        ]
+      },
+      "old_relation_accepted": false,
+      "opening_idx": 288,
+      "profile": "compat",
+      "root_reachable_count": 4,
+      "rooted_provenance_ok": true,
+      "state_effect_vs_rows1": [],
+      "tick": 4450,
+      "validator_violations": [],
+      "word": [
+        0,
+        1,
+        2,
+        0
+      ],
+      "word_kind_unchanged_from_old_offered": true,
+      "writes": [
+        [
+          [
+            1,
+            4
+          ],
+          2
+        ]
+      ]
+    },
+    {
+      "actor": 1,
+      "address": 68,
+      "changed_material_reads": [
+        {
+          "field": [
+            1,
+            27
+          ],
+          "preimage_value": 0,
+          "producers": [
+            "S1:1:56"
+          ],
+          "value": 2
+        }
+      ],
+      "conflict_with_A1": [],
+      "event_rec_idx": 289,
+      "in_or_adjacent_u1h5_opening257_chain": false,
+      "kind": "READ",
+      "old_relation": {
+        "kind": "READ",
+        "word": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "writes": [
+          [
+            [
+              1,
+              4
+            ],
+            0
+          ]
+        ]
+      },
+      "old_relation_accepted": false,
+      "opening_idx": 288,
+      "profile": "compat",
+      "root_reachable_count": 4,
+      "rooted_provenance_ok": true,
+      "state_effect_vs_rows1": [],
+      "tick": 4450,
+      "validator_violations": [],
+      "word": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "word_kind_unchanged_from_old_offered": true,
+      "writes": [
+        [
+          [
+            1,
+            4
+          ],
+          2
+        ]
+      ]
+    },
+    {
+      "actor": 1,
+      "address": 72,
+      "changed_material_reads": [
+        {
+          "field": [
+            1,
+            27
+          ],
+          "preimage_value": 0,
+          "producers": [
+            "S1:1:56"
+          ],
+          "value": 2
+        }
+      ],
+      "conflict_with_A1": [],
+      "event_rec_idx": 289,
+      "in_or_adjacent_u1h5_opening257_chain": false,
+      "kind": "READ",
+      "old_relation": {
+        "kind": "READ",
+        "word": [
+          0,
+          1,
+          0,
+          2
+        ],
+        "writes": [
+          [
+            [
+              1,
+              4
+            ],
+            0
+          ]
+        ]
+      },
+      "old_relation_accepted": false,
+      "opening_idx": 288,
+      "profile": "compat",
+      "root_reachable_count": 4,
+      "rooted_provenance_ok": true,
+      "state_effect_vs_rows1": [],
+      "tick": 4450,
+      "validator_violations": [],
+      "word": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "word_kind_unchanged_from_old_offered": true,
+      "writes": [
+        [
+          [
+            1,
+            4
+          ],
+          2
+        ]
+      ]
+    },
+    {
+      "actor": 1,
+      "address": 64,
+      "changed_material_reads": [
+        {
+          "field": [
+            1,
+            39
+          ],
+          "preimage_value": 0,
+          "producers": [
+            "S1:1:56"
+          ],
+          "value": 2
+        }
+      ],
+      "conflict_with_A1": [],
+      "event_rec_idx": 293,
+      "in_or_adjacent_u1h5_opening257_chain": false,
+      "kind": "READ",
+      "old_relation": {
+        "kind": "READ",
+        "word": [
+          0,
+          1,
+          2,
+          0
+        ],
+        "writes": [
+          [
+            [
+              1,
+              4
+            ],
+            0
+          ]
+        ]
+      },
+      "old_relation_accepted": false,
+      "opening_idx": 292,
+      "profile": "compat",
+      "root_reachable_count": 5,
+      "rooted_provenance_ok": true,
+      "state_effect_vs_rows1": [],
+      "tick": 4454,
+      "validator_violations": [],
+      "word": [
+        0,
+        1,
+        2,
+        0
+      ],
+      "word_kind_unchanged_from_old_offered": true,
+      "writes": [
+        [
+          [
+            1,
+            4
+          ],
+          2
+        ]
+      ]
+    },
+    {
+      "actor": 1,
+      "address": 68,
+      "changed_material_reads": [
+        {
+          "field": [
+            1,
+            39
+          ],
+          "preimage_value": 0,
+          "producers": [
+            "S1:1:56"
+          ],
+          "value": 2
+        }
+      ],
+      "conflict_with_A1": [],
+      "event_rec_idx": 293,
+      "in_or_adjacent_u1h5_opening257_chain": false,
+      "kind": "READ",
+      "old_relation": {
+        "kind": "READ",
+        "word": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "writes": [
+          [
+            [
+              1,
+              4
+            ],
+            0
+          ]
+        ]
+      },
+      "old_relation_accepted": false,
+      "opening_idx": 292,
+      "profile": "compat",
+      "root_reachable_count": 5,
+      "rooted_provenance_ok": true,
+      "state_effect_vs_rows1": [],
+      "tick": 4454,
+      "validator_violations": [],
+      "word": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "word_kind_unchanged_from_old_offered": true,
+      "writes": [
+        [
+          [
+            1,
+            4
+          ],
+          2
+        ]
+      ]
+    },
+    {
+      "actor": 1,
+      "address": 72,
+      "changed_material_reads": [
+        {
+          "field": [
+            1,
+            39
+          ],
+          "preimage_value": 0,
+          "producers": [
+            "S1:1:56"
+          ],
+          "value": 2
+        }
+      ],
+      "conflict_with_A1": [],
+      "event_rec_idx": 293,
+      "in_or_adjacent_u1h5_opening257_chain": false,
+      "kind": "READ",
+      "old_relation": {
+        "kind": "READ",
+        "word": [
+          0,
+          1,
+          0,
+          2
+        ],
+        "writes": [
+          [
+            [
+              1,
+              4
+            ],
+            0
+          ]
+        ]
+      },
+      "old_relation_accepted": false,
+      "opening_idx": 292,
+      "profile": "compat",
+      "root_reachable_count": 5,
+      "rooted_provenance_ok": true,
+      "state_effect_vs_rows1": [],
+      "tick": 4454,
+      "validator_violations": [],
+      "word": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "word_kind_unchanged_from_old_offered": true,
+      "writes": [
+        [
+          [
+            1,
+            4
+          ],
+          2
+        ]
+      ]
+    }
+  ],
+  "state_changing_stage2_candidates": [
+    {
+      "actor": 0,
+      "address": 88,
+      "changed_material_reads": [
+        {
+          "field": [
+            1,
+            9
+          ],
+          "preimage_value": 2,
+          "producers": [
+            "S1:0:56",
+            "S1:0:80"
+          ],
+          "value": 0
+        }
+      ],
+      "conflict_with_A1": [],
+      "event_rec_idx": 259,
+      "in_or_adjacent_u1h5_opening257_chain": true,
+      "kind": "SEAL",
+      "old_relation": {
+        "kind": "SEAL",
+        "word": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "writes": [
+          [
+            [
+              1,
+              1
+            ],
+            2
+          ],
+          [
+            [
+              1,
+              101
+            ],
+            2244
+          ]
+        ]
+      },
+      "old_relation_accepted": false,
+      "opening_idx": 258,
+      "profile": "compat",
+      "root_reachable_count": 8,
+      "rooted_provenance_ok": true,
+      "state_effect_vs_rows1": [
+        [
+          [
+            1,
+            1
+          ],
+          1,
+          2
+        ],
+        [
+          [
+            1,
+            101
+          ],
+          0,
+          2244
+        ]
+      ],
+      "tick": 2244,
+      "validator_violations": [],
+      "word": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "word_kind_unchanged_from_old_offered": true,
+      "writes": [
+        [
+          [
+            1,
+            1
+          ],
+          2
+        ],
+        [
+          [
+            1,
+            101
+          ],
+          2244
+        ]
+      ]
+    },
+    {
+      "actor": 1,
+      "address": 84,
+      "changed_material_reads": [
+        {
+          "field": [
+            1,
+            9
+          ],
+          "preimage_value": 2,
+          "producers": [
+            "S1:0:56",
+            "S1:0:80"
+          ],
+          "value": 1
+        }
+      ],
+      "conflict_with_A1": [],
+      "event_rec_idx": 262,
+      "in_or_adjacent_u1h5_opening257_chain": true,
+      "kind": "LOAD",
+      "old_relation": {
+        "kind": "LOAD",
+        "word": [
+          2,
+          0,
+          0,
+          0
+        ],
+        "writes": [
+          [
+            [
+              1,
+              4
+            ],
+            2
+          ]
+        ]
+      },
+      "old_relation_accepted": false,
+      "opening_idx": 261,
+      "profile": "compat",
+      "root_reachable_count": 9,
+      "rooted_provenance_ok": true,
+      "state_effect_vs_rows1": [
+        [
+          [
+            1,
+            4
+          ],
+          2,
+          1
+        ]
+      ],
+      "tick": 2247,
+      "validator_violations": [],
+      "word": [
+        2,
+        0,
+        0,
+        0
+      ],
+      "word_kind_unchanged_from_old_offered": true,
+      "writes": [
+        [
+          [
+            1,
+            4
+          ],
+          1
+        ]
+      ]
+    }
+  ],
+  "status": "U1H8_STRUCTURAL_REFUTATION_MRR1_FIXED_G1_NO_NEW_EXECUTABLE_RELATION",
+  "structural_refutation": {
+    "candidate_class": "U1-R-MRR-1: frozen G1 first pass + second pass using frozen derive on actual rows1, requiring stage2 reads to include material fields changed by first-pass accepted writes, with rooted stage-1/preimage provenance, symmetric conflict/Q and rejection propagation.",
+    "domain": "all valid fixed G1 archive opening->event transitions (opening record image profile/tick matching next event record) with status COMMIT; fixed G1 archive only.",
+    "finding": "Across 280 valid fixed G1 opening events, first-pass accepted material writes never change any active derived relation word (word_changed_count=0), never change relation kind (kind_changed_count=0), and never create a valid relation from a previously invalid window (old_none_new_relation_count=0/old_none_new_writes_count=0); writes touching window word cells exist but only yield old-valid->new-None (destruction/invalid) or None->None, never a new/changed valid word. Of 8 stage-2 material-read candidates (all with rooted provenance pass), only 2 change state: opening 258/tick2244 SEAL@88 (unchanged word/kind; inside U1H5 opening257 chain) and opening 261/tick2247 LOAD@84 (unchanged word/kind; immediate continuation beyond U1H5 opening257 3-step window); both are in/adjacent to the prohibited U1H5 opening257 chain and neither forms a new executable word/kind/program organization.",
+    "not_claimed": "Not a general impossibility theorem outside fixed G1/class MRR-1; not proof that no minimal generic extension can create material-authored executable organization; does not claim natural/Stage9/10."
+  },
+  "task": "U1H8_MATERIAL_RULE_ROOTED_CAUSAL_COMPOSITION_AND_JOINT_FUNCTION_CONSTRUCTION",
+  "word_cell_touch_details": [
+    {
+      "actor": 1,
+      "changed_cell": [
+        1,
+        38
+      ],
+      "event_rec_idx": 46,
+      "new_relation": null,
+      "old_relation": null,
+      "opening_idx": 45,
+      "tick": 40967,
+      "window": 28
+    },
+    {
+      "actor": 1,
+      "changed_cell": [
+        1,
+        38
+      ],
+      "event_rec_idx": 77,
+      "new_relation": null,
+      "old_relation": {
+        "kind": "HALT",
+        "word": [
+          1,
+          2,
+          2,
+          2
+        ],
+        "writes": [
+          [
+            [
+              1,
+              1
+            ],
+            3
+          ]
+        ]
+      },
+      "opening_idx": 76,
+      "tick": 41062,
+      "window": 28
+    },
+    {
+      "actor": 1,
+      "changed_cell": [
+        1,
+        9
+      ],
+      "event_rec_idx": 79,
+      "new_relation": null,
+      "old_relation": null,
+      "opening_idx": 78,
+      "tick": 41064,
+      "window": 0
+    },
+    {
+      "actor": 1,
+      "changed_cell": [
+        1,
+        38
+      ],
+      "event_rec_idx": 126,
+      "new_relation": null,
+      "old_relation": null,
+      "opening_idx": 125,
+      "tick": 41287,
+      "window": 28
+    },
+    {
+      "actor": 1,
+      "changed_cell": [
+        1,
+        38
+      ],
+      "event_rec_idx": 234,
+      "new_relation": null,
+      "old_relation": null,
+      "opening_idx": 233,
+      "tick": 42019,
+      "window": 28
+    }
+  ],
+  "word_changes": []
+}

@@ -1,0 +1,128 @@
+{
+  "accepted_named_controls": {
+    "final_receipt_append_failure": {
+      "evidence_names": [
+        "legacy_after.checkpoint",
+        "legacy_obs.json",
+        "poststate.checkpoint",
+        "prestate.checkpoint",
+        "result.json"
+      ],
+      "final_receipt_error": "OSError: mock_final_receipt_append_failure",
+      "final_receipt_persisted": false,
+      "receipt_b_lines": 1,
+      "second_status": "P1V3_ALREADY_CONSUMED",
+      "status": "P1V3_STOP_FINAL_RECEIPT_FAIL",
+      "stub_calls": 1
+    },
+    "identity_violations": {
+      "placeholder_authority": {
+        "error": "sentinel_missing_or_placeholder:approved_authority",
+        "status": "P1V3_SENTINEL_INVALID_OR_MISSING",
+        "stub_calls": 0
+      },
+      "placeholder_commit": {
+        "error": "sentinel_missing_or_placeholder:approved_reviewed_commit",
+        "status": "P1V3_SENTINEL_INVALID_OR_MISSING",
+        "stub_calls": 0
+      },
+      "wrong_commit": {
+        "error": "sentinel_approved_commit_mismatch_head",
+        "status": "P1V3_SENTINEL_INVALID_OR_MISSING",
+        "stub_calls": 0
+      },
+      "wrong_frozen_expected_sha": {
+        "error": "sentinel_field_mismatch:frozen_core_expected_sha256",
+        "status": "P1V3_SENTINEL_INVALID_OR_MISSING",
+        "stub_calls": 0
+      },
+      "wrong_host": {
+        "error": "sentinel_approved_host_mismatch",
+        "status": "P1V3_SENTINEL_INVALID_OR_MISSING",
+        "stub_calls": 0
+      }
+    },
+    "legacy_checkpoint_export_fail": {
+      "evidence_names": [
+        "legacy_obs.json",
+        "poststate.checkpoint",
+        "prestate.checkpoint",
+        "result.json"
+      ],
+      "export_errors": {
+        "legacy_after.checkpoint": "RuntimeError: mock_legacy_checkpoint_export_failure"
+      },
+      "final_receipt_persisted": true,
+      "second_status": "P1V3_ALREADY_CONSUMED",
+      "status": "P1V3_STOP_EVIDENCE_EXPORT_FAIL",
+      "stub_calls": 1
+    },
+    "loaded_core_pin_mismatch": {
+      "error": "u1r_loaded_core_pins_external_expected_mismatch",
+      "second_status": "P1V3_ALREADY_CONSUMED",
+      "status": "P1V3_STOP_PIN_OR_PRESTATE_FAIL",
+      "stub_calls": 0
+    },
+    "post_step_overlay_exception": {
+      "attempts": 1,
+      "completions": 1,
+      "evidence_names": [
+        "legacy_after.checkpoint",
+        "legacy_obs.json",
+        "prestate.checkpoint",
+        "result.json"
+      ],
+      "final_receipt_persisted": true,
+      "pre_legacy_obs_present": true,
+      "second_status": "P1V3_ALREADY_CONSUMED",
+      "status": "P1V3_STOP_UNEXPECTED_EXCEPTION",
+      "stub_calls": 1
+    },
+    "step_exception": {
+      "attempts": 1,
+      "completions": 0,
+      "evidence_names": [
+        "prestate.checkpoint",
+        "result.json"
+      ],
+      "final_receipt_persisted": true,
+      "second_status": "P1V3_ALREADY_CONSUMED",
+      "status": "P1V3_STOP_LEGACY_EXCEPTION",
+      "stub_calls": 1
+    }
+  },
+  "actual_git_head_in_mirror": null,
+  "checker_forbidden_calls": 0,
+  "checker_pin_count": 110,
+  "checker_status": "P1V3_EXACT_IDENTITY_AND_FAILURE_EVIDENCE_CORRECTION_DELIVERED",
+  "identities": {
+    "frozen_expected_files": 20,
+    "frozen_expected_sha256": "a90954b7cd3f06838200e73f04a6753ca4c70d981d69209f008d46ea4758ed86",
+    "frozen_u1r_manifest_paths": 18,
+    "manifest_sha256": "14b968f73d2ce5c7580953d7464eca707f51bc8753a79d4ff79ad7a9c258c2a3",
+    "ok": true,
+    "pin_count": 106,
+    "prestate_digest": "a2524ffddddd47988d9f70863dc3049215b8c26de6150c629f62ad5b0c49bfb6",
+    "prestate_sha256": "7bc61ec7a4ba94d20bdde912fe49592ea53d2b296061c64cc939e62bf8c7179a",
+    "u1r_loaded_core_pins_external_match": true
+  },
+  "native_calls": 0,
+  "result_write_failure": {
+    "final_receipt_errors": {},
+    "final_receipt_persisted": true,
+    "final_receipt_status": "P1V3_COMPLETED",
+    "repeat_status": "P1V3_ALREADY_CONSUMED",
+    "reported_evidence_files": [
+      "legacy_after.checkpoint",
+      "legacy_obs.json",
+      "poststate.checkpoint",
+      "prestate.checkpoint"
+    ],
+    "result_evidence_persisted": null,
+    "result_json_exists": false,
+    "status": "P1V3_COMPLETED",
+    "stub_calls": 1
+  },
+  "scope": "Only isolated mock/stub faults; exact remote bytes audited; HEAD getter override in mirror solely for mock controls; live sentinel absent; no native authorization",
+  "submitted_test_mock_head": "P1V3_TESTS_PASS"
+}

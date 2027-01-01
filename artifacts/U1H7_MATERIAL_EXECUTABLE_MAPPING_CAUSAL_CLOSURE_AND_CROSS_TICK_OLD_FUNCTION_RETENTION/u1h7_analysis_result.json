@@ -1,0 +1,2517 @@
+{
+  "a_decision": "decisions/A_U1H6_AUDIT_ADJUDICATION_CORRECTION_AND_U1H7_MATERIAL_EXECUTABLE_MAPPING_CAUSAL_CLOSURE_AND_CROSS_TICK_RETENTION_TASK.md",
+  "boundaries": {
+    "constructed_negative_control_labeled_not_real_history": true,
+    "fixed_inputs_only": true,
+    "frozen_U1R_unmodified": true,
+    "no_claim_of_general_impossibility": true,
+    "no_natural_original_opening_or_natural_lineage": true,
+    "no_stage9_10_or_natural_admission": true,
+    "no_u1h6_rerun_or_sample_expansion": true,
+    "zero_u1h7_machine_transitions": true
+  },
+  "closure_checks_committed_events": [
+    {
+      "arm": "baseline_current",
+      "checked_reads": 34,
+      "closed": true,
+      "step": 0,
+      "tick": 4450,
+      "violations": []
+    },
+    {
+      "arm": "baseline_current",
+      "checked_reads": 44,
+      "closed": true,
+      "step": 1,
+      "tick": 4451,
+      "violations": []
+    },
+    {
+      "arm": "baseline_current",
+      "checked_reads": 62,
+      "closed": true,
+      "step": 2,
+      "tick": 4452,
+      "violations": []
+    },
+    {
+      "arm": "baseline_current",
+      "checked_reads": 45,
+      "closed": true,
+      "step": 3,
+      "tick": 4453,
+      "violations": []
+    },
+    {
+      "arm": "candidate_mav_actual",
+      "checked_reads": 61,
+      "closed": false,
+      "step": 0,
+      "tick": 4450,
+      "violations": [
+        {
+          "consumer": [
+            1,
+            64
+          ],
+          "pre_rel_value": 18,
+          "producer_found": false,
+          "read_field": [
+            1,
+            2
+          ],
+          "read_value": 2
+        },
+        {
+          "consumer": [
+            1,
+            68
+          ],
+          "pre_rel_value": 18,
+          "producer_found": false,
+          "read_field": [
+            1,
+            2
+          ],
+          "read_value": 2
+        },
+        {
+          "consumer": [
+            1,
+            72
+          ],
+          "pre_rel_value": 18,
+          "producer_found": false,
+          "read_field": [
+            1,
+            2
+          ],
+          "read_value": 2
+        }
+      ]
+    },
+    {
+      "arm": "candidate_mav_actual",
+      "checked_reads": 45,
+      "closed": true,
+      "step": 1,
+      "tick": 4451,
+      "violations": []
+    },
+    {
+      "arm": "candidate_mav_actual",
+      "checked_reads": 62,
+      "closed": true,
+      "step": 2,
+      "tick": 4452,
+      "violations": []
+    },
+    {
+      "arm": "candidate_mav_actual",
+      "checked_reads": 72,
+      "closed": false,
+      "step": 3,
+      "tick": 4453,
+      "violations": [
+        {
+          "consumer": [
+            1,
+            64
+          ],
+          "pre_rel_value": 47,
+          "producer_found": false,
+          "read_field": [
+            1,
+            2
+          ],
+          "read_value": 2
+        },
+        {
+          "consumer": [
+            1,
+            68
+          ],
+          "pre_rel_value": 47,
+          "producer_found": false,
+          "read_field": [
+            1,
+            2
+          ],
+          "read_value": 2
+        },
+        {
+          "consumer": [
+            1,
+            72
+          ],
+          "pre_rel_value": 47,
+          "producer_found": false,
+          "read_field": [
+            1,
+            2
+          ],
+          "read_value": 2
+        }
+      ]
+    },
+    {
+      "arm": "candidate_mav_variant0",
+      "checked_reads": 61,
+      "closed": false,
+      "step": 0,
+      "tick": 4450,
+      "violations": [
+        {
+          "consumer": [
+            1,
+            64
+          ],
+          "pre_rel_value": 18,
+          "producer_found": false,
+          "read_field": [
+            1,
+            2
+          ],
+          "read_value": 0
+        },
+        {
+          "consumer": [
+            1,
+            68
+          ],
+          "pre_rel_value": 18,
+          "producer_found": false,
+          "read_field": [
+            1,
+            2
+          ],
+          "read_value": 0
+        },
+        {
+          "consumer": [
+            1,
+            72
+          ],
+          "pre_rel_value": 18,
+          "producer_found": false,
+          "read_field": [
+            1,
+            2
+          ],
+          "read_value": 0
+        }
+      ]
+    },
+    {
+      "arm": "candidate_mav_variant0",
+      "checked_reads": 44,
+      "closed": true,
+      "step": 1,
+      "tick": 4451,
+      "violations": []
+    },
+    {
+      "arm": "candidate_mav_variant0",
+      "checked_reads": 62,
+      "closed": true,
+      "step": 2,
+      "tick": 4452,
+      "violations": []
+    },
+    {
+      "arm": "candidate_mav_variant0",
+      "checked_reads": 72,
+      "closed": false,
+      "step": 3,
+      "tick": 4453,
+      "violations": [
+        {
+          "consumer": [
+            1,
+            64
+          ],
+          "pre_rel_value": 47,
+          "producer_found": false,
+          "read_field": [
+            1,
+            2
+          ],
+          "read_value": 0
+        },
+        {
+          "consumer": [
+            1,
+            64
+          ],
+          "pre_rel_value": 1,
+          "producer_found": false,
+          "read_field": [
+            1,
+            56
+          ],
+          "read_value": 0
+        },
+        {
+          "consumer": [
+            1,
+            68
+          ],
+          "pre_rel_value": 47,
+          "producer_found": false,
+          "read_field": [
+            1,
+            2
+          ],
+          "read_value": 0
+        },
+        {
+          "consumer": [
+            1,
+            68
+          ],
+          "pre_rel_value": 1,
+          "producer_found": false,
+          "read_field": [
+            1,
+            56
+          ],
+          "read_value": 0
+        },
+        {
+          "consumer": [
+            1,
+            72
+          ],
+          "pre_rel_value": 47,
+          "producer_found": false,
+          "read_field": [
+            1,
+            2
+          ],
+          "read_value": 0
+        },
+        {
+          "consumer": [
+            1,
+            72
+          ],
+          "pre_rel_value": 1,
+          "producer_found": false,
+          "read_field": [
+            1,
+            56
+          ],
+          "read_value": 0
+        }
+      ]
+    }
+  ],
+  "constructed_dangling_consumer_negative_control": {
+    "accepted": [
+      {
+        "actor": 1,
+        "address": 64,
+        "kind": "READ",
+        "reads": [
+          [
+            [
+              1,
+              27
+            ],
+            2
+          ]
+        ],
+        "writes": [
+          [
+            [
+              1,
+              4
+            ],
+            0
+          ]
+        ]
+      }
+    ],
+    "accepted_consumer_reads_dangling_source": true,
+    "closure": {
+      "checked_reads": 1,
+      "closed": false,
+      "violations": [
+        {
+          "consumer": [
+            1,
+            64
+          ],
+          "pre_rel_value": 0,
+          "producer_found": false,
+          "read_field": [
+            1,
+            27
+          ],
+          "read_value": 2
+        }
+      ]
+    },
+    "conflict_fields": [
+      [
+        0,
+        4
+      ]
+    ],
+    "note": "Constructed structural negative control using actual U1H6 step0 X and fixed relation schema; NOT an observed U1H6 event and not a real-history positive.",
+    "rejected": [
+      {
+        "actor": 1,
+        "address": 56,
+        "conflict_fields": [
+          [
+            0,
+            4
+          ]
+        ]
+      },
+      {
+        "actor": 0,
+        "address": 76,
+        "conflict_fields": [
+          [
+            0,
+            4
+          ]
+        ]
+      }
+    ],
+    "rejected_count": 2,
+    "status": "COMMIT"
+  },
+  "cross_tick_retention": [
+    {
+      "actual_accepted_count": 6,
+      "actual_activated": [
+        {
+          "actor": 0,
+          "address": 52,
+          "kind": "WRITE",
+          "writes": [
+            [
+              [
+                2,
+                9
+              ],
+              0
+            ]
+          ]
+        },
+        {
+          "actor": 0,
+          "address": 56,
+          "kind": "WRITE",
+          "writes": [
+            [
+              [
+                2,
+                9
+              ],
+              0
+            ]
+          ]
+        },
+        {
+          "actor": 0,
+          "address": 60,
+          "kind": "LOAD",
+          "writes": [
+            [
+              [
+                0,
+                4
+              ],
+              1
+            ]
+          ]
+        },
+        {
+          "actor": 0,
+          "address": 72,
+          "kind": "READ",
+          "writes": [
+            [
+              [
+                0,
+                4
+              ],
+              2
+            ]
+          ]
+        },
+        {
+          "actor": 0,
+          "address": 80,
+          "kind": "READ",
+          "writes": [
+            [
+              [
+                0,
+                4
+              ],
+              2
+            ]
+          ]
+        },
+        {
+          "actor": 1,
+          "address": 56,
+          "kind": "WRITE",
+          "writes": [
+            [
+              [
+                1,
+                27
+              ],
+              2
+            ]
+          ]
+        },
+        {
+          "actor": 1,
+          "address": 60,
+          "kind": "NEXT0",
+          "writes": [
+            [
+              [
+                1,
+                2
+              ],
+              19
+            ]
+          ]
+        },
+        {
+          "actor": 1,
+          "address": 64,
+          "kind": "READ",
+          "writes": [
+            [
+              [
+                1,
+                4
+              ],
+              0
+            ]
+          ]
+        },
+        {
+          "actor": 1,
+          "address": 68,
+          "kind": "READ",
+          "writes": [
+            [
+              [
+                1,
+                4
+              ],
+              0
+            ]
+          ]
+        },
+        {
+          "actor": 1,
+          "address": 72,
+          "kind": "READ",
+          "writes": [
+            [
+              [
+                1,
+                4
+              ],
+              0
+            ]
+          ]
+        },
+        {
+          "actor": 1,
+          "address": 76,
+          "kind": "LOAD",
+          "writes": [
+            [
+              [
+                1,
+                4
+              ],
+              2
+            ]
+          ]
+        },
+        {
+          "actor": 1,
+          "address": 84,
+          "kind": "LOAD",
+          "writes": [
+            [
+              [
+                1,
+                4
+              ],
+              0
+            ]
+          ]
+        },
+        {
+          "actor": 1,
+          "address": 88,
+          "kind": "SET0",
+          "writes": [
+            [
+              [
+                1,
+                2
+              ],
+              62
+            ]
+          ]
+        }
+      ],
+      "actual_conflict_fields": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      "baseline_accepted_count": 3,
+      "lost_count": 0,
+      "lost_old_functions": [],
+      "step": 0,
+      "tick": 4450
+    },
+    {
+      "actual_accepted_count": 4,
+      "actual_activated": [
+        {
+          "actor": 0,
+          "address": 52,
+          "kind": "WRITE",
+          "writes": [
+            [
+              [
+                2,
+                9
+              ],
+              0
+            ]
+          ]
+        },
+        {
+          "actor": 0,
+          "address": 56,
+          "kind": "WRITE",
+          "writes": [
+            [
+              [
+                2,
+                9
+              ],
+              0
+            ]
+          ]
+        },
+        {
+          "actor": 0,
+          "address": 60,
+          "kind": "LOAD",
+          "writes": [
+            [
+              [
+                0,
+                4
+              ],
+              2
+            ]
+          ]
+        },
+        {
+          "actor": 0,
+          "address": 72,
+          "kind": "READ",
+          "writes": [
+            [
+              [
+                0,
+                4
+              ],
+              0
+            ]
+          ]
+        },
+        {
+          "actor": 0,
+          "address": 80,
+          "kind": "READ",
+          "writes": [
+            [
+              [
+                0,
+                4
+              ],
+              0
+            ]
+          ]
+        },
+        {
+          "actor": 1,
+          "address": 56,
+          "kind": "WRITE",
+          "writes": [
+            [
+              [
+                1,
+                27
+              ],
+              0
+            ]
+          ]
+        },
+        {
+          "actor": 1,
+          "address": 64,
+          "kind": "READ",
+          "writes": [
+            [
+              [
+                1,
+                4
+              ],
+              0
+            ]
+          ]
+        },
+        {
+          "actor": 1,
+          "address": 68,
+          "kind": "READ",
+          "writes": [
+            [
+              [
+                1,
+                4
+              ],
+              0
+            ]
+          ]
+        },
+        {
+          "actor": 1,
+          "address": 72,
+          "kind": "READ",
+          "writes": [
+            [
+              [
+                1,
+                4
+              ],
+              0
+            ]
+          ]
+        },
+        {
+          "actor": 1,
+          "address": 76,
+          "kind": "LOAD",
+          "writes": [
+            [
+              [
+                1,
+                4
+              ],
+              1
+            ]
+          ]
+        },
+        {
+          "actor": 1,
+          "address": 84,
+          "kind": "LOAD",
+          "writes": [
+            [
+              [
+                1,
+                4
+              ],
+              0
+            ]
+          ]
+        },
+        {
+          "actor": 1,
+          "address": 88,
+          "kind": "SET0",
+          "writes": [
+            [
+              [
+                1,
+                2
+              ],
+              47
+            ]
+          ]
+        }
+      ],
+      "actual_conflict_fields": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      "baseline_accepted_count": 4,
+      "lost_count": 1,
+      "lost_old_functions": [
+        {
+          "actor": 1,
+          "address": 76,
+          "kind": "LOAD",
+          "word": [
+            2,
+            0,
+            0,
+            1
+          ],
+          "writes": [
+            [
+              [
+                1,
+                4
+              ],
+              1
+            ]
+          ]
+        }
+      ],
+      "step": 1,
+      "tick": 4451
+    },
+    {
+      "actual_accepted_count": 8,
+      "actual_activated": [
+        {
+          "actor": 0,
+          "address": 72,
+          "kind": "READ",
+          "writes": [
+            [
+              [
+                0,
+                4
+              ],
+              2
+            ]
+          ]
+        },
+        {
+          "actor": 0,
+          "address": 80,
+          "kind": "READ",
+          "writes": [
+            [
+              [
+                0,
+                4
+              ],
+              2
+            ]
+          ]
+        },
+        {
+          "actor": 1,
+          "address": 56,
+          "kind": "WRITE",
+          "writes": [
+            [
+              [
+                1,
+                56
+              ],
+              0
+            ]
+          ]
+        },
+        {
+          "actor": 1,
+          "address": 60,
+          "kind": "NEXT0",
+          "writes": [
+            [
+              [
+                1,
+                2
+              ],
+              48
+            ]
+          ]
+        },
+        {
+          "actor": 1,
+          "address": 64,
+          "kind": "READ",
+          "writes": [
+            [
+              [
+                1,
+                4
+              ],
+              2
+            ]
+          ]
+        },
+        {
+          "actor": 1,
+          "address": 68,
+          "kind": "READ",
+          "writes": [
+            [
+              [
+                1,
+                4
+              ],
+              2
+            ]
+          ]
+        },
+        {
+          "actor": 1,
+          "address": 72,
+          "kind": "READ",
+          "writes": [
+            [
+              [
+                1,
+                4
+              ],
+              2
+            ]
+          ]
+        },
+        {
+          "actor": 1,
+          "address": 76,
+          "kind": "LOAD",
+          "writes": [
+            [
+              [
+                1,
+                4
+              ],
+              2
+            ]
+          ]
+        },
+        {
+          "actor": 1,
+          "address": 84,
+          "kind": "LOAD",
+          "writes": [
+            [
+              [
+                1,
+                4
+              ],
+              2
+            ]
+          ]
+        },
+        {
+          "actor": 1,
+          "address": 88,
+          "kind": "SET0",
+          "writes": [
+            [
+              [
+                1,
+                2
+              ],
+              79
+            ]
+          ]
+        }
+      ],
+      "actual_conflict_fields": [
+        [
+          1,
+          2
+        ]
+      ],
+      "baseline_accepted_count": 8,
+      "lost_count": 1,
+      "lost_old_functions": [
+        {
+          "actor": 1,
+          "address": 56,
+          "kind": "WRITE",
+          "word": [
+            0,
+            2,
+            1,
+            2
+          ],
+          "writes": [
+            [
+              [
+                1,
+                56
+              ],
+              1
+            ]
+          ]
+        }
+      ],
+      "step": 2,
+      "tick": 4452
+    },
+    {
+      "actual_accepted_count": 7,
+      "actual_activated": [
+        {
+          "actor": 0,
+          "address": 52,
+          "kind": "WRITE",
+          "writes": [
+            [
+              [
+                2,
+                9
+              ],
+              2
+            ]
+          ]
+        },
+        {
+          "actor": 0,
+          "address": 56,
+          "kind": "WRITE",
+          "writes": [
+            [
+              [
+                2,
+                9
+              ],
+              2
+            ]
+          ]
+        },
+        {
+          "actor": 0,
+          "address": 60,
+          "kind": "LOAD",
+          "writes": [
+            [
+              [
+                0,
+                4
+              ],
+              1
+            ]
+          ]
+        },
+        {
+          "actor": 0,
+          "address": 72,
+          "kind": "READ",
+          "writes": [
+            [
+              [
+                0,
+                4
+              ],
+              0
+            ]
+          ]
+        },
+        {
+          "actor": 0,
+          "address": 80,
+          "kind": "READ",
+          "writes": [
+            [
+              [
+                0,
+                4
+              ],
+              0
+            ]
+          ]
+        },
+        {
+          "actor": 1,
+          "address": 56,
+          "kind": "WRITE",
+          "writes": [
+            [
+              [
+                1,
+                56
+              ],
+              2
+            ]
+          ]
+        },
+        {
+          "actor": 1,
+          "address": 64,
+          "kind": "READ",
+          "writes": [
+            [
+              [
+                1,
+                4
+              ],
+              0
+            ]
+          ]
+        },
+        {
+          "actor": 1,
+          "address": 68,
+          "kind": "READ",
+          "writes": [
+            [
+              [
+                1,
+                4
+              ],
+              0
+            ]
+          ]
+        },
+        {
+          "actor": 1,
+          "address": 72,
+          "kind": "READ",
+          "writes": [
+            [
+              [
+                1,
+                4
+              ],
+              0
+            ]
+          ]
+        },
+        {
+          "actor": 1,
+          "address": 76,
+          "kind": "LOAD",
+          "writes": [
+            [
+              [
+                1,
+                4
+              ],
+              2
+            ]
+          ]
+        },
+        {
+          "actor": 1,
+          "address": 84,
+          "kind": "LOAD",
+          "writes": [
+            [
+              [
+                1,
+                4
+              ],
+              2
+            ]
+          ]
+        },
+        {
+          "actor": 1,
+          "address": 88,
+          "kind": "SET0",
+          "writes": [
+            [
+              [
+                1,
+                2
+              ],
+              30
+            ]
+          ]
+        }
+      ],
+      "actual_conflict_fields": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      "baseline_accepted_count": 4,
+      "lost_count": 0,
+      "lost_old_functions": [],
+      "step": 3,
+      "tick": 4453
+    }
+  ],
+  "deliverable_kind": "zero-machine-transition formal/source/fixed-ledger structural analysis; no U1H7 machine transition, no natural run, no pre-registration execution matrix",
+  "input_baseline_commit": "596ed3ecafe9d31c05401da02cb0532ee7daa56d",
+  "inputs": {
+    "frozen_sources": {
+      "bases/U1-R/src/u1r/__init__.py": "c359377aab7371acfc99ce37dd5cdca28d90ddfbf7d38600a543c7679633b686",
+      "bases/U1-R/src/u1r/observe.py": "ff3adbdb87454ca6c39cc388e3f7b37060b46d4fd0b736d73531a17118d377f4",
+      "bases/U1-R/src/u1r/physics.py": "2814b5ae1523ec64feb053beef6c67d6b6bf9040f8ecdeda04dab9e5d999c1ca",
+      "bases/U1-R/src/u1r/relations.py": "431f3f6e51f93496fbaab65633b286a5345ba695ee580feb408c70097df24eeb",
+      "bases/U1-R/src/u1r/resources.py": "64ea91b41d8c6b044f673a1301c47c1e373817f52363d9bd6e211f550929ce59",
+      "bases/U1-R/src/u1r/state.py": "aa20dec2b941997ad3fd67b4aa14b88fe9a32c3e08f2a459c3900dd8a221e1c9",
+      "bases/U1-R/src/u1r/transition.py": "fde052e5802c4b6ae91d1b385fe8557b4ab693182412fafac5348d9cd0f28a05"
+    },
+    "g1_sha256": "4b938e583df5334783964badc241ccb0b234dada79842f7012c4936964fab04c",
+    "u1h6_candidate_sha256": "8f91f1096c69bfdcd1b92bc3ef94a19864f28e3b4f9c9db344dae226383d9cdf",
+    "u1h6_contract_sha256": "cf3dd6f6107304e85895bea5234503ea414c242e208cbd866205eee40f05db3e",
+    "u1h6_ledger_sha256": "e4425b89bc796d44e944d4ce399b7fe651339bd8a4dd44bb27be42c896c841f8",
+    "u1h6_result_sha256": "c96ff40f05ccb9e2c40cfd1cb75f14adbc82ff1e5276b22b72651490092521e6",
+    "u1h6_runner_sha256": "7f9dbeb41ac2475fcd6c603845754a0b70c0d8d1af463e25b25188c407b479a0"
+  },
+  "machine_transitions": 0,
+  "mapping_facts": [
+    {
+      "actor": 1,
+      "address": 64,
+      "arm": "candidate_mav_actual",
+      "final_rows_P0_actor": 18,
+      "final_rows_source_value": 2,
+      "kind": "READ",
+      "ledger_declared_target_reads": [
+        [
+          [
+            1,
+            11
+          ],
+          0
+        ]
+      ],
+      "ledger_declared_writes": [
+        [
+          [
+            1,
+            4
+          ],
+          0
+        ]
+      ],
+      "native_consumed_fields": [
+        [
+          [
+            1,
+            1
+          ],
+          2
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          2
+        ],
+        [
+          [
+            1,
+            11
+          ],
+          0
+        ],
+        [
+          [
+            1,
+            73
+          ],
+          0
+        ],
+        [
+          [
+            1,
+            74
+          ],
+          1
+        ],
+        [
+          [
+            1,
+            75
+          ],
+          2
+        ],
+        [
+          [
+            1,
+            76
+          ],
+          0
+        ]
+      ],
+      "native_derived_equals_ledger_word": true,
+      "native_derived_writes": [
+        [
+          [
+            1,
+            4
+          ],
+          0
+        ]
+      ],
+      "selected_value": 2,
+      "source_field": [
+        1,
+        27
+      ],
+      "source_in_native_consumed": false,
+      "step": 0,
+      "tick": 4450
+    },
+    {
+      "actor": 1,
+      "address": 68,
+      "arm": "candidate_mav_actual",
+      "final_rows_P0_actor": 18,
+      "final_rows_source_value": 2,
+      "kind": "READ",
+      "ledger_declared_target_reads": [
+        [
+          [
+            1,
+            11
+          ],
+          0
+        ]
+      ],
+      "ledger_declared_writes": [
+        [
+          [
+            1,
+            4
+          ],
+          0
+        ]
+      ],
+      "native_consumed_fields": [
+        [
+          [
+            1,
+            1
+          ],
+          2
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          2
+        ],
+        [
+          [
+            1,
+            11
+          ],
+          0
+        ],
+        [
+          [
+            1,
+            77
+          ],
+          0
+        ],
+        [
+          [
+            1,
+            78
+          ],
+          1
+        ],
+        [
+          [
+            1,
+            79
+          ],
+          0
+        ],
+        [
+          [
+            1,
+            80
+          ],
+          0
+        ]
+      ],
+      "native_derived_equals_ledger_word": true,
+      "native_derived_writes": [
+        [
+          [
+            1,
+            4
+          ],
+          0
+        ]
+      ],
+      "selected_value": 2,
+      "source_field": [
+        1,
+        27
+      ],
+      "source_in_native_consumed": false,
+      "step": 0,
+      "tick": 4450
+    },
+    {
+      "actor": 1,
+      "address": 72,
+      "arm": "candidate_mav_actual",
+      "final_rows_P0_actor": 18,
+      "final_rows_source_value": 2,
+      "kind": "READ",
+      "ledger_declared_target_reads": [
+        [
+          [
+            1,
+            11
+          ],
+          0
+        ]
+      ],
+      "ledger_declared_writes": [
+        [
+          [
+            1,
+            4
+          ],
+          0
+        ]
+      ],
+      "native_consumed_fields": [
+        [
+          [
+            1,
+            1
+          ],
+          2
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          2
+        ],
+        [
+          [
+            1,
+            11
+          ],
+          0
+        ],
+        [
+          [
+            1,
+            81
+          ],
+          0
+        ],
+        [
+          [
+            1,
+            82
+          ],
+          1
+        ],
+        [
+          [
+            1,
+            83
+          ],
+          0
+        ],
+        [
+          [
+            1,
+            84
+          ],
+          2
+        ]
+      ],
+      "native_derived_equals_ledger_word": true,
+      "native_derived_writes": [
+        [
+          [
+            1,
+            4
+          ],
+          0
+        ]
+      ],
+      "selected_value": 2,
+      "source_field": [
+        1,
+        27
+      ],
+      "source_in_native_consumed": false,
+      "step": 0,
+      "tick": 4450
+    },
+    {
+      "actor": 1,
+      "address": 64,
+      "arm": "candidate_mav_actual",
+      "final_rows_P0_actor": 30,
+      "final_rows_source_value": 2,
+      "kind": "READ",
+      "ledger_declared_target_reads": [
+        [
+          [
+            1,
+            11
+          ],
+          2
+        ]
+      ],
+      "ledger_declared_writes": [
+        [
+          [
+            1,
+            4
+          ],
+          2
+        ]
+      ],
+      "native_consumed_fields": [
+        [
+          [
+            1,
+            1
+          ],
+          2
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          2
+        ],
+        [
+          [
+            1,
+            11
+          ],
+          2
+        ],
+        [
+          [
+            1,
+            73
+          ],
+          0
+        ],
+        [
+          [
+            1,
+            74
+          ],
+          1
+        ],
+        [
+          [
+            1,
+            75
+          ],
+          2
+        ],
+        [
+          [
+            1,
+            76
+          ],
+          0
+        ]
+      ],
+      "native_derived_equals_ledger_word": true,
+      "native_derived_writes": [
+        [
+          [
+            1,
+            4
+          ],
+          2
+        ]
+      ],
+      "selected_value": 2,
+      "source_field": [
+        1,
+        56
+      ],
+      "source_in_native_consumed": false,
+      "step": 3,
+      "tick": 4453
+    },
+    {
+      "actor": 1,
+      "address": 68,
+      "arm": "candidate_mav_actual",
+      "final_rows_P0_actor": 30,
+      "final_rows_source_value": 2,
+      "kind": "READ",
+      "ledger_declared_target_reads": [
+        [
+          [
+            1,
+            11
+          ],
+          2
+        ]
+      ],
+      "ledger_declared_writes": [
+        [
+          [
+            1,
+            4
+          ],
+          2
+        ]
+      ],
+      "native_consumed_fields": [
+        [
+          [
+            1,
+            1
+          ],
+          2
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          2
+        ],
+        [
+          [
+            1,
+            11
+          ],
+          2
+        ],
+        [
+          [
+            1,
+            77
+          ],
+          0
+        ],
+        [
+          [
+            1,
+            78
+          ],
+          1
+        ],
+        [
+          [
+            1,
+            79
+          ],
+          0
+        ],
+        [
+          [
+            1,
+            80
+          ],
+          0
+        ]
+      ],
+      "native_derived_equals_ledger_word": true,
+      "native_derived_writes": [
+        [
+          [
+            1,
+            4
+          ],
+          2
+        ]
+      ],
+      "selected_value": 2,
+      "source_field": [
+        1,
+        56
+      ],
+      "source_in_native_consumed": false,
+      "step": 3,
+      "tick": 4453
+    },
+    {
+      "actor": 1,
+      "address": 72,
+      "arm": "candidate_mav_actual",
+      "final_rows_P0_actor": 30,
+      "final_rows_source_value": 2,
+      "kind": "READ",
+      "ledger_declared_target_reads": [
+        [
+          [
+            1,
+            11
+          ],
+          2
+        ]
+      ],
+      "ledger_declared_writes": [
+        [
+          [
+            1,
+            4
+          ],
+          2
+        ]
+      ],
+      "native_consumed_fields": [
+        [
+          [
+            1,
+            1
+          ],
+          2
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          2
+        ],
+        [
+          [
+            1,
+            11
+          ],
+          2
+        ],
+        [
+          [
+            1,
+            81
+          ],
+          0
+        ],
+        [
+          [
+            1,
+            82
+          ],
+          1
+        ],
+        [
+          [
+            1,
+            83
+          ],
+          0
+        ],
+        [
+          [
+            1,
+            84
+          ],
+          2
+        ]
+      ],
+      "native_derived_equals_ledger_word": true,
+      "native_derived_writes": [
+        [
+          [
+            1,
+            4
+          ],
+          2
+        ]
+      ],
+      "selected_value": 2,
+      "source_field": [
+        1,
+        56
+      ],
+      "source_in_native_consumed": false,
+      "step": 3,
+      "tick": 4453
+    },
+    {
+      "actor": 1,
+      "address": 64,
+      "arm": "candidate_mav_variant0",
+      "final_rows_P0_actor": 18,
+      "final_rows_source_value": 2,
+      "kind": "READ",
+      "ledger_declared_target_reads": [
+        [
+          [
+            1,
+            9
+          ],
+          2
+        ]
+      ],
+      "ledger_declared_writes": [
+        [
+          [
+            1,
+            4
+          ],
+          2
+        ]
+      ],
+      "native_consumed_fields": [
+        [
+          [
+            1,
+            1
+          ],
+          2
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          0
+        ],
+        [
+          [
+            1,
+            9
+          ],
+          2
+        ],
+        [
+          [
+            1,
+            73
+          ],
+          0
+        ],
+        [
+          [
+            1,
+            74
+          ],
+          1
+        ],
+        [
+          [
+            1,
+            75
+          ],
+          2
+        ],
+        [
+          [
+            1,
+            76
+          ],
+          0
+        ]
+      ],
+      "native_derived_equals_ledger_word": true,
+      "native_derived_writes": [
+        [
+          [
+            1,
+            4
+          ],
+          2
+        ]
+      ],
+      "selected_value": 0,
+      "source_field": [
+        1,
+        27
+      ],
+      "source_in_native_consumed": false,
+      "step": 0,
+      "tick": 4450
+    },
+    {
+      "actor": 1,
+      "address": 68,
+      "arm": "candidate_mav_variant0",
+      "final_rows_P0_actor": 18,
+      "final_rows_source_value": 2,
+      "kind": "READ",
+      "ledger_declared_target_reads": [
+        [
+          [
+            1,
+            9
+          ],
+          2
+        ]
+      ],
+      "ledger_declared_writes": [
+        [
+          [
+            1,
+            4
+          ],
+          2
+        ]
+      ],
+      "native_consumed_fields": [
+        [
+          [
+            1,
+            1
+          ],
+          2
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          0
+        ],
+        [
+          [
+            1,
+            9
+          ],
+          2
+        ],
+        [
+          [
+            1,
+            77
+          ],
+          0
+        ],
+        [
+          [
+            1,
+            78
+          ],
+          1
+        ],
+        [
+          [
+            1,
+            79
+          ],
+          0
+        ],
+        [
+          [
+            1,
+            80
+          ],
+          0
+        ]
+      ],
+      "native_derived_equals_ledger_word": true,
+      "native_derived_writes": [
+        [
+          [
+            1,
+            4
+          ],
+          2
+        ]
+      ],
+      "selected_value": 0,
+      "source_field": [
+        1,
+        27
+      ],
+      "source_in_native_consumed": false,
+      "step": 0,
+      "tick": 4450
+    },
+    {
+      "actor": 1,
+      "address": 72,
+      "arm": "candidate_mav_variant0",
+      "final_rows_P0_actor": 18,
+      "final_rows_source_value": 2,
+      "kind": "READ",
+      "ledger_declared_target_reads": [
+        [
+          [
+            1,
+            9
+          ],
+          2
+        ]
+      ],
+      "ledger_declared_writes": [
+        [
+          [
+            1,
+            4
+          ],
+          2
+        ]
+      ],
+      "native_consumed_fields": [
+        [
+          [
+            1,
+            1
+          ],
+          2
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          0
+        ],
+        [
+          [
+            1,
+            9
+          ],
+          2
+        ],
+        [
+          [
+            1,
+            81
+          ],
+          0
+        ],
+        [
+          [
+            1,
+            82
+          ],
+          1
+        ],
+        [
+          [
+            1,
+            83
+          ],
+          0
+        ],
+        [
+          [
+            1,
+            84
+          ],
+          2
+        ]
+      ],
+      "native_derived_equals_ledger_word": true,
+      "native_derived_writes": [
+        [
+          [
+            1,
+            4
+          ],
+          2
+        ]
+      ],
+      "selected_value": 0,
+      "source_field": [
+        1,
+        27
+      ],
+      "source_in_native_consumed": false,
+      "step": 0,
+      "tick": 4450
+    },
+    {
+      "actor": 1,
+      "address": 64,
+      "arm": "candidate_mav_variant0",
+      "final_rows_P0_actor": 30,
+      "final_rows_source_value": 2,
+      "kind": "READ",
+      "ledger_declared_target_reads": [
+        [
+          [
+            1,
+            9
+          ],
+          1
+        ]
+      ],
+      "ledger_declared_writes": [
+        [
+          [
+            1,
+            4
+          ],
+          1
+        ]
+      ],
+      "native_consumed_fields": [
+        [
+          [
+            1,
+            1
+          ],
+          2
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          0
+        ],
+        [
+          [
+            1,
+            9
+          ],
+          1
+        ],
+        [
+          [
+            1,
+            73
+          ],
+          0
+        ],
+        [
+          [
+            1,
+            74
+          ],
+          1
+        ],
+        [
+          [
+            1,
+            75
+          ],
+          2
+        ],
+        [
+          [
+            1,
+            76
+          ],
+          0
+        ]
+      ],
+      "native_derived_equals_ledger_word": true,
+      "native_derived_writes": [
+        [
+          [
+            1,
+            4
+          ],
+          1
+        ]
+      ],
+      "selected_value": 0,
+      "source_field": [
+        1,
+        56
+      ],
+      "source_in_native_consumed": false,
+      "step": 3,
+      "tick": 4453
+    },
+    {
+      "actor": 1,
+      "address": 68,
+      "arm": "candidate_mav_variant0",
+      "final_rows_P0_actor": 30,
+      "final_rows_source_value": 2,
+      "kind": "READ",
+      "ledger_declared_target_reads": [
+        [
+          [
+            1,
+            9
+          ],
+          1
+        ]
+      ],
+      "ledger_declared_writes": [
+        [
+          [
+            1,
+            4
+          ],
+          1
+        ]
+      ],
+      "native_consumed_fields": [
+        [
+          [
+            1,
+            1
+          ],
+          2
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          0
+        ],
+        [
+          [
+            1,
+            9
+          ],
+          1
+        ],
+        [
+          [
+            1,
+            77
+          ],
+          0
+        ],
+        [
+          [
+            1,
+            78
+          ],
+          1
+        ],
+        [
+          [
+            1,
+            79
+          ],
+          0
+        ],
+        [
+          [
+            1,
+            80
+          ],
+          0
+        ]
+      ],
+      "native_derived_equals_ledger_word": true,
+      "native_derived_writes": [
+        [
+          [
+            1,
+            4
+          ],
+          1
+        ]
+      ],
+      "selected_value": 0,
+      "source_field": [
+        1,
+        56
+      ],
+      "source_in_native_consumed": false,
+      "step": 3,
+      "tick": 4453
+    },
+    {
+      "actor": 1,
+      "address": 72,
+      "arm": "candidate_mav_variant0",
+      "final_rows_P0_actor": 30,
+      "final_rows_source_value": 2,
+      "kind": "READ",
+      "ledger_declared_target_reads": [
+        [
+          [
+            1,
+            9
+          ],
+          1
+        ]
+      ],
+      "ledger_declared_writes": [
+        [
+          [
+            1,
+            4
+          ],
+          1
+        ]
+      ],
+      "native_consumed_fields": [
+        [
+          [
+            1,
+            1
+          ],
+          2
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          0
+        ],
+        [
+          [
+            1,
+            9
+          ],
+          1
+        ],
+        [
+          [
+            1,
+            81
+          ],
+          0
+        ],
+        [
+          [
+            1,
+            82
+          ],
+          1
+        ],
+        [
+          [
+            1,
+            83
+          ],
+          0
+        ],
+        [
+          [
+            1,
+            84
+          ],
+          2
+        ]
+      ],
+      "native_derived_equals_ledger_word": true,
+      "native_derived_writes": [
+        [
+          [
+            1,
+            4
+          ],
+          1
+        ]
+      ],
+      "selected_value": 0,
+      "source_field": [
+        1,
+        56
+      ],
+      "source_in_native_consumed": false,
+      "step": 3,
+      "tick": 4453
+    }
+  ],
+  "natural_run": false,
+  "propositions_and_minimal_changes": {
+    "P1_rule_equals_content": {
+      "evidence": "source_facts/candidate external formula & added source reads; mapping_facts 0/12 source in native derive consumed; final source vs selected and P0 vs selected mismatches; fixed ledger U1H6.",
+      "statement": "A mapping whose selection is computed by an external candidate formula and injected into a temporary P0/source read view, while frozen derive consumes neither source nor selected target and committed state keeps source=2/P0=18, is not endogenous rule=content executable material mapping.",
+      "status": "REFUTED_FOR_U1H6_MAV1_NOT_GENERAL_IMPOSSIBILITY"
+    },
+    "P2_causal_closure": {
+      "evidence": "12 committed events closed=False; constructed negative control accepted dangling consumer=True.",
+      "statement": "Under U1H6 symmetric whole-writer conflict, acceptance checks only write-value conflict and legal rows; it does not require every non-pre-existing consumed read value to have a final accepted producer. A rejected producer can leave a surviving consumer with a dangling source.",
+      "status": "STRUCTURAL_GAP_CONSTRUCTED_NEGATIVE_NOT_TRIGGERED_IN_12_EVENTS"
+    },
+    "P3_cross_tick_old_function_retention": {
+      "evidence": "fixed U1H6 events baseline/actual tick4451; lost old functions=[{'actor': 1, 'address': 76, 'kind': 'LOAD', 'word': [2, 0, 0, 1], 'writes': [[[1, 4], 1]]}].",
+      "statement": "Under symmetric whole-writer conflict, new activated relations proposing R0=0 conflict with old LOAD@76 proposing R0=1 at tick4451; all writers of [1,4] rejected and old LOAD@76 function is lost, despite same-tick joint acceptance at 4450.",
+      "status": "REFUTED_ON_FIXED_U1H6_HISTORY"
+    },
+    "P4_conflict_lemma": {
+      "evidence": "frozen U1-R relations compose/conflict semantics + U1H6 symmetric helper; actual tick4451 [1,4] conflict.",
+      "statement": "If two accepted functions O,N write the same field f with distinct legal values v_O != v_N, then under whole-writer symmetric conflict neither O nor N can be accepted in that transaction; under fixed old-priority only O survives (external priority, not generic compatibility); under fixed new-priority only N survives. Therefore retaining both requires avoiding overlapping distinct-value writes on the same field or a general versioned/multi-value arbitration/field change, not merely a post-hoc criterion.",
+      "status": "FINITE_STRUCTURAL_LEMMA"
+    },
+    "minimal_generic_change_requirements": {
+      "causal_closure": "Define accepted transaction closure: every non-pre-existing read value has a final accepted producer; propagate conflict/Q rejection through consumer dependency until fixed point, or explicitly reject any consumer without closed source. Add negative control with rejected producer + would-be consumer.",
+      "cross_tick_retention": "Define baseline old-function signatures per tick (consumer-level relation/action/effective production) and require retention across the fixed window; if new and old write the same field with distinct values, report the exact conflict (symmetric loses both; priority is external); resolve only by disjoint field allocation/ordering/versioned multi-value mechanism as an explicit generic change, not by hiding conflict or counting same-tick acceptance.",
+      "rule_content": "For any same-tick material-to-mapping dependency, use actual material organization (native relation word cells k..k+3, SET0 material offsets0..4, LOAD/READ/WRITE operands) and record every consumed source field in the actual relation/provenance; an explicit generic candidate may add a new uniform operation/field only if identified as a minimal physical change, not an external formula/view side effect."
+    }
+  },
+  "ready_to_run": false,
+  "role": "B/C/Codex",
+  "rule_content_assessment": {
+    "conclusion": "U1H6 MAV-1 is an external fixed formula plus temporary view mapping; native frozen derive never consumes source field, and selected address/source are not committed as machine P0/source. Native U1-R material-word/operand/addr machinery is rule=content only through actual material words and SET0 offsets0..4; no endogenous mapping from an arbitrary produced material value to P0 without wrapper/minimal generic change is demonstrated.",
+    "native_material_addr_set0_offsets_0_4": true,
+    "native_material_word_decode": true,
+    "published_mav1_final_source_not_selected_count": 6,
+    "published_mav1_mapping_count": 12,
+    "published_mav1_selected_not_committed_P0_count": 12,
+    "published_mav1_source_in_native_consumed_count": 0,
+    "published_mav1_wrapper_formula_and_view": true
+  },
+  "source_facts": {
+    "candidate_adds_source_to_reads_after_derive": true,
+    "candidate_external_formula_present": true,
+    "candidate_mapped_view_sets_source_and_P0": true,
+    "native_derive_reads_snapshot_rows_only": true,
+    "native_load_arg8_uses_P0": true,
+    "native_no_second_pass_in_relations": true,
+    "native_read_write_use_P0_R0": true,
+    "native_set0_uses_material_offsets_0_4": true,
+    "native_word_is_material_cells_line": true
+  },
+  "status": "U1H7_ZERO_TRANSITION_ANALYSIS_STRUCTURAL_GAPS_NO_POSITIVE_CHAIN",
+  "task": "U1H7_MATERIAL_EXECUTABLE_MAPPING_CAUSAL_CLOSURE_AND_CROSS_TICK_OLD_FUNCTION_RETENTION",
+  "tick4451_old_function_loss": {
+    "actual_accepted_count": 4,
+    "actual_activated_LOAD76": [
+      {
+        "actor": 1,
+        "address": 76,
+        "kind": "LOAD",
+        "reads": [
+          [
+            [
+              1,
+              1
+            ],
+            2
+          ],
+          [
+            [
+              1,
+              4
+            ],
+            0
+          ],
+          [
+            [
+              1,
+              10
+            ],
+            1
+          ],
+          [
+            [
+              1,
+              85
+            ],
+            2
+          ],
+          [
+            [
+              1,
+              86
+            ],
+            0
+          ],
+          [
+            [
+              1,
+              87
+            ],
+            0
+          ],
+          [
+            [
+              1,
+              88
+            ],
+            1
+          ]
+        ],
+        "word": [
+          2,
+          0,
+          0,
+          1
+        ],
+        "writes": [
+          [
+            [
+              1,
+              4
+            ],
+            1
+          ]
+        ]
+      }
+    ],
+    "actual_activated_R0_writers": [
+      {
+        "actor": 1,
+        "address": 64,
+        "kind": "READ",
+        "write_value": 0
+      },
+      {
+        "actor": 1,
+        "address": 68,
+        "kind": "READ",
+        "write_value": 0
+      },
+      {
+        "actor": 1,
+        "address": 72,
+        "kind": "READ",
+        "write_value": 0
+      },
+      {
+        "actor": 1,
+        "address": 76,
+        "kind": "LOAD",
+        "write_value": 1
+      },
+      {
+        "actor": 1,
+        "address": 84,
+        "kind": "LOAD",
+        "write_value": 0
+      }
+    ],
+    "actual_conflict_fields": [
+      [
+        0,
+        4
+      ],
+      [
+        1,
+        4
+      ]
+    ],
+    "actual_has_LOAD76": false,
+    "baseline_LOAD76_writes": [
+      [
+        [
+          1,
+          4
+        ],
+        1
+      ]
+    ],
+    "baseline_accepted_count": 4,
+    "baseline_has_LOAD76": true,
+    "old_function_lost": true,
+    "tick": 4451
+  }
+}

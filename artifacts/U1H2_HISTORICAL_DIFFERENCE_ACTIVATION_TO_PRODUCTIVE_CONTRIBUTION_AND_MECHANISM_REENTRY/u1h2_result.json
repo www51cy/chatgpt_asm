@@ -1,0 +1,4205 @@
+{
+  "archive_integrity": {
+    "g0_logical_sha256": "f176b136956e3afe1020589e0d25fadd0a5d796b84e424739deb222d57e234ae",
+    "g0_matches_result_baseline": true,
+    "g0_rows": 320,
+    "g1_after_digest_matches_image_all": true,
+    "g1_block_after_before_continuity": true,
+    "g1_blocks": 40,
+    "g1_history_equals_previous_pre_rel_all": true,
+    "g1_logical_sha256": "519b0ad2ba027f3aaaaa5a7f233427808ce6cf781aeae931a89763293747fa80",
+    "g1_rows": 320,
+    "ok": true,
+    "same_key_set": true,
+    "unique_keys": [
+      320,
+      320
+    ]
+  },
+  "boundaries": {
+    "no_92grid_expansion": true,
+    "no_auto_native_or_synthetic": true,
+    "no_full_history_identity": true,
+    "not_machine_implementation": true,
+    "not_natural_lineage": true,
+    "not_new_machine_capability": true,
+    "stage9_10_not_passed": true
+  },
+  "classification_summary": {
+    "accepted_relations": 355,
+    "accepted_relations_with_nonempty_history_causes": 355,
+    "changed_accepted_field_events_unique": 154,
+    "changed_accepted_writes_nested": 309,
+    "changed_status_S_events": [
+      {
+        "H": 0,
+        "actor": 0,
+        "address": 20,
+        "after": 1,
+        "causes": [
+          [
+            [
+              1,
+              29
+            ],
+            2,
+            0
+          ],
+          [
+            [
+              1,
+              30
+            ],
+            1,
+            0
+          ],
+          [
+            [
+              1,
+              31
+            ],
+            1,
+            2
+          ],
+          [
+            [
+              1,
+              32
+            ],
+            1,
+            0
+          ]
+        ],
+        "kind": "ALLOC",
+        "old_X": 0,
+        "profile": "unified",
+        "record_index": 8,
+        "segment": "000000694961-000000695232.jsonl.gz",
+        "tick": 40881
+      },
+      {
+        "H": 2,
+        "actor": 1,
+        "address": 80,
+        "after": 3,
+        "causes": [
+          [
+            [
+              0,
+              0
+            ],
+            1,
+            2
+          ],
+          [
+            [
+              0,
+              1
+            ],
+            0,
+            1
+          ],
+          [
+            [
+              1,
+              7
+            ],
+            0,
+            1025
+          ]
+        ],
+        "kind": "HALT",
+        "old_X": 2,
+        "profile": "unified",
+        "record_index": 9,
+        "segment": "000000694961-000000695232.jsonl.gz",
+        "tick": 40882
+      },
+      {
+        "H": 2,
+        "actor": 0,
+        "address": 40,
+        "after": 3,
+        "causes": [
+          [
+            [
+              0,
+              49
+            ],
+            0,
+            1
+          ],
+          [
+            [
+              0,
+              51
+            ],
+            0,
+            2
+          ],
+          [
+            [
+              0,
+              52
+            ],
+            2,
+            0
+          ]
+        ],
+        "kind": "HALT",
+        "old_X": 2,
+        "profile": "unified",
+        "record_index": 248,
+        "segment": "000000005985-000000006256.jsonl.gz",
+        "tick": 353
+      },
+      {
+        "H": 1,
+        "actor": 1,
+        "address": 88,
+        "after": 2,
+        "causes": [
+          [
+            [
+              1,
+              9
+            ],
+            2,
+            0
+          ]
+        ],
+        "kind": "SEAL",
+        "old_X": 1,
+        "profile": "compat",
+        "record_index": 260,
+        "segment": "000000038081-000000038352.jsonl.gz",
+        "tick": 2245
+      },
+      {
+        "H": 2,
+        "actor": 0,
+        "address": 8,
+        "after": 3,
+        "causes": [
+          [
+            [
+              0,
+              17
+            ],
+            0,
+            1
+          ],
+          [
+            [
+              0,
+              18
+            ],
+            0,
+            2
+          ],
+          [
+            [
+              0,
+              19
+            ],
+            1,
+            2
+          ],
+          [
+            [
+              0,
+              20
+            ],
+            2,
+            1
+          ]
+        ],
+        "kind": "HALT",
+        "old_X": 2,
+        "profile": "unified",
+        "record_index": 264,
+        "segment": "000000038081-000000038352.jsonl.gz",
+        "tick": 2241
+      },
+      {
+        "H": 1,
+        "actor": 1,
+        "address": 0,
+        "after": 2,
+        "causes": [
+          [
+            [
+              0,
+              11
+            ],
+            1,
+            0
+          ]
+        ],
+        "kind": "SEAL",
+        "old_X": 1,
+        "profile": "unified",
+        "record_index": 264,
+        "segment": "000000038081-000000038352.jsonl.gz",
+        "tick": 2241
+      },
+      {
+        "H": 1,
+        "actor": 1,
+        "address": 40,
+        "after": 3,
+        "causes": [
+          [
+            [
+              1,
+              1
+            ],
+            1,
+            2
+          ],
+          [
+            [
+              1,
+              49
+            ],
+            0,
+            1
+          ],
+          [
+            [
+              1,
+              51
+            ],
+            1,
+            2
+          ],
+          [
+            [
+              1,
+              52
+            ],
+            0,
+            1
+          ]
+        ],
+        "kind": "HALT",
+        "old_X": 2,
+        "profile": "unified",
+        "record_index": 265,
+        "segment": "000000038081-000000038352.jsonl.gz",
+        "tick": 2242
+      },
+      {
+        "H": 0,
+        "actor": 2,
+        "address": 76,
+        "after": 1,
+        "causes": [
+          [
+            [
+              1,
+              1
+            ],
+            1,
+            2
+          ]
+        ],
+        "kind": "ALLOC",
+        "old_X": 0,
+        "profile": "unified",
+        "record_index": 265,
+        "segment": "000000038081-000000038352.jsonl.gz",
+        "tick": 2242
+      },
+      {
+        "H": 2,
+        "actor": 0,
+        "address": 44,
+        "after": 3,
+        "causes": [
+          [
+            [
+              0,
+              55
+            ],
+            0,
+            2
+          ],
+          [
+            [
+              0,
+              56
+            ],
+            2,
+            0
+          ]
+        ],
+        "kind": "HALT",
+        "old_X": 2,
+        "profile": "unified",
+        "record_index": 280,
+        "segment": "000000075073-000000075344.jsonl.gz",
+        "tick": 4417
+      },
+      {
+        "H": 2,
+        "actor": 1,
+        "address": 0,
+        "after": 3,
+        "causes": [
+          [
+            [
+              1,
+              11
+            ],
+            2,
+            1
+          ],
+          [
+            [
+              1,
+              12
+            ],
+            0,
+            2
+          ]
+        ],
+        "kind": "HALT",
+        "old_X": 2,
+        "profile": "unified",
+        "record_index": 280,
+        "segment": "000000075073-000000075344.jsonl.gz",
+        "tick": 4417
+      },
+      {
+        "H": 2,
+        "actor": 1,
+        "address": 24,
+        "after": 3,
+        "causes": [
+          [
+            [
+              1,
+              33
+            ],
+            2,
+            1
+          ],
+          [
+            [
+              1,
+              34
+            ],
+            0,
+            2
+          ],
+          [
+            [
+              1,
+              35
+            ],
+            1,
+            0
+          ],
+          [
+            [
+              1,
+              36
+            ],
+            2,
+            1
+          ]
+        ],
+        "kind": "HALT",
+        "old_X": 2,
+        "profile": "unified",
+        "record_index": 296,
+        "segment": "000000075617-000000075888.jsonl.gz",
+        "tick": 4449
+      },
+      {
+        "H": 2,
+        "actor": 0,
+        "address": 36,
+        "after": 3,
+        "causes": [
+          [
+            [
+              0,
+              45
+            ],
+            0,
+            1
+          ],
+          [
+            [
+              0,
+              48
+            ],
+            2,
+            1
+          ]
+        ],
+        "kind": "HALT",
+        "old_X": 2,
+        "profile": "unified",
+        "record_index": 297,
+        "segment": "000000075617-000000075888.jsonl.gz",
+        "tick": 4450
+      },
+      {
+        "H": 2,
+        "actor": 0,
+        "address": 32,
+        "after": 3,
+        "causes": [
+          [
+            [
+              0,
+              42
+            ],
+            0,
+            2
+          ]
+        ],
+        "kind": "HALT",
+        "old_X": 2,
+        "profile": "unified",
+        "record_index": 312,
+        "segment": "000000076433-000000076704.jsonl.gz",
+        "tick": 4497
+      },
+      {
+        "H": 2,
+        "actor": 1,
+        "address": 16,
+        "after": 3,
+        "causes": [
+          [
+            [
+              1,
+              27
+            ],
+            1,
+            2
+          ],
+          [
+            [
+              1,
+              28
+            ],
+            1,
+            0
+          ]
+        ],
+        "kind": "HALT",
+        "old_X": 2,
+        "profile": "unified",
+        "record_index": 312,
+        "segment": "000000076433-000000076704.jsonl.gz",
+        "tick": 4497
+      }
+    ],
+    "distinct_new_material_events": [
+      {
+        "H": 3,
+        "actor": 1,
+        "address": 76,
+        "after": 0,
+        "causes": [
+          [
+            [
+              0,
+              0
+            ],
+            1,
+            2
+          ],
+          [
+            [
+              0,
+              1
+            ],
+            0,
+            1
+          ],
+          [
+            [
+              0,
+              6
+            ],
+            0,
+            515
+          ],
+          [
+            [
+              1,
+              7
+            ],
+            0,
+            1025
+          ]
+        ],
+        "field": [
+          0,
+          38
+        ],
+        "kind": "WRITE",
+        "old_X": 3,
+        "profile": "unified",
+        "record_index": 9,
+        "segment": "000000694961-000000695232.jsonl.gz",
+        "tick": 40882
+      },
+      {
+        "H": 3,
+        "actor": 1,
+        "address": 76,
+        "after": 0,
+        "causes": [
+          [
+            [
+              1,
+              1
+            ],
+            3,
+            2
+          ]
+        ],
+        "field": [
+          0,
+          38
+        ],
+        "kind": "WRITE",
+        "old_X": 3,
+        "profile": "compat",
+        "record_index": 38,
+        "segment": "000000696321-000000696592.jsonl.gz",
+        "tick": 40967
+      },
+      {
+        "H": 3,
+        "actor": 1,
+        "address": 76,
+        "after": 0,
+        "causes": [
+          [
+            [
+              1,
+              1
+            ],
+            3,
+            2
+          ]
+        ],
+        "field": [
+          0,
+          38
+        ],
+        "kind": "WRITE",
+        "old_X": 3,
+        "profile": "unified",
+        "record_index": 46,
+        "segment": "000000696321-000000696592.jsonl.gz",
+        "tick": 40967
+      },
+      {
+        "H": 1,
+        "actor": 1,
+        "address": 32,
+        "after": 0,
+        "causes": [
+          [
+            [
+              1,
+              1
+            ],
+            3,
+            2
+          ],
+          [
+            [
+              1,
+              41
+            ],
+            1,
+            0
+          ],
+          [
+            [
+              1,
+              43
+            ],
+            1,
+            0
+          ]
+        ],
+        "field": [
+          1,
+          38
+        ],
+        "kind": "WRITE",
+        "old_X": 1,
+        "profile": "unified",
+        "record_index": 46,
+        "segment": "000000696321-000000696592.jsonl.gz",
+        "tick": 40967
+      },
+      {
+        "H": 3,
+        "actor": 1,
+        "address": 76,
+        "after": 0,
+        "causes": [
+          [
+            [
+              1,
+              1
+            ],
+            3,
+            2
+          ]
+        ],
+        "field": [
+          0,
+          38
+        ],
+        "kind": "WRITE",
+        "old_X": 3,
+        "profile": "compat",
+        "record_index": 69,
+        "segment": "000000697953-000000698224.jsonl.gz",
+        "tick": 41062
+      },
+      {
+        "H": 2,
+        "actor": 1,
+        "address": 56,
+        "after": 0,
+        "causes": [
+          [
+            [
+              1,
+              1
+            ],
+            3,
+            2
+          ]
+        ],
+        "field": [
+          1,
+          38
+        ],
+        "kind": "WRITE",
+        "old_X": 2,
+        "profile": "compat",
+        "record_index": 69,
+        "segment": "000000697953-000000698224.jsonl.gz",
+        "tick": 41062
+      },
+      {
+        "H": 0,
+        "actor": 1,
+        "address": 80,
+        "after": 2,
+        "causes": [
+          [
+            [
+              1,
+              1
+            ],
+            3,
+            2
+          ],
+          [
+            [
+              1,
+              89
+            ],
+            1,
+            0
+          ]
+        ],
+        "field": [
+          0,
+          38
+        ],
+        "kind": "WRITE",
+        "old_X": 0,
+        "profile": "compat",
+        "record_index": 71,
+        "segment": "000000697953-000000698224.jsonl.gz",
+        "tick": 41064
+      },
+      {
+        "H": 3,
+        "actor": 1,
+        "address": 76,
+        "after": 0,
+        "causes": [
+          [
+            [
+              1,
+              1
+            ],
+            3,
+            2
+          ]
+        ],
+        "field": [
+          0,
+          38
+        ],
+        "kind": "WRITE",
+        "old_X": 3,
+        "profile": "unified",
+        "record_index": 77,
+        "segment": "000000697953-000000698224.jsonl.gz",
+        "tick": 41062
+      },
+      {
+        "H": 2,
+        "actor": 1,
+        "address": 56,
+        "after": 0,
+        "causes": [
+          [
+            [
+              1,
+              1
+            ],
+            3,
+            2
+          ]
+        ],
+        "field": [
+          1,
+          38
+        ],
+        "kind": "WRITE",
+        "old_X": 2,
+        "profile": "unified",
+        "record_index": 77,
+        "segment": "000000697953-000000698224.jsonl.gz",
+        "tick": 41062
+      },
+      {
+        "H": 3,
+        "actor": 1,
+        "address": 80,
+        "after": 0,
+        "causes": [
+          [
+            [
+              1,
+              1
+            ],
+            3,
+            2
+          ],
+          [
+            [
+              1,
+              89
+            ],
+            1,
+            0
+          ]
+        ],
+        "field": [
+          0,
+          9
+        ],
+        "kind": "WRITE",
+        "old_X": 3,
+        "profile": "unified",
+        "record_index": 79,
+        "segment": "000000697953-000000698224.jsonl.gz",
+        "tick": 41064
+      },
+      {
+        "H": 1,
+        "actor": 1,
+        "address": 56,
+        "after": 0,
+        "causes": [
+          [
+            [
+              1,
+              1
+            ],
+            3,
+            2
+          ],
+          [
+            [
+              1,
+              9
+            ],
+            1,
+            2
+          ]
+        ],
+        "field": [
+          1,
+          9
+        ],
+        "kind": "WRITE",
+        "old_X": 2,
+        "profile": "unified",
+        "record_index": 79,
+        "segment": "000000697953-000000698224.jsonl.gz",
+        "tick": 41064
+      },
+      {
+        "H": 3,
+        "actor": 1,
+        "address": 76,
+        "after": 0,
+        "causes": [
+          [
+            [
+              1,
+              1
+            ],
+            3,
+            2
+          ]
+        ],
+        "field": [
+          0,
+          38
+        ],
+        "kind": "WRITE",
+        "old_X": 3,
+        "profile": "compat",
+        "record_index": 84,
+        "segment": "000000699585-000000699856.jsonl.gz",
+        "tick": 41157
+      },
+      {
+        "H": 3,
+        "actor": 1,
+        "address": 76,
+        "after": 0,
+        "causes": [
+          [
+            [
+              1,
+              1
+            ],
+            3,
+            2
+          ]
+        ],
+        "field": [
+          0,
+          38
+        ],
+        "kind": "WRITE",
+        "old_X": 3,
+        "profile": "unified",
+        "record_index": 92,
+        "segment": "000000699585-000000699856.jsonl.gz",
+        "tick": 41157
+      },
+      {
+        "H": 3,
+        "actor": 1,
+        "address": 76,
+        "after": 0,
+        "causes": [
+          [
+            [
+              1,
+              1
+            ],
+            3,
+            2
+          ]
+        ],
+        "field": [
+          0,
+          38
+        ],
+        "kind": "WRITE",
+        "old_X": 3,
+        "profile": "compat",
+        "record_index": 118,
+        "segment": "000000701761-000000702032.jsonl.gz",
+        "tick": 41287
+      },
+      {
+        "H": 3,
+        "actor": 1,
+        "address": 76,
+        "after": 0,
+        "causes": [
+          [
+            [
+              1,
+              1
+            ],
+            3,
+            2
+          ]
+        ],
+        "field": [
+          0,
+          38
+        ],
+        "kind": "WRITE",
+        "old_X": 3,
+        "profile": "unified",
+        "record_index": 126,
+        "segment": "000000701761-000000702032.jsonl.gz",
+        "tick": 41287
+      },
+      {
+        "H": 2,
+        "actor": 1,
+        "address": 36,
+        "after": 0,
+        "causes": [
+          [
+            [
+              1,
+              1
+            ],
+            3,
+            2
+          ],
+          [
+            [
+              1,
+              47
+            ],
+            1,
+            0
+          ],
+          [
+            [
+              1,
+              48
+            ],
+            0,
+            1
+          ]
+        ],
+        "field": [
+          1,
+          38
+        ],
+        "kind": "WRITE",
+        "old_X": 2,
+        "profile": "unified",
+        "record_index": 126,
+        "segment": "000000701761-000000702032.jsonl.gz",
+        "tick": 41287
+      },
+      {
+        "H": 3,
+        "actor": 1,
+        "address": 76,
+        "after": 0,
+        "causes": [
+          [
+            [
+              1,
+              1
+            ],
+            3,
+            2
+          ]
+        ],
+        "field": [
+          0,
+          38
+        ],
+        "kind": "WRITE",
+        "old_X": 3,
+        "profile": "compat",
+        "record_index": 132,
+        "segment": "000000703393-000000703664.jsonl.gz",
+        "tick": 41381
+      },
+      {
+        "H": 3,
+        "actor": 1,
+        "address": 76,
+        "after": 0,
+        "causes": [
+          [
+            [
+              1,
+              1
+            ],
+            3,
+            2
+          ]
+        ],
+        "field": [
+          0,
+          38
+        ],
+        "kind": "WRITE",
+        "old_X": 3,
+        "profile": "unified",
+        "record_index": 140,
+        "segment": "000000703393-000000703664.jsonl.gz",
+        "tick": 41381
+      },
+      {
+        "H": 3,
+        "actor": 1,
+        "address": 56,
+        "after": 0,
+        "causes": [
+          [
+            [
+              1,
+              1
+            ],
+            3,
+            2
+          ]
+        ],
+        "field": [
+          0,
+          38
+        ],
+        "kind": "WRITE",
+        "old_X": 3,
+        "profile": "compat",
+        "record_index": 167,
+        "segment": "000000704753-000000705024.jsonl.gz",
+        "tick": 41464
+      },
+      {
+        "H": 3,
+        "actor": 1,
+        "address": 56,
+        "after": 0,
+        "causes": [
+          [
+            [
+              1,
+              1
+            ],
+            3,
+            2
+          ]
+        ],
+        "field": [
+          0,
+          38
+        ],
+        "kind": "WRITE",
+        "old_X": 3,
+        "profile": "unified",
+        "record_index": 175,
+        "segment": "000000704753-000000705024.jsonl.gz",
+        "tick": 41464
+      },
+      {
+        "H": 3,
+        "actor": 1,
+        "address": 56,
+        "after": 0,
+        "causes": [
+          [
+            [
+              1,
+              1
+            ],
+            3,
+            2
+          ]
+        ],
+        "field": [
+          0,
+          38
+        ],
+        "kind": "WRITE",
+        "old_X": 3,
+        "profile": "compat",
+        "record_index": 213,
+        "segment": "000000709105-000000709376.jsonl.gz",
+        "tick": 41718
+      },
+      {
+        "H": 3,
+        "actor": 1,
+        "address": 56,
+        "after": 0,
+        "causes": [
+          [
+            [
+              1,
+              1
+            ],
+            3,
+            2
+          ]
+        ],
+        "field": [
+          0,
+          38
+        ],
+        "kind": "WRITE",
+        "old_X": 3,
+        "profile": "unified",
+        "record_index": 221,
+        "segment": "000000709105-000000709376.jsonl.gz",
+        "tick": 41718
+      },
+      {
+        "H": 3,
+        "actor": 1,
+        "address": 56,
+        "after": 0,
+        "causes": [
+          [
+            [
+              1,
+              1
+            ],
+            3,
+            2
+          ]
+        ],
+        "field": [
+          0,
+          38
+        ],
+        "kind": "WRITE",
+        "old_X": 3,
+        "profile": "compat",
+        "record_index": 226,
+        "segment": "000000714273-000000714544.jsonl.gz",
+        "tick": 42019
+      },
+      {
+        "H": 3,
+        "actor": 1,
+        "address": 56,
+        "after": 0,
+        "causes": [
+          [
+            [
+              1,
+              1
+            ],
+            3,
+            2
+          ]
+        ],
+        "field": [
+          0,
+          38
+        ],
+        "kind": "WRITE",
+        "old_X": 3,
+        "profile": "unified",
+        "record_index": 234,
+        "segment": "000000714273-000000714544.jsonl.gz",
+        "tick": 42019
+      },
+      {
+        "H": 3,
+        "actor": 0,
+        "address": 56,
+        "after": 2,
+        "causes": [
+          [
+            [
+              0,
+              4
+            ],
+            0,
+            2
+          ],
+          [
+            [
+              0,
+              66
+            ],
+            0,
+            2
+          ]
+        ],
+        "field": [
+          1,
+          9
+        ],
+        "kind": "WRITE",
+        "old_X": 3,
+        "profile": "compat",
+        "record_index": 242,
+        "segment": "000000005985-000000006256.jsonl.gz",
+        "tick": 355
+      },
+      {
+        "H": 3,
+        "actor": 0,
+        "address": 56,
+        "after": 1,
+        "causes": [
+          [
+            [
+              0,
+              4
+            ],
+            2,
+            1
+          ],
+          [
+            [
+              1,
+              9
+            ],
+            3,
+            2
+          ]
+        ],
+        "field": [
+          1,
+          9
+        ],
+        "kind": "WRITE",
+        "old_X": 2,
+        "profile": "compat",
+        "record_index": 243,
+        "segment": "000000005985-000000006256.jsonl.gz",
+        "tick": 356
+      },
+      {
+        "H": 1,
+        "actor": 0,
+        "address": 56,
+        "after": 2,
+        "causes": [
+          [
+            [
+              0,
+              4
+            ],
+            1,
+            2
+          ]
+        ],
+        "field": [
+          1,
+          9
+        ],
+        "kind": "WRITE",
+        "old_X": 1,
+        "profile": "compat",
+        "record_index": 245,
+        "segment": "000000005985-000000006256.jsonl.gz",
+        "tick": 358
+      },
+      {
+        "H": 2,
+        "actor": 0,
+        "address": 80,
+        "after": 0,
+        "causes": [
+          [
+            [
+              0,
+              4
+            ],
+            2,
+            0
+          ]
+        ],
+        "field": [
+          1,
+          9
+        ],
+        "kind": "WRITE",
+        "old_X": 2,
+        "profile": "compat",
+        "record_index": 259,
+        "segment": "000000038081-000000038352.jsonl.gz",
+        "tick": 2244
+      },
+      {
+        "H": 2,
+        "actor": 0,
+        "address": 80,
+        "after": 1,
+        "causes": [
+          [
+            [
+              0,
+              4
+            ],
+            2,
+            1
+          ]
+        ],
+        "field": [
+          1,
+          9
+        ],
+        "kind": "WRITE",
+        "old_X": 2,
+        "profile": "compat",
+        "record_index": 262,
+        "segment": "000000038081-000000038352.jsonl.gz",
+        "tick": 2247
+      },
+      {
+        "H": 0,
+        "actor": 0,
+        "address": 56,
+        "after": 2,
+        "causes": [
+          [
+            [
+              0,
+              4
+            ],
+            0,
+            2
+          ]
+        ],
+        "field": [
+          2,
+          9
+        ],
+        "kind": "WRITE",
+        "old_X": 0,
+        "profile": "compat",
+        "record_index": 279,
+        "segment": "000000075073-000000075344.jsonl.gz",
+        "tick": 4424
+      },
+      {
+        "H": 0,
+        "actor": 1,
+        "address": 44,
+        "after": 1,
+        "causes": [
+          [
+            [
+              1,
+              45
+            ],
+            0,
+            2
+          ],
+          [
+            [
+              1,
+              53
+            ],
+            1,
+            0
+          ],
+          [
+            [
+              1,
+              54
+            ],
+            1,
+            2
+          ],
+          [
+            [
+              1,
+              55
+            ],
+            0,
+            1
+          ]
+        ],
+        "field": [
+          1,
+          45
+        ],
+        "kind": "WRITE",
+        "old_X": 2,
+        "profile": "unified",
+        "record_index": 280,
+        "segment": "000000075073-000000075344.jsonl.gz",
+        "tick": 4417
+      },
+      {
+        "H": 1,
+        "actor": 1,
+        "address": 56,
+        "after": 2,
+        "causes": [
+          [
+            [
+              1,
+              2
+            ],
+            30,
+            18
+          ],
+          [
+            [
+              1,
+              27
+            ],
+            1,
+            0
+          ]
+        ],
+        "field": [
+          1,
+          27
+        ],
+        "kind": "WRITE",
+        "old_X": 0,
+        "profile": "compat",
+        "record_index": 289,
+        "segment": "000000075617-000000075888.jsonl.gz",
+        "tick": 4450
+      },
+      {
+        "H": 1,
+        "actor": 0,
+        "address": 56,
+        "after": 0,
+        "causes": [
+          [
+            [
+              0,
+              4
+            ],
+            1,
+            0
+          ]
+        ],
+        "field": [
+          2,
+          9
+        ],
+        "kind": "WRITE",
+        "old_X": 1,
+        "profile": "compat",
+        "record_index": 289,
+        "segment": "000000075617-000000075888.jsonl.gz",
+        "tick": 4450
+      },
+      {
+        "H": 2,
+        "actor": 1,
+        "address": 56,
+        "after": 1,
+        "causes": [
+          [
+            [
+              1,
+              2
+            ],
+            18,
+            47
+          ],
+          [
+            [
+              1,
+              4
+            ],
+            2,
+            1
+          ]
+        ],
+        "field": [
+          1,
+          56
+        ],
+        "kind": "WRITE",
+        "old_X": 2,
+        "profile": "compat",
+        "record_index": 291,
+        "segment": "000000075617-000000075888.jsonl.gz",
+        "tick": 4452
+      },
+      {
+        "H": 0,
+        "actor": 0,
+        "address": 56,
+        "after": 2,
+        "causes": [
+          [
+            [
+              0,
+              4
+            ],
+            0,
+            2
+          ]
+        ],
+        "field": [
+          2,
+          9
+        ],
+        "kind": "WRITE",
+        "old_X": 0,
+        "profile": "compat",
+        "record_index": 292,
+        "segment": "000000075617-000000075888.jsonl.gz",
+        "tick": 4453
+      },
+      {
+        "H": 2,
+        "actor": 0,
+        "address": 56,
+        "after": 0,
+        "causes": [
+          [
+            [
+              0,
+              4
+            ],
+            2,
+            0
+          ]
+        ],
+        "field": [
+          2,
+          9
+        ],
+        "kind": "WRITE",
+        "old_X": 2,
+        "profile": "compat",
+        "record_index": 295,
+        "segment": "000000075617-000000075888.jsonl.gz",
+        "tick": 4456
+      },
+      {
+        "H": 0,
+        "actor": 0,
+        "address": 36,
+        "after": 1,
+        "causes": [
+          [
+            [
+              0,
+              45
+            ],
+            1,
+            0
+          ],
+          [
+            [
+              0,
+              46
+            ],
+            0,
+            2
+          ],
+          [
+            [
+              0,
+              48
+            ],
+            1,
+            2
+          ]
+        ],
+        "field": [
+          0,
+          9
+        ],
+        "kind": "WRITE",
+        "old_X": 0,
+        "profile": "unified",
+        "record_index": 296,
+        "segment": "000000075617-000000075888.jsonl.gz",
+        "tick": 4449
+      },
+      {
+        "H": 1,
+        "actor": 0,
+        "address": 56,
+        "after": 0,
+        "causes": [
+          [
+            [
+              0,
+              4
+            ],
+            1,
+            0
+          ]
+        ],
+        "field": [
+          2,
+          9
+        ],
+        "kind": "WRITE",
+        "old_X": 1,
+        "profile": "unified",
+        "record_index": 297,
+        "segment": "000000075617-000000075888.jsonl.gz",
+        "tick": 4450
+      },
+      {
+        "H": 0,
+        "actor": 0,
+        "address": 56,
+        "after": 1,
+        "causes": [
+          [
+            [
+              0,
+              4
+            ],
+            2,
+            1
+          ]
+        ],
+        "field": [
+          2,
+          9
+        ],
+        "kind": "WRITE",
+        "old_X": 0,
+        "profile": "compat",
+        "record_index": 307,
+        "segment": "000000076433-000000076704.jsonl.gz",
+        "tick": 4500
+      },
+      {
+        "H": 1,
+        "actor": 0,
+        "address": 56,
+        "after": 2,
+        "causes": [
+          [
+            [
+              0,
+              4
+            ],
+            1,
+            2
+          ]
+        ],
+        "field": [
+          2,
+          9
+        ],
+        "kind": "WRITE",
+        "old_X": 1,
+        "profile": "compat",
+        "record_index": 310,
+        "segment": "000000076433-000000076704.jsonl.gz",
+        "tick": 4503
+      },
+      {
+        "H": 0,
+        "actor": 0,
+        "address": 12,
+        "after": 2,
+        "causes": [
+          [
+            [
+              0,
+              21
+            ],
+            2,
+            0
+          ],
+          [
+            [
+              0,
+              24
+            ],
+            1,
+            2
+          ]
+        ],
+        "field": [
+          2,
+          9
+        ],
+        "kind": "WRITE",
+        "old_X": 0,
+        "profile": "unified",
+        "record_index": 312,
+        "segment": "000000076433-000000076704.jsonl.gz",
+        "tick": 4497
+      }
+    ],
+    "distinct_new_material_events_count": 41,
+    "pure_same_value_activation_records": [
+      {
+        "accepted_count": 2,
+        "history_reset_differences": [],
+        "profile": "compat",
+        "record_index": 4,
+        "segment": "000000694961-000000695232.jsonl.gz",
+        "tick": 40885
+      },
+      {
+        "accepted_count": 1,
+        "history_reset_differences": [],
+        "profile": "compat",
+        "record_index": 247,
+        "segment": "000000005985-000000006256.jsonl.gz",
+        "tick": 360
+      },
+      {
+        "accepted_count": 5,
+        "history_reset_differences": [],
+        "profile": "compat",
+        "record_index": 257,
+        "segment": "000000038081-000000038352.jsonl.gz",
+        "tick": 2242
+      },
+      {
+        "accepted_count": 2,
+        "history_reset_differences": [],
+        "profile": "compat",
+        "record_index": 311,
+        "segment": "000000076433-000000076704.jsonl.gz",
+        "tick": 4504
+      }
+    ],
+    "same_value_accepted_field_events_unique": 224,
+    "same_value_accepted_writes_nested": 558
+  },
+  "deliverable_kind": "zero-native fixed-archive historical forensics and formal L3->productive-output->mechanism-reentry conditions; no step/run/synthetic-fixture/old-algebra/executor-gate",
+  "derived_structural_conditions": {
+    "L1_material_retention": "a value remains in current readable base rows/material over at least one successor tick before overwrite",
+    "L2_history_retention": "a write effect enters effective future state via H/pre_rel: because G1 sets H_{t+1}=X_t, a change made in after-base A_t appears in delta_{t+1} iff physical preparation preserves it in X_{t+1}; it is a future reader, not an observation log",
+    "L3_history_consumption": "for accepted relation r at t, C_t(r)={ (f,H_t[f],X_t[f]) in delta_t : f in reads(r) union {(actor(r),E)} } is nonempty and r is legally accepted; this may be same-value only or may produce changed state",
+    "L4_mechanism_accumulation_entry_conditions": [
+      "C1: a history-delta activated accepted relation produces a changed state whose new value is distinct from pre_rel X and H (or a status transition S!=2 -> S=2 that creates a newly executable actor), not same-value or numerical H restoration;",
+      "C2: the carrier/state survives physical preparation into X_{t+1} and/or delta_{t+1}, and is legally read or is an activation cause for successor accepted relations;",
+      "C3: successor accepted relations produce a further new changed output (distinct from X and H), not merely same-value;",
+      "C4: the produced state/outputs are retained and feed at least two successive accepted transitions (or persist in an executable LIVE actor through the bounded window end), with the underlying program/rule state retained;",
+      "C5_strong_L4: the history product participates in constructing or recombining new persistent rule/mechanism material (e.g. changes a live rule window) and yields capacity not already present in the G0 baseline/latent preloaded program."
+    ],
+    "M_N_C_formalization": "M_t=(base rows, program windows, H_t, lifecycle status, registers); N_t=the current history delta/activation event plus the relation output changes carried into delta/read state; C=physical preparation + derive + history-gated composition. G1 gives H_{t+1}=X_t, so a relation output A_t enters N_{t+1} only if X_{t+1} preserves it. In 38081 compat, prior child write [1,9]=0 creates N at 2245 (delta [1,9] 2->0), C combines it with retained latent row1 program to produce status S=2/BORN via SEAL; row1 outputs P0/R0 then become N for 2247/2248 while M_t program windows are retained, yielding a self-sustaining effective loop. In A, the product changes a rule window and causes SET0->P0=17, but HALT removes the live qualification so M_{t+1} retains inert P0=17 without a legal future consumer. In B same-value/cycle outputs do not create new mechanism state.",
+    "counterexample_failures": {
+      "latent_program_unlock_only": "38081 compat 2244->2248: C1-C4 effective self-sustaining row1 loop holds, but row1 program windows 48..88 were preloaded and unchanged; SEAL is fixed lifecycle; G0 seals same child at2241 and processes earlier; no new rule/material production and no external consumer of row1 P0/R0; C5 fails, so strong L4 mechanism formation is NOT proven.",
+      "numerical_old_recurrence": "Instance B tick358 writes value2 again, but H target was1 and X was1; value2 is new recomputation not retention of the old 355 version; fails C4/version claim and strong L4.",
+      "rule_product_without_live_future": "Instance A 4449->4450: rule window changes [0,9] 0->1 and SET0 produces P0=17, but HALT makes S=3 and all later 4451-4456 accepted/offered=0; P0=17 persists in base/H but is unconsumed; fails C4/C5.",
+      "same_value_only": "Instance B ticks357/360: accepted same-value write1; tick360 relation_changes empty and history_reset differences empty; fails C1."
+    },
+    "necessary_conditions_for_fixed_G1": "Under the fixed G1 law, every accepted relation requires nonempty writes and reads/actor-E intersect delta_t; all write values are computed from X_t/windows, never copied from H. Therefore any L3->productive contribution must be a gated selection of an X-derived relation write or status transition, and its carrier must survive physical input/gate/age into future X.",
+    "sufficient_conditions_L4_entry": "If C1-C4 hold on a recorded fixed-history chain with explicit fields, H, X, activation causes and successor reads/writes, then an effective history-delta activated processing mechanism (L4 entry) is established within that bounded archive domain. C4 must be shown by actual successor accepted relations and retention, not by a single tick or a numerical repeat.",
+    "sufficient_conditions_strong_L4": "If additionally C5 holds (history product materially alters a retained rule window or creates a reusable persistent mechanism whose new outputs are consumed by a distinct successor beyond the preloaded/latent baseline), then strong L4 mechanism formation/recombination is established."
+  },
+  "evidence_pins": {
+    "files": {
+      "artifacts/U1H1_HISTORICAL_EFFECTIVE_MECHANISM_ORIGIN_AND_ACCUMULATION_LOSS/u1h1_forensics_checker.py": {
+        "actual": "c1544a881adbacd7f0060311f201aa9b0ff5359d889238f22a02d5c73e7189fb",
+        "expected": "c1544a881adbacd7f0060311f201aa9b0ff5359d889238f22a02d5c73e7189fb",
+        "ok": true
+      },
+      "artifacts/U1H1_HISTORICAL_EFFECTIVE_MECHANISM_ORIGIN_AND_ACCUMULATION_LOSS/u1h1_result.json": {
+        "actual": "6bf1721bf49a58c8e1caaa15d9fd21b546cd8549afccfd397eba8f37b341f6ab",
+        "expected": "6bf1721bf49a58c8e1caaa15d9fd21b546cd8549afccfd397eba8f37b341f6ab",
+        "ok": true
+      },
+      "artifacts/U1_R_G0/result.json": {
+        "actual": "75ec5708866ac043fac7820de6bf591d0fcd1a78a156a6dfd261b8b4b1071690",
+        "expected": "75ec5708866ac043fac7820de6bf591d0fcd1a78a156a6dfd261b8b4b1071690",
+        "ok": true
+      },
+      "artifacts/U1_R_G0/world.jsonl.gz": {
+        "actual": "c054d05c856fa869903b08b65f613a41cfd8d62c45049bdb0afa5e8462958ba2",
+        "expected": "c054d05c856fa869903b08b65f613a41cfd8d62c45049bdb0afa5e8462958ba2",
+        "ok": true
+      },
+      "artifacts/U1_R_G1/result.json": {
+        "actual": "5d4542170b862d62750501ca11d9599f720025286e845a1e26f4ebee9264c4ce",
+        "expected": "5d4542170b862d62750501ca11d9599f720025286e845a1e26f4ebee9264c4ce",
+        "ok": true
+      },
+      "artifacts/U1_R_G1/world.jsonl.gz": {
+        "actual": "4b938e583df5334783964badc241ccb0b234dada79842f7012c4936964fab04c",
+        "expected": "4b938e583df5334783964badc241ccb0b234dada79842f7012c4936964fab04c",
+        "ok": true
+      },
+      "science/Q-GAP13-5_UH2_CONTINUOUS/D_U1H1_HISTORICAL_CHAIN_AND_ACTIVATION_INDEPENDENT_AUDIT.md": {
+        "actual": "d5a4fb962694a15874a4e40c559565d9446364e9528b2437b4f944f48ee58bde",
+        "expected": "d5a4fb962694a15874a4e40c559565d9446364e9528b2437b4f944f48ee58bde",
+        "ok": true
+      },
+      "science/Q-GAP13-5_UH2_CONTINUOUS/d_u1h1_independent_result.json": {
+        "actual": "35f5a622aa9a3e1479cfeb98ffa19aecbcf01a711ca055b21568721e5bfb3677",
+        "expected": "35f5a622aa9a3e1479cfeb98ffa19aecbcf01a711ca055b21568721e5bfb3677",
+        "ok": true
+      },
+      "science/Q-GAP13-5_UH2_CONTINUOUS/verify_u1h1_independent.py": {
+        "actual": "1cd5ed09a128b72149bdfb2de5722239e8a4b621d8dc3615d695c6cdfc9c6079",
+        "expected": "1cd5ed09a128b72149bdfb2de5722239e8a4b621d8dc3615d695c6cdfc9c6079",
+        "ok": true
+      }
+    },
+    "ok": true
+  },
+  "falsifiable_predictions": [
+    "In any fixed G1 tick, every accepted relation must have nonempty activation causes iff its reads/actor-E intersect delta; every changed accepted write must differ from X; scanning all 355 accepted relations/320 entries in this archive tests this directly (0 exceptions).",
+    "If a candidate productive contribution is only same-value or numerical H restoration, it cannot qualify L4: predict target relation_changes and downstream new outputs are absent (Instance B 357/360; 4 pure same-value records).",
+    "A genuine L4-entry claim must exhibit a carrier surviving into successor X/delta and a legal successor accepted relation producing a further changed output; if the carrier is overwritten before next pre_rel or no successor reads it, predict no re-entry (Instance A after HALT; B pending child).",
+    "Strong L4 (new rule/mechanism formation) predicts a history-activated material write persists in a live actor's rule window and alters later derived relations/outputs; the only such fixed-archive event is A 4449->4450, which ends in HALT/no future consumer, so strong L4 is predicted absent in all current fixed G0/G1 history.",
+    "In the 38081 compat candidate, cumulative history reset at tick2245 (if separately authorized in any future experiment) should remove SEAL activation, leave row1 S=1 and prevent row1-derived P0/R0 processing at2246-2248; this is a prediction only, not executed here."
+  ],
+  "historical_evidence_class": {
+    "FACT": "fixed U1-R G0/G1 archives contain 320+320 archived engineering transitions with verified SHA/digest/history continuity",
+    "HYPOTHESIS": "38081 compat 2244-2248 is a bounded L4-entry candidate (effective latent-program activation + self-sustaining register loop), not strong L4 mechanism formation",
+    "NEGATIVE_BOUNDARY": "no strong L4 event found in fixed G0/G1; no new native run; no natural lineage; no Stage9/10/M9/H2/D04 capability claim",
+    "REPORTED_prior_audit": "D U1H1 corrected boundary (limited acceptance, history consumption after overwrite, G0/G1 differences) is pinned and used as corrected prior basis"
+  },
+  "input_baseline": "f58617b7d2f3335b75ee1284f88aff23b4de76cb",
+  "instance_A_rule_window_successor_and_halt_gap": {
+    "D_correction_G0_G1_differences": {
+      "G0_4450_child_material_0_1": [
+        1,
+        0
+      ],
+      "G0_4450_firstfill": [
+        [
+          2,
+          1,
+          0
+        ]
+      ],
+      "G0_4450_pre_P0": 1,
+      "G0_after_4449_P0": 1,
+      "G1_4450_child_material_0_1": [
+        0,
+        3
+      ],
+      "G1_4450_firstfill": [],
+      "G1_4450_pre_P0": 0,
+      "G1_after_4449_P0": 0
+    },
+    "G1_4449": {
+      "H_field0_9": 0,
+      "X_field0_9": 0,
+      "after_field0_9": 1,
+      "cause_actor0_addr36": [
+        [
+          [
+            0,
+            45
+          ],
+          1,
+          0
+        ],
+        [
+          [
+            0,
+            46
+          ],
+          0,
+          2
+        ],
+        [
+          [
+            0,
+            48
+          ],
+          1,
+          2
+        ]
+      ],
+      "word_after": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "word_pre": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "write_kind": "WRITE"
+    },
+    "G1_4450": {
+      "after_P0": 17,
+      "after_S_row0": 3,
+      "halt_present": true,
+      "halt_reads": [
+        [
+          [
+            0,
+            1
+          ],
+          2
+        ],
+        [
+          [
+            0,
+            7
+          ],
+          517
+        ],
+        [
+          [
+            0,
+            45
+          ],
+          1
+        ],
+        [
+          [
+            0,
+            46
+          ],
+          2
+        ],
+        [
+          [
+            0,
+            47
+          ],
+          1
+        ],
+        [
+          [
+            0,
+            48
+          ],
+          1
+        ],
+        [
+          [
+            2,
+            0
+          ],
+          1
+        ],
+        [
+          [
+            2,
+            1
+          ],
+          1
+        ]
+      ],
+      "halt_writes": [
+        [
+          [
+            0,
+            1
+          ],
+          3
+        ]
+      ],
+      "set0_addresses": [
+        0,
+        44
+      ],
+      "set0_writes": [
+        [
+          [
+            [
+              0,
+              2
+            ],
+            17
+          ]
+        ],
+        [
+          [
+            [
+              0,
+              2
+            ],
+            17
+          ]
+        ]
+      ],
+      "word_pre": [
+        1,
+        0,
+        0,
+        1
+      ]
+    },
+    "G1_result_witness_4450_field0_9": [
+      {
+        "actual": 1,
+        "admit": 75651,
+        "effect_gained": [],
+        "effect_lost": [
+          [
+            [
+              0,
+              2
+            ],
+            17
+          ],
+          [
+            [
+              0,
+              4
+            ],
+            1
+          ]
+        ],
+        "field": [
+          0,
+          9
+        ],
+        "firstfill_gained": [],
+        "firstfill_lost": [],
+        "profile": "unified",
+        "reverted": 0,
+        "segment": "store/writer/segments/000000075617-000000075888.jsonl.gz",
+        "tick": 4450
+      }
+    ],
+    "P0_17_persists_base_and_history_but_unconsumed": true,
+    "all_ok": true,
+    "later_4451_4456": [
+      {
+        "S_rows": [
+          3,
+          3,
+          1
+        ],
+        "accepted_count": 0,
+        "offered_count": 0,
+        "tick": 4451
+      },
+      {
+        "S_rows": [
+          3,
+          3,
+          1
+        ],
+        "accepted_count": 0,
+        "offered_count": 0,
+        "tick": 4452
+      },
+      {
+        "S_rows": [
+          3,
+          3,
+          1
+        ],
+        "accepted_count": 0,
+        "offered_count": 0,
+        "tick": 4453
+      },
+      {
+        "S_rows": [
+          3,
+          3,
+          1
+        ],
+        "accepted_count": 0,
+        "offered_count": 0,
+        "tick": 4454
+      },
+      {
+        "S_rows": [
+          3,
+          3,
+          1
+        ],
+        "accepted_count": 0,
+        "offered_count": 0,
+        "tick": 4455
+      },
+      {
+        "S_rows": [
+          3,
+          3,
+          1
+        ],
+        "accepted_count": 0,
+        "offered_count": 0,
+        "tick": 4456
+      }
+    ],
+    "no_later_accepted_or_offered_relations_after_4450": true,
+    "no_live_actor_endpoint": true,
+    "persistence_4450_4456": {
+      "4450": {
+        "G0_after_P0": 17,
+        "G0_pre_P0": 1,
+        "G1_after_P0": 17,
+        "G1_history_P0": 0,
+        "G1_history_after_P0": 0,
+        "G1_pre_P0": 0
+      },
+      "4451": {
+        "G0_after_P0": 17,
+        "G0_pre_P0": 17,
+        "G1_after_P0": 17,
+        "G1_history_P0": 0,
+        "G1_history_after_P0": 17,
+        "G1_pre_P0": 17
+      },
+      "4452": {
+        "G0_after_P0": 17,
+        "G0_pre_P0": 17,
+        "G1_after_P0": 17,
+        "G1_history_P0": 17,
+        "G1_history_after_P0": 17,
+        "G1_pre_P0": 17
+      },
+      "4453": {
+        "G0_after_P0": 17,
+        "G0_pre_P0": 17,
+        "G1_after_P0": 17,
+        "G1_history_P0": 17,
+        "G1_history_after_P0": 17,
+        "G1_pre_P0": 17
+      },
+      "4454": {
+        "G0_after_P0": 17,
+        "G0_pre_P0": 17,
+        "G1_after_P0": 17,
+        "G1_history_P0": 17,
+        "G1_history_after_P0": 17,
+        "G1_pre_P0": 17
+      },
+      "4455": {
+        "G0_after_P0": 17,
+        "G0_pre_P0": 17,
+        "G1_after_P0": 17,
+        "G1_history_P0": 17,
+        "G1_history_after_P0": 17,
+        "G1_pre_P0": 17
+      },
+      "4456": {
+        "G0_after_P0": 17,
+        "G0_pre_P0": 17,
+        "G1_after_P0": 17,
+        "G1_history_P0": 17,
+        "G1_history_after_P0": 17,
+        "G1_pre_P0": 17
+      }
+    },
+    "segment": "000000075617-000000075888"
+  },
+  "instance_B_firstfill_cycle_not_strong_L4": {
+    "G0_355_same_firstfill": true,
+    "G0_355_write_child9_2": true,
+    "G1_355": {
+      "H_child9": 3,
+      "X_child9": 3,
+      "after_child9": 2,
+      "cause_actor0_addr56": [
+        [
+          [
+            0,
+            4
+          ],
+          0,
+          2
+        ],
+        [
+          [
+            0,
+            66
+          ],
+          0,
+          2
+        ]
+      ],
+      "firstfill": [
+        [
+          1,
+          0,
+          2
+        ]
+      ],
+      "is_distinct_new": true
+    },
+    "G1_356": {
+      "H_child9": 3,
+      "X_child9": 2,
+      "after_child9": 1,
+      "cause_actor0_addr56": [
+        [
+          [
+            0,
+            4
+          ],
+          2,
+          1
+        ],
+        [
+          [
+            1,
+            9
+          ],
+          3,
+          2
+        ]
+      ],
+      "reads_child9_by_write56": [
+        2
+      ],
+      "relation_changes": [
+        [
+          [
+            1,
+            9
+          ],
+          2,
+          1
+        ]
+      ]
+    },
+    "G1_357": {
+      "H_child9": 2,
+      "R0_after": 2,
+      "R0_pre": 1,
+      "X_child9": 1,
+      "after_child9": 1,
+      "cause_actor0_addr56": [
+        [
+          [
+            1,
+            9
+          ],
+          2,
+          1
+        ]
+      ],
+      "relation_changes": [
+        [
+          [
+            0,
+            4
+          ],
+          1,
+          2
+        ]
+      ],
+      "same_value_write_only_for_child": true
+    },
+    "G1_358": {
+      "H_child9": 1,
+      "X_child9": 1,
+      "after_child9": 2,
+      "cause_actor0_addr56": [
+        [
+          [
+            0,
+            4
+          ],
+          1,
+          2
+        ]
+      ],
+      "new_vs_X_H": true,
+      "numerical_recurrence_of_355_value": true
+    },
+    "G1_360": {
+      "H_child9": 2,
+      "X_child9": 1,
+      "after_child9": 1,
+      "cause_actor0_addr56": [
+        [
+          [
+            1,
+            9
+          ],
+          2,
+          1
+        ]
+      ],
+      "history_reset_differences": [],
+      "pure_same_value_activation": true,
+      "relation_changes": []
+    },
+    "G1_row1_pending_at_end_tick360": true,
+    "all_ok": true,
+    "segment": "000000005985-000000006256"
+  },
+  "instance_C_candidate_38081_compat": {
+    "G0_counterpart": {
+      "G0_2241_seal_row1": true,
+      "G0_2242_actor1_accepted_count": 6,
+      "G0_2246_actor1_accepted_count": 1,
+      "G0_after_2241_row1_S": 2
+    },
+    "all_ok": true,
+    "child_writes_only_registers": true,
+    "no_external_consumer_of_child_P0_R0": true,
+    "profile": "compat",
+    "program_window_retained_to_window_end": true,
+    "segment": "000000038081-000000038352",
+    "tick2244_write_child0": {
+      "H_child_field1_9": 2,
+      "X_child_field1_9": 2,
+      "after_child_field1_9": 0,
+      "causes_actor0_addr56": [
+        [
+          [
+            0,
+            4
+          ],
+          2,
+          0
+        ]
+      ],
+      "child_S_pre": 1
+    },
+    "tick2245_SEAL": {
+      "H_child_field1_9": 2,
+      "SEAL_causes": [
+        [
+          [
+            1,
+            9
+          ],
+          2,
+          0
+        ]
+      ],
+      "SEAL_present": true,
+      "SEAL_writes": [
+        [
+          [
+            1,
+            1
+          ],
+          2
+        ],
+        [
+          [
+            1,
+            101
+          ],
+          2245
+        ]
+      ],
+      "X_child_field1_9": 0,
+      "child_BORN_after": 2245,
+      "child_S_after": 2,
+      "child_S_pre": 1,
+      "delta_child": [
+        2,
+        0
+      ],
+      "history_reset_after_row1_BORN": 0,
+      "history_reset_after_row1_E_S": [
+        1,
+        1
+      ],
+      "history_reset_differences": [
+        [
+          0,
+          4,
+          2,
+          0
+        ],
+        [
+          1,
+          1,
+          2,
+          1
+        ],
+        [
+          1,
+          101,
+          2245,
+          0
+        ]
+      ]
+    },
+    "tick2246_child_first_processing": {
+      "H_child_S": 1,
+      "X_child_S": 2,
+      "accepted_actor1": [
+        {
+          "address": 48,
+          "kind": "READ",
+          "writes": [
+            [
+              [
+                1,
+                4
+              ],
+              2
+            ]
+          ]
+        },
+        {
+          "address": 60,
+          "kind": "READ",
+          "writes": [
+            [
+              [
+                1,
+                4
+              ],
+              2
+            ]
+          ]
+        },
+        {
+          "address": 64,
+          "kind": "READ",
+          "writes": [
+            [
+              [
+                1,
+                4
+              ],
+              2
+            ]
+          ]
+        },
+        {
+          "address": 72,
+          "kind": "READ",
+          "writes": [
+            [
+              [
+                1,
+                4
+              ],
+              2
+            ]
+          ]
+        },
+        {
+          "address": 84,
+          "kind": "LOAD",
+          "writes": [
+            [
+              [
+                1,
+                4
+              ],
+              2
+            ]
+          ]
+        },
+        {
+          "address": 88,
+          "kind": "NEXT0",
+          "writes": [
+            [
+              [
+                1,
+                2
+              ],
+              1
+            ]
+          ]
+        }
+      ],
+      "activation_actor1": [
+        {
+          "actor": 1,
+          "address": 48,
+          "causes": [
+            [
+              [
+                1,
+                1
+              ],
+              1,
+              2
+            ],
+            [
+              [
+                1,
+                9
+              ],
+              0,
+              2
+            ]
+          ],
+          "decision": true
+        },
+        {
+          "actor": 1,
+          "address": 52,
+          "causes": [
+            [
+              [
+                1,
+                1
+              ],
+              1,
+              2
+            ]
+          ],
+          "decision": true
+        },
+        {
+          "actor": 1,
+          "address": 60,
+          "causes": [
+            [
+              [
+                1,
+                1
+              ],
+              1,
+              2
+            ],
+            [
+              [
+                1,
+                9
+              ],
+              0,
+              2
+            ]
+          ],
+          "decision": true
+        },
+        {
+          "actor": 1,
+          "address": 64,
+          "causes": [
+            [
+              [
+                1,
+                1
+              ],
+              1,
+              2
+            ],
+            [
+              [
+                1,
+                9
+              ],
+              0,
+              2
+            ]
+          ],
+          "decision": true
+        },
+        {
+          "actor": 1,
+          "address": 68,
+          "causes": [
+            [
+              [
+                1,
+                1
+              ],
+              1,
+              2
+            ]
+          ],
+          "decision": true
+        },
+        {
+          "actor": 1,
+          "address": 72,
+          "causes": [
+            [
+              [
+                1,
+                1
+              ],
+              1,
+              2
+            ],
+            [
+              [
+                1,
+                9
+              ],
+              0,
+              2
+            ]
+          ],
+          "decision": true
+        },
+        {
+          "actor": 1,
+          "address": 76,
+          "causes": [
+            [
+              [
+                1,
+                1
+              ],
+              1,
+              2
+            ]
+          ],
+          "decision": true
+        },
+        {
+          "actor": 1,
+          "address": 84,
+          "causes": [
+            [
+              [
+                1,
+                1
+              ],
+              1,
+              2
+            ],
+            [
+              [
+                1,
+                9
+              ],
+              0,
+              2
+            ]
+          ],
+          "decision": true
+        },
+        {
+          "actor": 1,
+          "address": 88,
+          "causes": [
+            [
+              [
+                1,
+                1
+              ],
+              1,
+              2
+            ]
+          ],
+          "decision": true
+        }
+      ],
+      "delta_child_S": [
+        1,
+        2
+      ],
+      "program_window_unchanged": true,
+      "relation_changes": [
+        [
+          [
+            0,
+            4
+          ],
+          2,
+          1
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          0,
+          1
+        ],
+        [
+          [
+            1,
+            4
+          ],
+          0,
+          2
+        ]
+      ]
+    },
+    "tick2247_child_self_delta": {
+      "H_child_P0_R0": [
+        0,
+        0
+      ],
+      "X_child_P0_R0": [
+        1,
+        2
+      ],
+      "accepted_actor1": [
+        {
+          "address": 88,
+          "kind": "NEXT0",
+          "writes": [
+            [
+              [
+                1,
+                2
+              ],
+              2
+            ]
+          ]
+        }
+      ],
+      "activation_actor1": [
+        {
+          "actor": 1,
+          "address": 48,
+          "causes": [
+            [
+              [
+                1,
+                2
+              ],
+              0,
+              1
+            ],
+            [
+              [
+                1,
+                4
+              ],
+              0,
+              2
+            ]
+          ],
+          "decision": true
+        },
+        {
+          "actor": 1,
+          "address": 52,
+          "causes": [],
+          "decision": false
+        },
+        {
+          "actor": 1,
+          "address": 60,
+          "causes": [
+            [
+              [
+                1,
+                2
+              ],
+              0,
+              1
+            ],
+            [
+              [
+                1,
+                4
+              ],
+              0,
+              2
+            ]
+          ],
+          "decision": true
+        },
+        {
+          "actor": 1,
+          "address": 64,
+          "causes": [
+            [
+              [
+                1,
+                2
+              ],
+              0,
+              1
+            ],
+            [
+              [
+                1,
+                4
+              ],
+              0,
+              2
+            ]
+          ],
+          "decision": true
+        },
+        {
+          "actor": 1,
+          "address": 68,
+          "causes": [],
+          "decision": false
+        },
+        {
+          "actor": 1,
+          "address": 72,
+          "causes": [
+            [
+              [
+                1,
+                2
+              ],
+              0,
+              1
+            ],
+            [
+              [
+                1,
+                4
+              ],
+              0,
+              2
+            ]
+          ],
+          "decision": true
+        },
+        {
+          "actor": 1,
+          "address": 76,
+          "causes": [],
+          "decision": false
+        },
+        {
+          "actor": 1,
+          "address": 84,
+          "causes": [
+            [
+              [
+                1,
+                4
+              ],
+              0,
+              2
+            ]
+          ],
+          "decision": true
+        },
+        {
+          "actor": 1,
+          "address": 88,
+          "causes": [
+            [
+              [
+                1,
+                2
+              ],
+              0,
+              1
+            ]
+          ],
+          "decision": true
+        }
+      ],
+      "relation_changes": [
+        [
+          [
+            1,
+            2
+          ],
+          1,
+          2
+        ],
+        [
+          [
+            1,
+            9
+          ],
+          2,
+          1
+        ]
+      ]
+    },
+    "tick2248_child_sustained": {
+      "H_child_P0_R0": [
+        1,
+        2
+      ],
+      "X_child_P0_R0": [
+        2,
+        2
+      ],
+      "accepted_actor1": [
+        {
+          "address": 48,
+          "kind": "READ",
+          "writes": [
+            [
+              [
+                1,
+                4
+              ],
+              0
+            ]
+          ]
+        },
+        {
+          "address": 60,
+          "kind": "READ",
+          "writes": [
+            [
+              [
+                1,
+                4
+              ],
+              0
+            ]
+          ]
+        },
+        {
+          "address": 64,
+          "kind": "READ",
+          "writes": [
+            [
+              [
+                1,
+                4
+              ],
+              0
+            ]
+          ]
+        },
+        {
+          "address": 72,
+          "kind": "READ",
+          "writes": [
+            [
+              [
+                1,
+                4
+              ],
+              0
+            ]
+          ]
+        },
+        {
+          "address": 88,
+          "kind": "NEXT0",
+          "writes": [
+            [
+              [
+                1,
+                2
+              ],
+              3
+            ]
+          ]
+        }
+      ],
+      "activation_actor1": [
+        {
+          "actor": 1,
+          "address": 48,
+          "causes": [
+            [
+              [
+                1,
+                2
+              ],
+              1,
+              2
+            ]
+          ],
+          "decision": true
+        },
+        {
+          "actor": 1,
+          "address": 52,
+          "causes": [],
+          "decision": false
+        },
+        {
+          "actor": 1,
+          "address": 60,
+          "causes": [
+            [
+              [
+                1,
+                2
+              ],
+              1,
+              2
+            ]
+          ],
+          "decision": true
+        },
+        {
+          "actor": 1,
+          "address": 64,
+          "causes": [
+            [
+              [
+                1,
+                2
+              ],
+              1,
+              2
+            ]
+          ],
+          "decision": true
+        },
+        {
+          "actor": 1,
+          "address": 68,
+          "causes": [],
+          "decision": false
+        },
+        {
+          "actor": 1,
+          "address": 72,
+          "causes": [
+            [
+              [
+                1,
+                2
+              ],
+              1,
+              2
+            ]
+          ],
+          "decision": true
+        },
+        {
+          "actor": 1,
+          "address": 76,
+          "causes": [],
+          "decision": false
+        },
+        {
+          "actor": 1,
+          "address": 84,
+          "causes": [],
+          "decision": false
+        },
+        {
+          "actor": 1,
+          "address": 88,
+          "causes": [
+            [
+              [
+                1,
+                2
+              ],
+              1,
+              2
+            ]
+          ],
+          "decision": true
+        }
+      ],
+      "after_child_P0_R0": [
+        3,
+        0
+      ],
+      "child_S_after_window": 2,
+      "relation_changes": [
+        [
+          [
+            1,
+            2
+          ],
+          2,
+          3
+        ],
+        [
+          [
+            1,
+            4
+          ],
+          2,
+          0
+        ]
+      ]
+    }
+  },
+  "l3_only_same_value": {
+    "definition": "accepted relation is gated by nonempty history delta causes but its accepted write leaves the target field equal to pre_rel X; no new productive state change",
+    "instance_B_357_360": {
+      "tick357_cause_actor0_addr56": [
+        [
+          [
+            1,
+            9
+          ],
+          2,
+          1
+        ]
+      ],
+      "tick357_relation_changes": [
+        [
+          [
+            0,
+            4
+          ],
+          1,
+          2
+        ]
+      ],
+      "tick360_cause_actor0_addr56": [
+        [
+          [
+            1,
+            9
+          ],
+          2,
+          1
+        ]
+      ],
+      "tick360_history_reset_differences": [],
+      "tick360_relation_changes": []
+    },
+    "pure_same_value_activation_records": [
+      {
+        "accepted_count": 2,
+        "history_reset_differences": [],
+        "profile": "compat",
+        "record_index": 4,
+        "segment": "000000694961-000000695232.jsonl.gz",
+        "tick": 40885
+      },
+      {
+        "accepted_count": 1,
+        "history_reset_differences": [],
+        "profile": "compat",
+        "record_index": 247,
+        "segment": "000000005985-000000006256.jsonl.gz",
+        "tick": 360
+      },
+      {
+        "accepted_count": 5,
+        "history_reset_differences": [],
+        "profile": "compat",
+        "record_index": 257,
+        "segment": "000000038081-000000038352.jsonl.gz",
+        "tick": 2242
+      },
+      {
+        "accepted_count": 2,
+        "history_reset_differences": [],
+        "profile": "compat",
+        "record_index": 311,
+        "segment": "000000076433-000000076704.jsonl.gz",
+        "tick": 4504
+      }
+    ]
+  },
+  "native_step_calls": 0,
+  "natural_run": false,
+  "old_algebra_rerun": false,
+  "ready_to_run": false,
+  "role": "B/C/Codex",
+  "search_scope": {
+    "coverage": "all 320 G1 fixed records (20 segments x 2 profiles x 8 ticks) and all 320 G0 records; every accepted relation/write/activation and history_reset/history_reset differences; no new native or synthetic record",
+    "fixed_archives": [
+      "artifacts/U1_R_G0/world.jsonl.gz",
+      "artifacts/U1_R_G1/world.jsonl.gz"
+    ],
+    "fixed_results": [
+      "artifacts/U1_R_G0/result.json",
+      "artifacts/U1_R_G1/result.json"
+    ],
+    "prior_corrected_sources": [
+      "science/Q-GAP13-5_UH2_CONTINUOUS/D_U1H1_HISTORICAL_CHAIN_AND_ACTIVATION_INDEPENDENT_AUDIT.md",
+      "science/Q-GAP13-5_UH2_CONTINUOUS/verify_u1h1_independent.py",
+      "science/Q-GAP13-5_UH2_CONTINUOUS/d_u1h1_independent_result.json",
+      "artifacts/U1H1_HISTORICAL_EFFECTIVE_MECHANISM_ORIGIN_AND_ACCUMULATION_LOSS/u1h1_result.json"
+    ]
+  },
+  "status": "U1H2_L3_TO_L4_ENTRY_CANDIDATE_AND_STRONG_L4_GAP_VERIFIED",
+  "status_enabling_analysis": {
+    "all_ok": true,
+    "compat_38081_2245_present": true,
+    "status_enabling_events": [
+      {
+        "causes": [
+          [
+            [
+              1,
+              9
+            ],
+            2,
+            0
+          ]
+        ],
+        "enabled_actor": 1,
+        "later_live_ticks": [
+          {
+            "own_accepted_count": 6,
+            "own_addresses": [
+              48,
+              60,
+              64,
+              72,
+              84,
+              88
+            ],
+            "own_changed_relation_count": 3,
+            "own_kinds": [
+              "LOAD",
+              "NEXT0",
+              "READ"
+            ],
+            "tick": 2246
+          },
+          {
+            "own_accepted_count": 1,
+            "own_addresses": [
+              88
+            ],
+            "own_changed_relation_count": 2,
+            "own_kinds": [
+              "NEXT0"
+            ],
+            "tick": 2247
+          },
+          {
+            "own_accepted_count": 5,
+            "own_addresses": [
+              48,
+              60,
+              64,
+              72,
+              88
+            ],
+            "own_changed_relation_count": 2,
+            "own_kinds": [
+              "NEXT0",
+              "READ"
+            ],
+            "tick": 2248
+          }
+        ],
+        "new_S": 2,
+        "old_S": 1,
+        "profile": "compat",
+        "record_index": 260,
+        "seal_actor": 0,
+        "seal_address": 88,
+        "seal_kind": "SEAL",
+        "seal_writes": [
+          [
+            [
+              1,
+              1
+            ],
+            2
+          ],
+          [
+            [
+              1,
+              101
+            ],
+            2245
+          ]
+        ],
+        "segment": "000000038081-000000038352.jsonl.gz",
+        "tick": 2245
+      },
+      {
+        "causes": [
+          [
+            [
+              0,
+              11
+            ],
+            1,
+            0
+          ]
+        ],
+        "enabled_actor": 1,
+        "later_live_ticks": [
+          {
+            "own_accepted_count": 15,
+            "own_addresses": [
+              8,
+              12,
+              20,
+              28,
+              36,
+              40,
+              48,
+              52,
+              60,
+              64,
+              68,
+              72,
+              76,
+              84,
+              88
+            ],
+            "own_changed_relation_count": 7,
+            "own_kinds": [
+              "ALLOC",
+              "HALT",
+              "LOAD",
+              "NEXT0",
+              "READ",
+              "WRITE"
+            ],
+            "tick": 2242
+          }
+        ],
+        "new_S": 2,
+        "old_S": 1,
+        "profile": "unified",
+        "record_index": 264,
+        "seal_actor": 0,
+        "seal_address": 0,
+        "seal_kind": "SEAL",
+        "seal_writes": [
+          [
+            [
+              1,
+              1
+            ],
+            2
+          ],
+          [
+            [
+              1,
+              101
+            ],
+            2241
+          ]
+        ],
+        "segment": "000000038081-000000038352.jsonl.gz",
+        "tick": 2241
+      }
+    ],
+    "status_enabling_events_count": 2,
+    "unified_38081_2241_present": true,
+    "unified_38081_later_live_ticks": [
+      {
+        "own_accepted_count": 15,
+        "own_addresses": [
+          8,
+          12,
+          20,
+          28,
+          36,
+          40,
+          48,
+          52,
+          60,
+          64,
+          68,
+          72,
+          76,
+          84,
+          88
+        ],
+        "own_changed_relation_count": 7,
+        "own_kinds": [
+          "ALLOC",
+          "HALT",
+          "LOAD",
+          "NEXT0",
+          "READ",
+          "WRITE"
+        ],
+        "tick": 2242
+      }
+    ]
+  },
+  "successor_and_rule_window_analysis": {
+    "direct_successor_read_count": 15,
+    "direct_successor_read_events": [
+      {
+        "H": 3,
+        "field": [
+          1,
+          9
+        ],
+        "old_X": 3,
+        "profile": "compat",
+        "reads": [
+          {
+            "actor": 0,
+            "address": 56,
+            "kind": "WRITE",
+            "read_value": 2,
+            "writes": [
+              [
+                [
+                  1,
+                  9
+                ],
+                1
+              ]
+            ]
+          }
+        ],
+        "segment": "000000005985-000000006256.jsonl.gz",
+        "source_record_index": 242,
+        "source_tick": 355,
+        "successor_pre_X": 2,
+        "successor_tick": 356,
+        "written": 2
+      },
+      {
+        "H": 3,
+        "field": [
+          1,
+          9
+        ],
+        "old_X": 2,
+        "profile": "compat",
+        "reads": [
+          {
+            "actor": 0,
+            "address": 56,
+            "kind": "WRITE",
+            "read_value": 1,
+            "writes": [
+              [
+                [
+                  1,
+                  9
+                ],
+                1
+              ]
+            ]
+          }
+        ],
+        "segment": "000000005985-000000006256.jsonl.gz",
+        "source_record_index": 243,
+        "source_tick": 356,
+        "successor_pre_X": 1,
+        "successor_tick": 357,
+        "written": 1
+      },
+      {
+        "H": 1,
+        "field": [
+          1,
+          9
+        ],
+        "old_X": 1,
+        "profile": "compat",
+        "reads": [
+          {
+            "actor": 0,
+            "address": 56,
+            "kind": "WRITE",
+            "read_value": 2,
+            "writes": [
+              [
+                [
+                  1,
+                  9
+                ],
+                1
+              ]
+            ]
+          }
+        ],
+        "segment": "000000005985-000000006256.jsonl.gz",
+        "source_record_index": 245,
+        "source_tick": 358,
+        "successor_pre_X": 2,
+        "successor_tick": 359,
+        "written": 2
+      },
+      {
+        "H": 2,
+        "field": [
+          1,
+          9
+        ],
+        "old_X": 2,
+        "profile": "compat",
+        "reads": [
+          {
+            "actor": 0,
+            "address": 56,
+            "kind": "WRITE",
+            "read_value": 0,
+            "writes": [
+              [
+                [
+                  1,
+                  9
+                ],
+                0
+              ]
+            ]
+          },
+          {
+            "actor": 0,
+            "address": 80,
+            "kind": "WRITE",
+            "read_value": 0,
+            "writes": [
+              [
+                [
+                  1,
+                  9
+                ],
+                0
+              ]
+            ]
+          },
+          {
+            "actor": 0,
+            "address": 88,
+            "kind": "SEAL",
+            "read_value": 0,
+            "writes": [
+              [
+                [
+                  1,
+                  1
+                ],
+                2
+              ],
+              [
+                [
+                  1,
+                  101
+                ],
+                2245
+              ]
+            ]
+          }
+        ],
+        "segment": "000000038081-000000038352.jsonl.gz",
+        "source_record_index": 259,
+        "source_tick": 2244,
+        "successor_pre_X": 0,
+        "successor_tick": 2245,
+        "written": 0
+      },
+      {
+        "H": 2,
+        "field": [
+          1,
+          9
+        ],
+        "old_X": 2,
+        "profile": "compat",
+        "reads": [
+          {
+            "actor": 0,
+            "address": 56,
+            "kind": "WRITE",
+            "read_value": 0,
+            "writes": [
+              [
+                [
+                  1,
+                  9
+                ],
+                0
+              ]
+            ]
+          },
+          {
+            "actor": 0,
+            "address": 80,
+            "kind": "WRITE",
+            "read_value": 0,
+            "writes": [
+              [
+                [
+                  1,
+                  9
+                ],
+                0
+              ]
+            ]
+          },
+          {
+            "actor": 0,
+            "address": 88,
+            "kind": "SEAL",
+            "read_value": 0,
+            "writes": [
+              [
+                [
+                  1,
+                  1
+                ],
+                2
+              ],
+              [
+                [
+                  1,
+                  101
+                ],
+                2245
+              ]
+            ]
+          }
+        ],
+        "segment": "000000038081-000000038352.jsonl.gz",
+        "source_record_index": 259,
+        "source_tick": 2244,
+        "successor_pre_X": 0,
+        "successor_tick": 2245,
+        "written": 0
+      },
+      {
+        "H": 1,
+        "field": [
+          2,
+          9
+        ],
+        "old_X": 1,
+        "profile": "compat",
+        "reads": [
+          {
+            "actor": 0,
+            "address": 52,
+            "kind": "WRITE",
+            "read_value": 0,
+            "writes": [
+              [
+                [
+                  2,
+                  9
+                ],
+                0
+              ]
+            ]
+          },
+          {
+            "actor": 0,
+            "address": 56,
+            "kind": "WRITE",
+            "read_value": 0,
+            "writes": [
+              [
+                [
+                  2,
+                  9
+                ],
+                0
+              ]
+            ]
+          }
+        ],
+        "segment": "000000075617-000000075888.jsonl.gz",
+        "source_record_index": 289,
+        "source_tick": 4450,
+        "successor_pre_X": 0,
+        "successor_tick": 4451,
+        "written": 0
+      },
+      {
+        "H": 1,
+        "field": [
+          2,
+          9
+        ],
+        "old_X": 1,
+        "profile": "compat",
+        "reads": [
+          {
+            "actor": 0,
+            "address": 52,
+            "kind": "WRITE",
+            "read_value": 0,
+            "writes": [
+              [
+                [
+                  2,
+                  9
+                ],
+                0
+              ]
+            ]
+          },
+          {
+            "actor": 0,
+            "address": 56,
+            "kind": "WRITE",
+            "read_value": 0,
+            "writes": [
+              [
+                [
+                  2,
+                  9
+                ],
+                0
+              ]
+            ]
+          }
+        ],
+        "segment": "000000075617-000000075888.jsonl.gz",
+        "source_record_index": 289,
+        "source_tick": 4450,
+        "successor_pre_X": 0,
+        "successor_tick": 4451,
+        "written": 0
+      },
+      {
+        "H": 2,
+        "field": [
+          1,
+          56
+        ],
+        "old_X": 2,
+        "profile": "compat",
+        "reads": [
+          {
+            "actor": 1,
+            "address": 56,
+            "kind": "WRITE",
+            "read_value": 1,
+            "writes": [
+              [
+                [
+                  1,
+                  56
+                ],
+                2
+              ]
+            ]
+          }
+        ],
+        "segment": "000000075617-000000075888.jsonl.gz",
+        "source_record_index": 291,
+        "source_tick": 4452,
+        "successor_pre_X": 1,
+        "successor_tick": 4453,
+        "written": 1
+      },
+      {
+        "H": 0,
+        "field": [
+          2,
+          9
+        ],
+        "old_X": 0,
+        "profile": "compat",
+        "reads": [
+          {
+            "actor": 0,
+            "address": 52,
+            "kind": "WRITE",
+            "read_value": 2,
+            "writes": [
+              [
+                [
+                  2,
+                  9
+                ],
+                2
+              ]
+            ]
+          },
+          {
+            "actor": 0,
+            "address": 56,
+            "kind": "WRITE",
+            "read_value": 2,
+            "writes": [
+              [
+                [
+                  2,
+                  9
+                ],
+                2
+              ]
+            ]
+          }
+        ],
+        "segment": "000000075617-000000075888.jsonl.gz",
+        "source_record_index": 292,
+        "source_tick": 4453,
+        "successor_pre_X": 2,
+        "successor_tick": 4454,
+        "written": 2
+      },
+      {
+        "H": 0,
+        "field": [
+          2,
+          9
+        ],
+        "old_X": 0,
+        "profile": "compat",
+        "reads": [
+          {
+            "actor": 0,
+            "address": 52,
+            "kind": "WRITE",
+            "read_value": 2,
+            "writes": [
+              [
+                [
+                  2,
+                  9
+                ],
+                2
+              ]
+            ]
+          },
+          {
+            "actor": 0,
+            "address": 56,
+            "kind": "WRITE",
+            "read_value": 2,
+            "writes": [
+              [
+                [
+                  2,
+                  9
+                ],
+                2
+              ]
+            ]
+          }
+        ],
+        "segment": "000000075617-000000075888.jsonl.gz",
+        "source_record_index": 292,
+        "source_tick": 4453,
+        "successor_pre_X": 2,
+        "successor_tick": 4454,
+        "written": 2
+      },
+      {
+        "H": 0,
+        "field": [
+          0,
+          9
+        ],
+        "old_X": 0,
+        "profile": "unified",
+        "reads": [
+          {
+            "actor": 0,
+            "address": 0,
+            "kind": "SET0",
+            "read_value": 1,
+            "writes": [
+              [
+                [
+                  0,
+                  2
+                ],
+                17
+              ]
+            ]
+          },
+          {
+            "actor": 0,
+            "address": 8,
+            "kind": "READ",
+            "read_value": 1,
+            "writes": [
+              [
+                [
+                  0,
+                  4
+                ],
+                1
+              ]
+            ]
+          },
+          {
+            "actor": 0,
+            "address": 40,
+            "kind": "READ",
+            "read_value": 1,
+            "writes": [
+              [
+                [
+                  0,
+                  4
+                ],
+                1
+              ]
+            ]
+          },
+          {
+            "actor": 0,
+            "address": 44,
+            "kind": "SET0",
+            "read_value": 1,
+            "writes": [
+              [
+                [
+                  0,
+                  2
+                ],
+                17
+              ]
+            ]
+          },
+          {
+            "actor": 0,
+            "address": 72,
+            "kind": "READ",
+            "read_value": 1,
+            "writes": [
+              [
+                [
+                  0,
+                  4
+                ],
+                1
+              ]
+            ]
+          },
+          {
+            "actor": 0,
+            "address": 80,
+            "kind": "READ",
+            "read_value": 1,
+            "writes": [
+              [
+                [
+                  0,
+                  4
+                ],
+                1
+              ]
+            ]
+          }
+        ],
+        "segment": "000000075617-000000075888.jsonl.gz",
+        "source_record_index": 296,
+        "source_tick": 4449,
+        "successor_pre_X": 1,
+        "successor_tick": 4450,
+        "written": 1
+      },
+      {
+        "H": 0,
+        "field": [
+          2,
+          9
+        ],
+        "old_X": 0,
+        "profile": "compat",
+        "reads": [
+          {
+            "actor": 0,
+            "address": 52,
+            "kind": "WRITE",
+            "read_value": 1,
+            "writes": [
+              [
+                [
+                  2,
+                  9
+                ],
+                1
+              ]
+            ]
+          },
+          {
+            "actor": 0,
+            "address": 56,
+            "kind": "WRITE",
+            "read_value": 1,
+            "writes": [
+              [
+                [
+                  2,
+                  9
+                ],
+                1
+              ]
+            ]
+          }
+        ],
+        "segment": "000000076433-000000076704.jsonl.gz",
+        "source_record_index": 307,
+        "source_tick": 4500,
+        "successor_pre_X": 1,
+        "successor_tick": 4501,
+        "written": 1
+      },
+      {
+        "H": 0,
+        "field": [
+          2,
+          9
+        ],
+        "old_X": 0,
+        "profile": "compat",
+        "reads": [
+          {
+            "actor": 0,
+            "address": 52,
+            "kind": "WRITE",
+            "read_value": 1,
+            "writes": [
+              [
+                [
+                  2,
+                  9
+                ],
+                1
+              ]
+            ]
+          },
+          {
+            "actor": 0,
+            "address": 56,
+            "kind": "WRITE",
+            "read_value": 1,
+            "writes": [
+              [
+                [
+                  2,
+                  9
+                ],
+                1
+              ]
+            ]
+          }
+        ],
+        "segment": "000000076433-000000076704.jsonl.gz",
+        "source_record_index": 307,
+        "source_tick": 4500,
+        "successor_pre_X": 1,
+        "successor_tick": 4501,
+        "written": 1
+      },
+      {
+        "H": 1,
+        "field": [
+          2,
+          9
+        ],
+        "old_X": 1,
+        "profile": "compat",
+        "reads": [
+          {
+            "actor": 0,
+            "address": 52,
+            "kind": "WRITE",
+            "read_value": 2,
+            "writes": [
+              [
+                [
+                  2,
+                  9
+                ],
+                2
+              ]
+            ]
+          },
+          {
+            "actor": 0,
+            "address": 56,
+            "kind": "WRITE",
+            "read_value": 2,
+            "writes": [
+              [
+                [
+                  2,
+                  9
+                ],
+                2
+              ]
+            ]
+          }
+        ],
+        "segment": "000000076433-000000076704.jsonl.gz",
+        "source_record_index": 310,
+        "source_tick": 4503,
+        "successor_pre_X": 2,
+        "successor_tick": 4504,
+        "written": 2
+      },
+      {
+        "H": 1,
+        "field": [
+          2,
+          9
+        ],
+        "old_X": 1,
+        "profile": "compat",
+        "reads": [
+          {
+            "actor": 0,
+            "address": 52,
+            "kind": "WRITE",
+            "read_value": 2,
+            "writes": [
+              [
+                [
+                  2,
+                  9
+                ],
+                2
+              ]
+            ]
+          },
+          {
+            "actor": 0,
+            "address": 56,
+            "kind": "WRITE",
+            "read_value": 2,
+            "writes": [
+              [
+                [
+                  2,
+                  9
+                ],
+                2
+              ]
+            ]
+          }
+        ],
+        "segment": "000000076433-000000076704.jsonl.gz",
+        "source_record_index": 310,
+        "source_tick": 4503,
+        "successor_pre_X": 2,
+        "successor_tick": 4504,
+        "written": 2
+      }
+    ],
+    "rule_window_persist_count": 1,
+    "rule_window_persist_events": [
+      {
+        "H": 0,
+        "accepted": [
+          {
+            "kind": "SET0",
+            "writes": [
+              [
+                [
+                  0,
+                  2
+                ],
+                17
+              ]
+            ]
+          }
+        ],
+        "actor": 0,
+        "field": [
+          0,
+          9
+        ],
+        "material_offset": 0,
+        "offered": [
+          {
+            "kind": "SET0",
+            "word": [
+              1,
+              0,
+              0,
+              1
+            ],
+            "writes": [
+              [
+                [
+                  0,
+                  2
+                ],
+                17
+              ]
+            ]
+          }
+        ],
+        "old_X": 0,
+        "profile": "unified",
+        "segment": "000000075617-000000075888.jsonl.gz",
+        "source_record_index": 296,
+        "source_tick": 4449,
+        "successor_actor_S": 2,
+        "successor_tick": 4450,
+        "window_base_abs_field": 9,
+        "window_base_offset": 0,
+        "written": 1
+      }
+    ]
+  },
+  "synthetic_fixtures": 0,
+  "task": "U1H2_HISTORICAL_DIFFERENCE_ACTIVATION_TO_PRODUCTIVE_CONTRIBUTION_AND_MECHANISM_REENTRY",
+  "verdict": {
+    "L3_history_differential_activation_confirmed": true,
+    "L3_only_same_value_confirmed": true,
+    "L3_plus_local_new_productive_write_confirmed": true,
+    "L4_entry_candidate_confirmed_in_archive": true,
+    "L4_entry_candidate_scope": "38081 compat 2244-2248: history delta child material -> SEAL makes row1 LIVE -> row1 derives/accepts own relations -> P0/R0 outputs become own next history-delta causes -> sustained through window end",
+    "all_ok": true,
+    "next_step": "D independent audit of this bounded L4-entry candidate and strong-L4 gap; A final adjudication; no automatic native/synthetic/executor/gate loop",
+    "strong_L4_evidence_gap": "No fixed G0/G1 event combines a history-generated product with construction/recombination of new persistent rule/mechanism material that is subsequently consumed; the only live rule-window change (A 4449->4450) is terminated by HALT in the consumer tick 4450 before any further relation; the only self-sustaining history-enabled loop (38081 compat) uses a preloaded unchanged child program and produces only isolated register outputs, while G0 already runs the same child without history.",
+    "strong_L4_mechanism_formation_confirmed": false,
+    "strong_L4_status": "STRONG_L4_NO_NEW_INCREMENT_NEGATIVE_PAUSE"
+  }
+}

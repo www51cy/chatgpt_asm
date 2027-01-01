@@ -1,0 +1,47 @@
+{
+  "boundaries": {
+    "frozen_unmodified": true,
+    "no_natural_stage": true,
+    "no_old_matrix_rerun": true
+  },
+  "fixed_evidence": {
+    "u1h17_idx72_last_tick_41064": {
+      "accepted_output_signature_equal": true,
+      "actual_qual_only_final_base_equal": true,
+      "read_only_differences": [
+        {
+          "actor": 1,
+          "address": 76,
+          "kind": "WRITE",
+          "writes_equal": true
+        }
+      ],
+      "tape_end_cursor": 8,
+      "tape_len": 8
+    },
+    "u1h18_idx124": {
+      "c6_output_difference": false,
+      "horizon_steps": 3,
+      "raw_note": "new LOAD reads0 writes R0=0 both arms; SET0@44 P0 change independent",
+      "second_production_step": null,
+      "successor_step": null
+    }
+  },
+  "input_baseline_commit": "139b1b2e0cc044603f71f91cbe8dab8f333c87c1",
+  "machine_transitions": 0,
+  "minimal_generic_change_required": [
+    "Explicit generic versioned material retention/reader access mechanism (versioned cell/old-version readable before overwrite) with declared minimal state/cost, or",
+    "new fixed committed legal evidence with >=2 post-difference legal ticks and non-convergent differential material write/rule, or",
+    "generic write/lifecycle rule where old target value that differs from source write value triggers traceable state/control difference before overwrite, with no designated cells/UID protection and no input disabling"
+  ],
+  "natural_run": false,
+  "ready_to_run": false,
+  "role": "B/C/Codex",
+  "status": "U1H19_ZERO_TRANSITION_STRUCTURAL_REACHABILITY_REFUTATION_FIXED_G1_NO_FUNCTIONAL_WINDOW",
+  "structural_breakpoint": {
+    "differential_version": "U1H17 tick41063 child [0,9] first-fill 1 vs0 under same S=2; next tick41064 WRITE@76 reads old target1 vs0 but writes same R0=1; both arms final base identical, tape ends, history retains preimage diff but no later transition.",
+    "no_functional_window": "No fixed G1 evidence in these actual executions has a legal post-difference reader window where a concrete material version difference survives without overwrite/convergence and changes real writer output/target/rule/control consequence before tape end. This is a fixed-evidence structural boundary, not general impossibility.",
+    "reader_reachability": "Fixed G1 legal block containing real differential child material version has no legal subsequent tick after its last output-convergent transition; U1H18 fixed idx124 produces no differential material output and only one post-commit tick."
+  },
+  "task": "U1H19_MATERIAL_RETENTION_READER_REACHABILITY_AND_FUNCTIONAL_COUPLING_CONSTRUCTION"
+}

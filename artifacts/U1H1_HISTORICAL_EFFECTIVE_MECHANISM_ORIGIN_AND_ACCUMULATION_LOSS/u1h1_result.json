@@ -1,0 +1,752 @@
+{
+  "archive_integrity": {
+    "g0_logical_sha": "f176b136956e3afe1020589e0d25fadd0a5d796b84e424739deb222d57e234ae",
+    "g0_rows": 320,
+    "g1_logical_sha": "519b0ad2ba027f3aaaaa5a7f233427808ce6cf781aeae931a89763293747fa80",
+    "g1_rows": 320,
+    "ok": true,
+    "unique_keys": [
+      320,
+      320
+    ]
+  },
+  "boundaries": {
+    "no_92grid_conclusion": true,
+    "no_full_history_identity": true,
+    "not_machine_implementation": true,
+    "not_natural_lineage": true,
+    "stage9_10_not_passed": true
+  },
+  "deliverable_kind": "zero-native historical event-chain forensics on fixed U1-R G0/G1 archives; no step/run/synthetic/algebra replay",
+  "derived_structural_constraints": {
+    "C1_live_carrier_and_reentry": "A newly formed material rule mechanism needs a legally live carrier or successor read path after executing; in Instance A SET0 executes at tick4450 while actor0 HALT writes S2->3 in same transition; tick4451 input mutates rule cells and no accepted relation executes despite occupied S3; output P0=17 unconsumed, no live endpoint. Physical transition: accepted HALT field[0,1] 2->3 and lifecycle gate S!=2 blocks derive; loss of accumulation through carrier death/no re-entry.",
+    "C2_output_consumption_or_persistent_state": "Instance B: joint READ/LOAD at tick354 writes R0=2; tick355 accepted WRITE consumes R0=2 and first-fills row1 offset0=2; G1 counterfactual witness actual2/reverted0 removes firstfill2->0; tick356 accepted WRITE overwrites same cell 2->1 and no non-target consumer ever reads old value2; row1 remains pending S1 to window end. Physical transition: next accepted WRITE field[1,9] 2->1 without consumer/retention path; contribution lost by overwrite.",
+    "C3_transient_material_rule_identity": "Material word at row0 offsets0..3 changed [0,0,0,1] -> [1,0,0,1] by accepted WRITE field[0,9]=1; next pre_rel word [1,0,0,1] supports SET0; tick4451 pre_rel word [1,1,0,1] after input mutation no longer same; without live access/preservation, rule identity is transient material coincidence rather than accumulated mechanism state.",
+    "D_T1_01_comparison": "Real history exhibits a different loss mechanism than abstract rectangle-band first/last selection: formed rule executes once then carrier lifecycle HALT blocks future relation derivation (A); supply value produces firstfill then next accepted write overwrites with no consumer (B). It supports T1 kernel/path constraints as necessary but shows concrete physical loss sites are lifecycle/eligibility, overwrite without consumption, and transient rule carrier; not proof all designs impossible."
+  },
+  "evidence_pins": {
+    "files": {
+      "artifacts/U1_R_G0/RESULT.md": {
+        "exists": true,
+        "sha_ok": true
+      },
+      "artifacts/U1_R_G0/SHA256SUMS": {
+        "exists": true,
+        "sha_ok": true
+      },
+      "artifacts/U1_R_G0/result.json": {
+        "exists": true,
+        "sha_ok": true
+      },
+      "artifacts/U1_R_G0/world.jsonl.gz": {
+        "exists": true,
+        "sha_ok": true
+      },
+      "artifacts/U1_R_G1/RESULT.md": {
+        "exists": true,
+        "sha_ok": true
+      },
+      "artifacts/U1_R_G1/SHA256SUMS": {
+        "exists": true,
+        "sha_ok": true
+      },
+      "artifacts/U1_R_G1/result.json": {
+        "exists": true,
+        "sha_ok": true
+      },
+      "artifacts/U1_R_G1/world.jsonl.gz": {
+        "exists": true,
+        "sha_ok": true
+      }
+    },
+    "ok": true
+  },
+  "falsifiable_predictions_for_future_machine": [
+    "Any candidate preserving formed rule function must keep a legally readable/live carrier or successor path across the transition after formation; if carrier is HALTed without successor, rule prediction is one-shot and cannot accumulate.",
+    "Any new material/register product must be consumed by a live reader or retained in readable state before the next overwriting transition; otherwise overwrite prediction holds (firstfill2->1 loss).",
+    "A future machine that passes these two physical conditions on analogous histories should retain the actual P0=17/firstfill2 contribution across at least next live relation, unlike G0/G1 records; conversely failure to do so reproduces observed loss.",
+    "No 92-grid expansion/more labels required by these records; requirements are legal carrier/lifecycle continuation, readable persistence/version, and consumer/re-entry path with cost."
+  ],
+  "historical_evidence_class": {
+    "G0_G1_archive_kind": "fixed U1-R engineering history over original stored segments/preimages; not natural lineage, not synthetic fixture; archived complete transition ledgers",
+    "instance_A_seen_in_G0_and_G1": true,
+    "instance_B_G1_counterfactual_witness_from_fixed_result": true,
+    "no_new_machine_run": true,
+    "no_old_algebra_or_synthetic_fixture": true
+  },
+  "instance_A_material_rule_origin_set0_halt_loss": {
+    "G0": {
+      "accepted_298_count": 0,
+      "after_P0_297": 17,
+      "after_S_296": [
+        2,
+        3,
+        1
+      ],
+      "after_S_297": [
+        3,
+        3,
+        1
+      ],
+      "after_word_296": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "after_word_297": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "carrier_halted_same_transition": true,
+      "end_S_303": [
+        3,
+        3,
+        1
+      ],
+      "end_live_count": 0,
+      "halt_297_actor0_addr36_writes_0_1_3": [
+        {
+          "actor": 0,
+          "address": 36,
+          "field": [
+            0,
+            1
+          ],
+          "kind": "HALT",
+          "value": 3,
+          "word": [
+            1,
+            2,
+            1,
+            1
+          ]
+        }
+      ],
+      "halt_old_S_row0": 2,
+      "later_accepted_302_298_303": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "no_further_accepted_relations": true,
+      "no_live_endpoint": true,
+      "output_17_unconsumed": true,
+      "pre_rel_word_296": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pre_rel_word_297": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "pre_rel_word_298": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "profile": "unified",
+      "record_indices": [
+        296,
+        297,
+        298
+      ],
+      "rule_executed_successor": true,
+      "rule_state_not_same_next_pre": true,
+      "segment": "store/writer/segments/000000075617-000000075888.jsonl.gz",
+      "set0_297_actor0_addr0_writes_0_2_17": [
+        {
+          "actor": 0,
+          "address": 0,
+          "field": [
+            0,
+            2
+          ],
+          "kind": "SET0",
+          "value": 17,
+          "word": [
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "actor": 0,
+          "address": 44,
+          "field": [
+            0,
+            2
+          ],
+          "kind": "SET0",
+          "value": 17,
+          "word": [
+            1,
+            0,
+            2,
+            1
+          ]
+        }
+      ],
+      "source_boundary": 75633,
+      "ticks": [
+        4449,
+        4450,
+        4451
+      ],
+      "word_formed": true,
+      "write_296_actor0_addr36_field_0_9_value1": [
+        {
+          "actor": 0,
+          "address": 36,
+          "field": [
+            0,
+            9
+          ],
+          "kind": "WRITE",
+          "value": 1,
+          "word": [
+            0,
+            2,
+            1,
+            2
+          ]
+        }
+      ]
+    },
+    "G1": {
+      "accepted_298_count": 0,
+      "after_P0_297": 17,
+      "after_S_296": [
+        2,
+        3,
+        1
+      ],
+      "after_S_297": [
+        3,
+        3,
+        1
+      ],
+      "after_word_296": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "after_word_297": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "carrier_halted_same_transition": true,
+      "end_S_303": [
+        3,
+        3,
+        1
+      ],
+      "end_live_count": 0,
+      "halt_297_actor0_addr36_writes_0_1_3": [
+        {
+          "actor": 0,
+          "address": 36,
+          "field": [
+            0,
+            1
+          ],
+          "kind": "HALT",
+          "value": 3,
+          "word": [
+            1,
+            2,
+            1,
+            1
+          ]
+        }
+      ],
+      "halt_old_S_row0": 2,
+      "later_accepted_302_298_303": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "no_further_accepted_relations": true,
+      "no_live_endpoint": true,
+      "output_17_unconsumed": true,
+      "pre_rel_word_296": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pre_rel_word_297": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "pre_rel_word_298": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "profile": "unified",
+      "record_indices": [
+        296,
+        297,
+        298
+      ],
+      "rule_executed_successor": true,
+      "rule_state_not_same_next_pre": true,
+      "segment": "store/writer/segments/000000075617-000000075888.jsonl.gz",
+      "set0_297_actor0_addr0_writes_0_2_17": [
+        {
+          "actor": 0,
+          "address": 0,
+          "field": [
+            0,
+            2
+          ],
+          "kind": "SET0",
+          "value": 17,
+          "word": [
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "actor": 0,
+          "address": 44,
+          "field": [
+            0,
+            2
+          ],
+          "kind": "SET0",
+          "value": 17,
+          "word": [
+            1,
+            0,
+            2,
+            1
+          ]
+        }
+      ],
+      "source_boundary": 75633,
+      "ticks": [
+        4449,
+        4450,
+        4451
+      ],
+      "word_formed": true,
+      "write_296_actor0_addr36_field_0_9_value1": [
+        {
+          "actor": 0,
+          "address": 36,
+          "field": [
+            0,
+            9
+          ],
+          "kind": "WRITE",
+          "value": 1,
+          "word": [
+            0,
+            2,
+            1,
+            2
+          ]
+        }
+      ]
+    },
+    "G1_result_witnesses_matching": [
+      {
+        "actual": 1,
+        "admit": 75651,
+        "effect_gained": [],
+        "effect_lost": [
+          [
+            [
+              0,
+              2
+            ],
+            17
+          ],
+          [
+            [
+              0,
+              4
+            ],
+            1
+          ]
+        ],
+        "field": [
+          0,
+          9
+        ],
+        "firstfill_gained": [],
+        "firstfill_lost": [],
+        "profile": "unified",
+        "reverted": 0,
+        "segment": "store/writer/segments/000000075617-000000075888.jsonl.gz",
+        "tick": 4450
+      }
+    ],
+    "all_ok": true,
+    "counterfactual_actual1_reverted0_removes_P0_17": true
+  },
+  "instance_B_R0_firstfill_overwrite_loss": {
+    "241": {
+      "accepted_write_R0": [
+        {
+          "actor": 0,
+          "address": 48,
+          "field": [
+            0,
+            4
+          ],
+          "kind": "READ",
+          "value": 2,
+          "word": [
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "actor": 0,
+          "address": 72,
+          "field": [
+            0,
+            4
+          ],
+          "kind": "READ",
+          "value": 2,
+          "word": [
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "actor": 0,
+          "address": 84,
+          "field": [
+            0,
+            4
+          ],
+          "kind": "LOAD",
+          "value": 2,
+          "word": [
+            2,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "accepted_write_row1_off0": [],
+      "after_R0": 2,
+      "after_S": [
+        2,
+        1,
+        0
+      ],
+      "after_row1_off0": 3,
+      "firstfill": [],
+      "pre_rel_R0": 0,
+      "pre_rel_row1_off0": 3,
+      "profile": "compat",
+      "segment": "store/writer/segments/000000005985-000000006256.jsonl.gz",
+      "source_boundary": 6001,
+      "tick": 354
+    },
+    "242": {
+      "accepted_write_R0": [
+        {
+          "actor": 0,
+          "address": 48,
+          "field": [
+            0,
+            4
+          ],
+          "kind": "READ",
+          "value": 1,
+          "word": [
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "actor": 0,
+          "address": 72,
+          "field": [
+            0,
+            4
+          ],
+          "kind": "READ",
+          "value": 1,
+          "word": [
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "actor": 0,
+          "address": 84,
+          "field": [
+            0,
+            4
+          ],
+          "kind": "LOAD",
+          "value": 1,
+          "word": [
+            2,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "accepted_write_row1_off0": [
+        {
+          "actor": 0,
+          "address": 56,
+          "field": [
+            1,
+            9
+          ],
+          "kind": "WRITE",
+          "value": 2,
+          "word": [
+            0,
+            2,
+            0,
+            0
+          ]
+        }
+      ],
+      "after_R0": 1,
+      "after_S": [
+        2,
+        1,
+        0
+      ],
+      "after_row1_off0": 2,
+      "firstfill": [
+        [
+          1,
+          0,
+          2
+        ]
+      ],
+      "pre_rel_R0": 2,
+      "pre_rel_row1_off0": 3,
+      "profile": "compat",
+      "segment": "store/writer/segments/000000005985-000000006256.jsonl.gz",
+      "source_boundary": 6001,
+      "tick": 355
+    },
+    "243": {
+      "accepted_write_R0": [
+        {
+          "actor": 0,
+          "address": 48,
+          "field": [
+            0,
+            4
+          ],
+          "kind": "READ",
+          "value": 1,
+          "word": [
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "actor": 0,
+          "address": 72,
+          "field": [
+            0,
+            4
+          ],
+          "kind": "READ",
+          "value": 1,
+          "word": [
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "actor": 0,
+          "address": 84,
+          "field": [
+            0,
+            4
+          ],
+          "kind": "LOAD",
+          "value": 1,
+          "word": [
+            2,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "accepted_write_row1_off0": [
+        {
+          "actor": 0,
+          "address": 56,
+          "field": [
+            1,
+            9
+          ],
+          "kind": "WRITE",
+          "value": 1,
+          "word": [
+            0,
+            2,
+            0,
+            0
+          ]
+        }
+      ],
+      "after_R0": 1,
+      "after_S": [
+        2,
+        1,
+        0
+      ],
+      "after_row1_off0": 1,
+      "firstfill": [],
+      "pre_rel_R0": 1,
+      "pre_rel_row1_off0": 2,
+      "profile": "compat",
+      "segment": "store/writer/segments/000000005985-000000006256.jsonl.gz",
+      "source_boundary": 6001,
+      "tick": 356
+    },
+    "247": {
+      "accepted_write_R0": [],
+      "accepted_write_row1_off0": [
+        {
+          "actor": 0,
+          "address": 56,
+          "field": [
+            1,
+            9
+          ],
+          "kind": "WRITE",
+          "value": 1,
+          "word": [
+            0,
+            2,
+            0,
+            0
+          ]
+        }
+      ],
+      "after_R0": 1,
+      "after_S": [
+        2,
+        1,
+        0
+      ],
+      "after_row1_off0": 1,
+      "firstfill": [],
+      "pre_rel_R0": 1,
+      "pre_rel_row1_off0": 1,
+      "profile": "compat",
+      "segment": "store/writer/segments/000000005985-000000006256.jsonl.gz",
+      "source_boundary": 6001,
+      "tick": 360
+    },
+    "G1_result_witness_355": [
+      {
+        "actual": 2,
+        "admit": 6036,
+        "effect_gained": [
+          [
+            [
+              1,
+              9
+            ],
+            0
+          ]
+        ],
+        "effect_lost": [
+          [
+            [
+              1,
+              9
+            ],
+            2
+          ]
+        ],
+        "field": [
+          0,
+          4
+        ],
+        "firstfill_gained": [
+          [
+            1,
+            1,
+            0,
+            0
+          ]
+        ],
+        "firstfill_lost": [
+          [
+            1,
+            1,
+            0,
+            2
+          ]
+        ],
+        "profile": "compat",
+        "reverted": 0,
+        "segment": "store/writer/segments/000000005985-000000006256.jsonl.gz",
+        "tick": 355
+      }
+    ],
+    "all_ok": true,
+    "counterfactual_R0_2_to_0_changes_firstfill": true,
+    "no_nontarget_consumer_uses_value2": true,
+    "old_value2_used_by_nontarget_consumer_after_356": [],
+    "row1_stays_pending_S1_at_window_end": true,
+    "step_354_writes_R0_2": true,
+    "step_355_consumes_R0_2_writes_firstfill_2": true,
+    "step_356_overwrites_firstfill_2_to_1": true
+  },
+  "native_step_calls": 0,
+  "natural_run": false,
+  "ready_to_run": false,
+  "role": "B/C/Codex",
+  "status": "U1H1_HISTORICAL_MECHANISM_AND_LOSS_TRANSITIONS_VERIFIED",
+  "task": "U1H1_HISTORICAL_EFFECTIVE_MECHANISM_ORIGIN_AND_ACCUMULATION_LOSS_FORENSICS"
+}

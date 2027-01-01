@@ -1,0 +1,971 @@
+{
+  "reviewed": "158596222b6f1b38f31220b4c004eec47c9d65e0",
+  "new_transitions": 0,
+  "record_false_matches": 3,
+  "events": [
+    {
+      "arm": "baseline_current",
+      "tick": 40966,
+      "word28": [
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          0,
+          2
+        ]
+      ],
+      "gate": [],
+      "input28": [
+        [
+          1,
+          29,
+          0,
+          1
+        ],
+        [
+          1,
+          31,
+          1,
+          2
+        ]
+      ],
+      "S": [
+        3,
+        3
+      ],
+      "P0": [
+        29,
+        29
+      ],
+      "accepted": [],
+      "attempts": [],
+      "conflict": {},
+      "cost": 29636
+    },
+    {
+      "arm": "baseline_current",
+      "tick": 40967,
+      "word28": [
+        [
+          0,
+          1,
+          0,
+          2
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "gate": [
+        [
+          1,
+          82,
+          1,
+          0
+        ]
+      ],
+      "input28": [
+        [
+          1,
+          28,
+          0,
+          1
+        ],
+        [
+          1,
+          31,
+          2,
+          0
+        ]
+      ],
+      "S": [
+        2,
+        3
+      ],
+      "P0": [
+        29,
+        30
+      ],
+      "accepted": [
+        [
+          "NEXT0",
+          0
+        ],
+        [
+          "HALT",
+          12
+        ],
+        [
+          "HALT",
+          20
+        ],
+        [
+          "WRITE",
+          32
+        ],
+        [
+          "HALT",
+          72
+        ],
+        [
+          "WRITE",
+          76
+        ],
+        [
+          "HALT",
+          80
+        ]
+      ],
+      "attempts": [],
+      "conflict": {},
+      "cost": 29755
+    },
+    {
+      "arm": "baseline_current",
+      "tick": 40968,
+      "word28": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0,
+          1
+        ]
+      ],
+      "gate": [],
+      "input28": [
+        [
+          1,
+          29,
+          0,
+          1
+        ],
+        [
+          1,
+          31,
+          0,
+          1
+        ]
+      ],
+      "S": [
+        3,
+        3
+      ],
+      "P0": [
+        30,
+        30
+      ],
+      "accepted": [],
+      "attempts": [],
+      "conflict": {},
+      "cost": 29636
+    },
+    {
+      "arm": "candidate_ord_actual",
+      "tick": 40966,
+      "word28": [
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          0,
+          2
+        ]
+      ],
+      "gate": [],
+      "input28": [
+        [
+          1,
+          29,
+          0,
+          1
+        ],
+        [
+          1,
+          31,
+          1,
+          2
+        ]
+      ],
+      "S": [
+        3,
+        3
+      ],
+      "P0": [
+        29,
+        29
+      ],
+      "accepted": [],
+      "attempts": [],
+      "conflict": {},
+      "cost": 29659
+    },
+    {
+      "arm": "candidate_ord_actual",
+      "tick": 40967,
+      "word28": [
+        [
+          0,
+          1,
+          0,
+          2
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "gate": [
+        [
+          1,
+          82,
+          1,
+          0
+        ]
+      ],
+      "input28": [
+        [
+          1,
+          28,
+          0,
+          1
+        ],
+        [
+          1,
+          31,
+          2,
+          0
+        ]
+      ],
+      "S": [
+        2,
+        2
+      ],
+      "P0": [
+        29,
+        31
+      ],
+      "accepted": [
+        [
+          "NEXT0",
+          0
+        ],
+        [
+          "WRITE",
+          32
+        ],
+        [
+          "WRITE",
+          76
+        ],
+        [
+          "NEXT0",
+          28
+        ]
+      ],
+      "attempts": [
+        {
+          "window": 28,
+          "kind": "NEXT0",
+          "consumed": [
+            [
+              [
+                1,
+                1
+              ],
+              2
+            ],
+            [
+              [
+                1,
+                2
+              ],
+              30
+            ],
+            [
+              [
+                1,
+                37
+              ],
+              1
+            ],
+            [
+              [
+                1,
+                38
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                39
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                40
+              ],
+              0
+            ]
+          ],
+          "old_only": []
+        }
+      ],
+      "conflict": {
+        "(1, 2)": [
+          30,
+          31
+        ]
+      },
+      "cost": 29833
+    },
+    {
+      "arm": "candidate_ord_actual",
+      "tick": 40968,
+      "word28": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "gate": [],
+      "input28": [
+        [
+          1,
+          29,
+          0,
+          1
+        ],
+        [
+          1,
+          31,
+          0,
+          1
+        ]
+      ],
+      "S": [
+        2,
+        3
+      ],
+      "P0": [
+        31,
+        31
+      ],
+      "accepted": [
+        [
+          "HALT",
+          0
+        ],
+        [
+          "WRITE",
+          4
+        ],
+        [
+          "WRITE",
+          32
+        ],
+        [
+          "HALT",
+          36
+        ],
+        [
+          "READ",
+          52
+        ],
+        [
+          "READ",
+          56
+        ],
+        [
+          "WRITE",
+          76
+        ]
+      ],
+      "attempts": [
+        {
+          "window": 28,
+          "kind": null,
+          "consumed": [
+            [
+              [
+                0,
+                0
+              ],
+              2
+            ],
+            [
+              [
+                0,
+                1
+              ],
+              1
+            ],
+            [
+              [
+                0,
+                6
+              ],
+              515
+            ],
+            [
+              [
+                0,
+                9
+              ],
+              3
+            ],
+            [
+              [
+                1,
+                0
+              ],
+              1
+            ],
+            [
+              [
+                1,
+                1
+              ],
+              2
+            ],
+            [
+              [
+                1,
+                7
+              ],
+              1025
+            ],
+            [
+              [
+                1,
+                37
+              ],
+              1
+            ],
+            [
+              [
+                1,
+                38
+              ],
+              1
+            ],
+            [
+              [
+                1,
+                39
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                40
+              ],
+              0
+            ]
+          ],
+          "old_only": []
+        }
+      ],
+      "conflict": {},
+      "cost": 29782
+    },
+    {
+      "arm": "candidate_ord_oldword_control",
+      "tick": 40966,
+      "word28": [
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          0,
+          2
+        ]
+      ],
+      "gate": [],
+      "input28": [
+        [
+          1,
+          29,
+          0,
+          1
+        ],
+        [
+          1,
+          31,
+          1,
+          2
+        ]
+      ],
+      "S": [
+        3,
+        3
+      ],
+      "P0": [
+        29,
+        29
+      ],
+      "accepted": [],
+      "attempts": [],
+      "conflict": {},
+      "cost": 29659
+    },
+    {
+      "arm": "candidate_ord_oldword_control",
+      "tick": 40967,
+      "word28": [
+        [
+          0,
+          1,
+          0,
+          2
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "gate": [
+        [
+          1,
+          82,
+          1,
+          0
+        ]
+      ],
+      "input28": [
+        [
+          1,
+          28,
+          0,
+          1
+        ],
+        [
+          1,
+          31,
+          2,
+          0
+        ]
+      ],
+      "S": [
+        2,
+        3
+      ],
+      "P0": [
+        29,
+        30
+      ],
+      "accepted": [
+        [
+          "NEXT0",
+          0
+        ],
+        [
+          "HALT",
+          12
+        ],
+        [
+          "HALT",
+          20
+        ],
+        [
+          "WRITE",
+          32
+        ],
+        [
+          "HALT",
+          72
+        ],
+        [
+          "WRITE",
+          76
+        ],
+        [
+          "HALT",
+          80
+        ]
+      ],
+      "attempts": [
+        {
+          "window": 28,
+          "kind": null,
+          "consumed": [
+            [
+              [
+                0,
+                0
+              ],
+              2
+            ],
+            [
+              [
+                0,
+                1
+              ],
+              1
+            ],
+            [
+              [
+                0,
+                6
+              ],
+              515
+            ],
+            [
+              [
+                0,
+                9
+              ],
+              3
+            ],
+            [
+              [
+                1,
+                0
+              ],
+              1
+            ],
+            [
+              [
+                1,
+                1
+              ],
+              2
+            ],
+            [
+              [
+                1,
+                7
+              ],
+              1025
+            ],
+            [
+              [
+                1,
+                37
+              ],
+              1
+            ],
+            [
+              [
+                1,
+                38
+              ],
+              1
+            ],
+            [
+              [
+                1,
+                39
+              ],
+              0
+            ],
+            [
+              [
+                1,
+                40
+              ],
+              0
+            ]
+          ],
+          "old_only": []
+        }
+      ],
+      "conflict": {},
+      "cost": 29779
+    },
+    {
+      "arm": "candidate_ord_oldword_control",
+      "tick": 40968,
+      "word28": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0,
+          1
+        ]
+      ],
+      "gate": [],
+      "input28": [
+        [
+          1,
+          29,
+          0,
+          1
+        ],
+        [
+          1,
+          31,
+          0,
+          1
+        ]
+      ],
+      "S": [
+        3,
+        3
+      ],
+      "P0": [
+        30,
+        30
+      ],
+      "accepted": [],
+      "attempts": [],
+      "conflict": {},
+      "cost": 29659
+    }
+  ],
+  "readers31": [
+    [
+      4,
+      "WRITE",
+      [
+        [
+          [
+            1,
+            40
+          ],
+          0
+        ]
+      ]
+    ],
+    [
+      32,
+      "WRITE",
+      [
+        [
+          [
+            1,
+            40
+          ],
+          0
+        ]
+      ]
+    ],
+    [
+      52,
+      "READ",
+      [
+        [
+          [
+            1,
+            4
+          ],
+          1
+        ]
+      ]
+    ],
+    [
+      56,
+      "READ",
+      [
+        [
+          [
+            1,
+            4
+          ],
+          1
+        ]
+      ]
+    ],
+    [
+      76,
+      "WRITE",
+      [
+        [
+          [
+            0,
+            40
+          ],
+          0
+        ]
+      ]
+    ]
+  ],
+  "raw_actual_control": [
+    [
+      0,
+      1,
+      1
+    ],
+    [
+      0,
+      1,
+      0
+    ]
+  ],
+  "controls": {
+    "cycle_mutual_support": {
+      "committed": false,
+      "rejected": true,
+      "reason": "GLOBAL_SOURCE_VALIDATION_FAILED",
+      "violation_reasons": [
+        "cycle_dependency",
+        "generation_order_violation",
+        "unrooted_relation"
+      ],
+      "unresolved_fields": []
+    },
+    "dangling_rejected_producer": {
+      "committed": false,
+      "rejected": true,
+      "reason": "GLOBAL_SOURCE_VALIDATION_FAILED",
+      "violation_reasons": [
+        "dangling_producer",
+        "unrooted_relation"
+      ],
+      "unresolved_fields": []
+    },
+    "same_value_source_substitution": {
+      "committed": false,
+      "rejected": true,
+      "reason": "GLOBAL_SOURCE_VALIDATION_FAILED",
+      "violation_reasons": [
+        "same_value_source_substitution"
+      ],
+      "unresolved_fields": []
+    },
+    "independent_competing_write": {
+      "committed": false,
+      "rejected": true,
+      "reason": "UNRESOLVED_INDEPENDENT_OR_UNORDERED_CONFLICT",
+      "violation_reasons": [],
+      "unresolved_fields": [
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  },
+  "logical_probe": {
+    "old_only": [
+      [
+        [
+          1,
+          2
+        ],
+        30
+      ]
+    ],
+    "with_old_only": [
+      {
+        "field": [
+          1,
+          2
+        ],
+        "path": [
+          [
+            "P",
+            30
+          ],
+          [
+            "Z",
+            0
+          ]
+        ],
+        "terminal_id": "Z",
+        "terminal_value": 0
+      }
+    ],
+    "consumed_only": "UNRESOLVED_INDEPENDENT_OR_UNORDERED_CONFLICT"
+  }
+}

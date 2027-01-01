@@ -1,0 +1,7 @@
+# U1H15 整体 ORD 独立贡献反事实：匹配 qual_only 与完整发布在固定 G1 idx44 的实际阳性
+
+- 任务 `U1H15_INTEGRATED_ORD_INDEPENDENT_CONTRIBUTION_AND_PERSISTENT_MECHANISM_CONSTRUCTION`；角色 B/C/Codex；输入基座 `35fa490f`；预注册先提交 V1 `83886192`；V2 修正 runner 缺 `qual_only` 事件追加后预注册 `68b01e3f`；V2结果 `u1h15_v2_result.json` SHA `daccb49a8099412e7816ce1d393698e6a0163c1b1062475edb995936b010b3ed`，ledger SHA `13652c3aa14b8b053358eb68facccc63ddd3244bf45869986b05a81218941f27`。
+- 固定 G1 idx44（tick40965 unified image tick40966 cursor5 tape8）3步 ticks40966–40968；5臂×3=15调用：baseline / actual / qual_only / oldword_control / actual_record_false；errors=[]；baseline匹配G1 45..47。
+- ORD-5 在真实 consumed 有序读-发布与生命周期资格化基础上，`qual_only` 臂保留相同资格化/生命周期 S=2/HALT supersede，但不提交 stage2 新关系/新值；actual 提交旧 P0=30→新 NEXT0@28 =31。实际 tick40967：actual committed new=1，qual_only committed new=0；两臂同拍 rows 已不同（actual S=2,P0=31 vs qual_only S=2,P0=30），后续 tick40968 actual 5条后继关系消费P0=31并写自身 `[1,40]=0`、子体 `[0,40]` 首填0，baseline与qual_only保持P0=30/无对应后继差异。C6独立贡献反事实全部通过。
+- 正式判据全部 true：C1 新词生产、C2跨输入后继生产、C3有序分阶段继承、C4五类完整探针负控/record_False一致/提案提交分账/成本、C5 oldword控制=baseline、C6 actual new>0 & qual_only new=0 & 后继 rows/accepted 差异；runner原样状态 `U1H15_PREREGISTERED_FUNCTION_INHERITANCE_POSITIVE`，opening44阳性。
+- 过程披露：第一次 runner `u1h15_runner.py` 在运行15转移后的评价阶段因 qual_only 分支漏 `events.append` 触发 IndexError，未写 result/ledger；按用户过程授权未改旧 runner，保留旧文件，单独提交 V2 runner/pins 修正后执行一次（此为此前失败评价后的复算，非隐藏重跑；D/A需审计此点）。固定3步窗口有限：验证一次有序发布+一次跨输入后继生产+counterfactual独立贡献；未证明长期保持/再生/递归积累。无自然/Stage/M9/H2/D04；冻结基座/旧证据/A文件未改。
